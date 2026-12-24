@@ -1,5 +1,6 @@
 module
 
+public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.LinearCombinationPolynomials
 public import OSR.Toolkit.ReductionFormula
 
@@ -28,13 +29,6 @@ omit [CharZero α] in
 theorem toInt_ofNat (I : Interp α) (n : ℕ) [n.AtLeastTwo] :
     I.toInt? (ofNat(n) : α) = some (ofNat(n) : ℤ) := by
   simpa using I.toInt?_cast (ofNat(n) : ℤ)
-
-omit [CharZero α] in
-theorem toInt_one (I : Interp α) : I.toInt? (1 : α) = some 1 := by simpa using I.toInt?_cast 1
-
-omit [CharZero α] in
-theorem toInt_neg_one (I : Interp α) : I.toInt? (-1 : α) = some (-1) := by
-  simpa using I.toInt?_cast (-1)
 
 omit [CharZero α] in
 /-- A natural number read as an integer. -/
@@ -66,11 +60,6 @@ theorem degree_and_leading (hC : E.Gives coefficient.sym coeffMeaning)
       E.bindDefined coefficient.sym [f] [(n : α)] ∧
         E.bind coefficient.sym [f.val] [(n : α)] = k :=
   ⟨_, _, ⟨h0, expon_eq hX f⟩, (coeff_eq hC hf _ rfl).1, rfl⟩
-
-omit [CharZero α] in
-/-- An integer power whose exponent is a multiple of `n` and an integer. -/
-theorem zpow_split {u : α} (hu : u ≠ 0) (i n k : ℤ) : u ^ (i * n + k) = (u ^ n) ^ i * u ^ k := by
-  rw [zpow_add₀ hu, mul_comm i, zpow_mul]
 
 /-- The coefficients of a polynomial function `r₀ + r₁ x`. -/
 theorem coeff_linear (hC : E.Gives coefficient.sym coeffMeaning) {r0 r1 : α}

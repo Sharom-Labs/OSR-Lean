@@ -40,4 +40,10 @@ theorem PolyLaws.cube (L : PolyLaws I P) {z : 𝕜} (h : P.powDefined z (1 * 3�
   simp only [zero_mul, add_zero] at this
   exact ⟨this.1, this.2.1⟩
 
+/-- `PolyLaws.cube` with the exponent written as an inverse. -/
+theorem PolyLaws.cube_inv (L : PolyLaws I P) {z : 𝕜} (h : P.powDefined z 3⁻¹) :
+    P.pow z 3⁻¹ ^ 3 = z ∧ P.pow z 3⁻¹ ≠ 0 := by
+  rw [← one_mul (3⁻¹ : 𝕜)] at h ⊢
+  exact L.cube h
+
 end OSR.Toolkit
