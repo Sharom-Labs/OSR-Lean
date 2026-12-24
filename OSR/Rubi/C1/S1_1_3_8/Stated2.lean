@@ -158,7 +158,8 @@ def rule20 : CRule where
   conditions := [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args []),
     .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0),
-    .ne (.app2 .add (.app2 .add (.app2 .add (.var "m") (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args []))) (.app2 .mul (.var "n") (.var "p"))) (.int 1)) (.int 0)]
+    .ne (.app2 .add (.app2 .add (.app2 .add (.var "m") (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args []))) (.app2 .mul (.var "n") (.var "p"))) (.int 1)) (.int 0),
+    .int (.var "n")]
   priority := 201401
   description := "RUBI 1.1.3.8 #25"
   provenance := migratedList "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.8 P(x) (c x)^m (a+b x^n)^p:25" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.8 P(x) (c x)^m (a+b x^n)^p.m#25"

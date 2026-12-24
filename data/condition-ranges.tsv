@@ -5770,8 +5770,6 @@ integration.rubi_1_1_2_12_r7	all	EqQ[Add[Multiply[b, Power[d, 2]], Multiply[a, P
 integration.rubi_1_1_2_12_r7	*	-	sufficient	sufficient	
 integration.rubi_1_1_2_12_r14	all	NeQ[b, 0]; NeQ[e, 0]; NeQ[Add[m, Expon[Pq, x], Multiply[2, p], 1], 0]	-	-	The formula needs only that Pq is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
 integration.rubi_1_1_2_12_r14	*	-	sufficient	sufficient	
-integration.rubi_1_1_3_8_r25	all	NeQ[b, 0]; NeQ[c, 0]; NeQ[Add[m, Expon[Pq, x], Multiply[n, p], 1], 0]	-	-	The formula needs only that Pq is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
-integration.rubi_1_1_3_8_r25	*	-	sufficient	sufficient	
 integration.rubi_1_2_1_7_p_r15	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[c, 0]; NeQ[e, 0]; NeQ[Add[m, Expon[Pq, x], Multiply[2, p], 1], 0]	-	-	The formula needs only that Pq is a polynomial, denominators that are not 0, and the relation between the coefficients. RUBI's other tests only choose between rules.
 integration.rubi_1_2_1_7_p_r15	*	-	sufficient	sufficient	
 integration.rubi_1_2_1_7_p_r29	all	NeQ[c, 0]; NeQ[e, 0]; NeQ[Add[m, Expon[Pq, x], Multiply[2, p], 1], 0]	-	-	The formula needs only that Pq is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
@@ -5787,3 +5785,139 @@ integration.rubi_1_2_1_7_p_r31	*	-	sufficient	sufficient
 integration.rubi_1_2_1_7_p_r11	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[e, 0]; NeQ[Add[p, 1], 0]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[d, 0]	-	-	The formula needs only that Pq is a polynomial, denominators that are not 0, and the relation between the coefficients. RUBI's other tests only choose between rules. If d = 0, then a = 0, and RUBI's divisor a e + c d x is 0.
 integration.rubi_1_2_1_7_p_r11	added	NeQ[d, 0]	has no value	has no value	
 integration.rubi_1_2_1_7_p_r11	*	-	sufficient	sufficient	
+integration.rubi_1_1_3_8_r25	all	NeQ[b, 0]; NeQ[c, 0]; NeQ[Add[m, Expon[Pq, x], Multiply[n, p], 1], 0]; IntegerQ[n]	-	-	The formula needs only that Pq is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_8_r25	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_10_r6	all	NeQ[b, 0]; NeQ[Add[Expon[Pq, x], Multiply[2, p], 1], 0]	-	-	The formula needs only that Pq is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_10_r6	added	NeQ[Add[Expon[Pq, x], Multiply[2, p], 1], 0]	has no value	has no value	
+integration.rubi_1_1_2_10_r6	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_6_p_r5	all	NeQ[c, 0]; NeQ[Add[Expon[Pq, x], Multiply[2, p], 1], 0]	-	-	The formula needs only that Pq is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_6_p_r5	added	NeQ[Add[Expon[Pq, x], Multiply[2, p], 1], 0]	has no value	has no value	
+integration.rubi_1_2_1_6_p_r5	*	-	sufficient	sufficient	
+integration.release4173_1_2_2_5_r8	all	NeQ[c, 0]; NeQ[Add[Multiply[2, Expon[Px, x]], Multiply[4, p], 1], 0]	-	-	The formula needs only that Px is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_2_5_r8	added	NeQ[Add[Multiply[2, Expon[Px, x]], Multiply[4, p], 1], 0]	has no value	has no value	
+integration.release4173_1_2_2_5_r8	*	-	sufficient	sufficient	
+integration.rubi_1_2_2_5_r8	all	NeQ[c, 0]; NeQ[Add[Multiply[2, Expon[Pq, x]], Multiply[4, p], 1], 0]	-	-	The formula needs only that Pq is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_5_r8	added	NeQ[Add[Multiply[2, Expon[Pq, x]], Multiply[4, p], 1], 0]	has no value	has no value	
+integration.rubi_1_2_2_5_r8	*	-	sufficient	sufficient	
+integration.release4173_1_2_2_6_r7	all	NeQ[c, 0]; NeQ[d, 0]; NeQ[Add[m, Multiply[4, p], Multiply[2, Expon[Px, x]], 1], 0]	-	-	The formula needs only that Px is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_2_6_r7	*	-	sufficient	sufficient	
+integration.rubi_1_1_4_4_r11	all	NeQ[b, 0]; NeQ[c, 0]; NeQ[Add[m, Expon[Pq, x], Multiply[n, p], 1], 0]; IntegerQ[n]	-	-	The formula needs only that Pq is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_4_4_r11	*	-	sufficient	sufficient	
+integration.rubi_1_2_2_5_r7	all	NeQ[a, 0]; NeQ[Add[p, 1], 0]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]	-	-	The formula needs only that Pq is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_5_r7	*	-	sufficient	sufficient	
+integration.release4173_1_2_2_6_r5	all	NeQ[a, 0]; NeQ[Add[p, 1], 0]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; IntegerQ[Multiply[m, Power[2, -1]]]; GtQ[Multiply[m, Power[2, -1]], 0]	-	-	The formula needs only that Pq is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_2_6_r5	*	-	sufficient	sufficient	
+integration.rubi_1_2_2_6_r7	all	NeQ[a, 0]; NeQ[Add[p, 1], 0]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; IntegerQ[Multiply[m, Power[2, -1]]]; GtQ[Multiply[m, Power[2, -1]], 0]	-	-	The formula needs only that Pq is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_6_r7	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_9_p_r7	all	LeQ[Expon[Px, x], 2]; NeQ[c, 0]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only that Px is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_9_p_r7	added	NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]	has no value	has no value	
+integration.rubi_1_2_1_9_p_r7	follows	LeQ[Expon[Px, x], 2]	yes	yes	PolyQ[Px, x, 2] says that the degree of Px is 2.
+integration.rubi_1_2_1_9_p_r7	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_9_p_r8	all	LeQ[Expon[Px, x], 2]; NeQ[a, 0]; NeQ[c, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only that Px is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_9_p_r8	follows	LeQ[Expon[Px, x], 2]	yes	yes	PolyQ[Px, x, 2] says that the degree of Px is 2.
+integration.rubi_1_2_1_9_p_r8	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_9_p_r9	all	LeQ[Expon[Px, x], 2]; NeQ[c, 0]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only that Px is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_9_p_r9	added	NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]	has no value	has no value	
+integration.rubi_1_2_1_9_p_r9	follows	LeQ[Expon[Px, x], 2]	yes	yes	PolyQ[Px, x, 2] says that the degree of Px is 2.
+integration.rubi_1_2_1_9_p_r9	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_9_p_r10	all	LeQ[Expon[Px, x], 2]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[Add[Power[Add[Multiply[c, d], Multiply[-1, a, f]], 2], Multiply[-1, Add[Multiply[b, d], Multiply[-1, a, e]], Add[Multiply[c, e], Multiply[-1, b, f]]]], 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only that Px is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_9_p_r10	added	NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]	has no value	has no value	
+integration.rubi_1_2_1_9_p_r10	follows	LeQ[Expon[Px, x], 2]	yes	yes	PolyQ[Px, x, 2] says that the degree of Px is 2.
+integration.rubi_1_2_1_9_p_r10	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_9_p_r11	all	LeQ[Expon[Px, x], 2]; NeQ[a, 0]; NeQ[c, 0]; NeQ[Add[Multiply[a, c, Power[e, 2]], Power[Add[Multiply[c, d], Multiply[-1, a, f]], 2]], 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only that Px is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_9_p_r11	follows	LeQ[Expon[Px, x], 2]	yes	yes	PolyQ[Px, x, 2] says that the degree of Px is 2.
+integration.rubi_1_2_1_9_p_r11	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_9_p_r12	all	LeQ[Expon[Px, x], 2]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[Add[Multiply[Power[b, 2], d, f], Power[Add[Multiply[c, d], Multiply[-1, a, f]], 2]], 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only that Px is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_9_p_r12	added	NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]	has no value	has no value	
+integration.rubi_1_2_1_9_p_r12	follows	LeQ[Expon[Px, x], 2]	yes	yes	PolyQ[Px, x, 2] says that the degree of Px is 2.
+integration.rubi_1_2_1_9_p_r12	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_9_p_r13	all	LeQ[Expon[Px, x], 2]; NeQ[c, 0]; NeQ[f, 0]; NeQ[Add[p, q, 1], 0]; NeQ[Add[Multiply[2, p], Multiply[2, q], 3], 0]	-	-	The formula needs only that Px is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_9_p_r13	follows	LeQ[Expon[Px, x], 2]	yes	yes	PolyQ[Px, x, 2] says that the degree of Px is 2.
+integration.rubi_1_2_1_9_p_r13	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_9_p_r14	all	LeQ[Expon[Px, x], 2]; NeQ[c, 0]; NeQ[f, 0]; NeQ[Add[p, q, 1], 0]; NeQ[Add[Multiply[2, p], Multiply[2, q], 3], 0]	-	-	The formula needs only that Px is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_9_p_r14	follows	LeQ[Expon[Px, x], 2]	yes	yes	PolyQ[Px, x, 2] says that the degree of Px is 2.
+integration.rubi_1_2_1_9_p_r14	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_9_r15	all	LeQ[Expon[Px, x], 2]; NeQ[c, 0]; NeQ[f, 0]; NeQ[Add[p, q, 1], 0]; NeQ[Add[Multiply[2, p], Multiply[2, q], 3], 0]	-	-	The formula needs only that Px is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_9_r15	follows	LeQ[Expon[Px, x], 2]	yes	yes	PolyQ[Px, x, 2] says that the degree of Px is 2.
+integration.rubi_1_2_1_9_r15	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_9_r18	all	LeQ[Expon[Px, x], 2]; NeQ[c, 0]	-	-	The formula needs only that Px is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_9_r18	follows	LeQ[Expon[Px, x], 2]	yes	yes	PolyQ[Px, x, 2] says that the degree of Px is 2.
+integration.rubi_1_2_1_9_r18	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_9_r19	all	LeQ[Expon[Px, x], 2]; NeQ[c, 0]	-	-	The formula needs only that Px is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_9_r19	follows	LeQ[Expon[Px, x], 2]	yes	yes	PolyQ[Px, x, 2] says that the degree of Px is 2.
+integration.rubi_1_2_1_9_r19	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_9_r20	all	LeQ[Expon[Px, x], 2]; NeQ[c, 0]	-	-	The formula needs only that Px is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_9_r20	follows	LeQ[Expon[Px, x], 2]	yes	yes	PolyQ[Px, x, 2] says that the degree of Px is 2.
+integration.rubi_1_2_1_9_r20	*	-	sufficient	sufficient	
+integration.rubi_1_2_2_8_r16	all	LeQ[Expon[Px, x], 3]; NeQ[c, 0]; NeQ[Add[q, 2], 0]	-	-	The formula needs only that Px is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_8_r16	follows	LeQ[Expon[Px, x], 3]	yes	yes	PolyQ[Px, x, 3] says that the degree of Px is 3.
+integration.rubi_1_2_2_8_r16	*	-	sufficient	sufficient	
+integration.rubi_1_2_2_8_r17	all	LeQ[Expon[Px, x], 3]; NeQ[c, 0]; NeQ[Add[q, 2], 0]	-	-	The formula needs only that Px is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_8_r17	follows	LeQ[Expon[Px, x], 3]	yes	yes	PolyQ[Px, x, 3] says that the degree of Px is 3.
+integration.rubi_1_2_2_8_r17	*	-	sufficient	sufficient	
+integration.rubi_1_2_2_8_r18	all	LeQ[Expon[Px, x], 3]; NeQ[Add[q, 1], 0]; NeQ[Add[Multiply[c, Power[d, 4]], Multiply[b, Power[d, 2], Power[e, 2]], Multiply[a, Power[e, 4]]], 0]	-	-	The formula needs only that Px is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_8_r18	*	-	sufficient	sufficient	
+integration.rubi_1_2_2_8_r19	all	LeQ[Expon[Px, x], 3]; NeQ[Add[q, 1], 0]; NeQ[Add[Multiply[c, Power[d, 4]], Multiply[a, Power[e, 4]]], 0]	-	-	The formula needs only that Px is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_8_r19	*	-	sufficient	sufficient	
+integration.release4173_1_2_2_7_r1	all	LeQ[Expon[P4x, x], 2]; NeQ[c, 0]; NeQ[Add[Multiply[2, q], 3], 0]	-	-	The formula needs only that P4x is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_2_7_r1	follows	LeQ[Expon[P4x, x], 2]	yes	yes	P4x stands for the polynomial in x^2, and RUBI tests that the degree in x is at most 4.
+integration.release4173_1_2_2_7_r1	*	-	sufficient	sufficient	
+integration.release4173_1_2_2_7_r2	all	LeQ[Expon[P4x, x], 2]; NeQ[c, 0]; NeQ[Add[Multiply[2, q], 3], 0]	-	-	The formula needs only that P4x is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_2_7_r2	follows	LeQ[Expon[P4x, x], 2]	yes	yes	P4x stands for the polynomial in x^2, and RUBI tests that the degree in x is at most 4.
+integration.release4173_1_2_2_7_r2	*	-	sufficient	sufficient	
+integration.release4173_1_2_2_7_r3	all	LeQ[Expon[P4x, x], 2]; NeQ[d, 0]; NeQ[Add[q, 1], 0]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]	-	-	The formula needs only that P4x is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_2_7_r3	added	NeQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]	has no value	has no value	
+integration.release4173_1_2_2_7_r3	follows	LeQ[Expon[P4x, x], 2]	yes	yes	P4x stands for the polynomial in x^2, and RUBI tests that the degree in x is at most 4.
+integration.release4173_1_2_2_7_r3	*	-	sufficient	sufficient	
+integration.release4173_1_2_2_7_r4	all	LeQ[Expon[P4x, x], 2]; NeQ[d, 0]; NeQ[Add[q, 1], 0]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]	-	-	The formula needs only that P4x is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_2_7_r4	added	NeQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]	has no value	has no value	
+integration.release4173_1_2_2_7_r4	follows	LeQ[Expon[P4x, x], 2]	yes	yes	P4x stands for the polynomial in x^2, and RUBI tests that the degree in x is at most 4.
+integration.release4173_1_2_2_7_r4	*	-	sufficient	sufficient	
+integration.rubi_1_2_2_7_r25	all	LeQ[Expon[P4x, x], 2]; NeQ[c, 0]; NeQ[Add[Multiply[2, q], 3], 0]	-	-	The formula needs only that P4x is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_7_r25	follows	LeQ[Expon[P4x, x], 2]	yes	yes	P4x stands for the polynomial in x^2, and RUBI tests that the degree in x is at most 4.
+integration.rubi_1_2_2_7_r25	*	-	sufficient	sufficient	
+integration.rubi_1_2_2_7_r26	all	LeQ[Expon[P4x, x], 2]; NeQ[c, 0]; NeQ[Add[Multiply[2, q], 3], 0]	-	-	The formula needs only that P4x is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_7_r26	follows	LeQ[Expon[P4x, x], 2]	yes	yes	P4x stands for the polynomial in x^2, and RUBI tests that the degree in x is at most 4.
+integration.rubi_1_2_2_7_r26	*	-	sufficient	sufficient	
+integration.rubi_1_2_2_7_r27	all	LeQ[Expon[P4x, x], 2]; NeQ[d, 0]; NeQ[Add[q, 1], 0]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]	-	-	The formula needs only that P4x is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_7_r27	follows	LeQ[Expon[P4x, x], 2]	yes	yes	P4x stands for the polynomial in x^2, and RUBI tests that the degree in x is at most 4.
+integration.rubi_1_2_2_7_r27	*	-	sufficient	sufficient	
+integration.rubi_1_2_2_7_r28	all	LeQ[Expon[P4x, x], 2]; NeQ[d, 0]; NeQ[Add[q, 1], 0]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]	-	-	The formula needs only that P4x is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_7_r28	follows	LeQ[Expon[P4x, x], 2]	yes	yes	P4x stands for the polynomial in x^2, and RUBI tests that the degree in x is at most 4.
+integration.rubi_1_2_2_7_r28	*	-	sufficient	sufficient	
+integration.release4173_1_2_2_7_r23	all	LeQ[Expon[P4x, x], 2]; NeQ[e, 0]	-	-	The formula needs only that P4x is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_2_7_r23	follows	LeQ[Expon[P4x, x], 2]	yes	yes	P4x stands for the polynomial in x^2, and PolyQ[P4x, x^2, 2] says that its degree in x^2 is 2.
+integration.release4173_1_2_2_7_r23	*	-	sufficient	sufficient	
+integration.release4173_1_2_2_7_r24	all	LeQ[Expon[P4x, x], 2]; NeQ[e, 0]	-	-	The formula needs only that P4x is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_2_7_r24	follows	LeQ[Expon[P4x, x], 2]	yes	yes	P4x stands for the polynomial in x^2, and PolyQ[P4x, x^2, 2] says that its degree in x^2 is 2.
+integration.release4173_1_2_2_7_r24	*	-	sufficient	sufficient	
+integration.release4173_1_2_2_7_r27	all	LeQ[Expon[P4x, x], 2]; NeQ[e, 0]	-	-	The formula needs only that P4x is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_2_7_r27	follows	LeQ[Expon[P4x, x], 2]	yes	yes	P4x stands for the polynomial in x^2, and PolyQ[P4x, x^2, 2] says that its degree in x^2 is 2.
+integration.release4173_1_2_2_7_r27	*	-	sufficient	sufficient	
+integration.release4173_1_2_2_7_r28	all	LeQ[Expon[P4x, x], 2]; NeQ[e, 0]	-	-	The formula needs only that P4x is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_2_7_r28	follows	LeQ[Expon[P4x, x], 2]	yes	yes	P4x stands for the polynomial in x^2, and PolyQ[P4x, x^2, 2] says that its degree in x^2 is 2.
+integration.release4173_1_2_2_7_r28	*	-	sufficient	sufficient	
+integration.rubi_1_2_2_7_r21	all	LeQ[Expon[Px, x], 2]; NeQ[c, 0]; NeQ[e, 0]; NeQ[Add[m, 1], 0]	-	-	The formula needs only that Px is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_7_r21	follows	LeQ[Expon[Px, x], 2]	yes	yes	Px stands for the polynomial in x^2, and PolyQ[Px, x^2, 2] says that its degree in x^2 is 2.
+integration.rubi_1_2_2_7_r21	*	-	sufficient	sufficient	
+integration.rubi_1_2_2_7_r22	all	LeQ[Expon[Px, x], 2]; NeQ[c, 0]; NeQ[e, 0]; NeQ[Add[m, 1], 0]	-	-	The formula needs only that Px is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_7_r22	follows	LeQ[Expon[Px, x], 2]	yes	yes	Px stands for the polynomial in x^2, and PolyQ[Px, x^2, 2] says that its degree in x^2 is 2.
+integration.rubi_1_2_2_7_r22	*	-	sufficient	sufficient	
+integration.rubi_1_2_2_7_r23	all	LeQ[Expon[Px, x], 2]; NeQ[a, 0]; NeQ[d, 0]; NeQ[Add[m, 1], 0]	-	-	The formula needs only that Px is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_7_r23	follows	LeQ[Expon[Px, x], 2]	yes	yes	Px stands for the polynomial in x^2, and PolyQ[Px, x^2, 2] says that its degree in x^2 is 2.
+integration.rubi_1_2_2_7_r23	*	-	sufficient	sufficient	
+integration.rubi_1_2_2_7_r24	all	LeQ[Expon[Px, x], 2]; NeQ[a, 0]; NeQ[d, 0]; NeQ[Add[m, 1], 0]	-	-	The formula needs only that Px is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_7_r24	follows	LeQ[Expon[Px, x], 2]	yes	yes	Px stands for the polynomial in x^2, and PolyQ[Px, x^2, 2] says that its degree in x^2 is 2.
+integration.rubi_1_2_2_7_r24	*	-	sufficient	sufficient	
+integration.rubi_1_2_2_7_r35	all	LeQ[Expon[P4x, x], 2]; NeQ[e, 0]	-	-	The formula needs only that P4x is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_7_r35	follows	LeQ[Expon[P4x, x], 2]	yes	yes	P4x stands for the polynomial in x^2, and PolyQ[P4x, x^2, 2] says that its degree in x^2 is 2.
+integration.rubi_1_2_2_7_r35	*	-	sufficient	sufficient	
+integration.rubi_1_2_2_7_r36	all	LeQ[Expon[P4x, x], 2]; NeQ[e, 0]	-	-	The formula needs only that P4x is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_7_r36	follows	LeQ[Expon[P4x, x], 2]	yes	yes	P4x stands for the polynomial in x^2, and PolyQ[P4x, x^2, 2] says that its degree in x^2 is 2.
+integration.rubi_1_2_2_7_r36	*	-	sufficient	sufficient	
+integration.rubi_1_2_2_7_r39	all	LeQ[Expon[P4x, x], 2]; NeQ[e, 0]	-	-	The formula needs only that P4x is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_7_r39	follows	LeQ[Expon[P4x, x], 2]	yes	yes	P4x stands for the polynomial in x^2, and PolyQ[P4x, x^2, 2] says that its degree in x^2 is 2.
+integration.rubi_1_2_2_7_r39	*	-	sufficient	sufficient	
+integration.rubi_1_2_2_7_r40	all	LeQ[Expon[P4x, x], 2]; NeQ[e, 0]	-	-	The formula needs only that P4x is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_7_r40	follows	LeQ[Expon[P4x, x], 2]	yes	yes	P4x stands for the polynomial in x^2, and PolyQ[P4x, x^2, 2] says that its degree in x^2 is 2.
+integration.rubi_1_2_2_7_r40	*	-	sufficient	sufficient	

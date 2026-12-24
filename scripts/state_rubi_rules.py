@@ -1942,6 +1942,14 @@ EXCLUDED_POINTS = {
         "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p:52",
         "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p:35",
     )},
+    **{rule: (["x"], "RUBI's result has x^(q - 1) or x^(2 q - 3), q being the degree of the polynomial. "
+                     "Such a power has no value at x = 0, although the integrand can have one.") for rule in (
+        "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.10 P(x) (a+b x^2)^p:6",
+        "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.6 P(x) (a+b x+c x^2)^p:5",
+        "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.5 P(x) (a+b x^2+c x^4)^p:8",
+        "rubi@" + RELEASE + ":1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/"
+        "1.2.2.5 P(x) (a+b x^2+c x^4)^p.m:8",
+    )},
     "rubi:9 Miscellaneous/9.3 Miscellaneous integration rules:52": (
         ["x"], "RUBI's substitution divides by x, so the result has no value at x = 0, although the integrand can have one."),
     "rubi:8 Special functions/8.6 Gamma functions:20": (
@@ -4166,7 +4174,12 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
                 # LinearQ[u, x] and QuadraticQ[u, x] also say what u is: a polynomial with these coefficients.
                 shapes = [c for c in si.parse_full_form(conditions)[1:] if c[0] in POLY_TESTS]
                 # PolyQ[Px, x] says that Px is a polynomial of any degree in x: it stays.
+                # So does a test that the row states again and that makes a power a polynomial.
                 kinds = [c for c in si.parse_full_form(conditions)[1:] if c[0] in ("PolyQ", "PolynomialQ")]
+                naturals = [c for c in si.parse_full_form(conditions)[1:] if c[0] == "IGtQ" and kinds
+                            and {f"IntegerQ[{ff(c[1])}]", f"GtQ[{ff(c[1])}, {ff(c[2])}]"} <= set(new)]
+                # The degree in PolyQ[Px, x, 2] is a test like the others: the row states what is needed of it.
+                kinds = [c[:3] for c in kinds]
                 bound -= {n for c in kinds for n in re.findall(r"\b[A-Za-z]\w*\b", ff(c[1]))}
                 bound -= {n for c in shapes for n in re.findall(r"\b[A-Za-z]\w*\b", ff(c))}
                 tested = {n for c in si.parse_full_form(conditions)[1:]
@@ -4189,7 +4202,9 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
                 known |= in_x - others
                 if numbers := sorted(bound & tested - known):
                     free.append(["FreeQ", ["List", *numbers], "x"])
-                conditions = ff(["List", *free, *shapes, *kinds])
+                again = {f"{h}[{', '.join(map(ff, c[1:k]))}]" for c in naturals for h, k in (("IntegerQ", 2), ("GtQ", 3))}
+                added = [t for t in added if t not in again]
+                conditions = ff(["List", *free, *shapes, *kinds, *naturals])
                 result = ff(without_conditions(si.parse_full_form(result)))
         elif test in conditions or test in result:
             new = new[0] if len(new) == 1 else f"And[{', '.join(new)}]" if new else "True"
@@ -4275,6 +4290,8 @@ def open_math(t) -> dict:
     if h == "D":
         return {"kind": "OMV", "name": f"{t[1]}'"}
     if args == [{"kind": "OMV", "name": "x"}]:  # a function metavariable: f(x)
+        return {"kind": "OMA", "applicant": {"kind": "OMV", "name": h}, "arguments": args}
+    if h in ("Expon", "Coeff"):
         return {"kind": "OMA", "applicant": {"kind": "OMV", "name": h}, "arguments": args}
     if h in ("DefinedNearQ", "OpenDomainQ", "NonconstantQ"):
         return om(h[:-1].lower(), *args)

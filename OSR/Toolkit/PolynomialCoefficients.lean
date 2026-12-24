@@ -73,4 +73,28 @@ theorem coefficients_even (L : PolyLaws I P) (hC : I.ext.Gives coefficient.sym c
   rw [← (hg t).2, hv, eval_eq_sum_range' hd]
   simp [Finset.sum_range_succ, h1, h3]
 
+/-- `f(x²)` with the coefficients that `Coeff` reads in it, `f` having degree at most 2. -/
+theorem coefficients_even_two (L : PolyLaws I P) (hC : I.ext.Gives coefficient.sym coeffMeaning)
+    (hX : I.ext.Gives exponent.sym exponMeaning) (hf : IsPoly f) {g : PFun 𝕜}
+    (hg : ∀ v, g.dom v ∧ g.val v = f.val (v ^ 2))
+    (h : I.lt (I.ext.bind exponent.sym [f.val] []) 2 ∨ 2 = I.ext.bind exponent.sym [f.val] []) :
+    ∃ k0 k2 k4 : 𝕜,
+      (I.ext.bindDefined coefficient.sym [g] [0] ∧ I.ext.bind coefficient.sym [g.val] [0] = k0) ∧
+      (I.ext.bindDefined coefficient.sym [g] [2] ∧ I.ext.bind coefficient.sym [g.val] [2] = k2) ∧
+      (I.ext.bindDefined coefficient.sym [g] [4] ∧ I.ext.bind coefficient.sym [g.val] [4] = k4) ∧
+      ∀ t, f.val (t ^ 2) = k0 + k2 * t ^ 2 + k4 * t ^ 4 := by
+  have hd := natDegree_lt L hX 2 (by simpa using h)
+  obtain ⟨p, hp⟩ := hf
+  have hv : ∀ v, g.val v = (expand 𝕜 2 p).eval v := fun v => by
+    rw [(hg v).2, (hp _).2, expand_eval]
+  have hG : IsPoly g := ⟨_, fun v => ⟨(hg v).1, hv v⟩⟩
+  have hc := fun (k : 𝕜) => coeff_eq (k := k) hC hG
+  rw [toPoly_eq fun v => (hp v).2] at hd
+  simp only [toPoly_eq hv] at hc
+  refine ⟨_, _, _, hc 0 0 Nat.cast_zero.symm, hc 2 2 (Nat.cast_ofNat (n := 2)).symm,
+    hc 4 4 (Nat.cast_ofNat (n := 4)).symm, fun t => ?_⟩
+  rw [(hp _).2, eval_eq_sum_range' hd]
+  simp only [coeff_expand (R := 𝕜) (p := 2) (by decide)]
+  simp [Finset.sum_range_succ, ← pow_mul]
+
 end OSR.Toolkit
