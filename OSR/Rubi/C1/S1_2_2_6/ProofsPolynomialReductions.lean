@@ -27,8 +27,7 @@ theorem rule5_reduction [CharZero 𝕜] (LP : PolyLaws I P)
     (hP : I.ext.Gives Heads.polyQ.sym Heads.polyQMeaning)
     (hQ : I.ext.Gives Heads.polynomialQuotient.sym Heads.quotientMeaning)
     (hR : I.ext.Gives Heads.polynomialRemainder.sym Heads.remainderMeaning)
-    (hC : I.ext.Gives Heads.coefficient.sym Heads.coeffMeaning)
-    (hX : I.ext.Gives Heads.exponent.sym Heads.exponMeaning) :
+    (hC : I.ext.Gives Heads.coefficient.sym Heads.coeffMeaning) :
     AntiderivRecHoldsF I P "x" rule5.conditions rule5.body rule5.result rule5.integrals := by
   have L : Laws I P := LP.toNearLaws.toLaws
   refine L.reduction (derivative% rule5) rfl (by decide) fun env hc x hF => ?_
@@ -100,8 +99,7 @@ theorem rule5_v2fractional_real : CRule.HoldsFX rule5.heads rule5 .real :=
       (hE Heads.polyQ (by simp [rule5.heads]) _ rfl)
       (hE Heads.polynomialQuotient (by simp [rule5.heads]) _ rfl)
       (hE Heads.polynomialRemainder (by simp [rule5.heads]) _ rfl)
-      (hE Heads.coefficient (by simp [rule5.heads]) _ rfl)
-      (hE Heads.exponent (by simp [rule5.heads]) _ rfl)⟩
+      (hE Heads.coefficient (by simp [rule5.heads]) _ rfl)⟩
 
 theorem rule5_v2fractional_complex : CRule.HoldsFX rule5.heads rule5 .complex :=
   ⟨by simp [Supported, rule5.heads, Heads.polyQ, Heads.polynomialQuotient, Heads.polynomialRemainder,
@@ -110,8 +108,7 @@ theorem rule5_v2fractional_complex : CRule.HoldsFX rule5.heads rule5 .complex :=
       (hE Heads.polyQ (by simp [rule5.heads]) _ rfl)
       (hE Heads.polynomialQuotient (by simp [rule5.heads]) _ rfl)
       (hE Heads.polynomialRemainder (by simp [rule5.heads]) _ rfl)
-      (hE Heads.coefficient (by simp [rule5.heads]) _ rfl)
-      (hE Heads.exponent (by simp [rule5.heads]) _ rfl)⟩
+      (hE Heads.coefficient (by simp [rule5.heads]) _ rfl)⟩
 
 theorem rule7_reduction [CharZero 𝕜] (L : Laws I P)
     (hP : I.ext.Gives Heads.polyQ.sym Heads.polyQMeaning)
@@ -207,8 +204,7 @@ theorem listRule7_reduction [CharZero 𝕜] (LP : PolyLaws I P)
     (hP : I.ext.Gives Heads.polyQ.sym Heads.polyQMeaning)
     (hQ : I.ext.Gives Heads.polynomialQuotient.sym Heads.quotientMeaning)
     (hR : I.ext.Gives Heads.polynomialRemainder.sym Heads.remainderMeaning)
-    (hC : I.ext.Gives Heads.coefficient.sym Heads.coeffMeaning)
-    (hX : I.ext.Gives Heads.exponent.sym Heads.exponMeaning) :
+    (hC : I.ext.Gives Heads.coefficient.sym Heads.coeffMeaning) :
     AntiderivRecHoldsF I P "x" listRule7.conditions listRule7.body listRule7.result listRule7.integrals := by
   have L : Laws I P := LP.toNearLaws.toLaws
   refine L.reduction (derivative% listRule7) rfl (by decide) fun env hc x hF => ?_
@@ -280,8 +276,7 @@ theorem listRule7_v2fractional_real : CRule.HoldsFX listRule7.heads listRule7 .r
       (hE Heads.polyQ (by simp [listRule7.heads]) _ rfl)
       (hE Heads.polynomialQuotient (by simp [listRule7.heads]) _ rfl)
       (hE Heads.polynomialRemainder (by simp [listRule7.heads]) _ rfl)
-      (hE Heads.coefficient (by simp [listRule7.heads]) _ rfl)
-      (hE Heads.exponent (by simp [listRule7.heads]) _ rfl)⟩
+      (hE Heads.coefficient (by simp [listRule7.heads]) _ rfl)⟩
 
 theorem listRule7_v2fractional_complex : CRule.HoldsFX listRule7.heads listRule7 .complex :=
   ⟨by simp [Supported, listRule7.heads, Heads.polyQ, Heads.polynomialQuotient, Heads.polynomialRemainder,
@@ -290,7 +285,6 @@ theorem listRule7_v2fractional_complex : CRule.HoldsFX listRule7.heads listRule7
       (hE Heads.polyQ (by simp [listRule7.heads]) _ rfl)
       (hE Heads.polynomialQuotient (by simp [listRule7.heads]) _ rfl)
       (hE Heads.polynomialRemainder (by simp [listRule7.heads]) _ rfl)
-      (hE Heads.coefficient (by simp [listRule7.heads]) _ rfl)
-      (hE Heads.exponent (by simp [listRule7.heads]) _ rfl)⟩
+      (hE Heads.coefficient (by simp [listRule7.heads]) _ rfl)⟩
 
 end OSR.Rubi.S1_2_2_6

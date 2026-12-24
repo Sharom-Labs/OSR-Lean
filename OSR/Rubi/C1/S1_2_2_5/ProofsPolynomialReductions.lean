@@ -27,8 +27,7 @@ theorem rule7_reduction [CharZero 𝕜] (L : Laws I P)
     (hP : I.ext.Gives Heads.polyQ.sym Heads.polyQMeaning)
     (hQ : I.ext.Gives Heads.polynomialQuotient.sym Heads.quotientMeaning)
     (hR : I.ext.Gives Heads.polynomialRemainder.sym Heads.remainderMeaning)
-    (hC : I.ext.Gives Heads.coefficient.sym Heads.coeffMeaning)
-    (hX : I.ext.Gives Heads.exponent.sym Heads.exponMeaning) :
+    (hC : I.ext.Gives Heads.coefficient.sym Heads.coeffMeaning) :
     AntiderivRecHoldsF I P "x" rule7.conditions rule7.body rule7.result rule7.integrals := by
   refine L.reduction (derivative% rule7) rfl (by decide) fun env hc x hF => ?_
   simp only [rule7, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
@@ -79,8 +78,7 @@ theorem rule7_v2fractional_real : CRule.HoldsFX rule7.heads rule7 .real :=
       (hE Heads.polyQ (by simp [rule7.heads]) _ rfl)
       (hE Heads.polynomialQuotient (by simp [rule7.heads]) _ rfl)
       (hE Heads.polynomialRemainder (by simp [rule7.heads]) _ rfl)
-      (hE Heads.coefficient (by simp [rule7.heads]) _ rfl)
-      (hE Heads.exponent (by simp [rule7.heads]) _ rfl)⟩
+      (hE Heads.coefficient (by simp [rule7.heads]) _ rfl)⟩
 
 theorem rule7_v2fractional_complex : CRule.HoldsFX rule7.heads rule7 .complex :=
   ⟨by simp [Supported, rule7.heads, Heads.polyQ, Heads.polynomialQuotient, Heads.polynomialRemainder,
@@ -89,8 +87,7 @@ theorem rule7_v2fractional_complex : CRule.HoldsFX rule7.heads rule7 .complex :=
       (hE Heads.polyQ (by simp [rule7.heads]) _ rfl)
       (hE Heads.polynomialQuotient (by simp [rule7.heads]) _ rfl)
       (hE Heads.polynomialRemainder (by simp [rule7.heads]) _ rfl)
-      (hE Heads.coefficient (by simp [rule7.heads]) _ rfl)
-      (hE Heads.exponent (by simp [rule7.heads]) _ rfl)⟩
+      (hE Heads.coefficient (by simp [rule7.heads]) _ rfl)⟩
 
 theorem rule8_reduction [CharZero 𝕜] (L : Laws I P)
     (hP : I.ext.Gives Heads.polyQ.sym Heads.polyQMeaning)
