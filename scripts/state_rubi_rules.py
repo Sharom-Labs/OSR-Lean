@@ -317,6 +317,12 @@ _LN_BINOMIAL = "Multiply[c, Power[Add[d, Multiply[e, Power[x, n]]], p]]"
 _LN_SQUARE = "Add[f, Multiply[g, Power[x, 2]]]"
 # Reduction formulas and other rules whose integrand has the cut: the arguments of its logarithms -> the rules.
 _LN_BODIES = [
+    (["Add[f, Multiply[g, Power[x, 2]]]"], [
+        f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:156",
+        f"rubi:{_7_3}7.3.4 u (a+b arctanh(c x))^p:136"]),
+    (["Add[f, Multiply[g, Power[x, 2]]]", "Multiply[Multiply[-1, Power[c, 2]], Power[x, 2]]"], [
+        f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:157",
+        f"rubi:{_7_3}7.3.4 u (a+b arctanh(c x))^p:137"]),
     ([_CXN], ["rubi:3 Logarithms/3.1.1 (a+b log(c x^n))^p:3",
               *(f"rubi:3 Logarithms/3.1.2 (d x)^m (a+b log(c x^n))^p:{n}" for n in (1, 3, 4, 5, 6)),
               *(f"rubi:{_3_1}:{n}" for n in (2, 5, 10, 11, 12, 13, 22)), f"rubi@{RELEASE}:{_3_1}.m:7",
@@ -684,6 +690,8 @@ _LOG_RESULT = ("a logarithm in the result has a value over ℂ where its argumen
                "continuous there, although the integrand has a value there.")
 # Logarithms in results with arctanh and arccoth: arguments -> the rules.
 _LOG_RESULT_CUTS = [
+    (["Add[a, Multiply[b, Atanh[Power[Multiply[c, x], -1]]]]", "Add[a, Multiply[b, Atanh[Multiply[c, x]]]]"], [
+        f"rubi@{RELEASE}:{_7_3}7.3.4 u (a+b arctanh(c x))^p.m:137"]),
     (["Multiply[2, Power[Add[1, Multiply[Multiply[e, x], Power[d, -1]]], -1]]"], [
         f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:10",
         f"rubi:{_7_3}7.3.3 (d+e x)^m (a+b arctanh(c x^n))^p:2"]),
