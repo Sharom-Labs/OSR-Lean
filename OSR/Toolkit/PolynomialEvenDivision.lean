@@ -81,6 +81,47 @@ theorem coeff_square (hC : E.Gives coefficient.sym coeffMeaning) {r0 r2 : α}
   rw [toPoly_eq h] at h2 h3
   exact ⟨by simpa using h2, by simpa [coeff_X, coeff_C] using h3⟩
 
+/-- A natural number, from the tests that `p` is an integer greater than `-1`. -/
+theorem natural {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : Interp 𝕜}
+    {P : FractionalPower.PowerExt I} (L : PolyLaws I P) {p : 𝕜} (h : ∃ k : ℤ, p = k)
+    (h0 : I.lt (-1) p) : ∃ k : ℕ, p = k := by
+  obtain ⟨k, rfl⟩ := h
+  have hp : -1 < k := L.lt_intCast (-1) k (by simpa using h0)
+  refine ⟨k.toNat, ?_⟩
+  rw [← Int.cast_natCast, Int.toNat_of_nonneg (by omega)]
+
+/-- **Division by `a + b x²`** of a polynomial in `x²`: the remainder is a constant. -/
+theorem division_even_linear (hQ : E.Gives polynomialQuotient.sym quotientMeaning)
+    (hR : E.Gives polynomialRemainder.sym remainderMeaning) {p : α[X]}
+    (hf : ∀ v, f.dom v ∧ f.val v = p.eval (v ^ 2)) (a b : α)
+    (hg : ∀ v, g.dom v ∧ g.val v = a + b * v ^ 2) (h0 : ∃ v, g.val v ≠ 0) :
+    ∃ (q : α → α) (r : α),
+      (∀ t, E.bindDefined polynomialQuotient.sym [f, g] [t] ∧
+        E.bind polynomialQuotient.sym [f.val, g.val] [t] = q t) ∧
+      (∀ t, E.bindDefined polynomialRemainder.sym [f, g] [t] ∧
+        E.bind polynomialRemainder.sym [f.val, g.val] [t] = r) ∧
+      ∀ t, f.val t = q t * g.val t + r := by
+  have e : ∀ v, g.val v = (expand α 2 (C a + C b * X : α[X])).eval v :=
+    fun v => by rw [(hg v).2, expand_eval]; simp only [eval_add, eval_mul, eval_C, eval_X]
+  have e' : ∀ v, f.val v = (expand α 2 p).eval v := fun v => by rw [(hf v).2, expand_eval]
+  have hg' : IsPoly g := ⟨_, fun v => ⟨(hg v).1, e v⟩⟩
+  have hf' : IsPoly f := ⟨_, fun v => ⟨(hf v).1, e' v⟩⟩
+  have h1 : (C a + C b * X : α[X]) ≠ 0 := fun h => by
+    obtain ⟨v, hv⟩ := h0
+    exact hv (by rw [e, h, map_zero, eval_zero])
+  have hd := division hQ hR hf' hg' h0
+  have hr : ∀ t, E.bind polynomialRemainder.sym [f.val, g.val] [t] =
+      (p % (C a + C b * X)).coeff 0 := by
+    intro t
+    rw [hR.1]
+    change (toPoly f.val % toPoly g.val).eval t = _
+    rw [toPoly_eq e, toPoly_eq e', expand_mod _ _ h1, expand_eval,
+      eval_eq_sum_range' (natDegree_mod_lt (n := 1) h1 (by decide) (by compute_degree))]
+    simp
+  refine ⟨fun t => E.bind polynomialQuotient.sym [f.val, g.val] [t], _,
+    fun t => ⟨(hd t).1, rfl⟩, fun t => ⟨(hd t).2.1, hr t⟩, fun t => ?_⟩
+  rw [(hd t).2.2, hr t]
+
 /-- An even natural number, from the tests that `m / 2` is a positive integer. -/
 theorem even_natural {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : Interp 𝕜}
     {P : FractionalPower.PowerExt I} (L : PolyLaws I P) {m : 𝕜} (h : ∃ k : ℤ, m * 2⁻¹ = k)

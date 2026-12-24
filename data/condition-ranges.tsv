@@ -5919,3 +5919,69 @@ integration.rubi_1_2_2_7_r39	*	-	sufficient	sufficient
 integration.rubi_1_2_2_7_r40	all	LeQ[Expon[P4x, x], 2]; NeQ[e, 0]	-	-	The formula needs only that P4x is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
 integration.rubi_1_2_2_7_r40	follows	LeQ[Expon[P4x, x], 2]	yes	yes	P4x stands for the polynomial in x^2, and PolyQ[P4x, x^2, 2] says that its degree in x^2 is 2.
 integration.rubi_1_2_2_7_r40	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_8_r75	all	NeQ[c, 0]; NeQ[e, 0]; NeQ[Add[n, 1], 0]; IntegerQ[p]; GtQ[p, -1]	-	-	The formula needs only that p is a natural number (so that the quotient is one of polynomials) and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_8_r75	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_8_r76	all	NeQ[Add[m, 1], 0]; NeQ[e, 0]; NeQ[c, 0]; IntegerQ[p]; GtQ[p, -1]	-	-	The formula needs only that p is a natural number (so that the quotient is one of polynomials) and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_8_r76	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_8_r82	all	NeQ[a, 0]; NeQ[Add[m, 1], 0]; IntegerQ[n]; GtQ[n, -1]	-	-	The formula needs only that n is a natural number (so that the quotient is one of polynomials) and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_8_r82	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_8_r85	all	EqQ[Add[Multiply[b, Power[c, 2]], Multiply[a, Power[d, 2]]], 0]; NeQ[a, 0]; NeQ[d, 0]; NeQ[Add[p, 1], 0]; IntegerQ[m]; GtQ[m, -1]	-	-	The formula needs only that m is a natural number (so that the quotient is one of polynomials), the relation between the coefficients, and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_8_r85	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_8_r95	all	NeQ[a, 0]; NeQ[Add[m, 1], 0]; IntegerQ[n]; GtQ[n, -1]	-	-	The formula needs only that n is a natural number (so that the quotient is one of polynomials) and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_8_r95	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_8_r153	all	NeQ[Add[n, 1], 0]; NeQ[Add[Multiply[b, Power[c, 2]], Multiply[a, Power[d, 2]]], 0]; IntegerQ[m]; GtQ[m, -1]	-	-	The formula needs only that m is a natural number (so that the quotient is one of polynomials) and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_8_r153	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_9_r94	all	NeQ[Add[m, 1], 0]; NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; IntegerQ[p]; GtQ[p, -1]	-	-	The formula needs only that p is a natural number (so that the quotient is one of polynomials) and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r94	added	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]	has no value	has no value	
+integration.rubi_1_1_2_9_r94	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_9_r131	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; NeQ[a, 0]; NeQ[e, 0]; NeQ[Add[p, 1], 0]; IntegerQ[n]; GtQ[n, -1]	-	-	The formula needs only that n is a natural number (so that the quotient is one of polynomials), the relation between the coefficients, and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r131	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_9_r152	all	NeQ[Add[m, 1], 0]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; IntegerQ[n]; GtQ[n, -1]	-	-	The formula needs only that n is a natural number (so that the quotient is one of polynomials) and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r152	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_9_r178	all	NeQ[Add[m, 1], 0]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; IntegerQ[n]; GtQ[n, -1]	-	-	The formula needs only that n is a natural number (so that the quotient is one of polynomials) and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r178	added	NeQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]	has no value	has no value	
+integration.rubi_1_1_2_9_r178	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_3_r89	all	NeQ[Add[m, 1], 0]; NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; IntegerQ[p]; GtQ[p, -1]	-	-	The formula needs only that p is a natural number (so that the quotient is one of polynomials) and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r89	added	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r89	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_3_r151	all	NeQ[Add[m, 1], 0]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; IntegerQ[n]; GtQ[n, -1]	-	-	The formula needs only that n is a natural number (so that the quotient is one of polynomials) and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r151	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_3_r175	all	NeQ[Add[m, 1], 0]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; IntegerQ[n]; GtQ[n, -1]	-	-	The formula needs only that n is a natural number (so that the quotient is one of polynomials) and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r175	added	NeQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r175	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_8_r87	all	NeQ[a, 0]; NeQ[b, 0]; NeQ[Add[p, 1], 0]; IntegerQ[m]; GtQ[m, -1]	-	-	The formula needs only that m is a natural number (so that the quotient is one of polynomials) and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_8_r87	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_8_r111	all	NeQ[a, 0]; NeQ[e, 0]; NeQ[Add[p, 1], 0]; IntegerQ[n]; GtQ[n, -1]	-	-	The formula needs only that n is a natural number (so that the quotient is one of polynomials) and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_8_r111	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_8_r152	all	NeQ[a, 0]; NeQ[Add[p, 1], 0]; NeQ[Add[Multiply[b, Power[c, 2]], Multiply[a, Power[d, 2]]], 0]; IntegerQ[m]; GtQ[m, -1]	-	-	The formula needs only that m is a natural number (so that the quotient is one of polynomials) and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_8_r152	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_9_r149	all	NeQ[a, 0]; NeQ[c, 0]; NeQ[Add[p, 1], 0]; IntegerQ[n]; GtQ[n, -1]	-	-	The formula needs only that n is a natural number (so that the quotient is one of polynomials) and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r149	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_9_r151	all	NeQ[a, 0]; NeQ[Add[p, 1], 0]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; IntegerQ[n]; GtQ[n, -1]	-	-	The formula needs only that n is a natural number (so that the quotient is one of polynomials) and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r151	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_3_r148	all	NeQ[Add[p, 1], 0]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; IntegerQ[n]; GtQ[n, -1]	-	-	The formula needs only that n is a natural number (so that the quotient is one of polynomials) and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r148	added	NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r148	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_3_r150	all	NeQ[Add[p, 1], 0]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; IntegerQ[n]; GtQ[n, -1]	-	-	The formula needs only that n is a natural number (so that the quotient is one of polynomials) and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r150	added	NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r150	*	-	sufficient	sufficient	
+integration.rubi_1_2_2_3_r58	all	NeQ[d, 0]; NeQ[Add[q, 1], 0]; IntegerQ[p]; GtQ[p, -1]	-	-	The formula needs only that p is a natural number (so that the quotient is one of polynomials) and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_3_r58	*	-	sufficient	sufficient	
+integration.rubi_1_2_2_3_r59	all	NeQ[d, 0]; NeQ[Add[q, 1], 0]; IntegerQ[p]; GtQ[p, -1]	-	-	The formula needs only that p is a natural number (so that the quotient is one of polynomials) and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_3_r59	*	-	sufficient	sufficient	
+integration.rubi_1_2_2_4_r78	all	NeQ[d, 0]; NeQ[f, 0]; NeQ[Add[q, 1], 0]; IntegerQ[p]; GtQ[p, -1]	-	-	The formula needs only that p is a natural number (so that the quotient is one of polynomials) and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_4_r78	*	-	sufficient	sufficient	
+integration.rubi_1_2_2_4_r79	all	NeQ[d, 0]; NeQ[f, 0]; NeQ[Add[q, 1], 0]; IntegerQ[p]; GtQ[p, -1]	-	-	The formula needs only that p is a natural number (so that the quotient is one of polynomials) and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_4_r79	*	-	sufficient	sufficient	
+integration.rubi_1_2_2_4_r80	all	NeQ[d, 0]; NeQ[f, 0]; NeQ[Add[m, 1], 0]; IntegerQ[p]; GtQ[p, -1]	-	-	The formula needs only that p is a natural number (so that the quotient is one of polynomials) and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_4_r80	*	-	sufficient	sufficient	
+integration.rubi_1_2_2_4_r81	all	NeQ[d, 0]; NeQ[f, 0]; NeQ[Add[m, 1], 0]; IntegerQ[p]; GtQ[p, -1]	-	-	The formula needs only that p is a natural number (so that the quotient is one of polynomials) and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_4_r81	*	-	sufficient	sufficient	
+integration.rubi_1_2_2_3_r91	all	NeQ[a, 0]; NeQ[Add[p, 1], 0]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; IntegerQ[q]; GtQ[q, -1]	-	-	The formula needs only that q is a natural number (so that the quotient is one of polynomials) and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_3_r91	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_8_r86	all	NeQ[a, 0]; NeQ[b, 0]; NeQ[Add[p, 1], 0]; IntegerQ[m]; GtQ[m, -1]; IntegerQ[n]; GtQ[n, -1]	-	-	The formula needs only that m and n are natural numbers (so that the quotient is one of polynomials) and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_8_r86	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_3_r131	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[e, 0]; NeQ[Add[p, 1], 0]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[d, 0]; IntegerQ[n]; GtQ[n, -1]	-	-	The formula needs only that n is a natural number (so that the quotient is one of polynomials), the relation between the coefficients, and denominators that are not 0. RUBI's other tests only choose between rules. If d = 0, then a = 0, and RUBI's divisor a e + c d x is 0.
+integration.rubi_1_2_1_3_r131	added	NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r131	added	NeQ[d, 0]	has no value	has no value	
+integration.rubi_1_2_1_3_r131	*	-	sufficient	sufficient	

@@ -4176,8 +4176,11 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
                 # PolyQ[Px, x] says that Px is a polynomial of any degree in x: it stays.
                 # So does a test that the row states again and that makes a power a polynomial.
                 kinds = [c for c in si.parse_full_form(conditions)[1:] if c[0] in ("PolyQ", "PolynomialQ")]
-                naturals = [c for c in si.parse_full_form(conditions)[1:] if c[0] == "IGtQ" and kinds
-                            and {f"IntegerQ[{ff(c[1])}]", f"GtQ[{ff(c[1])}, {ff(c[2])}]"} <= set(new)]
+                stated = [si.parse_full_form(t) for t in new]
+                divides = kinds or "PolynomialQuotient" in result
+                naturals = [["IGtQ", *t[1:]] for c in si.parse_full_form(conditions)[1:] for t in stated
+                            if c[0] == "IGtQ" and divides and t[0] == "GtQ" and t[1] == c[1]
+                            and ["IntegerQ", t[1]] in stated]
                 # The degree in PolyQ[Px, x, 2] is a test like the others: the row states what is needed of it.
                 kinds = [c[:3] for c in kinds]
                 bound -= {n for c in kinds for n in re.findall(r"\b[A-Za-z]\w*\b", ff(c[1]))}
