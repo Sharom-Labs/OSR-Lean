@@ -201,7 +201,7 @@ def listRule6 : CRule where
   provenance := migratedList "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.5 P(x) (a+b x)^m (c+d x)^n:6" "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.5 P(x) (a+b x)^m (c+d x)^n.m#6"
 
 /-- The heads `listRule6` uses, with their registered meanings. -/
-noncomputable def listRule6.heads : List OSR.HeadSem := [OSR.Heads.polyQ, OSR.Heads.polynomialQuotient, OSR.Heads.polynomialRemainder, OSR.Heads.coefficient, OSR.Heads.exponent]
+noncomputable def listRule6.heads : List OSR.HeadSem := [OSR.Heads.polyQ, OSR.Heads.polynomialQuotient, OSR.Heads.polynomialRemainder]
 
 /-- RUBI 1.1.1.5 #7 -/
 def listRule7 : CRule where
@@ -219,7 +219,7 @@ def listRule7 : CRule where
   provenance := migratedList "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.5 P(x) (a+b x)^m (c+d x)^n:7" "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.5 P(x) (a+b x)^m (c+d x)^n.m#7"
 
 /-- The heads `listRule7` uses, with their registered meanings. -/
-noncomputable def listRule7.heads : List OSR.HeadSem := [OSR.Heads.polyQ, OSR.Heads.polynomialQuotient, OSR.Heads.polynomialRemainder, OSR.Heads.coefficient, OSR.Heads.exponent]
+noncomputable def listRule7.heads : List OSR.HeadSem := [OSR.Heads.polyQ, OSR.Heads.polynomialQuotient, OSR.Heads.polynomialRemainder]
 
 /-- RUBI 1.1.1.5 #8 -/
 def listRule8 : CRule where

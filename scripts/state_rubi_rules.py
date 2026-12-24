@@ -4257,7 +4257,10 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
     d["ranged"] = [literal(si.parse_full_form(t)) for t in added]
     d["marked"] = {(kind, t): literal(si.parse_full_form(t)) for kind, t in marked}
     d["conditions"] = d["conditions"] + d["ranged"]
-    used = set(d["heads"]) | set(pred_heads(d["ranged"]))
+    used = set(pred_heads(d["conditions"]))  # not d["heads"]: a replaced condition may have had others
+    for e in [d["body"], d["result"]] + [t for _, t in d["integrals"] + d["substs"]] + [
+            e for c in d["conditions"] for e in cond_exprs(c)]:
+        expr_heads(e, used)
     d["heads"] = sorted(used, key=list(HEADS).index)
     if "'defined'" in str(d["ranged"]) and not d["v2"]:  # Cond.defined is a core v2 construct
         d["v2"], d["heads"] = True, []
@@ -4487,6 +4490,7 @@ def ranged_files(files: dict, layout: list[list[str]]) -> None:
             files[path] = whole.replace(text, text.replace(old, new))
         if "'defined'" in str(keep):
             with_heads(files, path, rows[i][4].rsplit(".", 1)[-1])
+        update_heads(files, path, rows[i][4].rsplit(".", 1)[-1], d["heads"])
         gone = ["range", "added: ", "added over "] + ([] if d["signs"] else ["signs: "]) + (
             ["nonzero: "] if any(r[0] in ("pattern", "all") for r in rs) else []) + (
             ["conditions: "] if any(r[0] == "all" for r in rs) else [])
@@ -4495,6 +4499,21 @@ def ranged_files(files: dict, layout: list[list[str]]) -> None:
     if RANGES:
         notes = {i: [x.strip() for x in xs] for i, xs in notes.items()}
         files[rule_notes.PATH] = rule_notes.render(notes, rule_notes.keys())
+
+
+def update_heads(files: dict, path: pathlib.Path, name: str, heads: list) -> None:
+    """Drop the heads from the list of a stated rule that its new conditions no longer have.
+
+    The export wants exactly the heads of the rule, but takes any list for a rule without heads."""
+    if not heads:
+        return
+    whole = files.get(path) or path.read_text(encoding="utf-8")
+    m = re.search(rf"^noncomputable def {re.escape(name)}\.heads : List OSR\.HeadSem := \[(.*)\]$", whole, re.M)
+    if m and m[1]:
+        used = {HEADS[h][0] for h in heads}
+        kept = ", ".join(h for h in m[1].split(", ") if h in used)
+        if used <= set(m[1].split(", ")) and kept != m[1]:
+            files[path] = whole[:m.start(1)] + kept + whole[m.end(1):]
 
 
 def without_repeats(conditions: list) -> list:
