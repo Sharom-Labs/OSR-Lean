@@ -329,7 +329,7 @@ result:     Multiply[-2, b, B, Cos[Add[e, Multiply[f, x]]], Power[Add[c, Multipl
 - Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
 - Theorems to add: `rule3_source_real`, `rule3_source_complex` (or `_fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
 - Exponents: no symbolic exponent: a v1 proof is complete.
-- Closest proved rule: 4.5.2.2 #1, `OSR.Rubi.S4_5_2_2.rule1_fractional_real` in `OSR.Rubi.C4.S4_5_2_2.Proofs1` (similarity 0.81).
+- Closest proved rule: 4.5.2.2 #16, `OSR.Rubi.S4_5_2_2.rule16_source_nonzero_radicand_v2fractional_real` in `OSR.Rubi.C4.S4_5_2_2.ProofsSubstitution` (similarity 0.82).
 - Finding: The source conditions are transcribed.
 
 ```
@@ -361,7 +361,7 @@ result:     Add[Multiply[2, Power[b, 2], d, Power[x, 3], Power[Multiply[3, Power
 - Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
 - Theorems to add: `rule27_real`, `rule27_complex` (or `_fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
 - Exponents: no symbolic exponent: a v1 proof is complete.
-- Closest proved rule: 4.1.1.1 #18, `OSR.Rubi.S4_1_1_1.rule18_real` in `OSR.Rubi.C4.S4_1_1_1.Proofs1` (similarity 0.74).
+- Closest proved rule: 4.1.1.1 #18, `OSR.Rubi.S4_1_1_1.rule18_real` in `OSR.Rubi.C4.S4_1_1_1.ProofsSubstitution` (similarity 0.74).
 - Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
 
 ```
@@ -377,7 +377,7 @@ result:     With[{Set[q, Rt[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 2]]}, A
 - Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
 - Theorems to add: `rule28_real`, `rule28_complex` (or `_fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
 - Exponents: no symbolic exponent: a v1 proof is complete.
-- Closest proved rule: 4.1.1.1 #18, `OSR.Rubi.S4_1_1_1.rule18_real` in `OSR.Rubi.C4.S4_1_1_1.Proofs1` (similarity 0.72).
+- Closest proved rule: 4.1.1.1 #18, `OSR.Rubi.S4_1_1_1.rule18_real` in `OSR.Rubi.C4.S4_1_1_1.ProofsSubstitution` (similarity 0.72).
 - Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
 
 ```
@@ -634,6 +634,40 @@ result:     Star[Multiply[Power[2, n], Power[f, n]], Int[Multiply[Power[F, Multi
 pattern:    Int[Multiply[Sqrt[Add[a_, Multiply[b., Power[x_, 4]]]], Power[Add[c_, Multiply[d., Power[x_, 4]]], -1]], x_symbol]
 conditions: {FreeQ[{a, b, c, d}, x], EqQ[Add[Multiply[b, c], Multiply[a, d]], 0], NegQ[Multiply[a, b]]}
 result:     With[{Set[q, Rt[Multiply[-1, a, b], 4]]}, Add[Multiply[a, Power[Multiply[2, c, q], -1], Atan[Multiply[q, x, Add[a, Multiply[Power[q, 2], Power[x, 2]]], Power[Multiply[a, Sqrt[Add[a, Multiply[b, Power[x, 4]]]]], -1]]]], Multiply[a, Power[Multiply[2, c, q], -1], Atanh[Multiply[q, x, Add[a, Multiply[-1, Power[q, 2], Power[x, 2]]], Power[Multiply[a, Sqrt[Add[a, Multiply[b, Power[x, 4]]]]], -1]]]]]]
+```
+
+## [C4.S4_1_10.Proofs1](units/C4.S4_1_10.Proofs1.md)
+
+### 4.1.10 #23 `rule23` (easy)
+
+- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
+- Theorems to add: `rule23_real`, `rule23_complex` (or `_fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
+- Exponents: symbolic exponent (m): fully proved only under fractional_powers/1.
+- Result has 1 residual integral(s).
+- Closest proved rule: 4.1.10 #32, `OSR.Rubi.S4_1_10.rule32_v2fractional_complex` in `OSR.Rubi.C4.S4_1_10.ProofsExponentialForm` (similarity 0.81).
+- Finding: independence: n is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent.
+
+```
+pattern:    Int[Multiply[Power[Add[c., Multiply[d., x_]], m.], Power[Add[a_, Multiply[b., sin[Add[e., Multiply[f., x_]]]]], n.]], x_symbol]
+conditions: {FreeQ[{a, b, c, d, e, f, m}, x], EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0], IntegerQ[n], Or[GtQ[n, 0], IGtQ[m, 0]]}
+result:     Star[Power[Multiply[2, a], n], Int[Multiply[Power[Add[c, Multiply[d, x]], m], Power[Sin[Add[Multiply[1, Power[2, -1], Add[e, Multiply[Pi, a, Power[Multiply[2, b], -1]]]], Multiply[f, x, Power[2, -1]]]], Multiply[2, n]]], x]]
+```
+
+## [C4.S4_1_10.Proofs3](units/C4.S4_1_10.Proofs3.md)
+
+### 4.1.10 #9 `rule9` (easy)
+
+- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
+- Theorems to add: `rule9_v2_real`, `rule9_v2_complex` (or `_v2fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
+- Exponents: no symbolic exponent: a `_v2_` proof is complete.
+- Result has 1 residual integral(s).
+- Closest proved rule: 4.1.10 #10, `OSR.Rubi.S4_1_10.rule10_fractional_real` in `OSR.Rubi.C4.S4_1_10.ProofsSubstitution` (similarity 0.93).
+- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.
+
+```
+pattern:    Int[Multiply[sin[Add[e., Multiply[Pi, Power[2, -1]], Multiply[f., x_]]], Power[Sqrt[Add[c., Multiply[d., x_]]], -1]], x_symbol]
+conditions: {FreeQ[{c, d, e, f}, x], ComplexFreeQ[f], EqQ[Add[Multiply[d, e], Multiply[-1, c, f]], 0]}
+result:     Star[Multiply[2, Power[d, -1]], Subst[Int[Cos[Multiply[f, Power[x, 2], Power[d, -1]]], x], x, Sqrt[Add[c, Multiply[d, x]]]]]
 ```
 
 ## [C4.S4_5_1_2.Proofs3](units/C4.S4_5_1_2.Proofs3.md)
