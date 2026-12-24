@@ -1742,6 +1742,10 @@ BRANCH_CUTS = {
         + (["u"] if n < 121 else []),
         *((_ARCTAN_LN_CUT, _JUMPS_ARCTAN_U) if n < 121 else (_ARCTAN_CUT, _JUMPS_ARCTAN)))
        for n in range(117, 125)},
+    **{f"rubi:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.6 Miscellaneous inverse hyperbolic sine:{n}": (
+        [], ["Multiply[Add[a, Multiply[b, Asinh[Add[c, Multiply[d, Power[x, 2]]]]]], Power[Multiply[2, b], -1]]"],
+        "the result contains the hyperbolic cosine integral of (a + b arcsinh(c + d x^2))/(2 b), which is not continuous over C "
+        "on the negative real axis, although the integrand has a value there.") for n in (7, 10)},
     "rubi:8 Special functions/8.1 Error functions:11": (["x"], ["x"], _LN_X),
     **{f"rubi:8 Special functions/{s}:{n}": ([], ["x"], _LN_X_ONLY) for s, ns in (
         ("8.3 Exponential integral functions", (3, 5)), ("8.4 Trig integral functions", (4,)),

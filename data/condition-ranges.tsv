@@ -5983,3 +5983,9 @@ integration.rubi_7_5_2_r35	*	-	sufficient	sufficient
 integration.rubi_7_5_2_r36	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
 integration.rubi_7_5_2_r36	all	-	-	-	RUBI's tests only choose between rules. The rule is integration by parts and holds with any antiderivative of v.
 integration.rubi_7_5_2_r36	*	-	sufficient	sufficient	
+integration.rubi_7_1_6_r7	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_1_6_r7	all	EqQ[Power[c, 2], -1]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. For d = 0 the integrand has no value, and for b = 0 the result has none.
+integration.rubi_7_1_6_r7	*	-	-	exact	
+integration.rubi_7_1_6_r10	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
+integration.rubi_7_1_6_r10	all	EqQ[Power[c, 2], -1]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. For d = 0 the integrand has no value, and for b = 0 the result has none.
+integration.rubi_7_1_6_r10	*	-	-	exact	

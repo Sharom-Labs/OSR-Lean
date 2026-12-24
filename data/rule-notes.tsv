@@ -5441,6 +5441,7 @@
 =5440	range: sufficient. RUBI's tests on the parameters are left out where the result does not divide by them.
 =5441	branch cut left out: over ℝ, arcsech(u) has a value for u = 1, but there the new integrand has a zero denominator, so the points where u takes this value are left out; they have to be (an argument by hand, not proved in Lean). The points left out contain no interval (proved in Lean: OffCutThinReal). Over ℂ no point is left out.
 =5442	branch cut left out: over ℂ, the result contains √(-u^2), which has no value where -u^2 is a negative real number, so for the formula as RUBI writes it these points have to be left out. They contain no open set (proved in Lean). Over ℝ the root never has a value: see the variant _real_form.
+=5443	range: the statement has EqQ[Power[c, 2], -1] and NeQ[b, 0] in place of RUBI's tests (EqQ[Power[c, 2], -1]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. For d = 0 the integrand has no value, and for b = 0 the result has none.
 integration.log_monomial	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.log_linear_over_x	=1	=3269	=4593
 integration.log_log_over_x	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -14769,8 +14770,8 @@ integration.rubi_4_1_10_r6	=2397	=3139	=3283	conditions: RUBI's EqQ[Add[Multiply
 integration.rubi_6_1_12_r17	=2397	=3140	=3284	=16
 integration.rubi_6_1_12_r18	=2397	=3141	=3284	branch cut left out: the result contains CoshIntegral[d x^n], which over C is not continuous where d x^n is a negative real number, although the integrand has a value there. It jumps by 2 pi i there, so the exclusion is necessary.	=16
 integration.rubi_6_1_12_r18_nondegenerate	strengthened: adds the conditions d > 0 and n ∉ ℤ or n/2 ∈ ℤ.  The result has CoshIntegral[d x^n], which has no value over ℝ where d x^n < 0.	complex: not proved; the result has CoshIntegral of d x^n, and OSR gives CoshIntegral no value on its branch cut, the negative real axis, which the argument can reach where the integrand has a value.
-integration.rubi_7_1_6_r7	=2397	=3142	=3157	=2847	=279	=4422
-integration.rubi_7_1_6_r10	=2397	=3142	=3157	=2847	=279	=4422
+integration.rubi_7_1_6_r7	=2397	=3142	=279	=4422	=5175	=5443	=4532
+integration.rubi_7_1_6_r10	=2397	=3142	=279	=4422	=5175	=5443	=4532
 integration.rubi_7_2_6_r8	=2397	=3142	=3158	=1258	=279	=4412
 integration.rubi_7_2_6_r8_nondegenerate	=4407	=4412
 integration.rubi_7_2_6_r9	=2397	=3142	=3158	=1258	=279
