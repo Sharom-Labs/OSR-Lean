@@ -1,5 +1,6 @@
 module
 
+public import OSR.Rubi.C4.S4_1_2_1.Proofs2
 public import OSR.Rubi.C4.S4_1_2_1.Stated
 public import OSR.Toolkit.LawsWithHeads
 public import OSR.Toolkit.LinearCombinationFunctions

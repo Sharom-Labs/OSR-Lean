@@ -6022,6 +6022,9 @@ integration.rubi_4_5_9_r28	*	-	exact	exact	For the other parameters the result h
 integration.release4173_4_3_2_1_r17	all	NeQ[Rt[Add[Power[a, 2], Power[b, 2]], 2], 0]	-	-	RUBI's tests only choose between rules. The condition says that √(a^2 + b^2) has a value and is not 0. Then the formula is an identity between the integrands.
 integration.release4173_4_3_2_1_r17	added	NeQ[Rt[Add[Power[a, 2], Power[b, 2]], 2], 0]	has no value	has no value	RUBI tests a^2 + b^2 ≠ 0. Over ℝ the two conditions agree. Over ℂ the statement leaves the root without a value where a^2 + b^2 is a negative real number.
 integration.release4173_4_3_2_1_r17	*	-	sufficient	exact	For the other parameters the result has no value: it divides by √(a^2 + b^2). Over ℝ those are a = b = 0, where the integrand has no value either.
+integration.rubi_4_3_2_1_r57	all	NeQ[Rt[Add[Power[a, 2], Power[b, 2]], 2], 0]	-	-	RUBI's tests only choose between rules. The condition says that √(a^2 + b^2) has a value and is not 0. Then the formula is an identity between the integrands.
+integration.rubi_4_3_2_1_r57	added	NeQ[Rt[Add[Power[a, 2], Power[b, 2]], 2], 0]	has no value	has no value	RUBI tests a^2 + b^2 ≠ 0. Over ℝ the two conditions agree. Over ℂ the statement leaves the root without a value where a^2 + b^2 is a negative real number.
+integration.rubi_4_3_2_1_r57	*	-	sufficient	exact	For the other parameters the result has no value: it divides by √(a^2 + b^2). Over ℝ those are a = b = 0, where the integrand has no value either.
 integration.rubi_4_7_4_r45	all	EqQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; EqQ[Multiply[d, Power[b, -1]], 2]; NeQ[Add[m, p, 1], 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi_4_7_4_r45	*	-	sufficient	sufficient	The other parameters are not examined.
 integration.rubi_4_7_4_r46	all	EqQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; EqQ[Multiply[d, Power[b, -1]], 2]; NeQ[Add[m, p, 1], 0]	-	-	RUBI's tests only choose between rules.
@@ -6498,8 +6501,6 @@ integration.rubi_4_1_2_2_r40	all	EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]]
 integration.rubi_4_1_2_2_r40	*	-	sufficient	sufficient	The other parameters are not examined.
 integration.rubi_4_1_7_r31	all	IntegerQ[n]; IntegerQ[p]	-	-	RUBI's tests only choose between rules.
 integration.rubi_4_1_7_r31	*	-	sufficient	sufficient	The other parameters are not examined.
-integration.rubi_4_3_2_1_r53	all	IntegerQ[m]	-	-	RUBI's tests only choose between rules.
-integration.rubi_4_3_2_1_r53	*	-	sufficient	sufficient	The other parameters are not examined.
 integration.rubi_1_1_3_2_r86	all	EqQ[Add[Multiply[u0, v1], Multiply[-1, Multiply[u1, v0]]], 0]; NeQ[v1, 0]	-	-	RUBI's other tests only choose between rules.
 integration.rubi_1_1_3_2_r86	*	-	-	sufficient	
 integration.rubi_1_1_3_4_r68	all	EqQ[Add[Multiply[u0, v1], Multiply[-1, Multiply[u1, v0]]], 0]; NeQ[v1, 0]	-	-	RUBI's other tests only choose between rules.
