@@ -143,16 +143,11 @@ def rule25 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .root (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1)))) (.int 2))) (.pow (.var "x") (.int 2)))) (.pow (.app2 .root (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 4)))) (.int 2)) (.int (-1))))),
     ("I2", (.app2 .mul (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "P4x" (.args [(.pow (.var "x") (.int 2))]))]) (.args [(.int 0)])) (.var "c")) (.var "e")) (.app2 .mul (.app2 .mul (.app2 .mul (.var "a") (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "P4x" (.args [(.pow (.var "x") (.int 2))]))]) (.args [(.int 4)]))) (.var "d")) (.app2 .root (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1)))) (.int 2)))) (.app2 .mul (.app2 .add (.app2 .mul (.app2 .mul (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "P4x" (.args [(.pow (.var "x") (.int 2))]))]) (.args [(.int 2)])) (.var "c")) (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "P4x" (.args [(.pow (.var "x") (.int 2))]))]) (.args [(.int 4)]))) (.app2 .add (.app2 .mul (.var "c") (.var "d")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "e")) (.app2 .root (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1)))) (.int 2)))))) (.pow (.var "x") (.int 2)))) (.pow (.app2 .mul (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.app2 .root (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 4)))) (.int 2))) (.int (-1)))))]
   independent := ["d", "e", "a", "b", "c"]
-  conditions := [.ne (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "e") (.int 2)))) (.int 0),
-    .gt (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1)))) (.int 0),
-    .ge (.int 0) (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))),
-    .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "P4x" (.args [(.var "x")]))]) (.args []),
-    .eq (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "P4x" (.args [(.var "x")]))]) (.args [])) (.int 2),
-    .ne (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "P4x" (.args [(.var "x")]))]) (.args [(.int 2)])) (.int 0),
-    .ne (.var "d") (.int 0),
+  conditions := [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "P4x" (.args [(.var "x")]))]) (.args []),
+    .ge (.int 2) (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "P4x" (.args [(.var "x")]))]) (.args [])),
     .ne (.var "e") (.int 0),
+    .ne (.app2 .root (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1)))) (.int 2)) (.int 0),
     .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
   priority := 202600
   description := "Rubi 4.17.3.0 1.2.2.7 #25"
@@ -170,13 +165,10 @@ def rule26 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .root (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1)))) (.int 2))) (.pow (.var "x") (.int 2)))) (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 4)))) (.int 2)) (.int (-1))))),
     ("I2", (.app2 .mul (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "P4x" (.args [(.pow (.var "x") (.int 2))]))]) (.args [(.int 0)])) (.var "c")) (.var "e")) (.app2 .mul (.app2 .mul (.app2 .mul (.var "a") (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "P4x" (.args [(.pow (.var "x") (.int 2))]))]) (.args [(.int 4)]))) (.var "d")) (.app2 .root (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1)))) (.int 2)))) (.app2 .mul (.app2 .add (.app2 .mul (.app2 .mul (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "P4x" (.args [(.pow (.var "x") (.int 2))]))]) (.args [(.int 2)])) (.var "c")) (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "P4x" (.args [(.pow (.var "x") (.int 2))]))]) (.args [(.int 4)]))) (.app2 .add (.app2 .mul (.var "c") (.var "d")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "e")) (.app2 .root (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1)))) (.int 2)))))) (.pow (.var "x") (.int 2)))) (.pow (.app2 .mul (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 4)))) (.int 2))) (.int (-1)))))]
   independent := ["d", "e", "a", "c"]
-  conditions := [.ne (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "e") (.int 2)))) (.int 0),
-    .gt (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1)))) (.int 0),
-    .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "P4x" (.args [(.var "x")]))]) (.args []),
-    .eq (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "P4x" (.args [(.var "x")]))]) (.args [])) (.int 2),
-    .ne (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "P4x" (.args [(.var "x")]))]) (.args [(.int 2)])) (.int 0),
-    .ne (.var "d") (.int 0),
+  conditions := [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "P4x" (.args [(.var "x")]))]) (.args []),
+    .ge (.int 2) (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "P4x" (.args [(.var "x")]))]) (.args [])),
     .ne (.var "e") (.int 0),
+    .ne (.app2 .root (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1)))) (.int 2)) (.int 0),
     .ne (.var "a") (.int 0),
     .ne (.var "c") (.int 0)]
   priority := 202601
@@ -680,18 +672,11 @@ def listRule37 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .root (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1)))) (.int 2))) (.pow (.var "x") (.int 2)))) (.pow (.app2 .root (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 4)))) (.int 2)) (.int (-1))))),
     ("I2", (.app2 .mul (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "P4x" (.args [(.pow (.var "x") (.int 2))]))]) (.args [(.int 0)])) (.var "c")) (.var "e")) (.app2 .mul (.app2 .mul (.app2 .mul (.var "a") (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "P4x" (.args [(.pow (.var "x") (.int 2))]))]) (.args [(.int 4)]))) (.var "d")) (.app2 .root (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1)))) (.int 2)))) (.app2 .mul (.app2 .add (.app2 .mul (.app2 .mul (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "P4x" (.args [(.pow (.var "x") (.int 2))]))]) (.args [(.int 2)])) (.var "c")) (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "P4x" (.args [(.pow (.var "x") (.int 2))]))]) (.args [(.int 4)]))) (.app2 .add (.app2 .mul (.var "c") (.var "d")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "e")) (.app2 .root (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1)))) (.int 2)))))) (.pow (.var "x") (.int 2)))) (.pow (.app2 .mul (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.app2 .root (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 4)))) (.int 2))) (.int (-1)))))]
   independent := ["d", "e", "a", "b", "c"]
-  conditions := [.ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
-    .ne (.app2 .add (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "e"))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int 0),
-    .ne (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "e") (.int 2)))) (.int 0),
-    .gt (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1)))) (.int 0),
-    .ge (.int 0) (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))),
-    .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "P4x" (.args [(.var "x")]))]) (.args []),
-    .eq (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "P4x" (.args [(.var "x")]))]) (.args [])) (.int 2),
-    .ne (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "P4x" (.args [(.var "x")]))]) (.args [(.int 2)])) (.int 0),
-    .ne (.var "d") (.int 0),
+  conditions := [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "P4x" (.args [(.var "x")]))]) (.args []),
+    .ge (.int 2) (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "P4x" (.args [(.var "x")]))]) (.args [])),
     .ne (.var "e") (.int 0),
+    .ne (.app2 .root (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1)))) (.int 2)) (.int 0),
     .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
     .ne (.var "c") (.int 0)]
   priority := 202657
   description := "RUBI 1.2.2.7 #37"
@@ -709,14 +694,10 @@ def listRule38 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .root (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1)))) (.int 2))) (.pow (.var "x") (.int 2)))) (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 4)))) (.int 2)) (.int (-1))))),
     ("I2", (.app2 .mul (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "P4x" (.args [(.pow (.var "x") (.int 2))]))]) (.args [(.int 0)])) (.var "c")) (.var "e")) (.app2 .mul (.app2 .mul (.app2 .mul (.var "a") (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "P4x" (.args [(.pow (.var "x") (.int 2))]))]) (.args [(.int 4)]))) (.var "d")) (.app2 .root (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1)))) (.int 2)))) (.app2 .mul (.app2 .add (.app2 .mul (.app2 .mul (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "P4x" (.args [(.pow (.var "x") (.int 2))]))]) (.args [(.int 2)])) (.var "c")) (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "P4x" (.args [(.pow (.var "x") (.int 2))]))]) (.args [(.int 4)]))) (.app2 .add (.app2 .mul (.var "c") (.var "d")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "e")) (.app2 .root (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1)))) (.int 2)))))) (.pow (.var "x") (.int 2)))) (.pow (.app2 .mul (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 4)))) (.int 2))) (.int (-1)))))]
   independent := ["d", "e", "a", "c"]
-  conditions := [.ne (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int 0),
-    .ne (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "e") (.int 2)))) (.int 0),
-    .gt (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1)))) (.int 0),
-    .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "P4x" (.args [(.var "x")]))]) (.args []),
-    .eq (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "P4x" (.args [(.var "x")]))]) (.args [])) (.int 2),
-    .ne (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "P4x" (.args [(.var "x")]))]) (.args [(.int 2)])) (.int 0),
-    .ne (.var "d") (.int 0),
+  conditions := [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "P4x" (.args [(.var "x")]))]) (.args []),
+    .ge (.int 2) (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "P4x" (.args [(.var "x")]))]) (.args [])),
     .ne (.var "e") (.int 0),
+    .ne (.app2 .root (.app2 .mul (.var "c") (.pow (.var "a") (.int (-1)))) (.int 2)) (.int 0),
     .ne (.var "a") (.int 0),
     .ne (.var "c") (.int 0)]
   priority := 202658

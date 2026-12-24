@@ -5985,3 +5985,30 @@ integration.rubi_1_2_1_3_r131	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1,
 integration.rubi_1_2_1_3_r131	added	NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]	has no value	has no value	
 integration.rubi_1_2_1_3_r131	added	NeQ[d, 0]	has no value	has no value	
 integration.rubi_1_2_1_3_r131	*	-	sufficient	sufficient	
+integration.release4173_1_2_2_7_r25	all	LeQ[Expon[P4x, x], 2]; NeQ[e, 0]; NeQ[Rt[Multiply[c, Power[a, -1]], 2], 0]; NeQ[a, 0]; NeQ[c, 0]	-	-	The formula needs only that P4x is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_2_7_r25	follows	LeQ[Expon[P4x, x], 2]	yes	yes	P4x stands for the polynomial in x^2, and PolyQ[P4x, x^2, 2] says that its degree in x^2 is 2.
+integration.release4173_1_2_2_7_r25	*	-	sufficient	sufficient	
+integration.release4173_1_2_2_7_r26	all	LeQ[Expon[P4x, x], 2]; NeQ[e, 0]; NeQ[Rt[Multiply[c, Power[a, -1]], 2], 0]; NeQ[a, 0]; NeQ[c, 0]	-	-	The formula needs only that P4x is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_2_2_7_r26	follows	LeQ[Expon[P4x, x], 2]	yes	yes	P4x stands for the polynomial in x^2, and PolyQ[P4x, x^2, 2] says that its degree in x^2 is 2.
+integration.release4173_1_2_2_7_r26	*	-	sufficient	sufficient	
+integration.rubi_1_2_2_7_r37	all	LeQ[Expon[P4x, x], 2]; NeQ[e, 0]; NeQ[Rt[Multiply[c, Power[a, -1]], 2], 0]; NeQ[a, 0]; NeQ[c, 0]	-	-	The formula needs only that P4x is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_7_r37	follows	LeQ[Expon[P4x, x], 2]	yes	yes	P4x stands for the polynomial in x^2, and PolyQ[P4x, x^2, 2] says that its degree in x^2 is 2.
+integration.rubi_1_2_2_7_r37	*	-	sufficient	sufficient	
+integration.rubi_1_2_2_7_r38	all	LeQ[Expon[P4x, x], 2]; NeQ[e, 0]; NeQ[Rt[Multiply[c, Power[a, -1]], 2], 0]; NeQ[a, 0]; NeQ[c, 0]	-	-	The formula needs only that P4x is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_7_r38	follows	LeQ[Expon[P4x, x], 2]	yes	yes	P4x stands for the polynomial in x^2, and PolyQ[P4x, x^2, 2] says that its degree in x^2 is 2.
+integration.rubi_1_2_2_7_r38	*	-	sufficient	sufficient	
+integration.rubi_1_1_1_7_r21	all	-	-	-	The formula needs only that Px is a polynomial. RUBI's other tests only choose between rules.
+integration.rubi_1_1_1_7_r21	*	-	sufficient	sufficient	
+integration.rubi_1_1_1_7_r22	all	-	-	-	The formula needs only that Px is a polynomial. RUBI's other tests only choose between rules.
+integration.rubi_1_1_1_7_r22	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_13_r2	all	-	-	-	The formula needs only that Px is a polynomial. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_13_r2	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_13_r6	all	-	-	-	The formula needs only that Px is a polynomial. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_13_r6	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_14_r3	all	-	-	-	The formula needs only that Px is a polynomial. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_14_r3	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_8_p_r3	all	-	-	-	The formula needs only that Px is a polynomial. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_8_p_r3	*	-	sufficient	sufficient	
+integration.rubi_1_1_3_7_r32	all	LeQ[Expon[P2, x], 2]	-	-	The formula needs only that P2 is a polynomial. RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_7_r32	follows	LeQ[Expon[P2, x], 2]	yes	yes	PolyQ[P2, x, 2] says that the degree of P2 is 2.
+integration.rubi_1_1_3_7_r32	*	-	sufficient	sufficient	
