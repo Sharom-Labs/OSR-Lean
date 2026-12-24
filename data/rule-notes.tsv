@@ -6220,7 +6220,7 @@ integration.rubi_7_3_1_r31	=93	=13	=571	=494	=3360
 integration.rubi_7_3_1_r35	=572	=491	=3424
 integration.rubi_7_3_1_r43	=71	=13	=573	=491	=3182
 integration.rubi_7_3_1_r47	=74	=13	=574	=319	=3360
-integration.rubi_7_3_1_r5	=560	=71	=13	=37	=5175	=5451	=4532
+integration.rubi_7_3_1_r5	=560	=71	=13	=37	=5175	=5451	=4495
 integration.rubi_7_3_1_r51	=93	=13	=576	=319	=3360
 integration.rubi_7_3_1_r53	=93	=13	=577	=319	=3360
 integration.rubi_7_3_1_r65	=120	=13	=505	=506	=3421
@@ -6238,7 +6238,7 @@ integration.rubi_7_3_1_r9	=71	=13	=569	=491	=3182
 integration.rubi_7_3_1_r91	=71	=13	=585	=519	=3427
 integration.rubi_7_3_1_r95	=560	=13	=586	=516	=3426
 integration.rubi_7_3_2_r15	=13	=489	=1	=3300
-integration.rubi_7_3_2_r3	=560	=71	=13	=37	=5175	=5451	=4532
+integration.rubi_7_3_2_r3	=560	=71	=13	=37	=5175	=5451	=4495
 integration.rubi_7_3_2_r7	=120	=13	=588	=5175	=5448	=4531	=4532
 integration.rubi_7_3_3_r1	=71	=13	=569	=491	=3182
 integration.rubi_7_3_3_r13	=13	=492	=26	=3437
