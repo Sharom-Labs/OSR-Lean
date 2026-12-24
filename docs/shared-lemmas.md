@@ -91,6 +91,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`ExponentialRules.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ExponentialRules.lean) | Rules for `F ^ q(x)`, with and without a substitution. |
 | [`FactorReduction.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/FactorReduction.lean) | A factor with derivative zero in front of an integral. |
 | [`FactorSlope.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/FactorSlope.lean) | Locally constant factors of unknown functions. |
+| [`FractionalRoots.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/FractionalRoots.lean) | Substitutions with cube and fourth roots. |
 | [`FreeFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/FreeFactor.lean) | Rules with a free factor `ff[e, f]`, over ℝ. |
 | [`General.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/General.lean) | Lemmas used by several chapters: domains, derivatives, changes of variable, and integrand rewrites. |
 | [`GeneralRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/GeneralRoot.lean) | The substitution `y = u ^ (1/k)` for any base `u`. |
@@ -337,6 +338,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`C4/S4_1_1_1/RuleLemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/C4/S4_1_1_1/RuleLemmas.lean) | Section 4.1.1.1, about the statements of its rules: where rule 5 is defined. |
 | [`C4/S4_1_2/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/C4/S4_1_2/Lemmas.lean) | Section 4.1.2: the product `√(a + b sin) √(c + d sin)` where the radicands are proportional to conjugates. |
 | [`C4/S4_1_2_2/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/C4/S4_1_2_2/Lemmas.lean) | Section 4.1.2.2: changing the signs in a rule with two residual integrals. |
+| [`C4/S4_1_6/Lemmas/CosineSineSum.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/C4/S4_1_6/Lemmas/CosineSineSum.lean) | Section 4.1.6: the slopes of `a + b cos θ + c sin θ` and of its logarithm, with `θ = d + e x`. |
 | [`C4/S4_1_6/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/C4/S4_1_6/Lemmas.lean) | Section 4.1.6: sample values, and slopes that are not zero. |
 | [`C4/S4_3/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/C4/S4_3/Lemmas.lean) | Section 4.3: integer exponents, and squares of tangent and cotangent. |
 | [`C4/S4_3_2_1/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/C4/S4_3_2_1/Lemmas.lean) | Section 4.3.2.1: more integer exponents. |
