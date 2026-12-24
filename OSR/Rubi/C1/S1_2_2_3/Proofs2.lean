@@ -619,9 +619,9 @@ theorem rule44_linear [CharZero 𝕜] (L : Laws I P) :
     and_true, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
     Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
   generalize env "d" = d, env "e" = e, env "a" = a, env "b" = b, env "c" = c at *
-  obtain ⟨Hg1, -, ⟨H1, H2⟩, H3, H4, H5, H6, H7⟩ := hc
+  obtain ⟨H7, Hr1, -⟩ := hc
   obtain ⟨H8, H9⟩ := hF
-  refine ⟨⟨⟨H8, H9⟩, (L.root_of_pos _ Hg1).1, H8, H9⟩, ⟨⟨(L.root_of_pos _ Hg1).1,
+  refine ⟨⟨⟨H8, H9⟩, Hr1, H8, H9⟩, ⟨⟨Hr1,
       mul_ne_zero (by norm_num) (H7)⟩, mul_ne_zero (by norm_num) (H7)⟩, ?_⟩
   generalize I.root (b ^ 2 + -1 * 4 * a * c) 2 = X1 at *
   generalize I.root (a + b * x ^ 2 + c * x ^ 4) 2 = X2 at *
@@ -640,9 +640,9 @@ theorem rule46_linear [CharZero 𝕜] (L : Laws I P) :
     and_true, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
     Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
   generalize env "d" = d, env "e" = e, env "a" = a, env "b" = b, env "c" = c at *
-  obtain ⟨Hg1, -, ⟨H1, H2⟩, H3, H4, H5, H6, H7⟩ := hc
+  obtain ⟨H7, Hr1, -⟩ := hc
   obtain ⟨H8, H9⟩ := hF
-  refine ⟨⟨⟨H8, H9⟩, (L.root_of_pos _ Hg1).1, H8, H9⟩, ⟨⟨(L.root_of_pos _ Hg1).1,
+  refine ⟨⟨⟨H8, H9⟩, Hr1, H8, H9⟩, ⟨⟨Hr1,
       mul_ne_zero (by norm_num) (H7)⟩, mul_ne_zero (by norm_num) (H7)⟩, ?_⟩
   generalize I.root (b ^ 2 + -1 * 4 * a * c) 2 = X1 at *
   generalize I.root (a + b * x ^ 2 + c * x ^ 4) 2 = X2 at *

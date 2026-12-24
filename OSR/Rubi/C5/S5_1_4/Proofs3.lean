@@ -13,6 +13,7 @@ public import OSR.Registry
 public import OSR.Rubi.C5.S5_1_4.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.RootsOfRealSum
 
 @[expose] public section
 noncomputable section
@@ -187,7 +188,7 @@ section
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
 
-theorem rule59_linear [CharZero 𝕜] (L : NearLaws I P) :
+theorem rule59_linear [CharZero 𝕜] (L : NearLaws I P) (R : RealSumRoots I) :
     AntiderivRecHoldsF I P "x" rule59.conditions rule59.body rule59.result rule59.integrals := by
   refine L.linear (by decide) fun env hc x hF => ?_
   simp only [rule59, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
@@ -208,7 +209,7 @@ theorem rule59_linear [CharZero 𝕜] (L : NearLaws I P) :
     · exact absurd ⟨t, by push_cast at hj; linear_combination 2⁻¹ * hj⟩ hnj
     · exact ⟨t, by push_cast at hj; linear_combination 2⁻¹ * hj⟩
   have hw := L.lt_neg _ hg
-  have hdd := L.lt_mul _ _ hd hd
+  have hdd : I.lt 0 (d * d) := by rwa [← pow_two]
   have h4 : f + g * x = -(g * e⁻¹) * (d + -(e * x)) := by
     field_simp
     linear_combination hq1
@@ -218,9 +219,9 @@ theorem rule59_linear [CharZero 𝕜] (L : NearLaws I P) :
   obtain ⟨h6, h7, h8⟩ := L.scale _ _ q (.inr hw) h2
   have h9 := (L.shift (e := q) 1 (t - s) h1 rfl
     (by push_cast; linear_combination ht - hs) rfl).1
-  have h10 := L.conj (d + e * x) (d + -(e * x)) d d q (.inr ⟨hd, hd⟩) (by ring)
-  have h11 := h10.1.2 ⟨h9, h7⟩
-  have h12 := h10.2 h11
+  obtain ⟨h11, h12⟩ := R.pow_mul L.toLaws t ht (.inl (by
+    rw [show (d + e * x + (d + -(e * x))) ^ 2 = 2 ^ 2 * d ^ 2 by ring]
+    exact L.lt_mul _ _ (by rw [pow_two]; exact L.lt_mul _ _ (L.lt_ofNat 2) (L.lt_ofNat 2)) hd)) h9 h7
   rw [← h5] at h11 h12
   obtain ⟨h13, h14, h15⟩ := L.scale _ _ q (.inr hdd) h11
   have hw0 := (L.root_of_pos _ hw).2
@@ -242,11 +243,11 @@ theorem rule59_linear [CharZero 𝕜] (L : NearLaws I P) :
   field_simp
   linear_combination P.pow (h₀ * x) m * X5 * X3 * X1 * h12
 
-theorem rule59_fractional_real : rule59.HoldsF .real := rule59_linear NearLaws.real
+theorem rule59_fractional_real : rule59.HoldsF .real := rule59_linear NearLaws.real RealSumRoots.real
 
-theorem rule59_fractional_complex : rule59.HoldsF .complex := rule59_linear NearLaws.complex
+theorem rule59_fractional_complex : rule59.HoldsF .complex := rule59_linear NearLaws.complex RealSumRoots.complex
 
-theorem rule60_linear [CharZero 𝕜] (L : NearLaws I P) :
+theorem rule60_linear [CharZero 𝕜] (L : NearLaws I P) (R : RealSumRoots I) :
     AntiderivRecHoldsF I P "x" rule60.conditions rule60.body rule60.result rule60.integrals := by
   refine L.linear (by decide) fun env hc x hF => ?_
   simp only [rule60, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
@@ -267,7 +268,7 @@ theorem rule60_linear [CharZero 𝕜] (L : NearLaws I P) :
     · exact absurd ⟨t, by push_cast at hj; linear_combination 2⁻¹ * hj⟩ hnj
     · exact ⟨t, by push_cast at hj; linear_combination 2⁻¹ * hj⟩
   have hw := L.lt_neg _ hg
-  have hdd := L.lt_mul _ _ hd hd
+  have hdd : I.lt 0 (d * d) := by rwa [← pow_two]
   have h4 : f + g * x = -(g * e⁻¹) * (d + -(e * x)) := by
     field_simp
     linear_combination hq1
@@ -277,9 +278,9 @@ theorem rule60_linear [CharZero 𝕜] (L : NearLaws I P) :
   obtain ⟨h6, h7, h8⟩ := L.scale _ _ q (.inr hw) h2
   have h9 := (L.shift (e := q) 1 (t - s) h1 rfl
     (by push_cast; linear_combination ht - hs) rfl).1
-  have h10 := L.conj (d + e * x) (d + -(e * x)) d d q (.inr ⟨hd, hd⟩) (by ring)
-  have h11 := h10.1.2 ⟨h9, h7⟩
-  have h12 := h10.2 h11
+  obtain ⟨h11, h12⟩ := R.pow_mul L.toLaws t ht (.inl (by
+    rw [show (d + e * x + (d + -(e * x))) ^ 2 = 2 ^ 2 * d ^ 2 by ring]
+    exact L.lt_mul _ _ (by rw [pow_two]; exact L.lt_mul _ _ (L.lt_ofNat 2) (L.lt_ofNat 2)) hd)) h9 h7
   rw [← h5] at h11 h12
   obtain ⟨h13, h14, h15⟩ := L.scale _ _ q (.inr hdd) h11
   have hw0 := (L.root_of_pos _ hw).2
@@ -301,9 +302,9 @@ theorem rule60_linear [CharZero 𝕜] (L : NearLaws I P) :
   field_simp
   linear_combination P.pow (h₀ * x) m * X5 * X3 * X1 * h12
 
-theorem rule60_fractional_real : rule60.HoldsF .real := rule60_linear NearLaws.real
+theorem rule60_fractional_real : rule60.HoldsF .real := rule60_linear NearLaws.real RealSumRoots.real
 
-theorem rule60_fractional_complex : rule60.HoldsF .complex := rule60_linear NearLaws.complex
+theorem rule60_fractional_complex : rule60.HoldsF .complex := rule60_linear NearLaws.complex RealSumRoots.complex
 
 end
 

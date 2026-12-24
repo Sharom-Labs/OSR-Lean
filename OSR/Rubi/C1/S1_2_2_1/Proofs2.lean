@@ -19,6 +19,7 @@ public import OSR.Rubi.C1.S1_2_2_1.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Rule
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.RootsOfRealSum
 public import OSR.Toolkit.Algebraic
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
@@ -425,7 +426,7 @@ section
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
 
-theorem rule33_linear [CharZero 𝕜] (L : NearLaws I P) :
+theorem rule33_linear [CharZero 𝕜] (L : NearLaws I P) (R : RealSumRoots I) :
     AntiderivRecHoldsF I P "x" rule33.conditions rule33.body rule33.result rule33.integrals := by
   refine L.linear (by decide) fun env hc x hF => ?_
   simp only [rule33, Conds, CondVal, Doms, Dom, val, withHoles, String.reduceEq, ne_eq,
@@ -436,15 +437,16 @@ theorem rule33_linear [CharZero 𝕜] (L : NearLaws I P) :
   obtain ⟨hQ, hc0, -⟩ := hc
   obtain ⟨h1, h0⟩ := hF
   have hY := L.of_root_ne h1 h0
-  have hQ1 := L.root_lt _ hQ
-  have hQ2 := L.root_sq _ (L.root_of_pos _ hQ).1
+  have hQ3 : I.rootDefined (b ^ 2 + -1 * 4 * a * c) 2 := hQ.elim (fun h => (L.root_of_pos _ h).1) fun h => h ▸ L.root_zero
+  have hQ2 := L.root_sq _ hQ3
+  have hQ1 : I.lt 0 (I.root (b ^ 2 + -1 * 4 * a * c) 2) ∨ I.root (b ^ 2 + -1 * 4 * a * c) 2 = 0 :=
+    hQ.imp (L.root_lt _) fun h => pow_eq_zero_iff two_ne_zero |>.1 (hQ2.trans h)
   have hs : I.lt 0 (-1 * c) := by
     rw [neg_one_mul]
     exact L.lt_neg _ hc0
   have hS1 := L.root_lt _ hs
   have hS2 := L.root_sq _ (L.root_of_pos _ hs).1
   have hS3 := (L.root_of_pos _ hs).1
-  have hQ3 := (L.root_of_pos _ hQ).1
   generalize I.root (b ^ 2 + -1 * 4 * a * c) 2 = Q at *
   generalize I.root (-1 * c) 2 = S at *
   have h2S : I.lt 0 (2 * S) := L.lt_mul _ _ (L.lt_ofNat 2) hS1
@@ -458,19 +460,20 @@ theorem rule33_linear [CharZero 𝕜] (L : NearLaws I P) :
   obtain ⟨-, h7⟩ := L.root_scale _ _ hE h6
   rw [L.root_mul_self h2S] at h7
   rw [← h4] at h6 h7
-  have h8 := L.root_conj (b + Q + 2 * c * x ^ 2) (-1 * b + Q + -1 * 2 * c * x ^ 2) Q Q hQ1 hQ1
-    (by ring)
-  obtain ⟨h9, h10⟩ := h8.1.1 h6
-  rw [h8.2 h6] at h7
+  have hs2 : b + Q + 2 * c * x ^ 2 + (-1 * b + Q + -1 * 2 * c * x ^ 2) = 2 * Q := by ring
+  obtain ⟨h9, h10, h8⟩ := R.split (b + Q + 2 * c * x ^ 2) (-1 * b + Q + -1 * 2 * c * x ^ 2)
+    (by rw [hs2]; exact hQ1.imp (L.lt_mul _ _ (L.lt_ofNat 2)) fun h => by rw [h, mul_zero]) h6
+    (by rw [h7]; exact mul_ne_zero (L.root_of_pos _ h2S).2 h0)
+  rw [h8] at h7
   have h11 := (L.root_of_pos _ h2S).2
   have h13 := (L.root_of_pos _ hS1).2
   have h12 := mul_ne_zero h11 h0
   rw [h7]
   exact ⟨⟨⟨⟨hQ3, h9⟩, hQ3, h10⟩, h12⟩, hS3, by field_simp⟩
 
-theorem rule33_fractional_real : rule33.HoldsF .real := rule33_linear NearLaws.real
+theorem rule33_fractional_real : rule33.HoldsF .real := rule33_linear NearLaws.real RealSumRoots.real
 
-theorem rule33_fractional_complex : rule33.HoldsF .complex := rule33_linear NearLaws.complex
+theorem rule33_fractional_complex : rule33.HoldsF .complex := rule33_linear NearLaws.complex RealSumRoots.complex
 
 end
 

@@ -1,5 +1,6 @@
 module
 
+public import OSR.Rubi.C8.S8_9.Proofs1
 public import OSR.Rubi.C8.S8_3.Lemmas
 public import OSR.Rubi.C8.S8_6.Lemmas
 public import OSR.Rubi.C8.S8_9.Lemmas
@@ -176,7 +177,8 @@ theorem rule23_v2fractional_real : CRule.HoldsFX rule23.heads rule23 .real :=
 
 /-- RUBI 8.9 #24, in any interpretation with these laws. -/
 theorem rule24_holdsF [CharZero 𝕜] (K : PowerCalc I P) (A : PowerAlg I P) (C : FunCalc I) (R :
-    PowerInv I P) (Q : RootCalc I) (S : SignCalc I) (hEi : IsErfi I GEi) (wc : ProductLogCalc I W D)
+    PowerInv I P) (pm : ∀ u, I.rootDefined u 2 → I.rootDefined (I.pi * u) 2 ∧
+      I.root (I.pi * u) 2 = I.root I.pi 2 * I.root u 2) (Q : RootCalc I) (S : SignCalc I) (hEi : IsErfi I GEi) (wc : ProductLogCalc I W D)
     :
     AntiderivHoldsUnderF I P "x" rule24.conditions rule24.body rule24.result := by
   intro env hcs t hF
@@ -196,7 +198,8 @@ theorem rule24_holdsF [CharZero 𝕜] (K : PowerCalc I P) (A : PowerAlg I P) (C 
   have hk : n⁻¹ = -(k : 𝕜) := by rw [hj]; push_cast; rfl
   have hp : p = k + 2⁻¹ := by rw [‹p = _›, hk]; ring
   obtain ⟨κ, hκe⟩ : ∃ κ, κ = c * n := ⟨_, rfl⟩
-  have hκ : I.lt 0 κ := by rw [hκe]; exact ‹I.lt 0 (c * n)›
+  have hq3 : I.rootDefined κ 2 := by rw [hκe]; exact ‹I.rootDefined (c * n) 2›
+  have hq4 : I.root κ 2 ≠ 0 := by rw [hκe]; exact ‹¬I.root (c * n) 2 = 0›
   have hnk : n * k = -1 := by 
     have h := mul_inv_cancel₀ hn0
     rw [hk] at h
@@ -206,8 +209,7 @@ theorem rule24_holdsF [CharZero 𝕜] (K : PowerCalc I P) (A : PowerAlg I P) (C 
   have hr : ∀ᶠ x in 𝓝 t, I.rootDefined (c * W (a * P.pow x n)) 2 :=
     hcW.mono fun x h => (R.half _ _ h).1
   have h0 : t ≠ 0 := K.ne_zero _ _ hn.self_of_nhds
-  obtain ⟨hq1, hq2⟩ := Q.pi_mul _ hκ
-  obtain ⟨hq3, hq4⟩ := Q.pos _ hκ
+  obtain ⟨hq1, hq2⟩ := pm _ hq3
   have hq5 := Q.sq _ hq3
   have hT := (A.mul_int _ _ k hn.self_of_nhds).2
   rw [hnk, K.pow_neg_one] at hT
@@ -247,7 +249,7 @@ theorem rule24_holdsF [CharZero 𝕜] (K : PowerCalc I P) (A : PowerAlg I P) (C 
 theorem rule24_v2fractional_real : CRule.HoldsFX rule24.heads rule24 .real :=
   ⟨by simp [Supported, rule24.heads, Heads.erfi, Heads.productLog],
     fun E hE => rule24_holdsF (PowerCalc.realWith E) (PowerAlg.realWith E) (FunCalc.realWith E)
-        (PowerInv.real E) (RootCalc.real E) (SignCalc.real E)
+        (PowerInv.real E) (root_pi_mul_real E) (RootCalc.real E) (SignCalc.real E)
       (IsErfi.real (by simp [rule24.heads]) hE) (ProductLogCalc.real (hE.single (by simp
           [rule24.heads])))⟩
 
@@ -255,13 +257,14 @@ theorem rule24_v2fractional_real : CRule.HoldsFX rule24.heads rule24 .real :=
 theorem rule24_v2fractional_complex : CRule.HoldsFX rule24.heads rule24 .complex :=
   ⟨by simp [Supported, rule24.heads, Heads.erfi, Heads.productLog],
     fun E hE => rule24_holdsF (PowerCalc.complexWith E) (PowerAlg.complexWith E)
-        (FunCalc.complexWith E) (PowerInv.complex E) (RootCalc.complex E) (SignCalc.complex E)
+        (FunCalc.complexWith E) (PowerInv.complex E) (root_pi_mul_complex E) (RootCalc.complex E) (SignCalc.complex E)
       (IsErfi.complex (by simp [rule24.heads]) hE) (ProductLogCalc.complex (hE.single (by simp
           [rule24.heads])))⟩
 
 /-- RUBI 8.9 #25, in any interpretation with these laws. -/
 theorem rule25_holdsF [CharZero 𝕜] (K : PowerCalc I P) (A : PowerAlg I P) (C : FunCalc I) (R :
-    PowerInv I P) (Q : RootCalc I) (S : SignCalc I) (hE : IsErf I GE) (wc : ProductLogCalc I W D) :
+    PowerInv I P) (pm : ∀ u, I.rootDefined u 2 → I.rootDefined (I.pi * u) 2 ∧
+      I.root (I.pi * u) 2 = I.root I.pi 2 * I.root u 2) (Q : RootCalc I) (S : SignCalc I) (hE : IsErf I GE) (wc : ProductLogCalc I W D) :
     AntiderivHoldsUnderF I P "x" rule25.conditions rule25.body rule25.result := by
   intro env hcs t hF
   simp [rule25, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, hE.head, hE.dom, wc.head,
@@ -280,7 +283,8 @@ theorem rule25_holdsF [CharZero 𝕜] (K : PowerCalc I P) (A : PowerAlg I P) (C 
   have hk : n⁻¹ = -(k : 𝕜) := by rw [hj]; push_cast; rfl
   have hp : p = k + 2⁻¹ := by rw [‹p = _›, hk]; ring
   obtain ⟨κ, hκe⟩ : ∃ κ, κ = -(c * n) := ⟨_, rfl⟩
-  have hκ : I.lt 0 κ := by rw [hκe]; exact Q.neg_pos _ ‹I.lt (c * n) 0›
+  have hq3 : I.rootDefined κ 2 := by rw [hκe]; exact ‹I.rootDefined (-(c * n)) 2›
+  have hq4 : I.root κ 2 ≠ 0 := by rw [hκe]; exact ‹¬I.root (-(c * n)) 2 = 0›
   have hnk : n * k = -1 := by 
     have h := mul_inv_cancel₀ hn0
     rw [hk] at h
@@ -290,8 +294,7 @@ theorem rule25_holdsF [CharZero 𝕜] (K : PowerCalc I P) (A : PowerAlg I P) (C 
   have hr : ∀ᶠ x in 𝓝 t, I.rootDefined (c * W (a * P.pow x n)) 2 :=
     hcW.mono fun x h => (R.half _ _ h).1
   have h0 : t ≠ 0 := K.ne_zero _ _ hn.self_of_nhds
-  obtain ⟨hq1, hq2⟩ := Q.pi_mul _ hκ
-  obtain ⟨hq3, hq4⟩ := Q.pos _ hκ
+  obtain ⟨hq1, hq2⟩ := pm _ hq3
   have hq5 := Q.sq _ hq3
   have hT := (A.mul_int _ _ k hn.self_of_nhds).2
   rw [hnk, K.pow_neg_one] at hT
@@ -331,7 +334,7 @@ theorem rule25_holdsF [CharZero 𝕜] (K : PowerCalc I P) (A : PowerAlg I P) (C 
 theorem rule25_v2fractional_real : CRule.HoldsFX rule25.heads rule25 .real :=
   ⟨by simp [Supported, rule25.heads, Heads.erf, Heads.productLog],
     fun E hE => rule25_holdsF (PowerCalc.realWith E) (PowerAlg.realWith E) (FunCalc.realWith E)
-        (PowerInv.real E) (RootCalc.real E) (SignCalc.real E)
+        (PowerInv.real E) (root_pi_mul_real E) (RootCalc.real E) (SignCalc.real E)
       (IsErf.real (by simp [rule25.heads]) hE) (ProductLogCalc.real (hE.single (by simp
           [rule25.heads])))⟩
 
@@ -339,7 +342,7 @@ theorem rule25_v2fractional_real : CRule.HoldsFX rule25.heads rule25 .real :=
 theorem rule25_v2fractional_complex : CRule.HoldsFX rule25.heads rule25 .complex :=
   ⟨by simp [Supported, rule25.heads, Heads.erf, Heads.productLog],
     fun E hE => rule25_holdsF (PowerCalc.complexWith E) (PowerAlg.complexWith E)
-        (FunCalc.complexWith E) (PowerInv.complex E) (RootCalc.complex E) (SignCalc.complex E)
+        (FunCalc.complexWith E) (PowerInv.complex E) (root_pi_mul_complex E) (RootCalc.complex E) (SignCalc.complex E)
       (IsErf.complex (by simp [rule25.heads]) hE) (ProductLogCalc.complex (hE.single (by simp
           [rule25.heads])))⟩
 
@@ -513,7 +516,8 @@ theorem rule37_v2fractional_real : CRule.HoldsFX rule37.heads rule37 .real :=
 
 /-- RUBI 8.9 #38, in any interpretation with these laws. -/
 theorem rule38_holdsF [CharZero 𝕜] (K : PowerCalc I P) (A : PowerAlg I P) (C : FunCalc I) (R :
-    PowerInv I P) (Q : RootCalc I) (S : SignCalc I) (hE : IsErf I GE) (wc : ProductLogCalc I W D) :
+    PowerInv I P) (pm : ∀ u, I.rootDefined u 2 → I.rootDefined (I.pi * u) 2 ∧
+      I.root (I.pi * u) 2 = I.root I.pi 2 * I.root u 2) (Q : RootCalc I) (S : SignCalc I) (hE : IsErf I GE) (wc : ProductLogCalc I W D) :
     AntiderivHoldsUnderF I P "x" rule38.conditions rule38.body rule38.result := by
   intro env hcs t hF
   simp [rule38, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, hE.head, hE.dom, wc.head,
@@ -531,16 +535,16 @@ theorem rule38_holdsF [CharZero 𝕜] (K : PowerCalc I P) (A : PowerAlg I P) (C 
   have hp : p = k + 2⁻¹ := by rw [← hk]; ring
   have hmn : m + n * k = -1 := hk ▸ ‹m + n * (p + -2⁻¹) = -1›
   obtain ⟨κ, hκe⟩ : ∃ κ, κ = c * (k : 𝕜)⁻¹ := ⟨_, rfl⟩
-  have hκ : I.lt 0 κ := by rw [hκe]; exact hk ▸ ‹I.lt 0 (c * (p + -2⁻¹)⁻¹)›
+  have hq3 : I.rootDefined κ 2 := by rw [hκe]; exact hk ▸ ‹I.rootDefined (c * (p + -2⁻¹)⁻¹) 2›
+  have hq4 : I.root κ 2 ≠ 0 := by rw [hκe]; exact hk ▸ ‹¬I.root (c * (p + -2⁻¹)⁻¹) 2 = 0›
   have hk0 : (k : 𝕜) ≠ 0 := fun h => by
-    exact Q.ne_of_pos hκ (by rw [hκe, h]; simp)
+    exact hq4 (pow_eq_zero_iff two_ne_zero |>.1 ((Q.sq _ hq3).trans (by rw [hκe, h]; simp)))
   have hκp : I.pi * c * (k : 𝕜)⁻¹ = I.pi * κ := by rw [hκe]; ring
   subst hp
   have hr : ∀ᶠ x in 𝓝 t, I.rootDefined (c * W (a * P.pow x n)) 2 :=
     hcW.mono fun x h => (R.half _ _ h).1
   have h0 : t ≠ 0 := K.ne_zero _ _ hn.self_of_nhds
-  obtain ⟨hq1, hq2⟩ := Q.pi_mul _ hκ
-  obtain ⟨hq3, hq4⟩ := Q.pos _ hκ
+  obtain ⟨hq1, hq2⟩ := pm _ hq3
   have hq5 := Q.sq _ hq3
   have hT := (A.mul_int _ _ k hn.self_of_nhds).2
   have hm := (A.add t m (n * k) (‹∀ᶠ x in 𝓝 t, P.powDefined x m›).self_of_nhds
@@ -582,7 +586,7 @@ theorem rule38_holdsF [CharZero 𝕜] (K : PowerCalc I P) (A : PowerAlg I P) (C 
 theorem rule38_v2fractional_real : CRule.HoldsFX rule38.heads rule38 .real :=
   ⟨by simp [Supported, rule38.heads, Heads.erf, Heads.productLog],
     fun E hE => rule38_holdsF (PowerCalc.realWith E) (PowerAlg.realWith E) (FunCalc.realWith E)
-        (PowerInv.real E) (RootCalc.real E) (SignCalc.real E)
+        (PowerInv.real E) (root_pi_mul_real E) (RootCalc.real E) (SignCalc.real E)
       (IsErf.real (by simp [rule38.heads]) hE) (ProductLogCalc.real (hE.single (by simp
           [rule38.heads])))⟩
 
@@ -590,13 +594,14 @@ theorem rule38_v2fractional_real : CRule.HoldsFX rule38.heads rule38 .real :=
 theorem rule38_v2fractional_complex : CRule.HoldsFX rule38.heads rule38 .complex :=
   ⟨by simp [Supported, rule38.heads, Heads.erf, Heads.productLog],
     fun E hE => rule38_holdsF (PowerCalc.complexWith E) (PowerAlg.complexWith E)
-        (FunCalc.complexWith E) (PowerInv.complex E) (RootCalc.complex E) (SignCalc.complex E)
+        (FunCalc.complexWith E) (PowerInv.complex E) (root_pi_mul_complex E) (RootCalc.complex E) (SignCalc.complex E)
       (IsErf.complex (by simp [rule38.heads]) hE) (ProductLogCalc.complex (hE.single (by simp
           [rule38.heads])))⟩
 
 /-- RUBI 8.9 #39, in any interpretation with these laws. -/
 theorem rule39_holdsF [CharZero 𝕜] (K : PowerCalc I P) (A : PowerAlg I P) (C : FunCalc I) (R :
-    PowerInv I P) (Q : RootCalc I) (S : SignCalc I) (hEi : IsErfi I GEi) (wc : ProductLogCalc I W D)
+    PowerInv I P) (pm : ∀ u, I.rootDefined u 2 → I.rootDefined (I.pi * u) 2 ∧
+      I.root (I.pi * u) 2 = I.root I.pi 2 * I.root u 2) (Q : RootCalc I) (S : SignCalc I) (hEi : IsErfi I GEi) (wc : ProductLogCalc I W D)
     :
     AntiderivHoldsUnderF I P "x" rule39.conditions rule39.body rule39.result := by
   intro env hcs t hF
@@ -615,16 +620,16 @@ theorem rule39_holdsF [CharZero 𝕜] (K : PowerCalc I P) (A : PowerAlg I P) (C 
   have hp : p = k + 2⁻¹ := by rw [← hk]; ring
   have hmn : m + n * k = -1 := hk ▸ ‹m + n * (p + -2⁻¹) = -1›
   obtain ⟨κ, hκe⟩ : ∃ κ, κ = -(c * (k : 𝕜)⁻¹) := ⟨_, rfl⟩
-  have hκ : I.lt 0 κ := by rw [hκe]; exact Q.neg_pos _ (hk ▸ ‹I.lt (c * (p + -2⁻¹)⁻¹) 0›)
+  have hq3 : I.rootDefined κ 2 := by rw [hκe]; exact hk ▸ ‹I.rootDefined (-(c * (p + -2⁻¹)⁻¹)) 2›
+  have hq4 : I.root κ 2 ≠ 0 := by rw [hκe]; exact hk ▸ ‹¬I.root (-(c * (p + -2⁻¹)⁻¹)) 2 = 0›
   have hk0 : (k : 𝕜) ≠ 0 := fun h => by
-    exact Q.ne_of_pos hκ (by rw [hκe, h]; simp)
+    exact hq4 (pow_eq_zero_iff two_ne_zero |>.1 ((Q.sq _ hq3).trans (by rw [hκe, h]; simp)))
   have hκp : -(I.pi * c * (k : 𝕜)⁻¹) = I.pi * κ := by rw [hκe]; ring
   subst hp
   have hr : ∀ᶠ x in 𝓝 t, I.rootDefined (c * W (a * P.pow x n)) 2 :=
     hcW.mono fun x h => (R.half _ _ h).1
   have h0 : t ≠ 0 := K.ne_zero _ _ hn.self_of_nhds
-  obtain ⟨hq1, hq2⟩ := Q.pi_mul _ hκ
-  obtain ⟨hq3, hq4⟩ := Q.pos _ hκ
+  obtain ⟨hq1, hq2⟩ := pm _ hq3
   have hq5 := Q.sq _ hq3
   have hT := (A.mul_int _ _ k hn.self_of_nhds).2
   have hm := (A.add t m (n * k) (‹∀ᶠ x in 𝓝 t, P.powDefined x m›).self_of_nhds
@@ -666,7 +671,7 @@ theorem rule39_holdsF [CharZero 𝕜] (K : PowerCalc I P) (A : PowerAlg I P) (C 
 theorem rule39_v2fractional_real : CRule.HoldsFX rule39.heads rule39 .real :=
   ⟨by simp [Supported, rule39.heads, Heads.erfi, Heads.productLog],
     fun E hE => rule39_holdsF (PowerCalc.realWith E) (PowerAlg.realWith E) (FunCalc.realWith E)
-        (PowerInv.real E) (RootCalc.real E) (SignCalc.real E)
+        (PowerInv.real E) (root_pi_mul_real E) (RootCalc.real E) (SignCalc.real E)
       (IsErfi.real (by simp [rule39.heads]) hE) (ProductLogCalc.real (hE.single (by simp
           [rule39.heads])))⟩
 
@@ -674,7 +679,7 @@ theorem rule39_v2fractional_real : CRule.HoldsFX rule39.heads rule39 .real :=
 theorem rule39_v2fractional_complex : CRule.HoldsFX rule39.heads rule39 .complex :=
   ⟨by simp [Supported, rule39.heads, Heads.erfi, Heads.productLog],
     fun E hE => rule39_holdsF (PowerCalc.complexWith E) (PowerAlg.complexWith E)
-        (FunCalc.complexWith E) (PowerInv.complex E) (RootCalc.complex E) (SignCalc.complex E)
+        (FunCalc.complexWith E) (PowerInv.complex E) (root_pi_mul_complex E) (RootCalc.complex E) (SignCalc.complex E)
       (IsErfi.complex (by simp [rule39.heads]) hE) (ProductLogCalc.complex (hE.single (by simp
           [rule39.heads])))⟩
 
