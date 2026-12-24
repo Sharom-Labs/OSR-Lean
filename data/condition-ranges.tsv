@@ -5726,3 +5726,64 @@ integration.rubi_1_1_1_5_r6	*	-	sufficient	sufficient
 integration.rubi_1_1_1_5_r7	all	NeQ[Add[m, 1], 0]; NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]	-	-	The formula needs only that Px is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
 integration.rubi_1_1_1_5_r7	added	NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]	has no value	has no value	
 integration.rubi_1_1_1_5_r7	*	-	sufficient	sufficient	
+integration.rubi_1_1_1_6_r5	all	NeQ[Add[m, 1], 0]; NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; NeQ[Add[Multiply[b, e], Multiply[-1, a, f]], 0]	-	-	The formula needs only that Px is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_1_6_r5	added	NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]	has no value	has no value	
+integration.rubi_1_1_1_6_r5	added	NeQ[Add[Multiply[b, e], Multiply[-1, a, f]], 0]	has no value	has no value	
+integration.rubi_1_1_1_6_r5	*	-	sufficient	sufficient	
+integration.rubi_1_1_1_6_r6	all	NeQ[Add[m, 1], 0]; NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; NeQ[Add[Multiply[b, e], Multiply[-1, a, f]], 0]	-	-	The formula needs only that Px is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_1_6_r6	added	NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]	has no value	has no value	
+integration.rubi_1_1_1_6_r6	added	NeQ[Add[Multiply[b, e], Multiply[-1, a, f]], 0]	has no value	has no value	
+integration.rubi_1_1_1_6_r6	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_10_r5	all	NeQ[a, 0]; NeQ[b, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only that Pq is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_10_r5	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_11_r5	all	NeQ[a, 0]; NeQ[b, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only that Pq is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_11_r5	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_11_r7	all	NeQ[a, 0]; NeQ[c, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only that Pq is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_11_r7	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_11_r8	all	NeQ[a, 0]; NeQ[c, 0]; NeQ[Add[m, 1], 0]	-	-	The formula needs only that Pq is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_11_r8	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_12_r5	all	EqQ[Add[Multiply[b, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; NeQ[a, 0]; NeQ[e, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only that Pq is a polynomial, denominators that are not 0, and the relation between the coefficients. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_12_r5	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_12_r10	all	NeQ[a, 0]; NeQ[b, 0]; NeQ[Add[p, 1], 0]	-	-	The formula needs only that Pq is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_12_r10	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_12_r12	all	NeQ[a, 0]; NeQ[Add[p, 1], 0]; NeQ[Add[Multiply[b, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]	-	-	The formula needs only that Pq is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_12_r12	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_12_r13	all	NeQ[Add[m, 1], 0]; NeQ[Add[Multiply[b, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]	-	-	The formula needs only that Pq is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_12_r13	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_6_p_r4	all	NeQ[Add[p, 1], 0]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]	-	-	The formula needs only that Pq is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_6_p_r4	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_7_p_r21	all	NeQ[Add[p, 1], 0]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]	-	-	The formula needs only that Pq is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_7_p_r21	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_7_p_r25	all	NeQ[Add[p, 1], 0]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]	-	-	The formula needs only that Pq is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_7_p_r25	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_7_p_r27	all	NeQ[Add[m, 1], 0]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]	-	-	The formula needs only that Pq is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_7_p_r27	*	-	sufficient	sufficient	
+integration.release4173_1_1_1_5_r7	all	NeQ[d, 0]; NeQ[b, 0]; NeQ[Add[m, n, Expon[Px, x], 1], 0]	-	-	The formula needs only that Px is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_1_1_5_r7	*	-	sufficient	sufficient	
+integration.rubi_1_1_1_5_r8	all	NeQ[d, 0]; NeQ[b, 0]; NeQ[Add[m, n, Expon[Px, x], 1], 0]	-	-	The formula needs only that Px is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_1_5_r8	*	-	sufficient	sufficient	
+integration.rubi_1_1_1_6_r7	all	NeQ[d, 0]; NeQ[f, 0]; NeQ[b, 0]; NeQ[Add[m, n, p, Expon[Px, x], 1], 0]	-	-	The formula needs only that Px is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_1_6_r7	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_11_r10	all	NeQ[b, 0]; NeQ[c, 0]; NeQ[Add[m, Expon[Pq, x], Multiply[2, p], 1], 0]	-	-	The formula needs only that Pq is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_11_r10	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_12_r7	all	EqQ[Add[Multiply[b, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; NeQ[b, 0]; NeQ[e, 0]; NeQ[Add[m, Expon[Pq, x], Multiply[2, p], 1], 0]	-	-	The formula needs only that Pq is a polynomial, denominators that are not 0, and the relation between the coefficients. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_12_r7	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_12_r14	all	NeQ[b, 0]; NeQ[e, 0]; NeQ[Add[m, Expon[Pq, x], Multiply[2, p], 1], 0]	-	-	The formula needs only that Pq is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_12_r14	*	-	sufficient	sufficient	
+integration.rubi_1_1_3_8_r25	all	NeQ[b, 0]; NeQ[c, 0]; NeQ[Add[m, Expon[Pq, x], Multiply[n, p], 1], 0]	-	-	The formula needs only that Pq is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_8_r25	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_7_p_r15	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[c, 0]; NeQ[e, 0]; NeQ[Add[m, Expon[Pq, x], Multiply[2, p], 1], 0]	-	-	The formula needs only that Pq is a polynomial, denominators that are not 0, and the relation between the coefficients. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_7_p_r15	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_7_p_r29	all	NeQ[c, 0]; NeQ[e, 0]; NeQ[Add[m, Expon[Pq, x], Multiply[2, p], 1], 0]	-	-	The formula needs only that Pq is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_7_p_r29	*	-	sufficient	sufficient	
+integration.rubi_1_1_3_7_r44	all	NeQ[b, 0]; NeQ[Add[Expon[Pq, x], Multiply[n, p], 1], 0]	-	-	The formula needs only that Pq is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_7_r44	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_11_r9	all	NeQ[c, 0]; NeQ[Coeff[Pq, x, Expon[Pq, x]], 0]	-	-	The formula needs only that Pq is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_11_r9	*	-	sufficient	sufficient	
+integration.rubi_1_1_2_12_r15	all	NeQ[e, 0]; NeQ[Coeff[Pq, x, Expon[Pq, x]], 0]	-	-	The formula needs only that Pq is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_12_r15	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_7_p_r31	all	NeQ[e, 0]; NeQ[Coeff[Pq, x, Expon[Pq, x]], 0]	-	-	The formula needs only that Pq is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_7_p_r31	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_7_p_r11	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[e, 0]; NeQ[Add[p, 1], 0]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[d, 0]	-	-	The formula needs only that Pq is a polynomial, denominators that are not 0, and the relation between the coefficients. RUBI's other tests only choose between rules. If d = 0, then a = 0, and RUBI's divisor a e + c d x is 0.
+integration.rubi_1_2_1_7_p_r11	added	NeQ[d, 0]	has no value	has no value	
+integration.rubi_1_2_1_7_p_r11	*	-	sufficient	sufficient	
