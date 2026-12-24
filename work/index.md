@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `663aba8b`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `646fc78a`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -26,8 +26,7 @@ Generated from the status at `663aba8b`. One row per unit of work (a `Proofs<k>`
 | [C1.S1_1_1_6.Proofs](units/C1.S1_1_1_6.Proofs.md) | 1.1.1.6 P(x) (a+b x)^m (c+d x)^n (e+f x)^p | 3 | 0 / 0 / 3 | open |
 | [C1.S1_1_1_7.Proofs](units/C1.S1_1_1_7.Proofs.md) | 1.1.1.7 P(x) (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q | 1 | 0 / 0 / 1 | open |
 | [C1.S1_1_1_7.Proofs2](units/C1.S1_1_1_7.Proofs2.md) | 1.1.1.7 P(x) (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q | 2 | 0 / 0 / 2 | open |
-| [C1.S1_1_2_1.Proofs1](units/C1.S1_1_2_1.Proofs1.md) | 1.1.2.1 (a+b x^2)^p | 10 | 8 / 1 / 1 | open |
-| [C1.S1_1_2_1.Proofs2](units/C1.S1_1_2_1.Proofs2.md) | 1.1.2.1 (a+b x^2)^p | 4 | 0 / 3 / 1 | open |
+| [C1.S1_1_2_1.Proofs2](units/C1.S1_1_2_1.Proofs2.md) | 1.1.2.1 (a+b x^2)^p | 4 | 0 / 4 / 0 | open |
 | [C1.S1_1_2_10.Proofs](units/C1.S1_1_2_10.Proofs.md) | 1.1.2.10 P(x) (a+b x^2)^p | 2 | 0 / 0 / 2 | open |
 | [C1.S1_1_2_10.Proofs2](units/C1.S1_1_2_10.Proofs2.md) | 1.1.2.10 P(x) (a+b x^2)^p | 1 | 0 / 0 / 1 | open |
 | [C1.S1_1_2_11.Proofs](units/C1.S1_1_2_11.Proofs.md) | 1.1.2.11 P(x) (c x)^m (a+b x^2)^p | 6 | 0 / 1 / 5 | open |

@@ -130,22 +130,6 @@ conditions: {FreeQ[{b, c}, x]}
 result:     Add[Multiply[Log[x], Power[b, -1]], Multiply[-1, Log[RemoveContent[Add[b, Multiply[c, x]], x]], Power[b, -1]]]
 ```
 
-## [C1.S1_1_2_1.Proofs1](units/C1.S1_1_2_1.Proofs1.md)
-
-### 1.1.2.1 #12 `rule12` (easy)
-
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rule12_real`, `rule12_complex` (or `_fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
-- Exponents: no symbolic exponent: a v1 proof is complete.
-- Closest proved rule: 1.1.2.1 #6, `OSR.Rubi.S1_1_2_1.rule6_v2fractional_real` in `OSR.Rubi.C1.S1_1_2_1.Proofs4` (similarity 0.75).
-- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
-
-```
-pattern:    Int[Multiply[1, Power[Add[a_, Multiply[b., Power[x_, 2]]], -1]], x_symbol]
-conditions: {FreeQ[{a, b}, x], PosQ[Multiply[a, Power[b, -1]]]}
-result:     Multiply[Rt[Multiply[a, Power[b, -1]], 2], Power[a, -1], Atan[Multiply[x, Power[Rt[Multiply[a, Power[b, -1]], 2], -1]]]]
-```
-
 ## [C4.S4_3_2_1.Proofs6](units/C4.S4_3_2_1.Proofs6.md)
 
 ### 4.3.2.1 #9 `rule9` (easy)
@@ -288,22 +272,6 @@ result:     Multiply[d, Log[RemoveContent[Add[a, Multiply[b, x], Multiply[c, Pow
 pattern:    Int[tan[Add[c., Multiply[d., x_]]], x_symbol]
 conditions: {FreeQ[{c, d}, x]}
 result:     Multiply[-1, Log[RemoveContent[Cos[Add[c, Multiply[d, x]]], x]], Power[d, -1]]
-```
-
-## [C1.S1_1_2_1.Proofs1](units/C1.S1_1_2_1.Proofs1.md)
-
-### 1.1.2.1 #11 `rule11` (easy)
-
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rule11_real`, `rule11_complex` (or `_fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
-- Exponents: no symbolic exponent: a v1 proof is complete.
-- Closest proved rule: 1.1.2.1 #6, `OSR.Rubi.S1_1_2_1.rule6_v2fractional_real` in `OSR.Rubi.C1.S1_1_2_1.Proofs4` (similarity 0.68).
-- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
-
-```
-pattern:    Int[Multiply[1, Power[Add[a_, Multiply[b., Power[x_, 2]]], -1]], x_symbol]
-conditions: {FreeQ[{a, b}, x], PosQ[Multiply[a, Power[b, -1]]], Or[LtQ[a, 0], LtQ[b, 0]]}
-result:     Multiply[-1, Power[Multiply[Rt[Multiply[-1, a], 2], Rt[Multiply[-1, b], 2]], -1], Atan[Multiply[Rt[Multiply[-1, b], 2], x, Power[Rt[Multiply[-1, a], 2], -1]]]]
 ```
 
 ## [C4.S4_5_3_1.Proofs1](units/C4.S4_5_3_1.Proofs1.md)
