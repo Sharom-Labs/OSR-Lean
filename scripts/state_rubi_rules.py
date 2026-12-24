@@ -4294,6 +4294,10 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
                 naturals = [["IGtQ", *t[1:]] for c in si.parse_full_form(conditions)[1:] for t in stated
                             if c[0] == "IGtQ" and divides and t[0] == "GtQ" and t[1] == c[1]
                             and ["IntegerQ", t[1]] in stated]
+                # Denominator[m] has a meaning only for a rational m: a test that the row states again stays.
+                fractions = [t for t in stated if t[0] == "RationalQ" and "Denominator" in result
+                             and any(c[0] in ("FractionQ", "RationalQ") and t[1] in c[1:]
+                                     for c in si.parse_full_form(conditions)[1:])]
                 # The degree in PolyQ[Px, x, 2] is a test like the others: the row states what is needed of it.
                 kinds = [c[:3] for c in kinds]
                 bound -= {n for c in kinds for n in re.findall(r"\b[A-Za-z]\w*\b", ff(c[1]))}
@@ -4319,8 +4323,9 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
                 if numbers := sorted(bound & tested - known):
                     free.append(["FreeQ", ["List", *numbers], "x"])
                 again = {f"{h}[{', '.join(map(ff, c[1:k]))}]" for c in naturals for h, k in (("IntegerQ", 2), ("GtQ", 3))}
+                again |= set(map(ff, fractions))
                 added = [t for t in added if t not in again]
-                conditions = ff(["List", *free, *shapes, *kinds, *naturals])
+                conditions = ff(["List", *free, *shapes, *kinds, *naturals, *fractions])
                 result = ff(without_conditions(si.parse_full_form(result)))
         elif test in conditions or test in result:
             new = new[0] if len(new) == 1 else f"And[{', '.join(new)}]" if new else "True"
@@ -4404,6 +4409,8 @@ def open_math(t) -> dict:
         return om("notin", open_math(t[1][1]), integers)
     if h == "IntegerQ":
         return om("in", args[0], integers)
+    if h == "RationalQ":
+        return om("in", args[0], {**integers, "name": "Q"})
     if h == "Defined":
         return om("defined", args[0])
     if h == "D":
