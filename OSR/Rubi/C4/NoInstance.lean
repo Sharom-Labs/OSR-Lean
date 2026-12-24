@@ -20,9 +20,11 @@ public import OSR.Rubi.C4.S4_3_1_2.Proofs4
 public import OSR.Rubi.C4.S4_3_1_2.Stated
 public import OSR.Rubi.C4.S4_3_1_2.Stated2
 public import OSR.Rubi.C4.S4_3_1_2.Stated3
+public import OSR.Rubi.C4.S4_3_1_2.StatedSubstitution
 public import OSR.Rubi.C4.S4_3_2_1.Proofs1
 public import OSR.Rubi.C4.S4_3_2_1.Proofs2
 public import OSR.Rubi.C4.S4_3_2_1.Stated
+public import OSR.Rubi.C4.S4_3_2_1.StatedSubstitution
 public import OSR.Rubi.C4.S4_3_3_1.Proofs1
 public import OSR.Rubi.C4.S4_3_3_1.Stated
 public import OSR.Rubi.C4.S4_3_4_1.Stated
@@ -269,6 +271,11 @@ theorem rule4_source_no_real_instance : rule4_source.NoRealInstance [] := by
   simp only [rule4_source, CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at hv
   simp [intValue?_eq, Interp.real, Interp.withExt, h1, h2] at hv
 
+theorem rule4_source_nondegenerate_no_real_instance :
+    rule4_source_nondegenerate.NoRealInstance [] :=
+  CRule.noRealInstance_sumSq_left "a" "b" (List.mem_of_getElem? (i := 0) rfl)
+    (List.mem_of_getElem? (i := 1) rfl)
+
 theorem rule5_no_real_instance : rule5.NoRealInstance [] :=
   CRule.noRealInstance_sumSq_left "a" "b" (List.mem_of_getElem? (i := 0) rfl)
     (List.mem_of_getElem? (i := 6) rfl)
@@ -382,6 +389,11 @@ theorem rule21_nondegenerate_no_real_instance : rule21_nondegenerate.NoRealInsta
   rule21_no_real_instance.append rfl rfl (List.subset_append_left _ _)
 
 theorem rule25_source_no_real_instance : rule25_source.NoRealInstance [] :=
+  CRule.noRealInstance_sumSq_det "a" "b" "c" "d" (List.mem_of_getElem? (i := 1) rfl)
+    (List.mem_of_getElem? (i := 0) rfl)
+
+theorem rule25_source_nondegenerate_no_real_instance :
+    rule25_source_nondegenerate.NoRealInstance [] :=
   CRule.noRealInstance_sumSq_det "a" "b" "c" "d" (List.mem_of_getElem? (i := 1) rfl)
     (List.mem_of_getElem? (i := 0) rfl)
 
