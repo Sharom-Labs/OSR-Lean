@@ -1,5 +1,6 @@
 module
 
+public import OSR.HeadSemantics
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Expr
@@ -78,15 +79,15 @@ def rule7 : CRule where
   body := (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.var "p")))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.app2 .add (.var "m") (.int (1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.var "p"))) (.pow (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int (1)))) (.int (-1)))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.var "p")) (.pow (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int (1)))) (.int (-1)))) (.var "I1"))))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.app2 .add (.var "m") (.int (1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int (1)))))) (.pow (.app2 .add (.int (1)) (.app2 .mul (.int (-1)) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (2))))) (.int (-1)))))]
-  conditions := [.int (.var "p"), .gt (.var "p") (.int (0)), .int (.var "m"), .gt (.int (-1)) (.var "m"),
-    .ne (.var "f") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0)]
+  conditions := [.ne (.app2 .add (.var "m") (.int 1)) (.int 0),
+    .ne (.var "f") (.int 0)]
   independent := ["a", "b", "c", "d", "e", "f", "m", "p"]
   priority := 6750
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.5 u (a+b arctanh(c+d x))^p.m#7", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
+
+/-- The heads `rule7` uses. -/
+noncomputable def rule7.heads : List OSR.HeadSem := []
 
 def rule8 : CRule where
   id := "integration.release4173_7_3_5_r8"
@@ -96,15 +97,15 @@ def rule8 : CRule where
   body := (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))))) (.var "p")))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.app2 .add (.var "m") (.int (1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))))) (.var "p"))) (.pow (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int (1)))) (.int (-1)))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.var "p")) (.pow (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int (1)))) (.int (-1)))) (.var "I1"))))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.app2 .add (.var "m") (.int (1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int (1)))))) (.pow (.app2 .add (.int (1)) (.app2 .mul (.int (-1)) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (2))))) (.int (-1)))))]
-  conditions := [.int (.var "p"), .gt (.var "p") (.int (0)), .int (.var "m"), .gt (.int (-1)) (.var "m"),
-    .ne (.var "f") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0)]
+  conditions := [.ne (.app2 .add (.var "m") (.int 1)) (.int 0),
+    .ne (.var "f") (.int 0)]
   independent := ["a", "b", "c", "d", "e", "f", "m", "p"]
   priority := 6751
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.5 u (a+b arctanh(c+d x))^p.m#8", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
+
+/-- The heads `rule8` uses. -/
+noncomputable def rule8.heads : List OSR.HeadSem := []
 
 end
 
@@ -123,17 +124,14 @@ def rule7_listRule7Section7_3_2 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.app2 .add (.var "m") (.int 1))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.var "p"))) (.pow (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "p")) (.pow (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.app2 .add (.var "m") (.int 1))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int 2)))) (.int (-1)))))]
   independent := ["a", "b", "c", "d", "e", "f", "m", "p"]
-  conditions := [.int (.var "p"),
-    .gt (.var "p") (.int 0),
-    .int (.var "m"),
-    .gt (.int (-1)) (.var "m"),
-    .ne (.var "f") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0)]
+  conditions := [.ne (.app2 .add (.var "m") (.int 1)) (.int 0),
+    .ne (.var "f") (.int 0)]
   priority := 10032
   description := "RUBI 7.3.2 #7"
   provenance := Toolkit.Statements.Helpers.integrationRec125_migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.2 u (a+b arctanh(c+d x))^p:7" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.2 u (a+b arctanh(c+d x))^p.m#7"
+
+/-- The heads `rule7_listRule7Section7_3_2` uses. -/
+noncomputable def rule7_listRule7Section7_3_2.heads : List OSR.HeadSem := []
 
 end
 
@@ -152,17 +150,14 @@ def rule7_listRule7 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.app2 .add (.var "m") (.int 1))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.var "p"))) (.pow (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "p")) (.pow (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.app2 .add (.var "m") (.int 1))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int 2)))) (.int (-1)))))]
   independent := ["a", "b", "c", "d", "e", "f", "m", "p"]
-  conditions := [.int (.var "p"),
-    .gt (.var "p") (.int 0),
-    .int (.var "m"),
-    .gt (.int (-1)) (.var "m"),
-    .ne (.var "f") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0)]
+  conditions := [.ne (.app2 .add (.var "m") (.int 1)) (.int 0),
+    .ne (.var "f") (.int 0)]
   priority := 10134
   description := "RUBI 7.3.5 #7"
   provenance := Toolkit.Statements.Helpers.integrationRec126_migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.5 u (a+b arctanh(c+d x))^p:7" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.5 u (a+b arctanh(c+d x))^p.m#7"
+
+/-- The heads `rule7_listRule7` uses. -/
+noncomputable def rule7_listRule7.heads : List OSR.HeadSem := []
 
 end
 
@@ -181,17 +176,14 @@ def rule8_listRule8Section7_3_2 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.app2 .add (.var "m") (.int 1))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))))) (.var "p"))) (.pow (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "p")) (.pow (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.app2 .add (.var "m") (.int 1))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int 2)))) (.int (-1)))))]
   independent := ["a", "b", "c", "d", "e", "f", "m", "p"]
-  conditions := [.int (.var "p"),
-    .gt (.var "p") (.int 0),
-    .int (.var "m"),
-    .gt (.int (-1)) (.var "m"),
-    .ne (.var "f") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0)]
+  conditions := [.ne (.app2 .add (.var "m") (.int 1)) (.int 0),
+    .ne (.var "f") (.int 0)]
   priority := 15211
   description := "RUBI 7.3.2 #8"
   provenance := Toolkit.Statements.Helpers.integrationRec182_migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.2 u (a+b arctanh(c+d x))^p:8" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.2 u (a+b arctanh(c+d x))^p.m#8"
+
+/-- The heads `rule8_listRule8Section7_3_2` uses. -/
+noncomputable def rule8_listRule8Section7_3_2.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.3.5 #8 -/
 def rule8_listRule8 : CRule where
@@ -201,17 +193,14 @@ def rule8_listRule8 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.app2 .add (.var "m") (.int 1))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))))) (.var "p"))) (.pow (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "p")) (.pow (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.app2 .add (.var "m") (.int 1))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int 2)))) (.int (-1)))))]
   independent := ["a", "b", "c", "d", "e", "f", "m", "p"]
-  conditions := [.int (.var "p"),
-    .gt (.var "p") (.int 0),
-    .int (.var "m"),
-    .gt (.int (-1)) (.var "m"),
-    .ne (.var "f") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0)]
+  conditions := [.ne (.app2 .add (.var "m") (.int 1)) (.int 0),
+    .ne (.var "f") (.int 0)]
   priority := 15219
   description := "RUBI 7.3.5 #8"
   provenance := Toolkit.Statements.Helpers.integrationRec182_migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.5 u (a+b arctanh(c+d x))^p:8" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.5 u (a+b arctanh(c+d x))^p.m#8"
+
+/-- The heads `rule8_listRule8` uses. -/
+noncomputable def rule8_listRule8.heads : List OSR.HeadSem := []
 
 end
 
@@ -276,14 +265,13 @@ def rule1_listRule1Section7_3_2 : CRule where
   integrals := [("I1", (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.var "x")))) (.var "p")))]
   substs := [("I1", (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))]
   independent := ["a", "b", "c", "d", "p"]
-  conditions := [.int (.var "p"),
-    .gt (.var "p") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0)]
+  conditions := [.ne (.var "d") (.int 0)]
   priority := 19061
   description := "RUBI 7.3.2 #1"
   provenance := Toolkit.Statements.Helpers.integrationRec194_migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.2 u (a+b arctanh(c+d x))^p:1" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.2 u (a+b arctanh(c+d x))^p.m#1"
+
+/-- The heads `rule1_listRule1Section7_3_2` uses. -/
+noncomputable def rule1_listRule1Section7_3_2.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.3.2 #10 -/
 def rule10_listRule10Section7_3_2 : CRule where
@@ -410,14 +398,13 @@ def rule2_listRule2 : CRule where
   integrals := [("I1", (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.pow (.var "x") (.int (-1)))))) (.var "p")))]
   substs := [("I1", (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))]
   independent := ["a", "b", "c", "d", "p"]
-  conditions := [.int (.var "p"),
-    .gt (.var "p") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0)]
+  conditions := [.ne (.var "d") (.int 0)]
   priority := 19380
   description := "RUBI 7.3.5 #2"
   provenance := Toolkit.Statements.Helpers.integrationRec195_migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.5 u (a+b arctanh(c+d x))^p:2" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.5 u (a+b arctanh(c+d x))^p.m#2"
+
+/-- The heads `rule2_listRule2` uses. -/
+noncomputable def rule2_listRule2.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.3.5 #17 -/
 def rule17_listRule17 : CRule where
@@ -504,14 +491,13 @@ def rule1_listRule1 : CRule where
   integrals := [("I1", (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.var "x")))) (.var "p")))]
   substs := [("I1", (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))]
   independent := ["a", "b", "c", "d", "p"]
-  conditions := [.int (.var "p"),
-    .gt (.var "p") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0)]
+  conditions := [.ne (.var "d") (.int 0)]
   priority := 19635
   description := "RUBI 7.3.5 #1"
   provenance := Toolkit.Statements.Helpers.integrationRec196_migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.5 u (a+b arctanh(c+d x))^p:1" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.5 u (a+b arctanh(c+d x))^p.m#1"
+
+/-- The heads `rule1_listRule1` uses. -/
+noncomputable def rule1_listRule1.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.3.5 #10 -/
 def rule10_listRule10 : CRule where
@@ -629,14 +615,13 @@ def rule2_listRule2Section7_3_2 : CRule where
   integrals := [("I1", (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.pow (.var "x") (.int (-1)))))) (.var "p")))]
   substs := [("I1", (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))]
   independent := ["a", "b", "c", "d", "p"]
-  conditions := [.int (.var "p"),
-    .gt (.var "p") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0)]
+  conditions := [.ne (.var "d") (.int 0)]
   priority := 19704
   description := "RUBI 7.3.2 #2"
   provenance := Toolkit.Statements.Helpers.integrationRec196_migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.2 u (a+b arctanh(c+d x))^p:2" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.2 u (a+b arctanh(c+d x))^p.m#2"
+
+/-- The heads `rule2_listRule2Section7_3_2` uses. -/
+noncomputable def rule2_listRule2Section7_3_2.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.3.2 #17 -/
 def rule17_listRule17Section7_3_2 : CRule where
@@ -726,10 +711,13 @@ def rule13_u : CRule where
   integrals := [("I1", (.app2 .mul (.app1 .ln (.app2 .add (.app2 .add (.int 1) (.var "c")) (.app2 .mul (.var "d") (.var "x")))) (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.pow (.var "x") (.var "n")))) (.int (-1))))),
     ("I2", (.app2 .mul (.app1 .ln (.app2 .add (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.var "c"))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "x")))) (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.pow (.var "x") (.var "n")))) (.int (-1)))))]
   independent := ["c", "d", "e", "f", "n"]
-  conditions := [.rat (.var "n")]
+  conditions := []
   priority := 207531
   description := "RUBI 7.3.2 #13"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.2 u (a+b arctanh(c+d x))^p:13" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.2 u (a+b arctanh(c+d x))^p.m#13"
+
+/-- The heads `rule13_u` uses. -/
+noncomputable def rule13_u.heads : List OSR.HeadSem := []
 
 /-- RUBI 7.3.2 #14 -/
 def rule14 : CRule where
@@ -740,10 +728,13 @@ def rule14 : CRule where
   integrals := [("I1", (.app2 .mul (.app1 .ln (.app2 .mul (.app2 .add (.app2 .add (.int 1) (.var "c")) (.app2 .mul (.var "d") (.var "x"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1))))) (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.pow (.var "x") (.var "n")))) (.int (-1))))),
     ("I2", (.app2 .mul (.app1 .ln (.app2 .mul (.app2 .add (.app2 .add (.int (-1)) (.var "c")) (.app2 .mul (.var "d") (.var "x"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1))))) (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.pow (.var "x") (.var "n")))) (.int (-1)))))]
   independent := ["c", "d", "e", "f", "n"]
-  conditions := [.rat (.var "n")]
+  conditions := []
   priority := 207532
   description := "RUBI 7.3.2 #14"
   provenance := migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.2 u (a+b arctanh(c+d x))^p:14" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.2 u (a+b arctanh(c+d x))^p.m#14"
+
+/-- The heads `rule14` uses. -/
+noncomputable def rule14.heads : List OSR.HeadSem := []
 
 end
 
