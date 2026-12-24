@@ -60,6 +60,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`CutThinQuadratic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/CutThinQuadratic.lean) | The branch cut of `ln (f + g x²)` and `ln (f + g x)`. |
 | [`DefinedCondition.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/DefinedCondition.lean) | Linear combinations of integrals, with conditions that a value exists. |
 | [`DenominatorOf.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/DenominatorOf.lean) | Substitutions with the denominator of an expression. |
+| [`DerivedSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/DerivedSubstitution.lean) | Substitutions with a computed derivative. |
 | [`ElementaryDerivatives.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ElementaryDerivatives.lean) | Derivatives of `a + b x`, `a + b x²`, and of `exp`, `sin`, `cos`, and `ln` of a function, for both domains; where a power is defined near a point; the tactic `deriv_sum` for a sum of products. |
 | [`Elliptic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/Elliptic.lean) | Lemmas for the rules with `EllipticF` and `EllipticE`. |
 | [`EllipticArc.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticArc.lean) | `EllipticF` and `EllipticE` at the amplitudes `arcsin (w x)` and `arctan (w x)`. |
@@ -123,6 +124,8 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`InverseHyperbolic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseHyperbolic.lean) | Inverse hyperbolic functions over ℝ: definitions as logarithms, and derivatives. |
 | [`InverseHyperbolicCosine.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseHyperbolicCosine.lean) | Inverse hyperbolic cosine: domains, derivatives, and corrected rules. |
 | [`InverseHyperbolicSamples.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseHyperbolicSamples.lean) | Sample values for the rules with inverse hyperbolic sine and cosine, and what it means that a rule applies there. |
+| [`InverseHyperbolicSecant.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseHyperbolicSecant.lean) | Substitution by `arccosh(1/u(x))` and `arcsinh(1/u(x))`. |
+| [`InverseHyperbolicSecantParts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseHyperbolicSecantParts.lean) | Integration by parts with `arccosh(1/w)`. |
 | [`InverseHyperbolicSine.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseHyperbolicSine.lean) | Inverse hyperbolic sine: derivatives, and corrected rules. |
 | [`InverseHyperbolicTangent.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseHyperbolicTangent.lean) | Inverse hyperbolic tangent and cotangent: exponentials, derivatives, and corrected rules. |
 | [`InverseSecantFunctions.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseSecantFunctions.lean) | The inverse secant and cosecant of a function. |
@@ -167,6 +170,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`LogarithmDerivatives.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LogarithmDerivatives.lean) | Derivatives over ℝ of `ln \|u\|` for the rules with inverse functions. |
 | [`LogarithmFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LogarithmFactor.lean) | Factors of the argument of a logarithm. |
 | [`LogarithmLinear.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LogarithmLinear.lean) | Integration by parts with the logarithm of a linear function. |
+| [`LogarithmOverRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LogarithmOverRoot.lean) | `1/(ψ (a + b W))` for `W' = w/φ`, where `φ/ψ` is locally constant. |
 | [`LogarithmParts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LogarithmParts.lean) | Integration by parts with a logarithm. |
 | [`LogarithmProducts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LogarithmProducts.lean) | Products with logarithms of linear and quadratic functions, and corrected rules. |
 | [`LogarithmRatios.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LogarithmRatios.lean) | Logarithms of products and quotients of powers of `a + b x` and `c + d x`. |
@@ -247,6 +251,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`Secant.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/Secant.lean) | Secant and cosecant: signs under roots, where cotangent is defined, and corrected rules. |
 | [`SegmentPrimitive.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SegmentPrimitive.lean) | Primitives along segments from the origin. |
 | [`SharedIntegrals.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SharedIntegrals.lean) | Integration by parts with an integral in the next integrand. |
+| [`SharedTwoIntegrals.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SharedTwoIntegrals.lean) | Integration by parts where the second integrand contains the first integral. |
 | [`SignCalc.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SignCalc.lean) | Signs, for both domains. |
 | [`Sine.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/Sine.lean) | Sine and cosine: weights, reductions, half-angle coordinates, and corrected rules. |
 | [`SlitCoefficient.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SlitCoefficient.lean) | Square roots of a coefficient that need not be positive. |
