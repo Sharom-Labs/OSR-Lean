@@ -2,6 +2,7 @@ module
 
 public import OSR.HeadSemantics
 public import OSR.Rubi.C7.S7_3_5.Stated
+public import OSR.Toolkit.ArctanhOfFunction
 public import OSR.Toolkit.BranchCutConstants
 public import OSR.Toolkit.InverseSecantSubstitution
 public import OSR.Toolkit.MathlibImports
@@ -35,10 +36,10 @@ theorem rule7_reduction [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) :
   have e4 := (InverseWeight.shift L hz 0 (by push_cast; ring : env "m" + 1 - 1 = _)).2
   have dl : ∀ a b : 𝕜, HasDerivAt (fun v => a + b * v) b t := fun a b => by
     simpa using ((hasDerivAt_id' t).const_mul b).const_add a
-  have dA := (((ic.arctanh_at _ hT).comp t (dl (env "c") (env "d"))).const_mul (env "b")).const_add (env "a")
+  have dA := ((hasDerivAt_arctanh_of ic (dl (env "c") (env "d")) hT).const_mul (env "b")).const_add (env "a")
   have hB := (((L.pow.deriv _ _ w3).comp t (dl (env "e") (env "f"))).fun_mul ((L.pow.deriv _ _ hw).comp t dA)).mul_const
     (env "f" * (env "m" + 1))⁻¹
-  have z1 : ¬1 + -1 * (env "c" + env "d" * t) ^ 2 = 0 := fun h => z0 (by linear_combination h)
+  have z1 : ¬1 + -1 * (env "c" + env "d" * t) ^ 2 = 0 := one_sub_sq_ne ic hT
   refine ⟨fun v => P.pow (env "e" + env "f" * v) (env "m" + 1) * P.pow (env "a" + env "b" * I.fn .arctanh (env "c" + env "d" * v)) (env "p") * (env "f" * (env "m" + 1))⁻¹,
     fun _ => -1 * env "b" * env "d" * env "p" * (env "f" * (env "m" + 1))⁻¹, _,
     fun v z => by ring, hB, hasDerivAt_const _ _, ?_, ?_, ?_⟩
@@ -48,7 +49,7 @@ theorem rule7_reduction [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) :
     generalize P.pow (env "a" + env "b" * I.fn .arctanh (env "c" + env "d" * t)) (env "p") = N at *
     generalize env "a" + env "b" * I.fn .arctanh (env "c" + env "d" * t) = W at *
     generalize P.pow (env "e" + env "f" * t) (env "m") = M at *
-    have y1 : ¬1 - (env "c" + env "d" * t) ^ 2 = 0 := z0
+    generalize 1 + -1 * (env "c" + env "d" * t) ^ 2 = Z at *
     field_simp
     ring
   all_goals
@@ -77,10 +78,10 @@ theorem rule7_listRule7_reduction [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I
   have e4 := (InverseWeight.shift L hz 0 (by push_cast; ring : env "m" + 1 - 1 = _)).2
   have dl : ∀ a b : 𝕜, HasDerivAt (fun v => a + b * v) b t := fun a b => by
     simpa using ((hasDerivAt_id' t).const_mul b).const_add a
-  have dA := (((ic.arctanh_at _ hT).comp t (dl (env "c") (env "d"))).const_mul (env "b")).const_add (env "a")
+  have dA := ((hasDerivAt_arctanh_of ic (dl (env "c") (env "d")) hT).const_mul (env "b")).const_add (env "a")
   have hB := (((L.pow.deriv _ _ w3).comp t (dl (env "e") (env "f"))).fun_mul ((L.pow.deriv _ _ hw).comp t dA)).mul_const
     (env "f" * (env "m" + 1))⁻¹
-  have z1 : ¬1 + -1 * (env "c" + env "d" * t) ^ 2 = 0 := fun h => z0 (by linear_combination h)
+  have z1 : ¬1 + -1 * (env "c" + env "d" * t) ^ 2 = 0 := one_sub_sq_ne ic hT
   refine ⟨fun v => P.pow (env "e" + env "f" * v) (env "m" + 1) * P.pow (env "a" + env "b" * I.fn .arctanh (env "c" + env "d" * v)) (env "p") * (env "f" * (env "m" + 1))⁻¹,
     fun _ => -1 * env "b" * env "d" * env "p" * (env "f" * (env "m" + 1))⁻¹, _,
     fun v z => by ring, hB, hasDerivAt_const _ _, ?_, ?_, ?_⟩
@@ -90,7 +91,7 @@ theorem rule7_listRule7_reduction [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I
     generalize P.pow (env "a" + env "b" * I.fn .arctanh (env "c" + env "d" * t)) (env "p") = N at *
     generalize env "a" + env "b" * I.fn .arctanh (env "c" + env "d" * t) = W at *
     generalize P.pow (env "e" + env "f" * t) (env "m") = M at *
-    have y1 : ¬1 - (env "c" + env "d" * t) ^ 2 = 0 := z0
+    generalize 1 + -1 * (env "c" + env "d" * t) ^ 2 = Z at *
     field_simp
     ring
   all_goals
@@ -119,10 +120,10 @@ theorem rule7_listRule7Section7_3_2_reduction [CharZero 𝕜] (L : Laws I P) (ic
   have e4 := (InverseWeight.shift L hz 0 (by push_cast; ring : env "m" + 1 - 1 = _)).2
   have dl : ∀ a b : 𝕜, HasDerivAt (fun v => a + b * v) b t := fun a b => by
     simpa using ((hasDerivAt_id' t).const_mul b).const_add a
-  have dA := (((ic.arctanh_at _ hT).comp t (dl (env "c") (env "d"))).const_mul (env "b")).const_add (env "a")
+  have dA := ((hasDerivAt_arctanh_of ic (dl (env "c") (env "d")) hT).const_mul (env "b")).const_add (env "a")
   have hB := (((L.pow.deriv _ _ w3).comp t (dl (env "e") (env "f"))).fun_mul ((L.pow.deriv _ _ hw).comp t dA)).mul_const
     (env "f" * (env "m" + 1))⁻¹
-  have z1 : ¬1 + -1 * (env "c" + env "d" * t) ^ 2 = 0 := fun h => z0 (by linear_combination h)
+  have z1 : ¬1 + -1 * (env "c" + env "d" * t) ^ 2 = 0 := one_sub_sq_ne ic hT
   refine ⟨fun v => P.pow (env "e" + env "f" * v) (env "m" + 1) * P.pow (env "a" + env "b" * I.fn .arctanh (env "c" + env "d" * v)) (env "p") * (env "f" * (env "m" + 1))⁻¹,
     fun _ => -1 * env "b" * env "d" * env "p" * (env "f" * (env "m" + 1))⁻¹, _,
     fun v z => by ring, hB, hasDerivAt_const _ _, ?_, ?_, ?_⟩
@@ -132,7 +133,7 @@ theorem rule7_listRule7Section7_3_2_reduction [CharZero 𝕜] (L : Laws I P) (ic
     generalize P.pow (env "a" + env "b" * I.fn .arctanh (env "c" + env "d" * t)) (env "p") = N at *
     generalize env "a" + env "b" * I.fn .arctanh (env "c" + env "d" * t) = W at *
     generalize P.pow (env "e" + env "f" * t) (env "m") = M at *
-    have y1 : ¬1 - (env "c" + env "d" * t) ^ 2 = 0 := z0
+    generalize 1 + -1 * (env "c" + env "d" * t) ^ 2 = Z at *
     field_simp
     ring
   all_goals
@@ -162,10 +163,10 @@ theorem rule8_reduction [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) :
   have e4 := (InverseWeight.shift L hz 0 (by push_cast; ring : env "m" + 1 - 1 = _)).2
   have dl : ∀ a b : 𝕜, HasDerivAt (fun v => a + b * v) b t := fun a b => by
     simpa using ((hasDerivAt_id' t).const_mul b).const_add a
-  have dA := (((ic.arctanh_at _ hT).comp t ((dl (env "c") (env "d")).fun_inv u0)).const_mul (env "b")).const_add (env "a")
+  have dA := ((hasDerivAt_arccoth_of ic (dl (env "c") (env "d")) u0 hT).const_mul (env "b")).const_add (env "a")
   have hB := (((L.pow.deriv _ _ w3).comp t (dl (env "e") (env "f"))).fun_mul ((L.pow.deriv _ _ hw).comp t dA)).mul_const
     (env "f" * (env "m" + 1))⁻¹
-  have z1 : ¬1 + -1 * (env "c" + env "d" * t) ^ 2 = 0 := fun h => z0 (by field_simp; linear_combination -h)
+  have z1 : ¬1 + -1 * (env "c" + env "d" * t) ^ 2 = 0 := one_sub_sq_ne_inv ic hT u0
   refine ⟨fun v => P.pow (env "e" + env "f" * v) (env "m" + 1) * P.pow (env "a" + env "b" * I.fn .arctanh (env "c" + env "d" * v)⁻¹) (env "p") * (env "f" * (env "m" + 1))⁻¹,
     fun _ => -1 * env "b" * env "d" * env "p" * (env "f" * (env "m" + 1))⁻¹, _,
     fun v z => by ring, hB, hasDerivAt_const _ _, ?_, ?_, ?_⟩
@@ -175,7 +176,7 @@ theorem rule8_reduction [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) :
     generalize P.pow (env "a" + env "b" * I.fn .arctanh (env "c" + env "d" * t)⁻¹) (env "p") = N at *
     generalize env "a" + env "b" * I.fn .arctanh (env "c" + env "d" * t)⁻¹ = W at *
     generalize P.pow (env "e" + env "f" * t) (env "m") = M at *
-    have y1 : ¬1 - (env "c" + env "d" * t)⁻¹ ^ 2 = 0 := z0
+    generalize 1 + -1 * (env "c" + env "d" * t) ^ 2 = Z at *
     field_simp
     ring
   all_goals
@@ -205,10 +206,10 @@ theorem rule8_listRule8_reduction [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I
   have e4 := (InverseWeight.shift L hz 0 (by push_cast; ring : env "m" + 1 - 1 = _)).2
   have dl : ∀ a b : 𝕜, HasDerivAt (fun v => a + b * v) b t := fun a b => by
     simpa using ((hasDerivAt_id' t).const_mul b).const_add a
-  have dA := (((ic.arctanh_at _ hT).comp t ((dl (env "c") (env "d")).fun_inv u0)).const_mul (env "b")).const_add (env "a")
+  have dA := ((hasDerivAt_arccoth_of ic (dl (env "c") (env "d")) u0 hT).const_mul (env "b")).const_add (env "a")
   have hB := (((L.pow.deriv _ _ w3).comp t (dl (env "e") (env "f"))).fun_mul ((L.pow.deriv _ _ hw).comp t dA)).mul_const
     (env "f" * (env "m" + 1))⁻¹
-  have z1 : ¬1 + -1 * (env "c" + env "d" * t) ^ 2 = 0 := fun h => z0 (by field_simp; linear_combination -h)
+  have z1 : ¬1 + -1 * (env "c" + env "d" * t) ^ 2 = 0 := one_sub_sq_ne_inv ic hT u0
   refine ⟨fun v => P.pow (env "e" + env "f" * v) (env "m" + 1) * P.pow (env "a" + env "b" * I.fn .arctanh (env "c" + env "d" * v)⁻¹) (env "p") * (env "f" * (env "m" + 1))⁻¹,
     fun _ => -1 * env "b" * env "d" * env "p" * (env "f" * (env "m" + 1))⁻¹, _,
     fun v z => by ring, hB, hasDerivAt_const _ _, ?_, ?_, ?_⟩
@@ -218,7 +219,7 @@ theorem rule8_listRule8_reduction [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I
     generalize P.pow (env "a" + env "b" * I.fn .arctanh (env "c" + env "d" * t)⁻¹) (env "p") = N at *
     generalize env "a" + env "b" * I.fn .arctanh (env "c" + env "d" * t)⁻¹ = W at *
     generalize P.pow (env "e" + env "f" * t) (env "m") = M at *
-    have y1 : ¬1 - (env "c" + env "d" * t)⁻¹ ^ 2 = 0 := z0
+    generalize 1 + -1 * (env "c" + env "d" * t) ^ 2 = Z at *
     field_simp
     ring
   all_goals
@@ -248,10 +249,10 @@ theorem rule8_listRule8Section7_3_2_reduction [CharZero 𝕜] (L : Laws I P) (ic
   have e4 := (InverseWeight.shift L hz 0 (by push_cast; ring : env "m" + 1 - 1 = _)).2
   have dl : ∀ a b : 𝕜, HasDerivAt (fun v => a + b * v) b t := fun a b => by
     simpa using ((hasDerivAt_id' t).const_mul b).const_add a
-  have dA := (((ic.arctanh_at _ hT).comp t ((dl (env "c") (env "d")).fun_inv u0)).const_mul (env "b")).const_add (env "a")
+  have dA := ((hasDerivAt_arccoth_of ic (dl (env "c") (env "d")) u0 hT).const_mul (env "b")).const_add (env "a")
   have hB := (((L.pow.deriv _ _ w3).comp t (dl (env "e") (env "f"))).fun_mul ((L.pow.deriv _ _ hw).comp t dA)).mul_const
     (env "f" * (env "m" + 1))⁻¹
-  have z1 : ¬1 + -1 * (env "c" + env "d" * t) ^ 2 = 0 := fun h => z0 (by field_simp; linear_combination -h)
+  have z1 : ¬1 + -1 * (env "c" + env "d" * t) ^ 2 = 0 := one_sub_sq_ne_inv ic hT u0
   refine ⟨fun v => P.pow (env "e" + env "f" * v) (env "m" + 1) * P.pow (env "a" + env "b" * I.fn .arctanh (env "c" + env "d" * v)⁻¹) (env "p") * (env "f" * (env "m" + 1))⁻¹,
     fun _ => -1 * env "b" * env "d" * env "p" * (env "f" * (env "m" + 1))⁻¹, _,
     fun v z => by ring, hB, hasDerivAt_const _ _, ?_, ?_, ?_⟩
@@ -261,7 +262,7 @@ theorem rule8_listRule8Section7_3_2_reduction [CharZero 𝕜] (L : Laws I P) (ic
     generalize P.pow (env "a" + env "b" * I.fn .arctanh (env "c" + env "d" * t)⁻¹) (env "p") = N at *
     generalize env "a" + env "b" * I.fn .arctanh (env "c" + env "d" * t)⁻¹ = W at *
     generalize P.pow (env "e" + env "f" * t) (env "m") = M at *
-    have y1 : ¬1 - (env "c" + env "d" * t)⁻¹ ^ 2 = 0 := z0
+    generalize 1 + -1 * (env "c" + env "d" * t) ^ 2 = Z at *
     field_simp
     ring
   all_goals
