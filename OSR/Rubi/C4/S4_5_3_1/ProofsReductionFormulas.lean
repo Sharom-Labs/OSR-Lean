@@ -64,8 +64,8 @@ theorem rule16_reduction {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 
     field_simp
     grind
 
-theorem rule16_fractional_real : rule16.HoldsF .real := rule16_reduction Laws.real
+theorem rule16_fractional_real : rule16.HoldsF .real := (rule16_reduction Laws.real).noIntegrals
 
-theorem rule16_fractional_complex : rule16.HoldsF .complex := rule16_reduction Laws.complex
+theorem rule16_fractional_complex : rule16.HoldsF .complex := (rule16_reduction Laws.complex).noIntegrals
 
 end OSR.Rubi.S4_5_3_1

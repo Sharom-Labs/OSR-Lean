@@ -66,10 +66,10 @@ theorem rule34_corrected_reduction {𝕜 : Type} [NontriviallyNormedField 𝕜] 
   grind
 
 theorem rule34_corrected_v2fractional_real : CRule.HoldsFX rule34_corrected.heads rule34_corrected .real :=
-  ⟨by simp [Supported, rule34_corrected.heads], fun E _ => rule34_corrected_reduction (Laws.realWith E)⟩
+  ⟨by simp [Supported, rule34_corrected.heads], fun E _ => (rule34_corrected_reduction (Laws.realWith E)).noIntegrals⟩
 
 theorem rule34_corrected_v2fractional_complex : CRule.HoldsFX rule34_corrected.heads rule34_corrected .complex :=
-  ⟨by simp [Supported, rule34_corrected.heads], fun E _ => rule34_corrected_reduction (Laws.complexWith E)⟩
+  ⟨by simp [Supported, rule34_corrected.heads], fun E _ => (rule34_corrected_reduction (Laws.complexWith E)).noIntegrals⟩
 
 theorem rule35_corrected_reduction {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) :
     AntiderivRecHoldsF I P "x" rule35_corrected.conditions rule35_corrected.body rule35_corrected.result rule35_corrected.integrals := by
@@ -119,10 +119,10 @@ theorem rule35_corrected_reduction {𝕜 : Type} [NontriviallyNormedField 𝕜] 
   grind
 
 theorem rule35_corrected_v2fractional_real : CRule.HoldsFX rule35_corrected.heads rule35_corrected .real :=
-  ⟨by simp [Supported, rule35_corrected.heads], fun E _ => rule35_corrected_reduction (Laws.realWith E)⟩
+  ⟨by simp [Supported, rule35_corrected.heads], fun E _ => (rule35_corrected_reduction (Laws.realWith E)).noIntegrals⟩
 
 theorem rule35_corrected_v2fractional_complex : CRule.HoldsFX rule35_corrected.heads rule35_corrected .complex :=
-  ⟨by simp [Supported, rule35_corrected.heads], fun E _ => rule35_corrected_reduction (Laws.complexWith E)⟩
+  ⟨by simp [Supported, rule35_corrected.heads], fun E _ => (rule35_corrected_reduction (Laws.complexWith E)).noIntegrals⟩
 
 theorem rule47_reduction {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) :
     AntiderivRecHoldsF I P "x" rule47.conditions rule47.body rule47.result rule47.integrals := by
