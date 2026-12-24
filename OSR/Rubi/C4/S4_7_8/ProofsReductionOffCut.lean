@@ -1,0 +1,173 @@
+module
+
+public import OSR.Rubi.C4.S4_7_8.Proofs2
+public import OSR.Rubi.C4.S4_7_8.StatedReductionOffCut
+public import OSR.Toolkit.BranchCutLogarithm
+public import OSR.Toolkit.BranchCutShapes
+public import OSR.Toolkit.LawsWithHeads
+public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.OffCutWeights
+public import OSR.Toolkit.OffLogLaws
+public import OSR.Toolkit.ReductionFormula
+public import OSR.Toolkit.Statements
+public import OSR.Toolkit.TrigReduction
+
+@[expose] public section
+
+/-! # Rubi section 4.7.8: reductions for every exponent, over ℝ and over ℂ off the cut of the logarithm -/
+
+namespace OSR.Rubi.S4_7_8
+
+set_option linter.unusedVariables false
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+theorem rule15_offCut_reduction {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
+    {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) (lc : LogCalc I) :
+    AntiderivRecHoldsF I P "x" rule15_offCut.conditions rule15_offCut.body rule15_offCut.result rule15_offCut.integrals := by
+  refine L.reduction (derivative% rule15_offCut) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule15_offCut, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+      not_false_eq_true, Function.update_of_ne, Function.update_self, true_and, and_true,
+      Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg,
+      zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_zero, Int.cast_ofNat, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, ite_false, ite_true, Bool.false_and,
+      Smooth] at hc hF ⊢
+  generalize env "d" = d, env "a" = a, env "b" = b, env "c" = c, env "n" = n, env "p" = p, env "e" = e, env "m" = m at *
+  obtain ⟨H1, H0, -, -⟩ := hc
+  obtain ⟨H8, ⟨H4, H5⟩, H7⟩ := hF
+  have hS := L.pow.ne_zero _ _ H7
+  have hp1 := L.shift (v := x) (e := n + -1) (r := P.pow x n * x⁻¹) 1 (-1) H4 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp2 := L.shift (e := p + -1 * 1) (r := P.pow (I.sin (d * (a + b * I.ln (c * P.pow x n)))) p *
+      (I.sin (d * (a + b * I.ln (c * P.pow x n))))⁻¹) 1 (-1) H7 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp3 := L.shift (e := p + -1) (r := P.pow (I.sin (d * (a + b * I.ln (c * P.pow x n)))) p *
+      (I.sin (d * (a + b * I.ln (c * P.pow x n))))⁻¹) 1 (-1) H7 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp4 := L.shift (e := p + -1 * 2) (r := P.pow (I.sin (d * (a + b * I.ln (c * P.pow x n)))) p *
+      (I.sin (d * (a + b * I.ln (c * P.pow x n))) ^ 2)⁻¹) 1 (-2) H7 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp5 := L.shift (e := p + -1 * 1 + -1) (r := P.pow (I.sin (d * (a + b * I.ln (c * P.pow x n)))) p *
+      (I.sin (d * (a + b * I.ln (c * P.pow x n))) ^ 2)⁻¹) 1 (-2) H7 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp6 := L.shift (v := e * x) (e := m + 1) (r := P.pow (e * x) m * (e * x)) 1 1 H8 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp7 := L.shift (v := e * x) (e := m + 1 + -1) (r := P.pow (e * x) m) 1 0 H8 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hr : I.cos (d * (a + b * I.ln (c * P.pow x n))) ^ 2 = 1 - I.sin (d * (a + b * I.ln (c * P.pow x n))) ^ 2 := by
+    linear_combination L.fn.sq (d * (a + b * I.ln (c * P.pow x n)))
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2, hp5.2, hp6.2, hp7.2]
+  have hD : b ^ 2 * d ^ 2 * n ^ 2 * p ^ 2 + (m + 1) ^ 2 ≠ 0 := fun h => H1 (by linear_combination h)
+  have hD2 : b ^ 2 * d ^ 2 * e * n ^ 2 * p ^ 2 + e * (m + 1) ^ 2 ≠ 0 := by
+    rw [show b ^ 2 * d ^ 2 * e * n ^ 2 * p ^ 2 + e * (m + 1) ^ 2 =
+      e * (b ^ 2 * d ^ 2 * n ^ 2 * p ^ 2 + (m + 1) ^ 2) by ring]
+    exact mul_ne_zero H0 hD
+  refine ⟨⟨H8, ⟨H4, H5⟩, hp4.1⟩, ⟨⟨⟨⟨⟨hp6.1, ⟨H4, H5⟩, H7⟩, hD2⟩, ⟨⟨hp6.1, H4, H5⟩, ⟨H4, H5⟩, hp2.1⟩, hD2⟩, H1⟩,
+    fun _ => FnDeriv.ln lc H5 rfl, fun _ => FnDeriv.ln lc H5 rfl, fun _ => FnDeriv.ln lc H5 rfl⟩, ?_⟩
+  have hx1 := L.pow_ne H4
+  have hc0 : c ≠ 0 := left_ne_zero_of_mul (lc.ln_ne _ H5)
+  have hx2 := L.pow.ne_zero _ _ H4
+  have hx3 := L.pow_ne H7
+  generalize P.pow (I.sin (d * (a + b * I.ln (c * P.pow x n)))) p = W at *
+  generalize I.sin (d * (a + b * I.ln (c * P.pow x n))) = S at *
+  generalize I.cos (d * (a + b * I.ln (c * P.pow x n))) = C at *
+  generalize P.pow x n = X at *
+  generalize P.pow (e * x) m = Y at *
+  generalize eD1 : b ^ 2 * d ^ 2 * n ^ 2 * p ^ 2 + (m + 1) ^ 2 = D1 at *
+  rw [show b ^ 2 * d ^ 2 * e * n ^ 2 * p ^ 2 + e * (m + 1) ^ 2 = e * D1 by rw [← eD1]; ring]
+  field_simp
+  subst eD1
+  ring_nf
+  simp only [hr]
+  ring
+
+theorem rule15_offCut_v2fractional_real : CRule.HoldsFX rule15_offCut.heads rule15_offCut .real :=
+  ⟨by simp [Supported, rule15_offCut.heads], fun E _ => rule15_offCut_reduction (Laws.realWith E) (LogCalc.realWith E)⟩
+
+/-- Off the branch cut of the logarithm, over ℂ. -/
+theorem rule15_offCut_v2fractional_complex : CRule.HoldsFX rule15_offCut.heads rule15_offCut .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule15_offCut.heads])
+    (fun _ _ => cutThin_mul_pow (by decide) (by decide) (by simp [rule15_offCut]) (by simp [rule15_offCut]) (by decide) (by decide))
+    fun E _ => rule15_offCut_reduction (Laws.offLog E) (LogCalc.offLog E)
+
+theorem rule16_offCut_reduction {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
+    {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) (lc : LogCalc I) :
+    AntiderivRecHoldsF I P "x" rule16_offCut.conditions rule16_offCut.body rule16_offCut.result rule16_offCut.integrals := by
+  refine L.reduction (derivative% rule16_offCut) rfl (by decide) fun env hc x hF => ?_
+  simp only [rule16_offCut, Conds, CondVal, Doms, Dom, val, withHoles, Expr.closed, String.reduceEq, ne_eq,
+      not_false_eq_true, Function.update_of_ne, Function.update_self, true_and, and_true,
+      Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg,
+      zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_zero, Int.cast_ofNat, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, ite_false, ite_true, Bool.false_and,
+      Smooth] at hc hF ⊢
+  generalize env "d" = d, env "a" = a, env "b" = b, env "c" = c, env "n" = n, env "p" = p, env "e" = e, env "m" = m at *
+  obtain ⟨H1, H0, -, -⟩ := hc
+  obtain ⟨H8, ⟨H4, H5⟩, H7⟩ := hF
+  have hS := L.pow.ne_zero _ _ H7
+  have hp1 := L.shift (v := x) (e := n + -1) (r := P.pow x n * x⁻¹) 1 (-1) H4 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp2 := L.shift (e := p + -1 * 1) (r := P.pow (I.cos (d * (a + b * I.ln (c * P.pow x n)))) p *
+      (I.cos (d * (a + b * I.ln (c * P.pow x n))))⁻¹) 1 (-1) H7 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp3 := L.shift (e := p + -1) (r := P.pow (I.cos (d * (a + b * I.ln (c * P.pow x n)))) p *
+      (I.cos (d * (a + b * I.ln (c * P.pow x n))))⁻¹) 1 (-1) H7 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp4 := L.shift (e := p + -1 * 2) (r := P.pow (I.cos (d * (a + b * I.ln (c * P.pow x n)))) p *
+      (I.cos (d * (a + b * I.ln (c * P.pow x n))) ^ 2)⁻¹) 1 (-2) H7 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp5 := L.shift (e := p + -1 * 1 + -1) (r := P.pow (I.cos (d * (a + b * I.ln (c * P.pow x n)))) p *
+      (I.cos (d * (a + b * I.ln (c * P.pow x n))) ^ 2)⁻¹) 1 (-2) H7 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp6 := L.shift (v := e * x) (e := m + 1) (r := P.pow (e * x) m * (e * x)) 1 1 H8 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp7 := L.shift (v := e * x) (e := m + 1 + -1) (r := P.pow (e * x) m) 1 0 H8 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hr : I.sin (d * (a + b * I.ln (c * P.pow x n))) ^ 2 = 1 - I.cos (d * (a + b * I.ln (c * P.pow x n))) ^ 2 := by
+    linear_combination L.fn.sq (d * (a + b * I.ln (c * P.pow x n)))
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2, hp5.2, hp6.2, hp7.2]
+  have hD : b ^ 2 * d ^ 2 * n ^ 2 * p ^ 2 + (m + 1) ^ 2 ≠ 0 := fun h => H1 (by linear_combination h)
+  have hD2 : b ^ 2 * d ^ 2 * e * n ^ 2 * p ^ 2 + e * (m + 1) ^ 2 ≠ 0 := by
+    rw [show b ^ 2 * d ^ 2 * e * n ^ 2 * p ^ 2 + e * (m + 1) ^ 2 =
+      e * (b ^ 2 * d ^ 2 * n ^ 2 * p ^ 2 + (m + 1) ^ 2) by ring]
+    exact mul_ne_zero H0 hD
+  refine ⟨⟨H8, ⟨H4, H5⟩, hp4.1⟩, ⟨⟨⟨⟨⟨hp6.1, ⟨H4, H5⟩, H7⟩, hD2⟩, ⟨⟨hp6.1, H4, H5⟩, ⟨H4, H5⟩, hp2.1⟩, hD2⟩, H1⟩,
+    fun _ => FnDeriv.ln lc H5 rfl, fun _ => FnDeriv.ln lc H5 rfl, fun _ => FnDeriv.ln lc H5 rfl⟩, ?_⟩
+  have hx1 := L.pow_ne H4
+  have hc0 : c ≠ 0 := left_ne_zero_of_mul (lc.ln_ne _ H5)
+  have hx2 := L.pow.ne_zero _ _ H4
+  have hx3 := L.pow_ne H7
+  generalize P.pow (I.cos (d * (a + b * I.ln (c * P.pow x n)))) p = W at *
+  generalize I.cos (d * (a + b * I.ln (c * P.pow x n))) = S at *
+  generalize I.sin (d * (a + b * I.ln (c * P.pow x n))) = C at *
+  generalize P.pow x n = X at *
+  generalize P.pow (e * x) m = Y at *
+  generalize eD1 : b ^ 2 * d ^ 2 * n ^ 2 * p ^ 2 + (m + 1) ^ 2 = D1 at *
+  rw [show b ^ 2 * d ^ 2 * e * n ^ 2 * p ^ 2 + e * (m + 1) ^ 2 = e * D1 by rw [← eD1]; ring]
+  field_simp
+  subst eD1
+  ring_nf
+  simp only [hr]
+  ring
+
+theorem rule16_offCut_v2fractional_real : CRule.HoldsFX rule16_offCut.heads rule16_offCut .real :=
+  ⟨by simp [Supported, rule16_offCut.heads], fun E _ => rule16_offCut_reduction (Laws.realWith E) (LogCalc.realWith E)⟩
+
+/-- Off the branch cut of the logarithm, over ℂ. -/
+theorem rule16_offCut_v2fractional_complex : CRule.HoldsFX rule16_offCut.heads rule16_offCut .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule16_offCut.heads])
+    (fun _ _ => cutThin_mul_pow (by decide) (by decide) (by simp [rule16_offCut]) (by simp [rule16_offCut]) (by decide) (by decide))
+    fun E _ => rule16_offCut_reduction (Laws.offLog E) (LogCalc.offLog E)
+
+/-- Off the branch cut of the logarithm, over ℂ. -/
+theorem rule51_offCut_v2fractional_complex : CRule.HoldsFX rule51_offCut.heads rule51_offCut .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule51_offCut.heads])
+    (fun _ _ => cutThin_of_moves (by decide))
+    fun E _ => rubi478r47Nondeg_holdsF (offLog E) (offLogPower E) (Laws.offLog E).pow (Laws.offLog E).fn
+      (LogCalc.offLog E)
+
+/-- Off the branch cut of the logarithm, over ℂ. -/
+theorem rule52_offCut_v2fractional_complex : CRule.HoldsFX rule52_offCut.heads rule52_offCut .complex :=
+  holdsFX_offCut (by decide) (by simp [Supported, rule52_offCut.heads])
+    (fun _ _ => cutThin_of_moves (by decide))
+    fun E _ => rubi478r48Nondeg_holdsF (offLog E) (offLogPower E) (Laws.offLog E).pow (Laws.offLog E).fn
+      (LogCalc.offLog E)
+
+end OSR.Rubi.S4_7_8

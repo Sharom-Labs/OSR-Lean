@@ -34,7 +34,9 @@ public import OSR.Rubi.C4.S4_5_1_2.Stated
 public import OSR.Rubi.C4.S4_7_5.Stated
 public import OSR.Rubi.C4.S4_7_7.Proofs1
 public import OSR.Rubi.C4.S4_7_7.Stated
+public import OSR.Rubi.C4.S4_7_7.StatedReductionFormulas
 public import OSR.Rubi.C4.S4_7_8.Stated
+public import OSR.Rubi.C4.S4_7_8.StatedAngleExponential
 public import OSR.Rubi.C4.S4_7_9.Proofs4
 public import OSR.Rubi.C4.S4_7_9.Stated
 public import OSR.Toolkit.NoInstanceVariant
@@ -824,6 +826,9 @@ theorem rule16_no_real_instance : rule16.NoRealInstance [] := by
   have k : 0 < env "e"^2*(env "n" - 2)^2 := by positivity
   nlinarith [sq_nonneg (env "b"*env "c"*Real.log (env "F"))]
 
+theorem rule16_corrected_no_real_instance : rule16_corrected.NoRealInstance [] :=
+  rule16_no_real_instance.append rfl rfl fun _ h => h
+
 end OSR.Rubi.S4_7_7
 
 namespace OSR.Rubi.S4_7_8
@@ -895,6 +900,42 @@ theorem rule18_no_real_instance : rule18.NoRealInstance [] := by
   simp [intValue?_eq, Interp.real, Interp.withExt] at n_b
   have k : 0 < env "b"^2*env "d"^2*env "p"^2 := by positivity
   nlinarith [sq_nonneg (env "m"+1)]
+
+theorem rule5_offCut_no_real_instance : rule5_offCut.NoRealInstance [] := by
+  refine CRule.noRealInstance_at fun E env hc t hv => ?_
+  have h1 := hc _ (List.mem_of_getElem? (i := 1) rfl)
+  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
+  simp [intValue?_eq, Interp.real, Interp.withExt] at h1
+  nlinarith [sq_nonneg (env "b" * env "d" * env "p")]
+
+theorem rule6_offCut_no_real_instance : rule6_offCut.NoRealInstance [] := by
+  refine CRule.noRealInstance_at fun E env hc t hv => ?_
+  have h1 := hc _ (List.mem_of_getElem? (i := 1) rfl)
+  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
+  simp [intValue?_eq, Interp.real, Interp.withExt] at h1
+  nlinarith [sq_nonneg (env "b" * env "d" * env "p")]
+
+theorem rule17_offCut_no_real_instance : rule17_offCut.NoRealInstance [] := by
+  refine CRule.noRealInstance_at fun E env hc t hv => ?_
+  have h1 := hc _ (List.mem_of_getElem? (i := 1) rfl)
+  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
+  simp [intValue?_eq, Interp.real, Interp.withExt] at h1
+  have h2 := hc _ (List.mem_of_getElem? (i := 2) rfl)
+  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h2
+  simp [intValue?_eq, Interp.real, Interp.withExt] at h2
+  have k : 0 < (env "m" + 1) ^ 2 := by positivity
+  nlinarith [sq_nonneg (env "b" * env "d" * env "p")]
+
+theorem rule18_offCut_no_real_instance : rule18_offCut.NoRealInstance [] := by
+  refine CRule.noRealInstance_at fun E env hc t hv => ?_
+  have h1 := hc _ (List.mem_of_getElem? (i := 1) rfl)
+  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
+  simp [intValue?_eq, Interp.real, Interp.withExt] at h1
+  have h2 := hc _ (List.mem_of_getElem? (i := 2) rfl)
+  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h2
+  simp [intValue?_eq, Interp.real, Interp.withExt] at h2
+  have k : 0 < (env "m" + 1) ^ 2 := by positivity
+  nlinarith [sq_nonneg (env "b" * env "d" * env "p")]
 
 end OSR.Rubi.S4_7_8
 

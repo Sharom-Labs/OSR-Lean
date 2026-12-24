@@ -1,0 +1,188 @@
+module
+
+public import OSR.Rubi.C4.S4_7_9.Proofs2
+public import OSR.Rubi.C4.S4_7_9.Stated
+public import OSR.Toolkit.LocallyConstantBases
+public import OSR.Toolkit.LocallyConstantMonomials
+public import OSR.Toolkit.LocallyConstantQuotients
+public import OSR.Toolkit.LocallyConstantRatios
+public import OSR.Toolkit.LocallyConstantSquares
+public import OSR.Toolkit.LocallyConstantSubstitution
+public import OSR.Toolkit.LocallyConstantTrigonometric
+public import OSR.Toolkit.Statements
+public import OSR.Toolkit.SubstitutionOpenMap
+public import OSR.Toolkit.VariesTrigonometricSquares
+
+@[expose] public section
+
+/-! # Rubi section 4.7.9: the substitution y = 1/(c + d x) over ℂ -/
+
+namespace OSR.Rubi.S4_7_9
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+theorem rule49_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P)
+    (hM : OpenMaps 𝕜) : AntiderivSubstHoldsF I P "x" rule49.conditions rule49.body rule49.result
+      rule49.integrals rule49.substs := by
+  refine L.slope_subst hM (zs := []) (fun _ _ _ h => ⟨h, rfl, by simp⟩) _ _ (by rfl) (by rfl)
+    (by decide) fun env hc x hN _ => ?_
+  have hF := hN.self_of_nhds
+  slope_values [rule49] at hc hF ⊢
+  generalize env "I1" = I1, env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "n" = n at *
+  casesm* _ ∧ _
+  obtain ⟨j0, hj0⟩ : ∃ j : ℤ, n = ↑j := by assumption
+  obtain rfl : n = (↑j0) := by linear_combination hj0
+  have q0 := L.fn.sq (e * (a + b * x) * (c + d * x)⁻¹)
+  have q1 := L.fn.sq (b * e * d⁻¹ + -1 * e * (b * c + -1 * a * d) * (1 * (c + d * x)⁻¹) * d⁻¹)
+  have h1 : P.powDefined (I.sin (e * (a + b * x) * (c + d * x)⁻¹)) ((↑j0)) := by assumption
+  have n1 := L.pow.ne_zero _ _ h1
+  have k0 : P.pow (I.sin (e * (a + b * x) * (c + d * x)⁻¹)) ((↑j0)) = (I.sin (e * (a + b * x) * (c + d * x)⁻¹)) ^ (j0 : ℤ) := by
+    rw [show ((↑j0) : 𝕜) = ((j0 : ℤ) : 𝕜) by push_cast; ring, L.pow.pow_int]
+  have p0 : ¬b * c + -1 * a * d = 0 := by first | assumption | grind
+  have p1 : ¬e = 0 := by first | assumption | grind
+  have p2 : ¬b = 0 := by first | assumption | grind
+  have p3 : ¬d = 0 := by first | assumption | grind
+  have x0 : I.sin (e * (a + b * x) * (c + d * x)⁻¹) ≠ 0 := by first | assumption | exact c0 | exact s0 | grind | (intro h0; simp [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq, h0] at *; done) | (intro h0; simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq] at *; grind)
+  have x2 : I.sin (b * e * d⁻¹ + -1 * e * (b * c + -1 * a * d) * (1 * (c + d * x)⁻¹) * d⁻¹) ≠ 0 := by first | assumption | exact c0 | exact s0 | grind | (intro h0; simp [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq, h0] at *; done) | (intro h0; simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq] at *; grind)
+  have b0 : I.sin (e * (a + b * x) * (c + d * x)⁻¹) = (I.sin (e * (a + b * x) * (c + d * x)⁻¹)) ^ (1 : ℤ) := by
+    first
+      | (simp only [zpow_one]; done)
+      | (simp only [Int.reduceNeg, zpow_neg, zpow_ofNat, zpow_one]; try simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq]
+         try field_simp
+         first | done | (clear * - q0 q1 p0 p1 p2 p3 x0 x2; grind) | grind)
+  have N0 : I.sin (e * (a + b * x) * (c + d * x)⁻¹) ≠ 0 := by rw [b0]; exact zpow_ne_zero _ x0
+  have y0_0 : ((I.sin (e * (a + b * x) * (c + d * x)⁻¹)) ^ (1 : ℤ)) ^ (j0 : ℤ) = ((I.sin (e * (a + b * x) * (c + d * x)⁻¹)) ^ j0) ^ (1 : ℤ) := by
+    simp only [← zpow_mul, ← zpow_add₀ x0]
+    first | done | (congr 1; ring)
+  have b1 : I.sin (b * e * d⁻¹ + -1 * e * (b * c + -1 * a * d) * (1 * (c + d * x)⁻¹) * d⁻¹) = (I.sin (b * e * d⁻¹ + -1 * e * (b * c + -1 * a * d) * (1 * (c + d * x)⁻¹) * d⁻¹)) ^ (1 : ℤ) := by
+    first
+      | (simp only [zpow_one]; done)
+      | (simp only [Int.reduceNeg, zpow_neg, zpow_ofNat, zpow_one]; try simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq]
+         try field_simp
+         first | done | (clear * - q0 q1 p0 p1 p2 p3 x0 x2; grind) | grind)
+  have N1 : I.sin (b * e * d⁻¹ + -1 * e * (b * c + -1 * a * d) * (1 * (c + d * x)⁻¹) * d⁻¹) ≠ 0 := by rw [b1]; exact zpow_ne_zero _ x2
+  have y1_2 : ((I.sin (b * e * d⁻¹ + -1 * e * (b * c + -1 * a * d) * (1 * (c + d * x)⁻¹) * d⁻¹)) ^ (1 : ℤ)) ^ (j0 : ℤ) = ((I.sin (b * e * d⁻¹ + -1 * e * (b * c + -1 * a * d) * (1 * (c + d * x)⁻¹) * d⁻¹)) ^ j0) ^ (1 : ℤ) := by
+    simp only [← zpow_mul, ← zpow_add₀ x2]
+    first | done | (congr 1; ring)
+  have i1 : P.powDefined (I.sin (b * e * d⁻¹ + -1 * e * (b * c + -1 * a * d) * (1 * (c + d * x)⁻¹) * d⁻¹)) ((↑j0)) := by
+    have := L.pow.int_defined (I.sin (b * e * d⁻¹ + -1 * e * (b * c + -1 * a * d) * (1 * (c + d * x)⁻¹) * d⁻¹)) (j0) (by first | exact N1 | assumption | (simp [*]; done) | (simp [*, L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq]; done) | grind)
+    rwa [show (((j0 : ℤ)) : 𝕜) = (↑j0) by push_cast; ring] at this
+  have fi1 := L.alg.ne_zero _ _ i1
+  have k1 : P.pow (I.sin (b * e * d⁻¹ + -1 * e * (b * c + -1 * a * d) * (1 * (c + d * x)⁻¹) * d⁻¹)) ((↑j0)) = (I.sin (b * e * d⁻¹ + -1 * e * (b * c + -1 * a * d) * (1 * (c + d * x)⁻¹) * d⁻¹)) ^ (j0 : ℤ) := by
+    rw [show ((↑j0) : 𝕜) = ((j0 : ℤ) : 𝕜) by push_cast; ring, L.pow.pow_int]
+  all_goals try constructorm* _ ∧ _
+  all_goals try
+    (refine Eq.trans ?_ (Eq.refl _)
+     try simp only [k0, k1]
+     try simp only []
+     have hX0 := zpow_ne_zero j0 x0
+     generalize (I.sin (e * (a + b * x) * (c + d * x)⁻¹)) ^ j0 = X0 at *
+     have hX1 := zpow_ne_zero j0 x2
+     generalize (I.sin (b * e * d⁻¹ + -1 * e * (b * c + -1 * a * d) * (1 * (c + d * x)⁻¹) * d⁻¹)) ^ j0 = X1 at *
+     generalize hB0 : I.sin (e * (a + b * x) * (c + d * x)⁻¹) = B0 at *
+     try simp only [Int.reduceNeg, zpow_neg, zpow_ofNat, zpow_one, zpow_zero, mul_one, mul_pow, mul_zpow, inv_zpow]
+     field_simp
+     try field_simp at hB0
+     first
+       | done
+       | ring1
+       | (clear * - q0 q1 hB0; grind)
+       | grind
+       | (clear * - q0 q1 p0 p1 p2 p3 hB0 n1; grind))
+  all_goals try first
+    | assumption
+    | trivial
+    | (refine Eq.trans ?_ (Eq.refl _); skip; try simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq]; field_simp; first | done | ring1 | grind)
+    | (refine Eq.trans ?_ (Eq.refl _); skip; try simp only [k0, k1]; try simp only [Int.reduceNeg, zpow_neg, zpow_ofNat, zpow_one, zpow_zero, mul_one, mul_zpow, inv_zpow]; try simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq]; field_simp; first | done | ring1 | grind)
+    | grind [L.fn.tan_of, L.fn.cot_of, L.fn.sec_of, L.fn.csc_of, L.fn.tan_ne, L.fn.cot_ne, L.fn.sec_ne, L.fn.csc_ne]
+  all_goals try first
+    | exact .inl (by simp only [ne_eq, mul_eq_zero, inv_eq_zero, not_or]; grind)
+    | exact .inr (.inl (by simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq]; field_simp; grind))
+    | exact .inr (.inl (by grind))
+
+theorem rule49_fractional_complex : CRule.HoldsF rule49 .complex :=
+  rule49_substF Laws.complex openMaps_complex
+
+theorem rule50_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P)
+    (hM : OpenMaps 𝕜) : AntiderivSubstHoldsF I P "x" rule50.conditions rule50.body rule50.result
+      rule50.integrals rule50.substs := by
+  refine L.slope_subst hM (zs := []) (fun _ _ _ h => ⟨h, rfl, by simp⟩) _ _ (by rfl) (by rfl)
+    (by decide) fun env hc x hN _ => ?_
+  have hF := hN.self_of_nhds
+  slope_values [rule50] at hc hF ⊢
+  generalize env "I1" = I1, env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "n" = n at *
+  casesm* _ ∧ _
+  obtain ⟨j0, hj0⟩ : ∃ j : ℤ, n = ↑j := by assumption
+  obtain rfl : n = (↑j0) := by linear_combination hj0
+  have q0 := L.fn.sq (e * (a + b * x) * (c + d * x)⁻¹)
+  have q1 := L.fn.sq (b * e * d⁻¹ + -1 * e * (b * c + -1 * a * d) * (1 * (c + d * x)⁻¹) * d⁻¹)
+  have h1 : P.powDefined (I.cos (e * (a + b * x) * (c + d * x)⁻¹)) ((↑j0)) := by assumption
+  have n1 := L.pow.ne_zero _ _ h1
+  have k0 : P.pow (I.cos (e * (a + b * x) * (c + d * x)⁻¹)) ((↑j0)) = (I.cos (e * (a + b * x) * (c + d * x)⁻¹)) ^ (j0 : ℤ) := by
+    rw [show ((↑j0) : 𝕜) = ((j0 : ℤ) : 𝕜) by push_cast; ring, L.pow.pow_int]
+  have p0 : ¬b * c + -1 * a * d = 0 := by first | assumption | grind
+  have p1 : ¬e = 0 := by first | assumption | grind
+  have p2 : ¬b = 0 := by first | assumption | grind
+  have p3 : ¬d = 0 := by first | assumption | grind
+  have x1 : I.cos (e * (a + b * x) * (c + d * x)⁻¹) ≠ 0 := by first | assumption | exact c0 | exact s0 | grind | (intro h0; simp [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq, h0] at *; done) | (intro h0; simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq] at *; grind)
+  have x3 : I.cos (b * e * d⁻¹ + -1 * e * (b * c + -1 * a * d) * (1 * (c + d * x)⁻¹) * d⁻¹) ≠ 0 := by first | assumption | exact c0 | exact s0 | grind | (intro h0; simp [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq, h0] at *; done) | (intro h0; simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq] at *; grind)
+  have b0 : I.cos (e * (a + b * x) * (c + d * x)⁻¹) = (I.cos (e * (a + b * x) * (c + d * x)⁻¹)) ^ (1 : ℤ) := by
+    first
+      | (simp only [zpow_one]; done)
+      | (simp only [Int.reduceNeg, zpow_neg, zpow_ofNat, zpow_one]; try simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq]
+         try field_simp
+         first | done | (clear * - q0 q1 p0 p1 p2 p3 x1 x3; grind) | grind)
+  have N0 : I.cos (e * (a + b * x) * (c + d * x)⁻¹) ≠ 0 := by rw [b0]; exact zpow_ne_zero _ x1
+  have y0_1 : ((I.cos (e * (a + b * x) * (c + d * x)⁻¹)) ^ (1 : ℤ)) ^ (j0 : ℤ) = ((I.cos (e * (a + b * x) * (c + d * x)⁻¹)) ^ j0) ^ (1 : ℤ) := by
+    simp only [← zpow_mul, ← zpow_add₀ x1]
+    first | done | (congr 1; ring)
+  have b1 : I.cos (b * e * d⁻¹ + -1 * e * (b * c + -1 * a * d) * (1 * (c + d * x)⁻¹) * d⁻¹) = (I.cos (b * e * d⁻¹ + -1 * e * (b * c + -1 * a * d) * (1 * (c + d * x)⁻¹) * d⁻¹)) ^ (1 : ℤ) := by
+    first
+      | (simp only [zpow_one]; done)
+      | (simp only [Int.reduceNeg, zpow_neg, zpow_ofNat, zpow_one]; try simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq]
+         try field_simp
+         first | done | (clear * - q0 q1 p0 p1 p2 p3 x1 x3; grind) | grind)
+  have N1 : I.cos (b * e * d⁻¹ + -1 * e * (b * c + -1 * a * d) * (1 * (c + d * x)⁻¹) * d⁻¹) ≠ 0 := by rw [b1]; exact zpow_ne_zero _ x3
+  have y1_3 : ((I.cos (b * e * d⁻¹ + -1 * e * (b * c + -1 * a * d) * (1 * (c + d * x)⁻¹) * d⁻¹)) ^ (1 : ℤ)) ^ (j0 : ℤ) = ((I.cos (b * e * d⁻¹ + -1 * e * (b * c + -1 * a * d) * (1 * (c + d * x)⁻¹) * d⁻¹)) ^ j0) ^ (1 : ℤ) := by
+    simp only [← zpow_mul, ← zpow_add₀ x3]
+    first | done | (congr 1; ring)
+  have i1 : P.powDefined (I.cos (b * e * d⁻¹ + -1 * e * (b * c + -1 * a * d) * (1 * (c + d * x)⁻¹) * d⁻¹)) ((↑j0)) := by
+    have := L.pow.int_defined (I.cos (b * e * d⁻¹ + -1 * e * (b * c + -1 * a * d) * (1 * (c + d * x)⁻¹) * d⁻¹)) (j0) (by first | exact N1 | assumption | (simp [*]; done) | (simp [*, L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq]; done) | grind)
+    rwa [show (((j0 : ℤ)) : 𝕜) = (↑j0) by push_cast; ring] at this
+  have fi1 := L.alg.ne_zero _ _ i1
+  have k1 : P.pow (I.cos (b * e * d⁻¹ + -1 * e * (b * c + -1 * a * d) * (1 * (c + d * x)⁻¹) * d⁻¹)) ((↑j0)) = (I.cos (b * e * d⁻¹ + -1 * e * (b * c + -1 * a * d) * (1 * (c + d * x)⁻¹) * d⁻¹)) ^ (j0 : ℤ) := by
+    rw [show ((↑j0) : 𝕜) = ((j0 : ℤ) : 𝕜) by push_cast; ring, L.pow.pow_int]
+  all_goals try constructorm* _ ∧ _
+  all_goals try
+    (refine Eq.trans ?_ (Eq.refl _)
+     try simp only [k0, k1]
+     try simp only []
+     have hX0 := zpow_ne_zero j0 x1
+     generalize (I.cos (e * (a + b * x) * (c + d * x)⁻¹)) ^ j0 = X0 at *
+     have hX1 := zpow_ne_zero j0 x3
+     generalize (I.cos (b * e * d⁻¹ + -1 * e * (b * c + -1 * a * d) * (1 * (c + d * x)⁻¹) * d⁻¹)) ^ j0 = X1 at *
+     generalize hB0 : I.cos (e * (a + b * x) * (c + d * x)⁻¹) = B0 at *
+     try simp only [Int.reduceNeg, zpow_neg, zpow_ofNat, zpow_one, zpow_zero, mul_one, mul_pow, mul_zpow, inv_zpow]
+     field_simp
+     try field_simp at hB0
+     first
+       | done
+       | ring1
+       | (clear * - q0 q1 hB0; grind)
+       | grind
+       | (clear * - q0 q1 p0 p1 p2 p3 hB0 n1; grind))
+  all_goals try first
+    | assumption
+    | trivial
+    | (refine Eq.trans ?_ (Eq.refl _); skip; try simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq]; field_simp; first | done | ring1 | grind)
+    | (refine Eq.trans ?_ (Eq.refl _); skip; try simp only [k0, k1]; try simp only [Int.reduceNeg, zpow_neg, zpow_ofNat, zpow_one, zpow_zero, mul_one, mul_zpow, inv_zpow]; try simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq]; field_simp; first | done | ring1 | grind)
+    | grind [L.fn.tan_of, L.fn.cot_of, L.fn.sec_of, L.fn.csc_of, L.fn.tan_ne, L.fn.cot_ne, L.fn.sec_ne, L.fn.csc_ne]
+  all_goals try first
+    | exact .inl (by simp only [ne_eq, mul_eq_zero, inv_eq_zero, not_or]; grind)
+    | exact .inr (.inl (by simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq]; field_simp; grind))
+    | exact .inr (.inl (by grind))
+
+theorem rule50_fractional_complex : CRule.HoldsF rule50 .complex :=
+  rule50_substF Laws.complex openMaps_complex
+
+end OSR.Rubi.S4_7_9
