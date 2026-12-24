@@ -5801,8 +5801,6 @@ integration.rubi_1_2_2_5_r8	added	NeQ[Add[Multiply[2, Expon[Pq, x]], Multiply[4,
 integration.rubi_1_2_2_5_r8	*	-	sufficient	sufficient	
 integration.release4173_1_2_2_6_r7	all	NeQ[c, 0]; NeQ[d, 0]; NeQ[Add[m, Multiply[4, p], Multiply[2, Expon[Px, x]], 1], 0]	-	-	The formula needs only that Px is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
 integration.release4173_1_2_2_6_r7	*	-	sufficient	sufficient	
-integration.rubi_1_1_4_4_r11	all	NeQ[b, 0]; NeQ[c, 0]; NeQ[Add[m, Expon[Pq, x], Multiply[n, p], 1], 0]; IntegerQ[n]	-	-	The formula needs only that Pq is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
-integration.rubi_1_1_4_4_r11	*	-	sufficient	sufficient	
 integration.rubi_1_2_2_5_r7	all	NeQ[a, 0]; NeQ[Add[p, 1], 0]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]	-	-	The formula needs only that Pq is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
 integration.rubi_1_2_2_5_r7	*	-	sufficient	sufficient	
 integration.release4173_1_2_2_6_r5	all	NeQ[a, 0]; NeQ[Add[p, 1], 0]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; IntegerQ[Multiply[m, Power[2, -1]]]; GtQ[Multiply[m, Power[2, -1]], 0]	-	-	The formula needs only that Pq is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
