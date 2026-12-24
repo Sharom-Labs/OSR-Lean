@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `646fc78a`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `1ca63e72`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -257,7 +257,7 @@ Generated from the status at `646fc78a`. One row per unit of work (a `Proofs<k>`
 | [C4.S4_1_5.Proofs1](units/C4.S4_1_5.Proofs1.md) | 4.1.5 trig^m (a cos+b sin)^n | 1 | 0 / 1 / 0 | open |
 | [C4.S4_1_5.Proofs4](units/C4.S4_1_5.Proofs4.md) | 4.1.5 trig^m (a cos+b sin)^n | 1 | 0 / 1 / 0 | open |
 | [C4.S4_1_5.Proofs5](units/C4.S4_1_5.Proofs5.md) | 4.1.5 trig^m (a cos+b sin)^n | 2 | 0 / 2 / 0 | open |
-| [C4.S4_1_6.Proofs1](units/C4.S4_1_6.Proofs1.md) | 4.1.6 (a+b cos+c sin)^n | 8 | 5 / 2 / 1 | open |
+| [C4.S4_1_6.Proofs1](units/C4.S4_1_6.Proofs1.md) | 4.1.6 (a+b cos+c sin)^n | 8 | 5 / 2 / 1 | AlicesReflexion |
 | [C4.S4_1_6.Proofs2](units/C4.S4_1_6.Proofs2.md) | 4.1.6 (a+b cos+c sin)^n | 2 | 0 / 0 / 2 | open |
 | [C4.S4_1_6.Proofs3](units/C4.S4_1_6.Proofs3.md) | 4.1.6 (a+b cos+c sin)^n | 4 | 0 / 4 / 0 | open |
 | [C4.S4_1_6.Proofs4](units/C4.S4_1_6.Proofs4.md) | 4.1.6 (a+b cos+c sin)^n | 4 | 0 / 0 / 4 | open |
@@ -361,7 +361,3 @@ Generated from the status at `646fc78a`. One row per unit of work (a `Proofs<k>`
 | [C7.S7_3_4.Proofs7](units/C7.S7_3_4.Proofs7.md) | 7.3.4 u (a+b arctanh(c x))^p | 5 | 0 / 1 / 4 | csp256 |
 | [C7.S7_3_5.Proofs](units/C7.S7_3_5.Proofs.md) | 7.3.5 u (a+b arctanh(c+d x))^p | 7 | 2 / 4 / 1 | open |
 | [C7.S7_5_1.Proofs1](units/C7.S7_5_1.Proofs1.md) | 7.5.1 u (a+b arcsech(c x))^n | 2 | 0 / 0 / 2 | open |
-| [C7.S7_5_2.Proofs1](units/C7.S7_5_2.Proofs1.md) | 7.5.2 Miscellaneous inverse hyperbolic secant | 12 | 6 / 4 / 2 | open |
-| [C7.S7_5_2.Proofs2](units/C7.S7_5_2.Proofs2.md) | 7.5.2 Miscellaneous inverse hyperbolic secant | 5 | 1 / 2 / 2 | open |
-| [C7.S7_5_2.Proofs3](units/C7.S7_5_2.Proofs3.md) | 7.5.2 Miscellaneous inverse hyperbolic secant | 4 | 0 / 2 / 2 | open |
-| [C7.S7_5_2.Proofs4](units/C7.S7_5_2.Proofs4.md) | 7.5.2 Miscellaneous inverse hyperbolic secant | 4 | 0 / 3 / 1 | open |
