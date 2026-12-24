@@ -1444,13 +1444,18 @@ BRANCH_CUTS = {
               "the result contains √(c^2 x^2), which has no value where c^2 x^2 is a negative real number.", _NO_ROOT)
        for rule in (*(f"rubi:{_551}:{n}" for n in (21, 22, 31, 32, 33, 34)),
                     *(f"rubi@{RELEASE}:{_551}.m:{n}" for n in (15, 16, 25, 26)))},
-    **{f"rubi:{_551}:{n}": ([], ["Add[e, Multiply[d, Power[Power[x, 2], -1]]]"],
-                            "the result contains √(e + d/x^2), which has no value where e + d/x^2 is a negative real number.",
-                            _NO_ROOT) for n in (19, 20, 27, 28)},
+    **{f"rubi:{section}:{n}": ([], ["Add[e, Multiply[d, Power[Power[x, 2], -1]]]"],
+                               "the result contains √(e + d/x^2), which has no value where e + d/x^2 is a negative real number.",
+                               _NO_ROOT) for section in (_551, _751) for n in (19, 20, 27, 28)},
     **{f"rubi:{_534}:{n}": ([], ["Add[1, Multiply[Power[c, 2], Power[x, 2]]]"],
                             "the result contains √(1 + c^2 x^2), which has no value where 1 + c^2 x^2 is a negative real number.",
                             _NO_ROOT) for n in (21, 87)},
     f"rubi:{_534}:25": ([], ["Add[1, Power[Multiply[c, x], 2]]"], _ARCTAN_CUT, _JUMPS_BY_PI),
+    "rubi:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.3 (d+e x^2)^p (a+b arcsinh(c x))^n:1": (
+        [], ["Add[a, Multiply[b, Asinh[Multiply[c, x]]]]"], _LN_OF_INVERSE.format("a + b arcsinh(c x)"), _LN_JUMP),
+    **{f"rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.3 (d+e x^2)^p (a+b arccosh(c x))^n:{n}": (
+        [], ["Add[a, Multiply[b, Acosh[Multiply[c, x]]]]"], _LN_OF_INVERSE.format("a + b arccosh(c x)"), _LN_JUMP)
+       for n in (2, 3)},
     f"rubi:{_513}:1": ([], ["Add[a, Multiply[b, Asin[Multiply[c, x]]]]"], _LN_OF_INVERSE.format("a + b arcsin(c x)"), _LN_JUMP),
     **{f"rubi:{_534}:{n}": ([], [f"Multiply[k[a, b, c], Add[a, Multiply[b, Atan[{w}]]]]", f"Add[1, Power[{w}, 2]]"],
                             _ARCTAN_LN_CUT, _LN_JUMP + _JUMPS_BY_PI) for n, w in ((13, _CX), (14, _CX_INVERSE))},
@@ -1466,10 +1471,13 @@ BRANCH_CUTS = {
         (_534, 99, "Multiply[c, x]"), (_534, 101, "Power[Multiply[c, x], -1]"),
         (_534, 102, "Power[Multiply[c, x], -1]"),
         (f"{_5_3}5.3.6 Exponentials of inverse tangent", 62, "Power[Multiply[a, x], -1]"))},
+    "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant:17":
+        ([], ["x"], _LN_X),
     **{rule: ([], ["Multiply[-1, Power[c, 2], Power[x, 2]]"],
               "the result contains √(-c^2 x^2), which has no value where c x is a real number other than 0.",
               _NO_ROOT + " For real c and x this is everywhere, so over ℝ the formula as RUBI writes it has no value.")
-       for rule in (f"rubi:{_751}:34", f"rubi@{RELEASE}:{_751}.m:26")},
+       for rule in (*(f"rubi:{_751}:{n}" for n in (22, 32, 34)),
+                    *(f"rubi@{RELEASE}:{_751}.m:{n}" for n in (16, 26)))},
     f"rubi@{RELEASE}:1 Algebraic functions/1.2 Trinomial products/1.2.4 Improper/1.2.4.2 (d x)^m (a x^q+b x^n+c x^(2 n-q))^p.m:4":
         ([], ["Add[a, Multiply[b, Power[x, Add[n, Multiply[-1, q]]]], Multiply[c, Power[x, Multiply[2, Add[n, Multiply[-1, q]]]]]]"],
          "the result contains the root of a + b x^(n - q) + c x^(2 (n - q)), which has no value where this term is a "
