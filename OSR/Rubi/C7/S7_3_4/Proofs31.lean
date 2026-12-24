@@ -4,6 +4,7 @@ public import OSR.HeadSemantics
 public import OSR.Rubi.C7.S7_3_4.Proofs16
 public import OSR.Rubi.C7.S7_3_4.Proofs6
 public import OSR.Rubi.C7.S7_3_4.Stated
+public import OSR.Toolkit.ArctanLogarithm
 public import OSR.Toolkit.ArctanhParts
 public import OSR.Toolkit.ConjugatePowers
 public import OSR.Toolkit.CutResultLaws
@@ -147,6 +148,7 @@ theorem slope_reciprocal {σ c t : 𝕜} (q0 : ¬c * t = 0) (h : ¬1 + σ * (c *
   have h3 : c * t + σ ≠ 0 := left_ne_zero_of_mul (e ▸ h)
   have hw : HasDerivAt (fun v => c * v) c t := by simpa using (hasDerivAt_id' t).const_mul c
   refine ⟨h, (((hw.fun_inv q0).const_mul σ).const_add 1).congr_deriv ?_⟩
+  beta_reduce
   rw [e]
   field_simp
 end
@@ -176,9 +178,9 @@ theorem hasDerivAt_ln_split_inv (E : Ext ℂ) {c f g t : ℂ} (hg : g = -(c ^ 2 
     ((G.slope (slope_reciprocal q0 (Complex.slitPlane_ne_zero h2)) h2).const_mul (-1))).fun_add
       ((G.slope (slope_reciprocal q0 (Complex.slitPlane_ne_zero h1)) h1).const_mul (-1))).congr_deriv ?_
   have m1 : c * t + 1 ≠ 0 := fun h => n1 (by linear_combination h)
-  have m2 : c * t + -1 * 1 ≠ 0 := fun h => n2 (by linear_combination -h)
-  have e1 : (1 + -1 * c * t)⁻¹ = -(c * t + -1 * 1)⁻¹ := by rw [← inv_neg]; congr 1; ring
-  rw [e1, add_comm (1 : ℂ) (c * t)]
+  have m2 : c * t + -1 ≠ 0 := fun h => n2 (by linear_combination -h)
+  have e1 : (1 + -1 * c * t)⁻¹ = -(c * t + -1)⁻¹ := by rw [← inv_neg]; congr 1; ring
+  rw [e1, add_comm (1 : ℂ) (c * t), show c * t + -1 * 1 = c * t + -1 by ring]
   field_simp
   ring
 
@@ -272,7 +274,8 @@ theorem rule149_listRule157Section7_3_1_v2fractional_complex : CRule.HoldsFX rul
     have ht := ((Laws.complexWith E).read _ _).2.1 ((definedF_cutAway_complex _ _).1 hF.self_of_nhds).1
     simp only [rule149_listRule157Section7_3_1] at hc ht
     read_rule at hc ht
-    exact split_ne (by linear_combination hc) (t := t) (by tauto) (.inl (left_ne_zero_of_mul (b := t) (by tauto)))
+    have q0 : ¬env "c" * t = 0 := by tauto
+    exact split_ne (c := env "c") (by linear_combination hc) (t := t) (by tauto) (.inl (left_ne_zero_of_mul q0))
   · simp only [rule149_listRule157Section7_3_1, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hc ht hcut ⊢
     read_rule at hc ht hcut ⊢
     obtain ⟨h0, h3⟩ := hcut
@@ -318,7 +321,8 @@ theorem rule149_listRule137_v2fractional_complex : CRule.HoldsFX rule149_listRul
     have ht := ((Laws.complexWith E).read _ _).2.1 ((definedF_cutAway_complex _ _).1 hF.self_of_nhds).1
     simp only [rule149_listRule137] at hc ht
     read_rule at hc ht
-    exact split_ne (by linear_combination hc) (t := t) (by tauto) (.inl (left_ne_zero_of_mul (b := t) (by tauto)))
+    have q0 : ¬env "c" * t = 0 := by tauto
+    exact split_ne (c := env "c") (by linear_combination hc) (t := t) (by tauto) (.inl (left_ne_zero_of_mul q0))
   · simp only [rule149_listRule137, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hc ht hcut ⊢
     read_rule at hc ht hcut ⊢
     obtain ⟨h0, h3⟩ := hcut

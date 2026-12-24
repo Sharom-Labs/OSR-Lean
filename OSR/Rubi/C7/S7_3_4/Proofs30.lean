@@ -37,7 +37,10 @@ theorem rule27_source_holdsF (L : Laws I P) (V : ArctanhValues I) :
   all_goals first
   | assumption
   | tauto
-  | field_simp
+  | (generalize I.root (1 + -1 * env "c" ^ 2 * t ^ 2) 2 = s at *
+     generalize I.root (env "d" + env "e" * t ^ 2) 2 = r at *
+     field_simp
+     try ring)
 
 theorem rule27_source_v2fractional_real : rule27_source.HoldsFX rule27_source.heads .real :=
   ⟨by simp [Supported, rule27_source.heads], fun E _ => rule27_source_holdsF (.realWith E) (.realWith E)⟩
@@ -65,7 +68,10 @@ theorem rule95_source_holdsF (L : Laws I P) (V : ArctanhValues I) :
   all_goals first
   | assumption
   | tauto
-  | field_simp
+  | (generalize I.root (1 + -1 * env "c" ^ 2 * t ^ 2) 2 = s at *
+     generalize I.root (env "d" + env "e" * t ^ 2) 2 = r at *
+     field_simp
+     try ring)
 
 theorem rule95_source_v2fractional_real : rule95_source.HoldsFX rule95_source.heads .real :=
   ⟨by simp [Supported, rule95_source.heads], fun E _ => rule95_source_holdsF (.realWith E) (.realWith E)⟩
@@ -98,13 +104,14 @@ theorem hasDerivAt_over_root (L : Laws I P) {W : 𝕜 → 𝕜} {a b c d e t : �
   have e2 : (1 + -1 * c ^ 2 * t ^ 2)⁻¹ = d * (d + e * t ^ 2)⁻¹ := by
     rw [e1, mul_inv, mul_inv_cancel_left₀ d0]
   rw [e2]
+  beta_reduce
   generalize W t = y at *
   generalize I.root (d + e * t ^ 2) 2 = s at *
   rw [← r2]
   have e3 : d = s ^ 2 - e * t ^ 2 := by rw [r2]; ring
   have two : (2 : 𝕜) ≠ 0 := two_ne_zero
   field_simp
-  linear_combination (a + b * y) * c * e3 + b * t * he
+  linear_combination -((a + b * y) * c) * e3 + b * t * he
 
 theorem three_halves (L : Laws I P) {z : 𝕜} (h : P.powDefined z (3 * 2⁻¹)) : RootOK I z :=
   ⟨L.root_of_half _ _ 2 h (by push_cast; norm_num), L.pow.ne_zero _ _ h⟩
@@ -118,8 +125,7 @@ theorem rule31_holdsF (L : Laws I P) (ic : InvCalc I) :
   have he : env "e" = -(env "c" ^ 2 * env "d") := by linear_combination he'
   have key : ∀ᶠ v in 𝓝 t, I.fnDefined .arctanh (env "c" * v) ∧ RootOK I (env "d" + env "e" * v ^ 2) := by
     refine hF.mono fun v hv => ⟨by tauto, three_halves L ?_⟩
-    have h1 : P.powDefined (env "d" + env "e" * v ^ 2) (3 * 2⁻¹) ∨ ∃ n : ℤ, 3 * (2⁻¹ : 𝕜) = n ∧ ¬env "d" + env "e" * v ^ 2 = 0 := by tauto
-    refine h1.resolve_right fun ⟨n, hn, _⟩ => ?_
+    refine hv.2.1.resolve_left fun ⟨n, hn, _⟩ => ?_
     have h0 : ((3 : ℤ) : 𝕜) = ((2 * n : ℤ) : 𝕜) := by
       push_cast
       rw [← hn]
@@ -136,10 +142,10 @@ theorem rule31_holdsF (L : Laws I P) (ic : InvCalc I) :
   tauto
 
 theorem rule31_v2fractional_real : CRule.HoldsFX rule31.heads rule31 .real :=
-  ⟨by simp [Supported, rule31.heads], fun E _ => rule31_holdsF (.realWith E) (.realWith E)⟩
+  ⟨by simp [Supported, rule31.heads], fun E _ => rule31_holdsF (.realWith E) (InvCalc.realWith E)⟩
 
 theorem rule31_v2fractional_complex : CRule.HoldsFX rule31.heads rule31 .complex :=
-  ⟨by simp [Supported, rule31.heads], fun E _ => rule31_holdsF (.complexWith E) (.complexWith E)⟩
+  ⟨by simp [Supported, rule31.heads], fun E _ => rule31_holdsF (.complexWith E) (InvCalc.complexWith E)⟩
 
 theorem rule32_holdsF (L : Laws I P) (ic : InvCalc I) :
     AntiderivHoldsUnderF I P "x" rule32.conditions rule32.body rule32.result := by
@@ -149,8 +155,7 @@ theorem rule32_holdsF (L : Laws I P) (ic : InvCalc I) :
   have he : env "e" = -(env "c" ^ 2 * env "d") := by linear_combination hc
   have key : ∀ᶠ v in 𝓝 t, I.fnDefined .arctanh (env "c" * v)⁻¹ ∧ RootOK I (env "d" + env "e" * v ^ 2) ∧ ¬env "c" * v = 0 := by
     refine hF.mono fun v hv => ⟨by tauto, three_halves L ?_, by tauto⟩
-    have h1 : P.powDefined (env "d" + env "e" * v ^ 2) (3 * 2⁻¹) ∨ ∃ n : ℤ, 3 * (2⁻¹ : 𝕜) = n ∧ ¬env "d" + env "e" * v ^ 2 = 0 := by tauto
-    refine h1.resolve_right fun ⟨n, hn, _⟩ => ?_
+    refine hv.2.1.resolve_left fun ⟨n, hn, _⟩ => ?_
     have h0 : ((3 : ℤ) : 𝕜) = ((2 * n : ℤ) : 𝕜) := by
       push_cast
       rw [← hn]
@@ -168,9 +173,9 @@ theorem rule32_holdsF (L : Laws I P) (ic : InvCalc I) :
   tauto
 
 theorem rule32_v2fractional_real : CRule.HoldsFX rule32.heads rule32 .real :=
-  ⟨by simp [Supported, rule32.heads], fun E _ => rule32_holdsF (.realWith E) (.realWith E)⟩
+  ⟨by simp [Supported, rule32.heads], fun E _ => rule32_holdsF (.realWith E) (InvCalc.realWith E)⟩
 
 theorem rule32_v2fractional_complex : CRule.HoldsFX rule32.heads rule32 .complex :=
-  ⟨by simp [Supported, rule32.heads], fun E _ => rule32_holdsF (.complexWith E) (.complexWith E)⟩
+  ⟨by simp [Supported, rule32.heads], fun E _ => rule32_holdsF (.complexWith E) (InvCalc.complexWith E)⟩
 
 end OSR.Rubi.S7_3_4

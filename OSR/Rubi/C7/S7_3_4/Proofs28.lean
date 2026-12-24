@@ -65,6 +65,8 @@ theorem rule25_listRule39Section7_3_1_subst [CharZero 𝕜] (L : Laws I P) (V : 
   repeat' apply And.intro
   all_goals first
   | assumption
+  | exact L.fn.sinh_def _
+  | exact L.fn.cosh_def _
   | tauto
   | (rw [← s2]
      field_simp
@@ -124,6 +126,8 @@ theorem rule25_listRule19_subst [CharZero 𝕜] (L : Laws I P) (V : ArctanhValue
   repeat' apply And.intro
   all_goals first
   | assumption
+  | exact L.fn.sinh_def _
+  | exact L.fn.cosh_def _
   | tauto
   | (rw [← s2]
      field_simp
@@ -141,7 +145,7 @@ theorem rule26_subst [CharZero 𝕜] (L : Laws I P) (V : ArctanhValues I) (hM : 
   simp only [rule26] at hc ⊢
   read_rule at hc ⊢
   have he : env "e" = -(env "c" ^ 2 * env "d") := by linear_combination hc
-  have he : env "e" = -(env "c" ^ 2 * env "d") := by linear_combination he'
+  have he : env "e" = -(env "c" ^ 2 * env "d") := by linear_combination hc
   refine ⟨fun v => I.fn .arctanh ((env "c" * v)⁻¹), fun v => (1 + -((env "c" * v)⁻¹) ^ 2)⁻¹ * (-(env "c") / (env "c" * v) ^ 2), fun v => -1 * v * I.root (1 + -1 * 1 * (env "c" ^ 2 * v ^ 2)⁻¹) 2 * (I.root (env "d" + env "e" * v ^ 2) 2)⁻¹, fun _ => rfl, fun _ _ => by ring, fun t ht hN => ?_⟩
   have hf : I.fnDefined .arctanh ((env "c" * t)⁻¹) := by tauto
   have u0 : env "c" * t ≠ 0 := by tauto
@@ -169,7 +173,6 @@ theorem rule26_subst [CharZero 𝕜] (L : Laws I P) (V : ArctanhValues I) (hM : 
   have D0 : env "d" ≠ 0 := fun h => rU.2 (by rw [eU, h, mul_zero, zero_mul])
   have eS : (env "c" ^ 2 * t ^ 2 + -1 * 1) * (env "c" ^ 2 * t ^ 2)⁻¹ = 1 + -((env "c" * t)⁻¹) ^ 2 := by
     field_simp
-    ring
   have qt : ¬env "c" ^ 2 * t ^ 2 = 0 := mul_ne_zero (pow_ne_zero 2 c0) (pow_ne_zero 2 t0)
   have hφ := (L.reciprocal_ratio_neg c0 t0 (by rw [eS]; exact ⟨hr, r1⟩) rU he).const_mul (-1)
   have k1 := L.fn.csch_of (I.fn .arctanh (env "c" * t)⁻¹) (by rw [a1]; exact mul_ne_zero (inv_ne_zero u0) (inv_ne_zero r0))
@@ -182,7 +185,6 @@ theorem rule26_subst [CharZero 𝕜] (L : Laws I P) (V : ArctanhValues I) (hM : 
     have hv : v ≠ 0 := hv
     have e2 : 1 + -1 * 1 * (env "c" ^ 2 * v ^ 2)⁻¹ = (env "c" ^ 2 * v ^ 2 + -1 * 1) * (env "c" ^ 2 * v ^ 2)⁻¹ := by
       field_simp
-      ring
     beta_reduce
     rw [e2]
     ring
@@ -192,6 +194,8 @@ theorem rule26_subst [CharZero 𝕜] (L : Laws I P) (V : ArctanhValues I) (hM : 
   repeat' apply And.intro
   all_goals first
   | assumption
+  | exact L.fn.sinh_def _
+  | exact L.fn.cosh_def _
   | tauto
   | (rw [← s2]
      rw [eS1, ← hs0]
@@ -210,7 +214,7 @@ theorem rule94_subst [CharZero 𝕜] (L : Laws I P) (V : ArctanhValues I) (hM : 
   simp only [rule94] at hc ⊢
   read_rule at hc ⊢
   have he : env "e" = -(env "c" ^ 2 * env "d") := by linear_combination hc
-  have he : env "e" = -(env "c" ^ 2 * env "d") := by linear_combination he'
+  have he : env "e" = -(env "c" ^ 2 * env "d") := by linear_combination hc
   refine ⟨fun v => I.fn .arctanh ((env "c" * v)⁻¹), fun v => (1 + -((env "c" * v)⁻¹) ^ 2)⁻¹ * (-(env "c") / (env "c" * v) ^ 2), fun v => -1 * env "c" * v * I.root (1 + -1 * 1 * (env "c" ^ 2 * v ^ 2)⁻¹) 2 * (I.root (env "d" + env "e" * v ^ 2) 2)⁻¹, fun _ => rfl, fun _ _ => by ring, fun t ht hN => ?_⟩
   have hf : I.fnDefined .arctanh ((env "c" * t)⁻¹) := by tauto
   have u0 : env "c" * t ≠ 0 := by tauto
@@ -238,7 +242,6 @@ theorem rule94_subst [CharZero 𝕜] (L : Laws I P) (V : ArctanhValues I) (hM : 
   have D0 : env "d" ≠ 0 := fun h => rU.2 (by rw [eU, h, mul_zero, zero_mul])
   have eS : (env "c" ^ 2 * t ^ 2 + -1 * 1) * (env "c" ^ 2 * t ^ 2)⁻¹ = 1 + -((env "c" * t)⁻¹) ^ 2 := by
     field_simp
-    ring
   have qt : ¬env "c" ^ 2 * t ^ 2 = 0 := mul_ne_zero (pow_ne_zero 2 c0) (pow_ne_zero 2 t0)
   have hφ := (L.reciprocal_ratio_neg c0 t0 (by rw [eS]; exact ⟨hr, r1⟩) rU he).const_mul (-1 * env "c")
   have k1 := L.fn.sech_of (I.fn .arctanh (env "c" * t)⁻¹) (by rw [a2]; exact inv_ne_zero r0)
@@ -251,7 +254,6 @@ theorem rule94_subst [CharZero 𝕜] (L : Laws I P) (V : ArctanhValues I) (hM : 
     have hv : v ≠ 0 := hv
     have e2 : 1 + -1 * 1 * (env "c" ^ 2 * v ^ 2)⁻¹ = (env "c" ^ 2 * v ^ 2 + -1 * 1) * (env "c" ^ 2 * v ^ 2)⁻¹ := by
       field_simp
-      ring
     beta_reduce
     rw [e2]
     ring
@@ -261,6 +263,8 @@ theorem rule94_subst [CharZero 𝕜] (L : Laws I P) (V : ArctanhValues I) (hM : 
   repeat' apply And.intro
   all_goals first
   | assumption
+  | exact L.fn.sinh_def _
+  | exact L.fn.cosh_def _
   | tauto
   | (rw [← s2]
      rw [eS1, ← hs0]
@@ -314,6 +318,8 @@ theorem rule41_subst [CharZero 𝕜] (L : Laws I P) (V : ArctanhValues I) (hM : 
   repeat' apply And.intro
   all_goals first
   | assumption
+  | exact L.fn.sinh_def _
+  | exact L.fn.cosh_def _
   | tauto
   | (rw [← s2]
      field_simp
@@ -386,6 +392,8 @@ theorem rule43_subst [CharZero 𝕜] (L : Laws I P) (V : ArctanhValues I) (hM : 
      field_simp
      try ring)
   | assumption
+  | exact L.fn.sinh_def _
+  | exact L.fn.cosh_def _
   | tauto
 
 theorem rule43_v2fractional_real : CRule.HoldsFX rule43.heads rule43 .real :=
@@ -448,7 +456,6 @@ theorem rule44_subst [CharZero 𝕜] (L : Laws I P) (V : ArctanhValues I) (hM : 
   have y1 := L.alg.ne_zero _ _ dS
   have eS : (env "c" ^ 2 * t ^ 2 + -1 * 1) * (env "c" ^ 2 * t ^ 2)⁻¹ = 1 + -((env "c" * t)⁻¹) ^ 2 := by
     field_simp
-    ring
   have pd : P.pow (-1 * env "d") (env "q" + 1 * 2⁻¹) = (-1 * env "d") ^ (j - 1) * (-1 * env "d") := by
     rw [show env "q" + 1 * 2⁻¹ = ((j : ℤ) : 𝕜) by linear_combination hj, L.pow.pow_int, ← zpow_add_one₀ M0, sub_add_cancel]
   have dd : P.powDefined (-1 * env "d") (env "q" + 1 * 2⁻¹) := by
@@ -476,6 +483,8 @@ theorem rule44_subst [CharZero 𝕜] (L : Laws I P) (V : ArctanhValues I) (hM : 
      rw [x1]
      ring)
   | assumption
+  | exact L.fn.sinh_def _
+  | exact L.fn.cosh_def _
   | tauto
 
 theorem rule44_v2fractional_real : CRule.HoldsFX rule44.heads rule44 .real :=

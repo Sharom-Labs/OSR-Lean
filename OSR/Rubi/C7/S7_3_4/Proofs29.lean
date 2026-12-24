@@ -70,6 +70,8 @@ theorem rule93_listRule105Section7_3_1_subst [CharZero 𝕜] (L : Laws I P) (V :
      field_simp
      try ring)
   | assumption
+  | exact L.fn.sinh_def _
+  | exact L.fn.cosh_def _
   | tauto
 
 theorem rule93_listRule105Section7_3_1_v2fractional_real : CRule.HoldsFX rule93_listRule105Section7_3_1.heads rule93_listRule105Section7_3_1 .real :=
@@ -131,6 +133,8 @@ theorem rule93_listRule85_subst [CharZero 𝕜] (L : Laws I P) (V : ArctanhValue
      field_simp
      try ring)
   | assumption
+  | exact L.fn.sinh_def _
+  | exact L.fn.cosh_def _
   | tauto
 
 theorem rule93_listRule85_v2fractional_real : CRule.HoldsFX rule93_listRule85.heads rule93_listRule85 .real :=
@@ -215,6 +219,8 @@ theorem rule107_subst [CharZero 𝕜] (L : Laws I P) (V : ArctanhValues I) (hM :
      field_simp
      try ring)
   | assumption
+  | exact L.fn.sinh_def _
+  | exact L.fn.cosh_def _
   | tauto
 
 theorem rule107_v2fractional_real : CRule.HoldsFX rule107.heads rule107 .real :=
@@ -300,6 +306,8 @@ theorem rule109_subst [CharZero 𝕜] (L : Laws I P) (V : ArctanhValues I) (hM :
      field_simp
      try ring)
   | assumption
+  | exact L.fn.sinh_def _
+  | exact L.fn.cosh_def _
   | tauto
 
 theorem rule109_v2fractional_real : CRule.HoldsFX rule109.heads rule109 .real :=
@@ -372,7 +380,6 @@ theorem rule110_subst [CharZero 𝕜] (L : Laws I P) (V : ArctanhValues I) (hM :
   have y1 := L.alg.ne_zero _ _ dS
   have eS : (env "c" ^ 2 * t ^ 2 + -1 * 1) * (env "c" ^ 2 * t ^ 2)⁻¹ = 1 + -((env "c" * t)⁻¹) ^ 2 := by
     field_simp
-    ring
   have pd : P.pow (-1 * env "d") (env "q" + 1 * 2⁻¹) = (-1 * env "d") ^ (j - 1) * (-1 * env "d") := by
     rw [show env "q" + 1 * 2⁻¹ = ((j : ℤ) : 𝕜) by linear_combination hj, L.pow.pow_int, ← zpow_add_one₀ M0, sub_add_cancel]
   have dd : P.powDefined (-1 * env "d") (env "q" + 1 * 2⁻¹) := by
@@ -405,6 +412,8 @@ theorem rule110_subst [CharZero 𝕜] (L : Laws I P) (V : ArctanhValues I) (hM :
      rw [x1]
      ring)
   | assumption
+  | exact L.fn.sinh_def _
+  | exact L.fn.cosh_def _
   | tauto
 
 theorem rule110_v2fractional_real : CRule.HoldsFX rule110.heads rule110 .real :=

@@ -18,6 +18,9 @@ open Filter Topology
 namespace OSR.Toolkit
 open OSR.FractionalPower OSR.Calculus
 
+/-- `k = u (k u⁻¹)`. -/
+theorem eq_mul_mul_inv {K : Type} [Field K] {u k : K} (h : u ≠ 0) : k = u * (k * u⁻¹) := by field_simp
+
 /-- The values of the hyperbolic functions at an inverse hyperbolic tangent. -/
 structure ArctanhValues {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : Interp 𝕜) : Prop where
   ne : ∀ u, I.fnDefined .arctanh u → 1 + -u ^ 2 ≠ 0
@@ -56,10 +59,10 @@ theorem ArctanhValues.of {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : Powe
     linear_combination ha - hb
 
 theorem ArctanhValues.realWith (E : Ext ℝ) : ArctanhValues (Interp.real.withExt E) :=
-  .of (.realWith E) (.realWith E) (.realWith E)
+  .of (.realWith E) (.realWith E) (InvCalc.realWith E)
 
 theorem ArctanhValues.complexWith (E : Ext ℂ) : ArctanhValues (Interp.complex.withExt E) :=
-  .of (.complexWith E) (.complexWith E) (.complexWith E)
+  .of (.complexWith E) (.complexWith E) (InvCalc.complexWith E)
 
 theorem HalfPowers.complexWith (E : Ext ℂ) : HalfPowers (Interp.complex.withExt E) (PowerExt.complexWith E) :=
   fun z q hz => HalfPowers.offLog E z q hz
@@ -75,7 +78,7 @@ theorem Laws.reciprocal_ratio_neg (L : Laws I P) {c d e t : 𝕜} (c0 : c ≠ 0)
   have hs : HasDerivAt (fun v => c ^ 2 * v ^ 2) (c ^ 2 * (2 * t)) t := by
     simpa using (hasDerivAt_pow 2 t).const_mul (c ^ 2)
   have s1 : SlopeAt (fun v => c ^ 2 * v ^ 2 + -1 * 1) (c ^ 2 * (2 * t) * (c ^ 2 * t ^ 2 + -1 * 1)⁻¹) t :=
-    ⟨n0, (hs.add_const _).congr_deriv (by rw [← mul_assoc, mul_right_comm, mul_inv_cancel₀ n0, one_mul])⟩
+    ⟨n0, (hs.add_const _).congr_deriv (eq_mul_mul_inv n0)⟩
   have s2 : SlopeAt (fun v => c ^ 2 * v ^ 2) (2 * t⁻¹) t :=
     ⟨mul_ne_zero (pow_ne_zero 2 c0) (pow_ne_zero 2 t0), hs.congr_deriv (by field_simp)⟩
   have s3 : SlopeAt (fun v => d + e * v ^ 2) (c ^ 2 * (2 * t) * (c ^ 2 * t ^ 2 + -1 * 1)⁻¹) t := by
@@ -95,7 +98,7 @@ theorem Laws.root_ratio_neg (L : Laws I P) {c d e t : 𝕜} (h1 : RootOK I (1 + 
   have hs : HasDerivAt (fun v => -1 * c ^ 2 * v ^ 2) (-1 * c ^ 2 * (2 * t)) t :=
     ((hasDerivAt_pow 2 t).const_mul (-1 * c ^ 2)).congr_deriv (by push_cast; ring)
   have s1 : SlopeAt (fun v => 1 + -1 * c ^ 2 * v ^ 2) (-1 * c ^ 2 * (2 * t) * (1 + -1 * c ^ 2 * t ^ 2)⁻¹) t :=
-    ⟨n0, (hs.const_add 1).congr_deriv (by rw [← mul_assoc, mul_right_comm, mul_inv_cancel₀ n0, one_mul])⟩
+    ⟨n0, (hs.const_add 1).congr_deriv (eq_mul_mul_inv n0)⟩
   have s3 : SlopeAt (fun v => d + e * v ^ 2) (-1 * c ^ 2 * (2 * t) * (1 + -1 * c ^ 2 * t ^ 2)⁻¹) t := by
     have e1 : d + e * t ^ 2 = d * (1 + -1 * c ^ 2 * t ^ 2) := by rw [he]; ring
     have d0 : d ≠ 0 := left_ne_zero_of_mul (e1 ▸ h2.2)
