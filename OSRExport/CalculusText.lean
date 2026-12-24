@@ -342,14 +342,11 @@ whole file; `scripts/export_parts.py` puts it there. -/
 def renderElement (j : Json) (last := false) : String :=
   OSRText.renderAt "" 2 (if last then 2 else 1) (OSRText.constantHeads j)
 
-/-- What separates the fields of a record, and the records of a part.  JSON escapes both, and the reports have
-neither (`joinFields` checks it). -/
-def fieldSep : String := "\x1f"
-def recordSep : String := "\x1e"
-
+/-- The fields of a record of a part, as one text. -/
 def joinFields (fields : List String) : MetaM String := do
-  for f in fields do
-    if f.contains '\x1f' || f.contains '\x1e' then throwError "a separator of the export's parts is in {f}"
-  return fieldSep.intercalate fields
+  let some text := OSRText.joinFields? fields | throwError "a separator of the export's parts is in {fields.take 1}"
+  return text
+
+def recordSep : String := OSRText.recordSep.toString
 
 end OSRExport

@@ -13,7 +13,7 @@ The request is a file with one line per part, cells separated by tabs:
 | `rules MODULE FILE`, `status MODULE FILE`, `cases MODULE FILE` | a part of the section with this stated module |
 | `extras FILE` | the conformance cases of no rule |
 | `engine ID …` | the rules that the conformance cases are rewritten with, in this order |
-| `engine-of-status` | instead: the rules with a v1 proof over ℝ among those of the `status` lines |
+| `engine-of-status FILE` | instead: the rules with a v1 proof over ℝ among those of the `status` lines, in their order; their identifiers go to the file |
 
 The tables in `data/` are read and checked whole at every request.
 -/
@@ -84,11 +84,11 @@ def runRequest (evalRule : Name → MetaM Rule) (evalBRule : Name → MetaM Logi
   unless caseLines.isEmpty && extraLines.isEmpty do
     let declOf : Std.HashMap String Name := rows.foldl (fun m r => m.insert r.id r.ruleDecl) {}
     let mut ids := (lineOf "engine").flatten
-    unless (lineOf "engine-of-status").isEmpty do
-      -- in the order of the file: section by section, in the order of the `status` lines
+    for ofStatus in lineOf "engine-of-status" do
       for l in lineOf "status" do
         for row in ← sectionOf l[0]! do
           if proved.contains row.id then ids := ids.push row.id
+      IO.FS.writeFile ofStatus[0]! ("\n".intercalate ids.toList)
     let engine ← ids.mapM fun i => do
       let some decl := declOf[i]? | throwError "engine: {i} is not in the layout"
       evalCRule decl

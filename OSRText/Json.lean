@@ -106,4 +106,18 @@ def members? (column trail : Nat) (j : Json) : Option (Array (String × String))
 /-- `Json.pretty`. -/
 def pretty (j : Json) : String := renderAt "" 0 0 j
 
+/-- The character that separates the fields of a record in a part of the export, and the one between records.
+JSON escapes both. -/
+def fieldSep : Char := '\x1f'
+def recordSep : Char := '\x1e'
+
+/-- The fields with the separator between them; `none` if one of them has a separator in it. -/
+def joinFields? (fields : List String) : Option String :=
+  let clean (s : String) : Bool := Id.run do
+    let bytes := s.toUTF8
+    for b in bytes do
+      if b == 0x1f || b == 0x1e then return false
+    return true
+  if fields.all clean then some (fieldSep.toString.intercalate fields) else none
+
 end OSRText
