@@ -5441,16 +5441,16 @@
 =5440	range: sufficient. RUBI's tests on the parameters are left out where the result does not divide by them.
 =5441	branch cut left out: over ℝ, arcsech(u) has a value for u = 1, but there the new integrand has a zero denominator, so the points where u takes this value are left out; they have to be (an argument by hand, not proved in Lean). The points left out contain no interval (proved in Lean: OffCutThinReal). Over ℂ no point is left out.
 =5442	branch cut left out: over ℂ, the result contains √(-u^2), which has no value where -u^2 is a negative real number, so for the formula as RUBI writes it these points have to be left out. They contain no open set (proved in Lean). Over ℝ the root never has a value: see the variant _real_form.
-=5443	range: the statement has EqQ[Power[c, 2], -1] and NeQ[b, 0] in place of RUBI's tests (EqQ[Power[c, 2], -1]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. For d = 0 the integrand has no value, and for b = 0 the result has none.
-=5444	range: the statement has no condition in place of RUBI's tests (IGtQ[p, 1]; IGtQ[n, 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The rule writes the hyperbolic arctangent as two logarithms, which have values exactly where it has one, and the exponents can be any numbers.
-=5445	range: the statement has no condition in place of RUBI's tests (IGtQ[p, 0]; IntegerQ[n]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The rule writes the hyperbolic arctangent as two logarithms, which have values exactly where it has one, and the exponents can be any numbers.
-=5446	range: the statement has no condition in place of RUBI's tests (IGtQ[p, 0]; IntegerQ[m]; IntegerQ[n]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The rule writes the hyperbolic arctangent as two logarithms, which have values exactly where it has one, and the exponents can be any numbers.
-=5447	range: the statement has no condition in place of RUBI's tests (IGtQ[p, 1]; IGtQ[n, 0]; IntegerQ[m]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The rule writes the hyperbolic arctangent as two logarithms, which have values exactly where it has one, and the exponents can be any numbers.
-=5448	range: the statement has NeQ[Add[m, 1], 0] and NeQ[f, 0] in place of RUBI's tests (IGtQ[p, 0]; ILtQ[m, -1]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The exponents can be any numbers, and the result divides by f (m + 1).
-=5449	range: the statement has NeQ[d, 0] in place of RUBI's tests (IGtQ[p, 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The exponent p can be any number, and the result divides by d.
-=5450	range: the statement has no condition in place of RUBI's tests (RationalQ[n]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The two logarithms have values exactly where the hyperbolic arctangent has one, and n can be any number.
-=5451	range: the statement has NeQ[c, 0] in place of RUBI's tests (IGtQ[p, 1]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The exponent p can be any number. For c = 0 the argument of arctanh is -1, where it has no value. Over ℝ the variant _real_form has ln|x|.
-=5452	range: the statement has no condition in place of RUBI's tests (IGtQ[p, 1]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The exponent p can be any number. Over ℝ the variant _real_form has ln|x|.
+=5443	range: the statement has NeQ[c, 0] in place of RUBI's tests (IGtQ[p, 1]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The exponent p can be any number. For c = 0 the argument of arctanh is -1, where it has no value. Over ℝ the variant _real_form has ln|x|.
+=5444	range: the statement has NeQ[Add[m, 1], 0] and NeQ[f, 0] in place of RUBI's tests (IGtQ[p, 0]; ILtQ[m, -1]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The exponents can be any numbers, and the result divides by f (m + 1).
+=5445	range: the statement has no condition in place of RUBI's tests (IGtQ[p, 1]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The exponent p can be any number. Over ℝ the variant _real_form has ln|x|.
+=5446	range: the statement has NeQ[d, 0] in place of RUBI's tests (IGtQ[p, 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The exponent p can be any number, and the result divides by d.
+=5447	range: the statement has no condition in place of RUBI's tests (IGtQ[p, 1]; IGtQ[n, 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The rule writes the hyperbolic arctangent as two logarithms, which have values exactly where it has one, and the exponents can be any numbers.
+=5448	range: the statement has no condition in place of RUBI's tests (IGtQ[p, 0]; IntegerQ[n]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The rule writes the hyperbolic arctangent as two logarithms, which have values exactly where it has one, and the exponents can be any numbers.
+=5449	range: the statement has no condition in place of RUBI's tests (IGtQ[p, 0]; IntegerQ[m]; IntegerQ[n]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The rule writes the hyperbolic arctangent as two logarithms, which have values exactly where it has one, and the exponents can be any numbers.
+=5450	range: the statement has no condition in place of RUBI's tests (IGtQ[p, 1]; IGtQ[n, 0]; IntegerQ[m]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The rule writes the hyperbolic arctangent as two logarithms, which have values exactly where it has one, and the exponents can be any numbers.
+=5451	range: the statement has no condition in place of RUBI's tests (RationalQ[n]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The two logarithms have values exactly where the hyperbolic arctangent has one, and n can be any number.
+=5452	range: the statement has EqQ[Power[c, 2], -1] and NeQ[b, 0] in place of RUBI's tests (EqQ[Power[c, 2], -1]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. For d = 0 the integrand has no value, and for b = 0 the result has none.
 =5453	range: sufficient. The conditions say that A + B x + C x^2 is (C/d^2) ((c + d x)^2 - 1). They also allow c = 0, and RUBI's other tests are left out.
 =5454	strengthened: two conditions are appended: where the integrand has a value, the inner function u is differentiable (osr1#differentiable), and it is not constant near any point (osr1#nonconstant). They are written on a product with the factor v, so they ask nothing where v has no value.
 =5455	condition: it is sufficient, not necessary: the rule also holds for a constant u other than 1 (this is not proved in Lean).
@@ -6220,7 +6220,7 @@ integration.rubi_7_3_1_r31	=93	=13	=571	=494	=3360
 integration.rubi_7_3_1_r35	=572	=491	=3424
 integration.rubi_7_3_1_r43	=71	=13	=573	=491	=3182
 integration.rubi_7_3_1_r47	=74	=13	=574	=319	=3360
-integration.rubi_7_3_1_r5	=560	=71	=13	=37	=5175	=5451	=4495
+integration.rubi_7_3_1_r5	=560	=71	=13	=37	=5175	=5443	=4495
 integration.rubi_7_3_1_r51	=93	=13	=576	=319	=3360
 integration.rubi_7_3_1_r53	=93	=13	=577	=319	=3360
 integration.rubi_7_3_1_r65	=120	=13	=505	=506	=3421
@@ -6238,8 +6238,8 @@ integration.rubi_7_3_1_r9	=71	=13	=569	=491	=3182
 integration.rubi_7_3_1_r91	=71	=13	=585	=519	=3427
 integration.rubi_7_3_1_r95	=560	=13	=586	=516	=3426
 integration.rubi_7_3_2_r15	=13	=489	=1	=3300
-integration.rubi_7_3_2_r3	=560	=71	=13	=37	=5175	=5451	=4495
-integration.rubi_7_3_2_r7	=120	=13	=588	=5175	=5448	=4531	=4532
+integration.rubi_7_3_2_r3	=560	=71	=13	=37	=5175	=5443	=4495
+integration.rubi_7_3_2_r7	=120	=13	=588	=5175	=5444	=4531	=4532
 integration.rubi_7_3_3_r1	=71	=13	=569	=491	=3182
 integration.rubi_7_3_3_r13	=13	=492	=26	=3437
 integration.rubi_7_3_3_r15	=13	=58	=589	=3270
@@ -6276,7 +6276,7 @@ integration.rubi_7_3_4_r81	=120	=13	=559	=506	=3421
 integration.rubi_7_3_4_r9	=74	=13	=570	=494	=3360
 integration.rubi_7_3_4_r93	=191	=13	=562	=226	=3359
 integration.rubi_7_3_4_r97	=191	=13	=563	=526	=3428
-integration.rubi_7_3_5_r7	=120	=13	=588	=5175	=5448	=4531	=4532
+integration.rubi_7_3_5_r7	=120	=13	=588	=5175	=5444	=4531	=4532
 integration.rubi_7_3_7_r15	=560	=13	=528	=5175	=5374	=4495
 integration.rubi_7_3_7_r17	=13	=591	=530	=3429
 integration.rubi_7_3_7_r21	=591	=531	=3430
@@ -6951,13 +6951,13 @@ integration.rubi_7_3_4_r16	=572	=491	=3424
 integration.rubi_7_3_4_r54	=71	=13	=573	=491	=3182
 integration.rubi_7_3_4_r66	=71	=13	=573	=491	=3182
 integration.rubi_7_3_4_r76	=560	=13	=586	=516	=3426
-integration.rubi_7_3_2_r8	=120	=13	=588	=5175	=5448	=4531	=4532
+integration.rubi_7_3_2_r8	=120	=13	=588	=5175	=5444	=4531	=4532
 integration.rubi_7_3_1_r12	=560	=13	=561	=70	=3182
 integration.rubi_7_3_1_r68	=120	=13	=507	=506	=3421
 integration.rubi_7_3_1_r82	=71	=13	=581	=70	=3182
 integration.rubi_7_3_1_r92	=71	=13	=585	=519	=3427
 integration.rubi_7_3_3_r2	=560	=71	=13	=569	=491	=3182
-integration.rubi_7_3_5_r8	=120	=13	=588	=5175	=5448	=4531	=4532
+integration.rubi_7_3_5_r8	=120	=13	=588	=5175	=5444	=4531	=4532
 integration.rubi_7_3_4_r34	=93	=13	=577	=319	=3360
 integration.rubi_7_3_4_r50	=71	=13	=578	=491	=3182
 integration.rubi_7_3_4_r74	=71	=13	=668	=521	=3427
@@ -6966,7 +6966,7 @@ integration.rubi_7_3_1_r10	=560	=71	=13	=569	=491	=3182
 integration.rubi_7_3_1_r66	=120	=13	=505	=506	=3421
 integration.rubi_7_3_1_r80	=71	=13	=580	=511	=3420
 integration.rubi_7_3_1_r124	=13	=55	=496	=3422
-integration.rubi_7_3_2_r4	=71	=13	=37	=5175	=5452	=4620
+integration.rubi_7_3_2_r4	=71	=13	=37	=5175	=5445	=4620
 integration.rubi_7_3_4_r48	=120	=13	=507	=506	=3421
 integration.rubi_7_3_4_r62	=71	=13	=581	=70	=3182
 integration.rubi_7_3_4_r72	=71	=13	=585	=519	=3427
@@ -6977,7 +6977,7 @@ integration.rubi_7_3_1_r96	=560	=13	=586	=516	=3426
 integration.rubi_7_3_3_r10	=13	=55	=494	=3420
 integration.rubi_7_3_4_r24	=71	=13	=573	=491	=3182
 integration.rubi_7_3_4_r98	=191	=13	=563	=526	=3428
-integration.rubi_7_3_1_r6	=71	=13	=37	=5175	=5452	=4620
+integration.rubi_7_3_1_r6	=71	=13	=37	=5175	=5445	=4620
 integration.rubi_7_3_1_r44	=71	=13	=573	=491	=3182
 integration.rubi_7_3_1_r118	=191	=13	=563	=526	=3428
 integration.rubi_7_3_4_r46	=120	=13	=505	=506	=3421
@@ -7245,7 +7245,7 @@ integration.rubi_7_1_6_r1	=13	=1146	=3609
 integration.rubi_7_3_2_r6	=71	=13	=91	=638	=3269
 integration.rubi_7_3_5_r6	=71	=13	=1147	=1129	=3602
 integration.rubi_7_3_5_r19	=13	=1125	=1148	=3610
-integration.rubi_7_3_2_r1	=71	=13	=1128	=5175	=5449	=4531	=4532
+integration.rubi_7_3_2_r1	=71	=13	=1128	=5175	=5446	=4531	=4532
 integration.rubi_7_3_2_r10	=71	=13	=91	=1129	=3602
 integration.rubi_7_2_6_r1	=558	=13	=1146	=3609
 integration.rubi_7_2_6_r19	=558	=13	=1149	=5175	range: the statement has NeQ[b, 0] in place of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The formula holds for every n. At x = 0 the integrand has no value: arccosh(1) = 0 to the power n.	=4545	=4495
@@ -7350,7 +7350,7 @@ integration.rubi_7_1_3_r7	=77	=13	=736	=5175	=5289	=4545	=4495
 integration.rubi_7_1_6_r4	=13	=1167	=1190	=3628
 integration.rubi_7_3_1_r105	=560	=71	=13	=1179	=70	=3183
 integration.rubi_7_3_1_r173	=71	=13	=91	=638	=3269
-integration.rubi_7_3_5_r2	=71	=13	=1128	=5175	=5449	=4531	=4532
+integration.rubi_7_3_5_r2	=71	=13	=1128	=5175	=5446	=4531	=4532
 integration.rubi_7_3_5_r17	=13	=1125	=1180	=3624
 integration.rubi_7_3_2_r6_b	=71	=13	=1147	=1129	=3602
 integration.rubi_7_3_2_r19	=13	=1125	=1148	=3610
@@ -7407,7 +7407,7 @@ integration.rubi_7_1_1_r3	=13	=37	=3269
 integration.rubi_7_1_6_r3	=13	=1167	=1126	=3600
 integration.rubi_7_1_2_r6	=85	=13	=86	=476	=3269
 integration.rubi_7_3_1_r172	=71	=13	=91	=638	=3269
-integration.rubi_7_3_5_r1	=71	=13	=1128	=5175	=5449	=4531	=4532
+integration.rubi_7_3_5_r1	=71	=13	=1128	=5175	=5446	=4531	=4532
 integration.rubi_3_1_2_r2_nondegenerate	strengthened: the condition b*n ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. integration.rubi_3_1_2_r2 itself has the conditions that RUBI's pattern implies.	domain: proved over ℝ, including the substitution and local definedness of its residual integral; refuted over ℂ at the logarithm branch cut, even with b*n ≠ 0.	=13	=19
 integration.rubi_3_1_2_r7_nondegenerate	strengthened: the condition n ≠ 0 (relation1#neq) is appended to the converted v0.1 conditions. integration.rubi_3_1_2_r7 itself has the conditions that RUBI's pattern implies.	=13	=327	=347
 integration.rubi_7_3_5_r10	=71	=13	=91	=1129	=3602
@@ -7467,7 +7467,7 @@ integration.rubi_7_1_2_r1	=77	=13	=1	=5175	range: the statement has NeQ[b, 0] an
 integration.rubi_7_3_5_r9	=71	=13	=91	=1129	=3602
 integration.rubi_7_3_5_r20	=13	=1125	=1148	=3610
 integration.rubi_7_3_4_r85	=560	=71	=13	=1179	=70	=3183
-integration.rubi_7_3_2_r2	=71	=13	=1128	=5175	=5449	=4531	=4532
+integration.rubi_7_3_2_r2	=71	=13	=1128	=5175	=5446	=4531	=4532
 integration.rubi_7_3_2_r17	=13	=1125	=1180	=3624
 integration.rubi_7_2_6_r2	=558	=13	=1163	=3619
 integration.rubi_5_3_7_r19	=2397	=2398	=5242	=37	=5183	=5245	=4495
@@ -9217,8 +9217,8 @@ integration.release4173_7_3_4_r145	=1630	=1382	complex: proved with the principa
 integration.release4173_7_3_4_r147	scope: The source and both residuals require f+g*x^2>0 around the evaluation point; the proof differentiates the logarithm on this open domain. No explicit parameter guards are required. The real arccoth branch requires c*x != 0 and -1 < 1/(c*x) < 1.	=1598	=1599
 integration.release4173_7_3_4_r155	scope: The source and both residuals require f+g*x^2>0 around the evaluation point; the proof differentiates the logarithm on this open domain. The source requires m/2 to be a negative integer, ensuring m+1 is nonzero. The real arccoth branch requires c*x != 0 and -1 < 1/(c*x) < 1.	=1600	=1599
 integration.release4173_7_3_4_r161	scope: Strict positivity of the logarithm argument and the coefficient relation force f and g nonzero whenever the reciprocal-angle input is defined. The real arccoth branch requires c*x != 0 and -1 < 1/(c*x) < 1.	=1598	=1599
-integration.release4173_7_3_5_r7	=1322	=5175	=5448	=4531	=4532
-integration.release4173_7_3_5_r8	=1322	=5175	=5448	=4531	=4532
+integration.release4173_7_3_5_r7	=1322	=5175	=5444	=4531	=4532
+integration.release4173_7_3_5_r8	=1322	=5175	=5444	=4531	=4532
 integration.release4173_7_3_6_r1	=1632	=1633	=1286	scope: Odd n; the real source requires |a*x|<1.	=5175	=5363	=4545	=4495
 integration.release4173_7_3_6_r2	=1632	=1633	independence: The source explicitly requires a, c, m free of x.	scope: Odd n; the real source requires |a*x|<1. The monomial weight uses integer powers.	=5175	range: the statement has no condition in place of RUBI's tests (IntegerQ[Multiply[Add[n, Multiply[-1, 1]], Power[2, -1]]]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The formula holds for every n and m.	=4545	=4495
 integration.release4173_7_3_6_r5	scope: The guard makes n odd. The residual contains the unsupported noninteger power n/2 in the integer-power interpreter. Its native identity holds on the proved positive branch. No source-compatible restriction with nonempty domain makes that residual exponent integral.	=1634	=1635	=3570
@@ -12058,20 +12058,20 @@ integration.rubi_7_2_5_r22	=1650	=13	=1651	=1765	=1258	=2169
 integration.rubi_7_2_6_r18	=1650	=13	=1651	=1258	=2170	=3708
 integration.rubi_7_2_6_r20	=1650	=13	=77	=1258	=2232	=5175	range: the statement has NeQ[b, 0] in place of RUBI's tests (IGtQ[n, 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The formula holds for every n.	=4545	=4495
 integration.rubi_7_2_6_r21	=1650	=13	=104	=1258	=2233	=5175	range: the statement has NeQ[b, 0] in place of RUBI's tests (IGtQ[m, 0]; IGtQ[n, 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The formula holds for every n.	=4545	=4495
-integration.rubi_7_3_1_r3	=1650	=13	=127	=1664	=37	=5175	=5444	=4619	=4620
-integration.rubi_7_3_1_r4	=1650	=13	=127	=1664	=37	=5175	=5444	=4619	=4620
+integration.rubi_7_3_1_r3	=1650	=13	=127	=1664	=37	=5175	=5447	=4619	=4620
+integration.rubi_7_3_1_r4	=1650	=13	=127	=1664	=37	=5175	=5447	=4619	=4620
 integration.rubi_7_3_1_old_r7	=1650	=13	=1765	=1
 integration.rubi_7_3_1_old_r8	=1650	=13	=1765	=1
 integration.rubi_7_3_1_r2	=1650	=13	=91	=71	=638
 integration.rubi_7_3_1_r169	=1650	=13	=2
-integration.rubi_7_3_1_r170	=1650	=13	=71	=1664	=638	=5175	=5445	=4619	=4620
-integration.rubi_7_3_1_r171	=1650	=13	=71	=1664	=638	=5175	=5445	=4619	=4620
-integration.rubi_7_3_1_r176	=1650	=13	=71	=1664	=1053	=5175	=5446	=4619	=4620
-integration.rubi_7_3_1_r177	=1650	=13	=71	=1664	=1053	=5175	=5446	=4619	=4620
+integration.rubi_7_3_1_r170	=1650	=13	=71	=1664	=638	=5175	=5448	=4619	=4620
+integration.rubi_7_3_1_r171	=1650	=13	=71	=1664	=638	=5175	=5448	=4619	=4620
+integration.rubi_7_3_1_r176	=1650	=13	=71	=1664	=1053	=5175	=5449	=4619	=4620
+integration.rubi_7_3_1_r177	=1650	=13	=71	=1664	=1053	=5175	=5449	=4619	=4620
 integration.rubi_7_3_2_old_r9	=1650	=13	=2171	=71	=1657	=2172	=3872
 integration.rubi_7_3_2_old_r10	=1650	=13	=2171	=71	=1657	=2172	=3872
-integration.rubi_7_3_2_r11	=1650	=13	=117	=1664	=476	=5175	=5447	=4619	=4620
-integration.rubi_7_3_2_r12	=1650	=13	=117	=1664	=476	=5175	=5447	=4619	=4620
+integration.rubi_7_3_2_r11	=1650	=13	=117	=1664	=476	=5175	=5450	=4619	=4620
+integration.rubi_7_3_2_r12	=1650	=13	=117	=1664	=476	=5175	=5450	=4619	=4620
 integration.rubi_7_3_2_old_r19	=1650	=13	=1765	=90
 integration.rubi_7_3_2_old_r20	=1650	=13	=1765	=90
 integration.rubi_7_3_1_r19	=1650	=13	=2173	=93	=1664	=494	=3420
@@ -12129,8 +12129,8 @@ integration.rubi_7_3_2_u_r3	=1650	=13	=1765	=1654	=279	=4560	=4619	=4620
 integration.rubi_7_3_2_u_r4	=1650	=13	=1765	=1654	=279	=4560	=4619	=4620
 integration.rubi_7_3_2_u_r11	=1650	=13	=1765	=1654	=2191	=4560	=4619	=4620
 integration.rubi_7_3_2_u_r12	=1650	=13	=1765	=1654	=2191	=4560	=4619	=4620
-integration.rubi_7_3_2_u_r13	=1650	=13	=77	=2252	=5175	=5450	=4619	=4620
-integration.rubi_7_3_2_r14	=1650	=13	=77	=2252	=5175	=5450	=4619	=4620
+integration.rubi_7_3_2_u_r13	=1650	=13	=77	=2252	=5175	=5451	=4619	=4620
+integration.rubi_7_3_2_r14	=1650	=13	=77	=2252	=5175	=5451	=4619	=4620
 integration.rubi_7_3_3_expo_r3	=1650	=13	=1655	=5175	range: the statement has no condition in place of RUBI's tests (Not[IntegerQ[Multiply[Add[n, Multiply[-1, 1]], Power[2, -1]]]]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The formula holds for every n.	=4545	=4495
 integration.release4173_7_3_6_r4	=1650	=13	matching: the optional wildcards c., m. and a. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	=5175	range: the statement has no condition in place of RUBI's tests (Not[IntegerQ[Multiply[Add[n, Multiply[-1, 1]], Power[2, -1]]]]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The formula holds for every n and m.	=4545	=4495
 integration.rubi_7_3_3_r8	=1650	=13	conditions: RUBI's EqQ[Add[Multiply[Power[a, 2], Power[c, 2]], Multiply[-1, Power[d, 2]]], 0]; Not[Or[IntegerQ[p], GtQ[c, 0]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=1651	=1654	=2245	=4038	superseded: integration.rubi_7_3_3_r8_complex_coefficients is proved with a wider condition.
@@ -14783,8 +14783,8 @@ integration.rubi_4_1_10_r6	=2397	=3139	=3283	conditions: RUBI's EqQ[Add[Multiply
 integration.rubi_6_1_12_r17	=2397	=3140	=3284	=16
 integration.rubi_6_1_12_r18	=2397	=3141	=3284	branch cut left out: the result contains CoshIntegral[d x^n], which over C is not continuous where d x^n is a negative real number, although the integrand has a value there. It jumps by 2 pi i there, so the exclusion is necessary.	=16
 integration.rubi_6_1_12_r18_nondegenerate	strengthened: adds the conditions d > 0 and n ∉ ℤ or n/2 ∈ ℤ.  The result has CoshIntegral[d x^n], which has no value over ℝ where d x^n < 0.	complex: not proved; the result has CoshIntegral of d x^n, and OSR gives CoshIntegral no value on its branch cut, the negative real axis, which the argument can reach where the integrand has a value.
-integration.rubi_7_1_6_r7	=2397	=3142	=279	=4422	=5175	=5443	=4532
-integration.rubi_7_1_6_r10	=2397	=3142	=279	=4422	=5175	=5443	=4532
+integration.rubi_7_1_6_r7	=2397	=3142	=279	=4422	=5175	=5452	=4532
+integration.rubi_7_1_6_r10	=2397	=3142	=279	=4422	=5175	=5452	=4532
 integration.rubi_7_2_6_r8	=2397	=3142	=3158	=1258	=279	=4412
 integration.rubi_7_2_6_r8_nondegenerate	=4407	=4412
 integration.rubi_7_2_6_r9	=2397	=3142	=3158	=1258	=279
@@ -16735,6 +16735,16 @@ integration.rubi_7_5_2_r32_nonconstant	=4502	=4503	=5442
 integration.rubi_7_5_2_r34_nonconstant	=4502	=4503	=5442
 integration.release4173_7_5_2_r38_nonconstant	=4502	=4503	=5442
 integration.rubi_7_5_2_r36_nonconstant	=4502	=4503	=5442
+integration.rubi_4_1_6_r1_nondegenerate	strengthened: the zeros of a + b cos(d + e x) + c sin(d + e x) are left out (`excluded`). integration.rubi_4_1_6_r1 itself is as RUBI prints it, and stays with its counterexample: over ℝ, at a = 5, b = 3, c = 4, d = 0, e = 1, x = arccos(3/5) + π, the integrand is 0, but the printed result divides by it.
+integration.rubi_4_1_6_r3_nondegenerate	strengthened: the zeros of c cos(d + e x) - b sin(d + e x) are left out (`excluded`). integration.rubi_4_1_6_r3 itself is as RUBI prints it, and stays with its counterexamples: at a = 5, b = 3, c = 4, d = 0, e = 1, x = arccos(3/5), the integrand is 1/10, but the printed result divides by 0.
+integration.rubi_4_1_6_r18_corrected	corrected: for ℝ, ln(a + b cos(d + e x) + c sin(d + e x)) becomes ln|a + b cos(d + e x) + c sin(d + e x)|. integration.rubi_4_1_6_r18 itself is as RUBI prints it, and stays with its counterexamples: the printed logarithm has no value over ℝ where a + b cos(d + e x) + c sin(d + e x) < 0, although the integrand has one.
+integration.rubi_4_1_6_r18_off_cut_nondegenerate	strengthened: over ℂ only points x are taken where a + b cos(d + e x) + c sin(d + e x) is not a real number ≤ 0 (`offCutComplex`). integration.rubi_4_1_6_r18 itself is as RUBI prints it, and stays with its counterexamples: over ℂ the printed result jumps across the branch cut of its logarithm, although the integrand is differentiable there.
+integration.rubi_4_1_6_r19_corrected	corrected: for ℝ, ln(a + b cos(d + e x) + c sin(d + e x)) becomes ln|a + b cos(d + e x) + c sin(d + e x)|. integration.rubi_4_1_6_r19 itself is as RUBI prints it, and stays with its counterexamples: the printed logarithm has no value over ℝ where a + b cos(d + e x) + c sin(d + e x) < 0, although the integrand has one.
+integration.rubi_4_1_6_r19_off_cut_nondegenerate	strengthened: over ℂ only points x are taken where a + b cos(d + e x) + c sin(d + e x) is not a real number ≤ 0 (`offCutComplex`). integration.rubi_4_1_6_r19 itself is as RUBI prints it, and stays with its counterexamples: over ℂ the printed result jumps across the branch cut of its logarithm, although the integrand is differentiable there.
+integration.rubi_4_1_6_r20_corrected	corrected: for ℝ, ln(a + b cos(d + e x) + c sin(d + e x)) becomes ln|a + b cos(d + e x) + c sin(d + e x)|. integration.rubi_4_1_6_r20 itself is as RUBI prints it, and stays with its counterexamples: the printed logarithm has no value over ℝ where a + b cos(d + e x) + c sin(d + e x) < 0, although the integrand has one.
+integration.rubi_4_1_6_r20_off_cut_nondegenerate	strengthened: over ℂ only points x are taken where a + b cos(d + e x) + c sin(d + e x) is not a real number ≤ 0 (`offCutComplex`). integration.rubi_4_1_6_r20 itself is as RUBI prints it, and stays with its counterexamples: over ℂ the printed result jumps across the branch cut of its logarithm, although the integrand is differentiable there.
+integration.rubi_4_1_6_r21_corrected	corrected: for ℝ, ln(a + b cos(d + e x) + c sin(d + e x)) becomes ln|a + b cos(d + e x) + c sin(d + e x)|. integration.rubi_4_1_6_r21 itself is as RUBI prints it, and stays with its counterexamples: the printed logarithm has no value over ℝ where a + b cos(d + e x) + c sin(d + e x) < 0, although the integrand has one.
+integration.rubi_4_1_6_r21_off_cut_nondegenerate	strengthened: over ℂ only points x are taken where a + b cos(d + e x) + c sin(d + e x) is not a real number ≤ 0 (`offCutComplex`). integration.rubi_4_1_6_r21 itself is as RUBI prints it, and stays with its counterexamples: over ℂ the printed result jumps across the branch cut of its logarithm, although the integrand is differentiable there.
 integration.rubi_7_3_1_r5_real_form	corrected: for ℝ, ln|x| for 2 arctanh(1 - 2/(1 - c x)) in the result and in the remaining integral. Both have the derivative 1/x. integration.rubi_7_3_1_r5 itself has no real value where c x > 0.	=4765
 integration.rubi_7_3_2_r3_real_form	corrected: for ℝ, ln|x| for 2 arctanh(1 - 2/(1 - c x)) in the result and in the remaining integral. Both have the derivative 1/x. integration.rubi_7_3_2_r3 itself has no real value where c x > 0.	=4765
 integration.rubi_7_3_1_r6_real_form	corrected: for ℝ, ln|x| for 2 arccoth(1 - 2/(1 - c x)) in the result and in the remaining integral. Both have the derivative 1/x. integration.rubi_7_3_1_r6 itself has no real value where c x < 0.	=4765
