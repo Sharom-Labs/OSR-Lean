@@ -17,6 +17,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`AmplitudeIntegral.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AmplitudeIntegral.lean) | Integrals in an amplitude. |
 | [`AppellF1.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AppellF1.lean) | Appell's `F₁(a; b₁, b₂; a + 1; x, y)`. |
 | [`AppellF1Calc.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AppellF1Calc.lean) | `AppellF1` in rule proofs. |
+| [`ArccoshOfFunction.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ArccoshOfFunction.lean) | `arccosh (u(x))` over ℝ. |
 | [`ArccothExponential.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ArccothExponential.lean) | The exponential of a multiple of arccoth w. |
 | [`ArctanByParts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ArctanByParts.lean) | Integration by parts with `arctan (c + d T(x))`, where `T` is `tan`, `cot`, `tanh`, or `coth`. |
 | [`ArctanHalf.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ArctanHalf.lean) | `arctan (v ± √(v² + 1))` over ℂ. |
@@ -27,6 +28,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`ArctanSum.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ArctanSum.lean) | `arctan(z) + arctan(1/z)` is `π/2` or `-π/2`. |
 | [`ArctanhByParts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ArctanhByParts.lean) | Integration by parts with `arctanh (c + d T(x))`, where `T` is `tan`, `cot`, `tanh`, or `coth`. |
 | [`ArctanhLogarithm.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ArctanhLogarithm.lean) | The inverse hyperbolic tangent over `ℝ` as a difference of logarithms. |
+| [`ArctanhOfFunction.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ArctanhOfFunction.lean) | Derivatives of `arctanh u` and `arccoth u`, as the rules write them. |
 | [`BasePowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BasePowers.lean) | Powers of a base that changes sign. |
 | [`BesselJ.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BesselJ.lean) | Derivatives of the Bessel function `J`. |
 | [`BinomialFractionGoals.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BinomialFractionGoals.lean) | Rules whose result is a term and a finite sum. |
@@ -152,6 +154,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`LinearCombinationSums.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LinearCombinationSums.lean) | Linear combinations of integrals: sums over coefficients. |
 | [`LiteralSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LiteralSubstitution.lean) | Rules whose integrand is literally `H[g(x)]`. |
 | [`LocalFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LocalFactor.lean) | Substitutions with a factor that is constant only near each point. |
+| [`LocalSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LocalSubstitution.lean) | Substitutions with a factor that is constant only near each point. |
 | [`LocallyConstantBases.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LocallyConstantBases.lean) | Locally constant factors with several new bases. |
 | [`LocallyConstantExcluded.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LocallyConstantExcluded.lean) | A locally constant factor, away from the zeros of a new denominator. |
 | [`LocallyConstantFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LocallyConstantFactor.lean) | Locally constant factors: rules `∫ F = C(x) ∫ H`. |
@@ -242,6 +245,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`ReductionFormula.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReductionFormula.lean) | Results with boundary terms and integrals. |
 | [`ReductionScale.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReductionScale.lean) | Constant factors and endpoints in reduction formulas. |
 | [`ReductionTwoIntegrals.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReductionTwoIntegrals.lean) | Results with a boundary term, locally constant factors, and up to two integrals. |
+| [`RewrittenIntegrand.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RewrittenIntegrand.lean) | Rules that rewrite the integrand. |
 | [`RootLeaves.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RootLeaves.lean) | More subexpressions for the substitution `y = u ^ (1/k)`. |
 | [`RootOfUnitySums.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RootOfUnitySums.lean) | Partial fractions of `1 / (1 - y^N)` over the roots of unity. |
 | [`RootSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RootSubstitution.lean) | The substitution `y = u ^ (1/k)`. |
@@ -270,6 +274,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`SubstitutionPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SubstitutionPowers.lean) | Substitutions `y = y(x)` in powers of an unknown function. |
 | [`SubstitutionRange.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SubstitutionRange.lean) | The exact range of a rule that substitutes `y = x ^ n / (a + b x ^ n)`. |
 | [`SubstitutionRule.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SubstitutionRule.lean) | Substitution rules, proved pointwise. |
+| [`SymbolicExponents.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SymbolicExponents.lean) | Powers of x as new variables, with symbolic exponents. |
 | [`Syntax.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/Syntax.lean) | Tactic abbreviations shared by hand-written proofs. |
 | [`TanCarry.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/TanCarry.lean) | Integrands of sin and cos with `y = tan(φ) / δ` or `y = cot(φ) / δ`. |
 | [`Tangent.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/Tangent.lean) | Tangent and cotangent: linear arguments, sample values, and corrected rules. |
@@ -340,6 +345,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`C4/S4_3/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/C4/S4_3/Lemmas.lean) | Section 4.3: integer exponents, and squares of tangent and cotangent. |
 | [`C4/S4_3_2_1/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/C4/S4_3_2_1/Lemmas.lean) | Section 4.3.2.1: more integer exponents. |
 | [`C4/S4_5/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/C4/S4_5/Lemmas.lean) | Section 4.5: where `a + b csc(e + f x)` under a root is positive. |
+| [`C4/S4_7_4/Lemmas/DoubleAngle.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/C4/S4_7_4/Lemmas/DoubleAngle.lean) | Section 4.7.4: products of powers of `cos u` or `sin u` and `sin 2u`, and `cos u + sin u + √sin 2u`. |
 | [`C4/S4_7_4/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/C4/S4_7_4/Lemmas.lean) | Section 4.7.4: a linear argument that is twice another. |
 | [`C5/S5_1/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/C5/S5_1/Lemmas.lean) | Section 5.1: where arcsine is differentiable: the argument lies strictly between -1 and 1. |
 | [`C5/S5_1_4/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/C5/S5_1_4/Lemmas.lean) | Section 5.1.4: a sample point. |

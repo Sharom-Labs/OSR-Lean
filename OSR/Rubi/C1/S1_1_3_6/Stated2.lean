@@ -134,19 +134,8 @@ def rule23 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.app2 .mul (.int (-1)) (.var "n"))))) (.var "p")) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.app2 .mul (.int (-1)) (.var "n"))))) (.var "q"))) (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.pow (.var "x") (.app2 .mul (.int (-1)) (.var "n"))))) (.var "r"))) (.pow (.pow (.var "x") (.app2 .add (.var "m") (.int 2))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["g", "m", "a", "b", "n", "p", "c", "d", "q", "e", "f", "r"]
-  conditions := [.int (.var "n"),
-    .gt (.int 0) (.var "n"),
-    .nrat (.var "m"),
-    .ne (.var "g") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "q") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "f") (.int 0),
-    .ne (.var "r") (.int 0)]
+  conditions := []
+  offCutComplex := [(.var "x")]
   priority := 201313
   description := "RUBI 1.1.3.6 #20"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:20" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#20"

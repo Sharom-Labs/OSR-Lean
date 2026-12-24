@@ -6096,3 +6096,92 @@ integration.rubi_7_3_1_r6	*	-	-	exact
 integration.rubi_7_3_2_r4	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
 integration.rubi_7_3_2_r4	all	-	-	-	RUBI's tests only choose between rules. The exponent p can be any number. Over ℝ the variant _real_form has ln|x|.
 integration.rubi_7_3_2_r4	*	-	-	exact	
+integration.rubi_1_1_3_2_r86	all	EqQ[Add[Multiply[u0, v1], Multiply[-1, Multiply[u1, v0]]], 0]; NeQ[v1, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_2_r86	*	-	-	sufficient	
+integration.rubi_1_1_3_4_r68	all	EqQ[Add[Multiply[u0, v1], Multiply[-1, Multiply[u1, v0]]], 0]; NeQ[v1, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_4_r68	*	-	-	sufficient	
+integration.rubi_1_1_3_8_r15	all	EqQ[Add[Multiply[u0, v1], Multiply[-1, Multiply[u1, v0]]], 0]; NeQ[v1, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_8_r15	*	-	-	sufficient	
+integration.rubi_1_1_4_2_r21	all	EqQ[Add[Multiply[u0, v1], Multiply[-1, Multiply[u1, v0]]], 0]; NeQ[v1, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_4_2_r21	*	-	-	sufficient	
+integration.rubi_1_2_2_2_r21	all	EqQ[Add[Multiply[u0, v1], Multiply[-1, Multiply[u1, v0]]], 0]; NeQ[v1, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_2_r21	*	-	-	sufficient	
+integration.rubi_1_2_3_2_r30	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Multiply[u0, v1], Multiply[-1, Multiply[u1, v0]]], 0]; NeQ[v1, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_2_r30	*	-	-	sufficient	
+integration.rubi_1_2_3_4_r88	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Multiply[u0, v1], Multiply[-1, Multiply[u1, v0]]], 0]; NeQ[v1, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_4_r88	*	-	-	sufficient	
+integration.rubi_1_2_3_6_r20	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Multiply[u0, v1], Multiply[-1, Multiply[u1, v0]]], 0]; NeQ[v1, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_6_r20	*	-	-	sufficient	
+integration.rubi_1_1_3_2_r60	all	-	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_3_2_r60	*	-	-	sufficient	
+integration.rubi_1_1_3_2_r61	all	-	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_3_2_r61	*	-	-	sufficient	
+integration.rubi_1_1_3_4_r53	all	-	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_3_4_r53	*	-	-	sufficient	
+integration.rubi_1_1_3_6_r20	all	-	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_3_6_r20	*	-	-	sufficient	
+integration.rubi_1_2_3_2_r20	all	EqQ[n2, Multiply[2, n]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_2_r20	*	-	-	sufficient	
+integration.rubi_1_2_3_4_r73	all	EqQ[n2, Multiply[2, n]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_4_r73	*	-	-	sufficient	
+integration.rubi_1_2_3_4_r74	all	EqQ[n2, Multiply[2, n]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_4_r74	*	-	-	sufficient	
+integration.rubi_1_3_4_r14	all	NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_3_4_r14	*	-	exact	sufficient	
+integration.rubi_1_3_4_r17	all	EqQ[n2, Multiply[2, n]]; NeQ[d, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_3_4_r17	*	-	sufficient	sufficient	Outside the condition n2 = 2 n the formula holds in special cases, such as p = 0.
+integration.rubi_1_3_4_r20	all	EqQ[n2, Multiply[-2, n]]; Or[IntegerQ[Multiply[2, n]], GtQ[d, 0]]; NeQ[d, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_3_4_r20	*	-	sufficient	sufficient	
+integration.rubi_1_3_4_r15	all	Or[IntegerQ[m], GtQ[c, 0]]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_3_4_r15	*	-	sufficient	sufficient	
+integration.rubi_1_3_4_r18	all	EqQ[n2, Multiply[2, n]]; Or[IntegerQ[m], GtQ[d, 0]]; NeQ[d, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_3_4_r18	*	-	sufficient	sufficient	
+integration.rubi_1_3_4_r21	all	EqQ[n2, Multiply[-2, n]]; Or[IntegerQ[m], GtQ[d, 0]]; Or[IntegerQ[Multiply[2, n]], GtQ[d, 0]]; NeQ[d, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_3_4_r21	*	-	sufficient	sufficient	
+integration.rubi_1_3_4_norm_r16	all	NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_3_4_norm_r16	*	-	-	sufficient	
+integration.rubi_1_3_4_norm_r19	all	EqQ[n2, Multiply[2, n]]; NeQ[d, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_3_4_norm_r19	*	-	-	sufficient	
+integration.rubi_1_3_4_r22	all	EqQ[n2, Multiply[-2, n]]; Or[IntegerQ[Multiply[2, n]], GtQ[d, 0]]; NeQ[d, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_3_4_r22	*	-	-	sufficient	
+integration.release4173_1_2_2_2_r6	all	IntegerQ[Multiply[Add[m, Multiply[-1, 1]], Power[2, -1]]]	-	-	RUBI's other tests only choose between rules.
+integration.release4173_1_2_2_2_r6	*	-	sufficient	sufficient	Over ℝ the formula holds for every m that is no even integer (the variant _real_exponent); over ℂ, x^m and the power of x^2 can differ by a constant factor for other m.
+integration.rubi_1_1_2_4_r23	all	IntegerQ[Multiply[Add[m, Multiply[-1, 1]], Power[2, -1]]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_4_r23	*	-	sufficient	sufficient	Over ℝ the formula holds for every m that is no even integer (the variant _real_exponent); over ℂ, x^m and the power of x^2 can differ by a constant factor for other m.
+integration.rubi_1_2_2_4_r7	all	IntegerQ[Multiply[Add[m, Multiply[-1, 1]], Power[2, -1]]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_4_r7	*	-	sufficient	sufficient	Over ℝ the formula holds for every m that is no even integer (the variant _real_exponent); over ℂ, x^m and the power of x^2 can differ by a constant factor for other m.
+integration.rubi_1_2_2_6_r1	all	IntegerQ[Multiply[Add[m, Multiply[-1, 1]], Power[2, -1]]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_6_r1	*	-	sufficient	sufficient	Over ℝ the formula holds for every m that is no even integer (the variant _real_exponent); over ℂ, x^m and the power of x^2 can differ by a constant factor for other m.
+integration.rubi_1_2_2_4_r1	all	IntegerQ[Multiply[Add[m, Multiply[-1, 1]], Power[2, -1]]]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_4_r1	*	-	sufficient	sufficient	Over ℝ the formula holds for every m that is no even integer (the variant _real_exponent); over ℂ, x^m and the power of x^2 can differ by a constant factor for other m.
+integration.rubi_1_2_2_4_r2	all	IntegerQ[Multiply[Add[m, Multiply[-1, 1]], Power[2, -1]]]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_4_r2	*	-	sufficient	sufficient	Over ℝ the formula holds for every m that is no even integer (the variant _real_exponent); over ℂ, x^m and the power of x^2 can differ by a constant factor for other m.
+integration.rubi_1_1_3_4_r1	all	Or[IntegerQ[m], GtQ[e, 0]]; IntegerQ[Multiply[Add[m, 1], Power[n, -1]]]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_4_r1	*	-	sufficient	sufficient	
+integration.rubi_1_1_3_6_r1	all	Or[IntegerQ[m], GtQ[g, 0]]; IntegerQ[Multiply[Add[m, 1], Power[n, -1]]]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_6_r1	*	-	sufficient	sufficient	
+integration.rubi_1_2_3_4_r1	all	EqQ[n2, Multiply[2, n]]; Or[IntegerQ[m], GtQ[f, 0]]; IntegerQ[Multiply[Add[m, 1], Power[n, -1]]]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_4_r1	*	-	sufficient	sufficient	
+integration.rubi_1_2_3_4_r2	all	EqQ[n2, Multiply[2, n]]; Or[IntegerQ[m], GtQ[f, 0]]; IntegerQ[Multiply[Add[m, 1], Power[n, -1]]]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_4_r2	*	-	sufficient	sufficient	
+integration.rubi_1_1_3_2_r87	all	IntegerQ[n]; IntegerQ[m]; Or[NeQ[Add[m, 1], 0], NeQ[n, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_2_r87	*	-	exact	exact	For all other parameters the result has no value.
+integration.rubi_1_1_3_4_r76	all	IntegerQ[n]; IntegerQ[m]; Or[NeQ[Add[m, 1], 0], NeQ[n, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_4_r76	*	-	exact	exact	For all other parameters the result has no value.
+integration.rubi_1_1_3_6_r37	all	IntegerQ[n]; IntegerQ[m]; Or[NeQ[Add[m, 1], 0], NeQ[n, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_6_r37	*	-	exact	exact	For all other parameters the result has no value.
+integration.rubi_1_1_3_8_r22	all	IntegerQ[n]; IntegerQ[m]; Or[NeQ[Add[m, 1], 0], NeQ[n, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_8_r22	*	-	exact	exact	For all other parameters the result has no value.
+integration.rubi_1_1_4_4_r10	all	IntegerQ[n]; IntegerQ[m]; Or[NeQ[Add[m, 1], 0], NeQ[n, 0]]; IntegerQ[Multiply[j, Power[GCD[Add[m, 1], n], -1]]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_4_4_r10	follows	IntegerQ[Multiply[j, Power[GCD[Add[m, 1], n], -1]]]	yes	yes	j/n is an integer in RUBI's rule, and n/GCD[m + 1, n] always is one.
+integration.rubi_1_1_4_4_r10	*	-	sufficient	sufficient	If m or n is not an integer, the result has no value. Where j/GCD[m + 1, n] is not an integer, the formula can still hold; RUBI's rule has no such case.
+integration.rubi_1_2_3_2_r31	all	EqQ[n2, Multiply[2, n]]; IntegerQ[n]; IntegerQ[m]; Or[NeQ[Add[m, 1], 0], NeQ[n, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_2_r31	*	-	sufficient	sufficient	If m or n is not an integer, the result has no value. Outside the condition n2 = 2 n the formula holds in special cases, such as p = 0.
+integration.rubi_1_2_3_4_r105	all	EqQ[n2, Multiply[2, n]]; IntegerQ[n]; IntegerQ[m]; Or[NeQ[Add[m, 1], 0], NeQ[n, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_4_r105	*	-	sufficient	sufficient	If m or n is not an integer, the result has no value. Outside the condition n2 = 2 n the formula holds in special cases, such as p = 0.
+integration.rubi_1_2_3_4_r106	all	EqQ[n2, Multiply[2, n]]; IntegerQ[n]; IntegerQ[m]; Or[NeQ[Add[m, 1], 0], NeQ[n, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_4_r106	*	-	sufficient	sufficient	If m or n is not an integer, the result has no value. Outside the condition n2 = 2 n the formula holds in special cases, such as p = 0.
+integration.rubi_1_2_3_6_r21	all	EqQ[n2, Multiply[2, n]]; IntegerQ[n]; IntegerQ[m]; Or[NeQ[Add[m, 1], 0], NeQ[n, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_6_r21	*	-	sufficient	sufficient	If m or n is not an integer, the result has no value. Outside the condition n2 = 2 n the formula holds in special cases, such as p = 0.
+integration.rubi_1_1_2_4_r83	all	-	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_1_2_4_r83	*	-	exact	sufficient	
