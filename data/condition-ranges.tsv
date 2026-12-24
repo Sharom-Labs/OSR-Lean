@@ -6663,3 +6663,51 @@ integration.rubi_7_3_1_r33	*	-	-	sufficient
 integration.rubi_7_3_1_r34	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
 integration.rubi_7_3_1_r34	all	EqQ[Add[Multiply[Power[c, 2], d], e], 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules. For b = 0 the result has no value. Over ℝ the logarithm has no value where its argument is negative; the variant integration.rubi_7_3_1_r34_real_form has ln|u| for ln(u).
 integration.rubi_7_3_1_r34	*	-	-	sufficient	
+integration.rubi_1_1_3_2_r103	all	RationalQ[m]; NeQ[c, 0]; Or[IntegerQ[n], GtQ[c, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_2_r103	*	-	sufficient	sufficient	For an irrational exponent the denominator k has no meaning. Where neither n is an integer nor the factor in front of x is positive, the formula can fail.
+integration.rubi_1_1_3_2_r104	all	RationalQ[m]; NeQ[c, 0]; Or[IntegerQ[n], GtQ[c, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_2_r104	added	Or[IntegerQ[n], GtQ[c, 0]]	can have no value	can have no value	
+integration.rubi_1_1_3_2_r104	*	-	sufficient	sufficient	For an irrational exponent the denominator k has no meaning. Where neither n is an integer nor the factor in front of x is positive, the formula can fail.
+integration.rubi_1_1_3_4_r87	all	RationalQ[m]; NeQ[e, 0]; Or[IntegerQ[n], GtQ[e, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_4_r87	*	-	sufficient	sufficient	For an irrational exponent the denominator k has no meaning. Where neither n is an integer nor the factor in front of x is positive, the formula can fail.
+integration.rubi_1_1_3_6_r39	all	RationalQ[m]; NeQ[g, 0]; Or[IntegerQ[n], GtQ[g, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_6_r39	*	-	sufficient	sufficient	For an irrational exponent the denominator k has no meaning. Where neither n is an integer nor the factor in front of x is positive, the formula can fail.
+integration.rubi_1_2_3_2_r37	all	EqQ[n2, Multiply[2, n]]; RationalQ[m]; NeQ[d, 0]; Or[IntegerQ[n], GtQ[d, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_2_r37	*	-	sufficient	sufficient	For an irrational exponent the denominator k has no meaning. Where neither n is an integer nor the factor in front of x is positive, the formula can fail.
+integration.rubi_1_2_3_4_r115	all	EqQ[n2, Multiply[2, n]]; RationalQ[m]; NeQ[f, 0]; Or[IntegerQ[n], GtQ[f, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_4_r115	*	-	sufficient	sufficient	For an irrational exponent the denominator k has no meaning. Where neither n is an integer nor the factor in front of x is positive, the formula can fail.
+integration.rubi_1_2_3_4_r116	all	EqQ[n2, Multiply[2, n]]; RationalQ[m]; NeQ[f, 0]; Or[IntegerQ[n], GtQ[f, 0]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_3_4_r116	*	-	sufficient	sufficient	For an irrational exponent the denominator k has no meaning. Where neither n is an integer nor the factor in front of x is positive, the formula can fail.
+integration.rubi_1_1_3_1_r38	all	IntegerQ[n]; Not[IntegerQ[p]]; IntegerQ[Add[p, Multiply[1, Power[n, -1]]]]; NeQ[a, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_1_r38	follows	Not[IntegerQ[p]]	yes	yes	RUBI's rule has -1 < p < 0.
+integration.rubi_1_1_3_1_r38	*	-	sufficient	sufficient	The formula also holds for some integers p, where no root is needed.
+integration.rubi_1_1_3_2_r54	all	IntegerQ[n]; Not[IntegerQ[p]]; IntegerQ[m]; IntegerQ[Add[p, Multiply[Add[m, 1], Power[n, -1]]]]; NeQ[a, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_2_r54	follows	Not[IntegerQ[p]]	yes	yes	RUBI's rule has -1 < p < 0.
+integration.rubi_1_1_3_2_r54	*	-	sufficient	sufficient	The formula also holds for some integers p, where no root is needed.
+integration.rubi_1_1_3_1_r39	all	IntegerQ[n]; Not[IntegerQ[p]]; Or[IntegerQ[Add[p, Multiply[1, Power[n, -1]]]], GtQ[a, 0]]; NeQ[n, 0]; NeQ[a, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_1_r39	follows	Not[IntegerQ[p]]	yes	yes	RUBI's rule has -1 < p < 0.
+integration.rubi_1_1_3_1_r39	added	Or[IntegerQ[Add[p, Multiply[1, Power[n, -1]]]], GtQ[a, 0]]	has no value	can have no value	
+integration.rubi_1_1_3_1_r39	*	-	sufficient	sufficient	The formula also holds for some integers p, where no root is needed; for a < 0 there are the variants _both_signs (over ℝ) and _off_cut (over ℂ).
+integration.rubi_1_1_3_2_r56	all	IntegerQ[n]; Not[IntegerQ[p]]; IntegerQ[m]; Or[IntegerQ[Add[p, Multiply[Add[m, 1], Power[n, -1]]]], GtQ[a, 0]]; NeQ[n, 0]; NeQ[a, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_2_r56	follows	Not[IntegerQ[p]]	yes	yes	RUBI's rule has -1 < p < 0.
+integration.rubi_1_1_3_2_r56	added	Or[IntegerQ[Add[p, Multiply[Add[m, 1], Power[n, -1]]]], GtQ[a, 0]]	has no value	can have no value	
+integration.rubi_1_1_3_2_r56	*	-	sufficient	sufficient	The formula also holds for some integers p, where no root is needed; for a < 0 there are the variants _both_signs (over ℝ) and _off_cut (over ℂ).
+integration.rubi_1_1_2_2_r30	all	Not[IntegerQ[p]]; IntegerQ[m]; Or[IntegerQ[Add[p, Multiply[Add[m, 1], Power[2, -1]]]], GtQ[a, 0]]; NeQ[a, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_2_r30	follows	Not[IntegerQ[p]]	yes	yes	RUBI's rule has -1 < p < 0.
+integration.rubi_1_1_2_2_r30	added	Or[IntegerQ[Add[p, Multiply[Add[m, 1], Power[2, -1]]]], GtQ[a, 0]]	has no value	can have no value	
+integration.rubi_1_1_2_2_r30	*	-	sufficient	sufficient	The formula also holds for some integers p, where no root is needed; for a < 0 there are the variants _both_signs (over ℝ) and _off_cut (over ℂ).
+integration.rubi_1_1_3_3_r4	all	EqQ[Add[Multiply[n, p], 1], 0]; IntegerQ[n]; NeQ[a, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_3_r4	*	-	sufficient	sufficient	The formula was not looked at for an n that is no integer.
+integration.rubi_1_1_2_2_r34	all	RationalQ[p]; IntegerQ[Add[p, Multiply[Add[m, 1], Power[2, -1]]]]; NeQ[a, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_2_r34	added	RationalQ[p]	has no value	has no value	Denominator[p] has a value only for a rational p.
+integration.rubi_1_1_2_2_r34	*	-	sufficient	sufficient	For an irrational exponent the denominator k has no meaning.
+integration.rubi_1_1_3_2_r107	all	RationalQ[p]; IntegerQ[Add[p, Multiply[Add[m, 1], Power[n, -1]]]]; NeQ[n, 0]; NeQ[a, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_2_r107	added	RationalQ[p]	has no value	has no value	Denominator[p] has a value only for a rational p.
+integration.rubi_1_1_3_2_r107	*	-	sufficient	sufficient	For an irrational exponent the denominator k has no meaning.
+integration.rubi_1_1_3_2_r108	all	RationalQ[p]; IntegerQ[Add[p, Multiply[Add[m, 1], Power[Multiply[2, n], -1]]]]; EqQ[Add[Multiply[a2, b1], Multiply[a1, b2]], 0]; NeQ[n, 0]; NeQ[a1, 0]; NeQ[a2, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_2_r108	added	RationalQ[p]	has no value	has no value	Denominator[p] has a value only for a rational p.
+integration.rubi_1_1_3_2_r108	*	-	sufficient	sufficient	For an irrational exponent the denominator k has no meaning.
+integration.rubi_1_1_2_4_r74	all	RationalQ[p]; IntegerQ[Add[p, Multiply[Add[m, 1], Power[2, -1]]]]; IntegerQ[q]; NeQ[a, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_4_r74	*	-	sufficient	sufficient	For an irrational exponent the denominator k has no meaning.
+integration.rubi_1_1_3_4_r86	all	RationalQ[p]; IntegerQ[Add[p, Multiply[Add[m, 1], Power[n, -1]]]]; IntegerQ[q]; NeQ[n, 0]; NeQ[a, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_4_r86	*	-	sufficient	sufficient	For an irrational exponent the denominator k has no meaning.
