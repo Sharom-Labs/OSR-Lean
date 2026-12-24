@@ -153,15 +153,20 @@ theorem slope_reciprocal {σ c t : 𝕜} (q0 : ¬c * t = 0) (h : ¬1 + σ * (c *
   field_simp
 end
 
+/-- `ln (f + g x²) - ln (1 - c x) - ln (1 + c x)` for `g = -c² f`, for a function `ln` with the derivative `1/x`. -/
+theorem hasDerivAt_ln_split_log {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {ln : 𝕜 → 𝕜} {S : 𝕜 → Prop} (G : LogOn ln S)
+    {c f g t : 𝕜} (hg : g = -(c ^ 2 * f)) (h0 : S (f + g * t ^ 2)) (h1 : S (1 + c * t)) (h2 : S (1 + -1 * c * t)) :
+    HasDerivAt (fun v => ln (f + g * v ^ 2) + -1 * ln (1 + -1 * c * v) + -1 * ln (1 + c * v)) 0 t := by
+  obtain ⟨n1, n2, s⟩ := slope_quadratic hg (G.ne _ h0)
+  exact (((G.slope s h0).fun_add ((G.slope (slope_affine n2) h2).const_mul (-1))).fun_add
+    ((G.slope (slope_affine n1) h1).const_mul (-1))).congr_deriv (by ring)
+
 /-- `ln (f + g x²) - ln (1 - c x) - ln (1 + c x)` for `g = -c² f`. -/
 theorem hasDerivAt_ln_split (E : Ext ℂ) {c f g t : ℂ} (hg : g = -(c ^ 2 * f)) (h0 : f + g * t ^ 2 ∈ Complex.slitPlane)
     (h1 : 1 + c * t ∈ Complex.slitPlane) (h2 : 1 + -1 * c * t ∈ Complex.slitPlane) :
     HasDerivAt (fun v => (Interp.complex.withExt E).ln (f + g * v ^ 2) + -1 * (Interp.complex.withExt E).ln (1 + -1 * c * v) +
       -1 * (Interp.complex.withExt E).ln (1 + c * v)) 0 t := by
-  have G := LogOn.offCut E
-  obtain ⟨n1, n2, s⟩ := slope_quadratic hg (Complex.slitPlane_ne_zero h0)
-  exact (((G.slope s h0).fun_add ((G.slope (slope_affine n2) h2).const_mul (-1))).fun_add
-    ((G.slope (slope_affine n1) h1).const_mul (-1))).congr_deriv (by ring)
+  exact hasDerivAt_ln_split_log (.offCut E) hg h0 h1 h2
 
 /-- `ln (f + g x²) - ln (-c² x²) - ln (1 - 1/(c x)) - ln (1 + 1/(c x))` for `g = -c² f`. -/
 theorem hasDerivAt_ln_split_inv (E : Ext ℂ) {c f g t : ℂ} (hg : g = -(c ^ 2 * f)) (q0 : ¬c * t = 0) (h0 : f + g * t ^ 2 ∈ Complex.slitPlane)
@@ -190,6 +195,84 @@ theorem split_ne {E : Ext ℂ} {c f g t : ℂ} (hg : g = -(c ^ 2 * f)) (h : f + 
   hc.imp_left fun c0 => by
     rw [hg]
     exact neg_ne_zero.2 (mul_ne_zero (pow_ne_zero 2 c0) fun f0 => h (by rw [hg, f0]; ring))
+
+/-- A result that is a sum of its integrals with locally constant factors, over ℝ. -/
+theorem real_rec_sum {E : Ext ℝ} {x : String} {F G : Expr} {Is : List (String × Expr)} {cs : List Cond}
+    (h : ∀ env : String → ℝ, Conds (Interp.real.withExt E) (PowerExt.realWith E) env cs → ∀ t : ℝ,
+      Dom (Interp.real.withExt E) (PowerExt.realWith E) (Function.update env x t) F →
+      ∃ φ : String → ℝ → ℝ,
+        (∀ (Φ : String → ℝ → ℝ) v, val (Interp.real.withExt E) (PowerExt.realWith E) (recEnv env (Is.map (·.1)) Φ x v) G =
+          (Is.map fun i => φ i.1 v * Φ i.1 v).sum) ∧
+        (∀ i ∈ Is, HasDerivAt (φ i.1) 0 t ∧ Dom (Interp.real.withExt E) (PowerExt.realWith E) (Function.update env x t) i.2) ∧
+        (∀ Φ : String → ℝ → ℝ, Dom (Interp.real.withExt E) (PowerExt.realWith E) (recEnv env (Is.map (·.1)) Φ x t) G) ∧
+        (Is.map fun i => φ i.1 t * val (Interp.real.withExt E) (PowerExt.realWith E) (Function.update env x t) i.2).sum =
+          val (Interp.real.withExt E) (PowerExt.realWith E) (Function.update env x t) F) :
+    AntiderivRecHoldsF (Interp.real.withExt E) (PowerExt.realWith E) x cs F G Is := fun env hc t hF => by
+  have L := Laws.realWith E
+  have h1 := hF.mono fun v hv => h env (L.conds hc) v ((L.read _ _).2.1 hv)
+  refine ⟨fun i hi => h1.mono fun v ⟨_, _, h2, _⟩ => (L.read _ _).2.2 (h2 i hi).2, fun Φ hΦ =>
+    ⟨h1.mono fun v ⟨_, _, _, h2, _⟩ => (L.read _ _).2.2 (h2 Φ), ?_⟩⟩
+  obtain ⟨φ, e, h2, -, h3⟩ := h1.self_of_nhds
+  simp only [(L.read _ _).1, e]
+  rw [← h3]
+  exact hasDerivAt_sum_locally_constant (w := fun H => val (Interp.real.withExt E) (PowerExt.realWith E)
+    (Function.update env x t) H) _ fun i hi => ⟨(h2 i hi).1, (L.read _ _).1 ▸ hΦ i hi⟩
+
+theorem rule148_listRule156Section7_3_1_v2fractional_real : CRule.HoldsFX rule148_listRule156Section7_3_1.heads rule148_listRule156Section7_3_1 .real := by
+  refine ⟨by simp [Supported, rule148_listRule156Section7_3_1.heads], fun E _ => real_rec_sum fun env hc t ht => ?_⟩
+  have G : LogOn (Interp.real.withExt E).ln (· > 0) := ⟨fun _ h => ne_of_gt h, fun _ h => Real.hasDerivAt_log (ne_of_gt h)⟩
+  simp only [rule148_listRule156Section7_3_1, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hc ht ⊢
+  read_rule at hc ht ⊢
+  have hcut : env "f" + env "g" * t ^ 2 > 0 := ht.1.1
+  have hA : (Interp.real.withExt E).fnDefined .arctanh (env "c" * t) := by tauto
+  have m1 : 1 + env "c" * t > 0 := by have := hA.1; linarith
+  have m2 : 1 + -1 * env "c" * t > 0 := by have := hA.2; linarith
+  have l1 := (show (Interp.real.withExt E).lnDefined _ from m1)
+  have l2 := (show (Interp.real.withExt E).lnDefined _ from m2)
+  have e := (InvValues.realWith E).arctanh_ln _ hA
+  replace e := e.2.2
+  rw [show 1 + -(env "c" * t) = 1 + -1 * env "c" * t by ring] at e
+  refine ⟨fun n => if n = "I1" then fun v => (Interp.real.withExt E).ln (env "f" + env "g" * v ^ 2) +
+        -1 * (Interp.real.withExt E).ln (1 + -1 * env "c" * v) + -1 * (Interp.real.withExt E).ln (1 + env "c" * v)
+      else if n = "I2" then fun _ => -1 * 1 * 2⁻¹ else fun _ => 1 * 2⁻¹, fun Φ v => ?_, ?_, fun Φ => ?_, ?_⟩
+  · simp
+    ring
+  · exact ⟨⟨by beta_reduce; rw [ite_eq_left rfl]; exact hasDerivAt_ln_split_log G (by linear_combination hc.1) hcut m1 m2, by tauto⟩,
+      ⟨by simpa using hasDerivAt_const t (-(2 : ℝ)⁻¹), by tauto⟩, by simpa using hasDerivAt_const t ((2 : ℝ)⁻¹), by tauto⟩
+  · have two : ¬(2 : ℝ) = 0 := two_ne_zero
+    tauto
+  · simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, String.reduceEq, ite_true, ite_false]
+    read_rule
+    rw [e]
+    ring
+
+theorem rule148_listRule136_v2fractional_real : CRule.HoldsFX rule148_listRule136.heads rule148_listRule136 .real := by
+  refine ⟨by simp [Supported, rule148_listRule136.heads], fun E _ => real_rec_sum fun env hc t ht => ?_⟩
+  have G : LogOn (Interp.real.withExt E).ln (· > 0) := ⟨fun _ h => ne_of_gt h, fun _ h => Real.hasDerivAt_log (ne_of_gt h)⟩
+  simp only [rule148_listRule136, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hc ht ⊢
+  read_rule at hc ht ⊢
+  have hcut : env "f" + env "g" * t ^ 2 > 0 := ht.1.1
+  have hA : (Interp.real.withExt E).fnDefined .arctanh (env "c" * t) := by tauto
+  have m1 : 1 + env "c" * t > 0 := by have := hA.1; linarith
+  have m2 : 1 + -1 * env "c" * t > 0 := by have := hA.2; linarith
+  have l1 := (show (Interp.real.withExt E).lnDefined _ from m1)
+  have l2 := (show (Interp.real.withExt E).lnDefined _ from m2)
+  have e := (InvValues.realWith E).arctanh_ln _ hA
+  replace e := e.2.2
+  rw [show 1 + -(env "c" * t) = 1 + -1 * env "c" * t by ring] at e
+  refine ⟨fun n => if n = "I1" then fun v => (Interp.real.withExt E).ln (env "f" + env "g" * v ^ 2) +
+        -1 * (Interp.real.withExt E).ln (1 + -1 * env "c" * v) + -1 * (Interp.real.withExt E).ln (1 + env "c" * v)
+      else if n = "I2" then fun _ => -1 * 1 * 2⁻¹ else fun _ => 1 * 2⁻¹, fun Φ v => ?_, ?_, fun Φ => ?_, ?_⟩
+  · simp
+    ring
+  · exact ⟨⟨by beta_reduce; rw [ite_eq_left rfl]; exact hasDerivAt_ln_split_log G (by linear_combination hc.1) hcut m1 m2, by tauto⟩,
+      ⟨by simpa using hasDerivAt_const t (-(2 : ℝ)⁻¹), by tauto⟩, by simpa using hasDerivAt_const t ((2 : ℝ)⁻¹), by tauto⟩
+  · have two : ¬(2 : ℝ) = 0 := two_ne_zero
+    tauto
+  · simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, String.reduceEq, ite_true, ite_false]
+    read_rule
+    rw [e]
+    ring
 
 /-- Off the branch cut of the logarithm in the integrand. -/
 theorem rule148_listRule156Section7_3_1_v2fractional_complex : CRule.HoldsFX rule148_listRule156Section7_3_1.heads rule148_listRule156Section7_3_1 .complex := by
