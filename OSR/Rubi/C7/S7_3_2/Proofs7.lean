@@ -46,7 +46,7 @@ theorem rule3_listRule3_v2fractional_complex : CRule.HoldsFX rule3_listRule3.hea
     have m2 : (-1 : ℂ) * 2 = -2 := by norm_num
     obtain ⟨w1, e1⟩ := InverseWeight.shift L hw (-1) (by push_cast; ring : env "p" + -1 * 1 = _)
     have e2 := (InverseWeight.shift L hw (-1) (by push_cast; ring : env "p" - 1 = _)).2
-    have dA := ((hasDerivAt_arctanh_of ic dl hT).const_mul (env "b")).const_add (env "a")
+    have dA := ((hasDerivAt_arctanh_comp ic dl hT).const_mul (env "b")).const_add (env "a")
     have hB := (((L.pow.deriv _ _ hw).comp t dA).const_mul 2).fun_mul k3
     simp only [m2]
     refine ⟨_, fun _ => -2 * env "b" * env "c" * env "p", _, fun v z => ?_, hB, ?_, ?_, ?_⟩
@@ -89,7 +89,7 @@ theorem rule3_listRule3_real_form_v2fractional_real : CRule.HoldsFX rule3_listRu
     have z1 : ¬1 + -1 * env "c" ^ 2 * t ^ 2 = 0 := fun h => z0 (by linear_combination h)
     obtain ⟨w1, e1⟩ := InverseWeight.shift L hw (-1) (by push_cast; ring : env "p" + -1 * 1 = _)
     have e2 := (InverseWeight.shift L hw (-1) (by push_cast; ring : env "p" - 1 = _)).2
-    have dA := ((hasDerivAt_arctanh_of ic dl hT).const_mul (env "b")).const_add (env "a")
+    have dA := ((hasDerivAt_arctanh_comp ic dl hT).const_mul (env "b")).const_add (env "a")
     have hB := ((L.pow.deriv _ _ hw).comp t dA).fun_mul ((LogOn.abs E).deriv t x0)
     refine ⟨_, fun _ => -1 * env "b" * env "c" * env "p", _, fun v z => ?_, hB, hasDerivAt_const _ _, ?_, ?_, ?_⟩
     · simp only [Function.comp_apply]
@@ -127,7 +127,7 @@ theorem rule3_listRule5Section7_3_1_v2fractional_complex : CRule.HoldsFX rule3_l
     have m2 : (-1 : ℂ) * 2 = -2 := by norm_num
     obtain ⟨w1, e1⟩ := InverseWeight.shift L hw (-1) (by push_cast; ring : env "p" + -1 * 1 = _)
     have e2 := (InverseWeight.shift L hw (-1) (by push_cast; ring : env "p" - 1 = _)).2
-    have dA := ((hasDerivAt_arctanh_of ic dl hT).const_mul (env "b")).const_add (env "a")
+    have dA := ((hasDerivAt_arctanh_comp ic dl hT).const_mul (env "b")).const_add (env "a")
     have hB := (((L.pow.deriv _ _ hw).comp t dA).const_mul 2).fun_mul k3
     simp only [m2]
     refine ⟨_, fun _ => -2 * env "b" * env "c" * env "p", _, fun v z => ?_, hB, ?_, ?_, ?_⟩
@@ -170,7 +170,7 @@ theorem rule3_listRule5Section7_3_1_real_form_v2fractional_real : CRule.HoldsFX 
     have z1 : ¬1 + -1 * env "c" ^ 2 * t ^ 2 = 0 := fun h => z0 (by linear_combination h)
     obtain ⟨w1, e1⟩ := InverseWeight.shift L hw (-1) (by push_cast; ring : env "p" + -1 * 1 = _)
     have e2 := (InverseWeight.shift L hw (-1) (by push_cast; ring : env "p" - 1 = _)).2
-    have dA := ((hasDerivAt_arctanh_of ic dl hT).const_mul (env "b")).const_add (env "a")
+    have dA := ((hasDerivAt_arctanh_comp ic dl hT).const_mul (env "b")).const_add (env "a")
     have hB := ((L.pow.deriv _ _ hw).comp t dA).fun_mul ((LogOn.abs E).deriv t x0)
     refine ⟨_, fun _ => -1 * env "b" * env "c" * env "p", _, fun v z => ?_, hB, hasDerivAt_const _ _, ?_, ?_, ?_⟩
     · simp only [Function.comp_apply]
@@ -211,7 +211,7 @@ theorem rule4_listRule4_v2fractional_complex : CRule.HoldsFX rule4_listRule4.hea
     have m2 : (-1 : ℂ) * 2 = -2 := by norm_num
     obtain ⟨w1, e1⟩ := InverseWeight.shift L hw (-1) (by push_cast; ring : env "p" + -1 * 1 = _)
     have e2 := (InverseWeight.shift L hw (-1) (by push_cast; ring : env "p" - 1 = _)).2
-    have dA := ((hasDerivAt_arccoth_of ic dl u0 hT).const_mul (env "b")).const_add (env "a")
+    have dA := ((hasDerivAt_arccoth_comp ic dl u0 hT).const_mul (env "b")).const_add (env "a")
     have hB := (((L.pow.deriv _ _ hw).comp t dA).const_mul 2).fun_mul k3
     simp only [m2]
     refine ⟨_, fun _ => -2 * env "b" * env "c" * env "p", _, fun v z => ?_, hB, ?_, ?_, ?_⟩
@@ -255,7 +255,7 @@ theorem rule4_listRule4_real_form_v2fractional_real : CRule.HoldsFX rule4_listRu
     have z1 : ¬1 + -1 * env "c" ^ 2 * t ^ 2 = 0 := fun h => z0 (by field_simp; linear_combination -h)
     obtain ⟨w1, e1⟩ := InverseWeight.shift L hw (-1) (by push_cast; ring : env "p" + -1 * 1 = _)
     have e2 := (InverseWeight.shift L hw (-1) (by push_cast; ring : env "p" - 1 = _)).2
-    have dA := ((hasDerivAt_arccoth_of ic dl u0 hT).const_mul (env "b")).const_add (env "a")
+    have dA := ((hasDerivAt_arccoth_comp ic dl u0 hT).const_mul (env "b")).const_add (env "a")
     have hB := ((L.pow.deriv _ _ hw).comp t dA).fun_mul ((LogOn.abs E).deriv t x0)
     refine ⟨_, fun _ => -1 * env "b" * env "c" * env "p", _, fun v z => ?_, hB, hasDerivAt_const _ _, ?_, ?_, ?_⟩
     · simp only [Function.comp_apply]
@@ -296,7 +296,7 @@ theorem rule4_listRule6Section7_3_1_v2fractional_complex : CRule.HoldsFX rule4_l
     have m2 : (-1 : ℂ) * 2 = -2 := by norm_num
     obtain ⟨w1, e1⟩ := InverseWeight.shift L hw (-1) (by push_cast; ring : env "p" + -1 * 1 = _)
     have e2 := (InverseWeight.shift L hw (-1) (by push_cast; ring : env "p" - 1 = _)).2
-    have dA := ((hasDerivAt_arccoth_of ic dl u0 hT).const_mul (env "b")).const_add (env "a")
+    have dA := ((hasDerivAt_arccoth_comp ic dl u0 hT).const_mul (env "b")).const_add (env "a")
     have hB := (((L.pow.deriv _ _ hw).comp t dA).const_mul 2).fun_mul k3
     simp only [m2]
     refine ⟨_, fun _ => -2 * env "b" * env "c" * env "p", _, fun v z => ?_, hB, ?_, ?_, ?_⟩
@@ -340,7 +340,7 @@ theorem rule4_listRule6Section7_3_1_real_form_v2fractional_real : CRule.HoldsFX 
     have z1 : ¬1 + -1 * env "c" ^ 2 * t ^ 2 = 0 := fun h => z0 (by field_simp; linear_combination -h)
     obtain ⟨w1, e1⟩ := InverseWeight.shift L hw (-1) (by push_cast; ring : env "p" + -1 * 1 = _)
     have e2 := (InverseWeight.shift L hw (-1) (by push_cast; ring : env "p" - 1 = _)).2
-    have dA := ((hasDerivAt_arccoth_of ic dl u0 hT).const_mul (env "b")).const_add (env "a")
+    have dA := ((hasDerivAt_arccoth_comp ic dl u0 hT).const_mul (env "b")).const_add (env "a")
     have hB := ((L.pow.deriv _ _ hw).comp t dA).fun_mul ((LogOn.abs E).deriv t x0)
     refine ⟨_, fun _ => -1 * env "b" * env "c" * env "p", _, fun v z => ?_, hB, hasDerivAt_const _ _, ?_, ?_, ?_⟩
     · simp only [Function.comp_apply]

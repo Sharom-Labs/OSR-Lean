@@ -1,13 +1,12 @@
 module
 
-public import OSR.Toolkit.WeightedArccosh
+public import OSR.Toolkit.ArctanhByParts
 
 @[expose] public section
 
-/-! # Derivatives of `arctanh u` and `arccoth u`
+/-! # Derivatives of `arctanh u` and `arccoth u`, as the rules write them
 
-Both are `u' / (1 - u²)`, over ℝ and over ℂ, wherever the function has a value. The rules write `arccoth u` as
-`arctanh u⁻¹`. -/
+`hasDerivAt_arctanh_of` with `1 + -1 * u ^ 2` for `1 - u ^ 2`. The rules write `arccoth u` as `arctanh u⁻¹`. -/
 
 namespace OSR.Toolkit
 
@@ -16,30 +15,19 @@ open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜}
 
 theorem one_sub_sq_ne (ic : InvCalc I) {u : 𝕜} (h : I.fnDefined .arctanh u) : ¬1 + -1 * u ^ 2 = 0 := fun e =>
-  ic.arctanh_ne _ h (by linear_combination e)
+  ((hasDerivAt_arctanh_of ic (hasDerivAt_id' u)).1 h).1 (by linear_combination e)
 
 theorem one_sub_sq_ne_inv (ic : InvCalc I) {u : 𝕜} (h : I.fnDefined .arctanh u⁻¹) (h0 : ¬u = 0) : ¬1 + -1 * u ^ 2 = 0 := fun e =>
-  ic.arctanh_ne _ h (by field_simp; linear_combination -e)
+  ((hasDerivAt_arctanh_of ic (hasDerivAt_id' u)).2 h0 h).1 (by linear_combination e)
 
-theorem hasDerivAt_arctanh_of (ic : InvCalc I) {u : 𝕜 → 𝕜} {u' t : 𝕜} (hu : HasDerivAt u u' t)
+theorem hasDerivAt_arctanh_comp (ic : InvCalc I) {u : 𝕜 → 𝕜} {u' t : 𝕜} (hu : HasDerivAt u u' t)
     (h : I.fnDefined .arctanh (u t)) :
-    HasDerivAt (fun v => I.fn .arctanh (u v)) (u' * (1 + -1 * u t ^ 2)⁻¹) t := by
-  have h1 := one_sub_sq_ne ic h
-  refine ((ic.arctanh_at _ h).comp t hu).congr_deriv ?_
-  have e : (1 : 𝕜) - u t ^ 2 = 1 + -1 * u t ^ 2 := by ring
-  first
-    | (rw [e]; ring)
-    | (rw [← sub_eq_add_neg, e]; ring)
-    | ring
+    HasDerivAt (fun v => I.fn .arctanh (u v)) (u' * (1 + -1 * u t ^ 2)⁻¹) t :=
+  ((hasDerivAt_arctanh_of ic hu).1 h).2.congr_deriv (by rw [show 1 + -1 * u t ^ 2 = 1 - u t ^ 2 by ring])
 
-theorem hasDerivAt_arccoth_of (ic : InvCalc I) {u : 𝕜 → 𝕜} {u' t : 𝕜} (hu : HasDerivAt u u' t) (h0 : ¬u t = 0)
+theorem hasDerivAt_arccoth_comp (ic : InvCalc I) {u : 𝕜 → 𝕜} {u' t : 𝕜} (hu : HasDerivAt u u' t) (h0 : ¬u t = 0)
     (h : I.fnDefined .arctanh (u t)⁻¹) :
-    HasDerivAt (fun v => I.fn .arctanh (u v)⁻¹) (u' * (1 + -1 * u t ^ 2)⁻¹) t := by
-  have h1 := one_sub_sq_ne_inv ic h h0
-  refine (hasDerivAt_arctanh_of ic (hu.fun_inv h0) h).congr_deriv ?_
-  have e : 1 + -1 * (u t)⁻¹ ^ 2 = -(1 + -1 * u t ^ 2) * (u t ^ 2)⁻¹ := by field_simp; ring
-  rw [e]
-  generalize 1 + -1 * u t ^ 2 = w at *
-  field_simp
+    HasDerivAt (fun v => I.fn .arctanh (u v)⁻¹) (u' * (1 + -1 * u t ^ 2)⁻¹) t :=
+  ((hasDerivAt_arctanh_of ic hu).2 h0 h).2.congr_deriv (by rw [show 1 + -1 * u t ^ 2 = 1 - u t ^ 2 by ring])
 
 end OSR.Toolkit

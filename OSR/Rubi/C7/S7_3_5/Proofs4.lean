@@ -36,7 +36,7 @@ theorem rule7_reduction [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) :
   have e4 := (InverseWeight.shift L hz 0 (by push_cast; ring : env "m" + 1 - 1 = _)).2
   have dl : ∀ a b : 𝕜, HasDerivAt (fun v => a + b * v) b t := fun a b => by
     simpa using ((hasDerivAt_id' t).const_mul b).const_add a
-  have dA := ((hasDerivAt_arctanh_of ic (dl (env "c") (env "d")) hT).const_mul (env "b")).const_add (env "a")
+  have dA := ((hasDerivAt_arctanh_comp ic (dl (env "c") (env "d")) hT).const_mul (env "b")).const_add (env "a")
   have hB := (((L.pow.deriv _ _ w3).comp t (dl (env "e") (env "f"))).fun_mul ((L.pow.deriv _ _ hw).comp t dA)).mul_const
     (env "f" * (env "m" + 1))⁻¹
   have z1 : ¬1 + -1 * (env "c" + env "d" * t) ^ 2 = 0 := one_sub_sq_ne ic hT
@@ -78,7 +78,7 @@ theorem rule7_listRule7_reduction [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I
   have e4 := (InverseWeight.shift L hz 0 (by push_cast; ring : env "m" + 1 - 1 = _)).2
   have dl : ∀ a b : 𝕜, HasDerivAt (fun v => a + b * v) b t := fun a b => by
     simpa using ((hasDerivAt_id' t).const_mul b).const_add a
-  have dA := ((hasDerivAt_arctanh_of ic (dl (env "c") (env "d")) hT).const_mul (env "b")).const_add (env "a")
+  have dA := ((hasDerivAt_arctanh_comp ic (dl (env "c") (env "d")) hT).const_mul (env "b")).const_add (env "a")
   have hB := (((L.pow.deriv _ _ w3).comp t (dl (env "e") (env "f"))).fun_mul ((L.pow.deriv _ _ hw).comp t dA)).mul_const
     (env "f" * (env "m" + 1))⁻¹
   have z1 : ¬1 + -1 * (env "c" + env "d" * t) ^ 2 = 0 := one_sub_sq_ne ic hT
@@ -120,7 +120,7 @@ theorem rule7_listRule7Section7_3_2_reduction [CharZero 𝕜] (L : Laws I P) (ic
   have e4 := (InverseWeight.shift L hz 0 (by push_cast; ring : env "m" + 1 - 1 = _)).2
   have dl : ∀ a b : 𝕜, HasDerivAt (fun v => a + b * v) b t := fun a b => by
     simpa using ((hasDerivAt_id' t).const_mul b).const_add a
-  have dA := ((hasDerivAt_arctanh_of ic (dl (env "c") (env "d")) hT).const_mul (env "b")).const_add (env "a")
+  have dA := ((hasDerivAt_arctanh_comp ic (dl (env "c") (env "d")) hT).const_mul (env "b")).const_add (env "a")
   have hB := (((L.pow.deriv _ _ w3).comp t (dl (env "e") (env "f"))).fun_mul ((L.pow.deriv _ _ hw).comp t dA)).mul_const
     (env "f" * (env "m" + 1))⁻¹
   have z1 : ¬1 + -1 * (env "c" + env "d" * t) ^ 2 = 0 := one_sub_sq_ne ic hT
@@ -163,7 +163,7 @@ theorem rule8_reduction [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) :
   have e4 := (InverseWeight.shift L hz 0 (by push_cast; ring : env "m" + 1 - 1 = _)).2
   have dl : ∀ a b : 𝕜, HasDerivAt (fun v => a + b * v) b t := fun a b => by
     simpa using ((hasDerivAt_id' t).const_mul b).const_add a
-  have dA := ((hasDerivAt_arccoth_of ic (dl (env "c") (env "d")) u0 hT).const_mul (env "b")).const_add (env "a")
+  have dA := ((hasDerivAt_arccoth_comp ic (dl (env "c") (env "d")) u0 hT).const_mul (env "b")).const_add (env "a")
   have hB := (((L.pow.deriv _ _ w3).comp t (dl (env "e") (env "f"))).fun_mul ((L.pow.deriv _ _ hw).comp t dA)).mul_const
     (env "f" * (env "m" + 1))⁻¹
   have z1 : ¬1 + -1 * (env "c" + env "d" * t) ^ 2 = 0 := one_sub_sq_ne_inv ic hT u0
@@ -206,7 +206,7 @@ theorem rule8_listRule8_reduction [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I
   have e4 := (InverseWeight.shift L hz 0 (by push_cast; ring : env "m" + 1 - 1 = _)).2
   have dl : ∀ a b : 𝕜, HasDerivAt (fun v => a + b * v) b t := fun a b => by
     simpa using ((hasDerivAt_id' t).const_mul b).const_add a
-  have dA := ((hasDerivAt_arccoth_of ic (dl (env "c") (env "d")) u0 hT).const_mul (env "b")).const_add (env "a")
+  have dA := ((hasDerivAt_arccoth_comp ic (dl (env "c") (env "d")) u0 hT).const_mul (env "b")).const_add (env "a")
   have hB := (((L.pow.deriv _ _ w3).comp t (dl (env "e") (env "f"))).fun_mul ((L.pow.deriv _ _ hw).comp t dA)).mul_const
     (env "f" * (env "m" + 1))⁻¹
   have z1 : ¬1 + -1 * (env "c" + env "d" * t) ^ 2 = 0 := one_sub_sq_ne_inv ic hT u0
@@ -249,7 +249,7 @@ theorem rule8_listRule8Section7_3_2_reduction [CharZero 𝕜] (L : Laws I P) (ic
   have e4 := (InverseWeight.shift L hz 0 (by push_cast; ring : env "m" + 1 - 1 = _)).2
   have dl : ∀ a b : 𝕜, HasDerivAt (fun v => a + b * v) b t := fun a b => by
     simpa using ((hasDerivAt_id' t).const_mul b).const_add a
-  have dA := ((hasDerivAt_arccoth_of ic (dl (env "c") (env "d")) u0 hT).const_mul (env "b")).const_add (env "a")
+  have dA := ((hasDerivAt_arccoth_comp ic (dl (env "c") (env "d")) u0 hT).const_mul (env "b")).const_add (env "a")
   have hB := (((L.pow.deriv _ _ w3).comp t (dl (env "e") (env "f"))).fun_mul ((L.pow.deriv _ _ hw).comp t dA)).mul_const
     (env "f" * (env "m" + 1))⁻¹
   have z1 : ¬1 + -1 * (env "c" + env "d" * t) ^ 2 = 0 := one_sub_sq_ne_inv ic hT u0
