@@ -1233,6 +1233,47 @@ BRANCH_CUTS = {
         ("rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m", _NO_POWER, (
             (95, ["x"]),
         )),
+        ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.2 (c x)^m (a+b x^n)^p", _NO_POWER, (
+            (86, ["Add[v0, Multiply[v1, x]]"]),
+            (60, ["x"]),
+            (61, ["x"]),
+        )),
+        ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q", _NO_POWER, (
+            (68, ["Add[v0, Multiply[v1, x]]"]),
+            (53, ["x"]),
+        )),
+        ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.8 P(x) (c x)^m (a+b x^n)^p", _NO_POWER, (
+            (15, ["Add[v0, Multiply[v1, x]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.4 Improper/1.1.4.2 (c x)^m (a x^j+b x^n)^p", _NO_POWER, (
+            (21, ["Add[v0, Multiply[v1, x]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.2 (d x)^m (a+b x^2+c x^4)^p", _NO_POWER, (
+            (21, ["Add[v0, Multiply[v1, x]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.2 (d x)^m (a+b x^n+c x^(2 n))^p", _NO_POWER, (
+            (30, ["Add[v0, Multiply[v1, x]]"]),
+            (20, ["x"]),
+        )),
+        ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p", _NO_POWER, (
+            (88, ["Add[v0, Multiply[v1, x]]"]),
+            (73, ["x"]),
+            (74, ["x"]),
+        )),
+        ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.6 P(x) (d x)^m (a+b x^n+c x^(2 n))^p", _NO_POWER, (
+            (20, ["Add[v0, Multiply[v1, x]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r", _NO_POWER, (
+            (20, ["x"]),
+        )),
+        ("rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions", _NO_POWER, (
+            (16, ["Multiply[c, Power[x, -1]]"]),
+            (19, ["Multiply[d, Power[x, -1]]"]),
+            (22, ["Multiply[d, Power[x, -1]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.4 (e x)^m (a+b x^2)^p (c+d x^2)^q", _NO_POWER, (
+            (83, ["Power[x, 2]"]),
+        )),
         ("rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent", _NO_POWER, (
             (10, ["x", "Add[1, Multiply[c, x, Power[d, -1]]]"]),
             (34, ["x", "Add[1, Multiply[Power[a, 2], Power[x, 2]]]"]),
@@ -4186,8 +4227,10 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
                 free = [c for c in si.parse_full_form(conditions)[1:] if c[0] == "FreeQ"]
                 # A parameter that RUBI only tests as a number is free of x too.
                 bound = set(re.findall(r"\b([A-Za-z]\w*)[._]", pattern)) - {"x"}
-                # LinearQ[u, x] and QuadraticQ[u, x] also say what u is: a polynomial with these coefficients.
-                shapes = [c for c in si.parse_full_form(conditions)[1:] if c[0] in POLY_TESTS]
+                # LinearQ[u, x], LinearPairQ[u, v, x], and QuadraticQ[u, x] also say what u is: a polynomial with these coefficients.
+                # SubstFor[x^n, Pq, x] needs PolyQ[Pq, x^n], which says that Pq is a function of x^n.
+                shapes = [c for c in si.parse_full_form(conditions)[1:] if c[0] in (*POLY_TESTS, "LinearPairQ")
+                          or c[0] == "PolyQ" and "SubstFor" in result]
                 bound -= {n for c in shapes for n in re.findall(r"\b[A-Za-z]\w*\b", ff(c))}
                 tested = {n for c in si.parse_full_form(conditions)[1:]
                           if c[0] != "FreeQ" and not (c[0] == "Not" and c[1][0] == "FreeQ")
@@ -4223,7 +4266,7 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
         conditions = conditions[:-1] + f", FreeQ[{{{', '.join(dropped)}}}, x]}}"
     d = translate_rule((pattern, conditions, result), legacy, tests=not any(r[0] == "all" for r in RANGES[rule]))
     ctx = Ctx("x")
-    ctx.v2, ctx.funcs = True, function_names(d["body"])
+    ctx.v2, ctx.shapes, ctx.funcs = True, True, function_names(d["body"])
 
     def literal(t):
         if t[0] == "Or":
@@ -4300,7 +4343,7 @@ def open_math(t) -> dict:
         return om(h[:-1].lower(), *args)
     return om({"NeQ": "neq", "ApartQ": "neq", "EqQ": "eq", "GtQ": "gt", "AboveQ": "gt", "GeQ": "geq", "LtQ": "lt", "LeQ": "leq", "Or": "or",
                "Add": "plus", "Multiply": "times", "Power": "power", "Rt": "root",
-               "Log": "ln", "Sinh": "sinh"}[h], *args)
+               "Log": "ln", "Sinh": "sinh", "GCD": "gcd"}[h], *args)
 
 
 # What RUBI's rule does without an added condition: for all parameters that the condition excludes,
