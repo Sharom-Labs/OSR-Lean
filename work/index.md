@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `2e4f56dc`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `558f291d`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -321,7 +321,6 @@ Generated from the status at `2e4f56dc`. One row per unit of work (a `Proofs<k>`
 | [C4.S4_5_9.ProofsLocallyConstantFactor](units/C4.S4_5_9.ProofsLocallyConstantFactor.md) | 4.5.9 trig^m (a+b sec^n+c sec^(2 n))^p | 6 | 0 / 6 / 0 | open |
 | [C4.S4_7_1.Proofs1](units/C4.S4_7_1.Proofs1.md) | 4.7.1 Sine normalization rules | 2 | 0 / 2 / 0 | open |
 | [C4.S4_7_3.Proofs](units/C4.S4_7_3.Proofs.md) | 4.7.3 Secant normalization rules | 2 | 0 / 2 / 0 | open |
-| [C4.S4_7_4.Proofs1](units/C4.S4_7_4.Proofs1.md) | 4.7.4 (c trig)^m (d trig)^n | 6 | 6 / 0 / 0 | open |
 | [C4.S4_7_4.Proofs2](units/C4.S4_7_4.Proofs2.md) | 4.7.4 (c trig)^m (d trig)^n | 8 | 3 / 3 / 2 | open |
 | [C4.S4_7_5.Proofs](units/C4.S4_7_5.Proofs.md) | 4.7.5 Inert trig functions | 15 | 4 / 5 / 6 | open |
 | [C4.S4_7_5.Proofs3](units/C4.S4_7_5.Proofs3.md) | 4.7.5 Inert trig functions | 1 | 0 / 0 / 1 | open |
