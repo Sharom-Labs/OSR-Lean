@@ -300,7 +300,7 @@ theorem quadratic_factors {c d e t y : 𝕜} (he : e = -(c ^ 2 * d)) (h : ¬(d +
 theorem rule19_v2fractional_complex : CRule.HoldsFX rule19.heads rule19 .complex :=
   holdsFX_offCut_near (by decide) (by simp [Supported, rule19.heads]) (fun E _ => cutThin_of_deriv fun env hc t ht => by
     have ic := InvCalc.complexWith E
-    simp only [rule19] at hc ht
+    simp only [rule19] at hc ht ⊢
     read_rule at hc ht ⊢
     obtain ⟨⟨kd, k0⟩, he', b0, c0⟩ := hc
     have he : env "e" = -(env "c" ^ 2 * env "d") := by linear_combination he'
@@ -318,7 +318,9 @@ theorem rule19_v2fractional_complex : CRule.HoldsFX rule19.heads rule19 .complex
     obtain ⟨u0, hW⟩ := hasDerivAt_arctanh_scale ic h1
     refine ⟨_, _, hasDerivAt_log_inverse (LogOn.offLog E) he b0 c0 u0 d0 hW hS, by ring, near.mono fun v hv => ?_⟩
     have h3 := mul_ne_zero (mul_ne_zero b0 c0) d0
-    exact ⟨⟨⟨kd, hv.1⟩, hv.2.2⟩, h3⟩
+    have h4 : (offLog E).lnDefined _ := hv.2.2
+    have h6 := hv.1
+    tauto
 
 /-- `rule19` with `ln|u|` for `ln(u)`, for ℝ. -/
 def rule19_real_form : CRule := {rule19 with
@@ -342,13 +344,16 @@ theorem rule19_real_form_v2fractional_real : CRule.HoldsFX rule19_real_form.head
     obtain ⟨u0, hW⟩ := hasDerivAt_arctanh_scale ic h1
     refine ⟨_, _, hasDerivAt_log_inverse (LogOn.abs E) he b0 c0 u0 d0 hW (mul_ne_zero k0 y0), by ring, near.mono fun v hv => ?_⟩
     have h3 := mul_ne_zero (mul_ne_zero b0 c0) d0
-    exact ⟨⟨⟨⟨kd, hv.1⟩, absDefined_real _ _⟩, (lnDefined_abs_real _ _).2 (mul_ne_zero k0 hv.2.2)⟩, h3⟩⟩
+    have h4 := (lnDefined_abs_real E _).2 (mul_ne_zero k0 hv.2.2)
+    have h6 := hv.1
+    simp only [absDefined_real, and_true]
+    tauto⟩
 
 /-- Off the branch cut of the logarithm in the result. -/
 theorem rule20_v2fractional_complex : CRule.HoldsFX rule20.heads rule20 .complex :=
   holdsFX_offCut_near (by decide) (by simp [Supported, rule20.heads]) (fun E _ => cutThin_of_deriv fun env hc t ht => by
     have ic := InvCalc.complexWith E
-    simp only [rule20] at hc ht
+    simp only [rule20] at hc ht ⊢
     read_rule at hc ht ⊢
     obtain ⟨⟨kd, k0⟩, he', b0⟩ := hc
     have he : env "e" = -(env "c" ^ 2 * env "d") := by linear_combination he'
@@ -368,7 +373,9 @@ theorem rule20_v2fractional_complex : CRule.HoldsFX rule20.heads rule20 .complex
     obtain ⟨u0, hW⟩ := hasDerivAt_arccoth_scale ic h1.1 h1.2
     refine ⟨_, _, hasDerivAt_log_inverse (LogOn.offLog E) he b0 c0 u0 d0 hW hS, by ring, near.mono fun v hv => ?_⟩
     have h3 := mul_ne_zero (mul_ne_zero b0 c0) d0
-    exact ⟨⟨⟨kd, hv.1⟩, hv.2.2⟩, h3⟩
+    have h4 : (offLog E).lnDefined _ := hv.2.2
+    have h6 := hv.1
+    tauto
 
 /-- `rule20` with `ln|u|` for `ln(u)`, for ℝ. -/
 def rule20_real_form : CRule := {rule20 with
@@ -393,6 +400,9 @@ theorem rule20_real_form_v2fractional_real : CRule.HoldsFX rule20_real_form.head
     obtain ⟨u0, hW⟩ := hasDerivAt_arccoth_scale ic h1.1 h1.2
     refine ⟨_, _, hasDerivAt_log_inverse (LogOn.abs E) he b0 c0 u0 d0 hW (mul_ne_zero k0 y0), by ring, near.mono fun v hv => ?_⟩
     have h3 := mul_ne_zero (mul_ne_zero b0 c0) d0
-    exact ⟨⟨⟨⟨kd, hv.1⟩, absDefined_real _ _⟩, (lnDefined_abs_real _ _).2 (mul_ne_zero k0 hv.2.2)⟩, h3⟩⟩
+    have h4 := (lnDefined_abs_real E _).2 (mul_ne_zero k0 hv.2.2)
+    have h6 := hv.1
+    simp only [absDefined_real, and_true]
+    tauto⟩
 
 end OSR.Rubi.S7_3_4

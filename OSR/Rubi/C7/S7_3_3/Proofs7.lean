@@ -33,7 +33,7 @@ theorem rule3_listRule11Section7_3_1_v2fractional_complex : CRule.HoldsFX rule3_
       have u0 : ¬env "d" + env "e" * t = 0 := by tauto
       have g1 : ¬1 + env "c" * t = 0 := (fun h => (hasDerivAt_arctanh_scale (InvCalc.complexWith E) (c := env "c") (t := t) (by tauto)).1 (by linear_combination (1 - env "c" * t) * h))
       have s2 := slope_moebius c0 k1 g1 u0
-      have z := slope_moebius_ne (c := env "c") (d := env "d") (e := env "e") (t := t) (fun h => k0 (by linear_combination -(env "c" * env "d" + env "e") * h)) g1 u0
+      have z := slope_moebius_ne (c := env "c") (d := env "d") (e := env "e") (t := t) (fun h => k0 (by linear_combination (env "c" * env "d" + env "e") * h)) g1 u0
       have m0 := mul_ne_zero k1 g1
       obtain ⟨m1, m2⟩ := (s2).moves z
       exact ⟨_, by tauto, m1, m2⟩) fun E _ env hc t ht hcut => by
@@ -132,7 +132,7 @@ theorem rule3_listRule3_v2fractional_complex : CRule.HoldsFX rule3_listRule3.hea
       have u0 : ¬env "d" + env "e" * t = 0 := by tauto
       have g1 : ¬1 + env "c" * t = 0 := (fun h => (hasDerivAt_arctanh_scale (InvCalc.complexWith E) (c := env "c") (t := t) (by tauto)).1 (by linear_combination (1 - env "c" * t) * h))
       have s2 := slope_moebius c0 k1 g1 u0
-      have z := slope_moebius_ne (c := env "c") (d := env "d") (e := env "e") (t := t) (fun h => k0 (by linear_combination -(env "c" * env "d" + env "e") * h)) g1 u0
+      have z := slope_moebius_ne (c := env "c") (d := env "d") (e := env "e") (t := t) (fun h => k0 (by linear_combination (env "c" * env "d" + env "e") * h)) g1 u0
       have m0 := mul_ne_zero k1 g1
       obtain ⟨m1, m2⟩ := (s2).moves z
       exact ⟨_, by tauto, m1, m2⟩) fun E _ env hc t ht hcut => by
@@ -231,7 +231,7 @@ theorem rule4_listRule12Section7_3_1_v2fractional_complex : CRule.HoldsFX rule4_
       have u0 : ¬env "d" + env "e" * t = 0 := by tauto
       have g1 : ¬1 + env "c" * t = 0 := (fun h => (hasDerivAt_arccoth_scale (InvCalc.complexWith E) (by tauto : ¬env "c" * t = 0) (by tauto)).1 (by linear_combination (1 - env "c" * t) * h))
       have s2 := slope_moebius c0 k1 g1 u0
-      have z := slope_moebius_ne (c := env "c") (d := env "d") (e := env "e") (t := t) (fun h => k0 (by linear_combination -(env "c" * env "d" + env "e") * h)) g1 u0
+      have z := slope_moebius_ne (c := env "c") (d := env "d") (e := env "e") (t := t) (fun h => k0 (by linear_combination (env "c" * env "d" + env "e") * h)) g1 u0
       have m0 := mul_ne_zero k1 g1
       obtain ⟨m1, m2⟩ := s2.moves z
       exact ⟨_, by tauto, m1, m2⟩) fun env hc t hF => by
@@ -338,7 +338,7 @@ theorem rule4_listRule4_v2fractional_complex : CRule.HoldsFX rule4_listRule4.hea
       have u0 : ¬env "d" + env "e" * t = 0 := by tauto
       have g1 : ¬1 + env "c" * t = 0 := (fun h => (hasDerivAt_arccoth_scale (InvCalc.complexWith E) (by tauto : ¬env "c" * t = 0) (by tauto)).1 (by linear_combination (1 - env "c" * t) * h))
       have s2 := slope_moebius c0 k1 g1 u0
-      have z := slope_moebius_ne (c := env "c") (d := env "d") (e := env "e") (t := t) (fun h => k0 (by linear_combination -(env "c" * env "d" + env "e") * h)) g1 u0
+      have z := slope_moebius_ne (c := env "c") (d := env "d") (e := env "e") (t := t) (fun h => k0 (by linear_combination (env "c" * env "d" + env "e") * h)) g1 u0
       have m0 := mul_ne_zero k1 g1
       obtain ⟨m1, m2⟩ := s2.moves z
       exact ⟨_, by tauto, m1, m2⟩) fun env hc t hF => by
