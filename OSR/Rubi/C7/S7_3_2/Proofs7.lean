@@ -52,8 +52,8 @@ theorem rule3_listRule3_v2fractional_complex : CRule.HoldsFX rule3_listRule3.hea
     refine ⟨_, fun _ => -2 * env "b" * env "c" * env "p", _, fun v z => ?_, hB, ?_, ?_, ?_⟩
     · simp only [Function.comp_apply]
       ring
-    · repeat' first | assumption | apply And.intro | tauto
-    · repeat' first | assumption | apply And.intro | tauto
+    · repeat' first | assumption | apply And.intro
+    · repeat' first | assumption | apply And.intro
     · simp only [Function.comp_apply, e1, e2]
       generalize (PowerExt.complexWith E).pow (env "a" + env "b" * (Interp.complex.withExt E).fn .arctanh (env "c" * t)) (env "p") = N at *
       generalize env "a" + env "b" * (Interp.complex.withExt E).fn .arctanh (env "c" * t) = W at *
@@ -101,7 +101,7 @@ theorem rule3_listRule3_real_form_v2fractional_real : CRule.HoldsFX rule3_listRu
       field_simp
       ring
     all_goals
-      repeat' first | assumption | apply And.intro | tauto⟩
+      repeat' first | assumption | apply And.intro⟩
 
 theorem rule3_listRule5Section7_3_1_v2fractional_complex : CRule.HoldsFX rule3_listRule5Section7_3_1.heads rule3_listRule5Section7_3_1 .complex :=
   holdsFX_offCut_values (by decide) (by simp [Supported, rule3_listRule5Section7_3_1.heads])
@@ -133,8 +133,8 @@ theorem rule3_listRule5Section7_3_1_v2fractional_complex : CRule.HoldsFX rule3_l
     refine ⟨_, fun _ => -2 * env "b" * env "c" * env "p", _, fun v z => ?_, hB, ?_, ?_, ?_⟩
     · simp only [Function.comp_apply]
       ring
-    · repeat' first | assumption | apply And.intro | tauto
-    · repeat' first | assumption | apply And.intro | tauto
+    · repeat' first | assumption | apply And.intro
+    · repeat' first | assumption | apply And.intro
     · simp only [Function.comp_apply, e1, e2]
       generalize (PowerExt.complexWith E).pow (env "a" + env "b" * (Interp.complex.withExt E).fn .arctanh (env "c" * t)) (env "p") = N at *
       generalize env "a" + env "b" * (Interp.complex.withExt E).fn .arctanh (env "c" * t) = W at *
@@ -182,7 +182,7 @@ theorem rule3_listRule5Section7_3_1_real_form_v2fractional_real : CRule.HoldsFX 
       field_simp
       ring
     all_goals
-      repeat' first | assumption | apply And.intro | tauto⟩
+      repeat' first | assumption | apply And.intro⟩
 
 theorem rule4_listRule4_v2fractional_complex : CRule.HoldsFX rule4_listRule4.heads rule4_listRule4 .complex :=
   holdsFX_offCut_values (by decide) (by simp [Supported, rule4_listRule4.heads])
@@ -217,8 +217,8 @@ theorem rule4_listRule4_v2fractional_complex : CRule.HoldsFX rule4_listRule4.hea
     refine ⟨_, fun _ => -2 * env "b" * env "c" * env "p", _, fun v z => ?_, hB, ?_, ?_, ?_⟩
     · simp only [Function.comp_apply]
       ring
-    · repeat' first | assumption | apply And.intro | tauto
-    · repeat' first | assumption | apply And.intro | tauto
+    · repeat' first | assumption | apply And.intro
+    · repeat' first | assumption | apply And.intro
     · simp only [Function.comp_apply, e1, e2]
       generalize (PowerExt.complexWith E).pow (env "a" + env "b" * (Interp.complex.withExt E).fn .arctanh (env "c" * t)⁻¹) (env "p") = N at *
       generalize env "a" + env "b" * (Interp.complex.withExt E).fn .arctanh (env "c" * t)⁻¹ = W at *
@@ -267,7 +267,7 @@ theorem rule4_listRule4_real_form_v2fractional_real : CRule.HoldsFX rule4_listRu
       field_simp
       ring
     all_goals
-      repeat' first | assumption | apply And.intro | tauto⟩
+      repeat' first | assumption | apply And.intro⟩
 
 theorem rule4_listRule6Section7_3_1_v2fractional_complex : CRule.HoldsFX rule4_listRule6Section7_3_1.heads rule4_listRule6Section7_3_1 .complex :=
   holdsFX_offCut_values (by decide) (by simp [Supported, rule4_listRule6Section7_3_1.heads])
@@ -302,8 +302,8 @@ theorem rule4_listRule6Section7_3_1_v2fractional_complex : CRule.HoldsFX rule4_l
     refine ⟨_, fun _ => -2 * env "b" * env "c" * env "p", _, fun v z => ?_, hB, ?_, ?_, ?_⟩
     · simp only [Function.comp_apply]
       ring
-    · repeat' first | assumption | apply And.intro | tauto
-    · repeat' first | assumption | apply And.intro | tauto
+    · repeat' first | assumption | apply And.intro
+    · repeat' first | assumption | apply And.intro
     · simp only [Function.comp_apply, e1, e2]
       generalize (PowerExt.complexWith E).pow (env "a" + env "b" * (Interp.complex.withExt E).fn .arctanh (env "c" * t)⁻¹) (env "p") = N at *
       generalize env "a" + env "b" * (Interp.complex.withExt E).fn .arctanh (env "c" * t)⁻¹ = W at *
@@ -352,6 +352,6 @@ theorem rule4_listRule6Section7_3_1_real_form_v2fractional_real : CRule.HoldsFX 
       field_simp
       ring
     all_goals
-      repeat' first | assumption | apply And.intro | tauto⟩
+      repeat' first | assumption | apply And.intro⟩
 
 end OSR.Rubi.S7_3_2

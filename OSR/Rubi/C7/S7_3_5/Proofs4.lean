@@ -54,7 +54,7 @@ theorem rule7_reduction [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) :
     field_simp
     ring
   all_goals
-    repeat' first | assumption | apply And.intro | tauto
+    repeat' first | assumption | apply And.intro
 
 theorem rule7_v2fractional_real : CRule.HoldsFX rule7.heads rule7 .real :=
   ⟨by simp [Supported, rule7.heads], fun E _ => rule7_reduction (.realWith E) (InvCalc.realWith E)⟩
@@ -97,7 +97,7 @@ theorem rule7_listRule7_reduction [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I
     field_simp
     ring
   all_goals
-    repeat' first | assumption | apply And.intro | tauto
+    repeat' first | assumption | apply And.intro
 
 theorem rule7_listRule7_v2fractional_real : CRule.HoldsFX rule7_listRule7.heads rule7_listRule7 .real :=
   ⟨by simp [Supported, rule7_listRule7.heads], fun E _ => rule7_listRule7_reduction (.realWith E) (InvCalc.realWith E)⟩
@@ -140,7 +140,7 @@ theorem rule7_listRule7Section7_3_2_reduction [CharZero 𝕜] (L : Laws I P) (ic
     field_simp
     ring
   all_goals
-    repeat' first | assumption | apply And.intro | tauto
+    repeat' first | assumption | apply And.intro
 
 theorem rule7_listRule7Section7_3_2_v2fractional_real : CRule.HoldsFX rule7_listRule7Section7_3_2.heads rule7_listRule7Section7_3_2 .real :=
   ⟨by simp [Supported, rule7_listRule7Section7_3_2.heads], fun E _ => rule7_listRule7Section7_3_2_reduction (.realWith E) (InvCalc.realWith E)⟩
@@ -184,7 +184,7 @@ theorem rule8_reduction [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) :
     field_simp
     ring
   all_goals
-    repeat' first | assumption | apply And.intro | tauto
+    repeat' first | assumption | apply And.intro
 
 theorem rule8_v2fractional_real : CRule.HoldsFX rule8.heads rule8 .real :=
   ⟨by simp [Supported, rule8.heads], fun E _ => rule8_reduction (.realWith E) (InvCalc.realWith E)⟩
@@ -228,7 +228,7 @@ theorem rule8_listRule8_reduction [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I
     field_simp
     ring
   all_goals
-    repeat' first | assumption | apply And.intro | tauto
+    repeat' first | assumption | apply And.intro
 
 theorem rule8_listRule8_v2fractional_real : CRule.HoldsFX rule8_listRule8.heads rule8_listRule8 .real :=
   ⟨by simp [Supported, rule8_listRule8.heads], fun E _ => rule8_listRule8_reduction (.realWith E) (InvCalc.realWith E)⟩
@@ -272,7 +272,7 @@ theorem rule8_listRule8Section7_3_2_reduction [CharZero 𝕜] (L : Laws I P) (ic
     field_simp
     ring
   all_goals
-    repeat' first | assumption | apply And.intro | tauto
+    repeat' first | assumption | apply And.intro
 
 theorem rule8_listRule8Section7_3_2_v2fractional_real : CRule.HoldsFX rule8_listRule8Section7_3_2.heads rule8_listRule8Section7_3_2 .real :=
   ⟨by simp [Supported, rule8_listRule8Section7_3_2.heads], fun E _ => rule8_listRule8Section7_3_2_reduction (.realWith E) (InvCalc.realWith E)⟩
