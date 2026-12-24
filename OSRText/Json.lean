@@ -63,6 +63,8 @@ def newLine (acc : String) (indent : Nat) : String := (acc.push '\n').pushn ' ' 
 /-- The line width of `Json.pretty`. -/
 def lineWidth : Nat := 80
 
+mutual
+
 /-- `j` after `acc` as `Json.pretty` lays it out at column `column`, which is also the indentation, with
 `trail` characters after it on its last line. -/
 partial def renderAt (acc : String) (column trail : Nat) (j : Json) : String :=
@@ -78,14 +80,28 @@ partial def renderAt (acc : String) (column trail : Nat) (j : Json) : String :=
     if (fit j (lineWidth - column - trail)).isSome then flat acc j else
       let (acc, _) := o.foldr (init := (acc.push '{', 0)) fun k x (acc, i) =>
         let acc := if i > 0 then newLine (acc.push ',') (column + 1) else acc
-        let trail := if i + 1 < o.size then 1 else trail + 1
-        let key := Json.renderString k
-        let acc := (acc ++ key).push ':'
-        if (fit x (lineWidth - (column + 1) - trail - (key.length + 2))).isSome then
-          (flat (acc.push ' ') x, i + 1)
-        else (renderAt (newLine acc (column + 1)) (column + 1) trail x, i + 1)
+        (renderMember acc (column + 1) (if i + 1 < o.size then 1 else trail + 1) k x, i + 1)
       acc.push '}'
   | _ => flat acc j
+
+/-- The member `k: x` of an object that takes several lines, in the same way. -/
+partial def renderMember (acc : String) (column trail : Nat) (k : String) (x : Json) : String :=
+  let key := Json.renderString k
+  let acc := (acc ++ key).push ':'
+  if (fit x (lineWidth - column - trail - (key.length + 2))).isSome then flat (acc.push ' ') x
+  else renderAt (newLine acc column) column trail x
+
+end
+
+/-- The members of an object in the order of its text, each as `renderAt` writes it at column `column` with
+`trail` characters after the object; `none` if the object fits on one line or is no object. -/
+def members? (column trail : Nat) (j : Json) : Option (Array (String × String)) :=
+  match j with
+  | .obj o =>
+    if (fit j (lineWidth - column - trail)).isSome then none else
+      some (o.foldr (init := #[]) fun k x out =>
+        out.push (k, renderMember "" (column + 1) (if out.size + 1 < o.size then 1 else trail + 1) k x))
+  | _ => none
 
 /-- `Json.pretty`. -/
 def pretty (j : Json) : String := renderAt "" 0 0 j
