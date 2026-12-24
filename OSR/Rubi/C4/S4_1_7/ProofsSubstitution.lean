@@ -174,9 +174,10 @@ theorem rule26_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
     | exact .inr (.inl (by simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq]; field_simp; grind))
     | exact .inr (.inl (by grind))
 
-theorem rule26_fractional_real : CRule.HoldsF rule26 .real := rule26_substF Laws.real openMaps_real
+theorem rule26_v2fractional_real : CRule.HoldsFX rule26.heads rule26 .real :=
+  ⟨by simp [Supported, rule26.heads], fun E _ => rule26_substF (Laws.realWith E) openMaps_real⟩
 
-theorem rule26_fractional_complex : CRule.HoldsF rule26 .complex :=
-  rule26_substF Laws.complex openMaps_complex
+theorem rule26_v2fractional_complex : CRule.HoldsFX rule26.heads rule26 .complex :=
+  ⟨by simp [Supported, rule26.heads], fun E _ => rule26_substF (Laws.complexWith E) openMaps_complex⟩
 
 end OSR.Rubi.S4_1_7
