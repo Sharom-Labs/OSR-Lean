@@ -1746,6 +1746,13 @@ BRANCH_CUTS = {
         [], ["Multiply[Add[a, Multiply[b, Asinh[Add[c, Multiply[d, Power[x, 2]]]]]], Power[Multiply[2, b], -1]]"],
         "the result contains the hyperbolic cosine integral of (a + b arcsinh(c + d x^2))/(2 b), which is not continuous over C "
         "on the negative real axis, although the integrand has a value there.") for n in (7, 10)},
+    **{f"rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/{f}:{n}": (
+        [], [f"Multiply[{k}c, x]"], f"the result contains {g}(1 - 2/(1 - c x)), whose derivative is 1/(2 x). It has no value where "
+        f"{t} is a negative real number or 0, although the integrand has a value there.")
+       for f, n, k, g, t in (("7.3.1 u (a+b arctanh(c x^n))^p", 5, "-1, ", "arctanh", "-c x"),
+                             ("7.3.2 (d x)^m (a+b arctanh(c x^n))^p", 3, "-1, ", "arctanh", "-c x"),
+                             ("7.3.1 u (a+b arctanh(c x^n))^p", 6, "", "arccoth", "c x"),
+                             ("7.3.2 (d x)^m (a+b arctanh(c x^n))^p", 4, "", "arccoth", "c x"))},
     "rubi:8 Special functions/8.1 Error functions:11": (["x"], ["x"], _LN_X),
     **{f"rubi:8 Special functions/{s}:{n}": ([], ["x"], _LN_X_ONLY) for s, ns in (
         ("8.3 Exponential integral functions", (3, 5)), ("8.4 Trig integral functions", (4,)),

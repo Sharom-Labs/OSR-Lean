@@ -42,11 +42,6 @@ section
 open OSR OSR.Calculus Filter Topology
 variable {K:Type} [NontriviallyNormedField K] (I:Interp K) (E:String → K)
 
-theorem rule6_real : rule6.Holds .real := by
-  apply Toolkit.recursive
-  intro env _ w
-  exact Toolkit.powRel _ _ _ (Toolkit.addRel _ _ _ (Toolkit.mulRel _ _ _ (S7_3.atanhRel _ _)))
-
 end
 
 section
@@ -479,53 +474,9 @@ end
 section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-/-- 7.3.1 #3: `arctanh u = (ln(1 + u) - ln(1 - u)) / 2` for `u = c xⁿ`. -/
-theorem rule3_fractional_real : rule3.HoldsF .real := by
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x" rule3.conditions
-    rule3.body rule3.result
-      rule3.integrals
-  intro env hcs t hF
-  simp [rule3, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "n" = n, env "p" = p at *
-  simp only [PowerCalc.real.pow_neg_one] at *
-  obtain ⟨⟨hX, hT⟩, hP⟩ := hF
-  refine ⟨⟨⟨⟨hX, hT.mono fun x h => (InvValues.real.arctanh_ln _ h).1⟩, hX,
-    hT.mono fun x h => (InvValues.real.arctanh_ln _ h).2.1⟩,
-      (hP.and hT).mono fun x h => by rw [key h.2]; exact h.1⟩, fun Φ i1 => ?_⟩
-  rwa [key hT.self_of_nhds] at i1
-
-/-- 7.3.1 #4: `arctanh u = (ln(1 + u) - ln(1 - u)) / 2` for `u = (c xⁿ)⁻¹ = x^(-n) / c`. -/
-theorem rule4_fractional_real : rule4.HoldsF .real := by
-  change AntiderivRecHoldsF Interp.real PowerExt.real "x" rule4.conditions
-    rule4.body rule4.result
-      rule4.integrals
-  intro env hcs t hF
-  simp [rule4, CondF, DefinedF, evalF, recEnv] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "c" = c, env "n" = n, env "p" = p at *
-  simp only [PowerCalc.real.pow_neg_one] at *
-  obtain ⟨-, -, ⟨k, hk⟩, -⟩ := hcs
-  obtain rfl : n = k := (Interp.real.toInt?_eq _ _).1 hk
-  obtain ⟨⟨⟨hX, hC⟩, hT⟩, hP⟩ := hF
-  have hc : c ≠ 0 := by
-    rcases hC.self_of_nhds with h | h
-    · exact h.1
-    · exact left_ne_zero_of_mul (h.elim (fun h => h.ne') fun h => h.1)
-  have hXn : ∀ᶠ x in 𝓝 t, PowerExt.real.powDefined x (-(k : ℝ)) :=
-    hX.mono fun x h => h.imp_right fun h => ⟨h.1, -k, by push_cast; ring⟩
-  simp only [inv_form]
-  refine ⟨⟨⟨⟨⟨hXn, Or.inl hc⟩, hT.mono fun x h => (InvValues.real.arctanh_ln _ h).1⟩,
-    ⟨hXn, Or.inl hc⟩, hT.mono fun x h => (InvValues.real.arctanh_ln _ h).2.1⟩,
-      (hP.and hT).mono fun x h => by rw [key h.2]; exact h.1⟩, fun Φ i1 => ?_⟩
-  rw [key hT.self_of_nhds] at i1
-  exact i1
-
 end
 
 end OSR.Rubi.S7_3_1
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
 
-theorem OSR.Rubi.S7_3_1.rule5_power_real : OSR.Rubi.S7_3_1.rule5_power.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S7_3_1.rule5_powerNondegenerate) rfl []
-    (by simp [OSR.Rubi.S7_3_1.rule5_power, OSR.Rubi.S7_3_1.rule5_powerNondegenerate]) (by simp)
-    OSR.Rubi.S7_3_1.rule5_powerNondegenerate_real
