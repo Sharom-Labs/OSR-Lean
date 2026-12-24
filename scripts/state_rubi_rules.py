@@ -664,6 +664,9 @@ _W_GAMMA = ("the result contains Gamma[s, z] and a power of z with z = {}, which
             "negative real number (unless s is a positive integer), although the integrand has a value there.")
 _W_LN = ("the result contains the logarithm of ProductLog[a x^n], which is not continuous over C where "
          "ProductLog[a x^n] is a negative real number, although the integrand has a value there.")
+_516 = "5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine"
+_TWO_LINEAR = ("Multiply[2, c, Add[d, Multiply[e, x]], "
+               "Power[Multiply[Add[Multiply[c, d], Multiply[ImaginaryI, e]], Add[1, Multiply[-1, ImaginaryI, c, x]]], -1]]")
 BRANCH_CUTS = {
     **{f"rubi:{_1131}:{n}": ([], _cubic("s[b, a]", "r[b, a]", g), _CUBIC, _NO_ROOT) for n, g in ((57, ""), (58, "-1, "))},
     **{f"rubi:{_1137}:{n}": ([], _cubic("s[d, c]", f"Multiply[s[d, c], Multiply[Add[1, {_signed(g, 'Rt[3, 2]')}], d, Power[c, -1]]]", h),
@@ -1492,6 +1495,40 @@ BRANCH_CUTS = {
     **{f"rubi:{_534}:{n}": ([], [f"Add[1, Multiply[-1, ImaginaryI, {z}]]"], _ARCTAN_AS_LOGS, _ARCTAN_AS_LOGS_NOTE) for n, z in (
         (39, _CX), (40, _CX_INVERSE), (128, "Multiply[a, x]"), (129, "Power[Multiply[a, x], -1]"), (130, _CXN),
         (131, f"Power[{_CXN}, -1]"))},
+    **{f"rubi:{path}:{n}": ([], [f"Add[1, Multiply[-1, ImaginaryI, {z}]]"], _ARCTAN_AS_LOGS, _ARCTAN_AS_LOGS_NOTE) for path, n, z in (
+        (_532, 11, _CXN), (_532, 12, f"Power[{_CXN}, -1]"), (f"{_5_3}5.3.1 (a+b arctan(c x^n))^p", 3, _CXN),
+        (f"{_5_3}5.3.1 (a+b arctan(c x^n))^p", 4, f"Power[{_CXN}, -1]"),
+        (f"{_5_3}5.3.5 u (a+b arctan(c+d x))^p", 13, _ABX), (f"{_5_3}5.3.5 u (a+b arctan(c+d x))^p", 14, f"Power[{_ABX}, -1]"))},
+    **{f"rubi:{_532}:{n}": ([], ["x", f"Add[1, Multiply[-1, ImaginaryI, {z}]]"],
+                            "the result contains a ln(x), which jumps by 2 pi i a where x is a negative real number; and " + _ARCTAN_AS_LOGS,
+                            _ARCTAN_AS_LOGS_NOTE + " The first exclusion is needed only for a ≠ 0.") for n, z in ((1, _CX), (2, _CX_INVERSE))},
+    **{f"rubi:{_532}:{n}": ([], [square, cut],
+                            f"arctan(z) has a value where 1 + z^2 is a negative real number, but it is not continuous there; and the result "
+                            f"contains arctanh({y}), which has no value where {z} is a negative real number, although the integrand has a "
+                            "value there.", _JUMPS_BY_PI) for n, square, cut, y, z in (
+        (3, _SQUARE, "Multiply[ImaginaryI, c, x]", "1 - 2/(1 + i c x)", "i c x"),
+        (4, _SQUARE_INVERSE, "Multiply[-1, ImaginaryI, c, x]", "1/(1 - 2/(1 + i c x))", "-i c x"))},
+    **{rule: ([], [f"Add[1, Power[{w}, 2]]"], _ARCTAN_CUT, _JUMPS_BY_PI) for rule, w in (
+        (f"rubi@{RELEASE}:{_532}.m:7", _CXN), (f"rubi@{RELEASE}:{_532}.m:8", f"Power[{_CXN}, -1]"),
+        (f"rubi@{RELEASE}:{_5_3}5.3.1 (a+b arctan(c x^n))^p.m:1", _CXN),
+        (f"rubi@{RELEASE}:{_5_3}5.3.1 (a+b arctan(c x^n))^p.m:2", f"Power[{_CXN}, -1]"))},
+    **{rule: ([], ["Add[Multiply[Power[b, 2], d], Multiply[Power[a, 2], Power[x, 2]], Multiply[2, a, b, Sqrt[Add[c, Multiply[d, Power[x, 2]]]]]]"],
+              "the result contains the square root of b^2 d + a^2 x^2 + 2 a b √(c + d x^2), which has no value where this is a negative "
+              "real number.", _NO_ROOT) for rule in (f"rubi@{RELEASE}:{_516}.m:36", f"rubi:{_516}:37")},
+    **{f"rubi:{_551}:{n}": ([], [f"Add[1, Multiply[{f}Add[e, {s}Sqrt[Add[Multiply[-1, Power[c, 2], Power[d, 2]], Power[e, 2]]]{q}], "
+                                 f"Power[E, Multiply[ImaginaryI, {g}[Multiply[c, x]]]], Power[Multiply[c, d], -1]]]"
+                                 for s, q in (("Multiply[-1, ", "]"), ("", ""))]
+                            + [f"Add[1, {h}Power[E, Multiply[2, ImaginaryI, {g}[Multiply[c, x]]]]{k}]"],
+                            "the result contains three logarithms, which are not continuous where their arguments are negative real numbers, "
+                            "although the integrand has a value there.", _LN_JUMP) for n, f, g, h, k in (
+        (11, "", "Asec", "", ""), (12, "Multiply[-1, ImaginaryI], ", "Acsc", "Multiply[-1, ", "]"))},
+    f"rubi:{_533}:1": ([], [_SQUARE], _ARCTAN_CUT, _JUMPS_BY_PI + " The logarithm in the result has no other jump: where its argument "
+                       "is a negative real number, c x is on the cut of the arctangent."),
+    f"rubi:{_533}:2": ([], ["Multiply[2, Power[Add[1, Multiply[e, x, Power[d, -1]]], -1]]", _SQUARE_INVERSE], _ARCTAN_LN_CUT,
+                       _LN_JUMP + _JUMPS_BY_PI),
+    f"rubi:{_533}:3": ([], [_SQUARE, _TWO_LINEAR], _ARCTAN_LN_CUT, _LN_JUMP + _JUMPS_BY_PI),
+    f"rubi:{_533}:4": ([], [_SQUARE_INVERSE, "Multiply[2, Power[Add[1, Multiply[-1, ImaginaryI, c, x]], -1]]", _TWO_LINEAR],
+                       _ARCTAN_LN_CUT, _LN_JUMP + _JUMPS_BY_PI),
     **{rule: ([], ["Add[2, Multiply[-2, Power[Add[1, Multiply[e, x, Power[d, -1]]], -1]]]", square], _ARCTAN_LN_CUT,
               _LN_JUMP + _JUMPS_BY_PI)
        for rule, square in ((f"rubi:{_534}:3", _SQUARE), (f"rubi@{RELEASE}:{_534}.m:4", _SQUARE_INVERSE))},
@@ -1627,6 +1664,22 @@ BRANCH_CUTS = {
            [], ["Add[1, Multiply[-1, Power[c, 2], Power[x, 2]]]"],
            "Sqrt[1 - c^2 x^2], Hypergeometric2F1, and HypergeometricPFQ in the result have branch cuts where "
            "c^2 x^2 is a real number of at least 1, and the integrand has a value there.") for n in (34, 35)},
+    **{f"{source}/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n{n}": (
+           [], ["Add[1, Multiply[-1, Power[c, 2], Power[x, 2]]]"],
+           "Sqrt[1 - c^2 x^2] in the result has a branch cut where c^2 x^2 is a real number of at least 1, and "
+           "the integrand has a value there.")
+       for source, numbers in ((f"rubi@{RELEASE}:7 Inverse hyperbolic functions", (".m:5", ".m:8", ".m:27")),
+                               ("rubi:7 Inverse hyperbolic functions", (":23", ":24", ":29"))) for n in numbers},
+    **{f"rubi@{RELEASE}:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/"
+       f"7.3.6 Exponentials of inverse hyperbolic tangent.m:{n}": (
+           [], ["x"],
+           "the result and the new integral have powers of 1/x, which have no value where x is a negative real number, unless "
+           "the exponent is an integer, although the integrand can have one there.", _NO_POWER) for n in (52, 53, 57, 59, 60)},
+    **{f"rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/{n}": ([], ["x"], _LN_X) for n in (
+        "7.3.4 Miscellaneous inverse hyperbolic tangent:15", "7.3.4 Miscellaneous inverse hyperbolic tangent:16",
+        "7.3.7 Miscellaneous inverse hyperbolic tangent:15")},
+    "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.7 Miscellaneous inverse hyperbolic tangent:19": (
+        [], ["Atanh[Multiply[c, x, Power[Sqrt[Add[a, Multiply[b, Power[x, 2]]]], -1]]]"], _LN_CUT),
     "rubi:3 Logarithms/3.5 Miscellaneous logarithms:7":
         ([], [f"Add[1, Multiply[e, Power[Power[F, Multiply[c, {_ABX}]], n]]]"], _LN_CUT),
     "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/"
@@ -4084,6 +4137,14 @@ def pred_heads(cs):
 NUMBER_TEST = re.compile(r"(EqQ|NeQ|GtQ|LtQ|GeQ|LeQ|IGtQ|ILtQ|IntegerQ|RationalQ)\[|Not\[(IntegerQ|RationalQ)\[")
 
 
+def two_sides(t: list) -> list:
+    """The sides of a comparison of condition-ranges.tsv.  LeQ[a, n, b] would lose b, so it is an error."""
+    if len(t) != 3:
+        raise ValueError(f"{RANGES_PATH.name}: {t[0]} with {len(t) - 1} arguments; a comparison has two: "
+                         "write LeQ[a, n, b] as LeQ[a, n]; LeQ[n, b]")
+    return t[1:]
+
+
 def ranged_rule(src, legacy: str, rule: str) -> dict:
     """The rule with the conditions of its rows in data/condition-ranges.tsv."""
     pattern, conditions, result = src
@@ -4154,7 +4215,7 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
             return ("defined", conv(t[1], ctx, False))
         if t[0] in ("DefinedNearQ", "OpenDomainQ", "NonconstantQ", "ApartQ"):
             return ("pred", rubi_readings.PREDICATES[t[0]], ctx.x, [conv(u, ctx, False) for u in t[1:]], [])
-        a, b = conv(t[1], ctx, False), conv(t[2], ctx, False)
+        a, b = (conv(u, ctx, False) for u in two_sides(t))
         if t[0] == "AboveQ":  # a > b for terms that contain x
             return ("pred", rubi_readings.PREDICATES["AboveQ"], ctx.x, (a, b), ())
         return {"NeQ": ("ne", a, b), "EqQ": ("eq", a, b), "GtQ": ("gt", a, b), "GeQ": ("ge", a, b),
