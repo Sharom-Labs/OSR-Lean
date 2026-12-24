@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `1ca63e72`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `9e5c3ed5`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -257,10 +257,9 @@ Generated from the status at `1ca63e72`. One row per unit of work (a `Proofs<k>`
 | [C4.S4_1_5.Proofs1](units/C4.S4_1_5.Proofs1.md) | 4.1.5 trig^m (a cos+b sin)^n | 1 | 0 / 1 / 0 | open |
 | [C4.S4_1_5.Proofs4](units/C4.S4_1_5.Proofs4.md) | 4.1.5 trig^m (a cos+b sin)^n | 1 | 0 / 1 / 0 | open |
 | [C4.S4_1_5.Proofs5](units/C4.S4_1_5.Proofs5.md) | 4.1.5 trig^m (a cos+b sin)^n | 2 | 0 / 2 / 0 | open |
-| [C4.S4_1_6.Proofs1](units/C4.S4_1_6.Proofs1.md) | 4.1.6 (a+b cos+c sin)^n | 8 | 5 / 2 / 1 | AlicesReflexion |
 | [C4.S4_1_6.Proofs2](units/C4.S4_1_6.Proofs2.md) | 4.1.6 (a+b cos+c sin)^n | 2 | 0 / 0 / 2 | open |
 | [C4.S4_1_6.Proofs3](units/C4.S4_1_6.Proofs3.md) | 4.1.6 (a+b cos+c sin)^n | 4 | 0 / 4 / 0 | open |
-| [C4.S4_1_6.Proofs4](units/C4.S4_1_6.Proofs4.md) | 4.1.6 (a+b cos+c sin)^n | 4 | 0 / 0 / 4 | open |
+| [C4.S4_1_6.Proofs4](units/C4.S4_1_6.Proofs4.md) | 4.1.6 (a+b cos+c sin)^n | 4 | 0 / 1 / 3 | open |
 | [C4.S4_1_6.Proofs5](units/C4.S4_1_6.Proofs5.md) | 4.1.6 (a+b cos+c sin)^n | 3 | 1 / 0 / 2 | open |
 | [C4.S4_1_6.Proofs6](units/C4.S4_1_6.Proofs6.md) | 4.1.6 (a+b cos+c sin)^n | 3 | 0 / 3 / 0 | open |
 | [C4.S4_1_7.Proofs10](units/C4.S4_1_7.Proofs10.md) | 4.1.7 (d trig)^m (a+b (c sin)^n)^p | 2 | 0 / 2 / 0 | open |
