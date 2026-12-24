@@ -26,6 +26,7 @@ theorem rule7_reduction [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) :
   simp only [rule7] at hc ht ⊢
   read_rule at hc ht ⊢
   obtain ⟨m1, f0⟩ := hc
+  have fm : ¬env "f" * (env "m" + 1) = 0 := mul_ne_zero f0 m1
   have hT : I.fnDefined .arctanh (env "c" + env "d" * t) := by tauto
   have hw : P.powDefined (env "a" + env "b" * I.fn .arctanh (env "c" + env "d" * t)) (env "p") := by tauto
   have hz : P.powDefined (env "e" + env "f" * t) (env "m") := by tauto
@@ -68,6 +69,7 @@ theorem rule7_listRule7_reduction [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I
   simp only [rule7_listRule7] at hc ht ⊢
   read_rule at hc ht ⊢
   obtain ⟨m1, f0⟩ := hc
+  have fm : ¬env "f" * (env "m" + 1) = 0 := mul_ne_zero f0 m1
   have hT : I.fnDefined .arctanh (env "c" + env "d" * t) := by tauto
   have hw : P.powDefined (env "a" + env "b" * I.fn .arctanh (env "c" + env "d" * t)) (env "p") := by tauto
   have hz : P.powDefined (env "e" + env "f" * t) (env "m") := by tauto
@@ -110,6 +112,7 @@ theorem rule7_listRule7Section7_3_2_reduction [CharZero 𝕜] (L : Laws I P) (ic
   simp only [rule7_listRule7Section7_3_2] at hc ht ⊢
   read_rule at hc ht ⊢
   obtain ⟨m1, f0⟩ := hc
+  have fm : ¬env "f" * (env "m" + 1) = 0 := mul_ne_zero f0 m1
   have hT : I.fnDefined .arctanh (env "c" + env "d" * t) := by tauto
   have hw : P.powDefined (env "a" + env "b" * I.fn .arctanh (env "c" + env "d" * t)) (env "p") := by tauto
   have hz : P.powDefined (env "e" + env "f" * t) (env "m") := by tauto
@@ -152,6 +155,7 @@ theorem rule8_reduction [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) :
   simp only [rule8] at hc ht ⊢
   read_rule at hc ht ⊢
   obtain ⟨m1, f0⟩ := hc
+  have fm : ¬env "f" * (env "m" + 1) = 0 := mul_ne_zero f0 m1
   have hT : I.fnDefined .arctanh (env "c" + env "d" * t)⁻¹ := by tauto
   have hw : P.powDefined (env "a" + env "b" * I.fn .arctanh (env "c" + env "d" * t)⁻¹) (env "p") := by tauto
   have hz : P.powDefined (env "e" + env "f" * t) (env "m") := by tauto
@@ -195,6 +199,7 @@ theorem rule8_listRule8_reduction [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I
   simp only [rule8_listRule8] at hc ht ⊢
   read_rule at hc ht ⊢
   obtain ⟨m1, f0⟩ := hc
+  have fm : ¬env "f" * (env "m" + 1) = 0 := mul_ne_zero f0 m1
   have hT : I.fnDefined .arctanh (env "c" + env "d" * t)⁻¹ := by tauto
   have hw : P.powDefined (env "a" + env "b" * I.fn .arctanh (env "c" + env "d" * t)⁻¹) (env "p") := by tauto
   have hz : P.powDefined (env "e" + env "f" * t) (env "m") := by tauto
@@ -238,6 +243,7 @@ theorem rule8_listRule8Section7_3_2_reduction [CharZero 𝕜] (L : Laws I P) (ic
   simp only [rule8_listRule8Section7_3_2] at hc ht ⊢
   read_rule at hc ht ⊢
   obtain ⟨m1, f0⟩ := hc
+  have fm : ¬env "f" * (env "m" + 1) = 0 := mul_ne_zero f0 m1
   have hT : I.fnDefined .arctanh (env "c" + env "d" * t)⁻¹ := by tauto
   have hw : P.powDefined (env "a" + env "b" * I.fn .arctanh (env "c" + env "d" * t)⁻¹) (env "p") := by tauto
   have hz : P.powDefined (env "e" + env "f" * t) (env "m") := by tauto
@@ -286,7 +292,7 @@ theorem rule13_u_rewrite [CharZero 𝕜] (L : Laws I P) (V : InvValues I) :
   have s1 : 1 + env "c" + env "d" * t = 1 + (env "c" + env "d" * t) := by ring
   have s2 : 1 + -1 * env "c" + -1 * env "d" * t = 1 + -(env "c" + env "d" * t) := by ring
   refine ⟨fun _ => 0, fun _ => 1 * 2⁻¹, fun _ => -1 * 1 * 2⁻¹, 0, fun v z₁ z₂ => by ring, hasDerivAt_const _ _,
-    hasDerivAt_const _ _, hasDerivAt_const _ _, ?_, ?_, ?_, ?_⟩
+    hasDerivAt_const _ _, hasDerivAt_const _ _, ?_, ?_, ?_⟩
   rotate_right
   · rw [s1, s2, e]
     ring
@@ -314,7 +320,7 @@ theorem rule14_rewrite [CharZero 𝕜] (L : Laws I P) (V : InvValues I) :
   have s1 : (1 + env "c" + env "d" * t) * (env "c" + env "d" * t)⁻¹ = 1 + (env "c" + env "d" * t)⁻¹ := by field_simp; ring
   have s2 : (-1 + env "c" + env "d" * t) * (env "c" + env "d" * t)⁻¹ = 1 + -(env "c" + env "d" * t)⁻¹ := by field_simp; ring
   refine ⟨fun _ => 0, fun _ => 1 * 2⁻¹, fun _ => -1 * 1 * 2⁻¹, 0, fun v z₁ z₂ => by ring, hasDerivAt_const _ _,
-    hasDerivAt_const _ _, hasDerivAt_const _ _, ?_, ?_, ?_, ?_⟩
+    hasDerivAt_const _ _, hasDerivAt_const _ _, ?_, ?_, ?_⟩
   rotate_right
   · rw [s1, s2, e]
     ring
