@@ -1034,8 +1034,7 @@ def rule57 : CRule where
   result := (.app2 .mul (.pow (.var "d") (.var "m")) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "b") (.app2 .mul (.var "a") (.app1 .cot (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "m")) (.pow (.app2 .mul (.var "d") (.app1 .cot (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.var "m"))))))]
   independent := ["a", "b", "e", "f", "m", "d", "n"]
-  conditions := [.nint (.var "n"),
-    .int (.var "m")]
+  conditions := [.int (.var "m")]
   priority := 204791
   description := "RUBI 4.3.2.1 #53"
   provenance := migrated "rubi:4 Trig functions/4.3 Tangent/4.3.2.1 (a+b tan)^m (c+d tan)^n:53" "4 Trig functions/4.3 Tangent/4.3.2.1 (a+b tan)^m (c+d tan)^n.m#53"

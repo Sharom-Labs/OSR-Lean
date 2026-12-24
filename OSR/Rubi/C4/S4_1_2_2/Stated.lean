@@ -498,15 +498,7 @@ def rule9 : CRule where
   independent := ["a", "b", "c", "d", "e", "f", "n", "p", "m"]
   conditions := [.eq (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.var "a") (.var "d"))) (.int 0),
     .eq (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0),
-    .int (.app2 .mul (.var "p") (.pow (.int 2) (.int (-1)))),
-    .ne (.var "f") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "n") (.int 0)]
+    .int (.app2 .mul (.var "p") (.pow (.int 2) (.int (-1))))]
   priority := 12750
   description := "RUBI 4.1.2.2 #9"
   provenance := Toolkit.Statements.Helpers.integrationRec173_migrated "rubi:4 Trig functions/4.1 Sine/4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n:9" "4 Trig functions/4.1 Sine/4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n.m#9"

@@ -6158,3 +6158,11 @@ integration.rubi_7_3_1_r6	*	-	-	exact
 integration.rubi_7_3_2_r4	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
 integration.rubi_7_3_2_r4	all	-	-	-	RUBI's tests only choose between rules. The exponent p can be any number. Over ℝ the variant _real_form has ln|x|.
 integration.rubi_7_3_2_r4	*	-	-	exact	
+integration.rubi_4_1_2_2_r9	all	EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; IntegerQ[Multiply[p, Power[2, -1]]]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_1_2_2_r9	*	-	sufficient	sufficient	The other parameters are not examined.
+integration.rubi_4_1_2_2_r40	all	EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; IntegerQ[Multiply[p, Power[2, -1]]]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_1_2_2_r40	*	-	sufficient	sufficient	The other parameters are not examined.
+integration.rubi_4_1_7_r31	all	IntegerQ[n]; IntegerQ[p]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_1_7_r31	*	-	sufficient	sufficient	The other parameters are not examined.
+integration.rubi_4_3_2_1_r53	all	IntegerQ[m]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_3_2_1_r53	*	-	sufficient	sufficient	The other parameters are not examined.
