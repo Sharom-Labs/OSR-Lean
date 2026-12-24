@@ -34,15 +34,6 @@ attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolk
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
 
-theorem cothWeightedLogParts_parameters (env : String → ℝ) (gs : ∀ g∈rule155.conditions,g.Holds .real env) :
-    ∃ j : ℤ, j<0 ∧ env "m"=2*(j:ℝ) := by
-  have gi := gs _ (show rule155.conditions[0]! ∈ rule155.conditions by simp [rule155])
-  have gl := gs _ (show rule155.conditions[1]! ∈ rule155.conditions by simp [rule155])
-  norm_num [rule155,Defined,eval,Interp.real,Cond.Holds] at gi gl
-  obtain ⟨j,h⟩ := gi
-  have e := (intValue?_eq _ _).1 h
-  exact ⟨j,by exact_mod_cast (show (j:ℝ)<0 by rwa [← e]),by linarith⟩
-
 end
 
 section
