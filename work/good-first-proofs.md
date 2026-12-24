@@ -469,40 +469,6 @@ conditions: {FreeQ[{b, e, f}, x]}
 result:     Star[Multiply[Sqrt[Cos[Add[e, Multiply[f, x]]]], Sqrt[Multiply[b, Tan[Add[e, Multiply[f, x]]]]], Power[Sqrt[Sin[Add[e, Multiply[f, x]]]], -1]], Int[Multiply[Sqrt[Cos[Add[e, Multiply[f, x]]]], Sqrt[Sin[Add[e, Multiply[f, x]]]]], x]]
 ```
 
-## [C7.S7_2_6.Proofs2](units/C7.S7_2_6.Proofs2.md)
-
-### 7.2.6 #24 `rule24` (easy)
-
-- Open: ℝ; ℝ unproved, ℂ proved. Task: prove or refute.
-- Theorems to add: `rule24_v2_real`, `rule24_v2fractional_real` (or `_v2fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
-- Exponents: no symbolic exponent: a `_v2_` proof is complete.
-- Result has 1 residual integral(s).
-- Closest proved rule: 7.2.6 #24, `OSR.Rubi.S7_2_6.rule24_differentiable_v2fractional_complex` in `OSR.Rubi.C7.S7_2_6.Proofs10` (similarity 1.0).
-- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.
-
-```
-pattern:    Int[Multiply[v_, Add[a., Multiply[b., Acosh[u_]]]], x_symbol]
-conditions: {FreeQ[{a, b}, x], InverseFunctionFreeQ[u, x], Not[MatchQ[v, Condition[Power[Add[c., Multiply[d., x]], m.], FreeQ[{c, d, m}, x]]]]}
-result:     With[{Set[w, IntHide[v, x]]}, Condition[Add[Star[Add[a, Multiply[b, Acosh[u]]], w], Multiply[-1, Star[b, Int[SimplifyIntegrand[Multiply[w, D[u, x], Power[Multiply[Sqrt[Add[-1, u]], Sqrt[Add[1, u]]], -1]], x], x]]]], InverseFunctionFreeQ[w, x]]]
-```
-
-## [C7.S7_2_6.Proofs2](units/C7.S7_2_6.Proofs2.md)
-
-### 7.2.6 #26 `listRule26` (easy)
-
-- Open: ℝ; ℝ unproved, ℂ proved. Task: prove or refute.
-- Theorems to add: `listRule26_v2_real`, `listRule26_v2fractional_real` (or `_v2fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
-- Exponents: no symbolic exponent: a `_v2_` proof is complete.
-- Result has 1 residual integral(s).
-- Closest proved rule: 7.2.6 #26, `OSR.Rubi.S7_2_6.listRule26_differentiable_v2fractional_complex` in `OSR.Rubi.C7.S7_2_6.Proofs10` (similarity 1.0).
-- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.
-
-```
-pattern:    Int[Multiply[v_, Add[a., Multiply[b., Acosh[u_]]]], x_symbol]
-conditions: {FreeQ[{a, b}, x], InverseFunctionFreeQ[u, x], Not[MatchQ[v, Condition[Power[Add[c., Multiply[d., x]], m.], FreeQ[{c, d, m}, x]]]]}
-result:     With[{Set[w, IntHide[v, x]]}, Condition[Add[Dist[Add[a, Multiply[b, Acosh[u]]], w, x], Multiply[-1, b, Int[SimplifyIntegrand[Multiply[w, D[u, x], Power[Multiply[Sqrt[Add[-1, u]], Sqrt[Add[1, u]]], -1]], x], x]]], InverseFunctionFreeQ[w, x]]]
-```
-
 ## [C1.S1_4_1.Proofs4](units/C1.S1_4_1.Proofs4.md)
 
 ### 1.4.1 #40 `rule40` (easy)
