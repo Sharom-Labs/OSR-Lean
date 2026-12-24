@@ -11,7 +11,6 @@ public import OSR.Rubi.C4.S4_1_5.Stated4
 public import OSR.Rubi.C4.S4_1_6.Stated
 public import OSR.Rubi.C4.S4_1_6.Stated3
 public import OSR.Rubi.C4.S4_1_6.Stated4
-public import OSR.Rubi.C4.S4_1_6.StatedSubstitution
 public import OSR.Rubi.C4.S4_3_10.Proofs1
 public import OSR.Rubi.C4.S4_3_10.Stated
 public import OSR.Rubi.C4.S4_3_10.Stated2
@@ -167,10 +166,6 @@ end OSR.Rubi.S4_1_5
 namespace OSR.Rubi.S4_1_6
 
 theorem rule6_no_real_instance : rule6.NoRealInstance [] :=
-  CRule.noRealInstance_sumSq_left "b" "c" (List.mem_of_getElem? (i := 0) rfl)
-    (List.mem_of_getElem? (i := 2) rfl)
-
-theorem rule6_nonzero_radicand_no_real_instance : rule6_nonzero_radicand.NoRealInstance [] :=
   CRule.noRealInstance_sumSq_left "b" "c" (List.mem_of_getElem? (i := 0) rfl)
     (List.mem_of_getElem? (i := 2) rfl)
 
