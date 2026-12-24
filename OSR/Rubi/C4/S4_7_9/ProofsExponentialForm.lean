@@ -9,9 +9,9 @@ public import OSR.Toolkit.ReductionScale
 
 /-! # Rubi section 4.7.9: reductions through a complex exponential, over ℂ -/
 
-namespace OSR.Rubi.S4_7_9
-
 noncomputable section
+
+namespace OSR.Rubi.S4_7_9
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false

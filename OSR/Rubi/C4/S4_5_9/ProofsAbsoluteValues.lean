@@ -3,6 +3,7 @@ module
 public import OSR.Rubi.C4.S4_5_9.StatedAbsoluteValues
 public import OSR.Toolkit.AbsoluteFactors
 public import OSR.Toolkit.AbsoluteSquares
+public import OSR.Toolkit.LocallyConstantSlope
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
 
