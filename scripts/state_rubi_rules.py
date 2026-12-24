@@ -4165,6 +4165,9 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
                 bound = set(re.findall(r"\b([A-Za-z]\w*)[._]", pattern)) - {"x"}
                 # LinearQ[u, x] and QuadraticQ[u, x] also say what u is: a polynomial with these coefficients.
                 shapes = [c for c in si.parse_full_form(conditions)[1:] if c[0] in POLY_TESTS]
+                # PolyQ[Px, x] says that Px is a polynomial of any degree in x: it stays.
+                kinds = [c for c in si.parse_full_form(conditions)[1:] if c[0] in ("PolyQ", "PolynomialQ")]
+                bound -= {n for c in kinds for n in re.findall(r"\b[A-Za-z]\w*\b", ff(c[1]))}
                 bound -= {n for c in shapes for n in re.findall(r"\b[A-Za-z]\w*\b", ff(c))}
                 tested = {n for c in si.parse_full_form(conditions)[1:]
                           if c[0] != "FreeQ" and not (c[0] == "Not" and c[1][0] == "FreeQ")
@@ -4186,7 +4189,7 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
                 known |= in_x - others
                 if numbers := sorted(bound & tested - known):
                     free.append(["FreeQ", ["List", *numbers], "x"])
-                conditions = ff(["List", *free, *shapes])
+                conditions = ff(["List", *free, *shapes, *kinds])
                 result = ff(without_conditions(si.parse_full_form(result)))
         elif test in conditions or test in result:
             new = new[0] if len(new) == 1 else f"And[{', '.join(new)}]" if new else "True"

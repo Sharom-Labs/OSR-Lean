@@ -5717,3 +5717,12 @@ integration.rubi_5_5_1_r12	all	NeQ[d, 0]; NeQ[e, 0]; Defined[Rt[Add[Multiply[-1,
 integration.rubi_5_5_1_r12	added	NeQ[d, 0]	has no value	has no value	
 integration.rubi_5_5_1_r12	added	Defined[Rt[Add[Multiply[-1, Power[c, 2], Power[d, 2]], Power[e, 2]], 2]]	has no value	has no value	
 integration.rubi_5_5_1_r12	*	-	-	sufficient	
+integration.release4173_1_1_1_5_r6	all	NeQ[Add[m, 1], 0]; NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]	-	-	The formula needs only that Px is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.release4173_1_1_1_5_r6	added	NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]	has no value	has no value	
+integration.release4173_1_1_1_5_r6	*	-	sufficient	sufficient	
+integration.rubi_1_1_1_5_r6	all	NeQ[Add[m, 1], 0]; NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]	-	-	The formula needs only that Px is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_1_5_r6	added	NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]	has no value	has no value	
+integration.rubi_1_1_1_5_r6	*	-	sufficient	sufficient	
+integration.rubi_1_1_1_5_r7	all	NeQ[Add[m, 1], 0]; NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]	-	-	The formula needs only that Px is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
+integration.rubi_1_1_1_5_r7	added	NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]	has no value	has no value	
+integration.rubi_1_1_1_5_r7	*	-	sufficient	sufficient	
