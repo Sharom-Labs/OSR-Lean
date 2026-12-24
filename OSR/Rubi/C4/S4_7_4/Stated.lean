@@ -916,20 +916,7 @@ def rule47 : CRule where
   independent := ["e", "a", "b", "m", "f", "n", "g", "c", "d", "p"]
   conditions := [.eq (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0),
     .eq (.app2 .mul (.var "d") (.pow (.var "b") (.int (-1)))) (.int 2),
-    .nint (.var "p"),
-    .gt (.int (-1)) (.var "m"),
-    .gt (.var "n") (.int 0),
-    .gt (.int (-1)) (.var "p"),
-    .ne (.app2 .add (.app2 .add (.app2 .add (.var "m") (.var "n")) (.app2 .mul (.int 2) (.var "p"))) (.int 2)) (.int 0),
-    .ne (.app2 .add (.app2 .add (.var "m") (.var "p")) (.int 1)) (.int 0),
-    .int (.app2 .mul (.int 2) (.var "m")),
-    .int (.app2 .mul (.int 2) (.var "n")),
-    .int (.app2 .mul (.int 2) (.var "p")),
-    .ne (.var "e") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "f") (.int 0),
-    .ne (.var "g") (.int 0),
-    .ne (.var "d") (.int 0)]
+    .ne (.app2 .add (.app2 .add (.var "m") (.var "p")) (.int 1)) (.int 0)]
   priority := 205549
   description := "RUBI 4.7.4 #45"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.4 (c trig)^m (d trig)^n:45" "4 Trig functions/4.7 Miscellaneous/4.7.4 (c trig)^m (d trig)^n.m#45"
@@ -944,20 +931,7 @@ def rule48 : CRule where
   independent := ["e", "a", "b", "m", "f", "n", "g", "c", "d", "p"]
   conditions := [.eq (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0),
     .eq (.app2 .mul (.var "d") (.pow (.var "b") (.int (-1)))) (.int 2),
-    .nint (.var "p"),
-    .gt (.int (-1)) (.var "m"),
-    .gt (.var "n") (.int 0),
-    .gt (.int (-1)) (.var "p"),
-    .ne (.app2 .add (.app2 .add (.app2 .add (.var "m") (.var "n")) (.app2 .mul (.int 2) (.var "p"))) (.int 2)) (.int 0),
-    .ne (.app2 .add (.app2 .add (.var "m") (.var "p")) (.int 1)) (.int 0),
-    .int (.app2 .mul (.int 2) (.var "m")),
-    .int (.app2 .mul (.int 2) (.var "n")),
-    .int (.app2 .mul (.int 2) (.var "p")),
-    .ne (.var "e") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "f") (.int 0),
-    .ne (.var "g") (.int 0),
-    .ne (.var "d") (.int 0)]
+    .ne (.app2 .add (.app2 .add (.var "m") (.var "p")) (.int 1)) (.int 0)]
   priority := 205550
   description := "RUBI 4.7.4 #46"
   provenance := migrated "rubi:4 Trig functions/4.7 Miscellaneous/4.7.4 (c trig)^m (d trig)^n:46" "4 Trig functions/4.7 Miscellaneous/4.7.4 (c trig)^m (d trig)^n.m#46"

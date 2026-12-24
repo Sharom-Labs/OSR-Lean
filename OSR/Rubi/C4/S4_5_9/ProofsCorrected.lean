@@ -265,10 +265,11 @@ theorem rule7_corrected_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P 
     | exact .inr (.inl (by simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq]; field_simp; grind))
     | exact .inr (.inl (by grind))
 
-theorem rule7_corrected_fractional_real : CRule.HoldsF rule7_corrected .real := rule7_corrected_substF Laws.real openMaps_real
+theorem rule7_corrected_v2fractional_real : CRule.HoldsFX rule7_corrected.heads rule7_corrected .real :=
+  ⟨by simp [Supported, rule7_corrected.heads], fun E _ => rule7_corrected_substF (Laws.realWith E) openMaps_real⟩
 
-theorem rule7_corrected_fractional_complex : CRule.HoldsF rule7_corrected .complex :=
-  rule7_corrected_substF Laws.complex openMaps_complex
+theorem rule7_corrected_v2fractional_complex : CRule.HoldsFX rule7_corrected.heads rule7_corrected .complex :=
+  ⟨by simp [Supported, rule7_corrected.heads], fun E _ => rule7_corrected_substF (Laws.complexWith E) openMaps_complex⟩
 
 theorem rule8_corrected_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P)
     (hM : OpenMaps 𝕜) : AntiderivSubstHoldsF I P "x" rule8_corrected.conditions rule8_corrected.body rule8_corrected.result
@@ -516,10 +517,11 @@ theorem rule8_corrected_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P 
     | exact .inr (.inl (by simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq]; field_simp; grind))
     | exact .inr (.inl (by grind))
 
-theorem rule8_corrected_fractional_real : CRule.HoldsF rule8_corrected .real := rule8_corrected_substF Laws.real openMaps_real
+theorem rule8_corrected_v2fractional_real : CRule.HoldsFX rule8_corrected.heads rule8_corrected .real :=
+  ⟨by simp [Supported, rule8_corrected.heads], fun E _ => rule8_corrected_substF (Laws.realWith E) openMaps_real⟩
 
-theorem rule8_corrected_fractional_complex : CRule.HoldsF rule8_corrected .complex :=
-  rule8_corrected_substF Laws.complex openMaps_complex
+theorem rule8_corrected_v2fractional_complex : CRule.HoldsFX rule8_corrected.heads rule8_corrected .complex :=
+  ⟨by simp [Supported, rule8_corrected.heads], fun E _ => rule8_corrected_substF (Laws.complexWith E) openMaps_complex⟩
 
 theorem rule17_corrected_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P)
     (hM : OpenMaps 𝕜) : AntiderivSubstHoldsF I P "x" rule17_corrected.conditions rule17_corrected.body rule17_corrected.result
@@ -808,10 +810,11 @@ theorem rule17_corrected_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P
     | exact .inr (.inl (by simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq]; field_simp; grind))
     | exact .inr (.inl (by grind))
 
-theorem rule17_corrected_fractional_real : CRule.HoldsF rule17_corrected .real := rule17_corrected_substF Laws.real openMaps_real
+theorem rule17_corrected_v2fractional_real : CRule.HoldsFX rule17_corrected.heads rule17_corrected .real :=
+  ⟨by simp [Supported, rule17_corrected.heads], fun E _ => rule17_corrected_substF (Laws.realWith E) openMaps_real⟩
 
-theorem rule17_corrected_fractional_complex : CRule.HoldsF rule17_corrected .complex :=
-  rule17_corrected_substF Laws.complex openMaps_complex
+theorem rule17_corrected_v2fractional_complex : CRule.HoldsFX rule17_corrected.heads rule17_corrected .complex :=
+  ⟨by simp [Supported, rule17_corrected.heads], fun E _ => rule17_corrected_substF (Laws.complexWith E) openMaps_complex⟩
 
 theorem rule18_corrected_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P)
     (hM : OpenMaps 𝕜) : AntiderivSubstHoldsF I P "x" rule18_corrected.conditions rule18_corrected.body rule18_corrected.result
@@ -1100,9 +1103,10 @@ theorem rule18_corrected_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P
     | exact .inr (.inl (by simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq]; field_simp; grind))
     | exact .inr (.inl (by grind))
 
-theorem rule18_corrected_fractional_real : CRule.HoldsF rule18_corrected .real := rule18_corrected_substF Laws.real openMaps_real
+theorem rule18_corrected_v2fractional_real : CRule.HoldsFX rule18_corrected.heads rule18_corrected .real :=
+  ⟨by simp [Supported, rule18_corrected.heads], fun E _ => rule18_corrected_substF (Laws.realWith E) openMaps_real⟩
 
-theorem rule18_corrected_fractional_complex : CRule.HoldsF rule18_corrected .complex :=
-  rule18_corrected_substF Laws.complex openMaps_complex
+theorem rule18_corrected_v2fractional_complex : CRule.HoldsFX rule18_corrected.heads rule18_corrected .complex :=
+  ⟨by simp [Supported, rule18_corrected.heads], fun E _ => rule18_corrected_substF (Laws.complexWith E) openMaps_complex⟩
 
 end OSR.Rubi.S4_5_9
