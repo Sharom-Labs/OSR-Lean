@@ -27,15 +27,9 @@ def rule12 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "m") (.int 1))) (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "n"))) (.app2 .add (.app2 .mul (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "g")))) (.bind ⟨"rubi1", "PolynomialQuotient"⟩ "x" (.args [(.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p")), (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))]) (.args [(.var "x")]))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "g")) (.bind ⟨"rubi1", "PolynomialRemainder"⟩ "x" (.args [(.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p")), (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))]) (.args [(.var "x")]))) (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 2))))))]
   independent := ["d", "e", "m", "f", "g", "n", "a", "c", "p"]
   conditions := [.int (.var "p"),
-    .gt (.var "p") (.int 0),
-    .int (.app2 .mul (.int 2) (.var "m")),
-    .gt (.int (-2)) (.app2 .mul (.int 2) (.var "m")),
-    .nint (.var "n"),
-    .ne (.var "e") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "g") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "c") (.int 0)]
+    .gt (.var "p") (.int (-1)),
+    .ne (.app2 .add (.var "m") (.int 1)) (.int 0),
+    .ne (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "g"))) (.int 0)]
   priority := 200834
   description := "RUBI 1.1.2.9 #94"
   provenance := migratedList "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p:94" "1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p.m#94"
@@ -113,15 +107,11 @@ def rule55 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.int 1)))) (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "e")) (.app2 .add (.var "p") (.int 1))) (.bind ⟨"rubi1", "PolynomialQuotient"⟩ "x" (.args [(.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "n")), (.app2 .add (.app2 .mul (.var "a") (.var "e")) (.app2 .mul (.app2 .mul (.var "c") (.var "d")) (.var "x")))]) (.args [(.var "x")]))) (.app2 .mul (.bind ⟨"rubi1", "PolynomialRemainder"⟩ "x" (.args [(.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "n")), (.app2 .add (.app2 .mul (.var "a") (.var "e")) (.app2 .mul (.app2 .mul (.var "c") (.var "d")) (.var "x")))]) (.args [(.var "x")])) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 2))))))]
   independent := ["d", "e", "m", "f", "g", "n", "a", "c", "p"]
   conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 1),
-    .int (.var "m"),
-    .gt (.var "m") (.int 0),
-    .gt (.int (-1)) (.var "p"),
+    .gt (.var "n") (.int (-1)),
     .eq (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "g") (.int 0),
     .ne (.var "a") (.int 0),
-    .ne (.var "c") (.int 0)]
+    .ne (.var "e") (.int 0),
+    .ne (.app2 .add (.var "p") (.int 1)) (.int 0)]
   priority := 200874
   description := "RUBI 1.1.2.9 #131"
   provenance := migratedList "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p:131" "1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p.m#131"
@@ -138,15 +128,10 @@ def rule80 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.int 1)))) (.app2 .add (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "c")) (.app2 .add (.var "p") (.int 1))) (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))) (.bind ⟨"rubi1", "PolynomialQuotient"⟩ "x" (.args [(.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "n")), (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2))))]) (.args [(.var "x")]))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "e")) (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.bind ⟨"rubi1", "PolynomialRemainder"⟩ "x" (.args [(.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "n")), (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2))))]) (.args [(.var "x")]))]) (.args [(.int 1)]))) (.var "m"))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "c") (.var "d")) (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.bind ⟨"rubi1", "PolynomialRemainder"⟩ "x" (.args [(.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "n")), (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2))))]) (.args [(.var "x")]))]) (.args [(.int 0)]))) (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.int 3)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "c") (.var "e")) (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.bind ⟨"rubi1", "PolynomialRemainder"⟩ "x" (.args [(.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "n")), (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2))))]) (.args [(.var "x")]))]) (.args [(.int 0)]))) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 3))) (.var "x")))))]
   independent := ["d", "e", "m", "f", "g", "n", "a", "c", "p"]
   conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 1),
-    .gt (.int (-1)) (.var "p"),
-    .gt (.var "m") (.int 0),
-    .ne (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "g") (.int 0),
+    .gt (.var "n") (.int (-1)),
     .ne (.var "a") (.int 0),
-    .ne (.var "c") (.int 0)]
+    .ne (.var "c") (.int 0),
+    .ne (.app2 .add (.var "p") (.int 1)) (.int 0)]
   priority := 200895
   description := "RUBI 1.1.2.9 #149"
   provenance := migratedList "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p:149" "1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p.m#149"
@@ -163,14 +148,10 @@ def rule82 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.int 1)))) (.app2 .add (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.app2 .add (.var "p") (.int 1))) (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2))))) (.bind ⟨"rubi1", "PolynomialQuotient"⟩ "x" (.args [(.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "n")), (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2))))]) (.args [(.var "x")]))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.bind ⟨"rubi1", "PolynomialRemainder"⟩ "x" (.args [(.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "n")), (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2))))]) (.args [(.var "x")]))]) (.args [(.int 0)]))) (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.int 3)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "e")) (.app2 .add (.app2 .mul (.app2 .mul (.var "d") (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.bind ⟨"rubi1", "PolynomialRemainder"⟩ "x" (.args [(.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "n")), (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2))))]) (.args [(.var "x")]))]) (.args [(.int 1)]))) (.var "m")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.bind ⟨"rubi1", "PolynomialRemainder"⟩ "x" (.args [(.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "n")), (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2))))]) (.args [(.var "x")]))]) (.args [(.int 0)]))) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 3)))))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "e") (.app2 .add (.app2 .mul (.app2 .mul (.var "c") (.var "d")) (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.bind ⟨"rubi1", "PolynomialRemainder"⟩ "x" (.args [(.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "n")), (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2))))]) (.args [(.var "x")]))]) (.args [(.int 0)]))) (.app2 .mul (.app2 .mul (.var "a") (.var "e")) (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.bind ⟨"rubi1", "PolynomialRemainder"⟩ "x" (.args [(.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "n")), (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2))))]) (.args [(.var "x")]))]) (.args [(.int 1)]))))) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 4))) (.var "x")))))]
   independent := ["d", "e", "m", "f", "g", "n", "a", "c", "p"]
   conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 1),
-    .gt (.int (-1)) (.var "p"),
-    .ne (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "g") (.int 0),
+    .gt (.var "n") (.int (-1)),
     .ne (.var "a") (.int 0),
-    .ne (.var "c") (.int 0)]
+    .ne (.app2 .add (.var "p") (.int 1)) (.int 0),
+    .ne (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int 0)]
   priority := 200897
   description := "RUBI 1.1.2.9 #151"
   provenance := migratedList "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p:151" "1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p.m#151"
@@ -187,16 +168,9 @@ def rule83 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "m") (.int 1))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p"))) (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2))))) (.bind ⟨"rubi1", "PolynomialQuotient"⟩ "x" (.args [(.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "n")), (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))]) (.args [(.var "x")]))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "c") (.var "d")) (.bind ⟨"rubi1", "PolynomialRemainder"⟩ "x" (.args [(.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "n")), (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))]) (.args [(.var "x")]))) (.app2 .add (.var "m") (.int 1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "e")) (.bind ⟨"rubi1", "PolynomialRemainder"⟩ "x" (.args [(.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "n")), (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))]) (.args [(.var "x")]))) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 3))) (.var "x")))))]
   independent := ["d", "e", "m", "f", "g", "n", "a", "c", "p"]
   conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 1),
-    .int (.var "m"),
-    .gt (.int (-1)) (.var "m"),
-    .ne (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int 0),
-    .or (.ne (.app2 .add (.var "m") (.var "n")) (.int 0)) (.eq (.var "p") (.app2 .mul (.int (-1)) (.pow (.int 2) (.int (-1))))),
-    .ne (.var "e") (.int 0),
-    .ne (.var "g") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "p") (.int 0)]
+    .gt (.var "n") (.int (-1)),
+    .ne (.app2 .add (.var "m") (.int 1)) (.int 0),
+    .ne (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int 0)]
   priority := 200898
   description := "RUBI 1.1.2.9 #152"
   provenance := migratedList "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p:152" "1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p.m#152"
@@ -213,14 +187,9 @@ def rule113 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "m") (.int 1))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p"))) (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2))))) (.bind ⟨"rubi1", "PolynomialQuotient"⟩ "x" (.args [(.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "n")), (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))]) (.args [(.var "x")]))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "c") (.var "d")) (.bind ⟨"rubi1", "PolynomialRemainder"⟩ "x" (.args [(.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "n")), (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))]) (.args [(.var "x")]))) (.app2 .add (.var "m") (.int 1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "e")) (.bind ⟨"rubi1", "PolynomialRemainder"⟩ "x" (.args [(.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "n")), (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))]) (.args [(.var "x")]))) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 3))) (.var "x")))))]
   independent := ["d", "e", "m", "f", "g", "n", "a", "c", "p"]
   conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 1),
-    .gt (.int (-1)) (.var "m"),
-    .ne (.var "d") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "g") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "p") (.int 0)]
+    .gt (.var "n") (.int (-1)),
+    .ne (.app2 .add (.var "m") (.int 1)) (.int 0),
+    .ne (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int 0)]
   priority := 200925
   description := "RUBI 1.1.2.9 #178"
   provenance := migratedList "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p:178" "1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p.m#178"

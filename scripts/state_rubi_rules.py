@@ -2002,6 +2002,14 @@ EXCLUDED_POINTS = {
         "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p:52",
         "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.1 (a+b x^n)^p:35",
     )},
+    **{rule: (["x"], "RUBI's result has x^(q - 1) or x^(2 q - 3), q being the degree of the polynomial. "
+                     "Such a power has no value at x = 0, although the integrand can have one.") for rule in (
+        "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.10 P(x) (a+b x^2)^p:6",
+        "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.6 P(x) (a+b x+c x^2)^p:5",
+        "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.5 P(x) (a+b x^2+c x^4)^p:8",
+        "rubi@" + RELEASE + ":1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/"
+        "1.2.2.5 P(x) (a+b x^2+c x^4)^p.m:8",
+    )},
     "rubi:9 Miscellaneous/9.3 Miscellaneous integration rules:52": (
         ["x"], "RUBI's substitution divides by x, so the result has no value at x = 0, although the integrand can have one."),
     "rubi:8 Special functions/8.6 Gamma functions:20": (
@@ -4228,9 +4236,18 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
                 # A parameter that RUBI only tests as a number is free of x too.
                 bound = set(re.findall(r"\b([A-Za-z]\w*)[._]", pattern)) - {"x"}
                 # LinearQ[u, x], LinearPairQ[u, v, x], and QuadraticQ[u, x] also say what u is: a polynomial with these coefficients.
-                # SubstFor[x^n, Pq, x] needs PolyQ[Pq, x^n], which says that Pq is a function of x^n.
-                shapes = [c for c in si.parse_full_form(conditions)[1:] if c[0] in (*POLY_TESTS, "LinearPairQ")
-                          or c[0] == "PolyQ" and "SubstFor" in result]
+                shapes = [c for c in si.parse_full_form(conditions)[1:] if c[0] in (*POLY_TESTS, "LinearPairQ")]
+                # PolyQ[Px, x] says that Px is a polynomial of any degree in x: it stays.
+                # So does a test that the row states again and that makes a power a polynomial.
+                kinds = [c for c in si.parse_full_form(conditions)[1:] if c[0] in ("PolyQ", "PolynomialQ")]
+                stated = [si.parse_full_form(t) for t in new]
+                divides = kinds or "PolynomialQuotient" in result
+                naturals = [["IGtQ", *t[1:]] for c in si.parse_full_form(conditions)[1:] for t in stated
+                            if c[0] == "IGtQ" and divides and t[0] == "GtQ" and t[1] == c[1]
+                            and ["IntegerQ", t[1]] in stated]
+                # The degree in PolyQ[Px, x, 2] is a test like the others: the row states what is needed of it.
+                kinds = [c[:3] for c in kinds]
+                bound -= {n for c in kinds for n in re.findall(r"\b[A-Za-z]\w*\b", ff(c[1]))}
                 bound -= {n for c in shapes for n in re.findall(r"\b[A-Za-z]\w*\b", ff(c))}
                 tested = {n for c in si.parse_full_form(conditions)[1:]
                           if c[0] != "FreeQ" and not (c[0] == "Not" and c[1][0] == "FreeQ")
@@ -4252,7 +4269,9 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
                 known |= in_x - others
                 if numbers := sorted(bound & tested - known):
                     free.append(["FreeQ", ["List", *numbers], "x"])
-                conditions = ff(["List", *free, *shapes])
+                again = {f"{h}[{', '.join(map(ff, c[1:k]))}]" for c in naturals for h, k in (("IntegerQ", 2), ("GtQ", 3))}
+                added = [t for t in added if t not in again]
+                conditions = ff(["List", *free, *shapes, *kinds, *naturals])
                 result = ff(without_conditions(si.parse_full_form(result)))
         elif test in conditions or test in result:
             new = new[0] if len(new) == 1 else f"And[{', '.join(new)}]" if new else "True"
@@ -4294,7 +4313,10 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
     d["ranged"] = [literal(si.parse_full_form(t)) for t in added]
     d["marked"] = {(kind, t): literal(si.parse_full_form(t)) for kind, t in marked}
     d["conditions"] = d["conditions"] + d["ranged"]
-    used = set(d["heads"]) | set(pred_heads(d["ranged"]))
+    used = set(pred_heads(d["conditions"]))  # not d["heads"]: a replaced condition may have had others
+    for e in [d["body"], d["result"]] + [t for _, t in d["integrals"] + d["substs"]] + [
+            e for c in d["conditions"] for e in cond_exprs(c)]:
+        expr_heads(e, used)
     d["heads"] = sorted(used, key=list(HEADS).index)
     if "'defined'" in str(d["ranged"]) and not d["v2"]:  # Cond.defined is a core v2 construct
         d["v2"], d["heads"] = True, []
@@ -4338,6 +4360,8 @@ def open_math(t) -> dict:
     if h == "D":
         return {"kind": "OMV", "name": f"{t[1]}'"}
     if args == [{"kind": "OMV", "name": "x"}]:  # a function metavariable: f(x)
+        return {"kind": "OMA", "applicant": {"kind": "OMV", "name": h}, "arguments": args}
+    if h in ("Expon", "Coeff"):
         return {"kind": "OMA", "applicant": {"kind": "OMV", "name": h}, "arguments": args}
     if h in ("DefinedNearQ", "OpenDomainQ", "NonconstantQ"):
         return om(h[:-1].lower(), *args)
@@ -4522,6 +4546,7 @@ def ranged_files(files: dict, layout: list[list[str]]) -> None:
             files[path] = whole.replace(text, text.replace(old, new))
         if "'defined'" in str(keep):
             with_heads(files, path, rows[i][4].rsplit(".", 1)[-1])
+        update_heads(files, path, rows[i][4].rsplit(".", 1)[-1], d["heads"])
         gone = ["range", "added: ", "added over "] + ([] if d["signs"] else ["signs: "]) + (
             ["nonzero: "] if any(r[0] in ("pattern", "all") for r in rs) else []) + (
             ["conditions: "] if any(r[0] == "all" for r in rs) else [])
@@ -4530,6 +4555,21 @@ def ranged_files(files: dict, layout: list[list[str]]) -> None:
     if RANGES:
         notes = {i: [x.strip() for x in xs] for i, xs in notes.items()}
         files[rule_notes.PATH] = rule_notes.render(notes, rule_notes.keys())
+
+
+def update_heads(files: dict, path: pathlib.Path, name: str, heads: list) -> None:
+    """Drop the heads from the list of a stated rule that its new conditions no longer have.
+
+    The export wants exactly the heads of the rule, but takes any list for a rule without heads."""
+    if not heads:
+        return
+    whole = files.get(path) or path.read_text(encoding="utf-8")
+    m = re.search(rf"^noncomputable def {re.escape(name)}\.heads : List OSR\.HeadSem := \[(.*)\]$", whole, re.M)
+    if m and m[1]:
+        used = {HEADS[h][0] for h in heads}
+        kept = ", ".join(h for h in m[1].split(", ") if h in used)
+        if used <= set(m[1].split(", ")) and kept != m[1]:
+            files[path] = whole[:m.start(1)] + kept + whole[m.end(1):]
 
 
 def without_repeats(conditions: list) -> list:
