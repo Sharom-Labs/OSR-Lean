@@ -1,6 +1,7 @@
 module
 
 public import OSR.Toolkit.PolynomialReduction
+public import Mathlib.Algebra.Polynomial.Expand
 
 @[expose] public section
 
