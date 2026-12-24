@@ -361,6 +361,19 @@ _LN_BODIES = [
         "rubi:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.5 u (a+b arcsinh(c x))^n:15",
         f"rubi@{RELEASE}:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.5 u (a+b arcsinh(c x))^n.m:21",
         "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n:17"]),
+    (["Add[f, Multiply[g, x]]"], [
+        f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:136",
+        f"rubi:{_7_3}7.3.4 u (a+b arctanh(c x))^p:116"]),
+    (["Add[f, Multiply[g, Power[x, 2]]]"], [
+        f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:154",
+        f"rubi:{_7_3}7.3.4 u (a+b arctanh(c x))^p:134",
+        f"rubi@{RELEASE}:{_7_3}7.3.4 u (a+b arctanh(c x))^p.m:147",
+        f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:162",
+        f"rubi:{_7_3}7.3.4 u (a+b arctanh(c x))^p:142",
+        f"rubi@{RELEASE}:{_7_3}7.3.4 u (a+b arctanh(c x))^p.m:155",
+        f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:164",
+        f"rubi:{_7_3}7.3.4 u (a+b arctanh(c x))^p:144",
+        f"rubi@{RELEASE}:{_7_3}7.3.4 u (a+b arctanh(c x))^p.m:161"]),
     (["Add[f, Multiply[g, x]]"], [f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:135",
                                   f"rubi:{_7_3}7.3.4 u (a+b arctanh(c x))^p:115",
                                   f"rubi@{RELEASE}:{_7_3}7.3.4 u (a+b arctanh(c x))^p.m:127"]),
@@ -667,7 +680,35 @@ _W_LN = ("the result contains the logarithm of ProductLog[a x^n], which is not c
 _516 = "5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine"
 _TWO_LINEAR = ("Multiply[2, c, Add[d, Multiply[e, x]], "
                "Power[Multiply[Add[Multiply[c, d], Multiply[ImaginaryI, e]], Add[1, Multiply[-1, ImaginaryI, c, x]]], -1]]")
+_LOG_RESULT = ("a logarithm in the result has a value over ℂ where its argument is a negative real number, but it is not "
+               "continuous there, although the integrand has a value there.")
+# Logarithms in results with arctanh and arccoth: arguments -> the rules.
+_LOG_RESULT_CUTS = [
+    (["Multiply[2, Power[Add[1, Multiply[Multiply[e, x], Power[d, -1]]], -1]]"], [
+        f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:10",
+        f"rubi:{_7_3}7.3.3 (d+e x)^m (a+b arctanh(c x^n))^p:2"]),
+    (["Add[2, Multiply[Multiply[-1, 2], Power[Add[1, Multiply[Multiply[e, x], Power[d, -1]]], -1]]]"], [
+        f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:23",
+        f"rubi:{_7_3}7.3.4 u (a+b arctanh(c x))^p:3",
+        f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:24"]),
+    (["Multiply[Multiply[Multiply[2, c], Add[d, Multiply[e, x]]], Power[Multiply[Add[Multiply[c, d], e], Add[1, Multiply[c, x]]], -1]]"], [
+        f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:11",
+        f"rubi:{_7_3}7.3.3 (d+e x)^m (a+b arctanh(c x^n))^p:3"]),
+    (["Multiply[2, Power[Add[1, Multiply[c, x]], -1]]", "Multiply[Multiply[Multiply[2, c], Add[d, Multiply[e, x]]], Power[Multiply[Add[Multiply[c, d], e], Add[1, Multiply[c, x]]], -1]]"], [
+        f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:12",
+        f"rubi:{_7_3}7.3.3 (d+e x)^m (a+b arctanh(c x^n))^p:4"]),
+    (["Add[d, Multiply[e, x]]"], [
+        f"rubi@{RELEASE}:{_7_3}7.3.3 (d+e x)^m (a+b arctanh(c x^n))^p.m:13",
+        f"rubi:{_7_3}7.3.3 (d+e x)^m (a+b arctanh(c x^n))^p:13",
+        f"rubi@{RELEASE}:{_7_3}7.3.3 (d+e x)^m (a+b arctanh(c x^n))^p.m:14",
+        f"rubi:{_7_3}7.3.3 (d+e x)^m (a+b arctanh(c x^n))^p:14"]),
+    (["Multiply[k[a, b, c], Add[a, Multiply[b, Atanh[Multiply[c, x]]]]]"], [
+        f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:33"]),
+    (["Multiply[k[a, b, c], Add[a, Multiply[b, Atanh[Power[Multiply[c, x], -1]]]]]"], [
+        f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:34"]),
+]
 BRANCH_CUTS = {
+    **{rule: ([], cuts, _LOG_RESULT) for cuts, rules in _LOG_RESULT_CUTS for rule in rules},
     **{f"rubi:{_1131}:{n}": ([], _cubic("s[b, a]", "r[b, a]", g), _CUBIC, _NO_ROOT) for n, g in ((57, ""), (58, "-1, "))},
     **{f"rubi:{_1137}:{n}": ([], _cubic("s[d, c]", f"Multiply[s[d, c], Multiply[Add[1, {_signed(g, 'Rt[3, 2]')}], d, Power[c, -1]]]", h),
                              _CUBIC, _NO_ROOT) for n, g, h in ((38, "-1, ", ""), (40, "", "-1, "))},
