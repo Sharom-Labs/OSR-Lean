@@ -752,18 +752,7 @@ def rule1 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.app2 .add (.app2 .add (.var "q") (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1))))) (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p"))))]
   substs := [("I1", (.pow (.var "x") (.var "n")))]
   independent := ["f", "m", "e", "n", "q", "a", "b", "c", "n2", "p"]
-  conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
-    .or (.int (.var "m")) (.gt (.var "f") (.int 0)),
-    .int (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))),
-    .ne (.var "f") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "q") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "p") (.int 0)]
+  conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")), .or (.int (.var "m")) (.gt (.var "f") (.int 0)), .int (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))), .ne (.var "n") (.int 0)]
   priority := 202810
   description := "RUBI 1.2.3.4 #1"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:1" "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#1"
@@ -777,17 +766,7 @@ def rule2 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.app2 .add (.app2 .add (.var "q") (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1))))) (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p"))))]
   substs := [("I1", (.pow (.var "x") (.var "n")))]
   independent := ["f", "m", "e", "n", "q", "a", "c", "n2", "p"]
-  conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
-    .or (.int (.var "m")) (.gt (.var "f") (.int 0)),
-    .int (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))),
-    .ne (.var "f") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "q") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "p") (.int 0)]
+  conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")), .or (.int (.var "m")) (.gt (.var "f") (.int 0)), .int (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))), .ne (.var "n") (.int 0)]
   priority := 202811
   description := "RUBI 1.2.3.4 #2"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:2" "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#2"
