@@ -50,38 +50,6 @@ conditions: {FreeQ[{a, b}, x]}
 result:     Multiply[Log[RemoveContent[Add[a, Multiply[b, Power[x, 2]]], x]], Power[Multiply[2, b], -1]]
 ```
 
-## [C7.S7_3_4.Proofs10](units/C7.S7_3_4.Proofs10.md)
-
-### 7.3.4 #19 `rule19` (easy)
-
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rule19_v2_real`, `rule19_v2_complex` (or `_v2fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
-- Exponents: no symbolic exponent: a `_v2_` proof is complete.
-- Closest proved rule: 7.3.4 #21, `OSR.Rubi.S7_3_4.rule21_listRule35Section7_3_1_fractional_real` in `OSR.Rubi.C7.S7_3_4.Proofs1` (similarity 0.8).
-- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.
-
-```
-pattern:    Int[Multiply[1, Power[Multiply[Add[d_, Multiply[e., Power[x_, 2]]], Add[a., Multiply[b., Atanh[Multiply[c., x_]]]]], -1]], x_symbol]
-conditions: {FreeQ[{a, b, c, d, e}, x], EqQ[Add[Multiply[Power[c, 2], d], e], 0]}
-result:     Multiply[Log[RemoveContent[Add[a, Multiply[b, Atanh[Multiply[c, x]]]], x]], Power[Multiply[b, c, d], -1]]
-```
-
-## [C7.S7_3_4.Proofs10](units/C7.S7_3_4.Proofs10.md)
-
-### 7.3.4 #20 `rule20` (easy)
-
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rule20_v2_real`, `rule20_v2_complex` (or `_v2fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
-- Exponents: no symbolic exponent: a `_v2_` proof is complete.
-- Closest proved rule: 7.3.4 #22, `OSR.Rubi.S7_3_4.rule22_listRule36Section7_3_1_fractional_real` in `OSR.Rubi.C7.S7_3_4.Proofs1` (similarity 0.8).
-- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.
-
-```
-pattern:    Int[Multiply[1, Power[Multiply[Add[d_, Multiply[e., Power[x_, 2]]], Add[a., Multiply[b., Acoth[Multiply[c., x_]]]]], -1]], x_symbol]
-conditions: {FreeQ[{a, b, c, d, e}, x], EqQ[Add[Multiply[Power[c, 2], d], e], 0]}
-result:     Multiply[Log[RemoveContent[Add[a, Multiply[b, Acoth[Multiply[c, x]]]], x]], Power[Multiply[b, c, d], -1]]
-```
-
 ## [C1.S1_1_1_1.Proofs5](units/C1.S1_1_1_1.Proofs5.md)
 
 ### 1.1.1.1 #22 `rule22` (easy)
