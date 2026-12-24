@@ -26,18 +26,15 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 theorem rule3_listRule11Section7_3_1_v2fractional_complex : CRule.HoldsFX rule3_listRule11Section7_3_1.heads rule3_listRule11Section7_3_1 .complex :=
   holdsFX_offCut_values (by decide) (by simp [Supported, rule3_listRule11Section7_3_1.heads])
     (fun E _ => cutThin_of_deriv fun env hc t ht => by
-      simp only [rule3_listRule11Section7_3_1] at hc ht
+      simp only [rule3_listRule11Section7_3_1] at hc ht ⊢
       read_rule at hc ht ⊢
       obtain ⟨k0, c0, e0⟩ := hc
       have k1 : ¬env "c" * env "d" + env "e" = 0 := fun h => k0 (by linear_combination (env "c" * env "d" - env "e") * h)
       have u0 : ¬env "d" + env "e" * t = 0 := by tauto
       have g1 : ¬1 + env "c" * t = 0 := (fun h => (hasDerivAt_arctanh_scale (InvCalc.complexWith E) (c := env "c") (t := t) (by tauto)).1 (by linear_combination (1 - env "c" * t) * h))
       have s2 := slope_moebius c0 k1 g1 u0
-      have z : ¬env "e" * (env "d" + env "e" * t)⁻¹ + -(env "c" * (1 + env "c" * t)⁻¹) = 0 := fun h => k0 (by
-        have h' : env "e" - env "c" * env "d" = 0 := by
-          field_simp at h
-          linear_combination h
-        linear_combination -(env "c" * env "d" + env "e") * h')
+      have z := slope_moebius_ne (c := env "c") (d := env "d") (e := env "e") (t := t) (fun h => k0 (by linear_combination -(env "c" * env "d" + env "e") * h)) g1 u0
+      have m0 := mul_ne_zero k1 g1
       obtain ⟨m1, m2⟩ := (s2).moves z
       exact ⟨_, by tauto, m1, m2⟩) fun E _ env hc t ht hcut => by
     have L := Laws.complexWith E
@@ -46,12 +43,14 @@ theorem rule3_listRule11Section7_3_1_v2fractional_complex : CRule.HoldsFX rule3_
     simp only [SeveralAt, rule3_listRule11Section7_3_1, forall_eq_or_imp, forall_eq, List.mem_cons, List.not_mem_nil, or_false, List.map_cons, List.map_nil,
       List.sum_cons, List.sum_nil]
     read_rule at hc ht hcut ⊢
+    generalize PowerExt.complexWith E = P at *
     obtain ⟨k0, c0, e0⟩ := hc
     have k1 : ¬env "c" * env "d" + env "e" = 0 := fun h => k0 (by linear_combination (env "c" * env "d" - env "e") * h)
     have u0 : ¬env "d" + env "e" * t = 0 := by tauto
     have hT : (Interp.complex.withExt E).fnDefined .arctanh (env "c" * t) := by tauto
     obtain ⟨g4, hθ⟩ := hasDerivAt_arctanh_scale ic hT
     have g1 : ¬1 + env "c" * t = 0 := fun h => g4 (by linear_combination (1 - env "c" * t) * h)
+    have m0 := mul_ne_zero k1 g1
     have s1 := slope_two_over_linear g1
     have s2 := slope_moebius c0 k1 g1 u0
     have l1 := (LogOn.offCut E).slope s1 (two_mul_inv_mem hT.1)
@@ -92,12 +91,15 @@ theorem rule3_listRule11Section7_3_1_real_form_v2fractional_real : CRule.HoldsFX
     have ht := hF.self_of_nhds
     simp only [rule3_listRule11Section7_3_1_real_form, rule3_listRule11Section7_3_1] at hc ht ⊢
     read_rule at hc ht ⊢
+    clear hF
+    generalize PowerExt.realWith E = P at *
     obtain ⟨k0, c0, e0⟩ := hc
     have k1 : ¬env "c" * env "d" + env "e" = 0 := fun h => k0 (by linear_combination (env "c" * env "d" - env "e") * h)
     have u0 : ¬env "d" + env "e" * t = 0 := by tauto
     have hT : (Interp.real.withExt E).fnDefined .arctanh (env "c" * t) := by tauto
     obtain ⟨g4, hθ⟩ := hasDerivAt_arctanh_scale ic hT
     have g1 : ¬1 + env "c" * t = 0 := fun h => g4 (by linear_combination (1 - env "c" * t) * h)
+    have m0 := mul_ne_zero k1 g1
     have s1 := slope_two_over_linear g1
     have s2 := slope_moebius c0 k1 g1 u0
     have l1 := (LogOn.abs E).slope s1 s1.1
@@ -123,18 +125,15 @@ theorem rule3_listRule11Section7_3_1_real_form_v2fractional_real : CRule.HoldsFX
 theorem rule3_listRule3_v2fractional_complex : CRule.HoldsFX rule3_listRule3.heads rule3_listRule3 .complex :=
   holdsFX_offCut_values (by decide) (by simp [Supported, rule3_listRule3.heads])
     (fun E _ => cutThin_of_deriv fun env hc t ht => by
-      simp only [rule3_listRule3] at hc ht
+      simp only [rule3_listRule3] at hc ht ⊢
       read_rule at hc ht ⊢
       obtain ⟨k0, c0, e0⟩ := hc
       have k1 : ¬env "c" * env "d" + env "e" = 0 := fun h => k0 (by linear_combination (env "c" * env "d" - env "e") * h)
       have u0 : ¬env "d" + env "e" * t = 0 := by tauto
       have g1 : ¬1 + env "c" * t = 0 := (fun h => (hasDerivAt_arctanh_scale (InvCalc.complexWith E) (c := env "c") (t := t) (by tauto)).1 (by linear_combination (1 - env "c" * t) * h))
       have s2 := slope_moebius c0 k1 g1 u0
-      have z : ¬env "e" * (env "d" + env "e" * t)⁻¹ + -(env "c" * (1 + env "c" * t)⁻¹) = 0 := fun h => k0 (by
-        have h' : env "e" - env "c" * env "d" = 0 := by
-          field_simp at h
-          linear_combination h
-        linear_combination -(env "c" * env "d" + env "e") * h')
+      have z := slope_moebius_ne (c := env "c") (d := env "d") (e := env "e") (t := t) (fun h => k0 (by linear_combination -(env "c" * env "d" + env "e") * h)) g1 u0
+      have m0 := mul_ne_zero k1 g1
       obtain ⟨m1, m2⟩ := (s2).moves z
       exact ⟨_, by tauto, m1, m2⟩) fun E _ env hc t ht hcut => by
     have L := Laws.complexWith E
@@ -143,12 +142,14 @@ theorem rule3_listRule3_v2fractional_complex : CRule.HoldsFX rule3_listRule3.hea
     simp only [SeveralAt, rule3_listRule3, forall_eq_or_imp, forall_eq, List.mem_cons, List.not_mem_nil, or_false, List.map_cons, List.map_nil,
       List.sum_cons, List.sum_nil]
     read_rule at hc ht hcut ⊢
+    generalize PowerExt.complexWith E = P at *
     obtain ⟨k0, c0, e0⟩ := hc
     have k1 : ¬env "c" * env "d" + env "e" = 0 := fun h => k0 (by linear_combination (env "c" * env "d" - env "e") * h)
     have u0 : ¬env "d" + env "e" * t = 0 := by tauto
     have hT : (Interp.complex.withExt E).fnDefined .arctanh (env "c" * t) := by tauto
     obtain ⟨g4, hθ⟩ := hasDerivAt_arctanh_scale ic hT
     have g1 : ¬1 + env "c" * t = 0 := fun h => g4 (by linear_combination (1 - env "c" * t) * h)
+    have m0 := mul_ne_zero k1 g1
     have s1 := slope_two_over_linear g1
     have s2 := slope_moebius c0 k1 g1 u0
     have l1 := (LogOn.offCut E).slope s1 (two_mul_inv_mem hT.1)
@@ -189,12 +190,15 @@ theorem rule3_listRule3_real_form_v2fractional_real : CRule.HoldsFX rule3_listRu
     have ht := hF.self_of_nhds
     simp only [rule3_listRule3_real_form, rule3_listRule3] at hc ht ⊢
     read_rule at hc ht ⊢
+    clear hF
+    generalize PowerExt.realWith E = P at *
     obtain ⟨k0, c0, e0⟩ := hc
     have k1 : ¬env "c" * env "d" + env "e" = 0 := fun h => k0 (by linear_combination (env "c" * env "d" - env "e") * h)
     have u0 : ¬env "d" + env "e" * t = 0 := by tauto
     have hT : (Interp.real.withExt E).fnDefined .arctanh (env "c" * t) := by tauto
     obtain ⟨g4, hθ⟩ := hasDerivAt_arctanh_scale ic hT
     have g1 : ¬1 + env "c" * t = 0 := fun h => g4 (by linear_combination (1 - env "c" * t) * h)
+    have m0 := mul_ne_zero k1 g1
     have s1 := slope_two_over_linear g1
     have s2 := slope_moebius c0 k1 g1 u0
     have l1 := (LogOn.abs E).slope s1 s1.1
@@ -220,18 +224,15 @@ theorem rule3_listRule3_real_form_v2fractional_real : CRule.HoldsFX rule3_listRu
 theorem rule4_listRule12Section7_3_1_v2fractional_complex : CRule.HoldsFX rule4_listRule12Section7_3_1.heads rule4_listRule12Section7_3_1 .complex :=
   holdsFX_offCut_values (by decide) (by simp [Supported, rule4_listRule12Section7_3_1.heads])
     (fun E _ => cutThin_cons_of_deriv (cutThin_of_deriv fun env hc t ht => by
-      simp only [rule4_listRule12Section7_3_1] at hc ht
+      simp only [rule4_listRule12Section7_3_1] at hc ht ⊢
       read_rule at hc ht ⊢
       obtain ⟨k0, c0, e0⟩ := hc
       have k1 : ¬env "c" * env "d" + env "e" = 0 := fun h => k0 (by linear_combination (env "c" * env "d" - env "e") * h)
       have u0 : ¬env "d" + env "e" * t = 0 := by tauto
       have g1 : ¬1 + env "c" * t = 0 := (fun h => (hasDerivAt_arccoth_scale (InvCalc.complexWith E) (by tauto : ¬env "c" * t = 0) (by tauto)).1 (by linear_combination (1 - env "c" * t) * h))
       have s2 := slope_moebius c0 k1 g1 u0
-      have z : ¬env "e" * (env "d" + env "e" * t)⁻¹ + -(env "c" * (1 + env "c" * t)⁻¹) = 0 := fun h => k0 (by
-        have h' : env "e" - env "c" * env "d" = 0 := by
-          field_simp at h
-          linear_combination h
-        linear_combination -(env "c" * env "d" + env "e") * h')
+      have z := slope_moebius_ne (c := env "c") (d := env "d") (e := env "e") (t := t) (fun h => k0 (by linear_combination -(env "c" * env "d" + env "e") * h)) g1 u0
+      have m0 := mul_ne_zero k1 g1
       obtain ⟨m1, m2⟩ := s2.moves z
       exact ⟨_, by tauto, m1, m2⟩) fun env hc t hF => by
       simp only [rule4_listRule12Section7_3_1, forall_eq, List.mem_cons, List.not_mem_nil, or_false] at hc hF
@@ -246,6 +247,7 @@ theorem rule4_listRule12Section7_3_1_v2fractional_complex : CRule.HoldsFX rule4_
     simp only [SeveralAt, rule4_listRule12Section7_3_1, forall_eq_or_imp, forall_eq, List.mem_cons, List.not_mem_nil, or_false, List.map_cons, List.map_nil,
       List.sum_cons, List.sum_nil]
     read_rule at hc ht hcut ⊢
+    generalize PowerExt.complexWith E = P at *
     obtain ⟨k0, c0, e0⟩ := hc
     have k1 : ¬env "c" * env "d" + env "e" = 0 := fun h => k0 (by linear_combination (env "c" * env "d" - env "e") * h)
     have u0 : ¬env "d" + env "e" * t = 0 := by tauto
@@ -253,6 +255,7 @@ theorem rule4_listRule12Section7_3_1_v2fractional_complex : CRule.HoldsFX rule4_
     have q0 : ¬env "c" * t = 0 := by tauto
     obtain ⟨g4, hθ⟩ := hasDerivAt_arccoth_scale ic q0 hT
     have g1 : ¬1 + env "c" * t = 0 := fun h => g4 (by linear_combination (1 - env "c" * t) * h)
+    have m0 := mul_ne_zero k1 g1
     have s1 := slope_two_over_linear g1
     have s2 := slope_moebius c0 k1 g1 u0
     have l1 := (LogOn.offCut E).slope s1 hcut.1
@@ -293,6 +296,8 @@ theorem rule4_listRule12Section7_3_1_real_form_v2fractional_real : CRule.HoldsFX
     have ht := hF.self_of_nhds
     simp only [rule4_listRule12Section7_3_1_real_form, rule4_listRule12Section7_3_1] at hc ht ⊢
     read_rule at hc ht ⊢
+    clear hF
+    generalize PowerExt.realWith E = P at *
     obtain ⟨k0, c0, e0⟩ := hc
     have k1 : ¬env "c" * env "d" + env "e" = 0 := fun h => k0 (by linear_combination (env "c" * env "d" - env "e") * h)
     have u0 : ¬env "d" + env "e" * t = 0 := by tauto
@@ -300,6 +305,7 @@ theorem rule4_listRule12Section7_3_1_real_form_v2fractional_real : CRule.HoldsFX
     have q0 : ¬env "c" * t = 0 := by tauto
     obtain ⟨g4, hθ⟩ := hasDerivAt_arccoth_scale ic q0 hT
     have g1 : ¬1 + env "c" * t = 0 := fun h => g4 (by linear_combination (1 - env "c" * t) * h)
+    have m0 := mul_ne_zero k1 g1
     have s1 := slope_two_over_linear g1
     have s2 := slope_moebius c0 k1 g1 u0
     have l1 := (LogOn.abs E).slope s1 s1.1
@@ -325,18 +331,15 @@ theorem rule4_listRule12Section7_3_1_real_form_v2fractional_real : CRule.HoldsFX
 theorem rule4_listRule4_v2fractional_complex : CRule.HoldsFX rule4_listRule4.heads rule4_listRule4 .complex :=
   holdsFX_offCut_values (by decide) (by simp [Supported, rule4_listRule4.heads])
     (fun E _ => cutThin_cons_of_deriv (cutThin_of_deriv fun env hc t ht => by
-      simp only [rule4_listRule4] at hc ht
+      simp only [rule4_listRule4] at hc ht ⊢
       read_rule at hc ht ⊢
       obtain ⟨k0, c0, e0⟩ := hc
       have k1 : ¬env "c" * env "d" + env "e" = 0 := fun h => k0 (by linear_combination (env "c" * env "d" - env "e") * h)
       have u0 : ¬env "d" + env "e" * t = 0 := by tauto
       have g1 : ¬1 + env "c" * t = 0 := (fun h => (hasDerivAt_arccoth_scale (InvCalc.complexWith E) (by tauto : ¬env "c" * t = 0) (by tauto)).1 (by linear_combination (1 - env "c" * t) * h))
       have s2 := slope_moebius c0 k1 g1 u0
-      have z : ¬env "e" * (env "d" + env "e" * t)⁻¹ + -(env "c" * (1 + env "c" * t)⁻¹) = 0 := fun h => k0 (by
-        have h' : env "e" - env "c" * env "d" = 0 := by
-          field_simp at h
-          linear_combination h
-        linear_combination -(env "c" * env "d" + env "e") * h')
+      have z := slope_moebius_ne (c := env "c") (d := env "d") (e := env "e") (t := t) (fun h => k0 (by linear_combination -(env "c" * env "d" + env "e") * h)) g1 u0
+      have m0 := mul_ne_zero k1 g1
       obtain ⟨m1, m2⟩ := s2.moves z
       exact ⟨_, by tauto, m1, m2⟩) fun env hc t hF => by
       simp only [rule4_listRule4, forall_eq, List.mem_cons, List.not_mem_nil, or_false] at hc hF
@@ -351,6 +354,7 @@ theorem rule4_listRule4_v2fractional_complex : CRule.HoldsFX rule4_listRule4.hea
     simp only [SeveralAt, rule4_listRule4, forall_eq_or_imp, forall_eq, List.mem_cons, List.not_mem_nil, or_false, List.map_cons, List.map_nil,
       List.sum_cons, List.sum_nil]
     read_rule at hc ht hcut ⊢
+    generalize PowerExt.complexWith E = P at *
     obtain ⟨k0, c0, e0⟩ := hc
     have k1 : ¬env "c" * env "d" + env "e" = 0 := fun h => k0 (by linear_combination (env "c" * env "d" - env "e") * h)
     have u0 : ¬env "d" + env "e" * t = 0 := by tauto
@@ -358,6 +362,7 @@ theorem rule4_listRule4_v2fractional_complex : CRule.HoldsFX rule4_listRule4.hea
     have q0 : ¬env "c" * t = 0 := by tauto
     obtain ⟨g4, hθ⟩ := hasDerivAt_arccoth_scale ic q0 hT
     have g1 : ¬1 + env "c" * t = 0 := fun h => g4 (by linear_combination (1 - env "c" * t) * h)
+    have m0 := mul_ne_zero k1 g1
     have s1 := slope_two_over_linear g1
     have s2 := slope_moebius c0 k1 g1 u0
     have l1 := (LogOn.offCut E).slope s1 hcut.1
@@ -398,6 +403,8 @@ theorem rule4_listRule4_real_form_v2fractional_real : CRule.HoldsFX rule4_listRu
     have ht := hF.self_of_nhds
     simp only [rule4_listRule4_real_form, rule4_listRule4] at hc ht ⊢
     read_rule at hc ht ⊢
+    clear hF
+    generalize PowerExt.realWith E = P at *
     obtain ⟨k0, c0, e0⟩ := hc
     have k1 : ¬env "c" * env "d" + env "e" = 0 := fun h => k0 (by linear_combination (env "c" * env "d" - env "e") * h)
     have u0 : ¬env "d" + env "e" * t = 0 := by tauto
@@ -405,6 +412,7 @@ theorem rule4_listRule4_real_form_v2fractional_real : CRule.HoldsFX rule4_listRu
     have q0 : ¬env "c" * t = 0 := by tauto
     obtain ⟨g4, hθ⟩ := hasDerivAt_arccoth_scale ic q0 hT
     have g1 : ¬1 + env "c" * t = 0 := fun h => g4 (by linear_combination (1 - env "c" * t) * h)
+    have m0 := mul_ne_zero k1 g1
     have s1 := slope_two_over_linear g1
     have s2 := slope_moebius c0 k1 g1 u0
     have l1 := (LogOn.abs E).slope s1 s1.1

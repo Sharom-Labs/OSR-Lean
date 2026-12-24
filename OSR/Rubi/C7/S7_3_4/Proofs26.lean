@@ -36,7 +36,7 @@ theorem rule146_listRule154Section7_3_1_by_parts [CharZero 𝕜] (L : Laws I P) 
   have t2 := (l3.const_mul (env "e")).const_add (env "d")
   refine ⟨_, fun _ => -1 * 2 * env "e" * env "g", fun _ => -1 * env "b" * env "c", _, fun v z₁ z₂ => by ring,
     ((hasDerivAt_id' t).fun_mul t2).fun_mul t1, hasDerivAt_const _ _, hasDerivAt_const _ _, ?_⟩
-  refine ⟨by tauto, by tauto, ?_⟩
+  refine ⟨by tauto, by tauto, by tauto, ?_⟩
   beta_reduce
   field_simp
   ring
@@ -68,7 +68,7 @@ theorem rule146_listRule134_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCal
   have t2 := (l3.const_mul (env "e")).const_add (env "d")
   refine ⟨_, fun _ => -1 * 2 * env "e" * env "g", fun _ => -1 * env "b" * env "c", _, fun v z₁ z₂ => by ring,
     ((hasDerivAt_id' t).fun_mul t2).fun_mul t1, hasDerivAt_const _ _, hasDerivAt_const _ _, ?_⟩
-  refine ⟨by tauto, by tauto, ?_⟩
+  refine ⟨by tauto, by tauto, by tauto, ?_⟩
   beta_reduce
   field_simp
   ring
@@ -102,7 +102,7 @@ theorem rule147_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) (lc : L
   have t2 := (l3.const_mul (env "e")).const_add (env "d")
   refine ⟨_, fun _ => -1 * 2 * env "e" * env "g", fun _ => -1 * env "b" * env "c", _, fun v z₁ z₂ => by ring,
     ((hasDerivAt_id' t).fun_mul t2).fun_mul t1, hasDerivAt_const _ _, hasDerivAt_const _ _, ?_⟩
-  refine ⟨by tauto, by tauto, ?_⟩
+  refine ⟨by tauto, by tauto, by tauto, ?_⟩
   beta_reduce
   field_simp
   ring
@@ -257,10 +257,15 @@ theorem rule160_listRule164Section7_3_1_by_parts [CharZero 𝕜] (L : Laws I P) 
   refine ⟨by tauto, by tauto, by tauto, ?_⟩
   beta_reduce
   have eU : env "f" + env "g" * t ^ 2 = env "f" * (1 + -1 * env "c" ^ 2 * t ^ 2) := by rw [hg]; ring
+  have h2 : ¬(2 : 𝕜) = 0 := two_ne_zero
   rw [eU] at l1 ⊢
   rw [hg]
   push_cast
+  generalize I.ln _ = A
+  generalize I.fn .arctanh _ = B
+  generalize eW : 1 + -1 * env "c" ^ 2 * t ^ 2 = W at g4 ⊢
   field_simp
+  rw [← eW]
   ring
 
 theorem rule160_listRule164Section7_3_1_v2fractional_real : CRule.HoldsFX rule160_listRule164Section7_3_1.heads rule160_listRule164Section7_3_1 .real :=
@@ -300,10 +305,15 @@ theorem rule160_listRule144_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCal
   refine ⟨by tauto, by tauto, by tauto, ?_⟩
   beta_reduce
   have eU : env "f" + env "g" * t ^ 2 = env "f" * (1 + -1 * env "c" ^ 2 * t ^ 2) := by rw [hg]; ring
+  have h2 : ¬(2 : 𝕜) = 0 := two_ne_zero
   rw [eU] at l1 ⊢
   rw [hg]
   push_cast
+  generalize I.ln _ = A
+  generalize I.fn .arctanh _ = B
+  generalize eW : 1 + -1 * env "c" ^ 2 * t ^ 2 = W at g4 ⊢
   field_simp
+  rw [← eW]
   ring
 
 theorem rule160_listRule144_v2fractional_real : CRule.HoldsFX rule160_listRule144.heads rule160_listRule144 .real :=
@@ -344,10 +354,15 @@ theorem rule161_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc I) (lc : L
   refine ⟨by tauto, by tauto, by tauto, ?_⟩
   beta_reduce
   have eU : env "f" + env "g" * t ^ 2 = env "f" * (1 + -1 * env "c" ^ 2 * t ^ 2) := by rw [hg]; ring
+  have h2 : ¬(2 : 𝕜) = 0 := two_ne_zero
   rw [eU] at l1 ⊢
   rw [hg]
   push_cast
+  generalize I.ln _ = A
+  generalize I.fn .arctanh _ = B
+  generalize eW : 1 + -1 * env "c" ^ 2 * t ^ 2 = W at g4 ⊢
   field_simp
+  rw [← eW]
   ring
 
 theorem rule161_v2fractional_real : CRule.HoldsFX rule161.heads rule161 .real :=

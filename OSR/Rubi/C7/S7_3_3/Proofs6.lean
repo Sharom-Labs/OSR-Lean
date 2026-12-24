@@ -30,12 +30,14 @@ theorem rule1_listRule9Section7_3_1_v2fractional_real : CRule.HoldsFX rule1_list
     have ht := hF.self_of_nhds
     simp only [rule1_listRule9Section7_3_1] at hc ht ⊢
     read_rule at hc ht ⊢
+    clear hF
+    generalize PowerExt.realWith E = P at *
     obtain ⟨k, e0⟩ := hc
     have d0 : ¬env "d" = 0 := fun h => e0 (by simpa [h] using k)
     have u0 : ¬env "d" + env "e" * t = 0 := by tauto
     have hT : (Interp.real.withExt E).fnDefined .arctanh (env "c" * t) := by tauto
     obtain ⟨g4, hθ⟩ := hasDerivAt_arctanh_scale ic hT
-    have hP : (PowerExt.realWith E).powDefined (env "a" + env "b" * (Interp.real.withExt E).fn .arctanh (env "c" * t)) (env "p") := by tauto
+    have hP : P.powDefined (env "a" + env "b" * (Interp.real.withExt E).fn .arctanh (env "c" * t)) (env "p") := by tauto
     obtain ⟨w1, w2, w3, w4⟩ := hasDerivAt_weight_powers L hθ (a := env "a") (b := env "b") hP
     have hs : 0 < 2 * (1 + env "e" * t * (env "d")⁻¹)⁻¹ := by
       have h2 : (env "e" * t * (env "d")⁻¹ - env "c" * t) * (env "e" * t * (env "d")⁻¹ + env "c" * t) = 0 := by
@@ -61,8 +63,8 @@ theorem rule1_listRule9Section7_3_1_v2fractional_real : CRule.HoldsFX rule1_list
       ((w4.const_mul (-1)).fun_mul dl).mul_const (env "e")⁻¹, hasDerivAt_const _ _, ?_⟩
     refine ⟨by tauto, by tauto, ?_⟩
     beta_reduce
-    generalize (PowerExt.realWith E).pow (env "a" + env "b" * (Interp.real.withExt E).fn .arctanh (env "c" * t)) (env "p") = N
-    generalize (PowerExt.realWith E).pow (env "a" + env "b" * (Interp.real.withExt E).fn .arctanh (env "c" * t)) (env "p" + -1 * 1) = M
+    generalize P.pow (env "a" + env "b" * (Interp.real.withExt E).fn .arctanh (env "c" * t)) (env "p") = N
+    generalize P.pow (env "a" + env "b" * (Interp.real.withExt E).fn .arctanh (env "c" * t)) (env "p" + -1 * 1) = M
     field_simp
     ring⟩
 
@@ -74,12 +76,14 @@ theorem rule1_listRule9Section7_3_1_v2fractional_complex : CRule.HoldsFX rule1_l
     have ht := hF.self_of_nhds
     simp only [rule1_listRule9Section7_3_1] at hc ht ⊢
     read_rule at hc ht ⊢
+    clear hF
+    generalize PowerExt.complexWith E = P at *
     obtain ⟨k, e0⟩ := hc
     have d0 : ¬env "d" = 0 := fun h => e0 (by simpa [h] using k)
     have u0 : ¬env "d" + env "e" * t = 0 := by tauto
     have hT : (Interp.complex.withExt E).fnDefined .arctanh (env "c" * t) := by tauto
     obtain ⟨g4, hθ⟩ := hasDerivAt_arctanh_scale ic hT
-    have hP : (PowerExt.complexWith E).powDefined (env "a" + env "b" * (Interp.complex.withExt E).fn .arctanh (env "c" * t)) (env "p") := by tauto
+    have hP : P.powDefined (env "a" + env "b" * (Interp.complex.withExt E).fn .arctanh (env "c" * t)) (env "p") := by tauto
     obtain ⟨w1, w2, w3, w4⟩ := hasDerivAt_weight_powers L hθ (a := env "a") (b := env "b") hP
     have hs : 2 * (1 + env "e" * t * (env "d")⁻¹)⁻¹ ∈ Complex.slitPlane := by
       have h2 : (env "e" * t * (env "d")⁻¹ - env "c" * t) * (env "e" * t * (env "d")⁻¹ + env "c" * t) = 0 := by
@@ -99,8 +103,8 @@ theorem rule1_listRule9Section7_3_1_v2fractional_complex : CRule.HoldsFX rule1_l
       ((w4.const_mul (-1)).fun_mul dl).mul_const (env "e")⁻¹, hasDerivAt_const _ _, ?_⟩
     refine ⟨by tauto, by tauto, ?_⟩
     beta_reduce
-    generalize (PowerExt.complexWith E).pow (env "a" + env "b" * (Interp.complex.withExt E).fn .arctanh (env "c" * t)) (env "p") = N
-    generalize (PowerExt.complexWith E).pow (env "a" + env "b" * (Interp.complex.withExt E).fn .arctanh (env "c" * t)) (env "p" + -1 * 1) = M
+    generalize P.pow (env "a" + env "b" * (Interp.complex.withExt E).fn .arctanh (env "c" * t)) (env "p") = N
+    generalize P.pow (env "a" + env "b" * (Interp.complex.withExt E).fn .arctanh (env "c" * t)) (env "p" + -1 * 1) = M
     field_simp
     ring⟩
 
@@ -112,12 +116,14 @@ theorem rule1_listRule1_v2fractional_real : CRule.HoldsFX rule1_listRule1.heads 
     have ht := hF.self_of_nhds
     simp only [rule1_listRule1] at hc ht ⊢
     read_rule at hc ht ⊢
+    clear hF
+    generalize PowerExt.realWith E = P at *
     obtain ⟨k, e0⟩ := hc
     have d0 : ¬env "d" = 0 := fun h => e0 (by simpa [h] using k)
     have u0 : ¬env "d" + env "e" * t = 0 := by tauto
     have hT : (Interp.real.withExt E).fnDefined .arctanh (env "c" * t) := by tauto
     obtain ⟨g4, hθ⟩ := hasDerivAt_arctanh_scale ic hT
-    have hP : (PowerExt.realWith E).powDefined (env "a" + env "b" * (Interp.real.withExt E).fn .arctanh (env "c" * t)) (env "p") := by tauto
+    have hP : P.powDefined (env "a" + env "b" * (Interp.real.withExt E).fn .arctanh (env "c" * t)) (env "p") := by tauto
     obtain ⟨w1, w2, w3, w4⟩ := hasDerivAt_weight_powers L hθ (a := env "a") (b := env "b") hP
     have hs : 0 < 2 * (1 + env "e" * t * (env "d")⁻¹)⁻¹ := by
       have h2 : (env "e" * t * (env "d")⁻¹ - env "c" * t) * (env "e" * t * (env "d")⁻¹ + env "c" * t) = 0 := by
@@ -143,8 +149,8 @@ theorem rule1_listRule1_v2fractional_real : CRule.HoldsFX rule1_listRule1.heads 
       ((w4.const_mul (-1)).fun_mul dl).mul_const (env "e")⁻¹, hasDerivAt_const _ _, ?_⟩
     refine ⟨by tauto, by tauto, ?_⟩
     beta_reduce
-    generalize (PowerExt.realWith E).pow (env "a" + env "b" * (Interp.real.withExt E).fn .arctanh (env "c" * t)) (env "p") = N
-    generalize (PowerExt.realWith E).pow (env "a" + env "b" * (Interp.real.withExt E).fn .arctanh (env "c" * t)) (env "p" + -1 * 1) = M
+    generalize P.pow (env "a" + env "b" * (Interp.real.withExt E).fn .arctanh (env "c" * t)) (env "p") = N
+    generalize P.pow (env "a" + env "b" * (Interp.real.withExt E).fn .arctanh (env "c" * t)) (env "p" + -1 * 1) = M
     field_simp
     ring⟩
 
@@ -156,12 +162,14 @@ theorem rule1_listRule1_v2fractional_complex : CRule.HoldsFX rule1_listRule1.hea
     have ht := hF.self_of_nhds
     simp only [rule1_listRule1] at hc ht ⊢
     read_rule at hc ht ⊢
+    clear hF
+    generalize PowerExt.complexWith E = P at *
     obtain ⟨k, e0⟩ := hc
     have d0 : ¬env "d" = 0 := fun h => e0 (by simpa [h] using k)
     have u0 : ¬env "d" + env "e" * t = 0 := by tauto
     have hT : (Interp.complex.withExt E).fnDefined .arctanh (env "c" * t) := by tauto
     obtain ⟨g4, hθ⟩ := hasDerivAt_arctanh_scale ic hT
-    have hP : (PowerExt.complexWith E).powDefined (env "a" + env "b" * (Interp.complex.withExt E).fn .arctanh (env "c" * t)) (env "p") := by tauto
+    have hP : P.powDefined (env "a" + env "b" * (Interp.complex.withExt E).fn .arctanh (env "c" * t)) (env "p") := by tauto
     obtain ⟨w1, w2, w3, w4⟩ := hasDerivAt_weight_powers L hθ (a := env "a") (b := env "b") hP
     have hs : 2 * (1 + env "e" * t * (env "d")⁻¹)⁻¹ ∈ Complex.slitPlane := by
       have h2 : (env "e" * t * (env "d")⁻¹ - env "c" * t) * (env "e" * t * (env "d")⁻¹ + env "c" * t) = 0 := by
@@ -181,8 +189,8 @@ theorem rule1_listRule1_v2fractional_complex : CRule.HoldsFX rule1_listRule1.hea
       ((w4.const_mul (-1)).fun_mul dl).mul_const (env "e")⁻¹, hasDerivAt_const _ _, ?_⟩
     refine ⟨by tauto, by tauto, ?_⟩
     beta_reduce
-    generalize (PowerExt.complexWith E).pow (env "a" + env "b" * (Interp.complex.withExt E).fn .arctanh (env "c" * t)) (env "p") = N
-    generalize (PowerExt.complexWith E).pow (env "a" + env "b" * (Interp.complex.withExt E).fn .arctanh (env "c" * t)) (env "p" + -1 * 1) = M
+    generalize P.pow (env "a" + env "b" * (Interp.complex.withExt E).fn .arctanh (env "c" * t)) (env "p") = N
+    generalize P.pow (env "a" + env "b" * (Interp.complex.withExt E).fn .arctanh (env "c" * t)) (env "p" + -1 * 1) = M
     field_simp
     ring⟩
 
@@ -204,6 +212,7 @@ theorem rule2_listRule10Section7_3_1_v2fractional_complex : CRule.HoldsFX rule2_
     simp only [SeveralAt, rule2_listRule10Section7_3_1, forall_eq_or_imp, forall_eq, List.mem_cons, List.not_mem_nil, or_false, List.map_cons, List.map_nil,
       List.sum_cons, List.sum_nil]
     read_rule at hc ht hcut ⊢
+    generalize PowerExt.complexWith E = P at *
     obtain ⟨k, e0⟩ := hc
     have d0 : ¬env "d" = 0 := fun h => e0 (by simpa [h] using k)
     have u0 : ¬env "d" + env "e" * t = 0 := by tauto
@@ -211,7 +220,7 @@ theorem rule2_listRule10Section7_3_1_v2fractional_complex : CRule.HoldsFX rule2_
     have q0 : ¬env "c" * t = 0 := by tauto
     have c0 : ¬env "c" = 0 := left_ne_zero_of_mul q0
     obtain ⟨g4, hθ⟩ := hasDerivAt_arccoth_scale ic q0 hT
-    have hP : (PowerExt.complexWith E).powDefined (env "a" + env "b" * (Interp.complex.withExt E).fn .arctanh (env "c" * t)⁻¹) (env "p") := by tauto
+    have hP : P.powDefined (env "a" + env "b" * (Interp.complex.withExt E).fn .arctanh (env "c" * t)⁻¹) (env "p") := by tauto
     obtain ⟨w1, w2, w3, w4⟩ := hasDerivAt_weight_powers L hθ (a := env "a") (b := env "b") hP
     have sl := slope_two_over d0 u0
     have dl := (LogOn.offCut E).slope sl hcut
@@ -223,8 +232,8 @@ theorem rule2_listRule10Section7_3_1_v2fractional_complex : CRule.HoldsFX rule2_
     · repeat' first | assumption | apply And.intro | tauto
     · beta_reduce
       simp only [if_true, String.reduceEq, if_false]
-      generalize (PowerExt.complexWith E).pow (env "a" + env "b" * (Interp.complex.withExt E).fn .arctanh (env "c" * t)⁻¹) (env "p") = N
-      generalize (PowerExt.complexWith E).pow (env "a" + env "b" * (Interp.complex.withExt E).fn .arctanh (env "c" * t)⁻¹) (env "p" + -1 * 1) = M
+      generalize P.pow (env "a" + env "b" * (Interp.complex.withExt E).fn .arctanh (env "c" * t)⁻¹) (env "p") = N
+      generalize P.pow (env "a" + env "b" * (Interp.complex.withExt E).fn .arctanh (env "c" * t)⁻¹) (env "p" + -1 * 1) = M
       field_simp
       ring
 
@@ -246,6 +255,8 @@ theorem rule2_listRule10Section7_3_1_real_form_v2fractional_real : CRule.HoldsFX
     have ht := hF.self_of_nhds
     simp only [rule2_listRule10Section7_3_1_real_form, rule2_listRule10Section7_3_1] at hc ht ⊢
     read_rule at hc ht ⊢
+    clear hF
+    generalize PowerExt.realWith E = P at *
     obtain ⟨k, e0⟩ := hc
     have d0 : ¬env "d" = 0 := fun h => e0 (by simpa [h] using k)
     have u0 : ¬env "d" + env "e" * t = 0 := by tauto
@@ -253,7 +264,7 @@ theorem rule2_listRule10Section7_3_1_real_form_v2fractional_real : CRule.HoldsFX
     have q0 : ¬env "c" * t = 0 := by tauto
     have c0 : ¬env "c" = 0 := left_ne_zero_of_mul q0
     obtain ⟨g4, hθ⟩ := hasDerivAt_arccoth_scale ic q0 hT
-    have hP : (PowerExt.realWith E).powDefined (env "a" + env "b" * (Interp.real.withExt E).fn .arctanh (env "c" * t)⁻¹) (env "p") := by tauto
+    have hP : P.powDefined (env "a" + env "b" * (Interp.real.withExt E).fn .arctanh (env "c" * t)⁻¹) (env "p") := by tauto
     obtain ⟨w1, w2, w3, w4⟩ := hasDerivAt_weight_powers L hθ (a := env "a") (b := env "b") hP
     have sl := slope_two_over d0 u0
     have dl := (LogOn.abs E).slope sl sl.1
@@ -264,8 +275,8 @@ theorem rule2_listRule10Section7_3_1_real_form_v2fractional_real : CRule.HoldsFX
       ((w4.const_mul (-1)).fun_mul dl).mul_const (env "e")⁻¹, hasDerivAt_const _ _, ?_⟩
     refine ⟨by tauto, by tauto, ?_⟩
     beta_reduce
-    generalize (PowerExt.realWith E).pow (env "a" + env "b" * (Interp.real.withExt E).fn .arctanh (env "c" * t)⁻¹) (env "p") = N
-    generalize (PowerExt.realWith E).pow (env "a" + env "b" * (Interp.real.withExt E).fn .arctanh (env "c" * t)⁻¹) (env "p" + -1 * 1) = M
+    generalize P.pow (env "a" + env "b" * (Interp.real.withExt E).fn .arctanh (env "c" * t)⁻¹) (env "p") = N
+    generalize P.pow (env "a" + env "b" * (Interp.real.withExt E).fn .arctanh (env "c" * t)⁻¹) (env "p" + -1 * 1) = M
     field_simp
     ring⟩
 
@@ -287,6 +298,7 @@ theorem rule2_listRule2_v2fractional_complex : CRule.HoldsFX rule2_listRule2.hea
     simp only [SeveralAt, rule2_listRule2, forall_eq_or_imp, forall_eq, List.mem_cons, List.not_mem_nil, or_false, List.map_cons, List.map_nil,
       List.sum_cons, List.sum_nil]
     read_rule at hc ht hcut ⊢
+    generalize PowerExt.complexWith E = P at *
     obtain ⟨k, e0⟩ := hc
     have d0 : ¬env "d" = 0 := fun h => e0 (by simpa [h] using k)
     have u0 : ¬env "d" + env "e" * t = 0 := by tauto
@@ -294,7 +306,7 @@ theorem rule2_listRule2_v2fractional_complex : CRule.HoldsFX rule2_listRule2.hea
     have q0 : ¬env "c" * t = 0 := by tauto
     have c0 : ¬env "c" = 0 := left_ne_zero_of_mul q0
     obtain ⟨g4, hθ⟩ := hasDerivAt_arccoth_scale ic q0 hT
-    have hP : (PowerExt.complexWith E).powDefined (env "a" + env "b" * (Interp.complex.withExt E).fn .arctanh (env "c" * t)⁻¹) (env "p") := by tauto
+    have hP : P.powDefined (env "a" + env "b" * (Interp.complex.withExt E).fn .arctanh (env "c" * t)⁻¹) (env "p") := by tauto
     obtain ⟨w1, w2, w3, w4⟩ := hasDerivAt_weight_powers L hθ (a := env "a") (b := env "b") hP
     have sl := slope_two_over d0 u0
     have dl := (LogOn.offCut E).slope sl hcut
@@ -306,8 +318,8 @@ theorem rule2_listRule2_v2fractional_complex : CRule.HoldsFX rule2_listRule2.hea
     · repeat' first | assumption | apply And.intro | tauto
     · beta_reduce
       simp only [if_true, String.reduceEq, if_false]
-      generalize (PowerExt.complexWith E).pow (env "a" + env "b" * (Interp.complex.withExt E).fn .arctanh (env "c" * t)⁻¹) (env "p") = N
-      generalize (PowerExt.complexWith E).pow (env "a" + env "b" * (Interp.complex.withExt E).fn .arctanh (env "c" * t)⁻¹) (env "p" + -1 * 1) = M
+      generalize P.pow (env "a" + env "b" * (Interp.complex.withExt E).fn .arctanh (env "c" * t)⁻¹) (env "p") = N
+      generalize P.pow (env "a" + env "b" * (Interp.complex.withExt E).fn .arctanh (env "c" * t)⁻¹) (env "p" + -1 * 1) = M
       field_simp
       ring
 
@@ -329,6 +341,8 @@ theorem rule2_listRule2_real_form_v2fractional_real : CRule.HoldsFX rule2_listRu
     have ht := hF.self_of_nhds
     simp only [rule2_listRule2_real_form, rule2_listRule2] at hc ht ⊢
     read_rule at hc ht ⊢
+    clear hF
+    generalize PowerExt.realWith E = P at *
     obtain ⟨k, e0⟩ := hc
     have d0 : ¬env "d" = 0 := fun h => e0 (by simpa [h] using k)
     have u0 : ¬env "d" + env "e" * t = 0 := by tauto
@@ -336,7 +350,7 @@ theorem rule2_listRule2_real_form_v2fractional_real : CRule.HoldsFX rule2_listRu
     have q0 : ¬env "c" * t = 0 := by tauto
     have c0 : ¬env "c" = 0 := left_ne_zero_of_mul q0
     obtain ⟨g4, hθ⟩ := hasDerivAt_arccoth_scale ic q0 hT
-    have hP : (PowerExt.realWith E).powDefined (env "a" + env "b" * (Interp.real.withExt E).fn .arctanh (env "c" * t)⁻¹) (env "p") := by tauto
+    have hP : P.powDefined (env "a" + env "b" * (Interp.real.withExt E).fn .arctanh (env "c" * t)⁻¹) (env "p") := by tauto
     obtain ⟨w1, w2, w3, w4⟩ := hasDerivAt_weight_powers L hθ (a := env "a") (b := env "b") hP
     have sl := slope_two_over d0 u0
     have dl := (LogOn.abs E).slope sl sl.1
@@ -347,8 +361,8 @@ theorem rule2_listRule2_real_form_v2fractional_real : CRule.HoldsFX rule2_listRu
       ((w4.const_mul (-1)).fun_mul dl).mul_const (env "e")⁻¹, hasDerivAt_const _ _, ?_⟩
     refine ⟨by tauto, by tauto, ?_⟩
     beta_reduce
-    generalize (PowerExt.realWith E).pow (env "a" + env "b" * (Interp.real.withExt E).fn .arctanh (env "c" * t)⁻¹) (env "p") = N
-    generalize (PowerExt.realWith E).pow (env "a" + env "b" * (Interp.real.withExt E).fn .arctanh (env "c" * t)⁻¹) (env "p" + -1 * 1) = M
+    generalize P.pow (env "a" + env "b" * (Interp.real.withExt E).fn .arctanh (env "c" * t)⁻¹) (env "p") = N
+    generalize P.pow (env "a" + env "b" * (Interp.real.withExt E).fn .arctanh (env "c" * t)⁻¹) (env "p" + -1 * 1) = M
     field_simp
     ring⟩
 
