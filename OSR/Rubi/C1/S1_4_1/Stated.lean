@@ -1,5 +1,6 @@
 module
 
+public import OSR.HeadSemantics
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Expr
@@ -287,12 +288,7 @@ def rule69 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p")) (.pow (.pow (.var "x") (.app2 .add (.var "m") (.int 2))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.var "c") (.pow (.var "x") (.int (-1)))))]
   independent := ["a", "b", "c", "n", "p", "m"]
-  conditions := [.int (.var "m"),
-    .ne (.var "m") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "p") (.int 0)]
+  conditions := [.or (.int (.var "m")) (.gt (.var "c") (.int 0)), .ne (.var "c") (.int 0)]
   priority := 19008
   description := "RUBI 1.3.4 #15"
   provenance := Toolkit.Statements.Helpers.integrationRec194_migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions:15" "1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions.m#15"
@@ -306,10 +302,7 @@ def rule68 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p")) (.pow (.pow (.var "x") (.int 2)) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.var "c") (.pow (.var "x") (.int (-1)))))]
   independent := ["a", "b", "c", "n", "p"]
-  conditions := [.ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "p") (.int 0)]
+  conditions := [.ne (.var "c") (.int 0)]
   priority := 19072
   description := "RUBI 1.3.4 #14"
   provenance := Toolkit.Statements.Helpers.integrationRec194_migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions:14" "1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions.m#14"
@@ -323,16 +316,7 @@ def rule75 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .mul (.app2 .mul (.var "c") (.pow (.pow (.var "d") (.app2 .mul (.int 2) (.var "n"))) (.int (-1)))) (.pow (.var "x") (.app2 .mul (.int 2) (.var "n"))))) (.var "p")) (.pow (.pow (.var "x") (.app2 .add (.var "m") (.int 2))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.var "d") (.pow (.var "x") (.int (-1)))))]
   independent := ["a", "b", "c", "d", "n", "p", "m", "n2"]
-  conditions := [.eq (.var "n2") (.app2 .mul (.int (-2)) (.var "n")),
-    .int (.app2 .mul (.int 2) (.var "n")),
-    .int (.var "m"),
-    .ne (.var "m") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "p") (.int 0)]
+  conditions := [.eq (.var "n2") (.app2 .mul (.int (-2)) (.var "n")), .or (.int (.var "m")) (.gt (.var "d") (.int 0)), .or (.int (.app2 .mul (.int 2) (.var "n"))) (.gt (.var "d") (.int 0)), .ne (.var "d") (.int 0)]
   priority := 19073
   description := "RUBI 1.3.4 #21"
   provenance := Toolkit.Statements.Helpers.integrationRec194_migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions:21" "1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions.m#21"
@@ -355,13 +339,7 @@ def rule74 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .mul (.app2 .mul (.var "c") (.pow (.pow (.var "d") (.app2 .mul (.int 2) (.var "n"))) (.int (-1)))) (.pow (.var "x") (.app2 .mul (.int 2) (.var "n"))))) (.var "p")) (.pow (.pow (.var "x") (.int 2)) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.var "d") (.pow (.var "x") (.int (-1)))))]
   independent := ["a", "b", "c", "d", "n", "p", "n2"]
-  conditions := [.eq (.var "n2") (.app2 .mul (.int (-2)) (.var "n")),
-    .int (.app2 .mul (.int 2) (.var "n")),
-    .ne (.var "b") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "p") (.int 0)]
+  conditions := [.eq (.var "n2") (.app2 .mul (.int (-2)) (.var "n")), .or (.int (.app2 .mul (.int 2) (.var "n"))) (.gt (.var "d") (.int 0)), .ne (.var "d") (.int 0)]
   priority := 19329
   description := "RUBI 1.3.4 #20"
   provenance := Toolkit.Statements.Helpers.integrationRec195_migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions:20" "1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions.m#20"
@@ -375,15 +353,7 @@ def rule72 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .mul (.var "c") (.pow (.var "x") (.app2 .mul (.int 2) (.var "n"))))) (.var "p")) (.pow (.pow (.var "x") (.app2 .add (.var "m") (.int 2))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.var "d") (.pow (.var "x") (.int (-1)))))]
   independent := ["a", "b", "c", "d", "n", "p", "m", "n2"]
-  conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
-    .int (.var "m"),
-    .ne (.var "m") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "p") (.int 0)]
+  conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")), .or (.int (.var "m")) (.gt (.var "d") (.int 0)), .ne (.var "d") (.int 0)]
   priority := 19395
   description := "RUBI 1.3.4 #18"
   provenance := Toolkit.Statements.Helpers.integrationRec195_migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions:18" "1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions.m#18"
@@ -406,12 +376,7 @@ def rule71 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .mul (.var "c") (.pow (.var "x") (.app2 .mul (.int 2) (.var "n"))))) (.var "p")) (.pow (.pow (.var "x") (.int 2)) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.var "d") (.pow (.var "x") (.int (-1)))))]
   independent := ["a", "b", "c", "d", "n", "p", "n2"]
-  conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
-    .ne (.var "b") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "p") (.int 0)]
+  conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")), .ne (.var "d") (.int 0)]
   priority := 19650
   description := "RUBI 1.3.4 #17"
   provenance := Toolkit.Statements.Helpers.integrationRec196_migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions:17" "1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions.m#17"
@@ -645,15 +610,14 @@ def rule70_normalized : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.var "p")) (.pow (.pow (.var "x") (.app2 .add (.var "m") (.int 2))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.var "c") (.pow (.var "x") (.int (-1)))))]
   independent := ["d", "m", "a", "b", "c", "n", "p"]
-  conditions := [.nint (.var "m"),
-    .ne (.var "d") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "p") (.int 0)]
+  conditions := [.ne (.var "c") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.int (-1))))]
   priority := 203195
   description := "RUBI 1.3.4 #16"
   provenance := migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions:16" "1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions.m#16"
+
+/-- The heads of `rule70_normalized`. -/
+noncomputable def rule70_normalized.heads : List OSR.HeadSem := []
 
 /-- RUBI 1.3.4 #19 -/
 def rule73_normalized : CRule where
@@ -664,18 +628,14 @@ def rule73_normalized : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .mul (.var "c") (.pow (.var "x") (.app2 .mul (.int 2) (.var "n"))))) (.var "p")) (.pow (.pow (.var "x") (.app2 .add (.var "m") (.int 2))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.var "d") (.pow (.var "x") (.int (-1)))))]
   independent := ["e", "m", "a", "b", "d", "n", "c", "n2", "p"]
-  conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
-    .nint (.var "m"),
-    .ne (.var "e") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "p") (.int 0)]
+  conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")), .ne (.var "d") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "d") (.pow (.var "x") (.int (-1))))]
   priority := 203198
   description := "RUBI 1.3.4 #19"
   provenance := migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions:19" "1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions.m#19"
+
+/-- The heads of `rule73_normalized`. -/
+noncomputable def rule73_normalized.heads : List OSR.HeadSem := []
 
 /-- RUBI 1.3.4 #22 -/
 def rule76 : CRule where
@@ -686,19 +646,14 @@ def rule76 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .mul (.app2 .mul (.var "c") (.pow (.pow (.var "d") (.app2 .mul (.int 2) (.var "n"))) (.int (-1)))) (.pow (.var "x") (.app2 .mul (.int 2) (.var "n"))))) (.var "p")) (.pow (.pow (.var "x") (.app2 .add (.var "m") (.int 2))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.var "d") (.pow (.var "x") (.int (-1)))))]
   independent := ["e", "m", "a", "b", "d", "n", "c", "n2", "p"]
-  conditions := [.eq (.var "n2") (.app2 .mul (.int (-2)) (.var "n")),
-    .nint (.var "m"),
-    .int (.app2 .mul (.int 2) (.var "n")),
-    .ne (.var "e") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "p") (.int 0)]
+  conditions := [.eq (.var "n2") (.app2 .mul (.int (-2)) (.var "n")), .or (.int (.app2 .mul (.int 2) (.var "n"))) (.gt (.var "d") (.int 0)), .ne (.var "d") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "d") (.pow (.var "x") (.int (-1))))]
   priority := 203201
   description := "RUBI 1.3.4 #22"
   provenance := migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions:22" "1 Algebraic functions/1.3 Miscellaneous/1.3.4 Normalizing algebraic functions.m#22"
+
+/-- The heads of `rule76`. -/
+noncomputable def rule76.heads : List OSR.HeadSem := []
 
 end
 

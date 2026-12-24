@@ -52,6 +52,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 import fractions
+import math
 import pathlib
 import random
 import re
@@ -268,6 +269,14 @@ def fraction_part(name: str, z):
     return mp.mpf(q.numerator if name == "Numerator" else q.denominator)
 
 
+def common_divisor(m, n):
+    """GCD[m, n], which has a value only where both are integers (OSR/Heads/GCD.lean)."""
+    p, q = fraction(m), fraction(n)
+    if p is None or q is None or p.denominator != 1 or q.denominator != 1:
+        raise NoValue
+    return mp.mpf(math.gcd(p.numerator, q.numerator))
+
+
 def gamma(args: list, D: Domain):
     """Gamma[a] and the upper incomplete Gamma[a, z] (OSR/Heads/Gamma.lean, IncompleteGamma.lean)."""
     a = args[0]
@@ -331,6 +340,8 @@ def value(e, env, D: Domain):
         try:
             if name == "ExpIntegralEi":
                 return exp_integral_ei(*args, D)
+            if name == "gcd":
+                return common_divisor(*args)
             if name in ("Numerator", "Denominator"):
                 return fraction_part(name, *args)
             if name == "Gamma":

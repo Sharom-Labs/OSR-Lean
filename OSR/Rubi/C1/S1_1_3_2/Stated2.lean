@@ -537,13 +537,8 @@ def rule77 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.app2 .mul (.int (-1)) (.var "n"))))) (.var "p")) (.pow (.pow (.var "x") (.app2 .add (.var "m") (.int 2))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["c", "m", "a", "b", "n", "p"]
-  conditions := [.int (.var "n"),
-    .gt (.int 0) (.var "n"),
-    .nrat (.var "m"),
-    .ne (.var "c") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "p") (.int 0)]
+  conditions := []
+  offCutComplex := [(.var "x")]
   priority := 201102
   description := "RUBI 1.1.3.2 #60"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.2 (c x)^m (a+b x^n)^p:60" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.2 (c x)^m (a+b x^n)^p.m#60"
@@ -560,17 +555,8 @@ def rule78 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a1") (.app2 .mul (.var "b1") (.pow (.var "x") (.app2 .mul (.int (-1)) (.var "n"))))) (.var "p")) (.pow (.app2 .add (.var "a2") (.app2 .mul (.var "b2") (.pow (.var "x") (.app2 .mul (.int (-1)) (.var "n"))))) (.var "p"))) (.pow (.pow (.var "x") (.app2 .add (.var "m") (.int 2))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["c", "m", "a1", "b1", "n", "p", "a2", "b2"]
-  conditions := [.eq (.app2 .add (.app2 .mul (.var "a2") (.var "b1")) (.app2 .mul (.var "a1") (.var "b2"))) (.int 0),
-    .int (.app2 .mul (.int 2) (.var "n")),
-    .gt (.int 0) (.app2 .mul (.int 2) (.var "n")),
-    .nrat (.var "m"),
-    .ne (.var "c") (.int 0),
-    .ne (.var "a1") (.int 0),
-    .ne (.var "b1") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "a2") (.int 0),
-    .ne (.var "b2") (.int 0)]
+  conditions := []
+  offCutComplex := [(.var "x")]
   priority := 201103
   description := "RUBI 1.1.3.2 #61"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.2 (c x)^m (a+b x^n)^p:61" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.2 (c x)^m (a+b x^n)^p.m#61"

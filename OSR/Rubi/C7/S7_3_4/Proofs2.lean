@@ -45,26 +45,6 @@ section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_two
 open OSR OSR.Calculus Filter Topology
 
-theorem rule46_real : rule46.Holds .real := by
-  change AntiderivRecHolds Interp.real "x" rule46.conditions rule46.body rule46.result rule46.integrals
-  intro env _ t source
-  refine ⟨?_,fun Φ slopes => ⟨?_,?_⟩⟩
-  · intro j hj
-    simp only [rule46,List.mem_cons,List.not_mem_nil,or_false] at hj
-    rcases hj with rfl | rfl <;> filter_upwards [source] with z h
-    all_goals norm_num [rule46,Defined,eval,Interp.real] at h ⊢
-    all_goals (repeat' apply And.intro) <;> first | tauto | (have b := h; grind)
-  · apply Eventually.of_forall
-    intro w
-    norm_num [rule46,Defined,eval,recEnv,Interp.real]
-  · have s₁ := slopes (rule46.integrals[0]!) (by simp [rule46])
-    have s₂ := slopes (rule46.integrals[1]!) (by simp [rule46])
-    have h := source.self_of_nhds
-    norm_num [rule46,Defined,eval,recEnv,Interp.real] at s₁ s₂ h ⊢
-    apply ((s₁.const_mul (1/2:ℝ)).add (s₂.const_mul (1/2:ℝ)).neg).congr_deriv
-    rw [Toolkit.artanh_eq_half_log_difference _ (by tauto) (by tauto)]
-    ring
-
 end
 
 section
@@ -572,52 +552,6 @@ set_option linter.unreachableTactic false
 set_option linter.unnecessarySeqFocus false
 open OSR OSR.Calculus Filter Topology
 
-theorem rule45_listRule39_real : rule45_listRule39.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" rule45_listRule39.conditions rule45_listRule39.body rule45_listRule39.result rule45_listRule39.integrals
-  intro env hc t hF
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule45_listRule39, List.mem_cons, List.not_mem_nil, or_false] at hi
-    rcases hi with rfl | rfl <;> filter_upwards [hF] with w hw <;>
-      simp [rule45_listRule39, Defined, eval, Interp.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four] at hw ⊢ <;>
-      repeat' (first | assumption | linarith | (constructor; done) | constructor | tauto | (trace_state; sorry))
-  · exact Eventually.of_forall fun w => by simp [rule45_listRule39, Defined, eval, recEnv, Interp.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four]
-  · simp only [rule45_listRule39, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
-    obtain ⟨h1, h2⟩ := hΦ
-    have hb := hF.self_of_nhds
-    simp [rule45_listRule39, Defined, eval, Interp.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four] at hb
-    have hfun : (fun w => eval Interp.real (recEnv env (rule45_listRule39.integrals.map (·.1)) Φ "x" w) rule45_listRule39.result) =
-        fun w => eval Interp.real env (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) * Φ "I1" w + eval Interp.real env (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1)))) * Φ "I2" w := by
-      funext w; simp [rule45_listRule39, eval, recEnv, Interp.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four]
-    rw [hfun]
-    refine ((h1.const_mul _).add (h2.const_mul _)).congr_deriv ?_
-    simp [rule45_listRule39, eval, Interp.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four]
-    rw [Toolkit.artanh_eq_half_log_sub_half_log]
-    · ring_nf
-    all_goals (first | tauto | linarith | (trace_state; sorry))
-
-theorem rule45_listRule59Section7_3_1_real : rule45_listRule59Section7_3_1.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" rule45_listRule59Section7_3_1.conditions rule45_listRule59Section7_3_1.body rule45_listRule59Section7_3_1.result rule45_listRule59Section7_3_1.integrals
-  intro env hc t hF
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule45_listRule59Section7_3_1, List.mem_cons, List.not_mem_nil, or_false] at hi
-    rcases hi with rfl | rfl <;> filter_upwards [hF] with w hw <;>
-      simp [rule45_listRule59Section7_3_1, Defined, eval, Interp.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four] at hw ⊢ <;>
-      repeat' (first | assumption | linarith | (constructor; done) | constructor | tauto | (trace_state; sorry))
-  · exact Eventually.of_forall fun w => by simp [rule45_listRule59Section7_3_1, Defined, eval, recEnv, Interp.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four]
-  · simp only [rule45_listRule59Section7_3_1, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
-    obtain ⟨h1, h2⟩ := hΦ
-    have hb := hF.self_of_nhds
-    simp [rule45_listRule59Section7_3_1, Defined, eval, Interp.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four] at hb
-    have hfun : (fun w => eval Interp.real (recEnv env (rule45_listRule59Section7_3_1.integrals.map (·.1)) Φ "x" w) rule45_listRule59Section7_3_1.result) =
-        fun w => eval Interp.real env (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) * Φ "I1" w + eval Interp.real env (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1)))) * Φ "I2" w := by
-      funext w; simp [rule45_listRule59Section7_3_1, eval, recEnv, Interp.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four]
-    rw [hfun]
-    refine ((h1.const_mul _).add (h2.const_mul _)).congr_deriv ?_
-    simp [rule45_listRule59Section7_3_1, eval, Interp.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four]
-    rw [Toolkit.artanh_eq_half_log_sub_half_log]
-    · ring_nf
-    all_goals (first | tauto | linarith | (trace_state; sorry))
-
 end
 
 section
@@ -626,86 +560,6 @@ set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 set_option linter.unnecessarySeqFocus false
 open OSR OSR.Calculus Filter Topology
-
-theorem rule48_listRule62Section7_3_1_real : rule48_listRule62Section7_3_1.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" rule48_listRule62Section7_3_1.conditions rule48_listRule62Section7_3_1.body rule48_listRule62Section7_3_1.result rule48_listRule62Section7_3_1.integrals
-  intro env hc t hF
-  have im1 : intValue? (-1 : ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
-  have i2 : intValue? (2 : ℝ) = some (2) := (intValue?_eq _ _).2 (by norm_num)
-  have hF0 := hF.self_of_nhds
-  simp [rule48_listRule62Section7_3_1, Defined, eval, Interp.real, i2, im1, Cond.Holds] at hc hF0
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule48_listRule62Section7_3_1, List.mem_cons, List.not_mem_nil, or_false] at hi
-    rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rule48_listRule62Section7_3_1, Defined, eval, Interp.real, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
-  · exact Eventually.of_forall fun w => by
-      simp [rule48_listRule62Section7_3_1, Defined, eval, recEnv, Interp.real, i2, im1] <;> first | tauto | (trace_state; sorry)
-  · simp only [rule48_listRule62Section7_3_1, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
-    obtain ⟨hΦ1, hΦ2⟩ := hΦ
-    simp [rule48_listRule62Section7_3_1, eval, recEnv, Interp.real, i2, im1] at hΦ1 hΦ2 ⊢
-    refine HasDerivAt.congr_deriv (by
-      first
-        | exact (hΦ1.const_mul _).add (hΦ2.const_mul _)
-        | exact (hΦ1.const_mul _).add ((hΦ2.const_mul _).neg)
-        | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)
-        | exact (hΦ1.const_mul _).sub (hΦ2.const_mul _)
-        | exact (hΦ1.mul_const _).add (hΦ2.mul_const _)
-        | (trace_state; sorry)) ?_
-    first
-      | ring1
-      | ((try casesm* _ ∧ _); field_simp <;> ring1)
-      | (simp only [Real.cot_eq_cos_div_sin, Real.tan_eq_sin_div_cos, div_eq_zero_iff, not_or] at *; (try casesm* _ ∧ _); field_simp <;> ring1)
-      | (rw [Real.sin_add (env "c")] <;> ring1)
-      | (rw [Real.cos_add (env "c")] <;> ring1)
-      | ((try obtain ⟨h1, h2⟩ := hF0); field_simp <;> ring1)
-      | ((try obtain ⟨h1, h2⟩ := hF0); field_simp
-         first
-           | linear_combination (mul_inv_cancel₀ hc)
-           | linear_combination (mul_inv_cancel₀ hc.1)
-           | linear_combination (mul_inv_cancel₀ hc.2)
-           | linear_combination (mul_inv_cancel₀ hc.2.1)
-           | linear_combination (mul_inv_cancel₀ hc.2.2))
-      | (trace_state; sorry)
-
-theorem rule48_listRule42_real : rule48_listRule42.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" rule48_listRule42.conditions rule48_listRule42.body rule48_listRule42.result rule48_listRule42.integrals
-  intro env hc t hF
-  have im1 : intValue? (-1 : ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
-  have i2 : intValue? (2 : ℝ) = some (2) := (intValue?_eq _ _).2 (by norm_num)
-  have hF0 := hF.self_of_nhds
-  simp [rule48_listRule42, Defined, eval, Interp.real, i2, im1, Cond.Holds] at hc hF0
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule48_listRule42, List.mem_cons, List.not_mem_nil, or_false] at hi
-    rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rule48_listRule42, Defined, eval, Interp.real, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
-  · exact Eventually.of_forall fun w => by
-      simp [rule48_listRule42, Defined, eval, recEnv, Interp.real, i2, im1] <;> first | tauto | (trace_state; sorry)
-  · simp only [rule48_listRule42, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
-    obtain ⟨hΦ1, hΦ2⟩ := hΦ
-    simp [rule48_listRule42, eval, recEnv, Interp.real, i2, im1] at hΦ1 hΦ2 ⊢
-    refine HasDerivAt.congr_deriv (by
-      first
-        | exact (hΦ1.const_mul _).add (hΦ2.const_mul _)
-        | exact (hΦ1.const_mul _).add ((hΦ2.const_mul _).neg)
-        | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)
-        | exact (hΦ1.const_mul _).sub (hΦ2.const_mul _)
-        | exact (hΦ1.mul_const _).add (hΦ2.mul_const _)
-        | (trace_state; sorry)) ?_
-    first
-      | ring1
-      | ((try casesm* _ ∧ _); field_simp <;> ring1)
-      | (simp only [Real.cot_eq_cos_div_sin, Real.tan_eq_sin_div_cos, div_eq_zero_iff, not_or] at *; (try casesm* _ ∧ _); field_simp <;> ring1)
-      | (rw [Real.sin_add (env "c")] <;> ring1)
-      | (rw [Real.cos_add (env "c")] <;> ring1)
-      | ((try obtain ⟨h1, h2⟩ := hF0); field_simp <;> ring1)
-      | ((try obtain ⟨h1, h2⟩ := hF0); field_simp
-         first
-           | linear_combination (mul_inv_cancel₀ hc)
-           | linear_combination (mul_inv_cancel₀ hc.1)
-           | linear_combination (mul_inv_cancel₀ hc.2)
-           | linear_combination (mul_inv_cancel₀ hc.2.1)
-           | linear_combination (mul_inv_cancel₀ hc.2.2))
-      | (trace_state; sorry)
 
 end
 
