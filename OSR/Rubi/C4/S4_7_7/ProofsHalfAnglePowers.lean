@@ -2,6 +2,7 @@ module
 
 public import OSR.Heads.ImaginaryUnit
 public import OSR.Toolkit.AbsoluteRatios
+public import OSR.Rubi.C4.S4_7_7.ProofsHalfAngles
 public import OSR.Rubi.C4.S4_7_7.StatedHalfAnglePowers
 public import OSR.Toolkit.AbsoluteFactors
 public import OSR.Toolkit.LawsWithHeads
