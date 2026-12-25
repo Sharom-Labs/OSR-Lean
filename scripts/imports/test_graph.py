@@ -111,6 +111,13 @@ class Choice(unittest.TestCase):
         self.assertEqual(once, self.pick(u, once))
 
 
+    def test_init_needs_no_import(self):
+        g = graph(Init_Core=[], OSR_New=[])
+        u = uses(("Init.Core", PRIVATE), namespaces=(("Nat",),))
+        self.assertEqual(wanted(g, "OSR.New", u, [], {"Nat": {"Init.Core"}}), [])
+        self.assertEqual(render(parse("theorem t : True := trivial\n"), []), "module\n\ntheorem t : True := trivial\n")
+
+
 class Others(unittest.TestCase):
     """A header of a shared file must not break the files that rely on it."""
 

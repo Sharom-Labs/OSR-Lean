@@ -102,7 +102,7 @@ def render(h: Header, imports: list[Import]) -> str:
         before = "module\n\n" + before
     after = h.after.lstrip("\n")
     lines = "".join(f"{i}\n" for i in sorted(set(imports), key=order))
-    return f"{before}{lines}\n{after}"
+    return before + (lines + "\n" if lines else "") + after
 
 
 # ------------------------------------------------------------------------------------------------- graph
@@ -202,12 +202,17 @@ def ours(module: str) -> bool:
     return module.partition(".")[0] in ("OSR", "OSRTest")
 
 
+def builtin(module: str) -> bool:
+    return module.partition(".")[0] == "Init"
+
+
 def wanted(graph: Graph, module: str, uses: Uses, old: list[Import], providers: dict[str, set[str]]) -> list[Import]:
     """The imports that `module` should have, from what it uses.  `old`, its imports today, matters in two
     places: imports marked `shake: keep` stay, and a module that gives an attribute to a used declaration
     stays if it is there.  `providers`: the modules that declare something in a namespace."""
     before = graph.everything(graph.through(old))
-    needs = {n for n in uses.needs if n[0] in graph.index}
+    # every file has `Init` without an import
+    needs = {n for n in uses.needs if n[0] in graph.index and not builtin(n[0])}
     needs |= {(m, PRIVATE) for m in uses.indirect if ours(m) and m in graph.index and before >> graph.index[m] & 1}
     keep = [i for i in old if i.keep or i.all]
 
@@ -216,7 +221,7 @@ def wanted(graph: Graph, module: str, uses: Uses, old: list[Import], providers: 
         for names in uses.namespaces:
             seen = graph.everything(graph.through(found))
             who = [m for n in names for m in providers.get(n, ()) if m in graph.index]
-            if who and module not in who and not any(seen >> graph.index[m] & 1 for m in who):
+            if who and module not in who and not any(builtin(m) or seen >> graph.index[m] & 1 for m in who):
                 size = lambda m: (graph.everything(graph.reach[graph.index[m]]).bit_count(), m)  # noqa: E731
                 needs.add((min(who, key=lambda m: (bool(RULE_MODULE.match(m)), *size(m))), PRIVATE))
                 found = graph.cover(needs, have)

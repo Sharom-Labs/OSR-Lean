@@ -366,7 +366,7 @@ def explain(module: str, done: Done, load: list[str]) -> str:
         names = UNKNOWN.findall(text)
         if AMBIGUOUS.search(text):
             candidates = {n: declared()[n] for n in re.findall(r"[\w.'?!₀-₉]+", text) if n in declared()}
-            out.append(f"  line {line}: {text.strip().splitlines()[0]}  Write the full name"
+            out.append(f"  line {line}: {' '.join(text.split())[:300]}.  Write the full name"
                        + (": " + ", ".join(f"{n} ({m})" for n, m in sorted(candidates.items())) if candidates else "") + ".")
         for n in names:
             if n in seen:
