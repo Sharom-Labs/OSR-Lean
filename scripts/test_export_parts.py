@@ -244,7 +244,9 @@ def check_everything_stale() -> None:
 
 def check_comparison() -> None:
     """`--compare` accepts the good parts, and finds a stored part that is wrong although its key and its hash fit."""
-    must(export("reused", "--compare"), "--compare")
+    # Recompute the base with only its imports; discovery order must not change the part.
+    (INDEX.parent / "base").unlink()
+    must(export("reused", "--compare"), "--compare after regenerating the base part")
     index = json.loads(INDEX.read_text())
     part = next(k for k in sorted(index) if k.startswith("cases/"))
     file = INDEX.parent / part

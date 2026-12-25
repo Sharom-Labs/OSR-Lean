@@ -223,6 +223,9 @@ class Exporter:
         if "base" in by_kind and right(plan.head_modules):
             tree = {str(p.relative_to(self.new / "base")): p.read_text(encoding="utf-8")
                     for p in sorted((self.new / "base").rglob("*")) if p.is_file()}
+            # The environment lists heads in a different order under partial and full imports.
+            separator = export_parts.RECORD.decode()
+            tree["symbols"] = separator.join(sorted(tree["symbols"].split(separator)))
             self.store.put("base", plan.keys["base"], json.dumps(tree).encode())
         # The exporter reads and checks the tables at every request.
         self.store.put("tables", plan.keys["tables"], b"")
