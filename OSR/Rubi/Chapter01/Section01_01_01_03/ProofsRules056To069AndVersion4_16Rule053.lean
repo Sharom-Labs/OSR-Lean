@@ -2,13 +2,15 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules001To081AndUnreleasedRules070To072AndVersion4_16Rules001To069
 public import OSR.Toolkit.LinearCombination
-import Mathlib.Data.String.Basic
 import OSR.FractionalPower.RealCounterexample
 import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsVersion4_16Rules049To069
 import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.LocalSubstitution
+import OSR.Toolkit.OppositeArguments
 import OSR.Toolkit.RealRule
 import OSR.Toolkit.ReductionFormula
+import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
@@ -518,6 +520,115 @@ theorem rubi01_01_01_03Rule067ThreeLinearPowersReductionNondegenerate_holds_real
 
 theorem rubi01_01_01_03Rule067ThreeLinearPowersReductionNondegenerate_holds_complex : rubi01_01_01_03Rule067ThreeLinearPowersReductionNondegenerate.HoldsForAllExponents .complex :=
     rubi01_01_01_03Rule067ThreeLinearPowersReductionNondegenerate_holds_of_laws InterpretationLaws.complex
+
+end
+
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+private theorem power_of_product_of_integer_exponent {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {u v p : 𝕜} {k : ℤ} (hp : p = k) (hu : u ≠ 0) (hv : v ≠ 0) :
+    P.powDefined (u * v) p ∧ P.pow (u * v) p = P.pow u p * P.pow v p := by
+  subst hp
+  exact ⟨L.pow.int_defined _ k (mul_ne_zero hu hv), by simp only [L.pow.pow_int, mul_zpow]⟩
+
+
+/-- Substitute `y = a + b*x`. An instance over both fields is `a = 0`, `b = c = d = e = 1`,
+`f = -1`, and `m = n = p = 1`, near `x = 1/2`. -/
+theorem rubi01_01_01_03Rule068ThreeLinearPowersSubstitution_holds_real : rubi01_01_01_03Rule068ThreeLinearPowersSubstitution.HoldsForAllExponents .real := by
+  refine InterpretationLaws.real.substitution_holds_with_locally_constant_factor (fun _ => True) (by decide) (fun ρ h => ⟨(InterpretationLaws.real.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 h, trivial⟩)
+    (fun ρ => (InterpretationLaws.real.evalWithPowers_eq_exprValue_and_defined_iff _ _).1) fun env hc t hF => ?_
+  have L := InterpretationLaws.real
+  simp only [rubi01_01_01_03Rule068ThreeLinearPowersSubstitution] at hc hF ⊢
+  read_rule at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "m" = m, env "n" = n, env "p" = p at hc hF ⊢
+  obtain ⟨hp, ha, -, -, -, b0, -, d0, -, f0, -⟩ := hc
+  subst hp
+  refine ⟨b⁻¹, fun _ => b, ?_⟩
+  filter_upwards [hF] with v h
+  obtain ⟨⟨h1, h2⟩, h3⟩ := h
+  have key : c * e + -1 * (d * e + c * f) ^ 2 * (4 * d * f)⁻¹ + d * f * (a + b * v) ^ 2 * (b ^ 2)⁻¹ = (c + d * v) * (e + f * v) := by
+    have ha' : a = b * (d * e + c * f) / (2 * d * f) := by field_simp; linear_combination (-1) * ha
+    rw [ha']; field_simp; ring
+  have hm : PowerExtension.real.powDefined ((c + d * v) * (e + f * v)) p ∧ PowerExtension.real.pow ((c + d * v) * (e + f * v)) p =
+      PowerExtension.real.pow (c + d * v) p * PowerExtension.real.pow (e + f * v) p := by
+    rcases h2 with h2 | ⟨h2, k, hk⟩
+    · rcases h3 with h3 | ⟨h3, k, hk⟩
+      · exact ⟨.inl (mul_pos h2 h3), Real.mul_rpow h2.le h3.le⟩
+      · exact power_of_product_of_integer_exponent L hk h2.ne' h3
+    · exact power_of_product_of_integer_exponent L hk h2 (L.pow.ne_zero _ _ h3)
+  have db : HasStrictDerivAt (fun v => a + b * v) b v := (((hasStrictDerivAt_id v).const_mul b).const_add a).congr_deriv (by simp)
+  rw [key, hm.2]
+  exact ⟨⟨db, b0⟩, ⟨b0, one_mul _⟩, ⟨h1, ⟨mul_ne_zero (mul_ne_zero (by norm_num) d0) f0, pow_ne_zero 2 b0⟩, hm.1⟩, by field_simp⟩
+
+private theorem mul_mem_slitPlane_of_im_neg_slope {u v : ℂ} {r : ℝ} (hu : u ∈ Complex.slitPlane) (hv : v ∈ Complex.slitPlane) (hr : r < 0) (h : v.im = r * u.im) :
+    u * v ∈ Complex.slitPlane := by
+  rw [Complex.mem_slitPlane_iff] at hu hv ⊢
+  rw [Complex.mul_re, Complex.mul_im, h]
+  rw [h] at hv
+  rcases eq_or_ne u.im 0 with i | i
+  · rw [i] at hv ⊢
+    simp only [i, mul_zero, ne_eq, not_true, or_false] at hu hv
+    left; simpa using mul_pos hu hv
+  · by_cases k : u.re * (r * u.im) + u.im * v.re = 0
+    · left
+      have k2 : v.re = -r * u.re := by
+        have : u.im * (v.re + r * u.re) = 0 := by linarith
+        linarith [(mul_eq_zero.1 this).resolve_left i]
+      rw [k2]
+      nlinarith [mul_self_nonneg u.re, mul_self_pos.2 i, mul_pos (neg_pos.2 hr) (mul_self_pos.2 i), mul_nonneg (neg_pos.2 hr).le (mul_self_nonneg u.re)]
+    · exact .inr k
+
+
+/-- The existing coefficient conditions give `f/d = -e/c < 0`, so the imaginary parts of
+the two factors have opposite signs. This keeps the product power on the prescribed branch. -/
+theorem rubi01_01_01_03Rule068ThreeLinearPowersSubstitution_holds_complex : rubi01_01_01_03Rule068ThreeLinearPowersSubstitution.HoldsForAllExponents .complex := by
+  refine InterpretationLaws.complex.substitution_holds_with_locally_constant_factor (fun _ => True) (by decide) (fun ρ h => ⟨(InterpretationLaws.complex.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 h, trivial⟩)
+    (fun ρ => (InterpretationLaws.complex.evalWithPowers_eq_exprValue_and_defined_iff _ _).1) fun env hc t hF => ?_
+  have L := InterpretationLaws.complex
+  simp only [rubi01_01_01_03Rule068ThreeLinearPowersSubstitution] at hc hF ⊢
+  read_rule at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "m" = m, env "n" = n, env "p" = p at hc hF ⊢
+  obtain ⟨hp, ha, hde, hc, he, b0, -, d0, -, f0, -⟩ := hc
+  subst hp
+  refine ⟨b⁻¹, fun _ => b, ?_⟩
+  filter_upwards [hF] with v h
+  obtain ⟨⟨h1, h2⟩, h3⟩ := h
+  have key : c * e + -1 * (d * e + c * f) ^ 2 * (4 * d * f)⁻¹ + d * f * (a + b * v) ^ 2 * (b ^ 2)⁻¹ = (c + d * v) * (e + f * v) := by
+    have ha' : a = b * (d * e + c * f) / (2 * d * f) := by field_simp; linear_combination (-1) * ha
+    rw [ha']; field_simp; ring
+  have hm : PowerExtension.complex.powDefined ((c + d * v) * (e + f * v)) p ∧ PowerExtension.complex.pow ((c + d * v) * (e + f * v)) p =
+      PowerExtension.complex.pow (c + d * v) p * PowerExtension.complex.pow (e + f * v) p := by
+    by_cases hi : ∃ k : ℤ, p = k
+    · obtain ⟨k, hk⟩ := hi
+      exact power_of_product_of_integer_exponent L hk (L.pow.ne_zero _ _ h2) (L.pow.ne_zero _ _ h3)
+    replace h2 := h2.resolve_right fun h => hi h.2
+    replace h3 := h3.resolve_right fun h => hi h.2
+    have hcR : (c.re : ℂ) = c := Complex.ext (by simp) (by simpa using hc.2.1.symm)
+    have heR : (e.re : ℂ) = e := Complex.ext (by simp) (by simpa using he.2.1.symm)
+    have c0 : c ≠ 0 := by
+      rw [← hcR]; exact Complex.ofReal_ne_zero.mpr hc.2.2.ne'
+    have hr : f * d⁻¹ = ((-e.re / c.re : ℝ) : ℂ) := by
+      rw [Complex.ofReal_div, Complex.ofReal_neg, heR, hcR]
+      field_simp
+      linear_combination hde
+    have k3 : -e.re / c.re < 0 := div_neg_of_neg_of_pos (neg_lt_zero.mpr he.2.2) hc.2.2
+    have e1 : e + f * v = 2 * e + f * d⁻¹ * (c + d * v) := by
+      field_simp
+      linear_combination -hde
+    have im1 : (e + f * v).im = (-e.re / c.re) * (c + d * v).im := by
+      rw [e1, hr]
+      simp [Complex.add_im, Complex.mul_im, he.2.1]
+    have hh : 0 ≤ (c + d * v).im ∧ (e + f * v).im ≤ 0 ∨ (c + d * v).im ≤ 0 ∧ 0 ≤ (e + f * v).im := by
+      rw [im1]
+      rcases le_total 0 (c + d * v).im with h | h
+      · exact .inl ⟨h, mul_nonpos_of_nonpos_of_nonneg k3.le h⟩
+      · exact .inr ⟨h, mul_nonneg_of_nonpos_of_nonpos k3.le h⟩
+    exact ⟨.inl (mul_mem_slitPlane_of_im_neg_slope h2 h3 k3 im1), mul_cpow_of_im_opposite_signs p h2 h3 hh⟩
+  have db : HasStrictDerivAt (fun v => a + b * v) b v := (((hasStrictDerivAt_id v).const_mul b).const_add a).congr_deriv (by simp)
+  rw [key, hm.2]
+  exact ⟨⟨db, b0⟩, ⟨b0, one_mul _⟩, ⟨h1, ⟨mul_ne_zero (mul_ne_zero (by norm_num) d0) f0, pow_ne_zero 2 b0⟩, hm.1⟩, by field_simp⟩
 
 end
 
