@@ -91,19 +91,15 @@ def rule7 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .add (.app2 .mul (.app2 .mul (.var "n") (.app2 .add (.var "p") (.int 1))) (.fn "Pq" (.args [(.var "x")]))) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.app2 .mul (.var "x") (.fn "Pq" (.args [(.var "x")])))]) (.args [(.var "x")]))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .add (.var "p") (.int 1)))))]
   independent := ["a", "b", "n", "p"]
   conditions := [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args []),
-    .int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .gt (.int (-1)) (.var "p"),
-    .gt (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))) (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args [])),
-    .ne (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args [(.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args []))])) (.int 0),
     .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0)]
+    .ne (.var "n") (.int 0),
+    .ne (.app2 .add (.var "p") (.int 1)) (.int 0)]
   priority := 201336
   description := "RUBI 1.1.3.7 #4"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.7 P(x) (a+b x^n)^p:4" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.7 P(x) (a+b x^n)^p.m#4"
 
 /-- The heads `rule7` uses, with their registered meanings. -/
-noncomputable def rule7.heads : List OSR.HeadSem := [OSR.Heads.polyQ, OSR.Heads.coefficient, OSR.Heads.exponent, OSR.Heads.derivative]
+noncomputable def rule7.heads : List OSR.HeadSem := [OSR.Heads.polyQ, OSR.Heads.derivative]
 
 /-- RUBI 1.1.3.7 #19 -/
 def rule8 : CRule where

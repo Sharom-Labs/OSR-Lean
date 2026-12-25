@@ -31,18 +31,16 @@ def rule10 : CRule where
   conditions := [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args []),
     .int (.var "n"),
     .gt (.var "n") (.int 0),
-    .gt (.int (-1)) (.var "p"),
-    .ge (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args [])) (.var "n"),
     .int (.fn "k" (.args [(.var "n")])),
     .ne (.var "a") (.int 0),
     .ne (.var "b") (.int 0),
-    .ne (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args [(.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args []))])) (.int 0)]
+    .ne (.app2 .add (.var "p") (.int 1)) (.int 0)]
   priority := 201339
   description := "RUBI 1.1.3.7 #51"
   provenance := migratedList "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.7 P(x) (a+b x^n)^p:51" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.7 P(x) (a+b x^n)^p.m#51"
 
 /-- The heads `rule10` uses, with their registered meanings. -/
-noncomputable def rule10.heads : List OSR.HeadSem := [OSR.Heads.polyQ, OSR.Heads.polynomialQuotient, OSR.Heads.polynomialRemainder, OSR.Heads.coefficient, OSR.Heads.exponent, OSR.Heads.derivative]
+noncomputable def rule10.heads : List OSR.HeadSem := [OSR.Heads.polyQ, OSR.Heads.polynomialQuotient, OSR.Heads.polynomialRemainder, OSR.Heads.derivative]
 
 /-- RUBI 1.1.3.7 #42 -/
 def rule33 : CRule where

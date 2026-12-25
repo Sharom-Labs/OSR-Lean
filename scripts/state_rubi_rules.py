@@ -716,8 +716,20 @@ _LOG_RESULT_CUTS = [
         f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:33"]),
     (["Multiply[k[a, b, c], Add[a, Multiply[b, Atanh[Power[Multiply[c, x], -1]]]]]"], [
         f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:34"]),
+    (["Qn[x]"], [
+        "rubi:1 Algebraic functions/1.3 Polynomial products/1.3.4 P(x) Q(x)^p:17"]),
+    (["Qn[x]"], [
+        "rubi:1 Algebraic functions/1.3 Polynomial products/1.3.4 P(x) Q(x)^p:19"]),
+    (["Add[Add[a, Multiply[b, x]], Multiply[c, Power[x, 2]]]"], [
+        "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.5 P(x) (a+b x^n+c x^(2 n))^p:15"]),
 ]
 BRANCH_CUTS = {
+    "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.5 P(x) (a+b x^n+c x^(2 n))^p:16": (
+        [], ["Add[1, Multiply[-1, Power[Multiply[Add[b, Multiply[2, c, x]], Power[Multiply[2, Sqrt[c], Sqrt[Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]]]], -1]], 2]]]"],
+        "the result contains arctanh(z), which has no value where 1 - z^2 is a negative real number or 0, although the integrand has a "
+        "value there.", ""),
+    "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.5 P(x) (a+b x^n+c x^(2 n))^p:17": (
+        [], ["Add[1, Power[Multiply[Add[b, Multiply[2, c, x]], Power[Multiply[2, Sqrt[Multiply[-1, c]], Sqrt[Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]]]], -1]], 2]]"], _ARCTAN_CUT),
     **{rule: ([], cuts, _LOG_RESULT) for cuts, rules in _LOG_RESULT_CUTS for rule in rules},
     **{f"rubi:{_1131}:{n}": ([], _cubic("s[b, a]", "r[b, a]", g), _CUBIC, _NO_ROOT) for n, g in ((57, ""), (58, "-1, "))},
     **{f"rubi:{_1137}:{n}": ([], _cubic("s[d, c]", f"Multiply[s[d, c], Multiply[Add[1, {_signed(g, 'Rt[3, 2]')}], d, Power[c, -1]]]", h),
@@ -1261,6 +1273,7 @@ BRANCH_CUTS = {
             (12, ["x", "Add[a, Multiply[b, Power[x, Add[n, Multiply[-1, j]]]]]"]),
         )),
         ("rubi:1 Algebraic functions/1.3 Polynomial products/1.3.3 P(x)^p", _NO_POWER, (
+            (15, ["x", "Px[x]"]),
             (16, ["x", "Add[a, Multiply[b, Power[x, Add[s, Multiply[-1, r]]]]]"]),
         )),
         ("rubi:3 Logarithms/3.1.2 (d x)^m (a+b log(c x^n))^p", _NO_POWER, (
@@ -1288,6 +1301,12 @@ BRANCH_CUTS = {
             (86, ["Add[v0, Multiply[v1, x]]"]),
             (60, ["x"]),
             (61, ["x"]),
+        )),
+        ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.8 P(x) (c x)^m (a+b x^n)^p", _NO_POWER, (
+            (28, ["x"]),
+        )),
+        ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.6 P(x) (d x)^m (a+b x^n+c x^(2 n))^p", _NO_POWER, (
+            (25, ["x"]),
         )),
         ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q", _NO_POWER, (
             (68, ["Add[v0, Multiply[v1, x]]"]),
@@ -1416,7 +1435,17 @@ BRANCH_CUTS = {
             (15, ["Add[Multiply[a1, a2], Multiply[Multiply[b1, b2], Power[x, Multiply[2, n]]]]"]),
         )),
         ("rubi:1 Algebraic functions/1.3 Polynomial products/1.3.1 u (a+b x+c x^2+d x^3)^p", _NO_POWER, (
+            (7, ["Add[Coeff[Px, x, 2], Multiply[Coeff[Px, x, 3], x]]", "Add[Coeff[Px, x, 1], Multiply[Coeff[Px, x, 3], Power[x, 2]]]"]),
+            (10, ["Add[Add[Add[Power[Coeff[Px, x, 2], 3], Multiply[Multiply[Multiply[Multiply[-1, 4], Coeff[Px, x, 1]], Coeff[Px, x, 2]], Coeff[Px, x, 3]]], Multiply[Multiply[9, Coeff[Px, x, 0]], Power[Coeff[Px, x, 3], 2]]], Multiply[Multiply[Coeff[Px, x, 3], Add[Power[Coeff[Px, x, 2], 2], Multiply[Multiply[Multiply[-1, 3], Coeff[Px, x, 1]], Coeff[Px, x, 3]]]], x]]", "Add[Add[Multiply[Coeff[Px, x, 1], Coeff[Px, x, 2]], Multiply[Multiply[Multiply[-1, 9], Coeff[Px, x, 0]], Coeff[Px, x, 3]]], Multiply[Multiply[2, Add[Power[Coeff[Px, x, 2], 2], Multiply[Multiply[Multiply[-1, 3], Coeff[Px, x, 1]], Coeff[Px, x, 3]]]], x]]"]),
+            (1, ["x", "Add[Add[Coeff[Px, x, 1], Multiply[Coeff[Px, x, 2], x]], Multiply[Coeff[Px, x, 3], Power[x, 2]]]"]),
             (19, ["Add[Add[Add[Power[c, 3], Multiply[Multiply[Multiply[Multiply[-1, 4], b], c], d]], Multiply[Multiply[9, a], Power[d, 2]]], Multiply[Multiply[d, Add[Power[c, 2], Multiply[Multiply[Multiply[-1, 3], b], d]]], x]]", "Add[Add[Multiply[b, c], Multiply[Multiply[Multiply[-1, 9], a], d]], Multiply[Multiply[2, Add[Power[c, 2], Multiply[Multiply[Multiply[-1, 3], b], d]]], x]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.3 Polynomial products/1.3.2 u (a+b x+c x^2+d x^3+e x^4)^p", _NO_POWER, (
+            (1, ["x", "Add[Add[Add[Coeff[Px, x, 1], Multiply[Coeff[Px, x, 2], x]], Multiply[Coeff[Px, x, 3], Power[x, 2]]], Multiply[Coeff[Px, x, 4], Power[x, 3]]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.4 Miscellaneous/1.4.1 Algebraic function simplification", _NO_POWER, (
+            (70, ["Add[a, Multiply[b, x]]"]),
+            (123, ["Add[a, Multiply[b, Power[x, 2]]]"]),
         )),
         ("rubi:4 Trig functions/4.1 Sine/4.1.0.1 (a sin)^m (b trg)^n", _NO_POWER, (
             (11, ["Sin[Add[Multiply[2, e], Multiply[Multiply[2, f], x]]]"]),
@@ -2027,6 +2056,12 @@ _ROOT_TRINOMIAL = "RUBI's new integral has the denominator Sqrt[a + b x + c x^2]
 _ROOT_BINOMIAL = "RUBI's new integral has the denominator Sqrt[a + c x^2]; if a = 0, it has no value at x = 0, although the integrand is 0 there."
 _QUOTIENT = "RUBI's substitution is a quotient with this denominator; at its zeros it has no value, although the integrand has one."
 EXCLUDED_POINTS = {
+    "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p.m:29": (["x"], "the result has the factor x^(q - 5) and the residual integral the factor x^(q - 6), where q is the degree of Px; for q < 6 they have no value at x = 0, although the integrand has one."),
+    "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p.m:30": (["x"], "the result has the factor x^(q - 5) and the residual integral the factor x^(q - 6), where q is the degree of Px; for q < 6 they have no value at x = 0, although the integrand has one."),
+    "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p:41": (["x"], "the result has the factor x^(q - 5) and the residual integral the factor x^(q - 6), where q is the degree of Px; for q < 6 they have no value at x = 0, although the integrand has one."),
+    "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p:42": (["x"], "the result has the factor x^(q - 5) and the residual integral the factor x^(q - 6), where q is the degree of Px; for q < 6 they have no value at x = 0, although the integrand has one."),
+    "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.5 P(x) (a+b x^n+c x^(2 n))^p:18": (["x"], "the result and the residual integral have factors x^(q - 2 n + 1) and x^(q - 2 n), where q is the degree in x; for q < 2 n one of them has no value at x = 0, although the integrand has one."),
+    "rubi:1 Algebraic functions/1.3 Polynomial products/1.3.4 P(x) Q(x)^p:21": (["x"], "the result and the residual integral have factors x^(m - n + 1) and x^(m - n), where m and n are the degrees of Pm and Qn; for m < n one of them has no value at x = 0, although the integrand can have one."),
     "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.2 P(x) Q(x)^p:7": (["Add[Multiply[A, Add[n, Multiply[-1, 1]]], Multiply[-1, B, Power[x, n]]]"], _QUOTIENT),
     "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.2 P(x) Q(x)^p:8": (["Add[Multiply[A, Add[m, Multiply[-1, n], 1]], Multiply[B, Add[m, 1], Power[x, n]]]"], _QUOTIENT),
     "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m:96": (["Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]]"], _ROOT_TRINOMIAL),
@@ -2866,7 +2901,7 @@ def cnf(constraints, st: CondState):
             return []  # a guard: read as satisfied, whatever its polarity
         if h == "AboveQ":  # PosQ[u] is AboveQ[u, 0], NegQ[u] is AboveQ[0, u]
             st.undecided.append(["PosQ" if a[1] == 0 else "NegQ", *a])
-        if st.v2 and h in rubi_readings.PREDICATES and not neg:
+        if st.v2 and (h == "ConstQ" or h in rubi_readings.PREDICATES) and not neg:
             return [[c]]
         if st.v2 and h in ("PolyQ", "PolynomialQ"):
             if neg:
@@ -4372,6 +4407,8 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
             return ("defined", conv(t[1], ctx, False))
         if t[0] in ("DefinedNearQ", "OpenDomainQ", "NonconstantQ", "ApartQ"):
             return ("pred", rubi_readings.PREDICATES[t[0]], ctx.x, [conv(u, ctx, False) for u in t[1:]], [])
+        if t[0] == "ConstQ":  # a term with x that has the same value at every x
+            return ("pred", "osr1#constant", ctx.x, [conv(t[1], ctx, False)], [])
         a, b = (conv(u, ctx, False) for u in two_sides(t))
         if t[0] == "AboveQ":  # a > b for terms that contain x
             return ("pred", rubi_readings.PREDICATES["AboveQ"], ctx.x, (a, b), ())
@@ -4404,6 +4441,8 @@ def open_math(t) -> dict:
 
     def om(name: str, *args) -> dict:
         return {"kind": "OMA", "applicant": {"kind": "OMS", "cd": "", "name": name}, "arguments": list(args)}
+    if t[0] == "Sum":  # Sum[u, {i, a, b}], printed as Sum(u, i, a, b)
+        t = [*t[:2], *t[2][1:]]
     h, args = t[0], [open_math(a) for a in t[1:]]
     if h == "Multiply":
         number, above, below = 1, [], []
@@ -4434,12 +4473,14 @@ def open_math(t) -> dict:
         return om("defined", args[0])
     if h == "D":
         return {"kind": "OMV", "name": f"{t[1]}'"}
-    if args == [{"kind": "OMV", "name": "x"}]:  # a function metavariable: f(x)
+    if t[1:] == ["x"] or (len(h) == 1 and ff(t[1]) == "Power[x, 2]"):  # a function metavariable: f(x) or f(x^2)
         return {"kind": "OMA", "applicant": {"kind": "OMV", "name": h}, "arguments": args}
-    if h in ("Expon", "Coeff") or re.fullmatch(r"[a-z]\d?", h):  # or a constant of the result, e[a, b, p]
+    if h in ("Expon", "Coeff", "Sum") or re.fullmatch(r"[a-z]\d?", h):  # or a constant of the result, e[a, b, p]
         return {"kind": "OMA", "applicant": {"kind": "OMV", "name": h}, "arguments": args}
     if h in ("DefinedNearQ", "OpenDomainQ", "NonconstantQ"):
         return om(h[:-1].lower(), *args)
+    if h == "ConstQ":
+        return om("constant", *args)
     return om({"NeQ": "neq", "ApartQ": "neq", "EqQ": "eq", "GtQ": "gt", "AboveQ": "gt", "GeQ": "geq", "LtQ": "lt", "LeQ": "leq", "Or": "or",
                "Add": "plus", "Multiply": "times", "Power": "power", "Rt": "root",
                "Log": "ln", "Sinh": "sinh", "GCD": "gcd", "Atan2": "Atan2"}[h], *args)
