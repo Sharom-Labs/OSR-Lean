@@ -177,10 +177,6 @@ integration.rubi_7_1_6_r9	real	The conditions say c^2 = -1, and a real square is
 integration.rubi_7_1_6_r9_nondegenerate	real	The conditions say c^2 = -1, and a real square is not negative.
 integration.rubi_7_1_6_r7	real	The conditions say c^2 = -1, and a real square is not negative.
 integration.rubi_7_1_6_r10	real	The conditions say c^2 = -1, and a real square is not negative.
-integration.rubi_7_3_1_r40	real	The integrand has a square root in a denominator, so it needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arctanh(1/(c*x)) needs c^2*x^2 > 1, and the conditions say d > 0.
-integration.source_7_3_4_r21	real	The integrand has a square root in a denominator, so it needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arctanh(c*x) needs c^2*x^2 < 1, and the conditions say d <= 0.
-integration.rubi_7_3_1_r106	real	The integrand has a square root in a denominator, so it needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arctanh(1/(c*x)) needs c^2*x^2 > 1, and the conditions say d > 0.
-integration.source_7_3_4_r87	real	The integrand has a square root in a denominator, so it needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arctanh(c*x) needs c^2*x^2 < 1, and the conditions say d <= 0.
 integration.release4173_7_3_4_r137	real	The integrand contains arctanh(c*x), which needs c^2*x^2 < 1, and arctanh(1/(c*x)), which needs c^2*x^2 > 1.
 integration.rubi_7_3_1_r146	real	The integrand contains arctanh(c*x), which needs c^2*x^2 < 1, and arctanh(1/(c*x)), which needs c^2*x^2 > 1.
 integration.rubi_7_3_1_r147	real	The integrand contains arctanh(c*x), which needs c^2*x^2 < 1, and arctanh(1/(c*x)), which needs c^2*x^2 > 1.
