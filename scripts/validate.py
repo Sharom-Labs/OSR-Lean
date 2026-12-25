@@ -25,6 +25,7 @@ is not JSON.
 """
 import hashlib
 import json
+import os
 import re
 import sys
 import time
@@ -100,7 +101,8 @@ def bad_operators(doc: dict) -> list[str]:
     return sorted(bad)
 
 
-VALIDATED = Path(__file__).resolve().parent.parent / ".lake" / "export-parts" / "validated.json"
+VALIDATED = Path(os.environ.get("OSR_EXPORT_STORE")
+                 or Path(__file__).resolve().parent.parent / ".lake" / "export-parts") / "validated.json"
 
 
 def symbols_of(rules: list) -> list[str]:

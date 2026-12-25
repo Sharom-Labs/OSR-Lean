@@ -17,8 +17,9 @@ hash of its content.  A part is used only if both match now; otherwise it is wri
 Lake wrote next to each compiled file: the hashes of its content (never its time).  A module whose compiled files
 are newer than Lake's record, or have no record, is hashed here, and its parts are written again.
 
-Every key has the exporter's code (sources, compiled code, and all modules it imports), the toolchain, the
-manifest, and for every module of another package that OSR imports the hashes in Lake's record of it.  And:
+Every key has the exporter's code (sources, compiled code, and all modules it imports), the toolchain, and the
+manifest.  "All it imports" ends at the modules of other packages: a module's key has the hashes in Lake's record of
+those that it imports.  And:
 
 * rules: the section's rows, the compiled files of the module that declares each rule, and of all it imports;
 * status: the section's rows in all tables; the compiled files of the section's modules, and of every module that
@@ -50,7 +51,9 @@ import aggregate
 
 ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / ".lake" / "build" / "lib" / "lean"
-STORE = ROOT / ".lake" / "export-parts"
+# `OSR_EXPORT_STORE` names another folder.  With an empty one, nothing that was stored before is used: so are changes
+# exported that may not leave anything for later exports.
+STORE = Path(os.environ.get("OSR_EXPORT_STORE") or ROOT / ".lake" / "export-parts").resolve()
 
 # Written in place of the source digest, of the same length.
 DIGEST_MARK = "@@SOURCE_DIGEST@@".ljust(64, "_")
@@ -355,7 +358,7 @@ class Plan:
                     self.external[x] = external_key(x)
         self.library = sorted(self.name_keys)
         self.stale_names.sort()
-        self.code = digest(code, sorted(f"{m} {k}" for m, k in self.external.items()))
+        self.code = code
         self.imports = imports
         # Where the rules, the heads, and the names that discovery looks for are declared.
         self.places: dict[str, list[str]] = {}
@@ -387,7 +390,8 @@ class Plan:
                     continue
                 c = self.compiled[x]
                 self.closure[x] = digest(x, c.public if lemmas_only(x) and x not in meanings else c.full, imports[x],
-                                         [self.closure[i] for i in inner])
+                                         [self.closure[i] for i in inner],
+                                         [self.external[i] for i in imports[x] if i not in imports])
                 stack.pop()
         self.engine = digest(self.code, self.closure["OSRExport.Integration"])
         self.keys = {"names": "names",

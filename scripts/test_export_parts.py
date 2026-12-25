@@ -260,7 +260,9 @@ def main(argv: list[str]) -> int:
 
     proofs = "OSR/Rubi/C6/S6_1_10/Proofs.lean"
     six = "OSR.Rubi.C6.S6_1_10.Stated"
+    # It also imports a module of Mathlib that nothing else imports.
     edit(proofs, "antiderivRecHoldsF_self (by decide)", "id (antiderivRecHoldsF_self (by decide))")
+    edit(proofs, "\npublic import ", "\npublic import Mathlib.Combinatorics.Pigeonhole\npublic import ")
     build()
     compare("a proof changed", {f"status/{six}"})
 

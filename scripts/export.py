@@ -22,6 +22,8 @@ rest runs in Lean's interpreter, since compiling it would mean compiling Mathlib
 `--interpreted` interprets `OSRText` too, with every part written anew: slower, with the same result
 (`just determinism` compares the two).
 `OSR_SOURCE_DIGEST`, if set, replaces the digest of `scripts/source-digest.sh`.
+`OSR_EXPORT_STORE`, if set, is the folder for the parts, in place of `.lake/export-parts`; an empty folder gives a full
+export.  Lean writes only under `new` in it, which it gets as `OSR_OUT_DIR`.
 
 While Lean starts for a whole export, a few threads read the compiled files of every package into the file cache:
 the exporter imports nearly all of them, and right after a build, with little free memory,
@@ -139,7 +141,8 @@ class Exporter:
         if script.count(whole) != 1:
             raise SystemExit("export: scripts/Export.lean does not begin with its import of the library")
         script = script.replace(whole, "".join(f"import {m}\n" for m in sorted(modules)))
-        env = {**os.environ, "OSR_EXPORT_REQUEST": str(request), "OSR_SOURCE_DIGEST": export_parts.DIGEST_MARK}
+        env = {**os.environ, "OSR_EXPORT_REQUEST": str(request), "OSR_OUT_DIR": str(self.new),
+               "OSR_SOURCE_DIGEST": export_parts.DIGEST_MARK}
         command = ["lake", "env", "lean", *self.native, "--stdin"]
         if path := lean_path():
             env["LEAN_PATH"] = path
