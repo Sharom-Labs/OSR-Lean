@@ -15,6 +15,7 @@ counterexample, and refuses
 * a counterexample without a docstring, or with a blank one;
 * a `Holds` theorem of a rule that is not v1;
 * a layout row whose declaration has another identifier;
+* a head list with a meaning that is not declared in `OSR/Heads`;
 * a theorem named as "no interval is left out" that says less, or without a proof of the rule.
 
 A rule that leaves out an interval over ℝ is accepted, and is not marked as leaving out none.
@@ -80,11 +81,29 @@ unsafe def tests : MetaM Unit := do
   mustFail (row "test.vacuous" `vacuous) "not v1"
   mustFail (row "test.excluded" `excluded) "not v1"
   mustFail { row "test.good" `good with noInstance := [.real] } "no instance"
+  mustFail (row "test.own_head" `ownHead) "is not a declaration of OSR/Heads"
   mustFail (row "test.other_id" `good) "has the identifier test.good"
   mustFail { row "test.good" `good with theorems := [`OSRTest.Discovery.Fix.good_v3_real] }
     "not a proof name"
 
 #eval tests
+
+/-- The exponents inside heads that need not be integers, for a rule with this integrand and these conditions. -/
+def exponents (body : OSR.Expr) (conditions : List OSR.Cond) : List OSR.Expr :=
+  otherExponentsInHeads { Fix.good with body, conditions }
+
+/-- `D[x ^ p, x]`. -/
+def slope (p : OSR.Expr) : OSR.Expr := .bind ⟨"calculus1", "diff"⟩ "x" (.args [.pow (.var "x") p]) .nil
+
+#guard exponents (slope (.int 2)) [] == []
+#guard exponents (slope (.var "n")) [] == [.var "n"]
+#guard exponents (slope (.var "n")) [.nint (.var "n")] == [.var "n"]
+#guard exponents (slope (.var "n")) [.int (.var "n")] == []
+#guard exponents (slope (.app2 .add (.var "n") (.int (-1)))) [.int (.var "n")] == []
+#guard exponents (slope (.app2 .div (.int 1) (.int 2))) [] == [.app2 .div (.int 1) (.int 2)]
+#guard exponents (.pow (.var "x") (.var "p")) [] == []
+#guard exponents (.var "x") [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [.pow (.var "x") (.var "p")]) .nil] == [.var "p"]
+#guard exponents (.var "x") [.or (.eq (slope (.var "p")) (.int 0)) (.int (.var "q"))] == [.var "p"]
 
 /-- The notes file: shared texts, literal texts, and its errors. -/
 def notesOf (text : String) : Except String (List String) :=

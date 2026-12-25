@@ -35,7 +35,8 @@ listed there must be one of them).  For each candidate that exists:
 4. a counterexample has a non-empty docstring, which is its finding;
 5. a rule that is not v1 (`CRule.isV1 = false`) has no `Holds`/`HoldsF` theorem or
    counterexample: those statements are vacuous (or meaningless) under the v1 interpretation;
-6. the head list `<decl>.heads` names exactly the rule's head symbols;
+6. the head list `<decl>.heads` names exactly the rule's head symbols, by declarations of `OSR/Heads`, and a
+   rule proved with fractional powers has only integer exponents inside heads, in its conditions and its integrand;
 7. a rule has no theorem in a domain where it has no instance (`data/no-instance.tsv`);
 8. a rule is listed in `data/no-common-domain.tsv` exactly if `<decl>_no_common_real_domain` exists,
    with the type `OSR.Calculus.CRule.NoCommonRealDomain <heads> <decl>` (`<heads>` is `<decl>.heads`, or
@@ -395,8 +396,52 @@ def noCommonDomainType (decl : Name) (isV1 : Bool) : Lean.Expr :=
     else mkConst (decl ++ `heads)
   mkApp2 (mkConst ``OSR.Calculus.CRule.NoCommonRealDomain) heads (mkConst decl)
 
+/-! ### Powers inside a head
+
+The functions of `x` that a binder or a predicate head is applied to are read with integer powers under
+every semantics, `fractional_powers/1` too (`OSR.FractionalPower.evalF` passes `evalBodies`, and `CondF`
+passes `evalFns`).  A power there whose exponent need not be an integer would have no value, and a proof
+with fractional powers would not say what it seems to.  In a result, an exponent can be an integer for a
+reason that the statement does not show, such as the index of a sum, so only conditions and integrands
+are checked. -/
+
+/-- The terms that the conditions say are integers. -/
+def integerTerms (cs : List Cond) : List OSR.Expr :=
+  cs.filterMap fun | .int a => some a | _ => none
+
+/-- `e` is an integer by its form, if the terms `known` are. -/
+def isIntegerTerm (known : List OSR.Expr) (e : OSR.Expr) : Bool :=
+  known.contains e || match e with
+    | .int _ => true
+    | .app1 .neg a => isIntegerTerm known a
+    | .app2 .add a b | .app2 .sub a b | .app2 .mul a b => isIntegerTerm known a && isIntegerTerm known b
+    | .pow a (.int n) => 0 ≤ n && isIntegerTerm known a
+    | _ => false
+
+/-- The exponents in `e` that need not be integers: all of them if `inside`, and otherwise only those in
+functions that a binder is applied to. -/
+def otherExponents (known : List OSR.Expr) (inside : Bool) : OSR.Expr → List OSR.Expr
+  | .pow a p => (if inside && !isIntegerTerm known p then [p] else []) ++
+      otherExponents known inside a ++ otherExponents known inside p
+  | .app1 _ a | .head _ a | .fn _ a => otherExponents known inside a
+  | .app2 _ a b | .cons a b => otherExponents known inside a ++ otherExponents known inside b
+  | .bind _ _ b a => otherExponents known true b ++ otherExponents known inside a
+  | .var _ | .int _ | .const _ | .nil => []
+
+def otherExponentsOfCond (known : List OSR.Expr) : Cond → List OSR.Expr
+  | .ne a b | .gt a b | .eq a b | .ge a b => otherExponents known false a ++ otherExponents known false b
+  | .int a | .nint a | .rat a | .nrat a | .defined a => otherExponents known false a
+  | .or c d => otherExponentsOfCond known c ++ otherExponentsOfCond known d
+  | .pred _ _ b a => otherExponents known true b ++ otherExponents known false a
+
+/-- The exponents inside heads, in the conditions and the integrand of a rule, that need not be integers. -/
+def otherExponentsInHeads (rule : Calculus.CRule) : List OSR.Expr :=
+  let known := integerTerms rule.conditions
+  otherExponents known false rule.body ++ rule.conditions.flatMap (otherExponentsOfCond known)
+
 /-- The domains where one of the rule's heads (`<decl>.heads`) has no meaning.  The list must name
-exactly the rule's head symbols. -/
+exactly the rule's head symbols, and each of its entries is a declaration of `OSR/Heads`, so that a symbol
+has the one meaning that the symbol table gives. -/
 def headlessDomains (row : Row) (rule : Calculus.CRule) : MetaM (List Domain) := do
   let syms := rule.headSymbols
   if syms.isEmpty then return []
@@ -409,6 +454,9 @@ def headlessDomains (row : Row) (rule : Calculus.CRule) : MetaM (List Domain) :=
     l ← whnf (l.getArg! 2)
   unless l.isAppOf ``List.nil && heads.size == syms.length do
     throwError "{row.id}: {decl} does not list the {syms.length} head symbols of the rule"
+  for h in heads do
+    unless h.isConst && ((moduleOf (← getEnv) h.constName!).any (`OSR.Heads).isPrefixOf) do
+      throwError "{row.id}: {decl} lists {h}, which is not a declaration of OSR/Heads"
   for s in syms do
     let e := mkApp2 (mkConst ``OMSymbol.mk) (mkStrLit s.cd) (mkStrLit s.name)
     unless ← heads.anyM fun h => isDefEq (mkApp (mkConst ``HeadSem.sym) h) e do
@@ -444,6 +492,10 @@ unsafe def locateRow (row : Row) : MetaM Discovered := do
   for (c, thm) in names do
     if env.contains thm then
       found := found.push (← locateCandidate row isV1 c thm)
+  if found.any fun f => f.claim.kind == .holdsF || f.claim.kind == .holdsFX then
+    if let p :: _ := otherExponentsInHeads rule then
+      throwError "{row.id}: a head is applied to a function with the exponent {repr p}, which the conditions \
+        do not declare to be an integer; inside a head, powers have integer exponents only"
   -- A statement and its negation cannot both be proved with the standard axioms; refuse it
   -- anyway rather than export a contradiction.
   for f in found do
