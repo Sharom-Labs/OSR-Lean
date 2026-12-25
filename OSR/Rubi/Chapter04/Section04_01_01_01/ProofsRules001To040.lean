@@ -5,15 +5,19 @@ public import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules026To050ByReducti
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.RealCounterexample
+import OSR.FractionalPower.WithExt
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter04.Section04_01_01_01.RuleLemmas
 import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.IsolatedCutPoints
 import OSR.Toolkit.MonomialCarry
+import OSR.Toolkit.PiecewiseLinearRoots
 import OSR.Toolkit.SubstitutionRule
 import OSR.Toolkit.Trigonometric
 import OSR.Toolkit.TrigonometricValues
+import OSR.Toolkit.VariesQuadratic
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
@@ -1487,5 +1491,208 @@ theorem rubi04_01_01_01Rule028OneOverLinearInSinClosedForm_holds_real : rubi04_0
   · show _ = _
     simp only [FieldInterpretation.real]
     ring
+
+set_option maxHeartbeats 900000 in
+/-- The argument of that `arctan` varies. -/
+private theorem varies_arctan_sine_sum {E : HeadInterpretation ℂ} {a b c d s t : ℂ} (d0 : d ≠ 0) (b0 : b ≠ 0) (A0 : a + s ≠ 0)
+    (hD : ∀ᶠ v in 𝓝 t, a + s + b * Complex.sin (c + d * v) ≠ 0) :
+    HasNonzeroDerivativeNear t fun v => 1 + (b * Complex.cos (c + d * v) *
+      (a + s + b * Complex.sin (c + d * v))⁻¹) ^ 2 := by
+  have L := InterpretationLaws.complexWithHeads E
+  have hw : ∀ v : ℂ, a + s + b * Complex.sin (c + d * v) ≠ 0 →
+      HasDerivAt (fun v => b * Complex.cos (c + d * v) *
+        (a + s + b * Complex.sin (c + d * v))⁻¹)
+        (-(d * b) * (b + (a + s) * Complex.sin (c + d * v)) *
+          ((a + s + b * Complex.sin (c + d * v)) ^ 2)⁻¹) v := by
+    intro v D0
+    have hl : HasDerivAt (fun v : ℂ => c + d * v) d v := (((hasDerivAt_id' v).const_mul d).const_add c).congr_deriv (mul_one d)
+    have hS := (Complex.hasDerivAt_sin (c + d * v)).comp v hl
+    have hC := (Complex.hasDerivAt_cos (c + d * v)).comp v hl
+    refine ((hC.const_mul b).mul (((hS.const_mul b).const_add (a + s)).fun_inv D0)).congr_deriv ?_
+    have h := Complex.sin_sq_add_cos_sq (c + d * v)
+    simp only [Function.comp_apply]
+    change a + s + b * Complex.sin (c + d * v) ≠ 0 at D0
+    generalize Complex.sin (c + d * v) = S at *
+    generalize Complex.cos (c + d * v) = C at *
+    linear_combination (norm := (field_simp; ring)) (-(d * b ^ 2) / (a + s + b * S) ^ 2) * h
+  refine hasNonzeroDerivativeNear_one_add_sq ⟨fun v => -(d * b) * (b + (a + s) * Complex.sin (c + d * v)) * ((a + s + b * Complex.sin (c + d * v)) ^ 2)⁻¹, ?_⟩ (hD.mono fun v hv => (hw v hv).differentiableAt)
+  filter_upwards [nhdsWithin_le_nhds hD, L.fn.eventually_add_mul_sin_linear_ne_zero b c A0 d0 t] with v hv h
+  exact ⟨hw v hv, mul_ne_zero (mul_ne_zero (neg_ne_zero.2 (mul_ne_zero d0 b0)) h) (inv_ne_zero (pow_ne_zero 2 hv))⟩
+/-- RUBI 4.1.1.1 #30, off the branch cuts of the arctangent -/
+def rubi04_01_01_01Rule027OneOverLinearInSinClosedFormAwayFromBranchCuts : CalculusRule := { rubi04_01_01_01Rule027OneOverLinearInSinClosedForm with
+  id := "integration.rubi04_01_01_01Rule027OneOverLinearInSinClosedFormAwayFromBranchCuts"
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .root (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 2))) (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.int (-1)))) (.int 2)))]
+  description := "RUBI 4.1.1.1 #30, off the branch cuts of the arctangent" }
+
+noncomputable def rubi04_01_01_01Rule027OneOverLinearInSinClosedFormAwayFromBranchCuts.heads : List HeadSemantics := []
+
+set_option maxHeartbeats 1000000 in
+theorem rubi04_01_01_01Rule027OneOverLinearInSinClosedFormAwayFromBranchCuts_branch_cuts_thin_complex (E : HeadInterpretation ℂ) :
+    BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x" rubi04_01_01_01Rule027OneOverLinearInSinClosedFormAwayFromBranchCuts.conditions rubi04_01_01_01Rule027OneOverLinearInSinClosedFormAwayFromBranchCuts.body rubi04_01_01_01Rule027OneOverLinearInSinClosedFormAwayFromBranchCuts.offCutComplex := by
+  have L := InterpretationLaws.complexWithHeads E
+  refine branchCutsAreThin_of_varying_bases_away_from_isolated_zeros (fun env v => env "a" + (FieldInterpretation.complex.withHeadInterpretation E).root (env "a" ^ 2 + -1 * env "b" ^ 2) 2 +
+    env "b" * (FieldInterpretation.complex.withHeadInterpretation E).sin (env "c" + env "d" * v)) (fun env hc t _ => ?_) fun env hc t h0 hF e he => ?_
+  · simp only [rubi04_01_01_01Rule027OneOverLinearInSinClosedFormAwayFromBranchCuts] at hc
+    slope_values [rubi04_01_01_01Rule027OneOverLinearInSinClosedForm] at hc
+    exact L.fn.eventually_add_mul_sin_linear_ne_zero _ _ (by tauto) (by tauto) t
+  simp only [rubi04_01_01_01Rule027OneOverLinearInSinClosedFormAwayFromBranchCuts] at hc hF
+  slope_values [rubi04_01_01_01Rule027OneOverLinearInSinClosedForm] at hc hF
+  simp only [rubi04_01_01_01Rule027OneOverLinearInSinClosedFormAwayFromBranchCuts, List.mem_cons, List.not_mem_nil, or_false] at he
+  obtain rfl := he
+  have d0 : env "d" ≠ 0 := by tauto
+  have b0 : env "b" ≠ 0 := by tauto
+  have hr : (FieldInterpretation.complex.withHeadInterpretation E).rootDefined (env "a" ^ 2 + -1 * env "b" ^ 2) 2 := by
+    have hp : 0 < (env "a" ^ 2 + -1 * env "b" ^ 2).re := by
+      have := hc.1
+      simp_all [FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation]
+    exact ⟨intValue?_ofNat 2, .inl (.inl hp)⟩
+  have hq := L.root_sq _ hr
+  have A0 : env "a" + (FieldInterpretation.complex.withHeadInterpretation E).root (env "a" ^ 2 + -1 * env "b" ^ 2) 2 ≠ 0 := by
+    intro hh
+    apply b0
+    suffices h : (env "b") ^ 2 = 0 from (pow_eq_zero_iff two_ne_zero).1 h
+    linear_combination (env "a" - ((FieldInterpretation.complex.withHeadInterpretation E).root (env "a" ^ 2 + -1 * env "b" ^ 2) 2)) * hh + hq
+  have hD : ∀ᶠ v in 𝓝 t, env "a" + (FieldInterpretation.complex.withHeadInterpretation E).root (env "a" ^ 2 + -1 * env "b" ^ 2) 2 +
+      env "b" * (FieldInterpretation.complex.withHeadInterpretation E).sin (env "c" + env "d" * v) ≠ 0 := by
+    refine ContinuousAt.eventually_ne ?_ h0
+    change ContinuousAt (fun v : ℂ => _ + env "b" * Complex.sin (env "c" + env "d" * v)) t
+    fun_prop
+  exact ⟨hD.mono fun v hv => by
+      slope_values [rubi04_01_01_01Rule027OneOverLinearInSinClosedFormAwayFromBranchCuts]
+      simp_all,
+    (varies_arctan_sine_sum (E := E) (s := (FieldInterpretation.complex.withHeadInterpretation E).root (env "a" ^ 2 + -1 * env "b" ^ 2) 2) d0 b0 A0 hD).congr
+      fun v => by slope_values [rubi04_01_01_01Rule027OneOverLinearInSinClosedFormAwayFromBranchCuts]; simp only [neg_mul, one_mul]; rfl⟩
+
+set_option maxHeartbeats 600000 in
+/-- Instance: `a = 2`, `b = d = 1`, `c = 0`, near `x = 0`. -/
+theorem rubi04_01_01_01Rule027OneOverLinearInSinClosedFormAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule027OneOverLinearInSinClosedFormAwayFromBranchCuts.heads rubi04_01_01_01Rule027OneOverLinearInSinClosedFormAwayFromBranchCuts .complex := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi04_01_01_01Rule027OneOverLinearInSinClosedFormAwayFromBranchCuts.heads], fun E hE => ⟨rubi04_01_01_01Rule027OneOverLinearInSinClosedFormAwayFromBranchCuts_branch_cuts_thin_complex E, ?_⟩⟩
+  change AntiderivativeHoldsForAllExponents _ _ "x" rubi04_01_01_01Rule027OneOverLinearInSinClosedFormAwayFromBranchCuts.conditions (undefinedOnBranchCutsOf rubi04_01_01_01Rule027OneOverLinearInSinClosedFormAwayFromBranchCuts.body rubi04_01_01_01Rule027OneOverLinearInSinClosedFormAwayFromBranchCuts.offCutComplex) rubi04_01_01_01Rule027OneOverLinearInSinClosedFormAwayFromBranchCuts.result
+  intro env hcs t hF'
+  have hF := hF'.mono fun v h => ((definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 h).1
+  have hC := hF'.mono fun v h => ((definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 h).2
+  rw [evalWithPowers_undefinedOnBranchCutsOf]
+  clear hF'
+  have K := PowerDerivativeLaws.complexWithHeads E
+  have L := InterpretationLaws.complexWithHeads E
+  simp [rubi04_01_01_01Rule027OneOverLinearInSinClosedFormAwayFromBranchCuts, rubi04_01_01_01Rule027OneOverLinearInSinClosedForm, DefinedWithPowers, evalWithPowers, evalArgumentsWithPowers, DefinedArgumentsWithPowers, ConditionHoldsWithPowers, K.pow_neg_one, K.pow_two] at hcs hF hC ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
+  obtain ⟨hp', -, b0, d0⟩ := hcs
+  have hp : 0 < (a ^ 2 + -b ^ 2).re := by
+    simp only [FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, Complex.zero_re] at hp'
+    exact hp'.2.2
+  have hr : (FieldInterpretation.complex.withHeadInterpretation E).rootDefined (a ^ 2 + -b ^ 2) 2 := ⟨intValue?_ofNat 2, .inl (.inl hp)⟩
+  have hq : (FieldInterpretation.complex.withHeadInterpretation E).root (a ^ 2 + -b ^ 2) 2 ^ 2 = a ^ 2 - b ^ 2 := by rw [L.root_sq _ hr]; ring
+  have r0 : a ^ 2 + -b ^ 2 ≠ 0 := fun h => by simp [h] at hp
+  generalize (FieldInterpretation.complex.withHeadInterpretation E).root (a ^ 2 + -b ^ 2) 2 = s at *
+  have s0 : s ≠ 0 := fun h => r0 (by rw [h] at hq; linear_combination -hq)
+  have A0 : a + s ≠ 0 := fun h => b0 (pow_eq_zero_iff two_ne_zero |>.1 (show b ^ 2 = 0 by linear_combination (a - s) * h + hq))
+  have hC1 : ∀ᶠ v in 𝓝 t, a + s + b * (FieldInterpretation.complex.withHeadInterpretation E).sin (c + d * v) ≠ 0 ∧
+      1 + (b * (FieldInterpretation.complex.withHeadInterpretation E).cos (c + d * v) * (a + s + b * (FieldInterpretation.complex.withHeadInterpretation E).sin (c + d * v))⁻¹) ^ 2 ∈ Complex.slitPlane := by
+    filter_upwards [hC.1.2, hC.2] with v h1 h2
+    exact ⟨h1.elim id (L.pow.ne_zero _ _), by simpa using h2⟩
+  have hD0 := hC1.mono fun v h => h.1
+  have B0 : a + b * (FieldInterpretation.complex.withHeadInterpretation E).sin (c + d * t) ≠ 0 := by
+    exact hF.self_of_nhds.elim id (L.pow.ne_zero _ _)
+  let z := b * Complex.cos (c + d * t) * (a + s + b * Complex.sin (c + d * t))⁻¹
+  have hZ : 1 + 1 * z ^ 2 ∈ Complex.slitPlane := by
+    rw [one_mul]
+    exact hC1.self_of_nhds.2
+  have D := (arctanDefined_and_hasDerivAt_complex E hZ).2
+  rw [one_mul] at D
+  have key := (hasDerivAt_arctan_sine_sum L.fn.sin L.fn.cos L.fn.sq (s := s) (by linear_combination hq) s0 d0 A0 hD0.self_of_nhds B0 D)
+  refine ⟨?_, (key.congr_of_eventuallyEq (.of_forall fun v => ?_))⟩
+  · refine ⟨⟨hr, .inl s0⟩, ⟨hr, .inl ⟨d0, s0⟩⟩, ⟨hr, hC1.mono fun _ hv => .inl hv.1⟩, ?_⟩
+    exact hC1.mono fun _ hv => hv.2
+  · show _ = _
+    simp only [mul_inv, inv_neg, mul_neg, neg_mul, mul_comm s⁻¹ d⁻¹]
+/-- RUBI 4.1.1.1 #31, off the branch cuts of the arctangent -/
+def rubi04_01_01_01Rule028OneOverLinearInSinClosedFormAwayFromBranchCuts : CalculusRule := { rubi04_01_01_01Rule028OneOverLinearInSinClosedForm with
+  id := "integration.rubi04_01_01_01Rule028OneOverLinearInSinClosedFormAwayFromBranchCuts"
+  offCutComplex := [(.app2 .add (.int 1) (.pow (.app2 .mul (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.int (-1)) (.app2 .root (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 2)))) (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.int (-1)))) (.int 2)))]
+  description := "RUBI 4.1.1.1 #31, off the branch cuts of the arctangent" }
+
+noncomputable def rubi04_01_01_01Rule028OneOverLinearInSinClosedFormAwayFromBranchCuts.heads : List HeadSemantics := []
+
+set_option maxHeartbeats 1000000 in
+theorem rubi04_01_01_01Rule028OneOverLinearInSinClosedFormAwayFromBranchCuts_branch_cuts_thin_complex (E : HeadInterpretation ℂ) :
+    BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x" rubi04_01_01_01Rule028OneOverLinearInSinClosedFormAwayFromBranchCuts.conditions rubi04_01_01_01Rule028OneOverLinearInSinClosedFormAwayFromBranchCuts.body rubi04_01_01_01Rule028OneOverLinearInSinClosedFormAwayFromBranchCuts.offCutComplex := by
+  have L := InterpretationLaws.complexWithHeads E
+  refine branchCutsAreThin_of_varying_bases_away_from_isolated_zeros (fun env v => env "a" + -(FieldInterpretation.complex.withHeadInterpretation E).root (env "a" ^ 2 + -1 * env "b" ^ 2) 2 +
+    env "b" * (FieldInterpretation.complex.withHeadInterpretation E).sin (env "c" + env "d" * v)) (fun env hc t _ => ?_) fun env hc t h0 hF e he => ?_
+  · simp only [rubi04_01_01_01Rule028OneOverLinearInSinClosedFormAwayFromBranchCuts] at hc
+    slope_values [rubi04_01_01_01Rule028OneOverLinearInSinClosedForm] at hc
+    exact L.fn.eventually_add_mul_sin_linear_ne_zero _ _ (by tauto) (by tauto) t
+  simp only [rubi04_01_01_01Rule028OneOverLinearInSinClosedFormAwayFromBranchCuts] at hc hF
+  slope_values [rubi04_01_01_01Rule028OneOverLinearInSinClosedForm] at hc hF
+  simp only [rubi04_01_01_01Rule028OneOverLinearInSinClosedFormAwayFromBranchCuts, List.mem_cons, List.not_mem_nil, or_false] at he
+  obtain rfl := he
+  have d0 : env "d" ≠ 0 := by tauto
+  have b0 : env "b" ≠ 0 := by tauto
+  have hr : (FieldInterpretation.complex.withHeadInterpretation E).rootDefined (env "a" ^ 2 + -1 * env "b" ^ 2) 2 := by
+    have hp : 0 < (env "a" ^ 2 + -1 * env "b" ^ 2).re := by
+      have := hc.1
+      simp_all [FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation]
+    exact ⟨intValue?_ofNat 2, .inl (.inl hp)⟩
+  have hq := L.root_sq _ hr
+  have A0 : env "a" + -(FieldInterpretation.complex.withHeadInterpretation E).root (env "a" ^ 2 + -1 * env "b" ^ 2) 2 ≠ 0 := by
+    intro hh
+    apply b0
+    suffices h : (env "b") ^ 2 = 0 from (pow_eq_zero_iff two_ne_zero).1 h
+    linear_combination (env "a" - (-(FieldInterpretation.complex.withHeadInterpretation E).root (env "a" ^ 2 + -1 * env "b" ^ 2) 2)) * hh + hq
+  have hD : ∀ᶠ v in 𝓝 t, env "a" + -(FieldInterpretation.complex.withHeadInterpretation E).root (env "a" ^ 2 + -1 * env "b" ^ 2) 2 +
+      env "b" * (FieldInterpretation.complex.withHeadInterpretation E).sin (env "c" + env "d" * v) ≠ 0 := by
+    refine ContinuousAt.eventually_ne ?_ h0
+    change ContinuousAt (fun v : ℂ => _ + env "b" * Complex.sin (env "c" + env "d" * v)) t
+    fun_prop
+  exact ⟨hD.mono fun v hv => by
+      slope_values [rubi04_01_01_01Rule028OneOverLinearInSinClosedFormAwayFromBranchCuts]
+      simp_all,
+    (varies_arctan_sine_sum (E := E) (s := -(FieldInterpretation.complex.withHeadInterpretation E).root (env "a" ^ 2 + -1 * env "b" ^ 2) 2) d0 b0 A0 hD).congr
+      fun v => by slope_values [rubi04_01_01_01Rule028OneOverLinearInSinClosedFormAwayFromBranchCuts]; simp only [neg_mul, one_mul]; rfl⟩
+
+set_option maxHeartbeats 600000 in
+/-- Instance: `a = −2`, `b = d = 1`, `c = 0`, near `x = 0`. -/
+theorem rubi04_01_01_01Rule028OneOverLinearInSinClosedFormAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule028OneOverLinearInSinClosedFormAwayFromBranchCuts.heads rubi04_01_01_01Rule028OneOverLinearInSinClosedFormAwayFromBranchCuts .complex := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi04_01_01_01Rule028OneOverLinearInSinClosedFormAwayFromBranchCuts.heads], fun E hE => ⟨rubi04_01_01_01Rule028OneOverLinearInSinClosedFormAwayFromBranchCuts_branch_cuts_thin_complex E, ?_⟩⟩
+  change AntiderivativeHoldsForAllExponents _ _ "x" rubi04_01_01_01Rule028OneOverLinearInSinClosedFormAwayFromBranchCuts.conditions (undefinedOnBranchCutsOf rubi04_01_01_01Rule028OneOverLinearInSinClosedFormAwayFromBranchCuts.body rubi04_01_01_01Rule028OneOverLinearInSinClosedFormAwayFromBranchCuts.offCutComplex) rubi04_01_01_01Rule028OneOverLinearInSinClosedFormAwayFromBranchCuts.result
+  intro env hcs t hF'
+  have hF := hF'.mono fun v h => ((definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 h).1
+  have hC := hF'.mono fun v h => ((definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 h).2
+  rw [evalWithPowers_undefinedOnBranchCutsOf]
+  clear hF'
+  have K := PowerDerivativeLaws.complexWithHeads E
+  have L := InterpretationLaws.complexWithHeads E
+  simp [rubi04_01_01_01Rule028OneOverLinearInSinClosedFormAwayFromBranchCuts, rubi04_01_01_01Rule028OneOverLinearInSinClosedForm, DefinedWithPowers, evalWithPowers, evalArgumentsWithPowers, DefinedArgumentsWithPowers, ConditionHoldsWithPowers, K.pow_neg_one, K.pow_two] at hcs hF hC ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
+  obtain ⟨hp', -, b0, d0⟩ := hcs
+  have hp : 0 < (a ^ 2 + -b ^ 2).re := by
+    simp only [FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, Complex.zero_re] at hp'
+    exact hp'.2.2
+  have hr : (FieldInterpretation.complex.withHeadInterpretation E).rootDefined (a ^ 2 + -b ^ 2) 2 := ⟨intValue?_ofNat 2, .inl (.inl hp)⟩
+  have hq : (FieldInterpretation.complex.withHeadInterpretation E).root (a ^ 2 + -b ^ 2) 2 ^ 2 = a ^ 2 - b ^ 2 := by rw [L.root_sq _ hr]; ring
+  have r0 : a ^ 2 + -b ^ 2 ≠ 0 := fun h => by simp [h] at hp
+  generalize (FieldInterpretation.complex.withHeadInterpretation E).root (a ^ 2 + -b ^ 2) 2 = s at *
+  have s0 : s ≠ 0 := fun h => r0 (by rw [h] at hq; linear_combination -hq)
+  have A0 : a + -s ≠ 0 := fun h => b0 (pow_eq_zero_iff two_ne_zero |>.1 (show b ^ 2 = 0 by linear_combination (a + s) * h + hq))
+  have hC1 : ∀ᶠ v in 𝓝 t, a + -s + b * (FieldInterpretation.complex.withHeadInterpretation E).sin (c + d * v) ≠ 0 ∧
+      1 + (b * (FieldInterpretation.complex.withHeadInterpretation E).cos (c + d * v) * (a + -s + b * (FieldInterpretation.complex.withHeadInterpretation E).sin (c + d * v))⁻¹) ^ 2 ∈ Complex.slitPlane := by
+    filter_upwards [hC.1.2, hC.2] with v h1 h2
+    exact ⟨h1.elim id (L.pow.ne_zero _ _), by simpa using h2⟩
+  have hD0 := hC1.mono fun v h => h.1
+  have B0 : a + b * (FieldInterpretation.complex.withHeadInterpretation E).sin (c + d * t) ≠ 0 := by
+    exact hF.self_of_nhds.elim id (L.pow.ne_zero _ _)
+  let z := b * Complex.cos (c + d * t) * (a + -s + b * Complex.sin (c + d * t))⁻¹
+  have hZ : 1 + 1 * z ^ 2 ∈ Complex.slitPlane := by
+    rw [one_mul]
+    exact hC1.self_of_nhds.2
+  have D := (arctanDefined_and_hasDerivAt_complex E hZ).2
+  rw [one_mul] at D
+  have key := (hasDerivAt_arctan_sine_sum L.fn.sin L.fn.cos L.fn.sq (s := -s) (by linear_combination hq) (neg_ne_zero.2 s0) d0 A0 hD0.self_of_nhds B0 D)
+  refine ⟨?_, (key.congr_of_eventuallyEq (.of_forall fun v => ?_))⟩
+  · refine ⟨⟨hr, .inl s0⟩, ⟨hr, .inl ⟨d0, s0⟩⟩, ⟨hr, hC1.mono fun _ hv => .inl hv.1⟩, ?_⟩
+    exact hC1.mono fun _ hv => hv.2
+  · show _ = _
+    simp only [mul_inv, inv_neg, mul_neg, neg_mul, mul_comm s⁻¹ d⁻¹]
 
 end OSR.Rubi
