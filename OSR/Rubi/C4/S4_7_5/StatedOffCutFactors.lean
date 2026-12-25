@@ -1,6 +1,8 @@
 module
 
 public import OSR.HeadSemantics
+public import OSR.Heads.Comparison
+public import OSR.Heads.Nonconstant
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.Stated.Common

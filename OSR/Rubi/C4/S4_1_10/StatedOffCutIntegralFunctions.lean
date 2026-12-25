@@ -1,6 +1,9 @@
 module
 
 public import OSR.HeadSemantics
+public import OSR.Heads.CosIntegral
+public import OSR.Heads.CoshIntegral
+public import OSR.Heads.ImaginaryUnit
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.Stated.Common

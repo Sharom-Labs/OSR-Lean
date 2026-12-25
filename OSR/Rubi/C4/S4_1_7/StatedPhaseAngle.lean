@@ -1,6 +1,7 @@
 module
 
 public import OSR.HeadSemantics
+public import OSR.Heads.Atan2
 public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.Stated.Common
