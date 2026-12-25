@@ -320,15 +320,7 @@ def rule16 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "g") (.app2 .mul (.var "h") (.pow (.var "x") (.var "n")))) (.var "p")) (.app2 .add (.app2 .add (.app2 .add (.app2 .mul (.pow (.var "d") (.int 2)) (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.app2 .mul (.var "b") (.var "d")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "e")))) (.pow (.var "f") (.int 2)))) (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.app2 .mul (.app2 .mul (.int 2) (.var "d")) (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "f") (.int 2))))) (.var "x"))) (.app2 .mul (.var "e") (.pow (.var "x") (.int 2))))) (.pow (.pow (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.int (-2)) (.var "d")) (.var "e")) (.app2 .mul (.var "b") (.pow (.var "f") (.int 2)))) (.app2 .mul (.app2 .mul (.int 2) (.var "e")) (.var "x"))) (.int 2)) (.int (-1)))))]
   substs := [("I1", (.app2 .add (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .mul (.var "f") (.app2 .root (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.int 2)))))]
   independent := ["a", "b", "c", "d", "e", "f", "g", "h", "n", "p"]
-  conditions := [.eq (.app2 .add (.pow (.var "e") (.int 2)) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.pow (.var "f") (.int 2)))) (.int 0),
-    .int (.var "p"),
-    .ne (.var "h") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "f") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "p") (.int 0)]
+  conditions := [.eq (.app2 .add (.pow (.var "e") (.int 2)) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.pow (.var "f") (.int 2)))) (.int 0), .ne (.var "f") (.int 0), .ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0)]
   priority := 19006
   description := "RUBI 1.3.3 #9"
   provenance := Toolkit.Statements.Helpers.integrationRec194_migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:9" "1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions.m#9"
@@ -342,18 +334,7 @@ def rule22 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "n")) (.pow (.app2 .add (.app2 .add (.app2 .add (.pow (.var "d") (.int 2)) (.app2 .mul (.var "a") (.pow (.var "f") (.int 2)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.var "d")) (.var "x"))) (.pow (.var "x") (.int 2))) (.app2 .add (.app2 .mul (.int 2) (.var "m")) (.int 1)))) (.pow (.pow (.app2 .add (.app2 .mul (.int (-1)) (.var "d")) (.var "x")) (.app2 .mul (.int 2) (.app2 .add (.var "m") (.int 1)))) (.int (-1)))))]
   substs := [("I1", (.app2 .add (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .mul (.var "f") (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.int 2)))))]
   independent := ["a", "c", "d", "e", "f", "g", "i", "n", "m"]
-  conditions := [.eq (.app2 .add (.pow (.var "e") (.int 2)) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.pow (.var "f") (.int 2)))) (.int 0),
-    .eq (.app2 .add (.app2 .mul (.var "c") (.var "g")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "i"))) (.int 0),
-    .int (.app2 .mul (.int 2) (.var "m")),
-    .or (.int (.var "m")) (.gt (.app2 .mul (.var "i") (.pow (.var "c") (.int (-1)))) (.int 0)),
-    .ne (.var "g") (.int 0),
-    .ne (.var "i") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "f") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "n") (.int 0)]
+  conditions := [.eq (.app2 .add (.pow (.var "e") (.int 2)) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.pow (.var "f") (.int 2)))) (.int 0), .eq (.app2 .add (.app2 .mul (.var "c") (.var "g")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "i"))) (.int 0), .int (.app2 .mul (.int 2) (.var "m")), .or (.int (.var "m")) (.gt (.app2 .mul (.var "i") (.pow (.var "c") (.int (-1)))) (.int 0)), .ne (.var "f") (.int 0), .ne (.var "a") (.int 0), .ne (.var "c") (.int 0)]
   priority := 19007
   description := "RUBI 1.3.3 #15"
   provenance := Toolkit.Statements.Helpers.integrationRec194_migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:15" "1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions.m#15"
@@ -367,19 +348,7 @@ def rule21 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "n")) (.pow (.app2 .add (.app2 .add (.app2 .add (.app2 .mul (.pow (.var "d") (.int 2)) (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.app2 .mul (.var "b") (.var "d")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "e")))) (.pow (.var "f") (.int 2)))) (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.app2 .mul (.app2 .mul (.int 2) (.var "d")) (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "f") (.int 2))))) (.var "x"))) (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.app2 .add (.app2 .mul (.int 2) (.var "m")) (.int 1)))) (.pow (.pow (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.int (-2)) (.var "d")) (.var "e")) (.app2 .mul (.var "b") (.pow (.var "f") (.int 2)))) (.app2 .mul (.app2 .mul (.int 2) (.var "e")) (.var "x"))) (.app2 .mul (.int 2) (.app2 .add (.var "m") (.int 1)))) (.int (-1)))))]
   substs := [("I1", (.app2 .add (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .mul (.var "f") (.app2 .root (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.int 2)))))]
   independent := ["a", "b", "c", "d", "e", "f", "g", "h", "i", "n", "m"]
-  conditions := [.eq (.app2 .add (.pow (.var "e") (.int 2)) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.pow (.var "f") (.int 2)))) (.int 0),
-    .eq (.app2 .add (.app2 .mul (.var "c") (.var "g")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "i"))) (.int 0),
-    .eq (.app2 .add (.app2 .mul (.var "c") (.var "h")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "i"))) (.int 0),
-    .int (.app2 .mul (.int 2) (.var "m")),
-    .or (.int (.var "m")) (.gt (.app2 .mul (.var "i") (.pow (.var "c") (.int (-1)))) (.int 0)),
-    .ne (.var "h") (.int 0),
-    .ne (.var "i") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "f") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "n") (.int 0)]
+  conditions := [.eq (.app2 .add (.pow (.var "e") (.int 2)) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.pow (.var "f") (.int 2)))) (.int 0), .eq (.app2 .add (.app2 .mul (.var "c") (.var "g")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "i"))) (.int 0), .eq (.app2 .add (.app2 .mul (.var "c") (.var "h")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "i"))) (.int 0), .int (.app2 .mul (.int 2) (.var "m")), .or (.int (.var "m")) (.gt (.app2 .mul (.var "i") (.pow (.var "c") (.int (-1)))) (.int 0)), .ne (.var "f") (.int 0), .ne (.var "c") (.int 0), .ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0)]
   priority := 19071
   description := "RUBI 1.3.3 #14"
   provenance := Toolkit.Statements.Helpers.integrationRec194_migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:14" "1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions.m#14"
@@ -402,20 +371,7 @@ def rule20 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.app2 .add (.app2 .add (.app2 .add (.var "n") (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.var "m"))) (.app2 .mul (.int (-1)) (.var "p"))) (.app2 .mul (.int (-1)) (.int 2)))) (.pow (.app2 .add (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "f") (.int 2))) (.pow (.var "x") (.int 2))) (.var "p"))) (.pow (.app2 .add (.app2 .mul (.var "a") (.pow (.var "f") (.int 2))) (.pow (.var "x") (.int 2))) (.app2 .add (.app2 .mul (.int 2) (.var "m")) (.int 1)))))]
   substs := [("I1", (.app2 .add (.app2 .mul (.var "e") (.var "x")) (.app2 .mul (.var "f") (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.int 2)))))]
   independent := ["a", "c", "e", "f", "g", "i", "n", "m", "p"]
-  conditions := [.eq (.app2 .add (.pow (.var "e") (.int 2)) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.pow (.var "f") (.int 2)))) (.int 0),
-    .eq (.app2 .add (.app2 .mul (.var "c") (.var "g")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "i"))) (.int 0),
-    .int (.var "p"),
-    .int (.app2 .mul (.int 2) (.var "m")),
-    .or (.int (.var "m")) (.gt (.app2 .mul (.var "i") (.pow (.var "c") (.int (-1)))) (.int 0)),
-    .ne (.var "p") (.int 0),
-    .ne (.var "g") (.int 0),
-    .ne (.var "i") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "f") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "n") (.int 0)]
+  conditions := [.eq (.app2 .add (.pow (.var "e") (.int 2)) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.pow (.var "f") (.int 2)))) (.int 0), .eq (.app2 .add (.app2 .mul (.var "c") (.var "g")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "i"))) (.int 0), .int (.var "p"), .int (.app2 .mul (.int 2) (.var "m")), .or (.int (.var "m")) (.gt (.app2 .mul (.var "i") (.pow (.var "c") (.int (-1)))) (.int 0)), .ne (.var "f") (.int 0), .ne (.var "a") (.int 0), .ne (.var "c") (.int 0)]
   priority := 19327
   description := "RUBI 1.3.3 #13"
   provenance := Toolkit.Statements.Helpers.integrationRec195_migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:13" "1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions.m#13"
@@ -445,14 +401,7 @@ def rule19 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.app2 .add (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.var "m"))) (.app2 .mul (.int (-1)) (.int 2)))) (.app2 .add (.app2 .mul (.var "a") (.pow (.var "f") (.int 2))) (.pow (.var "x") (.int 2)))) (.pow (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "f") (.int 2))) (.var "h")) (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "e")) (.var "g")) (.var "x"))) (.app2 .mul (.var "h") (.pow (.var "x") (.int 2)))) (.var "m"))))]
   substs := [("I1", (.app2 .add (.app2 .mul (.var "e") (.var "x")) (.app2 .mul (.var "f") (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.int 2)))))]
   independent := ["a", "c", "e", "f", "g", "h", "n", "m"]
-  conditions := [.eq (.app2 .add (.pow (.var "e") (.int 2)) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.pow (.var "f") (.int 2)))) (.int 0),
-    .int (.var "m"),
-    .ne (.var "h") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "f") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "n") (.int 0)]
+  conditions := [.eq (.app2 .add (.pow (.var "e") (.int 2)) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.pow (.var "f") (.int 2)))) (.int 0), .int (.var "m"), .ne (.var "f") (.int 0), .ne (.var "a") (.int 0), .ne (.var "c") (.int 0)]
   priority := 19392
   description := "RUBI 1.3.3 #12"
   provenance := Toolkit.Statements.Helpers.integrationRec195_migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:12" "1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions.m#12"
@@ -513,15 +462,7 @@ def rule17 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "g") (.app2 .mul (.var "h") (.pow (.var "x") (.var "n")))) (.var "p")) (.app2 .add (.app2 .add (.app2 .add (.pow (.var "d") (.int 2)) (.app2 .mul (.var "a") (.pow (.var "f") (.int 2)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.var "d")) (.var "x"))) (.pow (.var "x") (.int 2)))) (.pow (.pow (.app2 .add (.var "d") (.app2 .mul (.int (-1)) (.var "x"))) (.int 2)) (.int (-1)))))]
   substs := [("I1", (.app2 .add (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .mul (.var "f") (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.int 2)))))]
   independent := ["a", "c", "d", "e", "f", "g", "h", "n", "p"]
-  conditions := [.eq (.app2 .add (.pow (.var "e") (.int 2)) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.pow (.var "f") (.int 2)))) (.int 0),
-    .int (.var "p"),
-    .ne (.var "h") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "f") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "p") (.int 0)]
+  conditions := [.eq (.app2 .add (.pow (.var "e") (.int 2)) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.pow (.var "f") (.int 2)))) (.int 0), .ne (.var "f") (.int 0), .ne (.var "a") (.int 0), .ne (.var "c") (.int 0)]
   priority := 19648
   description := "RUBI 1.3.3 #10"
   provenance := Toolkit.Statements.Helpers.integrationRec196_migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:10" "1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions.m#10"
@@ -535,13 +476,7 @@ def rule28 : CRule where
   integrals := [("I1", (.app2 .mul (.int 1) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.pow (.var "x") (.int 2)))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.var "x") (.pow (.app2 .root (.app2 .add (.app2 .mul (.var "c") (.pow (.var "x") (.int 2))) (.app2 .mul (.var "d") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .mul (.int 2) (.pow (.var "n") (.int (-1))))))) (.int 2)) (.int (-1)))))]
   independent := ["a", "b", "c", "d", "n", "p"]
-  conditions := [.eq (.var "p") (.app2 .mul (.int 2) (.pow (.var "n") (.int (-1)))),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "p") (.int 0)]
+  conditions := [.eq (.var "p") (.app2 .mul (.int 2) (.pow (.var "n") (.int (-1)))), .ne (.var "a") (.int 0), .ne (.var "n") (.int 0), .ne (.var "d") (.int 0)]
   priority := 19649
   description := "RUBI 1.3.3 #21"
   provenance := Toolkit.Statements.Helpers.integrationRec196_migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions:21" "1 Algebraic functions/1.3 Miscellaneous/1.3.3 Miscellaneous algebraic functions.m#21"
@@ -681,15 +616,7 @@ def rule40 : CRule where
   integrals := [("I1", (.app2 .mul (.int 1) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .add (.int 3) (.app2 .mul (.int 2) (.app2 .mul (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "f"))) (.pow (.app2 .mul (.var "c") (.var "f")) (.int (-1)))))) (.var "a")) (.pow (.var "x") (.int 2)))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .add (.int 1) (.app2 .mul (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "f"))) (.pow (.app2 .mul (.var "c") (.var "f")) (.int (-1))))) (.var "d")) (.var "x")) (.pow (.var "c") (.int (-1))))) (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.int 2)) (.int (-1)))))]
   independent := ["e", "f", "c", "d", "a", "b"]
-  conditions := [.ne (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f"))) (.int 0),
-    .eq (.app2 .add (.app2 .add (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "c") (.int 6))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 20)) (.var "a")) (.var "b")) (.pow (.var "c") (.int 3))) (.pow (.var "d") (.int 3)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 8)) (.pow (.var "a") (.int 2))) (.pow (.var "d") (.int 6)))) (.int 0),
-    .eq (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.pow (.var "d") (.int 4))) (.var "e")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f")) (.app2 .add (.app2 .mul (.var "b") (.pow (.var "c") (.int 3))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 22)) (.var "a")) (.pow (.var "d") (.int 3)))))) (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "f") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0)]
+  conditions := [.eq (.app2 .add (.app2 .add (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "c") (.int 6))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 20)) (.var "a")) (.var "b")) (.pow (.var "c") (.int 3))) (.pow (.var "d") (.int 3)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 8)) (.pow (.var "a") (.int 2))) (.pow (.var "d") (.int 6)))) (.int 0), .eq (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.pow (.var "d") (.int 4))) (.var "e")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f")) (.app2 .add (.app2 .mul (.var "b") (.pow (.var "c") (.int 3))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 22)) (.var "a")) (.pow (.var "d") (.int 3)))))) (.int 0), .ne (.var "f") (.int 0), .ne (.var "c") (.int 0), .ne (.var "d") (.int 0), .ne (.var "a") (.int 0)]
   priority := 203268
   description := "RUBI 1.4.3 #87"
   provenance := migratedList "rubi:1 Algebraic functions/1.4 Miscellaneous/1.4.3 Miscellaneous algebraic functions:87" "1 Algebraic functions/1.4 Miscellaneous/1.4.3 Miscellaneous algebraic functions.m#87"

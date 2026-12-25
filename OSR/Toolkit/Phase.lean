@@ -17,7 +17,7 @@ open OSR OSR.Heads OSR.FractionalPower
 
 /-- `I` reads the head `s` as the angle of `(x, y)`. -/
 structure PhaseCalc {𝕜 : Type} [Field 𝕜] (I : Interp 𝕜) (s : OMSymbol) : Prop where
-  dom : ∀ x y, I.ext.headDefined s [x, y] ↔ x ^ 2 + y ^ 2 ≠ 0
+  dom : ∀ x y, I.ext.headDefined s [x, y] → I.rootDefined (x ^ 2 + y ^ 2) 2 ∧ x ^ 2 + y ^ 2 ≠ 0
   cos_sub : ∀ x y u, x ^ 2 + y ^ 2 ≠ 0 →
     I.root (x ^ 2 + y ^ 2) 2 * I.cos (u + -I.ext.head s [x, y]) = x * I.cos u + y * I.sin u
   sin_add : ∀ x y u, x ^ 2 + y ^ 2 ≠ 0 →
@@ -27,11 +27,18 @@ theorem atan2_supported_real : Supported HeadSem.real [atan2] := by simp [Suppor
 
 theorem atan2_supported_complex : Supported HeadSem.complex [atan2] := by simp [Supported, atan2]
 
+/-- Over ℝ the angle is defined at every point but `(0, 0)`. -/
+theorem atan2_defined_real {E : Ext ℝ} (hE : E.Admits HeadSem.real [atan2]) {x y : ℝ}
+    (h0 : x ^ 2 + y ^ 2 ≠ 0) : E.headDefined ⟨"rubi1", "Atan2"⟩ [x, y] := by
+  have h := hE atan2 (by simp) _ rfl
+  simp only [Ext.Gives, atan2] at h
+  exact (h [x, y]).2.2 h0
+
 theorem PhaseCalc.real {E : Ext ℝ} (hE : E.Admits HeadSem.real [atan2]) :
     PhaseCalc (Interp.real.withExt E) ⟨"rubi1", "Atan2"⟩ := by
   have h := hE atan2 (by simp) _ rfl
   simp only [Ext.Gives, atan2] at h
-  refine ⟨fun x y => (h [x, y]).2, fun x y u h0 => ?_, fun x y u h0 => ?_⟩
+  refine ⟨fun x y hd => ⟨⟨(intValue?_eq _ _).2 (by norm_num), by positivity⟩, (h [x, y]).2.1 hd⟩, fun x y u h0 => ?_, fun x y u h0 => ?_⟩
   · change √(x ^ 2 + y ^ 2) * Real.cos (u + -E.head _ [x, y]) = x * Real.cos u + y * Real.sin u
     rw [(h [x, y]).1, Real.cos_add, Real.cos_neg, Real.sin_neg]
     linear_combination Real.cos u * sqrt_mul_cos_realAtan2 h0
@@ -45,7 +52,9 @@ theorem PhaseCalc.complex {E : Ext ℂ} (hE : E.Admits HeadSem.complex [atan2]) 
     PhaseCalc (Interp.complex.withExt E) ⟨"rubi1", "Atan2"⟩ := by
   have h := hE atan2 (by simp) _ rfl
   simp only [Ext.Gives, atan2] at h
-  refine ⟨fun x y => (h [x, y]).2, fun x y u h0 => ?_, fun x y u h0 => ?_⟩
+  refine ⟨fun x y hd => ?_, fun x y u h0 => ?_, fun x y u h0 => ?_⟩
+  · have h1 := ((h [x, y]).2.1 hd).1
+    exact ⟨⟨(intValue?_eq _ _).2 (by norm_num), Or.inl h1⟩, Complex.slitPlane_ne_zero h1⟩
   · change complexRadius x y * Complex.cos (u + -E.head _ [x, y]) =
       x * Complex.cos u + y * Complex.sin u
     rw [(h [x, y]).1, Complex.cos_add, Complex.cos_neg, Complex.sin_neg]

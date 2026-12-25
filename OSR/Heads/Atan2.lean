@@ -13,10 +13,12 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 `x = r cos θ`, `y = r sin θ`, `r = √(x² + y²)`.
 
 Over ℝ it is the angle of the point `(x, y)` in `(-π, π]`, defined for `(x, y) ≠ (0, 0)`.
-Over ℂ it is `-i log ((x + i y) / √(x² + y²))` with the principal logarithm and square root,
-defined where `x² + y² ≠ 0`.  RUBI uses it only for a constant phase, so its cuts, where the principal
-values are kept, never matter to a derivative.  `complexAtan2_ofReal` says that the complex function
-extends the real one.
+Over ℂ it is `-i log ((x + i y) / √(x² + y²))` with the principal logarithm and square root, defined
+where neither `x² + y²` nor `(x + i y) / √(x² + y²)` is on the branch cut `(-∞, 0]`
+(`ComplexAtan2Domain`).  So it is undefined on its branch cuts, as the other functions over ℂ are.  Of the
+real points only those with `y = 0` and `x ≤ 0` are left out (`complexAtan2Domain_ofReal`): there the
+angle is `π`, and it jumps to `-π`.  Over ℝ the value `π` is kept, as `Complex.arg` has it.
+`complexAtan2_ofReal` says that the complex function extends the real one.
 
 Convention: Mathematica's `ArcTan[x, y]` (reference.wolfram.com/language/ref/ArcTan.html).
 Checked numerically with Wolfram Engine 15.0: `ArcTan[x, y]` minus the formula is below `1e-15` at
@@ -113,12 +115,38 @@ theorem complexAtan2_ofReal {x y : ℝ} (h : x ^ 2 + y ^ 2 ≠ 0) :
     (by simpa using Complex.arg_le_pi _), realAtan2]
   linear_combination -(Complex.arg ⟨x, y⟩ : ℂ) * Complex.I_sq
 
+/-- Where `Atan2` is defined over ℂ: off the branch cuts of its square root and its logarithm. -/
+def ComplexAtan2Domain (x y : ℂ) : Prop :=
+  x ^ 2 + y ^ 2 ∈ Complex.slitPlane ∧ (x + Complex.I * y) / complexRadius x y ∈ Complex.slitPlane
+
+/-- For real `x` and `y` only the half-line `y = 0`, `x ≤ 0` is left out. -/
+theorem complexAtan2Domain_ofReal {x y : ℝ} : ComplexAtan2Domain x y ↔ 0 < x ∨ y ≠ 0 := by
+  by_cases h : x ^ 2 + y ^ 2 = 0
+  · have hx : x = 0 := by nlinarith [sq_nonneg x, sq_nonneg y]
+    have hy : y = 0 := by nlinarith [sq_nonneg x, sq_nonneg y]
+    simp [ComplexAtan2Domain, hx, hy]
+  have h0 : 0 < x ^ 2 + y ^ 2 := lt_of_le_of_ne (by positivity) (Ne.symm h)
+  have hs := Real.sqrt_pos.2 h0
+  have hr : complexRadius x y = (√(x ^ 2 + y ^ 2) : ℝ) := by
+    rw [complexRadius, FnC.sqrt, Real.sqrt_eq_rpow, Complex.ofReal_cpow h0.le]
+    push_cast
+    norm_num
+  have e : ((x : ℂ) + Complex.I * y) / complexRadius x y =
+      ⟨x / √(x ^ 2 + y ^ 2), y / √(x ^ 2 + y ^ 2)⟩ := by
+    rw [hr, Complex.mk_eq_add_mul_I]
+    push_cast
+    ring
+  have h1 : (x : ℂ) ^ 2 + (y : ℂ) ^ 2 ∈ Complex.slitPlane := by exact_mod_cast Or.inl h0
+  rw [ComplexAtan2Domain, and_iff_right h1, e, Complex.mem_slitPlane_iff]
+  change 0 < x / √(x ^ 2 + y ^ 2) ∨ y / √(x ^ 2 + y ^ 2) ≠ 0 ↔ _
+  rw [div_pos_iff_of_pos_right hs, div_ne_zero_iff, and_iff_left hs.ne']
+
 /-- RUBI's `Atan2[x, y]`. -/
 noncomputable def atan2 : HeadSem where
   sym := ⟨"rubi1", "Atan2"⟩
   real := some (.point (fun xs => match xs with | [x, y] => realAtan2 x y | _ => 0)
     (fun xs => match xs with | [x, y] => x ^ 2 + y ^ 2 ≠ 0 | _ => False))
   complex := some (.point (fun xs => match xs with | [x, y] => complexAtan2 x y | _ => 0)
-    (fun xs => match xs with | [x, y] => x ^ 2 + y ^ 2 ≠ 0 | _ => False))
+    (fun xs => match xs with | [x, y] => ComplexAtan2Domain x y | _ => False))
 
 end OSR.Heads
