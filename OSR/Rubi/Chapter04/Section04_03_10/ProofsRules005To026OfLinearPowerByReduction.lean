@@ -6,6 +6,7 @@ import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.RealCounterexample
 import OSR.IntegrationFindings
+import OSR.Toolkit.ExponentialForm
 import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.Syntax
@@ -987,3 +988,52 @@ theorem OSR.Rubi.rubi04_03_10Rule006LinearPowerTimesTanPowerReduction_holds_real
   Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi04_03_10Rule006LinearPowerTimesTanPowerReductionNondegenerate) rfl []
     (by simp [rubi04_03_10Rule006LinearPowerTimesTanPowerReduction, rubi04_03_10Rule006LinearPowerTimesTanPowerReductionNondegenerate]) (by simp)
     rubi04_03_10Rule006LinearPowerTimesTanPowerReductionNondegenerate_holds_real
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+
+private theorem rubi04_03_10Rule013LinearPowerOverLinearInTanReduction_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) (H : EulerFormulaLaw I) :
+    ReductionHoldsForAllExponents I P "x" rubi04_03_10Rule013LinearPowerOverLinearInTanReduction.conditions rubi04_03_10Rule013LinearPowerOverLinearInTanReduction.body rubi04_03_10Rule013LinearPowerOverLinearInTanReduction.result rubi04_03_10Rule013LinearPowerOverLinearInTanReduction.integrals := by
+  refine L.reduction_holds (derivative% rubi04_03_10Rule013LinearPowerOverLinearInTanReduction) rfl (by decide) fun env hc x hF => ?_
+  simp only [rubi04_03_10Rule013LinearPowerOverLinearInTanReduction, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers, DefinedWithPowers, evalArgumentsWithPowers,
+    DefinedArgumentsWithPowers, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, Int.reduceNegSucc, forall_const, forall_true_left, zpow_neg_one, zpow_neg,
+    zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero,
+    IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero, neg_eq_zero, mul_eq_zero, not_or,
+    one_mul, neg_mul, List.append_eq, List.cons_append, List.nil_append, ← sub_eq_add_neg, pow_eq_zero_iff, IsDifferentiableTerm, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "c" = c, env "d" = d, env "a" = a, env "b" = b, env "e" = e, env "f" = f, env "m" = m at *
+  obtain ⟨hab, hm, d0, a0, b0, f0⟩ := hc
+  obtain ⟨hP, hT, hW⟩ := hF
+  have ι0 : (a * b⁻¹) ^ 2 = -1 := by field_simp; linear_combination hab
+  obtain ⟨X0, E0⟩ : ∃ X, ExponentialForm I (a * b⁻¹) (e + f * x) X := ⟨_, L.exponentialForm_exp_imaginary_mul H ι0 _⟩
+  have X00 := E0.ne
+  have s0 := E0.sin (e + f * x) rfl
+  have c0 := E0.cos (e + f * x) rfl
+  have x0 := E0.exp 2 (2 * a * b⁻¹ * (e + f * x)) (by push_cast; ring)
+  have c1 := L.fn.tan_ne _ hT
+  have D0 : X0 ^ 2 + 1 ≠ 0 := fun h => c1 (by rw [c0]; field_simp; linear_combination h)
+  have core : a + b * I.tan (e + f * x) = 2 * a * (X0 ^ 2 + 1)⁻¹ := by
+    rw [L.fn.tan_eq, s0, c0]
+    field_simp
+    ring
+  have two : (2 : 𝕜) ≠ 0 := two_ne_zero
+  have hm1 : m + 1 ≠ 0 := fun h => hm ⟨-1, by push_cast; linear_combination h⟩
+  refine ⟨⟨hP, b0⟩, ⟨⟨L.pow.defined_add_one hP, ⟨a0, d0⟩, hm1⟩, a0⟩, ?_⟩
+  rw [add_sub_cancel_right, x0, core]
+  field_simp
+  ring
+
+/-- This reduction uses no extra heads. -/
+def rubi04_03_10Rule013LinearPowerOverLinearInTanReduction.heads : List HeadSemantics := []
+
+/-- Instance: `a = i`, `b = c = d = f = 1`, `e = 0` and `m = 1/2`, near `x = 0`. -/
+theorem rubi04_03_10Rule013LinearPowerOverLinearInTanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_10Rule013LinearPowerOverLinearInTanReduction.heads rubi04_03_10Rule013LinearPowerOverLinearInTanReduction .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_03_10Rule013LinearPowerOverLinearInTanReduction.heads], fun E _ =>
+    rubi04_03_10Rule013LinearPowerOverLinearInTanReduction_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E)⟩
+
+
+end OSR.Rubi
