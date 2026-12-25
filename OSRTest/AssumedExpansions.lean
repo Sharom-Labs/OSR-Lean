@@ -71,7 +71,7 @@ theorem integrand_value (g : ℝ → ℝ) (v : ℝ) :
 theorem is_expansion_iff (g : ℝ → ℝ) : IsExpansion g ↔
     ∀ t : ℝ, (∀ᶠ v in 𝓝 t, 0 < v ∧ -1 + v ^ 2 ≠ 0) →
       ∀ᶠ v in 𝓝 t, v ^ (1 / 2 : ℝ) * (-1 + v ^ 2)⁻¹ = g v := by
-  have hR := admits_functionValuesWithRewrites (fun _ => g) rewrites List.mem_cons_self _ rfl
+  have hR := admits_function_values_with_rewrites (fun _ => g) rewrites List.mem_cons_self _ rfl
   constructor
   · intro h t ht
     have h₁ := (hR _ _).1 (h _ List.mem_cons_self).2.2 t
@@ -100,13 +100,15 @@ theorem integral_of_is_expansion {g : ℝ → ℝ} (hg : IsExpansion g) {t : ℝ
     (ht' : -1 + t ^ 2 ≠ 0) (Φ : ℝ → ℝ) (h : HasDerivAt Φ (g t) t) :
     HasDerivAt Φ (t ^ (1 / 2 : ℝ) * (-1 + t ^ 2)⁻¹) t := by
   have H := rubi01_01_02_07Rule035LinearPowerOverQuadraticBinomialRewritingAssumedExpansion_holds_real.2 (functions g)
-    (admits_functionValuesWithRewrites fun _ => g)
+    (admits_function_values_with_rewrites fun _ => g)
   have hc : ContinuousAt (fun v : ℝ => -1 + v ^ 2) t := by fun_prop
   have hd := ((lt_mem_nhds ht).and (hc.eventually_ne ht')).mono fun v hv =>
     (integrand_defined_iff g v).2 hv
   have h₁ := ((H parameters hg t hd).2 (fun _ => Φ) (fun i hi => by
     obtain rfl := List.mem_singleton.1 hi
-    simpa [evalWithPowers, evalArgumentsWithPowers, functions, functionValuesWithRewrites, FieldInterpretation.withHeadInterpretation] using h)).2
+    simpa [rubi01_01_02_07Rule035LinearPowerOverQuadraticBinomialRewritingAssumedExpansion,
+      rubi01_01_02_07Rule035LinearPowerOverQuadraticBinomialRewriting, evalWithPowers, evalArgumentsWithPowers,
+      functions, functionValuesWithRewrites, FieldInterpretation.withHeadInterpretation] using h)).2
   have h₂ := integrand_value g t
   rw [← h₂]
   exact h₁
