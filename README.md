@@ -133,12 +133,15 @@ Its runs are exported as conformance cases that other engines must reproduce.
 ## Usage
 
 Requires [elan](https://github.com/leanprover/elan) and
-[just](https://github.com/casey/just); [uv](https://docs.astral.sh/uv/) for `just validate`.
+[just](https://github.com/casey/just); [Rust](https://rustup.rs) for `just build`, which installs
+[Loial](https://github.com/Sharom-Labs/Loial) the first time; [uv](https://docs.astral.sh/uv/) for `just validate`.
 
 ```bash
 just setup        # fetch Mathlib (pinned) and its build cache
 just gen          # write the generated module lists (OSR/Generated/)
-just build        # compile registry, rules and proofs
+just build        # compile registry, rules and proofs with Loial
+just build FILE   # compile one file and what it imports
+just build-lake   # compile everything with Lake, without Rust
 just test         # #guard tests and examples
 just doc          # HTML documentation and LLM text exports in docs/build/
 just check        # replay modules with leanchecker (OSR_CHECK_JOBS=N runs N

@@ -1,6 +1,14 @@
 # Entry points for the Lean-native OSR core.
 
-export PATH := env_var('HOME') + "/.elan/bin:" + env_var('PATH')
+export PATH := env_var('HOME') + "/.elan/bin:" + env_var('HOME') + "/.cargo/bin:" + env_var('PATH')
+
+# Loial builds Lake projects faster (https://github.com/Sharom-Labs/Loial).  This version is used everywhere.
+loial_rev := "2385de5d545c9354fee4db3b3730ce7c842dc9f8"
+loial_dir := env_var_or_default('XDG_CACHE_HOME', env_var('HOME') + "/.cache") + "/loial/" + loial_rev
+loial := loial_dir + "/bin/loial"
+
+# Where Loial has built, Lake must not copy the files into its cache, which other checkouts share.
+export LAKE_ARTIFACT_CACHE := if path_exists(justfile_directory() + "/.lake/build/loial/log.jsonl") == "true" { "false" } else { env_var_or_default('LAKE_ARTIFACT_CACHE', "true") }
 
 # Fetch pinned dependencies and the prebuilt Mathlib cache.
 setup:
@@ -11,8 +19,24 @@ setup:
 gen:
 	python3 scripts/aggregate.py
 
-# Compile the registry, the rules and their proofs (kernel-checked).
-build: gen
+# Install the pinned Loial if it isn't there yet.  It needs Rust (https://rustup.rs).
+setup-loial:
+	@[ -x "{{loial}}" ] || command -v cargo >/dev/null || { echo "Loial needs Rust (https://rustup.rs). Without it: just build-lake" >&2; exit 2; }
+	@[ -x "{{loial}}" ] || cargo install --quiet --locked --git https://github.com/Sharom-Labs/Loial --rev {{loial_rev}} --root "{{loial_dir}}" loial
+
+# Compile the registry, the rules and their proofs with Loial, or only some files and what they
+# import: `just build [FILES]`.  Options go through, too: `just build -j 4 FILE`.
+[positional-arguments]
+build *args: gen setup-loial
+	@"{{loial}}" build "$@"
+
+# Compile the files that differ from a commit, and what they import.
+build-since ref="sharom/main": gen setup-loial
+	"{{loial}}" build --since {{ref}}
+
+# Compile everything with Lake.  It takes files that Loial has built as they are, so for a check
+# without Loial, use a checkout in which Loial has never built.
+build-lake: gen
 	lake build
 
 # Run the test library (#guard checks and examples).
@@ -124,4 +148,4 @@ check-names *options:
 	python3 scripts/names/check.py --all {{options}}
 
 # Everything CI runs.
-ci: build test check check-names export determinism validate check-instances
+ci: build-lake test check check-names export determinism validate check-instances
