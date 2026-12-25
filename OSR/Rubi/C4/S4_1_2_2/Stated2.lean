@@ -81,28 +81,7 @@ def rule40 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "d") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "n")) (.pow (.app2 .add (.var "a") (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.app2 .mul (.var "p") (.pow (.int 2) (.int (-1)))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.app2 .add (.var "m") (.app2 .mul (.var "p") (.pow (.int 2) (.int (-1))))))))]
   independent := ["e", "f", "p", "d", "n", "a", "b", "m"]
   conditions := [.eq (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0),
-    .int (.var "m"),
-    .int (.var "n"),
-    .int (.app2 .mul (.var "p") (.pow (.int 2) (.int (-1)))),
-    .or (.gt (.var "m") (.int 0)) (.gt (.var "m") (.int 2)),
-    .or (.gt (.var "m") (.int 0)) (.gt (.int 0) (.var "p")),
-    .or (.gt (.var "m") (.int 0)) (.gt (.app2 .add (.var "m") (.app2 .mul (.var "p") (.pow (.int 2) (.int (-1))))) (.int 0)),
-    .or (.gt (.var "p") (.int 0)) (.gt (.var "m") (.int 2)),
-    .or (.gt (.var "p") (.int 0)) (.gt (.int 0) (.var "p")),
-    .or (.gt (.var "p") (.int 0)) (.gt (.app2 .add (.var "m") (.app2 .mul (.var "p") (.pow (.int 2) (.int (-1))))) (.int 0)),
-    .or (.gt (.var "n") (.app2 .add (.app2 .mul (.int (-1)) (.var "m")) (.app2 .mul (.int (-1)) (.var "p")))) (.gt (.var "m") (.int 2)),
-    .or (.gt (.var "n") (.app2 .add (.app2 .mul (.int (-1)) (.var "m")) (.app2 .mul (.int (-1)) (.var "p")))) (.gt (.int 0) (.var "p")),
-    .or (.gt (.var "n") (.app2 .add (.app2 .mul (.int (-1)) (.var "m")) (.app2 .mul (.int (-1)) (.var "p")))) (.gt (.app2 .add (.var "m") (.app2 .mul (.var "p") (.pow (.int 2) (.int (-1))))) (.int 0)),
-    .or (.gt (.int (-1)) (.var "n")) (.gt (.var "m") (.int 2)),
-    .or (.gt (.int (-1)) (.var "n")) (.gt (.int 0) (.var "p")),
-    .or (.gt (.int (-1)) (.var "n")) (.gt (.app2 .add (.var "m") (.app2 .mul (.var "p") (.pow (.int 2) (.int (-1))))) (.int 0)),
-    .ne (.var "f") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "m") (.int 0)]
+    .int (.app2 .mul (.var "p") (.pow (.int 2) (.int (-1))))]
   priority := 204075
   description := "RUBI 4.1.2.2 #40"
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n:40" "4 Trig functions/4.1 Sine/4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n.m#40"

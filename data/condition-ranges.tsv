@@ -5983,6 +5983,71 @@ integration.rubi_7_5_2_r35	*	-	sufficient	sufficient
 integration.rubi_7_5_2_r36	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
 integration.rubi_7_5_2_r36	all	-	-	-	RUBI's tests only choose between rules. The rule is integration by parts and holds with any antiderivative of v.
 integration.rubi_7_5_2_r36	*	-	sufficient	sufficient	
+integration.rubi_4_1_9_r35	all	EqQ[n2, Multiply[2, n]]; NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The condition on the root says that √(b^2 - 4 a c) has a value and is not 0. The formula is the partial fraction decomposition of 1/(a + b y + c y^2) with y the power of the function.
+integration.rubi_4_1_9_r35	added	NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]	has no value	has no value	RUBI only tests b^2 - 4 a c ≠ 0. Over ℝ the root has no value for b^2 - 4 a c < 0, and over ℂ the statement leaves it without a value where b^2 - 4 a c is a negative real number.
+integration.rubi_4_1_9_r35	*	-	sufficient	sufficient	Where √(b^2 - 4 a c) has no value or is 0, or c = 0, the result has no value or is wrong. For another n2 the formula is not examined.
+integration.rubi_4_1_9_r36	all	EqQ[n2, Multiply[2, n]]; NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The condition on the root says that √(b^2 - 4 a c) has a value and is not 0. The formula is the partial fraction decomposition of 1/(a + b y + c y^2) with y the power of the function.
+integration.rubi_4_1_9_r36	added	NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]	has no value	has no value	RUBI only tests b^2 - 4 a c ≠ 0. Over ℝ the root has no value for b^2 - 4 a c < 0, and over ℂ the statement leaves it without a value where b^2 - 4 a c is a negative real number.
+integration.rubi_4_1_9_r36	*	-	sufficient	sufficient	Where √(b^2 - 4 a c) has no value or is 0, or c = 0, the result has no value or is wrong. For another n2 the formula is not examined.
+integration.rubi_4_1_9_r51	all	NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The condition on the root says that √(b^2 - 4 a c) has a value and is not 0. The formula is a partial fraction decomposition.
+integration.rubi_4_1_9_r51	added	NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]	has no value	has no value	RUBI only tests b^2 - 4 a c ≠ 0. Over ℝ the root has no value for b^2 - 4 a c < 0, and over ℂ the statement leaves it without a value where b^2 - 4 a c is a negative real number.
+integration.rubi_4_1_9_r51	*	-	exact	exact	For the other parameters the result has no value: it divides by √(b^2 - 4 a c), and for c = 0 one of the denominators b ± √(b^2) of the new integrals is 0.
+integration.rubi_4_1_9_r52	all	NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The condition on the root says that √(b^2 - 4 a c) has a value and is not 0. The formula is a partial fraction decomposition.
+integration.rubi_4_1_9_r52	added	NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]	has no value	has no value	RUBI only tests b^2 - 4 a c ≠ 0. Over ℝ the root has no value for b^2 - 4 a c < 0, and over ℂ the statement leaves it without a value where b^2 - 4 a c is a negative real number.
+integration.rubi_4_1_9_r52	*	-	exact	exact	For the other parameters the result has no value: it divides by √(b^2 - 4 a c), and for c = 0 one of the denominators b ± √(b^2) of the new integrals is 0.
+integration.rubi_4_3_9_r25	all	EqQ[n2, Multiply[2, n]]; NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The condition on the root says that √(b^2 - 4 a c) has a value and is not 0. The formula is the partial fraction decomposition of 1/(a + b y + c y^2) with y the power of the function.
+integration.rubi_4_3_9_r25	added	NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]	has no value	has no value	RUBI only tests b^2 - 4 a c ≠ 0. Over ℝ the root has no value for b^2 - 4 a c < 0, and over ℂ the statement leaves it without a value where b^2 - 4 a c is a negative real number.
+integration.rubi_4_3_9_r25	*	-	sufficient	sufficient	Where √(b^2 - 4 a c) has no value or is 0, or c = 0, the result has no value or is wrong. For another n2 the formula is not examined.
+integration.rubi_4_3_9_r26	all	EqQ[n2, Multiply[2, n]]; NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The condition on the root says that √(b^2 - 4 a c) has a value and is not 0. The formula is the partial fraction decomposition of 1/(a + b y + c y^2) with y the power of the function.
+integration.rubi_4_3_9_r26	added	NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]	has no value	has no value	RUBI only tests b^2 - 4 a c ≠ 0. Over ℝ the root has no value for b^2 - 4 a c < 0, and over ℂ the statement leaves it without a value where b^2 - 4 a c is a negative real number.
+integration.rubi_4_3_9_r26	*	-	sufficient	sufficient	Where √(b^2 - 4 a c) has no value or is 0, or c = 0, the result has no value or is wrong. For another n2 the formula is not examined.
+integration.rubi_4_3_9_r33	all	NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The condition on the root says that √(b^2 - 4 a c) has a value and is not 0. The formula is a partial fraction decomposition.
+integration.rubi_4_3_9_r33	added	NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]	has no value	has no value	RUBI only tests b^2 - 4 a c ≠ 0. Over ℝ the root has no value for b^2 - 4 a c < 0, and over ℂ the statement leaves it without a value where b^2 - 4 a c is a negative real number.
+integration.rubi_4_3_9_r33	*	-	exact	exact	For the other parameters the result has no value: it divides by √(b^2 - 4 a c), and for c = 0 one of the denominators b ± √(b^2) of the new integrals is 0.
+integration.rubi_4_3_9_r34	all	NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The condition on the root says that √(b^2 - 4 a c) has a value and is not 0. The formula is a partial fraction decomposition.
+integration.rubi_4_3_9_r34	added	NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]	has no value	has no value	RUBI only tests b^2 - 4 a c ≠ 0. Over ℝ the root has no value for b^2 - 4 a c < 0, and over ℂ the statement leaves it without a value where b^2 - 4 a c is a negative real number.
+integration.rubi_4_3_9_r34	*	-	exact	exact	For the other parameters the result has no value: it divides by √(b^2 - 4 a c), and for c = 0 one of the denominators b ± √(b^2) of the new integrals is 0.
+integration.rubi_4_5_9_r17	all	EqQ[n2, Multiply[2, n]]; NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The condition on the root says that √(b^2 - 4 a c) has a value and is not 0. The formula is the partial fraction decomposition of 1/(a + b y + c y^2) with y the power of the function.
+integration.rubi_4_5_9_r17	added	NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]	has no value	has no value	RUBI only tests b^2 - 4 a c ≠ 0. Over ℝ the root has no value for b^2 - 4 a c < 0, and over ℂ the statement leaves it without a value where b^2 - 4 a c is a negative real number.
+integration.rubi_4_5_9_r17	*	-	sufficient	sufficient	Where √(b^2 - 4 a c) has no value or is 0, or c = 0, the result has no value or is wrong. For another n2 the formula is not examined.
+integration.rubi_4_5_9_r18	all	EqQ[n2, Multiply[2, n]]; NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The condition on the root says that √(b^2 - 4 a c) has a value and is not 0. The formula is the partial fraction decomposition of 1/(a + b y + c y^2) with y the power of the function.
+integration.rubi_4_5_9_r18	added	NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]	has no value	has no value	RUBI only tests b^2 - 4 a c ≠ 0. Over ℝ the root has no value for b^2 - 4 a c < 0, and over ℂ the statement leaves it without a value where b^2 - 4 a c is a negative real number.
+integration.rubi_4_5_9_r18	*	-	sufficient	sufficient	Where √(b^2 - 4 a c) has no value or is 0, or c = 0, the result has no value or is wrong. For another n2 the formula is not examined.
+integration.rubi_4_5_9_r27	all	NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The condition on the root says that √(b^2 - 4 a c) has a value and is not 0. The formula is a partial fraction decomposition.
+integration.rubi_4_5_9_r27	added	NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]	has no value	has no value	RUBI only tests b^2 - 4 a c ≠ 0. Over ℝ the root has no value for b^2 - 4 a c < 0, and over ℂ the statement leaves it without a value where b^2 - 4 a c is a negative real number.
+integration.rubi_4_5_9_r27	*	-	exact	exact	For the other parameters the result has no value: it divides by √(b^2 - 4 a c), and for c = 0 one of the denominators b ± √(b^2) of the new integrals is 0.
+integration.rubi_4_5_9_r28	all	NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The condition on the root says that √(b^2 - 4 a c) has a value and is not 0. The formula is a partial fraction decomposition.
+integration.rubi_4_5_9_r28	added	NeQ[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2], 0]	has no value	has no value	RUBI only tests b^2 - 4 a c ≠ 0. Over ℝ the root has no value for b^2 - 4 a c < 0, and over ℂ the statement leaves it without a value where b^2 - 4 a c is a negative real number.
+integration.rubi_4_5_9_r28	*	-	exact	exact	For the other parameters the result has no value: it divides by √(b^2 - 4 a c), and for c = 0 one of the denominators b ± √(b^2) of the new integrals is 0.
+integration.release4173_4_3_2_1_r17	all	NeQ[Rt[Add[Power[a, 2], Power[b, 2]], 2], 0]	-	-	RUBI's tests only choose between rules. The condition says that √(a^2 + b^2) has a value and is not 0. Then the formula is an identity between the integrands.
+integration.release4173_4_3_2_1_r17	added	NeQ[Rt[Add[Power[a, 2], Power[b, 2]], 2], 0]	has no value	has no value	RUBI tests a^2 + b^2 ≠ 0. Over ℝ the two conditions agree. Over ℂ the statement leaves the root without a value where a^2 + b^2 is a negative real number.
+integration.release4173_4_3_2_1_r17	*	-	sufficient	exact	For the other parameters the result has no value: it divides by √(a^2 + b^2). Over ℝ those are a = b = 0, where the integrand has no value either.
+integration.rubi_4_3_2_1_r57	all	NeQ[Rt[Add[Power[a, 2], Power[b, 2]], 2], 0]	-	-	RUBI's tests only choose between rules. The condition says that √(a^2 + b^2) has a value and is not 0. Then the formula is an identity between the integrands.
+integration.rubi_4_3_2_1_r57	added	NeQ[Rt[Add[Power[a, 2], Power[b, 2]], 2], 0]	has no value	has no value	RUBI tests a^2 + b^2 ≠ 0. Over ℝ the two conditions agree. Over ℂ the statement leaves the root without a value where a^2 + b^2 is a negative real number.
+integration.rubi_4_3_2_1_r57	*	-	sufficient	exact	For the other parameters the result has no value: it divides by √(a^2 + b^2). Over ℝ those are a = b = 0, where the integrand has no value either.
+integration.rubi_4_7_4_r45	all	EqQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; EqQ[Multiply[d, Power[b, -1]], 2]; NeQ[Add[m, p, 1], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_7_4_r45	*	-	sufficient	sufficient	The other parameters are not examined.
+integration.rubi_4_7_4_r46	all	EqQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; EqQ[Multiply[d, Power[b, -1]], 2]; NeQ[Add[m, p, 1], 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_7_4_r46	*	-	sufficient	sufficient	The other parameters are not examined.
+integration.rubi_4_1_2_1_r7	all	EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; NeQ[Add[m, n], 0]; NeQ[f, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_1_2_1_r7	follows	NeQ[Add[m, n], 0]	yes	yes	RUBI's tests say that m - 1/2 is a positive integer and that n ≥ -1, so m + n ≥ 1/2.
+integration.rubi_4_1_2_1_r7	*	-	sufficient	sufficient	The other parameters are not examined.
+integration.rubi_4_5_2_2_r11	all	EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; NeQ[Add[Multiply[2, m], 1], 0]; NeQ[f, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_5_2_2_r11	follows	NeQ[Add[Multiply[2, m], 1], 0]	yes	yes	For m = -1/2 RUBI's tests ask for m < n, and that n - 1/2 is a negative integer. Then n ≤ -1/2, so m < n fails.
+integration.rubi_4_5_2_2_r11	*	-	sufficient	sufficient	The other parameters are not examined.
+integration.rubi_4_5_3_1_r16	all	EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; EqQ[Add[m, n, 1], 0]; EqQ[Add[Multiply[a, A, m], Multiply[-1, b, B, n]], 0]; NeQ[n, 0]; NeQ[f, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_5_3_1_r16	*	-	sufficient	sufficient	The other parameters are not examined.
+integration.release4173_4_1_1_2_r34	all	NeQ[Add[a, Multiply[-1, b]], 0]; NeQ[Add[p, 1], 0]; NeQ[f, 0]	-	-	RUBI's tests only choose between rules.
+integration.release4173_4_1_1_2_r34	added	NeQ[Add[p, 1], 0]	has no value	has no value	The result divides by p + 1, and RUBI has no test for it.
+integration.release4173_4_1_1_2_r34	*	-	sufficient	sufficient	The other parameters are not examined.
+integration.rubi_4_1_2_2_r59	all	NeQ[Add[m, 1], 0]; NeQ[Add[m, 2], 0]; NeQ[f, 0]; NeQ[a, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_1_2_2_r59	follows	NeQ[Add[m, 2], 0]	yes	yes	RUBI's tests say that n ≥ -1, and that m < -2 or m + n + 4 = 0. For m = -2 the second would need n = -2.
+integration.rubi_4_1_2_2_r59	*	-	sufficient	sufficient	The other parameters are not examined.
+integration.rubi_4_1_2_2_r61	all	NeQ[Add[n, 1], 0]; NeQ[Add[n, 2], 0]; NeQ[f, 0]; NeQ[a, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_1_2_2_r61	follows	NeQ[Add[n, 2], 0]	yes	yes	RUBI's tests say that m ≥ -1, and that n < -2 or m + n + 4 = 0. For n = -2 the second would need m = -2.
+integration.rubi_4_1_2_2_r61	*	-	sufficient	sufficient	The other parameters are not examined.
+integration.rubi_4_1_2_2_r64	all	NeQ[Add[n, 1], 0]; NeQ[Add[n, 2], 0]; NeQ[Add[m, n, 5], 0]; NeQ[Add[m, n, 6], 0]; NeQ[f, 0]; NeQ[a, 0]; NeQ[b, 0]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_1_2_2_r64	*	-	sufficient	sufficient	The other parameters are not examined.
 integration.release4173_1_1_1_5_r6	all	NeQ[Add[m, 1], 0]; NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]	-	-	The formula needs only that Px is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
 integration.release4173_1_1_1_5_r6	added	NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]	has no value	has no value	
 integration.release4173_1_1_1_5_r6	*	-	sufficient	sufficient	
@@ -6427,6 +6492,12 @@ integration.rubi_7_3_1_r6	*	-	-	exact
 integration.rubi_7_3_2_r4	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
 integration.rubi_7_3_2_r4	all	-	-	-	RUBI's tests only choose between rules. The exponent p can be any number. Over ℝ the variant _real_form has ln|x|.
 integration.rubi_7_3_2_r4	*	-	-	exact	
+integration.rubi_4_1_2_2_r9	all	EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; IntegerQ[Multiply[p, Power[2, -1]]]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_1_2_2_r9	*	-	sufficient	sufficient	The other parameters are not examined.
+integration.rubi_4_1_2_2_r40	all	EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; IntegerQ[Multiply[p, Power[2, -1]]]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_1_2_2_r40	*	-	sufficient	sufficient	The other parameters are not examined.
+integration.rubi_4_1_7_r31	all	IntegerQ[n]; IntegerQ[p]	-	-	RUBI's tests only choose between rules.
+integration.rubi_4_1_7_r31	*	-	sufficient	sufficient	The other parameters are not examined.
 integration.rubi_1_1_3_7_r36	all	LeQ[Expon[P2, x], 2]; GtQ[Multiply[-1, a, Power[b, -1]], 0]; NeQ[a, 0]; NeQ[b, 0]	-	-	The formula needs only that P2 is a polynomial and denominators that are not 0. RUBI's other tests only choose between rules.
 integration.rubi_1_1_3_7_r36	follows	LeQ[Expon[P2, x], 2]	yes	yes	PolyQ[P2, x, 2] says that the degree of P2 is 2.
 integration.rubi_1_1_3_7_r36	*	-	sufficient	sufficient	
