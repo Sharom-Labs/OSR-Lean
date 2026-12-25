@@ -79,10 +79,10 @@ theorem is_expansion_iff (g : ℝ → ℝ) : IsExpansion g ↔
     exact h₁.mono fun v hv => (integrand_value g v).symm.trans hv.2
   · intro h c hc
     obtain rfl := List.mem_singleton.1 hc
-    refine ⟨trivial, ⟨⟨2, (integrand_defined_iff g 2).2 (by norm_num)⟩, ⟨2, trivial, trivial⟩,
+    refine ⟨trivial, ⟨⟨2, (integrand_defined_iff g 2).2 (by norm_num)⟩, ⟨2, ⟨trivial, trivial⟩, trivial⟩,
       trivial⟩, (hR _ _).2 fun t ht => ?_⟩
     exact (h t (ht.mono fun v hv => (integrand_defined_iff g v).1 hv)).mono fun v hv =>
-      ⟨⟨trivial, trivial⟩, (integrand_value g v).trans hv⟩
+      ⟨⟨⟨trivial, trivial⟩, trivial⟩, (integrand_value g v).trans hv⟩
 
 /-- Partial fractions are a right expansion. -/
 theorem is_expansion_partial_fractions {g : ℝ → ℝ} (hg : ∀ v, 0 < v → -1 + v ^ 2 ≠ 0 →
