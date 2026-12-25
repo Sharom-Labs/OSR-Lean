@@ -142,6 +142,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`InverseSecantSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseSecantSubstitution.lean) | Substitution by `arccos(1/u(x))` and `arcsin(1/u(x))`. |
 | [`InverseSine.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseSine.lean) | Inverse sine and cosine: domains, and corrected rules. |
 | [`InverseSineFunctions.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseSineFunctions.lean) | The inverse sine and cosine of a function over ℝ. |
+| [`InverseSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseSubstitution.lean) | Substitutions with a known inverse. |
 | [`InverseTangent.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseTangent.lean) | Inverse tangent and cotangent, also of hyperbolic functions, and corrected rules. |
 | [`InverseTangentHalfPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseTangentHalfPowers.lean) | Powers of `cos y` for `y = arctan w`. |
 | [`InverseTangentSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseTangentSubstitution.lean) | One integral at `arctan w` or `arctanh w`. |
@@ -222,8 +223,11 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`PolyLogShifted.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PolyLogShifted.lean) | Powers of `A` over `d + e x`, for `A' = b c/(1 - c² x²)`. |
 | [`PolynomialCoefficients.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PolynomialCoefficients.lean) | Polynomials of bounded degree in a rule. |
 | [`PolynomialConstantTerm.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PolynomialConstantTerm.lean) | The constant term and one coefficient of a polynomial, and the quotient by `x²`. |
+| [`PolynomialDerivative.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PolynomialDerivative.lean) | The derivative of a polynomial, and polynomials in `xⁿ`. |
+| [`PolynomialDivisionValues.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PolynomialDivisionValues.lean) | Quotient and remainder as polynomials. |
 | [`PolynomialEvenDivision.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PolynomialEvenDivision.lean) | Division of a polynomial in `x²` by `a + b x² + c x⁴`. |
 | [`PolynomialReduction.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PolynomialReduction.lean) | Reduction formulas with the quotient and the remainder of a polynomial. |
+| [`PolynomialSums.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PolynomialSums.lean) | Sums over the coefficients of a polynomial. |
 | [`PositiveFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PositiveFactor.lean) | A constant factor inside a power. |
 | [`PowerBase.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PowerBase.lean) | The base of a power with a nonconstant exponent. |
 | [`PowerIdentities.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PowerIdentities.lean) | Identities of powers with principal values. |
@@ -260,6 +264,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`ReductionDerivative.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReductionDerivative.lean) | Reduction formulas with the derivative of an arbitrary function. |
 | [`ReductionExponent.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReductionExponent.lean) | Bases of exponents that are linear or quadratic in the variable. |
 | [`ReductionFormula.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReductionFormula.lean) | Results with boundary terms and integrals. |
+| [`ReductionGivenDerivative.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReductionGivenDerivative.lean) | Reductions `A + C ∫ H dx` with given derivatives. |
 | [`ReductionScale.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReductionScale.lean) | Constant factors and endpoints in reduction formulas. |
 | [`ReductionTwoIntegrals.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReductionTwoIntegrals.lean) | Results with a boundary term, locally constant factors, and up to two integrals. |
 | [`RewrittenIntegrand.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RewrittenIntegrand.lean) | Rules that rewrite the integrand. |
@@ -307,6 +312,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`TrigonometricRadicands.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/TrigonometricRadicands.lean) | Square roots of `a + b sin (c + d x)` near a point, for both domains. |
 | [`TrigonometricValues.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/TrigonometricValues.lean) | Sines and cosines at small literals over ℂ as real values, and signs of values at 1. |
 | [`TrinomialProducts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/TrinomialProducts.lean) | Products of powers of `a + b x + c x²` and `a + b x² + c x⁴`: domains, signs, and corrected rules. |
+| [`TrinomialSums.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/TrinomialSums.lean) | The two sums of the reduction for `P(x) (a + b xⁿ + c x²ⁿ)ᵖ`. |
 | [`TrinomialSupport.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/TrinomialSupport.lean) | Support for the trinomial proofs of section 1.2.3, with their global `simp` lemmas. |
 | [`TwoLocalFactors.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/TwoLocalFactors.lean) | Two integrals with factors that are constant near each point. |
 | [`VariesQuadratic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/VariesQuadratic.lean) | A quadratic polynomial of a function that varies. |

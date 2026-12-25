@@ -24,25 +24,17 @@ def rule15 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.int (-1)) (.var "d")) (.app2 .add (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "r" (.args [(.var "m"), (.var "n")])))) (.pow (.var "n") (.int (-1)))) (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app2 .add (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "e"))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.var "p"))) (.pow (.var "x") (.app2 .add (.fn "r" (.args [(.var "m"), (.var "n")])) (.int 1)))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.app2 .add (.var "q") (.int 1)))) (.pow (.app2 .mul (.app2 .mul (.var "n") (.pow (.var "e") (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "r" (.args [(.var "m"), (.var "n")])))) (.pow (.var "n") (.int (-1))))))) (.app2 .add (.var "q") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.int 1) (.pow (.app2 .mul (.app2 .mul (.var "n") (.pow (.var "e") (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "r" (.args [(.var "m"), (.var "n")])))) (.pow (.var "n") (.int (-1))))))) (.app2 .add (.var "q") (.int 1))) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.fn "r" (.args [(.var "m"), (.var "n")]))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.app2 .add (.var "q") (.int 1)))) (.app2 .mul (.app2 .mul (.int 1) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.int (-1)))) (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "n") (.pow (.var "e") (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "r" (.args [(.var "m"), (.var "n")])))) (.pow (.var "n") (.int (-1))))))) (.app2 .add (.var "q") (.int 1))) (.pow (.var "x") (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "r" (.args [(.var "m"), (.var "n")])))))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .mul (.var "c") (.pow (.var "x") (.app2 .mul (.int 2) (.var "n"))))) (.var "p"))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.app2 .mul (.int (-1)) (.var "d")) (.app2 .add (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "r" (.args [(.var "m"), (.var "n")])))) (.pow (.var "n") (.int (-1)))) (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .add (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "e"))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.var "p"))) (.app2 .add (.app2 .mul (.var "d") (.app2 .add (.fn "r" (.args [(.var "m"), (.var "n")])) (.int 1))) (.app2 .mul (.app2 .mul (.var "e") (.app2 .add (.app2 .add (.fn "r" (.args [(.var "m"), (.var "n")])) (.app2 .mul (.var "n") (.app2 .add (.var "q") (.int 1)))) (.int 1))) (.pow (.var "x") (.var "n")))))))))]
   independent := ["m", "d", "e", "n", "q", "a", "b", "c", "n2", "p"]
-  conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
-    .ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
-    .int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .int (.var "p"),
-    .gt (.var "p") (.int 0),
-    .int (.var "q"),
-    .gt (.int (-1)) (.var "q"),
-    .int (.var "m"),
-    .gt (.var "m") (.int 0),
-    .int (.fn "r" (.args [(.var "m"), (.var "n")])),
+  conditions := [.int (.fn "r" (.args [(.var "m"), (.var "n")])),
     .ge (.fn "r" (.args [(.var "m"), (.var "n")])) (.int 0),
     .gt (.var "n") (.fn "r" (.args [(.var "m"), (.var "n")])),
     .int (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "r" (.args [(.var "m"), (.var "n")])))) (.pow (.var "n") (.int (-1)))),
-    .ne (.var "d") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+    .eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
+    .ne (.var "n") (.int 0),
+    .ne (.app2 .add (.var "q") (.int 1)) (.int 0),
+    .int (.fn "r" (.args [(.var "m"), (.var "n")])),
+    .defined (.pow (.app2 .mul (.int (-1)) (.var "d")) (.app2 .add (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "r" (.args [(.var "m"), (.var "n")])))) (.pow (.var "n") (.int (-1)))) (.app2 .mul (.int (-1)) (.int 1)))),
+    .defined (.pow (.app2 .add (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "e"))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.var "p")),
+    .defined (.pow (.var "e") (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "r" (.args [(.var "m"), (.var "n")])))) (.pow (.var "n") (.int (-1))))))]
   priority := 202824
   description := "RUBI 1.2.3.4 #21"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:21" "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#21"
@@ -58,23 +50,17 @@ def rule16 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.int (-1)) (.var "d")) (.app2 .add (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "r" (.args [(.var "m"), (.var "n")])))) (.pow (.var "n") (.int (-1)))) (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.var "p"))) (.pow (.var "x") (.app2 .add (.fn "r" (.args [(.var "m"), (.var "n")])) (.int 1)))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.app2 .add (.var "q") (.int 1)))) (.pow (.app2 .mul (.app2 .mul (.var "n") (.pow (.var "e") (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "r" (.args [(.var "m"), (.var "n")])))) (.pow (.var "n") (.int (-1))))))) (.app2 .add (.var "q") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.int 1) (.pow (.app2 .mul (.app2 .mul (.var "n") (.pow (.var "e") (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "r" (.args [(.var "m"), (.var "n")])))) (.pow (.var "n") (.int (-1))))))) (.app2 .add (.var "q") (.int 1))) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.fn "r" (.args [(.var "m"), (.var "n")]))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.app2 .add (.var "q") (.int 1)))) (.app2 .mul (.app2 .mul (.int 1) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.int (-1)))) (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "n") (.pow (.var "e") (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "r" (.args [(.var "m"), (.var "n")])))) (.pow (.var "n") (.int (-1))))))) (.app2 .add (.var "q") (.int 1))) (.pow (.var "x") (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "r" (.args [(.var "m"), (.var "n")])))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.app2 .mul (.int 2) (.var "n"))))) (.var "p"))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.app2 .mul (.int (-1)) (.var "d")) (.app2 .add (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "r" (.args [(.var "m"), (.var "n")])))) (.pow (.var "n") (.int (-1)))) (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.var "p"))) (.app2 .add (.app2 .mul (.var "d") (.app2 .add (.fn "r" (.args [(.var "m"), (.var "n")])) (.int 1))) (.app2 .mul (.app2 .mul (.var "e") (.app2 .add (.app2 .add (.fn "r" (.args [(.var "m"), (.var "n")])) (.app2 .mul (.var "n") (.app2 .add (.var "q") (.int 1)))) (.int 1))) (.pow (.var "x") (.var "n")))))))))]
   independent := ["m", "d", "e", "n", "q", "a", "c", "n2", "p"]
-  conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
-    .int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .int (.var "p"),
-    .gt (.var "p") (.int 0),
-    .int (.var "q"),
-    .gt (.int (-1)) (.var "q"),
-    .int (.var "m"),
-    .gt (.var "m") (.int 0),
-    .int (.fn "r" (.args [(.var "m"), (.var "n")])),
+  conditions := [.int (.fn "r" (.args [(.var "m"), (.var "n")])),
     .ge (.fn "r" (.args [(.var "m"), (.var "n")])) (.int 0),
     .gt (.var "n") (.fn "r" (.args [(.var "m"), (.var "n")])),
     .int (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "r" (.args [(.var "m"), (.var "n")])))) (.pow (.var "n") (.int (-1)))),
-    .ne (.var "d") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "c") (.int 0)]
+    .eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
+    .ne (.var "n") (.int 0),
+    .ne (.app2 .add (.var "q") (.int 1)) (.int 0),
+    .int (.fn "r" (.args [(.var "m"), (.var "n")])),
+    .defined (.pow (.app2 .mul (.int (-1)) (.var "d")) (.app2 .add (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "r" (.args [(.var "m"), (.var "n")])))) (.pow (.var "n") (.int (-1)))) (.app2 .mul (.int (-1)) (.int 1)))),
+    .defined (.pow (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.var "p")),
+    .defined (.pow (.var "e") (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "r" (.args [(.var "m"), (.var "n")])))) (.pow (.var "n") (.int (-1))))))]
   priority := 202825
   description := "RUBI 1.2.3.4 #22"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:22" "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#22"
@@ -90,25 +76,19 @@ def rule17 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.int (-1)) (.var "d")) (.app2 .add (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "r" (.args [(.var "m"), (.var "n")])))) (.pow (.var "n") (.int (-1)))) (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app2 .add (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "e"))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.var "p"))) (.pow (.var "x") (.app2 .add (.fn "r" (.args [(.var "m"), (.var "n")])) (.int 1)))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.app2 .add (.var "q") (.int 1)))) (.pow (.app2 .mul (.app2 .mul (.var "n") (.pow (.var "e") (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "r" (.args [(.var "m"), (.var "n")])))) (.pow (.var "n") (.int (-1))))))) (.app2 .add (.var "q") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.int (-1)) (.var "d")) (.app2 .add (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "r" (.args [(.var "m"), (.var "n")])))) (.pow (.var "n") (.int (-1)))) (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app2 .mul (.app2 .mul (.var "n") (.pow (.var "e") (.app2 .mul (.int 2) (.var "p")))) (.app2 .add (.var "q") (.int 1))) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.app2 .add (.var "q") (.int 1)))) (.app2 .mul (.app2 .mul (.int 1) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.int (-1)))) (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "n") (.pow (.app2 .mul (.int (-1)) (.var "d")) (.app2 .add (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "r" (.args [(.var "m"), (.var "n")]))))) (.pow (.var "n") (.int (-1)))) (.int 1)))) (.pow (.var "e") (.app2 .mul (.int 2) (.var "p")))) (.app2 .add (.var "q") (.int 1))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .mul (.var "c") (.pow (.var "x") (.app2 .mul (.int 2) (.var "n"))))) (.var "p"))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "e") (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "r" (.args [(.var "m"), (.var "n")]))))) (.pow (.var "n") (.int (-1)))))) (.pow (.app2 .add (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "e"))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.var "p"))) (.pow (.var "x") (.app2 .mul (.int (-1)) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "r" (.args [(.var "m"), (.var "n")]))))))) (.app2 .add (.app2 .mul (.var "d") (.app2 .add (.fn "r" (.args [(.var "m"), (.var "n")])) (.int 1))) (.app2 .mul (.app2 .mul (.var "e") (.app2 .add (.app2 .add (.fn "r" (.args [(.var "m"), (.var "n")])) (.app2 .mul (.var "n") (.app2 .add (.var "q") (.int 1)))) (.int 1))) (.pow (.var "x") (.var "n")))))))))]
   independent := ["m", "d", "e", "n", "q", "a", "b", "c", "n2", "p"]
-  conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
-    .ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
-    .int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .int (.var "p"),
-    .gt (.var "p") (.int 0),
-    .int (.var "q"),
-    .gt (.int (-1)) (.var "q"),
-    .int (.var "m"),
-    .gt (.int 0) (.var "m"),
-    .int (.fn "r" (.args [(.var "m"), (.var "n")])),
+  conditions := [.int (.fn "r" (.args [(.var "m"), (.var "n")])),
     .ge (.fn "r" (.args [(.var "m"), (.var "n")])) (.int 0),
     .gt (.var "n") (.fn "r" (.args [(.var "m"), (.var "n")])),
     .int (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "r" (.args [(.var "m"), (.var "n")])))) (.pow (.var "n") (.int (-1)))),
+    .eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
+    .ne (.var "n") (.int 0),
+    .ne (.app2 .add (.var "q") (.int 1)) (.int 0),
+    .int (.fn "r" (.args [(.var "m"), (.var "n")])),
     .ne (.var "d") (.int 0),
+    .defined (.pow (.app2 .add (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "e"))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.var "p")),
     .ne (.var "e") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+    .defined (.pow (.var "e") (.app2 .mul (.int 2) (.var "p"))),
+    .int (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "r" (.args [(.var "m"), (.var "n")])))) (.pow (.var "n") (.int (-1))))]
   priority := 202826
   description := "RUBI 1.2.3.4 #23"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:23" "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#23"
@@ -124,23 +104,19 @@ def rule18 : CRule where
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.int (-1)) (.var "d")) (.app2 .add (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "r" (.args [(.var "m"), (.var "n")])))) (.pow (.var "n") (.int (-1)))) (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.var "p"))) (.pow (.var "x") (.app2 .add (.fn "r" (.args [(.var "m"), (.var "n")])) (.int 1)))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.app2 .add (.var "q") (.int 1)))) (.pow (.app2 .mul (.app2 .mul (.var "n") (.pow (.var "e") (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "r" (.args [(.var "m"), (.var "n")])))) (.pow (.var "n") (.int (-1))))))) (.app2 .add (.var "q") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.int (-1)) (.var "d")) (.app2 .add (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "r" (.args [(.var "m"), (.var "n")])))) (.pow (.var "n") (.int (-1)))) (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app2 .mul (.app2 .mul (.var "n") (.pow (.var "e") (.app2 .mul (.int 2) (.var "p")))) (.app2 .add (.var "q") (.int 1))) (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.app2 .add (.var "q") (.int 1)))) (.app2 .mul (.app2 .mul (.int 1) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "n")))) (.int (-1)))) (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "n") (.pow (.app2 .mul (.int (-1)) (.var "d")) (.app2 .add (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "r" (.args [(.var "m"), (.var "n")]))))) (.pow (.var "n") (.int (-1)))) (.int 1)))) (.pow (.var "e") (.app2 .mul (.int 2) (.var "p")))) (.app2 .add (.var "q") (.int 1))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.app2 .mul (.int 2) (.var "n"))))) (.var "p"))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "e") (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "r" (.args [(.var "m"), (.var "n")]))))) (.pow (.var "n") (.int (-1)))))) (.pow (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.var "p"))) (.pow (.var "x") (.app2 .mul (.int (-1)) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "r" (.args [(.var "m"), (.var "n")]))))))) (.app2 .add (.app2 .mul (.var "d") (.app2 .add (.fn "r" (.args [(.var "m"), (.var "n")])) (.int 1))) (.app2 .mul (.app2 .mul (.var "e") (.app2 .add (.app2 .add (.fn "r" (.args [(.var "m"), (.var "n")])) (.app2 .mul (.var "n") (.app2 .add (.var "q") (.int 1)))) (.int 1))) (.pow (.var "x") (.var "n")))))))))]
   independent := ["m", "d", "e", "n", "q", "a", "c", "n2", "p"]
-  conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
-    .int (.var "n"),
-    .gt (.var "n") (.int 0),
-    .int (.var "p"),
-    .gt (.var "p") (.int 0),
-    .int (.var "m"),
-    .int (.var "q"),
-    .gt (.int (-1)) (.var "q"),
-    .gt (.int 0) (.var "m"),
-    .int (.fn "r" (.args [(.var "m"), (.var "n")])),
+  conditions := [.int (.fn "r" (.args [(.var "m"), (.var "n")])),
     .ge (.fn "r" (.args [(.var "m"), (.var "n")])) (.int 0),
     .gt (.var "n") (.fn "r" (.args [(.var "m"), (.var "n")])),
     .int (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "r" (.args [(.var "m"), (.var "n")])))) (.pow (.var "n") (.int (-1)))),
+    .eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
+    .ne (.var "n") (.int 0),
+    .ne (.app2 .add (.var "q") (.int 1)) (.int 0),
+    .int (.fn "r" (.args [(.var "m"), (.var "n")])),
     .ne (.var "d") (.int 0),
+    .defined (.pow (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.var "p")),
     .ne (.var "e") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "c") (.int 0)]
+    .defined (.pow (.var "e") (.app2 .mul (.int 2) (.var "p"))),
+    .int (.app2 .mul (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "r" (.args [(.var "m"), (.var "n")])))) (.pow (.var "n") (.int (-1))))]
   priority := 202827
   description := "RUBI 1.2.3.4 #24"
   provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p:24" "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#24"

@@ -2019,6 +2019,12 @@ _ROOT_TRINOMIAL = "RUBI's new integral has the denominator Sqrt[a + b x + c x^2]
 _ROOT_BINOMIAL = "RUBI's new integral has the denominator Sqrt[a + c x^2]; if a = 0, it has no value at x = 0, although the integrand is 0 there."
 _QUOTIENT = "RUBI's substitution is a quotient with this denominator; at its zeros it has no value, although the integrand has one."
 EXCLUDED_POINTS = {
+    "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p.m:29": (["x"], "the result has the factor x^(q - 5) and the residual integral the factor x^(q - 6), where q is the degree of Px; for q < 6 they have no value at x = 0, although the integrand has one."),
+    "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p.m:30": (["x"], "the result has the factor x^(q - 5) and the residual integral the factor x^(q - 6), where q is the degree of Px; for q < 6 they have no value at x = 0, although the integrand has one."),
+    "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p:41": (["x"], "the result has the factor x^(q - 5) and the residual integral the factor x^(q - 6), where q is the degree of Px; for q < 6 they have no value at x = 0, although the integrand has one."),
+    "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p:42": (["x"], "the result has the factor x^(q - 5) and the residual integral the factor x^(q - 6), where q is the degree of Px; for q < 6 they have no value at x = 0, although the integrand has one."),
+    "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.5 P(x) (a+b x^n+c x^(2 n))^p:18": (["x"], "the result and the residual integral have factors x^(q - 2 n + 1) and x^(q - 2 n), where q is the degree in x; for q < 2 n one of them has no value at x = 0, although the integrand has one."),
+    "rubi:1 Algebraic functions/1.3 Polynomial products/1.3.4 P(x) Q(x)^p:21": (["x"], "the result and the residual integral have factors x^(m - n + 1) and x^(m - n), where m and n are the degrees of Pm and Qn; for m < n one of them has no value at x = 0, although the integrand can have one."),
     "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.2 P(x) Q(x)^p:7": (["Add[Multiply[A, Add[n, Multiply[-1, 1]]], Multiply[-1, B, Power[x, n]]]"], _QUOTIENT),
     "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.2 P(x) Q(x)^p:8": (["Add[Multiply[A, Add[m, Multiply[-1, n], 1]], Multiply[B, Add[m, 1], Power[x, n]]]"], _QUOTIENT),
     "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m:96": (["Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]]"], _ROOT_TRINOMIAL),
@@ -4364,6 +4370,8 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
             return ("defined", conv(t[1], ctx, False))
         if t[0] in ("DefinedNearQ", "OpenDomainQ", "NonconstantQ", "ApartQ"):
             return ("pred", rubi_readings.PREDICATES[t[0]], ctx.x, [conv(u, ctx, False) for u in t[1:]], [])
+        if t[0] == "ConstQ":  # a term with x that has the same value at every x
+            return ("pred", "osr1#constant", ctx.x, [conv(t[1], ctx, False)], [])
         a, b = (conv(u, ctx, False) for u in two_sides(t))
         if t[0] == "AboveQ":  # a > b for terms that contain x
             return ("pred", rubi_readings.PREDICATES["AboveQ"], ctx.x, (a, b), ())
@@ -4396,6 +4404,8 @@ def open_math(t) -> dict:
 
     def om(name: str, *args) -> dict:
         return {"kind": "OMA", "applicant": {"kind": "OMS", "cd": "", "name": name}, "arguments": list(args)}
+    if t[0] == "Sum":  # Sum[u, {i, a, b}], printed as Sum(u, i, a, b)
+        t = [*t[:2], *t[2][1:]]
     h, args = t[0], [open_math(a) for a in t[1:]]
     if h == "Multiply":
         number, above, below = 1, [], []
@@ -4428,10 +4438,12 @@ def open_math(t) -> dict:
         return {"kind": "OMV", "name": f"{t[1]}'"}
     if args == [{"kind": "OMV", "name": "x"}]:  # a function metavariable: f(x)
         return {"kind": "OMA", "applicant": {"kind": "OMV", "name": h}, "arguments": args}
-    if h in ("Expon", "Coeff") or re.fullmatch(r"[a-z]\d?", h):  # or a constant of the result, e[a, b, p]
+    if h in ("Expon", "Coeff", "Sum") or re.fullmatch(r"[a-z]\d?", h):  # or a constant of the result, e[a, b, p]
         return {"kind": "OMA", "applicant": {"kind": "OMV", "name": h}, "arguments": args}
     if h in ("DefinedNearQ", "OpenDomainQ", "NonconstantQ"):
         return om(h[:-1].lower(), *args)
+    if h == "ConstQ":
+        return om("constant", *args)
     return om({"NeQ": "neq", "ApartQ": "neq", "EqQ": "eq", "GtQ": "gt", "AboveQ": "gt", "GeQ": "geq", "LtQ": "lt", "LeQ": "leq", "Or": "or",
                "Add": "plus", "Multiply": "times", "Power": "power", "Rt": "root",
                "Log": "ln", "Sinh": "sinh", "GCD": "gcd"}[h], *args)
