@@ -11,6 +11,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | File | About |
 |---|---|
 | [`AbsoluteFactors.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AbsoluteFactors.lean) | A factor that is constant near each point, with absolute values. |
+| [`AbsoluteMonomial.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AbsoluteMonomial.lean) | Monomials with absolute values. |
 | [`AbsoluteRatios.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AbsoluteRatios.lean) | Powers over ℝ of a multiple of a function, with absolute values. |
 | [`AbsoluteSquares.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AbsoluteSquares.lean) | A power of a square over ℝ, with an absolute value. |
 | [`AddedTerm.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AddedTerm.lean) | A rule for `0 D + F` gives one for `F`: the term `D` carries what a cut leaves out. |
@@ -40,6 +41,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`BinomialFractionSums.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BinomialFractionSums.lean) | Partial fractions of `x^j / (a + b x^n)` with constants `r` and `s`. |
 | [`BinomialPartialFractions.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BinomialPartialFractions.lean) | Partial fractions of `x^m / (a + b x^n)` with cosines. |
 | [`BinomialProducts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BinomialProducts.lean) | Products of powers of `a + b x^n`: recurrences, proportional factors, and corrected rules. |
+| [`BoundedDegree.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BoundedDegree.lean) | Polynomials with a bounded degree. |
 | [`BracketMoves.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BracketMoves.lean) | Rules that only move brackets. |
 | [`BranchCutBody.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BranchCutBody.lean) | Rules whose proof uses that the listed expressions are off their cuts. |
 | [`BranchCutConstants.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BranchCutConstants.lean) | Branch cuts of arctangents without a condition on the coefficient. |
@@ -56,6 +58,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`ComplexSquareRoots.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ComplexSquareRoots.lean) | The complex square root at nonnegative real numbers and at small literals. |
 | [`ConjugatePowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ConjugatePowers.lean) | Exponentials of `arctan(w)` and `arctanh(w)` as powers of two conjugate factors. |
 | [`ConjugateQuotient.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ConjugateQuotient.lean) | Quotients of two conjugate factors. |
+| [`ConjugateRadicands.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ConjugateRadicands.lean) | Radicands `a + b s` and `c + d s` with `b c + a d = 0` and `a² = b²`. |
 | [`ConstantAngle.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ConstantAngle.lean) | Radicands with a constant angle. |
 | [`ConstantFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ConstantFactor.lean) | A factor with one value in front of an integral. |
 | [`ConstantRemainder.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ConstantRemainder.lean) | Results `C ∫ H₁ + ∫ H₂` with a constant `C` that is written with `x`. |
@@ -84,7 +87,10 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`EntireHypergeometric.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EntireHypergeometric.lean) | The entire generalized hypergeometric functions. |
 | [`ErrorFunctions.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ErrorFunctions.lean) | Error functions, for both domains. |
 | [`ErrorIntegrals.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ErrorIntegrals.lean) | Laws of the error functions and the Fresnel integrals, for both domains. |
+| [`EulerShift.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EulerShift.lean) | Euler's substitution `y = d + e x + f √(a + b x + c x²)`. |
+| [`EulerShiftCovers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EulerShiftCovers.lean) | Euler's substitution over ℝ where `y` varies. |
 | [`EulerSubstitutions.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EulerSubstitutions.lean) | The square root of a quadratic polynomial, for Euler's substitutions. |
+| [`EvenPolynomials.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EvenPolynomials.lean) | A polynomial in `x²`. |
 | [`EvenPower.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EvenPower.lean) | A real power that is positive. |
 | [`ExcludedArguments.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ExcludedArguments.lean) | Integral functions of an argument that is not zero. |
 | [`ExcludedPoints.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ExcludedPoints.lean) | Rules that leave out points. |
@@ -98,14 +104,18 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`ExponentialRules.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ExponentialRules.lean) | Rules for `F ^ q(x)`, with and without a substitution. |
 | [`FactorReduction.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/FactorReduction.lean) | A factor with derivative zero in front of an integral. |
 | [`FactorSlope.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/FactorSlope.lean) | Locally constant factors of unknown functions. |
+| [`FactoredSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/FactoredSubstitution.lean) | A quadratic power split into two linear factors. |
 | [`FlatSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/FlatSubstitution.lean) | Substitution at a point where the new variable has the derivative 0. |
 | [`FractionalRoots.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/FractionalRoots.lean) | Substitutions with cube and fourth roots. |
 | [`FreeFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/FreeFactor.lean) | Rules with a free factor `ff[e, f]`, over ℝ. |
 | [`General.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/General.lean) | Lemmas used by several chapters: domains, derivatives, changes of variable, and integrand rewrites. |
 | [`GeneralRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/GeneralRoot.lean) | The substitution `y = u ^ (1/k)` for any base `u`. |
+| [`HalfAngleSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/HalfAngleSubstitution.lean) | The sine and cosine in terms of a half angle. |
 | [`HalfAngles.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/HalfAngles.lean) | Half angles of `arccosh`, `arccos`, and `arcsin` of `c + d x²` with `c = ±1`. |
 | [`HalfAnglesImaginary.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/HalfAnglesImaginary.lean) | Half angles of `arcsinh (c + d x²)` with `c² = -1`. |
 | [`HalfPower.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/HalfPower.lean) | The power `x ^ (n/2)` beside `x ^ n`. |
+| [`HalfPowerDerivatives.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/HalfPowerDerivatives.lean) | Derivatives of products with a square root of `a + b sin u`, where `a² = b²`. |
+| [`HalfRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/HalfRoot.lean) | The substitution `y = √U` where `U + V = 1`. |
 | [`HalfShift.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/HalfShift.lean) | The exponents m and m + 1/2. |
 | [`HeadFree.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/HeadFree.lean) | Rules without heads, over ℝ with an open part. |
 | [`HurwitzZeta.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/HurwitzZeta.lean) | The Hurwitz zeta function `ζ(s, a)` for `Re a > 0`. |
@@ -152,6 +162,8 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`InverseTangentSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseTangentSubstitution.lean) | One integral at `arctan w` or `arctanh w`. |
 | [`InverseTangentValues.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseTangentValues.lean) | The sine and cosine of an inverse tangent. |
 | [`InverseTrigonometric.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseTrigonometric.lean) | Inverse sine and cosine over ℝ as other inverse functions. |
+| [`IsolatedCutPoints.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IsolatedCutPoints.lean) | Cuts of a base that has no value at some isolated points. |
+| [`IsolatedSumZeros.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IsolatedSumZeros.lean) | Isolated zeros of a sum of a cosine and a sine. |
 | [`JumpNoAntiderivative.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/JumpNoAntiderivative.lean) | No antiderivative near a jump. |
 | [`LawsWithHeads.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LawsWithHeads.lean) | The laws of logarithms, powers, and inverse functions in an interpretation with heads. (Those of `PowerCalc` are in `OSR/FractionalPower/WithExt.lean`.) |
 | [`LinearCombination.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LinearCombination.lean) | Results that are linear combinations of integrals. |
@@ -203,6 +215,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`MonomialLogarithm.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/MonomialLogarithm.lean) | The laws of `Weight.power` with an open part, over ℝ and over ℂ off the cut of the logarithm. |
 | [`MonomialOverRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/MonomialOverRoot.lean) | Substitution of `x^(n/k) / D^(1/k)`. |
 | [`MonomialPower.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/MonomialPower.lean) | Powers of products over ℝ. |
+| [`MonomialTower.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/MonomialTower.lean) | Powers of `c x^q`. |
 | [`NestedAbsolutePowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/NestedAbsolutePowers.lean) | Powers of powers, with absolute values. |
 | [`NoCommonDomain.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/NoCommonDomain.lean) | Rules whose two sides never both have a real value. |
 | [`NoInstance.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/NoInstance.lean) | Rules with no instance over ℝ. |
@@ -231,6 +244,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`PolynomialDerivative.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PolynomialDerivative.lean) | The derivative of a polynomial, and polynomials in `xⁿ`. |
 | [`PolynomialDivisionValues.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PolynomialDivisionValues.lean) | Quotient and remainder as polynomials. |
 | [`PolynomialEvenDivision.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PolynomialEvenDivision.lean) | Division of a polynomial in `x²` by `a + b x² + c x⁴`. |
+| [`PolynomialFactors.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PolynomialFactors.lean) | Powers of the factors of a polynomial. |
 | [`PolynomialReduction.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PolynomialReduction.lean) | Reduction formulas with the quotient and the remainder of a polynomial. |
 | [`PolynomialSums.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PolynomialSums.lean) | Sums over the coefficients of a polynomial. |
 | [`PositiveFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PositiveFactor.lean) | A constant factor inside a power. |
@@ -240,14 +254,17 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`PowerSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PowerSubstitution.lean) | Reciprocal substitutions, square roots of powers, and integer multiples in exponentials. |
 | [`PowerSuccSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PowerSuccSubstitution.lean) | The substitution `y = x ^ (m + 1)`. |
 | [`PowerWeight.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PowerWeight.lean) | Substitutions `y = c x ^ n` and `y = ln (c x ^ n)`. |
+| [`PowerWeights.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PowerWeights.lean) | Powers of a power. |
 | [`PowersOfSquares.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PowersOfSquares.lean) | Integer powers of products of squares. |
 | [`ProductsOfRoots.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ProductsOfRoots.lean) | Powers of a product of two square roots. |
 | [`Provenance.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/Provenance.lean) | Source records of the rules that the proof modules state themselves. |
 | [`QuadraticPartialFractions.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuadraticPartialFractions.lean) | Partial fractions over the roots of a quadratic. |
 | [`QuadraticRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuadraticRoot.lean) | A root of `a + b x + c x ^ 2` over ℝ. |
+| [`QuadraticRootQuotient.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuadraticRootQuotient.lean) | `w = (b + 2 c v)/(2 √(s c) √T)` for `T = a + b v + c v²` and `s = ±1`. |
 | [`QuarterTurn.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuarterTurn.lean) | `a + b sin r` as a square of a sine, for `a ^ 2 = b ^ 2`. |
 | [`QuarticPolynomials.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuarticPolynomials.lean) | The value of a polynomial with degree at most 4. |
 | [`QuotientByRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuotientByRoot.lean) | Substitution of `x / D^(1/n)`. |
+| [`QuotientBySquareRootAlgebra.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuotientBySquareRootAlgebra.lean) | The algebra of substitutions `y = N/√D`. |
 | [`QuotientRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuotientRoot.lean) | Roots of a quotient of linear terms. |
 | [`QuotientWeight.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuotientWeight.lean) | The substitution `y = x ^ n / (a + b x ^ n)` over ℝ. |
 | [`RayIntegral.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RayIntegral.lean) | The solution of `z F' + B F = B f` that is regular at `0`. |
@@ -262,8 +279,10 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`RealTrigRule.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealTrigRule.lean) | Substitutions with a factor `√(cos² w) / cos w`, over ℝ. |
 | [`ReciprocalExponent.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalExponent.lean) | The substitution `y = x ^ n` where `1/n` is an integer. |
 | [`ReciprocalLocalFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalLocalFactor.lean) | The substitution `y = 1/x` with a factor that is constant only near each point. |
+| [`ReciprocalOfLinear.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalOfLinear.lean) | The substitution `y = 1/(d + e x)`. |
 | [`ReciprocalPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalPowers.lean) | The substitution `y = 1/x` in products of powers. |
 | [`ReciprocalQuadratic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalQuadratic.lean) | The substitution `y = 1/x` in powers of `d + e x²`. |
+| [`ReciprocalRootPolynomial.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalRootPolynomial.lean) | Substitution of `1/(b x)^(1/k)` in a polynomial. |
 | [`ReciprocalRootSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalRootSubstitution.lean) | Substitution of `1/(b x)^(1/k)`. |
 | [`ReciprocalRoots.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalRoots.lean) | Square roots in the derivatives of inverse functions of `1/w`. |
 | [`ReciprocalSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalSubstitution.lean) | The substitution `y = 1/x`. |
@@ -276,10 +295,13 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`RewrittenIntegrand.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RewrittenIntegrand.lean) | Rules that rewrite the integrand. |
 | [`RootLeaves.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RootLeaves.lean) | More subexpressions for the substitution `y = u ^ (1/k)`. |
 | [`RootOfUnitySums.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RootOfUnitySums.lean) | Partial fractions of `1 / (1 - y^N)` over the roots of unity. |
+| [`RootQuotient.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RootQuotient.lean) | The substitution `y = √N/√D` with square roots in front of the new integral. |
+| [`RootQuotients.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RootQuotients.lean) | The square root of `2 y / (1 + y)`. |
 | [`RootSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RootSubstitution.lean) | The substitution `y = u ^ (1/k)`. |
 | [`RootsOfRealSum.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RootsOfRealSum.lean) | The product of two square roots whose arguments have a real sum. |
 | [`ScaledBase.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ScaledBase.lean) | Powers of a positive multiple. |
 | [`ScaledConjugatePowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ScaledConjugatePowers.lean) | Powers of a constant multiple of one conjugate factor. |
+| [`ScaledIntegerPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ScaledIntegerPowers.lean) | `(b G^N)^p` as a constant times `(G / φ)^(N p)`. |
 | [`ScaledRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ScaledRoot.lean) | Powers of `x` in terms of a root of `c x`, over ℝ. |
 | [`Secant.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/Secant.lean) | Secant and cosecant: signs under roots, where cotangent is defined, and corrected rules. |
 | [`SegmentPrimitive.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SegmentPrimitive.lean) | Primitives along segments from the origin. |
@@ -294,6 +316,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`SqrtRatioCut.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SqrtRatioCut.lean) | `y = √(1 + u)/√(1 - u)` over ℂ off the branch cuts. |
 | [`SquareRadicand.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SquareRadicand.lean) | A radicand that is a constant times a square. |
 | [`SquareRootCalc.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SquareRootCalc.lean) | Square roots, for both domains. |
+| [`SquareRootRatio.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SquareRootRatio.lean) | The factor `√(s u²)/u` in front of a new integral. |
 | [`SquareRootSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SquareRootSubstitution.lean) | Substitution of a square root, or of a quotient by one. |
 | [`Statements.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/Statements.lean) | Expression abbreviations and source records used in rule statements. |
 | [`SubstitutionBoundaryTerm.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SubstitutionBoundaryTerm.lean) | A substitution with a boundary term, and powers of a square root. |
@@ -308,6 +331,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`Syntax.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/Syntax.lean) | Tactic abbreviations shared by hand-written proofs. |
 | [`TanCarry.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/TanCarry.lean) | Integrands of sin and cos with `y = tan(φ) / δ` or `y = cot(φ) / δ`. |
 | [`Tangent.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/Tangent.lean) | Tangent and cotangent: linear arguments, sample values, and corrected rules. |
+| [`ThreeHalfPower.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ThreeHalfPower.lean) | The power with the exponent 3/2. |
 | [`ThreeIntegrals.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ThreeIntegrals.lean) | Integration by parts with three integrals. |
 | [`ThreeLogarithms.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ThreeLogarithms.lean) | `arccosh(1/(c x))/(d + e x)` and `arcsinh(1/(c x))/(d + e x)`. |
 | [`TrigCarry.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/TrigCarry.lean) | Integrands of sin and cos with `y = γ T(a + k x)`. |

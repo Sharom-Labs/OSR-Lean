@@ -1,5 +1,6 @@
 module
 
+public import OSR.HeadSemantics
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Expr
@@ -434,15 +435,13 @@ def rule34 : CRule where
   integrals := [("I1", (.app2 .mul (.int 1) (.pow (.app2 .mul (.app2 .mul (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "x") (.int 2)))) (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d")))) (.pow (.var "x") (.int 2))) (.pow (.var "c") (.int (-1))))) (.int 2))) (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "f")))) (.pow (.var "x") (.int 2))) (.pow (.var "e") (.int (-1))))) (.int 2))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.var "x") (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))))]
   independent := ["a", "b", "c", "d", "e", "f"]
-  conditions := [.ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "f") (.int 0)]
+  conditions := [.gt (.app2 .mul (.var "a") (.var "c")) (.int 0), .gt (.app2 .mul (.var "a") (.var "e")) (.int 0)]
   priority := 19398
   description := "RUBI 1.1.3.5 #33"
   provenance := Toolkit.Statements.Helpers.integrationRec195_migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:33" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#33"
+
+/-- The heads of `rule34`. -/
+noncomputable def rule34.heads : List OSR.HeadSem := []
 
 end
 
@@ -462,15 +461,13 @@ def rule33 : CRule where
   integrals := [("I1", (.app2 .mul (.int 1) (.pow (.app2 .mul (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d")))) (.pow (.var "x") (.int 2))) (.pow (.var "c") (.int (-1))))) (.int 2)) (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "f")))) (.pow (.var "x") (.int 2))) (.pow (.var "e") (.int (-1))))) (.int 2))) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.var "x") (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))))]
   independent := ["a", "b", "c", "d", "e", "f"]
-  conditions := [.ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "f") (.int 0)]
+  conditions := [.gt (.app2 .mul (.var "a") (.var "c")) (.int 0), .gt (.app2 .mul (.var "a") (.var "e")) (.int 0)]
   priority := 19651
   description := "RUBI 1.1.3.5 #32"
   provenance := Toolkit.Statements.Helpers.integrationRec196_migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:32" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#32"
+
+/-- The heads of `rule33`. -/
+noncomputable def rule33.heads : List OSR.HeadSem := []
 
 end
 
@@ -791,15 +788,13 @@ def rule35 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d")))) (.pow (.var "x") (.int 2))) (.pow (.var "c") (.int (-1))))) (.int 2)) (.pow (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "f")))) (.pow (.var "x") (.int 2))) (.pow (.var "e") (.int (-1))))) (.int 2)) (.int (-1)))))]
   substs := [("I1", (.app2 .mul (.var "x") (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))))]
   independent := ["c", "d", "a", "b", "e", "f"]
-  conditions := [.ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "e") (.int 0),
-    .ne (.var "f") (.int 0)]
+  conditions := [.gt (.app2 .mul (.var "a") (.var "c")) (.int 0), .gt (.app2 .mul (.var "a") (.var "e")) (.int 0)]
   priority := 200613
   description := "RUBI 1.1.3.5 #34"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r:34" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.5 (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r.m#34"
+
+/-- The heads of `rule35`. -/
+noncomputable def rule35.heads : List OSR.HeadSem := []
 
 /-- RUBI 1.1.3.5 #35 -/
 def rule36 : CRule where

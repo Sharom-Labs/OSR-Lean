@@ -478,7 +478,9 @@ class Readings(Shapes):
             power = ["Power", self.x, r]
             self.result(lambda z: r if z == t else z)
             self.cs = [c for c in self.cs if c not in (["IGtQ", r, 0], ["GtQ", r, 0])] + [["IGtQ", r, 0]]
-            self.result(lambda z: p if z == ["Multiply", p, ["Power", power, -1]] else z)
+            quotient = "\u0006"
+            self.R = rewrite(self.R, lambda z: quotient if z == ["Multiply", p, ["Power", power, -1]] else z)
+            self.R = replace(replace(self.R, p, ["Multiply", power, p]), quotient, p)
             keep, self.cs = self.cs, []
             stated = self.R
             self.bind(p, "\u0005")
@@ -764,9 +766,9 @@ class Readings(Shapes):
             self.functions.add(r)
             rest = [r, x]
             degree = t[2][-1][-1][-1] if t[2][0] == "Add" else 1
-            self.cs += [["PolyQ", rest, x], ["LtQ", ["Expon", rest, x], degree]]
+            self.cs += [["PolyQ", rest, x], ["Or", ["LtQ", ["Expon", rest, x], degree], ["ConstQ", rest]]]  # 0 has no degree
             self.R = replace(self.R, t, rest)
-            what = f"any polynomial {r} of a degree less than {infix(degree)}"
+            what = f"any polynomial {r} that is constant or has a degree less than {infix(degree)}"
         self.R = rewrite(self.R, lambda s: ["Multiply", ["Add", s[1], ["Multiply", -1, rest]], ["Power", s[2], -1]]
                          if isinstance(s, list) and s[0] == "PolynomialQuotient" and s[1:] == t[1:] else s)
         self.note(f"remainder: {infix(t[1])} is not a polynomial, and Mathematica's PolynomialRemainder[E, M, x] and "

@@ -323,7 +323,7 @@ ROW_CHECK = """import OSRExport.Discovery
 {imports}
 open Lean OSRExport.Discovery OSR.Calculus
 
-/-- Why the export refuses the form of a rule (`checkIntRule` in scripts/Export.lean), with the variables that
+/-- Why the export refuses the form of a rule (`checkIntRule` in OSRExport/Integration.lean), with the variables that
 are the problem. RUBI's integrand has to give every variable of the result a value. -/
 def formProblems (r : CRule) : List String :=
   let residual := r.shape == .antiderivRec || r.shape == .antiderivSubst || r.shape == .antiderivShared

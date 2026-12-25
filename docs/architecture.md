@@ -251,10 +251,12 @@ OSR/IntegrationRec195.lean: refutations of rules with Subst (93)
 OSR/IntegrationRec196.lean: refutations of rules with Subst (94)
 OSR/Integration.lean   RUBI antiderivative rules (13) and the Integration catalogue (523)
 OSR/Export.lean        pure JSON rendering
-scripts/Export.lean    audit (types, axioms, registry, termination proofs),
-                       generation of rule set, reports and conformance cases
-scripts/export.py      `just export`: runs Export.lean, reusing the audit of
-                       catalogue sections whose inputs did not change
+OSRExport/             audit (types, axioms, registry, termination proofs),
+                       the parts of rule sets, reports and conformance cases
+scripts/Export.lean    runs OSRExport on a request of scripts/export.py
+scripts/export.py      `just export`: finds the parts that are out of date, has
+                       them written, and puts the files together
+scripts/export_parts.py  what each part depends on, and when it is reused
 schemas/               JSON Schema of the generated rule set
 OSRTest/               `#guard` tests and examples
 ```
@@ -343,7 +345,7 @@ covers every emitted symbol at its arity (`registry_covers_toOM`, from
 
 ## Rule sets
 
-The exporter knows rule sets through `RuleSet` records (`scripts/Export.lean`,
+The exporter knows rule sets through `RuleSet` records (`OSRExport/Catalogues.lean`,
 `ruleSets`): name, catalogue, profiles, termination theorems, extra seeds and
 the v0.1 rules not migrated.  Per rule set it writes `<set>.osr.json`,
 `<set>.report.json`, `<set>.report.md` and `conformance/<set>.cases.json`;
