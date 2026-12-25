@@ -2070,6 +2070,9 @@ EXCLUDED_POINTS = {
         "rubi@" + RELEASE + ":1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/"
         "1.2.2.5 P(x) (a+b x^2+c x^4)^p.m:8",
     )},
+    **{f"rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p:{n}": (
+        ["x"], "RUBI's result has x^(4 p - 1). Such a power has no value at x = 0, although the integrand can have one.")
+       for n in (15, 16)},
     "rubi:9 Miscellaneous/9.3 Miscellaneous integration rules:52": (
         ["x"], "RUBI's substitution divides by x, so the result has no value at x = 0, although the integrand can have one."),
     "rubi:8 Special functions/8.6 Gamma functions:20": (
@@ -4280,7 +4283,7 @@ def two_sides(t: list) -> list:
 def ranged_rule(src, legacy: str, rule: str) -> dict:
     """The rule with the conditions of its rows in data/condition-ranges.tsv."""
     pattern, conditions, result = src
-    added, marked, whole_pattern, dropped, shapes = [], [], False, set(), []
+    added, marked, whole_pattern, dropped, shapes, negative = [], [], False, set(), [], []
     for test, stated, *_ in RANGES[rule]:
         new = [] if stated == "-" else stated.split("; ")
         if test == "*":
@@ -4336,7 +4339,11 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
                 again = {f"{h}[{', '.join(map(ff, c[1:k]))}]" for c in naturals for h, k in (("IntegerQ", 2), ("GtQ", 3))}
                 again |= set(map(ff, fractions))
                 added = [t for t in added if t not in again]
-                conditions = ff(["List", *free, *shapes, *kinds, *naturals, *fractions])
+                # The remainder of a product with x^m, m < 0, is read as two constants or a polynomial.  Only the
+                # reading needs the test of m: it does not stay in the statement unless the row has it.
+                if "PolynomialRemainder" in result:
+                    negative = [c for c in si.parse_full_form(conditions)[1:] if c[0] == "ILtQ"]
+                conditions = ff(["List", *free, *shapes, *kinds, *naturals, *fractions, *negative])
                 result = ff(without_conditions(si.parse_full_form(result)))
         elif test in conditions or test in result:
             new = new[0] if len(new) == 1 else f"And[{', '.join(new)}]" if new else "True"
@@ -4350,7 +4357,7 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
         conditions = conditions[:-1] + f", FreeQ[{{{', '.join(dropped)}}}, x]}}"
     d = translate_rule((pattern, conditions, result), legacy, tests=not any(r[0] == "all" for r in RANGES[rule]))
     ctx = Ctx("x")
-    ctx.v2, ctx.shapes, ctx.funcs = True, True, function_names(d["body"])
+    ctx.v2, ctx.shapes, ctx.funcs = True, True, function_names([d["body"], d["result"], d["integrals"]])
 
     def literal(t):
         if t[0] == "Or":
@@ -4374,6 +4381,7 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
         d["conditions"] = []
     elif whole_pattern:
         left_out = [literal(t) for t in d["pattern_conditions"]]
+        left_out += [literal([h, *c[1:k]]) for c in negative for h, k in (("IntegerQ", 2), ("LtQ", 3))]
         d["conditions"] = [c for c in d["conditions"] if c not in left_out]
     d["ranged"] = [literal(si.parse_full_form(t)) for t in added]
     d["marked"] = {(kind, t): literal(si.parse_full_form(t)) for kind, t in marked}
@@ -4428,7 +4436,7 @@ def open_math(t) -> dict:
         return {"kind": "OMV", "name": f"{t[1]}'"}
     if args == [{"kind": "OMV", "name": "x"}]:  # a function metavariable: f(x)
         return {"kind": "OMA", "applicant": {"kind": "OMV", "name": h}, "arguments": args}
-    if h in ("Expon", "Coeff"):
+    if h in ("Expon", "Coeff") or re.fullmatch(r"[a-z]\d?", h):  # or a constant of the result, e[a, b, p]
         return {"kind": "OMA", "applicant": {"kind": "OMV", "name": h}, "arguments": args}
     if h in ("DefinedNearQ", "OpenDomainQ", "NonconstantQ"):
         return om(h[:-1].lower(), *args)
