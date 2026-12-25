@@ -118,6 +118,8 @@ The generated `trigonometry.report.md` is the authoritative per-rule record.
   arctan z = (i/2) ln((1 − iz)/(1 + iz)), Mathlib defines
   arctan z = −i/2 · log((1 + zi)/(1 − zi)).  They agree off the branch cuts
   (`OSR.MappingEvidence.arctan_cmp1`) and differ by π on them (`arctan_cmp1_on_cut`).
+  Since December 2026 `arctan` has no value on its branch cuts, as the other inverse functions, and the
+  mapping is `formally_related`.
 - **The v0.1 profiles do not terminate.**  Three cycles:
   - angle sum gives `sin(x + y) ⟶ sin x cos y + cos x sin y`, and
     product-to-sum then gives `sin x cos y ⟶ (sin(x + y) + sin(x − y))/2`,

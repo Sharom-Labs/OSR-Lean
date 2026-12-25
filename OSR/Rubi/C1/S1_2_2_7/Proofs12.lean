@@ -109,10 +109,8 @@ theorem listRule31_v2fractional_complex : CRule.HoldsFX listRule31.heads listRul
       | exact .inl hP
       | exact hS.mono fun v hv => .inl hv
       | exact hS.mono fun v hv => .inl (complexSqrt_ne_zero hv)
-      | exact g1.mono fun v hv => hv.1
-      | exact g1.mono fun v hv => hv.2
-      | exact hy.mono fun v hv => (ne_I_of_slit hv.1).1
-      | exact hy.mono fun v hv => (ne_I_of_slit hv.1).2
+      | exact g1
+      | exact hy.mono fun v hv => hv.1
       | exact hC.2.1.and hS |>.mono fun v hv => .inl (by simp only [hM]; convert hv.1 using 1; simp only [mul_inv]; ring)
       | exact hQ'.mono fun v hv => .inl ⟨a0, hv⟩
       | (simp [A0, B0, a0, d0, e0, qP, qB]; done)
@@ -217,10 +215,8 @@ theorem listRule32_v2fractional_complex : CRule.HoldsFX listRule32.heads listRul
       | exact .inl hP
       | exact hS.mono fun v hv => .inl hv
       | exact hS.mono fun v hv => .inl (complexSqrt_ne_zero hv)
-      | exact g1.mono fun v hv => hv.1
-      | exact g1.mono fun v hv => hv.2
-      | exact hy.mono fun v hv => (ne_I_of_slit hv.1).1
-      | exact hy.mono fun v hv => (ne_I_of_slit hv.1).2
+      | exact g1
+      | exact hy.mono fun v hv => hv.1
       | exact hC.2.1.and hS |>.mono fun v hv => .inl (by simp only [hM]; convert hv.1 using 1; simp only [mul_inv]; ring)
       | exact hQ'.mono fun v hv => .inl ⟨a0, hv⟩
       | (simp [A0, B0, a0, d0, e0, qP, qB]; done)

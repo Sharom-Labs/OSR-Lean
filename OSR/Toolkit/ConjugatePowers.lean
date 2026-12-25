@@ -133,12 +133,12 @@ theorem conjugatePowers_arctan (E : Ext ℂ) {w : ℂ} (h : 1 + w ^ 2 ∈ Comple
     congr 1
     ring
 
-/-- For an integer `k = i n/2` the exponential of `n arctan(w)` is a rational function of `w`, on the cut too. -/
-theorem exp_arctan_int (E : Ext ℂ) {w n : ℂ} (h : w ≠ Complex.I ∧ w ≠ -Complex.I) (k : ℤ) (hk : Complex.I * n * 2⁻¹ = k) :
+/-- For an integer `k = i n/2` the exponential of `n arctan(w)` is a rational function of `w`. -/
+theorem exp_arctan_int (E : Ext ℂ) {w n : ℂ} (h : (Interp.complex.withExt E).arctanDefined w) (k : ℤ) (hk : Complex.I * n * 2⁻¹ = k) :
     1 + -(Complex.I * w) ≠ 0 ∧ 1 + Complex.I * w ≠ 0 ∧ (Interp.complex.withExt E).exp (n * (Interp.complex.withExt E).arctan w) =
       (1 + -(Complex.I * w)) ^ k * ((1 + Complex.I * w) ^ k)⁻¹ := by
-  have n1 : 1 + -(Complex.I * w) ≠ 0 := fun e => h.2 (by linear_combination Complex.I * e + w * Complex.I_sq)
-  have n2 : 1 + Complex.I * w ≠ 0 := fun e => h.1 (by linear_combination Complex.I * e * (-1) + w * Complex.I_sq)
+  have n1 : 1 + -(Complex.I * w) ≠ 0 := fun e => Complex.slitPlane_ne_zero h (by linear_combination (1 + Complex.I * w) * e + w ^ 2 * Complex.I_sq)
+  have n2 : 1 + Complex.I * w ≠ 0 := fun e => Complex.slitPlane_ne_zero h (by linear_combination (1 - Complex.I * w) * e + w ^ 2 * Complex.I_sq)
   refine ⟨n1, n2, ?_⟩
   change Complex.exp (n * Complex.arctan w) = _
   rw [Complex.arctan, show n * (-Complex.I / 2 * Complex.log ((1 + w * Complex.I) / (1 - w * Complex.I))) =

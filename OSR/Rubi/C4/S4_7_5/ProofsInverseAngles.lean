@@ -19,9 +19,11 @@ namespace OSR.Rubi.S4_7_5
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 theorem rule1_nonzero_cosine_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) (hM : OpenMaps 𝕜)
-    (AT : ArctanAngle I) (AS : ArcsinAngle I) : ExcludedIsolatedF I P "x" rule1_nonzero_cosine.conditions rule1_nonzero_cosine.body [(.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))] ∧
-      AntiderivSubstHoldsF I P "x" rule1_nonzero_cosine.conditions (away rule1_nonzero_cosine.body [(.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))]) rule1_nonzero_cosine.result rule1_nonzero_cosine.integrals rule1_nonzero_cosine.substs := by
-  refine ⟨L.isolated_zeros _ (by rfl) fun env hc x hF => ?_, L.slope_subst hM (L.bases_away _ _ _) _ _ (by rfl)
+    (AT : ArctanAngle I P) {F' : Expr}
+    (hB : Bases I P rule1_nonzero_cosine.conditions rule1_nonzero_cosine.body F' [((.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))), .int 0), ((.pow (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.int 2)), .pow (.int 2) (.int (-1)))]) :
+    ExcludedIsolatedF I P "x" rule1_nonzero_cosine.conditions rule1_nonzero_cosine.body [(.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))] ∧
+      AntiderivSubstHoldsF I P "x" rule1_nonzero_cosine.conditions F' rule1_nonzero_cosine.result rule1_nonzero_cosine.integrals rule1_nonzero_cosine.substs := by
+  refine ⟨L.isolated_zeros _ (by rfl) fun env hc x hF => ?_, L.slope_subst hM hB _ _ (by rfl)
     (by rfl) (by decide) fun env hc x hN hz => ?_⟩
   · slope_values [rule1_nonzero_cosine] at hc hF ⊢
     have q0 := L.fn.sq (env "c" + env "d" * x)
@@ -32,11 +34,12 @@ theorem rule1_nonzero_cosine_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜
     generalize env "d" = d at *
     grind
   · have hF := hN.self_of_nhds
-    simp only [List.map_cons, List.map_nil, List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff,
+    simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff,
       implies_true, and_true] at hz
     slope_values [rule1_nonzero_cosine] at hc hF hz ⊢
     generalize env "I1" = I1, env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "m" = m, env "n" = n, env "p" = p at *
     clear hN
+    obtain ⟨hz, hz2⟩ := hz
     casesm* _ ∧ _
     have hd : d ≠ 0 := by assumption
     obtain ⟨jm, hjm⟩ : ∃ j : ℤ, m * 2⁻¹ = ↑j := by assumption
@@ -52,7 +55,7 @@ theorem rule1_nonzero_cosine_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜
       generalize I.cos (c + d * x) = C at h q0 hC
       field_simp at h
       exact one_ne_zero (α := 𝕜) (by linear_combination h - q0)
-    have hA := AT.defined _ hC
+    have hA := AT.defined _ hC hz2
     have em : I.sin ((2 * (jm : 𝕜)) * I.arctan (I.tan (c + d * x))) = I.sin ((2 * (jm : 𝕜)) * (c + d * x)) := (AT.even _ hC jm).1
     have en : I.sin ((2 * (jn : 𝕜)) * I.arctan (I.tan (c + d * x))) = I.sin ((2 * (jn : 𝕜)) * (c + d * x)) := (AT.even _ hC jn).1
     rw [em, en]
@@ -65,16 +68,32 @@ theorem rule1_nonzero_cosine_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜
       field_simp at h
       grind
 
-theorem rule1_nonzero_cosine_v2fractional_real : CRule.HoldsFX rule1_nonzero_cosine.heads rule1_nonzero_cosine .real :=
-  (holdsFX_excluded_angle ⟨rfl, rfl, rfl⟩ rule1_nonzero_cosine_substF).1 (by simp [Supported, rule1_nonzero_cosine.heads]) rfl
+theorem rule1_nonzero_cosine_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
+    rule1_nonzero_cosine.conditions rule1_nonzero_cosine.body rule1_nonzero_cosine.offCutComplex := by
+  refine cutThin_bases fun env hc t t0 hF e he => ?_
+  have hc' := hc
+  have L := Laws.complexWith E
+  slope_values [rule1_nonzero_cosine] at hc' hF
+  simp only [rule1_nonzero_cosine, List.mem_cons, List.not_mem_nil, or_false] at he
+  obtain rfl := he
+  exact ⟨hF.mono fun v hv => by
+      slope_values [rule1_nonzero_cosine] at ⊢,
+    (varies_cosine_square (E := E) (t := t) (a := env "c") (b := env "d") (by simp_all)).congr fun v => by
+      slope_values [rule1_nonzero_cosine]⟩
 
+theorem rule1_nonzero_cosine_v2fractional_real : CRule.HoldsFX rule1_nonzero_cosine.heads rule1_nonzero_cosine .real :=
+  (holdsFX_excluded_tangent ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => h) rule1_nonzero_cosine_substF).1 (by simp [Supported, rule1_nonzero_cosine.heads]) rfl
+
+/-- Over ℂ, off the branch cuts of the inverse tangent. -/
 theorem rule1_nonzero_cosine_v2fractional_complex : CRule.HoldsFX rule1_nonzero_cosine.heads rule1_nonzero_cosine .complex :=
-  (holdsFX_excluded_angle ⟨rfl, rfl, rfl⟩ rule1_nonzero_cosine_substF).2 (by simp [Supported, rule1_nonzero_cosine.heads]) rfl
+  (holdsFX_excluded_tangent ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => h) rule1_nonzero_cosine_substF).2 (by simp [Supported, rule1_nonzero_cosine.heads]) rule1_nonzero_cosine_cut
 
 theorem rule2_nonzero_sine_and_cosine_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) (hM : OpenMaps 𝕜)
-    (AT : ArctanAngle I) (AS : ArcsinAngle I) : ExcludedIsolatedF I P "x" rule2_nonzero_sine_and_cosine.conditions rule2_nonzero_sine_and_cosine.body [(.app2 .mul (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))] ∧
-      AntiderivSubstHoldsF I P "x" rule2_nonzero_sine_and_cosine.conditions (away rule2_nonzero_sine_and_cosine.body [(.app2 .mul (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))]) rule2_nonzero_sine_and_cosine.result rule2_nonzero_sine_and_cosine.integrals rule2_nonzero_sine_and_cosine.substs := by
-  refine ⟨L.isolated_zeros _ (by rfl) fun env hc x hF => ?_, L.slope_subst hM (L.bases_away _ _ _) _ _ (by rfl)
+    (AT : ArctanAngle I P) {F' : Expr}
+    (hB : Bases I P rule2_nonzero_sine_and_cosine.conditions rule2_nonzero_sine_and_cosine.body F' [((.app2 .mul (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))), .int 0), ((.pow (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.int 2)), .pow (.int 2) (.int (-1)))]) :
+    ExcludedIsolatedF I P "x" rule2_nonzero_sine_and_cosine.conditions rule2_nonzero_sine_and_cosine.body [(.app2 .mul (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))] ∧
+      AntiderivSubstHoldsF I P "x" rule2_nonzero_sine_and_cosine.conditions F' rule2_nonzero_sine_and_cosine.result rule2_nonzero_sine_and_cosine.integrals rule2_nonzero_sine_and_cosine.substs := by
+  refine ⟨L.isolated_zeros _ (by rfl) fun env hc x hF => ?_, L.slope_subst hM hB _ _ (by rfl)
     (by rfl) (by decide) fun env hc x hN hz => ?_⟩
   · slope_values [rule2_nonzero_sine_and_cosine] at hc hF ⊢
     have q0 := L.fn.sq (env "c" + env "d" * x)
@@ -85,11 +104,12 @@ theorem rule2_nonzero_sine_and_cosine_substF {𝕜 : Type} [RCLike 𝕜] {I : In
     generalize env "d" = d at *
     grind
   · have hF := hN.self_of_nhds
-    simp only [List.map_cons, List.map_nil, List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff,
+    simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff,
       implies_true, and_true] at hz
     slope_values [rule2_nonzero_sine_and_cosine] at hc hF hz ⊢
     generalize env "I1" = I1, env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "m" = m, env "n" = n, env "p" = p at *
     clear hN
+    obtain ⟨hz, hz2⟩ := hz
     casesm* _ ∧ _
     have hd : d ≠ 0 := by assumption
     obtain ⟨jm, hjm⟩ : ∃ j : ℤ, m * 2⁻¹ = ↑j := by assumption
@@ -110,7 +130,7 @@ theorem rule2_nonzero_sine_and_cosine_substF {𝕜 : Type} [RCLike 𝕜] {I : In
       field_simp at h
       exact one_ne_zero (α := 𝕜) (by linear_combination h - q0)
     rw [hct]
-    have hA := AT.defined _ hC
+    have hA := AT.defined _ hC hz2
     have em : I.cos ((2 * (jm : 𝕜)) * I.arctan (I.tan (c + d * x))) = I.cos ((2 * (jm : 𝕜)) * (c + d * x)) := (AT.even _ hC jm).2
     have en : I.cos ((2 * (jn : 𝕜)) * I.arctan (I.tan (c + d * x))) = I.cos ((2 * (jn : 𝕜)) * (c + d * x)) := (AT.even _ hC jn).2
     rw [em, en]
@@ -123,16 +143,32 @@ theorem rule2_nonzero_sine_and_cosine_substF {𝕜 : Type} [RCLike 𝕜] {I : In
       field_simp at h
       grind
 
-theorem rule2_nonzero_sine_and_cosine_v2fractional_real : CRule.HoldsFX rule2_nonzero_sine_and_cosine.heads rule2_nonzero_sine_and_cosine .real :=
-  (holdsFX_excluded_angle ⟨rfl, rfl, rfl⟩ rule2_nonzero_sine_and_cosine_substF).1 (by simp [Supported, rule2_nonzero_sine_and_cosine.heads]) rfl
+theorem rule2_nonzero_sine_and_cosine_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
+    rule2_nonzero_sine_and_cosine.conditions rule2_nonzero_sine_and_cosine.body rule2_nonzero_sine_and_cosine.offCutComplex := by
+  refine cutThin_bases fun env hc t t0 hF e he => ?_
+  have hc' := hc
+  have L := Laws.complexWith E
+  slope_values [rule2_nonzero_sine_and_cosine] at hc' hF
+  simp only [rule2_nonzero_sine_and_cosine, List.mem_cons, List.not_mem_nil, or_false] at he
+  obtain rfl := he
+  exact ⟨hF.mono fun v hv => by
+      slope_values [rule2_nonzero_sine_and_cosine] at ⊢,
+    (varies_cosine_square (E := E) (t := t) (a := env "c") (b := env "d") (by simp_all)).congr fun v => by
+      slope_values [rule2_nonzero_sine_and_cosine]⟩
 
+theorem rule2_nonzero_sine_and_cosine_v2fractional_real : CRule.HoldsFX rule2_nonzero_sine_and_cosine.heads rule2_nonzero_sine_and_cosine .real :=
+  (holdsFX_excluded_tangent ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => left_ne_zero_of_mul h) rule2_nonzero_sine_and_cosine_substF).1 (by simp [Supported, rule2_nonzero_sine_and_cosine.heads]) rfl
+
+/-- Over ℂ, off the branch cuts of the inverse tangent. -/
 theorem rule2_nonzero_sine_and_cosine_v2fractional_complex : CRule.HoldsFX rule2_nonzero_sine_and_cosine.heads rule2_nonzero_sine_and_cosine .complex :=
-  (holdsFX_excluded_angle ⟨rfl, rfl, rfl⟩ rule2_nonzero_sine_and_cosine_substF).2 (by simp [Supported, rule2_nonzero_sine_and_cosine.heads]) rfl
+  (holdsFX_excluded_tangent ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => left_ne_zero_of_mul h) rule2_nonzero_sine_and_cosine_substF).2 (by simp [Supported, rule2_nonzero_sine_and_cosine.heads]) rule2_nonzero_sine_and_cosine_cut
 
 theorem rule3_nonzero_cosine_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) (hM : OpenMaps 𝕜)
-    (AT : ArctanAngle I) (AS : ArcsinAngle I) : ExcludedIsolatedF I P "x" rule3_nonzero_cosine.conditions rule3_nonzero_cosine.body [(.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))] ∧
-      AntiderivSubstHoldsF I P "x" rule3_nonzero_cosine.conditions (away rule3_nonzero_cosine.body [(.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))]) rule3_nonzero_cosine.result rule3_nonzero_cosine.integrals rule3_nonzero_cosine.substs := by
-  refine ⟨L.isolated_zeros _ (by rfl) fun env hc x hF => ?_, L.slope_subst hM (L.bases_away _ _ _) _ _ (by rfl)
+    (AT : ArctanAngle I P) {F' : Expr}
+    (hB : Bases I P rule3_nonzero_cosine.conditions rule3_nonzero_cosine.body F' [((.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))), .int 0), ((.pow (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.int 2)), .pow (.int 2) (.int (-1)))]) :
+    ExcludedIsolatedF I P "x" rule3_nonzero_cosine.conditions rule3_nonzero_cosine.body [(.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))] ∧
+      AntiderivSubstHoldsF I P "x" rule3_nonzero_cosine.conditions F' rule3_nonzero_cosine.result rule3_nonzero_cosine.integrals rule3_nonzero_cosine.substs := by
+  refine ⟨L.isolated_zeros _ (by rfl) fun env hc x hF => ?_, L.slope_subst hM hB _ _ (by rfl)
     (by rfl) (by decide) fun env hc x hN hz => ?_⟩
   · slope_values [rule3_nonzero_cosine] at hc hF ⊢
     have q0 := L.fn.sq (env "c" + env "d" * x)
@@ -143,11 +179,12 @@ theorem rule3_nonzero_cosine_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜
     generalize env "d" = d at *
     grind
   · have hF := hN.self_of_nhds
-    simp only [List.map_cons, List.map_nil, List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff,
+    simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff,
       implies_true, and_true] at hz
     slope_values [rule3_nonzero_cosine] at hc hF hz ⊢
     generalize env "I1" = I1, env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "m" = m, env "n" = n, env "p" = p at *
     clear hN
+    obtain ⟨hz, hz2⟩ := hz
     casesm* _ ∧ _
     have hd : d ≠ 0 := by assumption
     obtain ⟨jm, hjm⟩ : ∃ j : ℤ, (m + -1) * 2⁻¹ = ↑j := by assumption
@@ -165,7 +202,7 @@ theorem rule3_nonzero_cosine_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜
       generalize I.cos (c + d * x) = C at h q0 hC
       field_simp at h
       exact one_ne_zero (α := 𝕜) (by linear_combination h - q0)
-    have hA := AT.defined _ hC
+    have hA := AT.defined _ hC hz2
     obtain ⟨σ, hσ, hj⟩ := AT.odd _ hC
     have em : I.sin ((2 * (jm : 𝕜) + 1) * I.arctan (I.tan (c + d * x))) = σ * I.sin ((2 * (jm : 𝕜) + 1) * (c + d * x)) := (hj jm).1
     have en : I.sin ((2 * (jn : 𝕜) + 1) * I.arctan (I.tan (c + d * x))) = σ * I.sin ((2 * (jn : 𝕜) + 1) * (c + d * x)) := (hj jn).1
@@ -186,16 +223,32 @@ theorem rule3_nonzero_cosine_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜
       field_simp at h
       grind
 
-theorem rule3_nonzero_cosine_v2fractional_real : CRule.HoldsFX rule3_nonzero_cosine.heads rule3_nonzero_cosine .real :=
-  (holdsFX_excluded_angle ⟨rfl, rfl, rfl⟩ rule3_nonzero_cosine_substF).1 (by simp [Supported, rule3_nonzero_cosine.heads]) rfl
+theorem rule3_nonzero_cosine_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
+    rule3_nonzero_cosine.conditions rule3_nonzero_cosine.body rule3_nonzero_cosine.offCutComplex := by
+  refine cutThin_bases fun env hc t t0 hF e he => ?_
+  have hc' := hc
+  have L := Laws.complexWith E
+  slope_values [rule3_nonzero_cosine] at hc' hF
+  simp only [rule3_nonzero_cosine, List.mem_cons, List.not_mem_nil, or_false] at he
+  obtain rfl := he
+  exact ⟨hF.mono fun v hv => by
+      slope_values [rule3_nonzero_cosine] at ⊢,
+    (varies_cosine_square (E := E) (t := t) (a := env "c") (b := env "d") (by simp_all)).congr fun v => by
+      slope_values [rule3_nonzero_cosine]⟩
 
+theorem rule3_nonzero_cosine_v2fractional_real : CRule.HoldsFX rule3_nonzero_cosine.heads rule3_nonzero_cosine .real :=
+  (holdsFX_excluded_tangent ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => h) rule3_nonzero_cosine_substF).1 (by simp [Supported, rule3_nonzero_cosine.heads]) rfl
+
+/-- Over ℂ, off the branch cuts of the inverse tangent. -/
 theorem rule3_nonzero_cosine_v2fractional_complex : CRule.HoldsFX rule3_nonzero_cosine.heads rule3_nonzero_cosine .complex :=
-  (holdsFX_excluded_angle ⟨rfl, rfl, rfl⟩ rule3_nonzero_cosine_substF).2 (by simp [Supported, rule3_nonzero_cosine.heads]) rfl
+  (holdsFX_excluded_tangent ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => h) rule3_nonzero_cosine_substF).2 (by simp [Supported, rule3_nonzero_cosine.heads]) rule3_nonzero_cosine_cut
 
 theorem rule4_nonzero_cosine_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) (hM : OpenMaps 𝕜)
-    (AT : ArctanAngle I) (AS : ArcsinAngle I) : ExcludedIsolatedF I P "x" rule4_nonzero_cosine.conditions rule4_nonzero_cosine.body [(.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))] ∧
-      AntiderivSubstHoldsF I P "x" rule4_nonzero_cosine.conditions (away rule4_nonzero_cosine.body [(.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))]) rule4_nonzero_cosine.result rule4_nonzero_cosine.integrals rule4_nonzero_cosine.substs := by
-  refine ⟨L.isolated_zeros _ (by rfl) fun env hc x hF => ?_, L.slope_subst hM (L.bases_away _ _ _) _ _ (by rfl)
+    (AT : ArctanAngle I P) {F' : Expr}
+    (hB : Bases I P rule4_nonzero_cosine.conditions rule4_nonzero_cosine.body F' [((.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))), .int 0), ((.pow (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.int 2)), .pow (.int 2) (.int (-1)))]) :
+    ExcludedIsolatedF I P "x" rule4_nonzero_cosine.conditions rule4_nonzero_cosine.body [(.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))] ∧
+      AntiderivSubstHoldsF I P "x" rule4_nonzero_cosine.conditions F' rule4_nonzero_cosine.result rule4_nonzero_cosine.integrals rule4_nonzero_cosine.substs := by
+  refine ⟨L.isolated_zeros _ (by rfl) fun env hc x hF => ?_, L.slope_subst hM hB _ _ (by rfl)
     (by rfl) (by decide) fun env hc x hN hz => ?_⟩
   · slope_values [rule4_nonzero_cosine] at hc hF ⊢
     have q0 := L.fn.sq (env "c" + env "d" * x)
@@ -206,11 +259,12 @@ theorem rule4_nonzero_cosine_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜
     generalize env "d" = d at *
     grind
   · have hF := hN.self_of_nhds
-    simp only [List.map_cons, List.map_nil, List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff,
+    simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff,
       implies_true, and_true] at hz
     slope_values [rule4_nonzero_cosine] at hc hF hz ⊢
     generalize env "I1" = I1, env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "m" = m, env "n" = n, env "p" = p at *
     clear hN
+    obtain ⟨hz, hz2⟩ := hz
     casesm* _ ∧ _
     have hd : d ≠ 0 := by assumption
     obtain ⟨jm, hjm⟩ : ∃ j : ℤ, (m + -1) * 2⁻¹ = ↑j := by assumption
@@ -228,7 +282,7 @@ theorem rule4_nonzero_cosine_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜
       generalize I.cos (c + d * x) = C at h q0 hC
       field_simp at h
       exact one_ne_zero (α := 𝕜) (by linear_combination h - q0)
-    have hA := AT.defined _ hC
+    have hA := AT.defined _ hC hz2
     obtain ⟨σ, hσ, hj⟩ := AT.odd _ hC
     have em : I.cos ((2 * (jm : 𝕜) + 1) * I.arctan (I.tan (c + d * x))) = σ * I.cos ((2 * (jm : 𝕜) + 1) * (c + d * x)) := (hj jm).2
     have en : I.cos ((2 * (jn : 𝕜) + 1) * I.arctan (I.tan (c + d * x))) = σ * I.cos ((2 * (jn : 𝕜) + 1) * (c + d * x)) := (hj jn).2
@@ -249,11 +303,25 @@ theorem rule4_nonzero_cosine_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜
       field_simp at h
       grind
 
-theorem rule4_nonzero_cosine_v2fractional_real : CRule.HoldsFX rule4_nonzero_cosine.heads rule4_nonzero_cosine .real :=
-  (holdsFX_excluded_angle ⟨rfl, rfl, rfl⟩ rule4_nonzero_cosine_substF).1 (by simp [Supported, rule4_nonzero_cosine.heads]) rfl
+theorem rule4_nonzero_cosine_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
+    rule4_nonzero_cosine.conditions rule4_nonzero_cosine.body rule4_nonzero_cosine.offCutComplex := by
+  refine cutThin_bases fun env hc t t0 hF e he => ?_
+  have hc' := hc
+  have L := Laws.complexWith E
+  slope_values [rule4_nonzero_cosine] at hc' hF
+  simp only [rule4_nonzero_cosine, List.mem_cons, List.not_mem_nil, or_false] at he
+  obtain rfl := he
+  exact ⟨hF.mono fun v hv => by
+      slope_values [rule4_nonzero_cosine] at ⊢,
+    (varies_cosine_square (E := E) (t := t) (a := env "c") (b := env "d") (by simp_all)).congr fun v => by
+      slope_values [rule4_nonzero_cosine]⟩
 
+theorem rule4_nonzero_cosine_v2fractional_real : CRule.HoldsFX rule4_nonzero_cosine.heads rule4_nonzero_cosine .real :=
+  (holdsFX_excluded_tangent ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => h) rule4_nonzero_cosine_substF).1 (by simp [Supported, rule4_nonzero_cosine.heads]) rfl
+
+/-- Over ℂ, off the branch cuts of the inverse tangent. -/
 theorem rule4_nonzero_cosine_v2fractional_complex : CRule.HoldsFX rule4_nonzero_cosine.heads rule4_nonzero_cosine .complex :=
-  (holdsFX_excluded_angle ⟨rfl, rfl, rfl⟩ rule4_nonzero_cosine_substF).2 (by simp [Supported, rule4_nonzero_cosine.heads]) rfl
+  (holdsFX_excluded_tangent ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => h) rule4_nonzero_cosine_substF).2 (by simp [Supported, rule4_nonzero_cosine.heads]) rule4_nonzero_cosine_cut
 
 theorem rule5_nonzero_sine_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) (hM : OpenMaps 𝕜)
     (AS : ArcsinAngle I)
@@ -498,9 +566,11 @@ theorem rule6_offCut_v2fractional_complex : CRule.HoldsFX rule6_offCut.heads rul
       (bases_complex E _ _ _ _ _ (by simp [rule6_offCut]))
 
 theorem rule7_nonzero_cosine_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) (hM : OpenMaps 𝕜)
-    (AT : ArctanAngle I) (AS : ArcsinAngle I) : ExcludedIsolatedF I P "x" rule7_nonzero_cosine.conditions rule7_nonzero_cosine.body [(.app1 .cos (.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))] ∧
-      AntiderivSubstHoldsF I P "x" rule7_nonzero_cosine.conditions (away rule7_nonzero_cosine.body [(.app1 .cos (.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))]) rule7_nonzero_cosine.result rule7_nonzero_cosine.integrals rule7_nonzero_cosine.substs := by
-  refine ⟨L.isolated_zeros _ (by rfl) fun env hc x hF => ?_, L.slope_subst hM (L.bases_away _ _ _) _ _ (by rfl)
+    (AT : ArctanAngle I P) {F' : Expr}
+    (hB : Bases I P rule7_nonzero_cosine.conditions rule7_nonzero_cosine.body F' [((.app1 .cos (.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))), .int 0), ((.pow (.app1 .cos (.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.int 2)), .pow (.int 2) (.int (-1)))]) :
+    ExcludedIsolatedF I P "x" rule7_nonzero_cosine.conditions rule7_nonzero_cosine.body [(.app1 .cos (.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))] ∧
+      AntiderivSubstHoldsF I P "x" rule7_nonzero_cosine.conditions F' rule7_nonzero_cosine.result rule7_nonzero_cosine.integrals rule7_nonzero_cosine.substs := by
+  refine ⟨L.isolated_zeros _ (by rfl) fun env hc x hF => ?_, L.slope_subst hM hB _ _ (by rfl)
     (by rfl) (by decide) fun env hc x hN hz => ?_⟩
   · slope_values [rule7_nonzero_cosine] at hc hF ⊢
     have q0 := L.fn.sq (1 * 2⁻¹ * (env "c" + env "d" * x))
@@ -511,11 +581,12 @@ theorem rule7_nonzero_cosine_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜
     generalize env "d" = d at *
     grind
   · have hF := hN.self_of_nhds
-    simp only [List.map_cons, List.map_nil, List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff,
+    simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff,
       implies_true, and_true] at hz
     slope_values [rule7_nonzero_cosine] at hc hF hz ⊢
     generalize env "I1" = I1, env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "m" = m, env "n" = n, env "p" = p at *
     clear hN
+    obtain ⟨hz, hz2⟩ := hz
     casesm* _ ∧ _
     have hd : d ≠ 0 := by assumption
     obtain ⟨jm, hjm⟩ : ∃ j : ℤ, m = ↑j := by assumption
@@ -531,7 +602,7 @@ theorem rule7_nonzero_cosine_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜
       generalize I.cos (1 * 2⁻¹ * (c + d * x)) = C at h q0 hC
       field_simp at h
       exact one_ne_zero (α := 𝕜) (by linear_combination h - q0)
-    have hA := AT.defined _ hC
+    have hA := AT.defined _ hC hz2
     have em : I.sin (2 * (jm : 𝕜) * I.arctan (I.tan (1 * 2⁻¹ * (c + d * x)))) = I.sin ((jm : 𝕜) * (c + d * x)) := (AT.even _ hC jm).1.trans (congrArg _ (by field_simp))
     have en : I.sin (2 * (jn : 𝕜) * I.arctan (I.tan (1 * 2⁻¹ * (c + d * x)))) = I.sin ((jn : 𝕜) * (c + d * x)) := (AT.even _ hC jn).1.trans (congrArg _ (by field_simp))
     rw [em, en]
@@ -544,16 +615,33 @@ theorem rule7_nonzero_cosine_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜
       field_simp at h
       grind
 
-theorem rule7_nonzero_cosine_v2fractional_real : CRule.HoldsFX rule7_nonzero_cosine.heads rule7_nonzero_cosine .real :=
-  (holdsFX_excluded_angle ⟨rfl, rfl, rfl⟩ rule7_nonzero_cosine_substF).1 (by simp [Supported, rule7_nonzero_cosine.heads]) rfl
+theorem rule7_nonzero_cosine_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
+    rule7_nonzero_cosine.conditions rule7_nonzero_cosine.body rule7_nonzero_cosine.offCutComplex := by
+  refine cutThin_bases fun env hc t t0 hF e he => ?_
+  have hc' := hc
+  have L := Laws.complexWith E
+  slope_values [rule7_nonzero_cosine] at hc' hF
+  simp only [rule7_nonzero_cosine, List.mem_cons, List.not_mem_nil, or_false] at he
+  obtain rfl := he
+  exact ⟨hF.mono fun v hv => by
+      slope_values [rule7_nonzero_cosine] at ⊢,
+    (varies_cosine_square (E := E) (t := t) (a := (1 * 2⁻¹ * env "c")) (b := (1 * 2⁻¹ * env "d")) (by simp_all)).congr fun v => by
+      slope_values [rule7_nonzero_cosine]
+      rw [mul_add, mul_assoc (1 * 2⁻¹ : ℂ) (env "d") v]⟩
 
+theorem rule7_nonzero_cosine_v2fractional_real : CRule.HoldsFX rule7_nonzero_cosine.heads rule7_nonzero_cosine .real :=
+  (holdsFX_excluded_tangent ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => h) rule7_nonzero_cosine_substF).1 (by simp [Supported, rule7_nonzero_cosine.heads]) rfl
+
+/-- Over ℂ, off the branch cuts of the inverse tangent. -/
 theorem rule7_nonzero_cosine_v2fractional_complex : CRule.HoldsFX rule7_nonzero_cosine.heads rule7_nonzero_cosine .complex :=
-  (holdsFX_excluded_angle ⟨rfl, rfl, rfl⟩ rule7_nonzero_cosine_substF).2 (by simp [Supported, rule7_nonzero_cosine.heads]) rfl
+  (holdsFX_excluded_tangent ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => h) rule7_nonzero_cosine_substF).2 (by simp [Supported, rule7_nonzero_cosine.heads]) rule7_nonzero_cosine_cut
 
 theorem rule8_nonzero_sine_and_cosine_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) (hM : OpenMaps 𝕜)
-    (AT : ArctanAngle I) (AS : ArcsinAngle I) : ExcludedIsolatedF I P "x" rule8_nonzero_sine_and_cosine.conditions rule8_nonzero_sine_and_cosine.body [(.app2 .mul (.app1 .cos (.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.app1 .sin (.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))))] ∧
-      AntiderivSubstHoldsF I P "x" rule8_nonzero_sine_and_cosine.conditions (away rule8_nonzero_sine_and_cosine.body [(.app2 .mul (.app1 .cos (.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.app1 .sin (.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))))]) rule8_nonzero_sine_and_cosine.result rule8_nonzero_sine_and_cosine.integrals rule8_nonzero_sine_and_cosine.substs := by
-  refine ⟨L.isolated_zeros _ (by rfl) fun env hc x hF => ?_, L.slope_subst hM (L.bases_away _ _ _) _ _ (by rfl)
+    (AT : ArctanAngle I P) {F' : Expr}
+    (hB : Bases I P rule8_nonzero_sine_and_cosine.conditions rule8_nonzero_sine_and_cosine.body F' [((.app2 .mul (.app1 .cos (.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.app1 .sin (.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))), .int 0), ((.pow (.app1 .cos (.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.int 2)), .pow (.int 2) (.int (-1)))]) :
+    ExcludedIsolatedF I P "x" rule8_nonzero_sine_and_cosine.conditions rule8_nonzero_sine_and_cosine.body [(.app2 .mul (.app1 .cos (.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.app1 .sin (.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))))] ∧
+      AntiderivSubstHoldsF I P "x" rule8_nonzero_sine_and_cosine.conditions F' rule8_nonzero_sine_and_cosine.result rule8_nonzero_sine_and_cosine.integrals rule8_nonzero_sine_and_cosine.substs := by
+  refine ⟨L.isolated_zeros _ (by rfl) fun env hc x hF => ?_, L.slope_subst hM hB _ _ (by rfl)
     (by rfl) (by decide) fun env hc x hN hz => ?_⟩
   · slope_values [rule8_nonzero_sine_and_cosine] at hc hF ⊢
     have q0 := L.fn.sq (1 * 2⁻¹ * (env "c" + env "d" * x))
@@ -564,11 +652,12 @@ theorem rule8_nonzero_sine_and_cosine_substF {𝕜 : Type} [RCLike 𝕜] {I : In
     generalize env "d" = d at *
     grind
   · have hF := hN.self_of_nhds
-    simp only [List.map_cons, List.map_nil, List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff,
+    simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff,
       implies_true, and_true] at hz
     slope_values [rule8_nonzero_sine_and_cosine] at hc hF hz ⊢
     generalize env "I1" = I1, env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "m" = m, env "n" = n, env "p" = p at *
     clear hN
+    obtain ⟨hz, hz2⟩ := hz
     casesm* _ ∧ _
     have hd : d ≠ 0 := by assumption
     obtain ⟨jm, hjm⟩ : ∃ j : ℤ, m = ↑j := by assumption
@@ -589,7 +678,7 @@ theorem rule8_nonzero_sine_and_cosine_substF {𝕜 : Type} [RCLike 𝕜] {I : In
       field_simp at h
       exact one_ne_zero (α := 𝕜) (by linear_combination h - q0)
     rw [hct]
-    have hA := AT.defined _ hC
+    have hA := AT.defined _ hC hz2
     have em : I.cos (2 * (jm : 𝕜) * I.arctan (I.tan (1 * 2⁻¹ * (c + d * x)))) = I.cos ((jm : 𝕜) * (c + d * x)) := (AT.even _ hC jm).2.trans (congrArg _ (by field_simp))
     have en : I.cos (2 * (jn : 𝕜) * I.arctan (I.tan (1 * 2⁻¹ * (c + d * x)))) = I.cos ((jn : 𝕜) * (c + d * x)) := (AT.even _ hC jn).2.trans (congrArg _ (by field_simp))
     rw [em, en]
@@ -602,16 +691,33 @@ theorem rule8_nonzero_sine_and_cosine_substF {𝕜 : Type} [RCLike 𝕜] {I : In
       field_simp at h
       grind
 
-theorem rule8_nonzero_sine_and_cosine_v2fractional_real : CRule.HoldsFX rule8_nonzero_sine_and_cosine.heads rule8_nonzero_sine_and_cosine .real :=
-  (holdsFX_excluded_angle ⟨rfl, rfl, rfl⟩ rule8_nonzero_sine_and_cosine_substF).1 (by simp [Supported, rule8_nonzero_sine_and_cosine.heads]) rfl
+theorem rule8_nonzero_sine_and_cosine_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
+    rule8_nonzero_sine_and_cosine.conditions rule8_nonzero_sine_and_cosine.body rule8_nonzero_sine_and_cosine.offCutComplex := by
+  refine cutThin_bases fun env hc t t0 hF e he => ?_
+  have hc' := hc
+  have L := Laws.complexWith E
+  slope_values [rule8_nonzero_sine_and_cosine] at hc' hF
+  simp only [rule8_nonzero_sine_and_cosine, List.mem_cons, List.not_mem_nil, or_false] at he
+  obtain rfl := he
+  exact ⟨hF.mono fun v hv => by
+      slope_values [rule8_nonzero_sine_and_cosine] at ⊢,
+    (varies_cosine_square (E := E) (t := t) (a := (1 * 2⁻¹ * env "c")) (b := (1 * 2⁻¹ * env "d")) (by simp_all)).congr fun v => by
+      slope_values [rule8_nonzero_sine_and_cosine]
+      rw [mul_add, mul_assoc (1 * 2⁻¹ : ℂ) (env "d") v]⟩
 
+theorem rule8_nonzero_sine_and_cosine_v2fractional_real : CRule.HoldsFX rule8_nonzero_sine_and_cosine.heads rule8_nonzero_sine_and_cosine .real :=
+  (holdsFX_excluded_tangent ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => left_ne_zero_of_mul h) rule8_nonzero_sine_and_cosine_substF).1 (by simp [Supported, rule8_nonzero_sine_and_cosine.heads]) rfl
+
+/-- Over ℂ, off the branch cuts of the inverse tangent. -/
 theorem rule8_nonzero_sine_and_cosine_v2fractional_complex : CRule.HoldsFX rule8_nonzero_sine_and_cosine.heads rule8_nonzero_sine_and_cosine .complex :=
-  (holdsFX_excluded_angle ⟨rfl, rfl, rfl⟩ rule8_nonzero_sine_and_cosine_substF).2 (by simp [Supported, rule8_nonzero_sine_and_cosine.heads]) rfl
+  (holdsFX_excluded_tangent ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => left_ne_zero_of_mul h) rule8_nonzero_sine_and_cosine_substF).2 (by simp [Supported, rule8_nonzero_sine_and_cosine.heads]) rule8_nonzero_sine_and_cosine_cut
 
 theorem rule9_nonzero_cosine_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) (hM : OpenMaps 𝕜)
-    (AT : ArctanAngle I) (AS : ArcsinAngle I) : ExcludedIsolatedF I P "x" rule9_nonzero_cosine.conditions rule9_nonzero_cosine.body [(.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))] ∧
-      AntiderivSubstHoldsF I P "x" rule9_nonzero_cosine.conditions (away rule9_nonzero_cosine.body [(.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))]) rule9_nonzero_cosine.result rule9_nonzero_cosine.integrals rule9_nonzero_cosine.substs := by
-  refine ⟨L.isolated_zeros _ (by rfl) fun env hc x hF => ?_, L.slope_subst hM (L.bases_away _ _ _) _ _ (by rfl)
+    (AT : ArctanAngle I P) {F' : Expr}
+    (hB : Bases I P rule9_nonzero_cosine.conditions rule9_nonzero_cosine.body F' [((.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))), .int 0), ((.pow (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.int 2)), .pow (.int 2) (.int (-1)))]) :
+    ExcludedIsolatedF I P "x" rule9_nonzero_cosine.conditions rule9_nonzero_cosine.body [(.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))] ∧
+      AntiderivSubstHoldsF I P "x" rule9_nonzero_cosine.conditions F' rule9_nonzero_cosine.result rule9_nonzero_cosine.integrals rule9_nonzero_cosine.substs := by
+  refine ⟨L.isolated_zeros _ (by rfl) fun env hc x hF => ?_, L.slope_subst hM hB _ _ (by rfl)
     (by rfl) (by decide) fun env hc x hN hz => ?_⟩
   · slope_values [rule9_nonzero_cosine] at hc hF ⊢
     have q0 := L.fn.sq (env "c" + env "d" * x)
@@ -622,11 +728,12 @@ theorem rule9_nonzero_cosine_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜
     generalize env "d" = d at *
     grind
   · have hF := hN.self_of_nhds
-    simp only [List.map_cons, List.map_nil, List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff,
+    simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff,
       implies_true, and_true] at hz
     slope_values [rule9_nonzero_cosine] at hc hF hz ⊢
     generalize env "I1" = I1, env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "m" = m, env "n" = n, env "p" = p at *
     clear hN
+    obtain ⟨hz, hz2⟩ := hz
     casesm* _ ∧ _
     have hd : d ≠ 0 := by assumption
     obtain ⟨jm, hjm⟩ : ∃ j : ℤ, m * 2⁻¹ = ↑j := by assumption
@@ -642,7 +749,7 @@ theorem rule9_nonzero_cosine_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜
       generalize I.cos (c + d * x) = C at h q0 hC
       field_simp at h
       exact one_ne_zero (α := 𝕜) (by linear_combination h - q0)
-    have hA := AT.defined _ hC
+    have hA := AT.defined _ hC hz2
     have em : I.sin ((2 * (jm : 𝕜)) * I.arctan (I.tan (c + d * x))) = I.sin ((2 * (jm : 𝕜)) * (c + d * x)) := (AT.even _ hC jm).1
     have en : I.cos ((2 * (jn : 𝕜)) * I.arctan (I.tan (c + d * x))) = I.cos ((2 * (jn : 𝕜)) * (c + d * x)) := (AT.even _ hC jn).2
     rw [em, en]
@@ -655,11 +762,25 @@ theorem rule9_nonzero_cosine_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜
       field_simp at h
       grind
 
-theorem rule9_nonzero_cosine_v2fractional_real : CRule.HoldsFX rule9_nonzero_cosine.heads rule9_nonzero_cosine .real :=
-  (holdsFX_excluded_angle ⟨rfl, rfl, rfl⟩ rule9_nonzero_cosine_substF).1 (by simp [Supported, rule9_nonzero_cosine.heads]) rfl
+theorem rule9_nonzero_cosine_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
+    rule9_nonzero_cosine.conditions rule9_nonzero_cosine.body rule9_nonzero_cosine.offCutComplex := by
+  refine cutThin_bases fun env hc t t0 hF e he => ?_
+  have hc' := hc
+  have L := Laws.complexWith E
+  slope_values [rule9_nonzero_cosine] at hc' hF
+  simp only [rule9_nonzero_cosine, List.mem_cons, List.not_mem_nil, or_false] at he
+  obtain rfl := he
+  exact ⟨hF.mono fun v hv => by
+      slope_values [rule9_nonzero_cosine] at ⊢,
+    (varies_cosine_square (E := E) (t := t) (a := env "c") (b := env "d") (by simp_all)).congr fun v => by
+      slope_values [rule9_nonzero_cosine]⟩
 
+theorem rule9_nonzero_cosine_v2fractional_real : CRule.HoldsFX rule9_nonzero_cosine.heads rule9_nonzero_cosine .real :=
+  (holdsFX_excluded_tangent ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => h) rule9_nonzero_cosine_substF).1 (by simp [Supported, rule9_nonzero_cosine.heads]) rfl
+
+/-- Over ℂ, off the branch cuts of the inverse tangent. -/
 theorem rule9_nonzero_cosine_v2fractional_complex : CRule.HoldsFX rule9_nonzero_cosine.heads rule9_nonzero_cosine .complex :=
-  (holdsFX_excluded_angle ⟨rfl, rfl, rfl⟩ rule9_nonzero_cosine_substF).2 (by simp [Supported, rule9_nonzero_cosine.heads]) rfl
+  (holdsFX_excluded_tangent ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => h) rule9_nonzero_cosine_substF).2 (by simp [Supported, rule9_nonzero_cosine.heads]) rule9_nonzero_cosine_cut
 
 theorem rule10_nonzero_cosine_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) (hM : OpenMaps 𝕜)
     (AS : ArcsinAngle I)
@@ -783,9 +904,11 @@ theorem rule10_offCut_v2fractional_complex : CRule.HoldsFX rule10_offCut.heads r
       (bases_complex E _ _ _ _ _ (by simp [rule10_offCut]))
 
 theorem rule11_nonzero_cosine_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) (hM : OpenMaps 𝕜)
-    (AT : ArctanAngle I) (AS : ArcsinAngle I) : ExcludedIsolatedF I P "x" rule11_nonzero_cosine.conditions rule11_nonzero_cosine.body [(.app1 .cos (.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))] ∧
-      AntiderivSubstHoldsF I P "x" rule11_nonzero_cosine.conditions (away rule11_nonzero_cosine.body [(.app1 .cos (.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))]) rule11_nonzero_cosine.result rule11_nonzero_cosine.integrals rule11_nonzero_cosine.substs := by
-  refine ⟨L.isolated_zeros _ (by rfl) fun env hc x hF => ?_, L.slope_subst hM (L.bases_away _ _ _) _ _ (by rfl)
+    (AT : ArctanAngle I P) {F' : Expr}
+    (hB : Bases I P rule11_nonzero_cosine.conditions rule11_nonzero_cosine.body F' [((.app1 .cos (.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))), .int 0), ((.pow (.app1 .cos (.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.int 2)), .pow (.int 2) (.int (-1)))]) :
+    ExcludedIsolatedF I P "x" rule11_nonzero_cosine.conditions rule11_nonzero_cosine.body [(.app1 .cos (.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))] ∧
+      AntiderivSubstHoldsF I P "x" rule11_nonzero_cosine.conditions F' rule11_nonzero_cosine.result rule11_nonzero_cosine.integrals rule11_nonzero_cosine.substs := by
+  refine ⟨L.isolated_zeros _ (by rfl) fun env hc x hF => ?_, L.slope_subst hM hB _ _ (by rfl)
     (by rfl) (by decide) fun env hc x hN hz => ?_⟩
   · slope_values [rule11_nonzero_cosine] at hc hF ⊢
     have q0 := L.fn.sq (1 * 2⁻¹ * (env "c" + env "d" * x))
@@ -796,11 +919,12 @@ theorem rule11_nonzero_cosine_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp �
     generalize env "d" = d at *
     grind
   · have hF := hN.self_of_nhds
-    simp only [List.map_cons, List.map_nil, List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff,
+    simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff,
       implies_true, and_true] at hz
     slope_values [rule11_nonzero_cosine] at hc hF hz ⊢
     generalize env "I1" = I1, env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "m" = m, env "n" = n, env "p" = p at *
     clear hN
+    obtain ⟨hz, hz2⟩ := hz
     casesm* _ ∧ _
     have hd : d ≠ 0 := by assumption
     obtain ⟨jm, hjm⟩ : ∃ j : ℤ, m = ↑j := by assumption
@@ -816,7 +940,7 @@ theorem rule11_nonzero_cosine_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp �
       generalize I.cos (1 * 2⁻¹ * (c + d * x)) = C at h q0 hC
       field_simp at h
       exact one_ne_zero (α := 𝕜) (by linear_combination h - q0)
-    have hA := AT.defined _ hC
+    have hA := AT.defined _ hC hz2
     have em : I.sin (2 * (jm : 𝕜) * I.arctan (I.tan (1 * 2⁻¹ * (c + d * x)))) = I.sin ((jm : 𝕜) * (c + d * x)) := (AT.even _ hC jm).1.trans (congrArg _ (by field_simp))
     have en : I.cos (2 * (jn : 𝕜) * I.arctan (I.tan (1 * 2⁻¹ * (c + d * x)))) = I.cos ((jn : 𝕜) * (c + d * x)) := (AT.even _ hC jn).2.trans (congrArg _ (by field_simp))
     rw [em, en]
@@ -829,10 +953,25 @@ theorem rule11_nonzero_cosine_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp �
       field_simp at h
       grind
 
-theorem rule11_nonzero_cosine_v2fractional_real : CRule.HoldsFX rule11_nonzero_cosine.heads rule11_nonzero_cosine .real :=
-  (holdsFX_excluded_angle ⟨rfl, rfl, rfl⟩ rule11_nonzero_cosine_substF).1 (by simp [Supported, rule11_nonzero_cosine.heads]) rfl
+theorem rule11_nonzero_cosine_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x"
+    rule11_nonzero_cosine.conditions rule11_nonzero_cosine.body rule11_nonzero_cosine.offCutComplex := by
+  refine cutThin_bases fun env hc t t0 hF e he => ?_
+  have hc' := hc
+  have L := Laws.complexWith E
+  slope_values [rule11_nonzero_cosine] at hc' hF
+  simp only [rule11_nonzero_cosine, List.mem_cons, List.not_mem_nil, or_false] at he
+  obtain rfl := he
+  exact ⟨hF.mono fun v hv => by
+      slope_values [rule11_nonzero_cosine] at ⊢,
+    (varies_cosine_square (E := E) (t := t) (a := (1 * 2⁻¹ * env "c")) (b := (1 * 2⁻¹ * env "d")) (by simp_all)).congr fun v => by
+      slope_values [rule11_nonzero_cosine]
+      rw [mul_add, mul_assoc (1 * 2⁻¹ : ℂ) (env "d") v]⟩
 
+theorem rule11_nonzero_cosine_v2fractional_real : CRule.HoldsFX rule11_nonzero_cosine.heads rule11_nonzero_cosine .real :=
+  (holdsFX_excluded_tangent ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => h) rule11_nonzero_cosine_substF).1 (by simp [Supported, rule11_nonzero_cosine.heads]) rfl
+
+/-- Over ℂ, off the branch cuts of the inverse tangent. -/
 theorem rule11_nonzero_cosine_v2fractional_complex : CRule.HoldsFX rule11_nonzero_cosine.heads rule11_nonzero_cosine .complex :=
-  (holdsFX_excluded_angle ⟨rfl, rfl, rfl⟩ rule11_nonzero_cosine_substF).2 (by simp [Supported, rule11_nonzero_cosine.heads]) rfl
+  (holdsFX_excluded_tangent ⟨rfl, rfl, rfl, rfl⟩ (fun _ _ h => h) rule11_nonzero_cosine_substF).2 (by simp [Supported, rule11_nonzero_cosine.heads]) rule11_nonzero_cosine_cut
 
 end OSR.Rubi.S4_7_5

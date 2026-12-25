@@ -9,7 +9,8 @@ public import Mathlib.Algebra.GCDMonoid.Nat
 # The greatest common divisor
 
 `arith1#gcd[m, n]` (RUBI's `GCD[m, n]`): the nonnegative greatest common
-divisor; defined when both values are integers.
+divisor, Mathlib's `Int.gcd`; defined when both values are integers.  `gcd(0, 0)` is `0`, as in Mathlib
+and in Mathematica; it is the number that all common divisors divide.
 -/
 
 namespace OSR.Heads

@@ -7,41 +7,40 @@ public import OSR.Toolkit.LinearCombination
 @[expose] public section
 
 /-!
-# Logarithms and arctangents off their branch cuts
+# Logarithms off their branch cuts
 
-Over ℂ, `ln(z)` has a value for `z ≠ 0`, and no derivative on the cut `(-∞, 0)`; `arctan(z)` has a
-value for `z ≠ ±i`, and no derivative where `1 + z²` is a negative real number.  A proof that
-differentiates these functions wherever they are defined therefore covers ℝ only.
+Over ℂ, `ln(z)` has a value for `z ≠ 0`, and no derivative on the cut `(-∞, 0)`.  A proof that
+differentiates it wherever it is defined therefore covers ℝ only.  (`arctan(z)` has no value on its
+branch cuts, so it has a derivative wherever it has a value.)
 
-`offLog I` is the complex interpretation in which they are defined only off their cuts.  Such a
+`offLog I` is the complex interpretation in which it is defined only off its cut.  Such a
 proof covers it too, and `antiderivRecHoldsF_offCut` carries the result back: a rule holds off the
-cuts if it holds in `offLog`, and `CRule.offCutComplex` lists `z` for every `ln(z)` and `1 + z²` for every
-`arctan(z)` in the integrand (`Listed`).
+cuts if it holds in `offLog`, and `CRule.offCutComplex` lists `z` for every `ln(z)` in the
+integrand (`Listed`).
 -/
 
 namespace OSR.Toolkit
 
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-/-- The complex interpretation, with `ln` and `arctan` defined only off their branch cuts. -/
+/-- The complex interpretation, with `ln` defined only off its branch cut. -/
 noncomputable def offLog (E : Ext ℂ) : Interp ℂ :=
   { Interp.complex.withExt E with
-    lnDefined := fun z => z ∈ Complex.slitPlane
-    arctanDefined := fun z => 1 + z ^ 2 ∈ Complex.slitPlane }
+    lnDefined := fun z => z ∈ Complex.slitPlane }
 
 /-- `PowerExt.complexWith` over `offLog`. -/
 noncomputable def offLogPower (E : Ext ℂ) : PowerExt (offLog E) where
   pow u p := u ^ p
   powDefined u p := u ∈ Complex.slitPlane ∨ (u ≠ 0 ∧ ∃ k : ℤ, p = k)
 
-/-- No `ln` or `arctan`. -/
+/-- No `ln`. -/
 def logFree : Expr → Bool
-  | .app1 .ln _ | .app1 .arctan _ => false
+  | .app1 .ln _ => false
   | .app1 _ a | .head _ a | .fn _ a => logFree a
   | .app2 _ a b | .pow a b | .cons a b | .bind _ _ a b => logFree a && logFree b
   | _ => true
 
-/-- No `ln` or `arctan` in the body of a binder. -/
+/-- No `ln` in the body of a binder. -/
 def plainBodies : Expr → Bool
   | .bind _ _ bs as => logFree bs && plainBodies as
   | .app1 _ a | .head _ a | .fn _ a => plainBodies a
@@ -51,10 +50,9 @@ def plainBodies : Expr → Bool
 local instance memDecidable (a : Expr) (es : List Expr) : Decidable (a ∈ es) :=
   @List.instDecidableMemOfLawfulBEq _ instBEqOfDecidableEq inferInstance a es
 
-/-- `z` is listed in `es` for every `ln(z)` in the expression, and `1 + z²` for every `arctan(z)`. -/
+/-- `z` is listed in `es` for every `ln(z)` in the expression. -/
 def Listed (es : List Expr) : Expr → Bool
   | .app1 .ln a => decide (a ∈ es) && Listed es a
-  | .app1 .arctan a => decide (.app2 .add (.int 1) (.pow a (.int 2)) ∈ es) && Listed es a
   | .app1 _ a | .head _ a | .fn _ a | .bind _ _ _ a => Listed es a
   | .app2 _ a b | .pow a b | .cons a b => Listed es a && Listed es b
   | _ => true
@@ -125,7 +123,7 @@ theorem evalF_offLog (e : Expr) :
       evalF (Interp.complex.withExt E) (PowerExt.complexWith E) env e :=
   (evalF_offLog_and e).1
 
-/-- Without `ln` and `arctan`, nothing changes. -/
+/-- Without `ln`, nothing changes. -/
 theorem defined_offLog_and (e : Expr) : logFree e = true → ∀ env : String → ℂ,
     (Defined (offLog E) env e ↔ Defined (Interp.complex.withExt E) env e) ∧
     (DefinedArgs (offLog E) env e ↔ DefinedArgs (Interp.complex.withExt E) env e) ∧
@@ -138,7 +136,6 @@ theorem defined_offLog_and (e : Expr) : logFree e = true → ∀ env : String �
     refine fun h env => ⟨?_, .rfl, fun _ => ⟨.rfl, rfl⟩⟩
     cases o
     case ln => simp [logFree] at h
-    case arctan => simp [logFree] at h
     all_goals
       simp only [Defined, (ih h env).1, (eval_offLog_and a env).1]
       try rfl
@@ -191,12 +188,6 @@ theorem definedF_of_offLog_and (e : Expr) : (plainBodies e = true →
     case ln =>
       simp only [DefinedF, h2] at hd ⊢
       exact ⟨h1 hd.1, Complex.slitPlane_ne_zero hd.2⟩
-    case arctan =>
-      simp only [DefinedF, h2] at hd ⊢
-      have h3 : 1 + evalF (Interp.complex.withExt E) (PowerExt.complexWith E) env a ^ 2 ≠ 0 :=
-        Complex.slitPlane_ne_zero hd.2
-      exact ⟨h1 hd.1, fun h4 => h3 (by rw [h4, Complex.I_sq]; ring),
-        fun h4 => h3 (by rw [h4, neg_sq, Complex.I_sq]; ring)⟩
     all_goals
       simp only [DefinedF, h2] at hd ⊢
       first
@@ -257,15 +248,6 @@ theorem definedF_offLog_and {es : List Expr}
       simp only [Listed, Bool.and_eq_true, decide_eq_true_eq] at hl
       simp only [DefinedF, h2] at hd ⊢
       exact ⟨h1 hl.2 hd.1, hes _ hl.1⟩
-    case arctan =>
-      simp only [Listed, Bool.and_eq_true, decide_eq_true_eq] at hl
-      simp only [DefinedF, h2] at hd ⊢
-      refine ⟨h1 hl.2 hd.1, ?_⟩
-      have h3 := hes _ hl.1
-      simp only [evalF, Int.cast_one, Int.cast_ofNat] at h3
-      change 1 + evalF (Interp.complex.withExt E) (PowerExt.complexWith E) env a ^ (2 : ℂ) ∈ _
-        at h3
-      rwa [Complex.cpow_ofNat] at h3
     all_goals
       simp only [DefinedF, h2] at hd ⊢
       first
@@ -306,7 +288,7 @@ theorem definedF_offLog_and {es : List Expr}
     simp only [DefinedF, h1.1, h1.2, (evalF_offLog_and as).2] at hd ⊢
     exact ⟨iha.2 h.2 hl hd.1, hd.2⟩
 
-/-- A condition without `ln` or `arctan`. -/
+/-- A condition without `ln`. -/
 def plainCond : Cond → Bool
   | .ne a b | .gt a b | .eq a b | .ge a b =>
     plainBodies a && plainBodies b && Listed [] a && Listed [] b

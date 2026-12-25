@@ -392,19 +392,16 @@ theorem holdsFX_reciprocal {r : CRule} (hs : r.shape = .antideriv) (hx : r.x = "
 theorem arctan_core {a b c f' t : ℂ} {f : ℂ → ℂ} (a0 : a ≠ 0)
     (e : ∀ v, a * (1 + f v ^ 2) = a + b * v ^ 2) (hf : HasDerivAt f f' t) (hc : c * f' = a⁻¹)
     (h : ∀ᶠ v in 𝓝 t, 1 + b * v ^ 2 * a⁻¹ ∈ Complex.slitPlane) :
-    (∀ᶠ v in 𝓝 t, f v ≠ Complex.I ∧ f v ≠ -Complex.I) ∧
+    (∀ᶠ v in 𝓝 t, 1 + f v ^ 2 ∈ Complex.slitPlane) ∧
       HasDerivAt (fun v => c * Complex.arctan (f v)) (a + b * t ^ 2)⁻¹ t := by
   have h1 : ∀ v, 1 + b * v ^ 2 * a⁻¹ = 1 + f v ^ 2 := fun v => by
     have := e v
     field_simp
     linear_combination -this
   simp only [h1] at h
-  refine ⟨h.mono fun v hv => ⟨fun h0 => ?_, fun h0 => ?_⟩, ?_⟩
-  · rw [h0] at hv; simp at hv
-  · rw [h0] at hv; simp at hv
-  · refine (((hasDerivAt_arctan_complex h.self_of_nhds).comp t hf).const_mul c).congr_deriv ?_
-    rw [← e t, mul_inv, ← hc]
-    ring
+  refine ⟨h, (((hasDerivAt_arctan_complex h.self_of_nhds).comp t hf).const_mul c).congr_deriv ?_⟩
+  rw [← e t, mul_inv, ← hc]
+  ring
 
 theorem arctanh_core {a b c f' t : ℂ} {f : ℂ → ℂ} (a0 : a ≠ 0)
     (e : ∀ v, a * (1 - f v ^ 2) = a + b * v ^ 2) (hf : HasDerivAt f f' t) (hc : c * f' = a⁻¹)

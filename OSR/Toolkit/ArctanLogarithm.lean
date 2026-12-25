@@ -115,7 +115,7 @@ theorem arctan_split {E : Ext ℂ} {w : ℂ} (hA : (Interp.complex.withExt E).ar
     (Interp.complex.withExt E).lnDefined (1 + -1 * Complex.I * w) ∧ (Interp.complex.withExt E).lnDefined (1 + Complex.I * w) ∧
       (Interp.complex.withExt E).arctan w = Complex.I * 2⁻¹ * (Interp.complex.withExt E).ln (1 + -1 * Complex.I * w) -
         Complex.I * 2⁻¹ * (Interp.complex.withExt E).ln (1 + Complex.I * w) := by
-  have h1 : 1 + Complex.I * w ≠ 0 := fun h0 => hA.1 (by linear_combination -Complex.I * h0 + w * Complex.I_sq)
+  have h1 : 1 + Complex.I * w ≠ 0 := fun h0 => Complex.slitPlane_ne_zero hA (by linear_combination (1 - Complex.I * w) * h0 + w ^ 2 * Complex.I_sq)
   have e : 1 + -1 * Complex.I * w = 1 - Complex.I * w := by ring
   rw [e] at h ⊢
   exact ⟨Complex.slitPlane_ne_zero h, h1, arctan_eq_logs h1 h⟩

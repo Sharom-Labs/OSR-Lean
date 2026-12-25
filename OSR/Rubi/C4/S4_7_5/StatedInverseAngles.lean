@@ -27,6 +27,7 @@ def rule1_nonzero_cosine : CRule where
     .int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))),
     .ne (.var "d") (.int 0)]
   excluded := [(.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))]
+  offCutComplex := [(.pow (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.int 2))]
   priority := 205555
   description := "Rubi 4.17.3.0 4.7.5 #1, without the points where the substitution has no value"
   provenance := release "4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions.m#1"
@@ -47,6 +48,7 @@ def rule2_nonzero_sine_and_cosine : CRule where
     .int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))),
     .ne (.var "d") (.int 0)]
   excluded := [(.app2 .mul (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))]
+  offCutComplex := [(.pow (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.int 2))]
   priority := 205556
   description := "Rubi 4.17.3.0 4.7.5 #2, without the points where the substitution has no value"
   provenance := release "4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions.m#2"
@@ -68,6 +70,7 @@ def rule3_nonzero_cosine : CRule where
     .int (.app2 .mul (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1)))),
     .ne (.var "d") (.int 0)]
   excluded := [(.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))]
+  offCutComplex := [(.pow (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.int 2))]
   priority := 205557
   description := "Rubi 4.17.3.0 4.7.5 #3, without the points where the substitution has no value"
   provenance := release "4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions.m#3"
@@ -89,6 +92,7 @@ def rule4_nonzero_cosine : CRule where
     .int (.app2 .mul (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.int 2) (.int (-1)))),
     .ne (.var "d") (.int 0)]
   excluded := [(.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))]
+  offCutComplex := [(.pow (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.int 2))]
   priority := 205558
   description := "Rubi 4.17.3.0 4.7.5 #4, without the points where the substitution has no value"
   provenance := release "4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions.m#4"
@@ -193,6 +197,7 @@ def rule7_nonzero_cosine : CRule where
     .int (.var "n"),
     .ne (.var "d") (.int 0)]
   excluded := [(.app1 .cos (.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))]
+  offCutComplex := [(.pow (.app1 .cos (.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.int 2))]
   priority := 205561
   description := "Rubi 4.17.3.0 4.7.5 #7, without the points where the substitution has no value"
   provenance := release "4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions.m#7"
@@ -213,6 +218,7 @@ def rule8_nonzero_sine_and_cosine : CRule where
     .int (.var "n"),
     .ne (.var "d") (.int 0)]
   excluded := [(.app2 .mul (.app1 .cos (.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.app1 .sin (.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))))]
+  offCutComplex := [(.pow (.app1 .cos (.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.int 2))]
   priority := 205562
   description := "Rubi 4.17.3.0 4.7.5 #8, without the points where the substitution has no value"
   provenance := release "4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions.m#8"
@@ -233,6 +239,7 @@ def rule9_nonzero_cosine : CRule where
     .int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))),
     .ne (.var "d") (.int 0)]
   excluded := [(.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))]
+  offCutComplex := [(.pow (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.int 2))]
   priority := 205563
   description := "Rubi 4.17.3.0 4.7.5 #9, without the points where the substitution has no value"
   provenance := release "4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions.m#9"
@@ -295,6 +302,7 @@ def rule11_nonzero_cosine : CRule where
     .int (.var "n"),
     .ne (.var "d") (.int 0)]
   excluded := [(.app1 .cos (.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))]
+  offCutComplex := [(.pow (.app1 .cos (.app2 .mul (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.int 2))]
   priority := 205565
   description := "Rubi 4.17.3.0 4.7.5 #11, without the points where the substitution has no value"
   provenance := release "4 Trig functions/4.7 Miscellaneous/4.7.5 Inert trig functions.m#11"

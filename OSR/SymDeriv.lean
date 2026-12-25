@@ -575,11 +575,16 @@ noncomputable def Calc.complex : Calc Interp.complex where
       · exact Or.inl h
       · exact Or.inr ⟨h1, h2⟩
     filter_upwards [hS.mem_nhds hz'] with w hw
+    have e1 : (1 + w ^ 2).re = 1 + w.re ^ 2 - w.im ^ 2 := by simp [sq]; ring
+    have e2 : (1 + w ^ 2).im = 2 * w.re * w.im := by simp [sq]; ring
+    change 1 + w ^ 2 ∈ Complex.slitPlane
+    rw [Complex.mem_slitPlane_iff, e1, e2]
+    replace hw : w.re ≠ 0 ∨ (-1 < w.im ∧ w.im < 1) := hw
     rcases hw with h | ⟨h1, h2⟩
-    · refine ⟨fun h' => h ?_, fun h' => h ?_⟩ <;> simp [h']
-    · refine ⟨fun h' => ?_, fun h' => ?_⟩
-      · simp [h'] at h2
-      · simp [h'] at h1
+    · by_cases h0 : w.im = 0
+      · exact Or.inl (by rw [h0]; nlinarith [sq_nonneg w.re])
+      · exact Or.inr (mul_ne_zero (mul_ne_zero two_ne_zero h) h0)
+    · exact Or.inl (by nlinarith [sq_nonneg w.re])
   sinh z := Complex.hasStrictDerivAt_sinh z
   cosh z := Complex.hasStrictDerivAt_cosh z
   sinhDef _ := trivial

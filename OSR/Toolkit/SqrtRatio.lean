@@ -169,9 +169,7 @@ theorem SqrtRatioCalc.complex (E : Ext ℂ) {L : ℂ → ℂ → ℂ} {D : Set �
     generalize sqrtRatio (Interp.complex.withExt E) u = y at *
     have m1 : -(Complex.I * y) ∈ Heads.polyLogPlane := .inl (by simpa using h3.ne')
     have m2 : Complex.I * y ∈ Heads.polyLogPlane := .inl (by simpa using h3.ne')
-    refine ⟨⟨?_, ?_⟩, ?_, m1, m2, ?_⟩
-    · rintro rfl; simp at h3
-    · rintro rfl; simp at h3
+    refine ⟨(SymDeriv.Calc.complex.arctanOpen y (.inl h3.ne')).self_of_nhds, ?_, m1, m2, ?_⟩
     · have := (OSR.hasStrictDerivAt_complexArctan (.inl h3.ne')).hasDerivAt
       rwa [one_div] at this
     · rw [pl.one _ m1, pl.one _ m2, show 1 - -(Complex.I * y) = 1 + Complex.I * y by ring]

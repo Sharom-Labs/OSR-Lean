@@ -351,12 +351,14 @@ theorem cosSubCos_complex : cosSubCos.Holds .complex := by
   rw [Complex.cos_sub_cos]
 
 /-- Over ℂ the rewrite is sound only where the pattern is defined: `arctan` is
-undefined at `±i`, and `Complex.tan_arctan` needs exactly those hypotheses.
+undefined on its branch cuts, and `Complex.tan_arctan` needs `z ≠ ±i`.
 OSR v0.1 stated this rule with no condition; the definedness of the pattern
 carries the restriction here, so no hypothesis was added. -/
 theorem tanArctan_complex : tanArctan.Holds .complex := by
   osr_intro tanArctan Interp.complex
-  exact Complex.tan_arctan hd.1.1 hd.1.2
+  have h := Complex.slitPlane_ne_zero hd.1
+  exact Complex.tan_arctan (fun e => h (by rw [e, Complex.I_sq]; ring))
+    (fun e => h (by rw [e, neg_sq, Complex.I_sq]; ring))
 
 /-! ## Catalogue -/
 
@@ -400,8 +402,7 @@ def catalog : List CatalogEntry := [
   { rule := tanArctan, ruleDecl := ``tanArctan,
     proofs := [(.real, ``tanArctan_real), (.complex, ``tanArctan_complex)],
     findings := [
-      "complex: OSR v0.1 states tan(arctan z) = z without condition and cites Fungrim 1f026d for complex z; arctan is undefined at z = ±i and Complex.tan_arctan requires z ≠ I and z ≠ -I. The rule is sound for defined patterns only; engines must not apply it at z = ±i.",
-      "complex: certification is blocked by the provisional mapping of transc1#arctan to Complex.arctan (branch-cut agreement with the CD is unverified)."] }
+      "complex: OSR v0.1 states tan(arctan z) = z without condition and cites Fungrim 1f026d for complex z; arctan has no value on its branch cuts (z = i y, |y| ≥ 1), and tan(arctan z) = z fails at z = ±i. The rule is sound for defined patterns only; engines must not apply it there."] }
 ]
 
 /-! ## Profiles and engine soundness -/
@@ -452,8 +453,7 @@ theorem normalize_sound_real (p : String) (fuel : Nat) (env : String → ℝ) (e
   normalize_sound _ (profileRules_sound_real p) fuel e
 
 /-- Running the reference engine with any Trigonometry profile over ℂ
-preserves definedness and value (Lean semantics; the `transc1#arctan` mapping
-over ℂ is provisional). -/
+preserves definedness and value (Lean semantics). -/
 theorem normalize_sound_complex (p : String) (fuel : Nat) (env : String → ℂ) (e : Expr) :
     Preserves Interp.complex env e (normalize (profileRules p) fuel e).result :=
   normalize_sound _ (profileRules_sound_complex p) fuel e

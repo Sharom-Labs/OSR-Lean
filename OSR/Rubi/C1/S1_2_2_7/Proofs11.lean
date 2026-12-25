@@ -105,10 +105,8 @@ theorem rule13_v2fractional_complex : CRule.HoldsFX rule13.heads rule13 .complex
       | exact .inl hP
       | exact hS.mono fun v hv => .inl hv
       | exact hS.mono fun v hv => .inl (complexSqrt_ne_zero hv)
-      | exact g1.mono fun v hv => hv.1
-      | exact g1.mono fun v hv => hv.2
-      | exact hy.mono fun v hv => (ne_I_of_slit hv.1).1
-      | exact hy.mono fun v hv => (ne_I_of_slit hv.1).2
+      | exact g1
+      | exact hy.mono fun v hv => hv.1
       | exact hC.2.1.mono fun v hv => .inl hv
       | exact hQ.mono fun v hv => .inl ⟨a0, hv⟩
       | (simp [A0, B0, a0, d0, e0, qP, qB]; done)
@@ -208,10 +206,8 @@ theorem rule14_v2fractional_complex : CRule.HoldsFX rule14.heads rule14 .complex
       | exact .inl hP
       | exact hS.mono fun v hv => .inl hv
       | exact hS.mono fun v hv => .inl (complexSqrt_ne_zero hv)
-      | exact g1.mono fun v hv => hv.1
-      | exact g1.mono fun v hv => hv.2
-      | exact hy.mono fun v hv => (ne_I_of_slit hv.1).1
-      | exact hy.mono fun v hv => (ne_I_of_slit hv.1).2
+      | exact g1
+      | exact hy.mono fun v hv => hv.1
       | exact hC.2.1.mono fun v hv => .inl hv
       | exact hQ.mono fun v hv => .inl ⟨a0, hv⟩
       | (simp [A0, B0, a0, d0, e0, qP, qB]; done)
@@ -310,8 +306,7 @@ theorem rule15_v2fractional_complex : CRule.HoldsFX rule15.heads rule15 .complex
       | exact .inl hP
       | exact hS.mono fun v hv => .inl hv
       | exact hS.mono fun v hv => .inl (complexSqrt_ne_zero hv)
-      | exact g1.mono fun v hv => hv.1
-      | exact g1.mono fun v hv => hv.2
+      | exact g1
       | exact hy.mono fun v hv => hv.1.1
       | exact hy.mono fun v hv => hv.1.2
       | exact hy.mono fun v hv => hv.1
@@ -414,8 +409,7 @@ theorem rule16_v2fractional_complex : CRule.HoldsFX rule16.heads rule16 .complex
       | exact .inl hP
       | exact hS.mono fun v hv => .inl hv
       | exact hS.mono fun v hv => .inl (complexSqrt_ne_zero hv)
-      | exact g1.mono fun v hv => hv.1
-      | exact g1.mono fun v hv => hv.2
+      | exact g1
       | exact hy.mono fun v hv => hv.1.1
       | exact hy.mono fun v hv => hv.1.2
       | exact hy.mono fun v hv => hv.1

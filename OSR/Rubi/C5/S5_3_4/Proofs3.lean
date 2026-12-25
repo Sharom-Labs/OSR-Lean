@@ -1974,7 +1974,7 @@ theorem rule53_nondegenerate_complex : rule53_nondegenerate.Holds .complex := by
   · filter_upwards [hF] with v hv
     simp [rule53_nondegenerate, Defined, eval, hneg, htwo, hkm, hkp, hmn, hpn] at hv
     simp [rule53_nondegenerate, Defined, eval, hshift, hkp, hsn, hpn]
-    tauto
+    exact hv.1
   · filter_upwards [hF] with v hv
     simp [rule53_nondegenerate, Defined, eval, hneg, htwo, hkm, hkp, hmn, hpn] at hv
     simp [rule53_nondegenerate, Defined, eval, hneg, htwo, hshift, hkp, hsn, hpn]

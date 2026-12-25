@@ -3819,7 +3819,7 @@ integration.rubi_5_3_6_r6	pattern	-	-	-	The result has a value wherever the inte
 integration.rubi_5_3_6_r6	all	-	-	-	RUBI's tests only choose between rules. The formula does not depend on the inverse tangent in the integrand: it holds for all c and d.
 integration.rubi_5_3_6_r6	*	-	-	exact	
 integration.rubi_5_3_6_r9	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
-integration.rubi_5_3_6_r9	all	IntegerQ[Multiply[ImaginaryI, n, Power[2, -1]]]	-	-	RUBI's tests only choose between rules. The formula does not depend on the inverse tangent in the integrand: it holds for all c and d. Where i n/2 is an integer, the exponential of the inverse tangent is a rational function, so no branch cut is left out.
+integration.rubi_5_3_6_r9	all	IntegerQ[Multiply[ImaginaryI, n, Power[2, -1]]]	-	-	RUBI's tests only choose between rules. The formula does not depend on the inverse tangent in the integrand: it holds for all c and d. Where i n/2 is an integer, the exponential of the inverse tangent is a rational function, so nothing is left out but the points where the inverse tangent in the integrand has no value.
 integration.rubi_5_3_6_r9	*	-	-	sufficient	
 integration.rubi_5_3_6_r14	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
 integration.rubi_5_3_6_r14	all	EqQ[d, Multiply[Power[a, 2], c]]; Or[IntegerQ[p], GtQ[c, 0]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the power c^p out of the integral; that is wrong on a part of the plane when p is not an integer and c is not positive.
@@ -3828,10 +3828,10 @@ integration.rubi_5_3_6_r15	pattern	-	-	-	The result has a value wherever the int
 integration.rubi_5_3_6_r15	all	EqQ[d, Multiply[Power[a, 2], c]]; Or[IntegerQ[p], GtQ[c, 0]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the power c^p out of the integral; that is wrong on a part of the plane when p is not an integer and c is not positive.
 integration.rubi_5_3_6_r15	*	-	-	sufficient	
 integration.rubi_5_3_6_r16	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
-integration.rubi_5_3_6_r16	all	EqQ[d, Multiply[Power[a, 2], c]]; IntegerQ[Multiply[ImaginaryI, n, Power[2, -1]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. Where i n/2 is an integer, the exponential of the inverse tangent is a rational function, so no branch cut is left out.
+integration.rubi_5_3_6_r16	all	EqQ[d, Multiply[Power[a, 2], c]]; IntegerQ[Multiply[ImaginaryI, n, Power[2, -1]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. Where i n/2 is an integer, the exponential of the inverse tangent is a rational function, so nothing is left out but the points where the inverse tangent in the integrand has no value.
 integration.rubi_5_3_6_r16	*	-	-	sufficient	
 integration.rubi_5_3_6_r17	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
-integration.rubi_5_3_6_r17	all	EqQ[d, Multiply[Power[a, 2], c]]; IntegerQ[Multiply[ImaginaryI, n, Power[2, -1]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. Where i n/2 is an integer, the exponential of the inverse tangent is a rational function, so no branch cut is left out.
+integration.rubi_5_3_6_r17	all	EqQ[d, Multiply[Power[a, 2], c]]; IntegerQ[Multiply[ImaginaryI, n, Power[2, -1]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. Where i n/2 is an integer, the exponential of the inverse tangent is a rational function, so nothing is left out but the points where the inverse tangent in the integrand has no value.
 integration.rubi_5_3_6_r17	*	-	-	sufficient	
 integration.rubi_5_3_6_r23	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
 integration.rubi_5_3_6_r23	all	EqQ[d, Multiply[Power[a, 2], c]]; Or[IntegerQ[p], GtQ[c, 0]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the power c^p out of the integral; that is wrong on a part of the plane when p is not an integer and c is not positive.
@@ -3840,10 +3840,10 @@ integration.rubi_5_3_6_r24	pattern	-	-	-	The result has a value wherever the int
 integration.rubi_5_3_6_r24	all	EqQ[d, Multiply[Power[a, 2], c]]; Or[IntegerQ[p], GtQ[c, 0]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the power c^p out of the integral; that is wrong on a part of the plane when p is not an integer and c is not positive.
 integration.rubi_5_3_6_r24	*	-	-	sufficient	
 integration.rubi_5_3_6_r25	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
-integration.rubi_5_3_6_r25	all	EqQ[d, Multiply[Power[a, 2], c]]; IntegerQ[Multiply[ImaginaryI, n, Power[2, -1]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. Where i n/2 is an integer, the exponential of the inverse tangent is a rational function, so no branch cut is left out.
+integration.rubi_5_3_6_r25	all	EqQ[d, Multiply[Power[a, 2], c]]; IntegerQ[Multiply[ImaginaryI, n, Power[2, -1]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. Where i n/2 is an integer, the exponential of the inverse tangent is a rational function, so nothing is left out but the points where the inverse tangent in the integrand has no value.
 integration.rubi_5_3_6_r25	*	-	-	sufficient	
 integration.rubi_5_3_6_r26	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
-integration.rubi_5_3_6_r26	all	EqQ[d, Multiply[Power[a, 2], c]]; IntegerQ[Multiply[ImaginaryI, n, Power[2, -1]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. Where i n/2 is an integer, the exponential of the inverse tangent is a rational function, so no branch cut is left out.
+integration.rubi_5_3_6_r26	all	EqQ[d, Multiply[Power[a, 2], c]]; IntegerQ[Multiply[ImaginaryI, n, Power[2, -1]]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. Where i n/2 is an integer, the exponential of the inverse tangent is a rational function, so nothing is left out but the points where the inverse tangent in the integrand has no value.
 integration.rubi_5_3_6_r26	*	-	-	sufficient	
 integration.rubi_5_3_6_r28	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
 integration.rubi_5_3_6_r28	all	EqQ[d, Multiply[Power[a, 2], c]]; Or[IntegerQ[p], GtQ[c, 0]]; NeQ[c, 0]	-	-	RUBI's tests only choose between rules. The formula takes the power c^p out of the integral; that is wrong on a part of the plane when p is not an integer and c is not positive.
@@ -4038,10 +4038,10 @@ integration.rubi_7_1_6_r11	pattern	-	-	-	The result has a value wherever the int
 integration.rubi_7_1_6_r11	all	EqQ[Power[c, 2], -1]; NeQ[Add[n, 1], 0]; NeQ[Add[n, 2], 0]; NeQ[b, 0]; NeQ[d, 0]	-	-	RUBI's tests only choose between rules. The other conditions say that the result has a value.
 integration.rubi_7_1_6_r11	*	-	-	sufficient	
 integration.rubi_5_3_6_r41	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
-integration.rubi_5_3_6_r41	all	IntegerQ[Multiply[ImaginaryI, n, Power[2, -1]]]	-	-	RUBI's tests only choose between rules. Where i n/2 is an integer, the exponential of the inverse tangent is a rational function, so no branch cut is left out.
+integration.rubi_5_3_6_r41	all	IntegerQ[Multiply[ImaginaryI, n, Power[2, -1]]]	-	-	RUBI's tests only choose between rules. The inverse tangent in the result has no value on its branch cut, a part of the line where the integrand has a value, so that cut is left out.
 integration.rubi_5_3_6_r41	*	-	-	sufficient	
-integration.rubi_5_3_6_r70	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
-integration.rubi_5_3_6_r70	all	IntegerQ[Multiply[ImaginaryI, n, Power[2, -1]]]	-	-	RUBI's tests only choose between rules. Where i n/2 is an integer, the exponential of the inverse tangent is a rational function, so no branch cut is left out.
+integration.rubi_5_3_6_r70	pattern	-	-	-	The result has a value wherever the integrand has one off the cut, also where a parameter is 0.
+integration.rubi_5_3_6_r70	all	IntegerQ[Multiply[ImaginaryI, n, Power[2, -1]]]; Or[NeQ[b, 0], Defined[Atan[Multiply[c, a]]]]	-	-	RUBI's tests only choose between rules. The inverse tangent in the result has no value on its branch cut, a part of the line where the integrand has a value, so that cut is left out. For b = 0 it is the constant arctan(c a), which must have a value.
 integration.rubi_5_3_6_r70	*	-	-	sufficient	
 integration.rubi_5_3_6_r42	pattern	-	-	-	The result has a value wherever the integrand has one, also where a parameter is 0.
 integration.rubi_5_3_6_r42	all	-	-	-	RUBI's tests only choose between rules. RUBI's test that i n is odd only chooses the form of the result.

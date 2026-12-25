@@ -7,9 +7,11 @@ public import OSR.HeadSemantics
 /-!
 # `IntPart` and `FracPart`
 
-RUBI's `IntPart[m]` (the integer part, rounding toward zero) and
-`FracPart[m] = m - IntPart[m]`, on real values.  They have no complex meaning
-here: a rule using them is stated over ℝ.
+The integer part of a real value, rounding toward zero, and `FracPart[m] = m - IntPart[m]`:
+Mathematica's `IntegerPart` and `FractionalPart`.  RUBI's `IntPart` and `FracPart` go by the form of
+an expression instead: `IntPart[Pi]` is 0 and `FracPart[Pi]` is `Pi`.  No rule is stated with these
+heads; the rules that RUBI writes with them are stated for every integer `k` in place of
+`IntPart[m]`.  They have no complex meaning here.
 -/
 
 namespace OSR.Heads

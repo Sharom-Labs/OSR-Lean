@@ -205,7 +205,7 @@ theorem rule5_nondegenerate_complex : rule5_nondegenerate.Holds .complex := by
     have hw0 := hD w hw
     simp [rule5_nondegenerate, Defined, eval, Interp.complex, hkp, hkn, hk0, hn0] at hw
     simp [Defined, eval, Interp.complex, hkp, ivn, Toolkit.intValue_complex_neg_one, hk0, hw0, hcz, zpow_ne_zero n hw0]
-    tauto
+    exact hw.2
   · filter_upwards with w
     simp [rule5_nondegenerate, Defined]
   · simp only [rule5_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ

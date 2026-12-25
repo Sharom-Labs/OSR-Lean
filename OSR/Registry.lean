@@ -70,9 +70,10 @@ inductive Domain where
 /-- Assurance that a Lean interpretation faithfully represents an OpenMath
 symbol.  This is about the *mapping*, not about any rule. -/
 inductive Assurance where
-  /-- Reviewed by a person against the CD description and properties. -/
+  /-- Checked by this project against its source: the CD's description and properties, or the definition
+  that the meaning follows. -/
   | reviewed
-  /-- Reviewed, and the listed semantic obligations are proved in Lean. -/
+  /-- Checked in the same way, and the listed semantic obligations are proved in Lean. -/
   | formallyRelated
   /-- Usable, but the correspondence is not fully justified. -/
   | provisional

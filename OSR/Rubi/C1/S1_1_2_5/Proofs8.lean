@@ -197,12 +197,9 @@ theorem rule19_v2fractional_complex : CRule.HoldsFX rule19.heads rule19 .complex
   · refine ⟨⟨hQ.mono fun _ h => .inl h, ⟨⟨⟨.inl c0, .inl k0⟩, hP.mono fun _ h => .inl h⟩,
       hP.mono fun _ h => .inl ⟨e0, Complex.slitPlane_ne_zero h⟩, hs.mono fun _ h => .inl h.2.1⟩,
       (hP.and hs).mono fun v hv => .inl ⟨⟨⟨⟨a0, e0⟩, q0⟩, complexSqrt_ne_zero hv.1⟩,
-        complexSqrt_ne_zero hv.2.2.1⟩⟩, ⟨.inl ⟨a0, d0⟩, ⟨⟨.inl c0, .inl k0⟩, ?_, ?_⟩,
+        complexSqrt_ne_zero hv.2.2.1⟩⟩, ⟨.inl ⟨a0, d0⟩, ⟨⟨.inl c0, .inl k0⟩, hs.mono fun v hv => ?_⟩,
         .inl ⟨d0, e0⟩⟩, p1⟩
-    · refine hs.mono fun v hv h => Complex.slitPlane_ne_zero hv.1 ?_
-      rw [h]; simp
-    · refine hs.mono fun v hv h => Complex.slitPlane_ne_zero hv.1 ?_
-      rw [h]; simp
+    simpa using hv.1
   · have hu : DifferentiableAt ℂ (fun v : ℂ => e + f * v ^ 2) t := by fun_prop
     have hv : DifferentiableAt ℂ (fun v : ℂ => c + k * c * v ^ 2) t := by fun_prop
     exact ((complexSqrt_differentiable (u := fun v : ℂ => e + f * v ^ 2) p3 hu).const_mul c).fun_mul

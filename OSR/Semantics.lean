@@ -286,16 +286,14 @@ open OSR.Semantics.Helpers
           { cmp := "x in (-(pi/2),(pi/2)) implies arctan(tan x) = x", theoremName := ``Real.arctan_tan },
           { cmp := "(real/complex agreement)", theoremName := ``Complex.ofReal_arctan,
             note := "not a CMP; relates the real and complex interpretations" }] },
-      { domain := .complex, leanConst := ``Complex.arctan, assurance := .provisional,
-        definedness := "z ≠ i and z ≠ -i (Lean assigns values at ±i)",
-        justification := "Principal inverse tangent; off the branch cuts it is the function of CMP 1 and of DLMF 4.23.26.",
+      { domain := .complex, leanConst := ``Complex.arctan, assurance := .formallyRelated,
+        definedness := "off the branch cuts: 1 + z² not in (-∞, 0] (Lean assigns values there)",
+        justification := "Principal inverse tangent. The function is Mathlib's Complex.arctan; only where it counts as having a value is OSR's choice: off the branch cuts (z = i y, |y| ≥ 1), as for the other inverse functions. Off the cuts it is the function of CMP 1 and of DLMF 4.23.26 (OSR.MappingEvidence.arctan_cmp1). On them, for |y| > 1, Mathlib's value is that of CMP 1 plus π (OSR.MappingEvidence.arctan_cmp1_on_cut), and DLMF 4.23.27 gives two values, so OSR gives none.",
         obligations := [
           { cmp := "arctan z = (i/2) * ln((1 - i z)/(1 + i z))", theoremName := `OSR.MappingEvidence.arctan_cmp1,
-            note := "off the branch cuts" },
+            note := "wherever it has a value" },
           { cmp := "x in (-(pi/2),(pi/2)) implies arctan(tan x) = x", theoremName := `OSR.MappingEvidence.arctan_cmp2 },
-          { cmp := "(real/complex agreement)", theoremName := ``Complex.ofReal_arctan, note := "not a CMP; relates the real and complex interpretations" }],
-        unresolved := [
-          "On the branch cuts (z = i y, |y| > 1) the fragment gives Mathlib's value, and CMP 1 gives that value minus π (OSR.MappingEvidence.arctan_cmp1_on_cut). DLMF 4.23.27 gives two values there. A meaning without a value on the cuts, as for the other inverse functions, would agree with all of them."] }] },
+          { cmp := "(real/complex agreement)", theoremName := ``Complex.ofReal_arctan, note := "not a CMP; relates the real and complex interpretations" }] }] },
   { symbol := ⟨"transc1", "exp"⟩, arity := 1,
     interpretations := [
       { domain := .real, leanConst := ``Real.exp, assurance := .formallyRelated,

@@ -203,9 +203,10 @@ noncomputable def Interp.complex : Interp ℂ where
   ln := Complex.log
   pi := (Real.pi : ℂ)
   tanDefined z := Complex.cos z ≠ 0
-  arctanDefined z := z ≠ Complex.I ∧ z ≠ -Complex.I
+  -- Undefined on the branch cuts, as the other inverse functions.
+  arctanDefined z := 1 + z ^ 2 ∈ Complex.slitPlane
   lnDefined z := z ≠ 0
-  -- `relation1#gt` over ℂ (a provisional mapping, `Semantics.complexGt`):
+  -- `relation1#gt` over ℂ (`Semantics.complexGt`):
   -- both operands real and ordered.
   lt z w := z.im = 0 ∧ w.im = 0 ∧ z.re < w.re
   toInt? := intValue?

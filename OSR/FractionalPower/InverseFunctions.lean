@@ -46,8 +46,7 @@ structure InvCalc (I : Interp 𝕜) : Prop where
   arcsin_ne : ∀ (f : 𝕜 → 𝕜) (f' t : 𝕜), (∀ᶠ w in 𝓝 t, I.fnDefined .arcsin (f w)) →
     HasDerivAt f f' t → f' ≠ 0 → 1 - f t ^ 2 ≠ 0
 
-/-- The derivative and the domain of `arctan`. Over `ℂ` the function is also defined on its
-branch cuts, where it has no derivative, so this holds for the real domain only. -/
+/-- The derivative and the domain of `arctan`. -/
 structure ArctanCalc (I : Interp 𝕜) : Prop where
   ne : ∀ u, I.arctanDefined u → 1 + u ^ 2 ≠ 0
   arctan : ∀ u, I.arctanDefined u → HasDerivAt I.arctan (1 + u ^ 2)⁻¹ u

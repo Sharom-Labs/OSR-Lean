@@ -251,10 +251,8 @@ _JUMPS_U = (" The condition on u has two solutions, and they are treated differe
             "arctanh in the integrand has no value there, so nothing more is left out; for the other the "
             "result jumps (both checked numerically at 12 random points, not proved in Lean), so the "
             "exclusion is necessary.")
-_ARCTAN_CUT = ("arctan(z) has a value where 1 + z^2 is a negative real number, but it is not continuous there, "
-               "and the integrand has a value there.")
-_ARCTAN_LN_CUT = ("arctan(z) has a value where 1 + z^2 is a negative real number, and ln(z) where z is a negative "
-                  "real number, but they are not continuous there, and the integrand has a value there.")
+_ARCTAN_CUT = "arctan(z) has no value where 1 + z^2 is a negative real number, because it is not continuous there."
+_ARCTAN_LN_CUT = (_ARCTAN_CUT + " ln(z) is not continuous where z is a negative real number, and the integrand has a value there.")
 _JUMPS_ARCTAN = (" The result jumps there (checked numerically at 12 random points for each solution u of the "
                  "condition on u, not proved in Lean), so the exclusion is necessary for general parameters.")
 _JUMPS_ARCTAN_U = (" The condition on u has two solutions. The result jumps on the cut of the arctangent for both, "
@@ -273,9 +271,8 @@ _CXN = "Multiply[c, Power[x, n]]"
 _W1 = "Multiply[2, Power[Add[1, Multiply[-1, ImaginaryI, c, x]], -1]]"
 _W2 = ("Multiply[2, c, Add[d, Multiply[e, x]], Power[Multiply[Add[Multiply[c, d], Multiply[ImaginaryI, e]], "
        "Add[1, Multiply[-1, ImaginaryI, c, x]]], -1]]")
-_ARCTAN_RESULT = ("arctan(z) has a value where 1 + z^2 is a negative real number, and the logarithms in the result "
-                  "where their arguments are negative real numbers, but they are not continuous there, and the "
-                  "integrand has a value there.")
+_ARCTAN_RESULT = (_ARCTAN_CUT + " The logarithms in the result are not continuous where their arguments are negative "
+                  "real numbers, and the integrand has a value there.")
 _JUMPS_RATIO = (" The result jumps there (checked numerically at 24 random points, not proved in Lean), so the "
                 "exclusion is necessary for general parameters.")
 _RATIO_SEGMENT = ("The arctanh(y) and PolyLog[2, y] in the result have no value where y is a real number of at least 1; "
@@ -292,7 +289,7 @@ _INTEGRAND_JUMPS = (" The integrand itself jumps there (checked numerically at 1
                     "can hold near such a point: for general parameters the range is exact.")
 _LN_BODY = ("ln(z) has a value where z is a negative real number, but it is not continuous there, and the integrand "
             "contains such a logarithm.")
-_ARCTAN_BODY = ("arctan(z) has a value where 1 + z^2 is a negative real number, but it is not continuous there, and the "
+_ARCTAN_BODY = ("arctan(z) has no value where 1 + z^2 is a negative real number, because it is not continuous there, and the "
                 "integrand contains such an arctangent.")
 _ARCTAN_AS_LOGS = ("the rule writes arctan(z) as (i/2) ln(1 - i z) - (i/2) ln(1 + i z). Where 1 - i z is a negative real number, that is "
                    "z = -i y with y > 1, the principal arctangent used here differs from this by pi, and the integrand has a value there.")
@@ -545,9 +542,11 @@ UNKNOWN_FACTORS = {*(f"rubi:1 Algebraic functions/1.4 Miscellaneous/1.4.1 Algebr
 _1112 = "1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n"
 _PI = ("the result contains EllipticPi[n, phi, m], and over ℂ it has no value where 1 - n sin(phi)^2 or 1 - m sin(phi)^2 is a "
        "negative real number or 0. ")
-_PI_KEPT = (" The integrand can have a value there. EllipticPi over ℂ is the integral along a path. Mathematica's EllipticPi "
-            "has more jumps, and RUBI's formula does not hold for it there, so this rule is about our function, "
-            "not Mathematica's (OSR/Heads/EllipticPi.lean).")
+_OUR_PI = ("EllipticPi over ℂ is the integral along a path. Mathematica's EllipticPi has more jumps, and RUBI's formula does "
+           "not hold for it there, so this rule is about our function, not Mathematica's (OSR/Heads/EllipticPi.lean).")
+_PI_KEPT = " The integrand can have a value there. " + _OUR_PI
+# Rules with EllipticPi that leave out no branch cut, so that no other finding says whose function it is.
+OUR_ELLIPTIC_PI = {"rubi:4 Trig functions/4.1 Sine/4.1.3.1 (a+b sin)^m (c+d sin)^n (A+B sin):39"}
 _PI_AXIS = (" For a real n > 1 and |Re phi| > pi/2 the value contains a principal value.")
 
 
@@ -1632,7 +1631,7 @@ BRANCH_CUTS = {
                             "the result contains a ln(x), which jumps by 2 pi i a where x is a negative real number; and " + _ARCTAN_AS_LOGS,
                             _ARCTAN_AS_LOGS_NOTE + " The first exclusion is needed only for a ≠ 0.") for n, z in ((1, _CX), (2, _CX_INVERSE))},
     **{f"rubi:{_532}:{n}": ([], [square, cut],
-                            f"arctan(z) has a value where 1 + z^2 is a negative real number, but it is not continuous there; and the result "
+                            f"arctan(z) has no value where 1 + z^2 is a negative real number, because it is not continuous there; and the result "
                             f"contains arctanh({y}), which has no value where {z} is a negative real number, although the integrand has a "
                             "value there.", _JUMPS_BY_PI) for n, square, cut, y, z in (
         (3, _SQUARE, "Multiply[ImaginaryI, c, x]", "1 - 2/(1 + i c x)", "i c x"),
@@ -1677,6 +1676,10 @@ BRANCH_CUTS = {
         "the integrand contains an arctangent that jumps, or the result has powers of 1 - i (a + b x) and -1 + i (a + b x) where one of "
         "them is a negative real number. The power has no value there, unless the exponent is an integer, although the integrand can "
         "have one.", _NO_POWER),
+    **{f"rubi:{_5_3}5.3.6 Exponentials of inverse tangent:{n}": (
+        [], [f"Add[1, Power[{z}, 2]]"], f"the result contains arctan({w}), which has no value where 1 + ({w})^2 is a negative real number, "
+        "although the integrand can have one there.", " There the new integral has no value, so the exclusion is necessary.") for n, z, w in (
+        (41, "Multiply[a, x]", "a x"), (70, f"Multiply[c, {_ABX}]", "c (a + b x)"))},
     **{f"{r}:{_5_3}5.3.6 Exponentials of inverse tangent{n}": ([], [cut], _CONJUGATE_BODY.format(w),
                                                               _NO_POWER) for r, n, cut, w in (
         ("rubi", ":29", "Add[1, Power[Multiply[a, x], 2]]", "1 + (a x)^2"),
@@ -4283,6 +4286,8 @@ def translate_rule(src, legacy: str, rule: str | None = None, tests: bool = True
         exclude_points(d, *EXCLUDED_POINTS[legacy])
     if legacy in BRANCH_CUTS:
         leave_out_cuts(d, *BRANCH_CUTS[legacy])
+    if legacy in OUR_ELLIPTIC_PI:
+        d["shapes"] = d["shapes"] + [f"function: {_OUR_PI}"]
     return d
 
 
@@ -4483,7 +4488,7 @@ def open_math(t) -> dict:
         return om("constant", *args)
     return om({"NeQ": "neq", "ApartQ": "neq", "EqQ": "eq", "GtQ": "gt", "AboveQ": "gt", "GeQ": "geq", "LtQ": "lt", "LeQ": "leq", "Or": "or",
                "Add": "plus", "Multiply": "times", "Power": "power", "Rt": "root",
-               "Log": "ln", "Sinh": "sinh", "GCD": "gcd", "Atan2": "Atan2"}[h], *args)
+               "Log": "ln", "Sinh": "sinh", "GCD": "gcd", "Atan2": "Atan2", "Atan": "arctan"}[h], *args)
 
 
 # What RUBI's rule does without an added condition: for all parameters that the condition excludes,

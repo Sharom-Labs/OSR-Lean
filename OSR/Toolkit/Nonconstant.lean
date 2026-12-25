@@ -192,11 +192,8 @@ theorem Invertible.arctanOffLog (E : Ext ℂ) :
 
 /-- `arctan(z)` has a value where `1 + z² ≠ 0`. -/
 theorem one_add_sq_ne {E : Ext ℂ} {z : ℂ} (h : (Interp.complex.withExt E).arctanDefined z) :
-    1 + z ^ 2 ≠ 0 := fun h0 => by
-  have h1 : (z - Complex.I) * (z + Complex.I) = 0 := by linear_combination h0 - Complex.I_sq
-  rcases mul_eq_zero.1 h1 with h1 | h1
-  · exact h.1 (sub_eq_zero.1 h1)
-  · exact h.2 (eq_neg_of_add_eq_zero_left h1)
+    1 + z ^ 2 ≠ 0 :=
+  Complex.slitPlane_ne_zero h
 
 theorem arctanDefined_inv {E : Ext ℂ} {z : ℂ}
     (h : (Interp.complex.withExt E).arctanDefined ((PowerExt.complexWith E).pow z (-1))) :

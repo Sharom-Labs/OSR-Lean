@@ -43,7 +43,8 @@ which says where the meaning comes from and what was checked.  There are two kin
 somebody outside the project reviewed it, and it does not mean that the conditions of a rule are as
 weak as possible.
 
-`openQuestions` has the heads that are not settled, each with the reason.  At present there are none.
+`openQuestions` has the heads that are not settled, each with the reason.  At present there are none: for EllipticPi over ℂ
+OSR had to choose between functions that differ, and its entry states the choice as a convention.
 -/
 
 namespace OSRExport
@@ -208,12 +209,14 @@ def settledHeads : List SettledHead := [
   { symbol := ⟨"rubi1", "Denominator"⟩, source := "the positive denominator of a rational number in lowest terms; undefined where the value is not rational.",
     obligations := [prop "the denominator of p/q is q, for coprime p and q > 0" ``MappingEvidence.numerator_denominator] },
   { symbol := ⟨"rubi1", "IntPart"⟩, domains := [.real], source := "Mathematica's IntegerPart, rounding toward 0.",
+    note := "RUBI's IntPart goes by the form of an expression: IntPart[Pi] is 0. No rule is stated with this symbol.",
     obligations := [prop "|v - IntPart v| < 1, with the sign of v" ``MappingEvidence.intPart_spec] },
   { symbol := ⟨"rubi1", "FracPart"⟩, domains := [.real], source := "Mathematica's FractionalPart, v - IntPart v.",
+    note := "RUBI's FracPart goes by the form of an expression: FracPart[Pi] is Pi. No rule is stated with this symbol.",
     obligations := [prop "|FracPart v| < 1, with the sign of v" ``MappingEvidence.intPart_spec] },
   /- Polynomials -/
   { symbol := ⟨"rubi1", "PolyQ"⟩, convention := true,
-    source := "PolyQ(P) says that the values of P are those of a polynomial. RUBI's test looks at the form of P, and every expression that passes it has this property." },
+    source := "PolyQ(P) says that the values of P are those of a polynomial. RUBI's test looks at the form of P. It also accepts some expressions without this property, such as (x^2 - 1)/(x - 1), which has no value at x = 1." },
   { symbol := ⟨"rubi1", "Coeff"⟩, source := "the coefficient of x^k of the polynomial that has the values of P.",
     obligations := [prop "P(v) = Σ Coeff(P, k) v^k, k ≤ Expon(P)" ``MappingEvidence.coeff_expon] },
   { symbol := ⟨"rubi1", "Expon"⟩, source := "the degree of the polynomial that has the values of P; undefined for the zero polynomial.",

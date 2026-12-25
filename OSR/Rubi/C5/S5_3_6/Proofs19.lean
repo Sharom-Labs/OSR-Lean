@@ -1,6 +1,10 @@
 module
 
 public import OSR.Rubi.C5.S5_3_6.Stated2
+public import OSR.Toolkit.CutResultLaws
+public import OSR.Toolkit.BranchCutDirect
+public import OSR.Toolkit.ArctanByParts
+public import OSR.Toolkit.BranchCutConstants
 public import OSR.Toolkit.BranchCutSubstitution
 public import OSR.Toolkit.ConjugatePowers
 public import OSR.Toolkit.ErrorIntegrals
@@ -48,24 +52,28 @@ private theorem exp_arctan_reciprocal {w u : ℂ} (hw : w ≠ 0)
   field_simp
   linear_combination u * (1 + Complex.I * w) ^ k * h4
 
-/-- For an integer `i n/2` no cut is left out. -/
+/-- Off the branch cut of the arctangent in the result. -/
 theorem rule43_v2fractional_complex : CRule.HoldsFX rule43.heads rule43 .complex := by
-  refine ⟨by simp [Supported, rule43.heads, Heads.imaginaryUnit], fun E hE => ?_⟩
-  refine (Laws.complexWith E).rec_one fun env hc t hF => ?_
-  have ht := hF.self_of_nhds
+  refine holdsFX_offCut_rec ⟨rfl, rfl, by simp [rule43]⟩ (by simp [Supported, rule43.heads, Heads.imaginaryUnit])
+    (fun _ _ => cutThin_arctan (by decide) (by decide)) fun E hE env hc t hF => ?_
+  have L := Laws.complexWith E
+  replace hc := L.conds hc
+  refine L.rec_one_at (hF.mono fun t hF => ?_)
+  obtain ⟨hF, hB⟩ := hF
+  have ht := (L.read _ _).2.1 hF
+  replace hB := (hB _ (List.mem_singleton.2 rfl)).2
+  rw [(L.read _ _).1] at hB
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rule43.heads) (by simp [rule43.heads]) hE
   replace hi : (Interp.complex.withExt E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
   replace hi' : (Interp.complex.withExt E).ext.headDefined ⟨"nums1", "i"⟩ [] := hi'
-  have L := Laws.complexWith E
   simp only [rule43] at hc ht ⊢
-  read_rule at hc ht ⊢
+  read_rule at hc ht hB ⊢
   simp only [hi] at hc ⊢
   obtain ⟨hu, w0, hA⟩ := ht
   obtain ⟨_, k, hk⟩ := hc
   have hw : env "a" * t ≠ 0 := w0
+  replace hB : (Interp.complex.withExt E).arctanDefined (env "a" * t) := hB
   obtain ⟨a1, b1, X⟩ := exp_arctan_int E hA k hk
-  have hB : env "a" * t ≠ Complex.I ∧ env "a" * t ≠ -Complex.I :=
-    ⟨fun h => hA.2 (by rw [h, Complex.inv_I]), fun h => hA.1 (by rw [h, inv_neg, Complex.inv_I, neg_neg])⟩
   have hk' : Complex.I * (-1 * env "n") * 2⁻¹ = ((-k : ℤ) : ℂ) := by push_cast; rw [← hk]; ring
   obtain ⟨a2, b2, Y⟩ := exp_arctan_int E hB (-k) hk'
   have dk := L.pow.int_defined (-1) k (by norm_num)
@@ -73,24 +81,45 @@ theorem rule43_v2fractional_complex : CRule.HoldsFX rule43.heads rule43 .complex
   refine ⟨fun _ => 0, fun _ => (-1) ^ k, 0, fun v z => by ring, hasDerivAt_const _ _, hasDerivAt_const _ _, ⟨hu, hB⟩, ⟨hi', .inr dk⟩, ?_⟩
   exact (exp_arctan_reciprocal hw a2 b2 k)
 
-/-- For an integer `i n/2` no cut is left out. -/
+/-- For `b ≠ 0` the cut is thin, and for `b = 0` the constant `arctan(c a)` has a value. -/
+private theorem rule72_cutThin (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E)
+    rule72.x rule72.conditions rule72.body rule72.offCutComplex := by
+  refine cutThin_or fun env hc => ?_
+  by_cases hb : env "b" = 0
+  · refine .inr fun t _ => ?_
+    simp only [rule72] at hc ⊢
+    read_rule at hc ⊢
+    have h1 : 1 + (env "c" * env "a") ^ 2 ∈ Complex.slitPlane := (hc.2.resolve_left fun h => h hb)
+    simpa [hb] using h1
+  · refine .inl ⟨[.ne (.var "b") (.int 0)], by simp [CondF, DefinedF, evalF, hb], cutThin_arctan_of_deriv fun env hc t ht => ?_⟩
+    simp only [rule72] at ht ⊢
+    read_rule at hc ht ⊢
+    have h1 : env "c" * (env "a" + env "b" * t) ≠ 0 := ht.2.1
+    refine ⟨env "c" * env "b", ?_, mul_ne_zero (left_ne_zero_of_mul h1) hc⟩
+    simpa using ((hasDerivAt_id' t).const_mul (env "b")).const_add (env "a") |>.const_mul (env "c")
+
+/-- Off the branch cut of the arctangent in the result. -/
 theorem rule72_v2fractional_complex : CRule.HoldsFX rule72.heads rule72 .complex := by
-  refine ⟨by simp [Supported, rule72.heads, Heads.imaginaryUnit], fun E hE => ?_⟩
-  refine (Laws.complexWith E).rec_one fun env hc t hF => ?_
-  have ht := hF.self_of_nhds
+  refine holdsFX_offCut_rec ⟨rfl, rfl, by simp [rule72]⟩ (by simp [Supported, rule72.heads, Heads.imaginaryUnit])
+    (fun E _ => rule72_cutThin E) fun E hE env hc t hF => ?_
+  have L := Laws.complexWith E
+  replace hc := L.conds hc
+  refine L.rec_one_at (hF.mono fun t hF => ?_)
+  obtain ⟨hF, hB⟩ := hF
+  have ht := (L.read _ _).2.1 hF
+  replace hB := (hB _ (List.mem_singleton.2 rfl)).2
+  rw [(L.read _ _).1] at hB
   obtain ⟨hi, hi'⟩ := imaginaryUnit_complex (l := rule72.heads) (by simp [rule72.heads]) hE
   replace hi : (Interp.complex.withExt E).ext.head ⟨"nums1", "i"⟩ [] = Complex.I := hi
   replace hi' : (Interp.complex.withExt E).ext.headDefined ⟨"nums1", "i"⟩ [] := hi'
-  have L := Laws.complexWith E
   simp only [rule72] at hc ht ⊢
-  read_rule at hc ht ⊢
+  read_rule at hc ht hB ⊢
   simp only [hi] at hc ⊢
   obtain ⟨hu, w0, hA⟩ := ht
-  obtain ⟨_, k, hk⟩ := hc
+  obtain ⟨⟨_, k, hk⟩, _⟩ := hc
   have hw : env "c" * (env "a" + env "b" * t) ≠ 0 := w0
+  replace hB : (Interp.complex.withExt E).arctanDefined (env "c" * (env "a" + env "b" * t)) := hB
   obtain ⟨a1, b1, X⟩ := exp_arctan_int E hA k hk
-  have hB : env "c" * (env "a" + env "b" * t) ≠ Complex.I ∧ env "c" * (env "a" + env "b" * t) ≠ -Complex.I :=
-    ⟨fun h => hA.2 (by rw [h, Complex.inv_I]), fun h => hA.1 (by rw [h, inv_neg, Complex.inv_I, neg_neg])⟩
   have hk' : Complex.I * (-1 * env "n") * 2⁻¹ = ((-k : ℤ) : ℂ) := by push_cast; rw [← hk]; ring
   obtain ⟨a2, b2, Y⟩ := exp_arctan_int E hB (-k) hk'
   have dk := L.pow.int_defined (-1) k (by norm_num)
@@ -111,7 +140,7 @@ def rule8_corrected : CRule := {rule8 with
 /-- The heads `rule8_corrected` uses, with their registered meanings. -/
 noncomputable def rule8_corrected.heads : List OSR.HeadSem := [OSR.Heads.imaginaryUnit]
 
-/-- For an integer `i n/2` no cut is left out. -/
+/-- For an integer `i n/2`, wherever the arctangent in the integrand has a value. -/
 theorem rule8_corrected_v2fractional_complex : CRule.HoldsFX rule8_corrected.heads rule8_corrected .complex := by
   refine ⟨by simp [Supported, rule8_corrected.heads, Heads.imaginaryUnit], fun E hE => ?_⟩
   refine (Laws.complexWith E).rec_one fun env hc t hF => ?_

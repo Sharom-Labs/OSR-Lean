@@ -275,10 +275,6 @@ theorem quartic_arctanh {a b c d e p : ℂ} {S : ℂ → ℂ} (hS : ∀ v, S v =
   rw [e1]
   field_simp
 
-/-- `y ≠ ±i` where `1 + y²` is off the cut. -/
-theorem ne_I_of_slit {y : ℂ} (h : 1 + y ^ 2 ∈ Complex.slitPlane) : ¬y = Complex.I ∧ ¬y = -Complex.I := by
-  refine ⟨fun h0 => ?_, fun h0 => ?_⟩ <;> simp [h0] at h
-
 /-- `quarticPi_complex` in the parameters of the rules, with `q = √(B/A)`. -/
 theorem quarticPi_form {A B a b c d e p n m : ℂ} {S T M : ℂ → ℂ}
     (hS : ∀ v, S v = a + b * v ^ 2 + c * v ^ 4) (hc : c * A ^ 2 + -(a * B ^ 2) = 0)
@@ -292,7 +288,7 @@ theorem quarticPi_form {A B a b c d e p n m : ℂ} {S T M : ℂ → ℂ}
         (d * e * (a * (1 + B * A⁻¹ * v ^ 2) ^ 2))⁻¹ ∈ Complex.slitPlane)
     (hT : HasDerivAt T (p * (a - c * t ^ 4) * (d * e) *
       (FnC.sqrt (S t) * ((d + e * t ^ 2) * (a * e + c * d * t ^ 2)))⁻¹) t) :
-    (∀ᶠ v in 𝓝 t, ¬FnC.sqrt (B * A⁻¹) * v = Complex.I ∧ ¬FnC.sqrt (B * A⁻¹) * v = -Complex.I) ∧
+    (∀ᶠ v in 𝓝 t, 1 + (FnC.sqrt (B * A⁻¹) * v) ^ 2 ∈ Complex.slitPlane) ∧
     (∀ᶠ v in 𝓝 t, ComplexEllipticPiDomain n (2 * Complex.arctan (FnC.sqrt (B * A⁻¹) * v)) m) ∧
     HasDerivAt (fun v => -((B * d + -(A * e)) * T v * (2 * d * e * p)⁻¹) +
       (B * d + A * e) * (4 * d * e * FnC.sqrt (B * A⁻¹))⁻¹ * ((1 + B * A⁻¹ * v ^ 2) *
@@ -322,7 +318,7 @@ theorem quarticPi_form {A B a b c d e p n m : ℂ} {S T M : ℂ → ℂ}
     (h.mono fun v hv => by rw [hq]; exact hv) hT
   rw [← e1, ← e2] at g1 g2
   simp only [hq] at g2
-  exact ⟨h.mono fun v hv => ne_I_of_slit (by rw [mul_pow, hq]; exact hv.1), g1, g2⟩
+  exact ⟨h.mono fun v hv => by rw [mul_pow, hq]; exact hv.1, g1, g2⟩
 
 /-- The cuts of the six rules. -/
 theorem quartic_cuts {A B a b c d e : ℂ} (A0 : A ≠ 0) (B0 : B ≠ 0) (a0 : a ≠ 0) (d0 : d ≠ 0) (e0 : e ≠ 0)

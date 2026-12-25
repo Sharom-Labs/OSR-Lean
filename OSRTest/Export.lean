@@ -72,11 +72,10 @@ private def render (e : Expr) : String := (Expr.toOMJson e).compress
 -- inverse hyperbolic tangent off its branch cuts.
 #guard Registry.mappingAssurance [⟨"transc1", "coth"⟩] .complex == .formallyRelated
 #guard Registry.mappingAssurance [⟨"transc1", "arctanh"⟩] .complex == .formallyRelated
--- arcsin, arccos, arcsinh, and arccosh: principal values off their branch cuts.  transc1#arctan has a
--- value on its cuts, where OpenMath's formula gives another one (provisional).
-#guard [⟨"transc1", "arcsin"⟩, ⟨"transc1", "arccos"⟩, ⟨"transc1", "arcsinh"⟩, ⟨"transc1", "arccosh"⟩].all fun s =>
+-- arcsin, arccos, arcsinh, arccosh, and arctan: principal values off their branch cuts.
+#guard [⟨"transc1", "arcsin"⟩, ⟨"transc1", "arccos"⟩, ⟨"transc1", "arcsinh"⟩, ⟨"transc1", "arccosh"⟩,
+    ⟨"transc1", "arctan"⟩].all fun s =>
   Registry.mappingAssurance [s] .complex == .formallyRelated
-#guard Registry.mappingAssurance [⟨"transc1", "arctan"⟩] .complex == .provisional
 -- relation1#gt and relation1#geq over ℂ, by OSR's convention between real values only.
 #guard Registry.mappingAssurance [⟨"relation1", "gt"⟩] .complex == .formallyRelated
 #guard Registry.mappingAssurance [⟨"relation1", "geq"⟩] .real == .formallyRelated

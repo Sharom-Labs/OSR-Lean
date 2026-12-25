@@ -639,7 +639,7 @@ theorem rule15_nondegenerate_complex : rule15_nondegenerate.Holds .complex := by
     have hw0 := hD w hw
     simp [rule15_nondegenerate, Defined, eval, Interp.complex, hkp, hkn, hk0, hn0, hkm] at hw
     simp [Defined, eval, Interp.complex, hkp, ivn, Toolkit.intValue_complex_neg_one, hk0, hw0, hcz, zpow_ne_zero n hw0, hkm]
-    tauto
+    exact hw.2.2
   · filter_upwards with w
     simp [rule15_nondegenerate, Defined]
   · simp only [rule15_nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ

@@ -796,9 +796,7 @@ theorem rule43_v2fractional_complex : CRule.HoldsFX rule43.heads rule43 .complex
       have w5 : (Interp.complex.withExt E).root (env "c" * (env "a" + env "b" * v ^ 2) *
           (env "a" * (env "c" + env "d" * v ^ 2))⁻¹) 2 ≠ 0 :=
         nz (R.sq _ w4) (Complex.slitPlane_ne_zero h5)
-      have w6 : (Interp.complex.withExt E).arctanDefined (r * v) := by
-        have h := Complex.slitPlane_ne_zero h6
-        constructor <;> intro h' <;> rw [h'] at h <;> simp at h
+      have w6 : (Interp.complex.withExt E).arctanDefined (r * v) := h6
       have w8 : (Interp.complex.withExt E).rootDefined (env "a" + env "b" * v ^ 2) 2 := h1
       have w9 : (Interp.complex.withExt E).rootDefined (env "c" + env "d" * v ^ 2) 2 := h2
       have h7' : Heads.ComplexEllipticFDomain ((Interp.complex.withExt E).arctan (r * v))

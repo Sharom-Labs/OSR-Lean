@@ -2,8 +2,10 @@ module
 
 public import OSR.FractionalPower.WithExt
 public import OSR.Toolkit.BranchCutLogarithm
+public import OSR.Toolkit.LocallyConstantBases
 public import OSR.Toolkit.LocallyConstantSubstitution
 public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.PowerSubstitution
 public import OSR.Toolkit.ReductionDerivative
 
 @[expose] public section
@@ -20,9 +22,9 @@ namespace OSR.Toolkit
 
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-/-- Multiples of `arctan(tan u)`. -/
-structure ArctanAngle {𝕜 : Type} [Field 𝕜] (I : Interp 𝕜) : Prop where
-  defined : ∀ u, I.cos u ≠ 0 → I.arctanDefined (I.tan u)
+/-- Multiples of `arctan(tan u)`.  It has a value where `cos(u)²` is off the cut of the square root. -/
+structure ArctanAngle {𝕜 : Type} [Field 𝕜] (I : Interp 𝕜) (P : PowerExt I) : Prop where
+  defined : ∀ u, I.cos u ≠ 0 → P.powDefined (I.cos u ^ 2) 2⁻¹ → I.arctanDefined (I.tan u)
   even : ∀ u, I.cos u ≠ 0 → ∀ j : ℤ, I.sin (2 * j * I.arctan (I.tan u)) = I.sin (2 * j * u) ∧
     I.cos (2 * j * I.arctan (I.tan u)) = I.cos (2 * j * u)
   odd : ∀ u, I.cos u ≠ 0 → ∃ σ : 𝕜, σ ^ 2 = 1 ∧ ∀ j : ℤ,
@@ -53,8 +55,8 @@ theorem arctan_tan_real (u : ℝ) (h : Real.cos u ≠ 0) : ∃ k : ℤ, Real.arc
   obtain ⟨k, hk⟩ := Real.sin_eq_zero_iff.1 h3
   exact ⟨k, by linear_combination -hk⟩
 
-theorem ArctanAngle.realWith (E : Ext ℝ) : ArctanAngle (Interp.real.withExt E) where
-  defined _ _ := trivial
+theorem ArctanAngle.realWith (E : Ext ℝ) : ArctanAngle (Interp.real.withExt E) (PowerExt.realWith E) where
+  defined _ _ _ := trivial
   even u h j := by
     obtain ⟨k, hk⟩ := arctan_tan_real u h
     change Real.sin (2 * j * Real.arctan (Real.tan u)) = Real.sin _ ∧ Real.cos (2 * j * Real.arctan (Real.tan u)) = Real.cos _
@@ -165,8 +167,21 @@ theorem arctan_tan_complex (u : ℂ) (h : Complex.cos u ≠ 0) : ∃ k : ℤ, Co
   obtain ⟨k, hk⟩ := Complex.sin_eq_zero_iff.1 h3
   exact ⟨k, by linear_combination hk⟩
 
-theorem ArctanAngle.complexWith (E : Ext ℂ) : ArctanAngle (Interp.complex.withExt E) where
-  defined u h := tan_ne_I u h
+theorem ArctanAngle.complexWith (E : Ext ℂ) : ArctanAngle (Interp.complex.withExt E) (PowerExt.complexWith E) where
+  defined u h hp := by
+    replace h : Complex.cos u ≠ 0 := h
+    have h1 : 1 + Complex.tan u ^ 2 = (Complex.cos u ^ 2)⁻¹ := by
+      rw [Complex.tan_eq_sin_div_cos]
+      field_simp
+      exact Complex.cos_sq_add_sin_sq u
+    change 1 + Complex.tan u ^ 2 ∈ Complex.slitPlane
+    rw [h1]
+    rcases hp with hp | ⟨-, k, hk⟩
+    · exact inv_mem_slitPlane hp
+    · have h2 : (2 * k : ℤ) = 1 := by
+        have : (2 * k : ℂ) = 1 := by rw [← hk]; norm_num
+        exact_mod_cast this
+      omega
   even u h j := by
     obtain ⟨k, hk⟩ := arctan_tan_complex u h
     change Complex.sin (2 * j * Complex.arctan (Complex.tan u)) = Complex.sin _ ∧ Complex.cos (2 * j * Complex.arctan (Complex.tan u)) = Complex.cos _
@@ -231,21 +246,40 @@ theorem ArcsinAngle.offLog (E : Ext ℂ) : ArcsinAngle (offLog E) :=
   let A := ArcsinAngle.complexWith E
   ⟨A.arccos, A.arcsin⟩
 
-/-- `holdsFX_excluded_subst` with the facts on `arctan(tan u)`, `arccos(cos u)`, and `arcsin(sin u)`. -/
-theorem holdsFX_excluded_angle {hs : List HeadSem} {r : CRule} {p : Expr}
-    (hr : r.shape = .antiderivSubst ∧ r.x = "x" ∧ r.excluded = [p])
-    (h : ∀ {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I}, Laws I P → OpenMaps 𝕜 → ArctanAngle I →
-      ArcsinAngle I → ExcludedIsolatedF I P "x" r.conditions r.body [p] ∧
-        AntiderivSubstHoldsF I P "x" r.conditions (away r.body [p]) r.result r.integrals r.substs) :
+/-- A substitution by the tangent or cotangent of `u`, with the facts on `arctan(tan u)`, that leaves out
+the zeros of `p`.  Over ℂ it also leaves out the points where `cos(u)²` is a real number of at most 0:
+there `arctan(tan u)` has no value. -/
+theorem holdsFX_excluded_tangent {hs : List HeadSem} {r : CRule} {p u : Expr}
+    (hr : r.shape = .antiderivSubst ∧ r.x = "x" ∧ r.excluded = [p] ∧
+      r.offCutComplex = [.pow (.app1 .cos u) (.int 2)])
+    (hp : ∀ (E : Ext ℝ) (env : String → ℝ), val (Interp.real.withExt E) (PowerExt.realWith E) env p ≠ 0 →
+      val (Interp.real.withExt E) (PowerExt.realWith E) env (.app1 .cos u) ≠ 0)
+    (h : ∀ {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I}, Laws I P → OpenMaps 𝕜 →
+      ArctanAngle I P → ∀ {F' : Expr}, Bases I P r.conditions r.body F'
+        [(p, .int 0), (.pow (.app1 .cos u) (.int 2), .pow (.int 2) (.int (-1)))] →
+      ExcludedIsolatedF I P "x" r.conditions r.body [p] ∧
+        AntiderivSubstHoldsF I P "x" r.conditions F' r.result r.integrals r.substs) :
     (Supported HeadSem.real hs → r.offCutReal = [] → CRule.HoldsFX hs r .real) ∧
-      (Supported HeadSem.complex hs → r.offCutComplex = [] → CRule.HoldsFX hs r .complex) := by
-  obtain ⟨h1, h2, h3⟩ := hr
-  refine ⟨fun hsup h4 => ⟨hsup, fun E _ => ?_⟩, fun hsup h4 => ⟨hsup, fun E _ => ?_⟩⟩
-  · rw [h4]
+      (Supported HeadSem.complex hs → (∀ E : Ext ℂ, CutThin (Interp.complex.withExt E)
+        (PowerExt.complexWith E) "x" r.conditions r.body r.offCutComplex) → CRule.HoldsFX hs r .complex) := by
+  obtain ⟨h1, h2, h3, h4⟩ := hr
+  refine ⟨fun hsup h5 => ⟨hsup, fun E _ => ?_⟩, fun hsup h5 => ⟨hsup, fun E _ => ?_⟩⟩
+  · rw [h5]
     simp only [CRule.HoldsOffCutF, CRule.HoldsShapeF, CRule.HoldsShapeOfF, h1, h2, h3]
-    exact h (Laws.realWith E) openMaps_real (.realWith E) (.realWith E)
-  · rw [h4]
-    simp only [CRule.HoldsOffCutF, CRule.HoldsShapeF, CRule.HoldsShapeOfF, h1, h2, h3]
-    exact h (Laws.complexWith E) openMaps_complex (.complexWith E) (.complexWith E)
+    refine h (Laws.realWith E) openMaps_real (.realWith E) (bases_real E _ _ _ _ fun env _ x _ hz z hm => ?_)
+    have h6 := hz p (List.mem_singleton_self p)
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hm
+    rcases hm with rfl | rfl
+    · exact .inr ⟨h6, 0, by simp [val]⟩
+    · have h7 := hp E _ h6
+      exact .inl (by simp only [val] at h7 ⊢; positivity)
+  · have h6 := h5 E
+    rw [h4] at h6 ⊢
+    have h7 := h (Laws.complexWith E) openMaps_complex (.complexWith E)
+      (bases_complex E r.conditions r.body [.pow (.app1 .cos u) (.int 2)] [p] _ (by simp))
+    refine ⟨by rw [h2]; exact h6, ?_⟩
+    simp only [CRule.HoldsShapeF, CRule.HoldsShapeOfF, CRule.offCut, h1, h2, h3]
+    exact ⟨fun env hc t hF e he => h7.1 env hc t
+      (hF.mono fun v hv => ((definedF_cutAway_complex _ _).1 hv).1) e he, h7.2⟩
 
 end OSR.Toolkit

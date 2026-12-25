@@ -511,7 +511,7 @@ theorem EllipticCalc.complex (E : Ext ℂ) : EllipticCalc (Interp.complex.withEx
     have := hcos (u + Real.pi * 2⁻¹)
     rw [← div_eq_mul_inv, Complex.cos_add_pi_div_two, div_eq_mul_inv] at this
     linear_combination this
-  · constructor <;> rintro rfl <;> simp at h0
+  · exact rootDefined_ne h h0
   · have := (OSR.hasStrictDerivAt_complexArctan
       (arctan_facts (rootDefined_ne h h0)).1).hasDerivAt
     rwa [one_div] at this

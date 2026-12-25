@@ -8,7 +8,7 @@ public import OSR.Toolkit.ConjugatePowers
 /-! # Rubi section 5.3.6: `exp(n arctan(w))` as powers of `1 - i w` and `1 + i w`
 
 Off the cut of `1 + w²` it is `(1 - i w)^(i n/2)/(1 + i w)^(i n/2)` (`conjugatePowers_arctan`).  Where `i n/2` is an integer, this holds
-at every point where `arctan(w)` has a value (`exp_arctan_int`), and these rules leave out no cut. -/
+at every point where `arctan(w)` has a value (`exp_arctan_int`), and these rules name no cut. -/
 
 namespace OSR.Rubi.S5_3_6
 
@@ -418,7 +418,7 @@ theorem rule40_v2fractional_complex : CRule.HoldsFX rule40.heads rule40 .complex
   · simp [*]
   · rw [e2]; linear_combination -(offLogPower E).pow (env "c" * (1 + env "a" ^ 2)⁻¹) (env "p") * (offLog E).ext.fn "u" [t] * e1
 
-/-- For an integer `i n/2` no cut is left out. -/
+/-- For an integer `i n/2`, wherever the arctangent in the integrand has a value. -/
 theorem rule9_v2fractional_complex : CRule.HoldsFX rule9.heads rule9 .complex := by
   refine ⟨by simp [Supported, rule9.heads, Heads.imaginaryUnit], fun E hE => ?_⟩
   refine (Laws.complexWith E).rec_one fun env hc t hF => ?_
@@ -444,7 +444,7 @@ theorem rule9_v2fractional_complex : CRule.HoldsFX rule9.heads rule9 .complex :=
   · simp [DA, DB, a0, b0, a1, b1, zpow_ne_zero _ b0, *]
   · ring
 
-/-- For an integer `i n/2` no cut is left out. -/
+/-- For an integer `i n/2`, wherever the arctangent in the integrand has a value. -/
 theorem rule16_v2fractional_complex : CRule.HoldsFX rule16.heads rule16 .complex := by
   refine ⟨by simp [Supported, rule16.heads, Heads.imaginaryUnit], fun E hE => ?_⟩
   refine (Laws.complexWith E).rec_one fun env hc t hF => ?_
@@ -496,7 +496,7 @@ theorem rule16_v2fractional_complex : CRule.HoldsFX rule16.heads rule16 .complex
     generalize env "c" ^ k = z at *
     field_simp
 
-/-- For an integer `i n/2` no cut is left out. -/
+/-- For an integer `i n/2`, wherever the arctangent in the integrand has a value. -/
 theorem rule17_v2fractional_complex : CRule.HoldsFX rule17.heads rule17 .complex := by
   refine ⟨by simp [Supported, rule17.heads, Heads.imaginaryUnit], fun E hE => ?_⟩
   refine (Laws.complexWith E).rec_one fun env hc t hF => ?_
@@ -548,7 +548,7 @@ theorem rule17_v2fractional_complex : CRule.HoldsFX rule17.heads rule17 .complex
     generalize env "c" ^ k = z at *
     field_simp
 
-/-- For an integer `i n/2` no cut is left out. -/
+/-- For an integer `i n/2`, wherever the arctangent in the integrand has a value. -/
 theorem rule26_v2fractional_complex : CRule.HoldsFX rule26.heads rule26 .complex := by
   refine ⟨by simp [Supported, rule26.heads, Heads.imaginaryUnit], fun E hE => ?_⟩
   refine (Laws.complexWith E).rec_one fun env hc t hF => ?_
@@ -600,7 +600,7 @@ theorem rule26_v2fractional_complex : CRule.HoldsFX rule26.heads rule26 .complex
     generalize env "c" ^ k = z at *
     field_simp
 
-/-- For an integer `i n/2` no cut is left out. -/
+/-- For an integer `i n/2`, wherever the arctangent in the integrand has a value. -/
 theorem rule27_v2fractional_complex : CRule.HoldsFX rule27.heads rule27 .complex := by
   refine ⟨by simp [Supported, rule27.heads, Heads.imaginaryUnit], fun E hE => ?_⟩
   refine (Laws.complexWith E).rec_one fun env hc t hF => ?_

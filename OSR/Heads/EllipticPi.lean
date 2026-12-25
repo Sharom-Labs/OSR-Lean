@@ -41,12 +41,14 @@ domain (`hasDerivAt_complexEllipticPi`), and the function is the real one wherev
 (`complexEllipticPi_ofReal`).
 
 **This is not Mathematica's function everywhere.**  Mathematica's `EllipticPi[n, φ, m]` has extra
-jumps at points where the integrand is continuous: at
-`(n, φ, m) = (2.75, 1.30 - 0.55 i, 1.97 + 2.28 i)`, where neither `1 - n sin² φ` nor
-`1 - m sin² φ` is near `(-∞, 0]`, it differs from the integral by the residue
-`π √n / √((1 - n) (n - m))`, and so it does at 13 of 120 random points with `|Re φ| < π/2`, and at
-some with real `n` and `m`.  RUBI's formulas fail for Mathematica's function on those jumps.  So the
-mapping over ℂ is provisional.
+jumps at points where the integrand is continuous: at `(n, φ, m) = (1.29, 1.5 + 0.4 i, -1.89)` and
+`(-2.79, 0.54 + 0.99 i, 0.18 - 2.4 i)`, where neither `1 - n sin² φ` nor `1 - m sin² φ` is on
+`(-∞, 0]`, it differs from the integral by the residue `π √n / √((1 - n) (n - m))`, and so it does at
+13 of 120 random points with `|Re φ| < π/2`, and at some with real `n` and `m`.  RUBI's formulas fail for
+Mathematica's function on those jumps.  So the function over ℂ is OSR's own convention: the integral
+along the path above, with the principal value where the path meets a pole.  For real `φ`, `m = k² < 1`,
+and `n = α² < 1` it is Legendre's integral `Π(φ, α², k)` (DLMF 19.2.7;
+`OSR/MappingEvidence/EllipticIntegrals.lean`).
 
 Convention: Mathematica's `EllipticPi[n, φ, m]`.  Checked numerically over ℝ with Wolfram Engine 15.0 at
 90 random points of the domain with `n` in `[-3, 5]`, `m` in `[-3, 2.5]`, and `|φ| ≤ 7`, and at

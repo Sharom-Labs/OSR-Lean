@@ -17,8 +17,8 @@ functions are defined (or defined nearby):
   defined (`PosQ` and `NegQ` of a term that is constant on every interval);
 * `osr1#differentiable[u]`: `u` is differentiable at every point near which it
   is defined;
-* `osr1#piecewiseLinear[u]`: one constant is the derivative of `u` at every
-  point near which it is defined (`PiecewiseLinearQ`).
+* `osr1#piecewiseLinear[u]`: one constant other than 0 is the derivative of `u`
+  at every point near which it is defined (`PiecewiseLinearQ`).
 
 `osr1#identity` (`OSR/Heads/Identity`) asks in addition that the two functions
 are defined everywhere.
