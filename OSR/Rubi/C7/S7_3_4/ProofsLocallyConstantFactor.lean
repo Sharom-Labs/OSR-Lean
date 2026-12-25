@@ -59,28 +59,6 @@ theorem rule28_listRule42Section7_3_1_holdsF {𝕜 : Type} [RCLike 𝕜] {I : In
       | (simp only [mul_inv]; linear_combination (P.pow ((a + (b * I.fn .arctanh (((c * x))⁻¹))))
         (p)) * h5)
 
-theorem rule28_listRule42Section7_3_1_v2fractional_real : CRule.HoldsFX
-    rule28_listRule42Section7_3_1.heads rule28_listRule42Section7_3_1 .real := by
-  refine ⟨by simp [Supported, rule28_listRule42Section7_3_1.heads], fun E _ =>
-      rule28_listRule42Section7_3_1_holdsF (Laws.realWith E)
-    (bases_real E _ _ [] _ fun env hc x hF hp => ?_)⟩
-  have L := Laws.realWith E
-  have hx := hF.self_of_nhds
-  simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true]
-  slope_values [rule28_listRule42Section7_3_1] at hc hx ⊢
-  have hk : (∃ j : ℤ, ((2)⁻¹ : ℝ) = j) ∨ 0 < env "d" := by
-    obtain ⟨q1, q2, q3, q4⟩ := hc
-    exact .inr (by
-      have h := positive_of_defined q2
-      slope_values [rule28_listRule42Section7_3_1] at h
-      exact h)
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "p" = p at *
-  obtain ⟨q1, q2, q3, q4⟩ := hc
-  have e0 : (d + (e * (x) ^ 2)) = (d) * ((1 + (((-1) * (c) ^ 2) * (x) ^ 2))) := by
-    first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done)
-  have u0 : (d + (e * (x) ^ 2)) ≠ 0 := L.of_root_ne (by grind) (by grind)
-  exact defined_of_mul_or (L.root_pow _ _ (by grind) u0) hk e0
-
 theorem rule28_listRule42Section7_3_1_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E)
     (PowerExt.complexWith E) "x"
     rule28_listRule42Section7_3_1.conditions rule28_listRule42Section7_3_1.body
@@ -150,28 +128,6 @@ theorem rule96_listRule108Section7_3_1_holdsF {𝕜 : Type} [RCLike 𝕜] {I : I
         ((a + (b * I.fn .arctanh (((c * x))⁻¹)))) (p)) * (x)⁻¹ * h5
       | (simp only [mul_inv]; linear_combination (P.pow ((a + (b * I.fn .arctanh (((c * x))⁻¹))))
         (p)) * (x)⁻¹ * h5)
-
-theorem rule96_listRule108Section7_3_1_v2fractional_real : CRule.HoldsFX
-    rule96_listRule108Section7_3_1.heads rule96_listRule108Section7_3_1 .real := by
-  refine ⟨by simp [Supported, rule96_listRule108Section7_3_1.heads], fun E _ =>
-      rule96_listRule108Section7_3_1_holdsF (Laws.realWith E)
-    (bases_real E _ _ [] _ fun env hc x hF hp => ?_)⟩
-  have L := Laws.realWith E
-  have hx := hF.self_of_nhds
-  simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true]
-  slope_values [rule96_listRule108Section7_3_1] at hc hx ⊢
-  have hk : (∃ j : ℤ, ((2)⁻¹ : ℝ) = j) ∨ 0 < env "d" := by
-    obtain ⟨q1, q2, q3, q4⟩ := hc
-    exact .inr (by
-      have h := positive_of_defined q2
-      slope_values [rule96_listRule108Section7_3_1] at h
-      exact h)
-  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "p" = p at *
-  obtain ⟨q1, q2, q3, q4⟩ := hc
-  have e0 : (d + (e * (x) ^ 2)) = (d) * ((1 + (((-1) * (c) ^ 2) * (x) ^ 2))) := by
-    first | grind | (field_simp; ring1) | (field_simp; grind) | (field_simp; done)
-  have u0 : (d + (e * (x) ^ 2)) ≠ 0 := L.of_root_ne (by grind) (by grind)
-  exact defined_of_mul_or (L.root_pow _ _ (by grind) u0) hk e0
 
 theorem rule96_listRule108Section7_3_1_cut (E : Ext ℂ) : CutThin (Interp.complex.withExt E)
     (PowerExt.complexWith E) "x"

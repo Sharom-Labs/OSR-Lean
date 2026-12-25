@@ -7278,3 +7278,7 @@ integration.rubi_1_2_1_2_r135	added	Or[IntegerQ[p], GtQ[0, Add[Multiply[c, Power
 integration.rubi_1_2_1_2_r135	added	IntegerQ[Multiply[2, p]]	can have no value	not examined	Otherwise (1/(d + e x))^(2 p) has no value where d + e x < 0.
 integration.rubi_1_2_1_2_r135	added	Defined[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]	has no value	not examined	
 integration.rubi_1_2_1_2_r135	*	-	sufficient	-	For the other parameters see the variants with absolute values and off the branch cuts.
+integration.rubi_6_7_7_r32	all	-	-	-	RUBI's tests only choose between rules. The formula only splits the numerator: h + i u = 2 i u + (h - i u). With RUBI's tests the integrand is 0 or has no value.
+integration.rubi_6_7_7_r32	*	-	exact	exact	The formula holds for all parameters.
+integration.rubi_6_7_7_r33	all	-	-	-	RUBI's tests only choose between rules. The formula only splits the numerator: h + i u = 2 i u + (h - i u). With RUBI's tests the integrand is 0 or has no value.
+integration.rubi_6_7_7_r33	*	-	exact	exact	The formula holds for all parameters.
