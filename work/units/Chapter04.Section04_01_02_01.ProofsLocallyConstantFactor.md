@@ -1,0 +1,20 @@
+# Chapter04.Section04_01_02_01.ProofsLocallyConstantFactor: 4.1.2.1 (a+b sin)^m (c+d sin)^n
+
+File: `OSR/Rubi/Chapter04/Section04_01_02_01/ProofsLocallyConstantFactor.lean`. Claimed by: nobody (open).
+Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn).
+
+1 open rules, easiest first.
+### 4.1.2.1 #12 `rubi04_01_02_01Rule012TwoPowersOfLinearInSinRewriting` (medium)
+
+- Open: ℝ; ℝ unproved, ℂ proved. Task: prove or refute.
+- Theorems to add: `rubi04_01_02_01Rule012TwoPowersOfLinearInSinRewriting_holds_real_integer_exponents`, `rubi04_01_02_01Rule012TwoPowersOfLinearInSinRewriting_holds_real` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
+- Exponents: symbolic exponent (m, n): fully proved only with a proof for all exponents and the rule's heads.
+- Result has 1 residual integral(s).
+- Closest proved rule: 4.1.2.1 #12, `OSR.Rubi.rubi04_01_02_01Rule012TwoPowersOfLinearInSinRewriting_holds_complex` in `OSR.Rubi.Chapter04.Section04_01_02_01.ProofsLocallyConstantFactor` (similarity 1.0).
+- Finding: branch cut over C: stated where cos(e + f x) is not 0 or a negative real number and c + d sin(e + f x) is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.
+
+```
+pattern:    Int[Multiply[Power[Add[a_, Multiply[b., sin[Add[e., Multiply[f., x_]]]]], m_], Power[Add[c_, Multiply[d., sin[Add[e., Multiply[f., x_]]]]], n_]], x_symbol]
+conditions: {FreeQ[{a, b, c, d, e, f, m, n}, x], EqQ[Add[Multiply[b, c], Multiply[a, d]], 0], EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0], Or[FractionQ[m], Not[FractionQ[n]]]}
+result:     Star[Multiply[Power[a, IntPart[m]], Power[c, IntPart[m]], Power[Add[a, Multiply[b, Sin[Add[e, Multiply[f, x]]]]], FracPart[m]], Power[Add[c, Multiply[d, Sin[Add[e, Multiply[f, x]]]]], FracPart[m]], Power[Power[Cos[Add[e, Multiply[f, x]]], Multiply[2, FracPart[m]]], -1]], Int[Multiply[Power[Cos[Add[e, Multiply[f, x]]], Multiply[2, m]], Power[Add[c, Multiply[d, Sin[Add[e, Multiply[f, x]]]]], Add[n, Multiply[-1, m]]]], x]]
+```

@@ -1,184 +1,184 @@
 # Work board
 
-Generated from the status at `3fb96ac1`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `c201d3da`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
-| [C1.S1_1_1_1.Proofs4](units/C1.S1_1_1_1.Proofs4.md) | 1.1.1.1 (a+b x)^m | 1 | 1 / 0 / 0 | open |
-| [C1.S1_1_1_1.Proofs5](units/C1.S1_1_1_1.Proofs5.md) | 1.1.1.1 (a+b x)^m | 2 | 2 / 0 / 0 | open |
-| [C1.S1_1_1_2.Proofs1](units/C1.S1_1_1_2.Proofs1.md) | 1.1.1.2 (a+b x)^m (c+d x)^n | 1 | 1 / 0 / 0 | open |
-| [C1.S1_1_1_2.Proofs2](units/C1.S1_1_1_2.Proofs2.md) | 1.1.1.2 (a+b x)^m (c+d x)^n | 2 | 0 / 1 / 1 | open |
-| [C1.S1_1_1_2.Proofs3](units/C1.S1_1_1_2.Proofs3.md) | 1.1.1.2 (a+b x)^m (c+d x)^n | 5 | 3 / 2 / 0 | open |
-| [C1.S1_1_1_2.ProofsReductions](units/C1.S1_1_1_2.ProofsReductions.md) | 1.1.1.2 (a+b x)^m (c+d x)^n | 1 | 1 / 0 / 0 | open |
-| [C1.S1_1_1_3.Proofs1](units/C1.S1_1_1_3.Proofs1.md) | 1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p | 2 | 1 / 0 / 1 | open |
-| [C1.S1_1_1_3.Proofs3](units/C1.S1_1_1_3.Proofs3.md) | 1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p | 3 | 0 / 1 / 2 | open |
-| [C1.S1_1_1_3.Proofs4](units/C1.S1_1_1_3.Proofs4.md) | 1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p | 1 | 1 / 0 / 0 | open |
-| [C1.S1_1_1_3.Proofs6](units/C1.S1_1_1_3.Proofs6.md) | 1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p | 2 | 0 / 0 / 2 | open |
-| [C1.S1_1_1_3.Proofs9](units/C1.S1_1_1_3.Proofs9.md) | 1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p | 4 | 0 / 2 / 2 | open |
-| [C1.S1_1_1_4.Proofs1](units/C1.S1_1_1_4.Proofs1.md) | 1.1.1.4 (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q | 1 | 0 / 0 / 1 | open |
-| [C1.S1_1_1_4.Proofs2](units/C1.S1_1_1_4.Proofs2.md) | 1.1.1.4 (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q | 2 | 0 / 0 / 2 | open |
-| [C1.S1_1_1_7.Proofs](units/C1.S1_1_1_7.Proofs.md) | 1.1.1.7 P(x) (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q | 1 | 0 / 0 / 1 | open |
-| [C1.S1_1_2_11.Proofs](units/C1.S1_1_2_11.Proofs.md) | 1.1.2.11 P(x) (c x)^m (a+b x^2)^p | 1 | 0 / 1 / 0 | open |
-| [C1.S1_1_2_12.Proofs](units/C1.S1_1_2_12.Proofs.md) | 1.1.2.12 P(x) (c+d x)^n (a+b x^2)^p | 1 | 0 / 1 / 0 | open |
-| [C1.S1_1_2_2.Proofs5](units/C1.S1_1_2_2.Proofs5.md) | 1.1.2.2 (c x)^m (a+b x^2)^p | 1 | 1 / 0 / 0 | open |
-| [C1.S1_1_2_3.Proofs1](units/C1.S1_1_2_3.Proofs1.md) | 1.1.2.3 (a+b x^2)^p (c+d x^2)^q | 1 | 0 / 0 / 1 | open |
-| [C1.S1_1_2_3.Proofs2](units/C1.S1_1_2_3.Proofs2.md) | 1.1.2.3 (a+b x^2)^p (c+d x^2)^q | 5 | 0 / 3 / 2 | open |
-| [C1.S1_1_2_3.Proofs3](units/C1.S1_1_2_3.Proofs3.md) | 1.1.2.3 (a+b x^2)^p (c+d x^2)^q | 1 | 1 / 0 / 0 | open |
-| [C1.S1_1_2_3.Proofs7](units/C1.S1_1_2_3.Proofs7.md) | 1.1.2.3 (a+b x^2)^p (c+d x^2)^q | 1 | 0 / 1 / 0 | open |
-| [C1.S1_1_2_3.Proofs9](units/C1.S1_1_2_3.Proofs9.md) | 1.1.2.3 (a+b x^2)^p (c+d x^2)^q | 1 | 0 / 1 / 0 | open |
-| [C1.S1_1_2_4.Proofs1](units/C1.S1_1_2_4.Proofs1.md) | 1.1.2.4 (e x)^m (a+b x^2)^p (c+d x^2)^q | 3 | 0 / 2 / 1 | open |
-| [C1.S1_1_2_7.Proofs2](units/C1.S1_1_2_7.Proofs2.md) | 1.1.2.7 (c+d x)^n (a+b x^2)^p | 1 | 0 / 1 / 0 | open |
-| [C1.S1_1_2_7.Proofs3](units/C1.S1_1_2_7.Proofs3.md) | 1.1.2.7 (c+d x)^n (a+b x^2)^p | 3 | 2 / 0 / 1 | open |
-| [C1.S1_1_2_7.Proofs5](units/C1.S1_1_2_7.Proofs5.md) | 1.1.2.7 (c+d x)^n (a+b x^2)^p | 1 | 0 / 0 / 1 | open |
-| [C1.S1_1_2_7.Proofs6](units/C1.S1_1_2_7.Proofs6.md) | 1.1.2.7 (c+d x)^n (a+b x^2)^p | 1 | 0 / 1 / 0 | open |
-| [C1.S1_1_2_8.Proofs1](units/C1.S1_1_2_8.Proofs1.md) | 1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p | 1 | 0 / 1 / 0 | open |
-| [C1.S1_1_2_8.Proofs4](units/C1.S1_1_2_8.Proofs4.md) | 1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p | 1 | 0 / 0 / 1 | open |
-| [C1.S1_1_2_8.Proofs5](units/C1.S1_1_2_8.Proofs5.md) | 1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p | 2 | 2 / 0 / 0 | open |
-| [C1.S1_1_2_9.Proofs10](units/C1.S1_1_2_9.Proofs10.md) | 1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p | 1 | 0 / 0 / 1 | open |
-| [C1.S1_1_2_9.Proofs4](units/C1.S1_1_2_9.Proofs4.md) | 1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p | 1 | 0 / 1 / 0 | open |
-| [C1.S1_1_3_1.Proofs1](units/C1.S1_1_3_1.Proofs1.md) | 1.1.3.1 (a+b x^n)^p | 1 | 1 / 0 / 0 | open |
-| [C1.S1_1_3_1.Proofs2](units/C1.S1_1_3_1.Proofs2.md) | 1.1.3.1 (a+b x^n)^p | 1 | 0 / 1 / 0 | open |
-| [C1.S1_1_3_1.Proofs5](units/C1.S1_1_3_1.Proofs5.md) | 1.1.3.1 (a+b x^n)^p | 2 | 0 / 1 / 1 | open |
-| [C1.S1_1_3_1.Proofs7](units/C1.S1_1_3_1.Proofs7.md) | 1.1.3.1 (a+b x^n)^p | 2 | 1 / 1 / 0 | open |
-| [C1.S1_1_3_1.Proofs8](units/C1.S1_1_3_1.Proofs8.md) | 1.1.3.1 (a+b x^n)^p | 1 | 0 / 0 / 1 | open |
-| [C1.S1_1_3_2.Proofs10](units/C1.S1_1_3_2.Proofs10.md) | 1.1.3.2 (c x)^m (a+b x^n)^p | 3 | 1 / 0 / 2 | open |
-| [C1.S1_1_3_2.Proofs3](units/C1.S1_1_3_2.Proofs3.md) | 1.1.3.2 (c x)^m (a+b x^n)^p | 1 | 0 / 1 / 0 | open |
-| [C1.S1_1_3_2.Proofs4](units/C1.S1_1_3_2.Proofs4.md) | 1.1.3.2 (c x)^m (a+b x^n)^p | 1 | 0 / 0 / 1 | open |
-| [C1.S1_1_3_2.Proofs6](units/C1.S1_1_3_2.Proofs6.md) | 1.1.3.2 (c x)^m (a+b x^n)^p | 1 | 0 / 1 / 0 | open |
-| [C1.S1_1_3_2.Proofs8](units/C1.S1_1_3_2.Proofs8.md) | 1.1.3.2 (c x)^m (a+b x^n)^p | 1 | 0 / 0 / 1 | open |
-| [C1.S1_1_3_3.Proofs1](units/C1.S1_1_3_3.Proofs1.md) | 1.1.3.3 (a+b x^n)^p (c+d x^n)^q | 2 | 1 / 1 / 0 | open |
-| [C1.S1_1_3_3.Proofs2](units/C1.S1_1_3_3.Proofs2.md) | 1.1.3.3 (a+b x^n)^p (c+d x^n)^q | 1 | 0 / 1 / 0 | open |
-| [C1.S1_1_3_3.Proofs4](units/C1.S1_1_3_3.Proofs4.md) | 1.1.3.3 (a+b x^n)^p (c+d x^n)^q | 2 | 0 / 1 / 1 | open |
-| [C1.S1_1_3_4.Proofs2](units/C1.S1_1_3_4.Proofs2.md) | 1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q | 5 | 0 / 1 / 4 | open |
-| [C1.S1_1_3_4.Proofs5](units/C1.S1_1_3_4.Proofs5.md) | 1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q | 1 | 1 / 0 / 0 | open |
-| [C1.S1_1_3_6.Proofs2](units/C1.S1_1_3_6.Proofs2.md) | 1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r | 1 | 0 / 0 / 1 | open |
-| [C1.S1_1_3_6.Proofs5](units/C1.S1_1_3_6.Proofs5.md) | 1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r | 1 | 0 / 1 / 0 | open |
-| [C1.S1_1_3_7.Proofs4](units/C1.S1_1_3_7.Proofs4.md) | 1.1.3.7 P(x) (a+b x^n)^p | 2 | 1 / 1 / 0 | open |
-| [C1.S1_1_3_7.Proofs6](units/C1.S1_1_3_7.Proofs6.md) | 1.1.3.7 P(x) (a+b x^n)^p | 1 | 0 / 0 / 1 | open |
-| [C1.S1_1_3_7.Proofs7](units/C1.S1_1_3_7.Proofs7.md) | 1.1.3.7 P(x) (a+b x^n)^p | 1 | 0 / 0 / 1 | open |
-| [C1.S1_1_3_8.Proofs3](units/C1.S1_1_3_8.Proofs3.md) | 1.1.3.8 P(x) (c x)^m (a+b x^n)^p | 2 | 1 / 1 / 0 | open |
-| [C1.S1_1_4_1.Proofs](units/C1.S1_1_4_1.Proofs.md) | 1.1.4.1 (a x^j+b x^n)^p | 1 | 0 / 0 / 1 | open |
-| [C1.S1_1_4_3.Proofs](units/C1.S1_1_4_3.Proofs.md) | 1.1.4.3 (e x)^m (a x^j+b x^k)^p (c+d x^n)^q | 1 | 1 / 0 / 0 | open |
-| [C1.S1_2_1_1.Proofs2](units/C1.S1_2_1_1.Proofs2.md) | 1.2.1.1 (a+b x+c x^2)^p | 1 | 0 / 1 / 0 | open |
-| [C1.S1_2_1_1.Proofs4](units/C1.S1_2_1_1.Proofs4.md) | 1.2.1.1 (a+b x+c x^2)^p | 2 | 0 / 2 / 0 | open |
-| [C1.S1_2_1_1.Proofs5](units/C1.S1_2_1_1.Proofs5.md) | 1.2.1.1 (a+b x+c x^2)^p | 1 | 1 / 0 / 0 | open |
-| [C1.S1_2_1_2.Proofs1](units/C1.S1_2_1_2.Proofs1.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 4 | 1 / 2 / 1 | open |
-| [C1.S1_2_1_2.Proofs12](units/C1.S1_2_1_2.Proofs12.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 3 | 0 / 0 / 3 | open |
-| [C1.S1_2_1_2.Proofs13](units/C1.S1_2_1_2.Proofs13.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 2 | 1 / 1 / 0 | open |
-| [C1.S1_2_1_2.Proofs3](units/C1.S1_2_1_2.Proofs3.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 1 | 1 / 0 / 0 | open |
-| [C1.S1_2_1_2.Proofs4](units/C1.S1_2_1_2.Proofs4.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 3 | 0 / 0 / 3 | open |
-| [C1.S1_2_1_2.Proofs6](units/C1.S1_2_1_2.Proofs6.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 4 | 0 / 2 / 2 | open |
-| [C1.S1_2_1_2.Proofs7](units/C1.S1_2_1_2.Proofs7.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 2 | 1 / 1 / 0 | open |
-| [C1.S1_2_1_2.Proofs8](units/C1.S1_2_1_2.Proofs8.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 3 | 0 / 0 / 3 | open |
-| [C1.S1_2_1_3.Proofs10](units/C1.S1_2_1_3.Proofs10.md) | 1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p | 1 | 0 / 0 / 1 | open |
-| [C1.S1_2_1_3.Proofs4](units/C1.S1_2_1_3.Proofs4.md) | 1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p | 1 | 0 / 1 / 0 | csp256 |
-| [C1.S1_2_1_4.Proofs2](units/C1.S1_2_1_4.Proofs2.md) | 1.2.1.4 (a+b x+c x^2)^p (d+e x+f x^2)^q | 2 | 0 / 2 / 0 | open |
-| [C1.S1_2_1_4List.Proofs3](units/C1.S1_2_1_4List.Proofs3.md) | 1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p | 2 | 2 / 0 / 0 | open |
-| [C1.S1_2_1_4List.Proofs5](units/C1.S1_2_1_4List.Proofs5.md) | 1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p | 1 | 0 / 0 / 1 | open |
-| [C1.S1_2_1_5.Proofs1](units/C1.S1_2_1_5.Proofs1.md) | 1.2.1.5 (g+h x)^m (a+b x+c x^2)^p (d+e x+f x^2)^q | 1 | 0 / 0 / 1 | open |
-| [C1.S1_2_1_5.Proofs2](units/C1.S1_2_1_5.Proofs2.md) | 1.2.1.5 (g+h x)^m (a+b x+c x^2)^p (d+e x+f x^2)^q | 4 | 0 / 0 / 4 | open |
-| [C1.S1_2_1_7.Proofs](units/C1.S1_2_1_7.Proofs.md) | 1.2.1.7 P(x) (d+e x)^m (a+b x+c x^2)^p | 1 | 0 / 0 / 1 | open |
-| [C1.S1_2_1_9.Proofs3](units/C1.S1_2_1_9.Proofs3.md) | 1.2.1.9 P(x) (a+b x+c x^2)^p (d+e x+f x^2)^q | 2 | 2 / 0 / 0 | open |
-| [C1.S1_2_2_1.Proofs1](units/C1.S1_2_2_1.Proofs1.md) | 1.2.2.1 (a+b x^2+c x^4)^p | 2 | 2 / 0 / 0 | open |
-| [C1.S1_2_2_1.Proofs2](units/C1.S1_2_2_1.Proofs2.md) | 1.2.2.1 (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
-| [C1.S1_2_2_1.Proofs3](units/C1.S1_2_2_1.Proofs3.md) | 1.2.2.1 (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
-| [C1.S1_2_2_1.Proofs4](units/C1.S1_2_2_1.Proofs4.md) | 1.2.2.1 (a+b x^2+c x^4)^p | 8 | 0 / 0 / 8 | open |
-| [C1.S1_2_2_1.Proofs5](units/C1.S1_2_2_1.Proofs5.md) | 1.2.2.1 (a+b x^2+c x^4)^p | 3 | 0 / 1 / 2 | open |
-| [C1.S1_2_2_2.Proofs1](units/C1.S1_2_2_2.Proofs1.md) | 1.2.2.2 (d x)^m (a+b x^2+c x^4)^p | 1 | 1 / 0 / 0 | open |
-| [C1.S1_2_2_2.Proofs2](units/C1.S1_2_2_2.Proofs2.md) | 1.2.2.2 (d x)^m (a+b x^2+c x^4)^p | 2 | 1 / 0 / 1 | open |
-| [C1.S1_2_2_2.Proofs5](units/C1.S1_2_2_2.Proofs5.md) | 1.2.2.2 (d x)^m (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
-| [C1.S1_2_2_2.Proofs6](units/C1.S1_2_2_2.Proofs6.md) | 1.2.2.2 (d x)^m (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
-| [C1.S1_2_2_3.Proofs11](units/C1.S1_2_2_3.Proofs11.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
-| [C1.S1_2_2_3.Proofs2](units/C1.S1_2_2_3.Proofs2.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 2 | 2 / 0 / 0 | open |
-| [C1.S1_2_2_3.Proofs3](units/C1.S1_2_2_3.Proofs3.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 3 | 2 / 0 / 1 | open |
-| [C1.S1_2_2_3.Proofs4](units/C1.S1_2_2_3.Proofs4.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 2 | 0 / 0 / 2 | open |
-| [C1.S1_2_2_3.Proofs5](units/C1.S1_2_2_3.Proofs5.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 1 | 1 / 0 / 0 | open |
-| [C1.S1_2_2_3.Proofs6](units/C1.S1_2_2_3.Proofs6.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 2 | 1 / 0 / 1 | open |
-| [C1.S1_2_2_3.Proofs8](units/C1.S1_2_2_3.Proofs8.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 7 | 0 / 0 / 7 | open |
-| [C1.S1_2_2_4.Proofs2](units/C1.S1_2_2_4.Proofs2.md) | 1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
-| [C1.S1_2_2_5.Proofs2](units/C1.S1_2_2_5.Proofs2.md) | 1.2.2.5 P(x) (a+b x^2+c x^4)^p | 2 | 0 / 1 / 1 | open |
-| [C1.S1_2_2_6.Proofs2](units/C1.S1_2_2_6.Proofs2.md) | 1.2.2.6 P(x) (d x)^m (a+b x^2+c x^4)^p | 1 | 0 / 1 / 0 | open |
-| [C1.S1_2_2_7.Proofs11](units/C1.S1_2_2_7.Proofs11.md) | 1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
-| [C1.S1_2_2_7.Proofs3](units/C1.S1_2_2_7.Proofs3.md) | 1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p | 1 | 1 / 0 / 0 | open |
-| [C1.S1_2_3_3.Proofs1](units/C1.S1_2_3_3.Proofs1.md) | 1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p | 1 | 0 / 0 / 1 | open |
-| [C1.S1_2_3_4.Proofs10](units/C1.S1_2_3_4.Proofs10.md) | 1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p | 1 | 0 / 1 / 0 | open |
-| [C1.S1_2_3_4.Proofs7](units/C1.S1_2_3_4.Proofs7.md) | 1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p | 2 | 2 / 0 / 0 | open |
-| [C1.S1_2_3_4.Proofs8](units/C1.S1_2_3_4.Proofs8.md) | 1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p | 1 | 0 / 1 / 0 | open |
-| [C1.S1_2_4_2.Proofs](units/C1.S1_2_4_2.Proofs.md) | 1.2.4.2 (d x)^m (a x^q+b x^n+c x^(2 n-q))^p | 1 | 0 / 1 / 0 | open |
-| [C1.S1_2_4_3.Proofs](units/C1.S1_2_4_3.Proofs.md) | 1.2.4.3 (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p | 1 | 0 / 0 / 1 | open |
-| [C1.S1_2_4_4.Proofs](units/C1.S1_2_4_4.Proofs.md) | 1.2.4.4 (f x)^m (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p | 1 | 0 / 0 / 1 | open |
-| [C1.S1_3_1.Proofs](units/C1.S1_3_1.Proofs.md) | 1.3.1 u (a+b x+c x^2+d x^3)^p | 2 | 0 / 0 / 2 | open |
-| [C1.S1_3_1List.Proofs](units/C1.S1_3_1List.Proofs.md) | 1.3.1 P(x)^p | 1 | 0 / 1 / 0 | open |
-| [C1.S1_3_2.Proofs](units/C1.S1_3_2.Proofs.md) | 1.3.2 u (a+b x+c x^2+d x^3+e x^4)^p | 6 | 0 / 4 / 2 | open |
-| [C1.S1_3_2.Proofs2](units/C1.S1_3_2.Proofs2.md) | 1.3.2 u (a+b x+c x^2+d x^3+e x^4)^p | 2 | 0 / 0 / 2 | open |
-| [C1.S1_3_3.Proofs](units/C1.S1_3_3.Proofs.md) | 1.3.3 P(x)^p | 2 | 0 / 1 / 1 | open |
-| [C1.S1_3_3.Proofs4](units/C1.S1_3_3.Proofs4.md) | 1.3.3 P(x)^p | 1 | 0 / 0 / 1 | open |
-| [C1.S1_3_4.Proofs](units/C1.S1_3_4.Proofs.md) | 1.3.4 P(x) Q(x)^p | 3 | 0 / 0 / 3 | open |
-| [C1.S1_4_1.Proofs4](units/C1.S1_4_1.Proofs4.md) | 1.4.1 Algebraic function simplification | 1 | 0 / 1 / 0 | open |
-| [C1.S1_4_1.Proofs6](units/C1.S1_4_1.Proofs6.md) | 1.4.1 Algebraic function simplification | 3 | 1 / 1 / 1 | open |
-| [C1.S1_4_3.Proofs1](units/C1.S1_4_3.Proofs1.md) | 1.4.3 Miscellaneous algebraic functions | 1 | 0 / 0 / 1 | open |
-| [C1.S1_4_3.Proofs2](units/C1.S1_4_3.Proofs2.md) | 1.4.3 Miscellaneous algebraic functions | 8 | 2 / 2 / 4 | open |
-| [C1.S1_4_3.Proofs3](units/C1.S1_4_3.Proofs3.md) | 1.4.3 Miscellaneous algebraic functions | 1 | 0 / 0 / 1 | open |
-| [C1.S1_4_3.Proofs4](units/C1.S1_4_3.Proofs4.md) | 1.4.3 Miscellaneous algebraic functions | 3 | 2 / 0 / 1 | open |
-| [C4.S4_1_0_1.Proofs1](units/C4.S4_1_0_1.Proofs1.md) | 4.1.0.1 (a sin)^m (b trg)^n | 1 | 1 / 0 / 0 | open |
-| [C4.S4_1_0_1.Proofs4](units/C4.S4_1_0_1.Proofs4.md) | 4.1.0.1 (a sin)^m (b trg)^n | 2 | 0 / 0 / 2 | open |
-| [C4.S4_1_0_1.Proofs5](units/C4.S4_1_0_1.Proofs5.md) | 4.1.0.1 (a sin)^m (b trg)^n | 2 | 0 / 0 / 2 | open |
-| [C4.S4_1_0_2.Proofs5](units/C4.S4_1_0_2.Proofs5.md) | 4.1.0.2 (a trg)^m (b tan)^n | 1 | 0 / 1 / 0 | open |
-| [C4.S4_1_10.Proofs1](units/C4.S4_1_10.Proofs1.md) | 4.1.10 (c+d x)^m (a+b sin)^n | 1 | 1 / 0 / 0 | open |
-| [C4.S4_1_10.Proofs3](units/C4.S4_1_10.Proofs3.md) | 4.1.10 (c+d x)^m (a+b sin)^n | 2 | 0 / 0 / 2 | open |
-| [C4.S4_1_10.Proofs4](units/C4.S4_1_10.Proofs4.md) | 4.1.10 (c+d x)^m (a+b sin)^n | 1 | 1 / 0 / 0 | open |
-| [C4.S4_1_12.Proofs11](units/C4.S4_1_12.Proofs11.md) | 4.1.12 (e x)^m (a+b sin(c+d x^n))^p | 2 | 0 / 0 / 2 | open |
-| [C4.S4_1_12.Proofs4](units/C4.S4_1_12.Proofs4.md) | 4.1.12 (e x)^m (a+b sin(c+d x^n))^p | 2 | 0 / 2 / 0 | open |
-| [C4.S4_1_12.Proofs5](units/C4.S4_1_12.Proofs5.md) | 4.1.12 (e x)^m (a+b sin(c+d x^n))^p | 2 | 0 / 2 / 0 | open |
-| [C4.S4_1_1_1.Proofs1](units/C4.S4_1_1_1.Proofs1.md) | 4.1.1.1 (a+b sin)^n | 2 | 2 / 0 / 0 | open |
-| [C4.S4_1_1_1.Proofs6](units/C4.S4_1_1_1.Proofs6.md) | 4.1.1.1 (a+b sin)^n | 2 | 2 / 0 / 0 | open |
-| [C4.S4_1_1_1.Proofs7](units/C4.S4_1_1_1.Proofs7.md) | 4.1.1.1 (a+b sin)^n | 1 | 0 / 1 / 0 | open |
-| [C4.S4_1_1_2.Proofs2](units/C4.S4_1_1_2.Proofs2.md) | 4.1.1.2 (g cos)^p (a+b sin)^m | 3 | 0 / 0 / 3 | open |
-| [C4.S4_1_1_2.Proofs4](units/C4.S4_1_1_2.Proofs4.md) | 4.1.1.2 (g cos)^p (a+b sin)^m | 1 | 0 / 0 / 1 | open |
-| [C4.S4_1_1_2.Proofs5](units/C4.S4_1_1_2.Proofs5.md) | 4.1.1.2 (g cos)^p (a+b sin)^m | 1 | 0 / 0 / 1 | open |
-| [C4.S4_1_2_1.Proofs14](units/C4.S4_1_2_1.Proofs14.md) | 4.1.2.1 (a+b sin)^m (c+d sin)^n | 1 | 0 / 0 / 1 | open |
-| [C4.S4_1_2_1.Proofs3](units/C4.S4_1_2_1.Proofs3.md) | 4.1.2.1 (a+b sin)^m (c+d sin)^n | 1 | 0 / 0 / 1 | open |
-| [C4.S4_1_2_1.Proofs4](units/C4.S4_1_2_1.Proofs4.md) | 4.1.2.1 (a+b sin)^m (c+d sin)^n | 1 | 0 / 0 / 1 | open |
-| [C4.S4_1_2_1.Proofs6](units/C4.S4_1_2_1.Proofs6.md) | 4.1.2.1 (a+b sin)^m (c+d sin)^n | 3 | 0 / 0 / 3 | open |
-| [C4.S4_1_2_1.ProofsLocallyConstantFactor](units/C4.S4_1_2_1.ProofsLocallyConstantFactor.md) | 4.1.2.1 (a+b sin)^m (c+d sin)^n | 1 | 0 / 1 / 0 | open |
-| [C4.S4_1_2_2.Proofs2](units/C4.S4_1_2_2.Proofs2.md) | 4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n | 1 | 0 / 0 / 1 | open |
-| [C4.S4_1_2_2.Proofs3](units/C4.S4_1_2_2.Proofs3.md) | 4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n | 2 | 0 / 0 / 2 | open |
-| [C4.S4_1_2_2.ProofsLocallyConstantFactor](units/C4.S4_1_2_2.ProofsLocallyConstantFactor.md) | 4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n | 1 | 0 / 1 / 0 | open |
-| [C4.S4_1_2_3.Proofs1](units/C4.S4_1_2_3.Proofs1.md) | 4.1.2.3 (g sin)^p (a+b sin)^m (c+d sin)^n | 1 | 1 / 0 / 0 | open |
-| [C4.S4_1_2_3.Proofs4](units/C4.S4_1_2_3.Proofs4.md) | 4.1.2.3 (g sin)^p (a+b sin)^m (c+d sin)^n | 1 | 0 / 0 / 1 | open |
-| [C4.S4_1_2_3.Proofs9](units/C4.S4_1_2_3.Proofs9.md) | 4.1.2.3 (g sin)^p (a+b sin)^m (c+d sin)^n | 1 | 0 / 0 / 1 | open |
-| [C4.S4_1_3_1.Proofs4](units/C4.S4_1_3_1.Proofs4.md) | 4.1.3.1 (a+b sin)^m (c+d sin)^n (A+B sin) | 2 | 0 / 0 / 2 | open |
-| [C4.S4_1_5.Proofs5](units/C4.S4_1_5.Proofs5.md) | 4.1.5 trig^m (a cos+b sin)^n | 2 | 0 / 2 / 0 | open |
-| [C4.S4_1_7.Proofs10](units/C4.S4_1_7.Proofs10.md) | 4.1.7 (d trig)^m (a+b (c sin)^n)^p | 2 | 0 / 2 / 0 | open |
-| [C4.S4_3_10.Proofs1](units/C4.S4_3_10.Proofs1.md) | 4.3.10 (c+d x)^m (a+b tan)^n | 4 | 2 / 2 / 0 | open |
-| [C4.S4_3_10.Proofs3](units/C4.S4_3_10.Proofs3.md) | 4.3.10 (c+d x)^m (a+b tan)^n | 2 | 0 / 0 / 2 | open |
-| [C4.S4_3_12.Proofs](units/C4.S4_3_12.Proofs.md) | 4.3.12 (d+e x)^m tan(a+b x+c x^2)^n | 2 | 2 / 0 / 0 | open |
-| [C4.S4_3_1_2.Proofs2](units/C4.S4_3_1_2.Proofs2.md) | 4.3.1.2 (d sec)^m (a+b tan)^n | 1 | 1 / 0 / 0 | open |
-| [C4.S4_3_1_2.Proofs3](units/C4.S4_3_1_2.Proofs3.md) | 4.3.1.2 (d sec)^m (a+b tan)^n | 2 | 0 / 0 / 2 | open |
-| [C4.S4_3_1_2.Proofs4](units/C4.S4_3_1_2.Proofs4.md) | 4.3.1.2 (d sec)^m (a+b tan)^n | 1 | 0 / 0 / 1 | open |
-| [C4.S4_5_10.Proofs2](units/C4.S4_5_10.Proofs2.md) | 4.5.10 (c+d x)^m (a+b sec)^n | 4 | 0 / 0 / 4 | open |
-| [C4.S4_5_1_1.Proofs](units/C4.S4_5_1_1.Proofs.md) | 4.5.1.1 (a+b sec)^n | 1 | 1 / 0 / 0 | open |
-| [C4.S4_5_1_1.Proofs5](units/C4.S4_5_1_1.Proofs5.md) | 4.5.1.1 (a+b sec)^n | 1 | 0 / 0 / 1 | open |
-| [C4.S4_5_1_2.Proofs3](units/C4.S4_5_1_2.Proofs3.md) | 4.5.1.2 (d sec)^n (a+b sec)^m | 2 | 2 / 0 / 0 | open |
-| [C4.S4_5_1_2.Proofs4](units/C4.S4_5_1_2.Proofs4.md) | 4.5.1.2 (d sec)^n (a+b sec)^m | 2 | 0 / 0 / 2 | open |
-| [C4.S4_5_1_2.Proofs6](units/C4.S4_5_1_2.Proofs6.md) | 4.5.1.2 (d sec)^n (a+b sec)^m | 1 | 0 / 0 / 1 | open |
-| [C4.S4_5_1_4.Proofs](units/C4.S4_5_1_4.Proofs.md) | 4.5.1.4 (d tan)^n (a+b sec)^m | 1 | 0 / 0 / 1 | open |
-| [C4.S4_5_1_4.Proofs2](units/C4.S4_5_1_4.Proofs2.md) | 4.5.1.4 (d tan)^n (a+b sec)^m | 1 | 0 / 0 / 1 | open |
-| [C4.S4_5_2_1.Proofs2](units/C4.S4_5_2_1.Proofs2.md) | 4.5.2.1 (a+b sec)^m (c+d sec)^n | 1 | 1 / 0 / 0 | open |
-| [C4.S4_5_2_1.ProofsLocallyConstantFactor](units/C4.S4_5_2_1.ProofsLocallyConstantFactor.md) | 4.5.2.1 (a+b sec)^m (c+d sec)^n | 1 | 0 / 1 / 0 | open |
-| [C4.S4_5_2_2.Proofs1](units/C4.S4_5_2_2.Proofs1.md) | 4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n | 2 | 2 / 0 / 0 | open |
-| [C4.S4_5_2_2.Proofs2](units/C4.S4_5_2_2.Proofs2.md) | 4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n | 4 | 0 / 2 / 2 | open |
-| [C4.S4_5_2_2.Proofs4](units/C4.S4_5_2_2.Proofs4.md) | 4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n | 4 | 0 / 0 / 4 | open |
-| [C4.S4_5_2_2.Proofs9](units/C4.S4_5_2_2.Proofs9.md) | 4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n | 1 | 0 / 1 / 0 | open |
-| [C4.S4_5_3_1.Proofs3](units/C4.S4_5_3_1.Proofs3.md) | 4.5.3.1 (a+b sec)^m (d sec)^n (A+B sec) | 1 | 0 / 0 / 1 | open |
-| [C4.S4_5_3_1.Proofs4](units/C4.S4_5_3_1.Proofs4.md) | 4.5.3.1 (a+b sec)^m (d sec)^n (A+B sec) | 1 | 0 / 0 / 1 | open |
-| [C4.S4_5_9.Proofs4](units/C4.S4_5_9.Proofs4.md) | 4.5.9 trig^m (a+b sec^n+c sec^(2 n))^p | 1 | 0 / 0 / 1 | open |
-| [C4.S4_7_1.Proofs1](units/C4.S4_7_1.Proofs1.md) | 4.7.1 Sine normalization rules | 2 | 0 / 2 / 0 | open |
-| [C4.S4_7_3.Proofs](units/C4.S4_7_3.Proofs.md) | 4.7.3 Secant normalization rules | 2 | 0 / 2 / 0 | open |
-| [C4.S4_7_4.Proofs2](units/C4.S4_7_4.Proofs2.md) | 4.7.4 (c trig)^m (d trig)^n | 4 | 1 / 3 / 0 | open |
-| [C4.S4_7_5.Proofs](units/C4.S4_7_5.Proofs.md) | 4.7.5 Inert trig functions | 2 | 2 / 0 / 0 | open |
-| [C4.S4_7_5.Proofs3](units/C4.S4_7_5.Proofs3.md) | 4.7.5 Inert trig functions | 1 | 0 / 0 / 1 | open |
-| [C4.S4_7_5.Proofs4](units/C4.S4_7_5.Proofs4.md) | 4.7.5 Inert trig functions | 1 | 0 / 1 / 0 | open |
-| [C4.S4_7_5.Proofs5](units/C4.S4_7_5.Proofs5.md) | 4.7.5 Inert trig functions | 1 | 0 / 1 / 0 | open |
-| [C4.S4_7_8.Proofs2](units/C4.S4_7_8.Proofs2.md) | 4.7.8 u trig(a+b log(c x^n))^p | 2 | 2 / 0 / 0 | open |
-| [C4.S4_7_8.Proofs4](units/C4.S4_7_8.Proofs4.md) | 4.7.8 u trig(a+b log(c x^n))^p | 2 | 2 / 0 / 0 | open |
+| [Chapter01.Section01_01_01_01.ProofsRule031FunctionRewriting](units/Chapter01.Section01_01_01_01.ProofsRule031FunctionRewriting.md) | 1.1.1.1 (a+b x)^m | 1 | 1 / 0 / 0 | open |
+| [Chapter01.Section01_01_01_01.ProofsRules007To010ByRewriting](units/Chapter01.Section01_01_01_01.ProofsRules007To010ByRewriting.md) | 1.1.1.1 (a+b x)^m | 2 | 2 / 0 / 0 | open |
+| [Chapter01.Section01_01_01_02.ProofsReductions](units/Chapter01.Section01_01_01_02.ProofsReductions.md) | 1.1.1.2 (a+b x)^m (c+d x)^n | 1 | 1 / 0 / 0 | open |
+| [Chapter01.Section01_01_01_02.ProofsRules001To029OfTwoLinearPowers](units/Chapter01.Section01_01_01_02.ProofsRules001To029OfTwoLinearPowers.md) | 1.1.1.2 (a+b x)^m (c+d x)^n | 1 | 1 / 0 / 0 | open |
+| [Chapter01.Section01_01_01_02.ProofsRules030To051AndVersion4_16Rules002To004](units/Chapter01.Section01_01_01_02.ProofsRules030To051AndVersion4_16Rules002To004.md) | 1.1.1.2 (a+b x)^m (c+d x)^n | 2 | 0 / 1 / 1 | open |
+| [Chapter01.Section01_01_01_02.ProofsVersion4_16Rules010To023OfTwoLinearPowers](units/Chapter01.Section01_01_01_02.ProofsVersion4_16Rules010To023OfTwoLinearPowers.md) | 1.1.1.2 (a+b x)^m (c+d x)^n | 5 | 3 / 2 / 0 | open |
+| [Chapter01.Section01_01_01_03.ProofsRules001To025](units/Chapter01.Section01_01_01_03.ProofsRules001To025.md) | 1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p | 2 | 1 / 0 / 1 | open |
+| [Chapter01.Section01_01_01_03.ProofsRules002To081AndVersion4_16Rules001To023](units/Chapter01.Section01_01_01_03.ProofsRules002To081AndVersion4_16Rules001To023.md) | 1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p | 1 | 1 / 0 / 0 | open |
+| [Chapter01.Section01_01_01_03.ProofsRules056To069AndVersion4_16Rule053](units/Chapter01.Section01_01_01_03.ProofsRules056To069AndVersion4_16Rule053.md) | 1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p | 3 | 0 / 1 / 2 | open |
+| [Chapter01.Section01_01_01_03.ProofsRules064To065AndVersion4_16Rules056To057OfThreeLinearPowersInClosedFormPart2](units/Chapter01.Section01_01_01_03.ProofsRules064To065AndVersion4_16Rules056To057OfThreeLinearPowersInClosedFormPart2.md) | 1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p | 4 | 0 / 2 / 2 | open |
+| [Chapter01.Section01_01_01_03.ProofsVersion4_16Rules049To069](units/Chapter01.Section01_01_01_03.ProofsVersion4_16Rules049To069.md) | 1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p | 2 | 0 / 0 / 2 | open |
+| [Chapter01.Section01_01_01_04.ProofsRules001To025ByReduction](units/Chapter01.Section01_01_01_04.ProofsRules001To025ByReduction.md) | 1.1.1.4 (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q | 1 | 0 / 0 / 1 | open |
+| [Chapter01.Section01_01_01_04.ProofsRules026To050AndVersion4_16Rules001To002](units/Chapter01.Section01_01_01_04.ProofsRules026To050AndVersion4_16Rules001To002.md) | 1.1.1.4 (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q | 2 | 0 / 0 / 2 | open |
+| [Chapter01.Section01_01_01_07.ProofsRules001To014AndVersion4_16Rules003To011ByReduction](units/Chapter01.Section01_01_01_07.ProofsRules001To014AndVersion4_16Rules003To011ByReduction.md) | 1.1.1.7 P(x) (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q | 1 | 0 / 0 / 1 | open |
+| [Chapter01.Section01_01_02_02.ProofsRule015XPowerOverQuadraticBinomialUnevaluated](units/Chapter01.Section01_01_02_02.ProofsRule015XPowerOverQuadraticBinomialUnevaluated.md) | 1.1.2.2 (c x)^m (a+b x^2)^p | 1 | 1 / 0 / 0 | open |
+| [Chapter01.Section01_01_02_03.ProofsRule014TwoQuadraticBinomialPowersClosedForm](units/Chapter01.Section01_01_02_03.ProofsRule014TwoQuadraticBinomialPowersClosedForm.md) | 1.1.2.3 (a+b x^2)^p (c+d x^2)^q | 1 | 0 / 1 / 0 | open |
+| [Chapter01.Section01_01_02_03.ProofsRules002To024](units/Chapter01.Section01_01_02_03.ProofsRules002To024.md) | 1.1.2.3 (a+b x^2)^p (c+d x^2)^q | 1 | 0 / 0 / 1 | open |
+| [Chapter01.Section01_01_02_03.ProofsRules008To049InClosedForm](units/Chapter01.Section01_01_02_03.ProofsRules008To049InClosedForm.md) | 1.1.2.3 (a+b x^2)^p (c+d x^2)^q | 1 | 0 / 1 / 0 | open |
+| [Chapter01.Section01_01_02_03.ProofsRules033To050ByExpansion](units/Chapter01.Section01_01_02_03.ProofsRules033To050ByExpansion.md) | 1.1.2.3 (a+b x^2)^p (c+d x^2)^q | 5 | 0 / 3 / 2 | open |
+| [Chapter01.Section01_01_02_03.ProofsRules055To056](units/Chapter01.Section01_01_02_03.ProofsRules055To056.md) | 1.1.2.3 (a+b x^2)^p (c+d x^2)^q | 1 | 1 / 0 / 0 | open |
+| [Chapter01.Section01_01_02_04.ProofsRules001To025OfXPowerAndTwoQuadraticBinomialPowers](units/Chapter01.Section01_01_02_04.ProofsRules001To025OfXPowerAndTwoQuadraticBinomialPowers.md) | 1.1.2.4 (e x)^m (a+b x^2)^p (c+d x^2)^q | 3 | 0 / 2 / 1 | open |
+| [Chapter01.Section01_01_02_07.ProofsRule039LinearPowerTimesQuadraticBinomialPowerClosedForm](units/Chapter01.Section01_01_02_07.ProofsRule039LinearPowerTimesQuadraticBinomialPowerClosedForm.md) | 1.1.2.7 (c+d x)^n (a+b x^2)^p | 1 | 0 / 0 / 1 | open |
+| [Chapter01.Section01_01_02_07.ProofsRules026To041OfLinearPowerByReduction](units/Chapter01.Section01_01_02_07.ProofsRules026To041OfLinearPowerByReduction.md) | 1.1.2.7 (c+d x)^n (a+b x^2)^p | 1 | 0 / 1 / 0 | open |
+| [Chapter01.Section01_01_02_07.ProofsRules027To047OfLinearPowerAndQuadraticBinomialPower](units/Chapter01.Section01_01_02_07.ProofsRules027To047OfLinearPowerAndQuadraticBinomialPower.md) | 1.1.2.7 (c+d x)^n (a+b x^2)^p | 1 | 0 / 1 / 0 | open |
+| [Chapter01.Section01_01_02_07.ProofsRules053To067ByRewriting](units/Chapter01.Section01_01_02_07.ProofsRules053To067ByRewriting.md) | 1.1.2.7 (c+d x)^n (a+b x^2)^p | 3 | 2 / 0 / 1 | open |
+| [Chapter01.Section01_01_02_08.ProofsRules001To024OfXPowerAndQuadraticBinomialPowerByReduction](units/Chapter01.Section01_01_02_08.ProofsRules001To024OfXPowerAndQuadraticBinomialPowerByReduction.md) | 1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p | 1 | 0 / 1 / 0 | open |
+| [Chapter01.Section01_01_02_08.ProofsRules079To103OfLinearPower](units/Chapter01.Section01_01_02_08.ProofsRules079To103OfLinearPower.md) | 1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p | 1 | 0 / 0 / 1 | open |
+| [Chapter01.Section01_01_02_08.ProofsRules105To126OfLinearPower](units/Chapter01.Section01_01_02_08.ProofsRules105To126OfLinearPower.md) | 1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p | 2 | 2 / 0 / 0 | open |
+| [Chapter01.Section01_01_02_09.ProofsRule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedForm](units/Chapter01.Section01_01_02_09.ProofsRule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedForm.md) | 1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p | 1 | 0 / 0 / 1 | open |
+| [Chapter01.Section01_01_02_09.ProofsRules085To101ByRewriting](units/Chapter01.Section01_01_02_09.ProofsRules085To101ByRewriting.md) | 1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p | 1 | 0 / 1 / 0 | open |
+| [Chapter01.Section01_01_02_11.ProofsRule003XPowerTimesPolynomialTimesQuadraticBinomialPowerUnevaluated](units/Chapter01.Section01_01_02_11.ProofsRule003XPowerTimesPolynomialTimesQuadraticBinomialPowerUnevaluated.md) | 1.1.2.11 P(x) (c x)^m (a+b x^2)^p | 1 | 0 / 1 / 0 | open |
+| [Chapter01.Section01_01_02_12.ProofsRules001To008OfPolynomialAndLinearPowerByRewriting](units/Chapter01.Section01_01_02_12.ProofsRules001To008OfPolynomialAndLinearPowerByRewriting.md) | 1.1.2.12 P(x) (c+d x)^n (a+b x^2)^p | 1 | 0 / 1 / 0 | open |
+| [Chapter01.Section01_01_03_01.ProofsRule014OneOverBinomialExpansion](units/Chapter01.Section01_01_03_01.ProofsRule014OneOverBinomialExpansion.md) | 1.1.3.1 (a+b x^n)^p | 1 | 0 / 0 / 1 | open |
+| [Chapter01.Section01_01_03_01.ProofsRules001To029](units/Chapter01.Section01_01_03_01.ProofsRules001To029.md) | 1.1.3.1 (a+b x^n)^p | 1 | 1 / 0 / 0 | open |
+| [Chapter01.Section01_01_03_01.ProofsRules023To024AndVersion4_16Rule022OfSqrtQuarticBinomialInClosedForm](units/Chapter01.Section01_01_03_01.ProofsRules023To024AndVersion4_16Rule022OfSqrtQuarticBinomialInClosedForm.md) | 1.1.3.1 (a+b x^n)^p | 2 | 1 / 1 / 0 | open |
+| [Chapter01.Section01_01_03_01.ProofsRules025To026OfSqrtQuarticBinomialInClosedForm](units/Chapter01.Section01_01_03_01.ProofsRules025To026OfSqrtQuarticBinomialInClosedForm.md) | 1.1.3.1 (a+b x^n)^p | 2 | 0 / 1 / 1 | open |
+| [Chapter01.Section01_01_03_01.ProofsRules036To056AndVersion4_16Rules002To052OfBinomialPowerBySubstitution](units/Chapter01.Section01_01_03_01.ProofsRules036To056AndVersion4_16Rules002To052OfBinomialPowerBySubstitution.md) | 1.1.3.1 (a+b x^n)^p | 1 | 0 / 1 / 0 | open |
+| [Chapter01.Section01_01_03_02.ProofsRule018XPowerTimesTwoBinomialPowersSubstitution](units/Chapter01.Section01_01_03_02.ProofsRule018XPowerTimesTwoBinomialPowersSubstitution.md) | 1.1.3.2 (c x)^m (a+b x^n)^p | 1 | 0 / 0 / 1 | open |
+| [Chapter01.Section01_01_03_02.ProofsRules019To080OfXPowerByReduction](units/Chapter01.Section01_01_03_02.ProofsRules019To080OfXPowerByReduction.md) | 1.1.3.2 (c x)^m (a+b x^n)^p | 1 | 0 / 1 / 0 | open |
+| [Chapter01.Section01_01_03_02.ProofsRules041To050OfXPowerAndBinomialByExpansion](units/Chapter01.Section01_01_03_02.ProofsRules041To050OfXPowerAndBinomialByExpansion.md) | 1.1.3.2 (c x)^m (a+b x^n)^p | 3 | 1 / 0 / 2 | open |
+| [Chapter01.Section01_01_03_02.ProofsRules055To074OfXPowerByReduction](units/Chapter01.Section01_01_03_02.ProofsRules055To074OfXPowerByReduction.md) | 1.1.3.2 (c x)^m (a+b x^n)^p | 1 | 0 / 1 / 0 | open |
+| [Chapter01.Section01_01_03_02.ProofsRules083To101OfXPowerAndBinomialPowerByReduction](units/Chapter01.Section01_01_03_02.ProofsRules083To101OfXPowerAndBinomialPowerByReduction.md) | 1.1.3.2 (c x)^m (a+b x^n)^p | 1 | 0 / 0 / 1 | open |
+| [Chapter01.Section01_01_03_03.ProofsRules001To027OfTwoBinomialPowers](units/Chapter01.Section01_01_03_03.ProofsRules001To027OfTwoBinomialPowers.md) | 1.1.3.3 (a+b x^n)^p (c+d x^n)^q | 2 | 1 / 1 / 0 | open |
+| [Chapter01.Section01_01_03_03.ProofsRules008To009OfTwoBinomialPowersInClosedForm](units/Chapter01.Section01_01_03_03.ProofsRules008To009OfTwoBinomialPowersInClosedForm.md) | 1.1.3.3 (a+b x^n)^p (c+d x^n)^q | 2 | 0 / 1 / 1 | open |
+| [Chapter01.Section01_01_03_03.ProofsRules038To072AndVersion4_16Rule015](units/Chapter01.Section01_01_03_03.ProofsRules038To072AndVersion4_16Rule015.md) | 1.1.3.3 (a+b x^n)^p (c+d x^n)^q | 1 | 0 / 1 / 0 | open |
+| [Chapter01.Section01_01_03_04.ProofsRules017To045OfXPowerAndTwoBinomialPowersByReduction](units/Chapter01.Section01_01_03_04.ProofsRules017To045OfXPowerAndTwoBinomialPowersByReduction.md) | 1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q | 1 | 1 / 0 / 0 | open |
+| [Chapter01.Section01_01_03_04.ProofsRules041To048ByExpansion](units/Chapter01.Section01_01_03_04.ProofsRules041To048ByExpansion.md) | 1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q | 5 | 0 / 1 / 4 | open |
+| [Chapter01.Section01_01_03_06.ProofsRule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitution](units/Chapter01.Section01_01_03_06.ProofsRule038LinearPowerTimesThreePowersOfBinomialInLinearSubstitution.md) | 1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r | 1 | 0 / 1 / 0 | open |
+| [Chapter01.Section01_01_03_06.ProofsRules026To039OfXPower](units/Chapter01.Section01_01_03_06.ProofsRules026To039OfXPower.md) | 1.1.3.6 (g x)^m (a+b x^n)^p (c+d x^n)^q (e+f x^n)^r | 1 | 0 / 0 / 1 | open |
+| [Chapter01.Section01_01_03_07.ProofsRule035QuadraticBinomialOverSqrtBinomialClosedForm](units/Chapter01.Section01_01_03_07.ProofsRule035QuadraticBinomialOverSqrtBinomialClosedForm.md) | 1.1.3.7 P(x) (a+b x^n)^p | 1 | 0 / 0 / 1 | open |
+| [Chapter01.Section01_01_03_07.ProofsRule053PolynomialPowerTimesPowerOfBinomialInLinearSubstitution](units/Chapter01.Section01_01_03_07.ProofsRule053PolynomialPowerTimesPowerOfBinomialInLinearSubstitution.md) | 1.1.3.7 P(x) (a+b x^n)^p | 1 | 0 / 0 / 1 | open |
+| [Chapter01.Section01_01_03_07.ProofsRules002To048OfPolynomialByRewriting](units/Chapter01.Section01_01_03_07.ProofsRules002To048OfPolynomialByRewriting.md) | 1.1.3.7 P(x) (a+b x^n)^p | 2 | 1 / 1 / 0 | open |
+| [Chapter01.Section01_01_03_08.ProofsRules005To030AndVersion4_16Rule008OfPolynomialAndXPower](units/Chapter01.Section01_01_03_08.ProofsRules005To030AndVersion4_16Rule008OfPolynomialAndXPower.md) | 1.1.3.8 P(x) (c x)^m (a+b x^n)^p | 2 | 1 / 1 / 0 | open |
+| [Chapter01.Section01_01_04_01.ProofsRules002To015OfPowerOfXPowerSumByReduction](units/Chapter01.Section01_01_04_01.ProofsRules002To015OfPowerOfXPowerSumByReduction.md) | 1.1.4.1 (a x^j+b x^n)^p | 1 | 0 / 0 / 1 | open |
+| [Chapter01.Section01_01_04_03.ProofsRules001To007OfXPowerAndPowerOfXPowerSumByReduction](units/Chapter01.Section01_01_04_03.ProofsRules001To007OfXPowerAndPowerOfXPowerSumByReduction.md) | 1.1.4.3 (e x)^m (a x^j+b x^k)^p (c+d x^n)^q | 1 | 1 / 0 / 0 | open |
+| [Chapter01.Section01_02_01_01.ProofsRule012AndUnreleasedRule015AndVersion4_16Rule004OfQuadraticPowerByRewriting](units/Chapter01.Section01_02_01_01.ProofsRule012AndUnreleasedRule015AndVersion4_16Rule004OfQuadraticPowerByRewriting.md) | 1.2.1.1 (a+b x+c x^2)^p | 1 | 1 / 0 / 0 | open |
+| [Chapter01.Section01_02_01_01.ProofsRule024AndUnreleasedRule019OfQuadraticPowerInClosedForm](units/Chapter01.Section01_02_01_01.ProofsRule024AndUnreleasedRule019OfQuadraticPowerInClosedForm.md) | 1.2.1.1 (a+b x+c x^2)^p | 2 | 0 / 2 / 0 | open |
+| [Chapter01.Section01_02_01_01.ProofsVersion4_16Rules007To012](units/Chapter01.Section01_02_01_01.ProofsVersion4_16Rules007To012.md) | 1.2.1.1 (a+b x+c x^2)^p | 1 | 0 / 1 / 0 | open |
+| [Chapter01.Section01_02_01_02.ProofsRule063AndVersion4_16Rules099To100OfLinearPowerAndQuadraticPowerInClosedForm](units/Chapter01.Section01_02_01_02.ProofsRule063AndVersion4_16Rules099To100OfLinearPowerAndQuadraticPowerInClosedForm.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 3 | 0 / 0 / 3 | open |
+| [Chapter01.Section01_02_01_02.ProofsRule088AndVersion4_16Rules002To017](units/Chapter01.Section01_02_01_02.ProofsRule088AndVersion4_16Rules002To017.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 3 | 0 / 0 / 3 | open |
+| [Chapter01.Section01_02_01_02.ProofsRules001To025AndVersion4_16Rule067OfLinearPowerAndQuadraticPower](units/Chapter01.Section01_02_01_02.ProofsRules001To025AndVersion4_16Rule067OfLinearPowerAndQuadraticPower.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 4 | 1 / 2 / 1 | open |
+| [Chapter01.Section01_02_01_02.ProofsRules020To074AndVersion4_16Rules065To116OfLinearPowerAndQuadraticPowerByReduction](units/Chapter01.Section01_02_01_02.ProofsRules020To074AndVersion4_16Rules065To116OfLinearPowerAndQuadraticPowerByReduction.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 2 | 1 / 1 / 0 | open |
+| [Chapter01.Section01_02_01_02.ProofsRules068To079OfSqrtQuadraticByRewriting](units/Chapter01.Section01_02_01_02.ProofsRules068To079OfSqrtQuadraticByRewriting.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 1 | 1 / 0 / 0 | open |
+| [Chapter01.Section01_02_01_02.ProofsUnreleasedRules129To130AndVersion4_16Rules119To128](units/Chapter01.Section01_02_01_02.ProofsUnreleasedRules129To130AndVersion4_16Rules119To128.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 3 | 0 / 0 / 3 | open |
+| [Chapter01.Section01_02_01_02.ProofsVersion4_16Rules057To067OfLinearPower](units/Chapter01.Section01_02_01_02.ProofsVersion4_16Rules057To067OfLinearPower.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 4 | 0 / 2 / 2 | open |
+| [Chapter01.Section01_02_01_02.ProofsVersion4_16Rules078To097](units/Chapter01.Section01_02_01_02.ProofsVersion4_16Rules078To097.md) | 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p | 2 | 1 / 1 / 0 | open |
+| [Chapter01.Section01_02_01_03.ProofsRule099SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticClosedForm](units/Chapter01.Section01_02_01_03.ProofsRule099SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticClosedForm.md) | 1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p | 1 | 0 / 0 / 1 | open |
+| [Chapter01.Section01_02_01_03.ProofsRules081To100](units/Chapter01.Section01_02_01_03.ProofsRules081To100.md) | 1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p | 1 | 0 / 1 / 0 | csp256 |
+| [Chapter01.Section01_02_01_04.ProofsRules032To041](units/Chapter01.Section01_02_01_04.ProofsRules032To041.md) | 1.2.1.4 (a+b x+c x^2)^p (d+e x+f x^2)^q | 2 | 0 / 2 / 0 | open |
+| [Chapter01.Section01_02_01_04Version4_16.ProofsVersion4_16Rules051To066](units/Chapter01.Section01_02_01_04Version4_16.ProofsVersion4_16Rules051To066.md) | 1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p | 2 | 2 / 0 / 0 | open |
+| [Chapter01.Section01_02_01_04Version4_16.ProofsVersion4_16Rules105To109OfTwoLinearPowersInUnevaluated](units/Chapter01.Section01_02_01_04Version4_16.ProofsVersion4_16Rules105To109OfTwoLinearPowersInUnevaluated.md) | 1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p | 1 | 0 / 0 / 1 | open |
+| [Chapter01.Section01_02_01_05.ProofsRules001To033](units/Chapter01.Section01_02_01_05.ProofsRules001To033.md) | 1.2.1.5 (g+h x)^m (a+b x+c x^2)^p (d+e x+f x^2)^q | 1 | 0 / 0 / 1 | open |
+| [Chapter01.Section01_02_01_05.ProofsRules034To058OfLinearByExpansion](units/Chapter01.Section01_02_01_05.ProofsRules034To058OfLinearByExpansion.md) | 1.2.1.5 (g+h x)^m (a+b x+c x^2)^p (d+e x+f x^2)^q | 4 | 0 / 0 / 4 | open |
+| [Chapter01.Section01_02_01_07.ProofsRules001To017OfPolynomialAndQuadraticPowerByRewriting](units/Chapter01.Section01_02_01_07.ProofsRules001To017OfPolynomialAndQuadraticPowerByRewriting.md) | 1.2.1.7 P(x) (d+e x)^m (a+b x+c x^2)^p | 1 | 0 / 0 / 1 | open |
+| [Chapter01.Section01_02_01_09.ProofsRules001To017OfPolynomialByRewriting](units/Chapter01.Section01_02_01_09.ProofsRules001To017OfPolynomialByRewriting.md) | 1.2.1.9 P(x) (a+b x+c x^2)^p (d+e x+f x^2)^q | 2 | 2 / 0 / 0 | open |
+| [Chapter01.Section01_02_02_01.ProofsRule043QuarticTrinomialPowerRewriting](units/Chapter01.Section01_02_02_01.ProofsRule043QuarticTrinomialPowerRewriting.md) | 1.2.2.1 (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
+| [Chapter01.Section01_02_02_01.ProofsRules002To028ByRewriting](units/Chapter01.Section01_02_02_01.ProofsRules002To028ByRewriting.md) | 1.2.2.1 (a+b x^2+c x^4)^p | 2 | 2 / 0 / 0 | open |
+| [Chapter01.Section01_02_02_01.ProofsRules014To041OfSqrtQuarticTrinomialInClosedForm](units/Chapter01.Section01_02_02_01.ProofsRules014To041OfSqrtQuarticTrinomialInClosedForm.md) | 1.2.2.1 (a+b x^2+c x^4)^p | 8 | 0 / 0 / 8 | open |
+| [Chapter01.Section01_02_02_01.ProofsRules016To041OfSqrtQuarticTrinomialInClosedForm](units/Chapter01.Section01_02_02_01.ProofsRules016To041OfSqrtQuarticTrinomialInClosedForm.md) | 1.2.2.1 (a+b x^2+c x^4)^p | 3 | 0 / 1 / 2 | open |
+| [Chapter01.Section01_02_02_01.ProofsRules029To033AndVersion4_16Rules003To004](units/Chapter01.Section01_02_02_01.ProofsRules029To033AndVersion4_16Rules003To004.md) | 1.2.2.1 (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
+| [Chapter01.Section01_02_02_02.ProofsRule038XSquaredOverSqrtQuarticTrinomialClosedForm](units/Chapter01.Section01_02_02_02.ProofsRule038XSquaredOverSqrtQuarticTrinomialClosedForm.md) | 1.2.2.2 (d x)^m (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
+| [Chapter01.Section01_02_02_02.ProofsRules001To025AndVersion4_16Rules008To014OfXPowerByReduction](units/Chapter01.Section01_02_02_02.ProofsRules001To025AndVersion4_16Rules008To014OfXPowerByReduction.md) | 1.2.2.2 (d x)^m (a+b x^2+c x^4)^p | 1 | 1 / 0 / 0 | open |
+| [Chapter01.Section01_02_02_02.ProofsRules026To041AndVersion4_16Rules001To005OfXPower](units/Chapter01.Section01_02_02_02.ProofsRules026To041AndVersion4_16Rules001To005OfXPower.md) | 1.2.2.2 (d x)^m (a+b x^2+c x^4)^p | 2 | 1 / 0 / 1 | open |
+| [Chapter01.Section01_02_02_02.ProofsRules037To038OfSqrtQuarticTrinomialAndXSquaredInClosedForm](units/Chapter01.Section01_02_02_02.ProofsRules037To038OfSqrtQuarticTrinomialAndXSquaredInClosedForm.md) | 1.2.2.2 (d x)^m (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
+| [Chapter01.Section01_02_02_03.ProofsRules026To050OfQuadraticBinomial](units/Chapter01.Section01_02_02_03.ProofsRules026To050OfQuadraticBinomial.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 2 | 2 / 0 / 0 | open |
+| [Chapter01.Section01_02_02_03.ProofsRules034To106OfSqrtQuarticTrinomialAndQuadraticBinomialInClosedForm](units/Chapter01.Section01_02_02_03.ProofsRules034To106OfSqrtQuarticTrinomialAndQuadraticBinomialInClosedForm.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 7 | 0 / 0 / 7 | open |
+| [Chapter01.Section01_02_02_03.ProofsRules045To106OfSqrtQuarticTrinomialInClosedForm](units/Chapter01.Section01_02_02_03.ProofsRules045To106OfSqrtQuarticTrinomialInClosedForm.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
+| [Chapter01.Section01_02_02_03.ProofsRules051To080OfQuadraticBinomialByExpansion](units/Chapter01.Section01_02_02_03.ProofsRules051To080OfQuadraticBinomialByExpansion.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 3 | 2 / 0 / 1 | open |
+| [Chapter01.Section01_02_02_03.ProofsRules081To098ByExpansion](units/Chapter01.Section01_02_02_03.ProofsRules081To098ByExpansion.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 2 | 0 / 0 / 2 | open |
+| [Chapter01.Section01_02_02_03.ProofsRules110To114AndUnreleasedRule092AndVersion4_16Rules007To042](units/Chapter01.Section01_02_02_03.ProofsRules110To114AndUnreleasedRule092AndVersion4_16Rules007To042.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 1 | 1 / 0 / 0 | open |
+| [Chapter01.Section01_02_02_03.ProofsUnreleasedRules093To095OfProductOfQuadraticBinomialAndSqrtQuarticBinomialByExpansion](units/Chapter01.Section01_02_02_03.ProofsUnreleasedRules093To095OfProductOfQuadraticBinomialAndSqrtQuarticBinomialByExpansion.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 2 | 1 / 0 / 1 | open |
+| [Chapter01.Section01_02_02_04.ProofsRules028To052OfXPower](units/Chapter01.Section01_02_02_04.ProofsRules028To052OfXPower.md) | 1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
+| [Chapter01.Section01_02_02_05.ProofsRules003To006AndUnreleasedRule010OfQuarticTrinomialPowerAndPolynomialByExpansion](units/Chapter01.Section01_02_02_05.ProofsRules003To006AndUnreleasedRule010OfQuarticTrinomialPowerAndPolynomialByExpansion.md) | 1.2.2.5 P(x) (a+b x^2+c x^4)^p | 2 | 0 / 1 / 1 | open |
+| [Chapter01.Section01_02_02_06.ProofsRules001To003AndUnreleasedRule009AndVersion4_16Rule003OfXPowerAndQuarticTrinomialPower](units/Chapter01.Section01_02_02_06.ProofsRules001To003AndUnreleasedRule009AndVersion4_16Rule003OfXPowerAndQuarticTrinomialPower.md) | 1.2.2.6 P(x) (d x)^m (a+b x^2+c x^4)^p | 1 | 0 / 1 / 0 | open |
+| [Chapter01.Section01_02_02_07.ProofsRules013To016OfQuadraticBinomialInClosedForm](units/Chapter01.Section01_02_02_07.ProofsRules013To016OfQuadraticBinomialInClosedForm.md) | 1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
+| [Chapter01.Section01_02_02_07.ProofsVersion4_16Rules010To016](units/Chapter01.Section01_02_02_07.ProofsVersion4_16Rules010To016.md) | 1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p | 1 | 1 / 0 / 0 | open |
+| [Chapter01.Section01_02_03_03.ProofsRules001To025OfBinomial](units/Chapter01.Section01_02_03_03.ProofsRules001To025OfBinomial.md) | 1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p | 1 | 0 / 0 / 1 | open |
+| [Chapter01.Section01_02_03_04.ProofsRule094XPowerTimesTwoBinomialPowersRewriting](units/Chapter01.Section01_02_03_04.ProofsRule094XPowerTimesTwoBinomialPowersRewriting.md) | 1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p | 1 | 0 / 1 / 0 | open |
+| [Chapter01.Section01_02_03_04.ProofsRule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitution](units/Chapter01.Section01_02_03_04.ProofsRule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitution.md) | 1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p | 1 | 0 / 1 / 0 | open |
+| [Chapter01.Section01_02_03_04.ProofsRules025To093OfXPowerAndBinomialPower](units/Chapter01.Section01_02_03_04.ProofsRules025To093OfXPowerAndBinomialPower.md) | 1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p | 2 | 2 / 0 / 0 | open |
+| [Chapter01.Section01_02_04_02.ProofsRules001To021OfXPowerAndPowerOfXPowerSumByReduction](units/Chapter01.Section01_02_04_02.ProofsRules001To021OfXPowerAndPowerOfXPowerSumByReduction.md) | 1.2.4.2 (d x)^m (a x^q+b x^n+c x^(2 n-q))^p | 1 | 0 / 1 / 0 | open |
+| [Chapter01.Section01_02_04_03.ProofsRules001To012OfPowerOfXPowerSumAndBinomial](units/Chapter01.Section01_02_04_03.ProofsRules001To012OfPowerOfXPowerSumAndBinomial.md) | 1.2.4.3 (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p | 1 | 0 / 0 / 1 | open |
+| [Chapter01.Section01_02_04_04.ProofsRules001To018OfPowerOfXPowerSumAndXPowerByReduction](units/Chapter01.Section01_02_04_04.ProofsRules001To018OfPowerOfXPowerSumAndXPowerByReduction.md) | 1.2.4.4 (f x)^m (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p | 1 | 0 / 0 / 1 | open |
+| [Chapter01.Section01_03_01.ProofsRules002To018OfCubicPowerAndLinearPowerByRewriting](units/Chapter01.Section01_03_01.ProofsRules002To018OfCubicPowerAndLinearPowerByRewriting.md) | 1.3.1 u (a+b x+c x^2+d x^3)^p | 2 | 0 / 0 / 2 | open |
+| [Chapter01.Section01_03_01Version4_16.ProofsVersion4_16Rule001CubicPowerSubstitution](units/Chapter01.Section01_03_01Version4_16.ProofsVersion4_16Rule001CubicPowerSubstitution.md) | 1.3.1 P(x)^p | 1 | 0 / 1 / 0 | open |
+| [Chapter01.Section01_03_02.Proofs](units/Chapter01.Section01_03_02.Proofs.md) | 1.3.2 u (a+b x+c x^2+d x^3+e x^4)^p | 6 | 0 / 4 / 2 | open |
+| [Chapter01.Section01_03_02.ProofsRules002To009OfPolynomialAndQuarticPowerByRewriting](units/Chapter01.Section01_03_02.ProofsRules002To009OfPolynomialAndQuarticPowerByRewriting.md) | 1.3.2 u (a+b x+c x^2+d x^3+e x^4)^p | 2 | 0 / 0 / 2 | open |
+| [Chapter01.Section01_03_03.Proofs](units/Chapter01.Section01_03_03.Proofs.md) | 1.3.3 P(x)^p | 2 | 0 / 1 / 1 | open |
+| [Chapter01.Section01_03_03.ProofsRules006To015](units/Chapter01.Section01_03_03.ProofsRules006To015.md) | 1.3.3 P(x)^p | 1 | 0 / 0 / 1 | open |
+| [Chapter01.Section01_03_04.ProofsRules012To016OfQuarticBinomialAndPolynomialInClosedForm](units/Chapter01.Section01_03_04.ProofsRules012To016OfQuarticBinomialAndPolynomialInClosedForm.md) | 1.3.4 P(x) Q(x)^p | 3 | 0 / 0 / 3 | open |
+| [Chapter01.Section01_04_01.ProofsRules006To079](units/Chapter01.Section01_04_01.ProofsRules006To079.md) | 1.4.1 Algebraic function simplification | 3 | 1 / 1 / 1 | open |
+| [Chapter01.Section01_04_01.ProofsRules023To061BySubstitution](units/Chapter01.Section01_04_01.ProofsRules023To061BySubstitution.md) | 1.4.1 Algebraic function simplification | 1 | 0 / 1 / 0 | open |
+| [Chapter01.Section01_04_03.ProofsRules001To027ByExpansion](units/Chapter01.Section01_04_03.ProofsRules001To027ByExpansion.md) | 1.4.3 Miscellaneous algebraic functions | 1 | 0 / 0 / 1 | open |
+| [Chapter01.Section01_04_03.ProofsRules029To053ByExpansion](units/Chapter01.Section01_04_03.ProofsRules029To053ByExpansion.md) | 1.4.3 Miscellaneous algebraic functions | 8 | 2 / 2 / 4 | open |
+| [Chapter01.Section01_04_03.ProofsRules054To063OfSumOfXPowerAndSqrtBinomial](units/Chapter01.Section01_04_03.ProofsRules054To063OfSumOfXPowerAndSqrtBinomial.md) | 1.4.3 Miscellaneous algebraic functions | 1 | 0 / 0 / 1 | open |
+| [Chapter01.Section01_04_03.ProofsRules056To059OfPolynomialAndCubicBinomialPowerByRewriting](units/Chapter01.Section01_04_03.ProofsRules056To059OfPolynomialAndCubicBinomialPowerByRewriting.md) | 1.4.3 Miscellaneous algebraic functions | 3 | 2 / 0 / 1 | open |
+| [Chapter04.Section04_01_00_01.ProofsRules002To028OfSinPowerByReduction](units/Chapter04.Section04_01_00_01.ProofsRules002To028OfSinPowerByReduction.md) | 4.1.0.1 (a sin)^m (b trg)^n | 1 | 1 / 0 / 0 | open |
+| [Chapter04.Section04_01_00_01.ProofsRules014To015OfCosPowerAndSinPowerBySubstitution](units/Chapter04.Section04_01_00_01.ProofsRules014To015OfCosPowerAndSinPowerBySubstitution.md) | 4.1.0.1 (a sin)^m (b trg)^n | 2 | 0 / 0 / 2 | open |
+| [Chapter04.Section04_01_00_01.ProofsRules018To019OfSinPowerAndCosPowerInClosedForm](units/Chapter04.Section04_01_00_01.ProofsRules018To019OfSinPowerAndCosPowerInClosedForm.md) | 4.1.0.1 (a sin)^m (b trg)^n | 2 | 0 / 0 / 2 | open |
+| [Chapter04.Section04_01_00_02.ProofsRule030SecPowerTimesTanPowerClosedForm](units/Chapter04.Section04_01_00_02.ProofsRule030SecPowerTimesTanPowerClosedForm.md) | 4.1.0.2 (a trg)^m (b tan)^n | 1 | 0 / 1 / 0 | open |
+| [Chapter04.Section04_01_01_01.ProofsRules001To040](units/Chapter04.Section04_01_01_01.ProofsRules001To040.md) | 4.1.1.1 (a+b sin)^n | 2 | 2 / 0 / 0 | open |
+| [Chapter04.Section04_01_01_01.ProofsRules008To032OfSqrtOfLinearInSinInClosedForm](units/Chapter04.Section04_01_01_01.ProofsRules008To032OfSqrtOfLinearInSinInClosedForm.md) | 4.1.1.1 (a+b sin)^n | 2 | 2 / 0 / 0 | open |
+| [Chapter04.Section04_01_01_01.ProofsRules012To021InClosedForm](units/Chapter04.Section04_01_01_01.ProofsRules012To021InClosedForm.md) | 4.1.1.1 (a+b sin)^n | 1 | 0 / 1 / 0 | open |
+| [Chapter04.Section04_01_01_02.ProofsRule032CosPowerTimesPowerOfLinearInSinClosedForm](units/Chapter04.Section04_01_01_02.ProofsRule032CosPowerTimesPowerOfLinearInSinClosedForm.md) | 4.1.1.2 (g cos)^p (a+b sin)^m | 1 | 0 / 0 / 1 | open |
+| [Chapter04.Section04_01_01_02.ProofsRule037CosPowerTimesPowerOfLinearInSinClosedForm](units/Chapter04.Section04_01_01_02.ProofsRule037CosPowerTimesPowerOfLinearInSinClosedForm.md) | 4.1.1.2 (g cos)^p (a+b sin)^m | 1 | 0 / 0 / 1 | open |
+| [Chapter04.Section04_01_01_02.ProofsRules026To033OfCosPowerAndPowerOfLinearInSinByReduction](units/Chapter04.Section04_01_01_02.ProofsRules026To033OfCosPowerAndPowerOfLinearInSinByReduction.md) | 4.1.1.2 (g cos)^p (a+b sin)^m | 3 | 0 / 0 / 3 | open |
+| [Chapter04.Section04_01_02_01.ProofsLocallyConstantFactor](units/Chapter04.Section04_01_02_01.ProofsLocallyConstantFactor.md) | 4.1.2.1 (a+b sin)^m (c+d sin)^n | 1 | 0 / 1 / 0 | open |
+| [Chapter04.Section04_01_02_01.ProofsRules051To072](units/Chapter04.Section04_01_02_01.ProofsRules051To072.md) | 4.1.2.1 (a+b sin)^m (c+d sin)^n | 1 | 0 / 0 / 1 | open |
+| [Chapter04.Section04_01_02_01.ProofsRules076To081OfSqrtOfLinearInSinAndSqrtSinInClosedForm](units/Chapter04.Section04_01_02_01.ProofsRules076To081OfSqrtOfLinearInSinAndSqrtSinInClosedForm.md) | 4.1.2.1 (a+b sin)^m (c+d sin)^n | 1 | 0 / 0 / 1 | open |
+| [Chapter04.Section04_01_02_01.ProofsRules085To088OfProductOfSqrtOfLinearInSinAndSqrtSinInClosedForm](units/Chapter04.Section04_01_02_01.ProofsRules085To088OfProductOfSqrtOfLinearInSinAndSqrtSinInClosedForm.md) | 4.1.2.1 (a+b sin)^m (c+d sin)^n | 3 | 0 / 0 / 3 | open |
+| [Chapter04.Section04_01_02_01.ProofsRules090To102](units/Chapter04.Section04_01_02_01.ProofsRules090To102.md) | 4.1.2.1 (a+b sin)^m (c+d sin)^n | 1 | 0 / 0 / 1 | open |
+| [Chapter04.Section04_01_02_02.ProofsLocallyConstantFactor](units/Chapter04.Section04_01_02_02.ProofsLocallyConstantFactor.md) | 4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n | 1 | 0 / 1 / 0 | open |
+| [Chapter04.Section04_01_02_02.ProofsRules026To050OfPowerOfLinearInSinAndCosPower](units/Chapter04.Section04_01_02_02.ProofsRules026To050OfPowerOfLinearInSinAndCosPower.md) | 4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n | 1 | 0 / 0 / 1 | open |
+| [Chapter04.Section04_01_02_02.ProofsRules051To074OfSinPowerAndCosPower](units/Chapter04.Section04_01_02_02.ProofsRules051To074OfSinPowerAndCosPower.md) | 4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n | 2 | 0 / 0 / 2 | open |
+| [Chapter04.Section04_01_02_03.ProofsRule005SqrtOfLinearInSinOverProductOfSqrtSinAndLinearInSinClosedForm](units/Chapter04.Section04_01_02_03.ProofsRule005SqrtOfLinearInSinOverProductOfSqrtSinAndLinearInSinClosedForm.md) | 4.1.2.3 (g sin)^p (a+b sin)^m (c+d sin)^n | 1 | 0 / 0 / 1 | open |
+| [Chapter04.Section04_01_02_03.ProofsRules001To024ByExpansion](units/Chapter04.Section04_01_02_03.ProofsRules001To024ByExpansion.md) | 4.1.2.3 (g sin)^p (a+b sin)^m (c+d sin)^n | 1 | 1 / 0 / 0 | open |
+| [Chapter04.Section04_01_02_03.ProofsRules010To018InClosedForm](units/Chapter04.Section04_01_02_03.ProofsRules010To018InClosedForm.md) | 4.1.2.3 (g sin)^p (a+b sin)^m (c+d sin)^n | 1 | 0 / 0 / 1 | open |
+| [Chapter04.Section04_01_03_01.ProofsRules029To031InClosedForm](units/Chapter04.Section04_01_03_01.ProofsRules029To031InClosedForm.md) | 4.1.3.1 (a+b sin)^m (c+d sin)^n (A+B sin) | 2 | 0 / 0 / 2 | open |
+| [Chapter04.Section04_01_05.ProofsRules013To014OfPowerOfLinearInCosAndSinInClosedForm](units/Chapter04.Section04_01_05.ProofsRules013To014OfPowerOfLinearInCosAndSinInClosedForm.md) | 4.1.5 trig^m (a cos+b sin)^n | 2 | 0 / 2 / 0 | open |
+| [Chapter04.Section04_01_07.ProofsRule044AndVersion4_16Rule018OfBinomialInSinByRewriting](units/Chapter04.Section04_01_07.ProofsRule044AndVersion4_16Rule018OfBinomialInSinByRewriting.md) | 4.1.7 (d trig)^m (a+b (c sin)^n)^p | 2 | 0 / 2 / 0 | open |
+| [Chapter04.Section04_01_10.ProofsRule007SinOverLinearClosedForm](units/Chapter04.Section04_01_10.ProofsRule007SinOverLinearClosedForm.md) | 4.1.10 (c+d x)^m (a+b sin)^n | 1 | 1 / 0 / 0 | open |
+| [Chapter04.Section04_01_10.ProofsRules001To027OfLinearPowerByReduction](units/Chapter04.Section04_01_10.ProofsRules001To027OfLinearPowerByReduction.md) | 4.1.10 (c+d x)^m (a+b sin)^n | 1 | 1 / 0 / 0 | open |
+| [Chapter04.Section04_01_10.ProofsRules013To018OfLinearPowerAndSinPower](units/Chapter04.Section04_01_10.ProofsRules013To018OfLinearPowerAndSinPower.md) | 4.1.10 (c+d x)^m (a+b sin)^n | 2 | 0 / 0 / 2 | open |
+| [Chapter04.Section04_01_12.ProofsRules005To067](units/Chapter04.Section04_01_12.ProofsRules005To067.md) | 4.1.12 (e x)^m (a+b sin(c+d x^n))^p | 2 | 0 / 2 / 0 | open |
+| [Chapter04.Section04_01_12.ProofsRules077To096](units/Chapter04.Section04_01_12.ProofsRules077To096.md) | 4.1.12 (e x)^m (a+b sin(c+d x^n))^p | 2 | 0 / 2 / 0 | open |
+| [Chapter04.Section04_01_12.ProofsRules085To086OfLinearPowerBySubstitution](units/Chapter04.Section04_01_12.ProofsRules085To086OfLinearPowerBySubstitution.md) | 4.1.12 (e x)^m (a+b sin(c+d x^n))^p | 2 | 0 / 0 / 2 | open |
+| [Chapter04.Section04_03_01_02.ProofsRules007To031AndVersion4_16Rule027OfSecPowerAndPowerOfLinearInTanBySubstitution](units/Chapter04.Section04_03_01_02.ProofsRules007To031AndVersion4_16Rule027OfSecPowerAndPowerOfLinearInTanBySubstitution.md) | 4.3.1.2 (d sec)^m (a+b tan)^n | 2 | 0 / 0 / 2 | open |
+| [Chapter04.Section04_03_01_02.ProofsRules011To015OfSecPowerAndPowerOfLinearInTanByReduction](units/Chapter04.Section04_03_01_02.ProofsRules011To015OfSecPowerAndPowerOfLinearInTanByReduction.md) | 4.3.1.2 (d sec)^m (a+b tan)^n | 1 | 0 / 0 / 1 | open |
+| [Chapter04.Section04_03_01_02.ProofsRules028To034AndVersion4_16Rules022To026OfSecPower](units/Chapter04.Section04_03_01_02.ProofsRules028To034AndVersion4_16Rules022To026OfSecPower.md) | 4.3.1.2 (d sec)^m (a+b tan)^n | 1 | 1 / 0 / 0 | open |
+| [Chapter04.Section04_03_10.ProofsRules005To026OfLinearPowerByReduction](units/Chapter04.Section04_03_10.ProofsRules005To026OfLinearPowerByReduction.md) | 4.3.10 (c+d x)^m (a+b tan)^n | 4 | 2 / 2 / 0 | open |
+| [Chapter04.Section04_03_10.ProofsRules022To024OfSqrtOfLinearInTanAndLinearByReduction](units/Chapter04.Section04_03_10.ProofsRules022To024OfSqrtOfLinearInTanAndLinearByReduction.md) | 4.3.10 (c+d x)^m (a+b tan)^n | 2 | 0 / 0 / 2 | open |
+| [Chapter04.Section04_03_12.ProofsRules001To010InUnevaluated](units/Chapter04.Section04_03_12.ProofsRules001To010InUnevaluated.md) | 4.3.12 (d+e x)^m tan(a+b x+c x^2)^n | 2 | 2 / 0 / 0 | open |
+| [Chapter04.Section04_05_01_01.ProofsRules001To021](units/Chapter04.Section04_05_01_01.ProofsRules001To021.md) | 4.5.1.1 (a+b sec)^n | 1 | 1 / 0 / 0 | open |
+| [Chapter04.Section04_05_01_01.ProofsRules015To019OfSqrtOfLinearInCscInClosedForm](units/Chapter04.Section04_05_01_01.ProofsRules015To019OfSqrtOfLinearInCscInClosedForm.md) | 4.5.1.1 (a+b sec)^n | 1 | 0 / 0 / 1 | open |
+| [Chapter04.Section04_05_01_02.ProofsRule047CscOverSqrtOfLinearInCscClosedForm](units/Chapter04.Section04_05_01_02.ProofsRule047CscOverSqrtOfLinearInCscClosedForm.md) | 4.5.1.2 (d sec)^n (a+b sec)^m | 1 | 0 / 0 / 1 | open |
+| [Chapter04.Section04_05_01_02.ProofsRules052To076ByReduction](units/Chapter04.Section04_05_01_02.ProofsRules052To076ByReduction.md) | 4.5.1.2 (d sec)^n (a+b sec)^m | 2 | 2 / 0 / 0 | open |
+| [Chapter04.Section04_05_01_02.ProofsRules077To085OfCscPower](units/Chapter04.Section04_05_01_02.ProofsRules077To085OfCscPower.md) | 4.5.1.2 (d sec)^n (a+b sec)^m | 2 | 0 / 0 / 2 | open |
+| [Chapter04.Section04_05_01_04.ProofsRule011CotPowerTimesPowerOfLinearInCscClosedForm](units/Chapter04.Section04_05_01_04.ProofsRule011CotPowerTimesPowerOfLinearInCscClosedForm.md) | 4.5.1.4 (d tan)^n (a+b sec)^m | 1 | 0 / 0 / 1 | open |
+| [Chapter04.Section04_05_01_04.ProofsRules002To024OfCotPower](units/Chapter04.Section04_05_01_04.ProofsRules002To024OfCotPower.md) | 4.5.1.4 (d tan)^n (a+b sec)^m | 1 | 0 / 0 / 1 | open |
+| [Chapter04.Section04_05_02_01.ProofsLocallyConstantFactor](units/Chapter04.Section04_05_02_01.ProofsLocallyConstantFactor.md) | 4.5.2.1 (a+b sec)^m (c+d sec)^n | 1 | 0 / 1 / 0 | open |
+| [Chapter04.Section04_05_02_01.ProofsRules027To046](units/Chapter04.Section04_05_02_01.ProofsRules027To046.md) | 4.5.2.1 (a+b sec)^m (c+d sec)^n | 1 | 1 / 0 / 0 | open |
+| [Chapter04.Section04_05_02_02.ProofsRules001To025OfCsc](units/Chapter04.Section04_05_02_02.ProofsRules001To025OfCsc.md) | 4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n | 2 | 2 / 0 / 0 | open |
+| [Chapter04.Section04_05_02_02.ProofsRules019To046InClosedForm](units/Chapter04.Section04_05_02_02.ProofsRules019To046InClosedForm.md) | 4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n | 4 | 0 / 0 / 4 | open |
+| [Chapter04.Section04_05_02_02.ProofsRules024To033OfCscInClosedForm](units/Chapter04.Section04_05_02_02.ProofsRules024To033OfCscInClosedForm.md) | 4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n | 1 | 0 / 1 / 0 | open |
+| [Chapter04.Section04_05_02_02.ProofsRules027To044ByExpansion](units/Chapter04.Section04_05_02_02.ProofsRules027To044ByExpansion.md) | 4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n | 4 | 0 / 2 / 2 | open |
+| [Chapter04.Section04_05_03_01.ProofsRule009CscTimesLinearInCscOverSqrtOfLinearInCscClosedForm](units/Chapter04.Section04_05_03_01.ProofsRule009CscTimesLinearInCscOverSqrtOfLinearInCscClosedForm.md) | 4.5.3.1 (a+b sec)^m (d sec)^n (A+B sec) | 1 | 0 / 0 / 1 | open |
+| [Chapter04.Section04_05_03_01.ProofsRule011CscTimesPowerOfLinearInCscTimesLinearInCscClosedForm](units/Chapter04.Section04_05_03_01.ProofsRule011CscTimesPowerOfLinearInCscTimesLinearInCscClosedForm.md) | 4.5.3.1 (a+b sec)^m (d sec)^n (A+B sec) | 1 | 0 / 0 / 1 | open |
+| [Chapter04.Section04_05_09.ProofsRule019TanPowerTimesPowerOfTrinomialInSecSubstitution](units/Chapter04.Section04_05_09.ProofsRule019TanPowerTimesPowerOfTrinomialInSecSubstitution.md) | 4.5.9 trig^m (a+b sec^n+c sec^(2 n))^p | 1 | 0 / 0 / 1 | open |
+| [Chapter04.Section04_05_10.ProofsRules001To004OfLinearPowerAndCscByReduction](units/Chapter04.Section04_05_10.ProofsRules001To004OfLinearPowerAndCscByReduction.md) | 4.5.10 (c+d x)^m (a+b sec)^n | 4 | 0 / 0 / 4 | open |
+| [Chapter04.Section04_07_01.ProofsRules001To025ByRewriting](units/Chapter04.Section04_07_01.ProofsRules001To025ByRewriting.md) | 4.7.1 Sine normalization rules | 2 | 0 / 2 / 0 | open |
+| [Chapter04.Section04_07_03.ProofsRules001To024ByRewriting](units/Chapter04.Section04_07_03.ProofsRules001To024ByRewriting.md) | 4.7.3 Secant normalization rules | 2 | 0 / 2 / 0 | open |
+| [Chapter04.Section04_07_04.ProofsRules026To050OfTwoSinPowersAndCosPowerByReduction](units/Chapter04.Section04_07_04.ProofsRules026To050OfTwoSinPowersAndCosPowerByReduction.md) | 4.7.4 (c trig)^m (d trig)^n | 4 | 1 / 3 / 0 | open |
+| [Chapter04.Section04_07_05.ProofsRules014To058BySubstitution](units/Chapter04.Section04_07_05.ProofsRules014To058BySubstitution.md) | 4.7.5 Inert trig functions | 1 | 0 / 1 / 0 | open |
+| [Chapter04.Section04_07_05.ProofsRules061To085ByRewriting](units/Chapter04.Section04_07_05.ProofsRules061To085ByRewriting.md) | 4.7.5 Inert trig functions | 2 | 2 / 0 / 0 | open |
+| [Chapter04.Section04_07_05.ProofsRules069To083AndUnreleasedRule072OfFunctionOfTanBySubstitution](units/Chapter04.Section04_07_05.ProofsRules069To083AndUnreleasedRule072OfFunctionOfTanBySubstitution.md) | 4.7.5 Inert trig functions | 1 | 0 / 1 / 0 | open |
+| [Chapter04.Section04_07_05.ProofsUnreleasedRules033To065BySubstitution](units/Chapter04.Section04_07_05.ProofsUnreleasedRules033To065BySubstitution.md) | 4.7.5 Inert trig functions | 1 | 0 / 0 / 1 | open |
+| [Chapter04.Section04_07_08.ProofsRules001To014InClosedForm](units/Chapter04.Section04_07_08.ProofsRules001To014InClosedForm.md) | 4.7.8 u trig(a+b log(c x^n))^p | 2 | 2 / 0 / 0 | open |
+| [Chapter04.Section04_07_08.ProofsRules031To052BySubstitution](units/Chapter04.Section04_07_08.ProofsRules031To052BySubstitution.md) | 4.7.8 u trig(a+b log(c x^n))^p | 2 | 2 / 0 / 0 | open |

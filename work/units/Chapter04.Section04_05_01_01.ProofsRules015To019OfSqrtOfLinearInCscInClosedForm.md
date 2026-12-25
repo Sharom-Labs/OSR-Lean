@@ -1,0 +1,20 @@
+# Chapter04.Section04_05_01_01.ProofsRules015To019OfSqrtOfLinearInCscInClosedForm: 4.5.1.1 (a+b sec)^n
+
+File: `OSR/Rubi/Chapter04/Section04_05_01_01/ProofsRules015To019OfSqrtOfLinearInCscInClosedForm.lean`. Claimed by: nobody (open).
+Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn).
+
+1 open rules, easiest first.
+### 4.5.1.1 #19 `rubi04_05_01_01Rule019OneOverSqrtOfLinearInCscClosedForm` (hard)
+
+- Open: ℝ; ℝ unproved, ℂ proved. Task: prove or refute.
+- Theorems to add: `rubi04_05_01_01Rule019OneOverSqrtOfLinearInCscClosedForm_holds_real_integer_exponents`, `rubi04_05_01_01Rule019OneOverSqrtOfLinearInCscClosedForm_holds_real` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
+- Exponents: no symbolic exponent: a proof for integer exponents, with the rule's heads is complete.
+- Result has special functions EllipticPi.
+- Closest proved rule: 4.5.1.1 #19, `OSR.Rubi.rubi04_05_01_01Rule019OneOverSqrtOfLinearInCscClosedForm_holds_complex` in `OSR.Rubi.Chapter04.Section04_05_01_01.ProofsRules015To019OfSqrtOfLinearInCscInClosedForm` (similarity 1.0).
+- Finding: branch cut over C: stated where b (1 + (-1) csc(c + d x)) (a + b)^(-1) is not 0 or a negative real number and (-1) b (1 + csc(c + d x)) (a + (-1) b)^(-1) is not 0 or a negative real number and (-1) b csc(c + d x) a^(-1) is not 0 or a negative real number; the rule claims nothi…
+
+```
+pattern:    Int[Multiply[1, Power[Sqrt[Add[a_, Multiply[b., csc[Add[c., Multiply[d., x_]]]]]], -1]], x_symbol]
+conditions: {FreeQ[{a, b, c, d}, x], NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]}
+result:     Multiply[2, Rt[Add[a, b], 2], Power[Multiply[a, d, Cot[Add[c, Multiply[d, x]]]], -1], Sqrt[Multiply[b, Add[1, Multiply[-1, Csc[Add[c, Multiply[d, x]]]]], Power[Add[a, b], -1]]], Sqrt[Multiply[-1, b, Add[1, Csc[Add[c, Multiply[d, x]]]], Power[Add[a, Multiply[-1, b]], -1]]], EllipticPi[Multiply[Add[a, b], Power[a, -1]], Asin[Multiply[Sqrt[Add[a, Multiply[b, Csc[Add[c, Multiply[d, x]]]]]], Power[Rt[Add[a, b], 2], -1]]], Multiply[Add[a, b], Power[Add[a, Multiply[-1, b]], -1]]]]
+```
