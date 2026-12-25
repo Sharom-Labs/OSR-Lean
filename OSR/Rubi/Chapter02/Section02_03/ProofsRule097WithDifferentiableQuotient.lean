@@ -82,7 +82,7 @@ theorem rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiable
         have k := Section02_03.cpow_mul_defined hn hz.2.2.1
         ⟨⟨⟨hz.2.1, hz.2.2.1⟩, hz.2.2.2⟩, ⟨hz.2.1, k⟩,
           .inl ⟨-1, FractionalPower.toInt?_neg_one _, fun _ => L.pow_ne k⟩⟩)
-      simpa only [FractionalPower.toInt?_neg_one, zpow_neg_one] using h')
+      simpa only [FractionalPower.toInt?_neg_one, zpow_neg_one, L.pow.pow_neg_one] using h')
     (.of_forall fun w => Section02_03.cpow_mul_inv_cpow_mul_mem_range
       (left_ne_zero_of_mul (L.pow.ne_zero _ _ h2)) (L.pow.ne_zero _ _ h1)),
     ⟨hu, hv, k1⟩, ⟨⟨⟨hv, h1⟩, h2⟩, ⟨hv, k1⟩, k2⟩, ?_⟩

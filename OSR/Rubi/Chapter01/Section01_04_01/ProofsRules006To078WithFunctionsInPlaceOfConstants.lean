@@ -377,7 +377,8 @@ theorem rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewritingDifferentiable
       have h' := (dd _).1 hd.2 w (h.mono fun z hz => by
         obtain ⟨-, ⟨ha, ha'⟩, ⟨hb, hb'⟩, -⟩ := at_point z hz.1.2.2 hz.2.2
         exact ⟨⟨hz.2.1, hb⟩, ⟨hz.2.1, ha⟩, -1, FractionalPower.toInt?_neg_one _, fun _ => ha'⟩)
-      simpa only [FractionalPower.toInt?_neg_one, zpow_neg_one] using h'
+      simpa only [FractionalPower.toInt?_neg_one, zpow_neg_one, FieldInterpretation.withHeadInterpretation,
+        FieldInterpretation.complex, ComplexFunctions.sqrt] using h'
   refine ⟨hasDerivAt_cpow_mul_inv_cpow (X := fun w => b * E.fn "v" [w])
     (W := fun w => a * E.fn "v" [w]) (a ^ (m + 1 * 2⁻¹ : ℂ) * b ^ (n + -1 * 1 * 2⁻¹ : ℂ))
         (hF.mono fun w h => ?_)
@@ -496,7 +497,8 @@ theorem rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingDifferentiable
       have h' := (dd _).1 hd.2 w (h.mono fun z hz => by
         obtain ⟨-, ⟨ha, ha'⟩, ⟨hb, hb'⟩, -⟩ := at_point z hz.1.2.2 hz.2.2
         exact ⟨⟨hz.2.1, ha⟩, ⟨hz.2.1, hb⟩, -1, FractionalPower.toInt?_neg_one _, fun _ => hb'⟩)
-      simpa only [FractionalPower.toInt?_neg_one, zpow_neg_one] using h'
+      simpa only [FractionalPower.toInt?_neg_one, zpow_neg_one, FieldInterpretation.withHeadInterpretation,
+        FieldInterpretation.complex, ComplexFunctions.sqrt] using h'
   refine ⟨hasDerivAt_cpow_mul_inv_cpow (X := fun w => a * E.fn "v" [w])
     (W := fun w => b * E.fn "v" [w]) (a ^ (m + -1 * 1 * 2⁻¹ : ℂ) * b ^ (n + 1 * 2⁻¹ : ℂ))
         (hF.mono fun w h => ?_)

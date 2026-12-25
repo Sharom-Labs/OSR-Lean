@@ -88,7 +88,8 @@ theorem square_root_of_rewritten_function (u : ℝ → ℝ) (hu : ∀ v, u v = 1
     refine ⟨⟨trivial, trivial, trivial⟩, ?_⟩
     simp [evalWithPowers, evalArgumentsWithPowers, functionValuesWithRewrites, FieldInterpretation.withHeadInterpretation, linearParameters, hu]
   have := ((H linearParameters hcond t hd).2 (fun _ => Φ) (by
-    simpa [rubi01_01_01_04Rule047LinearPowerUnevaluatedFunctionVariables, evalWithPowers, linearParameters, FieldInterpretation.withHeadInterpretation,
+    simpa [rubi01_01_01_04Rule047LinearPowerUnevaluatedFunctionVariables, rubi01_01_01_04Rule047LinearPowerUnevaluated,
+      evalWithPowers, linearParameters, FieldInterpretation.withHeadInterpretation,
       PowerExtension.realWithHeads] using h)).2
   simpa [rubi01_01_01_04Rule047LinearPowerUnevaluatedFunctionVariables, rubi01_01_01_04Rule047LinearPowerUnevaluated, evalWithPowers, evalArgumentsWithPowers, linearParameters,
     functionValuesWithRewrites, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads, assignmentWithIntegralValues] using this
@@ -169,7 +170,8 @@ theorem square_root_of_function_defined_at_zero (u : ℝ → ℝ) (hu : ∀ v, v
     · obtain rfl := List.mem_singleton.1 he
       exact ⟨trivial, by simpa [evalWithPowers] using hv⟩
   have := ((H (powerParameters 2) (form_of_square hu) t hd).2 (fun _ => Φ) (by
-    simpa [rubi01_04_02Rule005BinomialPowerUnevaluatedFunctionVariables, evalWithPowers, powerParameters, FieldInterpretation.withHeadInterpretation,
+    simpa [rubi01_04_02Rule005BinomialPowerUnevaluatedFunctionVariables, rubi01_04_02Rule005BinomialPowerUnevaluated,
+      evalWithPowers, powerParameters, FieldInterpretation.withHeadInterpretation,
       PowerExtension.realWithHeads] using h)).2
   simpa [rubi01_04_02Rule005BinomialPowerUnevaluatedFunctionVariables, rubi01_04_02Rule005BinomialPowerUnevaluated, evalWithPowers, evalArgumentsWithPowers, powerParameters,
     functionValuesWithRewrites, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads, assignmentWithIntegralValues] using this
@@ -190,7 +192,7 @@ theorem not_square_root_of_different_value : ¬ ∀ Φ : ℝ → ℝ,
   intro h
   have h₁ : HasDerivAt (fun x : ℝ => (1 + 1 ^ 2 : ℝ) ^ (1 / 2 : ℝ) * x)
       ((1 + 1 ^ 2 : ℝ) ^ (1 / 2 : ℝ)) 1 := by
-    simpa using (hasDerivAt_id' (1 : ℝ)).const_mul ((1 + 1 ^ 2 : ℝ) ^ (1 / 2 : ℝ))
+    simpa only [mul_one] using (hasDerivAt_id' (1 : ℝ)).const_mul ((1 + 1 ^ 2 : ℝ) ^ (1 / 2 : ℝ))
   have h₂ : (1 + 1 ^ 2 : ℝ) ^ (1 / 2 : ℝ) < (5 : ℝ) ^ (1 / 2 : ℝ) :=
     Real.rpow_lt_rpow (by norm_num) (by norm_num) (by norm_num)
   exact h₂.ne (h₁.unique (h _ h₁))

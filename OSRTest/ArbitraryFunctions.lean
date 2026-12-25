@@ -3,6 +3,8 @@ module
 public import OSR.Rubi.Chapter01.Section01_01_01_01.ProofsRules002To038WithFunctionFactor
 public import OSR.Rubi.Chapter01.Section01_04_01.ProofsRules006To078WithFunctionsInPlaceOfConstants
 public import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules051To100WithFunctionsInPlaceOfConstants
+import Mathlib.Analysis.Calculus.Deriv.Abs
+import Mathlib.Analysis.Real.Pi.Bounds
 
 @[expose] public section
 
@@ -127,9 +129,11 @@ theorem sine_powers_of_any_function (u v : ℝ → ℝ) {t : ℝ} (ht : ∀ᶠ x
     simp [rubi04_07_09Rule053FunctionTimesTwoPowersOfSinOfFunctionRewritingFunctionVariables, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, sineParameters,
       functionValues, f, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads, FieldInterpretation.real, hx]
   have := ((H sineParameters (by simp [rubi04_07_09Rule053FunctionTimesTwoPowersOfSinOfFunctionRewritingFunctionVariables]) t hd).2 (fun _ => Φ) (by
-    simpa [rubi04_07_09Rule053FunctionTimesTwoPowersOfSinOfFunctionRewritingFunctionVariables, evalWithPowers, evalArgumentsWithPowers, sineParameters, functionValues, f,
+    simpa [rubi04_07_09Rule053FunctionTimesTwoPowersOfSinOfFunctionRewritingFunctionVariables,
+      rubi04_07_09Rule053FunctionTimesTwoPowersOfSinOfFunctionRewriting, evalWithPowers, evalArgumentsWithPowers, sineParameters, functionValues, f,
       FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads, FieldInterpretation.real] using h)).2
-  simpa [rubi04_07_09Rule053FunctionTimesTwoPowersOfSinOfFunctionRewritingFunctionVariables, evalWithPowers, evalArgumentsWithPowers, sineParameters, functionValues, f,
+  simpa [rubi04_07_09Rule053FunctionTimesTwoPowersOfSinOfFunctionRewritingFunctionVariables,
+      rubi04_07_09Rule053FunctionTimesTwoPowersOfSinOfFunctionRewriting, evalWithPowers, evalArgumentsWithPowers, sineParameters, functionValues, f,
     FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads, FieldInterpretation.real, assignmentWithIntegralValues] using this
 
 /-- `u(x) = x - 1`, which is 0 at `x = 1`, and `v(x) = |x - 1| + 1`, which has no derivative
@@ -176,9 +180,11 @@ theorem linear_powers_of_any_function (u v : ℝ → ℝ) {t : ℝ} (ht : ∀ᶠ
     exact ⟨1, ((FieldInterpretation.real.withHeadInterpretation (functionValues f)).toInt?_eq _ _).2 (by
       norm_num [linearParameters])⟩
   have := ((H linearParameters hc t hd).2 (fun _ => Φ) (by
-    simpa [rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingFunctionVariables, evalWithPowers, evalArgumentsWithPowers, linearParameters, functionValues, f,
+    simpa [rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingFunctionVariables,
+      rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewriting, evalWithPowers, evalArgumentsWithPowers, linearParameters, functionValues, f,
       FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads] using h)).2
-  simpa [rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingFunctionVariables, evalWithPowers, evalArgumentsWithPowers, linearParameters, functionValues, f,
+  simpa [rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingFunctionVariables,
+      rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewriting, evalWithPowers, evalArgumentsWithPowers, linearParameters, functionValues, f,
     FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads, assignmentWithIntegralValues, Real.rpow_neg_one] using this
 
 /-- `v(x)` jumps from 1 to 2 at `x = 0`.  The factor `√(3 v) / √(2 v)` doesn't. -/

@@ -53,8 +53,14 @@ theorem rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingDiff
   obtain ⟨hu, hv, h1, h2⟩ := hF'.self_of_nhds
   have h3 := Complex.slitPlane_ne_zero h2
   refine ⟨?_, ⟨hu, hv, .inl h2⟩, ⟨⟨hv, h1⟩, ⟨hv, .inl h2⟩, L.pow_ne (.inl h2)⟩, ?_⟩
-  · have hd' := hF'.eventually_nhds.mono fun w h => (dd _).1 hd w (h.mono fun z hz =>
-      ⟨⟨hz.2.1, hz.2.2.1⟩, ⟨hz.2.1, .inl hz.2.2.2⟩, L.pow_ne (.inl hz.2.2.2)⟩)
+  · have hd' : ∀ᶠ w in 𝓝 t, DifferentiableAt ℂ (fun w => (a + b * E.fn "v" [w]) ^ m *
+        ((c + d * E.fn "v" [w]) ^ m)⁻¹) w :=
+      hF'.eventually_nhds.mono fun w h => by
+        have h' := (dd _).1 hd.2 w (h.mono fun z hz =>
+          ⟨⟨hz.2.1, hz.2.2.1⟩, ⟨hz.2.1, .inl hz.2.2.2⟩,
+            .inl ⟨-1, FractionalPower.toInt?_neg_one _, fun _ => L.pow_ne (.inl hz.2.2.2)⟩⟩)
+        simpa only [FractionalPower.toInt?_neg_one, zpow_neg_one, Complex.cpow_neg_one,
+          PowerExtension.complexWithHeads, PowerExtension.complex, FieldInterpretation.withHeadInterpretation] using h'
     have h := hasDerivAt_cpow_mul_inv_cpow (X := fun w => a + b * E.fn "v" [w])
       (W := fun w => c + d * E.fn "v" [w]) (m := m) 1 (hF'.mono fun w h =>
         ⟨L.pow.ne_zero _ _ h.2.2.1, Complex.slitPlane_ne_zero h.2.2.2, by
@@ -67,7 +73,8 @@ theorem rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingDiff
         E.fn "u" [t] * (a + b * E.fn "v" [t]) ^ m * (c + d * E.fn "v" [t]) ^ n
     have h : (c + d * E.fn "v" [t]) ^ m ≠ 0 := L.pow_ne (.inl h2)
     rw [Complex.cpow_add _ _ h3]
-    field_simp
+    linear_combination (a + b * E.fn "v" [t]) ^ m * E.fn "u" [t] *
+      (c + d * E.fn "v" [t]) ^ n * mul_inv_cancel₀ h
 
 theorem rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads
     rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables.heads
@@ -94,16 +101,24 @@ theorem rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingDifferentiable
     evalBodiesAsFunctionsWithPowers, DefinedSomewhereWithPowers] at hc hF ⊢
   generalize env "a" = a, env "m" = m, env "b" = b, env "n" = n at *
   obtain ⟨⟨l, hl⟩, hd⟩ := hc
-  have at_point := fun w (h : _ ∧ _) => rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewriting_factor_mul_power L (a := a) (b := b)
-    (v := E.fn "v" [w]) h.1.2.2 h.2.2 hl
-  obtain ⟨⟨d1, d2, d3⟩, e⟩ := at_point t hF.self_of_nhds
+  have at_point := fun w ha hb => rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewriting_factor_mul_power L
+    (a := a) (b := b) (v := E.fn "v" [w]) ha hb hl
+  obtain ⟨⟨d1, d2, d3⟩, e⟩ := at_point t hF.self_of_nhds.1.2.2 hF.self_of_nhds.2.2
   obtain ⟨⟨hu, hv, -⟩, -, h2⟩ := hF.self_of_nhds
-  have hd' := hF.eventually_nhds.mono fun w h => (dd _).1 hd w (h.mono fun z hz => by
-    obtain ⟨⟨-, -, d⟩, -⟩ := at_point z hz
-    exact ⟨⟨d2, hz.2⟩, ⟨hz.2.1, d⟩, L.pow_ne d⟩)
+  have hd' : ∀ᶠ w in 𝓝 t, DifferentiableAt ℂ (fun w => a ^ (m + n) * (b * E.fn "v" [w]) ^ n *
+      ((a * E.fn "v" [w]) ^ n)⁻¹) w :=
+    hF.eventually_nhds.mono fun w h => by
+      have h' := (dd _).1 hd.2 w (h.mono fun z hz => by
+        obtain ⟨⟨-, da, d⟩, -⟩ := at_point z hz.1.2.2 hz.2.2
+        exact ⟨⟨da, hz.2⟩, ⟨hz.2.1, d⟩,
+          .inl ⟨-1, FractionalPower.toInt?_neg_one _, fun _ => L.pow_ne d⟩⟩)
+      simpa only [FractionalPower.toInt?_neg_one, zpow_neg_one, Complex.cpow_neg_one,
+        PowerExtension.complexWithHeads, PowerExtension.complex, FieldInterpretation.withHeadInterpretation] using h'
   refine ⟨hasDerivAt_cpow_mul_inv_cpow (X := fun w => b * E.fn "v" [w])
     (W := fun w => a * E.fn "v" [w]) (a ^ (m + n)) (hF.mono fun w h => ?_) hd', ⟨hu, hv, d1⟩,
-    ⟨⟨d2, hv, h2⟩, ⟨hv, d3⟩, L.pow_ne d3⟩, by linear_combination E.fn "u" [t] * e⟩
+    ⟨⟨d2, hv, h2⟩, ⟨hv, d3⟩, L.pow_ne d3⟩, by
+      simp only [FieldInterpretation.withHeadInterpretation, mul_one, one_mul] at e ⊢
+      linear_combination E.fn "u" [t] * e⟩
   exact ⟨L.pow.ne_zero _ _ h.2.2, L.pow.ne_zero _ _ h.1.2.2, by ring⟩
 
 end OSR.Rubi

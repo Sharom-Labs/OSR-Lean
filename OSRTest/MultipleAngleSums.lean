@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_01_13.ProofsRules005To024WithExplicitExpansions
 public import OSR.Toolkit.PowersAsMultipleAngleSums
+import OSR.FractionalPower.WithExt
 
 @[expose] public section
 
@@ -97,8 +98,11 @@ theorem square_of_sine (hE : E.Admits HeadSemantics.real [Heads.multipleAngleSum
     filter_upwards [hc.eventually_ne ht] with v hv
     have hv' : 0 < Real.sin (v ^ 2) ∨
         (Real.sin (v ^ 2) ≠ 0 ∧ ∃ k : ℤ, (2 : ℝ) = k) := .inr ⟨hv, 2, by norm_num⟩
-    simpa [rubi04_01_13Rule005PowerOfSinOfQuadraticUnevaluatedCorrected, rubi04_01_13Rule005PowerOfSinOfQuadraticUnevaluated, DefinedWithPowers, evalWithPowers, parameters, PowerExtension.realWithHeads,
-      FieldInterpretation.withHeadInterpretation, FieldInterpretation.real] using hv'
+    simp [rubi04_01_13Rule005PowerOfSinOfQuadraticUnevaluatedCorrected,
+      rubi04_01_13Rule005PowerOfSinOfQuadraticUnevaluated, DefinedWithPowers, evalWithPowers,
+      parameters, PowerExtension.realWithHeads, FieldInterpretation.withHeadInterpretation,
+      FieldInterpretation.real]
+    exact ⟨.inl ⟨2, (intValue?_eq_some_iff _ _).2 (by norm_num), fun h => absurd h (by decide)⟩, hv'⟩
   have hcond : ∀ c ∈ rubi04_01_13Rule005PowerOfSinOfQuadraticUnevaluatedCorrected.conditions,
       ConditionHoldsWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) parameters c := by
     intro c hc
@@ -121,7 +125,9 @@ theorem square_of_sine (hE : E.Admits HeadSemantics.real [Heads.multipleAngleSum
     refine Eq.trans ?_ (h₁.2.trans (value t)).symm
     rw [Real.cos_two_mul, Real.sin_sq]
     ring)).2
-  rw [value t] at h₂
-  exact h₂
+  change HasDerivAt Φ (evalWithPowers (FieldInterpretation.real.withHeadInterpretation E)
+    (PowerExtension.realWithHeads E) (Function.update parameters "x" t)
+    rubi04_01_13Rule005PowerOfSinOfQuadraticUnevaluatedCorrected.body) t at h₂
+  exact h₂.congr_deriv (value t)
 
 end OSRTest.MultipleAngleSums
