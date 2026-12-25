@@ -456,7 +456,7 @@ theorem rubi01_01_03_02Rule096XPowerTimesTwoBinomialPowersSubstitution_holds_rea
       generalize a1 + b1 * x = u1 at *
       generalize a2 + b2 * x = u2 at *
       field_simp
-      first | linear_combination hs | linear_combination r1 * r2 * hs | linear_combination x * hs | linear_combination r1 * r2 * x * hs | linear_combination r1 * r2 * n * x * hs | linear_combination n * x * hs | linear_combination r1 * r2 * n * hs)) g0 k0 eW W0
+      linear_combination r1 * r2 * n * x * hs)) g0 k0 eW W0
   obtain ⟨z0, e5⟩ := quotient_integrand (J := J) a0 N0 k0 v0 W0 eW e4
   have z0' := z0
   rw [show -1 * (b1 * b2) = -1 * b1 * b2 by ring] at z0' e5
