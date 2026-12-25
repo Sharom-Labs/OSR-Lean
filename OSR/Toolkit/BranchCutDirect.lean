@@ -1,6 +1,7 @@
 module
 
-public import OSR.Toolkit.BranchCutLogarithm
+public import OSR.HeadSemantics
+import OSR.Toolkit.BranchCuts
 
 @[expose] public section
 

@@ -1,6 +1,6 @@
 module
 
-public import OSR.Toolkit.PowerSplit
+public import OSR.Toolkit.LinearCombination
 
 @[expose] public section
 

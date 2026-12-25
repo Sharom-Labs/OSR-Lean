@@ -1,8 +1,10 @@
 module
 
-public import OSR.Toolkit.Statements
 public import OSR.HeadSemantics
-public import OSR.Rubi.Stated.Common
+public import OSR.IntegrationNum1.Provenance
+public import OSR.Toolkit.Statements
+import OSR.IntegrationFindings
+import OSR.Rubi.Stated.Common
 
 @[expose] public section
 

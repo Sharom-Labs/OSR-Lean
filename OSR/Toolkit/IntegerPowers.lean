@@ -1,7 +1,10 @@
 module
 
-public import OSR.Interp
-public import OSR.Toolkit.MathlibImports
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Basic.Complex.Basic
+public import Mathlib.Topology.Algebra.Module.ModuleTopology
+import Mathlib.Tactic.TypeStar
+import OSR.Interp
 
 @[expose] public section
 noncomputable section

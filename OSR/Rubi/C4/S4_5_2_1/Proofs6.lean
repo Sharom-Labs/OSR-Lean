@@ -1,9 +1,11 @@
 module
 
 public import OSR.Rubi.C4.S4_5_2_1.Proofs2
-public import OSR.Toolkit.ExcludedPoints
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.OppositeFactors
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.EllipticRatio
+import OSR.Toolkit.EllipticRoot
+import OSR.Toolkit.ExcludedPoints
+import OSR.Toolkit.OppositeFactors
 
 @[expose] public section
 noncomputable section

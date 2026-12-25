@@ -1,15 +1,12 @@
 module
 
-public import OSR.Toolkit.AddedTerm
-public import OSR.Toolkit.CarriedIntegrand
-public import OSR.Toolkit.ExponentialRules
-public import OSR.Toolkit.LocalSubstitution
-public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LogarithmRatios
-public import OSR.Toolkit.MonomialTower
-public import OSR.Toolkit.PowerWeight
-public import OSR.Toolkit.SquareRootSubstitution
-public import OSR.Toolkit.VariesQuadratic
+public import OSR.Toolkit.BranchCuts
+public import OSR.Toolkit.SquareRootCalc
+import OSR.Toolkit.AddedTerm
+import OSR.Toolkit.ExcludedPoints
+import OSR.Toolkit.ExponentialRules
+import OSR.Toolkit.MonomialTower
+import OSR.Toolkit.PowerWeight
 
 @[expose] public section
 

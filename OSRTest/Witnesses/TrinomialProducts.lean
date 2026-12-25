@@ -1,29 +1,31 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
+public import OSR.Rubi.C1.S1_2_1_1.Proofs1
+public import OSR.Rubi.C1.S1_2_1_2.Proofs1
 public import OSR.Rubi.C1.S1_2_1_2.Proofs5
 public import OSR.Rubi.C1.S1_2_1_2.Proofs6
 public import OSR.Rubi.C1.S1_2_1_3.Proofs1
-public import OSR.Rubi.C1.S1_2_1_3.Proofs2
 public import OSR.Rubi.C1.S1_2_1_3List.Proofs2
 public import OSR.Rubi.C1.S1_2_1_4.Proofs1
-public import OSR.Rubi.C1.S1_2_1_4List.Proofs3
-public import OSR.Rubi.C1.S1_2_1_4List.Proofs4
+public import OSR.Rubi.C1.S1_2_1_4.Proofs2
 public import OSR.Rubi.C1.S1_2_1_5.Proofs1
 public import OSR.Rubi.C1.S1_2_1_7List.Proofs2
 public import OSR.Rubi.C1.S1_2_2_1.Proofs1
-public import OSR.Rubi.C1.S1_2_2_3.Proofs3
+public import OSR.Rubi.C1.S1_2_2_3.Stated
 public import OSR.Rubi.C1.S1_2_2_4.Proofs4
 public import OSR.Rubi.C1.S1_2_3_3.Stated
 public import OSR.Rubi.C1.S1_2_3_4.Stated
 public import OSR.Rubi.C1.S1_2_3_5.Proofs
-public import OSRTest.Witnesses.Algebraic
-public import OSR.Rubi.C1.S1_2_2_3.Proofs5
-public import OSR.Rubi.C1.S1_2_1_1.Proofs1
-public import OSR.Rubi.C1.S1_2_1_4.Proofs2
-public import OSR.Rubi.C1.S1_2_1_2.Proofs1
-public import OSRTest.Witnesses.SampleValues
 public import OSRTest.Witnesses.Applies
+public import OSRTest.Witnesses.SampleValues
+import Mathlib.Data.String.Basic
+import Mathlib.Tactic.Linter.Style
+import OSR.Decide
+import OSR.Rubi.C1.S1_2_1_1.RuleLemmas
+import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.Syntax
+import OSR.TrinomialPrimitive
 
 @[expose] public section
 noncomputable section

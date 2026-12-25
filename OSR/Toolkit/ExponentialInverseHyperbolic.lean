@@ -1,6 +1,11 @@
 module
 
 public import OSR.Toolkit.InverseHyperbolicSecantParts
+import OSR.FractionalPower.ComplexArccosh
+import OSR.Toolkit.General
+import OSR.Toolkit.InverseHyperbolicSecant
+import OSR.Toolkit.SlitRoots
+import OSR.Toolkit.SqrtRatio
 
 @[expose] public section
 

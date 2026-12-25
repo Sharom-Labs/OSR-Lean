@@ -7,13 +7,10 @@ Modified for OSR-Lean: see NOTICE.md in this folder.
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Complex.Log
-public import Mathlib.Topology.Algebra.Module.ModuleTopology
 public import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
-import Mathlib.Analysis.InnerProductSpace.Basic
+import OSR.Toolkit.MathlibImports
 
 /-!
 # The logarithmic map of the Lambert W construction

@@ -1,7 +1,7 @@
 module
 
-public import OSR.Core.Expr
 public import Lean.Data.Json.Basic
+public import OSR.Core.Expr
 
 @[expose] public section
 

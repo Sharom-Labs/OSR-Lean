@@ -1,13 +1,13 @@
 module
 
-public import OSR.Rubi.C2.S2_3.Proofs21
 public import OSR.Rubi.C2.S2_3.Stated6
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.ExponentialRules
+public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.Hypergeometric2F1Calc
-public import OSR.Toolkit.IntegralFunctionsAffine
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.MathlibImports
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.C2.S2_3.Proofs21
+import OSR.Toolkit.IntegralFunctionsAffine
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

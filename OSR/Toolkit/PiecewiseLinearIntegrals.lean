@@ -1,7 +1,7 @@
 module
 
-public import OSR.Toolkit.PiecewiseLinear
-public import OSR.Toolkit.SubstitutionDomain
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.InverseTangentSubstitution
 
 @[expose] public section
 

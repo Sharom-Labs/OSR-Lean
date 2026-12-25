@@ -1,7 +1,11 @@
 module
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.EllipticPiComplex
-public import OSR.Toolkit.MathlibImports
+public import OSR.Heads.EllipticPi
+public import OSR.Toolkit.BranchCuts
+import Mathlib.Analysis.Complex.OpenMapping
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.EllipticPiComplex
+import OSR.Toolkit.SlitRoots
+
 @[expose] public section
 noncomputable section
 /-!

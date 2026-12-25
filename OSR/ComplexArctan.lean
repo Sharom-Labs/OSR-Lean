@@ -1,10 +1,7 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.Arctan
-public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Ring
-public import Mathlib.Tactic.FieldSimp
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 
 @[expose] public section
 

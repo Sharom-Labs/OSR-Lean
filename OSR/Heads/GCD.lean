@@ -1,7 +1,6 @@
 module
 
 public import OSR.HeadSemantics
-public import Mathlib.Algebra.GCDMonoid.Nat
 
 @[expose] public section
 

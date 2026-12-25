@@ -1,9 +1,8 @@
 module
 
-public import OSR.Heads.SinIntegral
 public import OSR.Heads.CosIntegral
+public import OSR.Heads.SinIntegral
 public import OSR.Toolkit.IntegralFunctions
-public import OSR.Toolkit.MathlibImports
 
 @[expose] public section
 noncomputable section

@@ -1,10 +1,11 @@
 module
 
-public import OSR.Toolkit.ConstantFactor
-public import OSR.Toolkit.General
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.RealRule
-public import OSR.Toolkit.ReductionFormula
+public import OSR.HeadSemantics
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import OSR.FractionalPower.Functions
+import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.RealRule
 
 @[expose] public section
 noncomputable section

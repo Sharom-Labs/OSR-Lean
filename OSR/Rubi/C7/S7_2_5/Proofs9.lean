@@ -1,15 +1,12 @@
 module
 
+public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.C7.S7_2_5.Stated4
-public import OSR.Toolkit.General
-public import OSR.Toolkit.InverseHyperbolic
-public import OSR.Toolkit.InverseHyperbolicCosine
 public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.LinearCombinationRoots
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.OffLogLaws
-public import OSR.Toolkit.ReductionScale
-public import OSR.Toolkit.SharedIntegrals
+import OSR.FractionalPower.ComplexArccosh
+import OSR.Toolkit.LinearCombinationRoots
+import OSR.Toolkit.ReductionScale
+import OSR.Toolkit.SharedIntegrals
 
 @[expose] public section
 noncomputable section

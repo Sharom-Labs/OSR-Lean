@@ -1,13 +1,9 @@
 module
 
 public import OSR.Rubi.C4.S4_5_1_2.Proofs2
-public import OSR.Rubi.C4.S4_5_1_2.Proofs3
-public import OSR.Rubi.C4.S4_5_1_2.Stated
-public import OSR.Toolkit.FactorReduction
 public import OSR.Toolkit.MonomialPower
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.TrigReduction
 public import OSR.Toolkit.TrigonometricRadicands
+import OSR.Toolkit.FactorReduction
 
 @[expose] public section
 noncomputable section

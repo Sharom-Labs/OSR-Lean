@@ -1,6 +1,7 @@
 module
 
 public import OSR.Heads.ExpIntegralEi
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 
 @[expose] public section
 

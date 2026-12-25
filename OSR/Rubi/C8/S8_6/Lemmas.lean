@@ -1,7 +1,7 @@
 module
 
 public import OSR.Heads.IncompleteGamma
-public import OSR.Toolkit.MathlibImports
+import OSR.Toolkit.PowersOfSquares
 
 @[expose] public section
 noncomputable section

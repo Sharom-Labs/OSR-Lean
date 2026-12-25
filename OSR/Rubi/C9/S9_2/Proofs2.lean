@@ -1,9 +1,11 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Rubi.C9.S9_2.Stated2
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.PiecewiseLinear
+public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.ReadsDerivative
+import OSR.Toolkit.LinearCombinationPolynomials
+import OSR.Toolkit.PiecewiseLinear
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 noncomputable section

@@ -1,11 +1,10 @@
 module
 
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.Registry
+public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.C8.S8_10.Stated
-public import OSR.FractionalPower.WithExt
-public import OSR.Toolkit.MathlibImports
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.Stated.Common
+import OSR.Toolkit.PowersOfSquares
 
 @[expose] public section
 noncomputable section

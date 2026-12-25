@@ -1,38 +1,21 @@
 module
 
-public import OSR.Toolkit.IntegerExponents
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.FractionalPower.Functions
-public import OSR.FractionalPower.RealCounterexample
-public import OSR.FractionalPower.Semantics
-public import OSR.FractionalPower.Toolkit
-public import OSR.IntegrationFindings
-public import OSR.IntegrationNum1.Provenance
-public import OSR.Interp
-public import OSR.RecLin
-public import OSR.Registry
-public import OSR.Rewrite
-public import OSR.Rubi.C4.S4.Lemmas
-public import OSR.Rubi.C4.S4_5.Lemmas
 public import OSR.Rubi.C4.S4_5_3_1.Stated
-public import OSR.Rubi.Stated.Common
-public import OSR.Rule
-public import OSR.SymDeriv
-public import OSR.Toolkit.ComplexSquareRoots
-public import OSR.Toolkit.CosecantReduction
-public import OSR.Toolkit.General
-public import OSR.Toolkit.IntegerLiterals
-public import OSR.Toolkit.IntegerPowers
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Secant
-public import OSR.Toolkit.Statements
-public import OSR.Toolkit.Syntax
-public import OSR.Toolkit.TrigReduction
-public import OSR.Toolkit.Trigonometric
-public import OSR.Toolkit.TrigonometricValues
-public import OSR.Toolkit.WeakerConditions
+public import OSR.Toolkit.IntegerExponents
+public import OSR.Toolkit.ReductionFormula
+import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.RealCounterexample
+import OSR.IntegrationFindings
+import OSR.Toolkit.CarriedIntegrand
+import OSR.Toolkit.CosecantReduction
+import OSR.Toolkit.General
+import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.Secant
+import OSR.Toolkit.SubstitutionRule
+import OSR.Toolkit.Syntax
+import OSR.Toolkit.Trigonometric
+import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
 noncomputable section

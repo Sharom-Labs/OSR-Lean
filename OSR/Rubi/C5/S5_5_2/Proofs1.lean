@@ -1,24 +1,17 @@
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
-public import OSR.Calculus
-public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.InverseFunctions
-public import OSR.FractionalPower.RealCounterexample
-public import OSR.FractionalPower.Semantics
-public import OSR.FractionalPower.Toolkit
-public import OSR.Interp
-public import OSR.Registry
-public import OSR.Rubi.C5.S5_5.Lemmas
 public import OSR.Rubi.C5.S5_5_2.Stated
-public import OSR.Rubi.Stated.Common
-public import OSR.Toolkit.AffineSubstitution
-public import OSR.Toolkit.General
-public import OSR.Toolkit.InverseTrigonometric
-public import OSR.Toolkit.LiteralSubstitution
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.ReductionScale
+public import OSR.Toolkit.LinearCombination
+import Mathlib.Data.String.Basic
+import OSR.FractionalPower.RealCounterexample
+import OSR.Rubi.C5.S5_5.Lemmas
+import OSR.Toolkit.AffineSubstitution
+import OSR.Toolkit.General
+import OSR.Toolkit.InverseTrigonometric
+import OSR.Toolkit.LiteralSubstitution
+import OSR.Toolkit.ReductionScale
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

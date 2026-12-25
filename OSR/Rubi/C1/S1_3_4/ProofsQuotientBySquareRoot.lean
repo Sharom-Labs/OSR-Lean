@@ -1,13 +1,12 @@
 module
 
 public import OSR.Rubi.C1.S1_3_4.Stated3
-public import OSR.Toolkit.EvenPolynomials
-public import OSR.Toolkit.ReductionScale
-public import OSR.Toolkit.SquareRootSubstitution
-public import OSR.Toolkit.LinearCombinationPolynomials
-public import OSR.Toolkit.SubstitutionDomain
-public import OSR.Toolkit.LocalSubstitution
 public import OSR.Toolkit.ReductionFormula
+public import OSR.Toolkit.SquareRootCalc
+import OSR.Toolkit.EvenPolynomials
+import OSR.Toolkit.LocalSubstitution
+import OSR.Toolkit.ReductionScale
+import OSR.Toolkit.SquareRootSubstitution
 
 @[expose] public section
 

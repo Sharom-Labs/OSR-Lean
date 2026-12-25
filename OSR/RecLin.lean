@@ -1,6 +1,7 @@
 module
 
-public import OSR.SymDeriv
+public import OSR.Calculus
+import OSR.SymDeriv
 
 @[expose] public section
 

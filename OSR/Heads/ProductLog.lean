@@ -2,7 +2,6 @@ module
 
 public import OSR.HeadSemantics
 public import OSR.ThirdParty.LeanDLMF.LambertWConstruction
-public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 @[expose] public section
 

@@ -1,22 +1,10 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import OSR.Calculus
-public import OSR.IntegrationFindings
-public import OSR.Interp
-public import OSR.Registry
-public import OSR.Rewrite
-public import OSR.Rubi.C4.S4.Lemmas
 public import OSR.Rubi.C4.S4_1_6.Stated
-public import OSR.Rule
-public import OSR.SymDeriv
-public import OSR.Toolkit.ComplexSquareRoots
-public import OSR.Toolkit.FactorReduction
-public import OSR.Toolkit.General
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.MonomialPower
-public import OSR.Toolkit.Statements
-public import OSR.Toolkit.TrigReduction
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.FactorReduction
+import OSR.Toolkit.General
 
 @[expose] public section
 noncomputable section

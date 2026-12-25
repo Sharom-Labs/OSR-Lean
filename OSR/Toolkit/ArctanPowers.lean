@@ -1,7 +1,11 @@
 module
 
-public import OSR.Toolkit.ArctanByParts
-public import OSR.Toolkit.ArctanLogarithm
+public import OSR.FractionalPower.InverseFunctions
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.ArctanByParts
+import OSR.Toolkit.ArctanLogarithm
+import OSR.Toolkit.ReductionFormula
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 

@@ -2,8 +2,8 @@ module
 
 public import OSR.Rubi.C5.S5_3_4.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LocallyConstantRatios
-public import OSR.Toolkit.LocallyConstantSquares
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.LocallyConstantRatios
 
 @[expose] public section
 

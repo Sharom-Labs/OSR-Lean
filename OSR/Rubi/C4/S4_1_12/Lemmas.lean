@@ -1,9 +1,9 @@
 module
 
-public import OSR.IntegrationFindings
-public import OSR.Rule
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.Provenance
+import Mathlib.Order.Filter.Defs
+import Mathlib.Topology.Defs.Basic
+import OSR.Core.Calculus
 
 @[expose] public section
 noncomputable section

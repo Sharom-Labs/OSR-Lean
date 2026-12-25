@@ -1,11 +1,11 @@
 module
 
-public import OSR.Toolkit.BranchCutResult
+public import OSR.Toolkit.BranchCutLogarithm
 public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.LogarithmSubstitution
-public import OSR.Toolkit.LogAbs
 public import OSR.Toolkit.EllipticRoot
-public import OSR.Toolkit.ExponentialRules
+import OSR.Toolkit.ElementaryDerivatives
+import OSR.Toolkit.ExponentialRules
+import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section
 

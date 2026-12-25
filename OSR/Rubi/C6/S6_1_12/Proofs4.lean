@@ -1,23 +1,10 @@
 module
 
-public import OSR.Toolkit.WeakerConditions
-public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Topology.Order.LowerUpperTopology
-public import OSR.Calculus
-public import OSR.Expr
 public import OSR.FractionalPower.Functions
-public import OSR.FractionalPower.Semantics
-public import OSR.FractionalPower.Toolkit
-public import OSR.IntegrationFindings
-public import OSR.IntegrationNum1.Provenance
-public import OSR.Interp
-public import OSR.Registry
-public import OSR.Rubi.C6.S6_1_12.Lemmas
-public import OSR.Rule
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.HyperbolicSine
-public import OSR.Toolkit.IntegerLiterals
-public import OSR.Toolkit.Statements
+import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
 noncomputable section

@@ -1,10 +1,7 @@
 module
 
 public import OSR.Rubi.C7.S7_3_6.Stated3
-public import OSR.Toolkit.InverseHyperbolic
-public import OSR.Toolkit.InverseHyperbolicTangent
 public import OSR.Toolkit.LinearCombinationFunctions
-public import OSR.Toolkit.MathlibImports
 
 @[expose] public section
 noncomputable section

@@ -1,9 +1,10 @@
 module
 
 public import OSR.Rubi.C4.S4_3_10.Stated2
-public import OSR.Toolkit.ExponentialForm
+public import OSR.Toolkit.ImaginaryVariable
 public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.ReductionScale
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.ExponentialForm
 
 @[expose] public section
 

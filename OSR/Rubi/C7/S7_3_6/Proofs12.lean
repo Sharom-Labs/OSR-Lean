@@ -1,8 +1,11 @@
 module
 
 public import OSR.Rubi.C7.S7_3_6.Stated
-public import OSR.Toolkit.ExponentialArctanh
-public import OSR.Toolkit.SubstitutionDomain
+public import OSR.Toolkit.LinearCombinationFunctions
+import OSR.Toolkit.ExponentialArctanh
+import OSR.Toolkit.ExponentialPowerQuadratic
+import OSR.Toolkit.ReductionFormula
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section

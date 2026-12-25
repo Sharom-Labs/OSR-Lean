@@ -1,6 +1,8 @@
 module
 
 public import OSR.Toolkit.ReductionFormula
+import Mathlib.Data.String.Basic
+import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 

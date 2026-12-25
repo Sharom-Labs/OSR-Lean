@@ -1,11 +1,19 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 public import OSR.Rubi.C7.S7_3_2.Proofs
 public import OSR.Rubi.C7.S7_3_4.Stated
-public import OSRTest.Witnesses.InverseTangentSamples
-public import OSR.Rubi.C7.S7_3_7.Proofs1
+public import OSR.Rubi.C7.S7_3_6.Stated
+public import OSR.Rubi.C7.S7_3_7.Stated
+public import OSR.Toolkit.InverseHyperbolicTangent
+public import OSRTest.Witnesses.Applies
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Data.String.Basic
+import Mathlib.Tactic.Linter.Style
+import Mathlib.Tactic.NormNum.RealSqrt
+import OSR.Rubi.C7.S7_3_7.Proofs1
+import OSR.Toolkit.IntegerLiterals
+import OSRTest.Witnesses.InverseTangentSamples
+import OSRTest.Witnesses.SampleValues
 
 @[expose] public section
 noncomputable section

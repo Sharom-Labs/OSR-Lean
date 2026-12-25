@@ -1,8 +1,11 @@
 module
 
+public import OSR.FractionalPower.InverseFunctions
 public import OSR.Toolkit.BranchCuts
 public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.LinearCombination
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.WithExt
 
 @[expose] public section
 

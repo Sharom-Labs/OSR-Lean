@@ -1,10 +1,10 @@
 module
 
-public import OSR.Toolkit.BranchCutPoints
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.ImaginaryVariable
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.BranchCuts
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.ImaginaryVariable
+import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section
 

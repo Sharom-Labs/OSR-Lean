@@ -1,8 +1,10 @@
 module
 
 public import OSR.Heads.Binomial
+public import OSR.Heads.Polynomial
 public import OSR.Heads.Sum
-public import OSR.Toolkit.LinearCombinationPolynomials
+import Mathlib.Algebra.CharZero.Infinite
+import OSR.Toolkit.LinearCombinationPolynomials
 
 @[expose] public section
 

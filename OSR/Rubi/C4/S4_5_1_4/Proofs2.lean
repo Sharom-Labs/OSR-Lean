@@ -2,9 +2,10 @@ module
 
 public import OSR.Rubi.C4.S4_5_1_4.Stated2
 public import OSR.Toolkit.AppellF1Calc
-public import OSR.Toolkit.SubstitutionRule
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.LawsWithHeads
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.Stated.Common
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

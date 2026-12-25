@@ -1,9 +1,11 @@
 module
 
+public import OSR.HeadSemantics
 public import OSR.Rubi.C1.S1_1_2_6.Stated
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.OffCutWeights
-public import OSR.Toolkit.OffLogLaws
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.OffCutWeights
+import OSR.Toolkit.WeightedIntegral
 
 @[expose] public section
 noncomputable section

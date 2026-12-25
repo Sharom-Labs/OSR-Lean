@@ -1,6 +1,8 @@
 module
 
 public import OSRTest.PositivePower
+import Aesop.Frontend.Tactic
+import Aesop.Main
 
 @[expose] public section
 

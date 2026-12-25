@@ -1,7 +1,10 @@
 module
 
-public import OSR.Toolkit.Hypergeometric2F1Calc
-public import OSR.Toolkit.MathlibImports
+public import OSR.HeadSemantics
+public import OSR.Toolkit.Hypergeometric2F1
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.Hypergeometric2F1Calc
 
 @[expose] public section
 

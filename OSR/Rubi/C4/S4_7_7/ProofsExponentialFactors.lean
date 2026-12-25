@@ -1,16 +1,13 @@
 module
 
-public import OSR.Heads.ImaginaryUnit
-public import OSR.Toolkit.ImaginaryLogarithmFactor
 public import OSR.Rubi.C4.S4_7_7.StatedExponentialFactors
-public import OSR.Toolkit.AddedTerm
-public import OSR.Toolkit.BranchCutPoints
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.EllipticPiFactor
-public import OSR.Toolkit.ImaginaryVariable
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Statements
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.AddedTerm
+import OSR.Toolkit.EllipticPiFactor
+import OSR.Toolkit.ErrorIntegrals
+import OSR.Toolkit.ImaginaryLogarithmFactor
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 

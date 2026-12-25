@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rewrite
+public import OSR.Core.Rewrite
+import OSR.Rewrite
 
 @[expose] public section
 

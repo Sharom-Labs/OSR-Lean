@@ -1,6 +1,7 @@
 module
 
-public import OSR.Toolkit.ArctanhByParts
+public import OSR.FractionalPower.InverseFunctions
+import OSR.Toolkit.ArctanhByParts
 
 @[expose] public section
 

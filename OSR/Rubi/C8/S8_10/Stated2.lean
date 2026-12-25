@@ -1,10 +1,10 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Heads.BesselJ
 public import OSR.Heads.Gamma
 public import OSR.Heads.HypergeometricPFQ
-public import OSR.Rubi.Stated.Common
+public import OSR.IntegrationNum1.Provenance
+import OSR.Rubi.Stated.Common
 
 @[expose] public section
 

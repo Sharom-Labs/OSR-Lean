@@ -1,12 +1,10 @@
 module
 
-public import OSR.FractionalPower.WithExt
 public import OSR.Toolkit.BranchCutLogarithm
 public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LocallyConstantSubstitution
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.PowerSubstitution
-public import OSR.Toolkit.ReductionDerivative
+public import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.PowerSubstitution
+import OSR.Toolkit.ReductionDerivative
 
 @[expose] public section
 

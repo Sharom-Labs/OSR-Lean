@@ -1,9 +1,11 @@
 module
 
 public import OSR.Rubi.C1.S1_3_2.Stated2
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.PolynomialFactors
+import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.LinearCombinationPolynomials
+import OSR.Toolkit.LocallyConstantPowers
+import OSR.Toolkit.PolynomialFactors
+import OSR.Toolkit.PolynomialReduction
 
 @[expose] public section
 noncomputable section

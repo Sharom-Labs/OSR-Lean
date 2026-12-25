@@ -1,6 +1,7 @@
 module
 
-public import OSR.Toolkit.LocallyConstantSlope
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.LocallyConstantSlope
 
 @[expose] public section
 

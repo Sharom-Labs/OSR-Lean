@@ -1,13 +1,13 @@
 module
 
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.Registry
+public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.C5.S5_3_7.Stated2
-public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.ReductionDerivative
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.LawsWithHeads
+import Mathlib.Data.String.Basic
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 noncomputable section

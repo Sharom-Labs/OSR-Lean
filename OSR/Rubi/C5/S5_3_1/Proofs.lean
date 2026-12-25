@@ -1,34 +1,12 @@
 module
 
-public import OSR.Toolkit.WeakerConditions
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
-public import Mathlib.Basic.Real.Sign
-public import Mathlib.Topology.Order.LowerUpperTopology
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.FractionalPower.Functions
-public import OSR.FractionalPower.InverseFunctions
-public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
-public import OSR.IntegrationFindings
-public import OSR.IntegrationNum1.Provenance
-public import OSR.Interp
-public import OSR.Registry
-public import OSR.Rewrite
-public import OSR.Rubi.C5.S5_3.Lemmas
 public import OSR.Rubi.C5.S5_3_1.Stated
-public import OSR.Rubi.Stated.Common
-public import OSR.Rule
-public import OSR.SymDeriv
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ComplexSquareRoots
-public import OSR.Toolkit.General
-public import OSR.Toolkit.IntegerLiterals
-public import OSR.Toolkit.IntegerPowers
-public import OSR.Toolkit.InverseTangent
-public import OSR.Toolkit.Statements
+import Mathlib.Tactic.Linter.Style
+import OSR.IntegrationFindings
+import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.InverseTangent
+import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
 noncomputable section

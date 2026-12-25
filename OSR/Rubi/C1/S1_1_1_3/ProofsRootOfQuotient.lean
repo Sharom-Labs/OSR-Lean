@@ -1,10 +1,11 @@
 module
 
 public import OSR.Rubi.C1.S1_1_1_3.Stated2
-public import OSR.Toolkit.LocalSubstitution
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.RootSubstitution
-public import OSR.Toolkit.ExponentialRules
-public import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.ExponentialRules
+import OSR.Toolkit.LocalSubstitution
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 

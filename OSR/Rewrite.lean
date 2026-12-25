@@ -2,6 +2,7 @@ module
 
 public import OSR.Core.Rewrite
 public import OSR.Rule
+import Mathlib.Data.String.Basic
 
 @[expose] public section
 

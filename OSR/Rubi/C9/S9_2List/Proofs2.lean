@@ -1,7 +1,11 @@
 module
 
 public import OSR.Rubi.C9.S9_2List.Stated
-public import OSR.Toolkit.SubstitutionDomain
+public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.ReadsDerivative
+import OSR.Toolkit.ReductionDerivative
+import OSR.Toolkit.ReductionFormula
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section

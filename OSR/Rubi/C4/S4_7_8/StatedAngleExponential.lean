@@ -1,11 +1,9 @@
 module
 
 public import OSR.Heads.ImaginaryUnit
-public import OSR.HeadSemantics
-public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
-public import OSR.Rubi.Stated.Common
-public import OSR.Toolkit.Statements
+import OSR.IntegrationFindings
+import OSR.Rubi.Stated.Common
 
 @[expose] public section
 

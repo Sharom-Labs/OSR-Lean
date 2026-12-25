@@ -1,6 +1,9 @@
 module
 
-public import OSR.Toolkit.LocalFactor
+public import OSR.Toolkit.TrigSubstitution
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import OSR.FractionalPower.Functions
+import OSR.Toolkit.LocalFactor
 
 @[expose] public section
 

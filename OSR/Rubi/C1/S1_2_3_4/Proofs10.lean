@@ -1,11 +1,8 @@
 module
 
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.Registry
 public import OSR.Rubi.C1.S1_2_3_4.Stated4
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.HeadFree
+import OSR.Toolkit.HeadFree
+import OSR.Toolkit.RealRule
 
 @[expose] public section
 noncomputable section

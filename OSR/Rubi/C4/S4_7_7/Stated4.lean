@@ -1,9 +1,9 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Heads.Hypergeometric2F1
 public import OSR.Heads.ImaginaryUnit
-public import OSR.Rubi.Stated.Common
+public import OSR.IntegrationNum1.Provenance
+import OSR.Rubi.Stated.Common
 
 @[expose] public section
 

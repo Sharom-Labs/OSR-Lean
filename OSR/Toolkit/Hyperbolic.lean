@@ -1,12 +1,6 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Topology.Order.LowerUpperTopology
 public import OSR.FractionalPower.Functions
-public import OSR.IntegrationNum1.Provenance
-public import OSR.RecLin
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.TrinomialSupport
 
 @[expose] public section
 noncomputable section

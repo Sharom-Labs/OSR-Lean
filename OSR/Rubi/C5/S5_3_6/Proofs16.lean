@@ -1,12 +1,17 @@
 module
 
-public import OSR.Rubi.C5.S5_3_6.Stated
 public import OSR.Rubi.C5.S5_3_6.Stated2
-public import OSR.Toolkit.ConjugatePowers
-public import OSR.Toolkit.LocallyConstantOffCut
-public import OSR.Toolkit.LocallyConstantPowers
 public import OSR.Toolkit.LocallyConstantScale
-public import OSR.Toolkit.ExponentialPowerQuadratic
+import OSR.Toolkit.BranchCutConstants
+import OSR.Toolkit.ConjugatePowers
+import OSR.Toolkit.CutResultLaws
+import OSR.Toolkit.ErrorIntegrals
+import OSR.Toolkit.ExponentialPowerQuadratic
+import OSR.Toolkit.LocallyConstantOffCut
+import OSR.Toolkit.LocallyConstantPowers
+import OSR.Toolkit.ReciprocalQuadratic
+import OSR.Toolkit.ReductionTwoIntegrals
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 

@@ -1,9 +1,10 @@
 module
 
-public import OSR.Toolkit.LocalSubstitution
-public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LocallyConstantFactor
-public import OSR.Toolkit.AbsoluteFactors
+public import OSR.Toolkit.LinearCombinationNear
+public import OSR.Toolkit.PowerIdentities
+import OSR.Toolkit.LocalSubstitution
+import OSR.Toolkit.LocallyConstantOffCut
+import OSR.Toolkit.ReciprocalSubstitution
 
 @[expose] public section
 

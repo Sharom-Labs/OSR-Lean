@@ -1,8 +1,9 @@
 module
 
-public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.EllipticRoot
-public import OSR.Toolkit.MathlibImports
+public import OSR.HeadSemantics
+import Mathlib.Tactic.Linter.Style
+import OSR.Toolkit.EllipticRoot
+import OSR.Toolkit.LinearCombination
 
 @[expose] public section
 

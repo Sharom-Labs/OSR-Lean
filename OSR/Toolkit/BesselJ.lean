@@ -1,9 +1,7 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Bessel
-public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-public import Mathlib.Analysis.Complex.RealDeriv
-public import OSR.Toolkit.EntireHypergeometric
+import OSR.Toolkit.EntireHypergeometric
 
 @[expose] public section
 

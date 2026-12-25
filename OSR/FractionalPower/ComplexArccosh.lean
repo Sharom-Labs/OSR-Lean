@@ -1,6 +1,7 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+import OSR.SymDeriv
 
 @[expose] public section
 

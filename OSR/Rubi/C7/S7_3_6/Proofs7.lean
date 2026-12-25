@@ -1,7 +1,8 @@
 module
 
-public import OSR.Rubi.C7.S7_3_6.Proofs2
-public import OSR.Toolkit.RealRule
+public import OSR.Rubi.C7.S7_3_6.Stated
+import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.RealRule
 
 @[expose] public section
 noncomputable section

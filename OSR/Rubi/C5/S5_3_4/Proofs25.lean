@@ -1,11 +1,11 @@
 module
 
+public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.C5.S5_3_4.Stated
-public import OSR.Toolkit.BranchCutConstants
-public import OSR.Toolkit.FactorSlope
-public import OSR.Toolkit.InverseTangentValues
-public import OSR.Toolkit.ReciprocalQuadratic
-public import OSR.Toolkit.SubstitutionDomain
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.BranchCutConstants
+import OSR.Toolkit.ReciprocalQuadratic
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section

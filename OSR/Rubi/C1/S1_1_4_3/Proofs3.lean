@@ -1,7 +1,8 @@
 module
 
 public import OSR.Rubi.C1.S1_1_4_3.Stated2
-public import OSR.Toolkit.LocallyConstantFactor
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.LocallyConstantFactor
 
 @[expose] public section
 

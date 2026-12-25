@@ -1,8 +1,9 @@
 module
 
-public import OSR.Toolkit.BranchCutResult
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.WeightedIntegral
+public import OSR.Toolkit.BranchCutLogarithm
+import Mathlib.Analysis.Complex.CauchyIntegral
+import OSR.Toolkit.BranchCutResult
+import OSR.Toolkit.Nonconstant
 
 @[expose] public section
 

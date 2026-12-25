@@ -1,19 +1,12 @@
 module
 
-public import OSR.Toolkit.PowerIdentities
-public import OSR.Toolkit.SubstitutionDomain
-public import OSR.Toolkit.RealRule
-public import OSR.Toolkit.LocallyConstantQuotients
-public import OSR.Toolkit.LocallyConstantRatios
-public import OSR.Toolkit.LocallyConstantFactor
-public import OSR.Toolkit.ExcludedPoints
-public import OSR.Toolkit.AbsoluteFactors
-public import OSR.Toolkit.RealRootSigns
 public import OSR.Toolkit.LinearCombinationNear
-public import OSR.Toolkit.DerivedSubstitution
-public import OSR.Toolkit.ReciprocalSubstitution
-public import OSR.Toolkit.SubstitutionPowers
-public import OSR.Toolkit.LocalFactor
+public import OSR.Toolkit.PowerIdentities
+import OSR.Toolkit.AbsoluteFactors
+import OSR.Toolkit.InverseTangentSubstitution
+import OSR.Toolkit.LocalFactor
+import OSR.Toolkit.LocallyConstantScale
+import OSR.Toolkit.ReciprocalSubstitution
 
 @[expose] public section
 

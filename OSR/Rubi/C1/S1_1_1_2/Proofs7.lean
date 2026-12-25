@@ -2,7 +2,7 @@ module
 
 public import OSR.Rubi.C1.S1_1_1_2.Stated3
 public import OSR.Toolkit.Hypergeometric2F1Calc
-public import OSR.Toolkit.MathlibImports
+import OSR.FractionalPower.WithExt
 
 @[expose] public section
 noncomputable section

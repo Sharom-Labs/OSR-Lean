@@ -1,13 +1,8 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import OSR.Calculus
-public import OSR.FractionalPower.Functions
-public import OSR.Rubi.Stated.Common
-public import OSR.Rule
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.BinomialProducts
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import OSR.Toolkit.Provenance
+import OSR.Toolkit.BinomialProducts
 
 @[expose] public section
 noncomputable section

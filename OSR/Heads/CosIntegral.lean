@@ -1,8 +1,9 @@
 module
 
+public import Mathlib.NumberTheory.Harmonic.EulerMascheroni
 public import OSR.HeadSemantics
 public import OSR.Toolkit.SlopeIntegral
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 
 @[expose] public section
 

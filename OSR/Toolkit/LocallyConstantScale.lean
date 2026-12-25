@@ -1,6 +1,9 @@
 module
 
 public import OSR.Toolkit.LocallyConstantFactor
+import Mathlib.Data.String.Basic
+import Mathlib.Tactic.Linter.Style
+import OSR.Toolkit.LogarithmicDerivative
 
 @[expose] public section
 

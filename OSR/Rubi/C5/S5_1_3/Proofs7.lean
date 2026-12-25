@@ -1,10 +1,12 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Rubi.C5.S5_1_3.Stated
 public import OSR.Toolkit.CutResultLaws
-public import OSR.Toolkit.Nonconstant
-public import OSR.Toolkit.ReciprocalQuadratic
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.LogAbs
+import OSR.Toolkit.Nonconstant
+import OSR.Toolkit.ReciprocalQuadratic
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section

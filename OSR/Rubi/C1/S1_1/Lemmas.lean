@@ -1,21 +1,9 @@
 module
 
-public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import OSR.Calculus
-public import OSR.FractionalPower.Functions
-public import OSR.FractionalPower.HalfPowers
-public import OSR.FractionalPower.InverseFunctions
-public import OSR.FractionalPower.Toolkit
-public import OSR.IntegrationFindings
-public import OSR.IntegrationNum1.Provenance
-public import OSR.Interp
-public import OSR.Rubi.Stated.Common
-public import OSR.Rule
-public import OSR.SymDeriv
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.BinomialProducts
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
 public import OSR.Toolkit.Provenance
+import OSR.Core.FractionalEntry
+import OSR.SymDeriv
 
 @[expose] public section
 noncomputable section

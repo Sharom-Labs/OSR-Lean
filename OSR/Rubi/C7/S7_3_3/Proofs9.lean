@@ -1,13 +1,20 @@
 module
 
+public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.C7.S7_3_3.Stated3
-public import OSR.Toolkit.ArctanhParts
-public import OSR.Toolkit.BranchCutPolyLog
-public import OSR.Toolkit.BranchCutResult
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.EllipticPiComplex
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.PolyLogShifted
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.Toolkit.ArctanhParts
+import OSR.Toolkit.BranchCutPolyLog
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.CutResultLaws
+import OSR.Toolkit.EllipticPiComplex
+import OSR.Toolkit.InverseTangentSubstitution
+import OSR.Toolkit.LogAbs
+import OSR.Toolkit.Nonconstant
+import OSR.Toolkit.RePolyLogArctanh
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section

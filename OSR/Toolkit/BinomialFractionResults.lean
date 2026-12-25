@@ -1,7 +1,8 @@
 module
 
-public import OSR.Toolkit.BinomialFractionSums
+public import OSR.Toolkit.BinomialPartialFractions
 public import OSR.Toolkit.LinearCombinationPolynomials
+import OSR.Toolkit.BinomialFractionSums
 
 @[expose] public section
 

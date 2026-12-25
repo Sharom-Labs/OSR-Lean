@@ -1,20 +1,12 @@
 module
 
-public import OSR.HeadSemantics
-public import OSR.Heads.CosIntegral
-public import OSR.Heads.CoshIntegral
-public import OSR.Heads.ImaginaryUnit
-public import OSR.Heads.SinIntegral
-public import OSR.Heads.SinhIntegral
 public import OSR.Rubi.C4.S4_1_10.StatedOffCutIntegralFunctions
-public import OSR.Rubi.C8.S8_4.Lemmas
-public import OSR.Rubi.C8.S8_5.Lemmas
-public import OSR.Toolkit.BranchCutLogarithm
-public import OSR.Toolkit.ErrorIntegrals
-public import OSR.Toolkit.IntegralFunctionsAffine
-public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LocallyConstantSlope
-public import OSR.Toolkit.Statements
+import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.C8.S8_4.Lemmas
+import OSR.Rubi.C8.S8_5.Lemmas
+import OSR.Toolkit.ErrorIntegrals
+import OSR.Toolkit.LocallyConstantBases
 
 @[expose] public section
 

@@ -1,9 +1,8 @@
 module
 
 public import OSR.HeadSemantics
-public import OSR.Calculus
-public import OSR.Rubi.Stated.Common
 public import OSR.Toolkit.Statements
+import OSR.Toolkit.PowersOfSquares
 
 @[expose] public section
 

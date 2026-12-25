@@ -1,10 +1,9 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Heads.ExpIntegralE
-public import OSR.Heads.ExpIntegralEi
 public import OSR.Heads.LogIntegral
-public import OSR.Rubi.Stated.Common
+public import OSR.IntegrationNum1.Provenance
+import OSR.Rubi.Stated.Common
 
 @[expose] public section
 

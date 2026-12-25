@@ -1,6 +1,6 @@
 module
 
-public import OSR.Toolkit.LocallyConstantTrigonometric
+public import OSR.Toolkit.BranchCuts
 
 @[expose] public section
 

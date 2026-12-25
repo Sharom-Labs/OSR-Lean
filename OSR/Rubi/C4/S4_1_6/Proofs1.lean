@@ -1,46 +1,30 @@
 module
 
-public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Topology.Order.LowerUpperTopology
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.FractionalPower.Functions
-public import OSR.FractionalPower.RealCounterexample
-public import OSR.FractionalPower.Semantics
-public import OSR.FractionalPower.Toolkit
-public import OSR.HeadSemantics
-public import OSR.IntegrationFindings
-public import OSR.IntegrationNum1.Provenance
-public import OSR.Interp
-public import OSR.Registry
-public import OSR.Rewrite
-public import OSR.Rubi.C4.S4.Lemmas
-public import OSR.Rubi.C4.S4_1.Lemmas
+public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.C4.S4_1_6.Lemmas
-public import OSR.Rubi.C4.S4_1_6.Lemmas.CosineSineSum
-public import OSR.Rubi.C4.S4_1_6.Proofs2
 public import OSR.Rubi.C4.S4_1_6.Stated
-public import OSR.Rubi.Stated.Common
-public import OSR.Rule
-public import OSR.SymDeriv
-public import OSR.Toolkit.BranchCutOpenMap
-public import OSR.Toolkit.ComplexSquareRoots
-public import OSR.Toolkit.CutResultLaws
-public import OSR.Toolkit.EllipticPiFactor
-public import OSR.Toolkit.EllipticRoot
-public import OSR.Toolkit.ExcludedPoints
-public import OSR.Toolkit.General
-public import OSR.Toolkit.IntegerLiterals
-public import OSR.Toolkit.IntegerPowers
-public import OSR.Toolkit.LocallyConstantSums
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Sine
-public import OSR.Toolkit.Statements
-public import OSR.Toolkit.Syntax
-public import OSR.Toolkit.TrigReduction
-public import OSR.Toolkit.TrigonometricValues
-public import OSR.Toolkit.WeakerConditions
+public import OSR.Toolkit.LinearCombination
+import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.RealCounterexample
+import OSR.IntegrationFindings
+import OSR.Rubi.C4.S4_1_6.Lemmas.CosineSineSum
+import OSR.Rubi.C4.S4_1_6.Proofs2
+import OSR.Toolkit.BranchCutOpenMap
+import OSR.Toolkit.EllipticPiFactor
+import OSR.Toolkit.EllipticRoot
+import OSR.Toolkit.ExcludedPoints
+import OSR.Toolkit.General
+import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.InverseTangentSubstitution
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.LocallyConstantSums
+import OSR.Toolkit.LogAbs
+import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.Syntax
+import OSR.Toolkit.TrigReduction
+import OSR.Toolkit.TrigonometricValues
+import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
 noncomputable section

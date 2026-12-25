@@ -1,14 +1,11 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
-public import OSR.FractionalPower.InverseFunctions
-public import OSR.IntegrationFindings
-public import OSR.IntegrationNum1.Provenance
-public import OSR.Interp
-public import OSR.Rubi.Stated.Common
-public import OSR.SymDeriv
-public import OSR.Toolkit.MathlibImports
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import Mathlib.Topology.Algebra.Module.ModuleTopology
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+import OSR.Core.Calculus
 
 @[expose] public section
 noncomputable section

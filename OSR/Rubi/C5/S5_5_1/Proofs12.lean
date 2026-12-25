@@ -1,12 +1,15 @@
 module
 
 public import OSR.Rubi.C5.S5_5_1.Stated2
-public import OSR.Toolkit.ArctanPowers
-public import OSR.Toolkit.BranchCutConstants
-public import OSR.Toolkit.CutResultSeveral
-public import OSR.Toolkit.InverseSecantSubstitution
-public import OSR.Toolkit.VariesQuadratic
-public import OSR.Toolkit.WeightedInverseFunction
+public import OSR.Toolkit.BranchCuts
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.CutResultSeveral
+import OSR.Toolkit.ErrorIntegrals
+import OSR.Toolkit.InverseSecantSubstitution
+import OSR.Toolkit.InverseTangentSubstitution
+import OSR.Toolkit.ReductionFormula
+import OSR.Toolkit.VariesQuadratic
 
 @[expose] public section
 noncomputable section

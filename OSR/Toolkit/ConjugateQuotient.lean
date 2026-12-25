@@ -1,6 +1,8 @@
 module
 
-public import OSR.Toolkit.ConjugatePowers
+public import OSR.Toolkit.PowerIdentities
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import OSR.Toolkit.ConjugatePowers
 
 @[expose] public section
 

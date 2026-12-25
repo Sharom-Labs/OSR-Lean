@@ -1,10 +1,12 @@
 module
 
-public import OSR.HeadSemantics
+public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.C5.S5_1_2.Stated
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.SubstitutionBoundaryTerm
-public import OSR.Toolkit.WeightedInverseFunction
+public import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.BranchCutConstants
+import OSR.Toolkit.InverseSecantSubstitution
+import OSR.Toolkit.ReductionFormula
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

@@ -1,24 +1,14 @@
 module
 
-public import OSR.Toolkit.WeakerConditions
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.FractionalPower.Semantics
-public import OSR.FractionalPower.Toolkit
-public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
-public import OSR.Interp
-public import OSR.Registry
 public import OSR.Rubi.C1.S1.Lemmas
 public import OSR.Rubi.C1.S1_2_3_5.Stated
-public import OSR.Rule
-public import OSR.Toolkit.MathlibImports
-public import OSR.TrinomialPrimitive
-public import OSR.Toolkit.Algebraic
-public import OSR.Toolkit.IntegerLiterals
-public import OSR.Toolkit.IntegerPowers
-public import OSR.Toolkit.TrinomialProducts
+import OSR.IntegrationFindings
+import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.TrinomialProducts
+import OSR.Toolkit.WeakerConditions
+import OSR.TrinomialPrimitive
 
 @[expose] public section
 noncomputable section

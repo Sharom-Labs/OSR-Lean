@@ -2,11 +2,12 @@ module
 
 public import OSR.Rubi.C3.S3_2_1.Stated
 public import OSR.Rubi.C3.S3_2_1.Stated2
-public import OSR.Toolkit.BranchCutResult
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.EllipticPiFactor
-public import OSR.Toolkit.LogarithmRatios
-public import OSR.Toolkit.OffLogLaws
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.BranchCutResult
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.LogAbs
+import OSR.Toolkit.LogarithmParts
+import OSR.Toolkit.LogarithmRatios
 
 @[expose] public section
 noncomputable section

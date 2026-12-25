@@ -1,10 +1,10 @@
 module
 
-public import OSR.Heads.Polynomial
 public import OSR.Heads.Identity
 public import OSR.Heads.ImaginaryUnit
-
-meta import OSR.Rewrite
+public import OSR.Heads.Polynomial
+import Mathlib.Data.String.Basic
+import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 

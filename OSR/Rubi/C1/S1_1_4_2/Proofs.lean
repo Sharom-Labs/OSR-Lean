@@ -1,21 +1,10 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import OSR.Calculus
-public import OSR.IntegrationFindings
-public import OSR.Interp
-public import OSR.Registry
-public import OSR.Rewrite
 public import OSR.Rubi.C1.S1_1_4_2.Stated
-public import OSR.Rule
-public import OSR.SymDeriv
-public import OSR.Toolkit.CarriedIntegrand
-public import OSR.Toolkit.ComplexSquareRoots
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.PowerSuccSubstitution
-public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.ReductionScale
-public import OSR.Toolkit.Statements
+import Mathlib.Data.String.Basic
+import OSR.SymDeriv
+import OSR.Toolkit.PowerSuccSubstitution
 
 @[expose] public section
 noncomputable section

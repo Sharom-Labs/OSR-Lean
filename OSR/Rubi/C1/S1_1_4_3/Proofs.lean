@@ -1,10 +1,9 @@
 module
 
 public import OSR.Rubi.C1.S1_1_4_3.Stated
-public import OSR.Toolkit.CarriedIntegrand
-public import OSR.Toolkit.PowerSuccSubstitution
-public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.ReductionScale
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.PowerSuccSubstitution
 
 @[expose] public section
 noncomputable section

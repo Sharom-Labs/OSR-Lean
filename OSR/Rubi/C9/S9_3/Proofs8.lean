@@ -1,15 +1,12 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Rubi.C9.S9_3.Stated5
-public import OSR.Toolkit.LinearCombinationHalves
-public import OSR.Toolkit.LinearCombinationRoots
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.LinearCombinationPowerFactor
-public import OSR.Toolkit.Nonconstant
-public import OSR.Toolkit.LogarithmicDerivative
-public import OSR.Toolkit.EvenPower
-public import OSR.Toolkit.BranchCuts
+public import OSR.Toolkit.LinearCombinationPolynomials
+import OSR.Toolkit.BranchCuts
+import OSR.Toolkit.EvenPower
+import OSR.Toolkit.LinearCombinationPowerFactor
+import OSR.Toolkit.LogarithmicDerivative
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

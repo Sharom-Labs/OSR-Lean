@@ -4,11 +4,8 @@ public import OSR.Heads.Nonconstant
 public import OSR.Toolkit.BranchCutLogarithm
 public import OSR.Toolkit.ReductionDerivative
 public import OSR.Toolkit.ReductionFormula
-public import Mathlib.Analysis.Complex.CauchyIntegral
-public import Mathlib.Analysis.Complex.OpenMapping
-public import Mathlib.Analysis.Analytic.IsolatedZeros
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.LawsWithHeads
+import Mathlib.Analysis.Complex.OpenMapping
+import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section
 

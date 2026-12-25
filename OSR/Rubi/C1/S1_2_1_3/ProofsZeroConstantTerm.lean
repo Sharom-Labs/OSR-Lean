@@ -1,11 +1,8 @@
 module
 
-public import OSR.Rubi.C1.S1_2_1_3.Stated
-public import OSR.Toolkit.AbsoluteFactors
-public import OSR.Toolkit.MonomialPower
-public import OSR.Toolkit.ReductionExponent
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.ReductionScale
+public import OSR.Rubi.Stated.Common
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.AbsoluteFactors
 
 @[expose] public section
 

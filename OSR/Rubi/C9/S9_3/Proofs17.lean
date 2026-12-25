@@ -1,9 +1,14 @@
 module
 
+public import OSR.Heads.Comparison
+public import OSR.Heads.Nonconstant
 public import OSR.Rubi.C9.S9_3.Stated4
-public import OSR.Toolkit.FactorSlope
-public import OSR.Toolkit.LogAbs
-public import OSR.Toolkit.Nonconstant
+import OSR.Toolkit.FactorSlope
+import OSR.Toolkit.LogAbs
+import OSR.Toolkit.LogarithmicDerivative
+import OSR.Toolkit.Nonconstant
+import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.SubstitutionPowers
 
 @[expose] public section
 noncomputable section

@@ -1,7 +1,10 @@
 module
 
 public import OSR.Rubi.C9.S9_3.Stated4
-public import OSR.Toolkit.SubstitutionPowers
+public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.ReadsDerivative
+import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.SubstitutionPowers
 
 @[expose] public section
 noncomputable section

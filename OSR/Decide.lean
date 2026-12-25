@@ -1,8 +1,8 @@
 module
 
 public import OSR.Core.Decide
-import all OSR.Core.Decide
 public import OSR.Rewrite
+import all OSR.Core.Decide
 
 @[expose] public section
 

@@ -1,14 +1,15 @@
 module
 
-public import OSR.Toolkit.BranchCutLogarithm
-public import OSR.Toolkit.BranchCutShapes
 public import OSR.Rubi.C3.S3_1_5.Stated3
-public import OSR.Toolkit.ExcludedArguments
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.PolyLog
-public import OSR.Toolkit.PowerSubstitution
-public import OSR.Toolkit.BranchCutPolyLog
-public import OSR.Toolkit.ElementaryDerivatives
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.Stated.Common
+import OSR.Toolkit.BranchCutPolyLog
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.ElementaryDerivatives
+import OSR.Toolkit.ExcludedArguments
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.PowerSubstitution
 
 @[expose] public section
 noncomputable section

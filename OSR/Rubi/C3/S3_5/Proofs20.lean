@@ -1,13 +1,13 @@
 module
 
 public import OSR.Rubi.C3.S3_5.Stated
-public import OSR.Toolkit.BranchCutDirect
-public import OSR.Toolkit.BranchCutResult
-public import OSR.Toolkit.LogarithmRatios
-public import OSR.Toolkit.OffLogLaws
+public import OSR.Toolkit.BranchCutLogarithm
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.SquareRootCalc
-public import OSR.Toolkit.SubstitutionRule
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.BranchCutResult
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.OffLogLaws
 
 @[expose] public section
 noncomputable section

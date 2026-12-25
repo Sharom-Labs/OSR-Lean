@@ -1,12 +1,14 @@
 module
 
 public import OSR.Rubi.C3.S3_5.Stated5
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.BranchCutSubstitution
-public import OSR.Toolkit.LogarithmRatios
-public import OSR.Toolkit.OffLogLaws
-public import OSR.Toolkit.SubstitutionPowers
-public import OSR.Toolkit.SubstitutionRule
+public import OSR.Toolkit.LinearCombination
+import Mathlib.Data.String.Basic
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.BranchCutSubstitution
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.LogarithmRatios
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

@@ -1,7 +1,7 @@
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-public import OSR.Calculus
+public import OSR.Interp
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 @[expose] public section
 

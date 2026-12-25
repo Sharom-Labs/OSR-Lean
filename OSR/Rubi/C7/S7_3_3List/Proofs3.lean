@@ -1,12 +1,14 @@
 module
 
 public import OSR.Rubi.C7.S7_3_3List.StatedLocallyConstantFactor
-public import OSR.Toolkit.ConjugatePowers
-public import OSR.Toolkit.ExponentialPowerQuadratic
-public import OSR.Toolkit.LocallyConstantPowers
-public import OSR.Toolkit.LogarithmSlopes
-public import OSR.Toolkit.ReciprocalQuadratic
-public import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.ConjugatePowers
+import OSR.Toolkit.ExponentialPowerQuadratic
+import OSR.Toolkit.LocallyConstantPowers
+import OSR.Toolkit.LogAbs
+import OSR.Toolkit.LogarithmSlopes
+import OSR.Toolkit.ReciprocalQuadratic
+import OSR.Toolkit.ReductionTwoIntegrals
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section

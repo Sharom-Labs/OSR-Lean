@@ -1,7 +1,5 @@
 module
 
-public import OSR.FractionalPower.WithExt
-public import OSR.FractionalPower.Functions
 public import OSR.Heads.Atan2
 
 @[expose] public section

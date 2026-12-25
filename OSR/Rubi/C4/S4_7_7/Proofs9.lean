@@ -1,7 +1,11 @@
 module
 
-public import OSR.Rubi.C4.S4_7_7.Proofs1
-public import OSR.Rubi.C4.S4_7_7.Proofs2
+public import OSR.Rubi.C4.S4_7_7.Stated
+public import OSR.Toolkit.ExponentialBase
+public import OSR.Toolkit.ReductionFormula
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.ReductionExponent
+import OSR.Toolkit.TrigReduction
 
 @[expose] public section
 noncomputable section

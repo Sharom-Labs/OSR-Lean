@@ -1,6 +1,6 @@
 module
 
-public import OSR.Toolkit.MathlibImports
+public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.HeadSemantics
 

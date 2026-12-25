@@ -1,7 +1,10 @@
 module
 
 public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.SubstitutionOpenMap
+public import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.ConstantFactor
+import OSR.Toolkit.InverseTangentSubstitution
+import OSR.Toolkit.PowerWeight
 
 @[expose] public section
 

@@ -1,14 +1,14 @@
 module
 
+public import OSR.Rubi.C4.S4_5_2_1.Stated2
 public import OSR.Rubi.C4.S4_5_2_1.StatedNestedPower
-public import OSR.Toolkit.FactorReduction
 public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LocallyConstantTrigonometric
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.MonomialPower
-public import OSR.Toolkit.ReductionScale
-public import OSR.Toolkit.SubstitutionRule
-public import OSR.Toolkit.TrigReduction
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.FactorReduction
+import OSR.Toolkit.LocallyConstantTrigonometric
+import OSR.Toolkit.ReductionScale
+import OSR.Toolkit.TrigReduction
 
 @[expose] public section
 

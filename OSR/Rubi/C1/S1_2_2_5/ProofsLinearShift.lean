@@ -1,10 +1,10 @@
 module
 
 public import OSR.Rubi.C1.S1_2_2_5.Stated2
-public import OSR.Toolkit.QuarticPolynomials
-public import OSR.Toolkit.LinearCombinationPolynomials
-public import OSR.Toolkit.ReciprocalPowers
-public import OSR.Toolkit.SubstitutionDomain
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.QuarticPolynomials
+import OSR.Toolkit.ReciprocalPowers
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 

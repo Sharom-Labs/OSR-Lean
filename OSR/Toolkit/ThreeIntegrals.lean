@@ -1,6 +1,8 @@
 module
 
-public import OSR.Toolkit.SharedIntegrals
+public import OSR.Toolkit.ReductionFormula
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.SharedIntegrals
 
 @[expose] public section
 

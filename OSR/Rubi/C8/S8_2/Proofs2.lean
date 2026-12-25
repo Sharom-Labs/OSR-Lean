@@ -1,11 +1,8 @@
 module
 
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.Registry
 public import OSR.Rubi.C8.S8_2.Stated
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.SubstitutionRule
+import OSR.Rubi.Stated.Common
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

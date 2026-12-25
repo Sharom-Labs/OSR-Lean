@@ -1,7 +1,13 @@
 module
 
-public import OSR.Rubi.C5.S5_3_4.Proofs33
-public import OSR.Toolkit.LogAbs
+public import OSR.Rubi.C5.S5_3_4.Stated
+import OSR.Rubi.C5.S5_3_4.Proofs29
+import OSR.Rubi.C5.S5_3_4.Proofs33
+import OSR.Toolkit.CutResultLaws
+import OSR.Toolkit.LogAbs
+import OSR.Toolkit.ReductionFormula
+import OSR.Toolkit.ReductionTwoIntegrals
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section

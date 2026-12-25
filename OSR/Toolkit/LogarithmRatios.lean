@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.Functions
 public import OSR.Toolkit.BranchCuts
-public import OSR.Toolkit.LogarithmParts
-public import OSR.Toolkit.PowerWeight
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.ExponentialRules
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 

@@ -1,12 +1,13 @@
 module
 
+public import OSR.FractionalPower.Functions
 public import OSR.Rubi.C6.S6_7_8.Stated
-public import OSR.FractionalPower.WithExt
-public import OSR.Toolkit.BranchCutLogarithm
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.LogAbs
-public import OSR.Toolkit.MathlibImports
+import Mathlib.Analysis.Calculus.Deriv.Abs
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.LogAbs
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

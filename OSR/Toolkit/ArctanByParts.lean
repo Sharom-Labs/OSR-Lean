@@ -1,8 +1,8 @@
 module
 
-public import OSR.Toolkit.CutResultLaws
-public import OSR.Toolkit.Nonconstant
-public import OSR.Toolkit.ReductionTwoIntegrals
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.InverseTangentSubstitution
+import OSR.Toolkit.Nonconstant
 
 @[expose] public section
 

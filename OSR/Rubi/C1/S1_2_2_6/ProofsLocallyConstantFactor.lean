@@ -1,10 +1,9 @@
 module
 
 public import OSR.Rubi.C1.S1_2_2_6.StatedLocallyConstantFactor
-public import OSR.Toolkit.HalfAngles
 public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LocallyConstantQuotients
-public import OSR.Toolkit.LocallyConstantSquares
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.LocallyConstantQuotients
 
 @[expose] public section
 

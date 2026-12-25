@@ -1,9 +1,12 @@
 module
 
-public import OSR.Toolkit.BranchCuts
+public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.C3.S3_1_1.Stated2
 public import OSR.Toolkit.LogIntegral
-public import OSR.Toolkit.MathlibImports
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.Stated.Common
+import OSR.Toolkit.BranchCuts
 
 @[expose] public section
 noncomputable section

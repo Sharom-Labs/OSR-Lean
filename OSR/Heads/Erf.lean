@@ -2,8 +2,6 @@ module
 
 public import OSR.HeadSemantics
 public import OSR.ThirdParty.LeanDLMF.SegmentPrimitive
-public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-public import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 @[expose] public section
 

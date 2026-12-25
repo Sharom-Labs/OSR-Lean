@@ -1,12 +1,6 @@
 module
 
 public import OSR.Calculus
-public import OSR.Expr
-public import OSR.IntegrationNum1.Provenance
-public import OSR.Interp
-public import OSR.RecLin
-public import OSR.Rule
-public import OSR.Toolkit.MathlibImports
 
 @[expose] public section
 noncomputable section

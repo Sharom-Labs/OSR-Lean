@@ -1,9 +1,10 @@
 module
 
-public import OSR.Toolkit.BranchCuts
-
-meta import OSR.HeadSemantics
-meta import OSR.Decide
+public import OSR.HeadSemantics
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.Core.Decide
+import OSR.Toolkit.BranchCuts
+import OSR.Toolkit.PowersOfSquares
 
 @[expose] public section
 

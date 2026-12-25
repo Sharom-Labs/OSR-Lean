@@ -1,9 +1,10 @@
 module
 
 public import OSR.Calculus
-public import Mathlib.Analysis.Calculus.Deriv.Abs
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
-public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import Lean.Meta.Tactic.Simp.BuiltinSimprocs.Int
+import Mathlib.Analysis.Calculus.Deriv.Abs
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 
 @[expose] public section
 

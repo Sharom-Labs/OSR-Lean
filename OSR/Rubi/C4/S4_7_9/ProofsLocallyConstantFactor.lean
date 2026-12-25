@@ -1,7 +1,10 @@
 module
 
 public import OSR.Rubi.C4.S4_7_9.Stated2
-public import OSR.Toolkit.LocallyConstantSquares
+public import OSR.Toolkit.LinearCombination
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.LocallyConstantSlope
+import OSR.Toolkit.LocallyConstantSquares
 
 @[expose] public section
 

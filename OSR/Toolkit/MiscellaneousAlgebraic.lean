@@ -1,8 +1,11 @@
 module
 
-public import OSR.IntegrationFindings
-public import OSR.RecLin
-public import OSR.Toolkit.MathlibImports
+public import Mathlib.Analysis.Normed.Field.Basic
+public import OSR.Core.Expr
+import Mathlib.Algebra.Field.IsField
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.TypeStar
+import OSR.Core.Calculus
 
 @[expose] public section
 noncomputable section

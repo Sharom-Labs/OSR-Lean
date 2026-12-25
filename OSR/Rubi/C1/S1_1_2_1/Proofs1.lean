@@ -1,31 +1,22 @@
 module
 
-public import OSR.Toolkit.WeakerConditions
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Basic.Real.Sign
-public import Mathlib.Topology.Order.LowerUpperTopology
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.FractionalPower.Functions
-public import OSR.FractionalPower.HalfPowers
 public import OSR.FractionalPower.InverseFunctions
-public import OSR.FractionalPower.Semantics
-public import OSR.FractionalPower.Toolkit
-public import OSR.IntegrationFindings
-public import OSR.Interp
-public import OSR.Registry
-public import OSR.Rubi.C1.S1_1_2.Lemmas
 public import OSR.Rubi.C1.S1_1_2_1.Lemmas.ReciprocalSquare
-public import OSR.Rubi.C1.S1_1_2_1.ProofsSubstitutions
-public import OSR.Rubi.C1.S1_1_2_1.Stated
-public import OSR.Rubi.Stated.Common
-public import OSR.Rule
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Algebraic
 public import OSR.Toolkit.BinomialProducts
-public import OSR.Toolkit.IntegerLiterals
-public import OSR.Toolkit.Statements
-public import OSR.Toolkit.RealRule
+public import OSR.Toolkit.EllipticRoot
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import Mathlib.Data.String.Basic
+import Mathlib.Tactic.Linter.Style
+import OSR.Rubi.C1.S1_1_2.Lemmas
+import OSR.Rubi.C1.S1_1_2_1.ProofsSubstitutions
+import OSR.Toolkit.AddedTerm
+import OSR.Toolkit.Algebraic
+import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.LocalFactor
+import OSR.Toolkit.LocallyConstantSlope
+import OSR.Toolkit.RealRule
+import OSR.Toolkit.SlitRoots
+import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
 noncomputable section

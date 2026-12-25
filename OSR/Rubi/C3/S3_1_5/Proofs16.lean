@@ -1,11 +1,12 @@
 module
 
-public import OSR.Rubi.C3.S3_1_5.Proofs1
 public import OSR.Rubi.C3.S3_1_5.Stated
-public import OSR.Toolkit.BranchCutConstants
-public import OSR.Toolkit.BranchCutSubstitution
-public import OSR.Toolkit.Nonconstant
 public import OSR.Toolkit.NonzeroFactors
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.C3.S3_1_5.Proofs1
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.Nonconstant
 
 @[expose] public section
 

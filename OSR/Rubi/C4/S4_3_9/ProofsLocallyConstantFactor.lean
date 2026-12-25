@@ -2,9 +2,9 @@ module
 
 public import OSR.Rubi.C4.S4_3_9.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LocallyConstantQuotients
-public import OSR.Toolkit.LocallyConstantSquares
-public import OSR.Toolkit.LocallyConstantTrigonometric
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.LocallyConstantQuotients
+import OSR.Toolkit.LocallyConstantTrigonometric
 
 @[expose] public section
 

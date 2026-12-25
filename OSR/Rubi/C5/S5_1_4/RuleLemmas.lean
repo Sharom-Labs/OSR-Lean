@@ -1,7 +1,8 @@
 module
 
-public import OSR.Toolkit.InverseSine
 public import OSR.Rubi.C5.S5_1_4.Stated
+public import OSR.Toolkit.General
+import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section
 noncomputable section

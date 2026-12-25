@@ -1,11 +1,9 @@
 module
 
 public import OSR.HeadSemantics
-public import OSR.Interp
 public import OSR.Toolkit.AmplitudeIntegral
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-public import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import OSR.Toolkit.SegmentPrimitive
 
 @[expose] public section
 

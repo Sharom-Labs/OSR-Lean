@@ -1,7 +1,11 @@
 module
 
 public import OSR.Rubi.C1.S1_1_3_8.Stated3
-public import OSR.Toolkit.ReciprocalRootPolynomial
+public import OSR.Toolkit.LinearCombinationNear
+public import OSR.Toolkit.PowerIdentities
+public import OSR.Toolkit.RootSubstitution
+import OSR.Toolkit.ReciprocalRootPolynomial
+import OSR.Toolkit.ReciprocalRootSubstitution
 
 @[expose] public section
 

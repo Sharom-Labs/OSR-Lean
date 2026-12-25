@@ -2,13 +2,12 @@ module
 
 public import OSR.Heads.EulerGamma
 public import OSR.Heads.HypergeometricPFQ
-public import OSR.Rubi.C8.S8_3.Lemmas
 public import OSR.Rubi.C8.S8_3.Stated
-public import OSR.Toolkit.HypergeometricIntegrals
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.LogAbs
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.PowerSubstitution
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.C8.S8_3.Lemmas
+import OSR.Toolkit.HypergeometricIntegrals
+import OSR.Toolkit.LogAbs
+import OSR.Toolkit.PowerSubstitution
 
 @[expose] public section
 noncomputable section

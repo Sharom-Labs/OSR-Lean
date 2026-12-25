@@ -1,11 +1,13 @@
 module
 
 public import OSR.Rubi.C9.S9_4.Stated
-public import OSR.Toolkit.DefinedCondition
-public import OSR.Toolkit.ErrorIntegrals
-public import OSR.Toolkit.SubstitutionPowers
-public import OSR.Toolkit.LinearCombinationSums
-public import OSR.Toolkit.RootOfUnitySums
+import Mathlib.RingTheory.RootsOfUnity.Complex
+import OSR.Toolkit.BinomialFractionSums
+import OSR.Toolkit.ErrorIntegrals
+import OSR.Toolkit.LinearCombinationSums
+import OSR.Toolkit.RootOfUnitySums
+import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.SubstitutionPowers
 
 @[expose] public section
 noncomputable section

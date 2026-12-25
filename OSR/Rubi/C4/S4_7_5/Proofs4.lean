@@ -1,17 +1,14 @@
 module
 
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.HeadSemantics
-public import OSR.Registry
 public import OSR.Rubi.C4.S4_7_5.Stated3
-public import OSR.Toolkit.BracketMoves
 public import OSR.Toolkit.ConstantFactor
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.RealPowers
-public import OSR.Toolkit.TrigExcluded
-public import OSR.Toolkit.TrigReduction
-public import OSR.Toolkit.TrigUnknown
+import Mathlib.Data.String.Basic
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.BracketMoves
+import OSR.Toolkit.RealPowers
+import OSR.Toolkit.SubstitutionRule
+import OSR.Toolkit.TrigExcluded
+import OSR.Toolkit.TrigUnknown
 
 @[expose] public section
 noncomputable section

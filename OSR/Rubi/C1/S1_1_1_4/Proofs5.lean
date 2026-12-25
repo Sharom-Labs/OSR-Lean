@@ -1,15 +1,10 @@
 module
 
-public import OSR.FractionalPower.ComplexArccosh
 public import OSR.Rubi.C1.S1_1_1_4.Stated
-public import OSR.Toolkit.ConstantFactor
-public import OSR.Toolkit.General
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.RealRootSigns
-public import OSR.Toolkit.RealRule
-public import OSR.Toolkit.ReductionExponent
 public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.TrigReduction
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.RealRootSigns
+import OSR.Toolkit.RealRule
 
 @[expose] public section
 noncomputable section

@@ -1,18 +1,14 @@
 module
 
-public import OSR.Toolkit.LinearCombinationRoots
-public import OSR.Rubi.Stated.Common
-public import OSR.Toolkit.LinearCombination
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.Registry
 public import OSR.Rubi.C1.S1_2_3_4.Stated2
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.PowerSuccSubstitution
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.RootSubstitution
-public import OSR.Toolkit.RootLeaves
-public import OSR.Toolkit.LawsWithHeads
+import Mathlib.Data.String.Basic
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.LinearCombinationRoots
+import OSR.Toolkit.PowerSuccSubstitution
+import OSR.Toolkit.RootLeaves
 
 @[expose] public section
 noncomputable section

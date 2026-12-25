@@ -1,8 +1,10 @@
 module
 
-public import OSR.Toolkit.EllipticReal
-public import OSR.Toolkit.ExcludedPoints
-public import OSR.Toolkit.MathlibImports
+public import OSR.Heads.EllipticE
+public import OSR.Heads.EllipticPi
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import OSR.Toolkit.EllipticReal
+import OSR.Toolkit.ExcludedPoints
 
 @[expose] public section
 

@@ -1,23 +1,8 @@
 module
 
-public import OSR.Toolkit.LinearCombinationNear
-public import OSR.Toolkit.LinearCombinationRoots
-public import OSR.Toolkit.LinearCombination
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.FractionalPower.Functions
-public import OSR.FractionalPower.HalfPowers
-public import OSR.FractionalPower.InverseFunctions
-public import OSR.FractionalPower.Semantics
-public import OSR.FractionalPower.Toolkit
-public import OSR.Interp
-public import OSR.Registry
 public import OSR.Rubi.C1.S1_1_3_4.Stated
-public import OSR.Rubi.Stated.Common
-public import OSR.Rule
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.LinearCombinationNear
+import OSR.Toolkit.LinearCombinationRoots
 
 @[expose] public section
 noncomputable section

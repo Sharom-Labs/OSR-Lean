@@ -1,12 +1,12 @@
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Arcosh
-public import Mathlib.Analysis.SpecialFunctions.Arsinh
 public import OSR.Rubi.C7.S7_1_2.Proofs
 public import OSR.Rubi.C7.S7_1_4.Proofs1
-public import OSRTest.Witnesses.InverseHyperbolic
-public import OSRTest.Witnesses.SampleValues
 public import OSRTest.Witnesses.Applies
+public import OSRTest.Witnesses.SampleValues
+import Mathlib.Tactic.NormNum.RealSqrt
+import OSR.Rubi.C7.S7_1_4.RuleLemmas
+import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section
 noncomputable section

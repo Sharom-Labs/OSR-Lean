@@ -1,8 +1,11 @@
 module
 
-public import OSR.Rubi.C4.S4_5_1_2.Proofs4
+public import OSR.Rubi.C4.S4_5_1_2.Stated
+public import OSR.Toolkit.BasePowers
 public import OSR.Toolkit.PowerSubstitution
-public import OSR.Toolkit.WeightedIntegral
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.SubstitutionRule
+import OSR.Toolkit.WeightedIntegral
 
 @[expose] public section
 noncomputable section

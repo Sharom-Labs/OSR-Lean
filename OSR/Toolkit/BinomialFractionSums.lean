@@ -1,7 +1,7 @@
 module
 
+public import OSR.Heads.Sum
 public import OSR.Toolkit.BinomialPartialFractions
-public import OSR.Toolkit.LinearCombinationSums
 
 @[expose] public section
 

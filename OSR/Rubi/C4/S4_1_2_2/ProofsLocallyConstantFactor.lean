@@ -4,11 +4,11 @@ public import OSR.Rubi.C4.S4_1_2_2.Stated
 public import OSR.Rubi.C4.S4_1_2_2.Stated2
 public import OSR.Rubi.C4.S4_1_2_2.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LocallyConstantMonomials
-public import OSR.Toolkit.LocallyConstantQuotients
-public import OSR.Toolkit.LocallyConstantRatios
-public import OSR.Toolkit.LocallyConstantSquares
-public import OSR.Toolkit.LocallyConstantTrigonometric
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.LocallyConstantRatios
+import OSR.Toolkit.LocallyConstantSquares
+import OSR.Toolkit.LocallyConstantTrigonometric
+import OSR.Toolkit.OffCutWeights
 
 @[expose] public section
 

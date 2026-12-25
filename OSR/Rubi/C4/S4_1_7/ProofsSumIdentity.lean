@@ -1,20 +1,8 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import OSR.Expr
-public import OSR.IntegrationFindings
-public import OSR.IntegrationNum1.Provenance
-public import OSR.Rubi.C4.S4_1_7.Proofs3
 public import OSR.Rubi.C4.S4_1_7.Stated
-public import OSR.Rule
-public import OSR.Toolkit.IntegerPowerShift
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.LinearCombinationFunctions
-public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LocallyConstantSlope
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.Statements
-public import OSR.Toolkit.TrigReduction
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 

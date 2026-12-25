@@ -1,7 +1,12 @@
 module
 
-public import OSR.Toolkit.ErrorIntegrals
-public import OSR.Toolkit.ReductionFormula
+public import OSR.FractionalPower.Toolkit
+public import OSR.Heads.ImaginaryUnit
+import Mathlib.Data.String.Basic
+import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.ErrorIntegrals
+import OSR.Toolkit.PowersOfSquares
 
 @[expose] public section
 

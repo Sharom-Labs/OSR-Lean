@@ -1,10 +1,9 @@
 module
 
-public import OSR.Rubi.C3.S3_5.Stated
 public import OSR.Rubi.C3.S3_5.Stated6
-public import OSR.Toolkit.ExponentialRules
-public import OSR.Toolkit.LogarithmRatios
-public import OSR.Toolkit.ReductionDerivative
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.LogAbs
 
 @[expose] public section
 noncomputable section

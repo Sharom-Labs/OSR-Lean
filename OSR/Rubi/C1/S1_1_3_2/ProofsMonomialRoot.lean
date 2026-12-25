@@ -2,13 +2,15 @@ module
 
 public import OSR.Rubi.C1.S1_1_3_2.Stated5
 public import OSR.Rubi.C1.S1_1_3_2.StatedMonomialRoot
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.MonomialTower
-public import OSR.Toolkit.PowerWeight
-public import OSR.Toolkit.SubstitutionDomain
-public import OSR.Toolkit.ReciprocalPowers
-public import OSR.Toolkit.LocalSubstitution
 public import OSR.Toolkit.RootSubstitution
-public import OSR.Toolkit.ExponentialRules
+import OSR.Toolkit.ExponentialRules
+import OSR.Toolkit.LocalSubstitution
+import OSR.Toolkit.LocallyConstantFactor
+import OSR.Toolkit.PowerWeight
+import OSR.Toolkit.ReciprocalPowers
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 

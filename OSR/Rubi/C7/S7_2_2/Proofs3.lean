@@ -1,13 +1,10 @@
 module
 
-public import Mathlib.Analysis.Calculus.Deriv.Mul
-public import Mathlib.Tactic
-public import OSR.FractionalPower.ComplexArccosh
 public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.InverseFunctions
-public import OSR.FractionalPower.Semantics
-public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.C7.S7_2_2.Stated
+import Mathlib.Data.String.Basic
+import OSR.FractionalPower.ComplexArccosh
 
 @[expose] public section
 

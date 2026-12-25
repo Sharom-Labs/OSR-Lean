@@ -1,7 +1,7 @@
 module
 
-public import OSR.Toolkit.PolynomialReduction
-public import OSR.Toolkit.LinearCombinationPolynomials
+public import OSR.Heads.Polynomial
+import OSR.Toolkit.PolynomialReduction
 
 @[expose] public section
 

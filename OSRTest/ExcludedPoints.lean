@@ -1,8 +1,7 @@
 module
 
-public import OSR.Toolkit.ExcludedPoints
-
-meta import OSR.HeadSemantics
+public import OSR.HeadSemantics
+import OSR.Toolkit.ExcludedPoints
 
 @[expose] public section
 

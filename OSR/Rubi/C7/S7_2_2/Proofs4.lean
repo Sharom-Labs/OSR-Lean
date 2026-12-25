@@ -1,8 +1,12 @@
 module
 
-public import OSR.Rubi.C7.S7_2_2.Proofs
+public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.C7.S7_2_2.Stated
-public import OSR.Toolkit.General
+import OSR.FractionalPower.ComplexArccosh
+import OSR.Rubi.C7.S7_2_2.Proofs
+import OSR.Toolkit.General
+import OSR.Toolkit.PowersOfSquares
 
 @[expose] public section
 

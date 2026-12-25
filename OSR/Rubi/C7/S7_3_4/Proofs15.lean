@@ -1,8 +1,14 @@
 module
 
-public import OSR.Rubi.C7.S7_3_4.Proofs11
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.RePolyLogArctanh
+public import OSR.Heads.RePolyLog
+public import OSR.Rubi.C7.S7_3_4.Stated3
+public import OSR.Toolkit.SqrtRatio
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.BranchCuts
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.LogAbs
+import OSR.Toolkit.PolyLogArcs
+import OSR.Toolkit.RePolyLogArctanh
 
 @[expose] public section
 noncomputable section

@@ -1,10 +1,10 @@
 module
 
 public import OSR.Rubi.C3.S3_1_2.Stated
-public import OSR.Toolkit.BranchCutSubstitution
-public import OSR.Toolkit.OffCutWeights
-public import OSR.Toolkit.OffLogLaws
-public import OSR.Toolkit.RealRule
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.BranchCutSubstitution
+import OSR.Toolkit.RealRule
 
 @[expose] public section
 noncomputable section

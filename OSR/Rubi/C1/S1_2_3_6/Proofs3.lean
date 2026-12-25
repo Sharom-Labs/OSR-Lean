@@ -1,17 +1,12 @@
 module
 
-public import OSR.Toolkit.LinearCombinationPolynomials
-public import OSR.Toolkit.LinearCombinationSums
-public import OSR.Toolkit.LinearCombination
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.Registry
 public import OSR.Rubi.C1.S1_2_3_6.Stated3
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.CarriedIntegrand
-public import OSR.Toolkit.PowerSuccSubstitution
+public import OSR.Toolkit.LinearCombinationPolynomials
 public import OSR.Toolkit.RootSubstitution
-public import OSR.Toolkit.LawsWithHeads
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.LinearCombinationSums
+import OSR.Toolkit.PowerSuccSubstitution
 
 @[expose] public section
 noncomputable section

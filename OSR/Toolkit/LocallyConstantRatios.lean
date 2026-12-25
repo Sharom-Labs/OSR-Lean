@@ -1,10 +1,10 @@
 module
 
-public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LocallyConstantSquares
-public import OSR.Toolkit.OffCutWeights
-public import OSR.Toolkit.DefinedCondition
-public import OSR.Toolkit.LinearCombinationNear
+public import OSR.Toolkit.BranchCuts
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.LocallyConstantBases
+import OSR.Toolkit.OffCutWeights
+import OSR.Toolkit.VariesQuadratic
 
 @[expose] public section
 

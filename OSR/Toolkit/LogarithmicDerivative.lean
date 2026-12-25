@@ -1,9 +1,11 @@
 module
 
-public import OSR.Toolkit.ConstantFactor
-public import OSR.Toolkit.LinearCombinationPowerFactor
 public import OSR.Toolkit.LinearCombinationPolynomials
-public import OSR.Toolkit.PowerWeight
+public import OSR.Toolkit.ReductionFormula
+import Mathlib.Tactic.Linter.Style
+import OSR.Toolkit.ConstantFactor
+import OSR.Toolkit.LinearCombinationPowerFactor
+import OSR.Toolkit.PowerWeight
 
 @[expose] public section
 

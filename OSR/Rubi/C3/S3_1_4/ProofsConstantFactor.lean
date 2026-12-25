@@ -1,7 +1,8 @@
 module
 
 public import OSR.Rubi.C3.S3_1_4.StatedConstantFactor
-public import OSR.Toolkit.LocallyConstantOffCut
+public import OSR.Toolkit.LocallyConstantScale
+import OSR.Toolkit.LocallyConstantOffCut
 
 @[expose] public section
 

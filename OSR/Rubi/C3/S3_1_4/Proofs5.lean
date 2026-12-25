@@ -1,9 +1,14 @@
 module
 
-public import OSR.Rubi.C3.S3_1_4.Proofs1
-public import OSR.Rubi.C3.S3_1_4.Proofs2
 public import OSR.Rubi.C3.S3_1_4.Stated
 public import OSR.Toolkit.NonzeroFactors
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.C3.S3_1_4.Proofs1
+import OSR.Rubi.C3.S3_1_4.Proofs2
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.General
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.OffLogLaws
 
 @[expose] public section
 

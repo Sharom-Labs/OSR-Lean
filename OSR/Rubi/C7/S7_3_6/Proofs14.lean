@@ -1,9 +1,11 @@
 module
 
 public import OSR.Rubi.C7.S7_3_6.Stated
-public import OSR.Toolkit.ReciprocalPowers
-public import OSR.Toolkit.ScaledConjugatePowers
-public import OSR.Toolkit.SubstitutionDomain
+public import OSR.Toolkit.LinearCombinationFunctions
+public import OSR.Toolkit.PowerIdentities
+import OSR.Toolkit.ReciprocalPowers
+import OSR.Toolkit.ScaledConjugatePowers
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section

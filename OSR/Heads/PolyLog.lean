@@ -2,9 +2,8 @@ module
 
 public import OSR.HeadSemantics
 public import OSR.ThirdParty.LeanDLMF.PolylogContinuation
-public import Mathlib.Analysis.Complex.RealDeriv
-public import Mathlib.Analysis.Complex.CauchyIntegral
-public import Mathlib.Analysis.Calculus.Deriv.Star
+import Mathlib.Analysis.Calculus.Deriv.Star
+import Mathlib.Analysis.Complex.CauchyIntegral
 
 @[expose] public section
 

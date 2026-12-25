@@ -1,26 +1,14 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import OSR.Expr
-public import OSR.HeadSemantics
-public import OSR.IntegrationFindings
-public import OSR.IntegrationNum1.Provenance
-public import OSR.Rule
 public import OSR.Rubi.C4.S4_5_1_2.StatedOffCutConjugateRadicands
 public import OSR.Toolkit.BasePowers
 public import OSR.Toolkit.EllipticArc
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.LinearCombinationFunctions
-public import OSR.Toolkit.LinearCombinationRoots
 public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LocallyConstantPairs
-public import OSR.Toolkit.LocallyConstantSlope
-public import OSR.Toolkit.LocallyConstantSquares
-public import OSR.Toolkit.LocallyConstantSubstitution
-public import OSR.Toolkit.LocallyConstantTrigonometric
-public import OSR.Toolkit.Nonconstant
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.Statements
+public import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.LinearCombinationRoots
+import OSR.Toolkit.LocallyConstantPairs
+import OSR.Toolkit.LocallyConstantSubstitution
+import OSR.Toolkit.LocallyConstantTrigonometric
 
 @[expose] public section
 

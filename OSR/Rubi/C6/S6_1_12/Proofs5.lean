@@ -1,14 +1,12 @@
 module
 
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.Registry
 public import OSR.Rubi.C6.S6_1_12.Stated2
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.SubstitutionRule
 public import OSR.Toolkit.RootSubstitution
-public import OSR.Toolkit.HeadFree
-public import OSR.Toolkit.LawsWithHeads
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.HeadFree
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.RealRule
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

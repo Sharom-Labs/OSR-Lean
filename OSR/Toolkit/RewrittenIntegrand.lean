@@ -1,7 +1,8 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
-public import OSR.Toolkit.ReductionTwoIntegrals
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.ReductionTwoIntegrals
 
 @[expose] public section
 

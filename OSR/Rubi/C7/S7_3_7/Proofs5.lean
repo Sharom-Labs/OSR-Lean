@@ -1,11 +1,9 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Rubi.C7.S7_3_7.Stated4
-public import OSR.Toolkit.OffLogLaws
-public import OSR.Toolkit.VariesQuadratic
 public import OSR.Toolkit.InverseTangentSubstitution
-public import OSR.Toolkit.MathlibImports
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

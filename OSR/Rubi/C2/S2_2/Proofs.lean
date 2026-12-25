@@ -1,23 +1,11 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.FractionalPower.Functions
-public import OSR.FractionalPower.Semantics
-public import OSR.FractionalPower.Toolkit
-public import OSR.IntegrationFindings
-public import OSR.Interp
-public import OSR.Registry
 public import OSR.Rubi.C2.S2_2.Stated
-public import OSR.Rubi.Stated.Common
-public import OSR.Rule
-public import OSR.Toolkit.General
-public import OSR.Toolkit.IntegerLiterals
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ReductionExponent
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.Statements
+public import OSR.Toolkit.ExponentialBase
+public import OSR.Toolkit.LinearCombination
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.ReductionExponent
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 noncomputable section

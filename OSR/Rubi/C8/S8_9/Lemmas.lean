@@ -1,10 +1,7 @@
 module
 
-public import OSR.Calculus
 public import OSR.FractionalPower.Functions
-public import OSR.FractionalPower.WithExt
 public import OSR.Heads.ProductLog
-public import OSR.Toolkit.MathlibImports
 
 @[expose] public section
 

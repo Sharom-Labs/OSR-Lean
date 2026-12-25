@@ -1,8 +1,8 @@
 module
 
-public import OSR.Rubi.C3.S3_5.Proofs16
-public import OSR.Rubi.C3.S3_5.Proofs8
 public import OSR.Rubi.C3.S3_5.Stated6
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.C3.S3_5.Proofs16
 
 @[expose] public section
 noncomputable section

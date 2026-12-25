@@ -1,18 +1,12 @@
 module
 
-public import OSR.HeadSemantics
-public import OSR.Heads.Atan2
 public import OSR.Rubi.C4.S4_1_6.StatedOffCutPhase
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.LinearCombinationFunctions
 public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LocallyConstantSlope
-public import OSR.Toolkit.LocallyConstantSums
-public import OSR.Toolkit.Nonconstant
 public import OSR.Toolkit.Phase
-public import OSR.Toolkit.RealRootSigns
-public import OSR.Toolkit.Statements
-public import OSR.Toolkit.TrigonometricRadicands
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.LocallyConstantSums
+import OSR.Toolkit.RealRootSigns
+import OSR.Toolkit.TrigonometricRadicands
 
 @[expose] public section
 

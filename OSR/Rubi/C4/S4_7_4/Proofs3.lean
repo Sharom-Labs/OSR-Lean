@@ -1,13 +1,10 @@
 module
 
+public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.C4.S4_7_4.Stated
-public import OSR.Toolkit.ConstantFactor
-public import OSR.Toolkit.General
-public import OSR.Toolkit.InverseHyperbolicTangent
-public import OSR.Toolkit.LogarithmDerivatives
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.RealRule
-public import OSR.Toolkit.ReductionFormula
+import OSR.Toolkit.LogarithmDerivatives
+import OSR.Toolkit.PowersOfSquares
+import OSR.Toolkit.RealRule
 
 @[expose] public section
 noncomputable section

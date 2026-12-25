@@ -1,6 +1,8 @@
 module
 
-public import OSR.Toolkit.MathlibImports
+public import Mathlib.Algebra.Field.Defs
+import Mathlib.Algebra.GroupWithZero.Units.Basic
+import Mathlib.Algebra.Ring.Int.Defs
 
 @[expose] public section
 noncomputable section

@@ -1,12 +1,12 @@
 module
 
 public import OSR.Rubi.C4.S4_1_1_1.Stated6
-public import OSR.Toolkit.Hypergeometric2F1Calc
-public import OSR.FractionalPower.InverseFunctions
-public import OSR.Toolkit.SubstitutionRule
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.LawsWithHeads
 public import OSR.Toolkit.EllipticRoot
+public import OSR.Toolkit.Hypergeometric2F1Calc
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.Stated.Common
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

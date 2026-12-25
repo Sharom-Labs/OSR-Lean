@@ -1,6 +1,7 @@
 module
 
-public import OSR.Toolkit.TwoLocalFactors
+public import OSR.Toolkit.ReductionFormula
+import OSR.Toolkit.TwoLocalFactors
 
 @[expose] public section
 

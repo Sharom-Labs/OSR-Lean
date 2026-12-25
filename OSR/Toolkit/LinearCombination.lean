@@ -1,8 +1,12 @@
 module
 
-public import OSR.FractionalPower.InverseFunctions
-public import OSR.FractionalPower.WithExt
-public import OSR.Toolkit.SubstitutionRule
+public import OSR.FractionalPower.Functions
+public import OSR.HeadSemantics
+import Mathlib.Data.String.Basic
+import OSR.FractionalPower.InverseFunctions
+import OSR.FractionalPower.WithExt
+import OSR.Rewrite
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 

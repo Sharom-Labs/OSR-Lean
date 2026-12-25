@@ -1,11 +1,8 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import OSR.IntegrationFindings
-public import OSR.IntegrationNum1.Provenance
-public import OSR.Interp
-public import OSR.SymDeriv
-public import OSR.Toolkit.MathlibImports
+public import Mathlib.Analysis.Real.Sqrt
+import OSR.Core.Calculus
+import OSR.IntegrationNum1.Provenance
 
 @[expose] public section
 noncomputable section

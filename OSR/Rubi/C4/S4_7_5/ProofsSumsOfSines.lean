@@ -2,12 +2,10 @@ module
 
 public import OSR.Rubi.C4.S4_7_5.Stated
 public import OSR.Rubi.C4.S4_7_5.Stated3
-public import OSR.Toolkit.GeneralRoot
 public import OSR.Toolkit.ImaginaryVariable
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.LinearCombinationFunctions
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Statements
+public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.RootSubstitution
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 

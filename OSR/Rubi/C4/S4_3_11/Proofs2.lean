@@ -1,14 +1,10 @@
 module
 
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.Registry
+public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.C4.S4_3_11.Stated2
-public import OSR.Toolkit.FactorReduction
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.MonomialPower
-public import OSR.Toolkit.ReductionScale
-public import OSR.Toolkit.TrigReduction
+import OSR.Toolkit.FactorReduction
+import OSR.Toolkit.ReductionScale
 
 @[expose] public section
 noncomputable section

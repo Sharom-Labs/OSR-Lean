@@ -1,7 +1,7 @@
 module
 
 public import OSR.Rubi.C8.S8_1.Stated3
-public import OSR.Toolkit.LogarithmSubstitution
+import OSR.Toolkit.LogarithmSubstitution
 
 @[expose] public section
 noncomputable section

@@ -1,9 +1,11 @@
 module
 
 public import OSR.Rubi.C1.S1_1_3_2.StatedMonomialRoot
-public import OSR.Toolkit.AbsoluteMonomial
-public import OSR.Toolkit.LocalSubstitution
-public import OSR.Toolkit.RootSubstitution
+import OSR.Toolkit.AbsoluteFactors
+import OSR.Toolkit.AbsoluteMonomial
+import OSR.Toolkit.LocalSubstitution
+import OSR.Toolkit.MonomialTower
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 

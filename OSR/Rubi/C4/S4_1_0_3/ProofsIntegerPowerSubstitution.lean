@@ -1,23 +1,8 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import OSR.Expr
-public import OSR.HeadSemantics
-public import OSR.Heads.ImaginaryUnit
-public import OSR.IntegrationFindings
-public import OSR.IntegrationNum1.Provenance
-public import OSR.Rubi.C4.S4_1_0_3.Proofs
 public import OSR.Rubi.C4.S4_1_0_3.Stated
-public import OSR.Rule
-public import OSR.Toolkit.HalfAngleSubstitution
-public import OSR.Toolkit.IntegerPowerShift
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Statements
-public import OSR.Toolkit.SubstitutionPowers
-public import OSR.Toolkit.SubstitutionValues
-public import OSR.Toolkit.TrigReduction
+public import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.SubstitutionValues
 
 @[expose] public section
 

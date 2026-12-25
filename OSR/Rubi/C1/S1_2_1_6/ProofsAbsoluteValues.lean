@@ -1,7 +1,10 @@
 module
 
 public import OSR.Rubi.C1.S1_2_1_6.StatedAbsoluteValues
-public import OSR.Toolkit.AbsoluteFactors
+import Mathlib.Tactic.Linter.Style
+import OSR.Heads.Polynomial
+import OSR.Toolkit.AbsoluteFactors
+import OSR.Toolkit.RealRootSigns
 
 @[expose] public section
 

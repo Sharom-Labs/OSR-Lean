@@ -1,6 +1,9 @@
 module
 
-public import OSR.Toolkit.MathlibImports
+public import Mathlib.Algebra.CharZero.Defs
+public import Mathlib.Algebra.Field.Defs
+public import Mathlib.Algebra.GroupWithZero.Units.Basic
+import OSR.Toolkit.MathlibImports
 
 @[expose] public section
 

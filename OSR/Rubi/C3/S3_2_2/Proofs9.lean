@@ -2,9 +2,12 @@ module
 
 public import OSR.Rubi.C3.S3_2_2.Stated
 public import OSR.Rubi.C3.S3_2_2.Stated4
-public import OSR.Toolkit.LogarithmRatios
-public import OSR.Toolkit.PowerWeight
-public import OSR.Toolkit.EllipticPiFactor
+public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.EllipticPiFactor
+import OSR.Toolkit.LogarithmRatios
+import OSR.Toolkit.PowerWeight
 
 @[expose] public section
 noncomputable section

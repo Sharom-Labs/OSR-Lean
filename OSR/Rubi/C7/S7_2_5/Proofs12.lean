@@ -1,11 +1,12 @@
 module
 
-public import OSR.HeadSemantics
+public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.C7.S7_2_5.Stated2
-public import OSR.Toolkit.BranchCuts
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ReductionScale
-public import OSR.Toolkit.SharedIntegrals
+public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.BranchCuts
+import OSR.Toolkit.ReductionScale
+import OSR.Toolkit.SharedIntegrals
 
 @[expose] public section
 noncomputable section

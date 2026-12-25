@@ -1,10 +1,9 @@
 module
 
-public import OSR.Toolkit.SegmentPrimitive
-public import Mathlib.Analysis.Complex.Convex
-public import Mathlib.Analysis.Complex.RealDeriv
-public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import OSR.ThirdParty.LeanDLMF.SegmentPrimitive
+import Mathlib.Analysis.Complex.Convex
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import OSR.Toolkit.SegmentPrimitive
 
 @[expose] public section
 

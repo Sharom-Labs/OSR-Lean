@@ -1,10 +1,13 @@
 module
 
 public import OSR.Rubi.C6.S6_7_7.Stated4
-public import OSR.Toolkit.EllipticPiComplex
 public import OSR.Toolkit.Hypergeometric2F1Calc
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.LocallyConstantBases
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.Stated.Common
+import OSR.Toolkit.EllipticPiComplex
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.LocallyConstantBases
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

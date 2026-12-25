@@ -1,8 +1,12 @@
 module
 
 public import OSR.Rubi.C3.S3_1_1.Stated
-public import OSR.Toolkit.LogarithmWeights
-public import OSR.Toolkit.OffLogLaws
+public import OSR.Toolkit.ExponentialRules
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.BranchCutSubstitution
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.LogarithmWeights
 
 @[expose] public section
 noncomputable section

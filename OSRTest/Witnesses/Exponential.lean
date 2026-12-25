@@ -1,10 +1,11 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Rubi.C2.S2_3.Proofs3
-public import OSR.Toolkit.Exponential
-public import OSR.Toolkit.MiscellaneousHyperbolic
 public import OSRTest.Witnesses.Applies
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Tactic.Linter.Style
+import OSR.Toolkit.Exponential
+import OSR.Toolkit.MiscellaneousHyperbolic
 
 @[expose] public section
 noncomputable section

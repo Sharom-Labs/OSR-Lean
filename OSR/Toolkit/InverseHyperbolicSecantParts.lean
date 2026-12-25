@@ -1,8 +1,10 @@
 module
 
-public import OSR.Toolkit.EllipticRoot
-public import OSR.Toolkit.InverseHyperbolicSecant
+public import OSR.FractionalPower.InverseFunctions
 public import OSR.Toolkit.ReciprocalRoots
+import OSR.Toolkit.InverseHyperbolicSecant
+import OSR.Toolkit.SlitRoots
+import OSR.Toolkit.SqrtRatio
 
 @[expose] public section
 

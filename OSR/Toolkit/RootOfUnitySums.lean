@@ -1,7 +1,7 @@
 module
 
-public import OSR.Toolkit.BinomialFractionSums
-public import Mathlib.RingTheory.RootsOfUnity.Complex
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 
 @[expose] public section
 

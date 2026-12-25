@@ -1,5 +1,6 @@
 module
 
+public import OSR.Core.Calculus
 public import OSR.Rubi.Stated.Common
 
 @[expose] public section

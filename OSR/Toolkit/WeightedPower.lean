@@ -1,7 +1,11 @@
 module
 
-public import OSR.Toolkit.InverseSine
-public import OSR.Toolkit.MathlibImports
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Topology.Algebra.Module.ModuleTopology
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+import OSR.Toolkit.InverseSine
 
 @[expose] public section
 noncomputable section

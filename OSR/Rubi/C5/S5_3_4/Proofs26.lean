@@ -1,9 +1,11 @@
 module
 
-public import OSR.HeadSemantics
-public import OSR.Rubi.C5.S5_3_4.Stated
 public import OSR.Rubi.C5.S5_3_4.Stated4
 public import OSR.Toolkit.CutResultLaws
+import OSR.Toolkit.BranchCutConstants
+import OSR.Toolkit.LogAbs
+import OSR.Toolkit.ReductionFormula
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section

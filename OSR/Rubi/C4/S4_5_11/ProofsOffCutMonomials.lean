@@ -1,17 +1,8 @@
 module
 
-public import OSR.HeadSemantics
-public import OSR.Heads.ImaginaryUnit
-public import OSR.Heads.Rational
 public import OSR.Rubi.C4.S4_5_11.StatedOffCutMonomials
-public import OSR.Toolkit.EllipticPiFactor
 public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LocallyConstantMonomials
-public import OSR.Toolkit.LocallyConstantRatios
-public import OSR.Toolkit.LocallyConstantSlope
-public import OSR.Toolkit.LocallyConstantSubstitution
-public import OSR.Toolkit.Statements
-public import OSR.Toolkit.SubstitutionOpenMap
+import Mathlib.Data.String.Basic
 
 @[expose] public section
 

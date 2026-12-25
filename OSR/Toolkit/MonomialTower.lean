@@ -1,9 +1,8 @@
 module
 
-public import OSR.Toolkit.CarriedIntegrand
-public import OSR.Toolkit.LinearCombinationNear
-public import OSR.Toolkit.PowerSubstitution
-public import OSR.Toolkit.RootSubstitution
+public import OSR.HeadSemantics
+import OSR.Toolkit.LinearCombinationNear
+import OSR.Toolkit.PowerSubstitution
 
 @[expose] public section
 

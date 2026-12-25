@@ -1,7 +1,7 @@
 module
 
-public import OSR.Toolkit.EulerShift
-public import OSR.Toolkit.LocalSubstitution
+public import OSR.HeadSemantics
+import OSR.Toolkit.EulerShift
 
 @[expose] public section
 

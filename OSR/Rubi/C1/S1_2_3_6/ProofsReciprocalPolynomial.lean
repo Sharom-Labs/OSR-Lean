@@ -1,12 +1,12 @@
 module
 
 public import OSR.Rubi.C1.S1_2_3_6.Stated3
-public import OSR.Toolkit.InverseSubstitution
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.PolynomialReduction
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.ReciprocalSubstitution
-public import OSR.Toolkit.ReductionScale
+import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.InverseSubstitution
+import OSR.Toolkit.LinearCombinationPolynomials
+import OSR.Toolkit.PolynomialReduction
 
 @[expose] public section
 noncomputable section

@@ -1,8 +1,9 @@
 module
 
+public import OSR.Core.Json
 public import OSR.Core.OMObject
-import all OSR.Core.OMObject
 public import OSR.Semantics
+import all OSR.Core.OMObject
 
 @[expose] public section
 

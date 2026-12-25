@@ -1,11 +1,9 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Rubi.C4.S4_1_0_1.Stated
-public import OSR.Toolkit.FactorReduction
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.MonomialPower
-public import OSR.Toolkit.TrigReduction
+import OSR.Toolkit.FactorReduction
+import OSR.Toolkit.TrigReduction
 
 @[expose] public section
 noncomputable section

@@ -1,10 +1,12 @@
 module
 
-public import OSR.Rubi.C3.S3_5.Proofs1
-public import OSR.Rubi.C3.S3_5.Proofs2
 public import OSR.Rubi.C3.S3_5.Stated
 public import OSR.Toolkit.NonzeroFactors
-public import OSR.Toolkit.BranchCutShapes
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.C3.S3_5.Proofs1
+import OSR.Rubi.C3.S3_5.Proofs2
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section
 

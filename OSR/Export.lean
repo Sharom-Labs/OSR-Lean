@@ -1,10 +1,11 @@
 module
 
-public import OSR.Core.Status
-public import OSR.Core.Json
-public import OSR.Catalog
-public import Mathlib.LinearAlgebra.Complex.Orientation
 public import Lean.Data.Json.FromToJson.Basic
+public import OSR.Core.Catalog
+public import OSR.Core.Json
+public import OSR.Core.Status
+public import OSR.Semantics
+import Mathlib.Data.String.Basic
 
 @[expose] public section
 

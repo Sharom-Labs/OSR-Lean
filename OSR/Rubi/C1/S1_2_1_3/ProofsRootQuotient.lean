@@ -2,12 +2,11 @@ module
 
 public import OSR.Rubi.C1.S1_2_1_3.Stated
 public import OSR.Rubi.C1.S1_2_1_3.StatedRootQuotient
-public import OSR.Toolkit.EllipticPiComplex
-public import OSR.Toolkit.LocalSubstitution
-public import OSR.Toolkit.QuotientByRoot
-public import OSR.Toolkit.ReciprocalOfLinear
-public import OSR.Toolkit.RootQuotient
-public import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.LocalSubstitution
+import OSR.Toolkit.ReciprocalOfLinear
+import OSR.Toolkit.RootQuotient
+import OSR.Toolkit.SquareRootRatio
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 

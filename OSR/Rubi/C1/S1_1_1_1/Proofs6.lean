@@ -1,22 +1,17 @@
 module
 
 public import OSR.Rubi.C1.S1_1_1_1.Stated
-public import OSR.Toolkit.AddedTerm
-public import OSR.Toolkit.BranchCutResult
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.ConstantFactor
-public import OSR.Toolkit.CosecantReduction
-public import OSR.Toolkit.FactorReduction
-public import OSR.Toolkit.General
-public import OSR.Toolkit.InverseHyperbolicTangent
-public import OSR.Toolkit.LogarithmDerivatives
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Nonconstant
-public import OSR.Toolkit.OffLogLaws
-public import OSR.Toolkit.RealRootSigns
-public import OSR.Toolkit.RealRule
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.TrigReduction
+public import OSR.Toolkit.LinearCombination
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.AddedTerm
+import OSR.Toolkit.BranchCutResult
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.ConstantFactor
+import OSR.Toolkit.FactorReduction
+import OSR.Toolkit.General
+import OSR.Toolkit.LogarithmDerivatives
+import OSR.Toolkit.RealRootSigns
+import OSR.Toolkit.RealRule
 
 @[expose] public section
 noncomputable section

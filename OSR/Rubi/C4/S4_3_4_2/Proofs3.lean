@@ -1,9 +1,8 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Rubi.C4.S4_3_4_2.Stated
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.TrigReduction
+public import OSR.Toolkit.ReductionFormula
+import Mathlib.Data.String.Basic
 
 @[expose] public section
 noncomputable section

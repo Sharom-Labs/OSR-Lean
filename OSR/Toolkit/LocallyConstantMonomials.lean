@@ -1,7 +1,9 @@
 module
 
-public import OSR.Toolkit.LocallyConstantQuotients
-public import OSR.Toolkit.LocallyConstantRatios
+public import OSR.Toolkit.BranchCuts
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.LocallyConstantQuotients
+import OSR.Toolkit.VariesQuadratic
 
 @[expose] public section
 

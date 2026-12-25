@@ -1,16 +1,18 @@
 module
 
 public import OSR.Rubi.C2.S2_1.Stated3
-public import OSR.Rubi.C8.S8_3.Lemmas
 public import OSR.Rubi.C8.S8_6.Lemmas
 public import OSR.Rubi.C8.S8_6.Lemmas2
-public import OSR.Toolkit.BranchCutShapes
 public import OSR.Toolkit.ExponentialBase
-public import OSR.Toolkit.IncompleteGammaPowers
-public import OSR.Toolkit.IntegralFunctionsAffine
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.PowerSubstitution
+public import OSR.Toolkit.IntegralFunctions
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.C8.S8_3.Lemmas
+import OSR.Toolkit.BranchCuts
+import OSR.Toolkit.IncompleteGammaPowers
+import OSR.Toolkit.IntegralFunctionsAffine
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.PowerSubstitution
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

@@ -2,7 +2,6 @@ module
 
 public import OSR.HeadSemantics
 public import OSR.Toolkit.SlopeIntegral
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 @[expose] public section
 

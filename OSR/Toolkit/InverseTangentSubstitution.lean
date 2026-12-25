@@ -1,11 +1,10 @@
 module
 
-public import OSR.Toolkit.LinearCombinationPolynomials
-public import OSR.Toolkit.BranchCutSubstitution
-public import OSR.Toolkit.OffLogLaws
-public import OSR.Toolkit.ReductionDerivative
-public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
-public import Mathlib.Analysis.Calculus.MeanValue
+public import OSR.Toolkit.BranchCutLogarithm
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.ReductionFormula
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 

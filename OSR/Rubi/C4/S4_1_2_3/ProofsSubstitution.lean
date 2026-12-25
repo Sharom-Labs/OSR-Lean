@@ -1,15 +1,8 @@
 module
 
 public import OSR.Rubi.C4.S4_1_2_3.StatedSubstitution
-public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LocallyConstantMonomials
-public import OSR.Toolkit.LocallyConstantQuotients
-public import OSR.Toolkit.LocallyConstantRatios
-public import OSR.Toolkit.LocallyConstantSquares
-public import OSR.Toolkit.LocallyConstantSubstitution
-public import OSR.Toolkit.LocallyConstantTrigonometric
-public import OSR.Toolkit.Statements
-public import OSR.Toolkit.SubstitutionOpenMap
+public import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.LocallyConstantSubstitution
 
 @[expose] public section
 

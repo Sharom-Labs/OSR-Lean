@@ -1,8 +1,7 @@
 module
 
 public import OSR.Heads.RePolyLog
-public import OSR.Toolkit.LogAbs
-public import OSR.Toolkit.PolyLogArctanh
+import OSR.Toolkit.PolyLogArctanh
 
 @[expose] public section
 

@@ -1,6 +1,8 @@
 module
 
-public import OSR.Toolkit.RealTrigRule
+public import OSR.HeadSemantics
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.RealTrigRule
 
 @[expose] public section
 

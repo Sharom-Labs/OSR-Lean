@@ -1,8 +1,8 @@
 module
 
 public import OSR.HeadSemantics
-public import OSR.Rubi.Stated.Common
 public import OSR.Toolkit.Statements
+import OSR.Rubi.Stated.Common
 
 @[expose] public section
 

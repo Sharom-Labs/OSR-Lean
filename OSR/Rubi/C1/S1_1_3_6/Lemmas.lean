@@ -1,10 +1,9 @@
 module
 
-public import OSR.Calculus
-public import OSR.IntegrationNum1.Provenance
-public import OSR.SymDeriv
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.IntegerLiterals
+public import OSR.Interp
+import OSR.IntegrationNum1.Provenance
+import OSR.SymDeriv
+import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section
 noncomputable section

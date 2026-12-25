@@ -1,8 +1,12 @@
 module
 
 public import OSR.Rubi.C3.S3_3.Stated
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.ReductionFormula
+public import OSR.Toolkit.LinearCombination
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.BranchCutLogarithm
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 

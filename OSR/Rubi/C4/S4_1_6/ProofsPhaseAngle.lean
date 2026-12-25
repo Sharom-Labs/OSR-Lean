@@ -1,15 +1,10 @@
 module
 
-public import OSR.HeadSemantics
-public import OSR.Heads.Atan2
-public import OSR.Rubi.C4.S4_1_6.Proofs5
 public import OSR.Rubi.C4.S4_1_6.StatedPhaseAngle
-public import OSR.Toolkit.LawsWithHeads
 public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LocallyConstantSlope
 public import OSR.Toolkit.Phase
-public import OSR.Toolkit.Statements
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.C4.S4_1_6.Proofs5
 
 @[expose] public section
 

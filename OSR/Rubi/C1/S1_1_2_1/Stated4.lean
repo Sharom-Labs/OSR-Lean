@@ -1,6 +1,5 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Heads.Hypergeometric2F1
 public import OSR.Rubi.Stated.Common
 

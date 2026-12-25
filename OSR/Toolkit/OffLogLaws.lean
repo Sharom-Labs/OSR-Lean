@@ -1,11 +1,10 @@
 module
 
-public import OSR.Toolkit.General
-public import OSR.Toolkit.PowerSubstitution
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.ReductionScale
 public import OSR.Toolkit.BranchCutLogarithm
-public import OSR.Toolkit.LawsWithHeads
+public import OSR.Toolkit.PowerSubstitution
+public import OSR.Toolkit.ReductionScale
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 

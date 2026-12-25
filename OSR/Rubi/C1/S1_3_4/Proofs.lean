@@ -1,17 +1,8 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import OSR.Calculus
-public import OSR.IntegrationFindings
-public import OSR.Interp
-public import OSR.Registry
-public import OSR.Rubi.C1.S1_3_4.Stated
-public import OSR.Rule
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.General
-public import OSR.Toolkit.IntegerLiterals
-public import OSR.Toolkit.Statements
-public import OSR.Toolkit.TrigonometricValues
+import OSR.Calculus
+import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.TrigonometricValues
 
 @[expose] public section
 noncomputable section

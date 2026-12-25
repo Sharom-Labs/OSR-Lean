@@ -1,8 +1,11 @@
 module
 
 public import OSR.Rubi.C5.S5_3_4.Stated2
-public import OSR.Toolkit.ArctanByParts
-public import OSR.Toolkit.ArctanLogarithm
+import OSR.Toolkit.ArctanByParts
+import OSR.Toolkit.ArctanLogarithm
+import OSR.Toolkit.ErrorIntegrals
+import OSR.Toolkit.ReductionFormula
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 

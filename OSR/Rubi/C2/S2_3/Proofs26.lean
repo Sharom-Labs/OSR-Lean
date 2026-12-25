@@ -1,8 +1,12 @@
 module
 
-public import OSR.Rubi.C2.S2_3.Proofs24
 public import OSR.Rubi.C2.S2_3.Stated13
-public import OSR.Toolkit.BranchCutSubstitution
+public import OSR.Toolkit.ExponentialRules
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.C2.S2_3.Proofs24
+import OSR.Toolkit.BranchCuts
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

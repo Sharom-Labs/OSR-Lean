@@ -1,8 +1,7 @@
 module
 
 public import OSR.Toolkit.HalfAngles
-public import OSR.Toolkit.SlitRoots
-public import OSR.Toolkit.MathlibImports
+import OSR.Toolkit.SlitRoots
 
 @[expose] public section
 

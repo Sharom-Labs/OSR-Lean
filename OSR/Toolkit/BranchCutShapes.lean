@@ -1,6 +1,10 @@
 module
 
-public import OSR.Toolkit.Nonconstant
+public import OSR.Toolkit.BranchCuts
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.Nonconstant
 
 @[expose] public section
 

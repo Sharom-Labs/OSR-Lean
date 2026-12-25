@@ -1,14 +1,17 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Rubi.C7.S7_5_2.Stated
-public import OSR.Toolkit.BranchCutPoints
-public import OSR.Toolkit.LocallyConstantPowers
 public import OSR.Toolkit.ExponentialInverseHyperbolic
-public import OSR.Toolkit.InverseHyperbolicSecantFunctions
-public import OSR.Toolkit.LogarithmOverRoot
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ReductionTwoIntegrals
+public import OSR.Toolkit.LinearCombination
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.CutResultLaws
+import OSR.Toolkit.InverseHyperbolicSecantFunctions
+import OSR.Toolkit.LocallyConstantPowers
+import OSR.Toolkit.LogAbs
+import OSR.Toolkit.ReductionScale
+import OSR.Toolkit.ReductionTwoIntegrals
+import OSR.Toolkit.SubstitutionPowers
 
 @[expose] public section
 noncomputable section

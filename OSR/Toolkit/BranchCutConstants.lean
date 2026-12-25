@@ -1,9 +1,10 @@
 module
 
 public import OSR.FractionalPower.HalfPowers
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.Nonconstant
-public import OSR.Toolkit.OffLogLaws
+public import OSR.Toolkit.BranchCutLogarithm
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.Nonconstant
 
 @[expose] public section
 

@@ -1,9 +1,10 @@
 module
 
-public import OSR.Semantics
-public import OSR.FractionalPower.ComplexArccosh
-public import OSR.Toolkit.BranchCutLogarithm
-public import OSR.Toolkit.EllipticPiComplex
+public import OSR.Interp
+import OSR.Semantics
+import OSR.Toolkit.BranchCutLogarithm
+import OSR.Toolkit.EllipticPiComplex
+import OSR.Toolkit.EllipticRoot
 
 @[expose] public section
 

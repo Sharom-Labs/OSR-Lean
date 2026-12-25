@@ -1,8 +1,9 @@
 module
 
-public import OSR.Rubi.C1.S1_4_3.ProofsEulerShift
 public import OSR.Rubi.C1.S1_4_3.StatedEulerShift
-public import OSR.Toolkit.EulerShiftCovers
+import OSR.Rubi.C1.S1_4_3.ProofsEulerShift
+import OSR.Toolkit.EulerShiftCovers
+import OSR.Toolkit.InverseTangentSubstitution
 
 @[expose] public section
 

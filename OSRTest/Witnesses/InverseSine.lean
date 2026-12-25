@@ -1,16 +1,19 @@
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Arcosh
-public import Mathlib.Analysis.SpecialFunctions.Arsinh
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 public import OSR.Rubi.C5.S5_1_1.Proofs
 public import OSR.Rubi.C5.S5_1_2.Proofs
 public import OSR.Rubi.C5.S5_1_3.Proofs1
+public import OSR.Rubi.C5.S5_1_4.Proofs1
 public import OSR.Rubi.C5.S5_1_4.Proofs2
 public import OSR.Rubi.C5.S5_1_6.Proofs2
-public import OSR.Toolkit.InverseHyperbolicCosine
-public import OSRTest.Witnesses.SampleValues
 public import OSRTest.Witnesses.Applies
+public import OSRTest.Witnesses.SampleValues
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+import Mathlib.Data.String.Basic
+import Mathlib.Tactic.NormNum.RealSqrt
+import OSR.Rubi.C5.S5_1_4.RuleLemmas
+import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.InverseHyperbolicCosine
 
 @[expose] public section
 noncomputable section

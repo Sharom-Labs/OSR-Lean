@@ -1,6 +1,5 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Heads.Gamma
 public import OSR.Heads.IncompleteGamma
 public import OSR.Heads.PolyGamma

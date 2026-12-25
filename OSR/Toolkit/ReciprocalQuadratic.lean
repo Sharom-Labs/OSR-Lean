@@ -1,10 +1,9 @@
 module
 
+public import OSR.Toolkit.EllipticArc
 public import OSR.Toolkit.FactorSlope
-public import OSR.Toolkit.InverseSecantSubstitution
-public import OSR.Toolkit.LocallyConstantRatios
-public import OSR.Toolkit.ReciprocalRoots
-public import OSR.Toolkit.ReciprocalSubstitution
+import OSR.Toolkit.ReciprocalRoots
+import OSR.Toolkit.SlitRoots
 
 @[expose] public section
 

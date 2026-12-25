@@ -1,8 +1,7 @@
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
-public import OSR.IntegrationFindings
-public import OSR.SymDeriv
+public import OSR.Interp
+import OSR.SymDeriv
 
 @[expose] public section
 noncomputable section

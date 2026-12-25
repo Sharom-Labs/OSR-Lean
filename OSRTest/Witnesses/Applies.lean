@@ -1,7 +1,7 @@
 module
 
-public import OSR.Toolkit.MathlibImports
-public import OSR.Calculus
+public import OSR.Core.Calculus
+public import OSR.Rule
 
 @[expose] public section
 noncomputable section

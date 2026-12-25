@@ -1,8 +1,6 @@
 module
 
-public import OSR.Toolkit.InverseTangentSubstitution
 public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.LinearCombinationRoots
 
 @[expose] public section
 

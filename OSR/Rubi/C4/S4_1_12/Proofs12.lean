@@ -2,12 +2,16 @@ module
 
 public import OSR.Rubi.C4.S4_1_12.Stated3
 public import OSR.Rubi.C4.S4_1_12.Stated5
-public import OSR.Rubi.C8.S8_4.Lemmas
-public import OSR.Toolkit.ExponentialBase
-public import OSR.Toolkit.IntegralFunctionsAffine
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.PowerSubstitution
 public import OSR.Toolkit.ErrorIntegrals
+public import OSR.Toolkit.ExponentialBase
+public import OSR.Toolkit.IntegralFunctions
+public import OSR.Toolkit.SquareRootCalc
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.C8.S8_4.Lemmas
+import OSR.Rubi.Stated.Common
+import OSR.Toolkit.ElementaryDerivatives
+import OSR.Toolkit.IntegralFunctionsAffine
+import OSR.Toolkit.PowerSubstitution
 
 @[expose] public section
 noncomputable section

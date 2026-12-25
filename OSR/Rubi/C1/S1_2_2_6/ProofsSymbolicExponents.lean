@@ -2,8 +2,10 @@ module
 
 public import OSR.Rubi.C1.S1_2_2_6.Stated2
 public import OSR.Rubi.C1.S1_2_2_6.StatedSymbolicExponents
-public import OSR.Toolkit.LocalSubstitution
-public import OSR.Toolkit.SymbolicExponents
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.LocalSubstitution
+import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.SymbolicExponents
 
 @[expose] public section
 

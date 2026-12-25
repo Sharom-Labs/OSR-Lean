@@ -1,9 +1,15 @@
 module
 
 public import OSR.Rubi.C7.S7_3_6.StatedConstantFactor
-public import OSR.Toolkit.ConjugatePowers
-public import OSR.Toolkit.CutResultLaws
-public import OSR.Toolkit.LocallyConstantPowers
+public import OSR.Toolkit.LinearCombinationFunctions
+public import OSR.Toolkit.PowerIdentities
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.ConjugatePowers
+import OSR.Toolkit.CutResultLaws
+import OSR.Toolkit.LocallyConstantPowers
+import OSR.Toolkit.LogAbs
+import OSR.Toolkit.ReductionTwoIntegrals
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section

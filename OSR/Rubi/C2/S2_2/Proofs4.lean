@@ -1,8 +1,11 @@
 module
 
-public import OSR.Rubi.C2.S2_2.Proofs3
 public import OSR.Rubi.C2.S2_2.Stated3
-public import OSR.Toolkit.LogAbs
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.C2.S2_2.Proofs3
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.LogAbs
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

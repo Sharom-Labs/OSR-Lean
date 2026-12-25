@@ -1,11 +1,15 @@
 module
 
+public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.C7.S7_3_3.Stated3
-public import OSR.Toolkit.BranchCuts
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.PolyLogArctanh
-public import OSR.Toolkit.PowerSubstitution
-public import OSR.Toolkit.LawsWithHeads
+public import OSR.Toolkit.PolyLog
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.Stated.Common
+import OSR.Toolkit.BranchCuts
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.PolyLogArcs
+import OSR.Toolkit.PolyLogArctanh
+import OSR.Toolkit.PowerSubstitution
 
 @[expose] public section
 noncomputable section

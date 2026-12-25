@@ -1,11 +1,10 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Rubi.C3.S3_2_2.Stated3
-public import OSR.Toolkit.BranchCuts
-public import OSR.Toolkit.LinearCombinationPowerFactor
-public import OSR.Toolkit.LogarithmFactor
-public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.BranchCuts
+import OSR.Toolkit.LinearCombinationPowerFactor
+import OSR.Toolkit.LogarithmFactor
 
 @[expose] public section
 noncomputable section

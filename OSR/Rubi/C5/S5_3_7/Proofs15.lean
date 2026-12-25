@@ -1,10 +1,15 @@
 module
 
-public import OSR.HeadSemantics
-public import OSR.Rubi.C5.S5_3_7.Proofs1
-public import OSR.Toolkit.CutResultLaws
-public import OSR.Toolkit.Nonconstant
-public import OSR.Toolkit.ReciprocalQuadratic
+public import OSR.FractionalPower.InverseFunctions
+public import OSR.Rubi.C5.S5_3_7.Stated
+public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.BranchCutConstants
+import OSR.Toolkit.CutResultLaws
+import OSR.Toolkit.LogAbs
+import OSR.Toolkit.ReciprocalQuadratic
+import OSR.Toolkit.ReductionTwoIntegrals
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section

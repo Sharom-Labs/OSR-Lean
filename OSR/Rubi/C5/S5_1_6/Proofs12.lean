@@ -1,10 +1,11 @@
 module
 
 public import OSR.Rubi.C5.S5_1_6.Stated
-public import OSR.Toolkit.EllipticReal
-public import OSR.Toolkit.ExcludedPoints
-public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.MathlibImports
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.EllipticReal
+import OSR.Toolkit.EllipticRoot
+import OSR.Toolkit.ExcludedPoints
 
 @[expose] public section
 noncomputable section

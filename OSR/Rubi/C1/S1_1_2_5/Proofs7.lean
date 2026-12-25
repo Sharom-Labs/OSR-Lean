@@ -1,11 +1,8 @@
 module
 
-public import OSR.FractionalPower.ComplexArccosh
 public import OSR.Rubi.C1.S1_1_2_5.Stated
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ReductionExponent
 public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.TrigReduction
+import Mathlib.Data.String.Basic
 
 @[expose] public section
 noncomputable section

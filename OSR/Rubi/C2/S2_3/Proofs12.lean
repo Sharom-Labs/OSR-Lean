@@ -1,9 +1,12 @@
 module
 
 public import OSR.Rubi.C2.S2_3.Stated6
-public import OSR.Toolkit.Hypergeometric2F1Real
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.EllipticRoot
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.Stated.Common
+import OSR.Toolkit.EllipticRoot
+import OSR.Toolkit.Hypergeometric2F1Calc
+import OSR.Toolkit.Hypergeometric2F1Real
 
 @[expose] public section
 noncomputable section

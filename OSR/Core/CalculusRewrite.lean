@@ -1,7 +1,7 @@
 module
 
 public import OSR.Core.Calculus
-public import OSR.Core.Decide
+import OSR.Core.Decide
 
 @[expose] public section
 

@@ -1,7 +1,10 @@
 module
 
-public import OSR.Toolkit.LocallyConstantTrigonometric
-public import OSR.Toolkit.VariesQuadratic
+public import OSR.Toolkit.BranchCuts
+import OSR.Toolkit.LocallyConstantTrigonometric
+import OSR.Toolkit.SubstitutionRule
+import OSR.Toolkit.TrigReduction
+import OSR.Toolkit.VariesQuadratic
 
 @[expose] public section
 

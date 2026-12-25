@@ -1,13 +1,11 @@
 module
 
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.Registry
 public import OSR.Rubi.C4.S4_1_9.Stated3
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.TanCarry
 public import OSR.Toolkit.PositiveFactor
-public import OSR.Toolkit.LawsWithHeads
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.AffineSubstitution
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

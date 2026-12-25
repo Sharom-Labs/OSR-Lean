@@ -1,9 +1,12 @@
 module
 
-public import OSR.HeadSemantics
+public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.C7.S7_5_2.Stated
-public import OSR.Toolkit.InverseHyperbolicSecant
-public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.BranchCutConstants
+import OSR.Toolkit.InverseHyperbolicSecant
+import OSR.Toolkit.ReductionScale
+import OSR.Toolkit.SubstitutionPowers
 
 @[expose] public section
 noncomputable section

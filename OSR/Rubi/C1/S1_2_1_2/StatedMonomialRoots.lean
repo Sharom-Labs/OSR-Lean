@@ -1,10 +1,7 @@
 module
 
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.Rubi.Stated.Common
-public import OSR.Rule
 public import OSR.HeadSemantics
+public import OSR.Rubi.Stated.Common
 
 @[expose] public section
 

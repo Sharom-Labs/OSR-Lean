@@ -1,12 +1,14 @@
 module
 
 public import OSR.Rubi.C7.S7_3_6.Stated
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.LocallyConstantPowers
-public import OSR.Toolkit.PowerSubstitution
-public import OSR.Toolkit.ReciprocalLocalFactor
-public import OSR.Toolkit.ReciprocalQuadratic
-public import OSR.Toolkit.ScaledConjugatePowers
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.LocallyConstantPowers
+import OSR.Toolkit.LogAbs
+import OSR.Toolkit.PowerSubstitution
+import OSR.Toolkit.ReciprocalLocalFactor
+import OSR.Toolkit.ReciprocalQuadratic
+import OSR.Toolkit.ScaledConjugatePowers
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section

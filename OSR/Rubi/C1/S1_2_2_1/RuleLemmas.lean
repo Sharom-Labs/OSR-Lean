@@ -1,7 +1,8 @@
 module
 
-public import OSR.Toolkit.TrinomialProducts
 public import OSR.Rubi.C1.S1_2_2_1.Stated
+public import OSR.Toolkit.TrinomialProducts
+import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section
 noncomputable section

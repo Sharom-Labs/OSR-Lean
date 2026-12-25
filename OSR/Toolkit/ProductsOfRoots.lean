@@ -1,7 +1,7 @@
 module
 
-public import OSR.Toolkit.ReductionScale
 public import OSR.Toolkit.SubstitutionBoundaryTerm
+import OSR.Toolkit.ReductionScale
 
 @[expose] public section
 

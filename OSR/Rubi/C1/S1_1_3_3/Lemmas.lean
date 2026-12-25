@@ -1,8 +1,10 @@
 module
 
-public import OSR.FractionalPower.Functions
-public import OSR.Rubi.Stated.Common
-public import OSR.Toolkit.MathlibImports
+public import Mathlib.Basic.Real.Basic
+import Mathlib.Order.Filter.Defs
+import Mathlib.Tactic.Ring.RingNF
+import Mathlib.Topology.Defs.Basic
+import OSR.Core.FractionalEntry
 
 @[expose] public section
 noncomputable section

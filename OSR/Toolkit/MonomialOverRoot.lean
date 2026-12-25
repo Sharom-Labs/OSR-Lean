@@ -1,7 +1,7 @@
 module
 
-public import OSR.Toolkit.LocalSubstitution
-public import OSR.Toolkit.RootSubstitution
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.RootSubstitution
 
 @[expose] public section
 

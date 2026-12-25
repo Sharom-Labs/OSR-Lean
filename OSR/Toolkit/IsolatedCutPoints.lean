@@ -1,8 +1,9 @@
 module
 
 public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LocallyConstantRatios
-public import OSR.Toolkit.LocallyConstantTrigonometric
+import OSR.Toolkit.LocallyConstantOffCut
+import OSR.Toolkit.LocallyConstantTrigonometric
+import OSR.Toolkit.VariesQuadratic
 
 @[expose] public section
 

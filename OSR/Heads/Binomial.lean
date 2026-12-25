@@ -1,7 +1,6 @@
 module
 
 public import OSR.HeadSemantics
-public import Mathlib.Data.Nat.Choose.Basic
 
 @[expose] public section
 

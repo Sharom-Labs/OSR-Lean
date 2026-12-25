@@ -1,7 +1,10 @@
 module
 
-public import OSR.Catalog
+public import OSR.Core.Catalog
+public import OSR.Rewrite
 public import OSR.Termination
+import Mathlib.Data.String.Basic
+import OSR.Catalog
 
 @[expose] public section
 

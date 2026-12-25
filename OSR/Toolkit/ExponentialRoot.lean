@@ -1,7 +1,7 @@
 module
 
-public import OSR.Toolkit.GeneralRoot
-public import Mathlib.Topology.Algebra.Module.Cardinality
+public import OSR.HeadSemantics
+import Mathlib.Topology.Algebra.Module.Cardinality
 
 @[expose] public section
 

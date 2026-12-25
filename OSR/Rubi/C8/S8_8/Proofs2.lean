@@ -1,10 +1,12 @@
 module
 
 public import OSR.Rubi.C8.S8_8.Stated2
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.PolyLogArcs
-public import OSR.Toolkit.PowerSubstitution
+public import OSR.Toolkit.PolyLog
 public import OSR.Toolkit.ReadsDerivative
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.ElementaryDerivatives
+import OSR.Toolkit.PolyLogArcs
+import OSR.Toolkit.PowerSubstitution
 
 @[expose] public section
 noncomputable section

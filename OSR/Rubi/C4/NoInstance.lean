@@ -1,11 +1,8 @@
 module
 
-public import OSR.Toolkit.NoInstance
 public import OSR.Rubi.C4.S4_1_1_1.Stated2
 public import OSR.Rubi.C4.S4_1_2_1.Stated2
-public import OSR.Rubi.C4.S4_1_2_1.StatedLocallyConstantFactor
 public import OSR.Rubi.C4.S4_1_5.Proofs1
-public import OSR.Rubi.C4.S4_1_5.Stated
 public import OSR.Rubi.C4.S4_1_5.Stated3
 public import OSR.Rubi.C4.S4_1_5.Stated4
 public import OSR.Rubi.C4.S4_1_6.Stated
@@ -13,38 +10,31 @@ public import OSR.Rubi.C4.S4_1_6.Stated3
 public import OSR.Rubi.C4.S4_1_6.Stated4
 public import OSR.Rubi.C4.S4_1_6.StatedOffCutLogarithms
 public import OSR.Rubi.C4.S4_3_10.Proofs1
-public import OSR.Rubi.C4.S4_3_10.Stated
 public import OSR.Rubi.C4.S4_3_10.Stated2
 public import OSR.Rubi.C4.S4_3_1_1.Proofs
-public import OSR.Rubi.C4.S4_3_1_1.Stated
 public import OSR.Rubi.C4.S4_3_1_2.Proofs4
 public import OSR.Rubi.C4.S4_3_1_2.Stated
 public import OSR.Rubi.C4.S4_3_1_2.Stated2
-public import OSR.Rubi.C4.S4_3_1_2.Stated3
 public import OSR.Rubi.C4.S4_3_1_2.StatedOffCutConjugate
 public import OSR.Rubi.C4.S4_3_1_2.StatedOffCutPowers
 public import OSR.Rubi.C4.S4_3_1_2.StatedOffCutRoots
 public import OSR.Rubi.C4.S4_3_1_2.StatedSubstitution
 public import OSR.Rubi.C4.S4_3_2_1.Proofs1
 public import OSR.Rubi.C4.S4_3_2_1.Proofs2
-public import OSR.Rubi.C4.S4_3_2_1.Stated
 public import OSR.Rubi.C4.S4_3_2_1.StatedNonzeroRadicandSplit
 public import OSR.Rubi.C4.S4_3_2_1.StatedSubstitution
 public import OSR.Rubi.C4.S4_3_3_1.Proofs1
-public import OSR.Rubi.C4.S4_3_3_1.Stated
 public import OSR.Rubi.C4.S4_3_4_1.Stated
-public import OSR.Rubi.C4.S4_3_4_2.Stated
 public import OSR.Rubi.C4.S4_5_1_2.Stated
 public import OSR.Rubi.C4.S4_5_1_2.StatedOffCutConjugateRadicands
 public import OSR.Rubi.C4.S4_7_5.Stated
 public import OSR.Rubi.C4.S4_7_7.Proofs1
-public import OSR.Rubi.C4.S4_7_7.Stated
 public import OSR.Rubi.C4.S4_7_7.StatedReductionFormulas
 public import OSR.Rubi.C4.S4_7_8.Stated
 public import OSR.Rubi.C4.S4_7_8.StatedAngleExponential
 public import OSR.Rubi.C4.S4_7_9.Proofs4
-public import OSR.Rubi.C4.S4_7_9.Stated
-public import OSR.Toolkit.NoInstanceVariant
+public import OSR.Toolkit.NoInstance
+import OSR.Toolkit.NoInstanceVariant
 
 @[expose] public section
 

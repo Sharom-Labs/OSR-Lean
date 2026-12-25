@@ -1,12 +1,10 @@
 module
 
 public import OSR.Rubi.C1.S1_4_3.Stated
-public import OSR.Toolkit.EulerShift
-public import OSR.Toolkit.SubstitutionBoundaryTerm
-public import OSR.Toolkit.SubstitutionDomain
-public import OSR.Toolkit.LocalSubstitution
 public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.LinearCombinationNear
+public import OSR.Toolkit.SubstitutionBoundaryTerm
+import OSR.Toolkit.EulerShift
+import OSR.Toolkit.LocalSubstitution
 
 @[expose] public section
 

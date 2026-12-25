@@ -1,7 +1,9 @@
 module
 
-public import OSR.Rubi.C3.S3_2_1.Proofs
-public import OSR.Toolkit.PowerWeight
+public import OSR.Rubi.C3.S3_2_1.Stated
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.PowerWeight
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

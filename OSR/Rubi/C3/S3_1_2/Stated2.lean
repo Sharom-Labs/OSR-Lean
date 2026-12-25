@@ -1,7 +1,9 @@
 module
 
 public import OSR.HeadSemantics
-public import OSR.Rubi.C3.S3_1_2.StatedLocallyConstantFactor
+public import OSR.Toolkit.Statements
+import OSR.IntegrationFindings
+import OSR.Rubi.Stated.Common
 
 @[expose] public section
 noncomputable section

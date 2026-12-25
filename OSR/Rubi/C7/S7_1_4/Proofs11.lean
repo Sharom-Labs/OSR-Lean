@@ -1,13 +1,13 @@
 module
 
-public import OSR.HeadSemantics
+public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.C7.S7_1_4.Stated
 public import OSR.Rubi.C7.S7_1_4.Stated2
-public import OSR.Toolkit.RealSumPowers
 public import OSR.Toolkit.LinearCombinationNear
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ReciprocalQuadratic
-public import OSR.Toolkit.ReductionTwoIntegrals
+public import OSR.Toolkit.RealSumPowers
+import OSR.Toolkit.FactorSlope
+import OSR.Toolkit.ReductionTwoIntegrals
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section

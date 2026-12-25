@@ -1,22 +1,13 @@
 module
 
-public import OSR.Heads.ImaginaryUnit
-public import OSR.Heads.Nonconstant
 public import OSR.Rubi.C4.S4_7_5.StatedOffCutFactors
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.EllipticPiComplex
-public import OSR.Toolkit.ExponentialRules
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.LocallyConstantTrigonometric
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Nonconstant
-public import OSR.Toolkit.PiecewiseLinearIntegrals
-public import OSR.Toolkit.PowerWeights
-public import OSR.Toolkit.ReadsDerivative
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.Statements
-public import OSR.Toolkit.SubstitutionPowers
+import OSR.Toolkit.ExponentialRules
+import OSR.Toolkit.InverseTangentSubstitution
+import OSR.Toolkit.LocallyConstantTrigonometric
+import OSR.Toolkit.Nonconstant
+import OSR.Toolkit.PowerWeights
+import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.SubstitutionPowers
 
 @[expose] public section
 

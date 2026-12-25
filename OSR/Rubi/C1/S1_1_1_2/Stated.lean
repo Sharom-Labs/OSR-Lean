@@ -1,14 +1,10 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.IntegrationFindings
-public import OSR.IntegrationNum1.Provenance
+public import OSR.Core.Calculus
 public import OSR.Rubi.Stated.Common
-public import OSR.Rule
-public import OSR.SymDeriv
 public import OSR.Toolkit.Statements
+import OSR.IntegrationFindings
+import OSR.SymDeriv
 
 @[expose] public section
 noncomputable section

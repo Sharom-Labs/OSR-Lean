@@ -1,7 +1,5 @@
 module
 
-public import OSR.Calculus
-
 @[expose] public section
 
 /-!

@@ -1,12 +1,9 @@
 module
 
-public import OSR.Rubi.C6.S6_7_9.Stated
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.LinearCombinationFunctions
 public import OSR.Rubi.C6.S6_7_9.Proofs4
-public import OSR.Rubi.C6.S6_7_9.Proofs11
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ReductionFormula
+public import OSR.Toolkit.LinearCombination
+import Mathlib.Data.String.Basic
+import OSR.Rubi.C6.S6_7_9.Proofs11
 
 @[expose] public section
 noncomputable section

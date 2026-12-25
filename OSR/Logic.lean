@@ -1,6 +1,8 @@
 module
 
+public import Mathlib.Algebra.Group.Nat.Defs
 public import OSR.LogicCore
+import OSR.Toolkit.MathlibImports
 
 @[expose] public section
 

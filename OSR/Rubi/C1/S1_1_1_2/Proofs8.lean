@@ -1,10 +1,11 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Rubi.C1.S1_1_1_2.Stated5
-public import OSR.Toolkit.CubeRootSubstitution
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Nonconstant
+public import OSR.Toolkit.LinearCombinationPolynomials
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.BranchCuts
+import OSR.Toolkit.CubeRootSubstitution
 
 @[expose] public section
 noncomputable section

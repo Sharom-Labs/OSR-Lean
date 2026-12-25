@@ -1,15 +1,16 @@
 module
 
-public import OSR.Registry
 public import OSR.Rubi.C3.S3_5.Stated5
 public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.PolyLog
-public import OSR.Toolkit.PolyLogArcs
-public import OSR.Toolkit.PowerSubstitution
 public import OSR.Toolkit.ReductionDerivative
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.LawsWithHeads
+import Mathlib.Data.String.Basic
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.ElementaryDerivatives
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.PolyLogArcs
+import OSR.Toolkit.PowerSubstitution
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 noncomputable section

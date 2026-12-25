@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.C4.S4_1_11.Proofs
+public import OSR.Rubi.C4.S4_1_11.Stated
+public import OSR.Toolkit.LinearCombination
 
 @[expose] public section
 noncomputable section

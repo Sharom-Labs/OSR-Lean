@@ -3,8 +3,16 @@ module
 public import OSR.Rubi.C1.S1_1_2_2.Stated2
 public import OSR.Rubi.C1.S1_1_2_2.Stated4
 public import OSR.Rubi.C1.S1_1_2_2.StatedQuotientByRoot
-public import OSR.Toolkit.QuotientByRoot
-public import OSR.Toolkit.MonomialOverRoot
+public import OSR.Toolkit.LinearCombinationNear
+public import OSR.Toolkit.LocallyConstantFactor
+public import OSR.Toolkit.PowerIdentities
+public import OSR.Toolkit.RootSubstitution
+import OSR.Toolkit.AbsoluteFactors
+import OSR.Toolkit.LocalSubstitution
+import OSR.Toolkit.LocallyConstantBases
+import OSR.Toolkit.MonomialOverRoot
+import OSR.Toolkit.QuotientByRoot
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 

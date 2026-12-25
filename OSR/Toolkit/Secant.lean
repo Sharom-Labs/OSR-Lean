@@ -1,10 +1,15 @@
 module
 
-public import Mathlib.Analysis.Calculus.LocalExtr.Basic
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import OSR.Toolkit.Trigonometric
-public import OSR.Toolkit.TrigonometricValues
-public import OSR.Rubi.Stated.Common
+public import OSR.Core.Calculus
+public import OSR.IntegrationNum1.Provenance
+public import OSR.Interp
+public import OSR.Toolkit.Statements
+import OSR.Core.FractionalEntry
+import OSR.IntegrationFindings
+import OSR.Rubi.Stated.Common
+import OSR.SymDeriv
+import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.TrigonometricValues
 
 @[expose] public section
 noncomputable section

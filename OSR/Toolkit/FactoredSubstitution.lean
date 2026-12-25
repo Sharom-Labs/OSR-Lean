@@ -1,11 +1,11 @@
 module
 
-public import OSR.Toolkit.AbsoluteMonomial
-public import OSR.Toolkit.AddedTerm
-public import OSR.Toolkit.ExponentialRules
-public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.PowerWeight
-public import OSR.Toolkit.VariesQuadratic
+public import OSR.Toolkit.BranchCuts
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.AbsoluteMonomial
+import OSR.Toolkit.AddedTerm
+import OSR.Toolkit.ExponentialRules
+import OSR.Toolkit.PowerWeight
 
 @[expose] public section
 

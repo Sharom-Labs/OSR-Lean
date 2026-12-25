@@ -1,18 +1,13 @@
 module
 
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.Registry
+public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.C4.S4_1_12.Stated2
-public import OSR.Toolkit.FactorReduction
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.MonomialPower
-public import OSR.Toolkit.ReductionScale
-public import OSR.Toolkit.SubstitutionRule
-public import OSR.Toolkit.TrigReduction
 public import OSR.Toolkit.ImaginaryVariable
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.MonomialPower
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.FactorReduction
+import OSR.Toolkit.ReductionScale
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

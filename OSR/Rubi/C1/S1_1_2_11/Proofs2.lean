@@ -1,11 +1,10 @@
 module
 
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.Registry
+public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.C1.S1_1_2_11.Stated2
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.SubstitutionRule
+import Mathlib.Data.String.Basic
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

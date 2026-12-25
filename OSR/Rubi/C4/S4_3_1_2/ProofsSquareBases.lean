@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.C4.S4_3_1_2.ProofsOffCutSubstitution
+public import OSR.Rubi.C4.S4_3_1_2.StatedOffCutSubstitution
+import OSR.Rubi.C4.S4_3_1_2.ProofsOffCutSubstitution
 
 @[expose] public section
 

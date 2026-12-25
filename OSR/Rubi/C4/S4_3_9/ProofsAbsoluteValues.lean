@@ -1,11 +1,10 @@
 module
 
 public import OSR.Rubi.C4.S4_3_9.StatedAbsoluteValues
-public import OSR.Toolkit.AbsoluteFactors
-public import OSR.Toolkit.AbsoluteSquares
-public import OSR.Toolkit.LocallyConstantSlope
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.Statements
+import OSR.IntegrationFindings
+import OSR.Toolkit.AbsoluteFactors
+import OSR.Toolkit.AbsoluteSquares
+import OSR.Toolkit.LocallyConstantSlope
 
 @[expose] public section
 

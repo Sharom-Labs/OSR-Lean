@@ -2,7 +2,6 @@ module
 
 public import OSR.Toolkit.CutResultLaws
 public import OSR.Toolkit.FactorSlope
-public import OSR.Toolkit.LogAbs
 
 @[expose] public section
 

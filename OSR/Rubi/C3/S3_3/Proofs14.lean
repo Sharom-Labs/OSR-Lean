@@ -2,9 +2,6 @@ module
 
 public import OSR.Rubi.C3.S3_3.Stated
 public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.Statements
 
 @[expose] public section
 noncomputable section

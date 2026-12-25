@@ -4,8 +4,8 @@ public import OSR.Rubi.C2.S2_3.StatedConstantFactor
 public import OSR.Rubi.C2.S2_3.StatedLocallyConstantFactor
 public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LocallyConstantSquares
-public import OSR.Toolkit.ReductionExponent
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.ReductionExponent
 
 @[expose] public section
 

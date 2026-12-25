@@ -2,6 +2,8 @@ module
 
 public import OSR.HeadSemantics
 public import OSR.Toolkit.IncompleteGamma
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import OSR.Toolkit.EvenPower
 
 @[expose] public section
 

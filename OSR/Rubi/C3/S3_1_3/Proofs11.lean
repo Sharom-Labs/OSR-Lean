@@ -1,15 +1,17 @@
 module
 
+public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.C3.S3_1_3.Stated
 public import OSR.Rubi.C3.S3_1_3.Stated5
-public import OSR.Toolkit.BranchCutResult
-public import OSR.Toolkit.BranchCutShapes
 public import OSR.Toolkit.EllipticRoot
-public import OSR.Toolkit.LogarithmParts
-public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LocallyConstantSquares
-public import OSR.Toolkit.OffLogLaws
-public import OSR.Toolkit.SlitRoots
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.BranchCutResult
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.LogAbs
+import OSR.Toolkit.LogarithmParts
+import OSR.Toolkit.Nonconstant
+import OSR.Toolkit.SlitRoots
 
 @[expose] public section
 noncomputable section

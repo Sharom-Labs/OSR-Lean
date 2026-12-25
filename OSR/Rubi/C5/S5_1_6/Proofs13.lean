@@ -1,11 +1,9 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Rubi.C5.S5_1_6.Stated2
 public import OSR.Toolkit.InverseSineFunctions
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ReductionTwoIntegrals
-public import OSR.Toolkit.SharedIntegrals
+public import OSR.Toolkit.OffCutThin
+import OSR.Toolkit.SharedIntegrals
 
 @[expose] public section
 noncomputable section

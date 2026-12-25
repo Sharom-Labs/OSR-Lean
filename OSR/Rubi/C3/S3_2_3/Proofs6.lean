@@ -1,8 +1,13 @@
 module
 
 public import OSR.Rubi.C3.S3_2_3.Proofs
-public import OSR.Toolkit.InverseFunctionPowers
-public import OSR.Toolkit.ReductionFormula
+public import OSR.Toolkit.LinearCombination
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.InverseFunctionPowers
+import OSR.Toolkit.RealRule
+import OSR.Toolkit.ReductionFormula
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

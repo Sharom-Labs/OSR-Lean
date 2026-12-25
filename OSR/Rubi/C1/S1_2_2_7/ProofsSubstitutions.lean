@@ -1,8 +1,9 @@
 module
 
 public import OSR.Rubi.C1.S1_2_2_7.Stated
-public import OSR.Toolkit.DerivedSubstitution
-public import OSR.Toolkit.LinearCombinationNear
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.DerivedSubstitution
+import OSR.Toolkit.SubstitutionDomain
 
 /-! # Section 1.2.2.7: substitutions with square roots -/
 

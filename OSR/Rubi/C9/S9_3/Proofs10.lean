@@ -2,8 +2,6 @@ module
 
 public import OSR.Rubi.C9.S9_3.Stated7
 public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.LinearCombinationNear
-public import OSR.Toolkit.MathlibImports
 
 @[expose] public section
 noncomputable section

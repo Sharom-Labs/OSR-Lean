@@ -1,8 +1,11 @@
 module
 
 public import OSR.Toolkit.BranchCutSubstitution
-public import OSR.Toolkit.ElementaryDerivatives
-public import OSR.Toolkit.LawsWithHeads
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+import Mathlib.Data.String.Basic
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.ElementaryDerivatives
+import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section
 

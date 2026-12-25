@@ -2,11 +2,10 @@ module
 
 public import OSR.Heads.EllipticPi
 public import OSR.Toolkit.BranchCuts
-public import OSR.Toolkit.ComplexSquareRoots
-public import OSR.Toolkit.Elliptic
-public import OSR.Toolkit.EllipticArc
-public import OSR.Toolkit.SlitRoots
-public import OSR.Toolkit.Nonconstant
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import OSR.Toolkit.ComplexSquareRoots
+import OSR.Toolkit.Nonconstant
+import OSR.Toolkit.SlitRoots
 
 @[expose] public section
 

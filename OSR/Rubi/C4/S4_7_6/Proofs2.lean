@@ -1,13 +1,9 @@
 module
 
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.HeadSemantics
-public import OSR.Registry
 public import OSR.Rubi.C4.S4_7_6.Stated2
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.SharedIntegrals
-public import OSR.Toolkit.TrigReduction
+public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.SharedIntegrals
 
 @[expose] public section
 noncomputable section

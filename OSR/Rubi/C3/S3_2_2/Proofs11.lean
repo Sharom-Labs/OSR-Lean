@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.Functions
 public import OSR.Rubi.C3.S3_2_2.Stated
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.LogarithmRatios
-public import OSR.Toolkit.OffLogLaws
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.BranchCutLogarithm
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.LogarithmRatios
 
 @[expose] public section
 noncomputable section

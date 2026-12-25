@@ -1,10 +1,13 @@
 module
 
+public import OSR.Heads.Nonconstant
 public import OSR.Rubi.C9.S9_1.Stated
-public import OSR.Toolkit.EllipticPiComplex
-public import OSR.Toolkit.LogAbs
-public import OSR.Toolkit.Nonconstant
-public import OSR.Toolkit.SubstitutionDomain
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.Toolkit.EllipticPiComplex
+import OSR.Toolkit.InverseTangentSubstitution
+import OSR.Toolkit.LogAbs
+import OSR.Toolkit.Nonconstant
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section

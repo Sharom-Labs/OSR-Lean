@@ -1,13 +1,15 @@
 module
 
-public import OSR.Toolkit.BranchCutPoints
+public import OSR.FractionalPower.Functions
 public import OSR.Rubi.C8.S8_6.Lemmas
-public import OSR.Heads.IncompleteGamma
-public import OSR.Toolkit.ExcludedArguments
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.SubstitutionRule
 public import OSR.Rubi.C8.S8_6.Stated
-public import OSR.Toolkit.LawsWithHeads
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.Stated.Common
+import OSR.Toolkit.BranchCutPoints
+import OSR.Toolkit.ExcludedArguments
+import OSR.Toolkit.ExcludedPoints
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

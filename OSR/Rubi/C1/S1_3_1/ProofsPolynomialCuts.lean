@@ -2,9 +2,13 @@ module
 
 public import OSR.Rubi.C1.S1_3_1.Stated2
 public import OSR.Rubi.C1.S1_3_1.StatedPolynomialAbsoluteValues
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.PolynomialFactors
+import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.LocallyConstantPowers
+import OSR.Toolkit.LogAbs
+import OSR.Toolkit.LogarithmicDerivative
+import OSR.Toolkit.PolynomialCoefficients
+import OSR.Toolkit.PolynomialFactors
+import OSR.Toolkit.PolynomialReduction
 
 @[expose] public section
 noncomputable section

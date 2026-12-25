@@ -1,7 +1,9 @@
 module
 
-public import OSR.Toolkit.InverseTangentValues
-public import OSR.Toolkit.ReciprocalRoots
+public import OSR.Toolkit.BranchCutLogarithm
+public import OSR.Toolkit.EllipticArc
+import OSR.Toolkit.ReciprocalRoots
+import OSR.Toolkit.SlitRoots
 
 @[expose] public section
 

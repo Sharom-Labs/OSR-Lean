@@ -1,7 +1,10 @@
 module
 
-public import OSR.Rubi.C3.S3_1_4.Proofs1
-public import OSR.Toolkit.PowerWeight
+public import OSR.Rubi.C3.S3_1_4.Stated
+public import OSR.Toolkit.LinearCombination
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.PowerWeight
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 noncomputable section

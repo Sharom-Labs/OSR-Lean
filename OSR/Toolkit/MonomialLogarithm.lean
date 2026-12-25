@@ -1,7 +1,6 @@
 module
 
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.OffLogLaws
+public import OSR.Toolkit.BranchCutLogarithm
 public import OSR.Toolkit.PowerWeight
 
 @[expose] public section

@@ -2,11 +2,12 @@ module
 
 public import OSR.Rubi.C1.S1_4_1.Stated2
 public import OSR.Rubi.C1.S1_4_1.Stated4
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.PolynomialConstantTerm
-public import OSR.Toolkit.PolynomialReduction
-public import OSR.Toolkit.ReductionScale
+public import OSR.Toolkit.LinearCombinationPolynomials
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.PolynomialConstantTerm
+import OSR.Toolkit.PolynomialReduction
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 noncomputable section

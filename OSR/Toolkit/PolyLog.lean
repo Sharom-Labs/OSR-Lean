@@ -1,9 +1,7 @@
 module
 
 public import OSR.FractionalPower.Functions
-public import OSR.FractionalPower.WithExt
 public import OSR.Heads.PolyLog
-public import OSR.Toolkit.MathlibImports
 
 @[expose] public section
 

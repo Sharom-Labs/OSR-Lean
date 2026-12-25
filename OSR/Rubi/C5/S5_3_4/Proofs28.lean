@@ -2,9 +2,7 @@ module
 
 public import OSR.Rubi.C5.S5_3_4.Stated
 public import OSR.Rubi.C5.S5_3_4.Stated4
-public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.LinearCombinationFunctions
-public import OSR.Toolkit.LinearCombinationNear
 
 @[expose] public section
 

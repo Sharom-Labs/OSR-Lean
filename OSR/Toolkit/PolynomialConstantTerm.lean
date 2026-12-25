@@ -1,7 +1,8 @@
 module
 
-public import OSR.Toolkit.PolynomialReduction
-public import Mathlib.Algebra.Polynomial.Expand
+public import OSR.Toolkit.LinearCombinationPolynomials
+import Mathlib.Algebra.CharZero.Infinite
+import Mathlib.Algebra.Polynomial.Expand
 
 @[expose] public section
 

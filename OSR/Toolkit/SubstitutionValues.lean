@@ -1,10 +1,8 @@
 module
 
-public import OSR.Toolkit.AbsoluteFactors
-public import OSR.Toolkit.AbsoluteRatios
-public import OSR.Toolkit.LocallyConstantSlope
-public import OSR.Toolkit.LocallyConstantSubstitution
-public import OSR.Toolkit.RealRootSigns
+public import OSR.Toolkit.LocallyConstantBases
+public import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.ConstantFactor
 
 @[expose] public section
 

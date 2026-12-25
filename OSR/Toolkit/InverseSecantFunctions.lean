@@ -1,14 +1,11 @@
 module
 
-public import OSR.HeadSemantics
-public import OSR.Toolkit.BranchCuts
+public import OSR.Toolkit.EllipticArc
 public import OSR.Toolkit.InverseSecantSubstitution
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.Nonconstant
-public import OSR.Toolkit.OffCutThin
-public import OSR.Toolkit.ReciprocalQuadratic
-public import OSR.Toolkit.ReciprocalRoots
-public import OSR.Toolkit.ReductionDerivative
+import OSR.Toolkit.ReciprocalQuadratic
+import OSR.Toolkit.ReciprocalRoots
+import OSR.Toolkit.SlitRoots
 
 @[expose] public section
 noncomputable section

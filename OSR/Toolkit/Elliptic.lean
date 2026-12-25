@@ -1,12 +1,11 @@
 module
 
-public import OSR.ComplexArctan
-public import OSR.FractionalPower.InverseFunctions
-public import OSR.FractionalPower.WithExt
 public import OSR.Heads.EllipticE
-public import OSR.Heads.EllipticF
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.EllipticRoot
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+import OSR.ComplexArctan
+import OSR.FractionalPower.InverseFunctions
 
 @[expose] public section
 

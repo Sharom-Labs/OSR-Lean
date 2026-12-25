@@ -1,8 +1,9 @@
 module
 
-public import OSR.FractionalPower.ComplexArccosh
 public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.EllipticRoot
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+import OSR.FractionalPower.ComplexArccosh
+import OSR.Toolkit.EllipticRoot
 
 @[expose] public section
 

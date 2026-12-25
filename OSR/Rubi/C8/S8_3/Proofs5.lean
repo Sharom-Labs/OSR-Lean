@@ -3,10 +3,12 @@ module
 public import OSR.Rubi.C8.S8_3.Lemmas
 public import OSR.Rubi.C8.S8_3.Lemmas2
 public import OSR.Rubi.C8.S8_3.Stated
-public import OSR.Toolkit.LogAbs
-public import OSR.Toolkit.LogarithmSubstitution
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.PowerSubstitution
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.ElementaryDerivatives
+import OSR.Toolkit.LogAbs
+import OSR.Toolkit.LogarithmSubstitution
+import OSR.Toolkit.PowerSubstitution
 
 @[expose] public section
 noncomputable section

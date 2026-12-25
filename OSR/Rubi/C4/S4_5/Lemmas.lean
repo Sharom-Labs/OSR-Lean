@@ -1,18 +1,9 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.FractionalPower.Toolkit
-public import OSR.IntegrationFindings
-public import OSR.IntegrationNum1.Provenance
-public import OSR.Interp
-public import OSR.RecLin
-public import OSR.Rewrite
-public import OSR.Rule
-public import OSR.SymDeriv
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.IntegerLiterals
+public import Mathlib.Analysis.Complex.Trigonometric
+public import OSR.Core.Rule
+import OSR.Core.Calculus
+import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section
 noncomputable section

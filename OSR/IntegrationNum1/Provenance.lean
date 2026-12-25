@@ -1,6 +1,8 @@
 module
 
-public import OSR.IntegrationFindings
+public import OSR.Core.Rule
+import OSR.Core.Calculus
+import OSR.IntegrationFindings
 
 @[expose] public section
 

@@ -1,15 +1,10 @@
 module
 
-public import OSR.Calculus
-public import OSR.ComplexArctan
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-public import Mathlib.Analysis.SpecialFunctions.Sqrt
-public import Mathlib.Analysis.Calculus.Deriv.ZPow
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
-public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+public import OSR.Calculus
+import OSR.ComplexArctan
+import OSR.Rewrite
+import OSR.Toolkit.MathlibImports
 
 @[expose] public section
 

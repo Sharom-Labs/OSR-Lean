@@ -1,7 +1,8 @@
 module
 
-public import OSR.Toolkit.InverseTangentSubstitution
 public import OSR.Toolkit.PowerIdentities
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.InverseTangentSubstitution
 
 @[expose] public section
 

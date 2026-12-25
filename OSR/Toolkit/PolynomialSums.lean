@@ -1,9 +1,8 @@
 module
 
-public import OSR.Toolkit.PolynomialReduction
-public import OSR.Toolkit.LinearCombinationPolynomials
+public import OSR.Heads.Polynomial
 public import OSR.Heads.Sum
-public import Mathlib.Algebra.Polynomial.Derivative
+import OSR.Toolkit.LinearCombinationPolynomials
 
 @[expose] public section
 

@@ -1,12 +1,16 @@
 module
 
-public import OSR.Rubi.C5.S5_3_4.Proofs1
-public import OSR.Rubi.C5.S5_3_4.Proofs2
-public import OSR.Rubi.C5.S5_3_4.Proofs3
-public import OSR.Rubi.C5.S5_3_4.Proofs4
-public import OSR.Rubi.C5.S5_3_4.Proofs5
 public import OSR.Rubi.C5.S5_3_4.Stated
 public import OSR.Toolkit.NonzeroFactors
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.C5.S5_3_4.Proofs1
+import OSR.Rubi.C5.S5_3_4.Proofs2
+import OSR.Rubi.C5.S5_3_4.Proofs3
+import OSR.Rubi.C5.S5_3_4.Proofs4
+import OSR.Rubi.C5.S5_3_4.Proofs5
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.General
+import OSR.Toolkit.OffLogLaws
 
 @[expose] public section
 

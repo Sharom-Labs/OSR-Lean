@@ -1,6 +1,6 @@
 module
 
-public import OSR.Toolkit.MathlibImports
+public import OSR.FractionalPower.Functions
 public import OSR.Rubi.C8.S8_6.Lemmas2
 
 @[expose] public section

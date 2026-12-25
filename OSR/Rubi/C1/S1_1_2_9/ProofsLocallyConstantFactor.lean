@@ -2,9 +2,10 @@ module
 
 public import OSR.Rubi.C1.S1_1_2_9.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LocallyConstantQuotients
-public import OSR.Toolkit.LocallyConstantRatios
-public import OSR.Toolkit.LocallyConstantSquares
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.LocallyConstantQuotients
+import OSR.Toolkit.LocallyConstantRatios
+import OSR.Toolkit.LocallyConstantSquares
 
 @[expose] public section
 

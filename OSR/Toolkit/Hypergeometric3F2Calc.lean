@@ -1,8 +1,8 @@
 module
 
+public import OSR.FractionalPower.InverseFunctions
 public import OSR.Heads.HypergeometricPFQ
 public import OSR.Toolkit.Hypergeometric2F1Calc
-public import OSR.FractionalPower.InverseFunctions
 public import OSR.Toolkit.LinearCombination
 
 @[expose] public section

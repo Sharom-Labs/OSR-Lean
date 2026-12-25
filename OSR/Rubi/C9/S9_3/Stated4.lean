@@ -1,10 +1,8 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Heads.Derivative
 public import OSR.Heads.ImaginaryUnit
 public import OSR.Heads.Polynomial
-public import OSR.Heads.Rational
 public import OSR.Heads.Sum
 public import OSR.Rubi.Stated.Common
 

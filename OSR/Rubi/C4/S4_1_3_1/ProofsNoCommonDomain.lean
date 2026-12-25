@@ -1,7 +1,8 @@
 module
 
-public import OSR.Rubi.C4.S4_1_3_1.ProofsLocallyConstantFactor
+public import OSR.Rubi.C4.S4_1_3_1.StatedLocallyConstantFactor
 public import OSR.Toolkit.NoCommonDomain
+import OSR.Toolkit.PowersOfSquares
 
 @[expose] public section
 

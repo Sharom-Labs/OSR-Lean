@@ -1,10 +1,8 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Rubi.C1.S1_1_3_7.Stated6
-public import OSR.Toolkit.LinearCombinationHalves
-public import OSR.Toolkit.LinearCombinationRoots
-public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.LinearCombinationNear
+import OSR.Toolkit.LinearCombinationHalves
 
 @[expose] public section
 noncomputable section

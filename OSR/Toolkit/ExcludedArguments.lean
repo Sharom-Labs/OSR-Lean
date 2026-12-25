@@ -1,7 +1,7 @@
 module
 
-public import OSR.Toolkit.ExcludedPoints
 public import OSR.Toolkit.IntegralFunctions
+import OSR.Toolkit.ExcludedPoints
 
 @[expose] public section
 

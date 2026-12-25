@@ -1,10 +1,10 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Heads.ImaginaryUnit
 public import OSR.Heads.Polynomial
 public import OSR.Heads.Rational
-public import OSR.Rubi.Stated.Common
+public import OSR.IntegrationNum1.Provenance
+import OSR.Rubi.Stated.Common
 
 @[expose] public section
 

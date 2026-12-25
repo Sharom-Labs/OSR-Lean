@@ -1,9 +1,9 @@
 module
 
-public import OSR.Toolkit.PolynomialReduction
 public import OSR.Heads.Derivative
-public import Mathlib.Algebra.Polynomial.Expand
-public import Mathlib.Analysis.Calculus.Deriv.Polynomial
+public import OSR.Heads.Polynomial
+import Mathlib.Algebra.Polynomial.Expand
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
 
 @[expose] public section
 

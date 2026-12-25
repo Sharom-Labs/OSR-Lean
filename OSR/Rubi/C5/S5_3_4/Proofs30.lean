@@ -2,7 +2,15 @@ module
 
 public import OSR.Rubi.C5.S5_3_4.Stated
 public import OSR.Toolkit.InverseTangentHalfPowers
-public import OSR.Toolkit.PowersOfSquares
+public import OSR.Toolkit.InverseTangentValues
+public import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.BranchCutConstants
+import OSR.Toolkit.BranchCutSubstitution
+import OSR.Toolkit.InverseSecantSubstitution
+import OSR.Toolkit.InverseTangentSubstitution
+import OSR.Toolkit.PowersOfSquares
+import OSR.Toolkit.ReciprocalQuadratic
+import OSR.Toolkit.SlitRoots
 
 @[expose] public section
 noncomputable section

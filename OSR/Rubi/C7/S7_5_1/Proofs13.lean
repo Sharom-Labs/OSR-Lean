@@ -1,13 +1,16 @@
 module
 
 public import OSR.Rubi.C7.S7_5_1.Stated
-public import OSR.Toolkit.InverseTangentSubstitution
-public import OSR.Toolkit.ReductionScale
-public import OSR.Toolkit.CutResultSeveral
 public import OSR.Toolkit.CutResultLaws
-public import OSR.Toolkit.InverseHyperbolicSecantParts
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.ThreeLogarithms
+public import OSR.Toolkit.CutResultSeveral
+public import OSR.Toolkit.ExponentialInverseHyperbolic
+import OSR.Toolkit.BranchCutDirect
+import OSR.Toolkit.InverseTangentSubstitution
+import OSR.Toolkit.LogAbs
+import OSR.Toolkit.LogarithmSlopes
+import OSR.Toolkit.ReductionScale
+import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.ThreeLogarithms
 
 @[expose] public section
 noncomputable section

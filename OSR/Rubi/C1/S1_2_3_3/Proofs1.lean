@@ -1,39 +1,25 @@
 module
 
-public import OSR.Toolkit.LinearCombinationRoots
-public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.WeakerConditions
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Basic.Real.Sign
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.FractionalPower.Functions
-public import OSR.FractionalPower.InverseFunctions
-public import OSR.FractionalPower.RealCounterexample
-public import OSR.FractionalPower.Semantics
-public import OSR.FractionalPower.Toolkit
-public import OSR.FractionalPower.TrinomialToolkit
-public import OSR.IntegrationFindings
-public import OSR.IntegrationNum1.Provenance
-public import OSR.Interp
-public import OSR.Registry
-public import OSR.Rewrite
-public import OSR.Rubi.C1.S1.Lemmas
 public import OSR.Rubi.C1.S1_2_3_3.Stated
-public import OSR.Rubi.Stated.Common
-public import OSR.Rule
-public import OSR.SymDeriv
-public import OSR.Toolkit.ComplexSquareRoots
-public import OSR.Toolkit.General
-public import OSR.Toolkit.IntegerLiterals
-public import OSR.Toolkit.IntegerPowers
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.Statements
-public import OSR.Toolkit.DefinedCondition
-public import OSR.Toolkit.HalfPower
-public import OSR.Toolkit.PowerSplit
 public import OSR.Toolkit.LinearCombinationNear
+import Aesop.Frontend.Tactic
+import Aesop.Main
+import Mathlib.Data.String.Basic
+import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.RealCounterexample
+import OSR.FractionalPower.TrinomialToolkit
+import OSR.IntegrationFindings
+import OSR.Rubi.C1.S1.Lemmas
+import OSR.Toolkit.DefinedCondition
+import OSR.Toolkit.General
+import OSR.Toolkit.HalfPower
+import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.LinearCombinationRoots
+import OSR.Toolkit.PowerSplit
+import OSR.Toolkit.ReductionFormula
+import OSR.Toolkit.TrinomialSupport
+import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
 noncomputable section

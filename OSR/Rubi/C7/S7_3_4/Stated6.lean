@@ -1,6 +1,8 @@
 module
 
-public import OSR.Rubi.Stated.Common
+public import OSR.Core.Calculus
+public import OSR.IntegrationNum1.Provenance
+import OSR.Rubi.Stated.Common
 
 @[expose] public section
 

@@ -1,9 +1,17 @@
 module
 
-public import OSR.Rubi.C5.S5_3_4.Proofs33
-public import OSR.Toolkit.ArctanLogarithm
-public import OSR.Toolkit.ConjugateQuotient
-public import OSR.Toolkit.LocallyConstantSum
+public import OSR.Rubi.C5.S5_3_4.Stated2
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.Rubi.C5.S5_3_4.Proofs18
+import OSR.Rubi.C5.S5_3_4.Proofs29
+import OSR.Toolkit.ArctanLogarithm
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.ConjugateQuotient
+import OSR.Toolkit.CutThinQuadratic
+import OSR.Toolkit.ErrorIntegrals
+import OSR.Toolkit.InverseTangentSubstitution
+import OSR.Toolkit.LocallyConstantSum
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section

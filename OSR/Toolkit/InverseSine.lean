@@ -1,10 +1,9 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Analysis.SpecialFunctions.Arcosh
-public import Mathlib.Analysis.SpecialFunctions.Arsinh
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
-public import OSR.Toolkit.General
+public import OSR.IntegrationNum1.Provenance
+public import OSR.SymDeriv
+import OSR.Core.FractionalEntry
+import OSR.IntegrationFindings
 
 @[expose] public section
 noncomputable section

@@ -1,9 +1,12 @@
 module
 
+public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.C5.S5_3_6.Stated
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.TrigReduction
+public import OSR.Toolkit.LinearCombination
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.BranchCutLogarithm
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.TrigReduction
 
 @[expose] public section
 

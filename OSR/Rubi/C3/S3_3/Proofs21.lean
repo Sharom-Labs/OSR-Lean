@@ -1,11 +1,11 @@
 module
 
 public import OSR.Rubi.C3.S3_3.Stated8
-public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.LogAbs
-public import OSR.Toolkit.LogarithmRatios
-public import OSR.Toolkit.PolyLog
-public import OSR.Toolkit.PowerSubstitution
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.LogAbs
+import OSR.Toolkit.LogarithmRatios
+import OSR.Toolkit.PolyLog
+import OSR.Toolkit.PowerSubstitution
 
 @[expose] public section
 noncomputable section

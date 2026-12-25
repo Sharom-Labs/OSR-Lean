@@ -1,14 +1,16 @@
 module
 
 public import OSR.Rubi.C5.S5_3_6.Stated2
-public import OSR.Toolkit.BranchCutSubstitution
-public import OSR.Toolkit.ConjugatePowers
-public import OSR.Toolkit.ConjugateQuotient
-public import OSR.Toolkit.LocallyConstantPowers
-public import OSR.Toolkit.ReciprocalQuadratic
-public import OSR.Toolkit.ErrorIntegrals
-public import OSR.Toolkit.OffLogLaws
-public import OSR.Toolkit.ReciprocalPowers
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.BranchCutSubstitution
+import OSR.Toolkit.ConjugatePowers
+import OSR.Toolkit.ConjugateQuotient
+import OSR.Toolkit.CutResultLaws
+import OSR.Toolkit.ErrorIntegrals
+import OSR.Toolkit.LocallyConstantPowers
+import OSR.Toolkit.ReciprocalPowers
+import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 

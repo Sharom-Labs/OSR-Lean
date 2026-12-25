@@ -1,8 +1,7 @@
 module
 
-public import OSR.Toolkit.AbsoluteRatios
 public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.MathlibImports
+import OSR.Toolkit.AbsoluteRatios
 
 @[expose] public section
 

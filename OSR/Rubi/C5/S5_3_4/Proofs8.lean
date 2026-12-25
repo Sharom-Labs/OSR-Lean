@@ -1,12 +1,8 @@
 module
 
-public import OSR.Toolkit.LinearCombination
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.Registry
 public import OSR.Rubi.C5.S5_3_4.Stated2
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.SubstitutionRule
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

@@ -1,16 +1,12 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Rubi.C4.S4_1_7.StatedIntegerPowerFactors
-public import OSR.Toolkit.AbsoluteFactors
-public import OSR.Toolkit.AbsoluteRatios
 public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LocallyConstantRatios
-public import OSR.Toolkit.LocallyConstantSlope
-public import OSR.Toolkit.LocallyConstantTrigonometric
-public import OSR.Toolkit.RealRootSigns
-public import OSR.Toolkit.ScaledIntegerPowers
-public import OSR.Toolkit.Statements
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.AbsoluteFactors
+import OSR.Toolkit.AbsoluteRatios
+import OSR.Toolkit.LocallyConstantTrigonometric
+import OSR.Toolkit.ScaledIntegerPowers
 
 @[expose] public section
 

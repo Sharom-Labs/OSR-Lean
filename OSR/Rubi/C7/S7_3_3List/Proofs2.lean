@@ -2,14 +2,15 @@ module
 
 public import OSR.Rubi.C7.S7_3_3List.Stated
 public import OSR.Rubi.C7.S7_3_3List.Stated2
-public import OSR.Toolkit.ConjugatePowers
-public import OSR.Toolkit.ExponentialPowerQuadratic
-public import OSR.Toolkit.PowerSubstitution
-public import OSR.Toolkit.ReciprocalLocalFactor
-public import OSR.Toolkit.ReciprocalPowers
-public import OSR.Toolkit.ReciprocalQuadratic
-public import OSR.Toolkit.ScaledConjugatePowers
-public import OSR.Toolkit.SubstitutionDomain
+public import OSR.Toolkit.LinearCombinationFunctions
+public import OSR.Toolkit.PowerIdentities
+import OSR.Toolkit.ExponentialPowerQuadratic
+import OSR.Toolkit.ReciprocalLocalFactor
+import OSR.Toolkit.ReciprocalPowers
+import OSR.Toolkit.ReciprocalQuadratic
+import OSR.Toolkit.ReductionTwoIntegrals
+import OSR.Toolkit.ScaledConjugatePowers
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section

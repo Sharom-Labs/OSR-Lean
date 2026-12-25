@@ -1,7 +1,7 @@
 module
 
 public import OSR.Toolkit.EllipticArc
-public import OSR.Toolkit.SqrtRatio
+import OSR.Toolkit.SqrtRatio
 
 @[expose] public section
 

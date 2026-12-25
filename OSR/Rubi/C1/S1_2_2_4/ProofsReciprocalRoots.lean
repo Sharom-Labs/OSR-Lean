@@ -1,7 +1,9 @@
 module
 
 public import OSR.Rubi.C1.S1_2_2_4.StatedReciprocalRoots
-public import OSR.Toolkit.ReciprocalRootSubstitution
+public import OSR.Toolkit.LinearCombinationNear
+public import OSR.Toolkit.PowerIdentities
+public import OSR.Toolkit.RootSubstitution
 
 @[expose] public section
 

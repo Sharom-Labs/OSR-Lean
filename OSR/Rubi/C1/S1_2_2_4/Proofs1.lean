@@ -1,28 +1,12 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import OSR.Calculus
-public import OSR.FractionalPower.Functions
-public import OSR.FractionalPower.InverseFunctions
-public import OSR.FractionalPower.RealCounterexample
-public import OSR.FractionalPower.Semantics
-public import OSR.FractionalPower.Toolkit
-public import OSR.IntegrationFindings
-public import OSR.IntegrationNum1.Provenance
-public import OSR.Interp
-public import OSR.Registry
-public import OSR.Rewrite
-public import OSR.Rubi.C1.S1_2.Lemmas
 public import OSR.Rubi.C1.S1_2_2_4.Stated
-public import OSR.Rubi.Stated.Common
-public import OSR.Rule
-public import OSR.SymDeriv
-public import OSR.Toolkit.Algebraic
-public import OSR.Toolkit.ComplexSquareRoots
-public import OSR.Toolkit.General
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.TrinomialProducts
+import Mathlib.Data.String.Basic
+import OSR.FractionalPower.RealCounterexample
+import OSR.Toolkit.Algebraic
+import OSR.Toolkit.General
+import OSR.Toolkit.TrinomialProducts
 
 @[expose] public section
 noncomputable section

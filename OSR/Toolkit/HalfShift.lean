@@ -1,7 +1,9 @@
 module
 
-public import OSR.Toolkit.General
-public import OSR.Toolkit.LinearCombination
+public import OSR.FractionalPower.Semantics
+import Mathlib.Tactic.Linter.Style
+import OSR.Toolkit.General
+import OSR.Toolkit.LinearCombination
 
 @[expose] public section
 

@@ -1,7 +1,7 @@
 module
 
-public import OSR.Rule
-public import OSR.LogicOps
+public import OSR.Interp
+import OSR.LogicOps
 
 @[expose] public section
 

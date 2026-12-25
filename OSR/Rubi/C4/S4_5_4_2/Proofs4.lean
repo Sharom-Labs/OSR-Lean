@@ -1,8 +1,7 @@
 module
 
-public import Mathlib.Tactic
 public import OSR.Rubi.C4.S4_5_4_2.Stated
-public import OSR.Toolkit.ReductionFormula
+public import OSR.Toolkit.LinearCombination
 
 @[expose] public section
 noncomputable section

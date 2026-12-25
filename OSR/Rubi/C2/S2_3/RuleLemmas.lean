@@ -1,7 +1,8 @@
 module
 
-public import OSR.Toolkit.Exponential
 public import OSR.Rubi.C2.S2_3.Stated
+public import OSR.Toolkit.Exponential
+import OSR.Toolkit.General
 
 @[expose] public section
 noncomputable section

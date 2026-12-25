@@ -1,10 +1,11 @@
 module
 
-public import OSR.Rubi.C2.S2_3.Lemmas
+public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.C2.S2_3.Stated
-public import OSR.Toolkit.BranchCuts
-public import OSR.Toolkit.Exponential
-public import OSR.Toolkit.MathlibImports
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import OSR.Rubi.C2.S2_3.Lemmas
+import OSR.Toolkit.Exponential
+import OSR.Toolkit.General
 
 @[expose] public section
 noncomputable section

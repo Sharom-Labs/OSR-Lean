@@ -1,10 +1,14 @@
 module
 
 public import OSR.Rubi.C9.S9_2.Stated
-public import OSR.Toolkit.BranchCutLogarithm
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.Nonconstant
-public import OSR.Toolkit.PiecewiseLinearIntegrals
+public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.ReadsDerivative
+import OSR.Toolkit.InverseTangentSubstitution
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.Nonconstant
+import OSR.Toolkit.PiecewiseLinear
+import OSR.Toolkit.PiecewiseLinearIntegrals
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section

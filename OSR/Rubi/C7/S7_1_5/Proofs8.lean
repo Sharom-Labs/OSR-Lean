@@ -1,8 +1,9 @@
 module
 
+public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.C7.S7_1_5.Stated4
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.OffLogLaws
+import OSR.Toolkit.PowersOfSquares
 
 @[expose] public section
 noncomputable section

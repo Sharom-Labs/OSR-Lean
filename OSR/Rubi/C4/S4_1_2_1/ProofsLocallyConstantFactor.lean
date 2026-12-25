@@ -3,12 +3,14 @@ module
 public import OSR.Rubi.C4.S4_1_2_1.StatedConstantFactor
 public import OSR.Rubi.C4.S4_1_2_1.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LocallyConstantMonomials
-public import OSR.Toolkit.LocallyConstantQuotients
-public import OSR.Toolkit.LocallyConstantRatios
-public import OSR.Toolkit.LocallyConstantSquares
-public import OSR.Toolkit.LocallyConstantTrigonometric
-public import OSR.Toolkit.TrigReduction
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.CarriedIntegrand
+import OSR.Toolkit.LocallyConstantRatios
+import OSR.Toolkit.LocallyConstantSquares
+import OSR.Toolkit.LocallyConstantTrigonometric
+import OSR.Toolkit.OffCutWeights
+import OSR.Toolkit.SubstitutionRule
+import OSR.Toolkit.TrigReduction
 
 @[expose] public section
 

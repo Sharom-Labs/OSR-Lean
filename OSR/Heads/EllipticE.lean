@@ -1,6 +1,7 @@
 module
 
 public import OSR.Heads.EllipticF
+import OSR.Toolkit.SegmentPrimitive
 
 @[expose] public section
 

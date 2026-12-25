@@ -1,8 +1,10 @@
 module
 
 public import OSR.Rubi.C4.S4_7_9.Proofs2
-public import OSRTest.Witnesses.SampleValues
+public import OSR.Toolkit.Trigonometric
 public import OSRTest.Witnesses.Applies
+public import OSRTest.Witnesses.SampleValues
+import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section
 noncomputable section

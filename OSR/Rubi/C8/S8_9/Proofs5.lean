@@ -1,13 +1,14 @@
 module
 
-public import OSR.Rubi.C8.S8_9.Lemmas
 public import OSR.Rubi.C8.S8_9.Lemmas2
 public import OSR.Rubi.C8.S8_9.Stated
 public import OSR.Rubi.C8.S8_9.Stated2
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.PowerSubstitution
-public import OSR.Toolkit.SubstitutionRule
-public import OSR.Toolkit.ElementaryDerivatives
+import Mathlib.Data.String.Basic
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.Stated.Common
+import OSR.Toolkit.ElementaryDerivatives
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

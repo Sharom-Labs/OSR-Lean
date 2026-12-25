@@ -1,9 +1,12 @@
 module
 
-public import OSR.Rubi.C3.S3_4.Proofs5
+public import OSR.Rubi.C3.S3_4.Stated4
 public import OSR.Toolkit.Nonconstant
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.BranchCutPolyLog
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.C3.S3_4.Proofs5
+import OSR.Toolkit.BranchCutPolyLog
+import OSR.Toolkit.PowerSubstitution
 
 @[expose] public section
 noncomputable section

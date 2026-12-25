@@ -1,8 +1,18 @@
 module
 
-public import OSR.Rubi.C5.S5_3_4.Proofs31
-public import OSR.Toolkit.CutThinQuadratic
-public import OSR.Toolkit.ReductionTwoIntegrals
+public import OSR.FractionalPower.InverseFunctions
+public import OSR.Rubi.C5.S5_3_4.Stated
+public import OSR.Toolkit.LinearCombination
+import OSR.Rubi.C5.S5_3_4.Proofs18
+import OSR.Rubi.C5.S5_3_4.Proofs29
+import OSR.Rubi.C5.S5_3_4.Proofs31
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.CutThinQuadratic
+import OSR.Toolkit.InverseTangentSubstitution
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.ReductionFormula
+import OSR.Toolkit.ReductionTwoIntegrals
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section

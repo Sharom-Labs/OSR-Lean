@@ -1,10 +1,14 @@
 module
 
-public import OSR.Rubi.C5.S5_3_2.Proofs
+public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.C5.S5_3_2.Stated
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.BranchCutSubstitution
-public import OSR.Toolkit.OffLogLaws
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.C5.S5_3_2.Proofs
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.BranchCutSubstitution
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.OffLogLaws
 
 @[expose] public section
 

@@ -1,10 +1,7 @@
 module
 
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.Registry
 public import OSR.Rubi.C2.S2_3.Stated3
-public import OSR.Toolkit.MathlibImports
+import OSR.Rubi.Stated.Common
 
 @[expose] public section
 noncomputable section

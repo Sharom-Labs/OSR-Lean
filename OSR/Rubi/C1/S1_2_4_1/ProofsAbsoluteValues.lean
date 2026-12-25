@@ -1,7 +1,12 @@
 module
 
+public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.C1.S1_2_4_1.StatedAbsoluteValues
-public import OSR.Toolkit.AbsoluteFactors
+import Mathlib.Tactic.Linter.Style
+import OSR.Toolkit.AbsoluteFactors
+import OSR.Toolkit.General
+import OSR.Toolkit.RealRootSigns
+import OSR.Toolkit.RealRule
 
 @[expose] public section
 

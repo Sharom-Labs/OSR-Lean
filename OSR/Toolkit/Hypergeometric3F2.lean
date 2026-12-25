@@ -1,6 +1,7 @@
 module
 
 public import OSR.Toolkit.Hypergeometric2F1
+import Mathlib.Analysis.Complex.TaylorSeries
 
 @[expose] public section
 

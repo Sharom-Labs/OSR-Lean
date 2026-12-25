@@ -1,15 +1,10 @@
 module
 
-public import OSR.Rubi.C4.S4_1_2_1.Proofs1
 public import OSR.Rubi.C4.S4_1_2_1.Stated
-public import OSR.Toolkit.ConjugateRadicands
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.LinearCombinationFunctions
-public import OSR.Toolkit.LocallyConstantSlope
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.Statements
-public import OSR.Toolkit.TrigReduction
+public import OSR.Toolkit.LinearCombination
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.ConjugateRadicands
+import OSR.Toolkit.LocallyConstantSlope
 
 @[expose] public section
 

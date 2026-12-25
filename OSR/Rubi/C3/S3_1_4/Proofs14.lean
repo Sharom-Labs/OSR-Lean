@@ -1,13 +1,10 @@
 module
 
-public import OSR.Rubi.C3.S3_1_4.Stated
 public import OSR.Rubi.C3.S3_1_4.Stated4
 public import OSR.Rubi.C3.S3_1_4.StatedConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LocallyConstantRatios
-public import OSR.Toolkit.LocallyConstantSquares
-public import OSR.Toolkit.LogarithmParts
-public import OSR.Toolkit.OffLogLaws
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.LogarithmParts
 
 @[expose] public section
 noncomputable section

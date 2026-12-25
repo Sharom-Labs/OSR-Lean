@@ -1,26 +1,13 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Topology.Order.LowerUpperTopology
-public import OSR.Expr
-public import OSR.IntegrationFindings
-public import OSR.IntegrationNum1.Provenance
-public import OSR.Rule
-public import OSR.SymDeriv
 public import OSR.Rubi.C4.S4_1_1_2.StatedHalfAngleFactors
-public import OSR.Toolkit.ExcludedPoints
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.LinearCombinationFunctions
 public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LocallyConstantPairs
-public import OSR.Toolkit.LocallyConstantSlope
-public import OSR.Toolkit.LocallyConstantSquares
-public import OSR.Toolkit.LocallyConstantTrigonometric
-public import OSR.Toolkit.Nonconstant
-public import OSR.Toolkit.Statements
-public import OSR.Toolkit.TrigReduction
 public import OSR.Toolkit.TrigonometricRadicands
-public import OSR.Toolkit.WeightedIntegral
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.LocallyConstantOffCut
+import OSR.Toolkit.LocallyConstantPairs
+import OSR.Toolkit.LocallyConstantTrigonometric
+import OSR.Toolkit.TrigReduction
 
 @[expose] public section
 

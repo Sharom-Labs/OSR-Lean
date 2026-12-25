@@ -1,7 +1,8 @@
 module
 
-public import OSR.Toolkit.PolynomialDivisionValues
-public import OSR.Heads.Identity
+public import OSR.Toolkit.LinearCombinationPolynomials
+import Mathlib.Algebra.CharZero.Infinite
+import OSR.Toolkit.PolynomialDivisionValues
 
 @[expose] public section
 

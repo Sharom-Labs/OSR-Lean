@@ -1,6 +1,11 @@
 module
 
-public import OSR.Toolkit.GeneralRoot
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Topology.Algebra.Module.ModuleTopology
+public import OSR.Core.Expr
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.Normed.Order.Lattice
+import OSR.Core.Calculus
 
 @[expose] public section
 

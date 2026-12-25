@@ -1,8 +1,11 @@
 module
 
 public import OSR.Rubi.C1.S1_1_2_1.StatedSquareRootRatio
-public import OSR.Toolkit.QuotientByRoot
-public import OSR.Toolkit.SquareRootRatio
+import OSR.Toolkit.LocalSubstitution
+import OSR.Toolkit.LocallyConstantBases
+import OSR.Toolkit.QuotientByRoot
+import OSR.Toolkit.SquareRootRatio
+import OSR.Toolkit.SquareRootSubstitution
 
 @[expose] public section
 

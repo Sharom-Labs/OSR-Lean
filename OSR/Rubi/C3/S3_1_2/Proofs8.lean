@@ -1,9 +1,10 @@
 module
 
 public import OSR.Rubi.C3.S3_1_2.Stated2
-public import OSR.Toolkit.LogAbs
-public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.LogarithmRatios
+import Mathlib.Analysis.Calculus.Deriv.Abs
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.LogarithmRatios
 
 @[expose] public section
 noncomputable section

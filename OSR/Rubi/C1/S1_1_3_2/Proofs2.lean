@@ -1,25 +1,14 @@
 module
 
-public import OSR.Toolkit.LinearCombinationRoots
-public import OSR.Toolkit.LinearCombination
-public import OSR.Calculus
-public import OSR.FractionalPower.Functions
-public import OSR.FractionalPower.HalfPowers
-public import OSR.FractionalPower.InverseFunctions
-public import OSR.FractionalPower.RealCounterexample
-public import OSR.FractionalPower.Semantics
-public import OSR.FractionalPower.Toolkit
-public import OSR.Interp
-public import OSR.Registry
-public import OSR.Rubi.C1.S1.Lemmas
-public import OSR.Rubi.C1.S1_1_3_2.Lemmas
 public import OSR.Rubi.C1.S1_1_3_2.Stated
-public import OSR.Rubi.Stated.Common
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Algebraic
-public import OSR.Toolkit.BinomialProducts
-public import OSR.Toolkit.General
-public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.LinearCombination
+import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.RealCounterexample
+import OSR.Rubi.C1.S1_1_3_2.Lemmas
+import OSR.Toolkit.Algebraic
+import OSR.Toolkit.BinomialProducts
+import OSR.Toolkit.General
+import OSR.Toolkit.LinearCombinationRoots
 
 @[expose] public section
 noncomputable section

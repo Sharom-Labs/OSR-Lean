@@ -1,14 +1,9 @@
 module
 
-public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.C3.S3_1_4.Stated
-public import OSR.Toolkit.CarriedIntegrand
-public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.ReductionScale
-public import OSR.Toolkit.Statements
+import OSR.Decide
+import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section
 noncomputable section

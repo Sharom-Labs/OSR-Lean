@@ -1,12 +1,8 @@
 module
 
-public import OSR.Rubi.C7.S7_3_6.Proofs2
-public import OSR.Toolkit.BranchCutResult
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.MathlibImports
+public import OSR.Rubi.C7.S7_3_6.Stated
 public import OSR.Toolkit.NoCommonDomain
-public import OSR.Toolkit.OffLogLaws
+import OSR.Toolkit.BranchCutResult
 
 @[expose] public section
 noncomputable section

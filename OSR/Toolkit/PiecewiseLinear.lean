@@ -1,9 +1,10 @@
 module
 
-public import OSR.Heads.Comparison
-public import OSR.Toolkit.InverseTangentSubstitution
-public import OSR.Toolkit.PowerWeight
-public import OSR.Toolkit.ReductionDerivative
+public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.ReadsDerivative
+import OSR.Toolkit.InverseTangentSubstitution
+import OSR.Toolkit.PowerWeight
+import OSR.Toolkit.ReductionDerivative
 
 @[expose] public section
 

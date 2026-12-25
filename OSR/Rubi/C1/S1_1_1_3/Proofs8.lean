@@ -2,7 +2,8 @@ module
 
 public import OSR.Rubi.C1.S1_1_1_3.Stated3
 public import OSR.Toolkit.EllipticArc
-public import OSR.Toolkit.MathlibImports
+import OSR.FractionalPower.InverseFunctions
+import OSR.FractionalPower.WithExt
 
 @[expose] public section
 noncomputable section

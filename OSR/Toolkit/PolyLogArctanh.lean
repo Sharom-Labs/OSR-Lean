@@ -1,6 +1,8 @@
 module
 
-public import OSR.Toolkit.PolyLogArcs
+public import OSR.Toolkit.PolyLog
+import OSR.Toolkit.IntegralFunctionsAffine
+import OSR.Toolkit.PolyLogArcs
 
 /-! # Powers of `a + b arctanh (c x)` over `d + e x`
 

@@ -1,6 +1,6 @@
 module
 
-public import OSR.Registry
+import Batteries.Tactic.Init
 
 @[expose] public section
 

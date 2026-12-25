@@ -1,14 +1,11 @@
 module
 
-public import OSR.Toolkit.HypergeometricPFQ
-public import OSR.Heads.HypergeometricPFQ
-public import OSR.Interp
-public import OSR.HeadSemantics
-public import OSR.FractionalPower.WithExt
-public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 public import OSR.Heads.FresnelC
 public import OSR.Heads.FresnelS
-public import OSR.Toolkit.SlopeIntegral
+public import OSR.Heads.HypergeometricPFQ
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import Mathlib.Tactic.Linter.Style
+import OSR.Toolkit.SlopeIntegral
 
 @[expose] public section
 

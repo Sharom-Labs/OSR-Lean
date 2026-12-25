@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Complex.Arctan
 public import OSR.Toolkit.LinearCombination
 
 @[expose] public section

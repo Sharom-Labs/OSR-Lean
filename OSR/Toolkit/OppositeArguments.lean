@@ -1,6 +1,6 @@
 module
 
-public import OSR.Toolkit.PowerSplit
+public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 
 @[expose] public section
 

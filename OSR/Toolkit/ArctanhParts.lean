@@ -1,7 +1,9 @@
 module
 
-public import OSR.Toolkit.ArctanhOfFunction
-public import OSR.Toolkit.LawsWithHeads
+public import OSR.FractionalPower.InverseFunctions
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.ArctanhOfFunction
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 

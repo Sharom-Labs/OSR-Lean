@@ -1,15 +1,11 @@
 module
 
 public import OSR.Rubi.C1.S1_4_3.StatedPolynomialAbsoluteValues
-public import OSR.Toolkit.FactorSlope
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.LinearCombinationNear
-public import OSR.Toolkit.LinearCombinationPolynomials
-public import OSR.Toolkit.LocallyConstantPowers
-public import OSR.Toolkit.LogAbs
-public import OSR.Toolkit.LogarithmicDerivative
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.PolynomialReduction
+import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.LocallyConstantPowers
+import OSR.Toolkit.LogAbs
+import OSR.Toolkit.LogarithmicDerivative
+import OSR.Toolkit.PolynomialReduction
 
 @[expose] public section
 noncomputable section

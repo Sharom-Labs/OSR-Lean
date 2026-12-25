@@ -1,9 +1,11 @@
 module
 
 public import OSR.Rubi.C1.S1_1_2_9.Stated
-public import OSR.Toolkit.SquareRootSubstitution
-public import OSR.Toolkit.LocalSubstitution
-public import OSR.Toolkit.SubstitutionDomain
+public import OSR.Toolkit.LocallyConstantFactor
+public import OSR.Toolkit.SquareRootCalc
+public import OSR.Toolkit.SubstitutionBoundaryTerm
+import OSR.Toolkit.LocalSubstitution
+import OSR.Toolkit.SquareRootSubstitution
 
 @[expose] public section
 

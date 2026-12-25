@@ -1,9 +1,11 @@
 module
 
 public import OSR.Rubi.C6.S6_7_7.Stated
-public import OSR.IntegrationNum1.Provenance
 public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LocallyConstantSquares
+import Mathlib.Analysis.Complex.CauchyIntegral
+import Mathlib.Data.String.Basic
+import OSR.IntegrationFindings
+import OSR.Rubi.Stated.Common
 
 @[expose] public section
 

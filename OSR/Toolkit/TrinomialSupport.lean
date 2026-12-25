@@ -1,7 +1,7 @@
 module
 
-public import OSR.IntegrationFindings
-public import OSR.SymDeriv
+public import OSR.Interp
+import OSR.SymDeriv
 
 @[expose] public section
 noncomputable section

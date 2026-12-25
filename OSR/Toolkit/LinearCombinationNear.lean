@@ -1,7 +1,9 @@
 module
 
-public import OSR.Toolkit.ExcludedPoints
 public import OSR.Toolkit.LinearCombination
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.ExcludedPoints
 
 @[expose] public section
 

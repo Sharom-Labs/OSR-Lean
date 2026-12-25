@@ -2,6 +2,7 @@ module
 
 public import OSR.HeadSemantics
 public import OSR.Toolkit.HurwitzZeta
+import OSR.Toolkit.EvenPower
 
 @[expose] public section
 

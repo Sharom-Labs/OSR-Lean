@@ -1,12 +1,13 @@
 module
 
+public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.C8.S8_6.Lemmas
-public import OSR.Rubi.C8.S8_6.Stated2
-public import OSR.Heads.LogGamma
-public import OSR.Heads.PolyGamma
-public import OSR.Toolkit.IntegralFunctionsAffine
-public import OSR.Toolkit.MathlibImports
 public import OSR.Rubi.C8.S8_6.Stated
+public import OSR.Rubi.C8.S8_6.Stated2
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.Stated.Common
+import OSR.Toolkit.IntegralFunctionsAffine
+import OSR.Toolkit.PowersOfSquares
 
 @[expose] public section
 noncomputable section

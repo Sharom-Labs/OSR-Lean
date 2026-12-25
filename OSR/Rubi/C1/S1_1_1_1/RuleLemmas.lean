@@ -1,7 +1,11 @@
 module
 
-public import OSR.Toolkit.BinomialProducts
+public import OSR.Calculus
 public import OSR.Rubi.C1.S1_1_1_1.Stated
+import OSR.IntegrationFindings
+import OSR.IntegrationRec172
+import OSR.Toolkit.BinomialProducts
+import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section
 noncomputable section

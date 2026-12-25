@@ -1,11 +1,20 @@
 module
 
-public import OSR.Rubi.C5.S5_3_7.Proofs1
-public import OSR.Rubi.C5.S5_3_7.Proofs9
+public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.C5.S5_3_7.Stated
-public import OSR.Toolkit.ArctanByParts
-public import OSR.Toolkit.BranchCutConstants
-public import OSR.Toolkit.LawsWithHeads
+public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.C5.S5_3_7.Proofs1
+import OSR.Rubi.C5.S5_3_7.Proofs9
+import OSR.Toolkit.ArctanByParts
+import OSR.Toolkit.BranchCutConstants
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.Nonconstant
+import OSR.Toolkit.OffLogLaws
+import OSR.Toolkit.ReductionTwoIntegrals
+import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 

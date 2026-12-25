@@ -1,10 +1,8 @@
 module
 
-public import OSR.Toolkit.SegmentPrimitive
-public import Mathlib.Analysis.Complex.Convex
-public import Mathlib.Analysis.Complex.RealDeriv
-public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Digamma
+public import OSR.ThirdParty.LeanDLMF.SegmentPrimitive
+import OSR.Toolkit.SegmentPrimitive
 
 @[expose] public section
 

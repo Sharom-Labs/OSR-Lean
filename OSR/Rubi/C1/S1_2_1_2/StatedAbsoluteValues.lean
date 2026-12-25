@@ -1,6 +1,5 @@
 module
 
-public import OSR.Toolkit.Statements
 public import OSR.HeadSemantics
 public import OSR.Rubi.Stated.Common
 

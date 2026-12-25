@@ -1,10 +1,8 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
-public import OSR.IntegrationNum1.Provenance
-public import OSR.SymDeriv
-public import OSR.Toolkit.MathlibImports
+public import OSR.Calculus
+import OSR.IntegrationNum1.Provenance
+import OSR.SymDeriv
 
 @[expose] public section
 noncomputable section

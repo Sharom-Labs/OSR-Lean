@@ -1,9 +1,10 @@
 module
 
-public import OSR.Toolkit.InverseHyperbolicCosine
-public import OSR.Toolkit.General
 public import OSR.Rubi.C7.S7_2_4.Stated
+public import OSR.Toolkit.General
+public import OSR.Toolkit.InverseHyperbolicCosine
 public import OSR.Toolkit.InverseHyperbolicSamples
+import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section
 noncomputable section

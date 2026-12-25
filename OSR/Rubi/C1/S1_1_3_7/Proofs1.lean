@@ -1,18 +1,10 @@
 module
 
-public import OSR.Toolkit.WeakerConditions
-public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
-public import OSR.Expr
-public import OSR.IntegrationFindings
-public import OSR.Interp
-public import OSR.Registry
 public import OSR.Rubi.C1.S1_1_3_7.Stated
-public import OSR.Rule
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.Provenance
-public import OSR.Toolkit.Statements
+import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
 noncomputable section

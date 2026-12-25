@@ -1,12 +1,15 @@
 module
 
-public import OSR.Heads.CoshIntegral
-public import OSR.Heads.SinhIntegral
 public import OSR.Rubi.C7.S7_1_6.Stated5
-public import OSR.Rubi.C8.S8_5.Lemmas
-public import OSR.Toolkit.CutResultLaws
-public import OSR.Toolkit.HalfAnglesImaginary
-public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.HalfAngles
+public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.C8.S8_5.Lemmas
+import OSR.Rubi.Stated.Common
+import OSR.Toolkit.CutResultLaws
+import OSR.Toolkit.HalfAnglesImaginary
+import OSR.Toolkit.PowerSubstitution
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section

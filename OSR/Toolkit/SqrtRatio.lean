@@ -1,8 +1,13 @@
 module
 
-public import OSR.ComplexArctan
-public import OSR.Toolkit.HalfAngles
-public import OSR.Toolkit.PolyLogArcs
+public import OSR.FractionalPower.InverseFunctions
+public import OSR.Toolkit.PolyLog
+import OSR.ComplexArctan
+import OSR.SymDeriv
+import OSR.Toolkit.ElementaryDerivatives
+import OSR.Toolkit.HalfAngles
+import OSR.Toolkit.IntegralFunctionsAffine
+import OSR.Toolkit.PolyLogArcs
 
 /-! # Functions of `√(1 + u) / √(1 - u)`, over ℂ
 

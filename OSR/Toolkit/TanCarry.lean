@@ -1,6 +1,7 @@
 module
 
 public import OSR.Toolkit.TrigCarry
+import OSR.Toolkit.TrigExcluded
 
 @[expose] public section
 

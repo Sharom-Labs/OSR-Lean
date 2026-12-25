@@ -1,8 +1,10 @@
 module
 
-public import OSR.Toolkit.BranchCutDirect
-public import OSR.Toolkit.BranchCutResult
-public import OSR.Toolkit.CutResultLaws
+public import OSR.Toolkit.BranchCutLogarithm
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.BranchCutDirect
+import OSR.Toolkit.BranchCutResult
+import OSR.Toolkit.InverseTangentSubstitution
 
 @[expose] public section
 

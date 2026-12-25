@@ -1,16 +1,9 @@
 module
 
-public import Mathlib.Analysis.Calculus.Deriv.Mul
-public import Mathlib.Analysis.Calculus.Deriv.Pow
-public import Mathlib.Analysis.Calculus.Deriv.ZPow
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Basic.Real.Sign
-public import Mathlib.Tactic
-public import Mathlib.Topology.Order.LowerUpperTopology
-public import OSR.FractionalPower.RealCounterexample
-public import OSR.IntegrationNum1.Provenance
-public import OSR.RecLin
-public import OSR.Toolkit.MathlibImports
+public import OSR.FractionalPower.Toolkit
+import Mathlib.Data.String.Basic
+import Mathlib.Tactic.TypeStar
+import OSR.FractionalPower.RealCounterexample
 
 @[expose] public section
 noncomputable section

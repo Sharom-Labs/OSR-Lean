@@ -1,8 +1,9 @@
 module
 
-public import OSR.Toolkit.ExponentialInverseHyperbolic
-public import OSR.Toolkit.InverseSecantFunctions
+public import OSR.Toolkit.InverseHyperbolicSecantParts
 public import OSR.Toolkit.InverseSineFunctions
+import OSR.Toolkit.ReciprocalQuadratic
+import OSR.Toolkit.SlitRoots
 
 @[expose] public section
 noncomputable section

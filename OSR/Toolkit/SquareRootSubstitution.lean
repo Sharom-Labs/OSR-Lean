@@ -1,9 +1,9 @@
 module
 
+public import OSR.Toolkit.LocallyConstantFactor
+public import OSR.Toolkit.SquareRootCalc
 public import OSR.Toolkit.SubstitutionBoundaryTerm
-public import OSR.Toolkit.ExponentialRules
-public import OSR.Toolkit.CarriedIntegrand
-public import OSR.Toolkit.RootSubstitution
+import OSR.Toolkit.ExponentialRules
 
 @[expose] public section
 

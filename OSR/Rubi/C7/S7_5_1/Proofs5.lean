@@ -1,9 +1,9 @@
 module
 
 public import OSR.Rubi.C7.S7_5_1.Stated2
-public import OSR.Toolkit.EllipticReal
-public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.MathlibImports
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.EllipticReal
+import OSR.Toolkit.EllipticRoot
 
 @[expose] public section
 noncomputable section

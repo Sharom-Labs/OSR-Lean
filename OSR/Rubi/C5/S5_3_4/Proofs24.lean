@@ -1,11 +1,9 @@
 module
 
-public import OSR.Rubi.C5.S5_3_4.Proofs2
 public import OSR.Rubi.C5.S5_3_4.Stated
-public import OSR.Toolkit.ArctanPolyLog
-public import OSR.Toolkit.BranchCutConstants
 public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.OffLogLaws
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.ArctanPolyLog
 
 @[expose] public section
 noncomputable section

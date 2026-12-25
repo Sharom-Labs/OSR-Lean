@@ -1,16 +1,10 @@
 module
 
-public import OSR.Heads.ImaginaryUnit
 public import OSR.Rubi.C4.S4_7_8.StatedAngleExponential
 public import OSR.Toolkit.BranchCutLogarithm
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.ImaginaryLogarithmFactor
-public import OSR.Toolkit.LinearCombinationFunctions
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.OffCutWeights
-public import OSR.Toolkit.OffLogLaws
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.Statements
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.ErrorIntegrals
+import OSR.Toolkit.ImaginaryLogarithmFactor
 
 @[expose] public section
 

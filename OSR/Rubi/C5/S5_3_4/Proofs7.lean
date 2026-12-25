@@ -1,23 +1,10 @@
 module
 
-public import OSR.Toolkit.WeakerConditions
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.IntegrationFindings
-public import OSR.IntegrationNum1.Provenance
-public import OSR.Interp
-public import OSR.Registry
-public import OSR.Rewrite
-public import OSR.Rubi.C5.S5_3.Lemmas
 public import OSR.Rubi.C5.S5_3_4.Stated
-public import OSR.Rule
-public import OSR.SymDeriv
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ComplexSquareRoots
-public import OSR.Toolkit.IntegerLiterals
-public import OSR.Toolkit.Statements
+import Mathlib.Data.String.Basic
+import Mathlib.Tactic.Linter.Style
+import OSR.IntegrationFindings
+import OSR.SymDeriv
 
 @[expose] public section
 noncomputable section

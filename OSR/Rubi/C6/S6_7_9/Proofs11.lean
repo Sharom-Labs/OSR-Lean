@@ -1,9 +1,6 @@
 module
 
 public import OSR.Rubi.C6.S6_7_9.Stated
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.LinearCombinationFunctions
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ReductionScale
 
 @[expose] public section

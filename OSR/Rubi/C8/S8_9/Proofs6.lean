@@ -1,16 +1,19 @@
 module
 
-public import OSR.Rubi.C8.S8_9.Proofs1
-public import OSR.Rubi.C8.S8_3.Lemmas
 public import OSR.Rubi.C8.S8_6.Lemmas
-public import OSR.Rubi.C8.S8_9.Lemmas
 public import OSR.Rubi.C8.S8_9.Lemmas2
 public import OSR.Rubi.C8.S8_9.Stated
 public import OSR.Rubi.C8.S8_9.Stated3
 public import OSR.Toolkit.ErrorIntegrals
-public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.IntegralFunctions
 public import OSR.Toolkit.PowerSubstitution
-public import OSR.Toolkit.LawsWithHeads
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.C8.S8_3.Lemmas
+import OSR.Rubi.C8.S8_9.Proofs1
+import OSR.Rubi.Stated.Common
+import OSR.Toolkit.ElementaryDerivatives
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

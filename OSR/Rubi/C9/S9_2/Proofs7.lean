@@ -1,9 +1,14 @@
 module
 
 public import OSR.Rubi.C9.S9_2.Stated
-public import OSR.Toolkit.EllipticPiComplex
-public import OSR.Toolkit.Hypergeometric2F1Range
-public import OSR.Toolkit.PiecewiseLinearIntegrals
+public import OSR.Toolkit.Hypergeometric2F1Calc
+public import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.EllipticPiComplex
+import OSR.Toolkit.Hypergeometric2F1Range
+import OSR.Toolkit.InverseTangentSubstitution
+import OSR.Toolkit.PiecewiseLinear
+import OSR.Toolkit.PiecewiseLinearIntegrals
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 noncomputable section

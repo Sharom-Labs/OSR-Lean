@@ -1,13 +1,11 @@
 module
 
 public import OSR.Calculus
-public import OSR.Calculus.Catalog
-public import OSR.Calculus.Rewriter
-public import OSR.Core.CalculusObject
-
-meta import OSR.Calculus
-meta import OSR.Calculus.Catalog
-meta import OSR.Core.CalculusObject
+import Lean.Exception
+import Mathlib.Data.String.Basic
+import Mathlib.Tactic.Linter.Style
+import OSR.Calculus.Catalog
+import OSR.Core.CalculusObject
 
 @[expose] public section
 

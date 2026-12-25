@@ -1,14 +1,17 @@
 module
 
-public import OSR.Registry
-public import OSR.Toolkit.LinearCombinationFunctions
-public import OSR.Toolkit.LinearCombination
 public import OSR.Rubi.C7.S7_3_4.Stated4
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.PolyLogArcs
-public import OSR.Toolkit.PowerSubstitution
-public import OSR.Toolkit.Nonconstant
-public import OSR.Toolkit.BranchCutPolyLog
+public import OSR.Toolkit.LinearCombinationFunctions
+public import OSR.Toolkit.PolyLog
+public import OSR.Toolkit.ReadsDerivative
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.Stated.Common
+import OSR.Toolkit.BranchCutPolyLog
+import OSR.Toolkit.ElementaryDerivatives
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.Nonconstant
+import OSR.Toolkit.PolyLogArcs
+import OSR.Toolkit.PowerSubstitution
 
 @[expose] public section
 noncomputable section

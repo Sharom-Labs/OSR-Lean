@@ -1,10 +1,10 @@
 module
 
-public import Mathlib.Analysis.Calculus.Deriv.Abs
 public import Mathlib.Analysis.SpecialFunctions.Arcosh
 public import Mathlib.Analysis.SpecialFunctions.Arsinh
 public import Mathlib.Analysis.SpecialFunctions.Artanh
-public import OSR.Interp
+public import Mathlib.Topology.Algebra.Module.ModuleTopology
+import OSR.Toolkit.MathlibImports
 
 @[expose] public section
 noncomputable section

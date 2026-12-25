@@ -1,11 +1,7 @@
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
-public import OSR.Expr
-public import OSR.FractionalPower.Functions
 public import OSR.Interp
-public import OSR.Rubi.Stated.Common
-public import OSR.Toolkit.MathlibImports
+import OSR.Core.FractionalEntry
 
 @[expose] public section
 noncomputable section

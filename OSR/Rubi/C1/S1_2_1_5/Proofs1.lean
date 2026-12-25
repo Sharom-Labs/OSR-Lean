@@ -1,39 +1,20 @@
 module
 
-public import OSR.Toolkit.LinearCombinationNear
-public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.WeakerConditions
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.FractionalPower.Functions
-public import OSR.FractionalPower.InverseFunctions
-public import OSR.FractionalPower.RealCounterexample
-public import OSR.FractionalPower.Semantics
-public import OSR.FractionalPower.Toolkit
-public import OSR.IntegrationFindings
-public import OSR.IntegrationNum1.Provenance
-public import OSR.Interp
-public import OSR.Registry
-public import OSR.Rewrite
-public import OSR.Rubi.C1.S1.Lemmas
-public import OSR.Rubi.C1.S1_2.Lemmas
 public import OSR.Rubi.C1.S1_2_1_2.Stated
 public import OSR.Rubi.C1.S1_2_1_3.Stated
 public import OSR.Rubi.C1.S1_2_1_4.Stated
 public import OSR.Rubi.C1.S1_2_1_5.Stated
-public import OSR.Rubi.Stated.Common
-public import OSR.Rule
-public import OSR.SymDeriv
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Algebraic
-public import OSR.Toolkit.ComplexSquareRoots
 public import OSR.Toolkit.General
-public import OSR.Toolkit.IntegerLiterals
-public import OSR.Toolkit.IntegerPowers
-public import OSR.Toolkit.Statements
+public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.TrinomialProducts
-public import OSR.Rubi.C1.S1_2_1_1.RuleLemmas
+import Mathlib.Data.String.Basic
+import Mathlib.Tactic.Linter.Style
+import OSR.IntegrationFindings
+import OSR.Rubi.C1.S1_2_1_1.RuleLemmas
+import OSR.Toolkit.Algebraic
+import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
 noncomputable section

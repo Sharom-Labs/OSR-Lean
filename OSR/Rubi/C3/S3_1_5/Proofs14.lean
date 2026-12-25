@@ -1,9 +1,9 @@
 module
 
-public import OSR.Rubi.C3.S3_1_5.Proofs13
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.OffCutWeights
-public import OSR.Toolkit.OffLogLaws
+public import OSR.Rubi.C3.S3_1_5.Stated
+import OSR.Rubi.C3.S3_1_5.Proofs13
+import OSR.Toolkit.BranchCutLogarithm
+import OSR.Toolkit.BranchCutShapes
 
 @[expose] public section
 noncomputable section

@@ -1,15 +1,11 @@
 module
 
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.Registry
 public import OSR.Rubi.C1.S1_1_4_4.Stated2
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.SubstitutionRule
-public import OSR.Toolkit.CarriedIntegrand
-public import OSR.Toolkit.PowerSuccSubstitution
 public import OSR.Toolkit.RootSubstitution
-public import OSR.Toolkit.LawsWithHeads
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.PowerSuccSubstitution
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

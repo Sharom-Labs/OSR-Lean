@@ -1,13 +1,8 @@
 module
 
 public import OSR.HeadSemantics
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.IntegrationFindings
-public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.Stated.Common
-public import OSR.Rule
+import OSR.IntegrationFindings
 
 @[expose] public section
 noncomputable section

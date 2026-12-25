@@ -1,7 +1,8 @@
 module
 
 public import OSR.Rubi.C5.S5_3_6.Stated2
-public import OSR.Toolkit.LocallyConstantOffCut
+public import OSR.Toolkit.LocallyConstantScale
+import OSR.Toolkit.LocallyConstantOffCut
 
 @[expose] public section
 

@@ -2,7 +2,9 @@ module
 
 public import OSR.Calculus
 public import OSR.Core.CalculusRewrite
+public import OSR.Rewrite
 import all OSR.Core.CalculusRewrite
+import OSR.Decide
 
 @[expose] public section
 

@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.InverseFunctions
 public import OSR.Toolkit.FactorSlope
 
 @[expose] public section

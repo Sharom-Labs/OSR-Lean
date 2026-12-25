@@ -1,17 +1,11 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Rubi.C4.S4_1_1_1.StatedHalfAngleTangent
-public import OSR.Toolkit.CosecantReduction
-public import OSR.Toolkit.ExcludedPoints
 public import OSR.Toolkit.HalfAngleSubstitution
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.Statements
-public import OSR.Toolkit.SubstitutionValues
-public import OSR.Toolkit.TrigReduction
+public import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.LocallyConstantOffCut
+import OSR.Toolkit.SubstitutionValues
+import OSR.Toolkit.TrigReduction
 
 @[expose] public section
 

@@ -3,8 +3,12 @@ module
 public import OSR.Rubi.C1.S1_1_3_8.Stated3
 public import OSR.Rubi.C1.S1_1_3_8.Stated4
 public import OSR.Rubi.C1.S1_1_3_8.StatedSymbolicExponents
-public import OSR.Toolkit.LocalSubstitution
-public import OSR.Toolkit.SymbolicExponents
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.AbsoluteFactors
+import OSR.Toolkit.LocalSubstitution
+import OSR.Toolkit.LocallyConstantBases
+import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.SymbolicExponents
 
 @[expose] public section
 

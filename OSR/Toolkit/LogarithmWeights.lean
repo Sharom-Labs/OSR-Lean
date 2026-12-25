@@ -1,6 +1,9 @@
 module
 
-public import OSR.Toolkit.LogarithmParts
+public import OSR.Toolkit.BranchCutLogarithm
+public import OSR.Toolkit.ExponentialRules
+import OSR.Toolkit.ElementaryDerivatives
+import OSR.Toolkit.LogarithmParts
 
 @[expose] public section
 

@@ -1,7 +1,8 @@
 module
 
-public import OSR.Toolkit.RealRule
-public import OSR.Toolkit.ReductionFormula
+public import OSR.Toolkit.LinearCombination
+import Mathlib.Tactic.Linter.Style
+import OSR.Toolkit.RealRule
 
 @[expose] public section
 

@@ -2,13 +2,8 @@ module
 
 public import OSR.Rubi.C4.S4_1_6.StatedOffCutPowers
 public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LocallyConstantMonomials
-public import OSR.Toolkit.LocallyConstantQuotients
-public import OSR.Toolkit.LocallyConstantRatios
-public import OSR.Toolkit.LocallyConstantSquares
-public import OSR.Toolkit.LocallyConstantSums
-public import OSR.Toolkit.LocallyConstantTrigonometric
-public import OSR.Toolkit.Statements
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.LocallyConstantSums
 
 @[expose] public section
 

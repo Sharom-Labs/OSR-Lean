@@ -1,7 +1,7 @@
 module
 
-public import OSR.Toolkit.AbsoluteFactors
-public import OSR.Toolkit.ReductionFormula
+public import OSR.HeadSemantics
+import OSR.Toolkit.AbsoluteFactors
 
 @[expose] public section
 

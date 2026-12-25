@@ -1,8 +1,10 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
+public import OSR.Core.Calculus
 public import OSR.IntegrationNum1.Provenance
-public import OSR.Toolkit.IntegerLiterals
+public import OSR.Rule
+import OSR.IntegrationFindings
+import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section
 noncomputable section

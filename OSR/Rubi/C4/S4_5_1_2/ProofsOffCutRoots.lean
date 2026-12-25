@@ -1,21 +1,12 @@
 module
 
 public import OSR.Rubi.C4.S4_5_1_2.StatedOffCutRoots
-public import OSR.Toolkit.HalfAngles
-public import OSR.Toolkit.LawsWithHeads
 public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LocallyConstantMonomials
-public import OSR.Toolkit.LocallyConstantQuotients
-public import OSR.Toolkit.LocallyConstantRatios
-public import OSR.Toolkit.LocallyConstantSlope
-public import OSR.Toolkit.LocallyConstantSquares
-public import OSR.Toolkit.LocallyConstantSums
-public import OSR.Toolkit.LocallyConstantTrigonometric
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.Statements
-public import OSR.Toolkit.ThreeHalfPower
-public import OSR.Toolkit.TrigReduction
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.HalfAngles
+import OSR.Toolkit.LocallyConstantTrigonometric
+import OSR.Toolkit.ThreeHalfPower
+import OSR.Toolkit.TrigReduction
 
 @[expose] public section
 

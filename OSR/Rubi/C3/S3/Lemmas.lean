@@ -1,16 +1,12 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import OSR.Calculus
-public import OSR.FractionalPower.Functions
-public import OSR.IntegrationFindings
-public import OSR.IntegrationNum1.Provenance
-public import OSR.Interp
-public import OSR.Rule
-public import OSR.SymDeriv
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.IntegerLiterals
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Topology.Algebra.Module.ModuleTopology
 public import OSR.Toolkit.Provenance
+import OSR.Core.Calculus
+import OSR.IntegrationNum1.Provenance
+import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section
 noncomputable section

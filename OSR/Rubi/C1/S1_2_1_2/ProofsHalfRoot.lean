@@ -2,13 +2,17 @@ module
 
 public import OSR.Rubi.C1.S1_2_1_2.Stated
 public import OSR.Rubi.C1.S1_2_1_2.StatedHalfRoot
-public import OSR.Toolkit.EllipticPiComplex
-public import OSR.Toolkit.EulerShiftCovers
-public import OSR.Toolkit.HalfRoot
-public import OSR.Toolkit.LocalSubstitution
-public import OSR.Toolkit.QuotientByRoot
-public import OSR.Toolkit.ReciprocalOfLinear
-public import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.EllipticPiFactor
+import OSR.Toolkit.EulerShiftCovers
+import OSR.Toolkit.HalfRoot
+import OSR.Toolkit.InverseTangentSubstitution
+import OSR.Toolkit.LocalSubstitution
+import OSR.Toolkit.LocallyConstantRatios
+import OSR.Toolkit.QuotientByRoot
+import OSR.Toolkit.ReciprocalOfLinear
+import OSR.Toolkit.RootQuotient
+import OSR.Toolkit.SquareRootRatio
+import OSR.Toolkit.SubstitutionBoundaryTerm
 
 @[expose] public section
 

@@ -1,6 +1,5 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Heads.Derivative
 public import OSR.Heads.IncompleteGamma
 public import OSR.Heads.Polynomial

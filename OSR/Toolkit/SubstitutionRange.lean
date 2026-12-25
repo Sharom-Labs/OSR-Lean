@@ -1,6 +1,8 @@
 module
 
-public import OSR.Toolkit.QuotientWeight
+public import OSR.FractionalPower.Semantics
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.RealRule
 
 @[expose] public section
 

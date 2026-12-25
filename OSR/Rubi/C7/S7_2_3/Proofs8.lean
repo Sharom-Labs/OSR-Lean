@@ -1,8 +1,13 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Rubi.C7.S7_2_3.Stated
-public import OSR.Toolkit.LogarithmOverRoot
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.LogAbs
+import OSR.Toolkit.LogarithmOverRoot
+import OSR.Toolkit.Nonconstant
+import OSR.Toolkit.OffLogLaws
+import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.WeightedArccosh
 
 @[expose] public section
 noncomputable section

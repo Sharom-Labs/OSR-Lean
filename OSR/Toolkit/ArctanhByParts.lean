@@ -1,8 +1,7 @@
 module
 
-public import OSR.Toolkit.ArctanByParts
-public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.Toolkit.ArctanByParts
 
 @[expose] public section
 

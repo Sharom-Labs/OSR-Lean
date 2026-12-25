@@ -1,8 +1,8 @@
 module
 
-public import OSR.Toolkit.EllipticRoot
-public import OSR.Toolkit.LinearCombinationNear
-public import OSR.Toolkit.RealRootSigns
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.EllipticRoot
+import OSR.Toolkit.RealRootSigns
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
 public import OSR.Toolkit.BranchCutLogarithm
+import Mathlib.Data.String.Basic
 
 @[expose] public section
 

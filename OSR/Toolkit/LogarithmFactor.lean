@@ -1,7 +1,7 @@
 module
 
-public import OSR.Toolkit.SubstitutionRule
-public import OSR.Toolkit.MathlibImports
+public import OSR.FractionalPower.Semantics
+import Mathlib.Analysis.Real.Pi.Bounds
 
 @[expose] public section
 

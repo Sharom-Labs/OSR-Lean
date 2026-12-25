@@ -1,9 +1,10 @@
 module
 
 public import OSR.Rubi.C7.S7_2_6.Stated3
-public import OSR.Toolkit.HalfAngles
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.SlitCoefficient
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.Stated.Common
+import OSR.Toolkit.ExcludedPoints
 
 @[expose] public section
 noncomputable section

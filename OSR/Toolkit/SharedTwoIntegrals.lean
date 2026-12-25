@@ -1,7 +1,7 @@
 module
 
-public import OSR.Toolkit.ReductionTwoIntegrals
-public import OSR.Toolkit.SharedIntegrals
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.InverseTangentSubstitution
 
 @[expose] public section
 

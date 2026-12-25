@@ -1,9 +1,12 @@
 module
 
-public import OSR.FractionalPower.Functions
-public import OSR.SymDeriv
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
-public import OSR.Toolkit.RealDerivatives
+public import OSR.FractionalPower.Semantics
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.Functions
+import OSR.SymDeriv
+import OSR.Toolkit.RealDerivatives
 
 @[expose] public section
 

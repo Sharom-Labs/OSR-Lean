@@ -2,11 +2,11 @@ module
 
 public import OSR.Rubi.C2.S2_3.Stated
 public import OSR.Rubi.C2.S2_3.Stated7
-public import OSR.Toolkit.BranchCutShapes
 public import OSR.Toolkit.ExponentialRules
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.LinearCombinationFunctions
-public import OSR.Toolkit.MathlibImports
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.LinearCombinationFunctions
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

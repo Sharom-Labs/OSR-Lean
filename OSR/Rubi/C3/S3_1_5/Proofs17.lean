@@ -1,8 +1,7 @@
 module
 
 public import OSR.Rubi.C3.S3_1_5.Stated
-public import OSR.Toolkit.LogarithmWeights
-public import OSR.Toolkit.OffLogLaws
+import OSR.Toolkit.LogarithmSubstitution
 
 @[expose] public section
 noncomputable section

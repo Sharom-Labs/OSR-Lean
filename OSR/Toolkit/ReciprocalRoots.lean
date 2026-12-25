@@ -1,6 +1,8 @@
 module
 
-public import OSR.Toolkit.SlitRoots
+public import OSR.Toolkit.EllipticArc
+import OSR.Toolkit.SlitRoots
+import OSR.Toolkit.SqrtRatio
 
 @[expose] public section
 

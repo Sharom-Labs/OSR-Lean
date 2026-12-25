@@ -1,7 +1,8 @@
 module
 
-public import OSR.Toolkit.BinomialProducts
 public import OSR.Rubi.C1.S1_1_2_4.Stated
+import OSR.Toolkit.Algebraic
+import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section
 noncomputable section

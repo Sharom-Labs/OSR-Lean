@@ -2,7 +2,7 @@ module
 
 public import OSR.Rubi.C7.S7_1_4.Stated3
 public import OSR.Toolkit.Hypergeometric3F2Calc
-public import OSR.Toolkit.ReductionFormula
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 noncomputable section

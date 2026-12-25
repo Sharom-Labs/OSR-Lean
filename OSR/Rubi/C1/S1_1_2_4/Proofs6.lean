@@ -2,8 +2,8 @@ module
 
 public import OSR.Rubi.C1.S1_1_2_4.Stated3
 public import OSR.Toolkit.AppellF1Calc
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.LawsWithHeads
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section
 noncomputable section

@@ -1,6 +1,8 @@
 module
 
-public import OSR.Toolkit.MonomialCarry
+public import OSR.Toolkit.TrigSubstitution
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+import Mathlib.Data.String.Basic
 
 @[expose] public section
 

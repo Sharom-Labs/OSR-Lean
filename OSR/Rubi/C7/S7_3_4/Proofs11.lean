@@ -1,13 +1,18 @@
 module
 
 public import OSR.Rubi.C7.S7_3_4.Stated3
-public import OSR.Toolkit.BranchCutResult
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.PolyLogArcs
-public import OSR.Toolkit.PowerSubstitution
-public import OSR.Toolkit.SqrtRatioCut
-public import OSR.Toolkit.BranchCutPolyLog
-public import OSR.Toolkit.ArctanhLogarithm
+public import OSR.Toolkit.BranchCutLogarithm
+public import OSR.Toolkit.SqrtRatio
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.Stated.Common
+import OSR.Toolkit.ArctanhLogarithm
+import OSR.Toolkit.BranchCutPolyLog
+import OSR.Toolkit.BranchCutResult
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.Nonconstant
+import OSR.Toolkit.PolyLogArcs
+import OSR.Toolkit.PowerSubstitution
+import OSR.Toolkit.SqrtRatioCut
 
 @[expose] public section
 noncomputable section

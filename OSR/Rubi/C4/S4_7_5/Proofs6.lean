@@ -1,11 +1,8 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Rubi.C4.S4_7_5.Stated4
-public import OSR.Toolkit.LinearCombinationHalves
-public import OSR.Toolkit.LinearCombinationRoots
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.LinearCombinationPowerFactor
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.LinearCombinationPowerFactor
 
 @[expose] public section
 noncomputable section

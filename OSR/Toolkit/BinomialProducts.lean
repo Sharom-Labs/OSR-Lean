@@ -1,29 +1,17 @@
 module
 
-public import Mathlib.Analysis.Calculus.Deriv.Basic
-public import Mathlib.Analysis.Calculus.Deriv.Mul
-public import Mathlib.Analysis.Calculus.Deriv.ZPow
-public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
-public import Mathlib.Analysis.Calculus.LocalExtr.Basic
-public import Mathlib.Analysis.Normed.Lp.lpSpace
-public import Mathlib.Analysis.Real.OfDigits
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Analysis.SpecialFunctions.Arcosh
-public import Mathlib.Analysis.SpecialFunctions.Arsinh
-public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-public import Mathlib.Analysis.SpecialFunctions.Sqrt
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
-public import Mathlib.Basic.Real.Sign
-public import Mathlib.NumberTheory.DiophantineApproximation.Basic
-public import Mathlib.RingTheory.UniqueFactorizationDomain.Finsupp
-public import Mathlib.Tactic
-public import Mathlib.Topology.Order.LowerUpperTopology
-public import OSR.Toolkit.Algebraic
-public import OSR.Toolkit.General
+public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Stated.Common
+public import OSR.Toolkit.Statements
+import Aesop.Frontend.Tactic
+import Aesop.Main
+import Mathlib.Data.String.Basic
+import Mathlib.Tactic.Polynomial.Basic
+import Mathlib.Tactic.TypeStar
+import OSR.IntegrationFindings
+import OSR.Toolkit.Algebraic
+import OSR.Toolkit.General
+import OSR.Toolkit.IntegerPowers
 
 @[expose] public section
 noncomputable section

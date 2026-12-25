@@ -1,7 +1,8 @@
 module
 
-public import OSR.Rubi.C7.S7_1_6.Stated4
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.Toolkit
+public import OSR.Rubi.C7.S7_1_6.Stated4
 public import OSR.Toolkit.ReadsDerivative
 
 @[expose] public section

@@ -1,6 +1,8 @@
 module
 
-public import OSR.Toolkit.LocalFactor
+public import OSR.Toolkit.CarriedIntegrand
+public import OSR.Toolkit.TrigSubstitution
+import OSR.Toolkit.LocalFactor
 
 @[expose] public section
 

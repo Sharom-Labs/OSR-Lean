@@ -1,10 +1,11 @@
 module
 
 public import OSR.Rubi.C6.S6_7_8.Stated
-public import OSR.Rubi.C6.S6_7_8.Proofs8
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.OffCutWeights
-public import OSR.Toolkit.OffLogLaws
+public import OSR.Toolkit.LinearCombination
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.OffCutWeights
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 noncomputable section

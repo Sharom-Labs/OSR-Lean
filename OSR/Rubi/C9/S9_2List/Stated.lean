@@ -1,10 +1,10 @@
 module
 
-public import OSR.Heads.DomainConditions
-public import OSR.HeadSemantics
 public import OSR.Heads.Comparison
 public import OSR.Heads.Derivative
-public import OSR.Rubi.Stated.Common
+public import OSR.Heads.DomainConditions
+public import OSR.IntegrationNum1.Provenance
+import OSR.Rubi.Stated.Common
 
 @[expose] public section
 

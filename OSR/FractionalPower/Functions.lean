@@ -1,6 +1,7 @@
 module
 
 public import OSR.FractionalPower.Toolkit
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 @[expose] public section
 

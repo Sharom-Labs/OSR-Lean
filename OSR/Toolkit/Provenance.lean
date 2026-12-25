@@ -1,7 +1,8 @@
 module
 
-public import OSR.Rule
-public import OSR.Toolkit.MathlibImports
+public import OSR.Core.Rule
+import Mathlib.Order.Filter.Defs
+import Mathlib.Topology.Defs.Basic
 
 @[expose] public section
 noncomputable section

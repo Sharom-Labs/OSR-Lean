@@ -1,7 +1,7 @@
 module
 
-public import OSR.HeadSemantics
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import OSR.HeadSemantics
 
 @[expose] public section
 

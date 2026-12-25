@@ -1,10 +1,6 @@
 module
 
 public import OSR.Rubi.C4.S4_1_5.Proofs1
-public import OSR.Rubi.C4.S4_1_5.Proofs2
-public import OSR.Rubi.C4.S4_1_5.Stated
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.TrigReduction
 
 @[expose] public section
 noncomputable section

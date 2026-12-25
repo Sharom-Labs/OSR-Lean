@@ -1,10 +1,9 @@
 module
 
-public import OSR.FractionalPower.Functions
 public import OSR.Heads.Gamma
 public import OSR.Toolkit.IncompleteGamma
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.PolyGamma
+import OSR.Toolkit.EvenPower
 
 @[expose] public section
 

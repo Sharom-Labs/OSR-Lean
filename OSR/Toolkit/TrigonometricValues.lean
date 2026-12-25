@@ -1,7 +1,8 @@
 module
 
-public import OSR.Interp
-public import OSR.Toolkit.MathlibImports
+public import Mathlib.Analysis.Complex.Trigonometric
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 @[expose] public section
 noncomputable section

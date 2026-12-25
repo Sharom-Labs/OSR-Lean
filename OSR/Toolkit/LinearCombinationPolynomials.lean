@@ -1,9 +1,9 @@
 module
 
-public import Mathlib.Algebra.CharZero.Infinite
 public import OSR.Heads.Identity
 public import OSR.Heads.Polynomial
 public import OSR.Toolkit.LinearCombinationNear
+import Mathlib.Algebra.CharZero.Infinite
 
 @[expose] public section
 

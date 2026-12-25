@@ -1,7 +1,9 @@
 module
 
-public import Mathlib.Analysis.Complex.Polynomial.Basic
-public import OSR.Toolkit.LinearCombinationNear
+public import OSR.Interp
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+import Mathlib.Analysis.Complex.Polynomial.Basic
+import OSR.Core.FractionalEntry
 
 @[expose] public section
 

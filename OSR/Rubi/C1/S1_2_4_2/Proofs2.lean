@@ -1,14 +1,11 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Rubi.C1.S1_2_4_2.Stated2
-public import OSR.Toolkit.LinearCombinationHalves
-public import OSR.Toolkit.LinearCombinationRoots
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.LinearCombinationPowerFactor
-public import OSR.Toolkit.VariesQuadratic
-public import OSR.Toolkit.LogarithmicDerivative
-public import OSR.Toolkit.EvenPower
+public import OSR.Toolkit.LinearCombinationPolynomials
+import OSR.Toolkit.EvenPower
+import OSR.Toolkit.LinearCombinationPowerFactor
+import OSR.Toolkit.LogarithmicDerivative
+import OSR.Toolkit.VariesQuadratic
 
 @[expose] public section
 noncomputable section

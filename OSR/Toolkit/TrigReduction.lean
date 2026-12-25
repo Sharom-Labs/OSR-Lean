@@ -1,8 +1,9 @@
 module
 
-public import OSR.Toolkit.ExcludedPoints
 public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.RootLeaves
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+import OSR.Toolkit.ExcludedPoints
+import OSR.Toolkit.RootLeaves
 
 @[expose] public section
 

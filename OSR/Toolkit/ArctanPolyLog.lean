@@ -1,7 +1,10 @@
 module
 
-public import OSR.Toolkit.Nonconstant
-public import OSR.Toolkit.PolyLogArcs
+public import OSR.FractionalPower.InverseFunctions
+public import OSR.Toolkit.BranchCuts
+public import OSR.Toolkit.PolyLog
+import OSR.Toolkit.Nonconstant
+import OSR.Toolkit.PolyLogArcs
 
 @[expose] public section
 

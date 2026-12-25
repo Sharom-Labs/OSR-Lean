@@ -2,9 +2,6 @@ module
 
 public import OSR.Rubi.C4.S4_3_1_2.Proofs1
 public import OSR.Rubi.C4.S4_3_1_2.Proofs2
-public import OSR.Rubi.C4.S4_3_1_2.Stated
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.TrigReduction
 
 @[expose] public section
 noncomputable section

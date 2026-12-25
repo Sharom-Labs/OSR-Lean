@@ -1,9 +1,12 @@
 module
 
 public import OSR.Rubi.C7.S7_3_7.Stated2
-public import OSR.Toolkit.ArctanhByParts
-public import OSR.Toolkit.ErrorIntegrals
-public import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.ArctanhByParts
+import OSR.Toolkit.ErrorIntegrals
+import OSR.Toolkit.ReductionFormula
+import OSR.Toolkit.ReductionTwoIntegrals
+import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 

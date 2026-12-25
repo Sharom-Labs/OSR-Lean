@@ -1,11 +1,11 @@
 module
 
-public import OSR.Toolkit.BranchCutLogarithm
 public import OSR.Rubi.C3.S3_3.Stated3
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.PolyLog
-public import OSR.Toolkit.BranchCutPolyLog
-public import OSR.Toolkit.LawsWithHeads
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.Stated.Common
+import OSR.Toolkit.BranchCutPolyLog
+import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section
 noncomputable section

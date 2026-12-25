@@ -1,7 +1,8 @@
 module
 
 public import OSR.Rubi.C1.S1_1_1_4.StatedAbsoluteValues
-public import OSR.Toolkit.NestedAbsolutePowers
+import OSR.Toolkit.AbsoluteFactors
+import OSR.Toolkit.NestedAbsolutePowers
 
 @[expose] public section
 

@@ -1,13 +1,10 @@
 module
 
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.Registry
 public import OSR.Rubi.C4.S4_3_3_1.Stated2
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ImaginaryVariable
-public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.LinearCombination
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 noncomputable section

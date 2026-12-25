@@ -1,15 +1,10 @@
 module
 
+public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.C7.S7_3_4.Stated
-public import OSR.Toolkit.General
-public import OSR.Toolkit.IntegerLiterals
-public import OSR.Toolkit.InverseHyperbolicTangent
 public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.LinearCombinationFunctions
-public import OSR.Toolkit.LinearCombinationRoots
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.Statements
+import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.InverseHyperbolicTangent
 
 @[expose] public section
 noncomputable section

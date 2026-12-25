@@ -2,7 +2,6 @@ module
 
 public import OSR.HeadSemantics
 public import OSR.ThirdParty.LeanDLMF.SegmentPrimitive
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 
 @[expose] public section
 

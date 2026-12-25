@@ -1,27 +1,15 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Topology.Order.LowerUpperTopology
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.FractionalPower.Functions
-public import OSR.FractionalPower.Semantics
-public import OSR.FractionalPower.Toolkit
-public import OSR.IntegrationFindings
-public import OSR.IntegrationNum1.Provenance
-public import OSR.Interp
-public import OSR.Registry
 public import OSR.Rubi.C6.S6_3_11.Stated
 public import OSR.Rubi.C6.S6_5_11.Stated
-public import OSR.Rule
-public import OSR.Toolkit.CarriedIntegrand
-public import OSR.Toolkit.General
-public import OSR.Toolkit.Hyperbolic
-public import OSR.Toolkit.IntegerLiterals
-public import OSR.Toolkit.LiteralSubstitution
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.Statements
+public import OSR.Toolkit.LinearCombination
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.CarriedIntegrand
+import OSR.Toolkit.General
+import OSR.Toolkit.Hyperbolic
+import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.LiteralSubstitution
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 noncomputable section

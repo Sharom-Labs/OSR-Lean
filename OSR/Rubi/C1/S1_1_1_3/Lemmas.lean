@@ -1,17 +1,10 @@
 module
 
-public import Mathlib.Topology.Order.LowerUpperTopology
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.IntegrationNum1.Provenance
-public import OSR.Interp
-public import OSR.Rewrite
-public import OSR.Rule
 public import OSR.SymDeriv
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.General
-public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.Statements
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.General
+import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section
 noncomputable section

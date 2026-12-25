@@ -1,9 +1,8 @@
 module
 
 public import OSR.Heads.ExpIntegralE
-public import OSR.Toolkit.IntegralFunctions
-public import OSR.Toolkit.MathlibImports
 public import OSR.Heads.ExpIntegralEi
+public import OSR.Toolkit.IntegralFunctions
 
 @[expose] public section
 noncomputable section

@@ -1,8 +1,6 @@
 module
 
-public import OSR.Toolkit.LinearCombination
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import Mathlib.Algebra.Field.GeomSum
+public import OSR.HeadSemantics
 
 @[expose] public section
 

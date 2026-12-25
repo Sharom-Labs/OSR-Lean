@@ -1,9 +1,7 @@
 module
 
 public import OSR.FractionalPower.Functions
-public import OSR.FractionalPower.WithExt
 public import OSR.HeadSemantics
-public import OSR.Toolkit.SlopeIntegral
 
 @[expose] public section
 

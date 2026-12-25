@@ -1,8 +1,11 @@
 module
 
-public import OSR.Toolkit.SubstitutionDomain
-public import OSR.Toolkit.TwoLocalFactors
+public import Lean.Meta.Tactic.Simp.BuiltinSimprocs.Core
+public import Lean.Meta.Tactic.Simp.BuiltinSimprocs.String
 public import OSR.Toolkit.LinearCombinationNear
+public import OSR.Toolkit.ReductionFormula
+import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.TwoLocalFactors
 
 /-! # Substitutions with a computed derivative
 

@@ -1,7 +1,9 @@
 module
 
 public import OSR.Rubi.C1.S1_3_2.StatedPolynomialFactors
-public import OSR.Toolkit.NestedAbsolutePowers
+import OSR.Toolkit.AbsoluteFactors
+import OSR.Toolkit.NestedAbsolutePowers
+import OSR.Toolkit.RealRootSigns
 
 @[expose] public section
 

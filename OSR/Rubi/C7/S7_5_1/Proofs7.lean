@@ -1,7 +1,10 @@
 module
 
-public import OSR.Rubi.C7.S7_5_1.Proofs5
 public import OSR.Rubi.C7.S7_5_1.Stated3
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.C7.S7_5_1.Proofs5
+import OSR.Toolkit.EllipticReal
+import OSR.Toolkit.EllipticRoot
 
 @[expose] public section
 noncomputable section

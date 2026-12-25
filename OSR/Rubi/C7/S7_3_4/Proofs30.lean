@@ -1,9 +1,11 @@
 module
 
 public import OSR.Rubi.C7.S7_3_4.Stated
-public import OSR.Toolkit.ArctanhParts
 public import OSR.Toolkit.ArctanhValues
-public import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.ArctanhParts
+import OSR.Toolkit.ReciprocalQuadratic
+import OSR.Toolkit.ReductionTwoIntegrals
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section

@@ -1,11 +1,9 @@
 module
 
 public import OSR.HeadSemantics
-public import OSR.Heads.GCD
-public import OSR.Heads.Polynomial
-public import OSR.Heads.Rational
-public import OSR.Heads.Sum
-public import OSR.Rubi.Stated.Common
+public import OSR.IntegrationNum1.Provenance
+import OSR.IntegrationFindings
+import OSR.Rubi.Stated.Common
 
 @[expose] public section
 

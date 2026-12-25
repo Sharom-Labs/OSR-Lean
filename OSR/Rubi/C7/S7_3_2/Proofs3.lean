@@ -1,14 +1,11 @@
 module
 
-public import OSR.Toolkit.General
-public import OSR.Toolkit.BranchCutLogarithm
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.Registry
 public import OSR.Rubi.C7.S7_3_2.Stated3
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.BranchCutPolyLog
-public import OSR.Toolkit.ArctanhLogarithm
+public import OSR.Toolkit.PolyLog
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.ArctanhLogarithm
+import OSR.Toolkit.BranchCutPolyLog
 
 @[expose] public section
 noncomputable section

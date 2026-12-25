@@ -1,7 +1,6 @@
 module
 
-public import OSR.Toolkit.SubstitutionPowers
-public import OSR.Toolkit.ReductionFormula
+public import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section

@@ -1,8 +1,10 @@
 module
 
 public import OSR.Rubi.C1.S1_1_3_6.StatedFactorPower
-public import OSR.Toolkit.NestedAbsolutePowers
-public import OSR.Toolkit.TwoLocalFactors
+import OSR.Toolkit.AbsoluteFactors
+import OSR.Toolkit.NestedAbsolutePowers
+import OSR.Toolkit.RealRootSigns
+import OSR.Toolkit.TwoLocalFactors
 
 @[expose] public section
 

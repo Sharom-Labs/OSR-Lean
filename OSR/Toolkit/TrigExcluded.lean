@@ -1,7 +1,11 @@
 module
 
-public import OSR.Toolkit.ExcludedPoints
-public import OSR.Toolkit.TrigUnknown
+public import OSR.FractionalPower.Functions
+public import OSR.HeadSemantics
+public import OSR.Toolkit.TrigSubstitution
+import OSR.Toolkit.ExcludedPoints
+import OSR.Toolkit.SubstitutionRule
+import OSR.Toolkit.TrigUnknown
 
 @[expose] public section
 

@@ -1,6 +1,9 @@
 module
 
-public import OSR.Toolkit.CutResultLaws
+public import OSR.Toolkit.ReductionFormula
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.CutResultLaws
+import OSR.Toolkit.InverseTangentSubstitution
 
 @[expose] public section
 

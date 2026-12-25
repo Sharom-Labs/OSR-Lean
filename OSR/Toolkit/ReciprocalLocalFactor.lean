@@ -1,7 +1,8 @@
 module
 
-public import OSR.Toolkit.PowerWeight
-public import OSR.Toolkit.SubstitutionDomain
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.InverseTangentSubstitution
+import OSR.Toolkit.PowerWeight
 
 @[expose] public section
 

@@ -2,10 +2,8 @@ module
 
 public import OSR.Rubi.C4.S4_5_2_1.Proofs1
 public import OSR.Rubi.C4.S4_5_2_1.Proofs2
-public import OSR.Rubi.C4.S4_5_2_1.Stated
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.TrigReduction
 public import OSR.Toolkit.TrigonometricRadicands
+import Mathlib.Data.String.Basic
 
 @[expose] public section
 noncomputable section

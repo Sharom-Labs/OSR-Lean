@@ -1,10 +1,9 @@
 module
 
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.LinearCombination
 public import OSR.Rubi.C1.S1_2_4_4.Stated
-public import OSR.Toolkit.AffineSubstitution
 public import OSR.Toolkit.ReductionFormula
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.AffineSubstitution
 
 @[expose] public section
 noncomputable section

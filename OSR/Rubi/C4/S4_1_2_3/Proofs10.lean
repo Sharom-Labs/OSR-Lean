@@ -1,8 +1,6 @@
 module
 
 public import OSR.Rubi.C4.S4_1_2_3.Proofs1
-public import OSR.Rubi.C4.S4_1_2_3.Stated
-public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.TrigonometricRadicands
 
 @[expose] public section

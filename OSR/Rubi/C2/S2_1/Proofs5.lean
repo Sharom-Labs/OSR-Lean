@@ -1,16 +1,16 @@
 module
 
+public import OSR.FractionalPower.Functions
 public import OSR.Rubi.C2.S2_1.Stated3
-public import OSR.Rubi.C8.S8_3.Lemmas
-public import OSR.Toolkit.ExponentialBase
-public import OSR.Toolkit.IntegralFunctionsAffine
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.PowerSubstitution
-public import OSR.Toolkit.IncompleteGammaPowers
-public import OSR.Toolkit.LawsWithHeads
 public import OSR.Rubi.C8.S8_6.Lemmas
-public import OSR.Toolkit.SubstitutionRule
-public import OSR.Toolkit.ElementaryDerivatives
+public import OSR.Rubi.C8.S8_6.Lemmas2
+public import OSR.Toolkit.ExponentialBase
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.Stated.Common
+import OSR.Toolkit.IncompleteGammaPowers
+import OSR.Toolkit.IntegralFunctionsAffine
+import OSR.Toolkit.PowerSubstitution
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

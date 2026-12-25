@@ -1,7 +1,7 @@
 module
 
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.SquareRootCalc
+public import OSR.HeadSemantics
+import OSR.Toolkit.SquareRootCalc
 
 @[expose] public section
 noncomputable section

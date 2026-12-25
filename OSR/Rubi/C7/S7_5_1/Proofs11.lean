@@ -1,11 +1,15 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Rubi.C7.S7_5_1.Stated
 public import OSR.Rubi.C7.S7_5_1.Stated2
 public import OSR.Toolkit.InverseHyperbolicSecantParts
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.SharedTwoIntegrals
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.ReductionScale
+import OSR.Toolkit.ReductionTwoIntegrals
+import OSR.Toolkit.SharedIntegrals
+import OSR.Toolkit.SharedTwoIntegrals
+import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.SubstitutionPowers
 
 @[expose] public section
 noncomputable section

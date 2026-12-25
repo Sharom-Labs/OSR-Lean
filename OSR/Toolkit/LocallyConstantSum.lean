@@ -1,7 +1,8 @@
 module
 
-public import OSR.Toolkit.ReductionTwoIntegrals
-public import OSR.Toolkit.BranchCutDirect
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.BranchCutDirect
+import OSR.Toolkit.InverseTangentSubstitution
 
 @[expose] public section
 

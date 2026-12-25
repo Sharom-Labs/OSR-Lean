@@ -1,10 +1,13 @@
 module
 
-public import OSR.Toolkit.BranchCutDirect
-public import OSR.Toolkit.ConjugatePowers
-public import OSR.Toolkit.CutResultLaws
-public import OSR.Toolkit.ErrorIntegrals
-public import OSR.Toolkit.ReductionTwoIntegrals
+public import OSR.Heads.ImaginaryUnit
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.BranchCutDirect
+import OSR.Toolkit.ConjugatePowers
+import OSR.Toolkit.CutResultLaws
+import OSR.Toolkit.ErrorIntegrals
+import OSR.Toolkit.ReductionTwoIntegrals
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 

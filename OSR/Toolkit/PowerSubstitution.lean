@@ -1,8 +1,5 @@
 module
 
-public import OSR.FractionalPower.WithExt
-public import OSR.FractionalPower.Functions
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.SquareRootCalc
 
 @[expose] public section

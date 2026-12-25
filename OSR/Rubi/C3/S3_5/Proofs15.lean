@@ -1,9 +1,7 @@
 module
 
-public import OSR.HeadSemantics
-public import OSR.Rubi.C3.S3_5.Proofs2
+public import OSR.Rubi.C3.S3_5.Stated
 public import OSR.Toolkit.BasePowers
-public import OSR.Toolkit.LinearCombination
 
 @[expose] public section
 noncomputable section

@@ -3,6 +3,8 @@ module
 public import OSR.Rubi.C5.S5_3_6.Stated
 public import OSR.Rubi.C5.S5_3_6.Stated2
 public import OSR.Toolkit.LocallyConstantBases
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.VariesQuadratic
 
 @[expose] public section
 noncomputable section

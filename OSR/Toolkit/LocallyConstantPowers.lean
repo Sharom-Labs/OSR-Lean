@@ -1,7 +1,8 @@
 module
 
-public import OSR.Toolkit.CutResultLaws
-public import OSR.Toolkit.LocallyConstantBases
+public import OSR.Toolkit.FactorSlope
+import Mathlib.Analysis.Calculus.Deriv.Abs
+import OSR.Toolkit.ReductionTwoIntegrals
 
 @[expose] public section
 

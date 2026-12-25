@@ -1,8 +1,10 @@
 module
 
 public import OSR.Rubi.C1.S1_1_3_3.Stated
-public import OSR.Toolkit.QuotientByRoot
-public import OSR.Toolkit.ReciprocalPowers
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.QuotientByRoot
+import OSR.Toolkit.ReciprocalPowers
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 

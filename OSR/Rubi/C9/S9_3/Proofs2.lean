@@ -1,19 +1,8 @@
 module
 
-public import OSR.Toolkit.LinearCombinationNear
-public import OSR.Rubi.Stated.Common
-public import OSR.Toolkit.LinearCombination
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import OSR.Calculus
-public import OSR.IntegrationFindings
-public import OSR.Interp
-public import OSR.Registry
-public import OSR.Rewrite
 public import OSR.Rubi.C9.S9_3.Stated
-public import OSR.Rule
-public import OSR.SymDeriv
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ComplexSquareRoots
+public import OSR.Toolkit.LinearCombinationNear
+import OSR.SymDeriv
 
 @[expose] public section
 noncomputable section

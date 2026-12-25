@@ -1,6 +1,5 @@
 module
 
-public import OSR.Toolkit.MathlibImports
 public import OSR.Heads.Comparison
 public import OSR.Heads.Derivative
 

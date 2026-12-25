@@ -1,9 +1,11 @@
 module
 
 public import OSR.Rubi.C4.S4_1_10.Stated3
-public import OSR.Rubi.C8.S8_4.Lemmas
-public import OSR.Toolkit.IntegralFunctionsAffine
-public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.IntegralFunctions
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.C8.S8_4.Lemmas
+import OSR.Rubi.Stated.Common
+import OSR.Toolkit.IntegralFunctionsAffine
 
 @[expose] public section
 noncomputable section

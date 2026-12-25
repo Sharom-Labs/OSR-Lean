@@ -1,10 +1,14 @@
 module
 
+public import Lean.Meta.Tactic.Simp.BuiltinSimprocs.Int
+public import Lean.Meta.Tactic.Simp.BuiltinSimprocs.String
+public import Mathlib.Data.String.Basic
+public import OSR.FractionalPower.Functions
 public import OSR.SymDeriv
-public import OSR.Toolkit.CosecantReduction
-public import OSR.FractionalPower.Semantics
-public import Mathlib.Analysis.Calculus.FDeriv.Extend
-public import Mathlib.Analysis.Complex.RemovableSingularity
+import Mathlib.Analysis.Calculus.FDeriv.Extend
+import Mathlib.Analysis.Complex.RemovableSingularity
+import OSR.Toolkit.CosecantReduction
+import OSR.Toolkit.MathlibImports
 
 /-!
 # From fractional powers to integer exponents

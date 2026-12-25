@@ -1,7 +1,13 @@
 module
 
+public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.C5.S5_3_2.Stated
-public import OSR.Toolkit.ArctanPowers
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.ArctanPowers
+import OSR.Toolkit.CutResultLaws
+import OSR.Toolkit.ReductionFormula
+import OSR.Toolkit.ReductionTwoIntegrals
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 

@@ -1,11 +1,11 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
-public import Mathlib.Basic.Real.Sign
-public import Mathlib.Topology.Order.LowerUpperTopology
 public import OSR.Toolkit.General
+import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.Functions
+import OSR.FractionalPower.InverseFunctions
+import OSR.IntegrationNum1.Provenance
+import OSR.Toolkit.RealDerivatives
 
 @[expose] public section
 noncomputable section

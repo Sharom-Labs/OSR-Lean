@@ -1,9 +1,11 @@
 module
 
-public import OSR.Rubi.C3.S3_5.Proofs6
+public import OSR.Rubi.C3.S3_5.Stated5
 public import OSR.Toolkit.Nonconstant
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.BranchCutPolyLog
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.C3.S3_5.Proofs6
+import OSR.Toolkit.BranchCutPolyLog
+import OSR.Toolkit.PowerSubstitution
 
 @[expose] public section
 noncomputable section

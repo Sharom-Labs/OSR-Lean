@@ -1,6 +1,10 @@
 module
 
-public import OSR.Expr
+public import Mathlib.Analysis.SpecialFunctions.Arcosh
+public import Mathlib.Analysis.SpecialFunctions.Arsinh
+public import Mathlib.Analysis.SpecialFunctions.Artanh
+public import Mathlib.Analysis.SpecialFunctions.Complex.Arctan
+public import OSR.Core.Expr
 
 @[expose] public section
 

@@ -1,8 +1,13 @@
 module
 
 public import OSR.Rubi.C5.S5_3_2.Stated2
-public import OSR.Toolkit.ArctanPowers
-public import OSR.Toolkit.CutResultSeveral
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.Toolkit.ArctanLogarithm
+import OSR.Toolkit.ArctanPowers
+import OSR.Toolkit.CutResultLaws
+import OSR.Toolkit.CutResultSeveral
+import OSR.Toolkit.ErrorIntegrals
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 

@@ -1,8 +1,13 @@
 module
 
-public import OSR.Rubi.C5.S5_3_4.Proofs29
-public import OSR.Toolkit.ArctanByParts
-public import OSR.Toolkit.ArctanLogarithm
+public import OSR.FractionalPower.InverseFunctions
+public import OSR.Rubi.C5.S5_3_4.Stated2
+public import OSR.Toolkit.LinearCombination
+import OSR.Rubi.C5.S5_3_4.Proofs18
+import OSR.Rubi.C5.S5_3_4.Proofs29
+import OSR.Toolkit.CutResultLaws
+import OSR.Toolkit.ErrorIntegrals
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section

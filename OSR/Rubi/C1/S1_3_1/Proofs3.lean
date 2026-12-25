@@ -1,10 +1,8 @@
 module
 
 public import OSR.Rubi.C1.S1_3_1.Stated3
-public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.LinearCombinationNear
-public import OSR.Toolkit.LinearCombinationRoots
-public import OSR.Toolkit.MathlibImports
+import OSR.Toolkit.LinearCombinationRoots
 
 @[expose] public section
 noncomputable section

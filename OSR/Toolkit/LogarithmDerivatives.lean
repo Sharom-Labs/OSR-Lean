@@ -1,11 +1,9 @@
 module
 
-public import OSR.Toolkit.ConstantFactor
-public import OSR.Toolkit.General
-public import OSR.Toolkit.InverseHyperbolicTangent
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.RealRule
-public import OSR.Toolkit.ReductionFormula
+public import OSR.FractionalPower.Semantics
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+import OSR.Toolkit.General
 
 @[expose] public section
 noncomputable section

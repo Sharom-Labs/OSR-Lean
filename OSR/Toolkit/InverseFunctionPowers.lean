@@ -1,6 +1,6 @@
 module
 
-public import OSR.Toolkit.RealTrigRule
+public import OSR.FractionalPower.Semantics
 
 @[expose] public section
 

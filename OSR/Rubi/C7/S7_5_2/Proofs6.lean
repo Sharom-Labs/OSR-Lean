@@ -1,10 +1,9 @@
 module
 
-public import OSR.HeadSemantics
-public import OSR.Rubi.C7.S7_5_2.Proofs1
 public import OSR.Rubi.C7.S7_5_2.Stated
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ReductionTwoIntegrals
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.ReductionTwoIntegrals
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section

@@ -1,8 +1,8 @@
 module
 
 public import OSR.HeadSemantics
-public import OSR.Heads.Rational
 public import OSR.Rubi.Stated.Common
+import OSR.IntegrationFindings
 
 @[expose] public section
 

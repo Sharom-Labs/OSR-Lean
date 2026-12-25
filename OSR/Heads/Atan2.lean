@@ -1,8 +1,6 @@
 module
 
 public import OSR.HeadSemantics
-public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 
 @[expose] public section
 

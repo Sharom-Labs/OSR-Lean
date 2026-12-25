@@ -1,9 +1,11 @@
 module
 
-public import OSR.HeadSemantics
+public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.C7.S7_3_5.Stated
-public import OSR.Toolkit.AffineSubstitution
-public import OSR.Toolkit.MathlibImports
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.AffineSubstitution
+import OSR.Toolkit.PowersOfSquares
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

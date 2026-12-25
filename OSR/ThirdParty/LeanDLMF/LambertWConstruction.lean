@@ -7,14 +7,10 @@ Modified for OSR-Lean: see NOTICE.md in this folder.
 -/
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Complex.Log
-public import Mathlib.Topology.Algebra.Module.ModuleTopology
-public import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
-import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
-import Mathlib.Analysis.InnerProductSpace.Basic
 public import OSR.ThirdParty.LeanDLMF.LambertWLogMap
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import Mathlib.Tactic.Lemma
 
 /-!
 # Construction of the Lambert W branches

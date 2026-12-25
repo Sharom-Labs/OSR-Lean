@@ -1,12 +1,12 @@
 module
 
-public import OSR.Heads.CosIntegral
-public import OSR.Heads.SinIntegral
 public import OSR.Rubi.C5.S5_1_6.Stated5
-public import OSR.Rubi.C8.S8_4.Lemmas
 public import OSR.Toolkit.HalfAngles
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.PowerSubstitution
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.C8.S8_4.Lemmas
+import OSR.Rubi.Stated.Common
+import OSR.Toolkit.ExcludedPoints
+import OSR.Toolkit.PowerSubstitution
 
 @[expose] public section
 noncomputable section

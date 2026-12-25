@@ -1,27 +1,10 @@
 module
 
-public import OSR.Toolkit.NoCommonDomain
-public import OSR.HeadSemantics
-public import OSR.Toolkit.BranchCutLogarithm
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.IntegrationFindings
-public import OSR.Interp
-public import OSR.Registry
-public import OSR.Rewrite
-public import OSR.Rubi.C7.S7_3.Lemmas
 public import OSR.Rubi.C7.S7_3_6.Stated
-public import OSR.Rule
-public import OSR.SymDeriv
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ComplexSquareRoots
-public import OSR.Toolkit.General
-public import OSR.Toolkit.IntegerLiterals
-public import OSR.Toolkit.InverseHyperbolicTangent
-public import OSR.Toolkit.Statements
-public import OSR.Toolkit.TrigonometricValues
-public import OSR.Toolkit.RealRule
+public import OSR.Toolkit.NoCommonDomain
+import OSR.Toolkit.BranchCutLogarithm
+import OSR.Toolkit.General
+import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section
 noncomputable section

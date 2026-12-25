@@ -1,10 +1,11 @@
 module
 
 public import OSR.Rubi.C1.S1_2_2_8.Stated
-public import OSR.Toolkit.QuotientBySquareRootAlgebra
-public import OSR.Toolkit.SquareRootSubstitution
-public import OSR.Toolkit.FlatSubstitution
-public import OSR.Toolkit.SubstitutionDomain
+public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.SquareRootCalc
+import OSR.Toolkit.FlatSubstitution
+import OSR.Toolkit.QuotientBySquareRootAlgebra
+import OSR.Toolkit.SquareRootSubstitution
 
 @[expose] public section
 

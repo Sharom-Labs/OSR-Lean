@@ -1,8 +1,7 @@
 module
 
 public import OSR.Rubi.C9.S9_1List.Stated
-public import OSR.Toolkit.LinearCombinationFunctions
-public import OSR.Toolkit.WeightedIntegral
+public import OSR.Toolkit.LinearCombination
 
 @[expose] public section
 noncomputable section

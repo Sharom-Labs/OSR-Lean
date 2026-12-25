@@ -1,6 +1,7 @@
 module
 
-public import OSR.Toolkit.LocalFactor
+public import OSR.Toolkit.TrigSubstitution
+import Mathlib.Data.String.Basic
 
 @[expose] public section
 

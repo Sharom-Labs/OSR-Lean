@@ -1,9 +1,13 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Topology.Order.LowerUpperTopology
-public import OSR.RecLin
-public import OSR.Toolkit.General
+public import OSR.FractionalPower.Functions
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import OSR.IntegrationNum1.Provenance
+import OSR.RecLin
+import OSR.Toolkit.General
+import OSR.Toolkit.IntegerPowers
 
 @[expose] public section
 noncomputable section

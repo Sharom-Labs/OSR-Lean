@@ -1,10 +1,9 @@
 module
 
-public import OSR.FractionalPower.Functions
-public import OSR.FractionalPower.Semantics
-public import OSR.Interp
-public import OSR.Rubi.Stated.Common
-public import OSR.Toolkit.MathlibImports
+public import Mathlib.Analysis.Real.Sqrt
+import Mathlib.Analysis.Normed.Field.Basic
+import Mathlib.Tactic.LinearCombination
+import OSR.Core.FractionalEntry
 
 @[expose] public section
 noncomputable section

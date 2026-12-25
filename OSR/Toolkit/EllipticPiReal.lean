@@ -1,8 +1,9 @@
 module
 
-public import OSR.Toolkit.EllipticReal
-public import OSR.Toolkit.General
-public import OSR.Toolkit.MathlibImports
+public import OSR.Heads.EllipticPi
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import OSR.Toolkit.EllipticReal
+import OSR.Toolkit.General
 
 @[expose] public section
 

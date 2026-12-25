@@ -1,7 +1,7 @@
 module
 
 public import OSR.Toolkit.LinearCombinationPolynomials
-public import OSR.Toolkit.BranchCuts
+import Mathlib.Data.String.Basic
 
 @[expose] public section
 

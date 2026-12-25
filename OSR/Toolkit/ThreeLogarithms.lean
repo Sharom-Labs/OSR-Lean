@@ -1,7 +1,8 @@
 module
 
+public import OSR.Toolkit.CutResultLaws
 public import OSR.Toolkit.ExponentialInverseHyperbolic
-public import OSR.Toolkit.LogarithmSlopes
+public import OSR.Toolkit.FactorSlope
 
 @[expose] public section
 

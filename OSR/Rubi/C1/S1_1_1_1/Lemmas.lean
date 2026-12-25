@@ -1,11 +1,8 @@
 module
 
-public import OSR.Calculus
-public import OSR.FractionalPower.Toolkit
-public import OSR.Rubi.Stated.Common
-public import OSR.SymDeriv
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Statements
+public import Mathlib.Analysis.Complex.Basic
+import OSR.FractionalPower.Semantics
+import OSR.Toolkit.Statements
 
 @[expose] public section
 noncomputable section

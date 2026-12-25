@@ -1,13 +1,15 @@
 module
 
-public import OSR.FractionalPower.ComplexArccosh
+public import OSR.FractionalPower.InverseFunctions
 public import OSR.Toolkit.EllipticArc
 public import OSR.Toolkit.ErrorIntegrals
-public import OSR.Toolkit.ExcludedPoints
 public import OSR.Toolkit.IntegralFunctions
-public import OSR.Toolkit.SubstitutionRule
-public import OSR.Toolkit.General
-public import OSR.Toolkit.MathlibImports
+import Mathlib.Analysis.Complex.CauchyIntegral
+import OSR.FractionalPower.ComplexArccosh
+import OSR.Toolkit.ExcludedPoints
+import OSR.Toolkit.General
+import OSR.Toolkit.SquareRootCalc
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 

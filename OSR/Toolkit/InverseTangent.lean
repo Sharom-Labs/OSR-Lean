@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Toolkit.General
 
 @[expose] public section

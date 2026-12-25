@@ -1,7 +1,8 @@
 module
 
 public import OSR.Toolkit.ImaginaryVariable
-public import OSR.Toolkit.LinearCombinationFunctions
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.LinearCombinationFunctions
 
 @[expose] public section
 

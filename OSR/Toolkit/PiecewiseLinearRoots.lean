@@ -1,8 +1,9 @@
 module
 
-public import OSR.Toolkit.EllipticCubic
-public import OSR.Toolkit.PiecewiseLinear
-public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.EllipticArc
+import OSR.FractionalPower.InverseFunctions
+import OSR.Toolkit.EllipticCubic
+import OSR.Toolkit.SlitRoots
 
 @[expose] public section
 

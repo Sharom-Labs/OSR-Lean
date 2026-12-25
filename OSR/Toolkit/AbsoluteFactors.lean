@@ -1,10 +1,9 @@
 module
 
-public import OSR.Toolkit.ConstantFactor
-public import OSR.Toolkit.RealRootSigns
-public import OSR.Toolkit.General
-public import OSR.Toolkit.RealRule
-public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.ReductionFormula
+import Mathlib.Tactic.Linter.Style
+import OSR.Toolkit.ConstantFactor
+import OSR.Toolkit.General
 
 /-! # A factor that is constant near each point, with absolute values
 

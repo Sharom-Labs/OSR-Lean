@@ -1,10 +1,9 @@
 module
 
 public import OSR.Rubi.C4.S4_1_12.Stated
-public import OSR.Toolkit.IntegerPowerShift
-public import OSR.Toolkit.Statements
-public import OSR.Toolkit.SubstitutionPowers
-public import OSR.Toolkit.SubstitutionValues
+public import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.SubstitutionPowers
+import OSR.Toolkit.SubstitutionValues
 
 @[expose] public section
 

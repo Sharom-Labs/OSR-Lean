@@ -1,12 +1,14 @@
 module
 
-public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import Mathlib.Analysis.SpecialFunctions.Arcosh
-public import Mathlib.Analysis.SpecialFunctions.Arsinh
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
-public import OSR.Toolkit.IntegerLiterals
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Topology.Algebra.Module.ModuleTopology
+public import OSR.Core.Calculus
 public import OSR.IntegrationNum1.Provenance
-public import OSR.Toolkit.RealDerivatives
+import Mathlib.Analysis.InnerProductSpace.Basic
+import OSR.Core.FractionalEntry
+import OSR.IntegrationFindings
+import OSR.Toolkit.RealDerivatives
 
 @[expose] public section
 noncomputable section

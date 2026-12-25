@@ -1,9 +1,13 @@
 module
 
 public import OSR.Rubi.C7.S7_3_6.Stated
-public import OSR.Toolkit.ConjugatePowers
 public import OSR.Toolkit.InverseTangentSubstitution
-public import OSR.Toolkit.ReciprocalPowers
+public import OSR.Toolkit.LinearCombinationFunctions
+public import OSR.Toolkit.PowerIdentities
+import OSR.Toolkit.ConjugatePowers
+import OSR.Toolkit.ReciprocalPowers
+import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 

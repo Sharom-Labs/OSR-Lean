@@ -3,6 +3,9 @@ module
 public import OSR.Rubi.C6.S6_1_11.Proofs
 public import OSR.Rubi.C6.S6_1_12.Proofs2
 public import OSRTest.Witnesses.Applies
+import Mathlib.Data.String.Basic
+import Mathlib.Tactic.Linter.Style
+import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section
 noncomputable section

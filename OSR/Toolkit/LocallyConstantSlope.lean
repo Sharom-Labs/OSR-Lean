@@ -1,7 +1,9 @@
 module
 
+public import Lean.Meta.Tactic.Simp.BuiltinSimprocs.Int
+public import Lean.Meta.Tactic.Simp.BuiltinSimprocs.String
 public import OSR.Toolkit.LogarithmicDerivative
-public import OSR.Toolkit.ReductionFormula
+import Mathlib.Data.String.Basic
 
 @[expose] public section
 

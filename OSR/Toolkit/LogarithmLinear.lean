@@ -1,7 +1,8 @@
 module
 
-public import OSR.Toolkit.LogarithmParts
-public import OSR.Toolkit.LogarithmRatios
+public import OSR.FractionalPower.Functions
+public import OSR.Toolkit.BranchCuts
+import OSR.Toolkit.LogarithmRatios
 
 @[expose] public section
 

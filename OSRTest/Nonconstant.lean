@@ -1,7 +1,8 @@
 module
 
-public import OSR.Toolkit.Nonconstant
+public import OSR.Heads.Nonconstant
 public import OSRTest.Readings
+import OSR.Toolkit.Nonconstant
 
 @[expose] public section
 

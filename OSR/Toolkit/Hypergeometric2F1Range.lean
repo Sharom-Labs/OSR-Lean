@@ -1,9 +1,6 @@
 module
 
 public import OSR.Toolkit.Hypergeometric2F1Calc
-public import OSR.FractionalPower.Toolkit
-public import Mathlib.Tactic.LinearCombination
-public import Mathlib.Tactic.FieldSimp
 
 @[expose] public section
 

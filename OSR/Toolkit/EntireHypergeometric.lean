@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.RegularizedHypergeometric
-public import Mathlib.Analysis.Calculus.SmoothSeries
+import Mathlib.Analysis.Calculus.SmoothSeries
 
 @[expose] public section
 

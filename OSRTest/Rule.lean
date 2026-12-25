@@ -1,10 +1,6 @@
 module
 
-public import OSR.Rule
-public import OSR.Trigonometry
-
-meta import OSR.Rule
-meta import OSR.Trigonometry
+import OSR.Trigonometry
 
 @[expose] public section
 

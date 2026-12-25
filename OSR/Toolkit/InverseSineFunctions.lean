@@ -1,8 +1,6 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Toolkit.InverseSecantFunctions
-public import OSR.Toolkit.MathlibImports
 
 @[expose] public section
 noncomputable section

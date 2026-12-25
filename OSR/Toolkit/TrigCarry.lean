@@ -1,8 +1,10 @@
 module
 
-public import OSR.Toolkit.AffineSubstitution
 public import OSR.Toolkit.CarriedIntegrand
-public import OSR.Toolkit.TrigExcluded
+public import OSR.Toolkit.TrigUnknown
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 

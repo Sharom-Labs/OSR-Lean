@@ -1,8 +1,8 @@
 module
 
-public import OSR.Toolkit.InverseHyperbolicTangent
-public import OSR.Toolkit.MiscellaneousHyperbolic
 public import OSR.Rubi.C7.S7_3_7.Stated
+import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.InverseHyperbolicTangent
 
 @[expose] public section
 noncomputable section

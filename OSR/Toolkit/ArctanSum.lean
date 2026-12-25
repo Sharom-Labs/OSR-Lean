@@ -1,7 +1,6 @@
 module
 
 public import OSR.Toolkit.BranchCutLogarithm
-public import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section
 

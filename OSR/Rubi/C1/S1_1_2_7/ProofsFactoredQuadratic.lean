@@ -2,13 +2,13 @@ module
 
 public import OSR.Rubi.C1.S1_1_2_7.Stated
 public import OSR.Rubi.C1.S1_1_2_7.StatedFactoredQuadratic
-public import OSR.Toolkit.EllipticPiComplex
-public import OSR.Toolkit.FactoredSubstitution
-public import OSR.Toolkit.LocalSubstitution
-public import OSR.Toolkit.QuotientByRoot
-public import OSR.Toolkit.ReciprocalPowers
-public import OSR.Toolkit.SquareRootRatio
-public import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.AbsoluteFactors
+import OSR.Toolkit.FactoredSubstitution
+import OSR.Toolkit.LocalSubstitution
+import OSR.Toolkit.LocallyConstantBases
+import OSR.Toolkit.QuotientByRoot
+import OSR.Toolkit.SquareRootCalc
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 

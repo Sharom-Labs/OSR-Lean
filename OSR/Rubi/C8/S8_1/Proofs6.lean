@@ -1,8 +1,13 @@
 module
 
+public import OSR.FractionalPower.Functions
 public import OSR.Rubi.C8.S8_1.Stated
 public import OSR.Toolkit.ErrorIntegrals
-public import OSR.Toolkit.MathlibImports
+import Mathlib.Data.String.Basic
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.Stated.Common
+import OSR.Toolkit.ElementaryDerivatives
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

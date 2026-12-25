@@ -1,8 +1,9 @@
 module
 
 public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LocallyConstantSlope
-public import OSR.Toolkit.WeightedIntegral
+import OSR.Toolkit.LocallyConstantOffCut
+import OSR.Toolkit.PowerWeight
+import OSR.Toolkit.WeightedIntegral
 
 @[expose] public section
 

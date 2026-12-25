@@ -1,8 +1,7 @@
 module
 
-public import OSR.Core.Catalog
-public import OSR.Semantics
-public import OSR.Rewrite
+public import Lean.Meta.Tactic.Simp.BuiltinSimprocs.Int
+public import OSR.Rule
 
 @[expose] public section
 

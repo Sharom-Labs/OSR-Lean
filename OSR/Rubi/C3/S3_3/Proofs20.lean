@@ -3,17 +3,15 @@ module
 public import OSR.Rubi.C3.S3_3.Stated
 public import OSR.Rubi.C3.S3_3.Stated2
 public import OSR.Rubi.C3.S3_3.Stated7
-public import OSR.Toolkit.BranchCutResult
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.EllipticRoot
 public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LocallyConstantRatios
-public import OSR.Toolkit.LocallyConstantSquares
-public import OSR.Toolkit.LogarithmLinear
-public import OSR.Toolkit.Nonconstant
-public import OSR.Toolkit.OffLogLaws
 public import OSR.Toolkit.OppositeRoots
-public import OSR.Toolkit.SlitRoots
+import Mathlib.Data.String.Basic
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.ExponentialRules
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.LogarithmLinear
+import OSR.Toolkit.LogarithmParts
+import OSR.Toolkit.Nonconstant
 
 @[expose] public section
 noncomputable section

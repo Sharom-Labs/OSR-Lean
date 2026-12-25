@@ -1,11 +1,9 @@
 module
 
-public import OSR.HeadSemantics
-public import OSR.Rubi.C5.S5_5_2.Proofs1
 public import OSR.Rubi.C5.S5_5_2.Stated
-public import OSR.Toolkit.InverseSecantSubstitution
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ReductionTwoIntegrals
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.ReductionTwoIntegrals
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section

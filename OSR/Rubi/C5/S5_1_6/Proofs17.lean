@@ -1,12 +1,16 @@
 module
 
 public import OSR.Rubi.C5.S5_1_6.Proofs12
-public import OSR.Toolkit.BranchCutConstants
-public import OSR.Toolkit.CutResultLaws
-public import OSR.Toolkit.EllipticPiComplex
-public import OSR.Toolkit.FactorSlope
-public import OSR.Toolkit.OffLogLaws
-public import OSR.Toolkit.TrigReduction
+public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.CutResultLaws
+import OSR.Toolkit.EllipticPiComplex
+import OSR.Toolkit.EllipticRoot
+import OSR.Toolkit.InverseTangentSubstitution
+import OSR.Toolkit.Nonconstant
+import OSR.Toolkit.OffLogLaws
+import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.TrigReduction
 
 @[expose] public section
 noncomputable section

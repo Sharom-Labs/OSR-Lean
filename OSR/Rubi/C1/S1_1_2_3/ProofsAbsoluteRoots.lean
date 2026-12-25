@@ -1,17 +1,11 @@
 module
 
-public import OSR.Rubi.C1.S1_1_2_3.Stated
 public import OSR.Rubi.C1.S1_1_2_3.StatedCubeRoots
-public import OSR.Toolkit.DerivedSubstitution
-public import OSR.Toolkit.SubstitutionPowers
-public import OSR.Toolkit.LinearCombinationNear
-public import OSR.Toolkit.FractionalRoots
-public import OSR.Toolkit.AbsoluteFactors
-public import OSR.Toolkit.RealRootSigns
-public import OSR.Toolkit.ExcludedPoints
-public import OSR.Toolkit.ReductionScale
-public import OSR.Rubi.Stated.Common
-public import OSR.HeadSemantics
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import OSR.Rubi.C1.S1_1_2_3.Stated
+import OSR.Toolkit.FractionalRoots
+import OSR.Toolkit.ReductionScale
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 

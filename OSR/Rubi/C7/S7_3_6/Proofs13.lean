@@ -1,8 +1,11 @@
 module
 
 public import OSR.Rubi.C7.S7_3_6.Stated
-public import OSR.Toolkit.ConjugatePowers
-public import OSR.Toolkit.SubstitutionDomain
+public import OSR.Toolkit.LinearCombinationFunctions
+public import OSR.Toolkit.PowerIdentities
+import OSR.Toolkit.ConjugatePowers
+import OSR.Toolkit.ReductionTwoIntegrals
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section

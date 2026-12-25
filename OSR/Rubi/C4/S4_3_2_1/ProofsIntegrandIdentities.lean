@@ -2,12 +2,8 @@ module
 
 public import OSR.Rubi.C4.S4_3_2_1.Stated
 public import OSR.Rubi.C4.S4_3_2_1.Stated4
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.LinearCombinationFunctions
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.Statements
-public import OSR.Toolkit.TrigReduction
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 

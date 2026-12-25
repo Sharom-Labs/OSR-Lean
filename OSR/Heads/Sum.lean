@@ -1,8 +1,6 @@
 module
 
 public import OSR.Heads.Rational
-public import Mathlib.Algebra.BigOperators.Intervals
-public import Mathlib.Data.Int.Interval
 
 @[expose] public section
 

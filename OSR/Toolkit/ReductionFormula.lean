@@ -1,9 +1,10 @@
 module
 
-public import OSR.Toolkit.LinearCombination
 public import OSR.FractionalPower.InverseFunctions
-public meta import Lean.Elab.Term
-public meta import Lean.Meta.WHNF
+public import OSR.Toolkit.LinearCombination
+import Lean.Exception
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+import Mathlib.Data.String.Basic
 
 @[expose] public section
 

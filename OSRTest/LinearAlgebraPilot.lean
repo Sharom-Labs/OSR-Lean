@@ -1,10 +1,9 @@
 module
 
-public import Mathlib.LinearAlgebra.Matrix.Trace
-public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+public import Mathlib.Analysis.Normed.Algebra.Exponential
 public import Mathlib.LinearAlgebra.CrossProduct
-public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+public import Mathlib.Topology.Instances.Matrix
+import Mathlib.Analysis.Normed.Algebra.MatrixExponential
 
 @[expose] public section
 

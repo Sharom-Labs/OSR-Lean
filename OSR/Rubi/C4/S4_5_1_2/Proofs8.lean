@@ -1,9 +1,10 @@
 module
 
 public import OSR.Rubi.C4.S4_5_1_2.Stated
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.OffCutWeights
-public import OSR.Toolkit.OffLogLaws
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.OffCutWeights
+import OSR.Toolkit.SubstitutionRule
+import OSR.Toolkit.WeightedIntegral
 
 @[expose] public section
 noncomputable section

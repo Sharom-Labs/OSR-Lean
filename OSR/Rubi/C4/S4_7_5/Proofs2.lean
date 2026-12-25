@@ -1,12 +1,12 @@
 module
 
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.Registry
+public import OSR.FractionalPower.Functions
 public import OSR.Rubi.C4.S4_7_5.Stated2
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.TrigExcluded
-public import OSR.Toolkit.TrigUnknown
+public import OSR.Toolkit.TrigSubstitution
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.SubstitutionRule
+import OSR.Toolkit.TrigExcluded
+import OSR.Toolkit.TrigUnknown
 
 @[expose] public section
 noncomputable section

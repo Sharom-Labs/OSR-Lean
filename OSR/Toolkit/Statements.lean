@@ -1,25 +1,10 @@
 module
 
-public import Mathlib.Analysis.Calculus.Deriv.Basic
-public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
-public import Mathlib.Analysis.Calculus.LocalExtr.Basic
-public import Mathlib.Analysis.Normed.Lp.lpSpace
-public import Mathlib.Analysis.Real.OfDigits
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Analysis.SpecialFunctions.Arcosh
-public import Mathlib.Analysis.SpecialFunctions.Arsinh
-public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-public import Mathlib.Analysis.SpecialFunctions.Sqrt
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
-public import Mathlib.Basic.Real.Sign
-public import Mathlib.NumberTheory.DiophantineApproximation.Basic
-public import Mathlib.RingTheory.UniqueFactorizationDomain.Finsupp
-public import Mathlib.Topology.Order.LowerUpperTopology
-public import OSR.IntegrationNum1.Provenance
-public import OSR.Toolkit.TrinomialSupport
+public import Mathlib.Data.Int.Notation
+public import OSR.Core.Rule
+import OSR.IntegrationFindings
+import OSR.IntegrationNum1.Provenance
+import OSR.SymDeriv
 
 @[expose] public section
 noncomputable section

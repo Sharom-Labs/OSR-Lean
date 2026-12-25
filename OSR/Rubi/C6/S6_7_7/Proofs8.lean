@@ -1,6 +1,10 @@
 module
 
-public import OSR.Rubi.C6.S6_7_7.Proofs1
+public import OSR.Rubi.C6.S6_7_7.Stated
+public import OSR.Toolkit.ExponentialBase
+public import OSR.Toolkit.ReductionFormula
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.ReductionExponent
 
 @[expose] public section
 noncomputable section

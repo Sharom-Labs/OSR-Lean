@@ -1,9 +1,15 @@
 module
 
 public import OSR.Rubi.C9.S9_2.Stated2
-public import OSR.Toolkit.EllipticPiComplex
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.PiecewiseLinearRoots
+public import OSR.Toolkit.EllipticArc
+public import OSR.Toolkit.ReadsDerivative
+import Mathlib.LinearAlgebra.FreeModule.PID
+import OSR.FractionalPower.InverseFunctions
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.EllipticCubic
+import OSR.Toolkit.EllipticPiComplex
+import OSR.Toolkit.PiecewiseLinear
+import OSR.Toolkit.PiecewiseLinearRoots
 
 @[expose] public section
 noncomputable section

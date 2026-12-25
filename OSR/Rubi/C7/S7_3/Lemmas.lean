@@ -1,22 +1,9 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.FractionalPower.Functions
-public import OSR.FractionalPower.InverseFunctions
-public import OSR.FractionalPower.Semantics
-public import OSR.IntegrationFindings
-public import OSR.IntegrationNum1.Provenance
-public import OSR.Interp
-public import OSR.Rubi.Stated.Common
-public import OSR.SymDeriv
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.General
-public import OSR.Toolkit.IntegerLiterals
-public import OSR.Toolkit.InverseHyperbolicTangent
-public import OSR.Toolkit.Statements
+import OSR.FractionalPower.InverseFunctions
+import OSR.IntegrationNum1.Provenance
+import OSR.Toolkit.InverseHyperbolicTangent
 
 @[expose] public section
 noncomputable section

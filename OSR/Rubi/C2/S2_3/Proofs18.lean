@@ -1,13 +1,14 @@
 module
 
+public import OSR.FractionalPower.Functions
 public import OSR.Rubi.C2.S2_3.Stated10
-public import OSR.Toolkit.BranchCutLogarithm
 public import OSR.Toolkit.ErrorIntegrals
 public import OSR.Toolkit.ExponentialBase
-public import OSR.Toolkit.IntegralFunctionsAffine
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.SquareRootCalc
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.ElementaryDerivatives
+import OSR.Toolkit.IntegralFunctionsAffine
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

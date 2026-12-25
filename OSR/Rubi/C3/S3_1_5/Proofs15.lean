@@ -1,10 +1,12 @@
 module
 
-public import OSR.Rubi.C3.S3_1_5.Proofs10
-public import OSR.Rubi.C3.S3_1_5.Proofs11
-public import OSR.Rubi.C3.S3_1_5.Proofs9
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.Nonconstant
+public import OSR.Rubi.C3.S3_1_5.Stated2
+public import OSR.Rubi.C3.S3_1_5.Stated5
+import OSR.Rubi.C3.S3_1_5.Proofs10
+import OSR.Rubi.C3.S3_1_5.Proofs11
+import OSR.Rubi.C3.S3_1_5.Proofs9
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.Nonconstant
 
 @[expose] public section
 

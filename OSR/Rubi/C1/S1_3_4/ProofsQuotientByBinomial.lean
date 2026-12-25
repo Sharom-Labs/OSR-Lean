@@ -1,11 +1,11 @@
 module
 
 public import OSR.Rubi.C1.S1_3_4.Stated
-public import OSR.Toolkit.FlatSubstitution
-public import OSR.Toolkit.ExcludedPoints
-public import OSR.Toolkit.LinearCombinationNear
-public import OSR.Toolkit.ExponentialRules
-public import OSR.Toolkit.SubstitutionDomain
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.ExcludedPoints
+import OSR.Toolkit.ExponentialRules
+import OSR.Toolkit.FlatSubstitution
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 

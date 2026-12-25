@@ -1,10 +1,9 @@
 module
 
-public import OSR.Rubi.C5.S5_3_4.Proofs2
-public import OSR.Rubi.C5.S5_3_4.Proofs3
-public import OSR.Rubi.C5.S5_3_4.Proofs5
-public import OSR.Rubi.C5.S5_3_4.Proofs6
-public import OSR.Toolkit.InverseFunctionPowers
+public import OSR.Rubi.C5.S5_3_4.Stated
+public import OSR.Toolkit.LinearCombination
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 noncomputable section

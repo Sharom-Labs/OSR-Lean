@@ -1,8 +1,11 @@
 module
 
-public import OSR.Toolkit.FreeFactor
-public import OSR.Toolkit.PowerWeight
-public import OSR.Toolkit.RealTrigRule
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Topology.Algebra.Module.ModuleTopology
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import OSR.Toolkit.RealRule
+import OSR.Toolkit.RealTrigRule
 
 @[expose] public section
 

@@ -1,6 +1,6 @@
 module
 
-public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.Semantics
 
 @[expose] public section
 

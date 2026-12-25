@@ -1,8 +1,11 @@
 module
 
-public import OSR.Rubi.C5.S5_3_3.Proofs
 public import OSR.Rubi.C5.S5_3_3.Stated
 public import OSR.Toolkit.NonzeroFactors
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.C5.S5_3_3.Proofs
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 

@@ -1,9 +1,7 @@
 module
 
-public import OSR.Toolkit.LocallyConstantRatios
-public import OSR.Toolkit.PositiveFactor
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.PositiveFactor
 
 @[expose] public section
 

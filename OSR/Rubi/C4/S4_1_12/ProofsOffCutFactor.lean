@@ -2,11 +2,7 @@ module
 
 public import OSR.Rubi.C4.S4_1_12.StatedOffCutFactor
 public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LocallyConstantMonomials
-public import OSR.Toolkit.LocallyConstantQuotients
-public import OSR.Toolkit.LocallyConstantRatios
-public import OSR.Toolkit.LocallyConstantSquares
-public import OSR.Toolkit.LocallyConstantTrigonometric
+import Mathlib.Data.String.Basic
 
 @[expose] public section
 

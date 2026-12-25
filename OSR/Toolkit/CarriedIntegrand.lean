@@ -1,6 +1,9 @@
 module
 
-public import OSR.Toolkit.LiteralSubstitution
+public import OSR.FractionalPower.Functions
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.LiteralSubstitution
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 

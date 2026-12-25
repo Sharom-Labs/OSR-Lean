@@ -1,12 +1,18 @@
 module
 
-public import OSR.HeadSemantics
+public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.C7.S7_5_1.Proofs5
-public import OSR.Rubi.C7.S7_5_1.Proofs6
 public import OSR.Rubi.C7.S7_5_1.Stated
-public import OSR.Toolkit.InverseHyperbolicSecant
-public import OSR.Toolkit.ReciprocalQuadratic
-public import OSR.Toolkit.ReductionTwoIntegrals
+public import OSR.Toolkit.BranchCuts
+public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.ReciprocalRoots
+import OSR.Rubi.C7.S7_5_1.Proofs6
+import OSR.Toolkit.InverseHyperbolicSecant
+import OSR.Toolkit.ReciprocalQuadratic
+import OSR.Toolkit.ReductionTwoIntegrals
+import OSR.Toolkit.SharedIntegrals
+import OSR.Toolkit.SlitRoots
+import OSR.Toolkit.SubstitutionPowers
 
 @[expose] public section
 noncomputable section

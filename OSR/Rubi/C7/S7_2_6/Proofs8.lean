@@ -1,9 +1,10 @@
 module
 
-public import OSR.Rubi.C7.S7_2_6.Proofs4
+public import OSR.Rubi.C7.S7_2_6.Stated4
 public import OSR.Toolkit.Nonconstant
 public import OSR.Toolkit.OffCutThin
-public import OSR.Toolkit.MathlibImports
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.ReductionScale
 
 @[expose] public section
 noncomputable section

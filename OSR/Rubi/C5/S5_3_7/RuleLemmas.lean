@@ -1,7 +1,7 @@
 module
 
-public import OSR.Toolkit.MiscellaneousHyperbolic
 public import OSR.Rubi.C5.S5_3_7.Stated
+public import OSR.Toolkit.MiscellaneousHyperbolic
 
 @[expose] public section
 noncomputable section

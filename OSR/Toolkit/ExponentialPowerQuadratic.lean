@@ -1,8 +1,8 @@
 module
 
+public import OSR.FractionalPower.InverseFunctions
 public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.ReciprocalQuadratic
+import OSR.Toolkit.ReciprocalQuadratic
 
 @[expose] public section
 noncomputable section

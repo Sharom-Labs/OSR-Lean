@@ -1,16 +1,20 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Rubi.C4.S4_5_1_2.Proofs2
 public import OSR.Rubi.C4.S4_5_1_2.Proofs3
 public import OSR.Rubi.C4.S4_5_1_2.Proofs4
 public import OSR.Rubi.C4.S4_5_1_3.Proofs
-public import OSR.Rubi.C4.S4_5_7.Proofs1
-public import OSR.Rubi.C4.S4_5_3_1.Stated
 public import OSR.Rubi.C4.S4_5_1_4.Stated
 public import OSR.Rubi.C4.S4_5_2_2.Stated
+public import OSR.Rubi.C4.S4_5_3_1.Stated
+public import OSR.Rubi.C4.S4_5_7.Proofs1
 public import OSR.Toolkit.Sine
+public import OSR.Toolkit.Trigonometric
 public import OSRTest.Witnesses.Applies
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Tactic.Linter.Style
+import OSR.Toolkit.General
+import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section
 noncomputable section

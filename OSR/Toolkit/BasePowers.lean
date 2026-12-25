@@ -1,10 +1,9 @@
 module
 
 public import OSR.Toolkit.MonomialPower
-public import OSR.Toolkit.PowerSplit
-public import OSR.Toolkit.PowerWeight
-public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.ReductionScale
+import OSR.Toolkit.PowerSplit
+import OSR.Toolkit.PowerWeight
 
 @[expose] public section
 

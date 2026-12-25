@@ -1,12 +1,8 @@
 module
 
-public import OSR.Calculus
-public import OSR.FractionalPower.InverseFunctions
-public import OSR.IntegrationNum1.Provenance
-public import OSR.Interp
-public import OSR.Rubi.Stated.Common
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.IntegerLiterals
+public import Mathlib.Basic.Real.Basic
+import OSR.Core.Calculus
+import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section
 noncomputable section

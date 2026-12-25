@@ -1,8 +1,8 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Heads.AppellF1
-public import OSR.Rubi.Stated.Common
+public import OSR.IntegrationNum1.Provenance
+import OSR.Rubi.Stated.Common
 
 @[expose] public section
 

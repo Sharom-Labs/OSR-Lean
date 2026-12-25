@@ -1,9 +1,7 @@
 module
 
-public import OSR.FractionalPower.Functions
-public import OSR.Toolkit.IncompleteGamma
-public import OSR.Toolkit.MathlibImports
 public import OSR.Heads.ExpIntegralE
+import OSR.Toolkit.PowersOfSquares
 
 @[expose] public section
 

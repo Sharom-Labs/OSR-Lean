@@ -1,8 +1,6 @@
 module
 
-public import Mathlib.Tactic
 public import OSR.Rubi.C4.S4_3_2_1.Stated
-public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.TrigonometricRadicands
 
 @[expose] public section

@@ -1,7 +1,6 @@
 module
 
-public import OSR.Rubi.C7.S7_2_4.Proofs4
-public import OSR.Toolkit.MathlibImports
+public import OSR.Rubi.C7.S7_2_4.Stated3
 public import OSR.Toolkit.NoCommonDomain
 
 @[expose] public section

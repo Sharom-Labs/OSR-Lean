@@ -1,7 +1,7 @@
 module
 
 public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.TrigReduction
+import OSR.Toolkit.ExcludedPoints
 
 @[expose] public section
 

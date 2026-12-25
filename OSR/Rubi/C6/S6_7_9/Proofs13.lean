@@ -1,9 +1,9 @@
 module
 
 public import OSR.Rubi.C6.S6_7_9.Stated
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.LinearCombinationFunctions
-public import OSR.Toolkit.SubstitutionRule
+public import OSR.Toolkit.LinearCombination
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

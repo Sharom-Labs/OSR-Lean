@@ -1,8 +1,6 @@
 module
 
 public import OSR.Toolkit.Hypergeometric2F1Calc
-public import OSR.Toolkit.SubstitutionRule
-public import OSR.Toolkit.MathlibImports
 
 @[expose] public section
 noncomputable section

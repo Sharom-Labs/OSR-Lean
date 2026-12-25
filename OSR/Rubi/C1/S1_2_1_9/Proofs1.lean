@@ -1,7 +1,8 @@
 module
 
+public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.C1.S1_2_1_9.Stated
-public import OSR.Toolkit.LiteralSubstitution
+import OSR.Toolkit.LiteralSubstitution
 
 @[expose] public section
 noncomputable section

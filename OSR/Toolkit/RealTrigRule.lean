@@ -1,7 +1,11 @@
 module
 
-public import OSR.Toolkit.General
 public import OSR.Toolkit.HeadFree
+public import OSR.Toolkit.TrigSubstitution
+import OSR.Toolkit.ExcludedPoints
+import OSR.Toolkit.General
+import OSR.Toolkit.LocalFactor
+import OSR.Toolkit.RealRule
 
 @[expose] public section
 

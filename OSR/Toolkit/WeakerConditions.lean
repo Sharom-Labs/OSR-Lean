@@ -1,6 +1,6 @@
 module
 
-public import OSR.HeadSemantics
+public import OSR.FractionalPower.Semantics
 
 /-!
 A rule follows from a rule with the same statement and weaker conditions.

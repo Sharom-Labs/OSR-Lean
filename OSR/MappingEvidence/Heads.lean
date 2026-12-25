@@ -1,18 +1,13 @@
 module
 
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.NumberTheory.Harmonic.EulerMascheroni
 public import OSR.Heads.Binomial
-public import OSR.Heads.Comparison
 public import OSR.Heads.DomainConditions
-public import OSR.Heads.EulerGamma
 public import OSR.Heads.GCD
-public import OSR.Heads.Gamma
-public import OSR.Heads.ImaginaryUnit
 public import OSR.Heads.IntegerPart
-public import OSR.Heads.Nonconstant
 public import OSR.Heads.Polynomial
 public import OSR.Heads.Rational
-public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
-public import Mathlib.NumberTheory.Harmonic.EulerMascheroni
 
 @[expose] public section
 

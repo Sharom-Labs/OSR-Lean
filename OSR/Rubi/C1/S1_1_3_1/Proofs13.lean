@@ -2,8 +2,10 @@ module
 
 public import OSR.Rubi.C1.S1_1_3_1.Stated6
 public import OSR.Toolkit.EllipticCubic
-public import OSR.Toolkit.EllipticPiComplex
-public import OSR.Toolkit.MathlibImports
+import OSR.FractionalPower.InverseFunctions
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.EllipticPiComplex
+import OSR.Toolkit.EllipticPiQuartic
 
 @[expose] public section
 noncomputable section

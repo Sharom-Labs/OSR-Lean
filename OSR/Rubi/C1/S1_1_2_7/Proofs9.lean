@@ -1,6 +1,8 @@
 module
 
-public import OSR.Rubi.C1.S1_1_2_7.Proofs1
+public import OSR.Rubi.C1.S1_1_2_7.Stated
+public import OSR.Toolkit.ReductionFormula
+import Mathlib.Data.String.Basic
 
 @[expose] public section
 noncomputable section

@@ -1,7 +1,10 @@
 module
 
-public import OSR.Toolkit.SubstitutionRule
-public import Mathlib.Analysis.Complex.OpenMapping
+public import OSR.FractionalPower.Toolkit
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+import Mathlib.Analysis.Complex.OpenMapping
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 

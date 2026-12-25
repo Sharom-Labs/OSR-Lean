@@ -1,11 +1,11 @@
 module
 
-public import OSR.Toolkit.LocallyConstantOffCut
+public import OSR.Toolkit.BranchCutShapes
 public import OSR.Toolkit.LocallyConstantSlope
-public import OSR.Toolkit.BranchCuts
-public import OSR.Toolkit.ExcludedPoints
-public import OSR.Toolkit.HalfAngles
-public import OSR.Toolkit.VariesQuadratic
+import Mathlib.Analysis.Complex.CauchyIntegral
+import OSR.Toolkit.HalfAngles
+import OSR.Toolkit.LocallyConstantOffCut
+import OSR.Toolkit.VariesQuadratic
 
 @[expose] public section
 

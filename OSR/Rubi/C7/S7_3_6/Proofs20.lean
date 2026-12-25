@@ -1,10 +1,14 @@
 module
 
 public import OSR.Rubi.C7.S7_3_6.Stated4
-public import OSR.Toolkit.ConjugatePowers
-public import OSR.Toolkit.ConjugateQuotient
-public import OSR.Toolkit.ExponentialArctanh
-public import OSR.Toolkit.ReciprocalPowers
+public import OSR.Toolkit.LinearCombinationFunctions
+public import OSR.Toolkit.PowerIdentities
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import OSR.Toolkit.ConjugatePowers
+import OSR.Toolkit.ConjugateQuotient
+import OSR.Toolkit.ReciprocalPowers
+import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 

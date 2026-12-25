@@ -1,11 +1,9 @@
 module
 
-public import OSR.Calculus
-public import OSR.Expr
 public import OSR.Rubi.C7.S7_1_6.Stated3
 public import OSR.Toolkit.HalfAnglesImaginary
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.SlitCoefficient
+import OSR.FractionalPower.WithExt
 
 @[expose] public section
 noncomputable section

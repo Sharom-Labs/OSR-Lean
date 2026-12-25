@@ -1,11 +1,15 @@
 module
 
-public import OSR.Toolkit.BranchCutLogarithm
+public import OSR.FractionalPower.Functions
 public import OSR.Rubi.C8.S8_1.Stated
 public import OSR.Toolkit.ErrorIntegrals
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.HypergeometricIntegrals
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.Stated.Common
+import OSR.Toolkit.BranchCutLogarithm
+import OSR.Toolkit.ElementaryDerivatives
+import OSR.Toolkit.HypergeometricIntegrals
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

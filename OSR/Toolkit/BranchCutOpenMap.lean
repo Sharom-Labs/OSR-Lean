@@ -1,7 +1,10 @@
 module
 
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.General
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import Mathlib.Topology.Algebra.Module.ModuleTopology
+import OSR.Toolkit.General
+import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section
 noncomputable section

@@ -1,19 +1,20 @@
 module
 
-public import OSR.Rubi.C8.S8_6.Lemmas
 public import OSR.Rubi.C8.S8_6.Lemmas2
 public import OSR.Rubi.C8.S8_6.Proofs4
-public import OSR.Rubi.C8.S8_6.Stated
-public import OSR.Rubi.C8.S8_6.Stated2
 public import OSR.Rubi.C8.S8_6.Stated4
-public import OSR.Toolkit.BranchCutBody
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.ExcludedArguments
-public import OSR.Toolkit.IntegralFunctionsAffine
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.OffLogLaws
-public import OSR.Toolkit.PowerSubstitution
-public import OSR.Toolkit.ElementaryDerivatives
+public import OSR.Toolkit.BranchCutLogarithm
+public import OSR.Toolkit.ExcludedPoints
+import Mathlib.Data.String.Basic
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.BranchCutBody
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.ElementaryDerivatives
+import OSR.Toolkit.ExcludedArguments
+import OSR.Toolkit.IntegralFunctionsAffine
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.OffLogLaws
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

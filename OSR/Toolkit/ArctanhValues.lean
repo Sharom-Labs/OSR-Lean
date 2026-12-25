@@ -1,10 +1,10 @@
 module
 
-public import OSR.Toolkit.ConjugatePowers
 public import OSR.Toolkit.InverseTangentHalfPowers
-public import OSR.Toolkit.InverseTangentSubstitution
-public import OSR.Toolkit.ReciprocalQuadratic
-public import OSR.Toolkit.ReductionFormula
+public import OSR.Toolkit.LinearCombinationFunctions
+public import OSR.Toolkit.PowerIdentities
+import OSR.Toolkit.ConjugatePowers
+import OSR.Toolkit.ReciprocalQuadratic
 
 @[expose] public section
 

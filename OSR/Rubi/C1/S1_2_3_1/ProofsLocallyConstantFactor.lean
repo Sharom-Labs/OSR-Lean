@@ -2,11 +2,10 @@ module
 
 public import OSR.Rubi.C1.S1_2_3_1.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LocallyConstantMonomials
-public import OSR.Toolkit.LocallyConstantQuotients
-public import OSR.Toolkit.LocallyConstantRatios
-public import OSR.Toolkit.LocallyConstantSquares
-public import OSR.Toolkit.PowerIdentities
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.LocallyConstantMonomials
+import OSR.Toolkit.LocallyConstantQuotients
+import OSR.Toolkit.PowerIdentities
 
 @[expose] public section
 

@@ -1,14 +1,16 @@
 module
 
-public import Mathlib.Analysis.Calculus.Deriv.ZPow
-public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
-public import Mathlib.Analysis.Calculus.LocalExtr.Basic
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-public import Mathlib.Tactic
-public import OSR.Toolkit.Trigonometric
-public import OSR.Toolkit.TrigonometricValues
-public import OSR.Rubi.Stated.Common
+public import OSR.IntegrationNum1.Provenance
+public import OSR.SymDeriv
+public import OSR.Toolkit.Statements
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Tactic.TypeStar
+import OSR.IntegrationFindings
+import OSR.Rubi.Stated.Common
+import OSR.Toolkit.General
+import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.TrigonometricValues
 
 @[expose] public section
 noncomputable section

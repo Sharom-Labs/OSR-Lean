@@ -1,16 +1,16 @@
 module
 
-public import OSR.Rubi.C8.S8_8.Lemmas
 public import OSR.Rubi.C8.S8_8.Stated
-public import OSR.Toolkit.BranchCutPoints
-public import OSR.Toolkit.ExcludedPoints
-public import OSR.Toolkit.IntegralFunctionsAffine
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.PolyLog
-public import OSR.Toolkit.PowerSubstitution
-public import OSR.Toolkit.BranchCutPolyLog
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.ElementaryDerivatives
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.C8.S8_8.Lemmas
+import OSR.Toolkit.BranchCutPoints
+import OSR.Toolkit.BranchCutPolyLog
+import OSR.Toolkit.ElementaryDerivatives
+import OSR.Toolkit.ExcludedPoints
+import OSR.Toolkit.IntegralFunctionsAffine
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.PowerSubstitution
 
 @[expose] public section
 noncomputable section

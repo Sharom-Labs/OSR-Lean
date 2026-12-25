@@ -1,7 +1,8 @@
 module
 
 public import OSR.Rubi.C1.S1_2_4_4.StatedMonomialRoots
-public import OSR.Toolkit.NestedAbsolutePowers
+import OSR.Toolkit.AbsoluteFactors
+import OSR.Toolkit.RealRootSigns
 
 @[expose] public section
 

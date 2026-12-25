@@ -1,7 +1,6 @@
 module
 
 public import OSR.Toolkit.CarriedIntegrand
-public import OSR.Toolkit.LinearCombination
 
 @[expose] public section
 

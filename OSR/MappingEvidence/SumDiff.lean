@@ -1,7 +1,7 @@
 module
 
-public import OSR.Heads.Sum
 public import OSR.Heads.Derivative
+public import OSR.Heads.Sum
 
 @[expose] public section
 

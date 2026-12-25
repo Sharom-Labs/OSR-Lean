@@ -1,10 +1,12 @@
 module
 
 public import OSR.Rubi.C1.S1_4_1.Stated2
-public import OSR.Toolkit.FlatSubstitution
-public import OSR.Toolkit.LinearCombinationPolynomials
-public import OSR.Toolkit.SubstitutionDomain
-public import OSR.Toolkit.ExponentialRules
+public import OSR.Toolkit.LinearCombination
+import Mathlib.Algebra.CharZero.Infinite
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
+import OSR.Toolkit.ExponentialRules
+import OSR.Toolkit.FlatSubstitution
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 

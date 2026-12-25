@@ -1,7 +1,8 @@
 module
 
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.Nonconstant
+public import OSR.Toolkit.BranchCuts
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.Nonconstant
 
 @[expose] public section
 

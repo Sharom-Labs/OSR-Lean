@@ -1,6 +1,5 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Heads.ImaginaryUnit
 public import OSR.Rubi.Stated.Common
 

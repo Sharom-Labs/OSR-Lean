@@ -1,6 +1,8 @@
 module
 
-public import OSR.Toolkit.SubstitutionDomain
+public import Mathlib.Data.String.Basic
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 

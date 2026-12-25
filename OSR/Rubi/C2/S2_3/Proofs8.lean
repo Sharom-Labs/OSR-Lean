@@ -1,14 +1,8 @@
 module
 
-public import OSR.Toolkit.LinearCombinationFunctions
-public import OSR.Rubi.Stated.Common
-public import OSR.Toolkit.LinearCombination
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.Registry
 public import OSR.Rubi.C2.S2_3.Stated4
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.SubstitutionRule
+public import OSR.Toolkit.LinearCombinationFunctions
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

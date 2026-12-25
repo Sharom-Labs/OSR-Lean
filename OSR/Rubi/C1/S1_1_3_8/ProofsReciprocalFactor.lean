@@ -2,9 +2,13 @@ module
 
 public import OSR.Rubi.C1.S1_1_3_8.Stated3
 public import OSR.Rubi.C1.S1_1_3_8.StatedReciprocalFactor
-public import OSR.Toolkit.SquareRootRatio
-public import OSR.Toolkit.PolynomialReduction
-public import OSR.Toolkit.SymbolicExponents
+import OSR.Toolkit.AbsoluteFactors
+import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.LocalSubstitution
+import OSR.Toolkit.LocallyConstantBases
+import OSR.Toolkit.PolynomialReduction
+import OSR.Toolkit.ReciprocalSubstitution
+import OSR.Toolkit.SquareRootRatio
 
 @[expose] public section
 

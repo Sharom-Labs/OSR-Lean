@@ -1,6 +1,7 @@
 module
 
-public import OSR.Toolkit.EulerSubstitutions
+public import OSR.Toolkit.ReductionFormula
+import OSR.Toolkit.EulerSubstitutions
 
 @[expose] public section
 

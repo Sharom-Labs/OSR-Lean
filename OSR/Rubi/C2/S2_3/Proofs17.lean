@@ -1,15 +1,14 @@
 module
 
 public import OSR.Rubi.C2.S2_3.Stated9
-public import OSR.Toolkit.BranchCutLogarithm
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.LawsWithHeads
+public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.LinearCombinationFunctions
-public import OSR.Toolkit.LinearCombinationRoots
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ReductionExponent
-public import OSR.Toolkit.ReductionFormula
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.BranchCutLogarithm
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.ReductionExponent
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 noncomputable section

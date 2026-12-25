@@ -1,7 +1,8 @@
 module
 
 public import OSR.Heads.EllipticF
-public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import OSR.Toolkit.SegmentPrimitive
 
 @[expose] public section
 

@@ -2,8 +2,11 @@ module
 
 public import OSR.Rubi.C5.S5_3_7.Stated2
 public import OSR.Rubi.C5.S5_3_7.Stated4
-public import OSR.Toolkit.ArctanLogarithm
-public import OSR.Toolkit.CutResultLaws
+import OSR.Toolkit.ArctanLogarithm
+import OSR.Toolkit.ErrorIntegrals
+import OSR.Toolkit.ReductionFormula
+import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 

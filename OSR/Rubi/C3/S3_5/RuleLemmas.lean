@@ -1,7 +1,7 @@
 module
 
-public import OSR.Toolkit.LogarithmProducts
 public import OSR.Rubi.C3.S3_5.Stated
+import OSR.Toolkit.General
 
 @[expose] public section
 noncomputable section

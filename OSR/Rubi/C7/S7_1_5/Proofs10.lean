@@ -1,11 +1,12 @@
 module
 
-public import OSR.HeadSemantics
+public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.C7.S7_1_5.Stated
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.PowerSplit
-public import OSR.Toolkit.ReductionTwoIntegrals
-public import OSR.Toolkit.WeightedInverseFunction
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.PowerSplit
+import OSR.Toolkit.ReductionTwoIntegrals
+import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.WeightedInverseFunction
 
 @[expose] public section
 noncomputable section

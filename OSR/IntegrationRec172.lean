@@ -1,6 +1,7 @@
 module
 
-public import OSR.IntegrationFindings
+public import OSR.Calculus
+import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 

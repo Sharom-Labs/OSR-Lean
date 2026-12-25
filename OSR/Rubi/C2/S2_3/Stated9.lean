@@ -1,8 +1,7 @@
 module
 
-public import OSR.Rubi.C2.S2_3.Lemmas
 public import OSR.HeadSemantics
-public import OSR.Rubi.Stated.Common
+import OSR.Rubi.Stated.Common
 
 @[expose] public section
 

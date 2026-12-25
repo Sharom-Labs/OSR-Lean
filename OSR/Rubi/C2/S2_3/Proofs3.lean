@@ -1,32 +1,21 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.FractionalPower.Functions
-public import OSR.FractionalPower.RealCounterexample
-public import OSR.FractionalPower.Semantics
-public import OSR.FractionalPower.Toolkit
-public import OSR.IntegrationFindings
-public import OSR.IntegrationNum1.Provenance
-public import OSR.Interp
-public import OSR.RecLin
-public import OSR.Registry
-public import OSR.Rubi.C2.S2_3.Lemmas
 public import OSR.Rubi.C2.S2_3.Stated
-public import OSR.Rubi.Stated.Common
-public import OSR.Rule
-public import OSR.Toolkit.General
-public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.LinearCombinationRoots
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ReductionExponent
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.SubstitutionRule
-public import OSR.Toolkit.Syntax
-public import OSR.Toolkit.WeakerConditions
+import Mathlib.Data.String.Basic
+import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.RealCounterexample
+import OSR.IntegrationFindings
+import OSR.RecLin
+import OSR.Rubi.C2.S2_3.Lemmas
+import OSR.Toolkit.General
+import OSR.Toolkit.LinearCombinationRoots
+import OSR.Toolkit.ReductionExponent
+import OSR.Toolkit.ReductionFormula
+import OSR.Toolkit.SubstitutionRule
+import OSR.Toolkit.Syntax
+import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
 noncomputable section

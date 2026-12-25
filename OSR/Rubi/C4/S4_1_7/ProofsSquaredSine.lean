@@ -1,9 +1,8 @@
 module
 
 public import OSR.Rubi.C4.S4_1_7.Stated3
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.Statements
-public import OSR.Toolkit.SubstitutionValues
+public import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.SubstitutionValues
 
 @[expose] public section
 

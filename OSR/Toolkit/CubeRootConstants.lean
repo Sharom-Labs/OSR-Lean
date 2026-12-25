@@ -1,6 +1,7 @@
 module
 
-public import OSR.Toolkit.CubeRootSubstitution
+public import OSR.Toolkit.LinearCombinationPolynomials
+import OSR.Toolkit.CubeRootSubstitution
 
 @[expose] public section
 

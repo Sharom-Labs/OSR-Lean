@@ -1,6 +1,10 @@
 module
 
-public import OSR.Toolkit.LinearCombinationPolynomials
+public import Mathlib.Algebra.CharZero.Defs
+public import Mathlib.Algebra.Field.Defs
+public import Mathlib.Algebra.GroupWithZero.Units.Basic
+import OSR.Core.FractionalEntry
+import OSR.Toolkit.MathlibImports
 
 @[expose] public section
 

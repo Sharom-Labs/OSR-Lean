@@ -1,7 +1,7 @@
 module
 
-public import OSR.FractionalPower.Semantics
-public import OSR.Toolkit.MathlibImports
+public import OSR.Interp
+import OSR.FractionalPower.Semantics
 
 @[expose] public section
 noncomputable section

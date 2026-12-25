@@ -1,7 +1,7 @@
 module
 
-public import OSR.Toolkit.EllipticRatio
-public import OSR.Toolkit.MathlibImports
+public import Mathlib.Analysis.Complex.Trigonometric
+import OSR.Toolkit.EllipticRatio
 
 @[expose] public section
 

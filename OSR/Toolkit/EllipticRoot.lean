@@ -1,8 +1,8 @@
 module
 
-public import OSR.Toolkit.MathlibImports
 public import OSR.FractionalPower.Functions
 public import OSR.HeadSemantics
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 
 @[expose] public section
 noncomputable section

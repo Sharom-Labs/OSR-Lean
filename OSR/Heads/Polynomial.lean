@@ -1,8 +1,7 @@
 module
 
-public import OSR.HeadSemantics
 public import Mathlib.Algebra.Polynomial.FieldDivision
-public import Mathlib.Algebra.Polynomial.Roots
+public import OSR.HeadSemantics
 
 @[expose] public section
 

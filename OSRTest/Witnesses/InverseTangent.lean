@@ -1,12 +1,16 @@
 module
 
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 public import OSR.Rubi.C5.S5_3_2.Proofs
 public import OSR.Rubi.C5.S5_3_4.Proofs1
+public import OSR.Rubi.C5.S5_3_6.Stated
 public import OSR.Rubi.C5.S5_3_7.Proofs2
 public import OSR.Rubi.C5.S5_3_7.Proofs3
-public import OSRTest.Witnesses.InverseTangentSamples
-public import OSR.Rubi.C7.S7_3_7.Proofs1
+public import OSRTest.Witnesses.Applies
+public import OSRTest.Witnesses.SampleValues
+import Mathlib.Tactic.NormNum.RealSqrt
+import OSR.Rubi.C7.S7_3_7.Proofs1
+import OSR.Toolkit.IntegerLiterals
+import OSRTest.Witnesses.InverseTangentSamples
 
 @[expose] public section
 noncomputable section

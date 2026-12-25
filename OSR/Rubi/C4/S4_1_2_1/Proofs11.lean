@@ -1,12 +1,8 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Rubi.C4.S4_1_2_1.Stated6
-public import OSR.Toolkit.ConstantFactor
-public import OSR.Toolkit.LinearCombinationHalves
-public import OSR.Toolkit.LinearCombinationRoots
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.LinearCombinationPowerFactor
+public import OSR.Toolkit.LinearCombinationNear
+import OSR.Toolkit.ConstantFactor
 
 @[expose] public section
 noncomputable section

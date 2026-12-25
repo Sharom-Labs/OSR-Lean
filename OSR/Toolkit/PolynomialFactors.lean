@@ -1,9 +1,11 @@
 module
 
-public import OSR.Toolkit.FactorSlope
-public import OSR.Toolkit.LocallyConstantPowers
-public import OSR.Toolkit.PolynomialCoefficients
-public import OSR.Toolkit.PolynomialReduction
+public import OSR.Heads.Polynomial
+public import OSR.Toolkit.BranchCuts
+public import OSR.Toolkit.LinearCombination
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
+import OSR.Toolkit.FactorSlope
+import OSR.Toolkit.LinearCombinationPolynomials
 
 @[expose] public section
 

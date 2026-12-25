@@ -1,17 +1,11 @@
 module
 
 public import OSR.Rubi.C4.S4_1_6.StatedLogarithms
-public import OSR.Toolkit.AbsoluteFactors
-public import OSR.Toolkit.AddedTerm
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.EllipticPiFactor
-public import OSR.Toolkit.LocallyConstantSums
-public import OSR.Toolkit.LocallyConstantTrigonometric
-public import OSR.Toolkit.LogAbs
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.OffLogLaws
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.Statements
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.AbsoluteFactors
+import OSR.Toolkit.LocallyConstantSums
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 

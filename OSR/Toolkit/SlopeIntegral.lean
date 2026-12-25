@@ -1,10 +1,9 @@
 module
 
-public import OSR.ThirdParty.LeanDLMF.SegmentPrimitive
 public import Mathlib.Analysis.Calculus.DSlope
-public import Mathlib.Analysis.Complex.RemovableSingularity
-public import Mathlib.NumberTheory.Harmonic.EulerMascheroni
-public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+public import OSR.ThirdParty.LeanDLMF.SegmentPrimitive
+import Mathlib.Analysis.Complex.RemovableSingularity
+import Mathlib.Tactic.TypeStar
 
 @[expose] public section
 

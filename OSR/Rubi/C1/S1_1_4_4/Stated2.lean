@@ -1,6 +1,5 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Heads.GCD
 public import OSR.Heads.Polynomial
 public import OSR.Heads.Rational

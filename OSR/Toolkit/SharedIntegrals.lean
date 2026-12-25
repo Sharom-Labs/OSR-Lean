@@ -1,7 +1,7 @@
 module
 
 public import OSR.Toolkit.ReductionFormula
-import Mathlib.Tactic.LinearCombination
+import Mathlib.Data.String.Basic
 
 @[expose] public section
 

@@ -1,7 +1,6 @@
 module
 
 public import OSR.Rubi.C1.S1_2_2_3.Stated
-public import OSR.Rubi.Stated.Common
 
 @[expose] public section
 

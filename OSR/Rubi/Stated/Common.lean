@@ -1,7 +1,7 @@
 module
 
-public import OSR.IntegrationFindings
 public import OSR.IntegrationNum1.Provenance
+import OSR.Core.Calculus
 
 @[expose] public section
 

@@ -2,10 +2,10 @@ module
 
 public import OSR.Rubi.C1.S1_3_1.Stated
 public import OSR.Rubi.C1.S1_3_1.Stated2
-public import OSR.Toolkit.LinearCombinationPolynomials
-public import OSR.Toolkit.ReciprocalPowers
 public import OSR.Toolkit.LinearCombinationNear
-public import OSR.Toolkit.SubstitutionDomain
+public import OSR.Toolkit.SquareRootCalc
+import OSR.Toolkit.ReciprocalPowers
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 

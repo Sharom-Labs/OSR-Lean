@@ -1,7 +1,7 @@
 module
 
-public import OSR.Toolkit.InverseHyperbolicTangent
 public import OSR.Rubi.C7.S7_3_6.Stated
+import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section
 noncomputable section

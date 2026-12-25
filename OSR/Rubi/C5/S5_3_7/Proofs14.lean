@@ -1,11 +1,13 @@
 module
 
-public import OSR.Rubi.C5.S5_3_7.Proofs1
+public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.C5.S5_3_7.Stated
-public import OSR.Toolkit.BranchCutConstants
-public import OSR.Toolkit.BranchCutSubstitution
-public import OSR.Toolkit.Nonconstant
-public import OSR.Toolkit.NonzeroFactors
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.C5.S5_3_7.Proofs1
+import OSR.Toolkit.BranchCutConstants
+import OSR.Toolkit.Nonconstant
+import OSR.Toolkit.NonzeroFactors
 
 @[expose] public section
 

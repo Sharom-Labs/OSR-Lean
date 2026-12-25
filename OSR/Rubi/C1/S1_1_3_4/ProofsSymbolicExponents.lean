@@ -5,8 +5,13 @@ public import OSR.Rubi.C1.S1_1_3_4.Stated2
 public import OSR.Rubi.C1.S1_1_3_4.Stated3
 public import OSR.Rubi.C1.S1_1_3_4.Stated5
 public import OSR.Rubi.C1.S1_1_3_4.StatedSymbolicExponents
-public import OSR.Toolkit.LocalSubstitution
-public import OSR.Toolkit.SymbolicExponents
+public import OSR.Toolkit.LinearCombinationNear
+import OSR.Toolkit.AbsoluteFactors
+import OSR.Toolkit.LocalSubstitution
+import OSR.Toolkit.LocallyConstantBases
+import OSR.Toolkit.ReciprocalSubstitution
+import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.SymbolicExponents
 
 @[expose] public section
 

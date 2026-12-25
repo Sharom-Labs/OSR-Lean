@@ -1,9 +1,8 @@
 module
 
-public import OSR.FractionalPower.Toolkit
-public import Mathlib.Analysis.Real.Pi.Bounds
-
-public meta import Lean.Parser.Tactic
+public import OSR.FractionalPower.Semantics
+import Mathlib.Analysis.Real.Pi.Bounds
+import OSR.FractionalPower.Toolkit
 
 @[expose] public section
 

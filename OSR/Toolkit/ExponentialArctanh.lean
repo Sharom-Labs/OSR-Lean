@@ -1,7 +1,6 @@
 module
 
-public import OSR.Toolkit.ExponentialPowerQuadratic
-public import OSR.Toolkit.LinearCombinationFunctions
+public import OSR.FractionalPower.InverseFunctions
 
 @[expose] public section
 noncomputable section

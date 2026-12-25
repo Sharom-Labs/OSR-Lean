@@ -1,8 +1,9 @@
 module
 
 public import OSR.Calculus
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
+import Aesop.Frontend.Tactic
+import Aesop.Main
+import Mathlib.Data.String.Basic
 
 @[expose] public section
 

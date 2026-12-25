@@ -1,11 +1,9 @@
 module
 
 public import OSR.Interp
-public import OSR.Toolkit.SegmentPrimitive
-public import Mathlib.Analysis.Complex.Convex
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import OSR.ThirdParty.LeanDLMF.SegmentPrimitive
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import OSR.Toolkit.SegmentPrimitive
 
 @[expose] public section
 

@@ -1,8 +1,9 @@
 module
 
-public import OSR.Toolkit.CutResultLaws
-public import OSR.Toolkit.ExcludedPoints
-public import OSR.Toolkit.Nonconstant
+public import OSR.FractionalPower.InverseFunctions
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.ExcludedPoints
+import OSR.Toolkit.FactorSlope
 
 @[expose] public section
 noncomputable section

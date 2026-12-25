@@ -1,9 +1,10 @@
 module
 
-public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
-public import Mathlib.Analysis.Real.Pi.Bounds
+public import OSR.IntegrationNum1.Provenance
 public import OSR.Toolkit.General
-public import OSR.Toolkit.Syntax
+import Mathlib.Tactic.TypeStar
+import OSR.IntegrationFindings
+import OSR.Toolkit.Syntax
 
 @[expose] public section
 noncomputable section

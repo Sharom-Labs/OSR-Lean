@@ -1,7 +1,6 @@
 module
 
 public import OSR.Toolkit.ExponentialBase
-public import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 

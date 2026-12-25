@@ -1,13 +1,12 @@
 module
 
 public import OSR.Rubi.C1.S1_2_3_5.Stated3
-public import OSR.Toolkit.LawsWithHeads
 public import OSR.Toolkit.LinearCombinationPolynomials
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.PolynomialReduction
-public import OSR.Toolkit.ReductionGivenDerivative
-public import OSR.Toolkit.ReductionScale
-public import OSR.Toolkit.TrinomialSums
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
+import OSR.Toolkit.PolynomialReduction
+import OSR.Toolkit.PolynomialSums
+import OSR.Toolkit.ReductionGivenDerivative
+import OSR.Toolkit.TrinomialSums
 
 @[expose] public section
 noncomputable section

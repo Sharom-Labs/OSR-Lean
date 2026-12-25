@@ -1,6 +1,6 @@
 module
 
-public import OSR.Toolkit.ReductionFormula
+public import OSR.HeadSemantics
 
 @[expose] public section
 

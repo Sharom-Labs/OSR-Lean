@@ -7,8 +7,9 @@ Modified for OSR-Lean: see NOTICE.md in this folder.
 -/
 module
 
-public import Mathlib.Analysis.Complex.HasPrimitives
-public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import Mathlib.Analysis.Complex.HasPrimitives
 
 @[expose] public section
 

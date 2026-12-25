@@ -1,7 +1,8 @@
 module
 
-public import OSR.Toolkit.ReciprocalRootSubstitution
-public import OSR.Toolkit.PolynomialReduction
+public import OSR.Heads.Polynomial
+public import OSR.Toolkit.RootSubstitution
+import OSR.Toolkit.ReciprocalRootSubstitution
 
 @[expose] public section
 

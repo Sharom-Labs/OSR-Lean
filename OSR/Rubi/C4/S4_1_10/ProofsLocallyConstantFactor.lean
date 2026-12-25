@@ -1,8 +1,10 @@
 module
 
 public import OSR.Rubi.C4.S4_1_10.Stated2
-public import OSR.Toolkit.LocallyConstantSquares
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.QuarterTurn
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.LocallyConstantSlope
 
 @[expose] public section
 

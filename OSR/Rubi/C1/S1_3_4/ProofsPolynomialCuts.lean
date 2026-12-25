@@ -3,10 +3,14 @@ module
 public import OSR.Rubi.C1.S1_3_4.Stated2
 public import OSR.Rubi.C1.S1_3_4.StatedPolynomialAbsoluteValues
 public import OSR.Toolkit.CutResultLaws
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.PolynomialDerivative
-public import OSR.Toolkit.PolynomialFactors
+import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.InverseTangentSubstitution
+import OSR.Toolkit.LinearCombinationPolynomials
+import OSR.Toolkit.LogAbs
+import OSR.Toolkit.PolynomialDerivative
+import OSR.Toolkit.PolynomialFactors
+import OSR.Toolkit.PolynomialReduction
+import OSR.Toolkit.ReductionTwoIntegrals
 
 @[expose] public section
 noncomputable section

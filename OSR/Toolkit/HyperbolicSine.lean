@@ -1,13 +1,11 @@
 module
 
-public import Mathlib.Analysis.Calculus.Deriv.Pow
-public import Mathlib.Analysis.Calculus.Deriv.ZPow
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-public import Mathlib.Tactic
-public import Mathlib.Topology.Order.LowerUpperTopology
-public import OSR.Toolkit.MathlibImports
+public import Mathlib.Analysis.Calculus.Deriv.Basic
+public import Mathlib.Analysis.Complex.Trigonometric
+public import Mathlib.Topology.Algebra.Module.ModuleTopology
+public import OSR.Core.Calculus
 public import OSR.Toolkit.Statements
+import OSR.Toolkit.MathlibImports
 
 @[expose] public section
 noncomputable section

@@ -1,17 +1,14 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Rubi.C7.S7_3_3.Stated
-public import OSR.Toolkit.ArctanPowers
-public import OSR.Toolkit.ArctanhParts
-public import OSR.Toolkit.BranchCutConstants
-public import OSR.Toolkit.CutResultLaws
-public import OSR.Toolkit.CutResultSeveral
-public import OSR.Toolkit.InverseSecantSubstitution
-public import OSR.Toolkit.LogarithmSlopes
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Nonconstant
-public import OSR.Toolkit.ReductionTwoIntegrals
+import OSR.Toolkit.ArctanLogarithm
+import OSR.Toolkit.ArctanPowers
+import OSR.Toolkit.ArctanhOfFunction
+import OSR.Toolkit.CutResultSeveral
+import OSR.Toolkit.LogAbs
+import OSR.Toolkit.LogarithmSlopes
+import OSR.Toolkit.ReductionTwoIntegrals
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section

@@ -1,12 +1,12 @@
 module
 
-public import OSR.Toolkit.BranchCutConstants
-public import OSR.Toolkit.BranchCutSubstitution
-public import OSR.Toolkit.InverseSecantSubstitution
-public import OSR.Toolkit.InverseTangentSubstitution
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ReciprocalQuadratic
-public import OSR.Toolkit.SlitRoots
+public import OSR.Toolkit.BranchCutLogarithm
+public import OSR.Toolkit.EllipticArc
+import OSR.Toolkit.InverseSecantSubstitution
+import OSR.Toolkit.InverseTangentSubstitution
+import OSR.Toolkit.ReciprocalQuadratic
+import OSR.Toolkit.ReciprocalRoots
+import OSR.Toolkit.SlitRoots
 
 @[expose] public section
 noncomputable section

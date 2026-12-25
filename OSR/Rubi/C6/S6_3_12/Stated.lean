@@ -1,10 +1,6 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import OSR.Calculus
 public import OSR.HeadSemantics
-public import OSR.Expr
-public import OSR.IntegrationFindings
 public import OSR.Toolkit.Statements
 
 @[expose] public section

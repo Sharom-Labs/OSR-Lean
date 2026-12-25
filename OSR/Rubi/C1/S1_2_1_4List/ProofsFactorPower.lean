@@ -1,10 +1,14 @@
 module
 
 public import OSR.Rubi.C1.S1_2_1_4List.StatedFactorPower
-public import OSR.Toolkit.NestedAbsolutePowers
-public import OSR.Toolkit.TwoLocalFactors
-public import OSR.Toolkit.TrigReduction
-public import OSR.Toolkit.LinearCombinationNear
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.AbsoluteFactors
+import OSR.Toolkit.ExcludedPoints
+import OSR.Toolkit.LinearCombinationNear
+import OSR.Toolkit.NestedAbsolutePowers
+import OSR.Toolkit.RealRootSigns
+import OSR.Toolkit.TrigReduction
+import OSR.Toolkit.TwoLocalFactors
 
 @[expose] public section
 

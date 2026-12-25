@@ -1,6 +1,8 @@
 module
 
-public import OSR.Toolkit.BranchCutShapes
+public import OSR.HeadSemantics
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.BranchCuts
 
 @[expose] public section
 

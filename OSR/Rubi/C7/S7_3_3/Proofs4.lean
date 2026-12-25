@@ -1,10 +1,14 @@
 module
 
 public import OSR.Rubi.C7.S7_3_3.Proofs3
-public import OSR.Toolkit.BranchCutResult
-public import OSR.Toolkit.PowerSubstitution
-public import OSR.Toolkit.BranchCutPolyLog
-public import OSR.Toolkit.Nonconstant
+public import OSR.Toolkit.BranchCutLogarithm
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.BranchCutPolyLog
+import OSR.Toolkit.BranchCutResult
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.Nonconstant
+import OSR.Toolkit.PowerSubstitution
 
 @[expose] public section
 

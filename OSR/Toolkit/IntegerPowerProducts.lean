@@ -1,7 +1,7 @@
 module
 
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Algebraic
+public import Mathlib.Basic.Real.Basic
+import OSR.Toolkit.Algebraic
 
 @[expose] public section
 noncomputable section

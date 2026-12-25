@@ -1,6 +1,7 @@
 module
 
-public import OSR.Toolkit.AbsoluteFactors
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 

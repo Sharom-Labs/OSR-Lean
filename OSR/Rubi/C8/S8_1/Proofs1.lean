@@ -1,13 +1,13 @@
 module
 
-public import OSR.Toolkit.ErrorIntegrals
-public import OSR.Toolkit.BranchCuts
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.Registry
 public import OSR.Rubi.C8.S8_1.Stated
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.SubstitutionRule
+public import OSR.Toolkit.ErrorIntegrals
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.Stated.Common
+import OSR.Toolkit.BranchCuts
+import OSR.Toolkit.PowersOfSquares
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

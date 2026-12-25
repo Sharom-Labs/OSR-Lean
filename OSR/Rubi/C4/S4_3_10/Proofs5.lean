@@ -1,9 +1,8 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Rubi.C4.S4_3_10.Stated2
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.SharedIntegrals
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.SharedIntegrals
 
 @[expose] public section
 noncomputable section

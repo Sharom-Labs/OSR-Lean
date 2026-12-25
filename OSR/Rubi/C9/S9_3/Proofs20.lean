@@ -1,9 +1,12 @@
 module
 
 public import OSR.Rubi.C9.S9_3.StatedLocallyConstantFactor
-public import OSR.Toolkit.DefinedCondition
-public import OSR.Toolkit.FactorSlope
-public import OSR.Toolkit.LogAbs
+import OSR.Toolkit.DefinedCondition
+import OSR.Toolkit.FactorSlope
+import OSR.Toolkit.LogAbs
+import OSR.Toolkit.LogarithmicDerivative
+import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.SubstitutionPowers
 
 @[expose] public section
 noncomputable section

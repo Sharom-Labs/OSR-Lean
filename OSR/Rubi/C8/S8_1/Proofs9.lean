@@ -1,8 +1,9 @@
 module
 
-public import OSR.Rubi.C8.S8_1.Proofs1
-public import OSR.Toolkit.LogAbs
-public import OSR.Toolkit.MathlibImports
+public import OSR.Rubi.C8.S8_1.Stated
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.ErrorIntegrals
+import OSR.Toolkit.LogAbs
 
 @[expose] public section
 noncomputable section

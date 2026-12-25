@@ -1,13 +1,8 @@
 module
 
-public import OSR.Toolkit.LinearCombinationPolynomials
-public import OSR.Toolkit.LinearCombinationSums
-public import OSR.Toolkit.LinearCombination
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.Registry
 public import OSR.Rubi.C1.S1_1_2_8.Stated3
-public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.LinearCombinationPolynomials
+import OSR.Toolkit.LinearCombinationSums
 
 @[expose] public section
 noncomputable section

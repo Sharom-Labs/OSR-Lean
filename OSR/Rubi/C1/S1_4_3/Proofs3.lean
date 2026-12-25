@@ -1,18 +1,10 @@
 module
 
-public import OSR.Toolkit.LinearCombinationNear
-public import OSR.Toolkit.LinearCombination
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import OSR.Calculus
-public import OSR.IntegrationFindings
-public import OSR.Interp
-public import OSR.Registry
 public import OSR.Rubi.C1.S1_4_3.Stated
-public import OSR.Rule
-public import OSR.Toolkit.CarriedIntegrand
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.ReductionScale
+public import OSR.Toolkit.LinearCombinationNear
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.CarriedIntegrand
+import OSR.Toolkit.ReductionScale
 
 @[expose] public section
 noncomputable section

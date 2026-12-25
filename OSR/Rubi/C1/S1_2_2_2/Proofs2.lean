@@ -1,34 +1,17 @@
 module
 
-public import OSR.Toolkit.LinearCombinationRoots
-public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.WeakerConditions
-public import OSR.Rubi.C1.S1_2_2_2.Proofs1
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import OSR.Calculus
-public import OSR.Decide
-public import OSR.Expr
-public import OSR.FractionalPower.Functions
-public import OSR.FractionalPower.InverseFunctions
-public import OSR.FractionalPower.RealCounterexample
-public import OSR.FractionalPower.Semantics
-public import OSR.FractionalPower.Toolkit
-public import OSR.IntegrationNum1.Provenance
-public import OSR.Interp
-public import OSR.Registry
-public import OSR.Rubi.C1.S1.Lemmas
-public import OSR.Rubi.C1.S1_2.Lemmas
-public import OSR.Rubi.C1.S1_2_2_2.Lemmas
 public import OSR.Rubi.C1.S1_2_2_2.Stated
-public import OSR.Rubi.Stated.Common
-public import OSR.Rule
-public import OSR.Toolkit.General
-public import OSR.Toolkit.IntegerLiterals
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.Statements
-public import OSR.Toolkit.TrinomialProducts
-public import OSR.Toolkit.DefinedCondition
+import Mathlib.Data.String.Basic
+import OSR.Decide
+import OSR.FractionalPower.RealCounterexample
+import OSR.IntegrationFindings
+import OSR.Rubi.C1.S1_2_2_2.Proofs1
+import OSR.Toolkit.DefinedCondition
+import OSR.Toolkit.General
+import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.LinearCombinationRoots
+import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
 noncomputable section

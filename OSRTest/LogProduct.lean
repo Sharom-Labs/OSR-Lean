@@ -1,7 +1,7 @@
 module
 
 -- SPDX-License-Identifier: MIT
-public import OSR.Algebra
+import OSR.Algebra
 
 @[expose] public section
 

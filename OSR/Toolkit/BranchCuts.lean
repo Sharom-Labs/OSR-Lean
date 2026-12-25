@@ -1,8 +1,9 @@
 module
 
 public import OSR.HeadSemantics
-public import OSR.Toolkit.ExponentialBase
-public import OSR.Toolkit.MathlibImports
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.ExponentialBase
 
 @[expose] public section
 

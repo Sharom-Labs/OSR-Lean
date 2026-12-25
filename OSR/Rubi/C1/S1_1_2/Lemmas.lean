@@ -1,12 +1,7 @@
 module
 
-public import OSR.Calculus
-public import OSR.FractionalPower.InverseFunctions
-public import OSR.FractionalPower.Toolkit
 public import OSR.Interp
-public import OSR.Rubi.Stated.Common
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.BinomialProducts
+import OSR.Toolkit.BinomialProducts
 
 @[expose] public section
 noncomputable section

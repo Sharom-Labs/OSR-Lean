@@ -1,15 +1,13 @@
 module
 
-public import OSR.Toolkit.BranchCutLogarithm
 public import OSR.Rubi.C8.S8_3.Lemmas
-public import OSR.Heads.ExpIntegralE
-public import OSR.Heads.LogIntegral
-public import OSR.Toolkit.IntegralFunctions
-public import OSR.Toolkit.LogIntegral
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.SubstitutionRule
 public import OSR.Rubi.C8.S8_3.Stated
-public import OSR.Toolkit.LawsWithHeads
+public import OSR.Toolkit.LogIntegral
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.Stated.Common
+import OSR.Toolkit.BranchCutLogarithm
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

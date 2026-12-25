@@ -1,11 +1,13 @@
 module
 
-public import OSR.Rubi.C3.S3_2_3.Proofs3
 public import OSR.Rubi.C3.S3_2_3.Stated
 public import OSR.Rubi.C3.S3_2_3.Stated3
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.OffLogLaws
 public import OSR.Toolkit.ReductionFormula
+import Mathlib.Data.String.Basic
+import OSR.Rubi.C3.S3_2_3.Proofs3
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.OffLogLaws
 
 @[expose] public section
 

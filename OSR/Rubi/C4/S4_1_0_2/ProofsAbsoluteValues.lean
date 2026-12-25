@@ -1,13 +1,10 @@
 module
 
-public import OSR.Toolkit.AbsoluteRatios
 public import OSR.Rubi.C4.S4_1_0_2.StatedAbsoluteValues
-public import OSR.Toolkit.AbsoluteFactors
-public import OSR.Toolkit.LocallyConstantSlope
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.RealRootSigns
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.Statements
+import OSR.Toolkit.AbsoluteFactors
+import OSR.Toolkit.AbsoluteRatios
+import OSR.Toolkit.LocallyConstantSlope
+import OSR.Toolkit.RealRootSigns
 
 @[expose] public section
 

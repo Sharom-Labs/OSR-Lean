@@ -1,13 +1,13 @@
 module
 
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.Registry
 public import OSR.Rubi.C4.S4_3_7.Stated3
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.SubstitutionRule
-public import OSR.Toolkit.MonomialCarry
-public import OSR.Toolkit.FreeFactor
+import Mathlib.Data.String.Basic
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.FreeFactor
+import OSR.Toolkit.MonomialCarry
+import OSR.Toolkit.RealRule
+import OSR.Toolkit.RealTrigRule
 
 @[expose] public section
 noncomputable section

@@ -1,10 +1,16 @@
 module
 
+public import Lean.Meta.Tactic.Simp.BuiltinSimprocs.Int
+public import Lean.Meta.Tactic.Simp.BuiltinSimprocs.String
+public import Mathlib.Data.String.Basic
 public import OSR.Heads.DomainConditions
+public import OSR.Toolkit.LinearCombinationPolynomials
 public import OSR.Toolkit.ReadsDerivative
-public import OSR.Toolkit.PiecewiseLinear
-public import OSR.Toolkit.ReductionDerivative
-public import OSR.Toolkit.SubstitutionRule
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+import Mathlib.Analysis.Complex.CauchyIntegral
+import OSR.Toolkit.InverseTangentSubstitution
+import OSR.Toolkit.ReductionDerivative
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 

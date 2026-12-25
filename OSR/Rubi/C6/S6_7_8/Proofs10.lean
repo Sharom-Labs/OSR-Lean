@@ -1,10 +1,12 @@
 module
 
-public import OSR.Rubi.C6.S6_7_8.Stated
-public import OSR.Rubi.C6.S6_7_8.Proofs2
 public import OSR.Rubi.C6.S6_7_8.Proofs6
-public import OSR.Toolkit.LinearCombinationFunctions
-public import OSR.Toolkit.MathlibImports
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.C6.S6_7_8.Proofs2
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

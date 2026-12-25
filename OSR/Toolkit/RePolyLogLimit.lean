@@ -1,11 +1,10 @@
 module
 
 public import OSR.Heads.RePolyLog
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.PowerSubstitution
-public import Mathlib.NumberTheory.ZetaValues
-public import Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic
-public import Mathlib.Analysis.Complex.Angle
+import Mathlib.Analysis.Complex.Angle
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import Mathlib.NumberTheory.ZetaValues
+import OSR.Toolkit.PowerSubstitution
 
 @[expose] public section
 

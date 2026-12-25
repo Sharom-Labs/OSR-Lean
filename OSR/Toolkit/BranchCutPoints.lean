@@ -1,8 +1,8 @@
 module
 
-public import OSR.Toolkit.BranchCutLogarithm
-public import OSR.Toolkit.ExcludedPoints
 public import OSR.Heads.PolyLog
+public import OSR.Toolkit.BranchCutLogarithm
+import OSR.Toolkit.ExcludedPoints
 
 @[expose] public section
 

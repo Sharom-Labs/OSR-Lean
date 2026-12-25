@@ -1,9 +1,10 @@
 module
 
-public import OSR.Toolkit.CarriedIntegrand
-public import OSR.Toolkit.ReciprocalSubstitution
+public import OSR.Toolkit.LinearCombinationNear
+public import OSR.Toolkit.PowerIdentities
 public import OSR.Toolkit.RootSubstitution
-public import OSR.Toolkit.LocalSubstitution
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 

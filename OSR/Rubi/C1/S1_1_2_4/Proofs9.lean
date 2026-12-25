@@ -2,7 +2,8 @@ module
 
 public import OSR.Rubi.C1.S1_1_2_4.Stated2
 public import OSR.Rubi.C1.S1_1_2_4.Stated4
-public import OSR.Toolkit.LocallyConstantOffCut
+public import OSR.Toolkit.LocallyConstantScale
+import OSR.Toolkit.LocallyConstantOffCut
 
 @[expose] public section
 

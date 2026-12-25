@@ -1,8 +1,7 @@
 module
 
 public import OSR.FractionalPower.Semantics
-public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-public import Mathlib.Analysis.Calculus.Deriv.ZPow
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 @[expose] public section
 

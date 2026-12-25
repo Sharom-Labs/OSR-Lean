@@ -1,10 +1,11 @@
 module
 
 public import OSR.Rubi.C5.S5_3_7.Stated
-public import OSR.Toolkit.BranchCutLogarithm
 public import OSR.Toolkit.NonzeroFactors
-public import OSR.Toolkit.Nonconstant
-public import OSR.Toolkit.OffLogLaws
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.Nonconstant
+import OSR.Toolkit.OffLogLaws
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 

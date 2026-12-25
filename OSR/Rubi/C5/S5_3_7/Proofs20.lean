@@ -1,9 +1,8 @@
 module
 
-public import OSR.Rubi.C5.S5_3_7.Proofs1
-public import OSR.Rubi.C5.S5_3_7.Proofs2
-public import OSR.Toolkit.ArctanHalf
-public import OSR.Toolkit.LinearCombination
+public import OSR.Rubi.C5.S5_3_7.Stated
+import OSR.Toolkit.ArctanHalf
+import OSR.Toolkit.LinearCombination
 
 @[expose] public section
 

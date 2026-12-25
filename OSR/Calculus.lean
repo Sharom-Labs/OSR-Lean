@@ -1,8 +1,8 @@
 module
 
 public import OSR.Core.Calculus
-public import OSR.Catalog
-public import OSR.Decide
+public import OSR.Rule
+import Mathlib.Data.String.Basic
 
 @[expose] public section
 

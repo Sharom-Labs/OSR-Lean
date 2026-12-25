@@ -1,6 +1,10 @@
 module
 
-public import OSR.Toolkit.RePolyLogArctanh
+public import OSR.Heads.RePolyLog
+public import OSR.Toolkit.PolyLog
+import OSR.Toolkit.IntegralFunctionsAffine
+import OSR.Toolkit.PolyLogArctanh
+import OSR.Toolkit.RePolyLogArctanh
 
 @[expose] public section
 

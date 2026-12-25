@@ -1,14 +1,11 @@
 module
 
-public import OSR.Toolkit.DerivedSubstitution
-public import OSR.Toolkit.SubstitutionPowers
-public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.AbsoluteFactors
 public import OSR.Toolkit.RealRootSigns
-public import OSR.Toolkit.ExcludedPoints
-public import OSR.Toolkit.ReductionScale
-public import OSR.Rubi.Stated.Common
-public import OSR.HeadSemantics
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import OSR.Toolkit.DerivedSubstitution
+import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.SubstitutionPowers
 
 @[expose] public section
 

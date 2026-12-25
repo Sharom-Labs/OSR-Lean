@@ -1,30 +1,19 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.FractionalPower.Functions
-public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
-public import OSR.IntegrationFindings
-public import OSR.Interp
-public import OSR.Registry
-public import OSR.Rubi.C4.S4.Lemmas
 public import OSR.Rubi.C4.S4_3_12.Stated
-public import OSR.Rubi.Stated.Common
-public import OSR.Rule
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.SubstitutionRule
-public import OSR.Toolkit.General
-public import OSR.Toolkit.IntegerLiterals
-public import OSR.Toolkit.LogarithmProducts
-public import OSR.Toolkit.Secant
-public import OSR.Toolkit.Sine
-public import OSR.Toolkit.Statements
-public import OSR.Toolkit.Tangent
-public import OSR.Toolkit.Trigonometric
-public import OSR.Toolkit.TrigonometricValues
-public import OSR.Toolkit.BranchCutOpenMap
+import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Tactic.Linter.Style
+import OSR.Rubi.Stated.Common
+import OSR.Toolkit.BranchCutOpenMap
+import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.LogarithmProducts
+import OSR.Toolkit.Secant
+import OSR.Toolkit.Sine
+import OSR.Toolkit.SubstitutionRule
+import OSR.Toolkit.Tangent
+import OSR.Toolkit.Trigonometric
+import OSR.Toolkit.TrigonometricValues
 
 @[expose] public section
 noncomputable section

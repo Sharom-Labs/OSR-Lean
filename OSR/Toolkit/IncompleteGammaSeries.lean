@@ -1,12 +1,14 @@
 module
 
+public import Mathlib.NumberTheory.Harmonic.EulerMascheroni
+public import OSR.FractionalPower.Toolkit
 public import OSR.Toolkit.HypergeometricIntegrals
 public import OSR.Toolkit.IncompleteGamma
-public import OSR.FractionalPower.Functions
-public import Mathlib.NumberTheory.Harmonic.GammaDeriv
-public import Mathlib.Analysis.Complex.Convex
-public import Mathlib.Analysis.Calculus.MeanValue
-public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+import Mathlib.NumberTheory.Harmonic.GammaDeriv
+import Mathlib.Tactic.TypeStar
+import OSR.Toolkit.EntireHypergeometric
 
 @[expose] public section
 

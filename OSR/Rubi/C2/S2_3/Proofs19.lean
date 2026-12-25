@@ -2,16 +2,15 @@ module
 
 public import OSR.Rubi.C2.S2_3.Stated
 public import OSR.Rubi.C2.S2_3.Stated2
-public import OSR.Toolkit.BranchCutLogarithm
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.ExponentialRules
-public import OSR.Toolkit.LawsWithHeads
 public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ReductionExponent
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.TrigReduction
+import Mathlib.Data.String.Basic
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.ReductionExponent
+import OSR.Toolkit.SubstitutionRule
+import OSR.Toolkit.TrigReduction
 
 @[expose] public section
 noncomputable section

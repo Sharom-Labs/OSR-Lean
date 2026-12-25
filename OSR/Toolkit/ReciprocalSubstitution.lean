@@ -1,6 +1,9 @@
 module
 
+public import OSR.HeadSemantics
 public import OSR.Toolkit.CarriedIntegrand
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 

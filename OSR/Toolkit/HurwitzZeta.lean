@@ -1,11 +1,11 @@
 module
 
 public import Mathlib.NumberTheory.LSeries.RiemannZeta
-public import Mathlib.Analysis.Calculus.SmoothSeries
-public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-public import Mathlib.NumberTheory.Harmonic.ZetaAsymp
 public import OSR.Toolkit.PolyGamma
+import Mathlib.Analysis.Calculus.SmoothSeries
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import Mathlib.NumberTheory.Harmonic.ZetaAsymp
+import OSR.Toolkit.SegmentPrimitive
 
 @[expose] public section
 

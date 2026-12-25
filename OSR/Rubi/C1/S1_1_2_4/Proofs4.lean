@@ -1,16 +1,12 @@
 module
 
-public import OSR.Rubi.Stated.Common
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.Registry
 public import OSR.Rubi.C1.S1_1_2_4.Stated2
-public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.RootSubstitution
-public import OSR.Toolkit.SubstitutionRule
-public import OSR.Toolkit.LawsWithHeads
+import Mathlib.Data.String.Basic
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

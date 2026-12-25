@@ -1,9 +1,9 @@
 module
 
-public import OSR.Toolkit.LocalSubstitution
-public import OSR.Toolkit.CarriedIntegrand
 public import OSR.Heads.GCD
-public import OSR.Toolkit.FractionalRoots
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.FractionalRoots
+import OSR.Toolkit.LocalSubstitution
 
 @[expose] public section
 

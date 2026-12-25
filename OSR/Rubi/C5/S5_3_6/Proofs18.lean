@@ -1,10 +1,12 @@
 module
 
 public import OSR.Rubi.C5.S5_3_6.Stated2
-public import OSR.Toolkit.BranchCutSubstitution
-public import OSR.Toolkit.ConjugatePowers
-public import OSR.Toolkit.ErrorIntegrals
-public import OSR.Toolkit.ReciprocalPowers
+import OSR.Toolkit.BranchCutConstants
+import OSR.Toolkit.BranchCutSubstitution
+import OSR.Toolkit.ConjugatePowers
+import OSR.Toolkit.ErrorIntegrals
+import OSR.Toolkit.ReciprocalPowers
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 

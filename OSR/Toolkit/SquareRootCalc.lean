@@ -1,8 +1,7 @@
 module
 
-public import OSR.Toolkit.MathlibImports
-public import OSR.FractionalPower.InverseFunctions
 public import OSR.HeadSemantics
+import OSR.FractionalPower.InverseFunctions
 
 @[expose] public section
 noncomputable section

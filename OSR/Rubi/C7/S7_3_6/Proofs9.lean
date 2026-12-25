@@ -1,9 +1,8 @@
 module
 
 public import OSR.Rubi.C7.S7_3_6.Stated
-public import OSR.Toolkit.BranchCutResult
-public import OSR.Toolkit.OffLogLaws
-public import OSR.Toolkit.OppositeArguments
+import OSR.Toolkit.BranchCutResult
+import OSR.Toolkit.OppositeArguments
 
 @[expose] public section
 noncomputable section

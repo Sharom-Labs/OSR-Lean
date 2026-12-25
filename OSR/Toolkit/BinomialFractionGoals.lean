@@ -1,6 +1,7 @@
 module
 
-public import OSR.Toolkit.BinomialFractionResults
+public import OSR.Heads.Sum
+import OSR.Toolkit.BinomialFractionSums
 
 @[expose] public section
 

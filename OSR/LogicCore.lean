@@ -1,8 +1,8 @@
 module
 
 public import OSR.Core.Logic
-public import OSR.OMObject
 public import OSR.LogicOps
+import Mathlib.Data.Nat.Basic
 
 @[expose] public section
 

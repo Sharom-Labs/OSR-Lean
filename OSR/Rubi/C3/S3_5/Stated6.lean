@@ -1,11 +1,11 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Rubi.C3.S3_5.Stated
 public import OSR.Rubi.C3.S3_5.Stated2
 public import OSR.Rubi.C3.S3_5.Stated4
 public import OSR.Rubi.C3.S3_5.Stated5
 public import OSR.Toolkit.Nonconstant
+import OSR.IntegrationFindings
 
 @[expose] public section
 noncomputable section

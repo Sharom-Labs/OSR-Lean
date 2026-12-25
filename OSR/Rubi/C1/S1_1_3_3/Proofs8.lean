@@ -1,16 +1,12 @@
 module
 
-public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.C1.S1.Lemmas
 public import OSR.Rubi.C1.S1_1_3_3.Stated
-public import OSR.Toolkit.Algebraic
-public import OSR.Toolkit.General
-public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.LinearCombinationNear
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.Statements
+import Mathlib.Data.String.Basic
+import OSR.Decide
+import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 noncomputable section

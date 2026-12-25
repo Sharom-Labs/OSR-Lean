@@ -2,10 +2,19 @@ module
 
 public import OSR.Rubi.C5.S5_3_3.Stated
 public import OSR.Rubi.C5.S5_3_3.Stated2
-public import OSR.Toolkit.ArctanLinear
-public import OSR.Toolkit.ArctanPolyLog
-public import OSR.Toolkit.ArctanPowers
-public import OSR.Toolkit.CutResultSeveral
+public import OSR.Toolkit.LinearCombination
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.ArctanByParts
+import OSR.Toolkit.ArctanLinear
+import OSR.Toolkit.ArctanPolyLog
+import OSR.Toolkit.BranchCutConstants
+import OSR.Toolkit.CutResultLaws
+import OSR.Toolkit.CutResultSeveral
+import OSR.Toolkit.ErrorIntegrals
+import OSR.Toolkit.Nonconstant
+import OSR.Toolkit.ReductionTwoIntegrals
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 

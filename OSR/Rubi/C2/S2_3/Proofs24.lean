@@ -2,10 +2,12 @@ module
 
 public import OSR.Rubi.C2.S2_3.Stated12
 public import OSR.Rubi.C2.S2_3.Stated7
-public import OSR.Toolkit.ExponentialRules
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.RootSubstitution
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.ExponentialRules
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

@@ -1,9 +1,12 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Analysis.SpecialFunctions.Arcosh
 public import Mathlib.Analysis.SpecialFunctions.Arsinh
-public import OSR.Toolkit.General
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Topology.Algebra.Module.ModuleTopology
+public import OSR.Core.Calculus
+public import OSR.IntegrationNum1.Provenance
+import OSR.IntegrationFindings
+import OSR.Toolkit.General
 
 @[expose] public section
 noncomputable section

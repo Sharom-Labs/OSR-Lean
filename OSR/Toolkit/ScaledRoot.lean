@@ -1,6 +1,8 @@
 module
 
-public import OSR.Toolkit.RootLeaves
+public import OSR.Toolkit.RootSubstitution
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.RootLeaves
 
 @[expose] public section
 

@@ -1,7 +1,9 @@
 module
 
-public import OSR.Rubi.C1.S1_2_1_4.Proofs1
-public import OSR.Toolkit.WeightedIntegral
+public import OSR.Rubi.C1.S1_2_1_4.Stated
+public import OSR.Toolkit.LinearCombination
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.WeightedIntegral
 
 @[expose] public section
 noncomputable section

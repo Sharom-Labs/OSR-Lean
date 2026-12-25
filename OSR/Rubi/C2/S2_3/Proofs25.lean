@@ -1,12 +1,14 @@
 module
 
+public import OSR.FractionalPower.Functions
 public import OSR.Rubi.C2.S2_3.Stated2
 public import OSR.Rubi.C2.S2_3.Stated7
-public import OSR.Toolkit.ExponentialRules
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.LinearCombinationPolynomials
-public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.ReadsDerivative
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.ExponentialRules
+import OSR.Toolkit.LinearCombinationPolynomials
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

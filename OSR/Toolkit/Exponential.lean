@@ -1,8 +1,8 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-public import OSR.Toolkit.General
+public import OSR.FractionalPower.Semantics
+public import OSR.Toolkit.Statements
+import OSR.Toolkit.General
 
 @[expose] public section
 noncomputable section

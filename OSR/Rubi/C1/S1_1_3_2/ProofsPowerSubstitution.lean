@@ -2,9 +2,10 @@ module
 
 public import OSR.Rubi.C1.S1_1_3_2.Stated
 public import OSR.Rubi.C1.S1_1_3_2.StatedPowerSubstitution
-public import OSR.Toolkit.LocalSubstitution
-public import OSR.Toolkit.CarriedIntegrand
-public import OSR.Toolkit.SubstitutionDomain
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.CarriedIntegrand
+import OSR.Toolkit.LocalSubstitution
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 

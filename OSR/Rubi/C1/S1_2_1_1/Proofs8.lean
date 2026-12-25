@@ -1,8 +1,9 @@
 module
 
-public import OSR.Rubi.C1.S1_1_1_2.Proofs2
+public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.C1.S1_2_1_1.Stated
-public import OSR.Toolkit.MathlibImports
+import Mathlib.Data.String.Basic
+import OSR.Rubi.C1.S1_1_1_2.Proofs2
 
 @[expose] public section
 noncomputable section

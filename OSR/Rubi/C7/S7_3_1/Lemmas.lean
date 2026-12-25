@@ -1,12 +1,7 @@
 module
 
-public import OSR.Expr
-public import OSR.FractionalPower.Functions
-public import OSR.FractionalPower.InverseFunctions
 public import OSR.FractionalPower.Semantics
-public import OSR.Interp
-public import OSR.Rubi.Stated.Common
-public import OSR.Toolkit.MathlibImports
+import OSR.FractionalPower.InverseFunctions
 
 @[expose] public section
 noncomputable section

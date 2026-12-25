@@ -1,8 +1,8 @@
 module
 
 public import OSR.Toolkit.CutResultLaws
-public import OSR.Toolkit.ReciprocalQuadratic
-public import OSR.Toolkit.WeightedArccosh
+public import OSR.Toolkit.FactorSlope
+import OSR.Toolkit.ReciprocalQuadratic
 
 @[expose] public section
 

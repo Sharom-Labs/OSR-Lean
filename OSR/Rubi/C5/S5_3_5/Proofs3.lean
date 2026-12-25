@@ -1,9 +1,10 @@
 module
 
 public import OSR.Rubi.C5.S5_3_5.Stated
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.OffLogLaws
 public import OSR.Toolkit.ReductionFormula
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.OffLogLaws
 
 @[expose] public section
 

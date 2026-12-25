@@ -1,16 +1,15 @@
 module
 
-public import OSR.Rubi.C8.S8_3.Lemmas
-public import OSR.Rubi.C8.S8_6.Lemmas
-public import OSR.Rubi.C8.S8_9.Lemmas
-public import OSR.Rubi.C8.S8_9.Lemmas2
-public import OSR.Rubi.C8.S8_9.Proofs6
 public import OSR.Rubi.C8.S8_9.Stated
 public import OSR.Rubi.C8.S8_9.Stated3
-public import OSR.Toolkit.BranchCutLogarithm
-public import OSR.Toolkit.ElementaryDerivatives
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.PowerSubstitution
+public import OSR.Toolkit.BranchCuts
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.C8.S8_3.Lemmas
+import OSR.Rubi.C8.S8_6.Lemmas
+import OSR.Rubi.C8.S8_9.Lemmas
+import OSR.Toolkit.ElementaryDerivatives
+import OSR.Toolkit.PowerSubstitution
 
 @[expose] public section
 noncomputable section

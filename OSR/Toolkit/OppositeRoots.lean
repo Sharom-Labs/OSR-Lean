@@ -1,8 +1,7 @@
 module
 
-public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.OffLogLaws
-public import OSR.Toolkit.OppositeArguments
+public import OSR.Toolkit.BranchCutLogarithm
+import OSR.Toolkit.OppositeArguments
 
 @[expose] public section
 

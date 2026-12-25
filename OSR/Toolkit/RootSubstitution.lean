@@ -1,7 +1,9 @@
 module
 
-public import OSR.Toolkit.CarriedIntegrand
 public import OSR.Heads.Rational
+public import OSR.Toolkit.CarriedIntegrand
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 

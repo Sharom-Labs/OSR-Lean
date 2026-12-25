@@ -2,14 +2,14 @@ module
 
 public import OSR.Rubi.C1.S1_4_3.Stated
 public import OSR.Rubi.C1.S1_4_3.Stated3
-public import OSR.Toolkit.QuotientBySquareRootAlgebra
-public import OSR.Toolkit.EvenPolynomials
-public import OSR.Toolkit.SquareRootSubstitution
-public import OSR.Toolkit.FlatSubstitution
-public import OSR.Toolkit.LinearCombinationPolynomials
-public import OSR.Toolkit.SubstitutionDomain
-public import OSR.Toolkit.LocalSubstitution
-public import OSR.Toolkit.ExponentialRules
+public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.SquareRootCalc
+import OSR.Toolkit.EvenPolynomials
+import OSR.Toolkit.ExponentialRules
+import OSR.Toolkit.FlatSubstitution
+import OSR.Toolkit.LocalSubstitution
+import OSR.Toolkit.QuotientBySquareRootAlgebra
+import OSR.Toolkit.SquareRootSubstitution
 
 @[expose] public section
 

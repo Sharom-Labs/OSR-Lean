@@ -1,9 +1,9 @@
 module
 
-public import OSR.FractionalPower.WithExt
 public import OSR.FractionalPower.Functions
-public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+public import OSR.HeadSemantics
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+import Mathlib.Data.String.Basic
 
 @[expose] public section
 

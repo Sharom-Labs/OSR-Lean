@@ -1,15 +1,13 @@
 module
 
-public import OSR.Toolkit.LinearCombinationPolynomials
-public import OSR.Toolkit.LinearCombinationNear
-public import OSR.Toolkit.LinearCombination
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.Registry
 public import OSR.Rubi.C1.S1_4_1.Stated2
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.QuotientRoot
-public import OSR.Toolkit.LawsWithHeads
+public import OSR.Toolkit.LinearCombinationNear
+public import OSR.Toolkit.RootSubstitution
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.LinearCombinationPolynomials
+import OSR.Toolkit.QuotientRoot
+import OSR.Toolkit.RootLeaves
 
 @[expose] public section
 noncomputable section

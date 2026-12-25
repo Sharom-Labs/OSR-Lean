@@ -1,9 +1,10 @@
 module
 
-public import OSR.Rubi.C4.S4_7_8.Proofs4
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.OffCutWeights
-public import OSR.Toolkit.OffLogLaws
+public import OSR.HeadSemantics
+public import OSR.Rubi.C4.S4_7_8.Stated
+import OSR.Rubi.C4.S4_7_8.Proofs4
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.OffCutWeights
 
 @[expose] public section
 noncomputable section

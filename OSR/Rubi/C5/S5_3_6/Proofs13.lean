@@ -1,12 +1,14 @@
 module
 
-public import OSR.HeadSemantics
+public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.C5.S5_3_6.Stated2
-public import OSR.Toolkit.ExponentialPowerQuadratic
-public import OSR.Toolkit.OffLogLaws
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.CutResultLaws
-public import OSR.Toolkit.ReductionTwoIntegrals
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.BranchCutConstants
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.ExponentialPowerQuadratic
+import OSR.Toolkit.ReductionFormula
+import OSR.Toolkit.ReductionTwoIntegrals
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section

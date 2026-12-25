@@ -1,11 +1,11 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Heads.CoshIntegral
 public import OSR.Heads.EulerGamma
 public import OSR.Heads.HypergeometricPFQ
 public import OSR.Heads.SinhIntegral
-public import OSR.Rubi.Stated.Common
+public import OSR.IntegrationNum1.Provenance
+import OSR.Rubi.Stated.Common
 
 @[expose] public section
 

@@ -1,7 +1,13 @@
 module
 
 public import OSR.Rubi.C5.S5_3_6.Stated2
-public import OSR.Toolkit.ConjugatePowers
+import OSR.Toolkit.BranchCutConstants
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.ConjugatePowers
+import OSR.Toolkit.CutResultLaws
+import OSR.Toolkit.ErrorIntegrals
+import OSR.Toolkit.ReductionTwoIntegrals
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 

@@ -1,9 +1,9 @@
 module
 
-public import OSR.HeadSemantics
+public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.C7.S7_1_3.Stated2
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.SharedIntegrals
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.SharedIntegrals
 
 @[expose] public section
 noncomputable section

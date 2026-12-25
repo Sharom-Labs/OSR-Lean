@@ -1,6 +1,7 @@
 module
 
-public import OSR.Toolkit.ConjugatePowers
+public import OSR.Interp
+import OSR.Toolkit.ConjugatePowers
 
 @[expose] public section
 

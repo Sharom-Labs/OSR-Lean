@@ -1,10 +1,11 @@
 module
 
-public import OSR.Toolkit.FactoredSubstitution
+public import OSR.Toolkit.BranchCuts
 public import OSR.Toolkit.LinearCombinationNear
-public import OSR.Toolkit.RootQuotient
-public import OSR.Toolkit.SquareRootRatio
-public import OSR.Toolkit.SubstitutionBoundaryTerm
+import OSR.Toolkit.ExponentialRules
+import OSR.Toolkit.PowerWeight
+import OSR.Toolkit.RootQuotient
+import OSR.Toolkit.SquareRootRatio
 
 @[expose] public section
 

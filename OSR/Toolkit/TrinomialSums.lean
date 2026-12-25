@@ -1,6 +1,7 @@
 module
 
-public import OSR.Toolkit.PolynomialSums
+public import Mathlib.Algebra.Polynomial.Derivative
+import OSR.Toolkit.PolynomialSums
 
 @[expose] public section
 

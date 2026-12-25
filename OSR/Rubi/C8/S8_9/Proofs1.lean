@@ -1,10 +1,11 @@
 module
 
-public import OSR.Toolkit.LinearCombination
 public import OSR.Rubi.C8.S8_9.Lemmas
 public import OSR.Rubi.C8.S8_9.Stated
 public import OSR.Toolkit.ErrorFunctions
-public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.SquareRootCalc
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.Stated.Common
 
 @[expose] public section
 noncomputable section

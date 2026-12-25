@@ -1,8 +1,11 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import OSR.Rubi.Stated.Common
-public import OSR.Toolkit.General
+public import OSR.Calculus
+public import OSR.IntegrationNum1.Provenance
+import Mathlib.Analysis.Real.Pi.Bounds
+import OSR.IntegrationFindings
+import OSR.Rubi.Stated.Common
+import OSR.Toolkit.General
 
 @[expose] public section
 noncomputable section

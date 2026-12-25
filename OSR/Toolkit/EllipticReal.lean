@@ -1,8 +1,12 @@
 module
 
-public import OSR.Toolkit.EllipticArc
-public import OSR.FractionalPower.HalfPowers
+public import OSR.Heads.EllipticE
 public import OSR.Heads.EllipticPi
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+import OSR.FractionalPower.HalfPowers
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.EllipticArc
 
 @[expose] public section
 

@@ -1,8 +1,8 @@
 module
 
-public import OSR.Rubi.C3.S3_5.Proofs3
+public import OSR.Rubi.C3.S3_5.Stated2
 public import OSR.Toolkit.Nonconstant
-public import OSR.Toolkit.MathlibImports
+import OSR.Rubi.C3.S3_5.Proofs3
 
 @[expose] public section
 noncomputable section

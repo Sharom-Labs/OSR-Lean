@@ -1,16 +1,13 @@
 module
 
 public import OSR.Rubi.C1.S1_1_2_1.Stated
-public import OSR.Toolkit.AddedTerm
-public import OSR.Toolkit.BranchCutLogarithm
-public import OSR.Toolkit.BranchCuts
-public import OSR.Toolkit.EllipticRoot
-public import OSR.Toolkit.General
-public import OSR.Toolkit.LocalFactor
-public import OSR.Toolkit.LocallyConstantSlope
-public import OSR.Toolkit.LogarithmFactor
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.SlitRoots
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import OSR.Toolkit.AddedTerm
+import OSR.Toolkit.General
+import OSR.Toolkit.LocallyConstantSlope
+import OSR.Toolkit.LogarithmFactor
+import OSR.Toolkit.SlitRoots
 
 @[expose] public section
 noncomputable section

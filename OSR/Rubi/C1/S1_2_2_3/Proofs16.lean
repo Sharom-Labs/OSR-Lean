@@ -1,11 +1,10 @@
 module
 
 public import OSR.Rubi.C1.S1_2_2_3.Stated7
-public import OSR.Toolkit.DefinedCondition
-public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.LinearCombinationNear
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ReductionFormula
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.DefinedCondition
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 noncomputable section

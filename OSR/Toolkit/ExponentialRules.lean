@@ -1,10 +1,13 @@
 module
 
-public import OSR.Toolkit.BranchCuts
-public import OSR.Toolkit.CarriedIntegrand
+public import OSR.FractionalPower.Functions
 public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.SquareRootCalc
-public import OSR.Toolkit.SubstitutionRule
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.BranchCuts
+import OSR.Toolkit.CarriedIntegrand
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 

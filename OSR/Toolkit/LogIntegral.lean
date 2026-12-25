@@ -1,7 +1,7 @@
 module
 
-public import OSR.FractionalPower.WithExt
 public import OSR.Heads.LogIntegral
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 
 @[expose] public section
 

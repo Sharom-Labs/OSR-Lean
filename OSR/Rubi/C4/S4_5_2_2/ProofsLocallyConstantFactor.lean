@@ -1,8 +1,10 @@
 module
 
-public import Mathlib.Tactic
 public import OSR.Rubi.C4.S4_5_2_2.Stated
-public import OSR.Toolkit.LocallyConstantSquares
+public import OSR.Toolkit.LinearCombination
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.LocallyConstantSlope
+import OSR.Toolkit.LocallyConstantSquares
 
 @[expose] public section
 

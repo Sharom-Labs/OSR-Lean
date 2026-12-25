@@ -1,13 +1,12 @@
 module
 
-public import OSR.Toolkit.AbsoluteMonomial
-public import OSR.Toolkit.EllipticPiComplex
-public import OSR.Toolkit.ExponentialRules
-public import OSR.Toolkit.FactoredSubstitution
-public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.PowerWeight
-public import OSR.Toolkit.SquareRootRatio
-public import OSR.Toolkit.VariesQuadratic
+public import OSR.Toolkit.BranchCuts
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.AbsoluteMonomial
+import OSR.Toolkit.EllipticPiComplex
+import OSR.Toolkit.ExponentialRules
+import OSR.Toolkit.InverseTangentSubstitution
+import OSR.Toolkit.PowerWeight
 
 @[expose] public section
 

@@ -1,12 +1,12 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import OSR.Toolkit.General
+public import OSR.IntegrationNum1.Provenance
 public import OSR.Toolkit.Logarithmic
+public import OSR.Toolkit.Statements
+import Mathlib.Tactic.TypeStar
+import OSR.IntegrationFindings
+import OSR.Toolkit.General
+import OSR.Toolkit.IntegerPowers
 
 @[expose] public section
 noncomputable section

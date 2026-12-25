@@ -1,7 +1,7 @@
 module
 
-public import OSR.HeadSemantics
 public import Mathlib.NumberTheory.Harmonic.EulerMascheroni
+public import OSR.HeadSemantics
 
 @[expose] public section
 

@@ -1,9 +1,13 @@
 module
 
 public import OSR.Rubi.C3.S3_1_2.Proofs
-public import OSR.Toolkit.FactorReduction
-public import OSR.Toolkit.InverseFunctionPowers
-public import OSR.Toolkit.WeightedIntegral
+public import OSR.Toolkit.BasePowers
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.FactorReduction
+import OSR.Toolkit.InverseFunctionPowers
+import OSR.Toolkit.PowerWeight
+import OSR.Toolkit.RealRule
+import OSR.Toolkit.WeightedIntegral
 
 @[expose] public section
 noncomputable section

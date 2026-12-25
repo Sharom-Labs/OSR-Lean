@@ -1,11 +1,15 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Rubi.C7.S7_5_1.Stated
 public import OSR.Toolkit.BranchCuts
-public import OSR.Toolkit.InverseSecantSubstitution
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ReciprocalQuadratic
+public import OSR.Toolkit.EllipticArc
+public import OSR.Toolkit.ReciprocalSubstitution
+public import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.DefinedCondition
+import OSR.Toolkit.InverseSecantSubstitution
+import OSR.Toolkit.ReciprocalQuadratic
+import OSR.Toolkit.ReciprocalRoots
+import OSR.Toolkit.SlitRoots
 
 @[expose] public section
 noncomputable section

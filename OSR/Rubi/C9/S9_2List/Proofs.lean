@@ -1,13 +1,13 @@
 module
 
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.Registry
 public import OSR.Rubi.C9.S9_2List.Stated
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ReductionExponent
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.ReductionDerivative
+public import OSR.Toolkit.ExponentialBase
+public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.ReadsDerivative
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.ReductionDerivative
+import OSR.Toolkit.ReductionExponent
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 noncomputable section

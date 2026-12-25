@@ -1,7 +1,9 @@
 module
 
 public import OSR.Rubi.C1.S1_3_3.StatedAbsoluteValues
-public import OSR.Toolkit.AbsoluteFactors
+import Mathlib.Tactic.Linter.Style
+import OSR.Toolkit.AbsoluteFactors
+import OSR.Toolkit.RealRootSigns
 
 @[expose] public section
 

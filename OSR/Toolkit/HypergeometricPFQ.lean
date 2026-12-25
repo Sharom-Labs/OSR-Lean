@@ -1,8 +1,7 @@
 module
 
-public import OSR.Toolkit.EntireHypergeometric
-public import Mathlib.Analysis.Calculus.Deriv.Star
-public import Mathlib.Analysis.Complex.RealDeriv
+public import Mathlib.Analysis.SpecialFunctions.RegularizedHypergeometric
+import OSR.Toolkit.EntireHypergeometric
 
 @[expose] public section
 

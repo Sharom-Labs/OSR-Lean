@@ -1,11 +1,9 @@
 module
 
-public import OSR.FractionalPower.Functions
-public import OSR.Rubi.C8.S8_9.Lemmas
-public import OSR.Toolkit.IncompleteGamma
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.SquareRootCalc
 public import OSR.Heads.IncompleteGamma
+public import OSR.Rubi.C8.S8_9.Lemmas
+public import OSR.Toolkit.SquareRootCalc
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 
 @[expose] public section
 

@@ -1,9 +1,12 @@
 module
 
-public import OSR.Rubi.C3.S3_4.Proofs27
-public import OSR.Toolkit.BranchCutConstants
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.Nonconstant
+public import OSR.Rubi.C3.S3_4.Stated2
+public import OSR.Rubi.C3.S3_4.Stated4
+import OSR.Rubi.C3.S3_4.Proofs27
+import OSR.Toolkit.BranchCutConstants
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.General
+import OSR.Toolkit.Nonconstant
 
 @[expose] public section
 

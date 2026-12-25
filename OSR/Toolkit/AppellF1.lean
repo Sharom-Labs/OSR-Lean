@@ -1,6 +1,8 @@
 module
 
 public import OSR.Toolkit.Hypergeometric2F1
+import Mathlib.Analysis.Calculus.Deriv.CompMul
+import Mathlib.Analysis.Complex.RealDeriv
 
 @[expose] public section
 

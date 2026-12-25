@@ -1,12 +1,9 @@
 module
 
-public import OSR.Heads.Comparison
-public import OSR.Heads.Derivative
-public import OSR.Toolkit.IntegralFunctionsAffine
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.PolyLog
 public import OSR.FractionalPower.InverseFunctions
-public import OSR.Toolkit.ElementaryDerivatives
+public import OSR.Toolkit.PolyLog
+import OSR.Toolkit.ElementaryDerivatives
+import OSR.Toolkit.IntegralFunctionsAffine
 
 /-! # Polylogarithms of a function of `x` -/
 

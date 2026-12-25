@@ -1,9 +1,10 @@
 module
 
-public import OSR.Toolkit.BranchCutBody
-public import OSR.Toolkit.LogarithmicDerivative
+public import OSR.Toolkit.BranchCuts
 public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.SubstitutionPowers
+import OSR.Toolkit.InverseTangentSubstitution
+import OSR.Toolkit.LogarithmicDerivative
+import OSR.Toolkit.SubstitutionPowers
 
 @[expose] public section
 noncomputable section

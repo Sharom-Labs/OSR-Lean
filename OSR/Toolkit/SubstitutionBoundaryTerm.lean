@@ -1,7 +1,8 @@
 module
 
-public import OSR.Toolkit.InverseSecantSubstitution
-public import OSR.Toolkit.PowerIdentities
+public import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.InverseTangentSubstitution
+import OSR.Toolkit.PowerIdentities
 
 @[expose] public section
 

@@ -1,11 +1,12 @@
 module
 
-public import OSR.Toolkit.BranchCutConstants
-public import OSR.Toolkit.BranchCutResult
-public import OSR.Toolkit.FactorSlope
-public import OSR.Toolkit.LogAbs
-public import OSR.Toolkit.ReductionTwoIntegrals
-public import OSR.Toolkit.SubstitutionDomain
+public import OSR.Toolkit.BranchCutLogarithm
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.Toolkit.BranchCutResult
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.InverseTangentSubstitution
+import OSR.Toolkit.LogAbs
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section

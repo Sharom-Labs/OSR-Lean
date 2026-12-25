@@ -1,12 +1,7 @@
 module
 
-public import OSR.Toolkit.LinearCombinationNear
-public import OSR.Toolkit.LinearCombination
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.Registry
 public import OSR.Rubi.C1.S1_3_3List.Stated
-public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.LinearCombinationNear
 
 @[expose] public section
 noncomputable section

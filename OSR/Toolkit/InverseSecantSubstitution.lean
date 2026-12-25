@@ -1,9 +1,8 @@
 module
 
-public import OSR.Toolkit.BranchCutConstants
-public import OSR.Toolkit.FactorSlope
+public import OSR.FractionalPower.InverseFunctions
 public import OSR.Toolkit.SubstitutionDomain
-public import OSR.Toolkit.SubstitutionPowers
+import OSR.Toolkit.InverseTangentSubstitution
 
 @[expose] public section
 

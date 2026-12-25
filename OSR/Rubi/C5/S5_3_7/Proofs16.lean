@@ -1,8 +1,12 @@
 module
 
 public import OSR.Rubi.C5.S5_3_7.Stated2
-public import OSR.Toolkit.ArctanByParts
-public import OSR.Toolkit.ErrorIntegrals
+import OSR.Toolkit.ArctanByParts
+import OSR.Toolkit.ErrorIntegrals
+import OSR.Toolkit.Nonconstant
+import OSR.Toolkit.ReductionTwoIntegrals
+import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 

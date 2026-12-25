@@ -2,9 +2,16 @@ module
 
 public import OSR.Rubi.C5.S5_3_6.Stated
 public import OSR.Rubi.C5.S5_3_6.Stated2
-public import OSR.Toolkit.ConjugatePowers
-public import OSR.Toolkit.LocallyConstantPowers
-public import OSR.Toolkit.ExponentialPowerQuadratic
+import OSR.Toolkit.BranchCutConstants
+import OSR.Toolkit.ConjugatePowers
+import OSR.Toolkit.CutResultLaws
+import OSR.Toolkit.ExponentialPowerQuadratic
+import OSR.Toolkit.InverseTangentSubstitution
+import OSR.Toolkit.LocallyConstantPowers
+import OSR.Toolkit.LogAbs
+import OSR.Toolkit.ReciprocalQuadratic
+import OSR.Toolkit.ReductionTwoIntegrals
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 

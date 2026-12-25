@@ -1,13 +1,13 @@
 module
 
-public import OSR.HeadSemantics
+public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.C7.S7_3_5.Stated
-public import OSR.Toolkit.ArctanhOfFunction
-public import OSR.Toolkit.BranchCutConstants
-public import OSR.Toolkit.InverseSecantSubstitution
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.RewrittenIntegrand
-public import OSR.Toolkit.WeightedArccosh
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.ArctanhOfFunction
+import OSR.Toolkit.BranchCutConstants
+import OSR.Toolkit.InverseSecantSubstitution
+import OSR.Toolkit.ReductionTwoIntegrals
+import OSR.Toolkit.WeightedInverseFunction
 
 @[expose] public section
 noncomputable section

@@ -1,7 +1,10 @@
 module
 
-public import OSR.Catalog
+public import OSR.Core.Catalog
+public import OSR.Rewrite
 public import OSR.Termination
+import Lean.Meta.Tactic.Simp.BuiltinSimprocs.Int
+import Mathlib.Data.String.Basic
 
 @[expose] public section
 

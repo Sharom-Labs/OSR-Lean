@@ -1,15 +1,12 @@
 module
 
 public import OSR.Rubi.C4.S4_3_10.Stated
-public import OSR.Toolkit.AddedTerm
-public import OSR.Toolkit.BranchCutResult
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.CosecantReduction
-public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.NoInstance
-public import OSR.Toolkit.OffLogLaws
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.TrigReduction
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.AddedTerm
+import OSR.Toolkit.BranchCutResult
+import OSR.Toolkit.BranchCutShapes
 
 @[expose] public section
 noncomputable section

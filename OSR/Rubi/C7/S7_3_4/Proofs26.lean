@@ -1,16 +1,15 @@
 module
 
-public import OSR.HeadSemantics
+public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.C7.S7_3_4.Stated
-public import OSR.Toolkit.ArctanhParts
-public import OSR.Toolkit.BranchCutConstants
-public import OSR.Toolkit.CutThinQuadratic
-public import OSR.Toolkit.InverseSecantSubstitution
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Nonconstant
-public import OSR.Toolkit.OffLogLaws
-public import OSR.Toolkit.ReductionTwoIntegrals
-public import OSR.Toolkit.RewrittenIntegrand
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.ArctanhParts
+import OSR.Toolkit.CutThinQuadratic
+import OSR.Toolkit.InverseTangentSubstitution
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.Nonconstant
+import OSR.Toolkit.ReductionTwoIntegrals
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section

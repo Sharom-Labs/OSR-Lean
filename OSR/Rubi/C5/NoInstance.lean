@@ -1,11 +1,9 @@
 module
 
-public import OSR.Toolkit.NoInstance
 public import OSR.Rubi.C5.S5_3_3.Stated
 public import OSR.Rubi.C5.S5_3_6.Proofs1
-public import OSR.Rubi.C5.S5_3_6.Stated
-public import OSR.Rubi.C5.S5_3_6.Stated2
 public import OSR.Rubi.C5.S5_3_7.Stated
+public import OSR.Toolkit.NoInstance
 
 @[expose] public section
 

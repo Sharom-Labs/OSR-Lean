@@ -1,16 +1,16 @@
 module
 
-public import OSR.Heads.Comparison
-public import OSR.Heads.Derivative
-public import OSR.Heads.Nonconstant
 public import OSR.Rubi.C4.S4_7_5.Stated3
 public import OSR.Rubi.C4.S4_7_5.StatedDerivatives
-public import OSR.Toolkit.EllipticPiComplex
-public import OSR.Toolkit.LogAbs
-public import OSR.Toolkit.Nonconstant
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.ReadsDerivative
-public import OSR.Toolkit.Statements
-public import OSR.Toolkit.SubstitutionPowers
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.Toolkit.EllipticPiComplex
+import OSR.Toolkit.InverseTangentSubstitution
+import OSR.Toolkit.LogAbs
+import OSR.Toolkit.Nonconstant
+import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.SubstitutionPowers
 
 @[expose] public section
 

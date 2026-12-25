@@ -1,17 +1,15 @@
 module
 
-public import OSR.Heads.Polynomial
-public import OSR.Rubi.C3.S3_5.Proofs19
-public import OSR.Rubi.C3.S3_5.Stated5
 public import OSR.Rubi.C3.S3_5.Stated6
-public import OSR.Toolkit.BranchCutDirect
-public import OSR.Toolkit.BranchCutResult
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.ExponentialRules
-public import OSR.Toolkit.LogarithmRatios
-public import OSR.Toolkit.Nonconstant
-public import OSR.Toolkit.OffLogLaws
-public import OSR.Toolkit.ReductionDerivative
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.C3.S3_5.Proofs19
+import OSR.Toolkit.BranchCutResult
+import OSR.Toolkit.ExponentialRules
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.LogAbs
+import OSR.Toolkit.LogarithmParts
+import OSR.Toolkit.LogarithmRatios
 
 @[expose] public section
 noncomputable section

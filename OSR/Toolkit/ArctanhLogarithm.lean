@@ -1,6 +1,5 @@
 module
 
-public import OSR.Toolkit.MathlibImports
 public import OSR.HeadSemantics
 
 @[expose] public section

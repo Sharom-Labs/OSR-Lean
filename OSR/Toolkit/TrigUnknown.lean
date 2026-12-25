@@ -1,7 +1,9 @@
 module
 
+public import OSR.FractionalPower.Functions
+public import OSR.HeadSemantics
 public import OSR.Toolkit.TrigSubstitution
-public import Mathlib.Analysis.Calculus.ContDiff.RCLike
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 

@@ -1,17 +1,10 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.Interp
-public import OSR.Registry
 public import OSR.Rubi.C1.S1_2_4_1.Stated
-public import OSR.Rule
-public import OSR.Toolkit.AffineSubstitution
 public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.Statements
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.AffineSubstitution
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 noncomputable section

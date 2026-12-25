@@ -1,6 +1,9 @@
 module
 
 public import OSR.Rubi.C5.S5_1_6.Proofs12
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.EllipticRoot
+import OSR.Toolkit.ExcludedPoints
 
 @[expose] public section
 noncomputable section

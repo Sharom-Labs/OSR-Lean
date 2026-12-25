@@ -1,11 +1,10 @@
 module
 
-public import OSR.HeadSemantics
-public import OSR.Rubi.C7.S7_2_6.Proofs10
 public import OSR.Rubi.C7.S7_2_6.Stated2
 public import OSR.Toolkit.ArccoshOfFunction
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.SharedTwoIntegrals
+public import OSR.Toolkit.OffCutThin
+import OSR.Toolkit.ReductionScale
+import OSR.Toolkit.SharedTwoIntegrals
 
 @[expose] public section
 noncomputable section

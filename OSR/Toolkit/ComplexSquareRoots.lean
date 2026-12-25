@@ -1,7 +1,6 @@
 module
 
 public import OSR.Interp
-public import OSR.Toolkit.MathlibImports
 
 @[expose] public section
 noncomputable section

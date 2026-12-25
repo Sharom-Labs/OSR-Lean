@@ -1,7 +1,7 @@
 module
 
-public import OSR.Toolkit.Sine
 public import OSR.Rubi.C4.S4_1_1_1.Stated
+import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section
 noncomputable section

@@ -1,6 +1,7 @@
 module
 
-public import OSR.Toolkit.PowerIdentities
+public import OSR.HeadSemantics
+import OSR.Toolkit.PowerIdentities
 
 @[expose] public section
 

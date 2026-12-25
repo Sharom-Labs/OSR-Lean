@@ -2,7 +2,7 @@ module
 
 public import OSR.Rubi.C6.S6_7_7.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LocallyConstantSquares
+import Mathlib.Data.String.Basic
 
 @[expose] public section
 

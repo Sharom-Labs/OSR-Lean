@@ -1,9 +1,8 @@
 module
 
 public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.PiecewiseLinearIntegrals
-public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.MathlibImports
+import OSR.Toolkit.PiecewiseLinearIntegrals
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 

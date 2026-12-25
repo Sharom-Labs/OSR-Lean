@@ -1,18 +1,14 @@
 module
 
-public import Mathlib.Analysis.Calculus.Deriv.Polynomial
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.Registry
-public import OSR.Heads.Polynomial
 public import OSR.Rubi.C3.S3_4.Stated4
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.PolyLog
-public import OSR.Toolkit.PolyLogArcs
-public import OSR.Toolkit.PowerSubstitution
-public import OSR.Toolkit.RootSubstitution
-public import OSR.Toolkit.LawsWithHeads
 public import OSR.Toolkit.ReadsDerivative
+public import OSR.Toolkit.RootSubstitution
+import Mathlib.Analysis.Calculus.Deriv.Polynomial
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.PolyLogArcs
+import OSR.Toolkit.PowerSubstitution
 
 @[expose] public section
 noncomputable section

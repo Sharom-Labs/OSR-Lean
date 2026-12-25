@@ -1,8 +1,9 @@
 module
 
-public import OSR.Export
-
-meta import OSR.Export
+import Lean.Data.Json.Printer
+import OSR.Core.Json
+import OSR.Core.Status
+import OSR.Semantics
 
 @[expose] public section
 

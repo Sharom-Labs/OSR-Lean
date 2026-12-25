@@ -1,6 +1,11 @@
 module
 
-public import OSR.Toolkit.SubstitutionDomain
+public import Lean.Meta.Tactic.Simp.BuiltinSimprocs.Core
+public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.ReadsDerivative
+import OSR.Toolkit.InverseTangentSubstitution
+import OSR.Toolkit.ReductionFormula
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 

@@ -1,7 +1,8 @@
 module
 
-public import OSR.Toolkit.ExcludedPoints
-public import OSR.Toolkit.LocallyConstantOffCut
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.ExcludedPoints
+import OSR.Toolkit.LocallyConstantOffCut
 
 @[expose] public section
 

@@ -1,7 +1,10 @@
 module
 
-public import OSR.Toolkit.LocallyConstantRatios
-public import OSR.Toolkit.TrigReduction
+public import OSR.Toolkit.BranchCuts
+import OSR.Toolkit.LocallyConstantRatios
+import OSR.Toolkit.OffCutWeights
+import OSR.Toolkit.SubstitutionRule
+import OSR.Toolkit.TrigReduction
 
 @[expose] public section
 

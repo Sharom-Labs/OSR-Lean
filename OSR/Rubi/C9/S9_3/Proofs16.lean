@@ -1,8 +1,10 @@
 module
 
-public import OSR.Rubi.C9.S9_3.Stated
 public import OSR.Rubi.C9.S9_3.Stated4
-public import OSR.Toolkit.SubstitutionOpenMap
+public import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.ReductionFormula
+import OSR.Toolkit.SubstitutionOpenMap
+import OSR.Toolkit.SubstitutionPowers
 
 @[expose] public section
 noncomputable section

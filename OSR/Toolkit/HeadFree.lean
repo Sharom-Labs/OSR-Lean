@@ -1,6 +1,7 @@
 module
 
-public import OSR.Toolkit.RealRule
+public import OSR.HeadSemantics
+import Mathlib.Data.String.Basic
 
 @[expose] public section
 

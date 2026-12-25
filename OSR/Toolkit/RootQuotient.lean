@@ -1,12 +1,12 @@
 module
 
 public import OSR.Toolkit.BranchCuts
-public import OSR.Toolkit.DerivedSubstitution
-public import OSR.Toolkit.EllipticPiFactor
-public import OSR.Toolkit.HalfAngles
 public import OSR.Toolkit.LinearCombinationNear
-public import OSR.Toolkit.LocallyConstantRatios
-public import OSR.Toolkit.VariesQuadratic
+import OSR.Toolkit.DerivedSubstitution
+import OSR.Toolkit.EllipticPiFactor
+import OSR.Toolkit.HalfAngles
+import OSR.Toolkit.LocallyConstantRatios
+import OSR.Toolkit.VariesQuadratic
 
 @[expose] public section
 

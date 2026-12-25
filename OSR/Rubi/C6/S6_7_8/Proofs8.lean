@@ -1,14 +1,11 @@
 module
 
 public import OSR.Rubi.C6.S6_7_8.Stated
-public import OSR.FractionalPower.WithExt
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.BranchCutSubstitution
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.LinearCombinationFunctions
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.OffLogLaws
+public import OSR.Toolkit.BranchCutLogarithm
 public import OSR.Toolkit.PowerWeight
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.BranchCutSubstitution
+import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section
 noncomputable section

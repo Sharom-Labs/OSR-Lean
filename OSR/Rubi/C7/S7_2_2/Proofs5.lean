@@ -1,10 +1,12 @@
 module
 
-public import OSR.HeadSemantics
+public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.C7.S7_2_2.Stated2
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.SubstitutionBoundaryTerm
-public import OSR.Toolkit.WeightedArccosh
+import OSR.FractionalPower.ComplexArccosh
+import OSR.Toolkit.ReductionScale
+import OSR.Toolkit.WeightedArccosh
+import OSR.Toolkit.WeightedInverseFunction
 
 @[expose] public section
 noncomputable section

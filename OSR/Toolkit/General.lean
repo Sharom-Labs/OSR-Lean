@@ -1,37 +1,19 @@
 module
 
-public import Mathlib.Analysis.Calculus.Deriv.Abs
-public import Mathlib.Analysis.Calculus.Deriv.Basic
-public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
-public import Mathlib.Analysis.Calculus.LocalExtr.Basic
-public import Mathlib.Analysis.Complex.ReImTopology
-public import Mathlib.Analysis.Normed.Lp.lpSpace
-public import Mathlib.Analysis.Real.OfDigits
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Analysis.SpecialFunctions.Arcosh
-public import Mathlib.Analysis.SpecialFunctions.Arsinh
-public import Mathlib.Analysis.SpecialFunctions.Artanh
-public import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
-public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
-public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
-public import Mathlib.Analysis.SpecialFunctions.Sqrt
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
-public import Mathlib.Basic.Real.Sign
-public import Mathlib.NumberTheory.DiophantineApproximation.Basic
-public import Mathlib.RingTheory.UniqueFactorizationDomain.Finsupp
-public import Mathlib.Topology.Order.LowerUpperTopology
-public import OSR.FractionalPower.Entry
-public import OSR.FractionalPower.HalfPowers
-public import OSR.FractionalPower.InverseFunctions
-public import OSR.FractionalPower.RealCounterexample
-public import OSR.FractionalPower.TrinomialToolkit
-public import OSR.FractionalPower.WithExt
-public import OSR.RecLin
-public import OSR.Toolkit.IntegerLiterals
-public import OSR.Toolkit.IntegerPowers
+public import OSR.FractionalPower.Semantics
+public import OSR.Rewrite
+public import OSR.SymDeriv
 public import OSR.Toolkit.Statements
+import Mathlib.Analysis.SpecialFunctions.Sqrt
+import Mathlib.Data.String.Basic
+import Mathlib.Tactic.Lemma
+import Mathlib.Tactic.TypeStar
+import OSR.FractionalPower.RealCounterexample
+import OSR.IntegrationFindings
+import OSR.IntegrationNum1.Provenance
+import OSR.RecLin
+import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerPowers
 
 @[expose] public section
 noncomputable section

@@ -1,8 +1,9 @@
 module
 
 public import OSR.Rubi.C3.S3_2_3.Stated
-public import OSR.Toolkit.LogarithmRatios
-public import OSR.Toolkit.PowerWeight
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.PowerWeight
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

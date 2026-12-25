@@ -1,13 +1,10 @@
 module
 
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.HeadSemantics
-public import OSR.Registry
 public import OSR.Rubi.C4.S4_7_6.Stated3
-public import OSR.Toolkit.BracketMoves
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.TrigReduction
+public import OSR.Toolkit.LinearCombination
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.BracketMoves
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 noncomputable section

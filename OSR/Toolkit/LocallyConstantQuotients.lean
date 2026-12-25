@@ -1,7 +1,8 @@
 module
 
-public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LocallyConstantSquares
+public import OSR.Toolkit.BranchCuts
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.LocallyConstantSlope
 
 @[expose] public section
 

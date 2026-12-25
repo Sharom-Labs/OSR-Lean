@@ -1,9 +1,8 @@
 module
 
 public import OSR.Rubi.C3.S3_3.Stated9
-public import OSR.Toolkit.BranchCutResult
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.OffLogLaws
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.BranchCutResult
 
 @[expose] public section
 

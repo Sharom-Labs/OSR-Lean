@@ -1,8 +1,7 @@
 module
 
-public import OSR.FractionalPower.ComplexArccosh
 public import OSR.Toolkit.InverseSecantSubstitution
-public import OSR.Toolkit.OffLogLaws
+import OSR.FractionalPower.ComplexArccosh
 
 @[expose] public section
 

@@ -1,6 +1,5 @@
 module
 
-public import OSR.Toolkit.MathlibImports
 public import OSR.FractionalPower.Functions
 
 @[expose] public section

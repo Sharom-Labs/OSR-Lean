@@ -1,13 +1,13 @@
 module
-public import OSR.Toolkit.ErrorFunctions
-public import OSR.Toolkit.SubstitutionRule
+public import OSR.FractionalPower.Toolkit
 public import OSR.Heads.Erfc
+public import OSR.Heads.Erfi
 public import OSR.Heads.FresnelC
 public import OSR.Heads.FresnelS
 public import OSR.Heads.ImaginaryUnit
-public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.SignCalc
-public import OSR.Toolkit.ElementaryDerivatives
+import OSR.Toolkit.ElementaryDerivatives
+import OSR.Toolkit.ErrorFunctions
 
 @[expose] public section
 noncomputable section

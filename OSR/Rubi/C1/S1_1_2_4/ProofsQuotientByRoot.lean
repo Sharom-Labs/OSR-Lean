@@ -1,7 +1,11 @@
 module
 
 public import OSR.Rubi.C1.S1_1_2_4.Stated2
-public import OSR.Toolkit.MonomialOverRoot
+public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.RootSubstitution
+import OSR.Toolkit.LocalSubstitution
+import OSR.Toolkit.MonomialOverRoot
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 

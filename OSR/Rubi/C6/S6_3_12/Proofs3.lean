@@ -1,9 +1,16 @@
 module
 
+public import OSR.FractionalPower.Functions
 public import OSR.Rubi.C6.S6_3_12.Stated
-public import OSR.Toolkit.BranchCutResult
-public import OSR.Toolkit.Nonconstant
-public import OSR.Toolkit.OffLogLaws
+public import OSR.Toolkit.BranchCuts
+import Mathlib.Analysis.Complex.Polynomial.Basic
+import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.BranchCutResult
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.Nonconstant
+import OSR.Toolkit.OffLogLaws
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 

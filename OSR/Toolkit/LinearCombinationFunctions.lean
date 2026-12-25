@@ -1,9 +1,9 @@
 module
 
-public import OSR.FractionalPower.ComplexArccosh
 public import OSR.FractionalPower.InverseFunctions
-public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.LinearCombinationNear
+import OSR.FractionalPower.ComplexArccosh
+import OSR.Toolkit.ExponentialBase
 
 @[expose] public section
 

@@ -1,20 +1,9 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Topology.Order.LowerUpperTopology
-public import OSR.Expr
-public import OSR.HeadSemantics
-public import OSR.IntegrationFindings
-public import OSR.IntegrationNum1.Provenance
-public import OSR.Rule
-public import OSR.SymDeriv
 public import OSR.Rubi.C4.S4_1_2_1.Stated
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.ProductsOfRoots
 public import OSR.Toolkit.ShiftedRootQuotient
-public import OSR.Toolkit.Statements
-public import OSR.Toolkit.SubstitutionPowers
-public import OSR.Toolkit.SubstitutionValues
+public import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.SubstitutionValues
 
 @[expose] public section
 

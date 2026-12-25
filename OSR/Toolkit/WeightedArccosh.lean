@@ -1,6 +1,7 @@
 module
 
-public import OSR.Toolkit.WeightedInverseFunction
+public import OSR.Toolkit.FactorSlope
+import OSR.Toolkit.WeightedInverseFunction
 
 @[expose] public section
 

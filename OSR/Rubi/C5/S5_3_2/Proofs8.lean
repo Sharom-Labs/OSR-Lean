@@ -1,8 +1,10 @@
 module
 
 public import OSR.Rubi.C5.S5_3_2.Stated2
-public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.ScaledBase
+public import OSR.Toolkit.LinearCombination
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.LocallyConstantBases
+import OSR.Toolkit.ScaledBase
 
 @[expose] public section
 noncomputable section

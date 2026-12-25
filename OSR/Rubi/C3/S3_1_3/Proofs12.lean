@@ -2,15 +2,9 @@ module
 
 public import OSR.Rubi.C3.S3_1_3.Stated
 public import OSR.Rubi.C3.S3_1_3.Stated5
-public import OSR.Toolkit.BranchCutResult
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.EllipticRoot
-public import OSR.Toolkit.LogarithmParts
 public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LocallyConstantRatios
-public import OSR.Toolkit.LocallyConstantSquares
-public import OSR.Toolkit.OffLogLaws
-public import OSR.Toolkit.SlitRoots
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.LogarithmParts
 
 @[expose] public section
 noncomputable section

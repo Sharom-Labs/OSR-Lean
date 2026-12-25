@@ -1,8 +1,7 @@
 module
 
 public import OSR.Toolkit.CutResultLaws
-public import OSR.Toolkit.ExcludedPoints
-public import OSR.Toolkit.TrigReduction
+import OSR.Toolkit.ExcludedPoints
 
 @[expose] public section
 noncomputable section

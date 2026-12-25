@@ -1,37 +1,10 @@
 module
 
-public import OSR.Toolkit.WeakerConditions
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.FractionalPower.Functions
-public import OSR.FractionalPower.InverseFunctions
-public import OSR.FractionalPower.RealCounterexample
-public import OSR.FractionalPower.Semantics
-public import OSR.FractionalPower.Toolkit
-public import OSR.IntegrationFindings
-public import OSR.IntegrationNum1.Provenance
-public import OSR.Interp
-public import OSR.Registry
-public import OSR.Rewrite
-public import OSR.Rubi.C5.S5_3_7.Stated
-public import OSR.Rubi.C7.S7_3.Lemmas
-public import OSR.Rubi.C7.S7_3_7.Stated
-public import OSR.Rubi.Stated.Common
-public import OSR.Rule
-public import OSR.SymDeriv
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ComplexSquareRoots
-public import OSR.Toolkit.General
-public import OSR.Toolkit.HyperbolicSine
-public import OSR.Toolkit.IntegerLiterals
-public import OSR.Toolkit.InverseHyperbolicTangent
-public import OSR.Toolkit.MiscellaneousHyperbolic
-public import OSR.Toolkit.Provenance
-public import OSR.Toolkit.Statements
-public import OSR.Rubi.C7.S7_3_7.RuleLemmas
 public import OSR.Rubi.C5.S5_3_7.RuleLemmas
+public import OSR.Rubi.C7.S7_3_7.Stated
+public import OSR.Toolkit.InverseHyperbolicTangent
+import OSR.Toolkit.HyperbolicSine
+import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section
 noncomputable section

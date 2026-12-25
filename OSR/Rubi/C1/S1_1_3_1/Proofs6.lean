@@ -2,9 +2,10 @@ module
 
 public import OSR.Rubi.C1.S1_1_3_1.Stated4
 public import OSR.Toolkit.Hypergeometric2F1Calc
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Hypergeometric2F1Range
-public import OSR.Toolkit.LawsWithHeads
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.Stated.Common
+import OSR.Toolkit.Hypergeometric2F1Range
+import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section
 noncomputable section

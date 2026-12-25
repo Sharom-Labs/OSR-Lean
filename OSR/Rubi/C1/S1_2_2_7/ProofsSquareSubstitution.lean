@@ -1,8 +1,9 @@
 module
 
 public import OSR.Rubi.C1.S1_2_2_7.Stated3
-public import OSR.Toolkit.FlatSubstitution
-public import OSR.Toolkit.SubstitutionDomain
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.FlatSubstitution
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 

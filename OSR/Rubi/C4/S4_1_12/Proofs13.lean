@@ -1,10 +1,8 @@
 module
 
 public import OSR.Rubi.C4.S4_1_12.Stated
-public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Statements
+import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section
 noncomputable section

@@ -1,9 +1,10 @@
 module
 
 public import OSR.Rubi.C1.S1_1_2_3.Stated
-public import OSR.Toolkit.SquareRootSubstitution
-public import OSR.Toolkit.SubstitutionDomain
-public import OSR.Toolkit.ReciprocalPowers
+public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.SquareRootCalc
+import OSR.Toolkit.ReciprocalPowers
+import OSR.Toolkit.SquareRootSubstitution
 
 @[expose] public section
 

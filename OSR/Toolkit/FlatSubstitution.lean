@@ -1,6 +1,9 @@
 module
 
-public import OSR.Toolkit.LocalSubstitution
+public import OSR.Toolkit.LinearCombination
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.InverseTangentSubstitution
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 

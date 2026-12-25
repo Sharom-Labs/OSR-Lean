@@ -1,8 +1,10 @@
 module
 
-public import OSR.Rubi.C7.S7_3_2.Proofs3
-public import OSR.Toolkit.LogAbs
-public import OSR.Toolkit.MathlibImports
+public import OSR.Rubi.C7.S7_3_2.Stated3
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.C7.S7_3_2.Proofs3
+import OSR.Toolkit.BranchCuts
+import OSR.Toolkit.LogAbs
 
 @[expose] public section
 noncomputable section

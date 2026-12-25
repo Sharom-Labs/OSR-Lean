@@ -1,10 +1,9 @@
 module
 
 public import OSR.Rubi.C3.S3_2_2.Stated2
-public import OSR.Toolkit.LogarithmRatios
-public import OSR.Toolkit.PowerWeight
 public import OSR.Toolkit.LinearCombinationPolynomials
-public import OSR.Toolkit.LinearCombinationNear
+import OSR.Toolkit.LogarithmRatios
+import OSR.Toolkit.PowerWeight
 
 @[expose] public section
 noncomputable section

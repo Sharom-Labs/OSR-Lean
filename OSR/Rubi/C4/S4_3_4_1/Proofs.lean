@@ -1,33 +1,19 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.FractionalPower.Semantics
-public import OSR.FractionalPower.Toolkit
-public import OSR.IntegrationFindings
-public import OSR.IntegrationNum1.Provenance
-public import OSR.Interp
-public import OSR.Registry
-public import OSR.Rewrite
-public import OSR.Rubi.C4.S4.Lemmas
-public import OSR.Rubi.C4.S4_3.Lemmas
 public import OSR.Rubi.C4.S4_3_4_1.Stated
-public import OSR.Rule
-public import OSR.SymDeriv
-public import OSR.Toolkit.ComplexSquareRoots
-public import OSR.Toolkit.General
-public import OSR.Toolkit.IntegerLiterals
-public import OSR.Toolkit.IntegerPowers
-public import OSR.Toolkit.LogarithmProducts
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.Sine
-public import OSR.Toolkit.Statements
-public import OSR.Toolkit.Tangent
-public import OSR.Toolkit.TrigReduction
-public import OSR.Toolkit.Trigonometric
-public import OSR.Toolkit.TrigonometricValues
-public import OSR.Toolkit.WeakerConditions
+public import OSR.Toolkit.ReductionFormula
+import Mathlib.Data.String.Basic
+import Mathlib.Tactic.Linter.Style
+import OSR.IntegrationFindings
+import OSR.Rubi.C4.S4_3.Lemmas
+import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.LogarithmProducts
+import OSR.Toolkit.Sine
+import OSR.Toolkit.Tangent
+import OSR.Toolkit.Trigonometric
+import OSR.Toolkit.TrigonometricValues
+import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
 noncomputable section

@@ -1,9 +1,12 @@
 module
 
 public import OSR.Rubi.C1.S1_2_4_1.StatedMonomialRoots
-public import OSR.Toolkit.NestedAbsolutePowers
-public import OSR.Toolkit.TrigReduction
-public import OSR.Toolkit.LinearCombinationNear
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import OSR.Toolkit.AbsoluteFactors
+import OSR.Toolkit.ExcludedPoints
+import OSR.Toolkit.LinearCombinationNear
+import OSR.Toolkit.RealRootSigns
+import OSR.Toolkit.TrigReduction
 
 @[expose] public section
 

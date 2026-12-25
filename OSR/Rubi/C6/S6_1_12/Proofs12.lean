@@ -1,18 +1,20 @@
 module
 
-public import OSR.Rubi.C6.S6_1_12.Proofs1
-public import OSR.Rubi.C6.S6_1_12.Proofs2
-public import OSR.Rubi.C6.S6_1_12.Proofs5
-public import OSR.Rubi.C6.S6_1_12.Proofs10
+public import OSR.Rubi.C6.S6_1_12.Stated
+public import OSR.Rubi.C6.S6_1_12.Stated2
+public import OSR.Rubi.C6.S6_1_12.Stated4
 public import OSR.Rubi.C6.S6_1_12.Stated6
-public import OSR.Toolkit.BranchCutLogarithm
-public import OSR.Toolkit.BranchCutShapes
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.MonomialPower
-public import OSR.Toolkit.PowerWeight
 public import OSR.Toolkit.ReciprocalSubstitution
 public import OSR.Toolkit.RootSubstitution
-public import OSR.Toolkit.TanCarry
+import Mathlib.Data.String.Basic
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.C8.S8_5.Lemmas
+import OSR.Toolkit.BranchCutLogarithm
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.PowerSubstitution
+import OSR.Toolkit.PowerWeight
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

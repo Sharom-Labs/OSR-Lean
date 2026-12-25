@@ -1,10 +1,7 @@
 module
 
-public import OSR.FractionalPower.InverseFunctions
-public import OSR.FractionalPower.WithExt
-public import OSR.Heads.Erf
 public import OSR.Heads.Erfi
-public import OSR.Toolkit.SquareRootCalc
+import OSR.Toolkit.SquareRootCalc
 
 @[expose] public section
 

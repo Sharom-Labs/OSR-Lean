@@ -1,9 +1,9 @@
 module
 
+public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.C5.S5_1_5.Stated4
-public import OSR.Toolkit.InverseSine
-public import OSR.Toolkit.InverseTrigonometric
-public import OSR.Toolkit.MathlibImports
+import OSR.Toolkit.PowersOfSquares
 
 @[expose] public section
 noncomputable section

@@ -1,12 +1,11 @@
 module
 
-public import OSR.Calculus
-public import OSR.Expr
-public import OSR.Registry
 public import OSR.Rubi.C1.S1_2_1_1.Stated2
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.QuadraticRoot
-public import OSR.Toolkit.LawsWithHeads
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.GeneralRoot
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.QuadraticRoot
+import OSR.Toolkit.RootLeaves
 
 @[expose] public section
 noncomputable section

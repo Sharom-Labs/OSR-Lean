@@ -2,7 +2,10 @@ module
 
 public import OSR.Rubi.C7.S7_3_4.Stated
 public import OSR.Toolkit.ArctanhValues
-public import OSR.Toolkit.PowersOfSquares
+public import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.InverseSecantSubstitution
+import OSR.Toolkit.PowersOfSquares
+import OSR.Toolkit.ReciprocalQuadratic
 
 @[expose] public section
 noncomputable section

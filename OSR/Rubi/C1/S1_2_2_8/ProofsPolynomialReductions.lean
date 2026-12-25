@@ -1,14 +1,12 @@
 module
 
 public import OSR.Rubi.C1.S1_2_2_8.Stated2
-public import OSR.Toolkit.ConstantRemainder
-public import OSR.Toolkit.ExcludedPoints
-public import OSR.Toolkit.LawsWithHeads
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.PolynomialCoefficients
-public import OSR.Toolkit.PolynomialEvenDivision
-public import OSR.Toolkit.PolynomialReduction
-public import OSR.Toolkit.ReductionScale
+public import OSR.Toolkit.LinearCombinationPolynomials
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.PolynomialCoefficients
+import OSR.Toolkit.PolynomialReduction
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 noncomputable section

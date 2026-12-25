@@ -1,7 +1,8 @@
 module
 
-public import OSR.Rubi.C3.S3_2_2.Proofs5
-public import OSR.Toolkit.MathlibImports
+public import OSR.Rubi.C3.S3_2_2.Stated3
+import OSR.Rubi.C3.S3_2_2.Proofs5
+import OSR.Toolkit.LogarithmFactor
 
 @[expose] public section
 noncomputable section

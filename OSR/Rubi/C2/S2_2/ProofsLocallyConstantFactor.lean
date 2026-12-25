@@ -1,8 +1,11 @@
 module
 
 public import OSR.Rubi.C2.S2_2.Stated2
-public import OSR.Toolkit.LocallyConstantSquares
-public import OSR.Toolkit.ReductionExponent
+public import OSR.Toolkit.ExponentialBase
+public import OSR.Toolkit.LinearCombination
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.LocallyConstantSlope
+import OSR.Toolkit.ReductionExponent
 
 @[expose] public section
 

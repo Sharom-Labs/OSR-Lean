@@ -1,12 +1,8 @@
 module
 
-public import OSR.FractionalPower.Functions
-public import OSR.FractionalPower.RealCounterexample
-public import OSR.FractionalPower.Semantics
 public import OSR.Interp
-public import OSR.Rubi.Stated.Common
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.TrinomialProducts
+import OSR.FractionalPower.RealCounterexample
+import OSR.Toolkit.TrinomialProducts
 
 @[expose] public section
 noncomputable section

@@ -1,10 +1,11 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Rubi.C9.S9_3.Stated6
-public import OSR.Toolkit.EulerSubstitutions
-public import OSR.Toolkit.MathlibImports
-public import OSR.Toolkit.ReductionScale
+public import OSR.Toolkit.ReductionFormula
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.EulerSubstitutions
+import OSR.Toolkit.InverseTangentSubstitution
+import OSR.Toolkit.ReductionScale
 
 @[expose] public section
 noncomputable section

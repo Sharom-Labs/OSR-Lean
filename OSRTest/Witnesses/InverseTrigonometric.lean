@@ -1,8 +1,7 @@
 module
 
-public import Mathlib.Analysis.Real.Pi.Bounds
-public import OSR.IntegrationFindings
-public import OSR.Toolkit.MathlibImports
+public import OSR.Calculus
+import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 noncomputable section

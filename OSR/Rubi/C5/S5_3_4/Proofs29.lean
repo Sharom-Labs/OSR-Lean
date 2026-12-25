@@ -1,10 +1,14 @@
 module
 
-public import OSR.Rubi.C5.S5_3_4.Proofs18
+public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.C5.S5_3_4.Stated
 public import OSR.Rubi.C5.S5_3_4.Stated2
-public import OSR.Toolkit.CutResultLaws
-public import OSR.Toolkit.InverseTangentValues
+public import OSR.Toolkit.LinearCombination
+import OSR.Rubi.C5.S5_3_4.Proofs18
+import OSR.Toolkit.CutResultLaws
+import OSR.Toolkit.Nonconstant
+import OSR.Toolkit.SharedIntegrals
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section

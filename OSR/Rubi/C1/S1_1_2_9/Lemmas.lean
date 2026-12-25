@@ -1,8 +1,7 @@
 module
 
-public import OSR.FractionalPower.Functions
-public import OSR.Rubi.Stated.Common
-public import OSR.Toolkit.MathlibImports
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import OSR.Core.FractionalEntry
 
 @[expose] public section
 noncomputable section

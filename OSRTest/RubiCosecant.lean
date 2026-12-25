@@ -1,8 +1,7 @@
 module
 
+public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-public import Mathlib.Analysis.Real.Sqrt
 
 /-! The pinned RUBI 4.5.2.1 source line 51 (OSR ID 47) uses cosines in the
 residual integral. Specialize a=b=c=d=f=m=1, e=0, p=2 and n=1/2 over ℝ.

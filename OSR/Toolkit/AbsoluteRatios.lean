@@ -1,7 +1,9 @@
 module
 
-public import OSR.Toolkit.AbsoluteFactors
-public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.ReductionFormula
+import Mathlib.Tactic.Linter.Style
+import OSR.Toolkit.AbsoluteFactors
+import OSR.Toolkit.ConstantFactor
 
 @[expose] public section
 

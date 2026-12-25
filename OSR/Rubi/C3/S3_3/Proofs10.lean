@@ -1,11 +1,13 @@
 module
 
 public import OSR.Rubi.C3.S3_3.Stated3
-public import OSR.Toolkit.BranchCutResult
-public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.BranchCutLogarithm
 public import OSR.Toolkit.PolyLog
-public import OSR.Toolkit.PowerSubstitution
-public import OSR.Toolkit.BranchCutPolyLog
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.BranchCutPolyLog
+import OSR.Toolkit.BranchCutResult
+import OSR.Toolkit.PowerSubstitution
 
 @[expose] public section
 noncomputable section

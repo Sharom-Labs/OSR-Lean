@@ -1,7 +1,10 @@
 module
 
-public import OSR.Toolkit.MonomialTower
-public import OSR.Toolkit.ExponentialRules
+public import OSR.FractionalPower.Semantics
+import Mathlib.Analysis.Calculus.Deriv.Abs
+import OSR.Toolkit.ExponentialRules
+import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.MonomialTower
 
 @[expose] public section
 

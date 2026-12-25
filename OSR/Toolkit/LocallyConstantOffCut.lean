@@ -1,7 +1,7 @@
 module
 
-public import OSR.Toolkit.LocallyConstantScale
 public import OSR.Toolkit.BranchCutShapes
+public import OSR.Toolkit.LocallyConstantScale
 
 @[expose] public section
 

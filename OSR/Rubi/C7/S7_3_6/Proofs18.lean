@@ -1,10 +1,12 @@
 module
 
 public import OSR.Rubi.C7.S7_3_6.StatedLocallyConstantFactor
-public import OSR.Toolkit.ConjugatePowers
+public import OSR.Toolkit.LinearCombinationFunctions
 public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LocallyConstantMonomials
-public import OSR.Toolkit.LocallyConstantSquares
+public import OSR.Toolkit.PowerIdentities
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.ConjugatePowers
+import OSR.Toolkit.LocallyConstantMonomials
 
 @[expose] public section
 

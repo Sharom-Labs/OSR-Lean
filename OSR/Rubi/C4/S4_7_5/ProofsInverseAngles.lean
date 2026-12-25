@@ -2,13 +2,8 @@ module
 
 public import OSR.Rubi.C4.S4_7_5.StatedInverseAngles
 public import OSR.Toolkit.InverseAngles
-public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.LocallyConstantSlope
-public import OSR.Toolkit.LocallyConstantSubstitution
-public import OSR.Toolkit.LocallyConstantTrigonometric
-public import OSR.Toolkit.Statements
-public import OSR.Toolkit.SubstitutionOpenMap
-public import OSR.Toolkit.VariesTrigonometricSquares
+import OSR.Toolkit.LocallyConstantSubstitution
+import OSR.Toolkit.VariesTrigonometricSquares
 
 @[expose] public section
 

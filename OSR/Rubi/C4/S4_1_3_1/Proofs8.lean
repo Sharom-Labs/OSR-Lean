@@ -1,9 +1,11 @@
 module
 
-public import OSR.Rubi.C4.S4_1_3_1.Proofs6
 public import OSR.Rubi.C4.S4_1_3_1.Stated4
-public import OSR.Toolkit.EllipticPiComplex
-public import OSR.Toolkit.MathlibImports
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.Stated.Common
+import OSR.Toolkit.EllipticPiComplex
+import OSR.Toolkit.SlitRoots
+
 @[expose] public section
 noncomputable section
 
