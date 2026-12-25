@@ -1179,18 +1179,8 @@ def rule7 : CRule where
   independent := ["a", "b", "e", "f", "m", "c", "d", "n"]
   conditions := [.eq (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.var "a") (.var "d"))) (.int 0),
     .eq (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0),
-    .int (.app2 .add (.var "m") (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1))))),
-    .gt (.app2 .add (.var "m") (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1))))) (.int 0),
-    .ge (.var "n") (.int (-1)),
-    .or (.or (.nint (.app2 .add (.var "n") (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1)))))) (.ge (.int 0) (.app2 .add (.var "n") (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1))))))) (.ge (.var "n") (.var "m")),
-    .or (.or (.nint (.app2 .add (.var "m") (.var "n"))) (.ge (.app2 .add (.var "m") (.var "n")) (.int 0))) (.ge (.int 0) (.app2 .add (.app2 .add (.app2 .mul (.int 2) (.var "m")) (.var "n")) (.int 1))),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "f") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "n") (.int 0)]
+    .ne (.app2 .add (.var "m") (.var "n")) (.int 0),
+    .ne (.var "f") (.int 0)]
   priority := 203943
   description := "RUBI 4.1.2.1 #7"
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:7" "4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n.m#7"

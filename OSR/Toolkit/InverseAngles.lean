@@ -1,0 +1,251 @@
+module
+
+public import OSR.FractionalPower.WithExt
+public import OSR.Toolkit.BranchCutLogarithm
+public import OSR.Toolkit.LocallyConstantSubstitution
+public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.ReductionDerivative
+
+@[expose] public section
+
+/-!
+# Multiples of `arctan(tan u)`, `arccos(cos u)`, and `arcsin(sin u)`
+
+`arctan(tan u)` is `u` plus a multiple of `π`. So the sine and the cosine of an even multiple of it are
+those of the same multiple of `u`, and those of an odd multiple have one common sign.  In the same way for
+`arccos(cos u) = ± u + 2 k π` and `arcsin(sin u)`, where the square root of `1 - cos(u)²` has the same sign.
+-/
+
+namespace OSR.Toolkit
+
+open OSR OSR.Calculus OSR.FractionalPower Filter Topology
+
+/-- Multiples of `arctan(tan u)`. -/
+structure ArctanAngle {𝕜 : Type} [Field 𝕜] (I : Interp 𝕜) : Prop where
+  defined : ∀ u, I.cos u ≠ 0 → I.arctanDefined (I.tan u)
+  even : ∀ u, I.cos u ≠ 0 → ∀ j : ℤ, I.sin (2 * j * I.arctan (I.tan u)) = I.sin (2 * j * u) ∧
+    I.cos (2 * j * I.arctan (I.tan u)) = I.cos (2 * j * u)
+  odd : ∀ u, I.cos u ≠ 0 → ∃ σ : 𝕜, σ ^ 2 = 1 ∧ ∀ j : ℤ,
+    I.sin ((2 * j + 1) * I.arctan (I.tan u)) = σ * I.sin ((2 * j + 1) * u) ∧
+    I.cos ((2 * j + 1) * I.arctan (I.tan u)) = σ * I.cos ((2 * j + 1) * u)
+
+/-- Multiples of `arccos(cos u)` and `arcsin(sin u)`, where the square root has a value. -/
+structure ArcsinAngle {𝕜 : Type} [Field 𝕜] (I : Interp 𝕜) : Prop where
+  arccos : ∀ u, I.rootDefined (1 - I.cos u ^ 2) 2 → 1 - I.cos u ^ 2 ≠ 0 → I.fnDefined .arccos (I.cos u) ∧
+    ∃ σ : 𝕜, σ ^ 2 = 1 ∧ I.root (1 - I.cos u ^ 2) 2 = σ * I.sin u ∧
+      ∀ j : ℤ, I.sin (j * I.fn .arccos (I.cos u)) = σ * I.sin (j * u)
+  arcsin : ∀ u, I.rootDefined (1 - I.sin u ^ 2) 2 → 1 - I.sin u ^ 2 ≠ 0 → I.fnDefined .arcsin (I.sin u) ∧
+    ∃ σ : 𝕜, σ ^ 2 = 1 ∧ I.root (1 - I.sin u ^ 2) 2 = σ * I.cos u ∧
+      ∀ j : ℤ, I.sin (2 * j * I.fn .arcsin (I.sin u)) = σ * I.sin (2 * j * u) ∧
+        I.cos ((2 * j + 1) * I.fn .arcsin (I.sin u)) = σ * I.cos ((2 * j + 1) * u)
+
+section real
+
+theorem arctan_tan_real (u : ℝ) (h : Real.cos u ≠ 0) : ∃ k : ℤ, Real.arctan (Real.tan u) = u + k * Real.pi := by
+  have h1 : Real.tan (Real.arctan (Real.tan u)) = Real.tan u := Real.tan_arctan _
+  have h2 : Real.cos (Real.arctan (Real.tan u)) ≠ 0 := (Real.cos_arctan_pos _).ne'
+  have h3 : Real.sin (Real.arctan (Real.tan u) - u) = 0 := by
+    have h4 := Real.tan_mul_cos h2
+    have h5 := Real.tan_mul_cos h
+    rw [h1] at h4
+    rw [Real.sin_sub]
+    linear_combination -Real.cos u * h4 + Real.cos (Real.arctan (Real.tan u)) * h5
+  obtain ⟨k, hk⟩ := Real.sin_eq_zero_iff.1 h3
+  exact ⟨k, by linear_combination -hk⟩
+
+theorem ArctanAngle.realWith (E : Ext ℝ) : ArctanAngle (Interp.real.withExt E) where
+  defined _ _ := trivial
+  even u h j := by
+    obtain ⟨k, hk⟩ := arctan_tan_real u h
+    change Real.sin (2 * j * Real.arctan (Real.tan u)) = Real.sin _ ∧ Real.cos (2 * j * Real.arctan (Real.tan u)) = Real.cos _
+    rw [hk, show 2 * (j : ℝ) * (u + k * Real.pi) = 2 * j * u + ((j * k : ℤ) : ℝ) * (2 * Real.pi) by push_cast; ring]
+    exact ⟨Real.sin_add_int_mul_two_pi _ _, Real.cos_add_int_mul_two_pi _ _⟩
+  odd u h := by
+    obtain ⟨k, hk⟩ := arctan_tan_real u h
+    refine ⟨(-1) ^ k, by rw [← zpow_natCast, ← zpow_mul, mul_comm, zpow_mul]; norm_num, fun j => ?_⟩
+    change Real.sin ((2 * j + 1) * Real.arctan (Real.tan u)) = _ * Real.sin _ ∧
+      Real.cos ((2 * j + 1) * Real.arctan (Real.tan u)) = _ * Real.cos _
+    rw [hk, show (2 * (j : ℝ) + 1) * (u + k * Real.pi) = (2 * j + 1) * u + k * Real.pi +
+      ((j * k : ℤ) : ℝ) * (2 * Real.pi) by push_cast; ring]
+    exact ⟨(Real.sin_add_int_mul_two_pi _ _).trans (Real.sin_add_int_mul_pi _ _),
+      (Real.cos_add_int_mul_two_pi _ _).trans (Real.cos_add_int_mul_pi _ _)⟩
+
+theorem ArcsinAngle.realWith (E : Ext ℝ) : ArcsinAngle (Interp.real.withExt E) where
+  arccos u _ _ := by
+    refine ⟨⟨Real.neg_one_le_cos u, Real.cos_le_one u⟩, ?_⟩
+    change ∃ σ : ℝ, σ ^ 2 = 1 ∧ Real.sqrt (1 - Real.cos u ^ 2) = σ * Real.sin u ∧
+      ∀ j : ℤ, Real.sin (j * Real.arccos (Real.cos u)) = σ * Real.sin (j * u)
+    have h1 := Real.cos_arccos (Real.neg_one_le_cos u) (Real.cos_le_one u)
+    have h2 := Real.sin_arccos (Real.cos u)
+    obtain ⟨k, hk | hk⟩ := Real.cos_eq_cos_iff.1 h1.symm
+    · refine ⟨1, one_pow 2, ?_, fun j => ?_⟩
+      · rw [← h2, hk, show 2 * (k : ℝ) * Real.pi + u = u + k * (2 * Real.pi) by ring,
+          Real.sin_add_int_mul_two_pi, one_mul]
+      · rw [hk, show (j : ℝ) * (2 * k * Real.pi + u) = j * u + ((j * k : ℤ) : ℝ) * (2 * Real.pi) by
+          push_cast; ring, Real.sin_add_int_mul_two_pi, one_mul]
+    · refine ⟨-1, by norm_num, ?_, fun j => ?_⟩
+      · rw [← h2, hk, show 2 * (k : ℝ) * Real.pi - u = -u + k * (2 * Real.pi) by ring,
+          Real.sin_add_int_mul_two_pi, Real.sin_neg, neg_one_mul]
+      · rw [hk, show (j : ℝ) * (2 * k * Real.pi - u) = -(j * u) + ((j * k : ℤ) : ℝ) * (2 * Real.pi) by
+          push_cast; ring, Real.sin_add_int_mul_two_pi, Real.sin_neg, neg_one_mul]
+  arcsin u _ _ := by
+    refine ⟨⟨Real.neg_one_le_sin u, Real.sin_le_one u⟩, ?_⟩
+    change ∃ σ : ℝ, σ ^ 2 = 1 ∧ Real.sqrt (1 - Real.sin u ^ 2) = σ * Real.cos u ∧
+      ∀ j : ℤ, Real.sin (2 * j * Real.arcsin (Real.sin u)) = σ * Real.sin (2 * j * u) ∧
+        Real.cos ((2 * j + 1) * Real.arcsin (Real.sin u)) = σ * Real.cos ((2 * j + 1) * u)
+    have h1 := Real.sin_arcsin (Real.neg_one_le_sin u) (Real.sin_le_one u)
+    have h2 := Real.cos_arcsin (Real.sin u)
+    obtain ⟨k, hk | hk⟩ := Real.sin_eq_sin_iff.1 h1.symm
+    · refine ⟨1, one_pow 2, ?_, fun j => ⟨?_, ?_⟩⟩
+      · rw [← h2, hk, show 2 * (k : ℝ) * Real.pi + u = u + k * (2 * Real.pi) by ring,
+          Real.cos_add_int_mul_two_pi, one_mul]
+      · rw [hk, show 2 * (j : ℝ) * (2 * k * Real.pi + u) = 2 * j * u + ((2 * j * k : ℤ) : ℝ) * (2 * Real.pi) by
+          push_cast; ring, Real.sin_add_int_mul_two_pi, one_mul]
+      · rw [hk, show (2 * (j : ℝ) + 1) * (2 * k * Real.pi + u) = (2 * j + 1) * u +
+          (((2 * j + 1) * k : ℤ) : ℝ) * (2 * Real.pi) by push_cast; ring, Real.cos_add_int_mul_two_pi, one_mul]
+    · refine ⟨-1, by norm_num, ?_, fun j => ⟨?_, ?_⟩⟩
+      · rw [← h2, hk, show (2 * (k : ℝ) + 1) * Real.pi - u = Real.pi - u + k * (2 * Real.pi) by ring,
+          Real.cos_add_int_mul_two_pi, Real.cos_pi_sub, neg_one_mul]
+      · rw [hk, show 2 * (j : ℝ) * ((2 * k + 1) * Real.pi - u) = -(2 * j * u) +
+          ((j * (2 * k + 1) : ℤ) : ℝ) * (2 * Real.pi) by push_cast; ring, Real.sin_add_int_mul_two_pi,
+          Real.sin_neg, neg_one_mul]
+      · rw [hk, show (2 * (j : ℝ) + 1) * ((2 * k + 1) * Real.pi - u) = Real.pi - (2 * j + 1) * u +
+          ((2 * j * k + j + k : ℤ) : ℝ) * (2 * Real.pi) by push_cast; ring, Real.cos_add_int_mul_two_pi,
+          Real.cos_pi_sub, neg_one_mul]
+
+end real
+
+section complex
+
+theorem tan_ne_I (u : ℂ) (h : Complex.cos u ≠ 0) : Complex.tan u ≠ Complex.I ∧ Complex.tan u ≠ -Complex.I := by
+  have h1 := Complex.sin_sq_add_cos_sq u
+  have h2 : 1 + Complex.tan u ^ 2 ≠ 0 := by
+    rw [Complex.tan_eq_sin_div_cos]
+    intro h3
+    field_simp at h3
+    exact one_ne_zero (h1.symm.trans (by linear_combination h3))
+  constructor <;> intro h3 <;> rw [h3] at h2 <;> simp at h2
+
+theorem cos_arctan_ne {z : ℂ} (h1 : z ≠ Complex.I) (h2 : z ≠ -Complex.I) : Complex.cos (Complex.arctan z) ≠ 0 := by
+  intro h
+  have h3 := Complex.tan_arctan h1 h2
+  rw [Complex.tan_eq_sin_div_cos, h, div_zero] at h3
+  rw [← h3] at h
+  simp [Complex.arctan] at h
+
+theorem cos_arcsin_complex (z : ℂ) : Complex.cos (FnC.arcsin z) = FnC.sqrt (1 - z ^ 2) := by
+  have h1 : FnC.sqrt (1 - z ^ 2) ^ 2 = 1 - z ^ 2 := by
+    rw [FnC.sqrt, ← Complex.cpow_nat_mul]
+    norm_num
+  have h2 : (Complex.I * z + FnC.sqrt (1 - z ^ 2)) * (-(Complex.I * z) + FnC.sqrt (1 - z ^ 2)) = 1 := by
+    linear_combination h1 - z ^ 2 * Complex.I_sq
+  have h3 := left_ne_zero_of_mul_eq_one h2
+  have h4 : FnC.arcsin z * Complex.I = Complex.log (Complex.I * z + FnC.sqrt (1 - z ^ 2)) := by
+    rw [FnC.arcsin]
+    linear_combination -Complex.log (Complex.I * z + FnC.sqrt (1 - z ^ 2)) * Complex.I_sq
+  rw [Complex.cos, neg_mul, Complex.exp_neg, h4, Complex.exp_log h3, inv_eq_of_mul_eq_one_right h2]
+  ring
+
+theorem cos_arccos_complex (z : ℂ) : Complex.cos (FnC.arccos z) = z := by
+  rw [FnC.arccos, Complex.cos_pi_div_two_sub, sin_arcsin]
+
+theorem sin_arccos_complex (z : ℂ) : Complex.sin (FnC.arccos z) = FnC.sqrt (1 - z ^ 2) := by
+  rw [FnC.arccos, Complex.sin_pi_div_two_sub, cos_arcsin_complex]
+
+theorem arctan_tan_complex (u : ℂ) (h : Complex.cos u ≠ 0) : ∃ k : ℤ, Complex.arctan (Complex.tan u) = u + k * (Real.pi : ℂ) := by
+  have hu := tan_ne_I u h
+  have h1 := Complex.tan_arctan hu.1 hu.2
+  have h2 := cos_arctan_ne hu.1 hu.2
+  have h3 : Complex.sin (Complex.arctan (Complex.tan u) - u) = 0 := by
+    have h4 := Complex.tan_mul_cos h2
+    have h5 := Complex.tan_mul_cos h
+    rw [h1] at h4
+    rw [Complex.sin_sub]
+    linear_combination -Complex.cos u * h4 + Complex.cos (Complex.arctan (Complex.tan u)) * h5
+  obtain ⟨k, hk⟩ := Complex.sin_eq_zero_iff.1 h3
+  exact ⟨k, by linear_combination hk⟩
+
+theorem ArctanAngle.complexWith (E : Ext ℂ) : ArctanAngle (Interp.complex.withExt E) where
+  defined u h := tan_ne_I u h
+  even u h j := by
+    obtain ⟨k, hk⟩ := arctan_tan_complex u h
+    change Complex.sin (2 * j * Complex.arctan (Complex.tan u)) = Complex.sin _ ∧ Complex.cos (2 * j * Complex.arctan (Complex.tan u)) = Complex.cos _
+    rw [hk, show 2 * (j : ℂ) * (u + k * (Real.pi : ℂ)) = 2 * j * u + ((j * k : ℤ) : ℂ) * (2 * (Real.pi : ℂ)) by push_cast; ring]
+    exact ⟨Complex.sin_add_int_mul_two_pi _ _, Complex.cos_add_int_mul_two_pi _ _⟩
+  odd u h := by
+    obtain ⟨k, hk⟩ := arctan_tan_complex u h
+    refine ⟨(-1) ^ k, by rw [← zpow_natCast, ← zpow_mul, mul_comm, zpow_mul]; norm_num, fun j => ?_⟩
+    change Complex.sin ((2 * j + 1) * Complex.arctan (Complex.tan u)) = _ * Complex.sin _ ∧
+      Complex.cos ((2 * j + 1) * Complex.arctan (Complex.tan u)) = _ * Complex.cos _
+    rw [hk, show (2 * (j : ℂ) + 1) * (u + k * (Real.pi : ℂ)) = (2 * j + 1) * u + k * (Real.pi : ℂ) +
+      ((j * k : ℤ) : ℂ) * (2 * (Real.pi : ℂ)) by push_cast; ring]
+    exact ⟨(Complex.sin_add_int_mul_two_pi _ _).trans (by rw [Complex.sin_antiperiodic.add_int_mul_eq, Int.cast_negOnePow]),
+      (Complex.cos_add_int_mul_two_pi _ _).trans (by rw [Complex.cos_antiperiodic.add_int_mul_eq, Int.cast_negOnePow])⟩
+
+theorem ArcsinAngle.complexWith (E : Ext ℂ) : ArcsinAngle (Interp.complex.withExt E) where
+  arccos u hr h0 := by
+    refine ⟨hr.2.resolve_right h0, ?_⟩
+    change ∃ σ : ℂ, σ ^ 2 = 1 ∧ FnC.sqrt (1 - Complex.cos u ^ 2) = σ * Complex.sin u ∧
+      ∀ j : ℤ, Complex.sin (j * FnC.arccos (Complex.cos u)) = σ * Complex.sin (j * u)
+    have h1 := cos_arccos_complex (Complex.cos u)
+    have h2 := sin_arccos_complex (Complex.cos u)
+    obtain ⟨k, hk | hk⟩ := Complex.cos_eq_cos_iff.1 h1.symm
+    · refine ⟨1, one_pow 2, ?_, fun j => ?_⟩
+      · rw [← h2, hk, show 2 * (k : ℂ) * (Real.pi : ℂ) + u = u + k * (2 * (Real.pi : ℂ)) by ring,
+          Complex.sin_add_int_mul_two_pi, one_mul]
+      · rw [hk, show (j : ℂ) * (2 * k * (Real.pi : ℂ) + u) = j * u + ((j * k : ℤ) : ℂ) * (2 * (Real.pi : ℂ)) by
+          push_cast; ring, Complex.sin_add_int_mul_two_pi, one_mul]
+    · refine ⟨-1, by norm_num, ?_, fun j => ?_⟩
+      · rw [← h2, hk, show 2 * (k : ℂ) * (Real.pi : ℂ) - u = -u + k * (2 * (Real.pi : ℂ)) by ring,
+          Complex.sin_add_int_mul_two_pi, Complex.sin_neg, neg_one_mul]
+      · rw [hk, show (j : ℂ) * (2 * k * (Real.pi : ℂ) - u) = -(j * u) + ((j * k : ℤ) : ℂ) * (2 * (Real.pi : ℂ)) by
+          push_cast; ring, Complex.sin_add_int_mul_two_pi, Complex.sin_neg, neg_one_mul]
+  arcsin u hr h0 := by
+    refine ⟨hr.2.resolve_right h0, ?_⟩
+    change ∃ σ : ℂ, σ ^ 2 = 1 ∧ FnC.sqrt (1 - Complex.sin u ^ 2) = σ * Complex.cos u ∧
+      ∀ j : ℤ, Complex.sin (2 * j * FnC.arcsin (Complex.sin u)) = σ * Complex.sin (2 * j * u) ∧
+        Complex.cos ((2 * j + 1) * FnC.arcsin (Complex.sin u)) = σ * Complex.cos ((2 * j + 1) * u)
+    have h1 := sin_arcsin (Complex.sin u)
+    have h2 := cos_arcsin_complex (Complex.sin u)
+    obtain ⟨k, hk | hk⟩ := Complex.sin_eq_sin_iff.1 h1.symm
+    · refine ⟨1, one_pow 2, ?_, fun j => ⟨?_, ?_⟩⟩
+      · rw [← h2, hk, show 2 * (k : ℂ) * (Real.pi : ℂ) + u = u + k * (2 * (Real.pi : ℂ)) by ring,
+          Complex.cos_add_int_mul_two_pi, one_mul]
+      · rw [hk, show 2 * (j : ℂ) * (2 * k * (Real.pi : ℂ) + u) = 2 * j * u + ((2 * j * k : ℤ) : ℂ) * (2 * (Real.pi : ℂ)) by
+          push_cast; ring, Complex.sin_add_int_mul_two_pi, one_mul]
+      · rw [hk, show (2 * (j : ℂ) + 1) * (2 * k * (Real.pi : ℂ) + u) = (2 * j + 1) * u +
+          (((2 * j + 1) * k : ℤ) : ℂ) * (2 * (Real.pi : ℂ)) by push_cast; ring, Complex.cos_add_int_mul_two_pi, one_mul]
+    · refine ⟨-1, by norm_num, ?_, fun j => ⟨?_, ?_⟩⟩
+      · rw [← h2, hk, show (2 * (k : ℂ) + 1) * (Real.pi : ℂ) - u = (Real.pi : ℂ) - u + k * (2 * (Real.pi : ℂ)) by ring,
+          Complex.cos_add_int_mul_two_pi, Complex.cos_pi_sub, neg_one_mul]
+      · rw [hk, show 2 * (j : ℂ) * ((2 * k + 1) * (Real.pi : ℂ) - u) = -(2 * j * u) +
+          ((j * (2 * k + 1) : ℤ) : ℂ) * (2 * (Real.pi : ℂ)) by push_cast; ring, Complex.sin_add_int_mul_two_pi,
+          Complex.sin_neg, neg_one_mul]
+      · rw [hk, show (2 * (j : ℂ) + 1) * ((2 * k + 1) * (Real.pi : ℂ) - u) = (Real.pi : ℂ) - (2 * j + 1) * u +
+          ((2 * j * k + j + k : ℤ) : ℂ) * (2 * (Real.pi : ℂ)) by push_cast; ring, Complex.cos_add_int_mul_two_pi,
+          Complex.cos_pi_sub, neg_one_mul]
+
+end complex
+
+theorem ArcsinAngle.offLog (E : Ext ℂ) : ArcsinAngle (offLog E) :=
+  let A := ArcsinAngle.complexWith E
+  ⟨A.arccos, A.arcsin⟩
+
+/-- `holdsFX_excluded_subst` with the facts on `arctan(tan u)`, `arccos(cos u)`, and `arcsin(sin u)`. -/
+theorem holdsFX_excluded_angle {hs : List HeadSem} {r : CRule} {p : Expr}
+    (hr : r.shape = .antiderivSubst ∧ r.x = "x" ∧ r.excluded = [p])
+    (h : ∀ {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I}, Laws I P → OpenMaps 𝕜 → ArctanAngle I →
+      ArcsinAngle I → ExcludedIsolatedF I P "x" r.conditions r.body [p] ∧
+        AntiderivSubstHoldsF I P "x" r.conditions (away r.body [p]) r.result r.integrals r.substs) :
+    (Supported HeadSem.real hs → r.offCutReal = [] → CRule.HoldsFX hs r .real) ∧
+      (Supported HeadSem.complex hs → r.offCutComplex = [] → CRule.HoldsFX hs r .complex) := by
+  obtain ⟨h1, h2, h3⟩ := hr
+  refine ⟨fun hsup h4 => ⟨hsup, fun E _ => ?_⟩, fun hsup h4 => ⟨hsup, fun E _ => ?_⟩⟩
+  · rw [h4]
+    simp only [CRule.HoldsOffCutF, CRule.HoldsShapeF, CRule.HoldsShapeOfF, h1, h2, h3]
+    exact h (Laws.realWith E) openMaps_real (.realWith E) (.realWith E)
+  · rw [h4]
+    simp only [CRule.HoldsOffCutF, CRule.HoldsShapeF, CRule.HoldsShapeOfF, h1, h2, h3]
+    exact h (Laws.complexWith E) openMaps_complex (.complexWith E) (.complexWith E)
+
+end OSR.Toolkit
