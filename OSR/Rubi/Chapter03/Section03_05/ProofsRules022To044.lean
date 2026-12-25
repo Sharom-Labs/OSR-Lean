@@ -67,7 +67,8 @@ theorem rubi03_05Rule044FunctionTimesLogOfGammaOfFunctionExpansionPositiveArgume
     have hp := hc _ (List.mem_cons_self)
     simp only [ConditionHoldsWithPowers, evalBodiesAsFunctions, evalBodiesAsFunctionsWithPowers, evalBodies, FieldInterpretation.withHeadInterpretation] at hp
     have hp := (h3 _ _).1 hp.2.2
-    simp [Heads.differByPositiveRealMeaning, eval, evalArguments, Defined, DefinedArguments] at hp
+    simp [Heads.differByPositiveRealMeaning, evalWithPowers, evalArgumentsWithPowers,
+      DefinedWithPowers, DefinedArgumentsWithPowers] at hp
     have hv := hF.mono fun v w => hp v w.2.1.1
     have e : ∀ v, 0 < E.fn "v" [v] → FieldInterpretation.real.ln (Real.Gamma (E.fn "v" [v])) = Heads.realLogGamma (E.fn "v" [v]) :=
       fun v h => (Heads.realLogGamma_eq_log_gamma h).symm

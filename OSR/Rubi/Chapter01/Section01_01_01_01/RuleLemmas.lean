@@ -46,11 +46,11 @@ theorem _root_.OSR.Rubi.rubi01_01_01_01Version4_16Rule002XPowerClosedForm_holds_
   have hDG : ∀ w, Defined I (Function.update env "x" w) rubi01_01_01_01Version4_16Rule002XPowerClosedForm.result ↔
       (k + 1 < 0 → w ≠ 0) := by
     intro w
-    simp [rubi01_01_01_01Version4_16Rule002XPowerClosedForm, Defined, eval, string_m_ne_x, hk1, toInt_neg_one, hm1]
+    simp [rubi01_01_01_01Version4_16Rule002XPowerClosedForm, Defined, eval, exponentPlusOne, string_m_ne_x, hk1, toInt_neg_one, hm1]
   have hE : ∀ w, eval I (Function.update env "x" w) rubi01_01_01_01Version4_16Rule002XPowerClosedForm.result =
       w ^ (k + 1) * (env "m" + 1)⁻¹ := by
     intro w
-    simp [rubi01_01_01_01Version4_16Rule002XPowerClosedForm, eval, string_m_ne_x, hk1, toInt_neg_one]
+    simp [rubi01_01_01_01Version4_16Rule002XPowerClosedForm, eval, exponentPlusOne, string_m_ne_x, hk1, toInt_neg_one]
   have hEF : eval I (Function.update env "x" t) rubi01_01_01_01Version4_16Rule002XPowerClosedForm.body = t ^ k := by
     simp [rubi01_01_01_01Version4_16Rule002XPowerClosedForm, eval, string_m_ne_x, hk]
   have ht := (hD t).1 hF.self_of_nhds

@@ -16,7 +16,8 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation �
 theorem rubi04_07_09Rule070LinearPowerTimesPowerOfLinearInProductOfSinAndCosRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
     ReductionHoldsForAllExponents I P "x" rubi04_07_09Rule070LinearPowerTimesPowerOfLinearInProductOfSinAndCosRewriting.conditions rubi04_07_09Rule070LinearPowerTimesPowerOfLinearInProductOfSinAndCosRewriting.body rubi04_07_09Rule070LinearPowerTimesPowerOfLinearInProductOfSinAndCosRewriting.result rubi04_07_09Rule070LinearPowerTimesPowerOfLinearInProductOfSinAndCosRewriting.integrals := by
   refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
-  simp [rubi04_07_09Rule070LinearPowerTimesPowerOfLinearInProductOfSinAndCosRewriting, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed] at hF ⊢
+  simp [rubi04_07_09Rule070LinearPowerTimesPowerOfLinearInProductOfSinAndCosRewriting, linearCPlusDTimesX,
+    AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed] at hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f,
       env "m" = m, env "n" = n at *
   have e1 : a + b * I.sin (2 * c + 2 * d * x) * 2⁻¹ = a + b * I.sin (c + d * x) * I.cos

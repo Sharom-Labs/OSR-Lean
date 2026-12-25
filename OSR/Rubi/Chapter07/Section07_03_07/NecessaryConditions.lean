@@ -1,6 +1,7 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+import OSR.FractionalPower.LiteralPowers
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules051To072AndUnreleasedRules071To072
 public import OSR.Toolkit.ReadsDerivative
@@ -45,7 +46,8 @@ theorem rubi07_03_07Rule068ArccothOfFunctionReduction_differentiable_condition_n
     (env : String → 𝕜)
     (hsome : DefinedSomewhere I env "x" (.args [(.app1 .arctanh (.pow (.fn "u" (.args [(.var "x")])) (.int (-1))))])) :
     ConditionHoldsWithPowers I P env (.pred ⟨"osr1", "differentiable"⟩ "x" (.args [(.app1 .arctanh (.pow (.fn "u" (.args [(.var "x")])) (.int (-1))))]) (.args [])) := by
-  refine ⟨trivial, hsome, (dd _).2 fun t hN => ?_⟩
+  refine (conditionHoldsWithPowers_pred_iff_of_hasOnlyIntegerLiteralExponents K rfl).2
+    ⟨trivial, hsome, (dd _).2 fun t hN => ?_⟩
   have h1 := (H env (by simp [rubi07_03_07Rule068ArccothOfFunctionReduction]) t (hN.mono fun v hv => by
     simp [rubi07_03_07Rule068ArccothOfFunctionReduction, evalWithPowers, evalArgumentsWithPowers, eval, evalArguments, Defined, DefinedArguments, DefinedArgumentsWithPowers, DefinedWithPowers,
       K.pow_neg_one, (I.toInt?_eq (-1 : 𝕜) (-1)).2 (by simp)] at hv ⊢

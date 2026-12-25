@@ -68,13 +68,13 @@ macro "open_powers " L:term : tactic => `(tactic| (
     | exact Filter.Eventually.of_forall fun _ => trivial
     | exact Filter.Eventually.of_forall fun _ => And.left (And.left (by assumption))
     | (refine Filter.Eventually.and ?_ ?_)
-    | (refine eventually_powDefined $L ?_ (by tauto))
+    | (refine InterpretationLaws.eventually_powDefined $L ?_ (by tauto))
     | assumption
     | (refine ContinuousAt.add ?_ ?_)
     | (refine ContinuousAt.mul ?_ ?_)
     | exact continuousAt_const
     | exact continuousAt_id
-    | (refine pow_continuousAt $L ?_ (by tauto))))
+    | (refine InterpretationLaws.pow_continuousAt $L ?_ (by tauto))))
 
 /-- A rule `∫ F dx = a ∫ H₁ dx + c (∫ H₂ dy)[y = g(x)]`, where only the second integral has a substitution. -/
 theorem InterpretationLaws.substitution_holds_in_second_integral (L : InterpretationLaws I P) {x n₁ n₂ : String} {cs : List Condition} {F G H₁ H₂ g : Expr} (hn : n₁ ≠ n₂)

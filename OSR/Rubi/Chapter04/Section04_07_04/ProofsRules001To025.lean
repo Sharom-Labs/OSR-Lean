@@ -2407,7 +2407,7 @@ theorem rubi04_07_04Rule024CosOverSqrtSinClosedForm_not_holds_complex_integer_ex
     intro c hc
     simp only [rubi04_07_04Rule024CosOverSqrtSinClosedForm, List.mem_cons, List.not_mem_nil, or_false] at hc
     rcases hc with rfl | rfl | rfl | rfl <;>
-      norm_num [rubi04_07_04Rule024CosOverSqrtSinClosedForm.sharedSampleAssignment, Condition.Holds, Defined, eval, FieldInterpretation.complex, intValue?_neg_one_complex]) (thirdQuadrant : ℂ)
+      norm_num [rubi04_07_04Rule024CosOverSqrtSinClosedForm.sharedSampleAssignment, Condition.Holds, Defined, eval, FieldInterpretation.complex, intValue?_neg_one_complex]) (Section04_07_04.thirdQuadrant : ℂ)
     (Section04_07_04.eventually_sin_two_mul_mem_slitPlane.mono fun v hv => by
       have h0 := (EllipticRadicandLaws.complex .none).root_ne_zero ⟨intValue?_two_complex, Or.inl hv⟩ (Complex.slitPlane_ne_zero hv)
       replace h0 : ComplexFunctions.sqrt (Complex.sin (2 * v)) ≠ 0 := h0
@@ -2425,7 +2425,7 @@ theorem rubi04_07_04Rule025SinOverSqrtSinClosedForm_not_holds_complex_integer_ex
     intro c hc
     simp only [rubi04_07_04Rule025SinOverSqrtSinClosedForm, List.mem_cons, List.not_mem_nil, or_false] at hc
     rcases hc with rfl | rfl | rfl | rfl <;>
-      norm_num [rubi04_07_04Rule024CosOverSqrtSinClosedForm.sharedSampleAssignment, Condition.Holds, Defined, eval, FieldInterpretation.complex, intValue?_neg_one_complex]) (thirdQuadrant : ℂ)
+      norm_num [rubi04_07_04Rule024CosOverSqrtSinClosedForm.sharedSampleAssignment, Condition.Holds, Defined, eval, FieldInterpretation.complex, intValue?_neg_one_complex]) (Section04_07_04.thirdQuadrant : ℂ)
     (Section04_07_04.eventually_sin_two_mul_mem_slitPlane.mono fun v hv => by
       have h0 := (EllipticRadicandLaws.complex .none).root_ne_zero ⟨intValue?_two_complex, Or.inl hv⟩ (Complex.slitPlane_ne_zero hv)
       replace h0 : ComplexFunctions.sqrt (Complex.sin (2 * v)) ≠ 0 := h0

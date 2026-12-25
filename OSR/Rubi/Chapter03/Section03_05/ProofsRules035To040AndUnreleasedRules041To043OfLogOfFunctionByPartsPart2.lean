@@ -38,12 +38,13 @@ theorem rubi03_05Rule035LogOfFunctionOverQuadraticByPartsNonconstantFunction_hol
       exact ⟨h_u.mono fun v h => by simp [DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, h],
         (HasNonzeroDerivativeNear.of_not_eventually_const D_u N_u).congr fun v => by simp [evalWithPowers, evalArgumentsWithPowers]⟩)
     fun E hE => by
+      have K := (InterpretationLaws.complex_away_from_log_cut E).pow
       have dd := (differentiableHeadHasItsMeaning_complex (by simp [rubi03_05Rule035LogOfFunctionOverQuadraticByPartsNonconstantFunction.heads]) hE).complex_away_from_log_cut
       refine sharedIntegralReductionHoldsForAllExponents_of_conditions_imp (rubi03_05Rule035LogOfFunctionOverQuadraticByPartsDifferentiableFunction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E) (.ln_off_log E) 
         (derivativeHeadHasItsMeaning_complex (by simp [rubi03_05Rule035LogOfFunctionOverQuadraticByPartsNonconstantFunction.heads]) hE).complex_away_from_log_cut dd)
         fun env hc t ht => ?_
       simp [rubi03_05Rule035LogOfFunctionOverQuadraticByPartsNonconstantFunction, rubi03_05Rule035LogOfFunctionOverQuadraticByPartsDifferentiableFunction, rubi03_05Rule035LogOfFunctionOverQuadraticByParts, predicateConditionsOnFunctions, ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, evalBodiesAsFunctions, evalBodiesAsFunctionsWithPowers_eq_of_hasOnlyIntegerLiteralExponents K, hasOnlyIntegerLiteralExponents, eval, evalArguments, Defined, DefinedArguments,
-        DefinedSomewhere, definedSomewhereWithPowers_iff_of_hasOnlyIntegerLiteralExponents K, dd _, (InterpretationLaws.complex_away_from_log_cut E).pow.pow_neg_one, (InterpretationLaws.complex_away_from_log_cut E).pow.pow_two] at hc ht ⊢
+        DefinedSomewhere, definedSomewhereWithPowers_iff_of_hasOnlyIntegerLiteralExponents K, dd _, K.pow_neg_one, K.pow_two] at hc ht ⊢
       obtain ⟨c1, c2, ⟨-, d_u⟩, -, n_u⟩ := hc
       obtain ⟨⟨h_u, z_u⟩, h_Q⟩ := ht
       have ne : ∀ (f : String) (v : ℂ), (∀ᶠ x in 𝓝 v, (complexAwayFromLogCut E).lnDefined ((complexAwayFromLogCut E).ext.fn f [x])) →
@@ -80,12 +81,13 @@ theorem rubi03_05Rule037FunctionTimesLogOfFunctionByPartsNonconstantFunction_hol
       exact ⟨h_u.mono fun v h => by simp [DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, h],
         (HasNonzeroDerivativeNear.of_not_eventually_const D_u N_u).congr fun v => by simp [evalWithPowers, evalArgumentsWithPowers]⟩)
     fun E hE => by
+      have K := (InterpretationLaws.complex_away_from_log_cut E).pow
       have dd := (differentiableHeadHasItsMeaning_complex (by simp [rubi03_05Rule037FunctionTimesLogOfFunctionByPartsNonconstantFunction.heads]) hE).complex_away_from_log_cut
       refine sharedIntegralReductionHoldsForAllExponents_of_conditions_imp (rubi03_05Rule037FunctionTimesLogOfFunctionByPartsDifferentiableFunction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E) (.ln_off_log E) 
         (derivativeHeadHasItsMeaning_complex (by simp [rubi03_05Rule037FunctionTimesLogOfFunctionByPartsNonconstantFunction.heads]) hE).complex_away_from_log_cut dd)
         fun env hc t ht => ?_
       simp [rubi03_05Rule037FunctionTimesLogOfFunctionByPartsNonconstantFunction, rubi03_05Rule037FunctionTimesLogOfFunctionByPartsDifferentiableFunction, rubi03_05Rule037FunctionTimesLogOfFunctionByParts, predicateConditionsOnFunctions, ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, evalBodiesAsFunctions, evalBodiesAsFunctionsWithPowers_eq_of_hasOnlyIntegerLiteralExponents K, hasOnlyIntegerLiteralExponents, eval, evalArguments, Defined, DefinedArguments,
-        DefinedSomewhere, definedSomewhereWithPowers_iff_of_hasOnlyIntegerLiteralExponents K, dd _, (InterpretationLaws.complex_away_from_log_cut E).pow.pow_neg_one, (InterpretationLaws.complex_away_from_log_cut E).pow.pow_two] at hc ht ⊢
+        DefinedSomewhere, definedSomewhereWithPowers_iff_of_hasOnlyIntegerLiteralExponents K, dd _, K.pow_neg_one, K.pow_two] at hc ht ⊢
       obtain ⟨⟨-, d_u⟩, -, n_u⟩ := hc
       obtain ⟨h_v, h_u, z_u⟩ := ht
       have ne : ∀ (f : String) (v : ℂ), (∀ᶠ x in 𝓝 v, (complexAwayFromLogCut E).lnDefined ((complexAwayFromLogCut E).ext.fn f [x])) →
@@ -121,11 +123,12 @@ theorem rubi03_05Rule038FunctionTimesLogOfFunctionByPartsNonconstantFunction_hol
       exact ⟨h_u.mono fun v h => by simp [DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, h],
         (HasNonzeroDerivativeNear.of_not_eventually_const D_u N_u).congr fun v => by simp [evalWithPowers, evalArgumentsWithPowers]⟩)
     fun E hE => by
+      have K := (InterpretationLaws.complex_away_from_log_cut E).pow
       have dd := (differentiableHeadHasItsMeaning_complex (by simp [rubi03_05Rule038FunctionTimesLogOfFunctionByPartsNonconstantFunction.heads]) hE).complex_away_from_log_cut
       refine sharedIntegralReductionHoldsForAllExponents_of_conditions_imp (rubi03_05Rule038FunctionTimesLogOfFunctionByParts_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E) (derivativeHeadHasItsMeaning_complex (by simp [rubi03_05Rule038FunctionTimesLogOfFunctionByPartsNonconstantFunction.heads]) hE).complex_away_from_log_cut dd)
         fun env hc t ht => ?_
       simp [rubi03_05Rule038FunctionTimesLogOfFunctionByPartsNonconstantFunction, rubi03_05Rule038FunctionTimesLogOfFunctionByParts, predicateConditionsOnFunctions, ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, evalBodiesAsFunctions, evalBodiesAsFunctionsWithPowers_eq_of_hasOnlyIntegerLiteralExponents K, hasOnlyIntegerLiteralExponents, eval, evalArguments, Defined, DefinedArguments,
-        DefinedSomewhere, definedSomewhereWithPowers_iff_of_hasOnlyIntegerLiteralExponents K, dd _, (InterpretationLaws.complex_away_from_log_cut E).pow.pow_neg_one, (InterpretationLaws.complex_away_from_log_cut E).pow.pow_two] at hc ht ⊢
+        DefinedSomewhere, definedSomewhereWithPowers_iff_of_hasOnlyIntegerLiteralExponents K, dd _, K.pow_neg_one, K.pow_two] at hc ht ⊢
       obtain ⟨⟨-, d_u⟩, -, n_u⟩ := hc
       obtain ⟨h_v, h_u, z_u⟩ := ht
       exact ⟨⟨t, h_u.self_of_nhds⟩, d_u⟩
@@ -152,12 +155,13 @@ theorem rubi03_05UnreleasedRule041FunctionTimesLogOfFunctionByPartsNonconstantFu
       exact ⟨h_u.mono fun v h => by simp [DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, h],
         (HasNonzeroDerivativeNear.of_not_eventually_const D_u N_u).congr fun v => by simp [evalWithPowers, evalArgumentsWithPowers]⟩)
     fun E hE => by
+      have K := (InterpretationLaws.complex_away_from_log_cut E).pow
       have dd := (differentiableHeadHasItsMeaning_complex (by simp [rubi03_05UnreleasedRule041FunctionTimesLogOfFunctionByPartsNonconstantFunction.heads]) hE).complex_away_from_log_cut
       refine sharedIntegralReductionHoldsForAllExponents_of_conditions_imp (rubi03_05UnreleasedRule041FunctionTimesLogOfFunctionByPartsDifferentiableFunction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E) (.ln_off_log E) 
         (derivativeHeadHasItsMeaning_complex (by simp [rubi03_05UnreleasedRule041FunctionTimesLogOfFunctionByPartsNonconstantFunction.heads]) hE).complex_away_from_log_cut dd)
         fun env hc t ht => ?_
       simp [rubi03_05UnreleasedRule041FunctionTimesLogOfFunctionByPartsNonconstantFunction, rubi03_05UnreleasedRule041FunctionTimesLogOfFunctionByPartsDifferentiableFunction, rubi03_05UnreleasedRule041FunctionTimesLogOfFunctionByParts, predicateConditionsOnFunctions, ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, evalBodiesAsFunctions, evalBodiesAsFunctionsWithPowers_eq_of_hasOnlyIntegerLiteralExponents K, hasOnlyIntegerLiteralExponents, eval, evalArguments, Defined, DefinedArguments,
-        DefinedSomewhere, definedSomewhereWithPowers_iff_of_hasOnlyIntegerLiteralExponents K, dd _, (InterpretationLaws.complex_away_from_log_cut E).pow.pow_neg_one, (InterpretationLaws.complex_away_from_log_cut E).pow.pow_two] at hc ht ⊢
+        DefinedSomewhere, definedSomewhereWithPowers_iff_of_hasOnlyIntegerLiteralExponents K, dd _, K.pow_neg_one, K.pow_two] at hc ht ⊢
       obtain ⟨⟨-, d_u⟩, -, n_u⟩ := hc
       obtain ⟨h_v, h_u, z_u⟩ := ht
       have ne : ∀ (f : String) (v : ℂ), (∀ᶠ x in 𝓝 v, (complexAwayFromLogCut E).lnDefined ((complexAwayFromLogCut E).ext.fn f [x])) →
@@ -193,11 +197,12 @@ theorem rubi03_05UnreleasedRule042FunctionTimesLogOfFunctionByPartsNonconstantFu
       exact ⟨h_u.mono fun v h => by simp [DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, h],
         (HasNonzeroDerivativeNear.of_not_eventually_const D_u N_u).congr fun v => by simp [evalWithPowers, evalArgumentsWithPowers]⟩)
     fun E hE => by
+      have K := (InterpretationLaws.complex_away_from_log_cut E).pow
       have dd := (differentiableHeadHasItsMeaning_complex (by simp [rubi03_05UnreleasedRule042FunctionTimesLogOfFunctionByPartsNonconstantFunction.heads]) hE).complex_away_from_log_cut
       refine sharedIntegralReductionHoldsForAllExponents_of_conditions_imp (rubi03_05UnreleasedRule042FunctionTimesLogOfFunctionByParts_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E) (derivativeHeadHasItsMeaning_complex (by simp [rubi03_05UnreleasedRule042FunctionTimesLogOfFunctionByPartsNonconstantFunction.heads]) hE).complex_away_from_log_cut dd)
         fun env hc t ht => ?_
       simp [rubi03_05UnreleasedRule042FunctionTimesLogOfFunctionByPartsNonconstantFunction, rubi03_05UnreleasedRule042FunctionTimesLogOfFunctionByParts, predicateConditionsOnFunctions, ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, evalBodiesAsFunctions, evalBodiesAsFunctionsWithPowers_eq_of_hasOnlyIntegerLiteralExponents K, hasOnlyIntegerLiteralExponents, eval, evalArguments, Defined, DefinedArguments,
-        DefinedSomewhere, definedSomewhereWithPowers_iff_of_hasOnlyIntegerLiteralExponents K, dd _, (InterpretationLaws.complex_away_from_log_cut E).pow.pow_neg_one, (InterpretationLaws.complex_away_from_log_cut E).pow.pow_two] at hc ht ⊢
+        DefinedSomewhere, definedSomewhereWithPowers_iff_of_hasOnlyIntegerLiteralExponents K, dd _, K.pow_neg_one, K.pow_two] at hc ht ⊢
       obtain ⟨⟨-, d_u⟩, -, n_u⟩ := hc
       obtain ⟨h_v, h_u, z_u⟩ := ht
       exact ⟨⟨t, h_u.self_of_nhds⟩, d_u⟩
@@ -231,12 +236,13 @@ theorem rubi03_05Rule040FunctionTimesTwoFactorsOfLogOfFunctionByPartsNonconstant
       · exact ⟨h_w.mono fun v h => by simp [DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, h],
           (HasNonzeroDerivativeNear.of_not_eventually_const D_w N_w).congr fun v => by simp [evalWithPowers, evalArgumentsWithPowers]⟩)
     fun E hE => by
+      have K := (InterpretationLaws.complex_away_from_log_cut E).pow
       have dd := (differentiableHeadHasItsMeaning_complex (by simp [rubi03_05Rule040FunctionTimesTwoFactorsOfLogOfFunctionByPartsNonconstantFunction.heads]) hE).complex_away_from_log_cut
       refine sharedIntegralReductionHoldsForAllExponents_of_conditions_imp (rubi03_05Rule040FunctionTimesTwoFactorsOfLogOfFunctionByPartsDifferentiableFunction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E) (.ln_off_log E) (.ln_off_log E) 
         (derivativeHeadHasItsMeaning_complex (by simp [rubi03_05Rule040FunctionTimesTwoFactorsOfLogOfFunctionByPartsNonconstantFunction.heads]) hE).complex_away_from_log_cut dd)
         fun env hc t ht => ?_
       simp [rubi03_05Rule040FunctionTimesTwoFactorsOfLogOfFunctionByPartsNonconstantFunction, rubi03_05Rule040FunctionTimesTwoFactorsOfLogOfFunctionByPartsDifferentiableFunction, rubi03_05Rule040FunctionTimesTwoFactorsOfLogOfFunctionByParts, predicateConditionsOnFunctions, ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, evalBodiesAsFunctions, evalBodiesAsFunctionsWithPowers_eq_of_hasOnlyIntegerLiteralExponents K, hasOnlyIntegerLiteralExponents, eval, evalArguments, Defined, DefinedArguments,
-        DefinedSomewhere, definedSomewhereWithPowers_iff_of_hasOnlyIntegerLiteralExponents K, dd _, (InterpretationLaws.complex_away_from_log_cut E).pow.pow_neg_one, (InterpretationLaws.complex_away_from_log_cut E).pow.pow_two] at hc ht ⊢
+        DefinedSomewhere, definedSomewhereWithPowers_iff_of_hasOnlyIntegerLiteralExponents K, dd _, K.pow_neg_one, K.pow_two] at hc ht ⊢
       obtain ⟨⟨-, d_v⟩, ⟨-, n_v⟩, ⟨-, d_w⟩, -, n_w⟩ := hc
       obtain ⟨⟨h_u, h_v, z_v⟩, h_w, z_w⟩ := ht
       have ne : ∀ (f : String) (v : ℂ), (∀ᶠ x in 𝓝 v, (complexAwayFromLogCut E).lnDefined ((complexAwayFromLogCut E).ext.fn f [x])) →
@@ -284,12 +290,13 @@ theorem rubi03_05UnreleasedRule043FunctionTimesTwoFactorsOfLogOfFunctionByPartsN
       · exact ⟨h_w.mono fun v h => by simp [DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, h],
           (HasNonzeroDerivativeNear.of_not_eventually_const D_w N_w).congr fun v => by simp [evalWithPowers, evalArgumentsWithPowers]⟩)
     fun E hE => by
+      have K := (InterpretationLaws.complex_away_from_log_cut E).pow
       have dd := (differentiableHeadHasItsMeaning_complex (by simp [rubi03_05UnreleasedRule043FunctionTimesTwoFactorsOfLogOfFunctionByPartsNonconstantFunction.heads]) hE).complex_away_from_log_cut
       refine sharedIntegralReductionHoldsForAllExponents_of_conditions_imp (rubi03_05UnreleasedRule043FunctionTimesTwoFactorsOfLogOfFunctionByPartsDifferentiableFunction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E) (.ln_off_log E) (.ln_off_log E) 
         (derivativeHeadHasItsMeaning_complex (by simp [rubi03_05UnreleasedRule043FunctionTimesTwoFactorsOfLogOfFunctionByPartsNonconstantFunction.heads]) hE).complex_away_from_log_cut dd)
         fun env hc t ht => ?_
       simp [rubi03_05UnreleasedRule043FunctionTimesTwoFactorsOfLogOfFunctionByPartsNonconstantFunction, rubi03_05UnreleasedRule043FunctionTimesTwoFactorsOfLogOfFunctionByPartsDifferentiableFunction, rubi03_05UnreleasedRule043FunctionTimesTwoFactorsOfLogOfFunctionByParts, predicateConditionsOnFunctions, ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, evalBodiesAsFunctions, evalBodiesAsFunctionsWithPowers_eq_of_hasOnlyIntegerLiteralExponents K, hasOnlyIntegerLiteralExponents, eval, evalArguments, Defined, DefinedArguments,
-        DefinedSomewhere, definedSomewhereWithPowers_iff_of_hasOnlyIntegerLiteralExponents K, dd _, (InterpretationLaws.complex_away_from_log_cut E).pow.pow_neg_one, (InterpretationLaws.complex_away_from_log_cut E).pow.pow_two] at hc ht ⊢
+        DefinedSomewhere, definedSomewhereWithPowers_iff_of_hasOnlyIntegerLiteralExponents K, dd _, K.pow_neg_one, K.pow_two] at hc ht ⊢
       obtain ⟨⟨-, d_v⟩, ⟨-, n_v⟩, ⟨-, d_w⟩, -, n_w⟩ := hc
       obtain ⟨⟨h_u, h_v, z_v⟩, h_w, z_w⟩ := ht
       have ne : ∀ (f : String) (v : ℂ), (∀ᶠ x in 𝓝 v, (complexAwayFromLogCut E).lnDefined ((complexAwayFromLogCut E).ext.fn f [x])) →

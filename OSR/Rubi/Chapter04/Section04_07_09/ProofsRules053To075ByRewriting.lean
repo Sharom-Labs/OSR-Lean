@@ -149,7 +149,8 @@ theorem rubi04_07_09Rule070LinearPowerTimesPowerOfLinearInProductOfSinAndCosRewr
   · simp only [rubi04_07_09Rule070LinearPowerTimesPowerOfLinearInProductOfSinAndCosRewriting, List.mem_cons, List.not_mem_nil, or_false] at hi
     subst hi
     filter_upwards [hF] with w hw
-    simp [rubi04_07_09Rule070LinearPowerTimesPowerOfLinearInProductOfSinAndCosRewriting, Defined, eval, Toolkit.toInt_neg_one, hS, h2] at hw ⊢
+    simp [rubi04_07_09Rule070LinearPowerTimesPowerOfLinearInProductOfSinAndCosRewriting,
+      Toolkit.linearCPlusDTimesX, Defined, eval, Toolkit.toInt_neg_one, hS, h2] at hw ⊢
     exact hw
   · exact Eventually.of_forall fun _ => by simp [rubi04_07_09Rule070LinearPowerTimesPowerOfLinearInProductOfSinAndCosRewriting, Defined]
   · simp only [rubi04_07_09Rule070LinearPowerTimesPowerOfLinearInProductOfSinAndCosRewriting, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
@@ -159,7 +160,8 @@ theorem rubi04_07_09Rule070LinearPowerTimesPowerOfLinearInProductOfSinAndCosRewr
       simp [rubi04_07_09Rule070LinearPowerTimesPowerOfLinearInProductOfSinAndCosRewriting, eval, assignmentWithIntegralValues]
     rw [hfun]
     refine hΦ.congr_deriv ?_
-    simp [rubi04_07_09Rule070LinearPowerTimesPowerOfLinearInProductOfSinAndCosRewriting, eval, Toolkit.toInt_neg_one, hS]
+    simp [rubi04_07_09Rule070LinearPowerTimesPowerOfLinearInProductOfSinAndCosRewriting,
+      Toolkit.linearCPlusDTimesX, eval, Toolkit.toInt_neg_one, hS]
 
 theorem rubi04_07_09Rule070LinearPowerTimesPowerOfLinearInProductOfSinAndCosRewriting_holds_real_integer_exponents : rubi04_07_09Rule070LinearPowerTimesPowerOfLinearInProductOfSinAndCosRewriting.Holds .real := by
   refine rubi04_07_09Rule070LinearPowerTimesPowerOfLinearInProductOfSinAndCosRewriting_holds_of_laws_integer_exponents FieldInterpretation.real two_ne_zero fun b c d w => ?_

@@ -189,7 +189,8 @@ theorem rubi01_01_01_03Version4_16Rule030ThreeLinearPowersReductionByPartsForm_h
   norm_num [rubi01_01_01_03Version4_16Rule030ThreeLinearPowersReductionByPartsForm, Toolkit.linearExpression, Defined, eval, hm, hn, hp] at h0
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals norm_num [rubi01_01_01_03Version4_16Rule030ThreeLinearPowersReductionByPartsForm, Toolkit.threeLinearPowersByPartsBoundaryTerm, Toolkit.threeLinearPowersByPartsRemainingIntegrand, Toolkit.negativeReciprocalOfBTimesMPlusOne, Toolkit.reciprocalOfBTimesMPlusOne, Toolkit.powerMPlusOneOfLinearAB, Toolkit.productOfLinearPowersNAndP, Toolkit.derivativeOfLinearPower,
-    Toolkit.linearExpression, Defined, IsDifferentiable, derivativeExpr, eval, Expr.varList, em, en, ep, FieldInterpretation.toInt?_cast, read, succ, neg]
+    Toolkit.linearExpression, Toolkit.linearCPlusDTimesX, Defined, IsDifferentiable, derivativeExpr, eval,
+    Expr.varList, em, en, ep, FieldInterpretation.toInt?_cast, read, succ, neg]
   all_goals try solve | grind -ring
   field_simp [hb, h1]
   ring
@@ -1439,7 +1440,8 @@ theorem rubi01_01_01_03Version4_16Rule030ThreeLinearPowersReductionByPartsForm_h
   have hm := hcs (.gt (.int (-1)) (.var "m")) (by simp [rubi01_01_01_03Version4_16Rule030ThreeLinearPowersReductionByPartsForm])
   simp [ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers] at hb hm
   have hm : env "m" + 1 ≠ 0 := fun h => irrefl (by rwa [eq_neg_of_add_eq_zero_left h] at hm)
-  simp [rubi01_01_01_03Version4_16Rule030ThreeLinearPowersReductionByPartsForm, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hF ⊢
+  simp [rubi01_01_01_03Version4_16Rule030ThreeLinearPowersReductionByPartsForm, Toolkit.linearCPlusDTimesX,
+    DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env
     "m" = m, env "n" = n, env "p" = p at *
   simp only [K.pow_neg_one] at *

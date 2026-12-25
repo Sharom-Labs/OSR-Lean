@@ -52,9 +52,9 @@ theorem linear_powers_product_eq_proportional_linear_power (I : FieldInterpretat
   have qe := (I.toInt?_eq _ _).1 hq
   have hs : I.toInt? (env "p"+env "q")=some (p+q) := (I.toInt?_eq _ _).2 (by rw [pe,qe];simp)
   have safe : env "d"≠0 ∨ p=0 := cond.imp_right (fun h => by exact_mod_cast (pe.symm.trans h))
-  simp [Defined,eval,assignmentWithUAndX,hr,hq] at source
+  simp [Defined,eval,assignmentWithUAndX,linearCPlusDTimesX,hr,hq] at source
   have facts := proportional_zpow_mul_zpow_eq _ _ _ _ (env "f") p q rel safe source.1 source.2
-  simpa [Defined,eval,assignmentWithUAndX,hr,hq,hs,im,and_assoc] using facts
+  simpa [Defined,eval,assignmentWithUAndX,linearCPlusDTimesX,hr,hq,hs,im,and_assoc] using facts
 
 end
 

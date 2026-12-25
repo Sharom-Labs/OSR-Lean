@@ -1580,3 +1580,33 @@ diff --git x
 +        new = stated.replace('"b"', '"x"').replace('def rule3 : CalculusRule where\n  id := "c"\n\n', "")
          changed = check_mine.changed_rules(stated, new)
          self.assertEqual(changed, {"OSR.Rubi.S1.rule2", "OSR.Rubi.S1.rule3"})
+diff --git a/OSR/Toolkit/SubstitutionPowers.lean b/OSR/Toolkit/SubstitutionPowers.lean
+--- a/OSR/Toolkit/SubstitutionPowers.lean
++++ b/OSR/Toolkit/SubstitutionPowers.lean
+@@ -71 +71 @@
+-    | (refine eventually_powDefined $L ?_ (by tauto))
++    | (refine InterpretationLaws.eventually_powDefined $L ?_ (by tauto))
+@@ -77 +77 @@
+-    | (refine pow_continuousAt $L ?_ (by tauto))))
++    | (refine InterpretationLaws.pow_continuousAt $L ?_ (by tauto))))
+diff --git a/OSR/Rubi/Chapter04/Section04_07_04/ProofsRules001To025.lean b/OSR/Rubi/Chapter04/Section04_07_04/ProofsRules001To025.lean
+--- a/OSR/Rubi/Chapter04/Section04_07_04/ProofsRules001To025.lean
++++ b/OSR/Rubi/Chapter04/Section04_07_04/ProofsRules001To025.lean
+@@ -2407,7 +2407,7 @@
+     intro c hc
+     simp only [rubi04_07_04Rule024CosOverSqrtSinClosedForm, List.mem_cons, List.not_mem_nil, or_false] at hc
+     rcases hc with rfl | rfl | rfl | rfl <;>
+-      norm_num [rubi04_07_04Rule024CosOverSqrtSinClosedForm.sharedSampleAssignment, Condition.Holds, Defined, eval, FieldInterpretation.complex, intValue?_neg_one_complex]) (thirdQuadrant : ℂ)
++      norm_num [rubi04_07_04Rule024CosOverSqrtSinClosedForm.sharedSampleAssignment, Condition.Holds, Defined, eval, FieldInterpretation.complex, intValue?_neg_one_complex]) (Section04_07_04.thirdQuadrant : ℂ)
+     (Section04_07_04.eventually_sin_two_mul_mem_slitPlane.mono fun v hv => by
+       have h0 := (EllipticRadicandLaws.complex .none).root_ne_zero ⟨intValue?_two_complex, Or.inl hv⟩ (Complex.slitPlane_ne_zero hv)
+       replace h0 : ComplexFunctions.sqrt (Complex.sin (2 * v)) ≠ 0 := h0
+@@ -2425,7 +2425,7 @@
+     intro c hc
+     simp only [rubi04_07_04Rule025SinOverSqrtSinClosedForm, List.mem_cons, List.not_mem_nil, or_false] at hc
+     rcases hc with rfl | rfl | rfl | rfl <;>
+-      norm_num [rubi04_07_04Rule024CosOverSqrtSinClosedForm.sharedSampleAssignment, Condition.Holds, Defined, eval, FieldInterpretation.complex, intValue?_neg_one_complex]) (thirdQuadrant : ℂ)
++      norm_num [rubi04_07_04Rule024CosOverSqrtSinClosedForm.sharedSampleAssignment, Condition.Holds, Defined, eval, FieldInterpretation.complex, intValue?_neg_one_complex]) (Section04_07_04.thirdQuadrant : ℂ)
+     (Section04_07_04.eventually_sin_two_mul_mem_slitPlane.mono fun v hv => by
+       have h0 := (EllipticRadicandLaws.complex .none).root_ne_zero ⟨intValue?_two_complex, Or.inl hv⟩ (Complex.slitPlane_ne_zero hv)
+       replace h0 : ComplexFunctions.sqrt (Complex.sin (2 * v)) ≠ 0 := h0

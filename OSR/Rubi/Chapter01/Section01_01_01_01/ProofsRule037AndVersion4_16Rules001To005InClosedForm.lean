@@ -77,7 +77,8 @@ theorem rubi01_01_01_01Version4_16Rule002XPowerClosedForm_holds_of_laws (I : Fie
     FractionalPower.AntiderivativeHoldsForAllExponents I P "x" rubi01_01_01_01Version4_16Rule002XPowerClosedForm.conditions rubi01_01_01_01Version4_16Rule002XPowerClosedForm.body
       rubi01_01_01_01Version4_16Rule002XPowerClosedForm.result := by
   intro env hcs t hF
-  simp [rubi01_01_01_01Version4_16Rule002XPowerClosedForm, FractionalPower.ConditionHoldsWithPowers, FractionalPower.DefinedWithPowers, FractionalPower.evalWithPowers] at hcs hF ⊢
+  simp [rubi01_01_01_01Version4_16Rule002XPowerClosedForm, Toolkit.exponentPlusOne,
+    FractionalPower.ConditionHoldsWithPowers, FractionalPower.DefinedWithPowers, FractionalPower.evalWithPowers] at hcs hF ⊢
   have hm : env "m" + 1 ≠ 0 := fun h => hcs (by linear_combination h)
   have h0 := hF.self_of_nhds
   have ht := K.ne_zero _ _ h0

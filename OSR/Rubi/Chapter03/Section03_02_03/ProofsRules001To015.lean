@@ -191,7 +191,9 @@ theorem Section03_02_03.rule001_applies_with_d_eq_zero (I : FieldInterpretation 
   refine ⟨Toolkit.sampleWithBDSZeroAndGivenP 0,0,?_,by simp [Toolkit.sampleWithBDSZeroAndGivenP],?_,?_⟩
   · simp [rubi03_02_03Rule001FunctionTimesPowerOfLogOfPowerOfTwoLinearPowersRewritingNondegenerateCopy,rubi03_02_03Rule001FunctionTimesPowerOfLogOfPowerOfTwoLinearPowersRewriting,Condition.Holds,Defined,eval,Toolkit.sampleWithBDSZeroAndGivenP,zero]
   · filter_upwards with z
-    simp [rubi03_02_03Rule001FunctionTimesPowerOfLogOfPowerOfTwoLinearPowersRewritingNondegenerateCopy,rubi03_02_03Rule001FunctionTimesPowerOfLogOfPowerOfTwoLinearPowersRewriting,Defined,eval,Toolkit.sampleWithBDSZeroAndGivenP,one,zero,logone]
+    simp [rubi03_02_03Rule001FunctionTimesPowerOfLogOfPowerOfTwoLinearPowersRewritingNondegenerateCopy,
+      rubi03_02_03Rule001FunctionTimesPowerOfLogOfPowerOfTwoLinearPowersRewriting, Defined, eval,
+      Toolkit.linearCPlusDTimesX, Toolkit.sampleWithBDSZeroAndGivenP, one, zero, logone]
   · simp [rubi03_02_03Rule001FunctionTimesPowerOfLogOfPowerOfTwoLinearPowersRewritingNondegenerateCopy,rubi03_02_03Rule001FunctionTimesPowerOfLogOfPowerOfTwoLinearPowersRewriting,eval,Toolkit.sampleWithBDSZeroAndGivenP,zero]
 
 end
