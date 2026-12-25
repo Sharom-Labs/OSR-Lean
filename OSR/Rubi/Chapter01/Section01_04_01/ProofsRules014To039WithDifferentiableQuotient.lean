@@ -28,7 +28,7 @@ theorem rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingDiff
       rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingDifferentiableQuotientFunctionVariables.heads)
       (by simp [rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingDifferentiableQuotientFunctionVariables.heads]) hE
   have L := InterpretationLaws.complexWithHeads E
-  refine L.antiderivRecHoldsF_of_factor_hasDerivAt_zero
+  refine L.reductionHoldsForAllExponents_of_factor_hasDerivAt_zero
       (cs := rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingDifferentiableQuotientFunctionVariables.conditions)
     (F := rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingDifferentiableQuotientFunctionVariables.body) (by decide) (by decide) fun env hc t
         hF => ?_
@@ -78,7 +78,7 @@ theorem rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingDifferentiable
       rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables.heads)
       (by simp [rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables.heads]) hE
   have L := InterpretationLaws.complexWithHeads E
-  refine L.antiderivRecHoldsF_of_factor_hasDerivAt_zero
+  refine L.reductionHoldsForAllExponents_of_factor_hasDerivAt_zero
       (cs := rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables.conditions)
     (F := rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables.body) (by decide) (by decide) fun env hc t
         hF => ?_

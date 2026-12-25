@@ -52,14 +52,14 @@ theorem choose_natValue_eq_factorial_div {n m : ℕ} (h : m ≤ n) :
   rw [natValue_cast, natValue_cast, eq_div_iff (mul_ne_zero (h2 _) (h2 _)), ← h1, mul_assoc]
 
 /-- `osr1#binomial_sum`: the sum over `k` from `0` to `n` of `binomial(n, k) u^(n - k) w^k`. -/
-theorem binomialSum_spec (u w : α) (n : ℕ) :
+theorem binomialSumValue_natCast_eq_choose_sum (u w : α) (n : ℕ) :
     binomialSumValue u w (n : α) =
       ∑ k ∈ Finset.range (n + 1), (n.choose k : α) * u ^ (n - k) * w ^ k := by
   rw [binomialSumValue, natValue_cast]
 
 /-- `osr1#multiple_angle_sum`: the sum over `j` from `0` to `n` and `k` from `0` to `j` of
 `binomial(n, j) binomial(j, k) a^(n - j) b^j 2^(-j) cos((j - 2 k) z)`. -/
-theorem multiple_angle_sum_spec (cos : α → α) (a b z : α) (n : ℕ) :
+theorem multipleAngleSumValue_natCast_eq_double_sum (cos : α → α) (a b z : α) (n : ℕ) :
     multipleAngleSumValue cos a b z (n : α) =
       ∑ j ∈ Finset.range (n + 1), ∑ k ∈ Finset.range (j + 1), (n.choose j : α) * (j.choose k : α) *
         a ^ (n - j) * b ^ j * (2 ^ j)⁻¹ * cos (((j : α) - 2 * k) * z) := by
@@ -67,7 +67,7 @@ theorem multiple_angle_sum_spec (cos : α → α) (a b z : α) (n : ℕ) :
 
 /-- `osr1#multiple_angle_product_sum`: the sum over `j` from `0` to `m` and `k` from `0` to `n` of
 `binomial(m, j) binomial(n, k) 2^(-m - n) cos((m - 2 j) y + (n - 2 k) z)`. -/
-theorem multiple_angle_product_sum_spec (cos : α → α) (y z : α) (m n : ℕ) :
+theorem multipleAngleProductSumValue_natCast_eq_double_sum (cos : α → α) (y z : α) (m n : ℕ) :
     multipleAngleProductSumValue cos y (m : α) z (n : α) =
       ∑ j ∈ Finset.range (m + 1), ∑ k ∈ Finset.range (n + 1), (m.choose j : α) *
         (n.choose k : α) * (2 ^ (m + n))⁻¹ *

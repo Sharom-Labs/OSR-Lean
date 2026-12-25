@@ -52,7 +52,7 @@ theorem rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiable
       rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariables.heads)
       (by simp [rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariables.heads]) hE
   have L := InterpretationLaws.complexWithHeads E
-  refine L.antiderivRecHoldsF_of_factor_hasDerivAt_zero
+  refine L.reductionHoldsForAllExponents_of_factor_hasDerivAt_zero
       (cs := rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariables.conditions)
     (F := rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiableQuotientFunctionVariables.body) (by decide) (by decide) fun env hc t
         hF => ?_

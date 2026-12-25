@@ -435,7 +435,7 @@ theorem holdsForAllExponentsWithShape_of_constant_factor (hr : constantFactorRep
   have hc' := List.all_eq_true.2 hc
   have he' := List.all_eq_true.2 he
   have key : ∀ {F F' : Expr}, IsFunctionTimes I P u r.x F F' →
-      { r with body := F }.HoldsShapeOfF I P F → { r' with body := F' }.HoldsShapeOfF I P F' :=
+      { r with body := F }.HoldsForIntegrandWithPowers I P F → { r' with body := F' }.HoldsForIntegrandWithPowers I P F' :=
     fun hF h => by
       simp only [CalculusRule.HoldsForIntegrandWithPowers, hs] at h
       simp only [CalculusRule.HoldsForIntegrandWithPowers, hv.shape, hs, hv.x, hv.conditions, hv.result, hv.integrals]
@@ -489,7 +489,7 @@ theorem holdsForAllExponentsWithHeads_complex_of_constant_factor (hr : constantF
   · rw [hx] at h'
     exact holdsForAllExponentsWithShape_of_constant_factor hr hv hF h'
   · rw [hx] at h' he
-    refine ⟨?_, holdsForAllExponentsWithShape_of_constant_factor hr hv (hF.cutAway hux he) h'.2⟩
+    refine ⟨?_, holdsForAllExponentsWithShape_of_constant_factor hr hv (hF.cut_away hux he) h'.2⟩
     rw [hv.x, hv.conditions]
     exact cut_thin_of_constant_factor hF hux he hc h'.1
 

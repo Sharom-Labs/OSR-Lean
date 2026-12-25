@@ -128,7 +128,7 @@ theorem rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingFunc
     rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingFunctionVariables .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingFunctionVariables.heads], fun E _ => ?_⟩
   have L := InterpretationLaws.realWithHeads E
-  refine L.antiderivRecHoldsF_of_factor_hasDerivAt_zero (cs := rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingFunctionVariables.conditions)
+  refine L.reductionHoldsForAllExponents_of_factor_hasDerivAt_zero (cs := rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingFunctionVariables.conditions)
     (F := rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingFunctionVariables.body) (by decide) (by decide) fun env hc t hF => ?_
   simp only [rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingFunctionVariables, AllConditionsHold, ConditionHolds, ConditionHoldsWithPowers, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers,
       evalArgumentsWithPowers,
@@ -305,7 +305,7 @@ theorem rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewritingFunctionVariab
     rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewritingFunctionVariables .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewritingFunctionVariables.heads], fun E _ => ?_⟩
   have L := InterpretationLaws.realWithHeads E
-  refine L.antiderivRecHoldsF_of_factor_hasDerivAt_zero (cs := rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewritingFunctionVariables.conditions)
+  refine L.reductionHoldsForAllExponents_of_factor_hasDerivAt_zero (cs := rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewritingFunctionVariables.conditions)
     (F := rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewritingFunctionVariables.body) (by decide) (by decide) fun env hc t hF => ?_
   simp only [rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewritingFunctionVariables, AllConditionsHold, ConditionHolds, ConditionHoldsWithPowers, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers,
       evalArgumentsWithPowers,
@@ -346,7 +346,7 @@ theorem rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewritingDifferentiable
       rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables.heads)
       (by simp [rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables.heads]) hE
   have L := InterpretationLaws.complexWithHeads E
-  refine L.antiderivRecHoldsF_of_factor_hasDerivAt_zero
+  refine L.reductionHoldsForAllExponents_of_factor_hasDerivAt_zero
       (cs := rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables.conditions)
     (F := rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables.body) (by decide) (by decide) fun env hc t
         hF => ?_
@@ -418,7 +418,7 @@ theorem rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingFunctionVariab
     rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingFunctionVariables .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingFunctionVariables.heads], fun E _ => ?_⟩
   have L := InterpretationLaws.realWithHeads E
-  refine L.antiderivRecHoldsF_of_factor_hasDerivAt_zero (cs := rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingFunctionVariables.conditions)
+  refine L.reductionHoldsForAllExponents_of_factor_hasDerivAt_zero (cs := rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingFunctionVariables.conditions)
     (F := rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingFunctionVariables.body) (by decide) (by decide) fun env hc t hF => ?_
   simp only [rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingFunctionVariables, AllConditionsHold, ConditionHolds, ConditionHoldsWithPowers, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers,
       evalArgumentsWithPowers,
@@ -459,7 +459,7 @@ theorem rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingDifferentiable
       rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables.heads)
       (by simp [rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables.heads]) hE
   have L := InterpretationLaws.complexWithHeads E
-  refine L.antiderivRecHoldsF_of_factor_hasDerivAt_zero
+  refine L.reductionHoldsForAllExponents_of_factor_hasDerivAt_zero
       (cs := rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables.conditions)
     (F := rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables.body) (by decide) (by decide) fun env hc t
         hF => ?_
@@ -518,7 +518,7 @@ theorem rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingFunctionVariab
     rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingFunctionVariables .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingFunctionVariables.heads], fun E _ => ?_⟩
   have L := InterpretationLaws.realWithHeads E
-  refine L.antiderivRecHoldsF_of_factor_hasDerivAt_zero (cs := rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingFunctionVariables.conditions)
+  refine L.reductionHoldsForAllExponents_of_factor_hasDerivAt_zero (cs := rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingFunctionVariables.conditions)
     (F := rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingFunctionVariables.body) (by decide) (by decide) fun env hc t hF => ?_
   simp only [rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingFunctionVariables, AllConditionsHold, ConditionHolds, ConditionHoldsWithPowers, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers,
       evalArgumentsWithPowers,
