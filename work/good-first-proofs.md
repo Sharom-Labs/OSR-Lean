@@ -554,23 +554,6 @@ conditions: {FreeQ[{b, e, f}, x]}
 result:     Star[Multiply[Sqrt[Sin[Add[e, Multiply[f, x]]]], Power[Multiply[Sqrt[Cos[Add[e, Multiply[f, x]]]], Sqrt[Multiply[b, Tan[Add[e, Multiply[f, x]]]]]], -1]], Int[Multiply[1, Power[Multiply[Sqrt[Cos[Add[e, Multiply[f, x]]]], Sqrt[Sin[Add[e, Multiply[f, x]]]]], -1]], x]]
 ```
 
-## [C7.S7_3_3List.ProofsLocallyConstantFactor](units/C7.S7_3_3List.ProofsLocallyConstantFactor.md)
-
-### 7.3.3 #54 `listRule54` (easy)
-
-- Open: ℝ; ℝ unproved, ℂ proved. Task: prove or refute.
-- Theorems to add: `listRule54_v2_real`, `listRule54_v2fractional_real` (or `_v2fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
-- Exponents: symbolic exponent (a, n, p): fully proved only with a `_v2fractional_` proof.
-- Result has 1 residual integral(s).
-- Closest proved rule: 7.3.3 #54, `OSR.Rubi.S7_3_3List.listRule54_v2fractional_complex` in `OSR.Rubi.C7.S7_3_3List.ProofsLocallyConstantFactor` (similarity 1.0).
-- Finding: branch cut over C: stated where x is not 0 or a negative real number and 1 + c (d x)^(-1) is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.
-
-```
-pattern:    Int[Multiply[u., Power[Add[c_, Multiply[d., x_]], p_], Power[E, Multiply[n., Acoth[Multiply[a., x_]]]]], x_symbol]
-conditions: {FreeQ[{a, c, d, n, p}, x], EqQ[Add[Multiply[Power[a, 2], Power[c, 2]], Multiply[-1, Power[d, 2]]], 0], Not[IntegerQ[Multiply[n, Power[2, -1]]]], Not[IntegerQ[p]]}
-result:     Multiply[Power[Add[c, Multiply[d, x]], p], Power[Multiply[Power[x, p], Power[Add[1, Multiply[c, Power[Multiply[d, x], -1]]], p]], -1], Int[Multiply[u, Power[x, p], Power[Add[1, Multiply[c, Power[Multiply[d, x], -1]]], p], Power[E, Multiply[n, Acoth[Multiply[a, x]]]]], x]]
-```
-
 ## [C4.S4_7_7.Proofs1](units/C4.S4_7_7.Proofs1.md)
 
 ### 4.7.7 #27 `rule27` (easy)

@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `7f94b005`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `4ee265ab`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -272,7 +272,3 @@ Generated from the status at `7f94b005`. One row per unit of work (a `Proofs<k>`
 | [C4.S4_7_8.Proofs6](units/C4.S4_7_8.Proofs6.md) | 4.7.8 u trig(a+b log(c x^n))^p | 2 | 0 / 0 / 2 | open |
 | [C4.S4_7_9.Proofs2](units/C4.S4_7_9.Proofs2.md) | 4.7.9 Active trig functions | 2 | 0 / 2 / 0 | open |
 | [C4.S4_7_9.Proofs4](units/C4.S4_7_9.Proofs4.md) | 4.7.9 Active trig functions | 5 | 5 / 0 / 0 | open |
-| [C7.S7_3_3.Proofs3](units/C7.S7_3_3.Proofs3.md) | 7.3.3 (d+e x)^m (a+b arctanh(c x^n))^p | 2 | 0 / 0 / 2 | open |
-| [C7.S7_3_3List.Proofs](units/C7.S7_3_3List.Proofs.md) | 7.3.3 Exponentials of inverse hyperbolic tangent | 8 | 4 / 3 / 1 | open |
-| [C7.S7_3_3List.ProofsLocallyConstantFactor](units/C7.S7_3_3List.ProofsLocallyConstantFactor.md) | 7.3.3 Exponentials of inverse hyperbolic tangent | 3 | 1 / 2 / 0 | open |
-| [C7.S7_5_1.Proofs1](units/C7.S7_5_1.Proofs1.md) | 7.5.1 u (a+b arcsech(c x))^n | 2 | 0 / 0 / 2 | open |
