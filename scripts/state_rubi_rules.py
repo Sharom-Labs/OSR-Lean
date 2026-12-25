@@ -724,6 +724,12 @@ _LOG_RESULT_CUTS = [
         "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.5 P(x) (a+b x^n+c x^(2 n))^p:15"]),
 ]
 BRANCH_CUTS = {
+    "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.5 P(x) (a+b x^n+c x^(2 n))^p:16": (
+        [], ["Add[1, Multiply[-1, Power[Multiply[Add[b, Multiply[2, c, x]], Power[Multiply[2, Sqrt[c], Sqrt[Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]]]], -1]], 2]]]"],
+        "the result contains arctanh(z), which has no value where 1 - z^2 is a negative real number or 0, although the integrand has a "
+        "value there.", ""),
+    "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.5 P(x) (a+b x^n+c x^(2 n))^p:17": (
+        [], ["Add[1, Power[Multiply[Add[b, Multiply[2, c, x]], Power[Multiply[2, Sqrt[Multiply[-1, c]], Sqrt[Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]]]], -1]], 2]]"], _ARCTAN_CUT),
     **{rule: ([], cuts, _LOG_RESULT) for cuts, rules in _LOG_RESULT_CUTS for rule in rules},
     **{f"rubi:{_1131}:{n}": ([], _cubic("s[b, a]", "r[b, a]", g), _CUBIC, _NO_ROOT) for n, g in ((57, ""), (58, "-1, "))},
     **{f"rubi:{_1137}:{n}": ([], _cubic("s[d, c]", f"Multiply[s[d, c], Multiply[Add[1, {_signed(g, 'Rt[3, 2]')}], d, Power[c, -1]]]", h),
