@@ -20,7 +20,7 @@ open OSR OSR.Calculus OSR.FractionalPower Filter Topology Polynomial
 
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : Interp 𝕜} {P : PowerExt I}
 
-theorem hasDerivAt_quadratic (a b c t : 𝕜) :
+theorem hasDerivAt_quadratic_polynomial (a b c t : 𝕜) :
     HasDerivAt (fun v => a + b * v + c * v ^ 2) (b + 2 * c * t) t := by
   refine ((((hasDerivAt_id' t).const_mul b).const_add a).fun_add ((hasDerivAt_pow 2 t).const_mul c)).congr_deriv ?_
   push_cast
@@ -37,7 +37,7 @@ theorem InvCalc.quadratic_root_quotient (ic : InvCalc I) {a b c s t : 𝕜} (hs 
   have hs0 : s ≠ 0 := fun h => by simp [h] at hs
   have k1 := ic.root_sq _ h1
   have k2 := ic.root_sq _ h2
-  have d2 := (ic.root _ h2 hT).comp t (hasDerivAt_quadratic a b c t)
+  have d2 := (ic.root _ h2 hT).comp t (hasDerivAt_quadratic_polynomial a b c t)
   have n1 : I.root (s * c) 2 ≠ 0 := fun h => mul_ne_zero hs0 hc (by rw [← k1, h]; ring)
   have n2 : I.root (a + b * t + c * t ^ 2) 2 ≠ 0 := fun h => hT (by rw [← k2, h]; ring)
   have h3 : HasDerivAt (fun v => b + 2 * c * v) (2 * c) t := by

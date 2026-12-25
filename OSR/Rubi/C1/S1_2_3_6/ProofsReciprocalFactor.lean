@@ -2,7 +2,7 @@ module
 
 public import OSR.Rubi.C1.S1_2_3_6.Stated3
 public import OSR.Rubi.C1.S1_2_3_6.StatedReciprocalFactor
-public import OSR.Toolkit.CutSubstitutionHeads
+public import OSR.Toolkit.SquareRootRatio
 public import OSR.Toolkit.PolynomialReduction
 public import OSR.Toolkit.SymbolicExponents
 
