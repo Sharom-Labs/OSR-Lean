@@ -12,7 +12,7 @@ public import OSR.SymDeriv
 public import OSR.Rubi.C4.S4_5_1_2.Stated
 public import OSR.Toolkit.LawsWithHeads
 public import OSR.Toolkit.ProductsOfRoots
-public import OSR.Toolkit.RootQuotients
+public import OSR.Toolkit.ShiftedRootQuotient
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.SubstitutionPowers
 public import OSR.Toolkit.SubstitutionValues
