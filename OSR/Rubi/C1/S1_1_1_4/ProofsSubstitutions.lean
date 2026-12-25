@@ -1,5 +1,6 @@
 module
 
+public import OSR.Rubi.C1.S1_1_1_4.Proofs4
 public import OSR.Rubi.C1.S1_1_1_4.Stated
 public import OSR.Toolkit.DerivedSubstitution
 public import OSR.Toolkit.LinearCombinationNear
@@ -195,5 +196,67 @@ theorem listRule29_subst [CharZero 𝕜] (L : Laws I P) :
 theorem listRule29_fractional_real : listRule29.HoldsF .real := listRule29_subst Laws.real
 
 theorem listRule29_fractional_complex : listRule29.HoldsF .complex := listRule29_subst Laws.complex
+
+/-- Source rule 28 has the statement of release rule 28. -/
+theorem listRule28_source_subst [CharZero 𝕜] (L : Laws I P) :
+    AntiderivSubstHoldsF I P "x" listRule28_source.conditions listRule28_source.body listRule28_source.result listRule28_source.integrals
+      listRule28_source.substs := by
+  refine L.subst_derived (derivative% (inner listRule28_source)) (derivative% (transformed listRule28_source)) rfl rfl
+    (by decide) fun env hc t hF hN => ?_
+  simp only [listRule28_source, Toolkit.Statements.Helpers.integrationRecovered_mul, Toolkit.Statements.Helpers.integrationRecovered_add, Toolkit.Statements.Helpers.integrationRecovered_pow, Toolkit.Statements.Helpers.integrationRecovered_root, Toolkit.Statements.Helpers.integrationRecovered_z, Toolkit.Statements.Helpers.integrationRecovered_v] at hc hF ⊢
+  read_derived at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" = g,
+      env "h" = h at hc hF ⊢
+  have c1 := hc
+  split_hypotheses
+  have ds1 : I.rootDefined (c + d * t) 2 := by assumption
+  have hs1 := L.root_sq _ ds1
+  generalize gs1 : I.root (c + d * t) 2 = s1 at *
+  have ds2 : I.rootDefined (e + f * t) 2 := by assumption
+  have hs2 := L.root_sq _ ds2
+  generalize gs2 : I.root (e + f * t) 2 = s2 at *
+  have ds3 : I.rootDefined (g + h * t) 2 := by assumption
+  have hs3 := L.root_sq _ ds3
+  generalize gs3 : I.root (g + h * t) 2 = s3 at *
+  have k1 : (a + b * t) * s1 * s2 * s3 ≠ 0 := by assumption
+  have k2 : s1 ≠ 0 := fun h0 => k1 (by
+    rw [show (a + b * t) * s1 * s2 * s3 = (s1) * (s2 * s3 * (a + b * t)) by rational, h0, zero_mul])
+  have ns1 : c + d * t ≠ 0 := by rw [← hs1]; exact pow_ne_zero 2 k2
+  have k3 : s2 ≠ 0 := fun h0 => k1 (by
+    rw [show (a + b * t) * s1 * s2 * s3 = (s2) * (s1 * s3 * (a + b * t)) by rational, h0, zero_mul])
+  have ns2 : e + f * t ≠ 0 := by rw [← hs2]; exact pow_ne_zero 2 k3
+  have k4 : s3 ≠ 0 := fun h0 => k1 (by
+    rw [show (a + b * t) * s1 * s2 * s3 = (s3) * (s1 * s2 * (a + b * t)) by rational, h0, zero_mul])
+  have ns3 : g + h * t ≠ 0 := by rw [← hs3]; exact pow_ne_zero 2 k4
+  obtain rfl : c = s1 ^ 2 - (d * t) := by rw [hs1]; rational
+  obtain rfl : e = s2 ^ 2 - (f * t) := by rw [hs2]; rational
+  obtain rfl : g = s3 ^ 2 - (h * t) := by rw [hs3]; rational
+  have k5 : a + b * t ≠ 0 := fun h0 => k1 (by
+    rw [show (a + b * t) * s1 * s2 * s3 = (a + b * t) * (s1 * s2 * s3) by rational, h0, zero_mul])
+  obtain ⟨w1, hw1⟩ : ∃ w, w = a + b * t := ⟨_, rfl⟩
+  have k5w : w1 ≠ 0 := hw1 ▸ k5
+  have e6 : (a + b * t) * s1 * s2 * s3 = s1 * s2 * s3 * w1 := by rational [hw1]
+  have e6n : (a + b * t) * s1 * s2 * s3 ≠ 0 := by
+    rw [e6]; exact (mul_ne_zero (mul_ne_zero (mul_ne_zero k2 k3) k4) k5w)
+  have k7 : d ≠ 0 := fun h0 => c1 (by
+    rw [show d = (d) * (1) by rational [hw1], h0, zero_mul])
+  have e8 : d ≠ 0 := k7
+  have r9 : (d * (s2 ^ 2 - (f * t)) + -1 * (s1 ^ 2 - (d * t)) * f) * d⁻¹ + f * s1 ^ 2 * d⁻¹ = s2 ^ 2 - (f * t) + f
+      * t := by
+    rational [hw1]
+  have r10 : (d * (s3 ^ 2 - (h * t)) + -1 * (s1 ^ 2 - (d * t)) * h) * d⁻¹ + h * s1 ^ 2 * d⁻¹ = s3 ^ 2 - (h * t) + h
+      * t := by
+    rational [hw1]
+  have e11 : (b * (s1 ^ 2 - (d * t)) + -1 * a * d + -1 * b * s1 ^ 2) * s2 * s3 = (-1) * (d * s2 * s3 * w1) := by
+    rational [hw1]
+  have e11n : (b * (s1 ^ 2 - (d * t)) + -1 * a * d + -1 * b * s1 ^ 2) * s2 * s3 ≠ 0 := by
+    rw [e11]; exact (mul_ne_zero (by norm_num) (mul_ne_zero (mul_ne_zero (mul_ne_zero k7 k3) k4) k5w))
+  simp only [r9, gs2, r10, gs3]
+  substitution_goals [e6, e11] [← hs1, ← hs2, ← hs3]
+  all_goals rational [hw1]
+
+theorem listRule28_source_fractional_real : listRule28_source.HoldsF .real := listRule28_source_subst Laws.real
+
+theorem listRule28_source_fractional_complex : listRule28_source.HoldsF .complex := listRule28_source_subst Laws.complex
 
 end OSR.Rubi.S1_1_1_4
