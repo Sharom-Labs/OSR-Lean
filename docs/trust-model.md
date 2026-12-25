@@ -35,7 +35,7 @@ time, and any failing replay fails the recipe.
 | Termination of a profile under `OSR.normalize` | **Proved** (`Trigonometry.normalize_terminates`, one weight per profile) |
 | Termination of a profile in a consumer | Not verified; follows if the consumer reproduces the reference strategy, which the Conformance cases test |
 
-What is proved about the exporter (`OSR/OMObject.lean`):
+What is proved about the exporter (`OSR/OMObject.lean`; the functions are in `OSR/Core/`):
 
 - **Shape.**  `toOMJson e` is the OpenMath 2.0 JSON serialization of the
   OpenMath object `e.toOM` (`toOMJson_eq_toJson_toOM`).

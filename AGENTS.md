@@ -113,7 +113,7 @@ contributors' open work:
 |---|---|
 | `OSR/Rubi/C*/S*/Stated.lean`, `Stated2.lean` | generated rule data; every proofs module of the section imports it; editing a statement is forbidden anyway |
 | `OSR/Rubi/C*/S*/Lemmas.lean` | every proofs module of the section imports it, and other units' holders work against it |
-| core: `OSR/Expr.lean`, `OSR/Interp.lean`, `OSR/Rule.lean`, `OSR/Calculus.lean`, `OSR/Registry.lean`, `OSR/Semantics.lean`, … | the whole library (about 600 modules) rebuilds: hours |
+| core: `OSR/Core/`, `OSR/Expr.lean`, `OSR/Interp.lean`, `OSR/Rule.lean`, `OSR/Calculus.lean`, `OSR/Registry.lean`, `OSR/Semantics.lean`, … | the whole library (about 600 modules) rebuilds: hours |
 | `OSR/Heads/*.lean`, existing `OSR/Toolkit/*.lean` | every rule using that head or toolkit rebuilds; head meanings are reviewed separately |
 | `STATUS.md`, `site/`, `data/`, `generated/`, `justfile`, `scripts/`, `lakefile.toml`, `OSR.lean` | generated or maintainer-owned; the one exception is the row and the note of a [new variant](CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn) (step 4 there) |
 | another unit's `Proofs<k>.lean` | someone else holds it |

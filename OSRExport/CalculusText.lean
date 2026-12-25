@@ -1,4 +1,5 @@
 import OSR.Calculus
+import OSR.Core.CalculusObject
 import OSR.Export
 import OSR.Registry
 import OSRExport.StandardForm

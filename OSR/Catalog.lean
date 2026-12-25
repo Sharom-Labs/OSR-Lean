@@ -1,5 +1,6 @@
 module
 
+public import OSR.Core.Catalog
 public import OSR.Semantics
 public import OSR.Rewrite
 
@@ -15,19 +16,6 @@ axioms, so the names here cannot point at an unrelated theorem.
 -/
 
 namespace OSR
-
-/-- A rule together with its proofs and migration findings. -/
-structure CatalogEntry where
-  rule : Rule
-  /-- The declaration defining `rule`. -/
-  ruleDecl : Lean.Name
-  /-- Theorems proving `Rule.Holds rule d`, per domain. -/
-  proofs : List (Domain × Lean.Name)
-  /-- Domains attempted without a complete proof. -/
-  unproved : List Domain := []
-  /-- Migration findings (missing hypotheses, semantic gaps, …). -/
-  findings : List String := []
-  deriving Repr, Inhabited
 
 /-- Unfold `Rule.Holds r I` into its Lean meaning and introduce the
 assignment and the definedness hypothesis `hd`. -/

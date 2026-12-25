@@ -1,4 +1,5 @@
 import OSR.Calculus
+import OSR.Core.CalculusRewrite
 
 /-!
 # An index of the rules for the conformance cases

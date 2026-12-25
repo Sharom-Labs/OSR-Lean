@@ -1,4 +1,4 @@
-import OSR.OMObject
+import OSR.Core.OMObject
 import OSRText.StandardForm
 
 /-!

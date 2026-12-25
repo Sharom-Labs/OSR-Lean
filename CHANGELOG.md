@@ -20,6 +20,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `p`), as v1 faithfulness requires.
 
 ### Changed
+- The data types of the library and the functions that only compute with them are in `OSR/Core/`, which imports nothing
+  from Mathlib. Names and definitions are the same.
 - `just export` keeps a part with the rules and one with the proof status of every section under `.lake/export-parts/`,
   and writes again only the parts that something changed for (`scripts/export_parts.py` says what each depends on). With
   nothing changed, Lean is not started. `just export --full` writes every part, `just export-check` compares the two, and

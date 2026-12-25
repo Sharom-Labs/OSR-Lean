@@ -2,9 +2,12 @@ module
 
 public import OSR.Calculus
 public import OSR.Calculus.Catalog
+public import OSR.Calculus.Rewriter
+public import OSR.Core.CalculusObject
 
 meta import OSR.Calculus
 meta import OSR.Calculus.Catalog
+meta import OSR.Core.CalculusObject
 
 @[expose] public section
 

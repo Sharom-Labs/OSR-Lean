@@ -312,21 +312,6 @@ def CRule.HoldsFX (hs : List HeadSem) (r : CRule) : Domain → Prop
           (CutThin _ (PowerExt.complexWith E)) r.offCutComplex
   | .boolean => False
 
-/-- The rule needs no core v2 statement: no core v2 constructor in its body, point, result,
-conditions and residual integrands, no shared integrals, and no excluded points or branch cuts. -/
-def CRule.isV1 (r : CRule) : Bool :=
-  r.body.isV1 && r.point.isV1 && r.result.isV1 &&
-    r.integrals.all (·.2.isV1) && r.substs.all (·.2.isV1) &&
-    r.conditions.all Cond.isV1 && r.shape != .antiderivShared &&
-    r.excluded.isEmpty && r.offCutReal.isEmpty && r.offCutComplex.isEmpty
-
-/-- The head symbols a rule uses (heads, binder heads and predicate heads). -/
-def CRule.headSymbols (r : CRule) : List OMSymbol :=
-  (r.body.headSymbols ++ r.point.headSymbols ++ r.result.headSymbols ++
-    (r.integrals.flatMap (·.2.headSymbols)) ++ (r.substs.flatMap (·.2.headSymbols)) ++
-    (r.conditions.flatMap Cond.headSymbols) ++
-    ((r.excluded ++ r.offCutReal ++ r.offCutComplex).flatMap Expr.headSymbols)).eraseDups
-
 end Calculus
 
 end OSR

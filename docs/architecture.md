@@ -58,25 +58,25 @@
 ## Layout of this repository
 
 ```
-OSR/Registry.lean      symbol identity, domains, assurance levels, CD references
-OSR/Expr.lean          expression fragment and its OpenMath JSON encoding
+OSR/Core/              data types and functions that need no Mathlib (see below)
+OSR/Registry.lean      `OSR/Core/Registry.lean` and the Mathlib modules of the interpretations
+OSR/Expr.lean          `OSR/Core/Expr.lean` and `OSR/Registry.lean`
 OSR/Interp.lean        real and complex interpretations, `eval`, `Defined`
-OSR/Rule.lean          rules, conditions, well-formedness, `Rule.Holds`
-OSR/Rewrite.lean       reference rewriter (matching, substitution, outermost
-                       strategy) and its soundness proof
+OSR/Rule.lean          the meaning of conditions, `Rule.Holds`
+OSR/Rewrite.lean       soundness of the reference rewriter
 OSR/Termination.lean   monotone weights and the termination theorem
 OSR/Semantics.lean     registry contents and semantic obligations
-OSR/OMObject.lean      OpenMath object model; faithfulness of the export
-OSR/Catalog.lean       catalogue entries and the `osr_intro` proof helper
+OSR/OMObject.lean      faithfulness of the export at the OpenMath object level
+OSR/Catalog.lean       the `osr_intro` proof helper
 OSR/Trigonometry.lean  the pilot rules, their proofs, profiles and engine
                        soundness and termination per profile
 OSR/Algebra.lean       Algebra rules (all 20 v0.1, four authored), same structure
 OSR/LogicOps.lean      Boolean interpretations of the logic1 connectives, CMPs
-OSR/LogicCore.lean     quantified Boolean formulas, rewriter, soundness, termination
+OSR/LogicCore.lean     meaning of quantified Boolean formulas; the rewriter's soundness, termination
 OSR/Logic.lean         Logic rules (all 39), profiles and their weights
-OSR/Decide.lean        exact decision of closed conditions (rational arithmetic), soundness
-OSR/Calculus.lean      derivative, limit and antiderivative statements, the
-                       catalogue entry type and the rewriter
+OSR/Decide.lean        soundness of the exact decision of closed conditions
+OSR/Calculus.lean      derivative, limit and antiderivative statements
+OSR/Calculus/Rewriter.lean soundness of the rewriter for calculus rules
 OSR/Calculus/Catalog.lean the Calculus rules (29), their proofs and catalogue
 OSR/IntegrationRec.lean RUBI rules with residual integrals (34), proofs, counterexamples
 OSR/IntegrationRec2.lean fourth batch (26), transcribed by a tool, checked against v0.1
@@ -260,6 +260,16 @@ scripts/export_parts.py  what each part depends on, and when it is reused
 schemas/               JSON Schema of the generated rule set
 OSRTest/               `#guard` tests and examples
 ```
+
+`OSR/Core/` has the data types of the library (expressions, conditions, rules, registry entries,
+OpenMath objects, catalogue entries) and the functions that only compute with them (variables,
+matching, substitution, the reference rewriters, the deciding of closed conditions, the OpenMath
+JSON). Its modules import core Lean only, never Mathlib, so a program that reads or writes rules can
+use the same definitions that the theorems are about. Meanings and proofs are in the modules of the
+same name outside `OSR/Core/`. Modules with rules or proofs import `Core/Json.lean`,
+`Core/OMObject.lean`, `Core/CalculusObject.lean`, and `Core/CalculusRewrite.lean` neither directly nor
+through others: a change to the text of the export or to the rewriter for calculus rules rebuilds no
+proof of an Integration rule.
 
 ## Semantic registry
 
