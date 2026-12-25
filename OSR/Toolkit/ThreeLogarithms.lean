@@ -213,4 +213,34 @@ theorem LogOn.arccsch_logs [CharZero 𝕜] {g : 𝕜 → 𝕜} {S : 𝕜 → Pro
   field_simp
   ring
 
+/-- The arguments of the three logarithms are not 0. -/
+theorem three_logs_ne [CharZero 𝕜] {w c d e R z σ : 𝕜} (w0 : w ≠ 0) (hσ : σ ^ 2 = 1) (hz : 1 + σ * w ^ 2 = 2 * σ * z * w)
+    (hR : R ^ 2 = e ^ 2 + -σ * (c * d) ^ 2) (hcd : c * d ≠ 0) (z0 : z ≠ 0) (z1 : e + c * d * z ≠ 0) :
+    1 + σ * (e + -1 * R) * w * (c * d)⁻¹ ≠ 0 ∧ 1 + σ * (e + R) * w * (c * d)⁻¹ ≠ 0 ∧ 1 + σ * w ^ 2 ≠ 0 := by
+  have s0 : σ ≠ 0 := fun h => by simp [h] at hσ
+  generalize c * d = k at *
+  have hp : (1 + σ * (e + -1 * R) * w * k⁻¹) * (1 + σ * (e + R) * w * k⁻¹) = 2 * σ * w * (e + k * z) * k⁻¹ := by
+    field_simp
+    linear_combination k ^ 2 * hz - σ ^ 2 * w ^ 2 * hR + σ * k ^ 2 * w ^ 2 * hσ
+  have h := hp ▸ mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero two_ne_zero s0) w0) z1) (inv_ne_zero hcd)
+  exact ⟨left_ne_zero_of_mul h, right_ne_zero_of_mul h, hz ▸ mul_ne_zero (mul_ne_zero (mul_ne_zero two_ne_zero s0) z0) w0⟩
+
+/-- `e - R` and `e + R` are not 0. -/
+theorem root_shift_ne {k e R s : 𝕜} (hk : k ≠ 0) (hs : s ≠ 0) (hR : R ^ 2 = e ^ 2 + s * k ^ 2) : e + -1 * R ≠ 0 ∧ e + R ≠ 0 := by
+  have h : (e + -1 * R) * (e + R) ≠ 0 := by
+    rw [show (e + -1 * R) * (e + R) = -(s * k ^ 2) by linear_combination -hR]
+    exact neg_ne_zero.2 (mul_ne_zero hs (pow_ne_zero 2 hk))
+  exact ⟨left_ne_zero_of_mul h, right_ne_zero_of_mul h⟩
+
+/-- `1 + y w` and `1 + σ w²` vary with `w`. -/
+theorem SlopeAt.varies_affine {w : 𝕜 → 𝕜} {l t y : 𝕜} (hw : SlopeAt w l t) (l0 : l ≠ 0) (y0 : y ≠ 0) :
+    ∃ f', HasDerivAt (fun v => 1 + y * w v) f' t ∧ f' ≠ 0 :=
+  ⟨_, (hw.2.const_mul y).const_add 1, mul_ne_zero y0 (mul_ne_zero hw.1 l0)⟩
+
+theorem SlopeAt.varies_square [CharZero 𝕜] {w : 𝕜 → 𝕜} {l t σ : 𝕜} (hw : SlopeAt w l t) (l0 : l ≠ 0) (s0 : σ ≠ 0) :
+    ∃ f', HasDerivAt (fun v => 1 + σ * w v ^ 2) f' t ∧ f' ≠ 0 :=
+  ⟨_, ((hw.2.fun_pow 2).const_mul σ).const_add 1, by
+    have := hw.1
+    simp [this, l0, s0]⟩
+
 end OSR.Toolkit
