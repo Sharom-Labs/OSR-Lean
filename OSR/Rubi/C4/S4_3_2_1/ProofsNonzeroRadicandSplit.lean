@@ -35,8 +35,8 @@ theorem rule44_source_nonzero_radicand_isolated {𝕜 : Type} [RCLike 𝕜] {I :
   obtain rfl := List.mem_singleton.1 he
   have hcd : env "c" ≠ 0 ∨ env "d" ≠ 0 := by
     by_contra! h
-    exact hc.1 (by rw [h.1, h.2]; ring)
-  have h := isolated_cosine_add_sine L (c := env "c") (d := env "d") (e := env "e") (f := env "f") hc.1 (by tauto) t
+    exact hc.2.2.1 (by rw [h.1, h.2]; ring)
+  have h := isolated_cosine_add_sine L (c := env "c") (d := env "d") (e := env "e") (f := env "f") hc.2.2.1 (by tauto) t
   filter_upwards [h, nhdsWithin_le_nhds hF] with v hv hD
   have hT : I.tanDefined (env "e" + env "f" * v) := by
     simp [rule44_source_nonzero_radicand, Statements.Helpers.integrationRecovered_add, Statements.Helpers.integrationRecovered_mul, Statements.Helpers.integrationRecovered_pow, Statements.Helpers.integrationRecovered_root, Statements.Helpers.integrationRecovered_source, Statements.Helpers.integrationRecovered_v, Statements.Helpers.integrationRecovered_z, DefinedF, evalF] at hD
@@ -59,7 +59,10 @@ theorem rule44_source_nonzero_radicand_reduction {𝕜 : Type} [RCLike 𝕜] {I 
     forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, zero_div, add_zero,
     IsEmpty.forall_iff, OfNat.ofNat_ne_zero, Smooth] at hc hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f at *
-  obtain ⟨-, a0, f0⟩ := hc
+  obtain ⟨h1, h2, -, f0⟩ := hc
+  have a0 : a ≠ 0 := by
+    rintro rfl
+    exact h1 (by rw [(pow_eq_zero_iff two_ne_zero).1 (show b ^ 2 = 0 by linear_combination h2)]; ring)
   obtain ⟨⟨⟨hT, hX⟩, -, hY⟩, -, y0⟩ := hF
   have y1 := L.root_sq _ hY
   have r0 : I.root (c + d * I.tan (e + f * x)) 2 ≠ 0 := fun h => y0 (by rw [← y1, h]; ring)
