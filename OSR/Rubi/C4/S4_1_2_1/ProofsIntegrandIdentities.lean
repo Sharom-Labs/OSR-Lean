@@ -36,7 +36,7 @@ theorem rule47_source_linear {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : 
   obtain ⟨N, hd⟩ : ∃ N, N = b * c + -1 * a * d := ⟨_, rfl⟩
   rw [← hd] at hN ⊢
   field_simp
-  linear_combination -d * hS - hd
+  exact ⟨⟨hN, hN⟩, by linear_combination -d * hS - hd⟩
 
 theorem rule47_source_fractional_real : rule47_source.HoldsF .real := rule47_source_linear Laws.real
 

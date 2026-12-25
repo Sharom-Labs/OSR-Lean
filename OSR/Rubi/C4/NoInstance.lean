@@ -821,8 +821,20 @@ theorem rule16_no_real_instance : rule16.NoRealInstance [] := by
   have k : 0 < env "e"^2*(env "n" - 2)^2 := by positivity
   nlinarith [sq_nonneg (env "b"*env "c"*Real.log (env "F"))]
 
-theorem rule16_corrected_no_real_instance : rule16_corrected.NoRealInstance [] :=
-  rule16_no_real_instance.append rfl rfl fun _ h => h
+theorem rule16_corrected_no_real_instance : rule16_corrected.NoRealInstance [] := by
+  refine CRule.noRealInstance_at fun E env hc t hv => ?_
+  have h1 := hc _ (List.mem_of_getElem? (i := 0) rfl)
+  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at h1
+  simp [intValue?_eq, Interp.real, Interp.withExt] at h1
+  have hn := hc _ (List.mem_of_getElem? (i := 2) rfl)
+  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at hn
+  simp [intValue?_eq, Interp.real, Interp.withExt] at hn
+  have n_e := hc _ (List.mem_of_getElem? (i := 5) rfl)
+  simp only [CondF, DefinedF, evalF, ↓evalF_two, ↓evalF_four, ↓evalF_neg_one, ↓definedF_two, ↓definedF_four, ↓definedF_neg_one] at n_e
+  simp [intValue?_eq, Interp.real, Interp.withExt] at n_e
+  have hn2 : env "n" - 2 ≠ 0 := fun h => hn (by linarith)
+  have k : 0 < env "e"^2*(env "n" - 2)^2 := by positivity
+  nlinarith [sq_nonneg (env "b"*env "c"*Real.log (env "F"))]
 
 end OSR.Rubi.S4_7_7
 

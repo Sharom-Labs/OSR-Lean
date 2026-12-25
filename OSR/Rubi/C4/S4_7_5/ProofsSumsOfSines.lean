@@ -38,7 +38,8 @@ theorem rule77_linear {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerEx
   rw [e]
   exact ⟨⟨hF.1, b0, hF.2⟩, rfl⟩
 
-theorem rule77_fractional_complex : rule77.HoldsF .complex := rule77_linear Laws.complex (.complexWith .none)
+theorem rule77_v2fractional_complex : CRule.HoldsFX rule77.heads rule77 .complex :=
+  ⟨by simp [Supported, rule77.heads], fun E _ => rule77_linear (.complexWith E) (.complexWith E)⟩
 
 theorem rule12_linear {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) (D : ReadsDenominator I) :
     AntiderivRecHoldsF I P "x" rule12.conditions rule12.body rule12.result rule12.integrals := by
