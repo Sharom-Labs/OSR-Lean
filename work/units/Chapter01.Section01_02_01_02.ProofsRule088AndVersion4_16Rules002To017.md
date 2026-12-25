@@ -6,11 +6,11 @@ Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/m
 3 open rules, easiest first.
 ### 1.2.1.2 #85 `rubi01_02_01_02Rule085OneOverProductOfLinearAndCubeRootOfQuadraticRewriting` (hard)
 
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi01_02_01_02Rule085OneOverProductOfLinearAndCubeRootOfQuadraticRewriting_holds_real_integer_exponents`, `rubi01_02_01_02Rule085OneOverProductOfLinearAndCubeRootOfQuadraticRewriting_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
+- Open: ℝ; ℝ unproved, ℂ proved. Task: prove or refute.
+- Theorems to add: `rubi01_02_01_02Rule085OneOverProductOfLinearAndCubeRootOfQuadraticRewriting_holds_real_integer_exponents`, `rubi01_02_01_02Rule085OneOverProductOfLinearAndCubeRootOfQuadraticRewriting_holds_real` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
 - Exponents: no symbolic exponent: a v1 proof is complete.
 - Result has 1 residual integral(s).
-- Closest proved rule: 1.2.2.3 #15, `OSR.Rubi.rubi01_02_02_03Rule015QuadraticBinomialOverQuarticTrinomialExpansion_holds_real` in `OSR.Rubi.Chapter01.Section01_02_02_03.ProofsRules001To025OfQuadraticBinomialByExpansion` (similarity 0.85).
+- Closest proved rule: 1.2.1.2 #85, `OSR.Rubi.rubi01_02_01_02Rule085OneOverProductOfLinearAndCubeRootOfQuadraticRewritingAwayFromBranchCuts_holds_complex` in `OSR.Rubi.Chapter01.Section01_02_01_02.ProofsRule088AndVersion4_16Rules002To017` (similarity 1.0).
 - Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
 
 ```
@@ -24,7 +24,7 @@ result:     With[{Set[q, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]}, Star[
 - Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
 - Theorems to add: `rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_holds_real_integer_exponents`, `rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
 - Exponents: no symbolic exponent: a v1 proof is complete.
-- Closest proved rule: 1.2.2.3 #66, `OSR.Rubi.rubi01_02_02_03Rule066SqrtQuarticTrinomialOverQuadraticBinomialExpansion_holds_real` in `OSR.Rubi.Chapter01.Section01_02_02_03.ProofsRules051To080OfQuadraticBinomialByExpansion` (similarity 0.82).
+- Closest proved rule: 1.2.1.2 #134, `OSR.Rubi.rubi01_02_01_02UnreleasedRule134OneOverProductOfLinearAndCubeRootOfQuadraticRewritingAwayFromBranchCuts_holds_complex` in `OSR.Rubi.Chapter01.Section01_02_01_02.ProofsUnreleasedRules129To130AndVersion4_16Rules119To128` (similarity 0.83).
 - Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
 
 ```
@@ -38,7 +38,7 @@ result:     With[{Set[q, Rt[Multiply[3, c, Power[e, 2], Add[Multiply[2, c, d], M
 - Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
 - Theorems to add: `rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_holds_real_integer_exponents`, `rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
 - Exponents: no symbolic exponent: a v1 proof is complete.
-- Closest proved rule: 1.2.2.3 #66, `OSR.Rubi.rubi01_02_02_03Rule066SqrtQuarticTrinomialOverQuadraticBinomialExpansion_holds_real` in `OSR.Rubi.Chapter01.Section01_02_02_03.ProofsRules051To080OfQuadraticBinomialByExpansion` (similarity 0.8).
+- Closest proved rule: 1.2.1.2 #134, `OSR.Rubi.rubi01_02_01_02UnreleasedRule134OneOverProductOfLinearAndCubeRootOfQuadraticRewritingAwayFromBranchCuts_holds_complex` in `OSR.Rubi.Chapter01.Section01_02_01_02.ProofsUnreleasedRules129To130AndVersion4_16Rules119To128` (similarity 0.83).
 - Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
 
 ```

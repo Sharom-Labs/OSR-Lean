@@ -4,13 +4,13 @@ File: `OSR/Rubi/Chapter01/Section01_02_01_05/ProofsRules034To058OfLinearByExpans
 Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn).
 
 4 open rules, easiest first.
-### 1.2.1.5 #54 `rubi01_02_01_05Rule054LinearOverProductOfCubeRootOfQuadraticAndQuadraticRewriting` (hard)
+### 1.2.1.5 #54 `rubi01_02_01_05Rule054LinearOverProductOfCubeRootOfQuadraticAndQuadraticRewriting` (medium)
 
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi01_02_01_05Rule054LinearOverProductOfCubeRootOfQuadraticAndQuadraticRewriting_holds_real_integer_exponents`, `rubi01_02_01_05Rule054LinearOverProductOfCubeRootOfQuadraticAndQuadraticRewriting_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
+- Open: ℝ; ℝ unproved, ℂ proved. Task: prove or refute.
+- Theorems to add: `rubi01_02_01_05Rule054LinearOverProductOfCubeRootOfQuadraticAndQuadraticRewriting_holds_real_integer_exponents`, `rubi01_02_01_05Rule054LinearOverProductOfCubeRootOfQuadraticAndQuadraticRewriting_holds_real` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
 - Exponents: no symbolic exponent: a v1 proof is complete.
 - Result has 1 residual integral(s).
-- Closest proved rule: 1.3.2 #16, `OSR.Rubi.rubi01_03_02Rule016LinearOverSqrtQuarticSubstitution_holds_real` in `OSR.Rubi.Chapter01.Section01_03_02.ProofsSubstitutions` (similarity 0.79).
+- Closest proved rule: 1.2.1.5 #54, `OSR.Rubi.rubi01_02_01_05Rule054LinearOverProductOfCubeRootOfQuadraticAndQuadraticRewritingAwayFromBranchCuts_holds_complex` in `OSR.Rubi.Chapter01.Section01_02_01_05.ProofsRules034To058OfLinearByExpansion` (similarity 1.0).
 - Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
 
 ```
@@ -21,11 +21,11 @@ result:     With[{Set[q, Multiply[-1, c, Power[Add[Power[b, 2], Multiply[-1, 4, 
 
 ### 1.2.1.5 #52 `rubi01_02_01_05Rule052LinearOverProductOfSqrtQuadraticAndSqrtQuadraticBinomialRewriting` (hard)
 
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi01_02_01_05Rule052LinearOverProductOfSqrtQuadraticAndSqrtQuadraticBinomialRewriting_holds_real_integer_exponents`, `rubi01_02_01_05Rule052LinearOverProductOfSqrtQuadraticAndSqrtQuadraticBinomialRewriting_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
+- Open: ℝ; ℝ unproved, ℂ proved. Task: prove or refute.
+- Theorems to add: `rubi01_02_01_05Rule052LinearOverProductOfSqrtQuadraticAndSqrtQuadraticBinomialRewriting_holds_real_integer_exponents`, `rubi01_02_01_05Rule052LinearOverProductOfSqrtQuadraticAndSqrtQuadraticBinomialRewriting_holds_real` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
 - Exponents: no symbolic exponent: a v1 proof is complete.
 - Result has 1 residual integral(s).
-- Closest proved rule: 1.2.1.5 #47, `OSR.Rubi.rubi01_02_01_05Rule047LinearOverProductOfQuadraticAndSqrtQuadraticBinomialExpansion_holds_real` in `OSR.Rubi.Chapter01.Section01_02_01_05.ProofsRules034To058OfLinearByExpansion` (similarity 0.75).
+- Closest proved rule: 1.2.1.5 #52, `OSR.Rubi.rubi01_02_01_05Rule052LinearOverProductOfSqrtQuadraticAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts_holds_complex` in `OSR.Rubi.Chapter01.Section01_02_01_05.ProofsRules034To058OfLinearByExpansion` (similarity 1.0).
 - Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
 
 ```
@@ -36,11 +36,11 @@ result:     With[{Set[s, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]], Set[t,
 
 ### 1.2.1.5 #51 `rubi01_02_01_05Rule051LinearOverTwoSqrtsOfQuadraticRewriting` (hard)
 
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi01_02_01_05Rule051LinearOverTwoSqrtsOfQuadraticRewriting_holds_real_integer_exponents`, `rubi01_02_01_05Rule051LinearOverTwoSqrtsOfQuadraticRewriting_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
+- Open: ℝ; ℝ unproved, ℂ proved. Task: prove or refute.
+- Theorems to add: `rubi01_02_01_05Rule051LinearOverTwoSqrtsOfQuadraticRewriting_holds_real_integer_exponents`, `rubi01_02_01_05Rule051LinearOverTwoSqrtsOfQuadraticRewriting_holds_real` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
 - Exponents: no symbolic exponent: a v1 proof is complete.
 - Result has 1 residual integral(s).
-- Closest proved rule: 1.2.1.5 #45, `OSR.Rubi.rubi01_02_01_05Rule045LinearOverProductOfQuadraticAndSqrtQuadraticExpansion_holds_real` in `OSR.Rubi.Chapter01.Section01_02_01_05.ProofsRules034To058OfLinearByExpansion` (similarity 0.76).
+- Closest proved rule: 1.2.1.5 #51, `OSR.Rubi.rubi01_02_01_05Rule051LinearOverTwoSqrtsOfQuadraticRewritingAwayFromBranchCuts_holds_complex` in `OSR.Rubi.Chapter01.Section01_02_01_05.ProofsRules034To058OfLinearByExpansion` (similarity 1.0).
 - Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
 
 ```
