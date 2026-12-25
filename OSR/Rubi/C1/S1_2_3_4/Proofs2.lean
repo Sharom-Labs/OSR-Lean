@@ -2893,7 +2893,7 @@ theorem rule40_linear [CharZero 𝕜] (L : Laws I P) :
     Int.cast_zero, OfNat.ofNat_ne_zero] at hc hF ⊢
   generalize env "f" = f, env "m" = m, env "d" = d, env "e" = e, env "n" = n, env "a" = a,
       env "c" = c, env "n2" = n2 at *
-  obtain ⟨rfl, Hg1, ⟨k1, rfl⟩, ⟨k2, hi1⟩, Hg2, -, ⟨H1, Hg3⟩, H2, H3, H4, H5, H6, H7, H8⟩ := hc
+  obtain ⟨rfl, ⟨Hr1, -⟩, ⟨k1, rfl⟩, ⟨k2, hi1⟩, Hg2, -, H2, H3, H4, H5, H6, H7, H8, ⟨-, Hr3⟩, -⟩ := hc
   obtain rfl : n = 2 * (k2 : 𝕜) := by linear_combination 2 * hi1
   obtain ⟨⟨H9, H10⟩, H11, H12⟩ := hF
   have hp1 := L.int_pow (v := f * x) (e := (k1 : 𝕜)) (r := f ^ k1
@@ -2920,42 +2920,42 @@ theorem rule40_linear [CharZero 𝕜] (L : Laws I P) :
       * c) 2 ≠ 0 := fun h => hn2 (by
     linear_combination ((x ^ k2) ^ 2 * c + x ^ k2 * I.root (2 * c * I.root (a
         * c) 2) 2 + I.root (a * c) 2) * h + (x ^ k2) ^ 2
-        * L.root_sq _ (L.root_of_nonneg _ Hg3) + -1 * L.root_sq _ ((L.root_of_pos _ Hg1).1))
+        * L.root_sq _ Hr3 + -1 * L.root_sq _ (Hr1))
   have hn4 : I.root (a * c) 2 + -1 * I.root (2 * c * I.root (a * c) 2) 2 * x ^ k2 + c
       * (x ^ k2) ^ 2 ≠ 0 := fun h => hn3 (by linear_combination h)
   have hn5 : (x ^ k2) ^ 2 * c + x ^ k2 * I.root (2 * c * I.root (a * c) 2) 2 + I.root (a
       * c) 2 ≠ 0 := fun h => hn2 (by
     linear_combination ((x ^ k2) ^ 2 * c - x ^ k2 * I.root (2 * c * I.root (a
         * c) 2) 2 + I.root (a * c) 2) * h + (x ^ k2) ^ 2
-        * L.root_sq _ (L.root_of_nonneg _ Hg3) + -1 * L.root_sq _ ((L.root_of_pos _ Hg1).1))
+        * L.root_sq _ Hr3 + -1 * L.root_sq _ (Hr1))
   have hn6 : I.root (a * c) 2 + I.root (2 * c * I.root (a * c) 2) 2 * x ^ k2 + c
       * (x ^ k2) ^ 2 ≠ 0 := fun h => hn5 (by linear_combination h)
   have hn7 : -(a * c) ≠ 0 := by
     rw [show -(a * c) = (-1) * a * c by ring]
     exact mul_ne_zero (mul_ne_zero (by norm_num) (H7)) (H8)
   have hn8 : I.root (a * c) 2 ≠ 0 := fun h => hn7 (by
-    linear_combination -I.root (a * c) 2 * h + 1 * L.root_sq _ ((L.root_of_pos _ Hg1).1))
+    linear_combination -I.root (a * c) 2 * h + 1 * L.root_sq _ (Hr1))
   have hn9 : 2 * c * I.root (a * c) 2 ≠ 0 := by
     rw [show 2 * c * I.root (a * c) 2 = 2 * c * I.root (a * c) 2 by ring]
     exact mul_ne_zero (mul_ne_zero (by norm_num) (H8)) (hn8)
   have hn10 : 2 * I.root (a * c) 2 * I.root (2 * c * I.root (a * c) 2) 2 ≠ 0 := by
     rw [show 2 * I.root (a * c) 2 * I.root (2 * c * I.root (a * c) 2) 2 = 2 * I.root (2 * c
         * I.root (a * c) 2) 2 * I.root (a * c) 2 by ring]
-    exact mul_ne_zero (mul_ne_zero (by norm_num) ((L.root_ne (L.root_of_nonneg _ Hg3) hn9))) (hn8)
-  refine ⟨⟨⟨⟨hp1.1, ⟨(L.root_of_pos _ Hg1).1, (L.root_of_nonneg _ Hg3)⟩, (L.root_of_pos _ Hg1).1,
-      hp4.1⟩, ⟨⟨(L.root_of_pos _ Hg1).1, ⟨(L.root_of_pos _ Hg1).1, (L.root_of_nonneg _ Hg3)⟩,
-      hp4.1⟩, hp2.1⟩, hn4⟩, ⟨hp1.1, ⟨(L.root_of_pos _ Hg1).1, (L.root_of_nonneg _ Hg3)⟩,
-      (L.root_of_pos _ Hg1).1, hp4.1⟩, ⟨⟨(L.root_of_pos _ Hg1).1, ⟨(L.root_of_pos _ Hg1).1,
-      (L.root_of_nonneg _ Hg3)⟩, hp4.1⟩, hp2.1⟩, hn6⟩, ⟨⟨⟨(L.root_of_pos _ Hg1).1,
-      (L.root_of_pos _ Hg1).1, (L.root_of_nonneg _ Hg3)⟩, hn10⟩, ⟨(L.root_of_pos _ Hg1).1,
-      (L.root_of_pos _ Hg1).1, (L.root_of_nonneg _ Hg3)⟩, hn10⟩, ?_⟩
+    exact mul_ne_zero (mul_ne_zero (by norm_num) ((L.root_ne Hr3 hn9))) (hn8)
+  refine ⟨⟨⟨⟨hp1.1, ⟨Hr1, Hr3⟩, Hr1,
+      hp4.1⟩, ⟨⟨Hr1, ⟨Hr1, Hr3⟩,
+      hp4.1⟩, hp2.1⟩, hn4⟩, ⟨hp1.1, ⟨Hr1, Hr3⟩,
+      Hr1, hp4.1⟩, ⟨⟨Hr1, ⟨Hr1,
+      Hr3⟩, hp4.1⟩, hp2.1⟩, hn6⟩, ⟨⟨⟨Hr1,
+      Hr1, Hr3⟩, hn10⟩, ⟨Hr1,
+      Hr1, Hr3⟩, hn10⟩, ?_⟩
   have hx1 : f ^ k1 ≠ 0 := (zpow_ne_zero k1 H2)
   have hx2 : x ^ k1 ≠ 0 := (zpow_ne_zero k1 (L.pow.ne_zero _ _ H10))
   have hx3 : x ^ k2 ≠ 0 := (zpow_ne_zero k2 (L.pow.ne_zero _ _ H10))
-  have hx4 : I.root (2 * c * I.root (a * c) 2) 2 ≠ 0 := (L.root_ne (L.root_of_nonneg _ Hg3) hn9)
-  have hs1 := L.root_sq _ ((L.root_of_pos _ Hg1).1)
+  have hx4 : I.root (2 * c * I.root (a * c) 2) 2 ≠ 0 := (L.root_ne Hr3 hn9)
+  have hs1 := L.root_sq _ (Hr1)
   have hd1 : c ≠ 0 := H8
-  have hs2 := L.root_sq _ (L.root_of_nonneg _ Hg3)
+  have hs2 := L.root_sq _ Hr3
   have hn11 : (2 * I.root (a * c) 2) ≠ 0 := by
     rw [show (2 * I.root (a * c) 2) = 2 * I.root (a * c) 2 by ring]
     exact mul_ne_zero (by norm_num) (hn8)
@@ -2991,7 +2991,7 @@ theorem rule42_linear [CharZero 𝕜] (L : Laws I P) :
     Int.cast_zero, OfNat.ofNat_ne_zero] at hc hF ⊢
   generalize env "f" = f, env "m" = m, env "d" = d, env "e" = e, env "n" = n, env "a" = a,
       env "c" = c, env "n2" = n2 at *
-  obtain ⟨rfl, ⟨k1, hi1⟩, -, Hg1, ⟨H1, Hg2⟩, H2, H3, H4, H5, H6, H7, H8⟩ := hc
+  obtain ⟨rfl, ⟨k1, hi1⟩, -, ⟨Hr1, -⟩, H2, H3, H4, H5, H6, H7, H8, ⟨-, Hr3⟩, -⟩ := hc
   obtain rfl : n = 2 * (k1 : 𝕜) := by linear_combination 2 * hi1
   obtain ⟨⟨H9, H10⟩, H11, H12⟩ := hF
   have hz1 : x ^ (2 * k1) = (x ^ k1) ^ 2 := zpow_shift (n := k1) (L.pow.ne_zero _ _ H10) 2 0 (by ring) (by simp only [zpow_ofNat, pow_zero, mul_one])
@@ -3014,41 +3014,41 @@ theorem rule42_linear [CharZero 𝕜] (L : Laws I P) :
       * c) 2 ≠ 0 := fun h => hn2 (by
     linear_combination ((x ^ k1) ^ 2 * c + x ^ k1 * I.root (2 * c * I.root (a
         * c) 2) 2 + I.root (a * c) 2) * h + (x ^ k1) ^ 2
-        * L.root_sq _ (L.root_of_nonneg _ Hg2) + -1 * L.root_sq _ ((L.root_of_pos _ Hg1).1))
+        * L.root_sq _ Hr3 + -1 * L.root_sq _ (Hr1))
   have hn4 : I.root (a * c) 2 + -1 * I.root (2 * c * I.root (a * c) 2) 2 * x ^ k1 + c
       * (x ^ k1) ^ 2 ≠ 0 := fun h => hn3 (by linear_combination h)
   have hn5 : (x ^ k1) ^ 2 * c + x ^ k1 * I.root (2 * c * I.root (a * c) 2) 2 + I.root (a
       * c) 2 ≠ 0 := fun h => hn2 (by
     linear_combination ((x ^ k1) ^ 2 * c - x ^ k1 * I.root (2 * c * I.root (a
         * c) 2) 2 + I.root (a * c) 2) * h + (x ^ k1) ^ 2
-        * L.root_sq _ (L.root_of_nonneg _ Hg2) + -1 * L.root_sq _ ((L.root_of_pos _ Hg1).1))
+        * L.root_sq _ Hr3 + -1 * L.root_sq _ (Hr1))
   have hn6 : I.root (a * c) 2 + I.root (2 * c * I.root (a * c) 2) 2 * x ^ k1 + c
       * (x ^ k1) ^ 2 ≠ 0 := fun h => hn5 (by linear_combination h)
   have hn7 : -(a * c) ≠ 0 := by
     rw [show -(a * c) = (-1) * a * c by ring]
     exact mul_ne_zero (mul_ne_zero (by norm_num) (H7)) (H8)
   have hn8 : I.root (a * c) 2 ≠ 0 := fun h => hn7 (by
-    linear_combination -I.root (a * c) 2 * h + 1 * L.root_sq _ ((L.root_of_pos _ Hg1).1))
+    linear_combination -I.root (a * c) 2 * h + 1 * L.root_sq _ (Hr1))
   have hn9 : 2 * c * I.root (a * c) 2 ≠ 0 := by
     rw [show 2 * c * I.root (a * c) 2 = 2 * c * I.root (a * c) 2 by ring]
     exact mul_ne_zero (mul_ne_zero (by norm_num) (H8)) (hn8)
   have hn10 : 2 * I.root (a * c) 2 * I.root (2 * c * I.root (a * c) 2) 2 ≠ 0 := by
     rw [show 2 * I.root (a * c) 2 * I.root (2 * c * I.root (a * c) 2) 2 = 2 * I.root (2 * c
         * I.root (a * c) 2) 2 * I.root (a * c) 2 by ring]
-    exact mul_ne_zero (mul_ne_zero (by norm_num) ((L.root_ne (L.root_of_nonneg _ Hg2) hn9))) (hn8)
-  refine ⟨⟨⟨⟨H9, ⟨(L.root_of_pos _ Hg1).1, (L.root_of_nonneg _ Hg2)⟩, (L.root_of_pos _ Hg1).1,
-      hp3.1⟩, ⟨⟨(L.root_of_pos _ Hg1).1, ⟨(L.root_of_pos _ Hg1).1, (L.root_of_nonneg _ Hg2)⟩,
-      hp3.1⟩, hp1.1⟩, hn4⟩, ⟨H9, ⟨(L.root_of_pos _ Hg1).1, (L.root_of_nonneg _ Hg2)⟩,
-      (L.root_of_pos _ Hg1).1, hp3.1⟩, ⟨⟨(L.root_of_pos _ Hg1).1, ⟨(L.root_of_pos _ Hg1).1,
-      (L.root_of_nonneg _ Hg2)⟩, hp3.1⟩, hp1.1⟩, hn6⟩, ⟨⟨⟨(L.root_of_pos _ Hg1).1,
-      (L.root_of_pos _ Hg1).1, (L.root_of_nonneg _ Hg2)⟩, hn10⟩, ⟨(L.root_of_pos _ Hg1).1,
-      (L.root_of_pos _ Hg1).1, (L.root_of_nonneg _ Hg2)⟩, hn10⟩, ?_⟩
+    exact mul_ne_zero (mul_ne_zero (by norm_num) ((L.root_ne Hr3 hn9))) (hn8)
+  refine ⟨⟨⟨⟨H9, ⟨Hr1, Hr3⟩, Hr1,
+      hp3.1⟩, ⟨⟨Hr1, ⟨Hr1, Hr3⟩,
+      hp3.1⟩, hp1.1⟩, hn4⟩, ⟨H9, ⟨Hr1, Hr3⟩,
+      Hr1, hp3.1⟩, ⟨⟨Hr1, ⟨Hr1,
+      Hr3⟩, hp3.1⟩, hp1.1⟩, hn6⟩, ⟨⟨⟨Hr1,
+      Hr1, Hr3⟩, hn10⟩, ⟨Hr1,
+      Hr1, Hr3⟩, hn10⟩, ?_⟩
   have hx1 : P.pow (f * x) m ≠ 0 := (L.pow_ne H9)
   have hx2 : x ^ k1 ≠ 0 := (zpow_ne_zero k1 (L.pow.ne_zero _ _ H10))
-  have hx3 : I.root (2 * c * I.root (a * c) 2) 2 ≠ 0 := (L.root_ne (L.root_of_nonneg _ Hg2) hn9)
-  have hs1 := L.root_sq _ ((L.root_of_pos _ Hg1).1)
+  have hx3 : I.root (2 * c * I.root (a * c) 2) 2 ≠ 0 := (L.root_ne Hr3 hn9)
+  have hs1 := L.root_sq _ (Hr1)
   have hd1 : c ≠ 0 := H8
-  have hs2 := L.root_sq _ (L.root_of_nonneg _ Hg2)
+  have hs2 := L.root_sq _ Hr3
   have hn11 : (2 * I.root (a * c) 2) ≠ 0 := by
     rw [show (2 * I.root (a * c) 2) = 2 * I.root (a * c) 2 by ring]
     exact mul_ne_zero (by norm_num) (hn8)
