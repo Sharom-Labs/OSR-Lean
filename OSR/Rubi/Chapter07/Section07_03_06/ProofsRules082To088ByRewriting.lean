@@ -5,6 +5,7 @@ public import OSR.Toolkit.NoCommonDomain
 import OSR.Toolkit.BranchCutLogarithm
 import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Rubi.Chapter07.Section07_03_06.ProofsReciprocalPowers -- shake: keep (proof discovery)
 
 @[expose] public section
 noncomputable section

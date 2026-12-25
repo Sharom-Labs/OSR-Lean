@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules007To078
 import OSR.Toolkit.General
+import OSR.Rubi.Chapter05.Section05_03_06.ProofsReciprocalPowers -- shake: keep (proof discovery)
 
 @[expose] public section
 noncomputable section
