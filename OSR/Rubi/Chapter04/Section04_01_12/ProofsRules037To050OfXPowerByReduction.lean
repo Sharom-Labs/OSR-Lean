@@ -4,6 +4,7 @@ public import OSR.Rubi.Chapter04.Section04_01_12.StatedRules003To094
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.SignCalc
 import Mathlib.Data.String.Basic
+import OSR.Rubi.Chapter04.Section04_01_12.ProofsRules029To050OfXPowerByReduction -- shake: keep (proof discovery)
 import OSR.Toolkit.TrigReduction
 
 @[expose] public section

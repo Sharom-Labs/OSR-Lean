@@ -3,6 +3,7 @@ module
 public import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules026To051OfCscPowerByReduction
 public import OSR.Toolkit.MonomialPower
 public import OSR.Toolkit.TrigonometricRadicands
+import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules052To076ByReduction -- shake: keep (proof discovery)
 import OSR.Toolkit.FactorReduction
 
 @[expose] public section

@@ -2,6 +2,12 @@ module
 
 import OSR.Algebra
 
+public meta import OSR.Algebra -- shake: keep
+public meta import OSR.Core.Expr -- shake: keep
+public meta import OSR.Core.Registry -- shake: keep
+public meta import OSR.Core.Rewrite -- shake: keep
+public meta import OSR.Core.Rule -- shake: keep
+
 @[expose] public section
 
 /-!

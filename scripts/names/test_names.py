@@ -66,6 +66,20 @@ class Text(unittest.TestCase):
         self.assertEqual(check.text_problems("OSR/Toolkit/Good.lean", good), [])
 
 
+class IsolatedNames(unittest.TestCase):
+    def test_namespace_named_after_a_rule_in_another_module(self):
+        """A witness may use a real rule's namespace but not a misspelling or an unrelated rule's name."""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "OSR").mkdir()
+            (root / "OSR/Rules.lean").write_text("def OSR.Rubi.someRule : Nat := 1\n", encoding="utf-8")
+            names = ("OSR.Rubi.someRule", "OSR.Rubi.someRuIe", "OSR.Other.someRule")
+            messages = [f"CheckNames.lean:{i}:0: error: {name}.witness: the namespace {name} "
+                        "is not in PascalCase, and there is no declaration with that name"
+                        for i, name in enumerate(names, start=1)]
+            self.assertEqual(check.wrong("\n".join(messages), lambda: check.anywhere(root)), messages[1:])
+
+
 class RuleNames(unittest.TestCase):
     def test_variant(self):
         base = "rubi01_01Rule002XPowerReduction"

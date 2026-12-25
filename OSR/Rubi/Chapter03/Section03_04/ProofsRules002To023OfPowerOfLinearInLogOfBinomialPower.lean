@@ -61,7 +61,7 @@ open OSR OSR.Calculus Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
 
 /-- `integration.rubi03_04Rule010XPowerTimesLinearInLogOfBinomialPowerReductionListCopyNondegenerate` over ℝ in the extension. -/
-theorem rubi03_04Rule010XPowerTimesLinearInLogOfBinomialPowerReductionListCopyNondegenerate_holds_real_with_heads (P : FractionalPower.PowerExtension FieldInterpretation.real) (K : FractionalPower.PowerDerivativeLaws FieldInterpretation.real P) :
+theorem rubi03_04Rule010XPowerTimesLinearInLogOfBinomialPowerReductionListCopyNondegenerate_holds_real_with_heads_aux (P : FractionalPower.PowerExtension FieldInterpretation.real) (K : FractionalPower.PowerDerivativeLaws FieldInterpretation.real P) :
     FractionalPower.ReductionHoldsForAllExponents FieldInterpretation.real P "x" rubi03_04Rule010XPowerTimesLinearInLogOfBinomialPowerReductionListCopyNondegenerate.conditions rubi03_04Rule010XPowerTimesLinearInLogOfBinomialPowerReductionListCopyNondegenerate.body
       rubi03_04Rule010XPowerTimesLinearInLogOfBinomialPowerReductionListCopyNondegenerate.result rubi03_04Rule010XPowerTimesLinearInLogOfBinomialPowerReductionListCopyNondegenerate.integrals := by
   intro env hcs t hF
@@ -100,7 +100,7 @@ theorem rubi03_04Rule010XPowerTimesLinearInLogOfBinomialPowerReductionListCopyNo
   linear_combination (-(U * (a + b * Lg))) * hi
 
 theorem rubi03_04Rule010XPowerTimesLinearInLogOfBinomialPowerReductionListCopyNondegenerate_holds_real : rubi03_04Rule010XPowerTimesLinearInLogOfBinomialPowerReductionListCopyNondegenerate.HoldsForAllExponents .real :=
-  rubi03_04Rule010XPowerTimesLinearInLogOfBinomialPowerReductionListCopyNondegenerate_holds_real_with_heads FractionalPower.PowerExtension.real FractionalPower.PowerDerivativeLaws.real
+  rubi03_04Rule010XPowerTimesLinearInLogOfBinomialPowerReductionListCopyNondegenerate_holds_real_with_heads_aux FractionalPower.PowerExtension.real FractionalPower.PowerDerivativeLaws.real
 
 end
 
@@ -152,7 +152,7 @@ macro_rules
   | `(tactic| simpl [$xs,*] $[$loc:location]?) => `(tactic| simp [$xs,*] $[$loc:location]?)
 
 /-- `rubi03_04Rule010XPowerTimesLinearInLogOfBinomialPowerReductionListCopyNondegenerateConstantLogCase`, stated through its shared definition. -/
-def rubi03_04Rule010XPowerTimesLinearInLogOfBinomialPowerReductionListCopyNondegenerateConstantLogCase : CalculusRule := Section03_04.powerLogBinomialNondegenerateRestricted
+def rubi03_04Rule010XPowerTimesLinearInLogOfBinomialPowerReductionListCopyNondegenerateConstantLogCase : CalculusRule := { Section03_04.powerLogBinomialNondegenerateRestricted with id := "integration.rubi03_04Rule010XPowerTimesLinearInLogOfBinomialPowerReductionListCopyNondegenerateConstantLogCase" }
 
 theorem rubi03_04Rule010XPowerTimesLinearInLogOfBinomialPowerReductionListCopyNondegenerateConstantLogCase_holds_complex_integer_exponents : rubi03_04Rule010XPowerTimesLinearInLogOfBinomialPowerReductionListCopyNondegenerateConstantLogCase.Holds .complex := by
   show Section03_04.powerLogBinomialNondegenerateRestricted.Holds .complex

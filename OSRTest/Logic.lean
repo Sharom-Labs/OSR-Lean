@@ -2,6 +2,9 @@ module
 
 import OSR.Logic
 
+public meta import OSR.Core.Logic -- shake: keep
+public meta import OSR.Logic -- shake: keep
+
 @[expose] public section
 
 /-!

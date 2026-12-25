@@ -6,6 +6,11 @@ import OSR.Core.Decide
 import OSR.Toolkit.BranchCuts
 import OSR.Toolkit.PowersOfSquares
 
+public meta import OSR.Core.Calculus -- shake: keep
+public meta import OSR.Core.Decide -- shake: keep
+public meta import OSR.Core.Expr -- shake: keep
+public meta import OSR.Core.Rule -- shake: keep
+
 @[expose] public section
 
 /-!

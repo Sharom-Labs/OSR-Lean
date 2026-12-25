@@ -230,7 +230,7 @@ macro_rules
   | `(tactic| simpl [$xs,*] $[$loc:location]?) => `(tactic| simp [$xs,*] $[$loc:location]?)
 
 /-- `rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyNondegenerateConstantLogCase`, stated through its shared definition. -/
-def rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyNondegenerateConstantLogCase : CalculusRule := Section03_03.powerLogMonomialLogLinearNondegenerateRestricted
+def rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyNondegenerateConstantLogCase : CalculusRule := { Section03_03.powerLogMonomialLogLinearNondegenerateRestricted with id := "integration.rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyNondegenerateConstantLogCase" }
 
 theorem rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyNondegenerateConstantLogCase_holds_complex_integer_exponents : rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyNondegenerateConstantLogCase.Holds .complex := by
   show Section03_03.powerLogMonomialLogLinearNondegenerateRestricted.Holds .complex
@@ -328,7 +328,7 @@ macro_rules
   | `(tactic| simpl [$xs,*] $[$loc:location]?) => `(tactic| simp [$xs,*] $[$loc:location]?)
 
 /-- `rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReductionListCopyNondegenerateConstantLogCase`, stated through its shared definition. -/
-def rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReductionListCopyNondegenerateConstantLogCase : CalculusRule := Section03_03.powerTwoLogLinearNondegenerateRestricted
+def rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReductionListCopyNondegenerateConstantLogCase : CalculusRule := { Section03_03.powerTwoLogLinearNondegenerateRestricted with id := "integration.rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReductionListCopyNondegenerateConstantLogCase" }
 
 theorem rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReductionListCopyNondegenerateConstantLogCase_holds_complex_integer_exponents : rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReductionListCopyNondegenerateConstantLogCase.Holds .complex := by
   show Section03_03.powerTwoLogLinearNondegenerateRestricted.Holds .complex
@@ -410,7 +410,7 @@ macro_rules
   | `(tactic| simpl [$xs,*] $[$loc:location]?) => `(tactic| simp [$xs,*] $[$loc:location]?)
 
 /-- `rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionNondegenerateZeroLogFactorCase`, stated through its shared definition. -/
-def rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionNondegenerateZeroLogFactorCase : CalculusRule := Section03_03.logMonomialLogLinearOverXNondegenerateRestricted
+def rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionNondegenerateZeroLogFactorCase : CalculusRule := { Section03_03.logMonomialLogLinearOverXNondegenerateRestricted with id := "integration.rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionNondegenerateZeroLogFactorCase" }
 
 theorem rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionNondegenerateZeroLogFactorCase_holds_complex_integer_exponents : rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionNondegenerateZeroLogFactorCase.Holds .complex := by
   show Section03_03.logMonomialLogLinearOverXNondegenerateRestricted.Holds .complex

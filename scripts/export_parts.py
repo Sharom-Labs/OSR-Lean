@@ -60,7 +60,7 @@ STORE = Path(os.environ.get("OSR_EXPORT_STORE") or ROOT / ".lake" / "export-part
 DIGEST_MARK = "@@SOURCE_DIGEST@@".ljust(64, "_")
 FIELD, RECORD = b"\x1f", b"\x1e"
 TOOLCHAIN = ("Init", "Std", "Lean", "Lake")
-CODE = ("scripts/export.py", "scripts/export_parts.py", "scripts/Export.lean", "lean-toolchain",
+CODE = ("scripts/export.py", "scripts/export_parts.py", "scripts/rule_names.py", "scripts/Export.lean", "lean-toolchain",
         "lake-manifest.json", "lakefile.toml")
 TABLES = ("data/rule-notes.tsv", "data/no-instance.tsv", "data/no-common-domain.tsv", "data/not-migrated.tsv")
 

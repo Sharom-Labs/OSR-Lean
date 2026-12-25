@@ -3,6 +3,7 @@ module
 public import OSR.Rubi.Chapter01.Section01_02_04_02.StatedRules001To021
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.Rubi.Chapter01.Section01_02_04_02.ProofsRules001To021OfXPowerAndPowerOfXPowerSumByReduction -- shake: keep (proof discovery)
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section

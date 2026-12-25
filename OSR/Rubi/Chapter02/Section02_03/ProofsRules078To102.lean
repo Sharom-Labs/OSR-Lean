@@ -55,7 +55,7 @@ theorem Section02_03.complex_zpow_eq_zpow_mul_zpow_of_log (f z a b v : ℂ) (n i
   simpa [hn,hi,hj] using complex_cpow_add_mul_log f z a b v hf hz
 
 /-- `rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerate`, stated through its shared definition. -/
-def rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerate : CalculusRule := exponentialSplitRepairedRule
+def rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerate : CalculusRule := { exponentialSplitRepairedRule with id := "integration.rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerate" }
 
 theorem rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerate_holds_complex_integer_exponents : rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerate.Holds .complex := by
   show exponentialSplitRepairedRule.Holds .complex

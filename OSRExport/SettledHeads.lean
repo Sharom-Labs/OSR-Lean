@@ -10,6 +10,7 @@ import OSR.Heads.Erfi
 import OSR.Heads.ExpIntegralE
 import OSR.Heads.FresnelC
 import OSR.Heads.FresnelS
+import OSR.Heads.Gamma
 import OSR.Heads.Hypergeometric2F1
 import OSR.Heads.HypergeometricPFQ
 import OSR.Heads.Identity

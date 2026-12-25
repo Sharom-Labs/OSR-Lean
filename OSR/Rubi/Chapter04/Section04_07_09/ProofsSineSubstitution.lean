@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules001To100
 public import OSR.Toolkit.SubstitutionDomain
+import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules026To050OfLinearPowerByExpansion -- shake: keep (proof discovery)
 import OSR.Toolkit.LocallyConstantSubstitution
 
 @[expose] public section

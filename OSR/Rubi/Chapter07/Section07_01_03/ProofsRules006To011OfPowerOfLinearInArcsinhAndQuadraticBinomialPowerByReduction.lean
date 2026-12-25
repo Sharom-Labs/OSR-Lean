@@ -3,6 +3,7 @@ module
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.Chapter07.Section07_01_03.StatedRules002To017
 public import OSR.Toolkit.LinearCombination
+import OSR.Rubi.Chapter07.Section07_01_03.ProofsRules003To015OfPowerOfLinearInArcsinh -- shake: keep (proof discovery)
 import OSR.Toolkit.ReductionTwoIntegrals
 import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.WeightedInverseFunctionFree

@@ -131,7 +131,7 @@ theorem rubi06_07_07Rule031ExpTimesCoshPowerTimesPowerOfLinearInSinhRewriting_ho
   generalize (f + g * Complex.sinh (d + e * x)) ^ k = Z at *
   field_simp
 
-theorem rubi06_07_07Rule028ExpTimesPowerOfLinearInSinhRewriting_holds_complex_with_heads (E : HeadInterpretation ℂ) {F' : Expr}
+theorem rubi06_07_07Rule028ExpTimesPowerOfLinearInSinhRewriting_holds_complex_with_heads_aux (E : HeadInterpretation ℂ) {F' : Expr}
     (hB : RestrictedIntegrandHasValueAndPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) rubi06_07_07Rule028ExpTimesPowerOfLinearInSinhRewriting.conditions rubi06_07_07Rule028ExpTimesPowerOfLinearInSinhRewriting.body F'
       [((.app1 .cosh (.app2 .add (.app2 .add (.app2 .mul (.var "d") (.pow (.int 2) (.int (-1))))
         (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "f")) (.const .pi))
@@ -189,7 +189,7 @@ theorem rubi06_07_07Rule028ExpTimesPowerOfLinearInSinhRewriting_branch_cuts_thin
 /-- Off the branch cut of the new base, over ℂ. -/
 theorem rubi06_07_07Rule028ExpTimesPowerOfLinearInSinhRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_07_07Rule028ExpTimesPowerOfLinearInSinhRewriting.heads rubi06_07_07Rule028ExpTimesPowerOfLinearInSinhRewriting .complex :=
   holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi06_07_07Rule028ExpTimesPowerOfLinearInSinhRewriting.heads]) rubi06_07_07Rule028ExpTimesPowerOfLinearInSinhRewriting_branch_cuts_thin_complex (.inl rfl)
-    fun E => rubi06_07_07Rule028ExpTimesPowerOfLinearInSinhRewriting_holds_complex_with_heads E (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi06_07_07Rule028ExpTimesPowerOfLinearInSinhRewriting]))
+    fun E => rubi06_07_07Rule028ExpTimesPowerOfLinearInSinhRewriting_holds_complex_with_heads_aux E (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi06_07_07Rule028ExpTimesPowerOfLinearInSinhRewriting]))
 
 end
 

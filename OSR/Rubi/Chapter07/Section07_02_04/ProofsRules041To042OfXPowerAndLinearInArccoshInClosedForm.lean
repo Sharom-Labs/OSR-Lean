@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.Chapter07.Section07_02_04.StatedRules041To042
 public import OSR.Toolkit.NoCommonDomain
+import OSR.Rubi.Chapter07.Section07_02_04.ProofsRules041To042OfXPowerAndLinearInArccoshInClosedFormPart2 -- shake: keep (proof discovery)
 
 @[expose] public section
 noncomputable section

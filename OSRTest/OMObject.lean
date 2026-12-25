@@ -3,6 +3,12 @@ module
 import OSR.OMObject
 import OSR.Trigonometry
 
+public meta import OSR.Core.Expr -- shake: keep
+public meta import OSR.Core.OMObject -- shake: keep
+public meta import OSR.OMObject -- shake: keep
+public meta import OSR.Semantics -- shake: keep
+public meta import OSR.Trigonometry -- shake: keep
+
 @[expose] public section
 
 /-!

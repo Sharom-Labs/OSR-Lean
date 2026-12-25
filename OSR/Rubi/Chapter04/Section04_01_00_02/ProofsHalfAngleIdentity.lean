@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_01_00_02.StatedRules001To025
 public import OSR.Toolkit.LinearCombination
+import OSR.Rubi.Chapter04.Section04_01_00_02.ProofsRules001To034OfTanPowerByReduction -- shake: keep (proof discovery)
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section

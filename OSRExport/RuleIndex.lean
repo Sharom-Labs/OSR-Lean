@@ -1,5 +1,6 @@
 import OSR.Calculus
 import OSR.Core.CalculusRewrite
+import OSR.Rewrite
 
 /-!
 # An index of the rules for the conformance cases
@@ -8,7 +9,7 @@ The conformance cases of the Integration set need the first rule that applies to
 rule.  `Calculus.rewriteWithFirstMatchingRule` tries every rule; `RuleIndex.rewrite` gives the same result and tries only the rules
 whose *key* fits the seed.
 
-The matcher (`matchAux`) is syntactic: a variable of the pattern takes any expression (the same one at each of
+The matcher (`matchExprExtending`) is syntactic: a variable of the pattern takes any expression (the same one at each of
 its places), and every other node only the same node.  The key of a pattern has the nodes of its first
 `keyDepth` levels, `none` at and below a variable.  If a pattern matches an expression, their keys fit
 (`keysFit_of_matchAux`), so no rule that applies is left out; whether a rule applies, `CalculusRule.apply?` decides.
@@ -82,7 +83,7 @@ theorem keysFit_of_matchAux (free : String → Bool) : ∀ (d : Nat) (p e : Expr
       intro q f τ τ' hτ hm
       refine ⟨keysFit_of_matchAux free d q f τ τ' hτ hm, fun n hn => ?_⟩
       obtain ⟨y, hy⟩ := hτ n hn
-      exact ⟨y, (matchAux_spec q f τ τ' hm).1 n _ hy⟩
+      exact ⟨y, (matchExprExtending_extends_and_subst_eq q f τ τ' hm).1 n _ hy⟩
     cases p with
     | var n =>
       by_cases hn : free n

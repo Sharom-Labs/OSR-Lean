@@ -4,6 +4,7 @@ public import OSR.Rubi.Chapter05.Section05_05_01.StatedRules001To036
 public import OSR.Toolkit.ReciprocalQuadratic
 public import OSR.Toolkit.ReciprocalSubstitution
 public import OSR.Toolkit.SubstitutionDomain
+import OSR.Rubi.Chapter05.Section05_05_01.ProofsRules001To020ByReduction -- shake: keep (proof discovery)
 import OSR.Toolkit.DefinedCondition
 import OSR.Toolkit.InverseSecantSubstitution
 

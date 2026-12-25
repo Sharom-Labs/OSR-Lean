@@ -47,7 +47,7 @@ macro_rules
   | `(tactic| projectGuard [$xs,*] from $h) => `(tactic| simpa [$xs,*] using $h)
 variable {K : Type} [NontriviallyNormedField K]
 
-theorem rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate_holds_real_with_heads_integer_exponents  : ReductionHolds FieldInterpretation.real "x" rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate.conditions rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate.body rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate.result rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate.integrals := by
+theorem rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate_holds_real_with_heads_integer_exponents_aux  : ReductionHolds FieldInterpretation.real "x" rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate.conditions rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate.body rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate.result rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate.integrals := by
   intro env guards t source
   have im : intValue? (-1:ℝ)=some (-1:ℤ) := (intValue?_eq_some_iff _ _).2 (by norm_num)
   have i2 : intValue? (2:ℝ)=some (2:ℤ) := (intValue?_eq_some_iff _ _).2 (by norm_num)
@@ -101,7 +101,7 @@ theorem rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate
         field_simp [nz]
         ring
 
-theorem rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate_holds_real_integer_exponents : rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate.Holds .real := rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate_holds_real_with_heads_integer_exponents
+theorem rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate_holds_real_integer_exponents : rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate.Holds .real := rubi01_01_02_05Rule031ThreeQuadraticBinomialPowersExpansionNondegenerate_holds_real_with_heads_integer_exponents_aux
 
 /-- The third weight may vary with x; neither its derivative nor constancy is required.
 The two leading weights may vary as well. Wherever they denote the p and q powers,
@@ -114,7 +114,7 @@ theorem rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansion_weighted_par
   field_simp [det]
   ring
 
-theorem rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansionNondegenerate_holds_real_with_heads_integer_exponents  : ReductionHolds FieldInterpretation.real "x" rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansionNondegenerate.conditions rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansionNondegenerate.body rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansionNondegenerate.result rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansionNondegenerate.integrals := by
+theorem rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansionNondegenerate_holds_real_with_heads_integer_exponents_aux  : ReductionHolds FieldInterpretation.real "x" rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansionNondegenerate.conditions rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansionNondegenerate.body rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansionNondegenerate.result rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansionNondegenerate.integrals := by
   intro env guards t source
   have im : intValue? (-1:ℝ)=some (-1:ℤ) := (intValue?_eq_some_iff _ _).2 (by norm_num)
   have i2 : intValue? (2:ℝ)=some (2:ℤ) := (intValue?_eq_some_iff _ _).2 (by norm_num)
@@ -166,7 +166,7 @@ theorem rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansionNondegenerate
         subst Dval
         ring
 
-theorem rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansionNondegenerate_holds_real_integer_exponents : rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansionNondegenerate.Holds .real := rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansionNondegenerate_holds_real_with_heads_integer_exponents
+theorem rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansionNondegenerate_holds_real_integer_exponents : rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansionNondegenerate.Holds .real := rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansionNondegenerate_holds_real_with_heads_integer_exponents_aux
 
 end
 
@@ -178,7 +178,7 @@ local syntax "projectNum" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
 
-theorem rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansion_not_holds_real_with_heads_integer_exponents  : ¬ ReductionHolds FieldInterpretation.real "x" rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansion.conditions rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansion.body rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansion.result rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansion.integrals := by
+theorem rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansion_not_holds_real_with_heads_integer_exponents_aux  : ¬ ReductionHolds FieldInterpretation.real "x" rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansion.conditions rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansion.body rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansion.result rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansion.integrals := by
   let sample := fun s:String => if s="p" ∨ s="q" then -1 else (1:ℝ)
   let slope := fun hole:String=>eval FieldInterpretation.real (Function.update sample "x" (1:ℝ)) (if hole="I1" then rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansion.integrals[0].2 else rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansion.integrals[1].2)
   apply not_reductionHolds_of_result_undefined sample (1:ℝ) ?_ ?_ (fun hole v => slope hole*v) ?_ ?_
@@ -192,7 +192,7 @@ theorem rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansion_not_holds_re
   · projectNum [rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansion,Defined,eval,Condition.Holds,sample,FieldInterpretation.real,Toolkit.intValue_real_neg_one,Toolkit.intValue_real_zero,Toolkit.intValue_real_one,Toolkit.intValue_real_two,Toolkit.intValue_real_three,Toolkit.intValue_real_four,Real.sqrt_eq_zero',assignmentWithIntegralValues]
 
 /-- counterexample over ℝ: the witness is in the proof (no finding was recorded for it before core v2). -/
-theorem rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansion_not_holds_real_integer_exponents : ¬rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansion.Holds .real := rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansion_not_holds_real_with_heads_integer_exponents
+theorem rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansion_not_holds_real_integer_exponents : ¬rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansion.Holds .real := rubi01_01_02_05Rule032ThreeQuadraticBinomialPowersExpansion_not_holds_real_with_heads_integer_exponents_aux
 
 end
 

@@ -3,6 +3,7 @@ module
 public import OSR.Rubi.Chapter04.Section04_05_01_01.StatedRules001To021
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.Rubi.Chapter04.Section04_05_01_01.ProofsRules001To021 -- shake: keep (proof discovery)
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section

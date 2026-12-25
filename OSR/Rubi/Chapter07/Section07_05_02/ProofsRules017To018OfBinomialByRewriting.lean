@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.Chapter07.Section07_05_02.StatedRules001To032
 public import OSR.Toolkit.LinearCombination
+import OSR.Rubi.Chapter07.Section07_05_02.ProofsRules002To027 -- shake: keep (proof discovery)
 import OSR.Toolkit.ReductionTwoIntegrals
 import OSR.Toolkit.SubstitutionDomain
 

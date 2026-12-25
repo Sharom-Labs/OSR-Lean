@@ -3,6 +3,8 @@ module
 public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules001To161
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.Rubi.Chapter07.Section07_03_04.ProofsRules078To101OfXPowerByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_04.ProofsRules128To152OfXByExpansion -- shake: keep (proof discovery)
 
 @[expose] public section
 noncomputable section

@@ -8,6 +8,7 @@ import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter08.Section08_03.Lemmas
 import OSR.Rubi.Chapter08.Section08_06.Lemmas
 import OSR.Rubi.Chapter08.Section08_09.Lemmas
+import OSR.Rubi.Chapter08.Section08_09.ProofsRules014To042InClosedForm -- shake: keep (proof discovery)
 import OSR.Toolkit.ElementaryDerivatives
 import OSR.Toolkit.PowerSubstitution
 

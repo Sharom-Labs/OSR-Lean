@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_01_03_01.StatedRule039
 import OSR.FractionalPower.WithExt
+import OSR.Rubi.Chapter04.Section04_01_03_01.ProofsRule039LinearInSinOverProductOfSqrtSinAndSqrtOfLinearInSinClosedForm -- shake: keep (proof discovery)
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.SlitRoots

@@ -82,6 +82,9 @@ def set_up(whole: bool) -> None:
     # The modules: what the sections and the exporter import.
     todo = [aggregate.module_name(p) for d in ("OSRExport", "OSRText") for p in sorted(Path(ROOT / d).glob("*.lean"))]
     todo += aggregate.osr_modules() if whole else [r[i] for r in rows for i in (2, 3)]
+    # A subset of rules still exports the full registry, including heads those rules do not use.
+    if not whole:
+        todo += sorted(aggregate.module_name(p) for p in (ROOT / "OSR/Heads").rglob("*.lean"))
     modules: set[str] = set()
     while todo:
         m = todo.pop()
@@ -90,7 +93,7 @@ def set_up(whole: bool) -> None:
             modules.add(m)
             todo += export_parts.imports_of(source)
     here = [Path(f) for f in ("lakefile.toml", "lake-manifest.json", "lean-toolchain", "scripts/aggregate.py",
-                              "scripts/export.py", "scripts/export_parts.py", "scripts/Export.lean",
+                              "scripts/export.py", "scripts/export_parts.py", "scripts/rule_names.py", "scripts/Export.lean",
                               "scripts/source-digest.sh", "scripts/validate.py", "schemas/ruleset.schema.json")]
     here += [Path(p.name) for p in sorted(ROOT.glob("OSR*.lean"))]
     copy_files(here + [path_of(m).with_suffix(".lean") for m in sorted(modules)])
@@ -241,7 +244,9 @@ def check_everything_stale() -> None:
 
 def check_comparison() -> None:
     """`--compare` accepts the good parts, and finds a stored part that is wrong although its key and its hash fit."""
-    must(export("reused", "--compare"), "--compare")
+    # Recompute the base with only its imports; discovery order must not change the part.
+    (INDEX.parent / "base").unlink()
+    must(export("reused", "--compare"), "--compare after regenerating the base part")
     index = json.loads(INDEX.read_text())
     part = next(k for k in sorted(index) if k.startswith("cases/"))
     file = INDEX.parent / part

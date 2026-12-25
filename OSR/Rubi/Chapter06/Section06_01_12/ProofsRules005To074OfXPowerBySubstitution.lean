@@ -8,6 +8,8 @@ public import OSR.Toolkit.ReciprocalSubstitution
 public import OSR.Toolkit.RootSubstitution
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.WithExt
+import OSR.Rubi.Chapter06.Section06_01_12.ProofsRules001To024 -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter06.Section06_01_12.ProofsRules029To050OfXPowerByReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter08.Section08_05.Lemmas
 import OSR.Toolkit.BranchCutLogarithm
 import OSR.Toolkit.BranchCutShapes

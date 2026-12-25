@@ -2,6 +2,8 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_01_06.StatedRules001To059
 public import OSR.Toolkit.LinearCombination
+import OSR.Rubi.Chapter04.Section04_01_06.ProofsRules028To052 -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_06.ProofsRules053To059ByRewriting -- shake: keep (proof discovery)
 
 @[expose] public section
 noncomputable section

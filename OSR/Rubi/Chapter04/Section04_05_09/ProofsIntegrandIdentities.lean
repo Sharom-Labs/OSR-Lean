@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_05_09.StatedRules001To022
 public import OSR.Toolkit.LinearCombination
+import OSR.Rubi.Chapter04.Section04_05_09.ProofsRules001To022ByRewriting -- shake: keep (proof discovery)
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section

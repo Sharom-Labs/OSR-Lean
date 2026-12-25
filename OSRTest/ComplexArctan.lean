@@ -19,7 +19,7 @@ example : (1 + (-I) * I) / (1 - (-I) * I) ∉ slitPlane := by
   rw [arctan_log_mem_slitPlane_iff]
   norm_num
 
-/-- info: 'OSR.hasStrictDerivAt_complexArctan' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'OSR.hasStrictDerivAt_complex_arctan' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms hasStrictDerivAt_complex_arctan
 /-- info: 'OSR.arctan_log_mem_slitPlane_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/

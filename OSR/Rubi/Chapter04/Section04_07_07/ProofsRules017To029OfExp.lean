@@ -4,6 +4,7 @@ public import OSR.Rubi.Chapter04.Section04_07_07.StatedRules001To042
 public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.Rubi.Chapter04.Section04_07_07.ProofsRules028To042OfExp -- shake: keep (proof discovery)
 import OSR.Toolkit.ReductionExponent
 import OSR.Toolkit.TrigReduction
 

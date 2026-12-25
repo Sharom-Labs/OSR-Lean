@@ -255,7 +255,7 @@ set_option linter.unnecessarySeqFocus false
 open OSR OSR.Calculus Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 
-theorem rubi06_07_07Rule035ExpTimesLinearInSinhOverLinearInCoshExpansion_holds_real_with_heads_integer_exponents :
+theorem rubi06_07_07Rule035ExpTimesLinearInSinhOverLinearInCoshExpansion_holds_real_with_heads_integer_exponents_aux :
     ReductionHolds FieldInterpretation.real "x" rubi06_07_07Rule035ExpTimesLinearInSinhOverLinearInCoshExpansion.conditions rubi06_07_07Rule035ExpTimesLinearInSinhOverLinearInCoshExpansion.body rubi06_07_07Rule035ExpTimesLinearInSinhOverLinearInCoshExpansion.result rubi06_07_07Rule035ExpTimesLinearInSinhOverLinearInCoshExpansion.integrals := by
   intro env hc t hF
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
@@ -272,7 +272,7 @@ theorem rubi06_07_07Rule035ExpTimesLinearInSinhOverLinearInCoshExpansion_holds_r
     simp [rubi06_07_07Rule035ExpTimesLinearInSinhOverLinearInCoshExpansion, eval, Toolkit.toInt_real_zero FieldInterpretation.real, Toolkit.toInt_one FieldInterpretation.real, Toolkit.toInt_real_two FieldInterpretation.real, Toolkit.toInt_three FieldInterpretation.real, Toolkit.toInt_four FieldInterpretation.real, Toolkit.toInt_real_neg_one FieldInterpretation.real, Toolkit.toInt_neg_two FieldInterpretation.real, Toolkit.toInt_neg_three FieldInterpretation.real, Toolkit.toInt_neg_four FieldInterpretation.real, FieldInterpretation.real, RealFunctions.sec, RealFunctions.csc, RealFunctions.coth, RealFunctions.sech, RealFunctions.csch, Real.tanh_eq_sinh_div_cosh, Real.cot_eq_cos_div_sin, Real.tan_eq_sin_div_cos]
     first | ring1 | (field_simp; ring1) | (field_simp; done) | simp
 
-theorem rubi06_07_07Rule035ExpTimesLinearInSinhOverLinearInCoshExpansion_holds_real_integer_exponents : rubi06_07_07Rule035ExpTimesLinearInSinhOverLinearInCoshExpansion.Holds .real := rubi06_07_07Rule035ExpTimesLinearInSinhOverLinearInCoshExpansion_holds_real_with_heads_integer_exponents
+theorem rubi06_07_07Rule035ExpTimesLinearInSinhOverLinearInCoshExpansion_holds_real_integer_exponents : rubi06_07_07Rule035ExpTimesLinearInSinhOverLinearInCoshExpansion.Holds .real := rubi06_07_07Rule035ExpTimesLinearInSinhOverLinearInCoshExpansion_holds_real_with_heads_integer_exponents_aux
 
 end
 

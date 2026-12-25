@@ -5,6 +5,12 @@ import OSR.Core.Json
 import OSR.Core.Status
 import OSR.Semantics
 
+public meta import OSR.Core.Expr -- shake: keep
+public meta import OSR.Core.Json -- shake: keep
+public meta import OSR.Core.Registry -- shake: keep
+public meta import OSR.Core.Status -- shake: keep
+public meta import OSR.Semantics -- shake: keep
+
 @[expose] public section
 
 /-!

@@ -202,7 +202,7 @@ theorem rubi04_05_02_02Rule038CscPowerTimesTwoPowersOfLinearInCscSubstitutionRea
   rw [h]
   simpa using f0
 
-theorem rubi04_05_02_02Rule038CscPowerTimesTwoPowersOfLinearInCscSubstitutionRealForm_holds_real_with_heads (E : HeadInterpretation ℝ) : SubstitutionHoldsForAllExponents (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) "x" rubi04_05_02_02Rule038CscPowerTimesTwoPowersOfLinearInCscSubstitutionRealForm.conditions
+theorem rubi04_05_02_02Rule038CscPowerTimesTwoPowersOfLinearInCscSubstitutionRealForm_holds_real_with_heads_aux (E : HeadInterpretation ℝ) : SubstitutionHoldsForAllExponents (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) "x" rubi04_05_02_02Rule038CscPowerTimesTwoPowersOfLinearInCscSubstitutionRealForm.conditions
     (undefinedAtZerosOf rubi04_05_02_02Rule038CscPowerTimesTwoPowersOfLinearInCscSubstitutionRealForm.body [(.app1 .cot (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))]) rubi04_05_02_02Rule038CscPowerTimesTwoPowersOfLinearInCscSubstitutionRealForm.result rubi04_05_02_02Rule038CscPowerTimesTwoPowersOfLinearInCscSubstitutionRealForm.integrals rubi04_05_02_02Rule038CscPowerTimesTwoPowersOfLinearInCscSubstitutionRealForm.substs := by
   have L := InterpretationLaws.realWithHeads E
   refine L.substitution_holds_of_locally_constant_factor nonzeroDerivativeMapsAreOpen_real (L.restrictedIntegrandHasValueAndPowers_away_from_zeros _ _ _) _ (by rfl) (by decide) fun env hc t h0 hz => ?_
@@ -280,6 +280,6 @@ theorem rubi04_05_02_02Rule038CscPowerTimesTwoPowersOfLinearInCscSubstitutionRea
 /-- Over ℝ, away from the zeros of the cotangent. -/
 theorem rubi04_05_02_02Rule038CscPowerTimesTwoPowersOfLinearInCscSubstitutionRealForm_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_02_02Rule038CscPowerTimesTwoPowersOfLinearInCscSubstitutionRealForm.heads rubi04_05_02_02Rule038CscPowerTimesTwoPowersOfLinearInCscSubstitutionRealForm .real :=
   holdsForAllExponentsWithHeads_real_of_one_excluded_expression ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_05_02_02Rule038CscPowerTimesTwoPowersOfLinearInCscSubstitutionRealForm.heads]) fun E =>
-    ⟨rubi04_05_02_02Rule038CscPowerTimesTwoPowersOfLinearInCscSubstitutionRealForm_excluded_points_isolated_real E, rubi04_05_02_02Rule038CscPowerTimesTwoPowersOfLinearInCscSubstitutionRealForm_holds_real_with_heads E⟩
+    ⟨rubi04_05_02_02Rule038CscPowerTimesTwoPowersOfLinearInCscSubstitutionRealForm_excluded_points_isolated_real E, rubi04_05_02_02Rule038CscPowerTimesTwoPowersOfLinearInCscSubstitutionRealForm_holds_real_with_heads_aux E⟩
 
 end OSR.Rubi

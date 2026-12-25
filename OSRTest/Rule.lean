@@ -2,6 +2,10 @@ module
 
 import OSR.Trigonometry
 
+public meta import OSR.Core.Expr -- shake: keep
+public meta import OSR.Core.Rule -- shake: keep
+public meta import OSR.Trigonometry -- shake: keep
+
 @[expose] public section
 
 /-!

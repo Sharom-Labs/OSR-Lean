@@ -28,7 +28,7 @@ theorem rubi04_05_01_02Rule020SqrtOfLinearInCscTimesCscPowerSubstitutionRealForm
   rw [h]
   simpa using f0
 
-theorem rubi04_05_01_02Rule020SqrtOfLinearInCscTimesCscPowerSubstitutionRealForm_holds_real_with_heads (E : HeadInterpretation ℝ) : SubstitutionHoldsForAllExponents (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) "x" rubi04_05_01_02Rule020SqrtOfLinearInCscTimesCscPowerSubstitutionRealForm.conditions
+theorem rubi04_05_01_02Rule020SqrtOfLinearInCscTimesCscPowerSubstitutionRealForm_holds_real_with_heads_aux (E : HeadInterpretation ℝ) : SubstitutionHoldsForAllExponents (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) "x" rubi04_05_01_02Rule020SqrtOfLinearInCscTimesCscPowerSubstitutionRealForm.conditions
     (undefinedAtZerosOf rubi04_05_01_02Rule020SqrtOfLinearInCscTimesCscPowerSubstitutionRealForm.body [(.app1 .cot (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))]) rubi04_05_01_02Rule020SqrtOfLinearInCscTimesCscPowerSubstitutionRealForm.result rubi04_05_01_02Rule020SqrtOfLinearInCscTimesCscPowerSubstitutionRealForm.integrals rubi04_05_01_02Rule020SqrtOfLinearInCscTimesCscPowerSubstitutionRealForm.substs := by
   have L := InterpretationLaws.realWithHeads E
   refine L.substitution_holds_of_locally_constant_factor nonzeroDerivativeMapsAreOpen_real (L.restrictedIntegrandHasValueAndPowers_away_from_zeros _ _ _) _ (by rfl) (by decide) fun env hc t h0 hz => ?_
@@ -100,7 +100,7 @@ theorem rubi04_05_01_02Rule020SqrtOfLinearInCscTimesCscPowerSubstitutionRealForm
 /-- Over ℝ, away from the zeros of the cotangent. -/
 theorem rubi04_05_01_02Rule020SqrtOfLinearInCscTimesCscPowerSubstitutionRealForm_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_02Rule020SqrtOfLinearInCscTimesCscPowerSubstitutionRealForm.heads rubi04_05_01_02Rule020SqrtOfLinearInCscTimesCscPowerSubstitutionRealForm .real :=
   holdsForAllExponentsWithHeads_real_of_one_excluded_expression ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_05_01_02Rule020SqrtOfLinearInCscTimesCscPowerSubstitutionRealForm.heads]) fun E =>
-    ⟨rubi04_05_01_02Rule020SqrtOfLinearInCscTimesCscPowerSubstitutionRealForm_excluded_points_isolated_real E, rubi04_05_01_02Rule020SqrtOfLinearInCscTimesCscPowerSubstitutionRealForm_holds_real_with_heads E⟩
+    ⟨rubi04_05_01_02Rule020SqrtOfLinearInCscTimesCscPowerSubstitutionRealForm_excluded_points_isolated_real E, rubi04_05_01_02Rule020SqrtOfLinearInCscTimesCscPowerSubstitutionRealForm_holds_real_with_heads_aux E⟩
 
 theorem rubi04_05_01_02Rule041PowerOfLinearInCscTimesCscPowerSubstitutionRealForm_excluded_points_isolated_real (E : HeadInterpretation ℝ) : ExcludedPointsAreIsolatedForAllExponents (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) "x" rubi04_05_01_02Rule041PowerOfLinearInCscTimesCscPowerSubstitutionRealForm.conditions rubi04_05_01_02Rule041PowerOfLinearInCscTimesCscPowerSubstitutionRealForm.body
     [(.app1 .cot (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))] := by
@@ -115,7 +115,7 @@ theorem rubi04_05_01_02Rule041PowerOfLinearInCscTimesCscPowerSubstitutionRealFor
   rw [h]
   simpa using f0
 
-theorem rubi04_05_01_02Rule041PowerOfLinearInCscTimesCscPowerSubstitutionRealForm_holds_real_with_heads (E : HeadInterpretation ℝ) : SubstitutionHoldsForAllExponents (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) "x" rubi04_05_01_02Rule041PowerOfLinearInCscTimesCscPowerSubstitutionRealForm.conditions
+theorem rubi04_05_01_02Rule041PowerOfLinearInCscTimesCscPowerSubstitutionRealForm_holds_real_with_heads_aux (E : HeadInterpretation ℝ) : SubstitutionHoldsForAllExponents (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) "x" rubi04_05_01_02Rule041PowerOfLinearInCscTimesCscPowerSubstitutionRealForm.conditions
     (undefinedAtZerosOf rubi04_05_01_02Rule041PowerOfLinearInCscTimesCscPowerSubstitutionRealForm.body [(.app1 .cot (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))]) rubi04_05_01_02Rule041PowerOfLinearInCscTimesCscPowerSubstitutionRealForm.result rubi04_05_01_02Rule041PowerOfLinearInCscTimesCscPowerSubstitutionRealForm.integrals rubi04_05_01_02Rule041PowerOfLinearInCscTimesCscPowerSubstitutionRealForm.substs := by
   have L := InterpretationLaws.realWithHeads E
   refine L.substitution_holds_of_locally_constant_factor nonzeroDerivativeMapsAreOpen_real (L.restrictedIntegrandHasValueAndPowers_away_from_zeros _ _ _) _ (by rfl) (by decide) fun env hc t h0 hz => ?_
@@ -191,7 +191,7 @@ theorem rubi04_05_01_02Rule041PowerOfLinearInCscTimesCscPowerSubstitutionRealFor
 /-- Over ℝ, away from the zeros of the cotangent. -/
 theorem rubi04_05_01_02Rule041PowerOfLinearInCscTimesCscPowerSubstitutionRealForm_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_02Rule041PowerOfLinearInCscTimesCscPowerSubstitutionRealForm.heads rubi04_05_01_02Rule041PowerOfLinearInCscTimesCscPowerSubstitutionRealForm .real :=
   holdsForAllExponentsWithHeads_real_of_one_excluded_expression ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_05_01_02Rule041PowerOfLinearInCscTimesCscPowerSubstitutionRealForm.heads]) fun E =>
-    ⟨rubi04_05_01_02Rule041PowerOfLinearInCscTimesCscPowerSubstitutionRealForm_excluded_points_isolated_real E, rubi04_05_01_02Rule041PowerOfLinearInCscTimesCscPowerSubstitutionRealForm_holds_real_with_heads E⟩
+    ⟨rubi04_05_01_02Rule041PowerOfLinearInCscTimesCscPowerSubstitutionRealForm_excluded_points_isolated_real E, rubi04_05_01_02Rule041PowerOfLinearInCscTimesCscPowerSubstitutionRealForm_holds_real_with_heads_aux E⟩
 
 theorem rubi04_05_01_02Rule049CscTimesPowerOfLinearInCscSubstitutionRealForm_excluded_points_isolated_real (E : HeadInterpretation ℝ) : ExcludedPointsAreIsolatedForAllExponents (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) "x" rubi04_05_01_02Rule049CscTimesPowerOfLinearInCscSubstitutionRealForm.conditions rubi04_05_01_02Rule049CscTimesPowerOfLinearInCscSubstitutionRealForm.body
     [(.app1 .cot (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))] := by
@@ -206,7 +206,7 @@ theorem rubi04_05_01_02Rule049CscTimesPowerOfLinearInCscSubstitutionRealForm_exc
   rw [h]
   simpa using f0
 
-theorem rubi04_05_01_02Rule049CscTimesPowerOfLinearInCscSubstitutionRealForm_holds_real_with_heads (E : HeadInterpretation ℝ) : SubstitutionHoldsForAllExponents (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) "x" rubi04_05_01_02Rule049CscTimesPowerOfLinearInCscSubstitutionRealForm.conditions
+theorem rubi04_05_01_02Rule049CscTimesPowerOfLinearInCscSubstitutionRealForm_holds_real_with_heads_aux (E : HeadInterpretation ℝ) : SubstitutionHoldsForAllExponents (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) "x" rubi04_05_01_02Rule049CscTimesPowerOfLinearInCscSubstitutionRealForm.conditions
     (undefinedAtZerosOf rubi04_05_01_02Rule049CscTimesPowerOfLinearInCscSubstitutionRealForm.body [(.app1 .cot (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))]) rubi04_05_01_02Rule049CscTimesPowerOfLinearInCscSubstitutionRealForm.result rubi04_05_01_02Rule049CscTimesPowerOfLinearInCscSubstitutionRealForm.integrals rubi04_05_01_02Rule049CscTimesPowerOfLinearInCscSubstitutionRealForm.substs := by
   have L := InterpretationLaws.realWithHeads E
   refine L.substitution_holds_of_locally_constant_factor nonzeroDerivativeMapsAreOpen_real (L.restrictedIntegrandHasValueAndPowers_away_from_zeros _ _ _) _ (by rfl) (by decide) fun env hc t h0 hz => ?_
@@ -269,6 +269,6 @@ theorem rubi04_05_01_02Rule049CscTimesPowerOfLinearInCscSubstitutionRealForm_hol
 /-- Over ℝ, away from the zeros of the cotangent. -/
 theorem rubi04_05_01_02Rule049CscTimesPowerOfLinearInCscSubstitutionRealForm_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_02Rule049CscTimesPowerOfLinearInCscSubstitutionRealForm.heads rubi04_05_01_02Rule049CscTimesPowerOfLinearInCscSubstitutionRealForm .real :=
   holdsForAllExponentsWithHeads_real_of_one_excluded_expression ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_05_01_02Rule049CscTimesPowerOfLinearInCscSubstitutionRealForm.heads]) fun E =>
-    ⟨rubi04_05_01_02Rule049CscTimesPowerOfLinearInCscSubstitutionRealForm_excluded_points_isolated_real E, rubi04_05_01_02Rule049CscTimesPowerOfLinearInCscSubstitutionRealForm_holds_real_with_heads E⟩
+    ⟨rubi04_05_01_02Rule049CscTimesPowerOfLinearInCscSubstitutionRealForm_excluded_points_isolated_real E, rubi04_05_01_02Rule049CscTimesPowerOfLinearInCscSubstitutionRealForm_holds_real_with_heads_aux E⟩
 
 end OSR.Rubi

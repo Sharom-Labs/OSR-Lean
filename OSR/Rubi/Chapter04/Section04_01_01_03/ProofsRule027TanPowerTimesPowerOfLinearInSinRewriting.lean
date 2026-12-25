@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_01_01_03.StatedRules001To028
 public import OSR.Toolkit.LinearCombination
+import OSR.Rubi.Chapter04.Section04_01_01_03.ProofsRules027To028OfTanPowerAndPowerOfLinearInSin -- shake: keep (proof discovery)
 
 @[expose] public section
 noncomputable section

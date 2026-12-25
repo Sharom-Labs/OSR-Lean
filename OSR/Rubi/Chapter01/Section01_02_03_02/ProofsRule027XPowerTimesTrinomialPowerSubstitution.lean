@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedRules005To041AndVersion4_16Rule006
 public import OSR.Toolkit.LinearCombination
+import OSR.Rubi.Chapter01.Section01_02_03_02.ProofsRules005To027OfXPowerAndTrinomialPower -- shake: keep (proof discovery)
 import OSR.Toolkit.PowerWeight
 
 @[expose] public section

@@ -43,7 +43,7 @@ def rubi04_07_05Rule079FunctionTimesFunctionPowerRewritingNondegenerate : Calcul
 
 noncomputable def rubi04_07_05Rule079FunctionTimesFunctionPowerRewritingNondegenerate.heads : List HeadSemantics := rubi04_07_05Rule079FunctionTimesFunctionPowerRewriting.heads
 
-theorem rubi04_07_05Rule079FunctionTimesFunctionPowerRewritingNondegenerate_holds_real_with_heads (E : HeadInterpretation ℝ) :
+theorem rubi04_07_05Rule079FunctionTimesFunctionPowerRewritingNondegenerate_holds_real_with_heads_aux (E : HeadInterpretation ℝ) :
     ReductionHoldsForAllExponents (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) "x"
         rubi04_07_05Rule079FunctionTimesFunctionPowerRewritingNondegenerate.conditions
       rubi04_07_05Rule079FunctionTimesFunctionPowerRewritingNondegenerate.body rubi04_07_05Rule079FunctionTimesFunctionPowerRewritingNondegenerate.result rubi04_07_05Rule079FunctionTimesFunctionPowerRewritingNondegenerate.integrals := by
@@ -77,7 +77,7 @@ theorem rubi04_07_05Rule079FunctionTimesFunctionPowerRewritingNondegenerate_hold
     rubi04_07_05Rule079FunctionTimesFunctionPowerRewritingNondegenerate .real :=
   ⟨by
       simp [AllHeadsHaveMeaning, rubi04_07_05Rule079FunctionTimesFunctionPowerRewritingNondegenerate.heads, rubi04_07_05Rule079FunctionTimesFunctionPowerRewriting.heads],
-        fun E _ => rubi04_07_05Rule079FunctionTimesFunctionPowerRewritingNondegenerate_holds_real_with_heads E⟩
+        fun E _ => rubi04_07_05Rule079FunctionTimesFunctionPowerRewritingNondegenerate_holds_real_with_heads_aux E⟩
 
 /-- The range of `rubi04_07_05Rule079FunctionTimesFunctionPowerRewritingNondegenerate` over ℝ: the formula holds for all functions exactly for
     these parameters,
@@ -135,7 +135,7 @@ theorem rubi04_07_05Rule079FunctionTimesFunctionPowerRewritingNondegenerate_hold
       exact fun hd => hn.1 (hd.exists_int_of_not_pos (by
           simp only [f, String.reduceEq, ite_false, ite_true]; norm_num))
   · intro h E hk t hF
-    refine rubi04_07_05Rule079FunctionTimesFunctionPowerRewritingNondegenerate_holds_real_with_heads E env (fun c hc => ?_) t hF
+    refine rubi04_07_05Rule079FunctionTimesFunctionPowerRewritingNondegenerate_holds_real_with_heads_aux E env (fun c hc => ?_) t hF
     simp only [rubi04_07_05Rule079FunctionTimesFunctionPowerRewritingNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hc
     rcases hc with rfl | rfl
     · exact hk
@@ -158,7 +158,7 @@ def rubi04_07_05Rule081FunctionTimesPowerOfTwoFunctionPowersRewritingNondegenera
 
 noncomputable def rubi04_07_05Rule081FunctionTimesPowerOfTwoFunctionPowersRewritingNondegenerate.heads : List HeadSemantics := rubi04_07_05Rule081FunctionTimesPowerOfTwoFunctionPowersRewriting.heads
 
-theorem rubi04_07_05Rule081FunctionTimesPowerOfTwoFunctionPowersRewritingNondegenerate_holds_real_with_heads (E : HeadInterpretation ℝ) :
+theorem rubi04_07_05Rule081FunctionTimesPowerOfTwoFunctionPowersRewritingNondegenerate_holds_real_with_heads_aux (E : HeadInterpretation ℝ) :
     ReductionHoldsForAllExponents (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) "x"
         rubi04_07_05Rule081FunctionTimesPowerOfTwoFunctionPowersRewritingNondegenerate.conditions
       rubi04_07_05Rule081FunctionTimesPowerOfTwoFunctionPowersRewritingNondegenerate.body rubi04_07_05Rule081FunctionTimesPowerOfTwoFunctionPowersRewritingNondegenerate.result rubi04_07_05Rule081FunctionTimesPowerOfTwoFunctionPowersRewritingNondegenerate.integrals := by
@@ -196,7 +196,7 @@ theorem rubi04_07_05Rule081FunctionTimesPowerOfTwoFunctionPowersRewritingNondege
     rubi04_07_05Rule081FunctionTimesPowerOfTwoFunctionPowersRewritingNondegenerate .real :=
   ⟨by
       simp [AllHeadsHaveMeaning, rubi04_07_05Rule081FunctionTimesPowerOfTwoFunctionPowersRewritingNondegenerate.heads, rubi04_07_05Rule081FunctionTimesPowerOfTwoFunctionPowersRewriting.heads],
-        fun E _ => rubi04_07_05Rule081FunctionTimesPowerOfTwoFunctionPowersRewritingNondegenerate_holds_real_with_heads E⟩
+        fun E _ => rubi04_07_05Rule081FunctionTimesPowerOfTwoFunctionPowersRewritingNondegenerate_holds_real_with_heads_aux E⟩
 
 /-- The range of `rubi04_07_05Rule081FunctionTimesPowerOfTwoFunctionPowersRewritingNondegenerate` over ℝ: the formula holds for all functions exactly for
     these parameters. -/
@@ -463,7 +463,7 @@ theorem rubi04_07_05Rule081FunctionTimesPowerOfTwoFunctionPowersRewritingNondege
     · rw [← or_assoc, ← not_and_or]
       exact not_or_of_imp fun h => (odd h.1 h.2).2
   · intro h E hk t hF
-    refine rubi04_07_05Rule081FunctionTimesPowerOfTwoFunctionPowersRewritingNondegenerate_holds_real_with_heads E env (fun c hc => ?_) t hF
+    refine rubi04_07_05Rule081FunctionTimesPowerOfTwoFunctionPowersRewritingNondegenerate_holds_real_with_heads_aux E env (fun c hc => ?_) t hF
     simp only [rubi04_07_05Rule081FunctionTimesPowerOfTwoFunctionPowersRewritingNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hc
     rcases hc with rfl | rfl | rfl | rfl | rfl
     · exact hk

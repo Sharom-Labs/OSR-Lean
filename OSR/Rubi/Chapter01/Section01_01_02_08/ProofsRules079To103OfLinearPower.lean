@@ -36,7 +36,7 @@ macro_rules
   | `(tactic| projectGuard [$xs,*] from $h) => `(tactic| simpa [$xs,*] using $h)
 variable {K : Type} [NontriviallyNormedField K]
 
-theorem rubi01_01_02_08Rule094LinearPowerTimesQuadraticBinomialPowerOverXExpansionNondegenerate_holds_real_with_heads_integer_exponents  : ReductionHolds FieldInterpretation.real "x" rubi01_01_02_08Rule094LinearPowerTimesQuadraticBinomialPowerOverXExpansionNondegenerate.conditions rubi01_01_02_08Rule094LinearPowerTimesQuadraticBinomialPowerOverXExpansionNondegenerate.body rubi01_01_02_08Rule094LinearPowerTimesQuadraticBinomialPowerOverXExpansionNondegenerate.result rubi01_01_02_08Rule094LinearPowerTimesQuadraticBinomialPowerOverXExpansionNondegenerate.integrals := by
+theorem rubi01_01_02_08Rule094LinearPowerTimesQuadraticBinomialPowerOverXExpansionNondegenerate_holds_real_with_heads_integer_exponents_aux  : ReductionHolds FieldInterpretation.real "x" rubi01_01_02_08Rule094LinearPowerTimesQuadraticBinomialPowerOverXExpansionNondegenerate.conditions rubi01_01_02_08Rule094LinearPowerTimesQuadraticBinomialPowerOverXExpansionNondegenerate.body rubi01_01_02_08Rule094LinearPowerTimesQuadraticBinomialPowerOverXExpansionNondegenerate.result rubi01_01_02_08Rule094LinearPowerTimesQuadraticBinomialPowerOverXExpansionNondegenerate.integrals := by
   intro env guards t source
   have im : intValue? (-1:ℝ)=some (-1:ℤ) := (intValue?_eq_some_iff _ _).2 (by norm_num)
   have i2 : intValue? (2:ℝ)=some (2:ℤ) := (intValue?_eq_some_iff _ _).2 (by norm_num)
@@ -85,7 +85,7 @@ theorem rubi01_01_02_08Rule094LinearPowerTimesQuadraticBinomialPowerOverXExpansi
         field_simp [nz, (show t≠0 by grind)]
         ring
 
-theorem rubi01_01_02_08Rule094LinearPowerTimesQuadraticBinomialPowerOverXExpansionNondegenerate_holds_real_integer_exponents : rubi01_01_02_08Rule094LinearPowerTimesQuadraticBinomialPowerOverXExpansionNondegenerate.Holds .real := rubi01_01_02_08Rule094LinearPowerTimesQuadraticBinomialPowerOverXExpansionNondegenerate_holds_real_with_heads_integer_exponents
+theorem rubi01_01_02_08Rule094LinearPowerTimesQuadraticBinomialPowerOverXExpansionNondegenerate_holds_real_integer_exponents : rubi01_01_02_08Rule094LinearPowerTimesQuadraticBinomialPowerOverXExpansionNondegenerate.Holds .real := rubi01_01_02_08Rule094LinearPowerTimesQuadraticBinomialPowerOverXExpansionNondegenerate_holds_real_with_heads_integer_exponents_aux
 
 end
 

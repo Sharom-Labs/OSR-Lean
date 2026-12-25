@@ -3,6 +3,7 @@ module
 public import OSR.Rubi.Chapter04.Section04_01_02_03.StatedRules001To036
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.Rubi.Chapter04.Section04_01_02_03.ProofsRules001To024ByExpansion -- shake: keep (proof discovery)
 import OSR.Toolkit.ConjugateRadicands
 import OSR.Toolkit.LocallyConstantSlope
 

@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_07_06.StatedRules001To024
 public import OSR.Toolkit.LinearCombination
+import OSR.Rubi.Chapter04.Section04_07_06.ProofsRules001To024OfLinearPowerByReduction -- shake: keep (proof discovery)
 
 @[expose] public section
 noncomputable section
