@@ -298,7 +298,7 @@ class Plan:
     def __init__(self, store: Store):
         self.store = store
         self.sections = read_sections()
-        roots = [m for m in aggregate.osr_modules() if m not in aggregate.RETIRED]
+        roots = aggregate.osr_modules()
         exporter = [aggregate.module_name(p) for d in ("OSRExport", "OSRText") for p in sorted((ROOT / d).glob("*.lean"))]
         self.compiled: dict[str, Compiled] = {}
         self.parsed: dict[str, list[str]] = {}
