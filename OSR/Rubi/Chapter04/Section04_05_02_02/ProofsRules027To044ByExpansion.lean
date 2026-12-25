@@ -13,6 +13,7 @@ import OSR.Toolkit.HalfAngles
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.LocallyConstantTrigonometric
+import OSR.Toolkit.RealRootSigns
 import OSR.Toolkit.Trigonometric
 import OSR.Toolkit.WeakerConditions
 
@@ -828,3 +829,53 @@ theorem OSR.Rubi.rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewrit
         | grind)
     rubi04_05_02_02Rule039CscPowerTimesTwoPowersOfLinearInCscRewritingNondegenerate_holds_real_integer_exponents
 
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+private theorem real_cosecant_root_split {A B s : ℝ} (hA : 0 ≤ A) (h : B = A * s) :
+    √|B| = √A * √|s| := by
+  rw [h, abs_mul, abs_of_nonneg hA, Real.sqrt_mul hA]
+
+/-- Real form using the absolute value of the new radicand. -/
+def rubi04_05_02_02Rule026CscToThreeHalvesOverProductOfSqrtOfLinearInCscAndLinearInCscRewritingAbsoluteValueForm : CalculusRule :=
+  { rubi04_05_02_02Rule026CscToThreeHalvesOverProductOfSqrtOfLinearInCscAndLinearInCscRewriting with
+    id := "integration.rubi04_05_02_02Rule026CscToThreeHalvesOverProductOfSqrtOfLinearInCscAndLinearInCscRewritingAbsoluteValueForm"
+    result := .app2 .mul (.app2 .mul (.var "g") (.app2 .root (.app1 .abs (.var "g")) (.int 2))) (.var "I1")
+    integrals := [("I1", (.pow (.app2 .mul (.app2 .root (.app1 .abs (.app2 .add (.var "b") (.app2 .mul (.var "a") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))))) (.int 2))
+      (.app2 .add (.var "d") (.app2 .mul (.var "c") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))))) (.int (-1))))]
+    description := "Real cosecant rewriting using the absolute value of the new radicand" }
+
+/-- Instance: `a = d = 2`, `b = c = f = g = 1`, `e = π/2 − 1`, and `x = 1`.
+The source radicand is `3`, and the linear denominators are nonzero. -/
+theorem rubi04_05_02_02Rule026CscToThreeHalvesOverProductOfSqrtOfLinearInCscAndLinearInCscRewritingAbsoluteValueForm_holds_real : rubi04_05_02_02Rule026CscToThreeHalvesOverProductOfSqrtOfLinearInCscAndLinearInCscRewritingAbsoluteValueForm.HoldsForAllExponents .real := by
+  let L := InterpretationLaws.real
+  refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
+  simp only [rubi04_05_02_02Rule026CscToThreeHalvesOverProductOfSqrtOfLinearInCscAndLinearInCscRewritingAbsoluteValueForm] at hc hF ⊢
+  slope_values [rubi04_05_02_02Rule026CscToThreeHalvesOverProductOfSqrtOfLinearInCscAndLinearInCscRewriting] at hc hF ⊢
+  simp only [AllIntegrandsDefined, assignmentWithIntegrals, TermIsDefined, exprValue,
+    Function.update_self, Function.update_of_ne, String.reduceEq, ne_eq, not_false_eq_true, ite_true, ite_false,
+    L.pow.pow_neg_one, real_root_two, real_root_defined_two, real_interpretation_abs_eq,
+    real_abs_defined, Int.cast_ofNat, Int.cast_neg, Int.cast_one, Int.reduceLT, zpow_neg_one, mul_eq_zero, not_or, and_true, true_and, one_mul] at hF ⊢
+  generalize env "a" = a, env "b" = b, env "d" = d, env "e" = e, env "f" = f, env "c" = c, env "g" = g at *
+  have hs := L.fn.csc_ne _ hF.1.1
+  rw [L.fn.csc_eq] at hF ⊢
+  generalize FieldInterpretation.real.sin (e + f * x) = s at hs hF ⊢
+  have hB : b + a * s = (a + b * s⁻¹) * s := by field_simp; ring
+  have hC := real_cosecant_root_split hF.2.1.1.2 hB
+  have hpow := hF.1.2.resolve_left fun ⟨n, hn, _⟩ => three_half_ne_int n hn
+  change (0 < g * s⁻¹ ∨ g * s⁻¹ ≠ 0 ∧ ∃ k : ℤ, (3 * 2⁻¹ : ℝ) = k) at hpow
+  have hg := hpow.resolve_right fun ⟨_, k, hk⟩ => three_half_ne_int k hk
+  have hH : g = (g * s⁻¹) * s := by field_simp
+  have hG := real_cosecant_root_split hg.le hH
+  have hQ : d + c * s = (c + d * s⁻¹) * s := by field_simp; ring
+  have hs' : √|s| ≠ 0 := (Real.sqrt_pos.2 (abs_pos.2 hs)).ne'
+  have hbn : √|b + a * s| ≠ 0 := by rw [hC]; exact mul_ne_zero hF.2.2.1 hs'
+  have hqn : d + c * s ≠ 0 := by rw [hQ]; exact mul_ne_zero hF.2.2.2 hs
+  refine ⟨⟨abs_nonneg _, fun _ => ⟨hbn, hqn⟩⟩, abs_nonneg _, ?_⟩
+  change _ = (g * s⁻¹) ^ (3 * 2⁻¹ : ℝ) * _
+  rw [show (3 * 2⁻¹ : ℝ) = 1 + 1 / 2 by norm_num, Real.rpow_add hg,
+    Real.rpow_one, ← Real.sqrt_eq_rpow, hG, hC, hQ]
+  field_simp [hF.2.2.1, hF.2.2.2]
+
+end OSR.Rubi
