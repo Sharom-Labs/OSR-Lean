@@ -1,5 +1,6 @@
 module
 
+public import OSR.HeadSemantics
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
 public import OSR.Expr
@@ -35,18 +36,18 @@ def rule14 : CRule where
     .eq (.var "k") (.app2 .mul (.int 2) (.app2 .add (.var "m") (.int 1))),
     .eq (.app2 .add (.app2 .mul (.app2 .mul (.var "a") (.pow (.var "B") (.int 2))) (.pow (.app2 .add (.var "m") (.int 1)) (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "A") (.int 2))) (.var "d")) (.pow (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1)) (.int 2)))) (.int 0),
     .eq (.app2 .add (.app2 .mul (.app2 .mul (.var "B") (.var "c")) (.app2 .add (.var "m") (.int 1))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.var "A")) (.var "d")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1)))) (.int 0),
-    .ne (.var "m") (.int 0),
+    .ne (.app2 .add (.var "m") (.int 1)) (.int 0),
+    .ne (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1)) (.int 0),
     .ne (.var "A") (.int 0),
     .ne (.var "B") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "k") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0)]
+    .ne (.var "n") (.int 0)]
+  excluded := [(.app2 .add (.app2 .mul (.var "A") (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1))) (.app2 .mul (.app2 .mul (.var "B") (.app2 .add (.var "m") (.int 1))) (.pow (.var "x") (.var "n"))))]
   priority := 19330
   description := "RUBI 1.3.2 #8"
   provenance := Toolkit.Statements.Helpers.integrationRec195_migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.2 P(x) Q(x)^p:8" "1 Algebraic functions/1.3 Miscellaneous/1.3.2 P(x) Q(x)^p.m#8"
+
+/-- The heads of `rule14`. -/
+noncomputable def rule14.heads : List OSR.HeadSem := []
 
 /-- RUBI 1.3.2 #7 -/
 def rule13 : CRule where
@@ -58,19 +59,19 @@ def rule13 : CRule where
   substs := [("I1", (.app2 .mul (.var "x") (.pow (.app2 .add (.app2 .mul (.var "A") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1)))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "B")) (.pow (.var "x") (.var "n")))) (.int (-1)))))]
   independent := ["a", "b", "c", "d", "A", "B", "n", "n2"]
   conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
-    .ne (.var "n") (.int 2),
     .eq (.app2 .add (.app2 .mul (.var "a") (.pow (.var "B") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "A") (.int 2))) (.var "d")) (.pow (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))) (.int 2)))) (.int 0),
     .eq (.app2 .add (.app2 .mul (.var "B") (.var "c")) (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "A")) (.var "d")) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))))) (.int 0),
+    .ne (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))) (.int 0),
     .ne (.var "A") (.int 0),
     .ne (.var "B") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0)]
+    .ne (.var "n") (.int 0)]
+  excluded := [(.app2 .add (.app2 .mul (.var "A") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1)))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "B")) (.pow (.var "x") (.var "n"))))]
   priority := 19396
   description := "RUBI 1.3.2 #7"
   provenance := Toolkit.Statements.Helpers.integrationRec195_migrated "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.2 P(x) Q(x)^p:7" "1 Algebraic functions/1.3 Miscellaneous/1.3.2 P(x) Q(x)^p.m#7"
+
+/-- The heads of `rule13`. -/
+noncomputable def rule13.heads : List OSR.HeadSem := []
 
 end
 
