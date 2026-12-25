@@ -158,7 +158,8 @@ theorem rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingFunc
         E.fn "u" [t] * (a + b * E.fn "v" [t]) ^ m * (c + d * E.fn "v" [t]) ^ n
     have h := (Real.rpow_pos_of_pos h2 m).ne'
     rw [Real.rpow_add h2]
-    field_simp
+    linear_combination (a + b * E.fn "v" [t]) ^ m * E.fn "u" [t] *
+      (c + d * E.fn "v" [t]) ^ n * mul_inv_cancel₀ h
 
 /-- The rule for constants, without the conditions that only the constants need. -/
 theorem rubi01_04_01Rule016FunctionTimesPowerOfLinearInFunctionTimesQuadraticInFunctionRewritingFunctionVariables_constants [CharZero 𝕜] (L : InterpretationLaws I P) :
@@ -333,7 +334,9 @@ theorem rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewritingFunctionVariab
   refine ⟨hasDerivAt_sqrt_mul_inv_sqrt (X := fun w => b * E.fn "v" [w])
     (W := fun w => a * E.fn "v" [w]) (a ^ (m + 1 * 2⁻¹ : ℝ) * b ^ (n + -1 * 1 * 2⁻¹ : ℝ))
         (hF.mono fun w h => ?_), ⟨hu, hv, d1⟩, ⟨⟨⟨d2, d3⟩, hv, d6⟩, ⟨hv, d4⟩, d5⟩,
-    by linear_combination E.fn "u" [t] * e⟩
+    by
+      simp only [FieldInterpretation.withHeadInterpretation, mul_one, one_mul] at e ⊢
+      linear_combination E.fn "u" [t] * e⟩
   have ha := pos_of_rpow_defined h.1.2.2 hm
   have hb := pos_of_rpow_defined h.2.2 hn
   exact ⟨hb, ha, by ring⟩
@@ -370,16 +373,20 @@ theorem rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewritingDifferentiable
   obtain ⟨⟨hu, hv, -⟩, -⟩ := hF.self_of_nhds
   have hd' : ∀ᶠ w in 𝓝 t, DifferentiableAt ℂ (fun w => (b * E.fn "v" [w]) ^ (2⁻¹ : ℂ) *
       ((a * E.fn "v" [w]) ^ (2⁻¹ : ℂ))⁻¹) w :=
-    hF.eventually_nhds.mono fun w h => (dd _).1 hd w (h.mono fun z hz => by
-      obtain ⟨-, ⟨ha, ha'⟩, ⟨hb, hb'⟩, -⟩ := at_point z hz.1.2.2 hz.2.2
-      exact ⟨⟨hz.2.1, hb⟩, ⟨hz.2.1, ha⟩, ha'⟩)
+    hF.eventually_nhds.mono fun w h => by
+      have h' := (dd _).1 hd.2 w (h.mono fun z hz => by
+        obtain ⟨-, ⟨ha, ha'⟩, ⟨hb, hb'⟩, -⟩ := at_point z hz.1.2.2 hz.2.2
+        exact ⟨⟨hz.2.1, hb⟩, ⟨hz.2.1, ha⟩, -1, FractionalPower.toInt?_neg_one _, fun _ => ha'⟩)
+      simpa only [FractionalPower.toInt?_neg_one, zpow_neg_one] using h'
   refine ⟨hasDerivAt_cpow_mul_inv_cpow (X := fun w => b * E.fn "v" [w])
     (W := fun w => a * E.fn "v" [w]) (a ^ (m + 1 * 2⁻¹ : ℂ) * b ^ (n + -1 * 1 * 2⁻¹ : ℂ))
         (hF.mono fun w h => ?_)
     (hd'.mono fun w h => by simpa only [mul_assoc] using h.const_mul (a ^ (m + 1 * 2⁻¹ : ℂ) * b ^
         (n + -1 * 1 * 2⁻¹ : ℂ))),
     ⟨hu, hv, d1⟩, ⟨⟨⟨d2, d3⟩, hv, d6⟩, ⟨hv, d4⟩, d5⟩,
-    by linear_combination E.fn "u" [t] * e⟩
+    by
+      simp only [FieldInterpretation.withHeadInterpretation, mul_one, one_mul] at e ⊢
+      linear_combination E.fn "u" [t] * e⟩
   have ha := L.pow.ne_zero _ _ h.1.2.2
   have hb := L.pow.ne_zero _ _ h.2.2
   exact ⟨hb, ha, by ring⟩
@@ -446,7 +453,9 @@ theorem rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingFunctionVariab
   refine ⟨hasDerivAt_sqrt_mul_inv_sqrt (X := fun w => a * E.fn "v" [w])
     (W := fun w => b * E.fn "v" [w]) (a ^ (m + -1 * 1 * 2⁻¹ : ℝ) * b ^ (n + 1 * 2⁻¹ : ℝ))
         (hF.mono fun w h => ?_), ⟨hu, hv, d1⟩, ⟨⟨⟨d2, d3⟩, hv, d4⟩, ⟨hv, d6⟩, d7⟩,
-    by linear_combination E.fn "u" [t] * e⟩
+    by
+      simp only [FieldInterpretation.withHeadInterpretation, mul_one, one_mul] at e ⊢
+      linear_combination E.fn "u" [t] * e⟩
   have ha := pos_of_rpow_defined h.1.2.2 hm
   have hb := pos_of_rpow_defined h.2.2 hn
   exact ⟨ha, hb, by ring⟩
@@ -483,16 +492,20 @@ theorem rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingDifferentiable
   obtain ⟨⟨hu, hv, -⟩, -⟩ := hF.self_of_nhds
   have hd' : ∀ᶠ w in 𝓝 t, DifferentiableAt ℂ (fun w => (a * E.fn "v" [w]) ^ (2⁻¹ : ℂ) *
       ((b * E.fn "v" [w]) ^ (2⁻¹ : ℂ))⁻¹) w :=
-    hF.eventually_nhds.mono fun w h => (dd _).1 hd w (h.mono fun z hz => by
-      obtain ⟨-, ⟨ha, ha'⟩, ⟨hb, hb'⟩, -⟩ := at_point z hz.1.2.2 hz.2.2
-      exact ⟨⟨hz.2.1, ha⟩, ⟨hz.2.1, hb⟩, hb'⟩)
+    hF.eventually_nhds.mono fun w h => by
+      have h' := (dd _).1 hd.2 w (h.mono fun z hz => by
+        obtain ⟨-, ⟨ha, ha'⟩, ⟨hb, hb'⟩, -⟩ := at_point z hz.1.2.2 hz.2.2
+        exact ⟨⟨hz.2.1, ha⟩, ⟨hz.2.1, hb⟩, -1, FractionalPower.toInt?_neg_one _, fun _ => hb'⟩)
+      simpa only [FractionalPower.toInt?_neg_one, zpow_neg_one] using h'
   refine ⟨hasDerivAt_cpow_mul_inv_cpow (X := fun w => a * E.fn "v" [w])
     (W := fun w => b * E.fn "v" [w]) (a ^ (m + -1 * 1 * 2⁻¹ : ℂ) * b ^ (n + 1 * 2⁻¹ : ℂ))
         (hF.mono fun w h => ?_)
     (hd'.mono fun w h => by simpa only [mul_assoc] using h.const_mul (a ^ (m + -1 * 1 * 2⁻¹ : ℂ) * b
         ^ (n + 1 * 2⁻¹ : ℂ))),
     ⟨hu, hv, d1⟩, ⟨⟨⟨d2, d3⟩, hv, d4⟩, ⟨hv, d6⟩, d7⟩,
-    by linear_combination E.fn "u" [t] * e⟩
+    by
+      simp only [FieldInterpretation.withHeadInterpretation, mul_one, one_mul] at e ⊢
+      linear_combination E.fn "u" [t] * e⟩
   have ha := L.pow.ne_zero _ _ h.1.2.2
   have hb := L.pow.ne_zero _ _ h.2.2
   exact ⟨ha, hb, by ring⟩
@@ -537,7 +550,9 @@ theorem rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingFunctionVariab
   obtain ⟨⟨hu, hv, -⟩, -, h2⟩ := hF.self_of_nhds
   refine ⟨hasDerivAt_rpow_mul_inv_rpow (X := fun w => b * E.fn "v" [w])
     (W := fun w => a * E.fn "v" [w]) (a ^ (m + n)) (hF.mono fun w h => ?_), ⟨hu, hv, d1⟩,
-    ⟨⟨d2, hv, h2⟩, ⟨hv, d3⟩, L.pow_ne d3⟩, by linear_combination E.fn "u" [t] * e⟩
+    ⟨⟨d2, hv, h2⟩, ⟨hv, d3⟩, L.pow_ne d3⟩, by
+      simp only [FieldInterpretation.withHeadInterpretation, mul_one, one_mul] at e ⊢
+      linear_combination E.fn "u" [t] * e⟩
   exact ⟨h.2.2, (at_point w h.1.2.2 h.2.2).1.2.2, by ring⟩
 
 theorem rubi01_04_01Rule006FunctionTimesLinearPowerUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule006FunctionTimesLinearPowerUnevaluatedFunctionVariables.heads

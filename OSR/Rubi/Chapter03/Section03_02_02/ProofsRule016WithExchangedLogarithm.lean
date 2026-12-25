@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.Chapter03.Section03_02_02.StatedRule016WithExchangedLogarithm
 public import OSR.Toolkit.ExchangedLogarithms
+import OSR.FractionalPower.WithExt
 
 @[expose] public section
 

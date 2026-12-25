@@ -140,13 +140,20 @@ theorem rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingFunctionVariab
   obtain ⟨hu, hv, h1, h2⟩ := hF'.self_of_nhds
   obtain ⟨k1, k2, k3⟩ := key.self_of_nhds
   have k4 := L.pow_ne k1
-  refine ⟨?_, ⟨hu, hv, k1⟩, ⟨⟨⟨hv, h1⟩, h2⟩, ⟨hv, k1⟩, k4⟩, by field_simp⟩
-  have h := hasDerivAt_rpow_mul_inv_rpow (X := fun w => a * F ^ E.fn "v" [w])
-    (W := fun w => F ^ E.fn "v" [w]) (m := n) 1 (hF'.mp (key.mono fun w h h' =>
-      ⟨h'.2.2.2, h.2.1, by ring⟩))
-  simp only [one_mul] at h
-  refine h.congr_of_eventuallyEq (key.mono fun w h => ?_)
-  exact congrArg (fun z => (a * F ^ E.fn "v" [w]) ^ n * z⁻¹) h.2.2
+  refine ⟨?_, ⟨hu, hv, k1⟩, ⟨⟨⟨hv, h1⟩, h2⟩, ⟨hv, k1⟩, k4⟩, ?_⟩
+  · have h := hasDerivAt_rpow_mul_inv_rpow (X := fun w => a * F ^ E.fn "v" [w])
+      (W := fun w => F ^ E.fn "v" [w]) (m := n) 1 (hF'.mp (key.mono fun w h h' =>
+        ⟨h'.2.2.2, h.2.1, by ring⟩))
+    simp only [one_mul] at h
+    refine h.congr_of_eventuallyEq (key.mono fun w h => ?_)
+    exact congrArg (fun z => (a * F ^ E.fn "v" [w]) ^ n * z⁻¹) h.2.2
+  · simp only [FieldInterpretation.withHeadInterpretation]
+    let A := (PowerExtension.realWithHeads E).pow
+      (a * (PowerExtension.realWithHeads E).pow F (E.fn "v" [t])) n
+    let B := (PowerExtension.realWithHeads E).pow F (n * E.fn "v" [t])
+    let u := E.fn "u" [t]
+    change A * B⁻¹ * (u * B) = u * A
+    linear_combination A * u * inv_mul_cancel₀ (show B ≠ 0 from k4)
 
 theorem rubi02_03Rule032LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule032LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariables.heads
     rubi02_03Rule032LinearPowerTimesExpOfBinomialUnevaluatedFunctionVariables .real :=

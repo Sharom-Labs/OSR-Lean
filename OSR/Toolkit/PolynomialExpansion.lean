@@ -303,7 +303,7 @@ structure IsCoefficientExpansion (r : CalculusRule) : Prop where
   integrals : r.integrals = [("I1", newIntegrand r)] := by rfl
   expansion : (newIntegrand r).expandedFactor =
     (newIntegrand r).expandedFactor.summedPolynomial.coefficientSum := by rfl
-  factors : r.body.factors.isPerm ((newIntegrand r).cofactors.flatMap Expr.factors ++
+  factors : @List.isPerm _ instBEqOfDecidableEq r.body.factors ((newIntegrand r).cofactors.flatMap Expr.factors ++
     (newIntegrand r).expandedFactor.summedPolynomial.factors) = true := by decide
   polynomial : (newIntegrand r).expandedFactor.summedPolynomial.isPolynomial r.conditions = true :=
     by decide
@@ -349,7 +349,7 @@ theorem holdsForAllExponentsWithShape_of_coefficient_expansion [CharZero 𝕜] (
   have h : ReductionHoldsForAllExponents I P "x" r.conditions r.body (.var "I1") [("I1", newIntegrand r)] := by
     refine reductionHoldsForAllExponents_expand_factor (by decide)
       (e := (newIntegrand r).expandedFactor.summedPolynomial)
-      (List.isPerm_iff.1 hr.factors) fun env hc t hd => ?_
+      ((@List.isPerm_iff _ instBEqOfDecidableEq _ _ _).1 hr.factors) fun env hc t hd => ?_
     obtain ⟨p, hp⟩ := exists_reads_as L hP hc hr.polynomial
     have hρ : ∀ y, y ≠ "x" → y ≠ "k" → Function.update env "x" t y = env y :=
       fun y hy _ => Function.update_of_ne hy _ _

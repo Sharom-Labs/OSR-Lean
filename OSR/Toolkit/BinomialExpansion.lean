@@ -2,6 +2,7 @@ module
 
 public import OSR.Heads.Binomial
 public import OSR.Toolkit.ExpandedFactors
+public import OSR.Toolkit.LinearCombinationPolynomials
 public import OSR.Toolkit.LinearCombinationSums
 public import OSR.Toolkit.PolynomialSums
 
@@ -216,7 +217,7 @@ structure IsBinomialExpansion (r : CalculusRule) : Prop where
     .binomialExpansion (newIntegrand r).expandedFactor.binomialParts.1
       (newIntegrand r).expandedFactor.binomialParts.2.1
       (.var (newIntegrand r).expandedFactor.binomialParts.2.2) := by rfl
-  factors : r.body.factors.isPerm ((newIntegrand r).cofactors.flatMap Expr.factors ++
+  factors : @List.isPerm _ instBEqOfDecidableEq r.body.factors ((newIntegrand r).cofactors.flatMap Expr.factors ++
     [.pow (.app2 .add (newIntegrand r).expandedFactor.binomialParts.1
       (newIntegrand r).expandedFactor.binomialParts.2.1)
       (.var (newIntegrand r).expandedFactor.binomialParts.2.2)]) = true := by decide
@@ -241,7 +242,7 @@ theorem holdsForAllExponentsWithShape_of_binomial_expansion [CharZero 𝕜] (L :
       (e := .pow (.app2 .add (newIntegrand r).expandedFactor.binomialParts.1
         (newIntegrand r).expandedFactor.binomialParts.2.1)
         (.var (newIntegrand r).expandedFactor.binomialParts.2.2))
-      (List.isPerm_iff.1 hr.factors) fun env hc t hd => ?_
+      ((@List.isPerm_iff _ instBEqOfDecidableEq _ _ _).1 hr.factors) fun env hc t hd => ?_
     obtain ⟨N, hN⟩ := exists_nat_of_natural_exponent L hc hn
     have hN' : Function.update env "x" t (newIntegrand r).expandedFactor.binomialParts.2.2 = N :=
       (Function.update_of_ne hx _ _).trans hN

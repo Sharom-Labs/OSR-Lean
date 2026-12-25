@@ -3,6 +3,7 @@ module
 public import OSR.Rubi.Chapter02.Section02_03.StatedRule097WithDifferentiableQuotient
 public import OSR.Toolkit.BasePowers
 public import OSR.Toolkit.FactorOfArbitraryFunction
+public import OSR.Toolkit.LinearCombinationPolynomials
 public import OSR.Toolkit.ReadsDerivative
 
 @[expose] public section
@@ -29,7 +30,7 @@ theorem Section02_03.cpow_mul_inv_cpow_mul_mem_range {a F n v : ℂ} (ha : a ≠
         Complex.exp (Complex.log a + Complex.log F * v) by
       rw [Complex.exp_log h0, Complex.exp_add, Complex.exp_log ha, Complex.cpow_def_of_ne_zero hF])
   refine ⟨j, ?_⟩
-  rw [Complex.cpow_def_of_ne_zero h0, Complex.cpow_def_of_ne_zero hF, ← Complex.exp_neg,
+  rw [Complex.cpow_def_of_ne_zero h0, Complex.cpow_def_of_ne_zero hF (n * v), ← Complex.exp_neg,
     ← Complex.exp_add, hj]
   congr 1
   ring
@@ -76,11 +77,21 @@ theorem rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingDifferentiable
   have k1 := Section02_03.cpow_mul_defined hn h1
   have k2 := L.pow_ne k1
   refine ⟨hasDerivAt_zero_of_countable (Set.countable_range _)
-    (hF'.eventually_nhds.mono fun w h => (dd _).1 hd w (h.mono fun z hz =>
-      have k := Section02_03.cpow_mul_defined hn hz.2.2.1
-      ⟨⟨⟨hz.2.1, hz.2.2.1⟩, hz.2.2.2⟩, ⟨hz.2.1, k⟩, L.pow_ne k⟩))
+    (hF'.eventually_nhds.mono fun w h => by
+      have h' := (dd _).1 hd.2 w (h.mono fun z hz =>
+        have k := Section02_03.cpow_mul_defined hn hz.2.2.1
+        ⟨⟨⟨hz.2.1, hz.2.2.1⟩, hz.2.2.2⟩, ⟨hz.2.1, k⟩,
+          .inl ⟨-1, FractionalPower.toInt?_neg_one _, fun _ => L.pow_ne k⟩⟩)
+      simpa only [FractionalPower.toInt?_neg_one, zpow_neg_one] using h')
     (.of_forall fun w => Section02_03.cpow_mul_inv_cpow_mul_mem_range
       (left_ne_zero_of_mul (L.pow.ne_zero _ _ h2)) (L.pow.ne_zero _ _ h1)),
-    ⟨hu, hv, k1⟩, ⟨⟨⟨hv, h1⟩, h2⟩, ⟨hv, k1⟩, k2⟩, by field_simp⟩
+    ⟨hu, hv, k1⟩, ⟨⟨⟨hv, h1⟩, h2⟩, ⟨hv, k1⟩, k2⟩, ?_⟩
+  simp only [FieldInterpretation.withHeadInterpretation]
+  let A := (PowerExtension.complexWithHeads E).pow
+    (a * (PowerExtension.complexWithHeads E).pow F (E.fn "v" [t])) n
+  let B := (PowerExtension.complexWithHeads E).pow F (n * E.fn "v" [t])
+  let u := E.fn "u" [t]
+  change A * B⁻¹ * (u * B) = u * A
+  linear_combination A * u * inv_mul_cancel₀ (show B ≠ 0 from k2)
 
 end OSR.Rubi

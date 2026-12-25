@@ -335,7 +335,7 @@ structure IsPartialFractions (r : CalculusRule) (e A B u v D : Expr) (p q : Stri
   result : r.result = .var "I1" := by rfl
   integrals : r.integrals = [("I1", newIntegrand r)] := by rfl
   expansion : (newIntegrand r).expandedFactor = .partialFractions A B u v D p q := by rfl
-  factors : r.body.factors.isPerm
+  factors : @List.isPerm _ instBEqOfDecidableEq r.body.factors
     ((newIntegrand r).cofactors.flatMap Expr.factors ++ e.factors) = true := by decide
   numeralPowers : ([A, B, u, v, D].all fun e => e.hasNumeralPowers "k") = true := by decide
   exponents : (negativeIntegerExponent r.conditions p && negativeIntegerExponent r.conditions q &&
@@ -375,7 +375,7 @@ theorem holdsForAllExponentsWithShape_of_partial_fractions [CharZero 𝕜] {e : 
   obtain ⟨hp, hq⟩ := (Bool.and_eq_true _ _).mp hpq
   obtain ⟨pk, qk, px, qx⟩ := of_decide_eq_true hk
   have h : ReductionHoldsForAllExponents I P "x" r.conditions r.body (.var "I1") [("I1", newIntegrand r)] := by
-    refine reductionHoldsForAllExponents_expand_factor (by decide) (e := e) (List.isPerm_iff.1 hr.factors)
+    refine reductionHoldsForAllExponents_expand_factor (by decide) (e := e) ((@List.isPerm_iff _ instBEqOfDecidableEq _ _ _).1 hr.factors)
       fun env hc t hd => ?_
     obtain ⟨M, hM⟩ := exists_nat_of_negative_integer_exponent L hc hp
     obtain ⟨N, hN⟩ := exists_nat_of_negative_integer_exponent L hc hq
@@ -485,7 +485,7 @@ theorem is_determinant_quadratic : IsDeterminant I P (.var "x") (.linearFactor "
 
 theorem reads_negative_powers_quadratic (K : PowerDerivativeLaws I P) [CharZero 𝕜] {cs : List Condition}
     (hcs : .eq (.var "a") (.int 0) ∈ cs) (p : String) :
-    ReadsNegativePowers I P cs (.pow .quadratic_of_affine_substitution (.var p)) (.var "x") (.linearFactor "b" "c")
+    ReadsNegativePowers I P cs (.pow .quadratic (.var p)) (.var "x") (.linearFactor "b" "c")
       p p := by
   intro env hc t M N hM hN hd
   obtain ⟨h₁, h₂⟩ := pow_negative_read K hM hd
@@ -495,7 +495,7 @@ theorem reads_negative_powers_quadratic (K : PowerDerivativeLaws I P) [CharZero 
     omega
   subst hMN
   have ha : env "a" = 0 := by simpa [evalWithPowers] using (hc _ hcs).2.2
-  have h₃ : evalWithPowers I P (Function.update env "x" t) .quadratic_of_affine_substitution =
+  have h₃ : evalWithPowers I P (Function.update env "x" t) .quadratic =
       evalWithPowers I P (Function.update env "x" t) (.var "x") *
         evalWithPowers I P (Function.update env "x" t) (.linearFactor "b" "c") := by
     have h₄ : P.pow t ((2 : ℤ) : 𝕜) = t ^ (2 : ℤ) := K.pow_int t 2
@@ -509,7 +509,7 @@ theorem reads_negative_powers_quadratic (K : PowerDerivativeLaws I P) [CharZero 
 
 /-- The rule `r` has the partial fractions of `(a + b x + c x^2)^p` for `a = 0`. -/
 abbrev IsQuadraticPartialFractions (r : CalculusRule) : Prop :=
-  IsPartialFractions r (.pow .quadratic_of_affine_substitution (.var "p")) (.var "x") (.linearFactor "b" "c")
+  IsPartialFractions r (.pow .quadratic (.var "p")) (.var "x") (.linearFactor "b" "c")
     (.app2 .mul (.int (-1)) (.var "c")) (.int 1) (.var "b") "p" "p"
 
 /-- **`∫ C (a + b x + c x^2)^p dx` in partial fractions over ℝ**, for `a = 0` and `b ≠ 0`. -/

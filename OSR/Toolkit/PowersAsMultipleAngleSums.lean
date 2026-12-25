@@ -216,7 +216,7 @@ structure IsMultipleAngleRewriting (r : CalculusRule) (e : Expr) : Prop where
   result : r.result = .var "I1" := by rfl
   integrals : r.integrals = [("I1", newIntegrand r)] := by rfl
   expansion : e.multipleAngles = some ((newIntegrand r).expandedFactor, angleExponents e) := by rfl
-  factors : r.body.factors.isPerm
+  factors : @List.isPerm _ instBEqOfDecidableEq r.body.factors
     ((newIntegrand r).cofactors.flatMap Expr.factors ++ e.factors) = true := by decide
   exponents : ((angleExponents e).all fun p =>
     naturalExponent r.conditions p && decide (p ≠ "x")) = true := by decide
@@ -231,7 +231,7 @@ theorem holdsForAllExponentsWithShape_of_multiple_angles (L : PolynomialLawsNear
       I.ext.GivesMeaning Heads.multipleAngleProductSum.sym (multipleAngleProductSumMeaning I.cos))
     (hr : IsMultipleAngleRewriting r e) : r.HoldsAwayFromExcludedPointsWithPowers I P := by
   have h : ReductionHoldsForAllExponents I P "x" r.conditions r.body (.var "I1") [("I1", newIntegrand r)] := by
-    refine reductionHoldsForAllExponents_expand_factor (by decide) (e := e) (List.isPerm_iff.1 hr.factors)
+    refine reductionHoldsForAllExponents_expand_factor (by decide) (e := e) ((@List.isPerm_iff _ instBEqOfDecidableEq _ _ _).1 hr.factors)
       fun env hc t hd => multiple_angles_read L.pow hC h₁ h₂ hr.expansion (fun p hp => ?_) hd
     obtain ⟨hp₁, hp₂⟩ := (Bool.and_eq_true _ _).mp (List.all_eq_true.1 hr.exponents p hp)
     obtain ⟨N, hN⟩ := exists_nat_of_natural_exponent L hc hp₁
@@ -317,8 +317,8 @@ theorem holdsForAllExponentsWithShape_of_shifted_cosine_product (L : PolynomialL
     filter_upwards [h₁, h₂] with v hv₁ hv₂
     have hM' : Function.update env "x" v p = M := (Function.update_of_ne px _ _).trans hM
     have hN' : Function.update env "x" v q = N := (Function.update_of_ne qx _ _).trans hN
-    obtain ⟨d, e⟩ := multiple_angle_product_sum_read (P := P) hC hS (m := .var p) (n := .var q)
-      trivial hM' trivial hN' hv₁.1 hv₂.1
+    obtain ⟨d, e⟩ := multiple_angle_product_sum_read (P := P) hC hS (ρ := Function.update env "x" v)
+      (y := Y) (m := .var p) (z := Z) (n := .var q) trivial hM' trivial hN' hv₁.1 hv₂.1
     refine ⟨d, ?_⟩
     have e₁ : evalWithPowers I P (Function.update env "x" v) F =
         I.cos (evalWithPowers I P (Function.update env "x" v) Y) := hv₁.2
