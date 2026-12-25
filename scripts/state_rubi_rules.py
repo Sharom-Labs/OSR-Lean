@@ -704,6 +704,8 @@ _LOG_RESULT_CUTS = [
         f"rubi:{_7_3}7.3.3 (d+e x)^m (a+b arctanh(c x^n))^p:3"]),
     (["Multiply[2, Power[Add[1, Multiply[c, x]], -1]]", "Multiply[Multiply[Multiply[2, c], Add[d, Multiply[e, x]]], Power[Multiply[Add[Multiply[c, d], e], Add[1, Multiply[c, x]]], -1]]"], [
         f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:12",
+        f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:14",
+        f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:16",
         f"rubi:{_7_3}7.3.3 (d+e x)^m (a+b arctanh(c x^n))^p:4"]),
     (["Add[d, Multiply[e, x]]"], [
         f"rubi@{RELEASE}:{_7_3}7.3.3 (d+e x)^m (a+b arctanh(c x^n))^p.m:13",
@@ -1620,6 +1622,12 @@ BRANCH_CUTS = {
                             "the result contains three logarithms, which are not continuous where their arguments are negative real numbers, "
                             "although the integrand has a value there.", _LN_JUMP) for n, f, g, h, k in (
         (11, "", "Asec", "", ""), (12, "Multiply[-1, ImaginaryI], ", "Acsc", "Multiply[-1, ", "]"))},
+    f"rubi:{_751}:11": ([], [f"Add[1, Multiply[Add[e, {s}Sqrt[Add[Multiply[-1, Power[c, 2], Power[d, 2]], Power[e, 2]]]{q}], "
+                             "Power[Multiply[c, d, Power[E, Asech[Multiply[c, x]]]], -1]]]" for s, q in (("Multiply[-1, ", "]"), ("", ""))]
+                        + ["Add[1, Multiply[1, Power[Power[E, Multiply[2, Asech[Multiply[c, x]]]], -1]]]"], _LOG_RESULT),
+    f"rubi:{_751}:13": ([], [f"Add[1, Multiply[-1, Add[e, {s}Sqrt[Add[Multiply[Power[c, 2], Power[d, 2]], Power[e, 2]]]{q}], "
+                             "Power[E, Acsch[Multiply[c, x]]], Power[Multiply[c, d], -1]]]" for s, q in (("Multiply[-1, ", "]"), ("", ""))]
+                        + ["Add[1, Multiply[-1, Power[E, Multiply[2, Acsch[Multiply[c, x]]]]]]"], _LOG_RESULT),
     f"rubi:{_533}:1": ([], [_SQUARE], _ARCTAN_CUT, _JUMPS_BY_PI + " The logarithm in the result has no other jump: where its argument "
                        "is a negative real number, c x is on the cut of the arctangent."),
     f"rubi:{_533}:2": ([], ["Multiply[2, Power[Add[1, Multiply[e, x, Power[d, -1]]], -1]]", _SQUARE_INVERSE], _ARCTAN_LN_CUT,
