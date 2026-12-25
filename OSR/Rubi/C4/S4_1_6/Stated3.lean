@@ -46,7 +46,7 @@ def rule7 : CRule where
   integrals := [("I1", (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.app2 .root (.app2 .add (.pow (.var "b") (.int 2)) (.pow (.var "c") (.int 2))) (.int 2)) (.app1 .cos (.app2 .add (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .mul (.int (-1)) (.head ⟨"rubi1", "Atan2"⟩ (.args [(.var "b"), (.var "c")]))))))) (.int 2)))]
   independent := ["a", "b", "d", "e", "c"]
   conditions := [.ne (.app2 .add (.pow (.var "b") (.int 2)) (.pow (.var "c") (.int 2))) (.int 0),
-    .gt (.app2 .add (.var "a") (.app2 .root (.app2 .add (.pow (.var "b") (.int 2)) (.pow (.var "c") (.int 2))) (.int 2))) (.int 0),
+    .defined (.head ⟨"rubi1", "Atan2"⟩ (.args [(.var "b"), (.var "c")])),
     .ne (.var "a") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "e") (.int 0),
@@ -89,7 +89,7 @@ def rule17 : CRule where
   integrals := [("I1", (.app2 .mul (.int 1) (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.app2 .root (.app2 .add (.pow (.var "b") (.int 2)) (.pow (.var "c") (.int 2))) (.int 2)) (.app1 .cos (.app2 .add (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .mul (.int (-1)) (.head ⟨"rubi1", "Atan2"⟩ (.args [(.var "b"), (.var "c")]))))))) (.int 2)) (.int (-1)))))]
   independent := ["a", "b", "d", "e", "c"]
   conditions := [.ne (.app2 .add (.pow (.var "b") (.int 2)) (.pow (.var "c") (.int 2))) (.int 0),
-    .gt (.app2 .add (.var "a") (.app2 .root (.app2 .add (.pow (.var "b") (.int 2)) (.pow (.var "c") (.int 2))) (.int 2))) (.int 0),
+    .defined (.head ⟨"rubi1", "Atan2"⟩ (.args [(.var "b"), (.var "c")])),
     .ne (.var "a") (.int 0),
     .ne (.var "b") (.int 0),
     .ne (.var "e") (.int 0),

@@ -1,4 +1,5 @@
 import OSR.Heads.AppellF1
+import OSR.Heads.Atan2
 import OSR.Heads.BesselJ
 import OSR.Heads.CoshIntegral
 import OSR.Heads.CosIntegral
@@ -21,6 +22,7 @@ import OSR.Heads.RePolyLog
 import OSR.Heads.SinhIntegral
 import OSR.Heads.SinIntegral
 import OSR.Heads.Zeta
+import OSR.MappingEvidence.EllipticIntegrals
 import OSR.MappingEvidence.Heads
 import OSR.MappingEvidence.InverseFunctions
 import OSR.MappingEvidence.SumDiff
@@ -41,7 +43,7 @@ which says where the meaning comes from and what was checked.  There are two kin
 somebody outside the project reviewed it, and it does not mean that the conditions of a rule are as
 weak as possible.
 
-`openQuestions` has the heads that are not settled, each with the reason.
+`openQuestions` has the heads that are not settled, each with the reason.  At present there are none.
 -/
 
 namespace OSRExport
@@ -153,13 +155,38 @@ def settledHeads : List SettledHead := [
     obligations := [prop "F₁(a; b, 0; a + 1; x, y) = ₂F₁(b, a; a + 1; x)" ``Toolkit.appellF1_zero, extends_ ``Toolkit.appellF1_ofReal] },
   /- Elliptic integrals -/
   { symbol := ⟨"rubi1", "EllipticF"⟩, source := "DLMF 19.2.4, with m = k².", numeric := true,
-    obligations := [prop "dF/dφ = 1/√(1 - m sin² φ)" ``Heads.hasDerivAt_complexEllipticF, extends_ ``Heads.complexEllipticF_ofReal] },
+    obligations := [prop "dF/dφ = 1/√(1 - m sin² φ)" ``Heads.hasDerivAt_complexEllipticF, extends_ ``Heads.complexEllipticF_ofReal,
+      prop "Legendre's F(φ, k) for real φ and m = k² < 1" ``MappingEvidence.complexEllipticF_legendre] },
   { symbol := ⟨"rubi1", "EllipticE"⟩, source := "DLMF 19.2.5, with m = k².", numeric := true,
-    obligations := [prop "dE/dφ = √(1 - m sin² φ)" ``Heads.hasDerivAt_complexEllipticE, extends_ ``Heads.complexEllipticE_ofReal] },
+    obligations := [prop "dE/dφ = √(1 - m sin² φ)" ``Heads.hasDerivAt_complexEllipticE, extends_ ``Heads.complexEllipticE_ofReal,
+      prop "Legendre's E(φ, k) for real φ and m = k² < 1" ``MappingEvidence.complexEllipticE_legendre] },
   { symbol := ⟨"rubi1", "EllipticPi"⟩, domains := [.real], numeric := true,
     source := "DLMF 19.2.7, with n = α² and m = k²; for n > 1 the Cauchy principal value, by the change of characteristic of DLMF 19.7.8.",
     note := "That the formula for n > 1 is the principal value is not proved in Lean.",
-    obligations := [prop "dΠ/dφ = 1/((1 - n sin² φ) √(1 - m sin² φ))" ``Heads.hasDerivAt_realEllipticPi] },
+    obligations := [prop "dΠ/dφ = 1/((1 - n sin² φ) √(1 - m sin² φ))" ``Heads.hasDerivAt_realEllipticPi,
+      prop "Legendre's Π(φ, α², k) for n = α² < 1 and m = k² < 1" ``MappingEvidence.realEllipticPi_legendre] },
+  { symbol := ⟨"rubi1", "EllipticPi"⟩, domains := [.complex], convention := true, numeric := true,
+    source := "the integral of 1/((1 - n sin² θ) √(1 - m sin² θ)) from 0 to φ, along the real axis to the multiple of π nearest to Re φ, and from there \
+      through the points θ with sin θ = t sin φ for t from 0 to 1. For real n > 1 the part along the real axis meets poles, and it is the Cauchy principal value, the \
+      mean of the values for n + i0 and n - i0, so that the function extends the real one. Without a value where 1 - n sin² φ or 1 - m sin² φ is in (-∞, 0].",
+    note := "For |Re φ| < π/2 it is the second form of DLMF 19.2.7, the integral in t = sin θ along the segment from 0 to sin φ, as Carlson's form (DLMF 19.25.14) and \
+      mpmath have it. For real n > 1 and |Re φ| > π/2 mpmath takes one of the two values whose mean this is. Mathematica's EllipticPi has further jumps, where the integrand is continuous: at some points \
+      it differs by the residue π √n / √((1 - n) (n - m)), for example at (n, φ, m) = (1.29, 1.5 + 0.4 i, -1.89) and (-2.79, 0.54 + 0.99 i, 0.18 - 2.4 i). \
+      That the formula for real n > 1 is the principal value is not proved in Lean.",
+    obligations := [prop "dΠ/dφ = 1/((1 - n sin² φ) √(1 - m sin² φ))" ``Heads.hasDerivAt_complexEllipticPi, extends_ ``Heads.complexEllipticPi_ofReal,
+      prop "Legendre's Π(φ, α², k) for real φ, n = α² < 1, and m = k² < 1" ``MappingEvidence.complexEllipticPi_legendre] },
+  /- Functions of two values -/
+  { symbol := ⟨"rubi1", "Atan2"⟩, numeric := true,
+    source := "Mathematica's ArcTan[x, y], x first. Over ℝ: the angle of the point (x, y) in (-π, π], Mathlib's Complex.arg(x + i y); no value at (0, 0). \
+      Over ℂ: -i ln((x + i y)/√(x² + y²)), with the principal logarithm and square root, and without a value on their branch cuts, where x² + y² or (x + i y)/√(x² + y²) is in (-∞, 0].",
+    note := "For real x < 0 and y = 0 the function over ℝ has the value π, and the function over ℂ has no value.",
+    obligations := [prop "√(x² + y²) cos θ = x over ℝ" ``Heads.sqrt_mul_cos_realAtan2, prop "√(x² + y²) sin θ = y over ℝ" ``Heads.sqrt_mul_sin_realAtan2,
+      prop "√(x² + y²) cos θ = x over ℂ" ``Heads.radius_mul_cos_complexAtan2, prop "√(x² + y²) sin θ = y over ℂ" ``Heads.radius_mul_sin_complexAtan2,
+      prop "for real x and y the function over ℂ has a value where x > 0 or y ≠ 0" ``Heads.complexAtan2Domain_ofReal, extends_ ``Heads.complexAtan2_ofReal] },
+  { symbol := ⟨"arith1", "gcd"⟩, numeric := true,
+    source := "the OpenMath CD arith1: the greatest common divisor, here of two integers; Mathlib's Int.gcd.",
+    note := "gcd(0, 0) is 0, as in Mathlib and Mathematica, although the CD says that a gcd is positive. No value if an argument is not an integer.",
+    obligations := [prop "it divides both, every common divisor divides it, and it is 0 only for (0, 0)" ``MappingEvidence.gcd_cmp] },
   /- Sums and derivatives -/
   { symbol := ⟨"arith1", "sum"⟩, source := "the OpenMath CDs arith1 and interval1: sum(integer_interval(a, b), λk. u) is the sum of u over the integers k with a ≤ k ≤ b; 0 if there is none.",
     note := "a must be an integer and b a rational number; u must have a value at each of these k.",
@@ -217,16 +244,7 @@ def settled? (s : OMSymbol) (d : Domain) : Option SettledHead :=
   settledHeads.find? fun h => h.symbol == s && h.domains.contains d
 
 /-- The heads whose meaning is not settled: the domains, and the open question. -/
-def openQuestions : List (OMSymbol × List Domain × String) := [
-  (⟨"arith1", "gcd"⟩, [.real, .complex], "The CD says that a gcd is positive, but gcd(0, 0) is 0 here. No proved rule uses it."),
-  (⟨"rubi1", "Atan2"⟩, [.real, .complex], "Over ℂ the function has a value on its branch cuts, where conventions differ. \
-    Should it be undefined there, as the other functions are, or keep the value? The two domains must stay in step."),
-  (⟨"rubi1", "EllipticPi"⟩, [.complex], "Which value should it have for a real n > 1 and |Re φ| > π/2, where the path passes a pole on the \
-    real axis? OSR takes the principal value there, the mean of the values for n + i0 and n - i0, so that the function extends the real one; mpmath takes one of the \
-    two, and Mathematica one of the three. At all other points OSR's function is the integral in t = sin θ along the segment from 0 to sin φ (the second form of DLMF 19.2.7), \
-    as Carlson's form (DLMF 19.25.14) and mpmath have it. Two other functions differ from it at some of these other points: DLMF's first form, the integral in θ along the \
-    segment from 0 to φ, and Mathematica's EllipticPi, by the residue π √n / √((1 - n) (n - m)): for example at (n, φ, m) = (1.29, 1.5 + 0.4 i, -1.89) \
-    and (-2.79, 0.54 + 0.99 i, 0.18 - 2.4 i). (The documentation gives (2.75, 1.30 - 0.55 i, 1.97 + 2.28 i) as such a point; that is wrong, the two agree there.)")]
+def openQuestions : List (OMSymbol × List Domain × String) := []
 
 /-- The open questions about a head in a domain. -/
 def unresolved (s : OMSymbol) (d : Domain) : List String :=

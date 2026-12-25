@@ -31,7 +31,8 @@ def rule7 : CRule where
     .ne (.var "a") (.int 0),
     .ne (.var "d") (.int 0),
     .ne (.var "b") (.int 0),
-    .ne (.var "n") (.int 0)]
+    .ne (.var "n") (.int 0),
+    .defined (.head ⟨"rubi1", "Atan2"⟩ (.args [(.var "a"), (.var "b")]))]
   priority := 204280
   description := "RUBI 4.1.5 #7"
   provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.5 trig^m (a cos+b sin)^n:7" "4 Trig functions/4.1 Sine/4.1.5 trig^m (a cos+b sin)^n.m#7"
