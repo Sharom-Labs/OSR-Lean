@@ -142,11 +142,11 @@ def sections_ok(path: Path, schema: bytes, validator) -> str | None:
         known = known["sections"] if known["tool"] == tool else {}
     except (OSError, ValueError, KeyError, TypeError):
         known = {}
-    field = f'"source_digest": "{digest}"'.encode()
+    value = f'"{digest}"'.encode()
     now, new = {}, []
     for start, end in spans:
         text = data[start:end]
-        key = hashlib.sha256(text.replace(field, b'"source_digest": ""')).hexdigest()
+        key = hashlib.sha256(text.replace(value, b'""')).hexdigest()
         if key in known:
             now[key] = known[key]
         else:
@@ -181,7 +181,7 @@ def main(argv: list[str]) -> int:
         start = time.monotonic()
         try:
             known = None if full else sections_ok(Path(path), schema, validator)
-        except (OSError, ValueError, KeyError, TypeError):
+        except (OSError, ValueError, KeyError, TypeError, AttributeError):
             known = None
         if known:
             print(f"{path}: ok ({known}; {time.monotonic() - start:.2f} s)")
