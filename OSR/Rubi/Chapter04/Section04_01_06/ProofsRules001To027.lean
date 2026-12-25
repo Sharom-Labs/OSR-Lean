@@ -6,6 +6,7 @@ public import OSR.Rubi.Chapter04.Section04_01_06.StatedRules001To059
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.RealCounterexample
+import OSR.FractionalPower.WithExt
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter04.Section04_01_06.Lemmas.CosineSineSum
 import OSR.Rubi.Chapter04.Section04_01_06.ProofsRules028To052
@@ -1841,6 +1842,63 @@ theorem rubi04_01_06Rule016OneOverSqrtOfLinearInCosAndSinSubstitution_holds_comp
   have h3 := Section04_01_06.sqrt_ne_zero_of_mem_slitPlane hs
   rw [← add_assoc]
   field_simp
+
+def rubi04_01_06Rule006SqrtOfLinearInCosAndSinSubstitution.heads : List HeadSemantics := []
+
+/-- Instance: `a = b = e = 1`, `c = I`, `d = 0`, at `x = 0`.
+The radicand is `2` and the linear trigonometric term is `1`. -/
+theorem rubi04_01_06Rule006SqrtOfLinearInCosAndSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_06Rule006SqrtOfLinearInCosAndSinSubstitution.heads rubi04_01_06Rule006SqrtOfLinearInCosAndSinSubstitution .complex := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi04_01_06Rule006SqrtOfLinearInCosAndSinSubstitution.heads], fun E _ => ?_⟩
+  have K := PowerDerivativeLaws.complexWithHeads E
+  intro env hc t hF
+  simp [rubi04_01_06Rule006SqrtOfLinearInCosAndSinSubstitution, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex, intValue?_neg_one_complex, intValue?_two_complex, substitutedValueAtWithPowers, assignmentWithSubstitutedIntegralValuesWithPowers, List.lookup, K.pow_neg_one, K.pow_two, -eventually_and] at hc hF ⊢
+  obtain ⟨h, -, b0, e0, c0⟩ := hc
+  refine ⟨(Section04_01_06.eventually_add_mem_slitPlane_near_isotropic_cosine_add_sine h b0 c0 e0 (Section04_01_06.cosine_add_sine_mem_slitPlane_of_eventually b0 e0 hF)).mono fun u hu => ⟨.inl hu.1, .inl hu.2⟩,
+    fun Φ hΦ => ⟨.inl ⟨c0, e0⟩, ?_⟩⟩
+  obtain ⟨h1, h2⟩ := Section04_01_06.hasDerivAt_isotropic_cosine_add_sine (d := env "d") (t := t) h b0 c0 e0
+  refine ((hΦ.comp t h2).const_mul _).congr_deriv ?_
+  rw [← add_assoc]
+  field_simp
+
+def rubi04_01_06Rule016OneOverSqrtOfLinearInCosAndSinSubstitution.heads : List HeadSemantics := []
+
+/-- Instance: `a = b = e = 1`, `c = I`, `d = 0`, at `x = 0`.
+The radicand is `2` and the linear trigonometric term is `1`. -/
+theorem rubi04_01_06Rule016OneOverSqrtOfLinearInCosAndSinSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_06Rule016OneOverSqrtOfLinearInCosAndSinSubstitution.heads rubi04_01_06Rule016OneOverSqrtOfLinearInCosAndSinSubstitution .complex := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi04_01_06Rule016OneOverSqrtOfLinearInCosAndSinSubstitution.heads], fun E _ => ?_⟩
+  have K := PowerDerivativeLaws.complexWithHeads E
+  intro env hc t hF
+  simp [rubi04_01_06Rule016OneOverSqrtOfLinearInCosAndSinSubstitution, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex, intValue?_neg_one_complex, intValue?_two_complex, substitutedValueAtWithPowers, assignmentWithSubstitutedIntegralValuesWithPowers, List.lookup, K.pow_neg_one, K.pow_two, -eventually_and] at hc hF ⊢
+  obtain ⟨h, -, b0, e0, c0⟩ := hc
+  have hs := Section04_01_06.cosine_add_sine_mem_slitPlane_of_eventually b0 e0 (hF.mono fun v hv => hv.1)
+  refine ⟨(Section04_01_06.eventually_add_mem_slitPlane_near_isotropic_cosine_add_sine h b0 c0 e0 hs).mono fun u hu => ⟨.inl hu.1, .inl ⟨hu.2, Section04_01_06.sqrt_ne_zero_of_mem_slitPlane hu.1⟩⟩,
+    fun Φ hΦ => ⟨.inl ⟨c0, e0⟩, ?_⟩⟩
+  obtain ⟨h1, h2⟩ := Section04_01_06.hasDerivAt_isotropic_cosine_add_sine (d := env "d") (t := t) h b0 c0 e0
+  refine ((hΦ.comp t h2).const_mul _).congr_deriv ?_
+  have h3 := Section04_01_06.sqrt_ne_zero_of_mem_slitPlane hs
+  rw [← add_assoc]
+  field_simp
+
+def rubi04_01_06Rule001SqrtOfLinearInCosAndSinClosedForm.heads : List HeadSemantics := []
+
+/-- Instance: `a = b = e = 1`, `c = I`, `d = 0`, at `x = 0`.
+The radicand is `2` and the linear trigonometric term is `1`. -/
+theorem rubi04_01_06Rule001SqrtOfLinearInCosAndSinClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_06Rule001SqrtOfLinearInCosAndSinClosedForm.heads rubi04_01_06Rule001SqrtOfLinearInCosAndSinClosedForm .complex := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi04_01_06Rule001SqrtOfLinearInCosAndSinClosedForm.heads], fun E _ => ?_⟩
+  have K := PowerDerivativeLaws.complexWithHeads E
+  intro env hc t hF
+  simp [rubi04_01_06Rule001SqrtOfLinearInCosAndSinClosedForm, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex, intValue?_neg_one_complex, intValue?_two_complex, K.pow_two, K.pow_neg_one, -eventually_and] at hc hF ⊢
+  obtain ⟨h1, -, b0, e0, c0⟩ := hc
+  have h2 := hF.eventually_nhds.mono fun v hv => Section04_01_06.cosine_add_sine_mem_slitPlane_of_eventually b0 e0 hv
+  refine ⟨h2.mono fun v hv => ⟨.inl hv, .inl ⟨e0, Section04_01_06.sqrt_ne_zero_of_mem_slitPlane hv⟩⟩, ?_⟩
+  have h3 := h2.self_of_nhds
+  have h4 := Section04_01_06.hasDerivAt_antiderivative_of_sqrt_cosine_sine (a := env "a") (b := env "b") (c := env "c") (d := env "d") (t := t)
+    InterpretationLaws.complex InverseFunctionDerivativeLaws.complex e0 (by linear_combination h1)
+    (by simpa [FieldInterpretation.complex, intValue?_two_complex] using Or.inl h3) (Complex.slitPlane_ne_zero h3)
+  simp only [FieldInterpretation.complex] at h4
+  refine h4.congr_of_eventuallyEq (.of_forall fun v => ?_)
+  simp only [mul_inv]
+  ring
 
 end
 
