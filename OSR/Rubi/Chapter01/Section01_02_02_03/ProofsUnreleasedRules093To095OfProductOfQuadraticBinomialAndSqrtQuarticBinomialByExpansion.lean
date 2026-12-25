@@ -9,6 +9,7 @@ import OSR.Toolkit.FactorSlope
 import OSR.Toolkit.FractionalRoots
 import OSR.Toolkit.General
 import OSR.Toolkit.QuarticRootFactors
+import OSR.Toolkit.RootQuotient
 import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.TrinomialProducts
 

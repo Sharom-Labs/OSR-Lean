@@ -12,6 +12,7 @@ import OSR.Toolkit.FractionalRoots
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.QuarticRootFactors
+import OSR.Toolkit.RootQuotient
 import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.WeakerConditions
 

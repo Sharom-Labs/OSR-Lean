@@ -13,6 +13,7 @@ import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.PowerSplit
 import OSR.Toolkit.QuarticRootFactors
 import OSR.Toolkit.ReductionScale
+import OSR.Toolkit.RootQuotient
 import OSR.Toolkit.SquareRadicand
 import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.TrinomialProducts

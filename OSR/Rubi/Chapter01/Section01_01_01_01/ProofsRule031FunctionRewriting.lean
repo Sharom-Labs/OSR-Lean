@@ -34,6 +34,16 @@ theorem rubi01_01_01_01Rule031FunctionRewriting_holds_real : CalculusRule.HoldsF
 theorem rubi01_01_01_01Rule031FunctionRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule031FunctionRewriting.heads rubi01_01_01_01Rule031FunctionRewriting .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_01Rule031FunctionRewriting.heads], fun E _ => rubi01_01_01_01Rule031FunctionRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
 
+/-- Instance: `a = 1` and `u(x) = x`, giving the constant multiple `I * ∫ x dx`. -/
+theorem rubi01_01_01_01Rule032FunctionRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule032FunctionRewriting.heads rubi01_01_01_01Rule032FunctionRewriting .complex := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_01Rule032FunctionRewriting.heads, Heads.imaginaryUnit], fun E _ => ?_⟩
+  refine (InterpretationLaws.complexWithHeads E).reductionHolds_of_linear_combination (by decide) fun env _ x hF => ?_
+  simp only [rubi01_01_01_01Rule032FunctionRewriting, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals,
+    evalWithPowers, DefinedWithPowers, evalArgumentsWithPowers, DefinedArgumentsWithPowers, Expr.closed,
+    String.reduceEq, not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and, and_true,
+    Int.cast_zero] at hF ⊢
+  exact ⟨hF.2, hF.1, rfl⟩
+
 end
 
 end OSR.Rubi

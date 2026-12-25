@@ -14,6 +14,7 @@ import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LinearCombinationRoots
 import OSR.Toolkit.QuarticRootFactors
+import OSR.Toolkit.RootQuotient
 import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.WeakerConditions
 

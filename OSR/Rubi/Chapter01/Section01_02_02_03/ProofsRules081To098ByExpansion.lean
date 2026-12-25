@@ -11,6 +11,7 @@ import OSR.Toolkit.FractionalRoots
 import OSR.Toolkit.PowerSplit
 import OSR.Toolkit.QuarticRootFactors
 import OSR.Toolkit.ReductionScale
+import OSR.Toolkit.RootQuotient
 import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section

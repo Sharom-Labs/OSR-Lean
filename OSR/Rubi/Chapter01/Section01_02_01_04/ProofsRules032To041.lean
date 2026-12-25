@@ -2,13 +2,16 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_02_01_04.StatedRules001To041
 public import OSR.Toolkit.LinearCombinationNear
-import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.RealCounterexample
 import OSR.IntegrationFindings
 import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.LinearFactorsOfQuadratic
 import OSR.Toolkit.LiteralSubstitution
+import OSR.Toolkit.QuarticRootFactors
+import OSR.Toolkit.RootQuotient
+import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.TrinomialProducts
 import OSR.Toolkit.WeakerConditions
 
@@ -726,6 +729,114 @@ theorem rubi01_02_01_04Rule032OneOverProductOfQuadraticAndSqrtQuadraticBinomialE
 theorem rubi01_02_01_04Rule032OneOverProductOfQuadraticAndSqrtQuadraticBinomialExpansion_holds_real : rubi01_02_01_04Rule032OneOverProductOfQuadraticAndSqrtQuadraticBinomialExpansion.HoldsForAllExponents .real := rubi01_02_01_04Rule032OneOverProductOfQuadraticAndSqrtQuadraticBinomialExpansion_holds_of_laws InterpretationLaws.real
 
 theorem rubi01_02_01_04Rule032OneOverProductOfQuadraticAndSqrtQuadraticBinomialExpansion_holds_complex : rubi01_02_01_04Rule032OneOverProductOfQuadraticAndSqrtQuadraticBinomialExpansion.HoldsForAllExponents .complex := rubi01_02_01_04Rule032OneOverProductOfQuadraticAndSqrtQuadraticBinomialExpansion_holds_of_laws InterpretationLaws.complex
+
+end
+
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+/-- Keep the radical formula wherever its discriminant roots and the new affine square roots exist. -/
+def rubi01_02_01_04Rule036OneOverTwoSqrtsOfQuadraticRewritingAwayFromBranchCuts : CalculusRule := { rubi01_02_01_04Rule036OneOverTwoSqrtsOfQuadraticRewriting with
+  id := "integration.rubi01_02_01_04Rule036OneOverTwoSqrtsOfQuadraticRewritingAwayFromBranchCuts"
+  conditions := rubi01_02_01_04Rule036OneOverTwoSqrtsOfQuadraticRewriting.conditions ++ [.defined (.app2 .root (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 2))]
+  offCutComplex := [(.app2 .add (.app2 .add (.var "b") (.app2 .root (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 2))) (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "x"))),
+    (.app2 .add (.app2 .mul (.int 2) (.var "a")) (.app2 .mul (.app2 .add (.var "b") (.app2 .root (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 2))) (.var "x")))]
+  description := "Quadratic square-root factors away from their branch cuts" }
+
+def rubi01_02_01_04Rule036OneOverTwoSqrtsOfQuadraticRewritingAwayFromBranchCuts.heads : List HeadSemantics := []
+
+/-- Instance: `a = b = d = e = 1`, `c = f = -1`, near `x = 1/4`. -/
+theorem rubi01_02_01_04Rule036OneOverTwoSqrtsOfQuadraticRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_04Rule036OneOverTwoSqrtsOfQuadraticRewritingAwayFromBranchCuts.heads rubi01_02_01_04Rule036OneOverTwoSqrtsOfQuadraticRewritingAwayFromBranchCuts .complex := by
+  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_locally_constant_factor
+    ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi01_02_01_04Rule036OneOverTwoSqrtsOfQuadraticRewritingAwayFromBranchCuts])
+    (by simp [AllHeadsHaveMeaning, rubi01_02_01_04Rule036OneOverTwoSqrtsOfQuadraticRewritingAwayFromBranchCuts.heads]) fun E _ env hc t hF => ?_
+  let I := FieldInterpretation.complex.withHeadInterpretation E
+  have L := InterpretationLaws.complexWithHeads E
+  have rootD := complex_root_two_defined_iff E
+  have hF := hF.self_of_nhds
+  simp only [rubi01_02_01_04Rule036OneOverTwoSqrtsOfQuadraticRewritingAwayFromBranchCuts, rubi01_02_01_04Rule036OneOverTwoSqrtsOfQuadraticRewriting, List.cons_append, List.nil_append, List.mem_cons, List.not_mem_nil,
+    or_false, forall_eq_or_imp, forall_eq] at hc hF ⊢
+  read_rule at hc hF ⊢
+  simp only [L.pow.pow_two, L.pow.pow_neg_one, rootD] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f at hc hF ⊢
+  casesm* _ ∧ _
+  have hc0 : c ≠ 0 := by assumption
+  have hD : I.rootDefined (b ^ 2 + -1 * 4 * a * c) 2 := (rootD _).2 (by assumption)
+  have hq := L.root_sq _ hD
+  generalize I.root (b ^ 2 + -1 * 4 * a * c) 2 = q at *
+  have ha : a ≠ 0 := by assumption
+  have bq : b + q ≠ 0 := (quartic_unit_factors ha hc0 hq).2.1
+  refine ⟨⟨⟨.of_forall (fun _ => by tauto), hasNonzeroDerivativeNear_affine_of_slope_ne_zero (mul_ne_zero two_ne_zero hc0)⟩,
+    ⟨.of_forall (fun _ => by tauto), hasNonzeroDerivativeNear_affine_of_slope_ne_zero bq⟩⟩, fun ⟨cut1, cut2⟩ => ?_⟩
+  have w1 : I.rootDefined (a + b * t + c * t ^ 2) 2 := (rootD _).2 (by assumption)
+  have r1 := L.hasDerivAt_affine_roots_div_quadratic_root_eq_zero (mul_ne_zero two_ne_zero bq) (quadratic_same_discriminant_factor hq) cut1 cut2 w1
+  refine ⟨?_, ?_, r1, ?_⟩
+  all_goals simp only [ne_eq, mul_eq_zero, inv_eq_zero, not_or] at *
+  all_goals have nz1 := (L.root_sq_eq_and_root_ne_zero ⟨(rootD _).2 (.inl cut1), Complex.slitPlane_ne_zero cut1⟩).2.2.2
+  all_goals have nz2 := (L.root_sq_eq_and_root_ne_zero ⟨(rootD _).2 (.inl cut2), Complex.slitPlane_ne_zero cut2⟩).2.2.2
+  · repeat' apply And.intro
+    all_goals first | assumption | trivial | exact Or.inl (by assumption) | tauto
+  · repeat' apply And.intro
+    all_goals first | assumption | trivial | exact Or.inl (by assumption) | tauto
+  · simp only [mul_inv, one_mul]
+    generalize I.root (b + q + 2 * c * t) 2 = R1 at nz1 ⊢
+    generalize I.root (2 * a + (b + q) * t) 2 = R2 at nz2 ⊢
+    generalize I.root (a + b * t + c * t ^ 2) 2 = W1 at *
+    generalize I.root (d + e * t + f * t ^ 2) 2 = W2 at *
+    field_simp <;> ring
+
+
+/-- Keep the radical formula wherever its discriminant roots and the new affine square roots exist. -/
+def rubi01_02_01_04Rule037OneOverProductOfSqrtQuadraticAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts : CalculusRule := { rubi01_02_01_04Rule037OneOverProductOfSqrtQuadraticAndSqrtQuadraticBinomialRewriting with
+  id := "integration.rubi01_02_01_04Rule037OneOverProductOfSqrtQuadraticAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts"
+  conditions := rubi01_02_01_04Rule037OneOverProductOfSqrtQuadraticAndSqrtQuadraticBinomialRewriting.conditions ++ [.defined (.app2 .root (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 2))]
+  offCutComplex := [(.app2 .add (.app2 .add (.var "b") (.app2 .root (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 2))) (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "x"))),
+    (.app2 .add (.app2 .mul (.int 2) (.var "a")) (.app2 .mul (.app2 .add (.var "b") (.app2 .root (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 2))) (.var "x")))]
+  description := "Quadratic square-root factors away from their branch cuts" }
+
+def rubi01_02_01_04Rule037OneOverProductOfSqrtQuadraticAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts.heads : List HeadSemantics := []
+
+/-- Instance: `a = b = d = 1`, `c = f = -1`, near `x = 1/4`. -/
+theorem rubi01_02_01_04Rule037OneOverProductOfSqrtQuadraticAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_04Rule037OneOverProductOfSqrtQuadraticAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts.heads rubi01_02_01_04Rule037OneOverProductOfSqrtQuadraticAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts .complex := by
+  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_locally_constant_factor
+    ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi01_02_01_04Rule037OneOverProductOfSqrtQuadraticAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts])
+    (by simp [AllHeadsHaveMeaning, rubi01_02_01_04Rule037OneOverProductOfSqrtQuadraticAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts.heads]) fun E _ env hc t hF => ?_
+  let I := FieldInterpretation.complex.withHeadInterpretation E
+  have L := InterpretationLaws.complexWithHeads E
+  have rootD := complex_root_two_defined_iff E
+  have hF := hF.self_of_nhds
+  simp only [rubi01_02_01_04Rule037OneOverProductOfSqrtQuadraticAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts, rubi01_02_01_04Rule037OneOverProductOfSqrtQuadraticAndSqrtQuadraticBinomialRewriting, List.cons_append, List.nil_append, List.mem_cons, List.not_mem_nil,
+    or_false, forall_eq_or_imp, forall_eq] at hc hF ⊢
+  read_rule at hc hF ⊢
+  simp only [L.pow.pow_two, L.pow.pow_neg_one, rootD] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "f" = f at hc hF ⊢
+  casesm* _ ∧ _
+  have hc0 : c ≠ 0 := by assumption
+  have hD : I.rootDefined (b ^ 2 + -1 * 4 * a * c) 2 := (rootD _).2 (by assumption)
+  have hq := L.root_sq _ hD
+  generalize I.root (b ^ 2 + -1 * 4 * a * c) 2 = q at *
+  have ha : a ≠ 0 := by assumption
+  have bq : b + q ≠ 0 := (quartic_unit_factors ha hc0 hq).2.1
+  refine ⟨⟨⟨.of_forall (fun _ => by tauto), hasNonzeroDerivativeNear_affine_of_slope_ne_zero (mul_ne_zero two_ne_zero hc0)⟩,
+    ⟨.of_forall (fun _ => by tauto), hasNonzeroDerivativeNear_affine_of_slope_ne_zero bq⟩⟩, fun ⟨cut1, cut2⟩ => ?_⟩
+  have w1 : I.rootDefined (a + b * t + c * t ^ 2) 2 := (rootD _).2 (by assumption)
+  have r1 := L.hasDerivAt_affine_roots_div_quadratic_root_eq_zero (mul_ne_zero two_ne_zero bq) (quadratic_same_discriminant_factor hq) cut1 cut2 w1
+  refine ⟨?_, ?_, r1, ?_⟩
+  all_goals simp only [ne_eq, mul_eq_zero, inv_eq_zero, not_or] at *
+  all_goals have nz1 := (L.root_sq_eq_and_root_ne_zero ⟨(rootD _).2 (.inl cut1), Complex.slitPlane_ne_zero cut1⟩).2.2.2
+  all_goals have nz2 := (L.root_sq_eq_and_root_ne_zero ⟨(rootD _).2 (.inl cut2), Complex.slitPlane_ne_zero cut2⟩).2.2.2
+  · repeat' apply And.intro
+    all_goals first | assumption | trivial | exact Or.inl (by assumption) | tauto
+  · repeat' apply And.intro
+    all_goals first | assumption | trivial | exact Or.inl (by assumption) | tauto
+  · simp only [mul_inv, one_mul]
+    generalize I.root (b + q + 2 * c * t) 2 = R1 at nz1 ⊢
+    generalize I.root (2 * a + (b + q) * t) 2 = R2 at nz2 ⊢
+    generalize I.root (a + b * t + c * t ^ 2) 2 = W1 at *
+    generalize I.root (d + f * t ^ 2) 2 = W2 at *
+    field_simp <;> ring
 
 end
 
