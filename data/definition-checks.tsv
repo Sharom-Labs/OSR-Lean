@@ -41,3 +41,6 @@ EllipticPi	300	285	15	0	265	35	0
 EllipticPi over R	300	300	0	0	300	0	0
 PolyGamma[-2, z]	300	300	0	0	300	0	0
 Gamma	300	300	0	0	300	0	0
+Atan2	300	300	0	0	299	0	1
+Atan2 over R	300	300	0	0	300	0	0
+GCD	300	300	0	0	300	0	0

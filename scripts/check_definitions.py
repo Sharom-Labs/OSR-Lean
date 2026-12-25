@@ -16,6 +16,7 @@ them calls the function that it is compared with.
 from __future__ import annotations
 
 import argparse
+import math
 import random
 import subprocess
 import sys
@@ -293,6 +294,19 @@ def real_pi_point():
     return n, phi, m
 
 
+def atan2_point():
+    x, y = R.choice([lambda: (box(6), box(6)),
+                     lambda: (-q(.1, 6), R.choice([small(), j * small() + small()])),  # beside the cut of the logarithm
+                     lambda: ((x := q(-4, 4)), j * sqrt(x * x + q(.1, 9)) + small())])()  # and of the square root
+    s = x * x + y * y
+    return (x, y) if off_cut(s) and off_cut((x + j * y) / csqrt(s)) else None
+
+
+def largest_divisor(m, n):
+    m, n = abs(int(m)), abs(int(n))
+    return mpf(max((d for d in range(1, max(m, n) + 1) if m % d == n % d == 0), default=0))
+
+
 def f21_point():
     a, b = param(), param()
     z = mix(over, 12)()
@@ -370,6 +384,12 @@ CHECKS = {
                    re_polylog, lambda n, x: mp.re(mp.polylog(n, x)), "Re[PolyLog[#1,#2]]"),
     "ProductLog": (one(mix(lambda: -exp(-1) - q(.001, 6, 3)), lambda z: z != 0 and (mp.im(z) != 0 or mp.re(z) > -exp(-1))),
                    lambda z: w if omega_ok(z, w := mp.lambertw(z)) else mp.nan, mp.lambertw, "ProductLog[#1]"),
+    "Atan2": (atan2_point, lambda x, y: -j * log((x + j * y) / csqrt(x * x + y * y)),
+              lambda x, y: 2 * mp.atan(y / (mp.sqrt(x * x + y * y) + x)), "ArcTan[#1,#2]"),
+    "Atan2 over R": (lambda: (x, R.choice([mpf(0), small(), q(-9, 9)])) if (x := R.choice([small(), q(-9, 9)])) else None,
+                     lambda x, y: mp.im(log(x + j * y)), lambda x, y: mp.atan2(y, x), "ArcTan[#1,#2]"),
+    "GCD": (lambda: tuple(mpf(R.choice([0, R.randint(-9, 9), R.randint(-400, 400)])) for _ in "mn"), largest_divisor,
+            lambda m, n: mpf(math.gcd(int(m), int(n))), "GCD[#1,#2]"),
     "EllipticF": (ell_point(False), ell_f, mp.ellipf, "EllipticF[#1,#2]"),
     "EllipticE": (ell_point(False), ell_e, mp.ellipe, "EllipticE[#1,#2]"),
     "EllipticPi": (ell_point(True), ell_pi, mp.ellippi, "EllipticPi[#1,#2,#3]"),

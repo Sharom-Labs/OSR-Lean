@@ -820,12 +820,13 @@ def headDecls : MetaM (List (OMSymbol × Name)) := do
     return some (⟨cd, name⟩, n)
 
 /-- Check the settled heads (`OSRExport/SettledHeads.lean`): each is a declared head with a meaning in
-its domains, has one entry, and its obligations are theorems.  Every other head has an open question. -/
+its domains, has one entry for each domain, and its obligations are theorems.  Every other head has an open question. -/
 def auditSettledHeads : MetaM Unit := do
   let heads ← headDecls
   for h in OSRExport.settledHeads do
-    if (OSRExport.settledHeads.filter (·.symbol == h.symbol)).length != 1 then
-      throwError "settled heads: duplicate entry for {h.symbol.uri}"
+    for d in h.domains do
+      if (OSRExport.settledHeads.filter fun g => g.symbol == h.symbol && g.domains.contains d).length != 1 then
+        throwError "settled heads: duplicate entry for {h.symbol.uri} ({d.key})"
     let some decl := heads.lookup h.symbol | throwError "settled heads: {h.symbol.uri} is not a head"
     for d in h.domains do
       let field := if d == .real then ``HeadSem.real else ``HeadSem.complex

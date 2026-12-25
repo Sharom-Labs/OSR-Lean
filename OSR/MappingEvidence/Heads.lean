@@ -4,6 +4,7 @@ public import OSR.Heads.Binomial
 public import OSR.Heads.Comparison
 public import OSR.Heads.DomainConditions
 public import OSR.Heads.EulerGamma
+public import OSR.Heads.GCD
 public import OSR.Heads.Gamma
 public import OSR.Heads.ImaginaryUnit
 public import OSR.Heads.IntegerPart
@@ -50,6 +51,13 @@ theorem binomial_cmp {n m : ℕ} (h : m ≤ n) :
     exact_mod_cast Nat.choose_mul_factorial_mul_factorial h
   have h2 : ∀ k : ℕ, (k.factorial : α) ≠ 0 := fun k => Nat.cast_ne_zero.2 k.factorial_ne_zero
   rw [natValue_cast, natValue_cast, eq_div_iff (mul_ne_zero (h2 _) (h2 _)), ← h1, mul_assoc]
+
+/-- `arith1#gcd`: it divides both numbers, every common divisor divides it, and it is positive unless
+both numbers are `0`; then it is `0`. -/
+theorem gcd_cmp (m n : ℤ) : ∃ g : ℕ, (Int.gcd (intValue (m : α)) (intValue (n : α)) : α) = g ∧
+    (g : ℤ) ∣ m ∧ (g : ℤ) ∣ n ∧ (∀ d : ℤ, d ∣ m → d ∣ n → d ∣ g) ∧ (g = 0 ↔ m = 0 ∧ n = 0) :=
+  ⟨Int.gcd m n, by simp, Int.gcd_dvd_left .., Int.gcd_dvd_right .., fun _ => Int.dvd_coe_gcd,
+    Int.gcd_eq_zero_iff⟩
 
 /-- `Numerator` and `Denominator` are those of the value in lowest terms: `v = p/q` with `q > 0` and `p`
 and `q` coprime determines both. -/

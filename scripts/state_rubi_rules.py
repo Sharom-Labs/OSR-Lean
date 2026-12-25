@@ -4442,7 +4442,7 @@ def open_math(t) -> dict:
         return om(h[:-1].lower(), *args)
     return om({"NeQ": "neq", "ApartQ": "neq", "EqQ": "eq", "GtQ": "gt", "AboveQ": "gt", "GeQ": "geq", "LtQ": "lt", "LeQ": "leq", "Or": "or",
                "Add": "plus", "Multiply": "times", "Power": "power", "Rt": "root",
-               "Log": "ln", "Sinh": "sinh", "GCD": "gcd"}[h], *args)
+               "Log": "ln", "Sinh": "sinh", "GCD": "gcd", "Atan2": "Atan2"}[h], *args)
 
 
 # What RUBI's rule does without an added condition: for all parameters that the condition excludes,

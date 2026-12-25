@@ -24,15 +24,16 @@ theorem rule7_holdsF (K : PowerCalc I P) (A : PhaseCalc I ⟨"rubi1", "Atan2"⟩
     (B : ScaledPow I P) (h2 : (2 : 𝕜) ≠ 0) :
     AntiderivRecHoldsF I P "x" rule7.conditions rule7.body rule7.result rule7.integrals := by
   intro env hcs t hF
-  simp [rule7, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, recEnv, A.dom, K.pow_two,
+  simp [rule7, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, recEnv, K.pow_two,
     K.pow_neg_one] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "n" = n at *
   have hr : I.lt 0 (a ^ 2 + b ^ 2) := by tauto
+  have hd : I.ext.headDefined ⟨"rubi1", "Atan2"⟩ [a, b] := by tauto
   have h := B.ne _ hr
   simp only [← A.cos_sub a b _ h, B.dom _ _ _ hr] at hF ⊢
   rw [B.pow _ _ _ hr hF.self_of_nhds]
   have h1 := B.base _ (n * 2⁻¹) hr
-  exact ⟨⟨h, hF⟩, fun Φ hΦ => ⟨⟨Or.inl h2, h1⟩, hΦ.const_mul _⟩⟩
+  exact ⟨⟨hd, hF⟩, fun Φ hΦ => ⟨⟨Or.inl h2, h1⟩, hΦ.const_mul _⟩⟩
 
 theorem rule7_v2fractional_real : CRule.HoldsFX rule7.heads rule7 .real :=
   ⟨atan2_supported_real, fun E hE =>
