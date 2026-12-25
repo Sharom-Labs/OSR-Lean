@@ -109,10 +109,17 @@ restricted statements. The newly expressible rules use the function form.
 `D[u, x]` of a function metavariable is the binder head `calculus1#diff`,
 defined where `u` is differentiable.
 
-**Non-vacuity of conditions, new tooling.** For each stated rule, the
-generator searches for an assignment that satisfies the conditions
-(numerically, as the existing screen does). If it finds none, it adds the
-finding `conditions: none found` to the rule. CI lists such rules.
+**Non-vacuity of conditions.** For each rule and each domain where it is
+proved, `scripts/check_instances.py` searches for numbers for the
+parameters, and a point, where the conditions hold and the integrand has a
+value that is not 0. The search runs after an export, on the rules that
+changed, and it fails if a rule has no such instance, unless
+`data/settled-instances.tsv` has a row with a reason. A condition or an
+integrand with a head or a function metavariable that the script cannot
+evaluate counts as fulfilled, and the script says for how many rules that
+is so. It finds mistakes in statements; it is not a proof that a rule has
+instances. That a rule has no instance is proved in the `NoInstance` file
+of its chapter, and `data/no-instance.tsv` lists it.
 
 **How proofs use them.** `hE : E.Admits hs` gives, per head, the equation
 of its meaning (`E.Gives`). A proof rewrites with it: `simp only [hP] at

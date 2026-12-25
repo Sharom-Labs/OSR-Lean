@@ -153,7 +153,7 @@ def check_records(path: Path, schema_path: Path) -> bool:
         if not bad:
             bad = bad_records(doc, json.loads(path.with_name(doc["rules_file"]).read_text(encoding="utf-8")))
     except (OSError, ValueError, KeyError) as e:
-        bad = [f"cannot read it: {e!r}"]
+        bad = [f"cannot read it: {e}"]
     for text in bad[:5]:
         print(f"{path}: {text}")
     if len(bad) > 5:

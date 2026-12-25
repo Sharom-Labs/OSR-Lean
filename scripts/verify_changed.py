@@ -19,7 +19,8 @@ BASE and HEAD and the working tree, untracked files included.  Steps, each of wh
 4. export to DIR (default `generated`) with `scripts/export.py`, which audits the
    theorems of every section that changed, or whose imports did, and reuses the other sections' parts
    (scripts/export_parts.py);
-5. validate the export against the interchange schema.
+5. validate the export against the interchange schemas;
+6. look for an instance of every rule that is new or changed (`scripts/check_instances.py`).
 """
 from __future__ import annotations
 
@@ -205,6 +206,10 @@ def main(argv: list[str]) -> int:
     if run(["uv", "run", "-q", "--script", "scripts/validate.py", "schemas/ruleset.schema.json",
             *paths]).returncode:
         print("FAILED: validate")
+        return 1
+    step("every proof is about something: an instance of each new or changed rule")
+    if run([sys.executable, "scripts/check_instances.py", out]).returncode:
+        print("FAILED: scripts/check_instances.py")
         return 1
     step("passed")
     return 0
