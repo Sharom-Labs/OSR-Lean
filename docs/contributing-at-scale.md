@@ -107,3 +107,4 @@ agreed conventions: 25 rules per module, release-numbered rules first, then
 list-only rules. It marks every row it derives as provisional. The tests
 (`python3 scripts/work/test_work.py`) use the fixture
 `scripts/work/fixtures/layout-v2.tsv`.
+Those of `just fix-imports` are in `scripts/imports/test_graph.py`.

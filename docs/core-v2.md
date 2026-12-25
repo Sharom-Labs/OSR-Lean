@@ -437,6 +437,7 @@ that imports a changed one, so what counts is what a module imports:
 - Don't put the rules of other sections in a file's `attribute [local simp]` list. A rule that
   the file doesn't mention changes no proof, but its import makes the file depend on that section.
 - Import the head of a special function, and its toolkit, only where they are used.
+  `just fix-imports` writes the import list of a file by these rules.
 
 `just check-mine` counts the old theorems that a change makes Lake check again, and stops at a new
 import between sections. A few links are kept on purpose, each in a module that few others import:

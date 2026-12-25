@@ -44,6 +44,12 @@ check-file file *options: gen
 scratch rule *args:
 	python3 scripts/work/scratch.py {{rule}} {{args}}
 
+# Write the import lists of Lean files: `just fix-imports [FILES]`, or without files those that you
+# changed.  Unused imports go, missing ones come, and Lean checks the result.  `--draft FILE` puts the
+# whole library in view while you write a proof; `--check` writes nothing (scripts/fix_imports.py).
+fix-imports *options: gen
+	python3 scripts/fix_imports.py {{options}}
+
 # Write the work lists (index, one page per unit, good first proofs, work.json)
 # under generated/work from site/data.json, data/layout-v2.tsv and data/claims.tsv.
 work out="generated/work":

@@ -103,7 +103,9 @@ def needsOf (env : Environment) (i : ModuleIdx) (constants : Array ConstantInfo)
   let exporting := env.setExporting true
   let mut seen : Std.HashSet (Name × Kind) := {}
   for ci in constants do
-    let pub? := guard (!isPrivateName ci.name) *> exporting.find? ci.name
+    -- An equation such as `f.eq_1` appears in the module of the proof that first needs it.  It is no reason
+    -- for a public import of `f`.
+    let pub? := guard (!isPrivateName ci.name && !isReservedName env ci.name) *> exporting.find? ci.name
     let comptime := isDeclMeta' env ci.name
     let typeKind : Kind := { pub := pub?.isSome, comptime }
     let mut parts := #[(typeKind, ci.type.getUsedConstants)]

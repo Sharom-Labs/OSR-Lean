@@ -90,7 +90,6 @@ class Facts(NamedTuple):
     uses: dict[str, g.Uses]
     providers: dict[str, set[str]]
     empty: set[str]  # modules that declare nothing: lists of imports
-    why: dict[str, dict[tuple[str, str], tuple[str, str]]]
 
 
 def ask(request: dict) -> list[dict]:
@@ -105,12 +104,51 @@ def ask(request: dict) -> list[dict]:
     return [json.loads(line) for line in out.stdout.splitlines()]
 
 
+class Remembered:
+    """What the compiled files of the library use, kept in .lake/fix-imports/uses.json until a file changes."""
+
+    def __init__(self) -> None:
+        self.path, self.version = WORK / "uses.json", check_file.stamp(FACTS)
+        try:
+            data = json.loads(self.path.read_text())
+        except (OSError, ValueError):
+            data = {}
+        good = data.get("version") == self.version
+        self.names: list[str] = data["names"] if good else []
+        self.modules: dict[str, list] = data["modules"] if good else {}
+        self.number = {n: k for k, n in enumerate(self.names)}
+
+    def get(self, module: str, files: Compiled) -> tuple[set[tuple[str, str]], set[str], int] | None:
+        found = None if files.elsewhere else self.modules.get(module)
+        if not found or found[0] != check_file.stamp(files.olean):
+            return None
+        kinds = (*g.KINDS, g.ANY)
+        return ({(self.names[n // 8], kinds[n % 8]) for n in found[1]}, {self.names[n] for n in found[2]}, found[3])
+
+    def put(self, module: str, files: Compiled, needs, indirect, declares: int) -> None:
+        def number(n: str) -> int:
+            if n not in self.number:
+                self.number[n] = len(self.names)
+                self.names.append(n)
+            return self.number[n]
+        kinds = (*g.KINDS, g.ANY)
+        self.modules[module] = [check_file.stamp(files.olean), [number(m) * 8 + kinds.index(k) for m, k in sorted(needs)],
+                                [number(m) for m in sorted(indirect)], declares]
+
+    def save(self) -> None:
+        new = self.path.with_suffix(f".{os.getpid()}")
+        new.write_text(json.dumps({"version": self.version, "names": self.names, "modules": self.modules}))
+        new.replace(self.path)
+
+
 def facts(modules: dict[str, Compiled], texts: dict[str, str], load: list[str] = ()) -> Facts:
     """What the modules use, and the graph of them, of `load`, and of all that they import."""
     opens = {m: g.opened(texts[m]) for m in modules}
-    answer = ask({"modules": [c.request(m) for m, c in modules.items()], "load": list(load),
+    memory = Remembered()
+    known = {m: found for m, c in modules.items() if (found := memory.get(m, c))}
+    answer = ask({"modules": [c.request(m) for m, c in modules.items() if m not in known], "load": [*load, *known],
                   "namespaces": sorted({n for o in opens.values() for names in o for n in names})})
-    listed, uses, why, providers, empty = [], {}, {}, defaultdict(set), set()
+    listed, providers = [], defaultdict(set)
     for r in answer:
         if "module" in r:
             listed.append((r["module"], [Import(m, pub, meta, everything) for m, pub, meta, everything in r["imports"]]))
@@ -119,12 +157,15 @@ def facts(modules: dict[str, Compiled], texts: dict[str, str], load: list[str] =
                 providers[n].add(r["namespacesOf"])
         else:
             m = r["needsOf"]
-            why[m] = {(x, kind): (user, used) for x, kind, user, used in r["needs"]}
-            why[m] |= {(x, g.ANY): ("", used) for x, used in r["mentions"]}
-            uses[m] = g.Uses(frozenset(why[m]), frozenset(x for x, _ in r["indirect"]), opens[m])
-            if not r["declares"]:
-                empty.add(m)
-    return Facts(g.Graph(listed), uses, providers, empty, why)
+            known[m] = ({(x, kind) for x, kind, _, _ in r["needs"]} | {(x, g.ANY) for x, _ in r["mentions"]},
+                        {x for x, _ in r["indirect"] if g.ours(x)}, r["declares"])
+            if not modules[m].elsewhere:
+                memory.put(m, modules[m], *known[m])
+    if any("needsOf" in r and not modules[r["needsOf"]].elsewhere for r in answer):
+        memory.save()
+    return Facts(g.Graph(listed), {m: g.Uses(frozenset(needs), frozenset(indirect), opens[m])
+                                   for m, (needs, indirect, _) in known.items()},
+                 providers, {m for m, (_, _, declares) in known.items() if not declares})
 
 
 # ---------------------------------------------------------------------------------------------- library
@@ -338,20 +379,23 @@ def compile_draft(module: str, body: g.Header) -> Done:
 class Plan(NamedTuple):
     imports: list[Import]
     relying: set[str]  # modules that get something through an import that stays for them
-    facts: Facts
 
 
-def plan(module: str, text: str, files: Compiled, old: list[Import]) -> Plan:
+def survey(files: dict[str, Compiled], texts: dict[str, str], more: list[Import] = ()) -> Facts:
+    """The facts about these modules and about all that depend on them."""
+    others = {m for x in files for m in dependents(x) if built(m).olean.exists()} - files.keys()
+    texts = texts | {m: sources()[m].read_text(encoding="utf-8") for m in others}
+    load = [i.module for i in more if i.module != DRAFT and (not g.ours(i.module) or built(i.module).olean.exists())]
+    return facts(files | {m: built(m) for m in sorted(others)}, texts, [g.UMBRELLA, *load])
+
+
+def plan(module: str, old: list[Import], f: Facts) -> Plan:
     """The header of a compiled file.  `old`: its imports before; what others get through them stays."""
-    others = sorted(m for m in dependents(module) if built(m).olean.exists())
-    texts = {module: text, **{m: sources()[m].read_text(encoding="utf-8") for m in others}}
-    load = [i.module for i in old if i.module.partition(".")[0] != DRAFT and (not g.ours(i.module) or built(i.module).olean.exists())]
-    f = facts({module: files, **{m: built(m) for m in others}}, texts, [g.UMBRELLA, *load])
     old = [i for i in old if i.module in f.graph.index and i.module != DRAFT]
     if module in f.empty:  # a list of imports
-        return Plan(sorted(old, key=g.order), set(), f)
+        return Plan(sorted(old, key=g.order), set())
     new = g.wanted(f.graph, module, f.uses[module], old, f.providers)
-    return Plan(*(g.passed_on(f.graph, module, old, new, f.uses, f.providers) if others else (new, set())), f)
+    return Plan(*g.passed_on(f.graph, module, old, new, f.uses, f.providers))
 
 
 KEEP = "-- shake: keep (Lean needs it here; no declaration says why)"
@@ -396,7 +440,7 @@ def fix(module: str, file: Path) -> Result:
     good = done is not None and not done.errors
     if not good:
         done = compile_draft(module, h)
-    new = plan(module, text, done.files, old)
+    new = plan(module, old, survey({module: done.files}, {module: text}, old))
     tried = set()
     for _ in range(6):
         out = g.render(h, new.imports)
@@ -416,7 +460,7 @@ def fix(module: str, file: Path) -> Result:
             else:
                 raise Refused("Lean rejects the file with the imports that it seems to need ("
                               + ", ".join(i.module for i in new.imports) + "):\n" + first.shown())
-        again = plan(module, out, done.files, new.imports)
+        again = plan(module, new.imports, survey({module: done.files}, {module: out}))
         if g.render(h, again.imports) == out:
             break
         if g.render(h, again.imports) in tried:  # keep what compiles
@@ -430,18 +474,18 @@ def fix(module: str, file: Path) -> Result:
     return Result(len(h.imports), new.imports, out, notes)
 
 
-def check(files: list[Path]) -> list[tuple[Path, list[Import]]]:
-    """The compiled files whose header is not what `fix` would write.  Nothing is compiled."""
-    out = []
+def check(files: list[Path]) -> list[Path]:
+    """The files whose header is not what `fix` would write, from the compiled files.  Nothing is compiled."""
+    todo = {}
     for file in files:
-        module, text = module_of(file), file.read_text(encoding="utf-8")
+        text = file.read_text(encoding="utf-8")
         h = g.parse(text)
-        if h.keep_all or not h.is_module or not built(module).olean.exists():
-            continue
-        new = plan(module, text, built(module), list(h.imports))
-        if g.render(h, new.imports) != text:
-            out.append((file, new.imports))
-    return out
+        if h.is_module and not h.keep_all and built(module_of(file)).olean.exists():
+            todo[module_of(file)] = (file, h, text)
+    if not todo:
+        return []
+    f = survey({m: built(m) for m in todo}, {m: text for m, (_, _, text) in todo.items()})
+    return [file for m, (file, h, text) in todo.items() if plan(m, list(h.imports), f).imports != list(h.imports)]
 
 
 def changed(base: str = "sharom/main") -> list[Path]:
@@ -529,7 +573,7 @@ def main(argv: list[str]) -> int:
         return 0
     if a.check:
         wrong = check(files)
-        for f, _ in wrong:
+        for f in wrong:
             print(f"{shown(f)}: run just fix-imports")
         return 1 if wrong else 0
     failed = []
