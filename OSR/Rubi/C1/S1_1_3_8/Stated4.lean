@@ -2,6 +2,7 @@ module
 
 public import OSR.HeadSemantics
 public import OSR.Heads.Derivative
+public import OSR.Heads.Identity
 public import OSR.Heads.Polynomial
 public import OSR.Heads.Sum
 public import OSR.Rubi.Stated.Common
@@ -54,20 +55,18 @@ def rule13 : CRule where
   conditions := [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args []),
     .int (.var "n"),
     .gt (.var "n") (.int 0),
-    .gt (.int (-1)) (.var "p"),
-    .int (.var "m"),
-    .gt (.int 0) (.var "m"),
     .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "S" (.args [(.var "x")]))]) (.args []),
-    .gt (.var "n") (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "S" (.args [(.var "x")]))]) (.args [])),
+    .or (.gt (.var "n") (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "S" (.args [(.var "x")]))]) (.args []))) (.pred ⟨"osr1", "constant"⟩ "x" (.args [(.fn "S" (.args [(.var "x")]))]) (.args [])),
     .int (.fn "k" (.args [(.var "n")])),
     .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0)]
+    .ne (.var "b") (.int 0),
+    .ne (.app2 .add (.var "p") (.int 1)) (.int 0)]
   priority := 201395
   description := "RUBI 1.1.3.8 #33"
   provenance := migratedList "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.8 P(x) (c x)^m (a+b x^n)^p:33" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.8 P(x) (c x)^m (a+b x^n)^p.m#33"
 
 /-- The heads `rule13` uses, with their registered meanings. -/
-noncomputable def rule13.heads : List OSR.HeadSem := [OSR.Heads.polyQ, OSR.Heads.coefficient, OSR.Heads.exponent, OSR.Heads.finiteSum]
+noncomputable def rule13.heads : List OSR.HeadSem := [OSR.Heads.polyQ, OSR.Heads.coefficient, OSR.Heads.exponent, OSR.Heads.finiteSum, OSR.Heads.constant]
 
 /-- RUBI 1.1.3.8 #15 -/
 def rule29 : CRule where

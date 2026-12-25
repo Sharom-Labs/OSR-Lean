@@ -69,11 +69,8 @@ def rule8 : CRule where
   result := (.app2 .mul (.app2 .mul (.pow (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "n")) (.var "p")) (.pow (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "n") (.var "p"))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "n") (.var "p")))))]
   independent := ["a", "b", "n", "p"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 1),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .nint (.var "p")]
+  conditions := [.ne (.var "b") (.int 0)]
+  offCutComplex := [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))]
   priority := 203142
   description := "RUBI 1.4.1 #70"
   provenance := migratedList "rubi:1 Algebraic functions/1.4 Miscellaneous/1.4.1 Algebraic function simplification:70" "1 Algebraic functions/1.4 Miscellaneous/1.4.1 Algebraic function simplification.m#70"
@@ -366,11 +363,8 @@ def rule80 : CRule where
   result := (.app2 .mul (.app2 .mul (.pow (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.var "n")) (.var "p")) (.pow (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.app2 .mul (.var "n") (.var "p"))) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.fn "u" (.args [(.var "x")])) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.app2 .mul (.var "n") (.var "p")))))]
   independent := ["a", "b", "n", "p"]
-  conditions := [.int (.var "n"),
-    .gt (.var "n") (.int 1),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .nint (.var "p")]
+  conditions := [.ne (.var "b") (.int 0)]
+  offCutComplex := [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2))))]
   priority := 203205
   description := "RUBI 1.4.1 #123"
   provenance := migratedList "rubi:1 Algebraic functions/1.4 Miscellaneous/1.4.1 Algebraic function simplification:123" "1 Algebraic functions/1.4 Miscellaneous/1.4.1 Algebraic function simplification.m#123"
