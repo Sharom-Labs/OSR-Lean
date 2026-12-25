@@ -32,8 +32,8 @@ nice -n 10 just build -j 2 OSR/Rubi/Chapter01/Section01_01_01_02/ProofsRules030T
 
 This uses [Loial](https://github.com/Sharom-Labs/Loial), and installs it the first time
 (it needs Rust). After you change a proof, run the same command again: it checks only what
-the change can affect. Its background process ends after 10 idle minutes. Without Rust, use
-`LEAN_NUM_THREADS=2 nice -n 10 lake build` with the module name.
+the change can affect. Its background process ends after 10 idle minutes. Without Rust, set
+`OSR_BUILDER=lake` and `LEAN_NUM_THREADS=2`, and leave out `-j 2`: `just build` then uses Lake.
 
 In a checkout where Loial has built, set `LAKE_ARTIFACT_CACHE=false` when you call `lake`
 yourself. The `just` commands do that.

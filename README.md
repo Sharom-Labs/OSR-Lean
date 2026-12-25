@@ -141,7 +141,7 @@ just setup        # fetch Mathlib (pinned) and its build cache
 just gen          # write the generated module lists (OSR/Generated/)
 just build        # compile registry, rules and proofs with Loial
 just build FILE   # compile one file and what it imports
-just build-lake   # compile everything with Lake, without Rust
+OSR_BUILDER=lake just build  # the same with Lake, without Rust
 just test         # #guard tests and examples
 just doc          # HTML documentation and LLM text exports in docs/build/
 just check        # replay modules with leanchecker (OSR_CHECK_JOBS=N runs N

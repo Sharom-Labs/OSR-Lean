@@ -7,6 +7,9 @@ loial_rev := "2385de5d545c9354fee4db3b3730ce7c842dc9f8"
 loial_dir := env_var_or_default('XDG_CACHE_HOME', env_var('HOME') + "/.cache") + "/loial/" + loial_rev
 loial := loial_dir + "/bin/loial"
 
+# What `just build` uses: loial or lake.
+builder := env_var_or_default('OSR_BUILDER', "loial")
+
 # Where Loial has built, Lake must not copy the files into its cache, which other checkouts share.
 export LAKE_ARTIFACT_CACHE := if path_exists(justfile_directory() + "/.lake/build/loial/log.jsonl") == "true" { "false" } else { env_var_or_default('LAKE_ARTIFACT_CACHE', "true") }
 
@@ -21,23 +24,20 @@ gen:
 
 # Install the pinned Loial if it isn't there yet.  It needs Rust (https://rustup.rs).
 setup-loial:
-	@[ -x "{{loial}}" ] || command -v cargo >/dev/null || { echo "Loial needs Rust (https://rustup.rs). Without it: just build-lake" >&2; exit 2; }
+	@[ -x "{{loial}}" ] || command -v cargo >/dev/null || { echo "Loial needs Rust (https://rustup.rs). To build with Lake instead, set OSR_BUILDER=lake" >&2; exit 2; }
 	@[ -x "{{loial}}" ] || cargo install --quiet --locked --git https://github.com/Sharom-Labs/Loial --rev {{loial_rev}} --root "{{loial_dir}}" loial
 
-# Compile the registry, the rules and their proofs with Loial, or only some files and what they
-# import: `just build [FILES]`.  Options go through, too: `just build -j 4 FILE`.
-[positional-arguments]
-build *args: gen setup-loial
-	@"{{loial}}" build "$@"
-
-# Compile the files that differ from a commit, and what they import.
-build-since ref="sharom/main": gen setup-loial
-	"{{loial}}" build --since {{ref}}
-
-# Compile everything with Lake.  It takes files that Loial has built as they are, so for a check
+# Compile the registry, the rules and their proofs, or only some files and what they import:
+# `just build [FILES]`.  OSR_BUILDER chooses the tool: loial (default) or lake.  Options go to it,
+# too: `just build -j 4 FILE`.  Lake takes files that Loial has built as they are, so for a check
 # without Loial, use a checkout in which Loial has never built.
-build-lake: gen
-	lake build
+[positional-arguments]
+build *args: gen
+	@case "{{builder}}" in \
+	  loial) "{{just_executable()}}" setup-loial && exec "{{loial}}" build "$@" ;; \
+	  lake) exec lake build "$@" ;; \
+	  *) echo "OSR_BUILDER is '{{builder}}', but it has to be loial or lake" >&2; exit 2 ;; \
+	esac
 
 # Run the test library (#guard checks and examples).
 test: gen
@@ -147,5 +147,7 @@ status export="generated" commit=`git rev-parse --short HEAD`:
 check-names *options:
 	python3 scripts/names/check.py --all {{options}}
 
-# Everything CI runs.
-ci: build-lake test check check-names export determinism validate check-instances
+# Everything CI runs, built with Lake.
+ci:
+	OSR_BUILDER=lake "{{just_executable()}}" build
+	"{{just_executable()}}" test check check-names export determinism validate check-instances

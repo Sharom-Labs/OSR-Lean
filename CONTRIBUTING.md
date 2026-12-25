@@ -43,8 +43,8 @@ Pull requests target `main`.
    The first time, this also installs [Loial](https://github.com/Sharom-Labs/Loial),
    which builds the library faster than Lake. The first build compiles the OSR
    modules that the unit imports. After that, a changed proof usually takes a few
-   seconds at most. `-j 4` limits it to four cores. Without Rust, use `lake build`
-   with the module name. If a maintainer offers a prebuilt `.lake/build` for the
+   seconds at most. `-j 4` limits it to four cores. Without Rust, set
+   `OSR_BUILDER=lake`, and `just build` uses Lake. If a maintainer offers a prebuilt `.lake/build` for the
    current `main`, unpack it first, and the first build takes seconds.
 4. Optional, and strongly recommended: install the resident checker, which
    re-checks a one-theorem file in about 0.3 s instead of about 15 s.

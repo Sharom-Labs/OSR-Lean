@@ -110,7 +110,7 @@ to check these cases against the catalog rule.
 2. Install the `lean_toolchain` named in the record (`elan` reads
    `lean-toolchain`), then run `just setup`.  This fetches Mathlib at the
    pinned `mathlib_revision`, which `lake-manifest.json` records.
-3. Run `just build-lake check export` in a fresh checkout.  The build replays every proof in the kernel,
+3. Run `OSR_BUILDER=lake just build check export` in a fresh checkout.  The build replays every proof in the kernel,
    `leanchecker` replays the modules, and the export re-runs the audit and
    regenerates the JSON.
 4. Compare the regenerated file with the published one; generation is
