@@ -9,7 +9,7 @@ import OSRText.Table
 /-!
 # Name-based proof discovery (core v2)
 
-The exporter (`scripts/Export.lean`) no longer reads hand-written catalogue lists. It reads
+The exporter (`OSRExport/Request.lean`) no longer reads hand-written catalogue lists. It reads
 `data/layout-v2.tsv`, one row per rule (variants included), and finds each rule's proofs
 **by name** (docs/core-v2.md, "Names").  For a row with rule declaration `<decl>`:
 
