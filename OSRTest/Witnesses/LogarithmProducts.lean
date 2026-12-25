@@ -9,7 +9,7 @@ public import OSR.Rubi.C3.S3_5.Proofs2
 public import OSR.Rubi.C3.S3_1_2.Proofs
 public import OSR.Rubi.C3.S3_2_2.Proofs
 public import OSR.Toolkit.MiscellaneousHyperbolic
-public import OSR.Toolkit.Witnesses.Applies
+public import OSRTest.Witnesses.Applies
 
 @[expose] public section
 noncomputable section

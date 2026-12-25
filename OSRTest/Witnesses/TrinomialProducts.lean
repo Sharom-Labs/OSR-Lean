@@ -17,13 +17,13 @@ public import OSR.Rubi.C1.S1_2_2_4.Proofs4
 public import OSR.Rubi.C1.S1_2_3_3.Stated
 public import OSR.Rubi.C1.S1_2_3_4.Stated
 public import OSR.Rubi.C1.S1_2_3_5.Proofs
-public import OSR.Toolkit.Witnesses.Algebraic
+public import OSRTest.Witnesses.Algebraic
 public import OSR.Rubi.C1.S1_2_2_3.Proofs5
 public import OSR.Rubi.C1.S1_2_1_1.Proofs1
 public import OSR.Rubi.C1.S1_2_1_4.Proofs2
 public import OSR.Rubi.C1.S1_2_1_2.Proofs1
-public import OSR.Toolkit.Witnesses.SampleValues
-public import OSR.Toolkit.Witnesses.Applies
+public import OSRTest.Witnesses.SampleValues
+public import OSRTest.Witnesses.Applies
 
 @[expose] public section
 noncomputable section

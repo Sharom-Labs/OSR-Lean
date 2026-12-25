@@ -9,8 +9,8 @@ public import OSR.Rubi.C5.S5_1_3.Proofs1
 public import OSR.Rubi.C5.S5_1_4.Proofs2
 public import OSR.Rubi.C5.S5_1_6.Proofs2
 public import OSR.Toolkit.InverseHyperbolicCosine
-public import OSR.Toolkit.Witnesses.SampleValues
-public import OSR.Toolkit.Witnesses.Applies
+public import OSRTest.Witnesses.SampleValues
+public import OSRTest.Witnesses.Applies
 
 @[expose] public section
 noncomputable section

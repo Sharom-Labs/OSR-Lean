@@ -2,8 +2,8 @@ module
 
 public import OSR.Toolkit.MathlibImports
 public import OSR.Rubi.C4.S4_3_9.Proofs1
-public import OSR.Toolkit.Witnesses.SampleValues
-public import OSR.Toolkit.Witnesses.Applies
+public import OSRTest.Witnesses.SampleValues
+public import OSRTest.Witnesses.Applies
 
 @[expose] public section
 noncomputable section

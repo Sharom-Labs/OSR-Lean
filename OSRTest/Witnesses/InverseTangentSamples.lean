@@ -3,10 +3,10 @@ module
 public import OSR.Toolkit.MathlibImports
 public import OSR.Rubi.C7.S7_3_6.Proofs1
 public import OSR.Rubi.C5.S5_3_6.Proofs1
-public import OSR.Toolkit.Witnesses.SampleValues
+public import OSRTest.Witnesses.SampleValues
 public import OSR.Rubi.C5.S5_3_7.Stated
 public import OSR.Rubi.C7.S7_3_7.Stated
-public import OSR.Toolkit.Witnesses.Applies
+public import OSRTest.Witnesses.Applies
 
 @[expose] public section
 noncomputable section

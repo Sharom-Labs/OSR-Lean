@@ -4,7 +4,7 @@ public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Rubi.C2.S2_3.Proofs3
 public import OSR.Toolkit.Exponential
 public import OSR.Toolkit.MiscellaneousHyperbolic
-public import OSR.Toolkit.Witnesses.Applies
+public import OSRTest.Witnesses.Applies
 
 @[expose] public section
 noncomputable section

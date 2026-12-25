@@ -9,7 +9,7 @@ public import OSR.Rubi.C1.S1_1_2_8.Proofs5
 public import OSR.Rubi.C1.S1_1_2_9.Proofs2
 public import OSR.Rubi.C1.S1_1_3_4.Stated
 public import OSR.Rubi.C1.S1_1_3_6.Stated
-public import OSR.Toolkit.Witnesses.Algebraic
+public import OSRTest.Witnesses.Algebraic
 public import OSR.Rubi.C1.S1_1_2_5.Proofs2
 public import OSR.Rubi.C1.S1_1_2_8.Proofs3
 public import OSR.Rubi.C1.S1_1_1_1.Proofs1
@@ -17,9 +17,9 @@ public import OSR.Rubi.C1.S1_1_2_2.Stated
 public import OSR.Rubi.C1.S1_1_2_4.Stated
 public import OSR.Rubi.C1.S1_1_2_3.Proofs1
 public import OSR.Rubi.C1.S1_1_2_6.Proofs
-public import OSR.Toolkit.Witnesses.SampleValues
+public import OSRTest.Witnesses.SampleValues
 public import OSR.Toolkit.TrinomialProducts
-public import OSR.Toolkit.Witnesses.Applies
+public import OSRTest.Witnesses.Applies
 
 @[expose] public section
 noncomputable section

@@ -12,7 +12,7 @@ public import OSR.Rubi.C7.S7_3_6.Proofs1
 public import OSR.Rubi.C7.S7_3_6.Proofs2
 public import OSR.Rubi.C7.S7_3_7.Proofs1
 public import OSR.Toolkit.MiscellaneousHyperbolic
-public import OSR.Toolkit.Witnesses.InverseTangentSamples
+public import OSRTest.Witnesses.InverseTangentSamples
 
 @[expose] public section
 noncomputable section

@@ -437,7 +437,7 @@ class CheckMine(unittest.TestCase):
         imports = {f"{a}.Proofs2": [f"{a}.Stated", f"{b}.Lemmas", f"{b}.RuleLemmas", "OSR.Rubi.Stated.Common"],
                    f"{a}.Proofs3": [f"{b}.Proofs5_2"], "OSR.Toolkit.Sine": [f"{a}.Stated2"],
                    f"{a}.Lemmas": [f"{a}.Stated"], "OSR.Rubi.C1.NoInstance": [f"{a}.Stated"],
-                   "OSR.Toolkit.Witnesses.Sine": [f"{a}.Proofs2"]}
+                   "OSRTest.Witnesses.Sine": [f"{a}.Proofs2"]}
         self.assertEqual(check_mine.section_links(imports),
                          {(f"{a}.Proofs2", f"{b}.RuleLemmas"), (f"{a}.Proofs3", f"{b}.Proofs5_2"),
                           ("OSR.Toolkit.Sine", f"{a}.Stated2")})

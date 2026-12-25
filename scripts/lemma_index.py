@@ -37,8 +37,8 @@ def rows(paths: list[Path], root: Path = ROOT) -> list[tuple[str, str]]:
 
 
 def page() -> tuple[str, list[str]]:
-    toolkit = [p for p in sorted((ROOT / "OSR/Toolkit").glob("*.lean")) if p.name not in SKIP]
-    checks = sorted((ROOT / "OSR/Toolkit").glob("*/*.lean"))
+    toolkit = sorted((ROOT / "OSR/Toolkit").glob("*.lean"))
+    checks = sorted((ROOT / "OSRTest/Witnesses").glob("*.lean"))
     sections = [p for p in sorted((ROOT / "OSR/Rubi").glob("C*/S*/**/*.lean"))
                 if "Lemmas" in p.relative_to(ROOT / "OSR/Rubi").as_posix()]
     out = ["# Shared lemmas", "",
@@ -53,7 +53,7 @@ def page() -> tuple[str, list[str]]:
         for name, about in rows(files):
             if len(about) < 2:
                 missing.append(name)
-            short = name.removeprefix("OSR/Toolkit/").removeprefix("OSR/Rubi/")
+            short = name.removeprefix("OSR/Toolkit/").removeprefix("OSRTest/").removeprefix("OSR/Rubi/")
             out.append(f"| [`{short}`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/{name}) | {about} |")
         out.append("")
     return "\n".join(out), missing

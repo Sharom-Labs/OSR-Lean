@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Rubi.C4.S4_1_2_1.Proofs2
-public import OSR.Toolkit.Witnesses.Applies
+public import OSRTest.Witnesses.Applies
 
 @[expose] public section
 noncomputable section
