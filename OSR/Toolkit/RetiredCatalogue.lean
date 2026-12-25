@@ -132,7 +132,7 @@ public import OSR.Rubi.C7.S7_2_4.Proofs13
 public import OSR.Rubi.C7.S7_2_4.Proofs2
 public import OSR.Rubi.C7.S7_2_5.Proofs1
 public import OSR.Rubi.C7.S7_2_5.Proofs10
-public import OSR.Rubi.C7.S7_3_3List.Proofs
+public import OSR.Rubi.C7.S7_3_3List.Proofs2
 public import OSR.Rubi.C7.S7_3_4.Proofs2
 public import OSR.Rubi.C7.S7_3_4.Proofs6
 public import OSR.Rubi.C7.S7_3_4.Proofs24
