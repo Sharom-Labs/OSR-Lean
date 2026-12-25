@@ -1,0 +1,34 @@
+module
+
+public import OSR.Rubi.Chapter05.Section05_01_03.StatedRules027To028WithAssumedExpansion
+public import OSR.Toolkit.AssumedExpansions
+
+@[expose] public section
+
+/-!
+# Rubi section 5.1.3: rules that assume a right expansion of the integrand
+
+All of these rules follow from one theorem (`OSR.Toolkit.AssumedExpansions`).
+-/
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+theorem rubi05_01_03Rule027QuadraticBinomialPowerTimesPowerOfLinearInArcsinRewritingAssumedExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_03Rule027QuadraticBinomialPowerTimesPowerOfLinearInArcsinRewritingAssumedExpansion.heads
+    rubi05_01_03Rule027QuadraticBinomialPowerTimesPowerOfLinearInArcsinRewritingAssumedExpansion .real :=
+  holdsForAllExponentsWithHeads_real_of_assumed_expansion {}
+
+theorem rubi05_01_03Rule027QuadraticBinomialPowerTimesPowerOfLinearInArcsinRewritingAssumedExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_03Rule027QuadraticBinomialPowerTimesPowerOfLinearInArcsinRewritingAssumedExpansion.heads
+    rubi05_01_03Rule027QuadraticBinomialPowerTimesPowerOfLinearInArcsinRewritingAssumedExpansion .complex :=
+  holdsForAllExponentsWithHeads_complex_of_assumed_expansion {}
+
+theorem rubi05_01_03Rule028QuadraticBinomialPowerTimesPowerOfLinearInArccosRewritingAssumedExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_03Rule028QuadraticBinomialPowerTimesPowerOfLinearInArccosRewritingAssumedExpansion.heads
+    rubi05_01_03Rule028QuadraticBinomialPowerTimesPowerOfLinearInArccosRewritingAssumedExpansion .real :=
+  holdsForAllExponentsWithHeads_real_of_assumed_expansion {}
+
+theorem rubi05_01_03Rule028QuadraticBinomialPowerTimesPowerOfLinearInArccosRewritingAssumedExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_03Rule028QuadraticBinomialPowerTimesPowerOfLinearInArccosRewritingAssumedExpansion.heads
+    rubi05_01_03Rule028QuadraticBinomialPowerTimesPowerOfLinearInArccosRewritingAssumedExpansion .complex :=
+  holdsForAllExponentsWithHeads_complex_of_assumed_expansion {}
+
+end OSR.Rubi

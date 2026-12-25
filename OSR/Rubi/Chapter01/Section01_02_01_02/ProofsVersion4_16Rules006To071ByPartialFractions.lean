@@ -1,0 +1,34 @@
+module
+
+public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedVersion4_16Rules006To071ByPartialFractions
+public import OSR.Toolkit.PartialFractions
+
+@[expose] public section
+
+/-!
+# Rubi section 1.2.1.2: integrals with the partial fractions written out
+
+All of these rules follow from one theorem (`OSR.Toolkit.PartialFractions`).
+-/
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+theorem rubi01_02_01_02Version4_16Rule006LinearTimesQuadraticPowerUnevaluatedPartialFractions_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule006LinearTimesQuadraticPowerUnevaluatedPartialFractions.heads
+    rubi01_02_01_02Version4_16Rule006LinearTimesQuadraticPowerUnevaluatedPartialFractions .real :=
+  holdsForAllExponentsWithHeads_real_of_quadratic_partial_fractions {}
+
+theorem rubi01_02_01_02Version4_16Rule006LinearTimesQuadraticPowerUnevaluatedPartialFractions_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule006LinearTimesQuadraticPowerUnevaluatedPartialFractions.heads
+    rubi01_02_01_02Version4_16Rule006LinearTimesQuadraticPowerUnevaluatedPartialFractions .complex :=
+  holdsForAllExponentsWithHeads_complex_of_quadratic_partial_fractions {}
+
+theorem rubi01_02_01_02Version4_16Rule071LinearPowerTimesQuadraticPowerUnevaluatedPartialFractions_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule071LinearPowerTimesQuadraticPowerUnevaluatedPartialFractions.heads
+    rubi01_02_01_02Version4_16Rule071LinearPowerTimesQuadraticPowerUnevaluatedPartialFractions .real :=
+  holdsForAllExponentsWithHeads_real_of_quadratic_partial_fractions {}
+
+theorem rubi01_02_01_02Version4_16Rule071LinearPowerTimesQuadraticPowerUnevaluatedPartialFractions_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule071LinearPowerTimesQuadraticPowerUnevaluatedPartialFractions.heads
+    rubi01_02_01_02Version4_16Rule071LinearPowerTimesQuadraticPowerUnevaluatedPartialFractions .complex :=
+  holdsForAllExponentsWithHeads_complex_of_quadratic_partial_fractions {}
+
+end OSR.Rubi

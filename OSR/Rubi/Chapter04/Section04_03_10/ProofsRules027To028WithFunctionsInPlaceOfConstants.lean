@@ -1,0 +1,34 @@
+module
+
+public import OSR.Rubi.Chapter04.Section04_03_10.StatedRules027To028WithFunctionsInPlaceOfConstants
+public import OSR.Toolkit.RewrittenFunctions
+
+@[expose] public section
+
+/-!
+# Rubi section 4.3.10: functions of `x` that RUBI writes differently
+
+All of these rules follow from one theorem (`OSR.Toolkit.RewrittenFunctions`).
+-/
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+theorem rubi04_03_10Rule027LinearPowerTimesPowerOfLinearInTanUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_10Rule027LinearPowerTimesPowerOfLinearInTanUnevaluatedFunctionVariables.heads
+    rubi04_03_10Rule027LinearPowerTimesPowerOfLinearInTanUnevaluatedFunctionVariables .real :=
+  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+
+theorem rubi04_03_10Rule027LinearPowerTimesPowerOfLinearInTanUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_10Rule027LinearPowerTimesPowerOfLinearInTanUnevaluatedFunctionVariables.heads
+    rubi04_03_10Rule027LinearPowerTimesPowerOfLinearInTanUnevaluatedFunctionVariables .complex :=
+  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+
+theorem rubi04_03_10Rule028LinearPowerTimesPowerOfLinearInCotUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_10Rule028LinearPowerTimesPowerOfLinearInCotUnevaluatedFunctionVariables.heads
+    rubi04_03_10Rule028LinearPowerTimesPowerOfLinearInCotUnevaluatedFunctionVariables .real :=
+  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+
+theorem rubi04_03_10Rule028LinearPowerTimesPowerOfLinearInCotUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_10Rule028LinearPowerTimesPowerOfLinearInCotUnevaluatedFunctionVariables.heads
+    rubi04_03_10Rule028LinearPowerTimesPowerOfLinearInCotUnevaluatedFunctionVariables .complex :=
+  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+
+end OSR.Rubi

@@ -3,6 +3,10 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
 public import Mathlib.NumberTheory.Harmonic.EulerMascheroni
 public import OSR.Heads.Binomial
+public import OSR.Heads.BinomialSum
+public import OSR.Heads.Identity
+public import OSR.Heads.MultipleAngleSums
+public import OSR.Heads.Rewrites
 public import OSR.Heads.DomainConditions
 public import OSR.Heads.GCD
 public import OSR.Heads.IntegerPart
@@ -46,6 +50,29 @@ theorem choose_natValue_eq_factorial_div {n m : ℕ} (h : m ≤ n) :
     exact_mod_cast Nat.choose_mul_factorial_mul_factorial h
   have h2 : ∀ k : ℕ, (k.factorial : α) ≠ 0 := fun k => Nat.cast_ne_zero.2 k.factorial_ne_zero
   rw [natValue_cast, natValue_cast, eq_div_iff (mul_ne_zero (h2 _) (h2 _)), ← h1, mul_assoc]
+
+/-- `osr1#binomial_sum`: the sum over `k` from `0` to `n` of `binomial(n, k) u^(n - k) w^k`. -/
+theorem binomialSum_spec (u w : α) (n : ℕ) :
+    binomialSumValue u w (n : α) =
+      ∑ k ∈ Finset.range (n + 1), (n.choose k : α) * u ^ (n - k) * w ^ k := by
+  rw [binomialSumValue, natValue_cast]
+
+/-- `osr1#multiple_angle_sum`: the sum over `j` from `0` to `n` and `k` from `0` to `j` of
+`binomial(n, j) binomial(j, k) a^(n - j) b^j 2^(-j) cos((j - 2 k) z)`. -/
+theorem multiple_angle_sum_spec (cos : α → α) (a b z : α) (n : ℕ) :
+    multipleAngleSumValue cos a b z (n : α) =
+      ∑ j ∈ Finset.range (n + 1), ∑ k ∈ Finset.range (j + 1), (n.choose j : α) * (j.choose k : α) *
+        a ^ (n - j) * b ^ j * (2 ^ j)⁻¹ * cos (((j : α) - 2 * k) * z) := by
+  rw [multipleAngleSumValue, natValue_cast]
+
+/-- `osr1#multiple_angle_product_sum`: the sum over `j` from `0` to `m` and `k` from `0` to `n` of
+`binomial(m, j) binomial(n, k) 2^(-m - n) cos((m - 2 j) y + (n - 2 k) z)`. -/
+theorem multiple_angle_product_sum_spec (cos : α → α) (y z : α) (m n : ℕ) :
+    multipleAngleProductSumValue cos y (m : α) z (n : α) =
+      ∑ j ∈ Finset.range (m + 1), ∑ k ∈ Finset.range (n + 1), (m.choose j : α) *
+        (n.choose k : α) * (2 ^ (m + n))⁻¹ *
+          cos (((m : α) - 2 * j) * y + ((n : α) - 2 * k) * z) := by
+  rw [multipleAngleProductSumValue, natValue_cast, natValue_cast]
 
 /-- `arith1#gcd`: it divides both numbers, every common divisor divides it, and it is positive unless
 both numbers are `0`; then it is `0`. -/
@@ -121,5 +148,10 @@ theorem definedNear_of_defined_everywhere {𝕜 : Type} [RCLike 𝕜] {u : Parti
 theorem definedNear_of_openDomain {𝕜 : Type} [RCLike 𝕜] {u : PartialFunction 𝕜} (hu : HeadPredicateHolds openDomainMeaning [u])
     (y : PartialFunction 𝕜) : HeadPredicateHolds definedNearMeaning [u, y] :=
   fun _ h => hu _ h.self_of_nhds.2
+
+/-- `osr1#identity[f, g]` implies `osr1#rewrites[f, g]`. -/
+theorem rewrites_of_identity {𝕜 : Type} [RCLike 𝕜] {f g : PartialFunction 𝕜}
+    (h : HeadPredicateHolds identicallyEqualMeaning [f, g]) : HeadPredicateHolds rewritesMeaning [f, g] :=
+  fun _ _ => .of_forall fun v => (h v).2
 
 end OSR.MappingEvidence

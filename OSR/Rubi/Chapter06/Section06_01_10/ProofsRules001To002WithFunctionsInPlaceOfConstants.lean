@@ -1,0 +1,34 @@
+module
+
+public import OSR.Rubi.Chapter06.Section06_01_10.StatedRules001To002WithFunctionsInPlaceOfConstants
+public import OSR.Toolkit.RewrittenFunctions
+
+@[expose] public section
+
+/-!
+# Rubi section 6.1.10: functions of `x` that RUBI writes differently
+
+All of these rules follow from one theorem (`OSR.Toolkit.RewrittenFunctions`).
+-/
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+theorem rubi06_01_10Rule001LinearPowerTimesPowerOfLinearInSinhUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_10Rule001LinearPowerTimesPowerOfLinearInSinhUnevaluatedFunctionVariables.heads
+    rubi06_01_10Rule001LinearPowerTimesPowerOfLinearInSinhUnevaluatedFunctionVariables .real :=
+  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+
+theorem rubi06_01_10Rule001LinearPowerTimesPowerOfLinearInSinhUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_10Rule001LinearPowerTimesPowerOfLinearInSinhUnevaluatedFunctionVariables.heads
+    rubi06_01_10Rule001LinearPowerTimesPowerOfLinearInSinhUnevaluatedFunctionVariables .complex :=
+  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+
+theorem rubi06_01_10Rule002LinearPowerTimesPowerOfLinearInCoshUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_10Rule002LinearPowerTimesPowerOfLinearInCoshUnevaluatedFunctionVariables.heads
+    rubi06_01_10Rule002LinearPowerTimesPowerOfLinearInCoshUnevaluatedFunctionVariables .real :=
+  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+
+theorem rubi06_01_10Rule002LinearPowerTimesPowerOfLinearInCoshUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_10Rule002LinearPowerTimesPowerOfLinearInCoshUnevaluatedFunctionVariables.heads
+    rubi06_01_10Rule002LinearPowerTimesPowerOfLinearInCoshUnevaluatedFunctionVariables .complex :=
+  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+
+end OSR.Rubi

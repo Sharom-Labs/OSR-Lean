@@ -297,6 +297,40 @@ because predicates read integer exponents only. There it is `osr1#open_domain[u]
 point where it is defined, or the derivative of `y` is not 0 (`osr1#apart`), which implies the same
 (`OSR/Toolkit/SubstitutionDomain`).
 
+**Rules that write a part of the integrand differently.** RUBI's `∫ u^m dx = ∫ ExpandToSum[u, x]^m dx` for a
+linear `u` has `u(x)` in the integrand, `a + b x` in the integral, and the condition
+`osr1#rewrites[u, a + b x]` (`OSR/Heads/Rewrites`): near every point near which `u` is defined, `a + b x` is
+defined and has the same value. No other condition is needed (`OSR/Toolkit/RewrittenFunctions`). A power
+`x^n` with a symbolic `n` has no value at `x = 0`, but `u` may have one there. So a rule with `u` as `a + b x^n`
+leaves out the point `x = 0` (`CalculusRule.excluded`), and its condition is `osr1#rewrites[u + 0/x, a + b x^n]`, which
+asks nothing at `x = 0`. At every other point the rule holds for every `u` with these values, also for a `u`
+that is defined at 0. On an interval where `a + b x^n` has no value, such as `x < 0` for `n = 1/2`, the condition
+fails if `u` is defined there.
+
+**Powers of a sum with any exponents in its terms.** `osr1#binomial_sum(u, w, p)` (`OSR/Heads/BinomialSum`)
+is the sum over `k` from `0` to `p` of `binomial(p, k) u^(p - k) w^k`, for a natural number `p`. It has no
+value for any other `p`. The value is `(u + w)^p`. RUBI's `ExpandIntegrand[(a + b x^n)^p, x]` is stated as
+`osr1#binomial_sum(a, b x^n, p)`: the terms of `arith1#sum` are read with integer exponents only, and the
+arguments of a head with every exponent. Where the terms have numerals as exponents, the statements have
+the sum itself (`OSR/Toolkit/BinomialExpansion`).
+
+**Powers of sines and cosines.** RUBI's `ExpandTrigReduce` gives sums over multiple angles. For a natural
+number `p`, `osr1#multiple_angle_sum(a, b, z, p)` (`OSR/Heads/MultipleAngleSums`) is the sum over `j` from `0`
+to `p` and `k` from `0` to `j` of `binomial(p, j) binomial(j, k) a^(p - j) b^j 2^(-j) cos((j - 2 k) z)`, and its
+value is `(a + b cos z)^p`. For natural numbers `m` and `n`, `osr1#multiple_angle_product_sum(y, m, z, n)` is
+the sum over `j` from `0` to `m` and `k` from `0` to `n` of
+`binomial(m, j) binomial(n, k) 2^(-m - n) cos((m - 2 j) y + (n - 2 k) z)`, and its value is
+`cos(y)^m cos(z)^n`. A sine is written as `sin z = cos(z - π/2)`. These sums are ours. Powers of `sinh` and
+`cosh` are written with `osr1#binomial_sum` of two exponentials.
+
+**Rules that assume a right expansion.** If RUBI's `ExpandIntegrand[f, x]` depends on the case and has no
+formula for all cases, the rule is stated with a function `expansion(x)` in the integral and the condition
+`osr1#rewrites[f, expansion(x)]` (`OSR/Toolkit/AssumedExpansions`): near every point near which `f` is defined,
+`expansion(x)` is defined and has the value of `f`. The proof covers every right expansion, also `f` itself. It
+doesn't say that RUBI's expansion is right, which has to be checked for each integral. So these rules
+don't count as proved. Their status is "holds if the expansion is right", and it is decided from the
+statement (`assumes_expansion` in `scripts/statement_content.py`).
+
 ### The condition "has a value"
 
 `Cond.defined a` (`osr1#defined(a)`) says that `a` is defined, and nothing about
@@ -614,10 +648,13 @@ Head modules and symbols: `OSR/Heads/Polynomial` (`rubi1#PolyQ`,
 `OSR/Heads/ImaginaryUnit` (`nums1#i`), `OSR/Heads/Derivative`
 (`calculus1#diff` as a binder), `OSR/Heads/Sum` (`arith1#sum`),
 `OSR/Heads/GCD` (`arith1#gcd`), `OSR/Heads/Binomial` (`combinat1#binomial`),
+`OSR/Heads/BinomialSum` (`osr1#binomial_sum`),
+`OSR/Heads/MultipleAngleSums` (`osr1#multiple_angle_sum`, `osr1#multiple_angle_product_sum`),
 `OSR/Heads/Comparison` (`osr1#agree`, `osr1#apart`, `osr1#above`,
 `osr1#differentiable`, `osr1#piecewiseLinear`),
 `OSR/Heads/Nonconstant` (`osr1#nonconstant`, provisional name),
 `OSR/Heads/DomainConditions` (`osr1#defined_near`, `osr1#open_domain`),
+`OSR/Heads/Rewrites` (`osr1#rewrites`),
 `OSR/Heads/Gamma` (`hypergeo0#gamma`), `OSR/Heads/RePolyLog`
 (`osr1#re_polylog`, provisional name). In exported conditions:
 `osr1#off_cut_real_thin` (provisional name; `CalculusRule.OffCutThinReal`, `<rule>_branch_cuts_thin_real`): points left

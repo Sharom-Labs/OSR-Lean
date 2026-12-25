@@ -1,0 +1,32 @@
+module
+
+public import OSR.Rubi.Chapter01.Section01_01_04_04.StatedRules010To011WithExplicitExpansions
+public import OSR.Toolkit.PolynomialExpansion
+
+@[expose] public section
+
+/-!
+# Rubi section 1.1.4.4: integrals with the expansion written out
+-/
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+theorem rubi01_01_04_04Rule010XPowerTimesPolynomialTimesPowerOfXPowerSumUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_04_04Rule010XPowerTimesPolynomialTimesPowerOfXPowerSumUnevaluatedCorrected.heads
+    rubi01_01_04_04Rule010XPowerTimesPolynomialTimesPowerOfXPowerSumUnevaluatedCorrected .real :=
+  holdsForAllExponentsWithHeads_real_of_polynomial_function_expansion {}
+
+theorem rubi01_01_04_04Rule010XPowerTimesPolynomialTimesPowerOfXPowerSumUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_04_04Rule010XPowerTimesPolynomialTimesPowerOfXPowerSumUnevaluatedCorrected.heads
+    rubi01_01_04_04Rule010XPowerTimesPolynomialTimesPowerOfXPowerSumUnevaluatedCorrected .complex :=
+  holdsForAllExponentsWithHeads_complex_of_polynomial_function_expansion {}
+
+theorem rubi01_01_04_04Rule011PolynomialTimesPowerOfXPowerSumUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_04_04Rule011PolynomialTimesPowerOfXPowerSumUnevaluatedCorrected.heads
+    rubi01_01_04_04Rule011PolynomialTimesPowerOfXPowerSumUnevaluatedCorrected .real :=
+  holdsForAllExponentsWithHeads_real_of_polynomial_function_expansion {}
+
+theorem rubi01_01_04_04Rule011PolynomialTimesPowerOfXPowerSumUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_04_04Rule011PolynomialTimesPowerOfXPowerSumUnevaluatedCorrected.heads
+    rubi01_01_04_04Rule011PolynomialTimesPowerOfXPowerSumUnevaluatedCorrected .complex :=
+  holdsForAllExponentsWithHeads_complex_of_polynomial_function_expansion {}
+
+end OSR.Rubi

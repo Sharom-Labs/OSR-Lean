@@ -1,0 +1,60 @@
+module
+
+public import OSR.Rubi.Chapter01.Section01_01_01_07.ProofsRules001To014AndVersion4_16Rules003To011ByReduction
+public import OSR.Rubi.Chapter01.Section01_01_01_07.StatedVersion4_16Rules003To008WithFunctionFactor
+public import OSR.Toolkit.ArbitraryFactor
+public import OSR.Toolkit.WithoutHeads
+
+@[expose] public section
+
+/-!
+# Rubi section 1.1.1.7: the factor `u` is any function of `x`
+
+The theorems for a constant factor give these ones (`OSR.Toolkit.ArbitraryFactor`).
+-/
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+theorem rubi01_01_01_07Version4_16Rule003FunctionTimesXPowerTimesPowerOfXPowerSumRewritingFunctionFactor_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_07Version4_16Rule003FunctionTimesXPowerTimesPowerOfXPowerSumRewritingFunctionFactor.heads
+    rubi01_01_01_07Version4_16Rule003FunctionTimesXPowerTimesPowerOfXPowerSumRewritingFunctionFactor .real :=
+  holdsForAllExponentsWithHeads_real_of_constant_factor (u := "u") (by decide) {}
+      (holdsForAllExponentsWithHeads_real_of_holds_f (by decide) rubi01_01_01_07Version4_16Rule003FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_holds_real)
+
+theorem rubi01_01_01_07Version4_16Rule003FunctionTimesXPowerTimesPowerOfXPowerSumRewritingFunctionFactor_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_07Version4_16Rule003FunctionTimesXPowerTimesPowerOfXPowerSumRewritingFunctionFactor.heads
+    rubi01_01_01_07Version4_16Rule003FunctionTimesXPowerTimesPowerOfXPowerSumRewritingFunctionFactor .complex :=
+  holdsForAllExponentsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
+      (holdsForAllExponentsWithHeads_complex_of_holds_f (by decide) rubi01_01_01_07Version4_16Rule003FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_holds_complex)
+
+theorem rubi01_01_01_07Version4_16Rule004FunctionTimesXPowerTimesPowerOfXPowerSumRewritingFunctionFactor_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_07Version4_16Rule004FunctionTimesXPowerTimesPowerOfXPowerSumRewritingFunctionFactor.heads
+    rubi01_01_01_07Version4_16Rule004FunctionTimesXPowerTimesPowerOfXPowerSumRewritingFunctionFactor .real :=
+  holdsForAllExponentsWithHeads_real_of_constant_factor (u := "u") (by decide) {}
+      (holdsForAllExponentsWithHeads_real_of_holds_f (by decide) rubi01_01_01_07Version4_16Rule004FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_holds_real)
+
+theorem rubi01_01_01_07Version4_16Rule004FunctionTimesXPowerTimesPowerOfXPowerSumRewritingFunctionFactor_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_07Version4_16Rule004FunctionTimesXPowerTimesPowerOfXPowerSumRewritingFunctionFactor.heads
+    rubi01_01_01_07Version4_16Rule004FunctionTimesXPowerTimesPowerOfXPowerSumRewritingFunctionFactor .complex :=
+  holdsForAllExponentsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
+      (holdsForAllExponentsWithHeads_complex_of_holds_f (by decide) rubi01_01_01_07Version4_16Rule004FunctionTimesXPowerTimesPowerOfXPowerSumRewriting_holds_complex)
+
+theorem rubi01_01_01_07Version4_16Rule007FunctionTimesPowerOfXPowerSumRewritingFunctionFactor_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_07Version4_16Rule007FunctionTimesPowerOfXPowerSumRewritingFunctionFactor.heads
+    rubi01_01_01_07Version4_16Rule007FunctionTimesPowerOfXPowerSumRewritingFunctionFactor .real :=
+  holdsForAllExponentsWithHeads_real_of_constant_factor (u := "u") (by decide) {}
+      (holdsForAllExponentsWithHeads_real_of_holds_f (by decide) rubi01_01_01_07Version4_16Rule007FunctionTimesPowerOfXPowerSumRewriting_holds_real)
+
+theorem rubi01_01_01_07Version4_16Rule007FunctionTimesPowerOfXPowerSumRewritingFunctionFactor_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_07Version4_16Rule007FunctionTimesPowerOfXPowerSumRewritingFunctionFactor.heads
+    rubi01_01_01_07Version4_16Rule007FunctionTimesPowerOfXPowerSumRewritingFunctionFactor .complex :=
+  holdsForAllExponentsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
+      (holdsForAllExponentsWithHeads_complex_of_holds_f (by decide) rubi01_01_01_07Version4_16Rule007FunctionTimesPowerOfXPowerSumRewriting_holds_complex)
+
+theorem rubi01_01_01_07Version4_16Rule008FunctionTimesPowerOfXPowerSumRewritingFunctionFactor_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_07Version4_16Rule008FunctionTimesPowerOfXPowerSumRewritingFunctionFactor.heads
+    rubi01_01_01_07Version4_16Rule008FunctionTimesPowerOfXPowerSumRewritingFunctionFactor .real :=
+  holdsForAllExponentsWithHeads_real_of_constant_factor (u := "u") (by decide) {}
+      (holdsForAllExponentsWithHeads_real_of_holds_f (by decide) rubi01_01_01_07Version4_16Rule008FunctionTimesPowerOfXPowerSumRewriting_holds_real)
+
+theorem rubi01_01_01_07Version4_16Rule008FunctionTimesPowerOfXPowerSumRewritingFunctionFactor_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_07Version4_16Rule008FunctionTimesPowerOfXPowerSumRewritingFunctionFactor.heads
+    rubi01_01_01_07Version4_16Rule008FunctionTimesPowerOfXPowerSumRewritingFunctionFactor .complex :=
+  holdsForAllExponentsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
+      (holdsForAllExponentsWithHeads_complex_of_holds_f (by decide) rubi01_01_01_07Version4_16Rule008FunctionTimesPowerOfXPowerSumRewriting_holds_complex)
+
+end OSR.Rubi

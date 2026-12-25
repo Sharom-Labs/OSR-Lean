@@ -1,0 +1,24 @@
+module
+
+public import OSR.Rubi.Chapter03.Section03_05.StatedRule022WithExplicitExpansions
+public import OSR.Toolkit.PowersAsBinomialSums
+
+@[expose] public section
+
+/-!
+# Rubi section 3.5: integrals with the expansion written out
+-/
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+theorem rubi03_05Rule022PowerOfLogOfXPowerTimesPowerOfSumOfXPowerAndLogOfXPowerOverXRewritingCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi03_05Rule022PowerOfLogOfXPowerTimesPowerOfSumOfXPowerAndLogOfXPowerOverXRewritingCorrected.heads
+    rubi03_05Rule022PowerOfLogOfXPowerTimesPowerOfSumOfXPowerAndLogOfXPowerOverXRewritingCorrected .real :=
+  holdsForAllExponentsWithHeads_real_of_binomialSum {}
+
+theorem rubi03_05Rule022PowerOfLogOfXPowerTimesPowerOfSumOfXPowerAndLogOfXPowerOverXRewritingCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_05Rule022PowerOfLogOfXPowerTimesPowerOfSumOfXPowerAndLogOfXPowerOverXRewritingCorrected.heads
+    rubi03_05Rule022PowerOfLogOfXPowerTimesPowerOfSumOfXPowerAndLogOfXPowerOverXRewritingCorrected .complex :=
+  holdsForAllExponentsWithHeads_complex_of_binomialSum {}
+
+end OSR.Rubi

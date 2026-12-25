@@ -1,0 +1,32 @@
+module
+
+public import OSR.Rubi.Chapter04.Section04_01_01_03.StatedRules005To017WithExplicitExpansions
+public import OSR.Toolkit.BinomialExpansion
+
+@[expose] public section
+
+/-!
+# Rubi section 4.1.1.3: integrals with the expansion written out
+-/
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+theorem rubi04_01_01_03Rule005TanPowerTimesPowerOfLinearInSinUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_03Rule005TanPowerTimesPowerOfLinearInSinUnevaluatedCorrected.heads
+    rubi04_01_01_03Rule005TanPowerTimesPowerOfLinearInSinUnevaluatedCorrected .real :=
+  holdsForAllExponentsWithHeads_real_of_binomial_expansion {}
+
+theorem rubi04_01_01_03Rule005TanPowerTimesPowerOfLinearInSinUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_03Rule005TanPowerTimesPowerOfLinearInSinUnevaluatedCorrected.heads
+    rubi04_01_01_03Rule005TanPowerTimesPowerOfLinearInSinUnevaluatedCorrected .complex :=
+  holdsForAllExponentsWithHeads_complex_of_binomial_expansion {}
+
+theorem rubi04_01_01_03Rule017TanPowerTimesPowerOfLinearInSinUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_03Rule017TanPowerTimesPowerOfLinearInSinUnevaluatedCorrected.heads
+    rubi04_01_01_03Rule017TanPowerTimesPowerOfLinearInSinUnevaluatedCorrected .real :=
+  holdsForAllExponentsWithHeads_real_of_binomial_expansion {}
+
+theorem rubi04_01_01_03Rule017TanPowerTimesPowerOfLinearInSinUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_03Rule017TanPowerTimesPowerOfLinearInSinUnevaluatedCorrected.heads
+    rubi04_01_01_03Rule017TanPowerTimesPowerOfLinearInSinUnevaluatedCorrected .complex :=
+  holdsForAllExponentsWithHeads_complex_of_binomial_expansion {}
+
+end OSR.Rubi

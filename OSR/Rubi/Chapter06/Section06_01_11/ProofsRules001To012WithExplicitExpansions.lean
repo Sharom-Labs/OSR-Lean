@@ -1,0 +1,48 @@
+module
+
+public import OSR.Rubi.Chapter06.Section06_01_11.StatedRules001To012WithExplicitExpansions
+public import OSR.Toolkit.PowersAsBinomialSums
+
+@[expose] public section
+
+/-!
+# Rubi section 6.1.11: integrals with the expansion written out
+-/
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+theorem rubi06_01_11Rule001BinomialPowerTimesSinhRewritingCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_11Rule001BinomialPowerTimesSinhRewritingCorrected.heads
+    rubi06_01_11Rule001BinomialPowerTimesSinhRewritingCorrected .real :=
+  holdsForAllExponentsWithHeads_real_of_binomialSum {}
+
+theorem rubi06_01_11Rule001BinomialPowerTimesSinhRewritingCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_11Rule001BinomialPowerTimesSinhRewritingCorrected.heads
+    rubi06_01_11Rule001BinomialPowerTimesSinhRewritingCorrected .complex :=
+  holdsForAllExponentsWithHeads_complex_of_binomialSum {}
+
+theorem rubi06_01_11Rule002BinomialPowerTimesCoshRewritingCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_11Rule002BinomialPowerTimesCoshRewritingCorrected.heads
+    rubi06_01_11Rule002BinomialPowerTimesCoshRewritingCorrected .real :=
+  holdsForAllExponentsWithHeads_real_of_binomialSum {}
+
+theorem rubi06_01_11Rule002BinomialPowerTimesCoshRewritingCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_11Rule002BinomialPowerTimesCoshRewritingCorrected.heads
+    rubi06_01_11Rule002BinomialPowerTimesCoshRewritingCorrected .complex :=
+  holdsForAllExponentsWithHeads_complex_of_binomialSum {}
+
+theorem rubi06_01_11Rule011XPowerTimesBinomialPowerTimesSinhRewritingCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_11Rule011XPowerTimesBinomialPowerTimesSinhRewritingCorrected.heads
+    rubi06_01_11Rule011XPowerTimesBinomialPowerTimesSinhRewritingCorrected .real :=
+  holdsForAllExponentsWithHeads_real_of_binomialSum {}
+
+theorem rubi06_01_11Rule011XPowerTimesBinomialPowerTimesSinhRewritingCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_11Rule011XPowerTimesBinomialPowerTimesSinhRewritingCorrected.heads
+    rubi06_01_11Rule011XPowerTimesBinomialPowerTimesSinhRewritingCorrected .complex :=
+  holdsForAllExponentsWithHeads_complex_of_binomialSum {}
+
+theorem rubi06_01_11Rule012XPowerTimesBinomialPowerTimesCoshRewritingCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_11Rule012XPowerTimesBinomialPowerTimesCoshRewritingCorrected.heads
+    rubi06_01_11Rule012XPowerTimesBinomialPowerTimesCoshRewritingCorrected .real :=
+  holdsForAllExponentsWithHeads_real_of_binomialSum {}
+
+theorem rubi06_01_11Rule012XPowerTimesBinomialPowerTimesCoshRewritingCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_01_11Rule012XPowerTimesBinomialPowerTimesCoshRewritingCorrected.heads
+    rubi06_01_11Rule012XPowerTimesBinomialPowerTimesCoshRewritingCorrected .complex :=
+  holdsForAllExponentsWithHeads_complex_of_binomialSum {}
+
+end OSR.Rubi
