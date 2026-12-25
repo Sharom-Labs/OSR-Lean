@@ -34,8 +34,8 @@ theorem rule1_holdsF [CharZero 𝕜] (K : PowerCalc I P) (pl : PolyLogCalc I Lis
     AntiderivHoldsUnderF I P "x" rule1.conditions rule1.body rule1.result := by
   intro env hcs t hF
   simp [rule1, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalBodies, pl.head, pl.dom,
-    K.pow_neg_one, hD.val, hD.dom, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere] at hcs hF ⊢
+    K.pow_neg_one, hD.val, hD.dom, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, DefinedSomewhereF] at hcs hF ⊢
   generalize env "q" = q at *
   obtain ⟨⟨⟨-, hd1, hv⟩, -, h1⟩, -, hL⟩ := hF
   have hL' : ∀ᶠ x in 𝓝 t, 1 + -I.ext.fn "v" [x] ∈ DLis := hL.mono fun x h => by
@@ -63,8 +63,8 @@ theorem rule2_holdsF [CharZero 𝕜] (K : PowerCalc I P) (pl : PolyLogCalc I Lis
     AntiderivRecHoldsF I P "x" rule2.conditions rule2.body rule2.result rule2.integrals := by
   intro env hcs t hF
   simp [rule2, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalBodies, recEnv, pl.head, pl.dom,
-    K.pow_neg_one, hd _, hD.val, hD.dom, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere] at hcs hF ⊢
+    K.pow_neg_one, hd _, hD.val, hD.dom, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, DefinedSomewhereF] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "q" = q at *
   obtain ⟨-, ⟨-, hdu⟩, -⟩ := hcs
   obtain ⟨⟨⟨hu, hlu⟩, hd1, hL⟩, ⟨-, -, hv⟩, -, h1⟩ := hF
@@ -172,9 +172,9 @@ theorem rule32_reduction [CharZero 𝕜] (L : Laws I P) (lc : LogCalc I)
         Int.reduceNeg, Int.reduceLT,
     forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_zero,
         Int.cast_ofNat, zero_mul, add_zero, IsEmpty.forall_iff, Smooth,
-    evalF, evalArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF,
+    evalF, evalArgsF, evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF,
         DefinedF,
-    DefinedSomewhere, Expr.varList, List.mem_append, List.mem_cons, List.not_mem_nil,
+    DefinedSomewhere, DefinedSomewhereF, Expr.varList, List.mem_append, List.mem_cons, List.not_mem_nil,
         or_false] at hc hF hN ⊢
   have hN1 := hN.mono fun _ h => h.1
   obtain ⟨k1, k2⟩ := rd.at hN1 ((dd _).1 hc.2 x hN1)

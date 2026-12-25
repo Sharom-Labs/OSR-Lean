@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.LiteralPowers
 public import OSR.Rubi.C1.S1_3_4.Stated2
 public import OSR.Toolkit.ExcludedPoints
 public import OSR.Toolkit.LawsWithHeads
@@ -31,8 +32,8 @@ theorem rule18_reduction [CharZero 𝕜] (L : Laws I P)
     AntiderivRecHoldsF I P "x" rule18.conditions rule18.body rule18.result rule18.integrals := by
   refine L.reduction_given (by decide) fun env hc x hF => ?_
   simp only [rule18, CondF, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
-    DefinedArgsF, condF_pred, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    DefinedArgsF, condF_pred, evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal L.pow, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
     Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
     Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
     Int.reduceLT, Int.reduceNegSucc, forall_const, forall_true_left, zpow_neg_one, zpow_neg,
@@ -95,8 +96,8 @@ theorem rule20_reduction [CharZero 𝕜] (L : Laws I P)
     AntiderivRecHoldsF I P "x" rule20.conditions rule20.body rule20.result rule20.integrals := by
   refine L.reduction (derivative% rule20) rfl (by decide) fun env hc x hF => ?_
   simp only [rule20, CondF, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
-    DefinedArgsF, condF_pred, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    DefinedArgsF, condF_pred, evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal L.pow, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
     Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
     Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
     Int.reduceLT, Int.reduceNegSucc, forall_const, forall_true_left, zpow_neg_one, zpow_neg,
@@ -150,8 +151,8 @@ theorem rule21_reduction [CharZero 𝕜] (L : Laws I P)
     AntiderivRecHoldsF I P "x" rule21.conditions (away rule21.body rule21.excluded) rule21.result rule21.integrals := by
   refine L.reduction (derivative% rule21) rfl (by decide) fun env hc x hF => ?_
   simp only [rule21, away, zero_div, add_zero, List.cons_append, List.nil_append, CondF, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
-    DefinedArgsF, condF_pred, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    DefinedArgsF, condF_pred, evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal L.pow, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
     Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
     Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
     Int.reduceLT, Int.reduceNegSucc, forall_const, forall_true_left, zpow_neg_one, zpow_neg,

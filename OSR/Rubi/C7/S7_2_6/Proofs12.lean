@@ -50,7 +50,7 @@ theorem rule24_nonconstant_by_parts {𝕜 : Type} [NontriviallyNormedField 𝕜]
   have ht := (L.read _ _).2.1 hF.self_of_nhds
   rw [← (L.read _ F).1, hV, (L.read _ _).1]
   simp only [Function.update_self] at hS
-  obtain ⟨D, -⟩ := innerConds_facts dd dn (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1) (hF.mono fun v hv => rule24_nonconstant_read env v hv)
+  obtain ⟨D, -⟩ := innerConds_facts L.pow dd dn (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1) (hF.mono fun v hv => rule24_nonconstant_read env v hv)
   obtain ⟨m1, m2⟩ := rd.at (hu.mono fun _ h => h.1) D.self_of_nhds
   obtain ⟨m3, m4⟩ := m1
   obtain ⟨u1, hf⟩ := hu.self_of_nhds
@@ -114,7 +114,7 @@ theorem listRule26_nonconstant_by_parts {𝕜 : Type} [NontriviallyNormedField �
   have ht := (L.read _ _).2.1 hF.self_of_nhds
   rw [← (L.read _ F).1, hV, (L.read _ _).1]
   simp only [Function.update_self] at hS
-  obtain ⟨D, -⟩ := innerConds_facts dd dn (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1) (hF.mono fun v hv => listRule26_nonconstant_read env v hv)
+  obtain ⟨D, -⟩ := innerConds_facts L.pow dd dn (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1) (hF.mono fun v hv => listRule26_nonconstant_read env v hv)
   obtain ⟨m1, m2⟩ := rd.at (hu.mono fun _ h => h.1) D.self_of_nhds
   obtain ⟨m3, m4⟩ := m1
   obtain ⟨u1, hf⟩ := hu.self_of_nhds

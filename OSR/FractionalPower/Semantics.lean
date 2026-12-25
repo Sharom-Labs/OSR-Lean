@@ -77,8 +77,8 @@ variable {α : Type} [Field α]
 mutual
 /-- The value of an expression in the extension: `eval` with powers read by
 the extension.  The bodies of a binder head are read in the v1 semantics
-(`evalBodies`, `evalFns`): the extension changes powers in values, not the
-functions a head receives. -/
+(`evalBodies`, `evalFns`).  The functions of a predicate are read with the
+powers of the extension (`evalFnsF`, see `CondF`). -/
 def evalF (I : Interp α) (P : PowerExt I) (env : String → α) : Expr → α
   | .var n => env n
   | .int z => (z : α)
@@ -145,7 +145,22 @@ def DefinedArgsF (I : Interp α) (P : PowerExt I) (env : String → α) : Expr �
   | _ => False
 end
 
-/-- Meaning of a condition in the extension (as `Cond.Holds`). -/
+/-- The functions of `x` a list of bodies denotes, with their domains, in the extension
+(as `evalFns`): `x ^ m` has values for every `m`. -/
+def evalFnsF (I : Interp α) (P : PowerExt I) (env : String → α) (x : String) : Expr → List (PFun α)
+  | .cons b bs => ⟨fun v => evalF I P (Function.update env x v) b,
+      fun v => DefinedF I P (Function.update env x v) b⟩ :: evalFnsF I P env x bs
+  | _ => []
+
+/-- Every body is defined at some value of `x` in the extension (as `DefinedSomewhere`). -/
+def DefinedSomewhereF (I : Interp α) (P : PowerExt I) (env : String → α) (x : String) :
+    Expr → Prop
+  | .nil => True
+  | .cons b bs => (∃ v, DefinedF I P (Function.update env x v) b) ∧ DefinedSomewhereF I P env x bs
+  | _ => False
+
+/-- Meaning of a condition in the extension (as `Cond.Holds`).  The functions a predicate is about
+are read in the extension too: a condition on `x ^ m` is about every `m`, not only integers. -/
 def CondF (I : Interp α) (P : PowerExt I) (env : String → α) : Cond → Prop
   | .ne a b => DefinedF I P env a ∧ DefinedF I P env b ∧ evalF I P env a ≠ evalF I P env b
   | .gt a b => DefinedF I P env a ∧ DefinedF I P env b ∧ I.lt (evalF I P env b) (evalF I P env a)
@@ -158,8 +173,8 @@ def CondF (I : Interp α) (P : PowerExt I) (env : String → α) : Cond → Prop
   | .rat a => DefinedF I P env a ∧ ∃ q : ℚ, evalF I P env a = (q : α)
   | .nrat a => DefinedF I P env a ∧ ¬ ∃ q : ℚ, evalF I P env a = (q : α)
   | .defined a => DefinedF I P env a
-  | .pred s x b a => DefinedArgsF I P env a ∧ DefinedSomewhere I env x b ∧
-      I.ext.pred s (evalFns I env x b) (evalArgsF I P env a)
+  | .pred s x b a => DefinedArgsF I P env a ∧ DefinedSomewhereF I P env x b ∧
+      I.ext.pred s (evalFnsF I P env x b) (evalArgsF I P env a)
 
 @[simp] theorem toInt?_ofNat (I : Interp α) (n : ℕ) [n.AtLeastTwo] :
     I.toInt? (no_index (OfNat.ofNat n : α)) = some (OfNat.ofNat n) :=

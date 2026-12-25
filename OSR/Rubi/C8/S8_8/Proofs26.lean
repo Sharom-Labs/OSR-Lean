@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.LiteralPowers
 public import OSR.Rubi.C8.S8_8.Proofs2
 public import OSR.Toolkit.Nonconstant
 public import OSR.Toolkit.MathlibImports
@@ -37,7 +38,7 @@ theorem rule28_nonconstant_v2fractional_complex : CRule.HoldsFX rule28_nonconsta
       have dd := readsDifferentiable_complex (by simp [rule28_nonconstant.heads]) hE
       refine cutThin_of_varies (x := "x") fun env hc t ht e he => ?_
       simp [rule28_nonconstant, rule28, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF,
-        evalFns, evalBodies, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, K.pow_neg_one, dn _, hD.val, hD.dom, dd _] at hc ht he
+        evalFns, evalFnsF_literal K, literalPowers, evalBodies, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal K, K.pow_neg_one, dn _, hD.val, hD.dom, dd _] at hc ht he
       obtain ⟨-, ⟨-, dw⟩, -, nw⟩ := hc
       obtain ⟨⟨⟨⟨hv0, -, -⟩, hv, v0⟩, hw, w0⟩, -, -⟩ := ht
       have v0 := v0.mono fun v h => h.elim id (K.ne_zero _ _)

@@ -32,8 +32,8 @@ theorem rule20_subst {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt
   replace hc := fun c h => (L.cond env c).1 (hc c h)
   simp only [rule20, List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true] at hc
   simp only [rule20, L.read]
-  simp only [CondVal, Dom, val, evalF, DefinedF, condF_pred, evalBodies, evalFns, eval, evalArgs, Defined,
-    DefinedArgs, DefinedSomewhere, evalArgsF, DefinedArgsF, Expr.closed, Function.update_self, ne_eq,
+  simp only [CondVal, Dom, val, evalF, DefinedF, condF_pred, evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined,
+    DefinedArgs, DefinedSomewhere, DefinedSomewhereF, evalArgsF, DefinedArgsF, Expr.closed, Function.update_self, ne_eq,
     String.reduceEq, not_false_eq_true, Function.update_of_ne, true_and, and_true, Function.update_idem] at hc ⊢
   obtain ⟨⟨s1, h1⟩, ⟨-, h2⟩, -, h0, ⟨k, hm⟩⟩ := hc
   rw [Int.cast_ofNat] at h2
@@ -93,8 +93,8 @@ theorem rule21_subst {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt
   replace hc := fun c h => (L.cond env c).1 (hc c h)
   simp only [rule21, List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true] at hc
   simp only [rule21, L.read]
-  simp only [CondVal, Dom, val, evalF, DefinedF, condF_pred, evalBodies, evalFns, eval, evalArgs, Defined,
-    DefinedArgs, DefinedSomewhere, evalArgsF, DefinedArgsF, Expr.closed, Function.update_self, ne_eq,
+  simp only [CondVal, Dom, val, evalF, DefinedF, condF_pred, evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined,
+    DefinedArgs, DefinedSomewhere, DefinedSomewhereF, evalArgsF, DefinedArgsF, Expr.closed, Function.update_self, ne_eq,
     String.reduceEq, not_false_eq_true, Function.update_of_ne, true_and, and_true, Function.update_idem] at hc ⊢
   obtain ⟨⟨s1, h1⟩, ⟨-, h2⟩, -, hs, ⟨j, hn⟩, h0, ⟨k, hm⟩⟩ := hc
   rw [Int.cast_ofNat] at h2

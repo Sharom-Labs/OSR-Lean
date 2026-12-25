@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.LiteralPowers
 public import OSR.Rubi.C5.S5_3_7.Proofs13
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.Nonconstant
@@ -37,8 +38,8 @@ theorem listRule76_nonconstant_v2fractional_complex : CRule.HoldsFX listRule76_n
       have dd := readsDifferentiable_complex (by simp [listRule76_nonconstant.heads]) hE
       have dn := readsNonconstant_complex (by simp [listRule76_nonconstant.heads]) hE
       refine cutThin_of_varies (x := "x") fun env hc t ht e he => ?_
-      simp [listRule76_nonconstant, listRule76, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, eval, evalArgs, Defined,
-        DefinedArgs, DefinedSomewhere, dd _, dn _] at hc ht he
+      simp [listRule76_nonconstant, listRule76, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, evalFnsF_literal (PowerCalc.complexWith E), literalPowers, eval, evalArgs, Defined,
+        DefinedArgs, DefinedSomewhere, definedSomewhereF_literal (PowerCalc.complexWith E), dd _, dn _] at hc ht he
       obtain ⟨-, ⟨-, da⟩, -, na⟩ := hc
       obtain ⟨hk, ha, la⟩ := ht
       have a1 := la.mono fun _ h => one_add_sq_ne h
@@ -55,8 +56,8 @@ theorem listRule76_nonconstant_v2fractional_complex : CRule.HoldsFX listRule76_n
       refine antiderivSharedHoldsF_conditions (listRule76_differentiable_by_parts (Laws.offLog E) (Toolkit.ArctanCalc.offLog E) (.arctanOffLog E)
         (readsDerivative_complex (by simp [listRule76_nonconstant.heads]) hE).offLog dd)
         fun env hc t ht => ?_
-      simp [listRule76_nonconstant, listRule76_differentiable, listRule76, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, eval, evalArgs, Defined,
-        DefinedArgs, DefinedSomewhere, dd _] at hc ht ⊢
+      simp [listRule76_nonconstant, listRule76_differentiable, listRule76, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, evalFnsF_literal (Laws.offLog E).pow, literalPowers, eval, evalArgs, Defined,
+        DefinedArgs, DefinedSomewhere, definedSomewhereF_literal (Laws.offLog E).pow, dd _] at hc ht ⊢
       obtain ⟨c0, ⟨-, da⟩, -, _na⟩ := hc
       obtain ⟨hk, ha, la⟩ := ht
       have s0 := ha.self_of_nhds
@@ -84,8 +85,8 @@ theorem listRule77_nonconstant_v2fractional_complex : CRule.HoldsFX listRule77_n
       have dd := readsDifferentiable_complex (by simp [listRule77_nonconstant.heads]) hE
       have dn := readsNonconstant_complex (by simp [listRule77_nonconstant.heads]) hE
       refine cutThin_of_varies (x := "x") fun env hc t ht e he => ?_
-      simp [listRule77_nonconstant, listRule77, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, eval, evalArgs, Defined,
-        DefinedArgs, DefinedSomewhere, dd _, dn _] at hc ht he
+      simp [listRule77_nonconstant, listRule77, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, evalFnsF_literal (PowerCalc.complexWith E), literalPowers, eval, evalArgs, Defined,
+        DefinedArgs, DefinedSomewhere, definedSomewhereF_literal (PowerCalc.complexWith E), dd _, dn _] at hc ht he
       obtain ⟨-, ⟨-, da⟩, -, na⟩ := hc
       obtain ⟨hk, ⟨ha, za⟩, la⟩ := ht
       have la := la.mono fun _ h => arctanDefined_inv h
@@ -104,8 +105,8 @@ theorem listRule77_nonconstant_v2fractional_complex : CRule.HoldsFX listRule77_n
       refine antiderivSharedHoldsF_conditions (listRule77_differentiable_by_parts (Laws.offLog E) (Toolkit.ArctanCalc.offLog E) (.arctanOffLog E)
         (readsDerivative_complex (by simp [listRule77_nonconstant.heads]) hE).offLog dd)
         fun env hc t ht => ?_
-      simp [listRule77_nonconstant, listRule77_differentiable, listRule77, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, eval, evalArgs, Defined,
-        DefinedArgs, DefinedSomewhere, dd _] at hc ht ⊢
+      simp [listRule77_nonconstant, listRule77_differentiable, listRule77, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, evalFnsF_literal (Laws.offLog E).pow, literalPowers, eval, evalArgs, Defined,
+        DefinedArgs, DefinedSomewhere, definedSomewhereF_literal (Laws.offLog E).pow, dd _] at hc ht ⊢
       obtain ⟨c0, ⟨-, da⟩, -, _na⟩ := hc
       obtain ⟨hk, ⟨ha, za⟩, la⟩ := ht
       have la := la.mono fun _ h => arctanDefined_inv_offLog h
@@ -136,8 +137,8 @@ theorem rule74_nonconstant_v2fractional_complex : CRule.HoldsFX rule74_nonconsta
       have dd := readsDifferentiable_complex (by simp [rule74_nonconstant.heads]) hE
       have dn := readsNonconstant_complex (by simp [rule74_nonconstant.heads]) hE
       refine cutThin_of_varies (x := "x") fun env hc t ht e he => ?_
-      simp [rule74_nonconstant, rule74, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, eval, evalArgs, Defined,
-        DefinedArgs, DefinedSomewhere, dd _, dn _] at hc ht he
+      simp [rule74_nonconstant, rule74, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, evalFnsF_literal (PowerCalc.complexWith E), literalPowers, eval, evalArgs, Defined,
+        DefinedArgs, DefinedSomewhere, definedSomewhereF_literal (PowerCalc.complexWith E), dd _, dn _] at hc ht he
       obtain ⟨-, ⟨-, da⟩, -, na⟩ := hc
       obtain ⟨hk, ⟨ha, za⟩, la⟩ := ht
       have la := la.mono fun _ h => arctanDefined_inv h
@@ -156,8 +157,8 @@ theorem rule74_nonconstant_v2fractional_complex : CRule.HoldsFX rule74_nonconsta
       refine antiderivSharedHoldsF_conditions (rule74_differentiable_by_parts (Laws.offLog E) (Toolkit.ArctanCalc.offLog E) (.arctanOffLog E)
         (readsDerivative_complex (by simp [rule74_nonconstant.heads]) hE).offLog dd)
         fun env hc t ht => ?_
-      simp [rule74_nonconstant, rule74_differentiable, rule74, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, eval, evalArgs, Defined,
-        DefinedArgs, DefinedSomewhere, dd _] at hc ht ⊢
+      simp [rule74_nonconstant, rule74_differentiable, rule74, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, evalFnsF_literal (Laws.offLog E).pow, literalPowers, eval, evalArgs, Defined,
+        DefinedArgs, DefinedSomewhere, definedSomewhereF_literal (Laws.offLog E).pow, dd _] at hc ht ⊢
       obtain ⟨c0, ⟨-, da⟩, -, _na⟩ := hc
       obtain ⟨hk, ⟨ha, za⟩, la⟩ := ht
       have la := la.mono fun _ h => arctanDefined_inv_offLog h
@@ -189,8 +190,8 @@ theorem listRule78_nonconstant_v2fractional_complex : CRule.HoldsFX listRule78_n
       have dd := readsDifferentiable_complex (by simp [listRule78_nonconstant.heads]) hE
       have dn := readsNonconstant_complex (by simp [listRule78_nonconstant.heads]) hE
       refine cutThin_of_varies (x := "x") fun env hc t ht e he => ?_
-      simp [listRule78_nonconstant, listRule78, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, eval, evalArgs, Defined,
-        DefinedArgs, DefinedSomewhere, dd _, dn _] at hc ht he
+      simp [listRule78_nonconstant, listRule78, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, evalFnsF_literal (PowerCalc.complexWith E), literalPowers, eval, evalArgs, Defined,
+        DefinedArgs, DefinedSomewhere, definedSomewhereF_literal (PowerCalc.complexWith E), dd _, dn _] at hc ht he
       obtain ⟨⟨-, da⟩, ⟨-, na⟩, ⟨-, dw⟩, -, nw⟩ := hc
       obtain ⟨⟨hk, ha, la⟩, hw, lw⟩ := ht
       have a1 := la.mono fun _ h => one_add_sq_ne h
@@ -215,8 +216,8 @@ theorem listRule78_nonconstant_v2fractional_complex : CRule.HoldsFX listRule78_n
       refine antiderivSharedHoldsF_conditions (listRule78_differentiable_by_parts (Laws.offLog E) (Toolkit.LogCalc.offLog E) (Toolkit.ArctanCalc.offLog E) (.arctanOffLog E) (.lnOffLog E)
         (readsDerivative_complex (by simp [listRule78_nonconstant.heads]) hE).offLog dd)
         fun env hc t ht => ?_
-      simp [listRule78_nonconstant, listRule78_differentiable, listRule78, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, eval, evalArgs, Defined,
-        DefinedArgs, DefinedSomewhere, dd _] at hc ht ⊢
+      simp [listRule78_nonconstant, listRule78_differentiable, listRule78, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, evalFnsF_literal (Laws.offLog E).pow, literalPowers, eval, evalArgs, Defined,
+        DefinedArgs, DefinedSomewhere, definedSomewhereF_literal (Laws.offLog E).pow, dd _] at hc ht ⊢
       obtain ⟨⟨-, da⟩, ⟨-, _na⟩, ⟨-, dw⟩, -, _nw⟩ := hc
       obtain ⟨⟨hk, ha, la⟩, hw, lw⟩ := ht
       have s0 := ha.self_of_nhds
@@ -252,8 +253,8 @@ theorem listRule79_nonconstant_v2fractional_complex : CRule.HoldsFX listRule79_n
       have dd := readsDifferentiable_complex (by simp [listRule79_nonconstant.heads]) hE
       have dn := readsNonconstant_complex (by simp [listRule79_nonconstant.heads]) hE
       refine cutThin_of_varies (x := "x") fun env hc t ht e he => ?_
-      simp [listRule79_nonconstant, listRule79, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, eval, evalArgs, Defined,
-        DefinedArgs, DefinedSomewhere, dd _, dn _] at hc ht he
+      simp [listRule79_nonconstant, listRule79, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, evalFnsF_literal (PowerCalc.complexWith E), literalPowers, eval, evalArgs, Defined,
+        DefinedArgs, DefinedSomewhere, definedSomewhereF_literal (PowerCalc.complexWith E), dd _, dn _] at hc ht he
       obtain ⟨⟨-, da⟩, ⟨-, na⟩, ⟨-, dw⟩, -, nw⟩ := hc
       obtain ⟨⟨hk, ⟨ha, za⟩, la⟩, hw, lw⟩ := ht
       have la := la.mono fun _ h => arctanDefined_inv h
@@ -280,8 +281,8 @@ theorem listRule79_nonconstant_v2fractional_complex : CRule.HoldsFX listRule79_n
       refine antiderivSharedHoldsF_conditions (listRule79_differentiable_by_parts (Laws.offLog E) (Toolkit.LogCalc.offLog E) (Toolkit.ArctanCalc.offLog E) (.arctanOffLog E) (.lnOffLog E)
         (readsDerivative_complex (by simp [listRule79_nonconstant.heads]) hE).offLog dd)
         fun env hc t ht => ?_
-      simp [listRule79_nonconstant, listRule79_differentiable, listRule79, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, eval, evalArgs, Defined,
-        DefinedArgs, DefinedSomewhere, dd _] at hc ht ⊢
+      simp [listRule79_nonconstant, listRule79_differentiable, listRule79, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, evalFnsF_literal (Laws.offLog E).pow, literalPowers, eval, evalArgs, Defined,
+        DefinedArgs, DefinedSomewhere, definedSomewhereF_literal (Laws.offLog E).pow, dd _] at hc ht ⊢
       obtain ⟨⟨-, da⟩, ⟨-, _na⟩, ⟨-, dw⟩, -, _nw⟩ := hc
       obtain ⟨⟨hk, ⟨ha, za⟩, la⟩, hw, lw⟩ := ht
       have la := la.mono fun _ h => arctanDefined_inv_offLog h
@@ -320,8 +321,8 @@ theorem rule78_nonconstant_v2fractional_complex : CRule.HoldsFX rule78_nonconsta
       have dd := readsDifferentiable_complex (by simp [rule78_nonconstant.heads]) hE
       have dn := readsNonconstant_complex (by simp [rule78_nonconstant.heads]) hE
       refine cutThin_of_varies (x := "x") fun env hc t ht e he => ?_
-      simp [rule78_nonconstant, rule78, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, eval, evalArgs, Defined,
-        DefinedArgs, DefinedSomewhere, dd _, dn _] at hc ht he
+      simp [rule78_nonconstant, rule78, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, evalFnsF_literal (PowerCalc.complexWith E), literalPowers, eval, evalArgs, Defined,
+        DefinedArgs, DefinedSomewhere, definedSomewhereF_literal (PowerCalc.complexWith E), dd _, dn _] at hc ht he
       obtain ⟨⟨-, da⟩, ⟨-, na⟩, ⟨-, dw⟩, -, nw⟩ := hc
       obtain ⟨⟨hk, ha, la⟩, hw, lw⟩ := ht
       have a1 := la.mono fun _ h => one_add_sq_ne h
@@ -346,8 +347,8 @@ theorem rule78_nonconstant_v2fractional_complex : CRule.HoldsFX rule78_nonconsta
       refine antiderivSharedHoldsF_conditions (rule78_differentiable_by_parts (Laws.offLog E) (Toolkit.LogCalc.offLog E) (Toolkit.ArctanCalc.offLog E) (.arctanOffLog E) (.lnOffLog E)
         (readsDerivative_complex (by simp [rule78_nonconstant.heads]) hE).offLog dd)
         fun env hc t ht => ?_
-      simp [rule78_nonconstant, rule78_differentiable, rule78, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, eval, evalArgs, Defined,
-        DefinedArgs, DefinedSomewhere, dd _] at hc ht ⊢
+      simp [rule78_nonconstant, rule78_differentiable, rule78, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, evalFnsF_literal (Laws.offLog E).pow, literalPowers, eval, evalArgs, Defined,
+        DefinedArgs, DefinedSomewhere, definedSomewhereF_literal (Laws.offLog E).pow, dd _] at hc ht ⊢
       obtain ⟨⟨-, da⟩, ⟨-, _na⟩, ⟨-, dw⟩, -, _nw⟩ := hc
       obtain ⟨⟨hk, ha, la⟩, hw, lw⟩ := ht
       have s0 := ha.self_of_nhds
@@ -383,8 +384,8 @@ theorem rule79_nonconstant_v2fractional_complex : CRule.HoldsFX rule79_nonconsta
       have dd := readsDifferentiable_complex (by simp [rule79_nonconstant.heads]) hE
       have dn := readsNonconstant_complex (by simp [rule79_nonconstant.heads]) hE
       refine cutThin_of_varies (x := "x") fun env hc t ht e he => ?_
-      simp [rule79_nonconstant, rule79, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, eval, evalArgs, Defined,
-        DefinedArgs, DefinedSomewhere, dd _, dn _] at hc ht he
+      simp [rule79_nonconstant, rule79, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, evalFnsF_literal (PowerCalc.complexWith E), literalPowers, eval, evalArgs, Defined,
+        DefinedArgs, DefinedSomewhere, definedSomewhereF_literal (PowerCalc.complexWith E), dd _, dn _] at hc ht he
       obtain ⟨⟨-, da⟩, ⟨-, na⟩, ⟨-, dw⟩, -, nw⟩ := hc
       obtain ⟨⟨hk, ⟨ha, za⟩, la⟩, hw, lw⟩ := ht
       have la := la.mono fun _ h => arctanDefined_inv h
@@ -411,8 +412,8 @@ theorem rule79_nonconstant_v2fractional_complex : CRule.HoldsFX rule79_nonconsta
       refine antiderivSharedHoldsF_conditions (rule79_differentiable_by_parts (Laws.offLog E) (Toolkit.LogCalc.offLog E) (Toolkit.ArctanCalc.offLog E) (.arctanOffLog E) (.lnOffLog E)
         (readsDerivative_complex (by simp [rule79_nonconstant.heads]) hE).offLog dd)
         fun env hc t ht => ?_
-      simp [rule79_nonconstant, rule79_differentiable, rule79, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, eval, evalArgs, Defined,
-        DefinedArgs, DefinedSomewhere, dd _] at hc ht ⊢
+      simp [rule79_nonconstant, rule79_differentiable, rule79, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, evalFnsF_literal (Laws.offLog E).pow, literalPowers, eval, evalArgs, Defined,
+        DefinedArgs, DefinedSomewhere, definedSomewhereF_literal (Laws.offLog E).pow, dd _] at hc ht ⊢
       obtain ⟨⟨-, da⟩, ⟨-, _na⟩, ⟨-, dw⟩, -, _nw⟩ := hc
       obtain ⟨⟨hk, ⟨ha, za⟩, la⟩, hw, lw⟩ := ht
       have la := la.mono fun _ h => arctanDefined_inv_offLog h

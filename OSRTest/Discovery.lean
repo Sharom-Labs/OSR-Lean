@@ -88,7 +88,7 @@ unsafe def tests : MetaM Unit := do
 
 #eval tests
 
-/-- The exponents inside heads that need not be integers, for a rule with this integrand and these conditions. -/
+/-- The exponents inside binders that need not be integers, for a rule with this integrand and these conditions. -/
 def exponents (body : OSR.Expr) (conditions : List OSR.Cond) : List OSR.Expr :=
   otherExponentsInHeads { Fix.good with body, conditions }
 
@@ -102,7 +102,8 @@ def slope (p : OSR.Expr) : OSR.Expr := .bind ⟨"calculus1", "diff"⟩ "x" (.arg
 #guard exponents (slope (.app2 .add (.var "n") (.int (-1)))) [.int (.var "n")] == []
 #guard exponents (slope (.app2 .div (.int 1) (.int 2))) [] == [.app2 .div (.int 1) (.int 2)]
 #guard exponents (.pow (.var "x") (.var "p")) [] == []
-#guard exponents (.var "x") [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [.pow (.var "x") (.var "p")]) .nil] == [.var "p"]
+#guard exponents (.var "x") [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [.pow (.var "x") (.var "p")]) .nil] == []
+#guard exponents (.var "x") [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [slope (.var "p")]) .nil] == [.var "p"]
 #guard exponents (.var "x") [.or (.eq (slope (.var "p")) (.int 0)) (.int (.var "q"))] == [.var "p"]
 
 /-- The notes file: shared texts, literal texts, and its errors. -/

@@ -26,11 +26,12 @@ theorem cutThin_arccoshU_real {E : Ext ℝ} {F g : Expr} {cs : List Cond} (hF : 
     (dd : ReadsDifferentiable (Interp.real.withExt E)) (dn : ReadsNonconstant (Interp.real.withExt E))
     (hg : ∀ env v, DefinedF (Interp.real.withExt E) (PowerExt.realWith E) (Function.update env "x" v) F →
       Defined (Interp.real.withExt E) (Function.update env "x" v) g)
-    (hs : ∀ c ∈ innerConds g, c ∈ cs) :
+    (hs : ∀ c ∈ innerConds g, c ∈ cs)
+    (hl : literalPowers g = true := by first | rfl | assumption) :
     CutThin (Interp.real.withExt E) (PowerExt.realWith E) "x" cs F [innerSubOne] := by
   intro env hc t ht
   have h1 := ht.mono fun v hv => arccoshU_defined ((definedF_within F hF).1 hv)
-  obtain ⟨D, N⟩ := innerConds_facts dd dn (fun c h => hc c (hs c h)) (h1.mono fun _ h => h.1)
+  obtain ⟨D, N⟩ := innerConds_facts (PowerCalc.realWith E) dd dn (fun c h => hc c (hs c h)) (h1.mono fun _ h => h.1)
     (ht.mono fun v hv => hg env v hv)
   have h2 : ∀ᶠ v in 𝓝 t, 1 ≤ (Interp.real.withExt E).ext.fn "u" [v] := h1.mono fun _ h => h.2
   have D' : ∀ᶠ v in 𝓝 t, ContinuousAt (fun w => ((Interp.real.withExt E).ext.fn "u" [w])⁻¹) v :=

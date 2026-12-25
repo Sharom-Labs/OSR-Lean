@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.LiteralPowers
 public import OSR.HeadSemantics
 public import OSR.Rubi.C5.S5_3_7.Stated2
 public import OSR.Toolkit.LawsWithHeads
@@ -55,7 +56,7 @@ theorem rule74_differentiable_by_parts [CharZero 𝕜] (L : Laws I P) (ac : Arct
     Int.cast_ofNat, zero_mul, one_mul, mul_one, add_zero, IsEmpty.forall_iff, Smooth, evalF,
     evalArgsF, DefinedF, DefinedArgsF, Expr.varList, List.mem_append, List.mem_cons,
     List.not_mem_nil, or_false, or_true, false_or, true_or,
-    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere] at hc hF hN hz ⊢
+    evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal L.pow] at hc hF hN hz ⊢
   have e0 : I.toInt? (-1 : 𝕜) = some (-1) := (I.toInt?_eq _ _).2 (by simp)
   simp only [e0, Option.some.injEq, exists_eq_left', Int.reduceNeg, Int.reduceLT, forall_const,
     zpow_neg, zpow_one] at hc
@@ -103,7 +104,7 @@ theorem rule74_differentiable_necessary (K : PowerCalc I P) (ac : ArctanCalc I)
     CondF I P env (.pred ⟨"osr1", "differentiable"⟩ "x" (.args [(.app2 .add (.app1 .arctan (.pow
         (.fn "u" (.args [(.var "x")])) (.int (-1)))) (.app2 .mul (.int 0) (.fn "v" (.args [(.var
         "x")]))))]) (.args [])) := by
-  refine ⟨trivial, hsome, (dd _).2 fun t hN => ?_⟩
+  refine (condF_pred_literal K rfl).2 ⟨trivial, hsome, (dd _).2 fun t hN => ?_⟩
   obtain ⟨Φ, h1⟩ := shared_defined H (by decide) (by decide) env hc t
     (hN.mono fun v hv => by
       simp [rule74, evalF, evalArgsF, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF, DefinedF,
@@ -111,8 +112,8 @@ theorem rule74_differentiable_necessary (K : PowerCalc I P) (ac : ArctanCalc I)
       tauto)
   have h1 := h1.self_of_nhds
   have hv := hN.self_of_nhds
-  simp [recEnv, evalF, evalArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedArgsF, DefinedF, DefinedSomewhere, rd.dom, (I.toInt?_eq (-1 : 𝕜) (-1)).2 (by simp)]
+  simp [recEnv, evalF, evalArgsF, evalBodies, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedArgsF, DefinedF, DefinedSomewhere, definedSomewhereF_literal K, rd.dom, (I.toInt?_eq (-1 : 𝕜) (-1)).2 (by simp)]
     at h1 hv ⊢
   have hu : DifferentiableAt 𝕜 (fun v => I.ext.fn "u" [v]) t := by tauto
   have hf : I.arctanDefined (I.ext.fn "u" [t])⁻¹ := by tauto
@@ -161,7 +162,7 @@ theorem listRule76_differentiable_by_parts [CharZero 𝕜] (L : Laws I P) (ac : 
     Int.cast_ofNat, zero_mul, one_mul, mul_one, add_zero, IsEmpty.forall_iff, Smooth, evalF,
     evalArgsF, DefinedF, DefinedArgsF, Expr.varList, List.mem_append, List.mem_cons,
     List.not_mem_nil, or_false, or_true, false_or, true_or,
-    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere] at hc hF hN hz ⊢
+    evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal L.pow] at hc hF hN hz ⊢
   have hN' : ∀ᶠ v in 𝓝 x, I.ext.fnDefined "u" [v] ∧ I.arctanDefined (I.ext.fn "u" [v]) :=
     hN.mono fun v hv => by tauto
   obtain ⟨k1, k2⟩ := rd.inner hi hN' ((((dd _).1 hc.2.2 x (hN.mono fun v hv => by
@@ -193,7 +194,7 @@ theorem listRule76_differentiable_necessary (K : PowerCalc I P) (ac : ArctanCalc
     CondF I P env (.pred ⟨"osr1", "differentiable"⟩ "x" (.args [(.app2 .add (.app1 .arctan (.fn
         "u" (.args [(.var "x")]))) (.app2 .mul (.int 0) (.fn "v" (.args [(.var "x")]))))]) (.args
         [])) := by
-  refine ⟨trivial, hsome, (dd _).2 fun t hN => ?_⟩
+  refine (condF_pred_literal K rfl).2 ⟨trivial, hsome, (dd _).2 fun t hN => ?_⟩
   obtain ⟨Φ, h1⟩ := shared_defined H (by decide) (by decide) env hc t
     (hN.mono fun v hv => by
       simp [listRule76, evalF, evalArgsF, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF,
@@ -202,8 +203,8 @@ theorem listRule76_differentiable_necessary (K : PowerCalc I P) (ac : ArctanCalc
       tauto)
   have h1 := h1.self_of_nhds
   have hv := hN.self_of_nhds
-  simp [recEnv, evalF, evalArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedArgsF, DefinedF, DefinedSomewhere, rd.dom]
+  simp [recEnv, evalF, evalArgsF, evalBodies, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedArgsF, DefinedF, DefinedSomewhere, definedSomewhereF_literal K, rd.dom]
     at h1 hv ⊢
   have hu : DifferentiableAt 𝕜 (fun v => I.ext.fn "u" [v]) t := by tauto
   have hf : I.arctanDefined (I.ext.fn "u" [t]) := by tauto
@@ -252,7 +253,7 @@ theorem listRule77_differentiable_by_parts [CharZero 𝕜] (L : Laws I P) (ac : 
     Int.cast_ofNat, zero_mul, one_mul, mul_one, add_zero, IsEmpty.forall_iff, Smooth, evalF,
     evalArgsF, DefinedF, DefinedArgsF, Expr.varList, List.mem_append, List.mem_cons,
     List.not_mem_nil, or_false, or_true, false_or, true_or,
-    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere] at hc hF hN hz ⊢
+    evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal L.pow] at hc hF hN hz ⊢
   have e0 : I.toInt? (-1 : 𝕜) = some (-1) := (I.toInt?_eq _ _).2 (by simp)
   simp only [e0, Option.some.injEq, exists_eq_left', Int.reduceNeg, Int.reduceLT, forall_const,
     zpow_neg, zpow_one] at hc
@@ -302,7 +303,7 @@ theorem listRule77_differentiable_necessary (K : PowerCalc I P) (ac : ArctanCalc
     CondF I P env (.pred ⟨"osr1", "differentiable"⟩ "x" (.args [(.app2 .add (.app1 .arctan (.pow
         (.fn "u" (.args [(.var "x")])) (.int (-1)))) (.app2 .mul (.int 0) (.fn "v" (.args [(.var
         "x")]))))]) (.args [])) := by
-  refine ⟨trivial, hsome, (dd _).2 fun t hN => ?_⟩
+  refine (condF_pred_literal K rfl).2 ⟨trivial, hsome, (dd _).2 fun t hN => ?_⟩
   obtain ⟨Φ, h1⟩ := shared_defined H (by decide) (by decide) env hc t
     (hN.mono fun v hv => by
       simp [listRule77, evalF, evalArgsF, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF,
@@ -311,8 +312,8 @@ theorem listRule77_differentiable_necessary (K : PowerCalc I P) (ac : ArctanCalc
       tauto)
   have h1 := h1.self_of_nhds
   have hv := hN.self_of_nhds
-  simp [recEnv, evalF, evalArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedArgsF, DefinedF, DefinedSomewhere, rd.dom, (I.toInt?_eq (-1 : 𝕜) (-1)).2 (by simp)]
+  simp [recEnv, evalF, evalArgsF, evalBodies, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedArgsF, DefinedF, DefinedSomewhere, definedSomewhereF_literal K, rd.dom, (I.toInt?_eq (-1 : 𝕜) (-1)).2 (by simp)]
     at h1 hv ⊢
   have hu : DifferentiableAt 𝕜 (fun v => I.ext.fn "u" [v]) t := by tauto
   have hf : I.arctanDefined (I.ext.fn "u" [t])⁻¹ := by tauto
@@ -355,7 +356,7 @@ theorem rule78_differentiable_by_parts (L : Laws I P) (lc : LogCalc I) (ac : Arc
     Int.cast_ofNat, zero_mul, one_mul, mul_one, add_zero, IsEmpty.forall_iff, evalF,
     evalArgsF, DefinedF, DefinedArgsF, Expr.varList, List.mem_append, List.mem_cons,
     List.not_mem_nil, or_false, or_true, false_or, true_or,
-    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere] at hc hN ⊢
+    evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal L.pow] at hc hN ⊢
   have hN1 : ∀ᶠ v in 𝓝 x, I.ext.fnDefined "v" [v] ∧ I.arctanDefined (I.ext.fn "v" [v]) :=
     hN.mono fun v hv => by tauto
   have hN2 : ∀ᶠ v in 𝓝 x, I.ext.fnDefined "w" [v] ∧ I.lnDefined (I.ext.fn "w" [v]) :=
@@ -409,10 +410,11 @@ theorem rule78_differentiable_necessary (K : PowerCalc I P) (lc : LogCalc I) (ac
           K.pow_neg_one] at hv ⊢
         tauto)
     have h1 := h1.self_of_nhds
-    simp [recEnv, evalF, evalArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-      DefinedArgsF, DefinedF, DefinedSomewhere, rd.dom] at h1
+    simp [recEnv, evalF, evalArgsF, evalBodies, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+      DefinedArgsF, DefinedF, DefinedSomewhere, definedSomewhereF_literal K, rd.dom] at h1
     tauto
-  refine ⟨⟨trivial, hsome₁, (dd _).2 fun t hN => ?_⟩, trivial, hsome₂, (dd _).2 fun t hN => ?_⟩
+  refine ⟨(condF_pred_literal K rfl).2 ⟨trivial, hsome₁, (dd _).2 fun t hN => ?_⟩,
+    (condF_pred_literal K rfl).2 ⟨trivial, hsome₂, (dd _).2 fun t hN => ?_⟩⟩
   all_goals
     simp [-eventually_and, eval, evalArgs, Defined, DefinedArgs] at hN ⊢
     obtain ⟨hv1, hw1⟩ := key t (hN.mono fun v hv => by tauto)
@@ -460,7 +462,7 @@ theorem rule79_differentiable_by_parts (L : Laws I P) (lc : LogCalc I) (ac : Arc
     Int.cast_ofNat, zero_mul, one_mul, mul_one, add_zero, IsEmpty.forall_iff, evalF,
     evalArgsF, DefinedF, DefinedArgsF, Expr.varList, List.mem_append, List.mem_cons,
     List.not_mem_nil, or_false, or_true, false_or, true_or,
-    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere] at hc hN ⊢
+    evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal L.pow] at hc hN ⊢
   have e0 : I.toInt? (-1 : 𝕜) = some (-1) := (I.toInt?_eq _ _).2 (by simp)
   simp only [e0, Option.some.injEq, exists_eq_left', Int.reduceNeg, Int.reduceLT, forall_const,
     zpow_neg, zpow_one] at hc
@@ -531,10 +533,11 @@ theorem rule79_differentiable_necessary (K : PowerCalc I P) (lc : LogCalc I) (ac
           K.pow_neg_one] at hv ⊢
         tauto)
     have h1 := h1.self_of_nhds
-    simp [recEnv, evalF, evalArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-      DefinedArgsF, DefinedF, DefinedSomewhere, rd.dom] at h1
+    simp [recEnv, evalF, evalArgsF, evalBodies, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+      DefinedArgsF, DefinedF, DefinedSomewhere, definedSomewhereF_literal K, rd.dom] at h1
     tauto
-  refine ⟨⟨trivial, hsome₁, (dd _).2 fun t hN => ?_⟩, trivial, hsome₂, (dd _).2 fun t hN => ?_⟩
+  refine ⟨(condF_pred_literal K rfl).2 ⟨trivial, hsome₁, (dd _).2 fun t hN => ?_⟩,
+    (condF_pred_literal K rfl).2 ⟨trivial, hsome₂, (dd _).2 fun t hN => ?_⟩⟩
   all_goals
     simp [-eventually_and, eval, evalArgs, Defined, DefinedArgs, (I.toInt?_eq (-1 : 𝕜) (-1)).2 (by simp)] at hN ⊢
     obtain ⟨hv1, hw1⟩ := key t (hN.mono fun v hv => by tauto)
@@ -584,7 +587,7 @@ theorem listRule78_differentiable_by_parts (L : Laws I P) (lc : LogCalc I) (ac :
     Int.cast_ofNat, zero_mul, one_mul, mul_one, add_zero, IsEmpty.forall_iff, evalF,
     evalArgsF, DefinedF, DefinedArgsF, Expr.varList, List.mem_append, List.mem_cons,
     List.not_mem_nil, or_false, or_true, false_or, true_or,
-    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere] at hc hN ⊢
+    evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal L.pow] at hc hN ⊢
   have hN1 : ∀ᶠ v in 𝓝 x, I.ext.fnDefined "v" [v] ∧ I.arctanDefined (I.ext.fn "v" [v]) :=
     hN.mono fun v hv => by tauto
   have hN2 : ∀ᶠ v in 𝓝 x, I.ext.fnDefined "w" [v] ∧ I.lnDefined (I.ext.fn "w" [v]) :=
@@ -640,10 +643,11 @@ theorem listRule78_differentiable_necessary (K : PowerCalc I P) (lc : LogCalc I)
           K.pow_neg_one] at hv ⊢
         tauto)
     have h1 := h1.self_of_nhds
-    simp [recEnv, evalF, evalArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-      DefinedArgsF, DefinedF, DefinedSomewhere, rd.dom] at h1
+    simp [recEnv, evalF, evalArgsF, evalBodies, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+      DefinedArgsF, DefinedF, DefinedSomewhere, definedSomewhereF_literal K, rd.dom] at h1
     tauto
-  refine ⟨⟨trivial, hsome₁, (dd _).2 fun t hN => ?_⟩, trivial, hsome₂, (dd _).2 fun t hN => ?_⟩
+  refine ⟨(condF_pred_literal K rfl).2 ⟨trivial, hsome₁, (dd _).2 fun t hN => ?_⟩,
+    (condF_pred_literal K rfl).2 ⟨trivial, hsome₂, (dd _).2 fun t hN => ?_⟩⟩
   all_goals
     simp [-eventually_and, eval, evalArgs, Defined, DefinedArgs] at hN ⊢
     obtain ⟨hv1, hw1⟩ := key t (hN.mono fun v hv => by tauto)
@@ -693,7 +697,7 @@ theorem listRule79_differentiable_by_parts (L : Laws I P) (lc : LogCalc I) (ac :
     Int.cast_ofNat, zero_mul, one_mul, mul_one, add_zero, IsEmpty.forall_iff, evalF,
     evalArgsF, DefinedF, DefinedArgsF, Expr.varList, List.mem_append, List.mem_cons,
     List.not_mem_nil, or_false, or_true, false_or, true_or,
-    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere] at hc hN ⊢
+    evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal L.pow] at hc hN ⊢
   have e0 : I.toInt? (-1 : 𝕜) = some (-1) := (I.toInt?_eq _ _).2 (by simp)
   simp only [e0, Option.some.injEq, exists_eq_left', Int.reduceNeg, Int.reduceLT, forall_const,
     zpow_neg, zpow_one] at hc
@@ -766,10 +770,11 @@ theorem listRule79_differentiable_necessary (K : PowerCalc I P) (lc : LogCalc I)
           K.pow_neg_one] at hv ⊢
         tauto)
     have h1 := h1.self_of_nhds
-    simp [recEnv, evalF, evalArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-      DefinedArgsF, DefinedF, DefinedSomewhere, rd.dom] at h1
+    simp [recEnv, evalF, evalArgsF, evalBodies, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+      DefinedArgsF, DefinedF, DefinedSomewhere, definedSomewhereF_literal K, rd.dom] at h1
     tauto
-  refine ⟨⟨trivial, hsome₁, (dd _).2 fun t hN => ?_⟩, trivial, hsome₂, (dd _).2 fun t hN => ?_⟩
+  refine ⟨(condF_pred_literal K rfl).2 ⟨trivial, hsome₁, (dd _).2 fun t hN => ?_⟩,
+    (condF_pred_literal K rfl).2 ⟨trivial, hsome₂, (dd _).2 fun t hN => ?_⟩⟩
   all_goals
     simp [-eventually_and, eval, evalArgs, Defined, DefinedArgs, (I.toInt?_eq (-1 : 𝕜) (-1)).2 (by simp)] at hN ⊢
     obtain ⟨hv1, hw1⟩ := key t (hN.mono fun v hv => by tauto)

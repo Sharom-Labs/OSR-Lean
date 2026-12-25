@@ -69,14 +69,16 @@ theorem CRule.noCommonRealDomain_of {hs : List HeadSem} {r : CRule}
       (∀ c ∈ r.conditions, CondF (Interp.real.withExt E) (PowerExt.realWeak E) env c) → ∀ v : ℝ,
         DefinedF (Interp.real.withExt E) (PowerExt.realWeak E) (Function.update env r.x v) r.body →
           ¬ r.OtherSideAt (evalF (Interp.real.withExt E) (PowerExt.realWeak E))
-            (DefinedF (Interp.real.withExt E) (PowerExt.realWeak E)) env v) :
+            (DefinedF (Interp.real.withExt E) (PowerExt.realWeak E)) env v)
+    (hp : ∀ c ∈ r.conditions, c.withoutPredicates = true := by decide) :
     r.NoCommonRealDomain hs :=
   fun E hE =>
-    ⟨fun env hc v hv ho => h E hE env (fun c hm => condF_realWeak_of_holds E env c (hc c hm)) v
+    ⟨fun env hc v hv ho => h E hE env
+        (fun c hm => condF_realWeak_of_holds E env c (hp c hm) (hc c hm)) v
         ((definedF_realWeak_of_defined E _ _).1 hv)
         (ho.mono (fun env e => (definedF_realWeak_of_defined E env e).1)
           fun env e => (evalF_realWeak_eq_eval E env e).1),
-      fun env hc v hv ho => h E hE env (fun c hm => condF_realWeak E env c (hc c hm)) v
+      fun env hc v hv ho => h E hE env (fun c hm => condF_realWeak E env c (hp c hm) (hc c hm)) v
         ((definedF_realWeak E _ _).1 hv)
         (ho.mono (fun env e => (definedF_realWeak E env e).1)
           fun env e _ => (evalF_realWeak E env e).1)⟩

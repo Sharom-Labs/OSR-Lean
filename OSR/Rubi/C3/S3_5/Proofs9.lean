@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.LiteralPowers
 public import OSR.Rubi.C3.S3_5.Proofs6
 public import OSR.Toolkit.Nonconstant
 public import OSR.Toolkit.MathlibImports
@@ -36,7 +37,7 @@ theorem rule1_nonconstant_v2fractional_complex : CRule.HoldsFX rule1_nonconstant
       have hD := readsDerivative_complex (by simp [rule1_nonconstant.heads]) hE
       refine cutThin_of_varies (x := "x") fun env hc t ht e he => ?_
       simp [rule1_nonconstant, rule1, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF,
-        evalFns, evalBodies, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, K.pow_neg_one, dn _, hD.val, hD.dom] at hc ht he
+        evalFns, evalFnsF_literal K, literalPowers, evalBodies, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal K, K.pow_neg_one, dn _, hD.val, hD.dom] at hc ht he
       obtain ⟨-, -, nv⟩ := hc
       obtain ⟨⟨⟨-, -, Dv⟩, -, v1⟩, hv, v0⟩ := ht
       have v1 := v1.mono fun v h => h.elim id (K.ne_zero _ _)
@@ -71,7 +72,7 @@ theorem rule2_nonconstant_v2fractional_complex : CRule.HoldsFX rule2_nonconstant
       have dd := readsDifferentiable_complex (by simp [rule2_nonconstant.heads]) hE
       refine cutThin_of_varies (x := "x") fun env hc t ht e he => ?_
       simp [rule2_nonconstant, rule2, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF,
-        evalFns, evalBodies, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, K.pow_neg_one, dn _, hD.val, hD.dom, dd _] at hc ht he
+        evalFns, evalFnsF_literal K, literalPowers, evalBodies, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal K, K.pow_neg_one, dn _, hD.val, hD.dom, dd _] at hc ht he
       obtain ⟨-, ⟨-, du⟩, -, ⟨-, nu⟩, -, nv⟩ := hc
       obtain ⟨⟨⟨hu, u0⟩, hv, v0⟩, ⟨-, -, Dv⟩, -, v1⟩ := ht
       have v1 := v1.mono fun v h => h.elim id (K.ne_zero _ _)

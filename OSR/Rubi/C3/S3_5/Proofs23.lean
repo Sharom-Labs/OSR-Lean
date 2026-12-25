@@ -35,8 +35,8 @@ theorem rule33_real_form_v2fractional_real : rule33_real_form.HoldsFX rule33_rea
     have dd := readsDifferentiable_real (by simp [rule33_real_form.heads]) hE
     have K := PowerCalc.realWith E
     have lc := LogCalc.realWith E
-    simp [rule33_real_form, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, evalBodies, eval, evalArgs, Defined,
-      DefinedArgs, DefinedSomewhere, recEnv, dd _, K.pow_neg_one] at hc hF ⊢
+    simp [rule33_real_form, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, evalFnsF, evalBodies, eval, evalArgs, Defined,
+      DefinedArgs, DefinedSomewhere, DefinedSomewhereF, recEnv, dd _, K.pow_neg_one] at hc hF ⊢
     simp only [absDefined_real, ln_abs_real, lnDefined_abs_real, true_and, and_true] at hF ⊢
     obtain ⟨⟨eu, du⟩, hb⟩ := hc
     obtain ⟨⟨hu, lu⟩, h0⟩ := hF
@@ -66,7 +66,7 @@ theorem rule44_positive_v2fractional_real : rule44_positive.HoldsFX rule44_posit
     simp [rule44_positive, rule44, DefinedF, DefinedArgsF, evalF, evalArgsF, recEnv, Interp.withExt, g1, g2, g3, g4,
       -eventually_and] at hF ⊢
     have hp := hc _ (List.mem_cons_self)
-    simp only [CondF, evalFns, evalBodies, Interp.withExt] at hp
+    simp only [CondF, evalFns, evalFnsF, evalBodies, Interp.withExt] at hp
     have hp := (h3 _ _).1 hp.2.2
     simp [Heads.aboveMeaning, eval, evalArgs, Defined, DefinedArgs] at hp
     have hv := hF.mono fun v w => hp v w.2.1.1

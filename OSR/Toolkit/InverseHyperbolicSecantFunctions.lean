@@ -55,13 +55,14 @@ theorem inverseHUV_read (L : Laws I P) {f : Op1} {F : Expr} (ho : f = .arccosh �
   exact ⟨h2, h1⟩
 
 /-- What the condition says near a point where `u` and `g` have values. -/
-theorem diffConds_facts (dd : ReadsDifferentiable I) {g : Expr}
+theorem diffConds_facts (K : PowerCalc I P) (dd : ReadsDifferentiable I) {g : Expr}
     {env : String → 𝕜} (hc : ∀ c ∈ diffConds g, CondF I P env c) {t : 𝕜}
     (h1 : ∀ᶠ v in 𝓝 t, I.ext.fnDefined "u" [v])
-    (h2 : ∀ᶠ v in 𝓝 t, Defined I (Function.update env "x" v) g) :
+    (h2 : ∀ᶠ v in 𝓝 t, Defined I (Function.update env "x" v) g)
+    (hl : literalPowers g = true := by first | rfl | assumption) :
     ∀ᶠ v in 𝓝 t, DifferentiableAt 𝕜 (fun w => I.ext.fn "u" [w]) v := by
-  simp [diffConds, onFunctions, CondF, evalArgsF, evalFns, eval, evalArgs,
-    Defined, DefinedArgs, DefinedSomewhere, dd _] at hc
+  simp [diffConds, onFunctions, CondF, evalArgsF, evalFns, evalFnsF_literal K, literalPowers, hl, eval, evalArgs,
+    Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal K, dd _] at hc
   obtain ⟨-, -, d⟩ := hc
   filter_upwards [eventually_eventually_nhds.2 h1, eventually_eventually_nhds.2 h2] with v h1 h2
   exact d v h1 h2
@@ -101,12 +102,13 @@ theorem cutThin_arcsech_real {E : Ext ℝ} {F g : Expr} {cs : List Cond} (hF : W
     (dd : ReadsDifferentiable (Interp.real.withExt E)) (dn : ReadsNonconstant (Interp.real.withExt E))
     (hg : ∀ env v, DefinedF (Interp.real.withExt E) (PowerExt.realWith E) (Function.update env "x" v) F →
       Defined (Interp.real.withExt E) (Function.update env "x" v) g)
-    (hs : ∀ c ∈ innerConds g, c ∈ cs) :
+    (hs : ∀ c ∈ innerConds g, c ∈ cs)
+    (hl : literalPowers g = true := by first | rfl | assumption) :
     CutThin (Interp.real.withExt E) (PowerExt.realWith E) "x" cs F [oneSubSquare] := by
   intro env hc t ht
   have L := Laws.realWith E
   have h1 := ht.mono fun v hv => inverseHU_defined L (.inl rfl) ((definedF_within F hF).1 hv)
-  obtain ⟨D, N⟩ := innerConds_facts dd dn (fun c h => hc c (hs c h)) (h1.mono fun _ h => h.1)
+  obtain ⟨D, N⟩ := innerConds_facts L.pow dd dn (fun c h => hc c (hs c h)) (h1.mono fun _ h => h.1)
     (ht.mono fun v hv => hg env v hv)
   have h2 : ∀ᶠ v in 𝓝 t, 0 ≤ (Interp.real.withExt E).ext.fn "u" [v] ∧ (Interp.real.withExt E).ext.fn "u" [v] ≤ 1 := by
     refine h1.mono fun v hv => ?_
@@ -139,13 +141,14 @@ theorem cutThin_arccsch_complex {E : Ext ℂ} {F g : Expr} {cs : List Cond} (hF 
     (dd : ReadsDifferentiable (Interp.complex.withExt E)) (dn : ReadsNonconstant (Interp.complex.withExt E))
     (hg : ∀ env v, DefinedF (Interp.complex.withExt E) (PowerExt.complexWith E) (Function.update env "x" v) F →
       Defined (Interp.complex.withExt E) (Function.update env "x" v) g)
-    (hs : ∀ c ∈ innerConds g, c ∈ cs) :
+    (hs : ∀ c ∈ innerConds g, c ∈ cs)
+    (hl : literalPowers g = true := by first | rfl | assumption) :
     CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x" cs F [negSquareU] := by
   refine cutThin_of_varies fun env hc t ht e he => ?_
   obtain rfl := List.mem_singleton.1 he
   have L := Laws.complexWith E
   have h1 := ht.mono fun v hv => inverseHU_defined L (.inr rfl) ((definedF_within F hF).1 hv)
-  obtain ⟨D, N⟩ := innerConds_facts dd dn (fun c h => hc c (hs c h)) (h1.mono fun _ h => h.1)
+  obtain ⟨D, N⟩ := innerConds_facts L.pow dd dn (fun c h => hc c (hs c h)) (h1.mono fun _ h => h.1)
     (ht.mono fun v hv => hg env v hv)
   refine ⟨h1.mono fun v hv => by simpa [DefinedF, DefinedArgsF, evalF, evalArgsF] using hv.1, ?_⟩
   obtain ⟨u', h⟩ := Varies.of_nonconstant D N

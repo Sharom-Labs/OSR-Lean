@@ -29,7 +29,7 @@ open OSR OSR.Heads Polynomial
 theorem condF_pred {α : Type} [Field α] (I : Interp α) (P : FractionalPower.PowerExt I)
     (env : String → α) (s : OMSymbol) (x : String) (b a : Expr) :
     FractionalPower.CondF I P env (.pred s x b a) = (FractionalPower.DefinedArgsF I P env a ∧
-      DefinedSomewhere I env x b ∧ I.ext.pred s (evalFns I env x b)
+      FractionalPower.DefinedSomewhereF I P env x b ∧ I.ext.pred s (FractionalPower.evalFnsF I P env x b)
         (FractionalPower.evalArgsF I P env a)) := rfl
 
 /-- An integer power with exponent `n ≥ 0` is defined at every point. -/

@@ -177,7 +177,7 @@ theorem rule15_linear [CharZero 𝕜] (L : PolyLaws I P)
     AntiderivRecHoldsF I P "x" rule15.conditions rule15.body rule15.result rule15.integrals := by
   refine L.linear (by decide) fun env hc x hF => ?_
   simp only [rule15, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, condF_pred,
-    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, toInt?_neg_one,
+    evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, DefinedSomewhereF, toInt?_neg_one,
     evalArgsF, DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true,
     Function.update_of_ne, Function.update_self, ite_true, true_and, and_true, Bool.false_eq_true,
     false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
@@ -236,7 +236,7 @@ theorem rule17_linear [CharZero 𝕜] (L : PolyLaws I P)
     AntiderivRecHoldsF I P "x" rule17.conditions rule17.body rule17.result rule17.integrals := by
   refine L.linear (by decide) fun env hc x hF => ?_
   simp only [rule17, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, condF_pred,
-    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, toInt?_neg_one,
+    evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, DefinedSomewhereF, toInt?_neg_one,
     evalArgsF, DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true,
     Function.update_of_ne, Function.update_self, ite_true, true_and, and_true, Bool.false_eq_true,
     false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,

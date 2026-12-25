@@ -48,12 +48,13 @@ theorem cutThin_innerU_real {E : Ext ℝ} {f : Op1} {F g : Expr} {cs : List Cond
     (hf : ∀ y, (Interp.real.withExt E).fnDefined f y → -1 ≤ y ∧ y ≤ 1)
     (hg : ∀ env v, DefinedF (Interp.real.withExt E) (PowerExt.realWith E) (Function.update env "x" v) F →
       Defined (Interp.real.withExt E) (Function.update env "x" v) g)
-    (hs : ∀ c ∈ innerConds g, c ∈ cs) :
+    (hs : ∀ c ∈ innerConds g, c ∈ cs)
+    (hl : literalPowers g = true := by first | rfl | assumption) :
     CutThin (Interp.real.withExt E) (PowerExt.realWith E) "x" cs F [oneSubSquare] := by
   intro env hc t ht
   have L := Laws.realWith E
   have h1 := ht.mono fun v hv => innerU_defined ho ((definedF_within F hF).1 hv)
-  obtain ⟨D, N⟩ := innerConds_facts dd dn (fun c h => hc c (hs c h)) (h1.mono fun _ h => h.1)
+  obtain ⟨D, N⟩ := innerConds_facts L.pow dd dn (fun c h => hc c (hs c h)) (h1.mono fun _ h => h.1)
     (ht.mono fun v hv => hg env v hv)
   refine ((frequently_mem_Ioo (a := -1) (b := 1) (by norm_num) (D.mono fun _ h => h.continuousAt)
     (h1.mono fun v hv => hf _ hv.2) N).and_eventually

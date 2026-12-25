@@ -53,7 +53,7 @@ theorem rule23_nonconstant_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc
   have ht := (L.read _ _).2.1 hN.self_of_nhds
   rw [← (L.read _ F).1, hV, (L.read _ _).1]
   simp only [Function.update_self] at hS
-  obtain ⟨D, N⟩ := innerConds_facts dd dn (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1) (hN.mono fun v hv => inverseUV_read L (by decide) (by decide) (by decide) env v hv)
+  obtain ⟨D, N⟩ := innerConds_facts L.pow dd dn (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1) (hN.mono fun v hv => inverseUV_read L (by decide) (by decide) (by decide) env v hv)
   obtain ⟨m1, m2⟩ := rd.at (hu.mono fun _ h => h.1) D.self_of_nhds
   obtain ⟨m3, m4⟩ := m1
   obtain ⟨u1, u0, hf⟩ := hu.self_of_nhds
@@ -76,7 +76,7 @@ theorem rule23_nonconstant_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc
   simp only [rule23_nonconstant, rule23, Dom, val, String.reduceEq, ne_eq, not_false_eq_true,
     Function.update_of_ne, Function.update_self, true_and, and_true,
     Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, evalF, evalArgsF, DefinedF,
-    DefinedArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere,
+    DefinedArgsF, evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, DefinedSomewhereF,
     Int.cast_neg, Int.cast_one, IsEmpty.forall_iff, Smooth, Expr.varList, List.mem_append,
     List.mem_cons, List.not_mem_nil, or_false] at ht hz ⊢
   have o0 := FnDeriv.arccos ic hf z0 rfl
@@ -155,7 +155,7 @@ theorem rule24_nonconstant_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc
   have ht := (L.read _ _).2.1 hN.self_of_nhds
   rw [← (L.read _ F).1, hV, (L.read _ _).1]
   simp only [Function.update_self] at hS
-  obtain ⟨D, N⟩ := innerConds_facts dd dn (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1) (hN.mono fun v hv => inverseUV_read L (by decide) (by decide) (by decide) env v hv)
+  obtain ⟨D, N⟩ := innerConds_facts L.pow dd dn (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1) (hN.mono fun v hv => inverseUV_read L (by decide) (by decide) (by decide) env v hv)
   obtain ⟨m1, m2⟩ := rd.at (hu.mono fun _ h => h.1) D.self_of_nhds
   obtain ⟨m3, m4⟩ := m1
   obtain ⟨u1, u0, hf⟩ := hu.self_of_nhds
@@ -178,7 +178,7 @@ theorem rule24_nonconstant_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc
   simp only [rule24_nonconstant, rule24, Dom, val, String.reduceEq, ne_eq, not_false_eq_true,
     Function.update_of_ne, Function.update_self, true_and, and_true,
     Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, evalF, evalArgsF, DefinedF,
-    DefinedArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere,
+    DefinedArgsF, evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, DefinedSomewhereF,
     Int.cast_neg, Int.cast_one, IsEmpty.forall_iff, Smooth, Expr.varList, List.mem_append,
     List.mem_cons, List.not_mem_nil, or_false] at ht hz ⊢
   have o0 := FnDeriv.arcsin ic hf z0 rfl
@@ -257,7 +257,7 @@ theorem listRule23_nonconstant_by_parts [CharZero 𝕜] (L : Laws I P) (ic : Inv
   have ht := (L.read _ _).2.1 hN.self_of_nhds
   rw [← (L.read _ F).1, hV, (L.read _ _).1]
   simp only [Function.update_self] at hS
-  obtain ⟨D, N⟩ := innerConds_facts dd dn (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1) (hN.mono fun v hv => inverseUV_read L (by decide) (by decide) (by decide) env v hv)
+  obtain ⟨D, N⟩ := innerConds_facts L.pow dd dn (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1) (hN.mono fun v hv => inverseUV_read L (by decide) (by decide) (by decide) env v hv)
   obtain ⟨m1, m2⟩ := rd.at (hu.mono fun _ h => h.1) D.self_of_nhds
   obtain ⟨m3, m4⟩ := m1
   obtain ⟨u1, u0, hf⟩ := hu.self_of_nhds
@@ -280,7 +280,7 @@ theorem listRule23_nonconstant_by_parts [CharZero 𝕜] (L : Laws I P) (ic : Inv
   simp only [listRule23_nonconstant, listRule23, Dom, val, String.reduceEq, ne_eq, not_false_eq_true,
     Function.update_of_ne, Function.update_self, true_and, and_true,
     Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, evalF, evalArgsF, DefinedF,
-    DefinedArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere,
+    DefinedArgsF, evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, DefinedSomewhereF,
     Int.cast_neg, Int.cast_one, IsEmpty.forall_iff, Smooth, Expr.varList, List.mem_append,
     List.mem_cons, List.not_mem_nil, or_false] at ht hz ⊢
   have o0 := FnDeriv.arccos ic hf z0 rfl
@@ -359,7 +359,7 @@ theorem listRule24_nonconstant_by_parts [CharZero 𝕜] (L : Laws I P) (ic : Inv
   have ht := (L.read _ _).2.1 hN.self_of_nhds
   rw [← (L.read _ F).1, hV, (L.read _ _).1]
   simp only [Function.update_self] at hS
-  obtain ⟨D, N⟩ := innerConds_facts dd dn (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1) (hN.mono fun v hv => inverseUV_read L (by decide) (by decide) (by decide) env v hv)
+  obtain ⟨D, N⟩ := innerConds_facts L.pow dd dn (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1) (hN.mono fun v hv => inverseUV_read L (by decide) (by decide) (by decide) env v hv)
   obtain ⟨m1, m2⟩ := rd.at (hu.mono fun _ h => h.1) D.self_of_nhds
   obtain ⟨m3, m4⟩ := m1
   obtain ⟨u1, u0, hf⟩ := hu.self_of_nhds
@@ -382,7 +382,7 @@ theorem listRule24_nonconstant_by_parts [CharZero 𝕜] (L : Laws I P) (ic : Inv
   simp only [listRule24_nonconstant, listRule24, Dom, val, String.reduceEq, ne_eq, not_false_eq_true,
     Function.update_of_ne, Function.update_self, true_and, and_true,
     Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, evalF, evalArgsF, DefinedF,
-    DefinedArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere,
+    DefinedArgsF, evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, DefinedSomewhereF,
     Int.cast_neg, Int.cast_one, IsEmpty.forall_iff, Smooth, Expr.varList, List.mem_append,
     List.mem_cons, List.not_mem_nil, or_false] at ht hz ⊢
   have o0 := FnDeriv.arcsin ic hf z0 rfl

@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.LiteralPowers
 public import OSR.Rubi.C3.S3_4.Proofs5
 public import OSR.Toolkit.Nonconstant
 public import OSR.Toolkit.MathlibImports
@@ -39,7 +40,7 @@ theorem rule1_nonconstant_v2fractional_complex : CRule.HoldsFX rule1_nonconstant
         fun f => hE Heads.polyQ (by simp [rule1_nonconstant.heads]) _ rfl [f] []
       refine cutThin_of_varies (x := "x") fun env hc t ht e he => ?_
       simp [rule1_nonconstant, rule1, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF,
-        evalFns, evalBodies, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, K.pow_neg_one, dn _, hD.val, hD.dom, ha _ _, hpoly] at hc ht he
+        evalFns, evalFnsF_literal K, literalPowers, evalBodies, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal K, K.pow_neg_one, dn _, hD.val, hD.dom, ha _ _, hpoly] at hc ht he
       obtain ⟨-, -, ⟨-, pp, hp⟩, ⟨-, pq, hq⟩, -, -, -, nu⟩ := hc
       obtain ⟨-, ⟨dp, dq, q0⟩, u0⟩ := ht
       have q0 := q0.mono fun v h => h.elim id (K.ne_zero _ _)
@@ -77,7 +78,7 @@ theorem rule1_constant_complex {E : Ext ℂ} (hE : E.Admits HeadSem.complex rule
   have hD := readsDerivative_complex (by simp [rule1.heads]) hE
   have ha := readsAgree_complex (by simp [rule1.heads]) hE
   simp [rule1, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalBodies, K.pow_neg_one, hD.val,
-    hD.dom, ha _ _, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere] at hcs hF ⊢
+    hD.dom, ha _ _, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, DefinedSomewhereF] at hcs hF ⊢
   generalize env "m" = m at *
   obtain ⟨⟨n, hn⟩, -, -, -, ⟨⟨-, hk, -⟩, hag⟩, m0⟩ := hcs
   obtain ⟨⟨hP, hPm⟩, ⟨hp1, hq1, hq2⟩, hL⟩ := hF
@@ -85,11 +86,10 @@ theorem rule1_constant_complex {E : Ext ℂ} (hE : E.Admits HeadSem.complex rule
   obtain rfl : m = n := ((Interp.complex.withExt E).toInt?_eq _ _).1 hn
   have hd := (hasDerivAt_const t (E.fn "p" [t] * (E.fn "q" [t])⁻¹)).congr_of_eventuallyEq hc
   have hag := hag t
-  simp only [hn] at hag
-  have hag := hag hP.self_of_nhds n rfl (fun _ => K.ne_zero _ _ hPm.self_of_nhds)
-    hp1.self_of_nhds hq1.self_of_nhds hq3.self_of_nhds hk t hp1.self_of_nhds hq1.self_of_nhds
+  have hag := hag hP.self_of_nhds hPm.self_of_nhds
+    hp1.self_of_nhds hq1.self_of_nhds hq2.self_of_nhds hk t hp1.self_of_nhds hq1.self_of_nhds
     hq3.self_of_nhds hp1 hq1 hq3 hd.differentiableAt
-  rw [K.pow_int]
+  rw [K.pow_int] at hag ⊢
   have hag := hag.trans ((congrArg (E.fn "k" [(n : ℂ)] * ·) hd.deriv).trans (mul_zero _))
   refine (mul_eq_zero.1 hag).imp_right fun h => ?_
   have h : 1 + -(E.fn "p" [t] * (E.fn "q" [t])⁻¹) = 0 := h
