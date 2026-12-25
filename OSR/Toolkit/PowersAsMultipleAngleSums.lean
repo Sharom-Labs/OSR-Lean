@@ -216,7 +216,7 @@ structure IsMultipleAngleRewriting (r : CalculusRule) (e : Expr) : Prop where
   result : r.result = .var "I1" := by rfl
   integrals : r.integrals = [("I1", newIntegrand r)] := by rfl
   expansion : e.multipleAngles = some ((newIntegrand r).expandedFactor, angleExponents e) := by rfl
-  factors : r.body.arccosh_factors_defined_and_hasDerivAt.isPerm
+  factors : r.body.factors.isPerm
     ((newIntegrand r).cofactors.flatMap Expr.factors ++ e.factors) = true := by decide
   exponents : ((angleExponents e).all fun p =>
     naturalExponent r.conditions p && decide (p ≠ "x")) = true := by decide
@@ -231,7 +231,7 @@ theorem holdsForAllExponentsWithShape_of_multiple_angles (L : PolynomialLawsNear
       I.ext.GivesMeaning Heads.multipleAngleProductSum.sym (multipleAngleProductSumMeaning I.cos))
     (hr : IsMultipleAngleRewriting r e) : r.HoldsAwayFromExcludedPointsWithPowers I P := by
   have h : ReductionHoldsForAllExponents I P "x" r.conditions r.body (.var "I1") [("I1", newIntegrand r)] := by
-    refine reductionHoldsForAllExponents_expand_factor (by decide) (e := e) (List.isPerm_iff.1 hr.arccosh_factors_defined_and_hasDerivAt)
+    refine reductionHoldsForAllExponents_expand_factor (by decide) (e := e) (List.isPerm_iff.1 hr.factors)
       fun env hc t hd => multiple_angles_read L.pow hC h₁ h₂ hr.expansion (fun p hp => ?_) hd
     obtain ⟨hp₁, hp₂⟩ := (Bool.and_eq_true _ _).mp (List.all_eq_true.1 hr.exponents p hp)
     obtain ⟨N, hN⟩ := exists_nat_of_natural_exponent L hc hp₁

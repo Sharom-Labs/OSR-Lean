@@ -121,7 +121,7 @@ theorem rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingFunctionVariab
     rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingFunctionVariables .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingFunctionVariables.heads], fun E _ => ?_⟩
   have L := InterpretationLaws.realWithHeads E
-  refine L.reductionHoldsForAllExponents_of_factor_hasDerivAt_zero (cs := rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingFunctionVariables.conditions)
+  refine L.reductionHoldsForAllExponents_of_factor_hasDerivAt_zero (x := "x") (cs := rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingFunctionVariables.conditions)
     (F := rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingFunctionVariables.body) (by decide) (by decide) fun env hc t hF => ?_
   simp only [rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingFunctionVariables, AllConditionsHold, ConditionHolds, ConditionHoldsWithPowers, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers,
       evalArgumentsWithPowers,

@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.WithExt
 public import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules076To100
 public import OSR.Rubi.Chapter04.Section04_07_09.ProofsLinearRewrites
 public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules051To100WithFunctionsInPlaceOfConstants

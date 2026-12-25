@@ -335,7 +335,7 @@ structure IsPartialFractions (r : CalculusRule) (e A B u v D : Expr) (p q : Stri
   result : r.result = .var "I1" := by rfl
   integrals : r.integrals = [("I1", newIntegrand r)] := by rfl
   expansion : (newIntegrand r).expandedFactor = .partialFractions A B u v D p q := by rfl
-  factors : r.body.arccosh_factors_defined_and_hasDerivAt.isPerm
+  factors : r.body.factors.isPerm
     ((newIntegrand r).cofactors.flatMap Expr.factors ++ e.factors) = true := by decide
   numeralPowers : ([A, B, u, v, D].all fun e => e.hasNumeralPowers "k") = true := by decide
   exponents : (negativeIntegerExponent r.conditions p && negativeIntegerExponent r.conditions q &&
@@ -375,7 +375,7 @@ theorem holdsForAllExponentsWithShape_of_partial_fractions [CharZero 𝕜] {e : 
   obtain ⟨hp, hq⟩ := (Bool.and_eq_true _ _).mp hpq
   obtain ⟨pk, qk, px, qx⟩ := of_decide_eq_true hk
   have h : ReductionHoldsForAllExponents I P "x" r.conditions r.body (.var "I1") [("I1", newIntegrand r)] := by
-    refine reductionHoldsForAllExponents_expand_factor (by decide) (e := e) (List.isPerm_iff.1 hr.arccosh_factors_defined_and_hasDerivAt)
+    refine reductionHoldsForAllExponents_expand_factor (by decide) (e := e) (List.isPerm_iff.1 hr.factors)
       fun env hc t hd => ?_
     obtain ⟨M, hM⟩ := exists_nat_of_negative_integer_exponent L hc hp
     obtain ⟨N, hN⟩ := exists_nat_of_negative_integer_exponent L hc hq

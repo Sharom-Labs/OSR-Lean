@@ -13,7 +13,7 @@ theorem in which `u` is a constant, at every point: the result is linear in the 
 integrand and new integrand are both proportional to `u`.  A condition `u ≠ 0` of the theorem for
 constants isn't needed for the function: the theorem is used for `u = 1`.
 
-* `hasFactor u e`: `e` is a product with `u` as one of its factors, so it is proportional to `u`;
+* `hasVariableFactor u e`: `e` is a product with `u` as one of its factors, so it is proportional to `u`;
 * `isCombinationOfIntegrals x holes G`: `G` is a combination of the integrals without a term of its
   own;
 * `IsFunctionFactorVariant u r r'`: `r'` is the rule `r` with the function `u(x)` in place of `u`;
@@ -26,12 +26,12 @@ namespace OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
 /-- `e` is a product with `u` as one of its factors. -/
-def hasFactor (u : String) : Expr → Bool
+def hasVariableFactor (u : String) : Expr → Bool
   | .var n => n == u
-  | .app1 .neg a => hasFactor u a
-  | .app2 .mul a b => (hasFactor u a && withoutVariables [u] b)
-      || (withoutVariables [u] a && hasFactor u b)
-  | .app2 .div a b => hasFactor u a && withoutVariables [u] b
+  | .app1 .neg a => hasVariableFactor u a
+  | .app2 .mul a b => (hasVariableFactor u a && withoutVariables [u] b)
+      || (withoutVariables [u] a && hasVariableFactor u b)
+  | .app2 .div a b => hasVariableFactor u a && withoutVariables [u] b
   | _ => false
 
 /-- `G` is a combination of the integrals `holes`, with factors that may depend on `x`. -/
@@ -79,25 +79,25 @@ theorem evalWithPowers_and_definedWithPowers_update {e : Expr} (h : withoutVaria
     (Function.update_of_ne (fun h' => without_variables_singleton.1 h (by rwa [← h'])) _ _).symm
   exact ⟨evalWithPowers_congr I P e h', definedWithPowers_congr I P e h'⟩
 
-theorem proportional_of_hasFactor : ∀ {e : Expr}, hasFactor u e = true → Proportional I P u e
+theorem proportional_of_hasVariableFactor : ∀ {e : Expr}, hasVariableFactor u e = true → Proportional I P u e
   | .var n, h, ρ => by
-    obtain rfl : n = u := by simpa [hasFactor] using h
+    obtain rfl : n = u := by simpa [hasVariableFactor] using h
     simp [evalWithPowers, DefinedWithPowers]
   | .app1 .neg a, h, ρ => by
-    obtain ⟨h₁, h₂⟩ := proportional_of_hasFactor (e := a) h ρ
+    obtain ⟨h₁, h₂⟩ := proportional_of_hasVariableFactor (e := a) h ρ
     exact ⟨by simp only [evalWithPowers]; rw [h₁]; ring, by simpa only [DefinedWithPowers] using h₂⟩
   | .app2 .mul a b, h, ρ => by
-    simp only [hasFactor, Bool.or_eq_true, Bool.and_eq_true] at h
+    simp only [hasVariableFactor, Bool.or_eq_true, Bool.and_eq_true] at h
     rcases h with h | h
-    · obtain ⟨h₁, h₂⟩ := proportional_of_hasFactor h.1 ρ
+    · obtain ⟨h₁, h₂⟩ := proportional_of_hasVariableFactor h.1 ρ
       obtain ⟨h₃, h₄⟩ := evalWithPowers_and_definedWithPowers_update (I := I) (P := P) h.2 ρ 1
       exact ⟨by simp only [evalWithPowers]; rw [h₁, h₃]; ring, by simp only [DefinedWithPowers]; rw [h₂, h₄]⟩
-    · obtain ⟨h₁, h₂⟩ := proportional_of_hasFactor h.2 ρ
+    · obtain ⟨h₁, h₂⟩ := proportional_of_hasVariableFactor h.2 ρ
       obtain ⟨h₃, h₄⟩ := evalWithPowers_and_definedWithPowers_update (I := I) (P := P) h.1 ρ 1
       exact ⟨by simp only [evalWithPowers]; rw [h₁, h₃]; ring, by simp only [DefinedWithPowers]; rw [h₂, h₄]⟩
   | .app2 .div a b, h, ρ => by
-    simp only [hasFactor, Bool.and_eq_true] at h
-    obtain ⟨h₁, h₂⟩ := proportional_of_hasFactor h.1 ρ
+    simp only [hasVariableFactor, Bool.and_eq_true] at h
+    obtain ⟨h₁, h₂⟩ := proportional_of_hasVariableFactor h.1 ρ
     obtain ⟨h₃, h₄⟩ := evalWithPowers_and_definedWithPowers_update (I := I) (P := P) h.2 ρ 1
     exact ⟨by simp only [evalWithPowers]; rw [h₁, h₃]; ring, by simp only [DefinedWithPowers]; rw [h₂, h₄, h₃]⟩
 
@@ -227,20 +227,20 @@ def IsFunctionTimes (I : FieldInterpretation 𝕜) (P : PowerExtension I) (u x :
     evalWithPowers I P (Function.update env x v) F' =
       I.ext.fn u [v] * evalWithPowers I P (Function.update (Function.update env u 1) x v) F
 
-theorem mem_variableList_of_hasFactor : ∀ {e : Expr}, hasFactor u e = true → u ∈ e.varList
+theorem mem_variableList_of_hasVariableFactor : ∀ {e : Expr}, hasVariableFactor u e = true → u ∈ e.varList
   | .var n, h => by
-    obtain rfl : n = u := by simpa [hasFactor] using h
+    obtain rfl : n = u := by simpa [hasVariableFactor] using h
     simp [Expr.varList]
-  | .app1 .neg a, h => mem_variableList_of_hasFactor (e := a) h
+  | .app1 .neg a, h => mem_variableList_of_hasVariableFactor (e := a) h
   | .app2 .mul a b, h => by
-    simp only [hasFactor, Bool.or_eq_true, Bool.and_eq_true] at h
-    exact List.mem_append.2 (h.imp (fun h => mem_variableList_of_hasFactor h.1) fun h =>
-        mem_variableList_of_hasFactor h.2)
+    simp only [hasVariableFactor, Bool.or_eq_true, Bool.and_eq_true] at h
+    exact List.mem_append.2 (h.imp (fun h => mem_variableList_of_hasVariableFactor h.1) fun h =>
+        mem_variableList_of_hasVariableFactor h.2)
   | .app2 .div a b, h => by
-    simp only [hasFactor, Bool.and_eq_true] at h
-    exact List.mem_append.2 (.inl (mem_variableList_of_hasFactor h.1))
+    simp only [hasVariableFactor, Bool.and_eq_true] at h
+    exact List.mem_append.2 (.inl (mem_variableList_of_hasVariableFactor h.1))
 
-theorem is_function_times_with_functions {F : Expr} (hux : u ≠ x) (h : hasFactor u F = true)
+theorem is_function_times_with_functions {F : Expr} (hux : u ≠ x) (h : hasVariableFactor u F = true)
     (hb : bindersWithoutVariables [u] F = true) : IsFunctionTimes I P u x F
         (F.withFunctions [u] x) := by
   intro env v
@@ -260,14 +260,14 @@ theorem is_function_times_with_functions {F : Expr} (hux : u ≠ x) (h : hasFact
       · simp [Function.update_of_ne hn, Function.update_of_ne hn', withFunctionValuesAt, hn]
   have h2 : Function.update (withFunctionValuesAt I [u] v env) x v u = I.ext.fn u [v] := by
     simp [Function.update_of_ne hux, withFunctionValuesAt]
-  obtain ⟨h₁, h₂⟩ := proportional_of_hasFactor (I := I) (P := P) h
+  obtain ⟨h₁, h₂⟩ := proportional_of_hasVariableFactor (I := I) (P := P) h
     (Function.update (withFunctionValuesAt I [u] v env) x v)
   rw [h1, h2] at h₁
   rw [h1] at h₂
   refine ⟨?_, hE.trans h₁⟩
   rw [hD, h₂]
   simp only [FunctionsDefined, List.mem_singleton, Function.update_self]
-  exact and_congr_right fun _ => ⟨fun h' => h' u (mem_variableList_of_hasFactor h) rfl, fun h' n _ hn =>
+  exact and_congr_right fun _ => ⟨fun h' => h' u (mem_variableList_of_hasVariableFactor h) rfl, fun h' n _ hn =>
       hn ▸ h'⟩
 
 /-- The values of the expressions left out don't depend on `u`. -/
@@ -321,7 +321,7 @@ theorem reductionHoldsForAllExponents_of_constant_factor {cs : List Condition} {
     {ints : List (String × Expr)}
     (hF : IsFunctionTimes I P u x F F') (hux : u ≠ x)
     (hn : (ints.map (·.1)).Nodup)
-    (hi : ∀ i ∈ ints, hasFactor u i.2 = true ∧ bindersWithoutVariables [u] i.2 = true)
+    (hi : ∀ i ∈ ints, hasVariableFactor u i.2 = true ∧ bindersWithoutVariables [u] i.2 = true)
     (hG : isCombinationOfIntegrals x (ints.map (·.1)) G = true) (hu : withoutVariables [u] G = true)
     (hc : cs.all (fun c => conditionWithoutVariable u c || isNonzeroCondition u c) = true)
     (h : ReductionHoldsForAllExponents I P x cs F G ints) :
@@ -401,9 +401,9 @@ variable {u : String} {r r' : CalculusRule} {hs : List HeadSemantics}
 
 /-- What has to be checked about a rule with the constant factor `u`. -/
 def constantFactorReplaceable (u : String) (r : CalculusRule) : Bool :=
-  decide (r.shape = .antiderivRec) && decide (u ≠ r.x) && hasFactor u r.body &&
+  decide (r.shape = .antiderivRec) && decide (u ≠ r.x) && hasVariableFactor u r.body &&
     bindersWithoutVariables [u] r.body && decide (r.integrals.map (·.1)).Nodup &&
-    r.integrals.all (fun i => hasFactor u i.2 && bindersWithoutVariables [u] i.2) &&
+    r.integrals.all (fun i => hasVariableFactor u i.2 && bindersWithoutVariables [u] i.2) &&
     isCombinationOfIntegrals r.x (r.integrals.map (·.1)) r.result &&
     withoutVariables [u] r.result &&
     r.conditions.all (fun c => conditionWithoutVariable u c || isNonzeroCondition u c) &&

@@ -5,6 +5,7 @@ public import OSR.Rubi.Chapter01.Section01_04_01.StatedRules006To078WithFunction
 public import OSR.Toolkit.ArbitraryFunctions
 public import OSR.Toolkit.FactorOfArbitraryFunction
 public import OSR.Toolkit.LinearCombinationNear
+public import OSR.Toolkit.LinearCombinationPolynomials
 public import OSR.Toolkit.ReadsDerivative
 public import OSR.Toolkit.RewrittenFunctions
 
@@ -128,7 +129,7 @@ theorem rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingFunc
     rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingFunctionVariables .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingFunctionVariables.heads], fun E _ => ?_⟩
   have L := InterpretationLaws.realWithHeads E
-  refine L.reductionHoldsForAllExponents_of_factor_hasDerivAt_zero (cs := rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingFunctionVariables.conditions)
+  refine L.reductionHoldsForAllExponents_of_factor_hasDerivAt_zero (x := "x") (cs := rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingFunctionVariables.conditions)
     (F := rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingFunctionVariables.body) (by decide) (by decide) fun env hc t hF => ?_
   simp only [rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingFunctionVariables, AllConditionsHold, ConditionHolds, ConditionHoldsWithPowers, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers,
       evalArgumentsWithPowers,
@@ -191,7 +192,7 @@ theorem rubi01_04_01Rule016FunctionTimesPowerOfLinearInFunctionTimesQuadraticInF
   rw [p1.2]
   refine ⟨p1.1, pow_ne_zero 2 hb, ?_⟩
   field_simp
-  linear_combination (-P.pow (a + b * v) m) * hq
+  linear_combination (-u * P.pow (a + b * v) m) * hq
 
 theorem rubi01_04_01Rule016FunctionTimesPowerOfLinearInFunctionTimesQuadraticInFunctionRewritingFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule016FunctionTimesPowerOfLinearInFunctionTimesQuadraticInFunctionRewritingFunctionVariables.heads
     rubi01_04_01Rule016FunctionTimesPowerOfLinearInFunctionTimesQuadraticInFunctionRewritingFunctionVariables .real :=
@@ -305,7 +306,7 @@ theorem rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewritingFunctionVariab
     rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewritingFunctionVariables .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewritingFunctionVariables.heads], fun E _ => ?_⟩
   have L := InterpretationLaws.realWithHeads E
-  refine L.reductionHoldsForAllExponents_of_factor_hasDerivAt_zero (cs := rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewritingFunctionVariables.conditions)
+  refine L.reductionHoldsForAllExponents_of_factor_hasDerivAt_zero (x := "x") (cs := rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewritingFunctionVariables.conditions)
     (F := rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewritingFunctionVariables.body) (by decide) (by decide) fun env hc t hF => ?_
   simp only [rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewritingFunctionVariables, AllConditionsHold, ConditionHolds, ConditionHoldsWithPowers, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers,
       evalArgumentsWithPowers,
@@ -317,10 +318,10 @@ theorem rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewritingFunctionVariab
     Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero] at hc hF ⊢
   generalize env "a" = a, env "m" = m, env "b" = b, env "n" = n at *
   obtain ⟨⟨k, hk⟩, l, hl⟩ := hc
-  have at_point := fun w (h : _ ∧ _) => rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewriting_factor_mul_power L (a := a) (b := b)
+  have at_point := fun w ha hb => rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewriting_factor_mul_power L (a := a) (b := b)
       (v := E.fn "v" [w])
-    h.1.2.2 h.2.2 hk hl
-  obtain ⟨⟨d1, d2, d3⟩, ⟨d4, d5⟩, ⟨d6, d7⟩, e⟩ := at_point t hF.self_of_nhds
+    ha hb hk hl
+  obtain ⟨⟨d1, d2, d3⟩, ⟨d4, d5⟩, ⟨d6, d7⟩, e⟩ := at_point t hF.self_of_nhds.1.2.2 hF.self_of_nhds.2.2
   obtain ⟨⟨hu, hv, -⟩, -⟩ := hF.self_of_nhds
   have not_int : ∀ {p : ℝ} {j : ℤ}, p + 2⁻¹ = j → ¬ ∃ i : ℤ, p = i := by
     rintro p j hj ⟨i, rfl⟩
@@ -346,7 +347,7 @@ theorem rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewritingDifferentiable
       rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables.heads)
       (by simp [rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables.heads]) hE
   have L := InterpretationLaws.complexWithHeads E
-  refine L.reductionHoldsForAllExponents_of_factor_hasDerivAt_zero
+  refine L.reductionHoldsForAllExponents_of_factor_hasDerivAt_zero (x := "x")
       (cs := rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables.conditions)
     (F := rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables.body) (by decide) (by decide) fun env hc t
         hF => ?_
@@ -362,15 +363,15 @@ theorem rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewritingDifferentiable
     evalBodiesAsFunctionsWithPowers_eq_of_hasOnlyIntegerLiteralExponents L.pow, definedSomewhereWithPowers_iff_of_hasOnlyIntegerLiteralExponents L.pow, hasOnlyIntegerLiteralExponents] at hc hF ⊢
   generalize env "a" = a, env "m" = m, env "b" = b, env "n" = n at *
   obtain ⟨⟨k, hk⟩, ⟨l, hl⟩, hd⟩ := hc
-  have at_point := fun w (h : _ ∧ _) => rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewriting_factor_mul_power L (a := a) (b := b)
+  have at_point := fun w ha hb => rubi01_04_01Rule035FunctionTimesTwoFunctionPowersRewriting_factor_mul_power L (a := a) (b := b)
       (v := E.fn "v" [w])
-    h.1.2.2 h.2.2 hk hl
-  obtain ⟨⟨d1, d2, d3⟩, ⟨d4, d5⟩, ⟨d6, d7⟩, e⟩ := at_point t hF.self_of_nhds
+    ha hb hk hl
+  obtain ⟨⟨d1, d2, d3⟩, ⟨d4, d5⟩, ⟨d6, d7⟩, e⟩ := at_point t hF.self_of_nhds.1.2.2 hF.self_of_nhds.2.2
   obtain ⟨⟨hu, hv, -⟩, -⟩ := hF.self_of_nhds
   have hd' : ∀ᶠ w in 𝓝 t, DifferentiableAt ℂ (fun w => (b * E.fn "v" [w]) ^ (2⁻¹ : ℂ) *
       ((a * E.fn "v" [w]) ^ (2⁻¹ : ℂ))⁻¹) w :=
     hF.eventually_nhds.mono fun w h => (dd _).1 hd w (h.mono fun z hz => by
-      obtain ⟨-, ⟨ha, ha'⟩, ⟨hb, hb'⟩, -⟩ := at_point z hz
+      obtain ⟨-, ⟨ha, ha'⟩, ⟨hb, hb'⟩, -⟩ := at_point z hz.1.2.2 hz.2.2
       exact ⟨⟨hz.2.1, hb⟩, ⟨hz.2.1, ha⟩, ha'⟩)
   refine ⟨hasDerivAt_cpow_mul_inv_cpow (X := fun w => b * E.fn "v" [w])
     (W := fun w => a * E.fn "v" [w]) (a ^ (m + 1 * 2⁻¹ : ℂ) * b ^ (n + -1 * 1 * 2⁻¹ : ℂ))
@@ -418,7 +419,7 @@ theorem rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingFunctionVariab
     rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingFunctionVariables .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingFunctionVariables.heads], fun E _ => ?_⟩
   have L := InterpretationLaws.realWithHeads E
-  refine L.reductionHoldsForAllExponents_of_factor_hasDerivAt_zero (cs := rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingFunctionVariables.conditions)
+  refine L.reductionHoldsForAllExponents_of_factor_hasDerivAt_zero (x := "x") (cs := rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingFunctionVariables.conditions)
     (F := rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingFunctionVariables.body) (by decide) (by decide) fun env hc t hF => ?_
   simp only [rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingFunctionVariables, AllConditionsHold, ConditionHolds, ConditionHoldsWithPowers, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers,
       evalArgumentsWithPowers,
@@ -430,10 +431,10 @@ theorem rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingFunctionVariab
     Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero] at hc hF ⊢
   generalize env "a" = a, env "m" = m, env "b" = b, env "n" = n at *
   obtain ⟨⟨k, hk⟩, l, hl⟩ := hc
-  have at_point := fun w (h : _ ∧ _) => rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewriting_factor_mul_power L (a := a) (b := b)
+  have at_point := fun w ha hb => rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewriting_factor_mul_power L (a := a) (b := b)
       (v := E.fn "v" [w])
-    h.1.2.2 h.2.2 hk hl
-  obtain ⟨⟨d1, d2, d3⟩, ⟨d4, d5⟩, ⟨d6, d7⟩, e⟩ := at_point t hF.self_of_nhds
+    ha hb hk hl
+  obtain ⟨⟨d1, d2, d3⟩, ⟨d4, d5⟩, ⟨d6, d7⟩, e⟩ := at_point t hF.self_of_nhds.1.2.2 hF.self_of_nhds.2.2
   obtain ⟨⟨hu, hv, -⟩, -⟩ := hF.self_of_nhds
   have not_int : ∀ {p : ℝ} {j : ℤ}, p + 2⁻¹ = j → ¬ ∃ i : ℤ, p = i := by
     rintro p j hj ⟨i, rfl⟩
@@ -459,7 +460,7 @@ theorem rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingDifferentiable
       rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables.heads)
       (by simp [rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables.heads]) hE
   have L := InterpretationLaws.complexWithHeads E
-  refine L.reductionHoldsForAllExponents_of_factor_hasDerivAt_zero
+  refine L.reductionHoldsForAllExponents_of_factor_hasDerivAt_zero (x := "x")
       (cs := rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables.conditions)
     (F := rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables.body) (by decide) (by decide) fun env hc t
         hF => ?_
@@ -475,15 +476,15 @@ theorem rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewritingDifferentiable
     evalBodiesAsFunctionsWithPowers_eq_of_hasOnlyIntegerLiteralExponents L.pow, definedSomewhereWithPowers_iff_of_hasOnlyIntegerLiteralExponents L.pow, hasOnlyIntegerLiteralExponents] at hc hF ⊢
   generalize env "a" = a, env "m" = m, env "b" = b, env "n" = n at *
   obtain ⟨⟨k, hk⟩, ⟨l, hl⟩, hd⟩ := hc
-  have at_point := fun w (h : _ ∧ _) => rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewriting_factor_mul_power L (a := a) (b := b)
+  have at_point := fun w ha hb => rubi01_04_01Rule037FunctionTimesTwoFunctionPowersRewriting_factor_mul_power L (a := a) (b := b)
       (v := E.fn "v" [w])
-    h.1.2.2 h.2.2 hk hl
-  obtain ⟨⟨d1, d2, d3⟩, ⟨d4, d5⟩, ⟨d6, d7⟩, e⟩ := at_point t hF.self_of_nhds
+    ha hb hk hl
+  obtain ⟨⟨d1, d2, d3⟩, ⟨d4, d5⟩, ⟨d6, d7⟩, e⟩ := at_point t hF.self_of_nhds.1.2.2 hF.self_of_nhds.2.2
   obtain ⟨⟨hu, hv, -⟩, -⟩ := hF.self_of_nhds
   have hd' : ∀ᶠ w in 𝓝 t, DifferentiableAt ℂ (fun w => (a * E.fn "v" [w]) ^ (2⁻¹ : ℂ) *
       ((b * E.fn "v" [w]) ^ (2⁻¹ : ℂ))⁻¹) w :=
     hF.eventually_nhds.mono fun w h => (dd _).1 hd w (h.mono fun z hz => by
-      obtain ⟨-, ⟨ha, ha'⟩, ⟨hb, hb'⟩, -⟩ := at_point z hz
+      obtain ⟨-, ⟨ha, ha'⟩, ⟨hb, hb'⟩, -⟩ := at_point z hz.1.2.2 hz.2.2
       exact ⟨⟨hz.2.1, ha⟩, ⟨hz.2.1, hb⟩, hb'⟩)
   refine ⟨hasDerivAt_cpow_mul_inv_cpow (X := fun w => a * E.fn "v" [w])
     (W := fun w => b * E.fn "v" [w]) (a ^ (m + -1 * 1 * 2⁻¹ : ℂ) * b ^ (n + 1 * 2⁻¹ : ℂ))
@@ -518,7 +519,7 @@ theorem rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingFunctionVariab
     rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingFunctionVariables .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingFunctionVariables.heads], fun E _ => ?_⟩
   have L := InterpretationLaws.realWithHeads E
-  refine L.reductionHoldsForAllExponents_of_factor_hasDerivAt_zero (cs := rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingFunctionVariables.conditions)
+  refine L.reductionHoldsForAllExponents_of_factor_hasDerivAt_zero (x := "x") (cs := rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingFunctionVariables.conditions)
     (F := rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingFunctionVariables.body) (by decide) (by decide) fun env hc t hF => ?_
   simp only [rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingFunctionVariables, AllConditionsHold, ConditionHolds, ConditionHoldsWithPowers, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers,
       evalArgumentsWithPowers,
@@ -530,14 +531,14 @@ theorem rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingFunctionVariab
     Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero] at hc hF ⊢
   generalize env "a" = a, env "m" = m, env "b" = b, env "n" = n at *
   obtain ⟨l, hl⟩ := hc
-  have at_point := fun w (h : _ ∧ _) => rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewriting_factor_mul_power L (a := a) (b := b)
-    (v := E.fn "v" [w]) h.1.2.2 h.2.2 hl
-  obtain ⟨⟨d1, d2, d3⟩, e⟩ := at_point t hF.self_of_nhds
+  have at_point := fun w ha hb => rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewriting_factor_mul_power L (a := a) (b := b)
+    (v := E.fn "v" [w]) ha hb hl
+  obtain ⟨⟨d1, d2, d3⟩, e⟩ := at_point t hF.self_of_nhds.1.2.2 hF.self_of_nhds.2.2
   obtain ⟨⟨hu, hv, -⟩, -, h2⟩ := hF.self_of_nhds
   refine ⟨hasDerivAt_rpow_mul_inv_rpow (X := fun w => b * E.fn "v" [w])
     (W := fun w => a * E.fn "v" [w]) (a ^ (m + n)) (hF.mono fun w h => ?_), ⟨hu, hv, d1⟩,
     ⟨⟨d2, hv, h2⟩, ⟨hv, d3⟩, L.pow_ne d3⟩, by linear_combination E.fn "u" [t] * e⟩
-  exact ⟨h.2.2, (at_point w h).1.2.2, by ring⟩
+  exact ⟨h.2.2, (at_point w h.1.2.2 h.2.2).1.2.2, by ring⟩
 
 theorem rubi01_04_01Rule006FunctionTimesLinearPowerUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule006FunctionTimesLinearPowerUnevaluatedFunctionVariables.heads
     rubi01_04_01Rule006FunctionTimesLinearPowerUnevaluatedFunctionVariables .real :=

@@ -85,7 +85,8 @@ theorem rubi01_01_01_01Rule008FunctionTimesPolynomialPowerUnevaluatedFunctionVar
     simp only [rubi01_01_01_01Rule008FunctionTimesPolynomialPowerUnevaluatedFunctionVariables, DefinedWithPowers, Expr.closed, e v] at hv ⊢
     exact hv
   · have h₁ := hΦ _ List.mem_cons_self
-    simp only [rubi01_01_01_01Rule008FunctionTimesPolynomialPowerUnevaluatedFunctionVariables, evalWithPowers, evalArgumentsWithPowers, ← e t] at h₁ ⊢
+    simp only [rubi01_01_01_01Rule008FunctionTimesPolynomialPowerUnevaluatedFunctionVariables, evalWithPowers, evalArgumentsWithPowers,
+      Function.update_of_ne, ne_eq, String.reduceEq, not_false_eq_true, h] at h₁ ⊢
     refine h₁.congr_of_eventuallyEq (.of_forall fun v => ?_)
     simp [assignmentWithIntegralValues, evalWithPowers]
 

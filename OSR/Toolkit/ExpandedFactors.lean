@@ -23,7 +23,7 @@ namespace OSR
 
 /-- The factors of a product, in order. -/
 def Expr.factors : Expr → List Expr
-  | .app2 .mul a b => a.arccosh_factors_defined_and_hasDerivAt ++ b.arccosh_factors_defined_and_hasDerivAt
+  | .app2 .mul a b => a.factors ++ b.factors
   | e => [e]
 
 /-- `[c₁, c₂, …]` for `c₁ (c₂ (… s))`. -/
@@ -55,9 +55,9 @@ theorem factors_read (e : Expr) :
     cases o with
     | mul =>
       constructor
-      · change DefinedWithPowers I P ρ a ∧ DefinedWithPowers I P ρ b ↔ ∀ f ∈ a.arccosh_factors_defined_and_hasDerivAt ++ b.arccosh_factors_defined_and_hasDerivAt, DefinedWithPowers I P ρ f
+      · change DefinedWithPowers I P ρ a ∧ DefinedWithPowers I P ρ b ↔ ∀ f ∈ a.factors ++ b.factors, DefinedWithPowers I P ρ f
         rw [List.forall_mem_append, ← iha.1, ← ihb.1]
-      · change evalWithPowers I P ρ a * evalWithPowers I P ρ b = ((a.arccosh_factors_defined_and_hasDerivAt ++ b.arccosh_factors_defined_and_hasDerivAt).map (evalWithPowers I P ρ)).prod
+      · change evalWithPowers I P ρ a * evalWithPowers I P ρ b = ((a.factors ++ b.factors).map (evalWithPowers I P ρ)).prod
         rw [List.map_append, List.prod_append, ← iha.2, ← ihb.2]
     | _ => simp [Expr.factors]
   | _ => simp [Expr.factors]

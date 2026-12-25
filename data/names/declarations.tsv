@@ -58151,7 +58151,7 @@ OSR.Toolkit.hasDerivAt_zero_of_sq	OSR.Toolkit.hasDerivAt_zero_of_sq_const_comple
 OSR.Toolkit.hasDerivAt_zero_of_sq_const	OSR.Toolkit.hasDerivAt_zero_of_sq_const	
 OSR.Toolkit.hasExp_of_ln_offLog	OSR.Toolkit.isExponentialBase_of_ln_complexAwayFromLogCut	
 OSR.Toolkit.hasExp_of_ln_real	OSR.Toolkit.isExponentialBase_of_ln_real	
-OSR.Toolkit.hasFactor	OSR.Toolkit.hasFactor	
+OSR.Toolkit.hasFactor	OSR.Toolkit.hasVariableFactor	
 OSR.Toolkit.hasPower	OSR.Toolkit.hasPower	
 OSR.Toolkit.hasStrictDerivAt_affine_inv	OSR.Toolkit.hasStrictDerivAt_affine_inv	
 OSR.Toolkit.hasStrictDerivAt_quotient_power	OSR.Toolkit.hasStrictDerivAt_quotient_power	
@@ -58679,7 +58679,7 @@ OSR.Toolkit.mem_of_lookup_eq_some	OSR.Toolkit.mem_of_lookup_eq_some
 OSR.Toolkit.mem_open_interval_of_eventually_closed	OSR.Toolkit.mem_open_interval_of_eventually_closed	
 OSR.Toolkit.mem_plane	OSR.Toolkit.mem_polyLogPlane_of_neg_mem_slitPlane	
 OSR.Toolkit.mem_slitPlane_of_punctured	OSR.Toolkit.mem_slitPlane_of_punctured	
-OSR.Toolkit.mem_varList_of_hasFactor	OSR.Toolkit.mem_variableList_of_hasFactor	
+OSR.Toolkit.mem_varList_of_hasFactor	OSR.Toolkit.mem_variableList_of_hasVariableFactor	
 OSR.Toolkit.mergeCosh	OSR.Toolkit.ruleProductOfCoshPowersToDoubleAngle	
 OSR.Toolkit.mergeSinh	OSR.Toolkit.ruleProductOfSinhPowersToDoubleAngle	
 OSR.Toolkit.merge_power	OSR.Toolkit.zpow_mul_zpow_eq_and_base_ne_zero	
@@ -58981,7 +58981,7 @@ OSR.Toolkit.product_slope	OSR.Toolkit.logarithmic_derivative_mul_sub_eq_zero
 OSR.Toolkit.product_slope_under	OSR.Toolkit.logDeriv_of_eq_const_mul_grouped_product	
 OSR.Toolkit.proj	OSR.Toolkit.one_add_div_sq_eq_inv_sq	
 OSR.Toolkit.proportionalPower	OSR.Toolkit.mul_zpow_of_proportional_linears	
-OSR.Toolkit.proportional_of_hasFactor	OSR.Toolkit.proportional_of_hasFactor	
+OSR.Toolkit.proportional_of_hasFactor	OSR.Toolkit.proportional_of_hasVariableFactor	
 OSR.Toolkit.putVar	OSR.Toolkit.putVar	
 OSR.Toolkit.putVars	OSR.Toolkit.putVars	
 OSR.Toolkit.qenv	OSR.Toolkit.sampleWithNNegativeAndBZero	

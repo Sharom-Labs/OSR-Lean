@@ -77,9 +77,8 @@ theorem rubi05_03_07Rule025FunctionTimesArctanOfLinearInFunctionAndSqrtFunctionE
       pow_eq_zero_iff two_ne_zero |>.1 ((InterpretationLaws.complex.root_sq _ hr).trans h0)
     change FieldInterpretation.complex.arctanDefined (v + s * FieldInterpretation.complex.root (v ^ 2 + 1) 2) at hA
     rw [h4, mul_zero, add_zero] at hA
-    exact mul_ne_zero (sub_ne_zero.2 hA.1) (sub_ne_zero.2 hA.2)
-      (by linear_combination h0 - Complex.I_sq)
-  exact ⟨h1, h2.trans (by change _ = FieldInterpretation.complex.pi * s * 4⁻¹ + 1 * 2⁻¹ * _; ring)⟩
+    exact Complex.slitPlane_ne_zero hA (by linear_combination h0)
+  exact ⟨h1, by rw [h2]; ring⟩
 
 theorem rubi05_03_07Rule025FunctionTimesArctanOfLinearInFunctionAndSqrtFunctionExpansionFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule025FunctionTimesArctanOfLinearInFunctionAndSqrtFunctionExpansionFunctionVariables.heads
     rubi05_03_07Rule025FunctionTimesArctanOfLinearInFunctionAndSqrtFunctionExpansionFunctionVariables .complex :=
@@ -149,9 +148,8 @@ theorem rubi05_03_07Rule026FunctionTimesArccotOfLinearInFunctionAndSqrtFunctionE
     rw [h4, mul_zero, add_zero] at hA
     have h5 : v⁻¹ ^ 2 = -1 := by
       rw [inv_pow, show v ^ 2 = -1 by linear_combination h0, inv_neg, inv_one]
-    exact mul_ne_zero (sub_ne_zero.2 hA.1) (sub_ne_zero.2 hA.2)
-      (by linear_combination h5 - Complex.I_sq)
-  exact ⟨h1, h2.trans (by change _ = FieldInterpretation.complex.pi * s * 4⁻¹ + -1 * 1 * 2⁻¹ * _; ring)⟩
+    exact Complex.slitPlane_ne_zero hA (by linear_combination h5)
+  exact ⟨h1, by rw [h2]; ring⟩
 
 theorem rubi05_03_07Rule026FunctionTimesArccotOfLinearInFunctionAndSqrtFunctionExpansionFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_07Rule026FunctionTimesArccotOfLinearInFunctionAndSqrtFunctionExpansionFunctionVariables.heads
     rubi05_03_07Rule026FunctionTimesArccotOfLinearInFunctionAndSqrtFunctionExpansionFunctionVariables .complex :=

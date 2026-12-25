@@ -60,8 +60,9 @@ theorem IsCosine.sum_choose_mul_cos {cos : α → α} (h : IsCosine cos) (z : α
         w + z + ((n : α) - 2 * k) * z := fun k => by push_cast; ring
     have h₃ : ∀ k : ℕ, w + (((n + 1 : ℕ) : α) - 2 * ((k + 1 : ℕ) : α)) * z =
         w - z + ((n : α) - 2 * k) * z := fun k => by push_cast; ring
-    refine h₁.trans ?_
-    simp only [h₂, h₃]
+    refine h₁.trans ((congrArg₂ (· + ·)
+      (Finset.sum_congr rfl (fun k _ => congrArg (fun t => (n.choose k : α) * cos t) (h₂ k)))
+      (Finset.sum_congr rfl (fun k _ => congrArg (fun t => (n.choose k : α) * cos t) (h₃ k)))).trans ?_)
     rw [ih (w + z), ih (w - z), ← mul_add, h.add_sub]
     ring
 

@@ -131,9 +131,10 @@ theorem rubi06_07_09Rule061FunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfF
   obtain ⟨k, rfl⟩ := hc
   obtain ⟨⟨-, h1⟩, -, h2⟩ := hF
   have h3 : I.fn .sinh (2 * v) = 2 * I.fn .sinh v * I.fn .cosh v := by
-    have h4 : I.exp v * I.exp (-v) = 1 := by rw [L.fn.exp_neg, mul_inv_cancel₀ (L.fn.exp_ne v)]
-    rw [L.fn.sinh_exp, L.fn.sinh_exp, L.fn.cosh_exp, show 2 * v = v + v by ring,
-      show -(v + v) = -v + -v by ring, L.fn.exp_add, L.fn.exp_add]
+    rw [L.fn.sinh_exp (2 * v), L.fn.sinh_exp v, L.fn.cosh_exp v,
+      show 2 * v = v + v by ring, L.fn.exp_add]
+    have h := L.fn.exp_ne v
+    field_simp
     ring
   have hs := L.pow.ne_zero _ _ h1
   have hk := L.pow.ne_zero _ _ h2
