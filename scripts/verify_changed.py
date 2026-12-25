@@ -31,6 +31,7 @@ import shutil
 import subprocess
 import sys
 import time
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -119,6 +120,20 @@ def forbidden(base: str, path: str) -> list[str]:
     return [f"{path}:{n}: {text.strip()}" for n, text in added_lines(base, path) if FORBIDDEN.search(code[n - 1])]
 
 
+def forbidden_after_renaming(base: str, path: str) -> list[str]:
+    """For a change that renames the library, where every line looks new: a file may not use anything
+    forbidden more often than the file that it was at BASE (`data/names/files.tsv`)."""
+    names = ROOT / "data" / "names" / "files.tsv"
+    before = {new: old for old, _, new in (line.partition("\t") for line in names.read_text().splitlines())}
+    old = subprocess.run(["git", "show", f"{base}:{before.get(path, path)}"], cwd=ROOT,
+                         capture_output=True, text=True, encoding="utf-8")
+
+    def uses(text: str) -> Counter:
+        return Counter(m[0].strip() for m in FORBIDDEN.finditer(without_comments(text)))
+    more = uses((ROOT / path).read_text(encoding="utf-8")) - uses(old.stdout if old.returncode == 0 else "")
+    return [f"{path}: {n} more `{word}` than before" for word, n in more.items()]
+
+
 START = time.monotonic()
 
 
@@ -136,6 +151,9 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--replay-since", metavar="REV",
                     help="replay only modules changed since REV (default: BASE), e.g. a commit "
                          "whose modules were already replayed")
+    ap.add_argument("--renamed", action="store_true",
+                    help="for maintainers: the change renames the library, so compare what is "
+                         "forbidden file by file instead of in the added lines")
     a = ap.parse_args(argv)
     out = a.out
     base = resolve_base(a.base or "sharom/main", explicit=a.base is not None)
@@ -145,8 +163,8 @@ def main(argv: list[str]) -> int:
             and not f.startswith(("OSR/Generated/", "OSRTest/Generated/")) and (ROOT / f).exists()]
     print(f"verify-changed: {len(files)} files changed since {base} ({len(lean)} Lean files)")
 
-    step("forbidden tokens in added lines")
-    bad = [x for f in lean for x in forbidden(base, f)]
+    step("forbidden tokens: file by file, after a renaming" if a.renamed else "forbidden tokens in added lines")
+    bad = [x for f in lean for x in (forbidden_after_renaming if a.renamed else forbidden)(base, f)]
     if bad:
         print("\n".join(bad))
         print("FAILED: forbidden tokens")
