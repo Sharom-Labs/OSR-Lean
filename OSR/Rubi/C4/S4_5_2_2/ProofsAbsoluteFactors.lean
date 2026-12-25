@@ -22,7 +22,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 theorem rule12_real_form_v2fractional_real : CRule.HoldsFX rule12_real_form.heads rule12_real_form .real := by
   refine ⟨by simp [Supported, rule12_real_form.heads], fun E _ => ?_⟩
   have L := Laws.realWith E
-  refine L.subst_value openMaps_real (zs := []) (fun _ _ _ h => ⟨h, rfl, by simp⟩) _ (by rfl) (by decide) fun env hc t h0 hz => ?_
+  refine L.subst_value_near openMaps_real (zs := []) (fun _ _ _ h => ⟨h, rfl, by simp⟩) _ (by rfl) (by decide) fun env hc t h0 hz => ?_
   simp only [List.map_cons, List.map_nil, List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true] at hz ⊢
   slope_values [rule12_real_form] at hc h0 hz ⊢
   simp only [withExt_abs, withExt_abs_defined, true_and, and_true, realWith_pow_eq, realWith_powDefined_iff] at hc h0 hz ⊢
@@ -105,7 +105,7 @@ theorem rule12_real_form_v2fractional_real : CRule.HoldsFX rule12_real_form.head
 theorem rule15_real_form_v2fractional_real : CRule.HoldsFX rule15_real_form.heads rule15_real_form .real := by
   refine ⟨by simp [Supported, rule15_real_form.heads], fun E _ => ?_⟩
   have L := Laws.realWith E
-  refine L.subst_value openMaps_real (zs := []) (fun _ _ _ h => ⟨h, rfl, by simp⟩) _ (by rfl) (by decide) fun env hc t h0 hz => ?_
+  refine L.subst_value_near openMaps_real (zs := []) (fun _ _ _ h => ⟨h, rfl, by simp⟩) _ (by rfl) (by decide) fun env hc t h0 hz => ?_
   simp only [List.map_cons, List.map_nil, List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true] at hz ⊢
   slope_values [rule15_real_form] at hc h0 hz ⊢
   simp only [withExt_abs, withExt_abs_defined, true_and, and_true, realWith_pow_eq, realWith_powDefined_iff] at hc h0 hz ⊢
@@ -209,7 +209,7 @@ theorem rule38_real_form_excludedF (E : Ext ℝ) : ExcludedIsolatedF (Interp.rea
 theorem rule38_real_form_substF (E : Ext ℝ) : AntiderivSubstHoldsF (Interp.real.withExt E) (PowerExt.realWith E) "x" rule38_real_form.conditions
     (away rule38_real_form.body [(.app1 .cot (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))]) rule38_real_form.result rule38_real_form.integrals rule38_real_form.substs := by
   have L := Laws.realWith E
-  refine L.subst_value openMaps_real (L.bases_away _ _ _) _ (by rfl) (by decide) fun env hc t h0 hz => ?_
+  refine L.subst_value_near openMaps_real (L.bases_away _ _ _) _ (by rfl) (by decide) fun env hc t h0 hz => ?_
   simp only [List.map_cons, List.map_nil, List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true] at hz ⊢
   slope_values [rule38_real_form] at hc h0 hz ⊢
   simp only [withExt_abs, withExt_abs_defined, true_and, and_true, realWith_pow_eq, realWith_powDefined_iff] at hc h0 hz ⊢

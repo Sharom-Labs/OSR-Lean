@@ -35,7 +35,7 @@ theorem rule20_real_form_excludedF (E : Ext ℝ) : ExcludedIsolatedF (Interp.rea
 theorem rule20_real_form_substF (E : Ext ℝ) : AntiderivSubstHoldsF (Interp.real.withExt E) (PowerExt.realWith E) "x" rule20_real_form.conditions
     (away rule20_real_form.body [(.app1 .cot (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))]) rule20_real_form.result rule20_real_form.integrals rule20_real_form.substs := by
   have L := Laws.realWith E
-  refine L.subst_value openMaps_real (L.bases_away _ _ _) _ (by rfl) (by decide) fun env hc t h0 hz => ?_
+  refine L.subst_value_near openMaps_real (L.bases_away _ _ _) _ (by rfl) (by decide) fun env hc t h0 hz => ?_
   simp only [List.map_cons, List.map_nil, List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true] at hz ⊢
   slope_values [rule20_real_form] at hc h0 hz ⊢
   simp only [withExt_abs, withExt_abs_defined, true_and, and_true, realWith_pow_eq, realWith_powDefined_iff] at hc h0 hz ⊢
@@ -122,7 +122,7 @@ theorem rule41_real_form_excludedF (E : Ext ℝ) : ExcludedIsolatedF (Interp.rea
 theorem rule41_real_form_substF (E : Ext ℝ) : AntiderivSubstHoldsF (Interp.real.withExt E) (PowerExt.realWith E) "x" rule41_real_form.conditions
     (away rule41_real_form.body [(.app1 .cot (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))]) rule41_real_form.result rule41_real_form.integrals rule41_real_form.substs := by
   have L := Laws.realWith E
-  refine L.subst_value openMaps_real (L.bases_away _ _ _) _ (by rfl) (by decide) fun env hc t h0 hz => ?_
+  refine L.subst_value_near openMaps_real (L.bases_away _ _ _) _ (by rfl) (by decide) fun env hc t h0 hz => ?_
   simp only [List.map_cons, List.map_nil, List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true] at hz ⊢
   slope_values [rule41_real_form] at hc h0 hz ⊢
   simp only [withExt_abs, withExt_abs_defined, true_and, and_true, realWith_pow_eq, realWith_powDefined_iff] at hc h0 hz ⊢
@@ -213,7 +213,7 @@ theorem rule49_real_form_excludedF (E : Ext ℝ) : ExcludedIsolatedF (Interp.rea
 theorem rule49_real_form_substF (E : Ext ℝ) : AntiderivSubstHoldsF (Interp.real.withExt E) (PowerExt.realWith E) "x" rule49_real_form.conditions
     (away rule49_real_form.body [(.app1 .cot (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))]) rule49_real_form.result rule49_real_form.integrals rule49_real_form.substs := by
   have L := Laws.realWith E
-  refine L.subst_value openMaps_real (L.bases_away _ _ _) _ (by rfl) (by decide) fun env hc t h0 hz => ?_
+  refine L.subst_value_near openMaps_real (L.bases_away _ _ _) _ (by rfl) (by decide) fun env hc t h0 hz => ?_
   simp only [List.map_cons, List.map_nil, List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true] at hz ⊢
   slope_values [rule49_real_form] at hc h0 hz ⊢
   simp only [withExt_abs, withExt_abs_defined, true_and, and_true, realWith_pow_eq, realWith_powDefined_iff] at hc h0 hz ⊢

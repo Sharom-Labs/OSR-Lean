@@ -11,7 +11,7 @@ public import OSR.Toolkit.RealRootSigns
 /-!
 # Substitutions with a factor whose value is constant near each point
 
-`Laws.subst_value` is `Laws.slope_subst` for a factor that is known to be constant near each point,
+`Laws.subst_value_near` is `Laws.slope_subst` for a factor that is known to be constant near each point,
 such as one with absolute values, instead of one with a logarithmic derivative that is zero.
 -/
 
@@ -20,7 +20,7 @@ namespace OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
 /-- **A substitution with a factor that is constant near each point.** -/
-theorem Laws.subst_value {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P)
+theorem Laws.subst_value_near {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P)
     (hM : OpenMaps 𝕜) {cs : List Cond} {F F' C H g : Expr} {n : String} {zs : List (Expr × Expr)}
     (hB : Bases I P cs F F' zs) (g' : Expr) (hg : derivE "x" [] g = some g')
     (hn : (decide (n ≠ "x") && holeFree [n] C) = true)

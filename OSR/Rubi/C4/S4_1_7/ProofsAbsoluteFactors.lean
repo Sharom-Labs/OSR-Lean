@@ -22,7 +22,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 theorem rule29_real_form_v2fractional_real : CRule.HoldsFX rule29_real_form.heads rule29_real_form .real := by
   refine ⟨by simp [Supported, rule29_real_form.heads], fun E _ => ?_⟩
   have L := Laws.realWith E
-  refine L.subst_value openMaps_real (zs := []) (fun _ _ _ h => ⟨h, rfl, by simp⟩) _ (by rfl) (by decide) fun env hc t h0 hz => ?_
+  refine L.subst_value_near openMaps_real (zs := []) (fun _ _ _ h => ⟨h, rfl, by simp⟩) _ (by rfl) (by decide) fun env hc t h0 hz => ?_
   simp only [List.map_cons, List.map_nil, List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true] at hz ⊢
   slope_values [rule29_real_form] at hc h0 hz ⊢
   simp only [withExt_abs, withExt_abs_defined, true_and, and_true, realWith_pow_eq, realWith_powDefined_iff] at hc h0 hz ⊢
