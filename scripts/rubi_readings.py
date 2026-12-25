@@ -478,7 +478,9 @@ class Readings(Shapes):
             power = ["Power", self.x, r]
             self.result(lambda z: r if z == t else z)
             self.cs = [c for c in self.cs if c not in (["IGtQ", r, 0], ["GtQ", r, 0])] + [["IGtQ", r, 0]]
-            self.result(lambda z: p if z == ["Multiply", p, ["Power", power, -1]] else z)
+            quotient = "\u0006"
+            self.R = rewrite(self.R, lambda z: quotient if z == ["Multiply", p, ["Power", power, -1]] else z)
+            self.R = replace(replace(self.R, p, ["Multiply", power, p]), quotient, p)
             keep, self.cs = self.cs, []
             stated = self.R
             self.bind(p, "\u0005")

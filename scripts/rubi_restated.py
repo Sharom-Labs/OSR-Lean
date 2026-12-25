@@ -91,8 +91,11 @@ def _powers(first: int, base: str) -> dict:
         f"1.4.1 #{first}": (f"u_*({base})^n", cs, f"Int[u*({base})^n, x]", why),
         f"1.4.1 #{first + 1}": (f"u_*(({base})^n)^p", cs + ["FreeQ[p, x]", "IntegerQ[p]"],
                                 f"Int[u*({base})^(n*p), x]", why),
-        f"1.4.1 #{first + 2}": (f"u_*(({base})^n)^p", cs + ["FreeQ[p, x]", "Not[IntegerQ[p]]"],
-                                f"(({base})^n)^p/({base})^(n*p)*Int[u*({base})^(n*p), x]", why)}
+        # No test of n, p, or a is needed; for b = 0 the base would be a constant, perhaps on the branch cut.
+        f"1.4.1 #{first + 2}": (f"u_*(({base})^n)^p", ["FreeQ[{a, b, n, p}, x]", "NeQ[b, 0]"],
+                                f"(({base})^n)^p/({base})^(n*p)*Int[u*({base})^(n*p), x]",
+                                why.replace("for all nonzero a and b free of x and all integers n > 1",
+                                            "for all a, b, n, and p free of x with b not 0"))}
 
 
 _DERIVATIVE = (
