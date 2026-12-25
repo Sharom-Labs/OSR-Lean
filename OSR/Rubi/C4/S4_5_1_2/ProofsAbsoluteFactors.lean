@@ -50,7 +50,7 @@ theorem rule20_real_form_substF (E : Ext ℝ) : AntiderivSubstHoldsF (Interp.rea
   have c0' : (Interp.real.withExt E).cos (e + f * t) ≠ 0 := by
     intro h
     simp [h] at hz
-  obtain ⟨θ, θ2, hθ⟩ := abs_near (w := fun x => (Interp.real.withExt E).cos (e + f * x) * ((Interp.real.withExt E).sin (e + f * x))⁻¹) (cC.mul (cS.inv₀ s0')) (mul_ne_zero c0' (inv_ne_zero s0'))
+  obtain ⟨θ, θ2, hθ⟩ := abs_eq_near (w := fun x => (Interp.real.withExt E).cos (e + f * x) * ((Interp.real.withExt E).sin (e + f * x))⁻¹) (cC.mul (cS.inv₀ s0')) (mul_ne_zero c0' (inv_ne_zero s0'))
   refine ⟨-1 * a ^ 2 * d * (f * √|a ^ 2| * θ)⁻¹, ((cS.eventually_ne s0').and ((cC.eventually_ne c0').and hθ)).mono fun x ⟨s0, c0, _, e2⟩ hF hz => ?_⟩
   have q := L.fn.sq (e + f * x)
   have g1 := FnDeriv.csc L.fn (L.fn.csc_of _ s0) rfl
@@ -137,7 +137,7 @@ theorem rule41_real_form_substF (E : Ext ℝ) : AntiderivSubstHoldsF (Interp.rea
   have c0' : (Interp.real.withExt E).cos (e + f * t) ≠ 0 := by
     intro h
     simp [h] at hz
-  obtain ⟨θ, θ2, hθ⟩ := abs_near (w := fun x => (Interp.real.withExt E).cos (e + f * x) * ((Interp.real.withExt E).sin (e + f * x))⁻¹) (cC.mul (cS.inv₀ s0')) (mul_ne_zero c0' (inv_ne_zero s0'))
+  obtain ⟨θ, θ2, hθ⟩ := abs_eq_near (w := fun x => (Interp.real.withExt E).cos (e + f * x) * ((Interp.real.withExt E).sin (e + f * x))⁻¹) (cC.mul (cS.inv₀ s0')) (mul_ne_zero c0' (inv_ne_zero s0'))
   refine ⟨-1 * a ^ 2 * d * (f * √|a ^ 2| * θ)⁻¹, ((cS.eventually_ne s0').and ((cC.eventually_ne c0').and hθ)).mono fun x ⟨s0, c0, _, e2⟩ hF hz => ?_⟩
   have q := L.fn.sq (e + f * x)
   have g1 := FnDeriv.csc L.fn (L.fn.csc_of _ s0) rfl
@@ -228,7 +228,7 @@ theorem rule49_real_form_substF (E : Ext ℝ) : AntiderivSubstHoldsF (Interp.rea
   have c0' : (Interp.real.withExt E).cos (e + f * t) ≠ 0 := by
     intro h
     simp [h] at hz
-  obtain ⟨θ, θ2, hθ⟩ := abs_near (w := fun x => (Interp.real.withExt E).cos (e + f * x) * ((Interp.real.withExt E).sin (e + f * x))⁻¹) (cC.mul (cS.inv₀ s0')) (mul_ne_zero c0' (inv_ne_zero s0'))
+  obtain ⟨θ, θ2, hθ⟩ := abs_eq_near (w := fun x => (Interp.real.withExt E).cos (e + f * x) * ((Interp.real.withExt E).sin (e + f * x))⁻¹) (cC.mul (cS.inv₀ s0')) (mul_ne_zero c0' (inv_ne_zero s0'))
   refine ⟨-1 * (f * √|1| * θ)⁻¹, ((cS.eventually_ne s0').and ((cC.eventually_ne c0').and hθ)).mono fun x ⟨s0, c0, _, e2⟩ hF hz => ?_⟩
   have q := L.fn.sq (e + f * x)
   have g1 := FnDeriv.csc L.fn (L.fn.csc_of _ s0) rfl

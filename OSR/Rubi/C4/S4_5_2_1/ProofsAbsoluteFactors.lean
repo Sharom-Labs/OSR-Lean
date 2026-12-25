@@ -44,7 +44,7 @@ theorem rule10_real_form_v2fractional_real : CRule.HoldsFX rule10_real_form.head
     refine mul_ne_zero h1 h2 ?_
     field_simp
     grind
-  obtain ⟨θ, θ2, hθ⟩ := abs_near (w := fun x => (Interp.real.withExt E).cos (e + f * x) * ((Interp.real.withExt E).sin (e + f * x))⁻¹) (cC.mul (cS.inv₀ s0')) (mul_ne_zero c0' (inv_ne_zero s0'))
+  obtain ⟨θ, θ2, hθ⟩ := abs_eq_near (w := fun x => (Interp.real.withExt E).cos (e + f * x) * ((Interp.real.withExt E).sin (e + f * x))⁻¹) (cC.mul (cS.inv₀ s0')) (mul_ne_zero c0' (inv_ne_zero s0'))
   refine ⟨-1 * |a * c| * (f * √|a * c| * θ)⁻¹, ((cS.eventually_ne s0').and ((cC.eventually_ne c0').and hθ)).mono fun x ⟨s0, c0, _, e2⟩ hF => ?_⟩
   have q := L.fn.sq (e + f * x)
   have g1 := FnDeriv.csc L.fn (L.fn.csc_of _ s0) rfl
