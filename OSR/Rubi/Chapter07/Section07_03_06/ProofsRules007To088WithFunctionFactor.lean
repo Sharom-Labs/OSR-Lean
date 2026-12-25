@@ -75,6 +75,27 @@ theorem rubi07_03_06Rule046FunctionTimesExpOfArccothOfLinearRewritingFunctionFac
   holdsForAllExponentsWithHeads_complex_of_constant_factor (u := "u") (by decide) {}
       (holdsForAllExponentsWithHeads_complex_of_holds_f (by decide) rubi07_03_06Rule046FunctionTimesExpOfArccothOfLinearRewriting_holds_complex)
 
+/-- Multiplying by an arbitrary function does not change the disjoint real domains of the two inverse hyperbolic tangents. -/
+theorem rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCutsFunctionFactor_no_common_real_domain :
+    rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCutsFunctionFactor.NoCommonRealDomain rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCutsFunctionFactor.heads := by
+  refine CalculusRule.noCommonRealDomain_of_not_resultAndIntegrandsDefinedAt fun E _ env _ v hF hO => ?_
+  obtain ⟨w, hw, -, hI⟩ := hO
+  have hI := hI _ (List.mem_singleton_self _)
+  have ha : w "a" = env "a" := by rw [hw "a" (by simp [rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCutsFunctionFactor])]; simp [rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCutsFunctionFactor]
+  have hx : w "x" = v := by rw [hw "x" (by simp [rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCutsFunctionFactor])]; simp [rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCutsFunctionFactor]
+  simp only [rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCutsFunctionFactor, List.lookup] at hF hI
+  simp only [DefinedWithPowers, evalWithPowers, ha, hx, ↓evalWithPowers_pow_neg_one, ↓definedWithPowers_pow_neg_one_iff] at hF hI
+  simp [FieldInterpretation.real, FieldInterpretation.withHeadInterpretation] at hF hI
+  have hF := hF.2
+  have hI := hI.2
+  have h3 : env "a" * v ≠ 0 := mul_ne_zero hF.1.1 hF.1.2
+  rw [← mul_inv_rev] at hF
+  generalize env "a" * v = z at *
+  have h1 : z ^ 2 < 1 := by nlinarith [hI.1, hI.2]
+  have h2 : (z⁻¹) ^ 2 < 1 := by nlinarith [hF.2.1, hF.2.2]
+  have h4 : z ^ 2 * (z⁻¹) ^ 2 = 1 := by field_simp
+  nlinarith [sq_nonneg z, sq_nonneg z⁻¹]
+
 theorem rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCutsFunctionFactor_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads
     rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCutsFunctionFactor.heads rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCutsFunctionFactor .complex :=
   holdsForAllExponentsWithHeads_complex_of_constant_factor (u := "u") (by decide) {} rubi07_03_06Rule047FunctionTimesExpOfArccothRewritingAwayFromBranchCuts_holds_complex
@@ -86,6 +107,28 @@ theorem rubi07_03_06Rule066FunctionTimesBinomialPowerTimesExpOfArccothRewritingF
 theorem rubi07_03_06Rule066FunctionTimesBinomialPowerTimesExpOfArccothRewritingFunctionFactor_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule066FunctionTimesBinomialPowerTimesExpOfArccothRewritingFunctionFactor.heads
     rubi07_03_06Rule066FunctionTimesBinomialPowerTimesExpOfArccothRewritingFunctionFactor .complex :=
   holdsForAllExponentsWithHeads_complex_of_constant_factor (u := "u") (by decide) {} rubi07_03_06Rule066FunctionTimesBinomialPowerTimesExpOfArccothRewriting_holds_complex
+
+/-- Multiplying by an arbitrary function does not change the disjoint real domains of the two inverse hyperbolic tangents. -/
+theorem rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewritingFunctionFactor_no_common_real_domain :
+    rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewritingFunctionFactor.NoCommonRealDomain rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewritingFunctionFactor.heads := by
+  refine CalculusRule.noCommonRealDomain_of_not_resultAndIntegrandsDefinedAt fun E _ env _ v hF hO => ?_
+  obtain ⟨w, hw, -, hI⟩ := hO
+  have hI := hI _ (List.mem_singleton_self _)
+  have ha : w "a" = env "a" := by rw [hw "a" (by simp [rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewritingFunctionFactor, rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewriting])]; simp [rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewritingFunctionFactor, rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewriting]
+  have hb : w "b" = env "b" := by rw [hw "b" (by simp [rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewritingFunctionFactor, rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewriting])]; simp [rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewritingFunctionFactor, rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewriting]
+  have hc : w "c" = env "c" := by rw [hw "c" (by simp [rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewritingFunctionFactor, rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewriting])]; simp [rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewritingFunctionFactor, rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewriting]
+  have hx : w "x" = v := by rw [hw "x" (by simp [rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewritingFunctionFactor, rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewriting])]; simp [rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewritingFunctionFactor, rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewriting]
+  simp only [rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewritingFunctionFactor, rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewriting, List.lookup] at hF hI
+  simp only [DefinedWithPowers, evalWithPowers, ha, hb, hc, hx, ↓evalWithPowers_pow_neg_one, ↓definedWithPowers_pow_neg_one_iff] at hF hI
+  simp [FieldInterpretation.real, FieldInterpretation.withHeadInterpretation, -mul_inv_rev] at hF hI
+  have hF := hF.2
+  have hI := hI.2
+  have h3 : env "c" * (env "a" + env "b" * v) ≠ 0 := mul_ne_zero hF.1.1 hF.1.2
+  generalize env "c" * (env "a" + env "b" * v) = z at *
+  have h1 : z ^ 2 < 1 := by nlinarith [hI.1, hI.2]
+  have h2 : (z⁻¹) ^ 2 < 1 := by nlinarith [hF.2.1, hF.2.2]
+  have h4 : z ^ 2 * (z⁻¹) ^ 2 = 1 := by field_simp
+  nlinarith [sq_nonneg z, sq_nonneg z⁻¹]
 
 theorem rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewritingFunctionFactor_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewritingFunctionFactor.heads
     rubi07_03_06Rule082FunctionTimesExpOfArccothOfLinearRewritingFunctionFactor .complex :=
