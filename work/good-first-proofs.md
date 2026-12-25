@@ -471,6 +471,22 @@ conditions: {FreeQ[{a, b, d, e, f, m, n, p}, x], Not[IntegerQ[m]], IntegersQ[n, 
 result:     Star[Power[d, Multiply[n, p]], Int[Multiply[Power[Multiply[d, Csc[Add[e, Multiply[f, x]]]], Add[m, Multiply[-1, n, p]]], Power[Add[b, Multiply[a, Power[Csc[Add[e, Multiply[f, x]]], n]]], p]], x]]
 ```
 
+## [C1.S1_1_3_7.Proofs4](units/C1.S1_1_3_7.Proofs4.md)
+
+### 1.1.3.7 #8 `rule8` (easy)
+
+- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
+- Theorems to add: `rule8_v2_real`, `rule8_v2_complex` (or `_v2fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
+- Exponents: no symbolic exponent: a `_v2_` proof is complete.
+- Closest proved rule: 1.1.3.7 #14, `OSR.Rubi.S1_1_3_7.rule14_v2fractional_real` in `OSR.Rubi.C1.S1_1_3_7.ProofsPolynomialCoefficients` (similarity 0.7).
+- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.
+
+```
+pattern:    Int[Multiply[P4_, Power[Power[Add[a_, Multiply[b., Power[x_, 4]]], Multiply[3, Power[2, -1]]], -1]], x_symbol]
+conditions: {FreeQ[{a, b}, x], PolyQ[P4, x, 4], EqQ[Coeff[P4, x, 2], 0]}
+result:     With[{Set[d, Coeff[P4, x, 0]], Set[e, Coeff[P4, x, 1]], Set[f, Coeff[P4, x, 3]], Set[g, Coeff[P4, x, 4]]}, Condition[Multiply[-1, Add[Multiply[a, f], Multiply[2, a, g, x], Multiply[-1, b, e, Power[x, 2]]], Power[Multiply[2, a, b, Sqrt[Add[a, Multiply[b, Power[x, 4]]]]], -1]], EqQ[Add[Multiply[b, d], Multiply[a, g]], 0]]]
+```
+
 ## [C4.S4_1_0_1.Proofs1](units/C4.S4_1_0_1.Proofs1.md)
 
 ### 4.1.0.1 #11 `rule11` (easy)
@@ -536,22 +552,6 @@ result:     Star[Multiply[Sqrt[Sin[Add[Multiply[2, e], Multiply[2, f, x]]]], Pow
 pattern:    Int[Multiply[sec[Add[e., Multiply[f., x_]]], Power[Sqrt[Multiply[b., tan[Add[e., Multiply[f., x_]]]]], -1]], x_symbol]
 conditions: {FreeQ[{b, e, f}, x]}
 result:     Star[Multiply[Sqrt[Sin[Add[e, Multiply[f, x]]]], Power[Multiply[Sqrt[Cos[Add[e, Multiply[f, x]]]], Sqrt[Multiply[b, Tan[Add[e, Multiply[f, x]]]]]], -1]], Int[Multiply[1, Power[Multiply[Sqrt[Cos[Add[e, Multiply[f, x]]]], Sqrt[Sin[Add[e, Multiply[f, x]]]]], -1]], x]]
-```
-
-## [C1.S1_1_3_7.Proofs4](units/C1.S1_1_3_7.Proofs4.md)
-
-### 1.1.3.7 #8 `rule8` (easy)
-
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rule8_v2_real`, `rule8_v2_complex` (or `_v2fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
-- Exponents: no symbolic exponent: a `_v2_` proof is complete.
-- Closest proved rule: 1.1.3.7 #24, `OSR.Rubi.S1_1_3_7.rule24_v2fractional_real` in `OSR.Rubi.C1.S1_1_3_7.Proofs4` (similarity 0.62).
-- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.
-
-```
-pattern:    Int[Multiply[P4_, Power[Power[Add[a_, Multiply[b., Power[x_, 4]]], Multiply[3, Power[2, -1]]], -1]], x_symbol]
-conditions: {FreeQ[{a, b}, x], PolyQ[P4, x, 4], EqQ[Coeff[P4, x, 2], 0]}
-result:     With[{Set[d, Coeff[P4, x, 0]], Set[e, Coeff[P4, x, 1]], Set[f, Coeff[P4, x, 3]], Set[g, Coeff[P4, x, 4]]}, Condition[Multiply[-1, Add[Multiply[a, f], Multiply[2, a, g, x], Multiply[-1, b, e, Power[x, 2]]], Power[Multiply[2, a, b, Sqrt[Add[a, Multiply[b, Power[x, 4]]]]], -1]], EqQ[Add[Multiply[b, d], Multiply[a, g]], 0]]]
 ```
 
 ## [C7.S7_3_3List.ProofsLocallyConstantFactor](units/C7.S7_3_3List.ProofsLocallyConstantFactor.md)
@@ -653,6 +653,22 @@ result:     Star[Multiply[2, Power[d, -1]], Subst[Int[Cos[Multiply[f, Power[x, 2
 pattern:    Int[Multiply[Sqrt[Add[a_, Multiply[b., csc[Add[e., Multiply[f., x_]]]]]], Power[Sqrt[Multiply[d., csc[Add[e., Multiply[f., x_]]]]], -1]], x_symbol]
 conditions: {FreeQ[{a, b, d, e, f}, x], NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]}
 result:     Star[Multiply[Sqrt[Add[a, Multiply[b, Csc[Add[e, Multiply[f, x]]]]]], Power[Multiply[Sqrt[Multiply[d, Csc[Add[e, Multiply[f, x]]]]], Sqrt[Add[b, Multiply[a, Sin[Add[e, Multiply[f, x]]]]]]], -1]], Int[Sqrt[Add[b, Multiply[a, Sin[Add[e, Multiply[f, x]]]]]], x]]
+```
+
+## [C1.S1_1_3_8.Proofs3](units/C1.S1_1_3_8.Proofs3.md)
+
+### 1.1.3.8 #11 `rule11` (easy)
+
+- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
+- Theorems to add: `rule11_v2_real`, `rule11_v2_complex` (or `_v2fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
+- Exponents: no symbolic exponent: a `_v2_` proof is complete.
+- Closest proved rule: 1.1.3.7 #14, `OSR.Rubi.S1_1_3_7.rule14_v2fractional_real` in `OSR.Rubi.C1.S1_1_3_7.ProofsPolynomialCoefficients` (similarity 0.67).
+- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.
+
+```
+pattern:    Int[Multiply[Power[x_, 2], P4_, Power[Power[Add[a_, Multiply[b., Power[x_, 4]]], Multiply[3, Power[2, -1]]], -1]], x_symbol]
+conditions: {FreeQ[{a, b}, x], PolyQ[P4, x, 4], EqQ[Coeff[P4, x, 2], 0], EqQ[Coeff[P4, x, 3], 0]}
+result:     With[{Set[e, Coeff[P4, x, 0]], Set[f, Coeff[P4, x, 1]], Set[h, Coeff[P4, x, 4]]}, Condition[Multiply[-1, Add[f, Multiply[-1, 2, h, Power[x, 3]]], Power[Multiply[2, b, Sqrt[Add[a, Multiply[b, Power[x, 4]]]]], -1]], EqQ[Add[Multiply[b, e], Multiply[-1, 3, a, h]], 0]]]
 ```
 
 ## [C4.S4_5_1_2.Proofs3](units/C4.S4_5_1_2.Proofs3.md)
