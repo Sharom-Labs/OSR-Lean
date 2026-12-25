@@ -28,15 +28,17 @@ def rule17 : CRule where
   integrals := [("I1", (.app2 .mul (.int 1) (.pow (.fn "Qn" (.args [(.var "x")])) (.int (-1)))))]
   conditions := [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Pm" (.args [(.var "x")]))]) (.args []),
     .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Qn" (.args [(.var "x")]))]) (.args []),
-    .eq (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pm" (.args [(.var "x")]))]) (.args [])) (.app2 .add (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Qn" (.args [(.var "x")]))]) (.args [])) (.app2 .mul (.int (-1)) (.int 1))),
-    .pred ⟨"osr1", "identity"⟩ "x" (.args [(.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.app2 .add (.fn "Pm" (.args [(.var "x")])) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "Pm" (.args [(.var "x")]))]) (.args [(.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pm" (.args [(.var "x")]))]) (.args []))]))) (.pow (.app2 .mul (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Qn" (.args [(.var "x")]))]) (.args [])) (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "Qn" (.args [(.var "x")]))]) (.args [(.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Qn" (.args [(.var "x")]))]) (.args []))]))) (.int (-1)))) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "Qn" (.args [(.var "x")]))]) (.args [(.var "x")]))))]) (.args [(.var "x")])), (.int 0)]) (.args []),
-    .ne (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "Pm" (.args [(.var "x")]))]) (.args [(.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pm" (.args [(.var "x")]))]) (.args []))])) (.int 0)]
+    .pred ⟨"osr1", "constant"⟩ "x" (.args [(.app2 .add (.fn "Pm" (.args [(.var "x")])) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "Pm" (.args [(.var "x")]))]) (.args [(.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pm" (.args [(.var "x")]))]) (.args []))]))) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "Qn" (.args [(.var "x")]))]) (.args [(.var "x")]))) (.pow (.app2 .mul (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Qn" (.args [(.var "x")]))]) (.args [])) (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "Qn" (.args [(.var "x")]))]) (.args [(.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Qn" (.args [(.var "x")]))]) (.args []))]))) (.int (-1)))))]) (.args []),
+    .ne (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Qn" (.args [(.var "x")]))]) (.args [])) (.int 0),
+    .ne (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "Qn" (.args [(.var "x")]))]) (.args [(.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Qn" (.args [(.var "x")]))]) (.args []))])) (.int 0),
+    .defined (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "Pm" (.args [(.var "x")]))]) (.args [(.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pm" (.args [(.var "x")]))]) (.args []))]))]
+  offCutComplex := [(.fn "Qn" (.args [(.var "x")]))]
   priority := 203132
   description := "RUBI 1.3.4 #17"
   provenance := migratedList "rubi:1 Algebraic functions/1.3 Polynomial products/1.3.4 P(x) Q(x)^p:17" "1 Algebraic functions/1.3 Polynomial products/1.3.4 P(x) Q(x)^p.m#17"
 
 /-- The heads `rule17` uses, with their registered meanings. -/
-noncomputable def rule17.heads : List OSR.HeadSem := [OSR.Heads.polyQ, OSR.Heads.coefficient, OSR.Heads.exponent, OSR.Heads.identity, OSR.Heads.derivative]
+noncomputable def rule17.heads : List OSR.HeadSem := [OSR.Heads.polyQ, OSR.Heads.coefficient, OSR.Heads.exponent, OSR.Heads.constant, OSR.Heads.derivative]
 
 /-- RUBI 1.3.4 #18 -/
 def rule18 : CRule where
@@ -69,8 +71,10 @@ def rule19 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .add (.app2 .mul (.app2 .mul (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Qn" (.args [(.var "x")]))]) (.args [])) (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "Qn" (.args [(.var "x")]))]) (.args [(.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Qn" (.args [(.var "x")]))]) (.args []))]))) (.fn "Pm" (.args [(.var "x")]))) (.app2 .mul (.app2 .mul (.int (-1)) (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "Pm" (.args [(.var "x")]))]) (.args [(.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pm" (.args [(.var "x")]))]) (.args []))]))) (.bind ⟨"calculus1", "diff"⟩ "x" (.args [(.fn "Qn" (.args [(.var "x")]))]) (.args [(.var "x")])))) (.pow (.fn "Qn" (.args [(.var "x")])) (.int (-1)))))]
   conditions := [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Pm" (.args [(.var "x")]))]) (.args []),
     .pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Qn" (.args [(.var "x")]))]) (.args []),
-    .eq (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pm" (.args [(.var "x")]))]) (.args [])) (.app2 .add (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Qn" (.args [(.var "x")]))]) (.args [])) (.app2 .mul (.int (-1)) (.int 1))),
-    .ne (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "Pm" (.args [(.var "x")]))]) (.args [(.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pm" (.args [(.var "x")]))]) (.args []))])) (.int 0)]
+    .ne (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Qn" (.args [(.var "x")]))]) (.args [])) (.int 0),
+    .ne (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "Qn" (.args [(.var "x")]))]) (.args [(.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Qn" (.args [(.var "x")]))]) (.args []))])) (.int 0),
+    .defined (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "Pm" (.args [(.var "x")]))]) (.args [(.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pm" (.args [(.var "x")]))]) (.args []))]))]
+  offCutComplex := [(.fn "Qn" (.args [(.var "x")]))]
   priority := 203134
   description := "RUBI 1.3.4 #19"
   provenance := migratedList "rubi:1 Algebraic functions/1.3 Polynomial products/1.3.4 P(x) Q(x)^p:19" "1 Algebraic functions/1.3 Polynomial products/1.3.4 P(x) Q(x)^p.m#19"

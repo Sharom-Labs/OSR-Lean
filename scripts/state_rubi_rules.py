@@ -716,8 +716,20 @@ _LOG_RESULT_CUTS = [
         f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:33"]),
     (["Multiply[k[a, b, c], Add[a, Multiply[b, Atanh[Power[Multiply[c, x], -1]]]]]"], [
         f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:34"]),
+    (["Qn[x]"], [
+        "rubi:1 Algebraic functions/1.3 Polynomial products/1.3.4 P(x) Q(x)^p:17"]),
+    (["Qn[x]"], [
+        "rubi:1 Algebraic functions/1.3 Polynomial products/1.3.4 P(x) Q(x)^p:19"]),
+    (["Add[Add[a, Multiply[b, x]], Multiply[c, Power[x, 2]]]"], [
+        "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.5 P(x) (a+b x^n+c x^(2 n))^p:15"]),
 ]
 BRANCH_CUTS = {
+    "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.5 P(x) (a+b x^n+c x^(2 n))^p:16": (
+        [], ["Add[1, Multiply[-1, Power[Multiply[Add[b, Multiply[2, c, x]], Power[Multiply[2, Sqrt[c], Sqrt[Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]]]], -1]], 2]]]"],
+        "the result contains arctanh(z), which has no value where 1 - z^2 is a negative real number or 0, although the integrand has a "
+        "value there.", ""),
+    "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.5 P(x) (a+b x^n+c x^(2 n))^p:17": (
+        [], ["Add[1, Power[Multiply[Add[b, Multiply[2, c, x]], Power[Multiply[2, Sqrt[Multiply[-1, c]], Sqrt[Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]]]], -1]], 2]]"], _ARCTAN_CUT),
     **{rule: ([], cuts, _LOG_RESULT) for cuts, rules in _LOG_RESULT_CUTS for rule in rules},
     **{f"rubi:{_1131}:{n}": ([], _cubic("s[b, a]", "r[b, a]", g), _CUBIC, _NO_ROOT) for n, g in ((57, ""), (58, "-1, "))},
     **{f"rubi:{_1137}:{n}": ([], _cubic("s[d, c]", f"Multiply[s[d, c], Multiply[Add[1, {_signed(g, 'Rt[3, 2]')}], d, Power[c, -1]]]", h),
@@ -1261,6 +1273,7 @@ BRANCH_CUTS = {
             (12, ["x", "Add[a, Multiply[b, Power[x, Add[n, Multiply[-1, j]]]]]"]),
         )),
         ("rubi:1 Algebraic functions/1.3 Polynomial products/1.3.3 P(x)^p", _NO_POWER, (
+            (15, ["x", "Px[x]"]),
             (16, ["x", "Add[a, Multiply[b, Power[x, Add[s, Multiply[-1, r]]]]]"]),
         )),
         ("rubi:3 Logarithms/3.1.2 (d x)^m (a+b log(c x^n))^p", _NO_POWER, (
@@ -1288,6 +1301,12 @@ BRANCH_CUTS = {
             (86, ["Add[v0, Multiply[v1, x]]"]),
             (60, ["x"]),
             (61, ["x"]),
+        )),
+        ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.8 P(x) (c x)^m (a+b x^n)^p", _NO_POWER, (
+            (28, ["x"]),
+        )),
+        ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.6 P(x) (d x)^m (a+b x^n+c x^(2 n))^p", _NO_POWER, (
+            (25, ["x"]),
         )),
         ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q", _NO_POWER, (
             (68, ["Add[v0, Multiply[v1, x]]"]),
@@ -1416,7 +1435,17 @@ BRANCH_CUTS = {
             (15, ["Add[Multiply[a1, a2], Multiply[Multiply[b1, b2], Power[x, Multiply[2, n]]]]"]),
         )),
         ("rubi:1 Algebraic functions/1.3 Polynomial products/1.3.1 u (a+b x+c x^2+d x^3)^p", _NO_POWER, (
+            (7, ["Add[Coeff[Px, x, 2], Multiply[Coeff[Px, x, 3], x]]", "Add[Coeff[Px, x, 1], Multiply[Coeff[Px, x, 3], Power[x, 2]]]"]),
+            (10, ["Add[Add[Add[Power[Coeff[Px, x, 2], 3], Multiply[Multiply[Multiply[Multiply[-1, 4], Coeff[Px, x, 1]], Coeff[Px, x, 2]], Coeff[Px, x, 3]]], Multiply[Multiply[9, Coeff[Px, x, 0]], Power[Coeff[Px, x, 3], 2]]], Multiply[Multiply[Coeff[Px, x, 3], Add[Power[Coeff[Px, x, 2], 2], Multiply[Multiply[Multiply[-1, 3], Coeff[Px, x, 1]], Coeff[Px, x, 3]]]], x]]", "Add[Add[Multiply[Coeff[Px, x, 1], Coeff[Px, x, 2]], Multiply[Multiply[Multiply[-1, 9], Coeff[Px, x, 0]], Coeff[Px, x, 3]]], Multiply[Multiply[2, Add[Power[Coeff[Px, x, 2], 2], Multiply[Multiply[Multiply[-1, 3], Coeff[Px, x, 1]], Coeff[Px, x, 3]]]], x]]"]),
+            (1, ["x", "Add[Add[Coeff[Px, x, 1], Multiply[Coeff[Px, x, 2], x]], Multiply[Coeff[Px, x, 3], Power[x, 2]]]"]),
             (19, ["Add[Add[Add[Power[c, 3], Multiply[Multiply[Multiply[Multiply[-1, 4], b], c], d]], Multiply[Multiply[9, a], Power[d, 2]]], Multiply[Multiply[d, Add[Power[c, 2], Multiply[Multiply[Multiply[-1, 3], b], d]]], x]]", "Add[Add[Multiply[b, c], Multiply[Multiply[Multiply[-1, 9], a], d]], Multiply[Multiply[2, Add[Power[c, 2], Multiply[Multiply[Multiply[-1, 3], b], d]]], x]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.3 Polynomial products/1.3.2 u (a+b x+c x^2+d x^3+e x^4)^p", _NO_POWER, (
+            (1, ["x", "Add[Add[Add[Coeff[Px, x, 1], Multiply[Coeff[Px, x, 2], x]], Multiply[Coeff[Px, x, 3], Power[x, 2]]], Multiply[Coeff[Px, x, 4], Power[x, 3]]]"]),
+        )),
+        ("rubi:1 Algebraic functions/1.4 Miscellaneous/1.4.1 Algebraic function simplification", _NO_POWER, (
+            (70, ["Add[a, Multiply[b, x]]"]),
+            (123, ["Add[a, Multiply[b, Power[x, 2]]]"]),
         )),
         ("rubi:4 Trig functions/4.1 Sine/4.1.0.1 (a sin)^m (b trg)^n", _NO_POWER, (
             (11, ["Sin[Add[Multiply[2, e], Multiply[Multiply[2, f], x]]]"]),
@@ -2872,7 +2901,7 @@ def cnf(constraints, st: CondState):
             return []  # a guard: read as satisfied, whatever its polarity
         if h == "AboveQ":  # PosQ[u] is AboveQ[u, 0], NegQ[u] is AboveQ[0, u]
             st.undecided.append(["PosQ" if a[1] == 0 else "NegQ", *a])
-        if st.v2 and h in rubi_readings.PREDICATES and not neg:
+        if st.v2 and (h == "ConstQ" or h in rubi_readings.PREDICATES) and not neg:
             return [[c]]
         if st.v2 and h in ("PolyQ", "PolynomialQ"):
             if neg:
