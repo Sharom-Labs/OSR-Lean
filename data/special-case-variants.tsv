@@ -56,3 +56,5 @@ integration.rubi_1_3_3_r9_varying	b^2 = 4 a c
 integration.rubi_1_3_3_r10_varying	a = 0
 integration.rubi_1_3_3_r14_varying	b^2 = 4 a c
 integration.rubi_1_3_3_r15_varying	a = 0
+integration.release4173_1_2_1_2_r78_positive	m an integer
+integration.release4173_1_2_1_2_r78_off_cut	m an integer
