@@ -195,6 +195,21 @@ def refuse(what: str, reason: str) -> None:
     say(f"{what}: refused, with reused parts and in full")
 
 
+def check_other_store() -> None:
+    """With `OSR_EXPORT_STORE`, the usual store is neither used nor changed."""
+    before = INDEX.read_bytes()
+    os.environ["OSR_EXPORT_STORE"] = str(COPY / "store")
+    log = must(export("other"), "an export with another store")
+    must(run("uv", "run", "-q", "--script", "scripts/validate.py", "schemas/ruleset.schema.json",
+             "other/integration.osr.json"), "validation with another store")
+    del os.environ["OSR_EXPORT_STORE"]
+    if f"writing {len(SECTIONS)} rules" not in log or INDEX.read_bytes() != before or differences(COPY / "reused", COPY / "other"):
+        sys.exit(f"FAILED: the export with another store used or changed the usual one\n{log}")
+    if not (COPY / "store/validated.json").exists():
+        sys.exit("FAILED: validate.py doesn't use the other store")
+    say("another store: a full export, and the usual store is as it was")
+
+
 def check_comparison() -> None:
     """`--compare` accepts the good parts, and finds a stored part that is wrong although its key and its hash fit."""
     must(export("reused", "--compare"), "--compare")
@@ -255,6 +270,7 @@ def main(argv: list[str]) -> int:
     say("built")
     must(export("full", "--full"), "the first export")
     compare("nothing changed", set())
+    check_other_store()
     check_comparison()
     check_validation()
 

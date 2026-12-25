@@ -7,7 +7,7 @@ import OSRExport.Request
 Run with `just export`: `scripts/export.py` finds out which parts of the export have to be written, replaces the
 first line by the modules they need, and sets
 
-* `OSR_EXPORT_REQUEST` — the parts to write (`OSRExport/Request.lean`);
+* `OSR_OUT_DIR` — the folder with `request`, the parts to write (`OSRExport/Request.lean`); they go there as well;
 * `OSR_SOURCE_DIGEST` — what to write as the digest of the sources: a mark that `scripts/export_parts.py` replaces
   when it puts the parts together.
 

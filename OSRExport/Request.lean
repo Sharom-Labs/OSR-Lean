@@ -43,7 +43,7 @@ def runRequest (evalRule : Name → MetaM Rule) (evalBRule : Name → MetaM Logi
   let get (v : String) : MetaM String := do
     let some x ← IO.getEnv v | throwError "{v} is not set"
     return x
-  let lines := OSRText.tableRows (← IO.FS.readFile (← get "OSR_EXPORT_REQUEST"))
+  let lines := OSRText.tableRows (← IO.FS.readFile s!"{← get "OSR_OUT_DIR"}/request")
   let build : BuildInfo :=
     { leanToolchain := (← IO.FS.readFile "lean-toolchain").replace "\n" "",
       mathlibRevision := ← mathlibRevision, sourceDigest := ← get "OSR_SOURCE_DIGEST" }
