@@ -1,5 +1,5 @@
 {
- "commit": "932c8ea7",
+ "commit": "06e09c50",
  "units": {
   "Chapter01.Section01_01_01_02.ProofsReductions": {
    "unit": "Chapter01.Section01_01_01_02.ProofsReductions",
@@ -1484,56 +1484,6 @@
     "hard": 3
    }
   },
-  "Chapter01.Section01_01_02_03.ProofsRules055To056": {
-   "unit": "Chapter01.Section01_01_02_03.ProofsRules055To056",
-   "path": "OSR/Rubi/Chapter01/Section01_01_02_03/ProofsRules055To056.lean",
-   "section": "1.1.2.3",
-   "title": "(a+b x^2)^p (c+d x^2)^q",
-   "chapter": 1,
-   "provisional": false,
-   "items": [
-    {
-     "rule": "1.1.2.3 #55",
-     "numbering": "release",
-     "id": "integration.rubi01_01_02_03Rule055SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewriting",
-     "declaration": "OSR.Rubi.rubi01_01_02_03Rule055SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewriting",
-     "theorems": [
-      "OSR.Rubi.rubi01_01_02_03Rule055SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewriting_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_01_02_03Rule055SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewriting_holds_complex",
-      "OSR.Rubi.rubi01_01_02_03Rule055SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewriting_not_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_01_02_03Rule055SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewriting_not_holds_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Sqrt[Add[a_, Multiply[b., Power[x_, 2]]]], Power[Sqrt[Add[c_, Multiply[d., Power[x_, 2]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d}, x], NegQ[Multiply[d, Power[c, -1]]], Not[GtQ[c, 0]]}",
-     "result": "Star[Multiply[Sqrt[Add[1, Multiply[d, Power[c, -1], Power[x, 2]]]], Power[Sqrt[Add[c, Multiply[d, Power[x, 2]]]], -1]], Int[Multiply[Sqrt[Add[a, Multiply[b, Power[x, 2]]]], Power[Sqrt[Add[1, Multiply[d, Power[c, -1], Power[x, 2]]]], -1]], x]]",
-     "exponents": "no symbolic exponent: a v1 proof is complete",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.",
-     "difficulty": "easy",
-     "score": 1.42,
-     "similar": {
-      "rule": "1.1.2.3 #55",
-      "theorem": "OSR.Rubi.rubi01_01_02_03Rule055SqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingCorrected_holds_real",
-      "module": "OSR.Rubi.Chapter01.Section01_01_02_03.ProofsRules016To055",
-      "similarity": 1.0
-     }
-    }
-   ],
-   "claimed_by": "",
-   "counts": {
-    "easy": 1
-   }
-  },
   "Chapter01.Section01_01_02_04.ProofsRules001To025OfXPowerAndTwoQuadraticBinomialPowers": {
    "unit": "Chapter01.Section01_01_02_04.ProofsRules001To025OfXPowerAndTwoQuadraticBinomialPowers",
    "path": "OSR/Rubi/Chapter01/Section01_01_02_04/ProofsRules001To025OfXPowerAndTwoQuadraticBinomialPowers.lean",
@@ -1843,78 +1793,6 @@
    "provisional": false,
    "items": [
     {
-     "rule": "1.1.2.7 #60",
-     "numbering": "release",
-     "id": "integration.rubi01_01_02_07Rule060SqrtLinearOverSqrtQuadraticBinomialRewriting",
-     "declaration": "OSR.Rubi.rubi01_01_02_07Rule060SqrtLinearOverSqrtQuadraticBinomialRewriting",
-     "theorems": [
-      "OSR.Rubi.rubi01_01_02_07Rule060SqrtLinearOverSqrtQuadraticBinomialRewriting_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_01_02_07Rule060SqrtLinearOverSqrtQuadraticBinomialRewriting_holds_complex",
-      "OSR.Rubi.rubi01_01_02_07Rule060SqrtLinearOverSqrtQuadraticBinomialRewriting_not_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_01_02_07Rule060SqrtLinearOverSqrtQuadraticBinomialRewriting_not_holds_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Sqrt[Add[c_, Multiply[d., x_]]], Power[Sqrt[Add[a_, Multiply[b., Power[x_, 2]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d}, x], NegQ[Multiply[b, Power[a, -1]]], Not[GtQ[a, 0]]}",
-     "result": "Star[Multiply[Sqrt[Add[1, Multiply[b, Power[x, 2], Power[a, -1]]]], Power[Sqrt[Add[a, Multiply[b, Power[x, 2]]]], -1]], Int[Multiply[Sqrt[Add[c, Multiply[d, x]]], Power[Sqrt[Add[1, Multiply[b, Power[x, 2], Power[a, -1]]]], -1]], x]]",
-     "exponents": "no symbolic exponent: a v1 proof is complete",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.",
-     "difficulty": "easy",
-     "score": 1.25,
-     "similar": {
-      "rule": "1.1.2.7 #60",
-      "theorem": "OSR.Rubi.rubi01_01_02_07Rule060SqrtLinearOverSqrtQuadraticBinomialRewritingCorrected_holds_real",
-      "module": "OSR.Rubi.Chapter01.Section01_01_02_07.ProofsRules003To063ByRewriting",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "1.1.2.7 #63",
-     "numbering": "release",
-     "id": "integration.rubi01_01_02_07Rule063OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialRewriting",
-     "declaration": "OSR.Rubi.rubi01_01_02_07Rule063OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialRewriting",
-     "theorems": [
-      "OSR.Rubi.rubi01_01_02_07Rule063OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialRewriting_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_01_02_07Rule063OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialRewriting_holds_complex",
-      "OSR.Rubi.rubi01_01_02_07Rule063OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialRewriting_not_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_01_02_07Rule063OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialRewriting_not_holds_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[1, Power[Multiply[Sqrt[Add[c_, Multiply[d., x_]]], Sqrt[Add[a_, Multiply[b., Power[x_, 2]]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d}, x], NegQ[Multiply[b, Power[a, -1]]], Not[GtQ[a, 0]]}",
-     "result": "Star[Multiply[Sqrt[Add[1, Multiply[b, Power[x, 2], Power[a, -1]]]], Power[Sqrt[Add[a, Multiply[b, Power[x, 2]]]], -1]], Int[Multiply[1, Power[Multiply[Sqrt[Add[c, Multiply[d, x]]], Sqrt[Add[1, Multiply[b, Power[x, 2], Power[a, -1]]]]], -1]], x]]",
-     "exponents": "no symbolic exponent: a v1 proof is complete",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.",
-     "difficulty": "easy",
-     "score": 1.42,
-     "similar": {
-      "rule": "1.1.2.7 #63",
-      "theorem": "OSR.Rubi.rubi01_01_02_07Rule063OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialRewritingCorrected_holds_real",
-      "module": "OSR.Rubi.Chapter01.Section01_01_02_07.ProofsRules003To063ByRewriting",
-      "similarity": 1.0
-     }
-    },
-    {
      "rule": "1.1.2.7 #52",
      "numbering": "release",
      "id": "integration.rubi01_01_02_07Rule052OneOverProductOfLinearAndCubeRootOfQuadraticBinomialClosedForm",
@@ -1958,7 +1836,6 @@
    ],
    "claimed_by": "",
    "counts": {
-    "easy": 2,
     "hard": 1
    }
   },
@@ -2072,92 +1949,6 @@
     "hard": 1
    }
   },
-  "Chapter01.Section01_01_02_08.ProofsRules105To126OfLinearPower": {
-   "unit": "Chapter01.Section01_01_02_08.ProofsRules105To126OfLinearPower",
-   "path": "OSR/Rubi/Chapter01/Section01_01_02_08/ProofsRules105To126OfLinearPower.lean",
-   "section": "1.1.2.8",
-   "title": "(e x)^m (c+d x)^n (a+b x^2)^p",
-   "chapter": 1,
-   "provisional": false,
-   "items": [
-    {
-     "rule": "1.1.2.8 #121",
-     "numbering": "release",
-     "id": "integration.rubi01_01_02_08Rule121OneOverProductOfXAndSqrtLinearAndSqrtQuadraticBinomialRewriting",
-     "declaration": "OSR.Rubi.rubi01_01_02_08Rule121OneOverProductOfXAndSqrtLinearAndSqrtQuadraticBinomialRewriting",
-     "theorems": [
-      "OSR.Rubi.rubi01_01_02_08Rule121OneOverProductOfXAndSqrtLinearAndSqrtQuadraticBinomialRewriting_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_01_02_08Rule121OneOverProductOfXAndSqrtLinearAndSqrtQuadraticBinomialRewriting_holds_complex",
-      "OSR.Rubi.rubi01_01_02_08Rule121OneOverProductOfXAndSqrtLinearAndSqrtQuadraticBinomialRewriting_not_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_01_02_08Rule121OneOverProductOfXAndSqrtLinearAndSqrtQuadraticBinomialRewriting_not_holds_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[1, Power[Multiply[x_, Sqrt[Add[c_, Multiply[d., x_]]], Sqrt[Add[a_, Multiply[b., Power[x_, 2]]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d}, x], NegQ[Multiply[b, Power[a, -1]]], Not[GtQ[a, 0]]}",
-     "result": "Star[Multiply[Sqrt[Add[1, Multiply[b, Power[x, 2], Power[a, -1]]]], Power[Sqrt[Add[a, Multiply[b, Power[x, 2]]]], -1]], Int[Multiply[1, Power[Multiply[x, Sqrt[Add[c, Multiply[d, x]]], Sqrt[Add[1, Multiply[b, Power[x, 2], Power[a, -1]]]]], -1]], x]]",
-     "exponents": "no symbolic exponent: a v1 proof is complete",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.",
-     "difficulty": "easy",
-     "score": 1.5,
-     "similar": {
-      "rule": "1.1.2.8 #121",
-      "theorem": "OSR.Rubi.rubi01_01_02_08Rule121OneOverProductOfXAndSqrtLinearAndSqrtQuadraticBinomialRewritingCorrected_holds_real",
-      "module": "OSR.Rubi.Chapter01.Section01_01_02_08.ProofsRules048To121OfXPowerAndQuadraticBinomialPowerByRewriting",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "1.1.2.8 #107",
-     "numbering": "release",
-     "id": "integration.rubi01_01_02_08Rule107OneOverProductOfSqrtXAndLinearAndSqrtQuadraticBinomialRewriting",
-     "declaration": "OSR.Rubi.rubi01_01_02_08Rule107OneOverProductOfSqrtXAndLinearAndSqrtQuadraticBinomialRewriting",
-     "theorems": [
-      "OSR.Rubi.rubi01_01_02_08Rule107OneOverProductOfSqrtXAndLinearAndSqrtQuadraticBinomialRewriting_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_01_02_08Rule107OneOverProductOfSqrtXAndLinearAndSqrtQuadraticBinomialRewriting_holds_complex",
-      "OSR.Rubi.rubi01_01_02_08Rule107OneOverProductOfSqrtXAndLinearAndSqrtQuadraticBinomialRewriting_not_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_01_02_08Rule107OneOverProductOfSqrtXAndLinearAndSqrtQuadraticBinomialRewriting_not_holds_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[1, Power[Multiply[Sqrt[Multiply[e., x_]], Add[c_, Multiply[d., x_]], Sqrt[Add[a_, Multiply[b., Power[x_, 2]]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e}, x], GtQ[a, 0]}",
-     "result": "Star[Multiply[1, Power[Sqrt[a], -1]], Int[Multiply[1, Power[Multiply[Sqrt[Multiply[e, x]], Add[c, Multiply[d, x]], Sqrt[Add[1, Multiply[-1, Rt[Multiply[-1, b, Power[a, -1]], 2], x]]], Sqrt[Add[1, Multiply[Rt[Multiply[-1, b, Power[a, -1]], 2], x]]]], -1]], x]]",
-     "exponents": "no symbolic exponent: a v1 proof is complete",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.",
-     "difficulty": "easy",
-     "score": 1.67,
-     "similar": {
-      "rule": "1.1.2.8 #107",
-      "theorem": "OSR.Rubi.rubi01_01_02_08Rule107OneOverProductOfSqrtXAndLinearAndSqrtQuadraticBinomialRewritingNondegenerate_holds_real",
-      "module": "OSR.Rubi.Chapter01.Section01_01_02_08.ProofsRules048To121OfXPowerAndQuadraticBinomialPowerByRewriting",
-      "similarity": 1.0
-     }
-    }
-   ],
-   "claimed_by": "",
-   "counts": {
-    "easy": 2
-   }
-  },
   "Chapter01.Section01_01_02_09.ProofsRule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedForm": {
    "unit": "Chapter01.Section01_01_02_09.ProofsRule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedForm",
    "path": "OSR/Rubi/Chapter01/Section01_01_02_09/ProofsRule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedForm.lean",
@@ -2208,56 +1999,6 @@
    "claimed_by": "",
    "counts": {
     "hard": 1
-   }
-  },
-  "Chapter01.Section01_01_02_09.ProofsRules085To101ByRewriting": {
-   "unit": "Chapter01.Section01_01_02_09.ProofsRules085To101ByRewriting",
-   "path": "OSR/Rubi/Chapter01/Section01_01_02_09/ProofsRules085To101ByRewriting.lean",
-   "section": "1.1.2.9",
-   "title": "(c+d x)^m (e+f x)^n (a+b x^2)^p",
-   "chapter": 1,
-   "provisional": false,
-   "items": [
-    {
-     "rule": "1.1.2.9 #101",
-     "numbering": "release",
-     "id": "integration.rubi01_01_02_09Rule101OneOverProductOfSqrtLinearAndLinearAndSqrtQuadraticBinomialRewriting",
-     "declaration": "OSR.Rubi.rubi01_01_02_09Rule101OneOverProductOfSqrtLinearAndLinearAndSqrtQuadraticBinomialRewriting",
-     "theorems": [
-      "OSR.Rubi.rubi01_01_02_09Rule101OneOverProductOfSqrtLinearAndLinearAndSqrtQuadraticBinomialRewriting_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_01_02_09Rule101OneOverProductOfSqrtLinearAndLinearAndSqrtQuadraticBinomialRewriting_holds_complex",
-      "OSR.Rubi.rubi01_01_02_09Rule101OneOverProductOfSqrtLinearAndLinearAndSqrtQuadraticBinomialRewriting_not_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_01_02_09Rule101OneOverProductOfSqrtLinearAndLinearAndSqrtQuadraticBinomialRewriting_not_holds_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[1, Power[Multiply[Sqrt[Add[c., Multiply[d., x_]]], Add[e., Multiply[f., x_]], Sqrt[Add[a_, Multiply[b., Power[x_, 2]]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, f}, x], NegQ[Multiply[b, Power[a, -1]]], Not[GtQ[a, 0]]}",
-     "result": "With[{Set[q, Rt[Multiply[-1, b, Power[a, -1]], 2]]}, Star[Multiply[Sqrt[Add[1, Multiply[b, Power[x, 2], Power[a, -1]]]], Power[Sqrt[Add[a, Multiply[b, Power[x, 2]]]], -1]], Int[Multiply[1, Power[Multiply[Add[e, Multiply[f, x]], Sqrt[Add[c, Multiply[d, x]]], Sqrt[Add[1, Multiply[-1, q, x]]], Sqrt[Add[1, Multiply[q, x]]]], -1]], x]]]",
-     "exponents": "no symbolic exponent: a v1 proof is complete",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.",
-     "difficulty": "medium",
-     "score": 3.0,
-     "similar": {
-      "rule": "1.1.2.9 #101",
-      "theorem": "OSR.Rubi.rubi01_01_02_09Rule101OneOverProductOfSqrtLinearAndLinearAndSqrtQuadraticBinomialRewritingCorrected_holds_real",
-      "module": "OSR.Rubi.Chapter01.Section01_01_02_09.ProofsRule101OneOverProductOfSqrtLinearAndLinearAndSqrtQuadraticBinomialRewriting",
-      "similarity": 1.0
-     }
-    }
-   ],
-   "claimed_by": "",
-   "counts": {
-    "medium": 1
    }
   },
   "Chapter01.Section01_01_02_11.ProofsRule003XPowerTimesPolynomialTimesQuadraticBinomialPowerUnevaluated": {
@@ -3170,56 +2911,6 @@
    "claimed_by": "",
    "counts": {
     "medium": 1
-   }
-  },
-  "Chapter01.Section01_01_03_04.ProofsRules017To045OfXPowerAndTwoBinomialPowersByReduction": {
-   "unit": "Chapter01.Section01_01_03_04.ProofsRules017To045OfXPowerAndTwoBinomialPowersByReduction",
-   "path": "OSR/Rubi/Chapter01/Section01_01_03_04/ProofsRules017To045OfXPowerAndTwoBinomialPowersByReduction.lean",
-   "section": "1.1.3.4",
-   "title": "(e x)^m (a+b x^n)^p (c+d x^n)^q",
-   "chapter": 1,
-   "provisional": false,
-   "items": [
-    {
-     "rule": "1.1.3.4 #2",
-     "numbering": "release",
-     "id": "integration.rubi01_01_03_04Rule002TwoXPowersTimesBinomialPowerRewriting",
-     "declaration": "OSR.Rubi.rubi01_01_03_04Rule002TwoXPowersTimesBinomialPowerRewriting",
-     "theorems": [
-      "OSR.Rubi.rubi01_01_03_04Rule002TwoXPowersTimesBinomialPowerRewriting_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_01_03_04Rule002TwoXPowersTimesBinomialPowerRewriting_holds_complex",
-      "OSR.Rubi.rubi01_01_03_04Rule002TwoXPowersTimesBinomialPowerRewriting_not_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_01_03_04Rule002TwoXPowersTimesBinomialPowerRewriting_not_holds_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Multiply[e., x_], m.], Power[Multiply[b., Power[x_, n.]], p_], Power[Add[c_, Multiply[d., Power[x_, n_]]], q.]], x_symbol]",
-     "conditions": "{FreeQ[{b, c, d, e, m, n, p, q}, x], Or[IntegerQ[m], GtQ[e, 0]], Not[IntegerQ[Simplify[Multiply[Add[m, 1], Power[n, -1]]]]]}",
-     "result": "Star[Multiply[Power[e, m], Power[b, IntPart[p]], Power[Multiply[b, Power[x, n]], FracPart[p]], Power[Power[x, Multiply[n, FracPart[p]]], -1]], Int[Multiply[Power[x, Add[m, Multiply[n, p]]], Power[Add[c, Multiply[d, Power[x, n]]], q]], x]]",
-     "exponents": "symbolic exponent (m, n, p, q): fully proved only with a proof for all exponents and the rule's heads",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.",
-     "difficulty": "easy",
-     "score": 1.17,
-     "similar": {
-      "rule": "1.1.3.4 #2",
-      "theorem": "OSR.Rubi.rubi01_01_03_04Rule002TwoXPowersTimesBinomialPowerRewritingCorrected_holds_real",
-      "module": "OSR.Rubi.Chapter01.Section01_01_03_04.ProofsAbsoluteValues",
-      "similarity": 1.0
-     }
-    }
-   ],
-   "claimed_by": "",
-   "counts": {
-    "easy": 1
    }
   },
   "Chapter01.Section01_01_03_04.ProofsRules041To048ByExpansion": {
@@ -4530,49 +4221,12 @@
       "module": "OSR.Rubi.Chapter01.Section01_02_01_02.ProofsRules001To025AndVersion4_16Rule067OfLinearPowerAndQuadraticPower",
       "similarity": 1.0
      }
-    },
-    {
-     "rule": "1.2.1.2 #19",
-     "numbering": "release",
-     "id": "integration.rubi01_02_01_02Rule019LinearPowerOverSqrtQuadraticRewriting",
-     "declaration": "OSR.Rubi.rubi01_02_01_02Rule019LinearPowerOverSqrtQuadraticRewriting",
-     "theorems": [
-      "OSR.Rubi.rubi01_02_01_02Rule019LinearPowerOverSqrtQuadraticRewriting_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_02_01_02Rule019LinearPowerOverSqrtQuadraticRewriting_holds_complex",
-      "OSR.Rubi.rubi01_02_01_02Rule019LinearPowerOverSqrtQuadraticRewriting_not_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_02_01_02Rule019LinearPowerOverSqrtQuadraticRewriting_not_holds_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Add[d_, Multiply[e., x_]], m_], Power[Sqrt[Add[a., Multiply[b., x_], Multiply[c., Power[x_, 2]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e}, x], EqQ[Add[Multiply[2, c, d], Multiply[-1, b, e]], 0], EqQ[Power[m, 2], Multiply[1, Power[4, -1]]]}",
-     "result": "Star[Multiply[Sqrt[Multiply[-1, c, Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]], Power[Add[Power[b, 2], Multiply[-1, 4, a, c]], -1]]], Power[Sqrt[Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]]], -1]], Int[Multiply[Power[Add[d, Multiply[e, x]], m], Power[Sqrt[Add[Multiply[-1, a, c, Power[Add[Power[b, 2], Multiply[-1, 4, a, c]], -1]], Multiply[-1, b, c, x, Power[Add[Power[b, 2], Multiply[-1, 4, a, c]], -1]], Multiply[-1, Power[c, 2], Power[x, 2], Power[Add[Power[b, 2], Multiply[-1, 4, a, c]], -1]]]], -1]], x]]",
-     "exponents": "symbolic exponent (m): fully proved only under fractional_powers/1",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.",
-     "difficulty": "hard",
-     "score": 6.17,
-     "similar": {
-      "rule": "1.2.1.2 #19",
-      "theorem": "OSR.Rubi.rubi01_02_01_02Rule019LinearPowerOverSqrtQuadraticRewritingNondegenerate_holds_real",
-      "module": "OSR.Rubi.Chapter01.Section01_02_01_02.ProofsRules019To079AndVersion4_16Rule064OfSqrtQuadraticAndLinearPowerByRewriting",
-      "similarity": 1.0
-     }
     }
    ],
    "claimed_by": "",
    "counts": {
     "easy": 1,
-    "medium": 2,
-    "hard": 1
+    "medium": 2
    }
   },
   "Chapter01.Section01_02_01_02.ProofsRules020To074AndVersion4_16Rules065To116OfLinearPowerAndQuadraticPowerByReduction": {
@@ -4894,42 +4548,6 @@
      }
     },
     {
-     "rule": "1.2.1.2 #64",
-     "numbering": "4.16.1",
-     "id": "integration.rubi01_02_01_02Version4_16Rule064LinearPowerOverSqrtQuadraticRewriting",
-     "declaration": "OSR.Rubi.rubi01_02_01_02Version4_16Rule064LinearPowerOverSqrtQuadraticRewriting",
-     "theorems": [
-      "OSR.Rubi.rubi01_02_01_02Version4_16Rule064LinearPowerOverSqrtQuadraticRewriting_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_02_01_02Version4_16Rule064LinearPowerOverSqrtQuadraticRewriting_holds_complex",
-      "OSR.Rubi.rubi01_02_01_02Version4_16Rule064LinearPowerOverSqrtQuadraticRewriting_not_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_02_01_02Version4_16Rule064LinearPowerOverSqrtQuadraticRewriting_not_holds_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Add[d_, Multiply[e., x_]], m_], Power[Sqrt[Add[a., Multiply[b., x_], Multiply[c., Power[x_, 2]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e}, x], NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0], EqQ[Add[Multiply[2, c, d], Multiply[-1, b, e]], 0], EqQ[Power[m, 2], Multiply[1, Power[4, -1]]]}",
-     "result": "Multiply[Sqrt[Multiply[-1, c, Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]], Power[Add[Power[b, 2], Multiply[-1, 4, a, c]], -1]]], Power[Sqrt[Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]]], -1], Int[Multiply[Power[Add[d, Multiply[e, x]], m], Power[Sqrt[Add[Multiply[-1, a, c, Power[Add[Power[b, 2], Multiply[-1, 4, a, c]], -1]], Multiply[-1, b, c, x, Power[Add[Power[b, 2], Multiply[-1, 4, a, c]], -1]], Multiply[-1, Power[c, 2], Power[x, 2], Power[Add[Power[b, 2], Multiply[-1, 4, a, c]], -1]]]], -1]], x]]",
-     "exponents": "symbolic exponent (m): fully proved only under fractional_powers/1",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.",
-     "difficulty": "hard",
-     "score": 6.08,
-     "similar": {
-      "rule": "1.2.1.2 #64",
-      "theorem": "OSR.Rubi.rubi01_02_01_02Version4_16Rule064LinearPowerOverSqrtQuadraticRewritingNondegenerate_holds_real",
-      "module": "OSR.Rubi.Chapter01.Section01_02_01_02.ProofsRules019To079AndVersion4_16Rule064OfSqrtQuadraticAndLinearPowerByRewriting",
-      "similarity": 1.0
-     }
-    },
-    {
      "rule": "1.2.1.2 #68",
      "numbering": "4.16.1",
      "id": "integration.rubi01_02_01_02Version4_16Rule068OneOverProductOfLinearAndFourthRootOfQuadraticBinomialClosedForm",
@@ -4974,7 +4592,7 @@
    "claimed_by": "",
    "counts": {
     "medium": 2,
-    "hard": 2
+    "hard": 1
    }
   },
   "Chapter01.Section01_02_01_02.ProofsVersion4_16Rules078To097": {
@@ -5746,56 +5364,6 @@
    "claimed_by": "",
    "counts": {
     "easy": 2
-   }
-  },
-  "Chapter01.Section01_02_02_01.ProofsRule043QuarticTrinomialPowerRewriting": {
-   "unit": "Chapter01.Section01_02_02_01.ProofsRule043QuarticTrinomialPowerRewriting",
-   "path": "OSR/Rubi/Chapter01/Section01_02_02_01/ProofsRule043QuarticTrinomialPowerRewriting.lean",
-   "section": "1.2.2.1",
-   "title": "(a+b x^2+c x^4)^p",
-   "chapter": 1,
-   "provisional": false,
-   "items": [
-    {
-     "rule": "1.2.2.1 #43",
-     "numbering": "release",
-     "id": "integration.rubi01_02_02_01Rule043QuarticTrinomialPowerRewriting",
-     "declaration": "OSR.Rubi.rubi01_02_02_01Rule043QuarticTrinomialPowerRewriting",
-     "theorems": [
-      "OSR.Rubi.rubi01_02_02_01Rule043QuarticTrinomialPowerRewriting_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_02_02_01Rule043QuarticTrinomialPowerRewriting_holds_complex",
-      "OSR.Rubi.rubi01_02_02_01Rule043QuarticTrinomialPowerRewriting_not_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_02_02_01Rule043QuarticTrinomialPowerRewriting_not_holds_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Power[Add[a_, Multiply[b., Power[x_, 2]], Multiply[c., Power[x_, 4]]], p_], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, p}, x], NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]}",
-     "result": "With[{Set[q, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]}, Star[Multiply[Power[a, IntPart[p]], Power[Add[a, Multiply[b, Power[x, 2]], Multiply[c, Power[x, 4]]], FracPart[p]], Power[Multiply[Power[Add[1, Multiply[2, c, Power[x, 2], Power[Add[b, q], -1]]], FracPart[p]], Power[Add[1, Multiply[2, c, Power[x, 2], Power[Add[b, Multiply[-1, q]], -1]]], FracPart[p]]], -1]], Int[Multiply[Power[Add[1, Multiply[2, c, Power[x, 2], Power[Add[b, q], -1]]], p], Power[Add[1, Multiply[2, c, Power[x, 2], Power[Add[b, Multiply[-1, q]], -1]]], p]], x]]]",
-     "exponents": "symbolic exponent (p): fully proved only with a proof for all exponents and the rule's heads",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.",
-     "difficulty": "hard",
-     "score": 6.5,
-     "similar": {
-      "rule": "1.2.2.1 #43",
-      "theorem": "OSR.Rubi.rubi01_02_02_01Rule043QuarticTrinomialPowerRewritingCorrected_holds_real",
-      "module": "OSR.Rubi.Chapter01.Section01_02_02_01.ProofsRootFactors",
-      "similarity": 1.0
-     }
-    }
-   ],
-   "claimed_by": "",
-   "counts": {
-    "hard": 1
    }
   },
   "Chapter01.Section01_02_02_01.ProofsRules002To028ByRewriting": {
@@ -7645,92 +7213,6 @@
     "medium": 1
    }
   },
-  "Chapter01.Section01_02_03_04.ProofsRules025To093OfXPowerAndBinomialPower": {
-   "unit": "Chapter01.Section01_02_03_04.ProofsRules025To093OfXPowerAndBinomialPower",
-   "path": "OSR/Rubi/Chapter01/Section01_02_03_04/ProofsRules025To093OfXPowerAndBinomialPower.lean",
-   "section": "1.2.3.4",
-   "title": "(f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p",
-   "chapter": 1,
-   "provisional": false,
-   "items": [
-    {
-     "rule": "1.2.3.4 #4",
-     "numbering": "release",
-     "id": "integration.rubi01_02_03_04Rule004TwoXPowersTimesBinomialPowerRewriting",
-     "declaration": "OSR.Rubi.rubi01_02_03_04Rule004TwoXPowersTimesBinomialPowerRewriting",
-     "theorems": [
-      "OSR.Rubi.rubi01_02_03_04Rule004TwoXPowersTimesBinomialPowerRewriting_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_02_03_04Rule004TwoXPowersTimesBinomialPowerRewriting_holds_complex",
-      "OSR.Rubi.rubi01_02_03_04Rule004TwoXPowersTimesBinomialPowerRewriting_not_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_02_03_04Rule004TwoXPowersTimesBinomialPowerRewriting_not_holds_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Multiply[f., x_], m.], Power[Multiply[e., Power[x_, n_]], q_], Power[Add[a_, Multiply[c., Power[x_, n2.]]], p.]], x_symbol]",
-     "conditions": "{FreeQ[{a, c, e, f, m, n, p, q}, x], EqQ[n2, Multiply[2, n]], Or[IntegerQ[m], GtQ[f, 0]], Not[IntegerQ[Simplify[Multiply[Add[m, 1], Power[n, -1]]]]]}",
-     "result": "Star[Multiply[Power[f, m], Power[e, IntPart[q]], Power[Multiply[e, Power[x, n]], FracPart[q]], Power[Power[x, Multiply[n, FracPart[q]]], -1]], Int[Multiply[Power[x, Add[m, Multiply[n, q]]], Power[Add[a, Multiply[c, Power[x, Multiply[2, n]]]], p]], x]]",
-     "exponents": "symbolic exponent (m, n, n2, p, q): fully proved only with a proof for all exponents and the rule's heads",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.",
-     "difficulty": "easy",
-     "score": 1.33,
-     "similar": {
-      "rule": "1.2.3.4 #4",
-      "theorem": "OSR.Rubi.rubi01_02_03_04Rule004TwoXPowersTimesBinomialPowerRewritingCorrected_holds_real",
-      "module": "OSR.Rubi.Chapter01.Section01_02_03_04.ProofsAbsoluteValues",
-      "similarity": 1.0
-     }
-    },
-    {
-     "rule": "1.2.3.4 #3",
-     "numbering": "release",
-     "id": "integration.rubi01_02_03_04Rule003TwoXPowersTimesTrinomialPowerRewriting",
-     "declaration": "OSR.Rubi.rubi01_02_03_04Rule003TwoXPowersTimesTrinomialPowerRewriting",
-     "theorems": [
-      "OSR.Rubi.rubi01_02_03_04Rule003TwoXPowersTimesTrinomialPowerRewriting_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_02_03_04Rule003TwoXPowersTimesTrinomialPowerRewriting_holds_complex",
-      "OSR.Rubi.rubi01_02_03_04Rule003TwoXPowersTimesTrinomialPowerRewriting_not_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_02_03_04Rule003TwoXPowersTimesTrinomialPowerRewriting_not_holds_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Multiply[f., x_], m.], Power[Multiply[e., Power[x_, n_]], q_], Power[Add[a_, Multiply[b., Power[x_, n_]], Multiply[c., Power[x_, n2.]]], p.]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, e, f, m, n, p, q}, x], EqQ[n2, Multiply[2, n]], Or[IntegerQ[m], GtQ[f, 0]], Not[IntegerQ[Simplify[Multiply[Add[m, 1], Power[n, -1]]]]]}",
-     "result": "Star[Multiply[Power[f, m], Power[e, IntPart[q]], Power[Multiply[e, Power[x, n]], FracPart[q]], Power[Power[x, Multiply[n, FracPart[q]]], -1]], Int[Multiply[Power[x, Add[m, Multiply[n, q]]], Power[Add[a, Multiply[b, Power[x, n]], Multiply[c, Power[x, Multiply[2, n]]]], p]], x]]",
-     "exponents": "symbolic exponent (m, n, n2, p, q): fully proved only with a proof for all exponents and the rule's heads",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.",
-     "difficulty": "easy",
-     "score": 1.75,
-     "similar": {
-      "rule": "1.2.3.4 #3",
-      "theorem": "OSR.Rubi.rubi01_02_03_04Rule003TwoXPowersTimesTrinomialPowerRewritingCorrected_holds_real",
-      "module": "OSR.Rubi.Chapter01.Section01_02_03_04.ProofsAbsoluteValues",
-      "similarity": 1.0
-     }
-    }
-   ],
-   "claimed_by": "",
-   "counts": {
-    "easy": 2
-   }
-  },
   "Chapter01.Section01_02_04_02.ProofsRules001To021OfXPowerAndPowerOfXPowerSumByReduction": {
    "unit": "Chapter01.Section01_02_04_02.ProofsRules001To021OfXPowerAndPowerOfXPowerSumByReduction",
    "path": "OSR/Rubi/Chapter01/Section01_02_04_02/ProofsRules001To021OfXPowerAndPowerOfXPowerSumByReduction.lean",
@@ -7784,106 +7266,6 @@
    "claimed_by": "",
    "counts": {
     "medium": 1
-   }
-  },
-  "Chapter01.Section01_02_04_03.ProofsRules001To012OfPowerOfXPowerSumAndBinomial": {
-   "unit": "Chapter01.Section01_02_04_03.ProofsRules001To012OfPowerOfXPowerSumAndBinomial",
-   "path": "OSR/Rubi/Chapter01/Section01_02_04_03/ProofsRules001To012OfPowerOfXPowerSumAndBinomial.lean",
-   "section": "1.2.4.3",
-   "title": "(d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p",
-   "chapter": 1,
-   "provisional": false,
-   "items": [
-    {
-     "rule": "1.2.4.3 #5",
-     "numbering": "release",
-     "id": "integration.rubi01_02_04_03Rule005LinearOverSqrtQuarticRewriting",
-     "declaration": "OSR.Rubi.rubi01_02_04_03Rule005LinearOverSqrtQuarticRewriting",
-     "theorems": [
-      "OSR.Rubi.rubi01_02_04_03Rule005LinearOverSqrtQuarticRewriting_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_02_04_03Rule005LinearOverSqrtQuarticRewriting_holds_complex",
-      "OSR.Rubi.rubi01_02_04_03Rule005LinearOverSqrtQuarticRewriting_not_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_02_04_03Rule005LinearOverSqrtQuarticRewriting_not_holds_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Add[A_, Multiply[B., Power[x_, j.]]], Power[Sqrt[Add[Multiply[a., Power[x_, q.]], Multiply[b., Power[x_, n.]], Multiply[c., Power[x_, r.]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, A, B, n, q}, x], EqQ[j, Add[n, Multiply[-1, q]]], EqQ[r, Add[Multiply[2, n], Multiply[-1, q]]], PosQ[Add[n, Multiply[-1, q]]], EqQ[n, 3], EqQ[q, 2]}",
-     "result": "Star[Multiply[Power[x, Multiply[q, Power[2, -1]]], Sqrt[Add[a, Multiply[b, Power[x, Add[n, Multiply[-1, q]]]], Multiply[c, Power[x, Multiply[2, Add[n, Multiply[-1, q]]]]]]], Power[Sqrt[Add[Multiply[a, Power[x, q]], Multiply[b, Power[x, n]], Multiply[c, Power[x, Add[Multiply[2, n], Multiply[-1, q]]]]]], -1]], Int[Multiply[Add[A, Multiply[B, Power[x, Add[n, Multiply[-1, q]]]]], Power[Multiply[Power[x, Multiply[q, Power[2, -1]]], Sqrt[Add[a, Multiply[b, Power[x, Add[n, Multiply[-1, q]]]], Multiply[c, Power[x, Multiply[2, Add[n, Multiply[-1, q]]]]]]]], -1]], x]]",
-     "exponents": "symbolic exponent (j, r): fully proved only under fractional_powers/1",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.",
-     "difficulty": "hard",
-     "score": 6.17,
-     "similar": {
-      "rule": "1.2.4.3 #5",
-      "theorem": "OSR.Rubi.rubi01_02_04_03Rule005LinearOverSqrtQuarticRewritingCorrected_holds_real",
-      "module": "OSR.Rubi.Chapter01.Section01_02_04_03.ProofsMonomialRoots",
-      "similarity": 1.0
-     }
-    }
-   ],
-   "claimed_by": "",
-   "counts": {
-    "hard": 1
-   }
-  },
-  "Chapter01.Section01_02_04_04.ProofsRules001To018OfPowerOfXPowerSumAndXPowerByReduction": {
-   "unit": "Chapter01.Section01_02_04_04.ProofsRules001To018OfPowerOfXPowerSumAndXPowerByReduction",
-   "path": "OSR/Rubi/Chapter01/Section01_02_04_04/ProofsRules001To018OfPowerOfXPowerSumAndXPowerByReduction.lean",
-   "section": "1.2.4.4",
-   "title": "(f x)^m (d+e x^(n-q)) (a x^q+b x^n+c x^(2 n-q))^p",
-   "chapter": 1,
-   "provisional": false,
-   "items": [
-    {
-     "rule": "1.2.4.4 #14",
-     "numbering": "release",
-     "id": "integration.rubi01_02_04_04Rule014XPowerTimesQuadraticBinomialOverSqrtPolynomialRewriting",
-     "declaration": "OSR.Rubi.rubi01_02_04_04Rule014XPowerTimesQuadraticBinomialOverSqrtPolynomialRewriting",
-     "theorems": [
-      "OSR.Rubi.rubi01_02_04_04Rule014XPowerTimesQuadraticBinomialOverSqrtPolynomialRewriting_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_02_04_04Rule014XPowerTimesQuadraticBinomialOverSqrtPolynomialRewriting_holds_complex",
-      "OSR.Rubi.rubi01_02_04_04Rule014XPowerTimesQuadraticBinomialOverSqrtPolynomialRewriting_not_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_02_04_04Rule014XPowerTimesQuadraticBinomialOverSqrtPolynomialRewriting_not_holds_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[x_, m.], Add[A_, Multiply[B., Power[x_, j.]]], Power[Sqrt[Add[Multiply[a., Power[x_, q.]], Multiply[b., Power[x_, n.]], Multiply[c., Power[x_, r.]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, A, B, m, n, q}, x], EqQ[j, Add[n, Multiply[-1, q]]], EqQ[r, Add[Multiply[2, n], Multiply[-1, q]]], PosQ[Add[n, Multiply[-1, q]]], Or[EqQ[m, Multiply[1, Power[2, -1]]], EqQ[m, Multiply[-1, Power[2, -1]]]], EqQ[n, 3], EqQ[q, 1]}",
-     "result": "Star[Multiply[Power[x, Multiply[q, Power[2, -1]]], Sqrt[Add[a, Multiply[b, Power[x, Add[n, Multiply[-1, q]]]], Multiply[c, Power[x, Multiply[2, Add[n, Multiply[-1, q]]]]]]], Power[Sqrt[Add[Multiply[a, Power[x, q]], Multiply[b, Power[x, n]], Multiply[c, Power[x, Add[Multiply[2, n], Multiply[-1, q]]]]]], -1]], Int[Multiply[Power[x, Add[m, Multiply[-1, q, Power[2, -1]]]], Add[A, Multiply[B, Power[x, Add[n, Multiply[-1, q]]]]], Power[Sqrt[Add[a, Multiply[b, Power[x, Add[n, Multiply[-1, q]]]], Multiply[c, Power[x, Multiply[2, Add[n, Multiply[-1, q]]]]]]], -1]], x]]",
-     "exponents": "symbolic exponent (j, m, r): fully proved only under fractional_powers/1",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.",
-     "difficulty": "hard",
-     "score": 6.33,
-     "similar": {
-      "rule": "1.2.4.4 #14",
-      "theorem": "OSR.Rubi.rubi01_02_04_04Rule014XPowerTimesQuadraticBinomialOverSqrtPolynomialRewritingCorrected_holds_real",
-      "module": "OSR.Rubi.Chapter01.Section01_02_04_04.ProofsMonomialRoots",
-      "similarity": 1.0
-     }
-    }
-   ],
-   "claimed_by": "",
-   "counts": {
-    "hard": 1
    }
   },
   "Chapter01.Section01_03_01.ProofsRules002To018OfCubicPowerAndLinearPowerByRewriting": {
@@ -8962,42 +8344,6 @@
      }
     },
     {
-     "rule": "1.4.3 #31",
-     "numbering": "release",
-     "id": "integration.rubi01_04_03Rule031SqrtOfProductOfXAndSumOfXAndSqrtQuadraticBinomialOverProductOfXAndSqrtQuadraticBinomialRewriting",
-     "declaration": "OSR.Rubi.rubi01_04_03Rule031SqrtOfProductOfXAndSumOfXAndSqrtQuadraticBinomialOverProductOfXAndSqrtQuadraticBinomialRewriting",
-     "theorems": [
-      "OSR.Rubi.rubi01_04_03Rule031SqrtOfProductOfXAndSumOfXAndSqrtQuadraticBinomialOverProductOfXAndSqrtQuadraticBinomialRewriting_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_04_03Rule031SqrtOfProductOfXAndSumOfXAndSqrtQuadraticBinomialOverProductOfXAndSqrtQuadraticBinomialRewriting_holds_complex",
-      "OSR.Rubi.rubi01_04_03Rule031SqrtOfProductOfXAndSumOfXAndSqrtQuadraticBinomialOverProductOfXAndSqrtQuadraticBinomialRewriting_not_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_04_03Rule031SqrtOfProductOfXAndSumOfXAndSqrtQuadraticBinomialOverProductOfXAndSqrtQuadraticBinomialRewriting_not_holds_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Sqrt[Multiply[e., x_, Add[Multiply[a., x_], Multiply[b., Sqrt[Add[c_, Multiply[d., Power[x_, 2]]]]]]]], Power[Multiply[x_, Sqrt[Add[c_, Multiply[d., Power[x_, 2]]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e}, x], EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2], d]], 0], EqQ[Add[Multiply[Power[b, 2], c, e], a], 0]}",
-     "result": "Int[Multiply[Sqrt[Add[Multiply[a, e, Power[x, 2]], Multiply[b, e, x, Sqrt[Add[c, Multiply[d, Power[x, 2]]]]]]], Power[Multiply[x, Sqrt[Add[c, Multiply[d, Power[x, 2]]]]], -1]], x]",
-     "exponents": "no symbolic exponent: a v1 proof is complete",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "Same pattern, guards and result as integration.rubi01_04_03Rule031SqrtOfProductOfXAndSumOfXAndSqrtQuadraticBinomialOverProductOfXAndSqrtQuadraticBinomialRewritingCopyFrom01_03_03.",
-     "difficulty": "easy",
-     "score": 0.42,
-     "similar": {
-      "rule": "1.4.3 #31",
-      "theorem": "OSR.Rubi.rubi01_04_03Rule031SqrtOfProductOfXAndSumOfXAndSqrtQuadraticBinomialOverProductOfXAndSqrtQuadraticBinomialRewriting_holds_real_integer_exponents",
-      "module": "OSR.Rubi.Chapter01.Section01_04_03.ProofsRules029To053ByExpansion",
-      "similarity": 1.0
-     }
-    },
-    {
      "rule": "1.4.3 #30",
      "numbering": "release",
      "id": "integration.rubi01_04_03Rule030SqrtOfSumOfXPowerAndXOverProductOfXAndSqrtQuadraticBinomialSubstitution",
@@ -9236,7 +8582,7 @@
    ],
    "claimed_by": "",
    "counts": {
-    "easy": 2,
+    "easy": 1,
     "medium": 2,
     "hard": 4
    }

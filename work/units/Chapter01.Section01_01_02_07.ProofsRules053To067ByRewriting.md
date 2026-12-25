@@ -3,37 +3,7 @@
 File: `OSR/Rubi/Chapter01/Section01_01_02_07/ProofsRules053To067ByRewriting.lean`. Claimed by: nobody (open).
 Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn).
 
-3 open rules, easiest first.
-### 1.1.2.7 #60 `rubi01_01_02_07Rule060SqrtLinearOverSqrtQuadraticBinomialRewriting` (easy)
-
-- Open: ℂ; ℝ proved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi01_01_02_07Rule060SqrtLinearOverSqrtQuadraticBinomialRewriting_holds_complex_integer_exponents`, `rubi01_01_02_07Rule060SqrtLinearOverSqrtQuadraticBinomialRewriting_holds_complex` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
-- Exponents: no symbolic exponent: a v1 proof is complete.
-- Result has 1 residual integral(s).
-- Closest proved rule: 1.1.2.7 #60, `OSR.Rubi.rubi01_01_02_07Rule060SqrtLinearOverSqrtQuadraticBinomialRewritingCorrected_holds_real` in `OSR.Rubi.Chapter01.Section01_01_02_07.ProofsRules003To063ByRewriting` (similarity 1.0).
-- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
-
-```
-pattern:    Int[Multiply[Sqrt[Add[c_, Multiply[d., x_]]], Power[Sqrt[Add[a_, Multiply[b., Power[x_, 2]]]], -1]], x_symbol]
-conditions: {FreeQ[{a, b, c, d}, x], NegQ[Multiply[b, Power[a, -1]]], Not[GtQ[a, 0]]}
-result:     Star[Multiply[Sqrt[Add[1, Multiply[b, Power[x, 2], Power[a, -1]]]], Power[Sqrt[Add[a, Multiply[b, Power[x, 2]]]], -1]], Int[Multiply[Sqrt[Add[c, Multiply[d, x]]], Power[Sqrt[Add[1, Multiply[b, Power[x, 2], Power[a, -1]]]], -1]], x]]
-```
-
-### 1.1.2.7 #63 `rubi01_01_02_07Rule063OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialRewriting` (easy)
-
-- Open: ℂ; ℝ proved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi01_01_02_07Rule063OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialRewriting_holds_complex_integer_exponents`, `rubi01_01_02_07Rule063OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialRewriting_holds_complex` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
-- Exponents: no symbolic exponent: a v1 proof is complete.
-- Result has 1 residual integral(s).
-- Closest proved rule: 1.1.2.7 #63, `OSR.Rubi.rubi01_01_02_07Rule063OneOverProductOfSqrtLinearAndSqrtQuadraticBinomialRewritingCorrected_holds_real` in `OSR.Rubi.Chapter01.Section01_01_02_07.ProofsRules003To063ByRewriting` (similarity 1.0).
-- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
-
-```
-pattern:    Int[Multiply[1, Power[Multiply[Sqrt[Add[c_, Multiply[d., x_]]], Sqrt[Add[a_, Multiply[b., Power[x_, 2]]]]], -1]], x_symbol]
-conditions: {FreeQ[{a, b, c, d}, x], NegQ[Multiply[b, Power[a, -1]]], Not[GtQ[a, 0]]}
-result:     Star[Multiply[Sqrt[Add[1, Multiply[b, Power[x, 2], Power[a, -1]]]], Power[Sqrt[Add[a, Multiply[b, Power[x, 2]]]], -1]], Int[Multiply[1, Power[Multiply[Sqrt[Add[c, Multiply[d, x]]], Sqrt[Add[1, Multiply[b, Power[x, 2], Power[a, -1]]]]], -1]], x]]
-```
-
+1 open rules, easiest first.
 ### 1.1.2.7 #52 `rubi01_01_02_07Rule052OneOverProductOfLinearAndCubeRootOfQuadraticBinomialClosedForm` (hard)
 
 - Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
