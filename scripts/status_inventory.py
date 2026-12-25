@@ -540,7 +540,7 @@ def load_special_points(path: pathlib.Path = ROOT / "data" / "complex-special-po
 
 
 def excluded_points(rule: dict) -> str:
-    """`where c + d x ≠ 0` for a rule that leaves out points (written by scripts/Export.lean)."""
+    """`where c + d x ≠ 0` for a rule that leaves out points (written by OSRExport/CalculusText.lean)."""
     for f in rule.get("findings") or []:
         if m := re.match(r"excluded points: stated (where .*?);", f):
             return m[1]
@@ -549,7 +549,7 @@ def excluded_points(rule: dict) -> str:
 
 def branch_cuts(rule: dict, status: dict) -> str:
     """`where 1 - c x is not 0 or a negative real number` for a rule that leaves out a branch cut
-    (written by scripts/Export.lean), for each domain in which the rule is proved."""
+    (written by OSRExport/CalculusText.lean), for each domain in which the rule is proved."""
     out = []
     for f in rule.get("findings") or []:
         if (m := re.match(r"branch cut over ([RC]): stated (where .*?);", f)) and status[m[1]] in (

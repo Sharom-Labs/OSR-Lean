@@ -149,6 +149,8 @@ just export       # audit rule and termination proofs, write generated/
                   #   <set>.osr.json, <set>.report.{json,md}, registry.json,
                   #   conformance/<set>.cases.json for set in trigonometry,
                   #   algebra, logic, calculus, integration
+                  #   sections with nothing changed are reused; --full: none
+just export-check # export with reused sections and in full, require identical bytes
 just determinism  # export twice (compiled and interpreted), require identical bytes
 just validate     # validate against schemas/ruleset.schema.json
 ```

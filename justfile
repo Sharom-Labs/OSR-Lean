@@ -70,7 +70,8 @@ verify-changed base="sharom/main" *options:
 	python3 scripts/verify_changed.py {{base}} {{options}}
 
 # Audit every proof and export the interchange JSON: `just export [OUT]`, OUT
-# defaulting to `generated`.
+# defaulting to `generated`.  The parts of sections with nothing changed are reused
+# (scripts/export_parts.py); --full writes every part again.
 export *args:
 	python3 scripts/export.py {{args}}
 
@@ -78,9 +79,21 @@ export *args:
 # require byte-identical output.
 determinism:
 	rm -rf /tmp/osr-a /tmp/osr-b
-	just export /tmp/osr-a
+	just export /tmp/osr-a --full
 	just export /tmp/osr-b --interpreted
 	diff -r /tmp/osr-a /tmp/osr-b
+
+# Export with the stored parts and in full, and require byte-identical output.
+export-check:
+	rm -rf /tmp/osr-parts /tmp/osr-full
+	just export /tmp/osr-parts
+	just export /tmp/osr-full --full
+	diff -r /tmp/osr-parts /tmp/osr-full
+
+# Change a small copy of the library step by step (a proof, a condition, a note, ...), and require after every step that
+# the export with stored parts is the full export.  --whole does it with a copy of the whole library.
+test-export *options:
+	python3 scripts/test_export_parts.py {{options}}
 
 # Validate the generated JSON against the interchange schema (jsonschema-rs,
 # through uv: scripts/validate.py declares its dependency inline).

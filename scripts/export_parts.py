@@ -32,7 +32,8 @@ module's public file (`.olean`); `collectAxioms` reads them there, in a full exp
 use `sorry` or a new axiom changes the public file of its module, and the key of a status part has the public file of
 every imported module.  The private file (`.olean.private`: the proofs themselves) of a module that has lemmas only
 (`lemmas_only`) is not in the keys of the sections that import it: a new proof of the same lemma with the same axioms
-changes nothing that the export reads.
+changes nothing that the export reads.  (The modules that the heads are defined with count with all their files, because
+the exporter unfolds a head's definition.)
 """
 from __future__ import annotations
 
@@ -108,7 +109,7 @@ def digest(*parts) -> str:
 
 def lemmas_only(module: str) -> bool:
     """Modules with lemmas for proofs, and the proofs of rules.  What the export evaluates or unfolds (rules, heads,
-    lists of heads, the statements' definitions) is elsewhere, or in the section's own modules."""
+    lists of heads) is elsewhere, in the section's own modules, or in what the heads import (`Plan.refresh`)."""
     parts = module.split(".")
     return ("Toolkit" in parts[-1] or "Toolkit" in parts or parts[1:2] == ["MappingEvidence"]
             or (parts[1:2] == ["Rubi"] and parts[-1].startswith("Proofs")))
@@ -356,6 +357,21 @@ class Plan:
         self.stale_names.sort()
         self.code = digest(code, sorted(f"{m} {k}" for m, k in self.external.items()))
         self.imports = imports
+        # Where the rules, the heads, and the names that discovery looks for are declared.
+        self.places: dict[str, list[str]] = {}
+        self.rule_places: dict[str, list[str]] = {}
+        self.head_modules: set[str] = set()
+        for m in self.library:
+            if m not in known:
+                continue
+            for line in self.names[m]["names"]:
+                kind, n = line.split(" ", 1)
+                if kind == "head":
+                    self.head_modules.add(m)
+                else:
+                    (self.rule_places if kind == "rule" else self.places).setdefault(n, []).append(m)
+        # The exporter unfolds the heads' meanings: what they are defined with counts with all its files.
+        meanings = self.all_imports(self.head_modules | {m for m in imports if m.startswith("OSR.Heads.")})
         # Each module with all it imports.
         self.closure: dict[str, str] = {}
         for m in imports:
@@ -370,24 +386,10 @@ class Plan:
                     stack += missing
                     continue
                 c = self.compiled[x]
-                self.closure[x] = digest(x, c.public if lemmas_only(x) else c.full, imports[x],
+                self.closure[x] = digest(x, c.public if lemmas_only(x) and x not in meanings else c.full, imports[x],
                                          [self.closure[i] for i in inner])
                 stack.pop()
         self.engine = digest(self.code, self.closure["OSRExport.Integration"])
-        # Where the rules, the heads, and the names that discovery looks for are declared.
-        self.places: dict[str, list[str]] = {}
-        self.rule_places: dict[str, list[str]] = {}
-        self.head_modules: set[str] = set()
-        for m in self.library:
-            if m not in known:
-                continue
-            for line in self.names[m]["names"]:
-                kind, n = line.split(" ", 1)
-                if kind == "head":
-                    if n.startswith("OSR.Heads."):
-                        self.head_modules.add(m)
-                else:
-                    (self.rule_places if kind == "rule" else self.places).setdefault(n, []).append(m)
         self.keys = {"names": "names",
                      "tables": digest(self.engine, [[a, b] for a, b in self.tables]),
                      "base": digest(self.code, self.closure["OSRExport.Catalogues"], dict(self.tables)["data/not-migrated.tsv"],
