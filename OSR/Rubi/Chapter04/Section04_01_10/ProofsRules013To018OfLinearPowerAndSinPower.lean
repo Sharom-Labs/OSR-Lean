@@ -5,6 +5,7 @@ public import OSR.Toolkit.ImaginaryVariable
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import OSR.Rubi.Stated.Common
+import OSR.Toolkit.ExponentialForm
 import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
@@ -120,6 +121,122 @@ theorem rubi04_01_10Rule013LinearPowerTimesSinExpansion_holds_complex : Calculus
   ⟨by simp [AllHeadsHaveMeaning, rubi04_01_10Rule013LinearPowerTimesSinExpansion.heads, Heads.imaginaryUnit], fun E hE =>
     reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_01_10Rule013LinearPowerTimesSinExpansion.heads]) rubi04_01_10Rule013LinearPowerTimesSinExpansion (by decide) (by decide)
       (rubi04_01_10Rule013LinearPowerTimesSinExpansion_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E))⟩
+
+end
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Rubi.Stated.Common
+set_option linter.unusedSimpArgs false
+
+private theorem rubi04_01_10Rule027LinearPowerOverLinearInSinRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) (H : EulerFormulaLaw I) (Q : I.cos (I.pi * 2⁻¹) = 0 ∧ I.sin (I.pi * 2⁻¹) = 1) :
+    ReductionHoldsForAllExponents I P "x" (rubi04_01_10Rule027LinearPowerOverLinearInSinRewriting.withImaginaryVariable "ι").conditions (rubi04_01_10Rule027LinearPowerOverLinearInSinRewriting.withImaginaryVariable "ι").body (rubi04_01_10Rule027LinearPowerOverLinearInSinRewriting.withImaginaryVariable "ι").result (rubi04_01_10Rule027LinearPowerOverLinearInSinRewriting.withImaginaryVariable "ι").integrals := by
+  refine L.reduction_holds (derivative% (rubi04_01_10Rule027LinearPowerOverLinearInSinRewriting.withImaginaryVariable "ι")) rfl (by decide) fun env hc x hF => ?_
+  simp only [CalculusRule.withImaginaryVariable, substituteImaginaryVariable, substituteImaginaryVariableInCondition, and_self, rubi04_01_10Rule027LinearPowerOverLinearInSinRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers, DefinedWithPowers, evalArgumentsWithPowers,
+    DefinedArgumentsWithPowers, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, Int.reduceNegSucc, forall_const, forall_true_left, zpow_neg_one, zpow_neg,
+    zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero,
+    IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero, neg_eq_zero, mul_eq_zero, not_or,
+    one_mul, neg_mul, List.append_eq, List.cons_append, List.nil_append, ← sub_eq_add_neg, pow_eq_zero_iff, IsDifferentiableTerm, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "c" = c, env "d" = d, env "m" = m, env "a" = a, env "b" = b, env "e" = e, env "k" = k, env "f" = f, env "fz" = fz, env "ι" = ι at *
+  have hι : ι ^ 2 = -1 := by tauto
+  obtain ⟨X0, E0⟩ : ∃ X, ExponentialForm I ι (e + k * I.pi + f * (fz * ι) * x) X := ⟨_, L.exponentialForm_exp_imaginary_mul H hι _⟩
+  have X00 := E0.ne
+  let Y := I.exp (-(ι * I.pi * (k - 2⁻¹))) * I.exp (-(ι * e) + f * fz * x)
+  let Z := I.exp (-(2 * ι * k * I.pi)) * I.exp (2 * (-(ι * e) + f * fz * x))
+  have hq : I.exp (ι * (I.pi * 2⁻¹)) = ι := by
+    rw [H.exp hι (u := I.pi * 2⁻¹) rfl, Q.1, Q.2]
+    ring
+  have hy : Y = ι * X0⁻¹ := by
+    dsimp [Y]
+    rw [← L.fn.exp_add, show (-(ι * I.pi * (k - 2⁻¹))) + (-(ι * e) + f * fz * x) =
+      (ι * (I.pi * 2⁻¹)) + (-1 : ℤ) * (ι * (e + k * I.pi + f * (fz * ι) * x)) by push_cast; ring_nf; linear_combination (f * fz * x) * hι,
+      L.fn.exp_add, hq, E0.exp _ _ rfl]
+    simp
+  have hz : Z = (X0⁻¹) ^ 2 := by
+    dsimp [Z]
+    rw [E0.exp_mul L (-2) _ _ (by push_cast; ring_nf; linear_combination (2 * f * fz * x) * hι)]
+    simp [zpow_neg, inv_pow]
+  have hs : 2 * Y * I.sin (e + k * I.pi + f * (fz * ι) * x) = 1 - Z := by
+    rw [hy, hz, E0.sin _ rfl]
+    field_simp
+    ring_nf
+    rw [hι]
+    ring
+  have hY0 : Y ≠ 0 := mul_ne_zero (L.fn.exp_ne _) (L.fn.exp_ne _)
+  simp only [zero_add] at hF ⊢
+  have hD : b + 2 * (a * Y) - b * Z = 2 * Y * (a + b * I.sin (e + k * I.pi + f * (fz * ι) * x)) := by
+    linear_combination -b * hs
+  have h : (P.powDefined (c + d * x) m ∧ b + 2 * (a * Y) - b * Z ≠ 0) ∧
+    2 * (P.pow (c + d * x) m * (Y * (b + 2 * (a * Y) - b * Z)⁻¹)) =
+      P.pow (c + d * x) m * (a + b * I.sin (e + k * I.pi + f * (fz * ι) * x))⁻¹ := by
+    rw [hD]
+    refine ⟨⟨hF.1, mul_ne_zero (mul_ne_zero two_ne_zero hY0) hF.2⟩, ?_⟩
+    field_simp
+  simpa only [Y, Z, mul_assoc] using h
+
+/-- Instance: `a = 2`, `b = c = d = f = k = m = 1`, `e = 0`, `fz = 1`, near `x = 0`. -/
+theorem rubi04_01_10Rule027LinearPowerOverLinearInSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_10Rule027LinearPowerOverLinearInSinRewriting.heads rubi04_01_10Rule027LinearPowerOverLinearInSinRewriting .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_01_10Rule027LinearPowerOverLinearInSinRewriting.heads, Heads.imaginaryUnit], fun E hE =>
+    reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_01_10Rule027LinearPowerOverLinearInSinRewriting.heads]) rubi04_01_10Rule027LinearPowerOverLinearInSinRewriting (by decide)
+      (by decide) (rubi04_01_10Rule027LinearPowerOverLinearInSinRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E) (by change Complex.cos ((Real.pi : ℂ) * 2⁻¹) = 0 ∧ Complex.sin ((Real.pi : ℂ) * 2⁻¹) = 1; simpa [div_eq_mul_inv] using And.intro Complex.cos_pi_div_two Complex.sin_pi_div_two))⟩
+
+
+private theorem rubi04_01_10Rule028LinearPowerOverLinearInSinRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) (H : EulerFormulaLaw I) (Q : I.cos (I.pi * 2⁻¹) = 0 ∧ I.sin (I.pi * 2⁻¹) = 1) :
+    ReductionHoldsForAllExponents I P "x" (rubi04_01_10Rule028LinearPowerOverLinearInSinRewriting.withImaginaryVariable "ι").conditions (rubi04_01_10Rule028LinearPowerOverLinearInSinRewriting.withImaginaryVariable "ι").body (rubi04_01_10Rule028LinearPowerOverLinearInSinRewriting.withImaginaryVariable "ι").result (rubi04_01_10Rule028LinearPowerOverLinearInSinRewriting.withImaginaryVariable "ι").integrals := by
+  refine L.reduction_holds (derivative% (rubi04_01_10Rule028LinearPowerOverLinearInSinRewriting.withImaginaryVariable "ι")) rfl (by decide) fun env hc x hF => ?_
+  simp only [CalculusRule.withImaginaryVariable, substituteImaginaryVariable, substituteImaginaryVariableInCondition, and_self, rubi04_01_10Rule028LinearPowerOverLinearInSinRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers, DefinedWithPowers, evalArgumentsWithPowers,
+    DefinedArgumentsWithPowers, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, Int.reduceNegSucc, forall_const, forall_true_left, zpow_neg_one, zpow_neg,
+    zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero,
+    IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero, neg_eq_zero, mul_eq_zero, not_or,
+    one_mul, neg_mul, List.append_eq, List.cons_append, List.nil_append, ← sub_eq_add_neg, pow_eq_zero_iff, IsDifferentiableTerm, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "c" = c, env "d" = d, env "m" = m, env "a" = a, env "b" = b, env "e" = e, env "k" = k, env "f" = f, env "ι" = ι at *
+  have hι : ι ^ 2 = -1 := by tauto
+  obtain ⟨X0, E0⟩ : ∃ X, ExponentialForm I ι (e + k * I.pi + f * x) X := ⟨_, L.exponentialForm_exp_imaginary_mul H hι _⟩
+  have X00 := E0.ne
+  let Y := I.exp (ι * I.pi * (k - 2⁻¹)) * I.exp (ι * (e + f * x))
+  let Z := I.exp (2 * ι * k * I.pi) * I.exp (2 * ι * (e + f * x))
+  have hq : I.exp (-(ι * (I.pi * 2⁻¹))) = -ι := by
+    rw [H.exp_neg hι (u := I.pi * 2⁻¹) rfl, Q.1, Q.2]
+    ring
+  have hy : Y = -ι * X0 := by
+    dsimp [Y]
+    rw [← L.fn.exp_add, show (ι * I.pi * (k - 2⁻¹)) + (ι * (e + f * x)) =
+      (-(ι * (I.pi * 2⁻¹))) + (1 : ℤ) * (ι * (e + k * I.pi + f * x)) by push_cast; ring,
+      L.fn.exp_add, hq, E0.exp _ _ rfl]
+    simp
+  have hz : Z = X0 ^ 2 := by
+    dsimp [Z]
+    rw [E0.exp_mul L (2) _ _ (by push_cast; ring)]
+    simp [zpow_neg, inv_pow]
+  have hs : 2 * Y * I.sin (e + k * I.pi + f * x) = 1 - Z := by
+    rw [hy, hz, E0.sin _ rfl]
+    field_simp
+    ring_nf
+    rw [hι]
+    ring
+  have hY0 : Y ≠ 0 := mul_ne_zero (L.fn.exp_ne _) (L.fn.exp_ne _)
+
+  have hD : b + 2 * (a * Y) - b * Z = 2 * Y * (a + b * I.sin (e + k * I.pi + f * x)) := by
+    linear_combination -b * hs
+  have h : (P.powDefined (c + d * x) m ∧ b + 2 * (a * Y) - b * Z ≠ 0) ∧
+    2 * (P.pow (c + d * x) m * (Y * (b + 2 * (a * Y) - b * Z)⁻¹)) =
+      P.pow (c + d * x) m * (a + b * I.sin (e + k * I.pi + f * x))⁻¹ := by
+    rw [hD]
+    refine ⟨⟨hF.1, mul_ne_zero (mul_ne_zero two_ne_zero hY0) hF.2⟩, ?_⟩
+    field_simp
+  simpa only [Y, Z, mul_assoc] using h
+
+/-- Instance: `a = 2`, `b = c = d = f = k = m = 1`, `e = 0`, near `x = 0`. -/
+theorem rubi04_01_10Rule028LinearPowerOverLinearInSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_10Rule028LinearPowerOverLinearInSinRewriting.heads rubi04_01_10Rule028LinearPowerOverLinearInSinRewriting .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_01_10Rule028LinearPowerOverLinearInSinRewriting.heads, Heads.imaginaryUnit], fun E hE =>
+    reductionHoldsForAllExponents_imaginary_complex (z := "ι") hE (by simp [rubi04_01_10Rule028LinearPowerOverLinearInSinRewriting.heads]) rubi04_01_10Rule028LinearPowerOverLinearInSinRewriting (by decide)
+      (by decide) (rubi04_01_10Rule028LinearPowerOverLinearInSinRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E) (by change Complex.cos ((Real.pi : ℂ) * 2⁻¹) = 0 ∧ Complex.sin ((Real.pi : ℂ) * 2⁻¹) = 1; simpa [div_eq_mul_inv] using And.intro Complex.cos_pi_div_two Complex.sin_pi_div_two))⟩
 
 end
 

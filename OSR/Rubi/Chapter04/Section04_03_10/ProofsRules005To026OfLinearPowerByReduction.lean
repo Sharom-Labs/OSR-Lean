@@ -1036,4 +1036,118 @@ theorem rubi04_03_10Rule013LinearPowerOverLinearInTanReduction_holds_complex : C
     rubi04_03_10Rule013LinearPowerOverLinearInTanReduction_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E)⟩
 
 
+private theorem rubi04_03_10Rule014LinearPowerTimesPowerOfLinearInTanRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) (H : EulerFormulaLaw I) :
+    ReductionHoldsForAllExponents I P "x" rubi04_03_10Rule014LinearPowerTimesPowerOfLinearInTanRewriting.conditions rubi04_03_10Rule014LinearPowerTimesPowerOfLinearInTanRewriting.body rubi04_03_10Rule014LinearPowerTimesPowerOfLinearInTanRewriting.result rubi04_03_10Rule014LinearPowerTimesPowerOfLinearInTanRewriting.integrals := by
+  refine L.reduction_holds (derivative% rubi04_03_10Rule014LinearPowerTimesPowerOfLinearInTanRewriting) rfl (by decide) fun env hc x hF => ?_
+  simp only [rubi04_03_10Rule014LinearPowerTimesPowerOfLinearInTanRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers, DefinedWithPowers, evalArgumentsWithPowers,
+    DefinedArgumentsWithPowers, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, Int.reduceNegSucc, forall_const, forall_true_left, zpow_neg_one, zpow_neg,
+    zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero,
+    IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero, neg_eq_zero, mul_eq_zero, not_or,
+    one_mul, neg_mul, List.append_eq, List.cons_append, List.nil_append, ← sub_eq_add_neg, pow_eq_zero_iff, IsDifferentiableTerm, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "c" = c, env "d" = d, env "a" = a, env "b" = b, env "e" = e, env "f" = f, env "m" = m, env "n" = n at *
+  have hab : a ^ 2 + b ^ 2 = 0 := by tauto
+  have a0 : a ≠ 0 := by tauto
+  have b0 : b ≠ 0 := by tauto
+  have hT : I.tanDefined (e + f * x) := by tauto
+  have ι0 : (a * b⁻¹) ^ 2 = -1 := by field_simp; linear_combination hab
+  obtain ⟨X0, E0⟩ : ∃ X, ExponentialForm I (a * b⁻¹) (e + f * x) X := ⟨_, L.exponentialForm_exp_imaginary_mul H ι0 _⟩
+  have X00 := E0.ne
+  have s0 := E0.sin (e + f * x) rfl
+  have c0 := E0.cos (e + f * x) rfl
+  have x0 := E0.exp 2 (2 * a * b⁻¹ * (e + f * x)) (by push_cast; ring)
+  have c1 := L.fn.tan_ne _ hT
+  have D0 : X0 ^ 2 + 1 ≠ 0 := fun h => c1 (by rw [c0]; field_simp; linear_combination h)
+  have core : a + b * I.tan (e + f * x) = 2 * a * (X0 ^ 2 + 1)⁻¹ := by
+    rw [L.fn.tan_eq, s0, c0]
+    field_simp
+    ring
+  have two : (2 : 𝕜) ≠ 0 := two_ne_zero
+  have d1 : I.cos (2 * e + 2 * f * x) = (X0 ^ 2 + (X0 ^ 2)⁻¹) * 2⁻¹ := by
+    rw [show 2 * e + 2 * f * x = 2 * (e + f * x) by ring, L.fn.cos_two, s0]
+    field_simp
+    linear_combination (-(X0 ^ 2 - 1) ^ 2) * hab
+  have d2 : I.sin (2 * e + 2 * f * x) = -(a * b⁻¹) * (X0 ^ 2 - (X0 ^ 2)⁻¹) * 2⁻¹ := by
+    rw [show 2 * e + 2 * f * x = 2 * (e + f * x) by ring, L.fn.sin_two, s0, c0]
+    field_simp
+    ring
+  have hcore : (2 * a)⁻¹ + I.cos (2 * e + 2 * f * x) * (2 * a)⁻¹ + I.sin (2 * e + 2 * f * x) * (2 * b)⁻¹ = (a + b * I.tan (e + f * x))⁻¹ := by
+    have coeff : -(a * b⁻¹) * (2 * b)⁻¹ = (2 * a)⁻¹ := by
+      field_simp
+      linear_combination -hab
+    rw [d1, d2, core]
+    simp only [mul_assoc] at coeff ⊢
+    -- Collect the coefficients of the two exponential terms.
+    rw [show -(a * b⁻¹) * ((X0 ^ 2 - (X0 ^ 2)⁻¹) * (2⁻¹ * (2 * b)⁻¹)) =
+        (X0 ^ 2 - (X0 ^ 2)⁻¹) * 2⁻¹ * (2 * a)⁻¹ by
+      calc
+        _ = (X0 ^ 2 - (X0 ^ 2)⁻¹) * 2⁻¹ * (-(a * b⁻¹) * (2 * b)⁻¹) := by ring
+        _ = _ := by rw [← mul_assoc, ← coeff]; ring]
+    simp only [mul_inv, inv_inv, zpow_ofNat]
+    ring_nf <;> rfl
+  obtain ⟨j, rfl⟩ : ∃ j : ℤ, n = j := by tauto
+  have hb0 : a + b * I.tan (e + f * x) ≠ 0 := by rw [core]; exact mul_ne_zero (mul_ne_zero two a0) (inv_ne_zero D0)
+  rw [hcore, show -(j : 𝕜) = ((-j : ℤ) : 𝕜) by push_cast; ring]
+  refine ⟨⟨hF.1, by tauto, L.pow.int_defined _ _ (inv_ne_zero hb0)⟩, ?_⟩
+  rw [L.pow.pow_int, L.pow.pow_int, inv_zpow, zpow_neg, inv_inv]
+
+/-- This rewriting uses no extra heads. -/
+def rubi04_03_10Rule014LinearPowerTimesPowerOfLinearInTanRewriting.heads : List HeadSemantics := []
+
+/-- Instance: `a = i`, `b = c = d = f = 1`, `e = 0`, `m = −1` and `n = −1`, near `x = 0`. -/
+theorem rubi04_03_10Rule014LinearPowerTimesPowerOfLinearInTanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_10Rule014LinearPowerTimesPowerOfLinearInTanRewriting.heads rubi04_03_10Rule014LinearPowerTimesPowerOfLinearInTanRewriting .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_03_10Rule014LinearPowerTimesPowerOfLinearInTanRewriting.heads], fun E _ =>
+    rubi04_03_10Rule014LinearPowerTimesPowerOfLinearInTanRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E)⟩
+
+
+private theorem rubi04_03_10Rule015LinearPowerTimesPowerOfLinearInTanRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) (H : EulerFormulaLaw I) :
+    ReductionHoldsForAllExponents I P "x" rubi04_03_10Rule015LinearPowerTimesPowerOfLinearInTanRewriting.conditions rubi04_03_10Rule015LinearPowerTimesPowerOfLinearInTanRewriting.body rubi04_03_10Rule015LinearPowerTimesPowerOfLinearInTanRewriting.result rubi04_03_10Rule015LinearPowerTimesPowerOfLinearInTanRewriting.integrals := by
+  refine L.reduction_holds (derivative% rubi04_03_10Rule015LinearPowerTimesPowerOfLinearInTanRewriting) rfl (by decide) fun env hc x hF => ?_
+  simp only [rubi04_03_10Rule015LinearPowerTimesPowerOfLinearInTanRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers, DefinedWithPowers, evalArgumentsWithPowers,
+    DefinedArgumentsWithPowers, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, Int.reduceNegSucc, forall_const, forall_true_left, zpow_neg_one, zpow_neg,
+    zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero,
+    IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero, neg_eq_zero, mul_eq_zero, not_or,
+    one_mul, neg_mul, List.append_eq, List.cons_append, List.nil_append, ← sub_eq_add_neg, pow_eq_zero_iff, IsDifferentiableTerm, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "c" = c, env "d" = d, env "a" = a, env "b" = b, env "e" = e, env "f" = f, env "m" = m, env "n" = n at *
+  have hab : a ^ 2 + b ^ 2 = 0 := by tauto
+  have a0 : a ≠ 0 := by tauto
+  have b0 : b ≠ 0 := by tauto
+  have hT : I.tanDefined (e + f * x) := by tauto
+  have ι0 : (a * b⁻¹) ^ 2 = -1 := by field_simp; linear_combination hab
+  obtain ⟨X0, E0⟩ : ∃ X, ExponentialForm I (a * b⁻¹) (e + f * x) X := ⟨_, L.exponentialForm_exp_imaginary_mul H ι0 _⟩
+  have X00 := E0.ne
+  have s0 := E0.sin (e + f * x) rfl
+  have c0 := E0.cos (e + f * x) rfl
+  have x0 := E0.exp 2 (2 * a * b⁻¹ * (e + f * x)) (by push_cast; ring)
+  have c1 := L.fn.tan_ne _ hT
+  have D0 : X0 ^ 2 + 1 ≠ 0 := fun h => c1 (by rw [c0]; field_simp; linear_combination h)
+  have core : a + b * I.tan (e + f * x) = 2 * a * (X0 ^ 2 + 1)⁻¹ := by
+    rw [L.fn.tan_eq, s0, c0]
+    field_simp
+    ring
+  have two : (2 : 𝕜) ≠ 0 := two_ne_zero
+  have hcore : (2 * a)⁻¹ + I.exp (2 * a * b⁻¹ * (e + f * x)) * (2 * a)⁻¹ = (a + b * I.tan (e + f * x))⁻¹ := by
+    rw [x0, core]
+    simp only [mul_inv, inv_inv, zpow_ofNat]
+    ring_nf <;> rfl
+  obtain ⟨j, rfl⟩ : ∃ j : ℤ, n = j := by tauto
+  have hb0 : a + b * I.tan (e + f * x) ≠ 0 := by rw [core]; exact mul_ne_zero (mul_ne_zero two a0) (inv_ne_zero D0)
+  rw [hcore, show -(j : 𝕜) = ((-j : ℤ) : 𝕜) by push_cast; ring]
+  refine ⟨⟨hF.1, by tauto, L.pow.int_defined _ _ (inv_ne_zero hb0)⟩, ?_⟩
+  rw [L.pow.pow_int, L.pow.pow_int, inv_zpow, zpow_neg, inv_inv]
+
+/-- This rewriting uses no extra heads. -/
+def rubi04_03_10Rule015LinearPowerTimesPowerOfLinearInTanRewriting.heads : List HeadSemantics := []
+
+/-- Instance: `a = i`, `b = c = d = f = 1`, `e = 0`, `m = 1` and `n = −1`, near `x = 0`. -/
+theorem rubi04_03_10Rule015LinearPowerTimesPowerOfLinearInTanRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_10Rule015LinearPowerTimesPowerOfLinearInTanRewriting.heads rubi04_03_10Rule015LinearPowerTimesPowerOfLinearInTanRewriting .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_03_10Rule015LinearPowerTimesPowerOfLinearInTanRewriting.heads], fun E _ =>
+    rubi04_03_10Rule015LinearPowerTimesPowerOfLinearInTanRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (EulerFormulaLaw.complexWithHeads E)⟩
+
+
 end OSR.Rubi
