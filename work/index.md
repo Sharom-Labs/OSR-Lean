@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `c5a853d0`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `23cb7aa5`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -123,99 +123,67 @@ Generated from the status at `c5a853d0`. One row per unit of work (a `Proofs<k>`
 | [C4.S4_1_0_1.Proofs1](units/C4.S4_1_0_1.Proofs1.md) | 4.1.0.1 (a sin)^m (b trg)^n | 1 | 1 / 0 / 0 | open |
 | [C4.S4_1_0_1.Proofs4](units/C4.S4_1_0_1.Proofs4.md) | 4.1.0.1 (a sin)^m (b trg)^n | 2 | 0 / 0 / 2 | open |
 | [C4.S4_1_0_1.Proofs5](units/C4.S4_1_0_1.Proofs5.md) | 4.1.0.1 (a sin)^m (b trg)^n | 2 | 0 / 0 / 2 | open |
-| [C4.S4_1_0_1.ProofsLocallyConstantFactor](units/C4.S4_1_0_1.ProofsLocallyConstantFactor.md) | 4.1.0.1 (a sin)^m (b trg)^n | 1 | 1 / 0 / 0 | open |
-| [C4.S4_1_0_2.Proofs1](units/C4.S4_1_0_2.Proofs1.md) | 4.1.0.2 (a trg)^m (b tan)^n | 1 | 1 / 0 / 0 | open |
 | [C4.S4_1_0_2.Proofs5](units/C4.S4_1_0_2.Proofs5.md) | 4.1.0.2 (a trg)^m (b tan)^n | 1 | 0 / 1 / 0 | open |
-| [C4.S4_1_0_3.Proofs](units/C4.S4_1_0_3.Proofs.md) | 4.1.0.3 (a csc)^m (b sec)^n | 1 | 0 / 1 / 0 | open |
 | [C4.S4_1_10.Proofs1](units/C4.S4_1_10.Proofs1.md) | 4.1.10 (c+d x)^m (a+b sin)^n | 1 | 1 / 0 / 0 | open |
-| [C4.S4_1_10.Proofs3](units/C4.S4_1_10.Proofs3.md) | 4.1.10 (c+d x)^m (a+b sin)^n | 3 | 1 / 0 / 2 | open |
+| [C4.S4_1_10.Proofs3](units/C4.S4_1_10.Proofs3.md) | 4.1.10 (c+d x)^m (a+b sin)^n | 2 | 0 / 0 / 2 | open |
 | [C4.S4_1_10.Proofs4](units/C4.S4_1_10.Proofs4.md) | 4.1.10 (c+d x)^m (a+b sin)^n | 1 | 1 / 0 / 0 | open |
-| [C4.S4_1_10.Proofs5](units/C4.S4_1_10.Proofs5.md) | 4.1.10 (c+d x)^m (a+b sin)^n | 2 | 2 / 0 / 0 | open |
 | [C4.S4_1_12.Proofs11](units/C4.S4_1_12.Proofs11.md) | 4.1.12 (e x)^m (a+b sin(c+d x^n))^p | 2 | 0 / 0 / 2 | open |
-| [C4.S4_1_12.Proofs3](units/C4.S4_1_12.Proofs3.md) | 4.1.12 (e x)^m (a+b sin(c+d x^n))^p | 2 | 2 / 0 / 0 | open |
-| [C4.S4_1_12.Proofs4](units/C4.S4_1_12.Proofs4.md) | 4.1.12 (e x)^m (a+b sin(c+d x^n))^p | 4 | 0 / 2 / 2 | open |
-| [C4.S4_1_12.Proofs5](units/C4.S4_1_12.Proofs5.md) | 4.1.12 (e x)^m (a+b sin(c+d x^n))^p | 4 | 0 / 4 / 0 | open |
-| [C4.S4_1_12.Proofs9](units/C4.S4_1_12.Proofs9.md) | 4.1.12 (e x)^m (a+b sin(c+d x^n))^p | 1 | 1 / 0 / 0 | open |
+| [C4.S4_1_12.Proofs4](units/C4.S4_1_12.Proofs4.md) | 4.1.12 (e x)^m (a+b sin(c+d x^n))^p | 2 | 0 / 2 / 0 | open |
+| [C4.S4_1_12.Proofs5](units/C4.S4_1_12.Proofs5.md) | 4.1.12 (e x)^m (a+b sin(c+d x^n))^p | 2 | 0 / 2 / 0 | open |
 | [C4.S4_1_1_1.Proofs1](units/C4.S4_1_1_1.Proofs1.md) | 4.1.1.1 (a+b sin)^n | 2 | 2 / 0 / 0 | open |
-| [C4.S4_1_1_1.Proofs3](units/C4.S4_1_1_1.Proofs3.md) | 4.1.1.1 (a+b sin)^n | 1 | 1 / 0 / 0 | open |
-| [C4.S4_1_1_1.Proofs4](units/C4.S4_1_1_1.Proofs4.md) | 4.1.1.1 (a+b sin)^n | 2 | 0 / 0 / 2 | open |
 | [C4.S4_1_1_1.Proofs6](units/C4.S4_1_1_1.Proofs6.md) | 4.1.1.1 (a+b sin)^n | 2 | 2 / 0 / 0 | open |
 | [C4.S4_1_1_1.Proofs7](units/C4.S4_1_1_1.Proofs7.md) | 4.1.1.1 (a+b sin)^n | 1 | 0 / 1 / 0 | open |
 | [C4.S4_1_1_2.Proofs1](units/C4.S4_1_1_2.Proofs1.md) | 4.1.1.2 (g cos)^p (a+b sin)^m | 2 | 0 / 0 / 2 | open |
 | [C4.S4_1_1_2.Proofs2](units/C4.S4_1_1_2.Proofs2.md) | 4.1.1.2 (g cos)^p (a+b sin)^m | 3 | 0 / 0 / 3 | open |
 | [C4.S4_1_1_2.Proofs4](units/C4.S4_1_1_2.Proofs4.md) | 4.1.1.2 (g cos)^p (a+b sin)^m | 1 | 0 / 0 / 1 | open |
 | [C4.S4_1_1_2.Proofs5](units/C4.S4_1_1_2.Proofs5.md) | 4.1.1.2 (g cos)^p (a+b sin)^m | 1 | 0 / 0 / 1 | open |
-| [C4.S4_1_2_1.Proofs1](units/C4.S4_1_2_1.Proofs1.md) | 4.1.2.1 (a+b sin)^m (c+d sin)^n | 1 | 1 / 0 / 0 | open |
 | [C4.S4_1_2_1.Proofs14](units/C4.S4_1_2_1.Proofs14.md) | 4.1.2.1 (a+b sin)^m (c+d sin)^n | 1 | 0 / 0 / 1 | open |
-| [C4.S4_1_2_1.Proofs2](units/C4.S4_1_2_1.Proofs2.md) | 4.1.2.1 (a+b sin)^m (c+d sin)^n | 2 | 0 / 2 / 0 | open |
 | [C4.S4_1_2_1.Proofs3](units/C4.S4_1_2_1.Proofs3.md) | 4.1.2.1 (a+b sin)^m (c+d sin)^n | 1 | 0 / 0 / 1 | open |
 | [C4.S4_1_2_1.Proofs4](units/C4.S4_1_2_1.Proofs4.md) | 4.1.2.1 (a+b sin)^m (c+d sin)^n | 1 | 0 / 0 / 1 | open |
-| [C4.S4_1_2_1.Proofs5](units/C4.S4_1_2_1.Proofs5.md) | 4.1.2.1 (a+b sin)^m (c+d sin)^n | 3 | 1 / 2 / 0 | open |
 | [C4.S4_1_2_1.Proofs6](units/C4.S4_1_2_1.Proofs6.md) | 4.1.2.1 (a+b sin)^m (c+d sin)^n | 3 | 0 / 0 / 3 | open |
 | [C4.S4_1_2_1.ProofsLocallyConstantFactor](units/C4.S4_1_2_1.ProofsLocallyConstantFactor.md) | 4.1.2.1 (a+b sin)^m (c+d sin)^n | 1 | 0 / 1 / 0 | open |
-| [C4.S4_1_2_2.Proofs1](units/C4.S4_1_2_2.Proofs1.md) | 4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n | 1 | 0 / 1 / 0 | open |
 | [C4.S4_1_2_2.Proofs2](units/C4.S4_1_2_2.Proofs2.md) | 4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n | 1 | 0 / 0 / 1 | open |
 | [C4.S4_1_2_2.Proofs3](units/C4.S4_1_2_2.Proofs3.md) | 4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n | 2 | 0 / 0 / 2 | open |
 | [C4.S4_1_2_2.ProofsLocallyConstantFactor](units/C4.S4_1_2_2.ProofsLocallyConstantFactor.md) | 4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n | 1 | 0 / 1 / 0 | open |
-| [C4.S4_1_2_3.Proofs1](units/C4.S4_1_2_3.Proofs1.md) | 4.1.2.3 (g sin)^p (a+b sin)^m (c+d sin)^n | 2 | 2 / 0 / 0 | open |
+| [C4.S4_1_2_3.Proofs1](units/C4.S4_1_2_3.Proofs1.md) | 4.1.2.3 (g sin)^p (a+b sin)^m (c+d sin)^n | 1 | 1 / 0 / 0 | open |
 | [C4.S4_1_2_3.Proofs4](units/C4.S4_1_2_3.Proofs4.md) | 4.1.2.3 (g sin)^p (a+b sin)^m (c+d sin)^n | 1 | 0 / 0 / 1 | open |
 | [C4.S4_1_2_3.Proofs9](units/C4.S4_1_2_3.Proofs9.md) | 4.1.2.3 (g sin)^p (a+b sin)^m (c+d sin)^n | 1 | 0 / 0 / 1 | open |
-| [C4.S4_1_3_1.Proofs1](units/C4.S4_1_3_1.Proofs1.md) | 4.1.3.1 (a+b sin)^m (c+d sin)^n (A+B sin) | 5 | 1 / 0 / 4 | open |
-| [C4.S4_1_3_1.Proofs2](units/C4.S4_1_3_1.Proofs2.md) | 4.1.3.1 (a+b sin)^m (c+d sin)^n (A+B sin) | 1 | 1 / 0 / 0 | open |
 | [C4.S4_1_3_1.Proofs4](units/C4.S4_1_3_1.Proofs4.md) | 4.1.3.1 (a+b sin)^m (c+d sin)^n (A+B sin) | 2 | 0 / 0 / 2 | open |
 | [C4.S4_1_5.Proofs4](units/C4.S4_1_5.Proofs4.md) | 4.1.5 trig^m (a cos+b sin)^n | 1 | 0 / 1 / 0 | open |
 | [C4.S4_1_5.Proofs5](units/C4.S4_1_5.Proofs5.md) | 4.1.5 trig^m (a cos+b sin)^n | 2 | 0 / 2 / 0 | open |
-| [C4.S4_1_6.Proofs3](units/C4.S4_1_6.Proofs3.md) | 4.1.6 (a+b cos+c sin)^n | 4 | 0 / 4 / 0 | open |
-| [C4.S4_1_6.Proofs4](units/C4.S4_1_6.Proofs4.md) | 4.1.6 (a+b cos+c sin)^n | 4 | 0 / 1 / 3 | open |
-| [C4.S4_1_6.Proofs5](units/C4.S4_1_6.Proofs5.md) | 4.1.6 (a+b cos+c sin)^n | 3 | 1 / 0 / 2 | open |
-| [C4.S4_1_6.Proofs6](units/C4.S4_1_6.Proofs6.md) | 4.1.6 (a+b cos+c sin)^n | 3 | 0 / 3 / 0 | open |
+| [C4.S4_1_6.Proofs5](units/C4.S4_1_6.Proofs5.md) | 4.1.6 (a+b cos+c sin)^n | 2 | 0 / 0 / 2 | open |
 | [C4.S4_1_7.Proofs10](units/C4.S4_1_7.Proofs10.md) | 4.1.7 (d trig)^m (a+b (c sin)^n)^p | 2 | 0 / 2 / 0 | open |
-| [C4.S4_1_7.Proofs3](units/C4.S4_1_7.Proofs3.md) | 4.1.7 (d trig)^m (a+b (c sin)^n)^p | 2 | 1 / 1 / 0 | open |
-| [C4.S4_1_7.Proofs5](units/C4.S4_1_7.Proofs5.md) | 4.1.7 (d trig)^m (a+b (c sin)^n)^p | 4 | 0 / 1 / 3 | open |
-| [C4.S4_1_7.Proofs6](units/C4.S4_1_7.Proofs6.md) | 4.1.7 (d trig)^m (a+b (c sin)^n)^p | 3 | 0 / 0 / 3 | open |
-| [C4.S4_1_7.Proofs8](units/C4.S4_1_7.Proofs8.md) | 4.1.7 (d trig)^m (a+b (c sin)^n)^p | 1 | 1 / 0 / 0 | open |
 | [C4.S4_3_10.Proofs1](units/C4.S4_3_10.Proofs1.md) | 4.3.10 (c+d x)^m (a+b tan)^n | 4 | 2 / 2 / 0 | open |
 | [C4.S4_3_10.Proofs3](units/C4.S4_3_10.Proofs3.md) | 4.3.10 (c+d x)^m (a+b tan)^n | 2 | 0 / 0 / 2 | open |
 | [C4.S4_3_12.Proofs](units/C4.S4_3_12.Proofs.md) | 4.3.12 (d+e x)^m tan(a+b x+c x^2)^n | 2 | 2 / 0 / 0 | open |
-| [C4.S4_3_1_2.Proofs1](units/C4.S4_3_1_2.Proofs1.md) | 4.3.1.2 (d sec)^m (a+b tan)^n | 2 | 0 / 2 / 0 | open |
-| [C4.S4_3_1_2.Proofs2](units/C4.S4_3_1_2.Proofs2.md) | 4.3.1.2 (d sec)^m (a+b tan)^n | 2 | 1 / 1 / 0 | open |
-| [C4.S4_3_1_2.Proofs3](units/C4.S4_3_1_2.Proofs3.md) | 4.3.1.2 (d sec)^m (a+b tan)^n | 3 | 0 / 1 / 2 | open |
+| [C4.S4_3_1_2.Proofs2](units/C4.S4_3_1_2.Proofs2.md) | 4.3.1.2 (d sec)^m (a+b tan)^n | 1 | 1 / 0 / 0 | open |
+| [C4.S4_3_1_2.Proofs3](units/C4.S4_3_1_2.Proofs3.md) | 4.3.1.2 (d sec)^m (a+b tan)^n | 2 | 0 / 0 / 2 | open |
 | [C4.S4_3_1_2.Proofs4](units/C4.S4_3_1_2.Proofs4.md) | 4.3.1.2 (d sec)^m (a+b tan)^n | 1 | 0 / 0 / 1 | open |
-| [C4.S4_3_2_1.Proofs2](units/C4.S4_3_2_1.Proofs2.md) | 4.3.2.1 (a+b tan)^m (c+d tan)^n | 1 | 0 / 0 / 1 | open |
-| [C4.S4_3_7.Proofs3](units/C4.S4_3_7.Proofs3.md) | 4.3.7 (d trig)^m (a+b (c tan)^n)^p | 1 | 0 / 1 / 0 | open |
-| [C4.S4_5_10.Proofs](units/C4.S4_5_10.Proofs.md) | 4.5.10 (c+d x)^m (a+b sec)^n | 1 | 1 / 0 / 0 | open |
 | [C4.S4_5_10.Proofs2](units/C4.S4_5_10.Proofs2.md) | 4.5.10 (c+d x)^m (a+b sec)^n | 4 | 0 / 0 / 4 | open |
-| [C4.S4_5_11.Proofs2](units/C4.S4_5_11.Proofs2.md) | 4.5.11 (e x)^m (a+b sec(c+d x^n))^p | 2 | 2 / 0 / 0 | open |
-| [C4.S4_5_1_1.Proofs](units/C4.S4_5_1_1.Proofs.md) | 4.5.1.1 (a+b sec)^n | 3 | 2 / 0 / 1 | open |
-| [C4.S4_5_1_1.Proofs2](units/C4.S4_5_1_1.Proofs2.md) | 4.5.1.1 (a+b sec)^n | 1 | 1 / 0 / 0 | open |
+| [C4.S4_5_1_1.Proofs](units/C4.S4_5_1_1.Proofs.md) | 4.5.1.1 (a+b sec)^n | 2 | 1 / 0 / 1 | open |
 | [C4.S4_5_1_1.Proofs5](units/C4.S4_5_1_1.Proofs5.md) | 4.5.1.1 (a+b sec)^n | 1 | 0 / 0 / 1 | open |
-| [C4.S4_5_1_2.Proofs1](units/C4.S4_5_1_2.Proofs1.md) | 4.5.1.2 (d sec)^n (a+b sec)^m | 2 | 0 / 2 / 0 | open |
 | [C4.S4_5_1_2.Proofs2](units/C4.S4_5_1_2.Proofs2.md) | 4.5.1.2 (d sec)^n (a+b sec)^m | 2 | 0 / 0 / 2 | open |
-| [C4.S4_5_1_2.Proofs3](units/C4.S4_5_1_2.Proofs3.md) | 4.5.1.2 (d sec)^n (a+b sec)^m | 4 | 4 / 0 / 0 | open |
+| [C4.S4_5_1_2.Proofs3](units/C4.S4_5_1_2.Proofs3.md) | 4.5.1.2 (d sec)^n (a+b sec)^m | 2 | 2 / 0 / 0 | open |
 | [C4.S4_5_1_2.Proofs4](units/C4.S4_5_1_2.Proofs4.md) | 4.5.1.2 (d sec)^n (a+b sec)^m | 2 | 0 / 0 / 2 | open |
-| [C4.S4_5_1_2.Proofs5](units/C4.S4_5_1_2.Proofs5.md) | 4.5.1.2 (d sec)^n (a+b sec)^m | 1 | 0 / 1 / 0 | open |
 | [C4.S4_5_1_2.Proofs6](units/C4.S4_5_1_2.Proofs6.md) | 4.5.1.2 (d sec)^n (a+b sec)^m | 1 | 0 / 0 / 1 | open |
 | [C4.S4_5_1_4.Proofs](units/C4.S4_5_1_4.Proofs.md) | 4.5.1.4 (d tan)^n (a+b sec)^m | 1 | 0 / 0 / 1 | open |
 | [C4.S4_5_1_4.Proofs2](units/C4.S4_5_1_4.Proofs2.md) | 4.5.1.4 (d tan)^n (a+b sec)^m | 1 | 0 / 0 / 1 | open |
 | [C4.S4_5_2_1.Proofs1](units/C4.S4_5_2_1.Proofs1.md) | 4.5.2.1 (a+b sec)^m (c+d sec)^n | 1 | 0 / 0 / 1 | open |
-| [C4.S4_5_2_1.Proofs2](units/C4.S4_5_2_1.Proofs2.md) | 4.5.2.1 (a+b sec)^m (c+d sec)^n | 3 | 2 / 0 / 1 | open |
+| [C4.S4_5_2_1.Proofs2](units/C4.S4_5_2_1.Proofs2.md) | 4.5.2.1 (a+b sec)^m (c+d sec)^n | 2 | 1 / 0 / 1 | open |
 | [C4.S4_5_2_1.ProofsLocallyConstantFactor](units/C4.S4_5_2_1.ProofsLocallyConstantFactor.md) | 4.5.2.1 (a+b sec)^m (c+d sec)^n | 1 | 0 / 1 / 0 | open |
 | [C4.S4_5_2_2.Proofs1](units/C4.S4_5_2_2.Proofs1.md) | 4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n | 2 | 2 / 0 / 0 | open |
 | [C4.S4_5_2_2.Proofs2](units/C4.S4_5_2_2.Proofs2.md) | 4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n | 4 | 0 / 2 / 2 | open |
 | [C4.S4_5_2_2.Proofs4](units/C4.S4_5_2_2.Proofs4.md) | 4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n | 4 | 0 / 0 / 4 | open |
 | [C4.S4_5_2_2.Proofs9](units/C4.S4_5_2_2.Proofs9.md) | 4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n | 1 | 0 / 1 / 0 | open |
-| [C4.S4_5_3_1.Proofs1](units/C4.S4_5_3_1.Proofs1.md) | 4.5.3.1 (a+b sec)^m (d sec)^n (A+B sec) | 2 | 1 / 1 / 0 | open |
 | [C4.S4_5_3_1.Proofs3](units/C4.S4_5_3_1.Proofs3.md) | 4.5.3.1 (a+b sec)^m (d sec)^n (A+B sec) | 1 | 0 / 0 / 1 | open |
 | [C4.S4_5_3_1.Proofs4](units/C4.S4_5_3_1.Proofs4.md) | 4.5.3.1 (a+b sec)^m (d sec)^n (A+B sec) | 1 | 0 / 0 / 1 | open |
-| [C4.S4_5_7.Proofs4](units/C4.S4_5_7.Proofs4.md) | 4.5.7 (d trig)^m (a+b (c sec)^n)^p | 1 | 0 / 1 / 0 | open |
 | [C4.S4_5_9.Proofs4](units/C4.S4_5_9.Proofs4.md) | 4.5.9 trig^m (a+b sec^n+c sec^(2 n))^p | 1 | 0 / 0 / 1 | open |
 | [C4.S4_7_1.Proofs1](units/C4.S4_7_1.Proofs1.md) | 4.7.1 Sine normalization rules | 2 | 0 / 2 / 0 | open |
 | [C4.S4_7_3.Proofs](units/C4.S4_7_3.Proofs.md) | 4.7.3 Secant normalization rules | 2 | 0 / 2 / 0 | open |
 | [C4.S4_7_4.Proofs2](units/C4.S4_7_4.Proofs2.md) | 4.7.4 (c trig)^m (d trig)^n | 4 | 1 / 3 / 0 | open |
-| [C4.S4_7_5.Proofs](units/C4.S4_7_5.Proofs.md) | 4.7.5 Inert trig functions | 3 | 3 / 0 / 0 | open |
+| [C4.S4_7_5.Proofs](units/C4.S4_7_5.Proofs.md) | 4.7.5 Inert trig functions | 2 | 2 / 0 / 0 | open |
 | [C4.S4_7_5.Proofs3](units/C4.S4_7_5.Proofs3.md) | 4.7.5 Inert trig functions | 1 | 0 / 0 / 1 | open |
-| [C4.S4_7_5.Proofs4](units/C4.S4_7_5.Proofs4.md) | 4.7.5 Inert trig functions | 2 | 1 / 1 / 0 | open |
-| [C4.S4_7_5.Proofs5](units/C4.S4_7_5.Proofs5.md) | 4.7.5 Inert trig functions | 2 | 1 / 1 / 0 | open |
+| [C4.S4_7_5.Proofs4](units/C4.S4_7_5.Proofs4.md) | 4.7.5 Inert trig functions | 1 | 0 / 1 / 0 | open |
+| [C4.S4_7_5.Proofs5](units/C4.S4_7_5.Proofs5.md) | 4.7.5 Inert trig functions | 1 | 0 / 1 / 0 | open |
 | [C4.S4_7_8.Proofs2](units/C4.S4_7_8.Proofs2.md) | 4.7.8 u trig(a+b log(c x^n))^p | 2 | 2 / 0 / 0 | open |
 | [C4.S4_7_8.Proofs4](units/C4.S4_7_8.Proofs4.md) | 4.7.8 u trig(a+b log(c x^n))^p | 2 | 2 / 0 / 0 | open |
-| [C4.S4_7_9.Proofs4](units/C4.S4_7_9.Proofs4.md) | 4.7.9 Active trig functions | 1 | 1 / 0 / 0 | open |
