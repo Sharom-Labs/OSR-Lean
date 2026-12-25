@@ -34,8 +34,8 @@ theorem rule4_substitution [CharZero 𝕜] (L : Laws I P)
     IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero, neg_eq_zero,
     CondF, List.mem_singleton, toInt_ofNat, toInt_one, toInt_neg_one, exists_eq_left', Option.some.injEq, exists_const] at hc hF ⊢
   refine ⟨fun v => v + -1 * I.ext.fn "S" [env "a", env "d", env "b", env "e", env "c"], fun s => s + I.ext.fn "S" [env "a", env "d", env "b", env "e", env "c"], 1, 1, (hasDerivAt_id' t).add_const _, by fun_prop, by ring,
-    fun v => rfl, fun v _ => hc.2.1.1.1.1, fun s h => ?_, ?_, fun v _ Φ => (one_mul _).symm⟩
-  · simp only [hc.2.1.1.1.1, true_and, and_true]
+    fun v => rfl, fun v _ => hc.2.1.1.1, fun s h => ?_, ?_, fun v _ Φ => (one_mul _).symm⟩
+  · simp only [hc.2.1.1.1, true_and, and_true]
     exact h
   · simp only [show ∀ u : 𝕜, t + -1 * u + u = t from fun u => by ring, one_mul, mul_one]
 
@@ -63,8 +63,8 @@ theorem rule5_substitution [CharZero 𝕜] (L : Laws I P)
     IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero, neg_eq_zero,
     CondF, List.mem_singleton, toInt_ofNat, toInt_one, toInt_neg_one, exists_eq_left', Option.some.injEq, exists_const] at hc hF ⊢
   refine ⟨fun v => v + -1 * I.ext.fn "S" [env "a", env "d", env "b", env "e"], fun s => s + I.ext.fn "S" [env "a", env "d", env "b", env "e"], 1, 1, (hasDerivAt_id' t).add_const _, by fun_prop, by ring,
-    fun v => rfl, fun v _ => hc.2.1.1.1.1, fun s h => ?_, ?_, fun v _ Φ => (one_mul _).symm⟩
-  · simp only [hc.2.1.1.1.1, true_and, and_true]
+    fun v => rfl, fun v _ => hc.2.1.1.1, fun s h => ?_, ?_, fun v _ Φ => (one_mul _).symm⟩
+  · simp only [hc.2.1.1.1, true_and, and_true]
     exact h
   · simp only [show ∀ u : 𝕜, t + -1 * u + u = t from fun u => by ring, one_mul, mul_one]
 
