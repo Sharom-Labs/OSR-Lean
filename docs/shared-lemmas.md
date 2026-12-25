@@ -182,6 +182,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`LocallyConstantFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LocallyConstantFactor.lean) | Locally constant factors: rules `∫ F = C(x) ∫ H`. |
 | [`LocallyConstantMonomials.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LocallyConstantMonomials.lean) | Powers of `x` with sums of exponents. |
 | [`LocallyConstantOffCut.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LocallyConstantOffCut.lean) | Locally constant factors off a branch cut. |
+| [`LocallyConstantPairs.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LocallyConstantPairs.lean) | Two integrals with locally constant factors. |
 | [`LocallyConstantPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LocallyConstantPowers.lean) | Locally constant products of powers, from the logarithmic derivatives of the bases. |
 | [`LocallyConstantQuotients.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LocallyConstantQuotients.lean) | A power of a square or a product, divided by the powers of its factors. |
 | [`LocallyConstantRatios.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LocallyConstantRatios.lean) | A power divided by the power of a constant multiple of its base. |
