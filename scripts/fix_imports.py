@@ -52,6 +52,7 @@ WORK = ROOT / ".lake" / "fix-imports"
 FACTS = ROOT / "scripts" / "imports" / "Facts.lean"
 DRAFT = "OSRDraft"  # compiled by `everything`: it imports all that a draft may use
 STATED = re.compile(r"OSR/Rubi/C\d+/S\w+/Stated\w*\.lean")  # scripts/state_rubi_rules.py writes their headers
+MANY = 100  # files that `--check` reads for the sake of one header; each takes some hundredths of a second
 # What a draft does not see at first: proofs (a name from them is looked up), records, and tests.
 HIDDEN = re.compile(r"OSR\.Rubi\..*\.Proofs\w*|OSR|OSR\.ThirdParty\..*")
 
@@ -481,6 +482,12 @@ def check(files: list[Path]) -> list[Path]:
         text = file.read_text(encoding="utf-8")
         h = g.parse(text)
         if h.is_module and not h.keep_all and built(module_of(file)).olean.exists():
+            memory = Remembered()
+            new = sum(built(m).olean.exists() and not memory.get(m, built(m)) for m in dependents(module_of(file)))
+            if new > MANY:
+                print(f"{shown(file)}: not checked, because {new} files that depend on it have to be read first; "
+                      "just fix-imports does that")
+                continue
             todo[module_of(file)] = (file, h, text)
     if not todo:
         return []
