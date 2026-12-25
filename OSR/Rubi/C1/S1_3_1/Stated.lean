@@ -158,13 +158,7 @@ def rule17 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.app2 .mul (.app2 .add (.app2 .mul (.app2 .mul (.int 3) (.var "d")) (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f"))) (.pow (.app2 .mul (.int 3) (.var "d")) (.int (-1)))) (.app2 .mul (.var "f") (.var "x"))) (.var "m")) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.pow (.app2 .mul (.int 3) (.var "c")) (.int (-1))))) (.app2 .mul (.var "d") (.pow (.var "x") (.int 3)))) (.var "p"))))]
   substs := [("I1", (.app2 .add (.var "x") (.app2 .mul (.var "c") (.pow (.app2 .mul (.int 3) (.var "d")) (.int (-1))))))]
   independent := ["e", "f", "m", "a", "b", "c", "d", "p"]
-  conditions := [.eq (.app2 .add (.pow (.var "c") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 3)) (.var "b")) (.var "d"))) (.int 0),
-    .ne (.var "f") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "p") (.int 0)]
+  conditions := [.eq (.app2 .add (.pow (.var "c") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 3)) (.var "b")) (.var "d"))) (.int 0), .ne (.var "c") (.int 0), .ne (.var "d") (.int 0)]
   priority := 203073
   description := "RUBI 1.3.1 #17"
   provenance := migratedList "rubi:1 Algebraic functions/1.3 Polynomial products/1.3.1 u (a+b x+c x^2+d x^3)^p:17" "1 Algebraic functions/1.3 Polynomial products/1.3.1 u (a+b x+c x^2+d x^3)^p.m#17"

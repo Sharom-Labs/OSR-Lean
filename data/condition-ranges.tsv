@@ -6847,3 +6847,62 @@ integration.rubi_7_3_1_r157	*	-	-	sufficient
 integration.rubi_7_3_4_r137	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
 integration.rubi_7_3_4_r137	all	EqQ[Add[Multiply[Power[c, 2], f], g], 0]	-	-	RUBI's tests only choose between rules. Over ℝ the logarithm of -c^2 x^2 has no value; the variant integration.rubi_7_3_4_r137_corrected has ln|c^2 x^2|.
 integration.rubi_7_3_4_r137	*	-	-	sufficient	
+integration.rubi_1_1_2_8_r73	all	Not[IntegerQ[n]]; IntegerQ[m]; IntegerQ[p]; NeQ[d, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_8_r73	*	-	sufficient	sufficient	The formula can also hold for some other parameters, where the powers have a value for another reason.
+integration.rubi_1_1_2_8_r74	all	Not[IntegerQ[m]]; IntegerQ[n]; IntegerQ[p]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_8_r74	*	-	sufficient	sufficient	The formula can also hold for some other parameters, where the powers have a value for another reason.
+integration.rubi_1_1_2_9_r93	all	Not[IntegerQ[m]]; IntegerQ[n]; IntegerQ[p]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_9_r93	*	-	sufficient	sufficient	The formula can also hold for some other parameters, where the powers have a value for another reason.
+integration.rubi_1_2_1_3_r88	all	Not[IntegerQ[m]]; IntegerQ[n]; IntegerQ[p]; NeQ[e, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_3_r88	*	-	sufficient	sufficient	The formula can also hold for some other parameters, where the powers have a value for another reason.
+integration.rubi_1_2_1_2_r89	all	Not[IntegerQ[m]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r89	follows	Not[IntegerQ[m]]	yes	yes	m is 1/2 or -1/2 in RUBI's rule.
+integration.rubi_1_2_1_2_r89	*	-	sufficient	sufficient	The formula can also hold for some other parameters, where the powers have a value for another reason.
+integration.rubi_1_1_4_1_r9	all	NeQ[n, 2]; NeQ[b, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_4_1_r9	*	-	exact	exact	For all other parameters the result has no value or is not an antiderivative of the integrand.
+integration.rubi_1_1_4_2_r17	all	EqQ[m, Add[Multiply[j, Power[2, -1]], Multiply[-1, 1]]]; NeQ[n, j]; NeQ[b, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_4_2_r17	*	-	exact	exact	For all other parameters the result has no value or is not an antiderivative of the integrand.
+integration.rubi_1_2_4_1_r4	all	EqQ[r, Add[Multiply[2, n], Multiply[-1, 2]]]; NeQ[n, 2]; NeQ[Add[Power[b, 2], Multiply[Multiply[Multiply[-1, 4], a], c]], 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_4_1_r4	*	-	sufficient	sufficient	For c = 0 the formula holds for every r.
+integration.rubi_1_2_4_2_r3	all	EqQ[r, Add[Multiply[2, n], Multiply[-1, q]]]; EqQ[m, Add[Multiply[q, Power[2, -1]], Multiply[-1, 1]]]; NeQ[n, q]; NeQ[Add[Power[b, 2], Multiply[Multiply[Multiply[-1, 4], a], c]], 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_4_2_r3	*	-	sufficient	sufficient	For c = 0 the formula holds for every r.
+integration.rubi_1_3_1_r17	all	EqQ[Add[Power[c, 2], Multiply[Multiply[Multiply[-1, 3], b], d]], 0]; NeQ[c, 0]; NeQ[d, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_3_1_r17	*	-	sufficient	sufficient	
+integration.rubi_1_2_1_1_r10	all	Or[IntegerQ[p], GtQ[Add[Multiply[4, a], Multiply[Multiply[-1, Power[b, 2]], Power[c, -1]]], 0]]; NeQ[c, 0]; NeQ[Add[Power[b, 2], Multiply[Multiply[Multiply[-1, 4], a], c]], 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_1_r10	*	-	exact	sufficient	Over ℝ, for all other parameters the result has no value; over ℂ the formula can fail for them.
+integration.rubi_1_2_1_2_r121	all	Or[IntegerQ[p], GtQ[Add[Multiply[4, a], Multiply[Multiply[-1, Power[b, 2]], Power[c, -1]]], 0]]; NeQ[c, 0]; NeQ[Add[Power[b, 2], Multiply[Multiply[Multiply[-1, 4], a], c]], 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r121	*	-	exact	sufficient	Over ℝ, for all other parameters the result has no value; over ℂ the formula can fail for them.
+integration.rubi_1_3_2_r7	all	EqQ[n2, Multiply[2, n]]; EqQ[Add[Multiply[a, Power[B, 2]], Multiply[Multiply[Multiply[-1, Power[A, 2]], d], Power[Add[n, Multiply[-1, 1]], 2]]], 0]; EqQ[Add[Multiply[B, c], Multiply[Multiply[Multiply[2, A], d], Add[n, Multiply[-1, 1]]]], 0]; NeQ[Add[n, Multiply[-1, 1]], 0]; NeQ[A, 0]; NeQ[B, 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_3_2_r7	added	NeQ[Add[n, Multiply[-1, 1]], 0]	fails	fails	
+integration.rubi_1_3_2_r7	*	-	sufficient	sufficient	For n = 0, or where a coefficient is 0, the formula can still hold.
+integration.rubi_1_3_2_r8	all	EqQ[n2, Multiply[2, n]]; EqQ[k, Multiply[2, Add[m, 1]]]; EqQ[Add[Multiply[Multiply[a, Power[B, 2]], Power[Add[m, 1], 2]], Multiply[Multiply[Multiply[-1, Power[A, 2]], d], Power[Add[Add[m, Multiply[-1, n]], 1], 2]]], 0]; EqQ[Add[Multiply[Multiply[B, c], Add[m, 1]], Multiply[Multiply[Multiply[Multiply[-1, 2], A], d], Add[Add[m, Multiply[-1, n]], 1]]], 0]; NeQ[Add[m, 1], 0]; NeQ[Add[Add[m, Multiply[-1, n]], 1], 0]; NeQ[A, 0]; NeQ[B, 0]; NeQ[n, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_3_2_r8	added	NeQ[Add[m, 1], 0]	has no value	has no value	
+integration.rubi_1_3_2_r8	added	NeQ[Add[Add[m, Multiply[-1, n]], 1], 0]	fails	fails	
+integration.rubi_1_3_2_r8	*	-	sufficient	sufficient	For n = 0, or where a coefficient is 0, the formula can still hold.
+integration.rubi_1_3_1_r8	all	EqQ[Expon[Px, x], 3]; NeQ[Coeff[Px, x, 3], 0]; EqQ[Add[Power[Coeff[Px, x, 2], 2], Multiply[-1, 3, Coeff[Px, x, 1], Coeff[Px, x, 3]]], 0]; NeQ[Coeff[Px, x, 2], 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_3_1_r8	added	NeQ[Coeff[Px, x, 2], 0]	has no value	has no value	
+integration.rubi_1_3_1_r8	*	-	sufficient	sufficient	The formula needs a polynomial with this degree, and denominators that are not 0.
+integration.rubi_1_3_1_r11	all	EqQ[Expon[Px, x], 3]; NeQ[Coeff[Px, x, 3], 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_3_1_r11	*	-	sufficient	sufficient	The formula needs a polynomial with this degree, and denominators that are not 0.
+integration.rubi_1_3_1_r20	all	EqQ[Expon[P3, x], 3]; NeQ[Coeff[P3, x, 3], 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_3_1_r20	*	-	sufficient	sufficient	The formula needs a polynomial with this degree, and denominators that are not 0.
+integration.rubi_1_2_2_1_r19	all	EqQ[Expon[P4, x], 4]; NeQ[Coeff[P4, x, 4], 0]; EqQ[Add[Power[Coeff[P4, x, 3], 3], Multiply[-1, 4, Coeff[P4, x, 2], Coeff[P4, x, 3], Coeff[P4, x, 4]], Multiply[8, Coeff[P4, x, 1], Power[Coeff[P4, x, 4], 2]]], 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_1_r19	*	-	sufficient	sufficient	The formula needs a polynomial with this degree, and denominators that are not 0.
+integration.rubi_1_2_2_5_r9	all	EqQ[Expon[Q4, x], 4]; NeQ[Coeff[Q4, x, 4], 0]; EqQ[Add[Power[Coeff[Q4, x, 3], 3], Multiply[-1, 4, Coeff[Q4, x, 2], Coeff[Q4, x, 3], Coeff[Q4, x, 4]], Multiply[8, Coeff[Q4, x, 1], Power[Coeff[Q4, x, 4], 2]]], 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_2_5_r9	*	-	sufficient	sufficient	The formula needs a polynomial with this degree, and denominators that are not 0.
+integration.rubi_1_1_3_2_r65	all	NeQ[Add[m, 1], 0]; Or[Or[Not[IntegerQ[n]], Not[IntegerQ[m]]], IntegerQ[Multiply[n, Power[Add[m, 1], -1]]]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_3_2_r65	added	NeQ[Add[m, 1], 0]	has no value	has no value	
+integration.rubi_1_1_3_2_r65	follows	Or[Or[Not[IntegerQ[n]], Not[IntegerQ[m]]], IntegerQ[Multiply[n, Power[Add[m, 1], -1]]]]	yes	yes	2 n is no integer in RUBI's rule, so n is none.
+integration.rubi_1_1_3_2_r65	*	-	sufficient	-	For negative x and integers m and n, the new power (x^(m + 1))^(n/(m + 1)) can have the wrong sign, or no value.
+integration.rubi_1_2_2_7_r1	all	-	-	-	RUBI's tests only choose between rules.
+integration.rubi_1_2_2_7_r1	*	-	sufficient	sufficient	The formula needs only that Px is a polynomial.
+integration.release4173_1_2_2_7_r32	all	-	-	-	RUBI's tests only choose between rules.
+integration.release4173_1_2_2_7_r32	*	-	sufficient	sufficient	The formula needs only that Px is a polynomial.
+integration.release4173_1_1_1_3_r23	all	EqQ[Add[Add[m, n], 1], 0]; RationalQ[m]; NeQ[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], 0]	-	-	RUBI's other tests only choose between rules.
+integration.release4173_1_1_1_3_r23	follows	RationalQ[m]	yes	yes	n is rational in RUBI's rule, and m = -n - 1.
+integration.release4173_1_1_1_3_r23	added	NeQ[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], 0]	has no value	has no value	
+integration.release4173_1_1_1_3_r23	*	-	sufficient	sufficient	For an irrational exponent the denominator k has no meaning.
+integration.rubi_1_1_1_3_r71	all	EqQ[Add[Add[m, n], 1], 0]; RationalQ[m]; NeQ[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_1_3_r71	follows	RationalQ[m]	yes	yes	n is rational in RUBI's rule, and m = -n - 1.
+integration.rubi_1_1_1_3_r71	added	NeQ[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], 0]	has no value	has no value	
+integration.rubi_1_1_1_3_r71	*	-	sufficient	sufficient	For an irrational exponent the denominator k has no meaning.

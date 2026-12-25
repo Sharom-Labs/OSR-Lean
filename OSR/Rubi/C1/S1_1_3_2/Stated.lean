@@ -749,16 +749,7 @@ def rule84 : CRule where
   integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "a1") (.app2 .mul (.var "b1") (.pow (.var "x") (.app2 .mul (.var "n") (.pow (.app2 .add (.var "m") (.int 1)) (.int (-1))))))) (.var "p")) (.pow (.app2 .add (.var "a2") (.app2 .mul (.var "b2") (.pow (.var "x") (.app2 .mul (.var "n") (.pow (.app2 .add (.var "m") (.int 1)) (.int (-1))))))) (.var "p"))))]
   substs := [("I1", (.pow (.var "x") (.app2 .add (.var "m") (.int 1))))]
   independent := ["m", "a1", "b1", "n", "p", "a2", "b2"]
-  conditions := [.eq (.app2 .add (.app2 .mul (.var "a2") (.var "b1")) (.app2 .mul (.var "a1") (.var "b2"))) (.int 0),
-    .int (.app2 .mul (.app2 .mul (.int 2) (.var "n")) (.pow (.app2 .add (.var "m") (.int 1)) (.int (-1)))),
-    .nint (.app2 .mul (.int 2) (.var "n")),
-    .ne (.var "m") (.int 0),
-    .ne (.var "a1") (.int 0),
-    .ne (.var "b1") (.int 0),
-    .ne (.var "n") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.var "a2") (.int 0),
-    .ne (.var "b2") (.int 0)]
+  conditions := [.ne (.app2 .add (.var "m") (.int 1)) (.int 0), .or (.or (.nint (.var "n")) (.nint (.var "m"))) (.int (.app2 .mul (.var "n") (.pow (.app2 .add (.var "m") (.int 1)) (.int (-1)))))]
   priority := 201109
   description := "RUBI 1.1.3.2 #65"
   provenance := migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.2 (c x)^m (a+b x^n)^p:65" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.2 (c x)^m (a+b x^n)^p.m#65"
