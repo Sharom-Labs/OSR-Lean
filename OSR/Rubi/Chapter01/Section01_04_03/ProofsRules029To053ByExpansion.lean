@@ -3,12 +3,12 @@ module
 public import OSR.Rubi.Chapter01.Section01_04_03.StatedRules001To063
 public import OSR.Toolkit.LinearCombinationNear
 import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
 import OSR.Toolkit.General
 import OSR.Toolkit.LinearCombinationRoots
 import OSR.Toolkit.MiscellaneousAlgebraic
+import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
@@ -1155,6 +1155,25 @@ theorem rubi01_04_03Rule041LinearOverProductOfLinearAndSqrtCubicBinomialExpansio
 theorem rubi01_04_03Rule041LinearOverProductOfLinearAndSqrtCubicBinomialExpansion_holds_real : rubi01_04_03Rule041LinearOverProductOfLinearAndSqrtCubicBinomialExpansion.HoldsForAllExponents .real := rubi01_04_03Rule041LinearOverProductOfLinearAndSqrtCubicBinomialExpansion_holds_of_laws InterpretationLawsNearPoint.real
 
 theorem rubi01_04_03Rule041LinearOverProductOfLinearAndSqrtCubicBinomialExpansion_holds_complex : rubi01_04_03Rule041LinearOverProductOfLinearAndSqrtCubicBinomialExpansion.HoldsForAllExponents .complex := rubi01_04_03Rule041LinearOverProductOfLinearAndSqrtCubicBinomialExpansion_holds_of_laws InterpretationLawsNearPoint.complex
+
+end
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+def rubi01_04_03Rule031SqrtOfProductOfXAndSumOfXAndSqrtQuadraticBinomialOverProductOfXAndSqrtQuadraticBinomialRewritingCopyFrom01_03_03.heads : List HeadSemantics := []
+
+/-- Instance: `a = b = c = d = e = 1`, at `x = 1`. -/
+theorem rubi01_04_03Rule031SqrtOfProductOfXAndSumOfXAndSqrtQuadraticBinomialOverProductOfXAndSqrtQuadraticBinomialRewritingCopyFrom01_03_03_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_03Rule031SqrtOfProductOfXAndSumOfXAndSqrtQuadraticBinomialOverProductOfXAndSqrtQuadraticBinomialRewritingCopyFrom01_03_03.heads rubi01_04_03Rule031SqrtOfProductOfXAndSumOfXAndSqrtQuadraticBinomialOverProductOfXAndSqrtQuadraticBinomialRewritingCopyFrom01_03_03 .complex := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_04_03Rule031SqrtOfProductOfXAndSumOfXAndSqrtQuadraticBinomialOverProductOfXAndSqrtQuadraticBinomialRewritingCopyFrom01_03_03.heads], fun E _ => ?_⟩
+  refine (InterpretationLaws.complexWithHeads E).reductionHolds_of_linear_combination (by decide) fun env _ t hF => ?_
+  simp only [rubi01_04_03Rule031SqrtOfProductOfXAndSumOfXAndSqrtQuadraticBinomialOverProductOfXAndSqrtQuadraticBinomialRewritingCopyFrom01_03_03, assignmentWithIntegrals, AllIntegrandsDefined] at hF ⊢
+  read_rule at hF ⊢
+  generalize (FieldInterpretation.complex.withHeadInterpretation E).root (env "c" + env "d" * t ^ 2) 2 = S at *
+  have he : env "e" * t * (env "a" * t + env "b" * S) = env "a" * env "e" * t ^ 2 + env "b" * env "e" * t * S := by ring
+  rw [← he]
+  exact ⟨hF, rfl⟩
 
 end
 

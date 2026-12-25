@@ -4,15 +4,18 @@ public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules001To088AndUnrele
 public import OSR.Toolkit.General
 public import OSR.Toolkit.LinearCombinationFunctions
 public import OSR.Toolkit.TrinomialProducts
-import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.QuadraticToolkit
 import OSR.FractionalPower.RealCounterexample
 import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsVersion4_16Rules057To067OfLinearPower
 import OSR.Rubi.Chapter01.Section01_02_01_02.RuleLemmas
+import OSR.Toolkit.FactorSlope
 import OSR.Toolkit.IntegerLiterals
-import OSR.Toolkit.MiscellaneousAlgebraic
 import OSR.Toolkit.PerfectSquarePower
+import OSR.Toolkit.RootQuotient
+import OSR.Toolkit.ScaledRootRatio
+import OSR.Toolkit.SquareRootRatio
+import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
@@ -909,6 +912,66 @@ theorem rubi01_02_01_02Rule012LinearPowerTimesQuadraticPowerReduction_holds_real
 
 theorem rubi01_02_01_02Rule012LinearPowerTimesQuadraticPowerReduction_holds_complex : rubi01_02_01_02Rule012LinearPowerTimesQuadraticPowerReduction.HoldsForAllExponents .complex :=
   rubi01_02_01_02Rule012LinearPowerTimesQuadraticPowerReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
+
+end
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+/-- Normalize the quadratic where the scaling is defined and the new root is off its cut. -/
+def rubi01_02_01_02Rule019LinearPowerOverSqrtQuadraticRewritingAwayFromBranchCuts : CalculusRule := { rubi01_02_01_02Rule019LinearPowerOverSqrtQuadraticRewriting with
+  id := "integration.rubi01_02_01_02Rule019LinearPowerOverSqrtQuadraticRewritingAwayFromBranchCuts"
+  conditions := rubi01_02_01_02Rule019LinearPowerOverSqrtQuadraticRewriting.conditions ++ [.ne (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0)]
+  offCutComplex := [(.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2))))) (.pow (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int (-1))))]
+  description := "Scaled quadratic square-root rewriting away from the new branch cut" }
+
+def rubi01_02_01_02Rule019LinearPowerOverSqrtQuadraticRewritingAwayFromBranchCuts.heads : List HeadSemantics := []
+
+/-- Instance: `a = b = 2`, `c = d = e = 1`, `m = 1/2`, at `x = 1`. -/
+theorem rubi01_02_01_02Rule019LinearPowerOverSqrtQuadraticRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule019LinearPowerOverSqrtQuadraticRewritingAwayFromBranchCuts.heads rubi01_02_01_02Rule019LinearPowerOverSqrtQuadraticRewritingAwayFromBranchCuts .complex := by
+  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_locally_constant_factor
+    ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi01_02_01_02Rule019LinearPowerOverSqrtQuadraticRewritingAwayFromBranchCuts])
+    (by simp [AllHeadsHaveMeaning, rubi01_02_01_02Rule019LinearPowerOverSqrtQuadraticRewritingAwayFromBranchCuts.heads]) fun E _ env hc t hF => ?_
+  let I := FieldInterpretation.complex.withHeadInterpretation E
+  let P := PowerExtension.complexWithHeads E
+  have L := InterpretationLaws.complexWithHeads E
+  have hF := hF.self_of_nhds
+  simp only [rubi01_02_01_02Rule019LinearPowerOverSqrtQuadraticRewritingAwayFromBranchCuts, rubi01_02_01_02Rule019LinearPowerOverSqrtQuadraticRewriting, List.mem_singleton, forall_eq,
+    List.cons_append, List.nil_append] at hc hF ⊢
+  read_rule at hc hF ⊢
+  try simp only [L.pow.pow_two, L.pow.pow_neg_one] at *
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "m" = m at hc hF ⊢
+  casesm* _ ∧ _
+  have hc0 : c ≠ 0 := by assumption
+  generalize b ^ 2 + -1 * 4 * a * c = D at *
+  have hD : D ≠ 0 := by assumption
+  let W : ℂ → ℂ := fun x => a + b * x + c * x ^ 2
+  let U : ℂ → ℂ := fun x => -1 * c * W x * D⁻¹
+  have fac : ∀ x, U x = (-1 * c * D⁻¹) * W x := fun x => by dsimp [U]; ring
+  have hk : -1 * c * D⁻¹ ≠ 0 := mul_ne_zero (mul_ne_zero (by norm_num) hc0) (inv_ne_zero hD)
+  have hw : HasDerivAt W (b + c * (2 * t)) t := by
+    simpa [W] using (((hasDerivAt_id' t).const_mul b).const_add a).fun_add (((hasDerivAt_id' t).fun_pow 2).const_mul c)
+  have slope : HasNonzeroDerivativeNear t U :=
+    ((hasNonzeroDerivativeNear_of_quadratic hc0 (f := W) (fun _ => rfl)).const_mul hk).congr fac
+  refine ⟨⟨.of_forall (fun _ => by first | exact hD | exact ⟨hD, trivial⟩ | tauto), slope⟩, fun cut => ?_⟩
+  have hW : I.rootDefined (W t) 2 := by assumption
+  have hU : I.rootDefined (U t) 2 := rootDefined_complex_of_mem_slitPlane E cut
+  have u0 : U t ≠ 0 := Complex.slitPlane_ne_zero cut
+  have w0 : W t ≠ 0 := fun h => u0 (by rw [fac, h, mul_zero])
+  have uR := (L.root_sq_eq_and_root_ne_zero ⟨hU, u0⟩).2.2.2
+  have wR := (L.root_sq_eq_and_root_ne_zero ⟨hW, w0⟩).2.2.2
+  have eU : -1 * a * c * D⁻¹ + -1 * b * c * t * D⁻¹ + -1 * c ^ 2 * t ^ 2 * D⁻¹ = U t := by
+    dsimp [U, W]
+    ring
+  refine ⟨?_, ?_, L.hasDerivAt_scaled_root_div_root_eq_zero hk hw hW w0 hU fac, ?_⟩
+  all_goals try rw [eU]
+  all_goals simp only [ne_eq, mul_eq_zero, inv_eq_zero, not_or, mul_inv, one_mul] at *
+  all_goals try casesm* _ ∧ _
+  all_goals try (solve | repeat' apply And.intro <;> first | assumption | trivial)
+  generalize I.root (U t) 2 = R at uR ⊢
+  generalize I.root (W t) 2 = S at wR ⊢
+  field_simp
 
 end
 
