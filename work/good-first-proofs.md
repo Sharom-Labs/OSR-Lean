@@ -323,23 +323,6 @@ conditions: {FreeQ[{a, b}, x]}
 result:     Add[Multiply[Atan[Multiply[Add[1, Multiply[2, Rt[b, 3], x, Power[Power[Add[a, Multiply[b, Power[x, 3]]], Multiply[1, Power[3, -1]]], -1]]], Power[Sqrt[3], -1]]], Power[Multiply[Sqrt[3], Rt[b, 3]], -1]], Multiply[-1, Log[Add[Power[Add[a, Multiply[b, Power[x, 3]]], Multiply[1, Power[3, -1]]], Multiply[-1, Rt[b, 3], x]]], Power[Multiply[2, Rt[b, 3]], -1]]]
 ```
 
-## [C1.S1_4_1.Proofs4](units/C1.S1_4_1.Proofs4.md)
-
-### 1.4.1 #40 `rule40` (easy)
-
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rule40_v2_real`, `rule40_v2_complex` (or `_v2fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
-- Exponents: symbolic exponent (m, n): fully proved only with a `_v2fractional_` proof.
-- Result has 1 residual integral(s).
-- Closest proved rule: 1.4.1 #39, `OSR.Rubi.S1_4_1.rule39_fractional_real` in `OSR.Rubi.C1.S1_4_1.Proofs2` (similarity 0.8).
-- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.
-
-```
-pattern:    Int[Multiply[Power[Multiply[a., v_], m_], Power[Multiply[b., v_], n_], Fx.], x_symbol]
-conditions: {FreeQ[{a, b, m, n}, x], Not[IntegerQ[m]], Not[IntegerQ[n]], Not[IntegerQ[Add[m, n]]]}
-result:     Star[Multiply[Power[b, IntPart[n]], Power[Multiply[b, v], FracPart[n]], Power[Multiply[Power[a, IntPart[n]], Power[Multiply[a, v], FracPart[n]]], -1]], Int[Multiply[Power[Multiply[a, v], Add[m, n]], Fx], x]]
-```
-
 ## [C1.S1_1_3_7.Proofs4](units/C1.S1_1_3_7.Proofs4.md)
 
 ### 1.1.3.7 #8 `rule8` (easy)

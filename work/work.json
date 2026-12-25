@@ -1,5 +1,5 @@
 {
- "commit": "d46ba731",
+ "commit": "c5a853d0",
  "units": {
   "C1.S1_1_1_1.Proofs4": {
    "unit": "C1.S1_1_1_1.Proofs4",
@@ -21,7 +21,7 @@
       "OSR.Rubi.S1_1_1_1.rule32_v2fractional_counterexample_complex"
      ],
      "status": {
-      "R": "na",
+      "R": "not applicable",
       "C": "unproved"
      },
      "open": [
@@ -9602,7 +9602,7 @@
       "OSR.Rubi.S1_3_3.rule19_v2fractional_counterexample_complex"
      ],
      "status": {
-      "R": "na",
+      "R": "not applicable",
       "C": "unproved"
      },
      "open": [
@@ -9821,19 +9821,19 @@
      "placeholder_result": false,
      "special_functions": [],
      "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.",
-     "difficulty": "easy",
-     "score": 1.3,
+     "difficulty": "medium",
+     "score": 2.9,
      "similar": {
-      "rule": "1.4.1 #39",
-      "theorem": "OSR.Rubi.S1_4_1.rule39_fractional_real",
-      "module": "OSR.Rubi.C1.S1_4_1.Proofs2",
-      "similarity": 0.8
+      "rule": "1.1.1.1 #36",
+      "theorem": "OSR.Rubi.S1_1_1_1.rule36_corrected_v2fractional_real",
+      "module": "OSR.Rubi.C1.S1_1_1_1.ProofsAbsoluteValues",
+      "similarity": 0.78
      }
     }
    ],
    "claimed_by": "",
    "counts": {
-    "easy": 1
+    "medium": 1
    }
   },
   "C1.S1_4_1.Proofs6": {
@@ -10540,7 +10540,7 @@
       "OSR.Rubi.S1_4_3.rule33_v2fractional_counterexample_complex"
      ],
      "status": {
-      "R": "na",
+      "R": "not applicable",
       "C": "unproved"
      },
      "open": [
@@ -11140,7 +11140,7 @@
       "OSR.Rubi.S4_1_10.rule28_v2fractional_counterexample_complex"
      ],
      "status": {
-      "R": "na",
+      "R": "not applicable",
       "C": "unproved"
      },
      "open": [
@@ -11176,7 +11176,7 @@
       "OSR.Rubi.S4_1_10.rule27_v2fractional_counterexample_complex"
      ],
      "status": {
-      "R": "na",
+      "R": "not applicable",
       "C": "unproved"
      },
      "open": [
@@ -11284,7 +11284,7 @@
       "OSR.Rubi.S4_1_10.rule6_v2fractional_counterexample_complex"
      ],
      "status": {
-      "R": "na",
+      "R": "not applicable",
       "C": "unproved"
      },
      "open": [
@@ -11322,7 +11322,7 @@
       "OSR.Rubi.S4_1_10.rule5_v2fractional_counterexample_complex"
      ],
      "status": {
-      "R": "na",
+      "R": "not applicable",
       "C": "unproved"
      },
      "open": [
@@ -14223,7 +14223,7 @@
       "OSR.Rubi.S4_1_5.rule13_v2fractional_counterexample_complex"
      ],
      "status": {
-      "R": "na",
+      "R": "not applicable",
       "C": "unproved"
      },
      "open": [
@@ -14261,7 +14261,7 @@
       "OSR.Rubi.S4_1_5.rule14_v2fractional_counterexample_complex"
      ],
      "status": {
-      "R": "na",
+      "R": "not applicable",
       "C": "unproved"
      },
      "open": [
@@ -14791,7 +14791,7 @@
       "OSR.Rubi.S4_1_6.rule23_v2fractional_counterexample_complex"
      ],
      "status": {
-      "R": "na",
+      "R": "not applicable",
       "C": "unproved"
      },
      "open": [
@@ -14827,7 +14827,7 @@
       "OSR.Rubi.S4_1_6.rule22_v2fractional_counterexample_complex"
      ],
      "status": {
-      "R": "na",
+      "R": "not applicable",
       "C": "unproved"
      },
      "open": [
@@ -14863,7 +14863,7 @@
       "OSR.Rubi.S4_1_6.rule21_v2fractional_counterexample_complex"
      ],
      "status": {
-      "R": "na",
+      "R": "not applicable",
       "C": "unproved"
      },
      "open": [
@@ -14913,7 +14913,7 @@
       "OSR.Rubi.S4_1_7.rule44_v2fractional_counterexample_complex"
      ],
      "status": {
-      "R": "na",
+      "R": "not applicable",
       "C": "unproved"
      },
      "open": [
@@ -14949,7 +14949,7 @@
       "OSR.Rubi.S4_1_7.listRule18_v2fractional_counterexample_complex"
      ],
      "status": {
-      "R": "na",
+      "R": "not applicable",
       "C": "unproved"
      },
      "open": [
@@ -15438,7 +15438,7 @@
       "OSR.Rubi.S4_3_10.rule15_fractional_counterexample_complex"
      ],
      "status": {
-      "R": "na",
+      "R": "not applicable",
       "C": "unproved"
      },
      "open": [
@@ -15476,7 +15476,7 @@
       "OSR.Rubi.S4_3_10.rule13_fractional_counterexample_complex"
      ],
      "status": {
-      "R": "na",
+      "R": "not applicable",
       "C": "unproved"
      },
      "open": [
@@ -15514,7 +15514,7 @@
       "OSR.Rubi.S4_3_10.rule14_fractional_counterexample_complex"
      ],
      "status": {
-      "R": "na",
+      "R": "not applicable",
       "C": "unproved"
      },
      "open": [
@@ -15552,7 +15552,7 @@
       "OSR.Rubi.S4_3_10.rule21_fractional_counterexample_complex"
      ],
      "status": {
-      "R": "na",
+      "R": "not applicable",
       "C": "unproved"
      },
      "open": [
@@ -15603,7 +15603,7 @@
       "OSR.Rubi.S4_3_10.rule22_v2fractional_counterexample_complex"
      ],
      "status": {
-      "R": "na",
+      "R": "not applicable",
       "C": "unproved"
      },
      "open": [
@@ -15639,7 +15639,7 @@
       "OSR.Rubi.S4_3_10.rule24_v2fractional_counterexample_complex"
      ],
      "status": {
-      "R": "na",
+      "R": "not applicable",
       "C": "unproved"
      },
      "open": [
@@ -15788,7 +15788,7 @@
       "OSR.Rubi.S4_3_1_2.rule14_fractional_counterexample_complex"
      ],
      "status": {
-      "R": "na",
+      "R": "not applicable",
       "C": "unproved"
      },
      "open": [
@@ -15826,7 +15826,7 @@
       "OSR.Rubi.S4_3_1_2.rule22_fractional_counterexample_complex"
      ],
      "status": {
-      "R": "na",
+      "R": "not applicable",
       "C": "unproved"
      },
      "open": [
@@ -15916,7 +15916,7 @@
       "OSR.Rubi.S4_3_1_2.rule33_fractional_counterexample_complex"
      ],
      "status": {
-      "R": "na",
+      "R": "not applicable",
       "C": "unproved"
      },
      "open": [
@@ -15967,7 +15967,7 @@
       "OSR.Rubi.S4_3_1_2.rule7_v2fractional_counterexample_complex"
      ],
      "status": {
-      "R": "na",
+      "R": "not applicable",
       "C": "unproved"
      },
      "open": [
@@ -16157,7 +16157,7 @@
       "OSR.Rubi.S4_3_2_1.rule44_source_fractional_counterexample_complex"
      ],
      "status": {
-      "R": "na",
+      "R": "not applicable",
       "C": "unproved"
      },
      "open": [
@@ -16314,7 +16314,7 @@
       "OSR.Rubi.S4_5_10.rule4_v2fractional_counterexample_complex"
      ],
      "status": {
-      "R": "na",
+      "R": "not applicable",
       "C": "unproved"
      },
      "open": [
@@ -16350,7 +16350,7 @@
       "OSR.Rubi.S4_5_10.rule3_v2fractional_counterexample_complex"
      ],
      "status": {
-      "R": "na",
+      "R": "not applicable",
       "C": "unproved"
      },
      "open": [
@@ -16386,7 +16386,7 @@
       "OSR.Rubi.S4_5_10.rule2_v2fractional_counterexample_complex"
      ],
      "status": {
-      "R": "na",
+      "R": "not applicable",
       "C": "unproved"
      },
      "open": [
@@ -16422,7 +16422,7 @@
       "OSR.Rubi.S4_5_10.rule1_v2fractional_counterexample_complex"
      ],
      "status": {
-      "R": "na",
+      "R": "not applicable",
       "C": "unproved"
      },
      "open": [
@@ -16947,7 +16947,7 @@
       "OSR.Rubi.S4_5_1_2.rule40_fractional_counterexample_complex"
      ],
      "status": {
-      "R": "na",
+      "R": "not applicable",
       "C": "unproved"
      },
      "open": [
@@ -20447,48 +20447,6 @@
     "rule": "1.1.3.1 #29",
     "theorem": "OSR.Rubi.S1_1_3_1.rule29_complexCoefficients_fractional_real",
     "module": "OSR.Rubi.C1.S1_1_3_1.Proofs15",
-    "similarity": 0.8
-   }
-  },
-  {
-   "unit": "C1.S1_4_1.Proofs4",
-   "rule": "1.4.1 #40",
-   "numbering": "release",
-   "id": "integration.rubi_9_1_r19",
-   "declaration": "OSR.Rubi.S1_4_1.rule40",
-   "theorems": [
-    "OSR.Rubi.S1_4_1.rule40_v2_real",
-    "OSR.Rubi.S1_4_1.rule40_v2_complex",
-    "OSR.Rubi.S1_4_1.rule40_v2fractional_real",
-    "OSR.Rubi.S1_4_1.rule40_v2fractional_complex",
-    "OSR.Rubi.S1_4_1.rule40_v2_counterexample_real",
-    "OSR.Rubi.S1_4_1.rule40_v2_counterexample_complex",
-    "OSR.Rubi.S1_4_1.rule40_v2fractional_counterexample_real",
-    "OSR.Rubi.S1_4_1.rule40_v2fractional_counterexample_complex"
-   ],
-   "status": {
-    "R": "unproved",
-    "C": "unproved"
-   },
-   "open": [
-    "R",
-    "C"
-   ],
-   "task": "prove or refute",
-   "pattern": "Int[Multiply[Power[Multiply[a., v_], m_], Power[Multiply[b., v_], n_], Fx.], x_symbol]",
-   "conditions": "{FreeQ[{a, b, m, n}, x], Not[IntegerQ[m]], Not[IntegerQ[n]], Not[IntegerQ[Add[m, n]]]}",
-   "result": "Star[Multiply[Power[b, IntPart[n]], Power[Multiply[b, v], FracPart[n]], Power[Multiply[Power[a, IntPart[n]], Power[Multiply[a, v], FracPart[n]]], -1]], Int[Multiply[Power[Multiply[a, v], Add[m, n]], Fx], x]]",
-   "exponents": "symbolic exponent (m, n): fully proved only with a `_v2fractional_` proof",
-   "residual_integrals": 1,
-   "placeholder_result": false,
-   "special_functions": [],
-   "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.",
-   "difficulty": "easy",
-   "score": 1.3,
-   "similar": {
-    "rule": "1.4.1 #39",
-    "theorem": "OSR.Rubi.S1_4_1.rule39_fractional_real",
-    "module": "OSR.Rubi.C1.S1_4_1.Proofs2",
     "similarity": 0.8
    }
   },

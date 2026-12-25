@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `d46ba731`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `c5a853d0`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -114,7 +114,7 @@ Generated from the status at `d46ba731`. One row per unit of work (a `Proofs<k>`
 | [C1.S1_3_3.Proofs](units/C1.S1_3_3.Proofs.md) | 1.3.3 P(x)^p | 2 | 0 / 1 / 1 | open |
 | [C1.S1_3_3.Proofs4](units/C1.S1_3_3.Proofs4.md) | 1.3.3 P(x)^p | 1 | 0 / 0 / 1 | open |
 | [C1.S1_3_4.Proofs](units/C1.S1_3_4.Proofs.md) | 1.3.4 P(x) Q(x)^p | 3 | 0 / 0 / 3 | open |
-| [C1.S1_4_1.Proofs4](units/C1.S1_4_1.Proofs4.md) | 1.4.1 Algebraic function simplification | 1 | 1 / 0 / 0 | open |
+| [C1.S1_4_1.Proofs4](units/C1.S1_4_1.Proofs4.md) | 1.4.1 Algebraic function simplification | 1 | 0 / 1 / 0 | open |
 | [C1.S1_4_1.Proofs6](units/C1.S1_4_1.Proofs6.md) | 1.4.1 Algebraic function simplification | 3 | 1 / 1 / 1 | open |
 | [C1.S1_4_3.Proofs1](units/C1.S1_4_3.Proofs1.md) | 1.4.3 Miscellaneous algebraic functions | 1 | 0 / 0 / 1 | open |
 | [C1.S1_4_3.Proofs2](units/C1.S1_4_3.Proofs2.md) | 1.4.3 Miscellaneous algebraic functions | 8 | 2 / 2 / 4 | open |
