@@ -11,6 +11,7 @@ public import OSR.Rubi.C4.S4_1_5.Stated4
 public import OSR.Rubi.C4.S4_1_6.Stated
 public import OSR.Rubi.C4.S4_1_6.Stated3
 public import OSR.Rubi.C4.S4_1_6.Stated4
+public import OSR.Rubi.C4.S4_1_6.StatedOffCutLogarithms
 public import OSR.Rubi.C4.S4_3_10.Proofs1
 public import OSR.Rubi.C4.S4_3_10.Stated
 public import OSR.Rubi.C4.S4_3_10.Stated2
@@ -20,10 +21,14 @@ public import OSR.Rubi.C4.S4_3_1_2.Proofs4
 public import OSR.Rubi.C4.S4_3_1_2.Stated
 public import OSR.Rubi.C4.S4_3_1_2.Stated2
 public import OSR.Rubi.C4.S4_3_1_2.Stated3
+public import OSR.Rubi.C4.S4_3_1_2.StatedOffCutConjugate
+public import OSR.Rubi.C4.S4_3_1_2.StatedOffCutPowers
+public import OSR.Rubi.C4.S4_3_1_2.StatedOffCutRoots
 public import OSR.Rubi.C4.S4_3_1_2.StatedSubstitution
 public import OSR.Rubi.C4.S4_3_2_1.Proofs1
 public import OSR.Rubi.C4.S4_3_2_1.Proofs2
 public import OSR.Rubi.C4.S4_3_2_1.Stated
+public import OSR.Rubi.C4.S4_3_2_1.StatedNonzeroRadicandSplit
 public import OSR.Rubi.C4.S4_3_2_1.StatedSubstitution
 public import OSR.Rubi.C4.S4_3_3_1.Proofs1
 public import OSR.Rubi.C4.S4_3_3_1.Stated
@@ -231,6 +236,18 @@ theorem rule23_no_real_instance : rule23.NoRealInstance [] :=
   CRule.noRealInstance_sumSq_left "b" "c" (List.mem_of_getElem? (i := 0) rfl)
     (List.mem_of_getElem? (i := 5) rfl)
 
+theorem rule21_offCut_no_real_instance : rule21_offCut.NoRealInstance [] :=
+  CRule.noRealInstance_sumSq_left "b" "c" (List.mem_of_getElem? (i := 0) rfl)
+    (List.mem_of_getElem? (i := 3) rfl)
+
+theorem rule22_offCut_no_real_instance : rule22_offCut.NoRealInstance [] :=
+  CRule.noRealInstance_sumSq_left "b" "c" (List.mem_of_getElem? (i := 0) rfl)
+    (List.mem_of_getElem? (i := 3) rfl)
+
+theorem rule23_offCut_no_real_instance : rule23_offCut.NoRealInstance [] :=
+  CRule.noRealInstance_sumSq_left "b" "c" (List.mem_of_getElem? (i := 0) rfl)
+    (List.mem_of_getElem? (i := 3) rfl)
+
 end OSR.Rubi.S4_1_6
 
 namespace OSR.Rubi.S4_3_1_1
@@ -352,6 +369,22 @@ theorem rule15_no_real_instance : rule15.NoRealInstance [] :=
 
 theorem rule15_nondegenerate_no_real_instance : rule15_nondegenerate.NoRealInstance [] :=
   rule15_no_real_instance.append rfl rfl (List.subset_append_left _ _)
+
+theorem rule7_offCut_no_real_instance : rule7_offCut.NoRealInstance [] :=
+  CRule.noRealInstance_sumSq_right "a" "b" (List.mem_of_getElem? (i := 0) rfl)
+    (List.mem_of_getElem? (i := 3) rfl)
+
+theorem rule14_offCut_no_real_instance : rule14_offCut.NoRealInstance [] :=
+  CRule.noRealInstance_sumSq_right "a" "b" (List.mem_of_getElem? (i := 0) rfl)
+    (List.mem_of_getElem? (i := 1) rfl)
+
+theorem rule22_offCut_no_real_instance : rule22_offCut.NoRealInstance [] :=
+  CRule.noRealInstance_sumSq_right "a" "b" (List.mem_of_getElem? (i := 0) rfl)
+    (List.mem_of_getElem? (i := 1) rfl)
+
+theorem rule33_offCut_no_real_instance : rule33_offCut.NoRealInstance [] :=
+  CRule.noRealInstance_sumSq_right "a" "b" (List.mem_of_getElem? (i := 0) rfl)
+    (List.mem_of_getElem? (i := 1) rfl)
 
 end OSR.Rubi.S4_3_1_2
 
@@ -511,6 +544,10 @@ theorem rule43_no_real_instance : rule43.NoRealInstance [] :=
     (List.mem_of_getElem? (i := 0) rfl)
 
 theorem rule44_source_no_real_instance : rule44_source.NoRealInstance [] :=
+  CRule.noRealInstance_sumSq_det "a" "b" "c" "d" (List.mem_of_getElem? (i := 1) rfl)
+    (List.mem_of_getElem? (i := 0) rfl)
+
+theorem rule44_source_nonzero_radicand_no_real_instance : rule44_source_nonzero_radicand.NoRealInstance [] :=
   CRule.noRealInstance_sumSq_det "a" "b" "c" "d" (List.mem_of_getElem? (i := 1) rfl)
     (List.mem_of_getElem? (i := 0) rfl)
 

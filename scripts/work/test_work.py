@@ -20,6 +20,7 @@ import layout  # noqa: E402
 import rubi_readings  # noqa: E402
 import scratch  # noqa: E402
 import state_rubi_rules  # noqa: E402
+import statement_content  # noqa: E402
 import status_inventory  # noqa: E402
 import verify_changed  # noqa: E402
 import work_lists  # noqa: E402
@@ -161,6 +162,74 @@ class AnyRoot(unittest.TestCase):
         self.assertEqual([(c[1], c[2]) for c in rule["off_cut_complex"]], [("mul", factor)])
         self.assertIn(("ne", factor, ("int", 0)), rule["conditions"])
         self.assertEqual(rule["off_cut_real"], [])
+
+
+class SaysLessThanRubi(unittest.TestCase):
+    """Must fail: a proof that says less than RUBI's rule counted as a proof of it."""
+
+    LIST = "Multiply[u_, Power[Add[a_, x_], m_]]"
+
+    @staticmethod
+    def variable(name):
+        return {"kind": "OMV", "name": name}
+
+    @staticmethod
+    def apply(symbol, *args):
+        cd = {"int": "calculus1"}.get(symbol, "arith1")
+        return {"kind": "OMA", "applicant": {"kind": "OMS", "cd": cd, "name": symbol}, "arguments": list(args)}
+
+    def integral(self, body):
+        lam = {"kind": "OMBIND", "binder": {"kind": "OMS", "cd": "fns1", "name": "lambda"},
+               "variables": [self.variable("x")], "object": body}
+        return self.apply("int", lam)
+
+    def rule(self, integrand, remaining, factor=None, independent=()):
+        x = self.variable("x")
+        body = {"kind": "OMA", "applicant": self.integral(remaining), "arguments": [x]}
+        return {"pattern": self.integral(integrand), "independent": [{"variable": v, "of": "x"} for v in independent],
+                "replacement": {"kind": "OMBIND", "variables": [x],
+                                "object": self.apply("times", factor, body) if factor else body}}
+
+    def facts(self, result, conditions="{FreeQ[{a, m}, x]}"):
+        return statement_content.rule_facts(*(status_inventory.parse_full_form(t) for t in (
+            f"Int[{self.LIST}, x_symbol]", conditions, result)))
+
+    def test_an_integral_that_equals_itself_is_no_proof(self):
+        a, b, x = map(self.variable, "abx")
+        f, reordered = self.apply("times", a, self.apply("plus", b, x)), self.apply("times", self.apply("plus", x, b), a)
+        expand = self.facts("Int[ExpandIntegrand[u, x], x]")
+        for proved in ("p", "pv", "i", "pd"):
+            self.assertEqual(status_inventory.content_status(self.rule(f, reordered), expand, proved), "re")
+        self.assertEqual(status_inventory.content_status(self.rule(f, reordered), expand, "u"), "u")
+        self.assertEqual(status_inventory.content_status(self.rule(f, self.apply("plus", b, x)), expand, "p"), "p")
+        self.assertEqual(status_inventory.content_status(self.rule(f, f, factor=a), expand, "p"), "p")
+        inverse = self.apply("power", b, {"kind": "OMI", "integer": -1})
+        self.assertEqual(status_inventory.content_status(
+            self.rule(f, self.apply("times", b, f, inverse)), expand, "p"), "re")
+
+    def test_an_exchange_in_the_antiderivative_that_is_not_stated_is_no_proof(self):
+        a, b = map(self.variable, "ab")
+        exchange = self.facts("Subst[Int[u, x], Multiply[a, x], Multiply[m, x]]")
+        self.assertEqual(status_inventory.content_status(self.rule(a, b), exchange, "p"), "re")
+        self.assertEqual(status_inventory.content_status(self.rule(a, b), self.facts("Subst[Int[u, x], x, a]"), "p"), "p")
+
+    def test_an_unsolved_integral_is_no_answer(self):
+        for result in ("Unintegrable[u, x]", "With[{Set[v, u]}, CannotIntegrate[v, x]]", "Integral[u, x]",
+                       "If[a, Multiply[a, Unintegrable[u, x]], Unintegrable[u, x]]"):
+            self.assertTrue(self.facts(result)["no_answer"], result)
+        for result in ("Int[u, x]", "Add[x, Unintegrable[u, x]]", "If[a, x, Unintegrable[u, x]]"):
+            self.assertFalse(self.facts(result)["no_answer"], result)
+
+    def test_a_constant_in_place_of_a_function_is_only_that_case(self):
+        a, u = map(self.variable, "au")
+        facts = self.facts("Int[u, x]")
+        self.assertEqual(facts["functions"], ["u"])
+        rule = self.rule(self.apply("times", a, u), u, factor=a, independent="aum")
+        self.assertEqual(status_inventory.content_status(rule, facts, "p"), "cu")
+        self.assertEqual(status_inventory.content_status({**rule, "independent": []}, facts, "p"), "p")
+        for constant in ("{FreeQ[{a, m, u}, x]}", "{IntegerQ[u]}", "{And[FreeQ[u, x], GtQ[a, 0]]}"):
+            self.assertEqual(self.facts("Int[u, x]", constant)["functions"], [], constant)
+        self.assertEqual(self.facts("Int[u, x]", "{Not[FreeQ[u, x]], NeQ[u, 0]}")["functions"], ["u"])
 
 
 class ProvedAsWritten(unittest.TestCase):

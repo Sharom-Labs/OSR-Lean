@@ -7282,3 +7282,70 @@ integration.rubi_6_7_7_r32	all	-	-	-	RUBI's tests only choose between rules. The
 integration.rubi_6_7_7_r32	*	-	exact	exact	The formula holds for all parameters.
 integration.rubi_6_7_7_r33	all	-	-	-	RUBI's tests only choose between rules. The formula only splits the numerator: h + i u = 2 i u + (h - i u). With RUBI's tests the integrand is 0 or has no value.
 integration.rubi_6_7_7_r33	*	-	exact	exact	The formula holds for all parameters.
+integration.rubi_1_1_1_4_r25	all	GtQ[Multiply[Add[Multiply[b, g], Multiply[-1, a, h]], Add[Multiply[d, g], Multiply[-1, c, h]]], 0]; GtQ[Multiply[Add[Multiply[b, g], Multiply[-1, a, h]], Add[Multiply[f, g], Multiply[-1, e, h]]], 0]	-	-	RUBI has no other tests.
+integration.rubi_1_1_1_4_r25	added	GtQ[Multiply[Add[Multiply[b, g], Multiply[-1, a, h]], Add[Multiply[d, g], Multiply[-1, c, h]]], 0]	has no value	not examined	One radicand in the result is then negative or 0, or the result divides by 0.
+integration.rubi_1_1_1_4_r25	added	GtQ[Multiply[Add[Multiply[b, g], Multiply[-1, a, h]], Add[Multiply[f, g], Multiply[-1, e, h]]], 0]	has no value	not examined	One radicand in the result is then negative or 0, or the result divides by 0.
+integration.rubi_1_1_1_4_r25	*	-	exact	-	Over ℂ see the variant off the branch cuts.
+integration.rubi_1_1_1_4_r30	all	GtQ[Multiply[Add[Multiply[b, e], Multiply[-1, a, f]], Add[Multiply[d, e], Multiply[-1, c, f]]], 0]; GtQ[Multiply[-1, Add[Multiply[b, e], Multiply[-1, a, f]], Add[Multiply[f, g], Multiply[-1, e, h]]], 0]	-	-	RUBI has no other tests.
+integration.rubi_1_1_1_4_r30	added	GtQ[Multiply[Add[Multiply[b, e], Multiply[-1, a, f]], Add[Multiply[d, e], Multiply[-1, c, f]]], 0]	has no value	not examined	One radicand in the result is then negative or 0, or the result divides by 0.
+integration.rubi_1_1_1_4_r30	added	GtQ[Multiply[-1, Add[Multiply[b, e], Multiply[-1, a, f]], Add[Multiply[f, g], Multiply[-1, e, h]]], 0]	has no value	not examined	One radicand in the result is then negative or 0, or the result divides by 0.
+integration.rubi_1_1_1_4_r30	*	-	exact	-	Over ℂ see the variant off the branch cuts.
+integration.rubi_1_1_1_4_r36	all	GtQ[Multiply[Add[Multiply[b, e], Multiply[-1, a, f]], Add[Multiply[d, e], Multiply[-1, c, f]]], 0]; GtQ[Multiply[-1, Add[Multiply[b, e], Multiply[-1, a, f]], Add[Multiply[f, g], Multiply[-1, e, h]]], 0]	-	-	RUBI has no other tests.
+integration.rubi_1_1_1_4_r36	added	GtQ[Multiply[Add[Multiply[b, e], Multiply[-1, a, f]], Add[Multiply[d, e], Multiply[-1, c, f]]], 0]	has no value	not examined	One radicand in the result is then negative or 0, or the result divides by 0.
+integration.rubi_1_1_1_4_r36	added	GtQ[Multiply[-1, Add[Multiply[b, e], Multiply[-1, a, f]], Add[Multiply[f, g], Multiply[-1, e, h]]], 0]	has no value	not examined	One radicand in the result is then negative or 0, or the result divides by 0.
+integration.rubi_1_1_1_4_r36	*	-	exact	-	Over ℂ see the variant off the branch cuts.
+integration.rubi_1_1_3_5_r32	all	GtQ[Multiply[a, c], 0]; GtQ[Multiply[a, e], 0]	-	-	RUBI has no other tests.
+integration.rubi_1_1_3_5_r32	added	GtQ[Multiply[a, c], 0]	has no value	not examined	One radicand in the result is then negative or 0, or the result divides by 0.
+integration.rubi_1_1_3_5_r32	added	GtQ[Multiply[a, e], 0]	has no value	not examined	One radicand in the result is then negative or 0, or the result divides by 0.
+integration.rubi_1_1_3_5_r32	*	-	exact	-	Over ℂ see the variant off the branch cuts.
+integration.rubi_1_1_3_5_r33	all	GtQ[Multiply[a, c], 0]; GtQ[Multiply[a, e], 0]	-	-	RUBI has no other tests.
+integration.rubi_1_1_3_5_r33	added	GtQ[Multiply[a, c], 0]	has no value	not examined	One radicand in the result is then negative or 0, or the result divides by 0.
+integration.rubi_1_1_3_5_r33	added	GtQ[Multiply[a, e], 0]	has no value	not examined	One radicand in the result is then negative or 0, or the result divides by 0.
+integration.rubi_1_1_3_5_r33	*	-	exact	-	Over ℂ see the variant off the branch cuts.
+integration.rubi_1_1_3_5_r34	all	GtQ[Multiply[a, c], 0]; GtQ[Multiply[a, e], 0]	-	-	RUBI has no other tests.
+integration.rubi_1_1_3_5_r34	added	GtQ[Multiply[a, c], 0]	has no value	not examined	One radicand in the result is then negative or 0, or the result divides by 0.
+integration.rubi_1_1_3_5_r34	added	GtQ[Multiply[a, e], 0]	has no value	not examined	One radicand in the result is then negative or 0, or the result divides by 0.
+integration.rubi_1_1_3_5_r34	*	-	exact	-	Over ℂ see the variant off the branch cuts.
+integration.rubi_1_1_2_9_r168	all	NeQ[Add[Multiply[d, e], Multiply[-1, c, f]], 0]; GtQ[Add[Multiply[b, Power[e, 2]], Multiply[a, Power[f, 2]]], 0]	-	-	RUBI has no other tests.
+integration.rubi_1_1_2_9_r168	added	NeQ[Add[Multiply[d, e], Multiply[-1, c, f]], 0]	has no value	not examined	The result divides by it.
+integration.rubi_1_1_2_9_r168	added	GtQ[Add[Multiply[b, Power[e, 2]], Multiply[a, Power[f, 2]]], 0]	has no value	not examined	The radicand in the result is then negative or 0.
+integration.rubi_1_1_2_9_r168	*	-	exact	-	Over ℂ see the variant off the branch cuts.
+integration.rubi_1_2_1_3_r165	all	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; GtQ[Add[Multiply[c, Power[f, 2]], Multiply[-1, b, f, g], Multiply[a, Power[g, 2]]], 0]	-	-	RUBI has no other tests.
+integration.rubi_1_2_1_3_r165	added	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]	has no value	not examined	The result divides by it.
+integration.rubi_1_2_1_3_r165	added	GtQ[Add[Multiply[c, Power[f, 2]], Multiply[-1, b, f, g], Multiply[a, Power[g, 2]]], 0]	has no value	not examined	The radicand in the result is then negative or 0.
+integration.rubi_1_2_1_3_r165	*	-	exact	-	Over ℂ see the variant off the branch cuts.
+integration.rubi_1_2_1_4_r82	all	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; GtQ[Add[Multiply[c, Power[f, 2]], Multiply[-1, b, f, g], Multiply[a, Power[g, 2]]], 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r82	added	GtQ[Add[Multiply[c, Power[f, 2]], Multiply[-1, b, f, g], Multiply[a, Power[g, 2]]], 0]	has no value	not examined	The radicand in the result is then negative or 0.
+integration.rubi_1_2_1_4_r82	*	-	exact	-	Over ℂ see the variant off the branch cuts.
+integration.rubi_1_2_1_4_r83	all	NeQ[Add[Multiply[e, f], Multiply[-1, d, g]], 0]; GtQ[Add[Multiply[c, Power[f, 2]], Multiply[a, Power[g, 2]]], 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_4_r83	added	GtQ[Add[Multiply[c, Power[f, 2]], Multiply[a, Power[g, 2]]], 0]	has no value	not examined	The radicand in the result is then negative or 0.
+integration.rubi_1_2_1_4_r83	*	-	exact	-	Over ℂ see the variant off the branch cuts.
+integration.source_1_1_1_4_r28	all	NeQ[d, 0]	-	-	RUBI tests GtQ[Multiply[Add[Multiply[d, e], Multiply[-1, c, f]], Power[d, -1]], 0]; the formula also holds without it.
+integration.source_1_1_1_4_r28	*	-	exact	exact	
+integration.release4173_1_2_1_2_r80	all	GtQ[0, c]; GtQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[Add[Multiply[2, c, d], Multiply[-1, b, e], Multiply[-1, e, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]], 0]; Or[IntegerQ[m], GtQ[0, Add[Multiply[2, c, d], Multiply[-1, b, e], Multiply[-1, e, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]]]]	-	-	RUBI tests m^2 = 1/4; the formula holds for every m.
+integration.release4173_1_2_1_2_r80	added	GtQ[0, c]	has no value	not examined	The radicand of a root or the base of a power in the result is then negative, or the result divides by 0.
+integration.release4173_1_2_1_2_r80	added	GtQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]	has no value	not examined	The radicand of a root or the base of a power in the result is then negative, or the result divides by 0.
+integration.release4173_1_2_1_2_r80	added	NeQ[Add[Multiply[2, c, d], Multiply[-1, b, e], Multiply[-1, e, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]], 0]	has no value	not examined	The radicand of a root or the base of a power in the result is then negative, or the result divides by 0.
+integration.release4173_1_2_1_2_r80	added	Or[IntegerQ[m], GtQ[0, Add[Multiply[2, c, d], Multiply[-1, b, e], Multiply[-1, e, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]]]]	has no value	not examined	The radicand of a root or the base of a power in the result is then negative, or the result divides by 0.
+integration.release4173_1_2_1_2_r80	*	-	exact	-	Over ℂ see the variant off the branch cuts.
+integration.rubi_1_2_1_2_r91	all	GtQ[0, c]; GtQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; NeQ[Add[Multiply[2, c, d], Multiply[-1, b, e], Multiply[-1, e, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]], 0]; Or[IntegerQ[m], GtQ[0, Add[Multiply[2, c, d], Multiply[-1, b, e], Multiply[-1, e, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]]]]	-	-	RUBI tests m^2 = 1/4; the formula holds for every m.
+integration.rubi_1_2_1_2_r91	added	GtQ[0, c]	has no value	not examined	The radicand of a root or the base of a power in the result is then negative, or the result divides by 0.
+integration.rubi_1_2_1_2_r91	added	GtQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]	has no value	not examined	The radicand of a root or the base of a power in the result is then negative, or the result divides by 0.
+integration.rubi_1_2_1_2_r91	added	NeQ[Add[Multiply[2, c, d], Multiply[-1, b, e], Multiply[-1, e, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]], 0]	has no value	not examined	The radicand of a root or the base of a power in the result is then negative, or the result divides by 0.
+integration.rubi_1_2_1_2_r91	added	Or[IntegerQ[m], GtQ[0, Add[Multiply[2, c, d], Multiply[-1, b, e], Multiply[-1, e, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]]]]	has no value	not examined	The radicand of a root or the base of a power in the result is then negative, or the result divides by 0.
+integration.rubi_1_2_1_2_r91	*	-	exact	-	Over ℂ see the variant off the branch cuts.
+integration.rubi_1_2_1_2_r92	all	GtQ[a, 0]; GtQ[0, c]; NeQ[Add[Multiply[c, d], Multiply[-1, a, e, Rt[Multiply[-1, c, Power[a, -1]], 2]]], 0]; Or[IntegerQ[m], GtQ[0, Add[Multiply[c, d], Multiply[-1, a, e, Rt[Multiply[-1, c, Power[a, -1]], 2]]]]]	-	-	RUBI tests m^2 = 1/4; the formula holds for every m.
+integration.rubi_1_2_1_2_r92	added	GtQ[a, 0]	has no value	not examined	The radicand of a root or the base of a power in the result is then negative, or the result divides by 0.
+integration.rubi_1_2_1_2_r92	added	GtQ[0, c]	has no value	not examined	The radicand of a root or the base of a power in the result is then negative, or the result divides by 0.
+integration.rubi_1_2_1_2_r92	added	NeQ[Add[Multiply[c, d], Multiply[-1, a, e, Rt[Multiply[-1, c, Power[a, -1]], 2]]], 0]	has no value	not examined	The radicand of a root or the base of a power in the result is then negative, or the result divides by 0.
+integration.rubi_1_2_1_2_r92	added	Or[IntegerQ[m], GtQ[0, Add[Multiply[c, d], Multiply[-1, a, e, Rt[Multiply[-1, c, Power[a, -1]], 2]]]]]	has no value	not examined	The radicand of a root or the base of a power in the result is then negative, or the result divides by 0.
+integration.rubi_1_2_1_2_r92	*	-	exact	-	Over ℂ see the variant off the branch cuts.
+integration.rubi_1_1_2_7_r67	all	GtQ[0, Multiply[b, Power[a, -1]]]; GtQ[a, 0]; GtQ[Add[d, Multiply[c, Rt[Multiply[-1, b, Power[a, -1]], 2]]], 0]	-	-	RUBI has no other tests.
+integration.rubi_1_1_2_7_r67	added	GtQ[Add[d, Multiply[c, Rt[Multiply[-1, b, Power[a, -1]], 2]]], 0]	has no value	not examined	The radicand of a root or the base of a power in the result is then negative, or the result divides by 0.
+integration.rubi_1_1_2_7_r67	*	-	exact	-	Over ℂ see the variant off the branch cuts.
+integration.rubi_1_1_2_7_r70	all	GtQ[0, Multiply[b, Power[a, -1]]]; GtQ[a, 0]; GtQ[Add[d, Multiply[c, Rt[Multiply[-1, b, Power[a, -1]], 2]]], 0]	-	-	RUBI has no other tests.
+integration.rubi_1_1_2_7_r70	added	GtQ[Add[d, Multiply[c, Rt[Multiply[-1, b, Power[a, -1]], 2]]], 0]	has no value	not examined	The radicand of a root or the base of a power in the result is then negative, or the result divides by 0.
+integration.rubi_1_1_2_7_r70	*	-	exact	-	Over ℂ see the variant off the branch cuts.
+integration.release4173_1_2_1_2_r78	all	Not[IntegerQ[m]]	-	-	RUBI tests m^2 = 1/4; the formula holds for every m.
+integration.release4173_1_2_1_2_r78	added	Not[IntegerQ[m]]	can have no value	can have no value	For an integer m the integrand can have a value for x < 0, and √x has none there. For x > 0 the formula also holds; see the two variants.
+integration.release4173_1_2_1_2_r78	*	-	sufficient	sufficient	For an integer m the formula also holds for x > 0 (over ℂ, off the negative axis).
