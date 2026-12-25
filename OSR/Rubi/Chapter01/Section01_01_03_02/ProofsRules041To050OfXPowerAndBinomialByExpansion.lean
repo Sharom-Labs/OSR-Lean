@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules002To112AndUnreleasedRules107To108
 public import OSR.Toolkit.LinearCombinationNear
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import OSR.Toolkit.ExponentialRules
 import OSR.Toolkit.LinearCombinationRoots
 import OSR.Toolkit.LocalSubstitution
@@ -467,6 +468,387 @@ theorem rubi01_01_03_02Rule096XPowerTimesTwoBinomialPowersSubstitution_holds_rea
   · simp only [kd, n0, N0, d3, d4, e3, z0', (p1 _ z0').1, L.alg.ne_zero _ _ (p1 _ z0').1, ne_eq, not_false_eq_true, and_self, and_true, true_and, or_true]
   · rw [e3, (p1 _ z0').2]
     rw [mul_assoc] ; exact e5
+
+
+/-- The power-coordinate substitution with `k(p)` equal to the denominator of rational `p`. -/
+def rubi01_01_03_02Rule095XPowerTimesBinomialPowerSubstitutionWithRationalExponent : CalculusRule := { rubi01_01_03_02Rule095XPowerTimesBinomialPowerSubstitution with
+  id := "integration.rubi01_01_03_02Rule095XPowerTimesBinomialPowerSubstitutionWithRationalExponent"
+  conditions := [.int (.app2 .add (.var "p") (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1))))),
+    .gt (.var "p") (.int (-1)),
+    .gt (.int 0) (.var "p"),
+    .ne (.fn "k" (.args [(.var "p")])) (.int 0),
+    .eq (.fn "k" (.args [(.var "p")])) (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "p")])),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
+  description := "Rubi 1.1.3.2 #95 with the rational exponent denominator" }
+
+/-- The same registered heads as the original rule. -/
+noncomputable def rubi01_01_03_02Rule095XPowerTimesBinomialPowerSubstitutionWithRationalExponent.heads : List HeadSemantics := rubi01_01_03_02Rule095XPowerTimesBinomialPowerSubstitution.heads
+
+/-- Instance: `a = b = n = 1`, `m = p = -1/2`, and `k(-1/2) = 2`, near `x = 1/2`. -/
+theorem rubi01_01_03_02Rule095XPowerTimesBinomialPowerSubstitutionWithRationalExponent_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule095XPowerTimesBinomialPowerSubstitutionWithRationalExponent.heads rubi01_01_03_02Rule095XPowerTimesBinomialPowerSubstitutionWithRationalExponent .complex := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule095XPowerTimesBinomialPowerSubstitutionWithRationalExponent.heads, rubi01_01_03_02Rule095XPowerTimesBinomialPowerSubstitution.heads, rubi01_01_03_02Rule096XPowerTimesTwoBinomialPowersSubstitution.heads, Heads.denominator], fun E hE => ?_⟩
+  have L := InterpretationLaws.complexWithHeads E
+  have hD := hE Heads.denominator (by simp [rubi01_01_03_02Rule095XPowerTimesBinomialPowerSubstitutionWithRationalExponent.heads, rubi01_01_03_02Rule095XPowerTimesBinomialPowerSubstitution.heads]) _ rfl
+  refine L.substitution_holds_with_locally_constant_factor (fun _ => True) (by decide) (fun ρ h => ⟨(L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 h, trivial⟩) (fun ρ => (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).1) fun env hc t hF => ?_
+  simp only [rubi01_01_03_02Rule095XPowerTimesBinomialPowerSubstitutionWithRationalExponent, rubi01_01_03_02Rule095XPowerTimesBinomialPowerSubstitution] at hc hF ⊢
+  read_rule at hc hF ⊢
+  generalize env "m" = m, env "a" = a, env "b" = b, env "n" = n, env "p" = p at hc hF ⊢
+  obtain ⟨⟨N0, J, hJ⟩, -, -, ⟨kd, k0⟩, hk, -, a0, -, -, -⟩ := hc
+  generalize hκ : (FieldInterpretation.complex.withHeadInterpretation E).ext.fn "k" [p] = κ at *
+  have n0 := N0
+  have key : ∀ᶠ v in 𝓝 t, v ≠ 0 ∧ (a + b * ((PowerExtension.complexWithHeads E).pow v (n))) ≠ 0 ∧ (PowerExtension.complexWithHeads E).powDefined v (n * κ⁻¹) ∧ (PowerExtension.complexWithHeads E).powDefined (a + b * ((PowerExtension.complexWithHeads E).pow v (n))) (1 * κ⁻¹) ∧
+      ((PowerExtension.complexWithHeads E).powDefined (((PowerExtension.complexWithHeads E).pow v (n * κ⁻¹)) * ((PowerExtension.complexWithHeads E).pow (a + b * ((PowerExtension.complexWithHeads E).pow v (n))) (1 * κ⁻¹))⁻¹) (κ) ∧ ((PowerExtension.complexWithHeads E).pow (((PowerExtension.complexWithHeads E).pow v (n * κ⁻¹)) * ((PowerExtension.complexWithHeads E).pow (a + b * ((PowerExtension.complexWithHeads E).pow v (n))) (1 * κ⁻¹))⁻¹) (κ)) = ((PowerExtension.complexWithHeads E).pow v (n)) * (a + b * ((PowerExtension.complexWithHeads E).pow v (n)))⁻¹ ∧ (PowerExtension.complexWithHeads E).powDefined (((PowerExtension.complexWithHeads E).pow v (n * κ⁻¹)) * ((PowerExtension.complexWithHeads E).pow (a + b * ((PowerExtension.complexWithHeads E).pow v (n))) (1 * κ⁻¹))⁻¹) (κ * ((m + 1) * n⁻¹) + -1 * 1) ∧
+        ((PowerExtension.complexWithHeads E).pow (((PowerExtension.complexWithHeads E).pow v (n * κ⁻¹)) * ((PowerExtension.complexWithHeads E).pow (a + b * ((PowerExtension.complexWithHeads E).pow v (n))) (1 * κ⁻¹))⁻¹) (κ * ((m + 1) * n⁻¹) + -1 * 1)) * (((PowerExtension.complexWithHeads E).pow v (n * κ⁻¹)) * ((PowerExtension.complexWithHeads E).pow (a + b * ((PowerExtension.complexWithHeads E).pow v (n))) (1 * κ⁻¹))⁻¹) = ((PowerExtension.complexWithHeads E).pow v (m)) * v * ((a + b * ((PowerExtension.complexWithHeads E).pow v (n))) ^ J)⁻¹ * ((PowerExtension.complexWithHeads E).pow (a + b * ((PowerExtension.complexWithHeads E).pow v (n))) (p))) := by
+    filter_upwards [hF] with v ⟨hm, hn, hp⟩
+    obtain ⟨q, rfl⟩ := (hD _).2.1 hk.2.1
+    have hk : κ = (q.den : ℂ) := by
+      refine hk.2.2.trans ((hD _).1.trans ?_); simp [Heads.ratValue?_cast]
+    subst hk
+    simp only [one_mul]
+    obtain ⟨r1, r2, r3⟩ := L.root_over_denominator J hp
+    exact ⟨L.pow.ne_zero _ _ hm, L.pow.ne_zero _ _ hp, (L.power_over_denominator hJ N0 hm hn).1, r1, L.quotient_powers hJ N0 hm hn (L.alg.ne_zero _ _ r1) r2 r3⟩
+  have pa : (PowerExtension.complexWithHeads E).powDefined a (p + (m + 1) * n⁻¹) ∧ (PowerExtension.complexWithHeads E).pow a (p + (m + 1) * n⁻¹) = a ^ J := by
+    rw [hJ]; exact ⟨L.pow.int_defined _ _ a0, L.pow.pow_int _ _⟩
+  have p1 : ∀ u, u ≠ 0 → (PowerExtension.complexWithHeads E).powDefined u (p + (m + 1) * n⁻¹ + 1) ∧ (PowerExtension.complexWithHeads E).pow u (p + (m + 1) * n⁻¹ + 1) = u ^ (J + 1) := fun u hu => by
+    rw [hJ, show (J : ℂ) + 1 = ((J + 1 : ℤ) : ℂ) by push_cast; rfl]
+    exact ⟨L.pow.int_defined _ _ hu, L.pow.pow_int _ _⟩
+  refine ⟨κ * a ^ J * (n)⁻¹, fun v => (((PowerExtension.complexWithHeads E).pow v (n * κ⁻¹)) * ((PowerExtension.complexWithHeads E).pow (a + b * ((PowerExtension.complexWithHeads E).pow v (n))) (1 * κ⁻¹))⁻¹) * (n * a * (κ * v * (a + b * ((PowerExtension.complexWithHeads E).pow v (n))))⁻¹), ?_⟩
+  filter_upwards [hF, key] with v ⟨hm, hn, hp⟩ ⟨v0, w1, d1, d2, d3, e3, d4, e4⟩
+  have hW1 : HasStrictDerivAt (fun w => a + b * (PowerExtension.complexWithHeads E).pow w n) (b * (n * ((PowerExtension.complexWithHeads E).pow v (n)) / v)) v :=
+    (((hasStrictDerivAt_powerExtension_comp L.pow (hasStrictDerivAt_id v) hn).const_mul b).const_add a).congr_deriv (by simp only [id]; ring)
+  have g0 := L.alg.ne_zero _ _ d2
+  have W0 := w1
+  have dy := L.quotient_deriv (A := a) (B := b) (X := ((PowerExtension.complexWithHeads E).pow v (n))) (W := (a + b * ((PowerExtension.complexWithHeads E).pow v (n)))) (k := κ) (N := n) (g := fun w => (PowerExtension.complexWithHeads E).pow (a + b * (PowerExtension.complexWithHeads E).pow w n) (1 * κ⁻¹)) d1
+    ((hasStrictDerivAt_powerExtension_comp L.pow hW1 d2).congr_deriv (by field_simp)) g0 k0 rfl W0
+  obtain ⟨z0, e5⟩ := quotient_integrand (J := J) a0 N0 k0 v0 W0 rfl e4
+  have yp := mul_ne_zero (mul_ne_zero (L.alg.ne_zero _ _ d1) (inv_ne_zero g0)) (mul_ne_zero (mul_ne_zero N0 a0) (inv_ne_zero (mul_ne_zero (mul_ne_zero k0 v0) W0)))
+  refine ⟨⟨?_, dy, yp⟩, ⟨?_, by rw [pa.2]⟩, ?_, ?_⟩
+  · simp only [kd, k0, hn, d1, d2, g0, ne_eq, not_false_eq_true, and_self, and_true, true_and, or_true]
+  · simp only [kd, n0, pa.1, ne_eq, not_false_eq_true, and_self, and_true, true_and, or_true]
+  · simp only [kd, n0, d3, d4, e3, z0, (p1 _ z0).1, L.alg.ne_zero _ _ (p1 _ z0).1, ne_eq, not_false_eq_true, and_self, and_true, true_and, or_true]
+  · rw [e3, (p1 _ z0).2]
+    exact e5
+
+/-- The power-coordinate substitution with `k(p)` equal to the denominator of rational `p`. -/
+def rubi01_01_03_02Rule096XPowerTimesTwoBinomialPowersSubstitutionWithRationalExponent : CalculusRule := { rubi01_01_03_02Rule096XPowerTimesTwoBinomialPowersSubstitution with
+  id := "integration.rubi01_01_03_02Rule096XPowerTimesTwoBinomialPowersSubstitutionWithRationalExponent"
+  conditions := [.eq (.app2 .add (.app2 .mul (.var "a2") (.var "b1")) (.app2 .mul (.var "a1") (.var "b2"))) (.int 0),
+    .int (.app2 .add (.var "p") (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.app2 .mul (.int 2) (.var "n")) (.int (-1))))),
+    .gt (.var "p") (.int (-1)),
+    .gt (.int 0) (.var "p"),
+    .ne (.fn "k" (.args [(.var "p")])) (.int 0),
+    .eq (.fn "k" (.args [(.var "p")])) (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "p")])),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a1") (.int 0),
+    .ne (.var "b1") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "a2") (.int 0),
+    .ne (.var "b2") (.int 0)]
+  description := "Rubi 1.1.3.2 #96 with the rational exponent denominator" }
+
+/-- The same registered heads as the original rule. -/
+noncomputable def rubi01_01_03_02Rule096XPowerTimesTwoBinomialPowersSubstitutionWithRationalExponent.heads : List HeadSemantics := rubi01_01_03_02Rule096XPowerTimesTwoBinomialPowersSubstitution.heads
+
+/-- Instance: `a1 = a2 = b1 = 1`, `b2 = -1`, `m = 1`, `n = 2`, `p = -1/2`, and
+`k(-1/2) = 2`, near `x = 1/2`. -/
+theorem rubi01_01_03_02Rule096XPowerTimesTwoBinomialPowersSubstitutionWithRationalExponent_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule096XPowerTimesTwoBinomialPowersSubstitutionWithRationalExponent.heads rubi01_01_03_02Rule096XPowerTimesTwoBinomialPowersSubstitutionWithRationalExponent .complex := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule096XPowerTimesTwoBinomialPowersSubstitutionWithRationalExponent.heads, rubi01_01_03_02Rule095XPowerTimesBinomialPowerSubstitution.heads, rubi01_01_03_02Rule096XPowerTimesTwoBinomialPowersSubstitution.heads, Heads.denominator], fun E hE => ?_⟩
+  have L := InterpretationLaws.complexWithHeads E
+  have hD := hE Heads.denominator (by simp [rubi01_01_03_02Rule096XPowerTimesTwoBinomialPowersSubstitutionWithRationalExponent.heads, rubi01_01_03_02Rule096XPowerTimesTwoBinomialPowersSubstitution.heads]) _ rfl
+  refine L.substitution_holds_with_locally_constant_factor (fun _ => True) (by decide) (fun ρ h => ⟨(L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 h, trivial⟩) (fun ρ => (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).1) fun env hc t hF => ?_
+  simp only [rubi01_01_03_02Rule096XPowerTimesTwoBinomialPowersSubstitutionWithRationalExponent, rubi01_01_03_02Rule096XPowerTimesTwoBinomialPowersSubstitution] at hc hF ⊢
+  read_rule at hc hF ⊢
+  generalize env "m" = m, env "a1" = a1, env "b1" = b1, env "a2" = a2, env "b2" = b2, env "n" = n, env "p" = p at hc hF ⊢
+  obtain ⟨hab, ⟨N0, J, hJ⟩, -, -, ⟨kd, k0⟩, hk, -, a1n, -, -, -, a2n, -⟩ := hc
+  generalize hκ : (FieldInterpretation.complex.withHeadInterpretation E).ext.fn "k" [p] = κ at *
+  have n0 : n ≠ 0 := right_ne_zero_of_mul N0
+  have a0 := mul_ne_zero a1n a2n
+  have hsq : ∀ v, (PowerExtension.complexWithHeads E).powDefined v (n) → (PowerExtension.complexWithHeads E).powDefined v (2 * n) ∧ ((PowerExtension.complexWithHeads E).pow v (2 * n)) = ((PowerExtension.complexWithHeads E).pow v (n)) ^ 2 := fun v h => by
+    have := L.alg.mul_int v n 2 h
+    rw [mul_comm 2 n]
+    exact ⟨by simpa using this.1, by simpa using this.2⟩
+  have key : ∀ᶠ v in 𝓝 t, v ≠ 0 ∧ (a1 + b1 * ((PowerExtension.complexWithHeads E).pow v (n))) ≠ 0 ∧ (a2 + b2 * ((PowerExtension.complexWithHeads E).pow v (n))) ≠ 0 ∧ (PowerExtension.complexWithHeads E).powDefined v (2 * n * κ⁻¹) ∧ (PowerExtension.complexWithHeads E).powDefined (a1 + b1 * ((PowerExtension.complexWithHeads E).pow v (n))) (1 * κ⁻¹) ∧ (PowerExtension.complexWithHeads E).powDefined (a2 + b2 * ((PowerExtension.complexWithHeads E).pow v (n))) (1 * κ⁻¹) ∧
+      ((PowerExtension.complexWithHeads E).powDefined (((PowerExtension.complexWithHeads E).pow v (2 * n * κ⁻¹)) * (((PowerExtension.complexWithHeads E).pow (a1 + b1 * ((PowerExtension.complexWithHeads E).pow v (n))) (1 * κ⁻¹)) * ((PowerExtension.complexWithHeads E).pow (a2 + b2 * ((PowerExtension.complexWithHeads E).pow v (n))) (1 * κ⁻¹)))⁻¹) (κ) ∧ ((PowerExtension.complexWithHeads E).pow (((PowerExtension.complexWithHeads E).pow v (2 * n * κ⁻¹)) * (((PowerExtension.complexWithHeads E).pow (a1 + b1 * ((PowerExtension.complexWithHeads E).pow v (n))) (1 * κ⁻¹)) * ((PowerExtension.complexWithHeads E).pow (a2 + b2 * ((PowerExtension.complexWithHeads E).pow v (n))) (1 * κ⁻¹)))⁻¹) (κ)) = ((PowerExtension.complexWithHeads E).pow v (2 * n)) * ((a1 + b1 * ((PowerExtension.complexWithHeads E).pow v (n))) * (a2 + b2 * ((PowerExtension.complexWithHeads E).pow v (n))))⁻¹ ∧ (PowerExtension.complexWithHeads E).powDefined (((PowerExtension.complexWithHeads E).pow v (2 * n * κ⁻¹)) * (((PowerExtension.complexWithHeads E).pow (a1 + b1 * ((PowerExtension.complexWithHeads E).pow v (n))) (1 * κ⁻¹)) * ((PowerExtension.complexWithHeads E).pow (a2 + b2 * ((PowerExtension.complexWithHeads E).pow v (n))) (1 * κ⁻¹)))⁻¹) (κ * ((m + 1) * (2 * n)⁻¹) + -1 * 1) ∧
+        ((PowerExtension.complexWithHeads E).pow (((PowerExtension.complexWithHeads E).pow v (2 * n * κ⁻¹)) * (((PowerExtension.complexWithHeads E).pow (a1 + b1 * ((PowerExtension.complexWithHeads E).pow v (n))) (1 * κ⁻¹)) * ((PowerExtension.complexWithHeads E).pow (a2 + b2 * ((PowerExtension.complexWithHeads E).pow v (n))) (1 * κ⁻¹)))⁻¹) (κ * ((m + 1) * (2 * n)⁻¹) + -1 * 1)) * (((PowerExtension.complexWithHeads E).pow v (2 * n * κ⁻¹)) * (((PowerExtension.complexWithHeads E).pow (a1 + b1 * ((PowerExtension.complexWithHeads E).pow v (n))) (1 * κ⁻¹)) * ((PowerExtension.complexWithHeads E).pow (a2 + b2 * ((PowerExtension.complexWithHeads E).pow v (n))) (1 * κ⁻¹)))⁻¹) = ((PowerExtension.complexWithHeads E).pow v (m)) * v * (((a1 + b1 * ((PowerExtension.complexWithHeads E).pow v (n))) * (a2 + b2 * ((PowerExtension.complexWithHeads E).pow v (n)))) ^ J)⁻¹ * (((PowerExtension.complexWithHeads E).pow (a1 + b1 * ((PowerExtension.complexWithHeads E).pow v (n))) (p)) * ((PowerExtension.complexWithHeads E).pow (a2 + b2 * ((PowerExtension.complexWithHeads E).pow v (n))) (p)))) := by
+    filter_upwards [hF] with v ⟨⟨hm, hn, hp⟩, _, hp2⟩
+    obtain ⟨q, rfl⟩ := (hD _).2.1 hk.2.1
+    have hk : κ = (q.den : ℂ) := by
+      refine hk.2.2.trans ((hD _).1.trans ?_); simp [Heads.ratValue?_cast]
+    subst hk
+    simp only [one_mul]
+    obtain ⟨r1, r2, r3⟩ := L.root_over_denominator J hp
+    obtain ⟨q1, q2, q3⟩ := L.root_over_denominator J hp2
+    refine ⟨L.pow.ne_zero _ _ hm, L.pow.ne_zero _ _ hp, L.pow.ne_zero _ _ hp2, (L.power_over_denominator hJ N0 hm (hsq v hn).1).1, r1, q1,
+      L.quotient_powers hJ N0 hm (hsq v hn).1 (mul_ne_zero (L.alg.ne_zero _ _ r1) (L.alg.ne_zero _ _ q1)) ?_ ?_⟩
+    · rw [mul_zpow, r2, q2]
+    · rw [mul_zpow, r3, q3, mul_zpow, mul_inv]
+      exact mul_mul_mul_comm _ _ _ _
+  have pa : (PowerExtension.complexWithHeads E).powDefined (a1 * a2) (p + (m + 1) * (2 * n)⁻¹) ∧ (PowerExtension.complexWithHeads E).pow (a1 * a2) (p + (m + 1) * (2 * n)⁻¹) = (a1 * a2) ^ J := by
+    rw [hJ]; exact ⟨L.pow.int_defined _ _ a0, L.pow.pow_int _ _⟩
+  have p1 : ∀ u, u ≠ 0 → (PowerExtension.complexWithHeads E).powDefined u (p + (m + 1) * (2 * n)⁻¹ + 1) ∧ (PowerExtension.complexWithHeads E).pow u (p + (m + 1) * (2 * n)⁻¹ + 1) = u ^ (J + 1) := fun u hu => by
+    rw [hJ, show (J : ℂ) + 1 = ((J + 1 : ℤ) : ℂ) by push_cast; rfl]
+    exact ⟨L.pow.int_defined _ _ hu, L.pow.pow_int _ _⟩
+  refine ⟨κ * (a1 * a2) ^ J * (2 * n)⁻¹, fun v => (((PowerExtension.complexWithHeads E).pow v (2 * n * κ⁻¹)) * (((PowerExtension.complexWithHeads E).pow (a1 + b1 * ((PowerExtension.complexWithHeads E).pow v (n))) (1 * κ⁻¹)) * ((PowerExtension.complexWithHeads E).pow (a2 + b2 * ((PowerExtension.complexWithHeads E).pow v (n))) (1 * κ⁻¹)))⁻¹) * (2 * n * (a1 * a2) * (κ * v * ((a1 + b1 * ((PowerExtension.complexWithHeads E).pow v (n))) * (a2 + b2 * ((PowerExtension.complexWithHeads E).pow v (n)))))⁻¹), ?_⟩
+  filter_upwards [hF, key] with v ⟨⟨hm, hn, hp⟩, _, hp2⟩ ⟨v0, w1, w2, d1, d2, d2b, d3, e3, d4, e4⟩
+  have hW1 : HasStrictDerivAt (fun w => a1 + b1 * (PowerExtension.complexWithHeads E).pow w n) (b1 * (n * ((PowerExtension.complexWithHeads E).pow v (n)) / v)) v :=
+    (((hasStrictDerivAt_powerExtension_comp L.pow (hasStrictDerivAt_id v) hn).const_mul b1).const_add a1).congr_deriv (by simp only [id]; ring)
+  have hW2 : HasStrictDerivAt (fun w => a2 + b2 * (PowerExtension.complexWithHeads E).pow w n) (b2 * (n * ((PowerExtension.complexWithHeads E).pow v (n)) / v)) v :=
+    (((hasStrictDerivAt_powerExtension_comp L.pow (hasStrictDerivAt_id v) hn).const_mul b2).const_add a2).congr_deriv (by simp only [id]; ring)
+  have g1 := L.alg.ne_zero _ _ d2
+  have g2 := L.alg.ne_zero _ _ d2b
+  have g0 := mul_ne_zero g1 g2
+  have W0 := mul_ne_zero w1 w2
+  have eW : ((a1 + b1 * ((PowerExtension.complexWithHeads E).pow v (n))) * (a2 + b2 * ((PowerExtension.complexWithHeads E).pow v (n)))) = (a1 * a2) + (b1 * b2) * ((PowerExtension.complexWithHeads E).pow v (2 * n)) := by rw [(hsq v hn).2]; linear_combination ((PowerExtension.complexWithHeads E).pow v (n)) * hab
+  have dy := L.quotient_deriv (A := (a1 * a2)) (B := (b1 * b2)) (X := ((PowerExtension.complexWithHeads E).pow v (2 * n))) (W := ((a1 + b1 * ((PowerExtension.complexWithHeads E).pow v (n))) * (a2 + b2 * ((PowerExtension.complexWithHeads E).pow v (n))))) (k := κ) (N := 2 * n) (g := fun w => (PowerExtension.complexWithHeads E).pow (a1 + b1 * (PowerExtension.complexWithHeads E).pow w n) (1 * κ⁻¹) * (PowerExtension.complexWithHeads E).pow (a2 + b2 * (PowerExtension.complexWithHeads E).pow w n) (1 * κ⁻¹)) d1
+    (((hasStrictDerivAt_powerExtension_comp L.pow hW1 d2).fun_mul (hasStrictDerivAt_powerExtension_comp L.pow hW2 d2b)).congr_deriv (by
+      rw [(hsq v hn).2]
+      generalize ((PowerExtension.complexWithHeads E).pow (a1 + b1 * ((PowerExtension.complexWithHeads E).pow v (n))) (1 * κ⁻¹)) = r1
+      generalize ((PowerExtension.complexWithHeads E).pow (a2 + b2 * ((PowerExtension.complexWithHeads E).pow v (n))) (1 * κ⁻¹)) = r2
+      generalize ((PowerExtension.complexWithHeads E).pow v (n)) = x at *
+      have hs : b1 * (a2 + b2 * x) + b2 * (a1 + b1 * x) = 2 * (b1 * b2) * x := by linear_combination hab
+      clear * - hs w1 w2 v0 k0
+      generalize a1 + b1 * x = u1 at *
+      generalize a2 + b2 * x = u2 at *
+      field_simp
+      linear_combination r1 * r2 * n * x * hs)) g0 k0 eW W0
+  obtain ⟨z0, e5⟩ := quotient_integrand (J := J) a0 N0 k0 v0 W0 eW e4
+  have z0' := z0
+  rw [show -1 * (b1 * b2) = -1 * b1 * b2 by ring] at z0' e5
+  have yp := mul_ne_zero (mul_ne_zero (L.alg.ne_zero _ _ d1) (inv_ne_zero g0)) (mul_ne_zero (mul_ne_zero N0 a0) (inv_ne_zero (mul_ne_zero (mul_ne_zero k0 v0) W0)))
+  refine ⟨⟨?_, dy, yp⟩, ⟨?_, by rw [pa.2]⟩, ?_, ?_⟩
+  · simp only [kd, k0, hn, d1, d2, d2b, g0, ne_eq, not_false_eq_true, and_self, and_true, true_and, or_true]
+  · simp only [kd, n0, N0, pa.1, ne_eq, not_false_eq_true, and_self, and_true, true_and, or_true]
+  · simp only [kd, n0, N0, d3, d4, e3, z0', (p1 _ z0').1, L.alg.ne_zero _ _ (p1 _ z0').1, ne_eq, not_false_eq_true, and_self, and_true, true_and, or_true]
+  · rw [e3, (p1 _ z0').2]
+    rw [mul_assoc] ; exact e5
+
+
+/-- Integrate in the logarithmic coordinate before exponentiating; this keeps the branch information
+lost by taking a principal power of the exponentiated coordinate. -/
+def rubi01_01_03_02Rule095XPowerTimesBinomialPowerSubstitutionLogCoordinate : CalculusRule := { rubi01_01_03_02Rule095XPowerTimesBinomialPowerSubstitution with
+  id := "integration.rubi01_01_03_02Rule095XPowerTimesBinomialPowerSubstitutionLogCoordinate"
+  result := .app2 .mul (.app2 .mul (.pow (.var "a") (.app2 .add (.var "p") (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))))) (.pow (.var "n") (.int (-1)))) (.var "I1")
+  integrals := [("I1", (.app2 .mul (.app1 .exp (.app2 .mul (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))) (.var "x"))) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.app1 .exp (.var "x")))) (.app2 .add (.app2 .add (.var "p") (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1))))) (.int 1))) (.int (-1)))))]
+  substs := [("I1", (.app2 .add (.app2 .mul (.var "n") (.app1 .ln (.var "x"))) (.app2 .mul (.int (-1)) (.app1 .ln (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))))))]
+  conditions := [.int (.app2 .add (.var "p") (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1))))),
+    .gt (.var "p") (.int (-1)),
+    .gt (.int 0) (.var "p"),
+    .nrat (.var "p"),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0)]
+  description := "Rubi 1.1.3.2 #95 with a logarithmic coordinate for irrational p" }
+
+/-- The logarithmic coordinate uses no registered heads. -/
+def rubi01_01_03_02Rule095XPowerTimesBinomialPowerSubstitutionLogCoordinate.heads : List HeadSemantics := []
+
+private theorem slit_of_irrational_coordinate (E : HeadInterpretation ℂ) {x m n p : ℂ} {c : ℚ} {J : ℤ}
+    (hp : ¬∃ q : ℚ, p = q) (h : p + (m + 1) * (c * n)⁻¹ = J)
+    (hm : (PowerExtension.complexWithHeads E).powDefined x m)
+    (hn : (PowerExtension.complexWithHeads E).powDefined x n) : x ∈ Complex.slitPlane := by
+  rcases hm with hm | ⟨-, i, hi⟩
+  · exact hm
+  rcases hn with hn | ⟨-, j, hj⟩
+  · exact hn
+  refine absurd ⟨J - (i + 1) * (c * j)⁻¹, ?_⟩ hp
+  push_cast
+  rw [← hi, ← hj, ← h]
+  ring
+
+private theorem slit_of_irrational_power (E : HeadInterpretation ℂ) {x p : ℂ} (hp : ¬∃ q : ℚ, p = q)
+    (h : (PowerExtension.complexWithHeads E).powDefined x p) : x ∈ Complex.slitPlane := by
+  rcases h with h | ⟨-, i, hi⟩
+  · exact h
+  · exact absurd ⟨i, by push_cast; exact hi⟩ hp
+
+/-- Instance: `a = b = n = 1`, `p = -1/√2`, `m = -1-p`, at `x = 1/2`. -/
+theorem rubi01_01_03_02Rule095XPowerTimesBinomialPowerSubstitutionLogCoordinate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule095XPowerTimesBinomialPowerSubstitutionLogCoordinate.heads rubi01_01_03_02Rule095XPowerTimesBinomialPowerSubstitutionLogCoordinate .complex := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule095XPowerTimesBinomialPowerSubstitutionLogCoordinate.heads], fun E _ => ?_⟩
+  have L := InterpretationLaws.complexWithHeads E
+  refine L.substitution_holds_with_locally_constant_factor (fun _ => True) (by decide)
+    (fun ρ h => ⟨(L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 h, trivial⟩)
+    (fun ρ => (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).1) fun env hc t hF => ?_
+  simp only [rubi01_01_03_02Rule095XPowerTimesBinomialPowerSubstitutionLogCoordinate, rubi01_01_03_02Rule095XPowerTimesBinomialPowerSubstitution] at hc hF ⊢
+  read_rule at hc hF ⊢
+  generalize env "m" = m, env "a" = a, env "b" = b, env "n" = n, env "p" = p at hc hF ⊢
+  obtain ⟨⟨n0, J, hJ⟩, -, -, hp, -, a0, -, -, -⟩ := hc
+  let P := PowerExtension.complexWithHeads E
+  let W := fun v => a + b * P.pow v n
+  let s := (m + 1) * n⁻¹
+  let y := fun v => n * Complex.log v + -1 * Complex.log (W v)
+  refine ⟨a ^ J * n⁻¹, fun v => n * a * (v * W v)⁻¹, ?_⟩
+  filter_upwards [hF] with v ⟨hm, hn, hpw⟩
+  have hx := slit_of_irrational_coordinate E (c := 1) hp (by simpa using hJ) hm hn
+  have hw := slit_of_irrational_power E hp hpw
+  have v0 := Complex.slitPlane_ne_zero hx
+  have w0 := Complex.slitPlane_ne_zero hw
+  have dW : HasStrictDerivAt W (b * (n * (P.pow v n / v))) v :=
+    (((hasStrictDerivAt_powerExtension_comp L.pow (hasStrictDerivAt_id v) hn).const_mul b).const_add a).congr_deriv (by simp only [P, div_eq_mul_inv, id]; ring)
+  have dy : HasStrictDerivAt y (n * a * (v * W v)⁻¹) v := by
+    refine (((Complex.hasStrictDerivAt_log hx).const_mul n).add (((Complex.hasStrictDerivAt_log hw).comp v dW).const_mul (-1))).congr_deriv ?_
+    change _ = n * a * (v * W v)⁻¹
+    change W v ≠ 0 at w0
+    dsimp only [W] at w0 ⊢
+    generalize P.pow v n = X at *
+    field_simp
+    ring
+  have he : Complex.exp (y v) = P.pow v n * (W v)⁻¹ := by
+    change Complex.exp (n * Complex.log v + -1 * Complex.log (W v)) = v ^ n * (W v)⁻¹
+    rw [Complex.exp_add, neg_one_mul, Complex.exp_neg, Complex.exp_log w0, Complex.cpow_def_of_ne_zero v0, mul_comm n]
+  have ht : Complex.exp (s * y v) = P.pow v m * v * ((W v) ^ J)⁻¹ * P.pow (W v) p := by
+    have h1 : s * n = m + 1 := by dsimp [s]; field_simp
+    have h2 : s = (J : ℂ) - p := by dsimp [s]; linear_combination hJ
+    have h3 : s * y v = Complex.log v * m + Complex.log v - Complex.log (W v) * J + Complex.log (W v) * p := by
+      calc
+        _ = Complex.log v * (s * n) - Complex.log (W v) * s := by dsimp [y]; ring
+        _ = _ := by rw [h1, h2]; ring
+    change Complex.exp (s * y v) = v ^ m * v * ((W v) ^ J)⁻¹ * (W v) ^ p
+    rw [h3, Complex.exp_add, Complex.exp_sub, Complex.exp_add, Complex.exp_log v0,
+      ← Complex.cpow_def_of_ne_zero v0, ← Complex.cpow_def_of_ne_zero w0, Complex.cpow_intCast,
+      ← Complex.cpow_def_of_ne_zero w0, div_eq_mul_inv]
+  obtain ⟨z0, eq⟩ := quotient_integrand (J := J) (k := (1 : ℂ)) (Y := (1 : ℂ)) a0 n0 one_ne_zero v0 w0 (rfl : W v = a + b * P.pow v n) (by simpa only [mul_one] using ht)
+  have hz0 : 1 + -1 * b * Complex.exp (y v) ≠ 0 := by rwa [he]
+  have dJ : P.powDefined a (p + s) := by rw [show p + s = J from hJ]; exact L.pow.int_defined _ _ a0
+  have eJ : P.pow a (p + s) = a ^ J := by rw [show p + s = J from hJ]; exact L.pow.pow_int _ _
+  have hJ1 : p + s + 1 = ((J + 1 : ℤ) : ℂ) := by push_cast; rw [show p + s = J from hJ]
+  have dZ : P.powDefined (1 + -1 * b * Complex.exp (y v)) (p + s + 1) := by rw [hJ1]; exact L.pow.int_defined _ _ hz0
+  have eZ : P.pow (1 + -1 * b * Complex.exp (y v)) (p + s + 1) = (1 + -1 * b * Complex.exp (y v)) ^ (J + 1) := by
+    rw [hJ1]; exact L.pow.pow_int _ _
+  have hxd : (FieldInterpretation.complex.withHeadInterpretation E).lnDefined v := v0
+  have hwd : (FieldInterpretation.complex.withHeadInterpretation E).lnDefined (W v) := w0
+  have pZ := L.alg.ne_zero _ _ dZ
+  refine ⟨⟨⟨hxd, hn, hwd⟩, dy, mul_ne_zero (mul_ne_zero n0 a0) (inv_ne_zero (mul_ne_zero v0 w0))⟩,
+    ⟨⟨⟨n0, .inr dJ⟩, n0⟩, by rw [eJ]⟩,
+    ⟨n0, ⟨n0, .inr dZ⟩, pZ⟩, ?_⟩
+  change P.pow v m * P.pow (W v) p = a ^ J * n⁻¹ *
+    (Complex.exp (s * y v) * (P.pow (1 + -1 * b * Complex.exp (y v)) (p + s + 1))⁻¹ * (n * a * (v * W v)⁻¹))
+  rw [eZ, he]
+  simpa only [one_mul, mul_one] using eq
+
+
+/-- The logarithmic coordinate for two binomial factors. The two logarithms are kept separate,
+so the product of their arguments need not avoid the principal cut. -/
+def rubi01_01_03_02Rule096XPowerTimesTwoBinomialPowersSubstitutionLogCoordinate : CalculusRule := { rubi01_01_03_02Rule096XPowerTimesTwoBinomialPowersSubstitution with
+  id := "integration.rubi01_01_03_02Rule096XPowerTimesTwoBinomialPowersSubstitutionLogCoordinate"
+  result := .app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "a1") (.var "a2")) (.app2 .add (.var "p") (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.app2 .mul (.int 2) (.var "n")) (.int (-1)))))) (.pow (.app2 .mul (.int 2) (.var "n")) (.int (-1)))) (.var "I1")
+  integrals := [("I1", (.app2 .mul (.app1 .exp (.app2 .mul (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.app2 .mul (.int 2) (.var "n")) (.int (-1)))) (.var "x"))) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b1")) (.var "b2")) (.app1 .exp (.var "x")))) (.app2 .add (.app2 .add (.var "p") (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.app2 .mul (.int 2) (.var "n")) (.int (-1))))) (.int 1))) (.int (-1)))))]
+  substs := [("I1", (.app2 .add (.app2 .mul (.app2 .mul (.int 2) (.var "n")) (.app1 .ln (.var "x"))) (.app2 .mul (.int (-1)) (.app2 .add (.app1 .ln (.app2 .add (.var "a1") (.app2 .mul (.var "b1") (.pow (.var "x") (.var "n"))))) (.app1 .ln (.app2 .add (.var "a2") (.app2 .mul (.var "b2") (.pow (.var "x") (.var "n")))))))))]
+  conditions := [.eq (.app2 .add (.app2 .mul (.var "a2") (.var "b1")) (.app2 .mul (.var "a1") (.var "b2"))) (.int 0),
+    .int (.app2 .add (.var "p") (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.app2 .mul (.int 2) (.var "n")) (.int (-1))))),
+    .gt (.var "p") (.int (-1)),
+    .gt (.int 0) (.var "p"),
+    .nrat (.var "p"),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a1") (.int 0),
+    .ne (.var "b1") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "a2") (.int 0),
+    .ne (.var "b2") (.int 0)]
+  description := "Rubi 1.1.3.2 #96 with a logarithmic coordinate for irrational p" }
+
+/-- The logarithmic coordinate uses no registered heads. -/
+def rubi01_01_03_02Rule096XPowerTimesTwoBinomialPowersSubstitutionLogCoordinate.heads : List HeadSemantics := []
+
+/-- Instance: `a1 = a2 = b1 = n = 1`, `b2 = -1`, `p = -1/√2`, `m = -1-2*p`, at `x = 1/2`. -/
+theorem rubi01_01_03_02Rule096XPowerTimesTwoBinomialPowersSubstitutionLogCoordinate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule096XPowerTimesTwoBinomialPowersSubstitutionLogCoordinate.heads rubi01_01_03_02Rule096XPowerTimesTwoBinomialPowersSubstitutionLogCoordinate .complex := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule096XPowerTimesTwoBinomialPowersSubstitutionLogCoordinate.heads], fun E _ => ?_⟩
+  have L := InterpretationLaws.complexWithHeads E
+  refine L.substitution_holds_with_locally_constant_factor (fun _ => True) (by decide)
+    (fun ρ h => ⟨(L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 h, trivial⟩)
+    (fun ρ => (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).1) fun env hc t hF => ?_
+  simp only [rubi01_01_03_02Rule096XPowerTimesTwoBinomialPowersSubstitutionLogCoordinate, rubi01_01_03_02Rule096XPowerTimesTwoBinomialPowersSubstitution] at hc hF ⊢
+  read_rule at hc hF ⊢
+  generalize env "m" = m, env "a1" = a1, env "a2" = a2, env "b1" = b1, env "b2" = b2,
+    env "n" = n, env "p" = p at hc hF ⊢
+  obtain ⟨hab, ⟨N0, J, hJ⟩, -, -, hp, -, a10, -, _, -, a20, -⟩ := hc
+  let P := PowerExtension.complexWithHeads E
+  let W1 := fun v => a1 + b1 * P.pow v n
+  let W2 := fun v => a2 + b2 * P.pow v n
+  let W := fun v => W1 v * W2 v
+  let A := a1 * a2
+  let B := b1 * b2
+  let N := 2 * n
+  let s := (m + 1) * N⁻¹
+  let y := fun v => N * Complex.log v + -1 * (Complex.log (W1 v) + Complex.log (W2 v))
+  have A0 : A ≠ 0 := mul_ne_zero a10 a20
+  refine ⟨A ^ J * N⁻¹, fun v => N * A * (v * W v)⁻¹, ?_⟩
+  filter_upwards [hF] with v ⟨⟨hm, hn, hp1⟩, _, hp2⟩
+  have hx := slit_of_irrational_coordinate E (c := 2) hp (by simpa using hJ) hm hn
+  have hw1 := slit_of_irrational_power E hp hp1
+  have hw2 := slit_of_irrational_power E hp hp2
+  have v0 := Complex.slitPlane_ne_zero hx
+  have w10 : W1 v ≠ 0 := Complex.slitPlane_ne_zero hw1
+  have w20 : W2 v ≠ 0 := Complex.slitPlane_ne_zero hw2
+  have w0 : W v ≠ 0 := mul_ne_zero w10 w20
+  have hsq : P.pow v N = (P.pow v n) ^ 2 := by
+    rw [show N = n * ((2 : ℤ) : ℂ) by push_cast; dsimp [N]; ring]
+    exact (L.alg.mul_int _ _ _ hn).2
+  have eW : W v = A + B * P.pow v N := by
+    rw [hsq]
+    dsimp [W, W1, W2, A, B]
+    linear_combination P.pow v n * hab
+  have dW1 : HasStrictDerivAt W1 (b1 * (n * (P.pow v n / v))) v :=
+    (((hasStrictDerivAt_powerExtension_comp L.pow (hasStrictDerivAt_id v) hn).const_mul b1).const_add a1).congr_deriv (by simp only [P, div_eq_mul_inv, id]; ring)
+  have dW2 : HasStrictDerivAt W2 (b2 * (n * (P.pow v n / v))) v :=
+    (((hasStrictDerivAt_powerExtension_comp L.pow (hasStrictDerivAt_id v) hn).const_mul b2).const_add a2).congr_deriv (by simp only [P, div_eq_mul_inv, id]; ring)
+  have dy : HasStrictDerivAt y (N * A * (v * W v)⁻¹) v := by
+    have d1 := (Complex.hasStrictDerivAt_log (show W1 v ∈ Complex.slitPlane from hw1)).comp v dW1
+    have d2 := (Complex.hasStrictDerivAt_log (show W2 v ∈ Complex.slitPlane from hw2)).comp v dW2
+    refine (((Complex.hasStrictDerivAt_log hx).const_mul N).add ((d1.add d2).const_mul (-1))).congr_deriv ?_
+    dsimp only [W, W1, W2, A, N] at w10 w20 ⊢
+    generalize P.pow v n = X at *
+    field_simp [v0, w10, w20]
+    ring_nf
+    have ww : X * b2 + a2 ≠ 0 := by simpa only [mul_comm X, add_comm (b2 * X)] using w20
+    field_simp [ww]
+    ring_nf
+    linear_combination X * hab
+  have he : Complex.exp (y v) = P.pow v N * (W v)⁻¹ := by
+    change Complex.exp (N * Complex.log v + -1 * (Complex.log (W1 v) + Complex.log (W2 v))) = v ^ N * (W1 v * W2 v)⁻¹
+    rw [Complex.exp_add, neg_one_mul, Complex.exp_neg, Complex.exp_add, Complex.exp_log w10, Complex.exp_log w20,
+      Complex.cpow_def_of_ne_zero v0, mul_comm N]
+  have ht : Complex.exp (s * y v) = P.pow v m * v * ((W v) ^ J)⁻¹ * (P.pow (W1 v) p * P.pow (W2 v) p) := by
+    have h1 : s * N = m + 1 := by dsimp [s]; field_simp [show N ≠ 0 from N0]
+    have h2 : s = (J : ℂ) - p := by dsimp [s, N]; linear_combination hJ
+    have h3 : s * y v = (Complex.log v * m + Complex.log v) - Complex.log (W1 v) * J -
+        Complex.log (W2 v) * J + Complex.log (W1 v) * p + Complex.log (W2 v) * p := by
+      calc
+        _ = Complex.log v * (s * N) - (Complex.log (W1 v) + Complex.log (W2 v)) * s := by dsimp [y]; ring
+        _ = _ := by rw [h1, h2]; ring
+    change Complex.exp (s * y v) = v ^ m * v * ((W1 v * W2 v) ^ J)⁻¹ * ((W1 v) ^ p * (W2 v) ^ p)
+    rw [h3, Complex.exp_add, Complex.exp_add, Complex.exp_sub, Complex.exp_sub, Complex.exp_add, Complex.exp_log v0,
+      ← Complex.cpow_def_of_ne_zero v0, ← Complex.cpow_def_of_ne_zero w10, ← Complex.cpow_def_of_ne_zero w20,
+      ← Complex.cpow_def_of_ne_zero w10, ← Complex.cpow_def_of_ne_zero w20, Complex.cpow_intCast, Complex.cpow_intCast,
+      mul_zpow, mul_inv, div_eq_mul_inv, div_eq_mul_inv]
+    ring
+  obtain ⟨z0, eq⟩ := quotient_integrand (J := J) (k := (1 : ℂ)) (Y := (1 : ℂ)) A0 N0 one_ne_zero v0 w0 eW (by simpa only [mul_one] using ht)
+  rw [show -1 * B = -1 * b1 * b2 by dsimp [B]; ring] at z0 eq
+  have hz0 : 1 + -1 * b1 * b2 * Complex.exp (y v) ≠ 0 := by rwa [he]
+  have dJ : P.powDefined A (p + s) := by rw [show p + s = J from hJ]; exact L.pow.int_defined _ _ A0
+  have eJ : P.pow A (p + s) = A ^ J := by rw [show p + s = J from hJ]; exact L.pow.pow_int _ _
+  have hJ1 : p + s + 1 = ((J + 1 : ℤ) : ℂ) := by push_cast; rw [show p + s = J from hJ]
+  have dZ : P.powDefined (1 + -1 * b1 * b2 * Complex.exp (y v)) (p + s + 1) := by rw [hJ1]; exact L.pow.int_defined _ _ hz0
+  have eZ : P.pow (1 + -1 * b1 * b2 * Complex.exp (y v)) (p + s + 1) = (1 + -1 * b1 * b2 * Complex.exp (y v)) ^ (J + 1) := by
+    rw [hJ1]; exact L.pow.pow_int _ _
+  have hxd : (FieldInterpretation.complex.withHeadInterpretation E).lnDefined v := v0
+  have hw1d : (FieldInterpretation.complex.withHeadInterpretation E).lnDefined (W1 v) := w10
+  have hw2d : (FieldInterpretation.complex.withHeadInterpretation E).lnDefined (W2 v) := w20
+  have pZ := L.alg.ne_zero _ _ dZ
+  refine ⟨⟨⟨hxd, ⟨⟨hn, hw1d⟩, hn, hw2d⟩⟩, dy, mul_ne_zero (mul_ne_zero N0 A0) (inv_ne_zero (mul_ne_zero v0 w0))⟩,
+    ⟨⟨⟨N0, .inr dJ⟩, N0⟩, by rw [eJ]⟩,
+    ⟨N0, ⟨N0, .inr dZ⟩, pZ⟩, ?_⟩
+  change (P.pow v m * P.pow (W1 v) p) * P.pow (W2 v) p = A ^ J * N⁻¹ *
+    (Complex.exp (s * y v) * (P.pow (1 + -1 * b1 * b2 * Complex.exp (y v)) (p + s + 1))⁻¹ * (N * A * (v * W v)⁻¹))
+  rw [eZ, he, mul_assoc (P.pow v m)]
+  simpa only [one_mul, mul_one] using eq
 
 end
 
