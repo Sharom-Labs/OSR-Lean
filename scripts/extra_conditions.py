@@ -111,9 +111,10 @@ def _text(x: dict) -> tuple[str, int]:
         return f" {h} ".join(text(a, PRODUCT) if head(a) in ("or", "and") else text(a) for a in args), SUM
     if h in RELATIONS:
         return f"{text(args[0])} {RELATIONS[h]} {text(args[1])}", SUM
-    if h in ("differentiable", "nonconstant"):
+    if h in ("differentiable", "nonconstant", "constant"):
         u, where = split_domain(args[0])
-        what = "is differentiable" if h == "differentiable" else "is not constant near any point"
+        what = {"differentiable": "is differentiable", "nonconstant": "is not constant near any point",
+                "constant": "is constant"}[h]
         return f"{text(u)} {what}" + (f" where {text(where)} has a value" if where else ""), SUM
     if h == "open_domain":
         return f"{text(args[0])} has a value near every x where it has one", SUM
