@@ -2,6 +2,10 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_01_01_01.StatedRules007To022AndVersion4_16Rule003
 public import OSR.Toolkit.LinearCombination
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.LocallyConstantBases
+import OSR.Toolkit.LogAbs
 
 @[expose] public section
 noncomputable section
@@ -109,6 +113,157 @@ theorem rubi01_01_01_01Rule010FunctionTimesXPowerTimesPowerOfProductOfXPowerAndP
 
 theorem rubi01_01_01_01Rule010FunctionTimesXPowerTimesPowerOfProductOfXPowerAndPolynomialRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule010FunctionTimesXPowerTimesPowerOfProductOfXPowerAndPolynomialRewriting.heads rubi01_01_01_01Rule010FunctionTimesXPowerTimesPowerOfProductOfXPowerAndPolynomialRewriting .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_01Rule010FunctionTimesXPowerTimesPowerOfProductOfXPowerAndPolynomialRewriting.heads, Heads.isPolynomial], fun E _ => rubi01_01_01_01Rule010FunctionTimesXPowerTimesPowerOfProductOfXPowerAndPolynomialRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
+
+end
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+private theorem hasDerivAt_scaled_linear_log {𝕜 : Type} [NontriviallyNormedField 𝕜]
+    {log : 𝕜 → 𝕜} {a b c k t : 𝕜} (hb : b ≠ 0) (hk : k ≠ 0)
+    (hl : HasDerivAt log (k * (a + b * t))⁻¹ (k * (a + b * t))) :
+    HasDerivAt (fun w => c * log (k * (a + b * w)) * b⁻¹) (c * (a + b * t)⁻¹) t := by
+  have hx : HasDerivAt (fun w => k * (a + b * w)) (k * b) t := by
+    simpa only [one_mul, mul_one, id] using
+      (((hasDerivAt_id t).const_mul b).const_add a).const_mul k
+  exact (((hl.comp t hx).const_mul c).mul_const b⁻¹).congr_deriv (by
+    rw [mul_inv]
+    calc
+      _ = c * (a + b * t)⁻¹ * ((k⁻¹ * k) * (b * b⁻¹)) := by ring
+      _ = _ := by simp [hb, hk])
+
+/-- Over the reals, write the logarithm of the absolute value. -/
+def rubi01_01_01_01Rule022OneOverLinearClosedFormAbsoluteValueForm : CalculusRule := { rubi01_01_01_01Rule022OneOverLinearClosedForm with
+  id := "integration.rubi01_01_01_01Rule022OneOverLinearClosedFormAbsoluteValueForm"
+  result := .app2 .mul (.app2 .mul (.var "c") (.app1 .ln (.app1 .abs (.app2 .mul (.fn "k" (.args [(.var "a"), (.var "b")])) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))))) (.pow (.var "b") (.int (-1)))
+  description := "Reciprocal of a linear function, with the real logarithm of an absolute value" }
+
+def rubi01_01_01_01Rule022OneOverLinearClosedFormAbsoluteValueForm.heads : List HeadSemantics := []
+
+/-- Instance: `a = b = k(a,b) = 1`, with unit numerator, near `x = -2`. -/
+theorem rubi01_01_01_01Rule022OneOverLinearClosedFormAbsoluteValueForm_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule022OneOverLinearClosedFormAbsoluteValueForm.heads rubi01_01_01_01Rule022OneOverLinearClosedFormAbsoluteValueForm .real := by
+  refine ⟨by simp [rubi01_01_01_01Rule022OneOverLinearClosedFormAbsoluteValueForm.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
+  change AntiderivativeHoldsForAllExponents _ _ "x" rubi01_01_01_01Rule022OneOverLinearClosedFormAbsoluteValueForm.conditions rubi01_01_01_01Rule022OneOverLinearClosedFormAbsoluteValueForm.body rubi01_01_01_01Rule022OneOverLinearClosedFormAbsoluteValueForm.result
+  intro env hc t hF
+  have K := PowerDerivativeLaws.realWithHeads E
+  simp [rubi01_01_01_01Rule022OneOverLinearClosedFormAbsoluteValueForm, rubi01_01_01_01Rule022OneOverLinearClosedForm, ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers,
+    evalWithPowers, evalArgumentsWithPowers, K.pow_neg_one, ln_defined_abs_real, ln_abs_real] at hc hF ⊢
+  generalize env "a" = a, env "b" = b at *
+  generalize (FieldInterpretation.real.withHeadInterpretation E).ext.fn "k" [a, b] = k at *
+  generalize env "c" = c at *
+  obtain ⟨⟨kd, k0⟩, -, b0⟩ := hc
+  have h0 : ∀ᶠ w in 𝓝 t, a + b * w ≠ 0 := hF.mono fun w hw =>
+    hw.elim id fun hd => (InterpretationLaws.realWithHeads E).pow.ne_zero _ _ hd
+  refine ⟨⟨⟨⟨kd, .of_forall fun w => abs_defined_real E _⟩, k0, h0⟩, .inl b0⟩, ?_⟩
+  simpa only [one_mul] using hasDerivAt_scaled_linear_log (a := a) (c := c) b0 k0
+    (Real.hasDerivAt_log (mul_ne_zero k0 h0.self_of_nhds))
+
+/-- Keep the complex result unchanged, removing only the principal logarithm's cut. -/
+def rubi01_01_01_01Rule022OneOverLinearClosedFormAwayFromBranchCuts : CalculusRule := { rubi01_01_01_01Rule022OneOverLinearClosedForm with
+  id := "integration.rubi01_01_01_01Rule022OneOverLinearClosedFormAwayFromBranchCuts"
+  offCutComplex := [(.app2 .mul (.fn "k" (.args [(.var "a"), (.var "b")])) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))]
+  description := "Reciprocal of a linear function, off the principal logarithm's cut" }
+
+def rubi01_01_01_01Rule022OneOverLinearClosedFormAwayFromBranchCuts.heads : List HeadSemantics := []
+
+private theorem rubi01_01_01_01Rule022OneOverLinearClosedFormAwayFromBranchCuts_branch_cuts_thin_complex (E : HeadInterpretation ℂ) :
+    BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x" rubi01_01_01_01Rule022OneOverLinearClosedFormAwayFromBranchCuts.conditions rubi01_01_01_01Rule022OneOverLinearClosedFormAwayFromBranchCuts.body rubi01_01_01_01Rule022OneOverLinearClosedFormAwayFromBranchCuts.offCutComplex := by
+  refine branchCutsAreThin_of_varying_bases fun env hc t _ _ e he => ?_
+  obtain rfl := List.mem_singleton.1 he
+  simp only [rubi01_01_01_01Rule022OneOverLinearClosedFormAwayFromBranchCuts] at hc
+  slope_values [rubi01_01_01_01Rule022OneOverLinearClosedForm] at hc
+  have hb : env "b" ≠ 0 := by tauto
+  have hk : (FieldInterpretation.complex.withHeadInterpretation E).ext.fn "k" [env "a", env "b"] ≠ 0 := by tauto
+  exact ⟨.of_forall fun w => by slope_values [rubi01_01_01_01Rule022OneOverLinearClosedFormAwayFromBranchCuts]; tauto,
+    (((HasNonzeroDerivativeNear.var t).const_mul hb).const_add (env "a")).const_mul hk⟩
+
+/-- Instance: `a = b = k(a,b) = 1`, with unit numerator, near `x = I`. -/
+theorem rubi01_01_01_01Rule022OneOverLinearClosedFormAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_01Rule022OneOverLinearClosedFormAwayFromBranchCuts.heads rubi01_01_01_01Rule022OneOverLinearClosedFormAwayFromBranchCuts .complex := by
+  refine ⟨by simp [rubi01_01_01_01Rule022OneOverLinearClosedFormAwayFromBranchCuts.heads, AllHeadsHaveMeaning], fun E _ => ⟨rubi01_01_01_01Rule022OneOverLinearClosedFormAwayFromBranchCuts_branch_cuts_thin_complex E, ?_⟩⟩
+  change AntiderivativeHoldsForAllExponents _ _ "x" rubi01_01_01_01Rule022OneOverLinearClosedFormAwayFromBranchCuts.conditions (undefinedOnBranchCutsOf rubi01_01_01_01Rule022OneOverLinearClosedFormAwayFromBranchCuts.body rubi01_01_01_01Rule022OneOverLinearClosedFormAwayFromBranchCuts.offCutComplex) rubi01_01_01_01Rule022OneOverLinearClosedFormAwayFromBranchCuts.result
+  intro env hc t ht
+  have hF := ht.mono fun w hw => ((definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 hw).1
+  have hC := ht.mono fun w hw => ((definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 hw).2
+  rw [evalWithPowers_undefinedOnBranchCutsOf]
+  clear ht
+  have K := PowerDerivativeLaws.complexWithHeads E
+  simp [rubi01_01_01_01Rule022OneOverLinearClosedFormAwayFromBranchCuts, rubi01_01_01_01Rule022OneOverLinearClosedForm, ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers,
+    evalWithPowers, evalArgumentsWithPowers, K.pow_neg_one] at hc hF hC ⊢
+  generalize env "a" = a, env "b" = b at *
+  generalize (FieldInterpretation.complex.withHeadInterpretation E).ext.fn "k" [a, b] = k at *
+  generalize env "c" = c at *
+  obtain ⟨⟨kd, k0⟩, -, b0⟩ := hc
+  have hs := hC.2.self_of_nhds
+  refine ⟨⟨⟨kd, hC.2.mono fun w hw => show _ from Complex.slitPlane_ne_zero hw⟩, .inl b0⟩, ?_⟩
+  simp only [show ∀ w, (FieldInterpretation.complex.withHeadInterpretation E).ln w = Complex.log w from fun _ => rfl]
+  simpa only [one_mul] using hasDerivAt_scaled_linear_log (a := a) (c := c) b0 k0
+    (Complex.hasDerivAt_log hs)
+
+/-- Over the reals, write the logarithm of the absolute value. -/
+def rubi01_01_01_01Version4_16Rule003OneOverLinearClosedFormAbsoluteValueForm : CalculusRule := { rubi01_01_01_01Version4_16Rule003OneOverLinearClosedForm with
+  id := "integration.rubi01_01_01_01Version4_16Rule003OneOverLinearClosedFormAbsoluteValueForm"
+  result := .app2 .mul (.app1 .ln (.app1 .abs (.app2 .mul (.fn "k" (.args [(.var "a"), (.var "b")])) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))))) (.pow (.var "b") (.int (-1)))
+  description := "Reciprocal of a linear function, with the real logarithm of an absolute value" }
+
+def rubi01_01_01_01Version4_16Rule003OneOverLinearClosedFormAbsoluteValueForm.heads : List HeadSemantics := []
+
+/-- Instance: `a = b = k(a,b) = 1`, with unit numerator, near `x = -2`. -/
+theorem rubi01_01_01_01Version4_16Rule003OneOverLinearClosedFormAbsoluteValueForm_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_01Version4_16Rule003OneOverLinearClosedFormAbsoluteValueForm.heads rubi01_01_01_01Version4_16Rule003OneOverLinearClosedFormAbsoluteValueForm .real := by
+  refine ⟨by simp [rubi01_01_01_01Version4_16Rule003OneOverLinearClosedFormAbsoluteValueForm.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
+  change AntiderivativeHoldsForAllExponents _ _ "x" rubi01_01_01_01Version4_16Rule003OneOverLinearClosedFormAbsoluteValueForm.conditions rubi01_01_01_01Version4_16Rule003OneOverLinearClosedFormAbsoluteValueForm.body rubi01_01_01_01Version4_16Rule003OneOverLinearClosedFormAbsoluteValueForm.result
+  intro env hc t hF
+  have K := PowerDerivativeLaws.realWithHeads E
+  simp [rubi01_01_01_01Version4_16Rule003OneOverLinearClosedFormAbsoluteValueForm, rubi01_01_01_01Version4_16Rule003OneOverLinearClosedForm, ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers,
+    evalWithPowers, evalArgumentsWithPowers, K.pow_neg_one, ln_defined_abs_real, ln_abs_real] at hc hF ⊢
+  generalize env "a" = a, env "b" = b at *
+  generalize (FieldInterpretation.real.withHeadInterpretation E).ext.fn "k" [a, b] = k at *
+  obtain ⟨⟨kd, k0⟩, -, b0⟩ := hc
+  have h0 : ∀ᶠ w in 𝓝 t, a + b * w ≠ 0 := hF.mono fun w hw =>
+    hw.elim id fun hd => (InterpretationLaws.realWithHeads E).pow.ne_zero _ _ hd
+  refine ⟨⟨⟨⟨kd, .of_forall fun w => abs_defined_real E _⟩, k0, h0⟩, .inl b0⟩, ?_⟩
+  simpa only [one_mul] using hasDerivAt_scaled_linear_log (a := a) (c := 1) b0 k0
+    (Real.hasDerivAt_log (mul_ne_zero k0 h0.self_of_nhds))
+
+/-- Keep the complex result unchanged, removing only the principal logarithm's cut. -/
+def rubi01_01_01_01Version4_16Rule003OneOverLinearClosedFormAwayFromBranchCuts : CalculusRule := { rubi01_01_01_01Version4_16Rule003OneOverLinearClosedForm with
+  id := "integration.rubi01_01_01_01Version4_16Rule003OneOverLinearClosedFormAwayFromBranchCuts"
+  offCutComplex := [(.app2 .mul (.fn "k" (.args [(.var "a"), (.var "b")])) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))]
+  description := "Reciprocal of a linear function, off the principal logarithm's cut" }
+
+def rubi01_01_01_01Version4_16Rule003OneOverLinearClosedFormAwayFromBranchCuts.heads : List HeadSemantics := []
+
+private theorem rubi01_01_01_01Version4_16Rule003OneOverLinearClosedFormAwayFromBranchCuts_branch_cuts_thin_complex (E : HeadInterpretation ℂ) :
+    BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x" rubi01_01_01_01Version4_16Rule003OneOverLinearClosedFormAwayFromBranchCuts.conditions rubi01_01_01_01Version4_16Rule003OneOverLinearClosedFormAwayFromBranchCuts.body rubi01_01_01_01Version4_16Rule003OneOverLinearClosedFormAwayFromBranchCuts.offCutComplex := by
+  refine branchCutsAreThin_of_varying_bases fun env hc t _ _ e he => ?_
+  obtain rfl := List.mem_singleton.1 he
+  simp only [rubi01_01_01_01Version4_16Rule003OneOverLinearClosedFormAwayFromBranchCuts] at hc
+  slope_values [rubi01_01_01_01Version4_16Rule003OneOverLinearClosedForm] at hc
+  have hb : env "b" ≠ 0 := by tauto
+  have hk : (FieldInterpretation.complex.withHeadInterpretation E).ext.fn "k" [env "a", env "b"] ≠ 0 := by tauto
+  exact ⟨.of_forall fun w => by slope_values [rubi01_01_01_01Version4_16Rule003OneOverLinearClosedFormAwayFromBranchCuts]; tauto,
+    (((HasNonzeroDerivativeNear.var t).const_mul hb).const_add (env "a")).const_mul hk⟩
+
+/-- Instance: `a = b = k(a,b) = 1`, with unit numerator, near `x = I`. -/
+theorem rubi01_01_01_01Version4_16Rule003OneOverLinearClosedFormAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_01Version4_16Rule003OneOverLinearClosedFormAwayFromBranchCuts.heads rubi01_01_01_01Version4_16Rule003OneOverLinearClosedFormAwayFromBranchCuts .complex := by
+  refine ⟨by simp [rubi01_01_01_01Version4_16Rule003OneOverLinearClosedFormAwayFromBranchCuts.heads, AllHeadsHaveMeaning], fun E _ => ⟨rubi01_01_01_01Version4_16Rule003OneOverLinearClosedFormAwayFromBranchCuts_branch_cuts_thin_complex E, ?_⟩⟩
+  change AntiderivativeHoldsForAllExponents _ _ "x" rubi01_01_01_01Version4_16Rule003OneOverLinearClosedFormAwayFromBranchCuts.conditions (undefinedOnBranchCutsOf rubi01_01_01_01Version4_16Rule003OneOverLinearClosedFormAwayFromBranchCuts.body rubi01_01_01_01Version4_16Rule003OneOverLinearClosedFormAwayFromBranchCuts.offCutComplex) rubi01_01_01_01Version4_16Rule003OneOverLinearClosedFormAwayFromBranchCuts.result
+  intro env hc t ht
+  have hF := ht.mono fun w hw => ((definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 hw).1
+  have hC := ht.mono fun w hw => ((definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 hw).2
+  rw [evalWithPowers_undefinedOnBranchCutsOf]
+  clear ht
+  have K := PowerDerivativeLaws.complexWithHeads E
+  simp [rubi01_01_01_01Version4_16Rule003OneOverLinearClosedFormAwayFromBranchCuts, rubi01_01_01_01Version4_16Rule003OneOverLinearClosedForm, ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers,
+    evalWithPowers, evalArgumentsWithPowers, K.pow_neg_one] at hc hF hC ⊢
+  generalize env "a" = a, env "b" = b at *
+  generalize (FieldInterpretation.complex.withHeadInterpretation E).ext.fn "k" [a, b] = k at *
+  obtain ⟨⟨kd, k0⟩, -, b0⟩ := hc
+  have hs := hC.2.self_of_nhds
+  refine ⟨⟨⟨kd, hC.2.mono fun w hw => show _ from Complex.slitPlane_ne_zero hw⟩, .inl b0⟩, ?_⟩
+  simp only [show ∀ w, (FieldInterpretation.complex.withHeadInterpretation E).ln w = Complex.log w from fun _ => rfl]
+  simpa only [one_mul] using hasDerivAt_scaled_linear_log (a := a) (c := 1) b0 k0
+    (Complex.hasDerivAt_log hs)
 
 end
 
