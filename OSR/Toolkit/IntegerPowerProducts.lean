@@ -1,7 +1,7 @@
 module
 
-public import Mathlib.Basic.Real.Basic
-import OSR.Toolkit.Algebraic
+public import Mathlib.Analysis.Normed.Field.Basic -- shake: keep (Lean needs it here; no declaration says why)
+public import OSR.Toolkit.Algebraic -- shake: keep (Lean needs it here; no declaration says why)
 
 @[expose] public section
 noncomputable section

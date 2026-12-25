@@ -62,6 +62,6 @@ abbrev variableExpression (s : String) : Expr := .var s
 
 abbrev variableX : Expr := .var "x"
 
-def xPowerN : Expr := .pow (.var "x") (.var "n")
+abbrev xPowerN : Expr := .pow (.var "x") (.var "n")
 
 end OSR.Toolkit
