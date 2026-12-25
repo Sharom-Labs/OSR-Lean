@@ -372,6 +372,10 @@ class Claims(unittest.TestCase):
     def test_split_unit_names(self):
         self.assertEqual(claims.find_units("Claim Chapter01.Section01_01_01_03.ProofsRules061To066InClosedFormPart2"), ["Chapter01.Section01_01_01_03.ProofsRules061To066InClosedFormPart2"])
         self.assertEqual(claims.find_units("OSR/Rubi/Chapter07/Section07_03_03Version4_16/ProofsRule003.lean"), ["Chapter07.Section07_03_03Version4_16.ProofsRule003"])
+        # A claim or pull request from before the renaming still names its unit.
+        self.assertEqual(claims.find_units("Claim C4.S4_7_4.Proofs1"), ["Chapter04.Section04_07_04.ProofsRules001To025"])
+        self.assertEqual(claims.find_units("OSR/Rubi/C4/S4_7_4/Proofs1.lean"), ["Chapter04.Section04_07_04.ProofsRules001To025"])
+        self.assertEqual(claims.find_units("C99.S9_9.Proofs1"), ["C99.S9_9.Proofs1"])
 
     def test_new_variants(self):
         head = "\t".join(layout.COLUMNS) + "\n"

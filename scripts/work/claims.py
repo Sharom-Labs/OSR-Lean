@@ -46,6 +46,7 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime as dt
+import functools
 import json
 import re
 import subprocess
@@ -63,6 +64,8 @@ COLUMNS_LAYOUT = layout_mod.COLUMNS
 LIMIT_NEW, LIMIT = 1, 3
 OPEN_PR_DAYS, IDLE_DAYS = 3, 14
 UNIT_RE = re.compile(r"\b(?:OSR[./]Rubi[./])?(Chapter\d+[./]Section[0-9A-Za-z_]+[./]Proofs[0-9A-Za-z_]*)(?:\.lean)?\b")
+OLD_UNIT_RE = re.compile(r"\b(?:OSR[./]Rubi[./])?(C\d+[./]S[0-9A-Za-z_]+[./]Proofs[0-9_]*)(?:\.lean)?\b")
+OLD_NAMES = ROOT / "data" / "names" / "files.tsv"
 HEADER = """\
 # Claims of units of work (proofs modules of the core v2 layout), one per line, tab-separated.
 # Written by scripts/work/claims.py sync from the open claim issues; see CONTRIBUTING.md.
@@ -78,11 +81,27 @@ class Claim:
 
 
 def normalize(unit: str) -> str:
-    return unit.replace("/", ".").removeprefix("OSR.Rubi.").removesuffix(".lean")
+    unit = unit.replace("/", ".").removeprefix("OSR.Rubi.").removesuffix(".lean")
+    return old_units().get(unit, unit) if OLD_UNIT_RE.fullmatch(unit) else unit
+
+
+@functools.cache
+def old_units() -> dict[str, str]:
+    """The names that units had before December 2026 (`C1.S1_1_1_2.Proofs2`), and their present names.
+    Claims and pull requests that began before the change still use them."""
+    out: dict[str, str] = {}
+    if OLD_NAMES.exists():
+        for line in OLD_NAMES.read_text().splitlines():
+            old, _, new = line.partition("\t")
+            if OLD_UNIT_RE.fullmatch(old):
+                out[old.removeprefix("OSR/Rubi/").removesuffix(".lean").replace("/", ".")] = \
+                    new.removeprefix("OSR/Rubi/").removesuffix(".lean").replace("/", ".")
+    return out
 
 
 def find_units(text: str) -> list[str]:
-    return [normalize(m) for m in UNIT_RE.findall(text or "")]
+    found = [(m.start(), m[1]) for r in (UNIT_RE, OLD_UNIT_RE) for m in r.finditer(text or "")]
+    return [normalize(u) for _, u in sorted(found)]
 
 
 def read(path: Path = CLAIMS) -> dict[str, Claim]:
