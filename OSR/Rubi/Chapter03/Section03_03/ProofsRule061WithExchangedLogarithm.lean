@@ -52,7 +52,7 @@ theorem rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingCor
   have half : evalWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) env
       (.pow (.int 2) (.int (-1))) = 2⁻¹ := by
     refine (L.pow_int _ (-1)).trans ?_
-    norm_num
+    norm_num [evalWithPowers]
   have h₃ : (∃ k : ℤ, env "n" = k) ∨ (¬∃ k : ℤ, env "m" * 2⁻¹ = k) ∨
       ∃ k : ℤ, env "m" * env "n" * 2⁻¹ = k := by
     rw [← half]

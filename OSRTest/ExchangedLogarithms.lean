@@ -52,7 +52,7 @@ theorem square_half_not_covered : ¬ ∀ c ∈ rubi03_03Rule061FunctionTimesPowe
   intro h
   have half : evalWithPowers FieldInterpretation.real PowerExtension.real parameters (.pow (.int 2) (.int (-1))) = 2⁻¹ := by
     refine (PowerDerivativeLaws.real.pow_int _ (-1)).trans ?_
-    norm_num
+    norm_num [evalWithPowers]
   have not_half : ¬∃ k : ℤ, (1 / 2 : ℝ) = k := by
     rintro ⟨k, hk⟩
     have h₁ : ((2 * k : ℤ) : ℝ) = (1 : ℤ) := by
