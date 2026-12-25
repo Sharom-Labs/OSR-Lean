@@ -258,6 +258,22 @@ conditions: {FreeQ[{a, b, c, d}, x], GtQ[Add[Power[a, 2], Multiply[-1, Power[b, 
 result:     With[{Set[q, Rt[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 2]]}, Add[Multiply[-1, x, Power[q, -1]], Multiply[-1, 2, Power[Multiply[d, q], -1], Atan[Multiply[b, Cos[Add[c, Multiply[d, x]]], Power[Add[a, Multiply[-1, q], Multiply[b, Sin[Add[c, Multiply[d, x]]]]], -1]]]]]]
 ```
 
+## [C1.S1_4_1.Proofs6](units/C1.S1_4_1.Proofs6.md)
+
+### 1.4.1 #24 `rule24` (easy)
+
+- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
+- Theorems to add: `rule24_v2_real`, `rule24_v2_complex` (or `_v2fractional_`, `_counterexample_` forms; CONTRIBUTING.md, Names).
+- Exponents: no symbolic exponent: a `_v2_` proof is complete.
+- Closest proved rule: 1.4.1 #28, `OSR.Rubi.S1_4_1.rule28_v2fractional_real` in `OSR.Rubi.C1.S1_4_1.ProofsPolynomialSubstitution` (similarity 0.72).
+- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.
+
+```
+pattern:    Int[Multiply[Pp_, Power[Qq_, -1]], x_symbol]
+conditions: {PolyQ[Pp, x], PolyQ[Qq, x]}
+result:     With[{Set[p, Expon[Pp, x]], Set[q, Expon[Qq, x]]}, Condition[Multiply[Coeff[Pp, x, p], Log[RemoveContent[Qq, x]], Power[Multiply[q, Coeff[Qq, x, q]], -1]], And[EqQ[p, Add[q, Multiply[-1, 1]]], EqQ[Pp, Simplify[Multiply[Coeff[Pp, x, p], Power[Multiply[q, Coeff[Qq, x, q]], -1], D[Qq, x]]]]]]]
+```
+
 ## [C1.S1_1_4_3.Proofs](units/C1.S1_1_4_3.Proofs.md)
 
 ### 1.1.4.3 #3 `rule3` (easy)
