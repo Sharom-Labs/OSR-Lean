@@ -3,6 +3,7 @@
 
     python3 scripts/fix_imports.py [FILES]             the files, or those that changed since sharom/main
     python3 scripts/fix_imports.py --check [FILES]     only say which headers are not what this script writes
+    python3 scripts/fix_imports.py --no-check [FILES]  if imports only go, leave step 4 to the next build
     python3 scripts/fix_imports.py --draft FILE        give a draft a header with everything in it
     python3 scripts/fix_imports.py --all [--write]     every module of the library at once (see below)
 
@@ -11,7 +12,7 @@ For each file:
 1. Lean compiles the file with the header it has.  If that fails, because the file is a draft with
    imports missing, Lean compiles it with the whole library in view.
 2. scripts/imports/Facts.lean reads from the compiled file what it uses of other modules: declarations,
-   syntax, tactics, simp lemmas, names in the text, and names in macros.  This step takes a second or two.
+   syntax, tactics, simp lemmas, names in the text, and names in macros.  This takes about a second.
 3. scripts/imports/graph.py picks the fewest imports that bring these modules.  An import is `public` only
    if a statement or an exposed definition needs it; one that only proofs need is a plain `import`.  More
    than five modules of Mathlib become the one import OSR.Toolkit.MathlibImports.
@@ -30,6 +31,7 @@ from __future__ import annotations
 import argparse
 import difflib
 import functools
+import hashlib
 import json
 import os
 import re
@@ -94,12 +96,35 @@ class Facts(NamedTuple):
     empty: set[str]  # modules that declare nothing: lists of imports
 
 
+@functools.cache
+def reader() -> tuple[list[str], str]:
+    """How to start scripts/imports/Facts.lean, and the folder with Lean's own compiled files.  The script is
+    compiled once per version, because it reads all of Mathlib's files: interpreted, that takes long."""
+    libdir = subprocess.run(["lean", "--print-libdir"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+    version = hashlib.sha256(FACTS.read_bytes() + (ROOT / "lean-toolchain").read_bytes()).hexdigest()[:16]
+    program = WORK / f"facts-{version}"
+    if not program.exists():
+        print("fix-imports: compiling scripts/imports/Facts.lean, once", flush=True)
+        for old in WORK.glob("facts-*"):
+            old.unlink()
+        new = WORK / f"facts-{version}.{os.getpid()}"
+        for command in ([*launcher(), "lean", f"--root={FACTS.parent}", "-c", f"{new}.c", str(FACTS)],
+                        ["leanc", "-O2", "-o", str(new), f"{new}.c"]):
+            if subprocess.run(command, cwd=ROOT, stdout=subprocess.DEVNULL).returncode != 0:
+                return ["lean", "--run", str(FACTS)], libdir
+        Path(f"{new}.c").unlink()
+        new.replace(program)
+    return [str(program)], libdir
+
+
 def ask(request: dict) -> list[dict]:
     """The answer of scripts/imports/Facts.lean."""
     WORK.mkdir(parents=True, exist_ok=True)
+    start, libdir = reader()
     path = WORK / f"request-{os.getpid()}.json"
-    path.write_text(json.dumps({"modules": [], "load": [], "namespaces": [], "near": [], **request}))
-    out = subprocess.run(["lean", "--run", str(FACTS), str(path)], cwd=ROOT, env=lean_env(), capture_output=True, text=True)
+    path.write_text(json.dumps({"modules": [], "load": [], "namespaces": [], "near": [], **request,
+                                "path": [*lean_env()["LEAN_PATH"].split(":"), libdir]}))
+    out = subprocess.run([*start, str(path)], cwd=ROOT, capture_output=True, text=True)
     path.unlink()
     if out.returncode != 0:
         raise Refused("scripts/imports/Facts.lean failed: " + (out.stderr or out.stdout).strip()[-1500:])
@@ -175,7 +200,7 @@ def facts(modules: dict[str, Compiled], texts: dict[str, str], load: list[str] =
 
 @functools.cache
 def sources() -> dict[str, Path]:
-    return {m: p for m, p in check_file.sources().items() if not m.startswith(("OSR.Generated.", "OSRTest.Generated."))}
+    return {m: p for m, p in check_file.sources().items() if "." in m and not m.startswith(("OSR.Generated.", "OSRTest.Generated."))}
 
 
 @functools.cache
@@ -359,13 +384,13 @@ def explain(module: str, done: Done, load: list[str]) -> str:
     return "it does not compile, even with the whole library in view:\n" + done.shown()
 
 
-def compile_draft(module: str, body: g.Header) -> Done:
+def compile_draft(module: str, body: g.Header, text: str) -> Done:
     """Compile a file with everything imported that it may use."""
     have = everything(module)
-    n = body.before.count("\n") + len(body.imports) + 1
+    blank = "\n" * (text.count("\n") - body.after.count("\n"))
     for _ in range(4):
         # one line of imports, and blank lines, so that errors have the line numbers of the file
-        text = "module " + " ".join(map(str, have)) + "\n" * n + body.after
+        text = "module " + " ".join(map(str, have)) + " " + blank + body.after
         done = compile_text(module, text, "draft")
         if not done.errors:
             return done
@@ -432,8 +457,9 @@ class Result(NamedTuple):
     notes: list[str]
 
 
-def fix(module: str, file: Path) -> Result:
-    """The text of `file` with the right header.  Lean has compiled it."""
+def fix(module: str, file: Path, trust: bool = False) -> Result:
+    """The text of `file` with the right header.  Lean has compiled it, or, with `trust`, it had compiled the
+    file before and the header only got shorter."""
     text = file.read_text(encoding="utf-8")
     h, notes = g.parse(text), []
     if h.keep_all:
@@ -449,12 +475,15 @@ def fix(module: str, file: Path) -> Result:
         done = compile_text(module, text, "now")
     good = done is not None and not done.errors
     if not good:
-        done = compile_draft(module, h)
+        done = compile_draft(module, h, text)
     new = plan(module, old, survey({module: done.files}, {module: text}, old))
     tried = set()
     for _ in range(6):
         out = g.render(h, new.imports)
         if out == text and good:
+            break
+        if trust and good and not {i.module for i in new.imports} - {i.module for i in old}:
+            notes.append("not compiled with the new header; your next build does that")
             break
         tried.add(out)
         done = compile_text(module, out, "new")
@@ -576,6 +605,8 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--check", action="store_true", help="write nothing; exit 1 if a header would change")
     ap.add_argument("--draft", action="store_true", help="give the files a header with the whole library in it")
     ap.add_argument("--dry-run", action="store_true", help="do all the work, but don't write the files")
+    ap.add_argument("--no-check", action="store_true",
+                    help="if imports only go, leave the check of the new header to your next build")
     ap.add_argument("--all", action="store_true", help="compute all headers of the library at once")
     ap.add_argument("--write", action="store_true", help="with --all: write them")
     a = ap.parse_args(argv)
@@ -604,7 +635,7 @@ def main(argv: list[str]) -> int:
                     f.write_text(g.render(h, [*everything(module), MATHLIB]), encoding="utf-8")
                     print(f"{shown(f)}: the whole library is in view; run just fix-imports when the proof is done")
                     continue
-                r = fix(module, f)
+                r = fix(module, f, a.no_check)
             except Refused as e:
                 waiting.append((f, e))
                 continue
