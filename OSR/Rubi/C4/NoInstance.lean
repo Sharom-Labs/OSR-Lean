@@ -35,6 +35,7 @@ public import OSR.Rubi.C4.S4_3_3_1.Stated
 public import OSR.Rubi.C4.S4_3_4_1.Stated
 public import OSR.Rubi.C4.S4_3_4_2.Stated
 public import OSR.Rubi.C4.S4_5_1_2.Stated
+public import OSR.Rubi.C4.S4_5_1_2.StatedOffCutConjugateRadicands
 public import OSR.Rubi.C4.S4_7_5.Stated
 public import OSR.Rubi.C4.S4_7_7.Proofs1
 public import OSR.Rubi.C4.S4_7_7.Stated
@@ -778,6 +779,9 @@ theorem rule40_no_real_instance : rule40.NoRealInstance [] := by
     rw [e, mul_pow]
     nlinarith [mul_nonneg (sq_nonneg (env "b")) (sub_nonneg.2 s1)]
   nlinarith
+
+theorem rule40_corrected_no_real_instance : rule40_corrected.NoRealInstance [] :=
+  rule40_no_real_instance.append rfl rfl (List.Subset.refl _)
 
 end OSR.Rubi.S4_5_1_2
 

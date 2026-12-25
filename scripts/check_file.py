@@ -34,7 +34,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import aggregate  # noqa: E402
-from export import BUILD, imports_of, lean_path  # noqa: E402
+from export import BUILD, lean_path  # noqa: E402
+from export_parts import imports_of  # noqa: E402
 
 LIBRARIES = ("OSR", "OSRTest")
 STAMPS = ROOT / ".lake" / "check-file.json"
