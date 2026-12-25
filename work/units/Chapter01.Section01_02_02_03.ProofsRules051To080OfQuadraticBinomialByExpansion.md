@@ -36,11 +36,11 @@ result:     With[{Set[q, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]}, Star[
 
 ### 1.2.2.3 #52 `rubi01_02_02_03Rule052QuadraticBinomialOverSqrtQuarticTrinomialRewriting` (hard)
 
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi01_02_02_03Rule052QuadraticBinomialOverSqrtQuarticTrinomialRewriting_holds_real_integer_exponents`, `rubi01_02_02_03Rule052QuadraticBinomialOverSqrtQuarticTrinomialRewriting_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
+- Open: ℂ; ℝ proved, ℂ unproved. Task: prove or refute.
+- Theorems to add: `rubi01_02_02_03Rule052QuadraticBinomialOverSqrtQuarticTrinomialRewriting_holds_complex_integer_exponents`, `rubi01_02_02_03Rule052QuadraticBinomialOverSqrtQuarticTrinomialRewriting_holds_complex` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
 - Exponents: no symbolic exponent: a v1 proof is complete.
 - Result has 1 residual integral(s).
-- Closest proved rule: 1.2.2.3 #98, `OSR.Rubi.rubi01_02_02_03Rule098QuadraticBinomialPowerTimesSqrtQuarticBinomialReduction_holds_real` in `OSR.Rubi.Chapter01.Section01_02_02_03.ProofsRules081To098ByExpansion` (similarity 0.83).
+- Closest proved rule: 1.2.2.3 #52, `OSR.Rubi.rubi01_02_02_03Rule052QuadraticBinomialOverSqrtQuarticTrinomialRewritingAbsoluteValueForm_holds_real` in `OSR.Rubi.Chapter01.Section01_02_02_03.ProofsRules051To080OfQuadraticBinomialByExpansion` (similarity 1.0).
 - Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
 
 ```

@@ -2,70 +2,6 @@
 
 Easy rules over ℝ in unclaimed units, each with a close proved rule to copy from. Claim the unit (the whole file) first; at most two picks per unit.
 
-## [Chapter01.Section01_01_03_02.ProofsRules041To050OfXPowerAndBinomialByExpansion](units/Chapter01.Section01_01_03_02.ProofsRules041To050OfXPowerAndBinomialByExpansion.md)
-
-### 1.1.3.2 #2 `rubi01_01_03_02Rule002XPowerOverBinomialClosedForm` (easy)
-
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi01_01_03_02Rule002XPowerOverBinomialClosedForm_holds_real_integer_exponents`, `rubi01_01_03_02Rule002XPowerOverBinomialClosedForm_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
-- Exponents: symbolic exponent (m, n): fully proved only with a proof for all exponents and the rule's heads.
-- Closest proved rule: 1.1.3.2 #3, `OSR.Rubi.rubi01_01_03_02Rule003XPowerTimesBinomialPowerClosedForm_holds_real` in `OSR.Rubi.Chapter01.Section01_01_03_02.ProofsRules001To025OfXPower` (similarity 0.81).
-- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.
-
-```
-pattern:    Int[Multiply[Power[x_, m.], Power[Add[a_, Multiply[b., Power[x_, n_]]], -1]], x_symbol]
-conditions: {FreeQ[{a, b, m, n}, x], EqQ[m, Add[n, Multiply[-1, 1]]]}
-result:     Multiply[Log[RemoveContent[Add[a, Multiply[b, Power[x, n]]], x]], Power[Multiply[b, n], -1]]
-```
-
-## [Chapter01.Section01_01_01_01.ProofsRules007To010ByRewriting](units/Chapter01.Section01_01_01_01.ProofsRules007To010ByRewriting.md)
-
-### 1.1.1.1 #3 `rubi01_01_01_01Version4_16Rule003OneOverLinearClosedForm` (easy)
-
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi01_01_01_01Version4_16Rule003OneOverLinearClosedForm_holds_real_integer_exponents`, `rubi01_01_01_01Version4_16Rule003OneOverLinearClosedForm_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
-- Exponents: no symbolic exponent: a proof for integer exponents, with the rule's heads is complete.
-- Closest proved rule: 1.1.1.1 #7, `OSR.Rubi.rubi01_01_01_01Rule007FunctionTimesFunctionPowerRewriting_holds_real` in `OSR.Rubi.Chapter01.Section01_01_01_01.ProofsRules007To010ByRewriting` (similarity 0.68).
-- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.
-
-```
-pattern:    Int[Multiply[1, Power[Add[a_, Multiply[b., x_]], -1]], x_symbol]
-conditions: {FreeQ[{a, b}, x]}
-result:     Multiply[Log[RemoveContent[Add[a, Multiply[b, x]], x]], Power[b, -1]]
-```
-
-## [Chapter01.Section01_01_02_02.ProofsRule015XPowerOverQuadraticBinomialUnevaluated](units/Chapter01.Section01_01_02_02.ProofsRule015XPowerOverQuadraticBinomialUnevaluated.md)
-
-### 1.1.2.2 #1 `rubi01_01_02_02Rule001XOverQuadraticBinomialClosedForm` (easy)
-
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi01_01_02_02Rule001XOverQuadraticBinomialClosedForm_holds_real_integer_exponents`, `rubi01_01_02_02Rule001XOverQuadraticBinomialClosedForm_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
-- Exponents: no symbolic exponent: a proof for integer exponents, with the rule's heads is complete.
-- Closest proved rule: 1.1.2.2 #2, `OSR.Rubi.rubi01_01_02_02Rule002XTimesQuadraticBinomialPowerClosedForm_holds_real` in `OSR.Rubi.Chapter01.Section01_01_02_02.ProofsRules002To024OfXPowerByReduction` (similarity 0.76).
-- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.
-
-```
-pattern:    Int[Multiply[x_, Power[Add[a_, Multiply[b., Power[x_, 2]]], -1]], x_symbol]
-conditions: {FreeQ[{a, b}, x]}
-result:     Multiply[Log[RemoveContent[Add[a, Multiply[b, Power[x, 2]]], x]], Power[Multiply[2, b], -1]]
-```
-
-## [Chapter01.Section01_01_01_01.ProofsRules007To010ByRewriting](units/Chapter01.Section01_01_01_01.ProofsRules007To010ByRewriting.md)
-
-### 1.1.1.1 #22 `rubi01_01_01_01Rule022OneOverLinearClosedForm` (easy)
-
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi01_01_01_01Rule022OneOverLinearClosedForm_holds_real_integer_exponents`, `rubi01_01_01_01Rule022OneOverLinearClosedForm_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
-- Exponents: no symbolic exponent: a proof for integer exponents, with the rule's heads is complete.
-- Closest proved rule: 1.1.1.1 #7, `OSR.Rubi.rubi01_01_01_01Rule007FunctionTimesFunctionPowerRewriting_holds_real` in `OSR.Rubi.Chapter01.Section01_01_01_01.ProofsRules007To010ByRewriting` (similarity 0.68).
-- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.
-
-```
-pattern:    Int[Multiply[c., Power[Add[a., Multiply[b., x_]], -1]], x_symbol]
-conditions: {FreeQ[{a, b, c}, x]}
-result:     Multiply[c, Log[RemoveContent[Add[a, Multiply[b, x]], x]], Power[b, -1]]
-```
-
 ## [Chapter01.Section01_01_01_02.ProofsRules001To029OfTwoLinearPowers](units/Chapter01.Section01_01_01_02.ProofsRules001To029OfTwoLinearPowers.md)
 
 ### 1.1.1.2 #9 `rubi01_01_01_02Rule009OneOverTwoSqrtsOfLinearClosedForm` (easy)
@@ -89,29 +25,13 @@ result:     Multiply[Acosh[Multiply[b, x, Power[a, -1]]], Power[Multiply[b, Sqrt
 - Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
 - Theorems to add: `rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedForm_holds_real_integer_exponents`, `rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedForm_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
 - Exponents: no symbolic exponent: a proof for integer exponents, with the rule's heads is complete.
-- Closest proved rule: 1.2.1.1 #9, `OSR.Rubi.rubi01_02_01_01Rule009OneOverQuadraticSubstitution_holds_real` in `OSR.Rubi.Chapter01.Section01_02_01_01.ProofsSubstitutions` (similarity 0.7).
+- Closest proved rule: 1.1.2.2 #1, `OSR.Rubi.rubi01_01_02_02Rule001XOverQuadraticBinomialClosedFormAbsoluteValueForm_holds_real` in `OSR.Rubi.Chapter01.Section01_01_02_02.ProofsRule015XPowerOverQuadraticBinomialUnevaluated` (similarity 0.85).
 - Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.
 
 ```
 pattern:    Int[Multiply[1, Power[Add[Multiply[b., x_], Multiply[c., Power[x_, 2]]], -1]], x_symbol]
 conditions: {FreeQ[{b, c}, x]}
 result:     Add[Multiply[Log[x], Power[b, -1]], Multiply[-1, Log[RemoveContent[Add[b, Multiply[c, x]], x]], Power[b, -1]]]
-```
-
-## [Chapter01.Section01_02_01_02.ProofsRules020To074AndVersion4_16Rules065To116OfLinearPowerAndQuadraticPowerByReduction](units/Chapter01.Section01_02_01_02.ProofsRules020To074AndVersion4_16Rules065To116OfLinearPowerAndQuadraticPowerByReduction.md)
-
-### 1.2.1.2 #7 `rubi01_02_01_02Rule007LinearOverQuadraticClosedForm` (easy)
-
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi01_02_01_02Rule007LinearOverQuadraticClosedForm_holds_real_integer_exponents`, `rubi01_02_01_02Rule007LinearOverQuadraticClosedForm_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
-- Exponents: no symbolic exponent: a proof for integer exponents, with the rule's heads is complete.
-- Closest proved rule: 1.1.1.2 #2, `OSR.Rubi.rubi01_01_01_02Version4_16Rule002OneOverTwoLinearsRewriting_holds_real_integer_exponents` in `OSR.Rubi.Chapter01.Section01_01_01_02.ProofsRules030To051AndVersion4_16Rules002To004` (similarity 0.84).
-- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.
-
-```
-pattern:    Int[Multiply[Add[d_, Multiply[e., x_]], Power[Add[a., Multiply[b., x_], Multiply[c., Power[x_, 2]]], -1]], x_symbol]
-conditions: {FreeQ[{a, b, c, d, e}, x], EqQ[Add[Multiply[2, c, d], Multiply[-1, b, e]], 0]}
-result:     Multiply[d, Log[RemoveContent[Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]], x]], Power[b, -1]]
 ```
 
 ## [Chapter04.Section04_07_04.ProofsRules026To050OfTwoSinPowersAndCosPowerByReduction](units/Chapter04.Section04_07_04.ProofsRules026To050OfTwoSinPowersAndCosPowerByReduction.md)

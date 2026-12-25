@@ -19,13 +19,13 @@ conditions: {FreeQ[{a, b, c}, x], GtQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0
 result:     With[{Set[q, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]}, Star[Multiply[2, Sqrt[Multiply[-1, c]]], Int[Multiply[Power[x, 2], Power[Multiply[Sqrt[Add[b, q, Multiply[2, c, Power[x, 2]]]], Sqrt[Add[Multiply[-1, b], q, Multiply[-1, 2, c, Power[x, 2]]]]], -1]], x]]]
 ```
 
-### 1.2.2.2 #42 `rubi01_02_02_02Rule042XSquaredOverSqrtQuarticTrinomialRewriting` (hard)
+### 1.2.2.2 #42 `rubi01_02_02_02Rule042XSquaredOverSqrtQuarticTrinomialRewriting` (medium)
 
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi01_02_02_02Rule042XSquaredOverSqrtQuarticTrinomialRewriting_holds_real_integer_exponents`, `rubi01_02_02_02Rule042XSquaredOverSqrtQuarticTrinomialRewriting_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
+- Open: ℂ; ℝ proved, ℂ unproved. Task: prove or refute.
+- Theorems to add: `rubi01_02_02_02Rule042XSquaredOverSqrtQuarticTrinomialRewriting_holds_complex_integer_exponents`, `rubi01_02_02_02Rule042XSquaredOverSqrtQuarticTrinomialRewriting_holds_complex` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
 - Exponents: no symbolic exponent: a v1 proof is complete.
 - Result has 1 residual integral(s).
-- Closest proved rule: 1.2.2.2 #41, `OSR.Rubi.rubi01_02_02_02Rule041XSquaredOverSqrtQuarticTrinomialExpansion_holds_real` in `OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRules026To041AndVersion4_16Rules001To005OfXPower` (similarity 0.79).
+- Closest proved rule: 1.2.2.2 #42, `OSR.Rubi.rubi01_02_02_02Rule042XSquaredOverSqrtQuarticTrinomialRewritingAbsoluteValueForm_holds_real` in `OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRules026To041AndVersion4_16Rules001To005OfXPower` (similarity 1.0).
 - Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
 
 ```
