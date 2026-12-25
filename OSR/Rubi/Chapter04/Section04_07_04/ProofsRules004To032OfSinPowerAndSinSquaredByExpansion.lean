@@ -2,6 +2,8 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_07_04.StatedRules001To053
 public import OSR.Toolkit.LinearCombination
+import OSR.Rubi.Chapter04.Section04_07_04.ProofsRules001To025 -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_04.ProofsRules026To050OfTwoSinPowersAndCosPowerByReduction -- shake: keep (proof discovery)
 
 @[expose] public section
 noncomputable section

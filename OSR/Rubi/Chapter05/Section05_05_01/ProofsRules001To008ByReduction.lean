@@ -3,6 +3,7 @@ module
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.Chapter05.Section05_05_01.StatedRules001To036
 public import OSR.Toolkit.LinearCombination
+import OSR.Rubi.Chapter05.Section05_05_01.ProofsRules001To020ByReduction -- shake: keep (proof discovery)
 import OSR.Toolkit.InverseSecantSubstitution
 import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.ReductionTwoIntegrals

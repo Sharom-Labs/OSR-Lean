@@ -3,6 +3,7 @@ module
 public import OSR.Rubi.Chapter04.Section04_03_01_02.StatedRules001To034AndVersion4_16Rules022To026
 public import OSR.Rubi.Chapter04.Section04_03_01_02.StatedSubstitution
 public import OSR.Toolkit.SubstitutionDomain
+import OSR.Rubi.Chapter04.Section04_03_01_02.ProofsRules001To026OfSecPowerAndPowerOfLinearInTan -- shake: keep (proof discovery)
 import OSR.Toolkit.LocallyConstantSubstitution
 
 @[expose] public section

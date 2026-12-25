@@ -3,6 +3,7 @@ module
 public import OSR.Rubi.Chapter01.Section01_01_02_07.StatedRules001To067
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.Rubi.Chapter01.Section01_01_02_07.ProofsRules001To025OfQuadraticBinomialPowerAndLinearPowerByReduction -- shake: keep (proof discovery)
 
 @[expose] public section
 noncomputable section

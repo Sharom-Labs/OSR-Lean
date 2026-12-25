@@ -1628,3 +1628,15 @@ diff --git a/OSRTest/ComplexArctan.lean b/OSRTest/ComplexArctan.lean
 @@ -22 +22 @@
 -/-- info: 'OSR.hasStrictDerivAt_complexArctan' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 +/-- info: 'OSR.hasStrictDerivAt_complex_arctan' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+diff --git a/scripts/export_parts.py b/scripts/export_parts.py
+--- a/scripts/export_parts.py
++++ b/scripts/export_parts.py
+@@ -63 +63 @@
+-CODE = ("scripts/export.py", "scripts/export_parts.py", "scripts/Export.lean", "lean-toolchain",
++CODE = ("scripts/export.py", "scripts/export_parts.py", "scripts/rule_names.py", "scripts/Export.lean", "lean-toolchain",
+diff --git a/scripts/test_export_parts.py b/scripts/test_export_parts.py
+--- a/scripts/test_export_parts.py
++++ b/scripts/test_export_parts.py
+@@ -93 +93 @@
+-                              "scripts/export.py", "scripts/export_parts.py", "scripts/Export.lean",
++                              "scripts/export.py", "scripts/export_parts.py", "scripts/rule_names.py", "scripts/Export.lean",

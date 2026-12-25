@@ -3,6 +3,7 @@ module
 public import OSR.Rubi.Chapter01.Section01_01_01_07.StatedRules001To014AndVersion4_16Rules003To011
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.Rubi.Chapter01.Section01_01_01_07.ProofsRules001To014AndVersion4_16Rules003To011ByReduction -- shake: keep (proof discovery)
 
 @[expose] public section
 noncomputable section

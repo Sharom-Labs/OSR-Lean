@@ -3,6 +3,7 @@ module
 public import OSR.Rubi.Chapter03.Section03_01_01.StatedRules001To006
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.Rubi.Chapter03.Section03_01_01.ProofsRules001To003OfPowerOfLinearInLogOfXPowerByReduction -- shake: keep (proof discovery)
 import OSR.Toolkit.TrigReduction
 
 @[expose] public section

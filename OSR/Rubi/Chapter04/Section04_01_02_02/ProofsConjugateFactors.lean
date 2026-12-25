@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_01_02_02.StatedRules001To095
 public import OSR.Toolkit.LinearCombination
+import OSR.Rubi.Chapter04.Section04_01_02_02.ProofsRules001To025OfCosPowerAndTwoPowersOfLinearInSin -- shake: keep (proof discovery)
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section

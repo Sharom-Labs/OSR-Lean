@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.Chapter03.Section03_02_01.StatedRules001To025
 public import OSR.Toolkit.LinearCombination
+import OSR.Rubi.Chapter03.Section03_02_01.ProofsRules001To025OfLinearPower -- shake: keep (proof discovery)
 import OSR.Toolkit.PowerWeight
 import OSR.Toolkit.SubstitutionRule
 

@@ -3,6 +3,8 @@ module
 public import OSR.Rubi.Chapter07.Section07_05_02.StatedRules001To032
 public import OSR.Toolkit.ExponentialInverseHyperbolic
 public import OSR.Toolkit.LinearCombination
+import OSR.Rubi.Chapter07.Section07_05_02.ProofsRules002To027 -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_05_02.ProofsRules028To032OfQuadraticBinomialAndXPowerByExpansion -- shake: keep (proof discovery)
 import OSR.Toolkit.InverseHyperbolicSecantFunctions
 import OSR.Toolkit.ReductionScale
 import OSR.Toolkit.ReductionTwoIntegrals

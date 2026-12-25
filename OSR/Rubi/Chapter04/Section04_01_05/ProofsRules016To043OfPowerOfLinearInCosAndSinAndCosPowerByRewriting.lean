@@ -1,6 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter04.Section04_01_05.ProofsRules001To025OfPowerOfLinearInCosAndSin
+import OSR.Rubi.Chapter04.Section04_01_05.ProofsRules004To095ByReduction -- shake: keep (proof discovery)
 
 @[expose] public section
 noncomputable section

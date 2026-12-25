@@ -4,6 +4,8 @@ public import OSR.Rubi.Chapter04.Section04_05_02_02.StatedRules001To044
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.TrigonometricRadicands
 import Mathlib.Data.String.Basic
+import OSR.Rubi.Chapter04.Section04_05_02_02.ProofsRules001To025OfCsc -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_05_02_02.ProofsRules027To044ByExpansion -- shake: keep (proof discovery)
 import OSR.Toolkit.TrigReduction
 
 @[expose] public section

@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_01_01_01.StatedRules001To036
 public import OSR.Toolkit.SubstitutionDomain
+import OSR.Rubi.Chapter04.Section04_01_01_01.ProofsRules001To040 -- shake: keep (proof discovery)
 import OSR.Toolkit.LocallyConstantSubstitution
 
 @[expose] public section

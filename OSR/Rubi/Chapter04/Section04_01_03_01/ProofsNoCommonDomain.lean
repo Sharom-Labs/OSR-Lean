@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_01_03_01.StatedLocallyConstantFactor
 public import OSR.Toolkit.NoCommonDomain
+import OSR.Rubi.Chapter04.Section04_01_03_01.ProofsLocallyConstantFactor -- shake: keep (proof discovery)
 import OSR.Toolkit.PowersOfSquares
 
 @[expose] public section

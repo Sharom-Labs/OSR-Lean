@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_01_11.StatedRules001To022
 public import OSR.Toolkit.LinearCombination
+import OSR.Rubi.Chapter04.Section04_01_11.ProofsRules001To022OfBinomialPower -- shake: keep (proof discovery)
 
 @[expose] public section
 noncomputable section

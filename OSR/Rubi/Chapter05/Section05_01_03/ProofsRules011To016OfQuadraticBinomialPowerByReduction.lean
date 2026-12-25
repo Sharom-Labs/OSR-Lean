@@ -3,6 +3,7 @@ module
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.Chapter05.Section05_01_03.StatedRules003To034
 public import OSR.Toolkit.LinearCombination
+import OSR.Rubi.Chapter05.Section05_01_03.ProofsRules005To029 -- shake: keep (proof discovery)
 import OSR.Toolkit.ReductionTwoIntegrals
 import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.WeightedInverseFunctionFree

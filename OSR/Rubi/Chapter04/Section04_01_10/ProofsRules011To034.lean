@@ -4,6 +4,7 @@ public import OSR.Rubi.Chapter04.Section04_01_10.StatedRules001To037
 public import OSR.Rubi.Chapter04.Section04_01_10.StatedRules009To032
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.Rubi.Chapter04.Section04_01_10.ProofsRules033To037OfLinearPowerAndPowerOfLinearInSinInUnevaluated -- shake: keep (proof discovery)
 import OSR.Toolkit.TrigReduction
 
 @[expose] public section

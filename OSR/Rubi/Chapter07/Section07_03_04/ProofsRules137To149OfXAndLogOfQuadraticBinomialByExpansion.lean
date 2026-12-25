@@ -5,6 +5,7 @@ public import OSR.Toolkit.CutResultLaws
 public import OSR.Toolkit.FactorSlope
 public import OSR.Toolkit.LinearCombinationFunctions
 public import OSR.Toolkit.PowerIdentities
+import OSR.Rubi.Chapter07.Section07_03_04.ProofsRules128To152OfXByExpansion -- shake: keep (proof discovery)
 import OSR.Toolkit.ArctanLogarithm
 import OSR.Toolkit.ArctanhParts
 import OSR.Toolkit.BranchCutConstants

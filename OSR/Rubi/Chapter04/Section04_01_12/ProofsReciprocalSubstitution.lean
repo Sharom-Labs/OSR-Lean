@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_01_12.StatedRules003To094
 public import OSR.Toolkit.SubstitutionDomain
+import OSR.Rubi.Chapter04.Section04_01_12.ProofsRules055To070OfXPower -- shake: keep (proof discovery)
 import OSR.Toolkit.SubstitutionValues
 
 @[expose] public section

@@ -1,6 +1,8 @@
 module
 
 public import OSR.Rubi.Chapter05.Section05_03_07.StatedRules001To064
+import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules001To025 -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules026To050OfLinearPowerByReduction -- shake: keep (proof discovery)
 import OSR.Toolkit.ArctanHalf
 import OSR.Toolkit.LinearCombination
 

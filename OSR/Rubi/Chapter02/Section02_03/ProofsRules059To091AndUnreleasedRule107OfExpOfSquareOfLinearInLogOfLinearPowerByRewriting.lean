@@ -1,12 +1,13 @@
 module
 
-public import OSR.Rubi.Chapter02.Section02_03.StatedRules001To111AndUnreleasedRule090AndVersion4_16Rules001To061
-public import OSR.Rubi.Chapter02.Section02_03.StatedRules089To091AndUnreleasedRule107
-public import OSR.Rubi.Chapter02.Section02_03.StatedRules022To106AndUnreleasedRule107AndVersion4_16Rules004To030
 public import OSR.Rubi.Chapter02.Section02_03.StatedConstantFactor
+public import OSR.Rubi.Chapter02.Section02_03.StatedRules001To111AndUnreleasedRule090AndVersion4_16Rules001To061
+public import OSR.Rubi.Chapter02.Section02_03.StatedRules022To106AndUnreleasedRule107AndVersion4_16Rules004To030
+public import OSR.Rubi.Chapter02.Section02_03.StatedRules089To091AndUnreleasedRule107
 public import OSR.Toolkit.BranchCuts
 public import OSR.Toolkit.ExponentialRules
 import OSR.FractionalPower.WithExt
+import OSR.Rubi.Chapter02.Section02_03.ProofsConstantFactor -- shake: keep (proof discovery)
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.PowerSplit

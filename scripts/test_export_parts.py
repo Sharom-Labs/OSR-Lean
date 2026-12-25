@@ -90,7 +90,7 @@ def set_up(whole: bool) -> None:
             modules.add(m)
             todo += export_parts.imports_of(source)
     here = [Path(f) for f in ("lakefile.toml", "lake-manifest.json", "lean-toolchain", "scripts/aggregate.py",
-                              "scripts/export.py", "scripts/export_parts.py", "scripts/Export.lean",
+                              "scripts/export.py", "scripts/export_parts.py", "scripts/rule_names.py", "scripts/Export.lean",
                               "scripts/source-digest.sh", "scripts/validate.py", "schemas/ruleset.schema.json")]
     here += [Path(p.name) for p in sorted(ROOT.glob("OSR*.lean"))]
     copy_files(here + [path_of(m).with_suffix(".lean") for m in sorted(modules)])

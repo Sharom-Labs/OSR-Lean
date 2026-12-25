@@ -4,6 +4,7 @@ public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.Chapter05.Section05_03_07.StatedRules001To064
 public import OSR.Toolkit.LinearCombination
 import OSR.FractionalPower.WithExt
+import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules001To025 -- shake: keep (proof discovery)
 import OSR.Toolkit.BranchCutConstants
 import OSR.Toolkit.CutResultLaws
 import OSR.Toolkit.LogAbs

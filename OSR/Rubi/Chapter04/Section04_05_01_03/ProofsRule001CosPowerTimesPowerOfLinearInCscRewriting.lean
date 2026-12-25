@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_05_01_03.StatedRules001To007
 public import OSR.Toolkit.LinearCombination
+import OSR.Rubi.Chapter04.Section04_05_01_03.ProofsRules001To007OfPowerOfLinearInCscAndCosPower -- shake: keep (proof discovery)
 
 @[expose] public section
 noncomputable section

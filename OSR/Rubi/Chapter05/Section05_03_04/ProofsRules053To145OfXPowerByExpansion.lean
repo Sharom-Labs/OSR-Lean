@@ -3,6 +3,9 @@ module
 public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules001To161
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules033To122OfQuadraticBinomialPower -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules053To077ByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules138To152OfXByExpansion -- shake: keep (proof discovery)
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section

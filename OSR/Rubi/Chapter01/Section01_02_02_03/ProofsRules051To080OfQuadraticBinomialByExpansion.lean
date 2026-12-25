@@ -36,7 +36,7 @@ macro_rules
   | `(tactic| projectGuard [$xs,*] from $h) => `(tactic| simpa [$xs,*] using $h)
 variable {K : Type} [NontriviallyNormedField K]
 
-theorem rubi01_02_02_03Rule063SqrtQuarticBinomialOverQuadraticBinomialExpansion_holds_real_with_heads_integer_exponents  : ReductionHolds FieldInterpretation.real "x" rubi01_02_02_03Rule063SqrtQuarticBinomialOverQuadraticBinomialExpansion.conditions rubi01_02_02_03Rule063SqrtQuarticBinomialOverQuadraticBinomialExpansion.body rubi01_02_02_03Rule063SqrtQuarticBinomialOverQuadraticBinomialExpansion.result rubi01_02_02_03Rule063SqrtQuarticBinomialOverQuadraticBinomialExpansion.integrals := by
+theorem rubi01_02_02_03Rule063SqrtQuarticBinomialOverQuadraticBinomialExpansion_reductionHolds_real  : ReductionHolds FieldInterpretation.real "x" rubi01_02_02_03Rule063SqrtQuarticBinomialOverQuadraticBinomialExpansion.conditions rubi01_02_02_03Rule063SqrtQuarticBinomialOverQuadraticBinomialExpansion.body rubi01_02_02_03Rule063SqrtQuarticBinomialOverQuadraticBinomialExpansion.result rubi01_02_02_03Rule063SqrtQuarticBinomialOverQuadraticBinomialExpansion.integrals := by
   intro env guards t source
   have im : intValue? (-1:ℝ)=some (-1:ℤ) := (intValue?_eq_some_iff _ _).2 (by norm_num)
   have i2 : intValue? (2:ℝ)=some (2:ℤ) := (intValue?_eq_some_iff _ _).2 (by norm_num)

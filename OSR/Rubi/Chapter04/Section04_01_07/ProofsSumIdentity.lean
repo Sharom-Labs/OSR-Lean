@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_01_07.StatedRules001To076
 public import OSR.Toolkit.LinearCombination
+import OSR.Rubi.Chapter04.Section04_01_07.ProofsRules056To076OfPowerOfBinomialInSinInUnevaluated -- shake: keep (proof discovery)
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section

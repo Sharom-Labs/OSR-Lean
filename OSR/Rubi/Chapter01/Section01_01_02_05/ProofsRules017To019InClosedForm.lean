@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_01_02_05.StatedRules017To019
 import OSR.FractionalPower.WithExt
+import OSR.Rubi.Chapter01.Section01_01_02_05.ProofsRule017OneOverProductOfQuadraticBinomialAndTwoSqrtsOfQuadraticBinomialClosedForm -- shake: keep (proof discovery)
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.EllipticRoot

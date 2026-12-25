@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_01_00_03.StatedRules001To014
 public import OSR.Toolkit.SubstitutionDomain
+import OSR.Rubi.Chapter04.Section04_01_00_03.ProofsRules002To020OfCscPowerAndSecPower -- shake: keep (proof discovery)
 import OSR.Toolkit.SubstitutionValues
 
 @[expose] public section

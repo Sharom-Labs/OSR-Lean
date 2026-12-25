@@ -3,6 +3,7 @@ module
 public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules001To050
 public import OSR.Toolkit.CutResultLaws
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.Rubi.Chapter07.Section07_03_07.ProofsRules001To024 -- shake: keep (proof discovery)
 import OSR.Toolkit.ArctanhByParts
 import OSR.Toolkit.ArctanhLogarithm
 import OSR.Toolkit.BranchCutShapes

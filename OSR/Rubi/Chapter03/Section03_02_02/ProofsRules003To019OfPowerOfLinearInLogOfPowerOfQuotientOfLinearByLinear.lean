@@ -3,6 +3,7 @@ module
 public import OSR.Rubi.Chapter03.Section03_02_02.StatedRules001To019
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.Rubi.Chapter03.Section03_02_02.ProofsRules001To019OfTwoLinearPowers -- shake: keep (proof discovery)
 import OSR.Toolkit.PowerWeight
 import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.SubstitutionRule
