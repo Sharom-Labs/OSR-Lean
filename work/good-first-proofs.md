@@ -275,6 +275,23 @@ conditions: {FreeQ[{a, b}, x]}
 result:     Add[Multiply[Atan[Multiply[Add[1, Multiply[2, Rt[b, 3], x, Power[Power[Add[a, Multiply[b, Power[x, 3]]], Multiply[1, Power[3, -1]]], -1]]], Power[Sqrt[3], -1]]], Power[Multiply[Sqrt[3], Rt[b, 3]], -1]], Multiply[-1, Log[Add[Power[Add[a, Multiply[b, Power[x, 3]]], Multiply[1, Power[3, -1]]], Multiply[-1, Rt[b, 3], x]]], Power[Multiply[2, Rt[b, 3]], -1]]]
 ```
 
+## [Chapter01.Section01_04_01.ProofsRules023To061BySubstitution](units/Chapter01.Section01_04_01.ProofsRules023To061BySubstitution.md)
+
+### 1.4.1 #40 `rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewriting` (easy)
+
+- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
+- Theorems to add: `rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewriting_holds_real_integer_exponents`, `rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewriting_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
+- Exponents: symbolic exponent (m, n): fully proved only with a proof for all exponents and the rule's heads.
+- Result has 1 residual integral(s).
+- Closest proved rule: 1.4.1 #39, `OSR.Rubi.rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingFunctionVariables_holds_real` in `OSR.Rubi.Chapter01.Section01_04_01.ProofsRules006To078WithFunctionsInPlaceOfConstants` (similarity 0.8).
+- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.
+
+```
+pattern:    Int[Multiply[Power[Multiply[a., v_], m_], Power[Multiply[b., v_], n_], Fx.], x_symbol]
+conditions: {FreeQ[{a, b, m, n}, x], Not[IntegerQ[m]], Not[IntegerQ[n]], Not[IntegerQ[Add[m, n]]]}
+result:     Star[Multiply[Power[b, IntPart[n]], Power[Multiply[b, v], FracPart[n]], Power[Multiply[Power[a, IntPart[n]], Power[Multiply[a, v], FracPart[n]]], -1]], Int[Multiply[Power[Multiply[a, v], Add[m, n]], Fx], x]]
+```
+
 ## [Chapter01.Section01_01_03_07.ProofsRules002To048OfPolynomialByRewriting](units/Chapter01.Section01_01_03_07.ProofsRules002To048OfPolynomialByRewriting.md)
 
 ### 1.1.3.7 #8 `rubi01_01_03_07Rule008PolynomialOverQuarticBinomialToThreeHalvesClosedForm` (easy)

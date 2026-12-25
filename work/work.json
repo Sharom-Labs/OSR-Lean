@@ -1,5 +1,5 @@
 {
- "commit": "c201d3da",
+ "commit": "8199ea25",
  "units": {
   "Chapter01.Section01_01_01_01.ProofsRule031FunctionRewriting": {
    "unit": "Chapter01.Section01_01_01_01.ProofsRule031FunctionRewriting",
@@ -9580,19 +9580,19 @@
      "placeholder_result": false,
      "special_functions": [],
      "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.",
-     "difficulty": "medium",
-     "score": 2.9,
+     "difficulty": "easy",
+     "score": 1.3,
      "similar": {
-      "rule": "1.1.1.1 #36",
-      "theorem": "OSR.Rubi.rubi01_01_01_01Rule036FunctionTimesTwoXPowersRewritingCorrected_holds_real",
-      "module": "OSR.Rubi.Chapter01.Section01_01_01_01.ProofsAbsoluteValues",
-      "similarity": 0.78
+      "rule": "1.4.1 #39",
+      "theorem": "OSR.Rubi.rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingFunctionVariables_holds_real",
+      "module": "OSR.Rubi.Chapter01.Section01_04_01.ProofsRules006To078WithFunctionsInPlaceOfConstants",
+      "similarity": 0.8
      }
     }
    ],
    "claimed_by": "",
    "counts": {
-    "medium": 1
+    "easy": 1
    }
   },
   "Chapter01.Section01_04_03.ProofsRules001To027ByExpansion": {
@@ -15788,6 +15788,48 @@
     "rule": "1.1.3.1 #29",
     "theorem": "OSR.Rubi.rubi01_01_03_01Rule029OneOverSqrtBinomialExpansionAnyCoefficients_holds_real",
     "module": "OSR.Rubi.Chapter01.Section01_01_03_01.ProofsRules005To029ByExpansion",
+    "similarity": 0.8
+   }
+  },
+  {
+   "unit": "Chapter01.Section01_04_01.ProofsRules023To061BySubstitution",
+   "rule": "1.4.1 #40",
+   "numbering": "release",
+   "id": "integration.rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewriting",
+   "declaration": "OSR.Rubi.rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewriting",
+   "theorems": [
+    "OSR.Rubi.rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewriting_holds_real_integer_exponents",
+    "OSR.Rubi.rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewriting_holds_complex_integer_exponents",
+    "OSR.Rubi.rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewriting_holds_real",
+    "OSR.Rubi.rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewriting_holds_complex",
+    "OSR.Rubi.rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewriting_not_holds_real_integer_exponents",
+    "OSR.Rubi.rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewriting_not_holds_complex_integer_exponents",
+    "OSR.Rubi.rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewriting_not_holds_real",
+    "OSR.Rubi.rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewriting_not_holds_complex"
+   ],
+   "status": {
+    "R": "unproved",
+    "C": "unproved"
+   },
+   "open": [
+    "R",
+    "C"
+   ],
+   "task": "prove or refute",
+   "pattern": "Int[Multiply[Power[Multiply[a., v_], m_], Power[Multiply[b., v_], n_], Fx.], x_symbol]",
+   "conditions": "{FreeQ[{a, b, m, n}, x], Not[IntegerQ[m]], Not[IntegerQ[n]], Not[IntegerQ[Add[m, n]]]}",
+   "result": "Star[Multiply[Power[b, IntPart[n]], Power[Multiply[b, v], FracPart[n]], Power[Multiply[Power[a, IntPart[n]], Power[Multiply[a, v], FracPart[n]]], -1]], Int[Multiply[Power[Multiply[a, v], Add[m, n]], Fx], x]]",
+   "exponents": "symbolic exponent (m, n): fully proved only with a proof for all exponents and the rule's heads",
+   "residual_integrals": 1,
+   "placeholder_result": false,
+   "special_functions": [],
+   "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.",
+   "difficulty": "easy",
+   "score": 1.3,
+   "similar": {
+    "rule": "1.4.1 #39",
+    "theorem": "OSR.Rubi.rubi01_04_01Rule039FunctionTimesTwoFunctionPowersRewritingFunctionVariables_holds_real",
+    "module": "OSR.Rubi.Chapter01.Section01_04_01.ProofsRules006To078WithFunctionsInPlaceOfConstants",
     "similarity": 0.8
    }
   },
