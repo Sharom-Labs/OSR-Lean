@@ -52,3 +52,7 @@ integration.rubi_7_3_1_u_r3_zero_constant	a = 0
 integration.rubi_7_3_1_u_r4_zero_constant	a = 0
 integration.rubi_8_3_r22_integer_shift	b d n an integer
 integration.rubi_8_6_r20_integer_shift	b d n an integer
+integration.rubi_1_3_3_r9_varying	b^2 = 4 a c
+integration.rubi_1_3_3_r10_varying	a = 0
+integration.rubi_1_3_3_r14_varying	b^2 = 4 a c
+integration.rubi_1_3_3_r15_varying	a = 0
