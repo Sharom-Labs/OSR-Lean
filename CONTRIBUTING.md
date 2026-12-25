@@ -113,6 +113,29 @@ toolkit, `OSR/Heads/`, or the core modules: everything that imports them
 rebuilds (for the core, the whole library of about 600 modules), and
 other contributors' open work would conflict.
 
+## Imports: write, run, done
+
+Write the proof, then let a script write the import list:
+
+```bash
+just fix-imports                                  # the files that you changed
+just fix-imports OSR/Rubi/C7/S7_1_1/Proofs.lean   # or the ones you name
+```
+
+It finds out what the file uses, adds what is missing, removes what is not used, sorts the list, and
+has Lean check the file with it. An import is `public` if a statement or a definition needs it, and a
+plain `import` if only proofs do: then a change there rebuilds your file and nothing that imports it.
+
+To have the whole library in view while you write, start with `just fix-imports --draft FILE`. When
+the proof is done, `just fix-imports FILE` replaces that by the few imports that it uses. A name that
+the library doesn't have comes back with similar ones and their files.
+
+If the file is built and you only want unused imports gone, `just fix-imports --no-check FILE` answers
+at once and leaves the check of the new header to your next build.
+
+If Lean needs an import for a reason that the script can't see, it writes `-- shake: keep` behind it.
+You can do the same, and that import stays. `just check-mine` tells you when a header needs a new run.
+
 ## Names
 
 Everything is named from the Rubi locator. For rule 5 of section 1.1.1.2

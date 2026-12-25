@@ -40,7 +40,9 @@ rebuilds every module that imports a changed one.  This check therefore
    (`OSRExport.Discovery.discoverRow`): the type of each theorem, its axioms, that the head list
    `<decl>.heads` is the one of the statement, and that a rule with open heads is not stated with
    `Holds` or `HoldsF`;
-7. runs `scripts/state_rubi_rules.py --check` if rule data or statements changed.  It needs the
+7. stops if the import list of an added or edited file is not the one that `just fix-imports` writes
+   (scripts/fix_imports.py; a second or two for all files together).  `Stated` files are left out;
+8. runs `scripts/state_rubi_rules.py --check` if rule data or statements changed.  It needs the
    files that `just export` writes to `generated/`; without them the landing runs it.
 
 `just verify-changed` builds the dependents too and audits the export.  It runs once, when
@@ -578,6 +580,20 @@ def main(argv: list[str]) -> int:
             print("If the error is in a NoInstance file: a rule with a changed statement may have instances now. Then "
                   "remove its theorem there, and its row in data/no-instance.tsv if it has one.")
         return 1
+
+    if headers := [ROOT / f for f in lean if not re.fullmatch(r"OSR/Rubi/C\d+/S\w+/Stated\w*\.lean", f)]:
+        step("imports")
+        import fix_imports  # it imports this module
+        try:
+            wrong = fix_imports.check(headers)
+        except fix_imports.Refused as e:
+            print(f"skipped: {e}")
+            wrong = []
+        if wrong:
+            for path in wrong:
+                print(f"  {path.relative_to(ROOT)}")
+            print("FAILED: these files import more than they use, or not in the usual form: run just fix-imports")
+            return 1
 
     if anew := rows_to_check(rows, old_rows, proved, set(build)):
         step(f"the export's checks of {len(anew)} rules")
