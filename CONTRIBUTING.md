@@ -130,6 +130,9 @@ To have the whole library in view while you write, start with `just fix-imports 
 the proof is done, `just fix-imports FILE` replaces that by the few imports that it uses. A name that
 the library doesn't have comes back with similar ones and their files.
 
+If the file is built and you only want unused imports gone, `just fix-imports --no-check FILE` answers
+at once and leaves the check of the new header to your next build.
+
 If Lean needs an import for a reason that the script can't see, it writes `-- shake: keep` behind it.
 You can do the same, and that import stays. `just check-mine` tells you when a header needs a new run.
 
