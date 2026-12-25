@@ -86,6 +86,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`ErrorFunctions.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ErrorFunctions.lean) | Error functions, for both domains. |
 | [`ErrorIntegrals.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ErrorIntegrals.lean) | Laws of the error functions and the Fresnel integrals, for both domains. |
 | [`EulerShift.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EulerShift.lean) | Euler's substitution `y = d + e x + f √(a + b x + c x²)`. |
+| [`EulerShiftCovers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EulerShiftCovers.lean) | Euler's substitution over ℝ where `y` varies. |
 | [`EulerSubstitutions.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EulerSubstitutions.lean) | The square root of a quadratic polynomial, for Euler's substitutions. |
 | [`EvenPolynomials.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EvenPolynomials.lean) | A polynomial in `x²`. |
 | [`EvenPower.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EvenPower.lean) | A real power that is positive. |
@@ -101,6 +102,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`ExponentialRules.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ExponentialRules.lean) | Rules for `F ^ q(x)`, with and without a substitution. |
 | [`FactorReduction.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/FactorReduction.lean) | A factor with derivative zero in front of an integral. |
 | [`FactorSlope.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/FactorSlope.lean) | Locally constant factors of unknown functions. |
+| [`FactoredSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/FactoredSubstitution.lean) | A quadratic power split into two linear factors. |
 | [`FlatSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/FlatSubstitution.lean) | Substitution at a point where the new variable has the derivative 0. |
 | [`FractionalRoots.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/FractionalRoots.lean) | Substitutions with cube and fourth roots. |
 | [`FreeFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/FreeFactor.lean) | Rules with a free factor `ff[e, f]`, over ℝ. |
@@ -267,6 +269,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`RealTrigRule.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealTrigRule.lean) | Substitutions with a factor `√(cos² w) / cos w`, over ℝ. |
 | [`ReciprocalExponent.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalExponent.lean) | The substitution `y = x ^ n` where `1/n` is an integer. |
 | [`ReciprocalLocalFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalLocalFactor.lean) | The substitution `y = 1/x` with a factor that is constant only near each point. |
+| [`ReciprocalOfLinear.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalOfLinear.lean) | The substitution `y = 1/(d + e x)`. |
 | [`ReciprocalPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalPowers.lean) | The substitution `y = 1/x` in products of powers. |
 | [`ReciprocalQuadratic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalQuadratic.lean) | The substitution `y = 1/x` in powers of `d + e x²`. |
 | [`ReciprocalRootSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalRootSubstitution.lean) | Substitution of `1/(b x)^(1/k)`. |

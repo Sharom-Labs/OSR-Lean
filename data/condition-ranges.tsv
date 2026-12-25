@@ -7124,20 +7124,19 @@ integration.rubi_4_1_5_r7	+	Defined[Atan2[a, b]]	-	-	RUBI has no such test. The 
 integration.rubi_4_1_5_r7	added	Defined[Atan2[a, b]]	-	has no value	
 integration.rubi_4_1_5_r7	follows	Defined[Atan2[a, b]]	yes	-	a^2 + b^2 > 0 is one of RUBI's tests.
 integration.rubi_1_3_3_r9	all	EqQ[Add[Power[e, 2], Multiply[-1, c, Power[f, 2]]], 0]; NeQ[f, 0]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]	-	-	RUBI's other tests only choose between rules.
-integration.rubi_1_3_3_r9	added	NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]	can have no value	can have no value	Then y = d + e x + f √(a + b x + c x^2) is constant on one side of a point.
-integration.rubi_1_3_3_r9	*	-	sufficient	sufficient	The formula can also hold for some other parameters.
+integration.rubi_1_3_3_r9	added	NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]	can have no value	can have no value	Then y is constant on the side of x = -b/(2 c) where c x + b/2 and e f have opposite signs, so the result has no value there. On the other side the formula holds: see the variant for y not constant (over ℝ).
+integration.rubi_1_3_3_r9	*	-	sufficient	sufficient	Over ℂ with b^2 = 4 a c the formula also holds on the half-plane where Re((e/f) (x + b/(2 c))) > 0. That case is owed: it is not proved here. Over ℝ the variant for y not constant covers it.
 integration.rubi_1_3_3_r10	all	EqQ[Add[Power[e, 2], Multiply[-1, c, Power[f, 2]]], 0]; NeQ[f, 0]; NeQ[a, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
-integration.rubi_1_3_3_r10	*	-	sufficient	sufficient	The formula can also hold for some other parameters.
-integration.rubi_1_3_3_r12	all	EqQ[Add[Power[e, 2], Multiply[-1, c, Power[f, 2]]], 0]; IntegerQ[m]; NeQ[f, 0]; NeQ[a, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
-integration.rubi_1_3_3_r12	added	NeQ[a, 0]	can have no value	can have no value	Then y = d + e x + f √(c x^2) is constant on one side of x = 0. For d = 0, c = e = f = 1, m = n = 1 the integrand is 0 for x < 0, and the new integrand has the factor 0^(-2) there.
+integration.rubi_1_3_3_r10	*	-	sufficient	sufficient	Over ℂ with a = 0 the formula also holds on the half-plane where Re((e/f) x) > 0. That case is owed: it is not proved here. Over ℝ the variant for y not constant covers it.
+integration.rubi_1_3_3_r12	all	EqQ[Add[Power[e, 2], Multiply[-1, c, Power[f, 2]]], 0]; IntegerQ[m]; NeQ[f, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
 integration.rubi_1_3_3_r12	*	-	sufficient	sufficient	The formula can also hold for some other parameters.
-integration.rubi_1_3_3_r13	all	EqQ[Add[Power[e, 2], Multiply[-1, c, Power[f, 2]]], 0]; EqQ[Add[Multiply[c, g], Multiply[-1, a, i]], 0]; IntegerQ[p]; IntegerQ[Multiply[2, m]]; Or[IntegerQ[m], GtQ[Multiply[i, Power[c, -1]], 0]]; NeQ[f, 0]; NeQ[a, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_3_3_r13	all	EqQ[Add[Power[e, 2], Multiply[-1, c, Power[f, 2]]], 0]; EqQ[Add[Multiply[c, g], Multiply[-1, a, i]], 0]; IntegerQ[p]; IntegerQ[Multiply[2, m]]; Or[IntegerQ[m], GtQ[Multiply[i, Power[c, -1]], 0]]; NeQ[f, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
 integration.rubi_1_3_3_r13	*	-	sufficient	sufficient	The formula can also hold for some other parameters.
 integration.rubi_1_3_3_r14	all	EqQ[Add[Power[e, 2], Multiply[-1, c, Power[f, 2]]], 0]; EqQ[Add[Multiply[c, g], Multiply[-1, a, i]], 0]; EqQ[Add[Multiply[c, h], Multiply[-1, b, i]], 0]; IntegerQ[Multiply[2, m]]; Or[IntegerQ[m], GtQ[Multiply[i, Power[c, -1]], 0]]; NeQ[f, 0]; NeQ[c, 0]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]	-	-	RUBI's other tests only choose between rules.
-integration.rubi_1_3_3_r14	added	NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]	can have no value	can have no value	Then y = d + e x + f √(a + b x + c x^2) is constant on one side of a point.
-integration.rubi_1_3_3_r14	*	-	sufficient	sufficient	The formula can also hold for some other parameters.
+integration.rubi_1_3_3_r14	added	NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]	can have no value	can have no value	Then y is constant on the side of x = -b/(2 c) where c x + b/2 and e f have opposite signs, so the result has no value there. On the other side the formula holds: see the variant for y not constant (over ℝ).
+integration.rubi_1_3_3_r14	*	-	sufficient	sufficient	Over ℂ with b^2 = 4 a c the formula also holds on the half-plane where Re((e/f) (x + b/(2 c))) > 0. That case is owed: it is not proved here. Over ℝ the variant for y not constant covers it.
 integration.rubi_1_3_3_r15	all	EqQ[Add[Power[e, 2], Multiply[-1, c, Power[f, 2]]], 0]; EqQ[Add[Multiply[c, g], Multiply[-1, a, i]], 0]; IntegerQ[Multiply[2, m]]; Or[IntegerQ[m], GtQ[Multiply[i, Power[c, -1]], 0]]; NeQ[f, 0]; NeQ[a, 0]; NeQ[c, 0]	-	-	RUBI's other tests only choose between rules.
-integration.rubi_1_3_3_r15	*	-	sufficient	sufficient	The formula can also hold for some other parameters.
+integration.rubi_1_3_3_r15	*	-	sufficient	sufficient	Over ℂ with a = 0 the formula also holds on the half-plane where Re((e/f) x) > 0. That case is owed: it is not proved here. Over ℝ the variant for y not constant covers it.
 integration.rubi_1_3_3_r21	all	EqQ[p, Multiply[2, Power[n, -1]]]; NeQ[a, 0]; NeQ[n, 0]; NeQ[d, 0]	-	-	RUBI's other tests only choose between rules.
 integration.rubi_1_3_3_r21	*	-	exact	exact	For all other parameters the result has no value.
 integration.rubi_1_4_3_r87	all	EqQ[Add[Multiply[Power[b, 2], Power[c, 6]], Multiply[-1, 20, a, b, Power[c, 3], Power[d, 3]], Multiply[-1, 8, Power[a, 2], Power[d, 6]]], 0]; EqQ[Add[Multiply[6, a, Power[d, 4], e], Multiply[-1, c, f, Add[Multiply[b, Power[c, 3]], Multiply[-1, 22, a, Power[d, 3]]]]], 0]; NeQ[f, 0]; NeQ[c, 0]; NeQ[d, 0]; NeQ[a, 0]	-	-	RUBI's other tests only choose between rules.
@@ -7192,3 +7191,41 @@ integration.rubi_1_1_1_7_r26	pattern	-	-	-	The pattern's tests only choose betwe
 integration.rubi_1_1_1_7_r26	*	-	sufficient	sufficient	The formula needs only that Qr is this multiple of the derivative of Pq.
 integration.rubi_1_1_1_7_r27	pattern	-	-	-	The pattern's tests only choose between rules.
 integration.rubi_1_1_1_7_r27	*	-	sufficient	sufficient	The formula needs only that Qr is this multiple of the derivative of Pq.
+integration.rubi_1_1_2_7_r73	all	NeQ[Add[Multiply[b, Power[c, 2]], Multiply[a, Power[d, 2]]], 0]; NeQ[d, 0]; Or[IntegerQ[p], GtQ[0, b]]; Or[IntegerQ[p], GtQ[Add[Multiply[b, Power[c, 2]], Multiply[a, Power[d, 2]]], 0]]; Defined[Rt[Multiply[Multiply[-1, a], Power[b, -1]], 2]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_7_r73	added	Or[IntegerQ[p], GtQ[0, b]]	can have no value	not examined	For p not an integer the two factors can both be negative where the integrand has a value.
+integration.rubi_1_1_2_7_r73	added	Or[IntegerQ[p], GtQ[Add[Multiply[b, Power[c, 2]], Multiply[a, Power[d, 2]]], 0]]	can have no value	not examined	For p not an integer one of the two factors is negative where the integrand has a value.
+integration.rubi_1_1_2_7_r73	added	Defined[Rt[Multiply[Multiply[-1, a], Power[b, -1]], 2]]	has no value	not examined	
+integration.rubi_1_1_2_7_r73	*	-	sufficient	-	For the other parameters see the variants with absolute values and off the branch cuts.
+integration.release4173_1_2_1_2_r87	all	NeQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[e, 0]; NeQ[c, 0]; Or[IntegerQ[p], GtQ[0, c]]; Or[IntegerQ[p], GtQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]]; Defined[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]	-	-	RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r87	added	NeQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]	has no value	not examined	Then one factor divides by 0.
+integration.release4173_1_2_1_2_r87	added	Or[IntegerQ[p], GtQ[0, c]]	can have no value	not examined	For p not an integer the two factors can both be negative where the integrand has a value.
+integration.release4173_1_2_1_2_r87	added	Or[IntegerQ[p], GtQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]]	can have no value	not examined	For p not an integer one of the two factors is negative where the integrand has a value.
+integration.release4173_1_2_1_2_r87	added	Defined[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]	has no value	not examined	
+integration.release4173_1_2_1_2_r87	*	-	sufficient	-	For the other parameters see the variants with absolute values and off the branch cuts.
+integration.rubi_1_2_1_2_r136	all	NeQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]; NeQ[e, 0]; NeQ[c, 0]; Or[IntegerQ[p], GtQ[0, c]]; Or[IntegerQ[p], GtQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]]; Defined[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r136	added	Or[IntegerQ[p], GtQ[0, c]]	can have no value	not examined	For p not an integer the two factors can both be negative where the integrand has a value.
+integration.rubi_1_2_1_2_r136	added	Or[IntegerQ[p], GtQ[Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]], 0]]	can have no value	not examined	For p not an integer one of the two factors is negative where the integrand has a value.
+integration.rubi_1_2_1_2_r136	added	Defined[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]	has no value	not examined	
+integration.rubi_1_2_1_2_r136	*	-	sufficient	-	For the other parameters see the variants with absolute values and off the branch cuts.
+integration.rubi_1_2_1_2_r137	all	NeQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]; NeQ[e, 0]; NeQ[c, 0]; Or[IntegerQ[p], GtQ[0, c]]; Or[IntegerQ[p], GtQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]]; Defined[Rt[Multiply[Multiply[-1, a], c], 2]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r137	added	Or[IntegerQ[p], GtQ[0, c]]	can have no value	not examined	For p not an integer the two factors can both be negative where the integrand has a value.
+integration.rubi_1_2_1_2_r137	added	Or[IntegerQ[p], GtQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0]]	can have no value	not examined	For p not an integer one of the two factors is negative where the integrand has a value.
+integration.rubi_1_2_1_2_r137	added	Defined[Rt[Multiply[Multiply[-1, a], c], 2]]	has no value	not examined	
+integration.rubi_1_2_1_2_r137	*	-	sufficient	-	For the other parameters see the variants with absolute values and off the branch cuts.
+integration.rubi_1_1_2_7_r65	all	IntegerQ[n]; NeQ[d, 0]; Or[IntegerQ[p], GtQ[b, 0]]; Or[IntegerQ[p], GtQ[0, Add[Multiply[b, Power[c, 2]], Multiply[a, Power[d, 2]]]]]; IntegerQ[Multiply[2, p]]; Defined[Rt[Multiply[Multiply[-1, a], Power[b, -1]], 2]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_1_2_7_r65	added	Or[IntegerQ[p], GtQ[b, 0]]	can have no value	not examined	For p not an integer the two factors can both be negative where the integrand has a value.
+integration.rubi_1_1_2_7_r65	added	Or[IntegerQ[p], GtQ[0, Add[Multiply[b, Power[c, 2]], Multiply[a, Power[d, 2]]]]]	can have no value	not examined	For p not an integer the two factors can both be negative where the integrand has a value.
+integration.rubi_1_1_2_7_r65	added	IntegerQ[Multiply[2, p]]	can have no value	not examined	Otherwise (1/(c + d x))^(2 p) has no value where c + d x < 0.
+integration.rubi_1_1_2_7_r65	*	-	sufficient	-	For the other parameters see the variants with absolute values and off the branch cuts.
+integration.release4173_1_2_1_2_r86	all	IntegerQ[m]; NeQ[e, 0]; NeQ[c, 0]; Or[IntegerQ[p], GtQ[c, 0]]; Or[IntegerQ[p], GtQ[0, Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]]]]; IntegerQ[Multiply[2, p]]; Defined[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]	-	-	RUBI's other tests only choose between rules.
+integration.release4173_1_2_1_2_r86	added	Or[IntegerQ[p], GtQ[c, 0]]	can have no value	not examined	For p not an integer the two factors can both be negative where the integrand has a value.
+integration.release4173_1_2_1_2_r86	added	Or[IntegerQ[p], GtQ[0, Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]]]]	can have no value	not examined	For p not an integer the two factors can both be negative where the integrand has a value.
+integration.release4173_1_2_1_2_r86	added	IntegerQ[Multiply[2, p]]	can have no value	not examined	Otherwise (1/(d + e x))^(2 p) has no value where d + e x < 0.
+integration.release4173_1_2_1_2_r86	added	Defined[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]	has no value	not examined	
+integration.release4173_1_2_1_2_r86	*	-	sufficient	-	For the other parameters see the variants with absolute values and off the branch cuts.
+integration.rubi_1_2_1_2_r135	all	IntegerQ[m]; NeQ[e, 0]; NeQ[c, 0]; Or[IntegerQ[p], GtQ[c, 0]]; Or[IntegerQ[p], GtQ[0, Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]]]]; IntegerQ[Multiply[2, p]]; Defined[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]	-	-	RUBI's other tests only choose between rules.
+integration.rubi_1_2_1_2_r135	added	Or[IntegerQ[p], GtQ[c, 0]]	can have no value	not examined	For p not an integer the two factors can both be negative where the integrand has a value.
+integration.rubi_1_2_1_2_r135	added	Or[IntegerQ[p], GtQ[0, Add[Multiply[c, Power[d, 2]], Multiply[-1, b, d, e], Multiply[a, Power[e, 2]]]]]	can have no value	not examined	For p not an integer the two factors can both be negative where the integrand has a value.
+integration.rubi_1_2_1_2_r135	added	IntegerQ[Multiply[2, p]]	can have no value	not examined	Otherwise (1/(d + e x))^(2 p) has no value where d + e x < 0.
+integration.rubi_1_2_1_2_r135	added	Defined[Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]	has no value	not examined	
+integration.rubi_1_2_1_2_r135	*	-	sufficient	-	For the other parameters see the variants with absolute values and off the branch cuts.
