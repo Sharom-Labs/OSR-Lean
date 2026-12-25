@@ -4,6 +4,9 @@ public import OSR.Rubi.Chapter04.Section04_07_05.StatedRules017To071AndUnrelease
 public import OSR.Toolkit.SubstitutionRule
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.WithExt
+import OSR.Toolkit.LocallyConstantBases
+import OSR.Toolkit.LocallyConstantTrigonometric
+import OSR.Toolkit.PowerSplit
 import OSR.Toolkit.TrigExcluded
 import OSR.Toolkit.TrigUnknown
 
@@ -147,6 +150,112 @@ theorem rubi04_07_05UnreleasedRule065FunctionOfTanSubstitution_holds_real : Calc
 theorem rubi04_07_05UnreleasedRule065FunctionOfTanSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05UnreleasedRule065FunctionOfTanSubstitution.heads rubi04_07_05UnreleasedRule065FunctionOfTanSubstitution .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05UnreleasedRule065FunctionOfTanSubstitution.heads], fun E _ =>
     rubi04_07_05UnreleasedRule065FunctionOfTanSubstitution_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)⟩
+
+end
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+set_option linter.unusedSimpArgs false
+
+/-- RUBI 4.7.5 #66, off the branch cut of c tan((v0 + v1 x)/2) -/
+def rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts : CalculusRule := { rubi04_07_05Rule071FunctionTimesSinPowerRewriting with
+  id := "integration.rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts"
+  offCutComplex := [(.app2 .mul (.var "c") (.app1 .tan (.app2 .mul (.app2 .add (.var "v0") (.app2 .mul (.var "v1") (.var "x"))) (.pow (.int 2) (.int (-1))))))]
+  description := "RUBI 4.7.5 #66, off the branch cut of c tan((v0 + v1 x)/2)" }
+
+/-- The heads `rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts` uses, with their registered meanings. -/
+noncomputable def rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts.heads : List HeadSemantics := []
+
+private theorem rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts_holds_of_laws {F' : Expr} {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
+    (hB : RestrictedIntegrandHasValueAndPowers I P rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts.conditions rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts.body F' [((.app2 .mul (.var "c") (.app1 .tan (.app2 .mul (.app2 .add (.var "v0") (.app2 .mul (.var "v1") (.var "x"))) (.pow (.int 2) (.int (-1)))))), (.var "m"))]) :
+    ReductionHoldsForAllExponents I P "x" rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts.conditions F' rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts.result rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts.integrals := by
+  refine L.rewriting_holds_of_equal_logarithmic_derivatives hB _ (by rfl) (by decide) fun env hc x hN hz => ?_
+  have hF := hN.self_of_nhds
+  simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true] at hz
+  simp only [rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts] at *
+  slope_values [rubi04_07_05Rule071FunctionTimesSinPowerRewriting] at hc hF hz ⊢
+  generalize env "c" = c, env "m" = m, env "v0" = v0, env "v1" = v1 at *
+  generalize hh : (v0 + v1 * x) * 2⁻¹ = h at *
+  have e2 : v0 + v1 * x = 2 * h := by rw [← hh]; ring
+  rw [e2] at hF ⊢
+  obtain ⟨⟨j, hj⟩, w0, c0, m0⟩ := hc
+  obtain ⟨hu, hS⟩ := hF
+  have S0 := L.pow.ne_zero _ _ hS
+  have T0 := L.pow.ne_zero _ _ hz
+  have q := L.fn.sq h
+  have k := L.fn.sin_two h
+  have s0 : I.sin h ≠ 0 := fun h0 => S0 (by rw [k, h0]; ring)
+  have cs0 : I.cos h ≠ 0 := fun h0 => S0 (by rw [k, h0]; ring)
+  have k2 := L.fn.cos_two h
+  have t1 := L.fn.tan_eq h
+  have i1 : P.powDefined (I.sin h) (2 * m) := by
+    have := L.pow.int_defined (I.sin h) (2 * j - 1) s0
+    rwa [show ((2 * j - 1 : ℤ) : 𝕜) = 2 * m by push_cast; linear_combination (-2) * hj] at this
+  have ht : I.tanDefined h := L.fn.tan_of _ cs0
+  have T1 : I.tan h ≠ 0 := right_ne_zero_of_mul T0
+  have tanSq : 1 + I.tan h ^ 2 = (I.cos h ^ 2)⁻¹ := by
+    rw [t1]
+    field_simp
+    linear_combination q
+  refine ⟨⟨⟨hu, i1⟩, ⟨ht, hz⟩, L.pow_ne hz⟩,
+    ⟨⟨⟨⟨c0, right_ne_zero_of_mul S0⟩, hS⟩, ⟨⟨c0, ht, T1, FunctionHasDerivativeAt.tan L.fn ht rfl⟩, hz⟩⟩, s0, i1⟩, ?_, ?_⟩
+  · rw [tanSq, k, k2, t1]
+    field_simp
+    linear_combination -2 * m * v1 * q
+  · field_simp [L.pow_ne hz, L.pow_ne i1]
+
+/-- Instance: `c = v1 = 1`, `v0 = 0`, `m = 1/2`, and `u` identically one, near `x = π/2`. -/
+theorem rubi04_07_05Rule071FunctionTimesSinPowerRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule071FunctionTimesSinPowerRewriting.heads rubi04_07_05Rule071FunctionTimesSinPowerRewriting .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule071FunctionTimesSinPowerRewriting.heads], fun E _ => rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts_holds_of_laws (InterpretationLaws.realWithHeads E)
+    (restrictedIntegrandHasValueAndPowers_real E _ _ [] _ fun env hc x hF _ => ?_)⟩
+  have L := InterpretationLaws.realWithHeads E
+  have hx := hF.self_of_nhds
+  simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true]
+  simp only [rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts] at *
+  slope_values [rubi04_07_05Rule071FunctionTimesSinPowerRewriting] at hc hx ⊢
+  generalize env "c" = c, env "m" = m, env "v0" = v0, env "v1" = v1 at *
+  have e1 : v0 + v1 * x = 2 * ((v0 + v1 * x) * 2⁻¹) := by ring
+  let θ := (v0 + v1 * x) * 2⁻¹
+  have k := L.fn.sin_two θ
+  have c0 : (FieldInterpretation.real.withHeadInterpretation E).cos θ ≠ 0 := fun h => by
+    have hzero : (FieldInterpretation.real.withHeadInterpretation E).sin (v0 + v1 * x) = 0 := by
+      rw [e1, ← show θ = (v0 + v1 * x) * 2⁻¹ from rfl, k, h]; ring
+    exact L.pow.ne_zero _ _ hx.2 (by rw [hzero, mul_zero])
+  change (PowerExtension.realWithHeads E).powDefined (c * (FieldInterpretation.real.withHeadInterpretation E).tan θ) m
+  rw [L.fn.tan_eq]
+  have eq : c * ((FieldInterpretation.real.withHeadInterpretation E).sin θ * ((FieldInterpretation.real.withHeadInterpretation E).cos θ)⁻¹) =
+      (2 * (FieldInterpretation.real.withHeadInterpretation E).cos θ ^ 2)⁻¹ * (c * (FieldInterpretation.real.withHeadInterpretation E).sin (v0 + v1 * x)) := by
+    conv_rhs => rw [e1, ← show θ = (v0 + v1 * x) * 2⁻¹ from rfl, k]
+    field_simp
+  rw [eq]
+  refine powDefined_pos_mul_real _ _ _ ?_ hx.2
+  change 0 < (2 * (FieldInterpretation.real.withHeadInterpretation E).cos θ ^ 2)⁻¹
+  positivity
+
+theorem rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts_branch_cuts_thin_complex (E : HeadInterpretation ℂ) : BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x"
+    rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts.conditions rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts.body rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts.offCutComplex := by
+  have L := InterpretationLaws.complexWithHeads E
+  refine branchCutsAreThin_of_varying_bases fun env hc t _ hF e he => ?_
+  simp only [rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts] at *
+  slope_values [rubi04_07_05Rule071FunctionTimesSinPowerRewriting] at hc
+  simp only [rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts, List.mem_cons, List.not_mem_nil, or_false] at he
+  obtain rfl := he
+  have v0 : env "v1" * 2⁻¹ ≠ 0 := mul_ne_zero (by tauto) (by norm_num)
+  have c0 : env "c" ≠ 0 := by tauto
+  have hd : ∀ᶠ v in 𝓝 t, (FieldInterpretation.complex.withHeadInterpretation E).tanDefined (env "v0" * 2⁻¹ + env "v1" * 2⁻¹ * v) :=
+    hF.mono fun v hv => by
+      slope_values [rubi04_07_05Rule071FunctionTimesSinPowerRewriting] at hv
+      refine L.fn.tan_of _ fun h => L.pow.ne_zero _ _ hv.2 ?_
+      rw [show env "v0" + env "v1" * v = 2 * (env "v0" * 2⁻¹ + env "v1" * 2⁻¹ * v) by ring, L.fn.sin_two, h, mul_zero, mul_zero]
+  have e1 : ∀ v, (env "v0" + env "v1" * v) * 2⁻¹ = env "v0" * 2⁻¹ + env "v1" * 2⁻¹ * v := fun v => by ring
+  exact ⟨hd.mono fun v hv => by slope_values [rubi04_07_05Rule071FunctionTimesSinPowerRewriting]; rwa [e1],
+    ((hasNonzeroDerivativeNear_tangent v0 hd).const_mul c0).congr fun v => by slope_values [rubi04_07_05Rule071FunctionTimesSinPowerRewriting]; rw [e1]⟩
+
+/-- Instance: `c = v1 = 1`, `v0 = 0`, `m = 1/2`, and `u` identically one, near `x = π/2`. -/
+theorem rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts.heads rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts .complex :=
+  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts.heads]) rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
+    fun E => rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ [] _ (by simp [rubi04_07_05Rule071FunctionTimesSinPowerRewritingAwayFromBranchCuts]))
 
 end
 
