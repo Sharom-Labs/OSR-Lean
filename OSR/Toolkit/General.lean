@@ -28,6 +28,7 @@ public import OSR.FractionalPower.InverseFunctions
 public import OSR.FractionalPower.RealCounterexample
 public import OSR.FractionalPower.TrinomialToolkit
 public import OSR.FractionalPower.WithExt
+public import OSR.RecLin
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.Statements
@@ -2163,7 +2164,7 @@ theorem hasDerivAt_quadratic_of (a b c t : 𝕜) :
 end
 
 section
-open OSR OSR.Calculus OSR.IntegrationNum1 OSR.IntegrationNum1 OSR.IntegrationNum1 OSR.IntegrationRec172 OSR.IntegrationFindings Filter Topology
+open OSR OSR.Calculus OSR.IntegrationNum1 OSR.IntegrationNum1 OSR.IntegrationNum1 OSR.IntegrationFindings Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 
 theorem cx : ("c" : String) ≠ "x" := by decide

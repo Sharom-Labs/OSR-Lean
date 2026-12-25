@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.Real.Pi.Bounds
-public import OSR.Export
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Toolkit.IntegerLiterals
 

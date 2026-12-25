@@ -31,7 +31,6 @@ public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
-public import OSRTest.Calculus
 public import OSR.Toolkit.IntegerPowerProducts
 
 @[expose] public section

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.Real.Pi.Bounds
-public import OSR.Export
 public import OSR.Expr
 public import OSR.HeadSemantics
 public import OSR.Heads.ImaginaryUnit

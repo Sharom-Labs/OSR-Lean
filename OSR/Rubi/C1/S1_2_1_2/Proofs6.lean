@@ -20,7 +20,6 @@ public import Mathlib.NumberTheory.DiophantineApproximation.Basic
 public import Mathlib.RingTheory.UniqueFactorizationDomain.Finsupp
 public import Mathlib.Topology.Order.LowerUpperTopology
 public import OSR.Calculus
-public import OSR.Export
 public import OSR.Expr
 public import OSR.FractionalPower.QuadraticToolkit
 public import OSR.FractionalPower.RealCounterexample
@@ -49,7 +48,6 @@ public import OSR.Toolkit.Provenance
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.TrigonometricValues
 public import OSR.Toolkit.TrinomialProducts
-public import OSRTest.Calculus
 
 @[expose] public section
 noncomputable section

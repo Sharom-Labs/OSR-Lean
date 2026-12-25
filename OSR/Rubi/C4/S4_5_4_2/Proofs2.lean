@@ -4,7 +4,6 @@ public import OSR.Toolkit.IntegerExponents
 public import OSR.Toolkit.WeakerConditions
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
-public import OSR.Export
 public import OSR.Expr
 public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.RealCounterexample
@@ -31,7 +30,6 @@ public import OSR.Toolkit.Secant
 public import OSR.Toolkit.Syntax
 public import OSR.Toolkit.Trigonometric
 public import OSR.Toolkit.TrigonometricValues
-public import OSRTest.Calculus
 
 @[expose] public section
 noncomputable section

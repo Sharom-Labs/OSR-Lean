@@ -32,7 +32,6 @@ public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.Syntax
 public import OSR.Toolkit.TrinomialProducts
-public import OSRTest.Calculus
 public import OSR.Toolkit.HalfPower
 public import OSR.Toolkit.PowerSplit
 

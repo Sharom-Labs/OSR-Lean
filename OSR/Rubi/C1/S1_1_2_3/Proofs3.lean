@@ -13,7 +13,6 @@ public import OSR.Rubi.C1.S1_1_2_3.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.General
-public import OSRTest.Calculus
 
 @[expose] public section
 noncomputable section

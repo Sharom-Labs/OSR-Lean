@@ -2,7 +2,6 @@ module
 
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Topology.Order.LowerUpperTopology
-public import OSR.Export
 public import OSR.Expr
 public import OSR.HeadSemantics
 public import OSR.IntegrationFindings

@@ -23,7 +23,6 @@ public import OSR.Toolkit.RealTrigRule
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.ReductionScale
 public import OSR.Toolkit.Statements
-public import OSRTest.Calculus
 
 @[expose] public section
 noncomputable section

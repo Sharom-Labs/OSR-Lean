@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Tactic
 public import OSR.Rubi.C1.S1_4_1.Stated
 
 @[expose] public section

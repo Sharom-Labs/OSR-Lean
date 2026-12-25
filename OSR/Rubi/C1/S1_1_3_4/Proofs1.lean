@@ -19,7 +19,6 @@ public import Mathlib.NumberTheory.DiophantineApproximation.Basic
 public import Mathlib.RingTheory.UniqueFactorizationDomain.Finsupp
 public import Mathlib.Topology.Order.LowerUpperTopology
 public import OSR.Calculus
-public import OSR.Export
 public import OSR.Expr
 public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.HalfPowers

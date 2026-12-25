@@ -21,7 +21,6 @@ public import Mathlib.RingTheory.UniqueFactorizationDomain.Finsupp
 public import Mathlib.Topology.Order.LowerUpperTopology
 public import OSR.Calculus
 public import OSR.Decide
-public import OSR.Export
 public import OSR.Expr
 public import OSR.FractionalPower.QuadraticToolkit
 public import OSR.FractionalPower.Semantics

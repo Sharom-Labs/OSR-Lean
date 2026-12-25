@@ -2,7 +2,6 @@ module
 
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import OSR.Calculus
-public import OSR.Export
 public import OSR.Expr
 public import OSR.FractionalPower.Semantics
 public import OSR.FractionalPower.Toolkit
@@ -30,7 +29,6 @@ public import OSR.Toolkit.TrigReduction
 public import OSR.Toolkit.Trigonometric
 public import OSR.Toolkit.TrigonometricValues
 public import OSR.Toolkit.WeakerConditions
-public import OSRTest.Calculus
 
 @[expose] public section
 noncomputable section

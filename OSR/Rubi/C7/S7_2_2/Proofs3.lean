@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Analysis.Calculus.Deriv.Mul
+public import Mathlib.Tactic
 public import OSR.FractionalPower.ComplexArccosh
 public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.InverseFunctions

@@ -25,7 +25,6 @@ public import OSR.Toolkit.BinomialProducts
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.Statements
-public import OSRTest.Calculus
 public import OSR.Toolkit.ReciprocalSubstitution
 public import OSR.Toolkit.SubstitutionRange
 

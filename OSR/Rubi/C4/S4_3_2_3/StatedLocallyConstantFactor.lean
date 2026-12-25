@@ -2,7 +2,6 @@ module
 
 public import OSR.HeadSemantics
 public import OSR.Calculus
-public import OSR.Export
 public import OSR.Expr
 public import OSR.IntegrationNum1.Provenance
 public import OSR.Rubi.Stated.Common

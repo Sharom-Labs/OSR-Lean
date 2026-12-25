@@ -28,7 +28,6 @@ public import OSR.Toolkit.ComplexSquareRoots
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.Statements
-public import OSRTest.Calculus
 public import OSR.Toolkit.AffineSubstitution
 public import OSR.Toolkit.RealRule
 

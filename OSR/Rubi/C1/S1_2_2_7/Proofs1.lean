@@ -24,7 +24,6 @@ public import OSR.SymDeriv
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ComplexSquareRoots
 public import OSR.Toolkit.General
-public import OSRTest.Calculus
 public import OSR.Toolkit.DefinedCondition
 
 @[expose] public section

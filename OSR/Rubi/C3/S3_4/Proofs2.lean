@@ -26,7 +26,6 @@ public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.LogarithmProducts
 public import OSR.Toolkit.Logarithmic
 public import OSR.Toolkit.Statements
-public import OSRTest.Calculus
 public import OSR.Toolkit.CarriedIntegrand
 
 @[expose] public section

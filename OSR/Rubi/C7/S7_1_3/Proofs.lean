@@ -31,7 +31,6 @@ public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.InverseHyperbolic
 public import OSR.Toolkit.InverseHyperbolicSine
 public import OSR.Toolkit.Statements
-public import OSRTest.Calculus
 public import OSR.Toolkit.RealRule
 public import OSR.Toolkit.WeightedPower
 

@@ -31,7 +31,6 @@ public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.InverseHyperbolicTangent
 public import OSR.Toolkit.RealDerivatives
 public import OSR.Toolkit.Statements
-public import OSRTest.Calculus
 public import OSR.Toolkit.CarriedIntegrand
 
 @[expose] public section

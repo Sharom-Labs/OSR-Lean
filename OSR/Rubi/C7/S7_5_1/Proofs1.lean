@@ -17,7 +17,6 @@ public import OSR.Toolkit.RealRule
 public import OSR.Toolkit.ReciprocalSubstitution
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.ReductionScale
-public import OSRTest.Calculus
 
 @[expose] public section
 noncomputable section

@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Tactic
 public import OSR.Rubi.C1.S1_2_3_6.Stated
 public import OSR.Toolkit.LocallyConstantFactor
 

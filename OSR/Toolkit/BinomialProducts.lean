@@ -1347,7 +1347,7 @@ theorem real_scale' (e x m n : ℝ) (he : PowerExt.real.powDefined e n)
 end
 
 section
-open OSR OSR.Calculus OSR.IntegrationNum1 OSR.IntegrationNum1 OSR.IntegrationNum1 OSR.IntegrationRec172 OSR.IntegrationFindings Filter Topology
+open OSR OSR.Calculus OSR.IntegrationNum1 OSR.IntegrationNum1 OSR.IntegrationNum1 OSR.IntegrationFindings Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 
 theorem mx : ("m" : String) ≠ "x" := by decide

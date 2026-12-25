@@ -14,7 +14,6 @@ public import OSR.Rubi.Stated.Common
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.Exponential
 public import OSR.Toolkit.Statements
-public import OSRTest.Calculus
 
 @[expose] public section
 noncomputable section

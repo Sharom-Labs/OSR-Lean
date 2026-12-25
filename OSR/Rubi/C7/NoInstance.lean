@@ -1,6 +1,6 @@
 module
 
-public import OSR.Toolkit.NoInstance
+public import Mathlib.Tactic
 public import OSR.Rubi.C7.S7_1_3.Stated
 public import OSR.Rubi.C7.S7_1_4.Stated
 public import OSR.Rubi.C7.S7_1_4.Stated2
@@ -13,6 +13,7 @@ public import OSR.Rubi.C7.S7_3_4.StatedLocallyConstantFactor
 public import OSR.Rubi.C7.S7_3_6.Stated
 public import OSR.Rubi.C7.S7_3_6.Stated2
 public import OSR.Rubi.C7.S7_3_6.StatedConstantFactor
+public import OSR.Toolkit.NoInstance
 
 @[expose] public section
 

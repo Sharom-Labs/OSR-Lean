@@ -31,7 +31,6 @@ public import OSR.Toolkit.ReductionScale
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.TrinomialProducts
 public import OSR.Toolkit.WeakerConditions
-public import OSRTest.Calculus
 
 @[expose] public section
 noncomputable section

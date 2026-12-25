@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Tactic
 public import OSR.Rubi.C4.S4_1_3_1.Stated
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.TrigReduction

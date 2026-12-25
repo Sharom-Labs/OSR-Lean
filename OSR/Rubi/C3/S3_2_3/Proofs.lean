@@ -27,7 +27,6 @@ public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.LogarithmProducts
 public import OSR.Toolkit.Provenance
 public import OSR.Toolkit.Statements
-public import OSRTest.Calculus
 public import OSR.Rubi.C3.S3_2_3.RuleLemmas
 
 @[expose] public section

@@ -18,7 +18,6 @@ public import OSR.Toolkit.General
 public import OSR.Toolkit.LiteralSubstitution
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ReductionFormula
-public import OSRTest.Calculus
 
 @[expose] public section
 noncomputable section

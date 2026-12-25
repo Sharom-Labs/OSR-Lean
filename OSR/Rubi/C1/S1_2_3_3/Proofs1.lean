@@ -30,7 +30,6 @@ public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
-public import OSRTest.Calculus
 public import OSR.Toolkit.DefinedCondition
 public import OSR.Toolkit.HalfPower
 public import OSR.Toolkit.PowerSplit

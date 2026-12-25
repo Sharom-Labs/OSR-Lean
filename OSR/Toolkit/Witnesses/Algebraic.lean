@@ -1,6 +1,5 @@
 module
 
-public import OSR.Export
 public import OSR.FractionalPower.HalfPowers
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.FractionalPower.QuadraticToolkit

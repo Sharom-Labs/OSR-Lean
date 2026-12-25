@@ -30,7 +30,6 @@ public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.Provenance
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.Syntax
-public import OSRTest.Calculus
 public import OSR.Toolkit.AffineSubstitution
 public import OSR.Toolkit.HalfPower
 public import OSR.Toolkit.PowerSplit

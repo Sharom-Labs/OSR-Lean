@@ -18,13 +18,8 @@ public import Mathlib.Basic.Real.Sign
 public import Mathlib.NumberTheory.DiophantineApproximation.Basic
 public import Mathlib.RingTheory.UniqueFactorizationDomain.Finsupp
 public import Mathlib.Topology.Order.LowerUpperTopology
-public import OSR.Export
-public import OSR.FractionalPower.QuadraticToolkit
 public import OSR.IntegrationNum1.Provenance
-public import OSR.IntegrationRec172
-public import OSR.RecLin
 public import OSR.Toolkit.TrinomialSupport
-public import OSR.TrinomialPrimitive
 
 @[expose] public section
 noncomputable section
@@ -1750,7 +1745,7 @@ def denominator : Expr := .app2 .mul (.app2 .mul (.var "b") (.var "f")) (increme
 end
 
 section
-open OSR OSR.Calculus OSR.IntegrationNum1 OSR.IntegrationNum1 OSR.IntegrationNum1 OSR.IntegrationRec172 OSR.IntegrationFindings Filter Topology
+open OSR OSR.Calculus OSR.IntegrationNum1 OSR.IntegrationNum1 OSR.IntegrationNum1 OSR.IntegrationFindings Filter Topology
 
 abbrev Helpers.integration_x : Expr := .var "x"
 

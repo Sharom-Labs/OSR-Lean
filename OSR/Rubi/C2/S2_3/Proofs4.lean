@@ -30,7 +30,6 @@ public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ReductionExponent
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
-public import OSRTest.Calculus
 public import OSR.Rubi.C2.S2_3.RuleLemmas
 
 @[expose] public section

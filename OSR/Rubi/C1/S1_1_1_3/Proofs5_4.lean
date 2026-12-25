@@ -21,7 +21,6 @@ public import OSR.Toolkit.ComplexSquareRoots
 public import OSR.Toolkit.General
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.TrigonometricValues
-public import OSRTest.Calculus
 
 @[expose] public section
 noncomputable section

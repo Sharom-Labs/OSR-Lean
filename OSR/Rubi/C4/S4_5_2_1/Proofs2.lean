@@ -28,7 +28,6 @@ public import OSR.Toolkit.TrigReduction
 public import OSR.Toolkit.Trigonometric
 public import OSR.Toolkit.TrigonometricValues
 public import OSR.Toolkit.WeakerConditions
-public import OSRTest.Calculus
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.CosecantReduction

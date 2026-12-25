@@ -12,7 +12,6 @@ public import OSR.Toolkit.CarriedIntegrand
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.PowerSuccSubstitution
 public import OSR.Toolkit.ReductionFormula
-public import OSRTest.Calculus
 
 @[expose] public section
 noncomputable section

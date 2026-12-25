@@ -31,7 +31,6 @@ public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.InverseHyperbolic
 public import OSR.Toolkit.InverseHyperbolicTangent
 public import OSR.Toolkit.Statements
-public import OSRTest.Calculus
 
 @[expose] public section
 noncomputable section

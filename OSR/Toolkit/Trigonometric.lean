@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Mathlib.Topology.Order.LowerUpperTopology
+public import OSR.RecLin
 public import OSR.Toolkit.General
 
 @[expose] public section

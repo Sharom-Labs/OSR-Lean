@@ -34,7 +34,6 @@ public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.InverseSine
 public import OSR.Toolkit.Statements
-public import OSRTest.Calculus
 public import OSR.Rubi.C5.S5_1_4.RuleLemmas
 public import OSR.FractionalPower.ComplexArccosh
 public import OSR.Toolkit.ExcludedPoints

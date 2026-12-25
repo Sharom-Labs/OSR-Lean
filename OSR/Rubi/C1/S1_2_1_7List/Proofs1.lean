@@ -20,7 +20,6 @@ public import OSR.Rule
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.General
 public import OSR.Toolkit.IntegerLiterals
-public import OSRTest.Calculus
 
 @[expose] public section
 noncomputable section

@@ -30,7 +30,6 @@ public import OSR.Toolkit.ReductionScale
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.TrinomialProducts
 public import OSR.Toolkit.WeakerConditions
-public import OSRTest.Calculus
 public import OSR.Toolkit.DefinedCondition
 public import OSR.Toolkit.PowerSplit
 

@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Tactic
 public import OSR.Rubi.C1.S1_2_2_7.Stated
 public import OSR.Rubi.Stated.Common
 public import OSR.Toolkit.DefinedCondition

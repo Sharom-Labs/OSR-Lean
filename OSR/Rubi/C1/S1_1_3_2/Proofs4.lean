@@ -24,7 +24,6 @@ public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.PowerSuccSubstitution
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.WeakerConditions
-public import OSRTest.Calculus
 public import OSR.Toolkit.SubstitutionRange
 
 @[expose] public section

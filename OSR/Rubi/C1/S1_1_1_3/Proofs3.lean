@@ -21,7 +21,6 @@ public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.WeakerConditions
-public import OSRTest.Calculus
 public import OSR.Toolkit.RealRule
 
 @[expose] public section

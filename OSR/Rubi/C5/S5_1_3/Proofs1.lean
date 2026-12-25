@@ -34,7 +34,6 @@ public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.InverseSine
 public import OSR.Toolkit.InverseTrigonometric
 public import OSR.Toolkit.Statements
-public import OSRTest.Calculus
 public import OSR.Toolkit.RealRule
 public import OSR.Toolkit.WeightedPower
 

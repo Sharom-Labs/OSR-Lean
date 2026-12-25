@@ -24,7 +24,6 @@ public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.TrinomialProducts
-public import OSRTest.Calculus
 public import OSR.Toolkit.ReciprocalSubstitution
 public import OSR.Toolkit.AffineSubstitution
 public import OSR.Toolkit.HalfPower

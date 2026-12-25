@@ -32,7 +32,6 @@ public import OSR.Toolkit.IntegerPowers
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
-public import OSRTest.Calculus
 
 @[expose] public section
 noncomputable section

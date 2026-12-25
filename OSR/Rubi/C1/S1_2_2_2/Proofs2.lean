@@ -28,7 +28,6 @@ public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.Statements
 public import OSR.Toolkit.TrinomialProducts
-public import OSRTest.Calculus
 public import OSR.Toolkit.DefinedCondition
 
 @[expose] public section

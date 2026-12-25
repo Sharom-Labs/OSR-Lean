@@ -14,7 +14,6 @@ public import OSR.Rubi.Stated.Common
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.General
 public import OSR.Toolkit.TrinomialProducts
-public import OSRTest.Calculus
 
 @[expose] public section
 noncomputable section
