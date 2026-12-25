@@ -34,11 +34,7 @@ def rule17 : CRule where
   independent := ["a", "b", "j", "n", "m"]
   conditions := [.eq (.var "m") (.app2 .add (.app2 .mul (.var "j") (.pow (.int 2) (.int (-1)))) (.app2 .mul (.int (-1)) (.int 1))),
     .ne (.var "n") (.var "j"),
-    .ne (.var "m") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "j") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "n") (.int 0)]
+    .ne (.var "b") (.int 0)]
   priority := 19074
   description := "RUBI 1.1.4.2 #17"
   provenance := Toolkit.Statements.Helpers.integrationRec194_migrated "rubi:1 Algebraic functions/1.1 Binomial products/1.1.4 Improper/1.1.4.2 (c x)^m (a x^j+b x^n)^p:17" "1 Algebraic functions/1.1 Binomial products/1.1.4 Improper/1.1.4.2 (c x)^m (a x^j+b x^n)^p.m#17"
