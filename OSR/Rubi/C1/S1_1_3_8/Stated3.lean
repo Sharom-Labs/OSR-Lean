@@ -204,21 +204,16 @@ def rule22 : CRule where
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.pow (.app2 .mul (.var "c") (.var "x")) (.app2 .mul (.int 1) (.pow (.head ⟨"rubi1", "Denominator"⟩ (.args [(.var "m")])) (.int (-1))))) (.int (-1)))))]
   independent := ["c", "m", "a", "b", "n", "p"]
   conditions := [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args []),
-    .int (.var "n"),
-    .gt (.int 0) (.var "n"),
     .rat (.var "m"),
-    .nint (.var "m"),
     .ne (.var "c") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args [(.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args []))])) (.int 0)]
+    .or (.int (.var "n")) (.gt (.var "c") (.int 0)),
+    .defined (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args []))]
   priority := 201403
   description := "RUBI 1.1.3.8 #27"
   provenance := migratedList "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.8 P(x) (c x)^m (a+b x^n)^p:27" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.8 P(x) (c x)^m (a+b x^n)^p.m#27"
 
 /-- The heads `rule22` uses, with their registered meanings. -/
-noncomputable def rule22.heads : List OSR.HeadSem := [OSR.Heads.polyQ, OSR.Heads.coefficient, OSR.Heads.exponent, OSR.Heads.denominator]
+noncomputable def rule22.heads : List OSR.HeadSem := [OSR.Heads.polyQ, OSR.Heads.exponent, OSR.Heads.denominator]
 
 /-- RUBI 1.1.3.8 #28 -/
 def rule23 : CRule where

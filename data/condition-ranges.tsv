@@ -7055,3 +7055,9 @@ integration.rubi_1_1_3_8_r28	*	-	-	sufficient
 integration.rubi_1_2_3_6_r25	all	EqQ[n2, Multiply[2, n]]; Defined[Expon[Pq, x]]	-	-	The formula needs only that the function is a polynomial with a degree. RUBI's tests only choose between rules.
 integration.rubi_1_2_3_6_r25	added	Defined[Expon[Pq, x]]	has no value	has no value	
 integration.rubi_1_2_3_6_r25	*	-	-	sufficient	
+integration.rubi_1_1_3_8_r27	all	RationalQ[m]; NeQ[c, 0]; Or[IntegerQ[n], GtQ[c, 0]]; Defined[Expon[Pq, x]]	-	-	The formula needs only that the function is a polynomial with a degree, a rational m (for the root), and an integer n or a positive c. RUBI's tests only choose between rules.
+integration.rubi_1_1_3_8_r27	added	Defined[Expon[Pq, x]]	has no value	has no value	
+integration.rubi_1_1_3_8_r27	*	-	sufficient	sufficient	
+integration.rubi_1_2_3_6_r24	all	EqQ[n2, Multiply[2, n]]; RationalQ[m]; NeQ[d, 0]; Or[IntegerQ[n], GtQ[d, 0]]; Defined[Expon[Pq, x]]	-	-	The formula needs only that the function is a polynomial with a degree, a rational m (for the root), and an integer n or a positive d. RUBI's tests only choose between rules.
+integration.rubi_1_2_3_6_r24	added	Defined[Expon[Pq, x]]	has no value	has no value	
+integration.rubi_1_2_3_6_r24	*	-	sufficient	sufficient	
