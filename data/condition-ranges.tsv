@@ -6963,3 +6963,12 @@ integration.rubi_7_3_6_r56	*	-	sufficient	sufficient
 integration.rubi_7_3_3_exp_r56	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
 integration.rubi_7_3_3_exp_r56	all	EqQ[Add[c, Multiply[a, d]], 0]; Or[IntegerQ[n], GtQ[c, 0]]	-	-	RUBI's tests only choose between rules. The formula holds for every m and p. The formula takes a power of a constant with the exponent n out of the integral; that needs an integer n or a positive constant. Where the integrand has a value, c is not 0. The power of 1/x in the new integral is that of x where x^m has a value.
 integration.rubi_7_3_3_exp_r56	*	-	sufficient	sufficient	
+integration.rubi_4_1_6_r7	GtQ[Add[a, Sqrt[Add[Power[b, 2], Power[c, 2]]]], 0]	Defined[Atan2[b, c]]	-	-	RUBI's test only chooses between rules. What the result needs is that Atan2[b, c] has a value. Over ℝ it always has one, because b^2 + c^2 ≠ 0. Over ℂ it has none on its branch cuts: where b^2 + c^2 or (b + i c)/√(b^2 + c^2) is in (-∞, 0]. For real b and c ≠ 0 it has a value.
+integration.rubi_4_1_6_r7	added	Defined[Atan2[b, c]]	-	has no value	
+integration.rubi_4_1_6_r7	follows	Defined[Atan2[b, c]]	yes	-	b^2 + c^2 ≠ 0 is one of RUBI's tests.
+integration.rubi_4_1_6_r11	GtQ[Add[a, Sqrt[Add[Power[b, 2], Power[c, 2]]]], 0]	Defined[Atan2[b, c]]	-	-	RUBI's test only chooses between rules. What the result needs is that Atan2[b, c] has a value. Over ℝ it always has one, because b^2 + c^2 ≠ 0. Over ℂ it has none on its branch cuts: where b^2 + c^2 or (b + i c)/√(b^2 + c^2) is in (-∞, 0]. For real b and c ≠ 0 it has a value.
+integration.rubi_4_1_6_r11	added	Defined[Atan2[b, c]]	-	has no value	
+integration.rubi_4_1_6_r11	follows	Defined[Atan2[b, c]]	yes	-	b^2 + c^2 ≠ 0 is one of RUBI's tests.
+integration.rubi_4_1_5_r7	+	Defined[Atan2[a, b]]	-	-	RUBI has no such test. The result contains Atan2[a, b]. Over ℝ it always has a value, because a^2 + b^2 > 0. Over ℂ it has none on its branch cut, where (a + i b)/√(a^2 + b^2) is in (-∞, 0). For real a and b ≠ 0 it has a value.
+integration.rubi_4_1_5_r7	added	Defined[Atan2[a, b]]	-	has no value	
+integration.rubi_4_1_5_r7	follows	Defined[Atan2[a, b]]	yes	-	a^2 + b^2 > 0 is one of RUBI's tests.
