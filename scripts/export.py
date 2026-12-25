@@ -105,7 +105,7 @@ def restore() -> bool:
         return True
     print(f"export: {len(missing)} modules have no compiled files in .lake/build "
           f"({missing[0]}, ...): restoring or building them", flush=True)
-    return subprocess.run(["lake", "-q", "build", "OSR", "OSRExport"], cwd=ROOT,
+    return subprocess.run(["lake", "-q", "build", *(missing if len(missing) < 500 else ["OSR", "OSRExport"])], cwd=ROOT,
                           env={**os.environ, "LAKE_RESTORE_ARTIFACTS": "true"}).returncode == 0
 
 
