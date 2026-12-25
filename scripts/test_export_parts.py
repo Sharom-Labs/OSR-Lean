@@ -210,6 +210,35 @@ def check_other_store() -> None:
     say("another store: a full export, and the usual store is as it was")
 
 
+STALE = """
+import sys
+sys.path.insert(0, "scripts")
+import export_parts
+plan = export_parts.Plan(export_parts.Store(export_parts.STORE, False))
+stale = set(plan.stale())
+if not stale:
+    stale |= set(plan.cases())
+print(len(stale), len(set(plan.keys) - {"names"}))
+"""
+
+
+def check_everything_stale() -> None:
+    """Another toolchain or manifest makes every part stale, whatever it was made from."""
+    if must(run(sys.executable, "-c", STALE), "the plan").split()[0] != "0":
+        sys.exit("FAILED: parts are stale although nothing changed")
+    for name in ("lean-toolchain", "lake-manifest.json", "lakefile.toml"):
+        file = COPY / name
+        good = file.read_bytes()
+        file.unlink()  # the copy may share its data with the original
+        file.write_bytes(good + b"\n")
+        stale, parts = must(run(sys.executable, "-c", STALE), "the plan").split()
+        file.write_bytes(good)
+        # The keys of the conformance cases are made only when the other parts are up to date.
+        if stale != parts or int(parts) < 2 * len(SECTIONS) + 2:
+            sys.exit(f"FAILED: after a change of {name}, {stale} of {parts} parts are stale")
+    say("another toolchain, manifest, or lakefile: every part is stale")
+
+
 def check_comparison() -> None:
     """`--compare` accepts the good parts, and finds a stored part that is wrong although its key and its hash fit."""
     must(export("reused", "--compare"), "--compare")
@@ -270,6 +299,7 @@ def main(argv: list[str]) -> int:
     say("built")
     must(export("full", "--full"), "the first export")
     compare("nothing changed", set())
+    check_everything_stale()
     check_other_store()
     check_comparison()
     check_validation()
@@ -280,7 +310,7 @@ def main(argv: list[str]) -> int:
     edit(proofs, "antiderivRecHoldsF_self (by decide)", "id (antiderivRecHoldsF_self (by decide))")
     edit(proofs, "\npublic import ", "\npublic import Mathlib.Combinatorics.Pigeonhole\npublic import ")
     build()
-    compare("a proof changed", {f"status/{six}"})
+    compare("a proof changed, and imports a module of Mathlib that nothing imported", {f"status/{six}"})
 
     four = "OSR.Rubi.C1.S1_4_1.Stated3"
     edit("OSR/Rubi/C1/S1_4_1/Stated3.lean", '[.ne (.var "c") (.int 0),', '[.ne (.var "c") (.int 0),\n    .ne (.var "c") (.int 5),')
