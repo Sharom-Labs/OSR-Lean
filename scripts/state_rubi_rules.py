@@ -317,6 +317,12 @@ _LN_BINOMIAL = "Multiply[c, Power[Add[d, Multiply[e, Power[x, n]]], p]]"
 _LN_SQUARE = "Add[f, Multiply[g, Power[x, 2]]]"
 # Reduction formulas and other rules whose integrand has the cut: the arguments of its logarithms -> the rules.
 _LN_BODIES = [
+    (["Add[f, Multiply[g, Power[x, 2]]]"], [
+        f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:156",
+        f"rubi:{_7_3}7.3.4 u (a+b arctanh(c x))^p:136"]),
+    (["Add[f, Multiply[g, Power[x, 2]]]", "Multiply[Multiply[-1, Power[c, 2]], Power[x, 2]]"], [
+        f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:157",
+        f"rubi:{_7_3}7.3.4 u (a+b arctanh(c x))^p:137"]),
     ([_CXN], ["rubi:3 Logarithms/3.1.1 (a+b log(c x^n))^p:3",
               *(f"rubi:3 Logarithms/3.1.2 (d x)^m (a+b log(c x^n))^p:{n}" for n in (1, 3, 4, 5, 6)),
               *(f"rubi:{_3_1}:{n}" for n in (2, 5, 10, 11, 12, 13, 22)), f"rubi@{RELEASE}:{_3_1}.m:7",
@@ -361,6 +367,19 @@ _LN_BODIES = [
         "rubi:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.5 u (a+b arcsinh(c x))^n:15",
         f"rubi@{RELEASE}:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.5 u (a+b arcsinh(c x))^n.m:21",
         "rubi:7 Inverse hyperbolic functions/7.2 Inverse hyperbolic cosine/7.2.5 u (a+b arccosh(c x))^n:17"]),
+    (["Add[f, Multiply[g, x]]"], [
+        f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:136",
+        f"rubi:{_7_3}7.3.4 u (a+b arctanh(c x))^p:116"]),
+    (["Add[f, Multiply[g, Power[x, 2]]]"], [
+        f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:154",
+        f"rubi:{_7_3}7.3.4 u (a+b arctanh(c x))^p:134",
+        f"rubi@{RELEASE}:{_7_3}7.3.4 u (a+b arctanh(c x))^p.m:147",
+        f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:162",
+        f"rubi:{_7_3}7.3.4 u (a+b arctanh(c x))^p:142",
+        f"rubi@{RELEASE}:{_7_3}7.3.4 u (a+b arctanh(c x))^p.m:155",
+        f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:164",
+        f"rubi:{_7_3}7.3.4 u (a+b arctanh(c x))^p:144",
+        f"rubi@{RELEASE}:{_7_3}7.3.4 u (a+b arctanh(c x))^p.m:161"]),
     (["Add[f, Multiply[g, x]]"], [f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:135",
                                   f"rubi:{_7_3}7.3.4 u (a+b arctanh(c x))^p:115",
                                   f"rubi@{RELEASE}:{_7_3}7.3.4 u (a+b arctanh(c x))^p.m:127"]),
@@ -667,7 +686,37 @@ _W_LN = ("the result contains the logarithm of ProductLog[a x^n], which is not c
 _516 = "5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine"
 _TWO_LINEAR = ("Multiply[2, c, Add[d, Multiply[e, x]], "
                "Power[Multiply[Add[Multiply[c, d], Multiply[ImaginaryI, e]], Add[1, Multiply[-1, ImaginaryI, c, x]]], -1]]")
+_LOG_RESULT = ("a logarithm in the result has a value over ℂ where its argument is a negative real number, but it is not "
+               "continuous there, although the integrand has a value there.")
+# Logarithms in results with arctanh and arccoth: arguments -> the rules.
+_LOG_RESULT_CUTS = [
+    (["Add[a, Multiply[b, Atanh[Power[Multiply[c, x], -1]]]]", "Add[a, Multiply[b, Atanh[Multiply[c, x]]]]"], [
+        f"rubi@{RELEASE}:{_7_3}7.3.4 u (a+b arctanh(c x))^p.m:137"]),
+    (["Multiply[2, Power[Add[1, Multiply[Multiply[e, x], Power[d, -1]]], -1]]"], [
+        f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:10",
+        f"rubi:{_7_3}7.3.3 (d+e x)^m (a+b arctanh(c x^n))^p:2"]),
+    (["Add[2, Multiply[Multiply[-1, 2], Power[Add[1, Multiply[Multiply[e, x], Power[d, -1]]], -1]]]"], [
+        f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:23",
+        f"rubi:{_7_3}7.3.4 u (a+b arctanh(c x))^p:3",
+        f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:24"]),
+    (["Multiply[Multiply[Multiply[2, c], Add[d, Multiply[e, x]]], Power[Multiply[Add[Multiply[c, d], e], Add[1, Multiply[c, x]]], -1]]"], [
+        f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:11",
+        f"rubi:{_7_3}7.3.3 (d+e x)^m (a+b arctanh(c x^n))^p:3"]),
+    (["Multiply[2, Power[Add[1, Multiply[c, x]], -1]]", "Multiply[Multiply[Multiply[2, c], Add[d, Multiply[e, x]]], Power[Multiply[Add[Multiply[c, d], e], Add[1, Multiply[c, x]]], -1]]"], [
+        f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:12",
+        f"rubi:{_7_3}7.3.3 (d+e x)^m (a+b arctanh(c x^n))^p:4"]),
+    (["Add[d, Multiply[e, x]]"], [
+        f"rubi@{RELEASE}:{_7_3}7.3.3 (d+e x)^m (a+b arctanh(c x^n))^p.m:13",
+        f"rubi:{_7_3}7.3.3 (d+e x)^m (a+b arctanh(c x^n))^p:13",
+        f"rubi@{RELEASE}:{_7_3}7.3.3 (d+e x)^m (a+b arctanh(c x^n))^p.m:14",
+        f"rubi:{_7_3}7.3.3 (d+e x)^m (a+b arctanh(c x^n))^p:14"]),
+    (["Multiply[k[a, b, c], Add[a, Multiply[b, Atanh[Multiply[c, x]]]]]"], [
+        f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:33"]),
+    (["Multiply[k[a, b, c], Add[a, Multiply[b, Atanh[Power[Multiply[c, x], -1]]]]]"], [
+        f"rubi:{_7_3}7.3.1 u (a+b arctanh(c x^n))^p:34"]),
+]
 BRANCH_CUTS = {
+    **{rule: ([], cuts, _LOG_RESULT) for cuts, rules in _LOG_RESULT_CUTS for rule in rules},
     **{f"rubi:{_1131}:{n}": ([], _cubic("s[b, a]", "r[b, a]", g), _CUBIC, _NO_ROOT) for n, g in ((57, ""), (58, "-1, "))},
     **{f"rubi:{_1137}:{n}": ([], _cubic("s[d, c]", f"Multiply[s[d, c], Multiply[Add[1, {_signed(g, 'Rt[3, 2]')}], d, Power[c, -1]]]", h),
                              _CUBIC, _NO_ROOT) for n, g, h in ((38, "-1, ", ""), (40, "", "-1, "))},
@@ -1968,7 +2017,10 @@ _INVERSE_VARIABLE = "The new integral has a power of 1/x, so the result has no v
 _NEW_DENOMINATOR = "The new integral divides by this term, so the result has no value at its zeros, although the integrand can have one."
 _ROOT_TRINOMIAL = "RUBI's new integral has the denominator Sqrt[a + b x + c x^2]; at a double root of a + b x + c x^2 it has no value, although the integrand is 0 there."
 _ROOT_BINOMIAL = "RUBI's new integral has the denominator Sqrt[a + c x^2]; if a = 0, it has no value at x = 0, although the integrand is 0 there."
+_QUOTIENT = "RUBI's substitution is a quotient with this denominator; at its zeros it has no value, although the integrand has one."
 EXCLUDED_POINTS = {
+    "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.2 P(x) Q(x)^p:7": (["Add[Multiply[A, Add[n, Multiply[-1, 1]]], Multiply[-1, B, Power[x, n]]]"], _QUOTIENT),
+    "rubi:1 Algebraic functions/1.3 Miscellaneous/1.3.2 P(x) Q(x)^p:8": (["Add[Multiply[A, Add[m, Multiply[-1, n], 1]], Multiply[B, Add[m, 1], Power[x, n]]]"], _QUOTIENT),
     "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m:96": (["Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]]"], _ROOT_TRINOMIAL),
     "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m:97": (["Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]]"], _ROOT_TRINOMIAL),
     "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p:156": (["Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]]"], _ROOT_TRINOMIAL),
@@ -4245,6 +4297,10 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
                 naturals = [["IGtQ", *t[1:]] for c in si.parse_full_form(conditions)[1:] for t in stated
                             if c[0] == "IGtQ" and divides and t[0] == "GtQ" and t[1] == c[1]
                             and ["IntegerQ", t[1]] in stated]
+                # Denominator[m] has a meaning only for a rational m: a test that the row states again stays.
+                fractions = [t for t in stated if t[0] == "RationalQ" and "Denominator" in result
+                             and any(c[0] in ("FractionQ", "RationalQ") and (t[1] in c[1:] or f"Denominator[{ff(t[1])}]" in result)
+                                     for c in si.parse_full_form(conditions)[1:])]
                 # The degree in PolyQ[Px, x, 2] is a test like the others: the row states what is needed of it.
                 kinds = [c[:3] for c in kinds]
                 bound -= {n for c in kinds for n in re.findall(r"\b[A-Za-z]\w*\b", ff(c[1]))}
@@ -4270,8 +4326,9 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
                 if numbers := sorted(bound & tested - known):
                     free.append(["FreeQ", ["List", *numbers], "x"])
                 again = {f"{h}[{', '.join(map(ff, c[1:k]))}]" for c in naturals for h, k in (("IntegerQ", 2), ("GtQ", 3))}
+                again |= set(map(ff, fractions))
                 added = [t for t in added if t not in again]
-                conditions = ff(["List", *free, *shapes, *kinds, *naturals])
+                conditions = ff(["List", *free, *shapes, *kinds, *naturals, *fractions])
                 result = ff(without_conditions(si.parse_full_form(result)))
         elif test in conditions or test in result:
             new = new[0] if len(new) == 1 else f"And[{', '.join(new)}]" if new else "True"
@@ -4355,6 +4412,8 @@ def open_math(t) -> dict:
         return om("notin", open_math(t[1][1]), integers)
     if h == "IntegerQ":
         return om("in", args[0], integers)
+    if h == "RationalQ":
+        return om("in", args[0], {**integers, "name": "Q"})
     if h == "Defined":
         return om("defined", args[0])
     if h == "D":

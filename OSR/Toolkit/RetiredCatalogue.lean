@@ -135,6 +135,8 @@ public import OSR.Rubi.C7.S7_2_5.Proofs10
 public import OSR.Rubi.C7.S7_3_3List.Proofs
 public import OSR.Rubi.C7.S7_3_4.Proofs2
 public import OSR.Rubi.C7.S7_3_4.Proofs6
+public import OSR.Rubi.C7.S7_3_4.Proofs24
+public import OSR.Rubi.C7.S7_3_4.Proofs30
 public import OSR.Rubi.C7.S7_3_6.Proofs2
 public import OSR.Rubi.C7.S7_3_6.Stated4
 public import OSR.Rubi.C7.S7_3_6.Proofs4
@@ -3986,14 +3988,17 @@ def evidence0 : List integrationLp37_Evidence := [
       (.complex, ``Rubi.S7_2_5.rule1_source_v2fractional_complex)],
     findings := ["real: On the real source domain u = arcosh(ct) is differentiable and c·d + e·cosh(u) = c(d + et) is nonzero at the substitution point."]},
   { id := "integration.source_7_3_4_r128",
-    proofs := [(.real, ``Rubi.S7_3_4.rule140_source_real)],
+    proofs := [(.real, ``Rubi.S7_3_4.rule140_source_v2fractional_real),
+      (.complex, ``Rubi.S7_3_4.rule140_source_v2fractional_complex)],
     findings := ["real: The source domain ensures both logarithms in the artanh half-log difference have positive arguments. The denominator is shared by the integrand and both residuals."]},
   { id := "integration.source_7_3_4_r21",
-    proofs := [],
-    findings := ["vacuous: the original guard imposes d ≤ 0 and the real domain of artanh requires −1 < ct < 1, so 1 − (ct)² is strictly positive. The source divides by the square root of d(1 − (ct)²), which is undefined or zero."]},
+    proofs := [(.real, ``Rubi.S7_3_4.rule27_source_v2fractional_real),
+      (.complex, ``Rubi.S7_3_4.rule27_source_v2fractional_complex)],
+    findings := ["real: The original guard d ≤ 0 left no point of the real domain of artanh. The statement does not have that guard any more, and holds for d > 0."]},
   { id := "integration.source_7_3_4_r87",
-    proofs := [],
-    findings := ["vacuous: the original guard imposes d ≤ 0 and the real domain of artanh requires −1 < ct < 1, so 1 − (ct)² is strictly positive. The source divides by the square root of d(1 − (ct)²), which is undefined or zero."]},
+    proofs := [(.real, ``Rubi.S7_3_4.rule95_source_v2fractional_real),
+      (.complex, ``Rubi.S7_3_4.rule95_source_v2fractional_complex)],
+    findings := ["real: The original guard d ≤ 0 left no point of the real domain of artanh. The statement does not have that guard any more, and holds for d > 0."]},
   { id := "integration.source_7_3_7_r25",
     proofs := [(.real, ``Rubi.S7_3_7.rule27_source_v2fractional_real)],
     findings := ["real: The real artanh domain and (c−d)²=1 force the residual denominator to be nonzero. The exponentiated formula for tanh supplies the derivative identity."]},

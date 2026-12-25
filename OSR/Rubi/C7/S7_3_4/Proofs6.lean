@@ -44,22 +44,6 @@ theorem lp37InverseLog_halfLogDifference (x : ℝ) (lo : -1 < x) (hi : x < 1) :
     Real.log_div (by linarith : 1 + x ≠ 0) (by linarith : 1 - x ≠ 0)]
   ring
 
-/-- Decompose artanh into two real logarithms within its open real domain. -/
-theorem rule140_source_real : rule140_source.Holds .real := by
-  apply Toolkit.pointwise rule140_source.body (rule140_source.integrals[0]!).2
-    (rule140_source.integrals[1]!).2 (Toolkit.firstCoeff rule140_source.result)
-    (Toolkit.secondCoeff rule140_source.result) (by decide) (by decide)
-  intro env _ w hw
-  have bound : -1 < env "a" * w ∧ env "a" * w < 1 := by
-    simpa [eval, Interp.real] using hw.1.2
-  have hp : 0 < 1 + env "a" * w := by linarith [bound.1]
-  have hm : 0 < 1 - env "a" * w := by linarith [bound.2]
-  have eq := lp37InverseLog_halfLogDifference (env "a" * w) bound.1 bound.2
-  simp only [sub_eq_add_neg] at eq hm
-  norm_num [rule140_source, Toolkit.firstCoeff, Toolkit.secondCoeff, Defined, eval, Interp.real,
-    Toolkit.intValue_real_neg_one, hp, hm, eq] at hw ⊢
-  (repeat' apply And.intro) <;> first | (solve_by_elim (maxDepth := 6) [And.left, And.right]) | ring
-
 end
 
 section
@@ -72,79 +56,12 @@ section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_two
 open OSR OSR.Calculus Filter Topology
 
-theorem rule141_real : rule141.Holds .real := by
-  change AntiderivRecHolds Interp.real "x" rule141.conditions rule141.body rule141.result rule141.integrals
-  intro env _ t source
-  refine ⟨?_,fun Φ slopes => ⟨?_,?_⟩⟩
-  · intro j hj
-    simp only [rule141,List.mem_cons,List.not_mem_nil,or_false] at hj
-    rcases hj with rfl | rfl <;> filter_upwards [source] with z h
-    all_goals norm_num [rule141,Defined,eval,Interp.real] at h ⊢
-    all_goals (repeat' apply And.intro) <;> first | tauto | (have b := h; grind)
-  · apply Eventually.of_forall
-    intro w
-    norm_num [rule141,Defined,eval,recEnv,Interp.real]
-  · have s₁ := slopes (rule141.integrals[0]!) (by simp [rule141])
-    have s₂ := slopes (rule141.integrals[1]!) (by simp [rule141])
-    have h := source.self_of_nhds
-    norm_num [rule141,Defined,eval,recEnv,Interp.real] at s₁ s₂ h ⊢
-    apply ((s₁.const_mul (1/2:ℝ)).add (s₂.const_mul (1/2:ℝ)).neg).congr_deriv
-    rw [Toolkit.artanh_eq_half_log_difference _ (by tauto) (by tauto)]
-    ring
-
 end
 
 section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_two
 open OSR OSR.Calculus Filter Topology
 set_option linter.unusedSimpArgs false
-
-theorem rule147_real : rule147.Holds .real := by
-  change AntiderivRecHolds Interp.real "x" rule147.conditions rule147.body rule147.result rule147.integrals
-  intro env gs t source
-  have point (z:ℝ) (h:Defined Interp.real (Function.update env "x" z) rule147.body) :
-      env "c" ≠ 0 ∧ z ≠ 0 ∧ 1 + -((env "c")^2*z^2) ≠ 0 ∧
-      HasDerivAt (fun y : ℝ => Real.artanh (y⁻¹*(env "c")⁻¹)) (env "c"/(1 + -((env "c")^2*z^2))) z := by
-    norm_num [rule147,Defined,eval,Interp.real] at h
-    have hc : env "c"≠0 := by tauto
-    have hz : z≠0 := by tauto
-    have line : HasDerivAt (fun y:ℝ => env "c"*y) (env "c") z := by simpa using (hasDerivAt_id' z).const_mul (env "c")
-    have ct := mul_ne_zero hc hz
-    have lo : -1 < (env "c"*z)⁻¹ := by rw [mul_inv_rev];tauto
-    have hi : (env "c"*z)⁻¹ < 1 := by rw [mul_inv_rev];tauto
-    have h := Toolkit.lp43HyperKernels_coth_deriv line ct lo hi
-    have denEq : 1-(env "c"*z)^2=1 + -((env "c")^2*z^2) := by ring
-    simp only [mul_inv_rev,denEq] at h
-    exact ⟨hc,hz,h.1,h.2⟩
-  obtain ⟨hc,ht,den,angle⟩ := point t source.self_of_nhds
-  have gp (z:ℝ) (hz:Defined Interp.real (Function.update env "x" z) rule147.body) : 0<env "f"+env "g"*z^2 := by
-    norm_num [rule147,Defined,eval,Interp.real] at hz;tauto
-  refine ⟨?_,fun Φ slopes => ⟨?_,?_⟩⟩
-  · intro j hj
-    filter_upwards [source] with z h
-    obtain ⟨_,hz,dz,_⟩ := point z h
-    have lz := (gp z h).ne'
-    simp only [rule147, List.mem_cons,List.not_mem_nil,or_false] at hj
-    rcases hj with rfl | rfl <;> norm_num [rule147,Defined,eval,Interp.real,hz,lz,dz] at h ⊢ <;> grind
-  · filter_upwards [source] with z h
-    obtain ⟨_,hz,dz,_⟩ := point z h
-    norm_num [rule147,Defined,eval,Interp.real,recEnv,hz,dz] at h ⊢; grind
-  · have s1 := slopes _ (show rule147.integrals[0]! ∈ rule147.integrals by simp [rule147])
-    have s2 := slopes _ (show rule147.integrals[1]! ∈ rule147.integrals by simp [rule147])
-    norm_num [rule147,Defined,eval,Interp.real,recEnv] at s1 s2 ⊢
-    have l0 := (gp t source.self_of_nhds).ne'
-    have lg := ((Real.hasDerivAt_log l0).comp t (((hasDerivAt_pow 2 t).const_mul (env "g")).const_add (env "f")))
-    have aSlope := (angle.const_mul (env "b")).const_add (env "a")
-    have lSlope := (lg.const_mul (env "e")).const_add (env "d")
-    have ans := ((((hasDerivAt_id' t).mul lSlope).mul aSlope).add (s1.const_mul (2*env "e"*env "g")).neg).add (s2.const_mul (-env "b"*env "c"))
-    convert ans using 1
-    · funext y
-      dsimp [Function.comp]; ring
-    · dsimp only [Pi.mul_apply,Function.comp_apply,id_eq]
-      simp only [pow_one,div_eq_mul_inv]
-      generalize Real.artanh (t⁻¹*(env "c")⁻¹) = A
-      generalize Real.log (env "f"+env "g"*t^2) = B
-      field_simp [l0,den]; ring
 
 end
 
@@ -338,105 +255,14 @@ set_option linter.unreachableTactic false
 set_option linter.unnecessarySeqFocus false
 open OSR OSR.Calculus Filter Topology
 
-theorem rule146_listRule134_real : rule146_listRule134.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" rule146_listRule134.conditions rule146_listRule134.body rule146_listRule134.result rule146_listRule134.integrals
-  intro env hc t hF
-  have i2 : intValue? (2 : ℝ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
-  have im1 : intValue? (-1 : ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
-  have hBody : ∀ w, Defined Interp.real (Function.update env "x" w) rule146_listRule134.body →
-      0 < env "f" + env "g" * w ^ 2 ∧ (-1 < env "c" * w ∧ env "c" * w < 1) := by
-    intro w h
-    simp [rule146_listRule134, Defined, eval, Interp.real, i2] at h
-    first | exact h | tauto | (trace_state; sorry)
-  obtain ⟨hP, hd1, hd2⟩ := hBody t hF.self_of_nhds
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule146_listRule134, List.mem_cons, List.not_mem_nil, or_false] at hi
-    rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    · have hb := hBody w hw
-      have hPw : env "f" + env "g" * w ^ 2 ≠ 0 := ne_of_gt hb.1
-      have hDw' : (1 - (env "c" * w) ^ 2) ≠ 0 := (by nlinarith [hb.2.1, hb.2.2])
-      simp [Defined, eval, Interp.real, i2, im1, hb.1, hPw]
-      first | done | tauto | (intro h0; apply hDw'; linear_combination h0) | (refine ⟨?_, ?_⟩ <;> first | tauto | (intro h0; apply hDw'; linear_combination h0)) | (trace_state; sorry)
-  · filter_upwards [hF] with w hw
-    have hb := hBody w hw
-    simp [rule146_listRule134, Defined, eval, recEnv, Interp.real, i2, hb.1]
-    first | done | tauto | (trace_state; sorry)
-  · simp only [rule146_listRule134, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
-    obtain ⟨hΦ1, hΦ2⟩ := hΦ
-    have hΦ1' : HasDerivAt (Φ "I1") (t ^ 2 * (env "a" + env "b" * Real.artanh (env "c" * t)) * (env "f" + env "g" * t ^ 2)⁻¹) t := by
-      convert hΦ1 using 1; simp [eval, Interp.real, i2, im1]
-    have hΦ2' : HasDerivAt (Φ "I2") (t * (env "d" + env "e" * Real.log (env "f" + env "g" * t ^ 2)) * (1 - (env "c" * t) ^ 2)⁻¹) t := by
-      convert hΦ2 using 1; simp [eval, Interp.real, i2, im1]; first | ring1 | (left; ring1) | (congr 1; ring1) | (trace_state; sorry)
-    have hfun : (fun w => eval Interp.real (recEnv env (rule146_listRule134.integrals.map (·.1)) Φ "x" w) rule146_listRule134.result) =
-        fun w => w * (env "d" + env "e" * Real.log (env "f" + env "g" * w ^ 2)) * (env "a" + env "b" * Real.artanh (env "c" * w)) + -1 * 2 * env "e" * env "g" * Φ "I1" w + -1 * env "b" * env "c" * Φ "I2" w := by
-      funext w; simp [rule146_listRule134, eval, recEnv, Interp.real, i2]
-    have hEF : eval Interp.real (Function.update env "x" t) rule146_listRule134.body = (env "d" + env "e" * Real.log (env "f" + env "g" * t ^ 2)) * (env "a" + env "b" * Real.artanh (env "c" * t)) := by
-      simp [rule146_listRule134, eval, Interp.real, i2]
-    rw [hfun, hEF]
-    have hPd : HasDerivAt (fun w => env "f" + env "g" * w ^ 2) (env "g" * (2 * t)) t := by
-      simpa using ((hasDerivAt_pow 2 t).const_mul (env "g")).const_add (env "f")
-    have hL := ((hPd.log (ne_of_gt hP)).const_mul (env "e")).const_add (env "d")
-    have hcx : HasDerivAt (fun w => env "c" * w) (env "c") t := by
-      simpa using (hasDerivAt_id t).const_mul (env "c")
-    have hM := (((Toolkit.hasDerivAt_artanh_of_mem hd1 hd2).comp t hcx).const_mul (env "b")).const_add (env "a")
-    refine ((((hasDerivAt_id t).mul hL).mul hM).add (hΦ1'.const_mul _) |>.add (hΦ2'.const_mul _)).congr_deriv ?_
-    simp only [id, Function.comp_def, Pi.mul_apply]
-    have hPt : env "f" + env "g" * t ^ 2 ≠ 0 := ne_of_gt hP
-    have hDt' : (1 - (env "c" * t) ^ 2) ≠ 0 := (by nlinarith [hd1, hd2])
-    generalize Real.artanh (env "c" * t) = AT
-    generalize Real.log (env "f" + env "g" * t ^ 2) = LG
-    field_simp
-    ring
+end
 
-theorem rule146_listRule154Section7_3_1_real : rule146_listRule154Section7_3_1.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" rule146_listRule154Section7_3_1.conditions rule146_listRule154Section7_3_1.body rule146_listRule154Section7_3_1.result rule146_listRule154Section7_3_1.integrals
-  intro env hc t hF
-  have i2 : intValue? (2 : ℝ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
-  have im1 : intValue? (-1 : ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
-  have hBody : ∀ w, Defined Interp.real (Function.update env "x" w) rule146_listRule154Section7_3_1.body →
-      0 < env "f" + env "g" * w ^ 2 ∧ (-1 < env "c" * w ∧ env "c" * w < 1) := by
-    intro w h
-    simp [rule146_listRule154Section7_3_1, Defined, eval, Interp.real, i2] at h
-    first | exact h | tauto | (trace_state; sorry)
-  obtain ⟨hP, hd1, hd2⟩ := hBody t hF.self_of_nhds
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule146_listRule154Section7_3_1, List.mem_cons, List.not_mem_nil, or_false] at hi
-    rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    · have hb := hBody w hw
-      have hPw : env "f" + env "g" * w ^ 2 ≠ 0 := ne_of_gt hb.1
-      have hDw' : (1 - (env "c" * w) ^ 2) ≠ 0 := (by nlinarith [hb.2.1, hb.2.2])
-      simp [Defined, eval, Interp.real, i2, im1, hb.1, hPw]
-      first | done | tauto | (intro h0; apply hDw'; linear_combination h0) | (refine ⟨?_, ?_⟩ <;> first | tauto | (intro h0; apply hDw'; linear_combination h0)) | (trace_state; sorry)
-  · filter_upwards [hF] with w hw
-    have hb := hBody w hw
-    simp [rule146_listRule154Section7_3_1, Defined, eval, recEnv, Interp.real, i2, hb.1]
-    first | done | tauto | (trace_state; sorry)
-  · simp only [rule146_listRule154Section7_3_1, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
-    obtain ⟨hΦ1, hΦ2⟩ := hΦ
-    have hΦ1' : HasDerivAt (Φ "I1") (t ^ 2 * (env "a" + env "b" * Real.artanh (env "c" * t)) * (env "f" + env "g" * t ^ 2)⁻¹) t := by
-      convert hΦ1 using 1; simp [eval, Interp.real, i2, im1]
-    have hΦ2' : HasDerivAt (Φ "I2") (t * (env "d" + env "e" * Real.log (env "f" + env "g" * t ^ 2)) * (1 - (env "c" * t) ^ 2)⁻¹) t := by
-      convert hΦ2 using 1; simp [eval, Interp.real, i2, im1]; first | ring1 | (left; ring1) | (congr 1; ring1) | (trace_state; sorry)
-    have hfun : (fun w => eval Interp.real (recEnv env (rule146_listRule154Section7_3_1.integrals.map (·.1)) Φ "x" w) rule146_listRule154Section7_3_1.result) =
-        fun w => w * (env "d" + env "e" * Real.log (env "f" + env "g" * w ^ 2)) * (env "a" + env "b" * Real.artanh (env "c" * w)) + -1 * 2 * env "e" * env "g" * Φ "I1" w + -1 * env "b" * env "c" * Φ "I2" w := by
-      funext w; simp [rule146_listRule154Section7_3_1, eval, recEnv, Interp.real, i2]
-    have hEF : eval Interp.real (Function.update env "x" t) rule146_listRule154Section7_3_1.body = (env "d" + env "e" * Real.log (env "f" + env "g" * t ^ 2)) * (env "a" + env "b" * Real.artanh (env "c" * t)) := by
-      simp [rule146_listRule154Section7_3_1, eval, Interp.real, i2]
-    rw [hfun, hEF]
-    have hPd : HasDerivAt (fun w => env "f" + env "g" * w ^ 2) (env "g" * (2 * t)) t := by
-      simpa using ((hasDerivAt_pow 2 t).const_mul (env "g")).const_add (env "f")
-    have hL := ((hPd.log (ne_of_gt hP)).const_mul (env "e")).const_add (env "d")
-    have hcx : HasDerivAt (fun w => env "c" * w) (env "c") t := by
-      simpa using (hasDerivAt_id t).const_mul (env "c")
-    have hM := (((Toolkit.hasDerivAt_artanh_of_mem hd1 hd2).comp t hcx).const_mul (env "b")).const_add (env "a")
-    refine ((((hasDerivAt_id t).mul hL).mul hM).add (hΦ1'.const_mul _) |>.add (hΦ2'.const_mul _)).congr_deriv ?_
-    simp only [id, Function.comp_def, Pi.mul_apply]
-    have hPt : env "f" + env "g" * t ^ 2 ≠ 0 := ne_of_gt hP
-    have hDt' : (1 - (env "c" * t) ^ 2) ≠ 0 := (by nlinarith [hd1, hd2])
-    generalize Real.artanh (env "c" * t) = AT
-    generalize Real.log (env "f" + env "g" * t ^ 2) = LG
-    field_simp
-    ring
+section
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+set_option linter.unnecessarySeqFocus false
+open OSR OSR.Calculus Filter Topology
 
 end
 
@@ -447,60 +273,6 @@ set_option linter.unreachableTactic false
 set_option linter.unnecessarySeqFocus false
 open OSR OSR.Calculus Filter Topology
 
-theorem rule142_listRule130_real : rule142_listRule130.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" rule142_listRule130.conditions rule142_listRule130.body rule142_listRule130.result rule142_listRule130.integrals
-  intro env hc t hF
-  rcases hk_m : intValue? (env "m") with _ | k_m
-  · exfalso; have h := hF.self_of_nhds; simp [rule142_listRule130, Defined, eval, Interp.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_m] at h
-  rcases hk_n : intValue? (env "n") with _ | k_n
-  · exfalso; have h := hF.self_of_nhds; simp [rule142_listRule130, Defined, eval, Interp.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_m, hk_n] at h
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule142_listRule130, List.mem_cons, List.not_mem_nil, or_false] at hi
-    rcases hi with rfl | rfl <;> filter_upwards [hF] with w hw <;>
-      simp [rule142_listRule130, Defined, eval, Interp.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_m, hk_n] at hw ⊢ <;>
-      repeat' (first | assumption | linarith | (constructor; done) | constructor | tauto | (trace_state; sorry))
-  · exact Eventually.of_forall fun w => by simp [rule142_listRule130, Defined, eval, recEnv, Interp.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_m, hk_n]
-  · simp only [rule142_listRule130, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
-    obtain ⟨h1, h2⟩ := hΦ
-    have hb := hF.self_of_nhds
-    simp [rule142_listRule130, Defined, eval, Interp.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_m, hk_n] at hb
-    have hfun : (fun w => eval Interp.real (recEnv env (rule142_listRule130.integrals.map (·.1)) Φ "x" w) rule142_listRule130.result) =
-        fun w => eval Interp.real env (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) * Φ "I1" w + eval Interp.real env (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1)))) * Φ "I2" w := by
-      funext w; simp [rule142_listRule130, eval, recEnv, Interp.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_m, hk_n]
-    rw [hfun]
-    refine ((h1.const_mul _).add (h2.const_mul _)).congr_deriv ?_
-    simp [rule142_listRule130, eval, Interp.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_m, hk_n]
-    rw [Toolkit.artanh_eq_half_log_sub_half_log]
-    · ring_nf
-    all_goals (first | tauto | linarith | (trace_state; sorry))
-
-theorem rule142_listRule150Section7_3_1_real : rule142_listRule150Section7_3_1.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" rule142_listRule150Section7_3_1.conditions rule142_listRule150Section7_3_1.body rule142_listRule150Section7_3_1.result rule142_listRule150Section7_3_1.integrals
-  intro env hc t hF
-  rcases hk_m : intValue? (env "m") with _ | k_m
-  · exfalso; have h := hF.self_of_nhds; simp [rule142_listRule150Section7_3_1, Defined, eval, Interp.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_m] at h
-  rcases hk_n : intValue? (env "n") with _ | k_n
-  · exfalso; have h := hF.self_of_nhds; simp [rule142_listRule150Section7_3_1, Defined, eval, Interp.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_m, hk_n] at h
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule142_listRule150Section7_3_1, List.mem_cons, List.not_mem_nil, or_false] at hi
-    rcases hi with rfl | rfl <;> filter_upwards [hF] with w hw <;>
-      simp [rule142_listRule150Section7_3_1, Defined, eval, Interp.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_m, hk_n] at hw ⊢ <;>
-      repeat' (first | assumption | linarith | (constructor; done) | constructor | tauto | (trace_state; sorry))
-  · exact Eventually.of_forall fun w => by simp [rule142_listRule150Section7_3_1, Defined, eval, recEnv, Interp.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_m, hk_n]
-  · simp only [rule142_listRule150Section7_3_1, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
-    obtain ⟨h1, h2⟩ := hΦ
-    have hb := hF.self_of_nhds
-    simp [rule142_listRule150Section7_3_1, Defined, eval, Interp.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_m, hk_n] at hb
-    have hfun : (fun w => eval Interp.real (recEnv env (rule142_listRule150Section7_3_1.integrals.map (·.1)) Φ "x" w) rule142_listRule150Section7_3_1.result) =
-        fun w => eval Interp.real env (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))) * Φ "I1" w + eval Interp.real env (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1)))) * Φ "I2" w := by
-      funext w; simp [rule142_listRule150Section7_3_1, eval, recEnv, Interp.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_m, hk_n]
-    rw [hfun]
-    refine ((h1.const_mul _).add (h2.const_mul _)).congr_deriv ?_
-    simp [rule142_listRule150Section7_3_1, eval, Interp.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_m, hk_n]
-    rw [Toolkit.artanh_eq_half_log_sub_half_log]
-    · ring_nf
-    all_goals (first | tauto | linarith | (trace_state; sorry))
-
 end
 
 section
@@ -509,195 +281,6 @@ set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 set_option linter.unnecessarySeqFocus false
 open OSR OSR.Calculus Filter Topology
-
-theorem rule148_listRule136_real : rule148_listRule136.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" rule148_listRule136.conditions rule148_listRule136.body rule148_listRule136.result rule148_listRule136.integrals
-  intro env hc t hF
-  have i2 : intValue? (2 : ℝ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
-  have im1 : intValue? (-1 : ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
-  have hg : env "g" = -(env "c" ^ 2 * env "f") := by
-    have h := hc (.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "f")) (.var "g")) (.int 0)) (by simp [rule148_listRule136])
-    simp [Cond.Holds, Defined, eval, Interp.real, i2] at h
-    linear_combination h
-  -- the facts at a point where the integrand is defined
-  have hpt : ∀ w, Defined Interp.real (Function.update env "x" w) rule148_listRule136.body →
-      0 < env "f" ∧ -1 < env "c" * w ∧ env "c" * w < 1 ∧ w ≠ 0 := by
-    intro w hw
-    simp [rule148_listRule136, Defined, eval, Interp.real, i2, im1] at hw
-    first | (obtain ⟨⟨hA, hB, hC⟩, hD⟩ := hw; refine ⟨?_, hB, hC, hD⟩) | (trace_state; sorry)
-    rw [hg] at hA
-    have h1 : 0 < 1 - env "c" ^ 2 * w ^ 2 := by nlinarith
-    have : 0 < env "f" * (1 - env "c" ^ 2 * w ^ 2) := by linarith
-    exact pos_of_mul_pos_left this h1.le
-  have hlog : ∀ w, 0 < env "f" → -1 < env "c" * w → env "c" * w < 1 →
-      Real.log (env "f" + env "g" * w ^ 2) = Real.log (env "f") + Real.log (1 - env "c" * w) + Real.log (1 + env "c" * w) := by
-    intro w hf h1 h2
-    rw [show env "f" + env "g" * w ^ 2 = env "f" * ((1 - env "c" * w) * (1 + env "c" * w)) by rw [hg]; ring,
-      Real.log_mul hf.ne' (by nlinarith), Real.log_mul (by linarith) (by linarith)]
-    ring
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule148_listRule136, List.mem_cons, List.not_mem_nil, or_false] at hi
-    obtain ⟨hf, h1, h2, h0⟩ := hpt t hF.self_of_nhds
-    filter_upwards [hF] with w hw
-    obtain ⟨hf, h1, h2, h0⟩ := hpt w hw
-    rcases hi with hi | hi | hi <;> subst hi <;> simp [rule148_listRule136, Defined, eval, Interp.real, i2, im1] <;>
-      first | (refine ⟨⟨?_, ?_⟩, ?_⟩ <;> first | assumption | linarith) | (refine ⟨?_, ?_⟩ <;> first | assumption | linarith) | (constructor <;> first | assumption | linarith) | linarith | assumption | (trace_state; sorry)
-  · filter_upwards [hF] with w hw
-    obtain ⟨hf, h1, h2, h0⟩ := hpt w hw
-    simp [rule148_listRule136, Defined, eval, recEnv, Interp.real, i2, im1]
-    first | (refine ⟨⟨?_, ?_⟩, ?_⟩ <;> first | assumption | linarith | (rw [hg]; nlinarith [mul_pos hf (mul_pos (sub_pos.2 h2) (by linarith : (0:ℝ) < 1 + env "c" * w))])) | (refine ⟨?_, ?_, ?_⟩ <;> first | assumption | linarith | (rw [hg]; nlinarith [mul_pos hf (mul_pos (sub_pos.2 h2) (by linarith : (0:ℝ) < 1 + env "c" * w))])) | (trace_state; sorry)
-  · simp only [rule148_listRule136, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
-    obtain ⟨hΦ1, hΦ2, hΦ3⟩ := hΦ
-    obtain ⟨hf, h1, h2, h0⟩ := hpt t hF.self_of_nhds
-    have hev : (fun w => eval Interp.real (recEnv env (rule148_listRule136.integrals.map (·.1)) Φ "x" w) rule148_listRule136.result) =ᶠ[𝓝 t]
-        fun w => Real.log (env "f") * Φ "I1" w - 1 / 2 * Φ "I2" w + 1 / 2 * Φ "I3" w := by
-      filter_upwards [hF] with w hw
-      obtain ⟨hf', h1', h2', h0'⟩ := hpt w hw
-      simp [rule148_listRule136, eval, recEnv, Interp.real, i2, im1]
-      first | (rw [hlog w hf' h1' h2']; ring_nf) | (trace_state; sorry)
-    refine HasDerivAt.congr_of_eventuallyEq ?_ hev
-    refine ((((hΦ1.const_mul (Real.log (env "f"))).sub (hΦ2.const_mul (1 / 2))).add (hΦ3.const_mul (1 / 2)))).congr_deriv ?_
-    simp [rule148_listRule136, eval, Interp.real, i2, im1]
-    first | (rw [hlog t hf h1 h2, Toolkit.artanh_eq_half_log_sub_half_log _ h1 h2]; ring_nf)
-
-theorem rule148_listRule156Section7_3_1_real : rule148_listRule156Section7_3_1.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" rule148_listRule156Section7_3_1.conditions rule148_listRule156Section7_3_1.body rule148_listRule156Section7_3_1.result rule148_listRule156Section7_3_1.integrals
-  intro env hc t hF
-  have i2 : intValue? (2 : ℝ) = some 2 := (intValue?_eq _ _).2 (by norm_num)
-  have im1 : intValue? (-1 : ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
-  have hg : env "g" = -(env "c" ^ 2 * env "f") := by
-    have h := hc (.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "f")) (.var "g")) (.int 0)) (by simp [rule148_listRule156Section7_3_1])
-    simp [Cond.Holds, Defined, eval, Interp.real, i2] at h
-    linear_combination h
-  -- the facts at a point where the integrand is defined
-  have hpt : ∀ w, Defined Interp.real (Function.update env "x" w) rule148_listRule156Section7_3_1.body →
-      0 < env "f" ∧ -1 < env "c" * w ∧ env "c" * w < 1 ∧ w ≠ 0 := by
-    intro w hw
-    simp [rule148_listRule156Section7_3_1, Defined, eval, Interp.real, i2, im1] at hw
-    first | (obtain ⟨⟨hA, hB, hC⟩, hD⟩ := hw; refine ⟨?_, hB, hC, hD⟩) | (trace_state; sorry)
-    rw [hg] at hA
-    have h1 : 0 < 1 - env "c" ^ 2 * w ^ 2 := by nlinarith
-    have : 0 < env "f" * (1 - env "c" ^ 2 * w ^ 2) := by linarith
-    exact pos_of_mul_pos_left this h1.le
-  have hlog : ∀ w, 0 < env "f" → -1 < env "c" * w → env "c" * w < 1 →
-      Real.log (env "f" + env "g" * w ^ 2) = Real.log (env "f") + Real.log (1 - env "c" * w) + Real.log (1 + env "c" * w) := by
-    intro w hf h1 h2
-    rw [show env "f" + env "g" * w ^ 2 = env "f" * ((1 - env "c" * w) * (1 + env "c" * w)) by rw [hg]; ring,
-      Real.log_mul hf.ne' (by nlinarith), Real.log_mul (by linarith) (by linarith)]
-    ring
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule148_listRule156Section7_3_1, List.mem_cons, List.not_mem_nil, or_false] at hi
-    obtain ⟨hf, h1, h2, h0⟩ := hpt t hF.self_of_nhds
-    filter_upwards [hF] with w hw
-    obtain ⟨hf, h1, h2, h0⟩ := hpt w hw
-    rcases hi with hi | hi | hi <;> subst hi <;> simp [rule148_listRule156Section7_3_1, Defined, eval, Interp.real, i2, im1] <;>
-      first | (refine ⟨⟨?_, ?_⟩, ?_⟩ <;> first | assumption | linarith) | (refine ⟨?_, ?_⟩ <;> first | assumption | linarith) | (constructor <;> first | assumption | linarith) | linarith | assumption | (trace_state; sorry)
-  · filter_upwards [hF] with w hw
-    obtain ⟨hf, h1, h2, h0⟩ := hpt w hw
-    simp [rule148_listRule156Section7_3_1, Defined, eval, recEnv, Interp.real, i2, im1]
-    first | (refine ⟨⟨?_, ?_⟩, ?_⟩ <;> first | assumption | linarith | (rw [hg]; nlinarith [mul_pos hf (mul_pos (sub_pos.2 h2) (by linarith : (0:ℝ) < 1 + env "c" * w))])) | (refine ⟨?_, ?_, ?_⟩ <;> first | assumption | linarith | (rw [hg]; nlinarith [mul_pos hf (mul_pos (sub_pos.2 h2) (by linarith : (0:ℝ) < 1 + env "c" * w))])) | (trace_state; sorry)
-  · simp only [rule148_listRule156Section7_3_1, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
-    obtain ⟨hΦ1, hΦ2, hΦ3⟩ := hΦ
-    obtain ⟨hf, h1, h2, h0⟩ := hpt t hF.self_of_nhds
-    have hev : (fun w => eval Interp.real (recEnv env (rule148_listRule156Section7_3_1.integrals.map (·.1)) Φ "x" w) rule148_listRule156Section7_3_1.result) =ᶠ[𝓝 t]
-        fun w => Real.log (env "f") * Φ "I1" w - 1 / 2 * Φ "I2" w + 1 / 2 * Φ "I3" w := by
-      filter_upwards [hF] with w hw
-      obtain ⟨hf', h1', h2', h0'⟩ := hpt w hw
-      simp [rule148_listRule156Section7_3_1, eval, recEnv, Interp.real, i2, im1]
-      first | (rw [hlog w hf' h1' h2']; ring_nf) | (trace_state; sorry)
-    refine HasDerivAt.congr_of_eventuallyEq ?_ hev
-    refine ((((hΦ1.const_mul (Real.log (env "f"))).sub (hΦ2.const_mul (1 / 2))).add (hΦ3.const_mul (1 / 2)))).congr_deriv ?_
-    simp [rule148_listRule156Section7_3_1, eval, Interp.real, i2, im1]
-    first | (rw [hlog t hf h1 h2, Toolkit.artanh_eq_half_log_sub_half_log _ h1 h2]; ring_nf)
-
-end
-
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
-open OSR OSR.Calculus Filter Topology
-
-theorem rule151_listRule159Section7_3_1_real : rule151_listRule159Section7_3_1.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" rule151_listRule159Section7_3_1.conditions rule151_listRule159Section7_3_1.body rule151_listRule159Section7_3_1.result rule151_listRule159Section7_3_1.integrals
-  intro env hc t hF
-  have im1 : intValue? (-1 : ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
-  have i2 : intValue? (2 : ℝ) = some (2) := (intValue?_eq _ _).2 (by norm_num)
-  have hF0 := hF.self_of_nhds
-  simp [rule151_listRule159Section7_3_1, Defined, eval, Interp.real, i2, im1, Cond.Holds] at hc hF0
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule151_listRule159Section7_3_1, List.mem_cons, List.not_mem_nil, or_false] at hi
-    rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rule151_listRule159Section7_3_1, Defined, eval, Interp.real, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
-  · exact Eventually.of_forall fun w => by
-      simp [rule151_listRule159Section7_3_1, Defined, eval, recEnv, Interp.real, i2, im1] <;> first | tauto | (trace_state; sorry)
-  · simp only [rule151_listRule159Section7_3_1, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
-    obtain ⟨hΦ1, hΦ2⟩ := hΦ
-    simp [rule151_listRule159Section7_3_1, eval, recEnv, Interp.real, i2, im1] at hΦ1 hΦ2 ⊢
-    refine HasDerivAt.congr_deriv (by
-      first
-        | exact (hΦ1.const_mul _).add (hΦ2.const_mul _)
-        | exact (hΦ1.const_mul _).add ((hΦ2.const_mul _).neg)
-        | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)
-        | exact (hΦ1.const_mul _).sub (hΦ2.const_mul _)
-        | exact (hΦ1.mul_const _).add (hΦ2.mul_const _)
-        | (trace_state; sorry)) ?_
-    first
-      | ring1
-      | ((try casesm* _ ∧ _); field_simp <;> ring1)
-      | (simp only [Real.cot_eq_cos_div_sin, Real.tan_eq_sin_div_cos, div_eq_zero_iff, not_or] at *; (try casesm* _ ∧ _); field_simp <;> ring1)
-      | (rw [Real.sin_add (env "c")] <;> ring1)
-      | (rw [Real.cos_add (env "c")] <;> ring1)
-      | ((try obtain ⟨h1, h2⟩ := hF0); field_simp <;> ring1)
-      | ((try obtain ⟨h1, h2⟩ := hF0); field_simp
-         first
-           | linear_combination (mul_inv_cancel₀ hc)
-           | linear_combination (mul_inv_cancel₀ hc.1)
-           | linear_combination (mul_inv_cancel₀ hc.2)
-           | linear_combination (mul_inv_cancel₀ hc.2.1)
-           | linear_combination (mul_inv_cancel₀ hc.2.2))
-      | (trace_state; sorry)
-
-theorem rule151_listRule139_real : rule151_listRule139.Holds .real := by
-  show AntiderivRecHolds Interp.real "x" rule151_listRule139.conditions rule151_listRule139.body rule151_listRule139.result rule151_listRule139.integrals
-  intro env hc t hF
-  have im1 : intValue? (-1 : ℝ) = some (-1) := (intValue?_eq _ _).2 (by norm_num)
-  have i2 : intValue? (2 : ℝ) = some (2) := (intValue?_eq _ _).2 (by norm_num)
-  have hF0 := hF.self_of_nhds
-  simp [rule151_listRule139, Defined, eval, Interp.real, i2, im1, Cond.Holds] at hc hF0
-  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
-  · simp only [rule151_listRule139, List.mem_cons, List.not_mem_nil, or_false] at hi
-    rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rule151_listRule139, Defined, eval, Interp.real, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
-  · exact Eventually.of_forall fun w => by
-      simp [rule151_listRule139, Defined, eval, recEnv, Interp.real, i2, im1] <;> first | tauto | (trace_state; sorry)
-  · simp only [rule151_listRule139, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
-    obtain ⟨hΦ1, hΦ2⟩ := hΦ
-    simp [rule151_listRule139, eval, recEnv, Interp.real, i2, im1] at hΦ1 hΦ2 ⊢
-    refine HasDerivAt.congr_deriv (by
-      first
-        | exact (hΦ1.const_mul _).add (hΦ2.const_mul _)
-        | exact (hΦ1.const_mul _).add ((hΦ2.const_mul _).neg)
-        | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)
-        | exact (hΦ1.const_mul _).sub (hΦ2.const_mul _)
-        | exact (hΦ1.mul_const _).add (hΦ2.mul_const _)
-        | (trace_state; sorry)) ?_
-    first
-      | ring1
-      | ((try casesm* _ ∧ _); field_simp <;> ring1)
-      | (simp only [Real.cot_eq_cos_div_sin, Real.tan_eq_sin_div_cos, div_eq_zero_iff, not_or] at *; (try casesm* _ ∧ _); field_simp <;> ring1)
-      | (rw [Real.sin_add (env "c")] <;> ring1)
-      | (rw [Real.cos_add (env "c")] <;> ring1)
-      | ((try obtain ⟨h1, h2⟩ := hF0); field_simp <;> ring1)
-      | ((try obtain ⟨h1, h2⟩ := hF0); field_simp
-         first
-           | linear_combination (mul_inv_cancel₀ hc)
-           | linear_combination (mul_inv_cancel₀ hc.1)
-           | linear_combination (mul_inv_cancel₀ hc.2)
-           | linear_combination (mul_inv_cancel₀ hc.2.1)
-           | linear_combination (mul_inv_cancel₀ hc.2.2))
-      | (trace_state; sorry)
 
 end
 
@@ -718,8 +301,9 @@ set_option linter.unnecessarySeqFocus false
 open OSR OSR.Calculus Filter Topology
 
 /-- counterexample: at c = 1, f = -2, g = 2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 2, but the integrand of the second integral in the result is not defined at x = 2 (Lean theorem rubi734r137_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
-theorem rule149_listRule137_counterexample_real : ¬ rule149_listRule137.Holds .real := by
-  show ¬ AntiderivRecHolds Interp.real "x" rule149_listRule137.conditions rule149_listRule137.body rule149_listRule137.result rule149_listRule137.integrals
+theorem rule149_listRule137_v2_counterexample_real : ¬ CRule.HoldsX rule149_listRule137.heads rule149_listRule137 .real := by
+  refine fun h => (?_ : ¬ AntiderivRecHolds Interp.real "x" rule149_listRule137.conditions rule149_listRule137.body rule149_listRule137.result rule149_listRule137.integrals)
+    (h.2 Ext.none (by simp [Ext.Admits, rule149_listRule137.heads]))
   have ivm12 : intValue? (-12 : ℝ) = some (-12) := (intValue?_eq _ _).2 (by norm_num)
   have ivm11 : intValue? (-11 : ℝ) = some (-11) := (intValue?_eq _ _).2 (by norm_num)
   have ivm10 : intValue? (-10 : ℝ) = some (-10) := (intValue?_eq _ _).2 (by norm_num)
@@ -757,8 +341,9 @@ theorem rule149_listRule137_counterexample_real : ¬ rule149_listRule137.Holds .
   · simp [rule149_listRule137, Defined, eval, Interp.real, ivm12, ivm11, ivm10, ivm9, ivm8, ivm7, ivm6, ivm5, ivm4, ivm3, ivm2, ivm1, iv0, iv1, iv2, iv3, iv4, iv5, iv6, iv7, iv8, iv9, iv10, iv11, iv12]  <;> (try first | positivity | (norm_num; done) | (intro h; nlinarith) | (refine ⟨by positivity, ?_⟩; norm_num; done) | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_add_two_pi]; exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne')) | ((rw [← Real.sin_add_two_pi]; exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (simp only [OSR.Fn.csc, OSR.Fn.sec, one_div, ne_eq, inv_eq_zero, inv_nonneg, inv_pos, Real.sin_neg, Real.cos_neg, neg_eq_zero, neg_nonneg, neg_neg, Left.neg_neg_iff, Left.neg_pos_iff]; first | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne') | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).ne') | (exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | (exact (Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three, Real.pi_lt_d2], by linarith [Real.pi_gt_three, Real.pi_lt_d2]⟩).le) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne) | (exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_sub_two_pi]; exact (Real.sin_neg_of_neg_of_neg_pi_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le)) | (exact (Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le) | ((rw [← Real.sin_add_two_pi]; exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).ne')) | ((rw [← Real.sin_add_two_pi]; exact (Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_gt_three, Real.pi_lt_d2]) (by linarith [Real.pi_gt_three, Real.pi_lt_d2])).le))) | (first | exact ⟨(-12), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-11), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-10), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-9), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-8), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-7), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-6), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-5), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-4), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-3), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-2), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-1), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(0), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(1), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(2), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(3), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(4), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(5), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(6), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(7), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(8), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(9), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(10), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(11), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(12), (intValue?_eq _ _).2 (by norm_num)⟩) | (constructor <;> (first | exact ⟨(-12), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-11), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-10), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-9), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-8), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-7), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-6), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-5), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-4), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-3), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-2), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(-1), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(0), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(1), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(2), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(3), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(4), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(5), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(6), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(7), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(8), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(9), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(10), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(11), (intValue?_eq _ _).2 (by norm_num)⟩ | exact ⟨(12), (intValue?_eq _ _).2 (by norm_num)⟩)) | (grind) | norm_num | (refine ⟨by positivity, ?_⟩; norm_num))
 
 /-- counterexample: at c = 1, f = -2, g = 2 and the other metavariables 0 the conditions hold and the integrand is defined near x = 2, but the integrand of the second integral in the result is not defined at x = 2 (Lean theorem rubi731r157_counterexample_real). RUBI excludes this case by its rule order or by evaluation; the v1 rule, stated on its own, needs a condition that this migration does not add. -/
-theorem rule149_listRule157Section7_3_1_counterexample_real : ¬ rule149_listRule157Section7_3_1.Holds .real := by
-  show ¬ AntiderivRecHolds Interp.real "x" rule149_listRule157Section7_3_1.conditions rule149_listRule157Section7_3_1.body rule149_listRule157Section7_3_1.result rule149_listRule157Section7_3_1.integrals
+theorem rule149_listRule157Section7_3_1_v2_counterexample_real : ¬ CRule.HoldsX rule149_listRule157Section7_3_1.heads rule149_listRule157Section7_3_1 .real := by
+  refine fun h => (?_ : ¬ AntiderivRecHolds Interp.real "x" rule149_listRule157Section7_3_1.conditions rule149_listRule157Section7_3_1.body rule149_listRule157Section7_3_1.result rule149_listRule157Section7_3_1.integrals)
+    (h.2 Ext.none (by simp [Ext.Admits, rule149_listRule157Section7_3_1.heads]))
   have ivm12 : intValue? (-12 : ℝ) = some (-12) := (intValue?_eq _ _).2 (by norm_num)
   have ivm11 : intValue? (-11 : ℝ) = some (-11) := (intValue?_eq _ _).2 (by norm_num)
   have ivm10 : intValue? (-10 : ℝ) = some (-10) := (intValue?_eq _ _).2 (by norm_num)
@@ -959,53 +544,9 @@ theorem rubi731r150_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P
   rw [hlc, hld, hle]
   ring
 
-theorem rule142_listRule150Section7_3_1_fractional_real : rule142_listRule150Section7_3_1.HoldsF .real :=
-  rubi731r150_holdsF Interp.real PowerExt.real PowerCalc.real InvCalc.real InvValues.real
-    LogCalc.real
-
 end
 
 end OSR.Rubi.S7_3_4
 
 /-! ## Rules proved by a record with the same or weaker conditions -/
-
-theorem OSR.Rubi.S7_3_4.rule128_listRule136Section7_3_1_real : OSR.Rubi.S7_3_4.rule128_listRule136Section7_3_1.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S7_3_4.rule128_listRule136Section7_3_1_nondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.var "d")) (.app2 .add (.var "p") (.int 1))) (.int 0))]
-    (by simp [OSR.Rubi.S7_3_4.rule128_listRule136Section7_3_1, OSR.Rubi.S7_3_4.rule128_listRule136Section7_3_1_nondegenerate]) (by
-      intro env h
-      have h0 := h (.int (.var "p")) (by simp [OSR.Rubi.S7_3_4.rule128_listRule136Section7_3_1])
-      have h1 := h (.gt (.var "p") (.int 0)) (by simp [OSR.Rubi.S7_3_4.rule128_listRule136Section7_3_1])
-      have h2 := h (.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0)) (by simp [OSR.Rubi.S7_3_4.rule128_listRule136Section7_3_1])
-      have h3 := h (.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.pow (.var "f") (.int 2))) (.app2 .mul (.int (-1)) (.pow (.var "g") (.int 2)))) (.int 0)) (by simp [OSR.Rubi.S7_3_4.rule128_listRule136Section7_3_1])
-      have h4 := h (.ne (.var "b") (.int 0)) (by simp [OSR.Rubi.S7_3_4.rule128_listRule136Section7_3_1])
-      have h5 := h (.ne (.var "c") (.int 0)) (by simp [OSR.Rubi.S7_3_4.rule128_listRule136Section7_3_1])
-      have h6 := h (.ne (.var "d") (.int 0)) (by simp [OSR.Rubi.S7_3_4.rule128_listRule136Section7_3_1])
-      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0 h1 h2 h3 h4 h5 h6 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S7_3_4.rule128_listRule136Section7_3_1_nondegenerate_real
-
-theorem OSR.Rubi.S7_3_4.rule128_listRule116_real : OSR.Rubi.S7_3_4.rule128_listRule116.Holds .real :=
-  OSR.Calculus.CRule.Holds.real_of (r := OSR.Rubi.S7_3_4.rule128_listRule136Section7_3_1_nondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.var "d")) (.app2 .add (.var "p") (.int 1))) (.int 0))]
-    (by simp [OSR.Rubi.S7_3_4.rule128_listRule116, OSR.Rubi.S7_3_4.rule128_listRule136Section7_3_1_nondegenerate]) (by
-      intro env h
-      have h0 := h (.int (.var "p")) (by simp [OSR.Rubi.S7_3_4.rule128_listRule116])
-      have h1 := h (.gt (.var "p") (.int 0)) (by simp [OSR.Rubi.S7_3_4.rule128_listRule116])
-      have h2 := h (.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0)) (by simp [OSR.Rubi.S7_3_4.rule128_listRule116])
-      have h3 := h (.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.pow (.var "f") (.int 2))) (.app2 .mul (.int (-1)) (.pow (.var "g") (.int 2)))) (.int 0)) (by simp [OSR.Rubi.S7_3_4.rule128_listRule116])
-      have h4 := h (.ne (.var "b") (.int 0)) (by simp [OSR.Rubi.S7_3_4.rule128_listRule116])
-      have h5 := h (.ne (.var "c") (.int 0)) (by simp [OSR.Rubi.S7_3_4.rule128_listRule116])
-      have h6 := h (.ne (.var "d") (.int 0)) (by simp [OSR.Rubi.S7_3_4.rule128_listRule116])
-      norm_num [OSR.Cond.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, OSR.Interp.real] at h0 h1 h2 h3 h4 h5 h6 ⊢ <;>
-        (repeat' apply And.intro) <;> first
-        | assumption
-        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
-        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
-        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
-        | grind)
-    OSR.Rubi.S7_3_4.rule128_listRule136Section7_3_1_nondegenerate_real
 
