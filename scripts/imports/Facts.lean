@@ -128,8 +128,8 @@ def needsOf (env : Environment) (i : ModuleIdx) (constants : Array ConstantInfo)
   -- as `Aesop.BuiltinRules` for `And`.  One of them matters if the file uses its syntax: `scripts/fix_imports.py`
   -- looks for its words in the text.
   let mut doubtful := #[]
-  let bystanders := used.fold (init := ({} : Std.HashSet ModuleIdx)) fun s c =>
-    s.insertMany (attributed[c]?.getD #[])
+  -- (The declaration can be a simp lemma that led to nothing, so no proof has to name it.)
+  let bystanders := attributed.fold (init := ({} : Std.HashSet ModuleIdx)) fun s _ js => s.insertMany js
   for use in getExtraModUses env i do
     if let some j := env.getModuleIdx? use.module then
       let need := { module := j, kind := { pub := use.isExported, comptime := use.isMeta } }

@@ -159,7 +159,7 @@ def facts(modules: dict[str, Compiled], texts: dict[str, str], load: list[str] =
                 providers[n].add(r["namespacesOf"])
         else:
             m = r["needsOf"]
-            words = set(re.findall(r"[\w'?!]+", texts[m]))
+            words = set(re.findall(r"[\w'?!]+", g.COMMENT.sub("", texts[m])))
             known[m] = ({(x, kind) for x, kind, _, _ in r["needs"]} | {(x, kind) for x, kind, w in r["doubtful"] if words & set(w)} | {(x, g.ANY) for x, _ in r["mentions"]},
                         {x for x, _ in r["indirect"] if g.ours(x)}, r["declares"])
             if not modules[m].elsewhere:
@@ -556,7 +556,7 @@ def whole_library(write: bool) -> int:
         if g.ours(m):
             graph.reach[n] = graph.through(graph.imports[n])
     print(f"{changed_count} of {len(headers)} headers change, with {lines} fewer import lines in all")
-    print(f"summed reach (docs/contributing-at-scale.md): {before:,} now, {reach(graph):,} after")
+    print(f"summed reach (proofs modules that import a shared module, summed over the shared modules): {before:,} now, {reach(graph):,} after")
     if write:
         for m, new in todo.items():
             sources()[m].write_text(g.render(headers[m], new), encoding="utf-8")
