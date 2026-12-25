@@ -2872,7 +2872,7 @@ def cnf(constraints, st: CondState):
             return []  # a guard: read as satisfied, whatever its polarity
         if h == "AboveQ":  # PosQ[u] is AboveQ[u, 0], NegQ[u] is AboveQ[0, u]
             st.undecided.append(["PosQ" if a[1] == 0 else "NegQ", *a])
-        if st.v2 and h in rubi_readings.PREDICATES and not neg:
+        if st.v2 and (h == "ConstQ" or h in rubi_readings.PREDICATES) and not neg:
             return [[c]]
         if st.v2 and h in ("PolyQ", "PolynomialQ"):
             if neg:

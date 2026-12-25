@@ -7043,3 +7043,9 @@ integration.rubi_7_3_6_r56	*	-	sufficient	sufficient
 integration.rubi_7_3_3_exp_r56	pattern	-	-	-	The result has a value wherever the integrand has one, also where another parameter is 0.
 integration.rubi_7_3_3_exp_r56	all	EqQ[Add[c, Multiply[a, d]], 0]; Or[IntegerQ[n], GtQ[c, 0]]	-	-	RUBI's tests only choose between rules. The formula holds for every m and p. The formula takes a power of a constant with the exponent n out of the integral; that needs an integer n or a positive constant. Where the integrand has a value, c is not 0. The power of 1/x in the new integral is that of x where x^m has a value.
 integration.rubi_7_3_3_exp_r56	*	-	sufficient	sufficient	
+integration.rubi_1_1_3_8_r33	all	NeQ[a, 0]; NeQ[b, 0]; NeQ[Add[p, 1], 0]; IntegerQ[n]; GtQ[n, 0]	-	-	The formula needs only that S is a polynomial with a degree less than n or a constant, and numbers a and b and denominators that are not 0. RUBI's tests only choose between rules.
+integration.rubi_1_1_3_8_r33	*	-	sufficient	sufficient	
+integration.rubi_1_2_3_6_r28	all	EqQ[n2, Multiply[2, n]]; NeQ[a, 0]; NeQ[b, 0]; NeQ[c, 0]; NeQ[Add[p, 1], 0]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; IntegerQ[m]; IntegerQ[n]; GtQ[n, 0]	-	-	The formula needs only that S is a polynomial with a degree less than 2 n or a constant, an integer m (the powers x^(i - m) of the sum), and numbers a, b, and c and denominators that are not 0. RUBI's tests only choose between rules.
+integration.rubi_1_2_3_6_r28	*	-	sufficient	sufficient	
+integration.rubi_1_2_3_5_r24	all	EqQ[n2, Multiply[2, n]]; NeQ[a, 0]; NeQ[b, 0]; NeQ[c, 0]; NeQ[Add[p, 1], 0]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; IntegerQ[n]; GtQ[n, 0]	-	-	The formula needs only that the dividend and the divisor are polynomials, and numbers a, b, and c and denominators that are not 0. RUBI's tests only choose between rules.
+integration.rubi_1_2_3_5_r24	*	-	sufficient	sufficient	
