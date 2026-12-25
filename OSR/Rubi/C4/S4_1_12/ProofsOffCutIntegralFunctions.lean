@@ -7,6 +7,7 @@ public import OSR.Heads.ImaginaryUnit
 public import OSR.Heads.SinIntegral
 public import OSR.Heads.SinhIntegral
 public import OSR.Rubi.C4.S4_1_12.StatedOffCutIntegralFunctions
+public import OSR.Rubi.C8.S8_4.Lemmas
 public import OSR.Toolkit.BranchCutLogarithm
 public import OSR.Toolkit.ErrorIntegrals
 public import OSR.Toolkit.IntegralFunctionsAffine
