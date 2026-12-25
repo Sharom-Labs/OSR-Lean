@@ -3,9 +3,13 @@ module
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules002To112AndUnreleasedRules107To108
 public import OSR.Toolkit.LinearCombinationNear
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.FractionalPower.WithExt
 import OSR.Toolkit.ExponentialRules
 import OSR.Toolkit.LinearCombinationRoots
 import OSR.Toolkit.LocalSubstitution
+import OSR.Toolkit.LocallyConstantBases
+import OSR.Toolkit.LocallyConstantQuotients
+import OSR.Toolkit.LogAbs
 import OSR.Toolkit.RootSubstitution
 import OSR.Toolkit.SubstitutionDomain
 
@@ -849,6 +853,107 @@ theorem rubi01_01_03_02Rule096XPowerTimesTwoBinomialPowersSubstitutionLogCoordin
     (Complex.exp (s * y v) * (P.pow (1 + -1 * b1 * b2 * Complex.exp (y v)) (p + s + 1))⁻¹ * (N * A * (v * W v)⁻¹))
   rw [eZ, he, mul_assoc (P.pow v m)]
   simpa only [one_mul, mul_one] using eq
+
+end
+
+end OSR.Rubi
+
+namespace OSR.Rubi
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+private theorem hasDerivAt_scaled_binomial_log {𝕜 : Type} [NontriviallyNormedField 𝕜]
+    {I : FieldInterpretation 𝕜} {P : PowerExtension I} (K : PowerDerivativeLaws I P)
+    {log : 𝕜 → 𝕜} {a b k m n t : 𝕜} (hb : b ≠ 0) (hn : n ≠ 0) (hk : k ≠ 0)
+    (hm : m = n - 1) (ht : P.powDefined t n)
+    (hl : HasDerivAt log (k * (a + b * P.pow t n))⁻¹ (k * (a + b * P.pow t n))) :
+    HasDerivAt (fun w => log (k * (a + b * P.pow w n)) * (b * n)⁻¹)
+      (P.pow t m * (a + b * P.pow t n)⁻¹) t := by
+  have hN := K.deriv t n ht
+  rw [← hm] at hN
+  have hY : HasDerivAt (fun w => k * (a + b * P.pow w n)) (k * (b * n) * P.pow t m) t := by
+    simpa only [mul_assoc] using ((hN.const_mul b).const_add a).const_mul k
+  exact ((hl.comp t hY).mul_const (b * n)⁻¹).congr_deriv (by
+    rw [mul_inv]
+    calc
+      _ = P.pow t m * (a + b * P.pow t n)⁻¹ * ((k⁻¹ * k) * ((b * n) * (b * n)⁻¹)) := by ring
+      _ = _ := by rw [inv_mul_cancel₀ hk, mul_inv_cancel₀ (mul_ne_zero hb hn), mul_one, mul_one])
+
+/-- Over the reals, write the logarithm of the absolute value. -/
+def rubi01_01_03_02Rule002XPowerOverBinomialClosedFormAbsoluteValueForm : CalculusRule := { rubi01_01_03_02Rule002XPowerOverBinomialClosedForm with
+  id := "integration.rubi01_01_03_02Rule002XPowerOverBinomialClosedFormAbsoluteValueForm"
+  result := .app2 .mul (.app1 .ln (.app1 .abs (.app2 .mul (.fn "k" (.args [(.var "a"), (.var "b"), (.var "n")])) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))))) (.pow (.app2 .mul (.var "b") (.var "n")) (.int (-1)))
+  description := "A power over a binomial, with the real logarithm of an absolute value" }
+
+def rubi01_01_03_02Rule002XPowerOverBinomialClosedFormAbsoluteValueForm.heads : List HeadSemantics := []
+
+/-- Instance: `a = -2`, `b = k(a,b,n) = 1`, `n = 2`, `m = 1`, near `x = 1`. -/
+theorem rubi01_01_03_02Rule002XPowerOverBinomialClosedFormAbsoluteValueForm_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule002XPowerOverBinomialClosedFormAbsoluteValueForm.heads rubi01_01_03_02Rule002XPowerOverBinomialClosedFormAbsoluteValueForm .real := by
+  refine ⟨by simp [rubi01_01_03_02Rule002XPowerOverBinomialClosedFormAbsoluteValueForm.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
+  change AntiderivativeHoldsForAllExponents _ _ "x" rubi01_01_03_02Rule002XPowerOverBinomialClosedFormAbsoluteValueForm.conditions rubi01_01_03_02Rule002XPowerOverBinomialClosedFormAbsoluteValueForm.body rubi01_01_03_02Rule002XPowerOverBinomialClosedFormAbsoluteValueForm.result
+  intro env hc t hF
+  have K := PowerDerivativeLaws.realWithHeads E
+  simp [rubi01_01_03_02Rule002XPowerOverBinomialClosedFormAbsoluteValueForm, rubi01_01_03_02Rule002XPowerOverBinomialClosedForm, ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers,
+    evalWithPowers, evalArgumentsWithPowers, K.pow_neg_one, ln_defined_abs_real, ln_abs_real] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "m" = m, env "n" = n at *
+  generalize (FieldInterpretation.real.withHeadInterpretation E).ext.fn "k" [a, b, n] = k at *
+  obtain ⟨hm, ⟨kd, k0⟩, -, -, b0, n0⟩ := hc
+  have h0 : ∀ᶠ w in 𝓝 t, a + b * (PowerExtension.realWithHeads E).pow w n ≠ 0 := hF.2.2.mono fun w hw =>
+    hw.elim id fun hd => (InterpretationLaws.realWithHeads E).pow.ne_zero _ _ hd
+  refine ⟨⟨⟨⟨⟨kd, hF.2.1⟩, .of_forall fun w => abs_defined_real E _⟩, k0, h0⟩, .inl ⟨b0, n0⟩⟩, ?_⟩
+  simpa only [mul_inv, mul_comm b⁻¹ n⁻¹] using hasDerivAt_scaled_binomial_log (InterpretationLaws.realWithHeads E).pow
+    b0 n0 k0 (by simpa only [sub_eq_add_neg] using hm) hF.2.1.self_of_nhds
+    (Real.hasDerivAt_log (mul_ne_zero k0 h0.self_of_nhds))
+
+/-- Keep the complex result unchanged, removing only the principal logarithm's cut. -/
+def rubi01_01_03_02Rule002XPowerOverBinomialClosedFormAwayFromBranchCuts : CalculusRule := { rubi01_01_03_02Rule002XPowerOverBinomialClosedForm with
+  id := "integration.rubi01_01_03_02Rule002XPowerOverBinomialClosedFormAwayFromBranchCuts"
+  offCutComplex := [(.app2 .mul (.fn "k" (.args [(.var "a"), (.var "b"), (.var "n")])) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))))]
+  description := "A power over a binomial, off the principal logarithm's cut" }
+
+def rubi01_01_03_02Rule002XPowerOverBinomialClosedFormAwayFromBranchCuts.heads : List HeadSemantics := []
+
+private theorem rubi01_01_03_02Rule002XPowerOverBinomialClosedFormAwayFromBranchCuts_branch_cuts_thin_complex (E : HeadInterpretation ℂ) :
+    BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x" rubi01_01_03_02Rule002XPowerOverBinomialClosedFormAwayFromBranchCuts.conditions rubi01_01_03_02Rule002XPowerOverBinomialClosedFormAwayFromBranchCuts.body rubi01_01_03_02Rule002XPowerOverBinomialClosedFormAwayFromBranchCuts.offCutComplex := by
+  refine branchCutsAreThin_of_varying_bases fun env hc t _ hF e he => ?_
+  obtain rfl := List.mem_singleton.1 he
+  simp only [rubi01_01_03_02Rule002XPowerOverBinomialClosedFormAwayFromBranchCuts] at hc
+  slope_values [rubi01_01_03_02Rule002XPowerOverBinomialClosedForm] at hc
+  have hb : env "b" ≠ 0 := by tauto
+  have hk : (FieldInterpretation.complex.withHeadInterpretation E).ext.fn "k" [env "a", env "b", env "n"] ≠ 0 := by tauto
+  have hn : env "n" ≠ 0 := by tauto
+  have hd : ∀ᶠ w in 𝓝 t, (PowerExtension.complexWithHeads E).powDefined w (env "n") := hF.mono fun w hw => by
+    simp only [rubi01_01_03_02Rule002XPowerOverBinomialClosedFormAwayFromBranchCuts] at hw
+    slope_values [rubi01_01_03_02Rule002XPowerOverBinomialClosedForm] at hw
+    exact hw.2.1
+  exact ⟨hd.mono fun w hw => by
+      slope_values [rubi01_01_03_02Rule002XPowerOverBinomialClosedFormAwayFromBranchCuts]
+      exact ⟨by tauto, hw⟩,
+    ((((hasNonzeroDerivativeNear_power hn hd).const_mul hb).const_add (env "a")).const_mul hk).congr fun v => by
+      simp [exprValue, evalWithPowers, evalArgumentsWithPowers]⟩
+
+/-- Instance: `a = -2`, `b = k(a,b,n) = 1`, `n = 2`, `m = 1`, near `x = 1+I`. -/
+theorem rubi01_01_03_02Rule002XPowerOverBinomialClosedFormAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule002XPowerOverBinomialClosedFormAwayFromBranchCuts.heads rubi01_01_03_02Rule002XPowerOverBinomialClosedFormAwayFromBranchCuts .complex := by
+  refine ⟨by simp [rubi01_01_03_02Rule002XPowerOverBinomialClosedFormAwayFromBranchCuts.heads, AllHeadsHaveMeaning], fun E _ => ⟨rubi01_01_03_02Rule002XPowerOverBinomialClosedFormAwayFromBranchCuts_branch_cuts_thin_complex E, ?_⟩⟩
+  change AntiderivativeHoldsForAllExponents _ _ "x" rubi01_01_03_02Rule002XPowerOverBinomialClosedFormAwayFromBranchCuts.conditions (undefinedOnBranchCutsOf rubi01_01_03_02Rule002XPowerOverBinomialClosedFormAwayFromBranchCuts.body rubi01_01_03_02Rule002XPowerOverBinomialClosedFormAwayFromBranchCuts.offCutComplex) rubi01_01_03_02Rule002XPowerOverBinomialClosedFormAwayFromBranchCuts.result
+  intro env hc t ht
+  have hF := ht.mono fun w hw => ((definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 hw).1
+  have hC := ht.mono fun w hw => ((definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 hw).2
+  rw [evalWithPowers_undefinedOnBranchCutsOf]
+  clear ht
+  have K := PowerDerivativeLaws.complexWithHeads E
+  simp [rubi01_01_03_02Rule002XPowerOverBinomialClosedFormAwayFromBranchCuts, rubi01_01_03_02Rule002XPowerOverBinomialClosedForm, ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers,
+    evalWithPowers, evalArgumentsWithPowers, K.pow_neg_one] at hc hF hC ⊢
+  generalize env "a" = a, env "b" = b, env "m" = m, env "n" = n at *
+  generalize (FieldInterpretation.complex.withHeadInterpretation E).ext.fn "k" [a, b, n] = k at *
+  obtain ⟨hm, ⟨kd, k0⟩, -, -, b0, n0⟩ := hc
+  have hs := hC.2.self_of_nhds
+  refine ⟨⟨⟨⟨kd, hF.2.1⟩, hC.2.mono fun w hw => show _ from Complex.slitPlane_ne_zero hw⟩, .inl ⟨b0, n0⟩⟩, ?_⟩
+  simp only [show ∀ w, (FieldInterpretation.complex.withHeadInterpretation E).ln w = Complex.log w from fun _ => rfl]
+  simpa only [mul_inv, mul_comm b⁻¹ n⁻¹] using hasDerivAt_scaled_binomial_log (InterpretationLaws.complexWithHeads E).pow
+    b0 n0 k0 (by simpa only [sub_eq_add_neg] using hm) hF.2.1.self_of_nhds (Complex.hasDerivAt_log hs)
 
 end
 
