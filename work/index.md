@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `23cb7aa5`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `2e78cb55`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -187,3 +187,4 @@ Generated from the status at `23cb7aa5`. One row per unit of work (a `Proofs<k>`
 | [C4.S4_7_5.Proofs5](units/C4.S4_7_5.Proofs5.md) | 4.7.5 Inert trig functions | 1 | 0 / 1 / 0 | open |
 | [C4.S4_7_8.Proofs2](units/C4.S4_7_8.Proofs2.md) | 4.7.8 u trig(a+b log(c x^n))^p | 2 | 2 / 0 / 0 | open |
 | [C4.S4_7_8.Proofs4](units/C4.S4_7_8.Proofs4.md) | 4.7.8 u trig(a+b log(c x^n))^p | 2 | 2 / 0 / 0 | open |
+| [C7.S7_3_4.ProofsLocallyConstantFactor](units/C7.S7_3_4.ProofsLocallyConstantFactor.md) | 7.3.4 u (a+b arctanh(c x))^p | 2 | 2 / 0 / 0 | open |

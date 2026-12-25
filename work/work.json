@@ -1,5 +1,5 @@
 {
- "commit": "23cb7aa5",
+ "commit": "2e78cb55",
  "units": {
   "C1.S1_1_1_1.Proofs4": {
    "unit": "C1.S1_1_1_1.Proofs4",
@@ -16132,6 +16132,88 @@
    "counts": {
     "easy": 2
    }
+  },
+  "C7.S7_3_4.ProofsLocallyConstantFactor": {
+   "unit": "C7.S7_3_4.ProofsLocallyConstantFactor",
+   "path": "OSR/Rubi/C7/S7_3_4/ProofsLocallyConstantFactor.lean",
+   "section": "7.3.4",
+   "title": "u (a+b arctanh(c x))^p",
+   "chapter": 7,
+   "provisional": false,
+   "items": [
+    {
+     "rule": "7.3.4 #28",
+     "numbering": "release",
+     "id": "integration.rubi_7_3_1_r42",
+     "declaration": "OSR.Rubi.S7_3_4.rule28_listRule42Section7_3_1",
+     "theorems": [
+      "OSR.Rubi.S7_3_4.rule28_listRule42Section7_3_1_v2_real",
+      "OSR.Rubi.S7_3_4.rule28_listRule42Section7_3_1_v2fractional_real"
+     ],
+     "status": {
+      "R": "unproved",
+      "C": "proved"
+     },
+     "open": [
+      "R"
+     ],
+     "task": "prove or refute",
+     "pattern": "Int[Multiply[Power[Add[a., Multiply[b., Acoth[Multiply[c., x_]]]], p.], Power[Sqrt[Add[d_, Multiply[e., Power[x_, 2]]]], -1]], x_symbol]",
+     "conditions": "{FreeQ[{a, b, c, d, e}, x], EqQ[Add[Multiply[Power[c, 2], d], e], 0], IGtQ[p, 0], Not[GtQ[d, 0]]}",
+     "result": "Star[Multiply[Sqrt[Add[1, Multiply[-1, Power[c, 2], Power[x, 2]]]], Power[Sqrt[Add[d, Multiply[e, Power[x, 2]]]], -1]], Int[Multiply[Power[Add[a, Multiply[b, Acoth[Multiply[c, x]]]], p], Power[Sqrt[Add[1, Multiply[-1, Power[c, 2], Power[x, 2]]]], -1]], x]]",
+     "exponents": "integer exponents only: a `_v2_` proof is complete",
+     "residual_integrals": 1,
+     "placeholder_result": false,
+     "special_functions": [],
+     "finding": "branch cut over C: stated where 1 + (-1) c^2 x^2 is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
+     "difficulty": "easy",
+     "score": 1.58,
+     "similar": {
+      "rule": "7.3.4 #28",
+      "theorem": "OSR.Rubi.S7_3_4.rule28_listRule42Section7_3_1_v2fractional_complex",
+      "module": "OSR.Rubi.C7.S7_3_4.ProofsLocallyConstantFactor",
+      "similarity": 1.0
+     }
+    },
+    {
+     "rule": "7.3.4 #96",
+     "numbering": "release",
+     "id": "integration.rubi_7_3_1_r108",
+     "declaration": "OSR.Rubi.S7_3_4.rule96_listRule108Section7_3_1",
+     "theorems": [
+      "OSR.Rubi.S7_3_4.rule96_listRule108Section7_3_1_v2_real",
+      "OSR.Rubi.S7_3_4.rule96_listRule108Section7_3_1_v2fractional_real"
+     ],
+     "status": {
+      "R": "unproved",
+      "C": "proved"
+     },
+     "open": [
+      "R"
+     ],
+     "task": "prove or refute",
+     "pattern": "Int[Multiply[Power[Add[a., Multiply[b., Acoth[Multiply[c., x_]]]], p.], Power[Multiply[x_, Sqrt[Add[d_, Multiply[e., Power[x_, 2]]]]], -1]], x_symbol]",
+     "conditions": "{FreeQ[{a, b, c, d, e}, x], EqQ[Add[Multiply[Power[c, 2], d], e], 0], IGtQ[p, 0], Not[GtQ[d, 0]]}",
+     "result": "Star[Multiply[Sqrt[Add[1, Multiply[-1, Power[c, 2], Power[x, 2]]]], Power[Sqrt[Add[d, Multiply[e, Power[x, 2]]]], -1]], Int[Multiply[Power[Add[a, Multiply[b, Acoth[Multiply[c, x]]]], p], Power[Multiply[x, Sqrt[Add[1, Multiply[-1, Power[c, 2], Power[x, 2]]]]], -1]], x]]",
+     "exponents": "integer exponents only: a `_v2_` proof is complete",
+     "residual_integrals": 1,
+     "placeholder_result": false,
+     "special_functions": [],
+     "finding": "branch cut over C: stated where 1 + (-1) c^2 x^2 is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
+     "difficulty": "easy",
+     "score": 1.75,
+     "similar": {
+      "rule": "7.3.4 #96",
+      "theorem": "OSR.Rubi.S7_3_4.rule96_listRule108Section7_3_1_v2fractional_complex",
+      "module": "OSR.Rubi.C7.S7_3_4.ProofsLocallyConstantFactor",
+      "similarity": 1.0
+     }
+    }
+   ],
+   "claimed_by": "",
+   "counts": {
+    "easy": 2
+   }
   }
  },
  "good_first": [
@@ -17050,6 +17132,76 @@
     "rule": "4.3.12 #6",
     "theorem": "OSR.Rubi.S4_3_12.rule6_sourceNondegenerate_complex",
     "module": "OSR.Rubi.C4.S4_3_12.Proofs",
+    "similarity": 1.0
+   }
+  },
+  {
+   "unit": "C7.S7_3_4.ProofsLocallyConstantFactor",
+   "rule": "7.3.4 #28",
+   "numbering": "release",
+   "id": "integration.rubi_7_3_1_r42",
+   "declaration": "OSR.Rubi.S7_3_4.rule28_listRule42Section7_3_1",
+   "theorems": [
+    "OSR.Rubi.S7_3_4.rule28_listRule42Section7_3_1_v2_real",
+    "OSR.Rubi.S7_3_4.rule28_listRule42Section7_3_1_v2fractional_real"
+   ],
+   "status": {
+    "R": "unproved",
+    "C": "proved"
+   },
+   "open": [
+    "R"
+   ],
+   "task": "prove or refute",
+   "pattern": "Int[Multiply[Power[Add[a., Multiply[b., Acoth[Multiply[c., x_]]]], p.], Power[Sqrt[Add[d_, Multiply[e., Power[x_, 2]]]], -1]], x_symbol]",
+   "conditions": "{FreeQ[{a, b, c, d, e}, x], EqQ[Add[Multiply[Power[c, 2], d], e], 0], IGtQ[p, 0], Not[GtQ[d, 0]]}",
+   "result": "Star[Multiply[Sqrt[Add[1, Multiply[-1, Power[c, 2], Power[x, 2]]]], Power[Sqrt[Add[d, Multiply[e, Power[x, 2]]]], -1]], Int[Multiply[Power[Add[a, Multiply[b, Acoth[Multiply[c, x]]]], p], Power[Sqrt[Add[1, Multiply[-1, Power[c, 2], Power[x, 2]]]], -1]], x]]",
+   "exponents": "integer exponents only: a `_v2_` proof is complete",
+   "residual_integrals": 1,
+   "placeholder_result": false,
+   "special_functions": [],
+   "finding": "branch cut over C: stated where 1 + (-1) c^2 x^2 is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
+   "difficulty": "easy",
+   "score": 1.58,
+   "similar": {
+    "rule": "7.3.4 #28",
+    "theorem": "OSR.Rubi.S7_3_4.rule28_listRule42Section7_3_1_v2fractional_complex",
+    "module": "OSR.Rubi.C7.S7_3_4.ProofsLocallyConstantFactor",
+    "similarity": 1.0
+   }
+  },
+  {
+   "unit": "C7.S7_3_4.ProofsLocallyConstantFactor",
+   "rule": "7.3.4 #96",
+   "numbering": "release",
+   "id": "integration.rubi_7_3_1_r108",
+   "declaration": "OSR.Rubi.S7_3_4.rule96_listRule108Section7_3_1",
+   "theorems": [
+    "OSR.Rubi.S7_3_4.rule96_listRule108Section7_3_1_v2_real",
+    "OSR.Rubi.S7_3_4.rule96_listRule108Section7_3_1_v2fractional_real"
+   ],
+   "status": {
+    "R": "unproved",
+    "C": "proved"
+   },
+   "open": [
+    "R"
+   ],
+   "task": "prove or refute",
+   "pattern": "Int[Multiply[Power[Add[a., Multiply[b., Acoth[Multiply[c., x_]]]], p.], Power[Multiply[x_, Sqrt[Add[d_, Multiply[e., Power[x_, 2]]]]], -1]], x_symbol]",
+   "conditions": "{FreeQ[{a, b, c, d, e}, x], EqQ[Add[Multiply[Power[c, 2], d], e], 0], IGtQ[p, 0], Not[GtQ[d, 0]]}",
+   "result": "Star[Multiply[Sqrt[Add[1, Multiply[-1, Power[c, 2], Power[x, 2]]]], Power[Sqrt[Add[d, Multiply[e, Power[x, 2]]]], -1]], Int[Multiply[Power[Add[a, Multiply[b, Acoth[Multiply[c, x]]]], p], Power[Multiply[x, Sqrt[Add[1, Multiply[-1, Power[c, 2], Power[x, 2]]]]], -1]], x]]",
+   "exponents": "integer exponents only: a `_v2_` proof is complete",
+   "residual_integrals": 1,
+   "placeholder_result": false,
+   "special_functions": [],
+   "finding": "branch cut over C: stated where 1 + (-1) c^2 x^2 is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
+   "difficulty": "easy",
+   "score": 1.75,
+   "similar": {
+    "rule": "7.3.4 #96",
+    "theorem": "OSR.Rubi.S7_3_4.rule96_listRule108Section7_3_1_v2fractional_complex",
+    "module": "OSR.Rubi.C7.S7_3_4.ProofsLocallyConstantFactor",
     "similarity": 1.0
    }
   },
