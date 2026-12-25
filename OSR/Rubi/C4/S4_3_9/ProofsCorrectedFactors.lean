@@ -1,6 +1,7 @@
 module
 
 public import OSR.Rubi.C4.S4_3_9.StatedCorrectedFactors
+public import OSR.Toolkit.LawsWithHeads
 public import OSR.Toolkit.LocallyConstantBases
 public import OSR.Toolkit.LocallyConstantMonomials
 public import OSR.Toolkit.LocallyConstantQuotients
@@ -263,10 +264,11 @@ theorem rule25_corrected_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P
     | exact .inr (.inl (by simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq]; field_simp; grind))
     | exact .inr (.inl (by grind))
 
-theorem rule25_corrected_fractional_real : CRule.HoldsF rule25_corrected .real := rule25_corrected_substF Laws.real openMaps_real
+theorem rule25_corrected_v2fractional_real : CRule.HoldsFX rule25_corrected.heads rule25_corrected .real :=
+  ⟨by simp [Supported, rule25_corrected.heads], fun E _ => rule25_corrected_substF (Laws.realWith E) openMaps_real⟩
 
-theorem rule25_corrected_fractional_complex : CRule.HoldsF rule25_corrected .complex :=
-  rule25_corrected_substF Laws.complex openMaps_complex
+theorem rule25_corrected_v2fractional_complex : CRule.HoldsFX rule25_corrected.heads rule25_corrected .complex :=
+  ⟨by simp [Supported, rule25_corrected.heads], fun E _ => rule25_corrected_substF (Laws.complexWith E) openMaps_complex⟩
 
 theorem rule26_corrected_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P)
     (hM : OpenMaps 𝕜) : AntiderivSubstHoldsF I P "x" rule26_corrected.conditions rule26_corrected.body rule26_corrected.result
@@ -510,9 +512,10 @@ theorem rule26_corrected_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P
     | exact .inr (.inl (by simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq]; field_simp; grind))
     | exact .inr (.inl (by grind))
 
-theorem rule26_corrected_fractional_real : CRule.HoldsF rule26_corrected .real := rule26_corrected_substF Laws.real openMaps_real
+theorem rule26_corrected_v2fractional_real : CRule.HoldsFX rule26_corrected.heads rule26_corrected .real :=
+  ⟨by simp [Supported, rule26_corrected.heads], fun E _ => rule26_corrected_substF (Laws.realWith E) openMaps_real⟩
 
-theorem rule26_corrected_fractional_complex : CRule.HoldsF rule26_corrected .complex :=
-  rule26_corrected_substF Laws.complex openMaps_complex
+theorem rule26_corrected_v2fractional_complex : CRule.HoldsFX rule26_corrected.heads rule26_corrected .complex :=
+  ⟨by simp [Supported, rule26_corrected.heads], fun E _ => rule26_corrected_substF (Laws.complexWith E) openMaps_complex⟩
 
 end OSR.Rubi.S4_3_9

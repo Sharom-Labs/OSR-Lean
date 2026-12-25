@@ -1,6 +1,7 @@
 module
 
 public import OSR.Rubi.C4.S4_1_7.StatedCorrectedFactors
+public import OSR.Toolkit.LawsWithHeads
 public import OSR.Toolkit.LocallyConstantBases
 public import OSR.Toolkit.LocallyConstantMonomials
 public import OSR.Toolkit.LocallyConstantQuotients
@@ -127,9 +128,10 @@ theorem rule31_corrected_substF {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P
     | exact .inr (.inl (by simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq]; field_simp; grind))
     | exact .inr (.inl (by grind))
 
-theorem rule31_corrected_fractional_real : CRule.HoldsF rule31_corrected .real := rule31_corrected_substF Laws.real openMaps_real
+theorem rule31_corrected_v2fractional_real : CRule.HoldsFX rule31_corrected.heads rule31_corrected .real :=
+  ⟨by simp [Supported, rule31_corrected.heads], fun E _ => rule31_corrected_substF (Laws.realWith E) openMaps_real⟩
 
-theorem rule31_corrected_fractional_complex : CRule.HoldsF rule31_corrected .complex :=
-  rule31_corrected_substF Laws.complex openMaps_complex
+theorem rule31_corrected_v2fractional_complex : CRule.HoldsFX rule31_corrected.heads rule31_corrected .complex :=
+  ⟨by simp [Supported, rule31_corrected.heads], fun E _ => rule31_corrected_substF (Laws.complexWith E) openMaps_complex⟩
 
 end OSR.Rubi.S4_1_7
