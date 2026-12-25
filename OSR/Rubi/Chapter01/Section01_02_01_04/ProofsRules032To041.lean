@@ -5,6 +5,7 @@ public import OSR.Toolkit.LinearCombinationNear
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.RealCounterexample
 import OSR.IntegrationFindings
+import OSR.Toolkit.FactorSlope
 import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LinearFactorsOfQuadratic

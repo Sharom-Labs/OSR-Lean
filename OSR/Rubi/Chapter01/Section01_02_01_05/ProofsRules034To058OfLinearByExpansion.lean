@@ -8,6 +8,7 @@ import OSR.IntegrationFindings
 import OSR.SymDeriv
 import OSR.Toolkit.Algebraic
 import OSR.Toolkit.CubeRootConstants
+import OSR.Toolkit.FactorSlope
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.LinearFactorsOfQuadratic

@@ -9,6 +9,7 @@ import OSR.FractionalPower.RealCounterexample
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter01.Section01_02_01_02.RuleLemmas
 import OSR.Toolkit.CubeRootConstants
+import OSR.Toolkit.FactorSlope
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.LinearFactorsOfQuadratic

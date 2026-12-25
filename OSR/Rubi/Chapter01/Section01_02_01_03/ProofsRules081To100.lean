@@ -3,6 +3,7 @@ module
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules001To118
 public import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.Algebraic
+import OSR.Toolkit.FactorSlope
 import OSR.Toolkit.General
 import OSR.Toolkit.LinearFactorsOfQuadratic
 import OSR.Toolkit.QuarticRootFactors

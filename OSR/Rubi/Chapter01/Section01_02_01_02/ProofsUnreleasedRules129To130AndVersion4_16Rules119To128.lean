@@ -5,6 +5,7 @@ public import OSR.Toolkit.LinearCombinationNear
 import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.CubeRootConstants
 import OSR.Toolkit.ExcludedPoints
+import OSR.Toolkit.FactorSlope
 import OSR.Toolkit.LinearCombinationRoots
 import OSR.Toolkit.LinearFactorsOfQuadratic
 import OSR.Toolkit.LiteralSubstitution
