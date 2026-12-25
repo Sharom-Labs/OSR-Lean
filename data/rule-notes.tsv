@@ -7022,6 +7022,7 @@ integration.rubi04_05_02_01Rule005SqrtOfLinearInCscTimesPowerOfLinearInCscReduct
 integration.rubi04_05_07Rule008OneOverQuadraticBinomialInSecReductionListCopy	=13	=931	=780	=3246
 integration.rubi04_05_02_02Rule004CscTimesPowerOfLinearInCscTimesSqrtOfLinearInCscClosedForm	=455	conditions: RUBI's EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]; NeQ[m, Multiply[-1, Power[2, -1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=932	=3550
 integration.rubi04_05_01_01Rule004CscClosedForm	=616	=687	=3153
+integration.rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts	strengthened: leaves out the complex branch cuts of arctanh(cos(c + d*x)); neither 1 + cos(c + d*x) nor 1 − cos(c + d*x) may lie on the nonpositive real axis. For c = 0, d = 1 and x = i, the original cosecant is defined but the inverse hyperbolic tangent is not.
 integration.rubi04_05_04_02Rule003LinearInCscTimesCscPowerTimesQuadraticInCscReduction	=77	=13	=473	=933	=3551
 integration.rubi04_05_04_02Rule010CscTimesPowerOfLinearInCscTimesQuadraticBinomialInCscReduction	=85	=13	=865	=934	=3552
 integration.rubi04_05_04_02Rule027PowerOfLinearInCscTimesCscPowerTimesQuadraticInCscReduction	=104	=13	=935	=933	=3551

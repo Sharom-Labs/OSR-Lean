@@ -6,12 +6,16 @@ public import OSR.Toolkit.ReductionScale
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.RealCounterexample
+import OSR.FractionalPower.WithExt
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter04.Section04.Lemmas
+import OSR.Rubi.Stated.Common
 import OSR.Toolkit.FactorReduction
 import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.LocallyConstantBases
+import OSR.Toolkit.LocallyConstantTrigonometric
 import OSR.Toolkit.MonomialCarry
 import OSR.Toolkit.Secant
 import OSR.Toolkit.TrigReduction
@@ -1427,3 +1431,67 @@ theorem OSR.Rubi.rubi04_05_01_01Rule004CscClosedForm_holds_real_integer_exponent
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi04_05_01_01Rule004CscClosedFormNondegenerate) rfl []
     (by simp [rubi04_05_01_01Rule004CscClosedForm, rubi04_05_01_01Rule004CscClosedFormNondegenerate]) (by simp)
     rubi04_05_01_01Rule004CscClosedFormNondegenerate_holds_real_integer_exponents
+
+section
+
+set_option linter.unusedSimpArgs false
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.IntegrationFindings OSR.Rubi.Stated.Common Filter Topology
+
+/-- RUBI 4.5.1.1 #4, off the branch cuts of arctanh(cos(c + d x)) -/
+def rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts : CalculusRule where
+  id := "integration.rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts"; legacyId := some "rubi:4 Trig functions/4.5 Secant/4.5.1.1 (a+b sec)^n:4"
+  shape := .antideriv; x := "x"
+  body := (.app1 .csc (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))
+  result := (.app2 .mul (.app2 .mul (.int (-1)) (.app1 .arctanh (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.pow (.var "d") (.int (-1))))
+  independent := ["c", "d"]
+  conditions := [.ne (.var "d") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))), (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))))]
+  priority := 13373
+  description := "RUBI 4.5.1.1 #4, off the branch cuts of arctanh(cos(c + d x))"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:4 Trig functions/4.5 Secant/4.5.1.1 (a+b sec)^n:4" "4 Trig functions/4.5 Secant/4.5.1.1 (a+b sec)^n.m#4"
+
+/-- The heads `rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts` uses, with their registered meanings. -/
+noncomputable def rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts.heads : List HeadSemantics := []
+
+theorem rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts_branch_cuts_thin_complex (E : HeadInterpretation ℂ) :
+    BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x" rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts.conditions rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts.body rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts.offCutComplex := by
+  refine branchCutsAreThin_of_varying_bases fun env hc t _ hF e he => ?_
+  slope_values [rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts] at hc
+  have hv := hasNonzeroDerivativeNear_cosine (E := E) (t := t) (a := env "c") (show env "d" ≠ 0 from hc)
+  simp only [rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts, List.mem_cons, List.not_mem_nil, or_false] at he
+  rcases he with rfl | rfl
+  · exact ⟨.of_forall fun v => by slope_values [rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts], (hv.const_add 1).congr fun v => by slope_values [rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts]⟩
+  · exact ⟨.of_forall fun v => by slope_values [rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts], ((hv.const_mul (show (-1 : ℂ) ≠ 0 by norm_num)).const_add 1).congr fun v => by slope_values [rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts]⟩
+
+/-- Instance: `c = π/2` and `d = 1`, near `x = 0`. -/
+theorem rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts.heads rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts .complex := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts.heads], fun E hE => ⟨rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts_branch_cuts_thin_complex E, ?_⟩⟩
+  change AntiderivativeHoldsForAllExponents _ _ "x" rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts.conditions (undefinedOnBranchCutsOf rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts.body rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts.offCutComplex) rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts.result
+  intro env hcs t hF'
+  have hF := hF'.mono fun v h => ((definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 h).1
+  have hC := hF'.mono fun v h => ((definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 h).2
+  rw [evalWithPowers_undefinedOnBranchCutsOf]
+  clear hF'
+  have K := PowerDerivativeLaws.complexWithHeads E
+  simp [rubi04_05_01_01Rule004CscClosedFormAwayFromBranchCuts, DefinedWithPowers, evalWithPowers, evalArgumentsWithPowers, DefinedArgumentsWithPowers, ConditionHoldsWithPowers, K.pow_neg_one, K.pow_two] at hcs hF hC ⊢
+  generalize env "c" = c, env "d" = d at *
+  have L := InterpretationLaws.complexWithHeads E
+  have ic := InverseFunctionDerivativeLaws.complex_with_heads E
+  have s0 : (FieldInterpretation.complex.withHeadInterpretation E).sin (c + d * t) ≠ 0 := L.fn.csc_ne _ hF.self_of_nhds
+  have hA : ∀ z : ℂ, 1 + z ∈ Complex.slitPlane → 1 + -z ∈ Complex.slitPlane → (FieldInterpretation.complex.withHeadInterpretation E).fnDefined .arctanh z :=
+    fun z h1 h2 => ⟨h1, by rwa [sub_eq_add_neg]⟩
+  have hl : HasDerivAt (fun v : ℂ => c + d * v) d t := (((hasDerivAt_id' t).const_mul d).const_add c).congr_deriv (mul_one d)
+  have D := ((HasDerivAt.comp t (h := fun v => (FieldInterpretation.complex.withHeadInterpretation E).cos (c + d * v))
+    (ic.hasDerivAt_arctanh _ (hA _ hC.1.self_of_nhds hC.2.self_of_nhds)) ((L.fn.cos (c + d * t)).comp t hl)).mul_const d⁻¹).neg
+  refine ⟨⟨(hC.1.and hC.2).mono fun v hv => hA _ hv.1 hv.2, .inl hcs⟩, D.congr_deriv ?_⟩
+  have q := L.fn.sq (c + d * t)
+  have e : 1 + -(FieldInterpretation.complex.withHeadInterpretation E).cos (c + d * t) ^ 2 = (FieldInterpretation.complex.withHeadInterpretation E).sin (c + d * t) ^ 2 := by linear_combination -q
+  rw [e, L.fn.csc_eq]
+  field_simp
+
+end OSR.Rubi
+
+end
