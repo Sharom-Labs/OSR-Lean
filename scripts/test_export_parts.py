@@ -12,15 +12,16 @@ Copies a few sections with everything they import, compiled files included, to a
 * and both must fail when a lemma's proof uses `sorry`, when a proof is in a module where discovery doesn't look for it,
   and when a note names no rule.
 
-It also checks which parts were written again.  The library must be built (`just build`); nothing outside the copy
-is changed.  `--whole` takes the whole library, not a few sections (the first five steps only; the last lemma would
-have the library compiled again if its public file changed).  `--keep` leaves the copy there.
+It also checks which parts were written again, and that `scripts/validate.py` finds the same errors with and without
+`--full`.  The library must be built (`just build`); nothing outside the copy
+is changed.  `--whole` takes the whole library, not a few sections (only the steps in the list's first point).  `--keep` leaves the copy there.
 """
 from __future__ import annotations
 
 import filecmp
 import json
 import os
+import resource
 import shutil
 import subprocess
 import sys
@@ -48,6 +49,12 @@ START = time.monotonic()
 
 def say(text: str) -> None:
     print(f"[{time.monotonic() - START:5.1f} s] {text}", flush=True)
+
+
+def cpu() -> float:
+    """The processor time of all commands so far: on a busy machine the time on the clock says nothing."""
+    r = resource.getrusage(resource.RUSAGE_CHILDREN)
+    return r.ru_utime + r.ru_stime
 
 
 def path_of(module: str) -> Path:
@@ -162,19 +169,19 @@ def stored() -> dict[str, list[str]]:
 def compare(what: str, expected: set[str] | None) -> None:
     """Export with reused parts, then in full, and compare.  `expected`: the parts written again."""
     before = stored()
-    begin = time.monotonic()
+    begin = cpu()
     log = must(export("reused"), f"{what}: the export with reused parts")
-    middle = time.monotonic()
+    middle = cpu()
     after = stored()
     written = {k for k in after if before.get(k) != after[k]}
     if expected is not None and written != expected:
         sys.exit(f"FAILED: {what}: written again: {sorted(written)}, expected {sorted(expected)}\n{log}")
     must(export("full", "--full"), f"{what}: the full export")
-    end = time.monotonic()
+    end = cpu()
     if bad := differences(COPY / "reused", COPY / "full"):
         sys.exit(f"FAILED: {what}: the export with reused parts differs from the full one in {', '.join(bad)}")
     parts = ", ".join(sorted(written)) or "no part"
-    say(f"{what}: the same ({middle - begin:.1f} s with reused parts, {end - middle:.1f} s in full; "
+    say(f"{what}: the same (processor time: {middle - begin:.1f} s with reused parts, {end - middle:.1f} s in full; "
         f"written again: {parts if len(written) < 6 else f'{len(written)} parts'})")
 
 
@@ -185,6 +192,38 @@ def refuse(what: str, reason: str) -> None:
         if r.returncode == 0 or reason not in r.stdout:
             sys.exit(f"FAILED: {what}: export.py {' '.join(options)} should fail with '{reason}'\n{r.stdout[-3000:]}")
     say(f"{what}: refused, with reused parts and in full")
+
+
+def check_validation() -> None:
+    """scripts/validate.py with and without what it knows about the sections: the same result, also for a bad file."""
+    file = COPY / "reused/integration.osr.json"
+
+    def validate(*options: str) -> tuple[int, str]:
+        r = run("uv", "run", "-q", "--script", "scripts/validate.py", *options, "schemas/ruleset.schema.json", str(file))
+        return r.returncode, "\n".join(line.split(" (")[0] for line in r.stdout.splitlines())
+
+    good = file.read_text(encoding="utf-8")
+    if validate("--full")[0] or validate()[0]:
+        sys.exit("FAILED: the export is not valid")
+    if "(0 rules checked" not in run("uv", "run", "-q", "--script", "scripts/validate.py", "schemas/ruleset.schema.json",
+                                     str(file)).stdout:
+        sys.exit("FAILED: validate.py checks sections again that it found valid")
+    middle = good.index('"rules":\n [{') + (len(good) - good.index('"rules":\n [{')) // 2
+    for what, bad in {
+        "a wrong status": good[:middle] + good[middle:].replace('"status": "', '"status": "x', 1),
+        "a missing member": good[:middle] + good[middle:].replace('"priority": ', '"priorities": ', 1),
+        "a symbol that the table lacks": good.replace('"name": "int"', '"name": "int1"', 1),
+        "no comma between two rules": good[:middle] + good[middle:].replace("},\n  {", "}\n  {", 1),
+        "text after the end": good + "]",
+    }.items():
+        if bad == good:
+            sys.exit(f"FAILED: the test can't make {what}")
+        file.write_text(bad, encoding="utf-8")
+        full, reused = validate("--full"), validate()
+        if full != reused or full[0] != 1:
+            sys.exit(f"FAILED: {what}: validate.py --full gives {full}, without it {reused}")
+    file.write_text(good, encoding="utf-8")
+    say("validation: the same result for the export and for five broken files, with and without --full")
 
 
 def main(argv: list[str]) -> int:
@@ -198,6 +237,7 @@ def main(argv: list[str]) -> int:
     say("built")
     must(export("full", "--full"), "the first export")
     compare("nothing changed", set())
+    check_validation()
 
     proofs = "OSR/Rubi/C6/S6_1_10/Proofs.lean"
     six = "OSR.Rubi.C6.S6_1_10.Stated"
@@ -255,7 +295,7 @@ def main(argv: list[str]) -> int:
     build()
     compare("a proof uses two new lemmas", {f"status/{six}"})
     (toolkit / "ExportTestFirst.lean").write_text(
-        first.format("private theorem hidden : True := by sorry\n\n", "hidden"), encoding="utf-8")
+        first.format("private theorem ExportTest.unproved : True := by sorry\n\n", "ExportTest.unproved"), encoding="utf-8")
     build()
     refuse("a lemma behind a lemma uses sorry", "depends on forbidden axioms [sorryAx]")
     return finish(argv)

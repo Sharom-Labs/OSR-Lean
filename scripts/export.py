@@ -181,7 +181,7 @@ class Exporter:
                          + [k for k in ("base", "tables", "extras") if k in by_kind]) or "no part"
         print(f"export: writing {what}; reading {len(names)} new modules "
               f"({'the whole library' if whole else f'{len(modules)} modules'} imported)", flush=True)
-        if whole and not self.fetching:
+        if whole and len(plan.library) > MANY and not self.fetching:
             self.fetching = True
             threading.Thread(target=prefetch, args=([d for d in package_dirs() if d.is_dir()],), daemon=True).start()
         if not self.lean(lines, None if whole else modules):
