@@ -29,7 +29,7 @@ def rubi07_02_06Rule022ArccoshOfFunctionReductionNonconstantFunction : CalculusR
 noncomputable def rubi07_02_06Rule022ArccoshOfFunctionReductionNonconstantFunction.heads : List HeadSemantics := [OSR.Heads.derivative,
     OSR.Heads.differentiable, OSR.Heads.nonconstant]
 
-theorem rubi07_02_06Rule022ArccoshOfFunctionReductionNonconstantFunction_holds_real_with_heads {E : HeadInterpretation ℝ} (L : InterpretationLaws (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E))
+theorem rubi07_02_06Rule022ArccoshOfFunctionReductionNonconstantFunction_holds_real_with_heads_aux {E : HeadInterpretation ℝ} (L : InterpretationLaws (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E))
     (cc : ArccoshDerivativeLaws (FieldInterpretation.real.withHeadInterpretation E))
     (rd : DerivativeHeadHasItsMeaning (FieldInterpretation.real.withHeadInterpretation E)) (dd : DifferentiableHeadHasItsMeaning (FieldInterpretation.real.withHeadInterpretation E)) :
     ReductionHoldsForAllExponents (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) "x" rubi07_02_06Rule022ArccoshOfFunctionReductionNonconstantFunction.conditions
@@ -96,7 +96,7 @@ theorem rubi07_02_06Rule022ArccoshOfFunctionReductionNonconstantFunction_holds_r
       Heads.nonconstant, Heads.nonconstantSymbol], fun E hE =>
     have dd := differentiableHeadHasItsMeaning_real (by simp [rubi07_02_06Rule022ArccoshOfFunctionReductionNonconstantFunction.heads]) hE
     ⟨(rubi07_02_06Rule022ArccoshOfFunctionReductionNonconstantFunction_branch_cuts_thin_real_of_differentiableHeadHasItsMeaning dd (nonconstantHeadHasItsMeaning_real (by simp [rubi07_02_06Rule022ArccoshOfFunctionReductionNonconstantFunction.heads]) hE)).branchCutsLeaveAPoint,
-      rubi07_02_06Rule022ArccoshOfFunctionReductionNonconstantFunction_holds_real_with_heads (.realWithHeads E) (ArccoshDerivativeLaws.real_with_heads E)
+      rubi07_02_06Rule022ArccoshOfFunctionReductionNonconstantFunction_holds_real_with_heads_aux (.realWithHeads E) (ArccoshDerivativeLaws.real_with_heads E)
         (derivativeHeadHasItsMeaning_real (by simp [rubi07_02_06Rule022ArccoshOfFunctionReductionNonconstantFunction.heads]) hE) dd⟩⟩
 
 /-- No interval is left out. -/
@@ -115,7 +115,7 @@ def rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReductionNoncons
 noncomputable def rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReductionNonconstantFunction.heads : List HeadSemantics := [OSR.Heads.derivative,
     OSR.Heads.differentiable, OSR.Heads.nonconstant]
 
-theorem rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReductionNonconstantFunction_holds_real_with_heads {E : HeadInterpretation ℝ} (L : InterpretationLaws (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E))
+theorem rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReductionNonconstantFunction_holds_real_with_heads_aux {E : HeadInterpretation ℝ} (L : InterpretationLaws (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E))
     (cc : ArccoshDerivativeLaws (FieldInterpretation.real.withHeadInterpretation E))
     (rd : DerivativeHeadHasItsMeaning (FieldInterpretation.real.withHeadInterpretation E)) (dd : DifferentiableHeadHasItsMeaning (FieldInterpretation.real.withHeadInterpretation E)) :
     ReductionHoldsForAllExponents (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) "x" rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReductionNonconstantFunction.conditions
@@ -199,7 +199,7 @@ theorem rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReductionNon
       Heads.nonconstant, Heads.nonconstantSymbol], fun E hE =>
     have dd := differentiableHeadHasItsMeaning_real (by simp [rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReductionNonconstantFunction.heads]) hE
     ⟨(rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReductionNonconstantFunction_branch_cuts_thin_real_of_differentiableHeadHasItsMeaning dd (nonconstantHeadHasItsMeaning_real (by simp [rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReductionNonconstantFunction.heads]) hE)).branchCutsLeaveAPoint,
-      rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReductionNonconstantFunction_holds_real_with_heads (.realWithHeads E) (ArccoshDerivativeLaws.real_with_heads E)
+      rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReductionNonconstantFunction_holds_real_with_heads_aux (.realWithHeads E) (ArccoshDerivativeLaws.real_with_heads E)
         (derivativeHeadHasItsMeaning_real (by simp [rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReductionNonconstantFunction.heads]) hE) dd⟩⟩
 
 /-- No interval is left out. -/

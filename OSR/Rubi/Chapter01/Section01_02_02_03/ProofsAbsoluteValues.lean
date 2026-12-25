@@ -362,7 +362,7 @@ theorem Section01_02_02_03.eventually_ne_zero_quartic {a : ℝ} (b c : ℝ) (ha 
       · exact eventually_ne_zero_quadratic a b hc _
     exact (hsq.eventually hq).mono fun v h h0 => h (by linear_combination h0)
 
-theorem rubi01_02_02_03Rule107SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewritingCorrected_holds_real_with_heads (E : HeadInterpretation ℝ) :
+theorem rubi01_02_02_03Rule107SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewritingCorrected_holds_real_with_heads_aux (E : HeadInterpretation ℝ) :
     ReductionHoldsForAllExponents (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) "x" rubi01_02_02_03Rule107SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewritingCorrected.conditions
       (.app2 .add (.app2 .mul (.int 0) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 4)))) (.int (-1)))) rubi01_02_02_03Rule107SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewritingCorrected.body)
       rubi01_02_02_03Rule107SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewritingCorrected.result rubi01_02_02_03Rule107SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewritingCorrected.integrals := by
@@ -404,7 +404,7 @@ theorem rubi01_02_02_03Rule107SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewri
 
 theorem rubi01_02_02_03Rule107SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewritingCorrected_holds_real :
     CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule107SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewritingCorrected.heads rubi01_02_02_03Rule107SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewritingCorrected .real := by
-  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_02_03Rule107SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewritingCorrected.heads], fun E _ => ⟨?_, (rubi01_02_02_03Rule107SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewritingCorrected_holds_real_with_heads E).holds_away_from_excluded_expression _⟩⟩
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_02_03Rule107SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewritingCorrected.heads], fun E _ => ⟨?_, (rubi01_02_02_03Rule107SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewritingCorrected_holds_real_with_heads_aux E).holds_away_from_excluded_expression _⟩⟩
   refine (InterpretationLawsNearPoint.realWithHeads E).excluded_point_isolated fun env hc x hN => ?_
   simp only [rubi01_02_02_03Rule107SqrtQuarticTrinomialOverSqrtQuadraticBinomialRewritingCorrected, AllConditionsHold, ConditionHolds, TermIsDefined, exprValue, String.reduceEq, ne_eq, not_false_eq_true,
     Function.update_of_ne, Function.update_self, true_and, and_true, Int.reduceNeg, Int.reduceLT,

@@ -128,7 +128,7 @@ theorem rubi07_03_04Rule091LinearInArctanhOverProductOfXAndSqrtQuadraticBinomial
   exact (definedWithPowers_undefinedOnBranchCutsOf_real _ _).2 ⟨hv, by simpa [rubi07_03_04Rule091LinearInArctanhOverProductOfXAndSqrtQuadraticBinomialClosedForm, DefinedWithPowers, evalWithPowers] using hv0⟩
 
 /-- The rule over ℝ for the integrand on `c x > 0`. -/
-theorem rubi07_03_04Rule091LinearInArctanhOverProductOfXAndSqrtQuadraticBinomialClosedForm_holds_real_with_heads {E : HeadInterpretation ℝ} (hE : E.Admits HeadSemantics.real rubi07_03_04Rule091LinearInArctanhOverProductOfXAndSqrtQuadraticBinomialClosedForm.heads) :
+theorem rubi07_03_04Rule091LinearInArctanhOverProductOfXAndSqrtQuadraticBinomialClosedForm_holds_real_with_heads_aux {E : HeadInterpretation ℝ} (hE : E.Admits HeadSemantics.real rubi07_03_04Rule091LinearInArctanhOverProductOfXAndSqrtQuadraticBinomialClosedForm.heads) :
     AntiderivativeHoldsForAllExponents (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) "x" rubi07_03_04Rule091LinearInArctanhOverProductOfXAndSqrtQuadraticBinomialClosedForm.conditions
       (undefinedOnBranchCutsOf rubi07_03_04Rule091LinearInArctanhOverProductOfXAndSqrtQuadraticBinomialClosedForm.body rubi07_03_04Rule091LinearInArctanhOverProductOfXAndSqrtQuadraticBinomialClosedForm.offCutReal) rubi07_03_04Rule091LinearInArctanhOverProductOfXAndSqrtQuadraticBinomialClosedForm.result := by
   have K := PowerDerivativeLaws.realWithHeads E
@@ -177,7 +177,7 @@ theorem rubi07_03_04Rule091LinearInArctanhOverProductOfXAndSqrtQuadraticBinomial
 /-- RUBI 7.3.1 #103 over ℝ, where `c x > 0`. -/
 theorem rubi07_03_04Rule091LinearInArctanhOverProductOfXAndSqrtQuadraticBinomialClosedForm_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule091LinearInArctanhOverProductOfXAndSqrtQuadraticBinomialClosedForm.heads rubi07_03_04Rule091LinearInArctanhOverProductOfXAndSqrtQuadraticBinomialClosedForm .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi07_03_04Rule091LinearInArctanhOverProductOfXAndSqrtQuadraticBinomialClosedForm.heads, Heads.polyLog],
-    fun E hE => ⟨rubi07_03_04Rule091LinearInArctanhOverProductOfXAndSqrtQuadraticBinomialClosedForm_branch_cuts_cover_real E, rubi07_03_04Rule091LinearInArctanhOverProductOfXAndSqrtQuadraticBinomialClosedForm_holds_real_with_heads hE⟩⟩
+    fun E hE => ⟨rubi07_03_04Rule091LinearInArctanhOverProductOfXAndSqrtQuadraticBinomialClosedForm_branch_cuts_cover_real E, rubi07_03_04Rule091LinearInArctanhOverProductOfXAndSqrtQuadraticBinomialClosedForm_holds_real_with_heads_aux hE⟩⟩
 
 /-- RUBI 7.3.1 #103, over ℂ off the segment where `PolyLog[2, y]` has no value. -/
 theorem rubi07_03_04Rule091LinearInArctanhOverProductOfXAndSqrtQuadraticBinomialClosedForm_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_04Rule091LinearInArctanhOverProductOfXAndSqrtQuadraticBinomialClosedForm.heads rubi07_03_04Rule091LinearInArctanhOverProductOfXAndSqrtQuadraticBinomialClosedForm .complex :=

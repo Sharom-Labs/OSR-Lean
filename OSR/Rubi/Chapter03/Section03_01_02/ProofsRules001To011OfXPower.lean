@@ -53,7 +53,7 @@ open OSR OSR.Calculus Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
 
 /-- `integration.rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormNondegenerate` over ℝ in the extension. -/
-theorem rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormNondegenerate_holds_real_with_heads (P : FractionalPower.PowerExtension FieldInterpretation.real) (K : FractionalPower.PowerDerivativeLaws FieldInterpretation.real P) :
+theorem rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormNondegenerate_holds_real_with_heads_aux (P : FractionalPower.PowerExtension FieldInterpretation.real) (K : FractionalPower.PowerDerivativeLaws FieldInterpretation.real P) :
     FractionalPower.AntiderivativeHoldsForAllExponents FieldInterpretation.real P "x" rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormNondegenerate.conditions rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormNondegenerate.body
       rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormNondegenerate.result := by
   intro env hcs t hF
@@ -89,7 +89,7 @@ theorem rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormNondegenerate
   linear_combination (-(U * (a + b * Lg)) - U * b * n * d * (m + 1) * Di2) * hi1 + (U * b * n * d * Di1) * hi2
 
 theorem rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormNondegenerate_holds_real : rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormNondegenerate.HoldsForAllExponents .real :=
-  rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormNondegenerate_holds_real_with_heads FractionalPower.PowerExtension.real FractionalPower.PowerDerivativeLaws.real
+  rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormNondegenerate_holds_real_with_heads_aux FractionalPower.PowerExtension.real FractionalPower.PowerDerivativeLaws.real
 
 end
 

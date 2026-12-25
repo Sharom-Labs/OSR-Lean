@@ -372,7 +372,7 @@ theorem Section03_05.complex_zpow_eq_zpow_of_mul_log (f u a : ℂ) (n m : ℤ) (
   simpa [hn,hm] using complex_cpow_mul_log_comm f u a hf hu
 
 /-- `rubi03_05Rule041ExpOfLogOfFunctionRewritingNondegenerate`, stated through its shared definition. -/
-def rubi03_05Rule041ExpOfLogOfFunctionRewritingNondegenerate : CalculusRule := logarithmSwapRepairedRule
+def rubi03_05Rule041ExpOfLogOfFunctionRewritingNondegenerate : CalculusRule := { logarithmSwapRepairedRule with id := "integration.rubi03_05Rule041ExpOfLogOfFunctionRewritingNondegenerate" }
 
 theorem rubi03_05Rule041ExpOfLogOfFunctionRewritingNondegenerate_holds_complex_integer_exponents : rubi03_05Rule041ExpOfLogOfFunctionRewritingNondegenerate.Holds .complex := by
   show logarithmSwapRepairedRule.Holds .complex

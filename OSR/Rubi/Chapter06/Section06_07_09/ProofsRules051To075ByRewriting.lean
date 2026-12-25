@@ -165,7 +165,7 @@ theorem Section06_07_09.weightedRecurrenceStep_ruleSinhTimesCoshPowersToSinhDoub
   simpa [ruleSinhTimesCoshPowersToSinhDoubleAngle,derivedRuleFromRubiFile,Defined,eval,assignmentWithUAndX,h,eq,ok,im,nz] using And.intro dn fact
 
 /-- `rubi06_07_09Rule061FunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewriting`, stated through its shared definition. -/
-def rubi06_07_09Rule061FunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewriting : CalculusRule := ruleSinhTimesCoshPowersToSinhDoubleAngle
+def rubi06_07_09Rule061FunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewriting : CalculusRule := { ruleSinhTimesCoshPowersToSinhDoubleAngle with id := "integration.rubi06_07_09Rule061FunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewriting" }
 
 theorem rubi06_07_09Rule061FunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewriting_holds_real_integer_exponents : rubi06_07_09Rule061FunctionTimesPowerOfSinhOfFunctionTimesPowerOfCoshOfFunctionRewriting.Holds .real := by
   show ruleSinhTimesCoshPowersToSinhDoubleAngle.Holds .real
@@ -190,7 +190,7 @@ theorem Section06_07_09.weightedRecurrenceStep_ruleProductOfCoshPowersToDoubleAn
   weightedRecurrenceStep_hyperbolic_double_angle I hyperbolicCosineExpression (I.fn .cosh) (I.fnDefined .cosh) (fun _ _ => rfl) (fun _ _ => Iff.rfl)
 
 /-- `rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewriting`, stated through its shared definition. -/
-def rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewriting : CalculusRule := ruleProductOfSinhPowersToDoubleAngle
+def rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewriting : CalculusRule := { ruleProductOfSinhPowersToDoubleAngle with id := "integration.rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewriting" }
 
 theorem rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewriting_holds_real_integer_exponents : rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewriting.Holds .real := by
   show ruleProductOfSinhPowersToDoubleAngle.Holds .real
@@ -201,7 +201,7 @@ theorem rubi06_07_09Rule055FunctionTimesTwoPowersOfSinhOfFunctionRewriting_holds
   exact rewriting_holds_of_weighted_recurrence (Section06_07_09.weightedRecurrenceStep_ruleProductOfSinhPowersToDoubleAngle _)
 
 /-- `rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewriting`, stated through its shared definition. -/
-def rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewriting : CalculusRule := ruleProductOfCoshPowersToDoubleAngle
+def rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewriting : CalculusRule := { ruleProductOfCoshPowersToDoubleAngle with id := "integration.rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewriting" }
 
 theorem rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewriting_holds_real_integer_exponents : rubi06_07_09Rule056FunctionTimesTwoPowersOfCoshOfFunctionRewriting.Holds .real := by
   show ruleProductOfCoshPowersToDoubleAngle.Holds .real

@@ -55,7 +55,7 @@ theorem Section06_07_09.weightedRecurrenceStep_ruleCoshSinhCombinationPowerToExp
   simpa [expReduceWithConditionBNonzero,ruleCoshSinhCombinationPowerToExponential,derivedRuleFromRubiFile,assignmentWithUAndX,Defined,eval,hn,base,ie,hb] using src.2
 
 /-- `rubi06_07_09Rule092FunctionTimesPowerOfLinearInCoshOfFunctionAndSinhOfFunctionRewritingNondegenerate`, stated through its shared definition. -/
-def rubi06_07_09Rule092FunctionTimesPowerOfLinearInCoshOfFunctionAndSinhOfFunctionRewritingNondegenerate : CalculusRule := expReduceWithConditionBNonzero
+def rubi06_07_09Rule092FunctionTimesPowerOfLinearInCoshOfFunctionAndSinhOfFunctionRewritingNondegenerate : CalculusRule := { expReduceWithConditionBNonzero with id := "integration.rubi06_07_09Rule092FunctionTimesPowerOfLinearInCoshOfFunctionAndSinhOfFunctionRewritingNondegenerate" }
 
 theorem rubi06_07_09Rule092FunctionTimesPowerOfLinearInCoshOfFunctionAndSinhOfFunctionRewritingNondegenerate_holds_real_integer_exponents : rubi06_07_09Rule092FunctionTimesPowerOfLinearInCoshOfFunctionAndSinhOfFunctionRewritingNondegenerate.Holds .real := by
   show expReduceWithConditionBNonzero.Holds .real
@@ -72,10 +72,12 @@ open OSR OSR.Calculus OSR.Toolkit
 
 /-- `rubi06_07_09Rule084PowerOfSechOfFunctionTimesPowerOfLinearInTanhOfFunctionRewriting`, stated through its shared definition, for every integer exponent. -/
 def rubi06_07_09Rule084PowerOfSechOfFunctionTimesPowerOfLinearInTanhOfFunctionRewriting : CalculusRule := {ruleSechPowerOverPowerOfCombination with
+  id := "integration.rubi06_07_09Rule084PowerOfSechOfFunctionTimesPowerOfLinearInTanhOfFunctionRewriting"
   conditions := [.int (.var "m"), .eq (.app2 .add (.var "m") (.var "n")) (.int 0)]}
 
 /-- `rubi06_07_09Rule085PowerOfCschOfFunctionTimesPowerOfLinearInCothOfFunctionRewriting`, stated through its shared definition, for every integer exponent. -/
 def rubi06_07_09Rule085PowerOfCschOfFunctionTimesPowerOfLinearInCothOfFunctionRewriting : CalculusRule := {ruleCschPowerOverPowerOfCombination with
+  id := "integration.rubi06_07_09Rule085PowerOfCschOfFunctionTimesPowerOfLinearInCothOfFunctionRewriting"
   conditions := [.int (.var "m"), .eq (.app2 .add (.var "m") (.var "n")) (.int 0)]}
 
 end
@@ -107,6 +109,7 @@ variable {K : Type} [NontriviallyNormedField K]
 
 /-- `rubi06_07_09Rule092FunctionTimesPowerOfLinearInCoshOfFunctionAndSinhOfFunctionRewriting`, stated through its shared definition. -/
 def rubi06_07_09Rule092FunctionTimesPowerOfLinearInCoshOfFunctionAndSinhOfFunctionRewriting : CalculusRule := { Toolkit.ruleCoshSinhCombinationPowerToExponential with
+  id := "integration.rubi06_07_09Rule092FunctionTimesPowerOfLinearInCoshOfFunctionAndSinhOfFunctionRewriting"
   conditions := Toolkit.ruleCoshSinhCombinationPowerToExponential.conditions ++
     [.ne (.var "u") (.int 0), .ne (.var "a") (.int 0), .ne (.var "b") (.int 0), .ne (.var "n") (.int 0)] }
 

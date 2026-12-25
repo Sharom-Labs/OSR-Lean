@@ -43,7 +43,7 @@ theorem Section01_02_01_01.quadratic_derivative_zeros_isolated (E : HeadInterpre
     exact mul_left_cancel₀ (mul_ne_zero two_ne_zero c0) (by linear_combination h2 - h1)
   · exact nhdsWithin_le_nhds (hw.continuousAt.eventually_ne h1)
 
-theorem rubi01_02_01_01Rule022QuadraticPowerSubstitution_holds_real_with_heads (E : HeadInterpretation ℝ) :
+theorem rubi01_02_01_01Rule022QuadraticPowerSubstitution_holds_real_with_heads_aux (E : HeadInterpretation ℝ) :
     SubstitutionHoldsForAllExponents (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) "x" rubi01_02_01_01Rule022QuadraticPowerSubstitution.conditions
       (undefinedAtZerosOf rubi01_02_01_01Rule022QuadraticPowerSubstitution.body [(.app2 .add (.var "b") (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "x")))]) rubi01_02_01_01Rule022QuadraticPowerSubstitution.result rubi01_02_01_01Rule022QuadraticPowerSubstitution.integrals rubi01_02_01_01Rule022QuadraticPowerSubstitution.substs := by
   refine (InterpretationLaws.realWithHeads E).substitution_holds_near_point fun env hc t hF => ?_
@@ -86,7 +86,7 @@ theorem rubi01_02_01_01Rule022QuadraticPowerSubstitution_holds_real_with_heads (
     rw [Real.sqrt_sq_eq_abs, hv]
     field_simp
 
-theorem rubi01_02_01_01Rule023QuadraticPowerSubstitution_holds_real_with_heads (E : HeadInterpretation ℝ) :
+theorem rubi01_02_01_01Rule023QuadraticPowerSubstitution_holds_real_with_heads_aux (E : HeadInterpretation ℝ) :
     SubstitutionHoldsForAllExponents (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) "x" rubi01_02_01_01Rule023QuadraticPowerSubstitution.conditions
       (undefinedAtZerosOf rubi01_02_01_01Rule023QuadraticPowerSubstitution.body [(.app2 .add (.var "b") (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "x")))]) rubi01_02_01_01Rule023QuadraticPowerSubstitution.result rubi01_02_01_01Rule023QuadraticPowerSubstitution.integrals rubi01_02_01_01Rule023QuadraticPowerSubstitution.substs := by
   refine (InterpretationLaws.realWithHeads E).substitution_holds_near_point fun env hc t hF => ?_
@@ -130,9 +130,9 @@ theorem rubi01_02_01_01Rule023QuadraticPowerSubstitution_holds_real_with_heads (
     field_simp
 
 theorem rubi01_02_01_01Rule022QuadraticPowerSubstitution_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01Rule022QuadraticPowerSubstitution.heads rubi01_02_01_01Rule022QuadraticPowerSubstitution .real :=
-  ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_01Rule022QuadraticPowerSubstitution.heads], fun E _ => ⟨Section01_02_01_01.quadratic_derivative_zeros_isolated E fun env h => by simpa [rubi01_02_01_01Rule022QuadraticPowerSubstitution, AllConditionsHold, ConditionHolds, TermIsDefined, exprValue] using h.2.2, rubi01_02_01_01Rule022QuadraticPowerSubstitution_holds_real_with_heads E⟩⟩
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_01Rule022QuadraticPowerSubstitution.heads], fun E _ => ⟨Section01_02_01_01.quadratic_derivative_zeros_isolated E fun env h => by simpa [rubi01_02_01_01Rule022QuadraticPowerSubstitution, AllConditionsHold, ConditionHolds, TermIsDefined, exprValue] using h.2.2, rubi01_02_01_01Rule022QuadraticPowerSubstitution_holds_real_with_heads_aux E⟩⟩
 
 theorem rubi01_02_01_01Rule023QuadraticPowerSubstitution_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01Rule023QuadraticPowerSubstitution.heads rubi01_02_01_01Rule023QuadraticPowerSubstitution .real :=
-  ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_01Rule023QuadraticPowerSubstitution.heads], fun E _ => ⟨Section01_02_01_01.quadratic_derivative_zeros_isolated E fun env h => by simpa [rubi01_02_01_01Rule023QuadraticPowerSubstitution, AllConditionsHold, ConditionHolds, TermIsDefined, exprValue] using h.2.2, rubi01_02_01_01Rule023QuadraticPowerSubstitution_holds_real_with_heads E⟩⟩
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_01Rule023QuadraticPowerSubstitution.heads], fun E _ => ⟨Section01_02_01_01.quadratic_derivative_zeros_isolated E fun env h => by simpa [rubi01_02_01_01Rule023QuadraticPowerSubstitution, AllConditionsHold, ConditionHolds, TermIsDefined, exprValue] using h.2.2, rubi01_02_01_01Rule023QuadraticPowerSubstitution_holds_real_with_heads_aux E⟩⟩
 
 end OSR.Rubi

@@ -175,7 +175,7 @@ theorem rubi01_01_02_06Rule013XPowerTimesTwoQuadraticBinomialPowersTimesQuadrati
 
 theorem rubi01_01_02_06Rule013XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialExpansionNondegenerate_holds_complex_integer_exponents : rubi01_01_02_06Rule013XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialExpansionNondegenerate.Holds .complex := rubi01_01_02_06Rule013XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialExpansionNondegenerate_holds_of_laws_integer_exponents _
 
-theorem rubi01_01_02_06Rule014XPowerTimesThreeQuadraticBinomialPowersExpansionNondegenerate_holds_real_with_heads_integer_exponents   : ReductionHolds FieldInterpretation.real "x" rubi01_01_02_06Rule014XPowerTimesThreeQuadraticBinomialPowersExpansionNondegenerate.conditions rubi01_01_02_06Rule014XPowerTimesThreeQuadraticBinomialPowersExpansionNondegenerate.body rubi01_01_02_06Rule014XPowerTimesThreeQuadraticBinomialPowersExpansionNondegenerate.result rubi01_01_02_06Rule014XPowerTimesThreeQuadraticBinomialPowersExpansionNondegenerate.integrals := by
+theorem rubi01_01_02_06Rule014XPowerTimesThreeQuadraticBinomialPowersExpansionNondegenerate_holds_real_with_heads_integer_exponents_aux   : ReductionHolds FieldInterpretation.real "x" rubi01_01_02_06Rule014XPowerTimesThreeQuadraticBinomialPowersExpansionNondegenerate.conditions rubi01_01_02_06Rule014XPowerTimesThreeQuadraticBinomialPowersExpansionNondegenerate.body rubi01_01_02_06Rule014XPowerTimesThreeQuadraticBinomialPowersExpansionNondegenerate.result rubi01_01_02_06Rule014XPowerTimesThreeQuadraticBinomialPowersExpansionNondegenerate.integrals := by
   intro env guards t source
   have im : intValue? (-1:ℝ)=some (-1:ℤ) := (intValue?_eq_some_iff _ _).2 (by norm_num)
   have i2 : intValue? (2:ℝ)=some (2:ℤ) := (intValue?_eq_some_iff _ _).2 (by norm_num)
@@ -238,7 +238,7 @@ theorem rubi01_01_02_06Rule014XPowerTimesThreeQuadraticBinomialPowersExpansionNo
         field_simp [nz]
         linear_combination V*W*P*Q*t^2*scale
 
-theorem rubi01_01_02_06Rule014XPowerTimesThreeQuadraticBinomialPowersExpansionNondegenerate_holds_real_integer_exponents : rubi01_01_02_06Rule014XPowerTimesThreeQuadraticBinomialPowersExpansionNondegenerate.Holds .real := rubi01_01_02_06Rule014XPowerTimesThreeQuadraticBinomialPowersExpansionNondegenerate_holds_real_with_heads_integer_exponents
+theorem rubi01_01_02_06Rule014XPowerTimesThreeQuadraticBinomialPowersExpansionNondegenerate_holds_real_integer_exponents : rubi01_01_02_06Rule014XPowerTimesThreeQuadraticBinomialPowersExpansionNondegenerate.Holds .real := rubi01_01_02_06Rule014XPowerTimesThreeQuadraticBinomialPowersExpansionNondegenerate_holds_real_with_heads_integer_exponents_aux
 
 end
 
@@ -283,7 +283,7 @@ theorem rubi01_01_02_06Rule013XPowerTimesTwoQuadraticBinomialPowersTimesQuadrati
   intro c hc
   exact gs c (List.mem_append_left _ hc)
 
-theorem rubi01_01_02_06Rule014XPowerTimesThreeQuadraticBinomialPowersExpansion_not_holds_real_with_heads_integer_exponents  : ¬ ReductionHolds FieldInterpretation.real "x" (rubi01_01_02_06Rule014XPowerTimesThreeQuadraticBinomialPowersExpansion.conditions ++ [.ne (.var "e") (.int 0)]) rubi01_01_02_06Rule014XPowerTimesThreeQuadraticBinomialPowersExpansion.body rubi01_01_02_06Rule014XPowerTimesThreeQuadraticBinomialPowersExpansion.result rubi01_01_02_06Rule014XPowerTimesThreeQuadraticBinomialPowersExpansion.integrals := by
+theorem rubi01_01_02_06Rule014XPowerTimesThreeQuadraticBinomialPowersExpansion_not_holds_real_with_heads_integer_exponents_aux  : ¬ ReductionHolds FieldInterpretation.real "x" (rubi01_01_02_06Rule014XPowerTimesThreeQuadraticBinomialPowersExpansion.conditions ++ [.ne (.var "e") (.int 0)]) rubi01_01_02_06Rule014XPowerTimesThreeQuadraticBinomialPowersExpansion.body rubi01_01_02_06Rule014XPowerTimesThreeQuadraticBinomialPowersExpansion.result rubi01_01_02_06Rule014XPowerTimesThreeQuadraticBinomialPowersExpansion.integrals := by
   let sample := fun s:String => if s="e" then 2 else (1:ℝ)
   intro valid
   have gs : ∀ c ∈ (rubi01_01_02_06Rule014XPowerTimesThreeQuadraticBinomialPowersExpansion.conditions ++ [.ne (.var "e") (.int 0)]), c.Holds FieldInterpretation.real sample := by norm_num [rubi01_01_02_06Rule014XPowerTimesThreeQuadraticBinomialPowersExpansion,Defined,eval,Condition.Holds,sample,FieldInterpretation.real,Toolkit.intValue_real_neg_one,Toolkit.intValue_real_zero,Toolkit.intValue_real_one,Toolkit.intValue_real_two,Toolkit.intValue_real_three,Toolkit.intValue_real_four,Real.sqrt_eq_zero']
@@ -305,7 +305,7 @@ theorem rubi01_01_02_06Rule014XPowerTimesThreeQuadraticBinomialPowersExpansion_n
 /-- counterexample over ℝ: the witness is in the proof (no finding was recorded for it before core v2). -/
 theorem rubi01_01_02_06Rule014XPowerTimesThreeQuadraticBinomialPowersExpansion_not_holds_real_integer_exponents : ¬ rubi01_01_02_06Rule014XPowerTimesThreeQuadraticBinomialPowersExpansion.Holds .real := by
   intro h
-  apply rubi01_01_02_06Rule014XPowerTimesThreeQuadraticBinomialPowersExpansion_not_holds_real_with_heads_integer_exponents
+  apply rubi01_01_02_06Rule014XPowerTimesThreeQuadraticBinomialPowersExpansion_not_holds_real_with_heads_integer_exponents_aux
   intro ρ gs
   apply h ρ
   intro c hc
@@ -430,7 +430,7 @@ macro_rules
   | `(tactic| projectGuard [$xs,*] from $h) => `(tactic| simpa [$xs,*] using $h)
 variable {K : Type} [NontriviallyNormedField K]
 
-theorem rubi01_01_02_06Rule019XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialExpansionNondegenerate_holds_real_with_heads_integer_exponents  : ReductionHolds FieldInterpretation.real "x" rubi01_01_02_06Rule019XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialExpansionNondegenerate.conditions rubi01_01_02_06Rule019XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialExpansionNondegenerate.body rubi01_01_02_06Rule019XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialExpansionNondegenerate.result rubi01_01_02_06Rule019XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialExpansionNondegenerate.integrals := by
+theorem rubi01_01_02_06Rule019XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialExpansionNondegenerate_holds_real_with_heads_integer_exponents_aux  : ReductionHolds FieldInterpretation.real "x" rubi01_01_02_06Rule019XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialExpansionNondegenerate.conditions rubi01_01_02_06Rule019XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialExpansionNondegenerate.body rubi01_01_02_06Rule019XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialExpansionNondegenerate.result rubi01_01_02_06Rule019XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialExpansionNondegenerate.integrals := by
   intro env guards t source
   have im : intValue? (-1:ℝ)=some (-1:ℤ) := (intValue?_eq_some_iff _ _).2 (by norm_num)
   have i2 : intValue? (2:ℝ)=some (2:ℤ) := (intValue?_eq_some_iff _ _).2 (by norm_num)
@@ -488,7 +488,7 @@ theorem rubi01_01_02_06Rule019XPowerTimesTwoQuadraticBinomialPowersTimesQuadrati
         rw [Toolkit.zpow_add_two_of_defined t jm domain,mul_zpow]
         ring
 
-theorem rubi01_01_02_06Rule019XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialExpansionNondegenerate_holds_real_integer_exponents : rubi01_01_02_06Rule019XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialExpansionNondegenerate.Holds .real := rubi01_01_02_06Rule019XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialExpansionNondegenerate_holds_real_with_heads_integer_exponents
+theorem rubi01_01_02_06Rule019XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialExpansionNondegenerate_holds_real_integer_exponents : rubi01_01_02_06Rule019XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialExpansionNondegenerate.Holds .real := rubi01_01_02_06Rule019XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialExpansionNondegenerate_holds_real_with_heads_integer_exponents_aux
 
 end
 

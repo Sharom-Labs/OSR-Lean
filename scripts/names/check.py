@@ -70,9 +70,12 @@ def text_problems(path: str, text: str) -> list[tuple[int, str]]:
 
 
 def lean_text(modules: list[str]) -> str:
+    # A Lean list literal nests one constructor per element; split large module lists before elaboration.
+    chunks = [", ".join(f"`{m}" for m in modules[i:i + 128]) for i in range(0, len(modules), 128)]
+    names = ",\n".join(f"[{chunk}]" for chunk in chunks)
     return ((HERE / "CheckNames.lean").read_text(encoding="utf-8")
             .replace("{imports}", "\n".join(f"import {m}" for m in modules), 1)
-            .replace("{modules}", ", ".join(f"`{m}" for m in modules), 1))
+            .replace("[{modules}]", f"(List.flatten [{names}])", 1))
 
 
 UNKNOWN = re.compile(r": error: (\S+): `(\S+)` is not the name of a definition")

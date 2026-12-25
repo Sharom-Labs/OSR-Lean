@@ -27,7 +27,7 @@ def rubi05_01_06Rule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFu
 noncomputable def rubi05_01_06Rule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFunction.heads : List HeadSemantics := [OSR.Heads.derivative,
     OSR.Heads.differentiable, OSR.Heads.nonconstant]
 
-theorem rubi05_01_06Rule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFunction_holds_real_with_heads {E : HeadInterpretation ℝ} (rd : DerivativeHeadHasItsMeaning (FieldInterpretation.real.withHeadInterpretation E))
+theorem rubi05_01_06Rule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFunction_holds_real_with_heads_aux {E : HeadInterpretation ℝ} (rd : DerivativeHeadHasItsMeaning (FieldInterpretation.real.withHeadInterpretation E))
     (dd : DifferentiableHeadHasItsMeaning (FieldInterpretation.real.withHeadInterpretation E)) (dn : NonconstantHeadHasItsMeaning (FieldInterpretation.real.withHeadInterpretation E)) :
     SharedIntegralReductionHoldsForAllExponents (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) "x" rubi05_01_06Rule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFunction.conditions
       (undefinedOnBranchCutsOf rubi05_01_06Rule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFunction.body [oneMinusUSquared]) rubi05_01_06Rule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFunction.result rubi05_01_06Rule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFunction.integrals := by
@@ -90,7 +90,7 @@ theorem rubi05_01_06Rule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconsta
 theorem rubi05_01_06Rule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFunction_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_06Rule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFunction.heads rubi05_01_06Rule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFunction .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi05_01_06Rule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFunction.heads, Heads.derivative, Heads.differentiable, Heads.nonconstant,
       Heads.nonconstantSymbol], fun E hE => ⟨(rubi05_01_06Rule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFunction_branch_cuts_thin_real_of_admits hE).branchCutsLeaveAPoint,
-    rubi05_01_06Rule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFunction_holds_real_with_heads (derivativeHeadHasItsMeaning_real (by simp [rubi05_01_06Rule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFunction.heads]) hE)
+    rubi05_01_06Rule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFunction_holds_real_with_heads_aux (derivativeHeadHasItsMeaning_real (by simp [rubi05_01_06Rule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFunction.heads]) hE)
       (differentiableHeadHasItsMeaning_real (by simp [rubi05_01_06Rule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFunction.heads]) hE) (nonconstantHeadHasItsMeaning_real (by simp [rubi05_01_06Rule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFunction.heads]) hE)⟩⟩
 
 /-- No interval is left out. -/
@@ -105,7 +105,7 @@ def rubi05_01_06Rule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFu
 noncomputable def rubi05_01_06Rule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFunction.heads : List HeadSemantics := [OSR.Heads.derivative,
     OSR.Heads.differentiable, OSR.Heads.nonconstant]
 
-theorem rubi05_01_06Rule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFunction_holds_real_with_heads {E : HeadInterpretation ℝ} (rd : DerivativeHeadHasItsMeaning (FieldInterpretation.real.withHeadInterpretation E))
+theorem rubi05_01_06Rule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFunction_holds_real_with_heads_aux {E : HeadInterpretation ℝ} (rd : DerivativeHeadHasItsMeaning (FieldInterpretation.real.withHeadInterpretation E))
     (dd : DifferentiableHeadHasItsMeaning (FieldInterpretation.real.withHeadInterpretation E)) (dn : NonconstantHeadHasItsMeaning (FieldInterpretation.real.withHeadInterpretation E)) :
     SharedIntegralReductionHoldsForAllExponents (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) "x" rubi05_01_06Rule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFunction.conditions
       (undefinedOnBranchCutsOf rubi05_01_06Rule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFunction.body [oneMinusUSquared]) rubi05_01_06Rule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFunction.result rubi05_01_06Rule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFunction.integrals := by
@@ -168,7 +168,7 @@ theorem rubi05_01_06Rule043FunctionTimesLinearInArccosOfFunctionByPartsNonconsta
 theorem rubi05_01_06Rule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFunction_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_06Rule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFunction.heads rubi05_01_06Rule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFunction .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi05_01_06Rule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFunction.heads, Heads.derivative, Heads.differentiable, Heads.nonconstant,
       Heads.nonconstantSymbol], fun E hE => ⟨(rubi05_01_06Rule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFunction_branch_cuts_thin_real_of_admits hE).branchCutsLeaveAPoint,
-    rubi05_01_06Rule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFunction_holds_real_with_heads (derivativeHeadHasItsMeaning_real (by simp [rubi05_01_06Rule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFunction.heads]) hE)
+    rubi05_01_06Rule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFunction_holds_real_with_heads_aux (derivativeHeadHasItsMeaning_real (by simp [rubi05_01_06Rule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFunction.heads]) hE)
       (differentiableHeadHasItsMeaning_real (by simp [rubi05_01_06Rule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFunction.heads]) hE) (nonconstantHeadHasItsMeaning_real (by simp [rubi05_01_06Rule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFunction.heads]) hE)⟩⟩
 
 /-- No interval is left out. -/
@@ -183,7 +183,7 @@ def rubi05_01_06UnreleasedRule042FunctionTimesLinearInArcsinOfFunctionByPartsNon
 noncomputable def rubi05_01_06UnreleasedRule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFunction.heads : List HeadSemantics := [OSR.Heads.derivative,
     OSR.Heads.differentiable, OSR.Heads.nonconstant]
 
-theorem rubi05_01_06UnreleasedRule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFunction_holds_real_with_heads {E : HeadInterpretation ℝ} (rd : DerivativeHeadHasItsMeaning (FieldInterpretation.real.withHeadInterpretation E))
+theorem rubi05_01_06UnreleasedRule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFunction_holds_real_with_heads_aux {E : HeadInterpretation ℝ} (rd : DerivativeHeadHasItsMeaning (FieldInterpretation.real.withHeadInterpretation E))
     (dd : DifferentiableHeadHasItsMeaning (FieldInterpretation.real.withHeadInterpretation E)) (dn : NonconstantHeadHasItsMeaning (FieldInterpretation.real.withHeadInterpretation E)) :
     SharedIntegralReductionHoldsForAllExponents (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) "x" rubi05_01_06UnreleasedRule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFunction.conditions
       (undefinedOnBranchCutsOf rubi05_01_06UnreleasedRule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFunction.body [oneMinusUSquared]) rubi05_01_06UnreleasedRule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFunction.result rubi05_01_06UnreleasedRule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFunction.integrals := by
@@ -246,7 +246,7 @@ theorem rubi05_01_06UnreleasedRule042FunctionTimesLinearInArcsinOfFunctionByPart
 theorem rubi05_01_06UnreleasedRule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFunction_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_06UnreleasedRule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFunction.heads rubi05_01_06UnreleasedRule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFunction .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi05_01_06UnreleasedRule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFunction.heads, Heads.derivative, Heads.differentiable, Heads.nonconstant,
       Heads.nonconstantSymbol], fun E hE => ⟨(rubi05_01_06UnreleasedRule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFunction_branch_cuts_thin_real_of_admits hE).branchCutsLeaveAPoint,
-    rubi05_01_06UnreleasedRule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFunction_holds_real_with_heads (derivativeHeadHasItsMeaning_real (by simp [rubi05_01_06UnreleasedRule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFunction.heads]) hE)
+    rubi05_01_06UnreleasedRule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFunction_holds_real_with_heads_aux (derivativeHeadHasItsMeaning_real (by simp [rubi05_01_06UnreleasedRule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFunction.heads]) hE)
       (differentiableHeadHasItsMeaning_real (by simp [rubi05_01_06UnreleasedRule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFunction.heads]) hE) (nonconstantHeadHasItsMeaning_real (by simp [rubi05_01_06UnreleasedRule042FunctionTimesLinearInArcsinOfFunctionByPartsNonconstantFunction.heads]) hE)⟩⟩
 
 /-- No interval is left out. -/
@@ -261,7 +261,7 @@ def rubi05_01_06UnreleasedRule043FunctionTimesLinearInArccosOfFunctionByPartsNon
 noncomputable def rubi05_01_06UnreleasedRule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFunction.heads : List HeadSemantics := [OSR.Heads.derivative,
     OSR.Heads.differentiable, OSR.Heads.nonconstant]
 
-theorem rubi05_01_06UnreleasedRule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFunction_holds_real_with_heads {E : HeadInterpretation ℝ} (rd : DerivativeHeadHasItsMeaning (FieldInterpretation.real.withHeadInterpretation E))
+theorem rubi05_01_06UnreleasedRule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFunction_holds_real_with_heads_aux {E : HeadInterpretation ℝ} (rd : DerivativeHeadHasItsMeaning (FieldInterpretation.real.withHeadInterpretation E))
     (dd : DifferentiableHeadHasItsMeaning (FieldInterpretation.real.withHeadInterpretation E)) (dn : NonconstantHeadHasItsMeaning (FieldInterpretation.real.withHeadInterpretation E)) :
     SharedIntegralReductionHoldsForAllExponents (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) "x" rubi05_01_06UnreleasedRule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFunction.conditions
       (undefinedOnBranchCutsOf rubi05_01_06UnreleasedRule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFunction.body [oneMinusUSquared]) rubi05_01_06UnreleasedRule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFunction.result rubi05_01_06UnreleasedRule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFunction.integrals := by
@@ -324,7 +324,7 @@ theorem rubi05_01_06UnreleasedRule043FunctionTimesLinearInArccosOfFunctionByPart
 theorem rubi05_01_06UnreleasedRule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFunction_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_06UnreleasedRule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFunction.heads rubi05_01_06UnreleasedRule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFunction .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi05_01_06UnreleasedRule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFunction.heads, Heads.derivative, Heads.differentiable, Heads.nonconstant,
       Heads.nonconstantSymbol], fun E hE => ⟨(rubi05_01_06UnreleasedRule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFunction_branch_cuts_thin_real_of_admits hE).branchCutsLeaveAPoint,
-    rubi05_01_06UnreleasedRule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFunction_holds_real_with_heads (derivativeHeadHasItsMeaning_real (by simp [rubi05_01_06UnreleasedRule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFunction.heads]) hE)
+    rubi05_01_06UnreleasedRule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFunction_holds_real_with_heads_aux (derivativeHeadHasItsMeaning_real (by simp [rubi05_01_06UnreleasedRule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFunction.heads]) hE)
       (differentiableHeadHasItsMeaning_real (by simp [rubi05_01_06UnreleasedRule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFunction.heads]) hE) (nonconstantHeadHasItsMeaning_real (by simp [rubi05_01_06UnreleasedRule043FunctionTimesLinearInArccosOfFunctionByPartsNonconstantFunction.heads]) hE)⟩⟩
 
 /-- No interval is left out. -/

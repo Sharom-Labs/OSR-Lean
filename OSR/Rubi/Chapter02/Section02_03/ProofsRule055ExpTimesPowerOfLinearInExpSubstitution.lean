@@ -33,7 +33,7 @@ theorem Section02_03.hasDerivAt_affine_complex (c d v : ℂ) : HasDerivAt (fun v
   (hasStrictDerivAt_affine c d v).hasDerivAt
 
 /-- RUBI 2.3 #95 with a locally constant factor, off the cut of the power. -/
-theorem rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionCorrected_holds_complex_with_heads (E : HeadInterpretation ℂ) :
+theorem rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionCorrected_holds_complex_with_heads_aux (E : HeadInterpretation ℂ) :
     SubstitutionHoldsForAllExponents (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x" rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionCorrected.conditions
       (undefinedOnBranchCutsOf rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionCorrected.body rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionCorrected.offCutComplex) rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionCorrected.result
       rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionCorrected.integrals rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionCorrected.substs := by
@@ -118,6 +118,6 @@ theorem rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionCorrected_holds_co
     exact ⟨.of_forall fun v => ⟨⟨hsd, .inl hs⟩, (hX.2 _).1⟩, _, .of_forall fun v =>
       ⟨hX.hasDerivAt_pow (TrigAndExpLaws.complexWithHeads E) (hq v), mul_ne_zero (hX.pow_ne_zero (TrigAndExpLaws.complexWithHeads E) _)
         (mul_ne_zero hL (mul_ne_zero (mul_ne_zero he hd) (inv_ne_zero hs)))⟩⟩
-  · exact rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionCorrected_holds_complex_with_heads E
+  · exact rubi02_03Rule055ExpTimesPowerOfLinearInExpSubstitutionCorrected_holds_complex_with_heads_aux E
 
 end OSR.Rubi

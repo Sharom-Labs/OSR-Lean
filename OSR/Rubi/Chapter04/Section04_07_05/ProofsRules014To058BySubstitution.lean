@@ -513,7 +513,7 @@ section
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
-theorem rubi04_07_05Rule014PowerOfFunctionOfLinearRewriting_holds_real_with_heads (E : HeadInterpretation ℝ) :
+theorem rubi04_07_05Rule014PowerOfFunctionOfLinearRewriting_holds_real_with_heads_aux (E : HeadInterpretation ℝ) :
     ReductionHoldsForAllExponents (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) "x" rubi04_07_05Rule014PowerOfFunctionOfLinearRewriting.conditions
       rubi04_07_05Rule014PowerOfFunctionOfLinearRewriting.body rubi04_07_05Rule014PowerOfFunctionOfLinearRewriting.result rubi04_07_05Rule014PowerOfFunctionOfLinearRewriting.integrals := by
   refine (InterpretationLaws.realWithHeads E).reduction_holds_of_constant_quotient (by decide) (fun env hc x hF => ?_)
@@ -541,7 +541,7 @@ theorem rubi04_07_05Rule014PowerOfFunctionOfLinearRewriting_holds_real_with_head
     rw [(hx.1.2.nested_rule k hx.2 h₁ h₂).2.2.2.1, (hy.1.2.nested_rule k hy.2 h₁ h₂).2.2.2.1]
 
 theorem rubi04_07_05Rule014PowerOfFunctionOfLinearRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_05Rule014PowerOfFunctionOfLinearRewriting.heads rubi04_07_05Rule014PowerOfFunctionOfLinearRewriting .real :=
-  ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule014PowerOfFunctionOfLinearRewriting.heads], fun E _ => rubi04_07_05Rule014PowerOfFunctionOfLinearRewriting_holds_real_with_heads E⟩
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_07_05Rule014PowerOfFunctionOfLinearRewriting.heads], fun E _ => rubi04_07_05Rule014PowerOfFunctionOfLinearRewriting_holds_real_with_heads_aux E⟩
 
 /-- The range of `rubi04_07_05Rule014PowerOfFunctionOfLinearRewriting` over ℝ: the formula holds for all functions exactly for these parameters,
     if `d ≠ 0`,
@@ -688,7 +688,7 @@ theorem rubi04_07_05Rule014PowerOfFunctionOfLinearRewriting_holds_iff_exponents_
         · exact .inr (.inl (key (by rw [RealPowerIsDefined.neg_one_odd hj hjo]; linarith)))
         · exact .inr (.inr (.inr h0))
   · intro h E hk t hF
-    refine rubi04_07_05Rule014PowerOfFunctionOfLinearRewriting_holds_real_with_heads E env (fun c hc => ?_) t hF
+    refine rubi04_07_05Rule014PowerOfFunctionOfLinearRewriting_holds_real_with_heads_aux E env (fun c hc => ?_) t hF
     simp only [rubi04_07_05Rule014PowerOfFunctionOfLinearRewriting, List.mem_cons, List.not_mem_nil, or_false] at hc
     rcases hc with rfl | rfl | rfl
     · exact hk

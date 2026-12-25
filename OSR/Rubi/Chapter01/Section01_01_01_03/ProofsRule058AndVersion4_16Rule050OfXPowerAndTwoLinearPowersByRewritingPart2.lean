@@ -49,7 +49,7 @@ theorem Section01_01_01_03.real_mul_pow {u v p : ℝ} (hu : PowerExtension.real.
   · have h1 := InterpretationLawsNearPoint.real.scale_mul u v p (.inr h) (ne_of_gt h) hv
     exact ⟨h1, (InterpretationLawsNearPoint.real.scale u v p (.inr h) h1).2.2⟩
 
-theorem rubi01_01_01_03Rule058TwoLinearPowersTimesXPowerRewritingRealCoefficients_holds_real_with_heads : ReductionHoldsForAllExponents FieldInterpretation.real PowerExtension.real "x"
+theorem rubi01_01_01_03Rule058TwoLinearPowersTimesXPowerRewritingRealCoefficients_holds_real_with_heads_aux : ReductionHoldsForAllExponents FieldInterpretation.real PowerExtension.real "x"
     rubi01_01_01_03Rule058TwoLinearPowersTimesXPowerRewritingRealCoefficients.conditions rubi01_01_01_03Rule058TwoLinearPowersTimesXPowerRewritingRealCoefficients.body rubi01_01_01_03Rule058TwoLinearPowersTimesXPowerRewritingRealCoefficients.result
     rubi01_01_01_03Rule058TwoLinearPowersTimesXPowerRewritingRealCoefficients.integrals := by
   refine InterpretationLawsNearPoint.real.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
@@ -68,7 +68,7 @@ theorem rubi01_01_01_03Rule058TwoLinearPowersTimesXPowerRewritingRealCoefficient
   exact ⟨⟨h.1, H3⟩, by rw [h.2]⟩
 
 theorem rubi01_01_01_03Rule058TwoLinearPowersTimesXPowerRewritingRealCoefficients_holds_real : rubi01_01_01_03Rule058TwoLinearPowersTimesXPowerRewritingRealCoefficients.HoldsForAllExponents .real :=
-  rubi01_01_01_03Rule058TwoLinearPowersTimesXPowerRewritingRealCoefficients_holds_real_with_heads
+  rubi01_01_01_03Rule058TwoLinearPowersTimesXPowerRewritingRealCoefficients_holds_real_with_heads_aux
 
 theorem rubi01_01_01_03Version4_16Rule050TwoLinearPowersTimesXPowerRewritingAnyCoefficients_holds_real : rubi01_01_01_03Version4_16Rule050TwoLinearPowersTimesXPowerRewritingAnyCoefficients.HoldsForAllExponents .real :=
   rubi01_01_01_03Rule058TwoLinearPowersTimesXPowerRewritingAnyCoefficients_holds_real

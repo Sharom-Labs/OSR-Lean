@@ -661,11 +661,13 @@ variable {K : Type} [NontriviallyNormedField K]
 
 /-- `rubi06_07_08Rule027PowerOfLinearInLogOfXPowerTimesSinhOfLinearInLogOfXPowerExpansion`, stated through its shared definition. -/
 def rubi06_07_08Rule027PowerOfLinearInLogOfXPowerTimesSinhOfLinearInLogOfXPowerExpansion : CalculusRule := { Toolkit.logarithmPowerTimesSinhOfLogarithmRule with
+  id := "integration.rubi06_07_08Rule027PowerOfLinearInLogOfXPowerTimesSinhOfLinearInLogOfXPowerExpansion"
   conditions := Toolkit.logarithmPowerTimesSinhOfLogarithmRule.conditions ++
     [.ne (.var "h") (.int 0), .ne (.var "f") (.int 0), .ne (.var "g") (.int 0), .ne (.var "m") (.int 0), .ne (.var "q") (.int 0), .ne (.var "d") (.int 0), .ne (.var "b") (.int 0), .ne (.var "c") (.int 0), .ne (.var "n") (.int 0)] }
 
 /-- `rubi06_07_08Rule028PowerOfLinearInLogOfXPowerTimesCoshOfLinearInLogOfXPowerExpansion`, stated through its shared definition. -/
 def rubi06_07_08Rule028PowerOfLinearInLogOfXPowerTimesCoshOfLinearInLogOfXPowerExpansion : CalculusRule := { Toolkit.logarithmPowerTimesCoshOfLogarithmRule with
+  id := "integration.rubi06_07_08Rule028PowerOfLinearInLogOfXPowerTimesCoshOfLinearInLogOfXPowerExpansion"
   conditions := Toolkit.logarithmPowerTimesCoshOfLogarithmRule.conditions ++
     [.ne (.var "h") (.int 0), .ne (.var "f") (.int 0), .ne (.var "g") (.int 0), .ne (.var "m") (.int 0), .ne (.var "q") (.int 0), .ne (.var "d") (.int 0), .ne (.var "b") (.int 0), .ne (.var "c") (.int 0), .ne (.var "n") (.int 0)] }
 
@@ -693,14 +695,14 @@ theorem Section06_07_08.hyperbolicOfLogarithmExpansion_complex (sh : Bool) : Too
     Complex.sinh,Complex.cosh] <;> rw [posE,negE] <;> ring
 
 /-- `rubi06_07_08Rule027PowerOfLinearInLogOfXPowerTimesSinhOfLinearInLogOfXPowerExpansionNondegenerate`, stated through its shared definition. -/
-def rubi06_07_08Rule027PowerOfLinearInLogOfXPowerTimesSinhOfLinearInLogOfXPowerExpansionNondegenerate : CalculusRule := Toolkit.logarithmPowerTimesSinhOfLogarithmRuleNondegenerate
+def rubi06_07_08Rule027PowerOfLinearInLogOfXPowerTimesSinhOfLinearInLogOfXPowerExpansionNondegenerate : CalculusRule := { Toolkit.logarithmPowerTimesSinhOfLogarithmRuleNondegenerate with id := "integration.rubi06_07_08Rule027PowerOfLinearInLogOfXPowerTimesSinhOfLinearInLogOfXPowerExpansionNondegenerate" }
 
 theorem rubi06_07_08Rule027PowerOfLinearInLogOfXPowerTimesSinhOfLinearInLogOfXPowerExpansionNondegenerate_holds_real_integer_exponents : rubi06_07_08Rule027PowerOfLinearInLogOfXPowerTimesSinhOfLinearInLogOfXPowerExpansionNondegenerate.Holds .real := by
   show Toolkit.logarithmPowerTimesSinhOfLogarithmRuleNondegenerate.Holds .real
   exact Toolkit.hyperbolic_of_logarithm_expansion_holds .real true (Section06_07_08.hyperbolicOfLogarithmExpansion_real true) (fun _ h => h.ne')
 
 /-- `rubi06_07_08Rule028PowerOfLinearInLogOfXPowerTimesCoshOfLinearInLogOfXPowerExpansionNondegenerate`, stated through its shared definition. -/
-def rubi06_07_08Rule028PowerOfLinearInLogOfXPowerTimesCoshOfLinearInLogOfXPowerExpansionNondegenerate : CalculusRule := Toolkit.logarithmPowerTimesCoshOfLogarithmRuleNondegenerate
+def rubi06_07_08Rule028PowerOfLinearInLogOfXPowerTimesCoshOfLinearInLogOfXPowerExpansionNondegenerate : CalculusRule := { Toolkit.logarithmPowerTimesCoshOfLogarithmRuleNondegenerate with id := "integration.rubi06_07_08Rule028PowerOfLinearInLogOfXPowerTimesCoshOfLinearInLogOfXPowerExpansionNondegenerate" }
 
 theorem rubi06_07_08Rule028PowerOfLinearInLogOfXPowerTimesCoshOfLinearInLogOfXPowerExpansionNondegenerate_holds_real_integer_exponents : rubi06_07_08Rule028PowerOfLinearInLogOfXPowerTimesCoshOfLinearInLogOfXPowerExpansionNondegenerate.Holds .real := by
   show Toolkit.logarithmPowerTimesCoshOfLogarithmRuleNondegenerate.Holds .real
