@@ -134,6 +134,7 @@ integration.rubi_4_3_10_r21	real	The conditions say a^2 + b^2 = 0 and a is not 0
 integration.release4173_4_3_10_r16	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi_4_3_10_r27	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi_4_5_1_2_r40	real	m and n are not integers, so the integrand needs a + b*csc(e + f*x) > 0 and d*csc(e + f*x) > 0. The conditions say a^2 = b^2, a > 0 and a*d/b < 0, so b*csc(e + f*x) < 0; as csc^2 >= 1 it is at most -a, and the first is not positive.
+integration.rubi_4_5_1_2_r40_corrected	real	m and n are not integers, so the integrand needs a + b*csc(e + f*x) > 0 and d*csc(e + f*x) > 0. The conditions say a^2 = b^2, a > 0 and a*d/b < 0, so b*csc(e + f*x) < 0; as csc^2 >= 1 it is at most -a, and the first is not positive.
 integration.rubi_4_7_7_r5	real	The conditions say e^2*(n + 2)^2 + b^2*c^2*log(F)^2 = 0 with e not 0 and n not -2, but the first term is positive and the second is not negative.
 integration.rubi_4_7_7_r6	real	The conditions say e^2*(n + 2)^2 + b^2*c^2*log(F)^2 = 0 with e not 0 and n not -2, but the first term is positive and the second is not negative.
 integration.rubi_4_7_7_r15	real	The conditions say e^2*(n - 2)^2 + b^2*c^2*log(F)^2 = 0 with e not 0 and n not 2, but the first term is positive and the second is not negative.
