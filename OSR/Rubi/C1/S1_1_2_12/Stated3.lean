@@ -26,14 +26,11 @@ def rule11 : CRule where
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.int 1)))) (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "b")) (.app2 .add (.var "p") (.int 1))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .mul (.int (-1)) (.var "m")))) (.app2 .mul (.app2 .add (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "m")) (.fn "Pq" (.args [(.var "x")]))) (.app2 .mul (.int (-1)) (.app2 .add (.fn "e1" (.args [(.var "d"), (.var "e"), (.var "m"), (.var "a"), (.var "b"), (.var "p")])) (.app2 .mul (.fn "f" (.args [(.var "d"), (.var "e"), (.var "m"), (.var "a"), (.var "b"), (.var "p")])) (.var "x"))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.int (-1))))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.fn "e1" (.args [(.var "d"), (.var "e"), (.var "m"), (.var "a"), (.var "b"), (.var "p")]))) (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.int 3))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .mul (.int (-1)) (.var "m")))))))]
   independent := ["d", "e", "m", "a", "b", "p"]
   conditions := [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args []),
-    .ne (.app2 .add (.app2 .mul (.var "b") (.pow (.var "d") (.int 2))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int 0),
-    .gt (.int (-1)) (.var "p"),
-    .int (.var "m"),
-    .gt (.int 0) (.var "m"),
-    .ne (.var "d") (.int 0),
-    .ne (.var "e") (.int 0),
     .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0)]
+    .ne (.var "b") (.int 0),
+    .ne (.app2 .add (.var "p") (.int 1)) (.int 0),
+    .defined (.fn "e1" (.args [(.var "d"), (.var "e"), (.var "m"), (.var "a"), (.var "b"), (.var "p")])),
+    .defined (.fn "f" (.args [(.var "d"), (.var "e"), (.var "m"), (.var "a"), (.var "b"), (.var "p")]))]
   priority := 200955
   description := "RUBI 1.1.2.12 #11"
   provenance := migratedList "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.12 P(x) (c+d x)^n (a+b x^2)^p:11" "1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.12 P(x) (c+d x)^n (a+b x^2)^p.m#11"

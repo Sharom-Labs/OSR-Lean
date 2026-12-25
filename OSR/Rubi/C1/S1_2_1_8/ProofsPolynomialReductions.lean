@@ -1,0 +1,100 @@
+module
+
+public import OSR.Rubi.C1.S1_2_1_8.Stated
+public import OSR.Toolkit.ConstantRemainder
+public import OSR.Toolkit.LawsWithHeads
+public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.PolynomialReduction
+public import OSR.Toolkit.ReductionScale
+
+@[expose] public section
+noncomputable section
+set_option linter.unusedSimpArgs false
+set_option linter.unusedVariables false
+
+/-! # Rubi section 1.2.1.8: reductions with a polynomial factor -/
+
+namespace OSR.Rubi.S1_2_1_8
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Rubi.Stated.Common Filter Topology
+
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+
+theorem rule3_reduction [CharZero 𝕜] (L : Laws I P)
+    (hP : I.ext.Gives Heads.polyQ.sym Heads.polyQMeaning)
+    (hQ : I.ext.Gives Heads.polynomialQuotient.sym Heads.quotientMeaning)
+    (hR : I.ext.Gives Heads.polynomialRemainder.sym Heads.remainderMeaning) :
+    AntiderivRecHoldsF I P "x" rule3.conditions rule3.body rule3.result rule3.integrals := by
+  refine L.reduction_remainder_right (by decide) fun env hc x hF => ?_
+  simp only [rule3, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
+    DefinedArgsF, condF_pred, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, Int.reduceNegSucc, forall_const, forall_true_left, zpow_neg_one, zpow_neg,
+    zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero,
+    IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero, neg_eq_zero, Smooth, List.map_cons,
+    List.map_nil, toInt_ofNat, toInt_one,
+    toInt_neg_one, exists_eq_left', Option.some.injEq, Int.reduceLT, exists_const] at hc hF ⊢
+  generalize env "d" = d, env "e" = e, env "m" = m, env "f" = f, env "g" = g, env "n" = n, env "a" = a, env "b" = b, env "c" = c, env "p" = p at *
+  obtain ⟨s1, h1⟩ := hc
+  obtain ⟨⟨⟨hf0, H1⟩, H2⟩, H3⟩ := hF
+  have H1n := L.pow.ne_zero _ _ H1
+  have H1v := L.pow_ne H1
+  have H2n := L.pow.ne_zero _ _ H2
+  have H2v := L.pow_ne H2
+  have H3n := L.pow.ne_zero _ _ H3
+  have H3v := L.pow_ne H3
+  have hf := (hP _ _).1 h1
+  have hdf : ∀ v, I.ext.fnDefined "Px" [v] := fun v => (hf.choose_spec v).1
+  obtain ⟨q, r, hq, hr, hv⟩ := division_linear hQ hR hf (d) (e)
+      (g := ⟨fun v => d + e * v, fun _ => True⟩) (fun v => ⟨trivial, by ring⟩) ⟨x, H1n⟩
+  dsimp only [Heads.polynomialQuotient, Heads.polynomialRemainder, Heads.coefficient] at hq hr hv hdf
+  refine ⟨r, fun x hF => ?_⟩
+  obtain ⟨⟨⟨hf0, H1⟩, H2⟩, H3⟩ := hF
+  have H1n := L.pow.ne_zero _ _ H1
+  have H1v := L.pow_ne H1
+  have H2n := L.pow.ne_zero _ _ H2
+  have H2v := L.pow_ne H2
+  have H3n := L.pow.ne_zero _ _ H3
+  have H3v := L.pow_ne H3
+  have p1 := L.shift (v := d + e * x) (e := m + -1) (r := P.pow (d + e * x) m * ((d + e * x))⁻¹) (1) ((-1)) H1 (by ring)
+      (by push_cast; ring) (by simp only [zpow_add₀ H1n, zpow_zero, zpow_one, zpow_neg_one, zpow_neg, zpow_ofNat, pow_zero, pow_one, mul_one, one_mul])
+  have p2 := L.shift (v := f + g * x) (e := n + -1) (r := P.pow (f + g * x) n * ((f + g * x))⁻¹) (1) ((-1)) H2 (by ring)
+      (by push_cast; ring) (by simp only [zpow_add₀ H2n, zpow_zero, zpow_one, zpow_neg_one, zpow_neg, zpow_ofNat, pow_zero, pow_one, mul_one, one_mul])
+  have p3 := L.shift (v := a + b * x + c * x ^ 2) (e := p + -1) (r := P.pow (a + b * x + c * x ^ 2) p * ((a + b * x + c * x ^ 2))⁻¹) (1) ((-1)) H3 (by ring)
+      (by push_cast; ring) (by simp only [zpow_add₀ H3n, zpow_zero, zpow_one, zpow_neg_one, zpow_neg, zpow_ofNat, pow_zero, pow_one, mul_one, one_mul])
+  have p4 := L.shift (v := d + e * x) (e := m + 1) (r := P.pow (d + e * x) m * (d + e * x)) (1) ((1)) H1 (by ring)
+      (by push_cast; ring) (by simp only [zpow_add₀ H1n, zpow_zero, zpow_one, zpow_neg_one, zpow_neg, zpow_ofNat, pow_zero, pow_one, mul_one, one_mul])
+  have p5 := L.shift (v := d + e * x) (e := m + 1 + -1) (r := P.pow (d + e * x) m) (1) ((0)) H1 (by ring)
+      (by push_cast; ring) (by simp only [zpow_add₀ H1n, zpow_zero, zpow_one, zpow_neg_one, zpow_neg, zpow_ofNat, pow_zero, pow_one, mul_one, one_mul])
+  simp only [hq, hr, mul_ne_zero_iff, mul_eq_zero]
+  simp only [hv x, hdf, hq, hr, L.pow.pow_two, p1, p2, p3, p4, p5, H1, H2, H3, H1v, H2v, H3v, H1n, H2n, H3n, not_or, exists_const, and_self, true_and,
+    and_true, or_self, not_false_eq_true, implies_true, iff_self, ne_eq, inv_eq_zero, OfNat.ofNat_ne_zero, one_ne_zero, or_false, false_or, mul_eq_zero, mul_ne_zero_iff,
+    pow_eq_zero_iff, true_or, or_true, neg_eq_zero]
+  generalize P.pow (d + e * x) m = X0 at *
+  generalize P.pow (f + g * x) n = X1 at *
+  generalize P.pow (a + b * x + c * x ^ 2) p = X2 at *
+  generalize q x = Q at *
+  generalize eT0 : d + e * x = Y0 at *
+  generalize eT1 : f + g * x = Y1 at *
+  generalize eT2 : a + b * x + c * x ^ 2 = Y2 at *
+  field_simp
+
+theorem rule3_v2fractional_real : CRule.HoldsFX rule3.heads rule3 .real :=
+  ⟨by simp [Supported, rule3.heads, Heads.polyQ, Heads.polynomialQuotient, Heads.polynomialRemainder,
+      Heads.coefficient, Heads.exponent],
+    fun E hE => rule3_reduction (Laws.realWith E)
+      (hE Heads.polyQ (by simp [rule3.heads]) _ rfl)
+      (hE Heads.polynomialQuotient (by simp [rule3.heads]) _ rfl)
+      (hE Heads.polynomialRemainder (by simp [rule3.heads]) _ rfl)⟩
+
+theorem rule3_v2fractional_complex : CRule.HoldsFX rule3.heads rule3 .complex :=
+  ⟨by simp [Supported, rule3.heads, Heads.polyQ, Heads.polynomialQuotient, Heads.polynomialRemainder,
+      Heads.coefficient, Heads.exponent],
+    fun E hE => rule3_reduction (Laws.complexWith E)
+      (hE Heads.polyQ (by simp [rule3.heads]) _ rfl)
+      (hE Heads.polynomialQuotient (by simp [rule3.heads]) _ rfl)
+      (hE Heads.polynomialRemainder (by simp [rule3.heads]) _ rfl)⟩
+
+end OSR.Rubi.S1_2_1_8
