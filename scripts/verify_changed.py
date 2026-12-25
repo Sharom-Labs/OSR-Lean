@@ -16,8 +16,9 @@ BASE and HEAD and the working tree, untracked files included.  Steps, each of wh
    it changed (`--replay-since REV`, which implies `--replay`, replays only what changed
    since REV); the export (4) runs beside the replays.  Compiling a module already checks it in
    the kernel; the replay is a second, independent check;
-4. export to DIR (default `generated`) with `scripts/export.py`, which audits every rule's
-   theorems;
+4. export to DIR (default `generated`) with `scripts/export.py`, which audits the
+   theorems of every section that changed, or whose imports did, and reuses the other sections' parts
+   (scripts/export_parts.py);
 5. validate the export against the interchange schema.
 """
 from __future__ import annotations
