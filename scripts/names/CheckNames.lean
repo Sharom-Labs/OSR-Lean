@@ -70,7 +70,8 @@ def kindOf (info : ConstantInfo) : MetaM Kind := do
 a capital (`Complex.I`, `Set.Ioo`) keeps it. -/
 def constants (ours : Std.HashSet Name) : MetaM (Std.HashSet String) := do
   let env ← getEnv
-  let mut out := {}
+  -- Mathlib writes `∉` as `notMem` in theorem names; it is notation, not a declaration.
+  let mut out : Std.HashSet String := ({} : Std.HashSet String).insert "notMem"
   for (n, info) in env.constants.toList do
     if info matches .thmInfo _ then continue
     if n.isInternalDetail && !isPrivateName n then continue
@@ -113,8 +114,13 @@ def check (modules : List Name) : MetaM Unit := do
       s := up
   logInfo m!"{checked} names checked"
 
+/-- Read the module names from a string rather than elaborating a list with thousands of quoted names. -/
+def moduleNames (text : String) : List Name :=
+  ((text.splitOn "\n").filter (· != "")).map fun line =>
+    (line.splitOn ".").foldl Name.str Name.anonymous
+
 end OSR.CheckNames
 
 -- Match the project setting: `lake lean` does not inherit the library options.
 set_option maxRecDepth 2000 in
-run_meta OSR.CheckNames.check [{modules}]
+run_meta OSR.CheckNames.check (OSR.CheckNames.moduleNames "{modules}")

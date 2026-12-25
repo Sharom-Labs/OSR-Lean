@@ -176,6 +176,7 @@ class Compiled(unittest.TestCase):
         body, call = text.rsplit("run_meta ", 1)
         good = ("namespace OSR.Good\nnoncomputable def halfAngle : ℝ := 0\ndef points : Set ℝ := {0}\ndef IsHalf (x : ℝ) : Prop := x = 0\n"
                 "theorem halfAngle_eq : halfAngle = 0 := rfl\ntheorem isHalf_zero : IsHalf 0 := rfl\n"
+                "theorem halfAngle_notMem_empty : halfAngle ∉ (∅ : Set ℝ) := by simp\n"
                 "structure Pair where\n  X_odd : Nat\ninstance odd_instance : Inhabited Pair := ⟨⟨0⟩⟩\nend OSR.Good\n")
         unknown = "namespace OSR.Good\ntheorem quarterAngle_eq : True := trivial\nend OSR.Good\n"
         path = ROOT / ".lake/build/test_check_names.lean"
