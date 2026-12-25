@@ -1,8 +1,8 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_01_13.ProofsRules005To024WithExplicitExpansions
-public import OSR.Toolkit.PowersAsMultipleAngleSums
+public import OSR.Heads.MultipleAngleSums
 import OSR.FractionalPower.WithExt
+import OSR.Rubi.Chapter04.Section04_01_13.ProofsRules005To024WithExplicitExpansions
 
 @[expose] public section
 

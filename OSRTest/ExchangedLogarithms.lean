@@ -1,8 +1,8 @@
 module
 
 public import OSR.Rubi.Chapter03.Section03_03.StatedRule061WithExchangedLogarithm
-public import OSR.Toolkit.ExchangedLogarithms
 import OSR.FractionalPower.Toolkit
+import OSR.Toolkit.ExchangedLogarithms
 
 @[expose] public section
 

@@ -1,8 +1,9 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_02_07.ProofsRule035WithAssumedExpansion
-public import OSR.Toolkit.TwoLinearFactors
+public import OSR.Rubi.Chapter01.Section01_01_02_07.StatedRule035WithAssumedExpansion
 public import OSRTest.Rewrites
+import OSR.Rubi.Chapter01.Section01_01_02_07.ProofsRule035WithAssumedExpansion
+import OSR.Toolkit.TwoLinearFactors
 
 @[expose] public section
 
