@@ -52,6 +52,7 @@ WORK = ROOT / ".lake" / "fix-imports"
 FACTS = ROOT / "scripts" / "imports" / "Facts.lean"
 DRAFT = "OSRDraft"  # compiled by `everything`: it imports all that a draft may use
 STATED = re.compile(r"OSR/Rubi/C\d+/S\w+/Stated\w*\.lean")  # scripts/state_rubi_rules.py writes their headers
+MATHLIB = Import("Mathlib", True)
 MANY = 100  # files that `--check` reads for the sake of one header; each takes some hundredths of a second
 # What a draft does not see at first: proofs (a name from them is looked up), records, and tests.
 HIDDEN = re.compile(r"OSR\.Rubi\..*\.Proofs\w*|OSR|OSR\.ThirdParty\..*")
@@ -201,11 +202,13 @@ def visible(module: str) -> list[str]:
 
 
 def everything(module: str) -> list[Import]:
-    """The header of a draft: all that is `visible`, through one compiled list if that is possible."""
+    """All that is `visible`, through one compiled list if that is possible.  Of Mathlib, this has what the
+    library uses: with all of it in view, instances come from unexpected places, which the file would
+    then have to import."""
     mods = visible(module)
     if set(mods) != set(visible("")):
-        return [Import(m, True) for m in [*mods, "Mathlib"]]
-    text = "module\n\n" + "".join(f"public import {m}\n" for m in [*mods, "Mathlib"])
+        return [Import(m, True) for m in mods]
+    text = "module\n\n" + "".join(f"public import {m}\n" for m in mods)
     source, target = WORK / f"{DRAFT}.lean", BUILD / f"{DRAFT}.olean"
     if not (target.exists() and source.exists() and source.read_text() == text):
         source.parent.mkdir(parents=True, exist_ok=True)
@@ -330,6 +333,9 @@ def nearest(name: str, load: list[str]) -> list[str]:
 def explain(module: str, done: Done, load: list[str]) -> str:
     """Why a draft does not compile although the whole library is in view."""
     away, out, seen = dependents(module), [], set()
+    if twice := sorted({(n, line) for line, e in done.errors for n in re.findall(r"`([^`]+)` has already been declared", e)}):
+        return "it declares names that the library has already:\n" + "\n".join(
+            f"  line {line}: {n}" + (f" ({declared()[n]})" if n in declared() else "") for n, line in twice[:8])
     for line, text in done.errors:
         names = UNKNOWN.findall(text)
         if AMBIGUOUS.search(text):
@@ -356,7 +362,7 @@ def compile_draft(module: str, body: g.Header) -> Done:
     """Compile a file with everything imported that it may use."""
     have = everything(module)
     n = body.before.count("\n") + len(body.imports) + 1
-    for _ in range(3):
+    for _ in range(4):
         # one line of imports, and blank lines, so that errors have the line numbers of the file
         text = "module " + " ".join(map(str, have)) + "\n" * n + body.after
         done = compile_text(module, text, "draft")
@@ -369,6 +375,8 @@ def compile_draft(module: str, body: g.Header) -> Done:
         if old:
             build(old, f"it uses {', '.join(old)}; Lake builds that first")
         more = [Import(m, True) for m in sorted(found - {i.module for i in have})]
+        if not more and not old and any(UNKNOWN.search(e) for _, e in done.errors) and MATHLIB not in have:
+            more = [MATHLIB]
         if not more and not old:
             break
         have += more
@@ -386,7 +394,7 @@ def survey(files: dict[str, Compiled], texts: dict[str, str], more: list[Import]
     """The facts about these modules and about all that depend on them."""
     others = {m for x in files for m in dependents(x) if built(m).olean.exists()} - files.keys()
     texts = texts | {m: sources()[m].read_text(encoding="utf-8") for m in others}
-    load = [i.module for i in more if i.module != DRAFT and (not g.ours(i.module) or built(i.module).olean.exists())]
+    load = [i.module for i in more if i.module not in (DRAFT, MATHLIB.module) and (not g.ours(i.module) or built(i.module).olean.exists())]
     return facts(files | {m: built(m) for m in sorted(others)}, texts, [g.UMBRELLA, *load])
 
 
@@ -431,7 +439,7 @@ def fix(module: str, file: Path) -> Result:
         return Result(len(h.imports), list(h.imports), text, ["left alone (shake: keep-all)"])
     if h.imports and not h.is_module:
         raise Refused("it has imports but does not begin with `module`; the library's files do")
-    old = [i for i in h.imports if i.module != DRAFT]
+    old = [i for i in h.imports if i.module not in (DRAFT, MATHLIB.module)]
     done = None
     if up_to_date(module):
         done = Done([], built(module))
@@ -592,7 +600,7 @@ def main(argv: list[str]) -> int:
             try:
                 if a.draft:
                     h = g.parse(f.read_text(encoding="utf-8"))
-                    f.write_text(g.render(h, everything(module)), encoding="utf-8")
+                    f.write_text(g.render(h, [*everything(module), MATHLIB]), encoding="utf-8")
                     print(f"{shown(f)}: the whole library is in view; run just fix-imports when the proof is done")
                     continue
                 r = fix(module, f)
