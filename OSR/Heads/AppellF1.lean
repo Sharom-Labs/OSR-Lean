@@ -16,7 +16,7 @@ other parameters.  `a` must not be `0, -1, -2, …`, and `x` must be off the cut
 unless `b₁` is `0, -1, -2, …`; the same holds for `y` and `b₂`.
 
 The definition is an integral along the segment from `(0, 0)` to `(x, y)` (DLMF 16.15.1).
-`appellF1_zero` says that it is `₂F₁` for `b₂ = 0`, and `appellF1_ofReal` that the complex function
+`appellF1_second_exponent_zero` says that it is `₂F₁` for `b₂ = 0`, and `appellF1_ofReal` that the complex function
 extends the real one.
 
 Convention: Mathematica's `AppellF1` (reference.wolfram.com/language/ref/AppellF1.html).
@@ -31,7 +31,7 @@ namespace OSR.Heads
 open OSR.Toolkit
 
 /-- RUBI's `AppellF1[a, b₁, b₂, c, x, y]`. -/
-noncomputable def appellF1 : HeadSem where
+noncomputable def appellF1 : HeadSemantics where
   sym := ⟨"rubi1", "AppellF1"⟩
   real := some (.point (fun xs => match xs with
       | [a, b₁, b₂, _, x, y] => realAppellF1 a b₁ b₂ x y | _ => 0)

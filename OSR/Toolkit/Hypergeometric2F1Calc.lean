@@ -9,7 +9,7 @@ import Mathlib.Tactic.Linter.Style
 /-!
 # `Hypergeometric2F1` in rule proofs
 
-`Hyp2F1Calc I P F Off` collects what the proofs of the rules with `Hypergeometric2F1` use, for the
+`Hypergeometric2F1DerivativeLaws I P F Off` collects what the proofs of the rules with `Hypergeometric2F1` use, for the
 real and the complex interpretation: `F` is the function and `Off z` says that `z` is off its cut.
 -/
 
@@ -18,15 +18,15 @@ namespace OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
 /-- Powers and a function with the cut `[1, ∞)`: `Off z` says that `z` is off the cut. -/
-structure CutCalc {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : Interp 𝕜) (P : PowerExt I)
+structure PowerOffCutLaws {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : FieldInterpretation 𝕜) (P : PowerExtension I)
     (Off : 𝕜 → Prop) : Prop where
   off : ∀ u p, P.powDefined u p → (∀ k : ℤ, p ≠ k) → Off (1 - u)
   scale : ∀ e u p, I.lt 0 e → P.powDefined u p → P.powDefined (e * u) p
   inv_pos : ∀ e, I.lt 0 e → I.lt 0 e⁻¹ ∧ e ≠ 0
-  pos : ∀ e, I.lt 0 e → ¬NonposInt e
+  pos : ∀ e, I.lt 0 e → ¬IsNonpositiveInteger e
 
-theorem CutCalc.real (E : Ext ℝ) :
-    CutCalc (Interp.real.withExt E) (PowerExt.realWith E) (· < 1) := by
+theorem PowerOffCutLaws.real (E : HeadInterpretation ℝ) :
+    PowerOffCutLaws (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) (· < 1) := by
   refine ⟨fun u p hu hp => ?_, fun e u p he hu => ?_, fun e he => ⟨_root_.inv_pos.2 he, ne_of_gt he⟩,
     fun e he => ?_⟩
   · rcases hu with hu | ⟨-, k, hk⟩
@@ -38,9 +38,9 @@ theorem CutCalc.real (E : Ext ℝ) :
     have h2 : (0 : ℝ) ≤ n := n.cast_nonneg
     linarith
 
-theorem CutCalc.complex (E : Ext ℂ) : CutCalc (Interp.complex.withExt E) (PowerExt.complexWith E)
+theorem PowerOffCutLaws.complex (E : HeadInterpretation ℂ) : PowerOffCutLaws (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
     (fun z => 1 - z ∈ Complex.slitPlane) := by
-  have pos : ∀ e : ℂ, Interp.complex.lt 0 e → ∃ r : ℝ, 0 < r ∧ e = r := fun e ⟨_, h1, h2⟩ =>
+  have pos : ∀ e : ℂ, FieldInterpretation.complex.lt 0 e → ∃ r : ℝ, 0 < r ∧ e = r := fun e ⟨_, h1, h2⟩ =>
     ⟨e.re, by simpa using h2, Complex.ext rfl (by simpa using h1)⟩
   refine ⟨fun u p hu hp => ?_, fun e u p he hu => ?_, fun e he => ?_, fun e he => ?_⟩
   · rcases hu with hu | ⟨-, k, hk⟩
@@ -63,8 +63,8 @@ theorem CutCalc.complex (E : Ext ℂ) : CutCalc (Interp.complex.withExt E) (Powe
     linarith
 
 /-- A power of `w`, for `e > 0`, in terms of `e⁻¹ w`. -/
-theorem CutCalc.split {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
-    {Off : 𝕜 → Prop} (H : CutCalc I P Off) (A : PowerAlg I P) {e w p : 𝕜} (he : I.lt 0 e)
+theorem PowerOffCutLaws.split {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
+    {Off : 𝕜 → Prop} (H : PowerOffCutLaws I P Off) (A : PowerAlgebraLaws I P) {e w p : 𝕜} (he : I.lt 0 e)
     (hw : P.powDefined w p) :
     P.powDefined (e⁻¹ * w) p ∧ P.powDefined e p ∧ P.pow w p = P.pow e p * P.pow (e⁻¹ * w) p := by
   obtain ⟨h1, h0⟩ := H.inv_pos e he
@@ -73,53 +73,53 @@ theorem CutCalc.split {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp �
   obtain ⟨h3, h4⟩ := A.mul_base e (e⁻¹ * w) p (Or.inr he) (e1 ▸ hw) h2
   exact ⟨h2, h3, by rw [← h4, ← e1]⟩
 
-structure Hyp2F1Calc {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : Interp 𝕜) (P : PowerExt I)
-    (F : 𝕜 → 𝕜 → 𝕜 → 𝕜 → 𝕜) (Off : 𝕜 → Prop) : Prop extends CutCalc I P Off where
+structure Hypergeometric2F1DerivativeLaws {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : FieldInterpretation 𝕜) (P : PowerExtension I)
+    (F : 𝕜 → 𝕜 → 𝕜 → 𝕜 → 𝕜) (Off : 𝕜 → Prop) : Prop extends PowerOffCutLaws I P Off where
   head : ∀ a b c z, I.ext.head ⟨"rubi1", "Hypergeometric2F1"⟩ [a, b, c, z] = F a b c z
   dom : ∀ a b c z, I.ext.headDefined ⟨"rubi1", "Hypergeometric2F1"⟩ [a, b, c, z] ↔
     Hypergeometric2F1Domain Off a b c z
   symm : ∀ a b c z, c = b + 1 ∨ c = a + 1 → F a b c z = F b a c z
-  deriv : ∀ a b z, ¬NonposInt b → Off z ∨ NonposInt a →
+  deriv : ∀ a b z, ¬IsNonpositiveInteger b → Off z ∨ IsNonpositiveInteger a →
     ∃ F', HasDerivAt (F a b (b + 1)) F' z ∧ z * F' + b * F a b (b + 1) z = b * P.pow (1 - z) (-a)
 
-namespace Hyp2F1Calc
+namespace Hypergeometric2F1DerivativeLaws
 
-theorem real {E : Ext ℝ} {l : List HeadSem} (hl : Heads.hypergeometric2F1 ∈ l)
-    (hE : E.Admits HeadSem.real l) :
-    Hyp2F1Calc (Interp.real.withExt E) (PowerExt.realWith E) realHypergeometric2F1 (· < 1) := by
+theorem real {E : HeadInterpretation ℝ} {l : List HeadSemantics} (hl : Heads.hypergeometric2F1 ∈ l)
+    (hE : E.Admits HeadSemantics.real l) :
+    Hypergeometric2F1DerivativeLaws (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) realHypergeometric2F1 (· < 1) := by
   have h := hE Heads.hypergeometric2F1 hl _ rfl
-  simp only [Ext.Gives, Heads.hypergeometric2F1] at h
+  simp only [HeadInterpretation.GivesMeaning, Heads.hypergeometric2F1] at h
   refine ⟨.real E, fun a b c z => (h _).1, fun a b c z => (h _).2, fun a b c z hc => ?_,
     fun a b z hb hz => realHypergeometric2F1_deriv hb hz⟩
   unfold realHypergeometric2F1
   rw [hypergeometric2F1_symm]
   exact hc.imp (fun h => by rw [h]; push_cast; rfl) (fun h => by rw [h]; push_cast; rfl)
 
-theorem complex {E : Ext ℂ} {l : List HeadSem} (hl : Heads.hypergeometric2F1 ∈ l)
-    (hE : E.Admits HeadSem.complex l) :
-    Hyp2F1Calc (Interp.complex.withExt E) (PowerExt.complexWith E) hypergeometric2F1
+theorem complex {E : HeadInterpretation ℂ} {l : List HeadSemantics} (hl : Heads.hypergeometric2F1 ∈ l)
+    (hE : E.Admits HeadSemantics.complex l) :
+    Hypergeometric2F1DerivativeLaws (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) hypergeometric2F1
       (fun z => 1 - z ∈ Complex.slitPlane) := by
   have h := hE Heads.hypergeometric2F1 hl _ rfl
-  simp only [Ext.Gives, Heads.hypergeometric2F1] at h
+  simp only [HeadInterpretation.GivesMeaning, Heads.hypergeometric2F1] at h
   exact ⟨.complex E, fun a b c z => (h _).1, fun a b c z => (h _).2,
     fun a b c z hc => hypergeometric2F1_symm _ hc,
     fun a b z hb hz => hypergeometric2F1_deriv hb hz⟩
 
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
   {F : 𝕜 → 𝕜 → 𝕜 → 𝕜 → 𝕜} {Off : 𝕜 → Prop}
 
-theorem not_nonposInt_of {p : 𝕜} (hp : ∀ k : ℤ, p ≠ k) : ¬NonposInt p :=
-  not_nonposInt.2 fun m h => hp (-m) (by push_cast; exact h)
+theorem not_isNonpositiveInteger_of_ne_intCast {p : 𝕜} (hp : ∀ k : ℤ, p ≠ k) : ¬IsNonpositiveInteger p :=
+  not_isNonpositiveInteger_iff.2 fun m h => hp (-m) (by push_cast; exact h)
 
-theorem half_not_nonposInt [CharZero 𝕜] {h : 𝕜} (e : 2 * h = 1) : ¬NonposInt h :=
-  not_nonposInt.2 fun m hm => by
+theorem half_not_isNonpositiveInteger [CharZero 𝕜] {h : 𝕜} (e : 2 * h = 1) : ¬IsNonpositiveInteger h :=
+  not_isNonpositiveInteger_iff.2 fun m hm => by
     have h1 : ((1 + 2 * m : ℕ) : 𝕜) = 0 := by push_cast; linear_combination 2 * hm - e
     have := Nat.cast_eq_zero.1 h1
     omega
 
 /-- The function of `v` in a rule's result, where `1 - z` has a power with an exponent `-a` that is
 not an integer. -/
-theorem comp (H : Hyp2F1Calc I P F Off) {a b c p t z' : 𝕜} {z : 𝕜 → 𝕜} (hb : ¬NonposInt b)
+theorem comp (H : Hypergeometric2F1DerivativeLaws I P F Off) {a b c p t z' : 𝕜} {z : 𝕜 → 𝕜} (hb : ¬IsNonpositiveInteger b)
     (hc : c = b + 1) (hp : p = -a) (ha : ∀ k : ℤ, p ≠ k) (hd : P.powDefined (1 - z t) p)
     (hz : HasDerivAt z z' t) :
     Hypergeometric2F1Domain Off a b c (z t) ∧
@@ -131,7 +131,7 @@ theorem comp (H : Hyp2F1Calc I P F Off) {a b c p t z' : 𝕜} {z : 𝕜 → 𝕜
   exact ⟨Or.inl ⟨rfl, hb, Or.inl ho⟩, F', h1.comp t hz, h2⟩
 
 /-- `comp` with the first two parameters exchanged. -/
-theorem comp_symm (H : Hyp2F1Calc I P F Off) {a b c p t z' : 𝕜} {z : 𝕜 → 𝕜} (hb : ¬NonposInt b)
+theorem comp_symm (H : Hypergeometric2F1DerivativeLaws I P F Off) {a b c p t z' : 𝕜} {z : 𝕜 → 𝕜} (hb : ¬IsNonpositiveInteger b)
     (hc : c = b + 1) (hp : p = -a) (ha : ∀ k : ℤ, p ≠ k) (hd : P.powDefined (1 - z t) p)
     (hz : HasDerivAt z z' t) :
     Hypergeometric2F1Domain Off b a c (z t) ∧
@@ -143,7 +143,7 @@ theorem comp_symm (H : Hyp2F1Calc I P F Off) {a b c p t z' : 𝕜} {z : 𝕜 →
   exact ⟨h1.symm, F', h2, h3⟩
 
 /-- A factor `y` in front of the function with `y' = b ρ y`, where `z' = ρ z`. -/
-theorem mul_left (H : Hyp2F1Calc I P F Off) {a b c p t ρ : 𝕜} {y z : 𝕜 → 𝕜} (hb : ¬NonposInt b)
+theorem hasDerivAt_factor_mul (H : Hypergeometric2F1DerivativeLaws I P F Off) {a b c p t ρ : 𝕜} {y z : 𝕜 → 𝕜} (hb : ¬IsNonpositiveInteger b)
     (hc : c = b + 1) (hp : p = -a) (ho : Off (z t))
     (hy : HasDerivAt y (b * ρ * y t) t) (hz : HasDerivAt z (ρ * z t) t) :
     HasDerivAt (fun v => y v * F a b c (z v)) (b * ρ * y t * P.pow (1 - z t) p) t := by
@@ -153,19 +153,19 @@ theorem mul_left (H : Hyp2F1Calc I P F Off) {a b c p t ρ : 𝕜} {y z : 𝕜 �
   simp only [Function.comp]
   linear_combination ρ * y t * h2
 
-/-- `mul_left` with the first two parameters exchanged. -/
-theorem mul_left_symm (H : Hyp2F1Calc I P F Off) {a b c p t ρ : 𝕜} {y z : 𝕜 → 𝕜}
-    (hb : ¬NonposInt b) (hc : c = b + 1) (hp : p = -a) (ho : Off (z t))
+/-- `hasDerivAt_factor_mul` with the first two parameters exchanged. -/
+theorem hasDerivAt_factor_mul_symm (H : Hypergeometric2F1DerivativeLaws I P F Off) {a b c p t ρ : 𝕜} {y z : 𝕜 → 𝕜}
+    (hb : ¬IsNonpositiveInteger b) (hc : c = b + 1) (hp : p = -a) (ho : Off (z t))
     (hy : HasDerivAt y (b * ρ * y t) t) (hz : HasDerivAt z (ρ * z t) t) :
     HasDerivAt (fun v => y v * F b a c (z v)) (b * ρ * y t * P.pow (1 - z t) p) t := by
   have e : ∀ w, F b a c w = F a b c w := fun w => H.symm _ _ _ _ (Or.inr hc)
   simp only [e]
-  exact H.mul_left hb hc hp ho hy hz
+  exact H.hasDerivAt_factor_mul hb hc hp ho hy hz
 
 /-- The function with `z = -b w/a`, `a > 0`, where `(a + b w)^p` is defined and `p` is not an
 integer: `1 - z = (a + b w)/a`. -/
-theorem binom_dom (H : Hyp2F1Calc I P F Off) (A : PowerAlg I P) {a b B c p w : 𝕜} (ha : I.lt 0 a)
-    (hp : ∀ k : ℤ, p ≠ k) (hB : ¬NonposInt B) (hc : c = B + 1) (hd : P.powDefined (a + b * w) p) :
+theorem binomial_domain_and_pow_eq (H : Hypergeometric2F1DerivativeLaws I P F Off) (A : PowerAlgebraLaws I P) {a b B c p w : 𝕜} (ha : I.lt 0 a)
+    (hp : ∀ k : ℤ, p ≠ k) (hB : ¬IsNonpositiveInteger B) (hc : c = B + 1) (hd : P.powDefined (a + b * w) p) :
     Hypergeometric2F1Domain Off (-p) B c (-(b * w * a⁻¹)) ∧
       P.pow (a + b * w) p = P.pow a p * P.pow (1 - -(b * w * a⁻¹)) p := by
   have ha0 := (H.inv_pos a ha).2
@@ -177,29 +177,29 @@ theorem binom_dom (H : Hyp2F1Calc I P F Off) (A : PowerAlg I P) {a b B c p w : �
   rwa [← e, sub_sub_cancel] at this
 
 /-- `∫ y'/(B ρ) (a + b w)^p` for `w' = ρ w` and `y' = B ρ y`. -/
-theorem binom (H : Hyp2F1Calc I P F Off) (A : PowerAlg I P) {a b B c p ρ t : 𝕜} {w y : 𝕜 → 𝕜}
-    (ha : I.lt 0 a) (hp : ∀ k : ℤ, p ≠ k) (hB : ¬NonposInt B) (hc : c = B + 1)
+theorem hasDerivAt_binomial_power_antiderivative (H : Hypergeometric2F1DerivativeLaws I P F Off) (A : PowerAlgebraLaws I P) {a b B c p ρ t : 𝕜} {w y : 𝕜 → 𝕜}
+    (ha : I.lt 0 a) (hp : ∀ k : ℤ, p ≠ k) (hB : ¬IsNonpositiveInteger B) (hc : c = B + 1)
     (hd : P.powDefined (a + b * w t) p) (hw : HasDerivAt w (ρ * w t) t)
     (hy : HasDerivAt y (B * ρ * y t) t) :
     HasDerivAt (fun v => P.pow a p * (y v * F (-p) B c (-(b * w v * a⁻¹))))
       (B * ρ * y t * P.pow (a + b * w t) p) t := by
-  obtain ⟨h1, h2⟩ := H.binom_dom A ha hp hB hc hd
+  obtain ⟨h1, h2⟩ := H.binomial_domain_and_pow_eq A ha hp hB hc hd
   have ho : Off (-(b * w t * a⁻¹)) := by
     have := H.off _ _ (H.split A ha hd).1 hp
     have ha0 := (H.inv_pos a ha).2
     rwa [show 1 - a⁻¹ * (a + b * w t) = -(b * w t * a⁻¹) by field_simp; ring] at this
-  refine ((H.mul_left (a := -p) (p := p) (z := fun v => -(b * w v * a⁻¹)) hB hc (by ring) ho hy
+  refine ((H.hasDerivAt_factor_mul (a := -p) (p := p) (z := fun v => -(b * w v * a⁻¹)) hB hc (by ring) ho hy
     (((hw.const_mul b).mul_const a⁻¹).fun_neg.congr_deriv (by ring))).const_mul
       (P.pow a p)).congr_deriv ?_
   rw [h2]
   ring
 
-end Hyp2F1Calc
+end Hypergeometric2F1DerivativeLaws
 
-theorem hyp2F1_supported_real : Supported HeadSem.real [Heads.hypergeometric2F1] := by
-  simp [Supported, Heads.hypergeometric2F1]
+theorem hypergeometric2F1_allHeadsHaveMeaning_real : AllHeadsHaveMeaning HeadSemantics.real [Heads.hypergeometric2F1] := by
+  simp [AllHeadsHaveMeaning, Heads.hypergeometric2F1]
 
-theorem hyp2F1_supported_complex : Supported HeadSem.complex [Heads.hypergeometric2F1] := by
-  simp [Supported, Heads.hypergeometric2F1]
+theorem hypergeometric2F1_allHeadsHaveMeaning_complex : AllHeadsHaveMeaning HeadSemantics.complex [Heads.hypergeometric2F1] := by
+  simp [AllHeadsHaveMeaning, Heads.hypergeometric2F1]
 
 end OSR.Toolkit

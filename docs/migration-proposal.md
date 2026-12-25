@@ -85,7 +85,7 @@ in OSRv1).
 5. **Can the exporter preserve meaning?**  Yes, at the level of OpenMath
    objects: decoding the export by symbol identity recovers the expression
    (`OSR/OMObject.lean`).  The JSON printer and the link between registry
-   names and `OSR.Interp` remain trusted; see `docs/trust-model.md`.
+   names and `OSR.FieldInterpretation` remain trusted; see `docs/trust-model.md`.
 6. **Can rule correctness and rewrite safety be checked separately?**  Yes.  The
    rule theorems are about values; soundness of rewriting with them is proved
    once for the reference engine (`normalize_sound`).  Termination is a third,

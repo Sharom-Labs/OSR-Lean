@@ -23,7 +23,7 @@ to `ℂ \ [1, ∞)`.  It exists for every complex `s`: for `Re s > 0` it is
 The equation numbers are those of the NIST Digital Library of Mathematical Functions.
 
 * `polylog`: the function; `hasSum_polylog`: its series in the unit disk.
-* `analyticOnNhd_polylog`, `hasDerivAt_polylog`: it is analytic on the cut plane, with
+* `analytic_on_nhd_polylog`, `hasDerivAt_polylog`: it is analytic on the cut plane, with
   `Li_s'(z) = Li_{s-1}(z)/z` for `z ≠ 0`.
 * `polylog_zero_order`, `polylog_one_eq_neg_log`: `Li_0(z) = z/(1-z)`, `Li_1(z) = -log(1-z)`.
 -/
@@ -77,7 +77,7 @@ theorem isOpen_slitOne : IsOpen slitOne :=
     (isOpen_lt continuous_re continuous_const)
 
 /-- The cut plane is star-shaped about `0`. -/
-theorem starConvex_slitOne : StarConvex ℝ 0 slitOne := by
+theorem star_convex_slitOne : StarConvex ℝ 0 slitOne := by
   intro y hy p q hp hq hpq
   simp only [smul_zero, zero_add]
   rcases eq_or_lt_of_le hq with hq0 | hq0
@@ -95,11 +95,11 @@ theorem starConvex_slitOne : StarConvex ℝ 0 slitOne := by
 
 /-- The cut plane `ℂ \ [1, ∞)` is preconnected (it is star-shaped about `0`). -/
 theorem isPreconnected_slitOne : IsPreconnected slitOne :=
-  (starConvex_slitOne.isPathConnected (Or.inr (by simp))).isConnected.isPreconnected
+  (star_convex_slitOne.isPathConnected (Or.inr (by simp))).isConnected.isPreconnected
 
 /-- **Uniqueness of the continuation**: two analytic functions on the cut plane that agree on the
 unit disk agree on the cut plane. -/
-theorem eqOn_slitOne_of_eq_on_ball {F G : ℂ → ℂ} (hF : AnalyticOnNhd ℂ F slitOne)
+theorem eq_on_slitOne_of_eq_on_ball {F G : ℂ → ℂ} (hF : AnalyticOnNhd ℂ F slitOne)
     (hG : AnalyticOnNhd ℂ G slitOne) (h : ∀ z, ‖z‖ < 1 → F z = G z) :
     EqOn F G slitOne := by
   refine hF.eqOn_of_preconnected_of_eventuallyEq hG isPreconnected_slitOne
@@ -182,7 +182,7 @@ theorem integrableOn_cpow_mul_exp_neg {s b : ℂ} (hs : 0 < s.re) (hb : 0 < b.re
   rw [norm_cpow_mul_exp_neg hx]
 
 /-- The integral 25.14.5 is analytic in `z` on the cut plane, for `Re s > 0`, `Re a > 0`. -/
-private lemma analyticOnNhd_lerchIntegral {s a : ℂ} (hs : 0 < s.re) (ha : 0 < a.re) :
+private lemma analytic_on_nhd_lerchIntegral {s a : ℂ} (hs : 0 < s.re) (ha : 0 < a.re) :
     AnalyticOnNhd ℂ (lerchIntegral s a) slitOne := by
   refine DifferentiableOn.analyticOnNhd (fun z₀ hz₀ => ?_) isOpen_slitOne
   have hx01 : ∀ x : ℝ, 0 < x → Real.exp (-x) ∈ Icc (0 : ℝ) 1 := fun x hx =>
@@ -382,7 +382,7 @@ private lemma exists_isLerchContinuation_of_pos {a : ℝ} (ha : 0 < a) (s : ℂ)
     intro s hs
     simp only [Nat.cast_zero, add_zero] at hs
     exact ⟨fun z => (Gamma s)⁻¹ * lerchIntegral s a z,
-      analyticOnNhd_const.mul (analyticOnNhd_lerchIntegral hs (by simpa using ha)),
+      analyticOnNhd_const.mul (analytic_on_nhd_lerchIntegral hs (by simpa using ha)),
       fun z hz => hasSum_lerch_lerchIntegral hs ha (Or.inl hz)⟩
   | succ k ih =>
     intro s hs
@@ -441,7 +441,7 @@ private lemma polylog_eq_mul_of_isLerchContinuation {s : ℂ} {F : ℂ → ℂ}
     (hF : IsLerchContinuation s 1 F) {z : ℂ}
     (hz : z ∈ slitOne) : polylog s z = z * F z := by
   simp only [polylog, hz, ↓reduceIte]
-  refine eqOn_slitOne_of_eq_on_ball (polylog_slitContinuation_spec s).1 (analyticOnNhd_id.mul hF.1)
+  refine eq_on_slitOne_of_eq_on_ball (polylog_slitContinuation_spec s).1 (analyticOnNhd_id.mul hF.1)
       (fun w hw => ?_) hz
   rw [(polylog_slitContinuation_spec s).2 w hw]
   exact (hasSum_polylogSeries_of_hasSum_lerch (hF.2 w hw)).tsum_eq
@@ -455,7 +455,7 @@ theorem hasSum_polylog {s z : ℂ} (hz : ‖z‖ < 1) :
   exact (summable_polylogSeries_of_norm_lt_one s hz).hasSum
 
 /-- **Analyticity** (DLMF §25.12(i)–(ii)): `Li_s` is analytic on `ℂ \ [1, ∞)`. -/
-theorem analyticOnNhd_polylog (s : ℂ) : AnalyticOnNhd ℂ (polylog s) slitOne := by
+theorem analytic_on_nhd_polylog (s : ℂ) : AnalyticOnNhd ℂ (polylog s) slitOne := by
   refine (polylog_slitContinuation_spec s).1.congr isOpen_slitOne fun z hz => ?_
   simp only [polylog, hz, ↓reduceIte]
 
@@ -487,7 +487,7 @@ private lemma mul_deriv_polylog (s : ℂ) {z : ℂ} (hz : z ∈ slitOne) :
 away from the origin. -/
 theorem hasDerivAt_polylog (s : ℂ) {z : ℂ} (hz : z ∈ slitOne) (hz0 : z ≠ 0) :
     HasDerivAt (polylog s) (polylog (s - 1) z / z) z := by
-  have hd := (analyticOnNhd_polylog s z hz).differentiableAt.hasDerivAt
+  have hd := (analytic_on_nhd_polylog s z hz).differentiableAt.hasDerivAt
   convert hd using 1
   rw [← mul_deriv_polylog s hz, mul_div_cancel_left₀ _ hz0]
 
@@ -498,7 +498,7 @@ theorem polylog_zero_order {z : ℂ} (hz : z ∈ slitOne) :
     intro w hw he
     have he' : w = 1 := by linear_combination -he
     simp [he', slitOne] at hw
-  refine eqOn_slitOne_of_eq_on_ball (analyticOnNhd_polylog 0)
+  refine eq_on_slitOne_of_eq_on_ball (analytic_on_nhd_polylog 0)
     (analyticOnNhd_id.div (analyticOnNhd_const.sub analyticOnNhd_id) hn) ?_ hz
   intro w hw
   have h := (hasSum_geometric_of_norm_lt_one hw).mul_left w
@@ -514,8 +514,8 @@ theorem polylog_one_eq_neg_log {z : ℂ} (hz : z ∈ slitOne) :
     rcases hw with h | h
     · right; simpa using h
     · left; simp; linarith
-  refine eqOn_slitOne_of_eq_on_ball (F := polylog 1) (G := fun z => -Complex.log (1 - z))
-    (analyticOnNhd_polylog 1) (fun w hw => ((analyticAt_clog (hmem w hw)).comp
+  refine eq_on_slitOne_of_eq_on_ball (F := polylog 1) (G := fun z => -Complex.log (1 - z))
+    (analytic_on_nhd_polylog 1) (fun w hw => ((analyticAt_clog (hmem w hw)).comp
       (analyticAt_const.sub analyticAt_id)).neg) (fun w hw => ?_) hz
   have h := hasSum_polylog (s := 1) hw
   simp only [cpow_one] at h

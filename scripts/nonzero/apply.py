@@ -127,7 +127,7 @@ def add_import(text: str, module: str) -> str:
     return re.sub(r"^public import ", f"public import {module}\npublic import ", text, count=1, flags=re.M)
 
 
-# `… : ¬rule13.HoldsF .real := by show ¬Toolkit.r1113c13.HoldsF .real`: the rule and its copy
+# `… : ¬rule13.HoldsForAllExponents .real := by show ¬Toolkit.r1113c13.HoldsForAllExponents .real`: the rule and its copy
 COPY = re.compile(r": ¬ ?([\w.]+)\.Holds\w* [^\n]*:= by\s+show ¬ ?((?:OSR\.)?Toolkit\.\w+)\.Holds")
 
 
@@ -267,7 +267,7 @@ def main() -> None:
 
     # a test about a counterexample that is gone
     test = ROOT / "OSRTest" / "Rubi23Counterexample.lean"
-    if write and "OSR.Rubi.S2_3.listRule1_counterexample_real" in gone:
+    if write and "OSR.Rubi.rubi02_03Version4_16Rule001ExpPowerClosedForm_not_holds_real_integer_exponents" in gone:
         test.unlink(missing_ok=True)
 
     # the notes

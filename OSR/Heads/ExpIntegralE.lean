@@ -37,28 +37,28 @@ noncomputable def complexExpIntegralE (n z : ℂ) : ℂ :=
 noncomputable def realExpIntegralE (n x : ℝ) : ℝ := x ^ (n - 1) * realIncompleteGamma (1 - n) x
 
 /-- Where `ExpIntegralE[n, z]` is defined over ℂ. -/
-def ExpIntegralEDomain (n : ℂ) : Set ℂ :=
+def expIntegralEDomain (n : ℂ) : Set ℂ :=
   {z | z ∈ Complex.slitPlane ∨ z ≠ 0 ∧ ∃ k : ℕ, n = -k}
 
 /-- Where `ExpIntegralE[n, x]` is defined over ℝ. -/
-def RealExpIntegralEDomain (n : ℝ) : Set ℝ := {x | 0 < x ∨ x ≠ 0 ∧ ∃ k : ℕ, n = -k}
+def realExpIntegralEDomain (n : ℝ) : Set ℝ := {x | 0 < x ∨ x ≠ 0 ∧ ∃ k : ℕ, n = -k}
 
-theorem expIntegralEDomain_ne_zero {n z : ℂ} (h : z ∈ ExpIntegralEDomain n) : z ≠ 0 :=
+theorem expIntegralEDomain_ne_zero {n z : ℂ} (h : z ∈ expIntegralEDomain n) : z ≠ 0 :=
   h.elim Complex.slitPlane_ne_zero And.left
 
-theorem realExpIntegralEDomain_ne_zero {n x : ℝ} (h : x ∈ RealExpIntegralEDomain n) : x ≠ 0 :=
+theorem realExpIntegralEDomain_ne_zero {n x : ℝ} (h : x ∈ realExpIntegralEDomain n) : x ≠ 0 :=
   h.elim ne_of_gt And.left
 
-theorem expIntegralEDomain_gamma {n z : ℂ} (h : z ∈ ExpIntegralEDomain n) :
-    z ∈ GammaDomain (1 - n) :=
+theorem one_sub_mem_slit_gamma_domain_of_mem_expIntegralEDomain {n z : ℂ} (h : z ∈ expIntegralEDomain n) :
+    z ∈ incompleteGammaDomain (1 - n) :=
   h.imp id fun ⟨_, k, hk⟩ => ⟨k, by rw [hk]; ring⟩
 
-theorem expIntegralEDomain_sub_one {n z : ℂ} (h : z ∈ ExpIntegralEDomain n) :
-    z ∈ ExpIntegralEDomain (n - 1) :=
+theorem expIntegralEDomain_sub_one {n z : ℂ} (h : z ∈ expIntegralEDomain n) :
+    z ∈ expIntegralEDomain (n - 1) :=
   h.imp id fun ⟨h0, k, hk⟩ => ⟨h0, k + 1, by rw [hk]; push_cast; ring⟩
 
-theorem realExpIntegralEDomain_sub_one {n x : ℝ} (h : x ∈ RealExpIntegralEDomain n) :
-    x ∈ RealExpIntegralEDomain (n - 1) :=
+theorem realExpIntegralEDomain_sub_one {n x : ℝ} (h : x ∈ realExpIntegralEDomain n) :
+    x ∈ realExpIntegralEDomain (n - 1) :=
   h.imp id fun ⟨h0, k, hk⟩ => ⟨h0, k + 1, by rw [hk]; push_cast; ring⟩
 
 /-- A power `z^c` off `(-∞, 0]`, or with an integer exponent. -/
@@ -74,10 +74,10 @@ theorem hasDerivAt_cpow_of_int {c z : ℂ}
     exact h1.congr_of_eventuallyEq (.of_forall fun v => Complex.cpow_intCast v k)
 
 /-- `E_n' = -E_(n-1)`. -/
-theorem hasDerivAt_complexExpIntegralE {n z : ℂ} (h : z ∈ ExpIntegralEDomain n) :
+theorem hasDerivAt_complexExpIntegralE {n z : ℂ} (h : z ∈ expIntegralEDomain n) :
     HasDerivAt (complexExpIntegralE n) (-complexExpIntegralE (n - 1) z) z := by
   have h0 := expIntegralEDomain_ne_zero h
-  have hg := expIntegralEDomain_gamma h
+  have hg := one_sub_mem_slit_gamma_domain_of_mem_expIntegralEDomain h
   have h1 := hasDerivAt_cpow_of_int (c := n - 1) (z := z)
     (h.imp id fun ⟨h0, k, hk⟩ => ⟨h0, -(k + 1), by rw [hk]; push_cast; ring⟩)
   refine (h1.fun_mul (hasDerivAt_complexIncompleteGamma hg)).congr_deriv ?_
@@ -93,9 +93,9 @@ theorem hasDerivAt_complexExpIntegralE {n z : ℂ} (h : z ∈ ExpIntegralEDomain
   ring
 
 /-- The complex function extends the real one. -/
-theorem complexExpIntegralE_ofReal {n x : ℝ} (h : x ∈ RealExpIntegralEDomain n) :
+theorem complexExpIntegralE_ofReal {n x : ℝ} (h : x ∈ realExpIntegralEDomain n) :
     complexExpIntegralE n x = realExpIntegralE n x := by
-  have hg : x ∈ RealGammaDomain (1 - n) := h.imp id fun ⟨_, k, hk⟩ => ⟨k, by rw [hk]; ring⟩
+  have hg : x ∈ realIncompleteGammaDomain (1 - n) := h.imp id fun ⟨_, k, hk⟩ => ⟨k, by rw [hk]; ring⟩
   have hp : ((x ^ (n - 1) : ℝ) : ℂ) = (x : ℂ) ^ ((n : ℂ) - 1) := by
     rcases h with h | ⟨h0, k, rfl⟩
     · rw [Complex.ofReal_cpow h.le]; push_cast; rfl
@@ -107,17 +107,17 @@ theorem complexExpIntegralE_ofReal {n x : ℝ} (h : x ∈ RealExpIntegralEDomain
   push_cast
   rfl
 
-theorem isOpen_realExpIntegralEDomain (n : ℝ) : IsOpen (RealExpIntegralEDomain n) := by
+theorem isOpen_realExpIntegralEDomain (n : ℝ) : IsOpen (realExpIntegralEDomain n) := by
   by_cases h : ∃ k : ℕ, n = -k
-  · simp only [RealExpIntegralEDomain, h, and_true]
+  · simp only [realExpIntegralEDomain, h, and_true]
     exact isOpen_Ioi.union isOpen_ne
-  · simp only [RealExpIntegralEDomain, h, and_false, or_false]
+  · simp only [realExpIntegralEDomain, h, and_false, or_false]
     exact isOpen_Ioi
 
 /-- `E_n' = -E_(n-1)` over ℝ. -/
-theorem hasDerivAt_realExpIntegralE {n x : ℝ} (h : x ∈ RealExpIntegralEDomain n) :
+theorem hasDerivAt_realExpIntegralE {n x : ℝ} (h : x ∈ realExpIntegralEDomain n) :
     HasDerivAt (realExpIntegralE n) (-realExpIntegralE (n - 1) x) x := by
-  have hc : (x : ℂ) ∈ ExpIntegralEDomain n :=
+  have hc : (x : ℂ) ∈ expIntegralEDomain n :=
     h.imp (fun h => Or.inl (by simpa using h))
       fun ⟨h0, k, hk⟩ => ⟨by exact_mod_cast h0, k, by rw [hk]; push_cast; rfl⟩
   have h1 := (hasDerivAt_complexExpIntegralE hc).real_of_complex
@@ -130,11 +130,11 @@ theorem hasDerivAt_realExpIntegralE {n x : ℝ} (h : x ∈ RealExpIntegralEDomai
   rw [complexExpIntegralE_ofReal hy, Complex.ofReal_re]
 
 /-- RUBI's `ExpIntegralE[n, z]`. -/
-noncomputable def expIntegralE : HeadSem where
+noncomputable def expIntegralE : HeadSemantics where
   sym := ⟨"rubi1", "ExpIntegralE"⟩
   real := some (.point (fun xs => match xs with | [n, x] => realExpIntegralE n x | _ => 0)
-    (fun xs => match xs with | [n, x] => x ∈ RealExpIntegralEDomain n | _ => False))
+    (fun xs => match xs with | [n, x] => x ∈ realExpIntegralEDomain n | _ => False))
   complex := some (.point (fun xs => match xs with | [n, z] => complexExpIntegralE n z | _ => 0)
-    (fun xs => match xs with | [n, z] => z ∈ ExpIntegralEDomain n | _ => False))
+    (fun xs => match xs with | [n, z] => z ∈ expIntegralEDomain n | _ => False))
 
 end OSR.Heads

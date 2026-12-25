@@ -37,22 +37,22 @@ theorem not_nonconstant_max : ¬ Says nonconstantMeaning [total fun x => max 0 x
   h (-1) (.of_forall fun _ => trivial) max_eventually
 
 /-- The condition on `u(x)` in a rule. -/
-def onU : Cond := .pred nonconstantSymbol "x" (.args [.fn "u" (.args [.var "x"])]) (.args [])
+def onU : Condition := .pred nonconstantSymbol "x" (.args [.fn "u" (.args [.var "x"])]) (.args [])
 
 /-- Must fail: over ℂ, `u = -1`, on the branch cut of `ln(u)` everywhere. -/
-theorem not_condition_const {E : Ext ℂ} (hE : E.Admits HeadSem.complex [nonconstant])
+theorem not_condition_const {E : HeadInterpretation ℂ} (hE : E.Admits HeadSemantics.complex [nonconstant])
     (hu : ∀ v, E.fn "u" [v] = -1) (hd : ∀ v, E.fnDefined "u" [v]) (env : String → ℂ) :
-    ¬ CondF (Interp.complex.withExt E) (PowerExt.complexWith E) env onU := fun h => by
-  have h2 := (readsNonconstant_complex List.mem_cons_self hE _).1 h.2.2 0
-    (.of_forall fun v => by simpa [Defined, DefinedArgs, eval, evalArgs, Interp.withExt] using hd v)
-  exact h2 (.of_forall fun v => (by simp [eval, evalArgs, Interp.withExt, hu]))
+    ¬ ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env onU := fun h => by
+  have h2 := (nonconstantHeadHasItsMeaning_complex List.mem_cons_self hE _).1 h.2.2 0
+    (.of_forall fun v => by simpa [Defined, DefinedArguments, eval, evalArguments, FieldInterpretation.withHeadInterpretation] using hd v)
+  exact h2 (.of_forall fun v => (by simp [eval, evalArguments, FieldInterpretation.withHeadInterpretation, hu]))
 
 /-- Must fail: over ℝ, `u = max(0, x) - 1` for `ln(u)`, constant for `x < 0` only. -/
-theorem not_condition_max {E : Ext ℝ} (hE : E.Admits HeadSem.real [nonconstant])
+theorem not_condition_max {E : HeadInterpretation ℝ} (hE : E.Admits HeadSemantics.real [nonconstant])
     (hu : ∀ v, E.fn "u" [v] = max 0 v - 1) (hd : ∀ v, E.fnDefined "u" [v]) (env : String → ℝ) :
-    ¬ CondF (Interp.real.withExt E) (PowerExt.realWith E) env onU := fun h => by
-  have h2 := (readsNonconstant_real List.mem_cons_self hE _).1 h.2.2 (-1)
-    (.of_forall fun v => by simpa [Defined, DefinedArgs, eval, evalArgs, Interp.withExt] using hd v)
-  exact h2 (max_eventually.mono fun v hv => by simpa [eval, evalArgs, Interp.withExt, hu] using hv)
+    ¬ ConditionHoldsWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) env onU := fun h => by
+  have h2 := (nonconstantHeadHasItsMeaning_real List.mem_cons_self hE _).1 h.2.2 (-1)
+    (.of_forall fun v => by simpa [Defined, DefinedArguments, eval, evalArguments, FieldInterpretation.withHeadInterpretation] using hd v)
+  exact h2 (max_eventually.mono fun v hv => by simpa [eval, evalArguments, FieldInterpretation.withHeadInterpretation, hu] using hv)
 
 end OSRTest.Nonconstant

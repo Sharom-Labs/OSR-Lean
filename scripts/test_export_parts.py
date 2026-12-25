@@ -36,13 +36,13 @@ import export_parts  # noqa: E402
 
 COPY = ROOT / ".lake" / "export-test"
 SECTIONS = [
-    "OSR.Rubi.C1.S1_1_2_5.Stated2",
-    "OSR.Rubi.C1.S1_3_1List.Stated",  # v1 proofs over ℝ: the conformance cases are rewritten with these rules
-    "OSR.Rubi.C1.S1_3_3.Stated",  # no proofs module
-    "OSR.Rubi.C1.S1_4_1.Stated3",
-    "OSR.Rubi.C3.S3_2_3.Stated2",
-    "OSR.Rubi.C6.S6_1_10.Stated",
-    "OSR.Rubi.C7.S7_2_6.Proofs12",  # branch cuts over ℝ, thin
+    "OSR.Rubi.Chapter01.Section01_01_02_05.StatedRule039",
+    "OSR.Rubi.Chapter01.Section01_03_01Version4_16.StatedVersion4_16Rule001",  # v1 proofs over ℝ: the conformance cases are rewritten with these rules
+    "OSR.Rubi.Chapter01.Section01_03_03.StatedRules022To023",  # no proofs module
+    "OSR.Rubi.Chapter01.Section01_04_01.StatedRule011",
+    "OSR.Rubi.Chapter03.Section03_02_03.StatedRule021",
+    "OSR.Rubi.Chapter06.Section06_01_10.StatedRules001To002",
+    "OSR.Rubi.Chapter07.Section07_02_06.ProofsRule024AndUnreleasedRule026OfLinearInArccoshOfFunctionByPartsPart2",  # branch cuts over ℝ, thin
 ]
 CLONE = ["cp", "-cp"] if sys.platform == "darwin" else ["cp", "-p", "--reflink=auto"]
 START = time.monotonic()
@@ -304,31 +304,32 @@ def main(argv: list[str]) -> int:
     check_comparison()
     check_validation()
 
-    proofs = "OSR/Rubi/C6/S6_1_10/Proofs.lean"
-    six = "OSR.Rubi.C6.S6_1_10.Stated"
+    proofs = "OSR/Rubi/Chapter06/Section06_01_10/ProofsRules001To002OfLinearPowerInUnevaluated.lean"
+    two = "rubi06_01_10Rule002LinearPowerTimesPowerOfLinearInCoshUnevaluated"
+    six = "OSR.Rubi.Chapter06.Section06_01_10.StatedRules001To002"
     # It also imports a module of Mathlib that nothing else imports.
-    edit(proofs, "antiderivRecHoldsF_self (by decide)", "id (antiderivRecHoldsF_self (by decide))")
+    edit(proofs, "reductionHoldsForAllExponents_self (by decide)", "id (reductionHoldsForAllExponents_self (by decide))")
     edit(proofs, "\npublic import ", "\npublic import Mathlib.Combinatorics.Pigeonhole\npublic import ")
     build()
     compare("a proof changed, and imports a module of Mathlib that nothing imported", {f"status/{six}"})
 
-    four = "OSR.Rubi.C1.S1_4_1.Stated3"
-    edit("OSR/Rubi/C1/S1_4_1/Stated3.lean", '[.ne (.var "c") (.int 0),', '[.ne (.var "c") (.int 0),\n    .ne (.var "c") (.int 5),')
+    four = "OSR.Rubi.Chapter01.Section01_04_01.StatedRule011"
+    edit("OSR/Rubi/Chapter01/Section01_04_01/StatedRule011.lean", '[.ne (.var "c") (.int 0),', '[.ne (.var "c") (.int 0),\n    .ne (.var "c") (.int 5),')
     build()
     compare("a condition changed", {f"rules/{four}", f"status/{four}"})
 
     notes = COPY / "data/rule-notes.tsv"
-    rule = "integration.rubi_9_1_r13"
+    rule = "integration.rubi01_04_01Rule011XPowerTimesFunctionUnevaluated"
     rows = [r for r in export_parts.table_rows(notes) if r[0] != rule] + [[rule, "A note of the test."]]
     good = "".join("\t".join(r) + "\n" for r in rows)
     notes.write_text(good, encoding="utf-8")
     compare("a note changed", {f"status/{four}"})
 
-    edit(proofs, "theorem rule2_fractional_complex : rule2.HoldsF .complex :=\n  antiderivRecHoldsF_self (by decide)\n", "")
+    edit(proofs, f"theorem {two}_holds_complex : {two}.HoldsForAllExponents .complex :=\n  reductionHoldsForAllExponents_self (by decide)\n", "")
     build()
     compare("a theorem removed", {f"status/{six}"})
 
-    # `antiderivRecHoldsF_self` is used by the proofs of four of the sections, and imported by most.
+    # `reductionHoldsForAllExponents_self` is used by the proofs of four of the sections, and imported by most.
     edit("OSR/Toolkit/SubstitutionRule.lean", "  · obtain rfl : i = (n, F) := by simpa using hi\n    exact hF\n",
          "  · obtain rfl : i = (n, F) := by simpa using hi\n    exact id hF\n")
     build()
@@ -340,13 +341,13 @@ def main(argv: list[str]) -> int:
     refuse("a note of no rule", "integration.no_such_rule")
     notes.write_text(good, encoding="utf-8")
 
-    wrong = "OSR.Rubi.S1_3_3." + next(r[4] for r in export_parts.table_rows(COPY / "data/layout-v2.tsv")
-                                      if r[2] == "OSR.Rubi.C1.S1_3_3.Stated").split(".")[-1] + "_v2fractional_real"
-    moved = f"\ntheorem _root_.{wrong} : True := trivial\n\nend\n\nend OSR.Rubi.S6_1_10"
-    edit(proofs, "\nend\n\nend OSR.Rubi.S6_1_10", moved)
+    wrong = next(r[4] for r in export_parts.table_rows(COPY / "data/layout-v2.tsv")
+                                      if r[2] == "OSR.Rubi.Chapter01.Section01_03_03.StatedRules022To023") + "_holds_real"
+    moved = f"\ntheorem _root_.{wrong} : True := trivial\n\nend\n\nend OSR.Rubi"
+    edit(proofs, "\nend\n\nend OSR.Rubi", moved)
     build()
-    refuse("a proof in another section's module", f"{wrong} is declared in OSR.Rubi.C6.S6_1_10.Proofs")
-    edit(proofs, moved, "\nend\n\nend OSR.Rubi.S6_1_10")
+    refuse("a proof in another section's module", f"{wrong} is declared in OSR.Rubi.Chapter06.Section06_01_10.ProofsRules001To002OfLinearPowerInUnevaluated")
+    edit(proofs, moved, "\nend\n\nend OSR.Rubi")
     build()
 
     # A proof uses a lemma of one module, whose proof uses a lemma of another one.
@@ -357,8 +358,8 @@ def main(argv: list[str]) -> int:
         "module\n\npublic import OSR.Toolkit.ExportTestFirst\n\npublic section\n\n"
         "theorem ExportTest.second : True := id ExportTest.first\n", encoding="utf-8")
     edit(proofs, "\npublic import ", "\npublic import OSR.Toolkit.ExportTestSecond\npublic import ")
-    edit(proofs, "id (antiderivRecHoldsF_self (by decide))",
-         "(fun _ : True => antiderivRecHoldsF_self (by decide)) ExportTest.second")
+    edit(proofs, "id (reductionHoldsForAllExponents_self (by decide))",
+         "(fun _ : True => reductionHoldsForAllExponents_self (by decide)) ExportTest.second")
     build()
     compare("a proof uses two new lemmas", {f"status/{six}"})
     (toolkit / "ExportTestFirst.lean").write_text(

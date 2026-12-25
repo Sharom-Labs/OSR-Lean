@@ -10,7 +10,7 @@ public import OSR.Toolkit.LinearCombination
 /-!
 # `₃F₂(1, s, s; s + 1/2, s + 1; z)` in rules, over ℝ and ℂ
 
-`Hyp3F2Calc` reads the head.  `Hyp3F2Calc.inverse_sine` is the derivative that RUBI's integrals of
+`Hypergeometric3F2DerivativeLaws` reads the head.  `Hypergeometric3F2DerivativeLaws.inverse_sine` is the derivative that RUBI's integrals of
 `x^m arcsin(c x)/√(d + e x²)` and its variants need.
 -/
 
@@ -20,40 +20,40 @@ open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
 /-- `I` reads `HypergeometricPFQ[{1, s, s}, {s + 1/2, s + 1}, z]` as `T s z`, and
 `Hypergeometric2F1` as `F`. -/
-structure Hyp3F2Calc {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : Interp 𝕜) (P : PowerExt I)
+structure Hypergeometric3F2DerivativeLaws {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : FieldInterpretation 𝕜) (P : PowerExtension I)
     (T : 𝕜 → 𝕜 → 𝕜) (F : 𝕜 → 𝕜 → 𝕜 → 𝕜 → 𝕜) (Off : 𝕜 → Prop) : Prop
-    extends Hyp2F1Calc I P F Off where
+    extends Hypergeometric2F1DerivativeLaws I P F Off where
   head3 : ∀ a s s' c d z,
     I.ext.head ⟨"rubi1", "HypergeometricPFQ"⟩ [3, a, s, s', c, d, z] = T s z
-  dom3 : ∀ {s c d z : 𝕜}, ¬NonposInt s → ¬NonposInt (s - 1 / 2) → Off z → c = s + 1 / 2 → d = s + 1 →
+  dom3 : ∀ {s c d z : 𝕜}, ¬IsNonpositiveInteger s → ¬IsNonpositiveInteger (s - 1 / 2) → Off z → c = s + 1 / 2 → d = s + 1 →
     I.ext.headDefined ⟨"rubi1", "HypergeometricPFQ"⟩ [3, 1, s, s, c, d, z]
-  deriv3 : ∀ {s z : 𝕜}, ¬NonposInt s → ¬NonposInt (s - 1 / 2) → Off z → ∃ T', HasDerivAt (T s) T' z ∧
+  deriv3 : ∀ {s z : 𝕜}, ¬IsNonpositiveInteger s → ¬IsNonpositiveInteger (s - 1 / 2) → Off z → ∃ T', HasDerivAt (T s) T' z ∧
     z * T' + s * T s z =
       s * (P.pow (1 - z) (-(1 / 2)) * F (1 / 2) (s - 1 / 2) (s - 1 / 2 + 1) z)
 
-namespace Hyp3F2Calc
+namespace Hypergeometric3F2DerivativeLaws
 
-theorem real {E : Ext ℝ} {l : List HeadSem} (hl : Heads.hypergeometric2F1 ∈ l)
-    (hl' : Heads.hypergeometricPFQ ∈ l) (hE : E.Admits HeadSem.real l) :
-    Hyp3F2Calc (Interp.real.withExt E) (PowerExt.realWith E) realHypergeometric3F2
+theorem real {E : HeadInterpretation ℝ} {l : List HeadSemantics} (hl : Heads.hypergeometric2F1 ∈ l)
+    (hl' : Heads.hypergeometricPFQ ∈ l) (hE : E.Admits HeadSemantics.real l) :
+    Hypergeometric3F2DerivativeLaws (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) realSpecialHypergeometric3F2
       realHypergeometric2F1 (· < 1) := by
   have h := hE Heads.hypergeometricPFQ hl' _ rfl
-  simp only [Ext.Gives, Heads.hypergeometricPFQ] at h
-  exact ⟨.real hl hE, fun a s s' c d z => (h _).1.trans (if_pos rfl),
+  simp only [HeadInterpretation.GivesMeaning, Heads.hypergeometricPFQ] at h
+  exact ⟨.real hl hE, fun a s s' c d z => (h _).1.trans (ite_eq_left rfl),
     fun h1 h2 h3 h4 h5 => (h _).2.2 (.inr ⟨rfl, rfl, rfl, h4, h5, h1, h2, h3⟩),
-    fun h1 h2 h3 => realHypergeometric3F2_deriv h1 h2 h3⟩
+    fun h1 h2 h3 => realSpecialHypergeometric3F2_deriv h1 h2 h3⟩
 
-theorem complex {E : Ext ℂ} {l : List HeadSem} (hl : Heads.hypergeometric2F1 ∈ l)
-    (hl' : Heads.hypergeometricPFQ ∈ l) (hE : E.Admits HeadSem.complex l) :
-    Hyp3F2Calc (Interp.complex.withExt E) (PowerExt.complexWith E) hypergeometric3F2
+theorem complex {E : HeadInterpretation ℂ} {l : List HeadSemantics} (hl : Heads.hypergeometric2F1 ∈ l)
+    (hl' : Heads.hypergeometricPFQ ∈ l) (hE : E.Admits HeadSemantics.complex l) :
+    Hypergeometric3F2DerivativeLaws (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) specialHypergeometric3F2
       hypergeometric2F1 (fun z => 1 - z ∈ Complex.slitPlane) := by
   have h := hE Heads.hypergeometricPFQ hl' _ rfl
-  simp only [Ext.Gives, Heads.hypergeometricPFQ] at h
-  exact ⟨.complex hl hE, fun a s s' c d z => (h _).1.trans (if_pos rfl),
+  simp only [HeadInterpretation.GivesMeaning, Heads.hypergeometricPFQ] at h
+  exact ⟨.complex hl hE, fun a s s' c d z => (h _).1.trans (ite_eq_left rfl),
     fun h1 h2 h3 h4 h5 => (h _).2.2 (.inr ⟨rfl, rfl, rfl, h4, h5, h1, h2, h3⟩),
-    fun h1 h2 h3 => hypergeometric3F2_deriv h1 h2 h3⟩
+    fun h1 h2 h3 => specialHypergeometric3F2_deriv h1 h2 h3⟩
 
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
   {T : 𝕜 → 𝕜 → 𝕜} {F : 𝕜 → 𝕜 → 𝕜 → 𝕜 → 𝕜} {Off : 𝕜 → Prop}
 
 /-- A continuous function with a constant square that is not 0 is constant near each point. -/
@@ -69,7 +69,7 @@ theorem _root_.OSR.Toolkit.eventually_eq_of_sq {g : 𝕜 → 𝕜} {t C : 𝕜} 
 /-- `x^(m+1) A(x) ₂F₁(1/2, (m+1)/2; (m+3)/2; k x²)/(m+1) - b x^(m+2) ₃F₂(…; k x²)/((m+1)(m+2))` for a
 function `A` with `A' = b (1 - k x²)^(-1/2)`, where `u` stands for `f x`: its derivative is
 `x^m A(x) (1 - k x²)^(-1/2)`. -/
-theorem inverse_sine (H : Hyp3F2Calc I P T F Off) (K : PowerCalc I P) {A : 𝕜 → 𝕜}
+theorem hasDerivAt_power_mul_inverse_sine (H : Hypergeometric3F2DerivativeLaws I P T F Off) (K : PowerDerivativeLaws I P) {A : 𝕜 → 𝕜}
     {b f k m t : 𝕜} (hf : f ≠ 0) (hm : ∀ j : ℤ, m ≠ j) (hp : P.powDefined (f * t) m)
     (hz : Off (k * t ^ 2)) (hA : HasDerivAt A (b * P.pow (1 - k * t ^ 2) (-(1 / 2))) t) :
     HasDerivAt (fun v => P.pow (f * v) (m + 1) * (f * (m + 1))⁻¹ * A v *
@@ -81,9 +81,9 @@ theorem inverse_sine (H : Hyp3F2Calc I P T F Off) (K : PowerCalc I P) {A : 𝕜 
   have h2 : (2 : 𝕜) ≠ 0 := two_ne_zero
   have e1 : m + 1 ≠ 0 := fun h => hm (-1) (by push_cast; linear_combination h)
   have e2 : m + 2 ≠ 0 := fun h => hm (-2) (by push_cast; linear_combination h)
-  have n1 : ¬NonposInt ((m + 1) / 2) := not_nonposInt.2 fun j h => hm (-(2 * j) - 1) (by
+  have n1 : ¬IsNonpositiveInteger ((m + 1) / 2) := not_isNonpositiveInteger_iff.2 fun j h => hm (-(2 * j) - 1) (by
     push_cast; field_simp at h; linear_combination h)
-  have n2 : ¬NonposInt ((m + 2) / 2) := not_nonposInt.2 fun j h => hm (-(2 * j) - 2) (by
+  have n2 : ¬IsNonpositiveInteger ((m + 2) / 2) := not_isNonpositiveInteger_iff.2 fun j h => hm (-(2 * j) - 2) (by
     push_cast; field_simp at h; linear_combination h)
   have e3 : (m + 2) / 2 - 1 / 2 = (m + 1) / 2 := by ring
   have hk : HasDerivAt (fun v => k * v ^ 2) (k * (2 * t)) t :=
@@ -97,15 +97,15 @@ theorem inverse_sine (H : Hyp3F2Calc I P T F Off) (K : PowerCalc I P) {A : 𝕜 
     have := K.pow_add_int (f * t) m 2 hu0
     push_cast at this
     exact this.trans (by norm_cast)
-  have d1 := chain (f := fun v => f * v) (K.deriv _ _ p1) hu
-  have d2 := chain (f := fun v => f * v) (K.deriv _ _ p2) hu
+  have d1 := hasDerivAt_fun_comp (f := fun v => f * v) (K.deriv _ _ p1) hu
+  have d2 := hasDerivAt_fun_comp (f := fun v => f * v) (K.deriv _ _ p2) hu
   rw [add_sub_cancel_right] at d1
   rw [show m + 2 - 1 = m + 1 by ring] at d2
   obtain ⟨F', hF, eF⟩ := H.deriv (1 / 2) ((m + 1) / 2) (k * t ^ 2) n1 (.inl hz)
   obtain ⟨T', hT, eT⟩ := H.deriv3 (s := (m + 2) / 2) n2 (e3 ▸ n1) hz
   rw [e3] at eT
-  have hF' := chain (f := fun v => k * v ^ 2) hF hk
-  have hT' := chain (f := fun v => k * v ^ 2) hT hk
+  have hF' := hasDerivAt_fun_comp (f := fun v => k * v ^ 2) hF hk
+  have hT' := hasDerivAt_fun_comp (f := fun v => k * v ^ 2) hT hk
   refine ((((d1.mul_const _).fun_mul hA).fun_mul hF').fun_sub
     (((d2.const_mul b).mul_const _).fun_mul hT')).congr_deriv ?_
   rw [q1, q2]
@@ -117,9 +117,9 @@ theorem inverse_sine (H : Hyp3F2Calc I P T F Off) (K : PowerCalc I P) {A : 𝕜 
   field_simp
   linear_combination 2 * W * a * (m + 2) * eF - 2 * W * b * t * eT
 
-/-- `inverse_sine` with factors `R` and `Q` that are constant near `t`, as the quotients of square
+/-- `hasDerivAt_power_mul_inverse_sine` with factors `R` and `Q` that are constant near `t`, as the quotients of square
 roots in RUBI's results are. -/
-theorem scaled_inverse_sine (H : Hyp3F2Calc I P T F Off) (K : PowerCalc I P) {A R Q : 𝕜 → 𝕜}
+theorem hasDerivAt_power_mul_inverse_sine_scaled (H : Hypergeometric3F2DerivativeLaws I P T F Off) (K : PowerDerivativeLaws I P) {A R Q : 𝕜 → 𝕜}
     {b f k m t : 𝕜} (hf : f ≠ 0) (hm : ∀ j : ℤ, m ≠ j) (hp : P.powDefined (f * t) m)
     (hz : Off (k * t ^ 2)) (hA : HasDerivAt A (b * P.pow (1 - k * t ^ 2) (-(1 / 2))) t)
     (hR : ∀ᶠ v in 𝓝 t, R v = R t) (hQ : ∀ᶠ v in 𝓝 t, Q v = Q t) (hRQ : Q t = -(R t * b)) :
@@ -127,19 +127,19 @@ theorem scaled_inverse_sine (H : Hyp3F2Calc I P T F Off) (K : PowerCalc I P) {A 
         F (1 / 2) ((m + 1) / 2) ((m + 1) / 2 + 1) (k * v ^ 2) +
       P.pow (f * v) (m + 2) * (f ^ 2 * (m + 1) * (m + 2))⁻¹ * Q v * T ((m + 2) / 2) (k * v ^ 2))
       (P.pow (f * t) m * A t * (R t * P.pow (1 - k * t ^ 2) (-(1 / 2)))) t := by
-  refine (((H.inverse_sine K hf hm hp hz hA).const_mul (R t)).congr_deriv (by ring)).congr_of_eventuallyEq ?_
+  refine (((H.hasDerivAt_power_mul_inverse_sine K hf hm hp hz hA).const_mul (R t)).congr_deriv (by ring)).congr_of_eventuallyEq ?_
   filter_upwards [hR, hQ] with v h1 h2
   rw [h1, h2, hRQ]
   ring
 
-end Hyp3F2Calc
+end Hypergeometric3F2DerivativeLaws
 
 /-! ### Square roots in these rules -/
 
 section
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
-theorem Laws.pow_neg_half (L : Laws I P) {u : 𝕜} (h : I.rootDefined u 2) (h0 : u ≠ 0) :
+theorem InterpretationLaws.pow_neg_half (L : InterpretationLaws I P) {u : 𝕜} (h : I.rootDefined u 2) (h0 : u ≠ 0) :
     P.pow u (-(1 / 2)) = (I.root u 2)⁻¹ := by
   have h1 := L.pow.pow_add_int u 2⁻¹ (-1) h0
   have h2 := L.root_sq u h
@@ -151,7 +151,7 @@ theorem Laws.pow_neg_half (L : Laws I P) {u : 𝕜} (h : I.rootDefined u 2) (h0 
   field_simp
 
 /-- Where `√(1 - z)` has a value and is not 0, `z` is off the cut `[1, ∞)`. -/
-theorem CutCalc.of_root {Off : 𝕜 → Prop} (H : CutCalc I P Off) (L : Laws I P) {z : 𝕜}
+theorem PowerOffCutLaws.off_cut_of_root_ne_zero {Off : 𝕜 → Prop} (H : PowerOffCutLaws I P Off) (L : InterpretationLaws I P) {z : 𝕜}
     (h : I.rootDefined (1 - z) 2) (h0 : 1 - z ≠ 0) : Off z := by
   have h1 := H.off _ (1 / 2) (L.root_pow _ _ h h0) fun k hk => by
     have h2 : ((1 : ℤ) : 𝕜) = ((2 * k : ℤ) : 𝕜) := by push_cast; linear_combination 2 * hk
@@ -160,7 +160,7 @@ theorem CutCalc.of_root {Off : 𝕜 → Prop} (H : CutCalc I P Off) (L : Laws I 
   simpa using h1
 
 /-- `√u/√(d u)` is constant near a point where `u` is not 0. -/
-theorem root_ratio (ic : InvCalc I) {u w : 𝕜 → 𝕜} {u' w' d t : 𝕜} (hu : HasDerivAt u u' t)
+theorem eventually_root_div_root_const_mul_eq (ic : InverseFunctionDerivativeLaws I) {u w : 𝕜 → 𝕜} {u' w' d t : 𝕜} (hu : HasDerivAt u u' t)
     (hw : HasDerivAt w w' t) (hud : ∀ᶠ v in 𝓝 t, I.rootDefined (u v) 2)
     (hwd : ∀ᶠ v in 𝓝 t, I.rootDefined (w v) 2) (e : ∀ v, w v = d * u v) (hd : d ≠ 0)
     (h0 : u t ≠ 0) :
@@ -169,7 +169,7 @@ theorem root_ratio (ic : InvCalc I) {u w : 𝕜 → 𝕜} {u' w' d t : 𝕜} (hu
   have h2 := ((ic.root _ hud.self_of_nhds h0).comp t hu).continuousAt
   have h3 := ((ic.root _ hwd.self_of_nhds h1).comp t hw).continuousAt
   refine eventually_eq_of_sq (C := d⁻¹)
-    (h2.mul (h3.inv₀ (ic.root_ne hwd.self_of_nhds h1))) ?_ (inv_ne_zero hd)
+    (h2.mul (h3.inv₀ (ic.root_ne_zero hwd.self_of_nhds h1))) ?_ (inv_ne_zero hd)
   filter_upwards [hud, hwd, hu.continuousAt.eventually_ne h0] with v g1 g2 g3
   rw [mul_pow, inv_pow, ic.root_sq _ g1, ic.root_sq _ g2, e]
   field_simp
@@ -178,25 +178,25 @@ end
 
 /-! ### The rules -/
 
-namespace Hyp3F2Calc
+namespace Hypergeometric3F2DerivativeLaws
 
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
   {T : 𝕜 → 𝕜 → 𝕜} {F : 𝕜 → 𝕜 → 𝕜 → 𝕜 → 𝕜} {Off : 𝕜 → Prop}
 
 /-- The two functions in RUBI's results have a value for `z` off the cut. -/
-theorem domains (H : Hyp3F2Calc I P T F Off) {m z : 𝕜} (hm : ∀ j : ℤ, m ≠ j) (hz : Off z) :
+theorem hypergeometric_heads_defined_off_cut (H : Hypergeometric3F2DerivativeLaws I P T F Off) {m z : 𝕜} (hm : ∀ j : ℤ, m ≠ j) (hz : Off z) :
     Hypergeometric2F1Domain Off 2⁻¹ ((1 + m) * 2⁻¹) ((3 + m) * 2⁻¹) z ∧
       I.ext.headDefined ⟨"rubi1", "HypergeometricPFQ"⟩
         [3, 1, 1 + m * 2⁻¹, 1 + m * 2⁻¹, 3 * 2⁻¹ + m * 2⁻¹, 2 + m * 2⁻¹, z] := by
-  have n1 : ¬NonposInt ((1 + m) * 2⁻¹) := not_nonposInt.2 fun j h => hm (-(2 * j) - 1) (by
+  have n1 : ¬IsNonpositiveInteger ((1 + m) * 2⁻¹) := not_isNonpositiveInteger_iff.2 fun j h => hm (-(2 * j) - 1) (by
     push_cast; field_simp at h; linear_combination h)
-  have n2 : ¬NonposInt (1 + m * 2⁻¹) := not_nonposInt.2 fun j h => hm (-(2 * j) - 2) (by
+  have n2 : ¬IsNonpositiveInteger (1 + m * 2⁻¹) := not_isNonpositiveInteger_iff.2 fun j h => hm (-(2 * j) - 2) (by
     push_cast; field_simp at h; linear_combination h)
   refine ⟨.inl ⟨by ring, n1, .inl hz⟩, H.dom3 n2 ?_ hz (by ring) (by ring)⟩
   rwa [show 1 + m * 2⁻¹ - 1 / 2 = (1 + m) * 2⁻¹ by ring]
 
-/-- `scaled_inverse_sine` with the terms as the rules have them. -/
-theorem normal_form (H : Hyp3F2Calc I P T F Off) (L : Laws I P) {A R Q : 𝕜 → 𝕜} {B f k m t : 𝕜}
+/-- `hasDerivAt_power_mul_inverse_sine_scaled` with the terms as the rules have them. -/
+theorem hasDerivAt_power_mul_inverse_sine_normal_form (H : Hypergeometric3F2DerivativeLaws I P T F Off) (L : InterpretationLaws I P) {A R Q : 𝕜 → 𝕜} {B f k m t : 𝕜}
     (hf : f ≠ 0) (hm : ∀ j : ℤ, m ≠ j) (hp : P.powDefined (f * t) m)
     (hr : I.rootDefined (1 + -(k * t ^ 2)) 2) (h0 : 1 + -(k * t ^ 2) ≠ 0)
     (hA : HasDerivAt A (B * (I.root (1 + -(k * t ^ 2)) 2)⁻¹) t)
@@ -209,7 +209,7 @@ theorem normal_form (H : Hyp3F2Calc I P T F Off) (L : Laws I P) {A R Q : 𝕜 �
   have e : 1 + -(k * t ^ 2) = 1 - k * t ^ 2 := by ring
   rw [e] at hr h0 hA ⊢
   rw [← L.pow_neg_half hr h0] at hA ⊢
-  have h := H.scaled_inverse_sine L.pow hf hm hp (H.toCutCalc.of_root L hr h0) hA hR hQ hRQ
+  have h := H.hasDerivAt_power_mul_inverse_sine_scaled L.pow hf hm hp (H.toPowerOffCutLaws.off_cut_of_root_ne_zero L hr h0) hA hR hQ hRQ
   rw [show (1 / 2 : 𝕜) = 2⁻¹ by ring, show (m + 1) / 2 + 1 = (3 + m) * 2⁻¹ by ring,
     show (m + 1) / 2 = (1 + m) * 2⁻¹ by ring, show (m + 2) / 2 = 1 + m * 2⁻¹ by ring] at h
   rw [show (1 / 2 : 𝕜) = 2⁻¹ by ring]
@@ -217,6 +217,6 @@ theorem normal_form (H : Hyp3F2Calc I P T F Off) (L : Laws I P) {A R Q : 𝕜 �
   simp only [mul_inv]
   ring
 
-end Hyp3F2Calc
+end Hypergeometric3F2DerivativeLaws
 
 end OSR.Toolkit

@@ -8,6 +8,8 @@ import OSR.FractionalPower.QuadraticToolkit
 import OSR.IntegrationFindings
 import OSR.SymDeriv
 import OSR.Toolkit.Algebraic
+public import OSR.Toolkit.ExpressionAbbreviations
+public import OSR.Toolkit.RuleApplicability
 
 @[expose] public section
 noncomputable section
@@ -19,19 +21,19 @@ set_option linter.unreachableTactic false
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 
-namespace OSR.Lp42OddWeight
+namespace OSR.Toolkit
 
 section
 open OSR OSR.Calculus Filter Topology
 variable {K : Type} [NontriviallyNormedField K] [CharZero K]
 
-def upperHalf := Expr.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1)))
+def halfOfMPlusOne := Expr.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1)))
 
-theorem upper (I : Interp K) (env : String → K) (h : Cond.Holds I env (.int upperHalf)) :
+theorem exists_odd_of_half_succ_isInteger (I : FieldInterpretation K) (env : String → K) (h : Condition.Holds I env (.int halfOfMPlusOne)) :
     ∃ j:ℤ, env "m" = (2*j+1:ℤ) ∧ I.toInt? ((env "m" + -1)*(2:K)⁻¹) = some j := by
   obtain ⟨j,hj⟩ := h.2
   have im : I.toInt? (-1:K)=some (-1) := (I.toInt?_eq _ _).2 (by simp)
-  have half : I.toInt? ((env "m" + 1)*(2:K)⁻¹)=some j := by simpa [upperHalf,eval,im] using hj
+  have half : I.toInt? ((env "m" + 1)*(2:K)⁻¹)=some j := by simpa [halfOfMPlusOne,eval,im] using hj
   have v := (I.toInt?_eq _ _).1 half
   field_simp at v
   refine ⟨j-1,?_,(I.toInt?_eq _ _).2 ?_⟩
@@ -40,7 +42,7 @@ theorem upper (I : Interp K) (env : String → K) (h : Cond.Holds I env (.int up
 
 end
 
-end OSR.Lp42OddWeight
+end OSR.Toolkit
 
 namespace OSR.Toolkit
 
@@ -49,7 +51,7 @@ open OSR OSR.Calculus Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 
 /-- `x^(2 n p) (c + b x^(-n) + a x^(-2n))^p = (a + b xⁿ + c x²ⁿ)^p` for `x ≠ 0`. -/
-theorem trinom_core (w a b c : 𝕜) (n p : ℤ) (hw : w ≠ 0) :
+theorem zpow_mul_trinomial_neg_zpow_eq (w a b c : 𝕜) (n p : ℤ) (hw : w ≠ 0) :
     w ^ (2 * n * p) * (c + b * w ^ (-n) + a * w ^ (-(2 * n))) ^ p =
       (a + b * w ^ n + c * w ^ (2 * n)) ^ p := by
   have hn : w ^ n ≠ 0 := zpow_ne_zero n hw
@@ -66,8 +68,8 @@ end
 section
 open OSR OSR.Calculus Filter Topology
 
-def lp53RepeatedQuadratic_quadratic : CRule where
-  id := "integration.release4173_1_2_1_2_r2"
+def _root_.OSR.Rubi.rubi01_02_01_02Rule002LinearPowerTimesQuadraticPowerClosedFormCopy : CalculusRule where
+  id := "integration.rubi01_02_01_02Rule002LinearPowerTimesQuadraticPowerClosedForm"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m:2"
   x := "x"
   shape := .antideriv
@@ -80,39 +82,39 @@ def lp53RepeatedQuadratic_quadratic : CRule where
   description := "Integrate a power of a repeated quadratic with an odd affine weight."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m#2", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def lp53RepeatedQuadratic_sample {K : Type} [Zero K] [One K] (s : String) : K :=
+def sampleForRepeatedQuadratic {K : Type} [Zero K] [One K] (s : String) : K :=
   if s = "a" ∨ s = "d" ∨ s = "m" then 1 else 0
 
-theorem failsWith {K : Type} [NontriviallyNormedField K] [CharZero K] (I : Interp K) (extra : List Cond)
-    (ok : ∀ g∈extra, g.Holds I lp53RepeatedQuadratic_sample) :
-    ¬ AntiderivHoldsUnder I "x" (lp53RepeatedQuadratic_quadratic.conditions ++ extra) lp53RepeatedQuadratic_quadratic.body lp53RepeatedQuadratic_quadratic.result := by
+theorem _root_.OSR.Rubi.rubi01_02_01_02Rule002LinearPowerTimesQuadraticPowerClosedFormCopy_not_holds_of_laws_integer_exponents {K : Type} [NontriviallyNormedField K] [CharZero K] (I : FieldInterpretation K) (extra : List Condition)
+    (ok : ∀ g∈extra, g.Holds I sampleForRepeatedQuadratic) :
+    ¬ AntiderivativeHoldsUnderConditions I "x" (Rubi.rubi01_02_01_02Rule002LinearPowerTimesQuadraticPowerClosedFormCopy.conditions ++ extra) Rubi.rubi01_02_01_02Rule002LinearPowerTimesQuadraticPowerClosedFormCopy.body Rubi.rubi01_02_01_02Rule002LinearPowerTimesQuadraticPowerClosedFormCopy.result := by
   have h0 : I.toInt? (0 : K) = some 0 := by simpa using I.toInt?_cast 0
   have h1 : I.toInt? (1 : K) = some 1 := by simpa using I.toInt?_cast 1
   have h2 : I.toInt? (2 : K) = some 2 := by simpa using I.toInt?_cast 2
   have hm : I.toInt? (-1 : K) = some (-1) := by simpa using I.toInt?_cast (-1)
-  apply not_antiderivHoldsUnder (lp53RepeatedQuadratic_sample (K := K)) (0 : K)
+  apply not_antiderivativeHoldsUnderConditions_of_result_not_defined (sampleForRepeatedQuadratic (K := K)) (0 : K)
   · intro g mem
     rcases List.mem_append.mp mem with mem|mem
-    · have gs : ∀ q ∈ lp53RepeatedQuadratic_quadratic.conditions, q.Holds I lp53RepeatedQuadratic_sample := by
-        norm_num [lp53RepeatedQuadratic_quadratic, Cond.Holds, Defined, eval, lp53RepeatedQuadratic_sample, h0, h1, h2, hm]
+    · have gs : ∀ q ∈ Rubi.rubi01_02_01_02Rule002LinearPowerTimesQuadraticPowerClosedFormCopy.conditions, q.Holds I sampleForRepeatedQuadratic := by
+        norm_num [Rubi.rubi01_02_01_02Rule002LinearPowerTimesQuadraticPowerClosedFormCopy, Condition.Holds, Defined, eval, sampleForRepeatedQuadratic, h0, h1, h2, hm]
       exact gs g mem
     · exact ok g mem
   · filter_upwards with v
-    norm_num [lp53RepeatedQuadratic_quadratic, Defined, eval, lp53RepeatedQuadratic_sample, h0, h1, h2, hm]
-  · norm_num [lp53RepeatedQuadratic_quadratic, Defined, eval, lp53RepeatedQuadratic_sample, h0, h1, h2, hm]
+    norm_num [Rubi.rubi01_02_01_02Rule002LinearPowerTimesQuadraticPowerClosedFormCopy, Defined, eval, sampleForRepeatedQuadratic, h0, h1, h2, hm]
+  · norm_num [Rubi.rubi01_02_01_02Rule002LinearPowerTimesQuadraticPowerClosedFormCopy, Defined, eval, sampleForRepeatedQuadratic, h0, h1, h2, hm]
 
 end
 
 end OSR.Toolkit
 
-namespace OSR.Lp46AlgebraKernels
+namespace OSR.Toolkit
 
 section
 open Filter Topology
 
 /-- A nonzero root of a locally nonnegative even quartic forces a repeated
 root of the quadratic in x². Its discriminant then vanishes. -/
-theorem quartic_positive {a b c t : ℝ} (ha : a ≠ 0) (disc : b^2 + -4*a*c ≠ 0)
+theorem quartic_trinomial_pos {a b c t : ℝ} (ha : a ≠ 0) (disc : b^2 + -4*a*c ≠ 0)
     (source : ∀ᶠ z in 𝓝 t, 0 ≤ a+b*z^2+c*z^4) : 0 < a+b*t^2+c*t^4 := by
   by_contra! neg
   have ht := le_antisymm neg source.self_of_nhds
@@ -129,7 +131,7 @@ theorem quartic_positive {a b c t : ℝ} (ha : a ≠ 0) (disc : b^2 + -4*a*c ≠
   · apply disc
     linear_combination (b/2+c*t^2)*h - 4*c*ht
 
-theorem quartic62_domain {a b c d e t:ℝ} (rel:c*d^2 + -(a*e^2)=0)
+theorem e_ne_zero_and_quartic_trinomial_pos {a b c d e t:ℝ} (rel:c*d^2 + -(a*e^2)=0)
     (delta:c*d^2 + -(b*d*e) + a*e^2 ≠ 0) (disc:b^2 + -4*a*c ≠ 0)
     (guard:a≠0 ∨ b<0) (source:∀ᶠ z in 𝓝 t, 0 ≤ a+b*z^2+c*z^4) :
     e ≠ 0 ∧ 0 < a+b*t^2+c*t^4 := by
@@ -152,9 +154,9 @@ theorem quartic62_domain {a b c d e t:ℝ} (rel:c*d^2 + -(a*e^2)=0)
       · exact ⟨t,h,by simpa using source.self_of_nhds⟩
     obtain ⟨z,hz,hpos⟩ := any
     exact False.elim ((not_lt.mpr hpos) (mul_neg_of_neg_of_pos hb (sq_pos_of_ne_zero hz)))
-  · exact quartic_positive ha disc source
+  · exact quartic_trinomial_pos ha disc source
 
-theorem quartic63_domain {a c d e t:ℝ} (rel:c*d^2 + -(a*e^2)=0)
+theorem e_ne_zero_and_quartic_binomial_pos {a c d e t:ℝ} (rel:c*d^2 + -(a*e^2)=0)
     (nz:c*d^2+a*e^2≠0) (h:0≤a+c*t^4) : e≠0 ∧ 0<a+c*t^4 := by
   have non : a*e^2≠0 := by intro z; apply nz; linarith
   have ncd : c*d^2≠0 := by intro z; apply nz; linarith
@@ -170,7 +172,7 @@ theorem quartic63_domain {a c d e t:ℝ} (rel:c*d^2 + -(a*e^2)=0)
 
 end
 
-end OSR.Lp46AlgebraKernels
+end OSR.Toolkit
 
 namespace OSR.Toolkit
 
@@ -178,17 +180,14 @@ section
 open OSR OSR.Calculus Filter Topology
 variable {K : Type} [NontriviallyNormedField K]
 
-def lp52AlgebraBounds_Active (I : Interp K) (r : CRule) : Prop := ∃ env : String → K,
-    (∀ g∈r.conditions, g.Holds I env) ∧ (∀ᶠ z in 𝓝 (1:K), Defined I (Function.update env "x" z) r.body) ∧
-    eval I (Function.update env "x" (1:K)) r.body≠0
 
 end
 
 section
 open OSR OSR.Calculus Filter Topology
 
-def lp53RefS1_r51 : CRule where
-  id := "integration.release4173_1_2_1_1_r15"
+def _root_.OSR.Rubi.rubi01_02_01_01Rule015QuadraticPowerReductionCopy : CalculusRule where
+  id := "integration.rubi01_02_01_01Rule015QuadraticPowerReduction"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.1 (a+b x+c x^2)^p.m:15"
   x := "x"
   shape := .antiderivRec
@@ -201,8 +200,8 @@ def lp53RefS1_r51 : CRule where
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.1 (a+b x+c x^2)^p.m#15", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def r55 : CRule where
-  id := "integration.release4173_1_2_1_2_r35"
+def _root_.OSR.Rubi.rubi01_02_01_02Rule035LinearPowerTimesQuadraticPowerReductionCopy : CalculusRule where
+  id := "integration.rubi01_02_01_02Rule035LinearPowerTimesQuadraticPowerReduction"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m:35"
   x := "x"
   shape := .antiderivRec
@@ -215,8 +214,8 @@ def r55 : CRule where
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m#35", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def r58 : CRule where
-  id := "integration.release4173_1_2_1_2_r38"
+def _root_.OSR.Rubi.rubi01_02_01_02Rule038LinearPowerTimesQuadraticPowerReductionCopy : CalculusRule where
+  id := "integration.rubi01_02_01_02Rule038LinearPowerTimesQuadraticPowerReduction"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m:38"
   x := "x"
   shape := .antiderivRec
@@ -229,8 +228,8 @@ def r58 : CRule where
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m#38", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def r60 : CRule where
-  id := "integration.release4173_1_2_1_2_r64"
+def _root_.OSR.Rubi.rubi01_02_01_02Rule064LinearPowerTimesQuadraticPowerReductionCopy : CalculusRule where
+  id := "integration.rubi01_02_01_02Rule064LinearPowerTimesQuadraticPowerReduction"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m:64"
   x := "x"
   shape := .antiderivRec
@@ -243,8 +242,8 @@ def r60 : CRule where
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m#64", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def r62 : CRule where
-  id := "integration.release4173_1_2_1_3_r42"
+def _root_.OSR.Rubi.rubi01_02_01_03Rule042LinearPowerTimesLinearTimesQuadraticPowerReductionCopy : CalculusRule where
+  id := "integration.rubi01_02_01_03Rule042LinearPowerTimesLinearTimesQuadraticPowerReduction"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m:42"
   x := "x"
   shape := .antiderivRec
@@ -257,8 +256,8 @@ def r62 : CRule where
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m#42", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def r64 : CRule where
-  id := "integration.release4173_1_2_1_3_r73"
+def _root_.OSR.Rubi.rubi01_02_01_03Rule073TwoLinearPowersTimesQuadraticPowerReductionCopy : CalculusRule where
+  id := "integration.rubi01_02_01_03Rule073TwoLinearPowersTimesQuadraticPowerReduction"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m:73"
   x := "x"
   shape := .antiderivRec
@@ -271,8 +270,8 @@ def r64 : CRule where
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p.m#73", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def r85 : CRule where
-  id := "integration.release4173_1_2_2_4_r27"
+def _root_.OSR.Rubi.rubi01_02_02_04Rule027XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReductionCopy : CalculusRule where
+  id := "integration.rubi01_02_02_04Rule027XPowerTimesQuadraticBinomialTimesQuarticTrinomialPowerReduction"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p.m:27"
   x := "x"
   shape := .antiderivRec
@@ -285,8 +284,8 @@ def r85 : CRule where
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p.m#27", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def r91 : CRule where
-  id := "integration.release4173_1_2_2_4_r34"
+def _root_.OSR.Rubi.rubi01_02_02_04Rule034XPowerTimesQuadraticBinomialTimesQuarticBinomialPowerReductionCopy : CalculusRule where
+  id := "integration.rubi01_02_02_04Rule034XPowerTimesQuadraticBinomialTimesQuarticBinomialPowerReduction"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p.m:34"
   x := "x"
   shape := .antiderivRec
@@ -299,8 +298,8 @@ def r91 : CRule where
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p.m#34", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def r93 : CRule where
-  id := "integration.release4173_1_2_2_4_r84"
+def _root_.OSR.Rubi.rubi01_02_02_04Rule084XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionCopy : CalculusRule where
+  id := "integration.rubi01_02_02_04Rule084XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p.m:84"
   x := "x"
   shape := .antiderivRec
@@ -313,8 +312,8 @@ def r93 : CRule where
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p.m#84", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def r99 : CRule where
-  id := "integration.release4173_1_2_3_4_r36"
+def _root_.OSR.Rubi.rubi01_02_03_04Rule036XPowerTimesBinomialTimesBinomialPowerReductionCopy : CalculusRule where
+  id := "integration.rubi01_02_03_04Rule036XPowerTimesBinomialTimesBinomialPowerReduction"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m:36"
   x := "x"
   shape := .antiderivRec
@@ -327,8 +326,8 @@ def r99 : CRule where
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m#36", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def r101 : CRule where
-  id := "integration.release4173_1_2_3_4_r72"
+def _root_.OSR.Rubi.rubi01_02_03_04Rule072XPowerTimesBinomialPowerOverBinomialExpansionCopy : CalculusRule where
+  id := "integration.rubi01_02_03_04Rule072XPowerTimesBinomialPowerOverBinomialExpansion"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p.m:72"
   x := "x"
   shape := .antiderivRec
@@ -345,19 +344,19 @@ end
 
 end OSR.Toolkit
 
-namespace OSR.FinalAlg
+namespace OSR.Toolkit
 
 section
 open OSR OSR.Calculus Filter Topology
 
-theorem near_nonzero {K : Type*} [NontriviallyNormedField K] {P : Prop} {f : K → K} {t : K}
+theorem eventually_ne_zero_of_imp {K : Type*} [NontriviallyNormedField K] {P : Prop} {f : K → K} {t : K}
     (hf : ContinuousAt f t) (h : P → f t ≠ 0) : ∀ᶠ v in 𝓝 t, P → f v ≠ 0 := by
   by_cases hp : P
   · filter_upwards [hf.eventually_ne (h hp)] with v hv
     exact fun _ => hv
   · exact .of_forall fun _ impossible => (hp impossible).elim
 
-theorem affine_strict (d e t : ℝ) (he : e ≠ 0)
+theorem linear_pos_of_eventually_nonneg (d e t : ℝ) (he : e ≠ 0)
     (h : ∀ᶠ x in 𝓝 t, 0 ≤ d+e*x) : 0 < d+e*t := by
   refine lt_of_le_of_ne h.self_of_nhds ?_
   intro hz
@@ -370,7 +369,7 @@ theorem affine_strict (d e t : ℝ) (he : e ≠ 0)
 
 end
 
-end OSR.FinalAlg
+end OSR.Toolkit
 
 namespace OSR.Toolkit
 
@@ -378,7 +377,7 @@ section
 open OSR OSR.Calculus Filter Topology
 
 /-- RUBI 3.5 #2 -/
-def rubi35r2 : CRule where
+def _root_.OSR.Rubi.rubi03_05Rule002LinearInLogOfFunctionTimesLogOfFunctionTimesDerivativeOverLinearInFunctionReductionStatementCopy : CalculusRule where
   id := "integration.rubi_3_5_r2"; legacyId := some "rubi:3 Logarithms/3.5 Miscellaneous logarithms:2"
   shape := .antideriv; x := "x"
   body := (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.app1 .ln (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.var "p")))))) (.pow (.var "x") (.int (-1))))
@@ -386,7 +385,7 @@ def rubi35r2 : CRule where
   independent := ["a", "b", "c", "d", "n", "p"]
   priority := 11957
   description := "RUBI 3.5 #2"
-  provenance := Statements.Helpers.integrationRec166_migrated "rubi:3 Logarithms/3.5 Miscellaneous logarithms:2" "3 Logarithms/3.5 Miscellaneous logarithms.m#2"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:3 Logarithms/3.5 Miscellaneous logarithms:2" "3 Logarithms/3.5 Miscellaneous logarithms.m#2"
 
 end
 
@@ -395,17 +394,17 @@ open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 
 /-- For an integer `k`, `l m = n q` moves the factor `l^k m^k` over to `q`. -/
-theorem transfer {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P) {l m n q p : 𝕜}
+theorem pow_mul_pow_transfer_between_factors {I : FieldInterpretation 𝕜} {P : PowerExtension I} (K : PowerDerivativeLaws I P) {l m n q p : 𝕜}
     {k : ℤ} (h : l * m = n * q) (hl : P.powDefined l k) (hm : P.powDefined m k)
     (hq : P.powDefined q p) : P.powDefined n k ∧ P.powDefined q (k + p) ∧
       P.pow n k * P.pow q (k + p) = P.pow l k * P.pow m k * P.pow q p := by
   have hq0 := K.ne_zero _ _ hq
   have hn0 : n ≠ 0 := left_ne_zero_of_mul (h ▸ mul_ne_zero (K.ne_zero _ _ hl) (K.ne_zero _ _ hm))
-  refine ⟨K.int_defined n k hn0, K.defined_of_eq k hq (add_comm _ _), ?_⟩
-  rw [K.pow_eq k hq0 (add_comm _ _), K.pow_int, K.pow_int, K.pow_int, ← mul_zpow, h, mul_zpow]
+  refine ⟨K.int_defined n k hn0, K.defined_of_eq_add_int k hq (add_comm _ _), ?_⟩
+  rw [K.pow_eq_pow_mul_zpow k hq0 (add_comm _ _), K.pow_int, K.pow_int, K.pow_int, ← mul_zpow, h, mul_zpow]
   ring
 
-theorem cubic {a b c d e f g h : 𝕜} (ha : a ≠ 0) (hc : c ≠ 0)
+theorem linear_mul_quadratic_eq_scaled_product {a b c d e f g h : 𝕜} (ha : a ≠ 0) (hc : c ≠ 0)
     (h1 : c * g ^ 2 + -(b * g * h) + a * h ^ 2 = 0)
     (h2 : c ^ 2 * d * g ^ 2 + -(a * c * e * g * h) + a ^ 2 * f * h ^ 2 = 0) {x : 𝕜}
     (h0 : g + h * x ≠ 0) : (g + h * x) * (d + e * x + f * x ^ 2) =
@@ -425,11 +424,11 @@ theorem cubic {a b c d e f g h : 𝕜} (ha : a ≠ 0) (hc : c ≠ 0)
   field_simp
   linear_combination key
 
-theorem hasDerivAt_pow_quadratic {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+theorem hasDerivAt_pow_quadratic {I : FieldInterpretation 𝕜} {P : PowerExtension I} (K : PowerDerivativeLaws I P)
     {a b c t p : 𝕜} (h : P.powDefined (a + b * t + c * t ^ 2) p) :
     HasDerivAt (fun v => P.pow (a + b * v + c * v ^ 2) p)
       (p * P.pow (a + b * t + c * t ^ 2) p * (b + c * (2 * t)) / (a + b * t + c * t ^ 2)) t := by
-  refine K.hasDerivAt_comp' (f := fun v => a + b * v + c * v ^ 2) h ?_
+  refine K.hasDerivAt_comp_div (f := fun v => a + b * v + c * v ^ 2) h ?_
   exact ((((hasDerivAt_id' t).const_mul b).const_add a).add
     ((hasDerivAt_pow 2 t).const_mul c)).congr_deriv (by simp)
 
@@ -437,7 +436,7 @@ end
 
 end OSR.Toolkit
 
-namespace OSR.Lp48AlgebraKernels
+namespace OSR.Toolkit
 
 section
 open OSR OSR.Calculus
@@ -445,16 +444,16 @@ variable {K : Type*} [Field K]
 
 /-- A zero discriminant is exactly the square-completion identity. The
 subsequent change of exponent remains defined at a zero base. -/
-theorem square_completion [CharZero K] (a b c X : K) (rel : b^2 + -4*a*c=0) :
+theorem const_mul_quadratic_eq_sq_of_discriminant_zero [CharZero K] (a b c X : K) (rel : b^2 + -4*a*c=0) :
     c*(a+b*X+c*X^2) = (b*(2:K)⁻¹+c*X)^2 := by
   linear_combination (-1/4:K)*rel
 
-theorem square_power [CharZero K] (a b c X : K) (j : ℤ) (rel : b^2+ -4*a*c=0)
+theorem quadratic_zpow_eq_square_of_discriminant_zero [CharZero K] (a b c X : K) (j : ℤ) (rel : b^2+ -4*a*c=0)
     (guard : c≠0 ∨ j=0) (domain : j<0 → a+b*X+c*X^2≠0) :
     (j<0 → c≠0) ∧ c^j≠0 ∧ (2*j<0 → b*(2:K)⁻¹+c*X≠0) ∧
       (a+b*X+c*X^2)^j = (c^j)⁻¹ * (b*(2:K)⁻¹+c*X)^(2*j) := by
   rcases guard with hc|rfl
-  · have hs := square_completion a b c X rel
+  · have hs := const_mul_quadratic_eq_sq_of_discriminant_zero a b c X rel
     have hcj := zpow_ne_zero j hc
     refine ⟨fun _ => hc, hcj, ?_, ?_⟩
     · intro neg zero
@@ -470,7 +469,7 @@ theorem square_power [CharZero K] (a b c X : K) (j : ℤ) (rel : b^2+ -4*a*c=0)
 
 end
 
-end OSR.Lp48AlgebraKernels
+end OSR.Toolkit
 
 namespace OSR.Toolkit
 
@@ -478,8 +477,8 @@ section
 open OSR OSR.Calculus OSR.IntegrationFindings OSR.Rubi.Stated.Common
 
 /-- Rubi 4.17.3.0 1.2.1.1 #17 -/
-def r1211c17 : CRule where
-  id := "integration.release4173_1_2_1_1_r17"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.1 (a+b x+c x^2)^p.m:17"
+def _root_.OSR.Rubi.rubi01_02_01_01Rule017QuadraticPowerReductionCopy : CalculusRule where
+  id := "integration.rubi01_02_01_01Rule017QuadraticPowerReduction"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.1 (a+b x+c x^2)^p.m:17"
   shape := .antiderivRec; x := "x"
   body := (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p"))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .add (.var "b") (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "x"))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.int 1)))) (.pow (.app2 .mul (.app2 .add (.var "p") (.int 1)) (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c")))) (.int (-1)))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.int 3))) (.pow (.app2 .mul (.app2 .add (.var "p") (.int 1)) (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c")))) (.int (-1)))) (.var "I1"))))
@@ -489,7 +488,7 @@ def r1211c17 : CRule where
     .or (.int (.app2 .mul (.int 4) (.var "p"))) (.int (.app2 .mul (.int 3) (.var "p")))]
   priority := 201482
   description := "Rubi 4.17.3.0 1.2.1.1 #17"
-  provenance := release "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.1 (a+b x+c x^2)^p.m#17"
+  provenance := releaseProvenance "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.1 (a+b x+c x^2)^p.m#17"
 
 end
 
@@ -500,7 +499,7 @@ variable [CharZero 𝕜]
 
 /-- Under the extension a power with exponent `3 / 2` is defined only where the principal square
 root is differentiable, and the two are related as expected. -/
-def RootPower (I : Interp 𝕜) (P : PowerExt I) : Prop :=
+def ThreeHalvesPowerLaw (I : FieldInterpretation 𝕜) (P : PowerExtension I) : Prop :=
   ∀ u : 𝕜, (∃ n, I.toInt? (3 * 2⁻¹ : 𝕜) = some n ∧ (n < 0 → ¬ u = 0)) ∨ P.powDefined u (3 * 2⁻¹) →
     P.powDefined u 2⁻¹ ∧ I.rootDefined u 2 ∧ P.pow u 2⁻¹ ≠ 0 ∧ ∀ v, I.root v 2 = P.pow v 2⁻¹
 
@@ -512,8 +511,8 @@ theorem three_halves_not_int (n : ℤ) : (3 * 2⁻¹ : 𝕜) ≠ n := by
   omega
 
 /-- The derivative of a linear function over `sqrt f`. -/
-theorem hasDerivAt_over_root {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
-    (R : RootPower I P) {f : 𝕜 → 𝕜} {q' r s k t : 𝕜}
+theorem hasDerivAt_linear_div_const_mul_root {I : FieldInterpretation 𝕜} {P : PowerExtension I} (K : PowerDerivativeLaws I P)
+    (R : ThreeHalvesPowerLaw I P) {f : 𝕜 → 𝕜} {q' r s k t : 𝕜}
     (hu : (∃ n, I.toInt? (3 * 2⁻¹ : 𝕜) = some n ∧ (n < 0 → ¬ f t = 0)) ∨
       P.powDefined (f t) (3 * 2⁻¹)) (hf : HasDerivAt f q' t) :
     HasDerivAt (fun v => (r + s * v) * (k * I.root (f v) 2)⁻¹)
@@ -522,12 +521,12 @@ theorem hasDerivAt_over_root {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I
   have h2 : (2 : 𝕜) ≠ 0 := two_ne_zero
   have hn := K.ne_zero _ _ h1
   simp only [h4]
-  have h := ((hasDerivAt_line r s t).mul ((K.hasDerivAt_comp' h1 hf).inv h3)).const_mul k⁻¹
+  have h := ((hasDerivAt_line r s t).mul ((K.hasDerivAt_comp_div h1 hf).inv h3)).const_mul k⁻¹
   convert h using 1
   · funext v
     simp only [Pi.mul_apply, Pi.inv_apply, mul_inv]
     ring
-  rw [K.pow_eq 1 hn (show (3 * 2⁻¹ : 𝕜) = 2⁻¹ + ((1 : ℤ) : 𝕜) by push_cast; field_simp; norm_num),
+  rw [K.pow_eq_pow_mul_zpow 1 hn (show (3 * 2⁻¹ : 𝕜) = 2⁻¹ + ((1 : ℤ) : 𝕜) by push_cast; field_simp; norm_num),
     zpow_one]
   simp only [Pi.inv_apply]
   field_simp
@@ -535,14 +534,14 @@ theorem hasDerivAt_over_root {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I
 
 omit [CharZero 𝕜] in
 /-- A repeated quadratic is a multiple of the square of the linear factor with the same root. -/
-theorem square_relation {a b c d e : 𝕜} (h2 : (4 : 𝕜) ≠ 0) (hc : c ≠ 0)
+theorem mul_linear_sq_eq_mul_quadratic {a b c d e : 𝕜} (h2 : (4 : 𝕜) ≠ 0) (hc : c ≠ 0)
     (h0 : b ^ 2 + -(4 * a * c) = 0) (h1 : 2 * c * d + -(b * e) = 0) (x : 𝕜) :
     c * (d + e * x) ^ 2 = e ^ 2 * (a + b * x + c * x ^ 2) := by
   apply mul_left_cancel₀ (mul_ne_zero h2 hc)
   linear_combination (2 * c * d + b * e + 4 * c * e * x) * h1 + e ^ 2 * h0
 
 /-- A base at which a non-integer exponent is admitted admits every exponent. -/
-def FreeExponent (I : Interp 𝕜) (P : PowerExt I) : Prop :=
+def PowAddLawForNonintegerExponent (I : FieldInterpretation 𝕜) (P : PowerExtension I) : Prop :=
   ∀ u m q : 𝕜, (∀ n, ¬ I.toInt? m = some n) → P.powDefined u m →
     P.powDefined u q ∧ P.pow u q ≠ 0 ∧ P.pow u (m + q) = P.pow u m * P.pow u q
 
@@ -552,8 +551,8 @@ section
 open OSR OSR.Calculus OSR.IntegrationFindings OSR.Rubi.Stated.Common
 
 /-- RUBI 1.2.1.2 #39 -/
-def rubi1212r39 : CRule where
-  id := "integration.rubi_1_2_1_2_r39"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p:39"
+def _root_.OSR.Rubi.rubi01_02_01_02Version4_16Rule039LinearPowerTimesQuadraticPowerReductionCopy : CalculusRule where
+  id := "integration.rubi01_02_01_02Version4_16Rule039LinearPowerTimesQuadraticPowerReduction"; legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p:39"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "m")) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p")))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .add (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "d")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "e"))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "m"))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.int 1)))) (.pow (.app2 .mul (.app2 .mul (.var "e") (.app2 .add (.var "p") (.int 1))) (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c")))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "d")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "e")))) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 2))) (.pow (.app2 .mul (.app2 .add (.var "p") (.int 1)) (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c")))) (.int (-1)))) (.var "I1")))
@@ -567,7 +566,7 @@ def rubi1212r39 : CRule where
     .int (.app2 .mul (.int 2) (.var "p"))]
   priority := 201620
   description := "RUBI 1.2.1.2 #39"
-  provenance := migrated "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p:39" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m#39"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p:39" "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m#39"
 
 end
 
@@ -576,11 +575,11 @@ open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
 
-/-- `rubi1212r39` with the condition `e ≠ 0`. -/
-def rubi1212r39Nondeg : CRule :=
-  { rubi1212r39 with
-    id := rubi1212r39.id ++ "_nondegenerate"
-    conditions := rubi1212r39.conditions ++ [.ne (.var "e") (.int 0)] }
+/-- `Rubi.rubi01_02_01_02Version4_16Rule039LinearPowerTimesQuadraticPowerReductionCopy` with the condition `e ≠ 0`. -/
+def _root_.OSR.Rubi.rubi01_02_01_02Version4_16Rule039LinearPowerTimesQuadraticPowerReductionStatementCopy : CalculusRule :=
+  { Rubi.rubi01_02_01_02Version4_16Rule039LinearPowerTimesQuadraticPowerReductionCopy with
+    id := "integration.rubi01_02_01_02Version4_16Rule039LinearPowerTimesQuadraticPowerReductionStatementCopy"
+    conditions := Rubi.rubi01_02_01_02Version4_16Rule039LinearPowerTimesQuadraticPowerReductionCopy.conditions ++ [.ne (.var "e") (.int 0)] }
 
 end
 
@@ -588,8 +587,8 @@ section
 open OSR OSR.Calculus OSR.IntegrationFindings OSR.Rubi.Stated.Common
 
 /-- Rubi 4.17.3.0 1.2.1.2 #14 -/
-def r1212c14 : CRule where
-  id := "integration.release4173_1_2_1_2_r14"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m:14"
+def _root_.OSR.Rubi.rubi01_02_01_02Rule014LinearPowerTimesQuadraticPowerReductionCopy : CalculusRule where
+  id := "integration.rubi01_02_01_02Rule014LinearPowerTimesQuadraticPowerReduction"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m:14"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "m")) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p")))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.int 1)))) (.pow (.app2 .mul (.var "b") (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.var "e")) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app2 .mul (.var "b") (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.var "I1"))))
@@ -602,11 +601,11 @@ def r1212c14 : CRule where
     .int (.app2 .mul (.int 2) (.var "p"))]
   priority := 201517
   description := "Rubi 4.17.3.0 1.2.1.2 #14"
-  provenance := release "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m#14"
+  provenance := releaseProvenance "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m#14"
 
 /-- Rubi 4.17.3.0 1.2.1.2 #36 -/
-def r1212c36 : CRule where
-  id := "integration.release4173_1_2_1_2_r36"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m:36"
+def _root_.OSR.Rubi.rubi01_02_01_02Rule036LinearPowerTimesQuadraticPowerReductionCopy : CalculusRule where
+  id := "integration.rubi01_02_01_02Rule036LinearPowerTimesQuadraticPowerReduction"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m:36"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "m")) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p")))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .add (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "d")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "e"))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "m"))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.int 1)))) (.pow (.app2 .mul (.app2 .mul (.var "e") (.app2 .add (.var "p") (.int 1))) (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c")))) (.int (-1)))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .add (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "d")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "e"))) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 2))) (.pow (.app2 .mul (.app2 .add (.var "p") (.int 1)) (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c")))) (.int (-1)))) (.var "I1"))))
@@ -619,11 +618,11 @@ def r1212c36 : CRule where
     .int (.app2 .mul (.int 2) (.var "p"))]
   priority := 201539
   description := "Rubi 4.17.3.0 1.2.1.2 #36"
-  provenance := release "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m#36"
+  provenance := releaseProvenance "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m#36"
 
 /-- Rubi 4.17.3.0 1.2.1.2 #37 -/
-def r1212c37 : CRule where
-  id := "integration.release4173_1_2_1_2_r37"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m:37"
+def _root_.OSR.Rubi.rubi01_02_01_02Rule037LinearPowerTimesQuadraticPowerReductionCopy : CalculusRule where
+  id := "integration.rubi01_02_01_02Rule037LinearPowerTimesQuadraticPowerReduction"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m:37"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "m")) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p")))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.var "e") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.int 1)))) (.pow (.app2 .mul (.var "c") (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "e") (.int 2)) (.app2 .add (.var "m") (.var "p"))) (.pow (.app2 .mul (.var "c") (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.var "I1"))))
@@ -635,11 +634,11 @@ def r1212c37 : CRule where
     .int (.app2 .mul (.int 2) (.var "p"))]
   priority := 201540
   description := "Rubi 4.17.3.0 1.2.1.2 #37"
-  provenance := release "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m#37"
+  provenance := releaseProvenance "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m#37"
 
 /-- Rubi 4.17.3.0 1.2.1.2 #65 -/
-def r1212c65 : CRule where
-  id := "integration.release4173_1_2_1_2_r65"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m:65"
+def _root_.OSR.Rubi.rubi01_02_01_02Rule065LinearPowerTimesQuadraticPowerReductionCopy : CalculusRule where
+  id := "integration.rubi01_02_01_02Rule065LinearPowerTimesQuadraticPowerReduction"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m:65"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "m")) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.var "p")))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.var "e") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "m") (.int 1)))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.int 1)))) (.pow (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.app2 .add (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "e"))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2))))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .add (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "d")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "e"))) (.pow (.app2 .mul (.int 2) (.app2 .add (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "e"))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2))))) (.int (-1)))) (.var "I1")))
@@ -648,7 +647,7 @@ def r1212c65 : CRule where
   conditions := [.eq (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 3)) (.int 0)]
   priority := 201564
   description := "Rubi 4.17.3.0 1.2.1.2 #65"
-  provenance := release "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m#65"
+  provenance := releaseProvenance "1 Algebraic functions/1.2 Trinomial products/1.2.1 Quadratic/1.2.1.2 (d+e x)^m (a+b x+c x^2)^p.m#65"
 
 end
 
@@ -665,19 +664,19 @@ section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
 /-- A local minimum with value `0` has derivative `0`. -/
-theorem deriv_of_min {q : ℝ → ℝ} {q' t : ℝ} (h : ∀ᶠ x in 𝓝 t, 0 ≤ q x)
+theorem derivative_eq_zero_of_eventually_nonneg {q : ℝ → ℝ} {q' t : ℝ} (h : ∀ᶠ x in 𝓝 t, 0 ≤ q x)
     (h0 : q t = 0) (hq : HasDerivAt q q' t) : q' = 0 :=
   IsLocalMin.hasDerivAt_eq_zero (h.mono fun x hx => by rw [h0]; exact hx) hq
 
-theorem quad_deriv (a b c t : ℝ) :
+theorem quadratic_deriv (a b c t : ℝ) :
     HasDerivAt (fun v => a + b * v + c * v ^ 2) (b + 2 * c * t) t := by
   refine ((((hasDerivAt_id t).const_mul b).const_add a).fun_add
     ((hasDerivAt_pow 2 t).const_mul c)).congr_deriv ?_
   norm_num
   ring
 
-theorem pow_succ_r {u : ℝ} (m : ℝ) (hu : u ≠ 0) :
-    PowerExt.real.pow u (m + 1) = PowerExt.real.pow u m * u := by
+theorem real_pow_add_one {u : ℝ} (m : ℝ) (hu : u ≠ 0) :
+    PowerExtension.real.pow u (m + 1) = PowerExtension.real.pow u m * u := by
   change u ^ (m + 1) = u ^ m * u
   exact Real.rpow_add_one hu m
 
@@ -693,8 +692,8 @@ section
 open OSR OSR.Calculus OSR.IntegrationFindings OSR.Rubi.Stated.Common
 
 /-- Rubi 4.17.3.0 1.2.2.2 #1 -/
-def r1222c1 : CRule where
-  id := "integration.release4173_1_2_2_2_r1"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.2 (d x)^m (a+b x^2+c x^4)^p.m:1"
+def _root_.OSR.Rubi.rubi01_02_02_02Rule001XPowerTimesQuarticPowerRewritingCopy : CalculusRule where
+  id := "integration.rubi01_02_02_02Rule001XPowerTimesQuarticPowerRewriting"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.2 (d x)^m (a+b x^2+c x^4)^p.m:1"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .mul (.var "d") (.var "x")) (.var "m")) (.pow (.app2 .add (.app2 .mul (.var "b") (.pow (.var "x") (.int 2))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 4)))) (.var "p")))
   result := (.app2 .mul (.app2 .mul (.int 1) (.pow (.pow (.var "d") (.app2 .mul (.int 2) (.var "p"))) (.int (-1)))) (.var "I1"))
@@ -703,11 +702,11 @@ def r1222c1 : CRule where
   conditions := [.int (.var "p")]
   priority := 202219
   description := "Rubi 4.17.3.0 1.2.2.2 #1"
-  provenance := release "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.2 (d x)^m (a+b x^2+c x^4)^p.m#1"
+  provenance := releaseProvenance "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.2 (d x)^m (a+b x^2+c x^4)^p.m#1"
 
 /-- Rubi 4.17.3.0 1.2.2.2 #18 -/
-def r1222c18 : CRule where
-  id := "integration.release4173_1_2_2_2_r18"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.2 (d x)^m (a+b x^2+c x^4)^p.m:18"
+def _root_.OSR.Rubi.rubi01_02_02_02Rule018XPowerTimesQuarticTrinomialPowerReductionCopy : CalculusRule where
+  id := "integration.rubi01_02_02_02Rule018XPowerTimesQuarticTrinomialPowerReduction"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.2 (d x)^m (a+b x^2+c x^4)^p.m:18"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .mul (.var "d") (.var "x")) (.var "m")) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 4)))) (.var "p")))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.pow (.app2 .mul (.var "d") (.var "x")) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 4)))) (.var "p"))) (.app2 .add (.app2 .mul (.app2 .mul (.int 2) (.var "b")) (.var "p")) (.app2 .mul (.app2 .mul (.var "c") (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 4) (.var "p"))) (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.var "x") (.int 2))))) (.pow (.app2 .mul (.app2 .mul (.var "c") (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 4) (.var "p"))) (.int 1))) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 4) (.var "p"))) (.app2 .mul (.int (-1)) (.int 1)))) (.int (-1)))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "p")) (.pow (.var "d") (.int 2))) (.pow (.app2 .mul (.app2 .mul (.var "c") (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 4) (.var "p"))) (.int 1))) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 4) (.var "p"))) (.app2 .mul (.int (-1)) (.int 1)))) (.int (-1)))) (.var "I1"))))
@@ -720,11 +719,11 @@ def r1222c18 : CRule where
     .or (.int (.var "p")) (.int (.var "m"))]
   priority := 202236
   description := "Rubi 4.17.3.0 1.2.2.2 #18"
-  provenance := release "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.2 (d x)^m (a+b x^2+c x^4)^p.m#18"
+  provenance := releaseProvenance "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.2 (d x)^m (a+b x^2+c x^4)^p.m#18"
 
 /-- Rubi 4.17.3.0 1.2.2.2 #21 -/
-def r1222c21 : CRule where
-  id := "integration.release4173_1_2_2_2_r21"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.2 (d x)^m (a+b x^2+c x^4)^p.m:21"
+def _root_.OSR.Rubi.rubi01_02_02_02Rule021XPowerTimesQuarticTrinomialPowerReductionCopy : CalculusRule where
+  id := "integration.rubi01_02_02_02Rule021XPowerTimesQuarticTrinomialPowerReduction"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.2 (d x)^m (a+b x^2+c x^4)^p.m:21"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .mul (.var "d") (.var "x")) (.var "m")) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 4)))) (.var "p")))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.pow (.app2 .mul (.var "d") (.var "x")) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1))))) (.app2 .add (.var "b") (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.pow (.var "x") (.int 2))))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 4)))) (.app2 .add (.var "p") (.int 1)))) (.pow (.app2 .mul (.app2 .mul (.int 2) (.app2 .add (.var "p") (.int 1))) (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c")))) (.int (-1)))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.pow (.var "d") (.int 2)) (.pow (.app2 .mul (.app2 .mul (.int 2) (.app2 .add (.var "p") (.int 1))) (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c")))) (.int (-1)))) (.var "I1"))))
@@ -738,11 +737,11 @@ def r1222c21 : CRule where
     .or (.int (.var "p")) (.int (.var "m"))]
   priority := 202239
   description := "Rubi 4.17.3.0 1.2.2.2 #21"
-  provenance := release "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.2 (d x)^m (a+b x^2+c x^4)^p.m#21"
+  provenance := releaseProvenance "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.2 (d x)^m (a+b x^2+c x^4)^p.m#21"
 
 /-- Rubi 4.17.3.0 1.2.2.2 #23 -/
-def r1222c23 : CRule where
-  id := "integration.release4173_1_2_2_2_r23"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.2 (d x)^m (a+b x^2+c x^4)^p.m:23"
+def _root_.OSR.Rubi.rubi01_02_02_02Rule023XPowerTimesQuarticTrinomialPowerReductionCopy : CalculusRule where
+  id := "integration.rubi01_02_02_02Rule023XPowerTimesQuarticTrinomialPowerReduction"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.2 (d x)^m (a+b x^2+c x^4)^p.m:23"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .mul (.var "d") (.var "x")) (.var "m")) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 4)))) (.var "p")))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.app2 .mul (.var "d") (.var "x")) (.app2 .add (.var "m") (.int 1)))) (.app2 .add (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.var "a")) (.var "c"))) (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.pow (.var "x") (.int 2))))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 4)))) (.app2 .add (.var "p") (.int 1)))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "d")) (.app2 .add (.var "p") (.int 1))) (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c")))) (.int (-1)))) (.app2 .mul (.app2 .mul (.int 1) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.app2 .add (.var "p") (.int 1))) (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c")))) (.int (-1)))) (.var "I1")))
@@ -754,11 +753,11 @@ def r1222c23 : CRule where
     .or (.int (.var "p")) (.int (.var "m"))]
   priority := 202241
   description := "Rubi 4.17.3.0 1.2.2.2 #23"
-  provenance := release "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.2 (d x)^m (a+b x^2+c x^4)^p.m#23"
+  provenance := releaseProvenance "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.2 (d x)^m (a+b x^2+c x^4)^p.m#23"
 
 /-- Rubi 4.17.3.0 1.2.2.3 #94 -/
-def r1223c94 : CRule where
-  id := "integration.release4173_1_2_2_3_r94"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p.m:94"
+def _root_.OSR.Rubi.rubi01_02_02_03Rule094QuadraticBinomialPowerOverSqrtQuarticTrinomialReductionCopy : CalculusRule where
+  id := "integration.rubi01_02_02_03Rule094QuadraticBinomialPowerOverSqrtQuarticTrinomialReduction"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p.m:94"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.var "q")) (.pow (.app2 .root (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 4)))) (.int 2)) (.int (-1))))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "e") (.int 2))) (.var "x")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "q") (.int 1)))) (.app2 .root (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 4)))) (.int 2))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "d")) (.app2 .add (.var "q") (.int 1))) (.app2 .add (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "e"))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2))))) (.int (-1)))) (.app2 .mul (.app2 .mul (.int 1) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "d")) (.app2 .add (.var "q") (.int 1))) (.app2 .add (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "e"))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2))))) (.int (-1)))) (.var "I1")))
@@ -770,11 +769,11 @@ def r1223c94 : CRule where
     .gt (.int (-1)) (.var "q")]
   priority := 202370
   description := "Rubi 4.17.3.0 1.2.2.3 #94"
-  provenance := release "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p.m#94"
+  provenance := releaseProvenance "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p.m#94"
 
 /-- Rubi 4.17.3.0 1.2.2.3 #95 -/
-def r1223c95 : CRule where
-  id := "integration.release4173_1_2_2_3_r95"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p.m:95"
+def _root_.OSR.Rubi.rubi01_02_02_03Rule095QuadraticBinomialPowerOverSqrtQuarticBinomialReductionCopy : CalculusRule where
+  id := "integration.rubi01_02_02_03Rule095QuadraticBinomialPowerOverSqrtQuarticBinomialReduction"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p.m:95"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.var "q")) (.pow (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 4)))) (.int 2)) (.int (-1))))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "e") (.int 2))) (.var "x")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "q") (.int 1)))) (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 4)))) (.int 2))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "d")) (.app2 .add (.var "q") (.int 1))) (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2))))) (.int (-1)))) (.app2 .mul (.app2 .mul (.int 1) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "d")) (.app2 .add (.var "q") (.int 1))) (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2))))) (.int (-1)))) (.var "I1")))
@@ -785,11 +784,11 @@ def r1223c95 : CRule where
     .gt (.int (-1)) (.var "q")]
   priority := 202371
   description := "Rubi 4.17.3.0 1.2.2.3 #95"
-  provenance := release "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p.m#95"
+  provenance := releaseProvenance "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p.m#95"
 
 /-- Rubi 4.17.3.0 1.2.2.3 #97 -/
-def r1223c97 : CRule where
-  id := "integration.release4173_1_2_2_3_r97"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p.m:97"
+def _root_.OSR.Rubi.rubi01_02_02_03Rule097QuadraticBinomialPowerTimesSqrtQuarticTrinomialReductionCopy : CalculusRule where
+  id := "integration.rubi01_02_02_03Rule097QuadraticBinomialPowerTimesSqrtQuarticTrinomialReduction"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p.m:97"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.var "q")) (.app2 .root (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 4)))) (.int 2)))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "x")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "q") (.int 1)))) (.app2 .root (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 4)))) (.int 2))) (.pow (.app2 .mul (.app2 .mul (.int 2) (.var "d")) (.app2 .add (.var "q") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.int 1) (.pow (.app2 .mul (.app2 .mul (.int 2) (.var "d")) (.app2 .add (.var "q") (.int 1))) (.int (-1)))) (.var "I1")))
@@ -801,11 +800,11 @@ def r1223c97 : CRule where
     .gt (.int (-1)) (.var "q")]
   priority := 202373
   description := "Rubi 4.17.3.0 1.2.2.3 #97"
-  provenance := release "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p.m#97"
+  provenance := releaseProvenance "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p.m#97"
 
 /-- Rubi 4.17.3.0 1.2.2.3 #98 -/
-def r1223c98 : CRule where
-  id := "integration.release4173_1_2_2_3_r98"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p.m:98"
+def _root_.OSR.Rubi.rubi01_02_02_03Rule098QuadraticBinomialPowerTimesSqrtQuarticBinomialReductionCopy : CalculusRule where
+  id := "integration.rubi01_02_02_03Rule098QuadraticBinomialPowerTimesSqrtQuarticBinomialReduction"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p.m:98"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.var "q")) (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 4)))) (.int 2)))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "x")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "q") (.int 1)))) (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "c") (.pow (.var "x") (.int 4)))) (.int 2))) (.pow (.app2 .mul (.app2 .mul (.int 2) (.var "d")) (.app2 .add (.var "q") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.int 1) (.pow (.app2 .mul (.app2 .mul (.int 2) (.var "d")) (.app2 .add (.var "q") (.int 1))) (.int (-1)))) (.var "I1")))
@@ -816,7 +815,7 @@ def r1223c98 : CRule where
     .gt (.int (-1)) (.var "q")]
   priority := 202374
   description := "Rubi 4.17.3.0 1.2.2.3 #98"
-  provenance := release "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p.m#98"
+  provenance := releaseProvenance "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p.m#98"
 
 end
 
@@ -824,19 +823,19 @@ section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 
-theorem pow_four {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P) (u : 𝕜) :
+theorem pow_four {I : FieldInterpretation 𝕜} {P : PowerExtension I} (K : PowerDerivativeLaws I P) (u : 𝕜) :
     P.pow u 4 = u ^ 4 := by
   exact_mod_cast K.pow_int u 4
 
-theorem hasDerivAt_quartic (a b c t : 𝕜) :
+theorem hasDerivAt_quartic_trinomial (a b c t : 𝕜) :
     HasDerivAt (fun v => a + b * v ^ 2 + c * v ^ 4) (2 * b * t + 4 * c * t ^ 3) t := by
   convert (((hasDerivAt_pow 2 t).const_mul b).const_add a).add
     ((hasDerivAt_pow 4 t).const_mul c) using 1
   simp; ring
 
-theorem hasDerivAt_biquadratic (a c t : 𝕜) :
+theorem hasDerivAt_quartic_binomial (a c t : 𝕜) :
     HasDerivAt (fun v => a + c * v ^ 4) (4 * c * t ^ 3) t := by
-  simpa using hasDerivAt_quartic a 0 c t
+  simpa using hasDerivAt_quartic_trinomial a 0 c t
 
 end
 
@@ -844,8 +843,8 @@ section
 open OSR OSR.Calculus OSR.IntegrationFindings OSR.Rubi.Stated.Common
 
 /-- Rubi 4.17.3.0 1.2.2.4 #83 -/
-def r1224c83 : CRule where
-  id := "integration.release4173_1_2_2_4_r83"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p.m:83"
+def _root_.OSR.Rubi.rubi01_02_02_04Rule083XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionCopy : CalculusRule where
+  id := "integration.rubi01_02_02_04Rule083XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansion"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p.m:83"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.var "m")) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 4)))) (.var "p"))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.int (-1))))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.var "f") (.int 2)) (.pow (.app2 .add (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "e"))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int (-1)))) (.var "I1")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.var "e")) (.pow (.var "f") (.int 2))) (.pow (.app2 .add (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "e"))) (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int (-1)))) (.var "I2"))))
@@ -857,7 +856,7 @@ def r1224c83 : CRule where
     .gt (.var "m") (.int 0)]
   priority := 202491
   description := "Rubi 4.17.3.0 1.2.2.4 #83"
-  provenance := release "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p.m#83"
+  provenance := releaseProvenance "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p.m#83"
 
 end
 
@@ -867,7 +866,7 @@ open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 theorem pos_of_sqrt_ne_zero {u : ℝ} (h : √u ≠ 0) : 0 < u :=
   Real.sqrt_pos.1 (lt_of_le_of_ne (Real.sqrt_nonneg u) h.symm)
 
-theorem quartic_factor_signs {a b c x : ℝ} (hc : c < 0) (hd : 0 < b ^ 2 + -(4 * a * c))
+theorem quartic_factors_pos_and_sqrt_mul_eq {a b c x : ℝ} (hc : c < 0) (hd : 0 < b ^ 2 + -(4 * a * c))
     (h : 0 < a + b * x ^ 2 + c * x ^ 4) :
     0 < b + √(b ^ 2 + -(4 * a * c)) + 2 * c * x ^ 2 ∧
     0 < -b + √(b ^ 2 + -(4 * a * c)) + -(2 * c * x ^ 2) ∧
@@ -892,22 +891,22 @@ end
 section
 open OSR OSR.Calculus Filter Topology
 
-def P (b c x : ℝ) := b*x^2+c*x^4
+def quarticBinomialValue (b c x : ℝ) := b*x^2+c*x^4
 
-noncomputable def S (b c x : ℝ) := Real.sqrt (P b c x)
+noncomputable def sqrtOfQuarticBinomialValue (b c x : ℝ) := Real.sqrt (quarticBinomialValue b c x)
 
-noncomputable def T (b c x : ℝ) := x*(S b c x)⁻¹
+noncomputable def xOverSqrtOfQuarticBinomialValue (b c x : ℝ) := x*(sqrtOfQuarticBinomialValue b c x)⁻¹
 
-theorem identity (b c x:ℝ) (pos:0<P b c x) :
-    (1-b*T b c x^2)*(S b c x)^2=c*x^4 := by
-  have sq : S b c x ^ 2 = P b c x := Real.sq_sqrt pos.le
-  have s0 : S b c x≠0 := (Real.sqrt_pos.mpr pos).ne'
-  dsimp only [T]
+theorem quartic_substitution_identity (b c x:ℝ) (pos:0<quarticBinomialValue b c x) :
+    (1-b*xOverSqrtOfQuarticBinomialValue b c x^2)*(sqrtOfQuarticBinomialValue b c x)^2=c*x^4 := by
+  have sq : sqrtOfQuarticBinomialValue b c x ^ 2 = quarticBinomialValue b c x := Real.sq_sqrt pos.le
+  have s0 : sqrtOfQuarticBinomialValue b c x≠0 := (Real.sqrt_pos.mpr pos).ne'
+  dsimp only [xOverSqrtOfQuarticBinomialValue]
   field_simp
-  unfold P at sq
+  unfold quarticBinomialValue at sq
   linarith
 
-def lp39QuarticSubst_sample (c : ℝ) : String → ℝ := fun s => if s="c" then c else 1
+def sampleOnesWithGivenC (c : ℝ) : String → ℝ := fun s => if s="c" then c else 1
 
 end
 
@@ -918,15 +917,15 @@ variable [CharZero 𝕜]
 
 omit [CharZero 𝕜] in
 /-- A trinomial base `a + b v^n + c v^(2 n)`. -/
-theorem hasDerivAt_pow_trinomial {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+theorem hasDerivAt_pow_trinomial {I : FieldInterpretation 𝕜} {P : PowerExtension I} (K : PowerDerivativeLaws I P)
     {a b c n t p : 𝕜} (hn : P.powDefined t n) (h2 : P.powDefined t (2 * n))
     (h : P.powDefined (a + b * P.pow t n + c * P.pow t (2 * n)) p) :
     HasDerivAt (fun v => P.pow (a + b * P.pow v n + c * P.pow v (2 * n)) p)
       (p * P.pow (a + b * P.pow t n + c * P.pow t (2 * n)) p *
         (b * (n * P.pow t n / t) + c * (2 * n * P.pow t (2 * n) / t)) /
           (a + b * P.pow t n + c * P.pow t (2 * n))) t :=
-  K.hasDerivAt_comp' (f := fun v => a + b * P.pow v n + c * P.pow v (2 * n)) h
-    ((((K.hasDerivAt_var hn).const_mul b).const_add a).add ((K.hasDerivAt_var h2).const_mul c))
+  K.hasDerivAt_comp_div (f := fun v => a + b * P.pow v n + c * P.pow v (2 * n)) h
+    ((((K.hasDerivAt_pow_div hn).const_mul b).const_add a).add ((K.hasDerivAt_pow_div h2).const_mul c))
 
 end
 
@@ -934,8 +933,8 @@ section
 open OSR OSR.Calculus OSR.IntegrationFindings OSR.Rubi.Stated.Common
 
 /-- Rubi 4.17.3.0 1.2.2.1 #2 -/
-def r1221c2 : CRule where
-  id := "integration.release4173_1_2_2_1_r2"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.1 (a+b x^2+c x^4)^p.m:2"
+def _root_.OSR.Rubi.rubi01_02_02_01Rule002TrinomialPowerRewritingCopy : CalculusRule where
+  id := "integration.rubi01_02_02_01Rule002TrinomialPowerRewriting"; legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.1 (a+b x^2+c x^4)^p.m:2"
   shape := .antiderivRec; x := "x"
   body := (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .mul (.var "c") (.pow (.var "x") (.var "n2")))) (.var "p"))
   result := (.app2 .mul (.app2 .mul (.int 1) (.pow (.pow (.var "c") (.var "p")) (.int (-1)))) (.var "I1"))
@@ -947,7 +946,7 @@ def r1221c2 : CRule where
     .ne (.var "p") (.int 1)]
   priority := 202174
   description := "Rubi 4.17.3.0 1.2.2.1 #2"
-  provenance := release "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.1 (a+b x^2+c x^4)^p.m#2"
+  provenance := releaseProvenance "1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.1 (a+b x^2+c x^4)^p.m#2"
 
 end
 
@@ -958,7 +957,7 @@ variable [CharZero 𝕜]
 
 omit [CharZero 𝕜] in
 /-- The cube of `x^n`. -/
-theorem triple {I : Interp 𝕜} {P : PowerExt I}
+theorem pow_three_mul_eq_pow_cube {I : FieldInterpretation 𝕜} {P : PowerExtension I}
     (combine : ∀ (u m n : 𝕜) (k : ℤ), P.powDefined u m → P.powDefined u n →
       P.powDefined u (m + n * k) ∧ P.pow u (m + n * k) = P.pow u m * P.pow u n ^ k)
     {x n : 𝕜} (h : P.powDefined x n) : P.pow x (3 * n) = P.pow x n ^ 3 := by
@@ -971,24 +970,20 @@ theorem triple {I : Interp 𝕜} {P : PowerExt I}
 end
 
 section
-open OSR OSR.Calculus OSR.Lp48AlgebraKernels OSR.Lp49AlgebraKernels
+open OSR OSR.Calculus OSR.Toolkit
 open Lean.Parser.Tactic
 variable {K : Type} [NontriviallyNormedField K] [CharZero K]
 
-def _root_.OSR.Handoff.Lp49AlgebraProofs.Helpers.coeff5 : Expr := .pow (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "e") (.int (2)))) (.pow (.var "c") (.int (-1)))) (.var "q")
+def negativeESquaredOverCPowerQ : Expr := .pow (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "e") (.int (2)))) (.pow (.var "c") (.int (-1)))) (.var "q")
 
 end
 
 section
-open OSR OSR.Calculus OSR.Lp48AlgebraKernels OSR.Lp49AlgebraKernels
+open OSR OSR.Calculus OSR.Toolkit
 open Lean.Parser.Tactic
 variable {K : Type} [NontriviallyNormedField K]
 
-def _root_.OSR.Handoff.Lp50AlgebraProofs.Helpers.coefficient : Expr :=
-  .app2 .mul (.int 1) (.pow (.pow (.var "c") (.var "p")) (.int (-1)))
 
-def _root_.OSR.Handoff.Lp50AlgebraProofs.Helpers.slopeRatio : Expr :=
-  .pow (.app2 .mul (.var "e") (.pow (.var "g") (.int (-1)))) (.var "m")
 
 end
 
@@ -998,7 +993,7 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
 
 /-- Off the cut, opposite imaginary signs prevent a wrap in the sum of arguments. -/
-theorem opposite_args (x y : ℂ) (hx : x ∈ Complex.slitPlane) (hy : y ∈ Complex.slitPlane)
+theorem arg_add_arg_mem_Ioo_of_im_mul_nonpos (x y : ℂ) (hx : x ∈ Complex.slitPlane) (hy : y ∈ Complex.slitPlane)
     (him : x.im * y.im ≤ 0) : x.arg + y.arg ∈ Set.Ioo (-Real.pi) Real.pi := by
   have xpos := Complex.neg_pi_lt_arg x
   have ypos := Complex.neg_pi_lt_arg y
@@ -1022,7 +1017,7 @@ theorem opposite_args (x y : ℂ) (hx : x ∈ Complex.slitPlane) (hy : y ∈ Com
       exact ⟨by linarith [Complex.arg_nonneg_iff.mpr h.ge], by linarith⟩
 
 /-- Set the two affine factors and the quadratic to one, with zero slopes. -/
-def constantTrinomial (m p : 𝕜) (s : String) : 𝕜 :=
+def sampleConstantFactorsWithExponents (m p : 𝕜) (s : String) : 𝕜 :=
   if s = "m" then m else if s = "p" then p else if s = "a" ∨ s = "d" ∨ s = "f" then 1 else 0
 
 end
@@ -1031,12 +1026,12 @@ section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
-open OSR.Lp49AlgebraKernels (split_quadratic sumlaw)
-open OSR.Lp48AlgebraKernels (proportional)
+open OSR.Toolkit (quadratic_eq_mul_linear_of_root zpow_add_with_base_ne_zero)
+open OSR.Toolkit (linear_eq_ratio_mul_linear)
 
-theorem cancel_positive_zpow (W Q L R : ℂ) (p : ℤ) (hp : 0 < p) (den : L ≠ 0)
+theorem mul_zpow_mul_inv_factor_eq (W Q L R : ℂ) (p : ℤ) (hp : 0 < p) (den : L ≠ 0)
     (fac : Q = L * R) : W * Q^p * L⁻¹ = W * R * Q^(p-1) := by
-  obtain ⟨_, v⟩ := sumlaw Q (p-1) 1 (by omega) (by omega)
+  obtain ⟨_, v⟩ := zpow_add_with_base_ne_zero Q (p-1) 1 (by omega) (by omega)
   rw [sub_add_cancel, zpow_one] at v
   calc W * Q^p * L⁻¹ = W * (Q^(p-1) * (L * R)) * L⁻¹ := by rw [← fac]; nth_rw 1 [v]
     _ = W * R * Q^(p-1) := by field_simp
@@ -1047,7 +1042,7 @@ section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 
-theorem section1_2_3_4_hasDerivAt_trinomial (a b c : 𝕜) (N : ℤ) {t : 𝕜} (ht : t ≠ 0) :
+theorem hasDerivAt_zpow_trinomial (a b c : 𝕜) (N : ℤ) {t : 𝕜} (ht : t ≠ 0) :
     HasDerivAt (fun v => a + b * v ^ N + c * v ^ (2 * N))
       (b * (N * t ^ N / t) + c * (2 * N * (t ^ N) ^ 2 / t)) t := by
   convert (((hasDerivAt_zpow N t (Or.inl ht)).const_mul b).const_add a).add
@@ -1057,18 +1052,18 @@ theorem section1_2_3_4_hasDerivAt_trinomial (a b c : 𝕜) (N : ℤ) {t : 𝕜} 
   simp only [zpow_ofNat, div_eq_mul_inv]
   ring
 
-theorem hasDerivAt_affineZpow (a b : 𝕜) (N : ℤ) {t : 𝕜} (ht : t ≠ 0) :
+theorem hasDerivAt_const_add_mul_zpow (a b : 𝕜) (N : ℤ) {t : 𝕜} (ht : t ≠ 0) :
     HasDerivAt (fun v => a + b * v ^ N) (b * (N * t ^ N / t)) t := by
-  simpa using section1_2_3_4_hasDerivAt_trinomial a b 0 N ht
+  simpa using hasDerivAt_zpow_trinomial a b 0 N ht
 
-theorem hasDerivAt_evenPower (a c : 𝕜) (N : ℤ) {t : 𝕜} (ht : t ≠ 0) :
+theorem hasDerivAt_add_mul_zpow_two_mul (a c : 𝕜) (N : ℤ) {t : 𝕜} (ht : t ≠ 0) :
     HasDerivAt (fun v => a + c * v ^ (2 * N)) (c * (2 * N * (t ^ N) ^ 2 / t)) t := by
-  simpa using section1_2_3_4_hasDerivAt_trinomial a 0 c N ht
+  simpa using hasDerivAt_zpow_trinomial a 0 c N ht
 
 end
 
 section
-open OSR OSR.Calculus OSR.IntegrationNum1 OSR.SymDeriv Filter Topology
+open OSR OSR.Calculus OSR.Toolkit OSR.SymbolicDerivative Filter Topology
 
 theorem affine_radicand_pos {f g d e t : ℝ}
     (hne : e*f + -d*g ≠ 0) (hh : ∀ᶠ x in 𝓝 t, 0 ≤ f+g*x) : 0 < f+g*t := by

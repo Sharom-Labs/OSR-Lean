@@ -1,0 +1,73 @@
+module
+
+public import OSR.HeadSemantics
+public import OSR.Toolkit.RubiProvenance
+import OSR.Rubi.Stated.Common
+
+@[expose] public section
+
+/-! # RUBI 1.1.4.3 (e x)^m (a x^j+b x^k)^p (c+d x^n)^q: stated rules
+
+Rules as RUBI states them (docs/integration.md, Encoding; docs/fork-changes.md, Mechanically stated
+rules).  Their proofs and counterexamples are found by name in this section's `Proofs` modules. -/
+
+namespace OSR.Rubi
+
+section
+
+open OSR OSR.Calculus OSR.Rubi.Stated.Common
+
+/-- RUBI 1.1.4.3 #2 -/
+def rubi01_01_04_03Rule002XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewriting : CalculusRule where
+  id := "integration.rubi01_01_04_03Rule002XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewriting"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.4 Improper/1.1.4.3 (e x)^m (a x^j+b x^k)^p (c+d x^n)^q:2"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.pow (.app2 .add (.app2 .mul (.var "a") (.pow (.var "x") (.var "j"))) (.app2 .mul (.var "b") (.pow (.var "x") (.var "k")))) (.var "p"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.var "q")))
+  result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "e") (.fn "k1" (.args [(.var "m")]))) (.pow (.app2 .mul (.var "e") (.var "x")) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "k1" (.args [(.var "m")])))))) (.pow (.pow (.var "x") (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "k1" (.args [(.var "m")]))))) (.int (-1)))) (.var "I1"))
+  integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .add (.app2 .mul (.var "a") (.pow (.var "x") (.var "j"))) (.app2 .mul (.var "b") (.pow (.var "x") (.var "k")))) (.var "p"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.var "q"))))]
+  independent := ["e", "m", "a", "j", "b", "k", "p", "c", "d", "n", "q"]
+  conditions := [.nint (.var "p"),
+    .ne (.var "k") (.var "j"),
+    .int (.app2 .mul (.var "j") (.pow (.var "n") (.int (-1)))),
+    .int (.app2 .mul (.var "k") (.pow (.var "n") (.int (-1)))),
+    .int (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.var "n") (.int (-1)))),
+    .ne (.pow (.var "n") (.int 2)) (.int 1),
+    .int (.fn "k1" (.args [(.var "m")])),
+    .ne (.var "e") (.int 0),
+    .ne (.var "m") (.int 0),
+    .ne (.var "a") (.int 0),
+    .ne (.var "j") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "k") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "q") (.int 0)]
+  priority := 201451
+  description := "RUBI 1.1.4.3 #2"
+  provenance := Toolkit.provenanceFromIntegrationRulesAndRubi "rubi:1 Algebraic functions/1.1 Binomial products/1.1.4 Improper/1.1.4.3 (e x)^m (a x^j+b x^k)^p (c+d x^n)^q:2" "1 Algebraic functions/1.1 Binomial products/1.1.4 Improper/1.1.4.3 (e x)^m (a x^j+b x^k)^p (c+d x^n)^q.m#2"
+
+/-- The heads `rubi01_01_04_03Rule002XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewriting` uses, with their registered meanings. -/
+noncomputable def rubi01_01_04_03Rule002XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewriting.heads : List HeadSemantics := []
+
+/-- RUBI 1.1.4.3 #8 -/
+def rubi01_01_04_03Rule008XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewriting : CalculusRule where
+  id := "integration.rubi01_01_04_03Rule008XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewriting"; legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.4 Improper/1.1.4.3 (e x)^m (a x^j+b x^k)^p (c+d x^n)^q:8"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.pow (.app2 .add (.app2 .mul (.var "a") (.pow (.var "x") (.var "j"))) (.app2 .mul (.var "b") (.pow (.var "x") (.var "k")))) (.var "p"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.var "q")))
+  result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "e") (.fn "k1" (.args [(.var "m")]))) (.pow (.app2 .mul (.var "e") (.var "x")) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "k1" (.args [(.var "m")])))))) (.pow (.pow (.var "x") (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.fn "k1" (.args [(.var "m")]))))) (.int (-1)))) (.var "I1"))
+  integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .add (.app2 .mul (.var "a") (.pow (.var "x") (.var "j"))) (.app2 .mul (.var "b") (.pow (.var "x") (.var "k")))) (.var "p"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))) (.var "q"))))]
+  independent := ["e", "m", "a", "j", "b", "k", "p", "c", "d", "n", "q"]
+  conditions := [.int (.fn "k1" (.args [(.var "m")])),
+    .or (.int (.var "m")) (.defined (.app1 .ln (.var "e"))),
+    .ne (.var "e") (.int 0)]
+  offCutComplex := [(.var "x")]
+  priority := 201457
+  description := "RUBI 1.1.4.3 #8"
+  provenance := Toolkit.provenanceFromIntegrationRulesAndRubi "rubi:1 Algebraic functions/1.1 Binomial products/1.1.4 Improper/1.1.4.3 (e x)^m (a x^j+b x^k)^p (c+d x^n)^q:8" "1 Algebraic functions/1.1 Binomial products/1.1.4 Improper/1.1.4.3 (e x)^m (a x^j+b x^k)^p (c+d x^n)^q.m#8"
+
+/-- The heads `rubi01_01_04_03Rule008XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewriting` uses, with their registered meanings. -/
+noncomputable def rubi01_01_04_03Rule008XPowerTimesPowerOfXPowerSumTimesBinomialPowerRewriting.heads : List HeadSemantics := []
+
+end
+
+end OSR.Rubi

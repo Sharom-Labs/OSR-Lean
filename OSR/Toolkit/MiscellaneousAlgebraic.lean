@@ -33,23 +33,23 @@ end
 
 end OSR.Toolkit
 
-namespace OSR.Lp48AlgebraKernels
+namespace OSR.Toolkit
 
 section
 open OSR OSR.Calculus
 variable {K : Type*} [Field K]
 
-theorem expand_scaled (a b c d e X : K) :
+theorem const_mul_linear_mul_linear_eq_quadratic (a b c d e X : K) :
     e*(a+b*X)*(c+d*X)=a*c*e+(b*c+a*d)*e*X+b*d*e*X^2 := by ring
 
-theorem opposite (a b c d X : K) (hb : b≠0) (rel : b*c+a*d=0) :
+theorem linear_mul_linear_of_cross_sum_zero (a b c d X : K) (hb : b≠0) (rel : b*c+a*d=0) :
     (a+b*X)*(c+d*X)= -a^2*d*b⁻¹ + b*d*X^2 := by
   field_simp [hb]
   linear_combination (a+b*X)*rel
 
 end
 
-end OSR.Lp48AlgebraKernels
+end OSR.Toolkit
 
 namespace OSR.Toolkit
 
@@ -58,7 +58,7 @@ open OSR OSR.Calculus
 open Lean.Parser.Tactic
 variable {K : Type} [NontriviallyNormedField K]
 
-theorem affine_ratio {F : Type*} [Field F] {a b c d e y : F}
+theorem linear_div_linear_eq_const_of_proportional {F : Type*} [Field F] {a b c d e y : F}
     (rel : b*c+ -(a*d) = 0) (hd : d≠0) (den : c+d*y≠0) :
     e*(a+b*y)*(c+d*y)⁻¹ = b*e*d⁻¹ := by
   apply (mul_right_injective₀ (mul_ne_zero hd den))
@@ -68,38 +68,38 @@ theorem affine_ratio {F : Type*} [Field F] {a b c d e y : F}
     _ = e*(b*c+b*d*y) := by rw [show a*d=b*c by linear_combination -rel]
     _ = d*(c+d*y)*(b*e*d⁻¹) := by field_simp [hd]
 
-def _root_.OSR.Handoff.Lp47AlgebraProofs.Helpers.multiplier : Expr := .pow (.app2 .mul (.app2 .mul (.var "b") (.var "e"))
+def powerPOfBTimesEOverD : Expr := .pow (.app2 .mul (.app2 .mul (.var "b") (.var "e"))
   (.pow (.var "d") (.int (-1)))) (.var "p")
 
 end
 
 end OSR.Toolkit
 
-namespace OSR.Lp49AlgebraKernels
+namespace OSR.Toolkit
 
 section
 open OSR OSR.Calculus Filter Topology
 variable {K : Type*} [Field K]
 
-theorem reduce_quadratic (a b A B C v : K) (rel : A*b^2+ -(a*b*B)+a^2*C=0) :
+theorem quadratic_factor_of_linear_root (a b A B C v : K) (rel : A*b^2+ -(a*b*B)+a^2*C=0) :
     b^2*(A+B*v+C*v^2)=(a+b*v)*(b*B+ -(a*C)+b*C*v) := by linear_combination rel
 
 end
 
-end OSR.Lp49AlgebraKernels
+end OSR.Toolkit
 
 namespace OSR.Toolkit
 
 section
-open OSR OSR.Calculus OSR.Lp48AlgebraKernels OSR.Lp49AlgebraKernels
+open OSR OSR.Calculus OSR.Toolkit
 open Lean.Parser.Tactic
 variable {K : Type} [NontriviallyNormedField K] [CharZero K]
 
-def _root_.OSR.Handoff.Lp49AlgebraProofs.Helpers.coeff1 : Expr := .app2 .mul (.int (1)) (.pow (.pow (.var "b") (.var "m")) (.int (-1)))
+def reciprocalOfBPowerM : Expr := .app2 .mul (.int (1)) (.pow (.pow (.var "b") (.var "m")) (.int (-1)))
 
-def _root_.OSR.Handoff.Lp49AlgebraProofs.Helpers.coeff3 : Expr := .app2 .mul (.int (1)) (.pow (.pow (.var "b") (.int (2))) (.int (-1)))
+def reciprocalOfBSquared : Expr := .app2 .mul (.int (1)) (.pow (.pow (.var "b") (.int (2))) (.int (-1)))
 
-def _root_.OSR.Handoff.Lp49AlgebraProofs.Helpers.coeff4 : Expr := .pow (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int (2)))) (.pow (.var "d") (.int (-1)))) (.var "m")
+def negativeBSquaredOverDPower : Expr := .pow (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int (2)))) (.pow (.var "d") (.int (-1)))) (.var "m")
 
 end
 

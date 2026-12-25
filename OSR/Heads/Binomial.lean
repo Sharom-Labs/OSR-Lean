@@ -25,7 +25,7 @@ noncomputable def natValue (v : α) : ℕ :=
   rw [dite_eq_left h]
   exact Nat.cast_injective h.choose_spec
 
-noncomputable def binomialMeaning : Meaning α :=
+noncomputable def binomialMeaning : HeadMeaning α :=
   .point (fun xs => match xs with
       | [n, k] => ((natValue n).choose (natValue k) : α)
       | _ => 0)
@@ -33,7 +33,7 @@ noncomputable def binomialMeaning : Meaning α :=
       | [n, k] => (∃ m : ℕ, (m : α) = n) ∧ ∃ m : ℕ, (m : α) = k
       | _ => False)
 
-noncomputable def binomial : HeadSem :=
+noncomputable def binomial : HeadSemantics :=
   { sym := ⟨"combinat1", "binomial"⟩, real := some binomialMeaning, complex := some binomialMeaning }
 
 end OSR.Heads

@@ -17,12 +17,12 @@ open OSR OSR.Calculus OSR.FractionalPower
 
 theorem opposite_sqrt_mul {r s : ℝ} (hr : 0 < r) (hs : 0 < s) {u v : ℂ} (h : s * u + r * v = 2 * (r * s))
     (hu : u ∈ Complex.slitPlane) (hv : v ∈ Complex.slitPlane) :
-    u * v ∈ Complex.slitPlane ∧ FnC.sqrt (u * v) = FnC.sqrt u * FnC.sqrt v := by
+    u * v ∈ Complex.slitPlane ∧ ComplexFunctions.sqrt (u * v) = ComplexFunctions.sqrt u * ComplexFunctions.sqrt v := by
   have h1 : s * u.im + r * v.im = 0 := by simpa using congrArg Complex.im h
   have h2 : s * u.re + r * v.re = 2 * (r * s) := by simpa using congrArg Complex.re h
   have h3 : v.im = -(s / r * u.im) := by field_simp; linear_combination h1
   have hq : 0 < s / r := div_pos hs hr
-  refine ⟨?_, cpow_mul_of_im _ hu hv ?_⟩
+  refine ⟨?_, mul_cpow_of_im_opposite_signs _ hu hv ?_⟩
   · by_cases hb : u.im = 0
     · have hb' : v.im = 0 := by rw [h3, hb]; ring
       refine .inl ?_
@@ -51,32 +51,32 @@ theorem opposite_sqrt_mul {r s : ℝ} (hr : 0 < r) (hs : 0 < s) {u v : ℂ} (h :
     · exact .inr ⟨h, neg_nonneg.2 (mul_nonpos_of_nonneg_of_nonpos hq.le h)⟩
 
 /-- `√(f₁ f₂ + g₁ g₂ x²) = √(f₁ + g₁ x) √(f₂ + g₂ x)` for `f₂ g₁ + f₁ g₂ = 0` and `f₁, f₂ > 0`. -/
-structure OppositeRoots {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : Interp 𝕜) : Prop where
+structure OppositeRoots {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : FieldInterpretation 𝕜) : Prop where
   mul : ∀ f₁ g₁ f₂ g₂ x : 𝕜, f₂ * g₁ + f₁ * g₂ = 0 → I.lt 0 f₁ → I.lt 0 f₂ → I.rootDefined (f₁ + g₁ * x) 2 →
     I.rootDefined (f₂ + g₂ * x) 2 → f₁ + g₁ * x ≠ 0 → f₂ + g₂ * x ≠ 0 →
       I.rootDefined (f₁ * f₂ + g₁ * g₂ * x ^ 2) 2 ∧
         I.root (f₁ * f₂ + g₁ * g₂ * x ^ 2) 2 = I.root (f₁ + g₁ * x) 2 * I.root (f₂ + g₂ * x) 2
 
-theorem opposite_product {K : Type} [CommRing K] {f₁ g₁ f₂ g₂ : K} (x : K) (h : f₂ * g₁ + f₁ * g₂ = 0) :
+theorem quadratic_eq_mul_linear_of_opposite {K : Type} [CommRing K] {f₁ g₁ f₂ g₂ : K} (x : K) (h : f₂ * g₁ + f₁ * g₂ = 0) :
     f₁ * f₂ + g₁ * g₂ * x ^ 2 = (f₁ + g₁ * x) * (f₂ + g₂ * x) := by
   linear_combination -x * h
 
-theorem OppositeRoots.realWith (E : Ext ℝ) : OppositeRoots (Interp.real.withExt E) where
+theorem OppositeRoots.realWithHeads (E : HeadInterpretation ℝ) : OppositeRoots (FieldInterpretation.real.withHeadInterpretation E) where
   mul f₁ g₁ f₂ g₂ x h _ _ hu hv _ _ := by
-    rw [opposite_product x h]
+    rw [quadratic_eq_mul_linear_of_opposite x h]
     exact ⟨⟨hu.1, mul_nonneg hu.2 hv.2⟩, Real.sqrt_mul hu.2 _⟩
 
-theorem OppositeRoots.complexWith (E : Ext ℂ) : OppositeRoots (Interp.complex.withExt E) where
+theorem OppositeRoots.complexWithHeads (E : HeadInterpretation ℂ) : OppositeRoots (FieldInterpretation.complex.withHeadInterpretation E) where
   mul f₁ g₁ f₂ g₂ x h h1 h2 hu hv hu0 hv0 := by
     obtain ⟨r, hr, rfl⟩ : ∃ r : ℝ, 0 < r ∧ f₁ = r :=
       ⟨f₁.re, by simpa using h1.2.2, Complex.ext rfl (by simpa using h1.2.1)⟩
     obtain ⟨s, hs, rfl⟩ : ∃ s : ℝ, 0 < s ∧ f₂ = s :=
       ⟨f₂.re, by simpa using h2.2.2, Complex.ext rfl (by simpa using h2.2.1)⟩
-    rw [opposite_product x h]
+    rw [quadratic_eq_mul_linear_of_opposite x h]
     obtain ⟨h3, h4⟩ := opposite_sqrt_mul hr hs (u := r + g₁ * x) (v := s + g₂ * x) (by linear_combination x * h)
       (hu.2.resolve_right hu0) (hv.2.resolve_right hv0)
     exact ⟨⟨hu.1, .inl h3⟩, h4⟩
 
-theorem OppositeRoots.offLog (E : Ext ℂ) : OppositeRoots (offLog E) := ⟨(OppositeRoots.complexWith E).mul⟩
+theorem OppositeRoots.complex_away_from_log_cut (E : HeadInterpretation ℂ) : OppositeRoots (complexAwayFromLogCut E) := ⟨(complexWithHeads E).mul⟩
 
 end OSR.Toolkit

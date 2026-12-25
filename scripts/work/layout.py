@@ -6,12 +6,12 @@ Columns, tab-separated, one rule (or variant) per line after the header:
 
 | Column | Content | Example |
 |---|---|---|
-| `id` | the rule's interchange id | `integration.rubi_1_1_1_2_r5` |
+| `id` | the rule's interchange id | `integration.rubi01_01_01_02Rule006TwoLinearPowersReduction` |
 | `section` | the Rubi section, dotted | `1.1.1.2` |
-| `stated_module` | the generated module stating it | `OSR.Rubi.C1.S1_1_1_2.Stated` |
-| `proofs_module` | the only module its proofs may live in (the unit of work) | `OSR.Rubi.C1.S1_1_1_2.Proofs` |
-| `rule_declaration` | the `CRule` declaration | `OSR.Rubi.S1_1_1_2.rule5` |
-| `theorems` | the names the exporter looks up, space-separated | `OSR.Rubi.S1_1_1_2.rule5_real …` |
+| `stated_module` | the generated module stating it | `OSR.Rubi.Chapter01.Section01_01_01_02.StatedRules001To051AndUnreleasedRules038To039AndVersion4_16Rules002To023` |
+| `proofs_module` | the only module its proofs may live in (the unit of work) | `OSR.Rubi.Chapter01.Section01_01_01_02.Proofs` |
+| `rule_declaration` | the `CalculusRule` declaration | `OSR.Rubi.rubi01_01_01_02Rule005TwoLinearPowersRewriting` |
+| `theorems` | the names the exporter looks up, space-separated | `OSR.Rubi.rubi01_01_01_02Rule005TwoLinearPowersRewriting_holds_real_integer_exponents …` |
 
 Until the core v2 branch writes the real file, `derive()` computes the same
 columns from the status data with the agreed conventions (25 rules per
@@ -22,8 +22,12 @@ lists and claims tools run today. Derived rows are marked provisional.
 from __future__ import annotations
 
 import csv
+import sys
 from dataclasses import dataclass
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import rule_names  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 LAYOUT = ROOT / "data" / "layout-v2.tsv"
@@ -46,7 +50,7 @@ class Placement:
 
     @property
     def unit(self) -> str:
-        """The unit of work: the proofs module without `OSR.Rubi.`, e.g. `C1.S1_1_1_2.Proofs2`."""
+        """The unit of work: the proofs module without `OSR.Rubi.`, e.g. `Chapter01.Section01_01_01_02.ProofsRules030To051AndVersion4_16Rules002To004`."""
         return self.proofs_module.removeprefix("OSR.Rubi.")
 
     @property
@@ -87,25 +91,21 @@ def write(path: Path, placements: list[Placement], comment: str = "") -> None:
 
 
 def section_ident(sec: dict) -> str:
-    """`S1_1_1_2`; a section in Rubi 4.16.1 numbering whose number the release
-    reuses gets the suffix `List`, as its stated module does today."""
-    return "S" + sec["num"].replace(".", "_") + ("List" if sec.get("old") else "")
+    """`Section01_01_01_02`; a section in Rubi 4.16.1 numbering whose number the release
+    reuses gets the suffix `Version4_16`."""
+    return rule_names.section_module(sec["num"], bool(sec.get("old")))
 
 
 def theorem_names(decl: str) -> tuple[str, ...]:
-    return tuple(f"{decl}_{kind}{d}" for kind in ("", "fractional_", "v2_", "counterexample_")
-                 for d in ("real", "complex"))
+    return tuple(rule_names.layout_names(decl))
 
 
 def row_ids(row: dict, sec: dict) -> list[str]:
-    """The interchange ids of a status row: its records', or the id core v2 will give it."""
+    """The interchange ids of a status row: its records', or the start of the id it will get."""
     ids = sorted({"integration." + r["id"] for r in row.get("recs", [])})
     if ids:
         return ids
-    digits = sec["num"].replace(".", "_")
-    if row.get("k", "r") == "r":
-        return [f"integration.release4173_{digits}_r{row['n']}"]
-    return [f"integration.rubi_{digits}_r{row['n']}"]
+    return ["integration." + rule_names.rule_name(sec["num"], row["n"], row.get("k", "r") == "r")]
 
 
 def derive(status: dict) -> dict[str, Placement]:
@@ -118,19 +118,13 @@ def derive(status: dict) -> dict[str, Placement]:
     for s, rows in by_sec.items():
         sec = secs[s]
         ident = section_ident(sec)
-        base = f"OSR.Rubi.C{sec['ch']}.{ident}"
+        base = f"OSR.Rubi.Chapter{int(sec['ch']):02}.{ident}"
         rows.sort(key=lambda r: (KIND_ORDER[r.get("k", "r")], r["n"]))
         split = len(rows) > CHUNK
         for i, row in enumerate(rows):
             module = f"{base}.Proofs{i // CHUNK + 1}" if split else f"{base}.Proofs"
-            stem = "rule" if row.get("k", "r") == "r" else "listRule"
-            decl = f"OSR.Rubi.{ident}.{stem}{row['n']}"
             for rid in row_ids(row, sec):
-                variant = ""
-                for q, name in (("_nondegenerate", "_nondegenerate"), ("_corrected", "_corrected")):
-                    if q in rid:
-                        variant = name
-                d = decl + variant
+                d = "OSR.Rubi." + rid.removeprefix("integration.")
                 out.setdefault(rid, Placement(rid, sec["num"], f"{base}.Stated", module, d,
                                               theorem_names(d), provisional=True))
     return out

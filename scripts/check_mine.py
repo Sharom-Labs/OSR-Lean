@@ -9,8 +9,8 @@ rebuilds every module that imports a changed one.  This check therefore
 
 1. counts the theorems of BASE that the change makes Lake check again, those in the edited files
    and those in every module that depends on them, and stops if there are more than LIMIT.  The
-   usual remedy is to put new statements in a new `Stated<k>` file and new proofs in a new
-   `Proofs<k>` file, and to import nothing unused in a shared `Lemmas` file.  If old theorems
+   usual remedy is to put new statements in a new `Stated…` file and new proofs in a new
+   `Proofs…` file, and to import nothing unused in a shared `Lemmas` file.  If old theorems
    have to be checked again, say why with --accept-recheck;
 2. stops if a module newly imports a `Stated`, `Proofs`, or `RuleLemmas` module of another section:
    from then on, every change to that section checks this one again, with all that depends on it.
@@ -31,15 +31,15 @@ rebuilds every module that imports a changed one.  This check therefore
    divides by zero there (scripts/parameters_kept.py, which tries small parameters).  If the old
    statement was wrong there, say why with --accept-lost-parameters;
 5. builds the added and edited modules (with `one-lean` if it is on PATH), not their dependents,
-   except the proofs that a rule has no instance (`OSR/Rubi/C<chapter>/NoInstance.lean`): if the
+   except the proofs that a rule has no instance (`OSR/Rubi/Chapter<n>/NoInstance.lean`): if the
    statement of such a rule changes, that file is built too, for the proof may no longer hold.  The
-   modules with the proofs of the variants (`<rule>_*`) of a rule whose statement changes are built
+   modules with the proofs of the variants of a rule whose statement changes are built
    too, for a variant `{rule with ...}` changes with it.  Other modules that name such a rule are built
    too if they are at most 10; otherwise they are only listed, for the hand-in;
 6. checks the rules whose row changed, or that a changed file proves, as the export does
    (`OSRExport.Discovery.discoverRow`): the type of each theorem, its axioms, that the head list
    `<decl>.heads` is the one of the statement, and that a rule with open heads is not stated with
-   `Holds` or `HoldsF`;
+   `Holds` or `HoldsForAllExponents`;
 7. stops if the import list of an added or edited file is not the one that `just fix-imports` writes
    (scripts/fix_imports.py; a second or two for all files together).  `Stated` files are left out;
 8. runs `scripts/state_rubi_rules.py --check` if rule data or statements changed.  It needs the
@@ -62,14 +62,17 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import parameters_kept
+import rule_names
+sys.path.insert(0, str(Path(__file__).resolve().parent / "names"))
+import check as check_names
 from verify_changed import ROOT, changed_files, forbidden, git, resolve_base, run, step
 
 LIMIT = 500
 FEW = 10  # modules that name a changed rule: up to this number they are built
 IMPORT = re.compile(r"^(?:public )?(?:meta )?import (?:all )?(OSR\S*)", re.M)
-RULE_MODULE = re.compile(r"OSR\.Rubi\.C\d+\.S\w+\.(?:Stated|Proofs|RuleLemmas)\w*")
+RULE_MODULE = re.compile(r"OSR\.Rubi\.Chapter\d+\.Section\w+\.(?:Stated|Proofs|RuleLemmas)\w*")
 # Records about rules, which nothing else imports: checks at sample points, rules without an instance.
-RECORDS = re.compile(r"OSR\.Rubi\.C\d+\.NoInstance|OSRTest\..*|OSR\.Generated\..*")
+RECORDS = re.compile(r"OSR\.Rubi\.Chapter\d+\.NoInstance|OSRTest\..*|OSR\.Generated\..*")
 THEOREM_NAME = re.compile(r"^(?:@\[[^\]]*\]\s*)?(?:(?:protected|public)\s+)*(?:theorem|lemma)\s+([^\s:({\[]+)", re.M)
 NO_INSTANCE = re.compile(r"^theorem (?:(\S+)\.)?(\w+)_no_(?:real|complex)_instance\b", re.M)
 WORD = re.compile(r"[\w'?!]+")
@@ -79,7 +82,7 @@ DECLARATION = re.compile(
     r"^(?:(namespace) (\S+)|(?:@\[expose\] )?(?:(?:public|noncomputable) )*(section|mutual)\b|(end)\b[ \t]*(\S*)"
     r"|(?:@\[[^\]]*\]\s*)?((?:(?:private|protected|public|noncomputable|scoped|local|meta|partial|unsafe|nonrec)\s+)*)"
     r"(?:theorem|lemma|def|abbrev|structure|inductive|class|opaque|axiom|instance)\s+([^\s:({\[]+))", re.M)
-RULE = re.compile(r"^(?:noncomputable )?def (\w+) : CRule\b", re.M)
+RULE = re.compile(r"^(?:noncomputable )?def (\w+) : CalculusRule\b", re.M)
 THEOREM = re.compile(r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|public)\s+)*(?:theorem|lemma)\s", re.M)
 
 
@@ -231,9 +234,9 @@ def no_longer_proved(rows: list[str], old_rows: set[str], now: set[str], before:
 
     old, out = theorems_of(old_rows), []
     for rule, names in theorems_of(rows).items():
-        for domain, suffix in (("ℝ", "_real"), ("ℂ", "_complex")):
-            if (any(t in before for t in old.get(rule, ()) if t.endswith(suffix))
-                    and not any(t in now for t in names if t.endswith(suffix))):
+        for domain, over in (("ℝ", "real"), ("ℂ", "complex")):
+            if (any(t in before for t in old.get(rule, ()) if rule_names.is_over(t, over))
+                    and not any(t in now for t in names if rule_names.is_over(t, over))):
                 out.append((rule, domain))
     return out
 
@@ -274,22 +277,22 @@ def not_examined(ranges: list[str], rows: list[str], proved: set[str]) -> list[t
         c = row.split("\t")
         if row.startswith("#") or len(c) < 5 or c[1] != "added":
             continue
-        for domain, suffix, said in (("ℝ", "fractional_real", c[3]), ("ℂ", "fractional_complex", c[4])):
-            if said == "not examined" and any(t in proved and t.endswith(suffix)
-                                              for t in theorems_of.get(c[0], ())):
+        for domain, over, said in (("ℝ", "real", c[3]), ("ℂ", "complex", c[4])):
+            if said == "not examined" and any(
+                    t in proved and rule_names.is_over(t, over) and rule_names.is_for_all_exponents(t)
+                    and not rule_names.is_refutation(t) for t in theorems_of.get(c[0], ())):
                 out.append((c[0], domain, c[2]))
     return out
 
 
 def variant_modules(rows: list[str], changed: set[str], proved: dict[str, set[str]]) -> set[str]:
-    """The modules with the proofs of the variants (ids `<base>_*`) of the `changed` rules (full names).
+    """The modules with the proofs of the variants of the `changed` rules (full names).
     A variant written as `{base with ...}` takes over what changes in its base, cuts for instance."""
     fields = [c for c in (r.split("\t") for r in rows if not r.startswith(("#", "id\t"))) if len(c) > 5]
     bases = {c[0] for c in fields if c[4] in changed}
     out = set()
     for rule, _, _, proofs, _, names, *_ in fields:
-        parts = rule.split("_")
-        if (any("_".join(parts[:k]) in bases for k in range(1, len(parts)))
+        if (rule_names.variant_of(rule, bases)
                 and proved.get(proofs, set()) & set(names.split())):
             out.add(proofs)
     return out
@@ -326,7 +329,7 @@ open Lean OSRExport.Discovery OSR.Calculus
 
 /-- Why the export refuses the form of a rule (`checkIntRule` in OSRExport/Integration.lean), with the variables that
 are the problem. RUBI's integrand has to give every variable of the result a value. -/
-def formProblems (r : CRule) : List String :=
+def formProblems (r : CalculusRule) : List String :=
   let residual := r.shape == .antiderivRec || r.shape == .antiderivSubst || r.shape == .antiderivShared
   let free (what : String) (e : OSR.Expr) (known : List String) (why : String) :=
     match (e.varList.filter fun n => n != r.x && !known.contains n).eraseDups with
@@ -530,7 +533,7 @@ def main(argv: list[str]) -> int:
         print(f"accepted: {a.accept_lost_parameters}")
     changed, gone = set(), set()
     for f in before:
-        if re.fullmatch(r"OSR/Rubi/C\d+/S\w+/Stated\w*\.lean", f) and (f in edited or not (ROOT / f).exists()):
+        if re.fullmatch(r"OSR/Rubi/Chapter\d+/Section\w+/Stated\w*\.lean", f) and (f in edited or not (ROOT / f).exists()):
             now = (ROOT / f).read_text(encoding="utf-8") if f in edited else ""
             old = git("show", f"{merge_base}:{f}")
             changed |= changed_rules(old, now)
@@ -543,7 +546,7 @@ def main(argv: list[str]) -> int:
                 print(f"  {m} names {rule}, now in {new}")
             return 1
     records = without_instance({module(str(p.relative_to(ROOT))): p.read_text(encoding="utf-8")
-                                for p in (ROOT / "OSR" / "Rubi").glob("C*/NoInstance.lean")}, changed)
+                                for p in (ROOT / "OSR" / "Rubi").glob("Chapter*/NoInstance.lean")}, changed)
     for m, names in sorted(records.items()):
         print(f"{m} proves that rules have no instance whose statements change; it is built too: {', '.join(names)}")
     planned = {*map(module, lean), *records, *variant_modules(rows, changed, proved)}
@@ -562,6 +565,12 @@ def main(argv: list[str]) -> int:
     if bad:
         print("\n".join(bad))
         print("FAILED: forbidden tokens")
+        return 1
+
+    step("names")
+    named = [f for f in files if check_names.ours(f) and (ROOT / f).exists()]
+    if not check_names.check_text(named):
+        print("FAILED: names (CONTRIBUTING.md, \"Names\")")
         return 1
 
     variants = variant_modules(rows, changed, proved) - {module(f) for f in lean}
@@ -593,6 +602,12 @@ def main(argv: list[str]) -> int:
             for path in wrong:
                 print(f"  {path.relative_to(ROOT)}")
             print("FAILED: these files import more than they use, or not in the usual form: run just fix-imports")
+            return 1
+
+    if named := [f for f in named if module(f) in build]:
+        step("names of the compiled declarations")
+        if not check_names.lean_check(named):
+            print("FAILED: names (CONTRIBUTING.md, \"Names\")")
             return 1
 
     if anew := rows_to_check(rows, old_rows, proved, set(build)):

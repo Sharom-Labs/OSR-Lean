@@ -42,7 +42,7 @@ theorem complexSinhIntegral_ofReal (x : ℝ) : complexSinhIntegral x = realSinhI
     (by simp [(Real.hasDerivAt_sinh 0).deriv, (Complex.hasDerivAt_sinh 0).deriv]) x
 
 /-- RUBI's `SinhIntegral[z]`. -/
-noncomputable def sinhIntegral : HeadSem where
+noncomputable def sinhIntegral : HeadSemantics where
   sym := ⟨"rubi1", "SinhIntegral"⟩
   real := some (.point (fun xs => match xs with | [x] => realSinhIntegral x | _ => 0)
     (fun xs => match xs with | [_] => True | _ => False))

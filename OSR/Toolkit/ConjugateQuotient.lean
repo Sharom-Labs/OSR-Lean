@@ -16,7 +16,7 @@ namespace OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower
 
 /-- `(A^q/B^q)^(1/q) = A/B` for a real `q ≠ 0` from -1 to 1, if the arguments of `A` and `B` differ by less than `π`. -/
-theorem quotient_power_root {A B q r : ℂ} (hA : A ≠ 0) (hB : B ≠ 0)
+theorem cpow_div_cpow_inv_exponent_eq_div {A B q r : ℂ} (hA : A ≠ 0) (hB : B ≠ 0)
     (h : Complex.arg A - Complex.arg B ∈ Set.Ioo (-Real.pi) Real.pi) (h0 : q ≠ 0) (hi : q.im = 0) (h1 : |q.re| ≤ 1)
     (hr : r = q⁻¹) :
     A ^ q * (B ^ q)⁻¹ ∈ Complex.slitPlane ∧ (A ^ q * (B ^ q)⁻¹) ^ r = A * B⁻¹ := by
@@ -71,15 +71,15 @@ theorem slitPlane_add_one {z : ℂ} (h : z ∈ Complex.slitPlane) : 1 + z ∈ Co
   · exact .inl (by simp; linarith)
   · exact .inr (by simpa using h)
 
-variable {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+variable {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
 /-- `(1 + z)^p = z^p (1 + 1/z)^p`. -/
-theorem PowerIdentities.add_one (J : PowerIdentities I P) (L : Laws I P) {z p : 𝕜} (h : P.powDefined z p)
+theorem PowerIdentities.add_one (J : PowerIdentities I P) (L : InterpretationLaws I P) {z p : 𝕜} (h : P.powDefined z p)
     (h1 : P.powDefined (1 + z) p) :
     P.powDefined (1 + z⁻¹) p ∧ P.pow (1 + z) p = P.pow z p * P.pow (1 + z⁻¹) p := by
   have z0 := L.pow.ne_zero _ _ h
   have z1 := L.pow.ne_zero _ _ h1
-  have h2 := J.quot 1 z (-p) J.one (L.dom_neg h) (L.dom_neg h1)
+  have h2 := J.quot 1 z (-p) J.one (L.pow_neg_defined h) (L.pow_neg_defined h1)
   obtain ⟨h3, h4⟩ := J.inv _ _ h2.1
   rw [neg_neg, show (z * (1 + z)⁻¹)⁻¹ = 1 + z⁻¹ by field_simp; ring] at h3 h4
   refine ⟨h3, ?_⟩
@@ -88,7 +88,7 @@ theorem PowerIdentities.add_one (J : PowerIdentities I P) (L : Laws I P) {z p : 
   field_simp
 
 /-- `(-1 + z)^p = z^p (1 - 1/z)^p`. -/
-theorem PowerIdentities.sub_one (J : PowerIdentities I P) (L : Laws I P) {z p : 𝕜} (h : P.powDefined z p)
+theorem PowerIdentities.neg_one_add_pow_eq_pow_mul (J : PowerIdentities I P) (L : InterpretationLaws I P) {z p : 𝕜} (h : P.powDefined z p)
     (h1 : P.powDefined (-1 + z) p) :
     P.powDefined (1 + -z⁻¹) p ∧ P.pow (-1 + z) p = P.pow z p * P.pow (1 + -z⁻¹) p := by
   have z0 := L.pow.ne_zero _ _ h
@@ -100,19 +100,19 @@ theorem PowerIdentities.sub_one (J : PowerIdentities I P) (L : Laws I P) {z p : 
   field_simp
 
 /-- `(1/u)^p = 1/u^p` where `u^p` has a value. -/
-theorem PowerIdentities.inv_pow (J : PowerIdentities I P) (L : Laws I P) {u p : 𝕜} (h : P.powDefined u p) :
+theorem PowerIdentities.inv_pow (J : PowerIdentities I P) (L : InterpretationLaws I P) {u p : 𝕜} (h : P.powDefined u p) :
     P.powDefined u⁻¹ p ∧ P.pow u⁻¹ p = (P.pow u p)⁻¹ := by
-  obtain ⟨h1, h2⟩ := J.inv _ _ (L.dom_neg h)
+  obtain ⟨h1, h2⟩ := J.inv _ _ (L.pow_neg_defined h)
   rw [neg_neg] at h1 h2
   exact ⟨h1, by rw [h2, L.pow_neg h]⟩
 
 /-- `z^p (1 + 1/z)^p/(1 + z)^p = 1`, and `(1 + z)^p/(-1 + z)^p = (1 + 1/z)^p/(1 - 1/z)^p`. -/
-theorem PowerIdentities.quotient_one (J : PowerIdentities I P) (L : Laws I P) {z p : 𝕜} (h : P.powDefined z p)
+theorem PowerIdentities.one_add_pow_quotient_identities (J : PowerIdentities I P) (L : InterpretationLaws I P) {z p : 𝕜} (h : P.powDefined z p)
     (h1 : P.powDefined (1 + z) p) (h2 : P.powDefined (-1 + z) p) :
     P.pow z p * P.pow (1 + z⁻¹) p * (P.pow (1 + z) p)⁻¹ = 1 ∧
       P.pow (1 + z) p * (P.pow (-1 + z) p)⁻¹ = P.pow (1 + z⁻¹) p * (P.pow (1 + -z⁻¹) p)⁻¹ := by
   obtain ⟨a1, a2⟩ := J.add_one L h h1
-  obtain ⟨b1, b2⟩ := J.sub_one L h h2
+  obtain ⟨b1, b2⟩ := J.neg_one_add_pow_eq_pow_mul L h h2
   have z0 := L.pow_ne h
   have a0 := L.pow_ne a1
   have b0 := L.pow_ne b1
@@ -121,7 +121,7 @@ theorem PowerIdentities.quotient_one (J : PowerIdentities I P) (L : Laws I P) {z
   constructor <;> field_simp
 
 /-- `(z/(1 + z))^p ((1 + z)/z)^p = 1`. -/
-theorem PowerIdentities.quotient_inverse (J : PowerIdentities I P) (L : Laws I P) {z p : 𝕜} (h : P.powDefined z p)
+theorem PowerIdentities.pow_div_one_add_mul_pow_one_add_div_eq_one (J : PowerIdentities I P) (L : InterpretationLaws I P) {z p : 𝕜} (h : P.powDefined z p)
     (h1 : P.powDefined (1 + z) p) :
     P.powDefined (z * (1 + z)⁻¹) p ∧ P.powDefined ((1 + z) * z⁻¹) p ∧
       P.pow (z * (1 + z)⁻¹) p * P.pow ((1 + z) * z⁻¹) p = 1 := by
@@ -139,11 +139,11 @@ theorem PowerIdentities.quotient_inverse (J : PowerIdentities I P) (L : Laws I P
 theorem slitPlane_arctan_factors {w : ℂ} (h : 1 + w ^ 2 ∈ Complex.slitPlane) :
     1 + -(Complex.I * w) ∈ Complex.slitPlane ∧ 1 + Complex.I * w ∈ Complex.slitPlane := by
   have e : 1 + w ^ 2 = (1 + -(Complex.I * w)) * (1 + Complex.I * w) := by linear_combination w ^ 2 * Complex.I_sq
-  obtain ⟨h1, h2, -⟩ := slitPlane_conjugate (u := 1 + -(Complex.I * w)) (v := 1 + Complex.I * w) (by ring) (e ▸ h)
+  obtain ⟨h1, h2, -⟩ := mem_slitPlane_and_arg_bounds_of_add_eq_two (u := 1 + -(Complex.I * w)) (v := 1 + Complex.I * w) (by ring) (e ▸ h)
   exact ⟨h1, h2⟩
 
 /-- `z` is not real where neither `1 - z` nor `-1 + z` is on the cut. -/
-theorem slitPlane_of_both {z : ℂ} (h : 1 + -z ∈ Complex.slitPlane) (h1 : -1 + z ∈ Complex.slitPlane) :
+theorem mem_slitPlane_of_one_sub_and_neg_one_add {z : ℂ} (h : 1 + -z ∈ Complex.slitPlane) (h1 : -1 + z ∈ Complex.slitPlane) :
     z ∈ Complex.slitPlane := by
   refine .inr fun hi => ?_
   rcases h with h | h

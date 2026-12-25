@@ -1,0 +1,398 @@
+module
+
+public import OSR.HeadSemantics
+public import OSR.Toolkit.RubiProvenance
+public import OSR.Toolkit.Statements
+import OSR.IntegrationFindings
+import OSR.Rubi.Stated.Common
+
+@[expose] public section
+noncomputable section
+
+/-! # Rubi section 3.1.3: statements (core v2 layout, docs/core-v2.md) -/
+
+namespace OSR.Rubi
+
+section
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+set_option linter.unnecessarySeqFocus false
+open OSR OSR.Calculus Filter Topology
+
+def rubi03_01_03Rule007PowerOfLinearInLogOfXPowerOverLinearReduction : CalculusRule where
+  id := "integration.rubi03_01_03Rule007PowerOfLinearInLogOfXPowerOverLinearReduction"
+  legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p.m:7"
+  x := "x"
+  shape := .antiderivRec
+  body := (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.int (-1))))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.app1 .ln (.app2 .add (.int (1)) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.var "d") (.int (-1)))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p"))) (.pow (.var "e") (.int (-1)))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.var "p")) (.pow (.var "e") (.int (-1)))) (.var "I1"))))
+  integrals := [("I1", (.app2 .mul (.app2 .mul (.app1 .ln (.app2 .add (.int (1)) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.var "d") (.int (-1)))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int (1)))))) (.pow (.var "x") (.int (-1)))))]
+  conditions := [.ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.var "d") (.int (-1))))), (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
+  independent := ["a", "b", "c", "d", "e", "n", "p"]
+  priority := 2815
+  description := "Integrate the release rule as printed under its source conditions."
+  provenance := {method := .derived, sources := [{name := "Rubi", locator := "3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p.m#7", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
+
+/-- The heads `rubi03_01_03Rule007PowerOfLinearInLogOfXPowerOverLinearReduction` uses, with their registered meanings. -/
+noncomputable def rubi03_01_03Rule007PowerOfLinearInLogOfXPowerOverLinearReduction.heads : List HeadSemantics := []
+
+def rubi03_01_03Rule010LinearPowerTimesPowerOfLinearInLogOfXPowerReduction : CalculusRule where
+  id := "integration.rubi03_01_03Rule010LinearPowerTimesPowerOfLinearInLogOfXPowerReduction"
+  legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p.m:10"
+  x := "x"
+  shape := .antiderivRec
+  body := (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "q")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p")))
+  result := (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.var "x") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "q"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.app2 .add (.var "p") (.int (1))))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.int (1)))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.var "q")) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.int (1)))) (.int (-1)))) (.var "I1"))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .add (.var "q") (.int (1))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.int (1)))) (.int (-1)))) (.var "I2"))))
+  integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "q") (.app2 .mul (.int (-1)) (.int (1))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.app2 .add (.var "p") (.int (1)))))), ("I2", (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "q")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.app2 .add (.var "p") (.int (1))))))]
+  conditions := [.gt (.int (-1)) (.var "p"), .gt (.var "q") (.int (0)),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
+  independent := ["a", "b", "c", "d", "e", "n", "p", "q"]
+  priority := 2818
+  description := "Integrate the release rule as printed under its source conditions."
+  provenance := {method := .derived, sources := [{name := "Rubi", locator := "3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p.m#10", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
+
+end
+
+section
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+set_option linter.unnecessarySeqFocus false
+open OSR OSR.Calculus Filter Topology
+
+def rubi03_01_03Rule003BinomialPowerTimesLinearInLogOfXPowerReduction : CalculusRule where
+  id := "integration.rubi03_01_03Rule003BinomialPowerTimesLinearInLogOfXPowerReduction"; legacyId := some "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:1"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "r")))) (.var "q")) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.var "x") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "r")))) (.app2 .add (.var "q") (.int 1)))) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))))) (.pow (.var "d") (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "n")) (.pow (.var "d") (.int (-1)))) (.var "I1")))
+  integrals := [("I1", (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "r")))) (.app2 .add (.var "q") (.int 1))))]
+  independent := ["a", "b", "c", "d", "e", "n", "q", "r"]
+  conditions := [.eq (.app2 .add (.app2 .mul (.var "r") (.app2 .add (.var "q") (.int 1))) (.int 1)) (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "r") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
+  priority := 3710
+  description := "RUBI 3.1.3 #1"
+  provenance := Toolkit.provenanceFromIntegrationRulesAndRubi "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:1" "3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p.m#1"
+
+/-- The heads `rubi03_01_03Rule003BinomialPowerTimesLinearInLogOfXPowerReduction` uses, with their registered meanings. -/
+noncomputable def rubi03_01_03Rule003BinomialPowerTimesLinearInLogOfXPowerReduction.heads : List HeadSemantics := []
+
+end
+
+section
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+set_option linter.unnecessarySeqFocus false
+open OSR OSR.Calculus Filter Topology
+
+/-- RUBI 3.1.3 #14 -/
+def rubi03_01_03Rule018LinearInLogOfXPowerOverTwoSqrtsOfLinearRewriting : CalculusRule where
+  id := "integration.rubi03_01_03Rule018LinearInLogOfXPowerOverTwoSqrtsOfLinearRewriting"; legacyId := some "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:14"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.pow (.app2 .mul (.app2 .root (.app2 .add (.var "d1") (.app2 .mul (.var "e1") (.var "x"))) (.int 2)) (.app2 .root (.app2 .add (.var "d2") (.app2 .mul (.var "e2") (.var "x"))) (.int 2))) (.int (-1))))
+  result := (.app2 .mul (.app2 .mul (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.var "e1") (.var "e2")) (.pow (.app2 .mul (.var "d1") (.var "d2")) (.int (-1)))) (.pow (.var "x") (.int 2)))) (.int 2)) (.pow (.app2 .mul (.app2 .root (.app2 .add (.var "d1") (.app2 .mul (.var "e1") (.var "x"))) (.int 2)) (.app2 .root (.app2 .add (.var "d2") (.app2 .mul (.var "e2") (.var "x"))) (.int 2))) (.int (-1)))) (.var "I1"))
+  integrals := [("I1", (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.pow (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.var "e1") (.var "e2")) (.pow (.app2 .mul (.var "d1") (.var "d2")) (.int (-1)))) (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))))]
+  independent := ["a", "b", "c", "d1", "e1", "d2", "e2", "n"]
+  conditions := [.eq (.app2 .add (.app2 .mul (.var "d2") (.var "e1")) (.app2 .mul (.var "d1") (.var "e2"))) (.int 0),
+    .ne (.var "d1") (.int 0),
+    .ne (.var "d2") (.int 0),
+    .ne (.var "e1") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.var "e1") (.var "e2")) (.pow (.app2 .mul (.var "d1") (.var "d2")) (.int (-1)))) (.pow (.var "x") (.int 2))))]
+  priority := 11966
+  description := "RUBI 3.1.3 #14"
+  provenance := Toolkit.provenanceFromIntegrationRulesAndRubi "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:14" "3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p.m#14"
+
+/-- The heads `rubi03_01_03Rule018LinearInLogOfXPowerOverTwoSqrtsOfLinearRewriting` uses, with their registered meanings. -/
+noncomputable def rubi03_01_03Rule018LinearInLogOfXPowerOverTwoSqrtsOfLinearRewriting.heads : List HeadSemantics := []
+
+end
+
+section
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+set_option linter.unnecessarySeqFocus false
+open OSR OSR.Calculus Filter Topology
+
+end
+
+section
+set_option linter.unusedSimpArgs false
+open OSR OSR.Calculus Filter Topology
+
+/-- integration.rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReduction -/
+def rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReduction : CalculusRule where
+  id := "integration.rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReduction"; legacyId := some "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:5"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p")) (.pow (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.int 2)) (.int (-1))))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.var "x") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p"))) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "n")) (.var "p")) (.pow (.var "d") (.int (-1)))) (.var "I1")))
+  integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.int (-1)))))]
+  independent := ["a", "b", "c", "d", "e", "n", "p"]
+  conditions := [.gt (.var "p") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
+  priority := 490
+  description := "integration.rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReduction"
+  provenance := Toolkit.provenanceFromIntegrationRulesAndRubi "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:5" "3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p.m#5"
+
+/-- The heads `rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReduction` uses, with their registered meanings. -/
+noncomputable def rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReduction.heads : List HeadSemantics := []
+
+/-- Antiderivative of (a + b log(c x))/(d + e x) -/
+def rubi03_01_03Rule006LinearInLogOverLinearReduction : CalculusRule where
+  id := "integration.rubi03_01_03Rule006LinearInLogOverLinearReduction"; legacyId := some "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:3"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.var "x"))))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.int (-1))))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "d")) (.pow (.var "e") (.int (-1))))))) (.app1 .ln (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))))) (.pow (.var "e") (.int (-1)))) (.app2 .mul (.var "b") (.var "I1")))
+  integrals := [("I1", (.app2 .mul (.app1 .ln (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.var "x")) (.pow (.var "d") (.int (-1))))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.int (-1)))))]
+  independent := ["a", "b", "c", "d", "e"]
+  conditions := [.gt (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "d")) (.pow (.var "e") (.int (-1)))) (.int 0)]
+  offCutComplex := [(.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x")))]
+  priority := 730
+  description := "Antiderivative of (a + b log(c x))/(d + e x)"
+  provenance := Toolkit.provenanceFromIntegrationRulesAndRubi "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:3" "3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p.m#3"
+
+/-- The heads `rubi03_01_03Rule006LinearInLogOverLinearReduction` uses, with their registered meanings. -/
+noncomputable def rubi03_01_03Rule006LinearInLogOverLinearReduction.heads : List HeadSemantics := []
+
+end
+
+section
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+set_option linter.unnecessarySeqFocus false
+open OSR OSR.Calculus Filter Topology
+
+/-- RUBI 3.1.3 #4 -/
+def rubi03_01_03Rule007PowerOfLinearInLogOfXPowerOverLinearReductionListCopy : CalculusRule where
+  id := "integration.rubi03_01_03Rule007PowerOfLinearInLogOfXPowerOverLinearReductionListCopy"; legacyId := some "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:4"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.int (-1))))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.app1 .ln (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.var "d") (.int (-1)))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p"))) (.pow (.var "e") (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "n")) (.var "p")) (.pow (.var "e") (.int (-1)))) (.var "I1")))
+  integrals := [("I1", (.app2 .mul (.app2 .mul (.app1 .ln (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.var "d") (.int (-1)))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.var "x") (.int (-1)))))]
+  independent := ["a", "b", "c", "d", "e", "n", "p"]
+  conditions := [.ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0)]
+  offCutComplex := [(.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.var "d") (.int (-1))))), (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
+  priority := 930
+  description := "RUBI 3.1.3 #4"
+  provenance := Toolkit.provenanceFromIntegrationRulesAndRubi "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:4" "3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p.m#4"
+
+/-- The heads `rubi03_01_03Rule007PowerOfLinearInLogOfXPowerOverLinearReductionListCopy` uses, with their registered meanings. -/
+noncomputable def rubi03_01_03Rule007PowerOfLinearInLogOfXPowerOverLinearReductionListCopy.heads : List HeadSemantics := []
+
+end
+
+section
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+set_option linter.unnecessarySeqFocus false
+open OSR OSR.Calculus Filter Topology
+
+/-- RUBI 3.1.3 #10 -/
+def rubi03_01_03Rule013QuadraticBinomialPowerTimesLinearInLogOfXPowerReduction : CalculusRule where
+  id := "integration.rubi03_01_03Rule013QuadraticBinomialPowerTimesLinearInLogOfXPowerReduction"; legacyId := some "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:10"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.var "q")) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))))
+  result := (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "x")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "q") (.int 1)))) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))))) (.pow (.app2 .mul (.app2 .mul (.int 2) (.var "d")) (.app2 .add (.var "q") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.pow (.app2 .mul (.app2 .mul (.int 2) (.var "d")) (.app2 .add (.var "q") (.int 1))) (.int (-1)))) (.var "I1"))) (.app2 .mul (.app2 .mul (.app2 .add (.app2 .mul (.int 2) (.var "q")) (.int 3)) (.pow (.app2 .mul (.app2 .mul (.int 2) (.var "d")) (.app2 .add (.var "q") (.int 1))) (.int (-1)))) (.var "I2")))
+  integrals := [("I1", (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "q") (.int 1)))),
+    ("I2", (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "q") (.int 1))) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))))))]
+  independent := ["a", "b", "c", "d", "e", "n", "q"]
+  conditions := [.gt (.int (-1)) (.var "q"),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
+  priority := 1730
+  description := "RUBI 3.1.3 #10"
+  provenance := Toolkit.provenanceFromIntegrationRulesAndRubi "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:10" "3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p.m#10"
+
+/-- The heads `rubi03_01_03Rule013QuadraticBinomialPowerTimesLinearInLogOfXPowerReduction` uses, with their registered meanings. -/
+noncomputable def rubi03_01_03Rule013QuadraticBinomialPowerTimesLinearInLogOfXPowerReduction.heads : List HeadSemantics := []
+
+/-- RUBI 3.1.3 #7 -/
+def rubi03_01_03Rule010LinearPowerTimesPowerOfLinearInLogOfXPowerReductionListCopy : CalculusRule where
+  id := "integration.rubi03_01_03Rule010LinearPowerTimesPowerOfLinearInLogOfXPowerReductionListCopy"; legacyId := some "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:7"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "q")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p")))
+  result := (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.var "x") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "q"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.app2 .add (.var "p") (.int 1)))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.var "q")) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.var "I1"))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.var "q") (.int 1))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.var "I2")))
+  integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "q") (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.app2 .add (.var "p") (.int 1))))),
+    ("I2", (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "q")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.app2 .add (.var "p") (.int 1)))))]
+  independent := ["a", "b", "c", "d", "e", "n", "p", "q"]
+  conditions := [.gt (.int (-1)) (.var "p"),
+    .gt (.var "q") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
+  priority := 1740
+  description := "RUBI 3.1.3 #7"
+  provenance := Toolkit.provenanceFromIntegrationRulesAndRubi "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:7" "3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p.m#7"
+
+/-- The heads `rubi03_01_03Rule010LinearPowerTimesPowerOfLinearInLogOfXPowerReductionListCopy` uses, with their registered meanings. -/
+noncomputable def rubi03_01_03Rule010LinearPowerTimesPowerOfLinearInLogOfXPowerReductionListCopy.heads : List HeadSemantics := []
+
+end
+
+section
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+set_option linter.unnecessarySeqFocus false
+open OSR OSR.Calculus Filter Topology
+
+/-- Integrate (d + e x^2)^q (a + b log(c x^n)) by parts -/
+def rubi03_01_03Rule011QuadraticBinomialPowerTimesLinearInLogOfXPowerReduction : CalculusRule where
+  id := "integration.rubi03_01_03Rule011QuadraticBinomialPowerTimesLinearInLogOfXPowerReduction"; legacyId := some "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:8"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.var "q")) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))))
+  result := (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.var "x") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.var "q"))) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))))) (.pow (.app2 .add (.app2 .mul (.int 2) (.var "q")) (.int 1)) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "n")) (.pow (.app2 .add (.app2 .mul (.int 2) (.var "q")) (.int 1)) (.int (-1)))) (.var "I1"))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "d")) (.var "q")) (.pow (.app2 .add (.app2 .mul (.int 2) (.var "q")) (.int 1)) (.int (-1)))) (.var "I2")))
+  integrals := [("I1", (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.var "q"))),
+    ("I2", (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "q") (.app2 .mul (.int (-1)) (.int 1)))) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))))))]
+  independent := ["a", "b", "c", "d", "e", "n", "q"]
+  conditions := [.gt (.var "q") (.int 0)]
+  priority := 2450
+  description := "Integrate (d + e x^2)^q (a + b log(c x^n)) by parts"
+  provenance := Toolkit.provenanceFromIntegrationRulesAndRubi "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:8" "3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p.m#8"
+
+end
+
+section
+open OSR OSR.Calculus OSR.IntegrationFindings OSR.Rubi.Stated.Common
+
+/-- RUBI 3.1.3 #6 -/
+def rubi03_01_03Rule009LinearPowerTimesPowerOfLinearInLogOfXPowerReduction : CalculusRule where
+  id := "integration.rubi03_01_03Rule009LinearPowerTimesPowerOfLinearInLogOfXPowerReduction"; legacyId := some "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:6"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "q")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p")))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "q") (.int 1))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p"))) (.pow (.app2 .mul (.var "e") (.app2 .add (.var "q") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "n")) (.var "p")) (.pow (.app2 .mul (.var "e") (.app2 .add (.var "q") (.int 1))) (.int (-1)))) (.var "I1")))
+  integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "q") (.int 1))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.var "x") (.int (-1)))))]
+  independent := ["d", "e", "q", "a", "b", "c", "n", "p"]
+  conditions := [.gt (.var "p") (.int 0),
+    .ne (.var "q") (.int (-1)),
+    .or (.or (.eq (.var "p") (.int 1)) (.int (.app2 .mul (.int 2) (.var "p")))) (.eq (.var "p") (.int 2)),
+    .or (.or (.eq (.var "p") (.int 1)) (.int (.app2 .mul (.int 2) (.var "p")))) (.ne (.var "q") (.int 1)),
+    .or (.or (.eq (.var "p") (.int 1)) (.int (.app2 .mul (.int 2) (.var "q")))) (.eq (.var "p") (.int 2)),
+    .or (.or (.eq (.var "p") (.int 1)) (.int (.app2 .mul (.int 2) (.var "q")))) (.ne (.var "q") (.int 1)),
+    .or (.or (.or (.eq (.var "p") (.int 1)) (.nint (.var "q"))) (.ge (.int 0) (.var "q"))) (.eq (.var "p") (.int 2)),
+    .or (.or (.or (.eq (.var "p") (.int 1)) (.nint (.var "q"))) (.ge (.int 0) (.var "q"))) (.ne (.var "q") (.int 1)),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0),
+    .ne (.var "q") (.int 0),
+    .ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
+  priority := 203456
+  description := "RUBI 3.1.3 #6"
+  provenance := Toolkit.provenanceFromIntegrationRulesAndRubi "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:6" "3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p.m#6"
+
+/-- The heads `rubi03_01_03Rule009LinearPowerTimesPowerOfLinearInLogOfXPowerReduction` uses, with their registered meanings. -/
+noncomputable def rubi03_01_03Rule009LinearPowerTimesPowerOfLinearInLogOfXPowerReduction.heads : List HeadSemantics := []
+
+/-- RUBI 3.1.3 #9 -/
+def rubi03_01_03Rule012LinearInLogOfXPowerOverQuadraticBinomialToThreeHalvesReduction : CalculusRule where
+  id := "integration.rubi03_01_03Rule012LinearInLogOfXPowerOverQuadraticBinomialToThreeHalvesReduction"; legacyId := some "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:9"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.pow (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.app2 .mul (.int 3) (.pow (.int 2) (.int (-1))))) (.int (-1))))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.var "x") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))))) (.pow (.app2 .mul (.var "d") (.app2 .root (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.int 2))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "n")) (.pow (.var "d") (.int (-1)))) (.var "I1")))
+  integrals := [("I1", (.app2 .mul (.int 1) (.pow (.app2 .root (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1)))))]
+  independent := ["a", "b", "c", "n", "d", "e"]
+  conditions := [.ne (.var "b") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0),
+    .ne (.var "d") (.int 0),
+    .ne (.var "e") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
+  priority := 203459
+  description := "RUBI 3.1.3 #9"
+  provenance := Toolkit.provenanceFromIntegrationRulesAndRubi "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:9" "3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p.m#9"
+
+/-- The heads `rubi03_01_03Rule012LinearInLogOfXPowerOverQuadraticBinomialToThreeHalvesReduction` uses, with their registered meanings. -/
+noncomputable def rubi03_01_03Rule012LinearInLogOfXPowerOverQuadraticBinomialToThreeHalvesReduction.heads : List HeadSemantics := []
+
+/-- RUBI 3.1.3 #11 -/
+def rubi03_01_03Rule015LinearInLogOfXPowerOverSqrtQuadraticBinomialReduction : CalculusRule where
+  id := "integration.rubi03_01_03Rule015LinearInLogOfXPowerOverSqrtQuadraticBinomialReduction"; legacyId := some "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:11"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.pow (.app2 .root (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1))))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.app1 .arcsinh (.app2 .mul (.app2 .mul (.app2 .root (.var "e") (.int 2)) (.var "x")) (.pow (.app2 .root (.var "d") (.int 2)) (.int (-1))))) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))))) (.pow (.app2 .root (.var "e") (.int 2)) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "n")) (.pow (.app2 .root (.var "e") (.int 2)) (.int (-1)))) (.var "I1")))
+  integrals := [("I1", (.app2 .mul (.app1 .arcsinh (.app2 .mul (.app2 .mul (.app2 .root (.var "e") (.int 2)) (.var "x")) (.pow (.app2 .root (.var "d") (.int 2)) (.int (-1))))) (.pow (.var "x") (.int (-1)))))]
+  independent := ["a", "b", "c", "n", "d", "e"]
+  conditions := [.gt (.var "d") (.int 0),
+    .defined (.app2 .root (.var "e") (.int 2)),
+    .ne (.var "e") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
+  priority := 203462
+  description := "RUBI 3.1.3 #11"
+  provenance := Toolkit.provenanceFromIntegrationRulesAndRubi "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:11" "3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p.m#11"
+
+/-- The heads `rubi03_01_03Rule015LinearInLogOfXPowerOverSqrtQuadraticBinomialReduction` uses, with their registered meanings. -/
+noncomputable def rubi03_01_03Rule015LinearInLogOfXPowerOverSqrtQuadraticBinomialReduction.heads : List HeadSemantics := []
+
+/-- RUBI 3.1.3 #12 -/
+def rubi03_01_03Rule016LinearInLogOfXPowerOverSqrtQuadraticBinomialReduction : CalculusRule where
+  id := "integration.rubi03_01_03Rule016LinearInLogOfXPowerOverSqrtQuadraticBinomialReduction"; legacyId := some "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:12"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.pow (.app2 .root (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1))))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.app1 .arcsin (.app2 .mul (.app2 .mul (.app2 .root (.app2 .mul (.int (-1)) (.var "e")) (.int 2)) (.var "x")) (.pow (.app2 .root (.var "d") (.int 2)) (.int (-1))))) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n"))))))) (.pow (.app2 .root (.app2 .mul (.int (-1)) (.var "e")) (.int 2)) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "n")) (.pow (.app2 .root (.app2 .mul (.int (-1)) (.var "e")) (.int 2)) (.int (-1)))) (.var "I1")))
+  integrals := [("I1", (.app2 .mul (.app1 .arcsin (.app2 .mul (.app2 .mul (.app2 .root (.app2 .mul (.int (-1)) (.var "e")) (.int 2)) (.var "x")) (.pow (.app2 .root (.var "d") (.int 2)) (.int (-1))))) (.pow (.var "x") (.int (-1)))))]
+  independent := ["a", "b", "c", "n", "d", "e"]
+  conditions := [.gt (.var "d") (.int 0),
+    .defined (.app2 .root (.app2 .mul (.int (-1)) (.var "e")) (.int 2)),
+    .ne (.var "e") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.var "n") (.int 0)]
+  offCutComplex := [(.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))]
+  priority := 203463
+  description := "RUBI 3.1.3 #12"
+  provenance := Toolkit.provenanceFromIntegrationRulesAndRubi "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:12" "3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p.m#12"
+
+/-- The heads `rubi03_01_03Rule016LinearInLogOfXPowerOverSqrtQuadraticBinomialReduction` uses, with their registered meanings. -/
+noncomputable def rubi03_01_03Rule016LinearInLogOfXPowerOverSqrtQuadraticBinomialReduction.heads : List HeadSemantics := []
+
+/-- RUBI 3.1.3 #15 -/
+def rubi03_01_03Rule021BinomialPowerTimesPowerOfLinearInLogOfXPowerUnevaluated : CalculusRule where
+  id := "integration.rubi03_01_03Rule021BinomialPowerTimesPowerOfLinearInLogOfXPowerUnevaluated"; legacyId := some "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:15"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "r")))) (.var "q")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p")))
+  result := (.var "I1")
+  integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "r")))) (.var "q")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p"))))]
+  independent := ["d", "e", "r", "q", "a", "b", "c", "n", "p"]
+  priority := 203468
+  description := "RUBI 3.1.3 #15"
+  provenance := Toolkit.provenanceFromIntegrationRulesAndRubi "rubi:3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p:15" "3 Logarithms/3.1.3 (d+e x^r)^q (a+b log(c x^n))^p.m#15"
+
+end
+
+end OSR.Rubi

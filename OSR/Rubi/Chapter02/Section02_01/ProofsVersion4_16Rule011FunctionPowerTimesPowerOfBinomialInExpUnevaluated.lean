@@ -1,0 +1,44 @@
+module
+
+public import OSR.Rubi.Chapter02.Section02_01.StatedUnreleasedRule014AndVersion4_16Rule011
+public import OSR.Toolkit.LinearCombination
+
+@[expose] public section
+noncomputable section
+
+/-! # Rubi section 2.1: proofs (core v2 layout, docs/core-v2.md) -/
+
+namespace OSR.Rubi
+
+end OSR.Rubi
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
+
+theorem rubi02_01Version4_16Rule011FunctionPowerTimesPowerOfBinomialInExpUnevaluated_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi02_01Version4_16Rule011FunctionPowerTimesPowerOfBinomialInExpUnevaluated.conditions rubi02_01Version4_16Rule011FunctionPowerTimesPowerOfBinomialInExpUnevaluated.body rubi02_01Version4_16Rule011FunctionPowerTimesPowerOfBinomialInExpUnevaluated.result rubi02_01Version4_16Rule011FunctionPowerTimesPowerOfBinomialInExpUnevaluated.integrals := by
+  refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
+  simp only [rubi02_01Version4_16Rule011FunctionPowerTimesPowerOfBinomialInExpUnevaluated, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers, DefinedWithPowers, evalArgumentsWithPowers,
+    DefinedArgumentsWithPowers, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, true_and, and_true, Bool.and_false, Bool.false_eq_true,
+    false_and, false_or, Int.cast_one, Int.cast_zero] at hc hF ⊢
+  generalize env "m" = m, env "a" = a, env "b" = b, env "F" = F, env "g" = g, env "v0" = v0,
+      env "v1" = v1, env "n" = n, env "p" = p at *
+  obtain ⟨⟨k1, rfl⟩, H1, H2, H3, H4, H5, H6, H7⟩ := hc
+  obtain ⟨⟨H8, H9⟩, ⟨H10, H11⟩, H12⟩ := hF
+  exact ⟨⟨H8, H9⟩, ⟨H10, H11⟩, H12⟩
+
+theorem rubi02_01Version4_16Rule011FunctionPowerTimesPowerOfBinomialInExpUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi02_01Version4_16Rule011FunctionPowerTimesPowerOfBinomialInExpUnevaluated.heads rubi02_01Version4_16Rule011FunctionPowerTimesPowerOfBinomialInExpUnevaluated .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi02_01Version4_16Rule011FunctionPowerTimesPowerOfBinomialInExpUnevaluated.heads], fun E _ => rubi02_01Version4_16Rule011FunctionPowerTimesPowerOfBinomialInExpUnevaluated_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
+
+theorem rubi02_01Version4_16Rule011FunctionPowerTimesPowerOfBinomialInExpUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_01Version4_16Rule011FunctionPowerTimesPowerOfBinomialInExpUnevaluated.heads rubi02_01Version4_16Rule011FunctionPowerTimesPowerOfBinomialInExpUnevaluated .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi02_01Version4_16Rule011FunctionPowerTimesPowerOfBinomialInExpUnevaluated.heads], fun E _ => rubi02_01Version4_16Rule011FunctionPowerTimesPowerOfBinomialInExpUnevaluated_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
+
+end
+
+end OSR.Rubi

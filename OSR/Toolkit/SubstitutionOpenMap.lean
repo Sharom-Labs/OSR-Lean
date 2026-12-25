@@ -14,20 +14,20 @@ namespace OSR.Toolkit
 
 section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
 /-- A rule `∫ F dx = c (∫ H dy)[y = g(x)]` for a function `y` with `y' ≠ 0`. -/
-theorem Laws.subst_openMap (L : Laws I P) (hM : OpenMaps 𝕜) {n : String} {cs : List Cond} {F G H g : Expr}
-    (h : ∀ env : String → 𝕜, Conds I P env cs → ∃ (y y' : 𝕜 → 𝕜) (c : 𝕜),
-      (∀ v, val I P (Function.update env "x" v) g = y v) ∧
-      ∀ v, Dom I P (Function.update env "x" v) F →
-        HasDerivAt y (y' v) v ∧ y' v ≠ 0 ∧ Dom I P (Function.update env "x" v) g ∧
-        Dom I P (Function.update env "x" (y v)) H ∧
-        val I P (Function.update env "x" v) F = c * (val I P (Function.update env "x" (y v)) H * y' v) ∧
-        ∀ z, Dom I P (Function.update (fun k => if k = n then z else env k) "x" v) G ∧
-          val I P (Function.update (fun k => if k = n then z else env k) "x" v) G = c * z) :
-    AntiderivSubstHoldsF I P "x" cs F G [(n, H)] [(n, g)] := by
-  refine L.subst_near fun env hc t hF => ?_
+theorem InterpretationLaws.substitution_holds_of_open_map (L : InterpretationLaws I P) (hM : NonzeroDerivativeMapsAreOpen 𝕜) {n : String} {cs : List Condition} {F G H g : Expr}
+    (h : ∀ env : String → 𝕜, AllConditionsHold I P env cs → ∃ (y y' : 𝕜 → 𝕜) (c : 𝕜),
+      (∀ v, exprValue I P (Function.update env "x" v) g = y v) ∧
+      ∀ v, TermIsDefined I P (Function.update env "x" v) F →
+        HasDerivAt y (y' v) v ∧ y' v ≠ 0 ∧ TermIsDefined I P (Function.update env "x" v) g ∧
+        TermIsDefined I P (Function.update env "x" (y v)) H ∧
+        exprValue I P (Function.update env "x" v) F = c * (exprValue I P (Function.update env "x" (y v)) H * y' v) ∧
+        ∀ z, TermIsDefined I P (Function.update (fun k => if k = n then z else env k) "x" v) G ∧
+          exprValue I P (Function.update (fun k => if k = n then z else env k) "x" v) G = c * z) :
+    SubstitutionHoldsForAllExponents I P "x" cs F G [(n, H)] [(n, g)] := by
+  refine L.substitution_holds_near_point fun env hc t hF => ?_
   obtain ⟨y, y', c, hy, h⟩ := h env hc
   have h1 := hF.mono h
   have h0 := h1.self_of_nhds

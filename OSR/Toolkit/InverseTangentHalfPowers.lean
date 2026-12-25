@@ -17,14 +17,14 @@ namespace OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
 /-- `(1/√z)^(2 q) = 1/z^q`. -/
-def HalfPowers {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : Interp 𝕜) (P : PowerExt I) : Prop :=
-  ∀ z q : 𝕜, RootOK I z → P.powDefined z q ∧ P.powDefined (I.root z 2)⁻¹ (2 * q) ∧
+def InverseRootPowerLaw {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : FieldInterpretation 𝕜) (P : PowerExtension I) : Prop :=
+  ∀ z q : 𝕜, SquareRootDefinedAndNonzero I z → P.powDefined z q ∧ P.powDefined (I.root z 2)⁻¹ (2 * q) ∧
     P.pow (I.root z 2)⁻¹ (2 * q) = (P.pow z q)⁻¹
 
-theorem HalfPowers.realWith (E : Ext ℝ) : HalfPowers (Interp.real.withExt E) (PowerExt.realWith E) := fun z q hz => by
-  have L := Laws.realWith E
-  have h0 : 0 < z := rootOK_real.1 hz
-  have h1 : (Interp.real.withExt E).root z 2 = z ^ (2⁻¹ : ℝ) := by rw [← L.pow_half z hz.2]; rfl
+theorem InverseRootPowerLaw.realWithHeads (E : HeadInterpretation ℝ) : InverseRootPowerLaw (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) := fun z q hz => by
+  have L := InterpretationLaws.realWithHeads E
+  have h0 : 0 < z := squareRootDefinedAndNonzero_real_iff_pos.1 hz
+  have h1 : (FieldInterpretation.real.withHeadInterpretation E).root z 2 = z ^ (2⁻¹ : ℝ) := by rw [← L.pow_half z hz.2]; rfl
   have h2 : 0 < (z ^ (2⁻¹ : ℝ))⁻¹ := inv_pos.2 (Real.rpow_pos_of_pos h0 _)
   refine ⟨.inl h0, .inl (h1 ▸ h2), ?_⟩
   rw [h1]
@@ -33,10 +33,10 @@ theorem HalfPowers.realWith (E : Ext ℝ) : HalfPowers (Interp.real.withExt E) (
   congr 2
   ring
 
-theorem HalfPowers.offLog (E : Ext ℂ) : HalfPowers (offLog E) (offLogPower E) := fun z q hz => by
-  have L := Laws.offLog E
-  have h0 : z ∈ Complex.slitPlane := (rootOK_complex (E := E)).1 hz
-  have h1 : (Toolkit.offLog E).root z 2 = Complex.exp (Complex.log z * 2⁻¹) := by
+theorem InverseRootPowerLaw.complex_away_from_log_cut (E : HeadInterpretation ℂ) : InverseRootPowerLaw (complexAwayFromLogCut E) (powerAwayFromLogCut E) := fun z q hz => by
+  have L := InterpretationLaws.complex_away_from_log_cut E
+  have h0 : z ∈ Complex.slitPlane := (squareRootDefinedAndNonzero_complex_iff_mem_slitPlane (E := E)).1 hz
+  have h1 : (complexAwayFromLogCut E).root z 2 = Complex.exp (Complex.log z * 2⁻¹) := by
     rw [← L.pow_half z hz.2]
     exact Complex.cpow_def_of_ne_zero hz.2 _
   have h3 : (Complex.log z * 2⁻¹).im = z.arg / 2 := by

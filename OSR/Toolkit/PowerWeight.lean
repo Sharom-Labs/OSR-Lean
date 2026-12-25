@@ -18,10 +18,10 @@ namespace OSR.FractionalPower
 
 open OSR OSR.Calculus Filter Topology
 
-variable {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} {x N : String} {cs : List Cond}
+variable {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} {x N : String} {cs : List Condition}
   {F H g κe : Expr}
 
-theorem eventually_const_of_deriv {κ : 𝕜 → 𝕜} {t : 𝕜} (h : ∀ᶠ v in 𝓝 t, HasDerivAt κ 0 v) :
+theorem eventually_const_of_hasDerivAt_zero {κ : 𝕜 → 𝕜} {t : 𝕜} (h : ∀ᶠ v in 𝓝 t, HasDerivAt κ 0 v) :
     ∀ᶠ v in 𝓝 t, κ v = κ t := by
   obtain ⟨r, hr, h⟩ := Metric.eventually_nhds_iff_ball.1 h
   filter_upwards [Metric.ball_mem_nhds t hr] with v hv
@@ -29,33 +29,33 @@ theorem eventually_const_of_deriv {κ : 𝕜 → 𝕜} {t : 𝕜} (h : ∀ᶠ v 
     (fun w hw => (h w hw).differentiableAt.differentiableWithinAt) (fun w hw => (h w hw).deriv) hv
     (Metric.mem_ball_self hr)
 
-/-- `antiderivSubstHoldsF_local` for a factor with derivative `0`. -/
-theorem antiderivSubstHoldsF_deriv (hN : N ≠ x)
-    (h : ∀ env : String → 𝕜, (∀ c ∈ cs, CondF I P env c) → ∃ κ y : 𝕜 → 𝕜, ∀ v : 𝕜,
-      DefinedF I P (Function.update env x v) F → HasDerivAt κ 0 v ∧
-        (DefinedF I P (Function.update env x v) g ∧ evalF I P (Function.update env x v) g = y v) ∧
-        (∀ E, Off env E x N → E x = v → DefinedF I P E κe ∧ evalF I P E κe = κ v) ∧
-        DefinedF I P (Function.update env x (y v)) H ∧
-        ∃ y', HasStrictDerivAt y y' v ∧ y' ≠ 0 ∧ evalF I P (Function.update env x v) F =
-          κ v * (evalF I P (Function.update env x (y v)) H * y')) :
-    AntiderivSubstHoldsF I P x cs F (.app2 .mul κe (.var N)) [(N, H)] [(N, g)] :=
-  antiderivSubstHoldsF_local hN fun env hc =>
+/-- `substitutionHoldsForAllExponents_of_locally_constant_factor` for a factor with derivative `0`. -/
+theorem substitutionHoldsForAllExponents_of_factor_derivative_zero (hN : N ≠ x)
+    (h : ∀ env : String → 𝕜, (∀ c ∈ cs, ConditionHoldsWithPowers I P env c) → ∃ κ y : 𝕜 → 𝕜, ∀ v : 𝕜,
+      DefinedWithPowers I P (Function.update env x v) F → HasDerivAt κ 0 v ∧
+        (DefinedWithPowers I P (Function.update env x v) g ∧ evalWithPowers I P (Function.update env x v) g = y v) ∧
+        (∀ E, AssignmentsAgreeExceptAt env E x N → E x = v → DefinedWithPowers I P E κe ∧ evalWithPowers I P E κe = κ v) ∧
+        DefinedWithPowers I P (Function.update env x (y v)) H ∧
+        ∃ y', HasStrictDerivAt y y' v ∧ y' ≠ 0 ∧ evalWithPowers I P (Function.update env x v) F =
+          κ v * (evalWithPowers I P (Function.update env x (y v)) H * y')) :
+    SubstitutionHoldsForAllExponents I P x cs F (.app2 .mul κe (.var N)) [(N, H)] [(N, g)] :=
+  substitutionHoldsForAllExponents_of_locally_constant_factor hN fun env hc =>
     let ⟨κ, y, h⟩ := h env hc
-    ⟨κ, y, fun _ hF => ⟨eventually_const_of_deriv (hF.mono fun v hv => (h v hv).1),
+    ⟨κ, y, fun _ hF => ⟨eventually_const_of_hasDerivAt_zero (hF.mono fun v hv => (h v hv).1),
       hF.mono fun v hv => (h v hv).2⟩⟩
 
 variable (I P) in
 /-- Powers of a base that has a logarithm. -/
-structure LogPower : Prop where
+structure LogarithmPower : Prop where
   defined : ∀ u q, I.lnDefined u → P.powDefined u q
   exp_ln : ∀ u q, I.lnDefined u → P.pow u q = I.exp (q * I.ln u)
 
-theorem LogPower.real : LogPower Interp.real PowerExt.real :=
+theorem LogarithmPower.real : LogarithmPower FieldInterpretation.real PowerExtension.real :=
   ⟨fun _ _ h => .inl h, fun _ _ h => by
     change _ ^ _ = Real.exp (_ * Real.log _)
     rw [Real.rpow_def_of_pos h, mul_comm]⟩
 
-variable (K : PowerCalc I P) (LC : LogCalc I) (LP : LogPower I P) (G : PowerAlg I P)
+variable (K : PowerDerivativeLaws I P) (LC : LogDerivativeLaws I) (LP : LogarithmPower I P) (G : PowerAlgebraLaws I P)
   {c n r C v : 𝕜} {M : 𝕜 → 𝕜}
   {env : String → 𝕜} {F₁ H₁ : Expr}
 include K
@@ -78,7 +78,7 @@ theorem hasStrictDerivAt_mul_pow (hv : P.powDefined v n) (c : 𝕜) :
 include LP G
 
 /-- `M / (C (c v ^ n) ^ r)` has derivative `0` if `M' = r n M / v`. -/
-theorem hasDerivAt_weight (hv : P.powDefined v n) (hw : I.lnDefined (c * P.pow v n))
+theorem hasDerivAt_weight_div_scaled_power_zero (hv : P.powDefined v n) (hw : I.lnDefined (c * P.pow v n))
     (hM : HasDerivAt M (r * n * v⁻¹ * M v) v) :
     HasDerivAt (fun w => M w * (C * P.pow (c * P.pow w n) r)⁻¹) 0 v := by
   have hw0 := K.ne_zero _ _ (LP.defined _ 0 hw)
@@ -110,58 +110,58 @@ abbrev inverseVar (n : String) : Expr := .pow (.var n) (.int (-1))
 variable {e₀ c₀ n₀ m₀ : String}
 
 omit LP G in
-theorem power_arg (hn : n₀ ≠ x) (hc : c₀ ≠ x) (ho : (Expr.app1 .ln (powerArg x c₀ n₀)).occurs F₁ = true)
-    (hF : DefinedF I P (Function.update env x v) F₁) :
+theorem pow_and_ln_defined_of_ln_occurs (hn : n₀ ≠ x) (hc : c₀ ≠ x) (ho : (Expr.app1 .ln (powerArg x c₀ n₀)).occurs F₁ = true)
+    (hF : DefinedWithPowers I P (Function.update env x v) F₁) :
     P.powDefined v (env n₀) ∧ I.lnDefined (env c₀ * P.pow v (env n₀)) := by
-  obtain ⟨⟨-, -, -, h⟩, h'⟩ := (definedF_of_occurs rfl F₁ ho).1 hF
-  simp only [evalF, Function.update_self, Function.update_of_ne hn, Function.update_of_ne hc] at h h'
+  obtain ⟨⟨-, -, -, h⟩, h'⟩ := (definedWithPowers_of_occurs rfl F₁ ho).1 hF
+  simp only [evalWithPowers, Function.update_self, Function.update_of_ne hn, Function.update_of_ne hc] at h h'
   refine ⟨?_, h'⟩
   rcases h with h | h
   · exact absurd h.1 (by simp [Expr.closed])
   · exact h
 
 omit LP G in
-theorem inv_term {A : String → 𝕜} {e : Expr} (hd : DefinedF I P A e) (h0 : evalF I P A e ≠ 0) :
-    DefinedF I P A (.pow e (.int (-1))) ∧ evalF I P A (.pow e (.int (-1))) = (evalF I P A e)⁻¹ := by
-  have h : evalF I P A (.int (-1)) = ((-1 : ℤ) : 𝕜) := rfl
+theorem inv_term {A : String → 𝕜} {e : Expr} (hd : DefinedWithPowers I P A e) (h0 : evalWithPowers I P A e ≠ 0) :
+    DefinedWithPowers I P A (.pow e (.int (-1))) ∧ evalWithPowers I P A (.pow e (.int (-1))) = (evalWithPowers I P A e)⁻¹ := by
+  have h : evalWithPowers I P A (.int (-1)) = ((-1 : ℤ) : 𝕜) := rfl
   refine ⟨⟨hd, trivial, .inr ?_⟩, ?_⟩
   · rw [h]
     exact K.int_defined _ _ h0
-  · rw [show evalF I P A (.pow e (.int (-1))) = P.pow (evalF I P A e) ((-1 : ℤ) : 𝕜) from rfl,
+  · rw [show evalWithPowers I P A (.pow e (.int (-1))) = P.pow (evalWithPowers I P A e) ((-1 : ℤ) : 𝕜) from rfl,
       K.pow_int, zpow_neg_one]
 
 omit G in
 /-- The factor `(C (c x ^ n) ^ r)⁻¹`. -/
-theorem weight_term {A : String → 𝕜} {Ce re : Expr} (hx : A x = v) (hc : A c₀ = c) (hn : A n₀ = n)
-    (hC : DefinedF I P A Ce ∧ evalF I P A Ce = C) (hC0 : C ≠ 0)
-    (hr : DefinedF I P A re ∧ evalF I P A re = r) (hv : P.powDefined v n)
+theorem evalWithPowers_inv_weight {A : String → 𝕜} {Ce re : Expr} (hx : A x = v) (hc : A c₀ = c) (hn : A n₀ = n)
+    (hC : DefinedWithPowers I P A Ce ∧ evalWithPowers I P A Ce = C) (hC0 : C ≠ 0)
+    (hr : DefinedWithPowers I P A re ∧ evalWithPowers I P A re = r) (hv : P.powDefined v n)
     (hw : I.lnDefined (c * P.pow v n)) (h0 : P.pow (c * P.pow v n) r ≠ 0) :
-    DefinedF I P A (.pow (.app2 .mul Ce (.pow (powerArg x c₀ n₀) re)) (.int (-1))) ∧
-      evalF I P A (.pow (.app2 .mul Ce (.pow (powerArg x c₀ n₀) re)) (.int (-1))) =
+    DefinedWithPowers I P A (.pow (.app2 .mul Ce (.pow (powerArg x c₀ n₀) re)) (.int (-1))) ∧
+      evalWithPowers I P A (.pow (.app2 .mul Ce (.pow (powerArg x c₀ n₀) re)) (.int (-1))) =
         (C * P.pow (c * P.pow v n) r)⁻¹ := by
-  have e₁ : evalF I P A (powerArg x c₀ n₀) = c * P.pow v n := by simp only [evalF, hx, hc, hn]
-  have e₂ : evalF I P A (.app2 .mul Ce (.pow (powerArg x c₀ n₀) re)) =
+  have e₁ : evalWithPowers I P A (powerArg x c₀ n₀) = c * P.pow v n := by simp only [evalWithPowers, hx, hc, hn]
+  have e₂ : evalWithPowers I P A (.app2 .mul Ce (.pow (powerArg x c₀ n₀) re)) =
       C * P.pow (c * P.pow v n) r := by
     rw [← hC.2, ← hr.2, ← e₁]; rfl
   have := inv_term K (A := A) (e := .app2 .mul Ce (.pow (powerArg x c₀ n₀) re))
-    ⟨hC.1, ⟨trivial, trivial, trivial, .inr (by simpa only [evalF, hx, hn] using hv)⟩, hr.1,
+    ⟨hC.1, ⟨trivial, trivial, trivial, .inr (by simpa only [evalWithPowers, hx, hn] using hv)⟩, hr.1,
       .inr (by rw [e₁, hr.2]; exact LP.defined _ _ hw)⟩ (e₂ ▸ mul_ne_zero hC0 h0)
   rwa [e₂] at this
 
 omit LP G in
 /-- `x ^ (r - 1)`. -/
-theorem lowered_term {A : String → 𝕜} {re : Expr} (hr : DefinedF I P A re ∧ evalF I P A re = r)
+theorem evalWithPowers_pow_sub_one {A : String → 𝕜} {re : Expr} (hr : DefinedWithPowers I P A re ∧ evalWithPowers I P A re = r)
     (hd : P.powDefined (A x) r) :
-    DefinedF I P A (.pow (.var x) (.app2 .add re (.app2 .mul (.int (-1)) (.int 1)))) ∧
-      evalF I P A (.pow (.var x) (.app2 .add re (.app2 .mul (.int (-1)) (.int 1)))) =
+    DefinedWithPowers I P A (.pow (.var x) (.app2 .add re (.app2 .mul (.int (-1)) (.int 1)))) ∧
+      evalWithPowers I P A (.pow (.var x) (.app2 .add re (.app2 .mul (.int (-1)) (.int 1)))) =
         P.pow (A x) r * (A x)⁻¹ := by
-  have h : evalF I P A (.app2 .add re (.app2 .mul (.int (-1)) (.int 1))) = r + ((-1 : ℤ) : 𝕜) := by
-    rw [show evalF I P A (.app2 .add re (.app2 .mul (.int (-1)) (.int 1))) =
-      evalF I P A re + ((-1 : ℤ) : 𝕜) * ((1 : ℤ) : 𝕜) from rfl, hr.2, Int.cast_one, mul_one]
+  have h : evalWithPowers I P A (.app2 .add re (.app2 .mul (.int (-1)) (.int 1))) = r + ((-1 : ℤ) : 𝕜) := by
+    rw [show evalWithPowers I P A (.app2 .add re (.app2 .mul (.int (-1)) (.int 1))) =
+      evalWithPowers I P A re + ((-1 : ℤ) : 𝕜) * ((1 : ℤ) : 𝕜) from rfl, hr.2, Int.cast_one, mul_one]
   refine ⟨⟨trivial, ⟨hr.1, trivial, trivial⟩, .inr ?_⟩, ?_⟩
   · rw [h]
     exact K.shift_defined _ _ _ hd
-  · rw [show ∀ u, evalF I P A (.pow (.var x) u) = P.pow (A x) (evalF I P A u) from fun _ => rfl, h,
+  · rw [show ∀ u, evalWithPowers I P A (.pow (.var x) u) = P.pow (A x) (evalWithPowers I P A u) from fun _ => rfl, h,
       K.pow_add_int _ _ _ (K.ne_zero _ _ hd), zpow_neg_one]
 
 variable {Me Ce re : Expr}
@@ -169,38 +169,38 @@ variable {Me Ce re : Expr}
 variable (I P) in
 /-- `F = M'(x) f` and `r n M / x = M'`, where the rule takes the factor `M / (C (c x ^ n) ^ r)`
 out. -/
-structure Weight (env : String → 𝕜) (x N c₀ n₀ : String) (F F₁ Me Ce re : Expr) (C r : 𝕜)
+structure LogarithmicWeightSubstitution (env : String → 𝕜) (x N c₀ n₀ : String) (F F₁ Me Ce re : Expr) (C r : 𝕜)
     (M : 𝕜 → 𝕜) : Prop where
   c_ne : env c₀ ≠ 0
   n_ne : env n₀ ≠ 0
   C_ne : C ≠ 0
-  coefficient : ∀ E, Off env E x N → DefinedF I P E Ce ∧ evalF I P E Ce = C
+  coefficient : ∀ E, AssignmentsAgreeExceptAt env E x N → DefinedWithPowers I P E Ce ∧ evalWithPowers I P E Ce = C
   exponent : ∀ E : String → 𝕜, (∀ m, m ≠ x → m ≠ N → E m = env m) →
-    DefinedF I P E re ∧ evalF I P E re = r
-  at_point : ∀ v, v ≠ 0 → DefinedF I P (Function.update env x v) F →
+    DefinedWithPowers I P E re ∧ evalWithPowers I P E re = r
+  at_point : ∀ v, v ≠ 0 → DefinedWithPowers I P (Function.update env x v) F →
     HasDerivAt M (r * env n₀ * v⁻¹ * M v) v ∧
-    (∀ E, Off env E x N → E x = v → DefinedF I P E Me ∧ evalF I P E Me = M v) ∧
-    evalF I P (Function.update env x v) F =
-      M v * (env n₀ * v⁻¹ * C⁻¹) * evalF I P (Function.update env x v) F₁
+    (∀ E, AssignmentsAgreeExceptAt env E x N → E x = v → DefinedWithPowers I P E Me ∧ evalWithPowers I P E Me = M v) ∧
+    evalWithPowers I P (Function.update env x v) F =
+      M v * (env n₀ * v⁻¹ * C⁻¹) * evalWithPowers I P (Function.update env x v) F₁
 
 /-- `y = c x ^ n` in an integrand that contains `ln (c x ^ n)`. -/
-theorem Weight.power (hN : N ≠ x) (hc : c₀ ≠ x) (hn : n₀ ≠ x) (hc' : c₀ ≠ N) (hn' : n₀ ≠ N)
-    (h : ∀ env : String → 𝕜, (∀ c ∈ cs, CondF I P env c) →
-      ∃ C r M, Weight I P env x N c₀ n₀ F F₁ Me Ce re C r M)
-    (hF₁ : ∀ A, DefinedF I P A F → DefinedF I P A F₁)
+theorem LogarithmicWeightSubstitution.power (hN : N ≠ x) (hc : c₀ ≠ x) (hn : n₀ ≠ x) (hc' : c₀ ≠ N) (hn' : n₀ ≠ N)
+    (h : ∀ env : String → 𝕜, (∀ c ∈ cs, ConditionHoldsWithPowers I P env c) →
+      ∃ C r M, LogarithmicWeightSubstitution I P env x N c₀ n₀ F F₁ Me Ce re C r M)
+    (hF₁ : ∀ A, DefinedWithPowers I P A F → DefinedWithPowers I P A F₁)
     (ho : (Expr.app1 .ln (powerArg x c₀ n₀)).occurs F₁ = true)
     (hA : ∀ A B : String → 𝕜, (∀ m, m ≠ x → B m = A m) →
-      Agree I P A B (.app1 .ln (powerArg x c₀ n₀)) (.app1 .ln (.var x)) → Agree I P A B F₁ H₁) :
-    AntiderivSubstHoldsF I P x cs F
+      EqualValues I P A B (.app1 .ln (powerArg x c₀ n₀)) (.app1 .ln (.var x)) → EqualValues I P A B F₁ H₁) :
+    SubstitutionHoldsForAllExponents I P x cs F
       (.app2 .mul (.app2 .mul Me (.pow (.app2 .mul Ce (.pow (powerArg x c₀ n₀) re)) (.int (-1))))
         (.var N))
       [(N, .app2 .mul (.pow (.var x) (.app2 .add re (.app2 .mul (.int (-1)) (.int 1)))) H₁)]
       [(N, powerArg x c₀ n₀)] := by
-  refine antiderivSubstHoldsF_deriv hN fun env hcs => ?_
+  refine substitutionHoldsForAllExponents_of_factor_derivative_zero hN fun env hcs => ?_
   obtain ⟨C, r, M, h⟩ := h env hcs
   refine ⟨fun w => M w * (C * P.pow (env c₀ * P.pow w (env n₀)) r)⁻¹,
     fun w => env c₀ * P.pow w (env n₀), fun v hF => ?_⟩
-  obtain ⟨hv, hw⟩ := power_arg K hn hc ho (hF₁ _ hF)
+  obtain ⟨hv, hw⟩ := pow_and_ln_defined_of_ln_occurs K hn hc ho (hF₁ _ hF)
   have hv0 := K.ne_zero _ _ hv
   have hd := LP.defined _ r hw
   have hW0 := K.ne_zero _ _ hd
@@ -208,18 +208,18 @@ theorem Weight.power (hN : N ≠ x) (hc : c₀ ≠ x) (hn : n₀ ≠ x) (hc' : c
   obtain ⟨hM, hMe, eF⟩ := h.at_point v hv0 hF
   obtain ⟨hH, eH⟩ := hA (Function.update env x v) (Function.update env x (env c₀ * P.pow v (env n₀)))
     (fun m h => by rw [Function.update_of_ne h, Function.update_of_ne h])
-    (fun _ => ⟨⟨trivial, by simpa only [evalF, Function.update_self] using hw⟩, by
-      simp only [evalF, Function.update_self, Function.update_of_ne hn, Function.update_of_ne hc]⟩)
+    (fun _ => ⟨⟨trivial, by simpa only [evalWithPowers, Function.update_self] using hw⟩, by
+      simp only [evalWithPowers, Function.update_self, Function.update_of_ne hn, Function.update_of_ne hc]⟩)
     (hF₁ _ hF)
-  have hp := lowered_term K (x := x) (A := Function.update env x (env c₀ * P.pow v (env n₀)))
+  have hp := evalWithPowers_pow_sub_one K (x := x) (A := Function.update env x (env c₀ * P.pow v (env n₀)))
     (h.exponent _ fun _ h _ => Function.update_of_ne h ..)
     (by rw [Function.update_self]; exact hd)
-  refine ⟨hasDerivAt_weight K LP G hv hw hM, ⟨⟨trivial, trivial, trivial, .inr ?_⟩, ?_⟩,
+  refine ⟨hasDerivAt_weight_div_scaled_power_zero K LP G hv hw hM, ⟨⟨trivial, trivial, trivial, .inr ?_⟩, ?_⟩,
     fun E hE hx => ?_, ⟨hp.1, hH⟩, _, hasStrictDerivAt_mul_pow K hv (env c₀),
     mul_ne_zero (mul_ne_zero h.n_ne hW0) (inv_ne_zero hv0), ?_⟩
-  · simpa only [evalF, Function.update_self, Function.update_of_ne hn] using hv
-  · simp only [evalF, Function.update_self, Function.update_of_ne hn, Function.update_of_ne hc]
-  · obtain ⟨d, e⟩ := weight_term K LP hx (hE _ hc hc') (hE _ hn hn') (h.coefficient E hE) h.C_ne
+  · simpa only [evalWithPowers, Function.update_self, Function.update_of_ne hn] using hv
+  · simp only [evalWithPowers, Function.update_self, Function.update_of_ne hn, Function.update_of_ne hc]
+  · obtain ⟨d, e⟩ := evalWithPowers_inv_weight K LP hx (hE _ hc hc') (hE _ hn hn') (h.coefficient E hE) h.C_ne
       (h.exponent E hE) hv hw hR
     obtain ⟨d', e'⟩ := hMe E hE hx
     exact ⟨⟨d', d⟩, congrArg₂ (· * ·) e' e⟩
@@ -233,36 +233,36 @@ theorem Weight.power (hN : N ≠ x) (hc : c₀ ≠ x) (hn : n₀ ≠ x) (hc' : c
 
 include LC in
 /-- `y = ln (c x ^ n)`; `Ee` is `exp (r y)`. -/
-theorem Weight.log {Ee : Expr} (hN : N ≠ x) (hc : c₀ ≠ x) (hn : n₀ ≠ x) (hc' : c₀ ≠ N)
+theorem LogarithmicWeightSubstitution.substitutionHoldsForAllExponents_log {Ee : Expr} (hN : N ≠ x) (hc : c₀ ≠ x) (hn : n₀ ≠ x) (hc' : c₀ ≠ N)
     (hn' : n₀ ≠ N)
-    (h : ∀ env : String → 𝕜, (∀ c ∈ cs, CondF I P env c) →
-      ∃ C r M, Weight I P env x N c₀ n₀ F F₁ Me Ce re C r M ∧
-        ∀ y, DefinedF I P (Function.update env x y) Ee ∧
-          evalF I P (Function.update env x y) Ee = I.exp (r * y))
-    (hF₁ : ∀ A, DefinedF I P A F → DefinedF I P A F₁)
+    (h : ∀ env : String → 𝕜, (∀ c ∈ cs, ConditionHoldsWithPowers I P env c) →
+      ∃ C r M, LogarithmicWeightSubstitution I P env x N c₀ n₀ F F₁ Me Ce re C r M ∧
+        ∀ y, DefinedWithPowers I P (Function.update env x y) Ee ∧
+          evalWithPowers I P (Function.update env x y) Ee = I.exp (r * y))
+    (hF₁ : ∀ A, DefinedWithPowers I P A F → DefinedWithPowers I P A F₁)
     (ho : (Expr.app1 .ln (powerArg x c₀ n₀)).occurs F₁ = true)
     (hA : ∀ A B : String → 𝕜, (∀ m, m ≠ x → B m = A m) →
-      Agree I P A B (.app1 .ln (powerArg x c₀ n₀)) (.var x) → Agree I P A B F₁ H₁) :
-    AntiderivSubstHoldsF I P x cs F
+      EqualValues I P A B (.app1 .ln (powerArg x c₀ n₀)) (.var x) → EqualValues I P A B F₁ H₁) :
+    SubstitutionHoldsForAllExponents I P x cs F
       (.app2 .mul (.app2 .mul Me (.pow (.app2 .mul Ce (.pow (powerArg x c₀ n₀) re)) (.int (-1))))
         (.var N))
       [(N, .app2 .mul Ee H₁)] [(N, .app1 .ln (powerArg x c₀ n₀))] := by
-  refine antiderivSubstHoldsF_deriv hN fun env hcs => ?_
+  refine substitutionHoldsForAllExponents_of_factor_derivative_zero hN fun env hcs => ?_
   obtain ⟨C, r, M, h, hEe⟩ := h env hcs
   refine ⟨fun w => M w * (C * P.pow (env c₀ * P.pow w (env n₀)) r)⁻¹,
     fun w => I.ln (env c₀ * P.pow w (env n₀)), fun v hF => ?_⟩
-  obtain ⟨hv, hw⟩ := power_arg K hn hc ho (hF₁ _ hF)
+  obtain ⟨hv, hw⟩ := pow_and_ln_defined_of_ln_occurs K hn hc ho (hF₁ _ hF)
   have hv0 := K.ne_zero _ _ hv
   have hd := LP.defined _ r hw
   have hW0 := K.ne_zero _ _ hd
   have hR := G.ne_zero _ _ hd
   obtain ⟨hM, hMe, eF⟩ := h.at_point v hv0 hF
-  have hD : DefinedF I P (Function.update env x v) (powerArg x c₀ n₀) :=
+  have hD : DefinedWithPowers I P (Function.update env x v) (powerArg x c₀ n₀) :=
     ⟨trivial, trivial, trivial, .inr (by
-      simpa only [evalF, Function.update_self, Function.update_of_ne hn] using hv)⟩
-  have eW : evalF I P (Function.update env x v) (powerArg x c₀ n₀) =
+      simpa only [evalWithPowers, Function.update_self, Function.update_of_ne hn] using hv)⟩
+  have eW : evalWithPowers I P (Function.update env x v) (powerArg x c₀ n₀) =
       env c₀ * P.pow v (env n₀) := by
-    simp only [evalF, Function.update_self, Function.update_of_ne hn, Function.update_of_ne hc]
+    simp only [evalWithPowers, Function.update_self, Function.update_of_ne hn, Function.update_of_ne hc]
   obtain ⟨hH, eH⟩ := hA (Function.update env x v)
     (Function.update env x (I.ln (env c₀ * P.pow v (env n₀))))
     (fun m h => by rw [Function.update_of_ne h, Function.update_of_ne h])
@@ -271,10 +271,10 @@ theorem Weight.log {Ee : Expr} (hN : N ≠ x) (hc : c₀ ≠ x) (hn : n₀ ≠ x
   have hl : HasStrictDerivAt I.ln (env c₀ * P.pow v (env n₀))⁻¹ (env c₀ * P.pow v (env n₀)) :=
     hasStrictDerivAt_of_hasDerivAt_of_continuousAt ((LC.nhds _ hw).mono LC.ln)
       (continuousAt_inv₀ hW0)
-  refine ⟨hasDerivAt_weight K LP G hv hw hM, ⟨⟨hD, eW ▸ hw⟩, congrArg I.ln eW⟩,
+  refine ⟨hasDerivAt_weight_div_scaled_power_zero K LP G hv hw hM, ⟨⟨hD, eW ▸ hw⟩, congrArg I.ln eW⟩,
     fun E hE hx => ?_, ⟨hE₁, hH⟩, _, hl.comp v (hasStrictDerivAt_mul_pow K hv (env c₀)),
     mul_ne_zero (inv_ne_zero hW0) (mul_ne_zero (mul_ne_zero h.n_ne hW0) (inv_ne_zero hv0)), ?_⟩
-  · obtain ⟨d, e⟩ := weight_term K LP hx (hE _ hc hc') (hE _ hn hn') (h.coefficient E hE) h.C_ne
+  · obtain ⟨d, e⟩ := evalWithPowers_inv_weight K LP hx (hE _ hc hc') (hE _ hn hn') (h.coefficient E hE) h.C_ne
       (h.exponent E hE) hv hw hR
     obtain ⟨d', e'⟩ := hMe E hE hx
     exact ⟨⟨d', d⟩, congrArg₂ (· * ·) e' e⟩
@@ -288,9 +288,9 @@ theorem Weight.log {Ee : Expr} (hN : N ≠ x) (hc : c₀ ≠ x) (hn : n₀ ≠ x
 
 omit LP G in
 /-- The weight `x`, with `r = 1 / n`. -/
-theorem Weight.one {env : String → 𝕜} (hc : env c₀ ≠ 0) (hn : env n₀ ≠ 0) (hn₁ : n₀ ≠ x)
+theorem LogarithmicWeightSubstitution.one {env : String → 𝕜} (hc : env c₀ ≠ 0) (hn : env n₀ ≠ 0) (hn₁ : n₀ ≠ x)
     (hn₂ : n₀ ≠ N) :
-    Weight I P env x N c₀ n₀ F₁ F₁ (.var x) (.var n₀) (.app2 .mul (.int 1) (inverseVar n₀))
+    LogarithmicWeightSubstitution I P env x N c₀ n₀ F₁ F₁ (.var x) (.var n₀) (.app2 .mul (.int 1) (inverseVar n₀))
       (env n₀) (env n₀)⁻¹ (fun w => w) where
   c_ne := hc
   n_ne := hn
@@ -306,9 +306,9 @@ theorem Weight.one {env : String → 𝕜} (hc : env c₀ ≠ 0) (hn : env n₀ 
 
 omit LP G in
 /-- The weight `(e x) ^ (m + 1)`, with `r = (m + 1) / n`. -/
-theorem Weight.pow {env : String → 𝕜} (he : env e₀ ≠ 0) (hc : env c₀ ≠ 0) (hn : env n₀ ≠ 0)
+theorem LogarithmicWeightSubstitution.pow {env : String → 𝕜} (he : env e₀ ≠ 0) (hc : env c₀ ≠ 0) (hn : env n₀ ≠ 0)
     (he₁ : e₀ ≠ x) (he₂ : e₀ ≠ N) (hm₁ : m₀ ≠ x) (hm₂ : m₀ ≠ N) (hn₁ : n₀ ≠ x) (hn₂ : n₀ ≠ N) :
-    Weight I P env x N c₀ n₀ (.app2 .mul (.pow (.app2 .mul (.var e₀) (.var x)) (.var m₀)) F₁) F₁
+    LogarithmicWeightSubstitution I P env x N c₀ n₀ (.app2 .mul (.pow (.app2 .mul (.var e₀) (.var x)) (.var m₀)) F₁) F₁
       (.pow (.app2 .mul (.var e₀) (.var x)) (.app2 .add (.var m₀) (.int 1)))
       (.app2 .mul (.var e₀) (.var n₀))
       (.app2 .mul (.app2 .add (.var m₀) (.int 1)) (inverseVar n₀))
@@ -327,7 +327,7 @@ theorem Weight.pow {env : String → 𝕜} (he : env e₀ ≠ 0) (hc : env c₀ 
     have hev : P.powDefined (env e₀ * v) (env m₀) := by
       obtain ⟨⟨-, -, h | h⟩, -⟩ := hF
       · exact absurd h.1 (by simp [Expr.closed])
-      · simpa only [evalF, Function.update_self, Function.update_of_ne he₁,
+      · simpa only [evalWithPowers, Function.update_self, Function.update_of_ne he₁,
           Function.update_of_ne hm₁] using h
     have hev' := K.shift_defined _ _ 1 hev
     have hp1 := K.pow_add_int (env e₀ * v) (env m₀) 1 (mul_ne_zero he hv0)
@@ -339,14 +339,14 @@ theorem Weight.pow {env : String → 𝕜} (he : env e₀ ≠ 0) (hc : env c₀ 
         rw [add_sub_cancel_right]
       simp only [h4, hp1, zpow_one]
       field_simp
-    · have e₃ : evalF I P E (.pow (.app2 .mul (.var e₀) (.var x)) (.app2 .add (.var m₀) (.int 1))) =
+    · have e₃ : evalWithPowers I P E (.pow (.app2 .mul (.var e₀) (.var x)) (.app2 .add (.var m₀) (.int 1))) =
           P.pow (env e₀ * v) (env m₀ + 1) := by
-        simp only [evalF, hE _ he₁ he₂, hE _ hm₁ hm₂, hx, Int.cast_one]
+        simp only [evalWithPowers, hE _ he₁ he₂, hE _ hm₁ hm₂, hx, Int.cast_one]
       refine ⟨⟨⟨trivial, trivial⟩, ⟨trivial, trivial⟩, .inr ?_⟩, e₃⟩
-      simpa only [evalF, hE _ he₁ he₂, hE _ hm₁ hm₂, hx, Int.cast_one] using hev'
-    · have e₃ : evalF I P (Function.update env x v)
+      simpa only [evalWithPowers, hE _ he₁ he₂, hE _ hm₁ hm₂, hx, Int.cast_one] using hev'
+    · have e₃ : evalWithPowers I P (Function.update env x v)
           (.pow (.app2 .mul (.var e₀) (.var x)) (.var m₀)) = P.pow (env e₀ * v) (env m₀) := by
-        simp only [evalF, Function.update_self, Function.update_of_ne he₁,
+        simp only [evalWithPowers, Function.update_self, Function.update_of_ne he₁,
           Function.update_of_ne hm₁]
       refine (congrArg (· * _) e₃).trans ?_
       simp only [hp1, zpow_one]

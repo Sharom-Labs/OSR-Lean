@@ -7,7 +7,7 @@ public import OSR.Toolkit.ExponentialBase
 /-!
 # Bases of exponents that are linear or quadratic in the variable
 
-For `Laws.reduction_exp`: where `F^(a + b x + c x²)` is defined around a point and the exponent is
+For `InterpretationLaws.reduction_holds_with_exponentials`: where `F^(a + b x + c x²)` is defined around a point and the exponent is
 not constant, `ln F` and all powers of `F` are defined.
 -/
 
@@ -15,9 +15,9 @@ namespace OSR.Toolkit
 
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
-theorem ExpBase.defined [CharZero 𝕜] (K : ExpBase I P) (F a b c t : 𝕜)
+theorem ExponentialBaseLaws.defined [CharZero 𝕜] (K : ExponentialBaseLaws I P) (F a b c t : 𝕜)
     (h : ∀ᶠ v in 𝓝 t, P.powDefined F (a + b * v + c * v ^ 2)) (hbc : b ≠ 0 ∨ c ≠ 0) :
     I.lnDefined F ∧ ∀ p, P.powDefined F p := by
   have d1 : ∀ v, HasDerivAt (fun v => a + b * v + c * v ^ 2) (b + 2 * c * v) v := fun v => by
@@ -30,10 +30,10 @@ theorem ExpBase.defined [CharZero 𝕜] (K : ExpBase I P) (F a b c t : 𝕜)
   · have hc : c ≠ 0 := by
       rintro rfl
       exact hbc.elim (fun hb => hb (by simpa using h0)) fun hc => hc rfl
-    obtain ⟨h1, h2⟩ := K.of_deriv_two (Eventually.of_forall d1) d2
+    obtain ⟨h1, h2⟩ := K.lnDefined_of_exponent_second_deriv_ne_zero (Eventually.of_forall d1) d2
       (mul_ne_zero two_ne_zero hc) h
     exact ⟨h1, fun p => (h2 p).1⟩
-  · obtain ⟨h1, h2⟩ := K.of_deriv (d1 t) h0 h
+  · obtain ⟨h1, h2⟩ := K.lnDefined_of_exponent_deriv_ne_zero (d1 t) h0 h
     exact ⟨h1, fun p => (h2 p).1⟩
 
 end OSR.Toolkit

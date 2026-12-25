@@ -43,7 +43,7 @@ theorem dslope_zero_eq {𝕜 : Type*} [NontriviallyNormedField 𝕜] (f : 𝕜 �
   rw [dslope_of_ne f hx, slope_def_field, sub_zero]
 
 /-- `log` and a slope integral: the derivative of `c + log z + ∫₀^z (f t - 1) / t dt`. -/
-theorem slope_log_deriv {𝕜 : Type*} [NontriviallyNormedField 𝕜] {f L G : 𝕜 → 𝕜} {x : 𝕜} (c : 𝕜)
+theorem hasDerivAt_log_add_slope_integral {𝕜 : Type*} [NontriviallyNormedField 𝕜] {f L G : 𝕜 → 𝕜} {x : 𝕜} (c : 𝕜)
     (hx : x ≠ 0) (h0 : f 0 = 1) (hL : HasDerivAt L x⁻¹ x) (hG : HasDerivAt G (dslope f 0 x) x) :
     HasDerivAt (fun y => c + L y + G y) (f x / x) x := by
   refine ((hL.const_add c).fun_add hG).congr_deriv ?_

@@ -15,9 +15,9 @@ namespace OSR.FractionalPower.RealRule
 
 open OSR OSR.Calculus Filter Topology
 
-theorem def_ln {A : String → ℝ} (a : Expr) :
-    DefinedF Interp.real PowerExt.real A (.app1 .ln a) ↔
-      DefinedF Interp.real PowerExt.real A a ∧ 0 < evalF Interp.real PowerExt.real A a := Iff.rfl
+theorem definedWithPowers_ln_iff {A : String → ℝ} (a : Expr) :
+    DefinedWithPowers FieldInterpretation.real PowerExtension.real A (.app1 .ln a) ↔
+      DefinedWithPowers FieldInterpretation.real PowerExtension.real A a ∧ 0 < evalWithPowers FieldInterpretation.real PowerExtension.real A a := Iff.rfl
 
 /-- `(1 / √u) ^ (2 (q + 1)) = 1 / (u ^ q u)`. -/
 theorem inv_sqrt_rpow {u : ℝ} (hu : 0 < u) (q : ℝ) :
@@ -36,7 +36,7 @@ theorem div_sqrt_rpow {w u v q : ℝ} (hv : 0 < v) (hw : w ≠ 0) (hu : w ^ 2 * 
   rw [zpow_ofNat, div_pow, Real.sq_sqrt hv.le, inv_pow, ← hu]
   field_simp
 
-theorem two_mul_int {q : ℝ} (hq : ∃ k : ℤ, q = k) : ∃ k : ℤ, 2 * (q + 1) = k :=
+theorem exists_int_two_mul_add_one {q : ℝ} (hq : ∃ k : ℤ, q = k) : ∃ k : ℤ, 2 * (q + 1) = k :=
   let ⟨k, h⟩ := hq; ⟨2 * (k + 1), by push_cast; rw [h]⟩
 
 end OSR.FractionalPower.RealRule

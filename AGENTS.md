@@ -2,7 +2,7 @@
 
 You are proving Rubi integration rules in Lean 4 for OSR-Lean, for a person
 who has claimed one **unit**: one file,
-`OSR/Rubi/C<chapter>/S<section>/Proofs<k>.lean`, holding up to 25 rules.
+`OSR/Rubi/Chapter<nn>/Section<nn_nn>/ProofsRules….lean`, holding up to 25 rules.
 Work only in that unit. This file is the order of work, the fast loop, and
 the hard rules. [CONTRIBUTING.md](CONTRIBUTING.md) is the reference (names,
 statement forms, a worked example).
@@ -27,7 +27,7 @@ what changed.
 Build your unit once, which also builds what it imports:
 
 ```bash
-LEAN_NUM_THREADS=2 nice -n 10 lake build OSR.Rubi.C1.S1_1_1_2.Proofs2
+LEAN_NUM_THREADS=2 nice -n 10 lake build OSR.Rubi.Chapter01.Section01_01_01_02.ProofsRules030To051AndVersion4_16Rules002To004
 ```
 
 Install the resident checker if it is not on `PATH`. It builds against Lean
@@ -43,8 +43,8 @@ export ANGREAL_CHECK=$(cd ../Angreal && pwd)/checker/.lake/build/bin/angreal-che
 
 - `generated/work/units/<unit>.md`, from `just work`, or the [work
   board](https://sharom-labs.github.io/OSR-Lean/work/). It lists each open
-  rule, easiest first, with its statement, what to prove (`Holds`, `HoldsF`,
-  or `HoldsX`), and the closest proved rule with that rule's theorem and
+  rule, easiest first, with its statement, what to prove (`Holds`, `HoldsForAllExponents`,
+  or `HoldsForIntegerExponentsWithHeads`), and the closest proved rule with that rule's theorem and
   module.
 - `data/layout-v2.tsv`: rule id → unit file, rule declaration, and the
   theorem names the exporter will look for. Use these names exactly: a
@@ -59,8 +59,8 @@ The resident checker keeps the imports loaded, but it re-elaborates the
 **whole file** you give it. Never iterate inside `Proofs<k>.lean`.
 
 ```bash
-just scratch integration.rubi_1_1_1_2_r5 real fractional   # writes .scratch/rule5_fractional_real.lean
-just check-file .scratch/rule5_fractional_real.lean --resident
+just scratch integration.rubi01_01_01_02Rule006TwoLinearPowersReduction real fractional   # writes .scratch/<rule>_holds_real.lean
+just check-file .scratch/<rule>_holds_real.lean --resident
 ```
 
 The scratch file has the unit's imports, the namespace, and the theorem with
@@ -94,7 +94,7 @@ The library builds with Lean's profiler on. To see what is slow in your
 unit, save the log of a build and list its slowest declarations:
 
 ```bash
-lake build OSR.Rubi.C1.S1_1_1_2.Proofs2 > build.log 2>&1
+lake build OSR.Rubi.Chapter01.Section01_01_01_02.ProofsRules030To051AndVersion4_16Rules002To004 > build.log 2>&1
 python3 scripts/build_profile.py build.log
 ```
 
@@ -111,9 +111,9 @@ contributors' open work:
 
 | File | Why not |
 |---|---|
-| `OSR/Rubi/C*/S*/Stated.lean`, `Stated2.lean` | generated rule data; every proofs module of the section imports it; editing a statement is forbidden anyway |
-| `OSR/Rubi/C*/S*/Lemmas.lean` | every proofs module of the section imports it, and other units' holders work against it |
-| core: `OSR/Core/`, `OSR/Expr.lean`, `OSR/Interp.lean`, `OSR/Rule.lean`, `OSR/Calculus.lean`, `OSR/Registry.lean`, `OSR/Semantics.lean`, … | the whole library (about 600 modules) rebuilds: hours |
+| `OSR/Rubi/Chapter*/Section*/Stated*.lean` | generated rule data; every proofs module of the section imports it; editing a statement is forbidden anyway |
+| `OSR/Rubi/Chapter*/Section*/Lemmas.lean` | every proofs module of the section imports it, and other units' holders work against it |
+| core: `OSR/Core/`, `OSR/Expr.lean`, `OSR/FieldInterpretation.lean`, `OSR/Rule.lean`, `OSR/Calculus.lean`, `OSR/Registry.lean`, `OSR/Semantics.lean`, … | the whole library (about 600 modules) rebuilds: hours |
 | `OSR/Heads/*.lean`, existing `OSR/Toolkit/*.lean` | every rule using that head or toolkit rebuilds; head meanings are reviewed separately |
 | `STATUS.md`, `site/`, `data/`, `generated/`, `justfile`, `scripts/`, `lakefile.toml`, `OSR.lean` | generated or maintainer-owned; the one exception is the row and the note of a [new variant](CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn) (step 4 there) |
 | another unit's `Proofs<k>.lean` | someone else holds it |
@@ -122,7 +122,7 @@ Where helpers go instead:
 
 - used only by your proofs: in your `Proofs<k>.lean`, as `private theorem`;
 - useful to other units: a **new** file
-  `OSR/Rubi/C<n>/S<section>/Lemmas/<Concept>.lean`, or
+  `OSR/Rubi/Chapter<nn>/Section<nn_nn>/Lemmas/<Concept>.lean`, or
   `OSR/Toolkit/<Concept>.lean` for something general. Import it from your
   unit. A new file rebuilds nothing else and conflicts with nobody.
   Look in [docs/shared-lemmas.md](docs/shared-lemmas.md) first, and import no
@@ -144,13 +144,13 @@ Where helpers go instead:
 
 1. Look the rule up in the work list: what to prove, and the closest proved
    rule.
-2. Read the rule's declaration in the unit's statement module (`Stated.lean` or
-   `Stated2.lean`; the unit imports it, and may have no proofs yet) and the closest proved
+2. Read the rule's declaration in the unit's statement module (`StatedRules….lean`;
+   the unit imports it, and may have no proofs yet) and the closest proved
    rule's proof.
 3. Run `just scratch <id> <real|complex> <v1|fractional|v2|v2fractional>`.
 4. Check, edit, and check again with `--resident` until it passes.
 5. If the rule looks false, try a witness. A counterexample is
-   `<rule>_counterexample_real` with a docstring naming the witness
+   `<rule>_not_holds_real` with a docstring naming the witness
    ([CONTRIBUTING.md](CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn)).
    If it looks false only in a degenerate case, also add a strengthened
    variant: its declaration in your unit, its row in `data/layout-v2.tsv`,
@@ -169,7 +169,7 @@ and report it. Never weaken or edit a statement to make it provable.
 ## 7. Definition of done, and the final command
 
 ```bash
-just check-file OSR/Rubi/C1/S1_1_1_2/Proofs2.lean --resident   # the whole unit, once
+just check-file OSR/Rubi/Chapter01/Section01_01_01_02/ProofsRules030To051AndVersion4_16Rules002To004.lean --resident   # the whole unit, once
 just scope <handle>                                             # only your unit and new lemma files changed
 just verify-changed                                             # build, scan, export audit
 ```
@@ -203,12 +203,12 @@ Done means all of the following:
 |---|---|---|
 | Iterating in the unit file | every check re-elaborates 25 proofs (6 to 7 s resident, 12 to 140 s plain) | scratch file (step 3) |
 | Importing an aggregate module (`OSR.Integration`, `OSR.Generated.All`) | its closure is about 1,370 modules: every first build and import load takes minutes and gigabytes | import the exact modules you need: the unit's `Stated`, `Lemmas`, and the toolkits it uses |
-| `simp` with a large simp set on `eval`/`Defined` of a whole rule | one `simp` takes seconds to tens of seconds, or hits `maxHeartbeats` | `simp only [rule5, eval, Defined, Interp.real, …]` with the exact lemmas; unfold one layer with `show` first; `simp?` once in the scratch file, then paste its `simp only` |
+| `simp` with a large simp set on `eval`/`Defined` of a whole rule | one `simp` takes seconds to tens of seconds, or hits `maxHeartbeats` | `simp only [the rule, eval, Defined, FieldInterpretation.real, …]` with the exact lemmas; unfold one layer with `show` first; `simp?` once in the scratch file, then paste its `simp only` |
 | `field_simp` or `ring` on a big goal with many atoms | slow, or does not close | `generalize` the opaque parts (powers, logarithms) to variables first, as existing proofs do (`generalize P.pow t n = y at *`); then `field_simp`; finish with `linear_combination` |
 | `nlinarith` or `polyrith`-style searches | seconds to minutes, then failure | give the products as hints (`nlinarith [sq_nonneg (a - b), mul_pos ha hb]`), or prove the inequality as its own lemma |
 | `decide` on large terms (lists of conditions, big numbers) | timeouts or deep recursion | `simp` with the specific definitions, or `norm_num`; `native_decide` is forbidden |
 | `maxHeartbeats` timeout | `(deterministic) timeout` | find the slow tactic (`set_option profiler true` in the scratch file); split the proof into lemmas; never raise above 400000 |
-| One generic proof needed for ℝ and ℂ | the same proof written twice | prove once over a field with the toolkit structure (`PowerCalc`) and instantiate twice, as the proofs in `OSR/Rubi/C1/S1_1_1_1/` do |
+| One generic proof needed for ℝ and ℂ | the same proof written twice | prove once over a field with the toolkit structure (`PowerDerivativeLaws`) and instantiate twice, as the proofs in `OSR/Rubi/Chapter01/Section01_01_01_01/` do |
 | Rebuilding an imported module during the loop | the next resident check reloads imports (about 6 to 12 s) | finish the helpers first, build them once, then iterate on proofs |
 
 ## Hard rules
@@ -223,7 +223,7 @@ Done means all of the following:
   known to be true, not RUBI's tests, which often only choose between rules.
 - No vacuous proofs: a variant's conditions must be satisfiable, and a v1
   proof of a rule whose conditions allow no integer exponent proves nothing
-  (prove `HoldsF` instead).
+  (prove `HoldsForAllExponents` instead).
 - Statuses only move forward: unproved becomes proved or refuted, and
   "integer exponents only" becomes fully proved. Variants may be added.
 - Never state a rule by hand. An unsupported rule needs a head or generator

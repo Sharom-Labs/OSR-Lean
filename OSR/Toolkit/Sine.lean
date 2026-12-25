@@ -1,6 +1,6 @@
 module
 
-public import OSR.IntegrationNum1.Provenance
+public import OSR.Toolkit.RubiProvenance
 public import OSR.SymDeriv
 public import OSR.Toolkit.Statements
 import Mathlib.Analysis.Real.Pi.Bounds
@@ -11,6 +11,8 @@ import OSR.Rubi.Stated.Common
 import OSR.Toolkit.General
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.TrigonometricValues
+public import OSR.Toolkit.ExpressionAbbreviations
+public import OSR.Toolkit.RuleApplicability
 
 @[expose] public section
 noncomputable section
@@ -22,12 +24,12 @@ set_option linter.unreachableTactic false
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 
-namespace OSR.Trig4142
+namespace OSR.Toolkit
 
 section
 
 /-- Polynomial cancellation used when the first sine factor can vanish. -/
-theorem cosineWeight {a b S : ℝ} (m : ℤ) (ha : a^2-b^2=0) (hb : b ≠ 0) :
+theorem power_derivative_mul_one_sub_sq_eq_of_sq_eq_sq {a b S : ℝ} (m : ℤ) (ha : a^2-b^2=0) (hb : b ≠ 0) :
     (b*(m:ℝ)*(a+b*S)^(m-1))*(1-S^2) =
       (m:ℝ)*(a+b*S)^m*(a-b*S)/b := by
   apply (eq_div_iff hb).2
@@ -38,7 +40,7 @@ theorem cosineWeight {a b S : ℝ} (m : ℤ) (ha : a^2-b^2=0) (hb : b ≠ 0) :
     _ = _ := by rw [Toolkit.intCast_mul_zpow_sub_one_mul]
 
 /-- Derivative of cos(e+fx) · U^m · V^(n+1), with U and V affine in sin(e+fx). -/
-theorem primitive {a b c d e f t : ℝ} {m n : ℤ}
+theorem hasDerivAt_linear_in_sine_power_primitive {a b c d e f t : ℝ} {m n : ℤ}
     (hU : m < 0 → a+b*Real.sin (e+f*t) ≠ 0)
     (hV : n < 0 → c+d*Real.sin (e+f*t) ≠ 0) :
     let S := Real.sin (e+f*t)
@@ -59,7 +61,7 @@ theorem primitive {a b c d e f t : ℝ} {m n : ℤ}
   have hvn := (hasDerivAt_zpow (n+1) _ (by by_cases h : n<0 <;> grind)).comp t hv
   apply (hc.mul hum |>.mul hvn).congr_deriv
   simp only [Pi.mul_apply, Function.comp_apply, add_sub_cancel_right, Int.cast_add,
-    Int.cast_one, Toolkit.real_zpow_add_one_of hV]
+    Int.cast_one, real_zpow_add_one_of_neg_imp_ne_zero hV]
   have htrig := Real.sin_sq_add_cos_sq (e+f*t)
   generalize Real.sin (e+f*t) = S at htrig ⊢
   generalize Real.cos (e+f*t) = T at htrig ⊢
@@ -70,13 +72,13 @@ theorem primitive {a b c d e f t : ℝ} {m n : ℤ}
 
 end
 
-end OSR.Trig4142
+end OSR.Toolkit
 
 namespace OSR.TrigComplexPrimitive
 
 section
 
-theorem weightedPred (z : ℂ) (m : ℤ) :
+theorem intCast_mul_zpow_pred_mul_self (z : ℂ) (m : ℤ) :
     (m:ℂ)*z^(m-1)*z = m*z^m := by
   by_cases hz : z = 0
   · subst z
@@ -86,7 +88,7 @@ theorem weightedPred (z : ℂ) (m : ℤ) :
     linear_combination -(m:ℂ)*h
 
 /-- Polynomial cancellation used when the first sine factor can vanish. -/
-theorem cosineWeight {a b S : ℂ} (m : ℤ) (ha : a^2-b^2=0) (hb : b ≠ 0) :
+theorem mul_zpow_pred_mul_one_sub_sq_eq {a b S : ℂ} (m : ℤ) (ha : a^2-b^2=0) (hb : b ≠ 0) :
     (b*(m:ℂ)*(a+b*S)^(m-1))*(1-S^2) =
       (m:ℂ)*(a+b*S)^m*(a-b*S)/b := by
   apply (eq_div_iff hb).2
@@ -94,10 +96,10 @@ theorem cosineWeight {a b S : ℂ} (m : ℤ) (ha : a^2-b^2=0) (hb : b ≠ 0) :
   calc
     _ = ((m:ℂ)*(a+b*S)^(m-1)) * ((1-S^2)*b^2) := by ring
     _ = ((m:ℂ)*(a+b*S)^(m-1)*(a+b*S))*(a-b*S) := by rw [hf]; ring
-    _ = _ := by rw [weightedPred]
+    _ = _ := by rw [intCast_mul_zpow_pred_mul_self]
 
 /-- Derivative of cos(e+fx) · U^m · V^(n+1), with U and V affine in sin(e+fx). -/
-theorem primitive {a b c d e f t : ℂ} {m n : ℤ}
+theorem hasDerivAt_cos_mul_sine_linear_powers {a b c d e f t : ℂ} {m n : ℤ}
     (hU : m < 0 → a+b*Complex.sin (e+f*t) ≠ 0)
     (hV : n < 0 → c+d*Complex.sin (e+f*t) ≠ 0) :
     let S := Complex.sin (e+f*t)
@@ -118,7 +120,7 @@ theorem primitive {a b c d e f t : ℂ} {m n : ℤ}
   have hvn := (hasDerivAt_zpow (n+1) _ (by by_cases h : n<0 <;> grind)).comp t hv
   apply (hc.mul hum |>.mul hvn).congr_deriv
   simp only [Pi.mul_apply, Function.comp_apply, add_sub_cancel_right, Int.cast_add,
-    Int.cast_one, Toolkit.complex_zpow_add_one_of hV]
+    Int.cast_one, Toolkit.complex_zpow_add_one_of_neg_imp_ne_zero hV]
   have htrig := Complex.sin_sq_add_cos_sq (e+f*t)
   generalize Complex.sin (e+f*t) = S at htrig ⊢
   generalize Complex.cos (e+f*t) = T at htrig ⊢
@@ -137,10 +139,10 @@ section
 open OSR OSR.Calculus Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 
-/-- `binom_core` with `x^(-n)` written `(x^n)⁻¹`, as `simp` leaves it. -/
-theorem binom_core_inv (w a b : 𝕜) (n p : ℤ) (hw : w ≠ 0) :
+/-- `zpow_mul_add_mul_zpow_neg_zpow` with `x^(-n)` written `(x^n)⁻¹`, as `simp` leaves it. -/
+theorem zpow_mul_binomial_inv_zpow_eq (w a b : 𝕜) (n p : ℤ) (hw : w ≠ 0) :
     w ^ (n * p) * (b + a * (w ^ n)⁻¹) ^ p = (a + b * w ^ n) ^ p := by
-  simpa using binom_core w a b n p hw
+  simpa using zpow_mul_add_mul_zpow_neg_zpow w a b n p hw
 
 end
 
@@ -156,8 +158,8 @@ section
 open OSR OSR.Calculus
 
 /-- Rubi 4.17.3.0, section 4.1.1.1, source ordinal 10. -/
-def r4111c10 : CRule where
-  id := "integration.release4173_4_1_1_1_r10"
+def _root_.OSR.Rubi.rubi04_01_01_01Rule010SinPowerRewritingCopy : CalculusRule where
+  id := "integration.rubi04_01_01_01Rule010SinPowerRewriting"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:4 Trig functions/4.1 Sine/4.1.1.1 (a+b sin)^n.m:10"
   shape := .antiderivRec
   x := "x"
@@ -176,44 +178,44 @@ end
 
 end OSR.Toolkit
 
-namespace OSR.Trig4Proofs
+namespace OSR.Toolkit
 
 section
 open OSR
 
-theorem consecutive_mul {K : Type*} [Field K] (x : K) (k : ℤ) :
+theorem zpow_succ_mul_self_eq {K : Type*} [Field K] (x : K) (k : ℤ) :
     x^(k+1) * x = x^k*x*x := by
   by_cases hx : x = 0
   · simp [hx]
-  · rw [consecutive x k (Or.inl hx)]
+  · rw [zpow_succ_eq_zpow_mul_self x k (Or.inl hx)]
 
 end
 
-end OSR.Trig4Proofs
+end OSR.Toolkit
 
-namespace OSR.SymDeriv
+namespace OSR.SymbolicDerivative
 
 section
 open OSR OSR.Calculus Filter Topology
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜}
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜}
 
-theorem antiderivRec_open3 (C : Calc I) {cs : List Cond} (F E H₁ H₂ H₃ K₁ K₂ K₃ : Expr)
+theorem three_integral_reduction_holds_on_open (C : DerivativeLaws I) {cs : List Condition} (F E H₁ H₂ H₃ K₁ K₂ K₃ : Expr)
     (hE : ∀ h ∈ ["I1", "I2", "I3"], h ∉ E.varList)
     (hK₁ : "x" ∉ K₁.varList ∧ ∀ h ∈ ["I1", "I2", "I3"], h ∉ K₁.varList)
     (hK₂ : "x" ∉ K₂.varList ∧ ∀ h ∈ ["I1", "I2", "I3"], h ∉ K₂.varList)
     (hK₃ : "x" ∉ K₃.varList ∧ ∀ h ∈ ["I1", "I2", "I3"], h ∉ K₃.varList)
     (hobl : ∀ env : String → 𝕜, (∀ k ∈ cs, k.Holds I env) → ∀ t : 𝕜,
       (∀ᶠ v in 𝓝 t, Defined I (Function.update env "x" v) F) →
-      Defined I env K₁ ∧ Defined I env K₂ ∧ Defined I env K₃ ∧ Ok C "x" (Function.update env "x" t) E ∧
-      Defined I (Function.update env "x" t) E ∧ Ok C "x" (Function.update env "x" t) H₁ ∧
-      Defined I (Function.update env "x" t) H₁ ∧ Ok C "x" (Function.update env "x" t) H₂ ∧
-      Defined I (Function.update env "x" t) H₂ ∧ Ok C "x" (Function.update env "x" t) H₃ ∧
+      Defined I env K₁ ∧ Defined I env K₂ ∧ Defined I env K₃ ∧ IsDifferentiable C "x" (Function.update env "x" t) E ∧
+      Defined I (Function.update env "x" t) E ∧ IsDifferentiable C "x" (Function.update env "x" t) H₁ ∧
+      Defined I (Function.update env "x" t) H₁ ∧ IsDifferentiable C "x" (Function.update env "x" t) H₂ ∧
+      Defined I (Function.update env "x" t) H₂ ∧ IsDifferentiable C "x" (Function.update env "x" t) H₃ ∧
       Defined I (Function.update env "x" t) H₃ ∧
       eval I (Function.update env "x" t) F =
-        eval I (Function.update env "x" t) (d "x" E) +
+        eval I (Function.update env "x" t) (derivativeExpr "x" E) +
           eval I env K₁ * eval I (Function.update env "x" t) H₁ +
           eval I env K₂ * eval I (Function.update env "x" t) H₂ + eval I env K₃ * eval I (Function.update env "x" t) H₃) :
-    AntiderivRecHolds I "x" cs F
+    ReductionHolds I "x" cs F
       (.app2 .add (.app2 .add (.app2 .add E (.app2 .mul K₁ (.var "I1"))) (.app2 .mul K₂ (.var "I2"))) (.app2 .mul K₃ (.var "I3")))
       [("I1", H₁), ("I2", H₂), ("I3", H₃)] := by
   intro env hcs t hF
@@ -230,25 +232,25 @@ theorem antiderivRec_open3 (C : Calc I) {cs : List Cond} (F E H₁ H₂ H₃ K�
     have hΦ₃ : HasDerivAt (Φ "I3") (eval I (Function.update env "x" t) H₃) t := hΦ ("I3", H₃) (by simp)
     refine ⟨?_, ?_⟩
     · filter_upwards [eventually_defined C "x" env t E hokE hdE] with v hv
-      simp only [List.map_cons, List.map_nil, Defined, (eval_recEnv_free' hE env Φ v).2,
-        (eval_recEnv_const hK₁.1 hK₁.2 env Φ v).2, (eval_recEnv_const hK₂.1 hK₂.2 env Φ v).2, (eval_recEnv_const hK₃.1 hK₃.2 env Φ v).2,
+      simp only [List.map_cons, List.map_nil, Defined, (eval_assignmentWithIntegralValues_of_not_mem hE env Φ v).2,
+        (eval_assignmentWithIntegralValues_const hK₁.1 hK₁.2 env Φ v).2, (eval_assignmentWithIntegralValues_const hK₂.1 hK₂.2 env Φ v).2, (eval_assignmentWithIntegralValues_const hK₃.1 hK₃.2 env Φ v).2,
         hk₁, hk₂, hk₃, hv, true_and]
-    · have hfun : (fun v => eval I (recEnv env
+    · have hfun : (fun v => eval I (assignmentWithIntegralValues env
           (([("I1", H₁), ("I2", H₂), ("I3", H₃)] : List (String × Expr)).map (·.1)) Φ "x" v)
           (.app2 .add (.app2 .add (.app2 .add E (.app2 .mul K₁ (.var "I1"))) (.app2 .mul K₂ (.var "I2"))) (.app2 .mul K₃ (.var "I3")))) =
           fun v => eval I (Function.update env "x" v) E + eval I env K₁ * Φ "I1" v +
             eval I env K₂ * Φ "I2" v + eval I env K₃ * Φ "I3" v := by
         funext v
-        simp only [List.map_cons, List.map_nil, eval, (eval_recEnv_free' hE env Φ v).1,
-          (eval_recEnv_const hK₁.1 hK₁.2 env Φ v).1, (eval_recEnv_const hK₂.1 hK₂.2 env Φ v).1, (eval_recEnv_const hK₃.1 hK₃.2 env Φ v).1]
-        simp [recEnv]
+        simp only [List.map_cons, List.map_nil, eval, (eval_assignmentWithIntegralValues_of_not_mem hE env Φ v).1,
+          (eval_assignmentWithIntegralValues_const hK₁.1 hK₁.2 env Φ v).1, (eval_assignmentWithIntegralValues_const hK₂.1 hK₂.2 env Φ v).1, (eval_assignmentWithIntegralValues_const hK₃.1 hK₃.2 env Φ v).1]
+        simp [assignmentWithIntegralValues]
       rw [hfun, heq]
       exact (((hasStrictDerivAt_eval C "x" env t E hokE).hasDerivAt.add
         (hΦ₁.const_mul _)).add (hΦ₂.const_mul _)).add (hΦ₃.const_mul _)
 
 end
 
-end OSR.SymDeriv
+end OSR.SymbolicDerivative
 
 namespace OSR.Toolkit
 
@@ -256,7 +258,7 @@ section
 open OSR OSR.Calculus Filter Topology
 set_option maxErrors 400
 
-theorem sqrt_sin_one_ne : √(Real.sin 1) ≠ 0 :=
+theorem sqrt_sin_one_ne_zero : √(Real.sin 1) ≠ 0 :=
   (Real.sqrt_pos.mpr real_sin_one_pos).ne'
 
 end
@@ -264,8 +266,8 @@ end
 section
 open OSR OSR.Calculus Filter Topology
 
-def r152 : CRule where
-  id := "integration.release4173_4_1_2_1_r33"
+def _root_.OSR.Rubi.rubi04_01_02_01Rule033TwoPowersOfLinearInSinReductionCopy : CalculusRule where
+  id := "integration.rubi04_01_02_01Rule033TwoPowersOfLinearInSinReduction"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n.m:33"
   x := "x"
   shape := .antiderivRec
@@ -278,8 +280,8 @@ def r152 : CRule where
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n.m#33", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def r153 : CRule where
-  id := "integration.release4173_4_1_2_1_r35"
+def _root_.OSR.Rubi.rubi04_01_02_01Rule035PowerOfLinearInSinOverLinearInSinReductionCopy : CalculusRule where
+  id := "integration.rubi04_01_02_01Rule035PowerOfLinearInSinOverLinearInSinReduction"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n.m:35"
   x := "x"
   shape := .antiderivRec
@@ -292,8 +294,8 @@ def r153 : CRule where
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n.m#35", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def r159 : CRule where
-  id := "integration.release4173_4_1_2_1_r92"
+def _root_.OSR.Rubi.rubi04_01_02_01Rule092TwoPowersOfLinearInSinExpansionCopy : CalculusRule where
+  id := "integration.rubi04_01_02_01Rule092TwoPowersOfLinearInSinExpansion"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n.m:92"
   x := "x"
   shape := .antiderivRec
@@ -306,8 +308,8 @@ def r159 : CRule where
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n.m#92", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def r174 : CRule where
-  id := "integration.release4173_4_1_3_1_r13"
+def _root_.OSR.Rubi.rubi04_01_03_01Rule013TwoPowersOfLinearInSinTimesLinearInSinReductionCopy : CalculusRule where
+  id := "integration.rubi04_01_03_01Rule013TwoPowersOfLinearInSinTimesLinearInSinReduction"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:4 Trig functions/4.1 Sine/4.1.3.1 (a+b sin)^m (c+d sin)^n (A+B sin).m:13"
   x := "x"
   shape := .antiderivRec
@@ -320,8 +322,8 @@ def r174 : CRule where
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "4 Trig functions/4.1 Sine/4.1.3.1 (a+b sin)^m (c+d sin)^n (A+B sin).m#13", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def r175 : CRule where
-  id := "integration.release4173_4_1_3_1_r41"
+def _root_.OSR.Rubi.rubi04_01_03_01Rule041LinearInSinOverTwoSqrtsOfLinearInSinExpansionCopy : CalculusRule where
+  id := "integration.rubi04_01_03_01Rule041LinearInSinOverTwoSqrtsOfLinearInSinExpansion"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:4 Trig functions/4.1 Sine/4.1.3.1 (a+b sin)^m (c+d sin)^n (A+B sin).m:41"
   x := "x"
   shape := .antiderivRec
@@ -334,8 +336,8 @@ def r175 : CRule where
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "4 Trig functions/4.1 Sine/4.1.3.1 (a+b sin)^m (c+d sin)^n (A+B sin).m#41", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def r176 : CRule where
-  id := "integration.release4173_4_1_4_2_r31"
+def _root_.OSR.Rubi.rubi04_01_04_02Rule031QuadraticInSinOverProductOfSqrtOfLinearInSinAndLinearInSinExpansionCopy : CalculusRule where
+  id := "integration.rubi04_01_04_02Rule031QuadraticInSinOverProductOfSqrtOfLinearInSinAndLinearInSinExpansion"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:4 Trig functions/4.1 Sine/4.1.4.2 (a+b sin)^m (c+d sin)^n (A+B sin+C sin^2).m:31"
   x := "x"
   shape := .antiderivRec
@@ -348,8 +350,8 @@ def r176 : CRule where
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "4 Trig functions/4.1 Sine/4.1.4.2 (a+b sin)^m (c+d sin)^n (A+B sin+C sin^2).m#31", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def r180 : CRule where
-  id := "integration.release4173_4_1_5_r31"
+def _root_.OSR.Rubi.rubi04_01_05Rule031OneOverProductOfSinAndLinearInCosAndSinExpansionCopy : CalculusRule where
+  id := "integration.rubi04_01_05Rule031OneOverProductOfSinAndLinearInCosAndSinExpansion"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:4 Trig functions/4.1 Sine/4.1.5 trig^m (a cos+b sin)^n.m:31"
   x := "x"
   shape := .antiderivRec
@@ -362,8 +364,8 @@ def r180 : CRule where
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "4 Trig functions/4.1 Sine/4.1.5 trig^m (a cos+b sin)^n.m#31", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def r181 : CRule where
-  id := "integration.release4173_4_1_5_r38"
+def _root_.OSR.Rubi.rubi04_01_05Rule038CosPowerTimesPowerOfLinearInCosAndSinExpansionCopy : CalculusRule where
+  id := "integration.rubi04_01_05Rule038CosPowerTimesPowerOfLinearInCosAndSinExpansion"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:4 Trig functions/4.1 Sine/4.1.5 trig^m (a cos+b sin)^n.m:38"
   x := "x"
   shape := .antiderivRec
@@ -376,8 +378,8 @@ def r181 : CRule where
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "4 Trig functions/4.1 Sine/4.1.5 trig^m (a cos+b sin)^n.m#38", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def r198 : CRule where
-  id := "integration.release4173_4_1_13_r19"
+def _root_.OSR.Rubi.rubi04_01_13Rule019LinearPowerTimesSinOfQuadraticReductionCopy : CalculusRule where
+  id := "integration.rubi04_01_13Rule019LinearPowerTimesSinOfQuadraticReduction"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:4 Trig functions/4.1 Sine/4.1.13 (d+e x)^m sin(a+b x+c x^2)^n.m:19"
   x := "x"
   shape := .antiderivRec
@@ -402,21 +404,21 @@ end
 
 end OSR.Toolkit
 
-namespace OSR.FinalRadicalChart
+namespace OSR.Toolkit
 
 section
 open Filter Topology
 
-noncomputable def radicand (a b θ : ℝ) := a+b*Real.sin θ
+noncomputable def linearInSineValue (a b θ : ℝ) := a+b*Real.sin θ
 
-noncomputable def coordinate (a b θ : ℝ) := b*Real.cos θ*(Real.sqrt (radicand a b θ))⁻¹
+noncomputable def bTimesCosineOverSqrtOfLinearInSineValue (a b θ : ℝ) := b*Real.cos θ*(Real.sqrt (linearInSineValue a b θ))⁻¹
 
-theorem chart {a b e f t : ℝ} (hab : a^2=b^2) (hp : 0 < radicand a b (e+f*t)) :
+theorem hasDerivAt_cosine_over_sqrt_linear_in_sine {a b e f t : ℝ} (hab : a^2=b^2) (hp : 0 < linearInSineValue a b (e+f*t)) :
     let θ := e+f*t
-    coordinate a b θ ^ 2 = a-b*Real.sin θ ∧
-    HasDerivAt (fun x => coordinate a b (e+f*x)) (-(f*Real.sqrt (radicand a b θ)/2)) t := by
+    bTimesCosineOverSqrtOfLinearInSineValue a b θ ^ 2 = a-b*Real.sin θ ∧
+    HasDerivAt (fun x => bTimesCosineOverSqrtOfLinearInSineValue a b (e+f*x)) (-(f*Real.sqrt (linearInSineValue a b θ)/2)) t := by
   let θ := e+f*t
-  let S := Real.sqrt (radicand a b θ)
+  let S := Real.sqrt (linearInSineValue a b θ)
   have hS : S ≠ 0 := (Real.sqrt_pos.2 hp).ne'
   have sq : S^2 = a+b*Real.sin θ := Real.sq_sqrt hp.le
   have trig := Real.sin_sq_add_cos_sq θ
@@ -435,25 +437,25 @@ theorem chart {a b e f t : ℝ} (hab : a^2=b^2) (hp : 0 < radicand a b (e+f*t)) 
 
 end
 
-end OSR.FinalRadicalChart
+end OSR.Toolkit
 
 namespace OSR.Toolkit
 
 section
-open OSR OSR.Calculus OSR.FinalSubst Filter Topology
-open OSR.IntegrationNum1
+open OSR OSR.Calculus OSR.Toolkit Filter Topology
+open OSR.Toolkit
 open Lean.Parser.Tactic
 
-theorem proj (X C : ℝ) (hc : C≠0) (h : X^2+C^2=1) :
+theorem one_add_div_sq_eq_inv_sq (X C : ℝ) (hc : C≠0) (h : X^2+C^2=1) :
     1+(X/C)^2=(C^2)⁻¹ := by field_simp [hc]; linear_combination h
 
 end
 
 section
-open OSR OSR.Calculus OSR.FinalSubst OSR.IntegrationNum1 Filter Topology
+open OSR OSR.Calculus OSR.Toolkit Filter Topology
 open Lean.Parser.Tactic
 
-theorem anglePower {K : Type} [Field K] {S C : K} {m n j : ℤ} 
+theorem zpow_mul_div_zpow_eq_of_odd_sum {K : Type} [Field K] {S C : K} {m n j : ℤ} 
     (sm : m<0 → S≠0) (sn : n<0 → S/C≠0) (parity : m+n=2*j+1) :
     (j<0 → S ≠ 0) ∧ S^m*(S/C)^n = ((S^2)^j*(C^n)⁻¹)*S := by
   by_cases hS : S=0
@@ -478,14 +480,14 @@ end
 section
 open OSR OSR.Calculus Filter Topology
 
-theorem sin3_2 : Complex.sin (3/2) ≠ 0 := by
+theorem complex_sin_three_halves_ne_zero : Complex.sin (3/2) ≠ 0 := by
   have h : 0 < Real.sin (3/2) := Real.sin_pos_of_pos_of_lt_pi (by norm_num) (by linarith [Real.pi_gt_three])
   have e := Complex.ofReal_sin ((3/2):ℝ)
   norm_num only [Complex.ofReal_one, Complex.ofReal_ofNat, Complex.ofReal_div] at e
   rw [← e]
   exact_mod_cast h.ne'
 
-theorem cos3_2 : Complex.cos (3/2) ≠ 0 := by
+theorem complex_cos_three_halves_ne_zero : Complex.cos (3/2) ≠ 0 := by
   have h : 0 < Real.cos (3/2) := Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_gt_three], by linarith [Real.pi_gt_three]⟩
   have e := Complex.ofReal_cos ((3/2):ℝ)
   norm_num only [Complex.ofReal_one, Complex.ofReal_ofNat, Complex.ofReal_div] at e
@@ -496,38 +498,35 @@ end
 
 section
 open OSR OSR.Calculus Filter Topology
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜}
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜}
 
-def lp37Three_product (a b : Expr) := Expr.app2 .mul a b
 
-def sum (a b : Expr) := Expr.app2 .add a b
 
-def lp37Three_holes := ["osrIntegral1","osrIntegral2","osrIntegral3"]
+def threeIntegralNames := ["osrIntegral1","osrIntegral2","osrIntegral3"]
 
 end
 
 section
 open OSR OSR.Calculus Filter Topology
 
-noncomputable def lp37TrigSineChart_phase (env : String → ℝ) (w : ℝ) := env "e" + env "f"*w
 
 end
 
 section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
+open OSR OSR.Calculus OSR.SymbolicDerivative Filter Topology
 
-abbrev lp43ElementaryTriple_holes := ["I1","I2","I3"]
+abbrev threeShortIntegralNames := ["I1","I2","I3"]
 
-abbrev minusTerm (k : Expr) (h : String) := Expr.app2 .mul (.int (-1)) (.app2 .mul k (.var h))
+abbrev negativeMultipleOfIntegral (k : Expr) (h : String) := Expr.app2 .mul (.int (-1)) (.app2 .mul k (.var h))
 
-abbrev sum3 (A B C : Expr) :=
-  Expr.app2 .add (.app2 .add (.app2 .mul A (.var "I1")) (minusTerm B "I2")) (minusTerm C "I3")
+abbrev threeIntegralCombination (A B C : Expr) :=
+  Expr.app2 .add (.app2 .add (.app2 .mul A (.var "I1")) (negativeMultipleOfIntegral B "I2")) (negativeMultipleOfIntegral C "I3")
 
-theorem result3_defined (F G X Y Z : Expr) (cs : List Cond)
-    (h : AntiderivRecHolds Interp.real "x" cs F G [("I1",X),("I2",Y),("I3",Z)])
+theorem exists_three_integral_result_defined (F G X Y Z : Expr) (cs : List Condition)
+    (h : ReductionHolds FieldInterpretation.real "x" cs F G [("I1",X),("I2",Y),("I3",Z)])
     (env : String → ℝ) (gs : ∀ g ∈ cs, g.Holds .real env) (t : ℝ)
     (source : ∀ᶠ z in 𝓝 t, Defined .real (Function.update env "x" z) F) :
-    ∃ Φ, Defined .real (recEnv env lp43ElementaryTriple_holes Φ "x" t) G := by
+    ∃ Φ, Defined .real (assignmentWithIntegralValues env threeShortIntegralNames Φ "x" t) G := by
   let Φ : String → ℝ → ℝ := fun k x => eval .real (Function.update env "x" t)
     (if k="I1" then X else if k="I2" then Y else Z) * x
   refine ⟨Φ,((h env gs t source).2 Φ ?_).1.self_of_nhds⟩
@@ -562,11 +561,11 @@ end
 
 section
 open OSR OSR.Calculus OSR.IntegrationFindings
-open OSR.IntegrationNum1.Helpers (migrated)
+open OSR.Toolkit (provenanceFromIntegrationRulesAndRubi)
 
-/-- integration.rubi_4_1_1_2_r33 with non-degeneracy conditions (numerically checked) -/
-def rubi4112r33xNondeg : CRule where
-  id := "integration.rubi_4_1_1_2_r33_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.1.2 (g cos)^p (a+b sin)^m:33"
+/-- integration.rubi04_01_01_02Rule033CosPowerTimesPowerOfLinearInSinReduction with non-degeneracy conditions (numerically checked) -/
+def _root_.OSR.Rubi.rubi04_01_01_02Rule033CosPowerTimesPowerOfLinearInSinReductionNondegenerateCopy : CalculusRule where
+  id := "integration.rubi04_01_01_02Rule033CosPowerTimesPowerOfLinearInSinReductionNondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.1.2 (g cos)^p (a+b sin)^m:33"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .mul (.var "g") (.app1 .cos (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "p")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "m")))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "g") (.app1 .cos (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.app2 .add (.var "p") (.int 1))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.app2 .add (.var "m") (.int 1)))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.var "f") (.var "g")) (.app2 .add (.var "a") (.app2 .mul (.int (-1)) (.var "b")))) (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.var "a") (.pow (.app2 .mul (.pow (.var "g") (.int 2)) (.app2 .add (.var "a") (.app2 .mul (.int (-1)) (.var "b")))) (.int (-1)))) (.var "I1")))
@@ -578,11 +577,11 @@ def rubi4112r33xNondeg : CRule where
     .gt (.int 0) (.var "p")]
   priority := 13010
   description := "RUBI 4.1.1.2 #33"
-  provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.1.2 (g cos)^p (a+b sin)^m:33" "4 Trig functions/4.1 Sine/4.1.1.2 (g cos)^p (a+b sin)^m.m#33"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:4 Trig functions/4.1 Sine/4.1.1.2 (g cos)^p (a+b sin)^m:33" "4 Trig functions/4.1 Sine/4.1.1.2 (g cos)^p (a+b sin)^m.m#33"
 
-/-- integration.rubi_4_1_2_1_r40 with non-degeneracy conditions (numerically checked) -/
-def rubi4121r40Nondeg : CRule where
-  id := "integration.rubi_4_1_2_1_r40_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:40"
+/-- integration.rubi04_01_02_01Rule040SqrtOfLinearInSinOverLinearInSinSubstitution with non-degeneracy conditions (numerically checked) -/
+def _root_.OSR.Rubi.rubi04_01_02_01Rule040SqrtOfLinearInSinOverLinearInSinSubstitutionNondegenerateCopy : CalculusRule where
+  id := "integration.rubi04_01_02_01Rule040SqrtOfLinearInSinOverLinearInSinSubstitutionNondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:40"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.int 2)) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.int (-1))))
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.int (-2)) (.var "b")) (.pow (.var "f") (.int (-1)))) (.var "I1"))
@@ -595,11 +594,11 @@ def rubi4121r40Nondeg : CRule where
     .ne (.var "f") (.int 0)]
   priority := 19609
   description := "RUBI 4.1.2.1 #40"
-  provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:40" "4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n.m#40"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:40" "4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n.m#40"
 
-/-- integration.rubi_4_1_2_1_r42 with non-degeneracy conditions (numerically checked) -/
-def rubi4121r42Nondeg : CRule where
-  id := "integration.rubi_4_1_2_1_r42_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:42"
+/-- integration.rubi04_01_02_01Rule042SqrtOfLinearInSinOverSqrtOfLinearInSinSubstitution with non-degeneracy conditions (numerically checked) -/
+def _root_.OSR.Rubi.rubi04_01_02_01Rule042SqrtOfLinearInSinOverSqrtOfLinearInSinSubstitutionNondegenerateCopy : CalculusRule where
+  id := "integration.rubi04_01_02_01Rule042SqrtOfLinearInSinOverSqrtOfLinearInSinSubstitutionNondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:42"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.int 2)) (.pow (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.int 2)) (.int (-1))))
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.int (-2)) (.var "b")) (.pow (.var "f") (.int (-1)))) (.var "I1"))
@@ -612,11 +611,11 @@ def rubi4121r42Nondeg : CRule where
     .ne (.var "f") (.int 0)]
   priority := 19099
   description := "RUBI 4.1.2.1 #42"
-  provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:42" "4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n.m#42"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:42" "4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n.m#42"
 
-/-- integration.rubi_4_1_2_1_r90 with non-degeneracy conditions (numerically checked) -/
-def rubi4121r90Nondeg : CRule where
-  id := "integration.rubi_4_1_2_1_r90_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:90"
+/-- integration.rubi04_01_02_01Rule093SinPowerOverLinearInSinExpansionListCopy with non-degeneracy conditions (numerically checked) -/
+def _root_.OSR.Rubi.rubi04_01_02_01Rule093SinPowerOverLinearInSinExpansionListCopyNondegenerateCopy : CalculusRule where
+  id := "integration.rubi04_01_02_01Rule093SinPowerOverLinearInSinExpansionListCopyNondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:90"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .mul (.var "d") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "n")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.int (-1))))
   result := (.app2 .add (.app2 .mul (.var "a") (.var "I1")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "d") (.int (-1)))) (.var "I2")))
@@ -628,11 +627,11 @@ def rubi4121r90Nondeg : CRule where
     .or (.gt (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0)) (.eq (.var "a") (.int 0))]
   priority := 13111
   description := "RUBI 4.1.2.1 #90"
-  provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:90" "4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n.m#90"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:90" "4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n.m#90"
 
-/-- integration.rubi_4_1_2_2_r38 with non-degeneracy conditions (numerically checked) -/
-def rubi4122r38Nondeg : CRule where
-  id := "integration.rubi_4_1_2_2_r38_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n:38"
+/-- integration.rubi04_01_02_02Rule038CosPowerTimesSinSquaredTimesPowerOfLinearInSinReduction with non-degeneracy conditions (numerically checked) -/
+def _root_.OSR.Rubi.rubi04_01_02_02Rule038CosPowerTimesSinSquaredTimesPowerOfLinearInSinReductionNondegenerateCopy : CalculusRule where
+  id := "integration.rubi04_01_02_02Rule038CosPowerTimesSinSquaredTimesPowerOfLinearInSinReductionNondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n:38"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "g") (.app1 .cos (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "p")) (.pow (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))) (.int 2))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "m")))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.app2 .mul (.var "g") (.app1 .cos (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.app2 .add (.var "p") (.int 1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.app2 .add (.var "m") (.int 1)))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "b")) (.var "f")) (.var "g")) (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.var "a") (.pow (.app2 .mul (.int 2) (.pow (.var "g") (.int 2))) (.int (-1)))) (.var "I1")))
@@ -644,11 +643,11 @@ def rubi4122r38Nondeg : CRule where
     .ne (.var "m") (.int 0)]
   priority := 12802
   description := "RUBI 4.1.2.2 #38"
-  provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n:38" "4 Trig functions/4.1 Sine/4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n.m#38"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:4 Trig functions/4.1 Sine/4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n:38" "4 Trig functions/4.1 Sine/4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n.m#38"
 
-/-- integration.rubi_4_1_2_3_r8 with non-degeneracy conditions (numerically checked) -/
-def rubi4123r8Nondeg : CRule where
-  id := "integration.rubi_4_1_2_3_r8_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.2.3 (g sin)^p (a+b sin)^m (c+d sin)^n:8"
+/-- integration.rubi04_01_02_03Rule008SqrtOfLinearInSinOverProductOfSinAndLinearInSinExpansion with non-degeneracy conditions (numerically checked) -/
+def _root_.OSR.Rubi.rubi04_01_02_03Rule008SqrtOfLinearInSinOverProductOfSinAndLinearInSinExpansionNondegenerateCopy : CalculusRule where
+  id := "integration.rubi04_01_02_03Rule008SqrtOfLinearInSinOverProductOfSinAndLinearInSinExpansionNondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.2.3 (g sin)^p (a+b sin)^m (c+d sin)^n:8"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.int 2)) (.pow (.app2 .mul (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))) (.app2 .add (.var "c") (.app2 .mul (.var "d") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))))) (.int (-1))))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.var "a") (.pow (.var "c") (.int (-1)))) (.var "I1")) (.app2 .mul (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.pow (.var "c") (.int (-1)))) (.var "I2")))
@@ -661,11 +660,11 @@ def rubi4123r8Nondeg : CRule where
     .or (.ne (.var "f") (.int 0)) (.ne (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.var "e")))) (.int 0))]
   priority := 13796
   description := "RUBI 4.1.2.3 #8"
-  provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.2.3 (g sin)^p (a+b sin)^m (c+d sin)^n:8" "4 Trig functions/4.1 Sine/4.1.2.3 (g sin)^p (a+b sin)^m (c+d sin)^n.m#8"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:4 Trig functions/4.1 Sine/4.1.2.3 (g sin)^p (a+b sin)^m (c+d sin)^n:8" "4 Trig functions/4.1 Sine/4.1.2.3 (g sin)^p (a+b sin)^m (c+d sin)^n.m#8"
 
-/-- integration.rubi_4_1_3_1_r5 with non-degeneracy conditions (numerically checked) -/
-def rubi4131r5Nondeg : CRule where
-  id := "integration.rubi_4_1_3_1_r5_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.3.1 (a+b sin)^m (c+d sin)^n (A+B sin):5"
+/-- integration.rubi04_01_03_01Rule005TwoPowersOfLinearInSinTimesLinearInSinClosedForm with non-degeneracy conditions (numerically checked) -/
+def _root_.OSR.Rubi.rubi04_01_03_01Rule005TwoPowersOfLinearInSinTimesLinearInSinClosedFormNondegenerateCopy : CalculusRule where
+  id := "integration.rubi04_01_03_01Rule005TwoPowersOfLinearInSinTimesLinearInSinClosedFormNondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.3.1 (a+b sin)^m (c+d sin)^n (A+B sin):5"
   shape := .antideriv; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "m")) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "n"))) (.app2 .add (.var "A") (.app2 .mul (.var "B") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))))
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "B")) (.app1 .cos (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "m"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "n"))) (.pow (.app2 .mul (.var "f") (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 1))) (.int (-1))))
@@ -678,11 +677,11 @@ def rubi4131r5Nondeg : CRule where
     .ne (.var "b") (.int 0)]
   priority := 13113
   description := "RUBI 4.1.3.1 #5"
-  provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.3.1 (a+b sin)^m (c+d sin)^n (A+B sin):5" "4 Trig functions/4.1 Sine/4.1.3.1 (a+b sin)^m (c+d sin)^n (A+B sin).m#5"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:4 Trig functions/4.1 Sine/4.1.3.1 (a+b sin)^m (c+d sin)^n (A+B sin):5" "4 Trig functions/4.1 Sine/4.1.3.1 (a+b sin)^m (c+d sin)^n (A+B sin).m#5"
 
-/-- integration.rubi_4_1_5_r17 with non-degeneracy conditions (numerically checked) -/
-def rubi415r17Nondeg : CRule where
-  id := "integration.rubi_4_1_5_r17_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.5 trig^m (a cos+b sin)^n:17"
+/-- integration.rubi04_01_05Rule017SinPowerTimesPowerOfLinearInCosAndSinSubstitution with non-degeneracy conditions (numerically checked) -/
+def _root_.OSR.Rubi.rubi04_01_05Rule017SinPowerTimesPowerOfLinearInCosAndSinSubstitutionNondegenerateCopy : CalculusRule where
+  id := "integration.rubi04_01_05Rule017SinPowerTimesPowerOfLinearInCosAndSinSubstitutionNondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.5 trig^m (a cos+b sin)^n:17"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.pow (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "m")) (.pow (.app2 .add (.app2 .mul (.var "a") (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.var "n")))
   result := (.app2 .mul (.app2 .mul (.int 1) (.pow (.var "d") (.int (-1)))) (.var "I1"))
@@ -696,11 +695,11 @@ def rubi415r17Nondeg : CRule where
     .ne (.var "d") (.int 0)]
   priority := 19611
   description := "RUBI 4.1.5 #17"
-  provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.5 trig^m (a cos+b sin)^n:17" "4 Trig functions/4.1 Sine/4.1.5 trig^m (a cos+b sin)^n.m#17"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:4 Trig functions/4.1 Sine/4.1.5 trig^m (a cos+b sin)^n:17" "4 Trig functions/4.1 Sine/4.1.5 trig^m (a cos+b sin)^n.m#17"
 
-/-- integration.rubi_4_1_5_r18 with non-degeneracy conditions (numerically checked) -/
-def rubi415r18Nondeg : CRule where
-  id := "integration.rubi_4_1_5_r18_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.5 trig^m (a cos+b sin)^n:18"
+/-- integration.rubi04_01_05Rule018CosPowerTimesPowerOfLinearInCosAndSinSubstitution with non-degeneracy conditions (numerically checked) -/
+def _root_.OSR.Rubi.rubi04_01_05Rule018CosPowerTimesPowerOfLinearInCosAndSinSubstitutionNondegenerateCopy : CalculusRule where
+  id := "integration.rubi04_01_05Rule018CosPowerTimesPowerOfLinearInCosAndSinSubstitutionNondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.5 trig^m (a cos+b sin)^n:18"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.pow (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.var "m")) (.pow (.app2 .add (.app2 .mul (.var "a") (.app1 .cos (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))))) (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))))) (.var "n")))
   result := (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "d") (.int (-1)))) (.var "I1"))
@@ -714,44 +713,41 @@ def rubi415r18Nondeg : CRule where
     .ne (.var "d") (.int 0)]
   priority := 19355
   description := "RUBI 4.1.5 #18"
-  provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.5 trig^m (a cos+b sin)^n:18" "4 Trig functions/4.1 Sine/4.1.5 trig^m (a cos+b sin)^n.m#18"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:4 Trig functions/4.1 Sine/4.1.5 trig^m (a cos+b sin)^n:18" "4 Trig functions/4.1 Sine/4.1.5 trig^m (a cos+b sin)^n.m#18"
 
 end
 
 section
 open OSR OSR.Calculus Filter Topology
 
-abbrev _root_.OSR.Handoff.SourceLogProjection.Helpers.v (s : String) : Expr := .var s
 
-abbrev _root_.OSR.Handoff.SourceLogProjection.Helpers.mul (a b : Expr) : Expr := .app2 .mul a b
 
-abbrev _root_.OSR.Handoff.SourceLogProjection.Helpers.add (a b : Expr) : Expr := .app2 .add a b
 
 end
 
 end OSR.Toolkit
 
-namespace OSR.FinalRadicalChart
+namespace OSR.Toolkit
 
 section
 open Filter Topology
 
 /-- The two-root coordinate and the three residual denominators used by the sine rules. -/
-theorem double_chart {a b c d e f t : ℝ} (hab : a^2=b^2) (hbc : b*c-a*d≠0)
-    (hcd : c^2-d^2≠0) (hp : 0<radicand a b (e+f*t)) (hq : 0<radicand c d (e+f*t)) :
+theorem hasDerivAt_cosine_over_two_sqrts_linear_in_sine {a b c d e f t : ℝ} (hab : a^2=b^2) (hbc : b*c-a*d≠0)
+    (hcd : c^2-d^2≠0) (hp : 0<linearInSineValue a b (e+f*t)) (hq : 0<linearInSineValue c d (e+f*t)) :
     let θ := e+f*t
-    let S := Real.sqrt (radicand a b θ)
-    let T := Real.sqrt (radicand c d θ)
-    let U := coordinate a b θ * T⁻¹
+    let S := Real.sqrt (linearInSineValue a b θ)
+    let T := Real.sqrt (linearInSineValue c d θ)
+    let U := bTimesCosineOverSqrtOfLinearInSineValue a b θ * T⁻¹
     b ≠ 0 ∧ a ≠ 0 ∧ b*c+a*d ≠ 0 ∧
     (b+d*U^2)*T^2 = b*c+a*d ∧
     (2*b^2-(a*c-b*d)*U^2)*b*T^2 = a*S^2*(b*c+a*d) ∧
-    HasDerivAt (fun x => coordinate a b (e+f*x)*(Real.sqrt (radicand c d (e+f*x)))⁻¹)
+    HasDerivAt (fun x => bTimesCosineOverSqrtOfLinearInSineValue a b (e+f*x)*(Real.sqrt (linearInSineValue c d (e+f*x)))⁻¹)
       (-(f*S*(b*c+a*d)/(2*b*T^3))) t := by
   let θ := e+f*t
-  let S := Real.sqrt (radicand a b θ)
-  let T := Real.sqrt (radicand c d θ)
-  let V := coordinate a b θ
+  let S := Real.sqrt (linearInSineValue a b θ)
+  let T := Real.sqrt (linearInSineValue c d θ)
+  let V := bTimesCosineOverSqrtOfLinearInSineValue a b θ
   let U := V*T⁻¹
   have sn : S≠0 := (Real.sqrt_pos.mpr hp).ne'
   have tn : T≠0 := (Real.sqrt_pos.mpr hq).ne'
@@ -767,7 +763,7 @@ theorem double_chart {a b c d e f t : ℝ} (hab : a^2=b^2) (hbc : b*c-a*d≠0)
     apply hcd
     apply (mul_eq_zero.mp (show b^2*(c^2-d^2)=0 by
       linear_combination (b*c-a*d)*hz+d^2*hab)).resolve_left (pow_ne_zero _ bn)
-  obtain ⟨vv,dV⟩ := chart (f:=f) (t:=t) (e:=e) hab hp
+  obtain ⟨vv,dV⟩ := hasDerivAt_cosine_over_sqrt_linear_in_sine (f:=f) (t:=t) (e:=e) hab hp
   change V^2=a-b*Real.sin θ at vv
   change b≠0 ∧ a≠0 ∧ b*c+a*d≠0 ∧ (b+d*U^2)*T^2 = _ ∧
     (2*b^2-(a*c-b*d)*U^2)*b*T^2 = _ ∧ _
@@ -794,14 +790,14 @@ theorem double_chart {a b c d e f t : ℝ} (hab : a^2=b^2) (hbc : b*c-a*d≠0)
 
 end
 
-end OSR.FinalRadicalChart
+end OSR.Toolkit
 
 namespace OSR.Toolkit
 
 section
 open OSR OSR.Calculus Filter Topology
 
-def lp43ElementaryWitnesses_AdmitsNonzero (r : CRule) (env : String → ℝ) (t : ℝ) : Prop :=
+def RealRuleAppliesAtWithNonzeroIntegrand (r : CalculusRule) (env : String → ℝ) (t : ℝ) : Prop :=
   (∀ c ∈ r.conditions, c.Holds .real env) ∧ (∀ᶠ v in 𝓝 t, Defined .real (Function.update env "x" v) r.body) ∧
   eval .real (Function.update env "x" t) r.body ≠ 0
 
@@ -811,8 +807,8 @@ section
 open OSR OSR.Calculus OSR.IntegrationFindings OSR.Rubi.Stated.Common
 
 /-- RUBI 4.1.1.2 #24 -/
-def rubi4112r24 : CRule where
-  id := "integration.rubi_4_1_1_2_r24"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.1.2 (g cos)^p (a+b sin)^m:24"
+def _root_.OSR.Rubi.rubi04_01_01_02Rule024CosPowerTimesPowerOfLinearInSinReductionCopy : CalculusRule where
+  id := "integration.rubi04_01_01_02Rule024CosPowerTimesPowerOfLinearInSinReduction"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.1.2 (g cos)^p (a+b sin)^m:24"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .mul (.var "g") (.app1 .cos (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "p")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "m")))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.app2 .mul (.var "g") (.app1 .cos (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.app2 .add (.var "p") (.int 1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "m"))) (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.pow (.app2 .mul (.app2 .mul (.var "f") (.var "g")) (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.int 1) (.pow (.app2 .mul (.pow (.var "g") (.int 2)) (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.var "I1")))
@@ -826,23 +822,20 @@ def rubi4112r24 : CRule where
     .or (.int (.app2 .mul (.int 2) (.var "p"))) (.int (.var "m"))]
   priority := 203893
   description := "RUBI 4.1.1.2 #24"
-  provenance := migrated "rubi:4 Trig functions/4.1 Sine/4.1.1.2 (g cos)^p (a+b sin)^m:24" "4 Trig functions/4.1 Sine/4.1.1.2 (g cos)^p (a+b sin)^m.m#24"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:4 Trig functions/4.1 Sine/4.1.1.2 (g cos)^p (a+b sin)^m:24" "4 Trig functions/4.1 Sine/4.1.1.2 (g cos)^p (a+b sin)^m.m#24"
 
 end
 
 section
 open OSR OSR.Calculus Filter Topology
 
-def lp40ElementaryExamples_Admits {K : Type} [NontriviallyNormedField K] (I : Interp K) (r : CRule)
-    (env : String → K) (t : K) : Prop :=
-  (∀ c ∈ r.conditions, c.Holds I env) ∧ ∀ᶠ v in 𝓝 t, Defined I (Function.update env "x" v) r.body
 
 end
 
 section
 open OSR OSR.Calculus Filter Topology
 
-theorem residual_sum (a b g s c w:ℝ) (h:a^2-b^2≠0)
+theorem tan_sq_div_linear_sine_decomposition (a b g s c w:ℝ) (h:a^2-b^2≠0)
     (hs:s≠0) (hc:c≠0) (hv:a+b*s≠0) (circle:s^2+c^2=1) :
     a*(a^2-b^2)⁻¹*(w*(g*(s/c))*(g*(s/c))*(s^2)⁻¹) -
     b*g*(a^2-b^2)⁻¹*(w*(g*(s/c))*c⁻¹) -
@@ -852,8 +845,8 @@ theorem residual_sum (a b g s c w:ℝ) (h:a^2-b^2≠0)
   grobner
 
 /-- RUBI 4.1.2.1 #88 -/
-def rubi4121r88 : CRule where
-  id := "integration.rubi_4_1_2_1_r88"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:88"
+def _root_.OSR.Rubi.rubi04_01_02_01Rule091TwoPowersOfLinearInSinReductionCopy : CalculusRule where
+  id := "integration.rubi04_01_02_01Rule091TwoPowersOfLinearInSinReduction"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:88"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "m")) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "n")))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.app1 .cos (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "n"))) (.pow (.app2 .mul (.var "f") (.app2 .add (.var "m") (.var "n"))) (.int (-1)))) (.app2 .mul (.app2 .mul (.int 1) (.pow (.app2 .mul (.var "d") (.app2 .add (.var "m") (.var "n"))) (.int (-1)))) (.var "I1")))
@@ -869,11 +862,11 @@ def rubi4121r88 : CRule where
     .or (.int (.var "m")) (.int (.app2 .mul (.int 2) (.var "n")))]
   priority := 18609
   description := "RUBI 4.1.2.1 #88"
-  provenance := Statements.Helpers.integrationRec193_migrated "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:88" "4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n.m#88"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:88" "4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n.m#88"
 
 /-- RUBI 4.1.2.2 #3 -/
-def rubi4122r3 : CRule where
-  id := "integration.rubi_4_1_2_2_r3"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n:3"
+def _root_.OSR.Rubi.rubi04_01_02_02Rule003CosPowerTimesSinPowerOverLinearInSinExpansionListCopyCopy : CalculusRule where
+  id := "integration.rubi04_01_02_02Rule003CosPowerTimesSinPowerOverLinearInSinExpansionListCopy"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n:3"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app1 .cos (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))) (.var "p")) (.pow (.app2 .mul (.var "d") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "n"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.int (-1))))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.int 1) (.pow (.var "a") (.int (-1)))) (.var "I1")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.app2 .mul (.var "b") (.var "d")) (.int (-1)))) (.var "I2")))
@@ -889,11 +882,11 @@ def rubi4122r3 : CRule where
     .or (.or (.gt (.var "n") (.int 0)) (.gt (.app2 .add (.app2 .mul (.int 2) (.var "p")) (.app2 .mul (.int (-1)) (.int 3))) (.app2 .mul (.int (-1)) (.var "n")))) (.ge (.app2 .mul (.int (-1)) (.var "p")) (.var "n"))]
   priority := 18624
   description := "RUBI 4.1.2.2 #3"
-  provenance := Statements.Helpers.integrationRec193_migrated "rubi:4 Trig functions/4.1 Sine/4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n:3" "4 Trig functions/4.1 Sine/4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n.m#3"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:4 Trig functions/4.1 Sine/4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n:3" "4 Trig functions/4.1 Sine/4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n.m#3"
 
 /-- RUBI 4.1.12 #83 -/
-def rubi4112r83 : CRule where
-  id := "integration.rubi_4_1_12_r83"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:83"
+def _root_.OSR.Rubi.rubi04_01_12Rule095XPowerTimesPowerOfSinOfBinomialTimesCosOfBinomialReductionCopySecond : CalculusRule where
+  id := "integration.rubi04_01_12Rule095XPowerTimesPowerOfSinOfBinomialTimesCosOfBinomialReduction"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:83"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app1 .sin (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.var "p"))) (.app1 .cos (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.var "x") (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1))) (.pow (.app1 .sin (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.app2 .add (.var "p") (.int 1)))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.var "I1")))
@@ -903,11 +896,11 @@ def rubi4112r83 : CRule where
     .ne (.var "p") (.int (-1))]
   priority := 1070
   description := "RUBI 4.1.12 #83"
-  provenance := Statements.Helpers.integrationRec3_migrated "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:83" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#83"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:83" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#83"
 
 /-- RUBI 4.1.12 #84 -/
-def rubi4112r84 : CRule where
-  id := "integration.rubi_4_1_12_r84"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:84"
+def _root_.OSR.Rubi.rubi04_01_12Rule096XPowerTimesPowerOfCosOfBinomialTimesSinOfBinomialReductionCopy : CalculusRule where
+  id := "integration.rubi04_01_12Rule096XPowerTimesPowerOfCosOfBinomialTimesSinOfBinomialReduction"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:84"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app1 .cos (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.var "p"))) (.app1 .sin (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "x") (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1)))) (.pow (.app1 .cos (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.app2 .add (.var "p") (.int 1)))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1)) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.var "I1")))
@@ -917,10 +910,8 @@ def rubi4112r84 : CRule where
     .ne (.var "p") (.int (-1))]
   priority := 1080
   description := "RUBI 4.1.12 #84"
-  provenance := Statements.Helpers.integrationRec3_migrated "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:84" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#84"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p:84" "4 Trig functions/4.1 Sine/4.1.12 (e x)^m (a+b sin(c+d x^n))^p.m#84"
 
-def lp42ElementaryWitnesses_Admits (r : CRule) (env : String → ℝ) (t : ℝ) : Prop :=
-  (∀ c ∈ r.conditions, c.Holds .real env) ∧ ∀ᶠ v in 𝓝 t, Defined .real (Function.update env "x" v) r.body
 
 end
 
@@ -928,25 +919,25 @@ section
 open Calculus
 
 /-- RUBI 4.1.2.3, Statements.Helpers.integrationRecovered_source rule 21 (OSR legacy ID). -/
-def rubi_4_1_2_3_r21 : CRule where
-  id := "integration.source_4_1_2_3_r21"
+def _root_.OSR.Rubi.rubi04_01_02_03Rule021TwoSqrtsOfLinearInSinOverSinRewritingCopy : CalculusRule where
+  id := "integration.rubi04_01_02_03Rule021TwoSqrtsOfLinearInSinOverSinRewriting"
   legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.2.3 (g sin)^p (a+b sin)^m (c+d sin)^n:21"
   x := "x"
   shape := .antiderivRec
-  body := (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_root (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_v "a") (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_v "b") (.app1 .sin (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_v "e") (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_v "f") (Statements.Helpers.integrationRecovered_v "x")))))) (Statements.Helpers.integrationRecovered_z 2))
-    (Statements.Helpers.integrationRecovered_root (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_v "c") (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_v "d") (.app1 .sin (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_v "e") (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_v "f") (Statements.Helpers.integrationRecovered_v "x")))))) (Statements.Helpers.integrationRecovered_z 2))) (Statements.Helpers.integrationRecovered_pow (.app1
-    .sin (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_v "e") (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_v "f") (Statements.Helpers.integrationRecovered_v "x")))) (Statements.Helpers.integrationRecovered_z (-1))))
-  result := (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_root (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_v "a") (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_v "b") (.app1 .sin (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_v "e") (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_v "f") (Statements.Helpers.integrationRecovered_v "x"))))))
-    (Statements.Helpers.integrationRecovered_z 2)) (Statements.Helpers.integrationRecovered_root (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_v "c") (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_v "d") (.app1 .sin (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_v "e") (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_v "f") (Statements.Helpers.integrationRecovered_v "x")))))) (Statements.Helpers.integrationRecovered_z 2))) (Statements.Helpers.integrationRecovered_pow
-    (.app1 .cos (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_v "e") (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_v "f") (Statements.Helpers.integrationRecovered_v "x")))) (Statements.Helpers.integrationRecovered_z (-1)))) (Statements.Helpers.integrationRecovered_v "osrIntegral1"))
-  integrals := [("osrIntegral1", (.app1 .cot (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_v "e") (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_v "f") (Statements.Helpers.integrationRecovered_v "x")))))]
+  body := (productExpression (productExpression (rootExpression (sumExpression (variableExpression "a") (productExpression (variableExpression "b") (.app1 .sin (sumExpression (variableExpression "e") (productExpression (variableExpression "f") (variableExpression "x")))))) (integerExpression 2))
+    (rootExpression (sumExpression (variableExpression "c") (productExpression (variableExpression "d") (.app1 .sin (sumExpression (variableExpression "e") (productExpression (variableExpression "f") (variableExpression "x")))))) (integerExpression 2))) (powerExpression (.app1
+    .sin (sumExpression (variableExpression "e") (productExpression (variableExpression "f") (variableExpression "x")))) (integerExpression (-1))))
+  result := (productExpression (productExpression (productExpression (rootExpression (sumExpression (variableExpression "a") (productExpression (variableExpression "b") (.app1 .sin (sumExpression (variableExpression "e") (productExpression (variableExpression "f") (variableExpression "x"))))))
+    (integerExpression 2)) (rootExpression (sumExpression (variableExpression "c") (productExpression (variableExpression "d") (.app1 .sin (sumExpression (variableExpression "e") (productExpression (variableExpression "f") (variableExpression "x")))))) (integerExpression 2))) (powerExpression
+    (.app1 .cos (sumExpression (variableExpression "e") (productExpression (variableExpression "f") (variableExpression "x")))) (integerExpression (-1)))) (variableExpression "osrIntegral1"))
+  integrals := [("osrIntegral1", (.app1 .cot (sumExpression (variableExpression "e") (productExpression (variableExpression "f") (variableExpression "x")))))]
   independent := ["a", "b", "c", "d", "e", "f"]
-  conditions := [(.ne (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_v "b") (Statements.Helpers.integrationRecovered_v "c")) (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_z (-1)) (Statements.Helpers.integrationRecovered_v "a")) (Statements.Helpers.integrationRecovered_v "d"))) (Statements.Helpers.integrationRecovered_z 0)), (.eq (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_pow
-    (Statements.Helpers.integrationRecovered_v "a") (Statements.Helpers.integrationRecovered_z 2)) (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_z (-1)) (Statements.Helpers.integrationRecovered_pow (Statements.Helpers.integrationRecovered_v "b") (Statements.Helpers.integrationRecovered_z 2)))) (Statements.Helpers.integrationRecovered_z 0)), (.eq (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_pow (Statements.Helpers.integrationRecovered_v "c") (Statements.Helpers.integrationRecovered_z 2)) (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_z (-1))
-    (Statements.Helpers.integrationRecovered_pow (Statements.Helpers.integrationRecovered_v "d") (Statements.Helpers.integrationRecovered_z 2)))) (Statements.Helpers.integrationRecovered_z 0))]
+  conditions := [(.ne (sumExpression (productExpression (variableExpression "b") (variableExpression "c")) (productExpression (productExpression (integerExpression (-1)) (variableExpression "a")) (variableExpression "d"))) (integerExpression 0)), (.eq (sumExpression (powerExpression
+    (variableExpression "a") (integerExpression 2)) (productExpression (integerExpression (-1)) (powerExpression (variableExpression "b") (integerExpression 2)))) (integerExpression 0)), (.eq (sumExpression (powerExpression (variableExpression "c") (integerExpression 2)) (productExpression (integerExpression (-1))
+    (powerExpression (variableExpression "d") (integerExpression 2)))) (integerExpression 0))]
   priority := 103490
   description := "RUBI 4.1.2.3, source rule 21 (OSR legacy ID)"
-  provenance := Statements.Helpers.integrationRecovered_source "rubi:4 Trig functions/4.1 Sine/4.1.2.3 (g sin)^p (a+b sin)^m (c+d sin)^n:21"
+  provenance := provenanceFromRecoveredIntegrationRulesAndRubi "rubi:4 Trig functions/4.1 Sine/4.1.2.3 (g sin)^p (a+b sin)^m (c+d sin)^n:21"
     "4 Trig functions/4.1 Sine/4.1.2.3 (g sin)^p (a+b sin)^m (c+d sin)^n.m#21" "4.16.1"
 
 end
@@ -954,9 +945,7 @@ end
 section
 open OSR OSR.Calculus Filter Topology
 
-def _root_.OSR.Handoff.Lp37TrigSineStationary.Helpers.stationary : Cond := .eq (.var "f") (.int 0)
 
-def _root_.OSR.Handoff.Lp37TrigSineStationary.Helpers.regular : Cond := .ne (.app1 .cos (.var "e")) (.int 0)
 
 end
 

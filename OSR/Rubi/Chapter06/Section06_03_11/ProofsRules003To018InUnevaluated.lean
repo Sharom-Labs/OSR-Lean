@@ -1,0 +1,68 @@
+module
+
+public import OSR.Rubi.Chapter06.Section06_03_11.StatedRules003To018
+import OSR.Rubi.Stated.Common
+import OSR.Toolkit.SubstitutionRule
+
+@[expose] public section
+noncomputable section
+
+/-! # Rubi section 6.3.11: proofs (core v2 layout, docs/core-v2.md) -/
+
+namespace OSR.Rubi
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common Filter Topology
+
+theorem rubi06_03_11Rule003PowerOfLinearInTanhOfBinomialUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_03_11Rule003PowerOfLinearInTanhOfBinomialUnevaluated.heads rubi06_03_11Rule003PowerOfLinearInTanhOfBinomialUnevaluated .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi06_03_11Rule003PowerOfLinearInTanhOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+theorem rubi06_03_11Rule003PowerOfLinearInTanhOfBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_03_11Rule003PowerOfLinearInTanhOfBinomialUnevaluated.heads rubi06_03_11Rule003PowerOfLinearInTanhOfBinomialUnevaluated .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi06_03_11Rule003PowerOfLinearInTanhOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+theorem rubi06_03_11Rule004PowerOfLinearInCothOfBinomialUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_03_11Rule004PowerOfLinearInCothOfBinomialUnevaluated.heads rubi06_03_11Rule004PowerOfLinearInCothOfBinomialUnevaluated .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi06_03_11Rule004PowerOfLinearInCothOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+theorem rubi06_03_11Rule004PowerOfLinearInCothOfBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_03_11Rule004PowerOfLinearInCothOfBinomialUnevaluated.heads rubi06_03_11Rule004PowerOfLinearInCothOfBinomialUnevaluated .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi06_03_11Rule004PowerOfLinearInCothOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+theorem rubi06_03_11Rule007PowerOfLinearInTanhOfBinomialUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_03_11Rule007PowerOfLinearInTanhOfBinomialUnevaluated.heads rubi06_03_11Rule007PowerOfLinearInTanhOfBinomialUnevaluated .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi06_03_11Rule007PowerOfLinearInTanhOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+theorem rubi06_03_11Rule007PowerOfLinearInTanhOfBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_03_11Rule007PowerOfLinearInTanhOfBinomialUnevaluated.heads rubi06_03_11Rule007PowerOfLinearInTanhOfBinomialUnevaluated .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi06_03_11Rule007PowerOfLinearInTanhOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+theorem rubi06_03_11Rule008PowerOfLinearInCothOfBinomialUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_03_11Rule008PowerOfLinearInCothOfBinomialUnevaluated.heads rubi06_03_11Rule008PowerOfLinearInCothOfBinomialUnevaluated .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi06_03_11Rule008PowerOfLinearInCothOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+theorem rubi06_03_11Rule008PowerOfLinearInCothOfBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_03_11Rule008PowerOfLinearInCothOfBinomialUnevaluated.heads rubi06_03_11Rule008PowerOfLinearInCothOfBinomialUnevaluated .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi06_03_11Rule008PowerOfLinearInCothOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+theorem rubi06_03_11Rule013XPowerTimesPowerOfLinearInTanhOfBinomialUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_03_11Rule013XPowerTimesPowerOfLinearInTanhOfBinomialUnevaluated.heads rubi06_03_11Rule013XPowerTimesPowerOfLinearInTanhOfBinomialUnevaluated .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi06_03_11Rule013XPowerTimesPowerOfLinearInTanhOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+theorem rubi06_03_11Rule013XPowerTimesPowerOfLinearInTanhOfBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_03_11Rule013XPowerTimesPowerOfLinearInTanhOfBinomialUnevaluated.heads rubi06_03_11Rule013XPowerTimesPowerOfLinearInTanhOfBinomialUnevaluated .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi06_03_11Rule013XPowerTimesPowerOfLinearInTanhOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+theorem rubi06_03_11Rule014XPowerTimesPowerOfLinearInCothOfBinomialUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_03_11Rule014XPowerTimesPowerOfLinearInCothOfBinomialUnevaluated.heads rubi06_03_11Rule014XPowerTimesPowerOfLinearInCothOfBinomialUnevaluated .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi06_03_11Rule014XPowerTimesPowerOfLinearInCothOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+theorem rubi06_03_11Rule014XPowerTimesPowerOfLinearInCothOfBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_03_11Rule014XPowerTimesPowerOfLinearInCothOfBinomialUnevaluated.heads rubi06_03_11Rule014XPowerTimesPowerOfLinearInCothOfBinomialUnevaluated .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi06_03_11Rule014XPowerTimesPowerOfLinearInCothOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+theorem rubi06_03_11Rule017XPowerTimesPowerOfLinearInTanhOfBinomialUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_03_11Rule017XPowerTimesPowerOfLinearInTanhOfBinomialUnevaluated.heads rubi06_03_11Rule017XPowerTimesPowerOfLinearInTanhOfBinomialUnevaluated .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi06_03_11Rule017XPowerTimesPowerOfLinearInTanhOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+theorem rubi06_03_11Rule017XPowerTimesPowerOfLinearInTanhOfBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_03_11Rule017XPowerTimesPowerOfLinearInTanhOfBinomialUnevaluated.heads rubi06_03_11Rule017XPowerTimesPowerOfLinearInTanhOfBinomialUnevaluated .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi06_03_11Rule017XPowerTimesPowerOfLinearInTanhOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+theorem rubi06_03_11Rule018XPowerTimesPowerOfLinearInCothOfBinomialUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi06_03_11Rule018XPowerTimesPowerOfLinearInCothOfBinomialUnevaluated.heads rubi06_03_11Rule018XPowerTimesPowerOfLinearInCothOfBinomialUnevaluated .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi06_03_11Rule018XPowerTimesPowerOfLinearInCothOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+theorem rubi06_03_11Rule018XPowerTimesPowerOfLinearInCothOfBinomialUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi06_03_11Rule018XPowerTimesPowerOfLinearInCothOfBinomialUnevaluated.heads rubi06_03_11Rule018XPowerTimesPowerOfLinearInCothOfBinomialUnevaluated .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi06_03_11Rule018XPowerTimesPowerOfLinearInCothOfBinomialUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+end
+
+end OSR.Rubi

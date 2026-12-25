@@ -1,17 +1,17 @@
 module
 
-public import OSR.Rubi.C3.S3_1_2.Proofs
+public import OSR.Rubi.Chapter03.Section03_01_02.ProofsRules001To011OfXPower
 
-meta import OSR.Rubi.C3.S3_1_2.Proofs
+meta import OSR.Rubi.Chapter03.Section03_01_02.ProofsRules001To011OfXPower
 
 @[expose] public section
 
 /-! Proof promotion for a previously unproved substitution rule. -/
 
-#check OSR.Rubi.S3_1_2.rule2_nondegenerate_real
-#check OSR.Rubi.S3_1_2.rule2_nondegenerate_counterexample_complex
-#check OSR.Rubi.S3_1_2.rule7_nondegenerate_real
-#check OSR.Rubi.S3_1_2.rule7_nondegenerate_complex
+#check OSR.Rubi.rubi03_01_02Rule002PowerOfLinearInLogOfXPowerOverXSubstitutionNondegenerate_holds_real_integer_exponents
+#check OSR.Rubi.rubi03_01_02Rule002PowerOfLinearInLogOfXPowerOverXSubstitutionNondegenerate_not_holds_complex_integer_exponents
+#check OSR.Rubi.rubi03_01_02Rule007XPowerOverLogOfXPowerSubstitutionNondegenerate_holds_real_integer_exponents
+#check OSR.Rubi.rubi03_01_02Rule007XPowerOverLogOfXPowerSubstitutionNondegenerate_holds_complex_integer_exponents
 
-#guard (OSR.Registry.mappingAssurance OSR.Rubi.S3_1_2.rule7_nondegenerate.symbols .real).certifiable
-#guard (OSR.Registry.mappingAssurance OSR.Rubi.S3_1_2.rule7_nondegenerate.symbols .complex).certifiable
+#guard (OSR.Registry.mappingAssurance OSR.Rubi.rubi03_01_02Rule007XPowerOverLogOfXPowerSubstitutionNondegenerate.symbols .real).certifiable
+#guard (OSR.Registry.mappingAssurance OSR.Rubi.rubi03_01_02Rule007XPowerOverLogOfXPowerSubstitutionNondegenerate.symbols .complex).certifiable

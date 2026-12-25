@@ -24,16 +24,16 @@ open Complex OSR
 /-! ### Square root -/
 
 /-- On the nonnegative reals the principal square root is the real one. -/
-theorem root_ofReal {x : ℝ} (h : 0 ≤ x) : FnC.sqrt (x : ℂ) = (Real.sqrt x : ℂ) := by
-  rw [FnC.sqrt, Real.sqrt_eq_rpow, Complex.ofReal_cpow h]
+theorem sqrt_ofReal {x : ℝ} (h : 0 ≤ x) : ComplexFunctions.sqrt (x : ℂ) = (Real.sqrt x : ℂ) := by
+  rw [ComplexFunctions.sqrt, Real.sqrt_eq_rpow, Complex.ofReal_cpow h]
   norm_num
 
-theorem sqrt_sq (z : ℂ) : FnC.sqrt z ^ 2 = z := OSR.Registry.complex_root_cmp z
+theorem sqrt_sq (z : ℂ) : ComplexFunctions.sqrt z ^ 2 = z := Registry.complex_sqrt_sq z
 
-theorem arg_lt_of_re_pos {w : ℂ} (hw : 0 < w.re) : -(Real.pi / 2) < w.arg ∧ w.arg < Real.pi / 2 :=
+theorem argument_mem_half_pi_range_of_re_pos {w : ℂ} (hw : 0 < w.re) : -(Real.pi / 2) < w.arg ∧ w.arg < Real.pi / 2 :=
   abs_lt.1 (Complex.abs_arg_lt_pi_div_two_iff.2 (Or.inl hw))
 
-theorem sqrt_eq_of_sq {w z : ℂ} (hw : 0 < w.re) (h : w ^ 2 = z) : FnC.sqrt z = w := by
+theorem sqrt_eq_of_sq {w z : ℂ} (hw : 0 < w.re) (h : w ^ 2 = z) : ComplexFunctions.sqrt z = w := by
   have h0 : w ≠ 0 := fun h0 => by simp [h0] at hw
   have h1 := sqrt_sq z
   rw [← h] at h1
@@ -42,109 +42,109 @@ theorem sqrt_eq_of_sq {w z : ℂ} (hw : 0 < w.re) (h : w ^ 2 = z) : FnC.sqrt z =
   · have h3 : z ∈ slitPlane := by
       rw [← h, Complex.mem_slitPlane_iff_arg]
       refine ⟨?_, pow_ne_zero 2 h0⟩
-      have ha := arg_lt_of_re_pos hw
+      have ha := argument_mem_half_pi_range_of_re_pos hw
       rw [sq, Complex.arg_mul h0 h0 ⟨by linarith, by linarith⟩]
       linarith
-    have h4 := Toolkit.sqrt_pos_re h3
+    have h4 := Toolkit.re_sqrt_pos_of_mem_slitPlane h3
     rw [← h, h2, Complex.neg_re] at h4
     linarith
 
 /-! ### `arcsin` and `arccos` -/
 
-theorem arcsin_cmp1 (z : ℂ) : FnC.arcsin z = -I * log (FnC.sqrt (1 - z ^ 2) + I * z) := by
-  rw [FnC.arcsin, add_comm]
+theorem arcsin_eq_log (z : ℂ) : ComplexFunctions.arcsin z = -I * log (ComplexFunctions.sqrt (1 - z ^ 2) + I * z) := by
+  rw [ComplexFunctions.arcsin, add_comm]
 
 /-- The complex function extends the real one. -/
 theorem arcsin_ofReal {x : ℝ} (h1 : -1 ≤ x) (h2 : x ≤ 1) :
-    FnC.arcsin (x : ℂ) = (Real.arcsin x : ℂ) := by
+    ComplexFunctions.arcsin (x : ℂ) = (Real.arcsin x : ℂ) := by
   have hs : (1 : ℂ) - (x : ℂ) ^ 2 = ((1 - x ^ 2 : ℝ) : ℂ) := by push_cast; ring
-  have hc : FnC.sqrt (1 - (x : ℂ) ^ 2) = Complex.cos (Real.arcsin x : ℝ) := by
-    rw [hs, root_ofReal (by nlinarith), ← Real.cos_arcsin, Complex.ofReal_cos]
+  have hc : ComplexFunctions.sqrt (1 - (x : ℂ) ^ 2) = Complex.cos (Real.arcsin x : ℝ) := by
+    rw [hs, sqrt_ofReal (by nlinarith), ← Real.cos_arcsin, Complex.ofReal_cos]
   have hx : Complex.sin (Real.arcsin x : ℝ) = (x : ℂ) := by
     rw [← Complex.ofReal_sin, Real.sin_arcsin h1 h2]
   have hp := Real.pi_pos
   have h3 := Real.neg_pi_div_two_le_arcsin x
   have h4 := Real.arcsin_le_pi_div_two x
-  have he : I * (x : ℂ) + FnC.sqrt (1 - (x : ℂ) ^ 2) = exp ((Real.arcsin x : ℝ) * I) := by
+  have he : I * (x : ℂ) + ComplexFunctions.sqrt (1 - (x : ℂ) ^ 2) = exp ((Real.arcsin x : ℝ) * I) := by
     rw [hc, Complex.exp_mul_I, hx]; ring
-  rw [FnC.arcsin, he, Complex.log_exp (by simp; linarith) (by simp; linarith)]
+  rw [ComplexFunctions.arcsin, he, Complex.log_exp (by simp; linarith) (by simp; linarith)]
   linear_combination (-(Real.arcsin x : ℂ)) * I_sq
 
-theorem arcsin_cmp2 {x : ℝ} (h1 : -(Real.pi / 2) ≤ x) (h2 : x ≤ Real.pi / 2) :
-    FnC.arcsin (Complex.sin x) = x := by
+theorem arcsin_sin_ofReal {x : ℝ} (h1 : -(Real.pi / 2) ≤ x) (h2 : x ≤ Real.pi / 2) :
+    ComplexFunctions.arcsin (Complex.sin x) = x := by
   rw [← Complex.ofReal_sin, arcsin_ofReal (Real.neg_one_le_sin x) (Real.sin_le_one x),
     Real.arcsin_sin h1 h2]
 
 /-- The complex function extends the real one. -/
 theorem arccos_ofReal {x : ℝ} (h1 : -1 ≤ x) (h2 : x ≤ 1) :
-    FnC.arccos (x : ℂ) = (Real.arccos x : ℂ) := by
-  rw [FnC.arccos, arcsin_ofReal h1 h2, Real.arccos]; push_cast; ring
+    ComplexFunctions.arccos (x : ℂ) = (Real.arccos x : ℂ) := by
+  rw [ComplexFunctions.arccos, arcsin_ofReal h1 h2, Real.arccos]; push_cast; ring
 
-theorem arccos_cmp2 {x : ℝ} (h1 : 0 ≤ x) (h2 : x ≤ Real.pi) :
-    FnC.arccos (Complex.cos x) = x := by
+theorem arccos_cos_ofReal {x : ℝ} (h1 : 0 ≤ x) (h2 : x ≤ Real.pi) :
+    ComplexFunctions.arccos (Complex.cos x) = x := by
   rw [← Complex.ofReal_cos, arccos_ofReal (Real.neg_one_le_cos x) (Real.cos_le_one x),
     Real.arccos_cos h1 h2]
 
-theorem arcsin_argument_mul (z : ℂ) :
-    (I * z + FnC.sqrt (1 - z ^ 2)) * (FnC.sqrt (1 - z ^ 2) - I * z) = 1 := by
+theorem arcsin_log_argument_mul_conjugate_eq_one (z : ℂ) :
+    (I * z + ComplexFunctions.sqrt (1 - z ^ 2)) * (ComplexFunctions.sqrt (1 - z ^ 2) - I * z) = 1 := by
   linear_combination sqrt_sq (1 - z ^ 2) - z ^ 2 * I_sq
 
 /-- Off the cuts, `i z + √(1 - z²)` has a positive real part. -/
-theorem arcsin_argument_re {z : ℂ} (h : 1 - z ^ 2 ∈ slitPlane) :
-    0 < (I * z + FnC.sqrt (1 - z ^ 2)).re := by
-  have h1 := Toolkit.arcsin_strip h
-  have hr : (FnC.arcsin z).re = arg (I * z + FnC.sqrt (1 - z ^ 2)) := by
-    rw [FnC.arcsin, ← Complex.log_im, neg_mul, Complex.neg_re, Complex.I_mul_re, neg_neg]
+theorem re_arcsin_log_argument_pos {z : ℂ} (h : 1 - z ^ 2 ∈ slitPlane) :
+    0 < (I * z + ComplexFunctions.sqrt (1 - z ^ 2)).re := by
+  have h1 := Toolkit.abs_arcsin_re_lt_pi_div_two h
+  have hr : (ComplexFunctions.arcsin z).re = arg (I * z + ComplexFunctions.sqrt (1 - z ^ 2)) := by
+    rw [ComplexFunctions.arcsin, ← Complex.log_im, neg_mul, Complex.neg_re, Complex.I_mul_re, neg_neg]
   rw [hr, Complex.abs_arg_lt_pi_div_two_iff] at h1
-  exact h1.resolve_right (left_ne_zero_of_mul_eq_one (arcsin_argument_mul z))
+  exact h1.resolve_right (left_ne_zero_of_mul_eq_one (arcsin_log_argument_mul_conjugate_eq_one z))
 
-theorem arccos_cmp1 {z : ℂ} (h : 1 - z ^ 2 ∈ slitPlane) :
-    FnC.arccos z = -I * log (z + I * FnC.sqrt (1 - z ^ 2)) := by
-  obtain ⟨w, hw⟩ : ∃ w, w = I * z + FnC.sqrt (1 - z ^ 2) := ⟨_, rfl⟩
-  have hp : 0 < w.re := hw ▸ arcsin_argument_re h
+theorem arccos_eq_log {z : ℂ} (h : 1 - z ^ 2 ∈ slitPlane) :
+    ComplexFunctions.arccos z = -I * log (z + I * ComplexFunctions.sqrt (1 - z ^ 2)) := by
+  obtain ⟨w, hw⟩ : ∃ w, w = I * z + ComplexFunctions.sqrt (1 - z ^ 2) := ⟨_, rfl⟩
+  have hp : 0 < w.re := hw ▸ re_arcsin_log_argument_pos h
   have h0 : w ≠ 0 := fun h0 => by simp [h0] at hp
-  have ha := arg_lt_of_re_pos hp
+  have ha := argument_mem_half_pi_range_of_re_pos hp
   have hpi := Real.pi_pos
-  have hinv : FnC.sqrt (1 - z ^ 2) - I * z = w⁻¹ :=
-    eq_inv_of_mul_eq_one_right (hw ▸ arcsin_argument_mul z)
-  have hm : z + I * FnC.sqrt (1 - z ^ 2) = I * w⁻¹ := by
+  have hinv : ComplexFunctions.sqrt (1 - z ^ 2) - I * z = w⁻¹ :=
+    eq_inv_of_mul_eq_one_right (hw ▸ arcsin_log_argument_mul_conjugate_eq_one z)
+  have hm : z + I * ComplexFunctions.sqrt (1 - z ^ 2) = I * w⁻¹ := by
     rw [← hinv]; linear_combination z * I_sq
   have hl : log (I * w⁻¹) = log I + log w⁻¹ := by
     refine (Complex.log_mul_eq_add_log_iff I_ne_zero (inv_ne_zero h0)).2 ?_
     rw [Complex.arg_I, Complex.arg_inv, ite_eq_right (by linarith)]
     constructor <;> linarith
-  rw [hm, hl, Complex.log_inv _ (by linarith), Complex.log_I, FnC.arccos, FnC.arcsin, ← hw]
+  rw [hm, hl, Complex.log_inv _ (by linarith), Complex.log_I, ComplexFunctions.arccos, ComplexFunctions.arcsin, ← hw]
   linear_combination ((Real.pi : ℂ) / 2) * I_sq
 
 /-! ### `arcsinh` -/
 
-theorem arcsinh_cmp1 (z : ℂ) : FnC.arcsinh z = log (z + FnC.sqrt (1 + z ^ 2)) := by
-  rw [FnC.arcsinh, add_comm (z ^ 2)]
+theorem arcsinh_eq_log (z : ℂ) : ComplexFunctions.arcsinh z = log (z + ComplexFunctions.sqrt (1 + z ^ 2)) := by
+  rw [ComplexFunctions.arcsinh, add_comm (z ^ 2)]
 
 /-- The complex function extends the real one. -/
-theorem arcsinh_ofReal (x : ℝ) : FnC.arcsinh (x : ℂ) = (Real.arsinh x : ℂ) := by
+theorem arcsinh_ofReal (x : ℝ) : ComplexFunctions.arcsinh (x : ℂ) = (Real.arsinh x : ℂ) := by
   have h1 : (x : ℂ) ^ 2 + 1 = ((1 + x ^ 2 : ℝ) : ℂ) := by push_cast; ring
   have h2 : 0 ≤ x + √(1 + x ^ 2) := by
     have := Real.abs_le_sqrt (show x ^ 2 ≤ 1 + x ^ 2 by linarith)
     linarith [neg_abs_le x]
-  rw [FnC.arcsinh, h1, root_ofReal (by positivity), Real.arsinh, Complex.ofReal_log h2]
+  rw [ComplexFunctions.arcsinh, h1, sqrt_ofReal (by positivity), Real.arsinh, Complex.ofReal_log h2]
   push_cast; rfl
 
-theorem arcsinh_cmp2 {z : ℂ} (h : z ^ 2 + 1 ∈ slitPlane) :
-    FnC.arcsinh z = -I * FnC.arcsin (I * z) := by
+theorem arcsinh_eq_arcsin_I_mul {z : ℂ} (h : z ^ 2 + 1 ∈ slitPlane) :
+    ComplexFunctions.arcsinh z = -I * ComplexFunctions.arcsin (I * z) := by
   have e : 1 - (I * z) ^ 2 = z ^ 2 + 1 := by linear_combination (-z ^ 2) * I_sq
-  have hp := arcsin_argument_re (z := I * z) (e ▸ h)
-  have ha := arg_lt_of_re_pos hp
-  have hinv := eq_inv_of_mul_eq_one_right (arcsin_argument_mul (I * z))
-  have hm : z + FnC.sqrt (z ^ 2 + 1) = (I * (I * z) + FnC.sqrt (1 - (I * z) ^ 2))⁻¹ := by
+  have hp := re_arcsin_log_argument_pos (z := I * z) (e ▸ h)
+  have ha := argument_mem_half_pi_range_of_re_pos hp
+  have hinv := eq_inv_of_mul_eq_one_right (arcsin_log_argument_mul_conjugate_eq_one (I * z))
+  have hm : z + ComplexFunctions.sqrt (z ^ 2 + 1) = (I * (I * z) + ComplexFunctions.sqrt (1 - (I * z) ^ 2))⁻¹ := by
     rw [← hinv, e]; linear_combination z * I_sq
-  rw [FnC.arcsinh, hm, Complex.log_inv _ (by linarith [Real.pi_pos]), FnC.arcsin]
-  linear_combination (-log (I * (I * z) + FnC.sqrt (1 - (I * z) ^ 2))) * I_sq
+  rw [ComplexFunctions.arcsinh, hm, Complex.log_inv _ (by linarith [Real.pi_pos]), ComplexFunctions.arcsin]
+  linear_combination (-log (I * (I * z) + ComplexFunctions.sqrt (1 - (I * z) ^ 2))) * I_sq
 
 /-! ### `arctanh` -/
 
 /-- The logarithm of a quotient whose terms have arguments less than `π` apart. -/
-theorem log_div_of_arg {u v : ℂ} (hu : u ≠ 0) (hv : v ≠ 0) (h1 : v.arg ≠ Real.pi)
+theorem log_div_of_abs_arg_sub_lt_pi {u v : ℂ} (hu : u ≠ 0) (hv : v ≠ 0) (h1 : v.arg ≠ Real.pi)
     (h2 : |u.arg - v.arg| < Real.pi) : log (u / v) = log u - log v := by
   obtain ⟨h3, h4⟩ := abs_lt.1 h2
   rw [div_eq_mul_inv, (Complex.log_mul_eq_add_log_iff hu (inv_ne_zero hv)).2, Complex.log_inv _ h1,
@@ -153,7 +153,7 @@ theorem log_div_of_arg {u v : ℂ} (hu : u ≠ 0) (hv : v ≠ 0) (h1 : v.arg ≠
   constructor <;> linarith
 
 /-- `1 + z` and `1 - z` are not on opposite rays from `0`, unless `z` is on a cut. -/
-theorem arg_one_add_sub_lt {z : ℂ} (h1 : 1 + z ∈ slitPlane) (h2 : 1 - z ∈ slitPlane) :
+theorem abs_argument_one_add_sub_argument_one_sub_lt_pi {z : ℂ} (h1 : 1 + z ∈ slitPlane) (h2 : 1 - z ∈ slitPlane) :
     |(1 + z).arg - (1 - z).arg| < Real.pi := by
   -- `(1 + z) + (1 - z) = 2` is on the ray between them
   have n1 := slitPlane_ne_zero h1
@@ -194,38 +194,38 @@ theorem arg_one_add_sub_lt {z : ℂ} (h1 : 1 + z ∈ slitPlane) (h2 : 1 - z ∈ 
     nlinarith [mul_pos r2 h3, mul_nonneg (mul_pos r1 r2).le h4]
 
 /-- Off the cuts the two logarithms of the definition are one (DLMF 4.37.24). -/
-theorem arctanh_log {z : ℂ} (h1 : 1 + z ∈ slitPlane) (h2 : 1 - z ∈ slitPlane) :
-    FnC.arctanh z = 1 / 2 * log ((1 + z) / (1 - z)) := by
-  rw [log_div_of_arg (slitPlane_ne_zero h1) (slitPlane_ne_zero h2)
-    (Complex.mem_slitPlane_iff_arg.1 h2).1 (arg_one_add_sub_lt h1 h2), FnC.arctanh]
+theorem arctanh_eq_half_log_div {z : ℂ} (h1 : 1 + z ∈ slitPlane) (h2 : 1 - z ∈ slitPlane) :
+    ComplexFunctions.arctanh z = 1 / 2 * log ((1 + z) / (1 - z)) := by
+  rw [log_div_of_abs_arg_sub_lt_pi (slitPlane_ne_zero h1) (slitPlane_ne_zero h2)
+    (Complex.mem_slitPlane_iff_arg.1 h2).1 (abs_argument_one_add_sub_argument_one_sub_lt_pi h1 h2), ComplexFunctions.arctanh]
   ring
 
-theorem arctanh_cmp2 {x : ℝ} (h1 : -1 < x) (h2 : x < 1) :
-    FnC.arctanh (x : ℂ) = 1 / 2 * log ((1 + x) / (1 - x)) :=
-  arctanh_log (.inl (by simp; linarith)) (.inl (by simp; linarith))
+theorem arctanh_ofReal_eq_half_log_div {x : ℝ} (h1 : -1 < x) (h2 : x < 1) :
+    ComplexFunctions.arctanh (x : ℂ) = 1 / 2 * log ((1 + x) / (1 - x)) :=
+  arctanh_eq_half_log_div (.inl (by simp; linarith)) (.inl (by simp; linarith))
 
 /-- The complex function extends the real one. -/
 theorem arctanh_ofReal {x : ℝ} (h1 : -1 < x) (h2 : x < 1) :
-    FnC.arctanh (x : ℂ) = (Real.artanh x : ℂ) := by
+    ComplexFunctions.arctanh (x : ℂ) = (Real.artanh x : ℂ) := by
   have h : (0 : ℝ) ≤ (1 + x) / (1 - x) := div_nonneg (by linarith) (by linarith)
-  rw [arctanh_cmp2 h1 h2, Real.artanh_eq_half_log (Set.mem_Icc.2 ⟨h1.le, h2.le⟩)]
+  rw [arctanh_ofReal_eq_half_log_div h1 h2, Real.artanh_eq_half_log (Set.mem_Icc.2 ⟨h1.le, h2.le⟩)]
   push_cast [Complex.ofReal_log h]
   rfl
 
-theorem arctanh_cmp1 {z : ℂ} (h1 : 1 + z ∈ slitPlane) (h2 : 1 - z ∈ slitPlane) :
-    FnC.arctanh z = -I * Complex.arctan (I * z) := by
+theorem arctanh_eq_arctan_I_mul {z : ℂ} (h1 : 1 + z ∈ slitPlane) (h2 : 1 - z ∈ slitPlane) :
+    ComplexFunctions.arctanh z = -I * Complex.arctan (I * z) := by
   have e1 : 1 + I * z * I = 1 - z := by linear_combination z * I_sq
   have e2 : 1 - I * z * I = 1 + z := by linear_combination (-z) * I_sq
   have hn : log ((1 - z) / (1 + z)) = log (1 - z) - log (1 + z) :=
-    log_div_of_arg (slitPlane_ne_zero h2) (slitPlane_ne_zero h1)
-      (Complex.mem_slitPlane_iff_arg.1 h1).1 (by rw [abs_sub_comm]; exact arg_one_add_sub_lt h1 h2)
-  rw [Complex.arctan, e1, e2, hn, FnC.arctanh]
+    log_div_of_abs_arg_sub_lt_pi (slitPlane_ne_zero h2) (slitPlane_ne_zero h1)
+      (Complex.mem_slitPlane_iff_arg.1 h1).1 (by rw [abs_sub_comm]; exact abs_argument_one_add_sub_argument_one_sub_lt_pi h1 h2)
+  rw [Complex.arctan, e1, e2, hn, ComplexFunctions.arctanh]
   linear_combination (-(1 / 2) * (log (1 - z) - log (1 + z))) * I_sq
 
 /-! ### `arccosh` -/
 
-theorem arccosh_cmp1 {z : ℂ} (h : z - 1 ∈ slitPlane) :
-    FnC.arccosh z = 2 * log (FnC.sqrt ((z + 1) / 2) + FnC.sqrt ((z - 1) / 2)) := by
+theorem arccosh_eq_two_mul_log {z : ℂ} (h : z - 1 ∈ slitPlane) :
+    ComplexFunctions.arccosh z = 2 * log (ComplexFunctions.sqrt ((z + 1) / 2) + ComplexFunctions.sqrt ((z - 1) / 2)) := by
   have hz : z + 1 ∈ slitPlane := by
     rw [Complex.mem_slitPlane_iff] at h ⊢
     simp only [sub_re, one_re, sub_im, one_im, sub_zero, add_re, add_im, add_zero] at h ⊢
@@ -234,30 +234,30 @@ theorem arccosh_cmp1 {z : ℂ} (h : z - 1 ∈ slitPlane) :
     rw [Complex.mem_slitPlane_iff] at hw ⊢
     simp only [Complex.div_ofNat_re, Complex.div_ofNat_im]
     exact hw.imp (fun h => by linarith) fun h => by simpa using h
-  obtain ⟨a, ha⟩ : ∃ a, a = FnC.sqrt ((z + 1) / 2) := ⟨_, rfl⟩
-  obtain ⟨b, hb⟩ : ∃ b, b = FnC.sqrt ((z - 1) / 2) := ⟨_, rfl⟩
-  have a1 : 0 < a.re := ha ▸ Toolkit.sqrt_pos_re (half _ hz)
-  have b1 : 0 < b.re := hb ▸ Toolkit.sqrt_pos_re (half _ h)
+  obtain ⟨a, ha⟩ : ∃ a, a = ComplexFunctions.sqrt ((z + 1) / 2) := ⟨_, rfl⟩
+  obtain ⟨b, hb⟩ : ∃ b, b = ComplexFunctions.sqrt ((z - 1) / 2) := ⟨_, rfl⟩
+  have a1 : 0 < a.re := ha ▸ Toolkit.re_sqrt_pos_of_mem_slitPlane (half _ hz)
+  have b1 : 0 < b.re := hb ▸ Toolkit.re_sqrt_pos_of_mem_slitPlane (half _ h)
   have a2 : a ^ 2 = (z + 1) / 2 := ha ▸ sqrt_sq _
   have b2 : b ^ 2 = (z - 1) / 2 := hb ▸ sqrt_sq _
   have r2 : (0 : ℝ) < √2 := by positivity
   have s2 : ((√2 : ℝ) : ℂ) ^ 2 = 2 := by exact_mod_cast Real.sq_sqrt (show (0 : ℝ) ≤ 2 by norm_num)
-  have p1 : FnC.sqrt (z + 1) = (√2 : ℝ) * a :=
+  have p1 : ComplexFunctions.sqrt (z + 1) = (√2 : ℝ) * a :=
     sqrt_eq_of_sq (by rw [Complex.re_ofReal_mul]; positivity) (by rw [mul_pow, s2, a2]; ring)
-  have p2 : FnC.sqrt (z - 1) = (√2 : ℝ) * b :=
+  have p2 : ComplexFunctions.sqrt (z - 1) = (√2 : ℝ) * b :=
     sqrt_eq_of_sq (by rw [Complex.re_ofReal_mul]; positivity) (by rw [mul_pow, s2, b2]; ring)
-  have hs : z + FnC.sqrt (z - 1) * FnC.sqrt (z + 1) = (a + b) * (a + b) := by
+  have hs : z + ComplexFunctions.sqrt (z - 1) * ComplexFunctions.sqrt (z + 1) = (a + b) * (a + b) := by
     rw [p1, p2]; linear_combination a * b * s2 - a2 - b2
   have hr : 0 < (a + b).re := by simpa using add_pos a1 b1
   have h0 : a + b ≠ 0 := fun h0 => by simp [h0] at hr
-  have har := arg_lt_of_re_pos hr
-  rw [FnC.arccosh, ← ha, ← hb, hs,
+  have har := argument_mem_half_pi_range_of_re_pos hr
+  rw [ComplexFunctions.arccosh, ← ha, ← hb, hs,
     (Complex.log_mul_eq_add_log_iff h0 h0).2 ⟨by linarith, by linarith⟩]
   ring
 
 /-- CMP 2 of `transc1#arccosh`, `arccosh z = i (π - arccos z)`, contradicts CMP 1: with
 `cosh (arccosh z) = z` and `cos (arccos z) = z` it gives `z = -z`.  So it holds at no `z ≠ 0`. -/
-theorem arccosh_cmp2_false {z a c : ℂ} (h0 : z ≠ 0) (ha : Complex.cosh a = z)
+theorem arccosh_ne_I_mul_pi_sub_arccos {z a c : ℂ} (h0 : z ≠ 0) (ha : Complex.cosh a = z)
     (hc : Complex.cos c = z) : a ≠ I * (Real.pi - c) := fun h => by
   have h1 : Complex.cosh (I * (Real.pi - c)) = -z := by
     rw [mul_comm, Complex.cosh_mul_I, Complex.cos_pi_sub, hc]
@@ -267,16 +267,16 @@ theorem arccosh_cmp2_false {z a c : ℂ} (h0 : z ≠ 0) (ha : Complex.cosh a = z
 /-! ### `arctan` -/
 
 /-- Off the cuts Mathlib's function is the one of CMP 1. -/
-theorem arctan_cmp1 {z : ℂ} (h : 1 + z ^ 2 ∈ slitPlane) :
+theorem arctan_eq_log_div {z : ℂ} (h : 1 + z ^ 2 ∈ slitPlane) :
     Complex.arctan z = I / 2 * log ((1 - I * z) / (1 + I * z)) := by
-  have hm := (Toolkit.arctan_argument_mem h).2
+  have hm := (Toolkit.arctan_logarithm_argument_mem_slitPlane h).2
   have e : (1 - I * z) / (1 + I * z) = ((1 + z * I) / (1 - z * I))⁻¹ := by
     rw [inv_div, mul_comm I z]
   rw [e, Complex.log_inv _ (Complex.mem_slitPlane_iff_arg.1 hm).1, Complex.arctan]
   ring
 
 /-- On both cuts, `z = i y` with `|y| > 1`, the value of CMP 1 is Mathlib's minus `π`. -/
-theorem arctan_cmp1_on_cut {y : ℝ} (h : 1 < |y|) :
+theorem arctan_log_formula_eq_sub_pi_on_cut {y : ℝ} (h : 1 < |y|) :
     I / 2 * log ((1 - I * (y * I)) / (1 + I * (y * I))) = Complex.arctan (y * I) - Real.pi := by
   obtain ⟨r, hr⟩ : ∃ r, r = (1 - y) / (1 + y) := ⟨_, rfl⟩
   have hy : r < 0 := by
@@ -294,7 +294,7 @@ theorem arctan_cmp1_on_cut {y : ℝ} (h : 1 < |y|) :
   push_cast
   linear_combination (Real.pi : ℂ) * I_sq
 
-theorem arctan_cmp2 {x : ℝ} (h1 : -(Real.pi / 2) < x) (h2 : x < Real.pi / 2) :
+theorem arctan_tan_ofReal {x : ℝ} (h1 : -(Real.pi / 2) < x) (h2 : x < Real.pi / 2) :
     Complex.arctan (Complex.tan x) = x := by
   rw [← Complex.ofReal_tan, ← Complex.ofReal_arctan, Real.arctan_tan h1 h2]
 

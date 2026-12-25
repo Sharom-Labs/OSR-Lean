@@ -17,7 +17,7 @@ body:
     id: rule
     attributes:
       label: Rule or section (if any)
-      description: For example `7.1.1 #2`, `integration.rubi_7_1_1_r2`, or the unit `C7.S7_1_1.Proofs`.
+      description: For example `7.1.1 #2`, `integration.rubi07_01_01Rule002PowerOfLinearInArcsinhReductionListCopy`, or the unit `Chapter07.Section07_01_01.ProofsRules001To003OfPowerOfLinearInArcsinhByReduction`.
   - type: textarea
     id: context
     attributes:

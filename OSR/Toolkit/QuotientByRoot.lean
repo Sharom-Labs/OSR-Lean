@@ -20,10 +20,10 @@ namespace OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
 section
-variable {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+variable {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
 /-- `y = x / D^(1/z)` for `D = a + b x^z`: `1 - b y^z = a/D` and `y' = a / (D^(1/z) D)`. -/
-theorem Laws.over_root (L : Laws I P) {a b v : 𝕜} {z : ℤ} (z0 : z ≠ 0) (hv : v ≠ 0 ∨ 0 ≤ z)
+theorem InterpretationLaws.over_root (L : InterpretationLaws I P) {a b v : 𝕜} {z : ℤ} (z0 : z ≠ 0) (hv : v ≠ 0 ∨ 0 ≤ z)
     (h : P.powDefined (a + b * v ^ z) (z : 𝕜)⁻¹) :
     a + b * v ^ z ≠ 0 ∧ P.pow (a + b * v ^ z) (z : 𝕜)⁻¹ ≠ 0 ∧
       (v * (P.pow (a + b * v ^ z) (z : 𝕜)⁻¹)⁻¹) ^ z = v ^ z * (a + b * v ^ z)⁻¹ ∧
@@ -40,7 +40,7 @@ theorem Laws.over_root (L : Laws I P) {a b v : 𝕜} {z : ℤ} (z0 : z ≠ 0) (h
   have h2 := (hasStrictDerivAt_id v).mul
     ((hasStrictDerivAt_inv R0).comp v ((L.pow.hasStrictDerivAt h).comp v h1))
   have h3 : P.pow (a + b * v ^ z) ((z : 𝕜)⁻¹ - 1) = P.pow (a + b * v ^ z) (z : 𝕜)⁻¹ * (a + b * v ^ z)⁻¹ := by
-    rw [L.pow.pow_eq (p := (z : 𝕜)⁻¹) (-1) D0 (by push_cast; ring), zpow_neg_one]
+    rw [L.pow.pow_eq_pow_mul_zpow (p := (z : 𝕜)⁻¹) (-1) D0 (by push_cast; ring), zpow_neg_one]
   have h4 : v * v ^ (z - 1) = v ^ z := by
     rcases eq_or_ne v 0 with rfl | v0
     · have : 0 < z := lt_of_le_of_ne (hv.resolve_left (by simp)) (Ne.symm z0)
@@ -56,7 +56,7 @@ theorem Laws.over_root (L : Laws I P) {a b v : 𝕜} {z : ℤ} (z0 : z ≠ 0) (h
   ring
 
 /-- `D^p = D^s D^(-(m + 1)/z)` for `s = p + (m + 1)/z`. -/
-theorem Laws.split_root (L : Laws I P) {D p s : 𝕜} {z j : ℤ} (h : P.powDefined D p)
+theorem InterpretationLaws.pow_eq_shifted_pow_div_root_zpow (L : InterpretationLaws I P) {D p s : 𝕜} {z j : ℤ} (h : P.powDefined D p)
     (h1 : P.powDefined D (z : 𝕜)⁻¹) (hs : s = p + (j : 𝕜) * (z : 𝕜)⁻¹) :
     P.powDefined D s ∧ P.pow D p = P.pow D s * (P.pow D (z : 𝕜)⁻¹ ^ j)⁻¹ := by
   obtain ⟨a1, a2⟩ := L.alg.mul_int _ _ j h1
@@ -68,7 +68,7 @@ theorem Laws.split_root (L : Laws I P) {D p s : 𝕜} {z j : ℤ} (h : P.powDefi
 
 /-- The integrand after `y = x / D^(1/z)`: with `W = (a/D)^s`, `S = D^s`, and `s = p + (j + 1)/z`,
 `x^j D^p = (W S) (y^j / (1 - b y^z)^(s + 1)) y'`. -/
-theorem Laws.over_root_integrand (L : Laws I P) (O : NearLaws I P) (J : PowerIdentities I P)
+theorem InterpretationLaws.over_root_integrand (L : InterpretationLaws I P) (O : InterpretationLawsNearPoint I P) (J : PowerIdentities I P)
     {a b v p s : 𝕜} {z j : ℤ} (z0 : z ≠ 0) (a0 : a ≠ 0) (hv : v ≠ 0 ∨ 0 ≤ z)
     (h : P.powDefined (a + b * v ^ z) p) (h1 : P.powDefined (a + b * v ^ z) (z : 𝕜)⁻¹)
     (hs : s = p + ((j + 1 : ℤ) : 𝕜) * (z : 𝕜)⁻¹) (ha : (∃ k : ℤ, s = k) ∨ I.lt 0 a) :
@@ -82,7 +82,7 @@ theorem Laws.over_root_integrand (L : Laws I P) (O : NearLaws I P) (J : PowerIde
         P.pow a s * ((v * R⁻¹) ^ j * (P.pow (a * D⁻¹) (s + 1))⁻¹ * (a * R⁻¹ * D⁻¹)) := by
   intro R D
   obtain ⟨D0, R0, e1, -⟩ := L.over_root z0 hv h1
-  obtain ⟨s1, s2⟩ := L.split_root h h1 hs
+  obtain ⟨s1, s2⟩ := L.pow_eq_shifted_pow_div_root_zpow h h1 hs
   have S0 := L.alg.ne_zero _ _ s1
   have i0 := L.alg.mul_int _ _ (-1) s1
   rw [Int.cast_neg, Int.cast_one, mul_neg_one, zpow_neg_one] at i0
@@ -93,9 +93,9 @@ theorem Laws.over_root_integrand (L : Laws I P) (O : NearLaws I P) (J : PowerIde
   obtain ⟨w2, -, w3⟩ := O.scale a _ s ha w1
   rw [i2] at w3
   have aD : a * D⁻¹ ≠ 0 := mul_ne_zero a0 (inv_ne_zero D0)
-  have w4 : P.powDefined (a * D⁻¹) (s + 1) := L.pow.defined_of_eq 1 w1 (by push_cast; ring)
+  have w4 : P.powDefined (a * D⁻¹) (s + 1) := L.pow.defined_of_eq_add_int 1 w1 (by push_cast; ring)
   have w5 : P.pow (a * D⁻¹) (s + 1) = P.pow (a * D⁻¹) s * (a * D⁻¹) := by
-    rw [L.pow.pow_eq (p := s) 1 aD (by push_cast; ring), zpow_one]
+    rw [L.pow.pow_eq_pow_mul_zpow (p := s) 1 aD (by push_cast; ring), zpow_one]
   refine ⟨w2, w1, s1, by rw [w3, inv_mul_cancel_right₀ S0], ?_, w4, L.alg.ne_zero _ _ w4, ?_⟩
   · rw [show -1 * b * (v * R⁻¹) ^ z = -(b * (v * R⁻¹) ^ z) by ring, e1, eq_mul_inv_iff_mul_eq₀ D0]
     change (1 + -(b * (v ^ z * (a + b * v ^ z)⁻¹))) * (a + b * v ^ z) = a
@@ -116,31 +116,31 @@ end
 
 /-- The cuts are thin if they are where `c` holds, and if nothing near a point where the integrand has values lies
 on them where it doesn't. -/
-theorem cutThin_of_condition_near {E : Ext ℂ} {cs : List Cond} {F : Expr} {es : List Expr} (c : Cond)
-    (h : CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x" (c :: cs) F es)
-    (h0 : ∀ env : String → ℂ, Conds (Interp.complex.withExt E) (PowerExt.complexWith E) env cs →
-      ¬CondVal (Interp.complex.withExt E) (PowerExt.complexWith E) env c → ∀ v : ℂ,
-      Dom (Interp.complex.withExt E) (PowerExt.complexWith E) (Function.update env "x" v) F → ∀ e ∈ es,
-        Dom (Interp.complex.withExt E) (PowerExt.complexWith E) (Function.update env "x" v) e ∧
-        val (Interp.complex.withExt E) (PowerExt.complexWith E) (Function.update env "x" v) e ∈
+theorem branchCutsAreThin_of_condition_near {E : HeadInterpretation ℂ} {cs : List Condition} {F : Expr} {es : List Expr} (c : Condition)
+    (h : BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x" (c :: cs) F es)
+    (h0 : ∀ env : String → ℂ, AllConditionsHold (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env cs →
+      ¬ConditionHolds (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env c → ∀ v : ℂ,
+      TermIsDefined (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) (Function.update env "x" v) F → ∀ e ∈ es,
+        TermIsDefined (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) (Function.update env "x" v) e ∧
+        exprValue (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) (Function.update env "x" v) e ∈
           Complex.slitPlane) :
-    CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x" cs F es := by
-  have L := Laws.complexWith E
+    BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x" cs F es := by
+  have L := InterpretationLaws.complexWithHeads E
   intro env hcs t hF
-  by_cases hc : CondF (Interp.complex.withExt E) (PowerExt.complexWith E) env c
+  by_cases hc : ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env c
   · exact h env (List.forall_mem_cons.2 ⟨hc, hcs⟩) t hF
-  · have h1 := h0 env (L.conds_of hcs) (fun h => hc ((L.cond env c).2 h))
+  · have h1 := h0 env (L.allConditionsHold_of_conditions_with_heads hcs) (fun h => hc ((L.conditionHoldsWithPowers_iff_conditionHolds env c).2 h))
     exact (hF.eventually_nhds.mono fun s hs => hs.mono fun v hv =>
-      (definedF_cutAway_complex F es).2 ⟨hv, fun e he =>
-        have h2 := h1 v ((L.read _ _).2.1 hv) e he
-        ⟨(L.read _ _).2.2 h2.1, by rw [(L.read _ _).1]; exact h2.2⟩⟩).frequently
+      (definedWithPowers_undefinedOnBranchCutsOf_complex F es).2 ⟨hv, fun e he =>
+        have h2 := h1 v ((L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 hv) e he
+        ⟨(L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.2 h2.1, by rw [(L.evalWithPowers_eq_exprValue_and_defined_iff _ _).1]; exact h2.2⟩⟩).frequently
 
 section
-variable {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+variable {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
 /-- The integrand after `y = x / D^(1/z)` with any factor `W ≠ 0`: `1 - b y^z = a/D`, and for `s = p + (j + 1)/z`
 `x^j D^p = (W D^s) (y^j / ((1 - b y^z) W)) y'`. -/
-theorem Laws.over_root_factor (L : Laws I P) {a b v p s W : 𝕜} {z j : ℤ} (z0 : z ≠ 0) (a0 : a ≠ 0) (W0 : W ≠ 0)
+theorem InterpretationLaws.over_root_factor (L : InterpretationLaws I P) {a b v p s W : 𝕜} {z j : ℤ} (z0 : z ≠ 0) (a0 : a ≠ 0) (W0 : W ≠ 0)
     (hv : v ≠ 0 ∨ 0 ≤ z) (h : P.powDefined (a + b * v ^ z) p) (h1 : P.powDefined (a + b * v ^ z) (z : 𝕜)⁻¹)
     (hs : s = p + ((j + 1 : ℤ) : 𝕜) * (z : 𝕜)⁻¹) :
     P.powDefined (a + b * v ^ z) s ∧
@@ -149,7 +149,7 @@ theorem Laws.over_root_factor (L : Laws I P) {a b v p s W : 𝕜} {z j : ℤ} (z
         ((v * (P.pow (a + b * v ^ z) (z : 𝕜)⁻¹)⁻¹) ^ j * (a * (a + b * v ^ z)⁻¹ * W)⁻¹ *
           (a * (P.pow (a + b * v ^ z) (z : 𝕜)⁻¹)⁻¹ * (a + b * v ^ z)⁻¹)) := by
   obtain ⟨D0, R0, e1, -⟩ := L.over_root z0 hv h1
-  obtain ⟨s1, s2⟩ := L.split_root h h1 hs
+  obtain ⟨s1, s2⟩ := L.pow_eq_shifted_pow_div_root_zpow h h1 hs
   refine ⟨s1, ?_, ?_⟩
   · rw [mul_assoc, e1, eq_mul_inv_iff_mul_eq₀ D0]
     generalize v ^ z = X at *
@@ -164,37 +164,37 @@ theorem Laws.over_root_factor (L : Laws I P) {a b v p s W : 𝕜} {z j : ℤ} (z
 end
 
 /-- `(a/D)^s D^s` is constant near a point where `a/D` stays off the cut. -/
-theorem ratio_over_complex (E : Ext ℂ) {D : ℂ → ℂ} {a s t : ℂ} (hD : ContinuousAt D t)
-    (h : ∀ᶠ v in 𝓝 t, (PowerExt.complexWith E).powDefined (D v) s ∧ a * (D v)⁻¹ ∈ Complex.slitPlane) :
-    ∃ C : ℂ, ∀ᶠ v in 𝓝 t, (PowerExt.complexWith E).powDefined (a * (D v)⁻¹) s ∧
-      (PowerExt.complexWith E).pow (a * (D v)⁻¹) s ≠ 0 ∧
-      (PowerExt.complexWith E).pow (a * (D v)⁻¹) s * (PowerExt.complexWith E).pow (D v) s = C := by
-  have L := Laws.complexWith E
+theorem exists_eventually_div_pow_mul_pow_eq_complex (E : HeadInterpretation ℂ) {D : ℂ → ℂ} {a s t : ℂ} (hD : ContinuousAt D t)
+    (h : ∀ᶠ v in 𝓝 t, (PowerExtension.complexWithHeads E).powDefined (D v) s ∧ a * (D v)⁻¹ ∈ Complex.slitPlane) :
+    ∃ C : ℂ, ∀ᶠ v in 𝓝 t, (PowerExtension.complexWithHeads E).powDefined (a * (D v)⁻¹) s ∧
+      (PowerExtension.complexWithHeads E).pow (a * (D v)⁻¹) s ≠ 0 ∧
+      (PowerExtension.complexWithHeads E).pow (a * (D v)⁻¹) s * (PowerExtension.complexWithHeads E).pow (D v) s = C := by
+  have L := InterpretationLaws.complexWithHeads E
   have a0 : a ≠ 0 := left_ne_zero_of_mul (Complex.slitPlane_ne_zero h.self_of_nhds.2)
   have k : ∀ w : ℂ, (a * w⁻¹)⁻¹ = a⁻¹ * w := fun w => by rw [mul_inv, inv_inv]
-  obtain ⟨ω, hω⟩ := ratio_near_complex E (u := D) (v := fun v => a⁻¹ * D v) (c := a) (m := s) (x := t)
+  obtain ⟨ω, hω⟩ := exists_eventually_pow_eq_const_mul_pow_complex E (u := D) (v := fun v => a⁻¹ * D v) (c := a) (m := s) (x := t)
     (by fun_prop) a0 (h.mono fun v hv => ⟨by field_simp, hv.1, k (D v) ▸ reciprocal_mem_slitPlane hv.2⟩)
   refine ⟨ω, hω.mono fun v ⟨_, h2, h3⟩ => ?_⟩
-  obtain ⟨h5, h6⟩ := L.pow_recip (.complexWith E) h2
+  obtain ⟨h5, h6⟩ := L.pow_reciprocal (.complexWithHeads E) h2
   have k' : (a⁻¹ * D v)⁻¹ = a * (D v)⁻¹ := by rw [mul_inv, inv_inv]
   rw [k'] at h5 h6
   have h7 := L.alg.ne_zero _ _ h2
   exact ⟨h5, L.alg.ne_zero _ _ h5, by rw [h6, h3, mul_left_comm, inv_mul_cancel₀ h7, mul_one]⟩
 
 /-- `|a/D|^s D^s = |a|^s` over ℝ for `D > 0`. -/
-theorem ratio_over_real (E : Ext ℝ) {D a s : ℝ} (a0 : a ≠ 0) (hD : 0 < D) :
-    (PowerExt.realWith E).powDefined |a * D⁻¹| s ∧ (PowerExt.realWith E).pow |a * D⁻¹| s ≠ 0 ∧
-      (PowerExt.realWith E).pow |a * D⁻¹| s * (PowerExt.realWith E).pow D s = |a| ^ s := by
+theorem abs_div_pow_mul_pow_real (E : HeadInterpretation ℝ) {D a s : ℝ} (a0 : a ≠ 0) (hD : 0 < D) :
+    (PowerExtension.realWithHeads E).powDefined |a * D⁻¹| s ∧ (PowerExtension.realWithHeads E).pow |a * D⁻¹| s ≠ 0 ∧
+      (PowerExtension.realWithHeads E).pow |a * D⁻¹| s * (PowerExtension.realWithHeads E).pow D s = |a| ^ s := by
   have h1 : 0 < |a * D⁻¹| := abs_pos.2 (mul_ne_zero a0 (inv_ne_zero hD.ne'))
   refine ⟨.inl h1, (Real.rpow_pos_of_pos h1 _).ne', ?_⟩
   change |a * D⁻¹| ^ s * D ^ s = _
   rw [← Real.mul_rpow h1.le hD.le, abs_mul, abs_of_pos (inv_pos.2 hD), inv_mul_cancel_right₀ hD.ne']
 
 section
-variable {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+variable {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
 /-- `(a/D)^s D^s = a^s` for an integer `s` or `a > 0`. -/
-theorem Laws.scale_ratio (L : Laws I P) (O : NearLaws I P) (J : PowerIdentities I P) {a D s : 𝕜}
+theorem InterpretationLaws.div_pow_mul_pow_eq (L : InterpretationLaws I P) (O : InterpretationLawsNearPoint I P) (J : PowerIdentities I P) {a D s : 𝕜}
     (ha : (∃ k : ℤ, s = k) ∨ I.lt 0 a) (a0 : a ≠ 0) (h : P.powDefined D s) :
     P.powDefined a s ∧ P.powDefined (a * D⁻¹) s ∧ P.pow (a * D⁻¹) s ≠ 0 ∧
       P.pow (a * D⁻¹) s * P.pow D s = P.pow a s := by
@@ -211,7 +211,7 @@ theorem Laws.scale_ratio (L : Laws I P) (O : NearLaws I P) (J : PowerIdentities 
 
 /-- `y = x / (D₁ D₂)^(1/z)` for `Dᵢ = aᵢ + bᵢ x^n` with `a₂ b₁ + a₁ b₂ = 0` and `z = 2 n`:
 `1 - b₁ b₂ y^z = a₁ a₂ / (D₁ D₂)`. -/
-theorem Laws.over_root_pair (L : Laws I P) {a₁ b₁ a₂ b₂ v n : 𝕜} {z : ℤ} (hz : 2 * n = z) (n0 : n ≠ 0)
+theorem InterpretationLaws.over_root_pair (L : InterpretationLaws I P) {a₁ b₁ a₂ b₂ v n : 𝕜} {z : ℤ} (hz : 2 * n = z) (n0 : n ≠ 0)
     (hab : a₂ * b₁ + a₁ * b₂ = 0) (hn : P.powDefined v n)
     (h₁ : P.powDefined (a₁ + b₁ * P.pow v n) (z : 𝕜)⁻¹) (h₂ : P.powDefined (a₂ + b₂ * P.pow v n) (z : 𝕜)⁻¹) :
     let R := P.pow (a₁ + b₁ * P.pow v n) (z : 𝕜)⁻¹ * P.pow (a₂ + b₂ * P.pow v n) (z : 𝕜)⁻¹
@@ -231,7 +231,7 @@ theorem Laws.over_root_pair (L : Laws I P) {a₁ b₁ a₂ b₂ v n : 𝕜} {z :
     rw [Int.cast_ofNat, mul_comm, hz, L.pow.pow_int] at this
     exact_mod_cast this
   have e : ∀ {u r : 𝕜}, u ≠ 0 → P.pow u (r - 1) = P.pow u r * u⁻¹ := fun {u r} hu => by
-    rw [L.pow.pow_eq (p := r) (-1) hu (by push_cast; ring), zpow_neg_one]
+    rw [L.pow.pow_eq_pow_mul_zpow (p := r) (-1) hu (by push_cast; ring), zpow_neg_one]
   have hR : ∀ {u : 𝕜}, P.powDefined u (z : 𝕜)⁻¹ → P.pow u (z : 𝕜)⁻¹ ^ z = u := fun {u} hr => by
     have := (L.alg.mul_int _ _ z hr).2
     rwa [inv_mul_cancel₀ zc, L.pow.pow_one, eq_comm] at this
@@ -263,14 +263,14 @@ theorem Laws.over_root_pair (L : Laws I P) {a₁ b₁ a₂ b₂ v n : 𝕜} {z :
 
 /-- The integrand after that substitution, with any factor `W ≠ 0`: for `s = p + (j + 1)/z`
 `x^j D₁^p D₂^p = (W D₁^s D₂^s) (y^j / ((a₁ a₂ / (D₁ D₂)) W)) y'`. -/
-theorem Laws.over_root_pair_factor (L : Laws I P) {D₁ D₂ a v p s W : 𝕜} {z j : ℤ} (a0 : a ≠ 0) (W0 : W ≠ 0)
+theorem InterpretationLaws.over_root_pair_factor (L : InterpretationLaws I P) {D₁ D₂ a v p s W : 𝕜} {z j : ℤ} (a0 : a ≠ 0) (W0 : W ≠ 0)
     (h₁ : P.powDefined D₁ p) (h₂ : P.powDefined D₂ p) (r₁ : P.powDefined D₁ (z : 𝕜)⁻¹)
     (r₂ : P.powDefined D₂ (z : 𝕜)⁻¹) (hs : s = p + ((j + 1 : ℤ) : 𝕜) * (z : 𝕜)⁻¹) :
     P.powDefined D₁ s ∧ P.powDefined D₂ s ∧ v ^ j * P.pow D₁ p * P.pow D₂ p =
       W * (P.pow D₁ s * P.pow D₂ s) * ((v * (P.pow D₁ (z : 𝕜)⁻¹ * P.pow D₂ (z : 𝕜)⁻¹)⁻¹) ^ j *
         (a * (D₁ * D₂)⁻¹ * W)⁻¹ * (a * (P.pow D₁ (z : 𝕜)⁻¹ * P.pow D₂ (z : 𝕜)⁻¹)⁻¹ * (D₁ * D₂)⁻¹)) := by
-  obtain ⟨s1, s2⟩ := L.split_root h₁ r₁ hs
-  obtain ⟨t1, t2⟩ := L.split_root h₂ r₂ hs
+  obtain ⟨s1, s2⟩ := L.pow_eq_shifted_pow_div_root_zpow h₁ r₁ hs
+  obtain ⟨t1, t2⟩ := L.pow_eq_shifted_pow_div_root_zpow h₂ r₂ hs
   refine ⟨s1, t1, ?_⟩
   have D₁0 := L.pow.ne_zero _ _ h₁
   have D₂0 := L.pow.ne_zero _ _ h₂
@@ -283,37 +283,37 @@ theorem Laws.over_root_pair_factor (L : Laws I P) {D₁ D₂ a v p s W : 𝕜} {
 end
 
 /-- `(a₁/D₁)^s (a₂/D₂)^s = (a₁ a₂ / (D₁ D₂))^s` off the cuts for `Dᵢ/aᵢ = 1 ± ζ`. -/
-theorem conjugate_ratio_complex (E : Ext ℂ) {a₁ a₂ D₁ D₂ s : ℂ} (h : D₁ * a₂ + D₂ * a₁ = 2 * a₁ * a₂)
+theorem conjugate_ratio_complex (E : HeadInterpretation ℂ) {a₁ a₂ D₁ D₂ s : ℂ} (h : D₁ * a₂ + D₂ * a₁ = 2 * a₁ * a₂)
     (h₁ : a₁ * D₁⁻¹ ∈ Complex.slitPlane) (h₂ : a₂ * D₂⁻¹ ∈ Complex.slitPlane) :
-    (PowerExt.complexWith E).powDefined (a₁ * a₂ * (D₁ * D₂)⁻¹) s ∧
-      (PowerExt.complexWith E).pow (a₁ * a₂ * (D₁ * D₂)⁻¹) s =
-        (PowerExt.complexWith E).pow (a₁ * D₁⁻¹) s * (PowerExt.complexWith E).pow (a₂ * D₂⁻¹) s := by
-  have L := Laws.complexWith E
+    (PowerExtension.complexWithHeads E).powDefined (a₁ * a₂ * (D₁ * D₂)⁻¹) s ∧
+      (PowerExtension.complexWithHeads E).pow (a₁ * a₂ * (D₁ * D₂)⁻¹) s =
+        (PowerExtension.complexWithHeads E).pow (a₁ * D₁⁻¹) s * (PowerExtension.complexWithHeads E).pow (a₂ * D₂⁻¹) s := by
+  have L := InterpretationLaws.complexWithHeads E
   have a₁0 := left_ne_zero_of_mul (Complex.slitPlane_ne_zero h₁)
   have a₂0 := left_ne_zero_of_mul (Complex.slitPlane_ne_zero h₂)
   have k : ∀ a w : ℂ, (a * w⁻¹)⁻¹ = a⁻¹ * w := fun a w => by rw [mul_inv, inv_inv]
-  have g₁ : (PowerExt.complexWith E).powDefined (a₁⁻¹ * D₁) s := .inl (k a₁ D₁ ▸ reciprocal_mem_slitPlane h₁)
-  have g₂ : (PowerExt.complexWith E).powDefined (a₂⁻¹ * D₂) s := .inl (k a₂ D₂ ▸ reciprocal_mem_slitPlane h₂)
-  obtain ⟨c1, c2⟩ := (NearLaws.complexWith E).conj (a₁⁻¹ * D₁) (a₂⁻¹ * D₂) 1 1 s
-    (.inr ⟨(show (Interp.complex.withExt E).lt 0 1 from by simp [Interp.withExt, Interp.complex]), (show (Interp.complex.withExt E).lt 0 1 from by simp [Interp.withExt, Interp.complex])⟩) (by field_simp; linear_combination h)
+  have g₁ : (PowerExtension.complexWithHeads E).powDefined (a₁⁻¹ * D₁) s := .inl (k a₁ D₁ ▸ reciprocal_mem_slitPlane h₁)
+  have g₂ : (PowerExtension.complexWithHeads E).powDefined (a₂⁻¹ * D₂) s := .inl (k a₂ D₂ ▸ reciprocal_mem_slitPlane h₂)
+  obtain ⟨c1, c2⟩ := (InterpretationLawsNearPoint.complexWithHeads E).conj (a₁⁻¹ * D₁) (a₂⁻¹ * D₂) 1 1 s
+    (.inr ⟨(show (FieldInterpretation.complex.withHeadInterpretation E).lt 0 1 from by simp [FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex]), (show (FieldInterpretation.complex.withHeadInterpretation E).lt 0 1 from by simp [FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex])⟩) (by field_simp; linear_combination h)
   have g := c1.2 ⟨g₁, g₂⟩
   have e := c2 g
-  obtain ⟨p1, p2⟩ := L.pow_recip (.complexWith E) g
-  have q1 := (L.pow_recip (.complexWith E) g₁).2
-  have q2 := (L.pow_recip (.complexWith E) g₂).2
+  obtain ⟨p1, p2⟩ := L.pow_reciprocal (.complexWithHeads E) g
+  have q1 := (L.pow_reciprocal (.complexWithHeads E) g₁).2
+  have q2 := (L.pow_reciprocal (.complexWithHeads E) g₂).2
   have k' : ∀ a w : ℂ, (a⁻¹ * w)⁻¹ = a * w⁻¹ := fun a w => by rw [mul_inv, inv_inv]
   rw [mul_inv, k', k', show a₁ * D₁⁻¹ * (a₂ * D₂⁻¹) = a₁ * a₂ * (D₁ * D₂)⁻¹ by rw [mul_inv]; ring] at p1 p2
   rw [k'] at q1 q2
   exact ⟨p1, by rw [p2, e, q1, q2, mul_inv]⟩
 
-/-- `read_cutAway` for two cuts. -/
-theorem read_cutAway_pair (E : Ext ℂ) (F e₁ e₂ : Expr) (ρ : String → ℂ)
-    (h : DefinedF (Interp.complex.withExt E) (PowerExt.complexWith E) ρ (cutAway F [e₁, e₂])) :
-    Dom (Interp.complex.withExt E) (PowerExt.complexWith E) ρ F ∧
-      val (Interp.complex.withExt E) (PowerExt.complexWith E) ρ e₁ ∈ Complex.slitPlane ∧
-      val (Interp.complex.withExt E) (PowerExt.complexWith E) ρ e₂ ∈ Complex.slitPlane := by
-  have L := Laws.complexWith E
-  obtain ⟨h1, h2⟩ := (definedF_cutAway_complex F [e₁, e₂]).1 h
-  exact ⟨(L.read _ _).2.1 h1, (L.read _ _).1 ▸ (h2 e₁ (by simp)).2, (L.read _ _).1 ▸ (h2 e₂ (by simp)).2⟩
+/-- `termIsDefined_and_mem_slitPlane_of_undefinedOnBranchCutsOf` for two cuts. -/
+theorem termIsDefined_and_mem_slitPlane_of_undefinedOnBranchCutsOf_pair (E : HeadInterpretation ℂ) (F e₁ e₂ : Expr) (ρ : String → ℂ)
+    (h : DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) ρ (undefinedOnBranchCutsOf F [e₁, e₂])) :
+    TermIsDefined (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) ρ F ∧
+      exprValue (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) ρ e₁ ∈ Complex.slitPlane ∧
+      exprValue (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) ρ e₂ ∈ Complex.slitPlane := by
+  have L := InterpretationLaws.complexWithHeads E
+  obtain ⟨h1, h2⟩ := (definedWithPowers_undefinedOnBranchCutsOf_complex F [e₁, e₂]).1 h
+  exact ⟨(L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 h1, (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).1 ▸ (h2 e₁ (by simp)).2, (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).1 ▸ (h2 e₂ (by simp)).2⟩
 
 end OSR.Toolkit

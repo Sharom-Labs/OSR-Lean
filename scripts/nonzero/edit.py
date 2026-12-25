@@ -31,7 +31,7 @@ def value_end(text: str, start: int) -> int:
 
 def base(b: Block) -> str | None:
     """X of `{ X with … }`, or of a definition `:= X`."""
-    m = WITH.search(b.text) or re.search(r"CRule\s*:=\s*([\w.']+)\s*$", b.text.rstrip())
+    m = WITH.search(b.text) or re.search(r"CalculusRule\s*:=\s*([\w.']+)\s*$", b.text.rstrip())
     return m[1] if m else None
 
 
@@ -42,7 +42,7 @@ def conditions(b: Block, lib: Library) -> str:
         return b.text[m.end():value_end(b.text, m.end())].strip()
     x = base(b)
     if x is None:
-        if not re.search(r"CRule\s+where\b", b.text):
+        if not re.search(r"CalculusRule\s+where\b", b.text):
             raise ValueError(f"no conditions found in {b.name}")
         return "[]"
     c = lib.resolve(x, b)
@@ -57,7 +57,7 @@ def set_conditions(b: Block, value: str) -> str:
         while text[end - 1].isspace():
             end -= 1
         return text[:m.end()] + value + text[end:]
-    if re.search(r"CRule\s+where\b", text):
+    if re.search(r"CalculusRule\s+where\b", text):
         first = "priority" if "\n  priority :=" in text else "independent"
         out = re.sub(rf"\n  (?={first} :=)",
                      lambda _: f"\n  conditions := {value}\n  ", text, count=1)
@@ -67,7 +67,7 @@ def set_conditions(b: Block, value: str) -> str:
     if WITH.search(text):
         k = text.rindex("}")
         return text[:k].rstrip() + f",\n  conditions := {value} }}" + text[k + 1:]
-    m = re.search(r"CRule\s*:=\s*(\S.*?)(\s*)$", text, re.S)
+    m = re.search(r"CalculusRule\s*:=\s*(\S.*?)(\s*)$", text, re.S)
     whole = m[1] if re.fullmatch(r"[\w.']+", m[1]) else f"({m[1]})"
     return text[:m.start(1)] + f"{{ {whole} with\n  conditions := {value} }}" + m[2]
 

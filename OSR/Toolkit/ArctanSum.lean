@@ -11,11 +11,11 @@ namespace OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
 /-- Where both arctangents have a value, off their cuts over ℂ, their sum is `π/2` or `-π/2`. -/
-def ArctanSum {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : Interp 𝕜) : Prop :=
+def ArctanAddArctanInvLaw {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : FieldInterpretation 𝕜) : Prop :=
   ∀ z, z ≠ 0 → I.arctanDefined z → I.arctanDefined z⁻¹ →
     2 * (I.arctan z + I.arctan z⁻¹) = I.pi ∨ 2 * (I.arctan z + I.arctan z⁻¹) = -I.pi
 
-theorem ArctanSum.realWith (E : Ext ℝ) : ArctanSum (Interp.real.withExt E) := fun z h0 _ _ => by
+theorem ArctanAddArctanInvLaw.realWithHeads (E : HeadInterpretation ℝ) : ArctanAddArctanInvLaw (FieldInterpretation.real.withHeadInterpretation E) := fun z h0 _ _ => by
   change 2 * (Real.arctan z + Real.arctan z⁻¹) = Real.pi ∨ 2 * (Real.arctan z + Real.arctan z⁻¹) = -Real.pi
   rcases lt_or_gt_of_ne h0 with h | h
   · right
@@ -25,9 +25,9 @@ theorem ArctanSum.realWith (E : Ext ℝ) : ArctanSum (Interp.real.withExt E) := 
     rw [Real.arctan_inv_of_pos h]
     ring
 
-theorem ArctanSum.offLog (E : Ext ℂ) : ArctanSum (offLog E) := fun z h0 h1 h2 => by
-  obtain ⟨a1, a2⟩ := arctan_argument_mem h1
-  obtain ⟨b1, b2⟩ := arctan_argument_mem h2
+theorem ArctanAddArctanInvLaw.complex_away_from_log_cut (E : HeadInterpretation ℂ) : ArctanAddArctanInvLaw (complexAwayFromLogCut E) := fun z h0 h1 h2 => by
+  obtain ⟨a1, a2⟩ := arctan_logarithm_argument_mem_slitPlane h1
+  obtain ⟨b1, b2⟩ := arctan_logarithm_argument_mem_slitPlane h2
   change 2 * (Complex.arctan z + Complex.arctan z⁻¹) = (Real.pi : ℂ) ∨
     2 * (Complex.arctan z + Complex.arctan z⁻¹) = -(Real.pi : ℂ)
   simp only [Complex.arctan]

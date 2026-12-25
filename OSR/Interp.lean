@@ -22,11 +22,11 @@ rewrite merely because both sides agree on totalized junk values.
 namespace OSR
 
 /-- The integer a value is equal to, if any (classical).  In a field of
-characteristic zero this integer is unique (`intValue?_eq`). -/
+characteristic zero this integer is unique (`intValue?_eq_some_iff`). -/
 noncomputable def intValue? {α : Type} [Field α] (v : α) : Option ℤ :=
   open Classical in if h : ∃ n : ℤ, (n : α) = v then some h.choose else none
 
-theorem intValue?_eq {α : Type} [Field α] [CharZero α] (v : α) (n : ℤ) :
+theorem intValue?_eq_some_iff {α : Type} [Field α] [CharZero α] (v : α) (n : ℤ) :
     intValue? v = some n ↔ v = n := by
   unfold intValue?
   split
@@ -43,9 +43,9 @@ theorem intValue?_eq {α : Type} [Field α] [CharZero α] (v : α) (n : ℤ) :
 
 theorem intValue?_intCast {α : Type} [Field α] [CharZero α] (n : ℤ) :
     intValue? (n : α) = some n :=
-  (intValue?_eq _ _).2 rfl
+  (intValue?_eq_some_iff _ _).2 rfl
 
-namespace Fn
+namespace RealFunctions
 
 /-- `transc1#coth`: `coth A = 1/tanh A` (CMP). -/
 noncomputable def coth (x : ℝ) : ℝ := 1 / Real.tanh x
@@ -58,10 +58,10 @@ noncomputable def sec (x : ℝ) : ℝ := 1 / Real.cos x
 /-- `transc1#csc`: `csc A = 1/sin A` (CMP). -/
 noncomputable def csc (x : ℝ) : ℝ := 1 / Real.sin x
 
-end Fn
+end RealFunctions
 
 /-! The complex reciprocal functions, defined as in the CMP. -/
-namespace FnC
+namespace ComplexFunctions
 
 /-- `transc1#sec` over ℂ: `sec z = 1/cos z`. -/
 noncomputable def sec (z : ℂ) : ℂ := 1 / Complex.cos z
@@ -92,31 +92,31 @@ noncomputable def arcsinh (z : ℂ) : ℂ := Complex.log (z + sqrt (z ^ 2 + 1))
 its branch cut `(-∞, 1]` (where `z - 1` is off the negative reals and not 0). -/
 noncomputable def arccosh (z : ℂ) : ℂ := Complex.log (z + sqrt (z - 1) * sqrt (z + 1))
 
-end FnC
+end ComplexFunctions
 
 /-- A partial function: its value and where it is defined (core v2: the
 functions a `bind` head or a predicate head receives). -/
-structure PFun (α : Type) where
+structure PartialFunction (α : Type) where
   val : α → α
   dom : α → Prop
 
 /-- The open part of an interpretation (core v2): the meaning of head symbols
 (`Expr.head`, `Expr.bind`, `Cond.pred`) and of function metavariables
-(`Expr.fn`).  A rule's statement quantifies over every `Ext` that gives the
-heads it uses their registered meaning (`Ext.Admits`). -/
-structure Ext (α : Type) where
-  head : OMSymbol → List α → α
-  headDefined : OMSymbol → List α → Prop
+(`Expr.fn`).  A rule's statement quantifies over every `HeadInterpretation` that gives the
+heads it uses their registered meaning (`HeadInterpretation.Admits`). -/
+structure HeadInterpretation (α : Type) where
+  head : OpenMathSymbol → List α → α
+  headDefined : OpenMathSymbol → List α → Prop
   /-- The value of a binder head: it sees the values of its functions; where
   they are defined only matters to `bindDefined`. -/
-  bind : OMSymbol → List (α → α) → List α → α
-  bindDefined : OMSymbol → List (PFun α) → List α → Prop
-  pred : OMSymbol → List (PFun α) → List α → Prop
+  bind : OpenMathSymbol → List (α → α) → List α → α
+  bindDefined : OpenMathSymbol → List (PartialFunction α) → List α → Prop
+  pred : OpenMathSymbol → List (PartialFunction α) → List α → Prop
   fn : String → List α → α
   fnDefined : String → List α → Prop
 
 /-- Nothing interpreted: every open construct is undefined. -/
-def Ext.none {α : Type} [Zero α] : Ext α where
+def HeadInterpretation.none {α : Type} [Zero α] : HeadInterpretation α where
   head _ _ := 0
   headDefined _ _ := False
   bind _ _ _ := 0
@@ -128,7 +128,7 @@ def Ext.none {α : Type} [Zero α] : Ext α where
 /-- The domain-specific part of an interpretation.  Arithmetic comes from the
 `Field` structure; transcendental symbols and their definedness conditions are
 given here. -/
-structure Interp (α : Type) [Field α] where
+structure FieldInterpretation (α : Type) [Field α] where
   sin : α → α
   cos : α → α
   tan : α → α
@@ -151,20 +151,20 @@ structure Interp (α : Type) [Field α] where
   toInt?_eq : ∀ v n, toInt? v = some n ↔ v = (n : α)
   /-- The further unary functions (hyperbolic, reciprocal trigonometric,
   inverse trigonometric and hyperbolic). -/
-  fn : Op1 → α → α
+  fn : UnaryOperation → α → α
   /-- Where each further unary function is defined.  `False` marks a function
   without an interpretation in this domain. -/
-  fnDefined : Op1 → α → Prop
+  fnDefined : UnaryOperation → α → Prop
   /-- `arith1#root`. -/
   root : α → α → α
   /-- Where `arith1#root` is defined (index 2: the square root of a nonnegative
   real, or of a complex number off the negative reals). -/
   rootDefined : α → α → Prop
   /-- The open part (core v2); by default nothing is interpreted. -/
-  ext : Ext α := Ext.none
+  ext : HeadInterpretation α := HeadInterpretation.none
 
 /-- Real interpretation, using Mathlib's `Real` functions. -/
-noncomputable def Interp.real : Interp ℝ where
+noncomputable def FieldInterpretation.real : FieldInterpretation ℝ where
   sin := Real.sin
   cos := Real.cos
   tan := Real.tan
@@ -177,11 +177,11 @@ noncomputable def Interp.real : Interp ℝ where
   lnDefined x := 0 < x
   lt x y := x < y
   toInt? := intValue?
-  toInt?_eq := intValue?_eq
+  toInt?_eq := intValue?_eq_some_iff
   fn o := match o with
     | .sinh => Real.sinh | .cosh => Real.cosh | .tanh => Real.tanh
-    | .coth => Fn.coth | .sech => Fn.sech | .csch => Fn.csch
-    | .cot => Real.cot | .sec => Fn.sec | .csc => Fn.csc
+    | .coth => RealFunctions.coth | .sech => RealFunctions.sech | .csch => RealFunctions.csch
+    | .cot => Real.cot | .sec => RealFunctions.sec | .csc => RealFunctions.csc
     | .arcsin => Real.arcsin | .arccos => Real.arccos
     | .arcsinh => Real.arsinh | .arccosh => Real.arcosh | .arctanh => Real.artanh
     | .abs => fun x => |x|
@@ -198,7 +198,7 @@ noncomputable def Interp.real : Interp ℝ where
   rootDefined x n := intValue? n = some 2 ∧ 0 ≤ x
 
 /-- Complex interpretation, using Mathlib's `Complex` functions. -/
-noncomputable def Interp.complex : Interp ℂ where
+noncomputable def FieldInterpretation.complex : FieldInterpretation ℂ where
   sin := Complex.sin
   cos := Complex.cos
   tan := Complex.tan
@@ -214,14 +214,14 @@ noncomputable def Interp.complex : Interp ℂ where
   -- both operands real and ordered.
   lt z w := z.im = 0 ∧ w.im = 0 ∧ z.re < w.re
   toInt? := intValue?
-  toInt?_eq := intValue?_eq
+  toInt?_eq := intValue?_eq_some_iff
   fn o := match o with
     | .sinh => Complex.sinh | .cosh => Complex.cosh | .tanh => Complex.tanh
     | .cot => Complex.cot
-    | .sec => FnC.sec | .csc => FnC.csc | .sech => FnC.sech | .csch => FnC.csch
-    | .coth => FnC.coth | .arctanh => FnC.arctanh
-    | .arcsin => FnC.arcsin | .arccos => FnC.arccos | .arcsinh => FnC.arcsinh
-    | .arccosh => FnC.arccosh
+    | .sec => ComplexFunctions.sec | .csc => ComplexFunctions.csc | .sech => ComplexFunctions.sech | .csch => ComplexFunctions.csch
+    | .coth => ComplexFunctions.coth | .arctanh => ComplexFunctions.arctanh
+    | .arcsin => ComplexFunctions.arcsin | .arccos => ComplexFunctions.arccos | .arcsinh => ComplexFunctions.arcsinh
+    | .arccosh => ComplexFunctions.arccosh
     | .abs => fun z => (‖z‖ : ℂ)
     | _ => fun _ => 0
   -- Every unary function has a complex interpretation; the inverse functions are
@@ -240,7 +240,7 @@ noncomputable def Interp.complex : Interp ℂ where
   -- `arith1#root` with index 2: the principal square root, defined off its branch
   -- cut (the negative reals), where it is analytic, and at 0. Unlike `ln`, which is
   -- defined on its cut, a square root is not defined at a negative real.
-  root z _ := FnC.sqrt z
+  root z _ := ComplexFunctions.sqrt z
   rootDefined z n := intValue? n = some 2 ∧ (z ∈ Complex.slitPlane ∨ z = 0)
 
 variable {α : Type} [Field α]
@@ -249,7 +249,7 @@ mutual
 
 /-- The value of an expression under an interpretation and a variable
 assignment. -/
-def eval (I : Interp α) (env : String → α) : Expr → α
+def eval (I : FieldInterpretation α) (env : String → α) : Expr → α
   | .var n => env n
   | .int z => (z : α)
   | .const .pi => I.pi
@@ -272,30 +272,30 @@ def eval (I : Interp α) (env : String → α) : Expr → α
     | none => 0
   | .nil => 0
   | .cons _ _ => 0
-  | .head s as => I.ext.head s (evalArgs I env as)
-  | .fn f as => I.ext.fn f (evalArgs I env as)
-  | .bind s x bs as => I.ext.bind s (evalBodies I env x bs) (evalArgs I env as)
+  | .head s as => I.ext.head s (evalArguments I env as)
+  | .fn f as => I.ext.fn f (evalArguments I env as)
+  | .bind s x bs as => I.ext.bind s (evalBodies I env x bs) (evalArguments I env as)
 
 /-- The values of an argument list. -/
-def evalArgs (I : Interp α) (env : String → α) : Expr → List α
-  | .cons a as => eval I env a :: evalArgs I env as
+def evalArguments (I : FieldInterpretation α) (env : String → α) : Expr → List α
+  | .cons a as => eval I env a :: evalArguments I env as
   | _ => []
 
 /-- The functions of `x` a list of bodies denotes. -/
-def evalBodies (I : Interp α) (env : String → α) (x : String) : Expr → List (α → α)
+def evalBodies (I : FieldInterpretation α) (env : String → α) (x : String) : Expr → List (α → α)
   | .cons b bs => (fun v => eval I (Function.update env x v) b) :: evalBodies I env x bs
   | _ => []
 
 /-- The functions of `x` a list of bodies denotes, with their domains. -/
-def evalFns (I : Interp α) (env : String → α) (x : String) : Expr → List (PFun α)
+def evalBodiesAsFunctions (I : FieldInterpretation α) (env : String → α) (x : String) : Expr → List (PartialFunction α)
   | .cons b bs => ⟨fun v => eval I (Function.update env x v) b,
-      fun v => Defined I (Function.update env x v) b⟩ :: evalFns I env x bs
+      fun v => Defined I (Function.update env x v) b⟩ :: evalBodiesAsFunctions I env x bs
   | _ => []
 
 /-- Whether every operation in the expression is applied inside its domain of
 definition, following the OpenMath operation rather than Lean's totalization.
 Argument list cells (`nil`, `cons`) are not values and are never defined. -/
-def Defined (I : Interp α) (env : String → α) : Expr → Prop
+def Defined (I : FieldInterpretation α) (env : String → α) : Expr → Prop
   | .var _ => True
   | .int _ => True
   | .const _ => True
@@ -317,32 +317,32 @@ def Defined (I : Interp α) (env : String → α) : Expr → Prop
       ∃ n, I.toInt? (eval I env e) = some n ∧ (n < 0 → eval I env a ≠ 0)
   | .nil => False
   | .cons _ _ => False
-  | .head s as => DefinedArgs I env as ∧ I.ext.headDefined s (evalArgs I env as)
-  | .fn f as => DefinedArgs I env as ∧ I.ext.fnDefined f (evalArgs I env as)
-  | .bind s x bs as => DefinedArgs I env as ∧ DefinedSomewhere I env x bs ∧
-      I.ext.bindDefined s (evalFns I env x bs) (evalArgs I env as)
+  | .head s as => DefinedArguments I env as ∧ I.ext.headDefined s (evalArguments I env as)
+  | .fn f as => DefinedArguments I env as ∧ I.ext.fnDefined f (evalArguments I env as)
+  | .bind s x bs as => DefinedArguments I env as ∧ DefinedSomewhere I env x bs ∧
+      I.ext.bindDefined s (evalBodiesAsFunctions I env x bs) (evalArguments I env as)
 
 /-- Every element of an argument list is defined (and it is a list). -/
-def DefinedArgs (I : Interp α) (env : String → α) : Expr → Prop
+def DefinedArguments (I : FieldInterpretation α) (env : String → α) : Expr → Prop
   | .nil => True
-  | .cons a as => Defined I env a ∧ DefinedArgs I env as
+  | .cons a as => Defined I env a ∧ DefinedArguments I env as
   | _ => False
 
 /-- Every body of a binder head is defined at some value of the bound
 variable (and the bodies form a list).  A binder application whose body is
 nowhere defined is not defined: an undefined parameter inside a body makes the
 whole application undefined, as it does for every other operation. -/
-def DefinedSomewhere (I : Interp α) (env : String → α) (x : String) : Expr → Prop
+def DefinedSomewhere (I : FieldInterpretation α) (env : String → α) (x : String) : Expr → Prop
   | .nil => True
   | .cons b bs => (∃ v, Defined I (Function.update env x v) b) ∧ DefinedSomewhere I env x bs
   | _ => False
 
 end
 
-theorem Interp.toInt?_cast (I : Interp α) (n : ℤ) : I.toInt? (n : α) = some n :=
+theorem FieldInterpretation.toInt?_cast (I : FieldInterpretation α) (n : ℤ) : I.toInt? (n : α) = some n :=
   (I.toInt?_eq _ _).2 rfl
 
-theorem eval_pow_of {I : Interp α} {env : String → α} {a e : Expr} {n : ℤ}
+theorem eval_pow_of_toInt?_eq_some {I : FieldInterpretation α} {env : String → α} {a e : Expr} {n : ℤ}
     (h : I.toInt? (eval I env e) = some n) : eval I env (.pow a e) = eval I env a ^ n := by
   simp [eval, h]
 

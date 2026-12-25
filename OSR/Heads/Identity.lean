@@ -17,19 +17,19 @@ namespace OSR.Heads
 
 variable {α : Type}
 
-def identityMeaning : Meaning α :=
+def identicallyEqualMeaning : HeadMeaning α :=
   .predicate fun fs _ => match fs with
     | [f, g] => ∀ v, f.dom v ∧ g.dom v ∧ f.val v = g.val v
     | _ => False
 
-def constantMeaning : Meaning α :=
+def constantMeaning : HeadMeaning α :=
   .predicate fun fs _ => match fs with
     | [f] => ∀ v w, f.dom v ∧ f.val v = f.val w
     | _ => False
 
-def identity : HeadSem :=
-  { sym := ⟨"osr1", "identity"⟩, real := some identityMeaning, complex := some identityMeaning }
-def constant : HeadSem :=
+def identicallyEqual : HeadSemantics :=
+  { sym := ⟨"osr1", "identity"⟩, real := some identicallyEqualMeaning, complex := some identicallyEqualMeaning }
+def constant : HeadSemantics :=
   { sym := ⟨"osr1", "constant"⟩, real := some constantMeaning, complex := some constantMeaning }
 
 end OSR.Heads

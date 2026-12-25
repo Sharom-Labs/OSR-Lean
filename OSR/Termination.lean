@@ -26,8 +26,8 @@ namespace OSR
 structure Weight where
   int : Int → Nat
   const : Const → Nat
-  op1 : Op1 → Nat → Nat
-  op2 : Op2 → Nat → Nat → Nat
+  op1 : UnaryOperation → Nat → Nat
+  op2 : BinaryOperation → Nat → Nat → Nat
   /-- Weight of `a ^ e` from the weights of `a` and `e`. -/
   pow : Nat → Nat → Nat
   mono1 : ∀ o a a', a < a' → op1 o a < op1 o a'
@@ -54,14 +54,14 @@ left-hand side, whatever the weights of its variables. -/
 def Decreases (W : Weight) (r : Rule) : Prop :=
   ∀ env, W.eval env r.rhs < W.eval env r.lhs
 
-theorem eval_subst (W : Weight) (env : String → Nat) (σ : Subst) :
+theorem eval_substitution (W : Weight) (env : String → Nat) (σ : Substitution) :
     ∀ e : Expr, W.eval env (e.subst σ) = W.eval (fun n => W.eval env (σ.apply n)) e
   | .var n => by simp [Expr.subst, eval]
   | .int z => by simp [Expr.subst, eval]
   | .const c => by simp [Expr.subst, eval]
-  | .app1 o a => by simp [Expr.subst, eval, eval_subst W env σ a]
-  | .app2 o a b => by simp [Expr.subst, eval, eval_subst W env σ a, eval_subst W env σ b]
-  | .pow a b => by simp [Expr.subst, eval, eval_subst W env σ a, eval_subst W env σ b]
+  | .app1 o a => by simp [Expr.subst, eval, eval_substitution W env σ a]
+  | .app2 o a b => by simp [Expr.subst, eval, eval_substitution W env σ a, eval_substitution W env σ b]
+  | .pow a b => by simp [Expr.subst, eval, eval_substitution W env σ a, eval_substitution W env σ b]
   | .nil | .cons _ _ | .head _ _ | .fn _ _ | .bind _ _ _ _ => by simp [Expr.subst, eval]
 
 variable (W : Weight) (env : String → Nat)
@@ -84,7 +84,7 @@ theorem rootRewrite_lt : ∀ (rules : List Rule) (e : Expr) (s : String × Expr)
         simp only [Option.some.injEq] at h
         subst h
         have hd := hr r List.mem_cons_self hempty (fun n => W.eval env (σ.apply n))
-        rw [← matchExpr_subst hm, eval_subst, eval_subst]
+        rw [← subst_eq_of_matchExpr hm, eval_substitution, eval_substitution]
         exact hd
       · exact rootRewrite_lt rs e s hrs h
     · exact rootRewrite_lt rs e s hrs h

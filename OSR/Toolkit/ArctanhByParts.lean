@@ -9,7 +9,7 @@ public import OSR.Toolkit.ArctanByParts
 # Integration by parts with `arctanh (c + d T(x))`, where `T` is `tan`, `cot`, `tanh`, or `coth`
 
 `ExponentialRatio` says that `T = ε (y - σ)/(y + σ)` for `y = e^(2 a + 2 b x)` or `y = e^(2 i a + 2 i b x)`, over ℝ or ℂ.
-`ExponentialRatio.fractions` writes `w'/(1 - w²)` for `w = c + d T` as a sum of two fractions in `y`, and `ExponentialRatio.fraction`
+`ExponentialRatio.derivative_div_one_sub_sq_eq_two_fractions` writes `w'/(1 - w²)` for `w = c + d T` as a sum of two fractions in `y`, and `ExponentialRatio.derivative_div_one_sub_sq_eq_one_fraction`
 as one fraction where `(c - d ε)² = 1`.  This is the derivative of `arctanh w` and of `arctanh (1/w)`.
 -/
 
@@ -17,7 +17,7 @@ namespace OSR.Toolkit
 
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜}
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜}
 
 /-- `T = ε (y - σ)/(y + σ)` with `y' = k y`, near a point where `T` has a value. -/
 structure ExponentialRatio (T y : 𝕜 → 𝕜) (ε σ k t : 𝕜) : Prop where
@@ -26,11 +26,11 @@ structure ExponentialRatio (T y : 𝕜 → 𝕜) (ε σ k t : 𝕜) : Prop where
   eq : ∀ v, T v = ε * ((y v - σ) * (y v + σ)⁻¹)
   sq : σ ^ 2 = 1
 
-theorem ExpRatio.general {T y : ℂ → ℂ} {ε σ k t : ℂ} (R : ExpRatio T y ε σ k t) : ExponentialRatio T y ε σ k t :=
+theorem ExponentialRatioInArctanByParts.to_exponential_ratio {T y : ℂ → ℂ} {ε σ k t : ℂ} (R : ExponentialRatioInArctanByParts T y ε σ k t) : ExponentialRatio T y ε σ k t :=
   ⟨R.deriv, R.ne, R.eq, R.sq⟩
 
 /-- The derivatives of `arctanh w` and `arctanh (1/w)` are the same. -/
-theorem hasDerivAt_arctanh_of (A : InvCalc I) {w : 𝕜 → 𝕜} {w' t : 𝕜} (hw : HasDerivAt w w' t) :
+theorem hasDerivAt_arctanh_comp_and_arctanh_inv_comp (A : InverseFunctionDerivativeLaws I) {w : 𝕜 → 𝕜} {w' t : 𝕜} (hw : HasDerivAt w w' t) :
     (I.fnDefined .arctanh (w t) → 1 - w t ^ 2 ≠ 0 ∧ HasDerivAt (fun v => I.fn .arctanh (w v)) (w' * (1 - w t ^ 2)⁻¹) t) ∧
     (w t ≠ 0 → I.fnDefined .arctanh (w t)⁻¹ →
       1 - w t ^ 2 ≠ 0 ∧ HasDerivAt (fun v => I.fn .arctanh (w v)⁻¹) (w' * (1 - w t ^ 2)⁻¹) t) := by
@@ -43,57 +43,57 @@ theorem hasDerivAt_arctanh_of (A : InvCalc I) {w : 𝕜 → 𝕜} {w' t : 𝕜} 
   generalize 1 - w t ^ 2 = u at *
   field_simp
 
-private theorem hasDerivAt_exp_line (F : FunCalc I) (a b t : 𝕜) :
+private theorem hasDerivAt_interpretation_exp_linear (F : TrigAndExpLaws I) (a b t : 𝕜) :
     HasDerivAt (fun v => I.exp (a + b * v)) (b * I.exp (a + b * t)) t :=
   ((F.exp _).comp t (((hasDerivAt_id' t).const_mul b).const_add a)).congr_deriv (by ring)
 
-private theorem exp_double (F : FunCalc I) (a b v : 𝕜) : I.exp (2 * a + 2 * b * v) = I.exp (a + b * v) ^ 2 := by
+private theorem exp_double (F : TrigAndExpLaws I) (a b v : 𝕜) : I.exp (2 * a + 2 * b * v) = I.exp (a + b * v) ^ 2 := by
   rw [show 2 * a + 2 * b * v = (a + b * v) + (a + b * v) by ring, F.exp_add, sq]
 
-private theorem two_ne (F : FunCalc I) : (2 : 𝕜) ≠ 0 := fun h => by simpa [h] using F.half
+private theorem two_ne_zero_of_trigAndExpLaws (F : TrigAndExpLaws I) : (2 : 𝕜) ≠ 0 := fun h => by simpa [h] using F.half
 
-private theorem cancel_right {x y z : 𝕜} (h : z ≠ 0) : x * z * (y * z)⁻¹ = x * y⁻¹ := by
+private theorem mul_mul_inv_mul_cancel_right {x y z : 𝕜} (h : z ≠ 0) : x * z * (y * z)⁻¹ = x * y⁻¹ := by
   rw [← div_eq_mul_inv, ← div_eq_mul_inv, mul_div_mul_right _ _ h]
 
 namespace ExponentialRatio
 
-theorem tanh (F : FunCalc I) {a b t : 𝕜} (h : I.fn .cosh (a + b * t) ≠ 0) :
+theorem tanh (F : TrigAndExpLaws I) {a b t : 𝕜} (h : I.fn .cosh (a + b * t) ≠ 0) :
     ExponentialRatio (fun v => I.fn .tanh (a + b * v)) (fun v => I.exp (2 * a + 2 * b * v)) 1 1 (2 * b) t where
-  deriv := hasDerivAt_exp_line F _ _ t
+  deriv := hasDerivAt_interpretation_exp_linear F _ _ t
   ne := by
     have e := F.exp_ne (a + b * t)
-    have two := two_ne F
+    have two := two_ne_zero_of_trigAndExpLaws F
     rw [F.cosh_exp] at h
     rw [exp_double F]
     generalize I.exp (a + b * t) = z at *
     exact fun h1 => h (by field_simp; linear_combination h1)
   eq v := by
     have e := F.exp_ne (a + b * v)
-    have two := two_ne F
+    have two := two_ne_zero_of_trigAndExpLaws F
     rw [exp_double F, F.tanh_eq, F.sinh_exp, F.cosh_exp]
     generalize I.exp (a + b * v) = z at *
     rw [show (z - z⁻¹) * 2⁻¹ = (z ^ 2 - 1) * (2 * z)⁻¹ by field_simp, show (z + z⁻¹) * 2⁻¹ = (z ^ 2 + 1) * (2 * z)⁻¹ by field_simp,
-      cancel_right (inv_ne_zero (mul_ne_zero two e)), one_mul]
+      mul_mul_inv_mul_cancel_right (inv_ne_zero (mul_ne_zero two e)), one_mul]
   sq := one_pow 2
 
-theorem coth (F : FunCalc I) {a b t : 𝕜} (h : I.fn .sinh (a + b * t) ≠ 0) :
+theorem coth (F : TrigAndExpLaws I) {a b t : 𝕜} (h : I.fn .sinh (a + b * t) ≠ 0) :
     ExponentialRatio (fun v => I.fn .coth (a + b * v)) (fun v => I.exp (2 * a + 2 * b * v)) 1 (-1) (2 * b) t where
-  deriv := hasDerivAt_exp_line F _ _ t
+  deriv := hasDerivAt_interpretation_exp_linear F _ _ t
   ne := by
     have e := F.exp_ne (a + b * t)
-    have two := two_ne F
+    have two := two_ne_zero_of_trigAndExpLaws F
     rw [F.sinh_exp] at h
     rw [exp_double F]
     generalize I.exp (a + b * t) = z at *
     exact fun h1 => h (by field_simp; linear_combination h1)
   eq v := by
     have e := F.exp_ne (a + b * v)
-    have two := two_ne F
+    have two := two_ne_zero_of_trigAndExpLaws F
     rw [exp_double F, F.coth_eq, F.sinh_exp, F.cosh_exp]
     generalize I.exp (a + b * v) = z at *
     rw [show (z - z⁻¹) * 2⁻¹ = (z ^ 2 + -1) * (2 * z)⁻¹ by field_simp; ring,
       show (z + z⁻¹) * 2⁻¹ = (z ^ 2 - -1) * (2 * z)⁻¹ by field_simp; ring,
-      cancel_right (inv_ne_zero (mul_ne_zero two e)), one_mul]
+      mul_mul_inv_mul_cancel_right (inv_ne_zero (mul_ne_zero two e)), one_mul]
   sq := neg_one_sq
 
 variable {T y : 𝕜 → 𝕜} {k c d ε σ t : 𝕜}
@@ -106,7 +106,7 @@ theorem hasDerivAt (R : ExponentialRatio T y ε σ k t) (c d : 𝕜) :
   field_simp
   ring
 
-private theorem factors (R : ExponentialRatio T y ε σ k t) :
+private theorem one_sub_linear_and_one_add_linear_factors (R : ExponentialRatio T y ε σ k t) :
     σ * (1 - (c - d * ε)) + (1 - (c + d * ε)) * y t = (y t + σ) * (1 - (c + d * T t)) ∧
       σ * (1 + (c - d * ε)) + (1 + (c + d * ε)) * y t = (y t + σ) * (1 + (c + d * T t)) := by
   have h := mul_inv_cancel₀ R.ne
@@ -116,12 +116,12 @@ private theorem factors (R : ExponentialRatio T y ε σ k t) :
   · linear_combination -(d * ε * (y t - σ)) * h
 
 /-- `w'/(1 - w²)` as a sum of two fractions.  The factor `j` is 1 or -1 in the rules. -/
-theorem fractions (R : ExponentialRatio T y ε σ k t) (two : (2 : 𝕜) ≠ 0) (h1 : 1 - (c + d * T t) ^ 2 ≠ 0) {j κ p q r s : 𝕜}
+theorem derivative_div_one_sub_sq_eq_two_fractions (R : ExponentialRatio T y ε σ k t) (two : (2 : 𝕜) ≠ 0) (h1 : 1 - (c + d * T t) ^ 2 ≠ 0) {j κ p q r s : 𝕜}
     (hj : j ≠ 0) (hκ : κ = -(k * 2⁻¹)) (hp : p = j * (σ * (1 - (c - d * ε)))) (hq : q = j * (1 - (c + d * ε)))
     (hr : r = j * (σ * (1 + (c - d * ε)))) (hs : s = j * (1 + (c + d * ε))) :
     p + q * y t ≠ 0 ∧ r + s * y t ≠ 0 ∧ 2 * d * ε * σ * k * y t * ((y t + σ)⁻¹) ^ 2 * (1 - (c + d * T t) ^ 2)⁻¹ =
       κ * (q * (y t * (p + q * y t)⁻¹) - s * (y t * (r + s * y t)⁻¹)) := by
-  obtain ⟨e1, e2⟩ := R.factors (c := c) (d := d)
+  obtain ⟨e1, e2⟩ := R.one_sub_linear_and_one_add_linear_factors (c := c) (d := d)
   have h := R.ne
   have h2 : (1 - (c + d * T t)) * (1 + (c + d * T t)) ≠ 0 := fun h => h1 (by linear_combination h)
   have a := mul_ne_zero h (left_ne_zero_of_mul h2)
@@ -146,10 +146,10 @@ theorem fractions (R : ExponentialRatio T y ε σ k t) (two : (2 : 𝕜) ≠ 0) 
   linear_combination k * y t * e4
 
 /-- `w'/(1 - w²)` as one fraction where `(c - d ε)² = 1`. -/
-theorem fraction (R : ExponentialRatio T y ε σ k t) (two : (2 : 𝕜) ≠ 0) (h1 : 1 - (c + d * T t) ^ 2 ≠ 0) {κ p q : 𝕜}
+theorem derivative_div_one_sub_sq_eq_one_fraction (R : ExponentialRatio T y ε σ k t) (two : (2 : 𝕜) ≠ 0) (h1 : 1 - (c + d * T t) ^ 2 ≠ 0) {κ p q : 𝕜}
     (hc : p ^ 2 = 1) (hκ : κ = -(k * 2⁻¹)) (hp : p = c - d * ε) (hq : q = σ * c) :
     p + q * y t ≠ 0 ∧ 2 * d * ε * σ * k * y t * ((y t + σ)⁻¹) ^ 2 * (1 - (c + d * T t) ^ 2)⁻¹ = κ * (p + q * y t)⁻¹ := by
-  obtain ⟨e1, e2⟩ := R.factors (c := c) (d := d)
+  obtain ⟨e1, e2⟩ := R.one_sub_linear_and_one_add_linear_factors (c := c) (d := d)
   have h := R.ne
   have e : (1 - (c + d * T t) ^ 2) * (y t + σ) ^ 2 = -(4 * d * ε * σ * y t) * (p + q * y t) := by
     rw [show (1 - (c + d * T t) ^ 2) * (y t + σ) ^ 2 = (y t + σ) * (1 - (c + d * T t)) * ((y t + σ) * (1 + (c + d * T t))) by ring,
@@ -170,7 +170,7 @@ theorem fraction (R : ExponentialRatio T y ε σ k t) (two : (2 : 𝕜) ≠ 0) (
 end ExponentialRatio
 
 /-- `b sec²(z)/(1 - tan²(z)) = b sec(2 z)`, and the derivative of `tan`. -/
-theorem tan_secant (F : FunCalc I) {a b t : 𝕜} (h0 : I.cos (a + b * t) ≠ 0) :
+theorem hasDerivAt_tan_linear_and_sec_two_mul (F : TrigAndExpLaws I) {a b t : 𝕜} (h0 : I.cos (a + b * t) ≠ 0) :
     HasDerivAt (fun v => I.tan (a + b * v)) ((I.cos (a + b * t) ^ 2)⁻¹ * b) t ∧ (1 - I.tan (a + b * t) ^ 2 ≠ 0 →
       I.fnDefined .sec (2 * a + 2 * b * t) ∧
         (I.cos (a + b * t) ^ 2)⁻¹ * b * (1 - I.tan (a + b * t) ^ 2)⁻¹ = b * I.fn .sec (2 * a + 2 * b * t)) := by
@@ -196,7 +196,7 @@ theorem tan_secant (F : FunCalc I) {a b t : 𝕜} (h0 : I.cos (a + b * t) ≠ 0)
     field_simp
 
 /-- `-b csc²(z)/(1 - cot²(z)) = b sec(2 z)`, and the derivative of `cot`. -/
-theorem cot_secant (F : FunCalc I) {a b t : 𝕜} (h0 : I.sin (a + b * t) ≠ 0) :
+theorem hasDerivAt_cot_linear_and_sec_two_mul (F : TrigAndExpLaws I) {a b t : 𝕜} (h0 : I.sin (a + b * t) ≠ 0) :
     HasDerivAt (fun v => I.fn .cot (a + b * v)) (-(I.sin (a + b * t) ^ 2)⁻¹ * b) t ∧ (1 - I.fn .cot (a + b * t) ^ 2 ≠ 0 →
       I.fnDefined .sec (2 * a + 2 * b * t) ∧
         -(I.sin (a + b * t) ^ 2)⁻¹ * b * (1 - I.fn .cot (a + b * t) ^ 2)⁻¹ = b * I.fn .sec (2 * a + 2 * b * t)) := by

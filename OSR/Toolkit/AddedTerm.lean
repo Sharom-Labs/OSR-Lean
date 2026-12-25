@@ -14,38 +14,38 @@ noncomputable section
 namespace OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-/-- What `AntiderivRecHoldsF` says at one point. -/
-theorem AntiderivRecHoldsF.of_added {E : Ext ℂ} {x : String} {cs : List Cond} {F G D : Expr}
+/-- What `ReductionHoldsForAllExponents` says at one point. -/
+theorem ReductionHoldsForAllExponents.hasDerivAt_of_added_zero_term {E : HeadInterpretation ℂ} {x : String} {cs : List Condition} {F G D : Expr}
     {ints : List (String × Expr)}
-    (h : AntiderivRecHoldsF (offLog E) (offLogPower E) x cs
+    (h : ReductionHoldsForAllExponents (complexAwayFromLogCut E) (powerAwayFromLogCut E) x cs
       (.app2 .add (.app2 .mul (.int 0) D) F) G ints)
-    {env : String → ℂ} (hc : ∀ c ∈ cs, CondF (offLog E) (offLogPower E) env c) {t : ℂ}
-    (hF : ∀ᶠ v in 𝓝 t, DefinedF (offLog E) (offLogPower E) (Function.update env x v) F)
-    (hD : ∀ᶠ v in 𝓝 t, DefinedF (offLog E) (offLogPower E) (Function.update env x v) D) :
+    {env : String → ℂ} (hc : ∀ c ∈ cs, ConditionHoldsWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E) env c) {t : ℂ}
+    (hF : ∀ᶠ v in 𝓝 t, DefinedWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E) (Function.update env x v) F)
+    (hD : ∀ᶠ v in 𝓝 t, DefinedWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E) (Function.update env x v) D) :
     (∀ i ∈ ints, ∀ᶠ v in 𝓝 t,
-        DefinedF (offLog E) (offLogPower E) (Function.update env x v) i.2) ∧
+        DefinedWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E) (Function.update env x v) i.2) ∧
       ∀ Φ : String → ℂ → ℂ,
         (∀ i ∈ ints, HasDerivAt (Φ i.1)
-          (evalF (offLog E) (offLogPower E) (Function.update env x t) i.2) t) →
-          (∀ᶠ v in 𝓝 t, DefinedF (offLog E) (offLogPower E)
-            (recEnv env (ints.map (·.1)) Φ x v) G) ∧
-            HasDerivAt (fun v => evalF (offLog E) (offLogPower E)
-              (recEnv env (ints.map (·.1)) Φ x v) G)
-              (evalF (offLog E) (offLogPower E) (Function.update env x t) F) t := by
+          (evalWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E) (Function.update env x t) i.2) t) →
+          (∀ᶠ v in 𝓝 t, DefinedWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E)
+            (assignmentWithIntegralValues env (ints.map (·.1)) Φ x v) G) ∧
+            HasDerivAt (fun v => evalWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E)
+              (assignmentWithIntegralValues env (ints.map (·.1)) Φ x v) G)
+              (evalWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E) (Function.update env x t) F) t := by
   have h1 := h env hc t ((hF.and hD).mono fun v hv => ⟨⟨trivial, hv.2⟩, hv.1⟩)
-  have h2 : evalF (offLog E) (offLogPower E) (Function.update env x t)
+  have h2 : evalWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E) (Function.update env x t)
       (.app2 .add (.app2 .mul (.int 0) D) F) =
-      evalF (offLog E) (offLogPower E) (Function.update env x t) F := by
-    rw [eval_add, eval_mul, eval_int, Int.cast_zero, zero_mul, zero_add]
+      evalWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E) (Function.update env x t) F := by
+    rw [evalWithPowers_add, evalWithPowers_mul, evalWithPowers_int, Int.cast_zero, zero_mul, zero_add]
   rwa [h2] at h1
 
-theorem varies_of_hasDerivAt {f f' : ℂ → ℂ} {t : ℂ} (h : ∀ v, HasDerivAt f (f' v) v)
-    (h0 : ∀ᶠ v in 𝓝[≠] t, f' v ≠ 0) : Varies t f :=
+theorem hasNonzeroDerivativeNear_of_hasDerivAt {f f' : ℂ → ℂ} {t : ℂ} (h : ∀ v, HasDerivAt f (f' v) v)
+    (h0 : ∀ᶠ v in 𝓝[≠] t, f' v ≠ 0) : HasNonzeroDerivativeNear t f :=
   ⟨f', h0.mono fun v hv => ⟨h v, hv⟩⟩
 
-theorem varies_one_add_mul_sq_mul_inv {a b t : ℂ} (ha : a ≠ 0) (hb : b ≠ 0) :
-    Varies t fun v => 1 + b * v ^ 2 * a⁻¹ := by
-  refine varies_of_hasDerivAt (f' := fun v => b * (2 * v) * a⁻¹) (fun v => ?_) ?_
+theorem hasNonzeroDerivativeNear_one_add_mul_sq_mul_inv {a b t : ℂ} (ha : a ≠ 0) (hb : b ≠ 0) :
+    HasNonzeroDerivativeNear t fun v => 1 + b * v ^ 2 * a⁻¹ := by
+  refine hasNonzeroDerivativeNear_of_hasDerivAt (f' := fun v => b * (2 * v) * a⁻¹) (fun v => ?_) ?_
   · refine (((hasDerivAt_pow 2 v).const_mul b).mul_const a⁻¹ |>.const_add 1).congr_deriv ?_
     push_cast
     ring
@@ -53,60 +53,60 @@ theorem varies_one_add_mul_sq_mul_inv {a b t : ℂ} (ha : a ≠ 0) (hb : b ≠ 0
     simp only [zero_add, one_mul] at hv
     exact mul_ne_zero (mul_ne_zero hb (mul_ne_zero two_ne_zero hv)) (inv_ne_zero ha)
 
-theorem varies_mul_cos {a e f t : ℂ} (ha : a ≠ 0) (hf : f ≠ 0) :
-    Varies t fun v => a * Complex.cos (e + f * v) := by
-  refine varies_of_hasDerivAt (f' := fun v => a * (-Complex.sin (e + f * v) * f)) (fun v => ?_)
-    ((FunCalc.complex.sin_isolated e hf t).mono fun v hv =>
+theorem hasNonzeroDerivativeNear_mul_cos {a e f t : ℂ} (ha : a ≠ 0) (hf : f ≠ 0) :
+    HasNonzeroDerivativeNear t fun v => a * Complex.cos (e + f * v) := by
+  refine hasNonzeroDerivativeNear_of_hasDerivAt (f' := fun v => a * (-Complex.sin (e + f * v) * f)) (fun v => ?_)
+    ((TrigAndExpLaws.complex.eventually_sin_linear_ne_zero e hf t).mono fun v hv =>
       mul_ne_zero ha (mul_ne_zero (neg_ne_zero.2 hv) hf))
-  exact ((Complex.hasDerivAt_cos _).comp v (hasDerivAt_phase e f v)).const_mul a
+  exact ((Complex.hasDerivAt_cos _).comp v (hasDerivAt_const_add_const_mul e f v)).const_mul a
 
-theorem varies_mul_sin {a e f t : ℂ} (ha : a ≠ 0) (hf : f ≠ 0) :
-    Varies t fun v => a * Complex.sin (e + f * v) := by
-  refine varies_of_hasDerivAt (f' := fun v => a * (Complex.cos (e + f * v) * f)) (fun v => ?_)
-    ((FunCalc.complex.cos_isolated e hf t).mono fun v hv =>
+theorem hasNonzeroDerivativeNear_mul_sin {a e f t : ℂ} (ha : a ≠ 0) (hf : f ≠ 0) :
+    HasNonzeroDerivativeNear t fun v => a * Complex.sin (e + f * v) := by
+  refine hasNonzeroDerivativeNear_of_hasDerivAt (f' := fun v => a * (Complex.cos (e + f * v) * f)) (fun v => ?_)
+    ((TrigAndExpLaws.complex.eventually_cos_linear_ne_zero e hf t).mono fun v hv =>
       mul_ne_zero ha (mul_ne_zero hv hf))
-  exact ((Complex.hasDerivAt_sin _).comp v (hasDerivAt_phase e f v)).const_mul a
+  exact ((Complex.hasDerivAt_sin _).comp v (hasDerivAt_const_add_const_mul e f v)).const_mul a
 
-theorem varies_sin_quadratic {a b c t : ℂ} (hc : c ≠ 0) :
-    Varies t fun v => Complex.sin (a + b * v + c * v ^ 2) := by
+theorem hasNonzeroDerivativeNear_sin_quadratic {a b c t : ℂ} (hc : c ≠ 0) :
+    HasNonzeroDerivativeNear t fun v => Complex.sin (a + b * v + c * v ^ 2) := by
   have d : ∀ v, HasDerivAt (fun v => a + b * v + c * v ^ 2) (b + 2 * c * v) v := fun v => by
-    refine ((hasDerivAt_phase a b v).add ((hasDerivAt_pow 2 v).const_mul c)).congr_deriv ?_
+    refine ((hasDerivAt_const_add_const_mul a b v).add ((hasDerivAt_pow 2 v).const_mul c)).congr_deriv ?_
     push_cast
     ring
   have h1 : ∀ᶠ v in 𝓝[≠] t, a + b * v + c * v ^ 2 ≠ a + b * t + c * t ^ 2 := by
     filter_upwards [eventually_ne_zero_linear (b + c * t) hc t, self_mem_nhdsWithin] with v hv h2 h
     exact mul_ne_zero (sub_ne_zero.2 h2) hv (by linear_combination h)
   have h2 : ∀ᶠ w in 𝓝[≠] (a + b * t + c * t ^ 2), Complex.cos w ≠ 0 := by
-    have h := FunCalc.complex.cos_isolated 0 (f := 1) one_ne_zero (a + b * t + c * t ^ 2)
+    have h := TrigAndExpLaws.complex.eventually_cos_linear_ne_zero 0 (f := 1) one_ne_zero (a + b * t + c * t ^ 2)
     simp only [zero_add, one_mul] at h
     exact h
   have h3 : Tendsto (fun v => a + b * v + c * v ^ 2) (𝓝[≠] t) (𝓝[≠] (a + b * t + c * t ^ 2)) :=
     tendsto_nhdsWithin_iff.2 ⟨(d t).continuousAt.tendsto.mono_left nhdsWithin_le_nhds, h1⟩
-  refine varies_of_hasDerivAt (f' := fun v => Complex.cos (a + b * v + c * v ^ 2) * (b + 2 * c * v))
+  refine hasNonzeroDerivativeNear_of_hasDerivAt (f' := fun v => Complex.cos (a + b * v + c * v ^ 2) * (b + 2 * c * v))
     (fun v => (Complex.hasDerivAt_sin _).comp v (d v)) ?_
   filter_upwards [h3.eventually h2, eventually_ne_zero_linear b (mul_ne_zero two_ne_zero hc) t]
     with v h4 h5 using mul_ne_zero h4 h5
 
 /-- A rule for `0 D + F` is one for `F`, if `D` is defined wherever `F` is defined around the point. -/
-theorem AntiderivRecHoldsF.of_added_near {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
-    {I : Interp 𝕜} {P : PowerExt I} {x : String} {cs : List Cond} {F G D : Expr}
+theorem ReductionHoldsForAllExponents.of_added_zero_term {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
+    {I : FieldInterpretation 𝕜} {P : PowerExtension I} {x : String} {cs : List Condition} {F G D : Expr}
     {ints : List (String × Expr)}
-    (h : AntiderivRecHoldsF I P x cs (.app2 .add (.app2 .mul (.int 0) D) F) G ints)
-    (hD : ∀ env : String → 𝕜, (∀ c ∈ cs, CondF I P env c) → ∀ t : 𝕜,
-      (∀ᶠ v in 𝓝 t, DefinedF I P (Function.update env x v) F) →
-        DefinedF I P (Function.update env x t) D) :
-    AntiderivRecHoldsF I P x cs F G ints := by
+    (h : ReductionHoldsForAllExponents I P x cs (.app2 .add (.app2 .mul (.int 0) D) F) G ints)
+    (hD : ∀ env : String → 𝕜, (∀ c ∈ cs, ConditionHoldsWithPowers I P env c) → ∀ t : 𝕜,
+      (∀ᶠ v in 𝓝 t, DefinedWithPowers I P (Function.update env x v) F) →
+        DefinedWithPowers I P (Function.update env x t) D) :
+    ReductionHoldsForAllExponents I P x cs F G ints := by
   intro env hc t hF
   have h1 := h env hc t (hF.eventually_nhds.mono fun v hv =>
     ⟨⟨trivial, hD env hc v hv⟩, hv.self_of_nhds⟩)
-  have h2 : evalF I P (Function.update env x t) (.app2 .add (.app2 .mul (.int 0) D) F) =
-      evalF I P (Function.update env x t) F := by
-    rw [eval_add, eval_mul, eval_int, Int.cast_zero, zero_mul, zero_add]
+  have h2 : evalWithPowers I P (Function.update env x t) (.app2 .add (.app2 .mul (.int 0) D) F) =
+      evalWithPowers I P (Function.update env x t) F := by
+    rw [evalWithPowers_add, evalWithPowers_mul, evalWithPowers_int, Int.cast_zero, zero_mul, zero_add]
   rwa [h2] at h1
 
 /-- `c + d tan(e + f x)` is not zero where its square root is defined around the point. -/
-theorem tangent_sum_ne_zero {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
-    [CompleteSpace 𝕜] {I : Interp 𝕜} (E : RootEdge I) (F : FunCalc I)
+theorem add_mul_tan_ne_zero_of_sqrt_defined {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
+    [CompleteSpace 𝕜] {I : FieldInterpretation 𝕜} (E : QuadraticRadicandNonzeroLaw I) (F : TrigAndExpLaws I)
     (S : ∀ u, HasStrictDerivAt I.sin (I.cos u) u) (C : ∀ u, HasStrictDerivAt I.cos (-I.sin u) u)
     {c d e f t : 𝕜} (hf : f ≠ 0) (hcd : c ^ 2 + d ^ 2 ≠ 0) (hc : I.cos (e + f * t) ≠ 0)
     (h : ∀ᶠ v in 𝓝 t, I.rootDefined (c + d * I.tan (e + f * v)) 2) :

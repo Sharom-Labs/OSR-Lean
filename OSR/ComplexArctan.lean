@@ -40,7 +40,7 @@ theorem arctan_log_mem_slitPlane_iff (z : ℂ) :
     exact div_ne_zero (mul_ne_zero (by norm_num) hx) (normSq_pos.mpr hd).ne'
 
 /-- Derivative of Mathlib's principal complex arctangent on the cut complement. -/
-theorem hasStrictDerivAt_complexArctan {z : ℂ}
+theorem hasStrictDerivAt_complex_arctan {z : ℂ}
     (hz : z.re ≠ 0 ∨ (-1 < z.im ∧ z.im < 1)) :
     HasStrictDerivAt Complex.arctan (1 / (1 + z ^ 2)) z := by
   have hlog := (arctan_log_mem_slitPlane_iff z).mpr hz

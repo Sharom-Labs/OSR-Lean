@@ -32,127 +32,127 @@ proved.
 
 namespace OSR
 
-namespace Subst
+namespace Substitution
 
 /-- `τ` keeps every binding of `σ`. -/
-def Extends (σ τ : Subst) : Prop := ∀ n e, σ.find? n = some e → τ.find? n = some e
+def Extends (σ τ : Substitution) : Prop := ∀ n e, σ.find? n = some e → τ.find? n = some e
 
-theorem Extends.refl (σ : Subst) : σ.Extends σ := fun _ _ h => h
+theorem Extends.refl (σ : Substitution) : σ.Extends σ := fun _ _ h => h
 
-theorem Extends.trans {σ τ υ : Subst} (h₁ : σ.Extends τ) (h₂ : τ.Extends υ) :
+theorem Extends.trans {σ τ υ : Substitution} (h₁ : σ.Extends τ) (h₂ : τ.Extends υ) :
     σ.Extends υ := fun n e h => h₂ n e (h₁ n e h)
 
-theorem length_le_foldr : ∀ (avoid : List String), ∀ s ∈ avoid,
+theorem length_le_foldr_max_length : ∀ (avoid : List String), ∀ s ∈ avoid,
     s.length ≤ avoid.foldr (fun s m => max s.length m) 0
   | [], _, h => by simp at h
   | t :: ts, s, h => by
     simp only [List.foldr_cons]
     rcases List.mem_cons.1 h with rfl | h
     · exact le_max_left _ _
-    · exact le_trans (length_le_foldr ts s h) (le_max_right _ _)
+    · exact le_trans (length_le_foldr_max_length ts s h) (le_max_right _ _)
 
 theorem fresh_not_mem (avoid : List String) : fresh avoid ∉ avoid := by
   intro h
-  have := length_le_foldr avoid _ h
+  have := length_le_foldr_max_length avoid _ h
   simp [fresh, String.length_ofList, List.length_replicate] at this
 
-end Subst
+end Substitution
 
 /-- A successful match extends the input substitution, and any extension of
 the result instantiates the pattern to the matched expression. -/
-theorem matchAux_spec : ∀ (p e : Expr) (σ σ' : Subst), matchAux p e σ = some σ' →
-    σ.Extends σ' ∧ ∀ τ : Subst, σ'.Extends τ → p.subst τ = e
+theorem matchExprExtending_extends_and_subst_eq : ∀ (p e : Expr) (σ σ' : Substitution), matchExprExtending p e σ = some σ' →
+    σ.Extends σ' ∧ ∀ τ : Substitution, σ'.Extends τ → p.subst τ = e
   | .var n, e, σ, σ', h => by
-    unfold matchAux at h
+    unfold matchExprExtending at h
     split at h
     · rename_i e' hf
       split at h
       · rename_i heq
         cases h
-        refine ⟨Subst.Extends.refl _, fun τ hτ => ?_⟩
-        simp [Expr.subst, Subst.apply, hτ n e' hf, heq]
+        refine ⟨Substitution.Extends.refl _, fun τ hτ => ?_⟩
+        simp [Expr.subst, Substitution.apply, hτ n e' hf, heq]
       · cases h
     · rename_i hf
       cases h
       refine ⟨fun k x hk => ?_, fun τ hτ => ?_⟩
-      · simp only [Subst.find?]
+      · simp only [Substitution.find?]
         split
         · rename_i hnk
           subst hnk
           rw [hf] at hk
           cases hk
         · exact hk
-      · have : Subst.find? ((n, e) :: σ) n = some e := by simp [Subst.find?]
-        simp [Expr.subst, Subst.apply, hτ n e this]
+      · have : Substitution.find? ((n, e) :: σ) n = some e := by simp [Substitution.find?]
+        simp [Expr.subst, Substitution.apply, hτ n e this]
   | .int z, e, σ, σ', h => by
-    cases e <;> simp only [matchAux, reduceCtorEq] at h
+    cases e <;> simp only [matchExprExtending, reduceCtorEq] at h
     rename_i z'
     split at h
     · rename_i hz
       cases h
-      exact ⟨Subst.Extends.refl _, fun _ _ => by simp [Expr.subst, hz]⟩
+      exact ⟨Substitution.Extends.refl _, fun _ _ => by simp [Expr.subst, hz]⟩
     · cases h
   | .const c, e, σ, σ', h => by
-    cases e <;> simp only [matchAux, reduceCtorEq] at h
+    cases e <;> simp only [matchExprExtending, reduceCtorEq] at h
     rename_i c'
     split at h
     · rename_i hc
       cases h
-      exact ⟨Subst.Extends.refl _, fun _ _ => by cases hc; rfl⟩
+      exact ⟨Substitution.Extends.refl _, fun _ _ => by cases hc; rfl⟩
     · cases h
   | .app1 o a, e, σ, σ', h => by
-    cases e <;> simp only [matchAux, reduceCtorEq] at h
+    cases e <;> simp only [matchExprExtending, reduceCtorEq] at h
     rename_i o' a'
     split at h
     · rename_i ho
-      obtain ⟨hext, hsub⟩ := matchAux_spec a a' σ σ' h
+      obtain ⟨hext, hsub⟩ := matchExprExtending_extends_and_subst_eq a a' σ σ' h
       exact ⟨hext, fun τ hτ => by simp [Expr.subst, hsub τ hτ, ho]⟩
     · cases h
   | .app2 o a b, e, σ, σ', h => by
-    cases e <;> simp only [matchAux, reduceCtorEq] at h
+    cases e <;> simp only [matchExprExtending, reduceCtorEq] at h
     rename_i o' a' b'
     split at h
     · rename_i ho
       split at h
       · rename_i σ₁ h₁
-        obtain ⟨hext₁, hsub₁⟩ := matchAux_spec a a' σ σ₁ h₁
-        obtain ⟨hext₂, hsub₂⟩ := matchAux_spec b b' σ₁ σ' h
+        obtain ⟨hext₁, hsub₁⟩ := matchExprExtending_extends_and_subst_eq a a' σ σ₁ h₁
+        obtain ⟨hext₂, hsub₂⟩ := matchExprExtending_extends_and_subst_eq b b' σ₁ σ' h
         refine ⟨hext₁.trans hext₂, fun τ hτ => ?_⟩
         simp [Expr.subst, hsub₁ τ (hext₂.trans hτ), hsub₂ τ hτ, ho]
       · cases h
     · cases h
   | .pow a b, e, σ, σ', h => by
-    cases e <;> simp only [matchAux, reduceCtorEq] at h
+    cases e <;> simp only [matchExprExtending, reduceCtorEq] at h
     rename_i a' b'
     split at h
     · rename_i σ₁ h₁
-      obtain ⟨hext₁, hsub₁⟩ := matchAux_spec a a' σ σ₁ h₁
-      obtain ⟨hext₂, hsub₂⟩ := matchAux_spec b b' σ₁ σ' h
+      obtain ⟨hext₁, hsub₁⟩ := matchExprExtending_extends_and_subst_eq a a' σ σ₁ h₁
+      obtain ⟨hext₂, hsub₂⟩ := matchExprExtending_extends_and_subst_eq b b' σ₁ σ' h
       refine ⟨hext₁.trans hext₂, fun τ hτ => ?_⟩
       simp [Expr.subst, hsub₁ τ (hext₂.trans hτ), hsub₂ τ hτ]
     · cases h
   | .nil, _, _, _, h | .cons _ _, _, _, _, h | .head _ _, _, _, _, h | .fn _ _, _, _, _, h
-  | .bind _ _ _ _, _, _, _, h => by simp [matchAux] at h
+  | .bind _ _ _ _, _, _, _, h => by simp [matchExprExtending] at h
 
-theorem matchExpr_subst {p e : Expr} {σ : Subst} (h : matchExpr p e = some σ) :
+theorem subst_eq_of_matchExpr {p e : Expr} {σ : Substitution} (h : matchExpr p e = some σ) :
     p.subst σ = e :=
-  (matchAux_spec p e [] σ h).2 σ (Subst.Extends.refl σ)
+  (matchExprExtending_extends_and_subst_eq p e [] σ h).2 σ (Substitution.Extends.refl σ)
 
 section Semantics
 
 variable {α : Type} [Field α]
 
 /-- The assignment induced by a substitution. -/
-def Subst.env (I : Interp α) (env : String → α) (σ : Subst) : String → α :=
+def Substitution.inducedAssignment (I : FieldInterpretation α) (env : String → α) (σ : Substitution) : String → α :=
   fun n => eval I env (σ.apply n)
 
-theorem update_eq_of {ρ ρ' : String → α} {x n : String} (v : α)
+theorem update_congr_of_ne {ρ ρ' : String → α} {x n : String} (v : α)
     (h : n ≠ x → ρ n = ρ' n) : Function.update ρ x v n = Function.update ρ' x v n := by
   by_cases hnx : n = x
   · subst hnx; simp
   · simp [Function.update_of_ne hnx, h hnx]
 
-theorem mem_varList_bind {s : OMSymbol} {x n : String} {b a : Expr} :
+theorem mem_varList_bind {s : OpenMathSymbol} {x n : String} {b a : Expr} :
     n ∈ (Expr.bind s x b a).varList ↔ (n ∈ b.varList ∧ n ≠ x) ∨ n ∈ a.varList := by
   simp [Expr.varList, List.mem_filter, bne_iff_ne]
 
@@ -161,7 +161,7 @@ namespace Calculus
 mutual
 
 /-- The value of an expression only depends on its free variables. -/
-theorem eval_congr (I : Interp α) :
+theorem eval_congr (I : FieldInterpretation α) :
     ∀ (e : Expr) {ρ ρ' : String → α}, (∀ n ∈ e.varList, ρ n = ρ' n) → eval I ρ e = eval I ρ' e
   | .var n, _, _, h => by simpa [eval, Expr.varList] using h n (by simp [Expr.varList])
   | .int _, _, _, _ => by simp [eval]
@@ -185,27 +185,27 @@ theorem eval_congr (I : Interp α) :
   | .cons _ _, _, _, _ => by simp [eval]
   | .head s a, ρ, ρ', h => by
     simp only [eval]
-    rw [evalArgs_congr I a (by simpa [Expr.varList] using h)]
+    rw [evalArguments_congr I a (by simpa [Expr.varList] using h)]
   | .fn f a, ρ, ρ', h => by
     simp only [eval]
-    rw [evalArgs_congr I a (by simpa [Expr.varList] using h)]
+    rw [evalArguments_congr I a (by simpa [Expr.varList] using h)]
   | .bind s x b a, ρ, ρ', h => by
     simp only [eval]
     rw [evalBodies_congr I x b (fun n hn hnx => h n (mem_varList_bind.2 (Or.inl ⟨hn, hnx⟩))),
-      evalArgs_congr I a (fun n hn => h n (mem_varList_bind.2 (Or.inr hn)))]
+      evalArguments_congr I a (fun n hn => h n (mem_varList_bind.2 (Or.inr hn)))]
 
-theorem evalArgs_congr (I : Interp α) :
+theorem evalArguments_congr (I : FieldInterpretation α) :
     ∀ (e : Expr) {ρ ρ' : String → α}, (∀ n ∈ e.varList, ρ n = ρ' n) →
-      evalArgs I ρ e = evalArgs I ρ' e
+      evalArguments I ρ e = evalArguments I ρ' e
   | .cons a r, ρ, ρ', h => by
-    simp only [evalArgs]
+    simp only [evalArguments]
     rw [eval_congr I a (fun n hn => h n (by simp [Expr.varList, hn])),
-      evalArgs_congr I r (fun n hn => h n (by simp [Expr.varList, hn]))]
+      evalArguments_congr I r (fun n hn => h n (by simp [Expr.varList, hn]))]
   | .var _, _, _, _ | .int _, _, _, _ | .const _, _, _, _ | .app1 _ _, _, _, _
   | .app2 _ _ _, _, _, _ | .pow _ _, _, _, _ | .nil, _, _, _ | .head _ _, _, _, _
-  | .fn _ _, _, _, _ | .bind _ _ _ _, _, _, _ => by simp [evalArgs]
+  | .fn _ _, _, _, _ | .bind _ _ _ _, _, _, _ => by simp [evalArguments]
 
-theorem evalBodies_congr (I : Interp α) (x : String) :
+theorem evalBodies_congr (I : FieldInterpretation α) (x : String) :
     ∀ (e : Expr) {ρ ρ' : String → α}, (∀ n ∈ e.varList, n ≠ x → ρ n = ρ' n) →
       evalBodies I ρ x e = evalBodies I ρ' x e
   | .cons c r, ρ, ρ', h => by
@@ -214,28 +214,28 @@ theorem evalBodies_congr (I : Interp α) (x : String) :
     congr 1
     funext v
     exact eval_congr I c (fun n hn =>
-      update_eq_of v (fun hnx => h n (by simp [Expr.varList, hn]) hnx))
+      update_congr_of_ne v (fun hnx => h n (by simp [Expr.varList, hn]) hnx))
   | .var _, _, _, _ | .int _, _, _, _ | .const _, _, _, _ | .app1 _ _, _, _, _
   | .app2 _ _ _, _, _, _ | .pow _ _, _, _, _ | .nil, _, _, _ | .head _ _, _, _, _
   | .fn _ _, _, _, _ | .bind _ _ _ _, _, _, _ => by simp [evalBodies]
 
-theorem evalFns_congr (I : Interp α) (x : String) :
+theorem evalBodiesAsFunctions_congr (I : FieldInterpretation α) (x : String) :
     ∀ (e : Expr) {ρ ρ' : String → α}, (∀ n ∈ e.varList, n ≠ x → ρ n = ρ' n) →
-      evalFns I ρ x e = evalFns I ρ' x e
+      evalBodiesAsFunctions I ρ x e = evalBodiesAsFunctions I ρ' x e
   | .cons c r, ρ, ρ', h => by
-    simp only [evalFns]
-    rw [evalFns_congr I x r (fun n hn hnx => h n (by simp [Expr.varList, hn]) hnx)]
+    simp only [evalBodiesAsFunctions]
+    rw [evalBodiesAsFunctions_congr I x r (fun n hn hnx => h n (by simp [Expr.varList, hn]) hnx)]
     have hc : ∀ v, ∀ n ∈ c.varList, Function.update ρ x v n = Function.update ρ' x v n :=
-      fun v n hn => update_eq_of v (fun hnx => h n (by simp [Expr.varList, hn]) hnx)
+      fun v n hn => update_congr_of_ne v (fun hnx => h n (by simp [Expr.varList, hn]) hnx)
     congr 2
     · funext v; exact eval_congr I c (hc v)
     · funext v; exact propext (defined_congr I c (hc v))
   | .var _, _, _, _ | .int _, _, _, _ | .const _, _, _, _ | .app1 _ _, _, _, _
   | .app2 _ _ _, _, _, _ | .pow _ _, _, _, _ | .nil, _, _, _ | .head _ _, _, _, _
-  | .fn _ _, _, _, _ | .bind _ _ _ _, _, _, _ => by simp [evalFns]
+  | .fn _ _, _, _, _ | .bind _ _ _ _, _, _, _ => by simp [evalBodiesAsFunctions]
 
 /-- Definedness only depends on the free variables. -/
-theorem defined_congr (I : Interp α) :
+theorem defined_congr (I : FieldInterpretation α) :
     ∀ (e : Expr) {ρ ρ' : String → α}, (∀ n ∈ e.varList, ρ n = ρ' n) →
       (Defined I ρ e ↔ Defined I ρ' e)
   | .var _, _, _, _ => by simp [Defined]
@@ -264,38 +264,38 @@ theorem defined_congr (I : Interp α) :
   | .head s a, ρ, ρ', h => by
     have h' : ∀ n ∈ a.varList, ρ n = ρ' n := by simpa [Expr.varList] using h
     simp only [Defined]
-    rw [definedArgs_congr I a h', evalArgs_congr I a h']
+    rw [definedArguments_congr I a h', evalArguments_congr I a h']
   | .fn f a, ρ, ρ', h => by
     have h' : ∀ n ∈ a.varList, ρ n = ρ' n := by simpa [Expr.varList] using h
     simp only [Defined]
-    rw [definedArgs_congr I a h', evalArgs_congr I a h']
+    rw [definedArguments_congr I a h', evalArguments_congr I a h']
   | .bind s x b a, ρ, ρ', h => by
     have ha : ∀ n ∈ a.varList, ρ n = ρ' n := fun n hn => h n (mem_varList_bind.2 (Or.inr hn))
     have hb : ∀ n ∈ b.varList, n ≠ x → ρ n = ρ' n :=
       fun n hn hnx => h n (mem_varList_bind.2 (Or.inl ⟨hn, hnx⟩))
     simp only [Defined]
-    rw [definedArgs_congr I a ha, evalArgs_congr I a ha, somewhere_congr I x b hb,
-      evalFns_congr I x b hb]
+    rw [definedArguments_congr I a ha, evalArguments_congr I a ha, definedSomewhere_congr I x b hb,
+      evalBodiesAsFunctions_congr I x b hb]
 
-theorem definedArgs_congr (I : Interp α) :
+theorem definedArguments_congr (I : FieldInterpretation α) :
     ∀ (e : Expr) {ρ ρ' : String → α}, (∀ n ∈ e.varList, ρ n = ρ' n) →
-      (DefinedArgs I ρ e ↔ DefinedArgs I ρ' e)
+      (DefinedArguments I ρ e ↔ DefinedArguments I ρ' e)
   | .cons a r, ρ, ρ', h => by
-    simp only [DefinedArgs]
+    simp only [DefinedArguments]
     rw [defined_congr I a (fun n hn => h n (by simp [Expr.varList, hn])),
-      definedArgs_congr I r (fun n hn => h n (by simp [Expr.varList, hn]))]
+      definedArguments_congr I r (fun n hn => h n (by simp [Expr.varList, hn]))]
   | .var _, _, _, _ | .int _, _, _, _ | .const _, _, _, _ | .app1 _ _, _, _, _
   | .app2 _ _ _, _, _, _ | .pow _ _, _, _, _ | .nil, _, _, _ | .head _ _, _, _, _
-  | .fn _ _, _, _, _ | .bind _ _ _ _, _, _, _ => by simp [DefinedArgs]
+  | .fn _ _, _, _, _ | .bind _ _ _ _, _, _, _ => by simp [DefinedArguments]
 
-theorem somewhere_congr (I : Interp α) (x : String) :
+theorem definedSomewhere_congr (I : FieldInterpretation α) (x : String) :
     ∀ (e : Expr) {ρ ρ' : String → α}, (∀ n ∈ e.varList, n ≠ x → ρ n = ρ' n) →
       (DefinedSomewhere I ρ x e ↔ DefinedSomewhere I ρ' x e)
   | .cons c r, ρ, ρ', h => by
     simp only [DefinedSomewhere]
     have hc : ∀ v, ∀ n ∈ c.varList, Function.update ρ x v n = Function.update ρ' x v n :=
-      fun v n hn => update_eq_of v (fun hnx => h n (by simp [Expr.varList, hn]) hnx)
-    rw [somewhere_congr I x r (fun n hn hnx => h n (by simp [Expr.varList, hn]) hnx)]
+      fun v n hn => update_congr_of_ne v (fun hnx => h n (by simp [Expr.varList, hn]) hnx)
+    rw [definedSomewhere_congr I x r (fun n hn hnx => h n (by simp [Expr.varList, hn]) hnx)]
     simp only [defined_congr I c (hc _)]
   | .var _, _, _, _ | .int _, _, _, _ | .const _, _, _, _ | .app1 _ _, _, _, _
   | .app2 _ _ _, _, _, _ | .pow _ _, _, _, _ | .nil, _, _, _ | .head _ _, _, _, _
@@ -308,40 +308,40 @@ end Calculus
 open Calculus in
 /-- Renaming the bound variable `x` to `y` and substituting `σ` elsewhere: the
 assignment it induces at `update env y v` is `σ`'s, updated at `x`. -/
-theorem shift_env (I : Interp α) (env : String → α) (σ : Subst) {x y n : String} (v : α)
+theorem inducedAssignment_rename_bound_variable (I : FieldInterpretation α) (env : String → α) (σ : Substitution) {x y n : String} (v : α)
     (hn : n = x ∨ y ∉ (σ.apply n).varList) :
-    Subst.env I (Function.update env y v) ((x, .var y) :: σ) n =
-      Function.update (Subst.env I env σ) x v n := by
+    Substitution.inducedAssignment I (Function.update env y v) ((x, .var y) :: σ) n =
+      Function.update (Substitution.inducedAssignment I env σ) x v n := by
   by_cases h : n = x
-  · subst h; simp [Subst.env, Subst.apply, Subst.find?, eval]
+  · subst h; simp [Substitution.inducedAssignment, Substitution.apply, Substitution.find?, eval]
   · have hy := hn.resolve_left h
     have hxn : ¬ (x = n) := fun e => h e.symm
-    have ha : Subst.apply ((x, .var y) :: σ) n = σ.apply n := by
-      simp [Subst.apply, Subst.find?, hxn]
+    have ha : Substitution.apply ((x, .var y) :: σ) n = σ.apply n := by
+      simp [Substitution.apply, Substitution.find?, hxn]
     rw [Function.update_of_ne h]
-    unfold Subst.env
+    unfold Substitution.inducedAssignment
     rw [ha]
     exact eval_congr I _ (fun m hm => Function.update_of_ne (fun e => hy (by rw [← e]; exact hm)) _ _)
 
 open Calculus in
-theorem shift_defined (I : Interp α) (env : String → α) (σ : Subst) {x y n : String} (v : α)
+theorem defined_apply_rename_bound_variable_iff (I : FieldInterpretation α) (env : String → α) (σ : Substitution) {x y n : String} (v : α)
     (hnx : n ≠ x) (hy : y ∉ (σ.apply n).varList) :
-    Defined I (Function.update env y v) (Subst.apply ((x, .var y) :: σ) n) ↔
+    Defined I (Function.update env y v) (Substitution.apply ((x, .var y) :: σ) n) ↔
       Defined I env (σ.apply n) := by
   have hxn : ¬ (x = n) := fun e => hnx e.symm
-  have ha : Subst.apply ((x, .var y) :: σ) n = σ.apply n := by
-    simp [Subst.apply, Subst.find?, hxn]
+  have ha : Substitution.apply ((x, .var y) :: σ) n = σ.apply n := by
+    simp [Substitution.apply, Substitution.find?, hxn]
   rw [ha]
   exact defined_congr I _ (fun m hm => Function.update_of_ne (fun e => hy (by rw [← e]; exact hm)) _ _)
 
-theorem fresh_spec (σ : Subst) (x : String) (b : Expr) :
-    ∀ n ∈ b.varList, n ≠ x → Subst.fresh (Expr.bindAvoid σ x b) ∉ (σ.apply n).varList := by
+theorem fresh_not_mem_varList_apply (σ : Substitution) (x : String) (b : Expr) :
+    ∀ n ∈ b.varList, n ≠ x → Substitution.fresh (Expr.namesToAvoidUnderBinder σ x b) ∉ (σ.apply n).varList := by
   intro n hn hnx hm
-  apply Subst.fresh_not_mem (Expr.bindAvoid σ x b)
-  simp only [Expr.bindAvoid, List.mem_flatMap, List.mem_filter, bne_iff_ne]
+  apply Substitution.fresh_not_mem (Expr.namesToAvoidUnderBinder σ x b)
+  simp only [Expr.namesToAvoidUnderBinder, List.mem_flatMap, List.mem_filter, bne_iff_ne]
   exact ⟨n, ⟨hn, hnx⟩, hm⟩
 
-theorem shift_or {σ : Subst} {x y : String} {b : Expr}
+theorem eq_or_not_mem_varList_apply {σ : Substitution} {x y : String} {b : Expr}
     (hf : ∀ n ∈ b.varList, n ≠ x → y ∉ (σ.apply n).varList) :
     ∀ n ∈ b.varList, n = x ∨ y ∉ (σ.apply n).varList := by
   intro n hn
@@ -353,115 +353,115 @@ open Calculus in
 /-- The body `c` after renaming and substitution is defined at `v` exactly
 when the original body is defined at `v` and the images of its other free
 variables are defined. -/
-theorem defined_body_subst (I : Interp α) (env : String → α) (σ : Subst) (x y : String)
-    (c : Expr) (ih : ∀ (env : String → α) (σ : Subst), Defined I env (c.subst σ) ↔
-      Defined I (σ.env I env) c ∧ ∀ n ∈ c.varList, Defined I env (σ.apply n))
+theorem defined_renamed_body_substitution_iff (I : FieldInterpretation α) (env : String → α) (σ : Substitution) (x y : String)
+    (c : Expr) (ih : ∀ (env : String → α) (σ : Substitution), Defined I env (c.subst σ) ↔
+      Defined I (σ.inducedAssignment I env) c ∧ ∀ n ∈ c.varList, Defined I env (σ.apply n))
     (hf : ∀ n ∈ c.varList, n ≠ x → y ∉ (σ.apply n).varList) (v : α) :
     Defined I (Function.update env y v) (c.subst ((x, .var y) :: σ)) ↔
-      Defined I (Function.update (σ.env I env) x v) c ∧
+      Defined I (Function.update (σ.inducedAssignment I env) x v) c ∧
         ∀ n ∈ c.varList, n ≠ x → Defined I env (σ.apply n) := by
   rw [ih,
-    defined_congr I c (fun n hn => shift_env I env σ v (shift_or hf n hn))]
+    defined_congr I c (fun n hn => inducedAssignment_rename_bound_variable I env σ v (eq_or_not_mem_varList_apply hf n hn))]
   apply and_congr_right
   intro _
   constructor
   · intro H n hn hnx
-    exact (shift_defined I env σ v hnx (hf n hn hnx)).1 (H n hn)
+    exact (defined_apply_rename_bound_variable_iff I env σ v hnx (hf n hn hnx)).1 (H n hn)
   · intro H n hn
     by_cases hnx : n = x
-    · subst hnx; simp [Subst.apply, Subst.find?, Defined]
-    · exact (shift_defined I env σ v hnx (hf n hn hnx)).2 (H n hn hnx)
+    · subst hnx; simp [Substitution.apply, Substitution.find?, Defined]
+    · exact (defined_apply_rename_bound_variable_iff I env σ v hnx (hf n hn hnx)).2 (H n hn hnx)
 
 open Calculus
 
 mutual
 
-theorem eval_subst (I : Interp α) (env : String → α) (σ : Subst) :
-    ∀ e : Expr, eval I env (e.subst σ) = eval I (σ.env I env) e
-  | .var n => by simp [Expr.subst, eval, Subst.env]
+theorem eval_substitution (I : FieldInterpretation α) (env : String → α) (σ : Substitution) :
+    ∀ e : Expr, eval I env (e.subst σ) = eval I (σ.inducedAssignment I env) e
+  | .var n => by simp [Expr.subst, eval, Substitution.inducedAssignment]
   | .int z => by simp [Expr.subst, eval]
   | .const c => by cases c; simp [Expr.subst, eval]
   | .app1 o a => by
-    cases o <;> simp [Expr.subst, eval, eval_subst I env σ a]
+    cases o <;> simp [Expr.subst, eval, eval_substitution I env σ a]
   | .app2 o a b => by
-    cases o <;> simp [Expr.subst, eval, eval_subst I env σ a, eval_subst I env σ b]
-  | .pow a e => by simp [Expr.subst, eval, eval_subst I env σ a, eval_subst I env σ e]
+    cases o <;> simp [Expr.subst, eval, eval_substitution I env σ a, eval_substitution I env σ b]
+  | .pow a e => by simp [Expr.subst, eval, eval_substitution I env σ a, eval_substitution I env σ e]
   | .nil => by simp [Expr.subst, eval]
   | .cons _ _ => by simp [Expr.subst, eval]
   | .head s a => by
     simp only [Expr.subst, eval]
-    rw [evalArgs_subst I env σ a]
+    rw [evalArguments_substitution I env σ a]
   | .fn f a => by
     simp only [Expr.subst, eval]
-    rw [evalArgs_subst I env σ a]
+    rw [evalArguments_substitution I env σ a]
   | .bind s x b a => by
     simp only [Expr.subst, eval]
-    rw [evalArgs_subst I env σ a, evalBodies_subst I env σ x _ b (fresh_spec σ x b)]
+    rw [evalArguments_substitution I env σ a, evalBodies_substitution I env σ x _ b (fresh_not_mem_varList_apply σ x b)]
 
-theorem evalArgs_subst (I : Interp α) (env : String → α) (σ : Subst) :
-    ∀ e : Expr, evalArgs I env (e.substArgs σ) = evalArgs I (σ.env I env) e
+theorem evalArguments_substitution (I : FieldInterpretation α) (env : String → α) (σ : Substitution) :
+    ∀ e : Expr, evalArguments I env (e.substituteInArguments σ) = evalArguments I (σ.inducedAssignment I env) e
   | .cons a r => by
-    simp only [Expr.substArgs, evalArgs]
-    rw [eval_subst I env σ a, evalArgs_subst I env σ r]
+    simp only [Expr.substituteInArguments, evalArguments]
+    rw [eval_substitution I env σ a, evalArguments_substitution I env σ r]
   | .var _ | .int _ | .const _ | .app1 _ _ | .app2 _ _ _ | .pow _ _ | .nil | .head _ _
-  | .fn _ _ | .bind _ _ _ _ => by simp [Expr.substArgs, evalArgs]
+  | .fn _ _ | .bind _ _ _ _ => by simp [Expr.substituteInArguments, evalArguments]
 
-theorem evalBodies_subst (I : Interp α) (env : String → α) (σ : Subst) (x y : String) :
+theorem evalBodies_substitution (I : FieldInterpretation α) (env : String → α) (σ : Substitution) (x y : String) :
     ∀ e : Expr, (∀ n ∈ e.varList, n ≠ x → y ∉ (σ.apply n).varList) →
-      evalBodies I env y (e.substArgs ((x, .var y) :: σ)) = evalBodies I (σ.env I env) x e
+      evalBodies I env y (e.substituteInArguments ((x, .var y) :: σ)) = evalBodies I (σ.inducedAssignment I env) x e
   | .cons c r, hf => by
-    simp only [Expr.substArgs, evalBodies]
-    rw [evalBodies_subst I env σ x y r (fun n hn hnx => hf n (by simp [Expr.varList, hn]) hnx)]
+    simp only [Expr.substituteInArguments, evalBodies]
+    rw [evalBodies_substitution I env σ x y r (fun n hn hnx => hf n (by simp [Expr.varList, hn]) hnx)]
     congr 1
     funext v
-    rw [eval_subst I _ _ c]
-    exact eval_congr I c (fun n hn => shift_env I env σ v
-      (shift_or (b := .cons c r) hf n (by simp [Expr.varList, hn])))
+    rw [eval_substitution I _ _ c]
+    exact eval_congr I c (fun n hn => inducedAssignment_rename_bound_variable I env σ v
+      (eq_or_not_mem_varList_apply (b := .cons c r) hf n (by simp [Expr.varList, hn])))
   | .var _, _ | .int _, _ | .const _, _ | .app1 _ _, _ | .app2 _ _ _, _ | .pow _ _, _ | .nil, _
-  | .head _ _, _ | .fn _ _, _ | .bind _ _ _ _, _ => by simp [Expr.substArgs, evalBodies]
+  | .head _ _, _ | .fn _ _, _ | .bind _ _ _ _, _ => by simp [Expr.substituteInArguments, evalBodies]
 
-theorem defined_subst (I : Interp α) (env : String → α) (σ : Subst) :
+theorem defined_substitution (I : FieldInterpretation α) (env : String → α) (σ : Substitution) :
     ∀ e : Expr, Defined I env (e.subst σ) ↔
-      Defined I (σ.env I env) e ∧ ∀ n ∈ e.varList, Defined I env (σ.apply n)
+      Defined I (σ.inducedAssignment I env) e ∧ ∀ n ∈ e.varList, Defined I env (σ.apply n)
   | .var n => by simp [Expr.subst, Defined, Expr.varList]
   | .int z => by simp [Expr.subst, Defined, Expr.varList]
   | .const c => by simp [Expr.subst, Defined, Expr.varList]
   | .app1 o a => by
-    have ih := defined_subst I env σ a
-    cases o <;> simp only [Expr.subst, Defined, Expr.varList, eval_subst, ih] <;> tauto
+    have ih := defined_substitution I env σ a
+    cases o <;> simp only [Expr.subst, Defined, Expr.varList, eval_substitution, ih] <;> tauto
   | .app2 o a b => by
-    have iha := defined_subst I env σ a
-    have ihb := defined_subst I env σ b
+    have iha := defined_substitution I env σ a
+    have ihb := defined_substitution I env σ b
     cases o <;>
-      simp only [Expr.subst, Defined, Expr.varList, eval_subst, iha, ihb, List.mem_append,
+      simp only [Expr.subst, Defined, Expr.varList, eval_substitution, iha, ihb, List.mem_append,
         or_imp, forall_and] <;> tauto
   | .pow a e => by
-    have iha := defined_subst I env σ a
-    have ihe := defined_subst I env σ e
-    simp only [Expr.subst, Defined, Expr.varList, eval_subst, iha, ihe, List.mem_append,
+    have iha := defined_substitution I env σ a
+    have ihe := defined_substitution I env σ e
+    simp only [Expr.subst, Defined, Expr.varList, eval_substitution, iha, ihe, List.mem_append,
       or_imp, forall_and]
     tauto
   | .nil => by simp [Expr.subst, Defined]
   | .cons _ _ => by simp [Expr.subst, Defined]
   | .head s a => by
-    have ih := definedArgs_subst I env σ a
+    have ih := definedArguments_substitution I env σ a
     simp only [Expr.subst, Defined, Expr.varList]
-    rw [ih, evalArgs_subst]
+    rw [ih, evalArguments_substitution]
     tauto
   | .fn f a => by
-    have ih := definedArgs_subst I env σ a
+    have ih := definedArguments_substitution I env σ a
     simp only [Expr.subst, Defined, Expr.varList]
-    rw [ih, evalArgs_subst]
+    rw [ih, evalArguments_substitution]
     tauto
   | .bind s x b a => by
-    have hf := fresh_spec σ x b
-    have ha := definedArgs_subst I env σ a
-    have hs := somewhere_subst I env σ x _ b hf
+    have hf := fresh_not_mem_varList_apply σ x b
+    have ha := definedArguments_substitution I env σ a
+    have hs := definedSomewhere_substitution I env σ x _ b hf
     simp only [Expr.subst, Defined]
     rw [ha, hs]
     constructor
     · rintro ⟨⟨hA, hAv⟩, ⟨hS, hSv⟩, hB⟩
-      rw [evalFns_subst I env σ x _ b hf hSv, evalArgs_subst] at hB
+      rw [evalBodiesAsFunctions_substitution I env σ x _ b hf hSv, evalArguments_substitution] at hB
       refine ⟨⟨hA, hS, hB⟩, fun n hn => ?_⟩
       rcases mem_varList_bind.1 hn with ⟨h1, h2⟩ | h1
       · exact hSv n h1 h2
@@ -470,62 +470,62 @@ theorem defined_subst (I : Interp α) (env : String → α) (σ : Subst) :
       have hSv : ∀ n ∈ b.varList, n ≠ x → Defined I env (σ.apply n) :=
         fun n h1 h2 => hall n (mem_varList_bind.2 (Or.inl ⟨h1, h2⟩))
       refine ⟨⟨hA, fun n hn => hall n (mem_varList_bind.2 (Or.inr hn))⟩, ⟨hS, hSv⟩, ?_⟩
-      rw [evalFns_subst I env σ x _ b hf hSv, evalArgs_subst]
+      rw [evalBodiesAsFunctions_substitution I env σ x _ b hf hSv, evalArguments_substitution]
       exact hB
 
-theorem definedArgs_subst (I : Interp α) (env : String → α) (σ : Subst) :
-    ∀ e : Expr, DefinedArgs I env (e.substArgs σ) ↔
-      DefinedArgs I (σ.env I env) e ∧ ∀ n ∈ e.varList, Defined I env (σ.apply n)
+theorem definedArguments_substitution (I : FieldInterpretation α) (env : String → α) (σ : Substitution) :
+    ∀ e : Expr, DefinedArguments I env (e.substituteInArguments σ) ↔
+      DefinedArguments I (σ.inducedAssignment I env) e ∧ ∀ n ∈ e.varList, Defined I env (σ.apply n)
   | .cons a r => by
-    have h1 := defined_subst I env σ a
-    have h2 := definedArgs_subst I env σ r
-    simp only [Expr.substArgs, DefinedArgs, Expr.varList, h1, h2, List.mem_append, or_imp,
+    have h1 := defined_substitution I env σ a
+    have h2 := definedArguments_substitution I env σ r
+    simp only [Expr.substituteInArguments, DefinedArguments, Expr.varList, h1, h2, List.mem_append, or_imp,
       forall_and]
     tauto
-  | .nil => by simp [Expr.substArgs, DefinedArgs, Expr.varList]
+  | .nil => by simp [Expr.substituteInArguments, DefinedArguments, Expr.varList]
   | .var _ | .int _ | .const _ | .app1 _ _ | .app2 _ _ _ | .pow _ _ | .head _ _
-  | .fn _ _ | .bind _ _ _ _ => by simp [Expr.substArgs, DefinedArgs]
+  | .fn _ _ | .bind _ _ _ _ => by simp [Expr.substituteInArguments, DefinedArguments]
 
-theorem somewhere_subst (I : Interp α) (env : String → α) (σ : Subst) (x y : String) :
+theorem definedSomewhere_substitution (I : FieldInterpretation α) (env : String → α) (σ : Substitution) (x y : String) :
     ∀ e : Expr, (∀ n ∈ e.varList, n ≠ x → y ∉ (σ.apply n).varList) →
-      (DefinedSomewhere I env y (e.substArgs ((x, .var y) :: σ)) ↔
-        DefinedSomewhere I (σ.env I env) x e ∧
+      (DefinedSomewhere I env y (e.substituteInArguments ((x, .var y) :: σ)) ↔
+        DefinedSomewhere I (σ.inducedAssignment I env) x e ∧
           ∀ n ∈ e.varList, n ≠ x → Defined I env (σ.apply n))
   | .cons c r, hf => by
     have hfc : ∀ n ∈ c.varList, n ≠ x → y ∉ (σ.apply n).varList :=
       fun n hn hnx => hf n (by simp [Expr.varList, hn]) hnx
-    have hr := somewhere_subst I env σ x y r
+    have hr := definedSomewhere_substitution I env σ x y r
       (fun n hn hnx => hf n (by simp [Expr.varList, hn]) hnx)
-    have hc := defined_body_subst I env σ x y c (fun env' σ' => defined_subst I env' σ' c) hfc
-    simp only [Expr.substArgs, DefinedSomewhere, hc, hr, Expr.varList, List.mem_append,
+    have hc := defined_renamed_body_substitution_iff I env σ x y c (fun env' σ' => defined_substitution I env' σ' c) hfc
+    simp only [Expr.substituteInArguments, DefinedSomewhere, hc, hr, Expr.varList, List.mem_append,
       or_imp, forall_and, exists_and_right]
     tauto
-  | .nil, _ => by simp [Expr.substArgs, DefinedSomewhere, Expr.varList]
+  | .nil, _ => by simp [Expr.substituteInArguments, DefinedSomewhere, Expr.varList]
   | .var _, _ | .int _, _ | .const _, _ | .app1 _ _, _ | .app2 _ _ _, _ | .pow _ _, _
   | .head _ _, _ | .fn _ _, _ | .bind _ _ _ _, _ => by
-    simp [Expr.substArgs, DefinedSomewhere]
+    simp [Expr.substituteInArguments, DefinedSomewhere]
 
-theorem evalFns_subst (I : Interp α) (env : String → α) (σ : Subst) (x y : String) :
+theorem evalBodiesAsFunctions_substitution (I : FieldInterpretation α) (env : String → α) (σ : Substitution) (x y : String) :
     ∀ e : Expr, (∀ n ∈ e.varList, n ≠ x → y ∉ (σ.apply n).varList) →
       (∀ n ∈ e.varList, n ≠ x → Defined I env (σ.apply n)) →
-      evalFns I env y (e.substArgs ((x, .var y) :: σ)) = evalFns I (σ.env I env) x e
+      evalBodiesAsFunctions I env y (e.substituteInArguments ((x, .var y) :: σ)) = evalBodiesAsFunctions I (σ.inducedAssignment I env) x e
   | .cons c r, hf, hd => by
     have hfc : ∀ n ∈ c.varList, n ≠ x → y ∉ (σ.apply n).varList :=
       fun n hn hnx => hf n (by simp [Expr.varList, hn]) hnx
-    simp only [Expr.substArgs, evalFns]
-    rw [evalFns_subst I env σ x y r (fun n hn hnx => hf n (by simp [Expr.varList, hn]) hnx)
+    simp only [Expr.substituteInArguments, evalBodiesAsFunctions]
+    rw [evalBodiesAsFunctions_substitution I env σ x y r (fun n hn hnx => hf n (by simp [Expr.varList, hn]) hnx)
       (fun n hn hnx => hd n (by simp [Expr.varList, hn]) hnx)]
     congr 2
     · funext v
-      rw [eval_subst I _ _ c]
-      exact eval_congr I c (fun n hn => shift_env I env σ v (shift_or hfc n hn))
+      rw [eval_substitution I _ _ c]
+      exact eval_congr I c (fun n hn => inducedAssignment_rename_bound_variable I env σ v (eq_or_not_mem_varList_apply hfc n hn))
     · funext v
       apply propext
-      rw [defined_body_subst I env σ x y c (fun env' σ' => defined_subst I env' σ' c) hfc v]
+      rw [defined_renamed_body_substitution_iff I env σ x y c (fun env' σ' => defined_substitution I env' σ' c) hfc v]
       exact ⟨fun h => h.1, fun h => ⟨h, fun n hn hnx => hd n (by simp [Expr.varList, hn]) hnx⟩⟩
   | .var _, _, _ | .int _, _, _ | .const _, _, _ | .app1 _ _, _, _ | .app2 _ _ _, _, _
   | .pow _ _, _, _ | .nil, _, _ | .head _ _, _, _ | .fn _ _, _, _ | .bind _ _ _ _, _, _ => by
-    simp [Expr.substArgs, evalFns]
+    simp [Expr.substituteInArguments, evalBodiesAsFunctions]
 
 end
 
@@ -537,33 +537,33 @@ variable {α : Type} [Field α]
 
 /-- One root rewrite with a sound, closed rule preserves definedness and value.
 The conditions are evaluated under the assignment induced by the match. -/
-theorem Rule.rewrite_sound {r : Rule} {I : Interp α} (hs : r.Sound I)
-    (hc : r.rhsClosed = true) {env : String → α} {e : Expr} {σ : Subst}
+theorem Rule.rewrite_sound {r : Rule} {I : FieldInterpretation α} (hs : r.Sound I)
+    (hc : r.rhsClosed = true) {env : String → α} {e : Expr} {σ : Substitution}
     (hm : matchExpr r.lhs e = some σ)
-    (hcond : ∀ c ∈ r.conditions, c.Holds I (σ.env I env)) (hd : Defined I env e) :
+    (hcond : ∀ c ∈ r.conditions, c.Holds I (σ.inducedAssignment I env)) (hd : Defined I env e) :
     Defined I env (r.rhs.subst σ) ∧ eval I env e = eval I env (r.rhs.subst σ) := by
-  have he := matchExpr_subst hm
+  have he := subst_eq_of_matchExpr hm
   subst he
-  obtain ⟨hdl, hv⟩ := (defined_subst I env σ r.lhs).1 hd
+  obtain ⟨hdl, hv⟩ := (defined_substitution I env σ r.lhs).1 hd
   obtain ⟨hdr, heq⟩ := hs _ hcond hdl
-  refine ⟨(defined_subst I env σ r.rhs).2 ⟨hdr, fun n hn => hv n ?_⟩, ?_⟩
+  refine ⟨(defined_substitution I env σ r.rhs).2 ⟨hdr, fun n hn => hv n ?_⟩, ?_⟩
   · simp only [Rule.rhsClosed, List.all_eq_true, decide_eq_true_eq] at hc
     exact hc n hn
-  · rw [eval_subst, eval_subst, heq]
+  · rw [eval_substitution, eval_substitution, heq]
 
 end Soundness
 
 section EngineSoundness
 
-variable {α : Type} [Field α] {I : Interp α} {env : String → α}
+variable {α : Type} [Field α] {I : FieldInterpretation α} {env : String → α}
 
 /-- The rules an engine may apply soundly.  The engine never applies a rule
 with conditions, so only the unconditional rules need to be sound. -/
-def RulesSound (I : Interp α) (rules : List Rule) : Prop :=
+def RulesSound (I : FieldInterpretation α) (rules : List Rule) : Prop :=
   ∀ r ∈ rules, r.conditions.isEmpty → r.Sound I ∧ r.rhsClosed = true
 
 /-- "`a` may be replaced by `a'`": definedness and value are preserved. -/
-def Preserves (I : Interp α) (env : String → α) (a a' : Expr) : Prop :=
+def Preserves (I : FieldInterpretation α) (env : String → α) (a a' : Expr) : Prop :=
   Defined I env a → Defined I env a' ∧ eval I env a = eval I env a'
 
 theorem Preserves.refl (a : Expr) : Preserves I env a a := fun h => ⟨h, rfl⟩
@@ -574,14 +574,14 @@ theorem Preserves.trans {a b c : Expr} (h₁ : Preserves I env a b)
   let ⟨d₂, e₂⟩ := h₂ d₁
   ⟨d₂, e₁.trans e₂⟩
 
-theorem Preserves.app1 (o : Op1) {a a' : Expr} (h : Preserves I env a a') :
+theorem Preserves.app1 (o : UnaryOperation) {a a' : Expr} (h : Preserves I env a a') :
     Preserves I env (.app1 o a) (.app1 o a') := by
   cases o <;> simp only [Preserves, Defined, eval] at h ⊢ <;> intro hd
   all_goals first
     | (obtain ⟨h₁, h₂⟩ := h hd; exact ⟨h₁, by rw [h₂]⟩)
     | (obtain ⟨h₁, h₂⟩ := h hd.1; exact ⟨⟨h₁, by rw [← h₂]; exact hd.2⟩, by rw [h₂]⟩)
 
-theorem Preserves.app2 (o : Op2) {a a' b b' : Expr} (ha : Preserves I env a a')
+theorem Preserves.app2 (o : BinaryOperation) {a a' b b' : Expr} (ha : Preserves I env a a')
     (hb : Preserves I env b b') : Preserves I env (.app2 o a b) (.app2 o a' b') := by
   cases o <;> simp only [Preserves, Defined, eval] at ha hb ⊢ <;> intro hd
   all_goals first

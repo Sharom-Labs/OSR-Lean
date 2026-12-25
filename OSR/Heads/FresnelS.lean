@@ -44,7 +44,7 @@ theorem complexFresnelS_ofReal (x : ℝ) : complexFresnelS x = realFresnelS x :=
   rfl
 
 /-- RUBI's `FresnelS[z]`. -/
-noncomputable def fresnelS : HeadSem where
+noncomputable def fresnelS : HeadSemantics where
   sym := ⟨"rubi1", "FresnelS"⟩
   real := some (.point (fun xs => match xs with | [z] => realFresnelS z | _ => 0)
     (fun xs => match xs with | [_] => True | _ => False))

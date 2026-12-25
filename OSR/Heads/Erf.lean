@@ -43,7 +43,7 @@ theorem complexErf_ofReal (x : ℝ) : complexErf x = realErf x := by
   rfl
 
 /-- RUBI's `Erf[z]`. -/
-noncomputable def erf : HeadSem where
+noncomputable def erf : HeadSemantics where
   sym := ⟨"rubi1", "Erf"⟩
   real := some (.point (fun xs => match xs with | [z] => realErf z | _ => 0)
     (fun xs => match xs with | [_] => True | _ => False))

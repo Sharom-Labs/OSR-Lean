@@ -10,20 +10,20 @@ import OSR.Toolkit.ExponentialBase
 /-!
 # Linear combinations of integrals: hyperbolic functions, exponentials, and logarithms
 
-* `Laws.sinh_add`, `Laws.cosh_add`, `Laws.exp_int_mul`: sums and integer multiples of arguments.
-* `FunLaws`: `NearLaws` with the values of the inverse functions; `FunLaws.exp_arcsinh`,
-  `FunLaws.exp_arccosh`, and `FunLaws.exp_arctanh` are exponentials of their integer multiples.
-* `LnNeLaws`: over `ℂ`, `ln u` is defined for every `u ≠ 0`.
-* `LnLaws`: over `ℝ`, every power of `u` is defined where `ln u` is, and is `exp (p ln u)`.
+* `InterpretationLaws.sinh_add`, `InterpretationLaws.cosh_add`, `InterpretationLaws.exp_int_mul`: sums and integer multiples of arguments.
+* `InverseFunctionLawsNearPoint`: `InterpretationLawsNearPoint` with the values of the inverse functions; `InverseFunctionLawsNearPoint.exp_arcsinh`,
+  `InverseFunctionLawsNearPoint.exp_arccosh`, and `InverseFunctionLawsNearPoint.exp_arctanh` are exponentials of their integer multiples.
+* `LogarithmDefinedOffZeroLaws`: over `ℂ`, `ln u` is defined for every `u ≠ 0`.
+* `LogarithmLaws`: over `ℝ`, every power of `u` is defined where `ln u` is, and is `exp (p ln u)`.
 -/
 
 namespace OSR.Toolkit
 
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
-theorem Laws.sinh_add [CharZero 𝕜] (L : Laws I P) (u v : 𝕜) : I.fn .sinh (u + v) =
+theorem InterpretationLaws.sinh_add [CharZero 𝕜] (L : InterpretationLaws I P) (u v : 𝕜) : I.fn .sinh (u + v) =
     I.fn .sinh u * I.fn .cosh v + I.fn .cosh u * I.fn .sinh v := by
   have e1 := L.fn.exp_ne u
   have e2 := L.fn.exp_ne v
@@ -31,7 +31,7 @@ theorem Laws.sinh_add [CharZero 𝕜] (L : Laws I P) (u v : 𝕜) : I.fn .sinh (
   field_simp
   ring
 
-theorem Laws.cosh_add [CharZero 𝕜] (L : Laws I P) (u v : 𝕜) : I.fn .cosh (u + v) =
+theorem InterpretationLaws.cosh_add [CharZero 𝕜] (L : InterpretationLaws I P) (u v : 𝕜) : I.fn .cosh (u + v) =
     I.fn .cosh u * I.fn .cosh v + I.fn .sinh u * I.fn .sinh v := by
   have e1 := L.fn.exp_ne u
   have e2 := L.fn.exp_ne v
@@ -39,7 +39,7 @@ theorem Laws.cosh_add [CharZero 𝕜] (L : Laws I P) (u v : 𝕜) : I.fn .cosh (
   field_simp
   ring
 
-theorem Laws.exp_int_mul (L : Laws I P) (k : ℤ) (u : 𝕜) : I.exp (k * u) = I.exp u ^ k := by
+theorem InterpretationLaws.exp_int_mul (L : InterpretationLaws I P) (k : ℤ) (u : 𝕜) : I.exp (k * u) = I.exp u ^ k := by
   have h0 : I.exp (0 : 𝕜) = 1 := by
     have h := L.fn.exp_add 0 0
     rw [add_zero] at h
@@ -53,11 +53,11 @@ theorem Laws.exp_int_mul (L : Laws I P) (k : ℤ) (u : 𝕜) : I.exp (k * u) = I
   · rw [Int.cast_neg, neg_mul, L.fn.exp_neg, zpow_neg]
     simpa using hn n
 
-/-- `NearLaws`, with the values of the inverse functions. -/
-structure FunLaws (I : Interp 𝕜) (P : PowerExt I) : Prop extends NearLaws I P where
-  inv : InvValues I
-  inverse : InvCalc I
-  cosh : CoshValues I
+/-- `InterpretationLawsNearPoint`, with the values of the inverse functions. -/
+structure InverseFunctionLawsNearPoint (I : FieldInterpretation 𝕜) (P : PowerExtension I) : Prop extends InterpretationLawsNearPoint I P where
+  inv : InverseFunctionValueLaws I
+  inverse : InverseFunctionDerivativeLaws I
+  cosh : ArccoshValueLaws I
   root_arccosh : ∀ u, I.fnDefined .arccosh u →
     I.rootDefined (-1 + u) 2 ∧ I.rootDefined (1 + u) 2 ∧ 1 + u ≠ 0
   exp_ln : ∀ u, I.lnDefined u → I.exp (I.ln u) = u
@@ -68,55 +68,55 @@ structure FunLaws (I : Interp 𝕜) (P : PowerExt I) : Prop extends NearLaws I P
   base : ∀ F u v t : 𝕜, v ≠ 0 → (∀ᶠ y in 𝓝 t, P.powDefined F (u + v * y)) →
     I.lnDefined F ∧ ∀ p, P.powDefined F p ∧ P.pow F p = I.exp (I.ln F * p)
 
-theorem FunLaws.real : FunLaws Interp.real PowerExt.real :=
-  ⟨NearLaws.real, InvValues.real, InvCalc.real, CoshValues.real, CoshCalc.real.root,
+theorem InverseFunctionLawsNearPoint.real : InverseFunctionLawsNearPoint FieldInterpretation.real PowerExtension.real :=
+  ⟨InterpretationLawsNearPoint.real, InverseFunctionValueLaws.real, InverseFunctionDerivativeLaws.real, ArccoshValueLaws.real, ArccoshDerivativeLaws.real.root,
     fun _ h => Real.exp_log h,
-    fun _ _ h => ⟨.inl (InvValues.real.arctanh_ln _ h).1,
-      .inl (InvValues.real.arctanh_ln _ h).2.1⟩,
+    fun _ _ h => ⟨.inl (InverseFunctionValueLaws.real.arctanh_ln _ h).1,
+      .inl (InverseFunctionValueLaws.real.arctanh_ln _ h).2.1⟩,
     fun u p _ h => (Real.rpow_def_of_pos h p).trans (congrArg Real.exp (mul_comm _ _)),
-    fun _ h => h, fun F u v t hv h => (ExpBase.real Interp.real.ext).of_deriv
+    fun _ h => h, fun F u v t hv h => (ExponentialBaseLaws.real FieldInterpretation.real.ext).lnDefined_of_exponent_deriv_ne_zero
       (((hasDerivAt_id t).const_mul v).const_add u) (by rwa [mul_one]) h⟩
 
-theorem FunLaws.complex : FunLaws Interp.complex PowerExt.complex :=
-  ⟨NearLaws.complex, InvValues.complex, InvCalc.complex, CoshValues.complex,
-    CoshCalc.complex.root, fun _ h => Complex.exp_log h,
+theorem InverseFunctionLawsNearPoint.complex : InverseFunctionLawsNearPoint FieldInterpretation.complex PowerExtension.complex :=
+  ⟨InterpretationLawsNearPoint.complex, InverseFunctionValueLaws.complex, InverseFunctionDerivativeLaws.complex, ArccoshValueLaws.complex,
+    ArccoshDerivativeLaws.complex.root, fun _ h => Complex.exp_log h,
     fun _ _ h => ⟨.inl h.1, .inl (by rw [← sub_eq_add_neg]; exact h.2)⟩,
     fun u p _ h => (Complex.cpow_def_of_ne_zero h p).trans (congrArg Complex.exp (mul_comm _ _)),
-    fun u h => (NearLaws.complex.root_of_pos u h).2, fun F u v t hv h =>
-      (ExpBase.complex Interp.complex.ext).of_deriv
+    fun u h => (InterpretationLawsNearPoint.complex.root_of_pos u h).2, fun F u v t hv h =>
+      (ExponentialBaseLaws.complex FieldInterpretation.complex.ext).lnDefined_of_exponent_deriv_ne_zero
         (((hasDerivAt_id t).const_mul v).const_add u) (by rwa [mul_one]) h⟩
 
-theorem FunLaws.realWith (E : Ext ℝ) : FunLaws (Interp.real.withExt E) (PowerExt.realWith E) :=
-  let L := FunLaws.real
+theorem InverseFunctionLawsNearPoint.realWithHeads (E : HeadInterpretation ℝ) : InverseFunctionLawsNearPoint (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) :=
+  let L := real
   let V := L.inv
   let C := L.inverse
-  ⟨NearLaws.realWith E, ⟨V.sin_arcsin, V.cos_arcsin, V.cos_arccos, V.sin_arccos, V.sinh_arcsinh,
+  ⟨InterpretationLawsNearPoint.realWithHeads E, ⟨V.sin_arcsin, V.cos_arcsin, V.cos_arccos, V.sin_arccos, V.sinh_arcsinh,
     V.cosh_arcsinh, V.arctanh_ln⟩, ⟨C.root_sq, C.root, C.root_nhds, C.arctanh_ne, C.arctanh,
     C.arctanh_nhds, C.arcsinh_root, C.arcsinh, C.arcsinh_nhds, C.arccos_iff, C.arcsin_root,
     C.arcsin, C.arccos, C.arcsin_nhds, C.arcsin_ne⟩, ⟨L.cosh.cosh_arccosh, L.cosh.sinh_arccosh⟩,
     L.root_arccosh, L.exp_ln, L.arctanh_pow, L.pow_exp,
     L.ln_of_pos, L.base⟩
 
-theorem FunLaws.complexWith (E : Ext ℂ) :
-    FunLaws (Interp.complex.withExt E) (PowerExt.complexWith E) :=
-  let L := FunLaws.complex
+theorem InverseFunctionLawsNearPoint.complexWithHeads (E : HeadInterpretation ℂ) :
+    InverseFunctionLawsNearPoint (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) :=
+  let L := complex
   let V := L.inv
   let C := L.inverse
-  ⟨NearLaws.complexWith E, ⟨V.sin_arcsin, V.cos_arcsin, V.cos_arccos, V.sin_arccos, V.sinh_arcsinh,
+  ⟨InterpretationLawsNearPoint.complexWithHeads E, ⟨V.sin_arcsin, V.cos_arcsin, V.cos_arccos, V.sin_arccos, V.sinh_arcsinh,
     V.cosh_arcsinh, V.arctanh_ln⟩, ⟨C.root_sq, C.root, C.root_nhds, C.arctanh_ne, C.arctanh,
     C.arctanh_nhds, C.arcsinh_root, C.arcsinh, C.arcsinh_nhds, C.arccos_iff, C.arcsin_root,
     C.arcsin, C.arccos, C.arcsin_nhds, C.arcsin_ne⟩, ⟨L.cosh.cosh_arccosh, L.cosh.sinh_arccosh⟩,
     L.root_arccosh, L.exp_ln, L.arctanh_pow, L.pow_exp,
     L.ln_of_pos, L.base⟩
 
-theorem Laws.exp_eq_sinh_add_cosh [CharZero 𝕜] (L : Laws I P) (u : 𝕜) :
+theorem InterpretationLaws.exp_eq_sinh_add_cosh [CharZero 𝕜] (L : InterpretationLaws I P) (u : 𝕜) :
     I.exp u = I.fn .sinh u + I.fn .cosh u := by
   rw [L.fn.cosh_exp, L.fn.sinh_exp]
   generalize (I.exp u)⁻¹ = v
   ring
 
 /-- The exponential of an integer multiple of `arcsinh u`. -/
-theorem FunLaws.exp_arcsinh [CharZero 𝕜] (L : FunLaws I P) (k : ℤ) {u : 𝕜}
+theorem InverseFunctionLawsNearPoint.exp_arcsinh [CharZero 𝕜] (L : InverseFunctionLawsNearPoint I P) (k : ℤ) {u : 𝕜}
     (h : I.fnDefined .arcsinh u) : I.rootDefined (1 + u ^ 2) 2 ∧
       u + I.root (1 + u ^ 2) 2 ≠ 0 ∧
         I.exp (k * I.fn .arcsinh u) = (u + I.root (1 + u ^ 2) 2) ^ k := by
@@ -125,7 +125,7 @@ theorem FunLaws.exp_arcsinh [CharZero 𝕜] (L : FunLaws I P) (k : ℤ) {u : �
   exact ⟨(L.inverse.arcsinh_root u h).1, h1 ▸ L.fn.exp_ne _, by rw [L.exp_int_mul, h1]⟩
 
 /-- The exponential of an integer multiple of `arccosh u`. -/
-theorem FunLaws.exp_arccosh [CharZero 𝕜] (L : FunLaws I P) (k : ℤ) {u : 𝕜}
+theorem InverseFunctionLawsNearPoint.exp_arccosh [CharZero 𝕜] (L : InverseFunctionLawsNearPoint I P) (k : ℤ) {u : 𝕜}
     (h : I.fnDefined .arccosh u) : I.rootDefined (-1 + u) 2 ∧ I.rootDefined (1 + u) 2 ∧
       u + I.root (-1 + u) 2 * I.root (1 + u) 2 ≠ 0 ∧
         I.exp (k * I.fn .arccosh u) = (u + I.root (-1 + u) 2 * I.root (1 + u) 2) ^ k := by
@@ -135,7 +135,7 @@ theorem FunLaws.exp_arccosh [CharZero 𝕜] (L : FunLaws I P) (k : ℤ) {u : �
   exact ⟨h2, h3, h1 ▸ L.fn.exp_ne _, by rw [L.exp_int_mul, h1]⟩
 
 /-- The exponential of an even multiple of `arctanh u`. -/
-theorem FunLaws.exp_arctanh [CharZero 𝕜] (L : FunLaws I P) (k : ℤ) {u : 𝕜}
+theorem InverseFunctionLawsNearPoint.exp_arctanh [CharZero 𝕜] (L : InverseFunctionLawsNearPoint I P) (k : ℤ) {u : 𝕜}
     (h : I.fnDefined .arctanh u) : 1 + u ≠ 0 ∧ 1 + -u ≠ 0 ∧
       I.exp (2 * k * I.fn .arctanh u) = ((1 + u) * (1 + -u)⁻¹) ^ k := by
   obtain ⟨h1, h2, h3⟩ := L.inv.arctanh_ln u h
@@ -147,7 +147,7 @@ theorem FunLaws.exp_arctanh [CharZero 𝕜] (L : FunLaws I P) (k : ℤ) {u : �
     e1, e2]
 
 /-- The exponential of a multiple of `arctanh u`. -/
-theorem FunLaws.exp_arctanh_half [CharZero 𝕜] (L : FunLaws I P) (n : 𝕜) {u : 𝕜}
+theorem InverseFunctionLawsNearPoint.exp_mul_arctanh [CharZero 𝕜] (L : InverseFunctionLawsNearPoint I P) (n : 𝕜) {u : 𝕜}
     (h : I.fnDefined .arctanh u) : P.powDefined (1 + u) (n * 2⁻¹) ∧
       P.powDefined (1 + -u) (n * 2⁻¹) ∧ P.pow (1 + -u) (n * 2⁻¹) ≠ 0 ∧
         I.exp (n * I.fn .arctanh u) =
@@ -159,34 +159,34 @@ theorem FunLaws.exp_arctanh_half [CharZero 𝕜] (L : FunLaws I P) (n : 𝕜) {u
   exact congrArg I.exp (by ring)
 
 /-- Over `ℂ`, `ln u` is defined for every `u ≠ 0`. -/
-structure LnNeLaws (I : Interp 𝕜) (P : PowerExt I) : Prop extends FunLaws I P where
+structure LogarithmDefinedOffZeroLaws (I : FieldInterpretation 𝕜) (P : PowerExtension I) : Prop extends InverseFunctionLawsNearPoint I P where
   ln_defined : ∀ u, u ≠ 0 → I.lnDefined u
 
-theorem LnNeLaws.complex : LnNeLaws Interp.complex PowerExt.complex :=
-  ⟨FunLaws.complex, fun _ h => h⟩
+theorem LogarithmDefinedOffZeroLaws.complex : LogarithmDefinedOffZeroLaws FieldInterpretation.complex PowerExtension.complex :=
+  ⟨InverseFunctionLawsNearPoint.complex, fun _ h => h⟩
 
-theorem LnNeLaws.complexWith (E : Ext ℂ) :
-    LnNeLaws (Interp.complex.withExt E) (PowerExt.complexWith E) :=
-  ⟨FunLaws.complexWith E, LnNeLaws.complex.ln_defined⟩
+theorem LogarithmDefinedOffZeroLaws.complexWithHeads (E : HeadInterpretation ℂ) :
+    LogarithmDefinedOffZeroLaws (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) :=
+  ⟨InverseFunctionLawsNearPoint.complexWithHeads E, complex.ln_defined⟩
 
 /-- Over `ℝ`, every power of `u` is defined where `ln u` is, and exponentials and squares are
 positive. -/
-structure LnLaws (I : Interp 𝕜) (P : PowerExt I) : Prop extends FunLaws I P where
+structure LogarithmLaws (I : FieldInterpretation 𝕜) (P : PowerExtension I) : Prop extends InverseFunctionLawsNearPoint I P where
   ln_pow : ∀ u p, I.lnDefined u → P.powDefined u p
   exp_pos : ∀ u, I.lt 0 (I.exp u)
   one_add_pos : ∀ u, I.lt 0 u → I.lt 0 (1 + u)
   mul_self_pos : ∀ u, u ≠ 0 → I.lt 0 (u * u)
 
-theorem LnLaws.real : LnLaws Interp.real PowerExt.real :=
-  ⟨FunLaws.real, fun _ _ h => .inl h, Real.exp_pos, fun _ => add_pos one_pos,
+theorem LogarithmLaws.real : LogarithmLaws FieldInterpretation.real PowerExtension.real :=
+  ⟨InverseFunctionLawsNearPoint.real, fun _ _ h => .inl h, Real.exp_pos, fun _ => add_pos one_pos,
     fun _ h => _root_.mul_self_pos.2 h⟩
 
-theorem LnLaws.realWith (E : Ext ℝ) : LnLaws (Interp.real.withExt E) (PowerExt.realWith E) :=
-  ⟨FunLaws.realWith E, LnLaws.real.ln_pow, LnLaws.real.exp_pos, LnLaws.real.one_add_pos,
-    LnLaws.real.mul_self_pos⟩
+theorem LogarithmLaws.realWithHeads (E : HeadInterpretation ℝ) : LogarithmLaws (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) :=
+  ⟨InverseFunctionLawsNearPoint.realWithHeads E, real.ln_pow, real.exp_pos, real.one_add_pos,
+    real.mul_self_pos⟩
 
 /-- Where `ln u` is defined, a power of `u` is an exponential. -/
-theorem LnLaws.exp_ln_mul (L : LnLaws I P) {u : 𝕜} (p : 𝕜) (h : I.lnDefined u) :
+theorem LogarithmLaws.pow_eq_exp_mul_ln (L : LogarithmLaws I P) {u : 𝕜} (p : 𝕜) (h : I.lnDefined u) :
     P.powDefined u p ∧ P.pow u p = I.exp (p * I.ln u) :=
   ⟨L.ln_pow u p h, L.pow_exp u p (L.ln_pow u p h) h⟩
 

@@ -12,7 +12,7 @@ namespace OSR.Toolkit
 open Finset
 
 /-- `∑ 1 / (1 - y / ζ^k) = N / (1 - y^N)`, over `k = 1, …, N`, for a primitive root of unity `ζ`. -/
-theorem sum_root_fractions {F : Type} [Field F] {N : ℕ} (hN : N ≠ 0) {ζ y : F} (hz : IsPrimitiveRoot ζ N)
+theorem sum_inv_one_sub_mul_inv_primitive_root_pow {F : Type} [Field F] {N : ℕ} (hN : N ≠ 0) {ζ y : F} (hz : IsPrimitiveRoot ζ N)
     (hy : y ^ N ≠ 1) :
     (∀ k : ℕ, 1 - y * (ζ ^ k)⁻¹ ≠ 0) ∧
       ∑ k ∈ range N, (1 - y * (ζ ^ (k + 1))⁻¹)⁻¹ = N * (1 - y ^ N)⁻¹ := by
@@ -48,7 +48,7 @@ theorem sum_root_fractions {F : Type} [Field F] {N : ℕ} (hN : N ≠ 0) {ζ y :
     rw [h2, mul_zero, mul_zero]
 
 /-- `ζ^k`, as RUBI writes it. -/
-theorem exp_root {N : ℕ} (k : ℕ) {e : ℂ} (he : e = 2 * (k : ℂ) / N) :
+theorem exp_I_mul_pi_mul_eq_exp_pow {N : ℕ} (k : ℕ) {e : ℂ} (he : e = 2 * (k : ℂ) / N) :
     Complex.exp (Complex.I * Real.pi * e) = Complex.exp (2 * Real.pi * Complex.I / N) ^ k := by
   rw [← Complex.exp_nat_mul, he]
   ring_nf

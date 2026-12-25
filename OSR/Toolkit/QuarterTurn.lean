@@ -11,11 +11,11 @@ namespace OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower
 
 /-- `a + b sin(2 t) = 2 a sin(t + a π/(4 b)) ^ 2` for `a ^ 2 = b ^ 2`, and its derivative. -/
-def QuarterTurn {𝕜 : Type} [RCLike 𝕜] (I : Interp 𝕜) : Prop :=
+def AddMulSinEqTwoMulSinSq {𝕜 : Type} [RCLike 𝕜] (I : FieldInterpretation 𝕜) : Prop :=
   ∀ a b r t : 𝕜, b ≠ 0 → a ^ 2 = b ^ 2 → 2 * t = r + a * I.pi * (2 * b)⁻¹ →
     a + b * I.sin r = 2 * a * I.sin t ^ 2 ∧ b * I.cos r = 2 * a * I.sin t * I.cos t
 
-theorem QuarterTurn.realWith (E : Ext ℝ) : QuarterTurn (Interp.real.withExt E) := by
+theorem AddMulSinEqTwoMulSinSq.realWithHeads (E : HeadInterpretation ℝ) : AddMulSinEqTwoMulSinSq (FieldInterpretation.real.withHeadInterpretation E) := by
   intro a b r t hb h ht
   change 2 * t = r + a * Real.pi * (2 * b)⁻¹ at ht
   change a + b * Real.sin r = 2 * a * Real.sin t ^ 2 ∧
@@ -33,7 +33,7 @@ theorem QuarterTurn.realWith (E : Ext ℝ) : QuarterTurn (Interp.real.withExt E)
     rw [Real.sin_sub_pi_div_two] at h2
     exact ⟨by linear_combination b * h1 + 2 * b * h3, by linear_combination -b * h2⟩
 
-theorem QuarterTurn.complexWith (E : Ext ℂ) : QuarterTurn (Interp.complex.withExt E) := by
+theorem AddMulSinEqTwoMulSinSq.complexWithHeads (E : HeadInterpretation ℂ) : AddMulSinEqTwoMulSinSq (FieldInterpretation.complex.withHeadInterpretation E) := by
   intro a b r t hb h ht
   change 2 * t = r + a * (Real.pi : ℂ) * (2 * b)⁻¹ at ht
   change a + b * Complex.sin r = 2 * a * Complex.sin t ^ 2 ∧

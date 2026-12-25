@@ -44,7 +44,7 @@ private def u : Expr := .var "u"
     .app2 .mul t (.app2 .add u t)
 
 -- Every v0.1 rule is migrated; one more rule is authored in OSR.
-#guard Algebra.notMigrated.isEmpty && Algebra.catalog.length == 24
+#guard Algebra.unmigratedRules.isEmpty && Algebra.catalog.length == 24
 #guard (Algebra.catalog.filter (·.rule.provenance.method == .authored)).map (·.rule.id) ==
   ["algebra.root.sqrt_sq_nonneg", "algebra.root.sqrt_sq_abs", "algebra.root.sq_sqrt",
     "algebra.root.sqrt_mul"]
@@ -79,7 +79,7 @@ private def u : Expr := .var "u"
 #guard (normalize (Algebra.complexProfileRules "default") 8
   (.app2 .root (.pow t (.int 2)) (.int 2))).trace == []
 -- `arith1#abs` is a fragment symbol.
-#guard Expr.allSymbols.contains ⟨"arith1", "abs"⟩
+#guard Expr.allFragmentSymbols.contains ⟨"arith1", "abs"⟩
 
 -- `1^x ⟶ 1` is unconditional: the engine applies it, whatever the exponent.
 #guard (normalize (Algebra.profileRules "default") 8 (.pow (.int 1) (.var "n"))).result == .int 1

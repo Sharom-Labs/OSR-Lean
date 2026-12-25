@@ -8,8 +8,8 @@ import Mathlib.Data.String.Basic
 /-!
 # Rules without heads, over ℝ with an open part
 
-`CRule.HoldsFX` reads a rule in `Interp.real.withExt E` for every `E`. If no part of the rule
-contains a head or a function metavariable, that is the same as reading it in `Interp.real`.
+`CalculusRule.HoldsForAllExponentsWithHeads` reads a rule in `FieldInterpretation.real.withExt E` for every `E`. If no part of the rule
+contains a head or a function metavariable, that is the same as reading it in `FieldInterpretation.real`.
 -/
 
 namespace OSR.FractionalPower
@@ -25,146 +25,146 @@ def headFree : Expr → Bool
   | .nil | .cons _ _ | .head _ _ | .fn _ _ | .bind _ _ _ _ => false
 
 /-- `headFree` for a condition. -/
-def headFreeCond : Cond → Bool
+def conditionIsHeadFree : Condition → Bool
   | .ne a b | .gt a b | .eq a b | .ge a b => headFree a && headFree b
   | .int a | .nint a | .rat a | .nrat a | .defined a => headFree a
-  | .or c d => headFreeCond c && headFreeCond d
+  | .or c d => conditionIsHeadFree c && conditionIsHeadFree d
   | .pred _ _ _ _ => false
 
-variable (E : Ext ℝ)
+variable (E : HeadInterpretation ℝ)
 
-theorem evalF_withExt (A : String → ℝ) : ∀ {e : Expr}, headFree e = true →
-    evalF (Interp.real.withExt E) (PowerExt.realWith E) A e = evalF Interp.real PowerExt.real A e
+theorem evalWithPowers_withHeadInterpretation (A : String → ℝ) : ∀ {e : Expr}, headFree e = true →
+    evalWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) A e = evalWithPowers FieldInterpretation.real PowerExtension.real A e
   | .var _, _ | .int _, _ | .const .pi, _ => rfl
   | .app1 o a, h => by
-    have := evalF_withExt A (e := a) h
-    cases o <;> simp only [evalF, this] <;> rfl
+    have := evalWithPowers_withHeadInterpretation A (e := a) h
+    cases o <;> simp only [evalWithPowers, this] <;> rfl
   | .app2 o a b, h => by
     simp only [headFree, Bool.and_eq_true] at h
-    have h₁ := evalF_withExt A h.1
-    have h₂ := evalF_withExt A h.2
-    cases o <;> simp only [evalF, h₁, h₂] <;> rfl
+    have h₁ := evalWithPowers_withHeadInterpretation A h.1
+    have h₂ := evalWithPowers_withHeadInterpretation A h.2
+    cases o <;> simp only [evalWithPowers, h₁, h₂] <;> rfl
   | .pow a b, h => by
     simp only [headFree, Bool.and_eq_true] at h
-    have h₁ := evalF_withExt A h.1
-    have h₂ := evalF_withExt A h.2
-    simp only [evalF, h₁, h₂]
+    have h₁ := evalWithPowers_withHeadInterpretation A h.1
+    have h₂ := evalWithPowers_withHeadInterpretation A h.2
+    simp only [evalWithPowers, h₁, h₂]
     rfl
 
-theorem definedF_withExt (A : String → ℝ) : ∀ {e : Expr}, headFree e = true →
-    (DefinedF (Interp.real.withExt E) (PowerExt.realWith E) A e ↔
-      DefinedF Interp.real PowerExt.real A e)
+theorem definedWithPowers_withHeadInterpretation (A : String → ℝ) : ∀ {e : Expr}, headFree e = true →
+    (DefinedWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) A e ↔
+      DefinedWithPowers FieldInterpretation.real PowerExtension.real A e)
   | .var _, _ | .int _, _ | .const _, _ => Iff.rfl
   | .app1 o a, h => by
-    have h₁ := definedF_withExt A (e := a) h
-    have h₂ := evalF_withExt E A (e := a) h
-    cases o <;> simp only [DefinedF, h₁, h₂] <;> rfl
+    have h₁ := definedWithPowers_withHeadInterpretation A (e := a) h
+    have h₂ := evalWithPowers_withHeadInterpretation E A (e := a) h
+    cases o <;> simp only [DefinedWithPowers, h₁, h₂] <;> rfl
   | .app2 o a b, h => by
     simp only [headFree, Bool.and_eq_true] at h
-    have h₁ := definedF_withExt A h.1
-    have h₂ := definedF_withExt A h.2
-    have h₃ := evalF_withExt E A h.1
-    have h₄ := evalF_withExt E A h.2
-    cases o <;> simp only [DefinedF, h₁, h₂, h₃, h₄] <;> rfl
+    have h₁ := definedWithPowers_withHeadInterpretation A h.1
+    have h₂ := definedWithPowers_withHeadInterpretation A h.2
+    have h₃ := evalWithPowers_withHeadInterpretation E A h.1
+    have h₄ := evalWithPowers_withHeadInterpretation E A h.2
+    cases o <;> simp only [DefinedWithPowers, h₁, h₂, h₃, h₄] <;> rfl
   | .pow a b, h => by
     simp only [headFree, Bool.and_eq_true] at h
-    have h₁ := definedF_withExt A h.1
-    have h₂ := definedF_withExt A h.2
-    have h₃ := evalF_withExt E A h.1
-    have h₄ := evalF_withExt E A h.2
-    simp only [DefinedF, h₁, h₂, h₃, h₄]
+    have h₁ := definedWithPowers_withHeadInterpretation A h.1
+    have h₂ := definedWithPowers_withHeadInterpretation A h.2
+    have h₃ := evalWithPowers_withHeadInterpretation E A h.1
+    have h₄ := evalWithPowers_withHeadInterpretation E A h.2
+    simp only [DefinedWithPowers, h₁, h₂, h₃, h₄]
     rfl
 
-theorem condF_withExt (A : String → ℝ) : ∀ {c : Cond}, headFreeCond c = true →
-    CondF (Interp.real.withExt E) (PowerExt.realWith E) A c → CondF Interp.real PowerExt.real A c
+theorem conditionHoldsWithPowers_withHeadInterpretation (A : String → ℝ) : ∀ {c : Condition}, conditionIsHeadFree c = true →
+    ConditionHoldsWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) A c → ConditionHoldsWithPowers FieldInterpretation.real PowerExtension.real A c
   | .or c d, h, h' => by
-    simp only [headFreeCond, Bool.and_eq_true] at h
-    exact h'.imp (condF_withExt A h.1) (condF_withExt A h.2)
+    simp only [conditionIsHeadFree, Bool.and_eq_true] at h
+    exact h'.imp (conditionHoldsWithPowers_withHeadInterpretation A h.1) (conditionHoldsWithPowers_withHeadInterpretation A h.2)
   | .ne a b, h, h' | .gt a b, h, h' | .eq a b, h, h' | .ge a b, h, h' => by
-    simp only [headFreeCond, Bool.and_eq_true] at h
-    have h₁ := definedF_withExt E A h.1
-    have h₂ := definedF_withExt E A h.2
-    have h₃ := evalF_withExt E A h.1
-    have h₄ := evalF_withExt E A h.2
-    simp only [CondF, h₁, h₂, h₃, h₄] at h'
+    simp only [conditionIsHeadFree, Bool.and_eq_true] at h
+    have h₁ := definedWithPowers_withHeadInterpretation E A h.1
+    have h₂ := definedWithPowers_withHeadInterpretation E A h.2
+    have h₃ := evalWithPowers_withHeadInterpretation E A h.1
+    have h₄ := evalWithPowers_withHeadInterpretation E A h.2
+    simp only [ConditionHoldsWithPowers, h₁, h₂, h₃, h₄] at h'
     exact h'
-  | .defined a, h, h' => (definedF_withExt E A h).1 h'
+  | .defined a, h, h' => (definedWithPowers_withHeadInterpretation E A h).1 h'
   | .int a, h, h' | .nint a, h, h' | .rat a, h, h' | .nrat a, h, h' => by
-    have h₁ := definedF_withExt E A (e := a) h
-    have h₃ := evalF_withExt E A (e := a) h
-    simp only [CondF, h₁, h₃] at h'
+    have h₁ := definedWithPowers_withHeadInterpretation E A (e := a) h
+    have h₃ := evalWithPowers_withHeadInterpretation E A (e := a) h
+    simp only [ConditionHoldsWithPowers, h₁, h₃] at h'
     exact h'
 
-variable {x N : String} {cs : List Cond} {F H g κe e : Expr}
+variable {x N : String} {cs : List Condition} {F H g κe e : Expr}
 
-theorem headFree_away : ∀ {es : List Expr}, headFree F = true → es.all headFree = true →
-    headFree (away F es) = true
+theorem headFree_excludedExpressionsNonzero : ∀ {es : List Expr}, headFree F = true → es.all headFree = true →
+    headFree (undefinedAtZerosOf F es) = true
   | [], h, _ => h
   | e :: es, h, h' => by
     simp only [List.all_cons, Bool.and_eq_true] at h'
-    simp only [away, headFree, headFree_away h h'.2, h'.1, Bool.and_self]
+    simp only [undefinedAtZerosOf, headFree, headFree_excludedExpressionsNonzero h h'.2, h'.1, Bool.and_self]
 
 /-- A substitution rule without heads holds over ℝ with every open part if it holds over ℝ. -/
-theorem antiderivSubstHoldsF_withExt (hc : cs.all headFreeCond = true) (hF : headFree F = true)
+theorem substitutionHoldsForAllExponents_withHeadInterpretation (hc : cs.all conditionIsHeadFree = true) (hF : headFree F = true)
     (hH : headFree H = true) (hg : headFree g = true) (hκ : headFree κe = true)
-    (h : AntiderivSubstHoldsF Interp.real PowerExt.real x cs F (.app2 .mul κe (.var N)) [(N, H)]
+    (h : SubstitutionHoldsForAllExponents FieldInterpretation.real PowerExtension.real x cs F (.app2 .mul κe (.var N)) [(N, H)]
       [(N, g)]) :
-    AntiderivSubstHoldsF (Interp.real.withExt E) (PowerExt.realWith E) x cs F
+    SubstitutionHoldsForAllExponents (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) x cs F
       (.app2 .mul κe (.var N)) [(N, H)] [(N, g)] := by
   intro env hcs t hF'
   have hG : headFree (.app2 .mul κe (.var N)) = true := by simp only [headFree, hκ, Bool.and_self]
-  have hs : ∀ m v, substAtF (Interp.real.withExt E) (PowerExt.realWith E) env [(N, g)] x m v =
-      substAtF Interp.real PowerExt.real env [(N, g)] x m v := fun m v => by
-    unfold substAtF
+  have hs : ∀ m v, substitutedValueAtWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) env [(N, g)] x m v =
+      substitutedValueAtWithPowers FieldInterpretation.real PowerExtension.real env [(N, g)] x m v := fun m v => by
+    unfold substitutedValueAtWithPowers
     by_cases hm : m = N
     · simp only [hm, List.lookup, beq_self_eq_true]
-      exact evalF_withExt E _ hg
+      exact evalWithPowers_withHeadInterpretation E _ hg
     · simp only [List.lookup, beq_false_of_ne hm]
-  have hS : ∀ Φ v, substEnvF (Interp.real.withExt E) (PowerExt.realWith E) env [N] [(N, g)] Φ x v =
-      substEnvF Interp.real PowerExt.real env [N] [(N, g)] Φ x v := fun Φ v => by
-    simp only [substEnvF, hs]
-  obtain ⟨h₁, h₂⟩ := h env (fun c hc' => condF_withExt E _ (List.all_eq_true.1 hc c hc') (hcs c hc')) t
-    (hF'.mono fun v => (definedF_withExt E _ hF).1)
+  have hS : ∀ Φ v, assignmentWithSubstitutedIntegralValuesWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) env [N] [(N, g)] Φ x v =
+      assignmentWithSubstitutedIntegralValuesWithPowers FieldInterpretation.real PowerExtension.real env [N] [(N, g)] Φ x v := fun Φ v => by
+    simp only [assignmentWithSubstitutedIntegralValuesWithPowers, hs]
+  obtain ⟨h₁, h₂⟩ := h env (fun c hc' => conditionHoldsWithPowers_withHeadInterpretation E _ (List.all_eq_true.1 hc c hc') (hcs c hc')) t
+    (hF'.mono fun v => (definedWithPowers_withHeadInterpretation E _ hF).1)
   refine ⟨fun i hi => ?_, fun Φ hΦ => ?_⟩
   · obtain ⟨h₃, h₄⟩ := h₁ i hi
     obtain rfl := List.mem_singleton.1 hi
     refine ⟨h₃.mono fun v hv g' hg' => ?_, ?_⟩
     · obtain rfl : g = g' := by simpa using hg'
-      exact (definedF_withExt E _ hg).2 (hv _ hg')
+      exact (definedWithPowers_withHeadInterpretation E _ hg).2 (hv _ hg')
     · rw [hs]
-      exact h₄.mono fun v => (definedF_withExt E _ hH).2
+      exact h₄.mono fun v => (definedWithPowers_withHeadInterpretation E _ hH).2
   · obtain ⟨h₃, h₄⟩ := h₂ Φ fun i hi => by
       have := hΦ i hi
       obtain rfl := List.mem_singleton.1 hi
-      rwa [hs, evalF_withExt E _ hH] at this
-    have hG' : ∀ v, evalF (Interp.real.withExt E) (PowerExt.realWith E)
-        (substEnvF (Interp.real.withExt E) (PowerExt.realWith E) env [N] [(N, g)] Φ x v)
-        (.app2 .mul κe (.var N)) = evalF Interp.real PowerExt.real
-          (substEnvF Interp.real PowerExt.real env [N] [(N, g)] Φ x v)
-          (.app2 .mul κe (.var N)) := fun v => by rw [hS, evalF_withExt E _ hG]
+      rwa [hs, evalWithPowers_withHeadInterpretation E _ hH] at this
+    have hG' : ∀ v, evalWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E)
+        (assignmentWithSubstitutedIntegralValuesWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) env [N] [(N, g)] Φ x v)
+        (.app2 .mul κe (.var N)) = evalWithPowers FieldInterpretation.real PowerExtension.real
+          (assignmentWithSubstitutedIntegralValuesWithPowers FieldInterpretation.real PowerExtension.real env [N] [(N, g)] Φ x v)
+          (.app2 .mul κe (.var N)) := fun v => by rw [hS, evalWithPowers_withHeadInterpretation E _ hG]
     constructor
     · filter_upwards [h₃] with v hv
-      change DefinedF _ _ (substEnvF _ _ env [N] _ Φ x v) _
+      change DefinedWithPowers _ _ (assignmentWithSubstitutedIntegralValuesWithPowers _ _ env [N] _ Φ x v) _
       rw [hS]
-      exact (definedF_withExt E _ hG).2 hv
-    · rw [evalF_withExt E _ hF]
+      exact (definedWithPowers_withHeadInterpretation E _ hG).2 hv
+    · rw [evalWithPowers_withHeadInterpretation E _ hF]
       exact h₄.congr_of_eventuallyEq (.of_forall hG')
 
 /-- The same for a rule that leaves out the zeros of `e`. -/
-theorem away_withExt (hc : cs.all headFreeCond = true) (hF : headFree F = true)
+theorem excludedPointsAreIsolated_and_substitutionHolds_withHeadInterpretation (hc : cs.all conditionIsHeadFree = true) (hF : headFree F = true)
     (hH : headFree H = true) (hg : headFree g = true) (hκ : headFree κe = true)
     (he : headFree e = true)
-    (h : ExcludedIsolatedF Interp.real PowerExt.real x cs F [e] ∧
-      AntiderivSubstHoldsF Interp.real PowerExt.real x cs (away F [e]) (.app2 .mul κe (.var N))
+    (h : ExcludedPointsAreIsolatedForAllExponents FieldInterpretation.real PowerExtension.real x cs F [e] ∧
+      SubstitutionHoldsForAllExponents FieldInterpretation.real PowerExtension.real x cs (undefinedAtZerosOf F [e]) (.app2 .mul κe (.var N))
         [(N, H)] [(N, g)]) :
-    ExcludedIsolatedF (Interp.real.withExt E) (PowerExt.realWith E) x cs F [e] ∧
-      AntiderivSubstHoldsF (Interp.real.withExt E) (PowerExt.realWith E) x cs (away F [e])
+    ExcludedPointsAreIsolatedForAllExponents (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) x cs F [e] ∧
+      SubstitutionHoldsForAllExponents (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) x cs (undefinedAtZerosOf F [e])
         (.app2 .mul κe (.var N)) [(N, H)] [(N, g)] := by
-  refine ⟨fun env hcs t hF' e' he' => ?_, antiderivSubstHoldsF_withExt E hc
-    (headFree_away hF (by simp [he])) hH hg hκ h.2⟩
+  refine ⟨fun env hcs t hF' e' he' => ?_, substitutionHoldsForAllExponents_withHeadInterpretation E hc
+    (headFree_excludedExpressionsNonzero hF (by simp [he])) hH hg hκ h.2⟩
   obtain rfl := List.mem_singleton.1 he'
-  simp only [definedF_withExt E _ he, evalF_withExt E _ he]
-  exact h.1 env (fun c hc' => condF_withExt E _ (List.all_eq_true.1 hc c hc') (hcs c hc')) t
-    (hF'.mono fun v => (definedF_withExt E _ hF).1) _ he'
+  simp only [definedWithPowers_withHeadInterpretation E _ he, evalWithPowers_withHeadInterpretation E _ he]
+  exact h.1 env (fun c hc' => conditionHoldsWithPowers_withHeadInterpretation E _ (List.all_eq_true.1 hc c hc') (hcs c hc')) t
+    (hF'.mono fun v => (definedWithPowers_withHeadInterpretation E _ hF).1) _ he'
 
 end OSR.FractionalPower

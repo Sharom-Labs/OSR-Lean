@@ -92,9 +92,10 @@ class Choice(unittest.TestCase):
         self.assertEqual(self.pick(u), [PUB("OSR.Low")])
 
     def test_shared_files_do_not_open_rules(self):
-        g = graph(OSR_Rubi_C1_S1_Stated=[], OSR_Low=[], OSR_Big=[PUB("OSR.Low")])
+        stated = "OSR.Rubi.Chapter01.Section01_01_01_01.StatedRule033"
+        g = Graph([(stated, []), ("OSR.Low", []), ("OSR.Big", [PUB("OSR.Low")])])
         u = uses(namespaces=(("OSR.N",),))
-        self.assertEqual(wanted(g, "OSR.Toolkit.X", u, [], {"OSR.N": {"OSR.Rubi.C1.S1.Stated", "OSR.Big"}}), [PLAIN("OSR.Big")])
+        self.assertEqual(wanted(g, "OSR.Toolkit.X", u, [], {"OSR.N": {stated, "OSR.Big"}}), [PLAIN("OSR.Big")])
 
     def test_many_mathlib_modules(self):
         names = [f"Mathlib.M{n}" for n in range(8)]

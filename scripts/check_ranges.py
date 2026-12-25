@@ -6,7 +6,7 @@
 For each rule and each domain, random small parameter values are drawn.  At a few points x where
 the integrand has a value, the derivative of the result, with the integrands in place of the
 integrals that remain, is compared with the integrand.  The formula fails if they differ or if the
-result or a new integrand has no value; "has a value" is the rule of OSR/Interp.lean.
+result or a new integrand has no value; "has a value" is the rule of OSR/FieldInterpretation.lean.
 
 A condition is wrong if the formula fails although all conditions hold, and a range is not exact if
 the formula holds although a condition fails (and the integrand is not 0).  Both are printed with
@@ -69,14 +69,14 @@ mp.mp.dps = 30
 TOL = mp.mpf(10) ** -12
 # Rules whose integrands take very small values, with the conditions of the variant that Lean proves
 # over ℝ: the formula must hold in every sample inside the conditions.
-SELF_TEST = {"integration.rubi_6_7_8_r28": [("int", ("var", "p"))],
-             "integration.rubi_6_7_8_r32": [("int", ("var", "p"))]}
+SELF_TEST = {"integration.rubi06_07_08Rule032PowerOfCothOfLinearInLogRewriting": [("int", ("var", "p"))],
+             "integration.rubi06_07_08Rule036XPowerTimesPowerOfCothOfLinearInLogRewriting": [("int", ("var", "p"))]}
 # (a csc(e+fx))^m (b sec(e+fx))^n / tan(e+fx)^n is the factor of the remaining integral.  It is
 # constant only if m + n = 0, the condition of this rule that is replaced by m + n ≠ 0 here.
-MUST_FAIL = {"integration.rubi_4_1_0_3_r11": ("eq", ("app2", "add", ("var", "m"), ("var", "n")), ("int", 0))}
+MUST_FAIL = {"integration.rubi04_01_00_03Rule011CscPowerTimesSecPowerRewriting": ("eq", ("app2", "add", ("var", "m"), ("var", "n")), ("int", 0))}
 # √(b sin)/√(c + d sin) without the condition d² > 0: RUBI's tests also allow an imaginary d, and there
 # the derivative of the result is minus the integrand in a part of the plane.
-MUST_BE_FOUND = {"integration.rubi_4_1_2_1_r75": ("gt", ("pow", ("var", "d"), ("int", 2)), ("int", 0))}
+MUST_BE_FOUND = {"integration.rubi04_01_02_01Rule076SqrtSinOverSqrtOfLinearInSinClosedForm": ("gt", ("pow", ("var", "d"), ("int", 2)), ("int", 0))}
 # Points x on both sides of 0, and in several half periods of sin and cos.
 POINTS = ("0.37", "1.71", "-0.63", "2.6", "-2.3", "4.4", "-7.1")
 POOL = [mp.mpf(k) / 2 for k in (-6, -4, -3, -2, -2, -1, 0, 0, 1, 2, 2, 3, 4, 4, 5, 6)]  # the parameters
@@ -162,7 +162,7 @@ FUNCTIONS = {n: getattr(mp, n) for n in ("sin", "cos", "tan", "sec", "csc", "cot
                                         "csch", "coth", "exp")} | {"arctan": mp.atan, "neg": lambda u: -u, "arcsin": mp.asin,
                                                     "arccos": mp.acos, "arcsinh": mp.asinh, "arccosh": mp.acosh,
                                                     "arctanh": mp.atanh, "abs": abs}
-# Where the inverse functions have a value, over ℝ and over ℂ, as in OSR/Interp.lean.
+# Where the inverse functions have a value, over ℝ and over ℂ, as in OSR/FieldInterpretation.lean.
 INVERSE = {"arcsin": (lambda u: abs(u) <= 1, lambda u: slit(1 - u ** 2)),
            "arccos": (lambda u: abs(u) <= 1, lambda u: slit(1 - u ** 2)),
            "arcsinh": (lambda u: True, lambda u: slit(u ** 2 + 1)),

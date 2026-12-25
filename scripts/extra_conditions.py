@@ -20,6 +20,8 @@ from __future__ import annotations
 import json
 import re
 
+import rule_names
+
 LEFT_OUT = {"away_from_zeros", "off_cut_real", "off_cut_real_thin", "off_cut_complex"}
 RELATIONS = {"neq": "≠", "eq": "=", "gt": ">", "geq": "≥", "lt": "<", "leq": "≤",
              "in": "∈", "notin": "∉", "or": "or", "and": "and"}
@@ -47,12 +49,12 @@ def is_zero(x: dict) -> bool:
 
 
 def base_of(rule: dict, by_id: dict[str, dict]) -> dict | None:
-    """The record that `rule` strengthens: the longest prefix of its id that is not itself
-    strengthened and is for the same rule."""
-    parts = rule["id"].split("_")
-    for n in range(len(parts) - 1, 0, -1):
-        b = by_id.get("_".join(parts[:n]))
-        if b and b.get("legacy_id") == rule.get("legacy_id") and not is_strengthened(b):
+    """The record that `rule` strengthens: the rule that it is a variant of, or that one's, if it is
+    itself strengthened."""
+    name = rule["id"]
+    while name := rule_names.variant_of(name, by_id):
+        b = by_id[name]
+        if b.get("legacy_id") == rule.get("legacy_id") and not is_strengthened(b):
             return b
     return None
 

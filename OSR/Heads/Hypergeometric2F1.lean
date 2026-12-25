@@ -17,7 +17,7 @@ be off the cut (over ℝ, `x < 1`) unless `a` is `0, -1, -2, …`, where the fun
 `z`; with `c = a + 1` the same holds with `a` and `b` exchanged.  Mathematica also gives a value for
 `b = 0`, which is `1`, and on the cut; this head has none there.
 
-The definition is an integral along the segment `[0, z]`.  `hypergeometric2F1_eq` says that it is the
+The definition is an integral along the segment `[0, z]`.  `hypergeometric2F1_eq_mathlib_of_norm_lt_one` says that it is the
 sum of the hypergeometric series (Mathlib's `₂F₁`) for `‖z‖ < 1`, and `hypergeometric2F1_ofReal` that
 the complex function extends the real one.
 
@@ -34,7 +34,7 @@ namespace OSR.Heads
 open OSR.Toolkit
 
 /-- RUBI's `Hypergeometric2F1[a, b, c, z]`. -/
-noncomputable def hypergeometric2F1 : HeadSem where
+noncomputable def hypergeometric2F1 : HeadSemantics where
   sym := ⟨"rubi1", "Hypergeometric2F1"⟩
   real := some (.point (fun xs => match xs with
       | [a, b, c, x] => realHypergeometric2F1 a b c x | _ => 0)

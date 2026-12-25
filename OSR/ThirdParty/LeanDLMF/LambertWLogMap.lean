@@ -29,7 +29,7 @@ is strictly decreasing.
 
 ## Main results
 
-* `lambertLogMap_injOn`, `exists_lambertLogMap_eq`: bijectivity of `w + log w`.
+* `lambertLogMap_inj_on`, `exists_lambertLogMap_eq`: bijectivity of `w + log w`.
 * `differentiableAt_lambertLogMapInv`: holomorphy of the inverse.
 
 -/
@@ -107,7 +107,7 @@ lemma hasDerivAt_lambertLevelProfile {b θ : ℝ} (hu : 0 < b - θ) (hs : Real.s
   linear_combination (2 * b * θ - b ^ 2 - θ ^ 2 + Real.sin θ ^ 2) * hc
 
 /-- The level profile is strictly decreasing on `(0, min b π)`. -/
-lemma strictAntiOn_lambertLevelProfile (b : ℝ) :
+lemma strict_anti_on_lambertLevelProfile (b : ℝ) :
     StrictAntiOn (lambertLevelProfile b) (Ioo 0 (min b π)) := by
   have hprop : ∀ θ ∈ Ioo 0 (min b π), 0 < b - θ ∧ 0 < Real.sin θ := fun θ hθ =>
     ⟨by linarith [hθ.2, min_le_left b π],
@@ -151,7 +151,7 @@ lemma lambertLogMap_im_sign {w : ℂ} (hw : w ∈ slitPlane) :
     exact ⟨by simp, hre⟩
 
 /-- Injectivity of `w + log w` on the upper half-plane. -/
-lemma lambertLogMap_injOn_upper {w₁ w₂ : ℂ} (h₁ : 0 < w₁.im) (h₂ : 0 < w₂.im)
+lemma lambertLogMap_inj_on_upper {w₁ w₂ : ℂ} (h₁ : 0 < w₁.im) (h₂ : 0 < w₂.im)
     (h : lambertLogMap w₁ = lambertLogMap w₂) : w₁ = w₂ := by
   obtain ⟨a1, b1, c1, n1, f1⟩ := lambertLogMap_param h₁
   obtain ⟨a2, b2, c2, n2, f2⟩ := lambertLogMap_param h₂
@@ -161,11 +161,11 @@ lemma lambertLogMap_injOn_upper {w₁ w₂ : ℂ} (h₁ : 0 < w₁.im) (h₂ : 0
   have m1 : arg w₁ ∈ Ioo 0 (min b π) := ⟨a1, lt_min c1 b1⟩
   have m2 : arg w₂ ∈ Ioo 0 (min b π) := ⟨a2, lt_min c2 b2⟩
   have harg : arg w₁ = arg w₂ :=
-    (strictAntiOn_lambertLevelProfile b).injOn m1 m2 (by rw [← f1, ← f2, h])
+    (strict_anti_on_lambertLevelProfile b).injOn m1 m2 (by rw [← f1, ← f2, h])
   exact ext_norm_arg (by rw [n1, n2, harg]) harg
 
 /-- `x + log x` is injective on the positive reals. -/
-private lemma add_log_injOn {x y : ℝ} (hx : 0 < x) (hy : 0 < y)
+private lemma add_log_inj_on {x y : ℝ} (hx : 0 < x) (hy : 0 < y)
     (h : x + Real.log x = y + Real.log y) : x = y := by
   rcases lt_trichotomy x y with hxy | hxy | hxy
   · have := Real.log_lt_log hx hxy; linarith
@@ -173,7 +173,7 @@ private lemma add_log_injOn {x y : ℝ} (hx : 0 < x) (hy : 0 < y)
   · have := Real.log_lt_log hy hxy; linarith
 
 /-- Injectivity of `w + log w` on the slit plane. -/
-lemma lambertLogMap_injOn : InjOn lambertLogMap slitPlane := by
+lemma lambertLogMap_inj_on : InjOn lambertLogMap slitPlane := by
   intro w₁ h₁ w₂ h₂ h
   obtain ⟨p1, n1, z1⟩ := lambertLogMap_im_sign h₁
   obtain ⟨p2, n2, z2⟩ := lambertLogMap_im_sign h₂
@@ -183,7 +183,7 @@ lemma lambertLogMap_injOn : InjOn lambertLogMap slitPlane := by
       · exact h'
       · have := (z2 h').1; have := n1 hi; rw [h] at *; linarith
       · have := p2 h'; have := n1 hi; rw [h] at *; linarith
-    have := lambertLogMap_injOn_upper (w₁ := conj w₁) (w₂ := conj w₂) (by simpa using hi)
+    have := lambertLogMap_inj_on_upper (w₁ := conj w₁) (w₂ := conj w₂) (by simpa using hi)
       (by simpa using hi2) (by rw [lambertLogMap_conj h₁, lambertLogMap_conj h₂, h])
     exact (RingHom.injective _ this)
   · obtain ⟨hz, hr⟩ := z1 hi
@@ -200,13 +200,13 @@ lemma lambertLogMap_injOn : InjOn lambertLogMap slitPlane := by
     have e2 : ‖w₂‖ = w₂.re := by
       rw [← norm_mul_cos_arg w₂, arg_eq_zero_iff.mpr ⟨hr2.le, hi2⟩]; simp
     rw [e1, e2] at hre
-    exact Complex.ext (add_log_injOn hr hr2 hre) (by rw [hi, hi2])
+    exact Complex.ext (add_log_inj_on hr hr2 hre) (by rw [hi, hi2])
   · have hi2 : 0 < w₂.im := by
       rcases lt_trichotomy w₂.im 0 with h' | h' | h'
       · have := n2 h'; have := p1 hi; rw [h] at *; linarith
       · have := (z2 h').1; have := p1 hi; rw [h] at *; linarith
       · exact h'
-    exact lambertLogMap_injOn_upper hi hi2 h
+    exact lambertLogMap_inj_on_upper hi hi2 h
 
 /-- `u cos u ≤ sin u` on `(0, π)`. -/
 private lemma mul_cos_le_sin {u : ℝ} (h0 : 0 < u) (hπ : u < π) : u * Real.cos u ≤ Real.sin u := by
@@ -327,7 +327,7 @@ lemma norm_le_of_lambertLogMap (w : ℂ) : ‖w‖ ≤ 2 * (‖lambertLogMap w�
     linarith
 
 /-- `sin` tends to `0⁺` at `0⁺`. -/
-private lemma tendsto_sin_nhdsGT_zero :
+private lemma tendsto_sin_nhds_gt_zero :
     Tendsto Real.sin (𝓝[>] 0) (𝓝[>] 0) := by
   apply tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within
   · have := Real.continuous_sin.tendsto 0; rw [Real.sin_zero] at this
@@ -336,7 +336,7 @@ private lemma tendsto_sin_nhdsGT_zero :
     exact Real.sin_pos_of_pos_of_lt_pi hθ.1 hθ.2
 
 /-- `sin` tends to `0⁺` at `π⁻`. -/
-private lemma tendsto_sin_nhdsLT_pi :
+private lemma tendsto_sin_nhds_lt_pi :
     Tendsto Real.sin (𝓝[<] π) (𝓝[>] 0) := by
   apply tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within
   · have := Real.continuous_sin.tendsto π; rw [Real.sin_pi] at this
@@ -348,7 +348,7 @@ private lemma tendsto_sin_nhdsLT_pi :
 private lemma tendsto_lambertLevelProfile_zero {b : ℝ} (hb : 0 < b) :
     Tendsto (lambertLevelProfile b) (𝓝[>] 0) atTop := by
   have hinv : Tendsto (fun θ => (Real.sin θ)⁻¹) (𝓝[>] 0) atTop :=
-    tendsto_inv_nhdsGT_zero.comp tendsto_sin_nhdsGT_zero
+    tendsto_inv_nhdsGT_zero.comp tendsto_sin_nhds_gt_zero
   have hc1 : Tendsto (fun θ : ℝ => (b - θ) * Real.cos θ) (𝓝[>] 0) (𝓝 b) := by
     have : Continuous (fun θ : ℝ => (b - θ) * Real.cos θ) := by fun_prop
     have h := this.tendsto 0
@@ -399,7 +399,7 @@ private lemma tendsto_lambertLevelProfile_gt_pi {b : ℝ} (hbπ : π < b) :
     simp only [N, Real.cos_pi, Real.sin_pi, zero_mul, sub_zero, mul_neg, mul_one] at h
     exact h.mono_left nhdsWithin_le_nhds
   have hinv : Tendsto (fun θ => (Real.sin θ)⁻¹) (𝓝[<] π) atTop :=
-    tendsto_inv_nhdsGT_zero.comp tendsto_sin_nhdsLT_pi
+    tendsto_inv_nhdsGT_zero.comp tendsto_sin_nhds_lt_pi
   have hL : Tendsto (fun θ : ℝ => Real.log (b - θ)) (𝓝[<] π) (𝓝 (Real.log (b - π))) := by
     have hcont : ContinuousAt (fun θ : ℝ => Real.log (b - θ)) π :=
       (continuousAt_const.sub continuousAt_id).log (by simpa using (sub_pos.mpr hbπ).ne')
@@ -577,7 +577,7 @@ lemma lambertLogMapInv_spec {ζ : ℂ} (hζ : ζ ∈ lambertOmegaDomain) :
 lemma lambertLogMapInv_lambertLogMap {w : ℂ} (hw : w ∈ slitPlane) :
     lambertLogMapInv (lambertLogMap w) = w := by
   obtain ⟨h1, h2⟩ := lambertLogMapInv_spec (lambertLogMap_mem_lambertOmegaDomain hw)
-  exact lambertLogMap_injOn h1 hw h2
+  exact lambertLogMap_inj_on h1 hw h2
 
 /-- The inverse of `w + log w` is complex differentiable on `lambertOmegaDomain`. -/
 lemma differentiableAt_lambertLogMapInv {ζ : ℂ} (hζ : ζ ∈ lambertOmegaDomain) :
@@ -616,7 +616,7 @@ lemma exp_lambertLogMap {w : ℂ} (hw : w ≠ 0) :
 /-! ### Real inverses of `y e^y` -/
 
 /-- `y ↦ y e^y` is strictly increasing on `[-1, ∞)`. -/
-lemma strictMonoOn_mul_exp_Ici :
+lemma strict_mono_on_mul_exp_Ici :
     StrictMonoOn (fun y : ℝ => y * Real.exp y) (Ici (-1)) := by
   apply strictMonoOn_of_deriv_pos (convex_Ici _)
   · exact (continuous_id.mul Real.continuous_exp).continuousOn
@@ -628,7 +628,7 @@ lemma strictMonoOn_mul_exp_Ici :
     rw [this]; exact mul_pos (by simp at hy; linarith) (Real.exp_pos _)
 
 /-- `y ↦ y e^y` is strictly decreasing on `(-∞, -1]`. -/
-lemma strictAntiOn_mul_exp_Iic :
+lemma strict_anti_on_mul_exp_Iic :
     StrictAntiOn (fun y : ℝ => y * Real.exp y) (Iic (-1)) := by
   apply strictAntiOn_of_deriv_neg (convex_Iic _)
   · exact (continuous_id.mul Real.continuous_exp).continuousOn

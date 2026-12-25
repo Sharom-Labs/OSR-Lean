@@ -31,13 +31,13 @@ def nor (a b : Bool) : Bool := !(a || b)
 def xnor (a b : Bool) : Bool := !(Bool.xor a b)
 
 /-- `quant1#forall` over the truth values: `∀x. φ` is `φ[x := true] ∧ φ[x := false]`. -/
-def forallBool (f : Bool → Bool) : Bool := f true && f false
+def holdsForTrueAndFalse (f : Bool → Bool) : Bool := f true && f false
 
 /-- `quant1#exists` over the truth values. -/
 def existsBool (f : Bool → Bool) : Bool := f true || f false
 
-theorem forallBool_iff (f : Bool → Bool) : forallBool f = true ↔ ∀ b, f b = true := by
-  unfold forallBool; constructor
+theorem holdsForTrueAndFalse_iff (f : Bool → Bool) : holdsForTrueAndFalse f = true ↔ ∀ b, f b = true := by
+  unfold holdsForTrueAndFalse; constructor
   · intro h b; cases b <;> simp_all
   · intro h; simp [h]
 
@@ -48,24 +48,24 @@ theorem existsBool_iff (f : Bool → Bool) : existsBool f = true ↔ ∃ b, f b 
 
 /-! ## CMPs of `logic1` -/
 
-theorem and_cmp : ∀ x : Bool, (x && !x) = false := by decide
-theorem or_cmp1 : ∀ x : Bool, (x || !x) = true := by decide
-theorem or_cmp2 : ∀ a b : Bool, (!(a && b)) = (!a || !b) := by decide
-theorem not_cmp : ∀ x : Bool, (!!x) = x := by decide
-theorem implies_cmp : ∀ x : Bool, implies false x = true := by decide
-theorem equivalent_cmp : ∀ a b : Bool, equivalent a b = (implies a b && implies b a) := by decide
-theorem nand_cmp : ∀ x : Bool, nand x (!x) = true := by decide
-theorem nor_cmp1 : ∀ x : Bool, nor x (!x) = false := by decide
-theorem nor_cmp2 : ∀ a b : Bool, (a && b) = nor (!a) (!b) := by decide
-theorem xor_cmp1 : ∀ x : Bool, Bool.xor x x = false := by decide
-theorem xor_cmp2 : ∀ x : Bool, Bool.xor x (!x) = true := by decide
-theorem xnor_cmp1 : ∀ x : Bool, xnor x x = true := by decide
-theorem xnor_cmp2 : ∀ x : Bool, xnor x (!x) = false := by decide
-theorem true_cmp : (!true) = false := rfl
-theorem false_cmp : (!false) = true := rfl
+theorem bool_and_not_self : ∀ x : Bool, (x && !x) = false := by decide
+theorem bool_or_not_self : ∀ x : Bool, (x || !x) = true := by decide
+theorem bool_not_and_eq_or_not : ∀ a b : Bool, (!(a && b)) = (!a || !b) := by decide
+theorem bool_not_not : ∀ x : Bool, (!!x) = x := by decide
+theorem implies_false_left : ∀ x : Bool, implies false x = true := by decide
+theorem equivalent_eq_implies_and_implies : ∀ a b : Bool, equivalent a b = (implies a b && implies b a) := by decide
+theorem nand_not_self : ∀ x : Bool, nand x (!x) = true := by decide
+theorem nor_not_self : ∀ x : Bool, nor x (!x) = false := by decide
+theorem and_eq_nor_not_not : ∀ a b : Bool, (a && b) = nor (!a) (!b) := by decide
+theorem bool_xor_self : ∀ x : Bool, Bool.xor x x = false := by decide
+theorem bool_xor_not_self : ∀ x : Bool, Bool.xor x (!x) = true := by decide
+theorem xnor_self : ∀ x : Bool, xnor x x = true := by decide
+theorem xnor_not_self : ∀ x : Bool, xnor x (!x) = false := by decide
+theorem bool_not_true : (!true) = false := rfl
+theorem bool_not_false : (!false) = true := rfl
 
 /-- `setname2#Boolean` CMP: every Boolean `b` has another Boolean, `not b`. -/
-theorem boolean_cmp : ∀ b : Bool, ∃ nb : Bool, nb ≠ b → nb = !b :=
+theorem exists_ne_imp_eq_not : ∀ b : Bool, ∃ nb : Bool, nb ≠ b → nb = !b :=
   fun b => ⟨!b, fun _ => rfl⟩
 
 end OSR.Logic

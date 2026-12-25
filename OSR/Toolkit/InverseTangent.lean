@@ -15,23 +15,23 @@ set_option linter.unusedTactic false
 namespace OSR.Toolkit
 
 section
-open OSR OSR.Calculus OSR.SymDeriv
+open OSR OSR.Calculus OSR.SymbolicDerivative
 
 theorem hasDerivAt_arctan_tanh (z : ℝ) :
-    HasDerivAt (fun w => Real.arctan (Real.tanh w)) (OSR.Fn.sech (2*z)) z := by
-  have hd := (OSR.SymDeriv.Calc.real.tanh z trivial).hasDerivAt
+    HasDerivAt (fun w => Real.arctan (Real.tanh w)) (RealFunctions.sech (2*z)) z := by
+  have hd := (DerivativeLaws.real.tanh z trivial).hasDerivAt
   change HasDerivAt Real.tanh (1 / Real.cosh z ^ (2:ℤ)) z at hd
   apply ((Real.hasDerivAt_arctan _).comp z hd).congr_deriv
-  rw [OSR.Fn.sech, Real.cosh_two_mul, Real.tanh_eq_sinh_div_cosh]
+  rw [RealFunctions.sech, Real.cosh_two_mul, Real.tanh_eq_sinh_div_cosh]
   have hc := (Real.cosh_pos z).ne'
   have hh : Real.cosh z ^ 2 + Real.sinh z ^ 2 ≠ 0 := by positivity
   field_simp [hc, hh]
 
 theorem hasDerivAt_arctan_coth (z : ℝ) (hz : Real.sinh z ≠ 0) :
-    HasDerivAt (fun w => Real.arctan (OSR.Fn.coth w)) (-OSR.Fn.sech (2*z)) z := by
-  have hd := (OSR.RealDerivatives.coth_strict hz).hasDerivAt
+    HasDerivAt (fun w => Real.arctan (RealFunctions.coth w)) (-RealFunctions.sech (2*z)) z := by
+  have hd := (RealDerivatives.hasStrictDerivAt_coth hz).hasDerivAt
   apply ((Real.hasDerivAt_arctan _).comp z hd).congr_deriv
-  rw [OSR.Fn.coth, OSR.Fn.sech, Real.cosh_two_mul, Real.tanh_eq_sinh_div_cosh]
+  rw [RealFunctions.coth, RealFunctions.sech, Real.cosh_two_mul, Real.tanh_eq_sinh_div_cosh]
   have hc := (Real.cosh_pos z).ne'
   have hh : Real.cosh z ^ 2 + Real.sinh z ^ 2 ≠ 0 := by positivity
   field_simp [hc, hz, hh]
@@ -41,34 +41,34 @@ end
 
 end OSR.Toolkit
 
-namespace OSR.Lp41HyperAngles
+namespace OSR.Toolkit
 
 section
-open OSR OSR.Calculus OSR.SymDeriv
+open OSR OSR.Calculus OSR.SymbolicDerivative
 
-theorem cotTanh (z : ℝ) (hz : Real.tanh z ≠ 0) :
-    HasDerivAt (fun w => Real.arctan (Real.tanh w)⁻¹) (-Fn.sech (2*z)) z := by
+theorem hasDerivAt_arctan_inv_tanh (z : ℝ) (hz : Real.tanh z ≠ 0) :
+    HasDerivAt (fun w => Real.arctan (Real.tanh w)⁻¹) (-RealFunctions.sech (2*z)) z := by
   have hs : Real.sinh z ≠ 0 := by
     intro h
     apply hz
     simp [Real.tanh_eq_sinh_div_cosh, h]
-  simpa [Fn.coth, one_div] using Toolkit.hasDerivAt_arctan_coth z hs
+  simpa [RealFunctions.coth, one_div] using Toolkit.hasDerivAt_arctan_coth z hs
 
-theorem cotCoth (z : ℝ) :
-    HasDerivAt (fun w => Real.arctan (Fn.coth w)⁻¹) (Fn.sech (2*z)) z := by
-  simpa [Fn.coth, one_div] using Toolkit.hasDerivAt_arctan_tanh z
+theorem hasDerivAt_arctan_inv_coth (z : ℝ) :
+    HasDerivAt (fun w => Real.arctan (RealFunctions.coth w)⁻¹) (RealFunctions.sech (2*z)) z := by
+  simpa [RealFunctions.coth, one_div] using Toolkit.hasDerivAt_arctan_tanh z
 
 end
 
-end OSR.Lp41HyperAngles
+end OSR.Toolkit
 
 namespace OSR.Toolkit
 
 section
 open OSR OSR.Calculus Filter Topology
 
-def r310 : CRule where
-  id := "integration.release4173_5_3_4_r53"
+def _root_.OSR.Rubi.rubi05_03_04Rule053XPowerTimesPowerOfLinearInArctanOverQuadraticBinomialExpansionCopy : CalculusRule where
+  id := "integration.rubi05_03_04Rule053XPowerTimesPowerOfLinearInArctanOverQuadraticBinomialExpansion"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m:53"
   x := "x"
   shape := .antiderivRec
@@ -81,8 +81,8 @@ def r310 : CRule where
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#53", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def r312 : CRule where
-  id := "integration.release4173_5_3_4_r79"
+def _root_.OSR.Rubi.rubi05_03_04Rule079XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanReductionCopy : CalculusRule where
+  id := "integration.rubi05_03_04Rule079XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanReduction"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m:79"
   x := "x"
   shape := .antiderivRec
@@ -95,8 +95,8 @@ def r312 : CRule where
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m#79", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def r313 : CRule where
-  id := "integration.release4173_5_3_4_r81"
+def _root_.OSR.Rubi.rubi05_03_04Rule081XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanReductionCopy : CalculusRule where
+  id := "integration.rubi05_03_04Rule081XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanReduction"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:5 Inverse trig functions/5.3 Inverse tangent/5.3.4 u (a+b arctan(c x))^p.m:81"
   x := "x"
   shape := .antiderivRec
@@ -113,11 +113,11 @@ end
 
 section
 open OSR OSR.Calculus Filter Topology
-variable {K:Type} [NontriviallyNormedField K] (I:Interp K) (E:String → K)
+variable {K:Type} [NontriviallyNormedField K] (I:FieldInterpretation K) (E:String → K)
 
-theorem atanRel : Rel I E (Statements.lp40HyperRules_atan leftArg) (Statements.lp40HyperRules_atan rightArg) := by
+theorem equalValuesWhereDefined_arctan_reciprocal : EqualValuesWhereDefined I E (arctangentExpression reciprocalOfCTimesXPowerN) (arctangentExpression xPowerNegativeNOverC) := by
   rintro ⟨hl,hd⟩
-  obtain ⟨hr,eq⟩ := inverseRel I E hl
+  obtain ⟨hr,eq⟩ := equalValuesWhereDefined_reciprocalOfCTimesXPowerN I E hl
   exact ⟨⟨hr,eq ▸ hd⟩,congrArg I.arctan eq⟩
 
 end
@@ -125,7 +125,7 @@ end
 section
 open OSR OSR.Calculus Filter Topology
 
-theorem cotDegenerate (c d e z : ℝ) (g:c^2*d^2+e^2=0) (den:d+e*z≠0) (hc:c≠0) : False := by
+theorem false_of_cot_coefficients_degenerate (c d e z : ℝ) (g:c^2*d^2+e^2=0) (den:d+e*z≠0) (hc:c≠0) : False := by
   have sq : (c*d)^2+e^2=0 := by rwa [mul_pow]
   have ez : e=0 := by nlinarith [sq_nonneg (c*d),sq_nonneg e]
   have cd : c*d=0 := by nlinarith [sq_nonneg (c*d)]
@@ -135,11 +135,11 @@ end
 
 end OSR.Toolkit
 
-namespace OSR.NextInv
+namespace OSR.Toolkit
 
 section
 
-theorem addPowers (d t : ℝ) (m n : ℤ) (hd : d≠0)
+theorem mul_zpow_add_eq (d t : ℝ) (m n : ℤ) (hd : d≠0)
     (hm : m<0 → t≠0) (hn : n<0 → t≠0) :
     (d*t)^(m+n)=(d*t)^m*(d^n*t^n) := by
   by_cases ht : t=0
@@ -153,4 +153,4 @@ theorem addPowers (d t : ℝ) (m n : ℤ) (hd : d≠0)
 
 end
 
-end OSR.NextInv
+end OSR.Toolkit

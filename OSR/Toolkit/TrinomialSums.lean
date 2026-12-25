@@ -31,7 +31,7 @@ def trinomialResidualTerm (T : α[X]) (N : ℕ) (a b c p v : α) (i : ℕ) : α 
 
 /-- The first sum is a polynomial `W`, and `D[-x W Y^(p + 1)] + Y^(p + 1) S = a n (p + 1) (b² - 4 a c) P Y^p`, where
 `S` is the second sum and `Y = a + b xⁿ + c x²ⁿ`, here divided by `Y^p`. -/
-theorem trinomial_sums (T : α[X]) {N : ℕ} (hN : N ≠ 0) (h : T.natDegree < N + N) (a b c p : α) :
+theorem exists_polynomial_trinomialTerm_sum_identity (T : α[X]) {N : ℕ} (hN : N ≠ 0) (h : T.natDegree < N + N) (a b c p : α) :
     ∃ W : α[X], (∀ v, ∑ i ∈ range N, trinomialTerm T N a b c v i = W.eval v) ∧
       ∀ x, a * N * (p + 1) * (b ^ 2 + -1 * 4 * a * c) * T.eval x =
         (a + b * x ^ N + c * (x ^ N) ^ 2) * ∑ i ∈ range N, trinomialResidualTerm T N a b c p x i -
@@ -58,7 +58,7 @@ theorem trinomial_sums (T : α[X]) {N : ℕ} (hN : N ≠ 0) (h : T.natDegree < N
       obtain ⟨M, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hN
       rw [Nat.succ_sub_one, pow_succ]
       ring
-    rw [e, eval_halves T h x, ← hU, ← hV]
+    rw [e, eval_eq_low_half_add_pow_mul_high_half T h x, ← hU, ← hV]
     simp only [derivative_add, derivative_mul, derivative_C, derivative_X_pow, eval_add, eval_mul, eval_C, eval_pow,
       eval_X, zero_mul, zero_add]
     generalize U.eval x = u, V.eval x = w, U.derivative.eval x = u', V.derivative.eval x = w'

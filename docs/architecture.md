@@ -13,7 +13,7 @@
    the two is an explicit, reviewable registry entry (`OSR/Semantics.lean`).
 3. **One structured expression, two interpretations.**  An `OSR.Expr` value is
    interpreted in Lean by `OSR.eval` (to state the theorem) and serialized by
-   `Expr.toOMJson` (to export the rule).  No theorem text is parsed, and no JSON
+   `Expr.toOpenMathJson` (to export the rule).  No theorem text is parsed, and no JSON
    is maintained beside a theorem.
 4. **Partiality is explicit.**  Lean totalizes (`x / 0 = 0`, `tan` at a pole is
    `0`, `Complex.arctan I` has a value).  `OSR.Defined` encodes where each
@@ -61,7 +61,7 @@
 OSR/Core/              data types and functions that need no Mathlib (see below)
 OSR/Registry.lean      `OSR/Core/Registry.lean` and the Mathlib modules of the interpretations
 OSR/Expr.lean          `OSR/Core/Expr.lean` and `OSR/Registry.lean`
-OSR/Interp.lean        real and complex interpretations, `eval`, `Defined`
+OSR/FieldInterpretation.lean        real and complex interpretations, `eval`, `Defined`
 OSR/Rule.lean          the meaning of conditions, `Rule.Holds`
 OSR/Rewrite.lean       soundness of the reference rewriter
 OSR/Termination.lean   monotone weights and the termination theorem
@@ -102,7 +102,7 @@ OSR/IntegrationRec22.lean EqQ proofs: a log scaling rule and a closed form (2)
 OSR/IntegrationRec23.lean EqQ: a log split, a quadratic reduction (2 proofs), 1 refutation
 OSR/IntegrationRec24.lean EqQ: a by-parts rule for two binomials (1 proof)
 OSR/IntegrationRec25.lean refutations carried to the other domain (8)
-OSR/IntegrationRec26.lean discontinuity of log at the cut (`not_continuous_clog`), 2 refutations
+OSR/IntegrationRec26.lean discontinuity of log at the cut (`not_continuousAt_comp_log_of_jump`), 2 refutations
 OSR/IntegrationRec27.lean branch-cut refutations of by-parts rules (6)
 OSR/IntegrationRec28.lean branch-cut refutation of 3.2.3 #5 (residual antiderivatives with a constant)
 OSR/IntegrationRec29.lean refutations from a wider inventory pass (39), per domain
@@ -224,7 +224,7 @@ OSR/IntegrationRec168.lean: refutations of rules with E^u = exp u (10)
 OSR/IntegrationRec169.lean: sinh and cosh split into exponentials (14)
 OSR/IntegrationRec170.lean: refutations, mostly of rules written with Simp (46)
 OSR/IntegrationRec171.lean: refutations, mostly of rules written with Simp (45)
-OSR/IntegrationRec172.lean: linear splits into residual integrals (5; duplicates of named rules, not catalogued)
+OSR/Toolkit/LinearSplitRules.lean: linear splits into residual integrals (5; duplicates of named rules, not catalogued)
 OSR/IntegrationRec173.lean: refutations of rules with inert trig functions (51)
 OSR/IntegrationRec174.lean: refutations of rules with inert trig functions (66)
 OSR/IntegrationRec175.lean: refutations of rules with inert trig functions (68)
@@ -326,8 +326,8 @@ not a proof that the Lean function *is* the OpenMath function.
 
 | Definition | Theorem |
 |---|---|
-| `matchExpr p e` (non-linear, syntactic) | `matchExpr_subst`: the substitution instantiates `p` to `e` |
-| `Expr.subst σ` | `eval_subst`, `defined_subst`: substitution commutes with `eval` and `Defined` |
+| `matchExpr p e` (non-linear, syntactic) | `subst_eq_of_matchExpr`: the substitution instantiates `p` to `e` |
+| `Expr.subst σ` | `eval_substitution`, `defined_substitution`: substitution commutes with `eval` and `Defined` |
 | one root rewrite | `Rule.rewrite_sound`: definedness and value are preserved |
 | `rewriteStep` (outermost-leftmost, rules in order) | `rewriteStep_sound`: lifted through every context |
 | `normalize rules fuel e` | `normalize_sound`: for any budget |
@@ -336,9 +336,9 @@ not a proof that the Lean function *is* the OpenMath function.
 the result for every profile: running the engine with Trigonometry rules on a
 defined expression yields a defined expression with the same value.
 `Algebra.normalize_sound_real` does the same for every Algebra profile;
-`Algebra.normalize_sound_complex` runs the engine with
+`Algebra.normalize_complexProfileRules_sound` runs the engine with
 `Algebra.complexProfileRules`, which leaves out `sqrt(a^2) ⟶ |a|`: that rule
-is false over ℂ (`Algebra.sqrtSqAbs_not_complex`).  The
+is false over ℂ (`Algebra.sqrtSqAbs_not_holds_complex`).  The
 engine only applies unconditional rules, and it requires each rule to be
 *closed* (`Rule.rhsClosed`: the replacement only uses pattern variables),
 which `#guard` tests check for the catalogue.
@@ -346,10 +346,10 @@ which `#guard` tests check for the catalogue.
 ## Exporter
 
 `OSR/OMObject.lean` models the exported OpenMath objects (`OMObj`: `OMV`,
-`OMI`, `OMS`, `OMA` with a symbol head) and proves that `Expr.toOMJson` is
+`OMI`, `OMS`, `OMA` with a symbol head) and proves that `Expr.toOpenMathJson` is
 their JSON serialization, that decoding by symbol identity and arity recovers
-the expression (`decode_toOM`, hence `evalOM_toOM`), and that the registry
-covers every emitted symbol at its arity (`registry_covers_toOM`, from
+the expression (`decode_toOM`, hence `evalOpenMath_toOpenMath`), and that the registry
+covers every emitted symbol at its arity (`registry_covers_toOpenMath`, from
 `registry_covers_fragment` in `OSR/Semantics.lean`, next to the entries it unfolds).  See
 `docs/trust-model.md` for what remains trusted.
 
@@ -363,15 +363,15 @@ the v0.1 rules not migrated.  Per rule set it writes `<set>.osr.json`,
 
 `OSR/Algebra.lean` adds `ln`, `exp`, positivity conditions (`relation1#gt`)
 and integer conditions (`set1#in` with `setname1#Z`).  `Expr.pow a e` takes an
-expression exponent; `Interp.toInt?` (with `toInt?_eq`) recovers the integer
+expression exponent; `FieldInterpretation.toInt?` (with `toInt?_eq`) recovers the integer
 an exponent equals, and the power is defined only when there is one (and the
 base is nonzero for a negative exponent).  An integer-valued rule variable is
-an ordinary variable with the condition `p ∈ ℤ`.  The conditions only have a real meaning: `Interp` carries an
+an ordinary variable with the condition `p ∈ ℤ`.  The conditions only have a real meaning: `FieldInterpretation` carries an
 order, and the registry maps `relation1#gt` over ℂ by a convention of OSR, between real values
 only (`Semantics.complexGt`): a condition `a > 0` restricts a parameter to the positive
 reals.  `Cond.ge` (`relation1#geq`, read the same way, or equal values) and `Cond.or` (binary `logic1#or`, which holds when one
 side holds and is mapped over ℝ, ℂ and the Booleans) state RUBI's `GeQ`,
-`LeQ`, `Not[LtQ]`, `Not[GtQ]` and `Or`; `Cond.decide?` decides an `or` when
+`LeQ`, `Not[LtQ]`, `Not[GtQ]` and `Or`; `Condition.decide?` decides an `or` when
 one side is decided true or both false, and its soundness proof covers both.
 Conditional rules are never
 applied by the reference engine, so engine soundness (`RulesSound`) only
@@ -379,10 +379,10 @@ needs the unconditional ones.
 
 ## Logic
 
-Propositional rules live in their own sort: `OSR.Logic.BExpr` (variables,
+Propositional rules live in their own sort: `OSR.Logic.BooleanExpression` (variables,
 `true`, `false`, `not` and the binary `logic1` connectives), evaluated in
 `Bool` in the `boolean` domain (carrier `setname2#Boolean`).  Every connective
-is total, so `BRule.Holds` is plain equality of truth values and each proof
+is total, so `BooleanRule.Holds` is plain equality of truth values and each proof
 evaluates both sides on every assignment of the variables (`decide`).
 `OSR/LogicCore.lean` repeats the rewriter of `OSR/Rewrite.lean` for this sort
 (matching, outermost-leftmost strategy, `normalize_sound`), with a generic
@@ -393,17 +393,17 @@ report and conformance cases like the other rule sets.
 
 Quantifiers (`quant1#forall`, `quant1#exists`, exported as `OMBIND`) range over
 the truth values.  Binders make first-order substitution unsound (capture),
-so a Boolean rule statement is higher order: `BRule.Holds` interprets each
+so a Boolean rule statement is higher order: `BooleanRule.Holds` interprets each
 pattern metavariable as an arbitrary function of the whole assignment
 (`evalM`) and holds for every renaming of the rule's bound variables.
 Matching binds a pattern's bound variable to the input's bound variable, and
-`evalM_subst` shows that instantiating a rule means interpreting its
+`eval_subst_eq_evalWithMetavariables` shows that instantiating a rule means interpreting its
 metavariables by their images under the current assignment, so no freshness
 condition is needed.  v0.1 `FreeQ` ("p does not mention x") is a matching
 constraint, not a mathematical condition: a rule lists it in `independent`,
 the rewriter checks that the bound name is not free in the matched subterm
-(`independentOk`), and the rule statement assumes the metavariable's meaning
-does not depend on the bound variable; `eval_upd_notFree` connects the two.
+(`matchRespectsIndependence`), and the rule statement assumes the metavariable's meaning
+does not depend on the bound variable; `eval_updateAssignment_of_not_free` connects the two.
 Quantifiers weigh `2b + 6`, so that both pulling a conjunction into a
 universal and pulling one out of an existential decrease the weight.
 
@@ -411,51 +411,51 @@ universal and pulling one out of an existential decrease the weight.
 
 A calculus rule is `diff(λx. F) ⟶ λx. G` or `limit(a, both_sides, λx. F) ⟶ L`,
 where `F`, `G` and `L` are field expressions whose only variable is `x`.  The
-statements use Mathlib's analysis: `DerivHolds` says that wherever `F` is
+statements use Mathlib's analysis: `DerivativeHolds` says that wherever `F` is
 defined on a neighbourhood of `t`, `v ↦ F[x := v]` has derivative `G[x := t]`
 at `t` (`HasDerivAt`), and `LimitHolds` says that `F[x := v]` tends to `L`
 along `𝓝[≠] a`.  The rewriter applies a rule at the root of a `diff` or
-`limit` term, renaming its bound variable to the input's; `deriv_instance`
-and `limit_instance` prove the renamed instance from the rule's statement
-(`eval_rename`), and `apply?_sound` packages them.  A result is a lambda or a
-value, so normalization takes at most one step (`rewrite_result`).
+`limit` term, renaming its bound variable to the input's; `derivativeHolds_of_match`
+and `limitHolds_of_match` prove the renamed instance from the rule's statement
+(`eval_and_defined_subst_of_rename_bound_variable`), and `apply?_sound` packages them.  A result is a lambda or a
+value, so normalization takes at most one step (`rewriteWithFirstMatchingRule_eq_none_of_eq_some`).
 Metavariables other than the bound variable must be `independent` of it
 (v0.1 `FreeQ`): the rewriter checks that their matches do not mention the
-input's bound variable (`indepOk`), which `eval_rename` turns into the
+input's bound variable (`indepOk`), which `eval_and_defined_subst_of_rename_bound_variable` turns into the
 semantic independence the statements need.  A rule can also be refuted: the
 v0.1 power rule `diff(λx. x^n) = λx. n x^(n-1)` is false at `n = 0`, `x = 0`
-(`derivPow_counterexample`), and the exporter audits the type `¬ CRule.Holds`.
+(`derivPow_counterexample`), and the exporter audits the type `¬ CalculusRule.Holds`.
 
-The three structural v0.1 rules remain outside `CRule`: besides their
+The three structural v0.1 rules remain outside `CalculusRule`: besides their
 non-OpenMath `osr#Apply`, they omit differentiability premises for their
 operands. A composite can have a derivative while its operands do not.
-The `structuralSum_missingPremise`, `structuralDifference_missingPremise`
-and `structuralProduct_missingPremise` theorems exhibit this in the existing
+The `hasDerivAt_add_and_not_differentiableAt_operands`, `hasDerivAt_sub_and_not_differentiableAt_operands`
+and `hasDerivAt_mul_and_not_differentiableAt_operands` theorems exhibit this in the existing
 real expression fragment; see [Structural derivatives](structural-derivatives.md).
 They justify the migration diagnostics, rather than certify a structural
 rewrite that the format cannot express.
 
 A third shape, `int(λx. F) ⟶ λx. G` (`calculus1#int`), states antiderivatives:
-`AntiderivHolds` says that wherever `F` is defined on a neighbourhood of `t`,
+`AntiderivativeHolds` says that wherever `F` is defined on a neighbourhood of `t`,
 `G` is defined on a neighbourhood of `t` and `v ↦ G[x := v]` has derivative
-`F[x := t]` at `t`; `AntiderivHoldsUnder` adds conditions on the
-metavariables, and `DerivHoldsUnder` does the same for derivative rules (the
+`F[x := t]` at `t`; `AntiderivativeHoldsUnderConditions` adds conditions on the
+metavariables, and `DerivativeHoldsUnderConditions` does the same for derivative rules (the
 strengthened power rule `calculus.derivative.power_nonzero`, `n ≠ 0`); the
 rewriter applies a conditional rule only when its
 substituted conditions are closed and decided true by exact rational
-arithmetic (`OSR/Decide.lean`, `CRule.conditionsDecided`; `apply?_sound`
+arithmetic (`OSR/Decide.lean`, `CalculusRule.conditionsDecided`; `apply?_sound`
 then requires characteristic zero and the rational order).  A fourth
 shape, `antiderivRec`, has residual integrals in its result
-(`AntiderivRecHolds`, exported with `OMObj.omapp` as `int(λx. H)(x)`); the
+(`ReductionHolds`, exported with `OMObj.omapp` as `int(λx. H)(x)`); the
 rewriter does not apply it either.  A fifth, `antiderivSubst`, also lists
-substitutions (`CRule.substs`): a hole `h` with `g` stands for
-`int(λx. H)(g)`, v0.1 `Subst[Int[H, x], x, g]`.  `AntiderivSubstHolds`
+substitutions (`CalculusRule.substs`): a hole `h` with `g` stands for
+`int(λx. H)(g)`, v0.1 `Subst[Int[H, x], x, g]`.  `SubstitutionHolds`
 reads it at `substAt` (`g` at the point), requires `g` defined near the point
 and `H` near `g(t)`, and quantifies over functions with derivative `H(g(t))`
-at `g(t)`; the result reads them composed with `g` (`substEnv`), so a proof
-uses the chain rule.  `not_antiderivSubstHolds_integrand` and
-`not_antiderivSubstHolds_result` refute it.
-`antideriv_instance` is its instantiation theorem.  The
+at `g(t)`; the result reads them composed with `g` (`assignmentWithSubstitutedIntegralValues`), so a proof
+uses the chain rule.  `not_substitutionHolds_of_residual_integrand_undefined` and
+`not_substitutionHolds_of_result_undefined` refute it.
+`antiderivativeHolds_of_match` is its instantiation theorem.  The
 Calculus set has no rule of this shape; the RUBI rules are in
 `OSR/Integration.lean`, see [Integration](integration.md).
 

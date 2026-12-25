@@ -3,7 +3,7 @@
 
     uv run --with mpmath python scripts/check_definitions.py [--wolfram] [--points 300] [--only NAME]
 
-Each entry of CHECKS writes the definition of OSR/Interp.lean or OSR/Heads/*.lean again as a formula
+Each entry of CHECKS writes the definition of OSR/FieldInterpretation.lean or OSR/Heads/*.lean again as a formula
 (an integral, a series, a combination of logarithms) and compares it with mpmath's own function and,
 with --wolfram, with Wolfram Engine's (wolframscript).  A third of the points are ordinary, a third are
 close to the branch cuts (at a distance of 1e-3 to 1e-6, on both sides), and a third have large

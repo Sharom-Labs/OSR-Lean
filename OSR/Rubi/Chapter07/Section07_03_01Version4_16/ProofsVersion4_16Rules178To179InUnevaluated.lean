@@ -1,0 +1,32 @@
+module
+
+public import OSR.Rubi.Chapter07.Section07_03_01Version4_16.StatedVersion4_16Rules178To179
+import OSR.Rubi.Stated.Common
+import OSR.Toolkit.SubstitutionRule
+
+@[expose] public section
+noncomputable section
+
+/-! # Rubi section 7.3.1: proofs (core v2 layout, docs/core-v2.md) -/
+
+namespace OSR.Rubi
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common Filter Topology
+
+theorem rubi07_03_01Version4_16Rule178FunctionTimesPowerOfLinearInArctanhOfXPowerUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_01Version4_16Rule178FunctionTimesPowerOfLinearInArctanhOfXPowerUnevaluated.heads rubi07_03_01Version4_16Rule178FunctionTimesPowerOfLinearInArctanhOfXPowerUnevaluated .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi07_03_01Version4_16Rule178FunctionTimesPowerOfLinearInArctanhOfXPowerUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+theorem rubi07_03_01Version4_16Rule178FunctionTimesPowerOfLinearInArctanhOfXPowerUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_01Version4_16Rule178FunctionTimesPowerOfLinearInArctanhOfXPowerUnevaluated.heads rubi07_03_01Version4_16Rule178FunctionTimesPowerOfLinearInArctanhOfXPowerUnevaluated .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi07_03_01Version4_16Rule178FunctionTimesPowerOfLinearInArctanhOfXPowerUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+theorem rubi07_03_01Version4_16Rule179FunctionTimesPowerOfLinearInArccothOfXPowerUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_01Version4_16Rule179FunctionTimesPowerOfLinearInArccothOfXPowerUnevaluated.heads rubi07_03_01Version4_16Rule179FunctionTimesPowerOfLinearInArccothOfXPowerUnevaluated .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi07_03_01Version4_16Rule179FunctionTimesPowerOfLinearInArccothOfXPowerUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+theorem rubi07_03_01Version4_16Rule179FunctionTimesPowerOfLinearInArccothOfXPowerUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_01Version4_16Rule179FunctionTimesPowerOfLinearInArccothOfXPowerUnevaluated.heads rubi07_03_01Version4_16Rule179FunctionTimesPowerOfLinearInArccothOfXPowerUnevaluated .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi07_03_01Version4_16Rule179FunctionTimesPowerOfLinearInArccothOfXPowerUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+end
+
+end OSR.Rubi

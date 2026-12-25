@@ -25,35 +25,35 @@ theorem hasDerivAt_sum_locally_constant {𝕜 : Type} [NontriviallyNormedField �
     exact ((h2.fun_mul h3).congr_deriv (by ring)).fun_add h1
 
 /-- A rule whose result is a sum of its integrals with locally constant factors, off its branch cuts. -/
-theorem holdsFX_offCut_sum {hs : List HeadSem} {r : CRule}
-    (hr : r.shape = .antiderivRec ∧ r.excluded = [] ∧ r.offCutComplex ≠ []) (hsup : Supported HeadSem.complex hs)
-    (hthin : ∀ E : Ext ℂ, E.Admits HeadSem.complex hs → CutThin (Interp.complex.withExt E)
-      (PowerExt.complexWith E) r.x r.conditions r.body r.offCutComplex)
-    (h : ∀ E : Ext ℂ, E.Admits HeadSem.complex hs → ∀ env : String → ℂ,
-      Conds (Interp.complex.withExt E) (PowerExt.complexWith E) env r.conditions → ∀ t : ℂ,
-      Dom (Interp.complex.withExt E) (PowerExt.complexWith E) (Function.update env r.x t) r.body →
+theorem holdsForAllExponentsWithHeads_sum_of_integrals_off_branch_cuts {hs : List HeadSemantics} {r : CalculusRule}
+    (hr : r.shape = .antiderivRec ∧ r.excluded = [] ∧ r.offCutComplex ≠ []) (hsup : AllHeadsHaveMeaning HeadSemantics.complex hs)
+    (hthin : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs → BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E)
+      (PowerExtension.complexWithHeads E) r.x r.conditions r.body r.offCutComplex)
+    (h : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs → ∀ env : String → ℂ,
+      AllConditionsHold (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env r.conditions → ∀ t : ℂ,
+      TermIsDefined (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) (Function.update env r.x t) r.body →
       (∀ e ∈ r.offCutComplex,
-        val (Interp.complex.withExt E) (PowerExt.complexWith E) (Function.update env r.x t) e ∈ Complex.slitPlane) →
+        exprValue (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) (Function.update env r.x t) e ∈ Complex.slitPlane) →
       ∃ φ : String → ℂ → ℂ,
-        (∀ (Φ : String → ℂ → ℂ) v, val (Interp.complex.withExt E) (PowerExt.complexWith E)
-          (recEnv env (r.integrals.map (·.1)) Φ r.x v) r.result = (r.integrals.map fun i => φ i.1 v * Φ i.1 v).sum) ∧
+        (∀ (Φ : String → ℂ → ℂ) v, exprValue (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
+          (assignmentWithIntegralValues env (r.integrals.map (·.1)) Φ r.x v) r.result = (r.integrals.map fun i => φ i.1 v * Φ i.1 v).sum) ∧
         (∀ i ∈ r.integrals, HasDerivAt (φ i.1) 0 t ∧
-          Dom (Interp.complex.withExt E) (PowerExt.complexWith E) (Function.update env r.x t) i.2) ∧
-        (∀ Φ : String → ℂ → ℂ, Dom (Interp.complex.withExt E) (PowerExt.complexWith E)
-          (recEnv env (r.integrals.map (·.1)) Φ r.x t) r.result) ∧
+          TermIsDefined (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) (Function.update env r.x t) i.2) ∧
+        (∀ Φ : String → ℂ → ℂ, TermIsDefined (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
+          (assignmentWithIntegralValues env (r.integrals.map (·.1)) Φ r.x t) r.result) ∧
         (r.integrals.map fun i => φ i.1 t *
-          val (Interp.complex.withExt E) (PowerExt.complexWith E) (Function.update env r.x t) i.2).sum =
-            val (Interp.complex.withExt E) (PowerExt.complexWith E) (Function.update env r.x t) r.body) :
-    r.HoldsFX hs .complex :=
-  holdsFX_offCut_rec hr hsup hthin fun E hE env hc t hF => by
-    have L := Laws.complexWith E
-    have h1 := hF.mono fun v hv => h E hE env (L.conds hc) v ((L.read _ _).2.1 hv.1) fun e he => (L.read _ e).1 ▸ (hv.2 e he).2
-    refine ⟨fun i hi => h1.mono fun v ⟨_, _, h2, _⟩ => (L.read _ _).2.2 (h2 i hi).2, fun Φ hΦ =>
-      ⟨h1.mono fun v ⟨_, _, _, h2, _⟩ => (L.read _ _).2.2 (h2 Φ), ?_⟩⟩
+          exprValue (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) (Function.update env r.x t) i.2).sum =
+            exprValue (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) (Function.update env r.x t) r.body) :
+    r.HoldsForAllExponentsWithHeads hs .complex :=
+  holdsForAllExponentsWithHeads_awayFromBranchCuts_recurrence hr hsup hthin fun E hE env hc t hF => by
+    have L := InterpretationLaws.complexWithHeads E
+    have h1 := hF.mono fun v hv => h E hE env (L.allConditionsHold_of_conditions hc) v ((L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 hv.1) fun e he => (L.evalWithPowers_eq_exprValue_and_defined_iff _ e).1 ▸ (hv.2 e he).2
+    refine ⟨fun i hi => h1.mono fun v ⟨_, _, h2, _⟩ => (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.2 (h2 i hi).2, fun Φ hΦ =>
+      ⟨h1.mono fun v ⟨_, _, _, h2, _⟩ => (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.2 (h2 Φ), ?_⟩⟩
     obtain ⟨φ, e, h2, -, h3⟩ := h1.self_of_nhds
-    simp only [(L.read _ _).1, e]
+    simp only [(L.evalWithPowers_eq_exprValue_and_defined_iff _ _).1, e]
     rw [← h3]
-    exact hasDerivAt_sum_locally_constant (w := fun H => val (Interp.complex.withExt E) (PowerExt.complexWith E)
-      (Function.update env r.x t) H) _ fun i hi => ⟨(h2 i hi).1, (L.read _ _).1 ▸ hΦ i hi⟩
+    exact hasDerivAt_sum_locally_constant (w := fun H => exprValue (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
+      (Function.update env r.x t) H) _ fun i hi => ⟨(h2 i hi).1, (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).1 ▸ hΦ i hi⟩
 
 end OSR.Toolkit

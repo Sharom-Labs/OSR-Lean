@@ -36,11 +36,11 @@ VARIANT = ("strengthened", "corrected")
 # Rules whose counterexamples have a witness that witness.py cannot read, read by hand: it meets the
 # new conditions.  Every other unread witness has a parameter that these conditions exclude.
 READ_BY_HAND = {"integration." + i for i in """
-    release4173_1_1_2_4_r2 release4173_1_1_2_4_r3 release4173_1_1_2_6_r19 release4173_2_3_r83
-    release4173_3_5_r41 source_4_7_4_r24 source_4_7_4_r25 release4173_5_1_3_r11
-    release4173_5_1_3_r12 release4173_5_1_3_r15 release4173_5_1_3_r16 release4173_5_1_4_r9
-    release4173_5_1_4_r10 release4173_7_1_3_r6 release4173_7_1_3_r8 release4173_7_1_4_r5
-    release4173_7_2_4_r8 release4173_7_3_7_r20 release4173_7_3_7_r22""".split()}
+    rubi01_01_02_04Rule002XCubedTimesTwoQuadraticBinomialPowersClosedForm rubi01_01_02_04Rule003XPowerTimesTwoQuadraticBinomialPowersClosedForm rubi01_01_02_06Rule019XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialExpansion rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewriting
+    rubi03_05Rule041ExpOfLogOfFunctionRewriting rubi04_07_04Rule024CosOverSqrtSinClosedForm rubi04_07_04Rule025SinOverSqrtSinClosedForm rubi05_01_03Rule011QuadraticBinomialPowerTimesPowerOfLinearInArcsinReduction
+    rubi05_01_03Rule012QuadraticBinomialPowerTimesPowerOfLinearInArccosReduction rubi05_01_03Rule015QuadraticBinomialPowerTimesPowerOfLinearInArcsinReduction rubi05_01_03Rule016QuadraticBinomialPowerTimesPowerOfLinearInArccosReduction rubi05_01_04Rule009QuadraticBinomialPowerTimesLinearInArcsinOverXReduction
+    rubi05_01_04Rule010QuadraticBinomialPowerTimesLinearInArccosOverXReduction rubi07_01_03Rule006QuadraticBinomialPowerTimesPowerOfLinearInArcsinhReduction rubi07_01_03Rule008QuadraticBinomialPowerTimesPowerOfLinearInArcsinhReduction rubi07_01_04Rule005QuadraticBinomialPowerTimesLinearInArcsinhOverXReduction
+    rubi07_02_04Rule008QuadraticBinomialPowerTimesLinearInArccoshOverXReduction rubi07_03_07Rule020OneOverProductOfSqrtQuadraticBinomialAndArccothOfQuotientOfXBySqrtQuadraticBinomialClosedForm rubi07_03_07Rule022PowerOfArccothOfQuotientOfXBySqrtQuadraticBinomialOverSqrtQuadraticBinomialClosedForm""".split()}
 FULL_FORM_HEADS = {
     "Log": "ln", "Asin": "arcsin", "Acos": "arccos", "Atan": "arctan", "Acot": "arccot",
     "Asec": "arcsec", "Acsc": "arccsc", "Asinh": "arcsinh", "Acosh": "arccosh",
@@ -336,7 +336,7 @@ def main() -> None:
             use = [lean_terms.cond(c) for c, t in zip(facts.source, facts.conditions)
                    if new and variables(t, set()) & seen]
             for v in proved[q["id"]]:
-                key = (v["statement"].split()[0] == "OSR.Calculus.CRule.HoldsF", v["domain"])
+                key = (v["statement"].split()[0] == "OSR.Calculus.CalculusRule.HoldsForAllExponents", v["domain"])
                 if key not in best or len(new) < len(best[key]["new"]):
                     best[key] = {"other": layout[q["id"]], "theorem": v["theorem"], "same": equal,
                                  "new": new, "use": use}

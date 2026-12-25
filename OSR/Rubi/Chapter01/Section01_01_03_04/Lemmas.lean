@@ -1,0 +1,37 @@
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import OSR.Toolkit.BinomialProducts
+
+@[expose] public section
+noncomputable section
+
+/-! # Section 1.1.3.4: a sum of exponents in `x^m (a + b x^n)^p (c + d x^n)^q` -/
+
+namespace OSR.Rubi.Section01_01_03_04
+
+section
+open OSR OSR.Calculus OSR.FractionalPower Filter Topology
+
+/-- `x^(m + n k) = x^m (x^n)^k` where `x^m` and `x^n` are defined, for an integer `k`. -/
+theorem pow_add_mul {x m n : ℝ} (k : ℤ) (hm : 0 < x ∨ x ≠ 0 ∧ ∃ j : ℤ, m = j)
+    (hn : 0 < x ∨ x ≠ 0 ∧ ∃ j : ℤ, n = j) : x ^ (m + n * k) = x ^ m * (x ^ n) ^ k := by
+  rcases hm with hx | ⟨hx, j, rfl⟩
+  · rw [Real.rpow_add hx, Toolkit.real_rpow_mul_intCast k (Or.inl hx)]
+  rcases hn with hx' | ⟨-, i, rfl⟩
+  · rw [Real.rpow_add hx', Toolkit.real_rpow_mul_intCast k (Or.inl hx')]
+  rw [show (j : ℝ) + i * k = ((j + i * k : ℤ) : ℝ) by push_cast; ring, Real.rpow_intCast,
+    Real.rpow_intCast, Real.rpow_intCast, zpow_add₀ hx, zpow_mul]
+
+/-- `x^(m + n k)` is defined where `x^m` and `x^n` are, for an integer `k`. -/
+theorem pow_defined_add_mul_int {x m n : ℝ} (k : ℤ) (hm : 0 < x ∨ x ≠ 0 ∧ ∃ j : ℤ, m = j)
+    (hn : 0 < x ∨ x ≠ 0 ∧ ∃ j : ℤ, n = j) : 0 < x ∨ x ≠ 0 ∧ ∃ j : ℤ, m + n * k = j := by
+  rcases hm with hx | ⟨hx, j, rfl⟩
+  · exact Or.inl hx
+  rcases hn with hx' | ⟨-, i, rfl⟩
+  · exact Or.inl hx'
+  exact Or.inr ⟨hx, j + i * k, by push_cast; ring⟩
+
+end
+
+end OSR.Rubi.Section01_01_03_04

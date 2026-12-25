@@ -7,207 +7,207 @@
 # Not listed: a rule that is empty only because a test such as Not[GtQ[d, 0]] is read as d <= 0.  RUBI
 # also uses it when it cannot decide the sign of d, so it does apply; its note says so.
 id	domain	reason
-integration.rubi_1_1_2_2_r29	real	The conditions say -1 < p < 0, p is not -1/2, and m and p + (m + 1)/2 are integers. Then 2*p is an integer strictly between -2 and 0, so p = -1/2.
-integration.rubi_1_1_4_1_r4	real	The conditions say p > 0, j > 0 and j*p + 1 < 0, but j*p is positive.
-integration.rubi_4_1_5_r1	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_1_5_r1_nondegenerate	real	The conditions say a^2 + b^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_1_5_r9	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_1_5_r10	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_1_5_r11	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_1_5_r12	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_1_5_r21	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_1_5_r22	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_1_5_r40	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_1_6_r6	real	The conditions say b^2 + c^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_1_6_r10	real	The conditions say b^2 + c^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_1_1_r6	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_1_1_r6_nondegenerate	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_1_1_r7	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_1_1_r8	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_1_1_r9	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_1_2_r2	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_1_2_r3	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.source_4_3_1_2_r4	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and the integrand divides by an expression that is a multiple of a and b, which is then 0.
-integration.source_4_3_1_2_r4_nondegenerate	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_1_2_r5	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_1_2_r6	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_1_2_r8	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_1_2_r9	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_1_2_r10	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_1_2_r12	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_1_2_r13	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_1_2_r14	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_1_2_r14_off_cut	real	The conditions say a^2 + b^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_1_2_r16	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_1_2_r17	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_1_2_r18	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_1_2_r19	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_1_2_r20	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_1_2_r20_off_cut	real	The conditions say a^2 + b^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_1_2_r28	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_1_2_r29	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_1_2_r29_off_cut	real	The conditions say a^2 + b^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_1_2_r7	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_1_2_r7_off_cut	real	The conditions say a^2 + b^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_2_1_r2	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.release4173_4_3_2_1_r5	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.release4173_4_3_2_1_r5_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.release4173_4_3_2_1_r6	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.release4173_4_3_2_1_r6_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.source_4_3_2_1_r12	real	The conditions say c^2 + d^2 = 0 and c is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_2_1_r15	real	The conditions say c^2 + d^2 = 0 and c is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.release4173_4_3_2_1_r21	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.release4173_4_3_2_1_r21_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.source_4_3_2_1_r22	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.source_4_3_2_1_r22_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.release4173_4_3_2_1_r26	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.release4173_4_3_2_1_r26_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.release4173_4_3_2_1_r27	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.release4173_4_3_2_1_r27_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.release4173_4_3_2_1_r28	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.release4173_4_3_2_1_r28_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.release4173_4_3_2_1_r29	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.release4173_4_3_2_1_r29_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.release4173_4_3_2_1_r30	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.release4173_4_3_2_1_r30_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.release4173_4_3_2_1_r31	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.release4173_4_3_2_1_r31_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.rubi_4_3_2_1_r29	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.release4173_4_3_2_1_r33	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.release4173_4_3_2_1_r33_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.release4173_4_3_2_1_r34	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.release4173_4_3_2_1_r34_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.rubi_4_3_2_1_r32	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_2_1_r33	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.release4173_4_3_2_1_r37	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.release4173_4_3_2_1_r37_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.release4173_4_3_2_1_r38	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.release4173_4_3_2_1_r38_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.release4173_4_3_2_1_r39	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.release4173_4_3_2_1_r39_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.release4173_4_3_2_1_r40	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.release4173_4_3_2_1_r40_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.release4173_4_3_2_1_r41	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.release4173_4_3_2_1_r41_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.release4173_4_3_2_1_r42	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.release4173_4_3_2_1_r42_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.release4173_4_3_2_1_r43	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.source_4_3_2_1_r41	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.source_4_3_2_1_r41_nonzero_radicand	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.rubi_4_3_2_1_r42	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_3_1_r1	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_3_1_r3	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_3_1_r6	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_3_1_r6_nondegenerate	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_3_1_r7	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_3_1_r8	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_3_1_r9	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_3_1_r10	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_3_1_r10_nondegenerate	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_3_1_r11	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_3_1_r11_nondegenerate	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_3_1_r12	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.release4173_4_3_3_1_r13	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.release4173_4_3_3_1_r13_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.release4173_4_3_3_1_r15	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
-integration.rubi_4_3_3_1_r15	real	The conditions say A^2 + B^2 = 0 and A is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_3_1_r28	real	The conditions say A^2 + B^2 = 0 and B is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_4_1_r5	real	The conditions say a^2 + b^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_4_1_r6	real	The conditions say a^2 + b^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_4_2_r8	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_4_2_r9	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_4_2_r10	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_4_2_r11	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_4_2_r12	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_4_2_r13	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_10_r8	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.source_4_3_10_r9	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and the integrand divides by an expression that is a multiple of a and b, which is then 0.
-integration.source_4_3_10_r9_nondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and the integrand divides by an expression that is a multiple of a and b, which is then 0.
-integration.rubi_4_3_10_r10	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.source_4_3_10_r11	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and the integrand divides by an expression that is a multiple of a and b, which is then 0.
-integration.source_4_3_10_r11_off_cut	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and the integrand divides by an expression that is a multiple of a and b, which is then 0.
-integration.rubi_4_3_10_r12	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_10_r13	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_10_r14	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_10_r19	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_10_r21	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.release4173_4_3_10_r16	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_10_r27	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_5_1_2_r40	real	m and n are not integers, so the integrand needs a + b*csc(e + f*x) > 0 and d*csc(e + f*x) > 0. The conditions say a^2 = b^2, a > 0 and a*d/b < 0, so b*csc(e + f*x) < 0; as csc^2 >= 1 it is at most -a, and the first is not positive.
-integration.rubi_4_5_1_2_r40_corrected	real	m and n are not integers, so the integrand needs a + b*csc(e + f*x) > 0 and d*csc(e + f*x) > 0. The conditions say a^2 = b^2, a > 0 and a*d/b < 0, so b*csc(e + f*x) < 0; as csc^2 >= 1 it is at most -a, and the first is not positive.
-integration.rubi_4_7_7_r5	real	The conditions say e^2*(n + 2)^2 + b^2*c^2*log(F)^2 = 0 with e not 0 and n not -2, but the first term is positive and the second is not negative.
-integration.rubi_4_7_7_r6	real	The conditions say e^2*(n + 2)^2 + b^2*c^2*log(F)^2 = 0 with e not 0 and n not -2, but the first term is positive and the second is not negative.
-integration.rubi_4_7_7_r15	real	The conditions say e^2*(n - 2)^2 + b^2*c^2*log(F)^2 = 0 with e not 0 and n not 2, but the first term is positive and the second is not negative.
-integration.rubi_4_7_7_r15_nondegenerate	real	The conditions say e^2*(n - 2)^2 + b^2*c^2*log(F)^2 = 0 with e not 0 and n not 2, but the first term is positive and the second is not negative.
-integration.rubi_4_7_7_r16	real	The conditions say e^2*(n - 2)^2 + b^2*c^2*log(F)^2 = 0 with e not 0 and n not 2, but the first term is positive and the second is not negative.
-integration.rubi_4_7_7_r16_corrected	real	The conditions say e^2*(n - 2)^2 + b^2*c^2*log(F)^2 = 0 with e not 0 and n not 2, but the first term is positive and the second is not negative.
-integration.rubi_4_7_8_r5	real	The conditions say p > 0 and b^2*d^2*p^2 + b^2 = 0 with b and d not 0, but the first term is positive and the second is not negative.
-integration.rubi_4_7_8_r5_off_cut	real	The conditions say b^2*d^2*p^2 + 1 = 0, but the first term is not negative.
-integration.rubi_4_7_8_r6	real	The conditions say p > 0 and b^2*d^2*p^2 + b^2 = 0 with b and d not 0, but the first term is positive and the second is not negative.
-integration.rubi_4_7_8_r6_off_cut	real	The conditions say b^2*d^2*p^2 + 1 = 0, but the first term is not negative.
-integration.rubi_4_7_8_r15	real	The conditions say p > 0 and b^2*d^2*p^2 + (m + 1)^2 = 0 with b and d not 0, but the first term is positive and the second is not negative.
-integration.rubi_4_7_8_r15_off_cut	real	The conditions say b^2*d^2*p^2 + (m + 1)^2 = 0 and m is not -1, but the first term is not negative and the second is positive.
-integration.rubi_4_7_8_r16	real	The conditions say p > 0 and b^2*d^2*p^2 + (m + 1)^2 = 0 with b and d not 0, but the first term is positive and the second is not negative.
-integration.rubi_4_7_8_r16_off_cut	real	The conditions say b^2*d^2*p^2 + (m + 1)^2 = 0 and m is not -1, but the first term is not negative and the second is positive.
-integration.release4173_4_7_9_r100	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.release4173_4_7_9_r100_nondegenerate	real	The conditions say a^2 + b^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_5_3_3_r1	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_5_3_3_r2	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.release4173_5_3_6_r7	real	The conditions say c^2 + a^2*d^2 = 0 and c is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.release4173_5_3_6_r7_nondegenerate	real	The conditions say c^2 + a^2*d^2 = 0 and c is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.source_5_3_7_r51	real	The conditions say (c - d)^2 = -1 (written with i*d in Rubi), and a real square is not negative.
-integration.rubi_5_3_7_r52	real	The conditions say (c - d)^2 = -1 (written with i*d in Rubi), and a real square is not negative.
-integration.source_5_3_7_r53	real	The conditions say (c - d)^2 = -1 (written with i*d in Rubi), and a real square is not negative.
-integration.rubi_5_3_7_r54	real	The conditions say (c - d)^2 = -1 (written with i*d in Rubi), and a real square is not negative.
-integration.source_5_3_7_r59	real	The conditions say (c - d)^2 = -1 (written with i*d in Rubi), and a real square is not negative.
-integration.rubi_5_3_7_r60	real	The conditions say (c - d)^2 = -1 (written with i*d in Rubi), and a real square is not negative.
-integration.source_5_3_7_r61	real	The conditions say (c - d)^2 = -1 (written with i*d in Rubi), and a real square is not negative.
-integration.rubi_5_3_7_r62	real	The conditions say (c - d)^2 = -1 (written with i*d in Rubi), and a real square is not negative.
-integration.rubi_6_7_7_r23	real	The conditions say f^2 + g^2 = 0 and g is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_6_7_7_r26	real	The conditions say f^2 + g^2 = 0 and g is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_6_7_7_r29	real	The conditions say f^2 + g^2 = 0 and g is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.source_6_7_9_r3	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and the integrand divides by an expression that is a multiple of a and b, which is then 0.
-integration.rubi_6_7_9_r7	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and the integrand divides by an expression that is a multiple of a and b, which is then 0.
-integration.rubi_6_7_9_r15	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and the integrand divides by an expression that is a multiple of a and b, which is then 0.
-integration.rubi_7_1_3_r12	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_7_1_4_r26	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_7_1_4_r27	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_7_1_6_r6	real	The conditions say c^2 = -1, and a real square is not negative.
-integration.rubi_7_1_6_r11	real	The conditions say c^2 = -1, and a real square is not negative.
-integration.rubi_7_1_6_r5	real	The conditions say c^2 = -1, and a real square is not negative.
-integration.rubi_7_1_6_r5_nondegenerate	real	The conditions say c^2 = -1, and a real square is not negative.
-integration.rubi_7_1_6_r8	real	The conditions say c^2 = -1, and a real square is not negative.
-integration.rubi_7_1_6_r8_nondegenerate	real	The conditions say c^2 = -1, and a real square is not negative.
-integration.rubi_7_1_6_r9	real	The conditions say c^2 = -1, and a real square is not negative.
-integration.rubi_7_1_6_r9_nondegenerate	real	The conditions say c^2 = -1, and a real square is not negative.
-integration.rubi_7_1_6_r7	real	The conditions say c^2 = -1, and a real square is not negative.
-integration.rubi_7_1_6_r10	real	The conditions say c^2 = -1, and a real square is not negative.
-integration.release4173_7_3_4_r137	real	The integrand contains arctanh(c*x), which needs c^2*x^2 < 1, and arctanh(1/(c*x)), which needs c^2*x^2 > 1.
-integration.rubi_7_3_1_r146	real	The integrand contains arctanh(c*x), which needs c^2*x^2 < 1, and arctanh(1/(c*x)), which needs c^2*x^2 > 1.
-integration.rubi_7_3_1_r147	real	The integrand contains arctanh(c*x), which needs c^2*x^2 < 1, and arctanh(1/(c*x)), which needs c^2*x^2 > 1.
-integration.rubi_7_3_1_r38	real	The integrand has a square root in a denominator, so it needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arctanh(1/(c*x)) needs c^2*x^2 > 1, and the conditions say d > 0.
-integration.rubi_7_3_1_r104	real	The integrand has a square root in a denominator, so it needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arctanh(1/(c*x)) needs c^2*x^2 > 1, and the conditions say d > 0.
-integration.rubi_7_3_1_r42	real	The integrand has a square root in a denominator, so it needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arctanh(1/(c*x)) needs c^2*x^2 > 1, and the conditions say d > 0.
-integration.rubi_7_3_1_r108	real	The integrand has a square root in a denominator, so it needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arctanh(1/(c*x)) needs c^2*x^2 > 1, and the conditions say d > 0.
-integration.rubi_4_7_5_r11	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_8_1_r56	real	The conditions say d^2 = -b^4 and d is not 0, so d^2 would be positive and not positive.
-integration.rubi_8_1_r57	real	The conditions say d^2 = -b^4 and d is not 0, so d^2 would be positive and not positive.
-integration.rubi_8_1_r58	real	The conditions say d^2 = -b^4 and d is not 0, so d^2 would be positive and not positive.
-integration.rubi_8_1_r59	real	The conditions say d^2 = -b^4 and d is not 0, so d^2 would be positive and not positive.
-integration.rubi_8_1_r60	real	The conditions say d^2 = -b^4 and d is not 0, so d^2 would be positive and not positive.
-integration.rubi_8_1_r61	real	The conditions say d^2 = -b^4 and d is not 0, so d^2 would be positive and not positive.
-integration.rubi_8_2_r19	real	The conditions say d^2 = -pi^2*b^4/4 and d is not 0, so d^2 would be positive and not positive.
-integration.rubi_8_2_r20	real	The conditions say d^2 = -pi^2*b^4/4 and d is not 0, so d^2 would be positive and not positive.
-integration.rubi_1_1_2_2_r29	complex	The conditions say -1 < p < 0, p is not -1/2, and m and p + (m + 1)/2 are integers. Then 2*p is an integer strictly between -2 and 0, so p = -1/2. An order condition over ℂ says that both sides are real.
-integration.rubi_1_1_4_1_r4	complex	The conditions say p > 0, j > 0 and j*p + 1 < 0, but j*p is positive. An order condition over ℂ says that both sides are real.
-integration.rubi_4_1_5_r13	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_1_5_r14	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_1_6_r15	real	The conditions say b^2 + c^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_1_6_r15_off_cut	real	The conditions say b^2 + c^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_1_6_r16	real	The conditions say b^2 + c^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_1_6_r16_off_cut	real	The conditions say b^2 + c^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_1_6_r17	real	The conditions say b^2 + c^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_1_6_r17_off_cut	real	The conditions say b^2 + c^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_1_2_r11	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_1_2_r15	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_4_3_1_2_r15_nondegenerate	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi01_01_02_02Rule028XPowerTimesQuadraticBinomialPowerSubstitution	real	The conditions say -1 < p < 0, p is not -1/2, and m and p + (m + 1)/2 are integers. Then 2*p is an integer strictly between -2 and 0, so p = -1/2.
+integration.rubi01_01_04_01Rule004PowerOfXPowerSumReduction	real	The conditions say p > 0, j > 0 and j*p + 1 < 0, but j*p is positive.
+integration.rubi04_01_05Rule001PowerOfLinearInCosAndSinClosedForm	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_01_05Rule001PowerOfLinearInCosAndSinClosedFormNondegenerate	real	The conditions say a^2 + b^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_01_05Rule009SinPowerTimesPowerOfLinearInCosAndSinReduction	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_01_05Rule010CosPowerTimesPowerOfLinearInCosAndSinReduction	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_01_05Rule011SinPowerTimesPowerOfLinearInCosAndSinReduction	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_01_05Rule012CosPowerTimesPowerOfLinearInCosAndSinReduction	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_01_05Rule021SinPowerTimesPowerOfLinearInCosAndSinRewriting	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_01_05Rule022CosPowerTimesPowerOfLinearInCosAndSinRewriting	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_01_05Rule040CosPowerTimesSinPowerTimesPowerOfLinearInCosAndSinRewriting	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_01_06Rule006SqrtOfLinearInCosAndSinSubstitution	real	The conditions say b^2 + c^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_01_06Rule016OneOverSqrtOfLinearInCosAndSinSubstitution	real	The conditions say b^2 + c^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_01_01Rule008PowerOfLinearInTanReduction	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_01_01Rule008PowerOfLinearInTanReductionNondegenerate	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_01_01Rule009PowerOfLinearInTanReduction	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_01_01Rule010SqrtOfLinearInTanSubstitution	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_01_01Rule011PowerOfLinearInTanSubstitution	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_01_02Rule002SecPowerTimesPowerOfLinearInTanSubstitution	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_01_02Rule003SecPowerTimesPowerOfLinearInTanClosedForm	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_01_02Rule004SecOverSqrtOfLinearInTanSubstitution	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and the integrand divides by an expression that is a multiple of a and b, which is then 0.
+integration.rubi04_03_01_02Rule004SecOverSqrtOfLinearInTanSubstitutionNondegenerate	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_01_02Rule005SecPowerTimesPowerOfLinearInTanReduction	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_01_02Rule006SecPowerTimesPowerOfLinearInTanReduction	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_01_02Rule008SecPowerTimesPowerOfLinearInTanClosedForm	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_01_02Rule009SecPowerTimesPowerOfLinearInTanReduction	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_01_02Rule010SqrtSecTimesSqrtOfLinearInTanSubstitution	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_01_02Rule012SecPowerTimesPowerOfLinearInTanReduction	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_01_02Rule013SecPowerTimesPowerOfLinearInTanReduction	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_01_02Rule014SecToThreeHalvesOverSqrtOfLinearInTanRewriting	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_01_02Rule014SecToThreeHalvesOverSqrtOfLinearInTanRewritingAwayFromBranchCuts	real	The conditions say a^2 + b^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_01_02Rule016SecPowerTimesPowerOfLinearInTanReduction	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_01_02Rule017SecPowerTimesPowerOfLinearInTanReduction	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_01_02Rule018SecPowerTimesPowerOfLinearInTanReduction	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_01_02Rule019SecPowerTimesPowerOfLinearInTanReduction	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_01_02Rule022SecPowerTimesPowerOfLinearInTanRewriting	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_01_02Rule022SecPowerTimesPowerOfLinearInTanRewritingAwayFromBranchCuts	real	The conditions say a^2 + b^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_01_02Rule032SqrtOfLinearInTanOverSqrtCosSubstitution	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_01_02Rule033OneOverProductOfCosToThreeHalvesAndSqrtOfLinearInTanRewriting	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_01_02Rule033OneOverProductOfCosToThreeHalvesAndSqrtOfLinearInTanRewritingAwayFromBranchCuts	real	The conditions say a^2 + b^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_01_02Rule007SecPowerTimesPowerOfLinearInTanRewriting	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_01_02Rule007SecPowerTimesPowerOfLinearInTanRewritingAwayFromBranchCuts	real	The conditions say a^2 + b^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_02_01Rule002TwoPowersOfLinearInTanSubstitution	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_02_01Rule005PowerOfLinearInTanTimesLinearInTanReduction	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule005PowerOfLinearInTanTimesLinearInTanReductionNondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule006PowerOfLinearInTanTimesLinearInTanReduction	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule006PowerOfLinearInTanTimesLinearInTanReductionNondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule013LinearInTanOverSqrtTanSubstitution	real	The conditions say c^2 + d^2 = 0 and c is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_02_01Rule018PowerOfLinearInTanTimesLinearInTanSubstitution	real	The conditions say c^2 + d^2 = 0 and c is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_02_01Rule021PowerOfLinearInTanTimesSquareOfLinearInTanReduction	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule021PowerOfLinearInTanTimesSquareOfLinearInTanReductionNondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule025SqrtOfLinearInTanOverSqrtOfLinearInTanSubstitution	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule025SqrtOfLinearInTanOverSqrtOfLinearInTanSubstitutionNondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule026TwoPowersOfLinearInTanReduction	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule026TwoPowersOfLinearInTanReductionNondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule027TwoPowersOfLinearInTanReduction	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule027TwoPowersOfLinearInTanReductionNondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule028TwoPowersOfLinearInTanReduction	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule028TwoPowersOfLinearInTanReductionNondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule029TwoPowersOfLinearInTanReduction	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule029TwoPowersOfLinearInTanReductionNondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule030PowerOfLinearInTanOverLinearInTanReduction	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule030PowerOfLinearInTanOverLinearInTanReductionNondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule031PowerOfLinearInTanOverLinearInTanReduction	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule031PowerOfLinearInTanOverLinearInTanReductionNondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule032OneOverTwoFactorsOfLinearInTanExpansion	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule033PowerOfLinearInTanOverLinearInTanReduction	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule033PowerOfLinearInTanOverLinearInTanReductionNondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule034TwoPowersOfLinearInTanReduction	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule034TwoPowersOfLinearInTanReductionNondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule035ThreeHalvesPowerOfLinearInTanOverLinearInTanExpansion	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_02_01Rule036ThreeHalvesPowerOfLinearInTanOverSqrtOfLinearInTanExpansion	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule037TwoPowersOfLinearInTanReduction	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule037TwoPowersOfLinearInTanReductionNondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule038PowerOfLinearInTanTimesSqrtOfLinearInTanReduction	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule038PowerOfLinearInTanTimesSqrtOfLinearInTanReductionNondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule039TwoPowersOfLinearInTanReduction	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule039TwoPowersOfLinearInTanReductionNondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule040TwoPowersOfLinearInTanReduction	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule040TwoPowersOfLinearInTanReductionNondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule041TwoPowersOfLinearInTanReduction	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule041TwoPowersOfLinearInTanReductionNondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule042TwoPowersOfLinearInTanReduction	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule042TwoPowersOfLinearInTanReductionNondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule043PowerOfLinearInTanOverLinearInTanExpansion	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule044TwoSqrtsOfLinearInTanExpansion	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule044TwoSqrtsOfLinearInTanExpansionWhereRadicandNonzero	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_02_01Rule045TwoPowersOfLinearInTanSubstitution	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_03_01Rule001TwoPowersOfLinearInTanTimesLinearInTanSubstitution	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_03_01Rule003PowerOfLinearInTanTimesTwoFactorsOfLinearInTanReduction	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_03_01Rule006TwoPowersOfLinearInTanTimesLinearInTanReduction	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_03_01Rule006TwoPowersOfLinearInTanTimesLinearInTanReductionNondegenerate	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_03_01Rule007TwoPowersOfLinearInTanTimesLinearInTanReduction	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_03_01Rule008TwoPowersOfLinearInTanTimesLinearInTanReduction	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_03_01Rule009TwoPowersOfLinearInTanTimesLinearInTanReduction	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_03_01Rule010TwoPowersOfLinearInTanTimesLinearInTanReduction	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_03_01Rule010TwoPowersOfLinearInTanTimesLinearInTanReductionNondegenerate	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_03_01Rule011TwoPowersOfLinearInTanTimesLinearInTanReduction	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_03_01Rule011TwoPowersOfLinearInTanTimesLinearInTanReductionNondegenerate	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_03_01Rule012TwoPowersOfLinearInTanTimesLinearInTanSubstitution	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_03_01Rule013PowerOfLinearInTanTimesLinearInTanOverLinearInTanExpansion	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_03_01Rule013PowerOfLinearInTanTimesLinearInTanOverLinearInTanExpansionNondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_03_01Rule015TwoPowersOfLinearInTanTimesLinearInTanExpansion	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and then b*c - a*d = 0, which they exclude.
+integration.rubi04_03_03_01Rule016TwoPowersOfLinearInTanTimesLinearInTanSubstitution	real	The conditions say A^2 + B^2 = 0 and A is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_03_01Rule031TwoPowersOfLinearInTanTimesLinearInTanSubstitution	real	The conditions say A^2 + B^2 = 0 and B is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_04_01Rule005PowerOfLinearInTanTimesQuadraticInTanReduction	real	The conditions say a^2 + b^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_04_01Rule006PowerOfLinearInTanTimesQuadraticBinomialInTanReduction	real	The conditions say a^2 + b^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_04_02Rule008TwoPowersOfLinearInTanTimesQuadraticInTanReduction	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_04_02Rule009TwoPowersOfLinearInTanTimesQuadraticBinomialInTanReduction	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_04_02Rule010TwoPowersOfLinearInTanTimesQuadraticInTanReduction	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_04_02Rule011TwoPowersOfLinearInTanTimesQuadraticBinomialInTanReduction	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_04_02Rule012TwoPowersOfLinearInTanTimesQuadraticInTanReduction	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_04_02Rule013TwoPowersOfLinearInTanTimesQuadraticBinomialInTanReduction	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_10Rule008LinearPowerOverLinearInTanReduction	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_10Rule009OneOverProductOfLinearSquaredAndLinearInTanReduction	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and the integrand divides by an expression that is a multiple of a and b, which is then 0.
+integration.rubi04_03_10Rule009OneOverProductOfLinearSquaredAndLinearInTanReductionNondegenerate	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and the integrand divides by an expression that is a multiple of a and b, which is then 0.
+integration.rubi04_03_10Rule010LinearPowerOverLinearInTanReduction	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_10Rule012OneOverProductOfLinearAndLinearInTanReduction	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and the integrand divides by an expression that is a multiple of a and b, which is then 0.
+integration.rubi04_03_10Rule012OneOverProductOfLinearAndLinearInTanReductionAwayFromBranchCuts	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and the integrand divides by an expression that is a multiple of a and b, which is then 0.
+integration.rubi04_03_10Rule013LinearPowerOverLinearInTanReduction	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_10Rule014LinearPowerTimesPowerOfLinearInTanRewriting	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_10Rule015LinearPowerTimesPowerOfLinearInTanRewriting	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReduction	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_10Rule023LinearOverSqrtOfLinearInTanExpansion	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_10Rule016LinearPowerTimesPowerOfLinearInTanByParts	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_10UnreleasedRule027LinearPowerTimesPowerOfLinearInTanByParts	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_05_01_02Rule040PowerOfLinearInCscTimesCscPowerSubstitution	real	m and n are not integers, so the integrand needs a + b*csc(e + f*x) > 0 and d*csc(e + f*x) > 0. The conditions say a^2 = b^2, a > 0 and a*d/b < 0, so b*csc(e + f*x) < 0; as csc^2 >= 1 it is at most -a, and the first is not positive.
+integration.rubi04_05_01_02Rule040PowerOfLinearInCscTimesCscPowerSubstitutionCorrected	real	m and n are not integers, so the integrand needs a + b*csc(e + f*x) > 0 and d*csc(e + f*x) > 0. The conditions say a^2 = b^2, a > 0 and a*d/b < 0, so b*csc(e + f*x) < 0; as csc^2 >= 1 it is at most -a, and the first is not positive.
+integration.rubi04_07_07Rule005ExpTimesSinPowerClosedForm	real	The conditions say e^2*(n + 2)^2 + b^2*c^2*log(F)^2 = 0 with e not 0 and n not -2, but the first term is positive and the second is not negative.
+integration.rubi04_07_07Rule006ExpTimesCosPowerClosedForm	real	The conditions say e^2*(n + 2)^2 + b^2*c^2*log(F)^2 = 0 with e not 0 and n not -2, but the first term is positive and the second is not negative.
+integration.rubi04_07_07Rule015ExpTimesSecPowerClosedForm	real	The conditions say e^2*(n - 2)^2 + b^2*c^2*log(F)^2 = 0 with e not 0 and n not 2, but the first term is positive and the second is not negative.
+integration.rubi04_07_07Rule015ExpTimesSecPowerClosedFormNondegenerate	real	The conditions say e^2*(n - 2)^2 + b^2*c^2*log(F)^2 = 0 with e not 0 and n not 2, but the first term is positive and the second is not negative.
+integration.rubi04_07_07Rule016ExpTimesCscPowerClosedForm	real	The conditions say e^2*(n - 2)^2 + b^2*c^2*log(F)^2 = 0 with e not 0 and n not 2, but the first term is positive and the second is not negative.
+integration.rubi04_07_07Rule016ExpTimesCscPowerClosedFormCorrected	real	The conditions say e^2*(n - 2)^2 + b^2*c^2*log(F)^2 = 0 with e not 0 and n not 2, but the first term is positive and the second is not negative.
+integration.rubi04_07_08Rule005PowerOfSinOfLinearInLogRewriting	real	The conditions say p > 0 and b^2*d^2*p^2 + b^2 = 0 with b and d not 0, but the first term is positive and the second is not negative.
+integration.rubi04_07_08Rule005PowerOfSinOfLinearInLogRewritingAwayFromBranchCuts	real	The conditions say b^2*d^2*p^2 + 1 = 0, but the first term is not negative.
+integration.rubi04_07_08Rule006PowerOfCosOfLinearInLogRewriting	real	The conditions say p > 0 and b^2*d^2*p^2 + b^2 = 0 with b and d not 0, but the first term is positive and the second is not negative.
+integration.rubi04_07_08Rule006PowerOfCosOfLinearInLogRewritingAwayFromBranchCuts	real	The conditions say b^2*d^2*p^2 + 1 = 0, but the first term is not negative.
+integration.rubi04_07_08Rule017XPowerTimesPowerOfSinOfLinearInLogRewriting	real	The conditions say p > 0 and b^2*d^2*p^2 + (m + 1)^2 = 0 with b and d not 0, but the first term is positive and the second is not negative.
+integration.rubi04_07_08Rule017XPowerTimesPowerOfSinOfLinearInLogRewritingAwayFromBranchCuts	real	The conditions say b^2*d^2*p^2 + (m + 1)^2 = 0 and m is not -1, but the first term is not negative and the second is positive.
+integration.rubi04_07_08Rule018XPowerTimesPowerOfCosOfLinearInLogRewriting	real	The conditions say p > 0 and b^2*d^2*p^2 + (m + 1)^2 = 0 with b and d not 0, but the first term is positive and the second is not negative.
+integration.rubi04_07_08Rule018XPowerTimesPowerOfCosOfLinearInLogRewritingAwayFromBranchCuts	real	The conditions say b^2*d^2*p^2 + (m + 1)^2 = 0 and m is not -1, but the first term is not negative and the second is positive.
+integration.rubi04_07_09Rule100FunctionTimesPowerOfLinearInCosOfFunctionAndSinOfFunctionRewriting	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_07_09Rule100FunctionTimesPowerOfLinearInCosOfFunctionAndSinOfFunctionRewritingNondegenerate	real	The conditions say a^2 + b^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi05_03_03Rule001PowerOfLinearInArctanOverLinearReduction	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi05_03_03Rule002PowerOfLinearInArccotOverLinearReduction	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi05_03_06Rule007FunctionTimesBinomialPowerTimesExpOfArctanRewriting	real	The conditions say c^2 + a^2*d^2 = 0 and c is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi05_03_06Rule007FunctionTimesBinomialPowerTimesExpOfArctanRewritingNondegenerate	real	The conditions say c^2 + a^2*d^2 = 0 and c is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi05_03_07Rule053ArctanOfLinearInTanhReduction	real	The conditions say (c - d)^2 = -1 (written with i*d in Rubi), and a real square is not negative.
+integration.rubi05_03_07Rule054ArccotOfLinearInTanhReduction	real	The conditions say (c - d)^2 = -1 (written with i*d in Rubi), and a real square is not negative.
+integration.rubi05_03_07Rule055ArctanOfLinearInCothReduction	real	The conditions say (c - d)^2 = -1 (written with i*d in Rubi), and a real square is not negative.
+integration.rubi05_03_07Rule056ArccotOfLinearInCothReduction	real	The conditions say (c - d)^2 = -1 (written with i*d in Rubi), and a real square is not negative.
+integration.rubi05_03_07Rule061LinearPowerTimesArctanOfLinearInTanhReduction	real	The conditions say (c - d)^2 = -1 (written with i*d in Rubi), and a real square is not negative.
+integration.rubi05_03_07Rule062LinearPowerTimesArccotOfLinearInTanhReduction	real	The conditions say (c - d)^2 = -1 (written with i*d in Rubi), and a real square is not negative.
+integration.rubi05_03_07Rule063LinearPowerTimesArctanOfLinearInCothReduction	real	The conditions say (c - d)^2 = -1 (written with i*d in Rubi), and a real square is not negative.
+integration.rubi05_03_07Rule064LinearPowerTimesArccotOfLinearInCothReduction	real	The conditions say (c - d)^2 = -1 (written with i*d in Rubi), and a real square is not negative.
+integration.rubi06_07_07Rule025ExpTimesPowerOfLinearInSinhRewriting	real	The conditions say f^2 + g^2 = 0 and g is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi06_07_07Rule028ExpTimesPowerOfLinearInSinhRewriting	real	The conditions say f^2 + g^2 = 0 and g is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi06_07_07Rule031ExpTimesCoshPowerTimesPowerOfLinearInSinhRewriting	real	The conditions say f^2 + g^2 = 0 and g is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi06_07_09Rule003LinearPowerTimesCoshOverLinearInSinhReduction	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and the integrand divides by an expression that is a multiple of a and b, which is then 0.
+integration.rubi06_07_09Rule007LinearPowerTimesCoshPowerOverLinearInSinhExpansion	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and the integrand divides by an expression that is a multiple of a and b, which is then 0.
+integration.rubi06_07_09Rule015LinearPowerTimesSechPowerOverLinearInSinhExpansion	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and the integrand divides by an expression that is a multiple of a and b, which is then 0.
+integration.rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewriting	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi07_01_04Rule030XPowerTimesTwoLinearPowersTimesPowerOfLinearInArcsinhRewriting	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi07_01_04Rule031XPowerTimesTwoLinearPowersTimesPowerOfLinearInArcsinhRewriting	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi07_01_06Rule006PowerOfLinearInArcsinhOfQuadraticBinomialReduction	real	The conditions say c^2 = -1, and a real square is not negative.
+integration.rubi07_01_06Rule011PowerOfLinearInArcsinhOfQuadraticBinomialReduction	real	The conditions say c^2 = -1, and a real square is not negative.
+integration.rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedForm	real	The conditions say c^2 = -1, and a real square is not negative.
+integration.rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormNondegenerate	real	The conditions say c^2 = -1, and a real square is not negative.
+integration.rubi07_01_06Rule008OneOverSqrtOfLinearInArcsinhOfQuadraticBinomialClosedForm	real	The conditions say c^2 = -1, and a real square is not negative.
+integration.rubi07_01_06Rule008OneOverSqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormNondegenerate	real	The conditions say c^2 = -1, and a real square is not negative.
+integration.rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedForm	real	The conditions say c^2 = -1, and a real square is not negative.
+integration.rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedFormNondegenerate	real	The conditions say c^2 = -1, and a real square is not negative.
+integration.rubi07_01_06Rule007OneOverLinearInArcsinhOfQuadraticBinomialClosedForm	real	The conditions say c^2 = -1, and a real square is not negative.
+integration.rubi07_01_06Rule010OneOverSquareOfLinearInArcsinhOfQuadraticBinomialClosedForm	real	The conditions say c^2 = -1, and a real square is not negative.
+integration.rubi07_03_04Rule137OneOverProductOfQuadraticBinomialAndLinearInArccothAndLinearInArctanhClosedForm	real	The integrand contains arctanh(c*x), which needs c^2*x^2 < 1, and arctanh(1/(c*x)), which needs c^2*x^2 > 1.
+integration.rubi07_03_04Rule138PowerOfLinearInArccothTimesPowerOfLinearInArctanhOverQuadraticBinomialReduction	real	The integrand contains arctanh(c*x), which needs c^2*x^2 < 1, and arctanh(1/(c*x)), which needs c^2*x^2 > 1.
+integration.rubi07_03_04Rule139PowerOfLinearInArctanhTimesPowerOfLinearInArccothOverQuadraticBinomialReduction	real	The integrand contains arctanh(c*x), which needs c^2*x^2 < 1, and arctanh(1/(c*x)), which needs c^2*x^2 > 1.
+integration.rubi07_03_04Rule024LinearInArccothOverSqrtQuadraticBinomialClosedForm	real	The integrand has a square root in a denominator, so it needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arctanh(1/(c*x)) needs c^2*x^2 > 1, and the conditions say d > 0.
+integration.rubi07_03_04Rule092LinearInArccothOverProductOfXAndSqrtQuadraticBinomialClosedForm	real	The integrand has a square root in a denominator, so it needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arctanh(1/(c*x)) needs c^2*x^2 > 1, and the conditions say d > 0.
+integration.rubi07_03_04Rule028PowerOfLinearInArccothOverSqrtQuadraticBinomialRewritingCopyFrom07_03_01	real	The integrand has a square root in a denominator, so it needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arctanh(1/(c*x)) needs c^2*x^2 > 1, and the conditions say d > 0.
+integration.rubi07_03_04Rule096PowerOfLinearInArccothOverProductOfXAndSqrtQuadraticBinomialRewritingCopyFrom07_03_01	real	The integrand has a square root in a denominator, so it needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arctanh(1/(c*x)) needs c^2*x^2 > 1, and the conditions say d > 0.
+integration.rubi04_07_05Rule077FunctionTimesPowerOfLinearInCosAndSinRewriting	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi08_01Rule056SinOfQuadraticBinomialTimesErfExpansion	real	The conditions say d^2 = -b^4 and d is not 0, so d^2 would be positive and not positive.
+integration.rubi08_01Rule057SinOfQuadraticBinomialTimesErfcExpansion	real	The conditions say d^2 = -b^4 and d is not 0, so d^2 would be positive and not positive.
+integration.rubi08_01Rule058SinOfQuadraticBinomialTimesErfiExpansion	real	The conditions say d^2 = -b^4 and d is not 0, so d^2 would be positive and not positive.
+integration.rubi08_01Rule059CosOfQuadraticBinomialTimesErfExpansion	real	The conditions say d^2 = -b^4 and d is not 0, so d^2 would be positive and not positive.
+integration.rubi08_01Rule060CosOfQuadraticBinomialTimesErfcExpansion	real	The conditions say d^2 = -b^4 and d is not 0, so d^2 would be positive and not positive.
+integration.rubi08_01Rule061CosOfQuadraticBinomialTimesErfiExpansion	real	The conditions say d^2 = -b^4 and d is not 0, so d^2 would be positive and not positive.
+integration.rubi08_02Rule019ExpOfQuadraticBinomialTimesFresnelSExpansion	real	The conditions say d^2 = -pi^2*b^4/4 and d is not 0, so d^2 would be positive and not positive.
+integration.rubi08_02Rule020ExpOfQuadraticBinomialTimesFresnelCExpansion	real	The conditions say d^2 = -pi^2*b^4/4 and d is not 0, so d^2 would be positive and not positive.
+integration.rubi01_01_02_02Rule028XPowerTimesQuadraticBinomialPowerSubstitution	complex	The conditions say -1 < p < 0, p is not -1/2, and m and p + (m + 1)/2 are integers. Then 2*p is an integer strictly between -2 and 0, so p = -1/2. An order condition over ℂ says that both sides are real.
+integration.rubi01_01_04_01Rule004PowerOfXPowerSumReduction	complex	The conditions say p > 0, j > 0 and j*p + 1 < 0, but j*p is positive. An order condition over ℂ says that both sides are real.
+integration.rubi04_01_05Rule013SinPowerTimesPowerOfLinearInCosAndSinClosedForm	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_01_05Rule014CosPowerTimesPowerOfLinearInCosAndSinClosedForm	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_01_06Rule021LinearInCosAndSinOverLinearInCosAndSinClosedForm	real	The conditions say b^2 + c^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_01_06Rule021LinearInCosAndSinOverLinearInCosAndSinClosedFormAwayFromBranchCuts	real	The conditions say b^2 + c^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_01_06Rule022LinearInSinOverLinearInCosAndSinClosedForm	real	The conditions say b^2 + c^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_01_06Rule022LinearInSinOverLinearInCosAndSinClosedFormAwayFromBranchCuts	real	The conditions say b^2 + c^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_01_06Rule023LinearInCosOverLinearInCosAndSinClosedForm	real	The conditions say b^2 + c^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_01_06Rule023LinearInCosOverLinearInCosAndSinClosedFormAwayFromBranchCuts	real	The conditions say b^2 + c^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_01_02Rule011SecPowerTimesPowerOfLinearInTanReduction	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_01_02Rule015SecPowerTimesPowerOfLinearInTanReduction	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_01_02Rule015SecPowerTimesPowerOfLinearInTanReductionNondegenerate	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.

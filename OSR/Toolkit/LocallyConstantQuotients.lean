@@ -16,10 +16,10 @@ namespace OSR.Toolkit
 
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-variable {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+variable {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
 /-- `u ^ (p - k) / (c ^ k w ^ (2 (p - k))) w ^ (2 p) = u ^ p` with `c u = w ^ 2`. -/
-theorem Laws.square_over (L : Laws I P) {u w c p K : 𝕜} {j : ℤ} (hK : K = j) (h1 : P.powDefined u p)
+theorem InterpretationLaws.pow_eq_const_mul_square_base_pow (L : InterpretationLaws I P) {u w c p K : 𝕜} {j : ℤ} (hK : K = j) (h1 : P.powDefined u p)
     (h2 : P.powDefined w (2 * p)) (c0 : c ≠ 0) (e : c * u = w ^ 2) :
     u ≠ 0 ∧ w ≠ 0 ∧ P.powDefined u (p + -1 * K) ∧ P.powDefined w (2 * (p + -1 * K)) ∧
       P.powDefined c K ∧ P.pow c K * P.pow w (2 * (p + -1 * K)) ≠ 0 ∧
@@ -43,7 +43,7 @@ theorem Laws.square_over (L : Laws I P) {u w c p K : 𝕜} {j : ℤ} (hK : K = j
   ring
 
 /-- `a ^ k u ^ (p - k) / w ^ (2 (p - k)) w ^ (2 p) = u ^ p` with `u = a w ^ 2`. -/
-theorem Laws.square_under (L : Laws I P) {u w a p K : 𝕜} {j : ℤ} (hK : K = j)
+theorem InterpretationLaws.pow_eq_scaled_pow_div_square_pow (L : InterpretationLaws I P) {u w a p K : 𝕜} {j : ℤ} (hK : K = j)
     (h1 : P.powDefined u p) (h2 : P.powDefined w (2 * p)) (a0 : a ≠ 0) (e : u = a * w ^ 2) :
     u ≠ 0 ∧ w ≠ 0 ∧ P.powDefined u (p + -1 * K) ∧ P.powDefined w (2 * (p + -1 * K)) ∧
       P.powDefined a K ∧ P.pow w (2 * (p + -1 * K)) ≠ 0 ∧
@@ -67,7 +67,7 @@ theorem Laws.square_under (L : Laws I P) {u w a p K : 𝕜} {j : ℤ} (hK : K = 
   ring
 
 /-- `a ^ k u ^ (p - k) / (v ^ (p - k) w ^ (p - k)) v ^ p w ^ p = u ^ p` with `u = a v w`. -/
-theorem Laws.product_under (L : Laws I P) {u v w a p K : 𝕜} {j : ℤ} (hK : K = j)
+theorem InterpretationLaws.pow_eq_const_mul_two_base_pow (L : InterpretationLaws I P) {u v w a p K : 𝕜} {j : ℤ} (hK : K = j)
     (h1 : P.powDefined u p) (h2 : P.powDefined v p) (h3 : P.powDefined w p)
     (e : u = a * (v * w)) :
     u ≠ 0 ∧ v ≠ 0 ∧ w ≠ 0 ∧ P.powDefined u (p + -1 * K) ∧ P.powDefined v (p + -1 * K) ∧
@@ -96,7 +96,7 @@ theorem Laws.product_under (L : Laws I P) {u v w a p K : 𝕜} {j : ℤ} (hK : K
   ring
 
 /-- The logarithmic derivatives of `u` and `w` with `c u = w ^ 2`. -/
-theorem square_slope {u w u' w' c : 𝕜} (u0 : u ≠ 0) (w0 : w ≠ 0) (e : c * u = w ^ 2)
+theorem logarithmic_derivative_of_eq_const_mul_sq {u w u' w' c : 𝕜} (u0 : u ≠ 0) (w0 : w ≠ 0) (e : c * u = w ^ 2)
     (h : c * u' = 2 * w * w') : u' * u⁻¹ = 2 * (w' * w⁻¹) := by
   have c0 : c ≠ 0 := by rintro rfl; exact pow_ne_zero 2 w0 (by rw [← e, zero_mul])
   field_simp
@@ -104,22 +104,22 @@ theorem square_slope {u w u' w' c : 𝕜} (u0 : u ≠ 0) (w0 : w ≠ 0) (e : c *
   linear_combination w * h - 2 * w' * e
 
 /-- The logarithmic derivatives of `u` and `w` with `u = a w ^ 2`. -/
-theorem square_slope_under {u w u' w' a : 𝕜} (u0 : u ≠ 0) (w0 : w ≠ 0) (e : u = a * w ^ 2)
+theorem logDeriv_of_eq_const_mul_sq {u w u' w' a : 𝕜} (u0 : u ≠ 0) (w0 : w ≠ 0) (e : u = a * w ^ 2)
     (h : u' = 2 * a * w * w') : u' * u⁻¹ = 2 * (w' * w⁻¹) := by
   field_simp
   linear_combination w * h - 2 * w' * e
 
 /-- The logarithmic derivatives of `u`, `v` and `w` with `u = a v w`. -/
-theorem product_slope_under {u v w u' v' w' a : 𝕜} (u0 : u ≠ 0) (v0 : v ≠ 0) (w0 : w ≠ 0)
+theorem logDeriv_of_eq_const_mul_grouped_product {u v w u' v' w' a : 𝕜} (u0 : u ≠ 0) (v0 : v ≠ 0) (w0 : w ≠ 0)
     (e : u = a * (v * w)) (h : u' = a * (v' * w + v * w')) :
     u' * u⁻¹ = v' * v⁻¹ + w' * w⁻¹ := by
   field_simp
   linear_combination v * w * h - (v' * w + v * w') * e
 
 /-- `x ^ n` with `n ≠ 0` varies where it has a value. -/
-theorem varies_power {E : Ext ℂ} {t n : ℂ} (hn : n ≠ 0)
-    (hd : ∀ᶠ v in 𝓝 t, (PowerExt.complexWith E).powDefined v n) :
-    Varies t fun v => (PowerExt.complexWith E).pow v n :=
-  (Varies.var t).pow hn hd
+theorem hasNonzeroDerivativeNear_power {E : HeadInterpretation ℂ} {t n : ℂ} (hn : n ≠ 0)
+    (hd : ∀ᶠ v in 𝓝 t, (PowerExtension.complexWithHeads E).powDefined v n) :
+    HasNonzeroDerivativeNear t fun v => (PowerExtension.complexWithHeads E).pow v n :=
+  (HasNonzeroDerivativeNear.var t).pow hn hd
 
 end OSR.Toolkit

@@ -16,12 +16,12 @@ namespace OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower
 
 /-- `(v ^ n) ^ (w/n) = v ^ w` where `1/n` is an integer. -/
-structure ReciprocalPower {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} (P : PowerExt I) : Prop where
+structure ReciprocalPower {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} (P : PowerExtension I) : Prop where
   pow : ∀ (v n w : 𝕜) (z : ℤ), n ≠ 0 → n⁻¹ = z → P.powDefined v n → P.powDefined v w →
     P.powDefined (P.pow v n) (w * n⁻¹) ∧ P.pow (P.pow v n) (w * n⁻¹) = P.pow v w
 
-private theorem int_exponents {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
-    (K : PowerCalc I P) (A : PowerAlg I P) {v n w : 𝕜} {j z : ℤ} (hn : n ≠ 0) (hz : n⁻¹ = z) (hw : w = j)
+private theorem pow_pow_mul_inv_of_int_exponents {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
+    (K : PowerDerivativeLaws I P) (A : PowerAlgebraLaws I P) {v n w : 𝕜} {j z : ℤ} (hn : n ≠ 0) (hz : n⁻¹ = z) (hw : w = j)
     (h : P.powDefined v n) :
     P.powDefined (P.pow v n) (w * n⁻¹) ∧ P.pow (P.pow v n) (w * n⁻¹) = P.pow v w := by
   have h1 := A.mul_int v n (j * z) h
@@ -31,7 +31,7 @@ private theorem int_exponents {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : 
   rw [h2, K.pow_int]
   exact ⟨K.int_defined _ _ (A.ne_zero _ _ h), h1.2.symm⟩
 
-theorem ReciprocalPower.real : ReciprocalPower PowerExt.real where
+theorem ReciprocalPower.real : ReciprocalPower PowerExtension.real where
   pow v n w z hn hz h hw := by
     rcases hw with hv | ⟨-, j, hj⟩
     · refine ⟨.inl (Real.rpow_pos_of_pos hv n), ?_⟩
@@ -39,9 +39,9 @@ theorem ReciprocalPower.real : ReciprocalPower PowerExt.real where
       rw [← Real.rpow_mul hv.le]
       congr 1
       field_simp
-    · exact int_exponents PowerCalc.real PowerAlg.real hn hz hj h
+    · exact pow_pow_mul_inv_of_int_exponents PowerDerivativeLaws.real PowerAlgebraLaws.real hn hz hj h
 
-theorem ReciprocalPower.complex : ReciprocalPower PowerExt.complex where
+theorem ReciprocalPower.complex : ReciprocalPower PowerExtension.complex where
   pow v n w z hn hz h hw := by
     rcases hw with hv | ⟨-, j, hj⟩
     · have h0 := Complex.slitPlane_ne_zero hv
@@ -73,52 +73,52 @@ theorem ReciprocalPower.complex : ReciprocalPower PowerExt.complex where
       rw [← Complex.cpow_mul _ h5.1 h5.2.le]
       congr 1
       field_simp
-    · exact int_exponents PowerCalc.complex PowerAlg.complex hn hz hj h
+    · exact pow_pow_mul_inv_of_int_exponents PowerDerivativeLaws.complex PowerAlgebraLaws.complex hn hz hj h
 
-variable {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} {env : String → 𝕜} {v : 𝕜}
+variable {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} {env : String → 𝕜} {v : 𝕜}
   {x n m j : String}
 
 /-- `1/n` is an integer. -/
-theorem reciprocal_int (K : PowerCalc I P)
-    (hk : CondF I P env (.int (.app2 .mul (.int 1) (.pow (.var n) (.int (-1)))))) : ∃ z : ℤ, (env n)⁻¹ = z := by
+theorem reciprocal_int (K : PowerDerivativeLaws I P)
+    (hk : ConditionHoldsWithPowers I P env (.int (.app2 .mul (.int 1) (.pow (.var n) (.int (-1)))))) : ∃ z : ℤ, (env n)⁻¹ = z := by
   obtain ⟨-, k, hk⟩ := hk
   have hk := (I.toInt?_eq _ _).1 hk
-  simp only [evalF, Int.cast_one, Int.cast_neg, K.pow_neg_one, one_mul] at hk
+  simp only [evalWithPowers, Int.cast_one, Int.cast_neg, K.pow_neg_one, one_mul] at hk
   exact ⟨k, hk⟩
 
 /-- `x ^ j = y ^ (j/n)`. -/
-theorem Agree.power_reciprocal (K : PowerCalc I P) (R : ReciprocalPower P) (hv : P.powDefined v (env n))
+theorem EqualValues.power_reciprocal (K : PowerDerivativeLaws I P) (R : ReciprocalPower P) (hv : P.powDefined v (env n))
     (hk : ∃ z : ℤ, (env n)⁻¹ = z) (hn : env n ≠ 0) (hjx : j ≠ x := by decide) (hnx : n ≠ x := by decide) :
-    Agree I P (Function.update env x v) (Function.update env x (P.pow v (env n)))
+    EqualValues I P (Function.update env x v) (Function.update env x (P.pow v (env n)))
       (.pow (.var x) (.var j)) (.pow (.var x) (.app2 .mul (.var j) (.pow (.var n) (.int (-1))))) := by
   obtain ⟨z, hz⟩ := hk
   intro h
-  have hj : P.powDefined v (env j) := by simpa [DefinedF, evalF, hjx] using h
+  have hj : P.powDefined v (env j) := by simpa [DefinedWithPowers, evalWithPowers, hjx] using h
   have h1 := R.pow v (env n) (env j) z hn hz hv hj
-  simp [DefinedF, evalF, hjx, hnx, hn, K.pow_neg_one, h1]
+  simp [DefinedWithPowers, evalWithPowers, hjx, hnx, hn, K.pow_neg_one, h1]
 
 /-- `x ^ m = y ^ ((m + 1)/n - 1) x ^ (n - 1)`. -/
-theorem Carry.power_reciprocal (K : PowerCalc I P) (A : PowerAlg I P) (R : ReciprocalPower P)
+theorem EqualValuesUpToFactor.power_reciprocal (K : PowerDerivativeLaws I P) (A : PowerAlgebraLaws I P) (R : ReciprocalPower P)
     (hv : P.powDefined v (env n)) (hk : ∃ z : ℤ, (env n)⁻¹ = z) (hn : env n ≠ 0) (hmx : m ≠ x := by decide)
     (hnx : n ≠ x := by decide) :
-    Carry I P (P.pow v (env n - 1)) (Function.update env x v)
+    EqualValuesUpToFactor I P (P.pow v (env n - 1)) (Function.update env x v)
       (Function.update env x (P.pow v (env n))) (.pow (.var x) (.var m))
       (.pow (.var x) (.app2 .add
         (.app2 .mul (.app2 .add (.var m) (.int 1)) (.pow (.var n) (.int (-1))))
         (.app2 .mul (.int (-1)) (.int 1)))) := by
   obtain ⟨z, hz⟩ := hk
   intro h
-  have hj : P.powDefined v (env m) := by simpa [DefinedF, evalF, hmx] using h
+  have hj : P.powDefined v (env m) := by simpa [DefinedWithPowers, evalWithPowers, hmx] using h
   have hv0 := K.ne_zero _ _ hv
   have hy := A.ne_zero _ _ hv
   have h1 := R.pow v (env n) (env m + 1) z hn hz hv (by simpa using K.shift_defined _ _ 1 hj)
   have h2 : P.pow v (env m) =
       P.pow (P.pow v (env n)) ((env m + 1) * (env n)⁻¹ + -1) * P.pow v (env n - 1) := by
     rw [← sub_eq_add_neg, K.pow_sub_one _ hy, h1.2, K.pow_sub_one _ hv0,
-      K.pow_eq (q := env m + 1) 1 hv0 (by push_cast; rfl), zpow_one]
+      K.pow_eq_pow_mul_zpow (q := env m + 1) 1 hv0 (by push_cast; rfl), zpow_one]
     field_simp
   have h3 : P.powDefined (P.pow v (env n)) ((env m + 1) * (env n)⁻¹ + -1) := by
     simpa using K.shift_defined _ _ (-1) h1.1
-  simp [DefinedF, evalF, hmx, hnx, hn, K.pow_neg_one, h2, h3]
+  simp [DefinedWithPowers, evalWithPowers, hmx, hnx, hn, K.pow_neg_one, h2, h3]
 
 end OSR.Toolkit

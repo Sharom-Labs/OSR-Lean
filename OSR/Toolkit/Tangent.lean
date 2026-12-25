@@ -1,11 +1,12 @@
 module
 
 public import OSR.Calculus
-public import OSR.IntegrationNum1.Provenance
+public import OSR.Toolkit.RubiProvenance
 import Mathlib.Analysis.Real.Pi.Bounds
 import OSR.IntegrationFindings
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.General
+public import OSR.Toolkit.RuleApplicability
 
 @[expose] public section
 noncomputable section
@@ -22,14 +23,14 @@ namespace OSR.Toolkit
 section
 open OSR OSR.Calculus
 
-def nonproportional : Cond := .ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int (0))
+def conditionBCMinusADNonzero : Condition := .ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int (0))
 
-def isotropic : Cond := .eq (.app2 .add (.pow (.var "a") (.int (2))) (.pow (.var "b") (.int (2)))) (.int (0))
+def conditionASquaredPlusBSquaredIsZero : Condition := .eq (.app2 .add (.pow (.var "a") (.int (2))) (.pow (.var "b") (.int (2)))) (.int (0))
 
-theorem impossible (env : String → ℝ)
-    (det : nonproportional.Holds .real env) (sq : isotropic.Holds .real env) : False := by
-  have two : intValue? (2:ℝ)=some 2 := (intValue?_eq _ _).mpr (by norm_num)
-  simp [nonproportional,isotropic,Cond.Holds,Defined,eval,Interp.real,two] at det sq
+theorem false_of_bc_ne_ad_of_sq_add_sq_eq_zero_real (env : String → ℝ)
+    (det : conditionBCMinusADNonzero.Holds .real env) (sq : conditionASquaredPlusBSquaredIsZero.Holds .real env) : False := by
+  have two : intValue? (2:ℝ)=some 2 := (intValue?_eq_some_iff _ _).mpr (by norm_num)
+  simp [conditionBCMinusADNonzero,conditionASquaredPlusBSquaredIsZero,Condition.Holds,Defined,eval,FieldInterpretation.real,two] at det sq
   have ha : env "a"=0 := by nlinarith [sq_nonneg (env "b")]
   have hb : env "b"=0 := by nlinarith [sq_nonneg (env "a")]
   simp [ha,hb] at det
@@ -40,14 +41,14 @@ section
 open OSR OSR.Calculus Filter Topology
 
 /-- The written coefficients share this denominator. -/
-def crossSum : Cond := .ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.var "a") (.var "d"))) (.int 0)
+def conditionBCPlusADNonzero : Condition := .ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.var "a") (.var "d"))) (.int 0)
 
-theorem resultDefined {K : Type} [NontriviallyNormedField K] (I : Interp K)
-    (F G H J : Expr) (cs : List Cond)
-    (valid : AntiderivRecHolds I "x" cs F G [("I1",H),("I2",J)])
+theorem exists_result_defined_of_two_integral_reduction {K : Type} [NontriviallyNormedField K] (I : FieldInterpretation K)
+    (F G H J : Expr) (cs : List Condition)
+    (valid : ReductionHolds I "x" cs F G [("I1",H),("I2",J)])
     (env : String → K) (gs : ∀ c ∈ cs,c.Holds I env) (t : K)
     (source : ∀ᶠ v in 𝓝 t, Defined I (Function.update env "x" v) F) :
-    ∃ Φ,Defined I (recEnv env ["I1","I2"] Φ "x" t) G := by
+    ∃ Φ,Defined I (assignmentWithIntegralValues env ["I1","I2"] Φ "x" t) G := by
   let k := fun (i : String) => eval I (Function.update env "x" t) (if i="I1" then H else J)
   refine ⟨fun i v => k i*v,((valid env gs t source).2 _ ?_).1.self_of_nhds⟩
   intro i hi
@@ -56,12 +57,9 @@ theorem resultDefined {K : Type} [NontriviallyNormedField K] (I : Interp K)
   · simpa [k] using (hasDerivAt_id' t).const_mul (k "I1")
   · simpa [k] using (hasDerivAt_id' t).const_mul (k "I2")
 
-def lp49ElementaryWitnesses_AdmitsNonzero {K : Type} [NontriviallyNormedField K] (I : Interp K) (r : CRule) (env : String → K) (t : K) : Prop :=
-  (∀ c ∈ r.conditions,c.Holds I env) ∧ (∀ᶠ v in 𝓝 t, Defined I (Function.update env "x" v) r.body) ∧
-  eval I (Function.update env "x" t) r.body ≠ 0
 
-def r204 : CRule where
-  id := "integration.release4173_4_3_3_1_r26"
+def _root_.OSR.Rubi.rubi04_03_03_01Rule026SqrtOfLinearInTanTimesLinearInTanOverLinearInTanExpansionCopy : CalculusRule where
+  id := "integration.rubi04_03_03_01Rule026SqrtOfLinearInTanTimesLinearInTanOverLinearInTanExpansion"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:4 Trig functions/4.3 Tangent/4.3.3.1 (a+b tan)^m (c+d tan)^n (A+B tan).m:26"
   x := "x"
   shape := .antiderivRec
@@ -74,8 +72,8 @@ def r204 : CRule where
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "4 Trig functions/4.3 Tangent/4.3.3.1 (a+b tan)^m (c+d tan)^n (A+B tan).m#26", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def r208 : CRule where
-  id := "integration.release4173_4_3_4_2_r7"
+def _root_.OSR.Rubi.rubi04_03_04_02Rule007LinearInTanTimesPowerOfLinearInTanTimesQuadraticBinomialInTanReductionCopy : CalculusRule where
+  id := "integration.rubi04_03_04_02Rule007LinearInTanTimesPowerOfLinearInTanTimesQuadraticBinomialInTanReduction"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:4 Trig functions/4.3 Tangent/4.3.4.2 (a+b tan)^m (c+d tan)^n (A+B tan+C tan^2).m:7"
   x := "x"
   shape := .antiderivRec
@@ -91,11 +89,11 @@ def r208 : CRule where
 end
 
 section
-open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
+open OSR OSR.Calculus OSR.Toolkit Filter Topology
 
 theorem hasDerivAt_real_tan_linear (e f t : ℝ) (h : Real.cos (e + f * t) ≠ 0) :
     HasDerivAt (fun w => Real.tan (e + f * w)) ((1 + Real.tan (e + f * t) ^ 2) * f) t := by
-  refine ((Real.hasDerivAt_tan h).comp t (hasDerivAt_linear_of e f t)).congr_deriv ?_
+  refine ((Real.hasDerivAt_tan h).comp t (hasDerivAt_const_add_mul_variable e f t)).congr_deriv ?_
   rw [Real.tan_eq_sin_div_cos]
   field_simp
   first
@@ -104,7 +102,7 @@ theorem hasDerivAt_real_tan_linear (e f t : ℝ) (h : Real.cos (e + f * t) ≠ 0
 
 theorem hasDerivAt_complex_tan_linear (e f t : ℂ) (h : Complex.cos (e + f * t) ≠ 0) :
     HasDerivAt (fun w => Complex.tan (e + f * w)) ((1 + Complex.tan (e + f * t) ^ 2) * f) t := by
-  refine ((Complex.hasDerivAt_tan h).comp t (hasDerivAt_linear_of e f t)).congr_deriv ?_
+  refine ((Complex.hasDerivAt_tan h).comp t (hasDerivAt_const_add_mul_variable e f t)).congr_deriv ?_
   rw [Complex.tan_eq_sin_div_cos]
   field_simp
   first
@@ -116,28 +114,28 @@ end
 section
 open OSR OSR.Calculus Filter Topology
 
-theorem sin2_1 : Complex.sin 2 ≠ 0 := by
+theorem complex_sin_two_ne_zero : Complex.sin 2 ≠ 0 := by
   have h : 0 < Real.sin 2 := Real.sin_pos_of_pos_of_lt_pi (by norm_num) (by linarith [Real.pi_gt_three])
   have e := Complex.ofReal_sin (2:ℝ)
   norm_num only [Complex.ofReal_one, Complex.ofReal_ofNat, Complex.ofReal_div] at e
   rw [← e]
   exact_mod_cast h.ne'
 
-theorem sin3_1 : Complex.sin 3 ≠ 0 := by
+theorem complex_sin_three_ne_zero : Complex.sin 3 ≠ 0 := by
   have h : 0 < Real.sin 3 := Real.sin_pos_of_pos_of_lt_pi (by norm_num) (by linarith [Real.pi_gt_three])
   have e := Complex.ofReal_sin (3:ℝ)
   norm_num only [Complex.ofReal_one, Complex.ofReal_ofNat, Complex.ofReal_div] at e
   rw [← e]
   exact_mod_cast h.ne'
 
-theorem cos2_1 : Complex.cos 2 ≠ 0 := by
+theorem complex_cos_two_ne_zero : Complex.cos 2 ≠ 0 := by
   have h : Real.cos 2 < 0 := Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_lt_d4]) (by linarith [Real.pi_gt_three])
   have e := Complex.ofReal_cos (2:ℝ)
   norm_num only [Complex.ofReal_one, Complex.ofReal_ofNat, Complex.ofReal_div] at e
   rw [← e]
   exact_mod_cast h.ne
 
-theorem cos3_1 : Complex.cos 3 ≠ 0 := by
+theorem complex_cos_three_ne_zero : Complex.cos 3 ≠ 0 := by
   have h : Real.cos 3 < 0 := Real.cos_neg_of_pi_div_two_lt_of_lt (by linarith [Real.pi_lt_d4]) (by linarith [Real.pi_gt_three])
   have e := Complex.ofReal_cos (3:ℝ)
   norm_num only [Complex.ofReal_one, Complex.ofReal_ofNat, Complex.ofReal_div] at e
@@ -147,9 +145,9 @@ theorem cos3_1 : Complex.cos 3 ≠ 0 := by
 end
 
 section
-open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
+open OSR OSR.Calculus OSR.Toolkit Filter Topology
 
-theorem sin_bounds {x : ℝ} (hc : Real.cos x ≠ 0) :
+theorem sin_strictly_bounded_of_cos_ne_zero {x : ℝ} (hc : Real.cos x ≠ 0) :
     -1 < Real.sin x ∧ Real.sin x < 1 := by
   have h := Real.sin_sq_add_cos_sq x
   have hp := sq_pos_of_ne_zero hc
@@ -161,8 +159,8 @@ section
 open OSR OSR.Calculus OSR.IntegrationFindings OSR.Rubi.Stated.Common
 
 /-- RUBI 4.3.3.1 #21 -/
-def rubi4331r21 : CRule where
-  id := "integration.rubi_4_3_3_1_r21"; legacyId := some "rubi:4 Trig functions/4.3 Tangent/4.3.3.1 (a+b tan)^m (c+d tan)^n (A+B tan):21"
+def _root_.OSR.Rubi.rubi04_03_03_01Rule022TwoPowersOfLinearInTanTimesLinearInTanReductionCopy : CalculusRule where
+  id := "integration.rubi04_03_03_01Rule022TwoPowersOfLinearInTanTimesLinearInTanReduction"; legacyId := some "rubi:4 Trig functions/4.3 Tangent/4.3.3.1 (a+b tan)^m (c+d tan)^n (A+B tan):21"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .tan (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "m")) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.app1 .tan (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "n"))) (.app2 .add (.var "A") (.app2 .mul (.var "B") (.app1 .tan (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .add (.app2 .mul (.var "A") (.var "b")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "B"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .tan (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.app2 .add (.var "m") (.int 1)))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.app1 .tan (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "n"))) (.pow (.app2 .mul (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int 1))) (.app2 .add (.pow (.var "a") (.int 2)) (.pow (.var "b") (.int 2)))) (.int (-1)))) (.app2 .mul (.app2 .mul (.int 1) (.pow (.app2 .mul (.app2 .mul (.var "b") (.app2 .add (.var "m") (.int 1))) (.app2 .add (.pow (.var "a") (.int 2)) (.pow (.var "b") (.int 2)))) (.int (-1)))) (.var "I1")))
@@ -178,7 +176,7 @@ def rubi4331r21 : CRule where
     .or (.int (.var "m")) (.int (.app2 .mul (.int 2) (.var "n")))]
   priority := 204824
   description := "RUBI 4.3.3.1 #21"
-  provenance := migrated "rubi:4 Trig functions/4.3 Tangent/4.3.3.1 (a+b tan)^m (c+d tan)^n (A+B tan):21" "4 Trig functions/4.3 Tangent/4.3.3.1 (a+b tan)^m (c+d tan)^n (A+B tan).m#21"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:4 Trig functions/4.3 Tangent/4.3.3.1 (a+b tan)^m (c+d tan)^n (A+B tan):21" "4 Trig functions/4.3 Tangent/4.3.3.1 (a+b tan)^m (c+d tan)^n (A+B tan).m#21"
 
 end
 
@@ -186,8 +184,8 @@ section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 
-theorem section4_3_iv (z : ℂ) (k : ℤ) (h : z = k) : ∃ n, intValue? z = some n :=
-  ⟨k, (intValue?_eq _ _).2 h⟩
+theorem exists_intValue_of_eq_intCast (z : ℂ) (k : ℤ) (h : z = k) : ∃ n, intValue? z = some n :=
+  ⟨k, (intValue?_eq_some_iff _ _).2 h⟩
 
 end
 

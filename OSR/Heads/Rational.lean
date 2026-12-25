@@ -27,7 +27,7 @@ theorem ratValue?_cast (q : ℚ) : ratValue? (q : α) = some q := by
   exact congrArg some (Rat.cast_injective h.choose_spec)
 
 /-- A head on one rational value. -/
-noncomputable def onRational (g : ℚ → ℤ) : Meaning α :=
+noncomputable def unaryRationalHeadMeaning (g : ℚ → ℤ) : HeadMeaning α :=
   .point (fun xs => match xs with
       | [v] => match ratValue? v with
         | some q => (g q : α)
@@ -37,11 +37,11 @@ noncomputable def onRational (g : ℚ → ℤ) : Meaning α :=
       | [v] => ∃ q : ℚ, (q : α) = v
       | _ => False)
 
-noncomputable def denominator : HeadSem :=
-  { sym := ⟨"rubi1", "Denominator"⟩, real := some (onRational fun q => q.den),
-    complex := some (onRational fun q => q.den) }
-noncomputable def numerator : HeadSem :=
-  { sym := ⟨"rubi1", "Numerator"⟩, real := some (onRational fun q => q.num),
-    complex := some (onRational fun q => q.num) }
+noncomputable def denominator : HeadSemantics :=
+  { sym := ⟨"rubi1", "Denominator"⟩, real := some (unaryRationalHeadMeaning fun q => q.den),
+    complex := some (unaryRationalHeadMeaning fun q => q.den) }
+noncomputable def numerator : HeadSemantics :=
+  { sym := ⟨"rubi1", "Numerator"⟩, real := some (unaryRationalHeadMeaning fun q => q.num),
+    complex := some (unaryRationalHeadMeaning fun q => q.num) }
 
 end OSR.Heads

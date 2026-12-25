@@ -12,11 +12,11 @@ namespace OSRTest.Logic
 
 open OSR OSR.Logic
 
-private def p : BExpr := .var "p"
-private def q : BExpr := .var "q"
+private def p : BooleanExpression := .var "p"
+private def q : BooleanExpression := .var "q"
 
 -- Every v0.1 rule is migrated or reported.
-#guard Logic.catalog.length + Logic.notMigrated.length == 39
+#guard Logic.catalog.length + unmigratedRules.length == 39
 
 -- Identifiers are unique and every rule belongs to a known profile.
 #guard (Logic.catalog.map (·.rule.id)).eraseDups.length == Logic.catalog.length
@@ -27,16 +27,16 @@ private def q : BExpr := .var "q"
 
 -- The two distributions never share a profile.
 #guard Logic.profiles.all fun pr =>
-  !((Logic.profileRules pr).contains Logic.cnfLeft && (Logic.profileRules pr).contains Logic.dnfLeft)
+  !((Logic.profileRules pr).contains distributeOrOverAndLeft && (Logic.profileRules pr).contains distributeAndOverOrLeft)
 
 -- Decoding the export recovers every pattern and replacement.
 #guard Logic.catalog.all fun e =>
-  Logic.decode e.rule.lhs.toOM == some e.rule.lhs && Logic.decode e.rule.rhs.toOM == some e.rule.rhs
+  decodeFormula e.rule.lhs.toOpenMath == some e.rule.lhs && decodeFormula e.rule.rhs.toOpenMath == some e.rule.rhs
 
 -- Every profile reaches a normal form on every pattern within the proved bound.
 #guard Logic.profiles.all fun pr =>
   Logic.catalog.all fun e =>
-    (normalize (Logic.profileRules pr) ((Logic.weight pr).weigh (fun _ => 0) e.rule.lhs)
+    (normalize (Logic.profileRules pr) ((profileWeight pr).weigh (fun _ => 0) e.rule.lhs)
       e.rule.lhs).normal
 
 -- Examples.
@@ -54,9 +54,9 @@ private def q : BExpr := .var "q"
 #guard (normalize (Logic.profileRules "default") 16 (.bin .or p (.not q))).trace == []
 
 -- Quantifiers range over the truth values.
-private def y : BExpr := .var "y"
-#guard (BExpr.all "y" (.bin .or y (.not y))).eval (fun _ => false) == true
-#guard (BExpr.ex "y" (.bin .and y q)).eval (fun _ => false) == false
+private def y : BooleanExpression := .var "y"
+#guard (BooleanExpression.all "y" (.bin .or y (.not y))).eval (fun _ => false) == true
+#guard (BooleanExpression.ex "y" (.bin .and y q)).eval (fun _ => false) == false
 
 -- ¬∀y. (y ∧ q) ⟶ ∃y. ¬(y ∧ q) ⟶ … the binder name comes from the input.
 #guard (rewriteStep (Logic.profileRules "default") (.not (.all "y" (.bin .and y q)))).map (·.2) ==
@@ -75,7 +75,7 @@ private def y : BExpr := .var "y"
 -- substitution would capture.
 #guard [false, true].all fun vp => [false, true].all fun vq =>
   let ρ : String → Bool := fun n => if n = "p" then vp else if n = "q" then vq else false
-  let e : BExpr := .not (.all "p" (.bin .or (.var "p") q))
+  let e : BooleanExpression := .not (.all "p" (.bin .or (.var "p") q))
   ((normalize (Logic.profileRules "default") 16 e).result.eval ρ == e.eval ρ)
 
 -- FreeQ as a matching constraint: ∀y. (p ∨ q) is vacuous, ∀y. (y ∨ q) is not.

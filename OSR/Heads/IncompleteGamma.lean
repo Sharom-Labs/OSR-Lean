@@ -30,11 +30,11 @@ namespace OSR.Heads
 open OSR.Toolkit
 
 /-- RUBI's `Gamma[a, z]`. -/
-noncomputable def incompleteGamma : HeadSem where
+noncomputable def incompleteGamma : HeadSemantics where
   sym := ⟨"rubi1", "Gamma"⟩
   real := some (.point (fun xs => match xs with | [a, x] => realIncompleteGamma a x | _ => 0)
-    (fun xs => match xs with | [a, x] => x ∈ RealGammaDomain a | _ => False))
+    (fun xs => match xs with | [a, x] => x ∈ realIncompleteGammaDomain a | _ => False))
   complex := some (.point (fun xs => match xs with | [a, z] => complexIncompleteGamma a z | _ => 0)
-    (fun xs => match xs with | [a, z] => z ∈ GammaDomain a | _ => False))
+    (fun xs => match xs with | [a, z] => z ∈ incompleteGammaDomain a | _ => False))
 
 end OSR.Heads

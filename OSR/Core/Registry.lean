@@ -13,16 +13,16 @@ namespace OSR
 
 /-- An OpenMath symbol, identified by its content dictionary and name.
 The CD base is always the official one, `http://www.openmath.org/cd`. -/
-structure OMSymbol where
+structure OpenMathSymbol where
   cd : String
   name : String
   deriving DecidableEq, Repr, Inhabited, BEq, Hashable
 
 /-- Official OpenMath content dictionary base. -/
-@[no_expose] def OMSymbol.cdbase : String := "http://www.openmath.org/cd"
+@[no_expose] def OpenMathSymbol.cdbase : String := "http://www.openmath.org/cd"
 
 /-- The full URI of an OpenMath symbol. -/
-@[no_expose] def OMSymbol.uri (s : OMSymbol) : String := s!"{OMSymbol.cdbase}/{s.cd}#{s.name}"
+@[no_expose] def OpenMathSymbol.uri (s : OpenMathSymbol) : String := s!"{cdbase}/{s.cd}#{s.name}"
 
 /-- Mathematical domains in which a rule may be certified. -/
 inductive Domain where
@@ -39,7 +39,7 @@ inductive Domain where
   | .boolean => "boolean"
 
 /-- The OpenMath symbol naming the carrier set of a domain (`setname1`). -/
-@[no_expose] def Domain.carrier : Domain → OMSymbol
+@[no_expose] def Domain.carrier : Domain → OpenMathSymbol
   | .real => ⟨"setname1", "R"⟩
   | .complex => ⟨"setname1", "C"⟩
   | .boolean => ⟨"setname2", "Boolean"⟩
@@ -72,7 +72,7 @@ inductive Assurance where
 
 /-- A pinned OpenMath content dictionary snapshot.  The snapshot files live in
 the `OpenSymbolicRules/OpenMath` repository under `cd/`. -/
-structure CDRef where
+structure ContentDictionaryReference where
   cd : String
   version : Nat
   revision : Nat
@@ -113,7 +113,7 @@ structure Interpretation where
 
 /-- A registry entry: one OpenMath symbol and its interpretations. -/
 structure SymbolEntry where
-  symbol : OMSymbol
+  symbol : OpenMathSymbol
   /-- Arity as supported by the OSR expression fragment. -/
   arity : Nat
   /-- Restrictions of the OSR fragment relative to the CD symbol. -/

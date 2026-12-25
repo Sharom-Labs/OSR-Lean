@@ -11,7 +11,7 @@ public import OSR.Registry
 A small, explicitly supported expression fragment.  Arity is enforced by the
 constructors, and each operator is tied to exactly one OpenMath symbol.  The
 same `Expr` value is used to state the Lean theorem (through `OSR.eval`) and
-to produce the portable OpenMath JSON (through `Expr.toOMJson` in `OSR.Core.Json`), so the
+to produce the portable OpenMath JSON (through `Expr.toOpenMathJson` in `OSR.Core.Json`), so the
 theorem and the export cannot drift apart.
 
 Unsupported constructs are not representable.  Powers take an expression as

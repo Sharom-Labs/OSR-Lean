@@ -53,7 +53,7 @@ from imports.graph import Import
 WORK = ROOT / ".lake" / "fix-imports"
 FACTS = ROOT / "scripts" / "imports" / "Facts.lean"
 DRAFT = "OSRDraft"  # compiled by `everything`: it imports all that a draft may use
-STATED = re.compile(r"OSR/Rubi/C\d+/S\w+/Stated\w*\.lean")  # scripts/state_rubi_rules.py writes their headers
+STATED = re.compile(r"OSR/Rubi/Chapter\d+/Section\w+/Stated\w*\.lean")  # scripts/state_rubi_rules.py writes their headers
 MATHLIB = Import("Mathlib", True)
 MANY = 100  # files that `--check` reads for the sake of one header; each takes some hundredths of a second
 # What a draft does not see at first: proofs (a name from them is looked up), records, and tests.

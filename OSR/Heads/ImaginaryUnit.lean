@@ -14,7 +14,7 @@ later extension).
 
 namespace OSR.Heads
 
-noncomputable def imaginaryUnit : HeadSem :=
+noncomputable def imaginaryUnit : HeadSemantics :=
   { sym := ⟨"nums1", "i"⟩,
     complex := some (.point (fun xs => match xs with | [] => Complex.I | _ => 0)
       (fun xs => xs = [])) }

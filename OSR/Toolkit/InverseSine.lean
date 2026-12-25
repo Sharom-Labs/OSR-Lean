@@ -1,6 +1,6 @@
 module
 
-public import OSR.IntegrationNum1.Provenance
+public import OSR.Toolkit.RubiProvenance
 public import OSR.SymDeriv
 import OSR.Core.FractionalEntry
 import OSR.IntegrationFindings
@@ -20,7 +20,7 @@ namespace OSR.Toolkit
 section
 open OSR OSR.Calculus Filter Topology
 
-def lp53RefR7_r35 : CRule where
+def _root_.OSR.Rubi.rubi04_07_09Rule044CosTimesCotRewritingCopy : CalculusRule where
   id := "integration.release4173_4_7_9_r44"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions.m:44"
   x := "x"
@@ -34,7 +34,7 @@ def lp53RefR7_r35 : CRule where
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions.m#44", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def lp53RefR7_r36 : CRule where
+def _root_.OSR.Rubi.rubi04_07_09Rule045SinTimesCotRewritingCopy : CalculusRule where
   id := "integration.release4173_4_7_9_r45"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions.m:45"
   x := "x"
@@ -48,8 +48,8 @@ def lp53RefR7_r36 : CRule where
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "4 Trig functions/4.7 Miscellaneous/4.7.9 Active trig functions.m#45", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def r305 : CRule where
-  id := "integration.release4173_5_1_4_r19"
+def _root_.OSR.Rubi.rubi05_01_04Rule019XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArcsinReductionCopy : CalculusRule where
+  id := "integration.rubi05_01_04Rule019XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArcsinReduction"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n.m:19"
   x := "x"
   shape := .antiderivRec
@@ -62,8 +62,8 @@ def r305 : CRule where
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n.m#19", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def r306 : CRule where
-  id := "integration.release4173_5_1_4_r35"
+def _root_.OSR.Rubi.rubi05_01_04Rule035XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinReductionCopy : CalculusRule where
+  id := "integration.rubi05_01_04Rule035XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinReduction"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n.m:35"
   x := "x"
   shape := .antiderivRec
@@ -79,39 +79,39 @@ def r306 : CRule where
 end
 
 section
-open OSR OSR.SymDeriv Filter Topology
+open OSR OSR.SymbolicDerivative Filter Topology
 
 theorem mem_open_interval_of_eventually_closed {c t : ℝ} (h : ∀ᶠ v in 𝓝 t, -1 ≤ c*v ∧ c*v ≤ 1) :
     -1 < c*t ∧ c*t < 1 := by
   by_cases hc : c = 0
   · simp [hc]
-  · exact OSR.SymDeriv.mem_Ioo_of_eventually_mul hc h
+  · exact mem_Ioo_of_eventually_mul hc h
 
 end
 
 end OSR.Toolkit
 
-namespace OSR.NextInv
+namespace OSR.Toolkit
 
 section
-open OSR OSR.SymDeriv Filter Topology
+open OSR OSR.SymbolicDerivative Filter Topology
 
-theorem radicandPositive {c t : ℝ} (h : -1<c*t ∧ c*t<1) :
+theorem one_sub_sq_mul_sq_pos {c t : ℝ} (h : -1<c*t ∧ c*t<1) :
     0 < 1 + -(c^2*t^2) := by nlinarith [mul_pos (sub_pos.mpr h.2) (sub_pos.mpr h.1)]
 
 end
 
-end OSR.NextInv
+end OSR.Toolkit
 
 namespace OSR.Toolkit
 
 section
 open OSR OSR.Calculus OSR.IntegrationFindings
-open OSR.IntegrationNum1.Helpers (migrated)
+open OSR.Toolkit (provenanceFromIntegrationRulesAndRubi)
 
-/-- integration.rubi_5_1_4_r29 with non-degeneracy conditions (numerically checked) -/
-def rubi514r29Nondeg : CRule where
-  id := "integration.rubi_5_1_4_r29_nondegenerate"; legacyId := some "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n:29"
+/-- integration.rubi05_01_04Rule033XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinReductionListCopy with non-degeneracy conditions (numerically checked) -/
+def _root_.OSR.Rubi.rubi05_01_04Rule033XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinReductionListCopyNondegenerateCopySecond : CalculusRule where
+  id := "integration.rubi05_01_04Rule033XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinReductionListCopyNondegenerate"; legacyId := some "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n:29"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.var "p"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsin (.app2 .mul (.var "c") (.var "x"))))) (.var "n")))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.var "m")) (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2)))) (.int 2))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.var "p"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsin (.app2 .mul (.var "c") (.var "x"))))) (.app2 .add (.var "n") (.int 1)))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.app2 .add (.var "n") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "f")) (.var "m")) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.app2 .add (.var "n") (.int 1))) (.int (-1)))) (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.var "p")) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2)))) (.var "p")) (.int (-1))))) (.var "I1")))
@@ -123,11 +123,11 @@ def rubi514r29Nondeg : CRule where
     .ne (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.app2 .add (.var "n") (.int 1))) (.int 0)]
   priority := 12312
   description := "RUBI 5.1.4 #29"
-  provenance := migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n:29" "5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n.m#29"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n:29" "5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n.m#29"
 
-/-- integration.rubi_5_1_4_r3 with non-degeneracy conditions (numerically checked) -/
-def rubi514r3Nondeg : CRule where
-  id := "integration.rubi_5_1_4_r3_nondegenerate"; legacyId := some "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n:3"
+/-- integration.rubi05_01_04Rule003XTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinReduction with non-degeneracy conditions (numerically checked) -/
+def _root_.OSR.Rubi.rubi05_01_04Rule003XTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinReductionNondegenerateCopySecond : CalculusRule where
+  id := "integration.rubi05_01_04Rule003XTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinReductionNondegenerate"; legacyId := some "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n:3"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.var "x") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.var "p"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsin (.app2 .mul (.var "c") (.var "x"))))) (.var "n")))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.int 1))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsin (.app2 .mul (.var "c") (.var "x"))))) (.var "n"))) (.pow (.app2 .mul (.app2 .mul (.int 2) (.var "e")) (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.pow (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.var "p")) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2)))) (.var "p")) (.int (-1))))) (.var "I1")))
@@ -139,11 +139,11 @@ def rubi514r3Nondeg : CRule where
     .ne (.app2 .mul (.app2 .mul (.int 2) (.var "e")) (.app2 .add (.var "p") (.int 1))) (.int 0)]
   priority := 12340
   description := "RUBI 5.1.4 #3"
-  provenance := migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n:3" "5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n.m#3"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n:3" "5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n.m#3"
 
-/-- integration.rubi_5_1_4_r30 with non-degeneracy conditions (numerically checked) -/
-def rubi514r30Nondeg : CRule where
-  id := "integration.rubi_5_1_4_r30_nondegenerate"; legacyId := some "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n:30"
+/-- integration.rubi05_01_04Rule034XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosReduction with non-degeneracy conditions (numerically checked) -/
+def _root_.OSR.Rubi.rubi05_01_04Rule034XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosReductionNondegenerateCopySecond : CalculusRule where
+  id := "integration.rubi05_01_04Rule034XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosReductionNondegenerate"; legacyId := some "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n:30"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.var "p"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arccos (.app2 .mul (.var "c") (.var "x"))))) (.var "n")))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.app2 .mul (.var "f") (.var "x")) (.var "m"))) (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2)))) (.int 2))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.var "p"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arccos (.app2 .mul (.var "c") (.var "x"))))) (.app2 .add (.var "n") (.int 1)))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.app2 .add (.var "n") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "f") (.var "m")) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.app2 .add (.var "n") (.int 1))) (.int (-1)))) (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.var "p")) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2)))) (.var "p")) (.int (-1))))) (.var "I1")))
@@ -155,11 +155,11 @@ def rubi514r30Nondeg : CRule where
     .ne (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.app2 .add (.var "n") (.int 1))) (.int 0)]
   priority := 12321
   description := "RUBI 5.1.4 #30"
-  provenance := migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n:30" "5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n.m#30"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n:30" "5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n.m#30"
 
-/-- integration.rubi_5_1_4_r36 with non-degeneracy conditions (numerically checked) -/
-def rubi514r36Nondeg : CRule where
-  id := "integration.rubi_5_1_4_r36_nondegenerate"; legacyId := some "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n:36"
+/-- integration.rubi05_01_04Rule042XPowerTimesPowerOfLinearInArccosOverSqrtQuadraticBinomialSubstitution with non-degeneracy conditions (numerically checked) -/
+def _root_.OSR.Rubi.rubi05_01_04Rule042XPowerTimesPowerOfLinearInArccosOverSqrtQuadraticBinomialSubstitutionNondegenerateCopy : CalculusRule where
+  id := "integration.rubi05_01_04Rule042XPowerTimesPowerOfLinearInArccosOverSqrtQuadraticBinomialSubstitutionNondegenerate"; legacyId := some "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n:36"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arccos (.app2 .mul (.var "c") (.var "x"))))) (.var "n"))) (.pow (.app2 .root (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1))))
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.pow (.var "c") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2)))) (.int 2)) (.pow (.app2 .root (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1))))) (.var "I1"))
@@ -173,11 +173,11 @@ def rubi514r36Nondeg : CRule where
     .ne (.pow (.var "c") (.app2 .add (.var "m") (.int 1))) (.int 0)]
   priority := 19600
   description := "RUBI 5.1.4 #36"
-  provenance := migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n:36" "5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n.m#36"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n:36" "5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n.m#36"
 
-/-- integration.rubi_5_1_4_r4 with non-degeneracy conditions (numerically checked) -/
-def rubi514r4Nondeg : CRule where
-  id := "integration.rubi_5_1_4_r4_nondegenerate"; legacyId := some "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n:4"
+/-- integration.rubi05_01_04Rule004XTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosReductionListCopy with non-degeneracy conditions (numerically checked) -/
+def _root_.OSR.Rubi.rubi05_01_04Rule004XTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosReductionListCopyNondegenerateCopySecond : CalculusRule where
+  id := "integration.rubi05_01_04Rule004XTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosReductionListCopyNondegenerate"; legacyId := some "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n:4"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.var "x") (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.var "p"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arccos (.app2 .mul (.var "c") (.var "x"))))) (.var "n")))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.int 1))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arccos (.app2 .mul (.var "c") (.var "x"))))) (.var "n"))) (.pow (.app2 .mul (.app2 .mul (.int 2) (.var "e")) (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "n")) (.pow (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.var "p")) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2)))) (.var "p")) (.int (-1))))) (.var "I1")))
@@ -189,11 +189,11 @@ def rubi514r4Nondeg : CRule where
     .ne (.app2 .mul (.app2 .mul (.int 2) (.var "e")) (.app2 .add (.var "p") (.int 1))) (.int 0)]
   priority := 12330
   description := "RUBI 5.1.4 #4"
-  provenance := migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n:4" "5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n.m#4"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n:4" "5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n.m#4"
 
-/-- integration.rubi_5_1_4_r7 with non-degeneracy conditions (numerically checked) -/
-def rubi514r7Nondeg : CRule where
-  id := "integration.rubi_5_1_4_r7_nondegenerate"; legacyId := some "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n:7"
+/-- integration.rubi05_01_04Rule007XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinReduction with non-degeneracy conditions (numerically checked) -/
+def _root_.OSR.Rubi.rubi05_01_04Rule007XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinReductionNondegenerateCopySecond : CalculusRule where
+  id := "integration.rubi05_01_04Rule007XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinReductionNondegenerate"; legacyId := some "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n:7"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.var "p"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsin (.app2 .mul (.var "c") (.var "x"))))) (.var "n")))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.app2 .add (.var "m") (.int 1))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.int 1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsin (.app2 .mul (.var "c") (.var "x"))))) (.var "n"))) (.pow (.app2 .mul (.app2 .mul (.var "d") (.var "f")) (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "c")) (.var "n")) (.pow (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.var "p")) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2)))) (.var "p")) (.int (-1))))) (.var "I1")))
@@ -206,11 +206,11 @@ def rubi514r7Nondeg : CRule where
     .ne (.app2 .mul (.app2 .mul (.var "d") (.var "f")) (.app2 .add (.var "m") (.int 1))) (.int 0)]
   priority := 12300
   description := "RUBI 5.1.4 #7"
-  provenance := migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n:7" "5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n.m#7"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n:7" "5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n.m#7"
 
-/-- integration.rubi_5_1_4_r8 with non-degeneracy conditions (numerically checked) -/
-def rubi514r8Nondeg : CRule where
-  id := "integration.rubi_5_1_4_r8_nondegenerate"; legacyId := some "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n:8"
+/-- integration.rubi05_01_04Rule008XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosReduction with non-degeneracy conditions (numerically checked) -/
+def _root_.OSR.Rubi.rubi05_01_04Rule008XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosReductionNondegenerateCopySecond : CalculusRule where
+  id := "integration.rubi05_01_04Rule008XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosReductionNondegenerate"; legacyId := some "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n:8"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.var "m")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.var "p"))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arccos (.app2 .mul (.var "c") (.var "x"))))) (.var "n")))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "f") (.var "x")) (.app2 .add (.var "m") (.int 1))) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.app2 .add (.var "p") (.int 1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arccos (.app2 .mul (.var "c") (.var "x"))))) (.var "n"))) (.pow (.app2 .mul (.app2 .mul (.var "d") (.var "f")) (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.var "n")) (.pow (.app2 .mul (.var "f") (.app2 .add (.var "m") (.int 1))) (.int (-1)))) (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.var "p")) (.pow (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2)))) (.var "p")) (.int (-1))))) (.var "I1")))
@@ -223,11 +223,11 @@ def rubi514r8Nondeg : CRule where
     .ne (.app2 .mul (.app2 .mul (.var "d") (.var "f")) (.app2 .add (.var "m") (.int 1))) (.int 0)]
   priority := 12310
   description := "RUBI 5.1.4 #8"
-  provenance := migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n:8" "5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n.m#8"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n:8" "5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n.m#8"
 
-/-- integration.rubi_5_1_6_r29 with non-degeneracy conditions (numerically checked) -/
-def rubi516r29Nondeg : CRule where
-  id := "integration.rubi_5_1_6_r29_nondegenerate"; legacyId := some "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:29"
+/-- integration.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitution with non-degeneracy conditions (numerically checked) -/
+def _root_.OSR.Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCopy : CalculusRule where
+  id := "integration.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerate"; legacyId := some "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:29"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.pow (.app1 .arccos (.app2 .mul (.var "a") (.pow (.var "x") (.var "p")))) (.var "n")) (.pow (.var "x") (.int (-1))))
   result := (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "p") (.int (-1)))) (.var "I1"))
@@ -239,49 +239,49 @@ def rubi516r29Nondeg : CRule where
     .ne (.var "p") (.int 0)]
   priority := 19021
   description := "RUBI 5.1.6 #29"
-  provenance := migrated "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:29" "5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine.m#29"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine:29" "5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine.m#29"
 
 end
 
 section
-open OSR.IntegrationNum1 OSR OSR.Calculus Filter Topology
+open OSR.Toolkit OSR OSR.Calculus Filter Topology
 
-def env (m n p d : ℤ) : String → ℝ
+def inverseSineSampleAssignment (m n p d : ℤ) : String → ℝ
   | "m" => m | "n" => n | "p" => p | "d" => d | "e" => -d | "a" => 2 | _ => 1
 
 /-- The preconditions hold and the original input is defined throughout (0,1). -/
-def lp37HalfExponent_Admits (r : CRule) (ρ : String → ℝ) : Prop :=
-  (∀ c ∈ r.conditions, c.Holds Interp.real ρ) ∧
-  ∀ t ∈ Set.Ioo (0 : ℝ) 1, Defined Interp.real (Function.update ρ "x" t) r.body
+def RealRuleAppliesOnUnitInterval (r : CalculusRule) (ρ : String → ℝ) : Prop :=
+  (∀ c ∈ r.conditions, c.Holds FieldInterpretation.real ρ) ∧
+  ∀ t ∈ Set.Ioo (0 : ℝ) 1, Defined FieldInterpretation.real (Function.update ρ "x" t) r.body
 
 end
 
 end OSR.Toolkit
 
-namespace OSR.NextInv
+namespace OSR.Toolkit
 
 section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
+open OSR OSR.Calculus OSR.SymbolicDerivative Filter Topology
 
 /-- The first residual coefficient can depend syntactically on the integration
 variable when its value is locally constant on the original input domain. -/
-theorem open2Local {cs : List Cond} (F E H₁ H₂ K₁ K₂ : Expr)
+theorem two_integral_reduction_holds_real_of_local_hasDerivAt {cs : List Condition} (F E H₁ H₂ K₁ K₂ : Expr)
     (hE : ∀ h ∈ ["I1", "I2"], h ∉ E.varList)
     (hK₁ : ∀ h ∈ ["I1", "I2"], h ∉ K₁.varList)
     (hK₂ : "x" ∉ K₂.varList ∧ ∀ h ∈ ["I1", "I2"], h ∉ K₂.varList)
-    (hobl : ∀ env : String → ℝ, (∀ k ∈ cs, k.Holds Interp.real env) → ∀ t : ℝ,
-      (∀ᶠ v in 𝓝 t, Defined Interp.real (Function.update env "x" v) F) →
-      ∃ k : ℝ, (∀ᶠ v in 𝓝 t, Defined Interp.real (Function.update env "x" v) K₁ ∧
-        eval Interp.real (Function.update env "x" v) K₁ = k) ∧
-      Defined Interp.real env K₂ ∧ Ok Calc.real "x" (Function.update env "x" t) E ∧
-      Defined Interp.real (Function.update env "x" t) E ∧
-      (∀ᶠ v in 𝓝 t, Defined Interp.real (Function.update env "x" v) H₁ ∧
-        Defined Interp.real (Function.update env "x" v) H₂) ∧
-      eval Interp.real (Function.update env "x" t) F =
-        eval Interp.real (Function.update env "x" t) (d "x" E) +
-          k * eval Interp.real (Function.update env "x" t) H₁ +
-          eval Interp.real env K₂ * eval Interp.real (Function.update env "x" t) H₂) :
-    AntiderivRecHolds Interp.real "x" cs F
+    (hobl : ∀ env : String → ℝ, (∀ k ∈ cs, k.Holds FieldInterpretation.real env) → ∀ t : ℝ,
+      (∀ᶠ v in 𝓝 t, Defined FieldInterpretation.real (Function.update env "x" v) F) →
+      ∃ k : ℝ, (∀ᶠ v in 𝓝 t, Defined FieldInterpretation.real (Function.update env "x" v) K₁ ∧
+        eval FieldInterpretation.real (Function.update env "x" v) K₁ = k) ∧
+      Defined FieldInterpretation.real env K₂ ∧ IsDifferentiable DerivativeLaws.real "x" (Function.update env "x" t) E ∧
+      Defined FieldInterpretation.real (Function.update env "x" t) E ∧
+      (∀ᶠ v in 𝓝 t, Defined FieldInterpretation.real (Function.update env "x" v) H₁ ∧
+        Defined FieldInterpretation.real (Function.update env "x" v) H₂) ∧
+      eval FieldInterpretation.real (Function.update env "x" t) F =
+        eval FieldInterpretation.real (Function.update env "x" t) (derivativeExpr "x" E) +
+          k * eval FieldInterpretation.real (Function.update env "x" t) H₁ +
+          eval FieldInterpretation.real env K₂ * eval FieldInterpretation.real (Function.update env "x" t) H₂) :
+    ReductionHolds FieldInterpretation.real "x" cs F
       (.app2 .add (.app2 .add E (.app2 .mul K₁ (.var "I1"))) (.app2 .mul K₂ (.var "I2")))
       [("I1", H₁), ("I2", H₂)] := by
   intro env hcs t hF
@@ -295,21 +295,21 @@ theorem open2Local {cs : List Cond} (F E H₁ H₂ K₁ K₂ : Expr)
   · have h₁ := hΦ ("I1",H₁) (by simp)
     have h₂ := hΦ ("I2",H₂) (by simp)
     refine ⟨?_, ?_⟩
-    · filter_upwards [eventually_defined Calc.real "x" env t E hok hde, hk] with v hv hvk
+    · filter_upwards [eventually_defined DerivativeLaws.real "x" env t E hok hde, hk] with v hv hvk
       simp only [List.map_cons, List.map_nil, Defined,
-        (eval_recEnv_free' hE env Φ v).2, (eval_recEnv_free' hK₁ env Φ v).2,
-        (eval_recEnv_const hK₂.1 hK₂.2 env Φ v).2, hv, hvk.1, hk₂, true_and]
+        (eval_assignmentWithIntegralValues_of_not_mem hE env Φ v).2, (eval_assignmentWithIntegralValues_of_not_mem hK₁ env Φ v).2,
+        (eval_assignmentWithIntegralValues_const hK₂.1 hK₂.2 env Φ v).2, hv, hvk.1, hk₂, true_and]
     · rw [heq]
-      apply (((hasStrictDerivAt_eval Calc.real "x" env t E hok).hasDerivAt.add
+      apply (((hasStrictDerivAt_eval DerivativeLaws.real "x" env t E hok).hasDerivAt.add
         (h₁.const_mul k)).add (h₂.const_mul _)).congr_of_eventuallyEq
       filter_upwards [hk] with v hvk
-      simp only [List.map_cons, List.map_nil, eval, (eval_recEnv_free' hE env Φ v).1,
-        (eval_recEnv_free' hK₁ env Φ v).1, (eval_recEnv_const hK₂.1 hK₂.2 env Φ v).1,hvk.2]
-      simp [recEnv]
+      simp only [List.map_cons, List.map_nil, eval, (eval_assignmentWithIntegralValues_of_not_mem hE env Φ v).1,
+        (eval_assignmentWithIntegralValues_of_not_mem hK₁ env Φ v).1, (eval_assignmentWithIntegralValues_const hK₂.1 hK₂.2 env Φ v).1,hvk.2]
+      simp [assignmentWithIntegralValues]
 
 end
 
-end OSR.NextInv
+end OSR.Toolkit
 
 namespace OSR.Toolkit
 
@@ -317,7 +317,7 @@ section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
 /-- A bound `c w ≤ 1` near `t` is strict at `t`. -/
-theorem lt_one_of_ev {c t : ℝ} (h : ∀ᶠ w in 𝓝 t, c * w ≤ 1) : c * t < 1 := by
+theorem mul_lt_one_of_eventually_mul_le_one {c t : ℝ} (h : ∀ᶠ w in 𝓝 t, c * w ≤ 1) : c * t < 1 := by
   by_contra hn
   have hn := not_lt.1 hn
   have hc : c ≠ 0 := by

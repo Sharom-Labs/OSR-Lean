@@ -19,7 +19,7 @@ point the integral diverges (`m = 1`) or is not real (`m > 1`; Mathematica retur
 number there).
 
 Over ℂ (`ComplexEllipticFDomain`) it is defined where `1 - m sin² φ` is off the cut `(-∞, 0]` of
-the square root.  The integral is taken along the path of `OSR.Toolkit.ampIntegral`: along the
+the square root.  The integral is taken along the path of `OSR.Toolkit.amplitudeIntegral`: along the
 real axis to the multiple of `π` nearest to `Re φ`, and from there to `φ` through the points `θ`
 with `sin θ = t sin φ`.  So `F(φ + π | m) = F(φ | m) + 2 K(m)`, as in Mathematica; for real `m > 1`,
 where the real axis meets the cut, the integrand takes the principal square root on it.  For
@@ -94,7 +94,7 @@ def ellipticPlane (m : ℂ) : Set ℂ := {s | 1 - m * s ∈ Complex.slitPlane}
 theorem isOpen_ellipticPlane (m : ℂ) : IsOpen (ellipticPlane m) :=
   Complex.isOpen_slitPlane.preimage (f := fun s => 1 - m * s) (by fun_prop)
 
-theorem ellipticPlane_radial {m s : ℂ} (hs : s ∈ ellipticPlane m) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
+theorem ofReal_mul_mem_ellipticPlane {m s : ℂ} (hs : s ∈ ellipticPlane m) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) :
     (t : ℂ) * s ∈ ellipticPlane m := by
   have := Complex.starConvex_one_slitPlane.add_smul_mem (y := -(m * s))
     (by rw [← sub_eq_add_neg]; exact hs) ht.1 ht.2
@@ -102,19 +102,19 @@ theorem ellipticPlane_radial {m s : ℂ} (hs : s ∈ ellipticPlane m) {t : ℝ} 
   convert this using 1
   simp [Complex.real_smul]; ring
 
-theorem ellipticRoot_ne_zero {z : ℂ} (hz : z ∈ Complex.slitPlane) : FnC.sqrt z ≠ 0 := by
-  simp [FnC.sqrt, Complex.cpow_eq_zero_iff, Complex.slitPlane_ne_zero hz]
+theorem sqrt_ne_zero_of_mem_slitPlane {z : ℂ} (hz : z ∈ Complex.slitPlane) : ComplexFunctions.sqrt z ≠ 0 := by
+  simp [ComplexFunctions.sqrt, Complex.cpow_eq_zero_iff, Complex.slitPlane_ne_zero hz]
 
-theorem differentiableOn_ellipticRoot (m : ℂ) :
-    DifferentiableOn ℂ (fun s => FnC.sqrt (1 - m * s)) (ellipticPlane m) := fun s hs =>
+theorem differentiableOn_sqrt_one_sub_mul_ellipticPlane (m : ℂ) :
+    DifferentiableOn ℂ (fun s => ComplexFunctions.sqrt (1 - m * s)) (ellipticPlane m) := fun s hs =>
   (DifferentiableAt.cpow_const (f := fun s => 1 - m * s) (by fun_prop)
     hs).differentiableWithinAt
 
-theorem ellipticF_kernel (m : ℂ) :
-    AmpKernel (fun s => (FnC.sqrt (1 - m * s))⁻¹) (ellipticPlane m) where
+theorem starShapedHolomorphicKernel_ellipticF (m : ℂ) :
+    StarShapedHolomorphicKernel (fun s => (ComplexFunctions.sqrt (1 - m * s))⁻¹) (ellipticPlane m) where
   isOpen := isOpen_ellipticPlane m
-  diff := (differentiableOn_ellipticRoot m).fun_inv fun _ hs => ellipticRoot_ne_zero hs
-  radial _ hs _ ht := ellipticPlane_radial hs ht
+  diff := (differentiableOn_sqrt_one_sub_mul_ellipticPlane m).fun_inv fun _ hs => sqrt_ne_zero_of_mem_slitPlane hs
+  radial _ hs _ ht := ofReal_mul_mem_ellipticPlane hs ht
 
 /-- The pairs `(φ, m)` at which `F(φ | m)` is defined. -/
 def ComplexEllipticFDomain (φ m : ℂ) : Prop :=
@@ -122,11 +122,11 @@ def ComplexEllipticFDomain (φ m : ℂ) : Prop :=
 
 /-- `F(φ | m)` over ℂ. -/
 noncomputable def complexEllipticF (φ m : ℂ) : ℂ :=
-  ampIntegral (fun s => (FnC.sqrt (1 - m * s))⁻¹) φ
+  amplitudeIntegral (fun s => (ComplexFunctions.sqrt (1 - m * s))⁻¹) φ
 
 theorem hasDerivAt_complexEllipticF {φ m : ℂ} (h : ComplexEllipticFDomain φ m) :
-    HasDerivAt (fun z => complexEllipticF z m) (FnC.sqrt (1 - m * Complex.sin φ ^ 2))⁻¹ φ :=
-  (ellipticF_kernel m).hasDerivAt_ampIntegral h.1
+    HasDerivAt (fun z => complexEllipticF z m) (ComplexFunctions.sqrt (1 - m * Complex.sin φ ^ 2))⁻¹ φ :=
+  (starShapedHolomorphicKernel_ellipticF m).hasDerivAt_amplitudeIntegral h.1
 
 theorem ofReal_sin_sq_mem_ellipticPlane {φ m : ℝ} :
     Complex.sin φ ^ 2 ∈ ellipticPlane m ↔ 0 < 1 - m * Real.sin φ ^ 2 := by
@@ -134,9 +134,9 @@ theorem ofReal_sin_sq_mem_ellipticPlane {φ m : ℝ} :
   rw [← Complex.ofReal_sin, ← Complex.ofReal_pow, ← Complex.ofReal_mul,
     ← Complex.ofReal_one, ← Complex.ofReal_sub, Complex.ofReal_mem_slitPlane]
 
-theorem ellipticRoot_ofReal {θ m : ℝ} (h : 0 < 1 - m * Real.sin θ ^ 2) :
-    FnC.sqrt (1 - (m : ℂ) * Complex.sin θ ^ 2) = (√(1 - m * Real.sin θ ^ 2) : ℝ) := by
-  rw [FnC.sqrt, Real.sqrt_eq_rpow, Complex.ofReal_cpow h.le]
+theorem sqrt_one_sub_mul_sin_sq_ofReal {θ m : ℝ} (h : 0 < 1 - m * Real.sin θ ^ 2) :
+    ComplexFunctions.sqrt (1 - (m : ℂ) * Complex.sin θ ^ 2) = (√(1 - m * Real.sin θ ^ 2) : ℝ) := by
+  rw [ComplexFunctions.sqrt, Real.sqrt_eq_rpow, Complex.ofReal_cpow h.le]
   norm_num
 
 /-- For `m ≥ 1` the real domain ends before `±π/2`. -/
@@ -157,18 +157,18 @@ theorem RealEllipticDomain.abs_lt {φ m : ℝ} (h : RealEllipticDomain φ m) (hm
   linarith
 
 /-- On the real domain the integral over ℂ is the one along the real axis. -/
-theorem ampIntegral_ofReal_elliptic {k : ℂ → ℂ} {g : ℝ → ℝ} {φ m : ℝ}
-    (K : AmpKernel k (ellipticPlane m)) (h : RealEllipticDomain φ m)
+theorem amplitudeIntegral_ofReal_elliptic {k : ℂ → ℂ} {g : ℝ → ℝ} {φ m : ℝ}
+    (K : StarShapedHolomorphicKernel k (ellipticPlane m)) (h : RealEllipticDomain φ m)
     (hk : ∀ θ : ℝ, 0 < 1 - m * Real.sin θ ^ 2 → k (Complex.sin θ ^ 2) = g θ) :
-    ampIntegral k φ = (∫ θ in (0 : ℝ)..φ, g θ : ℝ) := by
-  have h1 : ampIntegral k φ = ampReal k φ := by
+    amplitudeIntegral k φ = (∫ θ in (0 : ℝ)..φ, g θ : ℝ) := by
+  have h1 : amplitudeIntegral k φ = realAmplitudeIntegral k φ := by
     rcases lt_or_ge m 1 with hm | hm
-    · refine K.ampIntegral_ofReal ?_ φ
+    · refine K.amplitudeIntegral_ofReal ?_ φ
       change 1 - (m : ℂ) * 1 ∈ Complex.slitPlane
       rw [mul_one, ← Complex.ofReal_one, ← Complex.ofReal_sub, Complex.ofReal_mem_slitPlane]
       linarith
-    · exact K.ampIntegral_ofReal_of_strip (h.abs_lt hm) (ofReal_sin_sq_mem_ellipticPlane.2 h.pos)
-  rw [h1, ampReal, ← intervalIntegral.integral_ofReal]
+    · exact K.amplitudeIntegral_ofReal_of_strip (h.abs_lt hm) (ofReal_sin_sq_mem_ellipticPlane.2 h.pos)
+  rw [h1, realAmplitudeIntegral, ← intervalIntegral.integral_ofReal]
   refine intervalIntegral.integral_congr fun s hs => ?_
   rw [← segment_eq_uIcc, segment_eq_image'] at hs
   obtain ⟨t, ht, rfl⟩ := hs
@@ -177,11 +177,11 @@ theorem ampIntegral_ofReal_elliptic {k : ℂ → ℂ} {g : ℝ → ℝ} {φ m : 
 /-- The complex function extends the real one. -/
 theorem complexEllipticF_ofReal {φ m : ℝ} (h : RealEllipticDomain φ m) :
     complexEllipticF φ m = realEllipticF φ m :=
-  ampIntegral_ofReal_elliptic (g := fun θ => (√(1 - m * Real.sin θ ^ 2))⁻¹) (ellipticF_kernel m) h
-    fun θ hθ => by rw [ellipticRoot_ofReal hθ, Complex.ofReal_inv]
+  amplitudeIntegral_ofReal_elliptic (g := fun θ => (√(1 - m * Real.sin θ ^ 2))⁻¹) (starShapedHolomorphicKernel_ellipticF m) h
+    fun θ hθ => by rw [sqrt_one_sub_mul_sin_sq_ofReal hθ, Complex.ofReal_inv]
 
 /-- RUBI's `EllipticF[φ, m]`. -/
-noncomputable def ellipticF : HeadSem where
+noncomputable def ellipticF : HeadSemantics where
   sym := ⟨"rubi1", "EllipticF"⟩
   real := some (.point (fun xs => match xs with | [φ, m] => realEllipticF φ m | _ => 0)
     (fun xs => match xs with | [φ, m] => RealEllipticDomain φ m | _ => False))

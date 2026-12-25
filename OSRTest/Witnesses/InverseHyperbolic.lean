@@ -2,7 +2,7 @@ module
 
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.FractionalPower.RealCounterexample
-public import OSR.IntegrationNum1.Provenance
+public import OSR.Toolkit.RubiProvenance
 public import OSR.Toolkit.MathlibImports
 
 @[expose] public section

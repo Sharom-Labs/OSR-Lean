@@ -117,7 +117,7 @@ Its proof reuses Mathlib, stated over the rule's own interpretation:
 
 ```lean
 theorem pythagorean_real : pythagorean.Holds .real := by
-  osr_intro pythagorean Interp.real
+  osr_intro pythagorean FieldInterpretation.real
   exact Real.sin_sq_add_cos_sq _
 ```
 

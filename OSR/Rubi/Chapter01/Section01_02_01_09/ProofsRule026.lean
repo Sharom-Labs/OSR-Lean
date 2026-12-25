@@ -1,0 +1,28 @@
+module
+
+public import OSR.FractionalPower.Semantics
+public import OSR.Rubi.Chapter01.Section01_02_01_09.StatedRules021To026
+import OSR.Toolkit.LiteralSubstitution
+
+@[expose] public section
+noncomputable section
+
+/-! # Rubi section 1.2.1.9: proofs (core v2 layout, docs/core-v2.md) -/
+
+namespace OSR.Rubi
+
+/-! Rules that only undo a linear substitution. -/
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower
+
+theorem rubi01_02_01_09Rule026PowerOfQuadraticBinomialInLinearTimesPowerOfQuadraticInLinearTimesQuadraticBinomialInLinearSubstitution_holds_real : CalculusRule.HoldsForAllExponents rubi01_02_01_09Rule026PowerOfQuadraticBinomialInLinearTimesPowerOfQuadraticInLinearTimesQuadraticBinomialInLinearSubstitution .real :=
+  substitutionHoldsForAllExponents_linear PowerDerivativeLaws.real "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
+
+theorem rubi01_02_01_09Rule026PowerOfQuadraticBinomialInLinearTimesPowerOfQuadraticInLinearTimesQuadraticBinomialInLinearSubstitution_holds_complex : CalculusRule.HoldsForAllExponents rubi01_02_01_09Rule026PowerOfQuadraticBinomialInLinearTimesPowerOfQuadraticInLinearTimesQuadraticBinomialInLinearSubstitution .complex :=
+  substitutionHoldsForAllExponents_linear PowerDerivativeLaws.complex "u0" "u1" rfl rfl (List.mem_of_getElem? (i := 1) rfl)
+
+end
+
+end OSR.Rubi

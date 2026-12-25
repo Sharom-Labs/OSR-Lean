@@ -36,10 +36,10 @@ OSR.Toolkit.r4512c78_real_applies
 OSR.Toolkit.r457c23_real_applies
 OSR.Toolkit.r457c24_real_applies
 # new proofs to leave out: the variant writes a term or the statement in another way
-OSR.Rubi.S1_1_1_2.rule30_real
-OSR.Rubi.S1_1_1_4.rule28_real
-OSR.Rubi.S1_2_1_2.listRule66_fractional_real
-OSR.Rubi.S1_2_1_2.listRule66_fractional_complex
+OSR.Rubi.rubi01_01_01_02Rule030OneOverTwoSqrtsOfLinearRewriting_holds_real_integer_exponents
+OSR.Rubi.rubi01_01_01_04Rule028OneOverProductOfLinearAndThreeSqrtsOfLinearSubstitution_holds_real_integer_exponents
+OSR.Rubi.rubi01_02_01_02Version4_16Rule066LinearPowerTimesQuadraticPowerReduction_holds_real
+OSR.Rubi.rubi01_02_01_02Version4_16Rule066LinearPowerTimesQuadraticPowerReduction_holds_complex
 OSR.Rubi.S5_3_6.falseAt
 OSR.Toolkit.rubi_4_1_12_r83_refuted_complex
 OSR.Toolkit.rubi_4_1_12_r84_refuted_complex

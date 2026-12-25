@@ -10,7 +10,7 @@ import OSR.Toolkit.LocalFactor
 /-!
 # Substitution rules over ℝ, one point at a time
 
-`antiderivSubstHoldsF_const` is for a rule whose factor is a constant `C`, although Rubi writes it
+`substitutionHoldsForAllExponents_of_constant_factor` is for a rule whose factor is a constant `C`, although Rubi writes it
 as a function of `x`. The other lemmas turn the parts of a rule over ℝ into statements about
 Mathlib's functions, for `simp only`.
 -/
@@ -20,52 +20,52 @@ namespace OSR.FractionalPower
 open OSR OSR.Calculus Filter Topology
 
 /-- `∫ F dx = κ (∫ H dy)[y = g]`, if `κ` has the value `C` where `F` is defined. -/
-theorem antiderivSubstHoldsF_const {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I}
-    {x N : String} {cs : List Cond} {F H g κe : Expr} (hN : N ≠ x)
-    (h : ∀ env : String → 𝕜, (∀ c ∈ cs, CondF I P env c) → ∃ (C : 𝕜) (y : 𝕜 → 𝕜), ∀ v : 𝕜,
-      DefinedF I P (Function.update env x v) F →
-        (DefinedF I P (Function.update env x v) g ∧ evalF I P (Function.update env x v) g = y v) ∧
-        (∀ E, Off env E x N → E x = v → DefinedF I P E κe ∧ evalF I P E κe = C) ∧
-        DefinedF I P (Function.update env x (y v)) H ∧
-        ∃ y', HasStrictDerivAt y y' v ∧ y' ≠ 0 ∧ evalF I P (Function.update env x v) F =
-          C * (evalF I P (Function.update env x (y v)) H * y')) :
-    AntiderivSubstHoldsF I P x cs F (.app2 .mul κe (.var N)) [(N, H)] [(N, g)] :=
-  antiderivSubstHoldsF_local hN fun env hc =>
+theorem substitutionHoldsForAllExponents_of_constant_factor {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
+    {x N : String} {cs : List Condition} {F H g κe : Expr} (hN : N ≠ x)
+    (h : ∀ env : String → 𝕜, (∀ c ∈ cs, ConditionHoldsWithPowers I P env c) → ∃ (C : 𝕜) (y : 𝕜 → 𝕜), ∀ v : 𝕜,
+      DefinedWithPowers I P (Function.update env x v) F →
+        (DefinedWithPowers I P (Function.update env x v) g ∧ evalWithPowers I P (Function.update env x v) g = y v) ∧
+        (∀ E, AssignmentsAgreeExceptAt env E x N → E x = v → DefinedWithPowers I P E κe ∧ evalWithPowers I P E κe = C) ∧
+        DefinedWithPowers I P (Function.update env x (y v)) H ∧
+        ∃ y', HasStrictDerivAt y y' v ∧ y' ≠ 0 ∧ evalWithPowers I P (Function.update env x v) F =
+          C * (evalWithPowers I P (Function.update env x (y v)) H * y')) :
+    SubstitutionHoldsForAllExponents I P x cs F (.app2 .mul κe (.var N)) [(N, H)] [(N, g)] :=
+  substitutionHoldsForAllExponents_of_locally_constant_factor hN fun env hc =>
     let ⟨C, y, h⟩ := h env hc
     ⟨fun _ => C, y, fun _ hF => ⟨.of_forall fun _ => rfl, hF.mono h⟩⟩
 
-/-- `antiderivSubstHoldsF_const` with `F` defined near the point. -/
-theorem antiderivSubstHoldsF_near {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I}
-    {x N : String} {cs : List Cond} {F H g κe : Expr} (hN : N ≠ x)
-    (h : ∀ env : String → 𝕜, (∀ c ∈ cs, CondF I P env c) → ∃ (C : 𝕜) (y : 𝕜 → 𝕜), ∀ v : 𝕜,
-      (∀ᶠ w in 𝓝 v, DefinedF I P (Function.update env x w) F) →
-        (DefinedF I P (Function.update env x v) g ∧ evalF I P (Function.update env x v) g = y v) ∧
-        (∀ E, Off env E x N → E x = v → DefinedF I P E κe ∧ evalF I P E κe = C) ∧
-        DefinedF I P (Function.update env x (y v)) H ∧
-        ∃ y', HasStrictDerivAt y y' v ∧ y' ≠ 0 ∧ evalF I P (Function.update env x v) F =
-          C * (evalF I P (Function.update env x (y v)) H * y')) :
-    AntiderivSubstHoldsF I P x cs F (.app2 .mul κe (.var N)) [(N, H)] [(N, g)] :=
-  antiderivSubstHoldsF_local hN fun env hc =>
+/-- `substitutionHoldsForAllExponents_of_constant_factor` with `F` defined near the point. -/
+theorem substitutionHoldsForAllExponents_of_constant_factor_near {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
+    {x N : String} {cs : List Condition} {F H g κe : Expr} (hN : N ≠ x)
+    (h : ∀ env : String → 𝕜, (∀ c ∈ cs, ConditionHoldsWithPowers I P env c) → ∃ (C : 𝕜) (y : 𝕜 → 𝕜), ∀ v : 𝕜,
+      (∀ᶠ w in 𝓝 v, DefinedWithPowers I P (Function.update env x w) F) →
+        (DefinedWithPowers I P (Function.update env x v) g ∧ evalWithPowers I P (Function.update env x v) g = y v) ∧
+        (∀ E, AssignmentsAgreeExceptAt env E x N → E x = v → DefinedWithPowers I P E κe ∧ evalWithPowers I P E κe = C) ∧
+        DefinedWithPowers I P (Function.update env x (y v)) H ∧
+        ∃ y', HasStrictDerivAt y y' v ∧ y' ≠ 0 ∧ evalWithPowers I P (Function.update env x v) F =
+          C * (evalWithPowers I P (Function.update env x (y v)) H * y')) :
+    SubstitutionHoldsForAllExponents I P x cs F (.app2 .mul κe (.var N)) [(N, H)] [(N, g)] :=
+  substitutionHoldsForAllExponents_of_locally_constant_factor hN fun env hc =>
     let ⟨C, y, h⟩ := h env hc
     ⟨fun _ => C, y, fun _ hF => ⟨.of_forall fun _ => rfl, hF.eventually_nhds.mono h⟩⟩
 
 /-- `∫ F dx = κ (∫ H dy)[y = g]`, if `κ` has the value `C |x| / x` where `F` is defined. -/
-theorem antiderivSubstHoldsF_sign {x N : String} {cs : List Cond} {F H g κe : Expr} (hN : N ≠ x)
-    (h : ∀ env : String → ℝ, (∀ c ∈ cs, CondF Interp.real PowerExt.real env c) →
+theorem substitutionHoldsForAllExponents_of_sign_factor {x N : String} {cs : List Condition} {F H g κe : Expr} (hN : N ≠ x)
+    (h : ∀ env : String → ℝ, (∀ c ∈ cs, ConditionHoldsWithPowers FieldInterpretation.real PowerExtension.real env c) →
       ∃ (C : ℝ) (y : ℝ → ℝ), ∀ v : ℝ,
-      (∀ᶠ w in 𝓝 v, DefinedF Interp.real PowerExt.real (Function.update env x w) F) → v ≠ 0 ∧
-        (DefinedF Interp.real PowerExt.real (Function.update env x v) g ∧
-          evalF Interp.real PowerExt.real (Function.update env x v) g = y v) ∧
-        (∀ E, Off env E x N → E x = v → DefinedF Interp.real PowerExt.real E κe ∧
-          evalF Interp.real PowerExt.real E κe = C * (|v| * v⁻¹)) ∧
-        DefinedF Interp.real PowerExt.real (Function.update env x (y v)) H ∧
+      (∀ᶠ w in 𝓝 v, DefinedWithPowers FieldInterpretation.real PowerExtension.real (Function.update env x w) F) → v ≠ 0 ∧
+        (DefinedWithPowers FieldInterpretation.real PowerExtension.real (Function.update env x v) g ∧
+          evalWithPowers FieldInterpretation.real PowerExtension.real (Function.update env x v) g = y v) ∧
+        (∀ E, AssignmentsAgreeExceptAt env E x N → E x = v → DefinedWithPowers FieldInterpretation.real PowerExtension.real E κe ∧
+          evalWithPowers FieldInterpretation.real PowerExtension.real E κe = C * (|v| * v⁻¹)) ∧
+        DefinedWithPowers FieldInterpretation.real PowerExtension.real (Function.update env x (y v)) H ∧
         ∃ y', HasStrictDerivAt y y' v ∧ y' ≠ 0 ∧
-          evalF Interp.real PowerExt.real (Function.update env x v) F =
+          evalWithPowers FieldInterpretation.real PowerExtension.real (Function.update env x v) F =
             C * (|v| * v⁻¹) *
-              (evalF Interp.real PowerExt.real (Function.update env x (y v)) H * y')) :
-    AntiderivSubstHoldsF Interp.real PowerExt.real x cs F (.app2 .mul κe (.var N)) [(N, H)]
+              (evalWithPowers FieldInterpretation.real PowerExtension.real (Function.update env x (y v)) H * y')) :
+    SubstitutionHoldsForAllExponents FieldInterpretation.real PowerExtension.real x cs F (.app2 .mul κe (.var N)) [(N, H)]
       [(N, g)] :=
-  antiderivSubstHoldsF_local hN fun env hc =>
+  substitutionHoldsForAllExponents_of_locally_constant_factor hN fun env hc =>
     let ⟨C, y, h⟩ := h env hc
     ⟨fun v => C * (|v| * v⁻¹), y, fun t hF => ⟨by
       have h₀ := (h t hF).1
@@ -81,60 +81,60 @@ namespace RealRule
 
 variable {A : String → ℝ} {e : Expr}
 
-theorem def_inv : DefinedF Interp.real PowerExt.real A (.pow e (.int (-1))) ↔
-    DefinedF Interp.real PowerExt.real A e ∧ evalF Interp.real PowerExt.real A e ≠ 0 := by
+theorem definedWithPowers_real_inv_iff : DefinedWithPowers FieldInterpretation.real PowerExtension.real A (.pow e (.int (-1))) ↔
+    DefinedWithPowers FieldInterpretation.real PowerExtension.real A e ∧ evalWithPowers FieldInterpretation.real PowerExtension.real A e ≠ 0 := by
   constructor
   · rintro ⟨h, -, ⟨-, n, h₁, h₂⟩ | h₁⟩
     · refine ⟨h, h₂ ?_⟩
-      have := (Interp.real.toInt?_eq _ _).1 h₁
+      have := (FieldInterpretation.real.toInt?_eq _ _).1 h₁
       have : ((-1 : ℤ) : ℝ) = n := this
       rw [← Int.cast_injective this]; decide
-    · exact ⟨h, PowerCalc.real.ne_zero _ _ h₁⟩
-  · exact fun ⟨h, h₀⟩ => ⟨h, trivial, .inr (PowerCalc.real.int_defined _ _ h₀)⟩
+    · exact ⟨h, PowerDerivativeLaws.real.ne_zero _ _ h₁⟩
+  · exact fun ⟨h, h₀⟩ => ⟨h, trivial, .inr (PowerDerivativeLaws.real.int_defined _ _ h₀)⟩
 
-theorem def_sq : DefinedF Interp.real PowerExt.real A (.pow e (.int 2)) ↔
-    DefinedF Interp.real PowerExt.real A e :=
-  ⟨fun h => h.1, fun h => ⟨h, trivial, .inl ⟨rfl, 2, (Interp.real.toInt?_eq _ _).2 rfl,
+theorem definedWithPowers_real_sq_iff : DefinedWithPowers FieldInterpretation.real PowerExtension.real A (.pow e (.int 2)) ↔
+    DefinedWithPowers FieldInterpretation.real PowerExtension.real A e :=
+  ⟨fun h => h.1, fun h => ⟨h, trivial, .inl ⟨rfl, 2, (FieldInterpretation.real.toInt?_eq _ _).2 rfl,
     fun h => absurd h (by decide)⟩⟩⟩
 
-theorem def_root : DefinedF Interp.real PowerExt.real A (.app2 .root e (.int 2)) ↔
-    DefinedF Interp.real PowerExt.real A e ∧ 0 ≤ evalF Interp.real PowerExt.real A e := by
-  have : Interp.real.rootDefined (evalF Interp.real PowerExt.real A e) ((2 : ℤ) : ℝ) ↔ _ :=
-    and_iff_right ((Interp.real.toInt?_eq _ 2).2 rfl)
+theorem definedWithPowers_real_sqrt_iff : DefinedWithPowers FieldInterpretation.real PowerExtension.real A (.app2 .root e (.int 2)) ↔
+    DefinedWithPowers FieldInterpretation.real PowerExtension.real A e ∧ 0 ≤ evalWithPowers FieldInterpretation.real PowerExtension.real A e := by
+  have : FieldInterpretation.real.rootDefined (evalWithPowers FieldInterpretation.real PowerExtension.real A e) ((2 : ℤ) : ℝ) ↔ _ :=
+    and_iff_right ((FieldInterpretation.real.toInt?_eq _ 2).2 rfl)
   exact ⟨fun h => ⟨h.1, this.1 h.2.2⟩, fun h => ⟨h.1, trivial, this.2 h.2⟩⟩
 
-theorem def_pow {p : Expr} (hp : p.closed = false) :
-    DefinedF Interp.real PowerExt.real A (.pow e p) ↔ DefinedF Interp.real PowerExt.real A e ∧
-      DefinedF Interp.real PowerExt.real A p ∧
-        (0 < evalF Interp.real PowerExt.real A e ∨ evalF Interp.real PowerExt.real A e ≠ 0 ∧
-          ∃ k : ℤ, evalF Interp.real PowerExt.real A p = k) := by
+theorem definedWithPowers_real_pow_iff {p : Expr} (hp : p.closed = false) :
+    DefinedWithPowers FieldInterpretation.real PowerExtension.real A (.pow e p) ↔ DefinedWithPowers FieldInterpretation.real PowerExtension.real A e ∧
+      DefinedWithPowers FieldInterpretation.real PowerExtension.real A p ∧
+        (0 < evalWithPowers FieldInterpretation.real PowerExtension.real A e ∨ evalWithPowers FieldInterpretation.real PowerExtension.real A e ≠ 0 ∧
+          ∃ k : ℤ, evalWithPowers FieldInterpretation.real PowerExtension.real A p = k) := by
   refine ⟨fun h => ⟨h.1, h.2.1, h.2.2.resolve_left fun h => ?_⟩, fun h => ⟨h.1, h.2.1, .inr h.2.2⟩⟩
   rw [hp] at h
   exact absurd h.1 (by decide)
 
-theorem def_var (n : String) : DefinedF Interp.real PowerExt.real A (.var n) ↔ True := Iff.rfl
+theorem definedWithPowers_real_var_iff (n : String) : DefinedWithPowers FieldInterpretation.real PowerExtension.real A (.var n) ↔ True := Iff.rfl
 
-theorem def_int (k : ℤ) : DefinedF Interp.real PowerExt.real A (.int k) ↔ True := Iff.rfl
+theorem definedWithPowers_real_int_iff (k : ℤ) : DefinedWithPowers FieldInterpretation.real PowerExtension.real A (.int k) ↔ True := Iff.rfl
 
-theorem def_bin (a b : Expr) :
-    (DefinedF Interp.real PowerExt.real A (.app2 .add a b) ↔
-      DefinedF Interp.real PowerExt.real A a ∧ DefinedF Interp.real PowerExt.real A b) ∧
-    (DefinedF Interp.real PowerExt.real A (.app2 .mul a b) ↔
-      DefinedF Interp.real PowerExt.real A a ∧ DefinedF Interp.real PowerExt.real A b) :=
+theorem definedWithPowers_real_binary_iff (a b : Expr) :
+    (DefinedWithPowers FieldInterpretation.real PowerExtension.real A (.app2 .add a b) ↔
+      DefinedWithPowers FieldInterpretation.real PowerExtension.real A a ∧ DefinedWithPowers FieldInterpretation.real PowerExtension.real A b) ∧
+    (DefinedWithPowers FieldInterpretation.real PowerExtension.real A (.app2 .mul a b) ↔
+      DefinedWithPowers FieldInterpretation.real PowerExtension.real A a ∧ DefinedWithPowers FieldInterpretation.real PowerExtension.real A b) :=
   ⟨Iff.rfl, Iff.rfl⟩
 
-theorem def_nat {k : ℤ} (hk : 0 ≤ k) (a : Expr) :
-    DefinedF Interp.real PowerExt.real A (.pow a (.int k)) ↔ DefinedF Interp.real PowerExt.real A a :=
-  ⟨fun h => h.1, fun h => ⟨h, trivial, .inl ⟨rfl, k, (Interp.real.toInt?_eq _ _).2 rfl,
+theorem definedWithPowers_real_nat_pow_iff {k : ℤ} (hk : 0 ≤ k) (a : Expr) :
+    DefinedWithPowers FieldInterpretation.real PowerExtension.real A (.pow a (.int k)) ↔ DefinedWithPowers FieldInterpretation.real PowerExtension.real A a :=
+  ⟨fun h => h.1, fun h => ⟨h, trivial, .inl ⟨rfl, k, (FieldInterpretation.real.toInt?_eq _ _).2 rfl,
     fun h => absurd h (by omega)⟩⟩⟩
 
-theorem def_closed {p : Expr} (hp : ¬ ∃ k : ℤ, evalF Interp.real PowerExt.real A p = k)
-    (hd : DefinedF Interp.real PowerExt.real A p) (a : Expr) :
-    DefinedF Interp.real PowerExt.real A (.pow a p) ↔
-      DefinedF Interp.real PowerExt.real A a ∧ 0 < evalF Interp.real PowerExt.real A a := by
+theorem definedWithPowers_pow_iff_of_not_int {p : Expr} (hp : ¬ ∃ k : ℤ, evalWithPowers FieldInterpretation.real PowerExtension.real A p = k)
+    (hd : DefinedWithPowers FieldInterpretation.real PowerExtension.real A p) (a : Expr) :
+    DefinedWithPowers FieldInterpretation.real PowerExtension.real A (.pow a p) ↔
+      DefinedWithPowers FieldInterpretation.real PowerExtension.real A a ∧ 0 < evalWithPowers FieldInterpretation.real PowerExtension.real A a := by
   refine ⟨fun h => ⟨h.1, ?_⟩, fun h => ⟨h.1, hd, .inr (.inl h.2)⟩⟩
   rcases h.2.2 with ⟨-, n, h, -⟩ | h | ⟨-, h⟩
-  · exact absurd ⟨n, (Interp.real.toInt?_eq _ _).1 h⟩ hp
+  · exact absurd ⟨n, (FieldInterpretation.real.toInt?_eq _ _).1 h⟩ hp
   · exact h
   · exact absurd h hp
 
@@ -145,84 +145,84 @@ theorem quarter_not_int {k : ℤ} (hk : k = 1 ∨ k = 3) : ¬ ∃ j : ℤ, (k : 
     exact_mod_cast this
   omega
 
-theorem def_quarter {k : ℤ} (hk : k = 1 ∨ k = 3) (a : Expr) :
-    DefinedF Interp.real PowerExt.real A
+theorem definedWithPowers_real_quarter_pow_iff {k : ℤ} (hk : k = 1 ∨ k = 3) (a : Expr) :
+    DefinedWithPowers FieldInterpretation.real PowerExtension.real A
         (.pow a (.app2 .mul (.int k) (.pow (.int 4) (.int (-1))))) ↔
-      DefinedF Interp.real PowerExt.real A a ∧ 0 < evalF Interp.real PowerExt.real A a := by
-  refine def_closed (p := .app2 .mul (.int k) (.pow (.int 4) (.int (-1)))) (fun ⟨j, h⟩ => quarter_not_int hk ⟨j, ?_⟩) 
-    (show _ ∧ DefinedF _ _ A (.pow (.int 4) (.int (-1))) from
-      ⟨trivial, def_inv.2 ⟨trivial, show ((4 : ℤ) : ℝ) ≠ 0 by norm_num⟩⟩) a
+      DefinedWithPowers FieldInterpretation.real PowerExtension.real A a ∧ 0 < evalWithPowers FieldInterpretation.real PowerExtension.real A a := by
+  refine definedWithPowers_pow_iff_of_not_int (p := .app2 .mul (.int k) (.pow (.int 4) (.int (-1)))) (fun ⟨j, h⟩ => quarter_not_int hk ⟨j, ?_⟩) 
+    (show _ ∧ DefinedWithPowers _ _ A (.pow (.int 4) (.int (-1))) from
+      ⟨trivial, definedWithPowers_real_inv_iff.2 ⟨trivial, show ((4 : ℤ) : ℝ) ≠ 0 by norm_num⟩⟩) a
   rw [← h, ← Real.rpow_neg_one]
-  simp [evalF, PowerExt.real]
+  simp [evalWithPowers, PowerExtension.real]
 
 /-- Where the functions of a rule are defined, for `simp only`. -/
-theorem def_funs (a : Expr) :
-    (DefinedF Interp.real PowerExt.real A (.app1 .exp a) ↔
-      DefinedF Interp.real PowerExt.real A a) ∧
-    (DefinedF Interp.real PowerExt.real A (.app1 .sin a) ↔
-      DefinedF Interp.real PowerExt.real A a) ∧
-    (DefinedF Interp.real PowerExt.real A (.app1 .cos a) ↔
-      DefinedF Interp.real PowerExt.real A a) ∧
-    (DefinedF Interp.real PowerExt.real A (.app1 .arctan a) ↔
-      DefinedF Interp.real PowerExt.real A a) ∧
-    (DefinedF Interp.real PowerExt.real A (.app1 .sinh a) ↔
-      DefinedF Interp.real PowerExt.real A a) ∧
-    (DefinedF Interp.real PowerExt.real A (.app1 .cosh a) ↔
-      DefinedF Interp.real PowerExt.real A a) ∧
-    (DefinedF Interp.real PowerExt.real A (.app1 .arcsinh a) ↔
-      DefinedF Interp.real PowerExt.real A a) ∧
-    (DefinedF Interp.real PowerExt.real A (.app1 .arccosh a) ↔
-      DefinedF Interp.real PowerExt.real A a ∧ 1 ≤ evalF Interp.real PowerExt.real A a) ∧
-    (DefinedF Interp.real PowerExt.real A (.app1 .arcsin a) ↔
-      DefinedF Interp.real PowerExt.real A a ∧
-        -1 ≤ evalF Interp.real PowerExt.real A a ∧ evalF Interp.real PowerExt.real A a ≤ 1) ∧
-    (DefinedF Interp.real PowerExt.real A (.app1 .arccos a) ↔
-      DefinedF Interp.real PowerExt.real A a ∧
-        -1 ≤ evalF Interp.real PowerExt.real A a ∧ evalF Interp.real PowerExt.real A a ≤ 1) ∧
-    (DefinedF Interp.real PowerExt.real A (.app1 .arctanh a) ↔
-      DefinedF Interp.real PowerExt.real A a ∧
-        -1 < evalF Interp.real PowerExt.real A a ∧ evalF Interp.real PowerExt.real A a < 1) :=
+theorem definedWithPowers_real_unary_iff (a : Expr) :
+    (DefinedWithPowers FieldInterpretation.real PowerExtension.real A (.app1 .exp a) ↔
+      DefinedWithPowers FieldInterpretation.real PowerExtension.real A a) ∧
+    (DefinedWithPowers FieldInterpretation.real PowerExtension.real A (.app1 .sin a) ↔
+      DefinedWithPowers FieldInterpretation.real PowerExtension.real A a) ∧
+    (DefinedWithPowers FieldInterpretation.real PowerExtension.real A (.app1 .cos a) ↔
+      DefinedWithPowers FieldInterpretation.real PowerExtension.real A a) ∧
+    (DefinedWithPowers FieldInterpretation.real PowerExtension.real A (.app1 .arctan a) ↔
+      DefinedWithPowers FieldInterpretation.real PowerExtension.real A a) ∧
+    (DefinedWithPowers FieldInterpretation.real PowerExtension.real A (.app1 .sinh a) ↔
+      DefinedWithPowers FieldInterpretation.real PowerExtension.real A a) ∧
+    (DefinedWithPowers FieldInterpretation.real PowerExtension.real A (.app1 .cosh a) ↔
+      DefinedWithPowers FieldInterpretation.real PowerExtension.real A a) ∧
+    (DefinedWithPowers FieldInterpretation.real PowerExtension.real A (.app1 .arcsinh a) ↔
+      DefinedWithPowers FieldInterpretation.real PowerExtension.real A a) ∧
+    (DefinedWithPowers FieldInterpretation.real PowerExtension.real A (.app1 .arccosh a) ↔
+      DefinedWithPowers FieldInterpretation.real PowerExtension.real A a ∧ 1 ≤ evalWithPowers FieldInterpretation.real PowerExtension.real A a) ∧
+    (DefinedWithPowers FieldInterpretation.real PowerExtension.real A (.app1 .arcsin a) ↔
+      DefinedWithPowers FieldInterpretation.real PowerExtension.real A a ∧
+        -1 ≤ evalWithPowers FieldInterpretation.real PowerExtension.real A a ∧ evalWithPowers FieldInterpretation.real PowerExtension.real A a ≤ 1) ∧
+    (DefinedWithPowers FieldInterpretation.real PowerExtension.real A (.app1 .arccos a) ↔
+      DefinedWithPowers FieldInterpretation.real PowerExtension.real A a ∧
+        -1 ≤ evalWithPowers FieldInterpretation.real PowerExtension.real A a ∧ evalWithPowers FieldInterpretation.real PowerExtension.real A a ≤ 1) ∧
+    (DefinedWithPowers FieldInterpretation.real PowerExtension.real A (.app1 .arctanh a) ↔
+      DefinedWithPowers FieldInterpretation.real PowerExtension.real A a ∧
+        -1 < evalWithPowers FieldInterpretation.real PowerExtension.real A a ∧ evalWithPowers FieldInterpretation.real PowerExtension.real A a < 1) :=
   ⟨Iff.rfl, Iff.rfl, Iff.rfl, and_iff_left trivial, and_iff_left trivial, and_iff_left trivial,
     and_iff_left trivial, Iff.rfl, Iff.rfl, Iff.rfl, Iff.rfl⟩
 
 /-- `csc`, `sec`, `cot`, and `tan` over ℝ. -/
-theorem def_ratios (a : Expr) :
-    (DefinedF Interp.real PowerExt.real A (.app1 .csc a) ↔
-      DefinedF Interp.real PowerExt.real A a ∧
-        Real.sin (evalF Interp.real PowerExt.real A a) ≠ 0) ∧
-    (DefinedF Interp.real PowerExt.real A (.app1 .cot a) ↔
-      DefinedF Interp.real PowerExt.real A a ∧
-        Real.sin (evalF Interp.real PowerExt.real A a) ≠ 0) ∧
-    (DefinedF Interp.real PowerExt.real A (.app1 .sec a) ↔
-      DefinedF Interp.real PowerExt.real A a ∧
-        Real.cos (evalF Interp.real PowerExt.real A a) ≠ 0) ∧
-    (DefinedF Interp.real PowerExt.real A (.app1 .tan a) ↔
-      DefinedF Interp.real PowerExt.real A a ∧
-        Real.cos (evalF Interp.real PowerExt.real A a) ≠ 0) :=
+theorem definedWithPowers_real_trig_ratio_iff (a : Expr) :
+    (DefinedWithPowers FieldInterpretation.real PowerExtension.real A (.app1 .csc a) ↔
+      DefinedWithPowers FieldInterpretation.real PowerExtension.real A a ∧
+        Real.sin (evalWithPowers FieldInterpretation.real PowerExtension.real A a) ≠ 0) ∧
+    (DefinedWithPowers FieldInterpretation.real PowerExtension.real A (.app1 .cot a) ↔
+      DefinedWithPowers FieldInterpretation.real PowerExtension.real A a ∧
+        Real.sin (evalWithPowers FieldInterpretation.real PowerExtension.real A a) ≠ 0) ∧
+    (DefinedWithPowers FieldInterpretation.real PowerExtension.real A (.app1 .sec a) ↔
+      DefinedWithPowers FieldInterpretation.real PowerExtension.real A a ∧
+        Real.cos (evalWithPowers FieldInterpretation.real PowerExtension.real A a) ≠ 0) ∧
+    (DefinedWithPowers FieldInterpretation.real PowerExtension.real A (.app1 .tan a) ↔
+      DefinedWithPowers FieldInterpretation.real PowerExtension.real A a ∧
+        Real.cos (evalWithPowers FieldInterpretation.real PowerExtension.real A a) ≠ 0) :=
   ⟨Iff.rfl, Iff.rfl, Iff.rfl, Iff.rfl⟩
 
-theorem eval_ratios (u : ℝ) :
-    Interp.real.fn .csc u = (Real.sin u)⁻¹ ∧ Interp.real.fn .sec u = (Real.cos u)⁻¹ ∧
-    Interp.real.fn .cot u = Real.cos u * (Real.sin u)⁻¹ ∧
-    Interp.real.tan u = Real.sin u * (Real.cos u)⁻¹ :=
+theorem real_interpretation_trig_ratio_values (u : ℝ) :
+    FieldInterpretation.real.fn .csc u = (Real.sin u)⁻¹ ∧ FieldInterpretation.real.fn .sec u = (Real.cos u)⁻¹ ∧
+    FieldInterpretation.real.fn .cot u = Real.cos u * (Real.sin u)⁻¹ ∧
+    FieldInterpretation.real.tan u = Real.sin u * (Real.cos u)⁻¹ :=
   ⟨one_div _, one_div _, Real.cot_eq_cos_div_sin u, Real.tan_eq_sin_div_cos u⟩
 
-/-- The operations of a rule, for `simp only` after `evalF`. -/
-theorem evals (u : ℝ) :
-    Interp.real.root u 2 = √u ∧ u ^ (-1 : ℝ) = u⁻¹ ∧
-    u ^ (2 : ℝ) = u ^ 2 ∧ Interp.real.exp u = Real.exp u ∧ Interp.real.sin u = Real.sin u ∧
-    Interp.real.cos u = Real.cos u ∧ Interp.real.arctan u = Real.arctan u ∧
-    Interp.real.fn .sinh u = Real.sinh u ∧ Interp.real.fn .cosh u = Real.cosh u ∧
-    Interp.real.fn .arcsinh u = Real.arsinh u ∧ Interp.real.fn .arccosh u = Real.arcosh u ∧
-    Interp.real.fn .arcsin u = Real.arcsin u ∧ Interp.real.fn .arccos u = Real.arccos u ∧
-    Interp.real.fn .arctanh u = Real.artanh u :=
+/-- The operations of a rule, for `simp only` after `evalWithPowers`. -/
+theorem real_interpretation_function_values (u : ℝ) :
+    FieldInterpretation.real.root u 2 = √u ∧ u ^ (-1 : ℝ) = u⁻¹ ∧
+    u ^ (2 : ℝ) = u ^ 2 ∧ FieldInterpretation.real.exp u = Real.exp u ∧ FieldInterpretation.real.sin u = Real.sin u ∧
+    FieldInterpretation.real.cos u = Real.cos u ∧ FieldInterpretation.real.arctan u = Real.arctan u ∧
+    FieldInterpretation.real.fn .sinh u = Real.sinh u ∧ FieldInterpretation.real.fn .cosh u = Real.cosh u ∧
+    FieldInterpretation.real.fn .arcsinh u = Real.arsinh u ∧ FieldInterpretation.real.fn .arccosh u = Real.arcosh u ∧
+    FieldInterpretation.real.fn .arcsin u = Real.arcsin u ∧ FieldInterpretation.real.fn .arccos u = Real.arccos u ∧
+    FieldInterpretation.real.fn .arctanh u = Real.artanh u :=
   ⟨rfl, Real.rpow_neg_one u, Real.rpow_two u, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl,
     rfl⟩
 
-theorem pow_eq (u p : ℝ) : PowerExt.real.pow u p = u ^ p := rfl
+theorem real_extension_pow_eq_rpow (u p : ℝ) : PowerExtension.real.pow u p = u ^ p := rfl
 
 /-- Integer literals. -/
-theorem casts : ((1 : ℤ) : ℝ) = 1 ∧ ((-1 : ℤ) : ℝ) = -1 ∧ ((2 : ℤ) : ℝ) = 2 ∧
+theorem small_int_casts_real : ((1 : ℤ) : ℝ) = 1 ∧ ((-1 : ℤ) : ℝ) = -1 ∧ ((2 : ℤ) : ℝ) = 2 ∧
     ((3 : ℤ) : ℝ) = 3 ∧ ((4 : ℤ) : ℝ) = 4 := by norm_num
 
 /-- `exp (n artanh w) = ((1 + w) / (1 - w)) ^ (n / 2)`. -/
@@ -241,32 +241,32 @@ theorem inv_rpow_add_two {v : ℝ} (hv : 0 < v) (m : ℝ) :
 theorem rpow_mul_inv_rpow {v : ℝ} (hv : 0 < v) (m : ℝ) : v ^ m * v⁻¹ ^ m = 1 := by
   rw [Real.inv_rpow hv.le, mul_inv_cancel₀ (Real.rpow_pos_of_pos hv m).ne']
 
-theorem not_int {e : Expr} (h : CondF Interp.real PowerExt.real A (.nint e)) :
-    ¬ ∃ k : ℤ, evalF Interp.real PowerExt.real A e = k :=
-  fun ⟨k, hk⟩ => h.2 ⟨k, (Interp.real.toInt?_eq _ _).2 hk⟩
+theorem not_exists_int_of_nint_condition {e : Expr} (h : ConditionHoldsWithPowers FieldInterpretation.real PowerExtension.real A (.nint e)) :
+    ¬ ∃ k : ℤ, evalWithPowers FieldInterpretation.real PowerExtension.real A e = k :=
+  fun ⟨k, hk⟩ => h.2 ⟨k, (FieldInterpretation.real.toInt?_eq _ _).2 hk⟩
 
-theorem int {e : Expr} (h : CondF Interp.real PowerExt.real A (.int e)) :
-    ∃ k : ℤ, evalF Interp.real PowerExt.real A e = k :=
-  let ⟨k, hk⟩ := h.2; ⟨k, (Interp.real.toInt?_eq _ _).1 hk⟩
+theorem exists_int_eval_eq_of_condition {e : Expr} (h : ConditionHoldsWithPowers FieldInterpretation.real PowerExtension.real A (.int e)) :
+    ∃ k : ℤ, evalWithPowers FieldInterpretation.real PowerExtension.real A e = k :=
+  let ⟨k, hk⟩ := h.2; ⟨k, (FieldInterpretation.real.toInt?_eq _ _).1 hk⟩
 
 /-- `(c u) ^ p = c ^ p u ^ p`, if `u > 0`, and `p` is an integer or `c > 0`. -/
-theorem mul_base {c u p : ℝ} (h : (∃ k : ℤ, p = k) ∨ 0 < c) (hu : 0 < u) :
+theorem mul_rpow_of_int_or_pos {c u p : ℝ} (h : (∃ k : ℤ, p = k) ∨ 0 < c) (hu : 0 < u) :
     (c * u) ^ p = c ^ p * u ^ p := by
   rcases h with ⟨k, rfl⟩ | h
   · simp only [Real.rpow_intCast, mul_zpow]
   · exact Real.mul_rpow h.le hu.le
 
-theorem defined_of {c p : ℝ} (h : (∃ k : ℤ, p = k) ∨ 0 < c) (hc : c ≠ 0) :
+theorem pos_or_ne_zero_and_int {c p : ℝ} (h : (∃ k : ℤ, p = k) ∨ 0 < c) (hc : c ≠ 0) :
     0 < c ∨ c ≠ 0 ∧ ∃ k : ℤ, p = k := h.symm.imp_right fun h => ⟨hc, h⟩
 
-theorem rpow_ne {c p : ℝ} (h : (∃ k : ℤ, p = k) ∨ 0 < c) (hc : c ≠ 0) : c ^ p ≠ 0 :=
-  PowerAlg.real.ne_zero _ _ (defined_of h hc)
+theorem rpow_ne_zero {c p : ℝ} (h : (∃ k : ℤ, p = k) ∨ 0 < c) (hc : c ≠ 0) : c ^ p ≠ 0 :=
+  PowerAlgebraLaws.real.ne_zero _ _ (pos_or_ne_zero_and_int h hc)
 
 /-- A power with an exponent that is not an integer has a positive base. -/
 theorem pos_of_not_int {u p : ℝ} (h : ¬ ∃ k : ℤ, p = k) (hu : 0 < u ∨ u ≠ 0 ∧ ∃ k : ℤ, p = k) :
     0 < u := hu.resolve_right fun h' => h h'.2
 
-theorem mul_int {c u p : ℝ} (h : ∃ k : ℤ, p = k) : (c * u) ^ p = c ^ p * u ^ p := by
+theorem mul_rpow_of_int_exponent {c u p : ℝ} (h : ∃ k : ℤ, p = k) : (c * u) ^ p = c ^ p * u ^ p := by
   obtain ⟨k, rfl⟩ := h
   simp only [Real.rpow_intCast, mul_zpow]
 
@@ -276,7 +276,7 @@ theorem mul_rpow {u v p : ℝ} (hu : 0 < u ∨ u ≠ 0 ∧ ∃ k : ℤ, p = k)
   have hu₀ : u ≠ 0 := hu.elim (fun h => h.ne') fun h => h.1
   have hv₀ : v ≠ 0 := hv.elim (fun h => h.ne') fun h => h.1
   by_cases h : ∃ k : ℤ, p = k
-  · exact ⟨.inr ⟨mul_ne_zero hu₀ hv₀, h⟩, mul_int h⟩
+  · exact ⟨.inr ⟨mul_ne_zero hu₀ hv₀, h⟩, mul_rpow_of_int_exponent h⟩
   · have h₁ := hu.resolve_right fun h' => h h'.2
     have h₂ := hv.resolve_right fun h' => h h'.2
     exact ⟨.inl (mul_pos h₁ h₂), Real.mul_rpow h₁.le h₂.le⟩
@@ -285,21 +285,21 @@ theorem sqrt_rpow {u : ℝ} (hu : 0 < u) (p : ℝ) : √u ^ (2 * p + 1) = u ^ p 
   rw [Real.rpow_add (Real.sqrt_pos.2 hu), Real.rpow_one, Real.rpow_mul (Real.sqrt_nonneg u),
     Real.rpow_two, Real.sq_sqrt hu.le]
 
-theorem below {c r v : ℝ} (hc : c ≠ 0) (h : ∀ᶠ w in 𝓝 v, c * w ≤ r) : c * v < r := by
+theorem const_mul_lt_of_eventually_le {c r v : ℝ} (hc : c ≠ 0) (h : ∀ᶠ w in 𝓝 v, c * w ≤ r) : c * v < r := by
   have h₁ : ∀ᶠ z in 𝓝 (c * v), z ≤ r := by
     rw [← show (𝓝 v).map (c * ·) = 𝓝 (c * v) from (Homeomorph.mulLeft₀ c hc).map_nhds_eq v]
     exact h
   have h₂ : c * v ∈ interior (Set.Iic r) := mem_interior_iff_mem_nhds.2 h₁
   rwa [interior_Iic] at h₂
 
-theorem above {c r v : ℝ} (hc : c ≠ 0) (h : ∀ᶠ w in 𝓝 v, r ≤ c * w) : r < c * v := by
+theorem lt_const_mul_of_eventually_le {c r v : ℝ} (hc : c ≠ 0) (h : ∀ᶠ w in 𝓝 v, r ≤ c * w) : r < c * v := by
   have h₁ : ∀ᶠ z in 𝓝 (c * v), r ≤ z := by
     rw [← show (𝓝 v).map (c * ·) = 𝓝 (c * v) from (Homeomorph.mulLeft₀ c hc).map_nhds_eq v]
     exact h
   have h₂ : c * v ∈ interior (Set.Ici r) := mem_interior_iff_mem_nhds.2 h₁
   rwa [interior_Ici] at h₂
 
-theorem half_not_int {p : ℝ} (h : ∃ k : ℤ, p + 2⁻¹ = k) : ¬ ∃ k : ℤ, p = k := by
+theorem not_int_of_add_half_int {p : ℝ} (h : ∃ k : ℤ, p + 2⁻¹ = k) : ¬ ∃ k : ℤ, p = k := by
   rintro ⟨j, rfl⟩
   obtain ⟨k, h⟩ := h
   have : 2 * j + 1 = 2 * k := by
@@ -308,7 +308,7 @@ theorem half_not_int {p : ℝ} (h : ∃ k : ℤ, p + 2⁻¹ = k) : ¬ ∃ k : �
   omega
 
 /-- `x ^ (2 (p + 1)) = (x²) ^ p x |x|`, if `2 (p + 1)` is an integer and `p` is not. -/
-theorem rpow_odd {x p : ℝ} (hx : x ≠ 0) (h : ∃ k : ℤ, 2 * (p + 1) = k) (hp : ¬ ∃ k : ℤ, p = k) :
+theorem rpow_two_mul_succ_eq_sq_rpow_mul_abs {x p : ℝ} (hx : x ≠ 0) (h : ∃ k : ℤ, 2 * (p + 1) = k) (hp : ¬ ∃ k : ℤ, p = k) :
     x ^ (2 * (p + 1)) = (x ^ 2) ^ p * (x * |x|) := by
   obtain ⟨k, h⟩ := h
   have hk : Odd k := by
@@ -331,7 +331,7 @@ theorem rpow_odd {x p : ℝ} (hx : x ≠ 0) (h : ∃ k : ℤ, 2 * (p + 1) = k) (
 theorem rpow_quarter {u : ℝ} (hu : 0 < u) : (u ^ (4⁻¹ : ℝ)) ^ (4 : ℝ) = u := by
   rw [← Real.rpow_mul hu.le]; norm_num
 
-theorem hasStrictDerivAt_quarter {f : ℝ → ℝ} {f' v : ℝ} (hf : HasStrictDerivAt f f' v)
+theorem hasStrictDerivAt_rpow_quarter {f : ℝ → ℝ} {f' v : ℝ} (hf : HasStrictDerivAt f f' v)
     (hv : 0 < f v) :
     HasStrictDerivAt (fun w => f w ^ (4⁻¹ : ℝ)) (f' * (f v ^ (4⁻¹ : ℝ) * (4 * f v)⁻¹)) v := by
   refine ((Real.hasStrictDerivAt_rpow_const_of_ne hv.ne' _).comp v hf).congr_deriv ?_

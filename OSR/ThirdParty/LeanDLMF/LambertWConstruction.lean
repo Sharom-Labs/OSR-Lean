@@ -217,7 +217,7 @@ lemma tendsto_of_unique_mul_exp_root {l : Filter ℂ} {f : ℂ → ℂ} {C : Set
     exact hcl2.neBot.ne hbot
 
 /-- Sets defined by a closed condition on `w + log w` over the slit plane are closed. -/
-lemma isClosed_setOf_mem_slitPlane_imp {P : Set ℂ} (hP : IsClosed P) :
+lemma is_closed_setOf_mem_slitPlane_imp {P : Set ℂ} (hP : IsClosed P) :
     IsClosed {w : ℂ | w ∈ slitPlane → lambertLogMap w ∈ P} := by
   have hcont : ContinuousOn lambertLogMap slitPlane :=
     continuousOn_id.add fun w hw => (continuousAt_clog hw).continuousWithinAt
@@ -270,7 +270,7 @@ lemma continuousAt_lambertBranchValue_zero_ofReal {x : ℝ} (hx : -Real.exp (-1)
     (hx0 : x ≤ 0) : ContinuousAt (lambertBranchValue 0) x := by
   set C : Set ℂ := {w | -1 ≤ w.re} ∩ {w | w ∈ slitPlane → lambertLogMap w ∈ {ζ | |ζ.im| ≤ π}}
   have hC : IsClosed C := (isClosed_le continuous_const Complex.continuous_re).inter
-    (isClosed_setOf_mem_slitPlane_imp
+    (is_closed_setOf_mem_slitPlane_imp
       (isClosed_le (continuous_abs.comp Complex.continuous_im) continuous_const))
   refine tendsto_of_unique_mul_exp_root hC (R := Real.exp 1 * (‖(x : ℂ)‖ + 1)) le_rfl ?_ ?_
   · filter_upwards [Metric.ball_mem_nhds (x : ℂ) one_pos] with z hz
@@ -311,7 +311,7 @@ lemma continuousAt_lambertBranchValue_zero_ofReal {x : ℝ} (hx : -Real.exp (-1)
       · rw [(lambertBranchValue_zero_ofReal hx hx0').1, hw]
         obtain ⟨hu1, hu2⟩ := lambertRealUpper_spec hx
         congr 1
-        exact strictMonoOn_mul_exp_Ici.injOn (mem_Ici.mpr hw1) (mem_Ici.mpr hu1)
+        exact strict_mono_on_mul_exp_Ici.injOn (mem_Ici.mpr hw1) (mem_Ici.mpr hu1)
           (hwx'.trans hu2.symm)
       · subst hx0'
         rw [hw]; simp [lambertBranchValue]

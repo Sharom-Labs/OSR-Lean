@@ -19,6 +19,7 @@ import implied  # noqa: E402
 import layout  # noqa: E402
 import rubi_readings  # noqa: E402
 import scratch  # noqa: E402
+import rule_names  # noqa: E402
 import state_rubi_rules  # noqa: E402
 import statement_content  # noqa: E402
 import status_inventory  # noqa: E402
@@ -39,7 +40,7 @@ def om(symbol: str, *args) -> dict:
 class ExtraConditions(unittest.TestCase):
     def extra(self, base: list, variant: list, marker: str = "strengthened: x") -> str:
         rules = [{"id": "r1", "legacy_id": "l", "conditions": base, "findings": []},
-                 {"id": "r1_more", "legacy_id": "l", "conditions": variant, "findings": [marker]}]
+                 {"id": "r1More", "legacy_id": "l", "conditions": variant, "findings": [marker]}]
         return extra_conditions.extra_text(rules[1], {r["id"]: r for r in rules}, "R")
 
     def own(self, domain: str, *findings: str) -> str:
@@ -126,7 +127,7 @@ class AnyRoot(unittest.TestCase):
         legacy = f"{self.SECTION}{number}"
         self.assertIn(rubi_readings.key(legacy), rubi_readings.ANY_ROOT)
         where, n = legacy.split(":", 1)[1].rsplit(":", 1)
-        return state_rubi_rules.translate_rule(rules[(where, int(n))][1:], legacy, f"integration.rubi_1_1_3_1_r{n}")["conditions"]
+        return state_rubi_rules.translate_rule(rules[(where, int(n))][1:], legacy, f"integration.rubi01_01_03_01Rule{int(n) - 41:03}OneOverQuarticBinomialExpansion")["conditions"]
 
     def test_the_square_of_the_quotient_is_a_condition_and_its_sign_is_none(self):
         kinds = [c[0] for c in self.conditions(54)]
@@ -145,19 +146,19 @@ class AnyRoot(unittest.TestCase):
     def test_the_other_factor_is_a_function(self):
         """`Fx` stands for any factor of the integrand, so it must not be a constant."""
         legacy = "rubi:1 Algebraic functions/1.4 Miscellaneous/1.4.1 Algebraic function simplification:87"
-        rule = self.translate(legacy, "integration.rubi_1_4_1_r87")
+        rule = self.translate(legacy, "integration.rubi01_04_01Rule031PowerOfXPowerSumTimesFunctionRewriting")
         self.assertIn(("fn", "Fx", [("var", "x")]), rule["body"])
         self.assertNotIn("Fx", rule["independent"])
 
     def test_piecewise_linear_is_a_condition_for_each_function(self):
         legacy = "rubi:9 Miscellaneous/9.2 Piecewise linear functions:12"
-        tests = [c for c in self.translate(legacy, "integration.rubi_9_2_piec_r12")["conditions"]
+        tests = [c for c in self.translate(legacy, "integration.rubi09_02Rule012TwoFunctionPowersReduction")["conditions"]
                  if c[0] == "pred" and c[1] == "osr1#piecewiseLinear"]
         self.assertEqual([len(c[3]) for c in tests], [1, 1])
 
     def test_the_cut_of_a_logarithm_with_a_constant_factor(self):
         legacy = "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n:34"
-        rule = self.translate(legacy, "integration.rubi_1_1_1_2_r34")
+        rule = self.translate(legacy, "integration.rubi01_01_01_02Rule035OneOverProductOfLinearAndCubeRootOfLinearSubstitution")
         factor = ("fn", "k", [("var", "a"), ("var", "b")])
         self.assertEqual([(c[1], c[2]) for c in rule["off_cut_complex"]], [("mul", factor)])
         self.assertIn(("ne", factor, ("int", 0)), rule["conditions"])
@@ -251,8 +252,8 @@ class ProvedAsWritten(unittest.TestCase):
         # The exporter writes this symbol only where Lean proves that no interval is left out.
         thin = {"conditions": [{"cd": "osr1", "name": "off_cut_real_thin"}]}
         self.assertEqual(status_inventory.on_part_of_domain(thin, "p"), "p")
-        part, variant = {"id": "r1", "R": "pd"}, {"id": "r1_nondegenerate", "R": "p"}
-        extra = {("r1_nondegenerate", "R"): "a ≠ 0"}
+        part, variant = {"id": "r1", "R": "pd"}, {"id": "r1Nondegenerate", "R": "p"}
+        extra = {("r1Nondegenerate", "R"): "a ≠ 0"}
         self.assertTrue(status_inventory.variant_only([part, variant], extra, "R"))
         self.assertFalse(status_inventory.variant_only([part, variant], {}, "R"))
         self.assertFalse(status_inventory.variant_only([variant], extra, "R"))
@@ -269,9 +270,9 @@ class ProvedAsWritten(unittest.TestCase):
 
     def test_not_examined_and_proved_stops_check_mine(self):
         ranges = ["# id", "r1\tadded\tNeQ[a, 0]\thas no value\tnot examined\tx", "r1\t*\t-\t-\tsufficient\t"]
-        rows = ["r1\t1.1\tM\tP\tr1\tr1_fractional_real r1_v2fractional_complex r1_counterexample_complex"]
-        self.assertEqual(check_mine.not_examined(ranges, rows, {"r1_fractional_real", "r1_counterexample_complex"}), [])
-        self.assertEqual(check_mine.not_examined(ranges, rows, {"r1_v2fractional_complex"}),
+        rows = ["r1\t1.1\tM\tP\tr1\tr1_holds_real r1_holds_complex r1_not_holds_complex"]
+        self.assertEqual(check_mine.not_examined(ranges, rows, {"r1_holds_real", "r1_not_holds_complex", "r1_holds_complex_integer_exponents"}), [])
+        self.assertEqual(check_mine.not_examined(ranges, rows, {"r1_holds_complex"}),
                          [("r1", "ℂ", "NeQ[a, 0]")])
 
 
@@ -297,12 +298,12 @@ class Layout(unittest.TestCase):
         placements = layout.read(layout.FIXTURE)
         self.assertTrue(placements)
         for p in placements.values():
-            self.assertTrue(p.proofs_module.startswith("OSR.Rubi.C"))
+            self.assertTrue(p.proofs_module.startswith("OSR.Rubi.Chapter"))
             self.assertTrue(p.path.endswith(".lean"))
             self.assertTrue(all(t.startswith(p.rule_declaration + "_") for t in p.theorems))
         modules = {}
         for p in placements.values():
-            base = p.rule_declaration.removesuffix("_nondegenerate").removesuffix("_corrected")
+            base = rule_names.rule_number(p.rule_declaration)
             modules.setdefault(p.proofs_module, set()).add(base)
         # 25 rules per module; a rule with several records counts once
         self.assertTrue(all(len(v) <= layout.CHUNK for v in modules.values()))
@@ -318,17 +319,17 @@ def pr(n, who, unit, day):
 
 
 class Claims(unittest.TestCase):
-    unit = "C1.S1_1_1_2.Proofs2"
+    unit = "Chapter01.Section01_01_01_02.ProofsRules030To051"
 
     def test_first_come(self):
         out, actions = claims.sync({}, [issue(2, "bob", f"Claim {self.unit}", 2),
-                                        issue(1, "ann", f"Claim OSR/Rubi/C1/S1_1_1_2/Proofs2.lean", 1)],
+                                        issue(1, "ann", f"Claim OSR/Rubi/Chapter01/Section01_01_01_02/ProofsRules030To051.lean", 1)],
                                    [], D(2027, 1, 2), set(), None)
         self.assertEqual(out[self.unit].handle, "ann")
         self.assertTrue(any(a.startswith("refuse #2") for a in actions))
 
     def test_limit_for_newcomers(self):
-        issues = [issue(1, "ann", "Claim C1.S1_1_1_2.Proofs1", 1), issue(2, "ann", f"Claim {self.unit}", 1)]
+        issues = [issue(1, "ann", "Claim Chapter01.Section01_01_01_02.ProofsRules001To029", 1), issue(2, "ann", f"Claim {self.unit}", 1)]
         out, _ = claims.sync({}, issues, [], D(2027, 1, 1), set(), None)
         self.assertEqual(len(out), 1)
         out, _ = claims.sync({}, issues, [], D(2027, 1, 1), {"ann"}, None)
@@ -358,31 +359,31 @@ class Claims(unittest.TestCase):
 
     def test_scope(self):
         held = {self.unit: claims.Claim(self.unit, "ann", D(2027, 1, 1))}
-        ok = [("M", "OSR/Rubi/C1/S1_1_1_2/Proofs2.lean"), ("A", "OSR/Rubi/C1/S1_1_1_2/Lemmas/Scaling.lean"),
+        ok = [("M", "OSR/Rubi/Chapter01/Section01_01_01_02/ProofsRules030To051.lean"), ("A", "OSR/Rubi/Chapter01/Section01_01_01_02/Lemmas/Scaling.lean"),
               ("A", "OSR/Toolkit/PowerSums.lean")]
         self.assertEqual(claims.scope("ann", ok, held), [])
-        bad = [("M", "OSR/Rubi/C1/S1_1_1_2/Proofs1.lean"), ("M", "OSR/Rubi/C1/S1_1_1_2/Stated.lean"),
-               ("M", "OSR/Rubi/C1/S1_1_1_2/Lemmas.lean"), ("M", "justfile"),
-               ("A", "OSR/Rubi/C1/S1_1_1_3/Lemmas/Other.lean"), ("M", "OSR/Toolkit/Existing.lean")]
+        bad = [("M", "OSR/Rubi/Chapter01/Section01_01_01_02/ProofsRules001To029.lean"), ("M", "OSR/Rubi/Chapter01/Section01_01_01_02/Stated.lean"),
+               ("M", "OSR/Rubi/Chapter01/Section01_01_01_02/Lemmas.lean"), ("M", "justfile"),
+               ("A", "OSR/Rubi/Chapter01/Section01_01_01_03/Lemmas/Other.lean"), ("M", "OSR/Toolkit/Existing.lean")]
         self.assertEqual(len(claims.scope("ann", bad, held)), len(bad))
         self.assertEqual(len(claims.scope("bob", ok[:1], held)), 1)
 
 
     def test_split_unit_names(self):
-        self.assertEqual(claims.find_units("Claim C1.S1_1_1_3.Proofs5_2"), ["C1.S1_1_1_3.Proofs5_2"])
-        self.assertEqual(claims.find_units("OSR/Rubi/C7/S7_3_3List/Proofs.lean"), ["C7.S7_3_3List.Proofs"])
+        self.assertEqual(claims.find_units("Claim Chapter01.Section01_01_01_03.ProofsRules061To066InClosedFormPart2"), ["Chapter01.Section01_01_01_03.ProofsRules061To066InClosedFormPart2"])
+        self.assertEqual(claims.find_units("OSR/Rubi/Chapter07/Section07_03_03Version4_16/ProofsRule003.lean"), ["Chapter07.Section07_03_03Version4_16.ProofsRule003"])
 
     def test_new_variants(self):
         head = "\t".join(layout.COLUMNS) + "\n"
-        rest = "1.1.1.2\tOSR.Rubi.C1.S1_1_1_2.Stated\tOSR.Rubi.C1.S1_1_1_2.Proofs2"
+        rest = "1.1.1.2\tOSR.Rubi.Chapter01.Section01_01_01_02.Stated\tOSR.Rubi.Chapter01.Section01_01_01_02.ProofsRules030To051"
 
         def row(rid, decl):
-            decl = "OSR.Rubi.S1_1_1_2." + decl
-            return f"{rid}\t{rest}\t{decl}\t{decl}_real {decl}_complex\n"
-        parent, last = row("integration.x_r5", "rule5"), row("integration.x_r6", "rule6")
-        variant = row("integration.x_r5_nondegenerate", "rule5_nondegenerate")
+            decl = "OSR.Rubi." + decl
+            return f"{rid}\t{rest}\t{decl}\t{decl}_holds_real {decl}_holds_complex\n"
+        parent, last = row("integration.rubi01Rule005XSubstitution", "rubi01Rule005XSubstitution"), row("integration.rubi01Rule006X", "rubi01Rule006X")
+        variant = row("integration.rubi01Rule005XSubstitutionNondegenerate", "rubi01Rule005XSubstitutionNondegenerate")
         base = head + parent + last
-        note = "integration.x_r5_nondegenerate\tstrengthened: b is not zero.\n"
+        note = "integration.rubi01Rule005XSubstitutionNondegenerate\tstrengthened: b is not zero.\n"
         held = {self.unit: claims.Claim(self.unit, "ann", D(2027, 1, 1))}
         rows, notes = claims.LAYOUT_PATH, claims.NOTES_PATH
 
@@ -393,9 +394,9 @@ class Claims(unittest.TestCase):
         self.assertTrue(problems(head + parent + variant + last, note, who="bob"))
         self.assertTrue(problems(head + variant + last, note))                      # parent removed
         self.assertTrue(problems(head + last + parent + variant, note))             # rows moved
-        self.assertTrue(problems(base + row("integration.x_r7", "rule7")))          # not a variant
-        self.assertTrue(problems(base + variant.replace("Proofs2", "Proofs3")))     # other module
-        self.assertTrue(problems(base + variant.replace("rule5_nondegenerate_real", "rule6_real")))
+        self.assertTrue(problems(base + row("integration.rubi01Rule007X", "rubi01Rule007X")))          # not a variant
+        self.assertTrue(problems(base + variant.replace("ProofsRules030To051", "ProofsRules001To029")))     # other module
+        self.assertTrue(problems(base + variant.replace("Nondegenerate_holds_real", "_holds_real")))
         self.assertTrue(problems(base, note))                                       # note without row
         self.assertTrue(problems(base + variant, "=9\tshared\n"))
         self.assertTrue(claims.scope("ann", [("M", rows)], held))                   # texts not given
@@ -406,7 +407,7 @@ class Scratch(unittest.TestCase):
         p = next(iter(layout.read(layout.FIXTURE).values()))
         name, text = scratch.render(p, "real", "fractional")
         self.assertIn(f"theorem {name} : ", text)
-        self.assertIn(".HoldsF .real", text)
+        self.assertIn(".HoldsForAllExponents .real", text)
         self.assertNotIn("sorry", text)
         self.assertIn(f"public import {p.stated_module}", text)
 
@@ -433,17 +434,17 @@ class CheckMine(unittest.TestCase):
         self.assertEqual(check_mine.rechecked(self.imports, self.old, [])[0], 0)
 
     def test_links_between_sections(self):
-        a, b = "OSR.Rubi.C1.S1_1_1_2", "OSR.Rubi.C1.S1_1_1_3"
+        a, b = "OSR.Rubi.Chapter01.Section01_01_01_02", "OSR.Rubi.Chapter01.Section01_01_01_03"
         imports = {f"{a}.Proofs2": [f"{a}.Stated", f"{b}.Lemmas", f"{b}.RuleLemmas", "OSR.Rubi.Stated.Common"],
-                   f"{a}.Proofs3": [f"{b}.Proofs5_2"], "OSR.Toolkit.Sine": [f"{a}.Stated2"],
-                   f"{a}.Lemmas": [f"{a}.Stated"], "OSR.Rubi.C1.NoInstance": [f"{a}.Stated"],
+                   f"{a}.Proofs3": [f"{b}.ProofsRules061To066InClosedFormPart2"], "OSR.Toolkit.Sine": [f"{a}.Stated2"],
+                   f"{a}.Lemmas": [f"{a}.Stated"], "OSR.Rubi.Chapter01.NoInstance": [f"{a}.Stated"],
                    "OSRTest.Witnesses.Sine": [f"{a}.Proofs2"]}
         self.assertEqual(check_mine.section_links(imports),
-                         {(f"{a}.Proofs2", f"{b}.RuleLemmas"), (f"{a}.Proofs3", f"{b}.Proofs5_2"),
+                         {(f"{a}.Proofs2", f"{b}.RuleLemmas"), (f"{a}.Proofs3", f"{b}.ProofsRules061To066InClosedFormPart2"),
                           ("OSR.Toolkit.Sine", f"{a}.Stated2")})
 
     def test_proofs_that_the_export_does_not_find(self):
-        sec = "OSR.Rubi.C8.S8_9"
+        sec = "OSR.Rubi.Chapter08.Section08_09"
         row = f"r14\t8.9\t{sec}.Stated\t{sec}.Proofs8\tOSR.R.rule14\tOSR.R.rule14_real OSR.R.rule14_complex"
         old = check_mine.theorems("namespace OSR.R\n\ntheorem rule14_real : x\n-- theorem rule14_complex\n")
         new = check_mine.theorems("namespace OSR.R\n@[simp] theorem rule14_complex :\n    x\nend OSR.R\n"
@@ -464,14 +465,14 @@ class CheckMine(unittest.TestCase):
 
     def test_row_without_its_theorems(self):
         rows = ["# id", "id\tsection\tstated_module\tproofs_module\trule_declaration\ttheorems",
-                *("\t".join((i, "1.1", "S", "P", i, f"{i}_real {i}_complex {i}_fractional_real {i}_counterexample_complex"))
+                *("\t".join((i, "1.1", "S", "P", i, f"{i}_holds_real_integer_exponents {i}_holds_complex {i}_holds_real {i}_not_holds_complex"))
                   for i in ("a", "b", "c", "never"))]
         old = set(rows)
-        before = {"a_real", "a_complex", "b_real", "b_complex", "c_complex"}
+        before = {"a_holds_real_integer_exponents", "a_holds_complex", "b_holds_real_integer_exponents", "b_holds_complex", "c_holds_complex"}
         lost = check_mine.no_longer_proved
         self.assertEqual(lost(rows, old, before, before), [])
         # b lost both, a has another theorem over ℝ, and c is refuted now over ℂ.
-        now = {"a_fractional_real", "a_complex", "c_counterexample_complex"}
+        now = {"a_holds_real", "a_holds_complex", "c_not_holds_complex"}
         self.assertEqual(lost(rows, old, now, before), [("b", "ℝ"), ("b", "ℂ")])
         # A variant that is removed with its row is no error.
         self.assertEqual(lost([r for r in rows if not r.startswith("b\t")], old, now, before), [])
@@ -493,7 +494,7 @@ class CheckMine(unittest.TestCase):
                           ("opens.lean", 2, "OSR.Rubi.S1.a_real"), ("same.lean", 2, "OSR.Rubi.S2.b_real")])
 
     def test_declared_names(self):
-        text = ("namespace OSR.R.S1\ndef rule1 : CRule where\n  id := \"a\"\n\ndef b_nondegenerate : CRule := { b with\n"
+        text = ("namespace OSR.R.S1\ndef rule1 : CalculusRule where\n  id := \"a\"\n\ndef b_nondegenerate : CalculusRule := { b with\n"
                 "  id := \"b\" }\n\ntheorem rule1_real : x := y\ndef c := 1\n")
         self.assertEqual(check_mine.declared(text), {f"OSR.R.S1.{n}" for n in ("rule1", "b_nondegenerate", "rule1_real")})
 
@@ -507,8 +508,8 @@ class CheckMine(unittest.TestCase):
         self.assertEqual(check_mine.declared_twice({"one": one, "two": two}, set()), [])
 
     def test_parameters_that_a_new_condition_excludes(self):
-        def rule(conditions, result='(.pow (.var "c") (.int (-1)))', name="rule1", key="rubi_1_r1"):
-            return (f'def {name} : CRule where\n  id := "integration.{key}"; legacyId := none\n  shape := .antideriv\n'
+        def rule(conditions, result='(.pow (.var "c") (.int (-1)))', name="rule1", key="rubi01Rule001X"):
+            return (f'def {name} : CalculusRule where\n  id := "integration.{key}"; legacyId := none\n  shape := .antideriv\n'
                     f'  body := (.pow (.var "x") (.var "m"))\n  result := {result}\n  conditions := [{conditions}]\n')
 
         def lost(old, new, plain=frozenset()):
@@ -524,20 +525,20 @@ class CheckMine(unittest.TestCase):
         self.assertEqual(len(lost(rule(equation, '(.var "c")'), rule(f"{equation}, {e}", '(.var "c")'))), 1)
         b = '.ne (.var "b") (.int 0)'
         self.assertEqual(lost(rule(c, '(.var "b")'), rule(f"{c}, {b}", '(.var "b")')),
-                         [("rubi_1_r1", [[".ne", [".var", '"b"'], [".int", "0"]]])])
+                         [("rubi01Rule001X", [[".ne", [".var", '"b"'], [".int", "0"]]])])
         # A variant may cover what the rule itself leaves out.
-        variant = rule(c, '(.var "b")', "rule1_zero", "rubi_1_r1_zero")
+        variant = rule(c, '(.var "b")', "rule1_zero", "rubi01Rule001XZero")
         self.assertEqual(lost(rule(c, '(.var "b")'), rule(f"{c}, {b}", '(.var "b")') + "\n" + variant), [])
         # 0 ^ m has a value only in a statement with integer powers.
         power = '(.pow (.var "b") (.var "m"))'
         integer = f'.int (.var "m"), {c}'
         self.assertEqual(lost(rule(integer, power), rule(f"{integer}, {b}", power)), [])
-        self.assertEqual(len(lost(rule(integer, power), rule(f"{integer}, {b}", power), {"rubi_1_r1"})), 1)
+        self.assertEqual(len(lost(rule(integer, power), rule(f"{integer}, {b}", power), {"rubi01Rule001X"})), 1)
 
     def test_variants_of_a_changed_rule(self):
         rows = ["# x", *("\t".join((i, "1", "Stated", m, f"OSR.R.{d}", f"OSR.R.{d}_real"))
-                         for i, m, d in (("r1", "P1", "a"), ("r1_nondegenerate", "P2", "a_n"), ("r1_x_y", "P3", "a_xy"),
-                                         ("r12", "P4", "b"), ("r12_off_cut", "P5", "b_o"), ("r1_open", "P6", "a_o")))]
+                         for i, m, d in (("r1", "P1", "a"), ("r1Nondegenerate", "P2", "a_n"), ("r1XY", "P3", "a_xy"),
+                                         ("r12", "P4", "b"), ("r12OffCut", "P5", "b_o"), ("r1Open", "P6", "a_o")))]
         proved = {f"P{k}": {f"OSR.R.{d}_real"} for k, d in enumerate(("a", "a_n", "a_xy", "b", "b_o"), 1)} | {"P6": set()}
         self.assertEqual(check_mine.variant_modules(rows, {"OSR.R.a"}, proved), {"P2", "P3"})
         self.assertEqual(check_mine.variant_modules(rows, {"OSR.R.a_n"}, proved), set())
@@ -546,7 +547,7 @@ class CheckMine(unittest.TestCase):
         imports = {"S1.Stated": [], "S1.Proofs1": ["S1.Stated"], "S2.Proofs1": ["S1.Proofs1"], "S1.Proofs2": ["S1.Stated"],
                    "S3.Proofs1": []}
         texts = {
-            "S1.Stated": "namespace OSR.R.S1\ndef rule1 : CRule where\n  id := \"a\"\n",
+            "S1.Stated": "namespace OSR.R.S1\ndef rule1 : CalculusRule where\n  id := \"a\"\n",
             "S1.Proofs1": "namespace OSR.R.S1\ntheorem rule1_real : x rule1 := y\n",
             # In another section's file, through another module; a longer name; not imported.
             "S2.Proofs1": "namespace OSR.R.S2\ntheorem old : x S1.rule1 := y\n",
@@ -572,9 +573,9 @@ class CheckMine(unittest.TestCase):
         self.assertEqual(len(check_mine.THEOREM.findall(text)), 3)
 
     def test_changed_rules_without_an_instance(self):
-        stated = ("namespace OSR.Rubi.S1\n\n/-- A. -/\ndef rule1 : CRule where\n  id := \"a\"\n\ndef rule2 : CRule where\n"
-                  "  id := \"b\"\n\ndef rule3 : CRule where\n  id := \"c\"\n\nend OSR.Rubi.S1\n")
-        new = stated.replace('"b"', '"x"').replace('def rule3 : CRule where\n  id := "c"\n\n', "")
+        stated = ("namespace OSR.Rubi.S1\n\n/-- A. -/\ndef rule1 : CalculusRule where\n  id := \"a\"\n\ndef rule2 : CalculusRule where\n"
+                  "  id := \"b\"\n\ndef rule3 : CalculusRule where\n  id := \"c\"\n\nend OSR.Rubi.S1\n")
+        new = stated.replace('"b"', '"x"').replace('def rule3 : CalculusRule where\n  id := "c"\n\n', "")
         changed = check_mine.changed_rules(stated, new)
         self.assertEqual(changed, {"OSR.Rubi.S1.rule2", "OSR.Rubi.S1.rule3"})
         proofs = {"A": "namespace OSR.Rubi.S1\ntheorem rule2_no_real_instance : x\nend OSR.Rubi.S1\n",

@@ -13,29 +13,29 @@ namespace OSR.Toolkit
 
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
-theorem Laws.shared_two (L : Laws I P) {cs : List Cond} {F G H K : Expr}
-    (h : ∀ env : String → 𝕜, Conds I P env cs → ∀ t : 𝕜,
-      (∀ᶠ v in 𝓝 t, Dom I P (Function.update env "x" v) F) → ∃ (W φ : 𝕜 → 𝕜) (W' : 𝕜),
-        (∀ v y z : 𝕜, val I P (Function.update (fun k => if k = "I1" then y else if k = "I2" then z else env k) "x" v) G =
+theorem InterpretationLaws.shared_integral_reduction_holds_of_linear_result (L : InterpretationLaws I P) {cs : List Condition} {F G H K : Expr}
+    (h : ∀ env : String → 𝕜, AllConditionsHold I P env cs → ∀ t : 𝕜,
+      (∀ᶠ v in 𝓝 t, TermIsDefined I P (Function.update env "x" v) F) → ∃ (W φ : 𝕜 → 𝕜) (W' : 𝕜),
+        (∀ v y z : 𝕜, exprValue I P (Function.update (fun k => if k = "I1" then y else if k = "I2" then z else env k) "x" v) G =
           W v * y + φ v * z) ∧
         HasDerivAt W W' t ∧ HasDerivAt φ 0 t ∧
-        (∀ y z : 𝕜, Dom I P (Function.update (fun k => if k = "I1" then y else if k = "I2" then z else env k) "x" t) H) ∧
-        (∀ y z : 𝕜, Dom I P (Function.update (fun k => if k = "I1" then y else if k = "I2" then z else env k) "x" t) K) ∧
-        (∀ y z : 𝕜, Dom I P (Function.update (fun k => if k = "I1" then y else if k = "I2" then z else env k) "x" t) G) ∧
-        (∀ y z : 𝕜, W t * val I P (Function.update (fun k => if k = "I1" then y else if k = "I2" then z else env k) "x" t) H =
-          val I P (Function.update env "x" t) F) ∧
+        (∀ y z : 𝕜, TermIsDefined I P (Function.update (fun k => if k = "I1" then y else if k = "I2" then z else env k) "x" t) H) ∧
+        (∀ y z : 𝕜, TermIsDefined I P (Function.update (fun k => if k = "I1" then y else if k = "I2" then z else env k) "x" t) K) ∧
+        (∀ y z : 𝕜, TermIsDefined I P (Function.update (fun k => if k = "I1" then y else if k = "I2" then z else env k) "x" t) G) ∧
+        (∀ y z : 𝕜, W t * exprValue I P (Function.update (fun k => if k = "I1" then y else if k = "I2" then z else env k) "x" t) H =
+          exprValue I P (Function.update env "x" t) F) ∧
         ∀ y z : 𝕜, W' * y + φ t *
-          val I P (Function.update (fun k => if k = "I1" then y else if k = "I2" then z else env k) "x" t) K = 0) :
-    AntiderivSharedHoldsF I P "x" cs F G [("I1", H), ("I2", K)] := by
+          exprValue I P (Function.update (fun k => if k = "I1" then y else if k = "I2" then z else env k) "x" t) K = 0) :
+    SharedIntegralReductionHoldsForAllExponents I P "x" cs F G [("I1", H), ("I2", K)] := by
   intro env hc t hF Φ hΦ
-  have hF' : ∀ᶠ v in 𝓝 t, Dom I P (Function.update env "x" v) F := hF.mono fun v hv => (L.read _ _).2.1 hv
-  have hN := hF'.eventually_nhds.mono fun v hv => h env (L.conds hc) v hv
-  have hen : ∀ v, recEnv env ["I1", "I2"] Φ "x" v =
+  have hF' : ∀ᶠ v in 𝓝 t, TermIsDefined I P (Function.update env "x" v) F := hF.mono fun v hv => (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 hv
+  have hN := hF'.eventually_nhds.mono fun v hv => h env (L.allConditionsHold_of_conditions hc) v hv
+  have hen : ∀ v, assignmentWithIntegralValues env ["I1", "I2"] Φ "x" v =
       Function.update (fun k => if k = "I1" then Φ "I1" v else if k = "I2" then Φ "I2" v else env k) "x" v := by
     intro v
-    unfold recEnv
+    unfold assignmentWithIntegralValues
     congr 1
     funext k
     by_cases k1 : k = "I1"
@@ -46,18 +46,18 @@ theorem Laws.shared_two (L : Laws I P) {cs : List Cond} {F G H K : Expr}
   have h1 := hΦ _ (List.mem_cons_self ..)
   have h2 := hΦ _ (List.mem_cons_of_mem _ (List.mem_cons_self ..))
   simp only [List.map_cons, List.map_nil, hen] at h1 h2 ⊢
-  rw [(L.read _ _).1] at h1 h2
+  rw [(L.evalWithPowers_eq_exprValue_and_defined_iff _ _).1] at h1 h2
   refine ⟨fun i hi => ?_, hN.mono fun v hv => ?_, ?_⟩
   · simp only [List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with rfl | rfl
-    · exact hN.mono fun v ⟨_, _, _, _, _, _, hH, _⟩ => (L.read _ _).2.2 (hH _ _)
-    · exact hN.mono fun v ⟨_, _, _, _, _, _, _, hK, _⟩ => (L.read _ _).2.2 (hK _ _)
+    · exact hN.mono fun v ⟨_, _, _, _, _, _, hH, _⟩ => (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.2 (hH _ _)
+    · exact hN.mono fun v ⟨_, _, _, _, _, _, _, hK, _⟩ => (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.2 (hK _ _)
   · obtain ⟨_, _, _, _, _, _, _, _, hG, _⟩ := hv
-    exact (L.read _ _).2.2 (hG _ _)
+    exact (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.2 (hG _ _)
   · obtain ⟨W, φ, W', e, hW, hφ, -, -, -, hv, hw⟩ := hN.self_of_nhds
-    rw [(L.read _ F).1, ← hv (Φ "I1" t) (Φ "I2" t)]
+    rw [(L.evalWithPowers_eq_exprValue_and_defined_iff _ F).1, ← hv (Φ "I1" t) (Φ "I2" t)]
     refine (((hW.fun_mul h1).fun_add (hφ.fun_mul h2)).congr_deriv ?_).congr_of_eventuallyEq (.of_forall fun v => ?_)
     · linear_combination hw (Φ "I1" t) (Φ "I2" t)
-    · exact (L.read _ _).1.trans (e v _ _)
+    · exact (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).1.trans (e v _ _)
 
 end OSR.Toolkit

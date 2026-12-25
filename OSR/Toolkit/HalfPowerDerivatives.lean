@@ -17,7 +17,7 @@ and `C` are the sine and cosine, `u` and `T` the cosecant and cotangent, `r` is 
 
 namespace OSR.Toolkit
 
-theorem sine_half_power_slope {𝕜 : Type} [Field 𝕜] [CharZero 𝕜] {a b c d A B n s C r X f : 𝕜}
+theorem sine_half_power_derivative_identity {𝕜 : Type} [Field 𝕜] [CharZero 𝕜] {a b c d A B n s C r X f : 𝕜}
     (h : a ^ 2 + -1 * b ^ 2 = 0) (b0 : b ≠ 0) (d0 : d ≠ 0) (f0 : f ≠ 0) (k0 : 2 * n + 3 ≠ 0) (r0 : r ≠ 0)
     (hr : r ^ 2 = a + b * s) (q : s ^ 2 + C ^ 2 = 1)
     (hA : A * b * d * (2 * n + 3) + -1 * B * (b * c + -1 * 2 * a * d * (n + 1)) = 0) :
@@ -41,7 +41,7 @@ theorem sine_half_power_slope {𝕜 : Type} [Field 𝕜] [CharZero 𝕜] {a b c 
   refine mul_left_cancel₀ b0 ?_
   linear_combination X * hN - X * (A + B * s) * b * d * k * w * hr
 
-theorem cosecant_half_power_slope {𝕜 : Type} [Field 𝕜] [CharZero 𝕜] {a b d A B n u T r X f : 𝕜}
+theorem cosecant_half_power_derivative_identity {𝕜 : Type} [Field 𝕜] [CharZero 𝕜] {a b d A B n u T r X f : 𝕜}
     (h : a ^ 2 + -1 * b ^ 2 = 0) (b0 : b ≠ 0) (du : d * u ≠ 0) (f0 : f ≠ 0) (k0 : 2 * n + 1 ≠ 0) (r0 : r ≠ 0)
     (hr : r ^ 2 = a + b * u) (q : u ^ 2 = 1 + T ^ 2) (hA : A * b * (2 * n + 1) + 2 * a * B * n = 0) :
     (-2 * b * B * (-(1 + T ^ 2) * f) * X + -2 * b * B * T * (n * (X * (d * u)⁻¹) * (d * (-(u * T) * f)))) *

@@ -30,31 +30,31 @@ open OSR OSR.CoreV2 OSR.CoreV2.Heads Filter Topology
 
 /-! ## Expression helpers -/
 
-abbrev x : Expr := .var "x"
-abbrev v (n : String) : Expr := .var n
-abbrev add (a b : Expr) : Expr := .app2 .add a b
-abbrev mul (a b : Expr) : Expr := .app2 .mul a b
+abbrev variableX : Expr := .var "x"
+abbrev namedVariable (n : String) : Expr := .var n
+abbrev sumExpression (a b : Expr) : Expr := .app2 .add a b
+abbrev productExpression (a b : Expr) : Expr := .app2 .mul a b
 
 /-! ## 1. Function metavariables: Rubi 9.1 #12 -/
 
-/-- `Int[a u, x] → a Int[u, x]`, `u` any function of `x`. -/
-def r91n12 : RuleV2 where
+/-- `Int[a u, x] → a Int[u, x]`, `u` any function of `variableX`. -/
+def constantFactorRule : RuleV2 where
   x := "x"
-  body := mul (v "a") (.fn "u" [x])
-  result := mul (v "a") (v "I1")
-  integrals := [("I1", .fn "u" [x])]
+  body := productExpression (namedVariable "a") (.fn "u" [variableX])
+  result := productExpression (namedVariable "a") (namedVariable "I1")
+  integrals := [("I1", .fn "u" [variableX])]
 
-theorem r91n12_holds : r91n12.HoldsReal [] := by
-  refine ⟨by simp [Supported], fun E _ => ?_⟩
+theorem constantFactorRule_holds : constantFactorRule.HoldsReal [] := by
+  refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
   intro env _ t hF
   refine ⟨?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · -- the residual integrand is defined wherever the integrand is
-    simp only [r91n12, List.mem_singleton, forall_eq]
+    simp only [constantFactorRule, List.mem_singleton, forall_eq]
     filter_upwards [hF] with w hw
-    simpa [r91n12, Defined, DefinedList, evalList] using hw
-  · simp [r91n12, Defined, recEnv]
-  · have h := (hΦ ("I1", .fn "u" [x]) (by simp [r91n12])).const_mul (env "a")
-    simp only [r91n12, eval, evalList, recEnv, List.map_cons, List.map_nil] at h ⊢
+    simpa [constantFactorRule, Defined, DefinedList, evalList] using hw
+  · simp [constantFactorRule, Defined, Rubi.rubi01_01_01_02Version4_16Rule003OneOverTwoLinearsExpansionCopy.sharedSampleAssignment]
+  · have h := (hΦ ("I1", .fn "u" [variableX]) (by simp [constantFactorRule])).const_mul (env "a")
+    simp only [constantFactorRule, eval, evalList, Rubi.rubi01_01_01_02Version4_16Rule003OneOverTwoLinearsExpansionCopy.sharedSampleAssignment, List.map_cons, List.map_nil] at h ⊢
     convert h using 1
     · funext w; simp
     · simp
@@ -62,71 +62,71 @@ theorem r91n12_holds : r91n12.HoldsReal [] := by
 /-! ## 2. Must fail: a false rule with a function metavariable -/
 
 /-- `Int[a u, x] → a² Int[u, x]`: false (take `a = 2`, `u = 1`). -/
-def r91n12Wrong : RuleV2 where
+def constantFactorRuleWithSquaredFactor : RuleV2 where
   x := "x"
-  body := mul (v "a") (.fn "u" [x])
-  result := mul (mul (v "a") (v "a")) (v "I1")
-  integrals := [("I1", .fn "u" [x])]
+  body := productExpression (namedVariable "a") (.fn "u" [variableX])
+  result := productExpression (productExpression (namedVariable "a") (namedVariable "a")) (namedVariable "I1")
+  integrals := [("I1", .fn "u" [variableX])]
 
 /-- The extension with `u = 1` everywhere. -/
-noncomputable def oneExt : Ext ℝ := { Ext.none with fn := fun _ _ => 1, fnDefined := fun _ _ => True }
+noncomputable def everyFunctionIsOne : Ext ℝ := { Ext.none with fn := fun _ _ => 1, fnDefined := fun _ _ => True }
 
-theorem r91n12Wrong_refuted : ¬ r91n12Wrong.HoldsReal [] := by
+theorem constantFactorRuleWithSquaredFactor_not_holds : ¬ constantFactorRuleWithSquaredFactor.HoldsReal [] := by
   rintro ⟨-, h⟩
-  have h' := h oneExt (by simp [Ext.Admits])
-    (fun n => if n = "a" then 2 else 0) (by simp [r91n12Wrong]) 0
+  have h' := h everyFunctionIsOne (by simp [Ext.Admits])
+    (fun n => if n = "a" then 2 else 0) (by simp [constantFactorRuleWithSquaredFactor]) 0
     (Eventually.of_forall fun _ => by
-      simp [r91n12Wrong, Defined, DefinedList, oneExt, Interp2.real])
+      simp [constantFactorRuleWithSquaredFactor, Defined, DefinedList, everyFunctionIsOne, Interp2.real])
   -- the antiderivative `Φ v = v` of `u = 1`
   have hd := (h'.2 (fun _ w => w) (by
     intro i hi
-    simp only [r91n12Wrong, List.mem_singleton] at hi
+    simp only [constantFactorRuleWithSquaredFactor, List.mem_singleton] at hi
     subst hi
-    simpa [eval, evalList, oneExt, Interp2.real] using hasDerivAt_id' (0 : ℝ))).2
-  simp only [r91n12Wrong, eval, evalList, recEnv, List.map_cons, List.map_nil] at hd
+    simpa [eval, evalList, everyFunctionIsOne, Interp2.real] using hasDerivAt_id' (0 : ℝ))).2
+  simp only [constantFactorRuleWithSquaredFactor, eval, evalList, Rubi.rubi01_01_01_02Version4_16Rule003OneOverTwoLinearsExpansionCopy.sharedSampleAssignment, List.map_cons, List.map_nil] at hd
   -- the result `a² Φ` has derivative `4` at `0`, the integrand `a u` is `2` there
   have h4 : HasDerivAt (fun w : ℝ => (2 : ℝ) * 2 * w) ((2 : ℝ) * 2) 0 := by
     simpa using (hasDerivAt_id' (0 : ℝ)).const_mul ((2 : ℝ) * 2)
   have := hd.unique (by convert h4 using 1; funext w; simp)
-  simp [oneExt, Interp2.real] at this
+  simp [everyFunctionIsOne, Interp2.real] at this
 
 /-! ## 3. Polynomial schema: Rubi 1.1.1.5 #3 -/
 
 /-- `Px`, a function metavariable read as a polynomial by `PolyQ`. -/
-abbrev px : Expr := .fn "Px" [x]
+abbrev polynomialPx : Expr := .fn "Px" [variableX]
 /-- `a + b x`. -/
-abbrev lin : Expr := add (v "a") (mul (v "b") x)
+abbrev aPlusBTimesX : Expr := sumExpression (namedVariable "a") (productExpression (namedVariable "b") variableX)
 /-- `PolynomialQuotient[Px, a + b x, x]`. -/
-abbrev quo : Expr := .bind quotientSym "x" [px, lin] [x]
+abbrev quotientOfPxByLinear : Expr := .bind quotientSymbol "x" [polynomialPx, aPlusBTimesX] [variableX]
 /-- `PolynomialRemainder[Px, a + b x, x]`. -/
-abbrev rem : Expr := .bind remainderSym "x" [px, lin] [x]
+abbrev remainderOfPxByLinear : Expr := .bind remainderSymbol "x" [polynomialPx, aPlusBTimesX] [variableX]
 
 /-- The rule as Rubi states it. -/
-def r11153 : RuleV2 where
+def polynomialDivisionRule : RuleV2 where
   x := "x"
-  body := mul (mul px (.pow lin (v "m"))) (.pow (add (v "c") (mul (v "d") x)) (v "n"))
-  result := v "I1"
-  conditions := [.pred polyQSym "x" [px] [], .pred identitySym "x" [rem, .int 0] []]
-  integrals := [("I1", mul (mul quo (.pow lin (add (v "m") (.int 1))))
-    (.pow (add (v "c") (mul (v "d") x)) (v "n")))]
+  body := productExpression (productExpression polynomialPx (.pow aPlusBTimesX (namedVariable "m"))) (.pow (sumExpression (namedVariable "c") (productExpression (namedVariable "d") variableX)) (namedVariable "n"))
+  result := namedVariable "I1"
+  conditions := [.pred polyQSymbol "x" [polynomialPx] [], .pred identitySymbol "x" [remainderOfPxByLinear, .int 0] []]
+  integrals := [("I1", productExpression (productExpression quotientOfPxByLinear (.pow aPlusBTimesX (sumExpression (namedVariable "m") (.int 1))))
+    (.pow (sumExpression (namedVariable "c") (productExpression (namedVariable "d") variableX)) (namedVariable "n")))]
 
 /-- The heads the rule uses, with their registered meanings. -/
-noncomputable def r11153Heads : List HeadSem := [polyQ, identity, quotient, remainder]
+noncomputable def polynomialDivisionRuleHeads : List HeadSemantics := [polyQ, identity, quotient, remainder]
 
-theorem r11153Heads_supported : Supported HeadSem.real r11153Heads := by
-  simp [Supported, r11153Heads, polyQ, identity, quotient, remainder, polyQSym, identitySym,
-    quotientSym, remainderSym]
+theorem polynomialDivisionRuleHeads_allHeadsHaveMeaning : AllHeadsHaveMeaning HeadSemantics.real polynomialDivisionRuleHeads := by
+  simp [AllHeadsHaveMeaning, polynomialDivisionRuleHeads, polyQ, identity, quotient, remainder, polyQSymbol, identitySymbol,
+    quotientSymbol, remainderSymbol]
 
 /-- `(a+bv)^(k+1) = (a+bv)^k (a+bv)` where the power is defined. -/
-theorem zpow_succ_of (u : ℝ) (k : ℤ) (h : k < 0 → u ≠ 0) : u ^ (k + 1) = u ^ k * u := by
+theorem zpow_add_one_of_ne_zero_of_neg (u : ℝ) (k : ℤ) (h : k < 0 → u ≠ 0) : u ^ (k + 1) = u ^ k * u := by
   by_cases hu : u = 0
   · have hk : 0 ≤ k := not_lt.1 fun hk => h hk hu
     subst hu
     rw [zero_zpow _ (by omega), mul_zero]
   · exact zpow_add_one₀ hu k
 
-theorem r11153_holds : r11153.HoldsReal r11153Heads := by
-  refine ⟨r11153Heads_supported, fun E hE => ?_⟩
+theorem polynomialDivisionRule_holds : polynomialDivisionRule.HoldsReal polynomialDivisionRuleHeads := by
+  refine ⟨polynomialDivisionRuleHeads_allHeadsHaveMeaning, fun E hE => ?_⟩
   have hax : ¬ ("a" = "x") := by decide
   have hbx : ¬ ("b" = "x") := by decide
   have hcx : ¬ ("c" = "x") := by decide
@@ -134,29 +134,29 @@ theorem r11153_holds : r11153.HoldsReal r11153Heads := by
   have hmx : ¬ ("m" = "x") := by decide
   have hnx : ¬ ("n" = "x") := by decide
   -- the meanings `E` must give the four heads
-  have hP := hE polyQ (by simp [r11153Heads]) _ rfl
-  have hI := hE identity (by simp [r11153Heads]) _ rfl
-  have hQ := hE quotient (by simp [r11153Heads]) _ rfl
-  have hR := hE remainder (by simp [r11153Heads]) _ rfl
+  have hP := hE polyQ (by simp [polynomialDivisionRuleHeads]) _ rfl
+  have hI := hE identity (by simp [polynomialDivisionRuleHeads]) _ rfl
+  have hQ := hE quotient (by simp [polynomialDivisionRuleHeads]) _ rfl
+  have hR := hE remainder (by simp [polynomialDivisionRuleHeads]) _ rfl
   simp only [Ext.Gives, polyQ, identity, quotient, remainder, polyQMeaning, identityMeaning,
     quotientMeaning, remainderMeaning] at hP hI hQ hR
   intro env hc t hF
-  simp only [r11153, List.mem_cons,
+  simp only [polynomialDivisionRule, List.mem_cons,
     List.mem_nil_iff, or_false, forall_eq_or_imp, forall_eq] at hc
   obtain ⟨⟨-, hpoly⟩, ⟨-, hzero⟩⟩ := hc
-  simp only [Interp2.real, evalFns, evalList, DefinedList, eval, Defined,
+  simp only [Interp2.real, evalBodiesAsFunctions, evalList, DefinedList, eval, Defined,
     Function.update_self, Function.update_apply, true_and, and_true, hax, hbx, ite_false]
     at hpoly hzero
   simp only [hP] at hpoly
   simp only [hI] at hzero
   -- `Px` is a polynomial `p`; the divisor is `q = a + b X`, not zero
-  set Pf : PFun ℝ := ⟨fun v => E.fn "Px" [v], fun v => E.fnDefined "Px" [v]⟩ with hPf
-  set Lf : PFun ℝ := ⟨fun v => env "a" + env "b" * v, fun _ => True⟩ with hLf
+  set Pf : PartialFunction ℝ := ⟨fun v => E.fn "Px" [v], fun v => E.fnDefined "Px" [v]⟩ with hPf
+  set Lf : PartialFunction ℝ := ⟨fun v => env "a" + env "b" * v, fun _ => True⟩ with hLf
   obtain ⟨p, hp⟩ := hpoly
   set q : Polynomial ℝ := Polynomial.C (env "a") + Polynomial.C (env "b") * Polynomial.X with hq
-  have hPp : toPoly Pf = p := toPoly_eq hp
-  have hLq : toPoly Lf = q := toPoly_eq fun v => by simp [hLf, hq]
-  have hLpoly : IsPoly Lf := ⟨q, fun v => by simp [hLf, hq]⟩
+  have hPp : polynomialOfFunction Pf = p := polynomialOfFunction_eq hp
+  have hLq : polynomialOfFunction Lf = q := polynomialOfFunction_eq fun v => by simp [hLf, hq]
+  have hLpoly : IsPolynomialFunction Lf := ⟨q, fun v => by simp [hLf, hq]⟩
   -- the remainder is defined, so the divisor is not the zero polynomial
   have hq0 : q ≠ 0 := by
     have h0 := ((hR _ _).2.1 (hzero 0).1).2.2
@@ -175,42 +175,42 @@ theorem r11153_holds : r11153.HoldsReal r11153Heads := by
     conv_lhs => rw [← h]
     simp [hq]
   -- where the integrand is defined, so is the residual integrand, with the same value
-  have key : ∀ w, Defined (Interp2.real E) (Function.update env "x" w) r11153.body →
-      Defined (Interp2.real E) (Function.update env "x" w) (r11153.integrals.head!).2 ∧
-      eval (Interp2.real E) (Function.update env "x" w) (r11153.integrals.head!).2 =
-        eval (Interp2.real E) (Function.update env "x" w) r11153.body := by
+  have key : ∀ w, Defined (Interp2.real E) (Function.update env "x" w) polynomialDivisionRule.body →
+      Defined (Interp2.real E) (Function.update env "x" w) (polynomialDivisionRule.integrals.head!).2 ∧
+      eval (Interp2.real E) (Function.update env "x" w) (polynomialDivisionRule.integrals.head!).2 =
+        eval (Interp2.real E) (Function.update env "x" w) polynomialDivisionRule.body := by
     intro w hw
-    simp only [r11153, List.head!_cons, Interp2.real, Interp.real, Defined,
-      DefinedList, eval, evalList, evalFns, Function.update_self,
+    simp only [polynomialDivisionRule, List.head!_cons, Interp2.real, FieldInterpretation.real, Defined,
+      DefinedList, eval, evalList, evalBodiesAsFunctions, Function.update_self,
       Function.update_apply, hax, hbx, hcx, hdx, hmx, hnx, ite_false, true_and, and_true] at hw ⊢
     obtain ⟨⟨-, k, hk, hk0⟩, j, hj, hj0⟩ := hw
     have hk1 : intValue? (env "m" + ((1 : ℤ) : ℝ)) = some (k + 1) :=
-      (intValue?_eq _ _).2 (by rw [(intValue?_eq _ _).1 hk]; push_cast; ring)
+      (intValue?_eq_some_iff _ _).2 (by rw [(intValue?_eq_some_iff _ _).1 hk]; push_cast; ring)
     rw [(hQ _ _).2, hk1]
     refine ⟨⟨⟨⟨⟨p, hp⟩, hLpoly, ?_⟩, k + 1, rfl, fun hk' => hk0 (by omega)⟩, j, hj, hj0⟩, ?_⟩
-    · show toPoly Lf ≠ 0
+    · show polynomialOfFunction Lf ≠ 0
       rw [hLq]
       exact hq0
     · rw [(hQ _ _).1]
-      show Polynomial.eval w (toPoly Pf / toPoly Lf) * _ * _ = E.fn "Px" [w] * _ * _
+      show Polynomial.eval w (polynomialOfFunction Pf / polynomialOfFunction Lf) * _ * _ = E.fn "Px" [w] * _ * _
       rw [hPp, hLq, hk, hj]
       dsimp only
-      rw [show E.fn "Px" [w] = p.eval w from (hp w).2, hdiv w, zpow_succ_of _ _ hk0]
+      rw [show E.fn "Px" [w] = p.eval w from (hp w).2, hdiv w, zpow_add_one_of_ne_zero_of_neg _ _ hk0]
       ring
   have hFt := hF.self_of_nhds
   refine ⟨?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · intro i hi
-    simp only [r11153, List.mem_singleton] at hi
+    simp only [polynomialDivisionRule, List.mem_singleton] at hi
     subst hi
     filter_upwards [hF] with w hw
     exact (key w hw).1
-  · simp [r11153, Defined]
-  · have h := hΦ (r11153.integrals.head!) (by simp [r11153])
-    have hx : r11153.x = "x" := rfl
+  · simp [polynomialDivisionRule, Defined]
+  · have h := hΦ (polynomialDivisionRule.integrals.head!) (by simp [polynomialDivisionRule])
+    have hx : polynomialDivisionRule.x = "x" := rfl
     rw [hx, (key t hFt).2] at h
     convert h using 1
     · funext w
-      simp [r11153, recEnv, eval]
+      simp [polynomialDivisionRule, Rubi.rubi01_01_01_02Version4_16Rule003OneOverTwoLinearsExpansionCopy.sharedSampleAssignment, eval]
     · rfl
 
 end OSR.CoreV2.Examples

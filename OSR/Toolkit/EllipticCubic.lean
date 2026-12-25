@@ -18,7 +18,7 @@ namespace OSR.Toolkit
 
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
   {F E : 𝕜 → 𝕜 → 𝕜} {DF DE : 𝕜 → 𝕜 → Prop} {t : 𝕜}
 
 /-- A differentiable function whose square is constant near `t` has derivative zero there. -/
@@ -30,7 +30,7 @@ theorem hasDerivAt_zero_of_sq_const {K : 𝕜 → 𝕜} {C : 𝕜} (h2 : (2 : �
 
 /-- The constants: `σ = ±1`, `ρ = σ √3`, `q = 3^(1/4)`, `T = √(2 + ρ)`,
 `T' = √(2 - ρ)`. -/
-structure CubicConstants (I : Interp 𝕜) (σ ρ q T T' : 𝕜) : Prop where
+structure CubicConstants (I : FieldInterpretation 𝕜) (σ ρ q T T' : 𝕜) : Prop where
   two : (2 : 𝕜) ≠ 0
   sign : σ ^ 2 = 1
   rho : ρ = σ * q ^ 2
@@ -42,15 +42,15 @@ structure CubicConstants (I : Interp 𝕜) (σ ρ q T T' : 𝕜) : Prop where
   def3 : I.rootDefined 3 2
   defT : I.rootDefined (2 + ρ) 2
   defT' : I.rootDefined (2 - ρ) 2
-  rootA : ∀ u, RootOK I u → RootOK I (4 * q ^ 2 * u) ∧ I.root (4 * q ^ 2 * u) 2 = 2 * q * I.root u 2
-  rootB : ∀ u, RootOK I u → RootOK I (4 * (2 + ρ) * u) ∧ I.root (4 * (2 + ρ) * u) 2 = 2 * T * I.root u 2
+  rootA : ∀ u, SquareRootDefinedAndNonzero I u → SquareRootDefinedAndNonzero I (4 * q ^ 2 * u) ∧ I.root (4 * q ^ 2 * u) 2 = 2 * q * I.root u 2
+  rootB : ∀ u, SquareRootDefinedAndNonzero I u → SquareRootDefinedAndNonzero I (4 * (2 + ρ) * u) ∧ I.root (4 * (2 + ρ) * u) 2 = 2 * T * I.root u 2
 
 /-- The radicands have roots at `v`, for `f v = a + b v³`. -/
-structure CubicOK (I : Interp 𝕜) (σ ρ r s : 𝕜) (f : 𝕜 → 𝕜) (v : 𝕜) : Prop where
-  f : RootOK I (f v)
+structure CubicIsAdmissible (I : FieldInterpretation 𝕜) (σ ρ r s : 𝕜) (f : 𝕜 → 𝕜) (v : 𝕜) : Prop where
+  f : SquareRootDefinedAndNonzero I (f v)
   P : (1 + ρ) * s + r * v ≠ 0
-  Y : RootOK I ((s ^ 2 - r * s * v + r ^ 2 * v ^ 2) * (((1 + ρ) * s + r * v) ^ 2)⁻¹)
-  X : RootOK I (σ * s * (s + r * v) * (((1 + ρ) * s + r * v) ^ 2)⁻¹)
+  Y : SquareRootDefinedAndNonzero I ((s ^ 2 - r * s * v + r ^ 2 * v ^ 2) * (((1 + ρ) * s + r * v) ^ 2)⁻¹)
+  X : SquareRootDefinedAndNonzero I (σ * s * (s + r * v) * (((1 + ρ) * s + r * v) ^ 2)⁻¹)
 
 section
 variable {σ ρ q T T' r s a b c d m : 𝕜} {f : 𝕜 → 𝕜}
@@ -58,7 +58,7 @@ variable {σ ρ q T T' r s a b c d m : 𝕜} {f : 𝕜 → 𝕜}
 theorem CubicConstants.rho_sq (K : CubicConstants I σ ρ q T T') : ρ ^ 2 = 3 := by
   rw [K.rho]; linear_combination K.three + q ^ 4 * K.sign
 
-theorem CubicConstants.one_sub (K : CubicConstants I σ ρ q T T') {v : 𝕜} (hP : (1 + ρ) * s + r * v ≠ 0) :
+theorem CubicConstants.one_sub_amplitude_sq (K : CubicConstants I σ ρ q T T') {v : 𝕜} (hP : (1 + ρ) * s + r * v ≠ 0) :
     1 - (((1 - ρ) * s + r * v) * ((1 + ρ) * s + r * v)⁻¹) ^ 2 =
       4 * q ^ 2 * (σ * s * (s + r * v) * (((1 + ρ) * s + r * v) ^ 2)⁻¹) := by
   obtain ⟨p, hp⟩ : ∃ p, p = (1 + ρ) * s + r * v := ⟨_, rfl⟩
@@ -66,7 +66,7 @@ theorem CubicConstants.one_sub (K : CubicConstants I σ ρ q T T') {v : 𝕜} (h
   field_simp
   linear_combination (p + (1 + ρ) * s + r * v) * hp + 4 * s * (s + r * v) * K.rho
 
-theorem CubicConstants.one_sub_mul (K : CubicConstants I σ ρ q T T') (hm : m = -7 - 4 * ρ) {v : 𝕜}
+theorem CubicConstants.one_sub_parameter_mul_amplitude_sq (K : CubicConstants I σ ρ q T T') (hm : m = -7 - 4 * ρ) {v : 𝕜}
     (hP : (1 + ρ) * s + r * v ≠ 0) :
     1 - m * (((1 - ρ) * s + r * v) * ((1 + ρ) * s + r * v)⁻¹) ^ 2 =
       4 * (2 + ρ) * ((s ^ 2 - r * s * v + r ^ 2 * v ^ 2) * (((1 + ρ) * s + r * v) ^ 2)⁻¹) := by
@@ -77,15 +77,15 @@ theorem CubicConstants.one_sub_mul (K : CubicConstants I σ ρ q T T') (hm : m =
   linear_combination (p + (1 + ρ) * s + r * v) * hp + (4 * s ^ 2 * ρ - 8 * s * r * v) * K.rho_sq
 
 /-- The amplitude: it is in the domains, and the two roots at it. -/
-theorem cubic_amplitude (K : CubicConstants I σ ρ q T T') (hm : m = -7 - 4 * ρ)
-    (h : ∀ᶠ v in 𝓝 t, CubicOK I σ ρ r s f v) :
-    (∀ᶠ v in 𝓝 t, RootOK I (1 - (((1 - ρ) * s + r * v) * ((1 + ρ) * s + r * v)⁻¹) ^ 2)) ∧
-      (∀ᶠ v in 𝓝 t, RootOK I (1 - m * (((1 - ρ) * s + r * v) * ((1 + ρ) * s + r * v)⁻¹) ^ 2)) ∧
+theorem cubic_amplitude_sqrt_defined_and_hasDerivAt (K : CubicConstants I σ ρ q T T') (hm : m = -7 - 4 * ρ)
+    (h : ∀ᶠ v in 𝓝 t, CubicIsAdmissible I σ ρ r s f v) :
+    (∀ᶠ v in 𝓝 t, SquareRootDefinedAndNonzero I (1 - (((1 - ρ) * s + r * v) * ((1 + ρ) * s + r * v)⁻¹) ^ 2)) ∧
+      (∀ᶠ v in 𝓝 t, SquareRootDefinedAndNonzero I (1 - m * (((1 - ρ) * s + r * v) * ((1 + ρ) * s + r * v)⁻¹) ^ 2)) ∧
       HasDerivAt (fun v => ((1 - ρ) * s + r * v) * ((1 + ρ) * s + r * v)⁻¹)
         (2 * ρ * s * r * (((1 + ρ) * s + r * t) ^ 2)⁻¹) t := by
   refine ⟨h.mono fun v hv => ?_, h.mono fun v hv => ?_, ?_⟩
-  · rw [K.one_sub hv.P]; exact (K.rootA _ hv.X).1
-  · rw [K.one_sub_mul hm hv.P]; exact (K.rootB _ hv.Y).1
+  · rw [K.one_sub_amplitude_sq hv.P]; exact (K.rootA _ hv.X).1
+  · rw [K.one_sub_parameter_mul_amplitude_sq hm hv.P]; exact (K.rootB _ hv.Y).1
   · have hP := h.self_of_nhds.P
     have hl : ∀ c, HasDerivAt (fun v => c + r * v) r t := fun c => by
       simpa using ((hasDerivAt_id' t).const_mul r).const_add c
@@ -94,16 +94,16 @@ theorem cubic_amplitude (K : CubicConstants I σ ρ q T T') (hm : m = -7 - 4 * �
     ring
 
 /-- The factor of the results is locally constant. -/
-theorem cubic_factor (R : EllipticRoot I P) (K : CubicConstants I σ ρ q T T')
+theorem hasDerivAt_cubic_result_factor_zero (R : EllipticRadicandLaws I P) (K : CubicConstants I σ ρ q T T')
     (Rt : ∀ u, I.rootDefined u 2 → u ≠ 0 → HasDerivAt (fun w => I.root w 2) (2⁻¹ * (I.root u 2)⁻¹) u)
     (s0 : s ≠ 0) (a0 : a ≠ 0) (hfd : DifferentiableAt 𝕜 f t)
     (hf : ∀ v, f v * s ^ 3 = a * ((s + r * v) * (s ^ 2 - r * s * v + r ^ 2 * v ^ 2)))
-    (h : ∀ᶠ v in 𝓝 t, CubicOK I σ ρ r s f v) :
+    (h : ∀ᶠ v in 𝓝 t, CubicIsAdmissible I σ ρ r s f v) :
     HasDerivAt (fun v => (s + r * v) *
       I.root ((s ^ 2 - r * s * v + r ^ 2 * v ^ 2) * (((1 + ρ) * s + r * v) ^ 2)⁻¹) 2 *
       (I.root (f v) 2 * I.root (σ * s * (s + r * v) * (((1 + ρ) * s + r * v) ^ 2)⁻¹) 2)⁻¹) 0 t := by
   have h0 := h.self_of_nhds
-  have hu : ∀ v, CubicOK I σ ρ r s f v → s + r * v ≠ 0 := fun v hv h1 => hv.X.2 (by rw [h1]; ring)
+  have hu : ∀ v, CubicIsAdmissible I σ ρ r s f v → s + r * v ≠ 0 := fun v hv h1 => hv.X.2 (by rw [h1]; ring)
   have hP2 := pow_ne_zero 2 h0.P
   have d1 := (Rt _ h0.Y.1 h0.Y.2).differentiableAt.comp t (f := fun v =>
     (s ^ 2 - r * s * v + r ^ 2 * v ^ 2) * (((1 + ρ) * s + r * v) ^ 2)⁻¹)
@@ -135,11 +135,11 @@ theorem cubic_factor (R : EllipticRoot I P) (K : CubicConstants I σ ρ q T T')
   linear_combination -K.sign
 
 /-- `EllipticF` at the amplitude of a cubic, times its factor. -/
-theorem cubic_F (C : EllipticCalc I F E DF DE) (R : EllipticRoot I P) (K : CubicConstants I σ ρ q T T')
+theorem hasDerivAt_ellipticF_of_cubic_radicand (C : EllipticIntegralDerivativeLaws I F E DF DE) (R : EllipticRadicandLaws I P) (K : CubicConstants I σ ρ q T T')
     (Rt : ∀ u, I.rootDefined u 2 → u ≠ 0 → HasDerivAt (fun w => I.root w 2) (2⁻¹ * (I.root u 2)⁻¹) u)
     (hm : m = -7 - 4 * ρ) (s0 : s ≠ 0) (a0 : a ≠ 0) (hfd : DifferentiableAt 𝕜 f t)
     (hf : ∀ v, f v * s ^ 3 = a * ((s + r * v) * (s ^ 2 - r * s * v + r ^ 2 * v ^ 2)))
-    (h : ∀ᶠ v in 𝓝 t, CubicOK I σ ρ r s f v) :
+    (h : ∀ᶠ v in 𝓝 t, CubicIsAdmissible I σ ρ r s f v) :
     (∀ᶠ v in 𝓝 t, I.fnDefined .arcsin (((1 - ρ) * s + r * v) * ((1 + ρ) * s + r * v)⁻¹)) ∧
       (∀ᶠ v in 𝓝 t, DF (I.fn .arcsin (((1 - ρ) * s + r * v) * ((1 + ρ) * s + r * v)⁻¹)) m) ∧
       HasDerivAt (fun v => (s + r * v) *
@@ -147,9 +147,9 @@ theorem cubic_F (C : EllipticCalc I F E DF DE) (R : EllipticRoot I P) (K : Cubic
         (I.root (f v) 2 * I.root (σ * s * (s + r * v) * (((1 + ρ) * s + r * v) ^ 2)⁻¹) 2)⁻¹ *
           F (I.fn .arcsin (((1 - ρ) * s + r * v) * ((1 + ρ) * s + r * v)⁻¹)) m)
         (q * r * (2 * T)⁻¹ * (I.root (f t) 2)⁻¹) t := by
-  obtain ⟨g1, g2, g3⟩ := cubic_amplitude K hm h
-  obtain ⟨e1, e2, e3⟩ := C.arcsinF g1 g2 g3
-  refine ⟨e1, e2, ((cubic_factor R K Rt s0 a0 hfd hf h).fun_mul e3).congr_deriv ?_⟩
+  obtain ⟨g1, g2, g3⟩ := cubic_amplitude_sqrt_defined_and_hasDerivAt K hm h
+  obtain ⟨e1, e2, e3⟩ := C.hasDerivAt_ellipticF_of_arcsin g1 g2 g3
+  refine ⟨e1, e2, ((hasDerivAt_cubic_result_factor_zero R K Rt s0 a0 hfd hf h).fun_mul e3).congr_deriv ?_⟩
   have h0 := h.self_of_nhds
   have hP := h0.P
   have u0 : s + r * t ≠ 0 := fun h1 => h0.X.2 (by rw [h1]; ring)
@@ -161,7 +161,7 @@ theorem cubic_F (C : EllipticCalc I F E DF DE) (R : EllipticRoot I P) (K : Cubic
   have hT := K.T_ne
   have h2 := K.two
   have hσ : σ ≠ 0 := fun h => by simpa [h] using K.sign
-  rw [K.one_sub hP, K.one_sub_mul hm hP, (K.rootA _ h0.X).2, (K.rootB _ h0.Y).2, K.rho]
+  rw [K.one_sub_amplitude_sq hP, K.one_sub_parameter_mul_amplitude_sq hm hP, (K.rootA _ h0.X).2, (K.rootB _ h0.Y).2, K.rho]
   rw [K.rho] at hP hX n1 n2
   generalize I.root ((s ^ 2 - r * s * t + r ^ 2 * t ^ 2) * _) 2 = y at n1 ⊢
   generalize I.root (σ * s * (s + r * t) * _) 2 = z at n2 hX ⊢
@@ -172,11 +172,11 @@ theorem cubic_F (C : EllipticCalc I F E DF DE) (R : EllipticRoot I P) (K : Cubic
   linear_combination -q * r * hX'
 
 /-- `EllipticE` at the amplitude of a cubic, times its factor. -/
-theorem cubic_E (C : EllipticCalc I F E DF DE) (R : EllipticRoot I P) (K : CubicConstants I σ ρ q T T')
+theorem hasDerivAt_ellipticE_of_cubic_radicand (C : EllipticIntegralDerivativeLaws I F E DF DE) (R : EllipticRadicandLaws I P) (K : CubicConstants I σ ρ q T T')
     (Rt : ∀ u, I.rootDefined u 2 → u ≠ 0 → HasDerivAt (fun w => I.root w 2) (2⁻¹ * (I.root u 2)⁻¹) u)
     (hm : m = -7 - 4 * ρ) (s0 : s ≠ 0) (a0 : a ≠ 0) (hfd : DifferentiableAt 𝕜 f t)
     (hf : ∀ v, f v * s ^ 3 = a * ((s + r * v) * (s ^ 2 - r * s * v + r ^ 2 * v ^ 2)))
-    (h : ∀ᶠ v in 𝓝 t, CubicOK I σ ρ r s f v) :
+    (h : ∀ᶠ v in 𝓝 t, CubicIsAdmissible I σ ρ r s f v) :
     (∀ᶠ v in 𝓝 t, I.fnDefined .arcsin (((1 - ρ) * s + r * v) * ((1 + ρ) * s + r * v)⁻¹)) ∧
       (∀ᶠ v in 𝓝 t, DE (I.fn .arcsin (((1 - ρ) * s + r * v) * ((1 + ρ) * s + r * v)⁻¹)) m) ∧
       HasDerivAt (fun v => (s + r * v) *
@@ -185,9 +185,9 @@ theorem cubic_E (C : EllipticCalc I F E DF DE) (R : EllipticRoot I P) (K : Cubic
           E (I.fn .arcsin (((1 - ρ) * s + r * v) * ((1 + ρ) * s + r * v)⁻¹)) m)
         (2 * T * q * r * (s ^ 2 - r * s * t + r ^ 2 * t ^ 2) * (((1 + ρ) * s + r * t) ^ 2)⁻¹ *
           (I.root (f t) 2)⁻¹) t := by
-  obtain ⟨g1, g2, g3⟩ := cubic_amplitude K hm h
-  obtain ⟨e1, e2, e3⟩ := C.arcsinE g1 g2 g3
-  refine ⟨e1, e2, ((cubic_factor R K Rt s0 a0 hfd hf h).fun_mul e3).congr_deriv ?_⟩
+  obtain ⟨g1, g2, g3⟩ := cubic_amplitude_sqrt_defined_and_hasDerivAt K hm h
+  obtain ⟨e1, e2, e3⟩ := C.hasDerivAt_ellipticE_of_arcsin g1 g2 g3
+  refine ⟨e1, e2, ((hasDerivAt_cubic_result_factor_zero R K Rt s0 a0 hfd hf h).fun_mul e3).congr_deriv ?_⟩
   have h0 := h.self_of_nhds
   have hP := h0.P
   have n2 := h0.X.ne R
@@ -196,7 +196,7 @@ theorem cubic_E (C : EllipticCalc I F E DF DE) (R : EllipticRoot I P) (K : Cubic
   have hY := R.sq _ h0.Y.1
   have hq := K.q_ne
   have h2 := K.two
-  rw [K.one_sub hP, K.one_sub_mul hm hP, (K.rootA _ h0.X).2, (K.rootB _ h0.Y).2, K.rho]
+  rw [K.one_sub_amplitude_sq hP, K.one_sub_parameter_mul_amplitude_sq hm hP, (K.rootA _ h0.X).2, (K.rootB _ h0.Y).2, K.rho]
   rw [K.rho] at hP hX hY n2
   generalize I.root ((s ^ 2 - r * s * t + r ^ 2 * t ^ 2) * _) 2 = y at hY ⊢
   generalize I.root (σ * s * (s + r * t) * _) 2 = z at n2 hX ⊢
@@ -209,10 +209,10 @@ theorem cubic_E (C : EllipticCalc I F E DF DE) (R : EllipticRoot I P) (K : Cubic
   linear_combination -2 * q * r * T * y ^ 2 * hX'
 
 /-- The rational term of the results in `EllipticE`: `√f/P`. -/
-theorem cubic_rational (R : EllipticRoot I P) (K : CubicConstants I σ ρ q T T')
+theorem hasDerivAt_sqrt_cubic_div_linear (R : EllipticRadicandLaws I P) (K : CubicConstants I σ ρ q T T')
     (Rt : ∀ u, I.rootDefined u 2 → u ≠ 0 → HasDerivAt (fun w => I.root w 2) (2⁻¹ * (I.root u 2)⁻¹) u)
     (r0 : r ≠ 0) (s0 : s ≠ 0) (a0 : a ≠ 0) (hb : a * r ^ 3 = b * s ^ 3)
-    (h0 : RootOK I (a + b * t ^ 3)) (hP : (1 + ρ) * s + r * t ≠ 0) :
+    (h0 : SquareRootDefinedAndNonzero I (a + b * t ^ 3)) (hP : (1 + ρ) * s + r * t ≠ 0) :
     HasDerivAt (fun v => 2 * s ^ 3 * (a * r)⁻¹ * (I.root (a + b * v ^ 3) 2 * ((1 + ρ) * s + r * v)⁻¹))
       ((((1 - ρ) * s + r * t) + 2 * ρ * s * (s ^ 2 - r * s * t + r ^ 2 * t ^ 2) *
         (((1 + ρ) * s + r * t) ^ 2)⁻¹) * (I.root (a + b * t ^ 3) 2)⁻¹) t := by
@@ -236,10 +236,10 @@ theorem cubic_rational (R : EllipticRoot I P) (K : CubicConstants I σ ρ q T T'
     (p + (1 + ρ) * s + r * t)) * hp + a * s ^ 2 * ((1 + ρ) * s + r * t) * K.rho_sq
 
 /-- The results in `EllipticE`, for `(c + d x)/√f` with `r = (1 - ρ) s d/c`. -/
-theorem cubic_E_sum (C : EllipticCalc I F E DF DE) (R : EllipticRoot I P) (K : CubicConstants I σ ρ q T T')
+theorem hasDerivAt_ellipticE_add_of_cubic_radicand (C : EllipticIntegralDerivativeLaws I F E DF DE) (R : EllipticRadicandLaws I P) (K : CubicConstants I σ ρ q T T')
     (Rt : ∀ u, I.rootDefined u 2 → u ≠ 0 → HasDerivAt (fun w => I.root w 2) (2⁻¹ * (I.root u 2)⁻¹) u)
     (hm : m = -7 - 4 * ρ) (r0 : r ≠ 0) (s0 : s ≠ 0) (a0 : a ≠ 0) (hb : a * r ^ 3 = b * s ^ 3)
-    (hc : c * r = (1 - ρ) * s * d) (h : ∀ᶠ v in 𝓝 t, CubicOK I σ ρ r s (fun v => a + b * v ^ 3) v) :
+    (hc : c * r = (1 - ρ) * s * d) (h : ∀ᶠ v in 𝓝 t, CubicIsAdmissible I σ ρ r s (fun v => a + b * v ^ 3) v) :
     (∀ᶠ v in 𝓝 t, I.fnDefined .arcsin (((1 - ρ) * s + r * v) * ((1 + ρ) * s + r * v)⁻¹)) ∧
       (∀ᶠ v in 𝓝 t, DE (I.fn .arcsin (((1 - ρ) * s + r * v) * ((1 + ρ) * s + r * v)⁻¹)) m) ∧
       HasDerivAt (fun v => d * r⁻¹ * (2 * s ^ 3 * (a * r)⁻¹ *
@@ -249,10 +249,10 @@ theorem cubic_E_sum (C : EllipticCalc I F E DF DE) (R : EllipticRoot I P) (K : C
           (I.root (a + b * v ^ 3) 2 * I.root (σ * s * (s + r * v) * (((1 + ρ) * s + r * v) ^ 2)⁻¹) 2)⁻¹ *
             E (I.fn .arcsin (((1 - ρ) * s + r * v) * ((1 + ρ) * s + r * v)⁻¹)) m))
         ((c + d * t) * (I.root (a + b * t ^ 3) 2)⁻¹) t := by
-  obtain ⟨e1, e2, e3⟩ := cubic_E C R K Rt hm s0 a0 (by fun_prop)
+  obtain ⟨e1, e2, e3⟩ := hasDerivAt_ellipticE_of_cubic_radicand C R K Rt hm s0 a0 (by fun_prop)
     (fun v => by linear_combination -(v ^ 3) * hb) h
   have h0 := h.self_of_nhds
-  refine ⟨e1, e2, (((cubic_rational R K Rt r0 s0 a0 hb h0.f h0.P).const_mul (d * r⁻¹)).fun_add
+  refine ⟨e1, e2, (((hasDerivAt_sqrt_cubic_div_linear R K Rt r0 s0 a0 hb h0.f h0.P).const_mul (d * r⁻¹)).fun_add
     (e3.const_mul _)).congr_deriv ?_⟩
   have hc' : c = (1 - ρ) * s * d * r⁻¹ := by rw [← hc]; field_simp
   have n3 := h0.f.ne R
@@ -267,7 +267,7 @@ end
 /-! ### The constants and the radicands in each domain -/
 
 /-- The constants, from the positivity of `√3` and `2 ± √3`. -/
-theorem CubicConstants.of (R : EllipticRoot I P) (S : PosCalc I) {σ : 𝕜} (hσ : σ ^ 2 = 1)
+theorem CubicConstants.of (R : EllipticRadicandLaws I P) (S : PositivityLaws I) {σ : 𝕜} (hσ : σ ^ 2 = 1)
     (h3 : I.lt 0 3) (h4 : I.lt 0 4) (r4 : I.root 4 2 = 2) (hr : I.lt 0 (I.root 3 2))
     (hT : I.lt 0 (2 + σ * I.root 3 2)) (hT' : I.lt 0 (2 - σ * I.root 3 2)) :
     CubicConstants I σ (σ * I.root 3 2) (P.pow 3 4⁻¹) (I.root (2 + σ * I.root 3 2) 2)
@@ -277,13 +277,13 @@ theorem CubicConstants.of (R : EllipticRoot I P) (S : PosCalc I) {σ : 𝕜} (h�
   obtain ⟨dT, nT⟩ := R.pos _ hT
   have hq := R.root_sq _ d3 n3
   have q0 : P.pow 3 4⁻¹ ≠ 0 := fun h => nr (by rw [hq, h]; ring)
-  have key : ∀ c u : 𝕜, I.lt 0 c → RootOK I u →
-      RootOK I (4 * c * u) ∧ I.root (4 * c * u) 2 = 2 * I.root c 2 * I.root u 2 := fun c u hc hu => by
-    obtain ⟨h1, h2⟩ := RootOK.mul R S hc hu
-    obtain ⟨h5, h6⟩ := RootOK.mul R S h4 h1
+  have key : ∀ c u : 𝕜, I.lt 0 c → SquareRootDefinedAndNonzero I u →
+      SquareRootDefinedAndNonzero I (4 * c * u) ∧ I.root (4 * c * u) 2 = 2 * I.root c 2 * I.root u 2 := fun c u hc hu => by
+    obtain ⟨h1, h2⟩ := SquareRootDefinedAndNonzero.mul R S hc hu
+    obtain ⟨h5, h6⟩ := SquareRootDefinedAndNonzero.mul R S h4 h1
     rw [mul_assoc]
     exact ⟨h5, by rw [h6, h2, r4, mul_assoc]⟩
-  refine ⟨R.two_ne, hσ, by rw [hq], ?_, q0, R.root_ne dT nT, R.sq _ dT, ?_, d3, dT,
+  refine ⟨R.two_ne, hσ, by rw [hq], ?_, q0, R.root_ne_zero dT nT, R.sq _ dT, ?_, d3, dT,
     (R.pos _ hT').1, fun u hu => ?_,
     fun u hu => key _ u hT hu⟩
   · rw [show P.pow 3 4⁻¹ ^ 4 = (P.pow 3 4⁻¹ ^ 2) ^ 2 by ring, ← hq, R.sq _ d3]
@@ -295,17 +295,17 @@ theorem CubicConstants.of (R : EllipticRoot I P) (S : PosCalc I) {σ : 𝕜} (h�
     rw [R.quarter _ d3 n3] at this
     rwa [← hq]
 
-theorem CubicConstants.real {σ : ℝ} (E : Ext ℝ) (hσ : σ = 1 ∨ σ = -1) :
-    CubicConstants (Interp.real.withExt E) σ (σ * (Interp.real.withExt E).root 3 2)
-      ((PowerExt.realWith E).pow 3 4⁻¹)
-      ((Interp.real.withExt E).root (2 + σ * (Interp.real.withExt E).root 3 2) 2)
-      ((Interp.real.withExt E).root (2 - σ * (Interp.real.withExt E).root 3 2) 2) := by
-  have hr : ∀ u : ℝ, (Interp.real.withExt E).root u 2 = √u := fun u => by
-    simp [Interp.real, Interp.withExt]
+theorem CubicConstants.real {σ : ℝ} (E : HeadInterpretation ℝ) (hσ : σ = 1 ∨ σ = -1) :
+    CubicConstants (FieldInterpretation.real.withHeadInterpretation E) σ (σ * (FieldInterpretation.real.withHeadInterpretation E).root 3 2)
+      ((PowerExtension.realWithHeads E).pow 3 4⁻¹)
+      ((FieldInterpretation.real.withHeadInterpretation E).root (2 + σ * (FieldInterpretation.real.withHeadInterpretation E).root 3 2) 2)
+      ((FieldInterpretation.real.withHeadInterpretation E).root (2 - σ * (FieldInterpretation.real.withHeadInterpretation E).root 3 2) 2) := by
+  have hr : ∀ u : ℝ, (FieldInterpretation.real.withHeadInterpretation E).root u 2 = √u := fun u => by
+    simp [FieldInterpretation.real, FieldInterpretation.withHeadInterpretation]
   have h3 : √3 ^ 2 = (3 : ℝ) := Real.sq_sqrt (by norm_num)
   have hp : 0 < √(3 : ℝ) := by positivity
   have hlt : √3 < 2 := by nlinarith
-  refine CubicConstants.of (EllipticRoot.real E) (PosCalc.real E)
+  refine CubicConstants.of (EllipticRadicandLaws.real E) (PositivityLaws.real E)
     (by rcases hσ with rfl | rfl <;> norm_num) (show (0 : ℝ) < 3 by norm_num)
     (show (0 : ℝ) < 4 by norm_num) ?_ ?_ ?_ ?_
   · rw [hr, show (4 : ℝ) = 2 ^ 2 by norm_num]; exact Real.sqrt_sq (by norm_num)
@@ -317,30 +317,30 @@ theorem CubicConstants.real {σ : ℝ} (E : Ext ℝ) (hσ : σ = 1 ∨ σ = -1) 
     change 0 < 2 - σ * √3
     rcases hσ with rfl | rfl <;> linarith
 
-theorem sqrt_three_complex (E : Ext ℂ) : (Interp.complex.withExt E).root 3 2 = ((√3 : ℝ) : ℂ) := by
-  have h : (Interp.complex.withExt E).root 3 2 = FnC.sqrt 3 := by
-    simp [Interp.complex, Interp.withExt]
+theorem sqrt_three_complex (E : HeadInterpretation ℂ) : (FieldInterpretation.complex.withHeadInterpretation E).root 3 2 = ((√3 : ℝ) : ℂ) := by
+  have h : (FieldInterpretation.complex.withHeadInterpretation E).root 3 2 = ComplexFunctions.sqrt 3 := by
+    simp [FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation]
   rw [h]
-  refine sqrt_eq (by rw [Complex.ofReal_re]; positivity) ?_
+  refine complex_functions_sqrt_eq_of_sq_eq (by rw [Complex.ofReal_re]; positivity) ?_
   rw [← Complex.ofReal_pow, Real.sq_sqrt (by norm_num)]; norm_num
 
-theorem CubicConstants.complex {σ : ℂ} (E : Ext ℂ) (hσ : σ = 1 ∨ σ = -1) :
-    CubicConstants (Interp.complex.withExt E) σ (σ * (Interp.complex.withExt E).root 3 2)
-      ((PowerExt.complexWith E).pow 3 4⁻¹)
-      ((Interp.complex.withExt E).root (2 + σ * (Interp.complex.withExt E).root 3 2) 2)
-      ((Interp.complex.withExt E).root (2 - σ * (Interp.complex.withExt E).root 3 2) 2) := by
+theorem CubicConstants.complex {σ : ℂ} (E : HeadInterpretation ℂ) (hσ : σ = 1 ∨ σ = -1) :
+    CubicConstants (FieldInterpretation.complex.withHeadInterpretation E) σ (σ * (FieldInterpretation.complex.withHeadInterpretation E).root 3 2)
+      ((PowerExtension.complexWithHeads E).pow 3 4⁻¹)
+      ((FieldInterpretation.complex.withHeadInterpretation E).root (2 + σ * (FieldInterpretation.complex.withHeadInterpretation E).root 3 2) 2)
+      ((FieldInterpretation.complex.withHeadInterpretation E).root (2 - σ * (FieldInterpretation.complex.withHeadInterpretation E).root 3 2) 2) := by
   have h3 : √3 ^ 2 = (3 : ℝ) := Real.sq_sqrt (by norm_num)
   have hp : 0 < √(3 : ℝ) := by positivity
   have hlt : √3 < 2 := by nlinarith
-  have hr : ∀ u : ℝ, 0 < u → (Interp.complex.withExt E).lt 0 (u : ℂ) := fun u hu =>
+  have hr : ∀ u : ℝ, 0 < u → (FieldInterpretation.complex.withHeadInterpretation E).lt 0 (u : ℂ) := fun u hu =>
     ⟨rfl, Complex.ofReal_im u, by simpa using hu⟩
-  refine CubicConstants.of (EllipticRoot.complex E) (PosCalc.complex E)
+  refine CubicConstants.of (EllipticRadicandLaws.complex E) (PositivityLaws.complex E)
     (by rcases hσ with rfl | rfl <;> norm_num) (by simpa using hr 3 (by norm_num))
     (by simpa using hr 4 (by norm_num)) ?_ ?_ ?_ ?_
-  · have h : (Interp.complex.withExt E).root 4 2 = FnC.sqrt 4 := by
-      simp [Interp.complex, Interp.withExt]
+  · have h : (FieldInterpretation.complex.withHeadInterpretation E).root 4 2 = ComplexFunctions.sqrt 4 := by
+      simp [FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation]
     rw [h]
-    exact sqrt_eq (by norm_num) (by norm_num)
+    exact complex_functions_sqrt_eq_of_sq_eq (by norm_num) (by norm_num)
   · rw [sqrt_three_complex]; exact hr _ hp
   · rw [sqrt_three_complex]
     rcases hσ with rfl | rfl
@@ -352,13 +352,13 @@ theorem CubicConstants.complex {σ : ℂ} (E : Ext ℂ) (hσ : σ = 1 ∨ σ = -
     · simpa using hr (2 + √3) (by linarith)
 
 /-- Over ℝ the radicands are positive where `f` is, if `σ` is the sign of `a`. -/
-theorem CubicOK.real {E : Ext ℝ} {σ a r s v : ℝ} {f : ℝ → ℝ} (hσ : σ = 1 ∨ σ = -1) (s0 : s ≠ 0)
+theorem CubicIsAdmissible.real {E : HeadInterpretation ℝ} {σ a r s v : ℝ} {f : ℝ → ℝ} (hσ : σ = 1 ∨ σ = -1) (s0 : s ≠ 0)
     (ha : 0 < σ * a) (hf : f v * s ^ 3 = a * ((s + r * v) * (s ^ 2 - r * s * v + r ^ 2 * v ^ 2)))
-    (h : 0 < f v) : CubicOK (Interp.real.withExt E) σ (σ * (Interp.real.withExt E).root 3 2) r s f v := by
-  have hr : (Interp.real.withExt E).root 3 2 = √3 := by
-    simp [Interp.real, Interp.withExt]
+    (h : 0 < f v) : CubicIsAdmissible (FieldInterpretation.real.withHeadInterpretation E) σ (σ * (FieldInterpretation.real.withHeadInterpretation E).root 3 2) r s f v := by
+  have hr : (FieldInterpretation.real.withHeadInterpretation E).root 3 2 = √3 := by
+    simp [FieldInterpretation.real, FieldInterpretation.withHeadInterpretation]
   rw [hr]
-  have hR := EllipticRoot.real E
+  have hR := EllipticRadicandLaws.real E
   have hs := pow_pos (sq_pos_of_ne_zero s0) 2
   have hsq : σ ^ 2 = 1 := by rcases hσ with rfl | rfl <;> norm_num
   have h1 : 0 < σ * a * (σ * s * (s + r * v)) * (s ^ 2 - r * s * v + r ^ 2 * v ^ 2) := by
@@ -375,23 +375,23 @@ theorem CubicOK.real {E : Ext ℝ} {σ a r s v : ℝ} {f : ℝ → ℝ} (hσ : �
     rw [hsq] at this
     nlinarith [mul_pos h3 (sq_pos_of_ne_zero s0)]
   have hP2 : 0 < (((1 + σ * √3) * s + r * v) ^ 2)⁻¹ := by positivity
-  exact ⟨RootOK.of_pos hR h, hP, RootOK.of_pos hR (mul_pos hQ hP2), RootOK.of_pos hR (mul_pos hX hP2)⟩
+  exact ⟨SquareRootDefinedAndNonzero.of_pos hR h, hP, SquareRootDefinedAndNonzero.of_pos hR (mul_pos hQ hP2), SquareRootDefinedAndNonzero.of_pos hR (mul_pos hX hP2)⟩
 
 /-- Over ℝ a nonzero radicand is positive. -/
-theorem real_pos_of_rootOK {E : Ext ℝ} {u : ℝ} (h : RootOK (Interp.real.withExt E) u) : 0 < u :=
-  lt_of_le_of_ne (by simpa [Interp.real, Interp.withExt, intValue?_two_real] using h.1) h.2.symm
+theorem real_pos_of_squareRootDefinedAndNonzero {E : HeadInterpretation ℝ} {u : ℝ} (h : SquareRootDefinedAndNonzero (FieldInterpretation.real.withHeadInterpretation E) u) : 0 < u :=
+  lt_of_le_of_ne (by simpa [FieldInterpretation.real, FieldInterpretation.withHeadInterpretation, intValue?_two_real] using h.1) h.2.symm
 
-theorem rootOK_of_slit {E : Ext ℂ} {u : ℂ} (h : u ∈ Complex.slitPlane) :
-    RootOK (Interp.complex.withExt E) u :=
+theorem squareRootDefinedAndNonzero_of_mem_slitPlane {E : HeadInterpretation ℂ} {u : ℂ} (h : u ∈ Complex.slitPlane) :
+    SquareRootDefinedAndNonzero (FieldInterpretation.complex.withHeadInterpretation E) u :=
   ⟨⟨intValue?_two_complex, .inl h⟩, Complex.slitPlane_ne_zero h⟩
 
 /-! ### The cuts over ℂ -/
 
 /-- The two radicands of the results vary away from the zero of the denominator. -/
-theorem cubic_cuts {σ ρ r s : ℂ} (hσ : σ ≠ 0) (hρ : ρ ^ 2 = 3) (r0 : r ≠ 0) (s0 : s ≠ 0) (t : ℂ) :
+theorem cubic_radicands_hasNonzeroDerivativeNear {σ ρ r s : ℂ} (hσ : σ ≠ 0) (hρ : ρ ^ 2 = 3) (r0 : r ≠ 0) (s0 : s ≠ 0) (t : ℂ) :
     ∀ᶠ w in 𝓝[≠] t, (∀ᶠ v in 𝓝 w, (1 + ρ) * s + r * v ≠ 0) ∧
-      Varies w (fun v => (s ^ 2 - r * s * v + r ^ 2 * v ^ 2) * (((1 + ρ) * s + r * v) ^ 2)⁻¹) ∧
-      Varies w (fun v => σ * s * (s + r * v) * (((1 + ρ) * s + r * v) ^ 2)⁻¹) := by
+      HasNonzeroDerivativeNear w (fun v => (s ^ 2 - r * s * v + r ^ 2 * v ^ 2) * (((1 + ρ) * s + r * v) ^ 2)⁻¹) ∧
+      HasNonzeroDerivativeNear w (fun v => σ * s * (s + r * v) * (((1 + ρ) * s + r * v) ^ 2)⁻¹) := by
   have h1 : 1 + ρ ≠ 0 := fun h => by
     have : (2 : ℂ) = 0 := by linear_combination (ρ - 1) * h - hρ
     norm_num at this
@@ -401,14 +401,14 @@ theorem cubic_cuts {σ ρ r s : ℂ} (hσ : σ ≠ 0) (hρ : ρ ^ 2 = 3) (r0 : r
   have h3 : 3 + ρ ≠ 0 := fun h => by
     have : (6 : ℂ) = 0 := by linear_combination (3 - ρ) * h + hρ
     norm_num at this
-  filter_upwards [entire_ne (D := fun v => (1 + ρ) * s + r * v) (by fun_prop) (by simp [h1, s0]) t] with w hw
+  filter_upwards [eventually_entire_ne_zero (D := fun v => (1 + ρ) * s + r * v) (by fun_prop) (by simp [h1, s0]) t] with w hw
   have hP : ∀ᶠ v in 𝓝 w, (1 + ρ) * s + r * v ≠ 0 :=
     (by fun_prop : ContinuousAt (fun v => (1 + ρ) * s + r * v) w).eventually_ne hw
   have hl : ∀ v, HasDerivAt (fun v => (1 + ρ) * s + r * v) r v := fun v => by
     simpa using ((hasDerivAt_id' v).const_mul r).const_add ((1 + ρ) * s)
   refine ⟨hP, ⟨fun v => r * s * (-(3 + ρ) * s + (3 + 2 * ρ) * r * v) * (((1 + ρ) * s + r * v) ^ 3)⁻¹, ?_⟩,
     ⟨fun v => σ * s * r * ((ρ - 1) * s - r * v) * (((1 + ρ) * s + r * v) ^ 3)⁻¹, ?_⟩⟩
-  · filter_upwards [hP.filter_mono nhdsWithin_le_nhds, entire_ne (D := fun v =>
+  · filter_upwards [hP.filter_mono nhdsWithin_le_nhds, eventually_entire_ne_zero (D := fun v =>
       -(3 + ρ) * s + (3 + 2 * ρ) * r * v) (by fun_prop) (by simp [h3, s0, -neg_add_rev]) w] with v p1 p2
     refine ⟨?_, mul_ne_zero (mul_ne_zero (mul_ne_zero r0 s0) p2) (inv_ne_zero (pow_ne_zero 3 p1))⟩
     have hN : HasDerivAt (fun v => s ^ 2 - r * s * v + r ^ 2 * v ^ 2) (-(r * s) + r ^ 2 * (2 * v)) v := by
@@ -421,7 +421,7 @@ theorem cubic_cuts {σ ρ r s : ℂ} (hσ : σ ≠ 0) (hρ : ρ ^ 2 = 3) (r0 : r
     rw [hp]
     push_cast
     ring
-  · filter_upwards [hP.filter_mono nhdsWithin_le_nhds, entire_ne (D := fun v => (ρ - 1) * s - r * v)
+  · filter_upwards [hP.filter_mono nhdsWithin_le_nhds, eventually_entire_ne_zero (D := fun v => (ρ - 1) * s - r * v)
       (by fun_prop) (by simp [h2, s0]) w] with v p1 p2
     refine ⟨?_, mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero hσ s0) r0) p2)
       (inv_ne_zero (pow_ne_zero 3 p1))⟩

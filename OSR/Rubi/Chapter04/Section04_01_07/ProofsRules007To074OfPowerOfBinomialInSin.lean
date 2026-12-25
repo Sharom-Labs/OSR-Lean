@@ -1,0 +1,602 @@
+module
+
+public import OSR.FractionalPower.InverseFunctions
+public import OSR.Rubi.Chapter04.Section04_01_07.StatedRules007To074
+public import OSR.Toolkit.MonomialPower
+import Mathlib.Data.String.Basic
+import OSR.Rubi.Stated.Common
+import OSR.Toolkit.FactorReduction
+import OSR.Toolkit.ReductionScale
+import OSR.Toolkit.SubstitutionRule
+
+@[expose] public section
+noncomputable section
+
+/-! # Rubi section 4.1.7: proofs (core v2 layout, docs/core-v2.md) -/
+
+namespace OSR.Rubi
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common Filter Topology
+
+theorem rubi04_01_07Rule047PowerOfBinomialInSinUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule047PowerOfBinomialInSinUnevaluated.heads rubi04_01_07Rule047PowerOfBinomialInSinUnevaluated .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule047PowerOfBinomialInSinUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+theorem rubi04_01_07Rule047PowerOfBinomialInSinUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule047PowerOfBinomialInSinUnevaluated.heads rubi04_01_07Rule047PowerOfBinomialInSinUnevaluated .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule047PowerOfBinomialInSinUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+theorem rubi04_01_07Rule054SinPowerTimesPowerOfBinomialInSinUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule054SinPowerTimesPowerOfBinomialInSinUnevaluated.heads rubi04_01_07Rule054SinPowerTimesPowerOfBinomialInSinUnevaluated .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule054SinPowerTimesPowerOfBinomialInSinUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+theorem rubi04_01_07Rule054SinPowerTimesPowerOfBinomialInSinUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule054SinPowerTimesPowerOfBinomialInSinUnevaluated.heads rubi04_01_07Rule054SinPowerTimesPowerOfBinomialInSinUnevaluated .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule054SinPowerTimesPowerOfBinomialInSinUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+theorem rubi04_01_07Rule055SinPowerTimesPowerOfBinomialInSinUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule055SinPowerTimesPowerOfBinomialInSinUnevaluated.heads rubi04_01_07Rule055SinPowerTimesPowerOfBinomialInSinUnevaluated .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule055SinPowerTimesPowerOfBinomialInSinUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+theorem rubi04_01_07Rule055SinPowerTimesPowerOfBinomialInSinUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule055SinPowerTimesPowerOfBinomialInSinUnevaluated.heads rubi04_01_07Rule055SinPowerTimesPowerOfBinomialInSinUnevaluated .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule055SinPowerTimesPowerOfBinomialInSinUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+theorem rubi04_01_07Rule062CosPowerTimesPowerOfBinomialInSinUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule062CosPowerTimesPowerOfBinomialInSinUnevaluated.heads rubi04_01_07Rule062CosPowerTimesPowerOfBinomialInSinUnevaluated .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule062CosPowerTimesPowerOfBinomialInSinUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+theorem rubi04_01_07Rule062CosPowerTimesPowerOfBinomialInSinUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule062CosPowerTimesPowerOfBinomialInSinUnevaluated.heads rubi04_01_07Rule062CosPowerTimesPowerOfBinomialInSinUnevaluated .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule062CosPowerTimesPowerOfBinomialInSinUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+theorem rubi04_01_07Rule069TanPowerTimesPowerOfBinomialInSinUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule069TanPowerTimesPowerOfBinomialInSinUnevaluated.heads rubi04_01_07Rule069TanPowerTimesPowerOfBinomialInSinUnevaluated .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule069TanPowerTimesPowerOfBinomialInSinUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+theorem rubi04_01_07Rule069TanPowerTimesPowerOfBinomialInSinUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule069TanPowerTimesPowerOfBinomialInSinUnevaluated.heads rubi04_01_07Rule069TanPowerTimesPowerOfBinomialInSinUnevaluated .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule069TanPowerTimesPowerOfBinomialInSinUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
+
+theorem rubi04_01_07Rule040FunctionTimesSinPowerRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (Mo : MonomialLaws I P) (hc : ArccoshDerivativeLaws I) :
+    ReductionHoldsForAllExponents I P "x" rubi04_01_07Rule040FunctionTimesSinPowerRewriting.conditions rubi04_01_07Rule040FunctionTimesSinPowerRewriting.body rubi04_01_07Rule040FunctionTimesSinPowerRewriting.result rubi04_01_07Rule040FunctionTimesSinPowerRewriting.integrals := by
+  refine L.reduction_holds_of_pulled_out_factor (derivative% (InterpretationLaws.constantFactorRule rubi04_01_07Rule040FunctionTimesSinPowerRewriting)) rfl
+      (by decide) fun env hc x hF _ => ?_
+  simp only [rubi04_01_07Rule040FunctionTimesSinPowerRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers, DefinedWithPowers, evalArgumentsWithPowers,
+    DefinedArgumentsWithPowers, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, IsDifferentiableTerm, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "b" = b, env "c" = c, env "e" = e, env "f" = f, env "n" = n, env "p" = p at *
+  have hdu : I.ext.fnDefined "u" [x] := hF.1
+  have hdk : I.ext.fnDefined "k" [p] := hc.1.1
+  simp only [hdu, hdk, true_and, and_true] at hc hF ⊢
+  generalize I.ext.fn "u" [x] = u at *
+  generalize I.ext.fn "k" [p] = k at *
+  obtain ⟨⟨k1, rfl⟩, Ho1, Ho2⟩ := hc
+  obtain ⟨H1, H2⟩ := hF
+  have hp1 := L.shift (v := c * I.sin (e + f * x)) (e := n + -1) (r := P.pow (c * I.sin
+      (e + f * x)) n * (c * I.sin (e + f * x))⁻¹) 1 (-1) H1 rfl
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  simp only [hp1.2, and_true]
+  have hn1 : b ≠ 0 := fun h => (L.pow.ne_zero _ _ H2) (by
+      linear_combination P.pow (c * I.sin (e + f * x)) n * h)
+  have hp2 := L.pow_eq_of_zpow_eq (v := b) (e := (k1 : 𝕜)) (r := b ^ k1) k1 (hn1)
+      (by push_cast; ring) (rfl)
+  have hz1 : P.pow (c * I.sin (e + f * x)) n ^ (-k1) = (P.pow (c * I.sin (e + f * x)) n ^ k1)⁻¹ :=
+      zpow_eq_of_exponent_shift (n := k1) (L.pow_ne H1) (-1) 0 (by ring) (by
+      simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+        mul_one])
+  have hz2 : b ^ (-k1) = (b ^ k1)⁻¹ := zpow_eq_of_exponent_shift (n := k1) hn1 (-1) 0 (by ring) (by
+      simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+        mul_one])
+  have hb1 : (b * P.pow (c * I.sin (e + f * x)) n) ^ (-k1) = (P.pow (c * I.sin
+      (e + f * x)) n ^ k1)⁻¹ * (b ^ k1)⁻¹ := by
+    rw [show b * P.pow (c * I.sin (e + f * x)) n = P.pow (c * I.sin (e + f * x)) n * b by
+        ring, mul_zpow, hz1, hz2]
+  have hp3 := L.shift (v := b * P.pow (c * I.sin (e + f * x)) n) (e := p + -1 * (k1 : 𝕜)) (r :=
+      P.pow (b * P.pow (c * I.sin (e + f * x)) n) p * ((P.pow (c * I.sin (e + f * x)) n ^ k1)⁻¹ *
+      (b ^ k1)⁻¹)) 1 (-k1) H2 rfl
+      (by push_cast; ring) (by
+          rw [hb1] <;> simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat,
+            pow_zero, pow_one, mul_one, one_mul])
+  have hd1 : P.powDefined (b * P.pow (c * I.sin (e + f * x)) n) p := (show b * P.pow (c * I.sin
+      (e + f * x)) n = b * P.pow (c * I.sin (e + f * x)) n by ring) ▸ H2
+  have hl1 : P.powDefined (c * I.sin (e + f * x)) (n * (p + -1 * (k1 : 𝕜))) := Mo.powDefined_of_nested_power H1 hd1
+      (fun ⟨u, hu⟩ ⟨w, hw⟩ => ⟨1 * u * w + ((-k1)) * w + 0, by
+      push_cast; linear_combination (1 * n) * hu + ((1 : 𝕜) * u + (-(k1 : 𝕜))) * hw⟩) Mo.one
+        (Ho1.elim (fun ⟨z, hz⟩ => (em (∃ j : ℤ, n = j)).elim (fun ⟨j, hj⟩ => .inl ⟨1 * z +
+        ((-k1)) * j + 0, by
+        push_cast; linear_combination (1) * hz + (-(k1 : 𝕜)) * hj⟩) fun hj => .inr
+          (.inr hj)) fun h => .inr (by simpa only [sub_eq_add_neg] using h)) (Ho2.elim (fun ⟨z,
+          hz⟩ => (em (∃ j : ℤ, n = j)).elim (fun ⟨j, hj⟩ => .inl ⟨1 * z + ((-k1)) * j + 0,
+          by push_cast; linear_combination (1) * hz + (-(k1 : 𝕜)) * hj⟩) fun hj => .inr
+          (.inl hj)) fun h => .inr (by simpa only [sub_eq_add_neg] using h))
+  have hz3 : P.pow (c * I.sin (e + f * x)) n ^ (-k1 - 1) = (P.pow (c * I.sin
+      (e + f * x)) n ^ k1)⁻¹ * (P.pow (c * I.sin (e + f * x)) n)⁻¹ := zpow_eq_of_exponent_shift (n := k1)
+      (L.pow_ne H1) (-1) (-1) (by ring) (by
+      simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+        mul_one])
+  have hz4 : b ^ (-k1 - 1) = (b ^ k1)⁻¹ * b⁻¹ := zpow_eq_of_exponent_shift (n := k1) hn1 (-1) (-1) (by ring)
+      (by
+      simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+        mul_one])
+  have hb2 : (b * P.pow (c * I.sin (e + f * x)) n) ^ (-k1 - 1) = (P.pow (c * I.sin
+      (e + f * x)) n ^ k1)⁻¹ * (P.pow (c * I.sin (e + f * x)) n)⁻¹ * ((b ^ k1)⁻¹ * b⁻¹) := by
+    rw [show b * P.pow (c * I.sin (e + f * x)) n = P.pow (c * I.sin (e + f * x)) n * b by
+        ring, mul_zpow, hz3, hz4]
+  have hp4 := L.shift (v := b * P.pow (c * I.sin (e + f * x)) n) (e := p + -1 * (k1 : 𝕜) + -1)
+      (r := P.pow (b * P.pow (c * I.sin (e + f * x)) n) p * ((P.pow (c * I.sin
+      (e + f * x)) n ^ k1)⁻¹ * (P.pow (c * I.sin (e + f * x)) n)⁻¹ * ((b ^ k1)⁻¹ * b⁻¹))) 1
+      (-k1 - 1) H2 rfl
+      (by push_cast; ring) (by
+          rw [hb2] <;> simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat,
+            pow_zero, pow_one, mul_one, one_mul])
+  have hp5 := L.shift (v := c * I.sin (e + f * x)) (e := n * (p + -1 * (k1 : 𝕜)) + -1) (r := P.pow
+      (c * I.sin (e + f * x)) (n * (p + -1 * (k1 : 𝕜))) * (c * I.sin (e + f * x))⁻¹) 1 (-1) hl1 rfl
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  have hp6 := L.pow_eq_of_two_exponent_integer_shift (v := c * I.sin (e + f * x)) (e := n * p) (r := P.pow (c * I.sin
+      (e + f * x)) (n * (p + -1 * (k1 : 𝕜))) * P.pow (c * I.sin (e + f * x)) n ^ k1) 1 k1 0 hl1 H1
+      rfl (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  simp only [hp2.2, hp3.2, hp4.2, hp5.2, hp6.2, and_true]
+  refine ⟨hp6.1, ⟨⟨hp2.1, H1, hp3.1⟩, hl1, (L.pow_ne hl1)⟩, fun ψ => ?_⟩
+  have hx1 : P.pow (c * I.sin (e + f * x)) (n * (p + -1 * (k1 : 𝕜))) ≠ 0 := (L.pow_ne hl1)
+  have hx2 : P.pow (c * I.sin (e + f * x)) n ≠ 0 := (L.pow_ne H1)
+  have hx3 : P.pow (c * I.sin (e + f * x)) n ^ k1 ≠ 0 := (zpow_ne_zero k1 (L.pow_ne H1))
+  have hx4 : b ^ k1 ≠ 0 := (zpow_ne_zero k1 hn1)
+  have hn3 : c ≠ 0 := fun h => (L.pow.ne_zero _ _ H1) (by linear_combination I.sin (e + f * x) * h)
+  have hn4 : I.sin (e + f * x) ≠ 0 := fun h => (L.pow.ne_zero _ _ H1) (by linear_combination c * h)
+  generalize I.sin (e + f * x) = X1 at *
+  generalize P.pow (c * X1) n = X2 at *
+  generalize P.pow (b * X2) p = X3 at *
+  generalize b ^ k1 = X4 at *
+  generalize X2 ^ k1 = X5 at *
+  generalize P.pow (c * X1) (n * (p + -1 * (k1 : 𝕜))) = X6 at *
+  generalize I.cos (e + f * x) = X7 at *
+  field_simp
+  ring
+
+theorem rubi04_01_07Rule040FunctionTimesSinPowerRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule040FunctionTimesSinPowerRewriting.heads rubi04_01_07Rule040FunctionTimesSinPowerRewriting .real :=
+  ⟨by
+      simp [AllHeadsHaveMeaning, rubi04_01_07Rule040FunctionTimesSinPowerRewriting.heads], fun E _ => rubi04_01_07Rule040FunctionTimesSinPowerRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)
+        (MonomialLaws.realWithHeads E) (ArccoshDerivativeLaws.real_with_heads E)⟩
+
+theorem rubi04_01_07Rule071CotPowerTimesPowerOfBinomialInSinRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (Mo : MonomialLaws I P) (hc : ArccoshDerivativeLaws I) :
+    ReductionHoldsForAllExponents I P "x" rubi04_01_07Rule071CotPowerTimesPowerOfBinomialInSinRewriting.conditions rubi04_01_07Rule071CotPowerTimesPowerOfBinomialInSinRewriting.body rubi04_01_07Rule071CotPowerTimesPowerOfBinomialInSinRewriting.result rubi04_01_07Rule071CotPowerTimesPowerOfBinomialInSinRewriting.integrals := by
+  refine L.reduction_holds_of_pulled_out_factor (derivative% (InterpretationLaws.constantFactorRule rubi04_01_07Rule071CotPowerTimesPowerOfBinomialInSinRewriting)) rfl
+      (by decide) fun env hc x hF _ => ?_
+  simp only [rubi04_01_07Rule071CotPowerTimesPowerOfBinomialInSinRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers, DefinedWithPowers, evalArgumentsWithPowers,
+    DefinedArgumentsWithPowers, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, IsDifferentiableTerm, List.map_cons, List.map_nil] at hc hF ⊢
+  simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq] at hF ⊢
+  generalize env "d" = d, env "e" = e, env "f" = f, env "m" = m, env "a" = a, env "b" = b,
+      env "c" = c, env "n" = n, env "p" = p at *
+  have hdk : I.ext.fnDefined "k" [m] := hc.1
+  simp only [hdk, true_and, and_true] at hc hF ⊢
+  generalize I.ext.fn "k" [m] = k at *
+  obtain ⟨k1, rfl⟩ := hc
+  obtain ⟨⟨H1, H2⟩, H3, H4⟩ := hF
+  have hx1 : I.sin (e + f * x) ≠ 0 := (L.fn.cot_ne _ H1)
+  have hn1 : I.cos (e + f * x) ≠ 0 := fun h => (L.pow.ne_zero _ _ H2) (by
+    rw [show d * (I.cos (e + f * x) * (I.sin (e + f * x))⁻¹) = I.cos (e + f * x) * (d / I.sin
+        (e + f * x)) by
+        (generalize I.cos (e + f * x) = X2 at *; generalize I.sin
+          (e + f * x) = X1 at *; field_simp <;> ring), h, zero_mul])
+  have hz1 : I.cos (e + f * x) ^ (-k1) = (I.cos (e + f * x) ^ k1)⁻¹ := zpow_eq_of_exponent_shift (n := k1) hn1
+      (-1) 0 (by ring) (by
+      simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+        mul_one])
+  have hn2 : d ≠ 0 := fun h => (L.pow.ne_zero _ _ H2) (by
+    rw [show d * (I.cos (e + f * x) * (I.sin (e + f * x))⁻¹) = d * (I.cos (e + f * x) / I.sin
+        (e + f * x)) by
+        (generalize I.cos (e + f * x) = X2 at *; generalize I.sin
+          (e + f * x) = X1 at *; field_simp <;> ring), h, zero_mul])
+  have hz2 : d ^ (-k1) = (d ^ k1)⁻¹ := zpow_eq_of_exponent_shift (n := k1) hn2 (-1) 0 (by ring) (by
+      simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+        mul_one])
+  have hb1 : (d * (I.cos (e + f * x) * (I.sin (e + f * x))⁻¹)) ^ (-k1) = (I.cos
+      (e + f * x) ^ k1)⁻¹ * (d ^ k1)⁻¹ * I.sin (e + f * x) ^ k1 := by
+    rw [show d * (I.cos (e + f * x) * (I.sin (e + f * x))⁻¹) = I.cos (e + f * x) * d * I.sin
+        (e + f * x) ^ (-1 : ℤ) by
+        (generalize I.cos (e + f * x) = X2 at *; generalize I.sin
+          (e + f * x) = X1 at *; field_simp <;> ring), mul_zpow, mul_zpow, ← zpow_mul (I.sin
+          (e + f * x)), show (-1 : ℤ) * (-k1) = k1 by ring, hz1, hz2]
+  have hp1 := L.shift (v := d * (I.cos (e + f * x) * (I.sin (e + f * x))⁻¹)) (e := m + -1 *
+      (k1 : 𝕜)) (r := P.pow (d * (I.cos (e + f * x) * (I.sin (e + f * x))⁻¹)) m * ((I.cos
+      (e + f * x) ^ k1)⁻¹ * (d ^ k1)⁻¹ * I.sin (e + f * x) ^ k1)) 1 (-k1) H2 rfl
+      (by push_cast; ring) (by
+          rw [hb1] <;> simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat,
+            pow_zero, pow_one, mul_one, one_mul])
+  have hm1 : PowerHasValue P (I.sin (e + f * x) * (I.cos (e + f * x))⁻¹ * d⁻¹) (m + -1 * (k1 : 𝕜))
+      ((P.pow (d * (I.cos (e + f * x) * (I.sin (e + f * x))⁻¹)) m * ((I.cos (e + f * x) ^ k1)⁻¹ *
+      (d ^ k1)⁻¹ * I.sin (e + f * x) ^ k1))⁻¹) := (Mo.inv hp1).congr (by
+      have hz0 : I.cos (e + f * x) ≠ 0 := hn1; have hz1 : d ≠ 0 := hn2; have hz2 : I.sin
+        (e + f * x) ≠ 0 := (L.fn.cot_ne _ H1); first | ring1 | (field_simp <;> ring))
+  have hp2 := L.shift (v := I.sin (e + f * x) * (I.cos (e + f * x))⁻¹ * d⁻¹) (e := m + -1 *
+      (k1 : 𝕜)) (r := (P.pow (d * (I.cos (e + f * x) * (I.sin (e + f * x))⁻¹)) m * ((I.cos
+      (e + f * x) ^ k1)⁻¹ * (d ^ k1)⁻¹ * I.sin (e + f * x) ^ k1))⁻¹) 1 0 hm1.1 rfl
+      (by push_cast; ring) (by
+          rw [hm1.2] <;> simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat,
+            pow_zero, pow_one, mul_one, one_mul])
+  have hz3 : I.cos (e + f * x) ^ (-k1 - 1) = (I.cos (e + f * x) ^ k1)⁻¹ * (I.cos (e + f * x))⁻¹ :=
+      zpow_eq_of_exponent_shift (n := k1) hn1 (-1) (-1) (by ring) (by
+      simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+        mul_one])
+  have hz4 : d ^ (-k1 - 1) = (d ^ k1)⁻¹ * d⁻¹ := zpow_eq_of_exponent_shift (n := k1) hn2 (-1) (-1) (by ring)
+      (by
+      simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+        mul_one])
+  have hz5 : I.sin (e + f * x) ^ (k1 + 1) = I.sin (e + f * x) ^ k1 * I.sin (e + f * x) :=
+      zpow_eq_of_exponent_shift (n := k1) (L.fn.cot_ne _ H1) 1 1 (by ring) (by
+      simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+        mul_one])
+  have hb2 : (d * (I.cos (e + f * x) * (I.sin (e + f * x))⁻¹)) ^ (-k1 - 1) = (I.cos
+      (e + f * x) ^ k1)⁻¹ * (I.cos (e + f * x))⁻¹ * ((d ^ k1)⁻¹ * d⁻¹) * (I.sin
+      (e + f * x) ^ k1 * I.sin (e + f * x)) := by
+    rw [show d * (I.cos (e + f * x) * (I.sin (e + f * x))⁻¹) = I.cos (e + f * x) * d * I.sin
+        (e + f * x) ^ (-1 : ℤ) by
+        (generalize I.cos (e + f * x) = X2 at *; generalize I.sin
+          (e + f * x) = X1 at *; field_simp <;> ring), mul_zpow, mul_zpow, ← zpow_mul (I.sin
+          (e + f * x)), show (-1 : ℤ) * (-k1 - 1) = k1 + 1 by ring, hz3, hz4, hz5]
+  have hp3 := L.shift (v := d * (I.cos (e + f * x) * (I.sin (e + f * x))⁻¹)) (e := m + -1 *
+      (k1 : 𝕜) + -1) (r := P.pow (d * (I.cos (e + f * x) * (I.sin (e + f * x))⁻¹)) m * ((I.cos
+      (e + f * x) ^ k1)⁻¹ * (I.cos (e + f * x))⁻¹ * ((d ^ k1)⁻¹ * d⁻¹) * (I.sin
+      (e + f * x) ^ k1 * I.sin (e + f * x)))) 1 (-k1 - 1) H2 rfl
+      (by push_cast; ring) (by
+          rw [hb2] <;> simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat,
+            pow_zero, pow_one, mul_one, one_mul])
+  have hp4 := L.shift (v := I.sin (e + f * x) * (I.cos (e + f * x))⁻¹ * d⁻¹) (e := m + -1 *
+      (k1 : 𝕜) + -1) (r := (P.pow (d * (I.cos (e + f * x) * (I.sin (e + f * x))⁻¹)) m * ((I.cos
+      (e + f * x) ^ k1)⁻¹ * (d ^ k1)⁻¹ * I.sin (e + f * x) ^ k1))⁻¹ * (I.sin (e + f * x) * (I.cos
+      (e + f * x))⁻¹ * d⁻¹)⁻¹) 1 (-1) hm1.1 rfl
+      (by push_cast; ring) (by
+          rw [hm1.2] <;> simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat,
+            pow_zero, pow_one, mul_one, one_mul])
+  have hz6 : I.sin (e + f * x) ^ (-k1) = (I.sin (e + f * x) ^ k1)⁻¹ := zpow_eq_of_exponent_shift (n := k1)
+      (L.fn.cot_ne _ H1) (-1) 0 (by ring) (by
+      simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+        mul_one])
+  have hb3 : (I.sin (e + f * x) * (I.cos (e + f * x))⁻¹ * d⁻¹) ^ (-k1) = (I.sin
+      (e + f * x) ^ k1)⁻¹ * I.cos (e + f * x) ^ k1 * d ^ k1 := by
+    rw [show I.sin (e + f * x) * (I.cos (e + f * x))⁻¹ * d⁻¹ = I.sin (e + f * x) * I.cos
+        (e + f * x) ^ (-1 : ℤ) * d ^ (-1 : ℤ) by
+        (generalize I.cos (e + f * x) = X2 at *; generalize I.sin
+          (e + f * x) = X1 at *; field_simp <;> ring), mul_zpow, mul_zpow, ← zpow_mul (I.cos
+          (e + f * x)), ← zpow_mul d, show (-1 : ℤ) * (-k1) = k1 by ring, hz6]
+  have hp5 := L.shift (v := I.sin (e + f * x) * (I.cos (e + f * x))⁻¹ * d⁻¹) (e := -1 * m) (r :=
+      (P.pow (d * (I.cos (e + f * x) * (I.sin (e + f * x))⁻¹)) m * ((I.cos (e + f * x) ^ k1)⁻¹ *
+      (d ^ k1)⁻¹ * I.sin (e + f * x) ^ k1))⁻¹⁻¹ * ((I.sin (e + f * x) ^ k1)⁻¹ * I.cos
+      (e + f * x) ^ k1 * d ^ k1)) (-1) (-k1) hm1.1 rfl
+      (by push_cast; ring) (by
+          rw [hm1.2, hb3] <;> simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat,
+            pow_zero, pow_one, mul_one, one_mul])
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2, hp5.2, and_true]
+  refine ⟨⟨⟨⟨(L.fn.tan_of _ hn1), hn2⟩, hp5.1⟩, H3, H4⟩, ⟨⟨⟨H1, hp1.1⟩, ⟨(L.fn.tan_of _ hn1), hn2⟩,
+      hp2.1⟩, fun _ => FunctionHasDerivativeAt.cot L.fn H1 rfl, fun _ => FunctionHasDerivativeAt.tan L.fn (L.fn.tan_of _ hn1) rfl⟩,
+      fun ψ => ?_⟩
+  have hx2 : P.pow (d * (I.cos (e + f * x) * (I.sin (e + f * x))⁻¹)) m ≠ 0 := (L.pow_ne H2)
+  have hx3 : I.cos (e + f * x) ^ k1 ≠ 0 := (zpow_ne_zero k1 hn1)
+  have hx4 : d ^ k1 ≠ 0 := (zpow_ne_zero k1 hn2)
+  have hx5 : I.sin (e + f * x) ^ k1 ≠ 0 := (zpow_ne_zero k1 (L.fn.cot_ne _ H1))
+  generalize I.sin (e + f * x) = X1 at *
+  generalize I.cos (e + f * x) = X2 at *
+  generalize P.pow (d * (X2 * X1⁻¹)) m = X3 at *
+  generalize P.pow (c * X1) n = X4 at *
+  generalize X2 ^ k1 = X5 at *
+  generalize d ^ k1 = X6 at *
+  generalize X1 ^ k1 = X7 at *
+  generalize P.pow (a + b * X4) p = X8 at *
+  field_simp
+  ring
+
+theorem rubi04_01_07Rule071CotPowerTimesPowerOfBinomialInSinRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule071CotPowerTimesPowerOfBinomialInSinRewriting.heads rubi04_01_07Rule071CotPowerTimesPowerOfBinomialInSinRewriting .real :=
+  ⟨by
+      simp [AllHeadsHaveMeaning, rubi04_01_07Rule071CotPowerTimesPowerOfBinomialInSinRewriting.heads], fun E _ => rubi04_01_07Rule071CotPowerTimesPowerOfBinomialInSinRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)
+        (MonomialLaws.realWithHeads E) (ArccoshDerivativeLaws.real_with_heads E)⟩
+
+theorem rubi04_01_07Rule072SecPowerTimesPowerOfBinomialInSinRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (Mo : MonomialLaws I P) (hc : ArccoshDerivativeLaws I) :
+    ReductionHoldsForAllExponents I P "x" rubi04_01_07Rule072SecPowerTimesPowerOfBinomialInSinRewriting.conditions rubi04_01_07Rule072SecPowerTimesPowerOfBinomialInSinRewriting.body rubi04_01_07Rule072SecPowerTimesPowerOfBinomialInSinRewriting.result rubi04_01_07Rule072SecPowerTimesPowerOfBinomialInSinRewriting.integrals := by
+  refine L.reduction_holds_of_pulled_out_factor (derivative% (InterpretationLaws.constantFactorRule rubi04_01_07Rule072SecPowerTimesPowerOfBinomialInSinRewriting)) rfl
+      (by decide) fun env hc x hF _ => ?_
+  simp only [rubi04_01_07Rule072SecPowerTimesPowerOfBinomialInSinRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers, DefinedWithPowers, evalArgumentsWithPowers,
+    DefinedArgumentsWithPowers, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, IsDifferentiableTerm, List.map_cons, List.map_nil] at hc hF ⊢
+  simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq] at hF ⊢
+  generalize env "d" = d, env "e" = e, env "f" = f, env "m" = m, env "a" = a, env "b" = b,
+      env "c" = c, env "n" = n, env "p" = p at *
+  have hdk : I.ext.fnDefined "k" [m] := hc.1
+  simp only [hdk, true_and, and_true] at hc hF ⊢
+  generalize I.ext.fn "k" [m] = k at *
+  obtain ⟨k1, rfl⟩ := hc
+  obtain ⟨⟨H1, H2⟩, H3, H4⟩ := hF
+  have hx1 : I.cos (e + f * x) ≠ 0 := (L.fn.sec_ne _ H1)
+  have hn1 : d ≠ 0 := fun h => (L.pow.ne_zero _ _ H2) (by
+    rw [show d * (I.cos (e + f * x))⁻¹ = d * (1 / I.cos (e + f * x)) by
+        (generalize I.cos (e + f * x) = X1 at *; field_simp <;> ring), h, zero_mul])
+  have hz1 : d ^ (-k1) = (d ^ k1)⁻¹ := zpow_eq_of_exponent_shift (n := k1) hn1 (-1) 0 (by ring) (by
+      simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+        mul_one])
+  have hb1 : (d * (I.cos (e + f * x))⁻¹) ^ (-k1) = (d ^ k1)⁻¹ * I.cos (e + f * x) ^ k1 := by
+    rw [show d * (I.cos (e + f * x))⁻¹ = d * I.cos (e + f * x) ^ (-1 : ℤ) by
+        (generalize I.cos (e + f * x) = X1 at *; field_simp <;> ring), mul_zpow, ← zpow_mul (I.cos
+          (e + f * x)), show (-1 : ℤ) * (-k1) = k1 by ring, hz1]
+  have hp1 := L.shift (v := d * (I.cos (e + f * x))⁻¹) (e := m + -1 * (k1 : 𝕜)) (r := P.pow (d *
+      (I.cos (e + f * x))⁻¹) m * ((d ^ k1)⁻¹ * I.cos (e + f * x) ^ k1)) 1 (-k1) H2 rfl
+      (by push_cast; ring) (by
+          rw [hb1] <;> simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat,
+            pow_zero, pow_one, mul_one, one_mul])
+  have hm1 : PowerHasValue P (I.cos (e + f * x) * d⁻¹) (m + -1 * (k1 : 𝕜)) ((P.pow (d * (I.cos
+      (e + f * x))⁻¹) m * ((d ^ k1)⁻¹ * I.cos (e + f * x) ^ k1))⁻¹) := (Mo.inv hp1).congr
+      (by
+      have hz0 : I.cos (e + f * x) ≠ 0 := (L.fn.sec_ne _ H1); have hz1 : d ≠ 0 :=
+        hn1; first | ring1 | (field_simp <;> ring))
+  have hp2 := L.shift (v := I.cos (e + f * x) * d⁻¹) (e := m + -1 * (k1 : 𝕜)) (r := (P.pow (d *
+      (I.cos (e + f * x))⁻¹) m * ((d ^ k1)⁻¹ * I.cos (e + f * x) ^ k1))⁻¹) 1 0 hm1.1 rfl
+      (by push_cast; ring) (by
+          rw [hm1.2] <;> simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat,
+            pow_zero, pow_one, mul_one, one_mul])
+  have hz2 : d ^ (-k1 - 1) = (d ^ k1)⁻¹ * d⁻¹ := zpow_eq_of_exponent_shift (n := k1) hn1 (-1) (-1) (by ring)
+      (by
+      simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+        mul_one])
+  have hz3 : I.cos (e + f * x) ^ (k1 + 1) = I.cos (e + f * x) ^ k1 * I.cos (e + f * x) :=
+      zpow_eq_of_exponent_shift (n := k1) (L.fn.sec_ne _ H1) 1 1 (by ring) (by
+      simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+        mul_one])
+  have hb2 : (d * (I.cos (e + f * x))⁻¹) ^ (-k1 - 1) = (d ^ k1)⁻¹ * d⁻¹ * (I.cos
+      (e + f * x) ^ k1 * I.cos (e + f * x)) := by
+    rw [show d * (I.cos (e + f * x))⁻¹ = d * I.cos (e + f * x) ^ (-1 : ℤ) by
+        (generalize I.cos (e + f * x) = X1 at *; field_simp <;> ring), mul_zpow, ← zpow_mul (I.cos
+          (e + f * x)), show (-1 : ℤ) * (-k1 - 1) = k1 + 1 by ring, hz2, hz3]
+  have hp3 := L.shift (v := d * (I.cos (e + f * x))⁻¹) (e := m + -1 * (k1 : 𝕜) + -1) (r := P.pow
+      (d * (I.cos (e + f * x))⁻¹) m * ((d ^ k1)⁻¹ * d⁻¹ * (I.cos (e + f * x) ^ k1 * I.cos
+      (e + f * x)))) 1 (-k1 - 1) H2 rfl
+      (by push_cast; ring) (by
+          rw [hb2] <;> simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat,
+            pow_zero, pow_one, mul_one, one_mul])
+  have hp4 := L.shift (v := I.cos (e + f * x) * d⁻¹) (e := m + -1 * (k1 : 𝕜) + -1) (r := (P.pow
+      (d * (I.cos (e + f * x))⁻¹) m * ((d ^ k1)⁻¹ * I.cos (e + f * x) ^ k1))⁻¹ * (I.cos
+      (e + f * x) * d⁻¹)⁻¹) 1 (-1) hm1.1 rfl
+      (by push_cast; ring) (by
+          rw [hm1.2] <;> simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat,
+            pow_zero, pow_one, mul_one, one_mul])
+  have hz4 : I.cos (e + f * x) ^ (-k1) = (I.cos (e + f * x) ^ k1)⁻¹ := zpow_eq_of_exponent_shift (n := k1)
+      (L.fn.sec_ne _ H1) (-1) 0 (by ring) (by
+      simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+        mul_one])
+  have hb3 : (I.cos (e + f * x) * d⁻¹) ^ (-k1) = (I.cos (e + f * x) ^ k1)⁻¹ * d ^ k1 := by
+    rw [show I.cos (e + f * x) * d⁻¹ = I.cos (e + f * x) * d ^ (-1 : ℤ) by
+        (generalize I.cos (e + f * x) = X1 at *; field_simp <;> ring), mul_zpow, ← zpow_mul d, show
+          (-1 : ℤ) * (-k1) = k1 by ring, hz4]
+  have hp5 := L.shift (v := I.cos (e + f * x) * d⁻¹) (e := -1 * m) (r := (P.pow (d * (I.cos
+      (e + f * x))⁻¹) m * ((d ^ k1)⁻¹ * I.cos (e + f * x) ^ k1))⁻¹⁻¹ * ((I.cos
+      (e + f * x) ^ k1)⁻¹ * d ^ k1)) (-1) (-k1) hm1.1 rfl
+      (by push_cast; ring) (by
+          rw [hm1.2, hb3] <;> simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat,
+            pow_zero, pow_one, mul_one, one_mul])
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2, hp5.2, and_true]
+  refine ⟨⟨⟨hn1, hp5.1⟩, H3, H4⟩, ⟨⟨⟨H1, hp1.1⟩, hn1, hp2.1⟩, fun _ => FunctionHasDerivativeAt.sec L.fn H1 rfl⟩,
+      fun ψ => ?_⟩
+  have hx2 : P.pow (d * (I.cos (e + f * x))⁻¹) m ≠ 0 := (L.pow_ne H2)
+  have hx3 : I.cos (e + f * x) ^ k1 ≠ 0 := (zpow_ne_zero k1 (L.fn.sec_ne _ H1))
+  have hx4 : d ^ k1 ≠ 0 := (zpow_ne_zero k1 hn1)
+  generalize I.cos (e + f * x) = X1 at *
+  generalize I.sin (e + f * x) = X2 at *
+  generalize P.pow (d * X1⁻¹) m = X3 at *
+  generalize P.pow (c * X2) n = X4 at *
+  generalize d ^ k1 = X5 at *
+  generalize X1 ^ k1 = X6 at *
+  generalize P.pow (a + b * X4) p = X7 at *
+  field_simp
+  ring
+
+theorem rubi04_01_07Rule072SecPowerTimesPowerOfBinomialInSinRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule072SecPowerTimesPowerOfBinomialInSinRewriting.heads rubi04_01_07Rule072SecPowerTimesPowerOfBinomialInSinRewriting .real :=
+  ⟨by
+      simp [AllHeadsHaveMeaning, rubi04_01_07Rule072SecPowerTimesPowerOfBinomialInSinRewriting.heads], fun E _ => rubi04_01_07Rule072SecPowerTimesPowerOfBinomialInSinRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)
+        (MonomialLaws.realWithHeads E) (ArccoshDerivativeLaws.real_with_heads E)⟩
+
+theorem rubi04_01_07Rule074CscPowerTimesPowerOfBinomialInSinRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (Mo : MonomialLaws I P) (hc : ArccoshDerivativeLaws I) :
+    ReductionHoldsForAllExponents I P "x" rubi04_01_07Rule074CscPowerTimesPowerOfBinomialInSinRewriting.conditions rubi04_01_07Rule074CscPowerTimesPowerOfBinomialInSinRewriting.body rubi04_01_07Rule074CscPowerTimesPowerOfBinomialInSinRewriting.result rubi04_01_07Rule074CscPowerTimesPowerOfBinomialInSinRewriting.integrals := by
+  refine L.reduction_holds_of_pulled_out_factor (derivative% (InterpretationLaws.constantFactorRule rubi04_01_07Rule074CscPowerTimesPowerOfBinomialInSinRewriting)) rfl
+      (by decide) fun env hc x hF _ => ?_
+  simp only [rubi04_01_07Rule074CscPowerTimesPowerOfBinomialInSinRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers, DefinedWithPowers, evalArgumentsWithPowers,
+    DefinedArgumentsWithPowers, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, IsDifferentiableTerm, List.map_cons, List.map_nil] at hc hF ⊢
+  simp only [L.fn.tan_eq, L.fn.cot_eq, L.fn.sec_eq, L.fn.csc_eq] at hF ⊢
+  generalize env "d" = d, env "e" = e, env "f" = f, env "m" = m, env "a" = a, env "b" = b,
+      env "c" = c, env "n" = n, env "p" = p at *
+  have hdk : I.ext.fnDefined "k" [m] := hc.1
+  simp only [hdk, true_and, and_true] at hc hF ⊢
+  generalize I.ext.fn "k" [m] = k at *
+  obtain ⟨k1, rfl⟩ := hc
+  obtain ⟨⟨H1, H2⟩, H3, H4⟩ := hF
+  have hx1 : I.sin (e + f * x) ≠ 0 := (L.fn.csc_ne _ H1)
+  have hn1 : d ≠ 0 := fun h => (L.pow.ne_zero _ _ H2) (by
+    rw [show d * (I.sin (e + f * x))⁻¹ = d * (1 / I.sin (e + f * x)) by
+        (generalize I.sin (e + f * x) = X1 at *; field_simp <;> ring), h, zero_mul])
+  have hz1 : d ^ (-k1) = (d ^ k1)⁻¹ := zpow_eq_of_exponent_shift (n := k1) hn1 (-1) 0 (by ring) (by
+      simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+        mul_one])
+  have hb1 : (d * (I.sin (e + f * x))⁻¹) ^ (-k1) = (d ^ k1)⁻¹ * I.sin (e + f * x) ^ k1 := by
+    rw [show d * (I.sin (e + f * x))⁻¹ = d * I.sin (e + f * x) ^ (-1 : ℤ) by
+        (generalize I.sin (e + f * x) = X1 at *; field_simp <;> ring), mul_zpow, ← zpow_mul (I.sin
+          (e + f * x)), show (-1 : ℤ) * (-k1) = k1 by ring, hz1]
+  have hp1 := L.shift (v := d * (I.sin (e + f * x))⁻¹) (e := m + -1 * (k1 : 𝕜)) (r := P.pow (d *
+      (I.sin (e + f * x))⁻¹) m * ((d ^ k1)⁻¹ * I.sin (e + f * x) ^ k1)) 1 (-k1) H2 rfl
+      (by push_cast; ring) (by
+          rw [hb1] <;> simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat,
+            pow_zero, pow_one, mul_one, one_mul])
+  have hm1 : PowerHasValue P (I.sin (e + f * x) * d⁻¹) (m + -1 * (k1 : 𝕜)) ((P.pow (d * (I.sin
+      (e + f * x))⁻¹) m * ((d ^ k1)⁻¹ * I.sin (e + f * x) ^ k1))⁻¹) := (Mo.inv hp1).congr
+      (by
+      have hz0 : d ≠ 0 := hn1; have hz1 : I.sin (e + f * x) ≠ 0 :=
+        (L.fn.csc_ne _ H1); first | ring1 | (field_simp <;> ring))
+  have hp2 := L.shift (v := I.sin (e + f * x) * d⁻¹) (e := m + -1 * (k1 : 𝕜)) (r := (P.pow (d *
+      (I.sin (e + f * x))⁻¹) m * ((d ^ k1)⁻¹ * I.sin (e + f * x) ^ k1))⁻¹) 1 0 hm1.1 rfl
+      (by push_cast; ring) (by
+          rw [hm1.2] <;> simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat,
+            pow_zero, pow_one, mul_one, one_mul])
+  have hz2 : d ^ (-k1 - 1) = (d ^ k1)⁻¹ * d⁻¹ := zpow_eq_of_exponent_shift (n := k1) hn1 (-1) (-1) (by ring)
+      (by
+      simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+        mul_one])
+  have hz3 : I.sin (e + f * x) ^ (k1 + 1) = I.sin (e + f * x) ^ k1 * I.sin (e + f * x) :=
+      zpow_eq_of_exponent_shift (n := k1) (L.fn.csc_ne _ H1) 1 1 (by ring) (by
+      simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+        mul_one])
+  have hb2 : (d * (I.sin (e + f * x))⁻¹) ^ (-k1 - 1) = (d ^ k1)⁻¹ * d⁻¹ * (I.sin
+      (e + f * x) ^ k1 * I.sin (e + f * x)) := by
+    rw [show d * (I.sin (e + f * x))⁻¹ = d * I.sin (e + f * x) ^ (-1 : ℤ) by
+        (generalize I.sin (e + f * x) = X1 at *; field_simp <;> ring), mul_zpow, ← zpow_mul (I.sin
+          (e + f * x)), show (-1 : ℤ) * (-k1 - 1) = k1 + 1 by ring, hz2, hz3]
+  have hp3 := L.shift (v := d * (I.sin (e + f * x))⁻¹) (e := m + -1 * (k1 : 𝕜) + -1) (r := P.pow
+      (d * (I.sin (e + f * x))⁻¹) m * ((d ^ k1)⁻¹ * d⁻¹ * (I.sin (e + f * x) ^ k1 * I.sin
+      (e + f * x)))) 1 (-k1 - 1) H2 rfl
+      (by push_cast; ring) (by
+          rw [hb2] <;> simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat,
+            pow_zero, pow_one, mul_one, one_mul])
+  have hp4 := L.shift (v := I.sin (e + f * x) * d⁻¹) (e := m + -1 * (k1 : 𝕜) + -1) (r := (P.pow
+      (d * (I.sin (e + f * x))⁻¹) m * ((d ^ k1)⁻¹ * I.sin (e + f * x) ^ k1))⁻¹ * (I.sin
+      (e + f * x) * d⁻¹)⁻¹) 1 (-1) hm1.1 rfl
+      (by push_cast; ring) (by
+          rw [hm1.2] <;> simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat,
+            pow_zero, pow_one, mul_one, one_mul])
+  have hz4 : I.sin (e + f * x) ^ (-k1) = (I.sin (e + f * x) ^ k1)⁻¹ := zpow_eq_of_exponent_shift (n := k1)
+      (L.fn.csc_ne _ H1) (-1) 0 (by ring) (by
+      simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+        mul_one])
+  have hb3 : (I.sin (e + f * x) * d⁻¹) ^ (-k1) = (I.sin (e + f * x) ^ k1)⁻¹ * d ^ k1 := by
+    rw [show I.sin (e + f * x) * d⁻¹ = I.sin (e + f * x) * d ^ (-1 : ℤ) by
+        (generalize I.sin (e + f * x) = X1 at *; field_simp <;> ring), mul_zpow, ← zpow_mul d, show
+          (-1 : ℤ) * (-k1) = k1 by ring, hz4]
+  have hp5 := L.shift (v := I.sin (e + f * x) * d⁻¹) (e := -1 * m) (r := (P.pow (d * (I.sin
+      (e + f * x))⁻¹) m * ((d ^ k1)⁻¹ * I.sin (e + f * x) ^ k1))⁻¹⁻¹ * ((I.sin
+      (e + f * x) ^ k1)⁻¹ * d ^ k1)) (-1) (-k1) hm1.1 rfl
+      (by push_cast; ring) (by
+          rw [hm1.2, hb3] <;> simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat,
+            pow_zero, pow_one, mul_one, one_mul])
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2, hp5.2, and_true]
+  refine ⟨⟨⟨hn1, hp5.1⟩, H3, H4⟩, ⟨⟨⟨H1, hp1.1⟩, hn1, hp2.1⟩, fun _ => FunctionHasDerivativeAt.csc L.fn H1 rfl⟩,
+      fun ψ => ?_⟩
+  have hx2 : P.pow (d * (I.sin (e + f * x))⁻¹) m ≠ 0 := (L.pow_ne H2)
+  have hx3 : d ^ k1 ≠ 0 := (zpow_ne_zero k1 hn1)
+  have hx4 : I.sin (e + f * x) ^ k1 ≠ 0 := (zpow_ne_zero k1 (L.fn.csc_ne _ H1))
+  generalize I.sin (e + f * x) = X1 at *
+  generalize P.pow (d * X1⁻¹) m = X2 at *
+  generalize P.pow (c * X1) n = X3 at *
+  generalize d ^ k1 = X4 at *
+  generalize X1 ^ k1 = X5 at *
+  generalize P.pow (a + b * X3) p = X6 at *
+  generalize I.cos (e + f * x) = X7 at *
+  field_simp
+  ring
+
+theorem rubi04_01_07Rule074CscPowerTimesPowerOfBinomialInSinRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule074CscPowerTimesPowerOfBinomialInSinRewriting.heads rubi04_01_07Rule074CscPowerTimesPowerOfBinomialInSinRewriting .real :=
+  ⟨by
+      simp [AllHeadsHaveMeaning, rubi04_01_07Rule074CscPowerTimesPowerOfBinomialInSinRewriting.heads], fun E _ => rubi04_01_07Rule074CscPowerTimesPowerOfBinomialInSinRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)
+        (MonomialLaws.realWithHeads E) (ArccoshDerivativeLaws.real_with_heads E)⟩
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
+
+theorem rubi04_01_07Rule008FunctionTimesPowerOfQuadraticBinomialInSinRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi04_01_07Rule008FunctionTimesPowerOfQuadraticBinomialInSinRewriting.conditions rubi04_01_07Rule008FunctionTimesPowerOfQuadraticBinomialInSinRewriting.body rubi04_01_07Rule008FunctionTimesPowerOfQuadraticBinomialInSinRewriting.result rubi04_01_07Rule008FunctionTimesPowerOfQuadraticBinomialInSinRewriting.integrals := by
+  refine L.reduction_holds (derivative% rubi04_01_07Rule008FunctionTimesPowerOfQuadraticBinomialInSinRewriting) rfl (by decide) fun env hc x hF => ?_
+  simp only [rubi04_01_07Rule008FunctionTimesPowerOfQuadraticBinomialInSinRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers, DefinedWithPowers, evalArgumentsWithPowers,
+    DefinedArgumentsWithPowers, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, Int.reduceNegSucc, forall_const, forall_true_left, zpow_neg_one, zpow_neg,
+    zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero,
+    IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero, neg_eq_zero, IsDifferentiableTerm, List.map_cons,
+    List.map_nil] at hc hF ⊢
+  generalize env "e" = e, env "f" = f, env "a" = a, env "b" = b, env "p" = p at *
+  have hdu : I.ext.fnDefined "u" [x] := hF.1
+  simp only [hdu, true_and, and_true] at hc hF ⊢
+  generalize I.ext.fn "u" [x] = u at *
+  have hb₀ : a + b * I.sin (e + f * x) ^ 2 =
+      a * I.cos (e + f * x) ^ 2 := by
+    linear_combination I.sin (e + f * x) ^ 2 * hc.1 - a * L.fn.sq (e + f * x)
+  simp only [hb₀] at hF ⊢
+  refine ⟨by tauto, ?_⟩
+  first
+    | trivial
+    | ring1
+    | exact ⟨by tauto, by ring1⟩
+
+theorem rubi04_01_07Rule008FunctionTimesPowerOfQuadraticBinomialInSinRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule008FunctionTimesPowerOfQuadraticBinomialInSinRewriting.heads rubi04_01_07Rule008FunctionTimesPowerOfQuadraticBinomialInSinRewriting .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule008FunctionTimesPowerOfQuadraticBinomialInSinRewriting.heads], fun E _ => rubi04_01_07Rule008FunctionTimesPowerOfQuadraticBinomialInSinRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
+
+theorem rubi04_01_07Rule008FunctionTimesPowerOfQuadraticBinomialInSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule008FunctionTimesPowerOfQuadraticBinomialInSinRewriting.heads rubi04_01_07Rule008FunctionTimesPowerOfQuadraticBinomialInSinRewriting .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule008FunctionTimesPowerOfQuadraticBinomialInSinRewriting.heads], fun E _ => rubi04_01_07Rule008FunctionTimesPowerOfQuadraticBinomialInSinRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
+
+theorem rubi04_01_07Rule007FunctionTimesPowerOfQuadraticBinomialInSinRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi04_01_07Rule007FunctionTimesPowerOfQuadraticBinomialInSinRewriting.conditions rubi04_01_07Rule007FunctionTimesPowerOfQuadraticBinomialInSinRewriting.body rubi04_01_07Rule007FunctionTimesPowerOfQuadraticBinomialInSinRewriting.result rubi04_01_07Rule007FunctionTimesPowerOfQuadraticBinomialInSinRewriting.integrals := by
+  refine L.reduction_holds (derivative% rubi04_01_07Rule007FunctionTimesPowerOfQuadraticBinomialInSinRewriting) rfl (by decide) fun env hc x hF => ?_
+  simp only [rubi04_01_07Rule007FunctionTimesPowerOfQuadraticBinomialInSinRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers, DefinedWithPowers, evalArgumentsWithPowers,
+    DefinedArgumentsWithPowers, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, Int.reduceNegSucc, forall_const, forall_true_left, zpow_neg_one, zpow_neg,
+    zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero,
+    IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero, neg_eq_zero, IsDifferentiableTerm, List.map_cons,
+    List.map_nil] at hc hF ⊢
+  generalize env "e" = e, env "f" = f, env "a" = a, env "b" = b, env "p" = p at *
+  have hdu : I.ext.fnDefined "u" [x] := hF.1
+  simp only [hdu, true_and, and_true] at hc hF ⊢
+  generalize I.ext.fn "u" [x] = u at *
+  have hb₀ : a + b * I.sin (e + f * x) ^ 2 =
+      a * I.cos (e + f * x) ^ 2 := by
+    linear_combination I.sin (e + f * x) ^ 2 * hc.1 - a * L.fn.sq (e + f * x)
+  simp only [hb₀] at hF ⊢
+  obtain ⟨-, ⟨k, rfl⟩, -⟩ := hc
+  have hp : P.powDefined (a * I.cos (e + f * x) ^ 2) k := by tauto
+  have h₀ := L.pow.ne_zero _ _ hp
+  have h₁ : a ≠ 0 := left_ne_zero_of_mul h₀
+  have h₂ : I.cos (e + f * x) ≠ 0 := fun h => h₀ (by rw [h]; ring)
+  have e₂ := L.pow.int_defined a k h₁
+  have e₃ := L.pow.int_defined (I.cos (e + f * x)) (2 * k) h₂
+  have e₄ := L.pow.pow_int (I.cos (e + f * x)) (2 * k)
+  rw [show ((2 * k : ℤ) : 𝕜) = 2 * k by push_cast; rfl] at e₃ e₄
+  refine ⟨by tauto, by tauto, ?_⟩
+  rw [e₄, L.pow.pow_int, L.pow.pow_int, mul_zpow, zpow_mul, zpow_ofNat]
+  ring
+
+theorem rubi04_01_07Rule007FunctionTimesPowerOfQuadraticBinomialInSinRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule007FunctionTimesPowerOfQuadraticBinomialInSinRewriting.heads rubi04_01_07Rule007FunctionTimesPowerOfQuadraticBinomialInSinRewriting .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule007FunctionTimesPowerOfQuadraticBinomialInSinRewriting.heads], fun E _ => rubi04_01_07Rule007FunctionTimesPowerOfQuadraticBinomialInSinRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
+
+theorem rubi04_01_07Rule007FunctionTimesPowerOfQuadraticBinomialInSinRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_07Rule007FunctionTimesPowerOfQuadraticBinomialInSinRewriting.heads rubi04_01_07Rule007FunctionTimesPowerOfQuadraticBinomialInSinRewriting .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_01_07Rule007FunctionTimesPowerOfQuadraticBinomialInSinRewriting.heads], fun E _ => rubi04_01_07Rule007FunctionTimesPowerOfQuadraticBinomialInSinRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
+
+end
+
+end OSR.Rubi

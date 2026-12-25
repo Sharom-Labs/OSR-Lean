@@ -33,6 +33,6 @@ macro "nextBound" h:term : tactic => `(tactic|
 macro "nextNorm" loc:location : tactic => `(tactic| try norm_num [] $loc)
 macro "nextSub" loc:location : tactic => `(tactic| try simp only [sub_eq_add_neg] $loc)
 macro "nextTrig" loc:location : tactic => `(tactic|
-  simp only [OSR.Fn.csc, OSR.Fn.sec, Real.cot_eq_cos_div_sin, Real.tan_eq_sin_div_cos, one_div, div_eq_mul_inv] $loc)
+  simp only [OSR.RealFunctions.csc, OSR.RealFunctions.sec, Real.cot_eq_cos_div_sin, Real.tan_eq_sin_div_cos, one_div, div_eq_mul_inv] $loc)
 macro "nextDom" : tactic => `(tactic|
   first | omega | (simp only [ne_eq, mul_eq_zero, not_or]; grind -ring (splits := 5)))

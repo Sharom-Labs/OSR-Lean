@@ -63,15 +63,15 @@ def follows(rule: str, theorem: str, other: str, fractional: bool, domain: str,
     """The Lean theorem `name`: `rule` holds because `other` does (`theorem`).  `new` are the
     conditions of `other` that `rule` lacks, `use` the conditions of `rule` that imply them.
     `mine` and `theirs` are the definitions that `rule` and `other` are built from."""
-    family = "HoldsF" if fractional else "Holds"
+    family = "HoldsForAllExponents" if fractional else "Holds"
     head = (f"theorem {name} : {rule}.{family} .{domain} :=\n"
-            f"  OSR.Calculus.CRule.{family}.{domain}_of (r := {other}) rfl [{', '.join(new)}]\n"
+            f"  OSR.Calculus.CalculusRule.{family}.{domain}_of (r := {other}) rfl [{', '.join(new)}]\n"
             f"    (by simp [{', '.join(dict.fromkeys([rule, other, *mine, *theirs]))}])")
     if not new:
         return head + f" (by simp)\n    {theorem}\n"
-    holds = "OSR.FractionalPower.CondF" if fractional else "OSR.Cond.Holds"
-    ev = ("OSR.FractionalPower.DefinedF, OSR.FractionalPower.evalF, OSR.FractionalPower.PowerExt.real, "
-          "OSR.FractionalPower.PowerExt.complex, Real.rpow_neg_one, Complex.cpow_neg_one"
+    holds = "OSR.FractionalPower.ConditionHoldsWithPowers" if fractional else "OSR.Condition.Holds"
+    ev = ("OSR.FractionalPower.DefinedWithPowers, OSR.FractionalPower.evalWithPowers, OSR.FractionalPower.PowerExtension.real, "
+          "OSR.FractionalPower.PowerExtension.complex, Real.rpow_neg_one, Complex.cpow_neg_one"
           if fractional else "OSR.Defined, OSR.eval, " + ", ".join(
               f"OSR.Calculus.intValue?_{k}" for k in ("zero", "one", "neg_one", "ofNat", "neg_ofNat")))
     # a power with a symbolic exponent: name the integers that the conditions give
@@ -89,18 +89,18 @@ def follows(rule: str, theorem: str, other: str, fractional: bool, domain: str,
     at = " ".join(f"h{k}" for k in range(len(use)))
     for k in integers:
         lines.append(f"      obtain ⟨-, n{k}, h{k}⟩ := h{k}")
-        lines.append(f"      replace h{k} := (OSR.intValue?_eq _ _).1 h{k}")
-        lines.append(f"      norm_num [{ev}, OSR.Interp.{domain}] at h{k}")
+        lines.append(f"      replace h{k} := (OSR.intValue?_eq_some_iff _ _).1 h{k}")
+        lines.append(f"      norm_num [{ev}, OSR.FieldInterpretation.{domain}] at h{k}")
     if integers:
         ev += (", OSR.Calculus.intValue?_intCast, OSR.Calculus.intValue?_intCast_add_one, "
                "OSR.Calculus.rpow_intCast_add_one, OSR.Calculus.cpow_intCast_add_one, "
                "OSR.Calculus.exists_intCast_add_one, OSR.Calculus.intValue?_ofNat_mul, "
-               "OSR.Calculus.exists_ofNat_mul, OSR.Calculus.rpow_ofNat_mul, OSR.Calculus.cpow_ofNat_mul, Real.rpow_intCast, Complex.cpow_intCast, " + ", ".join(
+               "OSR.Calculus.exists_int_eq_ofNat_mul, OSR.Calculus.rpow_ofNat_mul, OSR.Calculus.cpow_ofNat_mul, Real.rpow_intCast, Complex.cpow_intCast, " + ", ".join(
                    f"h{k}" for k in integers))
         at = " ".join(f"h{k}" for k in range(len(use)) if k not in integers)
         last.insert(1, "exact zpow_ne_zero _ (by assumption)")
         last.insert(2, "exact zpow_ne_zero _ (by norm_num)")
         last.insert(3, "exact ⟨_, rfl⟩")
-    lines.append(f"      norm_num [{holds}, {ev}, OSR.Interp.{domain}] at {at} ⊢ <;>")
+    lines.append(f"      norm_num [{holds}, {ev}, OSR.FieldInterpretation.{domain}] at {at} ⊢ <;>")
     lines.append("        (repeat' apply And.intro) <;> first" + "".join(f"\n        | {t}" for t in last) + ")")
     return "\n".join(lines) + f"\n    {theorem}\n"

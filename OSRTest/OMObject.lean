@@ -15,29 +15,29 @@ namespace OSRTest.OMObject
 
 open OSR
 
-private def t : OMObj := .omv "t"
-private def sinSym : OMSymbol := ⟨"transc1", "sin"⟩
+private def t : OpenMathObject := .omv "t"
+private def sinSym : OpenMathSymbol := ⟨"transc1", "sin"⟩
 
 -- Round trip on every catalogue pattern and replacement.
 #guard Trigonometry.catalog.all fun e =>
-  decode e.rule.lhs.toOM == some e.rule.lhs && decode e.rule.rhs.toOM == some e.rule.rhs
+  decodeOpenMath e.rule.lhs.toOpenMath == some e.rule.lhs && decodeOpenMath e.rule.rhs.toOpenMath == some e.rule.rhs
 
 -- Integer literals as second argument of a binary operation are not powers.
-#guard decode (.oma ⟨"arith1", "times"⟩ [t, .omi 2]) == some (.app2 .mul (.var "t") (.int 2))
-#guard decode (.oma powerSymbol [t, .omi 2]) == some (.pow (.var "t") (.int 2))
+#guard decodeOpenMath (.oma ⟨"arith1", "times"⟩ [t, .omi 2]) == some (.app2 .mul (.var "t") (.int 2))
+#guard decodeOpenMath (.oma powerSymbol [t, .omi 2]) == some (.pow (.var "t") (.int 2))
 
 -- Exponents are expressions: negative literals and variables.
-#guard decode (.oma powerSymbol [t, .omi (-1)]) == some (.pow (.var "t") (.int (-1)))
-#guard decode (.oma powerSymbol [t, .omv "p"]) == some (.pow (.var "t") (.var "p"))
+#guard decodeOpenMath (.oma powerSymbol [t, .omi (-1)]) == some (.pow (.var "t") (.int (-1)))
+#guard decodeOpenMath (.oma powerSymbol [t, .omv "p"]) == some (.pow (.var "t") (.var "p"))
 
 -- Rejected: wrong arity, unknown symbols.
-#guard decode (.oma sinSym [t, t]) == none
-#guard decode (.oma sinSym []) == none
-#guard decode (.oma ⟨"arith1", "plus"⟩ [t]) == none
-#guard decode (.oma ⟨"transc1", "sinh"⟩ [t]) == some (.app1 .sinh (.var "t"))
-#guard decode (.oma ⟨"transc1", "arcsec"⟩ [t]) == none
-#guard decode (.oma ⟨"transc1", "exp"⟩ [t]) == some (.app1 .exp (.var "t"))
-#guard decode (.oms ⟨"nums1", "e"⟩) == none
+#guard decodeOpenMath (.oma sinSym [t, t]) == none
+#guard decodeOpenMath (.oma sinSym []) == none
+#guard decodeOpenMath (.oma ⟨"arith1", "plus"⟩ [t]) == none
+#guard decodeOpenMath (.oma ⟨"transc1", "sinh"⟩ [t]) == some (.app1 .sinh (.var "t"))
+#guard decodeOpenMath (.oma ⟨"transc1", "arcsec"⟩ [t]) == none
+#guard decodeOpenMath (.oma ⟨"transc1", "exp"⟩ [t]) == some (.app1 .exp (.var "t"))
+#guard decodeOpenMath (.oms ⟨"nums1", "e"⟩) == none
 
 -- The registry knows every symbol of the fragment at its arity.
 #guard fragmentSymbols.all fun (s, n) => (Registry.lookup s).map (·.arity) == some n

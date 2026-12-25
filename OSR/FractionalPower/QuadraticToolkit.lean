@@ -15,16 +15,16 @@ open OSR OSR.Calculus Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 
 /-- The derivative of a product of integer shifts of two given powers. -/
-theorem hasDerivAt_pair {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+theorem hasDerivAt_linear_pow_mul_pow {I : FieldInterpretation 𝕜} {P : PowerExtension I} (K : PowerDerivativeLaws I P)
     {d e t m m' p p' q' : 𝕜} {f : 𝕜 → 𝕜} (i j : ℤ) (hD : P.powDefined (d + e * t) m)
     (hQ : P.powDefined (f t) p) (hf : HasDerivAt f q' t) (hm : m' = m + i) (hp : p' = p + j) :
     HasDerivAt (fun v => P.pow (d + e * v) m' * P.pow (f v) p')
       (P.pow (d + e * t) m * P.pow (f t) p * (d + e * t) ^ i * (f t) ^ j *
         (m' * e / (d + e * t) + p' * q' / f t)) t := by
-  have h1 := K.hasDerivAt_affine (K.defined_of_eq i hD hm)
-  have h2 := K.hasDerivAt_comp' (K.defined_of_eq j hQ hp) hf
+  have h1 := K.hasDerivAt_affine_pow_div (K.defined_of_eq_add_int i hD hm)
+  have h2 := K.hasDerivAt_comp_div (K.defined_of_eq_add_int j hQ hp) hf
   convert h1.mul h2 using 1
-  rw [K.pow_eq i (K.ne_zero _ _ hD) hm, K.pow_eq j (K.ne_zero _ _ hQ) hp]
+  rw [K.pow_eq_pow_mul_zpow i (K.ne_zero _ _ hD) hm, K.pow_eq_pow_mul_zpow j (K.ne_zero _ _ hQ) hp]
   ring
 
 theorem hasDerivAt_trinomial (a b c t : 𝕜) :
@@ -33,7 +33,7 @@ theorem hasDerivAt_trinomial (a b c t : 𝕜) :
     (((hasDerivAt_id' t).pow 2).const_mul c) using 1
   simp; ring
 
-theorem hasDerivAt_binomial (a c t : 𝕜) :
+theorem hasDerivAt_add_mul_sq (a c t : 𝕜) :
     HasDerivAt (fun v => a + c * v ^ 2) (2 * c * t) t := by
   convert ((((hasDerivAt_id' t).pow 2).const_mul c).const_add a) using 1
   simp; ring
@@ -41,38 +41,38 @@ theorem hasDerivAt_binomial (a c t : 𝕜) :
 theorem hasDerivAt_line (r s t : 𝕜) : HasDerivAt (fun v => r + s * v) s t := by
   simpa using ((hasDerivAt_id' t).const_mul s).const_add r
 
-theorem shift_neg_one (u : 𝕜) : u ^ (-1 : ℤ) = u⁻¹ := zpow_neg_one u
+theorem zpow_neg_one_eq_inv (u : 𝕜) : u ^ (-1 : ℤ) = u⁻¹ := zpow_neg_one u
 
-theorem inv_sq (v : 𝕜) : (v ^ 2)⁻¹ = v⁻¹ * v⁻¹ := by
+theorem inv_sq_eq_inv_mul_inv (v : 𝕜) : (v ^ 2)⁻¹ = v⁻¹ * v⁻¹ := by
   rw [sq, mul_inv]
 
-theorem div_inv (u v : 𝕜) : u / v = u * v⁻¹ := div_eq_mul_inv u v
+theorem div_eq_mul_inverse (u v : 𝕜) : u / v = u * v⁻¹ := div_eq_mul_inv u v
 
 /-- The derivative of an integer shift of a given power of an affine function. -/
-theorem hasDerivAt_lin {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+theorem hasDerivAt_linear_pow_add_int {I : FieldInterpretation 𝕜} {P : PowerExtension I} (K : PowerDerivativeLaws I P)
     {d e t m m' : 𝕜} (i : ℤ) (hD : P.powDefined (d + e * t) m) (hm : m' = m + i) :
     HasDerivAt (fun v => P.pow (d + e * v) m')
       (P.pow (d + e * t) m * (d + e * t) ^ i * (m' * e / (d + e * t))) t := by
-  convert K.hasDerivAt_affine (K.defined_of_eq i hD hm) using 1
-  rw [K.pow_eq i (K.ne_zero _ _ hD) hm]
+  convert K.hasDerivAt_affine_pow_div (K.defined_of_eq_add_int i hD hm) using 1
+  rw [K.pow_eq_pow_mul_zpow i (K.ne_zero _ _ hD) hm]
   ring
 
 /-- The derivative of the next power of a function. -/
-theorem hasDerivAt_next {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+theorem hasDerivAt_pow_add_one {I : FieldInterpretation 𝕜} {P : PowerExtension I} (K : PowerDerivativeLaws I P)
     {t p q' : 𝕜} {f : 𝕜 → 𝕜} (hQ : P.powDefined (f t) p) (hf : HasDerivAt f q' t) :
     HasDerivAt (fun v => P.pow (f v) (p + 1)) (P.pow (f t) p * ((p + 1) * q')) t := by
   have hn := K.ne_zero _ _ hQ
-  convert K.hasDerivAt_comp' (K.defined_add_one hQ) hf using 1
+  convert K.hasDerivAt_comp_div (K.defined_add_one hQ) hf using 1
   rw [K.pow_add_one p hn]
   field_simp
 
-theorem eq_intCast {I : Interp 𝕜} {p : 𝕜} (h : ∃ n, I.toInt? p = some n) :
+theorem exists_eq_intCast_of_toInt? {I : FieldInterpretation 𝕜} {p : 𝕜} (h : ∃ n, I.toInt? p = some n) :
     ∃ n : ℤ, p = n := by
   obtain ⟨n, hn⟩ := h
   exact ⟨n, (I.toInt?_eq _ _).mp hn⟩
 
 /-- An integer power of a product, with one factor absorbed into another power. -/
-theorem pow_split {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+theorem pow_add_mul_pow_eq_pow_mul_mul_pow {I : FieldInterpretation 𝕜} {P : PowerExtension I} (K : PowerDerivativeLaws I P)
     {u v w m p : 𝕜} (hp : ∃ n : ℤ, p = n) (hu : u ≠ 0) (h : w = u * v) :
     P.pow u (m + p) * P.pow v p = P.pow u m * P.pow w p := by
   obtain ⟨n, rfl⟩ := hp
@@ -81,7 +81,7 @@ theorem pow_split {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
 
 /-- `a + c t^2 = (d + e t) (a / d + c t / e)` splits under a non-integer exponent `p` when `a` and `d`
 are positive. -/
-def SplitsPower (I : Interp 𝕜) (P : PowerExt I) : Prop :=
+def SplitsPower (I : FieldInterpretation 𝕜) (P : PowerExtension I) : Prop :=
   ∀ a c d e m p t : 𝕜, c * d ^ 2 + a * e ^ 2 = 0 → I.lt 0 a → I.lt 0 d → e ≠ 0 →
     (¬ ∃ n : ℤ, p = n) → P.powDefined (d + e * t) m →
     P.powDefined (a + c * t ^ 2) p →
@@ -89,18 +89,18 @@ def SplitsPower (I : Interp 𝕜) (P : PowerExt I) : Prop :=
       P.pow (d + e * t) (m + p) * P.pow (a * d⁻¹ + c * e⁻¹ * t) p =
         P.pow (d + e * t) m * P.pow (a + c * t ^ 2) p
 
-theorem binomial_factor {a c d e : 𝕜} (h0 : c * d ^ 2 + a * e ^ 2 = 0) (hd : d ≠ 0)
+theorem add_mul_sq_eq_mul_linear_factors {a c d e : 𝕜} (h0 : c * d ^ 2 + a * e ^ 2 = 0) (hd : d ≠ 0)
     (he : e ≠ 0) (x : 𝕜) : a + c * x ^ 2 = (d + e * x) * (a * d⁻¹ + c * e⁻¹ * x) := by
   field_simp
   linear_combination (-x) * h0
 
-theorem splitsPower_real : SplitsPower Interp.real PowerExt.real := by
+theorem splitsPower_real : SplitsPower FieldInterpretation.real PowerExtension.real := by
   intro a c d e m p t h0 ha hd he hp hD hQ
-  have hDn := PowerCalc.real.ne_zero _ _ hD
-  simp only [PowerExt.real, hp, and_false, or_false] at hQ ⊢
+  have hDn := PowerDerivativeLaws.real.ne_zero _ _ hD
+  simp only [PowerExtension.real, hp, and_false, or_false] at hQ ⊢
   replace ha : 0 < a := ha
   replace hd : 0 < d := hd
-  have hf := binomial_factor h0 hd.ne' he t
+  have hf := add_mul_sq_eq_mul_linear_factors h0 hd.ne' he t
   have hYe : a * d⁻¹ + c * e⁻¹ * t = a * d⁻¹ ^ 2 * (d - e * t) := by
     field_simp
     linear_combination t * h0
@@ -120,9 +120,9 @@ theorem splitsPower_real : SplitsPower Interp.real PowerExt.real := by
   rw [hf, Real.mul_rpow hD.le hY.le, Real.rpow_add hD]
   ring
 
-theorem splitsPower_complex : SplitsPower Interp.complex PowerExt.complex := by
+theorem splitsPower_complex : SplitsPower FieldInterpretation.complex PowerExtension.complex := by
   intro a c d e m p t h0 ha hd he hp _ hQ
-  simp only [PowerExt.complex, hp, and_false, or_false] at hQ ⊢
+  simp only [PowerExtension.complex, hp, and_false, or_false] at hQ ⊢
   obtain ⟨-, hai, har⟩ := ha
   obtain ⟨-, hdi, hdr⟩ := hd
   obtain ⟨α, rfl⟩ : ∃ α : ℝ, a = α := ⟨a.re, Complex.ext rfl (by simpa using hai)⟩
@@ -130,7 +130,7 @@ theorem splitsPower_complex : SplitsPower Interp.complex PowerExt.complex := by
   replace har : 0 < α := by simpa using har
   replace hdr : 0 < δ := by simpa using hdr
   have hδ : (δ : ℂ) ≠ 0 := by exact_mod_cast hdr.ne'
-  have hf := binomial_factor h0 hδ he t
+  have hf := add_mul_sq_eq_mul_linear_factors h0 hδ he t
   have hYe : (α : ℂ) * (δ : ℂ)⁻¹ + c * e⁻¹ * t =
       ((α * δ⁻¹ : ℝ) : ℂ) - ((α * (δ⁻¹) ^ 2 : ℝ) : ℂ) * (e * t) := by
     push_cast

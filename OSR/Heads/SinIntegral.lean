@@ -42,7 +42,7 @@ theorem complexSinIntegral_ofReal (x : ℝ) : complexSinIntegral x = realSinInte
     (by simp [(Real.hasDerivAt_sin 0).deriv, (Complex.hasDerivAt_sin 0).deriv]) x
 
 /-- RUBI's `SinIntegral[z]`. -/
-noncomputable def sinIntegral : HeadSem where
+noncomputable def sinIntegral : HeadSemantics where
   sym := ⟨"rubi1", "SinIntegral"⟩
   real := some (.point (fun xs => match xs with | [x] => realSinIntegral x | _ => 0)
     (fun xs => match xs with | [_] => True | _ => False))

@@ -17,7 +17,7 @@ Convention: Mathematica's `EulerGamma` (reference.wolfram.com/language/ref/Euler
 namespace OSR.Heads
 
 /-- RUBI's `EulerGamma`, the symbol `nums1#gamma` of OpenMath. -/
-noncomputable def eulerGamma : HeadSem where
+noncomputable def eulerGamma : HeadSemantics where
   sym := ⟨"nums1", "gamma"⟩
   real := some (.point (fun _ => Real.eulerMascheroniConstant) (fun xs => xs = []))
   complex := some (.point (fun _ => (Real.eulerMascheroniConstant : ℂ)) (fun xs => xs = []))

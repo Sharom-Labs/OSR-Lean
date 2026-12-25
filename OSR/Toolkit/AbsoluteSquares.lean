@@ -13,12 +13,12 @@ open OSR OSR.Calculus OSR.FractionalPower
 
 /-- If `k Q = S^2`, then `Q^p` is a constant times `|S|^(2 p)`, for every exponent `p` for which
 `Q^p` has a value. -/
-theorem abs_square_power (E : Ext ℝ) {k p Q S : ℝ} (k0 : k ≠ 0) (h : k * Q = S ^ 2)
-    (hd : (PowerExt.realWith E).powDefined Q p) :
-    (PowerExt.realWith E).powDefined |S| (2 * p) ∧ (PowerExt.realWith E).pow |S| (2 * p) ≠ 0 ∧
-      (PowerExt.realWith E).pow Q p * ((PowerExt.realWith E).pow |S| (2 * p))⁻¹ = k⁻¹ ^ p ∧
-        k⁻¹ ^ p * (PowerExt.realWith E).pow |S| (2 * p) = (PowerExt.realWith E).pow Q p := by
-  simp only [realWith_pow_eq, realWith_powDefined_iff] at hd ⊢
+theorem pow_eq_mul_abs_pow_of_mul_eq_sq (E : HeadInterpretation ℝ) {k p Q S : ℝ} (k0 : k ≠ 0) (h : k * Q = S ^ 2)
+    (hd : (PowerExtension.realWithHeads E).powDefined Q p) :
+    (PowerExtension.realWithHeads E).powDefined |S| (2 * p) ∧ (PowerExtension.realWithHeads E).pow |S| (2 * p) ≠ 0 ∧
+      (PowerExtension.realWithHeads E).pow Q p * ((PowerExtension.realWithHeads E).pow |S| (2 * p))⁻¹ = k⁻¹ ^ p ∧
+        k⁻¹ ^ p * (PowerExtension.realWithHeads E).pow |S| (2 * p) = (PowerExtension.realWithHeads E).pow Q p := by
+  simp only [realWithHeads_pow_eq, realWithHeads_pow_defined_iff] at hd ⊢
   have hQ : Q ≠ 0 := by rcases hd with h | h; exacts [h.ne', h.1]
   have hS : S ≠ 0 := by rintro rfl; simp [k0, hQ] at h
   have hA : 0 < |S| := abs_pos.2 hS

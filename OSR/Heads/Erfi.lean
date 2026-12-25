@@ -7,7 +7,7 @@ public import OSR.Heads.Erf
 /-!
 # `Erfi`
 
-`erfi z = 2/√π ∫₀^z exp (t²) dt = -i erf (i z)` (`complexErfi_eq`).
+`erfi z = 2/√π ∫₀^z exp (t²) dt = -i erf (i z)` (`complexErfi_eq_neg_I_mul_complexErf`).
 
 The function is entire, so it is defined everywhere, over ℝ and over ℂ, and has
 no branch cut.  Over ℂ the integral is taken along the segment from `0` to `z`;
@@ -42,7 +42,7 @@ theorem complexErfi_ofReal (x : ℝ) : complexErfi x = realErfi x := by
   rfl
 
 /-- `erfi z = -i erf (i z)`, Mathematica's definition of `Erfi`. -/
-theorem complexErfi_eq (z : ℂ) : complexErfi z = -Complex.I * complexErf (Complex.I * z) := by
+theorem complexErfi_eq_neg_I_mul_complexErf (z : ℂ) : complexErfi z = -Complex.I * complexErf (Complex.I * z) := by
   have h : ∀ t : ℝ, -((t : ℂ) * (Complex.I * z)) ^ 2 = ((t : ℂ) * z) ^ 2 := fun t => by
     linear_combination (-(t : ℂ) ^ 2 * z ^ 2) * Complex.I_sq
   simp only [complexErfi, complexErf, primitive, h]
@@ -50,7 +50,7 @@ theorem complexErfi_eq (z : ℂ) : complexErfi z = -Complex.I * complexErf (Comp
     ∫ t in (0 : ℝ)..1, Complex.exp (((t : ℂ) * z) ^ 2)) * Complex.I_sq
 
 /-- RUBI's `Erfi[z]`. -/
-noncomputable def erfi : HeadSem where
+noncomputable def erfi : HeadSemantics where
   sym := ⟨"rubi1", "Erfi"⟩
   real := some (.point (fun xs => match xs with | [z] => realErfi z | _ => 0)
     (fun xs => match xs with | [_] => True | _ => False))

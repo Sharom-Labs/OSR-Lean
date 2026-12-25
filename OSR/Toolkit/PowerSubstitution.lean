@@ -6,17 +6,17 @@ public import OSR.Toolkit.SquareRootCalc
 
 /-! # Reciprocal substitutions, square roots of powers, and integer multiples in exponentials
 
-`PowerInv` has the laws of the powers that the rules with the substitution `x → 1/x` need, and
+`InverseAndHalfIntegerPowerLaws` has the laws of the powers that the rules with the substitution `x → 1/x` need, and
 those that read a half-integer power as a square root times an integer power. -/
 
 namespace OSR.Toolkit
 
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
 /-- Powers of `u⁻¹`, half-integer powers, and `e^(k u)`. -/
-structure PowerInv (I : Interp 𝕜) (P : PowerExt I) : Prop where
+structure InverseAndHalfIntegerPowerLaws (I : FieldInterpretation 𝕜) (P : PowerExtension I) : Prop where
   inv : ∀ u p, P.powDefined u p → P.powDefined u⁻¹ (-p) ∧ P.pow u⁻¹ (-p) = P.pow u p
   /-- A power with an exponent that is not an integer is defined only off the cut. -/
   any : ∀ u m p : 𝕜, (∀ k : ℤ, ¬m = k) → P.powDefined u m → P.powDefined u p
@@ -25,14 +25,14 @@ structure PowerInv (I : Interp 𝕜) (P : PowerExt I) : Prop where
     I.rootDefined u 2 ∧ P.pow u (k + 2⁻¹) = I.root u 2 * u ^ k
   exp_int : ∀ (k : ℤ) u, I.exp (k * u) = I.exp u ^ k
 
-theorem half_ne_int {𝕜 : Type} [Field 𝕜] [CharZero 𝕜] (k n : ℤ) : (k : 𝕜) + 2⁻¹ ≠ n := fun h => by
+theorem false_of_odd_eq_even {𝕜 : Type} [Field 𝕜] [CharZero 𝕜] (k n : ℤ) : (k : 𝕜) + 2⁻¹ ≠ n := fun h => by
   have h1 : ((2 * k + 1 : ℤ) : 𝕜) = ((2 * n : ℤ) : 𝕜) := by
     push_cast
     linear_combination 2 * h
   have := Int.cast_injective h1
   omega
 
-theorem PowerInv.real (E : Ext ℝ) : PowerInv (Interp.real.withExt E) (PowerExt.realWith E) where
+theorem InverseAndHalfIntegerPowerLaws.real (E : HeadInterpretation ℝ) : InverseAndHalfIntegerPowerLaws (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) where
   inv u p h := by
     rcases h with h | ⟨h0, k, rfl⟩
     · refine ⟨.inl (inv_pos.2 h), ?_⟩
@@ -44,10 +44,10 @@ theorem PowerInv.real (E : Ext ℝ) : PowerInv (Interp.real.withExt E) (PowerExt
   any _ _ _ hm h := .inl (h.resolve_right fun h => h.2.elim hm)
   half u k h := by
     rcases h with h | ⟨-, n, hn⟩
-    · refine ⟨⟨(intValue?_eq _ _).2 (by norm_num), le_of_lt h⟩, ?_⟩
+    · refine ⟨⟨(intValue?_eq_some_iff _ _).2 (by norm_num), le_of_lt h⟩, ?_⟩
       change u ^ ((k : ℝ) + 2⁻¹) = √u * u ^ k
       rw [Real.rpow_add h, Real.rpow_intCast, Real.sqrt_eq_rpow, mul_comm, one_div]
-    · exact absurd hn (half_ne_int k n)
+    · exact absurd hn (false_of_odd_eq_even k n)
   exp_int k u := by
     change Real.exp _ = Real.exp _ ^ k
     rw [mul_comm, Real.exp_mul, Real.rpow_intCast]
@@ -59,8 +59,8 @@ theorem inv_mem_slitPlane {u : ℂ} (h : u ∈ Complex.slitPlane) : u⁻¹ ∈ C
   intro h1
   linarith [Complex.neg_pi_lt_arg u]
 
-theorem PowerInv.complex (E : Ext ℂ) :
-    PowerInv (Interp.complex.withExt E) (PowerExt.complexWith E) where
+theorem InverseAndHalfIntegerPowerLaws.complex (E : HeadInterpretation ℂ) :
+    InverseAndHalfIntegerPowerLaws (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) where
   inv u p h := by
     rcases h with h | ⟨h0, k, rfl⟩
     · refine ⟨.inl (inv_mem_slitPlane h), ?_⟩
@@ -72,11 +72,11 @@ theorem PowerInv.complex (E : Ext ℂ) :
   any _ _ _ hm h := .inl (h.resolve_right fun h => h.2.elim hm)
   half u k h := by
     rcases h with h | ⟨-, n, hn⟩
-    · refine ⟨⟨(intValue?_eq _ _).2 (by norm_num), .inl h⟩, ?_⟩
-      change u ^ ((k : ℂ) + 2⁻¹) = FnC.sqrt u * u ^ k
-      rw [Complex.cpow_add _ _ (Complex.slitPlane_ne_zero h), Complex.cpow_intCast, FnC.sqrt,
+    · refine ⟨⟨(intValue?_eq_some_iff _ _).2 (by norm_num), .inl h⟩, ?_⟩
+      change u ^ ((k : ℂ) + 2⁻¹) = ComplexFunctions.sqrt u * u ^ k
+      rw [Complex.cpow_add _ _ (Complex.slitPlane_ne_zero h), Complex.cpow_intCast, ComplexFunctions.sqrt,
         mul_comm]
-    · exact absurd hn (half_ne_int k n)
+    · exact absurd hn (false_of_odd_eq_even k n)
   exp_int k u := Complex.exp_int_mul u k
 
 /-- What holds at `a + b x` for `x` near `t` holds near `a + b t`. -/
@@ -96,14 +96,14 @@ theorem nhds_inv {t : 𝕜} (h0 : t ≠ 0) {Q : 𝕜 → Prop} (h : ∀ᶠ x in 
   exact hc.eventually h
 
 /-- A positive number is not `0`. -/
-theorem RootCalc.ne_of_pos (Q : RootCalc I) {u : 𝕜} (h : I.lt 0 u) : u ≠ 0 := by
+theorem SquareRootLaws.ne_of_pos (Q : SquareRootLaws I) {u : 𝕜} (h : I.lt 0 u) : u ≠ 0 := by
   obtain ⟨h1, h2⟩ := Q.pos u h
   rw [← Q.sq u h1]
   exact pow_ne_zero 2 h2
 
 /-- What `E` gives for a list of heads, it gives for each one. -/
-theorem _root_.OSR.Ext.Admits.single {F : Type} {E : Ext F} {sel : HeadSem → Option (Meaning F)}
-    {hs : List HeadSem} (h : E.Admits sel hs) {s : HeadSem} (hm : s ∈ hs) : E.Admits sel [s] :=
+theorem _root_.OSR.HeadInterpretation.Admits.of_single_head {F : Type} {E : HeadInterpretation F} {sel : HeadSemantics → Option (HeadMeaning F)}
+    {hs : List HeadSemantics} (h : E.Admits sel hs) {s : HeadSemantics} (hm : s ∈ hs) : E.Admits sel [s] :=
   fun _ hk => List.mem_singleton.1 hk ▸ h s hm
 
 end OSR.Toolkit

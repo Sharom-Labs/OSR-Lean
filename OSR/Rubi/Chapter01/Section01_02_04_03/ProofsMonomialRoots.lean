@@ -1,0 +1,64 @@
+module
+
+public import OSR.Rubi.Chapter01.Section01_02_04_03.StatedMonomialRoots
+import OSR.Toolkit.AbsoluteFactors
+import OSR.Toolkit.RealRootSigns
+
+@[expose] public section
+
+/-!
+# Rubi section 1.2.4.3: a root of a product with a power of x, with absolute values
+-/
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+theorem rubi01_02_04_03Rule005LinearOverSqrtQuarticRewritingCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_04_03Rule005LinearOverSqrtQuarticRewritingCorrected.heads rubi01_02_04_03Rule005LinearOverSqrtQuarticRewritingCorrected .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_04_03Rule005LinearOverSqrtQuarticRewritingCorrected.heads], fun E _ => ?_⟩
+  refine (InterpretationLaws.realWithHeads E).reduction_holds_of_factor_values (by decide) fun env hc t _ => ?_
+  simp only [rubi01_02_04_03Rule005LinearOverSqrtQuarticRewritingCorrected, AllConditionsHold, ConditionHolds, ConditionHoldsWithPowers, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers, DefinedWithPowers, evalArgumentsWithPowers,
+    DefinedArgumentsWithPowers, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, IsDifferentiableTerm, List.map_cons, List.map_nil] at hc ⊢
+  generalize env "A" = A, env "B" = B, env "j" = j, env "a" = a, env "q" = q, env "b" = b, env "n" = n, env "c" = c, env "r" = r at *
+  simp only [realWithHeads_pow_eq, realWithHeads_pow_defined_iff, withHeadInterpretation_abs, withHeadInterpretation_abs_defined, root_two_eq_sqrt_withHeadInterpretation, root_two_defined_iff_nonneg_withHeadInterpretation, true_and, and_true] at hc ⊢
+  obtain ⟨rfl, rfl⟩ := hc
+  refine ⟨1, .of_forall fun x hF => ?_⟩
+  casesm* _ ∧ _
+  have hR : √(a * x ^ q + b * x ^ n + c * x ^ (2 * n + -1 * q)) ≠ 0 := by assumption
+  have hP := radicand_pos_of_sqrt_ne_zero hR
+  have m0 : 0 < x ∨ x ≠ 0 ∧ ∃ κ : ℤ, q = κ := by assumption
+  have m1 : 0 < x ∨ x ≠ 0 ∧ ∃ κ : ℤ, n = κ := by assumption
+  obtain ⟨q0, q0e⟩ := rpow_eq_rpow_mul_rpow_mul_zpow (y := n + -1 * q) m0 m1 (-1) (1) (0) (by push_cast; ring)
+  obtain ⟨q1, q1e⟩ := rpow_eq_rpow_mul_rpow_mul_zpow (y := 2 * n + -1 * q) m0 m1 (-1) (2) (0) (by push_cast; ring)
+  obtain ⟨q2, q2e⟩ := rpow_eq_rpow_mul_rpow_mul_zpow (y := 2 * (n + -1 * q)) m0 m1 (-2) (2) (0) (by push_cast; ring)
+  have m0n : x ^ q ≠ 0 := rpow_ne_zero_of_defined m0
+  have fac : a * x ^ q + b * x ^ n + c * x ^ (2 * n + -1 * q) = x ^ q * (a + b * x ^ (n + -1 * q) + c * x ^ (2 * (n + -1 * q))) := by
+    rw [q0e, q1e, q2e]
+    simp only [zpow_zero, mul_one, zpow_one, zpow_neg, zpow_ofNat, Int.reduceNeg]
+    field_simp
+  have hw : |x ^ q| = |x| ^ q := by
+    rcases m0 with h | ⟨-, k, rfl⟩
+    · rw [abs_of_pos h, abs_of_pos (Real.rpow_pos_of_pos h _)]
+    · rw [Real.rpow_intCast, Real.rpow_intCast, abs_zpow]
+  have hv := hP.ne'
+  rw [fac] at hv
+  obtain ⟨n0, n1⟩ := mul_ne_zero_iff.1 hv
+  have e : √(a * x ^ q + b * x ^ n + c * x ^ (2 * n + -1 * q)) = |x| ^ (q * 2⁻¹) * √|a + b * x ^ (n + -1 * q) + c * x ^ (2 * (n + -1 * q))| := by
+    rw [← abs_of_pos hP, fac, abs_mul]
+    rw [Real.sqrt_mul (abs_nonneg _), Real.sqrt_eq_rpow |x ^ q|, hw, ← Real.rpow_mul (abs_nonneg _), one_div]
+  have hM : |x| ^ (q * 2⁻¹) * √|a + b * x ^ (n + -1 * q) + c * x ^ (2 * (n + -1 * q))| ≠ 0 := e ▸ hR
+  have hx : 0 < |x| := abs_pos.2 (ne_zero_of_rpow_defined m0)
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · repeat' apply And.intro
+    all_goals first | assumption | trivial | exact abs_nonneg _ | exact .inl hx
+  · repeat' apply And.intro
+    all_goals first | assumption | trivial | exact abs_nonneg _ | exact .inl hx
+  · rw [e, mul_inv_cancel₀ hM]
+  · rw [e]; ring
+
+end OSR.Rubi

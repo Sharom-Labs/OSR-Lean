@@ -11,12 +11,12 @@ import OSR.FractionalPower.InverseFunctions
 
 /-! # Lemmas for the rules with `EllipticF` and `EllipticE`
 
-`EllipticCalc I F E DF DE` collects what the proofs use about the elliptic integrals of an
-interpretation, and `EllipticCalc.real`/`.complex` establish it, so one proof serves both domains.  The square
-roots are in `EllipticRoot`.
+`EllipticIntegralDerivativeLaws I F E DF DE` collects what the proofs use about the elliptic integrals of an
+interpretation, and `EllipticIntegralDerivativeLaws.real`/`.complex` establish it, so one proof serves both domains.  The square
+roots are in `EllipticRadicandLaws`.
 
 The integrand of each rule determines where its result is defined.  For an amplitude `e + f x`
-this needs a condition on the parameter `m`, which differs between the domains: `FullF`/`FullE`
+this needs a condition on the parameter `m`, which differs between the domains: `EllipticFDefinedWhereIntegrandDefined`/`EllipticEDefinedWhereIntegrandDefined`
 say that the function is defined at all amplitudes with `1 - m sin² φ` in the domain of the square
 root.  Over ℝ they hold for `m < 1` and `m ≤ 1`; over ℂ for `m ≠ 1` and for every `m`. -/
 
@@ -28,7 +28,7 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 
 /-- `I` reads `EllipticF[φ, m]` as `F φ m`, defined where `DF φ m`, and `EllipticE[φ, m]` as
 `E φ m`, defined where `DE φ m`. -/
-structure EllipticCalc (I : Interp 𝕜) (F E : 𝕜 → 𝕜 → 𝕜) (DF DE : 𝕜 → 𝕜 → Prop) : Prop where
+structure EllipticIntegralDerivativeLaws (I : FieldInterpretation 𝕜) (F E : 𝕜 → 𝕜 → 𝕜) (DF DE : 𝕜 → 𝕜 → Prop) : Prop where
   derivF : ∀ φ m, DF φ m →
     HasDerivAt (fun z => F z m) (I.root (1 - m * I.sin φ ^ 2) 2)⁻¹ φ
   derivE : ∀ φ m, DE φ m → HasDerivAt (fun z => E z m) (I.root (1 - m * I.sin φ ^ 2) 2) φ
@@ -59,23 +59,23 @@ structure EllipticCalc (I : Interp 𝕜) (F E : 𝕜 → 𝕜 → 𝕜) (DF DE :
   dom_half_arctan : ∀ y, I.rootDefined (1 + y ^ 2) 2 → 1 + y ^ 2 ≠ 0 → DF (2⁻¹ * I.arctan y) 2
 
 /-- `F(φ | m)` is defined at every `φ` where its integrand is. -/
-def FullF (I : Interp 𝕜) (DF : 𝕜 → 𝕜 → Prop) (m : 𝕜) : Prop :=
+def EllipticFDefinedWhereIntegrandDefined (I : FieldInterpretation 𝕜) (DF : 𝕜 → 𝕜 → Prop) (m : 𝕜) : Prop :=
   ∀ φ, I.rootDefined (1 - m * I.sin φ ^ 2) 2 → 1 - m * I.sin φ ^ 2 ≠ 0 → DF φ m
 
 /-- `E(φ | m)` is defined where its integrand is defined all around `φ`. -/
-def FullE (I : Interp 𝕜) (DE : 𝕜 → 𝕜 → Prop) (m : 𝕜) : Prop :=
+def EllipticEDefinedWhereIntegrandDefined (I : FieldInterpretation 𝕜) (DE : 𝕜 → 𝕜 → Prop) (m : 𝕜) : Prop :=
   ∀ φ, (∀ᶠ z in 𝓝 φ, I.rootDefined (1 - m * I.sin z ^ 2) 2) → DE φ m
 
-namespace EllipticCalc
+namespace EllipticIntegralDerivativeLaws
 
-variable {I : Interp 𝕜} {P : PowerExt I} {F E : 𝕜 → 𝕜 → 𝕜} {DF DE : 𝕜 → 𝕜 → Prop}
+variable {I : FieldInterpretation 𝕜} {P : PowerExtension I} {F E : 𝕜 → 𝕜 → 𝕜} {DF DE : 𝕜 → 𝕜 → Prop}
 
 /-! ### Amplitudes `e + f v`
 
 The integrand is a function of `r v = D (1 - m sin² (e + f v))` with `D > 0`. -/
 
-theorem affine_E (C : EllipticCalc I F E DF DE) (R : EllipticRoot I P) {e f m D t : 𝕜}
-    {g r : 𝕜 → 𝕜} (hf : f ≠ 0) (hD : I.lt 0 D) (hm : FullE I DE m) (hg : ∀ v, g v = e + f * v)
+theorem hasDerivAt_ellipticE_affine (C : EllipticIntegralDerivativeLaws I F E DF DE) (R : EllipticRadicandLaws I P) {e f m D t : 𝕜}
+    {g r : 𝕜 → 𝕜} (hf : f ≠ 0) (hD : I.lt 0 D) (hm : EllipticEDefinedWhereIntegrandDefined I DE m) (hg : ∀ v, g v = e + f * v)
     (hr : ∀ v, r v = D * (1 - m * I.sin (g v) ^ 2)) (h : ∀ᶠ v in 𝓝 t, I.rootDefined (r v) 2) :
     (∀ᶠ v in 𝓝 t, DE (g v) m) ∧
       HasDerivAt (fun v => E (g v) m) (I.root (r t) 2 / I.root D 2 * f) t := by
@@ -95,10 +95,10 @@ theorem affine_E (C : EllipticCalc I F E DF DE) (R : EllipticRoot I P) {e f m D 
   refine ⟨h1, ((C.derivE _ _ h1.self_of_nhds).comp t hgd).congr_deriv ?_⟩
   have h2 := h.self_of_nhds
   rw [hr] at h2 ⊢
-  rw [(R.mul _ _ hD h2).2, mul_div_cancel_left₀ _ (R.root_ne (R.pos D hD).1 (R.pos D hD).2)]
+  rw [(R.mul _ _ hD h2).2, mul_div_cancel_left₀ _ (R.root_ne_zero (R.pos D hD).1 (R.pos D hD).2)]
 
-theorem affine_F (C : EllipticCalc I F E DF DE) (R : EllipticRoot I P) {e f m D t : 𝕜}
-    {g r : 𝕜 → 𝕜} (hD : I.lt 0 D) (hm : FullF I DF m) (hg : ∀ v, g v = e + f * v)
+theorem hasDerivAt_ellipticF_affine (C : EllipticIntegralDerivativeLaws I F E DF DE) (R : EllipticRadicandLaws I P) {e f m D t : 𝕜}
+    {g r : 𝕜 → 𝕜} (hD : I.lt 0 D) (hm : EllipticFDefinedWhereIntegrandDefined I DF m) (hg : ∀ v, g v = e + f * v)
     (hr : ∀ v, r v = D * (1 - m * I.sin (g v) ^ 2)) (h : ∀ᶠ v in 𝓝 t, I.rootDefined (r v) 2)
     (h0 : ∀ᶠ v in 𝓝 t, I.root (r v) 2 ≠ 0) :
     (∀ᶠ v in 𝓝 t, DF (g v) m) ∧
@@ -131,7 +131,7 @@ section arc
 variable {a c m q t : 𝕜} {r s : 𝕜 → 𝕜}
 
 /-- Where `√r` is defined and not zero. -/
-theorem arc_dom (R : EllipticRoot I P) (hc : I.lt 0 c) {y r : 𝕜} (hr : r = c * (1 - y ^ 2))
+theorem sqrt_radicand_eq_mul_sqrt_one_sub_sq (R : EllipticRadicandLaws I P) (hc : I.lt 0 c) {y r : 𝕜} (hr : r = c * (1 - y ^ 2))
     (h : I.rootDefined r 2) (h0 : I.root r 2 ≠ 0) :
     I.rootDefined (1 - y ^ 2) 2 ∧ 1 - y ^ 2 ≠ 0 ∧
       I.root r 2 = I.root c 2 * I.root (1 - y ^ 2) 2 := by
@@ -140,7 +140,7 @@ theorem arc_dom (R : EllipticRoot I P) (hc : I.lt 0 c) {y r : 𝕜} (hr : r = c 
   refine ⟨h1, fun h4 => h0 ?_, h2⟩
   rw [h2, h4, ← pow_eq_zero_iff two_ne_zero, mul_pow, R.sq 0 (h4 ▸ h1), mul_zero]
 
-theorem arcsin_F (C : EllipticCalc I F E DF DE) (R : EllipticRoot I P) (hc : I.lt 0 c)
+theorem hasDerivAt_ellipticF_of_scaled_arcsin (C : EllipticIntegralDerivativeLaws I F E DF DE) (R : EllipticRadicandLaws I P) (hc : I.lt 0 c)
     (ha : I.lt 0 a) (hr : ∀ v, r v = c * (1 - (q * v) ^ 2))
     (hs : ∀ v, s v = a * (1 - m * (q * v) ^ 2))
     (h1 : ∀ᶠ v in 𝓝 t, I.rootDefined (r v) 2) (n1 : ∀ᶠ v in 𝓝 t, I.root (r v) 2 ≠ 0)
@@ -159,26 +159,26 @@ theorem arcsin_F (C : EllipticCalc I F E DF DE) (R : EllipticRoot I P) (hc : I.l
     rw [h6, h7, ← pow_eq_zero_iff two_ne_zero, mul_pow, R.sq 0 (h7 ▸ h5), mul_zero]
   have hd : ∀ᶠ v in 𝓝 t, DF (I.fn .arcsin (q * v)) m := by
     filter_upwards [h1, n1, h2, n2] with v a1 a2 a3 a4
-    obtain ⟨b1, b2, -⟩ := arc_dom R hc (hr v) a1 a2
+    obtain ⟨b1, b2, -⟩ := sqrt_radicand_eq_mul_sqrt_one_sub_sq R hc (hr v) a1 a2
     obtain ⟨b3, b4, -⟩ := key v a1 a2 a3 a4
     exact C.dom_arcsin _ _ b1 b2 b3 b4
   refine ⟨?_, hd, ?_⟩
   · filter_upwards [h1, n1] with v a1 a2
-    obtain ⟨b1, b2, -⟩ := arc_dom R hc (hr v) a1 a2
+    obtain ⟨b1, b2, -⟩ := sqrt_radicand_eq_mul_sqrt_one_sub_sq R hc (hr v) a1 a2
     exact (C.arcsin _ b1 b2).1
-  obtain ⟨b1, b2, b3⟩ := arc_dom R hc (hr t) h1.self_of_nhds n1.self_of_nhds
+  obtain ⟨b1, b2, b3⟩ := sqrt_radicand_eq_mul_sqrt_one_sub_sq R hc (hr t) h1.self_of_nhds n1.self_of_nhds
   obtain ⟨b4, b5, b6⟩ := key t h1.self_of_nhds n1.self_of_nhds h2.self_of_nhds n2.self_of_nhds
   obtain ⟨b7, b8⟩ := C.arcsin _ b1 b2
   have hq : HasDerivAt (fun v => q * v) q t := by simpa using (hasDerivAt_id t).const_mul q
   refine ((C.derivF _ _ hd.self_of_nhds).comp t (b8.comp t hq)).congr_deriv ?_
   rw [C.sin_arcsin _ b7, b3, b6]
-  have := R.root_ne (R.pos a ha).1 (R.pos a ha).2
-  have := R.root_ne (R.pos c hc).1 (R.pos c hc).2
-  have := R.root_ne b1 b2
-  have := R.root_ne b4 b5
+  have := R.root_ne_zero (R.pos a ha).1 (R.pos a ha).2
+  have := R.root_ne_zero (R.pos c hc).1 (R.pos c hc).2
+  have := R.root_ne_zero b1 b2
+  have := R.root_ne_zero b4 b5
   field_simp
 
-theorem arcsin_E [CompleteSpace 𝕜] (C : EllipticCalc I F E DF DE) (R : EllipticRoot I P)
+theorem hasDerivAt_ellipticE_of_scaled_arcsin [CompleteSpace 𝕜] (C : EllipticIntegralDerivativeLaws I F E DF DE) (R : EllipticRadicandLaws I P)
     (hc : I.lt 0 c) (ha : I.lt 0 a) (hr : ∀ v, r v = c * (1 - (q * v) ^ 2))
     (hs : ∀ v, s v = a * (1 - m * (q * v) ^ 2))
     (h1 : ∀ᶠ v in 𝓝 t, I.rootDefined (r v) 2) (n1 : ∀ᶠ v in 𝓝 t, I.root (r v) 2 ≠ 0)
@@ -199,32 +199,32 @@ theorem arcsin_E [CompleteSpace 𝕜] (C : EllipticCalc I F E DF DE) (R : Ellipt
     simp [h5, left_ne_zero_of_mul h6, right_ne_zero_of_mul h6, R.two_ne]
   have hd : ∀ᶠ v in 𝓝 t, DE (I.fn .arcsin (q * v)) m := by
     filter_upwards [h1, n1, h3, h4] with v a1 a2 a3 a4
-    obtain ⟨b1, b2, -⟩ := arc_dom R hc (hr v) a1 a2
+    obtain ⟨b1, b2, -⟩ := sqrt_radicand_eq_mul_sqrt_one_sub_sq R hc (hr v) a1 a2
     exact C.toE _ _ (C.dom_arcsin _ _ b1 b2 a3 a4)
   refine ⟨?_, hd, ?_⟩
   · filter_upwards [h1, n1] with v a1 a2
-    obtain ⟨b1, b2, -⟩ := arc_dom R hc (hr v) a1 a2
+    obtain ⟨b1, b2, -⟩ := sqrt_radicand_eq_mul_sqrt_one_sub_sq R hc (hr v) a1 a2
     exact (C.arcsin _ b1 b2).1
-  obtain ⟨b1, b2, b3⟩ := arc_dom R hc (hr t) h1.self_of_nhds n1.self_of_nhds
+  obtain ⟨b1, b2, b3⟩ := sqrt_radicand_eq_mul_sqrt_one_sub_sq R hc (hr t) h1.self_of_nhds n1.self_of_nhds
   obtain ⟨b7, b8⟩ := C.arcsin _ b1 b2
   have hq : HasDerivAt (fun v => q * v) q t := by simpa using (hasDerivAt_id t).const_mul q
   refine ((C.derivE _ _ hd.self_of_nhds).comp t (b8.comp t hq)).congr_deriv ?_
   have h5 := h2.self_of_nhds
   rw [hs] at h5
   rw [C.sin_arcsin _ b7, b3, hs, (R.mul _ _ ha h5).2]
-  have := R.root_ne (R.pos a ha).1 (R.pos a ha).2
-  have := R.root_ne (R.pos c hc).1 (R.pos c hc).2
-  have := R.root_ne b1 b2
+  have := R.root_ne_zero (R.pos a ha).1 (R.pos a ha).2
+  have := R.root_ne_zero (R.pos c hc).1 (R.pos c hc).2
+  have := R.root_ne_zero b1 b2
   field_simp
 
-theorem sin_arccos_sq (C : EllipticCalc I F E DF DE) {y : 𝕜} (h : I.cos (I.fn .arccos y) = y) :
+theorem sin_arccos_sq (C : EllipticIntegralDerivativeLaws I F E DF DE) {y : 𝕜} (h : I.cos (I.fn .arccos y) = y) :
     I.sin (I.fn .arccos y) ^ 2 = 1 - y ^ 2 := by
   have := C.sq (I.fn .arccos y)
   rw [h] at this
   linear_combination this
 
-theorem arccos_F (C : EllipticCalc I F E DF DE) (R : EllipticRoot I P) (hc : I.lt 0 c)
-    (ha : I.lt 0 a) (hm : FullF I DF m) (hr : ∀ v, r v = c * (1 - (q * v) ^ 2))
+theorem hasDerivAt_ellipticF_arccos (C : EllipticIntegralDerivativeLaws I F E DF DE) (R : EllipticRadicandLaws I P) (hc : I.lt 0 c)
+    (ha : I.lt 0 a) (hm : EllipticFDefinedWhereIntegrandDefined I DF m) (hr : ∀ v, r v = c * (1 - (q * v) ^ 2))
     (hs : ∀ v, s v = a * (1 - m * (1 - (q * v) ^ 2)))
     (h1 : ∀ᶠ v in 𝓝 t, I.rootDefined (r v) 2) (n1 : ∀ᶠ v in 𝓝 t, I.root (r v) 2 ≠ 0)
     (h2 : ∀ᶠ v in 𝓝 t, I.rootDefined (s v) 2) (n2 : ∀ᶠ v in 𝓝 t, I.root (s v) 2 ≠ 0) :
@@ -242,28 +242,28 @@ theorem arccos_F (C : EllipticCalc I F E DF DE) (R : EllipticRoot I P) (hc : I.l
     rw [h6, h7, ← pow_eq_zero_iff two_ne_zero, mul_pow, R.sq 0 (h7 ▸ h5), mul_zero]
   have hd : ∀ᶠ v in 𝓝 t, DF (I.fn .arccos (q * v)) m := by
     filter_upwards [h1, n1, h2, n2] with v a1 a2 a3 a4
-    obtain ⟨b1, b2, -⟩ := arc_dom R hc (hr v) a1 a2
+    obtain ⟨b1, b2, -⟩ := sqrt_radicand_eq_mul_sqrt_one_sub_sq R hc (hr v) a1 a2
     obtain ⟨b3, b4, -⟩ := key v a3 a4
     rw [← C.sin_arccos_sq (C.arccos _ b1 b2).2.2] at b3 b4
     exact hm _ b3 b4
   refine ⟨?_, hd, ?_⟩
   · filter_upwards [h1, n1] with v a1 a2
-    obtain ⟨b1, b2, -⟩ := arc_dom R hc (hr v) a1 a2
+    obtain ⟨b1, b2, -⟩ := sqrt_radicand_eq_mul_sqrt_one_sub_sq R hc (hr v) a1 a2
     exact (C.arccos _ b1 b2).1
-  obtain ⟨b1, b2, b3⟩ := arc_dom R hc (hr t) h1.self_of_nhds n1.self_of_nhds
+  obtain ⟨b1, b2, b3⟩ := sqrt_radicand_eq_mul_sqrt_one_sub_sq R hc (hr t) h1.self_of_nhds n1.self_of_nhds
   obtain ⟨b4, b5, b6⟩ := key t h2.self_of_nhds n2.self_of_nhds
   obtain ⟨b7, b8, b9⟩ := C.arccos _ b1 b2
   have hq : HasDerivAt (fun v => q * v) q t := by simpa using (hasDerivAt_id t).const_mul q
   refine ((C.derivF _ _ hd.self_of_nhds).comp t (b8.comp t hq)).congr_deriv ?_
   rw [C.sin_arccos_sq b9, b3, b6]
-  have := R.root_ne (R.pos a ha).1 (R.pos a ha).2
-  have := R.root_ne (R.pos c hc).1 (R.pos c hc).2
-  have := R.root_ne b1 b2
-  have := R.root_ne b4 b5
+  have := R.root_ne_zero (R.pos a ha).1 (R.pos a ha).2
+  have := R.root_ne_zero (R.pos c hc).1 (R.pos c hc).2
+  have := R.root_ne_zero b1 b2
+  have := R.root_ne_zero b4 b5
   field_simp
 
-theorem arccos_E (C : EllipticCalc I F E DF DE) (R : EllipticRoot I P) (hc : I.lt 0 c)
-    (ha : I.lt 0 a) (hq0 : q ≠ 0) (hm : FullE I DE m) (hr : ∀ v, r v = c * (1 - (q * v) ^ 2))
+theorem hasDerivAt_ellipticE_arccos (C : EllipticIntegralDerivativeLaws I F E DF DE) (R : EllipticRadicandLaws I P) (hc : I.lt 0 c)
+    (ha : I.lt 0 a) (hq0 : q ≠ 0) (hm : EllipticEDefinedWhereIntegrandDefined I DE m) (hr : ∀ v, r v = c * (1 - (q * v) ^ 2))
     (hs : ∀ v, s v = a * (1 - m * (1 - (q * v) ^ 2)))
     (h1 : ∀ᶠ v in 𝓝 t, I.rootDefined (r v) 2) (n1 : ∀ᶠ v in 𝓝 t, I.root (r v) 2 ≠ 0)
     (h2 : ∀ᶠ v in 𝓝 t, I.rootDefined (s v) 2) :
@@ -273,7 +273,7 @@ theorem arccos_E (C : EllipticCalc I F E DF DE) (R : EllipticRoot I P) (hc : I.l
         (-(I.root (s t) 2 / I.root a 2 * (I.root c 2 / I.root (r t) 2) * q)) t := by
   have hd : ∀ᶠ v in 𝓝 t, DE (I.fn .arccos (q * v)) m := by
     filter_upwards [h1, n1, h2.eventually_nhds] with v a1 a2 a3
-    obtain ⟨b1, b2, -⟩ := arc_dom R hc (hr v) a1 a2
+    obtain ⟨b1, b2, -⟩ := sqrt_radicand_eq_mul_sqrt_one_sub_sq R hc (hr v) a1 a2
     refine hm _ ?_
     have hct : Tendsto (fun z => I.cos z / q) (𝓝 (I.fn .arccos (q * v))) (𝓝 v) := by
       have := ((C.cos (I.fn .arccos (q * v))).continuousAt).div_const q
@@ -284,18 +284,18 @@ theorem arccos_E (C : EllipticCalc I F E DF DE) (R : EllipticRoot I P) (hc : I.l
     exact (R.mul _ _ ha hz).1
   refine ⟨?_, hd, ?_⟩
   · filter_upwards [h1, n1] with v a1 a2
-    obtain ⟨b1, b2, -⟩ := arc_dom R hc (hr v) a1 a2
+    obtain ⟨b1, b2, -⟩ := sqrt_radicand_eq_mul_sqrt_one_sub_sq R hc (hr v) a1 a2
     exact (C.arccos _ b1 b2).1
-  obtain ⟨b1, b2, b3⟩ := arc_dom R hc (hr t) h1.self_of_nhds n1.self_of_nhds
+  obtain ⟨b1, b2, b3⟩ := sqrt_radicand_eq_mul_sqrt_one_sub_sq R hc (hr t) h1.self_of_nhds n1.self_of_nhds
   obtain ⟨b7, b8, b9⟩ := C.arccos _ b1 b2
   have hq : HasDerivAt (fun v => q * v) q t := by simpa using (hasDerivAt_id t).const_mul q
   refine ((C.derivE _ _ hd.self_of_nhds).comp t (b8.comp t hq)).congr_deriv ?_
   have h5 := h2.self_of_nhds
   rw [hs] at h5
   rw [C.sin_arccos_sq b9, b3, hs, (R.mul _ _ ha h5).2]
-  have := R.root_ne (R.pos a ha).1 (R.pos a ha).2
-  have := R.root_ne (R.pos c hc).1 (R.pos c hc).2
-  have := R.root_ne b1 b2
+  have := R.root_ne_zero (R.pos a ha).1 (R.pos a ha).2
+  have := R.root_ne_zero (R.pos c hc).1 (R.pos c hc).2
+  have := R.root_ne_zero b1 b2
   field_simp
 
 end arc
@@ -305,13 +305,13 @@ end arc
 `1 - 2 sin² (θ/2) = cos θ`, which for `θ = arcsin y` and `θ = arctan y` is `√(1 - y²)` and
 `1/√(1 + y²)`.  `s` is `(1 ∓ y²)^(1/4)`. -/
 
-theorem half_arcsin_deriv (C : EllipticCalc I F E DF DE) (R : EllipticRoot I P)
-    (A : PowerAlg I P) {q t : 𝕜} (h : I.rootDefined (1 - (q * t) ^ 2) 2)
+theorem half_arcsin_deriv (C : EllipticIntegralDerivativeLaws I F E DF DE) (R : EllipticRadicandLaws I P)
+    (A : PowerAlgebraLaws I P) {q t : 𝕜} (h : I.rootDefined (1 - (q * t) ^ 2) 2)
     (h0 : 1 - (q * t) ^ 2 ≠ 0) :
     ∃ s, s ≠ 0 ∧ (∀ n : ℤ, P.pow (1 - (q * t) ^ 2) (n * 4⁻¹) = s ^ n) ∧
       HasDerivAt (fun v => F (2⁻¹ * I.fn .arcsin (q * v)) 2) (2⁻¹ * q * (s ^ 3)⁻¹) t ∧
       HasDerivAt (fun v => E (2⁻¹ * I.fn .arcsin (q * v)) 2) (2⁻¹ * q * s⁻¹) t := by
-  obtain ⟨s, hs, e1, e2, -, -, e3⟩ := R.quarters A h h0
+  obtain ⟨s, hs, e1, e2, -, -, e3⟩ := R.exists_fourth_root_pow_eq_zpow A h h0
   obtain ⟨hd, h1⟩ := C.arcsin _ h h0
   have hD := C.dom_half_arcsin _ h h0
   have hq : HasDerivAt (fun v => q * v) q t := by simpa using (hasDerivAt_id t).const_mul q
@@ -322,13 +322,13 @@ theorem half_arcsin_deriv (C : EllipticCalc I F E DF DE) (R : EllipticRoot I P)
   · rw [C.half_arcsin _ hd, e2, e1]
     field_simp
 
-theorem half_arctan_deriv (C : EllipticCalc I F E DF DE) (R : EllipticRoot I P)
-    (A : PowerAlg I P) {q t : 𝕜} (h : I.rootDefined (1 + (q * t) ^ 2) 2)
+theorem half_arctan_deriv (C : EllipticIntegralDerivativeLaws I F E DF DE) (R : EllipticRadicandLaws I P)
+    (A : PowerAlgebraLaws I P) {q t : 𝕜} (h : I.rootDefined (1 + (q * t) ^ 2) 2)
     (h0 : 1 + (q * t) ^ 2 ≠ 0) :
     ∃ s, s ≠ 0 ∧ (∀ n : ℤ, P.pow (1 + (q * t) ^ 2) (n * 4⁻¹) = s ^ n) ∧
       HasDerivAt (fun v => F (2⁻¹ * I.arctan (q * v)) 2) (2⁻¹ * q * (s ^ 3)⁻¹) t ∧
       HasDerivAt (fun v => E (2⁻¹ * I.arctan (q * v)) 2) (2⁻¹ * q * (s ^ 5)⁻¹) t := by
-  obtain ⟨s, hs, -, -, e2, e4, e3⟩ := R.quarters A h h0
+  obtain ⟨s, hs, -, -, e2, e4, e3⟩ := R.exists_fourth_root_pow_eq_zpow A h h0
   obtain ⟨-, h1⟩ := C.arctan _ h h0
   have hD := C.dom_half_arctan _ h h0
   have hq : HasDerivAt (fun v => q * v) q t := by simpa using (hasDerivAt_id t).const_mul q
@@ -339,18 +339,18 @@ theorem half_arctan_deriv (C : EllipticCalc I F E DF DE) (R : EllipticRoot I P)
   · rw [C.half_arctan _ h h0, e2, e4]
     field_simp
 
-end EllipticCalc
+end EllipticIntegralDerivativeLaws
 
 /-! ### Over ℝ -/
 
-theorem EllipticCalc.real (E : Ext ℝ) : EllipticCalc (Interp.real.withExt E) Heads.realEllipticF
+theorem EllipticIntegralDerivativeLaws.real (E : HeadInterpretation ℝ) : EllipticIntegralDerivativeLaws (FieldInterpretation.real.withHeadInterpretation E) Heads.realEllipticF
     Heads.realEllipticE Heads.RealEllipticDomain Heads.RealEllipticEDomain := by
   have hpi := Real.pi_pos
   have hcos : ∀ θ : ℝ, 1 - 2 * Real.sin (2⁻¹ * θ) ^ 2 = Real.cos θ := fun θ => by
     have := Real.cos_two_mul (2⁻¹ * θ)
     rw [show 2 * (2⁻¹ * θ) = θ by ring] at this
     linear_combination -this - 2 * Real.sin_sq_add_cos_sq (2⁻¹ * θ)
-  have hlt : ∀ y : ℝ, (Interp.real.withExt E).rootDefined (1 - y ^ 2) 2 → 1 - y ^ 2 ≠ 0 →
+  have hlt : ∀ y : ℝ, (FieldInterpretation.real.withHeadInterpretation E).rootDefined (1 - y ^ 2) 2 → 1 - y ^ 2 ≠ 0 →
       0 < 1 - y ^ 2 ∧ -1 < y ∧ y < 1 := fun y h h0 => by
     have h1 : 0 < 1 - y ^ 2 := lt_of_le_of_ne h.2 (Ne.symm h0)
     exact ⟨h1, by nlinarith, by nlinarith⟩
@@ -406,43 +406,43 @@ theorem EllipticCalc.real (E : Ext ℝ) : EllipticCalc (Interp.real.withExt E) H
     rw [hcos]
     exact Real.cos_arctan_pos y
 
-theorem fullF_real {E : Ext ℝ} {m : ℝ} (hm : m < 1) :
-    FullF (Interp.real.withExt E) Heads.RealEllipticDomain m := fun φ _ _ =>
+theorem ellipticFDefinedWhereIntegrandDefined_real {E : HeadInterpretation ℝ} {m : ℝ} (hm : m < 1) :
+    EllipticFDefinedWhereIntegrandDefined (FieldInterpretation.real.withHeadInterpretation E) Heads.RealEllipticDomain m := fun φ _ _ =>
   Heads.realEllipticDomain_of_lt_one hm φ
 
-theorem fullE_real {E : Ext ℝ} {m : ℝ} (hm : m ≤ 1) :
-    FullE (Interp.real.withExt E) Heads.RealEllipticEDomain m := fun _ _ => Or.inl hm
+theorem ellipticEDefinedWhereIntegrandDefined_real {E : HeadInterpretation ℝ} {m : ℝ} (hm : m ≤ 1) :
+    EllipticEDefinedWhereIntegrandDefined (FieldInterpretation.real.withHeadInterpretation E) Heads.RealEllipticEDomain m := fun _ _ => Or.inl hm
 
 /-! ### Over ℂ -/
 
-private theorem arcsin_re {y : ℂ} (h : 1 - y ^ 2 ∈ Complex.slitPlane) :
-    |(FnC.arcsin y).re| < Real.pi / 2 := by
-  have hc : Complex.cos (FnC.arcsin y) = FnC.sqrt (1 - y ^ 2) :=
-    InvValues.complex.cos_arcsin y h
-  have hp := sqrt_pos_re h
+private theorem abs_re_arcsin_lt_pi_div_two {y : ℂ} (h : 1 - y ^ 2 ∈ Complex.slitPlane) :
+    |(ComplexFunctions.arcsin y).re| < Real.pi / 2 := by
+  have hc : Complex.cos (ComplexFunctions.arcsin y) = ComplexFunctions.sqrt (1 - y ^ 2) :=
+    InverseFunctionValueLaws.complex.cos_arcsin y h
+  have hp := re_sqrt_pos_of_mem_slitPlane h
   rw [← hc, Complex.cos_eq] at hp
-  have he : (Complex.cos (FnC.arcsin y).re * Complex.cosh (FnC.arcsin y).im -
-      Complex.sin (FnC.arcsin y).re * Complex.sinh (FnC.arcsin y).im * Complex.I).re =
-      Real.cos (FnC.arcsin y).re * Real.cosh (FnC.arcsin y).im := by
+  have he : (Complex.cos (ComplexFunctions.arcsin y).re * Complex.cosh (ComplexFunctions.arcsin y).im -
+      Complex.sin (ComplexFunctions.arcsin y).re * Complex.sinh (ComplexFunctions.arcsin y).im * Complex.I).re =
+      Real.cos (ComplexFunctions.arcsin y).re * Real.cosh (ComplexFunctions.arcsin y).im := by
     rw [← Complex.ofReal_cos, ← Complex.ofReal_sin, ← Complex.ofReal_cosh, ← Complex.ofReal_sinh]
     simp [Complex.mul_re, Complex.cos_ofReal_re]
   rw [he] at hp
   have hcos := pos_of_mul_pos_left hp (Real.cosh_pos _).le
-  have hr : (FnC.arcsin y).re = Complex.arg (Complex.I * y + FnC.sqrt (1 - y ^ 2)) := by
-    rw [FnC.arcsin, ← Complex.log_im, neg_mul, Complex.neg_re, Complex.I_mul_re, neg_neg]
-  have h1 := Complex.neg_pi_lt_arg (Complex.I * y + FnC.sqrt (1 - y ^ 2))
-  have h2 := Complex.arg_le_pi (Complex.I * y + FnC.sqrt (1 - y ^ 2))
+  have hr : (ComplexFunctions.arcsin y).re = Complex.arg (Complex.I * y + ComplexFunctions.sqrt (1 - y ^ 2)) := by
+    rw [ComplexFunctions.arcsin, ← Complex.log_im, neg_mul, Complex.neg_re, Complex.I_mul_re, neg_neg]
+  have h1 := Complex.neg_pi_lt_arg (Complex.I * y + ComplexFunctions.sqrt (1 - y ^ 2))
+  have h2 := Complex.arg_le_pi (Complex.I * y + ComplexFunctions.sqrt (1 - y ^ 2))
   rw [← hr] at h1 h2
   by_contra hc
   have hc := not_lt.1 hc
-  have : Real.cos |(FnC.arcsin y).re| ≤ 0 := Real.cos_nonpos_of_pi_div_two_le_of_le hc
+  have : Real.cos |(ComplexFunctions.arcsin y).re| ≤ 0 := Real.cos_nonpos_of_pi_div_two_le_of_le hc
     (by linarith [abs_le.2 ⟨h1.le, h2⟩, Real.pi_pos])
   rw [Real.cos_abs] at this
   linarith
 
-private theorem arctan_facts {y : ℂ} (h : 1 + y ^ 2 ∈ Complex.slitPlane) :
+private theorem arctan_off_cut_and_cos_arctan {y : ℂ} (h : 1 + y ^ 2 ∈ Complex.slitPlane) :
     (y.re ≠ 0 ∨ (-1 < y.im ∧ y.im < 1)) ∧
-      Complex.cos (Complex.arctan y) = (FnC.sqrt (1 + y ^ 2))⁻¹ := by
+      Complex.cos (Complex.arctan y) = (ComplexFunctions.sqrt (1 + y ^ 2))⁻¹ := by
   have hd : y.re ≠ 0 ∨ (-1 < y.im ∧ y.im < 1) := by
     by_contra hc
     push Not at hc
@@ -465,11 +465,11 @@ private theorem arctan_facts {y : ℂ} (h : 1 + y ^ 2 ∈ Complex.slitPlane) :
   have h1 := Complex.neg_pi_lt_arg ((1 + y * Complex.I) / (1 - y * Complex.I))
   have h2 := lt_of_le_of_ne (Complex.arg_le_pi _) (Complex.mem_slitPlane_iff_arg.1 hs).1
   have hc : 0 < (Complex.cos (Complex.arctan y)).re :=
-    cos_re_pos (Real.cos_pos_of_mem_Ioo ⟨by rw [hre]; linarith, by rw [hre]; linarith⟩)
+    complex_cos_re_pos_of_real_cos_pos (Real.cos_pos_of_mem_Ioo ⟨by rw [hre]; linarith, by rw [hre]; linarith⟩)
   have hc0 : Complex.cos (Complex.arctan y) ≠ 0 := fun h => by simp [h] at hc
   have ht := Complex.tan_arctan hI hI'
   rw [Complex.tan_eq_sin_div_cos, div_eq_iff hc0] at ht
-  rw [sqrt_eq (w := (Complex.cos (Complex.arctan y))⁻¹) ?_ ?_, inv_inv]
+  rw [complex_functions_sqrt_eq_of_sq_eq (w := (Complex.cos (Complex.arctan y))⁻¹) ?_ ?_, inv_inv]
   · rw [Complex.inv_re]
     exact div_pos hc (Complex.normSq_pos.2 hc0)
   · rw [inv_pow]
@@ -477,7 +477,7 @@ private theorem arctan_facts {y : ℂ} (h : 1 + y ^ 2 ∈ Complex.slitPlane) :
     linear_combination Complex.sin_sq_add_cos_sq (Complex.arctan y) -
       (Complex.sin (Complex.arctan y) + y * Complex.cos (Complex.arctan y)) * ht
 
-theorem EllipticCalc.complex (E : Ext ℂ) : EllipticCalc (Interp.complex.withExt E)
+theorem EllipticIntegralDerivativeLaws.complex (E : HeadInterpretation ℂ) : EllipticIntegralDerivativeLaws (FieldInterpretation.complex.withHeadInterpretation E)
     Heads.complexEllipticF Heads.complexEllipticE Heads.ComplexEllipticFDomain
     Heads.ComplexEllipticEDomain := by
   have hcos : ∀ θ : ℂ, 1 - 2 * Complex.sin (2⁻¹ * θ) ^ 2 = Complex.cos θ := fun θ => by
@@ -493,15 +493,15 @@ theorem EllipticCalc.complex (E : Ext ℂ) : EllipticCalc (Interp.complex.withEx
     sq := Complex.sin_sq_add_cos_sq
     sin_sub := fun u => ?_
     sin_add := fun u => ?_
-    sin_arcsin := InvValues.complex.sin_arcsin
-    half_arcsin := fun y h => (hcos _).trans (InvValues.complex.cos_arcsin y h)
-    half_arctan := fun y h h0 => (hcos _).trans (arctan_facts (rootDefined_ne h h0)).2
+    sin_arcsin := InverseFunctionValueLaws.complex.sin_arcsin
+    half_arcsin := fun y h => (hcos _).trans (InverseFunctionValueLaws.complex.cos_arcsin y h)
+    half_arctan := fun y h h0 => (hcos _).trans (arctan_off_cut_and_cos_arctan (mem_slitPlane_of_rootDefined h h0)).2
     arctan := fun y h h0 => ⟨?_, ?_⟩
-    arcsin := fun y h h0 => ⟨rootDefined_ne h h0, InvCalc.complex.arcsin y (rootDefined_ne h h0) h0⟩
-    arccos := fun y h h0 => ⟨rootDefined_ne h h0,
-      InvCalc.complex.arccos y (rootDefined_ne h h0) h0,
-      InvValues.complex.cos_arccos y (rootDefined_ne h h0)⟩
-    dom_arcsin := fun y m h h0 h1 h2 => ⟨?_, fun _ => arcsin_re (rootDefined_ne h h0)⟩
+    arcsin := fun y h h0 => ⟨mem_slitPlane_of_rootDefined h h0, InverseFunctionDerivativeLaws.complex.arcsin y (mem_slitPlane_of_rootDefined h h0) h0⟩
+    arccos := fun y h h0 => ⟨mem_slitPlane_of_rootDefined h h0,
+      InverseFunctionDerivativeLaws.complex.arccos y (mem_slitPlane_of_rootDefined h h0) h0,
+      InverseFunctionValueLaws.complex.cos_arccos y (mem_slitPlane_of_rootDefined h h0)⟩
+    dom_arcsin := fun y m h h0 h1 h2 => ⟨?_, fun _ => abs_re_arcsin_lt_pi_div_two (mem_slitPlane_of_rootDefined h h0)⟩
     dom_half_arcsin := fun y h h0 => ⟨?_, fun h => by norm_num at h⟩
     dom_half_arctan := fun y h h0 => ⟨?_, fun h => by norm_num at h⟩ }
   · change Complex.sin u = 1 - 2 * Complex.sin (2⁻¹ * (u - Real.pi * 2⁻¹)) ^ 2
@@ -510,36 +510,36 @@ theorem EllipticCalc.complex (E : Ext ℂ) : EllipticCalc (Interp.complex.withEx
     have := hcos (u + Real.pi * 2⁻¹)
     rw [← div_eq_mul_inv, Complex.cos_add_pi_div_two, div_eq_mul_inv] at this
     linear_combination this
-  · exact rootDefined_ne h h0
-  · have := (OSR.hasStrictDerivAt_complexArctan
-      (arctan_facts (rootDefined_ne h h0)).1).hasDerivAt
+  · exact mem_slitPlane_of_rootDefined h h0
+  · have := (hasStrictDerivAt_complex_arctan
+      (arctan_off_cut_and_cos_arctan (mem_slitPlane_of_rootDefined h h0)).1).hasDerivAt
     rwa [one_div] at this
-  · have : Complex.sin (FnC.arcsin y) = y :=
-      InvValues.complex.sin_arcsin y (rootDefined_ne h h0)
-    change 1 - m * Complex.sin (FnC.arcsin y) ^ 2 ∈ _
+  · have : Complex.sin (ComplexFunctions.arcsin y) = y :=
+      InverseFunctionValueLaws.complex.sin_arcsin y (mem_slitPlane_of_rootDefined h h0)
+    change 1 - m * Complex.sin (ComplexFunctions.arcsin y) ^ 2 ∈ _
     rw [this]
-    exact rootDefined_ne h1 h2
-  · change 1 - 2 * Complex.sin (2⁻¹ * FnC.arcsin y) ^ 2 ∈ _
-    rw [hcos, show Complex.cos (FnC.arcsin y) = _ from
-      InvValues.complex.cos_arcsin y (rootDefined_ne h h0)]
-    exact Or.inl (sqrt_pos_re (rootDefined_ne h h0))
-  · have hs := rootDefined_ne h h0
+    exact mem_slitPlane_of_rootDefined h1 h2
+  · change 1 - 2 * Complex.sin (2⁻¹ * ComplexFunctions.arcsin y) ^ 2 ∈ _
+    rw [hcos, show Complex.cos (ComplexFunctions.arcsin y) = _ from
+      InverseFunctionValueLaws.complex.cos_arcsin y (mem_slitPlane_of_rootDefined h h0)]
+    exact Or.inl (re_sqrt_pos_of_mem_slitPlane (mem_slitPlane_of_rootDefined h h0))
+  · have hs := mem_slitPlane_of_rootDefined h h0
     change 1 - 2 * Complex.sin (2⁻¹ * Complex.arctan y) ^ 2 ∈ _
-    rw [hcos, (arctan_facts hs).2]
+    rw [hcos, (arctan_off_cut_and_cos_arctan hs).2]
     refine Or.inl ?_
     rw [Complex.inv_re]
-    have := sqrt_pos_re hs
+    have := re_sqrt_pos_of_mem_slitPlane hs
     exact div_pos this (Complex.normSq_pos.2 fun h => by simp [h] at this)
 
-theorem fullF_complex {E : Ext ℂ} {m : ℂ} (hm : m ≠ 1) :
-    FullF (Interp.complex.withExt E) Heads.ComplexEllipticFDomain m := fun _ h h0 =>
-  ⟨rootDefined_ne h h0, fun h => absurd h hm⟩
+theorem ellipticFDefinedWhereIntegrandDefined_complex {E : HeadInterpretation ℂ} {m : ℂ} (hm : m ≠ 1) :
+    EllipticFDefinedWhereIntegrandDefined (FieldInterpretation.complex.withHeadInterpretation E) Heads.ComplexEllipticFDomain m := fun _ h h0 =>
+  ⟨mem_slitPlane_of_rootDefined h h0, fun h => absurd h hm⟩
 
-theorem fullE_complex {E : Ext ℂ} (m : ℂ) :
-    FullE (Interp.complex.withExt E) Heads.ComplexEllipticEDomain m := by
+theorem ellipticEDefinedWhereIntegrandDefined_complex {E : HeadInterpretation ℂ} (m : ℂ) :
+    EllipticEDefinedWhereIntegrandDefined (FieldInterpretation.complex.withHeadInterpretation E) Heads.ComplexEllipticEDomain m := by
   intro φ h
-  refine rootDefined_ne (E := E) h.self_of_nhds fun h0 => ?_
-  have R := EllipticRoot.complex E
+  refine mem_slitPlane_of_rootDefined (E := E) h.self_of_nhds fun h0 => ?_
+  have R := EllipticRadicandLaws.complex E
   have h0 : 1 - m * Complex.sin φ ^ 2 = 0 := h0
   by_cases hc : Complex.cos φ = 0
   · -- `m = 1`: the radicand is `cos²`, which takes negative values near its zeros
@@ -550,12 +550,12 @@ theorem fullE_complex {E : Ext ℂ} (m : ℂ) :
       rw [neg_eq_zero] at h; rw [h] at hs; norm_num at hs
     have hmap := (Complex.hasStrictDerivAt_cos φ).map_nhds_eq hs0
     rw [hc] at hmap
-    have h2 : ∀ᶠ z in 𝓝 (0 : ℂ), (Interp.complex.withExt E).rootDefined (z ^ 2) 2 := by
+    have h2 : ∀ᶠ z in 𝓝 (0 : ℂ), (FieldInterpretation.complex.withHeadInterpretation E).rootDefined (z ^ 2) 2 := by
       rw [← hmap]
       refine h.mono fun z hz => ?_
       have : 1 - m * Complex.sin z ^ 2 = Complex.cos z ^ 2 := by
         rw [hm]; linear_combination -Complex.sin_sq_add_cos_sq z
-      change (Interp.complex.withExt E).rootDefined (Complex.cos z ^ 2) 2
+      change (FieldInterpretation.complex.withHeadInterpretation E).rootDefined (Complex.cos z ^ 2) 2
       rw [← this]
       exact hz
     have ht : Tendsto (fun x : ℝ => (x : ℂ) * Complex.I) (𝓝[>] 0) (𝓝 0) := by
@@ -568,7 +568,7 @@ theorem fullE_complex {E : Ext ℂ} (m : ℂ) :
     have he : ((x : ℂ) * Complex.I) ^ 2 = ((-x ^ 2 : ℝ) : ℂ) := by
       push_cast; linear_combination (x : ℂ) ^ 2 * Complex.I_sq
     rw [he] at hx
-    have hxs := rootDefined_ne hx (by exact_mod_cast (by nlinarith : -x ^ 2 ≠ 0))
+    have hxs := mem_slitPlane_of_rootDefined hx (by exact_mod_cast (by nlinarith : -x ^ 2 ≠ 0))
     rw [Complex.ofReal_mem_slitPlane] at hxs
     nlinarith
   · have hm : m ≠ 0 := by rintro rfl; simp at h0
@@ -580,49 +580,49 @@ theorem fullE_complex {E : Ext ℂ} (m : ℂ) :
 /-! ### The heads -/
 
 /-- `I` reads `EllipticF[φ, m]` as `F φ m`, defined where `DF φ m`. -/
-structure ReadsF (I : Interp 𝕜) (F : 𝕜 → 𝕜 → 𝕜) (DF : 𝕜 → 𝕜 → Prop) : Prop where
+structure EllipticFHeadHasItsMeaning (I : FieldInterpretation 𝕜) (F : 𝕜 → 𝕜 → 𝕜) (DF : 𝕜 → 𝕜 → Prop) : Prop where
   val : ∀ φ m, I.ext.head ⟨"rubi1", "EllipticF"⟩ [φ, m] = F φ m
   dom : ∀ φ m, I.ext.headDefined ⟨"rubi1", "EllipticF"⟩ [φ, m] ↔ DF φ m
 
 /-- `I` reads `EllipticE[φ, m]` as `E φ m`, defined where `DE φ m`. -/
-structure ReadsE (I : Interp 𝕜) (E : 𝕜 → 𝕜 → 𝕜) (DE : 𝕜 → 𝕜 → Prop) : Prop where
+structure EllipticEHeadHasItsMeaning (I : FieldInterpretation 𝕜) (E : 𝕜 → 𝕜 → 𝕜) (DE : 𝕜 → 𝕜 → Prop) : Prop where
   val : ∀ φ m, I.ext.head ⟨"rubi1", "EllipticE"⟩ [φ, m] = E φ m
   dom : ∀ φ m, I.ext.headDefined ⟨"rubi1", "EllipticE"⟩ [φ, m] ↔ DE φ m
 
-theorem ReadsF.real {E : Ext ℝ} (hE : E.Admits HeadSem.real [Heads.ellipticF]) :
-    ReadsF (Interp.real.withExt E) Heads.realEllipticF Heads.RealEllipticDomain := by
+theorem EllipticFHeadHasItsMeaning.real {E : HeadInterpretation ℝ} (hE : E.Admits HeadSemantics.real [Heads.ellipticF]) :
+    EllipticFHeadHasItsMeaning (FieldInterpretation.real.withHeadInterpretation E) Heads.realEllipticF Heads.RealEllipticDomain := by
   have h := hE Heads.ellipticF (by simp) _ rfl
-  simp only [Ext.Gives, Heads.ellipticF] at h
+  simp only [HeadInterpretation.GivesMeaning, Heads.ellipticF] at h
   exact ⟨fun φ m => (h [φ, m]).1, fun φ m => (h [φ, m]).2⟩
 
-theorem ReadsF.complex {E : Ext ℂ} (hE : E.Admits HeadSem.complex [Heads.ellipticF]) :
-    ReadsF (Interp.complex.withExt E) Heads.complexEllipticF Heads.ComplexEllipticFDomain := by
+theorem EllipticFHeadHasItsMeaning.complex {E : HeadInterpretation ℂ} (hE : E.Admits HeadSemantics.complex [Heads.ellipticF]) :
+    EllipticFHeadHasItsMeaning (FieldInterpretation.complex.withHeadInterpretation E) Heads.complexEllipticF Heads.ComplexEllipticFDomain := by
   have h := hE Heads.ellipticF (by simp) _ rfl
-  simp only [Ext.Gives, Heads.ellipticF] at h
+  simp only [HeadInterpretation.GivesMeaning, Heads.ellipticF] at h
   exact ⟨fun φ m => (h [φ, m]).1, fun φ m => (h [φ, m]).2⟩
 
-theorem ReadsE.real {E : Ext ℝ} (hE : E.Admits HeadSem.real [Heads.ellipticE]) :
-    ReadsE (Interp.real.withExt E) Heads.realEllipticE Heads.RealEllipticEDomain := by
+theorem EllipticEHeadHasItsMeaning.real {E : HeadInterpretation ℝ} (hE : E.Admits HeadSemantics.real [Heads.ellipticE]) :
+    EllipticEHeadHasItsMeaning (FieldInterpretation.real.withHeadInterpretation E) Heads.realEllipticE Heads.RealEllipticEDomain := by
   have h := hE Heads.ellipticE (by simp) _ rfl
-  simp only [Ext.Gives, Heads.ellipticE] at h
+  simp only [HeadInterpretation.GivesMeaning, Heads.ellipticE] at h
   exact ⟨fun φ m => (h [φ, m]).1, fun φ m => (h [φ, m]).2⟩
 
-theorem ReadsE.complex {E : Ext ℂ} (hE : E.Admits HeadSem.complex [Heads.ellipticE]) :
-    ReadsE (Interp.complex.withExt E) Heads.complexEllipticE Heads.ComplexEllipticEDomain := by
+theorem EllipticEHeadHasItsMeaning.complex {E : HeadInterpretation ℂ} (hE : E.Admits HeadSemantics.complex [Heads.ellipticE]) :
+    EllipticEHeadHasItsMeaning (FieldInterpretation.complex.withHeadInterpretation E) Heads.complexEllipticE Heads.ComplexEllipticEDomain := by
   have h := hE Heads.ellipticE (by simp) _ rfl
-  simp only [Ext.Gives, Heads.ellipticE] at h
+  simp only [HeadInterpretation.GivesMeaning, Heads.ellipticE] at h
   exact ⟨fun φ m => (h [φ, m]).1, fun φ m => (h [φ, m]).2⟩
 
-theorem ellipticF_supported_real : Supported HeadSem.real [Heads.ellipticF] := by
-  simp [Supported, Heads.ellipticF]
+theorem ellipticF_allHeadsHaveMeaning_real : AllHeadsHaveMeaning HeadSemantics.real [Heads.ellipticF] := by
+  simp [AllHeadsHaveMeaning, Heads.ellipticF]
 
-theorem ellipticF_supported_complex : Supported HeadSem.complex [Heads.ellipticF] := by
-  simp [Supported, Heads.ellipticF]
+theorem ellipticF_allHeadsHaveMeaning_complex : AllHeadsHaveMeaning HeadSemantics.complex [Heads.ellipticF] := by
+  simp [AllHeadsHaveMeaning, Heads.ellipticF]
 
-theorem ellipticE_supported_real : Supported HeadSem.real [Heads.ellipticE] := by
-  simp [Supported, Heads.ellipticE]
+theorem ellipticE_allHeadsHaveMeaning_real : AllHeadsHaveMeaning HeadSemantics.real [Heads.ellipticE] := by
+  simp [AllHeadsHaveMeaning, Heads.ellipticE]
 
-theorem ellipticE_supported_complex : Supported HeadSem.complex [Heads.ellipticE] := by
-  simp [Supported, Heads.ellipticE]
+theorem ellipticE_allHeadsHaveMeaning_complex : AllHeadsHaveMeaning HeadSemantics.complex [Heads.ellipticE] := by
+  simp [AllHeadsHaveMeaning, Heads.ellipticE]
 
 end OSR.Toolkit

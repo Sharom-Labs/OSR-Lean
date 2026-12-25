@@ -46,6 +46,9 @@ jobs:
       - name: Replay modules with leanchecker
         run: just check
 
+      - name: Check that names follow Mathlib's capitalization
+        run: python3 scripts/names/test_names.py --lean && just check-names
+
       - name: Audit and export
         run: just export generated
 

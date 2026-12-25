@@ -1,8 +1,8 @@
-<!-- Title: "<unit>: what changed", for example "C7.S7_1_1.Proofs: rules 1–3 over ℝ". -->
+<!-- Title: "<unit>: what changed", for example "Chapter07.Section07_01_01.ProofsRules001To003OfPowerOfLinearInArcsinhByReduction: rules 1–3 over ℝ". -->
 
 ## Unit
 
-Unit: <!-- C7.S7_1_1.Proofs -->
+Unit: <!-- Chapter07.Section07_01_01.ProofsRules001To003OfPowerOfLinearInArcsinhByReduction -->
 Claim issue: #
 
 ## Rules
@@ -13,7 +13,7 @@ Statuses: unproved, proved for integer exponents only, fully proved, refuted, �
 | Rule | Theorems | ℝ before → after | ℂ before → after |
 |---|---|---|---|
 | 7.1.1 #1 `rule1` | `rule1_fractional_real` | integer exponents only → fully proved | unproved → unproved |
-| 7.1.1 #2 `rule2` | `rule2_counterexample_real` | unproved → refuted | unproved → unproved |
+| 7.1.1 #2 `rule2` | `rubi01_01_02_04Rule002XCubedTimesTwoQuadraticBinomialPowersClosedForm_not_holds_real_integer_exponents` | unproved → refuted | unproved → unproved |
 | 7.1.1 #2 `rule2_nondegenerate` (new variant) | `rule2_nondegenerate_real` | — → fully proved | — → unproved |
 
 Rules I tried and left open, and why:

@@ -9,7 +9,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 
 `(u v) ^ p = u ^ p v ^ p` holds if the arguments of `u` and `v` add up to a number in `(-π, π]`.
 
-* `split_opposite`: the product `(d + e x) (a / d + c x / e)` for real `a > 0`, `d > 0`, `e`, and
+* `mul_cpow_of_opposite_linear_factors`: the product `(d + e x) (a / d + c x / e)` for real `a > 0`, `d > 0`, `e`, and
   `c < 0`;
 * `quotient_cpow`: the quotient `k (z - r) / z` for real `k ≠ 0` and `r > 0`.
 -/
@@ -17,7 +17,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Complex
 namespace OSR.Toolkit
 
 /-- `(u v) ^ p = u ^ p v ^ p` if the imaginary parts of `u` and `v` have opposite signs. -/
-theorem cpow_mul_of_im {u v : ℂ} (p : ℂ) (hu : u ∈ Complex.slitPlane) (hv : v ∈ Complex.slitPlane)
+theorem mul_cpow_of_im_opposite_signs {u v : ℂ} (p : ℂ) (hu : u ∈ Complex.slitPlane) (hv : v ∈ Complex.slitPlane)
     (h : 0 ≤ u.im ∧ v.im ≤ 0 ∨ u.im ≤ 0 ∧ 0 ≤ v.im) : (u * v) ^ p = u ^ p * v ^ p := by
   have key : ∀ u v : ℂ, v ∈ Complex.slitPlane → 0 ≤ u.im → v.im ≤ 0 →
       u.arg + v.arg ∈ Set.Ioc (-Real.pi) Real.pi := by
@@ -37,7 +37,7 @@ theorem cpow_mul_of_im {u v : ℂ} (p : ℂ) (hu : u ∈ Complex.slitPlane) (hv 
   · rw [add_comm]; exact key _ _ hu h.2 h.1
 
 /-- `(d + e x) (a / d + c x / e)` for real `a > 0`, `d > 0`, `e`, and `c < 0`. -/
-theorem split_opposite {a c d e : ℝ} (ha : 0 < a) (hc : c < 0) (hd : 0 < d) (he : e ≠ 0) (x p : ℂ)
+theorem mul_cpow_of_opposite_linear_factors {a c d e : ℝ} (ha : 0 < a) (hc : c < 0) (hd : 0 < d) (he : e ≠ 0) (x p : ℂ)
     (h : ((d + e * x) * (a * (d : ℂ)⁻¹ + c * (e : ℂ)⁻¹ * x)) ∈ Complex.slitPlane) :
     (d + e * x) ∈ Complex.slitPlane ∧ (a * (d : ℂ)⁻¹ + c * (e : ℂ)⁻¹ * x) ∈ Complex.slitPlane ∧
       ((d + e * x) * (a * (d : ℂ)⁻¹ + c * (e : ℂ)⁻¹ * x)) ^ p =
@@ -73,14 +73,14 @@ theorem split_opposite {a c d e : ℝ} (ha : 0 < a) (hc : c < 0) (hd : 0 < d) (h
         exact absurd hp (mul_nonpos_of_nonpos_of_nonneg hu h5.le).not_gt
       exact ⟨.inl hu, .inl ((pos_iff_pos_of_mul_pos hp).1 hu)⟩
     · exact ⟨.inr hi, .inr (by rw [i3]; exact mul_ne_zero hr0.ne hi)⟩
-  refine ⟨hs.1, hs.2, cpow_mul_of_im p hs.1 hs.2 ?_⟩
+  refine ⟨hs.1, hs.2, mul_cpow_of_im_opposite_signs p hs.1 hs.2 ?_⟩
   rw [i3]
   rcases le_total 0 u.im with h | h
   · exact .inl ⟨h, mul_nonpos_of_nonpos_of_nonneg hr0.le h⟩
   · exact .inr ⟨h, mul_nonneg_of_nonpos_of_nonpos hr0.le h⟩
 
 /-- `(u v) ^ p = u ^ p v ^ p` if `u`, `v`, and `u v` are in the same closed half plane. -/
-theorem cpow_mul_of_same {u v : ℂ} (p : ℂ) (hu : u ∈ Complex.slitPlane) (hv : v ∈ Complex.slitPlane)
+theorem mul_cpow_of_im_same_sign {u v : ℂ} (p : ℂ) (hu : u ∈ Complex.slitPlane) (hv : v ∈ Complex.slitPlane)
     (huv : u * v ∈ Complex.slitPlane)
     (h : 0 ≤ u.im ∧ 0 ≤ v.im ∧ 0 ≤ (u * v).im ∨ u.im ≤ 0 ∧ v.im ≤ 0 ∧ (u * v).im ≤ 0) :
     (u * v) ^ p = u ^ p * v ^ p := by
@@ -131,7 +131,7 @@ theorem cpow_mul_of_same {u v : ℂ} (p : ℂ) (hu : u ∈ Complex.slitPlane) (h
       · exact h8 h7
 
 /-- `(k (z - r) / z) ^ p = (k (z - r)) ^ p / z ^ p` for real `k ≠ 0` and `r > 0`, off the cut. -/
-theorem quotient_cpow {k r : ℝ} (hk : k ≠ 0) (hr : 0 < r) {z : ℂ} (p : ℂ)
+theorem cpow_shifted_div_eq_cpow_div_cpow {k r : ℝ} (hk : k ≠ 0) (hr : 0 < r) {z : ℂ} (p : ℂ)
     (hz : z ∈ Complex.slitPlane) (h : k * (z - r) * z⁻¹ ∈ Complex.slitPlane) :
     k * (z - r) ∈ Complex.slitPlane ∧
       (k * (z - r) * z⁻¹) ^ p = (k * (z - r)) ^ p * (z ^ p)⁻¹ := by
@@ -161,7 +161,7 @@ theorem quotient_cpow {k r : ℝ} (hk : k ≠ 0) (hr : 0 < r) {z : ℂ} (p : ℂ
   refine ⟨hN, ?_⟩
   rw [← e]
   rcases lt_or_gt_of_ne hk with hk | hk
-  · refine cpow_mul_of_same p hN hi h ?_
+  · refine mul_cpow_of_im_same_sign p hN hi h ?_
     rw [i1, i2, i3]
     rcases le_total 0 z.im with h | h
     · exact .inr ⟨mul_nonpos_of_nonpos_of_nonneg hk.le h,
@@ -171,7 +171,7 @@ theorem quotient_cpow {k r : ℝ} (hk : k ≠ 0) (hr : 0 < r) {z : ℂ} (p : ℂ
     · exact .inl ⟨mul_nonneg_of_nonpos_of_nonpos hk.le h, div_nonneg (neg_nonneg.2 h) n0.le,
         div_nonneg (mul_nonneg_of_nonpos_of_nonpos
           (mul_nonpos_of_nonpos_of_nonneg hk.le hr.le) h) n0.le⟩
-  · refine cpow_mul_of_im p hN hi ?_
+  · refine mul_cpow_of_im_opposite_signs p hN hi ?_
     rw [i1, i2]
     rcases le_total 0 z.im with h | h
     · exact .inl ⟨mul_nonneg hk.le h, div_nonpos_of_nonpos_of_nonneg (neg_nonpos.2 h) n0.le⟩

@@ -7,7 +7,7 @@ import Mathlib.Analysis.Real.Pi.Bounds
 
 /-! # Factors of the argument of a logarithm
 
-`antiderivRecHoldsF_same` proves a rule that only writes its integrand differently.  Over ℂ the
+`reductionHoldsForAllExponents_of_equal_integrands` proves a rule that only writes its integrand differently.  Over ℂ the
 factors `u^n/(v^n (u/v)^n)` and `(d z)^n/(d^n (z)^n)` do not change near a point where no power is on
 its branch cut (`quotient_factor_eventually_const`, `power_factor_eventually_const`), so such a
 factor may stand for a constant in the integral that remains. -/
@@ -17,19 +17,19 @@ namespace OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
 /-- A rule `∫ F = ∫ H`, for an `H` that has the value of `F` wherever `F` has one. -/
-theorem antiderivRecHoldsF_same {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜}
-    {P : PowerExt I} {x n : String} {cs : List Cond} {F H : Expr} (hn : n ≠ x)
-    (h : ∀ env : String → 𝕜, (∀ c ∈ cs, CondF I P env c) → ∀ v, DefinedF I P (Function.update env x v) F →
-      DefinedF I P (Function.update env x v) H ∧
-        evalF I P (Function.update env x v) H = evalF I P (Function.update env x v) F) :
-    AntiderivRecHoldsF I P x cs F (.var n) [(n, H)] := by
+theorem reductionHoldsForAllExponents_of_equal_integrands {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜}
+    {P : PowerExtension I} {x n : String} {cs : List Condition} {F H : Expr} (hn : n ≠ x)
+    (h : ∀ env : String → 𝕜, (∀ c ∈ cs, ConditionHoldsWithPowers I P env c) → ∀ v, DefinedWithPowers I P (Function.update env x v) F →
+      DefinedWithPowers I P (Function.update env x v) H ∧
+        evalWithPowers I P (Function.update env x v) H = evalWithPowers I P (Function.update env x v) F) :
+    ReductionHoldsForAllExponents I P x cs F (.var n) [(n, H)] := by
   intro env hc t hF
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨.of_forall fun v => trivial, ?_⟩⟩
   · obtain rfl : i = (n, H) := by simpa using hi
     exact hF.mono fun v hv => (h env hc v hv).1
   · rw [← (h env hc t hF.self_of_nhds).2]
     exact (hΦ (n, H) (by simp)).congr_of_eventuallyEq
-      (.of_forall fun v => by simp [evalF, recEnv, Function.update_of_ne hn])
+      (.of_forall fun v => by simp [evalWithPowers, assignmentWithIntegralValues, Function.update_of_ne hn])
 
 /-- A continuous logarithm of 1 is constant nearby. -/
 theorem eventually_const_of_exp_eq_one {g : ℂ → ℂ} {t : ℂ} (hg : ContinuousAt g t)

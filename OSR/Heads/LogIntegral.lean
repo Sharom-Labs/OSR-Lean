@@ -50,7 +50,7 @@ theorem complexLogIntegral_ofReal {x : ℝ} (hx : 1 < x) :
     complexExpIntegralEi_ofReal (Real.log_pos hx)]
 
 /-- RUBI's `LogIntegral[z]`. -/
-noncomputable def logIntegral : HeadSem where
+noncomputable def logIntegral : HeadSemantics where
   sym := ⟨"rubi1", "LogIntegral"⟩
   real := some (.point (fun xs => match xs with | [x] => realLogIntegral x | _ => 0)
     (fun xs => match xs with | [x] => 0 < x ∧ x ≠ 1 | _ => False))

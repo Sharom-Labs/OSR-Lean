@@ -9,7 +9,7 @@ import OSR.Toolkit.EulerShift
 # Euler's substitution over ℝ where `y` varies
 
 For `b² = 4 a c`, `y = d + e x + f √(a + b x + c x²)` with `e² = c f²` is constant on one side of a point.
-`euler_covers` shows that a rule that leaves out that side still speaks about an interval (`CutCovers`).
+`exists_eventually_euler_substitution_nondegenerate` shows that a rule that leaves out that side still speaks about an interval (`BranchCutsLeaveAPoint`).
 -/
 
 namespace OSR.Toolkit
@@ -19,7 +19,7 @@ open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 /-- Over ℝ, `y = d + e x + f √(a + b x + c x²)` with `e² = c f²` varies on some interval. If `y` is constant near one point,
 it varies on the other side of `x = -b/(2 c)`, and its values there come as close to the constant as one likes. `S` is a
 condition on `y` that is stable under small changes. -/
-theorem euler_covers {a b c d e f t : ℝ} (he : e ^ 2 + -1 * c * f ^ 2 = 0) (f0 : f ≠ 0) (hbc : c ≠ 0 ∨ b ≠ 0) {S : ℝ → Prop}
+theorem exists_eventually_euler_substitution_nondegenerate {a b c d e f t : ℝ} (he : e ^ 2 + -1 * c * f ^ 2 = 0) (f0 : f ≠ 0) (hbc : c ≠ 0 ∨ b ≠ 0) {S : ℝ → Prop}
     (hS : ∀ y, S y → ∀ᶠ z in 𝓝 y, S z) (h : ∀ᶠ v in 𝓝 t, 0 ≤ a + b * v + c * v ^ 2 ∧ S (d + e * v + f * √(a + b * v + c * v ^ 2))) :
     ∃ s, ∀ᶠ v in 𝓝 s, 0 < a + b * v + c * v ^ 2 ∧ S (d + e * v + f * √(a + b * v + c * v ^ 2)) ∧
       -2 * d * e + b * f ^ 2 + 2 * e * (d + e * v + f * √(a + b * v + c * v ^ 2)) ≠ 0 := by
@@ -32,8 +32,8 @@ theorem euler_covers {a b c d e f t : ℝ} (he : e ^ 2 + -1 * c * f ^ 2 = 0) (f0
     have c3 : Continuous fun v : ℝ => -2 * d * e + b * f ^ 2 + 2 * e * (d + e * v + f * √(a + b * v + c * v ^ 2)) := by fun_prop
     exact (c1.continuousAt.eventually_const_lt h1).and ((c2.continuousAt.eventually (hS _ h2)).and (c3.continuousAt.eventually_ne h3))
   by_cases D0 : b ^ 2 + -1 * 4 * a * c ≠ 0
-  · obtain ⟨⟨h1, h2, h3, -⟩, h4, h5⟩ := ((Laws.real.euler_shift .real (d := d) D0 he f0
-      (h.mono fun v h => ⟨by simp [intValue?_eq], h.1⟩)).and h).self_of_nhds
+  · obtain ⟨⟨h1, h2, h3, -⟩, h4, h5⟩ := ((InterpretationLaws.real.eventually_hasStrictDerivAt_euler_substitution .real (d := d) D0 he f0
+      (h.mono fun v h => ⟨by simp [intValue?_eq_some_iff], h.1⟩)).and h).self_of_nhds
     refine ⟨t, lt_of_le_of_ne h4 fun h => h2 ?_, h5, h3⟩
     rw [← h] at h1 ⊢
     exact pow_eq_zero_iff two_ne_zero |>.1 h1
@@ -80,24 +80,24 @@ theorem euler_covers {a b c d e f t : ℝ} (he : e ^ 2 + -1 * c * f ^ 2 = 0) (f0
   · exact ⟨v, mul_pos cp (by positivity), h2, mul_ne_zero (mul_ne_zero two_ne_zero e0) h5⟩
 
 /-- A power has a value at every point near one where it has a value. -/
-theorem powDefined_stable (E : Ext ℝ) {u : ℝ → ℝ} {p y : ℝ} (hu : ContinuousAt u y) (h : (PowerExt.realWith E).powDefined (u y) p) :
-    ∀ᶠ z in 𝓝 y, (PowerExt.realWith E).powDefined (u z) p := by
+theorem eventually_powDefined_of_continuousAt (E : HeadInterpretation ℝ) {u : ℝ → ℝ} {p y : ℝ} (hu : ContinuousAt u y) (h : (PowerExtension.realWithHeads E).powDefined (u y) p) :
+    ∀ᶠ z in 𝓝 y, (PowerExtension.realWithHeads E).powDefined (u z) p := by
   rcases h with h | ⟨h, k⟩
   · exact (hu.eventually_const_lt h).mono fun z h => .inl h
   · exact (hu.eventually_ne h).mono fun z h => .inr ⟨h, k⟩
 
 /-- A rule over ℝ for a substitution that leaves out intervals. -/
-theorem holdsFX_subst_covers {hs : List HeadSem} {r : CRule} {e : Expr} {es : List Expr}
-    (hr : r.shape = .antiderivSubst ∧ r.x = "x" ∧ r.offCutReal = e :: es ∧ r.excluded = []) (hsup : Supported HeadSem.real hs)
-    (hcov : ∀ E : Ext ℝ, CutCovers (Interp.real.withExt E) (PowerExt.realWith E) "x" r.conditions r.body (e :: es))
-    (h : ∀ E : Ext ℝ, AntiderivSubstHoldsF (Interp.real.withExt E) (PowerExt.realWith E) "x"
-      r.conditions (cutAway r.body (e :: es)) r.result r.integrals r.substs) :
-    CRule.HoldsFX hs r .real := by
+theorem holdsForAllExponentsWithHeads_substitution_covers {hs : List HeadSemantics} {r : CalculusRule} {e : Expr} {es : List Expr}
+    (hr : r.shape = .antiderivSubst ∧ r.x = "x" ∧ r.offCutReal = e :: es ∧ r.excluded = []) (hsup : AllHeadsHaveMeaning HeadSemantics.real hs)
+    (hcov : ∀ E : HeadInterpretation ℝ, BranchCutsLeaveAPoint (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) "x" r.conditions r.body (e :: es))
+    (h : ∀ E : HeadInterpretation ℝ, SubstitutionHoldsForAllExponents (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) "x"
+      r.conditions (undefinedOnBranchCutsOf r.body (e :: es)) r.result r.integrals r.substs) :
+    CalculusRule.HoldsForAllExponentsWithHeads hs r .real := by
   obtain ⟨h1, h2, h3, h4⟩ := hr
   refine ⟨hsup, fun E _ => ?_⟩
   rw [h3]
   refine ⟨by rw [h2]; exact hcov E, ?_⟩
-  simp only [CRule.HoldsShapeF, CRule.HoldsShapeOfF, CRule.offCut, h1, h2, h4]
+  simp only [CalculusRule.HoldsAwayFromExcludedPointsWithPowers, CalculusRule.HoldsForIntegrandWithPowers, CalculusRule.awayFromBranchCuts, h1, h2, h4]
   exact h E
 
 end OSR.Toolkit

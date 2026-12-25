@@ -27,7 +27,7 @@ namespace OSR.Heads
 open OSR.Toolkit
 
 /-- RUBI's `BesselJ[n, z]`. -/
-noncomputable def besselJ : HeadSem where
+noncomputable def besselJ : HeadSemantics where
   sym := ⟨"rubi1", "BesselJ"⟩
   real := some (.point (fun xs => match xs with | [n, x] => realBesselJ n x | _ => 0)
     (fun xs => match xs with | [n, x] => 0 < x ∨ ∃ k : ℤ, n = k | _ => False))

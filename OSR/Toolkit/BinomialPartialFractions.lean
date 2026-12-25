@@ -8,8 +8,8 @@ public import OSR.HeadSemantics
 
 For `n = 2 M + 1` or `n = 2 (2 M + 1)`, `1 + σ y ^ n` with `σ = ±1` has the quadratic factors
 `1 - 2 y cos θ + y ^ 2`.  Multiplied by `1 + σ y ^ n`, a term of the partial fractions is
-`∑ i < n, y ^ i cos ((i - m) θ)` (`Cosines.term`), and a sum of these cosines over the `θ` is known
-(`CosSums`).  `odd_fractions` and `even_fractions` are the resulting identities. -/
+`∑ i < n, y ^ i cos ((i - m) θ)` (`CosineOfMultiplesTable.quadratic_mul_sum_pow_mul_cosines`), and a sum of these cosines over the `θ` is known
+(`CosineSums`).  `one_add_odd_pow_partial_fractions` and `one_add_twice_odd_pow_partial_fractions` are the resulting identities. -/
 
 namespace OSR.Toolkit
 
@@ -40,7 +40,7 @@ theorem sin_mul_sum_even (M : ℕ) (β : ℝ) :
       show (2 * (M : ℝ) + 1) * β = 2 * (M + 1) * β - β by ring, Real.sin_add, Real.sin_sub]
     ring
 
-theorem sin_ne_zero_of_lt (M : ℕ) (d : ℤ) (h0 : d ≠ 0) (h : |d| < 2 * M + 1) :
+theorem sin_intCast_mul_pi_div_odd_ne_zero (M : ℕ) (d : ℤ) (h0 : d ≠ 0) (h : |d| < 2 * M + 1) :
     Real.sin (d * (Real.pi / (2 * M + 1))) ≠ 0 := by
   intro h1
   obtain ⟨j, hj⟩ := Real.sin_eq_zero_iff.1 h1
@@ -51,9 +51,9 @@ theorem sin_ne_zero_of_lt (M : ℕ) (d : ℤ) (h0 : d ≠ 0) (h : |d| < 2 * M + 
   have h3 : j * (2 * M + 1) = d := by exact_mod_cast h2
   exact h0 (Int.eq_zero_of_abs_lt_dvd ⟨j, by rw [← h3]; ring⟩ h)
 
-theorem sum_cos_odd (M : ℕ) (d : ℤ) (h0 : d ≠ 0) (h : |d| < 2 * M + 1) :
+theorem two_mul_sum_cos_odd_multiples_eq_neg_neg_one_pow (M : ℕ) (d : ℤ) (h0 : d ≠ 0) (h : |d| < 2 * M + 1) :
     2 * ∑ k ∈ range M, Real.cos ((2 * k + 1) * (d * (Real.pi / (2 * M + 1)))) = -(-1) ^ d := by
-  have h1 := sin_ne_zero_of_lt M d h0 h
+  have h1 := sin_intCast_mul_pi_div_odd_ne_zero M d h0 h
   have h2 := sin_mul_sum_odd M (d * (Real.pi / (2 * M + 1)))
   have hN : (2 * (M : ℝ) + 1) ≠ 0 := by positivity
   rw [show 2 * (M : ℝ) * (d * (Real.pi / (2 * M + 1))) =
@@ -62,7 +62,7 @@ theorem sum_cos_odd (M : ℕ) (d : ℤ) (h0 : d ≠ 0) (h : |d| < 2 * M + 1) :
 
 theorem sum_cos_even (M : ℕ) (d : ℤ) (h0 : d ≠ 0) (h : |d| < 2 * M + 1) :
     2 * ∑ k ∈ range M, Real.cos (2 * (k + 1) * (d * (Real.pi / (2 * M + 1)))) = -1 := by
-  have h1 := sin_ne_zero_of_lt M d h0 h
+  have h1 := sin_intCast_mul_pi_div_odd_ne_zero M d h0 h
   have h2 := sin_mul_sum_even M (d * (Real.pi / (2 * M + 1)))
   have hN : (2 * (M : ℝ) + 1) ≠ 0 := by positivity
   rw [show (2 * (M : ℝ) + 1) * (d * (Real.pi / (2 * M + 1))) = d * Real.pi by field_simp,
@@ -72,7 +72,7 @@ theorem sum_cos_even (M : ℕ) (d : ℤ) (h0 : d ≠ 0) (h : |d| < 2 * M + 1) :
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 
 /-- The cosine of a domain: what the partial fractions need. -/
-structure CosSums (I : Interp 𝕜) : Prop where
+structure CosineSums (I : FieldInterpretation 𝕜) : Prop where
   zero : I.cos 0 = 1
   neg : ∀ u, I.cos (-u) = I.cos u
   add : ∀ u v, I.cos (u + v) + I.cos (u - v) = 2 * I.cos v * I.cos u
@@ -82,17 +82,17 @@ structure CosSums (I : Interp 𝕜) : Prop where
   even : ∀ (M : ℕ) (d : ℤ), d ≠ 0 → |d| < 2 * M + 1 →
     2 * ∑ k ∈ range M, I.cos (2 * (k + 1) * (d * (I.pi / (2 * M + 1)))) = -1
 
-theorem CosSums.real (E : Ext ℝ) : CosSums (Interp.real.withExt E) where
+theorem CosineSums.real (E : HeadInterpretation ℝ) : CosineSums (FieldInterpretation.real.withHeadInterpretation E) where
   zero := Real.cos_zero
   neg := Real.cos_neg
   add u v := by
     change Real.cos (u + v) + Real.cos (u - v) = 2 * Real.cos v * Real.cos u
     rw [Real.cos_add, Real.cos_sub]; ring
   pi j u := Real.cos_add_int_mul_pi u j
-  odd := sum_cos_odd
+  odd := two_mul_sum_cos_odd_multiples_eq_neg_neg_one_pow
   even := sum_cos_even
 
-theorem CosSums.complex (E : Ext ℂ) : CosSums (Interp.complex.withExt E) where
+theorem CosineSums.complex (E : HeadInterpretation ℂ) : CosineSums (FieldInterpretation.complex.withHeadInterpretation E) where
   zero := Complex.cos_zero
   neg := Complex.cos_neg
   add u v := by
@@ -100,7 +100,7 @@ theorem CosSums.complex (E : Ext ℂ) : CosSums (Interp.complex.withExt E) where
     rw [Complex.cos_add, Complex.cos_sub]; ring
   pi j u := j.cast_negOnePow ℂ ▸ Complex.cos_antiperiodic.add_int_mul_eq j
   odd M d h0 h := by
-    have := congrArg (fun z : ℝ => (z : ℂ)) (sum_cos_odd M d h0 h)
+    have := congrArg (fun z : ℝ => (z : ℂ)) (two_mul_sum_cos_odd_multiples_eq_neg_neg_one_pow M d h0 h)
     push_cast at this
     exact this
   even M d h0 h := by
@@ -111,14 +111,14 @@ theorem CosSums.complex (E : Ext ℂ) : CosSums (Interp.complex.withExt E) where
 /-! ### One term -/
 
 /-- The values `c d = cos (d θ)` for one `θ` with `cos ((n + d) θ) = -σ cos (d θ)`. -/
-structure Cosines (c : ℤ → 𝕜) (n : ℕ) (σ : 𝕜) : Prop where
+structure CosineOfMultiplesTable (c : ℤ → 𝕜) (n : ℕ) (σ : 𝕜) : Prop where
   zero : c 0 = 1
   neg : ∀ d, c (-d) = c d
   step : ∀ d, c (d + 1) + c (d - 1) = 2 * c 1 * c d
   period : ∀ d, c (n + d) = -σ * c d
 
-theorem CosSums.cosines {I : Interp 𝕜} (C : CosSums I) (θ : 𝕜) (n : ℕ) (j : ℤ)
-    (h : n * θ = j * I.pi) : Cosines (fun d => I.cos (d * θ)) n (-(-1) ^ j) where
+theorem CosineSums.cosineOfMultiplesTable {I : FieldInterpretation 𝕜} (C : CosineSums I) (θ : 𝕜) (n : ℕ) (j : ℤ)
+    (h : n * θ = j * I.pi) : CosineOfMultiplesTable (fun d => I.cos (d * θ)) n (-(-1) ^ j) where
   zero := by simp [C.zero]
   neg d := by rw [← C.neg]; push_cast; congr 1; ring
   step d := by
@@ -130,11 +130,11 @@ theorem CosSums.cosines {I : Interp 𝕜} (C : CosSums I) (θ : 𝕜) (n : ℕ) 
     push_cast
     rw [show ((n : 𝕜) + d) * θ = d * θ + j * I.pi by rw [← h]; ring, C.pi, neg_neg]
 
-namespace Cosines
+namespace CosineOfMultiplesTable
 
 variable {c : ℤ → 𝕜} {n : ℕ} {σ : 𝕜}
 
-theorem term (h : Cosines c n σ) (y : 𝕜) (j : ℤ) :
+theorem quadratic_mul_sum_pow_mul_cosines (h : CosineOfMultiplesTable c n σ) (y : 𝕜) (j : ℤ) :
     (1 - 2 * y * c 1 + y ^ 2) * ∑ i ∈ range n, y ^ i * c (i - j) =
       (1 + σ * y ^ n) * (c j - y * c (j + 1)) := by
   have key : ∀ N : ℕ, (1 - 2 * y * c 1 + y ^ 2) * ∑ i ∈ range N, y ^ i * c (i - j) =
@@ -157,10 +157,10 @@ theorem term (h : Cosines c n σ) (y : 𝕜) (j : ℤ) :
   rw [key, show (n : ℤ) - j = n + -j by ring, h1, show (n : ℤ) + -j - 1 = n + -(j + 1) by ring, h2]
   ring
 
-theorem den_ne (h : Cosines c n σ) (hσ : σ ^ 2 = 1) {y : 𝕜} (h0 : 1 + σ * y ^ n ≠ 0) :
+theorem quadratic_denominator_ne_zero (h : CosineOfMultiplesTable c n σ) (hσ : σ ^ 2 = 1) {y : 𝕜} (h0 : 1 + σ * y ^ n ≠ 0) :
     1 - 2 * y * c 1 + y ^ 2 ≠ 0 := by
   intro hd
-  have h1 := h.term y 0
+  have h1 := h.quadratic_mul_sum_pow_mul_cosines y 0
   rw [hd, zero_mul, zero_add, h.zero] at h1
   have h2 : 1 - y * c 1 = 0 := (mul_eq_zero.1 h1.symm).resolve_left h0
   have h3 : y ^ 2 = 1 := by linear_combination hd - 2 * h2
@@ -178,20 +178,20 @@ theorem den_ne (h : Cosines c n σ) (hσ : σ ^ 2 = 1) {y : 𝕜} (h0 : 1 + σ *
   rw [add_zero, (h5 n).1, h.zero] at h6
   exact h0 (by rw [h6]; linear_combination -hσ)
 
-theorem term_div (h : Cosines c n σ) (hσ : σ ^ 2 = 1) {y : 𝕜} (h0 : 1 + σ * y ^ n ≠ 0) (j : ℤ) :
+theorem binomial_mul_term_div_quadratic (h : CosineOfMultiplesTable c n σ) (hσ : σ ^ 2 = 1) {y : 𝕜} (h0 : 1 + σ * y ^ n ≠ 0) (j : ℤ) :
     (1 + σ * y ^ n) * ((c j - y * c (j + 1)) * (1 - 2 * y * c 1 + y ^ 2)⁻¹) =
       ∑ i ∈ range n, y ^ i * c (i - j) := by
-  have h1 := h.den_ne hσ h0
-  rw [← mul_assoc, ← h.term y j, mul_comm, inv_mul_cancel_left₀ h1]
+  have h1 := h.quadratic_denominator_ne_zero hσ h0
+  rw [← mul_assoc, ← h.quadratic_mul_sum_pow_mul_cosines y j, mul_comm, inv_mul_cancel_left₀ h1]
 
-end Cosines
+end CosineOfMultiplesTable
 
 /-! ### The identities -/
 
 section
-variable [CharZero 𝕜] {I : Interp 𝕜}
+variable [CharZero 𝕜] {I : FieldInterpretation 𝕜}
 
-theorem sum_single {N j : ℕ} (hj : j < N) (y e : 𝕜) (f : ℤ → 𝕜) (h0 : f 0 = e)
+theorem sum_pow_mul_eq_single_term {N j : ℕ} (hj : j < N) (y e : 𝕜) (f : ℤ → 𝕜) (h0 : f 0 = e)
     (h1 : ∀ d : ℤ, d ≠ 0 → |d| < N → f d = 0) :
     ∑ i ∈ range N, y ^ i * f (i - j) = e * y ^ j := by
   rw [sum_eq_single j (fun i hi hij => by
@@ -200,7 +200,7 @@ theorem sum_single {N j : ℕ} (hj : j < N) (y e : 𝕜) (f : ℤ → 𝕜) (h0 
 
 /-- `n y^j/(1 + y^n)` for `n = 2 M + 1` and `j < n`; `c k` is the family of cosines of
 `(2 k + 1) π/n`. -/
-theorem odd_fractions (C : CosSums I) (M : ℕ) {j : ℕ} (hj : j < 2 * M + 1) {y : 𝕜}
+theorem one_add_odd_pow_partial_fractions (C : CosineSums I) (M : ℕ) {j : ℕ} (hj : j < 2 * M + 1) {y : 𝕜}
     (h0 : 1 + y ^ (2 * M + 1) ≠ 0) :
     let c : ℕ → ℤ → 𝕜 := fun k d => I.cos (d * ((2 * k + 1) * (I.pi / (2 * M + 1))))
     1 + y ≠ 0 ∧ (∀ k, 1 - 2 * y * c k 1 + y ^ 2 ≠ 0) ∧
@@ -208,8 +208,8 @@ theorem odd_fractions (C : CosSums I) (M : ℕ) {j : ℕ} (hj : j < 2 * M + 1) {
         (c k j - y * c k (j + 1)) * (1 - 2 * y * c k 1 + y ^ 2)⁻¹) = (2 * M + 1) * y ^ j := by
   intro c
   have hN : (2 * (M : 𝕜) + 1) ≠ 0 := by exact_mod_cast (2 * M).succ_ne_zero
-  have hc : ∀ k, Cosines (c k) (2 * M + 1) 1 := fun k => by
-    have := C.cosines ((2 * k + 1) * (I.pi / (2 * M + 1))) (2 * M + 1) (2 * k + 1)
+  have hc : ∀ k, CosineOfMultiplesTable (c k) (2 * M + 1) 1 := fun k => by
+    have := C.cosineOfMultiplesTable ((2 * k + 1) * (I.pi / (2 * M + 1))) (2 * M + 1) (2 * k + 1)
       (by push_cast; field_simp)
     rwa [Odd.neg_one_zpow ⟨k, rfl⟩, neg_neg] at this
   have h0' : 1 + 1 * y ^ (2 * M + 1) ≠ 0 := by rwa [one_mul]
@@ -219,8 +219,8 @@ theorem odd_fractions (C : CosSums I) (M : ℕ) {j : ℕ} (hj : j < 2 * M + 1) {
     rw [hodd.neg_pow] at this
     linear_combination -this
   have h1 : 1 + y ≠ 0 := right_ne_zero_of_mul (g ▸ h0)
-  refine ⟨h1, fun k => (hc k).den_ne (one_pow 2) h0', ?_⟩
-  have h2 := fun k => (hc k).term_div (one_pow 2) h0' j
+  refine ⟨h1, fun k => (hc k).quadratic_denominator_ne_zero (one_pow 2) h0', ?_⟩
+  have h2 := fun k => (hc k).binomial_mul_term_div_quadratic (one_pow 2) h0' j
   simp only [one_mul] at h2
   rw [mul_add, mul_left_comm _ (2 : 𝕜), mul_sum, sum_congr rfl fun k _ => h2 k, sum_comm]
   rw [show (1 + y ^ (2 * M + 1)) * ((-1) ^ j * (1 + y)⁻¹) =
@@ -231,7 +231,7 @@ theorem odd_fractions (C : CosSums I) (M : ℕ) {j : ℕ} (hj : j < 2 * M + 1) {
         ← inv_pow, inv_neg_one]
       ring]
   rw [mul_sum, ← sum_add_distrib]
-  rw [← sum_single hj y (2 * M + 1)
+  rw [← sum_pow_mul_eq_single_term hj y (2 * M + 1)
     (fun d => (-1) ^ d + 2 * ∑ k ∈ range M, c k d) (by simp [c, C.zero]; ring) fun d hd h => ?_]
   · refine sum_congr rfl fun i _ => ?_
     rw [← mul_sum]
@@ -246,9 +246,9 @@ theorem odd_fractions (C : CosSums I) (M : ℕ) {j : ℕ} (hj : j < 2 * M + 1) {
 
 /-- `n y^m/(1 + σ y^n)` for `n = 2 (2 M + 1)` and `m = 2 l < n`.  For `σ = 1` the angles are
 `(2 k + 1) π/n` and `ε = -1`; for `σ = -1` they are `2 (k + 1) π/n` and `ε = 1`. -/
-theorem even_fractions (M : ℕ) {l : ℕ} (hl : l < 2 * M + 1) {y σ ε : 𝕜} (hε : ε ^ 2 = 1)
+theorem one_add_twice_odd_pow_partial_fractions (M : ℕ) {l : ℕ} (hl : l < 2 * M + 1) {y σ ε : 𝕜} (hε : ε ^ 2 = 1)
     (hσ : σ = -ε) (h0 : 1 + σ * y ^ (2 * (2 * M + 1)) ≠ 0) (c : ℕ → ℤ → 𝕜)
-    (hc : ∀ k, Cosines (c k) (2 * (2 * M + 1)) σ)
+    (hc : ∀ k, CosineOfMultiplesTable (c k) (2 * (2 * M + 1)) σ)
     (hs : ∀ d : ℤ, d ≠ 0 → |d| < 2 * M + 1 → 2 * ∑ k ∈ range M, c k (2 * d) = -ε ^ d) :
     1 - ε * y ^ 2 ≠ 0 ∧ (∀ k, 1 - 2 * y * c k 1 + y ^ 2 ≠ 0 ∧ 1 + 2 * y * c k 1 + y ^ 2 ≠ 0) ∧
       (1 + σ * y ^ (2 * (2 * M + 1))) * (ε ^ l * (1 - ε * y ^ 2)⁻¹ + ∑ k ∈ range M,
@@ -267,16 +267,16 @@ theorem even_fractions (M : ℕ) {l : ℕ} (hl : l < 2 * M + 1) {y σ ε : 𝕜}
     rw [hσ]
     linear_combination -this
   have h1 : 1 - ε * y ^ 2 ≠ 0 := right_ne_zero_of_mul (g ▸ h0)
-  have hd := fun k => (hc k).den_ne hσ2 h0
+  have hd := fun k => (hc k).quadratic_denominator_ne_zero hσ2 h0
   have hd' : ∀ k, 1 + 2 * y * c k 1 + y ^ 2 ≠ 0 := fun k h =>
-    (hc k).den_ne hσ2 h0' (by linear_combination h)
+    (hc k).quadratic_denominator_ne_zero hσ2 h0' (by linear_combination h)
   refine ⟨h1, fun k => ⟨hd k, hd' k⟩, ?_⟩
   have h2 : ∀ k, (1 + σ * y ^ (2 * (2 * M + 1))) *
       ((c k (2 * l) - y * c k (2 * l + 1)) * (1 - 2 * y * c k 1 + y ^ 2)⁻¹ +
         (c k (2 * l) + y * c k (2 * l + 1)) * (1 + 2 * y * c k 1 + y ^ 2)⁻¹) =
       ∑ i ∈ range (2 * M + 1), (y ^ 2) ^ i * (2 * c k (2 * ((i : ℤ) - l))) := fun k => by
-    have e1 := (hc k).term_div hσ2 h0 (2 * l)
-    have e2 := (hc k).term_div hσ2 h0' (2 * l)
+    have e1 := (hc k).binomial_mul_term_div_quadratic hσ2 h0 (2 * l)
+    have e2 := (hc k).binomial_mul_term_div_quadratic hσ2 h0' (2 * l)
     rw [hneg, show 1 - 2 * -y * c k 1 + (-y) ^ 2 = 1 + 2 * y * c k 1 + y ^ 2 by ring,
       show c k (2 * l) - -y * c k (2 * l + 1) = c k (2 * l) + y * c k (2 * l + 1) by ring] at e2
     rw [mul_add, e1, e2, ← sum_add_distrib]
@@ -300,7 +300,7 @@ theorem even_fractions (M : ℕ) {l : ℕ} (hl : l < 2 * M + 1) {y σ ε : 𝕜}
       rw [zpow_sub₀ hε0, zpow_natCast, zpow_natCast, div_eq_mul_inv, e, mul_pow]
       ring]
   rw [← sum_add_distrib, pow_mul]
-  rw [← sum_single hl (y ^ 2) (2 * M + 1) (fun d => ε ^ d + 2 * ∑ k ∈ range M, c k (2 * d))
+  rw [← sum_pow_mul_eq_single_term hl (y ^ 2) (2 * M + 1) (fun d => ε ^ d + 2 * ∑ k ∈ range M, c k (2 * d))
     (by simp [(hc _).zero]; ring) fun d hd h => by rw [hs d hd (by exact_mod_cast h)]; ring]
   refine sum_congr rfl fun i _ => ?_
   rw [mul_sum, mul_add, mul_sum]

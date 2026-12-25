@@ -10,7 +10,7 @@ keep that true. Contributors need only [CONTRIBUTING.md](../CONTRIBUTING.md).
 existing file.** Three parts of core v2's layout make this hold:
 
 1. **One home per rule.** Each rule's proofs live in exactly one proofs
-   module, `OSR/Rubi/C<chapter>/S<section>/Proofs<k>.lean`, which holds up
+   module, `OSR/Rubi/Chapter<nn>/Section<nn_nn>/ProofsRules….lean`, which holds up
    to 25 consecutive rules of one section. `data/layout-v2.tsv`, written by
    the rule generator, maps every rule to its home and the theorem names
    that count as its proofs.
@@ -23,7 +23,7 @@ existing file.** Three parts of core v2's layout make this hold:
    `Stated.lean` or any shared list.
 3. **One holder per unit.** A unit is one proofs module, and only the
    contributor who claimed it edits it. Shared helpers go in **new** files,
-   `S<section>/Lemmas/<Name>.lean` or `OSR/Toolkit/<Name>.lean`, and adding a
+   `Section<nn_nn>/Lemmas/<Name>.lean` or `OSR/Toolkit/<Name>.lean`, and adding a
    file never conflicts.
 
 `scripts/work/claims.py scope` (`just scope HANDLE`) checks a change against
@@ -37,7 +37,7 @@ own, outside the claim flow.
 ## Units and claims
 
 A unit is named by its module without the `OSR.Rubi.` prefix, for example
-`C1.S1_1_1_2.Proofs2`. A section with 25 rules or fewer is a single unit,
+`Chapter01.Section01_01_01_02.ProofsRules030To051AndVersion4_16Rules002To004`. A section with 25 rules or fewer is a single unit,
 `Proofs`. At the current statuses there are about 410 units with open rules,
 with a median of about 13 open rules each.
 
@@ -47,7 +47,7 @@ title names the unit, and the issue gets the `claim` label.
 
 ```
 unit	handle	claimed	issue
-C1.S1_1_1_2.Proofs2	someone	2027-01-04	123
+Chapter01.Section01_01_01_02.ProofsRules030To051AndVersion4_16Rules002To004	someone	2027-01-04	123
 ```
 
 `scripts/work/claims.py sync ISSUES.json PRS.json` computes the next claims

@@ -14,23 +14,23 @@ namespace OSR
 
 /-- A substitution: an association list from variable names to expressions.
 Unassigned variables are left unchanged. -/
-abbrev Subst := List (String × Expr)
+abbrev Substitution := List (String × Expr)
 
-namespace Subst
+namespace Substitution
 
 /-- The binding of a variable, if any (first match). -/
-def find? : Subst → String → Option Expr
+def find? : Substitution → String → Option Expr
   | [], _ => none
   | (k, v) :: s, n => if k = n then some v else find? s n
 
 /-- The expression substituted for a variable. -/
-def apply (σ : Subst) (n : String) : Expr := (σ.find? n).getD (.var n)
+def apply (σ : Substitution) (n : String) : Expr := (σ.find? n).getD (.var n)
 
 /-- A name not in `avoid`: a run of `v` longer than every name in it. -/
 def fresh (avoid : List String) : String :=
   String.ofList (List.replicate (avoid.foldr (fun s m => max s.length m) 0 + 1) 'v')
 
-end Subst
+end Substitution
 
 namespace Expr
 
@@ -48,13 +48,13 @@ def varList : Expr → List String
 
 /-- The names a renamed bound variable of `bind _ x b _` must avoid under `σ`:
 the variables of the images of the bodies' free variables. -/
-def bindAvoid (σ : Subst) (x : String) (b : Expr) : List String :=
+def namesToAvoidUnderBinder (σ : Substitution) (x : String) (b : Expr) : List String :=
   (b.varList.filter (· != x)).flatMap fun n => (σ.apply n).varList
 
 mutual
 /-- Simultaneous substitution of variables.  Under a binder head the bound
-variable is renamed to a fresh one (`Subst.fresh`), so no image is captured. -/
-def subst (σ : Subst) : Expr → Expr
+variable is renamed to a fresh one (`Substitution.fresh`), so no image is captured. -/
+def subst (σ : Substitution) : Expr → Expr
   | .var n => σ.apply n
   | .int z => .int z
   | .const c => .const c
@@ -62,46 +62,46 @@ def subst (σ : Subst) : Expr → Expr
   | .app2 o a b => .app2 o (a.subst σ) (b.subst σ)
   | .pow a e => .pow (a.subst σ) (e.subst σ)
   | .nil => .nil
-  | .cons a r => .cons (a.subst σ) (r.substArgs σ)
-  | .head s a => .head s (a.substArgs σ)
-  | .fn f a => .fn f (a.substArgs σ)
+  | .cons a r => .cons (a.subst σ) (r.substituteInArguments σ)
+  | .head s a => .head s (a.substituteInArguments σ)
+  | .fn f a => .fn f (a.substituteInArguments σ)
   | .bind s x b a =>
-    .bind s (Subst.fresh (bindAvoid σ x b))
-      (b.substArgs ((x, .var (Subst.fresh (bindAvoid σ x b))) :: σ)) (a.substArgs σ)
+    .bind s (Substitution.fresh (namesToAvoidUnderBinder σ x b))
+      (b.substituteInArguments ((x, .var (Substitution.fresh (namesToAvoidUnderBinder σ x b))) :: σ)) (a.substituteInArguments σ)
 
 /-- Substitution in the elements of an argument list.  A tail that is not a
 list is left as it is: it is not a list of arguments, and has no value. -/
-def substArgs (σ : Subst) : Expr → Expr
+def substituteInArguments (σ : Substitution) : Expr → Expr
   | .nil => .nil
-  | .cons a r => .cons (a.subst σ) (r.substArgs σ)
+  | .cons a r => .cons (a.subst σ) (r.substituteInArguments σ)
   | e => e
 end
 
 end Expr
 
 /-- Syntactic matching of a pattern against an expression, extending `σ`. -/
-def matchAux : Expr → Expr → Subst → Option Subst
+def matchExprExtending : Expr → Expr → Substitution → Option Substitution
   | .var n, e, σ =>
     match σ.find? n with
     | some e' => if e' = e then some σ else none
     | none => some ((n, e) :: σ)
   | .int z, .int z', σ => if z = z' then some σ else none
   | .const c, .const c', σ => if c = c' then some σ else none
-  | .app1 o a, .app1 o' a', σ => if o = o' then matchAux a a' σ else none
+  | .app1 o a, .app1 o' a', σ => if o = o' then matchExprExtending a a' σ else none
   | .app2 o a b, .app2 o' a' b', σ =>
     if o = o' then
-      match matchAux a a' σ with
-      | some σ₁ => matchAux b b' σ₁
+      match matchExprExtending a a' σ with
+      | some σ₁ => matchExprExtending b b' σ₁
       | none => none
     else none
   | .pow a e, .pow a' e', σ =>
-    match matchAux a a' σ with
-    | some σ₁ => matchAux e e' σ₁
+    match matchExprExtending a a' σ with
+    | some σ₁ => matchExprExtending e e' σ₁
     | none => none
   | _, _, _ => none
 
 /-- Match a pattern against an expression from the empty substitution. -/
-def matchExpr (p e : Expr) : Option Subst := matchAux p e []
+def matchExpr (p e : Expr) : Option Substitution := matchExprExtending p e []
 
 /-- The replacement only uses variables bound by the pattern. -/
 def Rule.rhsClosed (r : Rule) : Bool :=

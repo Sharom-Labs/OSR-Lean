@@ -14,10 +14,10 @@ namespace OSR.Toolkit
 
 open OSR OSR.Calculus OSR.FractionalPower
 
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
 /-- `x ^ (n/2)` and its square `x ^ n`, if `n/2` is an integer or `n` is none. -/
-theorem PolyLaws.half [CharZero 𝕜] (L : PolyLaws I P) {u n h : 𝕜} (hn : P.powDefined u n)
+theorem PolynomialLawsNearPoint.pow_eq_pow_half_sq [CharZero 𝕜] (L : PolynomialLawsNearPoint I P) {u n h : 𝕜} (hn : P.powDefined u n)
     (hh : h * 2 = n) (hk : (∃ k : ℤ, h = k) ∨ ¬∃ k : ℤ, n = k) :
     P.powDefined u h ∧ P.pow u n = P.pow u h ^ 2 := by
   have h1 : P.powDefined u h := by
@@ -31,7 +31,7 @@ section
 variable {a b r s u : 𝕜}
 
 /-- `b r² = -a s²` with `r ≠ 0`. -/
-theorem binomial_square (h : b * r ^ 2 = -1 * a * s ^ 2) (hr : r ≠ 0) (h0 : a + b * u ^ 2 ≠ 0) :
+theorem inv_quadratic_binomial_eq_factored_of_ne_zero_left (h : b * r ^ 2 = -1 * a * s ^ 2) (hr : r ≠ 0) (h0 : a + b * u ^ 2 ≠ 0) :
     a ≠ 0 ∧ r + s * u ≠ 0 ∧ r + -1 * s * u ≠ 0 ∧
       (a + b * u ^ 2)⁻¹ = r ^ 2 * (a * (r + s * u) * (r + -1 * s * u))⁻¹ := by
   have ha : a ≠ 0 := by
@@ -46,7 +46,7 @@ theorem binomial_square (h : b * r ^ 2 = -1 * a * s ^ 2) (hr : r ≠ 0) (h0 : a 
   field_simp
 
 /-- `b r² = -a s²` with `s ≠ 0`. -/
-theorem binomial_square' (h : b * r ^ 2 = -1 * a * s ^ 2) (hs : s ≠ 0) (h0 : a + b * u ^ 2 ≠ 0) :
+theorem inv_quadratic_binomial_eq_factored_of_ne_zero_right (h : b * r ^ 2 = -1 * a * s ^ 2) (hs : s ≠ 0) (h0 : a + b * u ^ 2 ≠ 0) :
     b ≠ 0 ∧ r + s * u ≠ 0 ∧ r + -1 * s * u ≠ 0 ∧
       (a + b * u ^ 2)⁻¹ = -s ^ 2 * (b * (r + s * u) * (r + -1 * s * u))⁻¹ := by
   have hb : b ≠ 0 := by
@@ -61,7 +61,7 @@ theorem binomial_square' (h : b * r ^ 2 = -1 * a * s ^ 2) (hs : s ≠ 0) (h0 : a
   field_simp
 
 /-- `b r³ = a s³` with `r ≠ 0`. -/
-theorem binomial_cube (h : b * r ^ 3 = a * s ^ 3) (hr : r ≠ 0) (h0 : a + b * u ^ 3 ≠ 0) :
+theorem inv_cubic_binomial_eq_factored (h : b * r ^ 3 = a * s ^ 3) (hr : r ≠ 0) (h0 : a + b * u ^ 3 ≠ 0) :
     a ≠ 0 ∧ r + s * u ≠ 0 ∧ r ^ 2 + -1 * r * s * u + s ^ 2 * u ^ 2 ≠ 0 ∧
       (a + b * u ^ 3)⁻¹ =
         r ^ 3 * (a * (r + s * u) * (r ^ 2 + -1 * r * s * u + s ^ 2 * u ^ 2))⁻¹ := by
@@ -77,11 +77,11 @@ theorem binomial_cube (h : b * r ^ 3 = a * s ^ 3) (hr : r ≠ 0) (h0 : a + b * u
   field_simp
 
 /-- `b r³ = -a s³` with `r ≠ 0`. -/
-theorem binomial_cube_neg (h : b * r ^ 3 = -1 * a * s ^ 3) (hr : r ≠ 0) (h0 : a + b * u ^ 3 ≠ 0) :
+theorem inv_cubic_binomial_eq_factored_of_neg (h : b * r ^ 3 = -1 * a * s ^ 3) (hr : r ≠ 0) (h0 : a + b * u ^ 3 ≠ 0) :
     a ≠ 0 ∧ r + -1 * s * u ≠ 0 ∧ r ^ 2 + r * s * u + s ^ 2 * u ^ 2 ≠ 0 ∧
       (a + b * u ^ 3)⁻¹ =
         r ^ 3 * (a * (r + -1 * s * u) * (r ^ 2 + r * s * u + s ^ 2 * u ^ 2))⁻¹ := by
-  obtain ⟨h1, h2, h3, h4⟩ := binomial_cube (s := -1 * s) (by linear_combination h) hr h0
+  obtain ⟨h1, h2, h3, h4⟩ := inv_cubic_binomial_eq_factored (s := -1 * s) (by linear_combination h) hr h0
   have e : r ^ 2 + -1 * r * (-1 * s) * u + (-1 * s) ^ 2 * u ^ 2 =
     r ^ 2 + r * s * u + s ^ 2 * u ^ 2 := by ring
   rw [e] at h3 h4

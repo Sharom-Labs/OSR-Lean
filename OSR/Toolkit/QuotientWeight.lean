@@ -26,7 +26,7 @@ theorem hasDerivAt_rpow (hv : v ≠ 0) (p : ℝ) :
   (Real.hasDerivAt_rpow_const (.inl hv)).congr_deriv (by
     rw [Real.rpow_sub_one hv, div_eq_mul_inv, mul_assoc])
 
-theorem hasDerivAt_weight (hv : v ≠ 0) (hP : v ^ n ≠ 0) (hr : v ^ r ≠ 0) (h : r = m + n * p) :
+theorem hasDerivAt_rpow_weight_zero (hv : v ≠ 0) (hP : v ^ n ≠ 0) (hr : v ^ r ≠ 0) (h : r = m + n * p) :
     HasDerivAt (fun w : ℝ => C * (w ^ m * (w ^ n) ^ p * (w ^ r)⁻¹)) 0 v := by
   have h₁ := (hasDerivAt_rpow hP p).comp v (hasDerivAt_rpow hv n)
   have h₂ := (((hasDerivAt_rpow hv m).mul h₁).mul ((hasDerivAt_rpow hv r).inv hr)).const_mul C
@@ -41,7 +41,7 @@ theorem hasDerivAt_weight (hv : v ≠ 0) (hP : v ^ n ≠ 0) (hr : v ^ r ≠ 0) (
   ring
 
 /-- `x ^ n > 0` where `n` is not an odd integer. -/
-theorem even_pow_pos (h : (∃ k : ℤ, n * 2⁻¹ = k) ∨ ¬ ∃ k : ℤ, n = k)
+theorem rpow_pos_of_not_odd_exponent (h : (∃ k : ℤ, n * 2⁻¹ = k) ∨ ¬ ∃ k : ℤ, n = k)
     (hv : 0 < v ∨ v ≠ 0 ∧ ∃ k : ℤ, n = k) : 0 < v ^ n := by
   rcases h with h | h
   · rw [rpow_even h]
@@ -98,7 +98,7 @@ theorem rpow_rpow_int (hv : 0 < v ∨ v ≠ 0 ∧ ∃ k : ℤ, n = k) (hn : n �
     rw [hk, e', Real.rpow_intCast, Real.rpow_intCast, Real.rpow_intCast, ← zpow_mul,
       ← zpow_add_one₀ h, sub_add_cancel]
 
-theorem hasStrictDerivAt_quotient (hv : v ≠ 0) (hQ : a + b * v ^ n ≠ 0) :
+theorem hasStrictDerivAt_rpow_div_binomial (hv : v ≠ 0) (hQ : a + b * v ^ n ≠ 0) :
     HasStrictDerivAt (fun w => w ^ n * (a + b * w ^ n)⁻¹)
       (n * v ^ n * v⁻¹ * a * ((a + b * v ^ n) ^ 2)⁻¹) v := by
   have h₁ : HasStrictDerivAt (fun w : ℝ => w ^ n) (n * v ^ n * v⁻¹) v :=

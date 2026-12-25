@@ -22,14 +22,14 @@ namespace OSR.Toolkit
 open OSR.FractionalPower OSR.Calculus
 
 /-- The values of the trigonometric functions at an inverse tangent. -/
-structure ArctanValues {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : Interp 𝕜) : Prop extends ArctanCalc I where
+structure CosSinOfArctanLaws {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : FieldInterpretation 𝕜) : Prop extends ArctanDerivativeLaws I where
   root : ∀ u, I.arctanDefined u → I.rootDefined (1 + u ^ 2) 2
   cos : ∀ u, I.arctanDefined u → I.cos (I.arctan u) = (I.root (1 + u ^ 2) 2)⁻¹
   sin : ∀ u, I.arctanDefined u → I.sin (I.arctan u) = u * (I.root (1 + u ^ 2) 2)⁻¹
 
-theorem ArctanValues.realWith (E : Ext ℝ) : ArctanValues (Interp.real.withExt E) where
-  toArctanCalc := ArctanCalc.realWith E
-  root u _ := (rootOK_real.2 (by positivity : (0 : ℝ) < 1 + u ^ 2)).1
+theorem CosSinOfArctanLaws.realWithHeads (E : HeadInterpretation ℝ) : CosSinOfArctanLaws (FieldInterpretation.real.withHeadInterpretation E) where
+  toArctanDerivativeLaws := ArctanDerivativeLaws.real_with_heads E
+  root u _ := (squareRootDefinedAndNonzero_real_iff_pos.2 (by positivity : (0 : ℝ) < 1 + u ^ 2)).1
   cos u _ := by
     change Real.cos (Real.arctan u) = (Real.sqrt (1 + u ^ 2))⁻¹
     rw [Real.cos_arctan, one_div]
@@ -55,21 +55,21 @@ theorem re_cos_arctan_nonneg (z : ℂ) : 0 ≤ (Complex.cos (Complex.arctan z)).
   have h5 := mul_nonneg h3 h4
   simpa using h5
 
-theorem ArctanValues.offLog (E : Ext ℂ) : ArctanValues (offLog E) := by
-  have L := Laws.offLog E
-  have hr : ∀ u, (Toolkit.offLog E).arctanDefined u → RootOK (Toolkit.offLog E) (1 + u ^ 2) := fun u h =>
-    (rootOK_complex (E := E)).2 h
-  have hc : ∀ u, (Toolkit.offLog E).arctanDefined u → (Toolkit.offLog E).cos ((Toolkit.offLog E).arctan u) =
-      ((Toolkit.offLog E).root (1 + u ^ 2) 2)⁻¹ := by
+theorem CosSinOfArctanLaws.complex_away_from_log_cut (E : HeadInterpretation ℂ) : CosSinOfArctanLaws (complexAwayFromLogCut E) := by
+  have L := InterpretationLaws.complex_away_from_log_cut E
+  have hr : ∀ u, (complexAwayFromLogCut E).arctanDefined u → SquareRootDefinedAndNonzero (complexAwayFromLogCut E) (1 + u ^ 2) := fun u h =>
+    (squareRootDefinedAndNonzero_complex_iff_mem_slitPlane (E := E)).2 h
+  have hc : ∀ u, (complexAwayFromLogCut E).arctanDefined u → (complexAwayFromLogCut E).cos ((complexAwayFromLogCut E).arctan u) =
+      ((complexAwayFromLogCut E).root (1 + u ^ 2) 2)⁻¹ := by
     intro u h
-    have h1 := (CosArctan.offLog E).cos u h
+    have h1 := (CosineOfArctanLaws.complex_away_from_log_cut E).cos u h
     have h2 := L.root_sq _ (hr u h).1
-    have h3 : 0 < ((Toolkit.offLog E).root (1 + u ^ 2) 2).re := by
-      change 0 < (FnC.sqrt (1 + u ^ 2)).re
-      exact complexSqrt_re h
-    have h4 : 0 ≤ ((Toolkit.offLog E).cos ((Toolkit.offLog E).arctan u)).re := re_cos_arctan_nonneg u
-    generalize (Toolkit.offLog E).cos ((Toolkit.offLog E).arctan u) = k at *
-    generalize (Toolkit.offLog E).root (1 + u ^ 2) 2 = s at *
+    have h3 : 0 < ((complexAwayFromLogCut E).root (1 + u ^ 2) 2).re := by
+      change 0 < (ComplexFunctions.sqrt (1 + u ^ 2)).re
+      exact complex_sqrt_re h
+    have h4 : 0 ≤ ((complexAwayFromLogCut E).cos ((complexAwayFromLogCut E).arctan u)).re := re_cos_arctan_nonneg u
+    generalize (complexAwayFromLogCut E).cos ((complexAwayFromLogCut E).arctan u) = k at *
+    generalize (complexAwayFromLogCut E).root (1 + u ^ 2) 2 = s at *
     have h5 : (k * s - 1) * (k * s + 1) = 0 := by linear_combination k ^ 2 * h2 + h1
     rcases mul_eq_zero.1 h5 with h6 | h6
     · exact eq_inv_of_mul_eq_one_left (by linear_combination h6)
@@ -82,24 +82,24 @@ theorem ArctanValues.offLog (E : Ext ℂ) : ArctanValues (offLog E) := by
       rw [Complex.re_mul_ofReal, Complex.neg_re, Complex.conj_re] at h9
       have := mul_nonneg h4 (Complex.normSq_nonneg s)
       linarith
-  refine { toArctanCalc := ArctanCalc.offLog E, root := fun u h => (hr u h).1, cos := hc, sin := fun u h => ?_ }
-  have h0 := (ArctanCalc.offLog E).ne u h
+  refine { toArctanDerivativeLaws := ArctanDerivativeLaws.complex_away_from_log_cut E, root := fun u h => (hr u h).1, cos := hc, sin := fun u h => ?_ }
+  have h0 := (ArctanDerivativeLaws.complex_away_from_log_cut E).ne u h
   have h3 := Complex.tan_arctan (z := u) (fun h => h0 (by rw [h, Complex.I_sq]; ring))
     (fun h => h0 (by rw [h, neg_sq, Complex.I_sq]; ring))
-  have h4 : (Toolkit.offLog E).cos ((Toolkit.offLog E).arctan u) ≠ 0 := by
+  have h4 : (complexAwayFromLogCut E).cos ((complexAwayFromLogCut E).arctan u) ≠ 0 := by
     rw [hc u h]
-    exact inv_ne_zero (L.root_ne (hr u h).1 (hr u h).2)
+    exact inv_ne_zero (L.root_ne_zero (hr u h).1 (hr u h).2)
   rw [Complex.tan_eq_sin_div_cos] at h3
   rw [← hc u h]
   exact (div_eq_iff (show Complex.cos (Complex.arctan u) ≠ 0 from h4)).1 h3
 
 section
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
 /-- `z^q = (√z)^(2 q)` for an integer or half-integer `q`. -/
-theorem Laws.pow_int_or_half (L : Laws I P) {z q : 𝕜} {M : ℤ} (hq : 2 * q = M) (hz : RootOK I z) :
+theorem InterpretationLaws.pow_eq_root_zpow_of_two_mul_int (L : InterpretationLaws I P) {z q : 𝕜} {M : ℤ} (hq : 2 * q = M) (hz : SquareRootDefinedAndNonzero I z) :
     P.powDefined z q ∧ P.pow z q = I.root z 2 ^ M := by
-  have r0 : I.root z 2 ≠ 0 := L.root_ne hz.1 hz.2
+  have r0 : I.root z 2 ≠ 0 := L.root_ne_zero hz.1 hz.2
   refine ⟨L.root_pow _ _ hz.1 hz.2, ?_⟩
   have h2 : (2 : 𝕜) * 2⁻¹ = 1 := by norm_num
   rcases Int.even_or_odd' M with ⟨j, rfl | rfl⟩
@@ -113,41 +113,41 @@ theorem Laws.pow_int_or_half (L : Laws I P) {z q : 𝕜} {M : ℤ} (hq : 2 * q =
     rw [(L.pow_int_half h hz).2.2, zpow_add₀ r0, zpow_mul, zpow_ofNat, L.root_sq _ hz.1, zpow_one]
 
 /-- `x √((1 + c² x²)/(c² x²)) / √(d + e x²)` is locally constant for `e = c² d`. -/
-theorem Laws.reciprocal_ratio (L : Laws I P) {c d e t : 𝕜} (c0 : c ≠ 0) (t0 : t ≠ 0)
-    (h1 : RootOK I ((1 + c ^ 2 * t ^ 2) * (c ^ 2 * t ^ 2)⁻¹)) (h2 : RootOK I (d + e * t ^ 2)) (he : e = c ^ 2 * d) :
+theorem InterpretationLaws.hasDerivAt_mul_root_div_root_quadratic_zero (L : InterpretationLaws I P) {c d e t : 𝕜} (c0 : c ≠ 0) (t0 : t ≠ 0)
+    (h1 : SquareRootDefinedAndNonzero I ((1 + c ^ 2 * t ^ 2) * (c ^ 2 * t ^ 2)⁻¹)) (h2 : SquareRootDefinedAndNonzero I (d + e * t ^ 2)) (he : e = c ^ 2 * d) :
     HasDerivAt (fun v => v * I.root ((1 + c ^ 2 * v ^ 2) * (c ^ 2 * v ^ 2)⁻¹) 2 * (I.root (d + e * v ^ 2) 2)⁻¹) 0 t := by
   have n0 : 1 + c ^ 2 * t ^ 2 ≠ 0 := left_ne_zero_of_mul h1.2
   have hs : HasDerivAt (fun v => c ^ 2 * v ^ 2) (c ^ 2 * (2 * t)) t := by
     simpa using (hasDerivAt_pow 2 t).const_mul (c ^ 2)
-  have s1 : SlopeAt (fun v => 1 + c ^ 2 * v ^ 2) (c ^ 2 * (2 * t) * (1 + c ^ 2 * t ^ 2)⁻¹) t :=
+  have s1 : HasLogarithmicDerivativeAt (fun v => 1 + c ^ 2 * v ^ 2) (c ^ 2 * (2 * t) * (1 + c ^ 2 * t ^ 2)⁻¹) t :=
     ⟨n0, (hs.const_add 1).congr_deriv (by field_simp)⟩
-  have s2 : SlopeAt (fun v => c ^ 2 * v ^ 2) (2 * t⁻¹) t :=
+  have s2 : HasLogarithmicDerivativeAt (fun v => c ^ 2 * v ^ 2) (2 * t⁻¹) t :=
     ⟨mul_ne_zero (pow_ne_zero 2 c0) (pow_ne_zero 2 t0), hs.congr_deriv (by field_simp)⟩
-  have s3 : SlopeAt (fun v => d + e * v ^ 2) (c ^ 2 * (2 * t) * (1 + c ^ 2 * t ^ 2)⁻¹) t := by
+  have s3 : HasLogarithmicDerivativeAt (fun v => d + e * v ^ 2) (c ^ 2 * (2 * t) * (1 + c ^ 2 * t ^ 2)⁻¹) t := by
     refine ⟨h2.2, (((hasDerivAt_pow 2 t).const_mul e).const_add d).congr_deriv ?_⟩
     simp only [Nat.cast_ofNat, Nat.add_one_sub_one, pow_one]
     rw [he]
     field_simp
-  exact (((slope_id t0).mul ((s1.mul s2.inv).root L h1.1)).mul (s3.root L h2.1).inv).deriv_zero (by
+  exact (((hasLogarithmicDerivativeAt_id t0).mul ((s1.mul s2.inv).root L h1.1)).mul (s3.root L h2.1).inv).hasDerivAt_zero (by
     field_simp
     ring)
 end
 
 /-- A rule proved off some branch cuts holds without leaving them out, if the integrand has no value
 there. -/
-theorem antiderivSubstHoldsF_uncut {E : Ext ℂ} {x : String} {cs : List Cond} {F G : Expr} {es : List Expr}
+theorem substitutionHoldsForAllExponents_of_undefinedOnBranchCutsOf {E : HeadInterpretation ℂ} {x : String} {cs : List Condition} {F G : Expr} {es : List Expr}
     {ints subs : List (String × Expr)}
-    (hd : ∀ env v, (∀ c ∈ cs, CondF (Interp.complex.withExt E) (PowerExt.complexWith E) env c) →
-      DefinedF (Interp.complex.withExt E) (PowerExt.complexWith E) (Function.update env x v) F →
-      DefinedF (Interp.complex.withExt E) (PowerExt.complexWith E) (Function.update env x v) (cutAway F es))
-    (h : AntiderivSubstHoldsF (Interp.complex.withExt E) (PowerExt.complexWith E) x cs (cutAway F es) G ints subs) :
-    AntiderivSubstHoldsF (Interp.complex.withExt E) (PowerExt.complexWith E) x cs F G ints subs := by
+    (hd : ∀ env v, (∀ c ∈ cs, ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env c) →
+      DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) (Function.update env x v) F →
+      DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) (Function.update env x v) (undefinedOnBranchCutsOf F es))
+    (h : SubstitutionHoldsForAllExponents (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) x cs (undefinedOnBranchCutsOf F es) G ints subs) :
+    SubstitutionHoldsForAllExponents (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) x cs F G ints subs := by
   intro env hc t ht
   obtain ⟨h1, h2⟩ := h env hc t (ht.mono fun v hv => hd env v hc hv)
-  exact ⟨h1, fun Φ hΦ => by simpa only [evalF_cutAway] using h2 Φ hΦ⟩
+  exact ⟨h1, fun Φ hΦ => by simpa only [evalWithPowers_undefinedOnBranchCutsOf] using h2 Φ hΦ⟩
 
-theorem powDefined_scale_offLog {E : Ext ℂ} (d u p : ℂ) (hd : (offLog E).lt 0 d)
-    (h : (offLogPower E).powDefined u p) : (offLogPower E).powDefined (d * u) p :=
-  powDefined_scale_complex (E := E) d u p hd h
+theorem pow_defined_scale_complexAwayFromLogCut {E : HeadInterpretation ℂ} (d u p : ℂ) (hd : (complexAwayFromLogCut E).lt 0 d)
+    (h : (powerAwayFromLogCut E).powDefined u p) : (powerAwayFromLogCut E).powDefined (d * u) p :=
+  pow_defined_scale_complex (E := E) d u p hd h
 
 end OSR.Toolkit

@@ -33,7 +33,7 @@ structure RootQuotient {𝕜 : Type} [RCLike 𝕜] (wf Rf : 𝕜 → 𝕜) (a b 
   dR : HasStrictDerivAt Rf (N * (k : 𝕜)⁻¹ * (b * X) * Rf v * v⁻¹ * D⁻¹) v
 
 section
-variable {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+variable {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 variable {wf Rf : 𝕜 → 𝕜} {a b N D X v : 𝕜} {k : ℕ}
 
 theorem RootQuotient.ne_zero (r : RootQuotient wf Rf a b N D X v k) : wf v * (Rf v)⁻¹ ≠ 0 :=
@@ -84,7 +84,7 @@ theorem RootQuotient.integrand (r : RootQuotient wf Rf a b N D X v k) {s j e : �
 
 /-- The exponents: with `s = p + (m + 1)/n` an integer and `k` the denominator of `p`, `w = v^(n/k)` has a value where
 `v^m` and `v^n` have one, `w^k = v^n`, and `w^(k s - k p) = v^(m + 1)`. -/
-theorem Laws.quotient_exponents (L : Laws I P) {m n : 𝕜} {q : ℚ} {s : ℤ} (n0 : n ≠ 0) (hm : P.powDefined v m)
+theorem InterpretationLaws.pow_div_den_defined_and_pow_eq (L : InterpretationLaws I P) {m n : 𝕜} {q : ℚ} {s : ℤ} (n0 : n ≠ 0) (hm : P.powDefined v m)
     (hn : P.powDefined v n) (hs : (q : 𝕜) + (m + 1) * n⁻¹ = s) :
     P.powDefined v (n * (q.den : 𝕜)⁻¹) ∧ P.pow v (n * (q.den : 𝕜)⁻¹) ^ q.den = P.pow v n ∧
       P.pow v (n * (q.den : 𝕜)⁻¹) ^ ((q.den : ℤ) * s - q.num) = P.pow v m * v := by
@@ -98,7 +98,7 @@ theorem Laws.quotient_exponents (L : Laws I P) {m n : 𝕜} {q : ℚ} {s : ℤ} 
   have hd : P.powDefined v (n * (q.den : 𝕜)⁻¹) := by
     have h1 := (L.alg.mul_int _ _ (i * s + t) hn).1
     have h2 := (L.alg.mul_int _ _ (-i) hm).1
-    refine L.pow.defined_of_eq (-i) (L.alg.add _ _ _ h1 h2).1 ?_
+    refine L.pow.defined_of_eq_add_int (-i) (L.alg.add _ _ _ h1 h2).1 ?_
     push_cast
     rw [mul_inv_eq_iff_eq_mul₀ k0]
     linear_combination ((q.den : 𝕜) * i) * hm1 + (-i * n) * hq + (-n) * hit'
@@ -106,31 +106,31 @@ theorem Laws.quotient_exponents (L : Laws I P) {m n : 𝕜} {q : ℚ} {s : ℤ} 
   · have := (L.alg.mul_int _ _ q.den hd).2
     rw [zpow_natCast] at this
     rw [← this, Int.cast_natCast, inv_mul_cancel_right₀ k0]
-  · rw [← (L.alg.mul_int _ _ _ hd).2, L.pow.pow_eq (p := m) 1 v0 _, zpow_one]
+  · rw [← (L.alg.mul_int _ _ _ hd).2, L.pow.pow_eq_pow_mul_zpow (p := m) 1 v0 _, zpow_one]
     push_cast
     rw [hm1, ← hq]
     field_simp
 
 /-- `u^p = (u^(1/k))^(k p)` for the denominator `k` of `p`. -/
-theorem Laws.pow_eq_root (L : Laws I P) {u p : 𝕜} {q : ℚ} (hq : p = q) (h : P.powDefined u p) :
+theorem InterpretationLaws.pow_eq_root_zpow_of_rational (L : InterpretationLaws I P) {u p : 𝕜} {q : ℚ} (hq : p = q) (h : P.powDefined u p) :
     P.pow u p = P.pow u (q.den : 𝕜)⁻¹ ^ q.num := by
   subst hq
   rw [← (L.alg.mul_int _ _ q.num (L.alg.root_defined L.pow h)).2, inv_mul_eq_div, ← Rat.cast_def]
 
 /-- `D^(1/k)` for `D = a + b v^n`. -/
-theorem Laws.rootQuotient (L : Laws I P) {m n p : 𝕜} {q : ℚ} {s : ℤ} (hq : p = q) (n0 : n ≠ 0) (a0 : a ≠ 0)
+theorem InterpretationLaws.rootQuotient (L : InterpretationLaws I P) {m n p : 𝕜} {q : ℚ} {s : ℤ} (hq : p = q) (n0 : n ≠ 0) (a0 : a ≠ 0)
     (hm : P.powDefined v m) (hn : P.powDefined v n) (hD : P.powDefined (a + b * P.pow v n) p)
     (hs : p + (m + 1) * n⁻¹ = s) :
     RootQuotient (fun u => P.pow u (n * (q.den : 𝕜)⁻¹)) (fun u => P.pow (a + b * P.pow u n) (q.den : 𝕜)⁻¹)
       a b n (a + b * P.pow v n) (P.pow v n) v q.den := by
   subst hq
-  obtain ⟨h1, h2, -⟩ := L.quotient_exponents n0 hm hn hs
+  obtain ⟨h1, h2, -⟩ := L.pow_div_den_defined_and_pow_eq n0 hm hn hs
   have v0 := L.pow.ne_zero _ _ hn
   have hr := L.alg.root_defined L.pow hD
   have D0 := L.pow.ne_zero _ _ hD
   have k0 : (q.den : 𝕜) ≠ 0 := Nat.cast_ne_zero.2 q.den_ne_zero
   have e : ∀ {u r : 𝕜}, u ≠ 0 → P.pow u (r - 1) = P.pow u r * u⁻¹ := fun {u r} hu => by
-    rw [L.pow.pow_eq (p := r) (-1) hu (by push_cast; ring), zpow_neg_one]
+    rw [L.pow.pow_eq_pow_mul_zpow (p := r) (-1) hu (by push_cast; ring), zpow_neg_one]
   have hR : P.pow (a + b * P.pow v n) (q.den : 𝕜)⁻¹ ^ q.den = a + b * P.pow v n := by
     have := (L.alg.mul_int _ _ q.den hr).2
     rwa [zpow_natCast, Int.cast_natCast, inv_mul_cancel₀ k0, L.pow.pow_one, eq_comm] at this
@@ -141,7 +141,7 @@ theorem Laws.rootQuotient (L : Laws I P) {m n p : 𝕜} {q : ℚ} {s : ℤ} (hq 
     rw [e v0, e D0]; ring
 
 /-- `D₁^(1/k) D₂^(1/k)` for `D₁ D₂ = a₁ a₂ + b₁ b₂ v^(2n)`. -/
-theorem Laws.rootQuotient_pair (L : Laws I P) {m n p a₁ b₁ a₂ b₂ : 𝕜} {q : ℚ} {s : ℤ} (hq : p = q) (n0 : n ≠ 0)
+theorem InterpretationLaws.rootQuotient_pair (L : InterpretationLaws I P) {m n p a₁ b₁ a₂ b₂ : 𝕜} {q : ℚ} {s : ℤ} (hq : p = q) (n0 : n ≠ 0)
     (a0 : a₁ * a₂ ≠ 0) (hab : a₂ * b₁ + a₁ * b₂ = 0) (hm : P.powDefined v m) (hn : P.powDefined v n)
     (hD₁ : P.powDefined (a₁ + b₁ * P.pow v n) p) (hD₂ : P.powDefined (a₂ + b₂ * P.pow v n) p)
     (hs : p + (m + 1) * (2 * n)⁻¹ = s) :
@@ -153,7 +153,7 @@ theorem Laws.rootQuotient_pair (L : Laws I P) {m n p a₁ b₁ a₂ b₂ : 𝕜}
   have hx := L.alg.mul_int _ _ 2 hn
   rw [mul_comm] at hx
   push_cast at hx
-  obtain ⟨h1, h2, -⟩ := L.quotient_exponents n2 hm hx.1 hs
+  obtain ⟨h1, h2, -⟩ := L.pow_div_den_defined_and_pow_eq n2 hm hx.1 hs
   have v0 := L.pow.ne_zero _ _ hn
   have hr₁ := L.alg.root_defined L.pow hD₁
   have hr₂ := L.alg.root_defined L.pow hD₂
@@ -161,7 +161,7 @@ theorem Laws.rootQuotient_pair (L : Laws I P) {m n p a₁ b₁ a₂ b₂ : 𝕜}
   have D₂0 := L.pow.ne_zero _ _ hD₂
   have k0 : (q.den : 𝕜) ≠ 0 := Nat.cast_ne_zero.2 q.den_ne_zero
   have e : ∀ {u r : 𝕜}, u ≠ 0 → P.pow u (r - 1) = P.pow u r * u⁻¹ := fun {u r} hu => by
-    rw [L.pow.pow_eq (p := r) (-1) hu (by push_cast; ring), zpow_neg_one]
+    rw [L.pow.pow_eq_pow_mul_zpow (p := r) (-1) hu (by push_cast; ring), zpow_neg_one]
   have hR : ∀ {u : 𝕜}, P.powDefined u (q.den : 𝕜)⁻¹ → P.pow u (q.den : 𝕜)⁻¹ ^ q.den = u := fun {u} hr => by
     have := (L.alg.mul_int _ _ q.den hr).2
     rwa [zpow_natCast, Int.cast_natCast, inv_mul_cancel₀ k0, L.pow.pow_one, eq_comm] at this

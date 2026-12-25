@@ -16,10 +16,10 @@ namespace OSR.Toolkit
 
 open OSR OSR.Heads Polynomial Finset
 
-variable {α : Type} [Field α] [CharZero α] {E : Ext α}
+variable {α : Type} [Field α] [CharZero α] {E : HeadInterpretation α}
 
 /-- The head `Sum[f, {i, 0, N - 1}]` as a sum over the natural numbers below `N`. -/
-theorem sum_value (hS : E.Gives finiteSum.sym finiteSumMeaning) {f : PFun α} {b : α} (N : ℕ)
+theorem finiteSum_head_eq_sum_range (hS : E.GivesMeaning finiteSum.sym finiteSumMeaning) {f : PartialFunction α} {b : α} (N : ℕ)
     (hb : b = N - 1) (g : ℕ → α) (h : ∀ i < N, f.dom i ∧ f.val i = g i) :
     E.bindDefined finiteSum.sym [f] [0, b] ∧ E.bind finiteSum.sym [f.val] [0, b] = ∑ i ∈ range N, g i := by
   have e : sumRange (0 : α) b = (range N).map Nat.castEmbedding := by
@@ -47,7 +47,7 @@ theorem sum_value (hS : E.Gives finiteSum.sym finiteSumMeaning) {f : PFun α} {b
 
 omit [CharZero α] in
 /-- `Σ (u + i + 1) cᵢ xⁱ = (u + 1) P(x) + x P'(x)`. -/
-theorem weighted_sum (p : α[X]) (u x : α) {N : ℕ} (hN : p.natDegree < N) :
+theorem sum_weighted_coefficients_eq_eval_add_derivative (p : α[X]) (u x : α) {N : ℕ} (hN : p.natDegree < N) :
     ∑ i ∈ range N, (u + i + 1) * p.coeff i * x ^ i = (u + 1) * p.eval x + x * p.derivative.eval x := by
   have h1 : (X * derivative p).eval x = ∑ i ∈ range N, (i : α) * p.coeff i * x ^ i := by
     rw [eval_eq_sum_range' (n := N)]
@@ -86,7 +86,7 @@ theorem weightedPrimitive_spec (p : α[X]) (u x : α) (h : ∀ i ≤ p.natDegree
   have hd : (weightedPrimitive p u).natDegree < p.natDegree + 1 := by
     refine Nat.lt_succ_of_le (natDegree_sum_le_of_forall_le _ _ fun i hi => ?_)
     exact (natDegree_C_mul_X_pow_le _ _).trans (Nat.lt_succ_iff.1 (mem_range.1 hi))
-  rw [← weighted_sum _ u x hd, eval_eq_sum_range]
+  rw [← sum_weighted_coefficients_eq_eval_add_derivative _ u x hd, eval_eq_sum_range]
   refine sum_congr rfl fun i hi => ?_
   rw [hc i (mem_range.1 hi)]
   have := h i (Nat.lt_succ_iff.1 (mem_range.1 hi))
@@ -94,45 +94,45 @@ theorem weightedPrimitive_spec (p : α[X]) (u x : α) (h : ∀ i ≤ p.natDegree
 
 /-- The value of `Sum[Coeff[P, x, i] x^i/(u + i + 1), {i, 0, Expon[P, x]}]` as a polynomial `S` with
 `(u + 1) S + x S' = P`. -/
-theorem weighted_quotients (hC : E.Gives coefficient.sym coeffMeaning) (hX : E.Gives exponent.sym exponMeaning)
-    (hS : E.Gives finiteSum.sym finiteSumMeaning) {f : PFun α} (hf : IsPoly f) (u : α)
-    (h : ∀ i ≤ (toPoly f.val).natDegree, u + i + 1 ≠ 0) {F : α → PFun α}
+theorem exists_polynomial_of_sum_coefficients_div (hC : E.GivesMeaning polynomialCoefficient.sym polynomialCoefficientMeaning) (hX : E.GivesMeaning polynomialDegree.sym polynomialDegreeMeaning)
+    (hS : E.GivesMeaning finiteSum.sym finiteSumMeaning) {f : PartialFunction α} (hf : IsPolynomialFunction f) (u : α)
+    (h : ∀ i ≤ (polynomialOfFunction f.val).natDegree, u + i + 1 ≠ 0) {F : α → PartialFunction α}
     (hF : ∀ v (i : ℕ), u + i + 1 ≠ 0 → (F v).dom i ∧
-      (F v).val i = E.bind coefficient.sym [f.val] [(i : α)] * v ^ i * (u + i + 1)⁻¹) :
-    ∃ S : α[X], (∀ v, E.bindDefined finiteSum.sym [F v] [0, E.bind exponent.sym [f.val] []] ∧
-        E.bind finiteSum.sym [(F v).val] [0, E.bind exponent.sym [f.val] []] = S.eval v) ∧
+      (F v).val i = E.bind polynomialCoefficient.sym [f.val] [(i : α)] * v ^ i * (u + i + 1)⁻¹) :
+    ∃ S : α[X], (∀ v, E.bindDefined finiteSum.sym [F v] [0, E.bind polynomialDegree.sym [f.val] []] ∧
+        E.bind finiteSum.sym [(F v).val] [0, E.bind polynomialDegree.sym [f.val] []] = S.eval v) ∧
       ∀ v, (u + 1) * S.eval v + v * S.derivative.eval v = f.val v := by
-  refine ⟨weightedPrimitive (toPoly f.val) u, fun v => ?_, fun v => ?_⟩
+  refine ⟨weightedPrimitive (polynomialOfFunction f.val) u, fun v => ?_, fun v => ?_⟩
   · rw [weightedPrimitive_eval]
-    refine sum_value hS _ (by rw [expon_eq hX]; push_cast; ring) _ fun i hi => ?_
-    rw [← (coeff_eq hC hf i rfl).2]
+    refine finiteSum_head_eq_sum_range hS _ (by rw [exponent_head_eq_natDegree hX]; push_cast; ring) _ fun i hi => ?_
+    rw [← (coefficient_head_eq_polynomial_coeff hC hf i rfl).2]
     exact hF v i (h i (Nat.lt_succ_iff.1 hi))
-  · rw [weightedPrimitive_spec _ _ _ h, toPoly_eval hf]
+  · rw [weightedPrimitive_spec _ _ _ h, polynomialOfFunction_eval hf]
 
 /-- Every denominator of a defined sum `Sum[1/(u + i + 1), {i, 0, Expon[P, x]}]` is not 0. -/
-theorem denominators_ne_zero (hX : E.Gives exponent.sym exponMeaning) (hS : E.Gives finiteSum.sym finiteSumMeaning)
-    {f g : PFun α} {u : α} (hg : ∀ i : α, g.dom i → u + i + 1 ≠ 0)
-    (h : E.bindDefined finiteSum.sym [g] [0, E.bind exponent.sym [f.val] []]) :
-    ∀ i ≤ (toPoly f.val).natDegree, u + i + 1 ≠ 0 := fun i hi => by
+theorem sum_denominators_ne_zero_of_finiteSum_defined (hX : E.GivesMeaning polynomialDegree.sym polynomialDegreeMeaning) (hS : E.GivesMeaning finiteSum.sym finiteSumMeaning)
+    {f g : PartialFunction α} {u : α} (hg : ∀ i : α, g.dom i → u + i + 1 ≠ 0)
+    (h : E.bindDefined finiteSum.sym [g] [0, E.bind polynomialDegree.sym [f.val] []]) :
+    ∀ i ≤ (polynomialOfFunction f.val).natDegree, u + i + 1 ≠ 0 := fun i hi => by
   have h1 := ((hS.2 _ _).1 h).2.2 i
-  rw [expon_eq hX, ← Int.cast_zero, ← Rat.cast_natCast, sumRange_cast] at h1
+  rw [exponent_head_eq_natDegree hX, ← Int.cast_zero, ← Rat.cast_natCast, sumRange_cast] at h1
   simpa using hg _ (h1 (by simpa using hi))
 
 /-- The sum of the terms `(u + i + 1) cᵢ xⁱ` below the leading term of `P`. -/
-theorem lower_terms (hC : E.Gives coefficient.sym coeffMeaning) (hX : E.Gives exponent.sym exponMeaning)
-    (hS : E.Gives finiteSum.sym finiteSumMeaning) {f F : PFun α} (hf : IsPoly f) (u x b : α)
-    (hb : b = E.bind exponent.sym [f.val] [] - 1)
-    (hF : ∀ i : ℕ, F.dom i ∧ F.val i = (u + i + 1) * E.bind coefficient.sym [f.val] [(i : α)] * x ^ i) :
+theorem finiteSum_weighted_terms_below_leading (hC : E.GivesMeaning polynomialCoefficient.sym polynomialCoefficientMeaning) (hX : E.GivesMeaning polynomialDegree.sym polynomialDegreeMeaning)
+    (hS : E.GivesMeaning finiteSum.sym finiteSumMeaning) {f F : PartialFunction α} (hf : IsPolynomialFunction f) (u x b : α)
+    (hb : b = E.bind polynomialDegree.sym [f.val] [] - 1)
+    (hF : ∀ i : ℕ, F.dom i ∧ F.val i = (u + i + 1) * E.bind polynomialCoefficient.sym [f.val] [(i : α)] * x ^ i) :
     E.bindDefined finiteSum.sym [F] [0, b] ∧ E.bind finiteSum.sym [F.val] [0, b] =
-      (u + 1) * f.val x + x * (toPoly f.val).derivative.eval x -
-        (u + (toPoly f.val).natDegree + 1) * (toPoly f.val).coeff (toPoly f.val).natDegree * x ^ (toPoly f.val).natDegree := by
-  have h := sum_value hS (f := F) (b := b) (toPoly f.val).natDegree (by rw [hb, expon_eq hX])
-    (fun i => (u + i + 1) * (toPoly f.val).coeff i * x ^ i) fun i _ => by
-      rw [← (coeff_eq hC hf i rfl).2]
+      (u + 1) * f.val x + x * (polynomialOfFunction f.val).derivative.eval x -
+        (u + (polynomialOfFunction f.val).natDegree + 1) * (polynomialOfFunction f.val).coeff (polynomialOfFunction f.val).natDegree * x ^ (polynomialOfFunction f.val).natDegree := by
+  have h := finiteSum_head_eq_sum_range hS (f := F) (b := b) (polynomialOfFunction f.val).natDegree (by rw [hb, exponent_head_eq_natDegree hX])
+    (fun i => (u + i + 1) * (polynomialOfFunction f.val).coeff i * x ^ i) fun i _ => by
+      rw [← (coefficient_head_eq_polynomial_coeff hC hf i rfl).2]
       exact hF i
   refine ⟨h.1, h.2.trans ?_⟩
-  have h1 := weighted_sum (toPoly f.val) u x (Nat.lt_succ_self _)
-  rw [sum_range_succ, toPoly_eval hf] at h1
+  have h1 := sum_weighted_coefficients_eq_eval_add_derivative (polynomialOfFunction f.val) u x (Nat.lt_succ_self _)
+  rw [sum_range_succ, polynomialOfFunction_eval hf] at h1
   rw [← h1]
   ring
 
@@ -156,7 +156,7 @@ theorem ofCoeffs_derivative (c : ℕ → α) (n : ℕ) (x : α) :
 
 omit [CharZero α] in
 /-- A polynomial of degree less than `2 n` as `U(x) + xⁿ V(x)`, both with `n` coefficients. -/
-theorem eval_halves (p : α[X]) {n : ℕ} (h : p.natDegree < n + n) (x : α) :
+theorem eval_eq_low_half_add_pow_mul_high_half (p : α[X]) {n : ℕ} (h : p.natDegree < n + n) (x : α) :
     p.eval x = (ofCoeffs p.coeff n).eval x + x ^ n * (ofCoeffs (fun i => p.coeff (n + i)) n).eval x := by
   rw [eval_eq_sum_range' h, sum_range_add, ofCoeffs_eval, ofCoeffs_eval, mul_sum]
   exact congrArg _ (sum_congr rfl fun i _ => by ring)

@@ -12,18 +12,18 @@ namespace OSR.Toolkit
 
 section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
-variable {E : Ext ℂ}
+variable {E : HeadInterpretation ℂ}
 variable {env : String → ℂ}
-variable {x : String} {cs : List Cond} {F G : Expr} {es : List Expr}
+variable {x : String} {cs : List Condition} {F G : Expr} {es : List Expr}
   {ints : List (String × Expr)}
 
-theorem PolyLogCalc.offLog {E : Ext ℂ} (hE : E.Admits HeadSem.complex [Heads.polyLog]) :
-    PolyLogCalc (offLog E) Heads.complexPolyLog Heads.polyLogPlane :=
-  let L := PolyLogCalc.complex hE
+theorem PolyLogDerivativeLaws.complex_away_from_log_cut {E : HeadInterpretation ℂ} (hE : E.Admits HeadSemantics.complex [Heads.polyLog]) :
+    PolyLogDerivativeLaws (complexAwayFromLogCut E) Heads.complexPolyLog Heads.polyLogPlane :=
+  let L := complex hE
   ⟨L.head, L.dom, L.deriv, L.zero, L.one⟩
 
 /-- `PolyLog[s, 1 - z]` is off its cut where `ln(z)` is. -/
-theorem one_sub_mem_polyLogPlane {E : Ext ℂ} (z : ℂ) (h : (offLog E).lnDefined z) :
+theorem one_sub_mem_polyLogPlane {E : HeadInterpretation ℂ} (z : ℂ) (h : (complexAwayFromLogCut E).lnDefined z) :
     1 - z ∈ Heads.polyLogPlane := by
   have h : z ∈ Complex.slitPlane := h
   rcases Complex.mem_slitPlane_iff.1 h with h | h
@@ -37,9 +37,9 @@ open Filter Topology
 open OSR.FractionalPower OSR.Calculus
 
 /-- What the rules for `PolyLog[2, 1 - u]` ask of `ln`. -/
-theorem ln_offLog_polyLog {E : Ext ℂ} (z : ℂ) (h : (offLog E).lnDefined z) :
-    z ≠ 0 ∧ 1 - z ∈ Heads.polyLogPlane ∧ HasDerivAt (offLog E).ln z⁻¹ z :=
-  ⟨Complex.slitPlane_ne_zero h, one_sub_mem_polyLogPlane z h, (LogCalc.offLog E).ln z h⟩
+theorem hasDerivAt_ln_complexAwayFromLogCut_and_one_sub_mem_polyLogPlane {E : HeadInterpretation ℂ} (z : ℂ) (h : (complexAwayFromLogCut E).lnDefined z) :
+    z ≠ 0 ∧ 1 - z ∈ Heads.polyLogPlane ∧ HasDerivAt (complexAwayFromLogCut E).ln z⁻¹ z :=
+  ⟨Complex.slitPlane_ne_zero h, one_sub_mem_polyLogPlane z h, (LogDerivativeLaws.complex_away_from_log_cut E).ln z h⟩
 
 end
 

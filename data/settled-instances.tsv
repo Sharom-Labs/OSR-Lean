@@ -4,10 +4,10 @@
 #   instance   it has instances, and the argument gives one
 #   zero       the integrand is always 0, on purpose; such a variant does not count for the status of its
 #              rule (data/special-case-variants.tsv)
-integration.log_monomial_log_linear_over_x_nondegenerate_zero_log_factor	real	zero	The case b = 0 or e = 0 of its rule, where the logarithm in the integrand is that of 1, or its factor is 0.
-integration.log_monomial_log_linear_over_x_nondegenerate_zero_log_factor	complex	zero	The case b = 0 or e = 0 of its rule, where the logarithm in the integrand is that of 1, or its factor is 0.
-integration.log_power_log_binomial_over_x_nondegenerate_cancelling_log_factors	real	zero	The case b = 0, d = 0, e = 0, or n = 0 of its rule, where the logarithm in the integrand is that of 1, or its factor is 0.
-integration.rubi_3_5_r20_nondegenerate_zero_scale	real	zero	The case e = 0 of its rule, where the logarithm in the integrand is that of 1, or its factor is 0.
-integration.rubi_3_5_r20_nondegenerate_zero_scale	complex	zero	The case e = 0 of its rule, where the logarithm in the integrand is that of 1, or its factor is 0.
-integration.rubi_3_5_r23_nondegenerate_constant_log_term	real	zero	The case e = 0 of its rule, where the logarithm in the integrand is that of 1, or its factor is 0.
-integration.rubi_3_5_r23_nondegenerate_constant_log_term	complex	zero	The case e = 0 of its rule, where the logarithm in the integrand is that of 1, or its factor is 0.
+integration.rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionNondegenerateZeroLogFactorCase	real	zero	The case b = 0 or e = 0 of its rule, where the logarithm in the integrand is that of 1, or its factor is 0.
+integration.rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionNondegenerateZeroLogFactorCase	complex	zero	The case b = 0 or e = 0 of its rule, where the logarithm in the integrand is that of 1, or its factor is 0.
+integration.rubi03_04Rule037PowerOfLogOfXPowerTimesLinearInLogOfBinomialPowerOverXReductionNondegenerateCancellingLogCase	real	zero	The case b = 0, d = 0, e = 0, or n = 0 of its rule, where the logarithm in the integrand is that of 1, or its factor is 0.
+integration.rubi03_05Rule027SumOfXPowerAndLogOfXPowerTimesPowerOfSumOfXPowerAndLogOfXPowerOverXClosedFormNondegenerateZeroScaleCase	real	zero	The case e = 0 of its rule, where the logarithm in the integrand is that of 1, or its factor is 0.
+integration.rubi03_05Rule027SumOfXPowerAndLogOfXPowerTimesPowerOfSumOfXPowerAndLogOfXPowerOverXClosedFormNondegenerateZeroScaleCase	complex	zero	The case e = 0 of its rule, where the logarithm in the integrand is that of 1, or its factor is 0.
+integration.rubi03_05Rule030LinearInLogOfXPowerOverSquareOfSumOfXAndLogOfXPowerReductionNondegenerateConstantLogCase	real	zero	The case e = 0 of its rule, where the logarithm in the integrand is that of 1, or its factor is 0.
+integration.rubi03_05Rule030LinearInLogOfXPowerOverSquareOfSumOfXAndLogOfXPowerReductionNondegenerateConstantLogCase	complex	zero	The case e = 0 of its rule, where the logarithm in the integrand is that of 1, or its factor is 0.

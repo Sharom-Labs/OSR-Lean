@@ -46,14 +46,14 @@ theorem arctan_add_sqrt (v : ℝ) :
   ring
 
 /-- The laws for a square root under an arctangent. -/
-structure ArctanLaws {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : Interp 𝕜) (P : PowerExt I) :
-    Prop extends Laws I P where
+structure ArctanLaws {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : FieldInterpretation 𝕜) (P : PowerExtension I) :
+    Prop extends InterpretationLaws I P where
   half : ∀ v s : 𝕜, s ^ 2 = 1 → I.arctanDefined v ∧
     I.arctan (v + s * I.root (v ^ 2 + 1) 2) = I.pi * s * 4⁻¹ + 2⁻¹ * I.arctan v
   half_inv : ∀ v s : 𝕜, s ^ 2 = 1 →
     I.arctan (v + s * I.root (v ^ 2 + 1) 2)⁻¹ = I.pi * s * 4⁻¹ - 2⁻¹ * I.arctan v
 
-private theorem real_half (v s : ℝ) (hs : s ^ 2 = 1) :
+private theorem arctan_add_sign_mul_sqrt_real (v s : ℝ) (hs : s ^ 2 = 1) :
     Real.arctan (v + s * √(v ^ 2 + 1)) = Real.pi * s * 4⁻¹ + 2⁻¹ * Real.arctan v := by
   rcases mul_self_eq_one_iff.1 ((sq s).symm.trans hs) with rfl | rfl
   · rw [one_mul, arctan_add_sqrt]; ring
@@ -62,13 +62,13 @@ private theorem real_half (v s : ℝ) (hs : s ^ 2 = 1) :
     rw [show v + -1 * √(v ^ 2 + 1) = -(-v + √(v ^ 2 + 1)) by ring, Real.arctan_neg, h]
     ring
 
-theorem ArctanLaws.real : ArctanLaws Interp.real PowerExt.real where
-  toLaws := Laws.real
-  half v s hs := ⟨trivial, real_half v s hs⟩
+theorem ArctanLaws.real : ArctanLaws FieldInterpretation.real PowerExtension.real where
+  toInterpretationLaws := InterpretationLaws.real
+  half v s hs := ⟨trivial, arctan_add_sign_mul_sqrt_real v s hs⟩
   half_inv v s hs := by
     change Real.arctan (v + s * √(v ^ 2 + 1))⁻¹ = _
     have h1 := Real.sq_sqrt (show (0 : ℝ) ≤ v ^ 2 + 1 by positivity)
-    have h2 := real_half (-v) s hs
+    have h2 := arctan_add_sign_mul_sqrt_real (-v) s hs
     rw [neg_sq, Real.arctan_neg] at h2
     have h3 : (v + s * √(v ^ 2 + 1)) * (-v + s * √(v ^ 2 + 1)) = 1 := by
       linear_combination √(v ^ 2 + 1) ^ 2 * hs + h1

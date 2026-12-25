@@ -7,10 +7,10 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 /-! # Calculus facts about the elementary functions, stated once for both domains
 
-`FunCalc I` collects the derivatives and identities of the trigonometric, exponential and
-hyperbolic functions of an interpretation, `LogCalc I` those of the logarithm, `PowerAlg I P` the
-laws for products of powers, and `OrdCalc I` the order facts. Proofs under `fractional_powers/1`
-use them together with `PowerCalc`, so that one proof serves every domain in which the facts hold. -/
+`TrigAndExpLaws I` collects the derivatives and identities of the trigonometric, exponential and
+hyperbolic functions of an interpretation, `LogDerivativeLaws I` those of the logarithm, `PowerAlgebraLaws I P` the
+laws for products of powers, and `StrictOrderLaws I` the order facts. Proofs under `fractional_powers/1`
+use them together with `PowerDerivativeLaws`, so that one proof serves every domain in which the facts hold. -/
 
 namespace OSR.FractionalPower
 
@@ -19,7 +19,7 @@ open OSR OSR.Calculus Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 
 /-- Derivatives and identities of the trigonometric, exponential and hyperbolic functions. -/
-structure FunCalc (I : Interp 𝕜) : Prop where
+structure TrigAndExpLaws (I : FieldInterpretation 𝕜) : Prop where
   sin : ∀ u, HasDerivAt I.sin (I.cos u) u
   cos : ∀ u, HasDerivAt I.cos (-I.sin u) u
   sq : ∀ u, I.sin u ^ 2 + I.cos u ^ 2 = 1
@@ -65,13 +65,13 @@ structure FunCalc (I : Interp 𝕜) : Prop where
   csch_of : ∀ u, I.fn .sinh u ≠ 0 → I.fnDefined .csch u
 
 /-- The derivative of the logarithm where it is defined. -/
-structure LogCalc (I : Interp 𝕜) : Prop where
+structure LogDerivativeLaws (I : FieldInterpretation 𝕜) : Prop where
   ln : ∀ u, I.lnDefined u → HasDerivAt I.ln u⁻¹ u
   ln_ne : ∀ u, I.lnDefined u → u ≠ 0
   nhds : ∀ u, I.lnDefined u → ∀ᶠ w in 𝓝 u, I.lnDefined w
 
 /-- Laws for two powers of one base, where both are defined. -/
-structure PowerAlg (I : Interp 𝕜) (P : PowerExt I) : Prop where
+structure PowerAlgebraLaws (I : FieldInterpretation 𝕜) (P : PowerExtension I) : Prop where
   add : ∀ u p q, P.powDefined u p → P.powDefined u q →
     P.powDefined u (p + q) ∧ P.pow u (p + q) = P.pow u p * P.pow u q
   mul_int : ∀ u p (k : ℤ), P.powDefined u p →
@@ -83,7 +83,7 @@ structure PowerAlg (I : Interp 𝕜) (P : PowerExt I) : Prop where
   const_base : ∀ F p, I.lnDefined F → HasDerivAt (fun q => P.pow F q) (P.pow F p * I.ln F) p
 
 /-- A power whose exponent is an integer combination of two exponents and `1`. -/
-theorem PowerAlg.combo {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P) (A : PowerAlg I P)
+theorem PowerAlgebraLaws.pow_eq_pow_mul_pow_mul_zpow {I : FieldInterpretation 𝕜} {P : PowerExtension I} (K : PowerDerivativeLaws I P) (A : PowerAlgebraLaws I P)
     {u p q : 𝕜}
     (i j k : ℤ) (e : 𝕜) (hp : P.powDefined u p) (hq : P.powDefined u q)
     (he : e = p * i + q * j + k) :
@@ -91,11 +91,11 @@ theorem PowerAlg.combo {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P) (A
   obtain ⟨h1, e1⟩ := A.mul_int u p i hp
   obtain ⟨h2, e2⟩ := A.mul_int u q j hq
   obtain ⟨h3, e3⟩ := A.add u _ _ h1 h2
-  refine ⟨K.defined_of_eq k h3 he, ?_⟩
-  rw [K.pow_eq k (K.ne_zero _ _ hp) he, e3, e1, e2]
+  refine ⟨K.defined_of_eq_add_int k h3 he, ?_⟩
+  rw [K.pow_eq_pow_mul_zpow k (K.ne_zero _ _ hp) he, e3, e1, e2]
 
 /-- A root of a power, for the substitution `u = x ^ n` with `n⁻¹` an integer. -/
-theorem PowerAlg.root {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P) (A : PowerAlg I P)
+theorem PowerAlgebraLaws.defined_and_pow_pow_inv_sub_one {I : FieldInterpretation 𝕜} {P : PowerExtension I} (K : PowerDerivativeLaws I P) (A : PowerAlgebraLaws I P)
     {u n e : 𝕜}
     (hu : P.powDefined u n) (hn : n ≠ 0) (hk : ∃ k, I.toInt? n⁻¹ = some k)
     (he : e = n⁻¹ + -1) :
@@ -112,29 +112,29 @@ theorem PowerAlg.root {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P) (A 
   rw [K.pow_int, zpow_sub_one₀ h0, ← h1]
 
 /-- A power with an integer exponent is defined at a nonzero base. -/
-theorem PowerCalc.defined_toInt {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+theorem PowerDerivativeLaws.defined_of_toInt?_of_ne_zero {I : FieldInterpretation 𝕜} {P : PowerExtension I} (K : PowerDerivativeLaws I P)
     {u p : 𝕜} (hu : u ≠ 0)
     (hk : ∃ k, I.toInt? p = some k) : P.powDefined u p := by
   obtain ⟨k, hk⟩ := hk
   rw [(I.toInt?_eq _ _).1 hk]
   exact K.int_defined u k hu
 
-theorem FunCalc.exp_sinh {I : Interp 𝕜} (A : FunCalc I) (u v : 𝕜) (h : u = v) :
+theorem TrigAndExpLaws.exp_eq_cosh_add_sinh {I : FieldInterpretation 𝕜} (A : TrigAndExpLaws I) (u v : 𝕜) (h : u = v) :
     I.exp u = I.fn .cosh v + I.fn .sinh v := by
   rw [h, A.sinh_exp, A.cosh_exp, ← add_mul]
   linear_combination (-I.exp v) * A.half
 
-theorem FunCalc.exp_neg_sinh {I : Interp 𝕜} (A : FunCalc I) (u v : 𝕜) (h : u = -v) :
+theorem TrigAndExpLaws.exp_neg_eq_cosh_sub_sinh {I : FieldInterpretation 𝕜} (A : TrigAndExpLaws I) (u v : 𝕜) (h : u = -v) :
     I.exp u = I.fn .cosh v - I.fn .sinh v := by
   rw [h, A.exp_neg, A.sinh_exp, A.cosh_exp, ← sub_mul]
   linear_combination (-(I.exp v)⁻¹) * A.half
 
-theorem FunCalc.double {I : Interp 𝕜} (A : FunCalc I) (u v : 𝕜) (h : u = 2 * v) :
+theorem TrigAndExpLaws.double {I : FieldInterpretation 𝕜} (A : TrigAndExpLaws I) (u v : 𝕜) (h : u = 2 * v) :
     I.cos u = 1 - 2 * I.sin v ^ 2 ∧ I.sin u = 2 * I.sin v * I.cos v := by
   rw [h]
   exact ⟨A.cos_two v, A.sin_two v⟩
 
-theorem FunCalc.hdouble {I : Interp 𝕜} (A : FunCalc I) (u v : 𝕜) (h : u = 2 * v) :
+theorem TrigAndExpLaws.cosh_two_mul_and_sinh_two_mul {I : FieldInterpretation 𝕜} (A : TrigAndExpLaws I) (u v : 𝕜) (h : u = 2 * v) :
     I.fn .cosh u = 1 + 2 * I.fn .sinh v ^ 2 ∧ I.fn .sinh u = 2 * I.fn .sinh v * I.fn .cosh v := by
   have e : I.exp (2 * v) = I.exp v ^ 2 := by rw [two_mul, A.exp_add, ← pow_two]
   have h0 := A.exp_ne v
@@ -147,13 +147,13 @@ theorem FunCalc.hdouble {I : Interp 𝕜} (A : FunCalc I) (u v : 𝕜) (h : u = 
   · field_simp
     ring_nf
 
-theorem FunCalc.add {I : Interp 𝕜} (A : FunCalc I) (u v w : 𝕜) (h : u = v + w) :
+theorem TrigAndExpLaws.add {I : FieldInterpretation 𝕜} (A : TrigAndExpLaws I) (u v w : 𝕜) (h : u = v + w) :
     I.sin u = I.sin v * I.cos w + I.cos v * I.sin w ∧
     I.cos u = I.cos v * I.cos w - I.sin v * I.sin w := by
   rw [h]
   exact ⟨A.sin_add v w, A.cos_add v w⟩
 
-theorem FunCalc.hadd {I : Interp 𝕜} (A : FunCalc I) (u v w : 𝕜) (h : u = v + w) :
+theorem TrigAndExpLaws.sinh_add_and_cosh_add {I : FieldInterpretation 𝕜} (A : TrigAndExpLaws I) (u v w : 𝕜) (h : u = v + w) :
     I.fn .sinh u = I.fn .sinh v * I.fn .cosh w + I.fn .cosh v * I.fn .sinh w ∧
     I.fn .cosh u = I.fn .cosh v * I.fn .cosh w + I.fn .sinh v * I.fn .sinh w := by
   have h2 := A.half
@@ -166,16 +166,16 @@ theorem FunCalc.hadd {I : Interp 𝕜} (A : FunCalc I) (u v w : 𝕜) (h : u = v
   · linear_combination (-(x * y + x⁻¹ * y⁻¹) * 2⁻¹) * h2
 
 /-- The order facts the rules use. -/
-structure OrdCalc (I : Interp 𝕜) : Prop where
+structure StrictOrderLaws (I : FieldInterpretation 𝕜) : Prop where
   ne : ∀ a b, I.lt a b → a ≠ b
   trans : ∀ a b c, I.lt a b → I.lt b c → I.lt a c
 
 /-- The chain rule for a function applied to an expression. -/
-theorem chain {F f : 𝕜 → 𝕜} {F' f' t : 𝕜} (h : HasDerivAt F F' (f t))
+theorem hasDerivAt_fun_comp {F f : 𝕜 → 𝕜} {F' f' t : 𝕜} (h : HasDerivAt F F' (f t))
     (hf : HasDerivAt f f' t) :
     HasDerivAt (fun v => F (f v)) (F' * f') t := h.comp t hf
 
-theorem FunCalc.real : FunCalc Interp.real where
+theorem TrigAndExpLaws.real : TrigAndExpLaws FieldInterpretation.real where
   sin := Real.hasDerivAt_sin
   cos := Real.hasDerivAt_cos
   sq := Real.sin_sq_add_cos_sq
@@ -186,10 +186,10 @@ theorem FunCalc.real : FunCalc Interp.real where
   sin_two := Real.sin_two_mul
   sin_add := Real.sin_add
   cos_add := Real.cos_add
-  tan_eq u := by simp [Interp.real, Real.tan_eq_sin_div_cos, div_eq_mul_inv]
-  cot_eq u := by simp [Interp.real, Real.cot_eq_cos_div_sin, div_eq_mul_inv]
-  sec_eq u := by simp [Interp.real, Fn.sec]
-  csc_eq u := by simp [Interp.real, Fn.csc]
+  tan_eq u := by simp [FieldInterpretation.real, Real.tan_eq_sin_div_cos, div_eq_mul_inv]
+  cot_eq u := by simp [FieldInterpretation.real, Real.cot_eq_cos_div_sin, div_eq_mul_inv]
+  sec_eq u := by simp [FieldInterpretation.real, RealFunctions.sec]
+  csc_eq u := by simp [FieldInterpretation.real, RealFunctions.csc]
   tan_ne _ h := h
   sec_ne _ h := h
   cot_ne _ h := h
@@ -203,7 +203,7 @@ theorem FunCalc.real : FunCalc Interp.real where
   exp_add := Real.exp_add
   sinh := Real.hasDerivAt_sinh
   cosh := Real.hasDerivAt_cosh
-  hsq u := by simpa [Interp.real, add_comm] using Real.cosh_sq u
+  hsq u := by simpa [FieldInterpretation.real, add_comm] using Real.cosh_sq u
   sinh_def _ := trivial
   cosh_def _ := trivial
   sinh_exp u := by
@@ -214,10 +214,10 @@ theorem FunCalc.real : FunCalc Interp.real where
     rw [← Real.exp_neg, Real.cosh_eq, div_eq_mul_inv]
   exp_neg := Real.exp_neg
   half := by norm_num
-  tanh_eq u := by simp [Interp.real, Real.tanh_eq_sinh_div_cosh, div_eq_mul_inv]
-  coth_eq u := by simp [Interp.real, Fn.coth, Real.tanh_eq_sinh_div_cosh, div_eq_mul_inv]
-  sech_eq u := by simp [Interp.real, Fn.sech]
-  csch_eq u := by simp [Interp.real, Fn.csch]
+  tanh_eq u := by simp [FieldInterpretation.real, Real.tanh_eq_sinh_div_cosh, div_eq_mul_inv]
+  coth_eq u := by simp [FieldInterpretation.real, RealFunctions.coth, Real.tanh_eq_sinh_div_cosh, div_eq_mul_inv]
+  sech_eq u := by simp [FieldInterpretation.real, RealFunctions.sech]
+  csch_eq u := by simp [FieldInterpretation.real, RealFunctions.csch]
   tanh_ne u _ := (Real.cosh_pos u).ne'
   sech_ne u _ := (Real.cosh_pos u).ne'
   coth_ne _ h := h
@@ -227,7 +227,7 @@ theorem FunCalc.real : FunCalc Interp.real where
   coth_of _ h := h
   csch_of _ h := h
 
-theorem FunCalc.complex : FunCalc Interp.complex where
+theorem TrigAndExpLaws.complex : TrigAndExpLaws FieldInterpretation.complex where
   sin := Complex.hasDerivAt_sin
   cos := Complex.hasDerivAt_cos
   sq := Complex.sin_sq_add_cos_sq
@@ -238,10 +238,10 @@ theorem FunCalc.complex : FunCalc Interp.complex where
   sin_two := Complex.sin_two_mul
   sin_add := Complex.sin_add
   cos_add := Complex.cos_add
-  tan_eq u := by simp [Interp.complex, Complex.tan_eq_sin_div_cos, div_eq_mul_inv]
-  cot_eq u := by simp [Interp.complex, Complex.cot_eq_cos_div_sin, div_eq_mul_inv]
-  sec_eq u := by simp [Interp.complex, FnC.sec]
-  csc_eq u := by simp [Interp.complex, FnC.csc]
+  tan_eq u := by simp [FieldInterpretation.complex, Complex.tan_eq_sin_div_cos, div_eq_mul_inv]
+  cot_eq u := by simp [FieldInterpretation.complex, Complex.cot_eq_cos_div_sin, div_eq_mul_inv]
+  sec_eq u := by simp [FieldInterpretation.complex, ComplexFunctions.sec]
+  csc_eq u := by simp [FieldInterpretation.complex, ComplexFunctions.csc]
   tan_ne _ h := h
   sec_ne _ h := h
   cot_ne _ h := h
@@ -255,7 +255,7 @@ theorem FunCalc.complex : FunCalc Interp.complex where
   exp_add := Complex.exp_add
   sinh := Complex.hasDerivAt_sinh
   cosh := Complex.hasDerivAt_cosh
-  hsq u := by simpa [Interp.complex, add_comm] using Complex.cosh_sq u
+  hsq u := by simpa [FieldInterpretation.complex, add_comm] using Complex.cosh_sq u
   sinh_def _ := trivial
   cosh_def _ := trivial
   sinh_exp u := by
@@ -266,10 +266,10 @@ theorem FunCalc.complex : FunCalc Interp.complex where
     rw [← Complex.exp_neg, Complex.cosh, div_eq_mul_inv]
   exp_neg := Complex.exp_neg
   half := by norm_num
-  tanh_eq u := by simp [Interp.complex, Complex.tanh_eq_sinh_div_cosh, div_eq_mul_inv]
-  coth_eq u := by simp [Interp.complex, FnC.coth, div_eq_mul_inv]
-  sech_eq u := by simp [Interp.complex, FnC.sech]
-  csch_eq u := by simp [Interp.complex, FnC.csch]
+  tanh_eq u := by simp [FieldInterpretation.complex, Complex.tanh_eq_sinh_div_cosh, div_eq_mul_inv]
+  coth_eq u := by simp [FieldInterpretation.complex, ComplexFunctions.coth, div_eq_mul_inv]
+  sech_eq u := by simp [FieldInterpretation.complex, ComplexFunctions.sech]
+  csch_eq u := by simp [FieldInterpretation.complex, ComplexFunctions.csch]
   tanh_ne _ h := h
   sech_ne _ h := h
   coth_ne _ h := h
@@ -279,12 +279,12 @@ theorem FunCalc.complex : FunCalc Interp.complex where
   coth_of _ h := h
   csch_of _ h := h
 
-theorem LogCalc.real : LogCalc Interp.real where
+theorem LogDerivativeLaws.real : LogDerivativeLaws FieldInterpretation.real where
   ln _ h := Real.hasDerivAt_log (ne_of_gt h)
   ln_ne _ h := ne_of_gt h
   nhds _ h := eventually_gt_nhds h
 
-theorem PowerAlg.real : PowerAlg Interp.real PowerExt.real where
+theorem PowerAlgebraLaws.real : PowerAlgebraLaws FieldInterpretation.real PowerExtension.real where
   add u p q hp hq := by
     rcases hp with hp | ⟨hu, i, rfl⟩
     · exact ⟨Or.inl hp, Real.rpow_add hp p q⟩
@@ -306,8 +306,8 @@ theorem PowerAlg.real : PowerAlg Interp.real PowerExt.real where
       rw [Real.rpow_intCast]
       exact zpow_ne_zero i hu
   mul_base e u p hep h hu := by
-    have int : ∀ k : ℤ, p = k → PowerExt.real.powDefined e p ∧
-        PowerExt.real.pow (e * u) p = PowerExt.real.pow e p * PowerExt.real.pow u p := by
+    have int : ∀ k : ℤ, p = k → PowerExtension.real.powDefined e p ∧
+        PowerExtension.real.pow (e * u) p = PowerExtension.real.pow e p * PowerExtension.real.pow u p := by
       rintro k rfl
       have heu : e * u ≠ 0 := h.elim ne_of_gt (fun h => h.1)
       refine ⟨Or.inr ⟨left_ne_zero_of_mul heu, k, rfl⟩, ?_⟩
@@ -322,7 +322,7 @@ theorem PowerAlg.real : PowerAlg Interp.real PowerExt.real where
     have h := (Real.hasStrictDerivAt_const_rpow (show 0 < F from hF) p).hasDerivAt
     exact h
 
-theorem PowerAlg.complex : PowerAlg Interp.complex PowerExt.complex where
+theorem PowerAlgebraLaws.complex : PowerAlgebraLaws FieldInterpretation.complex PowerExtension.complex where
   add u p q hp hq := by
     have hu : u ≠ 0 := hp.elim Complex.slitPlane_ne_zero (fun h => h.1)
     refine ⟨?_, Complex.cpow_add p q hu⟩
@@ -340,8 +340,8 @@ theorem PowerAlg.complex : PowerAlg Interp.complex PowerExt.complex where
     have hu : u ≠ 0 := hp.elim Complex.slitPlane_ne_zero (fun h => h.1)
     exact fun h => hu ((Complex.cpow_eq_zero_iff u p).1 h).1
   mul_base e u p hep h hu := by
-    have int : ∀ k : ℤ, p = k → PowerExt.complex.powDefined e p ∧
-        PowerExt.complex.pow (e * u) p = PowerExt.complex.pow e p * PowerExt.complex.pow u p := by
+    have int : ∀ k : ℤ, p = k → PowerExtension.complex.powDefined e p ∧
+        PowerExtension.complex.pow (e * u) p = PowerExtension.complex.pow e p * PowerExtension.complex.pow u p := by
       rintro k rfl
       have heu : e * u ≠ 0 := h.elim Complex.slitPlane_ne_zero (fun h => h.1)
       refine ⟨Or.inr ⟨left_ne_zero_of_mul heu, k, rfl⟩, ?_⟩
@@ -364,11 +364,11 @@ theorem PowerAlg.complex : PowerAlg Interp.complex PowerExt.complex where
     have h := (Complex.hasStrictDerivAt_const_cpow (x := F) (y := p) (Or.inl hF)).hasDerivAt
     exact h
 
-theorem OrdCalc.real : OrdCalc Interp.real where
+theorem StrictOrderLaws.real : StrictOrderLaws FieldInterpretation.real where
   ne _ _ h := ne_of_lt h
   trans _ _ _ h1 h2 := lt_trans h1 h2
 
-theorem OrdCalc.complex : OrdCalc Interp.complex where
+theorem StrictOrderLaws.complex : StrictOrderLaws FieldInterpretation.complex where
   ne a b h e := by
     obtain ⟨-, -, h⟩ : a.im = 0 ∧ b.im = 0 ∧ a.re < b.re := h
     exact absurd h (by rw [e]; exact lt_irrefl _)

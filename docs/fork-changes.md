@@ -26,13 +26,13 @@ nonzero base with an integer exponent value.  Every other symbol keeps its v1
 meaning.
 
 Where v1 defines an expression, the extension gives it the same value
-(`evalF_eq_eval`).  At a positive real base, and at a complex base off the cut,
+(`evalWithPowers_eq_eval`).  At a positive real base, and at a complex base off the cut,
 the extension's power is `exp(p ln u)`, CMP 1 of `arith1#power`
-(`real_pow_cmp1`, `complex_pow_cmp1`).
+(`real_extension_pow_eq_exp_mul_log`, `complex_extension_pow_eq_exp_mul_log`).
 
-The statement of a rule under the extension, `CRule.HoldsF r d`, is the v1
-statement `CRule.Holds r d` with `evalF` and `DefinedF` in place of `eval` and
-`Defined`.  Proofs are written once over any field with a `PowerCalc`
+The statement of a rule under the extension, `CalculusRule.HoldsForAllExponents r d`, is the v1
+statement `CalculusRule.Holds r d` with `evalF` and `DefinedWithPowers` in place of `eval` and
+`Defined`.  Proofs are written once over any field with a `PowerDerivativeLaws`
 structure (the derivative of `u ↦ u^p` where it is defined, shifts of the
 exponent by integers, openness of definedness) and instantiated over ℝ and ℂ.
 
@@ -49,7 +49,7 @@ and the principal square root has no complex derivative on the cut.
 A theorem `<rule>_fractional_real` or `<rule>_fractional_complex` in the rule's
 proofs module is a record of the extension ([CONTRIBUTING.md](../CONTRIBUTING.md#theorems)).
 `just export` audits every record (each theorem has type exactly
-`OSR.Calculus.CRule.HoldsF <rule> <domain>` and uses only the standard axioms)
+`OSR.Calculus.CalculusRule.HoldsForAllExponents <rule> <domain>` and uses only the standard axioms)
 and writes `integration.fractional_powers.json` and its report beside the v1
 files.
 Each verification carries `"extension": "fractional_powers/1"`, and the file's
@@ -59,7 +59,7 @@ is proved and the mapping of every symbol of the rule other than
 
 A record can also refute its rule in a domain, with a theorem
 `<rule>_fractional_counterexample_<domain>` of type exactly
-`¬ OSR.Calculus.CRule.HoldsF <rule> <domain>`
+`¬ OSR.Calculus.CalculusRule.HoldsForAllExponents <rule> <domain>`
 (see [Integration proofs](integration-proofs.md#counterexamples-under-fractional_powers1)).
 
 A rule whose conditions no integer exponent meets (for example `0 < p < 1`)
@@ -75,25 +75,25 @@ The first 38 rules, each over ℝ and all but two over ℂ (names from before th
 | Rule (`integration.` omitted) | Theorem stem |
 |---|---|
 | `power` | `power` |
-| `linear_power_nondegenerate` | `linearPowerNondeg` |
-| `linear_linear_power` | `linLinPow` |
+| `rubi01_01_01_01Version4_16Rule004LinearPowerClosedFormNondegenerate` | `linearPowerNondeg` |
+| `rubi01_01_01_02Version4_16Rule004TwoLinearPowersClosedForm` | `linLinPow` |
 | `rubi_1_1_3_2_r{3,6,83}_nondegenerate` | `rubi1132r3Nondeg`, `rubi1132r6Nondeg`, `rubi1132r83Nondeg` |
-| `power_log_linear_nondegenerate` (ℝ only) | `powerLogLinearNondeg` |
-| `power_log_binomial_nondegenerate` (ℝ only) | `logBinWeightedNondeg` |
+| `rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormNondegenerate` (ℝ only) | `powerLogLinearNondeg` |
+| `rubi03_04Rule010XPowerTimesLinearInLogOfBinomialPowerReductionListCopyNondegenerate` (ℝ only) | `logBinWeightedNondeg` |
 | `rubi_1_1_1_3_r{19,24,25,26,27,28,30}_nondegenerate` | `rubi1113r19Nondeg`, `rubi1113r24Nondeg`, …, `rubi1113r30Nondeg` |
-| `linear_times_two_powers_nondegenerate` | `linTwoPowNondeg` |
-| `power_binomial_times_linear_nondegenerate` | `binomPowLinNondeg` |
-| `split_linear_factor_binomial` | `splitBinomial` |
-| `rubi_1_1_3_3_r15_nondegenerate` | `rubi1133r15Nondeg` |
+| `rubi01_01_01_03Version4_16Rule008LinearTimesTwoLinearPowersReductionNondegenerate` | `linTwoPowNondeg` |
+| `rubi01_01_03_04Rule019XPowerTimesBinomialPowerTimesBinomialReductionListCopyNondegenerate` | `binomPowLinNondeg` |
+| `rubi01_01_03_05Rule010TwoBinomialPowersTimesBinomialExpansion` | `splitBinomial` |
+| `rubi01_01_03_03Version4_16Rule015BinomialPowerTimesBinomialReductionNondegenerate` | `rubi1133r15Nondeg` |
 | `rubi_1_1_3_4_r{27,28,29}_nondegenerate` | `rubi1134r27Nondeg`, `rubi1134r28Nondeg`, `rubi1134r29Nondeg` |
 | `rubi_1_1_3_4_r{27,28,29}_integer_order_free` | `rubi1134r27IntOrderFree`, `rubi1134r28IntOrderFree`, `rubi1134r29IntOrderFree` |
 | `rubi_1_1_3_5_r{7,8,30,31}_nondegenerate` | `rubi1135r7Nondeg`, `rubi1135r8Nondeg`, `rubi1135r30Nondeg`, `rubi1135r31Nondeg` |
-| `linear_times_trinomial_power_nondegenerate` | `linTrinomPowNondeg` |
-| `quadratic_power_reduction` | `quadPowReduce` |
-| `rubi_1_2_1_2_r67_nondegenerate` | `rubi1212r67Nondeg` |
+| `rubi01_02_01_02Version4_16Rule013LinearTimesQuadraticPowerReductionNondegenerate` | `linTrinomPowNondeg` |
+| `rubi01_02_01_01Version4_16Rule007QuadraticPowerReduction` | `quadPowReduce` |
+| `rubi01_02_01_02Version4_16Rule067LinearPowerTimesQuadraticPowerSubstitutionNondegenerate` | `rubi1212r67Nondeg` |
 | `release4173_1_1_2_8_r{43,112}_nondegenerate` | `r1128c43Nondeg`, `r1128c112Nondeg` |
-| `release4173_1_1_1_1_r4` | `r1111c4` |
-| `release4173_1_1_2_2_r4`, `release4173_1_1_2_4_r20`, `release4173_1_2_2_2_r16` | `r1122c4`, `r1124c20`, `r1222c16` |
+| `rubi01_01_01_01Rule004FunctionTimesTrinomialPowerRewriting` | `r1111c4` |
+| `rubi01_01_02_02Rule004XPowerTimesQuadraticBinomialPowerSubstitution`, `rubi01_01_02_04Rule020XPowerTimesTwoQuadraticBinomialPowersSubstitution`, `rubi01_02_02_02Rule016XPowerTimesQuarticTrinomialPowerSubstitution` | `r1122c4`, `r1124c20`, `r1222c16` |
 
 Over ℂ, the two power-logarithm rules are not proved: the principal
 logarithm is not differentiable on its cut, where `ln` is still defined.
@@ -106,7 +106,7 @@ an integer.  Under the extension they fail: their replacements contain `e^n`,
 which has no real value for `e < 0` and a non-integer `n`, while the integrand
 can be defined there.  The new rules
 `integration.rubi_1_1_3_4_r{27,28,29}_integer_order_free`
-([`OSR/Rubi/C1/S1_1_3_4/`](../OSR/Rubi/C1/S1_1_3_4/))
+([`OSR/Rubi/Chapter01/Section01_01_03_04/`](../OSR/Rubi/Chapter01/Section01_01_03_04/))
 add back only `n ∈ ℤ`, which RUBI's `IGtQ[n, 0]` already implies.  The test
 `r27_order_free_not_fractional` refutes the order-free #27 under the extension
 over ℝ (at `e = -1`, `n = 1/2`, `m = 1`, near `x = 1`).  They are
@@ -125,7 +125,7 @@ notes to `data/rule-notes.tsv`; a rule that cannot be stated is listed in
 `data/not-migrated.tsv` with the reason.  Nothing already there changes.  Names,
 ids, legacy ids, descriptions and provenance follow CONTRIBUTING.md; a rule of
 the list numbered by the conversion (Rubi version 4.17.3.0 in
-`data/rubi-rules.tsv`) has the provenance `migratedList`
+`data/rubi-rules.tsv`) has the provenance `migratedListProvenance`
 (`OSR/Rubi/Stated/Common.lean`), with the OpenSymbolicRules Integration commit
 the lists come from and Rubi revision 4.17.3.0.  A new rule is unproved in both
 domains (ℂ is unsupported where the registry has no complex interpretation of a
@@ -180,8 +180,8 @@ The translation is the projection of the earlier transcriptions
 | a metavariable in an `EqQ[v, e]` with `e` independent of `x` | declared independent, with an `independence:` finding |
 
 The two new conditions are added to `Cond` with their meaning
-(`Cond.Holds`, `CondF`), their decision on closed rational arithmetic
-(`Cond.decide?`, with its soundness proof), substitution and export; the
+(`Condition.Holds`, `ConditionHoldsWithPowers`), their decision on closed rational arithmetic
+(`Condition.decide?`, with its soundness proof), substitution and export; the
 registry gains `set1#notin` and `setname1#Q`.  No existing rule uses them, so
 no existing record changes.  Each translation is recorded in a note of the
 rule (`helpers:`, `roots:`, `local constants:`, `signs:`).
@@ -324,7 +324,7 @@ finding).  So 8.10 #3 has `n ∉ ℤ or n ≥ 0`, because Mathematica writes
 
 A rule that holds except at isolated points leaves these out in the open.
 `EXCLUDED_POINTS` in `scripts/state_rubi_rules.py` lists the expressions whose
-zeros are left out, and why; they become `CRule.excluded` (docs/core-v2.md,
+zeros are left out, and why; they become `CalculusRule.excluded` (docs/core-v2.md,
 "Excluded points") and a `points left out:` finding.  So 8.4 #13 is stated where
 `c + d x ≠ 0`: integration by parts leaves `Sin[c + d x]/(c + d x)` in its
 residual integral.  An exclusion never covers a region: the statement also says

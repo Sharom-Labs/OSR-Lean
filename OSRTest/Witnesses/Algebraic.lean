@@ -4,9 +4,9 @@ public import OSR.FractionalPower.HalfPowers
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.FractionalPower.QuadraticToolkit
 public import OSR.FractionalPower.RealCounterexample
-public import OSR.IntegrationNum1.Provenance
-public import OSR.IntegrationRec172
-public import OSR.RecLin
+public import OSR.Toolkit.RubiProvenance
+public import OSR.Toolkit.LinearSplitRules
+public import OSR.LinearCombinationOfIntegrals
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.TrinomialSupport
 public import OSR.TrinomialPrimitive

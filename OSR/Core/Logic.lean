@@ -16,24 +16,24 @@ namespace OSR.Logic
 open OSR
 
 /-- Binary connectives. -/
-inductive BOp where
+inductive BooleanOperator where
   | and | or | implies | equivalent | nand | nor | xor | xnor
   deriving DecidableEq, Repr, Inhabited, BEq
 
 /-- Propositional formulas. -/
-inductive BExpr where
+inductive BooleanExpression where
   | var (name : String)
   | tt
   | ff
-  | not (a : BExpr)
-  | bin (op : BOp) (a b : BExpr)
+  | not (a : BooleanExpression)
+  | bin (op : BooleanOperator) (a b : BooleanExpression)
   /-- `quant1#forall` over the truth values. -/
-  | all (x : String) (body : BExpr)
+  | all (x : String) (body : BooleanExpression)
   /-- `quant1#exists` over the truth values. -/
-  | ex (x : String) (body : BExpr)
+  | ex (x : String) (body : BooleanExpression)
   deriving DecidableEq, Repr, Inhabited, BEq
 
-def BOp.symbol : BOp → OMSymbol
+def BooleanOperator.symbol : BooleanOperator → OpenMathSymbol
   | .and => ⟨"logic1", "and"⟩
   | .or => ⟨"logic1", "or"⟩
   | .implies => ⟨"logic1", "implies"⟩
@@ -43,37 +43,37 @@ def BOp.symbol : BOp → OMSymbol
   | .xor => ⟨"logic1", "xor"⟩
   | .xnor => ⟨"logic1", "xnor"⟩
 
-def notSymbol : OMSymbol := ⟨"logic1", "not"⟩
+def notSymbol : OpenMathSymbol := ⟨"logic1", "not"⟩
 
-def trueSymbol : OMSymbol := ⟨"logic1", "true"⟩
+def trueSymbol : OpenMathSymbol := ⟨"logic1", "true"⟩
 
-def falseSymbol : OMSymbol := ⟨"logic1", "false"⟩
+def falseSymbol : OpenMathSymbol := ⟨"logic1", "false"⟩
 
-def forallSymbol : OMSymbol := ⟨"quant1", "forall"⟩
+def forallSymbol : OpenMathSymbol := ⟨"quant1", "forall"⟩
 
-def existsSymbol : OMSymbol := ⟨"quant1", "exists"⟩
+def existsSymbol : OpenMathSymbol := ⟨"quant1", "exists"⟩
 
-namespace BExpr
+namespace BooleanExpression
 
 /-- Rename the bound variables. -/
-def rename (ν : String → String) : BExpr → BExpr
+def renameBoundVariables (ν : String → String) : BooleanExpression → BooleanExpression
   | .var n => .var n
   | .tt => .tt
   | .ff => .ff
-  | .not a => .not (a.rename ν)
-  | .bin o a b => .bin o (a.rename ν) (b.rename ν)
-  | .all x b => .all (ν x) (b.rename ν)
-  | .ex x b => .ex (ν x) (b.rename ν)
+  | .not a => .not (a.renameBoundVariables ν)
+  | .bin o a b => .bin o (a.renameBoundVariables ν) (b.renameBoundVariables ν)
+  | .all x b => .all (ν x) (b.renameBoundVariables ν)
+  | .ex x b => .ex (ν x) (b.renameBoundVariables ν)
 
 /-- Variables and bound variables, in first-occurrence order. -/
-def vars : BExpr → List String
+def vars : BooleanExpression → List String
   | .var n => [n]
   | .tt | .ff => []
   | .not a => a.vars
   | .bin _ a b => (a.vars ++ b.vars).eraseDups
   | .all x b | .ex x b => (x :: b.vars).eraseDups
 
-def symbols : BExpr → List OMSymbol
+def symbols : BooleanExpression → List OpenMathSymbol
   | .var _ => []
   | .tt => [trueSymbol]
   | .ff => [falseSymbol]
@@ -83,21 +83,21 @@ def symbols : BExpr → List OMSymbol
   | .ex _ b => (existsSymbol :: b.symbols).eraseDups
 
 /-- The OpenMath object of a formula. -/
-def toOM : BExpr → OMObj
+def toOpenMath : BooleanExpression → OpenMathObject
   | .var n => .omv n
   | .tt => .oms trueSymbol
   | .ff => .oms falseSymbol
-  | .not a => .oma notSymbol [a.toOM]
-  | .bin o a b => .oma o.symbol [a.toOM, b.toOM]
-  | .all x b => .ombind forallSymbol [x] b.toOM
-  | .ex x b => .ombind existsSymbol [x] b.toOM
+  | .not a => .oma notSymbol [a.toOpenMath]
+  | .bin o a b => .oma o.symbol [a.toOpenMath, b.toOpenMath]
+  | .all x b => .ombind forallSymbol [x] b.toOpenMath
+  | .ex x b => .ombind existsSymbol [x] b.toOpenMath
 
 /-- The formula in the OpenMath 2.0 JSON encoding. -/
-def toOMJson (e : BExpr) : Lean.Json := e.toOM.toJson
+def toOpenMathJson (e : BooleanExpression) : Lean.Json := e.toOpenMath.toJson
 
-end BExpr
+end BooleanExpression
 
-def decodeBOp (s : OMSymbol) : Option BOp :=
+def decodeBOp (s : OpenMathSymbol) : Option BooleanOperator :=
   if s = ⟨"logic1", "and"⟩ then some .and
   else if s = ⟨"logic1", "or"⟩ then some .or
   else if s = ⟨"logic1", "implies"⟩ then some .implies
@@ -109,27 +109,27 @@ def decodeBOp (s : OMSymbol) : Option BOp :=
   else none
 
 /-- Read an object as a formula, using only symbol identities and arities. -/
-def decode : OMObj → Option BExpr
+def decodeFormula : OpenMathObject → Option BooleanExpression
   | .omv n => some (.var n)
   | .oms s =>
     if s = trueSymbol then some .tt else if s = falseSymbol then some .ff else none
-  | .oma h [a] => if h = notSymbol then (decode a).map .not else none
+  | .oma h [a] => if h = notSymbol then (decodeFormula a).map .not else none
   | .oma h [a, b] => do
     let o ← decodeBOp h
-    return .bin o (← decode a) (← decode b)
+    return .bin o (← decodeFormula a) (← decodeFormula b)
   | .ombind q [x] body =>
-    if q = forallSymbol then (decode body).map (.all x)
-    else if q = existsSymbol then (decode body).map (.ex x)
+    if q = forallSymbol then (decodeFormula body).map (.all x)
+    else if q = existsSymbol then (decodeFormula body).map (.ex x)
     else none
   | _ => none
 
 /-- A Boolean rewrite rule. -/
-structure BRule where
+structure BooleanRule where
   id : String
   legacyId : Option String := none
   vars : List String
-  lhs : BExpr
-  rhs : BExpr
+  lhs : BooleanExpression
+  rhs : BooleanExpression
   profiles : List String
   priority : Nat
   description : String
@@ -141,44 +141,44 @@ structure BRule where
   independent : List (String × String) := []
   deriving Repr, Inhabited, BEq
 
-def BRule.symbols (r : BRule) : List OMSymbol := (r.lhs.symbols ++ r.rhs.symbols).eraseDups
+def BooleanRule.symbols (r : BooleanRule) : List OpenMathSymbol := (r.lhs.symbols ++ r.rhs.symbols).eraseDups
 
 /-- Free variables of a formula. -/
-def BExpr.free : BExpr → List String
+def BooleanExpression.free : BooleanExpression → List String
   | .var n => [n]
   | .tt | .ff => []
   | .not a => a.free
   | .bin _ a b => a.free ++ b.free
   | .all x b | .ex x b => b.free.filter (· ≠ x)
 
-abbrev BSubst := List (String × BExpr)
+abbrev BooleanSubstitution := List (String × BooleanExpression)
 
-namespace BSubst
+namespace BooleanSubstitution
 
-def find? : BSubst → String → Option BExpr
+def find? : BooleanSubstitution → String → Option BooleanExpression
   | [], _ => none
   | (k, v) :: σ, n => if k = n then some v else find? σ n
 
-def apply (σ : BSubst) (n : String) : BExpr := (σ.find? n).getD (.var n)
+def apply (σ : BooleanSubstitution) (n : String) : BooleanExpression := (σ.find? n).getD (.var n)
 
-end BSubst
+end BooleanSubstitution
 
 /-- The name a substitution gives a bound variable. -/
-def BSubst.bname (σ : BSubst) (x : String) : String :=
+def BooleanSubstitution.boundVariableName (σ : BooleanSubstitution) (x : String) : String :=
   match σ.find? x with
   | some (.var y) => y
   | _ => x
 
-def BExpr.subst (σ : BSubst) : BExpr → BExpr
+def BooleanExpression.subst (σ : BooleanSubstitution) : BooleanExpression → BooleanExpression
   | .var n => σ.apply n
   | .tt => .tt
   | .ff => .ff
   | .not a => .not (a.subst σ)
   | .bin o a b => .bin o (a.subst σ) (b.subst σ)
-  | .all x b => .all (σ.bname x) (b.subst σ)
-  | .ex x b => .ex (σ.bname x) (b.subst σ)
+  | .all x b => .all (σ.boundVariableName x) (b.subst σ)
+  | .ex x b => .ex (σ.boundVariableName x) (b.subst σ)
 
-def matchAux : BExpr → BExpr → BSubst → Option BSubst
+def matchAux : BooleanExpression → BooleanExpression → BooleanSubstitution → Option BooleanSubstitution
   | .var n, e, σ =>
     match σ.find? n with
     | some e' => if e' = e then some σ else none
@@ -202,20 +202,20 @@ def matchAux : BExpr → BExpr → BSubst → Option BSubst
     | none => matchAux b b' ((x, .var y) :: σ)
   | _, _, _ => none
 
-def matchExpr (p e : BExpr) : Option BSubst := matchAux p e []
+def matchExpr (p e : BooleanExpression) : Option BooleanSubstitution := matchAux p e []
 
 /-- The independence constraints of a rule hold for a match. -/
-def independentOk (r : BRule) (σ : BSubst) : Bool :=
-  r.independent.all fun q => σ.bname q.2 ∉ (σ.apply q.1).free
+def matchRespectsIndependence (r : BooleanRule) (σ : BooleanSubstitution) : Bool :=
+  r.independent.all fun q => σ.boundVariableName q.2 ∉ (σ.apply q.1).free
 
-def rootRewrite : List BRule → BExpr → Option (String × BExpr)
+def rootRewrite : List BooleanRule → BooleanExpression → Option (String × BooleanExpression)
   | [], _ => none
   | r :: rs, e =>
     match matchExpr r.lhs e with
-    | some σ => if independentOk r σ then some (r.id, r.rhs.subst σ) else rootRewrite rs e
+    | some σ => if matchRespectsIndependence r σ then some (r.id, r.rhs.subst σ) else rootRewrite rs e
     | none => rootRewrite rs e
 
-def rewriteStep (rules : List BRule) : BExpr → Option (String × BExpr)
+def rewriteStep (rules : List BooleanRule) : BooleanExpression → Option (String × BooleanExpression)
   | .not a =>
     match rootRewrite rules (.not a) with
     | some s => some s
@@ -249,13 +249,13 @@ def rewriteStep (rules : List BRule) : BExpr → Option (String × BExpr)
       | none => none
   | e => rootRewrite rules e
 
-structure BNormalization where
-  result : BExpr
+structure BooleanNormalization where
+  result : BooleanExpression
   trace : List String
   normal : Bool
   deriving Repr, Inhabited, BEq
 
-def normalize (rules : List BRule) : Nat → BExpr → BNormalization
+def normalize (rules : List BooleanRule) : Nat → BooleanExpression → BooleanNormalization
   | 0, e => ⟨e, [], (rewriteStep rules e).isNone⟩
   | fuel + 1, e =>
     match rewriteStep rules e with

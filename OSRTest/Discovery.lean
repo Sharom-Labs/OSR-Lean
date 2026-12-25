@@ -25,13 +25,13 @@ namespace OSRTest.Discovery
 
 open Lean Meta OSR OSRExport.Discovery
 
-def row (id : String) (decl : Name) : Row :=
+def row (id : String) (decl : Name) : LayoutRow :=
   { id, sec := "0", statedModule := `OSRTest.Discovery.Stated,
     proofsModule := `OSRTest.Discovery.Proofs, ruleDecl := `OSRTest.Discovery.Fix ++ decl,
     theorems := [] }
 
 /-- Discovery of `r` fails with a message containing `needle`. -/
-unsafe def mustFail (r : Row) (needle : String) : MetaM Unit := do
+unsafe def mustFail (r : LayoutRow) (needle : String) : MetaM Unit := do
   let msg? ← try
       let _ ← discoverRow r
       pure none
@@ -46,7 +46,7 @@ unsafe def tests : MetaM Unit := do
   -- Accepted: a proof and a documented counterexample.
   let d ← discoverRow (row "test.good" `good)
   unless d.found.size == 1 && (d.find? .holdsX false .real).isSome do
-    throwError "test.good: expected one HoldsX proof, found {repr d.found}"
+    throwError "test.good: expected one HoldsForIntegerExponentsWithHeads proof, found {repr d.found}"
   let d ← discoverRow { row "test.good" `good with proofsModule := `OSRTest.Discovery.Proofs2 }
   unless d.found.size == 1 do
     throwError "test.good: a proof in an imported proofs module of the section was not accepted"
@@ -58,7 +58,7 @@ unsafe def tests : MetaM Unit := do
   | none => throwError "test.bad: counterexample not found"
   -- What is left out over ℝ: no interval, or an interval.
   unless (← discoverRow (row "test.off_cut_thin" `offCutThin)).offCutThin do
-    throwError "test.off_cut_thin: offCutThin_offCutThin_real not found"
+    throwError "test.off_cut_thin: offCutThin_branch_cuts_thin_real not found"
   let d ← discoverRow (row "test.off_cut_half" `offCutHalf)
   unless d.found.size == 1 && !d.offCutThin do
     throwError "test.off_cut_half: expected one proof on part of the domain"
@@ -73,24 +73,24 @@ unsafe def tests : MetaM Unit := do
   mustFail { row "test.bad" `bad with noCommonDomain := [.real] } "does not exist"
   mustFail { row "test.good" `good with noCommonDomain := [.real] } "never both have a value"
   mustFail (row "test.off_cut_half_wrong" `offCutHalfWrong) "expected exactly"
-  mustFail (row "test.off_cut_unproved" `offCutUnproved) "needs a HoldsFX proof"
+  mustFail (row "test.off_cut_unproved" `offCutUnproved) "needs a HoldsForAllExponentsWithHeads proof"
   mustFail (row "test.wrong_type" `wrongType) "expected exactly"
   mustFail (row "test.wrong_module" `wrongModule) "is declared in OSRTest.Discovery.Elsewhere"
   mustFail (row "test.no_doc" `noDoc) "has no docstring"
   mustFail (row "test.empty_doc" `emptyDoc) "has no docstring"
-  mustFail (row "test.vacuous" `vacuous) "not v1"
+  mustFail (row "test.vacuous" `vacuous) "expected exactly"
   mustFail (row "test.excluded" `excluded) "not v1"
   mustFail { row "test.good" `good with noInstance := [.real] } "no instance"
   mustFail (row "test.own_head" `ownHead) "is not a declaration of OSR/Heads"
   mustFail (row "test.other_id" `good) "has the identifier test.good"
-  mustFail { row "test.good" `good with theorems := [`OSRTest.Discovery.Fix.good_v3_real] }
+  mustFail { row "test.good" `good with theorems := [`OSRTest.Discovery.Fix.good_holds_rational] }
     "not a proof name"
 
 #eval tests
 
 /-- The exponents inside binders that need not be integers, for a rule with this integrand and these conditions. -/
-def exponents (body : OSR.Expr) (conditions : List OSR.Cond) : List OSR.Expr :=
-  otherExponentsInHeads { Fix.good with body, conditions }
+def exponents (body : OSR.Expr) (conditions : List Condition) : List OSR.Expr :=
+  possiblyNonintegerExponentsInHeads { Fix.good with body, conditions }
 
 /-- `D[x ^ p, x]`. -/
 def slope (p : OSR.Expr) : OSR.Expr := .bind ⟨"calculus1", "diff"⟩ "x" (.args [.pow (.var "x") p]) .nil

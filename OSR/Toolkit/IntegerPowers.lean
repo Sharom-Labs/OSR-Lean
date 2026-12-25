@@ -29,7 +29,7 @@ theorem intCast_mul_zpow_sub_one_mul (z : ℝ) (m : ℤ) :
     rw [show m-1+1=m by omega] at h
     linear_combination -(m:ℝ)*h
 
-theorem complex_zpow_add_one_of {z : ℂ} {k : ℤ} (h : k < 0 → z ≠ 0) :
+theorem complex_zpow_add_one_of_neg_imp_ne_zero {z : ℂ} {k : ℤ} (h : k < 0 → z ≠ 0) :
     z^(k+1) = z^k*z := by
   by_cases hz : z = 0
   · have hk : 0 ≤ k := by by_contra! hn; exact h hn hz
@@ -41,13 +41,13 @@ end
 
 end OSR.Toolkit
 
-namespace OSR.Lp41ShiftedPower
+namespace OSR.Toolkit
 
 section
 open Filter Topology
 variable {K : Type*} [NontriviallyNormedField K]
 
-theorem next (a : K) (j : ℤ) (defined : j < 0 → a ≠ 0) : a^(j+1) = a^j*a := by
+theorem zpow_succ_eq_mul (a : K) (j : ℤ) (defined : j < 0 → a ≠ 0) : a^(j+1) = a^j*a := by
   by_cases ha : a=0
   · have hj : 0≤j := by by_contra! h; exact defined h ha
     lift j to ℕ using hj with k
@@ -57,7 +57,7 @@ theorem next (a : K) (j : ℤ) (defined : j < 0 → a ≠ 0) : a^(j+1) = a^j*a :
 
 end
 
-end OSR.Lp41ShiftedPower
+end OSR.Toolkit
 
 namespace OSR.Toolkit
 
@@ -107,20 +107,20 @@ open Lean.Parser.Tactic
 variable {K : Type} [NontriviallyNormedField K]
 
 theorem zpow_add_two_of_defined (v:K) (m:ℤ) (h:m<0 → v≠0) : v^(m+2) = v^m*v^2 := by
-  rw [show m+2=(m+1)+1 by omega, Lp41ShiftedPower.next _ _ (fun hh=>h (by omega)), Lp41ShiftedPower.next _ _ h]
+  rw [show m+2=(m+1)+1 by omega, zpow_succ_eq_mul _ _ (fun hh=>h (by omega)), zpow_succ_eq_mul _ _ h]
   ring
 
 theorem zpow_eq_zpow_add_neg_two_mul (v:K) (m:ℤ) (h : 2 ≤ m) : v^m = v^(m+ -2)*v^2 := by
   simpa only [show (m+ -2)+2=m by omega] using (zpow_add_two_of_defined v (m+ -2) (fun hn=> by omega))
 
 theorem zpow_eq_zpow_add_neg_one_mul (v:K) (m:ℤ) (h : 0 < m) : v^m = v^(m+ -1)*v := by
-  simpa only [show (m+ -1)+1=m by omega] using (Lp41ShiftedPower.next v (m+ -1) (fun hn=>by omega))
+  simpa only [show (m+ -1)+1=m by omega] using (zpow_succ_eq_mul v (m+ -1) (fun hn=>by omega))
 
 end
 
 section
 open OSR Filter Topology
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜}
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜}
 
 /-- On the intersection of the two power domains, including zero. -/
 theorem zpow_add_of_defined (x : 𝕜) (m n : ℤ) (hm : m < 0 → x ≠ 0) (hn : n < 0 → x ≠ 0) :
@@ -142,7 +142,7 @@ theorem real_zpow_add_natCast (A : ℝ) (j : ℤ) (n : ℕ) (h : 0 ≤ j) :
   rw [show ((j : ℤ) + n) = ((j + n : ℕ) : ℤ) by push_cast; ring, zpow_natCast, zpow_natCast,
     pow_add]
 
-theorem real_zpow_add_one_of {x : ℝ} {m : ℤ} (h : m < 0 → x ≠ 0) :
+theorem real_zpow_add_one_of_neg_imp_ne_zero {x : ℝ} {m : ℤ} (h : m < 0 → x ≠ 0) :
     x ^ (m + 1) = x ^ m * x := by
   by_cases hx : x = 0
   · have hm : 0 ≤ m := by by_contra! hn; exact h hn hx
@@ -151,7 +151,7 @@ theorem real_zpow_add_one_of {x : ℝ} {m : ℤ} (h : m < 0 → x ≠ 0) :
   · exact zpow_add_one₀ hx m
 
 /-- Polynomial identity obtained by differentiating the candidate result. -/
-theorem rubi1134r15_coefficient {K : Type} [CommRing K]
+theorem conjugate_linear_powers_reduction_identity {K : Type} [CommRing K]
     (a1 a2 b1 b2 c d m k p x : K)
     (hcross : a2 * b1 + a1 * b2 = 0)
     (hcoef : a1 * a2 * d * (m + 1) -
@@ -188,7 +188,7 @@ theorem zpow_add_natCast_of_nonneg {𝕜 : Type} [Field 𝕜] (A : 𝕜) (j : �
   rw [show ((j : ℤ) + n) = ((j + n : ℕ) : ℤ) by push_cast; ring, zpow_natCast, zpow_natCast,
     _root_.pow_add]
 
-theorem zpow_add_natCast_of {K : Type} [Field K] (X : K) (j : ℤ) (n : ℕ) (h : X ≠ 0 ∨ 0 ≤ j) :
+theorem zpow_add_natCast_of_ne_zero_or_nonneg {K : Type} [Field K] (X : K) (j : ℤ) (n : ℕ) (h : X ≠ 0 ∨ 0 ≤ j) :
     X ^ (j + n) = X ^ j * X ^ n := by
   rcases h with h | h
   · rw [zpow_add₀ h, zpow_natCast]
@@ -224,12 +224,12 @@ theorem hasDerivAt_const_mul_zpow {c t : ℝ} (n : ℤ) (dn : n<0 → t≠0) :
     HasDerivAt (fun z => c*z^n) (c*((n:ℝ)*t^(n-1))) t :=
   (hasDerivAt_zpow n t (by by_cases ne:t=0; exact Or.inr (by by_contra! h; exact dn h ne); exact Or.inl ne)).const_mul c
 
-theorem hasDerivAt_affine_comp_zpow {f : ℝ → ℝ} {D t : ℝ} (a b : ℝ) (p : ℤ) (hp : 0 < p)
+theorem hasDerivAt_zpow_of_affine_comp {f : ℝ → ℝ} {D t : ℝ} (a b : ℝ) (p : ℤ) (hp : 0 < p)
     (df : HasDerivAt f D t) :
     HasDerivAt (fun w => (a+b*f w)^p) (((p:ℝ)*(a+b*f t)^(p-1))*(b*D)) t :=
   (hasDerivAt_zpow p _ (Or.inr (by omega))).comp t ((df.const_mul b).const_add a)
 
-theorem zpow_add_natCast_of_divisionRing {K : Type} [DivisionRing K] (X : K) (j : ℤ) (n : ℕ) (h : X ≠ 0 ∨ 0 ≤ j) :
+theorem zpow_add_natCast_of_division_ring {K : Type} [DivisionRing K] (X : K) (j : ℤ) (n : ℕ) (h : X ≠ 0 ∨ 0 ≤ j) :
     X ^ (j + n) = X ^ j * X ^ n := by
   rcases h with h | h
   · rw [zpow_add₀ h, zpow_natCast]
@@ -243,7 +243,7 @@ section
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 open OSR Filter Topology
 
-theorem zpow_two_mul_eq_sq (x : 𝕜) (n : ℤ) : x^(2*n) = (x^n)^2 := by
+theorem zpow_two_mul_eq_zpow_sq (x : 𝕜) (n : ℤ) : x^(2*n) = (x^n)^2 := by
   rw [mul_comm, zpow_mul]
   exact zpow_natCast _ _
 

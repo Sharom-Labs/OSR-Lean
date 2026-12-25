@@ -25,20 +25,20 @@ open Filter Topology
 
 variable {𝕜 : Type} [RCLike 𝕜]
 
-def definedNearMeaning : Meaning 𝕜 :=
+def definedNearMeaning : HeadMeaning 𝕜 :=
   .predicate fun fs _ => match fs with
     | [u, g] => ∀ t, (∀ᶠ v in 𝓝 t, g.dom v ∧ u.dom (g.val v)) → ∀ᶠ y in 𝓝 (g.val t), u.dom y
     | _ => False
 
-noncomputable def definedNear : HeadSem :=
+noncomputable def definedNear : HeadSemantics :=
   { sym := ⟨"osr1", "defined_near"⟩, real := some definedNearMeaning, complex := some definedNearMeaning }
 
-def openDomainMeaning : Meaning 𝕜 :=
+def openDomainMeaning : HeadMeaning 𝕜 :=
   .predicate fun fs _ => match fs with
     | [u] => ∀ t, u.dom t → ∀ᶠ y in 𝓝 t, u.dom y
     | _ => False
 
-noncomputable def openDomain : HeadSem :=
+noncomputable def openDomain : HeadSemantics :=
   { sym := ⟨"osr1", "open_domain"⟩, real := some openDomainMeaning, complex := some openDomainMeaning }
 
 end OSR.Heads

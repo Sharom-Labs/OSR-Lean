@@ -31,11 +31,11 @@ namespace OSR.Heads
 open OSR.Toolkit
 
 /-- RUBI's `PolyGamma[n, z]`. -/
-noncomputable def polyGamma : HeadSem where
+noncomputable def polyGamma : HeadSemantics where
   sym := ⟨"rubi1", "PolyGamma"⟩
   real := some (.point (fun xs => match xs with | [n, x] => realPolyGamma n x | _ => 0)
-    (fun xs => match xs with | [n, x] => x ∈ RealPolyGammaDomain n | _ => False))
+    (fun xs => match xs with | [n, x] => x ∈ realPolyGammaDomain n | _ => False))
   complex := some (.point (fun xs => match xs with | [n, z] => complexPolyGamma n z | _ => 0)
-    (fun xs => match xs with | [n, z] => z ∈ PolyGammaDomain n | _ => False))
+    (fun xs => match xs with | [n, z] => z ∈ polyGammaDomain n | _ => False))
 
 end OSR.Heads

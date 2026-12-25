@@ -15,8 +15,8 @@ namespace OSR.Toolkit
 open OSR OSR.Calculus OSR.Heads Finset
 
 /-- **A sum from `1` to a natural number**; the summand has a value at all natural numbers. -/
-theorem finiteSum_one {α : Type} [Field α] [CharZero α] {E : Ext α}
-    (hS : E.Gives finiteSum.sym finiteSumMeaning) {g : PFun α} {b : α} (M : ℕ) (hb : b = M)
+theorem finiteSum_from_one_eq_sum_range {α : Type} [Field α] [CharZero α] {E : HeadInterpretation α}
+    (hS : E.GivesMeaning finiteSum.sym finiteSumMeaning) {g : PartialFunction α} {b : α} (M : ℕ) (hb : b = M)
     {c : ℕ → α} (hg : ∀ k : ℕ, g.dom ((k : α) + 1) ∧ g.val ((k : α) + 1) = c k) :
     ((∃ v, g.dom v) ∧ E.bindDefined finiteSum.sym [g] [1, b]) ∧
       E.bind finiteSum.sym [g.val] [1, b] = ∑ k ∈ range M, c k := by
@@ -41,14 +41,14 @@ theorem finiteSum_one {α : Type} [Field α] [CharZero α] {E : Ext α}
       exact ⟨(b - 1).toNat, by rw [Finset.mem_range]; omega, by omega⟩
     · intro k _; rw [← (hg k).2]; push_cast; rfl
 
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : Interp 𝕜} {a b r s x : 𝕜}
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : FieldInterpretation 𝕜} {a b r s x : 𝕜}
 
-theorem den_scale (hr : r ≠ 0) (c : 𝕜) : r ^ 2 - 2 * r * s * c * x + s ^ 2 * x ^ 2 =
+theorem quadratic_eq_sq_mul_normalized_quadratic (hr : r ≠ 0) (c : 𝕜) : r ^ 2 - 2 * r * s * c * x + s ^ 2 * x ^ 2 =
     r ^ 2 * (1 - 2 * (s * x / r) * c + (s * x / r) ^ 2) := by
   field_simp
 
 /-- `n = 2 M + 1` and `b r^n = a s^n`, with the angles `(2 k + 1) π / n`. -/
-theorem odd_binomial (C : CosSums I) (M : ℕ) {j : ℕ} (hj : j < 2 * M + 1) (hr : r ≠ 0)
+theorem odd_binomial_mul_partial_fractions_eq (C : CosineSums I) (M : ℕ) {j : ℕ} (hj : j < 2 * M + 1) (hr : r ≠ 0)
     (h : b * r ^ (2 * M + 1) = a * s ^ (2 * M + 1)) (h0 : a + b * x ^ (2 * M + 1) ≠ 0) :
     let c : ℕ → ℤ → 𝕜 := fun k d => I.cos (d * ((2 * k + 1) * (I.pi / (2 * M + 1))))
     a ≠ 0 ∧ r + s * x ≠ 0 ∧ (∀ k, r ^ 2 - 2 * r * s * c k 1 * x + s ^ 2 * x ^ 2 ≠ 0) ∧
@@ -62,17 +62,17 @@ theorem odd_binomial (C : CosSums I) (M : ℕ) {j : ℕ} (hj : j < 2 * M + 1) (h
     field_simp
     linear_combination x ^ (2 * M + 1) * h
   rw [e] at h0 ⊢
-  obtain ⟨h1, h2, h3⟩ := odd_fractions C M hj (right_ne_zero_of_mul h0)
+  obtain ⟨h1, h2, h3⟩ := one_add_odd_pow_partial_fractions C M hj (right_ne_zero_of_mul h0)
   have hc : c = (fun k d => I.cos (d * ((2 * k + 1) * (I.pi / (2 * M + 1)))) : ℕ → ℤ → 𝕜) := rfl
   rw [← hc] at h2 h3
   clear_value c
   have e1 : r + s * x = r * (1 + s * x / r) := by field_simp
   refine ⟨left_ne_zero_of_mul h0, e1 ▸ mul_ne_zero hr h1,
-    fun k => by rw [den_scale hr]; exact mul_ne_zero (pow_ne_zero 2 hr) (h2 k), ?_⟩
+    fun k => by rw [quadratic_eq_sq_mul_normalized_quadratic hr]; exact mul_ne_zero (pow_ne_zero 2 hr) (h2 k), ?_⟩
   have e2 : ∀ k, (r * c k j - s * c k (j + 1) * x) *
       (r ^ 2 - 2 * r * s * c k 1 * x + s ^ 2 * x ^ 2)⁻¹ = r⁻¹ * ((c k j - s * x / r * c k (j + 1)) *
         (1 - 2 * (s * x / r) * c k 1 + (s * x / r) ^ 2)⁻¹) := fun k => by
-    rw [den_scale hr, mul_inv, show r * c k j - s * c k (j + 1) * x =
+    rw [quadratic_eq_sq_mul_normalized_quadratic hr, mul_inv, show r * c k j - s * c k (j + 1) * x =
       r * (c k j - s * x / r * c k (j + 1)) by field_simp]
     generalize (1 - 2 * (s * x / r) * c k 1 + (s * x / r) ^ 2)⁻¹ = D
     field_simp
@@ -85,10 +85,10 @@ theorem odd_binomial (C : CosSums I) (M : ℕ) {j : ℕ} (hj : j < 2 * M + 1) (h
 
 /-- `n = 2 (2 M + 1)` and `b r^n = σ a s^n`; for `σ = 1` the angles are `(2 k + 1) π / n` and
 `ε = -1`, for `σ = -1` they are `2 (k + 1) π / n` and `ε = 1`. -/
-theorem even_binomial (M : ℕ) {l : ℕ} (hl : l < 2 * M + 1) {σ ε : 𝕜} (hε : ε ^ 2 = 1)
+theorem twice_odd_binomial_mul_partial_fractions_eq (M : ℕ) {l : ℕ} (hl : l < 2 * M + 1) {σ ε : 𝕜} (hε : ε ^ 2 = 1)
     (hσ : σ = -ε) (hr : r ≠ 0) (h : b * r ^ (2 * (2 * M + 1)) = σ * a * s ^ (2 * (2 * M + 1)))
     (h0 : a + b * x ^ (2 * (2 * M + 1)) ≠ 0) (c : ℕ → ℤ → 𝕜)
-    (hc : ∀ k, Cosines (c k) (2 * (2 * M + 1)) σ)
+    (hc : ∀ k, CosineOfMultiplesTable (c k) (2 * (2 * M + 1)) σ)
     (hs : ∀ d : ℤ, d ≠ 0 → |d| < 2 * M + 1 → 2 * ∑ k ∈ range M, c k (2 * d) = -ε ^ d) :
     a ≠ 0 ∧ r ^ 2 - ε * s ^ 2 * x ^ 2 ≠ 0 ∧
       (∀ k, r ^ 2 - 2 * r * s * c k 1 * x + s ^ 2 * x ^ 2 ≠ 0 ∧
@@ -106,12 +106,12 @@ theorem even_binomial (M : ℕ) {l : ℕ} (hl : l < 2 * M + 1) {σ ε : 𝕜} (h
     field_simp
     linear_combination x ^ (2 * (2 * M + 1)) * h
   rw [e] at h0 ⊢
-  obtain ⟨h1, h2, h3⟩ := even_fractions M hl hε hσ (right_ne_zero_of_mul h0) c hc hs
+  obtain ⟨h1, h2, h3⟩ := one_add_twice_odd_pow_partial_fractions M hl hε hσ (right_ne_zero_of_mul h0) c hc hs
   have e1 : r ^ 2 - ε * s ^ 2 * x ^ 2 = r ^ 2 * (1 - ε * (s * x / r) ^ 2) := by field_simp
   have p1 : ∀ k, r ^ 2 + 2 * r * s * c k 1 * x + s ^ 2 * x ^ 2 =
       r ^ 2 * (1 + 2 * (s * x / r) * c k 1 + (s * x / r) ^ 2) := fun k => by field_simp
   refine ⟨left_ne_zero_of_mul h0, e1 ▸ mul_ne_zero (pow_ne_zero 2 hr) h1, fun k =>
-    ⟨by rw [den_scale hr]; exact mul_ne_zero (pow_ne_zero 2 hr) (h2 k).1,
+    ⟨by rw [quadratic_eq_sq_mul_normalized_quadratic hr]; exact mul_ne_zero (pow_ne_zero 2 hr) (h2 k).1,
       by rw [p1]; exact mul_ne_zero (pow_ne_zero 2 hr) (h2 k).2⟩, ?_⟩
   have e2 : ∀ k, (r * c k (2 * l) - s * c k (2 * l + 1) * x) *
         (r ^ 2 - 2 * r * s * c k 1 * x + s ^ 2 * x ^ 2)⁻¹ +
@@ -121,7 +121,7 @@ theorem even_binomial (M : ℕ) {l : ℕ} (hl : l < 2 * M + 1) {σ ε : 𝕜} (h
           (1 - 2 * (s * x / r) * c k 1 + (s * x / r) ^ 2)⁻¹ +
         (c k (2 * l) + s * x / r * c k (2 * l + 1)) *
           (1 + 2 * (s * x / r) * c k 1 + (s * x / r) ^ 2)⁻¹) := fun k => by
-    rw [den_scale hr, p1, mul_inv, mul_inv]
+    rw [quadratic_eq_sq_mul_normalized_quadratic hr, p1, mul_inv, mul_inv]
     generalize (1 - 2 * (s * x / r) * c k 1 + (s * x / r) ^ 2)⁻¹ = D1
     generalize (1 + 2 * (s * x / r) * c k 1 + (s * x / r) ^ 2)⁻¹ = D2
     field_simp
@@ -133,8 +133,8 @@ theorem even_binomial (M : ℕ) {l : ℕ} (hl : l < 2 * M + 1) {σ ε : 𝕜} (h
   generalize (1 - ε * (s * x / r) ^ 2)⁻¹ = D1
   field_simp
 
-/-- `even_binomial` with `b r^n = a s^n`. -/
-theorem even_binomial_pos (C : CosSums I) (M : ℕ) {l : ℕ} (hl : l < 2 * M + 1) (hr : r ≠ 0)
+/-- `twice_odd_binomial_mul_partial_fractions_eq` with `b r^n = a s^n`. -/
+theorem twice_odd_binomial_mul_partial_fractions_eq_pos (C : CosineSums I) (M : ℕ) {l : ℕ} (hl : l < 2 * M + 1) (hr : r ≠ 0)
     (h : b * r ^ (2 * (2 * M + 1)) = a * s ^ (2 * (2 * M + 1)))
     (h0 : a + b * x ^ (2 * (2 * M + 1)) ≠ 0) :
     let c : ℕ → ℤ → 𝕜 := fun k d => I.cos (d * ((2 * k + 1) * (I.pi / (2 * (2 * M + 1)))))
@@ -150,9 +150,9 @@ theorem even_binomial_pos (C : CosSums I) (M : ℕ) {l : ℕ} (hl : l < 2 * M + 
         a * (2 * M + 1) * (s * x) ^ (2 * l) := by
   intro c
   have hN : (2 * (M : 𝕜) + 1) ≠ 0 := by exact_mod_cast (2 * M).succ_ne_zero
-  have := even_binomial (b := b) (x := x) (s := s) (a := a) M hl (σ := 1) (ε := -1) (by norm_num)
+  have := twice_odd_binomial_mul_partial_fractions_eq (b := b) (x := x) (s := s) (a := a) M hl (σ := 1) (ε := -1) (by norm_num)
     (by norm_num) hr (by rw [one_mul]; exact h) h0 c (fun k => by
-      have := C.cosines ((2 * k + 1) * (I.pi / (2 * (2 * M + 1)))) (2 * (2 * M + 1)) (2 * k + 1)
+      have := C.cosineOfMultiplesTable ((2 * k + 1) * (I.pi / (2 * (2 * M + 1)))) (2 * (2 * M + 1)) (2 * k + 1)
         (by push_cast; field_simp)
       rwa [Odd.neg_one_zpow ⟨k, rfl⟩, neg_neg] at this)
     (fun d hd h => by
@@ -162,8 +162,8 @@ theorem even_binomial_pos (C : CosSums I) (M : ℕ) {l : ℕ} (hl : l < 2 * M + 
       field_simp)
   simpa only [neg_mul, one_mul, sub_neg_eq_add] using this
 
-/-- `even_binomial` with `b r^n = -a s^n`. -/
-theorem even_binomial_neg (C : CosSums I) (M : ℕ) {l : ℕ} (hl : l < 2 * M + 1) (hr : r ≠ 0)
+/-- `twice_odd_binomial_mul_partial_fractions_eq` with `b r^n = -a s^n`. -/
+theorem twice_odd_binomial_mul_partial_fractions_eq_neg (C : CosineSums I) (M : ℕ) {l : ℕ} (hl : l < 2 * M + 1) (hr : r ≠ 0)
     (h : b * r ^ (2 * (2 * M + 1)) = -a * s ^ (2 * (2 * M + 1)))
     (h0 : a + b * x ^ (2 * (2 * M + 1)) ≠ 0) :
     let c : ℕ → ℤ → 𝕜 := fun k d => I.cos (d * ((2 * (k + 1)) * (I.pi / (2 * (2 * M + 1)))))
@@ -179,9 +179,9 @@ theorem even_binomial_neg (C : CosSums I) (M : ℕ) {l : ℕ} (hl : l < 2 * M + 
         a * (2 * M + 1) * (s * x) ^ (2 * l) := by
   intro c
   have hN : (2 * (M : 𝕜) + 1) ≠ 0 := by exact_mod_cast (2 * M).succ_ne_zero
-  have := even_binomial (b := b) (x := x) (s := s) (a := a) M hl (σ := -1) (ε := 1) (one_pow 2)
+  have := twice_odd_binomial_mul_partial_fractions_eq (b := b) (x := x) (s := s) (a := a) M hl (σ := -1) (ε := 1) (one_pow 2)
     rfl hr (by rw [neg_one_mul]; exact h) h0 c (fun k => by
-      have := C.cosines ((2 * (k + 1)) * (I.pi / (2 * (2 * M + 1)))) (2 * (2 * M + 1)) (2 * (k + 1))
+      have := C.cosineOfMultiplesTable ((2 * (k + 1)) * (I.pi / (2 * (2 * M + 1)))) (2 * (2 * M + 1)) (2 * (k + 1))
         (by push_cast; field_simp)
       rwa [Even.neg_one_zpow ⟨k + 1, by ring⟩] at this)
     (fun d hd h => by

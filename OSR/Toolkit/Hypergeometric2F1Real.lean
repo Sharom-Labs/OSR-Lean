@@ -11,37 +11,37 @@ import OSR.Toolkit.Hypergeometric2F1Calc
 /-! # `₂F₁` in RUBI's results over ℝ
 
 RUBI's rules for `∫ u^m v^p w^q` with a relation between the exponents have results
-`y · B^(-p) · ₂F₁(-p, b; b + 1; 1 - B)` with a quotient `B` of the bases (`hyp2F1_base`), or
-`y · ₂F₁(-p, b; b + 1; z)` for an integer `p` (`hyp2F1_int`). -/
+`y · B^(-p) · ₂F₁(-p, b; b + 1; 1 - B)` with a quotient `B` of the bases (`hasDerivAt_mul_base_power_mul_hypergeometric2F1`), or
+`y · ₂F₁(-p, b; b + 1; z)` for an integer `p` (`hasDerivAt_mul_hypergeometric2F1_comp`). -/
 
 namespace OSR.Toolkit
 
 open OSR OSR.FractionalPower Filter Topology
 
-theorem pow_realWith (E : Ext ℝ) (u p : ℝ) : (PowerExt.realWith E).pow u p = u ^ p := rfl
+theorem pow_realWithHeads (E : HeadInterpretation ℝ) (u p : ℝ) : (PowerExtension.realWithHeads E).pow u p = u ^ p := rfl
 
-theorem pos_of_powDefined {E : Ext ℝ} {u p : ℝ} (h : (PowerExt.realWith E).powDefined u p)
+theorem pos_of_pow_defined {E : HeadInterpretation ℝ} {u p : ℝ} (h : (PowerExtension.realWithHeads E).powDefined u p)
     (hp : ∀ k : ℤ, p ≠ k) : 0 < u := by
   rcases h with h | ⟨-, k, hk⟩
   · exact h
   · exact absurd hk (hp k)
 
-theorem powDefined_pos {E : Ext ℝ} {u p : ℝ} (h : 0 < u) :
-    (PowerExt.realWith E).powDefined u p := Or.inl h
+theorem pow_defined_pos {E : HeadInterpretation ℝ} {u p : ℝ} (h : 0 < u) :
+    (PowerExtension.realWithHeads E).powDefined u p := Or.inl h
 
 /-- A base with a negative integer exponent is not zero. -/
-theorem ne_of_powInt {E : Ext ℝ} {u p : ℝ} {k : ℤ} {Q : Prop} (hp : p = k) (hk : k < 0)
-    (h : (∃ n : ℤ, p = n ∧ (n < 0 → Q)) ∨ (PowerExt.realWith E).powDefined u p)
+theorem ne_zero_of_pow_neg_int_defined {E : HeadInterpretation ℝ} {u p : ℝ} {k : ℤ} {Q : Prop} (hp : p = k) (hk : k < 0)
+    (h : (∃ n : ℤ, p = n ∧ (n < 0 → Q)) ∨ (PowerExtension.realWithHeads E).powDefined u p)
     (hQ : Q → u ≠ 0) : u ≠ 0 := by
   rcases h with ⟨n, hn, h⟩ | h
   · have : n = k := by exact_mod_cast hn.symm.trans hp
     exact hQ (h (this ▸ hk))
-  · exact (PowerCalc.realWith E).ne_zero _ _ h
+  · exact (PowerDerivativeLaws.realWithHeads E).ne_zero _ _ h
 
-theorem nonposInt_neg {p : ℝ} (hp : ∀ k : ℤ, p ≠ k) : ¬NonposInt p :=
-  Hyp2F1Calc.not_nonposInt_of hp
+theorem not_isNonpositiveInteger_of_not_int {p : ℝ} (hp : ∀ k : ℤ, p ≠ k) : ¬IsNonpositiveInteger p :=
+  Hypergeometric2F1DerivativeLaws.not_isNonpositiveInteger_of_ne_intCast hp
 
-theorem not_nonposInt_pos {p : ℝ} (hp : 0 < p) : ¬NonposInt p := by
+theorem not_isNonpositiveInteger_of_pos {p : ℝ} (hp : 0 < p) : ¬IsNonpositiveInteger p := by
   rintro ⟨n, hn⟩
   have : (0 : ℝ) ≤ n := n.cast_nonneg
   linarith
@@ -55,7 +55,7 @@ section
 variable {b c p R t y' z' : ℝ} {y z B : ℝ → ℝ}
 
 /-- The general step: `y' = b R` and `y z' = R z`. -/
-theorem hyp2F1_int (hb : ¬NonposInt b) (hc : c = b + 1) (hz1 : z t < 1)
+theorem hasDerivAt_mul_hypergeometric2F1_comp (hb : ¬IsNonpositiveInteger b) (hc : c = b + 1) (hz1 : z t < 1)
     (hy : HasDerivAt y (b * R) t) (hz : HasDerivAt z z' t) (e : y t * z' = R * z t) :
     HasDerivAt (fun v => y v * realHypergeometric2F1 (-p) b c (z v))
       (b * R * (1 - z t) ^ p) t := by
@@ -66,7 +66,7 @@ theorem hyp2F1_int (hb : ¬NonposInt b) (hc : c = b + 1) (hz1 : z t < 1)
   linear_combination F' * e + R * h2
 
 /-- The step for a result with the factor `B^(-p)`, `B = 1 - z`. -/
-theorem hyp2F1_base (hb : ¬NonposInt b) (hc : c = b + 1) (hz : ∀ᶠ v in 𝓝 t, z v = 1 - B v)
+theorem hasDerivAt_mul_base_power_mul_hypergeometric2F1 (hb : ¬IsNonpositiveInteger b) (hc : c = b + 1) (hz : ∀ᶠ v in 𝓝 t, z v = 1 - B v)
     (h0 : 0 < B t) (hB : HasDerivAt B z' t) (hy : HasDerivAt y (b * R + p * (z' / B t) * y t) t)
     (e : y t * -z' = R * (1 - B t)) :
     HasDerivAt (fun v => y v * (B v ^ p)⁻¹ * realHypergeometric2F1 (-p) b c (z v)) (b * R) t := by
@@ -77,49 +77,49 @@ theorem hyp2F1_base (hb : ¬NonposInt b) (hc : c = b + 1) (hz : ∀ᶠ v in 𝓝
     ring
   have h3 : HasDerivAt z (-z') t :=
     (hB.const_sub 1).congr_of_eventuallyEq hz
-  refine (hyp2F1_int (p := p) hb hc (by rw [hz.self_of_nhds]; linarith) h2 h3
+  refine (hasDerivAt_mul_hypergeometric2F1_comp (p := p) hb hc (by rw [hz.self_of_nhds]; linarith) h2 h3
     (by rw [hz.self_of_nhds]; linear_combination (B t ^ p)⁻¹ * e)).congr_deriv ?_
   rw [hz.self_of_nhds, sub_sub_cancel]
   field_simp
 
-theorem hyp2F1_symm (a b : ℝ) {c z : ℝ} (h : c = b + 1) :
+theorem realHypergeometric2F1_symm (a b : ℝ) {c z : ℝ} (h : c = b + 1) :
     realHypergeometric2F1 b a c z = realHypergeometric2F1 a b c z := by
   unfold realHypergeometric2F1
   rw [hypergeometric2F1_symm _ (.inr (by rw [h]; push_cast; rfl))]
 
-theorem hyp2F1_dom {a z : ℝ} (hb : ¬NonposInt b) (hc : c = b + 1) (h : z < 1) :
+theorem hypergeometric2F1Domain_of_lt_one {a z : ℝ} (hb : ¬IsNonpositiveInteger b) (hc : c = b + 1) (h : z < 1) :
     Hypergeometric2F1Domain (· < 1) a b c z := .inl ⟨hc, hb, .inl h⟩
 
-/-- `hyp2F1_int` with the first two parameters exchanged. -/
-theorem hyp2F1_int_symm (hb : ¬NonposInt b) (hc : c = b + 1) (hz1 : z t < 1)
+/-- `hasDerivAt_mul_hypergeometric2F1_comp` with the first two parameters exchanged. -/
+theorem hasDerivAt_mul_hypergeometric2F1_comp_symm (hb : ¬IsNonpositiveInteger b) (hc : c = b + 1) (hz1 : z t < 1)
     (hy : HasDerivAt y (b * R) t) (hz : HasDerivAt z z' t) (e : y t * z' = R * z t) :
     HasDerivAt (fun v => y v * realHypergeometric2F1 b (-p) c (z v))
       (b * R * (1 - z t) ^ p) t := by
-  simp only [hyp2F1_symm (-p) b hc]
-  exact hyp2F1_int hb hc hz1 hy hz e
+  simp only [realHypergeometric2F1_symm (-p) b hc]
+  exact hasDerivAt_mul_hypergeometric2F1_comp hb hc hz1 hy hz e
 
-/-- `hyp2F1_base` with the first two parameters exchanged. -/
-theorem hyp2F1_base_symm (hb : ¬NonposInt b) (hc : c = b + 1)
+/-- `hasDerivAt_mul_base_power_mul_hypergeometric2F1` with the first two parameters exchanged. -/
+theorem hasDerivAt_mul_base_power_mul_hypergeometric2F1_symm (hb : ¬IsNonpositiveInteger b) (hc : c = b + 1)
     (hz : ∀ᶠ v in 𝓝 t, z v = 1 - B v) (h0 : 0 < B t) (hB : HasDerivAt B z' t)
     (hy : HasDerivAt y (b * R + p * (z' / B t) * y t) t) (e : y t * -z' = R * (1 - B t)) :
     HasDerivAt (fun v => y v * (B v ^ p)⁻¹ * realHypergeometric2F1 b (-p) c (z v)) (b * R) t := by
-  simp only [hyp2F1_symm (-p) b hc]
-  exact hyp2F1_base hb hc hz h0 hB hy e
+  simp only [realHypergeometric2F1_symm (-p) b hc]
+  exact hasDerivAt_mul_base_power_mul_hypergeometric2F1 hb hc hz h0 hB hy e
 
 end
 
-theorem affine_deriv {a b t : ℝ} : HasDerivAt (fun v => a + b * v) b t := by
+theorem hasDerivAt_const_add_mul_real {a b t : ℝ} : HasDerivAt (fun v => a + b * v) b t := by
   simpa using ((hasDerivAt_id t).const_mul b).const_add a
 
-theorem square_deriv {a b t : ℝ} : HasDerivAt (fun v => a + b * v ^ 2) (b * (2 * t)) t := by
+theorem hasDerivAt_const_add_mul_sq_real {a b t : ℝ} : HasDerivAt (fun v => a + b * v ^ 2) (b * (2 * t)) t := by
   simpa using ((hasDerivAt_pow 2 t).const_mul b).const_add a
 
-theorem quadratic_deriv {a b c t : ℝ} :
+theorem hasDerivAt_quadratic_real {a b c t : ℝ} :
     HasDerivAt (fun v => a + b * v + c * v ^ 2) (b + 2 * c * t) t :=
-  (affine_deriv.fun_add ((hasDerivAt_pow 2 t).const_mul c)).congr_deriv (by
+  (hasDerivAt_const_add_mul_real.fun_add ((hasDerivAt_pow 2 t).const_mul c)).congr_deriv (by
     norm_num; ring)
 
-theorem rpow_inv_mul {u q r : ℝ} (hu : 0 < u) (h : q = -r - 1) : u ^ q = (u ^ r)⁻¹ * u⁻¹ := by
+theorem rpow_eq_inv_rpow_mul_inv {u q r : ℝ} (hu : 0 < u) (h : q = -r - 1) : u ^ q = (u ^ r)⁻¹ * u⁻¹ := by
   rw [h, Real.rpow_sub_one hu.ne', Real.rpow_neg hu.le, div_eq_mul_inv]
 
 /-- Closes a definedness goal whose bases have known signs. -/
@@ -129,7 +129,7 @@ macro_rules
       | assumption
       | exact le_of_lt (by assumption)
       | trivial
-      | exact powDefined_pos (by first | assumption | positivity)
+      | exact pow_defined_pos (by first | assumption | positivity)
       | positivity
       | (refine ne_of_gt ?_; first | assumption | positivity)
       | (apply And.intro <;> hyp_leaf)
@@ -146,8 +146,8 @@ macro_rules
          hyp_leaf))
 
 /-- `x^n` for `n > 0`: `x (x^n)' = n x^n`, also at `x = 0` for an integer `n`. -/
-theorem monomial_deriv {E : Ext ℝ} {n t : ℝ} {Q : ℤ → Prop} (hn : 0 < n)
-    (h : (∃ k : ℤ, n = k ∧ Q k) ∨ (PowerExt.realWith E).powDefined t n) :
+theorem exists_hasDerivAt_rpow_mul_eq {E : HeadInterpretation ℝ} {n t : ℝ} {Q : ℤ → Prop} (hn : 0 < n)
+    (h : (∃ k : ℤ, n = k ∧ Q k) ∨ (PowerExtension.realWithHeads E).powDefined t n) :
     ∃ m, HasDerivAt (fun v : ℝ => v ^ n) m t ∧ t * m = n * t ^ n := by
   have key : ∀ k : ℤ, n = k → ∃ m, HasDerivAt (fun v : ℝ => v ^ n) m t ∧ t * m = n * t ^ n := by
     rintro k rfl

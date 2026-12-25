@@ -16,14 +16,14 @@ namespace OSR.Calculus
 open OSR
 
 /-- The shapes of a calculus rule. -/
-inductive Shape where
+inductive RuleShape where
   | deriv
   | limit
   | antideriv
   /-- An antiderivative whose result contains residual integrals. -/
   | antiderivRec
   /-- An antiderivative whose result contains residual integrals, some of them
-  evaluated at an expression of the bound variable (v0.1 `Subst`). -/
+  evaluated at an expression of the bound variable (v0.1 `Substitution`). -/
   | antiderivSubst
   /-- An antiderivative whose residual integrals may use the holes of earlier
   ones (core v2: RUBI's `With`/`Module` locals bound to a residual integral and
@@ -33,10 +33,10 @@ inductive Shape where
   deriving DecidableEq, Repr, Inhabited, BEq
 
 /-- A calculus rule. -/
-structure CRule where
+structure CalculusRule where
   id : String
   legacyId : Option String := none
-  shape : Shape
+  shape : RuleShape
   /-- The bound variable of the lambda. -/
   x : String
   /-- Body of the lambda in the pattern. -/
@@ -53,59 +53,59 @@ structure CRule where
   independent : List String := []
   /-- Conditions on the metavariables (antiderivative rules only).  The
   reference rewriter does not apply a conditional rule. -/
-  conditions : List Cond := []
+  conditions : List Condition := []
   /-- Residual integrals (`antiderivRec` only): a hole variable of the result
   and the integrand `H`; the hole stands for `int(λx. H)(x)`. -/
   integrals : List (String × Expr) := []
   /-- Substitutions (`antiderivSubst` only): a hole `h` listed with `g` stands
   for `int(λx. H)(g)`, an antiderivative of `H` evaluated at `g` (v0.1
-  `Subst[Int[H, x], x, g]`); a hole not listed stands for `int(λx. H)(x)`. -/
+  `Substitution[Int[H, x], x, g]`); a hole not listed stands for `int(λx. H)(x)`. -/
   substs : List (String × Expr) := []
   /-- Excluded points (antiderivative rules only): the rule claims nothing where one of these
   expressions in the bound variable is `0`.  Read by the core v2 statements only
-  (`CRule.HoldsX`, `CRule.HoldsFX`), which also demand that the excluded points are isolated. -/
+  (`CalculusRule.HoldsX`, `CalculusRule.HoldsFX`), which also demand that the excluded points are isolated. -/
   excluded : List Expr := []
   /-- Branch cuts over ℝ (antiderivative rules only): the rule claims nothing near points where one
   of these expressions in the bound variable is not positive, or undefined.  Read by
-  `CRule.HoldsFX` only, which also demands that enough is left (`CutCovers`). -/
+  `CalculusRule.HoldsFX` only, which also demands that enough is left (`BranchCutsLeaveAPoint`). -/
   offCutReal : List Expr := []
   /-- Branch cuts over ℂ: the same for points where one of these expressions is `0`, a negative real
-  number, or undefined (`CutThin`). -/
+  number, or undefined (`BranchCutsAreThin`). -/
   offCutComplex : List Expr := []
   deriving Repr, Inhabited, BEq
 
-@[no_expose] def diffSymbol : OMSymbol := ⟨"calculus1", "diff"⟩
+@[no_expose] def diffSymbol : OpenMathSymbol := ⟨"calculus1", "diff"⟩
 
-@[no_expose] def lambdaSymbol : OMSymbol := ⟨"fns1", "lambda"⟩
+@[no_expose] def lambdaSymbol : OpenMathSymbol := ⟨"fns1", "lambda"⟩
 
-@[no_expose] def limitSymbol : OMSymbol := ⟨"limit1", "limit"⟩
+@[no_expose] def limitSymbol : OpenMathSymbol := ⟨"limit1", "limit"⟩
 
-@[no_expose] def bothSidesSymbol : OMSymbol := ⟨"limit1", "both_sides"⟩
+@[no_expose] def bothSidesSymbol : OpenMathSymbol := ⟨"limit1", "both_sides"⟩
 
-@[no_expose] def intSymbol : OMSymbol := ⟨"calculus1", "int"⟩
+@[no_expose] def intSymbol : OpenMathSymbol := ⟨"calculus1", "int"⟩
 
-def CRule.symbols (r : CRule) : List OMSymbol :=
+def CalculusRule.symbols (r : CalculusRule) : List OpenMathSymbol :=
   let shape := match r.shape with
     | .deriv => [diffSymbol, lambdaSymbol]
     | .limit => [limitSymbol, bothSidesSymbol, lambdaSymbol]
     | .antideriv | .antiderivRec | .antiderivSubst | .antiderivShared =>
       [intSymbol, lambdaSymbol]
   (shape ++ r.point.symbols.filter (fun _ => r.shape == .limit) ++ r.body.symbols ++
-    r.result.symbols ++ (r.conditions.map Cond.symbols).flatten ++
+    r.result.symbols ++ (r.conditions.map Condition.symbols).flatten ++
     (r.integrals.map (·.2.symbols)).flatten ++ (r.substs.map (·.2.symbols)).flatten ++
     ((r.excluded ++ r.offCutReal ++ r.offCutComplex).map Expr.symbols).flatten).eraseDups
 
 /-- Well-formedness: the body only mentions the bound variable and
 independent metavariables, the result only variables of the body, and the
 bound variable is not a metavariable of the point. -/
-def CRule.wellFormed (r : CRule) : Bool :=
+def CalculusRule.wellFormed (r : CalculusRule) : Bool :=
   r.body.varList.all (fun n => n = r.x ∨ n ∈ r.independent) &&
     r.result.varList.all (fun n => n = r.x ∨ n ∈ r.body.varList) &&
     !(r.point.varList.contains r.x) && !(r.independent.contains r.x)
 
 /-- Conditions only constrain independent metavariables, so they never
 mention the bound variable, and only antiderivative rules have conditions. -/
-def CRule.conditionsOk (r : CRule) : Bool :=
+def CalculusRule.conditionsWellFormed (r : CalculusRule) : Bool :=
   r.conditions.all (fun c => c.vars.all (· ∈ r.independent)) &&
     (r.shape == .deriv || r.shape == .antideriv || r.shape == .antiderivRec ||
       r.shape == .antiderivShared ||
@@ -113,48 +113,48 @@ def CRule.conditionsOk (r : CRule) : Bool :=
 
 /-- Excluded points belong to antiderivative rules, and each expression mentions the bound
 variable, and otherwise independent metavariables only. -/
-def CRule.excludedOk (r : CRule) : Bool :=
+def CalculusRule.excludedPointsWellFormed (r : CalculusRule) : Bool :=
   r.excluded.isEmpty || (r.shape != .deriv && r.shape != .limit &&
     r.excluded.all fun e => e.varList.contains r.x &&
       e.varList.all (fun n => n = r.x ∨ n ∈ r.independent))
 
 /-- Branch cuts belong to antiderivative rules, and each expression mentions the bound variable,
 and otherwise independent metavariables only. -/
-def CRule.offCutOk (r : CRule) : Bool :=
+def CalculusRule.branchCutsWellFormed (r : CalculusRule) : Bool :=
   (r.offCutReal ++ r.offCutComplex).isEmpty || (r.shape != .deriv && r.shape != .limit &&
     (r.offCutReal ++ r.offCutComplex).all fun e => e.varList.contains r.x &&
       e.varList.all (fun n => n = r.x ∨ n ∈ r.independent))
 
 /-- The hole variables of the residual integrals. -/
-def CRule.holes (r : CRule) : List String := r.integrals.map (·.1)
+def CalculusRule.residualIntegralHoles (r : CalculusRule) : List String := r.integrals.map (·.1)
 
 /-- Well-formedness of a recursive antiderivative rule: distinct holes that
 are neither the bound variable nor variables of the body; the body as in
 `wellFormed`; the result mentions the bound variable, body variables and
 holes; each integrand mentions the bound variable and independent
 metavariables only.  Other rules have no integrals. -/
-def CRule.recOk (r : CRule) : Bool :=
+def CalculusRule.residualIntegralsWellFormed (r : CalculusRule) : Bool :=
   if r.shape == .antiderivShared then
-    !r.holes.isEmpty && r.holes.eraseDups.length == r.holes.length &&
-      r.holes.all (fun h => h != r.x && !r.body.varList.contains h) &&
+    !r.residualIntegralHoles.isEmpty && r.residualIntegralHoles.eraseDups.length == r.residualIntegralHoles.length &&
+      r.residualIntegralHoles.all (fun h => h != r.x && !r.body.varList.contains h) &&
       r.body.varList.all (fun n => n = r.x ∨ n ∈ r.independent) &&
       !(r.independent.contains r.x) &&
-      r.result.varList.all (fun n => n = r.x ∨ n ∈ r.body.varList ∨ n ∈ r.holes) &&
+      r.result.varList.all (fun n => n = r.x ∨ n ∈ r.body.varList ∨ n ∈ r.residualIntegralHoles) &&
       -- integrand `i` mentions the bound variable, independent metavariables
       -- and the holes of earlier integrals only
       ((List.range r.integrals.length).zip r.integrals).all (fun (i, (_, H)) =>
-        H.varList.all (fun n => n = r.x ∨ n ∈ r.independent ∨ n ∈ r.holes.take i)) &&
+        H.varList.all (fun n => n = r.x ∨ n ∈ r.independent ∨ n ∈ r.residualIntegralHoles.take i)) &&
       r.substs.isEmpty
   else if r.shape == .antiderivRec || r.shape == .antiderivSubst then
-    !r.holes.isEmpty && r.holes.eraseDups.length == r.holes.length &&
-      r.holes.all (fun h => h != r.x && !r.body.varList.contains h) &&
+    !r.residualIntegralHoles.isEmpty && r.residualIntegralHoles.eraseDups.length == r.residualIntegralHoles.length &&
+      r.residualIntegralHoles.all (fun h => h != r.x && !r.body.varList.contains h) &&
       r.body.varList.all (fun n => n = r.x ∨ n ∈ r.independent) &&
       !(r.independent.contains r.x) &&
-      r.result.varList.all (fun n => n = r.x ∨ n ∈ r.body.varList ∨ n ∈ r.holes) &&
+      r.result.varList.all (fun n => n = r.x ∨ n ∈ r.body.varList ∨ n ∈ r.residualIntegralHoles) &&
       r.integrals.all (fun (_, H) => H.varList.all (fun n => n = r.x ∨ n ∈ r.independent)) &&
       -- substitutions: listed holes, at most once each, each `g` in the bound
       -- variable and independent metavariables; only `antiderivSubst` has any
-      r.substs.all (fun (h, g) => r.holes.contains h &&
+      r.substs.all (fun (h, g) => r.residualIntegralHoles.contains h &&
         g.varList.all (fun n => n = r.x ∨ n ∈ r.independent)) &&
       (r.substs.map (·.1)).eraseDups.length == r.substs.length &&
       (r.shape == .antiderivSubst) == !r.substs.isEmpty
@@ -162,68 +162,68 @@ def CRule.recOk (r : CRule) : Bool :=
 
 /-- The rule needs no core v2 statement: no core v2 constructor in its body, point, result,
 conditions and residual integrands, no shared integrals, and no excluded points or branch cuts. -/
-def CRule.isV1 (r : CRule) : Bool :=
+def CalculusRule.isV1 (r : CalculusRule) : Bool :=
   r.body.isV1 && r.point.isV1 && r.result.isV1 &&
     r.integrals.all (·.2.isV1) && r.substs.all (·.2.isV1) &&
-    r.conditions.all Cond.isV1 && r.shape != .antiderivShared &&
+    r.conditions.all Condition.isV1 && r.shape != .antiderivShared &&
     r.excluded.isEmpty && r.offCutReal.isEmpty && r.offCutComplex.isEmpty
 
 /-- The head symbols a rule uses (heads, binder heads and predicate heads). -/
-def CRule.headSymbols (r : CRule) : List OMSymbol :=
+def CalculusRule.headSymbols (r : CalculusRule) : List OpenMathSymbol :=
   (r.body.headSymbols ++ r.point.headSymbols ++ r.result.headSymbols ++
     (r.integrals.flatMap (·.2.headSymbols)) ++ (r.substs.flatMap (·.2.headSymbols)) ++
-    (r.conditions.flatMap Cond.headSymbols) ++
+    (r.conditions.flatMap Condition.headSymbols) ++
     ((r.excluded ++ r.offCutReal ++ r.offCutComplex).flatMap Expr.headSymbols)).eraseDups
 
-abbrev Helpers.x : Expr := .var "x"
+abbrev variableX : Expr := .var "x"
 
-open OSR.Calculus.Helpers
+open OSR.Calculus
 
-abbrev Helpers.sin (e : Expr) : Expr := .app1 .sin e
+abbrev sineExpression (e : Expr) : Expr := .app1 .sin e
 
-abbrev Helpers.cos (e : Expr) : Expr := .app1 .cos e
+abbrev cosineExpression (e : Expr) : Expr := .app1 .cos e
 
-abbrev Helpers.tan (e : Expr) : Expr := .app1 .tan e
+abbrev tangentExpression (e : Expr) : Expr := .app1 .tan e
 
-abbrev Helpers.exp (e : Expr) : Expr := .app1 .exp e
+abbrev exponentialExpression (e : Expr) : Expr := .app1 .exp e
 
-abbrev Helpers.ln (e : Expr) : Expr := .app1 .ln e
+abbrev logarithmExpression (e : Expr) : Expr := .app1 .ln e
 
-abbrev Helpers.arctan (e : Expr) : Expr := .app1 .arctan e
+abbrev arctangentExpression (e : Expr) : Expr := .app1 .arctan e
 
-abbrev Helpers.f1 (o : Op1) (e : Expr) : Expr := .app1 o e
+abbrev unaryExpression (o : UnaryOperation) (e : Expr) : Expr := .app1 o e
 
-abbrev Helpers.root2 (e : Expr) : Expr := .app2 .root e (.int 2)
+abbrev squareRootExpression (e : Expr) : Expr := .app2 .root e (.int 2)
 
-abbrev Helpers.mone : Expr := .int (-1)
+abbrev integerNegativeOne : Expr := .int (-1)
 
-abbrev Helpers.add (a b : Expr) : Expr := .app2 .add a b
+abbrev sumExpression (a b : Expr) : Expr := .app2 .add a b
 
-abbrev Helpers.sub (a b : Expr) : Expr := .app2 .sub a b
+abbrev differenceExpression (a b : Expr) : Expr := .app2 .sub a b
 
-abbrev Helpers.mul (a b : Expr) : Expr := .app2 .mul a b
+abbrev productExpression (a b : Expr) : Expr := .app2 .mul a b
 
-abbrev Helpers.div (a b : Expr) : Expr := .app2 .div a b
+abbrev quotientExpression (a b : Expr) : Expr := .app2 .div a b
 
-abbrev Helpers.sq (e : Expr) : Expr := .pow e (.int 2)
+abbrev squareExpression (e : Expr) : Expr := .pow e (.int 2)
 
-abbrev Helpers.one : Expr := .int 1
+abbrev integerOne : Expr := .int 1
 
-def Helpers.repo : String := "OpenSymbolicRules/Calculus"
+def calculusRulesRepository : String := "OpenSymbolicRules/Calculus"
 
-def Helpers.rev : String := "eb9eb87aa7ffcd6dd7da055fa6b6d87f35f840da"
+def calculusRulesRevision : String := "eb9eb87aa7ffcd6dd7da055fa6b6d87f35f840da"
 
-def Helpers.migrated (legacy : String) : Provenance :=
+def provenanceFromCalculusRulesAndRubi (legacy : String) : Provenance :=
   { method := .derived,
-    sources := [{ name := repo, locator := legacy, revision := some rev, license := some "MIT" }] }
+    sources := [{ name := calculusRulesRepository, locator := legacy, revision := some calculusRulesRevision, license := some "MIT" }] }
 
 /-- A calculus rule with its proofs. -/
-structure CEntry where
-  rule : CRule
+structure CalculusCatalogEntry where
+  rule : CalculusRule
   ruleDecl : Lean.Name
   proofs : List (Domain × Lean.Name)
   unproved : List Domain := []
-  /-- Theorems refuting `CRule.Holds rule d`, per domain. -/
+  /-- Theorems refuting `CalculusRule.Holds rule d`, per domain. -/
   counterexamples : List (Domain × Lean.Name) := []
   findings : List String := []
   deriving Repr, Inhabited

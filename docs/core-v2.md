@@ -27,33 +27,33 @@ every interpretation giving those symbols their registered meaning.
 | `Cond.pred s x bodies args` | core | a predicate head (`PolyQ[P, x]`, functional `EqQ`, compound `FreeQ`) |
 | `Cond.nrat a` | core | `Not[RationalQ[a]]`, read on values like the existing `nint` |
 | `Cond.defined a` | core | `a` has a value; nothing is said about which |
-| `CRule.excluded`, `CRule.offCutReal`, `CRule.offCutComplex` | core | points the rule leaves out: isolated zeros, and branch cuts |
-| `Interp.ext : Ext α` | core | the open part of an interpretation (one field, default "nothing interpreted") |
-| `HeadSem`, `Meaning` | core | the type of a head's meaning (value and domain per domain, or a predicate) |
+| `CalculusRule.excluded`, `CalculusRule.offCutReal`, `CalculusRule.offCutComplex` | core | points the rule leaves out: isolated zeros, and branch cuts |
+| `FieldInterpretation.ext : Ext α` | core | the open part of an interpretation (one field, default "nothing interpreted") |
+| `HeadSemantics`, `Meaning` | core | the type of a head's meaning (value and domain per domain, or a predicate) |
 | `OSR/Heads/<Name>.lean` | one per head | the meaning of one head, importing only the Mathlib it needs |
-| `CRule.HoldsX`, `CRule.HoldsFX` | core | the v2 statement: `Supported hs ∧ ∀ E, E.Admits hs → <the v1 shape statement under Interp.withExt E>` (and the same with `fractional_powers/1`) |
+| `CalculusRule.HoldsForIntegerExponentsWithHeads`, `CalculusRule.HoldsForAllExponentsWithHeads` | core | the v2 statement: `Supported hs ∧ ∀ E, E.Admits hs → <the v1 shape statement under FieldInterpretation.withExt E>` (and the same with `fractional_powers/1`) |
 | `Shape.antiderivShared` | core | residual integrals that can be used several times and can appear inside later residual integrands (Rubi's `With[{u = IntHide[…]}, …]`) |
-| witness metavariables (`CRule.witnesses`) | core | Rubi helpers with no value semantics (`IntPart`, `FracPart`, `FreeFactors`) become universally quantified metavariables that satisfy a **contract** |
+| witness metavariables (`CalculusRule.witnesses`) | core | Rubi helpers with no value semantics (`IntPart`, `FracPart`, `FreeFactors`) become universally quantified metavariables that satisfy a **contract** |
 
 Why this shape:
 
 - **Existing statements and proofs keep their meaning.** v1 constructors,
-  `eval`, `Defined`, `Interp.real` and `CRule.Holds` / `HoldsF` are
+  `eval`, `Defined`, `FieldInterpretation.real` and `CalculusRule.Holds` / `HoldsForAllExponents` are
   unchanged. A rule that uses no new construct is proved exactly as today.
   The three new `Expr` constructors add cases to `eval`, `Defined`, `evalF`,
-  `DefinedF`, the export, `vars` and `symbols`, and to the engine lemmas
-  (`eval_congr`, `defined_congr`, `eval_rename`, OM faithfulness). No
+  `DefinedWithPowers`, the export, `vars` and `symbols`, and to the engine lemmas
+  (`eval_congr`, `defined_congr`, `eval_and_defined_subst_of_rename_bound_variable`, OM faithfulness). No
   rule proof does case analysis on `Expr`, so no rule proof changes.
 - **Not vacuous.** `Supported hs` requires that the listed symbols are
-  distinct and that each has a meaning in the domain. `admits_nonempty`
+  distinct and that each has a meaning in the domain. `exists_admits_of_allHeadsHaveMeaning`
   (proved in the prototype) shows that some extension admits them, so
   `∀ E, E.Admits hs → …` can never hold vacuously.
 - **Not exploitable.** For a rule whose expressions contain a new
-  constructor, the exporter refuses `Holds`/`HoldsF` proofs and
-  counterexamples. Under the v1 `Interp.real`, every open construct is
+  constructor, the exporter refuses `Holds`/`HoldsForAllExponents` proofs and
+  counterexamples. Under the v1 `FieldInterpretation.real`, every open construct is
   undefined, so such a proof would be vacuous, or a counterexample
   meaningless. The exporter also checks that every head symbol of the rule
-  is listed in `hs`, and that each listed `HeadSem` is the constant
+  is listed in `hs`, and that each listed `HeadSemantics` is the constant
   registered for its symbol (the `@[osr_head]` attribute: one per symbol).
 - **Function metavariables are free.** `E` is quantified, and nothing
   constrains `E.fn`, so a theorem about `fn "u" [x]` holds for every
@@ -95,7 +95,7 @@ stated for **every** integer `k`. Rubi's choice is one instance, so the
 proof covers it whatever the syntax was. Similarly, for
 `FreeFactors[u, x]`/`NonfreeFactors[u, x]` there are witnesses `c` and
 `w(x)` with `c` constant in `x` and `u(x) = c·w(x)` (an `identity`
-predicate). `CRule.witnesses` lists them. Well-formedness lets them occur
+predicate). `CalculusRule.witnesses` lists them. Well-formedness lets them occur
 outside the pattern. The engine computes them when it applies a rule (Rubi's
 own definition), and each contract has a **totality theorem** proved once:
 for every input some witness exists (`k = 0`; `c = 1, w = u`). Without it,
@@ -123,7 +123,7 @@ of its chapter, and `data/no-instance.tsv` lists it.
 
 **How proofs use them.** `hE : E.Admits hs` gives, per head, the equation
 of its meaning (`E.Gives`). A proof rewrites with it: `simp only [hP] at
-hpoly` turns `E.pred polyQ …` into `IsPoly …`. A thin tactic,
+hpoly` turns `E.pred polyQ …` into `IsPolynomialFunction …`. A thin tactic,
 `osr_heads`, will do this automatically from `hE`.
 
 ## 2. Polynomial schemas
@@ -155,8 +155,8 @@ condition: the remainder is undefined there, so the condition
 - `With[{u = IntHide[f, x]}, … u … Int[… u …, x]]` (integration by parts,
   270 rules): **one** residual integral `I1` is used several times and
   inside a later residual integrand. The new shape
-  `Shape.antiderivShared` has the statement `AntiderivSharedHolds`. It is
-  v1's `AntiderivRecHolds` with residual integrands that may mention
+  `Shape.antiderivShared` has the statement `SharedIntegralReductionHolds`. It is
+  v1's `ReductionHolds` with residual integrands that may mention
   earlier holes: for every choice of `Φ` with `Φ_i' = H_i(t)` (where `H_i`
   reads earlier holes through `Φ`) at `t`, the result has derivative `F(t)`.
   Definedness of each `H_i` near `t` moves inside the `∀ Φ`, because it may
@@ -178,17 +178,17 @@ Some rules fail only at isolated points. Integration by parts of
 `SinIntegral[c + d x]` leaves the integrand `Sin[c + d x]/(c + d x)`, which has
 no value where `c + d x = 0`, although the original integrand does. Such a rule
 lists the expressions whose zeros it leaves out, in the open:
-`CRule.excluded := [c + d x]`. `HoldsX` and `HoldsFX` then say two things:
+`CalculusRule.excluded := [c + d x]`. `HoldsForIntegerExponentsWithHeads` and `HoldsForAllExponentsWithHeads` then say two things:
 
 1. the ordinary statement holds at every `t` near which `c + d x` is defined and
-   not `0` (`away`, `antiderivRecHoldsF_away`);
-2. the points left out are isolated (`ExcludedIsolated`): wherever the integrand
+   not `0` (`away`, `reductionHoldsForAllExponents_excludedExpressionsNonzero`);
+2. the points left out are isolated (`ExcludedPointsAreIsolated`): wherever the integrand
    is defined near `t`, every other point near `t` is covered. An exclusion that
    hides a region makes the rule false, not weaker, and a rule that excludes
    everything can't be proved. For `c + d x` this needs the condition `d ≠ 0`.
 
 With `excluded = []` the statement is the ordinary one, by definition. The v1
-statements (`Holds`, `HoldsF`) ignore `excluded`, so the exporter refuses them
+statements (`Holds`, `HoldsForAllExponents`) ignore `excluded`, so the exporter refuses them
 for such a rule. It exports each expression as the condition
 `osr1#away_from_zeros(λx. e)`: a consumer that doesn't know it can't decide it, and
 so must not apply the rule. The exporter also writes the finding `excluded points:`,
@@ -210,15 +210,15 @@ An expression is *off the cut* where it is defined and is neither `0` nor a
 negative real number: over ℝ it is positive, and over ℂ it lies in the slit plane
 `ℂ \ (-∞, 0]`. Those are the points where every power of it has a value, which is
 how the statement says it (`cutAway` adds `0 e^(1/2)` to the integrand).
-`HoldsFX` then says two things:
+`HoldsForAllExponentsWithHeads` then says two things:
 
 1. the ordinary statement holds at every `t` near which the integrand is defined
    and every listed expression is off the cut;
 2. enough is left:
-   - over ℂ (`CutThin`), for every choice of the parameters that the conditions
+   - over ℂ (`BranchCutsAreThin`), for every choice of the parameters that the conditions
      allow, the points left out contain no open region: near every point where the
      integrand is defined there are covered points as close as one likes;
-   - over ℝ (`CutCovers`) a cut is an interval, so that would be false. Instead,
+   - over ℝ (`BranchCutsLeaveAPoint`) a cut is an interval, so that would be false. Instead,
      for every allowed choice of the parameters for which the integrand is defined
      on some open interval, some open interval is covered.
 
@@ -236,7 +236,7 @@ left out. That set contains no interval, but its points need not be isolated: th
 points, as for `u = 1 - x^4 sin(1/x)^2` at `0`. So `excluded` can't state it, and asking for isolated points
 would add a condition that the formula doesn't need. For such a rule a second theorem,
 `<rule>_offCutThin_real : <rule>.OffCutThinReal <rule>.heads` (`OSR/Toolkit/OffCutThin.lean`), proves
-`CutThin` over ℝ, which is the guard that `HoldsFX` has over ℂ. The exporter finds it by its name, checks its
+`BranchCutsAreThin` over ℝ, which is the guard that `HoldsForAllExponentsWithHeads` has over ℂ. The exporter finds it by its name, checks its
 exact type and its axioms, and then writes the condition as `osr1#off_cut_real_thin(λx. e)` instead of
 `osr1#off_cut_real(λx. e)` (a provisional name). A consumer still must not use the rule at the points left
 out, and the page still shows them. The rule then counts over ℝ as it would over ℂ: "fully proved", or "only
@@ -262,28 +262,28 @@ What to list, and what to write in the note:
 - Say "exactly" only if the formula fails, or has no value, at the points left
   out, and say whether that was proved in Lean or checked numerically.
 
-Only `HoldsFX` reads the fields. The exporter writes each expression as the
+Only `HoldsForAllExponentsWithHeads` reads the fields. The exporter writes each expression as the
 condition `osr1#off_cut_real(λx. e)`, `osr1#off_cut_real_thin(λx. e)`, or `osr1#off_cut_complex(λx. e)`, which
 restricts the use of the rule over that domain: a consumer that doesn't know it
 can't decide it, and so must not apply the rule. It also writes the findings `branch cut over R:` and
 `branch cut over C:`.
 
-The lemmas for proofs are in `OSR/Toolkit/BranchCuts.lean`. `cutThin_within` proves
+The lemmas for proofs are in `OSR/Toolkit/BranchCuts.lean`. `branchCutsAreThin_of_within_of_hasNonzeroDerivativeNear` proves
 part 2 over ℂ from "each listed expression occurs in the integrand and isn't
 locally constant". Most results have their cuts from `ln` and `arctan` only.
-For them `holdsFX_offCut` in `OSR/Toolkit/BranchCutLogarithm.lean` takes the
+For them `holdsForAllExponentsWithHeads_awayFromBranchCuts` in `OSR/Toolkit/BranchCutLogarithm.lean` takes the
 proof that the rule already has over ℝ, if that proof is written for any
-interpretation with the usual laws (`LogCalc`, `ArctanCalc`, `PolyLogCalc`), and
-gives the statement over ℂ off the cuts. `holdsFX_offCut_away` in
+interpretation with the usual laws (`LogDerivativeLaws`, `ArctanDerivativeLaws`, `PolyLogDerivativeLaws`), and
+gives the statement over ℂ off the cuts. `holdsForAllExponentsWithHeads_awayFromBranchCuts_excludedExpressionsNonzero` in
 `OSR/Toolkit/BranchCutPoints.lean` does the same for a rule that also leaves out isolated points.
 
 **Rules with a function `u`.** If the argument of `ln` is an arbitrary function `u`, a constant `u = -1`
 is on the cut everywhere, and the guards rightly reject the rule. Such a rule is stated as a variant with
 two more conditions, `osr1#differentiable[u]` and `osr1#nonconstant[u]`: `u` is not constant near any point
 near which it is defined (`OSR/Heads/Nonconstant`). Both are written on `u + 0 g`, where `g` has a value
-where the integrand has one (`onFunctions`): that is `u`, and nothing is asked of `u` at the other points. It speaks of every open set, because `max(0, x) - 1` is
+where the integrand has one (`predicateConditionsOnFunctions`): that is `u`, and nothing is asked of `u` at the other points. It speaks of every open set, because `max(0, x) - 1` is
 constant on a part of the line only. The guards then follow: over ℂ a differentiable `u` that is not
-constant has a nonzero derivative at the other points near each point (`Varies.of_nonconstant`); over ℝ
+constant has a nonzero derivative at the other points near each point (`HasNonzeroDerivativeNear.of_not_eventually_const`); over ℝ
 `frequently_mem_Ioo` and `frequently_lt` give an interval that remains (`OSR/Toolkit/Nonconstant`). The
 condition is sufficient, not necessary: the rule also holds for a constant `u` whose value is not left out.
 
@@ -338,17 +338,17 @@ this reading.
 
 ## 6. Modular semantics
 
-- `Interp` gets one field, `ext : Ext α`, which defaults to "nothing
+- `FieldInterpretation` gets one field, `ext : Ext α`, which defaults to "nothing
   interpreted". The v1 heads (`Op1`, `Op2`, `Const`) stay in the core: moving
   them would change every existing statement.
-- A **new head** is a `HeadSem` value in `OSR/Heads/<Name>.lean`, tagged
+- A **new head** is a `HeadSemantics` value in `OSR/Heads/<Name>.lean`, tagged
   `@[osr_head]`. It imports only the core and the Mathlib files its meaning
   needs (the prototype `Heads/Gamma.lean` imports
   `Mathlib.Analysis.SpecialFunctions.Gamma.Basic` only). Adding it changes no
   core module and rebuilds nothing else.
 - **Dispatch** goes through the interpretation, not a monolith:
   `eval (.head s args) = I.ext.head s (args.map eval)`. A rule's statement
-  `HoldsX hs r d` names the head meanings it uses (`hs`), and
+  `HoldsForIntegerExponentsWithHeads hs r d` names the head meanings it uses (`hs`), and
   `E.Admits hs` pins them. A certificate for a rule therefore loads the
   core, the rule's section module and the head modules in `hs`, and nothing
   else.
@@ -373,7 +373,7 @@ lines) and checks it with `decide`.
 Mathlib (`~/ws/osr-certbench/CertBench/narrow/registry_narrow.txt`). That
 halves the per-process cost (6.6 → 2.9 s CPU, 3.0 → 1.3 GB, measured).
 The floor stays at about 2,600 Mathlib modules for v1 rules, because
-`Interp.complex` needs complex arctan and the other v1 heads. Rules that use
+`FieldInterpretation.complex` needs complex arctan and the other v1 heads. Rules that use
 only new heads in later work could go lower.
 
 Migration, from the blast report (`blast_report.txt`, 173 modules):
@@ -410,7 +410,7 @@ OSR/Heads/<Name>.lean                          head meanings (section 6)
 OSR/Toolkit/<Concept>.lean                     general toolkits, kept by concept (FractionalPower toolkits, SymDeriv, ComplexArctan, …)
 ```
 
-For example, Rubi 1.1.1.2 #57 is in `OSR/Rubi/C1/S1_1_1_2/Proofs2.lean`
+For example, Rubi 1.1.1.2 #57 is in `OSR/Rubi/Chapter01/Section01_01_01_02/ProofsRules030To051AndVersion4_16Rules002To004.lean`
 if the section has more than 50 rules, and in `Proofs.lean` otherwise. The
 section sizes are fixed by the vendored rule lists, so the layout is
 stable.
@@ -438,7 +438,7 @@ that imports a changed one, so what counts is what a module imports:
   another. What two sections need goes in a small file of `OSR/Toolkit`, named by its subject,
   that imports no `Stated` module. Look in the [list of shared lemmas](shared-lemmas.md) first.
 - State a shared lemma for the expression or the general form, not for a rule: `f x ^ p`, not
-  `rule5.body`. To reuse the proof of a rule, move the body of the proof into such a lemma, and
+  the `body` of a rule. To reuse the proof of a rule, move the body of the proof into such a lemma, and
   keep the rule's theorem as a short application of it.
 - A lemma that has to name a rule goes in the `RuleLemmas` file of the rule's section.
 - Don't put the rules of other sections in a file's `attribute [local simp]` list. A rule that
@@ -456,54 +456,10 @@ It also stops if a changed condition excludes parameters that the old one allowe
 integrand or the result divides by zero there. `scripts/parameters_kept.py` tries small parameters,
 often 0, that satisfy the old conditions; it finds losses, but does not prove that there are none.
 
-### Names (derived from the Rubi id, stable)
+### Names
 
-| Kind | Convention | Example |
-|---|---|---|
-| section namespace | `OSR.Rubi.S<section, dots as _>` | `OSR.Rubi.S1_1_1_2` |
-| rule (Rubi 4.17.3.0 release numbering) | `rule<n>` | `rule5` |
-| rule (later rule list numbering, `data/rubi-rules.tsv`) | `listRule<n>` | `listRule169` |
-| qualifier (variant) | `_<qualifier>` in lowerCamelCase, from the rule id's suffix, full words | `rule20_nondegenerate`, `listRule12_nondegenerateCorrected` |
-| qualifier from a source sub-list (`misc`, `old`, `expo`, …) | spelled out in the reviewed qualifier table | `listRule21_miscellaneous` |
-| proof, v1 statement | `<rule>_real` / `<rule>_complex` | `rule5_real` |
-| proof, `fractional_powers/1` | `<rule>_fractional_real` / `_complex` | `rule5_fractional_real` |
-| counterexample | `<rule>[_fractional]_counterexample_real` / `_complex` | `listRule23_counterexample_real` |
-| v2 statement (open heads) | `<rule>_v2_real` / `_complex` (`HoldsX`); `_v2fractional_…` for `HoldsFX` | `listRule12_v2_complex` |
-
-The rule ids in the exported JSON (`integration.rubi_1_1_1_2_r5`, …) are
-the interchange identity used by engines and the status page. **I propose
-keeping them unchanged.** The 349 hand-named ids (such as
-`integration.sin_x_log_times_log_nondegenerate`) could be renamed to the
-mechanical form at the same time, but that breaks outside consumers: a
-decision for you.
-
-Sample, 20 of 11,761 (old theorem → new theorem; the module follows the
-layout):
-
-| Old | New |
-|---|---|
-| `OSR.Rubi.Section1_1_1_2.r1112c5_holdsF_real` | `OSR.Rubi.S1_1_1_2.rule5_fractional_real` |
-| `OSR.Rubi.Section1_1_1_3.r1113c1_holdsF_complex` | `OSR.Rubi.S1_1_1_3.rule1_fractional_complex` |
-| `OSR.Rubi.Section7.atanhPowerParts_holdsF_real` | `OSR.Rubi.S7_3_1.rule1_fractional_real` |
-| `OSR.Rubi.Section4_5_3.rubi4541r2Nondeg_holdsF_complex` | `OSR.Rubi.S4_5_4_1.listRule2_nondegenerate_fractional_complex` |
-| `OSR.Rubi.Section7Stated.rubi731r169_holdsF_real` | `OSR.Rubi.S7_3_1.listRule169_fractional_real` |
-| `OSR.IntegrationRec191.rubi4542r23_counterexample_real` | `OSR.Rubi.S4_5_4_2.listRule23_counterexample_real` |
-| `OSR.Rubi.Section4_1_1.r4102c20Nondeg_holdsF_complex` | `OSR.Rubi.S4_1_0_2.rule20_nondegenerate_fractional_complex` |
-| `OSR.Rubi.Section1StatedQuadratic.rubi1215r9_holdsF_real` | `OSR.Rubi.S1_2_1_5.listRule9_fractional_real` |
-| `OSR.Rubi.Section2_3_6StatedCounterexamples.rubi23r15_counterexample_holdsF_real` | `OSR.Rubi.S2_3.listRule15_fractional_counterexample_real` |
-| `OSR.Lp62Cx28.rubi4142r11_counterexample_complex` | `OSR.Rubi.S4_1_4_2.listRule11_counterexample_complex` |
-| `OSR.IntegrationRec126.rubi734mr21_counterexample_real` | `OSR.Rubi.S7_3_4.listRule21_miscellaneous_counterexample_real` |
-| `OSR.Lp37SourceCuts.rubi_4_3_10_r11_refuted_complex` | `OSR.Rubi.S4_3_10.listRule11_source_counterexample_complex` |
-| `OSR.IntegrationRec125.rubi731r31_counterexample_real` | `OSR.Rubi.S7_3_1.listRule31_counterexample_real` |
-| `OSR.Rubi.Section3.rubi33r1Nondeg_holdsF_real` | `OSR.Rubi.S3_3.listRule1_nondegenerate_fractional_real` |
-| `OSR.Rubi.Section4StatedPowers.rubi4121r97_holdsF_real` | `OSR.Rubi.S4_1_2_1.listRule97_fractional_real` |
-| `OSR.IntegrationRec29.rubi1236r3_counterexample_real` | `OSR.Rubi.S1_2_3_6.listRule3_counterexample_real` |
-| `OSR.Rubi.Section1StatedCounterexamplesB.rubi1128r96_counterexample_holdsF_real` | `OSR.Rubi.S1_1_2_8.listRule96_fractional_counterexample_real` |
-| `OSR.Lp53RefR7.r71_counterexample_real` | `OSR.Rubi.S6_7_9.rule33_counterexample_real` |
-| `OSR.IntegrationRec246.rubi479r48Nondeg_complex` | `OSR.Rubi.S4_7_9.listRule48_nondegenerate_complex` |
-| `OSR.IntegrationRec95.sinXLogNondeg_real` (`integration.sin_x_log_times_log_nondegenerate`) | `OSR.Rubi.S4_7_8.listRule45_nondegenerate_real` |
-
-The rule declarations rename the same way (`r1112c5` → `OSR.Rubi.S1_1_1_2.rule5`).
+[CONTRIBUTING.md](../CONTRIBUTING.md#names) has the rules for names, and `data/names/` the old name of each. A rule has
+one name, which is also its id after `integration.`.
 
 ### Tools (phase 2)
 
@@ -529,7 +485,7 @@ The rule declarations rename the same way (`r1112c5` → `OSR.Rubi.S1_1_1_2.rule
 - Generators and exporters use the new names and paths:
   `state_rubi_rules.py` (layout, `rule<n>`, the v2 constructs),
   `status_inventory.py`, `aggregate.py`, `export.py`/`Export.lean` (the
-  `HoldsX` statements, the `@[osr_head]` registry), `check_file.py`,
+  `HoldsForIntegerExponentsWithHeads` statements, the `@[osr_head]` registry), `check_file.py`,
   `verify_changed.py`, the site's theorem links, `CONTRIBUTING.md`,
   `AGENTS.md`, `docs/worked-example.md`.
 
@@ -539,7 +495,7 @@ The rule declarations rename the same way (`r1112c5` → `OSR.Rubi.S1_1_1_2.rule
   for the mechanical rename and move (section 8) and the import fix
   (section 7).
 - **Contributors:** a rule that uses no new construct is written as today.
-  A newly statable rule is proved against `CRule.HoldsX hs r d`: `intro E hE`,
+  A newly statable rule is proved against `CalculusRule.HoldsForIntegerExponentsWithHeads hs r d`: `intro E hE`,
   then `osr_heads` (or `simp only [hX] at …` with the head equations), then
   the usual v1 proof. Open PRs, including dtj2000's, are ported by
   `port_branch.py`. We run it for them and push the result to a branch they
@@ -576,8 +532,8 @@ only `lake env lean` per file.
 
 - `Core.lean`: the v2 `Expr` (with hand-written `DecidableEq`), `Ext`,
   `Interp2`, mutual `eval`/`evalList`/`evalFns`/`Defined`, `Cond` with
-  `pred`/`nrat`, `Meaning`, `HeadSem`, `Ext.Gives`/`Admits`, `Supported`,
-  **`admits_nonempty` (non-vacuity, proved)**, and the statement
+  `pred`/`nrat`, `Meaning`, `HeadSemantics`, `Ext.Gives`/`Admits`, `Supported`,
+  **`exists_admits_of_allHeadsHaveMeaning` (non-vacuity, proved)**, and the statement
   `RuleV2.HoldsReal`.
 - `Heads/Polynomial.lean`, `Heads/Gamma.lean`, `Heads/Denominator.lean`:
   head meanings in their own modules. The core never mentions them.
@@ -594,7 +550,7 @@ only `lake env lean` per file.
 
 ## 12. Rebuild cost
 
-Changing `Expr`/`Interp` invalidates every module (about 1,500 today,
+Changing `Expr`/`FieldInterpretation` invalidates every module (about 1,500 today,
 about 600 after the restructure). From Lake's per-module times in local
 logs (median 6 s, mean 12 s, `Integration.lean` 336 s), the full rebuild
 is about 5–8 CPU-hours, or 2–3 hours of wall time at the machine's 3 Lean
@@ -605,8 +561,8 @@ v2, adding a head or a section rebuilds only its own modules.
 **Measured (12-21).** The full v2 rebuild took 2,058 s wall time and 8,552 s
 user time with 8 Lake jobs at one thread each. That is about 4.5 busy cores
 out of 8 (4 performance cores and 4 efficiency cores).
-`C1.S1_1_1_3.Proofs5` (850 s) ran alone for the last 200 s, so it and
-`C6.S6_7_6.Proofs1` are split into five modules each (`SPLIT_UNITS` in
+`Chapter01.Section01_01_01_03.Proofs5` (850 s) ran alone for the last 200 s, so it and
+`Chapter06.Section06_07_06.Proofs1` are split into five modules each (`SPLIT_UNITS` in
 `scripts/rename_v2/plan.py`).
 
 **Profiles in every build.** The library builds with Lean's profiler on
@@ -643,12 +599,12 @@ variants use this function and hold on the whole domain.
 ## New names for approval
 
 Core: `Expr.head`, `Expr.fn`, `Expr.bind`, `Cond.pred`, `Cond.nrat`,
-`Interp.ext`, `Ext` (fields `head`, `headDefined`, `bind`, `bindDefined`,
+`FieldInterpretation.ext`, `Ext` (fields `head`, `headDefined`, `bind`, `bindDefined`,
 `pred`, `fn`, `fnDefined`), `Ext.none`, `PFun` (`val`, `dom`), `Meaning`
-(`point`, `binder`, `predicate`), `HeadSem` (`sym`, `real`, `complex`),
-`Ext.Gives`, `Ext.Admits`, `Supported`, `admits_nonempty`,
-`Interp.withExt`, `CRule.HoldsX`, `CRule.HoldsFX`, `Shape.antiderivShared`,
-`AntiderivSharedHolds`, `CRule.witnesses`, attribute `@[osr_head]`, tactic
+(`point`, `binder`, `predicate`), `HeadSemantics` (`sym`, `real`, `complex`),
+`Ext.Gives`, `Ext.Admits`, `Supported`, `exists_admits_of_allHeadsHaveMeaning`,
+`FieldInterpretation.withExt`, `CalculusRule.HoldsForIntegerExponentsWithHeads`, `CalculusRule.HoldsForAllExponentsWithHeads`, `Shape.antiderivShared`,
+`SharedIntegralReductionHolds`, `CalculusRule.witnesses`, attribute `@[osr_head]`, tactic
 `osr_heads`, findings `syntactic:` and `expansion:`.
 
 Head modules and symbols: `OSR/Heads/Polynomial` (`rubi1#PolyQ`,
@@ -664,13 +620,10 @@ Head modules and symbols: `OSR/Heads/Polynomial` (`rubi1#PolyQ`,
 `OSR/Heads/DomainConditions` (`osr1#defined_near`, `osr1#open_domain`),
 `OSR/Heads/Gamma` (`hypergeo0#gamma`), `OSR/Heads/RePolyLog`
 (`osr1#re_polylog`, provisional name). In exported conditions:
-`osr1#off_cut_real_thin` (provisional name; `CRule.OffCutThinReal`, `<rule>_offCutThin_real`): points left
+`osr1#off_cut_real_thin` (provisional name; `CalculusRule.OffCutThinReal`, `<rule>_branch_cuts_thin_real`): points left
 out over ℝ that contain no interval. The `rubi1` and `osr1` names are
 new content dictionaries for Rubi's helpers and OSR's predicates; OpenMath
 has no standard symbol for them.
 
-Layout and names: `OSR/Rubi/C<n>/S<section>/{Stated,Proofs,Proofs<k>,Lemmas}.lean`,
-`OSR/Heads/`, `OSR/Toolkit/`, namespace `OSR.Rubi.S<section>`, `rule<n>`,
-`listRule<n>`, `_<qualifier>`, `_real`/`_complex`, `_fractional_`,
-`_counterexample_`, `_v2_`, `_v2fractional_`, `_offCutThin_`, `_no_common_real_domain`, `data/rename-v2.tsv`,
+Layout: `OSR/Rubi/Chapter<nn>/Section<nn_nn>/`, `OSR/Heads/`, `OSR/Toolkit/`; names: CONTRIBUTING.md; `data/rename-v2.tsv`,
 `scripts/rename_v2/`.

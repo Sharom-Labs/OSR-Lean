@@ -11,7 +11,7 @@ import OSR.Toolkit.EvenPower
 
 The Hurwitz zeta function `ζ(s, a) = Σ (n + a)^(-s)` for `Re s > 1` (DLMF 25.11.1), and its analytic
 continuation in `s`; `OSR.Toolkit.HurwitzZeta` has the definition.  It is defined for `s ≠ 1` and
-`Re a > 0` over ℂ, and for `s ≠ 1` and `a > 0` over ℝ.  `hurwitz_ofReal` says that the complex function
+`Re a > 0` over ℂ, and for `s ≠ 1` and `a > 0` over ℝ.  `hurwitzZetaContinuation_ofReal` says that the complex function
 extends the real one.
 
 Convention: Mathematica's `Zeta[s, a]` (reference.wolfram.com/language/ref/Zeta.html), which is
@@ -29,11 +29,11 @@ namespace OSR.Heads
 open OSR.Toolkit
 
 /-- RUBI's `Zeta[s, a]`. -/
-noncomputable def zeta : HeadSem where
+noncomputable def hurwitzZeta : HeadSemantics where
   sym := ⟨"rubi1", "Zeta"⟩
-  real := some (.point (fun xs => match xs with | [s, a] => realHurwitz s a | _ => 0)
+  real := some (.point (fun xs => match xs with | [s, a] => realHurwitzZeta s a | _ => 0)
     (fun xs => match xs with | [s, a] => s ≠ 1 ∧ 0 < a | _ => False))
-  complex := some (.point (fun xs => match xs with | [s, a] => hurwitz s a | _ => 0)
+  complex := some (.point (fun xs => match xs with | [s, a] => hurwitzZetaContinuation s a | _ => 0)
     (fun xs => match xs with | [s, a] => s ≠ 1 ∧ 0 < a.re | _ => False))
 
 end OSR.Heads

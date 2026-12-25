@@ -22,10 +22,10 @@ theorem hasDerivAt_neg_half_sq (x : ℂ) : HasDerivAt (fun y : ℂ => -(y / 2) ^
   push_cast
   ring
 
-theorem hasDerivAt_zeroF1_half (c x : ℂ) :
+theorem hasDerivAt_regularized_zero_f_one_neg_half_sq (c x : ℂ) :
     HasDerivAt (fun y : ℂ => regularizedHGFun 0 {c} (-(y / 2) ^ 2))
       (regularizedHGFun 0 {c + 1} (-(x / 2) ^ 2) * -(x / 2)) x :=
-  (hasDerivAt_regularizedHGFun_zero c _).comp x (hasDerivAt_neg_half_sq x)
+  (hasDerivAt_regularized_hg_fun_zero c _).comp x (hasDerivAt_neg_half_sq x)
 
 /-- `2 J_a' = J_(a-1) - J_(a+1)` off the cut. -/
 theorem hasDerivAt_besselJ {a x : ℂ} (hx : x ∈ slitPlane) :
@@ -36,7 +36,7 @@ theorem hasDerivAt_besselJ {a x : ℂ} (hx : x ∈ slitPlane) :
     · exact .inl (by simpa using h)
     · exact .inr (by simpa using h)
   have h := (((hasDerivAt_id' x).div_const 2).cpow_const (c := a) hs).mul
-    (hasDerivAt_zeroF1_half (a + 1) x)
+    (hasDerivAt_regularized_zero_f_one_neg_half_sq (a + 1) x)
   refine h.congr_deriv ?_
   have e0 : ∀ b : ℂ, (x / 2) ^ (b + 1) = (x / 2) ^ b * (x / 2) := fun b => by
     rw [cpow_add _ _ hx0, cpow_one]
@@ -55,7 +55,7 @@ theorem hasDerivAt_besselJ_zero (x : ℂ) : HasDerivAt (besselJ 0) (-besselJ 1 x
   have h0 : besselJ 0 = fun y => regularizedHGFun 0 {(1 : ℂ)} (-(y / 2) ^ 2) := by
     funext y; simp [besselJ]
   rw [h0]
-  refine (hasDerivAt_zeroF1_half 1 x).congr_deriv ?_
+  refine (hasDerivAt_regularized_zero_f_one_neg_half_sq 1 x).congr_deriv ?_
   rw [besselJ, cpow_one]
   ring
 
@@ -73,7 +73,7 @@ theorem hasDerivAt_besselJ_succ (n : ℕ) (x : ℂ) :
   have e3 := regularizedHGFun_zero_singleton_eq_mul_add_mul ((n : ℂ) + 1) (-(x / 2) ^ 2)
   rw [h0, h2, besselJ_natCast, e3]
   refine ((((hasDerivAt_id' x).div_const 2).fun_pow (n + 1)).fun_mul
-    (hasDerivAt_zeroF1_half ((n : ℂ) + 2) x)).congr_deriv ?_
+    (hasDerivAt_regularized_zero_f_one_neg_half_sq ((n : ℂ) + 2) x)).congr_deriv ?_
   rw [Nat.add_sub_cancel, show (n : ℂ) + 1 + 1 = n + 2 by ring, show (n : ℂ) + 1 + 2 = n + 2 + 1 by ring]
   push_cast
   ring
@@ -83,18 +83,18 @@ theorem hasDerivAt_besselJ_succ (n : ℕ) (x : ℂ) :
 /-- `J_a(x)` over ℝ. -/
 noncomputable def realBesselJ (a x : ℝ) : ℝ := (besselJ a x).re
 
-theorem regularizedHGFun_zero_ofReal (c w : ℝ) :
+theorem im_regularizedHGFun_zero_ofReal_eq_zero (c w : ℝ) :
     (regularizedHGFun 0 {(c : ℂ)} w).im = 0 := by
   have h : ∀ n : ℕ, regularizedHGFunCoeff 0 {(c : ℂ)} n * (w : ℂ) ^ n =
       ((1 / (n.factorial * Real.Gamma (c + n)) * w ^ n : ℝ) : ℂ) := fun n => by
     simp [regularizedHGFunCoeff, ← Complex.Gamma_ofReal]
-  rw [← (hasSum_regularizedHGFun (by simp) _).tsum_eq, tsum_congr h, ← ofReal_tsum, ofReal_im]
+  rw [← (hasSum_regularized_hg_fun (by simp) _).tsum_eq, tsum_congr h, ← ofReal_tsum, ofReal_im]
 
 /-- The complex function extends the real one. -/
 theorem besselJ_ofReal {a x : ℝ} (h : 0 < x ∨ ∃ n : ℤ, a = n) :
     besselJ a x = realBesselJ a x := by
   refine Complex.ext rfl ?_
-  have h1 := regularizedHGFun_zero_ofReal (a + 1) (-(x / 2) ^ 2)
+  have h1 := im_regularizedHGFun_zero_ofReal_eq_zero (a + 1) (-(x / 2) ^ 2)
   have h2 : ((x : ℂ) / 2) ^ (a : ℂ) = (((x / 2) ^ a : ℝ) : ℂ) := by
     rcases h with h | ⟨n, rfl⟩
     · rw [ofReal_cpow (by positivity)]; push_cast; rfl

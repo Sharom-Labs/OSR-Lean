@@ -14,163 +14,163 @@ noncomputable section
 
 /-! # Laws of the error functions and the Fresnel integrals, for both domains
 
-A rule's proof uses these laws, the power laws (`PowerCalc`), and the elementary functions
-(`FunCalc`) in any interpretation; the statements over ℝ and over ℂ are its instances. -/
+A rule's proof uses these laws, the power laws (`PowerDerivativeLaws`), and the elementary functions
+(`TrigAndExpLaws`) in any interpretation; the statements over ℝ and over ℂ are its instances. -/
 
 namespace OSR.Toolkit
 
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
 /-- `I` reads the head `s` as an entire function `G` with `G' = g`. -/
-structure EntireHead (I : Interp 𝕜) (s : OMSymbol) (G g : 𝕜 → 𝕜) : Prop where
+structure HeadIsEntireFunction (I : FieldInterpretation 𝕜) (s : OpenMathSymbol) (G g : 𝕜 → 𝕜) : Prop where
   head : ∀ z, I.ext.head s [z] = G z
   dom : ∀ z, I.ext.headDefined s [z]
   deriv : ∀ z, HasDerivAt G (g z) z
 
-theorem EntireHead.comp {s : OMSymbol} {G g u : 𝕜 → 𝕜} {u' t : 𝕜} (H : EntireHead I s G g)
+theorem HeadIsEntireFunction.comp {s : OpenMathSymbol} {G g u : 𝕜 → 𝕜} {u' t : 𝕜} (H : HeadIsEntireFunction I s G g)
     (hu : HasDerivAt u u' t) : HasDerivAt (fun v => G (u v)) (g (u t) * u') t :=
   (H.deriv (u t)).comp t hu
 
 /-- `Erf`, with `Erf' z = 2/√π e^(-z²)`. -/
-abbrev IsErf (I : Interp 𝕜) (G : 𝕜 → 𝕜) : Prop :=
-  EntireHead I ⟨"rubi1", "Erf"⟩ G fun z => 2 * (I.root I.pi 2)⁻¹ * (I.exp (z ^ 2))⁻¹
+abbrev ErfHeadHasItsMeaning (I : FieldInterpretation 𝕜) (G : 𝕜 → 𝕜) : Prop :=
+  HeadIsEntireFunction I ⟨"rubi1", "Erf"⟩ G fun z => 2 * (I.root I.pi 2)⁻¹ * (I.exp (z ^ 2))⁻¹
 /-- `Erfc = 1 - Erf`. -/
-abbrev IsErfc (I : Interp 𝕜) (G : 𝕜 → 𝕜) : Prop :=
-  EntireHead I ⟨"rubi1", "Erfc"⟩ G fun z => -(2 * (I.root I.pi 2)⁻¹ * (I.exp (z ^ 2))⁻¹)
+abbrev ErfcHeadHasItsMeaning (I : FieldInterpretation 𝕜) (G : 𝕜 → 𝕜) : Prop :=
+  HeadIsEntireFunction I ⟨"rubi1", "Erfc"⟩ G fun z => -(2 * (I.root I.pi 2)⁻¹ * (I.exp (z ^ 2))⁻¹)
 /-- `Erfi`, with `Erfi' z = 2/√π e^(z²)`. -/
-abbrev IsErfi (I : Interp 𝕜) (G : 𝕜 → 𝕜) : Prop :=
-  EntireHead I ⟨"rubi1", "Erfi"⟩ G fun z => 2 * (I.root I.pi 2)⁻¹ * I.exp (z ^ 2)
+abbrev ErfiHeadHasItsMeaning (I : FieldInterpretation 𝕜) (G : 𝕜 → 𝕜) : Prop :=
+  HeadIsEntireFunction I ⟨"rubi1", "Erfi"⟩ G fun z => 2 * (I.root I.pi 2)⁻¹ * I.exp (z ^ 2)
 /-- `FresnelS`, with `FresnelS' z = sin (π z²/2)`. -/
-abbrev IsFresnelS (I : Interp 𝕜) (G : 𝕜 → 𝕜) : Prop :=
-  EntireHead I ⟨"rubi1", "FresnelS"⟩ G fun z => I.sin (I.pi * 2⁻¹ * z ^ 2)
+abbrev FresnelSHeadHasItsMeaning (I : FieldInterpretation 𝕜) (G : 𝕜 → 𝕜) : Prop :=
+  HeadIsEntireFunction I ⟨"rubi1", "FresnelS"⟩ G fun z => I.sin (I.pi * 2⁻¹ * z ^ 2)
 /-- `FresnelC`, with `FresnelC' z = cos (π z²/2)`. -/
-abbrev IsFresnelC (I : Interp 𝕜) (G : 𝕜 → 𝕜) : Prop :=
-  EntireHead I ⟨"rubi1", "FresnelC"⟩ G fun z => I.cos (I.pi * 2⁻¹ * z ^ 2)
+abbrev FresnelCHeadHasItsMeaning (I : FieldInterpretation 𝕜) (G : 𝕜 → 𝕜) : Prop :=
+  HeadIsEntireFunction I ⟨"rubi1", "FresnelC"⟩ G fun z => I.cos (I.pi * 2⁻¹ * z ^ 2)
 
-theorem mul_half_comm (a b : 𝕜) : a * b / 2 = a * 2⁻¹ * b := by ring
+theorem mul_div_two_eq_mul_inv_two_mul (a b : 𝕜) : a * b / 2 = a * 2⁻¹ * b := by ring
 
-theorem two_div_mul_exp {r a b : 𝕜} (h : b = a⁻¹) : 2 / r * b = 2 * r⁻¹ * a⁻¹ := by
+theorem two_div_mul_eq_two_mul_inv_mul_inv {r a b : 𝕜} (h : b = a⁻¹) : 2 / r * b = 2 * r⁻¹ * a⁻¹ := by
   rw [h, div_eq_mul_inv]
 
 section
 
-variable {l : List HeadSem}
+variable {l : List HeadSemantics}
 
-theorem IsErf.real {E : Ext ℝ} (hl : Heads.erf ∈ l) (hE : E.Admits HeadSem.real l) :
-    IsErf (Interp.real.withExt E) Heads.realErf := by
+theorem ErfHeadHasItsMeaning.real {E : HeadInterpretation ℝ} (hl : Heads.erf ∈ l) (hE : E.Admits HeadSemantics.real l) :
+    ErfHeadHasItsMeaning (FieldInterpretation.real.withHeadInterpretation E) Heads.realErf := by
   have h := hE Heads.erf hl _ rfl
-  simp only [Ext.Gives, Heads.erf] at h
+  simp only [HeadInterpretation.GivesMeaning, Heads.erf] at h
   exact ⟨fun z => (h [z]).1, fun z => (h [z]).2.2 trivial, fun z =>
-    ((ErfCalc.real E).erf_deriv z).congr_deriv (two_div_mul_exp (Real.exp_neg _))⟩
+    ((ErfDerivativeLaws.real E).erf_deriv z).congr_deriv (two_div_mul_eq_two_mul_inv_mul_inv (Real.exp_neg _))⟩
 
-theorem IsErf.complex {E : Ext ℂ} (hl : Heads.erf ∈ l) (hE : E.Admits HeadSem.complex l) :
-    IsErf (Interp.complex.withExt E) Heads.complexErf := by
+theorem ErfHeadHasItsMeaning.complex {E : HeadInterpretation ℂ} (hl : Heads.erf ∈ l) (hE : E.Admits HeadSemantics.complex l) :
+    ErfHeadHasItsMeaning (FieldInterpretation.complex.withHeadInterpretation E) Heads.complexErf := by
   have h := hE Heads.erf hl _ rfl
-  simp only [Ext.Gives, Heads.erf] at h
+  simp only [HeadInterpretation.GivesMeaning, Heads.erf] at h
   exact ⟨fun z => (h [z]).1, fun z => (h [z]).2.2 trivial, fun z =>
-    ((ErfCalc.complex E).erf_deriv z).congr_deriv (two_div_mul_exp (Complex.exp_neg _))⟩
+    ((ErfDerivativeLaws.complex E).erf_deriv z).congr_deriv (two_div_mul_eq_two_mul_inv_mul_inv (Complex.exp_neg _))⟩
 
-theorem IsErfc.real {E : Ext ℝ} (hl : Heads.erfc ∈ l) (hE : E.Admits HeadSem.real l) :
-    IsErfc (Interp.real.withExt E) Heads.realErfc := by
+theorem ErfcHeadHasItsMeaning.real {E : HeadInterpretation ℝ} (hl : Heads.erfc ∈ l) (hE : E.Admits HeadSemantics.real l) :
+    ErfcHeadHasItsMeaning (FieldInterpretation.real.withHeadInterpretation E) Heads.realErfc := by
   have h := hE Heads.erfc hl _ rfl
-  simp only [Ext.Gives, Heads.erfc] at h
+  simp only [HeadInterpretation.GivesMeaning, Heads.erfc] at h
   exact ⟨fun z => (h [z]).1, fun z => (h [z]).2.2 trivial, fun z =>
-    (((ErfCalc.real E).erf_deriv z).const_sub 1).congr_deriv
-      (congrArg Neg.neg (two_div_mul_exp (Real.exp_neg _)))⟩
+    (((ErfDerivativeLaws.real E).erf_deriv z).const_sub 1).congr_deriv
+      (congrArg Neg.neg (two_div_mul_eq_two_mul_inv_mul_inv (Real.exp_neg _)))⟩
 
-theorem IsErfc.complex {E : Ext ℂ} (hl : Heads.erfc ∈ l) (hE : E.Admits HeadSem.complex l) :
-    IsErfc (Interp.complex.withExt E) Heads.complexErfc := by
+theorem ErfcHeadHasItsMeaning.complex {E : HeadInterpretation ℂ} (hl : Heads.erfc ∈ l) (hE : E.Admits HeadSemantics.complex l) :
+    ErfcHeadHasItsMeaning (FieldInterpretation.complex.withHeadInterpretation E) Heads.complexErfc := by
   have h := hE Heads.erfc hl _ rfl
-  simp only [Ext.Gives, Heads.erfc] at h
+  simp only [HeadInterpretation.GivesMeaning, Heads.erfc] at h
   exact ⟨fun z => (h [z]).1, fun z => (h [z]).2.2 trivial, fun z =>
-    (((ErfCalc.complex E).erf_deriv z).const_sub 1).congr_deriv
-      (congrArg Neg.neg (two_div_mul_exp (Complex.exp_neg _)))⟩
+    (((ErfDerivativeLaws.complex E).erf_deriv z).const_sub 1).congr_deriv
+      (congrArg Neg.neg (two_div_mul_eq_two_mul_inv_mul_inv (Complex.exp_neg _)))⟩
 
-theorem IsErfi.real {E : Ext ℝ} (hl : Heads.erfi ∈ l) (hE : E.Admits HeadSem.real l) :
-    IsErfi (Interp.real.withExt E) Heads.realErfi := by
+theorem ErfiHeadHasItsMeaning.real {E : HeadInterpretation ℝ} (hl : Heads.erfi ∈ l) (hE : E.Admits HeadSemantics.real l) :
+    ErfiHeadHasItsMeaning (FieldInterpretation.real.withHeadInterpretation E) Heads.realErfi := by
   have h := hE Heads.erfi hl _ rfl
-  simp only [Ext.Gives, Heads.erfi] at h
+  simp only [HeadInterpretation.GivesMeaning, Heads.erfi] at h
   exact ⟨fun z => (h [z]).1, fun z => (h [z]).2.2 trivial, fun z =>
-    ((ErfCalc.real E).erfi_deriv z).congr_deriv (by rw [div_eq_mul_inv])⟩
+    ((ErfDerivativeLaws.real E).erfi_deriv z).congr_deriv (by rw [div_eq_mul_inv])⟩
 
-theorem IsErfi.complex {E : Ext ℂ} (hl : Heads.erfi ∈ l) (hE : E.Admits HeadSem.complex l) :
-    IsErfi (Interp.complex.withExt E) Heads.complexErfi := by
+theorem ErfiHeadHasItsMeaning.complex {E : HeadInterpretation ℂ} (hl : Heads.erfi ∈ l) (hE : E.Admits HeadSemantics.complex l) :
+    ErfiHeadHasItsMeaning (FieldInterpretation.complex.withHeadInterpretation E) Heads.complexErfi := by
   have h := hE Heads.erfi hl _ rfl
-  simp only [Ext.Gives, Heads.erfi] at h
+  simp only [HeadInterpretation.GivesMeaning, Heads.erfi] at h
   exact ⟨fun z => (h [z]).1, fun z => (h [z]).2.2 trivial, fun z =>
-    ((ErfCalc.complex E).erfi_deriv z).congr_deriv (by rw [div_eq_mul_inv])⟩
+    ((ErfDerivativeLaws.complex E).erfi_deriv z).congr_deriv (by rw [div_eq_mul_inv])⟩
 
-theorem IsFresnelS.real {E : Ext ℝ} (hl : Heads.fresnelS ∈ l) (hE : E.Admits HeadSem.real l) :
-    IsFresnelS (Interp.real.withExt E) Heads.realFresnelS := by
+theorem FresnelSHeadHasItsMeaning.real {E : HeadInterpretation ℝ} (hl : Heads.fresnelS ∈ l) (hE : E.Admits HeadSemantics.real l) :
+    FresnelSHeadHasItsMeaning (FieldInterpretation.real.withHeadInterpretation E) Heads.realFresnelS := by
   have h := hE Heads.fresnelS hl _ rfl
-  simp only [Ext.Gives, Heads.fresnelS] at h
+  simp only [HeadInterpretation.GivesMeaning, Heads.fresnelS] at h
   exact ⟨fun z => (h [z]).1, fun z => (h [z]).2.2 trivial, fun z =>
-    (Heads.hasDerivAt_realFresnelS z).congr_deriv (congrArg Real.sin (mul_half_comm _ _))⟩
+    (Heads.hasDerivAt_realFresnelS z).congr_deriv (congrArg Real.sin (mul_div_two_eq_mul_inv_two_mul _ _))⟩
 
-theorem IsFresnelS.complex {E : Ext ℂ} (hl : Heads.fresnelS ∈ l)
-    (hE : E.Admits HeadSem.complex l) :
-    IsFresnelS (Interp.complex.withExt E) Heads.complexFresnelS := by
+theorem FresnelSHeadHasItsMeaning.complex {E : HeadInterpretation ℂ} (hl : Heads.fresnelS ∈ l)
+    (hE : E.Admits HeadSemantics.complex l) :
+    FresnelSHeadHasItsMeaning (FieldInterpretation.complex.withHeadInterpretation E) Heads.complexFresnelS := by
   have h := hE Heads.fresnelS hl _ rfl
-  simp only [Ext.Gives, Heads.fresnelS] at h
+  simp only [HeadInterpretation.GivesMeaning, Heads.fresnelS] at h
   exact ⟨fun z => (h [z]).1, fun z => (h [z]).2.2 trivial, fun z =>
-    (Heads.hasDerivAt_complexFresnelS z).congr_deriv (congrArg Complex.sin (mul_half_comm _ _))⟩
+    (Heads.hasDerivAt_complexFresnelS z).congr_deriv (congrArg Complex.sin (mul_div_two_eq_mul_inv_two_mul _ _))⟩
 
-theorem IsFresnelC.real {E : Ext ℝ} (hl : Heads.fresnelC ∈ l) (hE : E.Admits HeadSem.real l) :
-    IsFresnelC (Interp.real.withExt E) Heads.realFresnelC := by
+theorem FresnelCHeadHasItsMeaning.real {E : HeadInterpretation ℝ} (hl : Heads.fresnelC ∈ l) (hE : E.Admits HeadSemantics.real l) :
+    FresnelCHeadHasItsMeaning (FieldInterpretation.real.withHeadInterpretation E) Heads.realFresnelC := by
   have h := hE Heads.fresnelC hl _ rfl
-  simp only [Ext.Gives, Heads.fresnelC] at h
+  simp only [HeadInterpretation.GivesMeaning, Heads.fresnelC] at h
   exact ⟨fun z => (h [z]).1, fun z => (h [z]).2.2 trivial, fun z =>
-    (Heads.hasDerivAt_realFresnelC z).congr_deriv (congrArg Real.cos (mul_half_comm _ _))⟩
+    (Heads.hasDerivAt_realFresnelC z).congr_deriv (congrArg Real.cos (mul_div_two_eq_mul_inv_two_mul _ _))⟩
 
-theorem IsFresnelC.complex {E : Ext ℂ} (hl : Heads.fresnelC ∈ l)
-    (hE : E.Admits HeadSem.complex l) :
-    IsFresnelC (Interp.complex.withExt E) Heads.complexFresnelC := by
+theorem FresnelCHeadHasItsMeaning.complex {E : HeadInterpretation ℂ} (hl : Heads.fresnelC ∈ l)
+    (hE : E.Admits HeadSemantics.complex l) :
+    FresnelCHeadHasItsMeaning (FieldInterpretation.complex.withHeadInterpretation E) Heads.complexFresnelC := by
   have h := hE Heads.fresnelC hl _ rfl
-  simp only [Ext.Gives, Heads.fresnelC] at h
+  simp only [HeadInterpretation.GivesMeaning, Heads.fresnelC] at h
   exact ⟨fun z => (h [z]).1, fun z => (h [z]).2.2 trivial, fun z =>
-    (Heads.hasDerivAt_complexFresnelC z).congr_deriv (congrArg Complex.cos (mul_half_comm _ _))⟩
+    (Heads.hasDerivAt_complexFresnelC z).congr_deriv (congrArg Complex.cos (mul_div_two_eq_mul_inv_two_mul _ _))⟩
 
 end
 
-theorem powCalc_four (K : PowerCalc I P) (u : 𝕜) : P.pow u 4 = u ^ 4 := by
+theorem pow_four_of_powerDerivativeLaws (K : PowerDerivativeLaws I P) (u : 𝕜) : P.pow u 4 = u ^ 4 := by
   have := K.pow_int u 4
   simpa using this
 
-theorem imaginaryUnit_complex {E : Ext ℂ} {l : List HeadSem} (hl : Heads.imaginaryUnit ∈ l)
-    (hE : E.Admits HeadSem.complex l) :
+theorem imaginaryUnit_complex {E : HeadInterpretation ℂ} {l : List HeadSemantics} (hl : Heads.imaginaryUnit ∈ l)
+    (hE : E.Admits HeadSemantics.complex l) :
     E.head ⟨"nums1", "i"⟩ [] = Complex.I ∧ E.headDefined ⟨"nums1", "i"⟩ [] := by
   have h := hE Heads.imaginaryUnit hl _ rfl
-  simp only [Ext.Gives, Heads.imaginaryUnit] at h
+  simp only [HeadInterpretation.GivesMeaning, Heads.imaginaryUnit] at h
   exact ⟨(h []).1, (h []).2.2 rfl⟩
 
 /-- `d² = q² b⁴` is `d = ±q b²`. -/
-theorem eq_or_eq_neg_of_sq_eq {q b d : 𝕜} (h : d ^ 2 = q ^ 2 * b ^ 4) :
+theorem eq_or_eq_neg_of_sq_eq_sq_mul_pow_four {q b d : 𝕜} (h : d ^ 2 = q ^ 2 * b ^ 4) :
     d = q * b ^ 2 ∨ d = -(q * b ^ 2) :=
   sq_eq_sq_iff_eq_or_eq_neg.1 (h.trans (by ring))
 
 /-- `S(b x)' = ε b sin (d x²)` with `ε = ±1`, for `d² = π² b⁴/4`. -/
-theorem fresnelS_deriv (S : SignCalc I) [CharZero 𝕜] {G : 𝕜 → 𝕜} (hG : IsFresnelS I G)
+theorem exists_sign_hasDerivAt_fresnelS_mul (S : SignSymmetryLaws I) [CharZero 𝕜] {G : 𝕜 → 𝕜} (hG : FresnelSHeadHasItsMeaning I G)
     {b d t : 𝕜} (hd : d ^ 2 = I.pi ^ 2 * 4⁻¹ * b ^ 4) (hb : b ≠ 0) :
     ∃ ε : 𝕜, (ε = 1 ∨ ε = -1) ∧ I.pi = 2 * ε * d * (b ^ 2)⁻¹ ∧
       HasDerivAt (fun v => G (b * v)) (ε * I.sin (d * t ^ 2) * b) t := by
-  rcases eq_or_eq_neg_of_sq_eq (q := I.pi * 2⁻¹) (b := b) (hd.trans (by ring)) with e | e
-  · refine ⟨1, .inl rfl, by rw [e]; field_simp, (hG.comp linear_deriv).congr_deriv ?_⟩
+  rcases eq_or_eq_neg_of_sq_eq_sq_mul_pow_four (q := I.pi * 2⁻¹) (b := b) (hd.trans (by ring)) with e | e
+  · refine ⟨1, .inl rfl, by rw [e]; field_simp, (hG.comp hasDerivAt_const_mul_self).congr_deriv ?_⟩
     rw [one_mul, e, show I.pi * 2⁻¹ * b ^ 2 * t ^ 2 = I.pi * 2⁻¹ * (b * t) ^ 2 by ring]
-  · refine ⟨-1, .inr rfl, by rw [e]; field_simp, (hG.comp linear_deriv).congr_deriv ?_⟩
+  · refine ⟨-1, .inr rfl, by rw [e]; field_simp, (hG.comp hasDerivAt_const_mul_self).congr_deriv ?_⟩
     rw [e, show -(I.pi * 2⁻¹ * b ^ 2) * t ^ 2 = -(I.pi * 2⁻¹ * (b * t) ^ 2) by ring, S.sin_neg]
     ring
 
 /-- `C(b x)' = b cos (d x²)`, for `d² = π² b⁴/4`; `ε = ±1` is the sign of `d/(π b²)`. -/
-theorem fresnelC_deriv (S : SignCalc I) [CharZero 𝕜] {G : 𝕜 → 𝕜} (hG : IsFresnelC I G)
+theorem exists_sign_hasDerivAt_fresnelC_mul (S : SignSymmetryLaws I) [CharZero 𝕜] {G : 𝕜 → 𝕜} (hG : FresnelCHeadHasItsMeaning I G)
     {b d t : 𝕜} (hd : d ^ 2 = I.pi ^ 2 * 4⁻¹ * b ^ 4) (hb : b ≠ 0) :
     ∃ ε : 𝕜, (ε = 1 ∨ ε = -1) ∧ I.pi = 2 * ε * d * (b ^ 2)⁻¹ ∧
       HasDerivAt (fun v => G (b * v)) (I.cos (d * t ^ 2) * b) t := by
-  rcases eq_or_eq_neg_of_sq_eq (q := I.pi * 2⁻¹) (b := b) (hd.trans (by ring)) with e | e
-  · refine ⟨1, .inl rfl, by rw [e]; field_simp, (hG.comp linear_deriv).congr_deriv ?_⟩
+  rcases eq_or_eq_neg_of_sq_eq_sq_mul_pow_four (q := I.pi * 2⁻¹) (b := b) (hd.trans (by ring)) with e | e
+  · refine ⟨1, .inl rfl, by rw [e]; field_simp, (hG.comp hasDerivAt_const_mul_self).congr_deriv ?_⟩
     rw [e, show I.pi * 2⁻¹ * b ^ 2 * t ^ 2 = I.pi * 2⁻¹ * (b * t) ^ 2 by ring]
-  · refine ⟨-1, .inr rfl, by rw [e]; field_simp, (hG.comp linear_deriv).congr_deriv ?_⟩
+  · refine ⟨-1, .inr rfl, by rw [e]; field_simp, (hG.comp hasDerivAt_const_mul_self).congr_deriv ?_⟩
     rw [e, show -(I.pi * 2⁻¹ * b ^ 2) * t ^ 2 = -(I.pi * 2⁻¹ * (b * t) ^ 2) by ring, S.cos_neg]
 
 theorem complex_sin_exp (u : ℂ) : Complex.sin u =
@@ -182,7 +182,7 @@ theorem complex_cos_exp (u : ℂ) : Complex.cos u =
   rw [Complex.cos, neg_mul, mul_comm u]; ring
 
 /-- A function on ℂ with derivative 0 and a zero vanishes. -/
-theorem eq_of_deriv_eq {f g f' : ℂ → ℂ} (hf : ∀ z, HasDerivAt f (f' z) z)
+theorem eq_of_hasDerivAt_eq_of_eq_zero {f g f' : ℂ → ℂ} (hf : ∀ z, HasDerivAt f (f' z) z)
     (hg : ∀ z, HasDerivAt g (f' z) z) (h0 : f 0 = g 0) (z : ℂ) : f z = g z := by
   have h := is_const_of_deriv_eq_zero (𝕜 := ℂ) (f := fun v => f v - g v)
     (fun v => ((hf v).sub (hg v)).differentiableAt)
@@ -191,19 +191,19 @@ theorem eq_of_deriv_eq {f g f' : ℂ → ℂ} (hf : ∀ z, HasDerivAt f (f' z) z
 
 section
 
-variable (E : Ext ℂ)
+variable (E : HeadInterpretation ℂ)
 
 /-- `e^(-(√π/2 (1 ± i) z)²) = e^(∓ iπz²/2)`, times the constants. -/
-theorem erf_scaled_deriv {s : ℂ} (z : ℂ) :
-    HasDerivAt (fun v => Heads.complexErf ((Interp.complex.withExt E).root
-        (Interp.complex.withExt E).pi 2 * 2⁻¹ * s * v))
+theorem hasDerivAt_complexErf_sqrt_pi_mul {s : ℂ} (z : ℂ) :
+    HasDerivAt (fun v => Heads.complexErf ((FieldInterpretation.complex.withHeadInterpretation E).root
+        (FieldInterpretation.complex.withHeadInterpretation E).pi 2 * 2⁻¹ * s * v))
       (s * Complex.exp (-(Real.pi * 4⁻¹ * s ^ 2 * z ^ 2))) z := by
-  have S := SignCalc.complex E
-  have h := (((ErfCalc.complex E).erf_deriv _).comp z (linear_deriv
-    (b := (Interp.complex.withExt E).root (Interp.complex.withExt E).pi 2 * 2⁻¹ * s) (t := z)))
+  have S := SignSymmetryLaws.complex E
+  have h := (((ErfDerivativeLaws.complex E).erf_deriv _).comp z (hasDerivAt_const_mul_self
+    (b := (FieldInterpretation.complex.withHeadInterpretation E).root (FieldInterpretation.complex.withHeadInterpretation E).pi 2 * 2⁻¹ * s) (t := z)))
   refine h.congr_deriv ?_
   have h1 := S.rootPi_ne
-  rw [show -((Interp.complex.withExt E).root (Interp.complex.withExt E).pi 2 * 2⁻¹ * s * z) ^ 2 =
+  rw [show -((FieldInterpretation.complex.withHeadInterpretation E).root (FieldInterpretation.complex.withHeadInterpretation E).pi 2 * 2⁻¹ * s * z) ^ 2 =
     -(Real.pi * 4⁻¹ * s ^ 2 * z ^ 2) by
       rw [mul_pow, mul_pow, mul_pow, S.rootPi_sq]
       change -((Real.pi : ℂ) * _ * _ * _) = _
@@ -212,13 +212,13 @@ theorem erf_scaled_deriv {s : ℂ} (z : ℂ) :
   rfl
 
 theorem complexFresnelS_erf (z : ℂ) : Heads.complexFresnelS z =
-    (1 + Complex.I) * 4⁻¹ * Heads.complexErf ((Interp.complex.withExt E).root
-        (Interp.complex.withExt E).pi 2 * 2⁻¹ * (1 + Complex.I) * z) +
-      (1 + -Complex.I) * 4⁻¹ * Heads.complexErf ((Interp.complex.withExt E).root
-        (Interp.complex.withExt E).pi 2 * 2⁻¹ * (1 + -Complex.I) * z) := by
-  refine eq_of_deriv_eq (g := fun z => _ * Heads.complexErf _ + _ * Heads.complexErf _)
-    Heads.hasDerivAt_complexFresnelS (fun z => (((erf_scaled_deriv E z).const_mul _).fun_add
-      ((erf_scaled_deriv E z).const_mul _)).congr_deriv ?_) ?_ z
+    (1 + Complex.I) * 4⁻¹ * Heads.complexErf ((FieldInterpretation.complex.withHeadInterpretation E).root
+        (FieldInterpretation.complex.withHeadInterpretation E).pi 2 * 2⁻¹ * (1 + Complex.I) * z) +
+      (1 + -Complex.I) * 4⁻¹ * Heads.complexErf ((FieldInterpretation.complex.withHeadInterpretation E).root
+        (FieldInterpretation.complex.withHeadInterpretation E).pi 2 * 2⁻¹ * (1 + -Complex.I) * z) := by
+  refine eq_of_hasDerivAt_eq_of_eq_zero (g := fun z => _ * Heads.complexErf _ + _ * Heads.complexErf _)
+    Heads.hasDerivAt_complexFresnelS (fun z => (((hasDerivAt_complexErf_sqrt_pi_mul E z).const_mul _).fun_add
+      ((hasDerivAt_complexErf_sqrt_pi_mul E z).const_mul _)).congr_deriv ?_) ?_ z
   · have hI := Complex.I_sq
     rw [complex_sin_exp, show -((Real.pi : ℂ) * 4⁻¹ * (1 + Complex.I) ^ 2 * z ^ 2) =
         -(Complex.I * (Real.pi * z ^ 2 / 2)) by linear_combination -(Real.pi * 4⁻¹ * z ^ 2) * hI,
@@ -230,13 +230,13 @@ theorem complexFresnelS_erf (z : ℂ) : Heads.complexFresnelS z =
   · simp [Heads.complexFresnelS, Heads.complexErf, ThirdParty.LeanDLMF.primitive]
 
 theorem complexFresnelC_erf (z : ℂ) : Heads.complexFresnelC z =
-    (1 + -Complex.I) * 4⁻¹ * Heads.complexErf ((Interp.complex.withExt E).root
-        (Interp.complex.withExt E).pi 2 * 2⁻¹ * (1 + Complex.I) * z) +
-      (1 + Complex.I) * 4⁻¹ * Heads.complexErf ((Interp.complex.withExt E).root
-        (Interp.complex.withExt E).pi 2 * 2⁻¹ * (1 + -Complex.I) * z) := by
-  refine eq_of_deriv_eq (g := fun z => _ * Heads.complexErf _ + _ * Heads.complexErf _)
-    Heads.hasDerivAt_complexFresnelC (fun z => (((erf_scaled_deriv E z).const_mul _).fun_add
-      ((erf_scaled_deriv E z).const_mul _)).congr_deriv ?_) ?_ z
+    (1 + -Complex.I) * 4⁻¹ * Heads.complexErf ((FieldInterpretation.complex.withHeadInterpretation E).root
+        (FieldInterpretation.complex.withHeadInterpretation E).pi 2 * 2⁻¹ * (1 + Complex.I) * z) +
+      (1 + Complex.I) * 4⁻¹ * Heads.complexErf ((FieldInterpretation.complex.withHeadInterpretation E).root
+        (FieldInterpretation.complex.withHeadInterpretation E).pi 2 * 2⁻¹ * (1 + -Complex.I) * z) := by
+  refine eq_of_hasDerivAt_eq_of_eq_zero (g := fun z => _ * Heads.complexErf _ + _ * Heads.complexErf _)
+    Heads.hasDerivAt_complexFresnelC (fun z => (((hasDerivAt_complexErf_sqrt_pi_mul E z).const_mul _).fun_add
+      ((hasDerivAt_complexErf_sqrt_pi_mul E z).const_mul _)).congr_deriv ?_) ?_ z
   · have hI := Complex.I_sq
     rw [complex_cos_exp, show -((Real.pi : ℂ) * 4⁻¹ * (1 + Complex.I) ^ 2 * z ^ 2) =
         -(Complex.I * (Real.pi * z ^ 2 / 2)) by linear_combination -(Real.pi * 4⁻¹ * z ^ 2) * hI,

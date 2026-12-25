@@ -28,7 +28,7 @@ theorem sumRange_cast (m : ℤ) (q : ℚ) : sumRange (m : α) (q : α) = Finset.
   have h : ratValue? (m : α) = some (m : ℚ) := by simpa using ratValue?_cast (α := α) (m : ℚ)
   simp [sumRange, h, ratValue?_cast]
 
-noncomputable def finiteSumMeaning : Meaning α :=
+noncomputable def finiteSumMeaning : HeadMeaning α :=
   .binder (fun fs xs => match fs, xs with
       | [f], [a, b] => ∑ k ∈ sumRange a b, f (k : α)
       | _, _ => 0)
@@ -37,7 +37,7 @@ noncomputable def finiteSumMeaning : Meaning α :=
           ∀ k ∈ sumRange a b, f.dom (k : α)
       | _, _ => False)
 
-noncomputable def finiteSum : HeadSem :=
+noncomputable def finiteSum : HeadSemantics :=
   { sym := ⟨"arith1", "sum"⟩, real := some finiteSumMeaning, complex := some finiteSumMeaning }
 
 end OSR.Heads

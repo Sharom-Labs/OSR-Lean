@@ -53,7 +53,7 @@ open OSR
 
 /-- The evidence for the meaning of a head symbol. -/
 structure SettledHead where
-  symbol : OMSymbol
+  symbol : OpenMathSymbol
   domains : List Domain := [.real, .complex]
   /-- The meaning is OSR's own convention, not one that a source defines. -/
   convention : Bool := false
@@ -75,97 +75,97 @@ def SettledHead.text (s : SettledHead) : String :=
 def SettledHead.assurance (s : SettledHead) : Assurance :=
   if s.obligations.isEmpty then .reviewed else .formallyRelated
 
-private def extends_ (n : Lean.Name) (note : String := "") : Obligation :=
+private def extensionAgreementObligation (n : Lean.Name) (note : String := "") : Obligation :=
   { cmp := "(real/complex agreement)", theoremName := n, note := note }
 
-private def prop (cmp : String) (n : Lean.Name) (note : String := "") : Obligation :=
+private def propertyObligation (cmp : String) (n : Lean.Name) (note : String := "") : Obligation :=
   { cmp, theoremName := n, note }
 
 /-- The settled heads. -/
 def settledHeads : List SettledHead := [
   /- Functions defined by an integral -/
   { symbol := ⟨"rubi1", "Erf"⟩, source := "DLMF 7.2.1.", numeric := true,
-    obligations := [prop "erf' z = 2/√π e^(-z²)" ``Heads.hasDerivAt_complexErf, extends_ ``Heads.complexErf_ofReal] },
+    obligations := [propertyObligation "erf' z = 2/√π e^(-z²)" ``Heads.hasDerivAt_complexErf, extensionAgreementObligation ``Heads.complexErf_ofReal] },
   { symbol := ⟨"rubi1", "Erfc"⟩, source := "DLMF 7.2.2.", numeric := true,
-    obligations := [prop "erfc' z = -2/√π e^(-z²)" ``Heads.hasDerivAt_complexErfc, extends_ ``Heads.complexErfc_ofReal] },
+    obligations := [propertyObligation "erfc' z = -2/√π e^(-z²)" ``Heads.hasDerivAt_complexErfc, extensionAgreementObligation ``Heads.complexErfc_ofReal] },
   { symbol := ⟨"rubi1", "Erfi"⟩, source := "Mathematica's Erfi, erf(i z)/i, with erf as in DLMF 7.2.1.", numeric := true,
-    obligations := [prop "erfi z = -i erf(i z)" ``Heads.complexErfi_eq, extends_ ``Heads.complexErfi_ofReal] },
+    obligations := [propertyObligation "erfi z = -i erf(i z)" ``Heads.complexErfi_eq_neg_I_mul_complexErf, extensionAgreementObligation ``Heads.complexErfi_ofReal] },
   { symbol := ⟨"rubi1", "FresnelS"⟩, source := "DLMF 7.2.8, with the factor π/2 in the integrand.", numeric := true,
-    obligations := [prop "S' z = sin(π z²/2)" ``Heads.hasDerivAt_complexFresnelS, extends_ ``Heads.complexFresnelS_ofReal] },
+    obligations := [propertyObligation "S' z = sin(π z²/2)" ``Heads.hasDerivAt_complexFresnelS, extensionAgreementObligation ``Heads.complexFresnelS_ofReal] },
   { symbol := ⟨"rubi1", "FresnelC"⟩, source := "DLMF 7.2.7, with the factor π/2 in the integrand.", numeric := true,
-    obligations := [prop "C' z = cos(π z²/2)" ``Heads.hasDerivAt_complexFresnelC, extends_ ``Heads.complexFresnelC_ofReal] },
+    obligations := [propertyObligation "C' z = cos(π z²/2)" ``Heads.hasDerivAt_complexFresnelC, extensionAgreementObligation ``Heads.complexFresnelC_ofReal] },
   { symbol := ⟨"rubi1", "SinIntegral"⟩, source := "DLMF 6.2.9.", numeric := true,
-    obligations := [prop "Si' z = sin z / z" ``Heads.hasDerivAt_complexSinIntegral, extends_ ``Heads.complexSinIntegral_ofReal] },
+    obligations := [propertyObligation "Si' z = sin z / z" ``Heads.hasDerivAt_complexSinIntegral, extensionAgreementObligation ``Heads.complexSinIntegral_ofReal] },
   { symbol := ⟨"rubi1", "SinhIntegral"⟩, source := "DLMF 6.2.15.", numeric := true,
-    obligations := [prop "Shi' z = sinh z / z" ``Heads.hasDerivAt_complexSinhIntegral, extends_ ``Heads.complexSinhIntegral_ofReal] },
+    obligations := [propertyObligation "Shi' z = sinh z / z" ``Heads.hasDerivAt_complexSinhIntegral, extensionAgreementObligation ``Heads.complexSinhIntegral_ofReal] },
   { symbol := ⟨"rubi1", "CosIntegral"⟩, source := "DLMF 6.2.13, the principal value; undefined on the cut (-∞, 0].", numeric := true,
-    obligations := [prop "Ci' z = cos z / z" ``Heads.hasDerivAt_complexCosIntegral, extends_ ``Heads.complexCosIntegral_ofReal] },
+    obligations := [propertyObligation "Ci' z = cos z / z" ``Heads.hasDerivAt_complexCosIntegral, extensionAgreementObligation ``Heads.complexCosIntegral_ofReal] },
   { symbol := ⟨"rubi1", "CoshIntegral"⟩, source := "DLMF 6.2.16, the principal value; undefined on the cut (-∞, 0].", numeric := true,
-    obligations := [prop "Chi' z = cosh z / z" ``Heads.hasDerivAt_complexCoshIntegral, extends_ ``Heads.complexCoshIntegral_ofReal] },
+    obligations := [propertyObligation "Chi' z = cosh z / z" ``Heads.hasDerivAt_complexCoshIntegral, extensionAgreementObligation ``Heads.complexCoshIntegral_ofReal] },
   { symbol := ⟨"rubi1", "ExpIntegralEi"⟩, numeric := true,
     source := "DLMF 6.2.5 over ℝ (a principal value for x > 0); over ℂ Mathematica's ExpIntegralEi, undefined on the cut (-∞, 0].",
     note := "For x < 0 the real function has a value and the complex one, on its cut, has none.",
-    obligations := [prop "Ei' z = e^z / z" ``Heads.hasDerivAt_complexExpIntegralEi,
-      prop "Ei' x = e^x / x" ``Heads.hasDerivAt_realExpIntegralEi, extends_ ``Heads.complexExpIntegralEi_ofReal "for x > 0"] },
+    obligations := [propertyObligation "Ei' z = e^z / z" ``Heads.hasDerivAt_complexExpIntegralEi,
+      propertyObligation "Ei' x = e^x / x" ``Heads.hasDerivAt_realExpIntegralEi, extensionAgreementObligation ``Heads.complexExpIntegralEi_ofReal "for x > 0"] },
   { symbol := ⟨"rubi1", "LogIntegral"⟩, numeric := true,
     source := "DLMF 6.2.8, li x = Ei(ln x); over ℂ Mathematica's LogIntegral, undefined on the cut (-∞, 1].",
     note := "For 0 < x < 1 the real function has a value and the complex one, on its cut, has none.",
-    obligations := [prop "li' z = 1 / ln z" ``Heads.hasDerivAt_complexLogIntegral,
-      prop "li' x = 1 / ln x" ``Heads.hasDerivAt_realLogIntegral, extends_ ``Heads.complexLogIntegral_ofReal "for x > 1"] },
+    obligations := [propertyObligation "li' z = 1 / ln z" ``Heads.hasDerivAt_complexLogIntegral,
+      propertyObligation "li' x = 1 / ln x" ``Heads.hasDerivAt_realLogIntegral, extensionAgreementObligation ``Heads.complexLogIntegral_ofReal "for x > 1"] },
   /- The gamma function and its relatives -/
   { symbol := ⟨"hypergeo0", "gamma"⟩, numeric := true,
     source := "the OpenMath CD hypergeo0 (whose integral has the misprint e^(-z) for e^(-t)) and DLMF 5.2.1; the values are Mathlib's Gamma.",
-    obligations := [prop "gamma(z) = int_0^infinity t^(z-1) e^(-t) dt" ``MappingEvidence.gamma_complex_cmp "for Re z > 0",
-      prop "gamma(x) = int_0^infinity t^(x-1) e^(-t) dt" ``MappingEvidence.gamma_real_cmp "for x > 0",
-      prop "gamma(z + 1) = z gamma(z)" ``Complex.Gamma_add_one "for z ≠ 0", extends_ ``Complex.Gamma_ofReal] },
+    obligations := [propertyObligation "gamma(z) = int_0^infinity t^(z-1) e^(-t) dt" ``MappingEvidence.complex_gamma_eq_integral "for Re z > 0",
+      propertyObligation "gamma(x) = int_0^infinity t^(x-1) e^(-t) dt" ``MappingEvidence.real_gamma_eq_integral "for x > 0",
+      propertyObligation "gamma(z + 1) = z gamma(z)" ``Complex.Gamma_add_one "for z ≠ 0", extensionAgreementObligation ``Complex.Gamma_ofReal] },
   { symbol := ⟨"rubi1", "Gamma"⟩, source := "DLMF 8.2.2, the principal value; undefined on the cut (-∞, 0] unless a is a positive integer.", numeric := true,
-    obligations := [extends_ ``Toolkit.complexIncompleteGamma_ofReal] },
+    obligations := [extensionAgreementObligation ``Toolkit.complexIncompleteGamma_ofReal] },
   { symbol := ⟨"rubi1", "ExpIntegralE"⟩, source := "DLMF 8.19.1, the principal value.", numeric := true,
-    obligations := [prop "E_n' z = -E_(n-1) z" ``Heads.hasDerivAt_complexExpIntegralE, extends_ ``Heads.complexExpIntegralE_ofReal] },
+    obligations := [propertyObligation "E_n' z = -E_(n-1) z" ``Heads.hasDerivAt_complexExpIntegralE, extensionAgreementObligation ``Heads.complexExpIntegralE_ofReal] },
   { symbol := ⟨"rubi1", "LogGamma"⟩, numeric := true,
     source := "Mathematica's LogGamma, the integral of ψ (DLMF 5.2.2) from 1; undefined on the cut (-∞, 0].",
     note := "It is not log Γ(z), which has other cuts.",
-    obligations := [prop "exp(LogGamma z) = Γ(z)" ``Heads.exp_complexLogGamma,
-      prop "LogGamma x = ln Γ(x)" ``Heads.realLogGamma_eq "for x > 0", extends_ ``Heads.complexLogGamma_ofReal] },
+    obligations := [propertyObligation "exp(LogGamma z) = Γ(z)" ``Heads.exp_complexLogGamma,
+      propertyObligation "LogGamma x = ln Γ(x)" ``Heads.realLogGamma_eq_log_gamma "for x > 0", extensionAgreementObligation ``Heads.complexLogGamma_ofReal] },
   { symbol := ⟨"rubi1", "PolyGamma"⟩, numeric := true,
     source := "DLMF 5.2.2 and 5.15 for the orders 0, 1, 2, …; Mathematica's PolyGamma for the orders -1, -2, ….",
-    obligations := [prop "d/dz PolyGamma[n, z] = PolyGamma[n + 1, z]" ``Toolkit.hasDerivAt_complexPolyGamma,
-      extends_ ``Toolkit.complexPolyGamma_ofReal] },
+    obligations := [propertyObligation "d/dz PolyGamma[n, z] = PolyGamma[n + 1, z]" ``Toolkit.hasDerivAt_complexPolyGamma,
+      extensionAgreementObligation ``Toolkit.complexPolyGamma_ofReal] },
   { symbol := ⟨"rubi1", "Zeta"⟩, source := "DLMF 25.11.1 for Re s > 1, and its continuation in s; for Re a > 0 only.", numeric := true,
-    obligations := [prop "ζ(s, 1) = ζ(s)" ``Toolkit.hurwitz_one "for s ≠ 1", extends_ ``Toolkit.hurwitz_ofReal] },
+    obligations := [propertyObligation "ζ(s, 1) = ζ(s)" ``Toolkit.hurwitzZetaContinuation_one "for s ≠ 1", extensionAgreementObligation ``Toolkit.hurwitzZetaContinuation_ofReal] },
   /- Series -/
   { symbol := ⟨"rubi1", "BesselJ"⟩, source := "DLMF 10.2.2, the principal value; the values are Mathlib's besselJ.", numeric := true,
-    obligations := [extends_ ``Toolkit.besselJ_ofReal] },
+    obligations := [extensionAgreementObligation ``Toolkit.besselJ_ofReal] },
   { symbol := ⟨"rubi1", "PolyLog"⟩, source := "DLMF 25.12.10 for |z| < 1, and its continuation; undefined on the cut [1, ∞).", numeric := true,
-    obligations := [prop "Li_s z = Σ z^n / n^s" ``Heads.hasSum_complexPolyLog "for |z| < 1",
-      prop "z Li_s' z = Li_(s-1) z" ``Heads.hasDerivAt_complexPolyLog, extends_ ``Heads.complexPolyLog_ofReal] },
+    obligations := [propertyObligation "Li_s z = Σ z^n / n^s" ``Heads.hasSum_complexPolyLog "for |z| < 1",
+      propertyObligation "z Li_s' z = Li_(s-1) z" ``Heads.hasDerivAt_complexPolyLog, extensionAgreementObligation ``Heads.complexPolyLog_ofReal] },
   { symbol := ⟨"osr1", "re_polylog"⟩, domains := [.real], convention := true, numeric := true,
     source := "a symbol of OSR, the real part of the principal polylogarithm for a real argument, also on the cut, where both limits have the same real part.",
-    obligations := [prop "limit of Re Li_2" ``Toolkit.tendsto_re_complexPolyLog_two, prop "limit of Re Li_3" ``Toolkit.tendsto_re_complexPolyLog_three,
-      prop "limit of Re Li_4" ``Toolkit.tendsto_re_complexPolyLog_four] },
+    obligations := [propertyObligation "limit of Re Li_2" ``Toolkit.tendsto_re_complexPolyLog_two, propertyObligation "limit of Re Li_3" ``Toolkit.tendsto_re_complexPolyLog_three,
+      propertyObligation "limit of Re Li_4" ``Toolkit.tendsto_re_complexPolyLog_four] },
   { symbol := ⟨"rubi1", "ProductLog"⟩, source := "DLMF 4.13.1, the principal branch; undefined on the cut (-∞, -1/e].", numeric := true,
-    obligations := [prop "W e^W = z" ``Heads.complexProductLog_mul_exp, prop "W(y e^y) = y" ``Heads.realProductLog_eq "for real y > -1",
-      extends_ ``Heads.complexProductLog_ofReal] },
+    obligations := [propertyObligation "W e^W = z" ``Heads.complexProductLog_mul_exp, propertyObligation "W(y e^y) = y" ``Heads.realProductLog_of_mul_exp_self "for real y > -1",
+      extensionAgreementObligation ``Heads.complexProductLog_ofReal] },
   { symbol := ⟨"rubi1", "Hypergeometric2F1"⟩, source := "DLMF 15.2.1, the principal branch, for c = b + 1 or c = a + 1 only; undefined on the cut [1, ∞).", numeric := true,
-    obligations := [prop "the sum of the hypergeometric series" ``Toolkit.hypergeometric2F1_eq "for |z| < 1",
-      extends_ ``Toolkit.hypergeometric2F1_ofReal] },
+    obligations := [propertyObligation "the sum of the hypergeometric series" ``Toolkit.hypergeometric2F1_eq_mathlib_of_norm_lt_one "for |z| < 1",
+      extensionAgreementObligation ``Toolkit.hypergeometric2F1_ofReal] },
   { symbol := ⟨"rubi1", "HypergeometricPFQ"⟩, source := "DLMF 16.2.1, for p ≤ q, and for the one form of ₃F₂ that RUBI uses, undefined on its cut [1, ∞).", numeric := true,
-    obligations := [prop "the sum of the series of ₃F₂" ``Toolkit.hypergeometric3F2_hasSum "for |z| < 1",
-      extends_ ``Toolkit.hypergeometricPFQ_ofReal, extends_ ``Toolkit.hypergeometric3F2_ofReal] },
+    obligations := [propertyObligation "the sum of the series of ₃F₂" ``Toolkit.specialHypergeometric3F2_hasSum "for |z| < 1",
+      extensionAgreementObligation ``Toolkit.hypergeometricPFQ_ofReal, extensionAgreementObligation ``Toolkit.specialHypergeometric3F2_ofReal] },
   { symbol := ⟨"rubi1", "AppellF1"⟩, source := "DLMF 16.13.1 and 16.15.1, for c = a + 1 only; undefined for x or y on the cut [1, ∞).", numeric := true,
-    obligations := [prop "F₁(a; b, 0; a + 1; x, y) = ₂F₁(b, a; a + 1; x)" ``Toolkit.appellF1_zero, extends_ ``Toolkit.appellF1_ofReal] },
+    obligations := [propertyObligation "F₁(a; b, 0; a + 1; x, y) = ₂F₁(b, a; a + 1; x)" ``Toolkit.appellF1_second_exponent_zero, extensionAgreementObligation ``Toolkit.appellF1_ofReal] },
   /- Elliptic integrals -/
   { symbol := ⟨"rubi1", "EllipticF"⟩, source := "DLMF 19.2.4, with m = k².", numeric := true,
-    obligations := [prop "dF/dφ = 1/√(1 - m sin² φ)" ``Heads.hasDerivAt_complexEllipticF, extends_ ``Heads.complexEllipticF_ofReal,
-      prop "Legendre's F(φ, k) for real φ and m = k² < 1" ``MappingEvidence.complexEllipticF_legendre] },
+    obligations := [propertyObligation "dF/dφ = 1/√(1 - m sin² φ)" ``Heads.hasDerivAt_complexEllipticF, extensionAgreementObligation ``Heads.complexEllipticF_ofReal,
+      propertyObligation "Legendre's F(φ, k) for real φ and m = k² < 1" ``MappingEvidence.complexEllipticF_eq_legendre_integral] },
   { symbol := ⟨"rubi1", "EllipticE"⟩, source := "DLMF 19.2.5, with m = k².", numeric := true,
-    obligations := [prop "dE/dφ = √(1 - m sin² φ)" ``Heads.hasDerivAt_complexEllipticE, extends_ ``Heads.complexEllipticE_ofReal,
-      prop "Legendre's E(φ, k) for real φ and m = k² < 1" ``MappingEvidence.complexEllipticE_legendre] },
+    obligations := [propertyObligation "dE/dφ = √(1 - m sin² φ)" ``Heads.hasDerivAt_complexEllipticE, extensionAgreementObligation ``Heads.complexEllipticE_ofReal,
+      propertyObligation "Legendre's E(φ, k) for real φ and m = k² < 1" ``MappingEvidence.complexEllipticE_eq_legendre_integral] },
   { symbol := ⟨"rubi1", "EllipticPi"⟩, domains := [.real], numeric := true,
     source := "DLMF 19.2.7, with n = α² and m = k²; for n > 1 the Cauchy principal value, by the change of characteristic of DLMF 19.7.8.",
     note := "That the formula for n > 1 is the principal value is not proved in Lean.",
-    obligations := [prop "dΠ/dφ = 1/((1 - n sin² φ) √(1 - m sin² φ))" ``Heads.hasDerivAt_realEllipticPi,
-      prop "Legendre's Π(φ, α², k) for n = α² < 1 and m = k² < 1" ``MappingEvidence.realEllipticPi_legendre] },
+    obligations := [propertyObligation "dΠ/dφ = 1/((1 - n sin² φ) √(1 - m sin² φ))" ``Heads.hasDerivAt_realEllipticPi,
+      propertyObligation "Legendre's Π(φ, α², k) for n = α² < 1 and m = k² < 1" ``MappingEvidence.realEllipticPi_eq_legendre_integral] },
   { symbol := ⟨"rubi1", "EllipticPi"⟩, domains := [.complex], convention := true, numeric := true,
     source := "the integral of 1/((1 - n sin² θ) √(1 - m sin² θ)) from 0 to φ, along the real axis to the multiple of π nearest to Re φ, and from there \
       through the points θ with sin θ = t sin φ for t from 0 to 1. For real n > 1 the part along the real axis meets poles, and it is the Cauchy principal value, the \
@@ -174,59 +174,59 @@ def settledHeads : List SettledHead := [
       mpmath have it. For real n > 1 and |Re φ| > π/2 mpmath takes one of the two values whose mean this is. Mathematica's EllipticPi has further jumps, where the integrand is continuous: at some points \
       it differs by the residue π √n / √((1 - n) (n - m)), for example at (n, φ, m) = (1.29, 1.5 + 0.4 i, -1.89) and (-2.79, 0.54 + 0.99 i, 0.18 - 2.4 i). \
       That the formula for real n > 1 is the principal value is not proved in Lean.",
-    obligations := [prop "dΠ/dφ = 1/((1 - n sin² φ) √(1 - m sin² φ))" ``Heads.hasDerivAt_complexEllipticPi, extends_ ``Heads.complexEllipticPi_ofReal,
-      prop "Legendre's Π(φ, α², k) for real φ, n = α² < 1, and m = k² < 1" ``MappingEvidence.complexEllipticPi_legendre] },
+    obligations := [propertyObligation "dΠ/dφ = 1/((1 - n sin² φ) √(1 - m sin² φ))" ``Heads.hasDerivAt_complexEllipticPi, extensionAgreementObligation ``Heads.complexEllipticPi_ofReal,
+      propertyObligation "Legendre's Π(φ, α², k) for real φ, n = α² < 1, and m = k² < 1" ``MappingEvidence.complexEllipticPi_eq_legendre_integral] },
   /- Functions of two values -/
   { symbol := ⟨"rubi1", "Atan2"⟩, numeric := true,
     source := "Mathematica's ArcTan[x, y], x first. Over ℝ: the angle of the point (x, y) in (-π, π], Mathlib's Complex.arg(x + i y); no value at (0, 0). \
       Over ℂ: -i ln((x + i y)/√(x² + y²)), with the principal logarithm and square root, and without a value on their branch cuts, where x² + y² or (x + i y)/√(x² + y²) is in (-∞, 0].",
     note := "For real x < 0 and y = 0 the function over ℝ has the value π, and the function over ℂ has no value.",
-    obligations := [prop "√(x² + y²) cos θ = x over ℝ" ``Heads.sqrt_mul_cos_realAtan2, prop "√(x² + y²) sin θ = y over ℝ" ``Heads.sqrt_mul_sin_realAtan2,
-      prop "√(x² + y²) cos θ = x over ℂ" ``Heads.radius_mul_cos_complexAtan2, prop "√(x² + y²) sin θ = y over ℂ" ``Heads.radius_mul_sin_complexAtan2,
-      prop "for real x and y the function over ℂ has a value where x > 0 or y ≠ 0" ``Heads.complexAtan2Domain_ofReal, extends_ ``Heads.complexAtan2_ofReal] },
+    obligations := [propertyObligation "√(x² + y²) cos θ = x over ℝ" ``Heads.sqrt_mul_cos_realAtan2, propertyObligation "√(x² + y²) sin θ = y over ℝ" ``Heads.sqrt_mul_sin_realAtan2,
+      propertyObligation "√(x² + y²) cos θ = x over ℂ" ``Heads.radius_mul_cos_complexAtan2, propertyObligation "√(x² + y²) sin θ = y over ℂ" ``Heads.radius_mul_sin_complexAtan2,
+      propertyObligation "for real x and y the function over ℂ has a value where x > 0 or y ≠ 0" ``Heads.complexAtan2Domain_ofReal, extensionAgreementObligation ``Heads.complexAtan2_ofReal] },
   { symbol := ⟨"arith1", "gcd"⟩, numeric := true,
     source := "the OpenMath CD arith1: the greatest common divisor, here of two integers; Mathlib's Int.gcd.",
     note := "gcd(0, 0) is 0, as in Mathlib and Mathematica, although the CD says that a gcd is positive. No value if an argument is not an integer.",
-    obligations := [prop "it divides both, every common divisor divides it, and it is 0 only for (0, 0)" ``MappingEvidence.gcd_cmp] },
+    obligations := [propertyObligation "it divides both, every common divisor divides it, and it is 0 only for (0, 0)" ``MappingEvidence.gcd_intValue_is_greatest_common_divisor] },
   /- Sums and derivatives -/
   { symbol := ⟨"arith1", "sum"⟩, source := "the OpenMath CDs arith1 and interval1: sum(integer_interval(a, b), λk. u) is the sum of u over the integers k with a ≤ k ≤ b; 0 if there is none.",
     note := "a must be an integer and b a rational number; u must have a value at each of these k.",
-    obligations := [prop "n in integer_interval(a, b) iff n in Z, a ≤ n, and n ≤ b" ``MappingEvidence.sumRange_spec,
-      prop "the sum over integer_interval(m, n)" ``MappingEvidence.finiteSum_spec] },
+    obligations := [propertyObligation "n in integer_interval(a, b) iff n in Z, a ≤ n, and n ≤ b" ``MappingEvidence.mem_sumRange_iff,
+      propertyObligation "the sum over integer_interval(m, n)" ``MappingEvidence.finiteSumMeaning_eq_sum_Icc] },
   { symbol := ⟨"calculus1", "diff"⟩, source := "the OpenMath CD calculus1: diff(λx. u)(t) is the derivative of u at t, where u is defined near t and differentiable at t.",
-    obligations := [prop "diff(f)(t) = f'(t)" ``MappingEvidence.derivative_spec,
-      prop "diff(lambda y:a(y) + b(y))(x) = diff(lambda y:a(y))(x) + diff(lambda y:b(y))(x)" ``MappingEvidence.derivative_cmp1,
-      prop "diff(lambda y:a(y) * b(y))(x) = diff(lambda y:a(y))(x) * b(x) + a(x) * diff(lambda y:b(y))(x)" ``MappingEvidence.derivative_cmp2] },
+    obligations := [propertyObligation "diff(f)(t) = f'(t)" ``MappingEvidence.derivativeMeaning_hasDerivAt,
+      propertyObligation "diff(lambda y:a(y) + b(y))(x) = diff(lambda y:a(y))(x) + diff(lambda y:b(y))(x)" ``MappingEvidence.derivativeMeaning_add,
+      propertyObligation "diff(lambda y:a(y) * b(y))(x) = diff(lambda y:a(y))(x) * b(x) + a(x) * diff(lambda y:b(y))(x)" ``MappingEvidence.derivativeMeaning_mul] },
   /- Constants and numbers -/
   { symbol := ⟨"nums1", "gamma"⟩, source := "the OpenMath CD nums1 and DLMF 5.2.3; Mathlib's eulerMascheroniConstant.",
-    obligations := [prop "gamma = limit_(m -> infinity)(sum_(j ranges from 1 to m)(1/j) - ln m)" ``MappingEvidence.eulerGamma_cmp] },
+    obligations := [propertyObligation "gamma = limit_(m -> infinity)(sum_(j ranges from 1 to m)(1/j) - ln m)" ``MappingEvidence.tendsto_harmonic_sub_log_eulerMascheroniConstant] },
   { symbol := ⟨"nums1", "i"⟩, domains := [.complex], source := "the OpenMath CD nums1, the square root of -1; Mathlib's Complex.I.",
-    obligations := [prop "i^2 = -1" ``Complex.I_sq] },
+    obligations := [propertyObligation "i^2 = -1" ``Complex.I_sq] },
   { symbol := ⟨"combinat1", "binomial"⟩, source := "the OpenMath CD combinat1; for natural numbers only.",
-    obligations := [prop "binomial(n,m) = n!/(m!*(n-m)!)" ``MappingEvidence.binomial_cmp "for m ≤ n"] },
+    obligations := [propertyObligation "binomial(n,m) = n!/(m!*(n-m)!)" ``MappingEvidence.choose_natValue_eq_factorial_div "for m ≤ n"] },
   { symbol := ⟨"rubi1", "Numerator"⟩, source := "the numerator of a rational number in lowest terms with a positive denominator; undefined where the value is not rational.",
-    obligations := [prop "the numerator of p/q is p, for coprime p and q > 0" ``MappingEvidence.numerator_denominator] },
+    obligations := [propertyObligation "the numerator of p/q is p, for coprime p and q > 0" ``MappingEvidence.rat_value_div_eq_of_coprime] },
   { symbol := ⟨"rubi1", "Denominator"⟩, source := "the positive denominator of a rational number in lowest terms; undefined where the value is not rational.",
-    obligations := [prop "the denominator of p/q is q, for coprime p and q > 0" ``MappingEvidence.numerator_denominator] },
+    obligations := [propertyObligation "the denominator of p/q is q, for coprime p and q > 0" ``MappingEvidence.rat_value_div_eq_of_coprime] },
   { symbol := ⟨"rubi1", "IntPart"⟩, domains := [.real], source := "Mathematica's IntegerPart, rounding toward 0.",
     note := "RUBI's IntPart goes by the form of an expression: IntPart[Pi] is 0. No rule is stated with this symbol.",
-    obligations := [prop "|v - IntPart v| < 1, with the sign of v" ``MappingEvidence.intPart_spec] },
+    obligations := [propertyObligation "|v - IntPart v| < 1, with the sign of v" ``MappingEvidence.abs_sub_intPart_lt_one_and_same_sign] },
   { symbol := ⟨"rubi1", "FracPart"⟩, domains := [.real], source := "Mathematica's FractionalPart, v - IntPart v.",
     note := "RUBI's FracPart goes by the form of an expression: FracPart[Pi] is Pi. No rule is stated with this symbol.",
-    obligations := [prop "|FracPart v| < 1, with the sign of v" ``MappingEvidence.intPart_spec] },
+    obligations := [propertyObligation "|FracPart v| < 1, with the sign of v" ``MappingEvidence.abs_sub_intPart_lt_one_and_same_sign] },
   /- Polynomials -/
   { symbol := ⟨"rubi1", "PolyQ"⟩, convention := true,
     source := "PolyQ(P) says that the values of P are those of a polynomial. RUBI's test looks at the form of P. It also accepts some expressions without this property, such as (x^2 - 1)/(x - 1), which has no value at x = 1." },
   { symbol := ⟨"rubi1", "Coeff"⟩, source := "the coefficient of x^k of the polynomial that has the values of P.",
-    obligations := [prop "P(v) = Σ Coeff(P, k) v^k, k ≤ Expon(P)" ``MappingEvidence.coeff_expon] },
+    obligations := [propertyObligation "P(v) = Σ Coeff(P, k) v^k, k ≤ Expon(P)" ``MappingEvidence.polynomial_function_eq_sum_coeff_mul_pow] },
   { symbol := ⟨"rubi1", "Expon"⟩, source := "the degree of the polynomial that has the values of P; undefined for the zero polynomial.",
-    obligations := [prop "Coeff(P, Expon(P)) ≠ 0, and the later coefficients are 0" ``MappingEvidence.expon_coeff_ne_zero] },
+    obligations := [propertyObligation "Coeff(P, Expon(P)) ≠ 0, and the later coefficients are 0" ``MappingEvidence.coeff_natDegree_ne_zero_and_coeff_above_eq_zero] },
   { symbol := ⟨"rubi1", "PolynomialQuotient"⟩, source := "the quotient of the division of polynomials with remainder; undefined for the divisor 0.",
-    obligations := [prop "P = Q PolynomialQuotient(P, Q) + PolynomialRemainder(P, Q)" ``MappingEvidence.quotient_remainder,
-      prop "the remainder has a smaller degree than Q" ``MappingEvidence.remainder_degree] },
+    obligations := [propertyObligation "P = Q PolynomialQuotient(P, Q) + PolynomialRemainder(P, Q)" ``MappingEvidence.polynomial_function_eq_mul_quotient_add_remainder,
+      propertyObligation "the remainder has a smaller degree than Q" ``MappingEvidence.degree_polynomial_remainder_lt] },
   { symbol := ⟨"rubi1", "PolynomialRemainder"⟩, source := "the remainder of the division of polynomials; undefined for the divisor 0.",
-    obligations := [prop "P = Q PolynomialQuotient(P, Q) + PolynomialRemainder(P, Q)" ``MappingEvidence.quotient_remainder,
-      prop "the remainder has a smaller degree than Q" ``MappingEvidence.remainder_degree] },
+    obligations := [propertyObligation "P = Q PolynomialQuotient(P, Q) + PolynomialRemainder(P, Q)" ``MappingEvidence.polynomial_function_eq_mul_quotient_add_remainder,
+      propertyObligation "the remainder has a smaller degree than Q" ``MappingEvidence.degree_polynomial_remainder_lt] },
   /- Conditions on functions: symbols of OSR -/
   { symbol := ⟨"osr1", "identity"⟩, convention := true, source := "two functions are defined everywhere and equal." },
   { symbol := ⟨"osr1", "constant"⟩, convention := true, source := "a function is defined everywhere and has one value." },
@@ -234,23 +234,23 @@ def settledHeads : List SettledHead := [
   { symbol := ⟨"osr1", "differentiable"⟩, convention := true, source := "a function is differentiable at every point near which it is defined." },
   { symbol := ⟨"osr1", "piecewiseLinear"⟩, convention := true, source := "one constant other than 0 is the derivative of a function at every point near which it is defined." },
   { symbol := ⟨"osr1", "nonconstant"⟩, convention := true, source := "a function is constant near no point near which it is defined.",
-    obligations := [prop "x has this property" ``MappingEvidence.nonconstant_id] },
+    obligations := [propertyObligation "x has this property" ``MappingEvidence.not_eventually_eq_self] },
   { symbol := ⟨"osr1", "defined_near"⟩, convention := true, source := "for a function u of y and a function y of x: at every point near which u(y(x)) is defined, u is defined near the value of y.",
-    obligations := [prop "every u that is defined everywhere has this property" ``MappingEvidence.definedNear_total] },
+    obligations := [propertyObligation "every u that is defined everywhere has this property" ``MappingEvidence.definedNear_of_defined_everywhere] },
   { symbol := ⟨"osr1", "open_domain"⟩, convention := true, source := "a function is defined near every point where it is defined.",
-    obligations := [prop "it implies osr1#defined_near for every y" ``MappingEvidence.openDomain_definedNear] },
+    obligations := [propertyObligation "it implies osr1#defined_near for every y" ``MappingEvidence.definedNear_of_openDomain] },
   { symbol := ⟨"osr1", "apart"⟩, convention := true, source := "two functions differ at every point where both are defined." },
   { symbol := ⟨"osr1", "above"⟩, convention := true, source := "the difference of two functions is a positive real number at every point where both are defined." }]
 
 /-- The evidence for a head in a domain, if its meaning is settled there. -/
-def settled? (s : OMSymbol) (d : Domain) : Option SettledHead :=
+def settled? (s : OpenMathSymbol) (d : Domain) : Option SettledHead :=
   settledHeads.find? fun h => h.symbol == s && h.domains.contains d
 
 /-- The heads whose meaning is not settled: the domains, and the open question. -/
-def openQuestions : List (OMSymbol × List Domain × String) := []
+def openQuestions : List (OpenMathSymbol × List Domain × String) := []
 
 /-- The open questions about a head in a domain. -/
-def unresolved (s : OMSymbol) (d : Domain) : List String :=
+def openQuestionsAbout (s : OpenMathSymbol) (d : Domain) : List String :=
   openQuestions.filterMap fun (t, ds, q) => if t == s && ds.contains d then some q else none
 
 end OSRExport

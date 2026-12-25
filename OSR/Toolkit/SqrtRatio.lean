@@ -24,7 +24,7 @@ namespace OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
 /-- If `p² + q² = 2` and both real parts are positive, so are those of `p / q` and `p q`. -/
-theorem complex_ratio_re {p q : ℂ} (hp : 0 < p.re) (hq : 0 < q.re) (h : p ^ 2 + q ^ 2 = 2) :
+theorem re_div_and_re_mul_pos_of_sq_add_sq {p q : ℂ} (hp : 0 < p.re) (hq : 0 < q.re) (h : p ^ 2 + q ^ 2 = 2) :
     0 < (p * q⁻¹).re ∧ 0 < (p * q).re := by
   have h1 := congrArg Complex.re h
   have h2 := congrArg Complex.im h
@@ -48,10 +48,10 @@ theorem complex_ratio_re {p q : ℂ} (hp : 0 < p.re) (hq : 0 < q.re) (h : p ^ 2 
     (a * c + b * d) / Complex.normSq q by ring]
   exact div_pos h9 h0
 
-theorem complex_sqrt_sq (z : ℂ) : FnC.sqrt z ^ 2 = z := by simp [FnC.sqrt]
+theorem complex_sqrt_sq (z : ℂ) : ComplexFunctions.sqrt z ^ 2 = z := by simp [ComplexFunctions.sqrt]
 
 /-- `ln (1 + i y) - ln (1 - i y) = 2 i arctan y`, for `Re y > 0`. -/
-theorem complex_log_sub_arctan {y : ℂ} (h : 0 < y.re) :
+theorem complex_log_sub_log_eq_arctan {y : ℂ} (h : 0 < y.re) :
     Complex.log (1 + Complex.I * y) - Complex.log (1 - Complex.I * y) =
       2 * Complex.I * Complex.arctan y := by
   have i1 : (1 + Complex.I * y).im = y.re := by simp
@@ -90,19 +90,19 @@ theorem complex_log_sub_arctan {y : ℂ} (h : 0 < y.re) :
     rw [Complex.sub_im, Complex.log_im, Complex.log_im]
     linarith [Real.pi_pos]
 
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
   {L : 𝕜 → 𝕜 → 𝕜} {D : Set 𝕜} {i t : 𝕜}
 
 /-- `√(1 + u)` and `√(1 - u)` are defined and not zero. -/
-def OffRootCuts (I : Interp 𝕜) (u : 𝕜) : Prop :=
+def OffRootCuts (I : FieldInterpretation 𝕜) (u : 𝕜) : Prop :=
   (I.rootDefined (1 + u) 2 ∧ I.root (1 + u) 2 ≠ 0) ∧
     (I.rootDefined (1 + -u) 2 ∧ I.root (1 + -u) 2 ≠ 0)
 
 /-- `√(1 + u) / √(1 - u)`. -/
-def sqrtRatio (I : Interp 𝕜) (u : 𝕜) : 𝕜 := I.root (1 + u) 2 * (I.root (1 + -u) 2)⁻¹
+def sqrtRatio (I : FieldInterpretation 𝕜) (u : 𝕜) : 𝕜 := I.root (1 + u) 2 * (I.root (1 + -u) 2)⁻¹
 
 /-- What the integrals with `y = √(1 + u) / √(1 - u)` use; `i` is the imaginary unit. -/
-structure SqrtRatioCalc (I : Interp 𝕜) (L : 𝕜 → 𝕜 → 𝕜) (D : Set 𝕜) (i : 𝕜) : Prop where
+structure SqrtRatioDerivativeLaws (I : FieldInterpretation 𝕜) (L : 𝕜 → 𝕜 → 𝕜) (D : Set 𝕜) (i : 𝕜) : Prop where
   i_sq : i ^ 2 = -1
   split : ∀ d u, I.lt 0 d → I.rootDefined (d * (1 - u ^ 2)) 2 → I.root (d * (1 - u ^ 2)) 2 ≠ 0 →
     (I.rootDefined d 2 ∧ I.root d 2 ≠ 0) ∧ OffRootCuts I u ∧
@@ -116,23 +116,23 @@ structure SqrtRatioCalc (I : Interp 𝕜) (L : 𝕜 → 𝕜 → 𝕜) (D : Set 
     I.fnDefined .arctanh (sqrtRatio I u) ∧ -sqrtRatio I u ∈ D ∧ sqrtRatio I u ∈ D ∧
     L 1 (-sqrtRatio I u) - L 1 (sqrtRatio I u) = -(2 * I.fn .arctanh (sqrtRatio I u))
 
-theorem SqrtRatioCalc.complex (E : Ext ℂ) {L : ℂ → ℂ → ℂ} {D : Set ℂ}
-    (pl : PolyLogCalc (Interp.complex.withExt E) L D) (hL : D = Heads.polyLogPlane) :
-    SqrtRatioCalc (Interp.complex.withExt E) L D Complex.I := by
+theorem SqrtRatioDerivativeLaws.complex (E : HeadInterpretation ℂ) {L : ℂ → ℂ → ℂ} {D : Set ℂ}
+    (pl : PolyLogDerivativeLaws (FieldInterpretation.complex.withHeadInterpretation E) L D) (hL : D = Heads.polyLogPlane) :
+    SqrtRatioDerivativeLaws (FieldInterpretation.complex.withHeadInterpretation E) L D Complex.I := by
   subst hL
-  have hd : ∀ z : ℂ, z ∈ Complex.slitPlane → (Interp.complex.withExt E).rootDefined z 2 :=
-    fun z h => ⟨(intValue?_eq _ _).2 (by norm_num), .inl h⟩
-  have hs : ∀ z : ℂ, (Interp.complex.withExt E).rootDefined z 2 → FnC.sqrt z ≠ 0 →
+  have hd : ∀ z : ℂ, z ∈ Complex.slitPlane → (FieldInterpretation.complex.withHeadInterpretation E).rootDefined z 2 :=
+    fun z h => ⟨(intValue?_eq_some_iff _ _).2 (by norm_num), .inl h⟩
+  have hs : ∀ z : ℂ, (FieldInterpretation.complex.withHeadInterpretation E).rootDefined z 2 → ComplexFunctions.sqrt z ≠ 0 →
       z ∈ Complex.slitPlane := fun z h h0 => h.2.resolve_right fun e => h0 (by
-    simp [e, FnC.sqrt])
-  have hr : ∀ u, OffRootCuts (Interp.complex.withExt E) u →
-      (1 + -u ∈ Complex.slitPlane) ∧ 0 < (sqrtRatio (Interp.complex.withExt E) u).re ∧
-        sqrtRatio (Interp.complex.withExt E) u ^ 2 = (1 + u) * (1 + -u)⁻¹ := fun u h => by
+    simp [e, ComplexFunctions.sqrt])
+  have hr : ∀ u, OffRootCuts (FieldInterpretation.complex.withHeadInterpretation E) u →
+      (1 + -u ∈ Complex.slitPlane) ∧ 0 < (sqrtRatio (FieldInterpretation.complex.withHeadInterpretation E) u).re ∧
+        sqrtRatio (FieldInterpretation.complex.withHeadInterpretation E) u ^ 2 = (1 + u) * (1 + -u)⁻¹ := fun u h => by
     have h1 := hs _ h.1.1 h.1.2
     have h2 := hs _ h.2.1 h.2.2
-    refine ⟨h2, (complex_ratio_re (complex_sqrt_re h1) (complex_sqrt_re h2) ?_).1, ?_⟩
+    refine ⟨h2, (re_div_and_re_mul_pos_of_sq_add_sq (complex_sqrt_re_pos h1) (complex_sqrt_re_pos h2) ?_).1, ?_⟩
     · rw [complex_sqrt_sq, complex_sqrt_sq]; ring
-    · change (FnC.sqrt _ * (FnC.sqrt _)⁻¹) ^ 2 = _
+    · change (ComplexFunctions.sqrt _ * (ComplexFunctions.sqrt _)⁻¹) ^ 2 = _
       rw [mul_pow, inv_pow, complex_sqrt_sq, complex_sqrt_sq]
   refine ⟨Complex.I_sq, fun d u h1 h2 h3 => ?_, fun u h => ?_, fun u h => ?_,
     fun u h h1 h0 => ?_⟩
@@ -153,33 +153,33 @@ theorem SqrtRatioCalc.complex (E : Ext ℂ) {L : ℂ → ℂ → ℂ} {D : Set �
     have g1 := h5 u rfl
     have g2 := h5 (-u) (neg_sq u)
     have hr0 : (r : ℂ) ∈ Complex.slitPlane := Complex.ofReal_mem_slitPlane.2 hre
-    have ne : ∀ z : ℂ, z ∈ Complex.slitPlane → FnC.sqrt z ≠ 0 := fun z hz e => by
-      have := complex_sqrt_re hz
+    have ne : ∀ z : ℂ, z ∈ Complex.slitPlane → ComplexFunctions.sqrt z ≠ 0 := fun z hz e => by
+      have := complex_sqrt_re_pos hz
       rw [e] at this
       exact lt_irrefl _ this
     refine ⟨⟨hd _ hr0, ne _ hr0⟩, ⟨⟨hd _ g1, ne _ g1⟩, ⟨hd _ g2, ne _ g2⟩⟩, ?_⟩
-    have g3 := (complex_ratio_re (complex_sqrt_re g1) (complex_sqrt_re g2)
+    have g3 := (re_div_and_re_mul_pos_of_sq_add_sq (complex_sqrt_re_pos g1) (complex_sqrt_re_pos g2)
       (by rw [complex_sqrt_sq, complex_sqrt_sq]; ring)).2
-    have g4 : FnC.sqrt (r : ℂ) = (√r : ℝ) :=
+    have g4 : ComplexFunctions.sqrt (r : ℂ) = (√r : ℝ) :=
       complex_sqrt_unique (by rw [Complex.ofReal_re]; exact Real.sqrt_pos.2 hre)
         (by rw [← Complex.ofReal_pow, Real.sq_sqrt hre.le])
     refine complex_sqrt_unique ?_ ?_
-    · change 0 < (FnC.sqrt _ * _).re
+    · change 0 < (ComplexFunctions.sqrt _ * _).re
       rw [g4, Complex.re_ofReal_mul]
       exact mul_pos (Real.sqrt_pos.2 hre) g3
-    · change (FnC.sqrt _ * (FnC.sqrt _ * FnC.sqrt _)) ^ 2 = _
+    · change (ComplexFunctions.sqrt _ * (ComplexFunctions.sqrt _ * ComplexFunctions.sqrt _)) ^ 2 = _
       rw [mul_pow, mul_pow, complex_sqrt_sq, complex_sqrt_sq, complex_sqrt_sq]
       ring
   · obtain ⟨h2, h3, -⟩ := hr u h
-    generalize sqrtRatio (Interp.complex.withExt E) u = y at *
+    generalize sqrtRatio (FieldInterpretation.complex.withHeadInterpretation E) u = y at *
     have m1 : -(Complex.I * y) ∈ Heads.polyLogPlane := .inl (by simpa using h3.ne')
     have m2 : Complex.I * y ∈ Heads.polyLogPlane := .inl (by simpa using h3.ne')
-    refine ⟨(SymDeriv.Calc.complex.arctanOpen y (.inl h3.ne')).self_of_nhds, ?_, m1, m2, ?_⟩
-    · have := (OSR.hasStrictDerivAt_complexArctan (.inl h3.ne')).hasDerivAt
+    refine ⟨(SymbolicDerivative.DerivativeLaws.complex.arctanOpen y (.inl h3.ne')).self_of_nhds, ?_, m1, m2, ?_⟩
+    · have := (hasStrictDerivAt_complex_arctan (.inl h3.ne')).hasDerivAt
       rwa [one_div] at this
     · rw [pl.one _ m1, pl.one _ m2, show 1 - -(Complex.I * y) = 1 + Complex.I * y by ring]
       change -Complex.log _ - -Complex.log _ = -(2 * Complex.I * Complex.arctan y)
-      linear_combination -complex_log_sub_arctan h3
+      linear_combination -complex_log_sub_log_eq_arctan h3
   · have h1 := hs _ h.1.1 h.1.2
     have h2 := hs _ h.2.1 h.2.2
     have h3 : u.re ≠ 0 ∨ (-1 < u.im ∧ u.im < 1) := by
@@ -191,10 +191,10 @@ theorem SqrtRatioCalc.complex (E : Ext ℂ) {L : ℂ → ℂ → ℂ} {D : Set �
       rw [h6, ← Complex.ofReal_one, ← Complex.ofReal_neg, ← Complex.ofReal_add,
         Complex.ofReal_mem_slitPlane] at h2
       linarith [h5 (by linarith)]
-    have := (OSR.hasStrictDerivAt_complexArctan h3).hasDerivAt
+    have := (hasStrictDerivAt_complex_arctan h3).hasDerivAt
     rwa [one_div] at this
   · obtain ⟨h2, h3, h4⟩ := hr u h
-    have h5 : ∀ r : ℝ, sqrtRatio (Interp.complex.withExt E) u = r → r < 1 := fun r hy => by
+    have h5 : ∀ r : ℝ, sqrtRatio (FieldInterpretation.complex.withHeadInterpretation E) u = r → r < 1 := fun r hy => by
       by_contra h6
       rw [hy] at h4
       have h7 := Complex.slitPlane_ne_zero h2
@@ -217,13 +217,13 @@ theorem SqrtRatioCalc.complex (E : Ext ℂ) {L : ℂ → ℂ → ℂ} {D : Set �
       rw [show 1 + (-(s : ℂ))⁻¹ = ((1 + (-s)⁻¹ : ℝ) : ℂ) by push_cast; ring,
         Complex.ofReal_mem_slitPlane, inv_neg] at h14
       linarith [(one_lt_inv₀ h11).2 h12]
-    generalize sqrtRatio (Interp.complex.withExt E) u = y at *
+    generalize sqrtRatio (FieldInterpretation.complex.withHeadInterpretation E) u = y at *
     have m0 : y.im ≠ 0 ∨ y.re < 1 := by
       by_cases h6 : y.im = 0
       · exact .inr (h5 y.re (Complex.ext rfl (by simpa using h6)))
       · exact .inl h6
     have m1 : -y ∈ Heads.polyLogPlane := .inr (by simp; linarith)
-    have hy : (Interp.complex.withExt E).fnDefined .arctanh y := by
+    have hy : (FieldInterpretation.complex.withHeadInterpretation E).fnDefined .arctanh y := by
       refine ⟨Complex.mem_slitPlane_iff.2 (.inl (by simp; linarith)),
         Complex.mem_slitPlane_iff.2 (m0.symm.imp (fun h => ?_) fun h => ?_)⟩
       · simpa using h
@@ -236,7 +236,7 @@ theorem SqrtRatioCalc.complex (E : Ext ℂ) {L : ℂ → ℂ → ℂ} {D : Set �
     ring
 
 /-- `y'/y` for `y = √(1 + κ x) / √(1 - κ x)`. -/
-theorem sqrtRatio_deriv (ic : InvCalc I) (h2 : (2 : 𝕜) ≠ 0) {κ : 𝕜} (h : OffRootCuts I (κ * t)) :
+theorem hasDerivAt_sqrtRatio (ic : InverseFunctionDerivativeLaws I) (h2 : (2 : 𝕜) ≠ 0) {κ : 𝕜} (h : OffRootCuts I (κ * t)) :
     HasDerivAt (fun v => sqrtRatio I (κ * v))
         (sqrtRatio I (κ * t) * (κ * (1 - (κ * t) ^ 2)⁻¹)) t ∧
       sqrtRatio I (κ * t) ≠ 0 ∧ 1 - (κ * t) ^ 2 ≠ 0 ∧
@@ -250,9 +250,9 @@ theorem sqrtRatio_deriv (ic : InvCalc I) (h2 : (2 : 𝕜) ≠ 0) {κ : 𝕜} (h 
   have hz : 1 - (κ * t) ^ 2 ≠ 0 := by
     rw [show 1 - (κ * t) ^ 2 = (1 + κ * t) * (1 + -(κ * t)) by ring]; exact mul_ne_zero z1 z2
   have e1 := HasDerivAt.comp t (h₂ := fun w => I.root w 2) (h := fun v => 1 + κ * v)
-    (ic.root _ d1 z1) (hasDerivAt_add_mul 1 κ t)
+    (ic.root _ d1 z1) (hasDerivAt_const_add_const_mul_id 1 κ t)
   have e2 := HasDerivAt.comp t (h₂ := fun w => I.root w 2) (h := fun v => 1 + -(κ * v))
-    (ic.root _ d2 z2) ((linear_deriv (b := κ)).fun_neg.const_add 1)
+    (ic.root _ d2 z2) ((hasDerivAt_const_mul_self (b := κ)).fun_neg.const_add 1)
   unfold sqrtRatio
   refine ⟨(e1.fun_mul (e2.fun_inv n2)).congr_deriv ?_, mul_ne_zero n1 (inv_ne_zero n2), hz, ?_, ?_⟩
   · rw [show 1 - (κ * t) ^ 2 = (1 + κ * t) * (1 + -(κ * t)) by ring]
@@ -271,13 +271,13 @@ theorem sqrtRatio_deriv (ic : InvCalc I) (h2 : (2 : 𝕜) ≠ 0) {κ : 𝕜} (h 
     rw [← s2]; field_simp
 
 /-- `arctan y` and `Li₂(-i y) - Li₂(i y)`. -/
-theorem SqrtRatioCalc.arctan_deriv (R : SqrtRatioCalc I L D i) (pl : PolyLogCalc I L D)
-    (ic : InvCalc I) (h2 : (2 : 𝕜) ≠ 0) {κ : 𝕜} (h : OffRootCuts I (κ * t)) :
+theorem SqrtRatioDerivativeLaws.hasDerivAt_arctan_and_polylog_sqrtRatio (R : SqrtRatioDerivativeLaws I L D i) (pl : PolyLogDerivativeLaws I L D)
+    (ic : InverseFunctionDerivativeLaws I) (h2 : (2 : 𝕜) ≠ 0) {κ : 𝕜} (h : OffRootCuts I (κ * t)) :
     HasDerivAt (fun v => I.arctan (sqrtRatio I (κ * v)))
         (κ * 2⁻¹ * (I.root (1 + κ * t) 2 * I.root (1 + -(κ * t)) 2)⁻¹) t ∧
       HasDerivAt (fun v => L 2 (-(i * sqrtRatio I (κ * v))) - L 2 (i * sqrtRatio I (κ * v)))
         (-(2 * i * I.arctan (sqrtRatio I (κ * t)) * (κ * (1 - (κ * t) ^ 2)⁻¹))) t := by
-  obtain ⟨d, n, hz, e1, e2⟩ := sqrtRatio_deriv ic h2 h
+  obtain ⟨d, n, hz, e1, e2⟩ := hasDerivAt_sqrtRatio ic h2 h
   obtain ⟨-, d1, m1, m2, e3⟩ := R.arctan _ h
   have hi : i ≠ 0 := fun e => by have := R.i_sq; simp [e] at this
   have q := hz
@@ -300,20 +300,20 @@ theorem SqrtRatioCalc.arctan_deriv (R : SqrtRatioCalc I L D i) (pl : PolyLogCalc
     rw [one_add_one_eq_two] at g1 g2
     exact (g1.fun_sub g2).congr_deriv (by linear_combination κ * (1 - (κ * t) ^ 2)⁻¹ * e3)
 
-/-- What `arctanh_deriv` uses of `y = √(1 + u) / √(1 - u)`: `arctanh` and `Li₂` are defined at `±y`. -/
-def RatioArctanh (I : Interp 𝕜) (L : 𝕜 → 𝕜 → 𝕜) (D : Set 𝕜) (u : 𝕜) : Prop :=
+/-- What `hasDerivAt_arctanh_and_polylog_sqrtRatio` uses of `y = √(1 + u) / √(1 - u)`: `arctanh` and `Li₂` are defined at `±y`. -/
+def ArctanhDefinedAtSqrtRatio (I : FieldInterpretation 𝕜) (L : 𝕜 → 𝕜 → 𝕜) (D : Set 𝕜) (u : 𝕜) : Prop :=
   I.fnDefined .arctanh (sqrtRatio I u) ∧ -sqrtRatio I u ∈ D ∧ sqrtRatio I u ∈ D ∧
     L 1 (-sqrtRatio I u) - L 1 (sqrtRatio I u) = -(2 * I.fn .arctanh (sqrtRatio I u))
 
 /-- `arctanh y` and `Li₂(-y) - Li₂(y)`. -/
-theorem RatioArctanh.deriv (pl : PolyLogCalc I L D)
-    (ic : InvCalc I) (h2 : (2 : 𝕜) ≠ 0) {κ : 𝕜} (h : OffRootCuts I (κ * t))
-    (ha : RatioArctanh I L D (κ * t)) (h0 : κ * t ≠ 0) :
+theorem ArctanhDefinedAtSqrtRatio.hasDerivAt_arctanh_and_polylog_sqrtRatio (pl : PolyLogDerivativeLaws I L D)
+    (ic : InverseFunctionDerivativeLaws I) (h2 : (2 : 𝕜) ≠ 0) {κ : 𝕜} (h : OffRootCuts I (κ * t))
+    (ha : ArctanhDefinedAtSqrtRatio I L D (κ * t)) (h0 : κ * t ≠ 0) :
     HasDerivAt (fun v => I.fn .arctanh (sqrtRatio I (κ * v)))
         (-(2⁻¹ * t⁻¹ * (I.root (1 + κ * t) 2 * I.root (1 + -(κ * t)) 2)⁻¹)) t ∧
       HasDerivAt (fun v => L 2 (-sqrtRatio I (κ * v)) - L 2 (sqrtRatio I (κ * v)))
         (-(2 * I.fn .arctanh (sqrtRatio I (κ * t)) * (κ * (1 - (κ * t) ^ 2)⁻¹))) t := by
-  obtain ⟨d, n, hz, e1, e2⟩ := sqrtRatio_deriv ic h2 h
+  obtain ⟨d, n, hz, e1, e2⟩ := hasDerivAt_sqrtRatio ic h2 h
   obtain ⟨d1, m1, m2, e3⟩ := ha
   have q := hz
   rw [show 1 - (κ * t) ^ 2 = (1 + κ * t) * (1 + -(κ * t)) by ring] at q
@@ -336,17 +336,17 @@ theorem RatioArctanh.deriv (pl : PolyLogCalc I L D)
     exact (g1.fun_sub g2).congr_deriv (by linear_combination κ * (1 - (κ * t) ^ 2)⁻¹ * e3)
 
 /-- `arctanh y` and `Li₂(-y) - Li₂(y)`. -/
-theorem SqrtRatioCalc.arctanh_deriv (R : SqrtRatioCalc I L D i) (pl : PolyLogCalc I L D)
-    (ic : InvCalc I) (h2 : (2 : 𝕜) ≠ 0) {κ : 𝕜} (h : OffRootCuts I (κ * t))
+theorem SqrtRatioDerivativeLaws.hasDerivAt_arctanh_and_polylog_sqrtRatio (R : SqrtRatioDerivativeLaws I L D i) (pl : PolyLogDerivativeLaws I L D)
+    (ic : InverseFunctionDerivativeLaws I) (h2 : (2 : 𝕜) ≠ 0) {κ : 𝕜} (h : OffRootCuts I (κ * t))
     (ha : I.fnDefined .arctanh (-(κ * t))⁻¹) (h0 : κ * t ≠ 0) :
     HasDerivAt (fun v => I.fn .arctanh (sqrtRatio I (κ * v)))
         (-(2⁻¹ * t⁻¹ * (I.root (1 + κ * t) 2 * I.root (1 + -(κ * t)) 2)⁻¹)) t ∧
       HasDerivAt (fun v => L 2 (-sqrtRatio I (κ * v)) - L 2 (sqrtRatio I (κ * v)))
         (-(2 * I.fn .arctanh (sqrtRatio I (κ * t)) * (κ * (1 - (κ * t) ^ 2)⁻¹))) t :=
-  RatioArctanh.deriv pl ic h2 h (R.arctanh _ h ha h0) h0
+  ArctanhDefinedAtSqrtRatio.hasDerivAt_arctanh_and_polylog_sqrtRatio pl ic h2 h (R.arctanh _ h ha h0) h0
 
 /-- `√(d + e x²) = √d √(1 + κ x) √(1 - κ x)` near `t`, for `d > 0` and `e = -κ² d`. -/
-theorem SqrtRatioCalc.near (R : SqrtRatioCalc I L D i) (K : PowerCalc I P) {d e κ p : 𝕜}
+theorem SqrtRatioDerivativeLaws.near (R : SqrtRatioDerivativeLaws I L D i) (K : PowerDerivativeLaws I P) {d e κ p : 𝕜}
     (hd : I.lt 0 d) (he : e = -(κ ^ 2 * d)) (hr : ∀ᶠ v in 𝓝 t, I.rootDefined (d + e * v ^ 2) 2)
     (hq : ∀ᶠ v in 𝓝 t, ¬I.root (d + e * v ^ 2) 2 = 0 ∨ P.powDefined (I.root (d + e * v ^ 2) 2) p) :
     (I.rootDefined d 2 ∧ I.root d 2 ≠ 0) ∧ (∀ᶠ v in 𝓝 t, OffRootCuts I (κ * v)) ∧

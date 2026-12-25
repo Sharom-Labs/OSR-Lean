@@ -19,17 +19,17 @@ namespace OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower
 
 /-- The square root of `2 y / (1 + y)`, and facts about square roots used with it. -/
-structure ShiftedRootQuotient {𝕜 : Type} [Field 𝕜] (I : Interp 𝕜) : Prop where
+structure ShiftedRootQuotientLaws {𝕜 : Type} [Field 𝕜] (I : FieldInterpretation 𝕜) : Prop where
   neg_one : ¬ I.rootDefined (-1) 2
   two : I.lt 0 2
   mul : ∀ d u, I.lt 0 d → I.rootDefined (d * u) 2 → I.rootDefined u 2 ∧ I.root (d * u) 2 = I.root d 2 * I.root u 2
   quotient : ∀ y : 𝕜, I.rootDefined y 2 → y ≠ 0 → I.rootDefined (1 + y) 2 → 1 + y ≠ 0 →
     I.rootDefined (2 * y * (1 + y)⁻¹) 2 ∧ I.root (2 * y * (1 + y)⁻¹) 2 * I.root (1 + y) 2 = I.root 2 2 * I.root y 2
 
-theorem shiftedRootQuotient_real {E : Ext ℝ} : ShiftedRootQuotient (Interp.real.withExt E) where
+theorem shiftedRootQuotientLaws_real {E : HeadInterpretation ℝ} : ShiftedRootQuotientLaws (FieldInterpretation.real.withHeadInterpretation E) where
   neg_one h := absurd h.2 (by norm_num)
   two := show (0 : ℝ) < 2 by norm_num
-  mul := (EllipticRoot.real E).mul
+  mul := (EllipticRadicandLaws.real E).mul
   quotient := by
     intro y hy y0 hz z0
     have h1 : (0 : ℝ) ≤ y := hy.2
@@ -48,7 +48,7 @@ theorem re_cpow_half_pos {u : ℂ} (hu : u ∈ Complex.slitPlane) : 0 < (u ^ (2�
   rw [e]
   constructor <;> linarith
 
-private theorem square_in_slitPlane {z : ℂ} (h : 0 < z.re) : z ^ 2 ∈ Complex.slitPlane := by
+private theorem square_mem_slitPlane_of_re_pos {z : ℂ} (h : 0 < z.re) : z ^ 2 ∈ Complex.slitPlane := by
   rw [Complex.mem_slitPlane_iff]
   by_cases h0 : z.im = 0
   · left
@@ -63,7 +63,7 @@ private theorem square_in_slitPlane {z : ℂ} (h : 0 < z.re) : z ^ 2 ∈ Complex
     · exact h0 h2
 
 /-- `√y / √(1 + y)` has a positive real part. -/
-theorem re_div_pos {p s : ℂ} (hp : 0 < p.re) (hs : 0 < s.re) (h : s ^ 2 = 1 + p ^ 2) : 0 < (p * s⁻¹).re := by
+theorem re_mul_inv_pos_of_sq_eq_one_add_sq {p s : ℂ} (hp : 0 < p.re) (hs : 0 < s.re) (h : s ^ 2 = 1 + p ^ 2) : 0 < (p * s⁻¹).re := by
   have h1 : s.re * s.im = p.re * p.im := by
     have := congrArg Complex.im h
     simp [pow_two] at this
@@ -78,17 +78,17 @@ theorem re_div_pos {p s : ℂ} (hp : 0 < p.re) (hs : 0 < s.re) (h : s ^ 2 = 1 + 
     show p.re * (s.re / Complex.normSq s) - p.im * (-s.im / Complex.normSq s) = (p.re * s.re + p.im * s.im) / Complex.normSq s by ring]
   exact div_pos (by nlinarith [mul_pos hp hs]) s0
 
-theorem shiftedRootQuotient_complex {E : Ext ℂ} : ShiftedRootQuotient (Interp.complex.withExt E) where
+theorem shiftedRootQuotientLaws_complex {E : HeadInterpretation ℂ} : ShiftedRootQuotientLaws (FieldInterpretation.complex.withHeadInterpretation E) where
   neg_one h := by
     rcases h.2 with h | h
     · rcases Complex.mem_slitPlane_iff.1 h with h | h <;> norm_num at h
     · norm_num at h
   two := show (0 : ℂ).im = 0 ∧ (2 : ℂ).im = 0 ∧ (0 : ℂ).re < (2 : ℂ).re by simp
-  mul := (EllipticRoot.complex E).mul
+  mul := (EllipticRadicandLaws.complex E).mul
   quotient := by
-    have L := Laws.complexWith E
+    have L := InterpretationLaws.complexWithHeads E
     intro y hy y0 hz z0
-    have r : ∀ u : ℂ, u ≠ 0 → (Interp.complex.withExt E).root u 2 = u ^ (2⁻¹ : ℂ) := fun u h => (L.pow_half u h).symm
+    have r : ∀ u : ℂ, u ≠ 0 → (FieldInterpretation.complex.withHeadInterpretation E).root u 2 = u ^ (2⁻¹ : ℂ) := fun u h => (L.pow_half u h).symm
     have e1 := L.root_sq _ hy
     have e2 := L.root_sq _ hz
     have k1 := re_cpow_half_pos (hy.2.resolve_right y0)
@@ -96,14 +96,14 @@ theorem shiftedRootQuotient_complex {E : Ext ℂ} : ShiftedRootQuotient (Interp.
     have k3 : (0 : ℝ) < √2 := by positivity
     rw [← r _ y0] at k1
     rw [← r _ z0] at k2
-    have e3 : (Interp.complex.withExt E).root 2 2 = ((√2 : ℝ) : ℂ) := by
+    have e3 : (FieldInterpretation.complex.withHeadInterpretation E).root 2 2 = ((√2 : ℝ) : ℂ) := by
       have t2 : ((√2 : ℝ) : ℂ) ^ 2 = 2 := by
         rw [← Complex.ofReal_pow, Real.sq_sqrt (by norm_num)]; norm_num
       refine (r _ two_ne_zero).trans ((congrArg (· ^ (2⁻¹ : ℂ)) t2.symm).trans ?_)
       exact Complex.sq_cpow_two_inv (by rw [Complex.ofReal_re]; exact k3)
-    generalize hP : (Interp.complex.withExt E).root y 2 = p at *
-    generalize hS : (Interp.complex.withExt E).root (1 + y) 2 = s at *
-    have k4 := re_div_pos k1 k2 (by rw [e1, e2])
+    generalize hP : (FieldInterpretation.complex.withHeadInterpretation E).root y 2 = p at *
+    generalize hS : (FieldInterpretation.complex.withHeadInterpretation E).root (1 + y) 2 = s at *
+    have k4 := re_mul_inv_pos_of_sq_eq_one_add_sq k1 k2 (by rw [e1, e2])
     have s0 : s ≠ 0 := fun h => by simp [h] at k2
     have k5 : 0 < (((√2 : ℝ) : ℂ) * (p * s⁻¹)).re := by
       rw [Complex.re_ofReal_mul]
@@ -114,7 +114,7 @@ theorem shiftedRootQuotient_complex {E : Ext ℂ} : ShiftedRootQuotient (Interp.
       rw [mul_pow, this, mul_pow, inv_pow, e1, e2]
       ring
     have m0 : 2 * y * (1 + y)⁻¹ ≠ 0 := mul_ne_zero (mul_ne_zero two_ne_zero y0) (inv_ne_zero z0)
-    refine ⟨⟨hy.1, .inl (e4 ▸ square_in_slitPlane k5)⟩, ?_⟩
+    refine ⟨⟨hy.1, .inl (e4 ▸ square_mem_slitPlane_of_re_pos k5)⟩, ?_⟩
     rw [r _ m0, e4, Complex.sq_cpow_two_inv k5, e3]
     field_simp
 

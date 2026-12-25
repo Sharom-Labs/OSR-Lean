@@ -4,7 +4,7 @@ public import OSR.Toolkit.General
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.Functions
 import OSR.FractionalPower.InverseFunctions
-import OSR.IntegrationNum1.Provenance
+import OSR.Toolkit.RubiProvenance
 import OSR.Toolkit.RealDerivatives
 
 @[expose] public section
@@ -22,7 +22,7 @@ namespace OSR.Toolkit
 section
 open OSR OSR.Calculus
 
-theorem evenExpArtanh {n y:ℝ} {k:ℤ} (he:n*2⁻¹=(k:ℝ)) (lo:-1<y) (hi:y<1) :
+theorem even_exp_artanh {n y:ℝ} {k:ℤ} (he:n*2⁻¹=(k:ℝ)) (lo:-1<y) (hi:y<1) :
     Real.exp (n*Real.artanh y)=(1+y)^k*((1-y)^k)⁻¹ := by
   have p : 0<1+y := by linarith
   have m : 0<1-y := by linarith
@@ -31,8 +31,8 @@ theorem evenExpArtanh {n y:ℝ} {k:ℤ} (he:n*2⁻¹=(k:ℝ)) (lo:-1<y) (hi:y<1)
   rw [show n*Real.artanh y = (k:ℝ)*(2*Real.artanh y) by rw [←he]; ring,
     real_exp_intCast_mul,t,div_zpow,div_eq_mul_inv]
 
-def quadraticAtanh : CRule where
-  id := "integration.release4173_7_3_6_r33"
+def _root_.OSR.Rubi.rubi07_03_06Rule033FunctionTimesQuadraticBinomialPowerTimesExpOfArctanhRewritingCopy : CalculusRule where
+  id := "integration.rubi07_03_06Rule033FunctionTimesQuadraticBinomialPowerTimesExpOfArctanhRewriting"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m:33"
   x := "x"
   shape := .antiderivRec
@@ -45,8 +45,8 @@ def quadraticAtanh : CRule where
   description := "Integrate under the printed RUBI conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m#33", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def atanhExp : CRule where
-  id := "integration.release4173_7_3_6_r41"
+def _root_.OSR.Rubi.rubi07_03_06Rule041ExpOfArctanhOfLinearRewritingCopy : CalculusRule where
+  id := "integration.rubi07_03_06Rule041ExpOfArctanhOfLinearRewriting"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m:41"
   x := "x"
   shape := .antiderivRec
@@ -59,8 +59,8 @@ def atanhExp : CRule where
   description := "Integrate under the printed RUBI conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m#41", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def weightedAtanhExp : CRule where
-  id := "integration.release4173_7_3_6_r43"
+def _root_.OSR.Rubi.rubi07_03_06Rule043LinearPowerTimesExpOfArctanhOfLinearRewritingCopy : CalculusRule where
+  id := "integration.rubi07_03_06Rule043LinearPowerTimesExpOfArctanhOfLinearRewriting"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m:43"
   x := "x"
   shape := .antiderivRec
@@ -73,8 +73,8 @@ def weightedAtanhExp : CRule where
   description := "Integrate under the printed RUBI conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m#43", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def shiftedAtanh : CRule where
-  id := "integration.release4173_7_3_6_r44"
+def _root_.OSR.Rubi.rubi07_03_06Rule044FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewritingCopy : CalculusRule where
+  id := "integration.rubi07_03_06Rule044FunctionTimesQuadraticPowerTimesExpOfArctanhOfLinearRewriting"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m:44"
   x := "x"
   shape := .antiderivRec
@@ -87,22 +87,22 @@ def shiftedAtanh : CRule where
   description := "Integrate under the printed RUBI conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m#44", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def constantDenom : Expr := .app2 .add (.int 1) (.app2 .mul (.int (-1)) (.pow (.var "a") (.int 2)))
+def oneMinusASquared : Expr := .app2 .add (.int 1) (.app2 .mul (.int (-1)) (.pow (.var "a") (.int 2)))
 
-def coefficientGuard : Cond := .or (.eq (.var "p") (.int 0))
-  (.eq (.app2 .add (.app2 .mul constantDenom (.var "d"))
+def conditionPIsZeroOrCoefficientRelation : Condition := .or (.eq (.var "p") (.int 0))
+  (.eq (.app2 .add (.app2 .mul oneMinusASquared (.var "d"))
     (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "a")) (.var "b")) (.var "c"))) (.int 0))
 
 end
 
 end OSR.Toolkit
 
-namespace OSR.Lp41HyperAngles
+namespace OSR.Toolkit
 
 section
-open OSR OSR.Calculus OSR.SymDeriv
+open OSR OSR.Calculus OSR.SymbolicDerivative
 
-theorem ratio {N D : ℝ → ℝ} {a b z : ℝ}
+theorem hasDerivAt_artanh_div {N D : ℝ → ℝ} {a b z : ℝ}
     (hn : HasDerivAt N a z) (hd : HasDerivAt D b z) (hd0 : D z ≠ 0)
     (lo : -1 < N z / D z) (hi : N z / D z < 1) :
     D z ^ 2 - N z ^ 2 ≠ 0 ∧ HasDerivAt (fun w => Real.artanh (N w / D w))
@@ -115,7 +115,7 @@ theorem ratio {N D : ℝ → ℝ} {a b z : ℝ}
     linear_combination he
   have inner : HasDerivAt (fun w => N w / D w) ((a*D z-N z*b)/D z^2) z := hn.div hd hd0
   have outer : HasDerivAt Real.artanh (1 - (N z/D z)^2)⁻¹ (N z/D z) :=
-    (RealDerivatives.artanh_strict lo hi).hasDerivAt
+    (RealDerivatives.hasStrictDerivAt_artanh lo hi).hasDerivAt
   have deriv := outer.comp (h₂ := Real.artanh) (h := fun w => N w / D w) z inner
   have eqSlope : (1 - (N z/D z)^2)⁻¹ * ((a * D z - N z * b) / D z ^ 2) =
       (a * D z - N z * b) / (D z ^ 2 - N z ^ 2) := by
@@ -125,73 +125,73 @@ theorem ratio {N D : ℝ → ℝ} {a b z : ℝ}
     field_simp [hd0,hs]
   exact ⟨hs, by simpa only [Function.comp_def] using deriv.congr_deriv eqSlope⟩
 
-theorem cothTan (z : ℝ) (ht : Real.tan z ≠ 0) (lo : -1 < (Real.tan z)⁻¹)
+theorem hasDerivAt_artanh_inv_tan (z : ℝ) (ht : Real.tan z ≠ 0) (lo : -1 < (Real.tan z)⁻¹)
     (hi : (Real.tan z)⁻¹ < 1) :
     Real.cos (2*z) ≠ 0 ∧
-    HasDerivAt (fun w => Real.artanh (Real.tan w)⁻¹) (Fn.sec (2*z)) z := by
+    HasDerivAt (fun w => Real.artanh (Real.tan w)⁻¹) (RealFunctions.sec (2*z)) z := by
   have hs : Real.sin z ≠ 0 := by
     intro h
     apply ht
     simp [Real.tan_eq_sin_div_cos, h]
   simp only [Real.tan_eq_sin_div_cos, inv_div] at lo hi ⊢
-  obtain ⟨h,hd⟩ := ratio (Real.hasDerivAt_cos z) (Real.hasDerivAt_sin z) hs lo hi
+  obtain ⟨h,hd⟩ := hasDerivAt_artanh_div (Real.hasDerivAt_cos z) (Real.hasDerivAt_sin z) hs lo hi
   have trig := Real.sin_sq_add_cos_sq z
   have hc : Real.cos (2*z) = -(Real.sin z^2-Real.cos z^2) := by
     rw [Real.cos_two_mul]
     linarith
   refine ⟨by rw [hc]; exact neg_ne_zero.mpr h, hd.congr_deriv ?_⟩
-  rw [Fn.sec,hc]
+  rw [RealFunctions.sec,hc]
   field_simp
   nlinarith
 
-theorem cothCot (z : ℝ) (ht : Real.cot z ≠ 0) (lo : -1 < (Real.cot z)⁻¹)
+theorem hasDerivAt_artanh_inv_cot (z : ℝ) (ht : Real.cot z ≠ 0) (lo : -1 < (Real.cot z)⁻¹)
     (hi : (Real.cot z)⁻¹ < 1) :
     Real.cos (2*z) ≠ 0 ∧
-    HasDerivAt (fun w => Real.artanh (Real.cot w)⁻¹) (Fn.sec (2*z)) z := by
+    HasDerivAt (fun w => Real.artanh (Real.cot w)⁻¹) (RealFunctions.sec (2*z)) z := by
   have hc : Real.cos z ≠ 0 := by
     intro h
     apply ht
     simp [Real.cot_eq_cos_div_sin, h]
   simp only [Real.cot_eq_cos_div_sin, inv_div] at lo hi ⊢
-  obtain ⟨h,hd⟩ := ratio (Real.hasDerivAt_sin z) (Real.hasDerivAt_cos z) hc lo hi
+  obtain ⟨h,hd⟩ := hasDerivAt_artanh_div (Real.hasDerivAt_sin z) (Real.hasDerivAt_cos z) hc lo hi
   have trig := Real.sin_sq_add_cos_sq z
   have hc2 : Real.cos (2*z) = Real.cos z^2-Real.sin z^2 := by
     rw [Real.cos_two_mul]
     linarith
   refine ⟨by simpa [hc2] using h, hd.congr_deriv ?_⟩
-  rw [Fn.sec,hc2]
+  rw [RealFunctions.sec,hc2]
   field_simp
   nlinarith
 
 end
 
-end OSR.Lp41HyperAngles
+end OSR.Toolkit
 
 namespace OSR.Toolkit
 
 section
 open OSR OSR.Calculus Filter Topology
 
-theorem cos_at : Real.cos (Real.arctan 2) ≠ 0 := (Real.cos_arctan_pos 2).ne'
+theorem cos_arctan_two_ne_zero : Real.cos (Real.arctan 2) ≠ 0 := (Real.cos_arctan_pos 2).ne'
 
-theorem cot_at : Real.cot (Real.arctan (1/2)) = 2 := by
+theorem cot_arctan_half_eq_two : Real.cot (Real.arctan (1/2)) = 2 := by
   rw [show ∀ z, Real.cot z = (Real.tan z)⁻¹ from fun z => by
     rw [Real.cot_eq_cos_div_sin, Real.tan_eq_sin_div_cos,inv_div],Real.tan_arctan]
   norm_num
 
-noncomputable def lp37InverseHyper_E (z : ℝ) := Real.exp (2*z)
+noncomputable def expOfTwoTimes (z : ℝ) := Real.exp (2*z)
 
-noncomputable def quotient (s z : ℝ) := (lp37InverseHyper_E z-s)/(lp37InverseHyper_E z+s)
+noncomputable def exponentialQuotientValue (s z : ℝ) := (expOfTwoTimes z-s)/(expOfTwoTimes z+s)
 
-theorem tanhEq (z : ℝ) : Real.tanh z = quotient 1 z := by
+theorem real_tanh_eq_exponentialQuotientValue_one (z : ℝ) : Real.tanh z = exponentialQuotientValue 1 z := by
   rw [Real.tanh_eq, Real.exp_neg]
-  simp only [quotient,lp37InverseHyper_E,two_mul,Real.exp_add]
+  simp only [exponentialQuotientValue,expOfTwoTimes,two_mul,Real.exp_add]
   have p := Real.exp_pos z
   have d1 : Real.exp z + (Real.exp z)⁻¹ ≠ 0 := by positivity
   have d2 : Real.exp z * Real.exp z + 1 ≠ 0 := by positivity
   field_simp [d1,d2,p.ne']
 
-theorem cancelExceptional {e s d R D : ℝ} (hn : e+s ≠ 0) (hr : R ≠ 0)
+theorem exponential_quotient_derivative_eq_neg_inv {e s d R D : ℝ} (hn : e+s ≠ 0) (hr : R ≠ 0)
     (hd : D ≠ 0) (h : R*(e+s)^2 = -4*d*s*e*D) :
     R⁻¹*(d*((2*e*(e+s)-(e-s)*(2*e))/(e+s)^2)) = -D⁻¹ := by
   field_simp [hn, hr, hd]
@@ -234,26 +234,25 @@ end
 section
 open OSR OSR.Calculus Filter Topology
 
-abbrev c : Expr := .var "c"
+abbrev variableC : Expr := .var "c"
 
-abbrev m : Expr := .var "m"
+abbrev variableM : Expr := .var "m"
 
 /-- Required catalogue finding for the independent binder introduced by evaluating IntegerQ. -/
 def oddExponentFinding := "independence: Rubi tests IntegerQ[(n-1)/2] after evaluation. Success supplies a literal integer k, so the matched exponent n=2k+1 is independent of x."
 
-noncomputable def lp43HyperExp_E (z : ℝ) := Real.exp (2*z)
 
-noncomputable def wave (s z : ℝ) := (lp43HyperExp_E z-s)/(lp43HyperExp_E z+s)
+noncomputable def tanhExponentialQuotientValue (s z : ℝ) := (expOfTwoTimes z-s)/(expOfTwoTimes z+s)
 
-theorem tanh_eq (z : ℝ) : Real.tanh z = wave 1 z := by
-  rw [Real.tanh_eq_sinh_div_cosh,Real.sinh_eq,Real.cosh_eq,wave,lp43HyperExp_E,two_mul,Real.exp_add,Real.exp_neg]
+theorem tanh_eq_tanhExponentialQuotientValue (z : ℝ) : Real.tanh z = tanhExponentialQuotientValue 1 z := by
+  rw [Real.tanh_eq_sinh_div_cosh,Real.sinh_eq,Real.cosh_eq,tanhExponentialQuotientValue,expOfTwoTimes,two_mul,Real.exp_add,Real.exp_neg]
   have h := Real.exp_pos z
   have unit : Real.exp z+ (Real.exp z)⁻¹ ≠ 0 := by positivity
   have unit₂ : Real.exp z * Real.exp z + 1 ≠ 0 := by positivity
   field_simp [h.ne',unit,unit₂]
 
-def r366 : CRule where
-  id := "integration.release4173_7_3_3_r18"
+def _root_.OSR.Rubi.rubi07_03_03Rule018LinearPowerTimesLinearInArccothOfXPowerReductionCopy : CalculusRule where
+  id := "integration.rubi07_03_03Rule018LinearPowerTimesLinearInArccothOfXPowerReduction"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 (d+e x)^m (a+b arctanh(c x^n))^p.m:18"
   x := "x"
   shape := .antiderivRec
@@ -266,10 +265,10 @@ def r366 : CRule where
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 (d+e x)^m (a+b arctanh(c x^n))^p.m#18", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def lp56QuadraticDomain_sample (n : ℝ) (s : String) : ℝ :=
+def sampleWithCPUOneAndGivenN (n : ℝ) (s : String) : ℝ :=
   if s="n" then n else if s="c" ∨ s="p" ∨ s="u" then 1 else 0
 
-def setting (slope : ℝ) (s : String) : ℝ :=
+def sampleWithNTwoAndGivenD (slope : ℝ) (s : String) : ℝ :=
   if s="n" then 2 else if s="c" ∨ s="p" ∨ s="u" then 1 else if s="d" then slope else 0
 
 theorem artanh_eq_half_log_difference (x : ℝ) (lo : -1 < x) (hi : x < 1) :
@@ -281,7 +280,7 @@ theorem artanh_eq_half_log_difference (x : ℝ) (lo : -1 < x) (hi : x < 1) :
 end
 
 section
-open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
+open OSR OSR.Calculus OSR.Toolkit Filter Topology
 
 theorem one_sub_sq_ne_zero_of_mem {u : ℝ} (h1 : -1 < u) (h2 : u < 1) : 1 - u ^ 2 ≠ 0 :=
   (sub_pos.mpr (by nlinarith)).ne'
@@ -292,8 +291,8 @@ section
 open OSR OSR.Calculus Filter Topology
 
 /-- RUBI 7.3.6 #56 -/
-def rubi736r56 : CRule where
-  id := "integration.rubi_7_3_6_r56"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent:56"
+def _root_.OSR.Rubi.rubi07_03_03Version4_16Rule056XPowerTimesBinomialPowerTimesExpOfArccothSubstitutionCopyFrom07_03_06Copy : CalculusRule where
+  id := "integration.rubi07_03_03Version4_16Rule056XPowerTimesBinomialPowerTimesExpOfArccothSubstitutionCopyFrom07_03_06"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent:56"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int (-1))))) (.var "p"))) (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctanh (.pow (.app2 .mul (.var "a") (.var "x")) (.int (-1)))))))
   result := (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.var "n"))) (.var "I1"))
@@ -307,11 +306,11 @@ def rubi736r56 : CRule where
     .int (.app2 .mul (.int 2) (.var "p"))]
   priority := 19058
   description := "RUBI 7.3.6 #56"
-  provenance := Statements.Helpers.integrationRec194_migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent:56" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m#56"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent:56" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m#56"
 
 /-- RUBI 7.3.3 #40 -/
-def rubi733er40 : CRule where
-  id := "integration.rubi_7_3_3_exp_r40"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:40"
+def _root_.OSR.Rubi.rubi07_03_06Rule042XPowerTimesExpOfArctanhOfLinearSubstitutionCopyFrom07_03_03Copy : CalculusRule where
+  id := "integration.rubi07_03_06Rule042XPowerTimesExpOfArctanhOfLinearSubstitutionCopyFrom07_03_03"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:40"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.pow (.var "x") (.var "m")) (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctanh (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))))))
   result := (.app2 .mul (.app2 .mul (.int 4) (.pow (.app2 .mul (.app2 .mul (.var "n") (.pow (.var "b") (.app2 .add (.var "m") (.int 1)))) (.pow (.var "c") (.app2 .add (.var "m") (.int 1)))) (.int (-1)))) (.var "I1"))
@@ -323,11 +322,11 @@ def rubi733er40 : CRule where
     .gt (.var "n") (.int (-1))]
   priority := 19376
   description := "RUBI 7.3.3 #40"
-  provenance := Statements.Helpers.integrationRec195_migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:40" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#40"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:40" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#40"
 
 /-- RUBI 7.3.3 #78 -/
-def rubi733er78 : CRule where
-  id := "integration.rubi_7_3_3_exp_r78"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:78"
+def _root_.OSR.Rubi.rubi07_03_06Rule084XPowerTimesExpOfArccothOfLinearSubstitutionCopyFrom07_03_03Copy : CalculusRule where
+  id := "integration.rubi07_03_06Rule084XPowerTimesExpOfArccothOfLinearSubstitutionCopyFrom07_03_03"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:78"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.pow (.var "x") (.var "m")) (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctanh (.pow (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.int (-1)))))))
   result := (.app2 .mul (.app2 .mul (.int (-4)) (.pow (.app2 .mul (.app2 .mul (.var "n") (.pow (.var "b") (.app2 .add (.var "m") (.int 1)))) (.pow (.var "c") (.app2 .add (.var "m") (.int 1)))) (.int (-1)))) (.var "I1"))
@@ -339,11 +338,11 @@ def rubi733er78 : CRule where
     .gt (.var "n") (.int (-1))]
   priority := 19377
   description := "RUBI 7.3.3 #78"
-  provenance := Statements.Helpers.integrationRec195_migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:78" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#78"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:78" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#78"
 
 /-- RUBI 7.3.3 #56 -/
-def rubi733er56 : CRule where
-  id := "integration.rubi_7_3_3_exp_r56"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:56"
+def _root_.OSR.Rubi.rubi07_03_03Version4_16Rule056XPowerTimesBinomialPowerTimesExpOfArccothSubstitutionCopy : CalculusRule where
+  id := "integration.rubi07_03_03Version4_16Rule056XPowerTimesBinomialPowerTimesExpOfArccothSubstitution"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:56"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int (-1))))) (.var "p"))) (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctanh (.pow (.app2 .mul (.var "a") (.var "x")) (.int (-1)))))))
   result := (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.var "n"))) (.var "I1"))
@@ -357,11 +356,11 @@ def rubi733er56 : CRule where
     .int (.app2 .mul (.int 2) (.var "p"))]
   priority := 19633
   description := "RUBI 7.3.3 #56"
-  provenance := Statements.Helpers.integrationRec196_migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:56" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#56"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent:56" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.3 Exponentials of inverse hyperbolic tangent.m#56"
 
 /-- RUBI 7.3.6 #40 -/
-def rubi736r40 : CRule where
-  id := "integration.rubi_7_3_6_r40"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent:40"
+def _root_.OSR.Rubi.rubi07_03_06Rule042XPowerTimesExpOfArctanhOfLinearSubstitutionCopy : CalculusRule where
+  id := "integration.rubi07_03_06Rule042XPowerTimesExpOfArctanhOfLinearSubstitution"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent:40"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.pow (.var "x") (.var "m")) (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctanh (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))))))))
   result := (.app2 .mul (.app2 .mul (.int 4) (.pow (.app2 .mul (.app2 .mul (.var "n") (.pow (.var "b") (.app2 .add (.var "m") (.int 1)))) (.pow (.var "c") (.app2 .add (.var "m") (.int 1)))) (.int (-1)))) (.var "I1"))
@@ -373,11 +372,11 @@ def rubi736r40 : CRule where
     .gt (.var "n") (.int (-1))]
   priority := 19699
   description := "RUBI 7.3.6 #40"
-  provenance := Statements.Helpers.integrationRec196_migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent:40" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m#40"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent:40" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m#40"
 
 /-- RUBI 7.3.6 #78 -/
-def rubi736r78 : CRule where
-  id := "integration.rubi_7_3_6_r78"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent:78"
+def _root_.OSR.Rubi.rubi07_03_06Rule084XPowerTimesExpOfArccothOfLinearSubstitutionCopy : CalculusRule where
+  id := "integration.rubi07_03_06Rule084XPowerTimesExpOfArccothOfLinearSubstitution"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent:78"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.pow (.var "x") (.var "m")) (.app1 .exp (.app2 .mul (.var "n") (.app1 .arctanh (.pow (.app2 .mul (.var "c") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.int (-1)))))))
   result := (.app2 .mul (.app2 .mul (.int (-4)) (.pow (.app2 .mul (.app2 .mul (.var "n") (.pow (.var "b") (.app2 .add (.var "m") (.int 1)))) (.pow (.var "c") (.app2 .add (.var "m") (.int 1)))) (.int (-1)))) (.var "I1"))
@@ -389,15 +388,15 @@ def rubi736r78 : CRule where
     .gt (.var "n") (.int (-1))]
   priority := 19700
   description := "RUBI 7.3.6 #78"
-  provenance := Statements.Helpers.integrationRec196_migrated "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent:78" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m#78"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent:78" "7 Inverse hyperbolic functions/7.3 Inverse hyperbolic tangent/7.3.6 Exponentials of inverse hyperbolic tangent.m#78"
 
 end
 
 section
-open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
+open OSR OSR.Calculus OSR.Toolkit Filter Topology
 
 /-- Where `|tan u| < 1`, `cos^2 u - sin^2 u = cos (2 u)` is positive. -/
-theorem cos_two_pos {u : ℝ} (hc : Real.cos u ≠ 0) (h1 : -1 < Real.tan u)
+theorem two_mul_cos_sq_sub_one_pos {u : ℝ} (hc : Real.cos u ≠ 0) (h1 : -1 < Real.tan u)
     (h2 : Real.tan u < 1) : 0 < 2 * Real.cos u ^ 2 - 1 := by
   have hT : Real.tan u ^ 2 < 1 := by
     rw [sq_lt_one_iff_abs_lt_one, abs_lt]; exact ⟨h1, h2⟩
@@ -405,7 +404,7 @@ theorem cos_two_pos {u : ℝ} (hc : Real.cos u ≠ 0) (h1 : -1 < Real.tan u)
   rw [Real.tan_eq_sin_div_cos, div_pow, div_lt_one hC] at hT
   nlinarith [Real.sin_sq_add_cos_sq u]
 
-theorem integrationRec234_exp_two_lin (a b t : ℝ) :
+theorem exp_two_mul_linear_eq_cosh_add_sinh_sq (a b t : ℝ) :
     Real.exp (2 * a + 2 * b * t) = (Real.cosh (a + b * t) + Real.sinh (a + b * t)) ^ 2 := by
   rw [Real.cosh_add_sinh, ← Real.exp_nat_mul]
   congr 1
@@ -422,7 +421,7 @@ theorem one_sub_sq_tanh {c d : ℝ} (hcd : (c - d) ^ 2 = 1) (u : ℝ) :
   field_simp
   linear_combination (-Real.cosh u ^ 2) * hcd + (d ^ 2 - c * d) * hcs
 
-theorem den_facts {c d : ℝ} (hcd : (c - d) ^ 2 = 1) {u : ℝ}
+theorem tanh_exponential_denominator_ne_zero {c d : ℝ} (hcd : (c - d) ^ 2 = 1) {u : ℝ}
     (h : 1 - (c + d * Real.tanh u) ^ 2 ≠ 0) :
     d ≠ 0 ∧ c - d + c * (Real.cosh u + Real.sinh u) ^ 2 ≠ 0 := by
   rw [one_sub_sq_tanh hcd] at h
@@ -430,16 +429,16 @@ theorem den_facts {c d : ℝ} (hcd : (c - d) ^ 2 = 1) {u : ℝ}
   have h'' := mul_ne_zero_iff.mp h'.1
   exact ⟨neg_ne_zero.mp h''.1, h''.2⟩
 
-theorem deriv_eq {b c d : ℝ} (hcd : (c - d) ^ 2 = 1) {u : ℝ}
+theorem artanh_linear_tanh_derivative_eq {b c d : ℝ} (hcd : (c - d) ^ 2 = 1) {u : ℝ}
     (h : 1 - (c + d * Real.tanh u) ^ 2 ≠ 0) :
     (1 - (c + d * Real.tanh u) ^ 2)⁻¹ * (d * (b / Real.cosh u ^ 2)) =
       -b * (c - d + c * (Real.cosh u + Real.sinh u) ^ 2)⁻¹ := by
-  obtain ⟨hd, hD⟩ := den_facts hcd h
+  obtain ⟨hd, hD⟩ := tanh_exponential_denominator_ne_zero hcd h
   have hC : Real.cosh u ≠ 0 := (Real.cosh_pos u).ne'
   rw [one_sub_sq_tanh hcd]
   field_simp
 
-theorem integrationRec237_exp_two_lin (a b t : ℝ) :
+theorem exp_two_mul_linear_eq_sq (a b t : ℝ) :
     Real.exp (2 * a + 2 * b * t) = Real.exp (a + b * t) ^ 2 := by
   rw [show 2 * a + 2 * b * t = ((2 : ℕ) : ℝ) * (a + b * t) by push_cast; ring, Real.exp_nat_mul]
 
@@ -459,7 +458,7 @@ theorem sinh_exp (u : ℝ) : Real.sinh u = (Real.exp u ^ 2 - 1) / (2 * Real.exp 
   rw [Real.sinh_eq, Real.exp_neg]
   field_simp
 
-theorem one_sub_sq_tanh_factor (c d y : ℝ) (hy : y ≠ 0) :
+theorem one_sub_linear_in_tanh_sq_eq (c d y : ℝ) (hy : y ≠ 0) :
     1 - (c + d * ((y ^ 2 - 1) / (y ^ 2 + 1))) ^ 2 =
       (1 - c + d + (1 - c - d) * y ^ 2) * (1 + c - d + (1 + c + d) * y ^ 2) /
         (y ^ 2 + 1) ^ 2 := by
@@ -467,25 +466,25 @@ theorem one_sub_sq_tanh_factor (c d y : ℝ) (hy : y ≠ 0) :
   field_simp
   ring
 
-theorem dens_tanh {a b c d w : ℝ}
+theorem exponential_denominators_ne_zero_of_tanh {a b c d w : ℝ}
     (h : 1 - (c + d * Real.tanh (a + b * w)) ^ 2 ≠ 0) :
     1 - c + d + (1 - c - d) * Real.exp (2 * a + 2 * b * w) ≠ 0 ∧
       1 + c - d + (1 + c + d) * Real.exp (2 * a + 2 * b * w) ≠ 0 := by
-  rw [tanh_exp, one_sub_sq_tanh_factor c d _ (Real.exp_pos _).ne'] at h
-  rw [integrationRec237_exp_two_lin]
+  rw [tanh_exp, one_sub_linear_in_tanh_sq_eq c d _ (Real.exp_pos _).ne'] at h
+  rw [exp_two_mul_linear_eq_sq]
   have h' := div_ne_zero_iff.mp h
   exact mul_ne_zero_iff.mp h'.1
 
-theorem deriv_val_tanh {a b c d t : ℝ}
+theorem artanh_tanh_derivative_eq_exponential_fractions {a b c d t : ℝ}
     (hY : 1 - (c + d * Real.tanh (a + b * t)) ^ 2 ≠ 0) :
     (1 - (c + d * Real.tanh (a + b * t)) ^ 2)⁻¹ * (d * (b / Real.cosh (a + b * t) ^ 2)) =
       b * (-(1 - c - d) * Real.exp (2 * a + 2 * b * t) *
           (1 - c + d + (1 - c - d) * Real.exp (2 * a + 2 * b * t))⁻¹ +
         (1 + c + d) * Real.exp (2 * a + 2 * b * t) *
           (1 + c - d + (1 + c + d) * Real.exp (2 * a + 2 * b * t))⁻¹) := by
-  obtain ⟨hD1, hD2⟩ := dens_tanh hY
-  rw [integrationRec237_exp_two_lin] at hD1 hD2 ⊢
-  rw [tanh_exp, one_sub_sq_tanh_factor c d _ (Real.exp_pos _).ne', cosh_exp]
+  obtain ⟨hD1, hD2⟩ := exponential_denominators_ne_zero_of_tanh hY
+  rw [exp_two_mul_linear_eq_sq] at hD1 hD2 ⊢
+  rw [tanh_exp, one_sub_linear_in_tanh_sq_eq c d _ (Real.exp_pos _).ne', cosh_exp]
   have hy := (Real.exp_pos (a + b * t)).ne'
   generalize Real.exp (a + b * t) = y at hy hD1 hD2 ⊢
   have h1 : y ^ 2 + 1 ≠ 0 := by positivity
@@ -496,7 +495,7 @@ theorem deriv_val_tanh {a b c d t : ℝ}
   ring
 
 /-- `(1 - (1/z)^2)⁻¹ (-z' / z^2) = (1 - z^2)⁻¹ z'`. -/
-theorem inv_deriv_val {z z' : ℝ} (h0 : z ≠ 0) (hY : 1 - z ^ 2 ≠ 0) :
+theorem artanh_reciprocal_derivative_eq {z z' : ℝ} (h0 : z ≠ 0) (hY : 1 - z ^ 2 ≠ 0) :
     (1 - (z⁻¹) ^ 2)⁻¹ * (-z' / z ^ 2) = (1 - z ^ 2)⁻¹ * z' := by
   have hY3 : z ^ 2 - 1 ≠ 0 := by intro h; apply hY; linarith
   rw [inv_pow, show (1 - (z ^ 2)⁻¹) = (z ^ 2 - 1) / z ^ 2 by field_simp]
@@ -512,7 +511,7 @@ theorem one_sub_sq_ne_zero_of_inv_mem {z : ℝ} (h1 : -1 < z⁻¹) (h2 : z⁻¹ 
   rw [inv_pow, inv_lt_one₀ hp] at hlt
   linarith
 
-theorem one_sub_sq_coth_factor (c d y : ℝ) (hy : y ^ 2 - 1 ≠ 0) :
+theorem one_sub_linear_in_coth_sq_eq (c d y : ℝ) (hy : y ^ 2 - 1 ≠ 0) :
     1 - (c + d * ((y ^ 2 + 1) / (y ^ 2 - 1))) ^ 2 =
       (1 + c - d - (1 + c + d) * y ^ 2) * (1 - c + d - (1 - c - d) * y ^ 2) /
         (y ^ 2 - 1) ^ 2 := by
@@ -520,36 +519,36 @@ theorem one_sub_sq_coth_factor (c d y : ℝ) (hy : y ^ 2 - 1 ≠ 0) :
   ring
 
 theorem coth_exp {u : ℝ} (hs : Real.sinh u ≠ 0) :
-    Fn.coth u = (Real.exp u ^ 2 + 1) / (Real.exp u ^ 2 - 1) := by
+    RealFunctions.coth u = (Real.exp u ^ 2 + 1) / (Real.exp u ^ 2 - 1) := by
   have hy := (Real.exp_pos u).ne'
   have hs' : Real.exp u ^ 2 - 1 ≠ 0 := by
     intro h; apply hs; rw [sinh_exp, h, zero_div]
-  rw [Fn.coth, tanh_exp]
+  rw [RealFunctions.coth, tanh_exp]
   field_simp
 
-theorem dens_coth {a b c d w : ℝ} (hs : Real.sinh (a + b * w) ≠ 0)
-    (h : 1 - (c + d * Fn.coth (a + b * w)) ^ 2 ≠ 0) :
+theorem exponential_denominators_ne_zero_of_coth {a b c d w : ℝ} (hs : Real.sinh (a + b * w) ≠ 0)
+    (h : 1 - (c + d * RealFunctions.coth (a + b * w)) ^ 2 ≠ 0) :
     1 + c - d - (1 + c + d) * Real.exp (2 * a + 2 * b * w) ≠ 0 ∧
       1 - c + d - (1 - c - d) * Real.exp (2 * a + 2 * b * w) ≠ 0 := by
   have hs' : Real.exp (a + b * w) ^ 2 - 1 ≠ 0 := by
     intro h; apply hs; rw [sinh_exp, h, zero_div]
-  rw [coth_exp hs, one_sub_sq_coth_factor c d _ hs'] at h
-  rw [integrationRec237_exp_two_lin]
+  rw [coth_exp hs, one_sub_linear_in_coth_sq_eq c d _ hs'] at h
+  rw [exp_two_mul_linear_eq_sq]
   have h' := div_ne_zero_iff.mp h
   exact mul_ne_zero_iff.mp h'.1
 
-theorem deriv_val_coth {a b c d t : ℝ} (hs : Real.sinh (a + b * t) ≠ 0)
-    (hY : 1 - (c + d * Fn.coth (a + b * t)) ^ 2 ≠ 0) :
-    (1 - (c + d * Fn.coth (a + b * t)) ^ 2)⁻¹ * (d * (-b / Real.sinh (a + b * t) ^ 2)) =
+theorem artanh_coth_derivative_eq_exponential_fractions {a b c d t : ℝ} (hs : Real.sinh (a + b * t) ≠ 0)
+    (hY : 1 - (c + d * RealFunctions.coth (a + b * t)) ^ 2 ≠ 0) :
+    (1 - (c + d * RealFunctions.coth (a + b * t)) ^ 2)⁻¹ * (d * (-b / Real.sinh (a + b * t) ^ 2)) =
       b * (-(1 + c + d) * Real.exp (2 * a + 2 * b * t) *
           (1 + c - d - (1 + c + d) * Real.exp (2 * a + 2 * b * t))⁻¹ +
         (1 - c - d) * Real.exp (2 * a + 2 * b * t) *
           (1 - c + d - (1 - c - d) * Real.exp (2 * a + 2 * b * t))⁻¹) := by
-  obtain ⟨hD1, hD2⟩ := dens_coth hs hY
+  obtain ⟨hD1, hD2⟩ := exponential_denominators_ne_zero_of_coth hs hY
   have hs' : Real.exp (a + b * t) ^ 2 - 1 ≠ 0 := by
     intro h; apply hs; rw [sinh_exp, h, zero_div]
-  rw [integrationRec237_exp_two_lin] at hD1 hD2 ⊢
-  rw [coth_exp hs, one_sub_sq_coth_factor c d _ hs', sinh_exp]
+  rw [exp_two_mul_linear_eq_sq] at hD1 hD2 ⊢
+  rw [coth_exp hs, one_sub_linear_in_coth_sq_eq c d _ hs', sinh_exp]
   have hy := (Real.exp_pos (a + b * t)).ne'
   generalize Real.exp (a + b * t) = y at hy hs' hD1 hD2 ⊢
   generalize hE1 : 1 + c - d - (1 + c + d) * y ^ 2 = D1 at hD1 ⊢
@@ -563,11 +562,11 @@ end
 section
 open OSR OSR.Calculus Filter Topology
 
-noncomputable def plusD (s c d z : ℝ) := 1+c-d+s*(1+c+d)*lp37InverseHyper_E z
+noncomputable def onePlusCMinusDExponentialDenominator (s c d z : ℝ) := 1+c-d+s*(1+c+d)*expOfTwoTimes z
 
-noncomputable def minusD (s c d z : ℝ) := 1-c+d+s*(1-c-d)*lp37InverseHyper_E z
+noncomputable def oneMinusCPlusDExponentialDenominator (s c d z : ℝ) := 1-c+d+s*(1-c-d)*expOfTwoTimes z
 
-theorem cancelGeneral {e s d R P M a b : ℝ} (hn : e+s ≠ 0) (hr : R ≠ 0)
+theorem exponential_quotient_derivative_eq_partial_fractions {e s d R P M a b : ℝ} (hn : e+s ≠ 0) (hr : R ≠ 0)
     (hp : P ≠ 0) (hm : M ≠ 0) (split : R*(e+s)^2 = P*M)
     (cross : a*M - b*P = 4*d) :
     R⁻¹*(d*((2*e*(e+s)-(e-s)*(2*e))/(e+s)^2)) = s*e*(a/P-b/M) := by
@@ -580,12 +579,12 @@ end
 section
 open OSR
 
-theorem lp42HyperAngles_coth_deriv (a b c t:ℝ) (hb : b = c^2) (hp : 0<a+b*t^2) (ct : c*t ≠ 0)
-    (lo : -1 < ratio a b c t) (hi : ratio a b c t < 1) :
-    HasDerivAt (fun w => Real.artanh (ratio a b c w)) (c / rad a b t) t := by
-  have h := (hasDerivAt_artanh_of_mem lo hi).comp t (ratio_deriv a b c t hp ct)
+theorem hasDerivAt_artanh_sqrt_quadratic_div_const_mul (a b c t:ℝ) (hb : b = c^2) (hp : 0<a+b*t^2) (ct : c*t ≠ 0)
+    (lo : -1 < sqrtOverCTimesXValue a b c t) (hi : sqrtOverCTimesXValue a b c t < 1) :
+    HasDerivAt (fun w => Real.artanh (sqrtOverCTimesXValue a b c w)) (c / sqrtOfAPlusBTimesSquareValue a b t) t := by
+  have h := (hasDerivAt_artanh_of_mem lo hi).comp t (hasDerivAt_sqrtOverCTimesXValue a b c t hp ct)
   apply h.congr_deriv
-  let R := rad a b t
+  let R := sqrtOfAPlusBTimesSquareValue a b t
   have nz : R ≠ 0 := (Real.sqrt_pos.mpr hp).ne'
   change (1-(R/(c*t))^2)⁻¹*((b*t/R*(c*t)-R*c)/(c*t)^2) = c/R
   obtain ⟨cn,tn⟩ := mul_ne_zero_iff.mp ct
@@ -601,7 +600,7 @@ end
 section
 open OSR OSR.Calculus
 
-theorem lp43HyperKernels_coth_deriv {f : ℝ → ℝ} {v t : ℝ} (hd : HasDerivAt f v t) (nz : f t ≠ 0)
+theorem hasDerivAt_artanh_inv_and_ne_zero {f : ℝ → ℝ} {v t : ℝ} (hd : HasDerivAt f v t) (nz : f t ≠ 0)
     (lo : -1 < (f t)⁻¹) (hi : (f t)⁻¹ < 1) :
     1 - f t ^ 2 ≠ 0 ∧ HasDerivAt (fun x => Real.artanh (f x)⁻¹) (v / (1 - f t ^ 2)) t := by
   have p : 1 - (f t)⁻¹ ^ 2 ≠ 0 := by nlinarith
@@ -621,7 +620,7 @@ end
 section
 open OSR OSR.Calculus Filter Topology
 
-theorem separateCharts {w : ℝ} (nz:w≠0) (lo:-1<w) (hi:w<1)
+theorem false_of_abs_lt_one_and_inv {w : ℝ} (nz:w≠0) (lo:-1<w) (hi:w<1)
     (loi:-1<w⁻¹) (hii:w⁻¹<1) : False := by
   rcases lt_or_gt_of_ne nz with h | h
   · have h' : (-w)⁻¹<1 := by rw [inv_neg];linarith
@@ -630,12 +629,12 @@ theorem separateCharts {w : ℝ} (nz:w≠0) (lo:-1<w) (hi:w<1)
   · have := (inv_lt_one₀ h).1 hii
     linarith
 
-theorem oddExpValue {y n:ℝ} {j:ℤ} (hn:n=2*(j:ℝ)+1) (lo:-1<y) (hi:y<1) :
+theorem exp_mul_artanh_of_odd {y n:ℝ} {j:ℤ} (hn:n=2*(j:ℝ)+1) (lo:-1<y) (hi:y<1) :
     Real.exp (n*Real.artanh y)=(1+y)^(j+1)/((1-y)^j*Real.sqrt (1-y^2)) := by
   have P : 0<1+y := by linarith
   have M : 0<1-y := by linarith
   have S : 0<Real.sqrt (1-y^2) := Real.sqrt_pos.mpr (by nlinarith [mul_pos M P])
-  have e := evenExpArtanh (n:=2*(j:ℝ)) (k:=j) (by ring) lo hi
+  have e := even_exp_artanh (n:=2*(j:ℝ)) (k:=j) (by ring) lo hi
   have lin : Real.exp (Real.artanh y) = (1+y)/Real.sqrt (1-y^2) := by
     rw [←Real.cosh_add_sinh,Real.cosh_artanh ⟨lo,hi⟩,Real.sinh_artanh ⟨lo,hi⟩]
     ring
@@ -645,9 +644,9 @@ theorem oddExpValue {y n:ℝ} {j:ℤ} (hn:n=2*(j:ℝ)+1) (lo:-1<y) (hi:y<1) :
 end
 
 section
-open OSR OSR.Calculus OSR.Lp47AlgebraWeighted Filter Topology
+open OSR OSR.Calculus OSR.Toolkit Filter Topology
 
-theorem atanh_core (a b c x n : ℝ) (j : ℤ) (hj : n * 2⁻¹ = (j:ℝ))
+theorem exp_mul_artanh_linear_of_even (a b c x n : ℝ) (j : ℤ) (hj : n * 2⁻¹ = (j:ℝ))
     (hz : -1 < c*(a+b*x) ∧ c*(a+b*x) < 1) :
     1+a*c+b*c*x ≠ 0 ∧ 1+-a*c+ -b*c*x ≠ 0 ∧
     Real.exp (n*Real.artanh (c*(a+b*x))) =
@@ -655,14 +654,14 @@ theorem atanh_core (a b c x n : ℝ) (j : ℤ) (hj : n * 2⁻¹ = (j:ℝ))
   have hp : 1+a*c+b*c*x = 1+c*(a+b*x) := by ring
   have hm : 1+-a*c+ -b*c*x = 1-c*(a+b*x) := by ring
   rw [hp,hm]
-  exact ⟨by linarith [hz.1],by linarith [hz.2],evenExpArtanh hj hz.1 hz.2⟩
+  exact ⟨by linarith [hz.1],by linarith [hz.2],even_exp_artanh hj hz.1 hz.2⟩
 
 end
 
 section
-open OSR OSR.Calculus OSR.SymDeriv OSR.IntegrationNum1 OSR.BinomialProducts Filter Topology
+open OSR OSR.Calculus OSR.SymbolicDerivative OSR.Toolkit Filter Topology
 
-theorem nonpolar {q : ℝ} (h : (-1<q ∧ q<1) ∨ (-1<q⁻¹ ∧ q⁻¹<1)) :
+theorem one_sub_sq_ne_zero_of_abs_ne_one {q : ℝ} (h : (-1<q ∧ q<1) ∨ (-1<q⁻¹ ∧ q⁻¹<1)) :
     1-q^2 ≠ 0 := by
   intro hh
   have hp : (q-1)*(q+1)=0 := by linarith [sq q, mul_add (q-1) q 1, sub_mul q 1 q]
@@ -675,11 +674,11 @@ theorem nonpolar {q : ℝ} (h : (-1<q ∧ q<1) ∨ (-1<q⁻¹ ∧ q⁻¹<1)) :
 end
 
 section
-open OSR OSR.Calculus OSR.Lp47AlgebraWeighted Filter Topology
+open OSR OSR.Calculus OSR.Toolkit Filter Topology
 
-abbrev lp56Quadratic_coeff := Expr.pow (.var "c") (.var "p")
+abbrev cPowerP := Expr.pow (.var "c") (.var "p")
 
-theorem lp56Quadratic_factor (a c d x n : ℝ) (k j : ℤ)
+theorem quadratic_zpow_mul_exp_artanh_eq (a c d x n : ℝ) (k j : ℤ)
     (rel : a^2*c+d=0) (hn : n*2⁻¹=(j:ℝ)) (hz : -1<a*x ∧ a*x<1) :
     (c+d*x^2)^k * Real.exp (n*Real.artanh (a*x)) =
       c^k * ((1+ -a*x)^(k-j) * (1+a*x)^(k+j)) := by
@@ -687,14 +686,14 @@ theorem lp56Quadratic_factor (a c d x n : ℝ) (k j : ℤ)
   have hm : 1+ -a*x ≠ 0 := by rw [neg_mul]; linarith [hz.2]
   have fac : c+d*x^2 = c * (1+ -a*x) * (1+a*x) := by
     linear_combination x^2 * rel
-  rw [fac, mul_zpow, mul_zpow, evenExpArtanh hn hz.1 hz.2,
+  rw [fac, mul_zpow, mul_zpow, even_exp_artanh hn hz.1 hz.2,
     zpow_sub₀ hm, zpow_add₀ hp]
   simp only [neg_mul, sub_eq_add_neg, div_eq_mul_inv]
   ring
 
-abbrev lp56Shift_coeff := Expr.pow (.app2 .mul (.var "c") (.pow constantDenom (.int (-1)))) (.var "p")
+abbrev powerPOfCOverOneMinusASquared := Expr.pow (.app2 .mul (.var "c") (.pow oneMinusASquared (.int (-1)))) (.var "p")
 
-theorem powerFactor (P D M U : ℝ) (k : ℤ)
+theorem zpow_eq_mul_zpow_of_factorization (P D M U : ℝ) (k : ℤ)
     (fac : k=0 ∨ P=D*M*U) (dom : k<0 → P≠0) :
     (k<0 → D≠0) ∧ P^k=D^k*M^k*U^k := by
   rcases fac with rfl|e
@@ -711,7 +710,7 @@ open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 
 /-- Over `ℝ`, the exponential of a multiple of `artanh` is a quotient of powers. -/
-structure ArtanhExp (I : Interp 𝕜) (P : PowerExt I) : Prop where
+structure ExpMulArtanhLaws (I : FieldInterpretation 𝕜) (P : PowerExtension I) : Prop where
   int : ∀ u q, I.fnDefined .arctanh u → P.powDefined (1 + u) q ∧ P.powDefined (1 + -u) q ∧
     I.exp (2 * q * I.fn .arctanh u) = P.pow (1 + u) q * (P.pow (1 + -u) q)⁻¹
   odd : ∀ u q, I.fnDefined .arctanh u → P.powDefined (1 + u) (q + 1) ∧
@@ -723,10 +722,10 @@ structure ArtanhExp (I : Interp 𝕜) (P : PowerExt I) : Prop where
     P.pow (c * (1 + -(u ^ 2))) p * I.exp (2 * q * I.fn .arctanh u) =
       P.pow c p * (P.pow (1 + -u) (p + -q) * P.pow (1 + u) (p + q))
 
-theorem artanh_parts {u : ℝ} (h : Interp.real.fnDefined .arctanh u) :
+theorem exp_two_mul_arctanh_and_factors_pos {u : ℝ} (h : FieldInterpretation.real.fnDefined .arctanh u) :
     0 < 1 + u ∧ 0 < 1 + -u ∧ 0 < 1 + -(u ^ 2) ∧ 1 + -(u ^ 2) = (1 + u) * (1 + -u) ∧
-    ∀ q : ℝ, Real.exp (2 * q * Interp.real.fn .arctanh u) = (1 + u) ^ q * ((1 + -u) ^ q)⁻¹ := by
-  obtain ⟨h1, h2, h3⟩ := InvValues.real.arctanh_ln u h
+    ∀ q : ℝ, Real.exp (2 * q * FieldInterpretation.real.fn .arctanh u) = (1 + u) ^ q * ((1 + -u) ^ q)⁻¹ := by
+  obtain ⟨h1, h2, h3⟩ := InverseFunctionValueLaws.real.arctanh_ln u h
   have h1 : 0 < 1 + u := by linarith [(show -1 < u ∧ u < 1 from h).1]
   have h2 : 0 < 1 + -u := by linarith [(show -1 < u ∧ u < 1 from h).2]
   have h4 : 1 + -(u ^ 2) = (1 + u) * (1 + -u) := by ring
@@ -742,7 +741,7 @@ section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
 /-- Where `artanh (a x)⁻¹` is defined, `(a x)² > 1`. -/
-theorem inv_sq {a x : ℝ} (h0 : a * x ≠ 0) (h : -1 < (a * x)⁻¹ ∧ (a * x)⁻¹ < 1) :
+theorem sq_sub_one_pos_of_inv_mem_Ioo {a x : ℝ} (h0 : a * x ≠ 0) (h : -1 < (a * x)⁻¹ ∧ (a * x)⁻¹ < 1) :
     0 < (a * x) ^ 2 - 1 := by
   have h1 : (a * x)⁻¹ ^ 2 < 1 := by nlinarith [h.1, h.2]
   have h2 : 0 < (a * x) ^ 2 := by positivity
@@ -751,13 +750,13 @@ theorem inv_sq {a x : ℝ} (h0 : a * x ≠ 0) (h : -1 < (a * x)⁻¹ ∧ (a * x)
   nlinarith
 
 /-- `tanh y = (e^(2y) - 1) / (e^(2y) + 1)`, with `e^(2y) = e^y e^y`. -/
-theorem tform (y : ℝ) :
-    Interp.real.fn .tanh y = (Interp.real.exp y * Interp.real.exp y - 1) *
-      (Interp.real.exp y * Interp.real.exp y + 1)⁻¹ := by
-  have hX : 0 < Interp.real.exp y := Real.exp_pos y
-  rw [FunCalc.real.tanh_eq, FunCalc.real.sinh_exp, FunCalc.real.cosh_exp]
-  have h1 : Interp.real.exp y * Interp.real.exp y + 1 ≠ 0 := by positivity
-  have h2 : Interp.real.exp y + (Interp.real.exp y)⁻¹ ≠ 0 := by positivity
+theorem real_tanh_eq_exp_sq_quotient (y : ℝ) :
+    FieldInterpretation.real.fn .tanh y = (FieldInterpretation.real.exp y * FieldInterpretation.real.exp y - 1) *
+      (FieldInterpretation.real.exp y * FieldInterpretation.real.exp y + 1)⁻¹ := by
+  have hX : 0 < FieldInterpretation.real.exp y := Real.exp_pos y
+  rw [TrigAndExpLaws.real.tanh_eq, TrigAndExpLaws.real.sinh_exp, TrigAndExpLaws.real.cosh_exp]
+  have h1 : FieldInterpretation.real.exp y * FieldInterpretation.real.exp y + 1 ≠ 0 := by positivity
+  have h2 : FieldInterpretation.real.exp y + (FieldInterpretation.real.exp y)⁻¹ ≠ 0 := by positivity
   field_simp
 
 end
@@ -775,9 +774,9 @@ end
 section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-theorem real_arctanh_eq (u : ℝ) : OSR.Interp.real.fn .arctanh u = Real.artanh u := rfl
+theorem real_arctanh_eq (u : ℝ) : FieldInterpretation.real.fn .arctanh u = Real.artanh u := rfl
 
-theorem real_arctanh_defined_iff (u : ℝ) : OSR.Interp.real.fnDefined .arctanh u ↔ -1 < u ∧ u < 1 := Iff.rfl
+theorem real_arctanh_defined_iff (u : ℝ) : FieldInterpretation.real.fnDefined .arctanh u ↔ -1 < u ∧ u < 1 := Iff.rfl
 
 end
 

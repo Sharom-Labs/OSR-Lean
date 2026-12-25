@@ -31,25 +31,25 @@ theorem not_eventually_int_linear {𝕜 : Type} [RCLike 𝕜] {a b c t : 𝕜} (
 
 /-- The logarithm of a base `F ≠ 1` of a power with a nonconstant linear exponent is defined and
 not 0. -/
-def BaseLog {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : Interp 𝕜) (P : PowerExt I) : Prop :=
+def BaseLogarithm {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : FieldInterpretation 𝕜) (P : PowerExtension I) : Prop :=
   ∀ {F a b c t : 𝕜}, c ≠ 0 → b ≠ 0 → F ≠ 1 → (∀ᶠ v in 𝓝 t, P.powDefined F (c * (a + b * v))) →
     I.lnDefined F ∧ I.ln F ≠ 0
 
-theorem BaseLog.realWith (E : Ext ℝ) : BaseLog (Interp.real.withExt E) (PowerExt.realWith E) := by
+theorem BaseLogarithm.realWithHeads (E : HeadInterpretation ℝ) : BaseLogarithm (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) := by
   intro F a b c t hc hb h1 h
   by_cases hF : 0 < F
-  · exact ⟨by simpa [Interp.withExt, Interp.real] using hF, by
-      simpa [Interp.withExt, Interp.real] using Real.log_ne_zero_of_pos_of_ne_one hF h1⟩
+  · exact ⟨by simpa [FieldInterpretation.withHeadInterpretation, FieldInterpretation.real] using hF, by
+      simpa [FieldInterpretation.withHeadInterpretation, FieldInterpretation.real] using Real.log_ne_zero_of_pos_of_ne_one hF h1⟩
   · exact absurd (h.mono fun v hv => (hv.resolve_left hF).2) (not_eventually_int_linear hc hb)
 
-theorem BaseLog.complexWith (E : Ext ℂ) :
-    BaseLog (Interp.complex.withExt E) (PowerExt.complexWith E) := by
+theorem BaseLogarithm.complexWithHeads (E : HeadInterpretation ℂ) :
+    BaseLogarithm (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) := by
   intro F a b c t hc hb h1 h
   by_cases hF : F ∈ Complex.slitPlane
   · have hl : Complex.log F ≠ 0 := fun h0 => h1 (by
       rw [← Complex.exp_log (Complex.slitPlane_ne_zero hF), h0, Complex.exp_zero])
-    exact ⟨by simpa [Interp.withExt, Interp.complex] using Complex.slitPlane_ne_zero hF, by
-      simpa [Interp.withExt, Interp.complex] using hl⟩
+    exact ⟨by simpa [FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex] using Complex.slitPlane_ne_zero hF, by
+      simpa [FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex] using hl⟩
   · exact absurd (h.mono fun v hv => (hv.resolve_left hF).2) (not_eventually_int_linear hc hb)
 
 end OSR.Toolkit

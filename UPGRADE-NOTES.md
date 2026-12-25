@@ -134,7 +134,7 @@ Findings:
   def/abbrev helpers used by public defs (rule definitions, `entries`,
   witnesses) were made public (`scripts/expose_rules.py`; the log-driven
   helper `scripts/fix_private_refs.py` finds the offending files).  Proofs
-  elsewhere unfold rule definitions (`CRule` defs), so they stay exposed.
+  elsewhere unfold rule definitions (`CalculusRule` defs), so they stay exposed.
 - The `attribute [local irreducible] Real.instZero ...` workaround is removed
   from all 16 files that had it: in a module, `Real.instZero` etc. report
   "is not a definition" (their bodies are hidden), so the line is both

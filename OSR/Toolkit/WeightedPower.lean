@@ -16,14 +16,14 @@ namespace OSR.Toolkit
 open Filter Topology
 
 /-- A power of a product splits for a positive factor or an integer exponent. -/
-theorem mul_rpow_of {d u p : ℝ} (hp : 0 < d ∨ ∃ k : ℤ, p = k) (hu : 0 < u) :
+theorem mul_rpow_of_pos_or_integer_exponent {d u p : ℝ} (hp : 0 < d ∨ ∃ k : ℤ, p = k) (hu : 0 < u) :
     (d * u) ^ p = d ^ p * u ^ p := by
   rcases hp with h | ⟨k, rfl⟩
   · exact Real.mul_rpow h.le hu.le
   · simp only [Real.rpow_intCast, mul_zpow]
 
 /-- Integration by parts for `(d + σ c² d x²)^p U^n`, where `U' = s b c / √(1 + σ c² x²)`. -/
-theorem hasDerivAt_weighted_power {b c d n p s σ t : ℝ} {U Φ₁ Φ₂ : ℝ → ℝ}
+theorem hasDerivAt_antiderivative_of_quadratic_pow_mul_inverse_function_pow {b c d n p s σ t : ℝ} {U Φ₁ Φ₂ : ℝ → ℝ}
     (hr : 0 < 1 + σ * c ^ 2 * t ^ 2) (hd : d ≠ 0) (hp : 0 < d ∨ ∃ k : ℤ, p = k)
     (hU : HasDerivAt U (s * b * c * (√(1 + σ * c ^ 2 * t ^ 2))⁻¹) t) (hU0 : U t ≠ 0)
     (h₁ : HasDerivAt Φ₁ ((d * (1 + σ * c ^ 2 * t ^ 2)) ^ (p - 1) * U t ^ n) t)
@@ -45,7 +45,7 @@ theorem hasDerivAt_weighted_power {b c d n p s σ t : ℝ} {U Φ₁ Φ₂ : ℝ 
       (1 + σ * c ^ 2 * t ^ 2) ^ p * (√(1 + σ * c ^ 2 * t ^ 2))⁻¹ := by
     rw [Real.rpow_sub hr, Real.sqrt_eq_rpow, div_eq_mul_inv]
   simp only [Pi.mul_apply]
-  rw [eh, Real.rpow_sub_one hW0, mul_rpow_of hp hr, div_eq_mul_inv, mul_inv]
+  rw [eh, Real.rpow_sub_one hW0, mul_rpow_of_pos_or_integer_exponent hp hr, div_eq_mul_inv, mul_inv]
   have k1 := mul_inv_cancel₀ hr0
   have k2 := mul_inv_cancel₀ hd
   generalize (1 + σ * c ^ 2 * t ^ 2) ^ p = Q at *
@@ -57,7 +57,7 @@ theorem hasDerivAt_weighted_power {b c d n p s σ t : ℝ} {U Φ₁ Φ₂ : ℝ 
   linear_combination 2 * p * D * Q * B * (d * d⁻¹ * k1 + k2)
 
 /-- The rule that lowers `p`. -/
-theorem weighted_power_down {b c d e n p s σ t : ℝ} {U Φ₁ Φ₂ : ℝ → ℝ}
+theorem hasDerivAt_weighted_power_lowering_exponent {b c d e n p s σ t : ℝ} {U Φ₁ Φ₂ : ℝ → ℝ}
     (he : e = σ * c ^ 2 * d) (hr : ∀ᶠ x in 𝓝 t, 0 < 1 + σ * c ^ 2 * x ^ 2) (hd : d ≠ 0)
     (hp : 0 < d ∨ ∃ k : ℤ, p = k) (h0 : 2 * p + 1 ≠ 0)
     (hU : HasDerivAt U (s * b * c * (√(1 + σ * c ^ 2 * t ^ 2))⁻¹) t) (hU0 : U t ≠ 0)
@@ -69,16 +69,16 @@ theorem weighted_power_down {b c d e n p s σ t : ℝ} {U Φ₁ Φ₂ : ℝ → 
       ((d + e * t ^ 2) ^ p * U t ^ n) t := by
   have eW : ∀ x : ℝ, d + e * x ^ 2 = d * (1 + σ * c ^ 2 * x ^ 2) := fun x => by rw [he]; ring
   simp only [eW] at h₁ ⊢
-  refine ((((hasDerivAt_weighted_power hr.self_of_nhds hd hp hU hU0 h₁ h₂).const_mul
+  refine ((((hasDerivAt_antiderivative_of_quadratic_pow_mul_inverse_function_pow hr.self_of_nhds hd hp hU hU0 h₁ h₂).const_mul
     (2 * p + 1)⁻¹).congr_of_eventuallyEq ?_).congr_deriv ?_)
   · filter_upwards [hr] with x hx
     have hQ := (Real.rpow_pos_of_pos hx p).ne'
-    rw [mul_rpow_of hp hx, mul_inv_cancel_right₀ hQ]
+    rw [mul_rpow_of_pos_or_integer_exponent hp hx, mul_inv_cancel_right₀ hQ]
     ring
   · rw [← mul_assoc, inv_mul_cancel₀ h0, one_mul]
 
 /-- The rule that raises `p`. -/
-theorem weighted_power_up {b c d e n p s σ t : ℝ} {U Φ₁ Φ₂ : ℝ → ℝ}
+theorem hasDerivAt_weighted_power_raising_exponent {b c d e n p s σ t : ℝ} {U Φ₁ Φ₂ : ℝ → ℝ}
     (he : e = σ * c ^ 2 * d) (hr : ∀ᶠ x in 𝓝 t, 0 < 1 + σ * c ^ 2 * x ^ 2) (hd : d ≠ 0)
     (hp : 0 < d ∨ ∃ k : ℤ, p = k) (h0 : p + 1 ≠ 0)
     (hU : HasDerivAt U (s * b * c * (√(1 + σ * c ^ 2 * t ^ 2))⁻¹) t) (hU0 : U t ≠ 0)
@@ -99,14 +99,14 @@ theorem weighted_power_up {b c d e n p s σ t : ℝ} {U Φ₁ Φ₂ : ℝ → �
       ((d * (1 + σ * c ^ 2 * t ^ 2)) ^ (p + 1 - 1) * U t ^ n) t := by
     rw [add_sub_cancel_right]
     simpa using (hasDerivAt_id' t).const_mul ((d * (1 + σ * c ^ 2 * t ^ 2)) ^ p * U t ^ n)
-  have main := (((hasDerivAt_weighted_power hr0 hd hp' hU hU0 hL h₂').sub
+  have main := (((hasDerivAt_antiderivative_of_quadratic_pow_mul_inverse_function_pow hr0 hd hp' hU hU0 hL h₂').sub
     (hL.const_mul (2 * d * (p + 1)))).const_mul (-(2 * d * (p + 1))⁻¹)).add
       (h₁.const_mul ((2 * p + 3) * (2 * d * (p + 1))⁻¹))
   refine (main.congr_of_eventuallyEq ?_).congr_deriv ?_
   · filter_upwards [hr] with x hx
     have hQ := (Real.rpow_pos_of_pos hx p).ne'
     simp only [Pi.add_apply, Pi.sub_apply]
-    rw [mul_rpow_of hp hx, mul_inv_cancel_right₀ hQ, Real.rpow_add_one hd]
+    rw [mul_rpow_of_pos_or_integer_exponent hp hx, mul_inv_cancel_right₀ hQ, Real.rpow_add_one hd]
     field_simp
     ring
   · rw [add_sub_cancel_right]
@@ -114,15 +114,15 @@ theorem weighted_power_up {b c d e n p s σ t : ℝ} {U Φ₁ Φ₂ : ℝ → �
     ring
 
 /-- A power is defined for the exponent `q` if it is for `p`, and `q - p` is an integer. -/
-theorem powDefined_shift {v p q : ℝ} (j : ℤ) (h : 0 < v ∨ v ≠ 0 ∧ ∃ k : ℤ, p = k)
+theorem real_power_condition_shift_of_int_difference {v p q : ℝ} (j : ℤ) (h : 0 < v ∨ v ≠ 0 ∧ ∃ k : ℤ, p = k)
     (hq : q = p + j) : 0 < v ∨ v ≠ 0 ∧ ∃ k : ℤ, q = k :=
   h.imp_right fun ⟨h, k, hk⟩ => ⟨h, k + j, by rw [hq, hk]; push_cast; ring⟩
 
 /-- Where `arcsin (c x)` (or `arccos (c x)`) is defined near `t`, `-1 < c t < 1`. -/
-theorem arcsin_mem_of_near {c t : ℝ} (h : ∀ᶠ w in 𝓝 t, -1 ≤ c * w ∧ c * w ≤ 1) :
+theorem mul_strictly_between_of_eventually_arcsin_defined {c t : ℝ} (h : ∀ᶠ w in 𝓝 t, -1 ≤ c * w ∧ c * w ≤ 1) :
     -1 < c * t ∧ c * t < 1 := by
-  refine ⟨?_, lt_one_of_ev (h.mono fun w hw => hw.2)⟩
-  have := lt_one_of_ev (c := -c) (h.mono fun w hw => by linarith [hw.1])
+  refine ⟨?_, mul_lt_one_of_eventually_mul_le_one (h.mono fun w hw => hw.2)⟩
+  have := mul_lt_one_of_eventually_mul_le_one (c := -c) (h.mono fun w hw => by linarith [hw.1])
   linarith
 
 /-- `arcsin (c x)` has derivative `c / √(1 - c² x²)` where `-1 < c x < 1`. -/

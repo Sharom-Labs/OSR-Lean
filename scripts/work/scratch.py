@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write a one-theorem scratch file for a rule (`just scratch RULE [DOMAIN] [FORM]`).
 
-    python3 scripts/work/scratch.py integration.rubi_1_1_1_2_r5 [real|complex] [v1|fractional|v2|v2fractional]
+    python3 scripts/work/scratch.py integration.rubi01_01_01_02Rule006TwoLinearPowersReduction [real|complex] [v1|fractional|v2|v2fractional]
 
 The resident checker re-elaborates the whole file it is given, so checking a
 proof inside a 25-rule `Proofs<k>` module costs every proof in it. A scratch
@@ -10,8 +10,8 @@ about the cost of that one proof. Iterate there, then paste the finished
 theorem into the unit's module and run the final check once.
 
 RULE is an interchange id (`integration.` may be left out) or a rule
-declaration (`OSR.Rubi.S1_1_1_2.rule5`, or `S1_1_1_2.rule5`). The file goes to
-`.scratch/<declaration>_<domain>.lean` (ignored by git). Its imports are those
+declaration (`OSR.Rubi.rubi01_01_01_02Rule005TwoLinearPowersRewriting`, or without `OSR.Rubi.`). The file goes to
+`.scratch/<theorem>.lean` (ignored by git). Its imports are those
 of the unit's module when that file exists, else the section's `Stated` and
 `Lemmas` modules. A rule with core v2 heads takes the v2 forms (`v1` and
 `fractional` select them), and a domain where the rule has no instance
@@ -30,6 +30,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import layout as layout_mod  # noqa: E402
+import rule_names  # noqa: E402
 
 ROOT = layout_mod.ROOT
 OUT = ROOT / ".scratch"
@@ -37,12 +38,11 @@ IMPORT = re.compile(r"^\s*(?:public\s+)?(?:meta\s+)?import\s+(\S+)", re.M)
 HEADS = re.compile(r"^noncomputable def (\w+)\.heads :", re.M)
 STATEMENT = {
     "v1": "{decl}.Holds .{domain}",
-    "fractional": "{decl}.HoldsF .{domain}",
+    "fractional": "{decl}.HoldsForAllExponents .{domain}",
     # core v2: the head list of the rule is generated next to it as `<rule>.heads`
-    "v2": "CRule.HoldsX {decl}.heads {decl} .{domain}",
-    "v2fractional": "CRule.HoldsFX {decl}.heads {decl} .{domain}",
+    "v2": "CalculusRule.HoldsForIntegerExponentsWithHeads {decl}.heads {decl} .{domain}",
+    "v2fractional": "CalculusRule.HoldsForAllExponentsWithHeads {decl}.heads {decl} .{domain}",
 }
-SUFFIX = {"v1": "", "fractional": "fractional_", "v2": "v2_", "v2fractional": "v2fractional_"}
 
 V2_FORM = {"v1": "v2", "fractional": "v2fractional"}
 
@@ -74,7 +74,7 @@ def find(placements: dict, key: str):
     for p in placements.values():
         if p.id in (key, "integration." + key) or p.rule_declaration.removeprefix("OSR.Rubi.") == key:
             return p
-    raise SystemExit(f"scratch: no rule {key} in the layout; ids look like integration.rubi_1_1_1_2_r5")
+    raise SystemExit(f"scratch: no rule {key} in the layout; ids look like integration.rubi01_01_01_02Rule006TwoLinearPowersReduction")
 
 
 def imports_for(p) -> list[str]:
@@ -92,7 +92,7 @@ def imports_for(p) -> list[str]:
 
 def render(p, domain: str, form: str) -> tuple[str, str]:
     namespace, short = p.rule_declaration.rsplit(".", 1)
-    name = f"{short}_{SUFFIX[form]}{domain}"
+    name = rule_names.proof_name(short, domain, all_exponents=form in ("fractional", "v2fractional"))
     statement = STATEMENT[form].format(decl=short, domain=domain)
     header = "\n".join(f"public import {m}" for m in imports_for(p))
     text = f"""module

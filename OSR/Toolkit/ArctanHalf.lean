@@ -17,7 +17,7 @@ namespace OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower
 
 /-- The arctangent as a logarithm of `(1 + i z)/(1 - i z)`, where that is `s i e^l`. -/
-private theorem arctan_of_exp {z l s : ℂ} (hs : s ^ 2 = 1) (hl : |l.im| < Real.pi / 2) (hz : 1 - z * Complex.I ≠ 0)
+private theorem arctan_eq_of_ratio_eq_exp {z l s : ℂ} (hs : s ^ 2 = 1) (hl : |l.im| < Real.pi / 2) (hz : 1 - z * Complex.I ≠ 0)
     (h : 1 + z * Complex.I = s * Complex.I * Complex.exp l * (1 - z * Complex.I)) :
     Complex.arctan z = Real.pi * s * 4⁻¹ + -(Complex.I * 2⁻¹) * l := by
   obtain ⟨h1, h2⟩ := abs_lt.1 hl
@@ -35,17 +35,17 @@ private theorem arctan_of_exp {z l s : ℂ} (hs : s ^ 2 = 1) (hl : |l.im| < Real
   rw [Complex.arctan, e, Complex.log_exp hb.1 hb.2]
   linear_combination -(s * Real.pi * 4⁻¹) * Complex.I_sq
 
-theorem arctan_add_root {v s : ℂ} (hs : s ^ 2 = 1) (h : v ^ 2 + 1 ∈ Complex.slitPlane) :
+theorem arctan_add_sqrt_sq_add_one {v s : ℂ} (hs : s ^ 2 = 1) (h : v ^ 2 + 1 ∈ Complex.slitPlane) :
     v ≠ Complex.I ∧ v ≠ -Complex.I ∧
-      Complex.arctan (v + s * FnC.sqrt (v ^ 2 + 1)) = Real.pi * s * 4⁻¹ + 2⁻¹ * Complex.arctan v ∧
-      Complex.arctan (v + s * FnC.sqrt (v ^ 2 + 1))⁻¹ = Real.pi * s * 4⁻¹ - 2⁻¹ * Complex.arctan v := by
+      Complex.arctan (v + s * ComplexFunctions.sqrt (v ^ 2 + 1)) = Real.pi * s * 4⁻¹ + 2⁻¹ * Complex.arctan v ∧
+      Complex.arctan (v + s * ComplexFunctions.sqrt (v ^ 2 + 1))⁻¹ = Real.pi * s * 4⁻¹ - 2⁻¹ * Complex.arctan v := by
   obtain ⟨A, B, hA, hB⟩ : ∃ A B : ℂ, A = 1 + v * Complex.I ∧ B = 1 - v * Complex.I := ⟨_, _, rfl, rfl⟩
   have hAB : A * B = v ^ 2 + 1 := by rw [hA, hB]; linear_combination -v ^ 2 * Complex.I_sq
-  obtain ⟨sA, sB, -, hd⟩ := slitPlane_conjugate (u := A) (v := B) (by rw [hA, hB]; ring) (hAB ▸ h)
+  obtain ⟨sA, sB, -, hd⟩ := mem_slitPlane_and_arg_bounds_of_add_eq_two (u := A) (v := B) (by rw [hA, hB]; ring) (hAB ▸ h)
   have A0 := Complex.slitPlane_ne_zero sA
   have B0 := Complex.slitPlane_ne_zero sB
-  have J := PowerIdentities.offLog Ext.none
-  have e1 : FnC.sqrt (v ^ 2 + 1) = A ^ (2⁻¹ : ℂ) * B ^ (2⁻¹ : ℂ) := by
+  have J := PowerIdentities.complex_away_from_log_cut HeadInterpretation.none
+  have e1 : ComplexFunctions.sqrt (v ^ 2 + 1) = A ^ (2⁻¹ : ℂ) * B ^ (2⁻¹ : ℂ) := by
     have h1 := (J.conj 1 (v * Complex.I) 2⁻¹ J.one (.inl (hA ▸ sA)) (.inl (hB ▸ sB))).2
     rw [← hA, ← hB, hAB] at h1
     exact h1
@@ -57,7 +57,7 @@ theorem arctan_add_root {v s : ℂ} (hs : s ^ 2 = 1) (h : v ^ 2 + 1 ∈ Complex.
   have e3 : B ^ (2⁻¹ : ℂ) * B ^ (2⁻¹ : ℂ) = B := by
     rw [← Complex.cpow_add _ _ B0]
     norm_num
-  have e4 : FnC.sqrt (v ^ 2 + 1) = Complex.exp l * B := by rw [e1, e2, mul_assoc, e3]
+  have e4 : ComplexFunctions.sqrt (v ^ 2 + 1) = Complex.exp l * B := by rw [e1, e2, mul_assoc, e3]
   have e5 : Complex.exp l * Complex.exp l * B = A := by
     rw [← Complex.exp_add, show l + l = Complex.log A - Complex.log B by rw [hl]; ring, Complex.exp_sub, Complex.exp_log A0,
       Complex.exp_log B0]
@@ -81,13 +81,13 @@ theorem arctan_add_root {v s : ℂ} (hs : s ^ 2 = 1) (h : v ^ 2 + 1 ∈ Complex.
   have hv : v = -(Complex.I * 2⁻¹) * (A - B) := by rw [hA, hB]; linear_combination v * Complex.I_sq
   have hAB2 : A + B = 2 := by rw [hA, hB]; ring
   generalize hx : Complex.exp l = x at *
-  have hz : (v + s * FnC.sqrt (v ^ 2 + 1)) * Complex.I = 2⁻¹ * (A - B) + s * x * B * Complex.I := by
+  have hz : (v + s * ComplexFunctions.sqrt (v ^ 2 + 1)) * Complex.I = 2⁻¹ * (A - B) + s * x * B * Complex.I := by
     rw [e4]
     nth_rewrite 1 [hv]
     linear_combination -(2⁻¹ * (A - B)) * Complex.I_sq
-  have f1 : 1 + (v + s * FnC.sqrt (v ^ 2 + 1)) * Complex.I = x * B * (x + s * Complex.I) := by
+  have f1 : 1 + (v + s * ComplexFunctions.sqrt (v ^ 2 + 1)) * Complex.I = x * B * (x + s * Complex.I) := by
     rw [hz]; linear_combination -(1 / 2) * hAB2 - e5
-  have f2 : 1 - (v + s * FnC.sqrt (v ^ 2 + 1)) * Complex.I = B * (1 - s * Complex.I * x) := by
+  have f2 : 1 - (v + s * ComplexFunctions.sqrt (v ^ 2 + 1)) * Complex.I = B * (1 - s * Complex.I * x) := by
     rw [hz]; linear_combination -(1 / 2) * hAB2
   have f3 : x + s * Complex.I = s * Complex.I * (1 - s * Complex.I * x) := by
     linear_combination -x * hs + s ^ 2 * x * Complex.I_sq
@@ -97,26 +97,26 @@ theorem arctan_add_root {v s : ℂ} (hs : s ^ 2 = 1) (h : v ^ 2 + 1 ∈ Complex.
     have h2 : A + B = 0 := by rw [← e5]; linear_combination B * h1
     rw [hAB2] at h2
     exact two_ne_zero h2
-  have f5 : 1 + (v + s * FnC.sqrt (v ^ 2 + 1)) * Complex.I =
-      s * Complex.I * x * (1 - (v + s * FnC.sqrt (v ^ 2 + 1)) * Complex.I) := by rw [f1, f2, f3]; ring
-  have f6 : 1 - (v + s * FnC.sqrt (v ^ 2 + 1)) * Complex.I ≠ 0 := f2 ▸ mul_ne_zero B0 f4
-  have f7 : v + s * FnC.sqrt (v ^ 2 + 1) ≠ 0 := by
+  have f5 : 1 + (v + s * ComplexFunctions.sqrt (v ^ 2 + 1)) * Complex.I =
+      s * Complex.I * x * (1 - (v + s * ComplexFunctions.sqrt (v ^ 2 + 1)) * Complex.I) := by rw [f1, f2, f3]; ring
+  have f6 : 1 - (v + s * ComplexFunctions.sqrt (v ^ 2 + 1)) * Complex.I ≠ 0 := f2 ▸ mul_ne_zero B0 f4
+  have f7 : v + s * ComplexFunctions.sqrt (v ^ 2 + 1) ≠ 0 := by
     intro h0
     rw [h0, zero_mul, add_zero, sub_zero, mul_one] at f5
     exact f4 (by rw [← f5, sub_self])
   refine ⟨fun k => A0 (by rw [hA, k]; linear_combination Complex.I_sq), fun k => B0 (by rw [hB, k]; linear_combination Complex.I_sq),
     ?_, ?_⟩
-  · rw [arctan_of_exp hs hi f6 (hx.symm ▸ f5), ha]
+  · rw [arctan_eq_of_ratio_eq_exp hs hi f6 (hx.symm ▸ f5), ha]
     ring
   · have s0 : s ≠ 0 := fun h0 => by simp [h0] at hs
-    generalize v + s * FnC.sqrt (v ^ 2 + 1) = z at *
+    generalize v + s * ComplexFunctions.sqrt (v ^ 2 + 1) = z at *
     have g1 : 1 - z⁻¹ * Complex.I = z⁻¹ * s * x * (1 - z * Complex.I) := by
       field_simp
       linear_combination -Complex.I * f5 + (z - s * x * (1 - z * Complex.I)) * Complex.I_sq
     have g2 : 1 + z⁻¹ * Complex.I = z⁻¹ * Complex.I * (1 - z * Complex.I) := by
       field_simp
       linear_combination z * Complex.I_sq
-    rw [arctan_of_exp hs (l := -l) (by rwa [Complex.neg_im, abs_neg])
+    rw [arctan_eq_of_ratio_eq_exp hs (l := -l) (by rwa [Complex.neg_im, abs_neg])
       (g1 ▸ mul_ne_zero (mul_ne_zero (mul_ne_zero (inv_ne_zero f7) s0) x0) f6) (by
         rw [g1, g2, Complex.exp_neg, hx]
         field_simp

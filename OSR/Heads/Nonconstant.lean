@@ -20,15 +20,15 @@ open Filter Topology
 
 variable {𝕜 : Type} [RCLike 𝕜]
 
-def nonconstantMeaning : Meaning 𝕜 :=
+def nonconstantMeaning : HeadMeaning 𝕜 :=
   .predicate fun fs _ => match fs with
     | [u] => ∀ t, (∀ᶠ v in 𝓝 t, u.dom v) → ¬∀ᶠ v in 𝓝 t, u.val v = u.val t
     | _ => False
 
 /-- The symbol.  Its name is written here only; everything else refers to this definition. -/
-def nonconstantSymbol : OMSymbol := ⟨"osr1", "nonconstant"⟩
+def nonconstantSymbol : OpenMathSymbol := ⟨"osr1", "nonconstant"⟩
 
-noncomputable def nonconstant : HeadSem :=
+noncomputable def nonconstant : HeadSemantics :=
   { sym := nonconstantSymbol, real := some nonconstantMeaning,
     complex := some nonconstantMeaning }
 

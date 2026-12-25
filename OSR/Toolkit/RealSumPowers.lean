@@ -14,13 +14,13 @@ namespace OSR.Toolkit
 
 open OSR OSR.Calculus OSR.FractionalPower
 
-structure RealSumPowers {𝕜 : Type} [RCLike 𝕜] (I : Interp 𝕜) (P : PowerExt I) : Prop where
+structure RealSumPowers {𝕜 : Type} [RCLike 𝕜] (I : FieldInterpretation 𝕜) (P : PowerExtension I) : Prop where
   mul : ∀ a z p, I.lt 0 (a ^ 2) → P.powDefined (a + z) p → P.powDefined (a - z) p →
     P.powDefined ((a + z) * (a - z)) p ∧
       P.pow ((a + z) * (a - z)) p = P.pow (a + z) p * P.pow (a - z) p
 
-theorem RealSumPowers.realWith (E : Ext ℝ) :
-    RealSumPowers (Interp.real.withExt E) (PowerExt.realWith E) where
+theorem RealSumPowers.realWithHeads (E : HeadInterpretation ℝ) :
+    RealSumPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) where
   mul a z p ha h1 h2 := by
     have ha : 0 < a ^ 2 := ha
     rcases lt_or_gt_of_ne (fun h => by simp [h] at ha : a ≠ 0) with h | h
@@ -35,13 +35,13 @@ theorem RealSumPowers.realWith (E : Ext ℝ) :
         · linarith
         · exact hz k hk h1.ne' h2
       · exact hz k hk h1 (h2.elim (fun h => ne_of_gt h) fun h => h.1)
-    · exact (PowerIdentities.realWith E).conj a z p h h1 h2
+    · exact (PowerIdentities.realWithHeads E).conj a z p h h1 h2
 
-theorem RealSumPowers.complexWith (E : Ext ℂ) :
-    RealSumPowers (Interp.complex.withExt E) (PowerExt.complexWith E) where
+theorem RealSumPowers.complexWithHeads (E : HeadInterpretation ℂ) :
+    RealSumPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) where
   mul a z p ha h1 h2 := by
     have hz : ∀ k : ℤ, p = k → a + z ≠ 0 → a - z ≠ 0 →
-        (PowerExt.complexWith E).powDefined ((a + z) * (a - z)) p ∧
+        (PowerExtension.complexWithHeads E).powDefined ((a + z) * (a - z)) p ∧
           ((a + z) * (a - z)) ^ p = (a + z) ^ p * (a - z) ^ p := by
       rintro k rfl h1 h2
       exact ⟨.inr ⟨mul_ne_zero h1 h2, k, rfl⟩, by

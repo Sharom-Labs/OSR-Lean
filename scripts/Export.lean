@@ -31,8 +31,8 @@ open Lean Meta
 unsafe def evalRule (decl : Name) : MetaM OSR.Rule :=
   evalExpr OSR.Rule (mkConst ``OSR.Rule) (mkConst decl)
 
-unsafe def evalBRule (decl : Name) : MetaM OSR.Logic.BRule :=
-  evalExpr OSR.Logic.BRule (mkConst ``OSR.Logic.BRule) (mkConst decl)
+unsafe def evalBRule (decl : Name) : MetaM OSR.Logic.BooleanRule :=
+  evalExpr OSR.Logic.BooleanRule (mkConst ``OSR.Logic.BooleanRule) (mkConst decl)
 
 unsafe def runExport : MetaM Unit :=
   OSRExport.runRequest evalRule evalBRule OSRExport.Discovery.evalCRule OSRExport.Discovery.discoverRow

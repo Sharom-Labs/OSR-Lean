@@ -25,7 +25,7 @@ theorem conjugate_sine_radicands {𝕜 : Type} [Field 𝕜] {a b c d s C : 𝕜}
   have e1 : (a + b * s) * (c + d * s) = a * c * C ^ 2 := by linear_combination s * h1 + s ^ 2 * bd - a * c * q
   refine ⟨fun h => mul_ne_zero A0 C0 (by rw [e1, h]; ring), e1, by linear_combination h1 + 2 * s * bd⟩
 
-theorem conjugate_sine_slope {𝕜 : Type} [Field 𝕜] [CharZero 𝕜] {a b c d s C f : 𝕜} (h1 : b * c + a * d = 0) (h2 : a ^ 2 + -1 * b ^ 2 = 0)
+theorem conjugate_sine_logarithmic_slope_eq_zero {𝕜 : Type} [Field 𝕜] [CharZero 𝕜] {a b c d s C f : 𝕜} (h1 : b * c + a * d = 0) (h2 : a ^ 2 + -1 * b ^ 2 = 0)
     (q : s ^ 2 + C ^ 2 = 1) (A0 : a + b * s ≠ 0) (C0 : c + d * s ≠ 0) :
     -s * f * C⁻¹ + -1 * (2⁻¹ * (b * (C * f) * (a + b * s)⁻¹) + 2⁻¹ * (d * (C * f) * (c + d * s)⁻¹)) = 0 := by
   obtain ⟨c0, e1, e2⟩ := conjugate_sine_radicands h1 h2 q A0 C0

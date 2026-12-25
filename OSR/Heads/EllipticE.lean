@@ -38,7 +38,7 @@ open OSR.Toolkit MeasureTheory Set
 /-- The pairs `(φ, m)` at which `E(φ | m)` is real with real neighbours. -/
 def RealEllipticEDomain (φ m : ℝ) : Prop := m ≤ 1 ∨ RealEllipticDomain φ m
 
-theorem RealEllipticEDomain.nonneg {φ m : ℝ} (h : RealEllipticEDomain φ m) :
+theorem RealEllipticEDomain.radicand_nonneg {φ m : ℝ} (h : RealEllipticEDomain φ m) :
     0 ≤ 1 - m * Real.sin φ ^ 2 := by
   rcases h with h | h
   · nlinarith [Real.sin_sq_le_one φ, mul_nonneg (sub_nonneg.2 h) (sq_nonneg (Real.sin φ))]
@@ -57,30 +57,30 @@ theorem realEllipticE_zero (m : ℝ) : realEllipticE 0 m = 0 := by simp [realEll
 
 /-! ### Over ℂ -/
 
-theorem ellipticE_kernel (m : ℂ) :
-    AmpKernel (fun s => FnC.sqrt (1 - m * s)) (ellipticPlane m) where
+theorem starShapedHolomorphicKernel_ellipticE (m : ℂ) :
+    StarShapedHolomorphicKernel (fun s => ComplexFunctions.sqrt (1 - m * s)) (ellipticPlane m) where
   isOpen := isOpen_ellipticPlane m
-  diff := differentiableOn_ellipticRoot m
-  radial _ hs _ ht := ellipticPlane_radial hs ht
+  diff := differentiableOn_sqrt_one_sub_mul_ellipticPlane m
+  radial _ hs _ ht := ofReal_mul_mem_ellipticPlane hs ht
 
 /-- The pairs `(φ, m)` at which `E(φ | m)` is defined. -/
 def ComplexEllipticEDomain (φ m : ℂ) : Prop := 1 - m * Complex.sin φ ^ 2 ∈ Complex.slitPlane
 
 /-- `E(φ | m)` over ℂ. -/
-noncomputable def complexEllipticE (φ m : ℂ) : ℂ := ampIntegral (fun s => FnC.sqrt (1 - m * s)) φ
+noncomputable def complexEllipticE (φ m : ℂ) : ℂ := amplitudeIntegral (fun s => ComplexFunctions.sqrt (1 - m * s)) φ
 
 theorem hasDerivAt_complexEllipticE {φ m : ℂ} (h : ComplexEllipticEDomain φ m) :
-    HasDerivAt (fun z => complexEllipticE z m) (FnC.sqrt (1 - m * Complex.sin φ ^ 2)) φ :=
-  (ellipticE_kernel m).hasDerivAt_ampIntegral h
+    HasDerivAt (fun z => complexEllipticE z m) (ComplexFunctions.sqrt (1 - m * Complex.sin φ ^ 2)) φ :=
+  (starShapedHolomorphicKernel_ellipticE m).hasDerivAt_amplitudeIntegral h
 
 /-- The complex function extends the real one. -/
 theorem complexEllipticE_ofReal {φ m : ℝ} (h : RealEllipticDomain φ m) :
     complexEllipticE φ m = realEllipticE φ m :=
-  ampIntegral_ofReal_elliptic (g := fun θ => √(1 - m * Real.sin θ ^ 2)) (ellipticE_kernel m) h
-    fun _ hθ => ellipticRoot_ofReal hθ
+  amplitudeIntegral_ofReal_elliptic (g := fun θ => √(1 - m * Real.sin θ ^ 2)) (starShapedHolomorphicKernel_ellipticE m) h
+    fun _ hθ => sqrt_one_sub_mul_sin_sq_ofReal hθ
 
 /-- RUBI's `EllipticE[φ, m]`. -/
-noncomputable def ellipticE : HeadSem where
+noncomputable def ellipticE : HeadSemantics where
   sym := ⟨"rubi1", "EllipticE"⟩
   real := some (.point (fun xs => match xs with | [φ, m] => realEllipticE φ m | _ => 0)
     (fun xs => match xs with | [φ, m] => RealEllipticEDomain φ m | _ => False))

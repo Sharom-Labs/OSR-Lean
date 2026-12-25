@@ -2,59 +2,59 @@
 # that the rule itself excludes, or an equality between the parameters that the rule's conditions
 # do not imply.  The status page shows them as records of the rule, but they do not count for its
 # status (scripts/status_inventory.py).  A variant with an added inequality is not listed here.
-integration.release4173_1_1_1_1_r23_constant	b = 0
-integration.release4173_1_1_1_2_r15_constant	b = d = 0
-integration.release4173_1_1_2_8_r112_constant	d = 0
-integration.rubi_1_1_3_2_r83_endpoint	p = 0
-integration.rubi_1_1_3_2_r83_log	p = 0
-integration.rubi_1_1_3_5_r31_constant	b = 0
-integration.release4173_1_2_1_2_r1_constant	c = 0
-integration.release4173_1_2_1_3_r4_constant	c = 0
-integration.rubi_3_5_r20_nondegenerate_zero_scale	e = 0
-integration.source_4_3_12_r6_nondegenerate	e = 0
-integration.rubi_5_1_6_r3_constant	d = 0
-integration.rubi_5_3_5_r9_constant	d = 0
-integration.rubi_7_1_6_r2_constant	d = 0
-integration.rubi_7_2_6_r2_constant	d = 0
-integration.rubi_7_3_2_r9_constant	d = 0
-integration.rubi_7_3_5_r9_constant	d = 0
-integration.release4173_7_3_6_r43_constant	b = 0
-integration.linear_power_constant	b = 0
-integration.rubi_3_1_3_r1_nondegenerate_constant_log_term	b = 0 or n = 0
-integration.rubi_3_1_4_r2_nondegenerate_constant_log_term	b = 0 or n = 0
-integration.rubi_3_1_5_r3_nondegenerate_constant_log_term	b = 0 or n = 0
-integration.power_log_ratio_nondegenerate_constant_log_term	B = 0
-integration.linear_power_log_linear_nondegenerate_constant_log_term	b = 0 or e = 0
-integration.log_monomial_log_linear_over_x_nondegenerate_zero_log_factor	b = 0 or e = 0
-integration.power_log_monomial_log_linear_nondegenerate_constant_log_product	b = 0, e = 0, or m = 0
-integration.power_two_log_linear_nondegenerate_constant_log_polynomial	e = 0 or b g = 0
-integration.power_log_binomial_nondegenerate_constant_log_term	e = 0 or b = 0
-integration.log_power_log_binomial_over_x_nondegenerate_cancelling_log_factors	b = 0, d = 0, e = 0, or n = 0
-integration.power_log_log_nondegenerate_constant_log_term	b = 0 or n = 0
-integration.rubi_3_5_r21_nondegenerate_constant_log_term	e = 0
-integration.rubi_3_5_r23_nondegenerate_constant_log_term	e = 0
-integration.release4173_4_1_1_3_r23_nondegenerate	a = 0 or f = 0
-integration.source_4_1_2_3_r21_nondegenerate	f = 0
-integration.rubi_4_1_6_r22_nondegenerate	b C = 0
-integration.source_4_5_2_1_r29_nondegenerate	f = 0
-integration.release4173_1_1_1_2_r15_coincident	b c = a d
-integration.release4173_1_1_2_6_r13_nondegenerate	e^2 = g^2 or f = 0
-integration.release4173_1_1_2_6_r14_nondegenerate	e^2 = g^2 or f = 0
-integration.rubi_1_1_3_2_r83_split	c = d
-integration.rubi_1_1_3_5_r31_proportional	b c = a d
-integration.release4173_1_2_1_2_r68_cubic	p = 1
-integration.linear_times_trinomial_power_cubic	p = 1
-integration.rubi_4_1_1_2_r22_primitive	p = 1
-integration.rubi_4_1_6_r21_nondegenerate	c B = b C
-integration.power_sin_log_nondegenerate_periodic_log_phase	n = 0 or exp(2 π b d) = 1
-integration.power_cos_log_nondegenerate_periodic_log_phase	n = 0 or exp(2 π b d) = 1
-integration.rubi_7_3_1_u_r3_zero_constant	a = 0
-integration.rubi_7_3_1_u_r4_zero_constant	a = 0
-integration.rubi_8_3_r22_integer_shift	b d n an integer
-integration.rubi_8_6_r20_integer_shift	b d n an integer
-integration.rubi_1_3_3_r9_varying	b^2 = 4 a c
-integration.rubi_1_3_3_r10_varying	a = 0
-integration.rubi_1_3_3_r14_varying	b^2 = 4 a c
-integration.rubi_1_3_3_r15_varying	a = 0
-integration.release4173_1_2_1_2_r78_positive	m an integer
-integration.release4173_1_2_1_2_r78_off_cut	m an integer
+integration.rubi01_01_01_01Rule023LinearPowerClosedFormConstantCase	b = 0
+integration.rubi01_01_01_02Rule015OneOverTwoLinearsExpansionConstantCase	b = d = 0
+integration.rubi01_01_02_08Rule112XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansionConstantCase	d = 0
+integration.rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionZeroExponentCase	p = 0
+integration.rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionZeroExponentLogCase	p = 0
+integration.rubi01_01_03_05Rule012ThreeBinomialPowersExpansionConstantCase	b = 0
+integration.rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingConstantCase	c = 0
+integration.rubi01_02_01_03Rule004TwoLinearPowersTimesQuadraticPowerRewritingConstantCase	c = 0
+integration.rubi03_05Rule027SumOfXPowerAndLogOfXPowerTimesPowerOfSumOfXPowerAndLogOfXPowerOverXClosedFormNondegenerateZeroScaleCase	e = 0
+integration.rubi04_03_12Rule006LinearTimesCotOfQuadraticReductionNondegenerate	e = 0
+integration.rubi05_01_06Rule003LinearPowerTimesPowerOfLinearInArcsinOfLinearSubstitutionConstantCase	d = 0
+integration.rubi05_03_05Rule009LinearPowerTimesPowerOfLinearInArctanOfLinearSubstitutionConstantCase	d = 0
+integration.rubi07_01_06Rule002LinearPowerTimesPowerOfLinearInArcsinhOfLinearSubstitutionConstantCase	d = 0
+integration.rubi07_02_06Rule002LinearPowerTimesPowerOfLinearInArccoshOfLinearSubstitutionConstantCase	d = 0
+integration.rubi07_03_05Rule009LinearPowerTimesPowerOfLinearInArctanhOfLinearSubstitutionCopyFrom07_03_02ConstantCase	d = 0
+integration.rubi07_03_05Rule009LinearPowerTimesPowerOfLinearInArctanhOfLinearSubstitutionConstantCase	d = 0
+integration.rubi07_03_06Rule043LinearPowerTimesExpOfArctanhOfLinearRewritingConstantCase	b = 0
+integration.rubi01_01_01_01Version4_16Rule004LinearPowerClosedFormConstantCase	b = 0
+integration.rubi03_01_03Rule003BinomialPowerTimesLinearInLogOfXPowerReductionNondegenerateConstantLogCase	b = 0 or n = 0
+integration.rubi03_01_04Rule004XPowerTimesBinomialPowerTimesLinearInLogOfXPowerReductionListCopyNondegenerateConstantLogCase	b = 0 or n = 0
+integration.rubi03_01_04Rule004XPowerTimesBinomialPowerTimesLinearInLogOfXPowerReductionCopyFrom03_01_05Rule3NondegenerateConstantLogCase	b = 0 or n = 0
+integration.rubi03_02_01Rule014LinearPowerTimesLinearInLogOfPowerOfQuotientOfLinearByLinearReductionListCopyNondegenerateConstantLogCase	B = 0
+integration.rubi03_03Rule007LinearPowerTimesLinearInLogOfLinearPowerReductionListCopyNondegenerateConstantLogCase	b = 0 or e = 0
+integration.rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionNondegenerateZeroLogFactorCase	b = 0 or e = 0
+integration.rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyNondegenerateConstantLogCase	b = 0, e = 0, or m = 0
+integration.rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReductionListCopyNondegenerateConstantLogCase	e = 0 or b g = 0
+integration.rubi03_04Rule010XPowerTimesLinearInLogOfBinomialPowerReductionListCopyNondegenerateConstantLogCase	e = 0 or b = 0
+integration.rubi03_04Rule037PowerOfLogOfXPowerTimesLinearInLogOfBinomialPowerOverXReductionNondegenerateCancellingLogCase	b = 0, d = 0, e = 0, or n = 0
+integration.rubi03_05Rule005XPowerTimesLinearInLogOfPowerOfLogOfXPowerReductionListCopyNondegenerateConstantLogCase	b = 0 or n = 0
+integration.rubi03_05Rule028SumOfXPowerAndLogOfXPowerTimesPowerOfSumOfXPowerAndLogOfXPowerOverXReductionNondegenerateConstantLogCase	e = 0
+integration.rubi03_05Rule030LinearInLogOfXPowerOverSquareOfSumOfXAndLogOfXPowerReductionNondegenerateConstantLogCase	e = 0
+integration.rubi04_01_01_03Rule023TanPowerOverLinearInSinExpansionNondegenerate	a = 0 or f = 0
+integration.rubi04_01_02_03Rule021TwoSqrtsOfLinearInSinOverSinRewritingNondegenerate	f = 0
+integration.rubi04_01_06Rule028LinearInSinOverLinearInCosAndSinReductionNondegenerate	b C = 0
+integration.rubi04_05_02_01Rule030TwoSqrtsOfLinearInCscRewritingNondegenerate	f = 0
+integration.rubi01_01_01_02Rule015OneOverTwoLinearsExpansionProportionalCase	b c = a d
+integration.rubi01_01_02_06Rule013XPowerTimesTwoQuadraticBinomialPowersTimesQuadraticBinomialExpansionNondegenerate	e^2 = g^2 or f = 0
+integration.rubi01_01_02_06Rule014XPowerTimesThreeQuadraticBinomialPowersExpansionNondegenerate	e^2 = g^2 or f = 0
+integration.rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionSplitNumerator	c = d
+integration.rubi01_01_03_05Rule012ThreeBinomialPowersExpansionProportionalCase	b c = a d
+integration.rubi01_02_01_02Rule068LinearTimesQuadraticPowerReductionExponentOneCase	p = 1
+integration.rubi01_02_01_02Version4_16Rule013LinearTimesQuadraticPowerReductionExponentOneCase	p = 1
+integration.rubi04_01_01_02Rule022CosPowerTimesPowerOfLinearInSinSubstitutionExponentOneCase	p = 1
+integration.rubi04_01_06Rule027LinearInCosAndSinOverLinearInCosAndSinReductionNondegenerate	c B = b C
+integration.rubi04_07_08Rule013XPowerTimesSinOfLinearInLogOfXPowerClosedFormNondegeneratePeriodicPhaseCase	n = 0 or exp(2 π b d) = 1
+integration.rubi04_07_08Rule014XPowerTimesCosOfLinearInLogOfXPowerClosedFormNondegeneratePeriodicPhaseCase	n = 0 or exp(2 π b d) = 1
+integration.rubi07_03_02Rule001LinearInArctanhOverXClosedFormZeroConstantCase	a = 0
+integration.rubi07_03_02Rule002LinearInArccothOverXClosedFormZeroConstantCase	a = 0
+integration.rubi08_03Rule023XPowerTimesExpIntegralEiOfLinearInLogOfXPowerReductionIntegerShiftCase	b d n an integer
+integration.rubi08_06Rule023XPowerTimesIncompleteGammaOfLinearInLogOfXPowerReductionIntegerShiftCase	b d n an integer
+integration.rubi01_04_03Rule016PowerOfBinomialInSumOfXAndSqrtQuadraticSubstitutionVaryingSubstitution	b^2 = 4 a c
+integration.rubi01_04_03Rule017PowerOfBinomialInSumOfXAndSqrtQuadraticBinomialSubstitutionVaryingSubstitution	a = 0
+integration.rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticSubstitutionVaryingSubstitution	b^2 = 4 a c
+integration.rubi01_04_03Rule022QuadraticBinomialPowerTimesPowerOfSumOfXAndSqrtQuadraticBinomialSubstitutionVaryingSubstitution	a = 0
+integration.rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionPositiveArgument	m an integer
+integration.rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionAwayFromBranchCuts	m an integer

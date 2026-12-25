@@ -1,0 +1,1582 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 189dee03..776ca943 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -47,4 +47,7 @@ jobs:
+         run: just check
+ 
++      - name: Check that names follow Mathlib's capitalization
++        run: python3 scripts/names/test_names.py --lean && just check-names
++
+       - name: Audit and export
+         run: just export generated
+diff --git a/AGENTS.md b/AGENTS.md
+index 8b66cb1e..56889202 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -3,5 +3,5 @@
+ You are proving Rubi integration rules in Lean 4 for OSR-Lean, for a person
+ who has claimed one **unit**: one file,
+-`OSR/Rubi/C<chapter>/S<section>/Proofs<k>.lean`, holding up to 25 rules.
++`OSR/Rubi/Chapter<nn>/Section<nn_nn>/ProofsRules….lean`, holding up to 25 rules.
+ Work only in that unit. This file is the order of work, the fast loop, and
+ the hard rules. [CONTRIBUTING.md](CONTRIBUTING.md) is the reference (names,
+@@ -60,6 +60,6 @@ The resident checker keeps the imports loaded, but it re-elaborates the
+ 
+ ```bash
+-just scratch integration.rubi01_01_01_02Rule006TwoLinearPowersReduction real fractional   # writes .scratch/rule5_fractional_real.lean
+-just check-file .scratch/rule5_fractional_real.lean --resident
++just scratch integration.rubi01_01_01_02Rule006TwoLinearPowersReduction real fractional   # writes .scratch/<rule>_holds_real.lean
++just check-file .scratch/<rule>_holds_real.lean --resident
+ ```
+ 
+@@ -112,6 +112,6 @@ contributors' open work:
+ | File | Why not |
+ |---|---|
+-| `OSR/Rubi/C*/S*/Stated.lean`, `Stated2.lean` | generated rule data; every proofs module of the section imports it; editing a statement is forbidden anyway |
+-| `OSR/Rubi/C*/S*/Lemmas.lean` | every proofs module of the section imports it, and other units' holders work against it |
++| `OSR/Rubi/Chapter*/Section*/Stated*.lean` | generated rule data; every proofs module of the section imports it; editing a statement is forbidden anyway |
++| `OSR/Rubi/Chapter*/Section*/Lemmas.lean` | every proofs module of the section imports it, and other units' holders work against it |
+ | core: `OSR/Core/`, `OSR/Expr.lean`, `OSR/FieldInterpretation.lean`, `OSR/Rule.lean`, `OSR/Calculus.lean`, `OSR/Registry.lean`, `OSR/Semantics.lean`, … | the whole library (about 600 modules) rebuilds: hours |
+ | `OSR/Heads/*.lean`, existing `OSR/Toolkit/*.lean` | every rule using that head or toolkit rebuilds; head meanings are reviewed separately |
+@@ -123,5 +123,5 @@ Where helpers go instead:
+ - used only by your proofs: in your `Proofs<k>.lean`, as `private theorem`;
+ - useful to other units: a **new** file
+-  `OSR/Rubi/C<n>/S<section>/Lemmas/<Concept>.lean`, or
++  `OSR/Rubi/Chapter<nn>/Section<nn_nn>/Lemmas/<Concept>.lean`, or
+   `OSR/Toolkit/<Concept>.lean` for something general. Import it from your
+   unit. A new file rebuilds nothing else and conflicts with nobody.
+@@ -145,11 +145,11 @@ Where helpers go instead:
+ 1. Look the rule up in the work list: what to prove, and the closest proved
+    rule.
+-2. Read the rule's declaration in the unit's statement module (`Stated.lean` or
+-   `Stated2.lean`; the unit imports it, and may have no proofs yet) and the closest proved
++2. Read the rule's declaration in the unit's statement module (`StatedRules….lean`;
++   the unit imports it, and may have no proofs yet) and the closest proved
+    rule's proof.
+ 3. Run `just scratch <id> <real|complex> <v1|fractional|v2|v2fractional>`.
+ 4. Check, edit, and check again with `--resident` until it passes.
+ 5. If the rule looks false, try a witness. A counterexample is
+-   `<rule>_counterexample_real` with a docstring naming the witness
++   `<rule>_not_holds_real` with a docstring naming the witness
+    ([CONTRIBUTING.md](CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn)).
+    If it looks false only in a degenerate case, also add a strengthened
+@@ -202,5 +202,5 @@ Done means all of the following:
+ | Iterating in the unit file | every check re-elaborates 25 proofs (6 to 7 s resident, 12 to 140 s plain) | scratch file (step 3) |
+ | Importing an aggregate module (`OSR.Integration`, `OSR.Generated.All`) | its closure is about 1,370 modules: every first build and import load takes minutes and gigabytes | import the exact modules you need: the unit's `Stated`, `Lemmas`, and the toolkits it uses |
+-| `simp` with a large simp set on `eval`/`Defined` of a whole rule | one `simp` takes seconds to tens of seconds, or hits `maxHeartbeats` | `simp only [rule5, eval, Defined, FieldInterpretation.real, …]` with the exact lemmas; unfold one layer with `show` first; `simp?` once in the scratch file, then paste its `simp only` |
++| `simp` with a large simp set on `eval`/`Defined` of a whole rule | one `simp` takes seconds to tens of seconds, or hits `maxHeartbeats` | `simp only [the rule, eval, Defined, FieldInterpretation.real, …]` with the exact lemmas; unfold one layer with `show` first; `simp?` once in the scratch file, then paste its `simp only` |
+ | `field_simp` or `ring` on a big goal with many atoms | slow, or does not close | `generalize` the opaque parts (powers, logarithms) to variables first, as existing proofs do (`generalize P.pow t n = y at *`); then `field_simp`; finish with `linear_combination` |
+ | `nlinarith` or `polyrith`-style searches | seconds to minutes, then failure | give the products as hints (`nlinarith [sq_nonneg (a - b), mul_pos ha hb]`), or prove the inequality as its own lemma |
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+index fb86c8b3..17df923f 100644
+--- a/CONTRIBUTING.md
++++ b/CONTRIBUTING.md
+@@ -52,5 +52,5 @@ Pull requests target `main`.
+ 
+ The unit of work is one **proofs module**: up to 25 consecutive rules of one
+-Rubi section, in one file, `OSR/Rubi/C<chapter>/S<section>/Proofs<k>.lean`
++Rubi section, in one file, `OSR/Rubi/Chapter<nn>/Section<nn_nn>/ProofsRules….lean`
+ (a section of 25 rules or fewer has a single `Proofs.lean`, and a unit whose
+ proofs are slow to check is split again: `Proofs5_1`, `Proofs5_2`, …). A unit is
+@@ -80,10 +80,9 @@ merged; claim the unit again to continue.
+ 
+ ```
+-OSR/Rubi/C<chapter>/S<section>/Stated.lean        generated: the rules, as data      (never edit)
+-OSR/Rubi/C<chapter>/S<section>/Stated2.lean       generated: rules stated later      (never edit)
+-OSR/Rubi/C<chapter>/S<section>/Proofs<k>.lean     proofs of the unit's rules          (the holder edits)
+-OSR/Rubi/C<chapter>/S<section>/Lemmas.lean        helpers shared by the section       (maintainers)
+-OSR/Rubi/C<chapter>/S<section>/Lemmas/<Name>.lean new shared helpers                  (anyone adds)
+-OSR/Rubi/C<chapter>/NoInstance.lean               rules without an instance, proved   (with data/no-instance.tsv)
++OSR/Rubi/Chapter<nn>/Section<nn_nn>/StatedRules….lean  generated: the rules, as data  (never edit)
++OSR/Rubi/Chapter<nn>/Section<nn_nn>/ProofsRules….lean  proofs of the unit's rules      (the holder edits)
++OSR/Rubi/Chapter<nn>/Section<nn_nn>/Lemmas.lean        helpers shared by the section   (maintainers)
++OSR/Rubi/Chapter<nn>/Section<nn_nn>/Lemmas/<Name>.lean new shared helpers              (anyone adds)
++OSR/Rubi/Chapter<nn>/NoInstance.lean               rules without an instance, proved   (with data/no-instance.tsv)
+ data/no-common-domain.tsv                         rules whose two sides never both have a value, proved
+ OSR/Toolkit/<Concept>.lean                        general toolkits                    (anyone adds new ones)
+@@ -91,10 +90,9 @@ OSR/Heads/<Name>.lean                             meanings of functions and help
+ ```
+ 
+-A unit's module imports the statement module of its rules, `Stated` or
+-`Stated2`. A new unit starts as a module with these imports and no proofs: add
++A unit's module imports the statement module of its rules, `StatedRules…`. A new unit starts as a module with these imports and no proofs: add
+ yours to it.
+ 
+ A section whose number Rubi 4.16.1 uses for other rules than the release has a
+-second directory with the suffix `List` (`S7_3_3List`).
++second directory with the suffix `Version4_16` (`Section07_03_03Version4_16`).
+ 
+ [`data/layout-v2.tsv`](data/layout-v2.tsv) lists, for every rule, its id,
+@@ -102,12 +100,12 @@ its section, its stated module, its proofs module (the unit), its
+ declaration, and the theorem names that count as its proofs.
+ 
+-Helpers that only your proofs use stay in your `Proofs<k>.lean`, as
++Helpers that only your proofs use stay in your `ProofsRules….lean`, as
+ `private` theorems. A helper that other units would use goes in a **new**
+-file `OSR/Rubi/C<n>/S<section>/Lemmas/<Name>.lean` (or
++file `OSR/Rubi/Chapter<nn>/Section<nn_nn>/Lemmas/<Name>.lean` (or
+ `OSR/Toolkit/<Name>.lean` if it is not about one section); adding a file never
+ conflicts with anyone. Name the file by its subject, say in one line at its top what it is about,
+ and look in the [list of shared lemmas](docs/shared-lemmas.md) first. Don't import the `Stated` or
+ `Proofs` module of another section: `just check-mine` stops there
+-([where a shared lemma goes](docs/core-v2.md#where-a-shared-lemma-goes)). Never edit `Stated.lean`, `Stated2.lean`, `Lemmas.lean`, an existing
++([where a shared lemma goes](docs/core-v2.md#where-a-shared-lemma-goes)). Never edit `Stated….lean`, `Lemmas.lean`, an existing
+ toolkit, `OSR/Heads/`, or the core modules: everything that imports them
+ rebuilds (for the core, the whole library of about 600 modules), and
+@@ -116,26 +114,40 @@ other contributors' open work would conflict.
+ ## Names
+ 
+-Everything is named from the Rubi locator. For rule 5 of section 1.1.1.2
+-(release numbering), in namespace `OSR.Rubi.Section01_01_01_02`:
++Every name follows [Mathlib's style](https://leanprover-community.github.io/contribute/naming.html), in full words:
+ 
+-| What | Name | Type |
++- theorems and lemmas are `snake_case`, and a definition named inside one is in `lowerCamelCase` (`hasDerivAt_sin`);
++- types, structures, and definitions of propositions are `PascalCase`, and so are namespaces, files, and folders;
++- functions and other values are `lowerCamelCase`.
++
++A name has to be clear alone, where someone meets it without its file: `powerDerivativeLaws_real` says what it is,
++`laws` does not. Two names never differ only by a number, a prime, or a letter that nobody can explain. `just check-names`
++checks the capitals, and `just check-mine` does it for the files that you change.
++
++A rule is named by its section and number, padded so that names sort in RUBI's order, then by what it integrates,
++then by what it does:
++
++| What | Name |
++|---|---|
++| Rule 32 of section 4.7.4 in release 4.17.3.0 | `rubi04_07_04Rule032…`, in the namespace `OSR.Rubi`; its id is `integration.` and the same name |
++| A rule that only the later rule list has, or only 4.16.1 | `rubi04_07_04UnreleasedRule…`, `rubi04_07_04Version4_16Rule…` |
++| What it does, the last words | `ClosedForm`, `Reduction` (to integrals of the same kind), `Expansion` (a sum of integrals), `Rewriting`, `Substitution`, `ByParts`, `Unevaluated` |
++| A variant | the whole name of its rule, and how it differs: `…ReductionNondegenerate`, `…ReductionCorrected` |
++| Proof, for every exponent | `<rule>_holds_real`, `<rule>_holds_complex`: `<rule>.HoldsForAllExponents .real`, or `CalculusRule.HoldsForAllExponentsWithHeads <rule>.heads <rule> .real` for a rule with open heads |
++| Proof, only for integer exponents | `<rule>_holds_real_integer_exponents`: `<rule>.Holds .real`, or `CalculusRule.HoldsForIntegerExponentsWithHeads <rule>.heads <rule> .real` |
++| Counterexample | the same with `_not_holds_`: `<rule>_not_holds_real_integer_exponents` |
++
++| Good | Bad | Why |
+ |---|---|---|
+-| The rule (generated) | `rule5` | `CalculusRule` |
+-| Proof over ℝ / ℂ | `rule5_real`, `rule5_complex` | `rule5.Holds .real` |
+-| Proof with non-integer powers | `rule5_fractional_real`, `rule5_fractional_complex` | `rule5.HoldsForAllExponents .real` |
+-| Proof of a rule with open heads | `rule5_v2_real`, `rule5_v2_complex` | `CalculusRule.HoldsForIntegerExponentsWithHeads rule5.heads rule5 .real` |
+-| The same with non-integer powers | `rule5_v2fractional_real`, `rule5_v2fractional_complex` | `CalculusRule.HoldsForAllExponentsWithHeads rule5.heads rule5 .real` |
+-| Counterexample | `rubi07_01_04Rule005QuadraticBinomialPowerTimesLinearInArcsinhOverXReduction_not_holds_real_integer_exponents`, `rubi01_01_02_05Rule005ThreeQuadraticBinomialPowersExpansion_not_holds_real`, … | `¬ rule5.Holds .real`, … |
+-| Strengthened variant | `rule5_nondegenerate` (id `…_r5_nondegenerate`) | `CalculusRule` |
+-| Corrected variant | `rule5_corrected` (id `…_r5_corrected`) | `CalculusRule` |
+-
+-Rules numbered by the later rule list instead of the release are
+-`listRule<n>`, the same way. The theorem names are the contract: the exporter
+-finds a proof by its name, checks that its type is exactly the statement in
+-the table, and checks that it is declared in the rule's unit. A proof or a
+-counterexample needs no entry anywhere; only a new variant does (step 4 of the
+-[worked example](#worked-example-rubi-711-ab-arcsinhc-xn)). A theorem with a
+-misspelled name is not found, and the rule stays unproved.
+-`just scratch RULE` writes the right name and statement for you.
++| `rubi01_01_01_02Rule005TwoLinearPowersRewriting` | `rule5` | says which rule, and what about |
++| `rubi01_01_01_02Rule005TwoLinearPowersRewriting_holds_real` | `r1112c5_holdsF_real` | the claim in words, not in letters |
++| `hasDerivAt_log_abs` | `HasDerivAt_logAbs` | a theorem is `snake_case`, and `HasDerivAt` starts small in it |
++| `ReductionHoldsForAllExponents` | `antiderivRecHoldsF` | a proposition is `PascalCase`, in full words |
++| `ProofsRules001To003OfPowerOfLinearInArcsinhByReduction.lean` | `Proofs7.lean` | says what is inside |
++
++The theorem names are the contract: the exporter finds a proof by its name, checks that its type is exactly the
++statement in the table, and checks that it is declared in the rule's unit. A proof or a counterexample needs no entry
++anywhere; only a new variant does (step 4 of the [worked example](#worked-example-rubi-711-ab-arcsinhc-xn)). A theorem
++with a misspelled name is not found, and the rule stays unproved. `just scratch RULE` writes the right name and
++statement for you. `data/names/` has every old name with its new one.
+ 
+ ## Which statement to prove
+@@ -165,10 +177,10 @@ without simplification. Read it, but don't edit it.
+ 
+ ```bash
+-just scratch integration.rubi07_01_01Rule001PowerOfLinearInArcsinhReduction real     # writes .scratch/rule1_real.lean
+-just check-file .scratch/rule1_real.lean --resident
++just scratch integration.rubi07_01_01Rule001PowerOfLinearInArcsinhReduction real     # writes .scratch/rubi07_01_01Rule001PowerOfLinearInArcsinhReduction_holds_real_integer_exponents.lean
++just check-file .scratch/rubi07_01_01Rule001PowerOfLinearInArcsinhReduction_holds_real_integer_exponents.lean --resident
+ ```
+ 
+-The first check fails and prints the goal. `rule1.Holds .real` unfolds to
+-`ReductionHolds`: where the integrand is defined near `t` and the
++The first check fails and prints the goal. `rubi07_01_01Rule001PowerOfLinearInArcsinhReduction.Holds .real` unfolds to
++`ReductionHolds`: where the integrand is defined near `t` and the
+ conditions hold, the residual integrand and the result are defined near `t`,
+ and the result's derivative is the integrand, for every antiderivative `Φ`
+@@ -179,12 +191,12 @@ names, then iterate on the scratch file:
+ 
+ ```lean
+-theorem rule1_real : rule1.Holds .real := by
+-  show ReductionHolds FieldInterpretation.real "x" rule1.conditions rule1.body rule1.result rule1.integrals
++theorem rubi07_01_01Rule001PowerOfLinearInArcsinhReduction_holds_real_integer_exponents : rubi07_01_01Rule001PowerOfLinearInArcsinhReduction.Holds .real := by
++  show ReductionHolds FieldInterpretation.real "x" rubi07_01_01Rule001PowerOfLinearInArcsinhReduction.conditions rubi07_01_01Rule001PowerOfLinearInArcsinhReduction.body rubi07_01_01Rule001PowerOfLinearInArcsinhReduction.result rubi07_01_01Rule001PowerOfLinearInArcsinhReduction.integrals
+   intro env hc t hF
+   -- n is an integer kn: v1 reads powers at integer exponents only
+   rcases hk_n : intValue? (env "n") with _ | kn
+-  · exfalso; have h := hF.self_of_nhds; simp [rule1, Defined, eval, FieldInterpretation.real, hk_n] at h
++  · exfalso; have h := hF.self_of_nhds; simp [rubi07_01_01Rule001PowerOfLinearInArcsinhReduction, Defined, eval, FieldInterpretation.real, hk_n] at h
+   have hn0 : 0 < kn := by
+-    have h := hc (.gt (.var "n") (.int 0)) (by simp [rule1])
++    have h := hc (.gt (.var "n") (.int 0)) (by simp [rubi07_01_01Rule001PowerOfLinearInArcsinhReduction])
+     …
+   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
+@@ -195,5 +207,5 @@ theorem rule1_real : rule1.Holds .real := by
+ 
+ Here `n` is symbolic, so this proof covers integer `n` only. The full
+-proof is `rule1_fractional_real : rule1.HoldsForAllExponents .real`, with the same
++proof is `rubi07_01_01Rule001PowerOfLinearInArcsinhReduction_holds_real : rubi07_01_01Rule001PowerOfLinearInArcsinhReduction.HoldsForAllExponents .real`, with the same
+ structure and the power lemmas of `OSR/FractionalPower/Toolkit.lean`.
+ 
+@@ -205,7 +217,7 @@ allow `b = 0`. It is false as transcribed. Keep it, and refute it:
+ conditions hold and the integrand is defined everywhere, but the result is not
+ defined at x = 1. -/
+-theorem rule2_counterexample_real : ¬ rule2.Holds .real := by
+-  show ¬ ReductionHolds FieldInterpretation.real "x" rule2.conditions rule2.body rule2.result rule2.integrals
+-  refine not_antiderivRecHolds_result (fun s => if s = "n" then -3 else if s = "a" then 1 else 0) (1 : ℝ) …
++theorem rubi07_01_01Rule002PowerOfLinearInArcsinhReduction_not_holds_real_integer_exponents : ¬ rubi07_01_01Rule002PowerOfLinearInArcsinhReduction.Holds .real := by
++  show ¬ ReductionHolds FieldInterpretation.real "x" rubi07_01_01Rule002PowerOfLinearInArcsinhReduction.conditions rubi07_01_01Rule002PowerOfLinearInArcsinhReduction.body rubi07_01_01Rule002PowerOfLinearInArcsinhReduction.result rubi07_01_01Rule002PowerOfLinearInArcsinhReduction.integrals
++  refine not_reductionHolds_of_result_undefined (fun s => if s = "n" then -3 else if s = "a" then 1 else 0) (1 : ℝ) …
+ ```
+ 
+@@ -217,5 +229,5 @@ whole family: `not_antiderivativeHoldsUnderConditions`, `not_reductionHolds_resu
+ **4. A strengthened variant.** Three additions:
+ 
+-- In the unit, declare `rule2_nondegenerate`: a copy of `rule2` with the
++- In the unit, declare `rubi07_01_01Rule002PowerOfLinearInArcsinhReductionListCopyNondegenerate`: a copy of `rubi07_01_01Rule002PowerOfLinearInArcsinhReduction` with the
+   missing condition `b c (n + 1) ≠ 0` appended, the id
+   `integration.rubi07_01_01Rule002PowerOfLinearInArcsinhReductionListCopyNondegenerate`, and the same `legacyId`.
+@@ -229,6 +241,6 @@ whole family: `not_antiderivativeHoldsUnderConditions`, `not_reductionHolds_resu
+ 
+ Add lines only: `just scope` refuses any change to an existing line of the two
+-data files. Then prove `rule2_nondegenerate_real` like any rule. A corrected
+-variant (`_corrected`, note starting `corrected:`) changes the result instead.
++data files. Then prove `rubi07_01_01Rule002PowerOfLinearInArcsinhReductionListCopyNondegenerate_holds_real_integer_exponents` like any rule. A corrected
++variant (`…Corrected`, note starting `corrected:`) changes the result instead.
+ 
+ **5. Paste and check once.** Move the finished theorems from the scratch
+@@ -250,5 +262,5 @@ A proof of the wrong statement is worse than no proof. These are hard rules:
+   export audit enforce it.
+ - Never change a rule's statement: pattern, result, conditions, id, or
+-  `legacyId`, in `Stated.lean`, `Stated2.lean`, or anywhere. If a rule is false, refute it and
++  `legacyId`, in `Stated….lean`, or anywhere. If a rule is false, refute it and
+   add a variant. If the transcription is wrong, open a
+   [rule problem](https://github.com/Sharom-Labs/OSR-Lean/issues/new?template=rule-problem.yml).
+diff --git a/OSRExport/Discovery.lean b/OSRExport/Discovery.lean
+index 758b3e66..a1f16f18 100644
+--- a/OSRExport/Discovery.lean
++++ b/OSRExport/Discovery.lean
+@@ -16,15 +16,14 @@ The exporter (`OSRExport/Request.lean`) no longer reads hand-written catalogue l
+ | Name | Required type |
+ |---|---|
+-| `<decl>_real` / `_complex` | `OSR.Calculus.CalculusRule.Holds <decl> OSR.Domain.real` / `.complex` |
+-| `<decl>_fractional_real` / `_complex` | `OSR.Calculus.CalculusRule.HoldsForAllExponents <decl> <domain>` |
+-| `<decl>_v2_real` / `_complex` | `OSR.Calculus.CalculusRule.HoldsForIntegerExponentsWithHeads <decl>.heads <decl> <domain>` |
+-| `<decl>_v2fractional_real` / `_complex` | `OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads <decl>.heads <decl> <domain>` |
+-| `<decl>_offCutThin_real` | `OSR.Calculus.CalculusRule.OffCutThinReal <decl>.heads <decl>`: what the rule leaves out over ℝ contains no interval |
+-| `<decl>[_fractional|_v2|_v2fractional]_counterexample_<d>` | the negation (`Not …`) |
++| `<decl>_holds_real` / `_complex` | `OSR.Calculus.CalculusRule.HoldsForAllExponents <decl> <domain>`, or `HoldsForAllExponentsWithHeads <decl>.heads <decl> <domain>` |
++| `<decl>_holds_real_integer_exponents` / `_complex_` | `OSR.Calculus.CalculusRule.Holds <decl> <domain>`, or `HoldsForIntegerExponentsWithHeads <decl>.heads <decl> <domain>` |
++| `<decl>_holds_<d>_with_heads[_integer_exponents]` | the statement with `<decl>.heads`, when the name without `_with_heads` has the statement without them |
++| `<decl>_branch_cuts_thin_real` | `OSR.Calculus.CalculusRule.OffCutThinReal <decl>.heads <decl>`: what the rule leaves out over ℝ contains no interval |
++| `<decl>_not_holds_<d>…` | the negation (`Not …`) |
+ 
+ The candidates of a proof are the sixteen names of the other rows together with the row's `theorems` column (every name
+ listed there must be one of them).  For each candidate that exists:
+ 
+-1. it is a theorem whose type is *exactly* the expression above (a correctly named theorem with
++1. it is a theorem whose type is *exactly* one of the expressions above (a correctly named theorem with
+    any other type is an error);
+ 2. it is declared in the row's `proofs_module`, or in another `Proofs<k>` module of the same
+@@ -45,5 +44,5 @@ listed there must be one of them).  For each candidate that exists:
+    exported.
+ 
+-`<decl>_offCutThin_real` is not a proof of the rule and goes with one: checks 1 to 3 hold for it too, and
++`<decl>_branch_cuts_thin_real` is not a proof of the rule and goes with one: checks 1 to 3 hold for it too, and
+ the rule needs a `HoldsForAllExponentsWithHeads` proof over ℝ and branch cuts there.
+ 
+@@ -183,10 +182,4 @@ inductive StatementKind where
+   deriving DecidableEq, BEq, Repr, Inhabited
+ 
+-def StatementKind.theoremNameInfix : StatementKind → String
+-  | .holds => ""
+-  | .holdsF => "fractional_"
+-  | .holdsX => "v2_"
+-  | .holdsFX => "v2fractional_"
+-
+ def StatementKind.statementConst : StatementKind → Name
+   | .holds => ``Calculus.CalculusRule.Holds
+@@ -205,5 +198,11 @@ def StatementKind.fractional : StatementKind → Bool
+   | _ => false
+ 
+-def statementKinds : List StatementKind := [.holds, .holdsF, .holdsX, .holdsFX]
++/-- The kind with these two properties. -/
++def StatementKind.of (fractional usesHeads : Bool) : StatementKind :=
++  match fractional, usesHeads with
++  | false, false => .holds
++  | true, false => .holdsF
++  | false, true => .holdsX
++  | true, true => .holdsFX
+ 
+ /-- What a candidate name claims. -/
+@@ -224,16 +223,38 @@ def domainConst : Domain → Name
+   | .boolean => ``OSR.Domain.boolean
+ 
+-/-- `<decl>_<kind infix>[counterexample_]<domain>`. -/
+-def candidateName (decl : Name) (c : Claim) : Name :=
+-  .str decl.getPrefix
+-    s!"{decl.getString!}_{c.kind.theoremNameInfix}{if c.refuted then "counterexample_" else ""}{domainKey c.domain}"
+-
+-/-- Every claim, proofs before counterexamples, v1 first. -/
+-def allClaims : List Claim :=
+-  [false, true].flatMap fun refuted => statementKinds.flatMap fun kind =>
+-    [Domain.real, .complex].map fun domain => { kind, refuted, domain }
++/-- What a proof's name says.  It does not say whether the statement uses the rule's heads, unless a rule has
++both statements: `withHeads` marks the one that does. -/
++structure Candidate where
++  refuted : Bool
++  domain : Domain
++  fractional : Bool
++  withHeads : Bool
++  deriving BEq, Repr, Inhabited
+ 
+-/-- Every claim with its candidate name of `decl`. -/
+-def claimsWithCandidateNames (decl : Name) : List (Claim × Name) := allClaims.map fun c => (c, candidateName decl c)
++/-- `<decl>_[not_]holds_<domain>[_with_heads][_integer_exponents]`. -/
++def candidateName (decl : Name) (c : Candidate) : Name :=
++  .str decl.getPrefix <| decl.getString! ++ (if c.refuted then "_not_holds_" else "_holds_") ++
++    domainKey c.domain ++ (if c.withHeads then "_with_heads" else "") ++
++    (if c.fractional then "" else "_integer_exponents")
++
++/-- Every candidate name of `decl`, proofs before counterexamples, and a name `…_with_heads…` after the one
++without it. -/
++def claimsWithCandidateNames (decl : Name) : List (Candidate × Name) :=
++  [false, true].flatMap fun refuted => [false, true].flatMap fun withHeads =>
++    [false, true].flatMap fun fractional => [Domain.real, .complex].map fun domain =>
++      let c : Candidate := { refuted, domain, fractional, withHeads }
++      (c, candidateName decl c)
++
++/-- What a theorem of this type claims under a candidate name.  A type that states nothing about a rule gets the
++claim that the rule should have, so that `checkFound` refuses it and shows what it expected. -/
++def Candidate.claim (c : Candidate) (type : Lean.Expr) (isV1 : Bool) : Claim :=
++  let stated := if type.isAppOfArity ``Not 1 then type.appArg! else type
++  let plain := StatementKind.of c.fractional false
++  let opened := StatementKind.of c.fractional true
++  let kind :=
++    if c.withHeads || stated.isAppOf opened.statementConst then opened
++    else if stated.isAppOf plain.statementConst || isV1 then plain
++    else opened
++  { kind, refuted := c.refuted, domain := c.domain }
+ 
+ /-- The theorem type a claim requires. -/
+@@ -270,5 +291,5 @@ structure Discovered where
+   /-- The domains where one of the rule's heads has no meaning. -/
+   headless : List Domain := []
+-  /-- Whether `<decl>_offCutThin_real` exists. -/
++  /-- Whether `<decl>_branch_cuts_thin_real` exists. -/
+   offCutThin : Bool := false
+   deriving Inhabited
+@@ -352,6 +373,5 @@ def locateCandidate (row : Row) (isV1 : Bool) (c : Claim) (thm : Name) : MetaM F
+   if !isV1 && (c.kind == .holds || c.kind == .holdsF) then
+     throwError "{row.id}: {thm} states {c.kind.statementConst} of a rule that is not v1 \
+-      (CalculusRule.isV1 = false); state it with {if c.kind == .holds then "HoldsForIntegerExponentsWithHeads" else "HoldsForAllExponentsWithHeads"} \
+-      (`{candidateName row.ruleDecl { c with kind := if c.kind == .holds then .holdsX else .holdsFX }}`)"
++      (CalculusRule.isV1 = false); state it with {(StatementKind.of c.kind.isFractional true).statementConst}"
+   let mut finding := none
+   if c.refuted then
+@@ -381,5 +401,5 @@ def checkFound (row : Row) (f : Found) : MetaM Found :=
+ 
+ /-- The name of the theorem that a rule leaves out no interval over ℝ. -/
+-def offCutThinName (decl : Name) : Name := .str decl.getPrefix s!"{decl.getString!}_offCutThin_real"
++def offCutThinName (decl : Name) : Name := .str decl.getPrefix s!"{decl.getString!}_branch_cuts_thin_real"
+ 
+ /-- Its type. -/
+@@ -491,6 +511,10 @@ unsafe def locateRow (row : Row) : MetaM Discovered := do
+   let mut found := #[]
+   for (c, thm) in names do
+-    if env.contains thm then
+-      found := found.push (← locateCandidate row isV1 c thm)
++    if let some info := env.find? thm then
++      let claim := c.claim info.type isV1
++      if c.withHeads && !found.any (·.claim == { claim with kind := StatementKind.of c.fractional false }) then
++        throwError "{row.id}: {thm} must be named {candidateName row.ruleDecl { c with withHeads := false }}: \
++          `_with_heads` is only for a rule that has the statement without heads too"
++      found := found.push (← locateCandidate row isV1 claim thm)
+   if found.any fun f => f.claim.kind == .holdsF || f.claim.kind == .holdsFX then
+     if let p :: _ := possiblyNonintegerExponentsInHeads rule then
+diff --git a/OSR/Toolkit/MonomialOverRoot.lean b/OSR/Toolkit/MonomialOverRoot.lean
+--- a/OSR/Toolkit/MonomialOverRoot.lean
++++ b/OSR/Toolkit/MonomialOverRoot.lean
+@@ -57,1 +57,1 @@
+-  refine ⟨(r.dw.mul ((hasStrictDerivAt_inv r.R0).comp v r.hasDerivAt_root_linear)).congr_deriv ?_, ?_⟩
++  refine ⟨(r.dw.mul ((hasStrictDerivAt_inv r.R0).comp v r.dR)).congr_deriv ?_, ?_⟩
+diff --git a/lakefile.toml b/lakefile.toml
+--- a/lakefile.toml
++++ b/lakefile.toml
+@@ -8,2 +8,5 @@
+ autoImplicit = false
+ relaxedAutoImplicit = false
++# `rfl` between a rule and its variant compares their ids, letter by letter, before it looks at the rest; the default,
++# 512, is not enough for that
++maxRecDepth = 2000
+diff --git a/OSRExport/Integration.lean b/OSRExport/Integration.lean
+index 57d4d8ae..9e5cd336 100644
+--- a/OSRExport/Integration.lean
++++ b/OSRExport/Integration.lean
+@@ -302,4 +302,5 @@ def moduleRecord (env : Environment) (mod : Name) : MetaM String := do
+     else if info.type.isConstOf ``Calculus.CalculusRule then names := names.push s!"rule {n}"
+     else if last == "heads" || last.endsWith "_real" || last.endsWith "_complex" ||
++        last.endsWith "_with_heads" || last.endsWith "_integer_exponents" ||
+         last.endsWith "_no_common_real_domain" then
+       names := names.push s!"name {n}"
+diff --git a/OSRTest/Discovery.lean b/OSRTest/Discovery.lean
+index 677fa8c9..ba324bd0 100644
+--- a/OSRTest/Discovery.lean
++++ b/OSRTest/Discovery.lean
+@@ -59,5 +59,5 @@ unsafe def tests : MetaM Unit := do
+   -- What is left out over ℝ: no interval, or an interval.
+   unless (← discoverRow (row "test.off_cut_thin" `offCutThin)).offCutThin do
+-    throwError "test.off_cut_thin: offCutThin_offCutThin_real not found"
++    throwError "test.off_cut_thin: offCutThin_branch_cuts_thin_real not found"
+   let d ← discoverRow (row "test.off_cut_half" `offCutHalf)
+   unless d.found.size == 1 && !d.offCutThin do
+@@ -84,5 +84,5 @@ unsafe def tests : MetaM Unit := do
+   mustFail (row "test.own_head" `ownHead) "is not a declaration of OSR/Heads"
+   mustFail (row "test.other_id" `good) "has the identifier test.good"
+-  mustFail { row "test.good" `good with theorems := [`OSRTest.Discovery.Fix.good_v3_real] }
++  mustFail { row "test.good" `good with theorems := [`OSRTest.Discovery.Fix.good_holds_rational] }
+     "not a proof name"
+ 
+@@ -80,3 +80,3 @@ unsafe def tests : MetaM Unit := do
+   mustFail (row "test.empty_doc" `emptyDoc) "has no docstring"
+-  mustFail (row "test.vacuous" `vacuous) "not v1"
++  mustFail (row "test.vacuous" `vacuous) "expected exactly"
+   mustFail (row "test.excluded" `excluded) "not v1"
+diff --git a/OSRTest/Discovery/Proofs.lean b/OSRTest/Discovery/Proofs.lean
+--- a/OSRTest/Discovery/Proofs.lean
++++ b/OSRTest/Discovery/Proofs.lean
+@@ -29,2 +29,2 @@
+-/-- Must fail: a v1 statement of a rule that is not v1. -/
++/-- Must fail: the name of a proof, but not its statement. -/
+ theorem vacuous_holds_real_integer_exponents : True := trivial
+diff --git a/docs/contributing-at-scale.md b/docs/contributing-at-scale.md
+index 410746b2..24ca965a 100644
+--- a/docs/contributing-at-scale.md
++++ b/docs/contributing-at-scale.md
+@@ -11,5 +11,5 @@ existing file.** Three parts of core v2's layout make this hold:
+ 
+ 1. **One home per rule.** Each rule's proofs live in exactly one proofs
+-   module, `OSR/Rubi/C<chapter>/S<section>/Proofs<k>.lean`, which holds up
++   module, `OSR/Rubi/Chapter<nn>/Section<nn_nn>/ProofsRules….lean`, which holds up
+    to 25 consecutive rules of one section. `data/layout-v2.tsv`, written by
+    the rule generator, maps every rule to its home and the theorem names
+@@ -24,5 +24,5 @@ existing file.** Three parts of core v2's layout make this hold:
+ 3. **One holder per unit.** A unit is one proofs module, and only the
+    contributor who claimed it edits it. Shared helpers go in **new** files,
+-   `S<section>/Lemmas/<Name>.lean` or `OSR/Toolkit/<Name>.lean`, and adding a
++   `Section<nn_nn>/Lemmas/<Name>.lean` or `OSR/Toolkit/<Name>.lean`, and adding a
+    file never conflicts.
+ 
+diff --git a/docs/core-v2.md b/docs/core-v2.md
+index 079402f7..144f0522 100644
+--- a/docs/core-v2.md
++++ b/docs/core-v2.md
+@@ -439,5 +439,5 @@ that imports a changed one, so what counts is what a module imports:
+   that imports no `Stated` module. Look in the [list of shared lemmas](shared-lemmas.md) first.
+ - State a shared lemma for the expression or the general form, not for a rule: `f x ^ p`, not
+-  `rule5.body`. To reuse the proof of a rule, move the body of the proof into such a lemma, and
++  the `body` of a rule. To reuse the proof of a rule, move the body of the proof into such a lemma, and
+   keep the rule's theorem as a short application of it.
+ - A lemma that has to name a rule goes in the `RuleLemmas` file of the rule's section.
+@@ -456,52 +456,8 @@ integrand or the result divides by zero there. `scripts/parameters_kept.py` trie
+ often 0, that satisfy the old conditions; it finds losses, but does not prove that there are none.
+ 
+-### Names (derived from the Rubi id, stable)
++### Names
+ 
+-| Kind | Convention | Example |
+-|---|---|---|
+-| section namespace | `OSR.Rubi.S<section, dots as _>` | `OSR.Rubi.Section01_01_01_02` |
+-| rule (Rubi 4.17.3.0 release numbering) | `rule<n>` | `rule5` |
+-| rule (later rule list numbering, `data/rubi-rules.tsv`) | `listRule<n>` | `rubi07_03_01Version4_16Rule169ArccothOfXPowerReduction` |
+-| qualifier (variant) | `_<qualifier>` in lowerCamelCase, from the rule id's suffix, full words | `rule20_nondegenerate`, `listRule12_nondegenerateCorrected` |
+-| qualifier from a source sub-list (`misc`, `old`, `expo`, …) | spelled out in the reviewed qualifier table | `listRule21_miscellaneous` |
+-| proof, v1 statement | `<rule>_real` / `<rule>_complex` | `rule5_real` |
+-| proof, `fractional_powers/1` | `<rule>_fractional_real` / `_complex` | `rule5_fractional_real` |
+-| counterexample | `<rule>[_fractional]_counterexample_real` / `_complex` | `listRule23_counterexample_real` |
+-| v2 statement (open heads) | `<rule>_v2_real` / `_complex` (`HoldsForIntegerExponentsWithHeads`); `_v2fractional_…` for `HoldsForAllExponentsWithHeads` | `listRule12_v2_complex` |
+-
+-The rule ids in the exported JSON (`integration.rubi01_01_01_02Rule006TwoLinearPowersReduction`, …) are
+-the interchange identity used by engines and the status page. **I propose
+-keeping them unchanged.** The 349 hand-named ids (such as
+-`integration.rubi04_07_08Rule049SinOfProductOfXAndLogTimesLogReductionNondegenerate`) could be renamed to the
+-mechanical form at the same time, but that breaks outside consumers: a
+-decision for you.
+-
+-Sample, 20 of 11,761 (old theorem → new theorem; the module follows the
+-layout):
+-
+-| Old | New |
+-|---|---|
+-| `OSR.Rubi.Section1_1_1_2.r1112c5_holdsF_real` | `OSR.Rubi.rubi01_01_01_02Rule005TwoLinearPowersRewriting_holds_real` |
+-| `OSR.Rubi.Section1_1_1_3.r1113c1_holdsF_complex` | `OSR.Rubi.rubi01_01_01_03Rule001ThreeLinearPowersRewriting_holds_complex` |
+-| `OSR.Rubi.Section7.atanhPowerParts_holdsF_real` | `OSR.Rubi.rubi07_03_01Rule001PowerOfLinearInArctanhOfXPowerReduction_holds_real` |
+-| `OSR.Rubi.Section4_5_3.rubi4541r2Nondeg_holdsF_complex` | `OSR.Rubi.S4_5_4_1.listRule2_nondegenerate_fractional_complex` |
+-| `OSR.Rubi.Section7Stated.rubi731r169_holdsF_real` | `OSR.Rubi.S7_3_1.listRule169_fractional_real` |
+-| `OSR.IntegrationRec191.rubi4542r23_counterexample_real` | `OSR.Rubi.S4_5_4_2.listRule23_counterexample_real` |
+-| `OSR.Rubi.Section4_1_1.r4102c20Nondeg_holdsF_complex` | `OSR.Rubi.rubi04_01_00_02Rule020SecPowerTimesTanPowerReductionNondegenerate_holds_complex` |
+-| `OSR.Rubi.Section1StatedQuadratic.rubi1215r9_holdsF_real` | `OSR.Rubi.S1_2_1_5.listRule9_fractional_real` |
+-| `OSR.Rubi.Section2_3_6StatedCounterexamples.rubi23r15_counterexample_holdsF_real` | `OSR.Rubi.S2_3.listRule15_fractional_counterexample_real` |
+-| `OSR.Lp62Cx28.rubi4142r11_counterexample_complex` | `OSR.Rubi.S4_1_4_2.listRule11_counterexample_complex` |
+-| `OSR.IntegrationRec126.rubi734mr21_counterexample_real` | `OSR.Rubi.S7_3_4.listRule21_miscellaneous_counterexample_real` |
+-| `OSR.Lp37SourceCuts.rubi_4_3_10_r11_refuted_complex` | `OSR.Rubi.S4_3_10.listRule11_source_counterexample_complex` |
+-| `OSR.IntegrationRec125.rubi731r31_counterexample_real` | `OSR.Rubi.S7_3_1.listRule31_counterexample_real` |
+-| `OSR.Rubi.Section3.rubi33r1Nondeg_holdsF_real` | `OSR.Rubi.S3_3.listRule1_nondegenerate_fractional_real` |
+-| `OSR.Rubi.Section4StatedPowers.rubi4121r97_holdsF_real` | `OSR.Rubi.S4_1_2_1.listRule97_fractional_real` |
+-| `OSR.IntegrationRec29.rubi1236r3_counterexample_real` | `OSR.Rubi.S1_2_3_6.listRule3_counterexample_real` |
+-| `OSR.Rubi.Section1StatedCounterexamplesB.rubi1128r96_counterexample_holdsF_real` | `OSR.Rubi.S1_1_2_8.listRule96_fractional_counterexample_real` |
+-| `OSR.Lp53RefR7.r71_counterexample_real` | `OSR.Rubi.rubi06_07_09Rule033LinearPowerTimesSechPowerTimesCschPowerOverLinearInSinhExpansion_not_holds_real_integer_exponents` |
+-| `OSR.IntegrationRec246.rubi479r48Nondeg_complex` | `OSR.Rubi.S4_7_9.listRule48_nondegenerate_complex` |
+-| `OSR.IntegrationRec95.sinXLogNondeg_real` (`integration.rubi04_07_08Rule049SinOfProductOfXAndLogTimesLogReductionNondegenerate`) | `OSR.Rubi.S4_7_8.listRule45_nondegenerate_real` |
+-
+-The rule declarations rename the same way (`r1112c5` → `OSR.Rubi.rubi01_01_01_02Rule005TwoLinearPowersRewriting`).
++[CONTRIBUTING.md](../CONTRIBUTING.md#names) has the rules for names, and `data/names/` the old name of each. A rule has
++one name, which is also its id after `integration.`.
+ 
+ ### Tools (phase 2)
+@@ -664,12 +620,9 @@ Head modules and symbols: `OSR/Heads/Polynomial` (`rubi1#PolyQ`,
+ `OSR/Heads/Gamma` (`hypergeo0#gamma`), `OSR/Heads/RePolyLog`
+ (`osr1#re_polylog`, provisional name). In exported conditions:
+-`osr1#off_cut_real_thin` (provisional name; `CalculusRule.OffCutThinReal`, `<rule>_offCutThin_real`): points left
++`osr1#off_cut_real_thin` (provisional name; `CalculusRule.OffCutThinReal`, `<rule>_branch_cuts_thin_real`): points left
+ out over ℝ that contain no interval. The `rubi1` and `osr1` names are
+ new content dictionaries for Rubi's helpers and OSR's predicates; OpenMath
+ has no standard symbol for them.
+ 
+-Layout and names: `OSR/Rubi/C<n>/S<section>/{Stated,Proofs,Proofs<k>,Lemmas}.lean`,
+-`OSR/Heads/`, `OSR/Toolkit/`, namespace `OSR.Rubi.S<section>`, `rule<n>`,
+-`listRule<n>`, `_<qualifier>`, `_real`/`_complex`, `_fractional_`,
+-`_counterexample_`, `_v2_`, `_v2fractional_`, `_offCutThin_`, `_no_common_real_domain`, `data/rename-v2.tsv`,
++Layout: `OSR/Rubi/Chapter<nn>/Section<nn_nn>/`, `OSR/Heads/`, `OSR/Toolkit/`; names: CONTRIBUTING.md; `data/rename-v2.tsv`,
+ `scripts/rename_v2/`.
+diff --git a/docs/worked-example.md b/docs/worked-example.md
+index cf32217c..190dcff3 100644
+--- a/docs/worked-example.md
++++ b/docs/worked-example.md
+@@ -36,5 +36,5 @@ Each rule is a value of type `CalculusRule` (`OSR/Calculus.lean`). Rule 1 in
+ ```lean
+ /-- RUBI 7.1.1 #1 -/
+-def rule1 : CalculusRule where
++def rubi07_01_01Rule001PowerOfLinearInArcsinhReduction : CalculusRule where
+   id := "integration.rubi07_01_01Rule001PowerOfLinearInArcsinhReduction"; legacyId := some "rubi:7 Inverse hyperbolic functions/7.1 Inverse hyperbolic sine/7.1.1 (a+b arcsinh(c x))^n:1"
+   shape := .antiderivRec; x := "x"
+@@ -51,8 +51,7 @@ def rule1 : CalculusRule where
+ What to notice:
+ 
+-- The declaration is `rule` + the rule's number in its section (`listRule` + the
+-  number for a rule only the later list has).
+-- `id` is `integration.rubi_` + the section number with `_` for `.` + `_r` + the
+-  rule number. `legacyId` is `rubi:` + the section path from the TSV + `:` +
++- The declaration says section, number, what the rule integrates, and what it does
++  ([Names](../CONTRIBUTING.md#names)).
++- `id` is `integration.` + the name of the declaration. `legacyId` is `rubi:` + the section path from the TSV + `:` +
+   the rule number; the status inventory matches rules to the TSV by it.
+ - `shape` is `.antideriv` when the result has no `Int`, `.antiderivRec` when it
+@@ -68,5 +67,5 @@ What to notice:
+   condition.
+ 
+-The statement `rule1.Holds .real` unfolds to `ReductionHolds`: wherever the
++The statement `rubi07_01_01Rule001PowerOfLinearInArcsinhReduction.Holds .real` unfolds to `ReductionHolds`: wherever the
+ integrand is defined near `t` and the conditions hold, the residual
+ integrands are defined near `t`, and for every choice of antiderivatives
+@@ -89,17 +88,17 @@ theorems          OSR.Rubi.rubi07_01_01Rule001PowerOfLinearInArcsinhReduction_ho
+ ## 3. A proof: rule 1 over ℝ
+ 
+-`rule1_real` in [`Proofs.lean`](../OSR/Rubi/Chapter07/Section07_01_01/ProofsRules001To003OfPowerOfLinearInArcsinhByReduction.lean) has the
++`rubi07_01_01Rule001PowerOfLinearInArcsinhReduction_holds_real_integer_exponents` in [`Proofs.lean`](../OSR/Rubi/Chapter07/Section07_01_01/ProofsRules001To003OfPowerOfLinearInArcsinhByReduction.lean) has the
+ standard shape of a by-parts proof:
+ 
+ ```lean
+-theorem rule1_real : rule1.Holds .real := by
+-  show ReductionHolds FieldInterpretation.real "x" rule1.conditions rule1.body rule1.result rule1.integrals
++theorem rubi07_01_01Rule001PowerOfLinearInArcsinhReduction_holds_real_integer_exponents : rubi07_01_01Rule001PowerOfLinearInArcsinhReduction.Holds .real := by
++  show ReductionHolds FieldInterpretation.real "x" rubi07_01_01Rule001PowerOfLinearInArcsinhReduction.conditions rubi07_01_01Rule001PowerOfLinearInArcsinhReduction.body rubi07_01_01Rule001PowerOfLinearInArcsinhReduction.result rubi07_01_01Rule001PowerOfLinearInArcsinhReduction.integrals
+   intro env hc t hF
+   -- n is an integer kn (powers are interpreted for integer exponents only)
+   rcases hk_n : intValue? (env "n") with _ | kn
+-  · exfalso; have h := hF.self_of_nhds; simp [rule1, Defined, eval, FieldInterpretation.real, hk_n] at h
++  · exfalso; have h := hF.self_of_nhds; simp [rubi07_01_01Rule001PowerOfLinearInArcsinhReduction, Defined, eval, FieldInterpretation.real, hk_n] at h
+   -- the condition n > 0
+   have hn0 : 0 < kn := by
+-    have h := hc (.gt (.var "n") (.int 0)) (by simp [rule1])
++    have h := hc (.gt (.var "n") (.int 0)) (by simp [rubi07_01_01Rule001PowerOfLinearInArcsinhReduction])
+     …
+   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
+@@ -114,10 +113,10 @@ near `t`, and the derivative at `t`. `Φ "I1"` stands for an arbitrary
+ antiderivative of the residual integrand, with derivative `hΦ`.
+ 
+-The name is all the wiring there is: the exporter looks for `rule1_real`,
+-`rule1_complex`, `rule1_fractional_real`, … in the row's proofs module.
++The name is all the wiring there is: the exporter looks for `rubi07_01_01Rule001PowerOfLinearInArcsinhReduction_holds_real_integer_exponents`,
++`rubi07_01_01Rule001PowerOfLinearInArcsinhReduction_holds_complex_integer_exponents`, `rubi07_01_01Rule001PowerOfLinearInArcsinhReduction_holds_real`, … in the row's proofs module.
+ 
+ ## 4. Every exponent, over ℝ and over ℂ
+ 
+-`rule1_real` covers integer `n` only, because v1 interprets a power only at an
++`rubi07_01_01Rule001PowerOfLinearInArcsinhReduction_holds_real_integer_exponents` covers integer `n` only, because v1 interprets a power only at an
+ integer exponent. The same rule data under the extension `fractional_powers/1`
+ covers every exponent. One proof over any field serves both domains; its
+@@ -126,14 +125,14 @@ hypotheses are the calculus of powers (`PowerDerivativeLaws`), of the inverse fu
+ 
+ ```lean
+-theorem rubi711r1_holdsF (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
++theorem rubi07_01_01Rule001PowerOfLinearInArcsinhReduction_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
+     (ic : InverseFunctionDerivativeLaws I) (oc : StrictOrderLaws I) :
+-    ReductionHoldsForAllExponents I P "x" rule1.conditions rule1.body rule1.result rule1.integrals := by
++    ReductionHoldsForAllExponents I P "x" rubi07_01_01Rule001PowerOfLinearInArcsinhReduction.conditions rubi07_01_01Rule001PowerOfLinearInArcsinhReduction.body rubi07_01_01Rule001PowerOfLinearInArcsinhReduction.result rubi07_01_01Rule001PowerOfLinearInArcsinhReduction.integrals := by
+   …
+ 
+-theorem rule1_fractional_real : rule1.HoldsForAllExponents .real :=
+-  rubi711r1_holdsF FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real InverseFunctionDerivativeLaws.real StrictOrderLaws.real
++theorem rubi07_01_01Rule001PowerOfLinearInArcsinhReduction_holds_real : rubi07_01_01Rule001PowerOfLinearInArcsinhReduction.HoldsForAllExponents .real :=
++  rubi07_01_01Rule001PowerOfLinearInArcsinhReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real InverseFunctionDerivativeLaws.real StrictOrderLaws.real
+ 
+-theorem rule1_fractional_complex : rule1.HoldsForAllExponents .complex :=
+-  rubi711r1_holdsF FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex StrictOrderLaws.complex
++theorem rubi07_01_01Rule001PowerOfLinearInArcsinhReduction_holds_complex : rubi07_01_01Rule001PowerOfLinearInArcsinhReduction.HoldsForAllExponents .complex :=
++  rubi07_01_01Rule001PowerOfLinearInArcsinhReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex StrictOrderLaws.complex
+ ```
+ 
+@@ -151,13 +150,13 @@ metavariables `0`, at `x = 1`:
+ /-- counterexample: at a = 1, n = -3 and the other metavariables 0 the conditions hold and the
+ integrand is defined everywhere, but the result is not defined at x = 1. … -/
+-theorem rule2_listRule2_counterexample_real : ¬ rule2_listRule2.Holds .real := by
+-  show ¬ ReductionHolds FieldInterpretation.real "x" rule2_listRule2.conditions …
+-  refine not_antiderivRecHolds_result (fun s => if s = "n" then -3 else if s = "a" then 1 else 0) (1 : ℝ) …
++theorem rubi07_01_01Rule002PowerOfLinearInArcsinhReductionListCopy_not_holds_real_integer_exponents : ¬ rubi07_01_01Rule002PowerOfLinearInArcsinhReductionListCopy.Holds .real := by
++  show ¬ ReductionHolds FieldInterpretation.real "x" rubi07_01_01Rule002PowerOfLinearInArcsinhReductionListCopy.conditions …
++  refine not_reductionHolds_of_result_undefined (fun s => if s = "n" then -3 else if s = "a" then 1 else 0) (1 : ℝ) …
+ ```
+ 
+ The docstring is the rule's finding in the export, so it must say what fails;
+ the export refuses a counterexample without one. (The section has two
+-records of rule 2, one transcribed from the release, `rule2`, and one from the
+-later list, `rule2_listRule2`; both are refuted.)
++records of rule 2, one transcribed from the release, `rubi07_01_01Rule002PowerOfLinearInArcsinhReduction`, and one from the
++later list, `rubi07_01_01Rule002PowerOfLinearInArcsinhReductionListCopy`; both are refuted.)
+ 
+ `not_reductionHolds_of_result_undefined` (in `OSR/Calculus.lean`) needs the conditions to
+@@ -170,15 +169,15 @@ file, are `not_antiderivativeHoldsUnderConditions` (no residual integrals),
+ 
+ Rule 3 is refuted with every metavariable `0`, where its residual integrand
+-`x^n cosh(−a/b + x/b)` divides by `b` (`rule3_counterexample_real`,
+-`rule3_counterexample_complex`).
++`x^n cosh(−a/b + x/b)` divides by `b` (`rubi07_01_01Rule003PowerOfLinearInArcsinhSubstitution_not_holds_real_integer_exponents`,
++`rubi07_01_01Rule003PowerOfLinearInArcsinhSubstitution_not_holds_complex_integer_exponents`).
+ 
+ ## 6. A strengthened variant: rule 2 with b c (n + 1) ≠ 0
+ 
+ The refuted rule stays. Beside it, a strengthened variant adds the missing
+-condition under its own id, with `_nondegenerate` appended. It is declared in
++condition under its own name, with `Nondegenerate` appended. It is declared in
+ `Proofs.lean`, copies the rule, and appends one condition:
+ 
+ ```lean
+-def rule2_nondegenerate : CalculusRule where
++def rubi07_01_01Rule002PowerOfLinearInArcsinhReductionListCopyNondegenerate : CalculusRule where
+   id := "integration.rubi07_01_01Rule002PowerOfLinearInArcsinhReductionListCopyNondegenerate"; legacyId := some "rubi:…/7.1.1 (a+b arcsinh(c x))^n:2"
+   …
+@@ -196,13 +195,13 @@ integration.rubi07_01_01Rule002PowerOfLinearInArcsinhReductionListCopyNondegener
+ ```
+ 
+-The proof, `rule2_nondegenerate_real`, reads both conditions with `hc`, splits
++The proof, `rubi07_01_01Rule002PowerOfLinearInArcsinhReductionListCopyNondegenerate_holds_real_integer_exponents`, reads both conditions with `hc`, splits
+ `b c (n + 1) ≠ 0` into `b ≠ 0`, `c ≠ 0`, and `n + 1 ≠ 0`, and differentiates
+-`sqrt(1 + c² x²) (a + b arsinh(c x))^(n+1)`. `rule2_nondegenerate_fractional_real`
+-and `rule2_nondegenerate_fractional_complex` prove it for every exponent, and
+-`rule3_nondegenerate_real` proves rule 3 with `b c ≠ 0` by substitution.
++`sqrt(1 + c² x²) (a + b arsinh(c x))^(n+1)`. `rubi07_01_01Rule002PowerOfLinearInArcsinhReductionListCopyNondegenerate_holds_real`
++and `rubi07_01_01Rule002PowerOfLinearInArcsinhReductionListCopyNondegenerate_holds_complex` prove it for every exponent, and
++`rubi07_01_01Rule003PowerOfLinearInArcsinhSubstitutionNondegenerate_holds_real_integer_exponents` proves rule 3 with `b c ≠ 0` by substitution.
+ 
+-A *corrected* variant (`_corrected`) is used instead when the condition is not
++A *corrected* variant (`…Corrected`) is used instead when the condition is not
+ enough and the result itself must change; the ids in `data/layout-v2.tsv` that end in
+-`_corrected` are examples.
++`Corrected` are examples.
+ 
+ ## 7. What the export checks
+@@ -210,5 +209,5 @@ enough and the result itself must change; the ids in `data/layout-v2.tsv` that e
+ `just export` reads the layout and finds the theorems. For each it checks that
+ the theorem is in the row's proofs module, that its type is exactly the one its
+-name says (`rule1.Holds .real` for `rule1_real`), written with the rule's own
++name says (`rubi07_01_01Rule001PowerOfLinearInArcsinhReduction.Holds .real` for `rubi07_01_01Rule001PowerOfLinearInArcsinhReduction_holds_real_integer_exponents`), written with the rule's own
+ name, and that it uses only the axioms `propext`, `Classical.choice`, and
+ `Quot.sound`. `OSRTest/Discovery.lean` tests that it refuses each mistake.
+diff --git a/justfile b/justfile
+index de45136f..80adc793 100644
+--- a/justfile
++++ b/justfile
+@@ -114,4 +114,8 @@ status export="generated" commit=`git rev-parse --short HEAD`:
+ 	python3 scripts/lemma_index.py
+ 
++# Mathlib's capitalization in every name (CONTRIBUTING.md, "Names").  --text: only what needs no build.
++check-names *options:
++	python3 scripts/names/check.py --all {{options}}
++
+ # Everything CI runs.
+-ci: build test check export determinism validate check-instances
++ci: build test check check-names export determinism validate check-instances
+diff --git a/scripts/check_mine.py b/scripts/check_mine.py
+index 1b6edf75..511c883b 100644
+--- a/scripts/check_mine.py
++++ b/scripts/check_mine.py
+@@ -10,6 +10,6 @@ rebuilds every module that imports a changed one.  This check therefore
+ 1. counts the theorems of BASE that the change makes Lake check again, those in the edited files
+    and those in every module that depends on them, and stops if there are more than LIMIT.  The
+-   usual remedy is to put new statements in a new `Stated<k>` file and new proofs in a new
+-   `Proofs<k>` file, and to import nothing unused in a shared `Lemmas` file.  If old theorems
++   usual remedy is to put new statements in a new `Stated…` file and new proofs in a new
++   `Proofs…` file, and to import nothing unused in a shared `Lemmas` file.  If old theorems
+    have to be checked again, say why with --accept-recheck;
+ 2. stops if a module newly imports a `Stated`, `Proofs`, or `RuleLemmas` module of another section:
+@@ -32,7 +32,7 @@ rebuilds every module that imports a changed one.  This check therefore
+    statement was wrong there, say why with --accept-lost-parameters;
+ 5. builds the added and edited modules (with `one-lean` if it is on PATH), not their dependents,
+-   except the proofs that a rule has no instance (`OSR/Rubi/C<chapter>/NoInstance.lean`): if the
++   except the proofs that a rule has no instance (`OSR/Rubi/Chapter<n>/NoInstance.lean`): if the
+    statement of such a rule changes, that file is built too, for the proof may no longer hold.  The
+-   modules with the proofs of the variants (`<rule>_*`) of a rule whose statement changes are built
++   modules with the proofs of the variants of a rule whose statement changes are built
+    too, for a variant `{rule with ...}` changes with it.  Other modules that name such a rule are built
+    too if they are at most 10; otherwise they are only listed, for the hand-in;
+@@ -61,4 +61,7 @@ from pathlib import Path
+ sys.path.insert(0, str(Path(__file__).resolve().parent))
+ import parameters_kept
++import rule_names
++sys.path.insert(0, str(Path(__file__).resolve().parent / "names"))
++import check as check_names
+ from verify_changed import ROOT, changed_files, forbidden, git, resolve_base, run, step
+ 
+@@ -66,7 +69,7 @@ LIMIT = 500
+ FEW = 10  # modules that name a changed rule: up to this number they are built
+ IMPORT = re.compile(r"^(?:public )?(?:meta )?import (?:all )?(OSR\S*)", re.M)
+-RULE_MODULE = re.compile(r"OSR\.Rubi\.C\d+\.S\w+\.(?:Stated|Proofs|RuleLemmas)\w*")
++RULE_MODULE = re.compile(r"OSR\.Rubi\.Chapter\d+\.Section\w+\.(?:Stated|Proofs|RuleLemmas)\w*")
+ # Records about rules, which nothing else imports: checks at sample points, rules without an instance.
+-RECORDS = re.compile(r"OSR\.Rubi\.C\d+\.NoInstance|OSRTest\..*|OSR\.Generated\..*")
++RECORDS = re.compile(r"OSR\.Rubi\.Chapter\d+\.NoInstance|OSRTest\..*|OSR\.Generated\..*")
+ THEOREM_NAME = re.compile(r"^(?:@\[[^\]]*\]\s*)?(?:(?:protected|public)\s+)*(?:theorem|lemma)\s+([^\s:({\[]+)", re.M)
+ NO_INSTANCE = re.compile(r"^theorem (?:(\S+)\.)?(\w+)_no_(?:real|complex)_instance\b", re.M)
+@@ -230,7 +233,7 @@ def no_longer_proved(rows: list[str], old_rows: set[str], now: set[str], before:
+     old, out = theorems_of(old_rows), []
+     for rule, names in theorems_of(rows).items():
+-        for domain, suffix in (("ℝ", "_real"), ("ℂ", "_complex")):
+-            if (any(t in before for t in old.get(rule, ()) if t.endswith(suffix))
+-                    and not any(t in now for t in names if t.endswith(suffix))):
++        for domain, over in (("ℝ", "real"), ("ℂ", "complex")):
++            if (any(t in before for t in old.get(rule, ()) if rule_names.is_over(t, over))
++                    and not any(t in now for t in names if rule_names.is_over(t, over))):
+                 out.append((rule, domain))
+     return out
+@@ -273,7 +276,8 @@ def not_examined(ranges: list[str], rows: list[str], proved: set[str]) -> list[t
+         if row.startswith("#") or len(c) < 5 or c[1] != "added":
+             continue
+-        for domain, suffix, said in (("ℝ", "fractional_real", c[3]), ("ℂ", "fractional_complex", c[4])):
+-            if said == "not examined" and any(t in proved and t.endswith(suffix)
+-                                              for t in theorems_of.get(c[0], ())):
++        for domain, over, said in (("ℝ", "real", c[3]), ("ℂ", "complex", c[4])):
++            if said == "not examined" and any(
++                    t in proved and rule_names.is_over(t, over) and rule_names.is_for_all_exponents(t)
++                    and not rule_names.is_refutation(t) for t in theorems_of.get(c[0], ())):
+                 out.append((c[0], domain, c[2]))
+     return out
+@@ -281,5 +285,5 @@ def not_examined(ranges: list[str], rows: list[str], proved: set[str]) -> list[t
+ 
+ def variant_modules(rows: list[str], changed: set[str], proved: dict[str, set[str]]) -> set[str]:
+-    """The modules with the proofs of the variants (ids `<base>_*`) of the `changed` rules (full names).
++    """The modules with the proofs of the variants of the `changed` rules (full names).
+     A variant written as `{base with ...}` takes over what changes in its base, cuts for instance."""
+     fields = [c for c in (r.split("\t") for r in rows if not r.startswith(("#", "id\t"))) if len(c) > 5]
+@@ -287,6 +291,5 @@ def variant_modules(rows: list[str], changed: set[str], proved: dict[str, set[st
+     out = set()
+     for rule, _, _, proofs, _, names, *_ in fields:
+-        parts = rule.split("_")
+-        if (any("_".join(parts[:k]) in bases for k in range(1, len(parts)))
++        if (rule_names.variant_of(rule, bases)
+                 and proved.get(proofs, set()) & set(names.split())):
+             out.add(proofs)
+@@ -529,5 +532,5 @@ def main(argv: list[str]) -> int:
+     changed, gone = set(), set()
+     for f in before:
+-        if re.fullmatch(r"OSR/Rubi/C\d+/S\w+/Stated\w*\.lean", f) and (f in edited or not (ROOT / f).exists()):
++        if re.fullmatch(r"OSR/Rubi/Chapter\d+/Section\w+/Stated\w*\.lean", f) and (f in edited or not (ROOT / f).exists()):
+             now = (ROOT / f).read_text(encoding="utf-8") if f in edited else ""
+             old = git("show", f"{merge_base}:{f}")
+@@ -542,5 +545,5 @@ def main(argv: list[str]) -> int:
+             return 1
+     records = without_instance({module(str(p.relative_to(ROOT))): p.read_text(encoding="utf-8")
+-                                for p in (ROOT / "OSR" / "Rubi").glob("C*/NoInstance.lean")}, changed)
++                                for p in (ROOT / "OSR" / "Rubi").glob("Chapter*/NoInstance.lean")}, changed)
+     for m, names in sorted(records.items()):
+         print(f"{m} proves that rules have no instance whose statements change; it is built too: {', '.join(names)}")
+@@ -563,4 +566,10 @@ def main(argv: list[str]) -> int:
+         return 1
+ 
++    step("names")
++    named = [f for f in files if check_names.ours(f) and (ROOT / f).exists()]
++    if not check_names.check_text(named):
++        print("FAILED: names (CONTRIBUTING.md, \"Names\")")
++        return 1
++
+     variants = variant_modules(rows, changed, proved) - {module(f) for f in lean}
+     build = list(dict.fromkeys([*map(module, lean), *sorted(records), *sorted(variants),
+@@ -580,4 +589,10 @@ def main(argv: list[str]) -> int:
+         return 1
+ 
++    if named := [f for f in named if module(f) in build]:
++        step("names of the compiled declarations")
++        if not check_names.lean_check(named):
++            print("FAILED: names (CONTRIBUTING.md, \"Names\")")
++            return 1
++
+     if anew := rows_to_check(rows, old_rows, proved, set(build)):
+         step(f"the export's checks of {len(anew)} rules")
+diff --git a/scripts/export_parts.py b/scripts/export_parts.py
+index 00f11d85..d8f03b95 100644
+--- a/scripts/export_parts.py
++++ b/scripts/export_parts.py
+@@ -49,4 +49,5 @@ from pathlib import Path
+ 
+ import aggregate
++import rule_names
+ 
+ ROOT = Path(__file__).resolve().parent.parent
+@@ -208,7 +209,6 @@ class Section:
+ # `offCutThinName`, `noCommonDomainName`, `heads`).
+ def candidate_names(rule: str) -> list[str]:
+-    return [f"{rule}_{kind}{refuted}{domain}" for refuted in ("", "counterexample_")
+-            for kind in ("", "fractional_", "v2_", "v2fractional_") for domain in ("real", "complex")] + [
+-        f"{rule}_offCutThin_real", f"{rule}_no_common_real_domain", f"{rule}.heads"]
++    return rule_names.proof_names(rule) + [
++        f"{rule}_branch_cuts_thin_real", f"{rule}_no_common_real_domain", f"{rule}.heads"]
+ 
+ 
+diff --git a/scripts/extra_conditions.py b/scripts/extra_conditions.py
+index ac4628fe..bc34de24 100644
+--- a/scripts/extra_conditions.py
++++ b/scripts/extra_conditions.py
+@@ -21,4 +21,6 @@ import json
+ import re
+ 
++import rule_names
++
+ LEFT_OUT = {"away_from_zeros", "off_cut_real", "off_cut_real_thin", "off_cut_complex"}
+ RELATIONS = {"neq": "≠", "eq": "=", "gt": ">", "geq": "≥", "lt": "<", "leq": "≤",
+@@ -48,10 +50,10 @@ def is_zero(x: dict) -> bool:
+ 
+ def base_of(rule: dict, by_id: dict[str, dict]) -> dict | None:
+-    """The record that `rule` strengthens: the longest prefix of its id that is not itself
+-    strengthened and is for the same rule."""
+-    parts = rule["id"].split("_")
+-    for n in range(len(parts) - 1, 0, -1):
+-        b = by_id.get("_".join(parts[:n]))
+-        if b and b.get("legacy_id") == rule.get("legacy_id") and not is_strengthened(b):
++    """The record that `rule` strengthens: the rule that it is a variant of, or that one's, if it is
++    itself strengthened."""
++    name = rule["id"]
++    while name := rule_names.variant_of(name, by_id):
++        b = by_id[name]
++        if b.get("legacy_id") == rule.get("legacy_id") and not is_strengthened(b):
+             return b
+     return None
+diff --git a/scripts/lemma_index.py b/scripts/lemma_index.py
+index 51d1ea27..3d27909f 100644
+--- a/scripts/lemma_index.py
++++ b/scripts/lemma_index.py
+@@ -41,5 +41,5 @@ def page() -> tuple[str, list[str]]:
+     toolkit = sorted((ROOT / "OSR/Toolkit").glob("*.lean"))
+     checks = sorted((ROOT / "OSRTest/Witnesses").glob("*.lean"))
+-    sections = [p for p in sorted((ROOT / "OSR/Rubi").glob("C*/S*/**/*.lean"))
++    sections = [p for p in sorted((ROOT / "OSR/Rubi").glob("Chapter*/Section*/**/*.lean"))
+                 if "Lemmas" in p.relative_to(ROOT / "OSR/Rubi").as_posix()]
+     out = ["# Shared lemmas", "",
+diff --git a/scripts/parameters_kept.py b/scripts/parameters_kept.py
+index 849ce6a3..90e0b073 100644
+--- a/scripts/parameters_kept.py
++++ b/scripts/parameters_kept.py
+@@ -27,4 +27,7 @@ from fractions import Fraction
+ from pathlib import Path
+ 
++sys.path.insert(0, str(Path(__file__).resolve().parent))
++import rule_names  # noqa: E402
++
+ ROOT = Path(__file__).resolve().parent.parent
+ FEW = 20
+@@ -232,7 +235,6 @@ def rules(texts: list[str]) -> dict[str, dict]:
+ 
+ def family(rule: str) -> str:
+-    """The rule without the suffix of a variant."""
+-    m = re.match(r".*?_r\d+(?!\d)", rule)
+-    return m[0] if m else rule
++    """What the rule shares with its variants: its number."""
++    return rule_names.rule_number(rule)
+ 
+ 
+diff --git a/scripts/state_rubi_rules.py b/scripts/state_rubi_rules.py
+index 7b16c4c0..db052f0f 100644
+--- a/scripts/state_rubi_rules.py
++++ b/scripts/state_rubi_rules.py
+@@ -6,10 +6,11 @@ and an export directory written by `just export` (to know which rules already
+ have a record). A rule it can state is added, unproved, to its section:
+ 
+-* its declaration, `rule<n>` (`listRule<n>` for a rule only the converted list
+-  has), in a new module `OSR/Rubi/C<chapter>/S<section>/Stated.lean`, or
+-  `Stated2.lean` and so on where the section has one already (namespace
+-  `OSR.Rubi.S<section>`; `S<section>List` for a list section whose number the
+-  release uses for another section); a rule with core v2 constructs is followed
+-  by `<rule>.heads`;
++* its declaration, `OSR.Rubi.rubi<section>Rule<n>` (`Version4_16Rule<n>` for a rule
++  only the converted list has), in a new module
++  `OSR/Rubi/Chapter<n>/Section<n>/StatedRules<first>To<last>.lean`
++  (`Section<n>Version4_16` for a list section whose number the release uses for
++  another section); a rule with core v2 constructs is followed by `<rule>.heads`.
++  Append to the name what the integrand is and what the rule does, in the
++  declaration, its id, and its rows alike (CONTRIBUTING.md, Names);
+ * a new, empty proofs module for every 25 of the section's new rules;
+ * a row in `data/layout-v2.tsv`, which is how the exporter finds it, and
+@@ -68,4 +69,5 @@ sys.path.insert(0, str(ROOT / "scripts"))
+ import rubi_readings
+ import rubi_shapes  # noqa: E402
++import rule_names  # noqa: E402
+ import extra_conditions  # noqa: E402
+ import implied  # noqa: E402
+@@ -76,5 +78,4 @@ RELEASE = "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4"
+ GENERATOR = "scripts/state_rubi_rules.py"
+ # The statement families of OSRExport/Discovery.lean, as theorem name infixes.
+-STATEMENTS = ("", "fractional_", "v2_", "v2fractional_")
+ LAYOUT = ROOT / "data" / "layout-v2.tsv"
+ NOT_MIGRATED = ROOT / "data" / "not-migrated.tsv"
+@@ -4050,16 +4051,15 @@ def plan_names(rows: list[Row], dup_numbers: set[str], taken_ids: set[str], layo
+     for r in rows:
+         kind, path, n = r.name_loc
+-        digits = section_digits(path)
++        number = si.split_section(path)[0]
++        r.id = "integration." + rule_names.rule_name(number, n, kind == "r")
+         if kind == "r":
+-            r.id = f"integration.release4173_{digits}_r{n}"
+             r.legacy = f"rubi@{RELEASE}:{path}.m:{n}"
+             r.description = f"Rubi 4.17.3.0 {si.split_section(path)[0]} #{n}"
+         else:
+-            r.id = f"integration.rubi_{digits}_r{n}"
+             r.legacy = f"rubi:{path}:{n}"
+             r.description = f"RUBI {si.split_section(path)[0]} #{n}"
+         if r.id in taken_ids:
+             # another section (of the other numbering) has the same number
+-            r.id = r.id.replace(f"_{digits}_r", f"_{digits}_{module_suffix(path)}_r")
++            r.id += "Of" + module_suffix(path).capitalize()
+         if r.id in taken_ids:
+             raise SystemExit(f"duplicate id {r.id} for {path}:{n}")
+@@ -4068,9 +4068,10 @@ def plan_names(rows: list[Row], dup_numbers: set[str], taken_ids: set[str], layo
+         hkind, hpath, hn = r.home
+         r.section = si.split_section(hpath)[0]
+-        r.ns = "S" + section_digits(hpath) + ("List" if r.home_old and r.section in dup_numbers else "")
+-        r.module = f"OSR.Rubi.C{r.section.split('.')[0]}.{r.ns}"
+-        r.decl = ("rule" if hkind == "r" else "listRule") + str(hn)
+-        if r.id not in stated and f"OSR.Rubi.{r.ns}.{r.decl}" in decls:
+-            raise SystemExit(f"{r.id}: OSR.Rubi.{r.ns}.{r.decl} is already in {LAYOUT.name}")
++        r.ns = rule_names.section_module(r.section, r.home_old and r.section in dup_numbers)
++        r.module = f"OSR.Rubi.Chapter{int(r.section.split('.')[0]):02}.{r.ns}"
++        r.number = hn
++        r.decl = r.id.removeprefix("integration.")
++        if r.id not in stated and f"OSR.Rubi.{r.decl}" in decls:
++            raise SystemExit(f"{r.id}: OSR.Rubi.{r.decl} is already in {LAYOUT.name}")
+ 
+ 
+@@ -4131,7 +4132,7 @@ Rules as RUBI states them (docs/integration.md, Encoding; docs/fork-changes.md,
+ rules).  Their proofs and counterexamples are found by name in this section's `Proofs` modules. -/
+ 
+-namespace OSR.Rubi.{ns}
++namespace OSR.Rubi
+ 
+-end OSR.Rubi.{ns}
++end OSR.Rubi
+ """
+ 
+@@ -4149,7 +4150,7 @@ noncomputable section
+ /-! # Rubi section {section}: proofs (core v2 layout, docs/core-v2.md) -/
+ 
+-namespace OSR.Rubi.{ns}
++namespace OSR.Rubi
+ 
+-end OSR.Rubi.{ns}
++end OSR.Rubi
+ """
+ UNIT = 25  # rules per proofs module, the unit of work
+@@ -4203,10 +4204,10 @@ def render_rule(r: Row, d: dict) -> str:
+ 
+ 
+-def stated_text(title: str, ns: str, items: list) -> str:
++def stated_text(title: str, items: list) -> str:
+     """A new stated module."""
+-    text = STATED_HEADER.format(ns=ns, title=title)
++    text = STATED_HEADER.format(title=title)
+     imports = "".join(f"public import {m}\n" for m in sorted({m for _, d in items for m in rule_imports(d)}))
+     text = text.replace("module\n\n", f"module\n\n{imports}\n", 1)
+-    end = f"\nend OSR.Rubi.{ns}\n"
++    end = "\nend OSR.Rubi\n"
+     body = "\n".join(render_rule(r, d) for r, d in items)
+     return (text[:-len(end)] + "\nsection\n\nopen OSR OSR.Calculus OSR.Rubi.Stated.Common\n\n"
+@@ -4214,20 +4215,24 @@ def stated_text(title: str, ns: str, items: list) -> str:
+ 
+ 
+-def new_units(module: str, rows: list[list[str]], n: int) -> list[str]:
+-    """Names of new proofs modules for n rules, after the section's existing ones (which other
++def file_name(prefix: str, rules: list[Row], taken: set[str]) -> str:
++    """The name of a new file for `rules`, such as `ProofsRules012To036`, and not one that is `taken`."""
++    a, b = min(r.number for r in rules), max(r.number for r in rules)
++    name = f"{prefix}Rule{a:03}" if a == b else f"{prefix}Rules{a:03}To{b:03}"
++    return next(n for n in (name, *(f"{name}Part{k}" for k in range(2, 100))) if n not in taken)
++
++
++def new_units(module: str, rows: list[list[str]], rules: list[Row]) -> list[str]:
++    """Names of new proofs modules for the rules, next to the section's existing ones (which other
+     work is using, and which new rules must not make Lean rebuild)."""
+-    have = {c[3].rsplit(".", 1)[1] for c in rows if c[3].startswith(module + ".")}
+-    count = -(-n // UNIT)
+-    if not have and count == 1:
+-        return [f"{module}.Proofs"]
+-    top = max((int(m.group(1) or 1) for u in have if (m := re.match(r"Proofs(\d*)", u))), default=0)
+-    return [f"{module}.Proofs{top + 1 + i}" for i in range(count)]
++    have, out = {c[3].rsplit(".", 1)[1] for c in rows if c[3].startswith(module + ".")}, []
++    for k in range(0, len(rules), UNIT):
++        out.append(file_name("Proofs", rules[k:k + UNIT], have))
++        have.add(out[-1])
++    return [f"{module}.{name}" for name in out]
+ 
+ 
+ def layout_row(r: Row, stated: str, proofs: str) -> list[str]:
+-    decl = f"OSR.Rubi.{r.ns}.{r.decl}"
+-    names = [f"{decl}_{k}{c}{dom}" for c in ("", "counterexample_") for k in STATEMENTS
+-             for dom in ("real", "complex")]
+-    return [r.id, r.section, stated, proofs, decl, " ".join(names)]
++    decl = f"OSR.Rubi.{r.decl}"
++    return [r.id, r.section, stated, proofs, decl, " ".join(rule_names.layout_names(decl))]
+ 
+ 
+@@ -4644,5 +4649,5 @@ def ranged_files(files: dict, layout: list[list[str]]) -> None:
+             raise ValueError(f"{RANGES_PATH.name}: no such rule: {i}")
+         path, text, old = stated_rule(rows[i])
+-        main = text if "legacyId" in text else stated_rule(rows[i.removesuffix("_nondegenerate")])[1]
++        main = text if "legacyId" in text else stated_rule(rows[i.removesuffix("Nondegenerate")])[1]
+         legacy = legacy_id(rows[i], main)
+         where, n = legacy.split(":", 1)[1].rsplit(":", 1)
+@@ -4816,5 +4821,5 @@ LEFT_OUT = {"excluded": "excluded", "off_cut_real": "offCutReal", "off_cut_compl
+ def stated_left_out(texts) -> dict[str, dict[str, str]]:
+     """legacy id -> the fields of `LEFT_OUT` in the statement of the rule, from the texts of the
+-    `Stated` modules. Variants (`<rule id>_<suffix>`) choose their own and are not included."""
++    `Stated` modules. Variants choose their own and are not included."""
+     found = collections.defaultdict(dict)
+     for text in texts:
+@@ -4828,5 +4833,5 @@ def stated_left_out(texts) -> dict[str, dict[str, str]]:
+                 found[head[2]][head[1]] = {f: " ".join(m[1].split()) for f, m in fields.items() if m}
+     return {legacy: fields for legacy, ids in found.items() for i, fields in ids.items()
+-            if not any(i.startswith(other + "_") for other in ids)}
++            if not rule_names.variant_of(i, ids)}
+ 
+ 
+@@ -4862,8 +4867,8 @@ def check_left_out() -> list[str]:
+ 
+ def variants_without_row(layout_ids) -> list[str]:
+-    """The variants (`<rule id>_<suffix>`) of a rule with a real row in data/no-instance.tsv that
++    """The variants of a rule with a real row in data/no-instance.tsv that
+     have no such row themselves: the status page would call them unproved over ℝ."""
+     return sorted(i for i in layout_ids if i not in REAL_EMPTY
+-                  and any(i.startswith(base + "_") for base in REAL_EMPTY))
++                  and rule_names.variant_of(i, REAL_EMPTY))
+ 
+ 
+@@ -4928,11 +4933,11 @@ def render_all(stated, unsupported, layout: list[list[str]]) -> dict:
+         base = module.replace(".", "/")
+         # A new stated module: adding rules to an existing one would rebuild the section's proofs.
+-        name = next(f"Stated{k}" for k in ["", *range(2, 100)] if not (ROOT / base / f"Stated{k}.lean").exists())
+-        files[ROOT / base / f"{name}.lean"] = stated_text(r0.home[1].rsplit("/", 1)[-1], r0.ns, items)
++        name = file_name("Stated", [r for r, _ in items], {p.stem for p in (ROOT / base).glob("Stated*.lean")})
++        files[ROOT / base / f"{name}.lean"] = stated_text(r0.home[1].rsplit("/", 1)[-1], items)
+         mine = [i for i, c in enumerate(rows) if c[3].startswith(f"{module}.")]
+-        units = new_units(module, rows, len(items))
++        units = new_units(module, rows, [r for r, _ in items])
+         for u in units:
+             files[ROOT / (u.replace(".", "/") + ".lean")] = PROOFS_HEADER.format(
+-                stated=f"{module}.{name}", section=r0.section, ns=r0.ns)
++                stated=f"{module}.{name}", section=r0.section)
+         # A new rule goes after the section's rows.
+         at = mine[-1] + 1 if mine else len(rows)
+diff --git a/scripts/test_export_parts.py b/scripts/test_export_parts.py
+index e08c2db7..884ab07d 100644
+--- a/scripts/test_export_parts.py
++++ b/scripts/test_export_parts.py
+@@ -306,7 +306,8 @@ def main(argv: list[str]) -> int:
+ 
+     proofs = "OSR/Rubi/Chapter06/Section06_01_10/ProofsRules001To002OfLinearPowerInUnevaluated.lean"
++    two = "rubi06_01_10Rule002LinearPowerTimesPowerOfLinearInCoshUnevaluated"
+     six = "OSR.Rubi.Chapter06.Section06_01_10.StatedRules001To002"
+     # It also imports a module of Mathlib that nothing else imports.
+-    edit(proofs, "antiderivRecHoldsF_self (by decide)", "id (antiderivRecHoldsF_self (by decide))")
++    edit(proofs, "reductionHoldsForAllExponents_self (by decide)", "id (reductionHoldsForAllExponents_self (by decide))")
+     edit(proofs, "\npublic import ", "\npublic import Mathlib.Combinatorics.Pigeonhole\npublic import ")
+     build()
+@@ -325,9 +326,9 @@ def main(argv: list[str]) -> int:
+     compare("a note changed", {f"status/{four}"})
+ 
+-    edit(proofs, "theorem rule2_fractional_complex : rule2.HoldsForAllExponents .complex :=\n  antiderivRecHoldsF_self (by decide)\n", "")
++    edit(proofs, f"theorem {two}_holds_complex : {two}.HoldsForAllExponents .complex :=\n  reductionHoldsForAllExponents_self (by decide)\n", "")
+     build()
+     compare("a theorem removed", {f"status/{six}"})
+ 
+-    # `antiderivRecHoldsF_self` is used by the proofs of four of the sections, and imported by most.
++    # `reductionHoldsForAllExponents_self` is used by the proofs of four of the sections, and imported by most.
+     edit("OSR/Toolkit/SubstitutionRule.lean", "  · obtain rfl : i = (n, F) := by simpa using hi\n    exact hF\n",
+          "  · obtain rfl : i = (n, F) := by simpa using hi\n    exact id hF\n")
+@@ -341,11 +342,11 @@ def main(argv: list[str]) -> int:
+     notes.write_text(good, encoding="utf-8")
+ 
+-    wrong = "OSR.Rubi.Section01_03_03." + next(r[4] for r in export_parts.table_rows(COPY / "data/layout-v2.tsv")
+-                                      if r[2] == "OSR.Rubi.Chapter01.Section01_03_03.StatedRules022To023").split(".")[-1] + "_v2fractional_real"
+-    moved = f"\ntheorem _root_.{wrong} : True := trivial\n\nend\n\nend OSR.Rubi.Section06_01_10"
+-    edit(proofs, "\nend\n\nend OSR.Rubi.Section06_01_10", moved)
++    wrong = next(r[4] for r in export_parts.table_rows(COPY / "data/layout-v2.tsv")
++                                      if r[2] == "OSR.Rubi.Chapter01.Section01_03_03.StatedRules022To023") + "_holds_real"
++    moved = f"\ntheorem _root_.{wrong} : True := trivial\n\nend\n\nend OSR.Rubi"
++    edit(proofs, "\nend\n\nend OSR.Rubi", moved)
+     build()
+     refuse("a proof in another section's module", f"{wrong} is declared in OSR.Rubi.Chapter06.Section06_01_10.ProofsRules001To002OfLinearPowerInUnevaluated")
+-    edit(proofs, moved, "\nend\n\nend OSR.Rubi.Section06_01_10")
++    edit(proofs, moved, "\nend\n\nend OSR.Rubi")
+     build()
+ 
+@@ -358,6 +359,6 @@ def main(argv: list[str]) -> int:
+         "theorem ExportTest.second : True := id ExportTest.first\n", encoding="utf-8")
+     edit(proofs, "\npublic import ", "\npublic import OSR.Toolkit.ExportTestSecond\npublic import ")
+-    edit(proofs, "id (antiderivRecHoldsF_self (by decide))",
+-         "(fun _ : True => antiderivRecHoldsF_self (by decide)) ExportTest.second")
++    edit(proofs, "id (reductionHoldsForAllExponents_self (by decide))",
++         "(fun _ : True => reductionHoldsForAllExponents_self (by decide)) ExportTest.second")
+     build()
+     compare("a proof uses two new lemmas", {f"status/{six}"})
+diff --git a/scripts/work/claims.py b/scripts/work/claims.py
+index af96bdd3..29d20dc2 100644
+--- a/scripts/work/claims.py
++++ b/scripts/work/claims.py
+@@ -63,5 +63,5 @@ COLUMNS_LAYOUT = layout_mod.COLUMNS
+ LIMIT_NEW, LIMIT = 1, 3
+ OPEN_PR_DAYS, IDLE_DAYS = 3, 14
+-UNIT_RE = re.compile(r"\b(?:OSR[./]Rubi[./])?(C\d+[./]S[0-9A-Za-z_]+[./]Proofs(?:\d+(?:_\d+)?)?)(?:\.lean)?\b")
++UNIT_RE = re.compile(r"\b(?:OSR[./]Rubi[./])?(Chapter\d+[./]Section[0-9A-Za-z_]+[./]Proofs[0-9A-Za-z_]*)(?:\.lean)?\b")
+ HEADER = """\
+ # Claims of units of work (proofs modules of the core v2 layout), one per line, tab-separated.
+@@ -207,10 +207,10 @@ def cmd_sync(args) -> int:
+ 
+ 
+-LEMMA_NEW = re.compile(r"OSR/Rubi/C\d+/S[0-9A-Za-z_]+/Lemmas/[A-Z][A-Za-z0-9]*\.lean")
++LEMMA_NEW = re.compile(r"OSR/Rubi/Chapter\d+/Section[0-9A-Za-z_]+/Lemmas/[A-Z][A-Za-z0-9]*\.lean")
+ TOOLKIT_NEW = re.compile(r"OSR/Toolkit/[A-Z][A-Za-z0-9]*\.lean")
+ 
+ 
+ LAYOUT_PATH, NOTES_PATH = "data/layout-v2.tsv", "data/rule-notes.tsv"
+-VARIANT_SUFFIX = re.compile(r"(?:_[a-z][a-z0-9]*)*_(?:nondegenerate|corrected)")
++VARIANT_SUFFIX = re.compile(r"(?:[A-Z][A-Za-z0-9]*)?(?:Nondegenerate|Corrected)")
+ 
+ 
+diff --git a/scripts/work/layout.py b/scripts/work/layout.py
+index 32b389e2..bb1ee15f 100644
+--- a/scripts/work/layout.py
++++ b/scripts/work/layout.py
+@@ -23,7 +23,11 @@ from __future__ import annotations
+ 
+ import csv
++import sys
+ from dataclasses import dataclass
+ from pathlib import Path
+ 
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++import rule_names  # noqa: E402
++
+ ROOT = Path(__file__).resolve().parents[2]
+ LAYOUT = ROOT / "data" / "layout-v2.tsv"
+@@ -88,23 +92,19 @@ def write(path: Path, placements: list[Placement], comment: str = "") -> None:
+ 
+ def section_ident(sec: dict) -> str:
+-    """`S1_1_1_2`; a section in Rubi 4.16.1 numbering whose number the release
+-    reuses gets the suffix `List`, as its stated module does today."""
+-    return "S" + sec["num"].replace(".", "_") + ("List" if sec.get("old") else "")
++    """`Section01_01_01_02`; a section in Rubi 4.16.1 numbering whose number the release
++    reuses gets the suffix `Version4_16`."""
++    return rule_names.section_module(sec["num"], bool(sec.get("old")))
+ 
+ 
+ def theorem_names(decl: str) -> tuple[str, ...]:
+-    return tuple(f"{decl}_{kind}{d}" for kind in ("", "fractional_", "v2_", "counterexample_")
+-                 for d in ("real", "complex"))
++    return tuple(rule_names.layout_names(decl))
+ 
+ 
+ def row_ids(row: dict, sec: dict) -> list[str]:
+-    """The interchange ids of a status row: its records', or the id core v2 will give it."""
++    """The interchange ids of a status row: its records', or the start of the id it will get."""
+     ids = sorted({"integration." + r["id"] for r in row.get("recs", [])})
+     if ids:
+         return ids
+-    digits = sec["num"].replace(".", "_")
+-    if row.get("k", "r") == "r":
+-        return [f"integration.release4173_{digits}_r{row['n']}"]
+-    return [f"integration.rubi_{digits}_r{row['n']}"]
++    return ["integration." + rule_names.rule_name(sec["num"], row["n"], row.get("k", "r") == "r")]
+ 
+ 
+@@ -119,17 +119,11 @@ def derive(status: dict) -> dict[str, Placement]:
+         sec = secs[s]
+         ident = section_ident(sec)
+-        base = f"OSR.Rubi.C{sec['ch']}.{ident}"
++        base = f"OSR.Rubi.Chapter{int(sec['ch']):02}.{ident}"
+         rows.sort(key=lambda r: (KIND_ORDER[r.get("k", "r")], r["n"]))
+         split = len(rows) > CHUNK
+         for i, row in enumerate(rows):
+             module = f"{base}.Proofs{i // CHUNK + 1}" if split else f"{base}.Proofs"
+-            stem = "rule" if row.get("k", "r") == "r" else "listRule"
+-            decl = f"OSR.Rubi.{ident}.{stem}{row['n']}"
+             for rid in row_ids(row, sec):
+-                variant = ""
+-                for q, name in (("_nondegenerate", "_nondegenerate"), ("_corrected", "_corrected")):
+-                    if q in rid:
+-                        variant = name
+-                d = decl + variant
++                d = "OSR.Rubi." + rid.removeprefix("integration.")
+                 out.setdefault(rid, Placement(rid, sec["num"], f"{base}.Stated", module, d,
+                                               theorem_names(d), provisional=True))
+diff --git a/scripts/work/scratch.py b/scripts/work/scratch.py
+index 814e7989..0843c09a 100644
+--- a/scripts/work/scratch.py
++++ b/scripts/work/scratch.py
+@@ -11,6 +11,6 @@ theorem into the unit's module and run the final check once.
+ 
+ RULE is an interchange id (`integration.` may be left out) or a rule
+-declaration (`OSR.Rubi.rubi01_01_01_02Rule005TwoLinearPowersRewriting`, or `S1_1_1_2.rule5`). The file goes to
+-`.scratch/<declaration>_<domain>.lean` (ignored by git). Its imports are those
++declaration (`OSR.Rubi.rubi01_01_01_02Rule005TwoLinearPowersRewriting`, or without `OSR.Rubi.`). The file goes to
++`.scratch/<theorem>.lean` (ignored by git). Its imports are those
+ of the unit's module when that file exists, else the section's `Stated` and
+ `Lemmas` modules. A rule with core v2 heads takes the v2 forms (`v1` and
+@@ -31,4 +31,5 @@ from pathlib import Path
+ sys.path.insert(0, str(Path(__file__).resolve().parent))
+ import layout as layout_mod  # noqa: E402
++import rule_names  # noqa: E402
+ 
+ ROOT = layout_mod.ROOT
+@@ -43,5 +44,4 @@ STATEMENT = {
+     "v2fractional": "CalculusRule.HoldsForAllExponentsWithHeads {decl}.heads {decl} .{domain}",
+ }
+-SUFFIX = {"v1": "", "fractional": "fractional_", "v2": "v2_", "v2fractional": "v2fractional_"}
+ 
+ V2_FORM = {"v1": "v2", "fractional": "v2fractional"}
+@@ -93,5 +93,5 @@ def imports_for(p) -> list[str]:
+ def render(p, domain: str, form: str) -> tuple[str, str]:
+     namespace, short = p.rule_declaration.rsplit(".", 1)
+-    name = f"{short}_{SUFFIX[form]}{domain}"
++    name = rule_names.proof_name(short, domain, all_exponents=form in ("fractional", "v2fractional"))
+     statement = STATEMENT[form].format(decl=short, domain=domain)
+     header = "\n".join(f"public import {m}" for m in imports_for(p))
+diff --git a/scripts/work/test_left_out.py b/scripts/work/test_left_out.py
+index 29cba3bb..17981b86 100644
+--- a/scripts/work/test_left_out.py
++++ b/scripts/work/test_left_out.py
+@@ -21,6 +21,6 @@ def rule1 : CalculusRule where
+ def rule1.heads : List OSR.HeadSemantics := []
+ 
+-def rule1_more : CalculusRule where
+-  id := "integration.r1_more"; legacyId := some "rubi:s:1"
++def rule1More : CalculusRule where
++  id := "integration.r1More"; legacyId := some "rubi:s:1"
+   conditions := []
+   priority := 2
+diff --git a/scripts/work/work_lists.py b/scripts/work/work_lists.py
+index ea2bcf05..808d385c 100644
+--- a/scripts/work/work_lists.py
++++ b/scripts/work/work_lists.py
+@@ -41,4 +41,5 @@ import claims as claims_mod  # noqa: E402
+ import fullform as ff  # noqa: E402
+ import layout as layout_mod  # noqa: E402
++import rule_names  # noqa: E402
+ import scratch as scratch_mod  # noqa: E402
+ 
+@@ -103,5 +104,5 @@ def similarity(a: collections.Counter, b: collections.Counter) -> float:
+ 
+ def exponent_signal(rule: Rule, heads: bool = False) -> str:
+-    plain, full = ("a `_v2_` proof", "with a `_v2fractional_` proof") if heads \
++    plain, full = ("a proof for integer exponents, with the rule's heads", "with a proof for all exponents and the rule's heads") if heads \
+         else ("a v1 proof", "under fractional_powers/1")
+     pattern, conds, _ = rule.tree
+@@ -195,6 +196,5 @@ def build(status: dict, placements: dict, claims: dict[str, claims_mod.Claim]) -
+             "declaration": place.rule_declaration,
+             "theorems": [t for t in place.theorems
+-                         if any(t.endswith({"R": "_real", "C": "_complex"}[d]) for d in open_domains)
+-                         and (not heads or "_v2" in t)],
++                         if any(rule_names.is_over(t, {"R": "real", "C": "complex"}[d]) for d in open_domains)],
+             "status": {"R": LABELS.get(row["R"], row["R"]), "C": LABELS.get(row["C"], row["C"])},
+             "open": open_domains,
+@@ -254,7 +254,6 @@ def md_rule(i: dict) -> str:
+     lines.append(f"- Open: {', '.join({'R': 'ℝ', 'C': 'ℂ'}[d] for d in i['open'])}; "
+                  f"ℝ {i['status']['R']}, ℂ {i['status']['C']}. Task: {i['task']}.")
+-    v2 = any("_v2" in t for t in i["theorems"][:2])
+     lines.append(f"- Theorems to add: {', '.join('`' + t.rsplit('.', 1)[-1] + '`' for t in i['theorems'][:2])}"
+-                 f" (or {'`_v2fractional_`' if v2 else '`_fractional_`'}, `_counterexample_` forms; "
++                 " (or `_integer_exponents`, `_not_holds_` forms; "
+                  "CONTRIBUTING.md, Names).")
+     if i["exponents"]:
+diff --git x
+--- a/scripts/work/test_work.py
++++ b/scripts/work/test_work.py
+@@ -20,4 +20,5 @@
+ import rubi_readings  # noqa: E402
+ import scratch  # noqa: E402
++import rule_names  # noqa: E402
+ import state_rubi_rules  # noqa: E402
+ import statement_content  # noqa: E402
+@@ -40,5 +41,5 @@
+     def extra(self, base: list, variant: list, marker: str = "strengthened: x") -> str:
+         rules = [{"id": "r1", "legacy_id": "l", "conditions": base, "findings": []},
+-                 {"id": "r1_more", "legacy_id": "l", "conditions": variant, "findings": [marker]}]
++                 {"id": "r1More", "legacy_id": "l", "conditions": variant, "findings": [marker]}]
+         return extra_conditions.extra_text(rules[1], {r["id"]: r for r in rules}, "R")
+ 
+@@ -127,5 +128,5 @@
+         self.assertIn(rubi_readings.key(legacy), rubi_readings.ANY_ROOT)
+         where, n = legacy.split(":", 1)[1].rsplit(":", 1)
+-        return state_rubi_rules.translate_rule(rules[(where, int(n))][1:], legacy, f"integration.rubi_1_1_3_1_r{n}")["conditions"]
++        return state_rubi_rules.translate_rule(rules[(where, int(n))][1:], legacy, f"integration.rubi01_01_03_01Rule{int(n) - 41:03}OneOverQuarticBinomialExpansion")["conditions"]
+ 
+     def test_the_square_of_the_quotient_is_a_condition_and_its_sign_is_none(self):
+@@ -146,5 +147,5 @@
+         """`Fx` stands for any factor of the integrand, so it must not be a constant."""
+         legacy = "rubi:1 Algebraic functions/1.4 Miscellaneous/1.4.1 Algebraic function simplification:87"
+-        rule = self.translate(legacy, "integration.rubi_1_4_1_r87")
++        rule = self.translate(legacy, "integration.rubi01_04_01Rule031PowerOfXPowerSumTimesFunctionRewriting")
+         self.assertIn(("fn", "Fx", [("var", "x")]), rule["body"])
+         self.assertNotIn("Fx", rule["independent"])
+@@ -152,5 +153,5 @@
+     def test_piecewise_linear_is_a_condition_for_each_function(self):
+         legacy = "rubi:9 Miscellaneous/9.2 Piecewise linear functions:12"
+-        tests = [c for c in self.translate(legacy, "integration.rubi_9_2_piec_r12")["conditions"]
++        tests = [c for c in self.translate(legacy, "integration.rubi09_02Rule012TwoFunctionPowersReduction")["conditions"]
+                  if c[0] == "pred" and c[1] == "osr1#piecewiseLinear"]
+         self.assertEqual([len(c[3]) for c in tests], [1, 1])
+@@ -158,5 +159,5 @@
+     def test_the_cut_of_a_logarithm_with_a_constant_factor(self):
+         legacy = "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n:34"
+-        rule = self.translate(legacy, "integration.rubi_1_1_1_2_r34")
++        rule = self.translate(legacy, "integration.rubi01_01_01_02Rule035OneOverProductOfLinearAndCubeRootOfLinearSubstitution")
+         factor = ("fn", "k", [("var", "a"), ("var", "b")])
+         self.assertEqual([(c[1], c[2]) for c in rule["off_cut_complex"]], [("mul", factor)])
+@@ -252,6 +253,6 @@
+         thin = {"conditions": [{"cd": "osr1", "name": "off_cut_real_thin"}]}
+         self.assertEqual(status_inventory.on_part_of_domain(thin, "p"), "p")
+-        part, variant = {"id": "r1", "R": "pd"}, {"id": "r1_nondegenerate", "R": "p"}
+-        extra = {("r1_nondegenerate", "R"): "a ≠ 0"}
++        part, variant = {"id": "r1", "R": "pd"}, {"id": "r1Nondegenerate", "R": "p"}
++        extra = {("r1Nondegenerate", "R"): "a ≠ 0"}
+         self.assertTrue(status_inventory.variant_only([part, variant], extra, "R"))
+         self.assertFalse(status_inventory.variant_only([part, variant], {}, "R"))
+@@ -270,7 +271,7 @@
+     def test_not_examined_and_proved_stops_check_mine(self):
+         ranges = ["# id", "r1\tadded\tNeQ[a, 0]\thas no value\tnot examined\tx", "r1\t*\t-\t-\tsufficient\t"]
+-        rows = ["r1\t1.1\tM\tP\tr1\tr1_fractional_real r1_v2fractional_complex r1_counterexample_complex"]
+-        self.assertEqual(check_mine.not_examined(ranges, rows, {"r1_fractional_real", "r1_counterexample_complex"}), [])
+-        self.assertEqual(check_mine.not_examined(ranges, rows, {"r1_v2fractional_complex"}),
++        rows = ["r1\t1.1\tM\tP\tr1\tr1_holds_real r1_holds_complex r1_not_holds_complex"]
++        self.assertEqual(check_mine.not_examined(ranges, rows, {"r1_holds_real", "r1_not_holds_complex", "r1_holds_complex_integer_exponents"}), [])
++        self.assertEqual(check_mine.not_examined(ranges, rows, {"r1_holds_complex"}),
+                          [("r1", "ℂ", "NeQ[a, 0]")])
+ 
+@@ -298,10 +299,10 @@
+         self.assertTrue(placements)
+         for p in placements.values():
+-            self.assertTrue(p.proofs_module.startswith("OSR.Rubi.C"))
++            self.assertTrue(p.proofs_module.startswith("OSR.Rubi.Chapter"))
+             self.assertTrue(p.path.endswith(".lean"))
+             self.assertTrue(all(t.startswith(p.rule_declaration + "_") for t in p.theorems))
+         modules = {}
+         for p in placements.values():
+-            base = p.rule_declaration.removesuffix("_nondegenerate").removesuffix("_corrected")
++            base = rule_names.rule_number(p.rule_declaration)
+             modules.setdefault(p.proofs_module, set()).add(base)
+         # 25 rules per module; a rule with several records counts once
+@@ -319,9 +320,9 @@
+ 
+ class Claims(unittest.TestCase):
+-    unit = "C1.S1_1_1_2.Proofs2"
++    unit = "Chapter01.Section01_01_01_02.ProofsRules030To051"
+ 
+     def test_first_come(self):
+         out, actions = claims.sync({}, [issue(2, "bob", f"Claim {self.unit}", 2),
+-                                        issue(1, "ann", f"Claim OSR/Rubi/C1/S1_1_1_2/Proofs2.lean", 1)],
++                                        issue(1, "ann", f"Claim OSR/Rubi/Chapter01/Section01_01_01_02/ProofsRules030To051.lean", 1)],
+                                    [], D(2027, 1, 2), set(), None)
+         self.assertEqual(out[self.unit].handle, "ann")
+@@ -329,5 +330,5 @@
+ 
+     def test_limit_for_newcomers(self):
+-        issues = [issue(1, "ann", "Claim C1.S1_1_1_2.Proofs1", 1), issue(2, "ann", f"Claim {self.unit}", 1)]
++        issues = [issue(1, "ann", "Claim Chapter01.Section01_01_01_02.ProofsRules001To029", 1), issue(2, "ann", f"Claim {self.unit}", 1)]
+         out, _ = claims.sync({}, issues, [], D(2027, 1, 1), set(), None)
+         self.assertEqual(len(out), 1)
+@@ -359,10 +360,10 @@
+     def test_scope(self):
+         held = {self.unit: claims.Claim(self.unit, "ann", D(2027, 1, 1))}
+-        ok = [("M", "OSR/Rubi/C1/S1_1_1_2/Proofs2.lean"), ("A", "OSR/Rubi/C1/S1_1_1_2/Lemmas/Scaling.lean"),
++        ok = [("M", "OSR/Rubi/Chapter01/Section01_01_01_02/ProofsRules030To051.lean"), ("A", "OSR/Rubi/Chapter01/Section01_01_01_02/Lemmas/Scaling.lean"),
+               ("A", "OSR/Toolkit/PowerSums.lean")]
+         self.assertEqual(claims.scope("ann", ok, held), [])
+-        bad = [("M", "OSR/Rubi/C1/S1_1_1_2/Proofs1.lean"), ("M", "OSR/Rubi/C1/S1_1_1_2/Stated.lean"),
+-               ("M", "OSR/Rubi/C1/S1_1_1_2/Lemmas.lean"), ("M", "justfile"),
+-               ("A", "OSR/Rubi/C1/S1_1_1_3/Lemmas/Other.lean"), ("M", "OSR/Toolkit/Existing.lean")]
++        bad = [("M", "OSR/Rubi/Chapter01/Section01_01_01_02/ProofsRules001To029.lean"), ("M", "OSR/Rubi/Chapter01/Section01_01_01_02/Stated.lean"),
++               ("M", "OSR/Rubi/Chapter01/Section01_01_01_02/Lemmas.lean"), ("M", "justfile"),
++               ("A", "OSR/Rubi/Chapter01/Section01_01_01_03/Lemmas/Other.lean"), ("M", "OSR/Toolkit/Existing.lean")]
+         self.assertEqual(len(claims.scope("ann", bad, held)), len(bad))
+         self.assertEqual(len(claims.scope("bob", ok[:1], held)), 1)
+@@ -370,18 +371,18 @@
+ 
+     def test_split_unit_names(self):
+-        self.assertEqual(claims.find_units("Claim C1.S1_1_1_3.Proofs5_2"), ["C1.S1_1_1_3.Proofs5_2"])
+-        self.assertEqual(claims.find_units("OSR/Rubi/C7/S7_3_3List/Proofs.lean"), ["C7.S7_3_3List.Proofs"])
++        self.assertEqual(claims.find_units("Claim Chapter01.Section01_01_01_03.ProofsRules061To066InClosedFormPart2"), ["Chapter01.Section01_01_01_03.ProofsRules061To066InClosedFormPart2"])
++        self.assertEqual(claims.find_units("OSR/Rubi/Chapter07/Section07_03_03Version4_16/ProofsRule003.lean"), ["Chapter07.Section07_03_03Version4_16.ProofsRule003"])
+ 
+     def test_new_variants(self):
+         head = "\t".join(layout.COLUMNS) + "\n"
+-        rest = "1.1.1.2\tOSR.Rubi.C1.S1_1_1_2.Stated\tOSR.Rubi.C1.S1_1_1_2.Proofs2"
++        rest = "1.1.1.2\tOSR.Rubi.Chapter01.Section01_01_01_02.Stated\tOSR.Rubi.Chapter01.Section01_01_01_02.ProofsRules030To051"
+ 
+         def row(rid, decl):
+-            decl = "OSR.Rubi.S1_1_1_2." + decl
+-            return f"{rid}\t{rest}\t{decl}\t{decl}_real {decl}_complex\n"
+-        parent, last = row("integration.x_r5", "rule5"), row("integration.x_r6", "rule6")
+-        variant = row("integration.x_r5_nondegenerate", "rule5_nondegenerate")
++            decl = "OSR.Rubi." + decl
++            return f"{rid}\t{rest}\t{decl}\t{decl}_holds_real {decl}_holds_complex\n"
++        parent, last = row("integration.rubi01Rule005XSubstitution", "rubi01Rule005XSubstitution"), row("integration.rubi01Rule006X", "rubi01Rule006X")
++        variant = row("integration.rubi01Rule005XSubstitutionNondegenerate", "rubi01Rule005XSubstitutionNondegenerate")
+         base = head + parent + last
+-        note = "integration.x_r5_nondegenerate\tstrengthened: b is not zero.\n"
++        note = "integration.rubi01Rule005XSubstitutionNondegenerate\tstrengthened: b is not zero.\n"
+         held = {self.unit: claims.Claim(self.unit, "ann", D(2027, 1, 1))}
+         rows, notes = claims.LAYOUT_PATH, claims.NOTES_PATH
+@@ -394,7 +395,7 @@
+         self.assertTrue(problems(head + variant + last, note))                      # parent removed
+         self.assertTrue(problems(head + last + parent + variant, note))             # rows moved
+-        self.assertTrue(problems(base + row("integration.x_r7", "rule7")))          # not a variant
+-        self.assertTrue(problems(base + variant.replace("Proofs2", "Proofs3")))     # other module
+-        self.assertTrue(problems(base + variant.replace("rule5_nondegenerate_real", "rule6_real")))
++        self.assertTrue(problems(base + row("integration.rubi01Rule007X", "rubi01Rule007X")))          # not a variant
++        self.assertTrue(problems(base + variant.replace("ProofsRules030To051", "ProofsRules001To029")))     # other module
++        self.assertTrue(problems(base + variant.replace("Nondegenerate_holds_real", "_holds_real")))
+         self.assertTrue(problems(base, note))                                       # note without row
+         self.assertTrue(problems(base + variant, "=9\tshared\n"))
+@@ -407,5 +408,5 @@
+         name, text = scratch.render(p, "real", "fractional")
+         self.assertIn(f"theorem {name} : ", text)
+-        self.assertIn(".HoldsF .real", text)
++        self.assertIn(".HoldsForAllExponents .real", text)
+         self.assertNotIn("sorry", text)
+         self.assertIn(f"public import {p.stated_module}", text)
+@@ -434,15 +435,15 @@
+ 
+     def test_links_between_sections(self):
+-        a, b = "OSR.Rubi.C1.S1_1_1_2", "OSR.Rubi.C1.S1_1_1_3"
++        a, b = "OSR.Rubi.Chapter01.Section01_01_01_02", "OSR.Rubi.Chapter01.Section01_01_01_03"
+         imports = {f"{a}.Proofs2": [f"{a}.Stated", f"{b}.Lemmas", f"{b}.RuleLemmas", "OSR.Rubi.Stated.Common"],
+-                   f"{a}.Proofs3": [f"{b}.Proofs5_2"], "OSR.Toolkit.Sine": [f"{a}.Stated2"],
+-                   f"{a}.Lemmas": [f"{a}.Stated"], "OSR.Rubi.C1.NoInstance": [f"{a}.Stated"],
++                   f"{a}.Proofs3": [f"{b}.ProofsRules061To066InClosedFormPart2"], "OSR.Toolkit.Sine": [f"{a}.Stated2"],
++                   f"{a}.Lemmas": [f"{a}.Stated"], "OSR.Rubi.Chapter01.NoInstance": [f"{a}.Stated"],
+                    "OSRTest.Witnesses.Sine": [f"{a}.Proofs2"]}
+         self.assertEqual(check_mine.section_links(imports),
+-                         {(f"{a}.Proofs2", f"{b}.RuleLemmas"), (f"{a}.Proofs3", f"{b}.Proofs5_2"),
++                         {(f"{a}.Proofs2", f"{b}.RuleLemmas"), (f"{a}.Proofs3", f"{b}.ProofsRules061To066InClosedFormPart2"),
+                           ("OSR.Toolkit.Sine", f"{a}.Stated2")})
+ 
+     def test_proofs_that_the_export_does_not_find(self):
+-        sec = "OSR.Rubi.C8.S8_9"
++        sec = "OSR.Rubi.Chapter08.Section08_09"
+         row = f"r14\t8.9\t{sec}.Stated\t{sec}.Proofs8\tOSR.R.rule14\tOSR.R.rule14_real OSR.R.rule14_complex"
+         old = check_mine.theorems("namespace OSR.R\n\ntheorem rule14_real : x\n-- theorem rule14_complex\n")
+@@ -465,12 +466,12 @@
+     def test_row_without_its_theorems(self):
+         rows = ["# id", "id\tsection\tstated_module\tproofs_module\trule_declaration\ttheorems",
+-                *("\t".join((i, "1.1", "S", "P", i, f"{i}_real {i}_complex {i}_fractional_real {i}_counterexample_complex"))
++                *("\t".join((i, "1.1", "S", "P", i, f"{i}_holds_real_integer_exponents {i}_holds_complex {i}_holds_real {i}_not_holds_complex"))
+                   for i in ("a", "b", "c", "never"))]
+         old = set(rows)
+-        before = {"a_real", "a_complex", "b_real", "b_complex", "c_complex"}
++        before = {"a_holds_real_integer_exponents", "a_holds_complex", "b_holds_real_integer_exponents", "b_holds_complex", "c_holds_complex"}
+         lost = check_mine.no_longer_proved
+         self.assertEqual(lost(rows, old, before, before), [])
+         # b lost both, a has another theorem over ℝ, and c is refuted now over ℂ.
+-        now = {"a_fractional_real", "a_complex", "c_counterexample_complex"}
++        now = {"a_holds_real", "a_holds_complex", "c_not_holds_complex"}
+         self.assertEqual(lost(rows, old, now, before), [("b", "ℝ"), ("b", "ℂ")])
+         # A variant that is removed with its row is no error.
+@@ -494,5 +495,5 @@
+ 
+     def test_declared_names(self):
+-        text = ("namespace OSR.R.S1\ndef rule1 : CRule where\n  id := \"a\"\n\ndef b_nondegenerate : CRule := { b with\n"
++        text = ("namespace OSR.R.S1\ndef rule1 : CalculusRule where\n  id := \"a\"\n\ndef b_nondegenerate : CalculusRule := { b with\n"
+                 "  id := \"b\" }\n\ntheorem rule1_real : x := y\ndef c := 1\n")
+         self.assertEqual(check_mine.declared(text), {f"OSR.R.S1.{n}" for n in ("rule1", "b_nondegenerate", "rule1_real")})
+@@ -508,6 +509,6 @@
+ 
+     def test_parameters_that_a_new_condition_excludes(self):
+-        def rule(conditions, result='(.pow (.var "c") (.int (-1)))', name="rule1", key="rubi_1_r1"):
+-            return (f'def {name} : CRule where\n  id := "integration.{key}"; legacyId := none\n  shape := .antideriv\n'
++        def rule(conditions, result='(.pow (.var "c") (.int (-1)))', name="rule1", key="rubi01Rule001X"):
++            return (f'def {name} : CalculusRule where\n  id := "integration.{key}"; legacyId := none\n  shape := .antideriv\n'
+                     f'  body := (.pow (.var "x") (.var "m"))\n  result := {result}\n  conditions := [{conditions}]\n')
+ 
+@@ -525,7 +526,7 @@
+         b = '.ne (.var "b") (.int 0)'
+         self.assertEqual(lost(rule(c, '(.var "b")'), rule(f"{c}, {b}", '(.var "b")')),
+-                         [("rubi_1_r1", [[".ne", [".var", '"b"'], [".int", "0"]]])])
++                         [("rubi01Rule001X", [[".ne", [".var", '"b"'], [".int", "0"]]])])
+         # A variant may cover what the rule itself leaves out.
+-        variant = rule(c, '(.var "b")', "rule1_zero", "rubi_1_r1_zero")
++        variant = rule(c, '(.var "b")', "rule1_zero", "rubi01Rule001XZero")
+         self.assertEqual(lost(rule(c, '(.var "b")'), rule(f"{c}, {b}", '(.var "b")') + "\n" + variant), [])
+         # 0 ^ m has a value only in a statement with integer powers.
+@@ -533,10 +534,10 @@
+         integer = f'.int (.var "m"), {c}'
+         self.assertEqual(lost(rule(integer, power), rule(f"{integer}, {b}", power)), [])
+-        self.assertEqual(len(lost(rule(integer, power), rule(f"{integer}, {b}", power), {"rubi_1_r1"})), 1)
++        self.assertEqual(len(lost(rule(integer, power), rule(f"{integer}, {b}", power), {"rubi01Rule001X"})), 1)
+ 
+     def test_variants_of_a_changed_rule(self):
+         rows = ["# x", *("\t".join((i, "1", "Stated", m, f"OSR.R.{d}", f"OSR.R.{d}_real"))
+-                         for i, m, d in (("r1", "P1", "a"), ("r1_nondegenerate", "P2", "a_n"), ("r1_x_y", "P3", "a_xy"),
+-                                         ("r12", "P4", "b"), ("r12_off_cut", "P5", "b_o"), ("r1_open", "P6", "a_o")))]
++                         for i, m, d in (("r1", "P1", "a"), ("r1Nondegenerate", "P2", "a_n"), ("r1XY", "P3", "a_xy"),
++                                         ("r12", "P4", "b"), ("r12OffCut", "P5", "b_o"), ("r1Open", "P6", "a_o")))]
+         proved = {f"P{k}": {f"OSR.R.{d}_real"} for k, d in enumerate(("a", "a_n", "a_xy", "b", "b_o"), 1)} | {"P6": set()}
+         self.assertEqual(check_mine.variant_modules(rows, {"OSR.R.a"}, proved), {"P2", "P3"})
+@@ -547,5 +548,5 @@
+                    "S3.Proofs1": []}
+         texts = {
+-            "S1.Stated": "namespace OSR.R.S1\ndef rule1 : CRule where\n  id := \"a\"\n",
++            "S1.Stated": "namespace OSR.R.S1\ndef rule1 : CalculusRule where\n  id := \"a\"\n",
+             "S1.Proofs1": "namespace OSR.R.S1\ntheorem rule1_real : x rule1 := y\n",
+             # In another section's file, through another module; a longer name; not imported.
+@@ -573,7 +574,7 @@
+ 
+     def test_changed_rules_without_an_instance(self):
+-        stated = ("namespace OSR.Rubi.S1\n\n/-- A. -/\ndef rule1 : CRule where\n  id := \"a\"\n\ndef rule2 : CRule where\n"
+-                  "  id := \"b\"\n\ndef rule3 : CRule where\n  id := \"c\"\n\nend OSR.Rubi.S1\n")
+-        new = stated.replace('"b"', '"x"').replace('def rule3 : CRule where\n  id := "c"\n\n', "")
++        stated = ("namespace OSR.Rubi.S1\n\n/-- A. -/\ndef rule1 : CalculusRule where\n  id := \"a\"\n\ndef rule2 : CalculusRule where\n"
++                  "  id := \"b\"\n\ndef rule3 : CalculusRule where\n  id := \"c\"\n\nend OSR.Rubi.S1\n")
++        new = stated.replace('"b"', '"x"').replace('def rule3 : CalculusRule where\n  id := "c"\n\n', "")
+         changed = check_mine.changed_rules(stated, new)
+         self.assertEqual(changed, {"OSR.Rubi.S1.rule2", "OSR.Rubi.S1.rule3"})

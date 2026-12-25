@@ -8,14 +8,14 @@ public import OSR.Interp
 # Core v2 prototype: open heads, function metavariables, binder heads
 
 A scratch copy of the v1 expression language (`OSR.Expr`, `OSR.eval`,
-`OSR.Defined`, `OSR.Cond`) with the three constructors and two conditions
+`OSR.Defined`, `OSR.Condition`) with the three constructors and two conditions
 core v2 adds (docs/core-v2.md).  It is built on the current core without
 changing it: in core v2 itself the new constructors go into `OSR.Expr`, and
 `Ext` becomes a field of `OSR.Interp` with a default, so every existing
 rule and proof keeps its meaning.
 
 * `Expr.head s args`: a head whose meaning lives in its own module
-  (`HeadSem`), not in the core.
+  (`HeadSemantics`), not in the core.
 * `Expr.fn f args`: a function metavariable (Rubi `F_[…]`, or a wildcard
   `u_` that may depend on `x`, written `fn "u" [x]`).
 * `Expr.bind s x bodies args`: a head that takes functions of a bound
@@ -34,7 +34,7 @@ namespace OSR.CoreV2
 open OSR
 
 /-- A partial function: its value and where it is defined. -/
-structure PFun (α : Type) where
+structure PartialFunction (α : Type) where
   val : α → α
   dom : α → Prop
 
@@ -43,15 +43,15 @@ inductive Expr where
   | var (name : String)
   | int (value : Int)
   | const (c : Const)
-  | app1 (op : Op1) (arg : Expr)
-  | app2 (op : Op2) (lhs rhs : Expr)
+  | app1 (op : UnaryOperation) (arg : Expr)
+  | app2 (op : BinaryOperation) (lhs rhs : Expr)
   | pow (base exponent : Expr)
-  /-- A head with a modular meaning (`HeadSem`), applied to values. -/
-  | head (s : OMSymbol) (args : List Expr)
+  /-- A head with a modular meaning (`HeadSemantics`), applied to values. -/
+  | head (s : OpenMathSymbol) (args : List Expr)
   /-- A function metavariable applied to values. -/
   | fn (f : String) (args : List Expr)
   /-- A head applied to functions of the bound variable `x` and to values. -/
-  | bind (s : OMSymbol) (x : String) (bodies : List Expr) (args : List Expr)
+  | bind (s : OpenMathSymbol) (x : String) (bodies : List Expr) (args : List Expr)
   deriving Repr, Inhabited
 
 -- Decidable equality.  `deriving DecidableEq` does not handle the nested
@@ -117,11 +117,11 @@ instance : DecidableEq Expr := Expr.decEq
 /-- The open part of an interpretation.  In core v2 this is a field of
 `OSR.Interp` whose default interprets nothing (`Ext.none`). -/
 structure Ext (α : Type) where
-  head : OMSymbol → List α → α
-  headDefined : OMSymbol → List α → Prop
-  bind : OMSymbol → List (PFun α) → List α → α
-  bindDefined : OMSymbol → List (PFun α) → List α → Prop
-  pred : OMSymbol → List (PFun α) → List α → Prop
+  head : OpenMathSymbol → List α → α
+  headDefined : OpenMathSymbol → List α → Prop
+  bind : OpenMathSymbol → List (PartialFunction α) → List α → α
+  bindDefined : OpenMathSymbol → List (PartialFunction α) → List α → Prop
+  pred : OpenMathSymbol → List (PartialFunction α) → List α → Prop
   fn : String → List α → α
   fnDefined : String → List α → Prop
 
@@ -138,7 +138,7 @@ def Ext.none {α : Type} [Zero α] : Ext α where
 variable {α : Type} [Field α]
 
 /-- An interpretation with its open part. -/
-structure Interp2 (α : Type) [Field α] extends Interp α where
+structure Interp2 (α : Type) [Field α] extends FieldInterpretation α where
   ext : Ext α
 
 mutual
@@ -167,7 +167,7 @@ def eval (I : Interp2 α) (env : String → α) : Expr → α
     | none => 0
   | .head s args => I.ext.head s (evalList I env args)
   | .fn f args => I.ext.fn f (evalList I env args)
-  | .bind s x bodies args => I.ext.bind s (evalFns I env x bodies) (evalList I env args)
+  | .bind s x bodies args => I.ext.bind s (evalBodiesAsFunctions I env x bodies) (evalList I env args)
 
 /-- The values of a list of expressions. -/
 def evalList (I : Interp2 α) (env : String → α) : List Expr → List α
@@ -175,10 +175,10 @@ def evalList (I : Interp2 α) (env : String → α) : List Expr → List α
   | a :: as => eval I env a :: evalList I env as
 
 /-- The functions of `x` a list of bodies denotes, with their domains. -/
-def evalFns (I : Interp2 α) (env : String → α) (x : String) : List Expr → List (PFun α)
+def evalBodiesAsFunctions (I : Interp2 α) (env : String → α) (x : String) : List Expr → List (PartialFunction α)
   | [] => []
   | b :: bs => ⟨fun v => eval I (Function.update env x v) b,
-      fun v => Defined I (Function.update env x v) b⟩ :: evalFns I env x bs
+      fun v => Defined I (Function.update env x v) b⟩ :: evalBodiesAsFunctions I env x bs
 
 /-- Where an expression is defined. -/
 def Defined (I : Interp2 α) (env : String → α) : Expr → Prop
@@ -204,7 +204,7 @@ def Defined (I : Interp2 α) (env : String → α) : Expr → Prop
   | .head s args => DefinedList I env args ∧ I.ext.headDefined s (evalList I env args)
   | .fn f args => DefinedList I env args ∧ I.ext.fnDefined f (evalList I env args)
   | .bind s x bodies args => DefinedList I env args ∧
-      I.ext.bindDefined s (evalFns I env x bodies) (evalList I env args)
+      I.ext.bindDefined s (evalBodiesAsFunctions I env x bodies) (evalList I env args)
 
 /-- Every expression of a list is defined. -/
 def DefinedList (I : Interp2 α) (env : String → α) : List Expr → Prop
@@ -215,23 +215,23 @@ end
 
 /-- Conditions: the v1 conditions, an irrationality condition, and predicate
 heads. -/
-inductive Cond where
+inductive Condition where
   | ne (a b : Expr)
   | gt (a b : Expr)
   | eq (a b : Expr)
   | int (a : Expr)
   | ge (a b : Expr)
-  | or (c d : Cond)
+  | or (c d : Condition)
   | nint (a : Expr)
   | rat (a : Expr)
   /-- The expression is defined and not rational (`Not[RationalQ[a]]`). -/
   | nrat (a : Expr)
   /-- A predicate head on functions of `x` and on values (`PolyQ[P, x]`). -/
-  | pred (s : OMSymbol) (x : String) (bodies : List Expr) (args : List Expr)
+  | pred (s : OpenMathSymbol) (x : String) (bodies : List Expr) (args : List Expr)
   deriving Repr, Inhabited, DecidableEq
 
 /-- Meaning of a condition. -/
-def Cond.Holds (I : Interp2 α) (env : String → α) : Cond → Prop
+def Condition.Holds (I : Interp2 α) (env : String → α) : Condition → Prop
   | .ne a b => Defined I env a ∧ Defined I env b ∧ eval I env a ≠ eval I env b
   | .gt a b => Defined I env a ∧ Defined I env b ∧ I.lt (eval I env b) (eval I env a)
   | .eq a b => Defined I env a ∧ Defined I env b ∧ eval I env a = eval I env b
@@ -243,48 +243,48 @@ def Cond.Holds (I : Interp2 α) (env : String → α) : Cond → Prop
   | .rat a => Defined I env a ∧ ∃ q : ℚ, eval I env a = (q : α)
   | .nrat a => Defined I env a ∧ ¬ ∃ q : ℚ, eval I env a = (q : α)
   | .pred s x bodies args => DefinedList I env args ∧
-      I.ext.pred s (evalFns I env x bodies) (evalList I env args)
+      I.ext.pred s (evalBodiesAsFunctions I env x bodies) (evalList I env args)
 
 /-! ## Modular head semantics -/
 
 /-- The meaning of one head in one domain. -/
-inductive Meaning (α : Type) where
+inductive HeadMeaning (α : Type) where
   /-- A function of values (`Expr.head`): value and domain. -/
   | point (val : List α → α) (dom : List α → Prop)
   /-- A function of functions and values (`Expr.bind`). -/
-  | binder (val : List (PFun α) → List α → α) (dom : List (PFun α) → List α → Prop)
-  /-- A predicate (`Cond.pred`). -/
-  | predicate (holds : List (PFun α) → List α → Prop)
+  | binder (val : List (PartialFunction α) → List α → α) (dom : List (PartialFunction α) → List α → Prop)
+  /-- A predicate (`Condition.pred`). -/
+  | predicate (holds : List (PartialFunction α) → List α → Prop)
 
 /-- A head's meaning, in its own module.  `none` in a domain means the head
 has no interpretation there: a rule using it is unsupported in that domain. -/
-structure HeadSem where
-  sym : OMSymbol
-  real : Option (Meaning ℝ) := none
-  complex : Option (Meaning ℂ) := none
+structure HeadSemantics where
+  sym : OpenMathSymbol
+  real : Option (HeadMeaning ℝ) := none
+  complex : Option (HeadMeaning ℂ) := none
 
 /-- `E` gives the symbol `s` the meaning `m`. -/
-def Ext.Gives (E : Ext α) (s : OMSymbol) : Meaning α → Prop
+def Ext.Gives (E : Ext α) (s : OpenMathSymbol) : HeadMeaning α → Prop
   | .point v d => ∀ xs, E.head s xs = v xs ∧ (E.headDefined s xs ↔ d xs)
   | .binder v d => ∀ fs xs, E.bind s fs xs = v fs xs ∧ (E.bindDefined s fs xs ↔ d fs xs)
   | .predicate p => ∀ fs xs, E.pred s fs xs ↔ p fs xs
 
 /-- Every listed head has a meaning in the domain (`sel` picks it), and
 no symbol is listed twice. -/
-def Supported (sel : HeadSem → Option (Meaning α)) (hs : List HeadSem) : Prop :=
+def AllHeadsHaveMeaning (sel : HeadSemantics → Option (HeadMeaning α)) (hs : List HeadSemantics) : Prop :=
   (hs.map (·.sym)).Nodup ∧ ∀ h ∈ hs, (sel h).isSome
 
 /-- `E` gives every listed head its registered meaning. -/
-def Ext.Admits (E : Ext α) (sel : HeadSem → Option (Meaning α)) (hs : List HeadSem) : Prop :=
+def Ext.Admits (E : Ext α) (sel : HeadSemantics → Option (HeadMeaning α)) (hs : List HeadSemantics) : Prop :=
   ∀ h ∈ hs, ∀ m, sel h = some m → E.Gives h.sym m
 
 /-- The meaning listed for a symbol (the first one). -/
-def lookupMeaning (ms : List (OMSymbol × Meaning α)) (s : OMSymbol) : Option (Meaning α) :=
+def lookupMeaning (ms : List (OpenMathSymbol × HeadMeaning α)) (s : OpenMathSymbol) : Option (HeadMeaning α) :=
   (ms.find? fun p => decide (p.1 = s)).map (·.2)
 
 /-- The extension built from a list of meanings (the first one listed for a
 symbol wins); everything else uninterpreted. -/
-noncomputable def Ext.ofList [Zero α] (ms : List (OMSymbol × Meaning α)) : Ext α where
+noncomputable def Ext.ofList [Zero α] (ms : List (OpenMathSymbol × HeadMeaning α)) : Ext α where
   head s xs := match lookupMeaning ms s with
     | some (.point v _) => v xs
     | _ => 0
@@ -305,8 +305,8 @@ noncomputable def Ext.ofList [Zero α] (ms : List (OMSymbol × Meaning α)) : Ex
 
 /-- **Non-vacuity.**  For supported heads, some extension admits them, so a
 statement `∀ E, E.Admits … → P E` is never vacuously true. -/
-theorem admits_nonempty (sel : HeadSem → Option (Meaning α)) (hs : List HeadSem)
-    (hsup : Supported sel hs) :
+theorem exists_admits_of_allHeadsHaveMeaning (sel : HeadSemantics → Option (HeadMeaning α)) (hs : List HeadSemantics)
+    (hsup : AllHeadsHaveMeaning sel hs) :
     ∃ E : Ext α, E.Admits sel hs := by
   classical
   refine ⟨Ext.ofList (hs.filterMap fun h => (sel h).map fun m => (h.sym, m)), ?_⟩
@@ -334,21 +334,21 @@ open Filter Topology
 
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 
-/-- The assignment at `v` for a rule with residual integrals (as v1 `recEnv`). -/
-def recEnv (env : String → 𝕜) (holes : List String) (Φ : String → 𝕜 → 𝕜) (x : String)
+/-- The assignment at `v` for a rule with residual integrals (as v1 `Rubi.rubi01_01_01_02Version4_16Rule003OneOverTwoLinearsExpansionCopy.sharedSampleAssignment`). -/
+def _root_.OSR.Rubi.rubi01_01_01_02Version4_16Rule003OneOverTwoLinearsExpansionCopy.sharedSampleAssignment (env : String → 𝕜) (holes : List String) (Φ : String → 𝕜 → 𝕜) (x : String)
     (v : 𝕜) : String → 𝕜 :=
   Function.update (fun n => if n ∈ holes then Φ n v else env n) x v
 
-/-- v1 `AntiderivRecHolds`, over core v2 expressions. -/
-def AntiderivRecHolds (I : Interp2 𝕜) (x : String) (cs : List Cond) (F G : Expr)
+/-- v1 `ReductionHolds`, over core v2 expressions. -/
+def ReductionHolds (I : Interp2 𝕜) (x : String) (cs : List Condition) (F G : Expr)
     (ints : List (String × Expr)) : Prop :=
   ∀ env : String → 𝕜, (∀ c ∈ cs, c.Holds I env) → ∀ t : 𝕜,
     (∀ᶠ v in 𝓝 t, Defined I (Function.update env x v) F) →
       (∀ i ∈ ints, ∀ᶠ v in 𝓝 t, Defined I (Function.update env x v) i.2) ∧
       ∀ Φ : String → 𝕜 → 𝕜,
         (∀ i ∈ ints, HasDerivAt (Φ i.1) (eval I (Function.update env x t) i.2) t) →
-          (∀ᶠ v in 𝓝 t, Defined I (recEnv env (ints.map (·.1)) Φ x v) G) ∧
-            HasDerivAt (fun v => eval I (recEnv env (ints.map (·.1)) Φ x v) G)
+          (∀ᶠ v in 𝓝 t, Defined I (Rubi.rubi01_01_01_02Version4_16Rule003OneOverTwoLinearsExpansionCopy.sharedSampleAssignment env (ints.map (·.1)) Φ x v) G) ∧
+            HasDerivAt (fun v => eval I (Rubi.rubi01_01_01_02Version4_16Rule003OneOverTwoLinearsExpansionCopy.sharedSampleAssignment env (ints.map (·.1)) Φ x v) G)
               (eval I (Function.update env x t) F) t
 
 /-- A core v2 rule with residual integrals (the prototype needs only this shape). -/
@@ -356,21 +356,21 @@ structure RuleV2 where
   x : String
   body : Expr
   result : Expr
-  conditions : List Cond := []
+  conditions : List Condition := []
   integrals : List (String × Expr) := []
 
 /-- The real interpretation with an open part. -/
-noncomputable def Interp2.real (E : Ext ℝ) : Interp2 ℝ := { Interp.real with ext := E }
+noncomputable def Interp2.real (E : Ext ℝ) : Interp2 ℝ := { FieldInterpretation.real with ext := E }
 
 /-- The complex interpretation with an open part. -/
-noncomputable def Interp2.complex (E : Ext ℂ) : Interp2 ℂ := { Interp.complex with ext := E }
+noncomputable def Interp2.complex (E : Ext ℂ) : Interp2 ℂ := { FieldInterpretation.complex with ext := E }
 
 /-- **The core v2 statement** over ℝ: the heads `hs` are supported, and for
 every extension giving them their registered meaning (every function
 metavariable and unlisted symbol arbitrary), the rule holds. -/
-def RuleV2.HoldsReal (hs : List HeadSem) (r : RuleV2) : Prop :=
-  Supported HeadSem.real hs ∧
-    ∀ E : Ext ℝ, E.Admits HeadSem.real hs →
-      AntiderivRecHolds (Interp2.real E) r.x r.conditions r.body r.result r.integrals
+def RuleV2.HoldsReal (hs : List HeadSemantics) (r : RuleV2) : Prop :=
+  AllHeadsHaveMeaning HeadSemantics.real hs ∧
+    ∀ E : Ext ℝ, E.Admits HeadSemantics.real hs →
+      ReductionHolds (Interp2.real E) r.x r.conditions r.body r.result r.integrals
 
 end OSR.CoreV2

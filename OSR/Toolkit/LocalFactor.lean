@@ -18,27 +18,27 @@ namespace OSR.FractionalPower
 
 open OSR OSR.Calculus Filter Topology
 
-variable {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} {x N : String} {cs : List Cond}
+variable {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} {x N : String} {cs : List Condition}
   {F H g κe : Expr}
 
 /-- `∫ F dx = κ (∫ H dy)[y = g]`, if `κ` is constant near each point where `F` is defined, and
 `F = κ H(g) g'` there. -/
-theorem antiderivSubstHoldsF_local (hN : N ≠ x)
-    (h : ∀ env : String → 𝕜, (∀ c ∈ cs, CondF I P env c) → ∃ κ y : 𝕜 → 𝕜, ∀ t : 𝕜,
-      (∀ᶠ v in 𝓝 t, DefinedF I P (Function.update env x v) F) →
+theorem substitutionHoldsForAllExponents_of_locally_constant_factor (hN : N ≠ x)
+    (h : ∀ env : String → 𝕜, (∀ c ∈ cs, ConditionHoldsWithPowers I P env c) → ∃ κ y : 𝕜 → 𝕜, ∀ t : 𝕜,
+      (∀ᶠ v in 𝓝 t, DefinedWithPowers I P (Function.update env x v) F) →
       (∀ᶠ v in 𝓝 t, κ v = κ t) ∧ ∀ᶠ v in 𝓝 t,
-        (DefinedF I P (Function.update env x v) g ∧ evalF I P (Function.update env x v) g = y v) ∧
-        (∀ E, Off env E x N → E x = v → DefinedF I P E κe ∧ evalF I P E κe = κ v) ∧
-        DefinedF I P (Function.update env x (y v)) H ∧
-        ∃ y', HasStrictDerivAt y y' v ∧ y' ≠ 0 ∧ evalF I P (Function.update env x v) F =
-          κ v * (evalF I P (Function.update env x (y v)) H * y')) :
-    AntiderivSubstHoldsF I P x cs F (.app2 .mul κe (.var N)) [(N, H)] [(N, g)] := by
+        (DefinedWithPowers I P (Function.update env x v) g ∧ evalWithPowers I P (Function.update env x v) g = y v) ∧
+        (∀ E, AssignmentsAgreeExceptAt env E x N → E x = v → DefinedWithPowers I P E κe ∧ evalWithPowers I P E κe = κ v) ∧
+        DefinedWithPowers I P (Function.update env x (y v)) H ∧
+        ∃ y', HasStrictDerivAt y y' v ∧ y' ≠ 0 ∧ evalWithPowers I P (Function.update env x v) F =
+          κ v * (evalWithPowers I P (Function.update env x (y v)) H * y')) :
+    SubstitutionHoldsForAllExponents I P x cs F (.app2 .mul κe (.var N)) [(N, H)] [(N, g)] := by
   intro env hcs t hF
   obtain ⟨κ, y, h⟩ := h env hcs
   obtain ⟨hκ, h⟩ := h t hF
   obtain ⟨⟨-, hg⟩, -, -, y', hy, h0, hFt⟩ := h.self_of_nhds
-  have hat : ∀ᶠ v in 𝓝 t, substAtF I P env [(N, g)] x N v = y v := h.mono fun v hv => by
-    simpa [substAtF] using hv.1.2
+  have hat : ∀ᶠ v in 𝓝 t, substitutedValueAtWithPowers I P env [(N, g)] x N v = y v := h.mono fun v hv => by
+    simpa [substitutedValueAtWithPowers] using hv.1.2
   refine ⟨fun i hi => ?_, fun Φ hΦ => ?_⟩
   · obtain rfl : i = (N, H) := by simpa using hi
     refine ⟨h.mono fun v hv g₁ h₁ => ?_, ?_⟩
@@ -46,9 +46,9 @@ theorem antiderivSubstHoldsF_local (hN : N ≠ x)
       exact hv.1.1
     · rw [hat.self_of_nhds, ← hy.map_nhds_eq h0]
       exact h.mono fun v hv => hv.2.2.1
-  · have hE : ∀ v, Off env (substEnvF I P env [N] [(N, g)] Φ x v) x N := fun v m h₁ h₂ => by
-      simp [substEnvF, h₁, h₂]
-    have hx : ∀ v, substEnvF I P env [N] [(N, g)] Φ x v x = v := fun v => by simp [substEnvF]
+  · have hE : ∀ v, AssignmentsAgreeExceptAt env (assignmentWithSubstitutedIntegralValuesWithPowers I P env [N] [(N, g)] Φ x v) x N := fun v m h₁ h₂ => by
+      simp [assignmentWithSubstitutedIntegralValuesWithPowers, h₁, h₂]
+    have hx : ∀ v, assignmentWithSubstitutedIntegralValuesWithPowers I P env [N] [(N, g)] Φ x v x = v := fun v => by simp [assignmentWithSubstitutedIntegralValuesWithPowers]
     refine ⟨h.mono fun v hv => ⟨(hv.2.1 _ (hE v) (hx v)).1, trivial⟩, ?_⟩
     have hΦ := hΦ (N, H) (by simp)
     rw [hat.self_of_nhds] at hΦ
@@ -56,15 +56,15 @@ theorem antiderivSubstHoldsF_local (hN : N ≠ x)
     rw [hFt]
     refine this.congr_of_eventuallyEq ?_
     filter_upwards [h, hat, hκ] with v hv hv' hv''
-    have hN' : substEnvF I P env [N] [(N, g)] Φ x v N = Φ N (y v) := by
-      simp only [substEnvF, Function.update_of_ne hN, List.mem_singleton, ite_true, hv']
-    change evalF I P (substEnvF I P env [N] _ Φ x v) κe * substEnvF I P env [N] _ Φ x v N = _
+    have hN' : assignmentWithSubstitutedIntegralValuesWithPowers I P env [N] [(N, g)] Φ x v N = Φ N (y v) := by
+      simp only [assignmentWithSubstitutedIntegralValuesWithPowers, Function.update_of_ne hN, List.mem_singleton, ite_true, hv']
+    change evalWithPowers I P (assignmentWithSubstitutedIntegralValuesWithPowers I P env [N] _ Φ x v) κe * assignmentWithSubstitutedIntegralValuesWithPowers I P env [N] _ Φ x v N = _
     rw [hN', (hv.2.1 _ (hE v) (hx v)).2, hv'']
     rfl
 
 /-- `S q` is constant near `t` if `S` is continuous and not `0`, `q > 0`, and `(S q)²` is
 constant. -/
-theorem eventually_const_of_sq {S q κ : ℝ → ℝ} {M t : ℝ} (hS : ContinuousAt S t)
+theorem eventually_const_of_sq_eventually_const {S q κ : ℝ → ℝ} {M t : ℝ} (hS : ContinuousAt S t)
     (h : ∀ᶠ v in 𝓝 t, κ v = S v * q v ∧ S v ≠ 0 ∧ 0 < q v ∧ κ v ^ 2 = M) :
     ∀ᶠ v in 𝓝 t, κ v = κ t := by
   obtain ⟨h₁, h₂, h₃, h₄⟩ := h.self_of_nhds

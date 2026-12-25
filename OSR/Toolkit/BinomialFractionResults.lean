@@ -16,11 +16,11 @@ namespace OSR.Toolkit
 
 open OSR OSR.Calculus Finset
 
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : Interp 𝕜}
-  {P : FractionalPower.PowerExt I} {a b r s x n : 𝕜}
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : FieldInterpretation 𝕜}
+  {P : FractionalPower.PowerExtension I} {a b r s x n : 𝕜}
 
 /-- `(n - 1) / 2` is an integer and `n > 0`: `n = 2 M + 1`. -/
-theorem PolyLaws.odd_nat (L : PolyLaws I P) {k : ℤ} (h : (n + -1) * 2⁻¹ = k) (h0 : I.lt 0 n) :
+theorem PolynomialLawsNearPoint.exists_eq_odd_natCast (L : PolynomialLawsNearPoint I P) {k : ℤ} (h : (n + -1) * 2⁻¹ = k) (h0 : I.lt 0 n) :
     ∃ M : ℕ, n = ((2 * M + 1 : ℕ) : 𝕜) := by
   have h2 : (2 : 𝕜) * 2⁻¹ = 1 := mul_inv_cancel₀ two_ne_zero
   have e : n = ((2 * k + 1 : ℤ) : 𝕜) := by
@@ -31,7 +31,7 @@ theorem PolyLaws.odd_nat (L : PolyLaws I P) {k : ℤ} (h : (n + -1) * 2⁻¹ = k
   exact ⟨M, by rw [e]; push_cast; rfl⟩
 
 /-- `(n - 2) / 4` is an integer and `n > 0`: `n = 2 (2 M + 1)`. -/
-theorem PolyLaws.twice_odd_nat (L : PolyLaws I P) {k : ℤ} (h : (n + -2) * 4⁻¹ = k)
+theorem PolynomialLawsNearPoint.exists_eq_twice_odd_natCast (L : PolynomialLawsNearPoint I P) {k : ℤ} (h : (n + -2) * 4⁻¹ = k)
     (h0 : I.lt 0 n) : ∃ M : ℕ, n = ((2 * (2 * M + 1) : ℕ) : 𝕜) := by
   have h2 : (4 : 𝕜) * 4⁻¹ = 1 := mul_inv_cancel₀ (by norm_num)
   have e : n = ((2 * (2 * k + 1) : ℤ) : 𝕜) := by
@@ -43,20 +43,20 @@ theorem PolyLaws.twice_odd_nat (L : PolyLaws I P) {k : ℤ} (h : (n + -2) * 4⁻
 
 omit [CharZero 𝕜] in
 /-- With `s ≠ 0` and `a ≠ 0` the relation between `r` and `s` makes `r` nonzero. -/
-theorem ne_zero_of_relation {N : ℕ} (hN : N ≠ 0) {a' : 𝕜} (ha : a' ≠ 0) (hs : s ≠ 0)
+theorem ne_zero_of_mul_pow_eq_mul_pow {N : ℕ} (hN : N ≠ 0) {a' : 𝕜} (ha : a' ≠ 0) (hs : s ≠ 0)
     (h : b * r ^ N = a' * s ^ N) : r ≠ 0 := by
   rintro rfl
   rw [zero_pow hN, mul_zero] at h
   exact mul_ne_zero ha (pow_ne_zero N hs) h.symm
 
 omit [CharZero 𝕜] in
-theorem frac_of_prod {c Q S N y : 𝕜} (hQ : Q ≠ 0) (hN : N ≠ 0) (h : c * Q * S = N * y) :
+theorem mul_inv_eq_of_mul_mul_eq {c Q S N y : 𝕜} (hQ : Q ≠ 0) (hN : N ≠ 0) (h : c * Q * S = N * y) :
     y * Q⁻¹ = c * N⁻¹ * S := by
   rw [← div_eq_mul_inv, div_eq_iff hQ, show c * N⁻¹ * S * Q = N⁻¹ * (c * Q * S) by ring, h,
     ← mul_assoc, inv_mul_cancel₀ hN, one_mul]
 
 /-- `n = 2 M + 1` and `b r^n = a s^n`. -/
-theorem odd_result (C : CosSums I) (M : ℕ) {j : ℕ} (hj : j < 2 * M + 1) (hr : r ≠ 0)
+theorem monomial_div_odd_binomial_eq_partial_fractions (C : CosineSums I) (M : ℕ) {j : ℕ} (hj : j < 2 * M + 1) (hr : r ≠ 0)
     (hs : s ^ j ≠ 0) (h : b * r ^ (2 * M + 1) = a * s ^ (2 * M + 1))
     (h0 : a + b * x ^ (2 * M + 1) ≠ 0) :
     let c : ℕ → ℤ → 𝕜 := fun k d => I.cos (d * ((2 * k + 1) * (I.pi / (2 * M + 1))))
@@ -67,15 +67,15 @@ theorem odd_result (C : CosSums I) (M : ℕ) {j : ℕ} (hj : j < 2 * M + 1) (hr 
             ∑ k ∈ range M, (r * c k j - s * c k (j + 1) * x) *
               (r ^ 2 - 2 * r * s * c k 1 * x + s ^ 2 * x ^ 2)⁻¹ := by
   intro c
-  obtain ⟨ha, h1, h2, h3⟩ := odd_binomial C M hj hr h h0
+  obtain ⟨ha, h1, h2, h3⟩ := odd_binomial_mul_partial_fractions_eq C M hj hr h h0
   have hn : (2 * (M : 𝕜) + 1) ≠ 0 := by exact_mod_cast (2 * M).succ_ne_zero
-  refine ⟨ha, h1, h2, (frac_of_prod h0 (mul_ne_zero (mul_ne_zero ha hn) hs)
+  refine ⟨ha, h1, h2, (mul_inv_eq_of_mul_mul_eq h0 (mul_ne_zero (mul_ne_zero ha hn) hs)
     (h3.trans (by rw [mul_pow]; ring))).trans ?_⟩
   rw [neg_pow r (j + 1)]
   ring
 
 /-- `n = 2 M + 1` and `b r^n = -a s^n`. -/
-theorem odd_result_neg (C : CosSums I) (M : ℕ) {j : ℕ} (hj : j < 2 * M + 1) (hr : r ≠ 0)
+theorem monomial_div_odd_binomial_eq_partial_fractions_neg (C : CosineSums I) (M : ℕ) {j : ℕ} (hj : j < 2 * M + 1) (hr : r ≠ 0)
     (hs : s ^ j ≠ 0) (h : b * r ^ (2 * M + 1) = -a * s ^ (2 * M + 1))
     (h0 : a + b * x ^ (2 * M + 1) ≠ 0) :
     let c : ℕ → ℤ → 𝕜 := fun k d => I.cos (d * ((2 * k + 1) * (I.pi / (2 * M + 1))))
@@ -89,7 +89,7 @@ theorem odd_result_neg (C : CosSums I) (M : ℕ) {j : ℕ} (hj : j < 2 * M + 1) 
   have e0 : (-1 : 𝕜) ^ j * (-1) ^ j = 1 := by rw [← mul_pow]; norm_num
   have e1 : (-s) ^ j = (-1) ^ j * s ^ j := neg_pow s j
   have hs' : (-s) ^ j ≠ 0 := e1 ▸ mul_ne_zero (pow_ne_zero j (by norm_num)) hs
-  obtain ⟨ha, h1, h2, h3⟩ := odd_result (s := -s) C M hj hr hs'
+  obtain ⟨ha, h1, h2, h3⟩ := monomial_div_odd_binomial_eq_partial_fractions (s := -s) C M hj hr hs'
     (by rw [Odd.neg_pow ⟨M, rfl⟩, h]; ring) h0
   have p : ∀ k, r ^ 2 - 2 * r * -s * c k 1 * x + (-s) ^ 2 * x ^ 2 =
       r ^ 2 + 2 * r * s * c k 1 * x + s ^ 2 * x ^ 2 := fun k => by ring
@@ -107,7 +107,7 @@ theorem odd_result_neg (C : CosSums I) (M : ℕ) {j : ℕ} (hj : j < 2 * M + 1) 
   linear_combination (r ^ (j + 1) * (a * (2 * M + 1) * s ^ j)⁻¹ * (r - s * x)⁻¹) * e0
 
 /-- `n = 2 (2 M + 1)`, `j = 2 l`, and `b r^n = a s^n`. -/
-theorem even_result_pos (C : CosSums I) (M : ℕ) {l : ℕ} (hl : l < 2 * M + 1) (hr : r ≠ 0)
+theorem monomial_div_twice_odd_binomial_eq_partial_fractions_pos (C : CosineSums I) (M : ℕ) {l : ℕ} (hl : l < 2 * M + 1) (hr : r ≠ 0)
     (hs : s ^ (2 * l) ≠ 0) (h : b * r ^ (2 * (2 * M + 1)) = a * s ^ (2 * (2 * M + 1)))
     (h0 : a + b * x ^ (2 * (2 * M + 1)) ≠ 0) :
     let c : ℕ → ℤ → 𝕜 := fun k d => I.cos (d * ((2 * k + 1) * (I.pi / (2 * (2 * M + 1)))))
@@ -123,20 +123,20 @@ theorem even_result_pos (C : CosSums I) (M : ℕ) {l : ℕ} (hl : l < 2 * M + 1)
               (r * c k (2 * l) + s * c k (2 * l + 1) * x) *
                 (r ^ 2 + 2 * r * s * c k 1 * x + s ^ 2 * x ^ 2)⁻¹) := by
   intro c
-  obtain ⟨ha, h1, h2, h3⟩ := even_binomial_pos C M hl hr h h0
+  obtain ⟨ha, h1, h2, h3⟩ := twice_odd_binomial_mul_partial_fractions_eq_pos C M hl hr h h0
   have hn : (2 * (M : 𝕜) + 1) ≠ 0 := by exact_mod_cast (2 * M).succ_ne_zero
   have h4 : (a * (2 * (2 * (M : 𝕜) + 1)) * s ^ (2 * l))⁻¹ =
       2⁻¹ * (a * (2 * M + 1) * s ^ (2 * l))⁻¹ := by
     rw [← mul_inv]
     congr 1
     ring
-  refine ⟨ha, h1, h2, (frac_of_prod h0 (mul_ne_zero (mul_ne_zero ha hn) hs)
+  refine ⟨ha, h1, h2, (mul_inv_eq_of_mul_mul_eq h0 (mul_ne_zero (mul_ne_zero ha hn) hs)
     (h3.trans (by rw [mul_pow]; ring))).trans ?_⟩
   rw [h4]
   ring
 
 /-- `n = 2 (2 M + 1)`, `j = 2 l`, and `b r^n = -a s^n`. -/
-theorem even_result_neg (C : CosSums I) (M : ℕ) {l : ℕ} (hl : l < 2 * M + 1) (hr : r ≠ 0)
+theorem monomial_div_twice_odd_binomial_eq_partial_fractions_neg (C : CosineSums I) (M : ℕ) {l : ℕ} (hl : l < 2 * M + 1) (hr : r ≠ 0)
     (hs : s ^ (2 * l) ≠ 0) (h : b * r ^ (2 * (2 * M + 1)) = -a * s ^ (2 * (2 * M + 1)))
     (h0 : a + b * x ^ (2 * (2 * M + 1)) ≠ 0) :
     let c : ℕ → ℤ → 𝕜 := fun k d => I.cos (d * ((2 * (k + 1)) * (I.pi / (2 * (2 * M + 1)))))
@@ -152,27 +152,27 @@ theorem even_result_neg (C : CosSums I) (M : ℕ) {l : ℕ} (hl : l < 2 * M + 1)
               (r * c k (2 * l) + s * c k (2 * l + 1) * x) *
                 (r ^ 2 + 2 * r * s * c k 1 * x + s ^ 2 * x ^ 2)⁻¹) := by
   intro c
-  obtain ⟨ha, h1, h2, h3⟩ := even_binomial_neg C M hl hr h h0
+  obtain ⟨ha, h1, h2, h3⟩ := twice_odd_binomial_mul_partial_fractions_eq_neg C M hl hr h h0
   have hn : (2 * (M : 𝕜) + 1) ≠ 0 := by exact_mod_cast (2 * M).succ_ne_zero
   have h4 : (a * (2 * (2 * (M : 𝕜) + 1)) * s ^ (2 * l))⁻¹ =
       2⁻¹ * (a * (2 * M + 1) * s ^ (2 * l))⁻¹ := by
     rw [← mul_inv]
     congr 1
     ring
-  refine ⟨ha, h1, h2, (frac_of_prod h0 (mul_ne_zero (mul_ne_zero ha hn) hs)
+  refine ⟨ha, h1, h2, (mul_inv_eq_of_mul_mul_eq h0 (mul_ne_zero (mul_ne_zero ha hn) hs)
     (h3.trans (by rw [mul_pow]; ring))).trans ?_⟩
   rw [h4]
   ring
 
 omit [CharZero 𝕜] in
 /-- RUBI's angle `(2 k - 1) d π / n` at `k + 1`. -/
-theorem odd_angle (k d p N : 𝕜) : (2 * (k + 1) + -1 * 1) * d * p * N⁻¹ =
+theorem odd_multiple_angle_shift_index (k d p N : 𝕜) : (2 * (k + 1) + -1 * 1) * d * p * N⁻¹ =
     d * ((2 * k + 1) * (p / N)) := by
   ring
 
 omit [CharZero 𝕜] in
 /-- RUBI's angle `2 k d π / n` at `k + 1`. -/
-theorem even_angle (k d p N : 𝕜) : 2 * (k + 1) * d * p * N⁻¹ = d * (2 * (k + 1) * (p / N)) := by
+theorem even_multiple_angle_shift_index (k d p N : 𝕜) : 2 * (k + 1) * d * p * N⁻¹ = d * (2 * (k + 1) * (p / N)) := by
   ring
 
 end OSR.Toolkit

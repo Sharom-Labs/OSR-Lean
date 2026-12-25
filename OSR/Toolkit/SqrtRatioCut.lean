@@ -19,29 +19,29 @@ namespace OSR.Toolkit
 
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-theorem slitPlane_of_defined {E : Ext ℂ} {z : ℂ} (h : (offLog E).rootDefined z 2)
-    (h0 : (offLog E).root z 2 ≠ 0) : z ∈ Complex.slitPlane :=
+theorem mem_slitPlane_of_rootDefined_of_root_ne_zero {E : HeadInterpretation ℂ} {z : ℂ} (h : (complexAwayFromLogCut E).rootDefined z 2)
+    (h0 : (complexAwayFromLogCut E).root z 2 ≠ 0) : z ∈ Complex.slitPlane :=
   h.2.resolve_right fun e => h0 (by
-    change FnC.sqrt z = 0
-    simp [e, FnC.sqrt])
+    change ComplexFunctions.sqrt z = 0
+    simp [e, ComplexFunctions.sqrt])
 
-theorem sqrtRatio_re {E : Ext ℂ} {u : ℂ} (h : OffRootCuts (offLog E) u) :
-    0 < (sqrtRatio (offLog E) u).re :=
-  (complex_ratio_re (complex_sqrt_re (slitPlane_of_defined h.1.1 h.1.2))
-    (complex_sqrt_re (slitPlane_of_defined h.2.1 h.2.2))
+theorem sqrtRatio_re_pos {E : HeadInterpretation ℂ} {u : ℂ} (h : OffRootCuts (complexAwayFromLogCut E) u) :
+    0 < (sqrtRatio (complexAwayFromLogCut E) u).re :=
+  (re_div_and_re_mul_pos_of_sq_add_sq (complex_sqrt_re_pos (mem_slitPlane_of_rootDefined_of_root_ne_zero h.1.1 h.1.2))
+    (complex_sqrt_re_pos (mem_slitPlane_of_rootDefined_of_root_ne_zero h.2.1 h.2.2))
     (by rw [complex_sqrt_sq, complex_sqrt_sq]; ring)).1
 
-theorem SqrtRatioCalc.offLog (E : Ext ℂ)
-    (pl : PolyLogCalc (offLog E) Heads.complexPolyLog Heads.polyLogPlane) :
-    SqrtRatioCalc (offLog E) Heads.complexPolyLog Heads.polyLogPlane Complex.I := by
-  have pl' : PolyLogCalc (Interp.complex.withExt E) Heads.complexPolyLog Heads.polyLogPlane :=
+theorem SqrtRatioDerivativeLaws.complex_away_from_log_cut (E : HeadInterpretation ℂ)
+    (pl : PolyLogDerivativeLaws (complexAwayFromLogCut E) Heads.complexPolyLog Heads.polyLogPlane) :
+    SqrtRatioDerivativeLaws (complexAwayFromLogCut E) Heads.complexPolyLog Heads.polyLogPlane Complex.I := by
+  have pl' : PolyLogDerivativeLaws (FieldInterpretation.complex.withHeadInterpretation E) Heads.complexPolyLog Heads.polyLogPlane :=
     ⟨pl.head, pl.dom, pl.deriv, pl.zero, pl.one⟩
-  have R := SqrtRatioCalc.complex E pl' rfl
+  have R := complex E pl' rfl
   refine ⟨R.i_sq, R.split, fun u h => ?_, R.arctan_at, R.arctanh⟩
   refine ⟨?_, (R.arctan u h).2⟩
-  have h1 := sqrtRatio_re h
-  change 1 + sqrtRatio (Toolkit.offLog E) u ^ 2 ∈ Complex.slitPlane
-  generalize sqrtRatio (Toolkit.offLog E) u = y at h1
+  have h1 := sqrtRatio_re_pos h
+  change 1 + sqrtRatio (complexAwayFromLogCut E) u ^ 2 ∈ Complex.slitPlane
+  generalize sqrtRatio (complexAwayFromLogCut E) u = y at h1
   rw [Complex.mem_slitPlane_iff]
   by_cases h2 : y.im = 0
   · left
@@ -52,17 +52,17 @@ theorem SqrtRatioCalc.offLog (E : Ext ℂ)
     intro h3
     exact mul_ne_zero h1.ne' h2 (by linarith)
 
-theorem ratioArctanh_offLog {E : Ext ℂ}
-    (pl : PolyLogCalc (offLog E) Heads.complexPolyLog Heads.polyLogPlane) {u : ℂ}
-    (h : OffRootCuts (offLog E) u) (h1 : 1 + (-u)⁻¹ ∈ Complex.slitPlane) (h0 : u ≠ 0) :
-    RatioArctanh (offLog E) Heads.complexPolyLog Heads.polyLogPlane u := by
-  have h3 := sqrtRatio_re h
-  have h2 := slitPlane_of_defined h.2.1 h.2.2
-  have h4 : sqrtRatio (offLog E) u ^ 2 * (1 + -u) = 1 + u := by
+theorem arctanhDefinedAtSqrtRatio_complexAwayFromLogCut {E : HeadInterpretation ℂ}
+    (pl : PolyLogDerivativeLaws (complexAwayFromLogCut E) Heads.complexPolyLog Heads.polyLogPlane) {u : ℂ}
+    (h : OffRootCuts (complexAwayFromLogCut E) u) (h1 : 1 + (-u)⁻¹ ∈ Complex.slitPlane) (h0 : u ≠ 0) :
+    ArctanhDefinedAtSqrtRatio (complexAwayFromLogCut E) Heads.complexPolyLog Heads.polyLogPlane u := by
+  have h3 := sqrtRatio_re_pos h
+  have h2 := mem_slitPlane_of_rootDefined_of_root_ne_zero h.2.1 h.2.2
+  have h4 : sqrtRatio (complexAwayFromLogCut E) u ^ 2 * (1 + -u) = 1 + u := by
     simpa only [one_mul] using
-      (sqrtRatio_deriv (I := offLog E) (t := u) (κ := 1) (invCalc_offLog E) two_ne_zero
+      (hasDerivAt_sqrtRatio (I := complexAwayFromLogCut E) (t := u) (κ := 1) (inverseFunctionDerivativeLaws_complexAwayFromLogCut E) two_ne_zero
         (by simpa only [one_mul] using h)).2.2.2.1
-  have h5 : ∀ r : ℝ, sqrtRatio (offLog E) u = r → r < 1 := fun r hy => by
+  have h5 : ∀ r : ℝ, sqrtRatio (complexAwayFromLogCut E) u = r → r < 1 := fun r hy => by
     by_contra h6
     rw [hy] at h4
     have h8 : (1 + (r : ℂ) ^ 2) * u = r ^ 2 - 1 := by linear_combination -h4
@@ -80,8 +80,8 @@ theorem ratioArctanh_offLog {E : Ext ℂ}
     rw [show 1 + (-(s : ℂ))⁻¹ = ((1 + (-s)⁻¹ : ℝ) : ℂ) by push_cast; ring,
       Complex.ofReal_mem_slitPlane, inv_neg] at h1
     linarith [(one_lt_inv₀ h11).2 h12]
-  unfold RatioArctanh
-  generalize sqrtRatio (offLog E) u = y at *
+  unfold ArctanhDefinedAtSqrtRatio
+  generalize sqrtRatio (complexAwayFromLogCut E) u = y at *
   have m0 : y ∈ Heads.polyLogPlane := by
     by_cases h6 : y.im = 0
     · exact .inr (h5 y.re (Complex.ext rfl (by simpa using h6)))
@@ -98,7 +98,7 @@ theorem ratioArctanh_offLog {E : Ext ℂ}
     ring
 
 /-- `1 + 1/z²` is off the negative axis only if `1 + i/z` is. -/
-theorem one_add_I_mul_inv_mem {z : ℂ} (h : 1 + z ^ 2 ∈ Complex.slitPlane) :
+theorem one_add_I_mul_mem_slitPlane {z : ℂ} (h : 1 + z ^ 2 ∈ Complex.slitPlane) :
     1 + Complex.I * z ∈ Complex.slitPlane := by
   by_contra hn
   rw [Complex.mem_slitPlane_iff, not_or, not_lt, not_not] at hn
@@ -113,8 +113,8 @@ theorem one_add_I_mul_inv_mem {z : ℂ} (h : 1 + z ^ 2 ∈ Complex.slitPlane) :
   nlinarith [hn.1]
 
 /-- `1 + k/(c x)` varies: the cut of `Li₂(y)`. -/
-theorem varies_one_add_mul_inv {k c t : ℂ} (hk : k ≠ 0) (hc : c ≠ 0) (h : ∀ᶠ v in 𝓝 t, v ≠ 0) :
-    Varies t fun v => 1 + k * (c * v)⁻¹ :=
+theorem hasNonzeroDerivativeNear_one_add_mul_inv {k c t : ℂ} (hk : k ≠ 0) (hc : c ≠ 0) (h : ∀ᶠ v in 𝓝 t, v ≠ 0) :
+    HasNonzeroDerivativeNear t fun v => 1 + k * (c * v)⁻¹ :=
   ⟨fun v => k * (-c * ((c * v) ^ 2)⁻¹), nhdsWithin_le_nhds (h.mono fun v hv =>
     ⟨((((hasDerivAt_id' v).const_mul c).fun_inv (mul_ne_zero hc hv)).const_mul k).const_add 1
       |>.congr_deriv (by ring), mul_ne_zero hk (mul_ne_zero (neg_ne_zero.2 hc)

@@ -1,6 +1,6 @@
 module
 
-public import OSR.IntegrationNum1.Provenance
+public import OSR.Toolkit.RubiProvenance
 public import OSR.Toolkit.Logarithmic
 public import OSR.Toolkit.Statements
 import Mathlib.Tactic.TypeStar
@@ -18,11 +18,11 @@ set_option linter.unreachableTactic false
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 
-namespace OSR.Lp46LogSubstitution
+namespace OSR.Toolkit
 
 section
 
-theorem chain {K : Type} [NontriviallyNormedField K] (log : K → K) (m : ℤ)
+theorem hasDerivAt_comp_log_const_mul {K : Type} [NontriviallyNormedField K] (log : K → K) (m : ℤ)
     (c t w : K) (hc : c*t ≠ 0) (dlog : HasDerivAt log (c*t)⁻¹ (c*t))
     (Φ : K → K) (hΦ : HasDerivAt Φ ((c*t)^(m+1)*w) (log (c*t))) :
     HasDerivAt (fun x => (c^(m+1))⁻¹ * Φ (log (c*x))) (t^m*w) t := by
@@ -33,31 +33,31 @@ theorem chain {K : Type} [NontriviallyNormedField K] (log : K → K) (m : ℤ)
   field_simp [zpow_ne_zero (m+1) cn]
 
 /-- The factor w can be the value of any real branch at the new coordinate. -/
-theorem real_chain (m : ℤ) (c t w : ℝ) (pos : 0<c*t) (Φ : ℝ → ℝ)
+theorem hasDerivAt_comp_real_log_const_mul (m : ℤ) (c t w : ℝ) (pos : 0<c*t) (Φ : ℝ → ℝ)
     (hΦ : HasDerivAt Φ (Real.exp (((m:ℝ)+1)*Real.log (c*t))*w) (Real.log (c*t))) :
     HasDerivAt (fun x => (c^(m+1))⁻¹ * Φ (Real.log (c*x))) (t^m*w) t := by
-  apply chain _ _ _ _ _ pos.ne' (Real.hasDerivAt_log pos.ne') Φ
+  apply hasDerivAt_comp_log_const_mul _ _ _ _ _ pos.ne' (Real.hasDerivAt_log pos.ne') Φ
   have he : Real.exp (((m:ℝ)+1)*Real.log (c*t)) = (c*t)^(m+1) := by
     rw [mul_comm, show (m:ℝ)+1 = ((m+1:ℤ):ℝ) by simp, ← Real.rpow_def_of_pos pos, Real.rpow_intCast]
   rwa [he] at hΦ
 
 /-- A local complex formulation on the actual holomorphic domain. -/
-theorem complex_chain (m : ℤ) (c t w : ℂ) (cut : c*t ∈ Complex.slitPlane) (Φ : ℂ → ℂ)
+theorem hasDerivAt_comp_complex_log_const_mul (m : ℤ) (c t w : ℂ) (cut : c*t ∈ Complex.slitPlane) (Φ : ℂ → ℂ)
     (hΦ : HasDerivAt Φ (Complex.exp (((m:ℂ)+1)*Complex.log (c*t))*w) (Complex.log (c*t))) :
     HasDerivAt (fun x => (c^(m+1))⁻¹ * Φ (Complex.log (c*x))) (t^m*w) t := by
-  apply chain _ _ _ _ _ (Complex.slitPlane_ne_zero cut) (Complex.hasDerivAt_log cut) Φ
+  apply hasDerivAt_comp_log_const_mul _ _ _ _ _ (Complex.slitPlane_ne_zero cut) (Complex.hasDerivAt_log cut) Φ
   rwa [show (m:ℂ)+1 = ((m+1:ℤ):ℂ) by simp, Complex.exp_int_mul, Complex.exp_log (Complex.slitPlane_ne_zero cut)] at hΦ
 
 end
 
-end OSR.Lp46LogSubstitution
+end OSR.Toolkit
 
-namespace OSR.Lp37LogBoundary
+namespace OSR.Toolkit
 
 section
 open OSR OSR.Calculus Filter Topology
 
-theorem equal_cut_values_at (P : ℂ × ℂ → ℂ) (hP : ContinuousAt P (-1, -((Real.pi : ℂ)*Complex.I)))
+theorem eq_across_log_cut_of_continuous (P : ℂ × ℂ → ℂ) (hP : ContinuousAt P (-1, -((Real.pi : ℂ)*Complex.I)))
     (hc : ContinuousAt (fun z => P (z, Complex.log z)) (-1)) :
     P (-1, (Real.pi : ℂ)*Complex.I) = P (-1, -((Real.pi : ℂ)*Complex.I)) := by
   let s := {z : ℂ | z.im < 0}
@@ -74,14 +74,14 @@ theorem equal_cut_values_at (P : ℂ × ℂ → ℂ) (hP : ContinuousAt P (-1, -
 
 end
 
-end OSR.Lp37LogBoundary
+end OSR.Toolkit
 
 namespace OSR.Toolkit
 
 section
 open OSR OSR.Calculus Filter Topology
 
-theorem scale {K : Type} [Field K] (a d t : K) (n : ℤ)
+theorem logarithm_substitution_scale_identity {K : Type} [Field K] (a d t : K) (n : ℤ)
     (ht : t ≠ 0) (hn : (n : K) ≠ 0) (hd : d ≠ 0) :
     (n : K)⁻¹ * ((a * (t^n * d)⁻¹) * ((n : K) * t^(n-1))) =
       a * (t * d)⁻¹ := by
@@ -89,17 +89,17 @@ theorem scale {K : Type} [Field K] (a d t : K) (n : ℤ)
   have hpow := zpow_ne_zero n ht
   field_simp
 
-def zeroAffine : List Cond := either [z "a",z "b"] [z "e",constFactor (lp38CBase_v "d") "n"]
+def conditionsZeroLogarithmFactorOfLinear : List Condition := disjunctionsOfConditions [conditionVariableIsZero "a",conditionVariableIsZero "b"] [conditionVariableIsZero "e",conditionLogarithmFactorIsZero (variableExpression "d") "n"]
 
-def zeroBinomial : List Cond := either [z "a",z "b"] [.or (z "e") (z "n"),constFactor (lp38CBase_add (lp38CBase_v "d") (lp38CBase_v "e")) "p"]
+def conditionsZeroLogarithmFactorOfBinomial : List Condition := disjunctionsOfConditions [conditionVariableIsZero "a",conditionVariableIsZero "b"] [.or (conditionVariableIsZero "e") (conditionVariableIsZero "n"),conditionLogarithmFactorIsZero (sumExpression (variableExpression "d") (variableExpression "e")) "p"]
 
-def flatQuadratic : List Cond := either [z "e"] [eq0 (lp38CBase_mul (lp38CBase_v "b") (lp38CBase_v "g")),eq0 (lp38CBase_add (lp38CBase_mul (lp38CBase_v "b") (lp38CBase_v "f")) (lp38CBase_mul (lp38CBase_v "a") (lp38CBase_v "g")))]
+def conditionsConstantLogarithmOrProportionalLinears : List Condition := disjunctionsOfConditions [conditionVariableIsZero "e"] [conditionIsZero (productExpression (variableExpression "b") (variableExpression "g")),conditionIsZero (sumExpression (productExpression (variableExpression "b") (variableExpression "f")) (productExpression (variableExpression "a") (variableExpression "g")))]
 
-def flatWeighted : List Cond := [.or (z "e") (z "b")]
+def conditionEOrBIsZero : List Condition := [.or (conditionVariableIsZero "e") (conditionVariableIsZero "b")]
 
-def flatMixed : List Cond := either zeroAffine (either [z "m",.eq (lp38CBase_v "f") (.int 1)] [z "m",.or (z "e") (z "b")])
+def conditionsZeroLinearInLogOrConstantIntegrand : List Condition := disjunctionsOfConditions conditionsZeroLogarithmFactorOfLinear (disjunctionsOfConditions [conditionVariableIsZero "m",.eq (variableExpression "f") (.int 1)] [conditionVariableIsZero "m",.or (conditionVariableIsZero "e") (conditionVariableIsZero "b")])
 
-def lp46LogBranch_sample {K : Type} [Field K] (s : String) : K :=
+def sampleValuesMNegOnePZeroElseOne {K : Type} [Field K] (s : String) : K :=
   if s="m" then -1 else if s="p" then 0 else 1
 
 end
@@ -109,8 +109,8 @@ open OSR OSR.Calculus Filter Topology
 variable {K : Type} [NontriviallyNormedField K]
 
 /-- Every defined residual forces the disjunction in the repair. -/
-theorem lp48LogBoundary_necessary (I : Interp K) (env : String → K) (z : K)
-    (out : Defined I (Function.update env "x" z) (Statements.wrapped Statements.outputBase)) :
+theorem d_ne_zero_or_p_eq_zero_necessary (I : FieldInterpretation K) (env : String → K) (z : K)
+    (out : Defined I (Function.update env "x" z) (uTimesPowerOfLogarithmOfETimesPower fTimesProportionalLinearPowerPPlusQ)) :
     env "d"≠0 ∨ env "p"=0 := by
   by_cases d : env "d"=0
   · right
@@ -124,7 +124,7 @@ theorem lp48LogBoundary_necessary (I : Interp K) (env : String → K) (z : K)
     · simp [Defined,eval,d,hp,minus,zero_zpow p zero] at inv
   · exact Or.inl d
 
-def lp48LogBoundary_sample (p : K) (k : String) : K :=
+def sampleWithBDSZeroAndGivenP (p : K) (k : String) : K :=
   if k="b" ∨ k="d" ∨ k="s" then 0 else if k="p" then p else 1
 
 end
@@ -132,8 +132,8 @@ end
 section
 open OSR OSR.Calculus Filter Topology
 
-def r122 : CRule where
-  id := "integration.release4173_3_2_1_r14"
+def _root_.OSR.Rubi.rubi03_02_01Rule014LinearPowerTimesLinearInLogOfPowerOfQuotientOfLinearByLinearReductionCopy : CalculusRule where
+  id := "integration.rubi03_02_01Rule014LinearPowerTimesLinearInLogOfPowerOfQuotientOfLinearByLinearReduction"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:3 Logarithms/3.2.1 (f+g x)^m (A+B log(e ((a+b x) over (c+d x))^n))^p.m:14"
   x := "x"
   shape := .antiderivRec
@@ -146,8 +146,8 @@ def r122 : CRule where
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "3 Logarithms/3.2.1 (f+g x)^m (A+B log(e ((a+b x) over (c+d x))^n))^p.m#14", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def r123 : CRule where
-  id := "integration.release4173_3_2_3_r2"
+def _root_.OSR.Rubi.rubi03_02_03Rule002PowerOfLogOfPowerOfTwoLinearPowersReductionCopy : CalculusRule where
+  id := "integration.rubi03_02_03Rule002PowerOfLogOfPowerOfTwoLinearPowersReduction"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:3 Logarithms/3.2.3 u log(e (f (a+b x)^p (c+d x)^q)^r)^s.m:2"
   x := "x"
   shape := .antiderivRec
@@ -164,13 +164,13 @@ end
 
 end OSR.Toolkit
 
-namespace OSR.Final322Late
+namespace OSR.Toolkit
 
 section
 
 /-- Cancel the Möbius chart factors while keeping the integer powers of the two
 original affine factors intact, including their permitted zero values. -/
-theorem affinePowers (F J D H N Y : ℝ) (m q : ℤ) (d : D≠0) (k : H≠0) (eqN : H*D=N) :
+theorem moebius_substitution_powers_identity (F J D H N Y : ℝ) (m q : ℤ) (d : D≠0) (k : H≠0) (eqN : H*D=N) :
     F^m*(J*D)^q*Y = N^(q+1)*J^q*
       (((F*H)^m*Y)*(H^(m+q+2))⁻¹)*(N*(D^2)⁻¹) := by
   rw [←eqN, zpow_add_one₀ (mul_ne_zero k d), zpow_add₀ k, zpow_add₀ k]
@@ -179,16 +179,16 @@ theorem affinePowers (F J D H N Y : ℝ) (m q : ℤ) (d : D≠0) (k : H≠0) (eq
 
 end
 
-end OSR.Final322Late
+end OSR.Toolkit
 
-namespace OSR.Final322Mobius
+namespace OSR.Toolkit
 
 section
 open Filter Topology
 
 /-- The inverse chart transports a source neighbourhood to a residual neighbourhood
 without assuming continuity of the residual integrand. -/
-theorem chart {K : Type*} [NontriviallyNormedField K] (a b c d t : K)
+theorem moebius_hasDerivAt_and_tendsto_inverse {K : Type*} [NontriviallyNormedField K] (a b c d t : K)
     (hD : c+d*t ≠ 0) (hN : b*c-a*d ≠ 0) :
     let D (x : K) := c+d*x
     let U (x : K) := (a+b*x)*(D x)⁻¹
@@ -244,14 +244,14 @@ theorem chart {K : Type*} [NontriviallyNormedField K] (a b c d t : K)
 
 end
 
-end OSR.Final322Mobius
+end OSR.Toolkit
 
 namespace OSR.Toolkit
 
 section
 open OSR OSR.Calculus Filter Topology
 
-theorem logThree : Complex.log 3 ≠ 0 := by
+theorem complex_log_three_ne_zero : Complex.log 3 ≠ 0 := by
   intro h
   have hh := congrArg Complex.exp h
   rw [Complex.exp_log (by norm_num), Complex.exp_zero] at hh
@@ -261,11 +261,11 @@ end
 
 section
 open OSR OSR.Calculus OSR.IntegrationFindings
-open OSR.IntegrationNum1.Helpers (migrated)
+open OSR.Toolkit (provenanceFromIntegrationRulesAndRubi)
 
-/-- integration.rubi_3_1_5_r27 with non-degeneracy conditions (numerically checked) -/
-def rubi315r27Nondeg : CRule where
-  id := "integration.rubi_3_1_5_r27_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:27"
+/-- integration.rubi03_01_05Rule037TwoPowersOfLinearInLogOfXPowerOverXSubstitution with non-degeneracy conditions (numerically checked) -/
+def _root_.OSR.Rubi.rubi03_01_05Rule037TwoPowersOfLinearInLogOfXPowerOverXSubstitutionNondegenerateCopy : CalculusRule where
+  id := "integration.rubi03_01_05Rule037TwoPowersOfLinearInLogOfXPowerOverXSubstitutionNondegenerate"; legacyId := some "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:27"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "p")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.app1 .ln (.app2 .mul (.var "c") (.pow (.var "x") (.var "n")))))) (.var "q"))) (.pow (.var "x") (.int (-1))))
   result := (.app2 .mul (.app2 .mul (.int 1) (.pow (.var "n") (.int (-1)))) (.var "I1"))
@@ -275,10 +275,10 @@ def rubi315r27Nondeg : CRule where
   conditions := [.ne (.var "n") (.int 0)]
   priority := 19005
   description := "RUBI 3.1.5 #27"
-  provenance := migrated "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:27" "3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m#27"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:27" "3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m#27"
 
-/-- integration.rubi_3_2_2_r4 with non-degeneracy conditions (numerically checked) -/
-def rubi322r4Nondeg : CRule where
+/-- integration.rubi03_02_02Rule004TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersSubstitution with non-degeneracy conditions (numerically checked) -/
+def _root_.OSR.Rubi.rubi03_02_02Rule004TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersSubstitutionStatementCopy : CalculusRule where
   id := "integration.rubi_3_2_2_r4_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p:4"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "h") (.app2 .mul (.var "i") (.var "x"))) (.var "q"))) (.pow (.app2 .add (.var "A") (.app2 .mul (.var "B") (.app1 .ln (.app2 .mul (.app2 .mul (.var "e") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "n"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "mn")))))) (.var "p")))
@@ -297,11 +297,11 @@ def rubi322r4Nondeg : CRule where
     .ne (.var "d") (.int 0)]
   priority := 19000
   description := "RUBI 3.2.2 #4"
-  provenance := migrated "rubi:3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p:4" "3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p.m#4"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p:4" "3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p.m#4"
 
-/-- integration.rubi_3_2_2_r5 with non-degeneracy conditions (numerically checked) -/
-def rubi322r5Nondeg : CRule where
-  id := "integration.rubi_3_2_2_r5_nondegenerate"; legacyId := some "rubi:3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p:5"
+/-- integration.rubi03_02_02Rule005TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution with non-degeneracy conditions (numerically checked) -/
+def _root_.OSR.Rubi.rubi03_02_02Rule005TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitutionNondegenerateCopy : CalculusRule where
+  id := "integration.rubi03_02_02Rule005TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitutionNondegenerate"; legacyId := some "rubi:3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p:5"
   shape := .antiderivSubst; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "f") (.app2 .mul (.var "g") (.var "x"))) (.var "m")) (.pow (.app2 .add (.var "h") (.app2 .mul (.var "i") (.var "x"))) (.var "q"))) (.pow (.app2 .add (.var "A") (.app2 .mul (.var "B") (.app1 .ln (.app2 .mul (.var "e") (.pow (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))) (.var "n")))))) (.var "p")))
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "d") (.int 2)) (.pow (.app2 .mul (.app2 .mul (.var "g") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.pow (.var "b") (.int (-1)))) (.var "m"))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "i") (.int 2)) (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.var "i") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")))) (.pow (.var "d") (.int (-1)))) (.var "m"))) (.pow (.app2 .mul (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.int (-1)))) (.var "m"))) (.int (-1)))) (.var "I1"))
@@ -316,7 +316,7 @@ def rubi322r5Nondeg : CRule where
     .ne (.var "d") (.int 0)]
   priority := 19642
   description := "RUBI 3.2.2 #5"
-  provenance := migrated "rubi:3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p:5" "3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p.m#5"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p:5" "3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p.m#5"
 
 end
 
@@ -324,22 +324,22 @@ section
 open OSR OSR.Calculus Filter Topology
 variable {K : Type} [NontriviallyNormedField K] [CharZero K]
 
-def lp49LogSwapBoundary_sample (f : K) (s : String) : K := if s="f" then f else 1
+def sampleOnesWithGivenF (f : K) (s : String) : K := if s="f" then f else 1
 
 end
 
 section
 open OSR OSR.Calculus
 
-abbrev domainCondition := Cond.or (.ne (Statements.lp48LogProportional_v "d") (.int 0)) (.eq (Statements.lp48LogProportional_v "p") (.int 0))
+abbrev conditionDNonzeroOrPZero := Condition.or (.ne (variableExpression "d") (.int 0)) (.eq (variableExpression "p") (.int 0))
 
 end
 
 section
-open OSR OSR.Calculus OSR.Lp47AlgebraWeighted
+open OSR OSR.Calculus OSR.Toolkit
 variable {K : Type} [NontriviallyNormedField K]
 
-theorem lp48LogTransfer_factor (A Y b d f : K) (p q : ℤ) (rel : A*d=b*Y)
+theorem proportional_zpow_mul_zpow_eq (A Y b d f : K) (p q : ℤ) (rel : A*d=b*Y)
     (safe : d≠0 ∨ p=0) (ha : p<0 → A≠0) (hy : q<0 → Y≠0) :
     (p<0 → b≠0) ∧ (p<0 → d≠0) ∧ d^p≠0 ∧ (p+q<0 → Y≠0) ∧
     f*A^p*Y^q = b^p*f*(d^p)⁻¹*Y^(p+q) := by
@@ -360,18 +360,18 @@ theorem lp48LogTransfer_factor (A Y b d f : K) (p q : ℤ) (rel : A*d=b*Y)
 end
 
 section
-open OSR OSR.Calculus OSR.Lp47AlgebraWeighted Filter Topology
+open OSR OSR.Calculus OSR.Toolkit Filter Topology
 variable {K : Type} [NontriviallyNormedField K]
 
 /-- Every defined residual requires exactly the appended integer-exponent condition. -/
-theorem lp49LogSwap_necessary (I : Interp K) (env : String → K) (x : K)
-    (dom : Defined I (Function.update env "x" x) (Statements.power "u" "f")) :
-    (Cond.int (Statements.expo "f")).Holds I env := by
+theorem exponent_integer_necessary_for_log_swap (I : FieldInterpretation K) (env : String → K) (x : K)
+    (dom : Defined I (Function.update env "x" x) (variableToThePowerATimesLogarithm "u" "f")) :
+    (Condition.int (aTimesLogarithmOfVariable "f")).Holds I env := by
   obtain ⟨_,h,n,hn,_⟩ := dom
   exact ⟨by simpa [Defined,eval] using h, ⟨n,by simpa [eval] using hn⟩⟩
 
 /-- Both principal powers use precisely the same product inside exp. -/
-theorem lp49LogSwap_native (f u a : ℂ) (hf : f≠0) (hu : u≠0) :
+theorem complex_cpow_mul_log_comm (f u a : ℂ) (hf : f≠0) (hu : u≠0) :
     f^(a*Complex.log u)=u^(a*Complex.log f) := by
   rw [Complex.cpow_def_of_ne_zero hf,Complex.cpow_def_of_ne_zero hu]
   congr 1
@@ -380,9 +380,9 @@ theorem lp49LogSwap_native (f u a : ℂ) (hf : f≠0) (hu : u≠0) :
 end
 
 section
-open OSR OSR.Calculus OSR.IntegrationNum1 Filter Topology
+open OSR OSR.Calculus OSR.Toolkit Filter Topology
 
-def constantLogTerm : Cond := .or (.eq (.var "b") (.int 0)) (.eq (.var "n") (.int 0))
+def constantLogTerm : Condition := .or (.eq (.var "b") (.int 0)) (.eq (.var "n") (.int 0))
 
 theorem hasDerivAt_power_primitive (d u a : ℂ) (k : ℤ)
     (hd : d ≠ 0) (hk : (k:ℂ)+1 ≠ 0) (base : d*u ≠ 0 ∨ 0 ≤ k) :

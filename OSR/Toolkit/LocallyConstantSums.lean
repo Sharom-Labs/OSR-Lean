@@ -11,9 +11,9 @@ namespace OSR.Toolkit
 open OSR OSR.Calculus Filter Topology
 
 /-- `b + a cos u + c sin u` with a linear `u` is not constant near any point, unless `a = c = 0`. -/
-theorem varies_cosine_add_sine {E : Ext ℂ} {a b c d e t : ℂ} (h : a ≠ 0 ∨ c ≠ 0) (he : e ≠ 0) :
-    Varies t fun v => b + a * (Interp.complex.withExt E).cos (d + e * v) +
-      c * (Interp.complex.withExt E).sin (d + e * v) := by
+theorem hasNonzeroDerivativeNear_cosine_add_sine {E : HeadInterpretation ℂ} {a b c d e t : ℂ} (h : a ≠ 0 ∨ c ≠ 0) (he : e ≠ 0) :
+    HasNonzeroDerivativeNear t fun v => b + a * (FieldInterpretation.complex.withHeadInterpretation E).cos (d + e * v) +
+      c * (FieldInterpretation.complex.withHeadInterpretation E).sin (d + e * v) := by
   have hu : ∀ v, HasDerivAt (fun v : ℂ => d + e * v) e v := fun v => by
     simpa using ((hasDerivAt_id v).const_mul e).const_add d
   let g : ℂ → ℂ := fun v => e * (c * Complex.cos (d + e * v) - a * Complex.sin (d + e * v))

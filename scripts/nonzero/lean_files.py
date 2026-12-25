@@ -102,7 +102,7 @@ class Library:
 
     def is_rule(self, b: Block | None) -> bool:
         return b is not None and b.kind in ("def", "abbrev") and bool(
-            re.search(r"(?:def|abbrev) \S+\s*:\s*(?:OSR\.)?(?:Calculus\.)?CRule\b", b.text))
+            re.search(r"(?:def|abbrev) \S+\s*:\s*(?:OSR\.)?(?:Calculus\.)?CalculusRule\b", b.text))
 
     def rules_in(self, b: Block) -> list[Block]:
         """The rule definitions that a definition is built from, through all steps."""

@@ -19,53 +19,53 @@ namespace OSRTest.Readings
 open OSR OSR.Heads Filter Topology
 
 /-- A function defined everywhere. -/
-def total (f : ℝ → ℝ) : PFun ℝ := ⟨f, fun _ => True⟩
+def total (f : ℝ → ℝ) : PartialFunction ℝ := ⟨f, fun _ => True⟩
 
 /-- `x / x`, not defined at `0`. -/
-noncomputable def quotient : PFun ℝ := ⟨fun x => x / x, fun x => x ≠ 0⟩
+noncomputable def quotient : PartialFunction ℝ := ⟨fun x => x / x, fun x => x ≠ 0⟩
 
 /-- `p` of the functions `fs` holds. -/
-def Says (m : Meaning ℝ) (fs : List (PFun ℝ)) : Prop :=
+def Says (m : HeadMeaning ℝ) (fs : List (PartialFunction ℝ)) : Prop :=
   match m with
   | .predicate p => p fs []
   | _ => False
 
-theorem agree_quotient : Says agreeMeaning [quotient, total fun _ => 1] := by
+theorem equalValues_quotient : Says agreeMeaning [quotient, total fun _ => 1] := by
   intro v h _
   exact div_self h
 
 /-- Must fail: `x` and `2 x` agree only at `0`. -/
-theorem not_agree : ¬ Says agreeMeaning [total fun x => x, total fun x => 2 * x] := by
+theorem not_equalValues : ¬ Says agreeMeaning [total fun x => x, total fun x => 2 * x] := by
   intro h
   have := h 1 trivial trivial
   norm_num [total] at this
 
-theorem apart_shift : Says apartMeaning [total fun x => x + 1, total fun x => x] := by
+theorem apart_shift : Says nowhereEqualMeaning [total fun x => x + 1, total fun x => x] := by
   intro v _ _ h
   simp [total] at h
 
 /-- Must fail: `x` and `2 x` meet at `0`. -/
-theorem not_apart : ¬ Says apartMeaning [total fun x => x, total fun x => 2 * x] := by
+theorem not_apart : ¬ Says nowhereEqualMeaning [total fun x => x, total fun x => 2 * x] := by
   intro h
   exact h 0 trivial trivial (by simp [total])
 
-theorem above_shift : Says aboveMeaning [total fun x => x + 1, total fun x => x] := by
+theorem above_shift : Says differByPositiveRealMeaning [total fun x => x + 1, total fun x => x] := by
   intro v _ _
   exact ⟨1, one_pos, by simp [total]⟩
 
 /-- Must fail: `x` is not above `0` for negative `x`. -/
-theorem not_above : ¬ Says aboveMeaning [total fun x => x, total fun _ => 0] := by
+theorem not_above : ¬ Says differByPositiveRealMeaning [total fun x => x, total fun _ => 0] := by
   intro h
   obtain ⟨r, hr, e⟩ := h (-1) trivial trivial
   simp [total] at e
   linarith
 
-theorem differentiable_sq : Says differentiableMeaning [total fun x => x ^ 2] := by
+theorem differentiable_sq : Says isDifferentiableWhereDefinedMeaning [total fun x => x ^ 2] := by
   intro v _
   exact differentiableAt_pow 2
 
 /-- Must fail: `|x|` is defined near `0` and not differentiable there. -/
-theorem not_differentiable : ¬ Says differentiableMeaning [total fun x => |x|] := by
+theorem not_differentiable : ¬ Says isDifferentiableWhereDefinedMeaning [total fun x => |x|] := by
   intro h
   exact not_differentiableAt_abs_zero (h 0 (Eventually.of_forall fun _ => trivial))
 
@@ -80,7 +80,7 @@ theorem not_piecewiseLinear : ¬ Says piecewiseLinearMeaning [total fun _ => 1] 
   exact hc ((h 0 (Eventually.of_forall fun _ => trivial)).unique (hasDerivAt_const 0 1))
 
 /-- The value of a function head, if it is defined. -/
-def Value (m : Meaning ℝ) (xs : List ℝ) (y : ℝ) : Prop :=
+def Value (m : HeadMeaning ℝ) (xs : List ℝ) (y : ℝ) : Prop :=
   match m with
   | .point f d => d xs ∧ f xs = y
   | _ => False

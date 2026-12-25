@@ -11,7 +11,7 @@ public import OSR.Core.Registry
 namespace OSR
 
 /-- Unary operators of the fragment. -/
-inductive Op1 where
+inductive UnaryOperation where
   | neg
   | sin
   | cos
@@ -27,7 +27,7 @@ inductive Op1 where
   deriving DecidableEq, Repr, Inhabited, BEq
 
 /-- Binary operators of the fragment. -/
-inductive Op2 where
+inductive BinaryOperation where
   | add
   | sub
   | mul
@@ -42,7 +42,7 @@ inductive Const where
   deriving DecidableEq, Repr, Inhabited, BEq
 
 /-- The OpenMath symbol of a unary operator. -/
-def Op1.symbol : Op1 → OMSymbol
+def UnaryOperation.symbol : UnaryOperation → OpenMathSymbol
   | .neg => ⟨"arith1", "unary_minus"⟩
   | .sin => ⟨"transc1", "sin"⟩
   | .cos => ⟨"transc1", "cos"⟩
@@ -67,7 +67,7 @@ def Op1.symbol : Op1 → OMSymbol
   | .abs => ⟨"arith1", "abs"⟩
 
 /-- The OpenMath symbol of a binary operator. -/
-def Op2.symbol : Op2 → OMSymbol
+def BinaryOperation.symbol : BinaryOperation → OpenMathSymbol
   | .add => ⟨"arith1", "plus"⟩
   | .sub => ⟨"arith1", "minus"⟩
   | .mul => ⟨"arith1", "times"⟩
@@ -75,11 +75,11 @@ def Op2.symbol : Op2 → OMSymbol
   | .root => ⟨"arith1", "root"⟩
 
 /-- The OpenMath symbol of a constant. -/
-def Const.symbol : Const → OMSymbol
+def Const.symbol : Const → OpenMathSymbol
   | .pi => ⟨"nums1", "pi"⟩
 
 /-- The OpenMath symbol used for powers. -/
-def powerSymbol : OMSymbol := ⟨"arith1", "power"⟩
+def powerSymbol : OpenMathSymbol := ⟨"arith1", "power"⟩
 
 /-- Expressions of the supported fragment. -/
 inductive Expr where
@@ -90,9 +90,9 @@ inductive Expr where
   /-- A named constant. -/
   | const (c : Const)
   /-- A unary application. -/
-  | app1 (op : Op1) (arg : Expr)
+  | app1 (op : UnaryOperation) (arg : Expr)
   /-- A binary application. -/
-  | app2 (op : Op2) (lhs rhs : Expr)
+  | app2 (op : BinaryOperation) (lhs rhs : Expr)
   /-- A power `base ^ exponent`, interpreted only for an integer exponent
   (`arith1#power`). -/
   | pow (base exponent : Expr)
@@ -104,16 +104,16 @@ inductive Expr where
   | nil
   /-- An argument followed by further arguments (core v2). -/
   | cons (arg rest : Expr)
-  /-- A head whose meaning is given by its own module (`OSR.HeadSem`),
+  /-- A head whose meaning is given by its own module (`OSR.HeadSemantics`),
   applied to values (core v2). -/
-  | head (s : OMSymbol) (args : Expr)
+  | head (s : OpenMathSymbol) (args : Expr)
   /-- A function metavariable applied to values: Rubi's `F_[…]`, or a
   wildcard `u_` that depends on `x` (`fn "u" (args [x])`) (core v2). -/
   | fn (f : String) (args : Expr)
   /-- A head applied to functions of the bound variable `x` (`bodies`) and to
   values (`args`): `PolynomialQuotient[P, Q, x]`, `Coeff[P, x, k]`, `D[u, x]`,
   `Sum` (core v2). -/
-  | bind (s : OMSymbol) (x : String) (bodies args : Expr)
+  | bind (s : OpenMathSymbol) (x : String) (bodies args : Expr)
   deriving DecidableEq, Repr, Inhabited, BEq
 
 namespace Expr
@@ -137,7 +137,7 @@ def vars : Expr → List String
   | .bind _ x b a => ((b.vars.filter (· != x)) ++ a.vars).eraseDups
 
 /-- OpenMath symbols occurring in an expression, in first-use order. -/
-def symbols : Expr → List OMSymbol
+def symbols : Expr → List OpenMathSymbol
   | .var _ | .int _ | .nil => []
   | .const c => [c.symbol]
   | .app1 op a => (op.symbol :: a.symbols).eraseDups
@@ -150,7 +150,7 @@ def symbols : Expr → List OMSymbol
 
 /-- The head symbols (`head`, `bind`) of an expression: the symbols whose
 meaning comes from a head module. -/
-def headSymbols : Expr → List OMSymbol
+def headSymbols : Expr → List OpenMathSymbol
   | .var _ | .int _ | .nil | .const _ => []
   | .app1 _ a => a.headSymbols
   | .app2 _ a b | .pow a b | .cons a b => (a.headSymbols ++ b.headSymbols).eraseDups
@@ -159,7 +159,7 @@ def headSymbols : Expr → List OMSymbol
   | .bind s _ b a => (s :: b.headSymbols ++ a.headSymbols).eraseDups
 
 /-- Whether the expression is in the v1 fragment (none of the core v2
-constructors).  The v1 statements (`Holds`, `HoldsF`) are only meaningful for
+constructors).  The v1 statements (`Holds`, `HoldsForAllExponents`) are only meaningful for
 such expressions; the exporter refuses them for any other rule. -/
 def isV1 : Expr → Bool
   | .var _ | .int _ | .const _ => true
@@ -179,20 +179,20 @@ def argsWellPlaced : Expr → Bool
   | .app1 _ a => a.argsWellPlaced && !a.isArgList
   | .app2 _ a b | .pow a b => a.argsWellPlaced && b.argsWellPlaced && !a.isArgList && !b.isArgList
   | .nil | .cons _ _ => false
-  | .head _ a | .fn _ a => argListOk a
-  | .bind _ _ b a => argListOk b && argListOk a
+  | .head _ a | .fn _ a => isWellFormedArgumentList a
+  | .bind _ _ b a => isWellFormedArgumentList b && isWellFormedArgumentList a
 /-- A well-formed argument list. -/
-def argListOk : Expr → Bool
+def isWellFormedArgumentList : Expr → Bool
   | .nil => true
-  | .cons a b => a.argsWellPlaced && !a.isArgList && argListOk b
+  | .cons a b => a.argsWellPlaced && !a.isArgList && isWellFormedArgumentList b
   | _ => false
 end
 
 /-- Every OpenMath symbol the fragment can emit. -/
-@[no_expose] def allSymbols : List OMSymbol :=
-  [Op1.neg, .sin, .cos, .tan, .arctan, .exp, .ln, .sinh, .cosh, .tanh, .coth, .sech, .csch,
-      .cot, .sec, .csc, .arcsin, .arccos, .arcsinh, .arccosh, .arctanh, .abs].map Op1.symbol ++
-  [Op2.add, .sub, .mul, .div, .root].map Op2.symbol ++
+@[no_expose] def allFragmentSymbols : List OpenMathSymbol :=
+  [UnaryOperation.neg, .sin, .cos, .tan, .arctan, .exp, .ln, .sinh, .cosh, .tanh, .coth, .sech, .csch,
+      .cot, .sec, .csc, .arcsin, .arccos, .arcsinh, .arccosh, .arctanh, .abs].map UnaryOperation.symbol ++
+  [BinaryOperation.add, .sub, .mul, .div, .root].map BinaryOperation.symbol ++
   [Const.pi].map Const.symbol ++ [powerSymbol]
 
 /-- Whether the expression is a bare variable. -/

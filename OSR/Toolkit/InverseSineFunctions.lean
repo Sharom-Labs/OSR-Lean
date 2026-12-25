@@ -15,62 +15,62 @@ namespace OSR.Toolkit
 open OSR.FractionalPower OSR.Calculus
 
 /-- `v(x) f (u(x))`. -/
-abbrev productUV (f : Op1) : Expr := .app2 .mul (.fn "v" (.args [.var "x"])) (.app1 f innerU)
+abbrev vTimesInverseFunctionOfU (f : UnaryOperation) : Expr := .app2 .mul (.fn "v" (.args [.var "x"])) (.app1 f innerU)
 
 /-- `1 - u²`. -/
-abbrev oneSubSquare : Expr := .app2 .add (.int 1) (.app2 .mul (.int (-1)) (.pow innerU (.int 2)))
+abbrev oneMinusUSquared : Expr := .app2 .add (.int 1) (.app2 .mul (.int (-1)) (.pow innerU (.int 2)))
 
 section
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
-theorem innerU_defined {f : Op1} (ho : f = .arcsin ∨ f = .arccos) {env : String → 𝕜} {v : 𝕜}
-    (h : DefinedF I P (Function.update env "x" v) (.app1 f innerU)) :
+theorem innerU_defined {f : UnaryOperation} (ho : f = .arcsin ∨ f = .arccos) {env : String → 𝕜} {v : 𝕜}
+    (h : DefinedWithPowers I P (Function.update env "x" v) (.app1 f innerU)) :
     I.ext.fnDefined "u" [v] ∧ I.fnDefined f (I.ext.fn "u" [v]) := by
-  rcases ho with rfl | rfl <;> simpa [DefinedF, DefinedArgsF, evalF, evalArgsF] using h
+  rcases ho with rfl | rfl <;> simpa [DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers] using h
 
-theorem productUV_read {f : Op1} {F : Expr} (ho : f = .arcsin ∨ f = .arccos) (hF : Within (.app1 f innerU) F = true)
-    (hv : Within (.fn "v" (.args [.var "x"])) F = true)
-    (env : String → 𝕜) (v : 𝕜) (h : DefinedF I P (Function.update env "x" v) F) :
-    Defined I (Function.update env "x" v) (productUV f) := by
-  have h1 := innerU_defined ho ((definedF_within F hF).1 h)
-  have h2 := (definedF_within F hv).1 h
-  simp [DefinedF, DefinedArgsF, evalArgsF, evalF] at h2
+theorem defined_vTimesInverseFunctionOfU {f : UnaryOperation} {F : Expr} (ho : f = .arcsin ∨ f = .arccos) (hF : containsSubterm (.app1 f innerU) F = true)
+    (hv : containsSubterm (.fn "v" (.args [.var "x"])) F = true)
+    (env : String → 𝕜) (v : 𝕜) (h : DefinedWithPowers I P (Function.update env "x" v) F) :
+    Defined I (Function.update env "x" v) (vTimesInverseFunctionOfU f) := by
+  have h1 := innerU_defined ho ((definedWithPowers_of_containsSubterm F hF).1 h)
+  have h2 := (definedWithPowers_of_containsSubterm F hv).1 h
+  simp [DefinedWithPowers, DefinedArgumentsWithPowers, evalArgumentsWithPowers, evalWithPowers] at h2
   rcases ho with rfl | rfl <;>
-  · simp [Defined, DefinedArgs, evalArgs, eval]
+  · simp [Defined, DefinedArguments, evalArguments, eval]
     exact ⟨h2, h1⟩
 end
 
-theorem cutThin_innerU_real {E : Ext ℝ} {f : Op1} {F g : Expr} {cs : List Cond}
-    (ho : f = .arcsin ∨ f = .arccos) (hF : Within (.app1 f innerU) F = true)
-    (dd : ReadsDifferentiable (Interp.real.withExt E)) (dn : ReadsNonconstant (Interp.real.withExt E))
-    (hf : ∀ y, (Interp.real.withExt E).fnDefined f y → -1 ≤ y ∧ y ≤ 1)
-    (hg : ∀ env v, DefinedF (Interp.real.withExt E) (PowerExt.realWith E) (Function.update env "x" v) F →
-      Defined (Interp.real.withExt E) (Function.update env "x" v) g)
-    (hs : ∀ c ∈ innerConds g, c ∈ cs)
-    (hl : literalPowers g = true := by first | rfl | assumption) :
-    CutThin (Interp.real.withExt E) (PowerExt.realWith E) "x" cs F [oneSubSquare] := by
+theorem branchCutsAreThin_innerU_real {E : HeadInterpretation ℝ} {f : UnaryOperation} {F g : Expr} {cs : List Condition}
+    (ho : f = .arcsin ∨ f = .arccos) (hF : containsSubterm (.app1 f innerU) F = true)
+    (dd : DifferentiableHeadHasItsMeaning (FieldInterpretation.real.withHeadInterpretation E)) (dn : NonconstantHeadHasItsMeaning (FieldInterpretation.real.withHeadInterpretation E))
+    (hf : ∀ y, (FieldInterpretation.real.withHeadInterpretation E).fnDefined f y → -1 ≤ y ∧ y ≤ 1)
+    (hg : ∀ env v, DefinedWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) (Function.update env "x" v) F →
+      Defined (FieldInterpretation.real.withHeadInterpretation E) (Function.update env "x" v) g)
+    (hs : ∀ c ∈ innerFunctionConditions g, c ∈ cs)
+    (hl : hasOnlyIntegerLiteralExponents g = true := by first | rfl | assumption) :
+    BranchCutsAreThin (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) "x" cs F [oneMinusUSquared] := by
   intro env hc t ht
-  have L := Laws.realWith E
-  have h1 := ht.mono fun v hv => innerU_defined ho ((definedF_within F hF).1 hv)
-  obtain ⟨D, N⟩ := innerConds_facts L.pow dd dn (fun c h => hc c (hs c h)) (h1.mono fun _ h => h.1)
+  have L := InterpretationLaws.realWithHeads E
+  have h1 := ht.mono fun v hv => innerU_defined ho ((definedWithPowers_of_containsSubterm F hF).1 hv)
+  obtain ⟨D, N⟩ := differentiableAt_and_not_eventually_const_of_conditions L.pow dd dn (fun c h => hc c (hs c h)) (h1.mono fun _ h => h.1)
     (ht.mono fun v hv => hg env v hv)
   refine ((frequently_mem_Ioo (a := -1) (b := 1) (by norm_num) (D.mono fun _ h => h.continuousAt)
     (h1.mono fun v hv => hf _ hv.2) N).and_eventually
     (eventually_eventually_nhds.2 (ht.and h1))).mono fun s hs => (hs.1.and hs.2).mono fun v hv =>
-      (definedF_cutAway_real _ _).2 ⟨hv.2.1, fun e he => ?_⟩
+      (definedWithPowers_undefinedOnBranchCutsOf_real _ _).2 ⟨hv.2.1, fun e he => ?_⟩
   obtain rfl := List.mem_singleton.1 he
   obtain ⟨⟨h4, h5⟩, -, h6, -⟩ := hv
-  refine ⟨by simpa [DefinedF, DefinedArgsF, evalF, evalArgsF] using h6, ?_⟩
-  have h8 : 0 < 1 - (Interp.real.withExt E).ext.fn "u" [v] ^ 2 := by nlinarith
+  refine ⟨by simpa [DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers] using h6, ?_⟩
+  have h8 : 0 < 1 - (FieldInterpretation.real.withHeadInterpretation E).ext.fn "u" [v] ^ 2 := by nlinarith
   refine h8.trans_eq ?_
-  simp [evalF, evalArgsF, L.pow.pow_two, sub_eq_add_neg]
+  simp [evalWithPowers, evalArgumentsWithPowers, L.pow.pow_two, sub_eq_add_neg]
 
-theorem arcsinU_offCut_real {E : Ext ℝ} {env : String → ℝ} {F : Expr}
-    (h : DefinedF (Interp.real.withExt E) (PowerExt.realWith E) env (cutAway F [oneSubSquare])) :
-    DefinedF (Interp.real.withExt E) (PowerExt.realWith E) env F ∧ 1 - E.fn "u" [env "x"] ^ 2 ≠ 0 := by
-  refine ((definedF_cutAway_real _ _).1 h).imp id fun h => ?_
+theorem definedWithPowers_and_one_sub_u_sq_ne_zero_real {E : HeadInterpretation ℝ} {env : String → ℝ} {F : Expr}
+    (h : DefinedWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) env (undefinedOnBranchCutsOf F [oneMinusUSquared])) :
+    DefinedWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) env F ∧ 1 - E.fn "u" [env "x"] ^ 2 ≠ 0 := by
+  refine ((definedWithPowers_undefinedOnBranchCutsOf_real _ _).1 h).imp id fun h => ?_
   have h1 := (h _ (List.mem_singleton_self _)).2
-  simp [evalF, evalArgsF, (Laws.realWith E).pow.pow_two] at h1
+  simp [evalWithPowers, evalArgumentsWithPowers, (InterpretationLaws.realWithHeads E).pow.pow_two] at h1
   intro h2
   change |E.fn "u" [env "x"]| < 1 at h1
   have h3 := (sq_lt_one_iff_abs_lt_one (E.fn "u" [env "x"])).2 h1

@@ -56,20 +56,20 @@ theorem differentiableOn_digamma : DifferentiableOn ℂ Complex.digamma gammaReg
     (Complex.differentiableAt_Gamma z hz).differentiableWithinAt
   exact (h1.deriv isOpen_gammaRegular).div h1 fun z hz => Complex.Gamma_ne_zero hz
 
-theorem differentiableOn_iteratedDeriv_digamma (k : ℕ) :
+theorem differentiableOn_iterated_deriv_digamma (k : ℕ) :
     DifferentiableOn ℂ (iteratedDeriv k Complex.digamma) gammaRegular := by
   induction k with
   | zero => simpa using differentiableOn_digamma
   | succ k ih => rw [iteratedDeriv_succ]; exact ih.deriv isOpen_gammaRegular
 
-theorem hasDerivAt_iteratedDeriv_digamma (k : ℕ) {z : ℂ} (hz : z ∈ gammaRegular) :
+theorem hasDerivAt_iterated_deriv_digamma (k : ℕ) {z : ℂ} (hz : z ∈ gammaRegular) :
     HasDerivAt (iteratedDeriv k Complex.digamma) (iteratedDeriv (k + 1) Complex.digamma z) z := by
   rw [iteratedDeriv_succ]
-  exact ((differentiableOn_iteratedDeriv_digamma k).differentiableAt
+  exact ((differentiableOn_iterated_deriv_digamma k).differentiableAt
     (isOpen_gammaRegular.mem_nhds hz)).hasDerivAt
 
 /-- The integral along the segment from `1` of a function holomorphic on the slit plane. -/
-theorem hasDerivAt_primitive_one {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f Complex.slitPlane) {z : ℂ}
+theorem hasDerivAt_primitive_based_at_one {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f Complex.slitPlane) {z : ℂ}
     (hz : z ∈ Complex.slitPlane) :
     HasDerivAt (fun v => primitive (fun w => f (1 + w)) (v - 1)) (f z) z := by
   have h1 := hasDerivAt_primitive_of_segment (f := fun w => f (1 + w)) (z := z - 1)
@@ -83,18 +83,18 @@ theorem hasDerivAt_primitive_one {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f 
 
 theorem hasDerivAt_negPolyGamma_zero {z : ℂ} (hz : z ∈ Complex.slitPlane) :
     HasDerivAt (negPolyGamma 0) (Complex.digamma z) z :=
-  hasDerivAt_primitive_one (differentiableOn_digamma.mono slitPlane_subset_gammaRegular) hz
+  hasDerivAt_primitive_based_at_one (differentiableOn_digamma.mono slitPlane_subset_gammaRegular) hz
 
 theorem differentiableOn_negPolyGamma (k : ℕ) :
     DifferentiableOn ℂ (negPolyGamma k) Complex.slitPlane := by
   induction k with
   | zero => exact fun z hz => (hasDerivAt_negPolyGamma_zero hz).differentiableAt.differentiableWithinAt
   | succ k ih => exact fun z hz =>
-      ((hasDerivAt_primitive_one ih hz).const_add _).differentiableAt.differentiableWithinAt
+      ((hasDerivAt_primitive_based_at_one ih hz).const_add _).differentiableAt.differentiableWithinAt
 
 theorem hasDerivAt_negPolyGamma_succ (k : ℕ) {z : ℂ} (hz : z ∈ Complex.slitPlane) :
     HasDerivAt (negPolyGamma (k + 1)) (negPolyGamma k z) z :=
-  (hasDerivAt_primitive_one (differentiableOn_negPolyGamma k) hz).const_add _
+  (hasDerivAt_primitive_based_at_one (differentiableOn_negPolyGamma k) hz).const_add _
 
 open Classical in
 /-- `ψ⁽ⁿ⁾(z)` for an integer `n`. -/
@@ -121,16 +121,16 @@ theorem complexPolyGamma_neg (k : ℕ) (z : ℂ) :
   rw [complexPolyGamma, dite_eq_right h0, dite_eq_left h, e]
 
 /-- Where `ψ⁽ⁿ⁾` is holomorphic: `n ≥ 0` off the poles, `n < 0` off `(-∞, 0]`. -/
-def PolyGammaDomain (n : ℂ) : Set ℂ :=
+def polyGammaDomain (n : ℂ) : Set ℂ :=
   {z | (∃ k : ℕ, n = k) ∧ (∀ m : ℕ, z ≠ -m) ∨ (∃ k : ℕ, n = -(k + 1)) ∧ z ∈ Complex.slitPlane}
 
 /-- `(ψ⁽ⁿ⁾)' = ψ⁽ⁿ⁺¹⁾`. -/
-theorem hasDerivAt_complexPolyGamma {n z : ℂ} (h : z ∈ PolyGammaDomain n) :
+theorem hasDerivAt_complexPolyGamma {n z : ℂ} (h : z ∈ polyGammaDomain n) :
     HasDerivAt (complexPolyGamma n) (complexPolyGamma (n + 1) z) z := by
   rcases h with ⟨⟨k, rfl⟩, hz⟩ | ⟨⟨k, rfl⟩, hz⟩
   · rw [funext (complexPolyGamma_natCast k), show (k : ℂ) + 1 = ((k + 1 : ℕ) : ℂ) by push_cast; rfl,
       complexPolyGamma_natCast]
-    exact hasDerivAt_iteratedDeriv_digamma k hz
+    exact hasDerivAt_iterated_deriv_digamma k hz
   · rw [funext (complexPolyGamma_neg k)]
     cases k with
     | zero =>
@@ -142,8 +142,8 @@ theorem hasDerivAt_complexPolyGamma {n z : ℂ} (h : z ∈ PolyGammaDomain n) :
         complexPolyGamma_neg]
       exact hasDerivAt_negPolyGamma_succ k hz
 
-theorem polyGammaDomain_add_one {n z : ℂ} (h : z ∈ PolyGammaDomain n) :
-    z ∈ PolyGammaDomain (n + 1) := by
+theorem polyGammaDomain_add_one {n z : ℂ} (h : z ∈ polyGammaDomain n) :
+    z ∈ polyGammaDomain (n + 1) := by
   rcases h with ⟨⟨k, rfl⟩, hz⟩ | ⟨⟨k, rfl⟩, hz⟩
   · exact Or.inl ⟨⟨k + 1, by push_cast; rfl⟩, hz⟩
   · cases k with
@@ -156,17 +156,17 @@ theorem polyGammaDomain_add_one {n z : ℂ} (h : z ∈ PolyGammaDomain n) :
 noncomputable def realPolyGamma (n x : ℝ) : ℝ := (complexPolyGamma n x).re
 
 /-- Where `ψ⁽ⁿ⁾` is real and smooth: `n ≥ 0` off the poles, `n < 0` for `x > 0`. -/
-def RealPolyGammaDomain (n : ℝ) : Set ℝ :=
+def realPolyGammaDomain (n : ℝ) : Set ℝ :=
   {x | (∃ k : ℕ, n = k) ∧ (∀ m : ℕ, x ≠ -m) ∨ (∃ k : ℕ, n = -(k + 1)) ∧ 0 < x}
 
-theorem realPolyGammaDomain_ofReal {n x : ℝ} (h : x ∈ RealPolyGammaDomain n) :
-    (x : ℂ) ∈ PolyGammaDomain n := by
+theorem realPolyGammaDomain_ofReal {n x : ℝ} (h : x ∈ realPolyGammaDomain n) :
+    (x : ℂ) ∈ polyGammaDomain n := by
   rcases h with ⟨⟨k, rfl⟩, hz⟩ | ⟨⟨k, rfl⟩, hz⟩
   · exact Or.inl ⟨⟨k, by push_cast; rfl⟩, fun m hm => hz m (by exact_mod_cast hm)⟩
   · exact Or.inr ⟨⟨k, by push_cast; rfl⟩, Or.inl (by simpa using hz)⟩
 
 /-- `(ψ⁽ⁿ⁾)' = ψ⁽ⁿ⁺¹⁾` over ℝ. -/
-theorem hasDerivAt_realPolyGamma {n x : ℝ} (h : x ∈ RealPolyGammaDomain n) :
+theorem hasDerivAt_realPolyGamma {n x : ℝ} (h : x ∈ realPolyGammaDomain n) :
     HasDerivAt (realPolyGamma n) (realPolyGamma (n + 1) x) x := by
   have h1 := (hasDerivAt_complexPolyGamma (realPolyGammaDomain_ofReal h)).real_of_complex
   refine h1.congr_deriv ?_
@@ -181,7 +181,7 @@ theorem im_deriv_eq_zero {f : ℂ → ℂ} {f' : ℂ} {x : ℝ} (hf : HasDerivAt
     Complex.imCLM.hasFDerivAt.comp_hasDerivAt x hf.comp_ofReal
   exact h1.unique ((hasDerivAt_const x (0 : ℝ)).congr_of_eventuallyEq h)
 
-theorem im_primitive_one {f : ℂ → ℂ} (hf : ∀ y : ℝ, 0 < y → (f y).im = 0) {x : ℝ} (hx : 0 < x) :
+theorem im_primitive_shifted_eq_zero_of_pos {f : ℂ → ℂ} (hf : ∀ y : ℝ, 0 < y → (f y).im = 0) {x : ℝ} (hx : 0 < x) :
     (primitive (fun w => f (1 + w)) (x - 1 : ℂ)).im = 0 := by
   have h1 : primitive (fun w => f (1 + w)) (x - 1 : ℂ) =
       ((∫ t in (0 : ℝ)..x - 1, (f (1 + t)).re : ℝ) : ℂ) := by
@@ -214,13 +214,13 @@ theorem im_digamma (k : ℕ) {x : ℝ} (hx : ∀ m : ℕ, x ≠ -m) :
     rw [iteratedDeriv_zero, Complex.digamma_def, logDeriv_apply, h2, Complex.Gamma_ofReal,
       ← Complex.ofReal_div, Complex.ofReal_im]
   | succ k ih =>
-    exact im_deriv_eq_zero (hasDerivAt_iteratedDeriv_digamma k (hr hx))
+    exact im_deriv_eq_zero (hasDerivAt_iterated_deriv_digamma k (hr hx))
       ((hev hx).mono fun v hv => ih hv)
 
 theorem im_negPolyGamma (k : ℕ) {x : ℝ} (hx : 0 < x) : (negPolyGamma k x).im = 0 := by
   induction k generalizing x with
   | zero =>
-    refine im_primitive_one (fun y hy => ?_) hx
+    refine im_primitive_shifted_eq_zero_of_pos (fun y hy => ?_) hx
     simpa using im_digamma 0 (x := y) fun m hm => by
       rw [hm] at hy; linarith [m.cast_nonneg (α := ℝ)]
   | succ k ih =>
@@ -231,10 +231,10 @@ theorem im_negPolyGamma (k : ℕ) {x : ℝ} (hx : 0 < x) : (negPolyGamma k x).im
       rw [uIoc_of_le zero_le_one] at ht
       exact Complex.ext rfl (by simpa using ih ht.1)
     simp only [negPolyGamma]
-    rw [Complex.add_im, h1, Complex.ofReal_im, im_primitive_one (fun y hy => ih hy) hx, add_zero]
+    rw [Complex.add_im, h1, Complex.ofReal_im, im_primitive_shifted_eq_zero_of_pos (fun y hy => ih hy) hx, add_zero]
 
 /-- The complex function extends the real one. -/
-theorem complexPolyGamma_ofReal {n x : ℝ} (h : x ∈ RealPolyGammaDomain n) :
+theorem complexPolyGamma_ofReal {n x : ℝ} (h : x ∈ realPolyGammaDomain n) :
     complexPolyGamma n x = realPolyGamma n x := by
   refine Complex.ext rfl ?_
   rw [Complex.ofReal_im]

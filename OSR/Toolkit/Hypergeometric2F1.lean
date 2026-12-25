@@ -13,7 +13,7 @@ import Mathlib.Analysis.Complex.TaylorSeries
 
 RUBI uses `Hypergeometric2F1[a, b, c, z]` with `c = b + 1` or `c = a + 1`.  For these the function is
 a solution of a first-order equation, `z F' + b F = b (1 - z)^(-a)`, and an integral along the segment
-`[0, z]` (`OSR.Toolkit.rayIntegral`).  `hypergeometric2F1_eq` says that it is Mathlib's `₂F₁`, the sum
+`[0, z]` (`OSR.Toolkit.rayIntegral`).  `hypergeometric2F1_eq_mathlib_of_norm_lt_one` says that it is Mathlib's `₂F₁`, the sum
 of the power series, for `‖z‖ < 1`.
 -/
 
@@ -22,12 +22,12 @@ namespace OSR.Toolkit
 open Filter Topology Set
 
 /-- The first parameter is `0, -1, -2, …`: the function is a polynomial. -/
-def NonposInt {𝕜 : Type} [Field 𝕜] (a : 𝕜) : Prop := ∃ n : ℕ, a = -n
+def IsNonpositiveInteger {𝕜 : Type} [Field 𝕜] (a : 𝕜) : Prop := ∃ n : ℕ, a = -n
 
 /-- Where `₂F₁(a, b; c; z)` is defined here; `Off z` says that `z` is not on the cut. -/
 def Hypergeometric2F1Domain {𝕜 : Type} [Field 𝕜] (Off : 𝕜 → Prop) (a b c z : 𝕜) : Prop :=
-  (c = b + 1 ∧ ¬NonposInt b ∧ (Off z ∨ NonposInt a)) ∨
-    (c = a + 1 ∧ ¬NonposInt a ∧ (Off z ∨ NonposInt b))
+  (c = b + 1 ∧ ¬IsNonpositiveInteger b ∧ (Off z ∨ IsNonpositiveInteger a)) ∨
+    (c = a + 1 ∧ ¬IsNonpositiveInteger a ∧ (Off z ∨ IsNonpositiveInteger b))
 
 /-- `₂F₁(a, b; c; z)` for `c = b + 1` or `c = a + 1`. -/
 noncomputable def hypergeometric2F1 (a b c z : ℂ) : ℂ :=
@@ -39,10 +39,10 @@ noncomputable def hypergeometric2F1 (a b c z : ℂ) : ℂ :=
 noncomputable def realHypergeometric2F1 (a b c x : ℝ) : ℝ := (hypergeometric2F1 a b c x).re
 
 /-- `(1 - w)^(-a)` is holomorphic near the segment `[0, z]`. -/
-theorem exists_ray_region {a z : ℂ} (h : 1 - z ∈ Complex.slitPlane ∨ NonposInt a) :
+theorem exists_isOpen_differentiableOn_one_sub_cpow {a z : ℂ} (h : 1 - z ∈ Complex.slitPlane ∨ IsNonpositiveInteger a) :
     ∃ U : Set ℂ, IsOpen U ∧ DifferentiableOn ℂ (fun w => (1 - w) ^ (-a)) U ∧
       (∀ t ∈ Icc (0 : ℝ) 1, (t : ℂ) * z ∈ U) ∧
-      ∀ w ∈ U, 1 - w ∈ Complex.slitPlane ∨ NonposInt a := by
+      ∀ w ∈ U, 1 - w ∈ Complex.slitPlane ∨ IsNonpositiveInteger a := by
   rcases h with h | ⟨n, rfl⟩
   · refine ⟨(fun w => 1 - w) ⁻¹' Complex.slitPlane,
       Complex.isOpen_slitPlane.preimage (by fun_prop), fun w hw => ?_, fun t ht => ?_,
@@ -70,28 +70,28 @@ theorem hypergeometric2F1_symm {a b c : ℂ} (z : ℂ) (h : c = b + 1 ∨ c = a 
   · simp [h1, h2, show ¬a = b from fun h => h1 (h ▸ h2)]
   · tauto
 
-theorem not_nonposInt {𝕜 : Type} [Field 𝕜] {b : 𝕜} : ¬NonposInt b ↔ ∀ m : ℕ, b ≠ -m := by
-  simp [NonposInt]
+theorem not_isNonpositiveInteger_iff {𝕜 : Type} [Field 𝕜] {b : 𝕜} : ¬IsNonpositiveInteger b ↔ ∀ m : ℕ, b ≠ -m := by
+  simp [IsNonpositiveInteger]
 
 /-- The first-order equation. -/
-theorem hypergeometric2F1_deriv {a b z : ℂ} (hb : ¬NonposInt b)
-    (h : 1 - z ∈ Complex.slitPlane ∨ NonposInt a) :
+theorem hypergeometric2F1_deriv {a b z : ℂ} (hb : ¬IsNonpositiveInteger b)
+    (h : 1 - z ∈ Complex.slitPlane ∨ IsNonpositiveInteger a) :
     ∃ F', HasDerivAt (hypergeometric2F1 a b (b + 1)) F' z ∧
       z * F' + b * hypergeometric2F1 a b (b + 1) z = b * (1 - z) ^ (-a) := by
-  obtain ⟨U, hU, hf, hz, -⟩ := exists_ray_region h
-  have := rayIntegral_deriv (not_nonposInt.1 hb) hU hf hz
+  obtain ⟨U, hU, hf, hz, -⟩ := exists_isOpen_differentiableOn_one_sub_cpow h
+  have := rayIntegral_deriv (not_isNonpositiveInteger_iff.1 hb) hU hf hz
   have e : hypergeometric2F1 a b (b + 1) = rayIntegral b (fun w => (1 - w) ^ (-a)) := by
     funext w; simp [hypergeometric2F1]
   rwa [e]
 
-theorem nonposInt_ofReal {a : ℝ} : NonposInt (a : ℂ) ↔ NonposInt a := by
-  simp only [NonposInt]
+theorem isNonpositiveInteger_ofReal {a : ℝ} : IsNonpositiveInteger (a : ℂ) ↔ IsNonpositiveInteger a := by
+  simp only [IsNonpositiveInteger]
   exact exists_congr fun n => by rw [← Complex.ofReal_natCast, ← Complex.ofReal_neg, Complex.ofReal_inj]
 
-theorem one_sub_ofReal_mem {x : ℝ} : 1 - (x : ℂ) ∈ Complex.slitPlane ↔ x < 1 := by
+theorem one_sub_ofReal_mem_slitPlane_iff {x : ℝ} : 1 - (x : ℂ) ∈ Complex.slitPlane ↔ x < 1 := by
   rw [← Complex.ofReal_one, ← Complex.ofReal_sub, Complex.ofReal_mem_slitPlane, sub_pos]
 
-theorem one_sub_cpow_ofReal {a x : ℝ} (h : x < 1 ∨ NonposInt a) :
+theorem one_sub_cpow_ofReal {a x : ℝ} (h : x < 1 ∨ IsNonpositiveInteger a) :
     (1 - (x : ℂ)) ^ (-(a : ℂ)) = (((1 - x) ^ (-a) : ℝ) : ℂ) := by
   rcases h with h | ⟨n, rfl⟩
   · rw [Complex.ofReal_cpow (sub_pos.2 h).le]; push_cast; rfl
@@ -104,13 +104,13 @@ theorem one_sub_cpow_ofReal {a x : ℝ} (h : x < 1 ∨ NonposInt a) :
 theorem hypergeometric2F1_ofReal {a b c x : ℝ}
     (h : Hypergeometric2F1Domain (fun x : ℝ => x < 1) a b c x) :
     hypergeometric2F1 a b c x = realHypergeometric2F1 a b c x := by
-  have key : ∀ {a b : ℝ}, (x < 1 ∨ NonposInt a) →
+  have key : ∀ {a b : ℝ}, (x < 1 ∨ IsNonpositiveInteger a) →
       (hypergeometric2F1 a b ((b : ℂ) + 1) x).im = 0 := fun {a b} h => by
-    obtain ⟨U, hU, hf, hz, hr⟩ := exists_ray_region (a := (a : ℂ)) (z := (x : ℂ))
-      (h.imp one_sub_ofReal_mem.2 nonposInt_ofReal.2)
-    simp only [hypergeometric2F1, if_true]
+    obtain ⟨U, hU, hf, hz, hr⟩ := exists_isOpen_differentiableOn_one_sub_cpow (a := (a : ℂ)) (z := (x : ℂ))
+      (h.imp one_sub_ofReal_mem_slitPlane_iff.2 isNonpositiveInteger_ofReal.2)
+    simp only [hypergeometric2F1, ite_true]
     exact rayIntegral_im hU hf (fun y hy => by
-      rw [one_sub_cpow_ofReal ((hr _ hy).imp one_sub_ofReal_mem.1 nonposInt_ofReal.1),
+      rw [one_sub_cpow_ofReal ((hr _ hy).imp one_sub_ofReal_mem_slitPlane_iff.1 isNonpositiveInteger_ofReal.1),
         Complex.ofReal_im]) hz
   have h1 : (hypergeometric2F1 a b c x).im = 0 := by
     rcases h with ⟨rfl, -, h⟩ | ⟨rfl, -, h⟩
@@ -119,11 +119,11 @@ theorem hypergeometric2F1_ofReal {a b c x : ℝ}
       simpa using key h
   exact Complex.ext rfl (by simpa using h1)
 
-theorem realHypergeometric2F1_deriv {a b x : ℝ} (hb : ¬NonposInt b) (h : x < 1 ∨ NonposInt a) :
+theorem realHypergeometric2F1_deriv {a b x : ℝ} (hb : ¬IsNonpositiveInteger b) (h : x < 1 ∨ IsNonpositiveInteger a) :
     ∃ F', HasDerivAt (realHypergeometric2F1 a b (b + 1)) F' x ∧
       x * F' + b * realHypergeometric2F1 a b (b + 1) x = b * (1 - x) ^ (-a) := by
   obtain ⟨F', h1, h2⟩ := hypergeometric2F1_deriv (a := a) (b := b) (z := x)
-    (nonposInt_ofReal.not.2 hb) (h.imp one_sub_ofReal_mem.2 nonposInt_ofReal.2)
+    (isNonpositiveInteger_ofReal.not.2 hb) (h.imp one_sub_ofReal_mem_slitPlane_iff.2 isNonpositiveInteger_ofReal.2)
   refine ⟨F'.re, ?_, ?_⟩
   · have := h1.real_of_complex
     unfold realHypergeometric2F1
@@ -133,7 +133,7 @@ theorem realHypergeometric2F1_deriv {a b x : ℝ} (hb : ¬NonposInt b) (h : x < 
   have := congrArg Complex.re h2
   simpa [realHypergeometric2F1, ← Complex.ofReal_mul] using this
 
-theorem iteratedDeriv_one_sub_cpow (a : ℂ) (n : ℕ) : ∀ w ∈ Metric.ball (0 : ℂ) 1,
+theorem iterated_deriv_one_sub_cpow (a : ℂ) (n : ℕ) : ∀ w ∈ Metric.ball (0 : ℂ) 1,
     iteratedDeriv n (fun w => (1 - w) ^ (-a)) w =
       (ascPochhammer ℂ n).eval a * (1 - w) ^ (-a - n) := by
   induction n with
@@ -150,9 +150,9 @@ theorem iteratedDeriv_one_sub_cpow (a : ℂ) (n : ℕ) : ∀ w ∈ Metric.ball (
     simp only [id]
     ring
 
-theorem ascPochhammer_ratio {b : ℂ} (hb : ¬NonposInt b) (n : ℕ) :
+theorem ascPochhammer_ratio {b : ℂ} (hb : ¬IsNonpositiveInteger b) (n : ℕ) :
     (ascPochhammer ℂ n).eval b * ((ascPochhammer ℂ n).eval (b + 1))⁻¹ = b * (b + n)⁻¹ := by
-  have h := not_nonposInt.1 hb
+  have h := not_isNonpositiveInteger_iff.1 hb
   have h0 : ∀ m : ℕ, b + m ≠ 0 := fun m e => h m (eq_neg_of_add_eq_zero_left e)
   have hp : ∀ n : ℕ, (ascPochhammer ℂ n).eval (b + 1) ≠ 0 ∧
       (ascPochhammer ℂ n).eval b * (b + n) = b * (ascPochhammer ℂ n).eval (b + 1) := by
@@ -171,7 +171,7 @@ theorem ascPochhammer_ratio {b : ℂ} (hb : ¬NonposInt b) (n : ℕ) :
   linear_combination h2
 
 /-- For `‖z‖ < 1` the function is the sum of the hypergeometric series. -/
-theorem hypergeometric2F1_eq {a b c z : ℂ} (hb : ¬NonposInt b) (hc : c = b + 1) (hz : ‖z‖ < 1) :
+theorem hypergeometric2F1_eq_mathlib_of_norm_lt_one {a b c z : ℂ} (hb : ¬IsNonpositiveInteger b) (hc : c = b + 1) (hz : ‖z‖ < 1) :
     hypergeometric2F1 a b c z = ₂F₁ a b c z := by
   subst hc
   set F := hypergeometric2F1 a b (b + 1)
@@ -218,8 +218,8 @@ theorem hypergeometric2F1_eq {a b c z : ℂ} (hb : ¬NonposInt b) (hc : c = b + 
   rw [ordinaryHypergeometric_eq_tsum]
   refine hT.tsum_eq.symm.trans (tsum_congr fun n => ?_)
   have h1 := key n 0 h0
-  rw [iteratedDeriv_one_sub_cpow a n 0 h0] at h1
-  have h2 : b + n ≠ 0 := fun e => not_nonposInt.1 hb n (eq_neg_of_add_eq_zero_left e)
+  rw [iterated_deriv_one_sub_cpow a n 0 h0] at h1
+  have h2 : b + n ≠ 0 := fun e => not_isNonpositiveInteger_iff.1 hb n (eq_neg_of_add_eq_zero_left e)
   have h3 : iteratedDeriv n F 0 = b * (b + n)⁻¹ * (ascPochhammer ℂ n).eval a := by
     field_simp
     simpa [mul_comm] using h1

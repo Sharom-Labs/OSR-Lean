@@ -6,7 +6,7 @@ public import OSR.Heads.Atan2
 
 /-! # `x cos u + y sin u` as one cosine
 
-RUBI rewrites `x cos u + y sin u` as `√(x² + y²) cos (u - Atan2[x, y])`.  `PhaseCalc` states this, and
+RUBI rewrites `x cos u + y sin u` as `√(x² + y²) cos (u - Atan2[x, y])`.  `PhaseAngleLaws` states this, and
 the version with a sine, for an interpretation that reads `Atan2`; one proof then serves ℝ and ℂ. -/
 
 namespace OSR.Toolkit
@@ -14,29 +14,29 @@ namespace OSR.Toolkit
 open OSR OSR.Heads OSR.FractionalPower
 
 /-- `I` reads the head `s` as the angle of `(x, y)`. -/
-structure PhaseCalc {𝕜 : Type} [Field 𝕜] (I : Interp 𝕜) (s : OMSymbol) : Prop where
+structure PhaseAngleLaws {𝕜 : Type} [Field 𝕜] (I : FieldInterpretation 𝕜) (s : OpenMathSymbol) : Prop where
   dom : ∀ x y, I.ext.headDefined s [x, y] → I.rootDefined (x ^ 2 + y ^ 2) 2 ∧ x ^ 2 + y ^ 2 ≠ 0
   cos_sub : ∀ x y u, x ^ 2 + y ^ 2 ≠ 0 →
     I.root (x ^ 2 + y ^ 2) 2 * I.cos (u + -I.ext.head s [x, y]) = x * I.cos u + y * I.sin u
   sin_add : ∀ x y u, x ^ 2 + y ^ 2 ≠ 0 →
     I.root (x ^ 2 + y ^ 2) 2 * I.sin (I.ext.head s [x, y] + u) = x * I.sin u + y * I.cos u
 
-theorem atan2_supported_real : Supported HeadSem.real [atan2] := by simp [Supported, atan2]
+theorem atan2_allHeadsHaveMeaning_real : AllHeadsHaveMeaning HeadSemantics.real [atan2] := by simp [AllHeadsHaveMeaning, atan2]
 
-theorem atan2_supported_complex : Supported HeadSem.complex [atan2] := by simp [Supported, atan2]
+theorem atan2_allHeadsHaveMeaning_complex : AllHeadsHaveMeaning HeadSemantics.complex [atan2] := by simp [AllHeadsHaveMeaning, atan2]
 
 /-- Over ℝ the angle is defined at every point but `(0, 0)`. -/
-theorem atan2_defined_real {E : Ext ℝ} (hE : E.Admits HeadSem.real [atan2]) {x y : ℝ}
+theorem atan2_defined_real {E : HeadInterpretation ℝ} (hE : E.Admits HeadSemantics.real [atan2]) {x y : ℝ}
     (h0 : x ^ 2 + y ^ 2 ≠ 0) : E.headDefined ⟨"rubi1", "Atan2"⟩ [x, y] := by
   have h := hE atan2 (by simp) _ rfl
-  simp only [Ext.Gives, atan2] at h
+  simp only [HeadInterpretation.GivesMeaning, atan2] at h
   exact (h [x, y]).2.2 h0
 
-theorem PhaseCalc.real {E : Ext ℝ} (hE : E.Admits HeadSem.real [atan2]) :
-    PhaseCalc (Interp.real.withExt E) ⟨"rubi1", "Atan2"⟩ := by
+theorem PhaseAngleLaws.real {E : HeadInterpretation ℝ} (hE : E.Admits HeadSemantics.real [atan2]) :
+    PhaseAngleLaws (FieldInterpretation.real.withHeadInterpretation E) ⟨"rubi1", "Atan2"⟩ := by
   have h := hE atan2 (by simp) _ rfl
-  simp only [Ext.Gives, atan2] at h
-  refine ⟨fun x y hd => ⟨⟨(intValue?_eq _ _).2 (by norm_num), by positivity⟩, (h [x, y]).2.1 hd⟩, fun x y u h0 => ?_, fun x y u h0 => ?_⟩
+  simp only [HeadInterpretation.GivesMeaning, atan2] at h
+  refine ⟨fun x y hd => ⟨⟨(intValue?_eq_some_iff _ _).2 (by norm_num), by positivity⟩, (h [x, y]).2.1 hd⟩, fun x y u h0 => ?_, fun x y u h0 => ?_⟩
   · change √(x ^ 2 + y ^ 2) * Real.cos (u + -E.head _ [x, y]) = x * Real.cos u + y * Real.sin u
     rw [(h [x, y]).1, Real.cos_add, Real.cos_neg, Real.sin_neg]
     linear_combination Real.cos u * sqrt_mul_cos_realAtan2 h0
@@ -46,13 +46,13 @@ theorem PhaseCalc.real {E : Ext ℝ} (hE : E.Admits HeadSem.real [atan2]) :
     linear_combination Real.sin u * sqrt_mul_cos_realAtan2 h0
       + Real.cos u * sqrt_mul_sin_realAtan2 h0
 
-theorem PhaseCalc.complex {E : Ext ℂ} (hE : E.Admits HeadSem.complex [atan2]) :
-    PhaseCalc (Interp.complex.withExt E) ⟨"rubi1", "Atan2"⟩ := by
+theorem PhaseAngleLaws.complex {E : HeadInterpretation ℂ} (hE : E.Admits HeadSemantics.complex [atan2]) :
+    PhaseAngleLaws (FieldInterpretation.complex.withHeadInterpretation E) ⟨"rubi1", "Atan2"⟩ := by
   have h := hE atan2 (by simp) _ rfl
-  simp only [Ext.Gives, atan2] at h
+  simp only [HeadInterpretation.GivesMeaning, atan2] at h
   refine ⟨fun x y hd => ?_, fun x y u h0 => ?_, fun x y u h0 => ?_⟩
   · have h1 := ((h [x, y]).2.1 hd).1
-    exact ⟨⟨(intValue?_eq _ _).2 (by norm_num), Or.inl h1⟩, Complex.slitPlane_ne_zero h1⟩
+    exact ⟨⟨(intValue?_eq_some_iff _ _).2 (by norm_num), Or.inl h1⟩, Complex.slitPlane_ne_zero h1⟩
   · change complexRadius x y * Complex.cos (u + -E.head _ [x, y]) =
       x * Complex.cos u + y * Complex.sin u
     rw [(h [x, y]).1, Complex.cos_add, Complex.cos_neg, Complex.sin_neg]
@@ -65,15 +65,15 @@ theorem PhaseCalc.complex {E : Ext ℂ} (hE : E.Admits HeadSem.complex [atan2]) 
       + Complex.cos u * radius_mul_sin_complexAtan2 h0
 
 /-- A power of `√r w`, for `r > 0`. -/
-structure ScaledPow {𝕜 : Type} [Field 𝕜] (I : Interp 𝕜) (P : PowerExt I) : Prop where
+structure ScaledPower {𝕜 : Type} [Field 𝕜] (I : FieldInterpretation 𝕜) (P : PowerExtension I) : Prop where
   ne : ∀ r, I.lt 0 r → r ≠ 0
   base : ∀ r n, I.lt 0 r → P.powDefined r n
   dom : ∀ r w n, I.lt 0 r → (P.powDefined (I.root r 2 * w) n ↔ P.powDefined w n)
   pow : ∀ r w n, I.lt 0 r → P.powDefined w n →
     P.pow (I.root r 2 * w) n = P.pow r (n * 2⁻¹) * P.pow w n
 
-theorem ScaledPow.real (E : Ext ℝ) :
-    ScaledPow (Interp.real.withExt E) (PowerExt.realWith E) := by
+theorem ScaledPower.real (E : HeadInterpretation ℝ) :
+    ScaledPower (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) := by
   have hdom : ∀ r w n : ℝ, 0 < r →
       ((0 < √r * w ∨ (√r * w ≠ 0 ∧ ∃ k : ℤ, n = k)) ↔ (0 < w ∨ (w ≠ 0 ∧ ∃ k : ℤ, n = k))) :=
     fun r w n hr => by
@@ -90,26 +90,26 @@ theorem ScaledPow.real (E : Ext ℝ) :
   · exact Real.mul_rpow h.le (le_of_lt hw)
   · simp only [Real.rpow_intCast, mul_zpow]
 
-theorem ScaledPow.complex (E : Ext ℂ) :
-    ScaledPow (Interp.complex.withExt E) (PowerExt.complexWith E) := by
-  have hpos : ∀ c : ℂ, Interp.complex.lt 0 c → ∃ r : ℝ, 0 < r ∧ c = r := fun c hc =>
+theorem ScaledPower.complex (E : HeadInterpretation ℂ) :
+    ScaledPower (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) := by
+  have hpos : ∀ c : ℂ, FieldInterpretation.complex.lt 0 c → ∃ r : ℝ, 0 < r ∧ c = r := fun c hc =>
     ⟨c.re, by simpa using hc.2.2, Complex.ext (by simp) (by simpa using hc.2.1)⟩
-  have hs : ∀ r : ℝ, 0 < r → FnC.sqrt r = (√r : ℝ) := fun r hr => by
-    rw [FnC.sqrt, Real.sqrt_eq_rpow, Complex.ofReal_cpow hr.le]
+  have hs : ∀ r : ℝ, 0 < r → ComplexFunctions.sqrt r = (√r : ℝ) := fun r hr => by
+    rw [ComplexFunctions.sqrt, Real.sqrt_eq_rpow, Complex.ofReal_cpow hr.le]
     norm_num
   refine ⟨fun c hc => ?_, fun c n hc => ?_, fun c w n hc => ?_, fun c w n hc hw => ?_⟩ <;>
     obtain ⟨r, hr, rfl⟩ := hpos c hc
   · exact_mod_cast hr.ne'
   · exact Or.inl (Or.inl (by simpa using hr))
   · have h := Real.sqrt_pos.2 hr
-    change (FnC.sqrt r * w ∈ Complex.slitPlane ∨ (FnC.sqrt r * w ≠ 0 ∧ ∃ k : ℤ, n = k)) ↔
+    change (ComplexFunctions.sqrt r * w ∈ Complex.slitPlane ∨ (ComplexFunctions.sqrt r * w ≠ 0 ∧ ∃ k : ℤ, n = k)) ↔
       (w ∈ Complex.slitPlane ∨ (w ≠ 0 ∧ ∃ k : ℤ, n = k))
     rw [hs r hr]
     simp [Complex.mem_slitPlane_iff, mul_pos_iff_of_pos_left h, h.ne']
   · have h := Real.sqrt_pos.2 hr
-    change (FnC.sqrt r * w) ^ n = (r : ℂ) ^ (n * 2⁻¹) * w ^ n
+    change (ComplexFunctions.sqrt r * w) ^ n = (r : ℂ) ^ (n * 2⁻¹) * w ^ n
     have e : (r : ℂ) ^ (n * 2⁻¹) = ((√r : ℝ) : ℂ) ^ n := by
-      rw [← hs r hr, FnC.sqrt, mul_comm, Complex.cpow_mul] <;>
+      rw [← hs r hr, ComplexFunctions.sqrt, mul_comm, Complex.cpow_mul] <;>
         rw [← Complex.ofReal_log hr.le, show ((2 : ℂ)⁻¹) = ((2⁻¹ : ℝ) : ℂ) by push_cast; rfl,
           ← Complex.ofReal_mul, Complex.ofReal_im]
       · linarith [Real.pi_pos]

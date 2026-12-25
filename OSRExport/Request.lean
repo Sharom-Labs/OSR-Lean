@@ -8,7 +8,7 @@ The request is a file with one line per part, cells separated by tabs:
 
 | Line | |
 |---|---|
-| `base DIR` | `writeBase` |
+| `base DIR` | `writeBaseExportFiles` |
 | `names MODULE …` | `moduleRecord` of each module, to `OUT/names` |
 | `rules MODULE FILE`, `status MODULE FILE`, `cases MODULE FILE` | a part of the section with this stated module |
 | `extras FILE` | the conformance cases of no rule |
@@ -23,7 +23,7 @@ open Lean Meta OSR OSR.Export
 namespace OSRExport
 
 /-- The rows of the layout with what the other tables say about them. -/
-def readRows : IO (Array Discovery.Row) := do
+def readLayoutRowsWithNotes : IO (Array Discovery.LayoutRow) := do
   let read (f : String) : IO String := IO.FS.readFile f
   let get {α : Type} (x : Except String α) : IO α := IO.ofExcept (x.mapError IO.userError)
   let path := (← IO.getEnv "OSR_LAYOUT").getD "data/layout-v2.tsv"
@@ -36,9 +36,9 @@ def readRows : IO (Array Discovery.Row) := do
 
 /-- Write the parts of a request.  The evaluators run a declaration's compiled code; `scripts/Export.lean` has
 them, because they are `unsafe`. -/
-def runRequest (evalRule : Name → MetaM Rule) (evalBRule : Name → MetaM Logic.BRule)
-    (evalCRule : Name → MetaM Calculus.CRule)
-    (discover : Discovery.Row → MetaM Discovery.Discovered) : MetaM Unit := do
+def runRequest (evalRule : Name → MetaM Rule) (evalBRule : Name → MetaM Logic.BooleanRule)
+    (evalCRule : Name → MetaM Calculus.CalculusRule)
+    (discover : Discovery.LayoutRow → MetaM Discovery.DiscoveredRule) : MetaM Unit := do
   let env ← getEnv
   let get (v : String) : MetaM String := do
     let some x ← IO.getEnv v | throwError "{v} is not set"
@@ -48,20 +48,20 @@ def runRequest (evalRule : Name → MetaM Rule) (evalBRule : Name → MetaM Logi
     { leanToolchain := (← IO.FS.readFile "lean-toolchain").replace "\n" "",
       mathlibRevision := ← mathlibRevision, sourceDigest := ← get "OSR_SOURCE_DIGEST" }
   let start ← IO.monoMsNow
-  let mut sections : Std.HashMap Name (Array Discovery.Row) := {}
-  let rows ← readRows
+  let mut sections : Std.HashMap Name (Array Discovery.LayoutRow) := {}
+  let rows ← readLayoutRowsWithNotes
   for r in rows do
     sections := sections.alter r.statedModule fun rs => some ((rs.getD #[]).push r)
   let lineOf (kind : String) := lines.filterMap fun l =>
     if l[0]? == some kind then some (l.extract 1 l.size) else none
-  let sectionOf (m : String) : MetaM (Array Discovery.Row) := do
+  let sectionOf (m : String) : MetaM (Array Discovery.LayoutRow) := do
     let some rs := sections[m.toName]? | throwError "{m} is not a stated module of the layout"
     return rs
   let write (file : String) (records : Array String) :=
-    IO.FS.writeFile file (recordSep.intercalate records.toList)
+    IO.FS.writeFile file (recordSeparator.intercalate records.toList)
   let mut times := #[]
   let mut last := start
-  for l in lineOf "base" do writeBase evalRule evalBRule evalCRule l[0]! build
+  for l in lineOf "base" do writeBaseExportFiles evalRule evalBRule evalCRule l[0]! build
   let now ← IO.monoMsNow; times := times.push ("base", now - last); last := now
   for l in lineOf "names" do write l[0]! (← (l.extract 1 l.size).mapM (moduleRecord env ·.toName))
   let now ← IO.monoMsNow; times := times.push ("names", now - last); last := now

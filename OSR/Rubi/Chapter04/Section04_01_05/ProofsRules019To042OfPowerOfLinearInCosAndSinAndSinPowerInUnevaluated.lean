@@ -1,0 +1,44 @@
+module
+
+public import OSR.Rubi.Chapter04.Section04_01_05.StatedRules019To042
+import OSR.Rubi.Stated.Common
+import OSR.Toolkit.SubstitutionRule
+
+@[expose] public section
+noncomputable section
+
+/-! # Rubi section 4.1.5: proofs (core v2 layout, docs/core-v2.md) -/
+
+namespace OSR.Rubi
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common Filter Topology
+
+theorem rubi04_01_05Rule019SinPowerTimesPowerOfLinearInCosAndSinUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_05Rule019SinPowerTimesPowerOfLinearInCosAndSinUnevaluated.heads rubi04_01_05Rule019SinPowerTimesPowerOfLinearInCosAndSinUnevaluated .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_01_05Rule019SinPowerTimesPowerOfLinearInCosAndSinUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+theorem rubi04_01_05Rule019SinPowerTimesPowerOfLinearInCosAndSinUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_05Rule019SinPowerTimesPowerOfLinearInCosAndSinUnevaluated.heads rubi04_01_05Rule019SinPowerTimesPowerOfLinearInCosAndSinUnevaluated .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_01_05Rule019SinPowerTimesPowerOfLinearInCosAndSinUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+theorem rubi04_01_05Rule020CosPowerTimesPowerOfLinearInCosAndSinUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_05Rule020CosPowerTimesPowerOfLinearInCosAndSinUnevaluated.heads rubi04_01_05Rule020CosPowerTimesPowerOfLinearInCosAndSinUnevaluated .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_01_05Rule020CosPowerTimesPowerOfLinearInCosAndSinUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+theorem rubi04_01_05Rule020CosPowerTimesPowerOfLinearInCosAndSinUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_05Rule020CosPowerTimesPowerOfLinearInCosAndSinUnevaluated.heads rubi04_01_05Rule020CosPowerTimesPowerOfLinearInCosAndSinUnevaluated .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_01_05Rule020CosPowerTimesPowerOfLinearInCosAndSinUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+theorem rubi04_01_05Rule039CosPowerTimesSinPowerTimesPowerOfLinearInCosAndSinUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_05Rule039CosPowerTimesSinPowerTimesPowerOfLinearInCosAndSinUnevaluated.heads rubi04_01_05Rule039CosPowerTimesSinPowerTimesPowerOfLinearInCosAndSinUnevaluated .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_01_05Rule039CosPowerTimesSinPowerTimesPowerOfLinearInCosAndSinUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+theorem rubi04_01_05Rule039CosPowerTimesSinPowerTimesPowerOfLinearInCosAndSinUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_05Rule039CosPowerTimesSinPowerTimesPowerOfLinearInCosAndSinUnevaluated.heads rubi04_01_05Rule039CosPowerTimesSinPowerTimesPowerOfLinearInCosAndSinUnevaluated .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_01_05Rule039CosPowerTimesSinPowerTimesPowerOfLinearInCosAndSinUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+theorem rubi04_01_05Rule042CosPowerTimesSinPowerOverLinearInCosAndSinUnevaluated_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_05Rule042CosPowerTimesSinPowerOverLinearInCosAndSinUnevaluated.heads rubi04_01_05Rule042CosPowerTimesSinPowerOverLinearInCosAndSinUnevaluated .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_01_05Rule042CosPowerTimesSinPowerOverLinearInCosAndSinUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+theorem rubi04_01_05Rule042CosPowerTimesSinPowerOverLinearInCosAndSinUnevaluated_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_05Rule042CosPowerTimesSinPowerOverLinearInCosAndSinUnevaluated.heads rubi04_01_05Rule042CosPowerTimesSinPowerOverLinearInCosAndSinUnevaluated .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_01_05Rule042CosPowerTimesSinPowerOverLinearInCosAndSinUnevaluated.heads], fun _ _ => reductionHoldsForAllExponents_self (by decide)⟩
+
+end
+
+end OSR.Rubi

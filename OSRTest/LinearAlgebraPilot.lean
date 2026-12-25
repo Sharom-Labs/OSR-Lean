@@ -107,7 +107,7 @@ end OSR.LinearAlgebraPilot
 
 namespace OSR.LinearAlgebraPilot
 
-theorem exponential_commuting {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℝ)
+theorem exp_add_of_commute {n : ℕ} (A B : Matrix (Fin n) (Fin n) ℝ)
     (h : Commute A B) :
     NormedSpace.exp (A + B) = NormedSpace.exp A * NormedSpace.exp B := by
   exact Matrix.exp_add_of_commute A B h
@@ -131,7 +131,7 @@ theorem cross_anticommutative (u v : Fin 3 → R) : u ⨯₃ v = -(v ⨯₃ u) :
 theorem cross_identical (u : Fin 3 → R) : u ⨯₃ u = 0 := by
   exact cross_self u
 
-theorem vector_triple (u v w : Fin 3 → R) :
+theorem cross_cross_eq_smul_sub_smul (u v w : Fin 3 → R) :
     u ⨯₃ (v ⨯₃ w) = (u ⬝ᵥ w) • v - (v ⬝ᵥ u) • w := by
   exact cross_cross_eq_smul_sub_smul' u v w
 
@@ -139,12 +139,12 @@ theorem cross_jacobi (u v w : Fin 3 → R) :
     u ⨯₃ (v ⨯₃ w) + v ⨯₃ (w ⨯₃ u) + w ⨯₃ (u ⨯₃ v) = 0 := by
   exact jacobi_cross u v w
 
-theorem scalar_triple (u v w : Fin 3 → R) :
+theorem dot_cross_eq_det (u v w : Fin 3 → R) :
     u ⬝ᵥ (v ⨯₃ w) = Matrix.det ![u, v, w] := by
   exact triple_product_eq_det u v w
 
 -- On the standard real Euclidean space the dot-square is the squared norm.
-theorem cross_lagrange (u v : Fin 3 → R) :
+theorem cross_dot_cross_self_eq (u v : Fin 3 → R) :
     (u ⨯₃ v) ⬝ᵥ (u ⨯₃ v) = (u ⬝ᵥ u) * (v ⬝ᵥ v) - (u ⬝ᵥ v) ^ 2 := by
   simpa [dotProduct_comm, pow_two] using cross_dot_cross u v u v
 

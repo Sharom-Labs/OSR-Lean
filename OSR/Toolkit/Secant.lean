@@ -1,7 +1,7 @@
 module
 
 public import OSR.Core.Calculus
-public import OSR.IntegrationNum1.Provenance
+public import OSR.Toolkit.RubiProvenance
 public import OSR.Interp
 public import OSR.Toolkit.Statements
 import OSR.Core.FractionalEntry
@@ -10,6 +10,7 @@ import OSR.Rubi.Stated.Common
 import OSR.SymDeriv
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.TrigonometricValues
+public import OSR.Toolkit.ExpressionAbbreviations
 
 @[expose] public section
 noncomputable section
@@ -27,7 +28,7 @@ section
 open OSR OSR.Calculus Filter Topology
 set_option maxErrors 400
 
-theorem sqrt_cot_ne : √(Real.pi/6 * (Real.cos 1 / Real.sin 1)) ≠ 0 :=
+theorem sqrt_pi_div_six_mul_cot_one_ne_zero : √(Real.pi/6 * (Real.cos 1 / Real.sin 1)) ≠ 0 :=
   (Real.sqrt_pos.mpr (mul_pos (by positivity) (div_pos real_cos_one_pos real_sin_one_pos))).ne'
 
 end
@@ -35,8 +36,8 @@ end
 section
 open OSR OSR.Calculus Filter Topology
 
-def lp53RefR6_r45 : CRule where
-  id := "integration.release4173_4_5_2_2_r17"
+def _root_.OSR.Rubi.rubi04_05_02_02Rule017SqrtCscTimesSqrtOfLinearInCscOverLinearInCscExpansionCopyFirst : CalculusRule where
+  id := "integration.rubi04_05_02_02Rule017SqrtCscTimesSqrtOfLinearInCscOverLinearInCscExpansion"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:4 Trig functions/4.5 Secant/4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n.m:17"
   x := "x"
   shape := .antiderivRec
@@ -49,7 +50,7 @@ def lp53RefR6_r45 : CRule where
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "4 Trig functions/4.5 Secant/4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n.m#17", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def lp53RefR6_r82 : CRule where
+def _root_.OSR.Rubi.rubi04_05_10Rule004LinearPowerTimesCscReductionCopyFirst : CalculusRule where
   id := "integration.release4173_4_5_10_r4"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:4 Trig functions/4.5 Secant/4.5.10 (c+d x)^m (a+b sec)^n.m:4"
   x := "x"
@@ -63,8 +64,8 @@ def lp53RefR6_r82 : CRule where
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "4 Trig functions/4.5 Secant/4.5.10 (c+d x)^m (a+b sec)^n.m#4", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def r238 : CRule where
-  id := "integration.release4173_4_5_1_2_r68"
+def _root_.OSR.Rubi.rubi04_05_01_02Rule068CscPowerOverLinearInCscReductionCopy : CalculusRule where
+  id := "integration.rubi04_05_01_02Rule068CscPowerOverLinearInCscReduction"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:4 Trig functions/4.5 Secant/4.5.1.2 (d sec)^n (a+b sec)^m.m:68"
   x := "x"
   shape := .antiderivRec
@@ -77,8 +78,8 @@ def r238 : CRule where
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "4 Trig functions/4.5 Secant/4.5.1.2 (d sec)^n (a+b sec)^m.m#68", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def r240 : CRule where
-  id := "integration.release4173_4_5_1_2_r72"
+def _root_.OSR.Rubi.rubi04_05_01_02Rule072SqrtOfLinearInCscTimesCscPowerReductionCopy : CalculusRule where
+  id := "integration.rubi04_05_01_02Rule072SqrtOfLinearInCscTimesCscPowerReduction"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:4 Trig functions/4.5 Secant/4.5.1.2 (d sec)^n (a+b sec)^m.m:72"
   x := "x"
   shape := .antiderivRec
@@ -91,8 +92,8 @@ def r240 : CRule where
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "4 Trig functions/4.5 Secant/4.5.1.2 (d sec)^n (a+b sec)^m.m#72", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def r241 : CRule where
-  id := "integration.release4173_4_5_1_2_r76"
+def _root_.OSR.Rubi.rubi04_05_01_02Rule076OneOverProductOfCscAndSqrtOfLinearInCscReductionCopy : CalculusRule where
+  id := "integration.rubi04_05_01_02Rule076OneOverProductOfCscAndSqrtOfLinearInCscReduction"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:4 Trig functions/4.5 Secant/4.5.1.2 (d sec)^n (a+b sec)^m.m:76"
   x := "x"
   shape := .antiderivRec
@@ -105,8 +106,8 @@ def r241 : CRule where
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "4 Trig functions/4.5 Secant/4.5.1.2 (d sec)^n (a+b sec)^m.m#76", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def r252 : CRule where
-  id := "integration.release4173_4_5_2_2_r17"
+def _root_.OSR.Rubi.rubi04_05_02_02Rule017SqrtCscTimesSqrtOfLinearInCscOverLinearInCscExpansionCopySecond : CalculusRule where
+  id := "integration.rubi04_05_02_02Rule017SqrtCscTimesSqrtOfLinearInCscOverLinearInCscExpansion"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:4 Trig functions/4.5 Secant/4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n.m:17"
   x := "x"
   shape := .antiderivRec
@@ -119,8 +120,8 @@ def r252 : CRule where
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "4 Trig functions/4.5 Secant/4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n.m#17", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def r253 : CRule where
-  id := "integration.release4173_4_5_2_2_r20"
+def _root_.OSR.Rubi.rubi04_05_02_02Rule020CscTimesSqrtOfLinearInCscOverLinearInCscExpansionCopy : CalculusRule where
+  id := "integration.rubi04_05_02_02Rule020CscTimesSqrtOfLinearInCscOverLinearInCscExpansion"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:4 Trig functions/4.5 Secant/4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n.m:20"
   x := "x"
   shape := .antiderivRec
@@ -133,8 +134,8 @@ def r253 : CRule where
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "4 Trig functions/4.5 Secant/4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n.m#20", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def r265 : CRule where
-  id := "integration.release4173_4_5_3_1_r27"
+def _root_.OSR.Rubi.rubi04_05_03_01Rule027PowerOfLinearInCscTimesCscPowerTimesLinearInCscReductionCopy : CalculusRule where
+  id := "integration.rubi04_05_03_01Rule027PowerOfLinearInCscTimesCscPowerTimesLinearInCscReduction"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:4 Trig functions/4.5 Secant/4.5.3.1 (a+b sec)^m (d sec)^n (A+B sec).m:27"
   x := "x"
   shape := .antiderivRec
@@ -147,8 +148,8 @@ def r265 : CRule where
   description := "Integrate the release rule as printed under its source conditions."
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "4 Trig functions/4.5 Secant/4.5.3.1 (a+b sec)^m (d sec)^n (A+B sec).m#27", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
-def r267 : CRule where
-  id := "integration.release4173_4_5_3_1_r34"
+def _root_.OSR.Rubi.rubi04_05_03_01Rule034PowerOfLinearInCscTimesCscPowerTimesLinearInCscReductionCopy : CalculusRule where
+  id := "integration.rubi04_05_03_01Rule034PowerOfLinearInCscTimesCscPowerTimesLinearInCscReduction"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:4 Trig functions/4.5 Secant/4.5.3.1 (a+b sec)^m (d sec)^n (A+B sec).m:34"
   x := "x"
   shape := .antiderivRec
@@ -172,18 +173,18 @@ section
 open OSR OSR.Calculus Filter Topology
 open Lean.Parser.Tactic
 
-theorem sourceCosecant_split (a b S : ℝ) (hs : S ≠ 0) : a+b*S⁻¹ = (b+a*S)/S := by field_simp; ring
+theorem add_mul_inv_eq_add_mul_div (a b S : ℝ) (hs : S ≠ 0) : a+b*S⁻¹ = (b+a*S)/S := by field_simp; ring
 
 end
 
 end OSR.Toolkit
 
-namespace OSR.Lp46Elementary
+namespace OSR.Toolkit
 
 section
 open OSR OSR.Calculus Filter Topology
 
-theorem cotSlope {u : ℝ → ℝ} {t f : ℝ} (hu : HasDerivAt u f t)
+theorem hasDerivAt_real_cot_comp {u : ℝ → ℝ} {t f : ℝ} (hu : HasDerivAt u f t)
     (hs : Real.sin (u t) ≠ 0) : HasDerivAt (fun z => Real.cot (u z))
       (-f / (Real.sin (u t))^2) t := by
   simp only [Real.cot_eq_cos_div_sin]
@@ -193,27 +194,26 @@ theorem cotSlope {u : ℝ → ℝ} {t f : ℝ} (hu : HasDerivAt u f t)
 
 end
 
-end OSR.Lp46Elementary
+end OSR.Toolkit
 
 namespace OSR.Toolkit
 
 section
 open OSR OSR.Calculus Filter Topology
 
-noncomputable def lp37TrigChart_phase (env : String → ℝ) (w : ℝ) := env "e" + env "f"*w
 
 end
 
 section
-open OSR OSR.Calculus OSR.SymDeriv Filter Topology
+open OSR OSR.Calculus OSR.SymbolicDerivative Filter Topology
 
 /-- A zero of the radicand on the interior would have zero derivative.
 For a moving phase this would force the excluded equality a² = b². -/
 theorem csc_radicand_pos {a b e f t : ℝ}
-    (hab : a^2 + -b^2 ≠ 0) (hg : f ≠ 0 ∨ a+b*Fn.csc e ≠ 0)
+    (hab : a^2 + -b^2 ≠ 0) (hg : f ≠ 0 ∨ a+b*RealFunctions.csc e ≠ 0)
     (hs : Real.sin (e+f*t) ≠ 0)
-    (h : ∀ᶠ x in 𝓝 t, 0 ≤ a+b*Fn.csc (e+f*x)) :
-    0 < a+b*Fn.csc (e+f*t) := by
+    (h : ∀ᶠ x in 𝓝 t, 0 ≤ a+b*RealFunctions.csc (e+f*x)) :
+    0 < a+b*RealFunctions.csc (e+f*t) := by
   apply lt_of_le_of_ne h.self_of_nhds
   intro hz
   by_cases hf : f = 0
@@ -224,11 +224,11 @@ theorem csc_radicand_pos {a b e f t : ℝ}
     have hd := (((hp.sin).inv hs).const_mul b).const_add a
     have hmin : IsLocalMin (fun x => a+b*(Real.sin (e+f*x))⁻¹) t := by
       change ∀ᶠ x in 𝓝 t, a+b*(Real.sin (e+f*t))⁻¹ ≤ a+b*(Real.sin (e+f*x))⁻¹
-      have ht : a+b*(Real.sin (e+f*t))⁻¹ = 0 := by simpa [Fn.csc, one_div] using hz.symm
-      simpa only [ht, Fn.csc, one_div] using h
+      have ht : a+b*(Real.sin (e+f*t))⁻¹ = 0 := by simpa [RealFunctions.csc, one_div] using hz.symm
+      simpa only [ht, RealFunctions.csc, one_div] using h
     have hd0 := hmin.hasDerivAt_eq_zero hd
     have hzero : a*Real.sin (e+f*t)+b=0 := by
-      simp [Fn.csc, one_div] at hz
+      simp [RealFunctions.csc, one_div] at hz
       field_simp [hs] at hz
       linarith
     have circ := Real.sin_sq_add_cos_sq (e+f*t)
@@ -241,11 +241,11 @@ end
 
 section
 open OSR OSR.Calculus OSR.IntegrationFindings
-open OSR.IntegrationNum1.Helpers (migrated)
+open OSR.Toolkit (provenanceFromIntegrationRulesAndRubi)
 
-/-- integration.rubi_4_5_2_1_r24 with non-degeneracy conditions (numerically checked) -/
-def rubi4521r24Nondeg : CRule where
-  id := "integration.rubi_4_5_2_1_r24_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.5 Secant/4.5.2.1 (a+b sec)^m (c+d sec)^n:24"
+/-- integration.rubi04_05_02_01Rule024SqrtOfLinearInCscOverLinearInCscExpansion with non-degeneracy conditions (numerically checked) -/
+def _root_.OSR.Rubi.rubi04_05_02_01Rule024SqrtOfLinearInCscOverLinearInCscExpansionNondegenerateCopy : CalculusRule where
+  id := "integration.rubi04_05_02_01Rule024SqrtOfLinearInCscOverLinearInCscExpansionNondegenerate"; legacyId := some "rubi:4 Trig functions/4.5 Secant/4.5.2.1 (a+b sec)^m (c+d sec)^n:24"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .csc (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.int 2)) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.app1 .csc (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.int (-1))))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.var "a") (.pow (.var "c") (.int (-1)))) (.var "I1")) (.app2 .mul (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.pow (.var "c") (.int (-1)))) (.var "I2")))
@@ -259,10 +259,10 @@ def rubi4521r24Nondeg : CRule where
     .or (.ne (.var "f") (.int 0)) (.ne (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .csc (.var "e")))) (.int 0))]
   priority := 13717
   description := "RUBI 4.5.2.1 #24"
-  provenance := migrated "rubi:4 Trig functions/4.5 Secant/4.5.2.1 (a+b sec)^m (c+d sec)^n:24" "4 Trig functions/4.5 Secant/4.5.2.1 (a+b sec)^m (c+d sec)^n.m#24"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:4 Trig functions/4.5 Secant/4.5.2.1 (a+b sec)^m (c+d sec)^n:24" "4 Trig functions/4.5 Secant/4.5.2.1 (a+b sec)^m (c+d sec)^n.m#24"
 
-/-- integration.rubi_4_5_2_2_r20 with non-degeneracy conditions (numerically checked) -/
-def rubi4522r20Nondeg : CRule where
+/-- integration.rubi04_05_02_02Rule020CscTimesSqrtOfLinearInCscOverLinearInCscExpansionListCopy with non-degeneracy conditions (numerically checked) -/
+def _root_.OSR.Rubi.rubi04_05_02_02Rule020CscTimesSqrtOfLinearInCscOverLinearInCscExpansionStatementCopy : CalculusRule where
   id := "integration.rubi_4_5_2_2_r20_nondegenerate"; legacyId := some "rubi:4 Trig functions/4.5 Secant/4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n:20"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.app1 .csc (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))) (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .csc (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.int 2))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.app1 .csc (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.int (-1))))
@@ -277,7 +277,7 @@ def rubi4522r20Nondeg : CRule where
     .or (.ne (.var "f") (.int 0)) (.ne (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .csc (.var "e")))) (.int 0))]
   priority := 13720
   description := "RUBI 4.5.2.2 #20"
-  provenance := migrated "rubi:4 Trig functions/4.5 Secant/4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n:20" "4 Trig functions/4.5 Secant/4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n.m#20"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:4 Trig functions/4.5 Secant/4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n:20" "4 Trig functions/4.5 Secant/4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n.m#20"
 
 end
 
@@ -285,8 +285,8 @@ section
 open OSR OSR.Calculus OSR.IntegrationFindings OSR.Rubi.Stated.Common
 
 /-- RUBI 4.5.3.1 #36 -/
-def rubi4531r36 : CRule where
-  id := "integration.rubi_4_5_3_1_r36"; legacyId := some "rubi:4 Trig functions/4.5 Secant/4.5.3.1 (a+b sec)^m (d sec)^n (A+B sec):36"
+def _root_.OSR.Rubi.rubi04_05_03_01Rule036PowerOfLinearInCscTimesCscPowerTimesLinearInCscReductionCopy : CalculusRule where
+  id := "integration.rubi04_05_03_01Rule036PowerOfLinearInCscTimesCscPowerTimesLinearInCscReduction"; legacyId := some "rubi:4 Trig functions/4.5 Secant/4.5.3.1 (a+b sec)^m (d sec)^n (A+B sec):36"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .csc (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "m")) (.pow (.app2 .mul (.var "d") (.app1 .csc (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "n"))) (.app2 .add (.var "A") (.app2 .mul (.var "B") (.app1 .csc (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "B")) (.var "d")) (.app1 .cot (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .csc (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "m"))) (.pow (.app2 .mul (.var "d") (.app1 .csc (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .mul (.var "f") (.app2 .add (.var "m") (.var "n"))) (.int (-1)))) (.app2 .mul (.app2 .mul (.var "d") (.pow (.app2 .add (.var "m") (.var "n")) (.int (-1)))) (.var "I1")))
@@ -299,11 +299,11 @@ def rubi4531r36 : CRule where
     .gt (.var "n") (.int 0)]
   priority := 205253
   description := "RUBI 4.5.3.1 #36"
-  provenance := migrated "rubi:4 Trig functions/4.5 Secant/4.5.3.1 (a+b sec)^m (d sec)^n (A+B sec):36" "4 Trig functions/4.5 Secant/4.5.3.1 (a+b sec)^m (d sec)^n (A+B sec).m#36"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:4 Trig functions/4.5 Secant/4.5.3.1 (a+b sec)^m (d sec)^n (A+B sec):36" "4 Trig functions/4.5 Secant/4.5.3.1 (a+b sec)^m (d sec)^n (A+B sec).m#36"
 
 /-- RUBI 4.5.3.1 #37 -/
-def rubi4531r37 : CRule where
-  id := "integration.rubi_4_5_3_1_r37"; legacyId := some "rubi:4 Trig functions/4.5 Secant/4.5.3.1 (a+b sec)^m (d sec)^n (A+B sec):37"
+def _root_.OSR.Rubi.rubi04_05_03_01Rule037PowerOfLinearInCscTimesCscPowerTimesLinearInCscReductionCopyThird : CalculusRule where
+  id := "integration.rubi04_05_03_01Rule037PowerOfLinearInCscTimesCscPowerTimesLinearInCscReduction"; legacyId := some "rubi:4 Trig functions/4.5 Secant/4.5.3.1 (a+b sec)^m (d sec)^n (A+B sec):37"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .csc (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "m")) (.pow (.app2 .mul (.var "d") (.app1 .csc (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "n"))) (.app2 .add (.var "A") (.app2 .mul (.var "B") (.app1 .csc (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "A") (.app1 .cot (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .csc (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "m"))) (.pow (.app2 .mul (.var "d") (.app1 .csc (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "n"))) (.pow (.app2 .mul (.var "f") (.var "n")) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.app2 .mul (.var "d") (.var "n")) (.int (-1)))) (.var "I1")))
@@ -316,7 +316,7 @@ def rubi4531r37 : CRule where
     .ge (.int (-1)) (.var "n")]
   priority := 205254
   description := "RUBI 4.5.3.1 #37"
-  provenance := migrated "rubi:4 Trig functions/4.5 Secant/4.5.3.1 (a+b sec)^m (d sec)^n (A+B sec):37" "4 Trig functions/4.5 Secant/4.5.3.1 (a+b sec)^m (d sec)^n (A+B sec).m#37"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:4 Trig functions/4.5 Secant/4.5.3.1 (a+b sec)^m (d sec)^n (A+B sec):37" "4 Trig functions/4.5 Secant/4.5.3.1 (a+b sec)^m (d sec)^n (A+B sec).m#37"
 
 end
 
@@ -336,12 +336,12 @@ section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 
-theorem real_cot_defined_of_csc_defined (z : ℝ) (h : OSR.Interp.real.fnDefined .csc z) : OSR.Interp.real.fnDefined .cot z
+theorem real_cot_defined_of_csc_defined (z : ℝ) (h : FieldInterpretation.real.fnDefined .csc z) : FieldInterpretation.real.fnDefined .cot z
   :=
   h
 
-theorem complex_cot_defined_of_csc_defined (z : ℂ) (h : OSR.Interp.complex.fnDefined .csc z) :
-  OSR.Interp.complex.fnDefined .cot z :=
+theorem complex_cot_defined_of_csc_defined (z : ℂ) (h : FieldInterpretation.complex.fnDefined .csc z) :
+  FieldInterpretation.complex.fnDefined .cot z :=
   h
 
 end
@@ -350,8 +350,8 @@ section
 open OSR OSR.Calculus Filter Topology
 
 /-- RUBI 4.5.1.2 #80 -/
-def rubi4512r80 : CRule where
-  id := "integration.rubi_4_5_1_2_r80"; legacyId := some "rubi:4 Trig functions/4.5 Secant/4.5.1.2 (d sec)^n (a+b sec)^m:80"
+def _root_.OSR.Rubi.rubi04_05_01_02Rule081PowerOfLinearInCscTimesCscPowerReductionCopy : CalculusRule where
+  id := "integration.rubi04_05_01_02Rule081PowerOfLinearInCscTimesCscPowerReduction"; legacyId := some "rubi:4 Trig functions/4.5 Secant/4.5.1.2 (d sec)^n (a+b sec)^m:80"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .csc (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "m")) (.pow (.app2 .mul (.var "d") (.app1 .csc (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "n")))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.app1 .cot (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .csc (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .mul (.var "d") (.app1 .csc (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .mul (.var "f") (.app2 .add (.app2 .add (.var "m") (.var "n")) (.app2 .mul (.int (-1)) (.int 1)))) (.int (-1)))) (.app2 .mul (.app2 .mul (.var "d") (.pow (.app2 .add (.app2 .add (.var "m") (.var "n")) (.app2 .mul (.int (-1)) (.int 1))) (.int (-1)))) (.var "I1")))
@@ -365,11 +365,11 @@ def rubi4512r80 : CRule where
     .or (.int (.var "m")) (.int (.app2 .mul (.int 2) (.var "n")))]
   priority := 18605
   description := "RUBI 4.5.1.2 #80"
-  provenance := Statements.Helpers.integrationRec193_migrated "rubi:4 Trig functions/4.5 Secant/4.5.1.2 (d sec)^n (a+b sec)^m:80" "4 Trig functions/4.5 Secant/4.5.1.2 (d sec)^n (a+b sec)^m.m#80"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:4 Trig functions/4.5 Secant/4.5.1.2 (d sec)^n (a+b sec)^m:80" "4 Trig functions/4.5 Secant/4.5.1.2 (d sec)^n (a+b sec)^m.m#80"
 
 /-- RUBI 4.5.1.2 #81 -/
-def rubi4512r81 : CRule where
-  id := "integration.rubi_4_5_1_2_r81"; legacyId := some "rubi:4 Trig functions/4.5 Secant/4.5.1.2 (d sec)^n (a+b sec)^m:81"
+def _root_.OSR.Rubi.rubi04_05_01_02Rule082PowerOfLinearInCscTimesCscPowerReductionCopy : CalculusRule where
+  id := "integration.rubi04_05_01_02Rule082PowerOfLinearInCscTimesCscPowerReduction"; legacyId := some "rubi:4 Trig functions/4.5 Secant/4.5.1.2 (d sec)^n (a+b sec)^m:81"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .csc (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "m")) (.pow (.app2 .mul (.var "d") (.app1 .csc (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "n")))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "d") (.int 2))) (.app1 .cot (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .csc (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "m"))) (.pow (.app2 .mul (.var "d") (.app1 .csc (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 2))))) (.pow (.app2 .mul (.var "f") (.app2 .add (.app2 .add (.var "m") (.var "n")) (.app2 .mul (.int (-1)) (.int 1)))) (.int (-1)))) (.app2 .mul (.app2 .mul (.pow (.var "d") (.int 2)) (.pow (.app2 .mul (.var "b") (.app2 .add (.app2 .add (.var "m") (.var "n")) (.app2 .mul (.int (-1)) (.int 1)))) (.int (-1)))) (.var "I1")))
@@ -383,7 +383,7 @@ def rubi4512r81 : CRule where
     .or (.int (.var "n")) (.int (.app2 .mul (.int 2) (.var "n")))]
   priority := 18636
   description := "RUBI 4.5.1.2 #81"
-  provenance := Statements.Helpers.integrationRec193_migrated "rubi:4 Trig functions/4.5 Secant/4.5.1.2 (d sec)^n (a+b sec)^m:81" "4 Trig functions/4.5 Secant/4.5.1.2 (d sec)^n (a+b sec)^m.m#81"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:4 Trig functions/4.5 Secant/4.5.1.2 (d sec)^n (a+b sec)^m:81" "4 Trig functions/4.5 Secant/4.5.1.2 (d sec)^n (a+b sec)^m.m#81"
 
 end
 
@@ -391,45 +391,45 @@ section
 open Calculus
 
 /-- RUBI 4.5.2.1, Statements.Helpers.integrationRecovered_source rule 29 (OSR legacy ID). -/
-def rubi_4_5_2_1_r29 : CRule where
-  id := "integration.source_4_5_2_1_r29"
+def _root_.OSR.Rubi.rubi04_05_02_01Rule030TwoSqrtsOfLinearInCscRewritingCopy : CalculusRule where
+  id := "integration.rubi04_05_02_01Rule030TwoSqrtsOfLinearInCscRewriting"
   legacyId := some "rubi:4 Trig functions/4.5 Secant/4.5.2.1 (a+b sec)^m (c+d sec)^n:29"
   x := "x"
   shape := .antiderivRec
-  body := (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_root (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_v "a") (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_v "b") (.app1 .csc (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_v "e") (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_v "f") (Statements.Helpers.integrationRecovered_v "x")))))) (Statements.Helpers.integrationRecovered_z 2)) (Statements.Helpers.integrationRecovered_root
-    (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_v "c") (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_v "d") (.app1 .csc (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_v "e") (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_v "f") (Statements.Helpers.integrationRecovered_v "x")))))) (Statements.Helpers.integrationRecovered_z 2)))
-  result := (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_root (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_v "a") (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_v "b") (.app1 .csc (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_v "e") (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_v "f") (Statements.Helpers.integrationRecovered_v "x"))))))
-    (Statements.Helpers.integrationRecovered_z 2)) (Statements.Helpers.integrationRecovered_root (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_v "c") (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_v "d") (.app1 .csc (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_v "e") (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_v "f") (Statements.Helpers.integrationRecovered_v "x")))))) (Statements.Helpers.integrationRecovered_z 2))) (Statements.Helpers.integrationRecovered_pow
-    (.app1 .cot (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_v "e") (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_v "f") (Statements.Helpers.integrationRecovered_v "x")))) (Statements.Helpers.integrationRecovered_z (-1)))) (Statements.Helpers.integrationRecovered_v "osrIntegral1"))
-  integrals := [("osrIntegral1", (.app1 .cot (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_v "e") (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_v "f") (Statements.Helpers.integrationRecovered_v "x")))))]
+  body := (productExpression (rootExpression (sumExpression (variableExpression "a") (productExpression (variableExpression "b") (.app1 .csc (sumExpression (variableExpression "e") (productExpression (variableExpression "f") (variableExpression "x")))))) (integerExpression 2)) (rootExpression
+    (sumExpression (variableExpression "c") (productExpression (variableExpression "d") (.app1 .csc (sumExpression (variableExpression "e") (productExpression (variableExpression "f") (variableExpression "x")))))) (integerExpression 2)))
+  result := (productExpression (productExpression (productExpression (rootExpression (sumExpression (variableExpression "a") (productExpression (variableExpression "b") (.app1 .csc (sumExpression (variableExpression "e") (productExpression (variableExpression "f") (variableExpression "x"))))))
+    (integerExpression 2)) (rootExpression (sumExpression (variableExpression "c") (productExpression (variableExpression "d") (.app1 .csc (sumExpression (variableExpression "e") (productExpression (variableExpression "f") (variableExpression "x")))))) (integerExpression 2))) (powerExpression
+    (.app1 .cot (sumExpression (variableExpression "e") (productExpression (variableExpression "f") (variableExpression "x")))) (integerExpression (-1)))) (variableExpression "osrIntegral1"))
+  integrals := [("osrIntegral1", (.app1 .cot (sumExpression (variableExpression "e") (productExpression (variableExpression "f") (variableExpression "x")))))]
   independent := ["a", "b", "c", "d", "e", "f"]
-  conditions := [(.ne (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_v "b") (Statements.Helpers.integrationRecovered_v "c")) (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_z (-1)) (Statements.Helpers.integrationRecovered_v "a")) (Statements.Helpers.integrationRecovered_v "d"))) (Statements.Helpers.integrationRecovered_z 0)), (.eq (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_pow
-    (Statements.Helpers.integrationRecovered_v "a") (Statements.Helpers.integrationRecovered_z 2)) (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_z (-1)) (Statements.Helpers.integrationRecovered_pow (Statements.Helpers.integrationRecovered_v "b") (Statements.Helpers.integrationRecovered_z 2)))) (Statements.Helpers.integrationRecovered_z 0)), (.eq (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_pow (Statements.Helpers.integrationRecovered_v "c") (Statements.Helpers.integrationRecovered_z 2)) (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_z (-1))
-    (Statements.Helpers.integrationRecovered_pow (Statements.Helpers.integrationRecovered_v "d") (Statements.Helpers.integrationRecovered_z 2)))) (Statements.Helpers.integrationRecovered_z 0))]
+  conditions := [(.ne (sumExpression (productExpression (variableExpression "b") (variableExpression "c")) (productExpression (productExpression (integerExpression (-1)) (variableExpression "a")) (variableExpression "d"))) (integerExpression 0)), (.eq (sumExpression (powerExpression
+    (variableExpression "a") (integerExpression 2)) (productExpression (integerExpression (-1)) (powerExpression (variableExpression "b") (integerExpression 2)))) (integerExpression 0)), (.eq (sumExpression (powerExpression (variableExpression "c") (integerExpression 2)) (productExpression (integerExpression (-1))
+    (powerExpression (variableExpression "d") (integerExpression 2)))) (integerExpression 0))]
   priority := 104400
   description := "RUBI 4.5.2.1, source rule 29 (OSR legacy ID)"
-  provenance := Statements.Helpers.integrationRecovered_source "rubi:4 Trig functions/4.5 Secant/4.5.2.1 (a+b sec)^m (c+d sec)^n:29"
+  provenance := provenanceFromRecoveredIntegrationRulesAndRubi "rubi:4 Trig functions/4.5 Secant/4.5.2.1 (a+b sec)^m (c+d sec)^n:29"
     "4 Trig functions/4.5 Secant/4.5.2.1 (a+b sec)^m (c+d sec)^n.m#29" "4.16.1"
 
 /-- RUBI 4.5.2.1, Statements.Helpers.integrationRecovered_source rule 39 (OSR legacy ID). -/
-def rubi_4_5_2_1_r39 : CRule where
-  id := "integration.source_4_5_2_1_r39"
+def _root_.OSR.Rubi.rubi04_05_02_01Rule040TwoPowersOfLinearInCscRewritingCopy : CalculusRule where
+  id := "integration.rubi04_05_02_01Rule040TwoPowersOfLinearInCscRewriting"
   legacyId := some "rubi:4 Trig functions/4.5 Secant/4.5.2.1 (a+b sec)^m (c+d sec)^n:39"
   x := "x"
   shape := .antiderivRec
-  body := (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_pow (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_v "a") (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_v "b") (.app1 .csc (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_v "e") (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_v "f") (Statements.Helpers.integrationRecovered_v "x")))))) (Statements.Helpers.integrationRecovered_v "m")) (Statements.Helpers.integrationRecovered_pow
-    (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_v "c") (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_v "d") (.app1 .csc (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_v "e") (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_v "f") (Statements.Helpers.integrationRecovered_v "x")))))) (Statements.Helpers.integrationRecovered_v "n")))
-  result := (Statements.Helpers.integrationRecovered_v "osrIntegral1")
-  integrals := [("osrIntegral1", (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_pow (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_v "b") (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_v "a") (.app1 .sin (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_v "e") (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_v
-    "f") (Statements.Helpers.integrationRecovered_v "x")))))) (Statements.Helpers.integrationRecovered_v "m")) (Statements.Helpers.integrationRecovered_pow (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_v "d") (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_v "c") (.app1 .sin (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_v "e") (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_v "f") (Statements.Helpers.integrationRecovered_v
-    "x")))))) (Statements.Helpers.integrationRecovered_v "n"))) (Statements.Helpers.integrationRecovered_pow (Statements.Helpers.integrationRecovered_pow (.app1 .sin (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_v "e") (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_v "f") (Statements.Helpers.integrationRecovered_v "x")))) (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_v "m") (Statements.Helpers.integrationRecovered_v "n"))) (Statements.Helpers.integrationRecovered_z
+  body := (productExpression (powerExpression (sumExpression (variableExpression "a") (productExpression (variableExpression "b") (.app1 .csc (sumExpression (variableExpression "e") (productExpression (variableExpression "f") (variableExpression "x")))))) (variableExpression "m")) (powerExpression
+    (sumExpression (variableExpression "c") (productExpression (variableExpression "d") (.app1 .csc (sumExpression (variableExpression "e") (productExpression (variableExpression "f") (variableExpression "x")))))) (variableExpression "n")))
+  result := (variableExpression "osrIntegral1")
+  integrals := [("osrIntegral1", (productExpression (productExpression (powerExpression (sumExpression (variableExpression "b") (productExpression (variableExpression "a") (.app1 .sin (sumExpression (variableExpression "e") (productExpression (variableExpression
+    "f") (variableExpression "x")))))) (variableExpression "m")) (powerExpression (sumExpression (variableExpression "d") (productExpression (variableExpression "c") (.app1 .sin (sumExpression (variableExpression "e") (productExpression (variableExpression "f") (variableExpression
+    "x")))))) (variableExpression "n"))) (powerExpression (powerExpression (.app1 .sin (sumExpression (variableExpression "e") (productExpression (variableExpression "f") (variableExpression "x")))) (sumExpression (variableExpression "m") (variableExpression "n"))) (integerExpression
     (-1)))))]
   independent := ["a", "b", "c", "d", "e", "f", "m", "n"]
-  conditions := [(.ne (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_v "b") (Statements.Helpers.integrationRecovered_v "c")) (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_mul (Statements.Helpers.integrationRecovered_z (-1)) (Statements.Helpers.integrationRecovered_v "a")) (Statements.Helpers.integrationRecovered_v "d"))) (Statements.Helpers.integrationRecovered_z 0)), (Cond.int (Statements.Helpers.integrationRecovered_v
-    "m")), (Cond.int (Statements.Helpers.integrationRecovered_v "n")), (.ge (Statements.Helpers.integrationRecovered_add (Statements.Helpers.integrationRecovered_v "m") (Statements.Helpers.integrationRecovered_v "n")) (Statements.Helpers.integrationRecovered_z (-2)))]
+  conditions := [(.ne (sumExpression (productExpression (variableExpression "b") (variableExpression "c")) (productExpression (productExpression (integerExpression (-1)) (variableExpression "a")) (variableExpression "d"))) (integerExpression 0)), (Condition.int (variableExpression
+    "m")), (Condition.int (variableExpression "n")), (.ge (sumExpression (variableExpression "m") (variableExpression "n")) (integerExpression (-2)))]
   priority := 104410
   description := "RUBI 4.5.2.1, source rule 39 (OSR legacy ID)"
-  provenance := Statements.Helpers.integrationRecovered_source "rubi:4 Trig functions/4.5 Secant/4.5.2.1 (a+b sec)^m (c+d sec)^n:39"
+  provenance := provenanceFromRecoveredIntegrationRulesAndRubi "rubi:4 Trig functions/4.5 Secant/4.5.2.1 (a+b sec)^m (c+d sec)^n:39"
     "4 Trig functions/4.5 Secant/4.5.2.1 (a+b sec)^m (c+d sec)^n.m#39" "4.16.1"
 
 end
@@ -437,9 +437,7 @@ end
 section
 open OSR OSR.Calculus Filter Topology
 
-def _root_.OSR.Handoff.Lp37TrigStationary.Helpers.stationary : Cond := .eq (.var "f") (.int 0)
 
-def _root_.OSR.Handoff.Lp37TrigStationary.Helpers.regular : Cond := .ne (.app1 .cos (.var "e")) (.int 0)
 
 end
 

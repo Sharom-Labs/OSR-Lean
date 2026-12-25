@@ -1,0 +1,403 @@
+module
+
+public import OSR.Rubi.Chapter06.Section06_07_09.StatedRules001To096
+public import OSR.Toolkit.ReductionScale
+
+@[expose] public section
+noncomputable section
+
+/-! # Rubi section 6.7.9: products and quotients of hyperbolic functions, in exponentials or with doubled arguments -/
+
+namespace OSR.Rubi
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+variable {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
+
+theorem Section06_07_09.cosh_double_eq_two_mul_sinh_sq_add_one (L : InterpretationLaws I P) {u v : 𝕜} (h : v = u + u) :
+    I.fn .cosh v = 2 * I.fn .sinh u ^ 2 + 1 := by
+  rw [h, L.fn.cosh_exp, L.fn.sinh_exp, L.fn.exp_add]
+  have := L.fn.exp_ne u
+  field_simp
+  ring
+
+theorem Section06_07_09.sinh_difference (L : InterpretationLaws I P) {u v w : 𝕜} (h : w = u + -v) :
+    I.fn .sinh w = I.fn .sinh u * I.fn .cosh v - I.fn .cosh u * I.fn .sinh v := by
+  simp only [h, L.fn.sinh_exp, L.fn.cosh_exp, L.fn.exp_add, L.fn.exp_neg]
+  have := L.fn.exp_ne u
+  have := L.fn.exp_ne v
+  field_simp
+  ring
+
+theorem Section06_07_09.cosh_difference (L : InterpretationLaws I P) {u v w : 𝕜} (h : w = u + -v) :
+    I.fn .cosh w = I.fn .cosh u * I.fn .cosh v - I.fn .sinh u * I.fn .sinh v := by
+  simp only [h, L.fn.sinh_exp, L.fn.cosh_exp, L.fn.exp_add, L.fn.exp_neg]
+  have := L.fn.exp_ne u
+  have := L.fn.exp_ne v
+  field_simp
+  ring
+
+/-- `sinh` is odd and `cosh` is even. -/
+theorem Section06_07_09.hyperbolic_neg (L : InterpretationLaws I P) (u : 𝕜) :
+    I.fn .sinh (-u) = -I.fn .sinh u ∧ I.fn .cosh (-u) = I.fn .cosh u := by
+  simp only [L.fn.sinh_exp, L.fn.cosh_exp, L.fn.exp_neg, inv_inv]
+  exact ⟨by ring, by ring⟩
+
+theorem rubi06_07_09Rule046CoshTimesCothRewriting_holds_of_laws (L : InterpretationLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi06_07_09Rule046CoshTimesCothRewriting.conditions rubi06_07_09Rule046CoshTimesCothRewriting.body rubi06_07_09Rule046CoshTimesCothRewriting.result rubi06_07_09Rule046CoshTimesCothRewriting.integrals := by
+  refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
+  simp only [rubi06_07_09Rule046CoshTimesCothRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, Bool.false_and, true_and, and_true,
+    Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg,
+    zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
+  obtain ⟨-, h1⟩ := hF
+  have nS := L.fn.coth_ne _ h1
+  have e2 : I.exp (2 * (c + d * x)) = I.exp (c + d * x) ^ 2 := by rw [two_mul, L.fn.exp_add, sq]
+  have e1 : I.exp (-1 * (a + b * x)) = (I.exp (a + b * x))⁻¹ := by rw [neg_one_mul, L.fn.exp_neg]
+  rw [e1, e2, L.fn.coth_eq, L.fn.cosh_exp (a + b * x), L.fn.cosh_exp, L.fn.sinh_exp]
+  rw [L.fn.sinh_exp] at nS
+  have hE := L.fn.exp_ne (c + d * x)
+  have hG := L.fn.exp_ne (a + b * x)
+  generalize I.exp (c + d * x) = E at *
+  generalize I.exp (a + b * x) = G at *
+  have h2 : 1 - E ^ 2 ≠ 0 := fun h => nS (by field_simp; linear_combination -h)
+  have h3 : (E - E⁻¹) * 2⁻¹ = -(1 - E ^ 2) * (2 * E)⁻¹ := by field_simp; ring
+  rw [h3, show 1 + -1 * E ^ 2 = 1 - E ^ 2 by ring]
+  refine ⟨?_, ?_⟩
+  · tauto
+  · field_simp
+    ring
+
+theorem rubi06_07_09Rule046CoshTimesCothRewriting_holds_real : rubi06_07_09Rule046CoshTimesCothRewriting.HoldsForAllExponents .real := rubi06_07_09Rule046CoshTimesCothRewriting_holds_of_laws .real
+
+theorem rubi06_07_09Rule046CoshTimesCothRewriting_holds_complex : rubi06_07_09Rule046CoshTimesCothRewriting.HoldsForAllExponents .complex := rubi06_07_09Rule046CoshTimesCothRewriting_holds_of_laws .complex
+
+theorem rubi06_07_09Rule047SinhTimesCothRewriting_holds_of_laws (L : InterpretationLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi06_07_09Rule047SinhTimesCothRewriting.conditions rubi06_07_09Rule047SinhTimesCothRewriting.body rubi06_07_09Rule047SinhTimesCothRewriting.result rubi06_07_09Rule047SinhTimesCothRewriting.integrals := by
+  refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
+  simp only [rubi06_07_09Rule047SinhTimesCothRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, Bool.false_and, true_and, and_true,
+    Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg,
+    zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
+  obtain ⟨-, h1⟩ := hF
+  have nS := L.fn.coth_ne _ h1
+  have e2 : I.exp (2 * (c + d * x)) = I.exp (c + d * x) ^ 2 := by rw [two_mul, L.fn.exp_add, sq]
+  have e1 : I.exp (-1 * (a + b * x)) = (I.exp (a + b * x))⁻¹ := by rw [neg_one_mul, L.fn.exp_neg]
+  rw [e1, e2, L.fn.coth_eq, L.fn.sinh_exp (a + b * x), L.fn.cosh_exp, L.fn.sinh_exp]
+  rw [L.fn.sinh_exp] at nS
+  have hE := L.fn.exp_ne (c + d * x)
+  have hG := L.fn.exp_ne (a + b * x)
+  generalize I.exp (c + d * x) = E at *
+  generalize I.exp (a + b * x) = G at *
+  have h2 : 1 - E ^ 2 ≠ 0 := fun h => nS (by field_simp; linear_combination -h)
+  have h3 : (E - E⁻¹) * 2⁻¹ = -(1 - E ^ 2) * (2 * E)⁻¹ := by field_simp; ring
+  rw [h3, show 1 + -1 * E ^ 2 = 1 - E ^ 2 by ring]
+  refine ⟨?_, ?_⟩
+  · tauto
+  · field_simp
+    ring
+
+theorem rubi06_07_09Rule047SinhTimesCothRewriting_holds_real : rubi06_07_09Rule047SinhTimesCothRewriting.HoldsForAllExponents .real := rubi06_07_09Rule047SinhTimesCothRewriting_holds_of_laws .real
+
+theorem rubi06_07_09Rule047SinhTimesCothRewriting_holds_complex : rubi06_07_09Rule047SinhTimesCothRewriting.HoldsForAllExponents .complex := rubi06_07_09Rule047SinhTimesCothRewriting_holds_of_laws .complex
+
+theorem rubi06_07_09Rule073XPowerTimesPowerOfQuadraticBinomialInSinhRewriting_holds_of_laws (L : InterpretationLaws I P) (S : PositiveScaleLaws I P) (h2 : I.lt 0 2) :
+    ReductionHoldsForAllExponents I P "x" rubi06_07_09Rule073XPowerTimesPowerOfQuadraticBinomialInSinhRewriting.conditions rubi06_07_09Rule073XPowerTimesPowerOfQuadraticBinomialInSinhRewriting.body rubi06_07_09Rule073XPowerTimesPowerOfQuadraticBinomialInSinhRewriting.result rubi06_07_09Rule073XPowerTimesPowerOfQuadraticBinomialInSinhRewriting.integrals := by
+  refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
+  simp only [rubi06_07_09Rule073XPowerTimesPowerOfQuadraticBinomialInSinhRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, Bool.false_and, true_and, and_true,
+    Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg,
+    zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "m" = m, env "n" = n at *
+  have e1 : 2 * a + -1 * b + b * I.fn .cosh (2 * c + 2 * d * x) = 2 * (a + b * I.fn .sinh (c + d * x) ^ 2) := by
+    rw [Section06_07_09.cosh_double_eq_two_mul_sinh_sq_add_one L (u := c + d * x) (by ring)]
+    ring
+  rw [e1]
+  obtain ⟨Hm, -, Hn⟩ := hF
+  have h3 := S.scale 2 _ n (.inr h2) two_ne_zero Hn
+  obtain ⟨h4, h5⟩ := L.alg.mul_base 2 _ n (.inr h2) h3 Hn
+  have h6 := L.alg.ne_zero _ _ h4
+  rw [h5]
+  refine ⟨?_, ?_, ?_⟩
+  · exact ⟨Hm, L.cosh_defined _, h3⟩
+  · exact ⟨h4, h6⟩
+  · field_simp
+
+theorem rubi06_07_09Rule073XPowerTimesPowerOfQuadraticBinomialInSinhRewriting_holds_real : rubi06_07_09Rule073XPowerTimesPowerOfQuadraticBinomialInSinhRewriting.HoldsForAllExponents .real := rubi06_07_09Rule073XPowerTimesPowerOfQuadraticBinomialInSinhRewriting_holds_of_laws .real .real (show (0 : ℝ) < 2 by norm_num)
+
+theorem rubi06_07_09Rule073XPowerTimesPowerOfQuadraticBinomialInSinhRewriting_holds_complex : rubi06_07_09Rule073XPowerTimesPowerOfQuadraticBinomialInSinhRewriting.HoldsForAllExponents .complex := rubi06_07_09Rule073XPowerTimesPowerOfQuadraticBinomialInSinhRewriting_holds_of_laws .complex .complex
+  (show (0 : ℂ).im = 0 ∧ (2 : ℂ).im = 0 ∧ (0 : ℂ).re < (2 : ℂ).re by simp)
+
+theorem rubi06_07_09Rule074XPowerTimesPowerOfQuadraticBinomialInCoshRewriting_holds_of_laws (L : InterpretationLaws I P) (S : PositiveScaleLaws I P) (h2 : I.lt 0 2) :
+    ReductionHoldsForAllExponents I P "x" rubi06_07_09Rule074XPowerTimesPowerOfQuadraticBinomialInCoshRewriting.conditions rubi06_07_09Rule074XPowerTimesPowerOfQuadraticBinomialInCoshRewriting.body rubi06_07_09Rule074XPowerTimesPowerOfQuadraticBinomialInCoshRewriting.result rubi06_07_09Rule074XPowerTimesPowerOfQuadraticBinomialInCoshRewriting.integrals := by
+  refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
+  simp only [rubi06_07_09Rule074XPowerTimesPowerOfQuadraticBinomialInCoshRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, Bool.false_and, true_and, and_true,
+    Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg,
+    zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "m" = m, env "n" = n at *
+  have e1 : 2 * a + b + b * I.fn .cosh (2 * c + 2 * d * x) = 2 * (a + b * I.fn .cosh (c + d * x) ^ 2) := by
+    rw [Section06_07_09.cosh_double_eq_two_mul_sinh_sq_add_one L (u := c + d * x) (by ring), L.fn.hsq]
+    ring
+  rw [e1]
+  obtain ⟨Hm, -, Hn⟩ := hF
+  have h3 := S.scale 2 _ n (.inr h2) two_ne_zero Hn
+  obtain ⟨h4, h5⟩ := L.alg.mul_base 2 _ n (.inr h2) h3 Hn
+  have h6 := L.alg.ne_zero _ _ h4
+  rw [h5]
+  refine ⟨?_, ?_, ?_⟩
+  · exact ⟨Hm, L.cosh_defined _, h3⟩
+  · exact ⟨h4, h6⟩
+  · field_simp
+
+theorem rubi06_07_09Rule074XPowerTimesPowerOfQuadraticBinomialInCoshRewriting_holds_real : rubi06_07_09Rule074XPowerTimesPowerOfQuadraticBinomialInCoshRewriting.HoldsForAllExponents .real := rubi06_07_09Rule074XPowerTimesPowerOfQuadraticBinomialInCoshRewriting_holds_of_laws .real .real (show (0 : ℝ) < 2 by norm_num)
+
+theorem rubi06_07_09Rule074XPowerTimesPowerOfQuadraticBinomialInCoshRewriting_holds_complex : rubi06_07_09Rule074XPowerTimesPowerOfQuadraticBinomialInCoshRewriting.HoldsForAllExponents .complex := rubi06_07_09Rule074XPowerTimesPowerOfQuadraticBinomialInCoshRewriting_holds_of_laws .complex .complex
+  (show (0 : ℂ).im = 0 ∧ (2 : ℂ).im = 0 ∧ (0 : ℂ).re < (2 : ℂ).re by simp)
+
+theorem rubi06_07_09Rule076LinearPowerTimesSechSquaredOverQuadraticBinomialInTanhRewriting_holds_of_laws (L : InterpretationLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi06_07_09Rule076LinearPowerTimesSechSquaredOverQuadraticBinomialInTanhRewriting.conditions rubi06_07_09Rule076LinearPowerTimesSechSquaredOverQuadraticBinomialInTanhRewriting.body rubi06_07_09Rule076LinearPowerTimesSechSquaredOverQuadraticBinomialInTanhRewriting.result rubi06_07_09Rule076LinearPowerTimesSechSquaredOverQuadraticBinomialInTanhRewriting.integrals := by
+  refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
+  simp only [rubi06_07_09Rule076LinearPowerTimesSechSquaredOverQuadraticBinomialInTanhRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, Bool.false_and, true_and, and_true,
+    Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg,
+    zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" = g, env "m" = m at *
+  obtain ⟨⟨Hm, h1⟩, h2⟩ := hF
+  have nz := L.fn.sech_ne _ h1.1
+  have e1 : b + -1 * c + (b + c) * I.fn .cosh (2 * d + 2 * e * x) =
+      2 * (I.fn .cosh (d + e * x) ^ 2 * (b + c * I.fn .tanh (d + e * x) ^ 2)) := by
+    rw [Section06_07_09.cosh_double_eq_two_mul_sinh_sq_add_one L (u := d + e * x) (by ring)]
+    simp only [L.fn.sech_eq, L.fn.csch_eq, L.fn.tanh_eq, L.fn.coth_eq]
+    field_simp
+    have hr := L.fn.hsq (d + e * x)
+    ring_nf
+    simp only [hr]
+    ring
+  have h3 := h2.2
+  rw [e1]
+  refine ⟨?_, ?_⟩
+  · have h4 := L.cosh_defined (2 * d + 2 * e * x)
+    exact ⟨Hm, h4, mul_ne_zero two_ne_zero (mul_ne_zero (pow_ne_zero 2 nz) h3)⟩
+  · generalize b + c * I.fn .tanh (d + e * x) ^ 2 = Q at *
+    rw [L.fn.sech_eq]
+    field_simp
+
+theorem rubi06_07_09Rule076LinearPowerTimesSechSquaredOverQuadraticBinomialInTanhRewriting_holds_real : rubi06_07_09Rule076LinearPowerTimesSechSquaredOverQuadraticBinomialInTanhRewriting.HoldsForAllExponents .real := rubi06_07_09Rule076LinearPowerTimesSechSquaredOverQuadraticBinomialInTanhRewriting_holds_of_laws .real
+
+theorem rubi06_07_09Rule076LinearPowerTimesSechSquaredOverQuadraticBinomialInTanhRewriting_holds_complex : rubi06_07_09Rule076LinearPowerTimesSechSquaredOverQuadraticBinomialInTanhRewriting.HoldsForAllExponents .complex := rubi06_07_09Rule076LinearPowerTimesSechSquaredOverQuadraticBinomialInTanhRewriting_holds_of_laws .complex
+
+theorem rubi06_07_09Rule077LinearPowerTimesSechSquaredOverSumOfSechAndTanhRewriting_holds_of_laws (L : InterpretationLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi06_07_09Rule077LinearPowerTimesSechSquaredOverSumOfSechAndTanhRewriting.conditions rubi06_07_09Rule077LinearPowerTimesSechSquaredOverSumOfSechAndTanhRewriting.body rubi06_07_09Rule077LinearPowerTimesSechSquaredOverSumOfSechAndTanhRewriting.result rubi06_07_09Rule077LinearPowerTimesSechSquaredOverSumOfSechAndTanhRewriting.integrals := by
+  refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
+  simp only [rubi06_07_09Rule077LinearPowerTimesSechSquaredOverSumOfSechAndTanhRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, Bool.false_and, true_and, and_true,
+    Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg,
+    zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" = g, env "m" = m at *
+  obtain ⟨⟨Hm, h1⟩, h2⟩ := hF
+  have nz := L.fn.sech_ne _ h1.1
+  have e1 : 2 * a + b + -1 * c + (b + c) * I.fn .cosh (2 * d + 2 * e * x) =
+      2 * (I.fn .cosh (d + e * x) ^ 2 * (b + a * I.fn .sech (d + e * x) ^ 2 + c * I.fn .tanh (d + e * x) ^ 2)) := by
+    rw [Section06_07_09.cosh_double_eq_two_mul_sinh_sq_add_one L (u := d + e * x) (by ring)]
+    simp only [L.fn.sech_eq, L.fn.csch_eq, L.fn.tanh_eq, L.fn.coth_eq]
+    field_simp
+    have hr := L.fn.hsq (d + e * x)
+    ring_nf
+    simp only [hr]
+    ring
+  have h3 := h2.2
+  rw [e1]
+  refine ⟨?_, ?_⟩
+  · have h4 := L.cosh_defined (2 * d + 2 * e * x)
+    exact ⟨Hm, h4, mul_ne_zero two_ne_zero (mul_ne_zero (pow_ne_zero 2 nz) h3)⟩
+  · generalize b + a * I.fn .sech (d + e * x) ^ 2 + c * I.fn .tanh (d + e * x) ^ 2 = Q at *
+    rw [L.fn.sech_eq]
+    field_simp
+
+theorem rubi06_07_09Rule077LinearPowerTimesSechSquaredOverSumOfSechAndTanhRewriting_holds_real : rubi06_07_09Rule077LinearPowerTimesSechSquaredOverSumOfSechAndTanhRewriting.HoldsForAllExponents .real := rubi06_07_09Rule077LinearPowerTimesSechSquaredOverSumOfSechAndTanhRewriting_holds_of_laws .real
+
+theorem rubi06_07_09Rule077LinearPowerTimesSechSquaredOverSumOfSechAndTanhRewriting_holds_complex : rubi06_07_09Rule077LinearPowerTimesSechSquaredOverSumOfSechAndTanhRewriting.HoldsForAllExponents .complex := rubi06_07_09Rule077LinearPowerTimesSechSquaredOverSumOfSechAndTanhRewriting_holds_of_laws .complex
+
+theorem rubi06_07_09Rule078LinearPowerTimesCschSquaredOverQuadraticBinomialInCothRewriting_holds_of_laws (L : InterpretationLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi06_07_09Rule078LinearPowerTimesCschSquaredOverQuadraticBinomialInCothRewriting.conditions rubi06_07_09Rule078LinearPowerTimesCschSquaredOverQuadraticBinomialInCothRewriting.body rubi06_07_09Rule078LinearPowerTimesCschSquaredOverQuadraticBinomialInCothRewriting.result rubi06_07_09Rule078LinearPowerTimesCschSquaredOverQuadraticBinomialInCothRewriting.integrals := by
+  refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
+  simp only [rubi06_07_09Rule078LinearPowerTimesCschSquaredOverQuadraticBinomialInCothRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, Bool.false_and, true_and, and_true,
+    Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg,
+    zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" = g, env "m" = m at *
+  obtain ⟨⟨Hm, h1⟩, h2⟩ := hF
+  have nz := L.fn.csch_ne _ h1.1
+  have e1 : b + -1 * c + (b + c) * I.fn .cosh (2 * d + 2 * e * x) =
+      2 * (I.fn .sinh (d + e * x) ^ 2 * (c + b * I.fn .coth (d + e * x) ^ 2)) := by
+    rw [Section06_07_09.cosh_double_eq_two_mul_sinh_sq_add_one L (u := d + e * x) (by ring)]
+    simp only [L.fn.sech_eq, L.fn.csch_eq, L.fn.tanh_eq, L.fn.coth_eq]
+    field_simp
+    have hr := L.fn.hsq (d + e * x)
+    ring_nf
+    simp only [hr]
+    ring
+  have h3 := h2.2
+  rw [e1]
+  refine ⟨?_, ?_⟩
+  · have h4 := L.cosh_defined (2 * d + 2 * e * x)
+    exact ⟨Hm, h4, mul_ne_zero two_ne_zero (mul_ne_zero (pow_ne_zero 2 nz) h3)⟩
+  · generalize c + b * I.fn .coth (d + e * x) ^ 2 = Q at *
+    rw [L.fn.csch_eq]
+    field_simp
+
+theorem rubi06_07_09Rule078LinearPowerTimesCschSquaredOverQuadraticBinomialInCothRewriting_holds_real : rubi06_07_09Rule078LinearPowerTimesCschSquaredOverQuadraticBinomialInCothRewriting.HoldsForAllExponents .real := rubi06_07_09Rule078LinearPowerTimesCschSquaredOverQuadraticBinomialInCothRewriting_holds_of_laws .real
+
+theorem rubi06_07_09Rule078LinearPowerTimesCschSquaredOverQuadraticBinomialInCothRewriting_holds_complex : rubi06_07_09Rule078LinearPowerTimesCschSquaredOverQuadraticBinomialInCothRewriting.HoldsForAllExponents .complex := rubi06_07_09Rule078LinearPowerTimesCschSquaredOverQuadraticBinomialInCothRewriting_holds_of_laws .complex
+
+theorem rubi06_07_09Rule079LinearPowerTimesCschSquaredOverSumOfCothAndCschRewriting_holds_of_laws (L : InterpretationLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi06_07_09Rule079LinearPowerTimesCschSquaredOverSumOfCothAndCschRewriting.conditions rubi06_07_09Rule079LinearPowerTimesCschSquaredOverSumOfCothAndCschRewriting.body rubi06_07_09Rule079LinearPowerTimesCschSquaredOverSumOfCothAndCschRewriting.result rubi06_07_09Rule079LinearPowerTimesCschSquaredOverSumOfCothAndCschRewriting.integrals := by
+  refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
+  simp only [rubi06_07_09Rule079LinearPowerTimesCschSquaredOverSumOfCothAndCschRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, Bool.false_and, true_and, and_true,
+    Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg,
+    zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" = g, env "m" = m at *
+  obtain ⟨⟨Hm, h1⟩, h2⟩ := hF
+  have nz := L.fn.csch_ne _ h1.1
+  have e1 : 2 * a + b + -1 * c + (b + c) * I.fn .cosh (2 * d + 2 * e * x) =
+      2 * (I.fn .sinh (d + e * x) ^ 2 * (c + b * I.fn .coth (d + e * x) ^ 2 + a * I.fn .csch (d + e * x) ^ 2)) := by
+    rw [Section06_07_09.cosh_double_eq_two_mul_sinh_sq_add_one L (u := d + e * x) (by ring)]
+    simp only [L.fn.sech_eq, L.fn.csch_eq, L.fn.tanh_eq, L.fn.coth_eq]
+    field_simp
+    have hr := L.fn.hsq (d + e * x)
+    ring_nf
+    simp only [hr]
+    ring
+  have h3 := h2.2
+  rw [e1]
+  refine ⟨?_, ?_⟩
+  · have h4 := L.cosh_defined (2 * d + 2 * e * x)
+    exact ⟨Hm, h4, mul_ne_zero two_ne_zero (mul_ne_zero (pow_ne_zero 2 nz) h3)⟩
+  · generalize c + b * I.fn .coth (d + e * x) ^ 2 + a * I.fn .csch (d + e * x) ^ 2 = Q at *
+    rw [L.fn.csch_eq]
+    field_simp
+
+theorem rubi06_07_09Rule079LinearPowerTimesCschSquaredOverSumOfCothAndCschRewriting_holds_real : rubi06_07_09Rule079LinearPowerTimesCschSquaredOverSumOfCothAndCschRewriting.HoldsForAllExponents .real := rubi06_07_09Rule079LinearPowerTimesCschSquaredOverSumOfCothAndCschRewriting_holds_of_laws .real
+
+theorem rubi06_07_09Rule079LinearPowerTimesCschSquaredOverSumOfCothAndCschRewriting_holds_complex : rubi06_07_09Rule079LinearPowerTimesCschSquaredOverSumOfCothAndCschRewriting.HoldsForAllExponents .complex := rubi06_07_09Rule079LinearPowerTimesCschSquaredOverSumOfCothAndCschRewriting_holds_of_laws .complex
+
+theorem rubi06_07_09Rule088TwoSechsExpansion_holds_of_laws (L : InterpretationLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi06_07_09Rule088TwoSechsExpansion.conditions rubi06_07_09Rule088TwoSechsExpansion.body rubi06_07_09Rule088TwoSechsExpansion.result rubi06_07_09Rule088TwoSechsExpansion.integrals := by
+  refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
+  simp only [rubi06_07_09Rule088TwoSechsExpansion, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, Bool.false_and, true_and, and_true,
+    Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg,
+    zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
+  obtain ⟨hbd, hb, ⟨hd, -⟩, hw⟩ := hc
+  obtain ⟨h1, h2⟩ := hF
+  have n1 := L.fn.sech_ne _ h1
+  have n2 := L.fn.sech_ne _ h2
+  have d1 := L.fn.tanh_of _ n1
+  have d2 := L.fn.tanh_of _ n2
+  have hs : d = b ∨ d = -b := by
+    have : (d - b) * (d + b) = 0 := by linear_combination -hbd.2
+    rcases mul_eq_zero.1 this with h | h
+    · exact .inl (by linear_combination h)
+    · exact .inr (by linear_combination h)
+  have w1 := L.fn.csch_of _ hw
+  rcases hs with rfl | rfl
+  · have e1 := Section06_07_09.sinh_difference L (u := c + d * x) (v := a + d * x) (w := (d * c + -1 * a * d) * d⁻¹)
+      (by field_simp; ring)
+    refine ⟨by tauto, by tauto, ?_⟩
+    simp only [L.fn.csch_eq, L.fn.sech_eq, L.fn.tanh_eq, L.fn.coth_eq]
+    rw [e1] at hw ⊢
+    generalize I.fn .sinh (a + d * x) = SA at *
+    generalize I.fn .cosh (a + d * x) = CA at *
+    generalize I.fn .sinh (c + d * x) = SC at *
+    generalize I.fn .cosh (c + d * x) = CC at *
+    field_simp
+    ring
+  · have e0 := (Section06_07_09.hyperbolic_neg L (c + -b * x)).1
+    have e0' := (Section06_07_09.hyperbolic_neg L (c + -b * x)).2
+    have e1 := Section06_07_09.sinh_difference L (u := a + b * x) (v := -(c + -b * x)) (w := (b * c + -1 * a * -b) * b⁻¹)
+      (by field_simp; ring)
+    have e2 := (Section06_07_09.hyperbolic_neg L ((b * c + -1 * a * -b) * b⁻¹)).1
+    rw [show -((b * c + -1 * a * -b) * b⁻¹) = (b * c + -1 * a * -b) * (-b)⁻¹ by rw [inv_neg]; ring] at e2
+    have w2 := L.fn.csch_of _ (show I.fn .sinh ((b * c + -1 * a * -b) * b⁻¹) ≠ 0 from
+      fun h => hw (by rw [e2, h, neg_zero]))
+    refine ⟨by tauto, by tauto, ?_⟩
+    simp only [L.fn.csch_eq, L.fn.sech_eq, L.fn.tanh_eq, L.fn.coth_eq]
+    rw [e2, e1, e0, e0'] at hw ⊢
+    generalize I.fn .sinh (a + b * x) = SA at *
+    generalize I.fn .cosh (a + b * x) = CA at *
+    generalize I.fn .sinh (c + -b * x) = SC at *
+    generalize I.fn .cosh (c + -b * x) = CC at *
+    have hw' : SA * CC + CA * SC ≠ 0 := fun h => hw (by linear_combination -h)
+    rw [show SA * CC - CA * -SC = SA * CC + CA * SC by ring]
+    field_simp
+
+theorem rubi06_07_09Rule088TwoSechsExpansion_holds_real : rubi06_07_09Rule088TwoSechsExpansion.HoldsForAllExponents .real := rubi06_07_09Rule088TwoSechsExpansion_holds_of_laws .real
+
+theorem rubi06_07_09Rule088TwoSechsExpansion_holds_complex : rubi06_07_09Rule088TwoSechsExpansion.HoldsForAllExponents .complex := rubi06_07_09Rule088TwoSechsExpansion_holds_of_laws .complex
+
+theorem rubi06_07_09Rule089TwoCschsExpansion_holds_of_laws (L : InterpretationLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi06_07_09Rule089TwoCschsExpansion.conditions rubi06_07_09Rule089TwoCschsExpansion.body rubi06_07_09Rule089TwoCschsExpansion.result rubi06_07_09Rule089TwoCschsExpansion.integrals := by
+  refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
+  simp only [rubi06_07_09Rule089TwoCschsExpansion, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, Bool.false_and, true_and, and_true,
+    Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg,
+    zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, OfNat.ofNat_ne_zero] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
+  obtain ⟨hbd, hb, ⟨hd, -⟩, hw⟩ := hc
+  obtain ⟨h1, h2⟩ := hF
+  have n1 := L.fn.csch_ne _ h1
+  have n2 := L.fn.csch_ne _ h2
+  have d1 := L.fn.coth_of _ n1
+  have d2 := L.fn.coth_of _ n2
+  have hs : d = b ∨ d = -b := by
+    have : (d - b) * (d + b) = 0 := by linear_combination -hbd.2
+    rcases mul_eq_zero.1 this with h | h
+    · exact .inl (by linear_combination h)
+    · exact .inr (by linear_combination h)
+  have w1 := L.fn.csch_of _ hw
+  rcases hs with rfl | rfl
+  · have e1 := Section06_07_09.sinh_difference L (u := c + d * x) (v := a + d * x) (w := (d * c + -1 * a * d) * d⁻¹)
+      (by field_simp; ring)
+    refine ⟨by tauto, by tauto, ?_⟩
+    simp only [L.fn.csch_eq, L.fn.sech_eq, L.fn.tanh_eq, L.fn.coth_eq]
+    rw [e1] at hw ⊢
+    generalize I.fn .sinh (a + d * x) = SA at *
+    generalize I.fn .cosh (a + d * x) = CA at *
+    generalize I.fn .sinh (c + d * x) = SC at *
+    generalize I.fn .cosh (c + d * x) = CC at *
+    field_simp
+    ring
+  · have e0 := (Section06_07_09.hyperbolic_neg L (c + -b * x)).1
+    have e0' := (Section06_07_09.hyperbolic_neg L (c + -b * x)).2
+    have e1 := Section06_07_09.sinh_difference L (u := a + b * x) (v := -(c + -b * x)) (w := (b * c + -1 * a * -b) * b⁻¹)
+      (by field_simp; ring)
+    have e2 := (Section06_07_09.hyperbolic_neg L ((b * c + -1 * a * -b) * b⁻¹)).1
+    rw [show -((b * c + -1 * a * -b) * b⁻¹) = (b * c + -1 * a * -b) * (-b)⁻¹ by rw [inv_neg]; ring] at e2
+    have w2 := L.fn.csch_of _ (show I.fn .sinh ((b * c + -1 * a * -b) * b⁻¹) ≠ 0 from
+      fun h => hw (by rw [e2, h, neg_zero]))
+    refine ⟨by tauto, by tauto, ?_⟩
+    simp only [L.fn.csch_eq, L.fn.sech_eq, L.fn.tanh_eq, L.fn.coth_eq]
+    rw [e2, e1, e0, e0'] at hw ⊢
+    generalize I.fn .sinh (a + b * x) = SA at *
+    generalize I.fn .cosh (a + b * x) = CA at *
+    generalize I.fn .sinh (c + -b * x) = SC at *
+    generalize I.fn .cosh (c + -b * x) = CC at *
+    have hw' : SA * CC + CA * SC ≠ 0 := fun h => hw (by linear_combination -h)
+    rw [show SA * CC - CA * -SC = SA * CC + CA * SC by ring]
+    field_simp
+    ring
+
+theorem rubi06_07_09Rule089TwoCschsExpansion_holds_real : rubi06_07_09Rule089TwoCschsExpansion.HoldsForAllExponents .real := rubi06_07_09Rule089TwoCschsExpansion_holds_of_laws .real
+
+theorem rubi06_07_09Rule089TwoCschsExpansion_holds_complex : rubi06_07_09Rule089TwoCschsExpansion.HoldsForAllExponents .complex := rubi06_07_09Rule089TwoCschsExpansion_holds_of_laws .complex
+
+end
+
+end OSR.Rubi

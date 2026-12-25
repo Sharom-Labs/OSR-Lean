@@ -11,8 +11,8 @@ namespace OSR.Toolkit
 open OSR OSR.FractionalPower
 
 /-- Over ℂ, a power of `u` has a value where the same power of `d u` with `d > 0` has one. -/
-theorem powDefined_of_scaled_complex {E : Ext ℂ} {d u p : ℂ} (hd : (Interp.complex.withExt E).lt 0 d)
-    (h : (PowerExt.complexWith E).powDefined (d * u) p) : (PowerExt.complexWith E).powDefined u p := by
+theorem pow_defined_of_scaled_complex {E : HeadInterpretation ℂ} {d u p : ℂ} (hd : (FieldInterpretation.complex.withHeadInterpretation E).lt 0 d)
+    (h : (PowerExtension.complexWithHeads E).powDefined (d * u) p) : (PowerExtension.complexWithHeads E).powDefined u p := by
   have h2 : 0 < d.re := hd.2.2
   have h3 : d = (d.re : ℂ) := Complex.ext rfl (by have h : d.im = 0 := hd.2.1; simpa using h)
   rcases h with h | ⟨h0, h⟩

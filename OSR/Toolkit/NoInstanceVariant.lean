@@ -10,9 +10,9 @@ A variant with more conditions than a rule with no instance over ℝ has none ei
 
 namespace OSR.Calculus
 
-variable {hs : List HeadSem} {r r' : CRule}
+variable {hs : List HeadSemantics} {r r' : CalculusRule}
 
-theorem CRule.NoRealInstance.append (h : r.NoRealInstance hs) (hx : r'.x = r.x)
+theorem CalculusRule.NoRealInstance.of_conditions_subset (h : r.NoRealInstance hs) (hx : r'.x = r.x)
     (hb : r'.body = r.body) (hc : r.conditions ⊆ r'.conditions) : r'.NoRealInstance hs := by
   intro E hE
   rw [hx, hb]

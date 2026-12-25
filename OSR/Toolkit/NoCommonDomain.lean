@@ -14,7 +14,7 @@ the left side is real for `|a x| > 1` and the right side for `|a x| < 1`.  No fu
 the parameters gives such a rule a real instance, so its statement over ℝ is neither proved nor
 counted as refuted: `data/no-common-domain.tsv` lists it, and it is not applicable over ℝ.
 
-`CRule.NoCommonRealDomain hs r` is this criterion.  It takes the weakest reading of "has a value":
+`CalculusRule.NoCommonRealDomain hs r` is this criterion.  It takes the weakest reading of "has a value":
 a remaining integral may have any value, and the powers may be integer powers (v1) or those of
 `fractional_powers/1`.  `<rule>_no_common_real_domain` proves it, and the exporter checks that
 every listed rule has this theorem.
@@ -30,7 +30,7 @@ open OSR OSR.FractionalPower Filter Topology
 
 /-- The result and every remaining integrand of `r` have a value at `v`, for some values of the
 remaining integrals.  `df` says where an expression is defined, and `ev` is its value. -/
-def CRule.OtherSideAt (r : CRule) (ev : (String → ℝ) → Expr → ℝ) (df : (String → ℝ) → Expr → Prop)
+def CalculusRule.ResultAndIntegrandsDefinedAt (r : CalculusRule) (ev : (String → ℝ) → Expr → ℝ) (df : (String → ℝ) → Expr → Prop)
     (env : String → ℝ) (v : ℝ) : Prop :=
   ∃ w : String → ℝ,
     (∀ s, s ∉ r.integrals.map (·.1) → w s = Function.update env r.x v s) ∧ df w r.result ∧
@@ -40,21 +40,21 @@ def CRule.OtherSideAt (r : CRule) (ev : (String → ℝ) → Expr → ℝ) (df :
         | none => df w i.2
 
 /-- No point has a real value of the integrand of `r` and of the other side as well. -/
-def CRule.NoCommonRealDomain (hs : List HeadSem) (r : CRule) : Prop :=
-  ∀ E : Ext ℝ, E.Admits HeadSem.real hs →
-    (∀ env : String → ℝ, (∀ c ∈ r.conditions, c.Holds (Interp.real.withExt E) env) → ∀ v : ℝ,
-      Defined (Interp.real.withExt E) (Function.update env r.x v) r.body →
-        ¬ r.OtherSideAt (eval (Interp.real.withExt E)) (Defined (Interp.real.withExt E)) env v) ∧
+def CalculusRule.NoCommonRealDomain (hs : List HeadSemantics) (r : CalculusRule) : Prop :=
+  ∀ E : HeadInterpretation ℝ, E.Admits HeadSemantics.real hs →
+    (∀ env : String → ℝ, (∀ c ∈ r.conditions, c.Holds (FieldInterpretation.real.withHeadInterpretation E) env) → ∀ v : ℝ,
+      Defined (FieldInterpretation.real.withHeadInterpretation E) (Function.update env r.x v) r.body →
+        ¬ r.ResultAndIntegrandsDefinedAt (eval (FieldInterpretation.real.withHeadInterpretation E)) (Defined (FieldInterpretation.real.withHeadInterpretation E)) env v) ∧
     ∀ env : String → ℝ,
-      (∀ c ∈ r.conditions, CondF (Interp.real.withExt E) (PowerExt.realWith E) env c) → ∀ v : ℝ,
-        DefinedF (Interp.real.withExt E) (PowerExt.realWith E) (Function.update env r.x v) r.body →
-          ¬ r.OtherSideAt (evalF (Interp.real.withExt E) (PowerExt.realWith E))
-            (DefinedF (Interp.real.withExt E) (PowerExt.realWith E)) env v
+      (∀ c ∈ r.conditions, ConditionHoldsWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) env c) → ∀ v : ℝ,
+        DefinedWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) (Function.update env r.x v) r.body →
+          ¬ r.ResultAndIntegrandsDefinedAt (evalWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E))
+            (DefinedWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E)) env v
 
-theorem CRule.OtherSideAt.mono {r : CRule} {ev ev' : (String → ℝ) → Expr → ℝ}
+theorem CalculusRule.ResultAndIntegrandsDefinedAt.mono {r : CalculusRule} {ev ev' : (String → ℝ) → Expr → ℝ}
     {df df' : (String → ℝ) → Expr → Prop} {env : String → ℝ} {v : ℝ}
     (hd : ∀ env e, df env e → df' env e) (he : ∀ env e, df env e → ev' env e = ev env e)
-    (h : r.OtherSideAt ev df env v) : r.OtherSideAt ev' df' env v := by
+    (h : r.ResultAndIntegrandsDefinedAt ev df env v) : r.ResultAndIntegrandsDefinedAt ev' df' env v := by
   obtain ⟨w, h1, h2, h3⟩ := h
   refine ⟨w, h1, hd _ _ h2, fun i hi => ?_⟩
   have h4 := h3 i hi
@@ -64,33 +64,33 @@ theorem CRule.OtherSideAt.mono {r : CRule} {ev ev' : (String → ℝ) → Expr �
   | some g => exact fun h4 => ⟨hd _ _ h4.1, by rw [he _ _ h4.1]; exact hd _ _ h4.2⟩
 
 /-- One argument for both readings of a power. -/
-theorem CRule.noCommonRealDomain_of {hs : List HeadSem} {r : CRule}
-    (h : ∀ E : Ext ℝ, E.Admits HeadSem.real hs → ∀ env : String → ℝ,
-      (∀ c ∈ r.conditions, CondF (Interp.real.withExt E) (PowerExt.realWeak E) env c) → ∀ v : ℝ,
-        DefinedF (Interp.real.withExt E) (PowerExt.realWeak E) (Function.update env r.x v) r.body →
-          ¬ r.OtherSideAt (evalF (Interp.real.withExt E) (PowerExt.realWeak E))
-            (DefinedF (Interp.real.withExt E) (PowerExt.realWeak E)) env v)
+theorem CalculusRule.noCommonRealDomain_of_not_resultAndIntegrandsDefinedAt {hs : List HeadSemantics} {r : CalculusRule}
+    (h : ∀ E : HeadInterpretation ℝ, E.Admits HeadSemantics.real hs → ∀ env : String → ℝ,
+      (∀ c ∈ r.conditions, ConditionHoldsWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realDefinedAtZeroNaturalPowers E) env c) → ∀ v : ℝ,
+        DefinedWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realDefinedAtZeroNaturalPowers E) (Function.update env r.x v) r.body →
+          ¬ r.ResultAndIntegrandsDefinedAt (evalWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realDefinedAtZeroNaturalPowers E))
+            (DefinedWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realDefinedAtZeroNaturalPowers E)) env v)
     (hp : ∀ c ∈ r.conditions, c.withoutPredicates = true := by decide) :
     r.NoCommonRealDomain hs :=
   fun E hE =>
     ⟨fun env hc v hv ho => h E hE env
-        (fun c hm => condF_realWeak_of_holds E env c (hp c hm) (hc c hm)) v
-        ((definedF_realWeak_of_defined E _ _).1 hv)
-        (ho.mono (fun env e => (definedF_realWeak_of_defined E env e).1)
-          fun env e => (evalF_realWeak_eq_eval E env e).1),
-      fun env hc v hv ho => h E hE env (fun c hm => condF_realWeak E env c (hp c hm) (hc c hm)) v
-        ((definedF_realWeak E _ _).1 hv)
-        (ho.mono (fun env e => (definedF_realWeak E env e).1)
-          fun env e _ => (evalF_realWeak E env e).1)⟩
+        (fun c hm => conditionHoldsWithPowers_realDefinedAtZeroNaturalPowers_of_holds E env c (hp c hm) (hc c hm)) v
+        ((definedWithPowers_realDefinedAtZeroNaturalPowers_of_defined E _ _).1 hv)
+        (ho.mono (fun env e => (definedWithPowers_realDefinedAtZeroNaturalPowers_of_defined E env e).1)
+          fun env e => (evalWithPowers_realDefinedAtZeroNaturalPowers_eq_eval E env e).1),
+      fun env hc v hv ho => h E hE env (fun c hm => conditionHoldsWithPowers_realDefinedAtZeroNaturalPowers E env c (hp c hm) (hc c hm)) v
+        ((definedWithPowers_realDefinedAtZeroNaturalPowers E _ _).1 hv)
+        (ho.mono (fun env e => (definedWithPowers_realDefinedAtZeroNaturalPowers E env e).1)
+          fun env e _ => (evalWithPowers_realDefinedAtZeroNaturalPowers E env e).1)⟩
 
 /-- A variant with the same integral and the same result, and with at least the conditions of `r`. -/
-theorem CRule.NoCommonRealDomain.variant {hs : List HeadSem} {r r' : CRule}
+theorem CalculusRule.NoCommonRealDomain.variant {hs : List HeadSemantics} {r r' : CalculusRule}
     (h : r.NoCommonRealDomain hs)
     (he : r'.x = r.x ∧ r'.body = r.body ∧ r'.result = r.result ∧ r'.integrals = r.integrals ∧
       r'.substs = r.substs) (hc : r.conditions ⊆ r'.conditions) : r'.NoCommonRealDomain hs := by
   obtain ⟨hx, hb, hr, hi, hs⟩ := he
   intro E hE
-  simp only [CRule.OtherSideAt, hx, hb, hr, hi, hs]
+  simp only [ResultAndIntegrandsDefinedAt, hx, hb, hr, hi, hs]
   exact ⟨fun env h' => (h E hE).1 env fun c hm => h' c (hc hm),
     fun env h' => (h E hE).2 env fun c hm => h' c (hc hm)⟩
 

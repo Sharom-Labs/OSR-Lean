@@ -16,7 +16,7 @@ namespace OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower
 
 /-- Identities of powers that hold wherever the powers have a value. -/
-structure PowerIdentities {𝕜 : Type} [RCLike 𝕜] (I : Interp 𝕜) (P : PowerExt I) : Prop where
+structure PowerIdentities {𝕜 : Type} [RCLike 𝕜] (I : FieldInterpretation 𝕜) (P : PowerExtension I) : Prop where
   one : I.lt 0 1
   pos : ∀ k p, I.lt 0 k → P.powDefined k p
   pos_inv : ∀ k, I.lt 0 k → I.lt 0 k⁻¹
@@ -35,8 +35,8 @@ structure PowerIdentities {𝕜 : Type} [RCLike 𝕜] (I : Interp 𝕜) (P : Pow
     P.powDefined (u * (a + u)⁻¹) p ∧
       P.pow (u * (a + u)⁻¹) p = P.pow u p * (P.pow (a + u) p)⁻¹
 
-theorem PowerIdentities.realWith (E : Ext ℝ) :
-    PowerIdentities (Interp.real.withExt E) (PowerExt.realWith E) where
+theorem PowerIdentities.realWithHeads (E : HeadInterpretation ℝ) :
+    PowerIdentities (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) where
   one := one_pos (α := ℝ)
   pos _ _ h := .inl h
   pos_inv _ h := inv_pos (G₀ := ℝ).2 h
@@ -78,7 +78,7 @@ theorem PowerIdentities.realWith (E : Ext ℝ) :
       rw [Real.rpow_intCast, Real.rpow_intCast, Real.rpow_intCast, mul_zpow, inv_zpow]
 
 /-- For `r > 0` the angles of `r + z` and `r - z` add without a jump. -/
-theorem arg_conj {r : ℝ} {z : ℂ} (h1 : (r : ℂ) + z ∈ Complex.slitPlane)
+theorem arg_add_add_arg_sub_mem_Ioo {r : ℝ} {z : ℂ} (h1 : (r : ℂ) + z ∈ Complex.slitPlane)
     (h2 : (r : ℂ) - z ∈ Complex.slitPlane) :
     Complex.arg (r + z) + Complex.arg (r - z) ∈ Set.Ioo (-Real.pi) Real.pi := by
   have a1 := Complex.arg_lt_pi_iff.2 (Complex.mem_slitPlane_iff.1 h1 |>.imp le_of_lt id)
@@ -105,7 +105,7 @@ theorem arg_conj {r : ℝ} {z : ℂ} (h1 : (r : ℂ) + z ∈ Complex.slitPlane)
     constructor <;> linarith
 
 /-- The angles of `u` and `r + u` have the same sign, so their difference has no jump. -/
-theorem arg_shift {r : ℝ} {u : ℂ} (h1 : u ∈ Complex.slitPlane)
+theorem arg_sub_arg_real_add_mem_Ioo {r : ℝ} {u : ℂ} (h1 : u ∈ Complex.slitPlane)
     (h2 : (r : ℂ) + u ∈ Complex.slitPlane) :
     Complex.arg u + -Complex.arg (r + u) ∈ Set.Ioo (-Real.pi) Real.pi := by
   have a1 := Complex.arg_lt_pi_iff.2 (Complex.mem_slitPlane_iff.1 h1 |>.imp le_of_lt id)
@@ -121,8 +121,8 @@ theorem arg_shift {r : ℝ} {u : ℂ} (h1 : u ∈ Complex.slitPlane)
     have c2 := Complex.arg_nonneg_iff.2 (i2 ▸ h)
     constructor <;> linarith
 
-theorem PowerIdentities.complexWith (E : Ext ℂ) :
-    PowerIdentities (Interp.complex.withExt E) (PowerExt.complexWith E) where
+theorem PowerIdentities.complexWithHeads (E : HeadInterpretation ℂ) :
+    PowerIdentities (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) where
   one := by
     refine ⟨Complex.zero_im, Complex.one_im, ?_⟩
     rw [Complex.zero_re, Complex.one_re]
@@ -157,7 +157,7 @@ theorem PowerIdentities.complexWith (E : Ext ℂ) :
       rw [← Int.cast_neg, Complex.cpow_intCast, Complex.cpow_intCast, inv_zpow, zpow_neg, inv_inv]
   conj a z p ha h1 h2 := by
     have hz : ∀ k : ℤ, p = k → a + z ≠ 0 → a - z ≠ 0 →
-        (PowerExt.complexWith E).powDefined ((a + z) * (a - z)) p ∧
+        (PowerExtension.complexWithHeads E).powDefined ((a + z) * (a - z)) p ∧
           ((a + z) * (a - z)) ^ p = (a + z) ^ p * (a - z) ^ p := by
       rintro k rfl h1 h2
       exact ⟨.inr ⟨mul_ne_zero h1 h2, k, rfl⟩, by
@@ -165,7 +165,7 @@ theorem PowerIdentities.complexWith (E : Ext ℂ) :
     rcases h1 with h1 | ⟨h1, k, hk⟩
     · rcases h2 with h2 | ⟨h2, k, hk⟩
       · obtain ⟨r, hr, rfl⟩ := exists_real_of_pos ha
-        have h := arg_conj h1 h2
+        have h := arg_add_add_arg_sub_mem_Ioo h1 h2
         have n1 := Complex.slitPlane_ne_zero h1
         have n2 := Complex.slitPlane_ne_zero h2
         have hs : (r + z) * (r - z) ∈ Complex.slitPlane := by
@@ -188,7 +188,7 @@ theorem PowerIdentities.complexWith (E : Ext ℂ) :
     · exact .inr ⟨h0, k, hk⟩
   quot a u p ha h1 h2 := by
     have hz : ∀ k : ℤ, p = k → u ≠ 0 → a + u ≠ 0 →
-        (PowerExt.complexWith E).powDefined (u * (a + u)⁻¹) p ∧
+        (PowerExtension.complexWithHeads E).powDefined (u * (a + u)⁻¹) p ∧
           (u * (a + u)⁻¹) ^ p = u ^ p * ((a + u) ^ p)⁻¹ := by
       rintro k rfl h1 h2
       exact ⟨.inr ⟨mul_ne_zero h1 (inv_ne_zero h2), k, rfl⟩, by
@@ -196,7 +196,7 @@ theorem PowerIdentities.complexWith (E : Ext ℂ) :
     rcases h1 with h1 | ⟨h1, k, hk⟩
     · rcases h2 with h2 | ⟨h2, k, hk⟩
       · obtain ⟨r, hr, rfl⟩ := exists_real_of_pos ha
-        have h := arg_shift h1 h2
+        have h := arg_sub_arg_real_add_mem_Ioo h1 h2
         have n1 := Complex.slitPlane_ne_zero h1
         have n2 := Complex.slitPlane_ne_zero h2
         have e := Complex.arg_inv ((r : ℂ) + u)
@@ -215,17 +215,17 @@ theorem PowerIdentities.complexWith (E : Ext ℂ) :
     · exact hz k hk h1 (h2.elim Complex.slitPlane_ne_zero fun h => h.1)
 
 section
-variable {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+variable {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
 /-- A constant `k` taken out of a power, if `k > 0` or the exponent is an integer. -/
-theorem Laws.take_constant (L : Laws I P) {U k D p : 𝕜} (hk : (∃ j : ℤ, p = j) ∨ I.lt 0 k)
+theorem InterpretationLaws.take_constant (L : InterpretationLaws I P) {U k D p : 𝕜} (hk : (∃ j : ℤ, p = j) ∨ I.lt 0 k)
     (e : U = k * D) (hU : P.powDefined U p) (hD : P.powDefined D p) :
     P.powDefined k p ∧ P.pow U p = P.pow k p * P.pow D p := by
   subst e
   exact L.alg.mul_base _ _ _ hk hU hD
 
 /-- A power of `k (a + z) (a - z)` for `a > 0`. -/
-theorem Laws.take_conjugates (L : Laws I P) (J : PowerIdentities I P) {U k D E a z p : 𝕜}
+theorem InterpretationLaws.take_conjugates (L : InterpretationLaws I P) (J : PowerIdentities I P) {U k D E a z p : 𝕜}
     (ha : (∃ j : ℤ, p = j) ∨ I.lt 0 a) (h1 : D = a + z) (h2 : E = a - z) (hk : (∃ j : ℤ, p = j) ∨ I.lt 0 k)
     (e : U = k * (D * E)) (hU : P.powDefined U p) (hD : P.powDefined D p)
     (hE : P.powDefined E p) :
@@ -244,10 +244,10 @@ theorem Laws.take_conjugates (L : Laws I P) (J : PowerIdentities I P) {U k D E a
 end
 
 /-- Over ℝ a power of a product has a value where the powers of both factors have one. -/
-theorem defined_mul {E : Ext ℝ} {u v p : ℝ} (hu : (PowerExt.realWith E).powDefined u p)
-    (hv : (PowerExt.realWith E).powDefined v p) : (PowerExt.realWith E).powDefined (u * v) p := by
-  have h0 := mul_ne_zero ((Laws.realWith E).pow.ne_zero _ _ hu)
-    ((Laws.realWith E).pow.ne_zero _ _ hv)
+theorem powDefined_mul_real {E : HeadInterpretation ℝ} {u v p : ℝ} (hu : (PowerExtension.realWithHeads E).powDefined u p)
+    (hv : (PowerExtension.realWithHeads E).powDefined v p) : (PowerExtension.realWithHeads E).powDefined (u * v) p := by
+  have h0 := mul_ne_zero ((InterpretationLaws.realWithHeads E).pow.ne_zero _ _ hu)
+    ((InterpretationLaws.realWithHeads E).pow.ne_zero _ _ hv)
   rcases hu with hu | ⟨-, j⟩
   · rcases hv with hv | ⟨-, j⟩
     · exact .inl (mul_pos hu hv)
@@ -256,12 +256,12 @@ theorem defined_mul {E : Ext ℝ} {u v p : ℝ} (hu : (PowerExt.realWith E).powD
 
 /-- Over ℝ the two factors `D` and `E` with a positive sum are positive where a power of
 `k D E` with a non-integer exponent has a value. -/
-theorem defined_conj {E : Ext ℝ} {U k D F s p : ℝ} (hs : 0 < s) (hk : (∃ j : ℤ, p = j) ∨ 0 < k)
-    (h : D + F = s) (e : U = k * (D * F)) (hU : (PowerExt.realWith E).powDefined U p) :
-    (PowerExt.realWith E).powDefined D p ∧ (PowerExt.realWith E).powDefined F p := by
+theorem powDefined_conjugate_factors_real {E : HeadInterpretation ℝ} {U k D F s p : ℝ} (hs : 0 < s) (hk : (∃ j : ℤ, p = j) ∨ 0 < k)
+    (h : D + F = s) (e : U = k * (D * F)) (hU : (PowerExtension.realWithHeads E).powDefined U p) :
+    (PowerExtension.realWithHeads E).powDefined D p ∧ (PowerExtension.realWithHeads E).powDefined F p := by
   subst e
   have hz : ∀ j : ℤ, p = j → k * (D * F) ≠ 0 →
-      (PowerExt.realWith E).powDefined D p ∧ (PowerExt.realWith E).powDefined F p := fun j hj h0 =>
+      (PowerExtension.realWithHeads E).powDefined D p ∧ (PowerExtension.realWithHeads E).powDefined F p := fun j hj h0 =>
     have h0 := right_ne_zero_of_mul h0
     ⟨.inr ⟨left_ne_zero_of_mul h0, j, hj⟩, .inr ⟨right_ne_zero_of_mul h0, j, hj⟩⟩
   rcases hU with hU | ⟨hU, j, hj⟩
@@ -274,8 +274,8 @@ theorem defined_conj {E : Ext ℝ} {U k D F s p : ℝ} (hs : 0 < s) (hk : (∃ j
   · exact hz j hj hU
 
 /-- A condition that a term has a value. -/
-theorem Laws.dom_of_defined {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P)
-    {env : String → 𝕜} {e : Expr} (h : CondF I P env (.defined e)) : Dom I P env e :=
-  (L.read _ _).2.1 ((L.cond env (.defined e)).2 h)
+theorem InterpretationLaws.termIsDefined_of_defined {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
+    {env : String → 𝕜} {e : Expr} (h : ConditionHoldsWithPowers I P env (.defined e)) : TermIsDefined I P env e :=
+  (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 ((L.conditionHoldsWithPowers_iff_conditionHolds env (.defined e)).2 h)
 
 end OSR.Toolkit

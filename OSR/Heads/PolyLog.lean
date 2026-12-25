@@ -54,7 +54,7 @@ theorem hasDerivAt_complexPolyLog (s : ℂ) {z : ℂ} (hz : z ∈ polyLogPlane) 
 
 theorem differentiableAt_complexPolyLog (s : ℂ) {z : ℂ} (hz : z ∈ polyLogPlane) :
     DifferentiableAt ℂ (complexPolyLog s) z :=
-  (analyticOnNhd_polylog s z hz).differentiableAt
+  (analytic_on_nhd_polylog s z hz).differentiableAt
 
 theorem complexPolyLog_zero_right (s : ℂ) : complexPolyLog s 0 = 0 := by
   have h := hasSum_complexPolyLog s (z := 0) (by simp)
@@ -72,11 +72,11 @@ theorem complexPolyLog_conj (s : ℂ) {z : ℂ} (hz : z ∈ polyLogPlane) :
     complexPolyLog (starRingEnd ℂ s) (starRingEnd ℂ z) = starRingEnd ℂ (complexPolyLog s z) := by
   have hm : ∀ w ∈ slitOne, starRingEnd ℂ w ∈ slitOne := fun w hw => by
     simpa [mem_slitOne_iff] using hw
-  have h := eqOn_slitOne_of_eq_on_ball (F := polylog (starRingEnd ℂ s))
-    (G := fun w => starRingEnd ℂ (polylog s (starRingEnd ℂ w))) (analyticOnNhd_polylog _)
+  have h := eq_on_slitOne_of_eq_on_ball (F := polylog (starRingEnd ℂ s))
+    (G := fun w => starRingEnd ℂ (polylog s (starRingEnd ℂ w))) (analytic_on_nhd_polylog _)
     (DifferentiableOn.analyticOnNhd (fun w hw => ?_) isOpen_slitOne) (fun w hw => ?_) (hm z hz)
   · simpa [complexPolyLog] using h
-  · have := (analyticOnNhd_polylog s _ (hm w hw)).differentiableAt.conj_conj
+  · have := (analytic_on_nhd_polylog s _ (hm w hw)).differentiableAt.conj_conj
     rw [Complex.conj_conj] at this
     exact this.differentiableWithinAt
   · refine (hasSum_polylog hw).unique ?_
@@ -130,7 +130,7 @@ theorem realPolyLog_zero_right (s : ℝ) : realPolyLog s 0 = 0 := by
   simp [realPolyLog, complexPolyLog_zero_right]
 
 /-- RUBI's `PolyLog[n, z]`. -/
-noncomputable def polyLog : HeadSem where
+noncomputable def polyLog : HeadSemantics where
   sym := ⟨"rubi1", "PolyLog"⟩
   real := some (.point (fun xs => match xs with | [s, z] => realPolyLog s z | _ => 0)
     (fun xs => match xs with | [_, z] => z < 1 | _ => False))

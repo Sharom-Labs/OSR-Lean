@@ -38,12 +38,12 @@ noncomputable def complexExpIntegralEi (z : ℂ) : ℂ :=
 
 theorem hasDerivAt_realExpIntegralEi {x : ℝ} (hx : x ≠ 0) :
     HasDerivAt realExpIntegralEi (Real.exp x / x) x :=
-  slope_log_deriv _ hx Real.exp_zero (Real.hasDerivAt_log hx)
+  hasDerivAt_log_add_slope_integral _ hx Real.exp_zero (Real.hasDerivAt_log hx)
     (hasDerivAt_realSlopeIntegral Real.differentiable_exp x)
 
 theorem hasDerivAt_complexExpIntegralEi {z : ℂ} (hz : z ∈ Complex.slitPlane) :
     HasDerivAt complexExpIntegralEi (Complex.exp z / z) z :=
-  slope_log_deriv _ (Complex.slitPlane_ne_zero hz) Complex.exp_zero (Complex.hasDerivAt_log hz)
+  hasDerivAt_log_add_slope_integral _ (Complex.slitPlane_ne_zero hz) Complex.exp_zero (Complex.hasDerivAt_log hz)
     (hasDerivAt_complexSlopeIntegral Complex.differentiable_exp z)
 
 /-- The complex function extends the real one on the positive axis. -/
@@ -56,7 +56,7 @@ theorem complexExpIntegralEi_ofReal {x : ℝ} (hx : 0 < x) :
   rfl
 
 /-- RUBI's `ExpIntegralEi[z]`. -/
-noncomputable def expIntegralEi : HeadSem where
+noncomputable def expIntegralEi : HeadSemantics where
   sym := ⟨"rubi1", "ExpIntegralEi"⟩
   real := some (.point (fun xs => match xs with | [x] => realExpIntegralEi x | _ => 0)
     (fun xs => match xs with | [x] => x ≠ 0 | _ => False))

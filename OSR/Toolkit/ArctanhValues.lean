@@ -22,16 +22,16 @@ open OSR.FractionalPower OSR.Calculus
 theorem eq_mul_mul_inv {K : Type} [Field K] {u k : K} (h : u ≠ 0) : k = u * (k * u⁻¹) := by field_simp
 
 /-- The values of the hyperbolic functions at an inverse hyperbolic tangent. -/
-structure ArctanhValues {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : Interp 𝕜) : Prop where
+structure ArctanhValues {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : FieldInterpretation 𝕜) : Prop where
   ne : ∀ u, I.fnDefined .arctanh u → 1 + -u ^ 2 ≠ 0
   arctanh : ∀ u, I.fnDefined .arctanh u → HasDerivAt (I.fn .arctanh) (1 + -u ^ 2)⁻¹ u
   root : ∀ u, I.fnDefined .arctanh u → I.rootDefined (1 + -u ^ 2) 2
   cosh : ∀ u, I.fnDefined .arctanh u → I.fn .cosh (I.fn .arctanh u) = (I.root (1 + -u ^ 2) 2)⁻¹
   sinh : ∀ u, I.fnDefined .arctanh u → I.fn .sinh (I.fn .arctanh u) = u * (I.root (1 + -u ^ 2) 2)⁻¹
 
-theorem ArctanhValues.of {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (F : FunLaws I P) (J : PowerIdentities I P)
-    (V : InvCalc I) : ArctanhValues I := by
-  have L := F.toLaws
+theorem ArctanhValues.of {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (F : InverseFunctionLawsNearPoint I P) (J : PowerIdentities I P)
+    (V : InverseFunctionDerivativeLaws I) : ArctanhValues I := by
+  have L := F.toInterpretationLaws
   have two : (2 : 𝕜) ≠ 0 := two_ne_zero
   have key : ∀ u, I.fnDefined .arctanh u → ∃ a b : 𝕜, a ≠ 0 ∧ b ≠ 0 ∧ a ^ 2 = 1 + u ∧ b ^ 2 = 1 + -u ∧
       I.root (1 + -u ^ 2) 2 = a * b ∧ I.exp (I.fn .arctanh u) = a * b⁻¹ := fun u h => by
@@ -58,55 +58,55 @@ theorem ArctanhValues.of {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : Powe
     field_simp
     linear_combination ha - hb
 
-theorem ArctanhValues.realWith (E : Ext ℝ) : ArctanhValues (Interp.real.withExt E) :=
-  .of (.realWith E) (.realWith E) (InvCalc.realWith E)
+theorem ArctanhValues.realWithHeads (E : HeadInterpretation ℝ) : ArctanhValues (FieldInterpretation.real.withHeadInterpretation E) :=
+  .of (.realWithHeads E) (.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E)
 
-theorem ArctanhValues.complexWith (E : Ext ℂ) : ArctanhValues (Interp.complex.withExt E) :=
-  .of (.complexWith E) (.complexWith E) (InvCalc.complexWith E)
+theorem ArctanhValues.complexWithHeads (E : HeadInterpretation ℂ) : ArctanhValues (FieldInterpretation.complex.withHeadInterpretation E) :=
+  .of (.complexWithHeads E) (.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E)
 
-theorem HalfPowers.complexWith (E : Ext ℂ) : HalfPowers (Interp.complex.withExt E) (PowerExt.complexWith E) :=
-  fun z q hz => HalfPowers.offLog E z q hz
+theorem InverseRootPowerLaw.complexWithHeads (E : HeadInterpretation ℂ) : InverseRootPowerLaw (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) :=
+  fun z q hz => complex_away_from_log_cut E z q hz
 
 section
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
 /-- `x √((c² x² - 1)/(c² x²)) / √(d + e x²)` is locally constant for `e = -c² d`. -/
-theorem Laws.reciprocal_ratio_neg (L : Laws I P) {c d e t : 𝕜} (c0 : c ≠ 0) (t0 : t ≠ 0)
-    (h1 : RootOK I ((c ^ 2 * t ^ 2 + -1 * 1) * (c ^ 2 * t ^ 2)⁻¹)) (h2 : RootOK I (d + e * t ^ 2)) (he : e = -(c ^ 2 * d)) :
+theorem InterpretationLaws.hasDerivAt_mul_sqrt_reciprocal_ratio_zero (L : InterpretationLaws I P) {c d e t : 𝕜} (c0 : c ≠ 0) (t0 : t ≠ 0)
+    (h1 : SquareRootDefinedAndNonzero I ((c ^ 2 * t ^ 2 + -1 * 1) * (c ^ 2 * t ^ 2)⁻¹)) (h2 : SquareRootDefinedAndNonzero I (d + e * t ^ 2)) (he : e = -(c ^ 2 * d)) :
     HasDerivAt (fun v => v * I.root ((c ^ 2 * v ^ 2 + -1 * 1) * (c ^ 2 * v ^ 2)⁻¹) 2 * (I.root (d + e * v ^ 2) 2)⁻¹) 0 t := by
   have n0 : c ^ 2 * t ^ 2 + -1 * 1 ≠ 0 := left_ne_zero_of_mul h1.2
   have hs : HasDerivAt (fun v => c ^ 2 * v ^ 2) (c ^ 2 * (2 * t)) t := by
     simpa using (hasDerivAt_pow 2 t).const_mul (c ^ 2)
-  have s1 : SlopeAt (fun v => c ^ 2 * v ^ 2 + -1 * 1) (c ^ 2 * (2 * t) * (c ^ 2 * t ^ 2 + -1 * 1)⁻¹) t :=
+  have s1 : HasLogarithmicDerivativeAt (fun v => c ^ 2 * v ^ 2 + -1 * 1) (c ^ 2 * (2 * t) * (c ^ 2 * t ^ 2 + -1 * 1)⁻¹) t :=
     ⟨n0, (hs.add_const _).congr_deriv (eq_mul_mul_inv n0)⟩
-  have s2 : SlopeAt (fun v => c ^ 2 * v ^ 2) (2 * t⁻¹) t :=
+  have s2 : HasLogarithmicDerivativeAt (fun v => c ^ 2 * v ^ 2) (2 * t⁻¹) t :=
     ⟨mul_ne_zero (pow_ne_zero 2 c0) (pow_ne_zero 2 t0), hs.congr_deriv (by field_simp)⟩
-  have s3 : SlopeAt (fun v => d + e * v ^ 2) (c ^ 2 * (2 * t) * (c ^ 2 * t ^ 2 + -1 * 1)⁻¹) t := by
+  have s3 : HasLogarithmicDerivativeAt (fun v => d + e * v ^ 2) (c ^ 2 * (2 * t) * (c ^ 2 * t ^ 2 + -1 * 1)⁻¹) t := by
     refine ⟨h2.2, (((hasDerivAt_pow 2 t).const_mul e).const_add d).congr_deriv ?_⟩
     simp only [Nat.cast_ofNat, Nat.add_one_sub_one, pow_one]
     rw [he, show d + -(c ^ 2 * d) * t ^ 2 = -d * (c ^ 2 * t ^ 2 + -1 * 1) by ring]
     linear_combination (d * (c ^ 2 * (2 * t))) * mul_inv_cancel₀ n0
-  exact (((slope_id t0).mul ((s1.mul s2.inv).root L h1.1)).mul (s3.root L h2.1).inv).deriv_zero (by
+  exact (((hasLogarithmicDerivativeAt_id t0).mul ((s1.mul s2.inv).root L h1.1)).mul (s3.root L h2.1).inv).hasDerivAt_zero (by
     field_simp
     ring)
 
 /-- `√(1 - c² x²)/√(d + e x²)` is locally constant for `e = -c² d`. -/
-theorem Laws.root_ratio_neg (L : Laws I P) {c d e t : 𝕜} (h1 : RootOK I (1 + -1 * c ^ 2 * t ^ 2)) (h2 : RootOK I (d + e * t ^ 2))
+theorem InterpretationLaws.hasDerivAt_sqrt_one_sub_div_sqrt_zero (L : InterpretationLaws I P) {c d e t : 𝕜} (h1 : SquareRootDefinedAndNonzero I (1 + -1 * c ^ 2 * t ^ 2)) (h2 : SquareRootDefinedAndNonzero I (d + e * t ^ 2))
     (he : e = -(c ^ 2 * d)) :
     HasDerivAt (fun v => I.root (1 + -1 * c ^ 2 * v ^ 2) 2 * (I.root (d + e * v ^ 2) 2)⁻¹) 0 t := by
   have n0 := h1.2
   have hs : HasDerivAt (fun v => -1 * c ^ 2 * v ^ 2) (-1 * c ^ 2 * (2 * t)) t :=
     ((hasDerivAt_pow 2 t).const_mul (-1 * c ^ 2)).congr_deriv (by push_cast; ring)
-  have s1 : SlopeAt (fun v => 1 + -1 * c ^ 2 * v ^ 2) (-1 * c ^ 2 * (2 * t) * (1 + -1 * c ^ 2 * t ^ 2)⁻¹) t :=
+  have s1 : HasLogarithmicDerivativeAt (fun v => 1 + -1 * c ^ 2 * v ^ 2) (-1 * c ^ 2 * (2 * t) * (1 + -1 * c ^ 2 * t ^ 2)⁻¹) t :=
     ⟨n0, (hs.const_add 1).congr_deriv (eq_mul_mul_inv n0)⟩
-  have s3 : SlopeAt (fun v => d + e * v ^ 2) (-1 * c ^ 2 * (2 * t) * (1 + -1 * c ^ 2 * t ^ 2)⁻¹) t := by
+  have s3 : HasLogarithmicDerivativeAt (fun v => d + e * v ^ 2) (-1 * c ^ 2 * (2 * t) * (1 + -1 * c ^ 2 * t ^ 2)⁻¹) t := by
     have e1 : d + e * t ^ 2 = d * (1 + -1 * c ^ 2 * t ^ 2) := by rw [he]; ring
     have d0 : d ≠ 0 := left_ne_zero_of_mul (e1 ▸ h2.2)
     refine ⟨h2.2, (((hasDerivAt_pow 2 t).const_mul e).const_add d).congr_deriv ?_⟩
     simp only [Nat.cast_ofNat, Nat.add_one_sub_one, pow_one]
     rw [e1, he]
     linear_combination (d * (c ^ 2 * (2 * t))) * mul_inv_cancel₀ n0
-  exact ((s1.root L h1.1).mul (s3.root L h2.1).inv).deriv_zero (by ring)
+  exact ((s1.root L h1.1).mul (s3.root L h2.1).inv).hasDerivAt_zero (by ring)
 end
 
 end OSR.Toolkit

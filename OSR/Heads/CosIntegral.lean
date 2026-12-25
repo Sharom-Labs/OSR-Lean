@@ -35,12 +35,12 @@ noncomputable def complexCosIntegral (z : ℂ) : ℂ :=
 
 theorem hasDerivAt_realCosIntegral {x : ℝ} (hx : 0 < x) :
     HasDerivAt realCosIntegral (Real.cos x / x) x :=
-  slope_log_deriv _ hx.ne' Real.cos_zero (Real.hasDerivAt_log hx.ne')
+  hasDerivAt_log_add_slope_integral _ hx.ne' Real.cos_zero (Real.hasDerivAt_log hx.ne')
     (hasDerivAt_realSlopeIntegral Real.differentiable_cos x)
 
 theorem hasDerivAt_complexCosIntegral {z : ℂ} (hz : z ∈ Complex.slitPlane) :
     HasDerivAt complexCosIntegral (Complex.cos z / z) z :=
-  slope_log_deriv _ (Complex.slitPlane_ne_zero hz) Complex.cos_zero (Complex.hasDerivAt_log hz)
+  hasDerivAt_log_add_slope_integral _ (Complex.slitPlane_ne_zero hz) Complex.cos_zero (Complex.hasDerivAt_log hz)
     (hasDerivAt_complexSlopeIntegral Complex.differentiable_cos z)
 
 /-- The complex function extends the real one. -/
@@ -52,7 +52,7 @@ theorem complexCosIntegral_ofReal {x : ℝ} (hx : 0 < x) : complexCosIntegral x 
   rfl
 
 /-- RUBI's `CosIntegral[z]`. -/
-noncomputable def cosIntegral : HeadSem where
+noncomputable def cosIntegral : HeadSemantics where
   sym := ⟨"rubi1", "CosIntegral"⟩
   real := some (.point (fun xs => match xs with | [x] => realCosIntegral x | _ => 0)
     (fun xs => match xs with | [x] => 0 < x | _ => False))

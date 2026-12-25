@@ -1,0 +1,447 @@
+module
+
+public import OSR.Rubi.Chapter03.Section03_02_03.StatedRules001To016
+public import OSR.Rubi.Chapter03.Section03_02_03.StatedRules012To022
+public import OSR.Rubi.Chapter03.Section03_02_03.StatedRules003To017
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.BranchCutResult
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.LocallyConstantTrigonometric
+import OSR.Toolkit.LogAbs
+import OSR.Toolkit.LogarithmParts
+import OSR.Toolkit.LogarithmRatios
+
+@[expose] public section
+noncomputable section
+
+/-! # Rubi section 3.2.3: logarithms of products of powers -/
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+/-- RUBI 3.2.3 #3, off the branch cuts. -/
+theorem rubi03_02_03Rule003LogOfPowerOfTwoLinearPowersOverLinearReductionListCopy_holds_complex : rubi03_02_03Rule003LogOfPowerOfTwoLinearPowersOverLinearReductionListCopy.HoldsForAllExponentsWithHeads rubi03_02_03Rule003LogOfPowerOfTwoLinearPowersOverLinearReductionListCopy.heads .complex :=
+  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_03Rule003LogOfPowerOfTwoLinearPowersOverLinearReductionListCopy.heads])
+    (fun E _ => branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
+      have K := PowerDerivativeLaws.complexWithHeads E
+      simp [rubi03_02_03Rule003LogOfPowerOfTwoLinearPowersOverLinearReductionListCopy, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, K.pow_neg_one] at hcs hF
+      rcases List.mem_cons.1 he with rfl | he
+      · simp [rubi03_02_03Rule003LogOfPowerOfTwoLinearPowersOverLinearReductionListCopy, evalWithPowers, DefinedWithPowers]
+        exact ((HasNonzeroDerivativeNear.var t).const_mul hcs.2.2.2.2.2.2).const_add _
+      obtain rfl := List.mem_singleton.1 he
+      simp [rubi03_02_03Rule003LogOfPowerOfTwoLinearPowersOverLinearReductionListCopy, evalWithPowers, DefinedWithPowers]
+      exact ⟨hF.1.1, hasNonzeroDerivativeNear_power_of_linear_powers_product hcs.1 hcs.2.1 hcs.2.2.1 hcs.2.2.2.1 hcs.2.2.2.2.2.1 ((((hF.1.1.1.1.and hF.1.1.1.2).and hF.1.1.2).and hF.1.2).mono fun _ h => h)⟩) fun E _ env hcs t hF hD => by
+    have K := (InterpretationLaws.complex_away_from_log_cut E).pow
+    have L := LogDerivativeLaws.complex_away_from_log_cut E
+    simp [rubi03_02_03Rule003LogOfPowerOfTwoLinearPowersOverLinearReductionListCopy, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues, K.pow_neg_one, -eventually_and, -mul_inv_rev] at hcs hF hD ⊢
+    generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" = g, env "h" = h', env "p" = p, env "q" = q, env "r" = r at *
+    obtain ⟨h0, hb, hd, hp, hq, hr, hg⟩ := hcs
+    replace hD := hD.mono fun v h => (show (complexAwayFromLogCut E).lnDefined _ ∧ _ from h)
+    have h := (hF.and hD).self_of_nhds
+    have hu := K.ne_zero _ _ h.1.1.1.1.1
+    have hv := K.ne_zero _ _ h.1.1.1.1.2
+    have hM := deriv_ln_product K L h.1.1.1.1.1 h.1.1.1.1.2 h.1.1.1.2 h.1.1.2
+    have hf := ne_zero_of_or K h.1.2
+    have hl := L.ln _ h.2.1
+    refine ⟨⟨(hF.and hD).mono fun v h => ⟨h.2.1, .inl (K.ne_zero _ _ h.1.1.1.1.1)⟩, (hF.and hD).mono fun v h => ⟨h.2.1, .inl (K.ne_zero _ _ h.1.1.1.1.2)⟩⟩,
+      fun Φ h₁ h₂ => ⟨(hF.and hD).mono fun v h => ⟨⟨h.2.1, h.1.1⟩, .inl hg⟩, ?_⟩⟩
+    exact hasDerivAt_congr_of_forall_eq (hasDerivAt_ln_linear_mul_add_two_integrals (α := -(b * p * r)) (β := -(d * q * r)) hg hf hl
+      (hM.congr_deriv (by ring)) h₁ h₂) (fun v => by ring) rfl
+
+/-- RUBI 3.2.3 #3, with `ln |·|` over ℝ. -/
+theorem rubi03_02_03Rule003LogOfPowerOfTwoLinearPowersOverLinearReductionListCopyRealForm_holds_real : rubi03_02_03Rule003LogOfPowerOfTwoLinearPowersOverLinearReductionListCopyRealForm.HoldsForAllExponentsWithHeads rubi03_02_03Rule003LogOfPowerOfTwoLinearPowersOverLinearReductionListCopyRealForm.heads .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi03_02_03Rule003LogOfPowerOfTwoLinearPowersOverLinearReductionListCopyRealForm.heads], fun E _ env hcs t hF => by
+    have K := PowerDerivativeLaws.realWithHeads E
+    have L := LogDerivativeLaws.real_with_heads E
+    simp [rubi03_02_03Rule003LogOfPowerOfTwoLinearPowersOverLinearReductionListCopyRealForm, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues, K.pow_neg_one, -eventually_and, -mul_inv_rev] at hcs hF ⊢
+    simp only [abs_defined_real, ln_abs_real, ln_defined_abs_real, true_and, and_true] at hF ⊢
+    generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" = g, env "h" = h', env "p" = p, env "q" = q, env "r" = r at *
+    have hg := hcs
+    have h := hF.self_of_nhds
+    have hu := K.ne_zero _ _ h.1.1.1.1
+    have hv := K.ne_zero _ _ h.1.1.1.2
+    have hM := deriv_ln_product K L h.1.1.1.1 h.1.1.1.2 h.1.1.2 h.1.2
+    have hf := ne_zero_of_or K h.2
+    have hl := Real.hasDerivAt_log hf
+    refine ⟨⟨hF.mono fun v h => ⟨ne_zero_of_or K h.2, .inl (K.ne_zero _ _ h.1.1.1.1)⟩, hF.mono fun v h => ⟨ne_zero_of_or K h.2, .inl (K.ne_zero _ _ h.1.1.1.2)⟩⟩,
+      fun Φ h₁ h₂ => ⟨hF.mono fun v h => ⟨⟨ne_zero_of_or K h.2, h.1⟩, .inl hg⟩, ?_⟩⟩
+    exact hasDerivAt_congr_of_forall_eq (hasDerivAt_ln_linear_mul_add_two_integrals (α := -(b * p * r)) (β := -(d * q * r)) hg hf hl
+      (hM.congr_deriv (by ring)) h₁ h₂) (fun v => by ring) rfl⟩
+
+/-- Rubi 4.17.3.0, 3.2.3 #3, off the branch cuts. -/
+theorem rubi03_02_03Rule003LogOfPowerOfTwoLinearPowersOverLinearReduction_holds_complex : rubi03_02_03Rule003LogOfPowerOfTwoLinearPowersOverLinearReduction.HoldsForAllExponentsWithHeads rubi03_02_03Rule003LogOfPowerOfTwoLinearPowersOverLinearReduction.heads .complex :=
+  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_03Rule003LogOfPowerOfTwoLinearPowersOverLinearReduction.heads])
+    (fun E _ => branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
+      have K := PowerDerivativeLaws.complexWithHeads E
+      simp [rubi03_02_03Rule003LogOfPowerOfTwoLinearPowersOverLinearReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, K.pow_neg_one] at hcs hF
+      rcases List.mem_cons.1 he with rfl | he
+      · simp [rubi03_02_03Rule003LogOfPowerOfTwoLinearPowersOverLinearReduction, evalWithPowers, DefinedWithPowers]
+        exact ((HasNonzeroDerivativeNear.var t).const_mul hcs.2.2.2.2.2.2).const_add _
+      obtain rfl := List.mem_singleton.1 he
+      simp [rubi03_02_03Rule003LogOfPowerOfTwoLinearPowersOverLinearReduction, evalWithPowers, DefinedWithPowers]
+      exact ⟨hF.1.1, hasNonzeroDerivativeNear_power_of_linear_powers_product hcs.1 hcs.2.1 hcs.2.2.1 hcs.2.2.2.1 hcs.2.2.2.2.2.1 ((((hF.1.1.1.1.and hF.1.1.1.2).and hF.1.1.2).and hF.1.2).mono fun _ h => h)⟩) fun E _ env hcs t hF hD => by
+    have K := (InterpretationLaws.complex_away_from_log_cut E).pow
+    have L := LogDerivativeLaws.complex_away_from_log_cut E
+    simp [rubi03_02_03Rule003LogOfPowerOfTwoLinearPowersOverLinearReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues, K.pow_neg_one, -eventually_and, -mul_inv_rev] at hcs hF hD ⊢
+    generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" = g, env "h" = h', env "p" = p, env "q" = q, env "r" = r at *
+    obtain ⟨h0, hb, hd, hp, hq, hr, hg⟩ := hcs
+    replace hD := hD.mono fun v h => (show (complexAwayFromLogCut E).lnDefined _ ∧ _ from h)
+    have h := (hF.and hD).self_of_nhds
+    have hu := K.ne_zero _ _ h.1.1.1.1.1
+    have hv := K.ne_zero _ _ h.1.1.1.1.2
+    have hM := deriv_ln_product K L h.1.1.1.1.1 h.1.1.1.1.2 h.1.1.1.2 h.1.1.2
+    have hf := ne_zero_of_or K h.1.2
+    have hl := L.ln _ h.2.1
+    refine ⟨⟨(hF.and hD).mono fun v h => ⟨h.2.1, .inl (K.ne_zero _ _ h.1.1.1.1.1)⟩, (hF.and hD).mono fun v h => ⟨h.2.1, .inl (K.ne_zero _ _ h.1.1.1.1.2)⟩⟩,
+      fun Φ h₁ h₂ => ⟨(hF.and hD).mono fun v h => ⟨⟨h.2.1, h.1.1⟩, .inl hg⟩, ?_⟩⟩
+    exact hasDerivAt_congr_of_forall_eq (hasDerivAt_ln_linear_mul_add_two_integrals (α := -(b * p * r)) (β := -(d * q * r)) hg hf hl
+      (hM.congr_deriv (by ring)) h₁ h₂) (fun v => by ring) rfl
+
+/-- Rubi 4.17.3.0, 3.2.3 #3, with `ln |·|` over ℝ. -/
+theorem rubi03_02_03Rule003LogOfPowerOfTwoLinearPowersOverLinearReductionRealForm_holds_real : rubi03_02_03Rule003LogOfPowerOfTwoLinearPowersOverLinearReductionRealForm.HoldsForAllExponentsWithHeads rubi03_02_03Rule003LogOfPowerOfTwoLinearPowersOverLinearReductionRealForm.heads .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi03_02_03Rule003LogOfPowerOfTwoLinearPowersOverLinearReductionRealForm.heads], fun E _ env hcs t hF => by
+    have K := PowerDerivativeLaws.realWithHeads E
+    have L := LogDerivativeLaws.real_with_heads E
+    simp [rubi03_02_03Rule003LogOfPowerOfTwoLinearPowersOverLinearReductionRealForm, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues, K.pow_neg_one, -eventually_and, -mul_inv_rev] at hcs hF ⊢
+    simp only [abs_defined_real, ln_abs_real, ln_defined_abs_real, true_and, and_true] at hF ⊢
+    generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" = g, env "h" = h', env "p" = p, env "q" = q, env "r" = r at *
+    have hg := hcs
+    have h := hF.self_of_nhds
+    have hu := K.ne_zero _ _ h.1.1.1.1
+    have hv := K.ne_zero _ _ h.1.1.1.2
+    have hM := deriv_ln_product K L h.1.1.1.1 h.1.1.1.2 h.1.1.2 h.1.2
+    have hf := ne_zero_of_or K h.2
+    have hl := Real.hasDerivAt_log hf
+    refine ⟨⟨hF.mono fun v h => ⟨ne_zero_of_or K h.2, .inl (K.ne_zero _ _ h.1.1.1.1)⟩, hF.mono fun v h => ⟨ne_zero_of_or K h.2, .inl (K.ne_zero _ _ h.1.1.1.2)⟩⟩,
+      fun Φ h₁ h₂ => ⟨hF.mono fun v h => ⟨⟨ne_zero_of_or K h.2, h.1⟩, .inl hg⟩, ?_⟩⟩
+    exact hasDerivAt_congr_of_forall_eq (hasDerivAt_ln_linear_mul_add_two_integrals (α := -(b * p * r)) (β := -(d * q * r)) hg hf hl
+      (hM.congr_deriv (by ring)) h₁ h₂) (fun v => by ring) rfl⟩
+
+/-- RUBI 3.2.3 #6, off the branch cuts. -/
+theorem rubi03_02_03Rule007SquareOfLogOfPowerOfTwoLinearPowersOverLinearReductionListCopy_holds_complex : rubi03_02_03Rule007SquareOfLogOfPowerOfTwoLinearPowersOverLinearReductionListCopy.HoldsForAllExponentsWithHeads rubi03_02_03Rule007SquareOfLogOfPowerOfTwoLinearPowersOverLinearReductionListCopy.heads .complex :=
+  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_03Rule007SquareOfLogOfPowerOfTwoLinearPowersOverLinearReductionListCopy.heads])
+    (fun E _ => branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
+      have K := PowerDerivativeLaws.complexWithHeads E
+      simp [rubi03_02_03Rule007SquareOfLogOfPowerOfTwoLinearPowersOverLinearReductionListCopy, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, K.pow_neg_one] at hcs hF
+      rcases List.mem_cons.1 he with rfl | he
+      · simp [rubi03_02_03Rule007SquareOfLogOfPowerOfTwoLinearPowersOverLinearReductionListCopy, evalWithPowers, DefinedWithPowers]
+        exact ((HasNonzeroDerivativeNear.var t).const_mul hcs.2.2.2.2.2.2).const_add _
+      obtain rfl := List.mem_singleton.1 he
+      simp [rubi03_02_03Rule007SquareOfLogOfPowerOfTwoLinearPowersOverLinearReductionListCopy, evalWithPowers, DefinedWithPowers]
+      exact ⟨hF.1.1, hasNonzeroDerivativeNear_power_of_linear_powers_product hcs.1 hcs.2.1 hcs.2.2.1 hcs.2.2.2.1 hcs.2.2.2.2.2.1 ((((hF.1.1.1.1.and hF.1.1.1.2).and hF.1.1.2).and hF.1.2).mono fun _ h => h)⟩) fun E _ env hcs t hF hD => by
+    have K := (InterpretationLaws.complex_away_from_log_cut E).pow
+    have L := LogDerivativeLaws.complex_away_from_log_cut E
+    simp [rubi03_02_03Rule007SquareOfLogOfPowerOfTwoLinearPowersOverLinearReductionListCopy, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues, K.pow_neg_one, -eventually_and, -mul_inv_rev] at hcs hF hD ⊢
+    generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" = g, env "h" = h', env "p" = p, env "q" = q, env "r" = r at *
+    obtain ⟨h0, hb, hd, hp, hq, hr, hg⟩ := hcs
+    replace hD := hD.mono fun v h => (show (complexAwayFromLogCut E).lnDefined _ ∧ _ from h)
+    have h := (hF.and hD).self_of_nhds
+    have hu := K.ne_zero _ _ h.1.1.1.1.1
+    have hv := K.ne_zero _ _ h.1.1.1.1.2
+    have hM := deriv_ln_product K L h.1.1.1.1.1 h.1.1.1.1.2 h.1.1.1.2 h.1.1.2
+    have hf := ne_zero_of_or K h.1.2
+    have hl := L.ln _ h.2.1
+    refine ⟨⟨(hF.and hD).mono fun v h => ⟨⟨h.2.1, h.1.1⟩, .inl (K.ne_zero _ _ h.1.1.1.1.1)⟩, (hF.and hD).mono fun v h => ⟨⟨h.2.1, h.1.1⟩, .inl (K.ne_zero _ _ h.1.1.1.1.2)⟩⟩,
+      fun Φ h₁ h₂ => ⟨(hF.and hD).mono fun v h => ⟨⟨h.2.1, h.1.1⟩, .inl hg⟩, ?_⟩⟩
+    have sq : ∀ u, (powerAwayFromLogCut E).pow u 2 = u ^ 2 := fun u => by simpa using K.pow_int u 2
+    simp only [sq]
+    refine hasDerivAt_congr_of_forall_eq (hasDerivAt_ln_linear_mul_add_two_integrals (α := -(2 * b * p * r)) (β := -(2 * d * q * r)) hg hf hl
+      ((hM.fun_pow 2).congr_deriv ?_) (h₁.congr_deriv (mul_assoc _ _ _)) (h₂.congr_deriv (mul_assoc _ _ _)))
+      (fun v => by ring) rfl
+    simp only [Nat.cast_ofNat, Nat.add_one_sub_one, pow_one]
+    ring
+
+/-- RUBI 3.2.3 #6, with `ln |·|` over ℝ. -/
+theorem rubi03_02_03Rule007SquareOfLogOfPowerOfTwoLinearPowersOverLinearReductionListCopyRealForm_holds_real : rubi03_02_03Rule007SquareOfLogOfPowerOfTwoLinearPowersOverLinearReductionListCopyRealForm.HoldsForAllExponentsWithHeads rubi03_02_03Rule007SquareOfLogOfPowerOfTwoLinearPowersOverLinearReductionListCopyRealForm.heads .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi03_02_03Rule007SquareOfLogOfPowerOfTwoLinearPowersOverLinearReductionListCopyRealForm.heads], fun E _ env hcs t hF => by
+    have K := PowerDerivativeLaws.realWithHeads E
+    have L := LogDerivativeLaws.real_with_heads E
+    simp [rubi03_02_03Rule007SquareOfLogOfPowerOfTwoLinearPowersOverLinearReductionListCopyRealForm, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues, K.pow_neg_one, -eventually_and, -mul_inv_rev] at hcs hF ⊢
+    simp only [abs_defined_real, ln_abs_real, ln_defined_abs_real, true_and, and_true] at hF ⊢
+    generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" = g, env "h" = h', env "p" = p, env "q" = q, env "r" = r at *
+    have hg := hcs
+    have h := hF.self_of_nhds
+    have hu := K.ne_zero _ _ h.1.1.1.1
+    have hv := K.ne_zero _ _ h.1.1.1.2
+    have hM := deriv_ln_product K L h.1.1.1.1 h.1.1.1.2 h.1.1.2 h.1.2
+    have hf := ne_zero_of_or K h.2
+    have hl := Real.hasDerivAt_log hf
+    refine ⟨⟨hF.mono fun v h => ⟨⟨ne_zero_of_or K h.2, h.1⟩, .inl (K.ne_zero _ _ h.1.1.1.1)⟩, hF.mono fun v h => ⟨⟨ne_zero_of_or K h.2, h.1⟩, .inl (K.ne_zero _ _ h.1.1.1.2)⟩⟩,
+      fun Φ h₁ h₂ => ⟨hF.mono fun v h => ⟨⟨ne_zero_of_or K h.2, h.1⟩, .inl hg⟩, ?_⟩⟩
+    have sq : ∀ u, (PowerExtension.realWithHeads E).pow u 2 = u ^ 2 := fun u => by simpa using K.pow_int u 2
+    simp only [sq]
+    refine hasDerivAt_congr_of_forall_eq (hasDerivAt_ln_linear_mul_add_two_integrals (α := -(2 * b * p * r)) (β := -(2 * d * q * r)) hg hf hl
+      ((hM.fun_pow 2).congr_deriv ?_) (h₁.congr_deriv (mul_assoc _ _ _)) (h₂.congr_deriv (mul_assoc _ _ _)))
+      (fun v => by ring) rfl
+    simp only [Nat.cast_ofNat, Nat.add_one_sub_one, pow_one]
+    ring⟩
+
+/-- Rubi 4.17.3.0, 3.2.3 #7, off the branch cuts. -/
+theorem rubi03_02_03Rule007SquareOfLogOfPowerOfTwoLinearPowersOverLinearReduction_holds_complex : rubi03_02_03Rule007SquareOfLogOfPowerOfTwoLinearPowersOverLinearReduction.HoldsForAllExponentsWithHeads rubi03_02_03Rule007SquareOfLogOfPowerOfTwoLinearPowersOverLinearReduction.heads .complex :=
+  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_03Rule007SquareOfLogOfPowerOfTwoLinearPowersOverLinearReduction.heads])
+    (fun E _ => branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
+      have K := PowerDerivativeLaws.complexWithHeads E
+      simp [rubi03_02_03Rule007SquareOfLogOfPowerOfTwoLinearPowersOverLinearReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, K.pow_neg_one] at hcs hF
+      rcases List.mem_cons.1 he with rfl | he
+      · simp [rubi03_02_03Rule007SquareOfLogOfPowerOfTwoLinearPowersOverLinearReduction, evalWithPowers, DefinedWithPowers]
+        exact ((HasNonzeroDerivativeNear.var t).const_mul hcs.2.2.2.2.2.2).const_add _
+      obtain rfl := List.mem_singleton.1 he
+      simp [rubi03_02_03Rule007SquareOfLogOfPowerOfTwoLinearPowersOverLinearReduction, evalWithPowers, DefinedWithPowers]
+      exact ⟨hF.1.1, hasNonzeroDerivativeNear_power_of_linear_powers_product hcs.1 hcs.2.1 hcs.2.2.1 hcs.2.2.2.1 hcs.2.2.2.2.2.1 ((((hF.1.1.1.1.and hF.1.1.1.2).and hF.1.1.2).and hF.1.2).mono fun _ h => h)⟩) fun E _ env hcs t hF hD => by
+    have K := (InterpretationLaws.complex_away_from_log_cut E).pow
+    have L := LogDerivativeLaws.complex_away_from_log_cut E
+    simp [rubi03_02_03Rule007SquareOfLogOfPowerOfTwoLinearPowersOverLinearReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues, K.pow_neg_one, -eventually_and, -mul_inv_rev] at hcs hF hD ⊢
+    generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" = g, env "h" = h', env "p" = p, env "q" = q, env "r" = r at *
+    obtain ⟨h0, hb, hd, hp, hq, hr, hg⟩ := hcs
+    replace hD := hD.mono fun v h => (show (complexAwayFromLogCut E).lnDefined _ ∧ _ from h)
+    have h := (hF.and hD).self_of_nhds
+    have hu := K.ne_zero _ _ h.1.1.1.1.1
+    have hv := K.ne_zero _ _ h.1.1.1.1.2
+    have hM := deriv_ln_product K L h.1.1.1.1.1 h.1.1.1.1.2 h.1.1.1.2 h.1.1.2
+    have hf := ne_zero_of_or K h.1.2
+    have hl := L.ln _ h.2.1
+    refine ⟨⟨(hF.and hD).mono fun v h => ⟨⟨h.2.1, h.1.1⟩, .inl (K.ne_zero _ _ h.1.1.1.1.1)⟩, (hF.and hD).mono fun v h => ⟨⟨h.2.1, h.1.1⟩, .inl (K.ne_zero _ _ h.1.1.1.1.2)⟩⟩,
+      fun Φ h₁ h₂ => ⟨(hF.and hD).mono fun v h => ⟨⟨h.2.1, h.1.1⟩, .inl hg⟩, ?_⟩⟩
+    have sq : ∀ u, (powerAwayFromLogCut E).pow u 2 = u ^ 2 := fun u => by simpa using K.pow_int u 2
+    simp only [sq]
+    refine hasDerivAt_congr_of_forall_eq (hasDerivAt_ln_linear_mul_add_two_integrals (α := -(2 * b * p * r)) (β := -(2 * d * q * r)) hg hf hl
+      ((hM.fun_pow 2).congr_deriv ?_) (h₁.congr_deriv (mul_assoc _ _ _)) (h₂.congr_deriv (mul_assoc _ _ _)))
+      (fun v => by ring) rfl
+    simp only [Nat.cast_ofNat, Nat.add_one_sub_one, pow_one]
+    ring
+
+/-- Rubi 4.17.3.0, 3.2.3 #7, with `ln |·|` over ℝ. -/
+theorem rubi03_02_03Rule007SquareOfLogOfPowerOfTwoLinearPowersOverLinearReductionRealForm_holds_real : rubi03_02_03Rule007SquareOfLogOfPowerOfTwoLinearPowersOverLinearReductionRealForm.HoldsForAllExponentsWithHeads rubi03_02_03Rule007SquareOfLogOfPowerOfTwoLinearPowersOverLinearReductionRealForm.heads .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi03_02_03Rule007SquareOfLogOfPowerOfTwoLinearPowersOverLinearReductionRealForm.heads], fun E _ env hcs t hF => by
+    have K := PowerDerivativeLaws.realWithHeads E
+    have L := LogDerivativeLaws.real_with_heads E
+    simp [rubi03_02_03Rule007SquareOfLogOfPowerOfTwoLinearPowersOverLinearReductionRealForm, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues, K.pow_neg_one, -eventually_and, -mul_inv_rev] at hcs hF ⊢
+    simp only [abs_defined_real, ln_abs_real, ln_defined_abs_real, true_and, and_true] at hF ⊢
+    generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" = g, env "h" = h', env "p" = p, env "q" = q, env "r" = r at *
+    have hg := hcs
+    have h := hF.self_of_nhds
+    have hu := K.ne_zero _ _ h.1.1.1.1
+    have hv := K.ne_zero _ _ h.1.1.1.2
+    have hM := deriv_ln_product K L h.1.1.1.1 h.1.1.1.2 h.1.1.2 h.1.2
+    have hf := ne_zero_of_or K h.2
+    have hl := Real.hasDerivAt_log hf
+    refine ⟨⟨hF.mono fun v h => ⟨⟨ne_zero_of_or K h.2, h.1⟩, .inl (K.ne_zero _ _ h.1.1.1.1)⟩, hF.mono fun v h => ⟨⟨ne_zero_of_or K h.2, h.1⟩, .inl (K.ne_zero _ _ h.1.1.1.2)⟩⟩,
+      fun Φ h₁ h₂ => ⟨hF.mono fun v h => ⟨⟨ne_zero_of_or K h.2, h.1⟩, .inl hg⟩, ?_⟩⟩
+    have sq : ∀ u, (PowerExtension.realWithHeads E).pow u 2 = u ^ 2 := fun u => by simpa using K.pow_int u 2
+    simp only [sq]
+    refine hasDerivAt_congr_of_forall_eq (hasDerivAt_ln_linear_mul_add_two_integrals (α := -(2 * b * p * r)) (β := -(2 * d * q * r)) hg hf hl
+      ((hM.fun_pow 2).congr_deriv ?_) (h₁.congr_deriv (mul_assoc _ _ _)) (h₂.congr_deriv (mul_assoc _ _ _)))
+      (fun v => by ring) rfl
+    simp only [Nat.cast_ofNat, Nat.add_one_sub_one, pow_one]
+    ring⟩
+
+/-- RUBI 3.2.3 #5, off the branch cuts. -/
+theorem rubi03_02_03Rule005SquareOfLogOfPowerOfTwoLinearPowersOverLinearExpansion_holds_complex : rubi03_02_03Rule005SquareOfLogOfPowerOfTwoLinearPowersOverLinearExpansion.HoldsForAllExponentsWithHeads rubi03_02_03Rule005SquareOfLogOfPowerOfTwoLinearPowersOverLinearExpansion.heads .complex :=
+  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_03Rule005SquareOfLogOfPowerOfTwoLinearPowersOverLinearExpansion.heads])
+    (fun E _ => branchCutsAreThin_cons (branchCutsAreThin_cons (branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
+      have K := PowerDerivativeLaws.complexWithHeads E
+      simp [rubi03_02_03Rule005SquareOfLogOfPowerOfTwoLinearPowersOverLinearExpansion, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, K.pow_neg_one] at hcs hF
+      rcases List.mem_cons.1 he with rfl | he
+      · simp [rubi03_02_03Rule005SquareOfLogOfPowerOfTwoLinearPowersOverLinearExpansion, evalWithPowers, DefinedWithPowers]
+        exact ((HasNonzeroDerivativeNear.var t).const_mul hcs.2.1).const_add _
+      rcases List.mem_cons.1 he with rfl | he
+      · simp [rubi03_02_03Rule005SquareOfLogOfPowerOfTwoLinearPowersOverLinearExpansion, evalWithPowers, DefinedWithPowers]
+        exact ((HasNonzeroDerivativeNear.var t).const_mul hcs.2.2.1).const_add _
+      obtain rfl := List.mem_singleton.1 he
+      simp [rubi03_02_03Rule005SquareOfLogOfPowerOfTwoLinearPowersOverLinearExpansion, evalWithPowers, DefinedWithPowers]
+      exact ⟨hF.1.1, hasNonzeroDerivativeNear_power_of_linear_powers_product hcs.1 hcs.2.1 hcs.2.2.1 hcs.2.2.2.1 hcs.2.2.2.2.2 ((((hF.1.1.1.1.and hF.1.1.1.2).and hF.1.1.2).and hF.1.2).mono fun _ h => h)⟩
+    ) (branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
+      have K := PowerDerivativeLaws.complexWithHeads E
+      obtain rfl := List.mem_singleton.1 he
+      have hs := hF.mono fun v h => ((definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 h).2 (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (by simp)
+      simp [rubi03_02_03Rule005SquareOfLogOfPowerOfTwoLinearPowersOverLinearExpansion, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, -eventually_and] at hcs hs ⊢
+      have hd : ∀ᶠ v in 𝓝 t, (PowerExtension.complexWithHeads E).powDefined (env "c" + env "d" * v) (env "q" * env "r") :=
+        hs.mono fun v h => .inl h
+      exact ⟨hd, (((HasNonzeroDerivativeNear.var t).const_mul hcs.2.2.1).const_add _).power (mul_ne_zero hcs.2.2.2.2.1 hcs.2.2.2.2.2) hd⟩)) (branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
+      have K := PowerDerivativeLaws.complexWithHeads E
+      obtain rfl := List.mem_singleton.1 he
+      have hs := hF.mono fun v h => ((definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 h).2 (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (by simp)
+      simp [rubi03_02_03Rule005SquareOfLogOfPowerOfTwoLinearPowersOverLinearExpansion, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, -eventually_and] at hcs hs ⊢
+      have hd : ∀ᶠ v in 𝓝 t, (PowerExtension.complexWithHeads E).powDefined (env "a" + env "b" * v) (env "p" * env "r") :=
+        hs.mono fun v h => .inl h
+      exact ⟨hd, (((HasNonzeroDerivativeNear.var t).const_mul hcs.2.1).const_add _).power (mul_ne_zero hcs.2.2.2.1 hcs.2.2.2.2.2) hd⟩)) fun E _ env hcs t hF hD => by
+    have K := (InterpretationLaws.complex_away_from_log_cut E).pow
+    have L := LogDerivativeLaws.complex_away_from_log_cut E
+    simp [rubi03_02_03Rule005SquareOfLogOfPowerOfTwoLinearPowersOverLinearExpansion, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues, K.pow_neg_one, -eventually_and, -mul_inv_rev] at hcs hF hD ⊢
+    generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" = g, env "h" = h', env "p" = p, env "q" = q, env "r" = r at *
+    obtain ⟨h0, hb, hd, hp, hq, hr⟩ := hcs
+    replace hD := hD.mono fun v h => (show (complexAwayFromLogCut E).lnDefined _ ∧ (complexAwayFromLogCut E).lnDefined _ ∧ _ from h)
+    have h := (hF.and hD).self_of_nhds
+    have hu := K.ne_zero _ _ h.1.1.1.1.1
+    have hv := K.ne_zero _ _ h.1.1.1.1.2
+    have hM := deriv_ln_product K L h.1.1.1.1.1 h.1.1.1.1.2 h.1.1.1.2 h.1.1.2
+    have hA := hasDerivAt_ln_of_logarithmic_derivative L (log_deriv_pow K (log_deriv_linear hu) (p := p * r) (.inl h.2.2.2.1)) h.2.1
+    have hB := hasDerivAt_ln_of_logarithmic_derivative L (log_deriv_pow K (log_deriv_linear hv) (p := q * r) (.inl h.2.2.2.2.1)) h.2.2.1
+    refine ⟨⟨(hF.and hD).mono fun v h => ⟨⟨⟨.inl h.2.2.2.1, h.2.1⟩, ⟨.inl h.2.2.2.2.1, h.2.2.1⟩⟩, h.1.2⟩,
+      (hF.and hD).mono fun v h => ⟨⟨.inl h.2.2.2.2.1, h.2.2.1⟩, h.1.2⟩,
+      (hF.and hD).mono fun v h => ⟨⟨⟨⟨.inl h.2.2.2.1, h.2.1⟩, ⟨.inl h.2.2.2.2.1, h.2.2.1⟩⟩, h.1.1⟩, h.1.2⟩⟩,
+      fun Φ h₁ h₂ h₃ => ⟨(hF.and hD).mono fun v h => ⟨⟨h.1.1, ⟨.inl h.2.2.2.1, h.2.1⟩⟩, ⟨.inl h.2.2.2.2.1, h.2.2.1⟩⟩,
+        (h₁.fun_add (((hM.fun_add hA.fun_neg).fun_add hB.fun_neg).fun_mul ((h₂.const_mul 2).fun_add h₃))).congr_deriv ?_⟩⟩
+    have sq : ∀ u, (powerAwayFromLogCut E).pow u 2 = u ^ 2 := fun u => by simpa using K.pow_int u 2
+    simp only [sq]
+    ring
+
+/-- RUBI 3.2.3 #5, with `ln |·|` over ℝ. -/
+theorem rubi03_02_03Rule005SquareOfLogOfPowerOfTwoLinearPowersOverLinearExpansionRealForm_holds_real : rubi03_02_03Rule005SquareOfLogOfPowerOfTwoLinearPowersOverLinearExpansionRealForm.HoldsForAllExponentsWithHeads rubi03_02_03Rule005SquareOfLogOfPowerOfTwoLinearPowersOverLinearExpansionRealForm.heads .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi03_02_03Rule005SquareOfLogOfPowerOfTwoLinearPowersOverLinearExpansionRealForm.heads], fun E _ env hcs t hF => by
+    have K := PowerDerivativeLaws.realWithHeads E
+    have L := LogDerivativeLaws.real_with_heads E
+    simp [rubi03_02_03Rule005SquareOfLogOfPowerOfTwoLinearPowersOverLinearExpansionRealForm, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues, K.pow_neg_one, -eventually_and, -mul_inv_rev] at hF ⊢
+    simp only [abs_defined_real, ln_abs_real, ln_defined_abs_real, true_and, and_true] at hF ⊢
+    generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" = g, env "h" = h', env "p" = p, env "q" = q, env "r" = r at *
+    have h := hF.self_of_nhds
+    have hu := K.ne_zero _ _ h.1.1.1.1
+    have hv := K.ne_zero _ _ h.1.1.1.2
+    have hM := deriv_ln_product K L h.1.1.1.1 h.1.1.1.2 h.1.1.2 h.1.2
+    have hA : HasDerivAt (fun v => Real.log (a + b * v)) (b * (a + b * t)⁻¹) t := ((log_deriv_linear hu).log hu).congr_deriv (mul_div_cancel_left₀ _ hu)
+    have hB : HasDerivAt (fun v => Real.log (c + d * v)) (d * (c + d * t)⁻¹) t := ((log_deriv_linear hv).log hv).congr_deriv (mul_div_cancel_left₀ _ hv)
+    refine ⟨⟨hF.mono fun v h => ⟨⟨(K.ne_zero _ _ h.1.1.1.1), (K.ne_zero _ _ h.1.1.1.2)⟩, h.2⟩,
+      hF.mono fun v h => ⟨(K.ne_zero _ _ h.1.1.1.2), h.2⟩,
+      hF.mono fun v h => ⟨⟨⟨(K.ne_zero _ _ h.1.1.1.1), (K.ne_zero _ _ h.1.1.1.2)⟩, h.1⟩, h.2⟩⟩,
+      fun Φ h₁ h₂ h₃ => ⟨hF.mono fun v h => ⟨⟨h.1, (K.ne_zero _ _ h.1.1.1.1)⟩, (K.ne_zero _ _ h.1.1.1.2)⟩,
+        (h₁.fun_add (((hM.fun_add (hA.const_mul (p * r)).fun_neg).fun_add (hB.const_mul (q * r)).fun_neg).fun_mul ((h₂.const_mul 2).fun_add h₃))).congr_deriv ?_⟩⟩
+    have sq : ∀ u, (PowerExtension.realWithHeads E).pow u 2 = u ^ 2 := fun u => by simpa using K.pow_int u 2
+    simp only [sq]
+    ring⟩
+
+/-- RUBI 3.2.3 #9, off the branch cuts. -/
+theorem rubi03_02_03Rule010LinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearExpansion_holds_complex : rubi03_02_03Rule010LinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearExpansion.HoldsForAllExponentsWithHeads rubi03_02_03Rule010LinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearExpansion.heads .complex := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi03_02_03Rule010LinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearExpansion.heads], fun E _ => ⟨branchCutsAreThin_cons (branchCutsAreThin_cons (branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
+      have K := PowerDerivativeLaws.complexWithHeads E
+      simp [rubi03_02_03Rule010LinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearExpansion, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, K.pow_neg_one] at hcs hF
+      rcases List.mem_cons.1 he with rfl | he
+      · simp [rubi03_02_03Rule010LinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearExpansion, evalWithPowers, DefinedWithPowers]
+        exact ((HasNonzeroDerivativeNear.var t).const_mul hcs.2.1).const_add _
+      rcases List.mem_cons.1 he with rfl | he
+      · simp [rubi03_02_03Rule010LinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearExpansion, evalWithPowers, DefinedWithPowers]
+        exact ((HasNonzeroDerivativeNear.var t).const_mul hcs.2.2.1).const_add _
+      obtain rfl := List.mem_singleton.1 he
+      simp [rubi03_02_03Rule010LinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearExpansion, evalWithPowers, DefinedWithPowers]
+      exact ⟨hF.1.2.1, hasNonzeroDerivativeNear_power_of_linear_powers_product hcs.1 hcs.2.1 hcs.2.2.1 hcs.2.2.2.1 hcs.2.2.2.2.2 ((((hF.1.2.1.1.1.and hF.1.2.1.1.2).and hF.1.2.1.2).and hF.1.2.2).mono fun _ h => h)⟩
+    ) (branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
+      have K := PowerDerivativeLaws.complexWithHeads E
+      obtain rfl := List.mem_singleton.1 he
+      have hs := hF.mono fun v h => ((definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 h).2 (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (by simp)
+      simp [rubi03_02_03Rule010LinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearExpansion, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, -eventually_and] at hcs hs ⊢
+      have hd : ∀ᶠ v in 𝓝 t, (PowerExtension.complexWithHeads E).powDefined (env "c" + env "d" * v) (env "q" * env "r") :=
+        hs.mono fun v h => .inl h
+      exact ⟨hd, (((HasNonzeroDerivativeNear.var t).const_mul hcs.2.2.1).const_add _).power (mul_ne_zero hcs.2.2.2.2.1 hcs.2.2.2.2.2) hd⟩)) (branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
+      have K := PowerDerivativeLaws.complexWithHeads E
+      obtain rfl := List.mem_singleton.1 he
+      have hs := hF.mono fun v h => ((definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 h).2 (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (by simp)
+      simp [rubi03_02_03Rule010LinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearExpansion, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, -eventually_and] at hcs hs ⊢
+      have hd : ∀ᶠ v in 𝓝 t, (PowerExtension.complexWithHeads E).powDefined (env "a" + env "b" * v) (env "p" * env "r") :=
+        hs.mono fun v h => .inl h
+      exact ⟨hd, (((HasNonzeroDerivativeNear.var t).const_mul hcs.2.1).const_add _).power (mul_ne_zero hcs.2.2.2.1 hcs.2.2.2.2.2) hd⟩), ?_⟩⟩
+  simp only [CalculusRule.HoldsAwayFromExcludedPointsWithPowers, CalculusRule.awayFromBranchCuts, CalculusRule.HoldsForIntegrandWithPowers, show rubi03_02_03Rule010LinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearExpansion.shape = .antiderivRec from rfl]
+  intro env hcs t hF
+  replace hF := hF.mono fun v hv => (definedWithPowers_undefinedOnBranchCutsOf_complex rubi03_02_03Rule010LinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearExpansion.body rubi03_02_03Rule010LinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearExpansion.offCutComplex).1 hv
+  simp only [evalWithPowers_undefinedOnBranchCutsOf]
+  have K := PowerDerivativeLaws.complexWithHeads E
+  simp [rubi03_02_03Rule010LinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearExpansion, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues, K.pow_neg_one, -eventually_and, -mul_inv_rev] at hF ⊢
+  have h := hF.self_of_nhds
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" = g,
+    env "h" = h', env "i" = i, env "j" = j, env "k" = k, env "n" = n, env "p" = p, env "q" = q,
+    env "r" = r, env "s" = s, env "t" = t' at *
+  have K' := (InterpretationLaws.complex_away_from_log_cut E).pow
+  have L := LogDerivativeLaws.complex_away_from_log_cut E
+  have hM : HasDerivAt (fun x => (FieldInterpretation.complex.withHeadInterpretation E).ln (e * (PowerExtension.complexWithHeads E).pow (f *
+      (PowerExtension.complexWithHeads E).pow (a + b * x) p * (PowerExtension.complexWithHeads E).pow (c + d * x) q) r)) _ t :=
+    deriv_ln_product K' L h.1.1.2.1.1.1 h.1.1.2.1.1.2 h.1.1.2.1.2 h.2.2.2.2.2.2
+  have hA : HasDerivAt (fun x => (FieldInterpretation.complex.withHeadInterpretation E).ln ((PowerExtension.complexWithHeads E).pow (a + b * x) (p * r))) _ t :=
+    hasDerivAt_ln_of_logarithmic_derivative L (log_deriv_pow K' (log_deriv_linear (K.ne_zero _ _ h.1.1.2.1.1.1)) h.2.1.1) h.2.1.2
+  have hB : HasDerivAt (fun x => (FieldInterpretation.complex.withHeadInterpretation E).ln ((PowerExtension.complexWithHeads E).pow (c + d * x) (q * r))) _ t :=
+    hasDerivAt_ln_of_logarithmic_derivative L (log_deriv_pow K' (log_deriv_linear (K.ne_zero _ _ h.1.1.2.1.1.2)) h.2.2.1.1) h.2.2.1.2
+  have nz : ∀ z : ℂ, z ∈ Complex.slitPlane → (FieldInterpretation.complex.withHeadInterpretation E).lnDefined z :=
+    fun _ => Complex.slitPlane_ne_zero
+  refine ⟨⟨hF.mono fun v h => ⟨h.1.1.1, h.1.2⟩,
+    hF.mono fun v h => ⟨⟨⟨h.2.1.1, nz _ h.2.1.2⟩, h.1.1.1⟩, h.1.2⟩,
+    hF.mono fun v h => ⟨⟨⟨h.2.2.1.1, nz _ h.2.2.1.2⟩, h.1.1.1⟩, h.1.2⟩⟩,
+    fun Φ h₁ h₂ h₃ => ⟨hF.mono fun v h => ⟨⟨h.1.1.2, h.2.1.1, nz _ h.2.1.2⟩, h.2.2.1.1, nz _ h.2.2.1.2⟩,
+      (((((hM.fun_add hA.fun_neg).fun_add hB.fun_neg).fun_mul h₁).fun_add h₂).fun_add h₃).congr_deriv ?_⟩⟩
+  ring
+
+
+/-- RUBI 3.2.3 #9, with `ln |·|` over ℝ. -/
+theorem rubi03_02_03Rule010LinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearExpansionRealForm_holds_real : rubi03_02_03Rule010LinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearExpansionRealForm.HoldsForAllExponentsWithHeads rubi03_02_03Rule010LinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearExpansionRealForm.heads .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi03_02_03Rule010LinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearExpansionRealForm.heads], fun E _ env hcs t hF => by
+    have K := PowerDerivativeLaws.realWithHeads E
+    have L := LogDerivativeLaws.real_with_heads E
+    simp [rubi03_02_03Rule010LinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearExpansionRealForm, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues, K.pow_neg_one, -eventually_and, -mul_inv_rev] at hF ⊢
+    simp only [abs_defined_real, ln_abs_real, ln_defined_abs_real, true_and, and_true] at hF ⊢
+    generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" = g, env "h" = h', env "i" = i, env "j" = j, env "k" = k, env "n" = n, env "p" = p, env "q" = q, env "r" = r, env "s" = s, env "t" = t' at *
+    have h := hF.self_of_nhds
+    have hu := K.ne_zero _ _ h.1.2.1.1.1
+    have hv := K.ne_zero _ _ h.1.2.1.1.2
+    have hM := deriv_ln_product K L h.1.2.1.1.1 h.1.2.1.1.2 h.1.2.1.2 h.1.2.2
+    have hA : HasDerivAt (fun v => Real.log (a + b * v)) (b * (a + b * t)⁻¹) t := ((log_deriv_linear hu).log hu).congr_deriv (mul_div_cancel_left₀ _ hu)
+    have hB : HasDerivAt (fun v => Real.log (c + d * v)) (d * (c + d * t)⁻¹) t := ((log_deriv_linear hv).log hv).congr_deriv (mul_div_cancel_left₀ _ hv)
+    refine ⟨⟨hF.mono fun v h => ⟨h.1.1, h.2⟩,
+      hF.mono fun v h => ⟨⟨(K.ne_zero _ _ h.1.2.1.1.1), h.1.1⟩, h.2⟩,
+      hF.mono fun v h => ⟨⟨(K.ne_zero _ _ h.1.2.1.1.2), h.1.1⟩, h.2⟩⟩,
+      fun Φ h₁ h₂ h₃ => ⟨hF.mono fun v h => ⟨⟨h.1.2, (K.ne_zero _ _ h.1.2.1.1.1)⟩, (K.ne_zero _ _ h.1.2.1.1.2)⟩,
+        (((((hM.fun_add (hA.const_mul (p * r)).fun_neg).fun_add (hB.const_mul (q * r)).fun_neg).fun_mul h₁).fun_add h₂).fun_add h₃).congr_deriv ?_⟩⟩
+    ring⟩
+
+/-- RUBI 3.2.3 #13, off the branch cuts. -/
+theorem rubi03_02_03Rule017PolynomialTimesLogOfPowerOfTwoLinearPowersOverPolynomialExpansion_holds_complex : rubi03_02_03Rule017PolynomialTimesLogOfPowerOfTwoLinearPowersOverPolynomialExpansion.HoldsForAllExponentsWithHeads rubi03_02_03Rule017PolynomialTimesLogOfPowerOfTwoLinearPowersOverPolynomialExpansion.heads .complex :=
+  holdsForAllExponentsWithHeads_awayFromBranchCuts_result_recurrence (by decide) (by simp [AllHeadsHaveMeaning, rubi03_02_03Rule017PolynomialTimesLogOfPowerOfTwoLinearPowersOverPolynomialExpansion.heads])
+    (fun E _ => branchCutsAreThin_of_hasNonzeroDerivativeNear fun env hcs t hF e he => by
+      have K := PowerDerivativeLaws.complexWithHeads E
+      simp [rubi03_02_03Rule017PolynomialTimesLogOfPowerOfTwoLinearPowersOverPolynomialExpansion, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, K.pow_neg_one] at hcs hF
+      rcases List.mem_cons.1 he with rfl | he
+      · simp [rubi03_02_03Rule017PolynomialTimesLogOfPowerOfTwoLinearPowersOverPolynomialExpansion, evalWithPowers, DefinedWithPowers]
+        exact ((HasNonzeroDerivativeNear.var t).const_mul hcs.2.1).const_add _
+      rcases List.mem_cons.1 he with rfl | he
+      · simp [rubi03_02_03Rule017PolynomialTimesLogOfPowerOfTwoLinearPowersOverPolynomialExpansion, evalWithPowers, DefinedWithPowers]
+        exact ((HasNonzeroDerivativeNear.var t).const_mul hcs.2.2.1).const_add _
+      obtain rfl := List.mem_singleton.1 he
+      simp [rubi03_02_03Rule017PolynomialTimesLogOfPowerOfTwoLinearPowersOverPolynomialExpansion, evalWithPowers, DefinedWithPowers]
+      exact ⟨hF.2.1, hasNonzeroDerivativeNear_power_of_linear_powers_product hcs.1 hcs.2.1 hcs.2.2.1 hcs.2.2.2.1 hcs.2.2.2.2.2 ((((hF.2.1.1.1.and hF.2.1.1.2).and hF.2.1.2).and hF.2.2).mono fun _ h => h)⟩) fun E _ env hcs t hF hD => by
+    have K := (InterpretationLaws.complex_away_from_log_cut E).pow
+    have L := LogDerivativeLaws.complex_away_from_log_cut E
+    simp [rubi03_02_03Rule017PolynomialTimesLogOfPowerOfTwoLinearPowersOverPolynomialExpansion, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues, K.pow_neg_one, -eventually_and, -mul_inv_rev] at hcs hF hD ⊢
+    generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "p" = p, env "q" = q, env "r" = r at *
+    obtain ⟨h0, hb, hd, hp, hq, hr⟩ := hcs
+    replace hD := hD.mono fun v h => (show (complexAwayFromLogCut E).lnDefined _ ∧ (complexAwayFromLogCut E).lnDefined _ ∧ _ from h)
+    have h := (hF.and hD).self_of_nhds
+    have hu := K.ne_zero _ _ h.1.2.1.1.1
+    have hv := K.ne_zero _ _ h.1.2.1.1.2
+    have hM := deriv_ln_product K L h.1.2.1.1.1 h.1.2.1.1.2 h.1.2.1.2 h.1.2.2
+    have hA := hasDerivAt_ln_of_logarithmic_derivative L (log_deriv_linear hu) h.2.1
+    have hB := hasDerivAt_ln_of_logarithmic_derivative L (log_deriv_linear hv) h.2.2.1
+    refine ⟨⟨(hF.and hD).mono fun v h => ⟨h.1.1, h.2.1⟩,
+      (hF.and hD).mono fun v h => ⟨h.1.1, h.2.2.1⟩,
+      (hF.and hD).mono fun v h => h.1.1⟩,
+      fun Φ h₁ h₂ h₃ => ⟨(hF.and hD).mono fun v h => ⟨⟨h.2.1, h.2.2.1⟩, h.1.2⟩,
+        (((h₁.const_mul (p * r)).fun_add (h₂.const_mul (q * r))).fun_add ((hM.fun_add ((hB.const_mul (q * r)).fun_neg.fun_add (hA.const_mul (p * r)).fun_neg)).fun_mul h₃)).congr_deriv ?_⟩⟩
+    ring
+
+/-- RUBI 3.2.3 #13, with `ln |·|` over ℝ. -/
+theorem rubi03_02_03Rule017PolynomialTimesLogOfPowerOfTwoLinearPowersOverPolynomialExpansionRealForm_holds_real : rubi03_02_03Rule017PolynomialTimesLogOfPowerOfTwoLinearPowersOverPolynomialExpansionRealForm.HoldsForAllExponentsWithHeads rubi03_02_03Rule017PolynomialTimesLogOfPowerOfTwoLinearPowersOverPolynomialExpansionRealForm.heads .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi03_02_03Rule017PolynomialTimesLogOfPowerOfTwoLinearPowersOverPolynomialExpansionRealForm.heads], fun E _ env hcs t hF => by
+    have K := PowerDerivativeLaws.realWithHeads E
+    have L := LogDerivativeLaws.real_with_heads E
+    simp [rubi03_02_03Rule017PolynomialTimesLogOfPowerOfTwoLinearPowersOverPolynomialExpansionRealForm, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues, K.pow_neg_one, -eventually_and, -mul_inv_rev] at hF ⊢
+    simp only [abs_defined_real, ln_abs_real, ln_defined_abs_real, true_and, and_true] at hF ⊢
+    generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "p" = p, env "q" = q, env "r" = r at *
+    have h := hF.self_of_nhds
+    have hu := K.ne_zero _ _ h.2.1.1.1
+    have hv := K.ne_zero _ _ h.2.1.1.2
+    have hM := deriv_ln_product K L h.2.1.1.1 h.2.1.1.2 h.2.1.2 h.2.2
+    have hA : HasDerivAt (fun v => Real.log (a + b * v)) (b * (a + b * t)⁻¹) t := ((log_deriv_linear hu).log hu).congr_deriv (mul_div_cancel_left₀ _ hu)
+    have hB : HasDerivAt (fun v => Real.log (c + d * v)) (d * (c + d * t)⁻¹) t := ((log_deriv_linear hv).log hv).congr_deriv (mul_div_cancel_left₀ _ hv)
+    refine ⟨⟨hF.mono fun v h => ⟨h.1, (K.ne_zero _ _ h.2.1.1.1)⟩,
+      hF.mono fun v h => ⟨h.1, (K.ne_zero _ _ h.2.1.1.2)⟩,
+      hF.mono fun v h => h.1⟩,
+      fun Φ h₁ h₂ h₃ => ⟨hF.mono fun v h => ⟨⟨(K.ne_zero _ _ h.2.1.1.1), (K.ne_zero _ _ h.2.1.1.2)⟩, h.2⟩,
+        (((h₁.const_mul (p * r)).fun_add (h₂.const_mul (q * r))).fun_add ((hM.fun_add ((hB.const_mul (q * r)).fun_neg.fun_add (hA.const_mul (p * r)).fun_neg)).fun_mul h₃)).congr_deriv ?_⟩⟩
+    ring⟩
+
+end OSR.Rubi

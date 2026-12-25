@@ -23,7 +23,7 @@ section
 
 /-- Two integrations by parts. The sign is +1 for sinh and −1 for cosh.
 Writing the input exponent as k+2 keeps the calculation valid at zeros of S. -/
-theorem descendingDeriv (S C : ℝ → ℝ) (σ : ℝ)
+theorem hasDerivAt_power_mul_hyperbolic_power_twice_by_parts (S C : ℝ → ℝ) (σ : ℝ)
     (dS : ∀ w, HasDerivAt S (C w) w) (dC : ∀ w, HasDerivAt C (S w) w)
     (hyp : ∀ w, C w ^ 2 = S w ^ 2 + σ)
     (a b t : ℝ) (m n : ℤ) (k : ℕ) (nz : t ≠ 0)
@@ -86,7 +86,7 @@ namespace OSR.HyperbolicRepair
 
 section
 
-theorem joinPower (x : ℝ) (i j : ℤ)
+theorem zpow_mul_zpow_of_ne_zero_or_nonneg (x : ℝ) (i j : ℤ)
     (ok : x ≠ 0 ∨ (0 ≤ i ∧ 0 ≤ j)) : x ^ i * x ^ j = x ^ (i+j) := by
   rcases ok with hx | ⟨hi,hj⟩
   · exact (zpow_add₀ hx _ _).symm
@@ -96,7 +96,7 @@ theorem joinPower (x : ℝ) (i j : ℤ)
     exact (pow_add _ _ _).symm
 
 /-- Product rule for the one-residual recurrence, including x = 0. -/
-theorem oneStep (S C : ℝ → ℝ) (dS : ∀ z, HasDerivAt S (C z) z)
+theorem hasDerivAt_zpow_mul_hyperbolic_power (S C : ℝ → ℝ) (dS : ∀ z, HasDerivAt S (C z) z)
     (a b t : ℝ) (m n p : ℤ) (hn : 0 < n) (hm : n ≤ m)
     (ok : S (a+b*t^n) ≠ 0 ∨ 0 ≤ p) :
     HasDerivAt (fun x : ℝ => x^(m-n+1) * S (a+b*x^n)^(p+1))
@@ -109,7 +109,7 @@ theorem oneStep (S C : ℝ → ℝ) (dS : ∀ z, HasDerivAt S (C z) z)
   have dz := (hasDerivAt_zpow (p+1) (S (w t)) (ok.imp_right (by omega))).comp t ds
   have deriv := (hasDerivAt_zpow (m-n+1) t (Or.inr (by omega))).mul dz
   have j : t^(m-n+1)*t^(n-1)=t^m := by
-    rw [joinPower _ _ _ (Or.inr ⟨by omega,by omega⟩)]
+    rw [zpow_mul_zpow_of_ne_zero_or_nonneg _ _ _ (Or.inr ⟨by omega,by omega⟩)]
     congr 1; omega
   apply deriv.congr_deriv
   simp only [Function.comp_apply,w,add_sub_cancel_right,Int.cast_add,Int.cast_sub,Int.cast_one]
@@ -117,7 +117,7 @@ theorem oneStep (S C : ℝ → ℝ) (dS : ∀ z, HasDerivAt S (C z) z)
 
 /-- The two-residual recurrence uses the same product rule with the other
 hyperbolic function. Its sign records cosh² − sinh² = 1. -/
-theorem twoStep (S C : ℝ → ℝ) (σ : ℝ)
+theorem hasDerivAt_zpow_mul_cofunction_mul_hyperbolic_power (S C : ℝ → ℝ) (σ : ℝ)
     (dS : ∀ z, HasDerivAt S (C z) z) (dC : ∀ z, HasDerivAt C (S z) z)
     (identity : ∀ z, C z ^ 2 = S z ^ 2 + σ)
     (a b t : ℝ) (m n q : ℤ) (hn : 0<n) (hm : 2*n≤m)
@@ -136,13 +136,13 @@ theorem twoStep (S C : ℝ → ℝ) (σ : ℝ)
   have dz := (hasDerivAt_zpow (q-1) u (ok.imp_right (by omega))).comp t ds
   have deriv := ((hasDerivAt_zpow (m-n+1) t (Or.inr (by omega))).mul dc).mul dz
   have j : t^(m-n+1)*t^(n-1)=t^m := by
-    rw [joinPower _ _ _ (Or.inr ⟨by omega,by omega⟩)]
+    rw [zpow_mul_zpow_of_ne_zero_or_nonneg _ _ _ (Or.inr ⟨by omega,by omega⟩)]
     congr 1; omega
   have j1 : u^(q-1) = u^(q-2)*u := by
-    have h := joinPower u (q-2) 1 (ok.imp_right (by omega))
+    have h := zpow_mul_zpow_of_ne_zero_or_nonneg u (q-2) 1 (ok.imp_right (by omega))
     simpa [show q-2+1=q-1 by omega] using h.symm
   have j2 : u^q = u^(q-2)*u^2 := by
-    have h := joinPower u (q-2) 2 (ok.imp_right (by omega))
+    have h := zpow_mul_zpow_of_ne_zero_or_nonneg u (q-2) 2 (ok.imp_right (by omega))
     simpa using h.symm
   have hv : v^2=u^2+σ := identity (w t)
   apply deriv.congr_deriv
@@ -156,7 +156,7 @@ theorem twoStep (S C : ℝ → ℝ) (σ : ℝ)
   linear_combination (t^(m-n+1)*t^(n-1)*b*(n:ℝ)*((q:ℝ)-1)*u^(q-2))*hv
 
 /-- Eliminate a single residual derivative by integration by parts. -/
-theorem eliminateOne {T P : ℝ → ℝ} {k d H F t : ℝ} (hd : d ≠ 0)
+theorem hasDerivAt_by_parts_of_one_residual {T P : ℝ → ℝ} {k d H F t : ℝ} (hd : d ≠ 0)
     (ht : HasDerivAt T (k*H+d*F) t) (hp : HasDerivAt P H t) :
     HasDerivAt (fun x => T x*d⁻¹ + (-k*d⁻¹)*P x) F t := by
   apply ((ht.mul_const d⁻¹).add (hp.const_mul (-k*d⁻¹))).congr_deriv
@@ -164,7 +164,7 @@ theorem eliminateOne {T P : ℝ → ℝ} {k d H F t : ℝ} (hd : d ≠ 0)
   ring
 
 /-- Obtain derivatives of both elementary boundary terms with a shared middle term. -/
-theorem boundaryTerms (S C : ℝ → ℝ) (σ : ℝ)
+theorem hasDerivAt_hyperbolic_boundary_terms (S C : ℝ → ℝ) (σ : ℝ)
     (dS : ∀ z, HasDerivAt S (C z) z) (dC : ∀ z, HasDerivAt C (S z) z)
     (identity : ∀ z, C z ^ 2 = S z ^ 2 + σ)
     (a b t : ℝ) (m n q : ℤ) (hn : 0<n) (hm : 2*n≤m)
@@ -178,12 +178,12 @@ theorem boundaryTerms (S C : ℝ → ℝ) (σ : ℝ)
       (((m:ℝ)-(n:ℝ)+1)*M + (b*(n:ℝ))*((q:ℝ)*(t^m*Sx t^q) +
         σ*((q:ℝ)-1)*(t^m*Sx t^(q-2)))) t := by
   constructor
-  · have h := oneStep S C dS a b t (m-n) n (q-1) hn (by omega) (ok.imp_right (by omega))
+  · have h := hasDerivAt_zpow_mul_hyperbolic_power S C dS a b t (m-n) n (q-1) hn (by omega) (ok.imp_right (by omega))
     simpa only [show m-n-n=m-2*n by omega, sub_add_cancel, Int.cast_sub,Int.cast_one,
       show (m:ℝ)-(n:ℝ)-(n:ℝ) = (m:ℝ)-2*(n:ℝ) by ring, mul_right_comm (t^(m-n))] using h
-  · exact twoStep S C σ dS dC identity a b t m n q hn hm ok
+  · exact hasDerivAt_zpow_mul_cofunction_mul_hyperbolic_power S C σ dS dC identity a b t m n q hn hm ok
 
-theorem solveUpper {U V P Q : ℝ → ℝ} {t k l d q σ M E H F : ℝ}
+theorem hasDerivAt_higher_power_from_boundary_terms {U V P Q : ℝ → ℝ} {t k l d q σ M E H F : ℝ}
     (hd : d≠0) (hq : q≠0) (hu : HasDerivAt U (l*E+d*q*M) t)
     (hv : HasDerivAt V (k*M+d*(q*F+σ*(q-1)*H)) t)
     (hp : HasDerivAt P H t) (hr : HasDerivAt Q E t) :
@@ -193,7 +193,7 @@ theorem solveUpper {U V P Q : ℝ → ℝ} {t k l d q σ M E H F : ℝ}
   field_simp
   ring
 
-theorem solveLower {U V P Q : ℝ → ℝ} {t k l d q σ M E H F : ℝ}
+theorem hasDerivAt_lower_power_from_boundary_terms {U V P Q : ℝ → ℝ} {t k l d q σ M E H F : ℝ}
     (hd : d≠0) (hq : q≠0) (hprev : q-1≠0) (hs : σ^2=1)
     (hu : HasDerivAt U (l*E+d*q*M) t)
     (hv : HasDerivAt V (k*M+d*(q*H+σ*(q-1)*F)) t)
@@ -216,18 +216,18 @@ section
 open OSR OSR.Calculus Filter Topology
 
 /-- Preserve the published recurrence and add its nonzero parameter guard. -/
-def withNonzeroB (r : CRule) : CRule :=
+def withNonzeroB (r : CalculusRule) : CalculusRule :=
   { r with conditions := .ne (.var "b") (.int 0) :: r.conditions }
 
-theorem split_eq {K : Type} [Field K] (a b w : K) (n : ℤ) (hw : w ≠ 0) :
+theorem add_mul_zpow_eq_zpow_mul {K : Type} [Field K] (a b w : K) (n : ℤ) (hw : w ≠ 0) :
     a + b * w ^ n = w ^ n * (b + a * (w ^ n)⁻¹) := by
   have e : w ^ n * (w ^ n)⁻¹ = 1 := mul_inv_cancel₀ (zpow_ne_zero n hw)
   linear_combination (-a) * e
 
 theorem real_sinh_one_ne_zero : Real.sinh 1 ≠ 0 := (Real.sinh_pos_iff.mpr zero_lt_one).ne'
 
-def r349 : CRule where
-  id := "integration.release4173_6_1_13_r10"
+def _root_.OSR.Rubi.rubi06_01_13Rule010LinearTimesCoshOfQuadraticReductionCopy : CalculusRule where
+  id := "integration.rubi06_01_13Rule010LinearTimesCoshOfQuadraticReduction"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.13 (d+e x)^m sinh(a+b x+c x^2)^n.m:10"
   x := "x"
   shape := .antiderivRec
@@ -241,8 +241,8 @@ def r349 : CRule where
   provenance := {method := .derived, sources := [{name := "Rubi", locator := "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.13 (d+e x)^m sinh(a+b x+c x^2)^n.m#10", revision := some "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4", license := some "MIT"}]}
 
 /-- RUBI 6.1.12 #25 -/
-def rubi6112r25 : CRule where
-  id := "integration.rubi_6_1_12_r25"; legacyId := some "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:25"
+def _root_.OSR.Rubi.rubi06_01_12Rule027XPowerTimesSinhOfBinomialReductionCopySecond : CalculusRule where
+  id := "integration.rubi06_01_12Rule027XPowerTimesSinhOfBinomialReduction"; legacyId := some "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:25"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.app1 .sinh (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n"))))))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "e") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app2 .mul (.var "e") (.var "x")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1)))) (.app1 .cosh (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))))) (.pow (.app2 .mul (.var "d") (.var "n")) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "e") (.var "n"))) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1))) (.pow (.app2 .mul (.var "d") (.var "n")) (.int (-1)))) (.var "I1")))
@@ -253,11 +253,11 @@ def rubi6112r25 : CRule where
     .gt (.var "n") (.int 0)]
   priority := 9719
   description := "RUBI 6.1.12 #25"
-  provenance := Statements.Helpers.integrationRec122_migrated "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:25" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#25"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:25" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#25"
 
 /-- RUBI 6.1.12 #26 -/
-def rubi6112r26 : CRule where
-  id := "integration.rubi_6_1_12_r26"; legacyId := some "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:26"
+def _root_.OSR.Rubi.rubi06_01_12Rule028XPowerTimesCoshOfBinomialReductionCopySecond : CalculusRule where
+  id := "integration.rubi06_01_12Rule028XPowerTimesCoshOfBinomialReduction"; legacyId := some "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:26"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m")) (.app1 .cosh (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n"))))))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "e") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app2 .mul (.var "e") (.var "x")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1)))) (.app1 .sinh (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.var "n")))))) (.pow (.app2 .mul (.var "d") (.var "n")) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "e") (.var "n"))) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1))) (.pow (.app2 .mul (.var "d") (.var "n")) (.int (-1)))) (.var "I1")))
@@ -268,11 +268,11 @@ def rubi6112r26 : CRule where
     .gt (.var "n") (.int 0)]
   priority := 9720
   description := "RUBI 6.1.12 #26"
-  provenance := Statements.Helpers.integrationRec122_migrated "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:26" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#26"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:26" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#26"
 
 /-- RUBI 6.1.12 #35 -/
-def rubi6112r35 : CRule where
-  id := "integration.rubi_6_1_12_r35"; legacyId := some "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:35"
+def _root_.OSR.Rubi.rubi06_01_12Rule037XPowerTimesPowerOfSinhOfBinomialReductionCopySecond : CalculusRule where
+  id := "integration.rubi06_01_12Rule037XPowerTimesPowerOfSinhOfBinomialReduction"; legacyId := some "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:35"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app1 .sinh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.var "p")))
   result := (.app2 .add (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1))) (.pow (.var "x") (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.var "n"))) (.int 1)))) (.pow (.app1 .sinh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.var "p"))) (.pow (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "n") (.int 2))) (.pow (.var "p") (.int 2))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "x") (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1))) (.app1 .cosh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))))) (.pow (.app1 .sinh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.var "p")) (.int (-1))))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.var "p") (.int (-1)))) (.var "I1"))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1)) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.var "n"))) (.int 1))) (.pow (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "n") (.int 2))) (.pow (.var "p") (.int 2))) (.int (-1)))) (.var "I2")))
@@ -285,11 +285,11 @@ def rubi6112r35 : CRule where
     .gt (.app2 .mul (.int 2) (.var "n")) (.int 0)]
   priority := 9723
   description := "RUBI 6.1.12 #35"
-  provenance := Statements.Helpers.integrationRec122_migrated "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:35" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#35"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:35" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#35"
 
 /-- RUBI 6.1.12 #36 -/
-def rubi6112r36 : CRule where
-  id := "integration.rubi_6_1_12_r36"; legacyId := some "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:36"
+def _root_.OSR.Rubi.rubi06_01_12Rule038XPowerTimesPowerOfCoshOfBinomialReductionCopy : CalculusRule where
+  id := "integration.rubi06_01_12Rule038XPowerTimesPowerOfCoshOfBinomialReduction"; legacyId := some "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:36"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app1 .cosh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.var "p")))
   result := (.app2 .add (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1))) (.pow (.var "x") (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.var "n"))) (.int 1)))) (.pow (.app1 .cosh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.var "p"))) (.pow (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "n") (.int 2))) (.pow (.var "p") (.int 2))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "x") (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1))) (.app1 .sinh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))))) (.pow (.app1 .cosh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.var "p")) (.int (-1))))) (.app2 .mul (.app2 .mul (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))) (.pow (.var "p") (.int (-1)))) (.var "I1"))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1)) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.var "n"))) (.int 1))) (.pow (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "n") (.int 2))) (.pow (.var "p") (.int 2))) (.int (-1)))) (.var "I2")))
@@ -302,11 +302,11 @@ def rubi6112r36 : CRule where
     .gt (.app2 .mul (.int 2) (.var "n")) (.int 0)]
   priority := 9724
   description := "RUBI 6.1.12 #36"
-  provenance := Statements.Helpers.integrationRec122_migrated "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:36" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#36"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:36" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#36"
 
 /-- RUBI 6.1.12 #37 -/
-def rubi6112r37 : CRule where
-  id := "integration.rubi_6_1_12_r37"; legacyId := some "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:37"
+def _root_.OSR.Rubi.rubi06_01_12Rule039XPowerTimesPowerOfSinhOfBinomialReductionCopy : CalculusRule where
+  id := "integration.rubi06_01_12Rule039XPowerTimesPowerOfSinhOfBinomialReduction"; legacyId := some "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:37"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app1 .sinh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.var "p")))
   result := (.app2 .add (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.pow (.var "x") (.app2 .add (.var "m") (.int 1))) (.pow (.app1 .sinh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.var "p"))) (.pow (.app2 .add (.var "m") (.int 1)) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "n")) (.var "p")) (.pow (.var "x") (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 1)))) (.app1 .cosh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))))) (.pow (.app1 .sinh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 1))) (.int (-1))))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "n") (.int 2))) (.pow (.var "p") (.int 2))) (.pow (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 1))) (.int (-1)))) (.var "I1"))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "n") (.int 2))) (.var "p")) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 1))) (.int (-1)))) (.var "I2")))
@@ -320,11 +320,11 @@ def rubi6112r37 : CRule where
     .ne (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 1)) (.int 0)]
   priority := 9725
   description := "RUBI 6.1.12 #37"
-  provenance := Statements.Helpers.integrationRec122_migrated "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:37" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#37"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:37" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#37"
 
 /-- RUBI 6.1.12 #38 -/
-def rubi6112r38 : CRule where
-  id := "integration.rubi_6_1_12_r38"; legacyId := some "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:38"
+def _root_.OSR.Rubi.rubi06_01_12Rule040XPowerTimesPowerOfCoshOfBinomialReductionCopySecond : CalculusRule where
+  id := "integration.rubi06_01_12Rule040XPowerTimesPowerOfCoshOfBinomialReduction"; legacyId := some "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:38"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app1 .cosh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.var "p")))
   result := (.app2 .add (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.pow (.var "x") (.app2 .add (.var "m") (.int 1))) (.pow (.app1 .cosh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.var "p"))) (.pow (.app2 .add (.var "m") (.int 1)) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "n")) (.var "p")) (.pow (.var "x") (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 1)))) (.app1 .sinh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))))) (.pow (.app1 .cosh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1))))) (.pow (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 1))) (.int (-1))))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "n") (.int 2))) (.pow (.var "p") (.int 2))) (.pow (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 1))) (.int (-1)))) (.var "I1"))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.pow (.var "n") (.int 2))) (.var "p")) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 1))) (.int (-1)))) (.var "I2")))
@@ -338,11 +338,11 @@ def rubi6112r38 : CRule where
     .ne (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 1)) (.int 0)]
   priority := 9726
   description := "RUBI 6.1.12 #38"
-  provenance := Statements.Helpers.integrationRec122_migrated "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:38" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#38"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:38" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#38"
 
 /-- RUBI 6.1.12 #43 -/
-def rubi6112r43 : CRule where
-  id := "integration.rubi_6_1_12_r43"; legacyId := some "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:43"
+def _root_.OSR.Rubi.rubi06_01_12Rule047XPowerTimesPowerOfSinhOfBinomialReductionCopy : CalculusRule where
+  id := "integration.rubi06_01_12Rule047XPowerTimesPowerOfSinhOfBinomialReduction"; legacyId := some "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:43"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app1 .sinh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.var "p")))
   result := (.app2 .add (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "x") (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1))) (.app1 .cosh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))))) (.pow (.app1 .sinh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.app2 .add (.var "p") (.int 1)))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1))) (.pow (.var "x") (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.var "n"))) (.int 1)))) (.pow (.app1 .sinh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.app2 .add (.var "p") (.int 2)))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "n") (.int 2))) (.app2 .add (.var "p") (.int 1))) (.app2 .add (.var "p") (.int 2))) (.int (-1))))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.var "p") (.int 2))) (.pow (.app2 .add (.var "p") (.int 1)) (.int (-1)))) (.var "I1"))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1)) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.var "n"))) (.int 1))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "n") (.int 2))) (.app2 .add (.var "p") (.int 1))) (.app2 .add (.var "p") (.int 2))) (.int (-1)))) (.var "I2")))
@@ -356,11 +356,11 @@ def rubi6112r43 : CRule where
     .gt (.app2 .mul (.int 2) (.var "n")) (.int 0)]
   priority := 9729
   description := "RUBI 6.1.12 #43"
-  provenance := Statements.Helpers.integrationRec122_migrated "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:43" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#43"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:43" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#43"
 
 /-- RUBI 6.1.12 #44 -/
-def rubi6112r44 : CRule where
-  id := "integration.rubi_6_1_12_r44"; legacyId := some "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:44"
+def _root_.OSR.Rubi.rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReductionCopy : CalculusRule where
+  id := "integration.rubi06_01_12Rule048XPowerTimesPowerOfCoshOfBinomialReduction"; legacyId := some "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:44"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app1 .cosh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.var "p")))
   result := (.app2 .add (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "x") (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1)))) (.app1 .sinh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))))) (.pow (.app1 .cosh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.app2 .add (.var "p") (.int 1)))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1)) (.pow (.var "x") (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.var "n"))) (.int 1)))) (.pow (.app1 .cosh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.app2 .add (.var "p") (.int 2)))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "n") (.int 2))) (.app2 .add (.var "p") (.int 1))) (.app2 .add (.var "p") (.int 2))) (.int (-1))))) (.app2 .mul (.app2 .mul (.app2 .add (.var "p") (.int 2)) (.pow (.app2 .add (.var "p") (.int 1)) (.int (-1)))) (.var "I1"))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1))) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.var "n"))) (.int 1))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.var "n") (.int 2))) (.app2 .add (.var "p") (.int 1))) (.app2 .add (.var "p") (.int 2))) (.int (-1)))) (.var "I2")))
@@ -374,11 +374,11 @@ def rubi6112r44 : CRule where
     .gt (.app2 .mul (.int 2) (.var "n")) (.int 0)]
   priority := 9730
   description := "RUBI 6.1.12 #44"
-  provenance := Statements.Helpers.integrationRec122_migrated "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:44" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#44"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:44" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#44"
 
 /-- RUBI 6.1.12 #67 -/
-def rubi6112r67 : CRule where
-  id := "integration.rubi_6_1_12_r67"; legacyId := some "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:67"
+def _root_.OSR.Rubi.rubi06_01_12Rule075XPowerTimesPowerOfSinhOfBinomialTimesCoshOfBinomialReductionCopySecond : CalculusRule where
+  id := "integration.rubi06_01_12Rule075XPowerTimesPowerOfSinhOfBinomialTimesCoshOfBinomialReduction"; legacyId := some "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:67"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app1 .sinh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.var "p"))) (.app1 .cosh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.var "x") (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1))) (.pow (.app1 .sinh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.app2 .add (.var "p") (.int 1)))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.var "I1")))
@@ -388,11 +388,11 @@ def rubi6112r67 : CRule where
     .ne (.var "p") (.int (-1))]
   priority := 9733
   description := "RUBI 6.1.12 #67"
-  provenance := Statements.Helpers.integrationRec122_migrated "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:67" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#67"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:67" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#67"
 
 /-- RUBI 6.1.12 #68 -/
-def rubi6112r68 : CRule where
-  id := "integration.rubi_6_1_12_r68"; legacyId := some "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:68"
+def _root_.OSR.Rubi.rubi06_01_12Rule076XPowerTimesPowerOfCoshOfBinomialTimesSinhOfBinomialReductionCopySecond : CalculusRule where
+  id := "integration.rubi06_01_12Rule076XPowerTimesPowerOfCoshOfBinomialTimesSinhOfBinomialReduction"; legacyId := some "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:68"
   shape := .antiderivRec; x := "x"
   body := (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app1 .cosh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.var "p"))) (.app1 .sinh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))))
   result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.var "x") (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1))) (.pow (.app1 .cosh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.app2 .add (.var "p") (.int 1)))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.var "n"))) (.int 1))) (.pow (.app2 .mul (.app2 .mul (.var "b") (.var "n")) (.app2 .add (.var "p") (.int 1))) (.int (-1)))) (.var "I1")))
@@ -402,7 +402,7 @@ def rubi6112r68 : CRule where
     .ne (.var "p") (.int (-1))]
   priority := 9734
   description := "RUBI 6.1.12 #68"
-  provenance := Statements.Helpers.integrationRec122_migrated "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:68" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#68"
+  provenance := provenanceFromIntegrationRulesAndRubi "rubi:6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p:68" "6 Hyperbolic functions/6.1 Hyperbolic sine/6.1.12 (e x)^m (a+b sinh(c+d x^n))^p.m#68"
 
 end
 

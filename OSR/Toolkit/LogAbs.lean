@@ -13,15 +13,15 @@ namespace OSR.Toolkit
 
 open OSR
 
-variable (E : Ext ℝ) (v : ℝ)
+variable (E : HeadInterpretation ℝ) (v : ℝ)
 
-theorem absDefined_real : (Interp.real.withExt E).fnDefined .abs v := trivial
+theorem abs_defined_real : (FieldInterpretation.real.withHeadInterpretation E).fnDefined .abs v := trivial
 
-theorem ln_abs_real : (Interp.real.withExt E).ln ((Interp.real.withExt E).fn .abs v) = Real.log v :=
+theorem ln_abs_real : (FieldInterpretation.real.withHeadInterpretation E).ln ((FieldInterpretation.real.withHeadInterpretation E).fn .abs v) = Real.log v :=
   Real.log_abs v
 
-theorem lnDefined_abs_real :
-    (Interp.real.withExt E).lnDefined ((Interp.real.withExt E).fn .abs v) ↔ v ≠ 0 :=
+theorem ln_defined_abs_real :
+    (FieldInterpretation.real.withHeadInterpretation E).lnDefined ((FieldInterpretation.real.withHeadInterpretation E).fn .abs v) ↔ v ≠ 0 :=
   abs_pos
 
 end OSR.Toolkit

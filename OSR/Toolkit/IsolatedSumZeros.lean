@@ -14,7 +14,7 @@ namespace OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
 /-- The zeros of `c cos u + d sin u` with `c² + d² ≠ 0` are isolated. -/
-theorem isolated_cosine_add_sine {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) {c d e f : 𝕜}
+theorem eventually_mul_cos_add_mul_sin_ne_zero {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {c d e f : 𝕜}
     (h : c ^ 2 + d ^ 2 ≠ 0) (hf : f ≠ 0) (t : 𝕜) :
     ∀ᶠ v in 𝓝[≠] t, c * I.cos (e + f * v) + d * I.sin (e + f * v) ≠ 0 := by
   have hp : HasDerivAt (fun v => e + f * v) f t := by simpa using ((hasDerivAt_id' t).const_mul f).const_add e

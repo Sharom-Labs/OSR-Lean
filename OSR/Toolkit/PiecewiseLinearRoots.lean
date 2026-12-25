@@ -17,13 +17,13 @@ namespace OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
 section
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
   {u v g : 𝕜 → 𝕜} {a b k q ε t : 𝕜}
 
 /-- For `1/(u √v)`, with `q² = ε (b u - a v)/a`. -/
-theorem linear_root_deriv (R : EllipticRoot I P)
+theorem hasDerivAt_inverse_function_of_sqrt_linear (R : EllipticRadicandLaws I P)
     (Rt : ∀ u, I.rootDefined u 2 → u ≠ 0 → HasDerivAt (fun w => I.root w 2) (2⁻¹ * (I.root u 2)⁻¹) u)
-    (hu0 : u t ≠ 0) (hv : HasDerivAt v b t) (hvt : RootOK I (v t)) (a0 : a ≠ 0) (b0 : b ≠ 0)
+    (hu0 : u t ≠ 0) (hv : HasDerivAt v b t) (hvt : SquareRootDefinedAndNonzero I (v t)) (a0 : a ≠ 0) (b0 : b ≠ 0)
     (hε : ε ^ 2 = 1) (q0 : q ≠ 0) (hq : q ^ 2 = ε * k) (hk : b * u t + -1 * a * v t = a * k)
     (hg : HasDerivAt g (1 + ε * (I.root (v t) 2 * q⁻¹) ^ 2)⁻¹ (I.root (v t) 2 * q⁻¹)) :
     HasDerivAt (fun y => ε * 2 * g (I.root (v y) 2 * q⁻¹) * (a * q)⁻¹) (u t * I.root (v t) 2)⁻¹ t := by
@@ -45,9 +45,9 @@ theorem linear_root_deriv (R : EllipticRoot I P)
   rw [hq]
 
 /-- For `1/(√u √v)`, with `q² = -ε a b`. -/
-theorem linear_roots_deriv (R : EllipticRoot I P)
+theorem linear_roots_deriv (R : EllipticRadicandLaws I P)
     (Rt : ∀ u, I.rootDefined u 2 → u ≠ 0 → HasDerivAt (fun w => I.root w 2) (2⁻¹ * (I.root u 2)⁻¹) u)
-    (hu : HasDerivAt u a t) (hv : HasDerivAt v b t) (hut : RootOK I (u t)) (hvt : RootOK I (v t))
+    (hu : HasDerivAt u a t) (hv : HasDerivAt v b t) (hut : SquareRootDefinedAndNonzero I (u t)) (hvt : SquareRootDefinedAndNonzero I (v t))
     (a0 : a ≠ 0) (hε : ε ^ 2 = 1) (q0 : q ≠ 0) (hq : q ^ 2 = -(ε * (a * b)))
     (hk : b * u t + -1 * a * v t ≠ 0)
     (hg : HasDerivAt g (1 + ε * (q * I.root (u t) 2 * (a * I.root (v t) 2)⁻¹) ^ 2)⁻¹
@@ -82,31 +82,31 @@ end
 
 /-! ### `arctan` and `arctanh` off their cuts -/
 
-theorem arctan_off_real (E : Ext ℝ) (z : ℝ) : (Interp.real.withExt E).arctanDefined z ∧
-    HasDerivAt (Interp.real.withExt E).arctan (1 + 1 * z ^ 2)⁻¹ z := by
-  obtain ⟨h1, h2⟩ := (EllipticCalc.real E).arctan z
-    (RootOK.of_pos (EllipticRoot.real E) (u := 1 + z ^ 2) (show (0 : ℝ) < 1 + z ^ 2 by positivity)).1
+theorem arctanDefined_and_hasDerivAt_real (E : HeadInterpretation ℝ) (z : ℝ) : (FieldInterpretation.real.withHeadInterpretation E).arctanDefined z ∧
+    HasDerivAt (FieldInterpretation.real.withHeadInterpretation E).arctan (1 + 1 * z ^ 2)⁻¹ z := by
+  obtain ⟨h1, h2⟩ := (EllipticIntegralDerivativeLaws.real E).arctan z
+    (SquareRootDefinedAndNonzero.of_pos (EllipticRadicandLaws.real E) (u := 1 + z ^ 2) (show (0 : ℝ) < 1 + z ^ 2 by positivity)).1
     (by positivity)
   exact ⟨h1, by simpa using h2⟩
 
-theorem arctan_off_complex (E : Ext ℂ) {z : ℂ} (h : 1 + 1 * z ^ 2 ∈ Complex.slitPlane) :
-    (Interp.complex.withExt E).arctanDefined z ∧
-      HasDerivAt (Interp.complex.withExt E).arctan (1 + 1 * z ^ 2)⁻¹ z := by
+theorem arctanDefined_and_hasDerivAt_complex (E : HeadInterpretation ℂ) {z : ℂ} (h : 1 + 1 * z ^ 2 ∈ Complex.slitPlane) :
+    (FieldInterpretation.complex.withHeadInterpretation E).arctanDefined z ∧
+      HasDerivAt (FieldInterpretation.complex.withHeadInterpretation E).arctan (1 + 1 * z ^ 2)⁻¹ z := by
   rw [one_mul] at h ⊢
-  exact (EllipticCalc.complex E).arctan z (rootOK_of_slit h).1 (Complex.slitPlane_ne_zero h)
+  exact (EllipticIntegralDerivativeLaws.complex E).arctan z (squareRootDefinedAndNonzero_of_mem_slitPlane h).1 (Complex.slitPlane_ne_zero h)
 
-theorem arctanh_off_real (E : Ext ℝ) {z : ℝ} (h : 0 < 1 + -1 * z ^ 2) :
-    (Interp.real.withExt E).fnDefined .arctanh z ∧
-      HasDerivAt ((Interp.real.withExt E).fn .arctanh) (1 + -1 * z ^ 2)⁻¹ z := by
+theorem arctanh_defined_and_hasDerivAt_real (E : HeadInterpretation ℝ) {z : ℝ} (h : 0 < 1 + -1 * z ^ 2) :
+    (FieldInterpretation.real.withHeadInterpretation E).fnDefined .arctanh z ∧
+      HasDerivAt ((FieldInterpretation.real.withHeadInterpretation E).fn .arctanh) (1 + -1 * z ^ 2)⁻¹ z := by
   have h1 : -1 < z ∧ z < 1 := abs_lt.1 ((sq_lt_one_iff_abs_lt_one z).1 (by linarith))
-  exact ⟨h1, (InvCalc.real.arctanh z h1).congr_deriv (by ring)⟩
+  exact ⟨h1, (InverseFunctionDerivativeLaws.real.arctanh z h1).congr_deriv (by ring)⟩
 
-theorem arctanh_off_complex (E : Ext ℂ) {z : ℂ} (h : 1 + -1 * z ^ 2 ∈ Complex.slitPlane) :
-    (Interp.complex.withExt E).fnDefined .arctanh z ∧
-      HasDerivAt ((Interp.complex.withExt E).fn .arctanh) (1 + -1 * z ^ 2)⁻¹ z := by
-  have one : (Interp.complex.withExt .none).lt 0 1 := ⟨rfl, by simp, by simp⟩
-  have hy := (SlitCalc.complex .none).mul 1 1 z one one (rootOK_complex.2 (by convert h using 1; ring))
-  simp only [rootOK_complex, one_mul] at hy
-  exact ⟨⟨hy.2.1, hy.1⟩, (InvCalc.complex.arctanh _ ⟨hy.2.1, hy.1⟩).congr_deriv (by ring)⟩
+theorem arctanh_defined_and_hasDerivAt_complex (E : HeadInterpretation ℂ) {z : ℂ} (h : 1 + -1 * z ^ 2 ∈ Complex.slitPlane) :
+    (FieldInterpretation.complex.withHeadInterpretation E).fnDefined .arctanh z ∧
+      HasDerivAt ((FieldInterpretation.complex.withHeadInterpretation E).fn .arctanh) (1 + -1 * z ^ 2)⁻¹ z := by
+  have one : (FieldInterpretation.complex.withHeadInterpretation .none).lt 0 1 := ⟨rfl, by simp, by simp⟩
+  have hy := (BranchCutPointLaws.complex .none).mul 1 1 z one one (squareRootDefinedAndNonzero_complex_iff_mem_slitPlane.2 (by convert h using 1; ring))
+  simp only [squareRootDefinedAndNonzero_complex_iff_mem_slitPlane, one_mul] at hy
+  exact ⟨⟨hy.2.1, hy.1⟩, (InverseFunctionDerivativeLaws.complex.arctanh _ ⟨hy.2.1, hy.1⟩).congr_deriv (by ring)⟩
 
 end OSR.Toolkit

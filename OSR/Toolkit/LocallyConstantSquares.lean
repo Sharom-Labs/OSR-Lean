@@ -17,10 +17,10 @@ namespace OSR.Toolkit
 
 open OSR OSR.Calculus OSR.FractionalPower
 
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
 /-- `u ^ (p - k) / (c ^ k w ^ (2 (p - k)))` with `c u = w ^ 2`, for integers `k` and `2 p`. -/
-theorem Laws.square_factor (L : Laws I P) {u w c p K : 𝕜} (hK : ∃ j : ℤ, K = j)
+theorem InterpretationLaws.pow_eq_pow_div_scaled_square_pow_mul (L : InterpretationLaws I P) {u w c p K : 𝕜} (hK : ∃ j : ℤ, K = j)
     (hp : ∃ n : ℤ, 2 * p = n) (h : P.powDefined u p) (c0 : c ≠ 0) (e : c * u = w ^ 2) :
     u ≠ 0 ∧ w ≠ 0 ∧ P.powDefined w (2 * p) ∧ P.powDefined u (p + -1 * K) ∧
       P.powDefined c K ∧ P.powDefined w (2 * (p + -1 * K)) ∧
@@ -44,7 +44,7 @@ theorem Laws.square_factor (L : Laws I P) {u w c p K : 𝕜} (hK : ∃ j : ℤ, 
   field_simp
 
 /-- `U ^ (m - k) V ^ (m - k) / w ^ (2 (m - k))` with `U V = c w ^ 2`, for an integer `k`. -/
-theorem Laws.conjugate_square (L : Laws I P) {U V w c m K : 𝕜} {j : ℤ} (hK : K = j)
+theorem InterpretationLaws.conjugate_pow_mul_eq_of_product_eq_square (L : InterpretationLaws I P) {U V w c m K : 𝕜} {j : ℤ} (hK : K = j)
     (h1 : P.powDefined U m) (h2 : P.powDefined V m) (h3 : w ≠ 0 → P.powDefined w (2 * m))
     (_ : c ≠ 0) (e : U * V = c * w ^ 2) :
     U ≠ 0 ∧ V ≠ 0 ∧ w ≠ 0 ∧ P.powDefined w (2 * m) ∧ P.powDefined U (m + -1 * K) ∧
@@ -69,7 +69,7 @@ theorem Laws.conjugate_square (L : Laws I P) {U V w c m K : 𝕜} {j : ℤ} (hK 
 
 /-- `c ^ (m + 1/2) w w ^ (2 m) / (√U √V) = U ^ m V ^ m` with `U V = c w ^ 2`, for an integer
 `m + 1/2`. -/
-theorem Laws.conjugate_half (L : Laws I P) [CharZero 𝕜] {U V w c m : 𝕜} {j : ℤ}
+theorem InterpretationLaws.conjugate_pow_mul_eq_div_roots_half_integer (L : InterpretationLaws I P) [CharZero 𝕜] {U V w c m : 𝕜} {j : ℤ}
     (hm : m + 1 * 2⁻¹ = j) (h1 : P.powDefined U m) (h2 : P.powDefined V m) (c0 : c ≠ 0)
     (e : U * V = c * w ^ 2) :
     U ≠ 0 ∧ V ≠ 0 ∧ w ≠ 0 ∧ I.rootDefined U 2 ∧ I.rootDefined V 2 ∧
@@ -83,13 +83,13 @@ theorem Laws.conjugate_half (L : Laws I P) [CharZero 𝕜] {U V w c m : 𝕜} {j
   have r2 := L.root_of_half _ _ j h2 (by rw [← hm]; ring)
   have hw : 2 * m = ((2 * (j - 1) + 1 : ℤ) : 𝕜) := by push_cast; linear_combination 2 * hm
   refine ⟨u0, v0, w0, r1, r2, hw ▸ L.pow.int_defined _ _ w0, hm ▸ L.pow.int_defined _ _ c0, ?_⟩
-  have n1 := L.root_ne r1 u0
-  have n2 := L.root_ne r2 v0
+  have n1 := L.root_ne_zero r1 u0
+  have n2 := L.root_ne_zero r2 v0
   have s1 := L.root_sq _ r1
   have s2 := L.root_sq _ r2
   have hj : m = 2⁻¹ + ((j - 1 : ℤ) : 𝕜) := by push_cast; linear_combination hm
-  rw [hm, hw, L.pow.pow_int, L.pow.pow_int, (L.half_pow (j - 1) h1 hj rfl).2,
-    (L.half_pow (j - 1) h2 hj rfl).2, zpow_add₀ w0, zpow_one, zpow_mul]
+  rw [hm, hw, L.pow.pow_int, L.pow.pow_int, (L.pow_eq_of_half_integer_exponent (j - 1) h1 hj rfl).2,
+    (L.pow_eq_of_half_integer_exponent (j - 1) h2 hj rfl).2, zpow_add₀ w0, zpow_one, zpow_mul]
   have h4 : U ^ (j - 1) * V ^ (j - 1) = c ^ (j - 1) * (w ^ (2 : ℤ)) ^ (j - 1) := by
     rw [← mul_zpow, e, mul_zpow]; norm_cast
   have h5 : c ^ j = c ^ (j - 1) * c := by rw [← zpow_add_one₀ c0]; congr 1; ring
@@ -102,7 +102,7 @@ theorem Laws.conjugate_half (L : Laws I P) [CharZero 𝕜] {U V w c m : 𝕜} {j
   linear_combination -(C * W) * e - U * V * h4 - A * B * I.root V 2 ^ 2 * s1 - A * B * U * s2
 
 /-- `√u / (c ^ (p - 1/2) w) w ^ (2 p) = u ^ p` with `c u = w ^ 2`, for an integer `p - 1/2`. -/
-theorem Laws.square_half (L : Laws I P) [CharZero 𝕜] {u w c p : 𝕜} {j : ℤ}
+theorem InterpretationLaws.pow_eq_root_div_mul_square_pow_half_integer (L : InterpretationLaws I P) [CharZero 𝕜] {u w c p : 𝕜} {j : ℤ}
     (hp : p + -1 * 2⁻¹ = j) (c0 : c ≠ 0) (h : P.powDefined u p) (e : c * u = w ^ 2) :
     u ≠ 0 ∧ w ≠ 0 ∧ I.rootDefined u 2 ∧ P.powDefined w (2 * p) ∧
       P.powDefined c (p + -1 * 2⁻¹) ∧
@@ -113,7 +113,7 @@ theorem Laws.square_half (L : Laws I P) [CharZero 𝕜] {u w c p : 𝕜} {j : �
   have hw : 2 * p = ((2 * j + 1 : ℤ) : 𝕜) := by push_cast; linear_combination 2 * hp
   refine ⟨u0, w0, L.root_of_half _ _ (j + 1) h (by push_cast; linear_combination hp), hw ▸ L.pow.int_defined _ _ w0,
     hp ▸ L.pow.int_defined _ _ c0, ?_⟩
-  rw [hp, hw, L.pow.pow_int, L.pow.pow_int, (L.half_pow j h hj rfl).2, zpow_add₀ w0, zpow_one,
+  rw [hp, hw, L.pow.pow_int, L.pow.pow_int, (L.pow_eq_of_half_integer_exponent j h hj rfl).2, zpow_add₀ w0, zpow_one,
     zpow_mul]
   have h4 : c ^ j * u ^ j = (w ^ (2 : ℤ)) ^ j := by rw [← mul_zpow, e]; norm_cast
   have := zpow_ne_zero j c0
@@ -122,7 +122,7 @@ theorem Laws.square_half (L : Laws I P) [CharZero 𝕜] {u w c p : 𝕜} {j : �
 
 /-- The logarithmic derivative of `w ^ 2 / (U V)`, with `U V = C w ^ 2` and the derivatives `b s'`,
 `d s'`, and `w'`. -/
-theorem conjugate_slope {U V b d w s' w' C : 𝕜} [CharZero 𝕜] (u0 : U ≠ 0) (v0 : V ≠ 0) (w0 : w ≠ 0)
+theorem logDeriv_eq_half_sum_of_conjugate_product {U V b d w s' w' C : 𝕜} [CharZero 𝕜] (u0 : U ≠ 0) (v0 : V ≠ 0) (w0 : w ≠ 0)
     (e : U * V = C * w ^ 2) (h : (b * V + d * U) * s' = 2 * C * w * w') :
     w' * w⁻¹ = 2⁻¹ * (b * s' * U⁻¹) + 2⁻¹ * (d * s' * V⁻¹) := by
   field_simp
@@ -130,7 +130,7 @@ theorem conjugate_slope {U V b d w s' w' C : 𝕜} [CharZero 𝕜] (u0 : U ≠ 0
 
 /-- `u ^ (p - k) v ^ (p - k) / z ^ (p - k) z ^ p = u ^ p v ^ p` with `z = u v`, for an integer
 `k`. -/
-theorem Laws.product_split (L : Laws I P) {u v z p K : 𝕜} {j : ℤ} (hK : K = j)
+theorem InterpretationLaws.mul_pow_defined_and_eq_mul_pow (L : InterpretationLaws I P) {u v z p K : 𝕜} {j : ℤ} (hK : K = j)
     (h1 : P.powDefined u p) (h2 : P.powDefined v p) (h3 : P.powDefined z p) (e : z = u * v) :
     u ≠ 0 ∧ v ≠ 0 ∧ z ≠ 0 ∧ P.powDefined u (p + -1 * K) ∧ P.powDefined v (p + -1 * K) ∧
       P.powDefined z (p + -1 * K) ∧ P.pow z (p + -1 * K) ≠ 0 ∧
@@ -150,7 +150,7 @@ theorem Laws.product_split (L : Laws I P) {u v z p K : 𝕜} {j : ℤ} (hK : K =
   field_simp
 
 /-- The logarithmic derivative of `(u v) ^ s / z ^ s` with `z = u v`. -/
-theorem product_slope {u v z u' v' z' : 𝕜} (s : 𝕜) (u0 : u ≠ 0) (v0 : v ≠ 0) (e : z = u * v)
+theorem logarithmic_derivative_mul_sub_eq_zero {u v z u' v' z' : 𝕜} (s : 𝕜) (u0 : u ≠ 0) (v0 : v ≠ 0) (e : z = u * v)
     (h : z' = u' * v + u * v') :
     s * (u' * u⁻¹) + s * (v' * v⁻¹) + -1 * (s * (z' * z⁻¹)) = 0 := by
   subst e h
@@ -158,7 +158,7 @@ theorem product_slope {u v z u' v' z' : 𝕜} (s : 𝕜) (u0 : u ≠ 0) (v0 : v 
   ring
 
 /-- The logarithmic derivative of `e + d / x ^ 2`. -/
-theorem inverse_square_slope {d e x : 𝕜} (x0 : x ≠ 0) (h : d + e * x ^ 2 ≠ 0) :
+theorem logDeriv_add_div_sq {d e x : 𝕜} (x0 : x ≠ 0) (h : d + e * x ^ 2 ≠ 0) :
     e + d * (x ^ 2)⁻¹ ≠ 0 ∧ d * (-1 * (x ^ 2) ^ (-2 : ℤ) * (2 * x ^ 1)) *
       (e + d * (x ^ 2)⁻¹)⁻¹ = e * (2 * x ^ 1) * (d + e * x ^ 2)⁻¹ - 2 * x⁻¹ := by
   have e1 : e + d * (x ^ 2)⁻¹ = (d + e * x ^ 2) * (x ^ 2)⁻¹ := by field_simp; ring
@@ -171,7 +171,7 @@ theorem inverse_square_slope {d e x : 𝕜} (x0 : x ≠ 0) (h : d + e * x ^ 2 �
   ring
 
 /-- The logarithmic derivative of `1 + a / (b x ^ 2)`. -/
-theorem inverse_binomial_slope_two {a b x : 𝕜} (x0 : x ≠ 0) (b0 : b ≠ 0)
+theorem logDeriv_one_add_div_sq {a b x : 𝕜} (x0 : x ≠ 0) (b0 : b ≠ 0)
     (h : a + b * x ^ 2 ≠ 0) :
     a * (-1 * (b * x ^ 2) ^ (-2 : ℤ) * (b * (2 * x ^ 1))) * (1 + a * (b * x ^ 2)⁻¹)⁻¹ =
       b * (2 * x ^ 1) * (a + b * x ^ 2)⁻¹ - 2 * x⁻¹ := by
@@ -183,7 +183,7 @@ theorem inverse_binomial_slope_two {a b x : 𝕜} (x0 : x ≠ 0) (b0 : b ≠ 0)
   ring
 
 /-- The logarithmic derivative of `1 + a / (b x ^ 4)`. -/
-theorem inverse_binomial_slope_four {a b x : 𝕜} (x0 : x ≠ 0) (b0 : b ≠ 0)
+theorem logDeriv_one_add_div_pow_four {a b x : 𝕜} (x0 : x ≠ 0) (b0 : b ≠ 0)
     (h : a + b * x ^ 4 ≠ 0) :
     a * (-1 * (b * x ^ 4) ^ (-2 : ℤ) * (b * (4 * x ^ 3))) * (1 + a * (b * x ^ 4)⁻¹)⁻¹ =
       b * (4 * x ^ 3) * (a + b * x ^ 4)⁻¹ - 4 * x⁻¹ := by
@@ -195,7 +195,7 @@ theorem inverse_binomial_slope_four {a b x : 𝕜} (x0 : x ≠ 0) (b0 : b ≠ 0)
   ring
 
 /-- The logarithmic derivative of `c + b / x ^ 2 + a / x ^ 4`. -/
-theorem inverse_quartic_slope {a b c x : 𝕜} (x0 : x ≠ 0) (h : a + b * x ^ 2 + c * x ^ 4 ≠ 0) :
+theorem logDeriv_inverse_even_quartic {a b c x : 𝕜} (x0 : x ≠ 0) (h : a + b * x ^ 2 + c * x ^ 4 ≠ 0) :
     c + b * (x ^ 2)⁻¹ + a * (x ^ 4)⁻¹ ≠ 0 ∧
       (b * (-1 * (x ^ 2) ^ (-2 : ℤ) * (2 * x ^ 1)) + a * (-1 * (x ^ 4) ^ (-2 : ℤ) * (4 * x ^ 3))) *
         (c + b * (x ^ 2)⁻¹ + a * (x ^ 4)⁻¹)⁻¹ =
@@ -210,7 +210,7 @@ theorem inverse_quartic_slope {a b c x : 𝕜} (x0 : x ≠ 0) (h : a + b * x ^ 2
   field_simp
   ring
 
-theorem not_quarter {𝕜 : Type} [Field 𝕜] [CharZero 𝕜] (m : ℕ) (h : ¬m % 4 = 0) :
+theorem natCast_div_four_ne_int {𝕜 : Type} [Field 𝕜] [CharZero 𝕜] (m : ℕ) (h : ¬m % 4 = 0) :
     ¬∃ k : ℤ, (m : 𝕜) * 4⁻¹ = k := by
   rintro ⟨k, hk⟩
   have : (m : 𝕜) = ((k * 4 : ℤ) : 𝕜) := by push_cast; rw [← hk]; field_simp

@@ -32,7 +32,7 @@ RUBI dispatch failures. The source entries and their existing refutations
 are unchanged.
 
 - **RUBI 1.1.3.2 #83**, v0.1 transcription (historical label 4.16.1):
-  `integration.rubi_1_1_3_2_r83_log` proves the real endpoint
+  `integration.rubi01_01_03_02Rule108XPowerTimesBinomialPowerSubstitutionZeroExponentLogCase` proves the real endpoint
   `ln(x²)/(2d)` for `p = 0`, `m = −1` on both real half-lines.
   At `x = i`, `d = 1`, `a = b = c = n = p = 0`, `m = −1`,
   the integrand is defined nearby but the principal logarithm of `x²`
@@ -40,7 +40,7 @@ are unchanged.
   the complex formulation; `OSR.LogSquare.rubi1132r83Log_real` proves
   the real one.
 - **RUBI 4.17.3 family 1.1.1.2 #15**, pinned at `f7fa0fd7`:
-  `integration.release4173_1_1_1_2_r15_logs` proves the real distinct-pole
+  `integration.rubi01_01_01_02Rule015OneOverTwoLinearsExpansionLogOfSquaresForm` proves the real distinct-pole
   formula `(ln((a+bx)²) − ln((c+dx)²))/(2(bc−ad))` when `bc ≠ ad`.
   At `x = i`, `a = d = 0`, `b = c = 1`, the complex candidate has
   the same jump (`OSR.LinearPoles.simplePoles_counterexample_complex`;
@@ -50,7 +50,7 @@ are unchanged.
 ## Complex limit of a logarithmic pole recurrence
 
 **RUBI 3.1.2 #10**, v0.1 transcription (historical label 4.16.1):
-`integration.rubi_3_1_2_r10_raise` proves the real recurrence that raises
+`integration.rubi03_01_02Rule010XPowerTimesPowerOfLinearInLogOfXPowerSubstitutionRaisingExponent` proves the real recurrence that raises
 `p` to `p+1` by parts, with `bn(p+1) ≠ 0` and without dividing by `d`
 or testing integrality of `(m+1)/n`. At `x = −1`, `a = p = 0`, `m = −1`,
 `b = c = d = n = 1`, the complex result reduces locally to the principal

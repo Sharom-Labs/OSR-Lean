@@ -30,7 +30,7 @@ check: gen
 	python3 scripts/aggregate.py modules | xargs -P "${OSR_CHECK_JOBS:-1}" -I{} sh -c 'lake env leanchecker {} || exit 255'
 
 # Elaborate one file with lean directly, without Lake's replay of every trace
-# (about 15 s): `just check-file OSR/Rubi/C2/S2_1/Proofs.lean`.  Builds the file's
+# (about 15 s): `just check-file OSR/Rubi/Chapter02/Section02_01/ProofsRules002To015OfLinearPower.lean`.  Builds the file's
 # imports with Lake first if one of them is older than its source.  --resident
 # keeps the imports loaded between runs and also rejects sorry, native_decide and
 # new axioms (--lenient: exit like lean); `just check-file --stop` frees it.  It
@@ -39,7 +39,7 @@ check-file file *options: gen
 	python3 scripts/check_file.py {{file}} {{options}}
 
 # Write a one-theorem scratch file for a rule, with its unit's imports, under
-# .scratch/ (ignored): `just scratch integration.rubi_1_1_1_2_r5 [real|complex]
+# .scratch/ (ignored): `just scratch integration.rubi01_01_01_02Rule006TwoLinearPowersReduction [real|complex]
 # [v1|fractional|v2|v2fractional]`.  Check it with `just check-file .scratch/<file> --resident`.
 scratch rule *args:
 	python3 scripts/work/scratch.py {{rule}} {{args}}
@@ -119,5 +119,9 @@ status export="generated" commit=`git rev-parse --short HEAD`:
 	python3 scripts/status_inventory.py {{export}} --commit {{commit}}
 	python3 scripts/lemma_index.py
 
+# Mathlib's capitalization in every name (CONTRIBUTING.md, "Names").  --text: only what needs no build.
+check-names *options:
+	python3 scripts/names/check.py --all {{options}}
+
 # Everything CI runs.
-ci: build test check export determinism validate check-instances
+ci: build test check check-names export determinism validate check-instances

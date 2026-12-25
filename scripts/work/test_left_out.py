@@ -11,17 +11,17 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import state_rubi_rules as generator  # noqa: E402
 
 RULE = """
-def rule1 : CRule where
+def rule1 : CalculusRule where
   id := "integration.r1"; legacyId := some "rubi:s:1"
   conditions := [.ne (.var "c") (.int 0)]
   offCutComplex := [{cut}]
   priority := 1
 
 /-- The heads. -/
-def rule1.heads : List OSR.HeadSem := []
+def rule1.heads : List OSR.HeadSemantics := []
 
-def rule1_more : CRule where
-  id := "integration.r1_more"; legacyId := some "rubi:s:1"
+def rule1More : CalculusRule where
+  id := "integration.r1More"; legacyId := some "rubi:s:1"
   conditions := []
   priority := 2
 """

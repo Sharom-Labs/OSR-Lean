@@ -14,7 +14,7 @@ KINDS = (PUBLIC, PRIVATE, PUBLIC_META, META)
 ANY = "any"  # a name in the text: any import that brings its module will do
 UMBRELLA = "OSR.Toolkit.MathlibImports"
 FEW = 5  # a header with more modules of Mathlib than this imports UMBRELLA instead
-RULE_MODULE = re.compile(r"OSR\.Rubi\..*\.(?:Stated|Proofs|RuleLemmas)\w*$")
+RULE_MODULE = re.compile(r"OSR\.Rubi\.Chapter\d+\.Section\w+\.(?:Stated|Proofs|RuleLemmas)\w*$")
 
 
 class Import(NamedTuple):

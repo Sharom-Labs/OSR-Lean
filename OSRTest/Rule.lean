@@ -15,7 +15,7 @@ namespace OSRTest.Rule
 
 open OSR
 
-private def mk (vars : List String) (lhs rhs : Expr) (conds : List Cond := []) : Rule :=
+private def mk (vars : List String) (lhs rhs : Expr) (conds : List Condition := []) : Rule :=
   { id := "test.rule", vars, lhs, rhs, conditions := conds,
     profiles := ["default"], priority := 0, description := "",
     provenance := { method := .authored, sources := [] } }
@@ -50,7 +50,7 @@ private def y : Expr := .var "y"
 
 -- Definedness: a division requires a nonzero denominator.
 example (a b : ℝ) (h : b ≠ 0) :
-    Defined Interp.real (fun s => if s = "a" then a else b)
+    Defined FieldInterpretation.real (fun s => if s = "a" then a else b)
       (.app2 .div (.var "a") (.var "b")) := by
   simp [Defined, eval, h]
 

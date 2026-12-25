@@ -16,11 +16,11 @@ namespace OSR.Toolkit
 
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜}
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜}
 
 /-- The derivative of the three logarithms. -/
-theorem LogOn.three_logs [CharZero 𝕜] {g : 𝕜 → 𝕜} {S : 𝕜 → Prop} (G : LogOn g S) {w : 𝕜 → 𝕜} {l t c d e R z σ : 𝕜}
-    (hw : SlopeAt w l t) (h1 : S (1 + σ * (e + -1 * R) * w t * (c * d)⁻¹)) (h2 : S (1 + σ * (e + R) * w t * (c * d)⁻¹))
+theorem IsLogarithmOn.hasDerivAt_three_logarithms [CharZero 𝕜] {g : 𝕜 → 𝕜} {S : 𝕜 → Prop} (G : IsLogarithmOn g S) {w : 𝕜 → 𝕜} {l t c d e R z σ : 𝕜}
+    (hw : HasLogarithmicDerivativeAt w l t) (h1 : S (1 + σ * (e + -1 * R) * w t * (c * d)⁻¹)) (h2 : S (1 + σ * (e + R) * w t * (c * d)⁻¹))
     (h3 : S (1 + σ * w t ^ 2)) (hσ : σ ^ 2 = 1) (hz : 1 + σ * w t ^ 2 = 2 * σ * z * w t) (hR : R ^ 2 = e ^ 2 + -σ * (c * d) ^ 2)
     (hcd : c * d ≠ 0) :
     HasDerivAt (fun v => g (1 + σ * (e + -1 * R) * w v * (c * d)⁻¹) + g (1 + σ * (e + R) * w v * (c * d)⁻¹) +
@@ -61,20 +61,20 @@ theorem LogOn.three_logs [CharZero 𝕜] {g : 𝕜 → 𝕜} {S : 𝕜 → Prop}
   ring
 
 /-- `exp(2 z) = exp(z)²`. -/
-theorem ExpInverse.two (X : ExpInverse I) (z : 𝕜) : I.exp (2 * z) = I.exp z ^ 2 := by simpa using X.int 2 z
+theorem ExponentialOfInverseHyperbolicLaws.exp_two_mul (X : ExponentialOfInverseHyperbolicLaws I) (z : 𝕜) : I.exp (2 * z) = I.exp z ^ 2 := by simpa using X.int 2 z
 
 /-- `w = exp(-arccosh(1/(c x)))`: its slope, `1 + w² = 2 w/(c x)`, and `1/(c x) - w = √(1 - c x) √(1 + c x)/(c x)`. -/
-theorem _root_.OSR.FractionalPower.CoshCalc.exp_neg_arcsech (hc : CoshCalc I) (ic : InvCalc I) (R : ReciprocalRoots I)
-    (S : RootConjugate I) (X : ExpInverse I) (A : FunCalc I) {c t : 𝕜}
+theorem _root_.OSR.FractionalPower.ArccoshDerivativeLaws.exp_neg_arcsech_logarithmic_derivative_and_relations (hc : ArccoshDerivativeLaws I) (ic : InverseFunctionDerivativeLaws I) (R : ReciprocalRoots I)
+    (S : SquareRootsOfConjugatesLaw I) (X : ExponentialOfInverseHyperbolicLaws I) (A : TrigAndExpLaws I) {c t : 𝕜}
     (hN : ∀ᶠ v in 𝓝 t, c * v ≠ 0 ∧ I.fnDefined .arccosh (c * v)⁻¹) :
-    SlopeAt (fun v => (I.exp (I.fn .arccosh (c * v)⁻¹))⁻¹) (t * (I.root (1 + -(c * t)) 2 * I.root (1 + c * t) 2))⁻¹ t ∧
+    HasLogarithmicDerivativeAt (fun v => (I.exp (I.fn .arccosh (c * v)⁻¹))⁻¹) (t * (I.root (1 + -(c * t)) 2 * I.root (1 + c * t) 2))⁻¹ t ∧
       1 + 1 * (I.exp (I.fn .arccosh (c * t)⁻¹))⁻¹ ^ 2 = 2 * 1 * (c * t)⁻¹ * (I.exp (I.fn .arccosh (c * t)⁻¹))⁻¹ ∧
       (c * t)⁻¹ - (I.exp (I.fn .arccosh (c * t)⁻¹))⁻¹ = I.root (1 + -(c * t)) 2 * I.root (1 + c * t) 2 * (c * t)⁻¹ := by
-  obtain ⟨h, hW, -, -⟩ := hc.arcsech_mul ic R S hN
+  obtain ⟨h, hW, -, -⟩ := hc.hasDerivAt_arccosh_reciprocal_const_mul ic R S hN
   obtain ⟨u0, hf⟩ := hN.self_of_nhds
-  have s1 : SlopeAt (fun v => I.exp (I.fn .arccosh (c * v)⁻¹)) (-(t * (I.root (1 + -(c * t)) 2 * I.root (1 + c * t) 2))⁻¹) t :=
+  have s1 : HasLogarithmicDerivativeAt (fun v => I.exp (I.fn .arccosh (c * v)⁻¹)) (-(t * (I.root (1 + -(c * t)) 2 * I.root (1 + c * t) 2))⁻¹) t :=
     ⟨X.ne _, (A.exp _).comp t hW⟩
-  have hE := X.sech h u0 hf
+  have hE := X.exp_arccosh_inv h u0 hf
   have hs : (I.root (1 + -(c * t)) 2 * I.root (1 + c * t) 2) ^ 2 = 1 + -(c * t) ^ 2 := by
     rw [← h.root_sq]
     exact ic.root_sq _ h.sq.1
@@ -87,7 +87,7 @@ theorem _root_.OSR.FractionalPower.CoshCalc.exp_neg_arcsech (hc : CoshCalc I) (i
     linear_combination -i ^ 2 * hs + (c * t * i + 1) * k
   have hw : (I.exp (I.fn .arccosh (c * t)⁻¹))⁻¹ = (c * t)⁻¹ - I.root (1 + -(c * t)) 2 * I.root (1 + c * t) 2 * (c * t)⁻¹ :=
     inv_eq_of_mul_eq_one_left hp
-  refine ⟨s1.inv.congr_slope (neg_neg _), ?_, by rw [hw]; ring⟩
+  refine ⟨s1.inv.congr_logarithmic_derivative (neg_neg _), ?_, by rw [hw]; ring⟩
   rw [hw]
   generalize I.root (1 + -(c * t)) 2 * I.root (1 + c * t) 2 = s at *
   have k := mul_inv_cancel₀ u0
@@ -95,15 +95,15 @@ theorem _root_.OSR.FractionalPower.CoshCalc.exp_neg_arcsech (hc : CoshCalc I) (i
   linear_combination i ^ 2 * hs - (c * t * i + 1) * k
 
 /-- `w = exp(arcsinh(1/(c x)))`: its slope, `1 - w² = -2 w/(c x)`, and `1/(c x) - w = -√(1 + 1/(c x)²)`. -/
-theorem _root_.OSR.FractionalPower.InvCalc.exp_arccsch (ic : InvCalc I) (X : ExpInverse I) (A : FunCalc I) {c t : 𝕜}
+theorem _root_.OSR.FractionalPower.InverseFunctionDerivativeLaws.exp_arccsch_logarithmic_derivative_and_relations (ic : InverseFunctionDerivativeLaws I) (X : ExponentialOfInverseHyperbolicLaws I) (A : TrigAndExpLaws I) {c t : 𝕜}
     (u0 : c * t ≠ 0) (hf : I.fnDefined .arcsinh (c * t)⁻¹) :
-    RootOK I (1 + (c * t)⁻¹ ^ 2) ∧
+    SquareRootDefinedAndNonzero I (1 + (c * t)⁻¹ ^ 2) ∧
       HasDerivAt (fun v => I.fn .arcsinh (c * v)⁻¹) (-(c * (t ^ 2 * I.root (1 + (c * t)⁻¹ ^ 2) 2))⁻¹) t ∧
-      SlopeAt (fun v => I.exp (I.fn .arcsinh (c * v)⁻¹)) (-(c * (t ^ 2 * I.root (1 + (c * t)⁻¹ ^ 2) 2))⁻¹) t ∧
+      HasLogarithmicDerivativeAt (fun v => I.exp (I.fn .arcsinh (c * v)⁻¹)) (-(c * (t ^ 2 * I.root (1 + (c * t)⁻¹ ^ 2) 2))⁻¹) t ∧
       1 + -1 * I.exp (I.fn .arcsinh (c * t)⁻¹) ^ 2 = 2 * -1 * (c * t)⁻¹ * I.exp (I.fn .arcsinh (c * t)⁻¹) ∧
       (c * t)⁻¹ - I.exp (I.fn .arcsinh (c * t)⁻¹) = -I.root (1 + (c * t)⁻¹ ^ 2) 2 := by
   have hk := ic.arcsinh_root _ hf
-  have r0 := ic.root_ne hk.1 hk.2
+  have r0 := ic.root_ne_zero hk.1 hk.2
   have hs := ic.root_sq _ hk.1
   have c0 := left_ne_zero_of_mul u0
   have t0 := right_ne_zero_of_mul u0
@@ -118,14 +118,14 @@ theorem _root_.OSR.FractionalPower.InvCalc.exp_arccsch (ic : InvCalc I) (X : Exp
   linear_combination -hs
 
 /-- The derivative of `(a + b arccosh(1/(c x))) Λ/e` for the three logarithms `Λ`, and the values in the integrals. -/
-theorem LogOn.arcsech_logs [CharZero 𝕜] {g : 𝕜 → 𝕜} {S : 𝕜 → Prop} (G : LogOn g S) (hc : CoshCalc I) (ic : InvCalc I)
-    (R : ReciprocalRoots I) (C : RootConjugate I) (X : ExpInverse I) (A : FunCalc I) {a b c d e r t : 𝕜}
+theorem IsLogarithmOn.hasDerivAt_linear_arcsech_mul_three_logarithms [CharZero 𝕜] {g : 𝕜 → 𝕜} {S : 𝕜 → Prop} (G : IsLogarithmOn g S) (hc : ArccoshDerivativeLaws I) (ic : InverseFunctionDerivativeLaws I)
+    (R : ReciprocalRoots I) (C : SquareRootsOfConjugatesLaw I) (X : ExponentialOfInverseHyperbolicLaws I) (A : TrigAndExpLaws I) {a b c d e r t : 𝕜}
     (hN : ∀ᶠ v in 𝓝 t, c * v ≠ 0 ∧ I.fnDefined .arccosh (c * v)⁻¹) (hy : d + e * t ≠ 0) (d0 : d ≠ 0) (e0 : e ≠ 0)
     (hr : r ^ 2 = -1 * c ^ 2 * d ^ 2 + e ^ 2)
     (h1 : S (1 + (e + -1 * r) * (c * d * I.exp (I.fn .arccosh (c * t)⁻¹))⁻¹))
     (h2 : S (1 + (e + r) * (c * d * I.exp (I.fn .arccosh (c * t)⁻¹))⁻¹))
     (h3 : S (1 + 1 * (I.exp (2 * I.fn .arccosh (c * t)⁻¹))⁻¹)) :
-    RootOK I ((1 + -1 * c * t) * (1 + c * t)⁻¹) ∧ t * (1 + -1 * c * t) ≠ 0 ∧ 1 + c * t ≠ 0 ∧
+    SquareRootDefinedAndNonzero I ((1 + -1 * c * t) * (1 + c * t)⁻¹) ∧ t * (1 + -1 * c * t) ≠ 0 ∧ 1 + c * t ≠ 0 ∧
       HasDerivAt (fun v => (a + b * I.fn .arccosh (c * v)⁻¹) *
         (g (1 + (e + -1 * r) * (c * d * I.exp (I.fn .arccosh (c * v)⁻¹))⁻¹) +
           g (1 + (e + r) * (c * d * I.exp (I.fn .arccosh (c * v)⁻¹))⁻¹) +
@@ -138,17 +138,17 @@ theorem LogOn.arcsech_logs [CharZero 𝕜] {g : 𝕜 → 𝕜} {S : 𝕜 → Pro
   obtain ⟨u0, hf⟩ := hN.self_of_nhds
   have c0 := left_ne_zero_of_mul u0
   have t0 := right_ne_zero_of_mul u0
-  obtain ⟨h, hW, -, -⟩ := hc.arcsech_mul ic R C hN
-  obtain ⟨sw, w1, w2⟩ := hc.exp_neg_arcsech ic R C X A hN
+  obtain ⟨h, hW, -, -⟩ := hc.hasDerivAt_arccosh_reciprocal_const_mul ic R C hN
+  obtain ⟨sw, w1, w2⟩ := hc.exp_neg_arcsech_logarithmic_derivative_and_relations ic R C X A hN
   have f1 : ∀ y v, 1 + y * (c * d * I.exp (I.fn .arccosh (c * v)⁻¹))⁻¹ =
       1 + 1 * y * (I.exp (I.fn .arccosh (c * v)⁻¹))⁻¹ * (c * d)⁻¹ := fun y v => by
     rw [mul_inv (c * d)]
     ring
   have f2 : ∀ v, 1 + 1 * (I.exp (2 * I.fn .arccosh (c * v)⁻¹))⁻¹ = 1 + 1 * (I.exp (I.fn .arccosh (c * v)⁻¹))⁻¹ ^ 2 := fun v => by
-    rw [X.two, inv_pow]
+    rw [X.exp_two_mul, inv_pow]
   simp only [f1, f2] at h1 h2 h3 ⊢
   have H := ((hW.const_mul b).const_add a).fun_mul
-    (G.three_logs sw h1 h2 h3 (one_pow 2) w1 (by rw [hr]; ring) (mul_ne_zero c0 d0)) |>.mul_const e⁻¹
+    (G.hasDerivAt_three_logarithms sw h1 h2 h3 (one_pow 2) w1 (by rw [hr]; ring) (mul_ne_zero c0 d0)) |>.mul_const e⁻¹
   have e1 : 1 + -1 * c * t = 1 + -(c * t) := by ring
   obtain ⟨k1, k2⟩ := X.ratio _ h.minus h.plus
   have p0 := h.prod_ne
@@ -174,14 +174,14 @@ theorem LogOn.arcsech_logs [CharZero 𝕜] {g : 𝕜 → 𝕜} {S : 𝕜 → Pro
   ring
 
 /-- The derivative of `(a + b arcsinh(1/(c x))) Λ/e` for the three logarithms `Λ`, and the values in the integrals. -/
-theorem LogOn.arccsch_logs [CharZero 𝕜] {g : 𝕜 → 𝕜} {S : 𝕜 → Prop} (G : LogOn g S) (ic : InvCalc I)
-    (X : ExpInverse I) (A : FunCalc I) {a b c d e r t : 𝕜}
+theorem IsLogarithmOn.hasDerivAt_linear_arccsch_mul_three_logarithms [CharZero 𝕜] {g : 𝕜 → 𝕜} {S : 𝕜 → Prop} (G : IsLogarithmOn g S) (ic : InverseFunctionDerivativeLaws I)
+    (X : ExponentialOfInverseHyperbolicLaws I) (A : TrigAndExpLaws I) {a b c d e r t : 𝕜}
     (u0 : c * t ≠ 0) (hf : I.fnDefined .arcsinh (c * t)⁻¹) (hy : d + e * t ≠ 0) (d0 : d ≠ 0) (e0 : e ≠ 0)
     (hr : r ^ 2 = c ^ 2 * d ^ 2 + e ^ 2)
     (h1 : S (1 + -1 * (e + -1 * r) * I.exp (I.fn .arcsinh (c * t)⁻¹) * (c * d)⁻¹))
     (h2 : S (1 + -1 * (e + r) * I.exp (I.fn .arcsinh (c * t)⁻¹) * (c * d)⁻¹))
     (h3 : S (1 + -1 * I.exp (2 * I.fn .arcsinh (c * t)⁻¹))) :
-    RootOK I (1 + 1 * (c ^ 2 * t ^ 2)⁻¹) ∧ t ^ 2 * I.root (1 + 1 * (c ^ 2 * t ^ 2)⁻¹) 2 ≠ 0 ∧
+    SquareRootDefinedAndNonzero I (1 + 1 * (c ^ 2 * t ^ 2)⁻¹) ∧ t ^ 2 * I.root (1 + 1 * (c ^ 2 * t ^ 2)⁻¹) 2 ≠ 0 ∧
       HasDerivAt (fun v => (a + b * I.fn .arcsinh (c * v)⁻¹) *
         (g (1 + -1 * (e + -1 * r) * I.exp (I.fn .arcsinh (c * v)⁻¹) * (c * d)⁻¹) +
           g (1 + -1 * (e + r) * I.exp (I.fn .arcsinh (c * v)⁻¹) * (c * d)⁻¹) +
@@ -193,11 +193,11 @@ theorem LogOn.arccsch_logs [CharZero 𝕜] {g : 𝕜 → 𝕜} {S : 𝕜 → Pro
               -1 * g (1 + -1 * I.exp (2 * I.fn .arcsinh (c * t)⁻¹))))) t := by
   have c0 := left_ne_zero_of_mul u0
   have t0 := right_ne_zero_of_mul u0
-  obtain ⟨hk, hW, sw, w1, w2⟩ := ic.exp_arccsch X A u0 hf
-  have r0 := ic.root_ne hk.1 hk.2
-  simp only [X.two] at h3 ⊢
+  obtain ⟨hk, hW, sw, w1, w2⟩ := ic.exp_arccsch_logarithmic_derivative_and_relations X A u0 hf
+  have r0 := ic.root_ne_zero hk.1 hk.2
+  simp only [X.exp_two_mul] at h3 ⊢
   have H := ((hW.const_mul b).const_add a).fun_mul
-    (G.three_logs sw h1 h2 h3 (by ring) w1 (by rw [hr]; ring) (mul_ne_zero c0 d0)) |>.mul_const e⁻¹
+    (G.hasDerivAt_three_logarithms sw h1 h2 h3 (by ring) w1 (by rw [hr]; ring) (mul_ne_zero c0 d0)) |>.mul_const e⁻¹
   have e1 : 1 + 1 * (c ^ 2 * t ^ 2)⁻¹ = 1 + (c * t)⁻¹ ^ 2 := by rw [inv_pow, mul_pow]; ring
   rw [e1]
   refine ⟨hk, mul_ne_zero (pow_ne_zero 2 t0) r0, H.congr_deriv ?_⟩
@@ -215,7 +215,7 @@ theorem LogOn.arccsch_logs [CharZero 𝕜] {g : 𝕜 → 𝕜} {S : 𝕜 → Pro
   ring
 
 /-- The arguments of the three logarithms are not 0. -/
-theorem three_logs_ne [CharZero 𝕜] {w c d e R z σ : 𝕜} (w0 : w ≠ 0) (hσ : σ ^ 2 = 1) (hz : 1 + σ * w ^ 2 = 2 * σ * z * w)
+theorem three_logarithm_arguments_ne_zero [CharZero 𝕜] {w c d e R z σ : 𝕜} (w0 : w ≠ 0) (hσ : σ ^ 2 = 1) (hz : 1 + σ * w ^ 2 = 2 * σ * z * w)
     (hR : R ^ 2 = e ^ 2 + -σ * (c * d) ^ 2) (hcd : c * d ≠ 0) (z0 : z ≠ 0) (z1 : e + c * d * z ≠ 0) :
     1 + σ * (e + -1 * R) * w * (c * d)⁻¹ ≠ 0 ∧ 1 + σ * (e + R) * w * (c * d)⁻¹ ≠ 0 ∧ 1 + σ * w ^ 2 ≠ 0 := by
   have s0 : σ ≠ 0 := fun h => by simp [h] at hσ
@@ -227,18 +227,18 @@ theorem three_logs_ne [CharZero 𝕜] {w c d e R z σ : 𝕜} (w0 : w ≠ 0) (h�
   exact ⟨left_ne_zero_of_mul h, right_ne_zero_of_mul h, hz ▸ mul_ne_zero (mul_ne_zero (mul_ne_zero two_ne_zero s0) z0) w0⟩
 
 /-- `e - R` and `e + R` are not 0. -/
-theorem root_shift_ne {k e R s : 𝕜} (hk : k ≠ 0) (hs : s ≠ 0) (hR : R ^ 2 = e ^ 2 + s * k ^ 2) : e + -1 * R ≠ 0 ∧ e + R ≠ 0 := by
+theorem sub_root_ne_zero_and_add_root_ne_zero {k e R s : 𝕜} (hk : k ≠ 0) (hs : s ≠ 0) (hR : R ^ 2 = e ^ 2 + s * k ^ 2) : e + -1 * R ≠ 0 ∧ e + R ≠ 0 := by
   have h : (e + -1 * R) * (e + R) ≠ 0 := by
     rw [show (e + -1 * R) * (e + R) = -(s * k ^ 2) by linear_combination -hR]
     exact neg_ne_zero.2 (mul_ne_zero hs (pow_ne_zero 2 hk))
   exact ⟨left_ne_zero_of_mul h, right_ne_zero_of_mul h⟩
 
 /-- `1 + y w` and `1 + σ w²` vary with `w`. -/
-theorem SlopeAt.varies_affine {w : 𝕜 → 𝕜} {l t y : 𝕜} (hw : SlopeAt w l t) (l0 : l ≠ 0) (y0 : y ≠ 0) :
+theorem HasLogarithmicDerivativeAt.exists_hasDerivAt_one_add_const_mul_ne_zero {w : 𝕜 → 𝕜} {l t y : 𝕜} (hw : HasLogarithmicDerivativeAt w l t) (l0 : l ≠ 0) (y0 : y ≠ 0) :
     ∃ f', HasDerivAt (fun v => 1 + y * w v) f' t ∧ f' ≠ 0 :=
   ⟨_, (hw.2.const_mul y).const_add 1, mul_ne_zero y0 (mul_ne_zero hw.1 l0)⟩
 
-theorem SlopeAt.varies_square [CharZero 𝕜] {w : 𝕜 → 𝕜} {l t σ : 𝕜} (hw : SlopeAt w l t) (l0 : l ≠ 0) (s0 : σ ≠ 0) :
+theorem HasLogarithmicDerivativeAt.exists_hasDerivAt_one_add_const_mul_sq_ne_zero [CharZero 𝕜] {w : 𝕜 → 𝕜} {l t σ : 𝕜} (hw : HasLogarithmicDerivativeAt w l t) (l0 : l ≠ 0) (s0 : σ ≠ 0) :
     ∃ f', HasDerivAt (fun v => 1 + σ * w v ^ 2) f' t ∧ f' ≠ 0 :=
   ⟨_, ((hw.2.fun_pow 2).const_mul σ).const_add 1, by
     have := hw.1

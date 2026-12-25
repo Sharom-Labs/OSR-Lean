@@ -30,45 +30,45 @@ open Filter Topology
 
 variable {𝕜 : Type} [RCLike 𝕜]
 
-def agreeMeaning : Meaning 𝕜 :=
+def agreeMeaning : HeadMeaning 𝕜 :=
   .predicate fun fs _ => match fs with
     | [f, g] => ∀ v, f.dom v → g.dom v → f.val v = g.val v
     | _ => False
 
-def agree : HeadSem :=
+def agree : HeadSemantics :=
   { sym := ⟨"osr1", "agree"⟩, real := some agreeMeaning, complex := some agreeMeaning }
 
-def apartMeaning : Meaning 𝕜 :=
+def nowhereEqualMeaning : HeadMeaning 𝕜 :=
   .predicate fun fs _ => match fs with
     | [f, g] => ∀ v, f.dom v → g.dom v → f.val v ≠ g.val v
     | _ => False
 
-def apart : HeadSem :=
-  { sym := ⟨"osr1", "apart"⟩, real := some apartMeaning, complex := some apartMeaning }
+def nowhereEqual : HeadSemantics :=
+  { sym := ⟨"osr1", "apart"⟩, real := some nowhereEqualMeaning, complex := some nowhereEqualMeaning }
 
-def aboveMeaning : Meaning 𝕜 :=
+def differByPositiveRealMeaning : HeadMeaning 𝕜 :=
   .predicate fun fs _ => match fs with
     | [f, g] => ∀ v, f.dom v → g.dom v → ∃ r : ℝ, 0 < r ∧ f.val v = g.val v + (r : 𝕜)
     | _ => False
 
-noncomputable def above : HeadSem :=
-  { sym := ⟨"osr1", "above"⟩, real := some aboveMeaning, complex := some aboveMeaning }
+noncomputable def differByPositiveReal : HeadSemantics :=
+  { sym := ⟨"osr1", "above"⟩, real := some differByPositiveRealMeaning, complex := some differByPositiveRealMeaning }
 
-def differentiableMeaning : Meaning 𝕜 :=
+def isDifferentiableWhereDefinedMeaning : HeadMeaning 𝕜 :=
   .predicate fun fs _ => match fs with
     | [u] => ∀ v, (∀ᶠ w in 𝓝 v, u.dom w) → DifferentiableAt 𝕜 u.val v
     | _ => False
 
-noncomputable def differentiable : HeadSem :=
-  { sym := ⟨"osr1", "differentiable"⟩, real := some differentiableMeaning,
-    complex := some differentiableMeaning }
+noncomputable def differentiable : HeadSemantics :=
+  { sym := ⟨"osr1", "differentiable"⟩, real := some isDifferentiableWhereDefinedMeaning,
+    complex := some isDifferentiableWhereDefinedMeaning }
 
-def piecewiseLinearMeaning : Meaning 𝕜 :=
+def piecewiseLinearMeaning : HeadMeaning 𝕜 :=
   .predicate fun fs _ => match fs with
     | [u] => ∃ c : 𝕜, c ≠ 0 ∧ ∀ v, (∀ᶠ w in 𝓝 v, u.dom w) → HasDerivAt u.val c v
     | _ => False
 
-noncomputable def piecewiseLinear : HeadSem :=
+noncomputable def piecewiseLinear : HeadSemantics :=
   { sym := ⟨"osr1", "piecewiseLinear"⟩, real := some piecewiseLinearMeaning,
     complex := some piecewiseLinearMeaning }
 

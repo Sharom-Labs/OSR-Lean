@@ -7,7 +7,7 @@ public import OSR.HeadSemantics
 /-!
 # Real powers of powers with arbitrary bases
 
-`RealPow u p` is the meaning of "`u ^ p` is defined" over ℝ in the extension.  The lemmas compute
+`RealPowerIsDefined u p` is the meaning of "`u ^ p` is defined" over ℝ in the extension.  The lemmas compute
 `(a u ^ p) ^ q` and `(v ^ m w ^ n) ^ q` where the signs of `u`, `v` and `w` are not known: an even
 power hides the sign of its base, so the exponents of the result must be even as well.
 -/
@@ -17,105 +17,105 @@ namespace OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower
 
 /-- `u ^ p` is defined: the base is positive, or it is not zero and the exponent is an integer. -/
-def RealPow (u p : ℝ) : Prop := 0 < u ∨ (u ≠ 0 ∧ ∃ k : ℤ, p = k)
+def RealPowerIsDefined (u p : ℝ) : Prop := 0 < u ∨ (u ≠ 0 ∧ ∃ k : ℤ, p = k)
 
-namespace RealPow
+namespace RealPowerIsDefined
 
 variable {u v w a p q m n : ℝ}
 
-theorem ne_zero (h : RealPow u p) : u ≠ 0 := h.elim (fun h => h.ne') fun h => h.1
+theorem ne_zero (h : RealPowerIsDefined u p) : u ≠ 0 := h.elim (fun h => h.ne') fun h => h.1
 
-theorem of_neg (h : RealPow u p) (hu : ¬ 0 < u) : ∃ k : ℤ, p = k := (h.resolve_left hu).2
+theorem exists_int_of_not_pos (h : RealPowerIsDefined u p) (hu : ¬ 0 < u) : ∃ k : ℤ, p = k := (h.resolve_left hu).2
 
-theorem pos (h : RealPow u p) (hp : ¬ ∃ k : ℤ, p = k) : 0 < u := h.resolve_right fun h => hp h.2
+theorem pos (h : RealPowerIsDefined u p) (hp : ¬ ∃ k : ℤ, p = k) : 0 < u := h.resolve_right fun h => hp h.2
 
-theorem pow_ne (h : RealPow u p) : u ^ p ≠ 0 := by
+theorem pow_ne (h : RealPowerIsDefined u p) : u ^ p ≠ 0 := by
   rcases h with h | ⟨h, k, rfl⟩
   · exact (Real.rpow_pos_of_pos h p).ne'
   · rw [Real.rpow_intCast]
     exact zpow_ne_zero k h
 
-theorem add (h : RealPow u p) (h' : RealPow u q) : u ^ (p + q) = u ^ p * u ^ q := by
+theorem add (h : RealPowerIsDefined u p) (h' : RealPowerIsDefined u q) : u ^ (p + q) = u ^ p * u ^ q := by
   by_cases hu : 0 < u
   · exact Real.rpow_add hu p q
-  obtain ⟨i, rfl⟩ := h.of_neg hu
-  obtain ⟨j, rfl⟩ := h'.of_neg hu
+  obtain ⟨i, rfl⟩ := h.exists_int_of_not_pos hu
+  obtain ⟨j, rfl⟩ := h'.exists_int_of_not_pos hu
   rw [show (i : ℝ) + j = ((i + j : ℤ) : ℝ) by push_cast; ring, Real.rpow_intCast,
     Real.rpow_intCast, Real.rpow_intCast, zpow_add₀ h.ne_zero]
 
 /-- The integer power of a power. -/
-theorem zpow (h : RealPow u p) (k : ℤ) : (u ^ p) ^ (k : ℝ) = u ^ (p * k) := by
+theorem zpow (h : RealPowerIsDefined u p) (k : ℤ) : (u ^ p) ^ (k : ℝ) = u ^ (p * k) := by
   by_cases hu : 0 < u
   · exact (Real.rpow_mul hu.le p k).symm
-  obtain ⟨i, rfl⟩ := h.of_neg hu
+  obtain ⟨i, rfl⟩ := h.exists_int_of_not_pos hu
   rw [show (i : ℝ) * k = ((i * k : ℤ) : ℝ) by push_cast; ring, Real.rpow_intCast,
     Real.rpow_intCast, Real.rpow_intCast, zpow_mul]
 
-theorem zpow_def (h : RealPow u p) (k : ℤ) : RealPow u (p * k) :=
+theorem mul_int (h : RealPowerIsDefined u p) (k : ℤ) : RealPowerIsDefined u (p * k) :=
   h.imp id fun h => ⟨h.1, h.2.elim fun i e => ⟨i * k, by rw [e]; push_cast; ring⟩⟩
 
 /-- A negative base to an integer power. -/
-theorem neg_int (hu : u < 0) (k : ℤ) : u ^ (k : ℝ) = (-1) ^ k * (-u) ^ (k : ℝ) := by
+theorem rpow_int_of_neg_base (hu : u < 0) (k : ℤ) : u ^ (k : ℝ) = (-1) ^ k * (-u) ^ (k : ℝ) := by
   rw [Real.rpow_intCast, Real.rpow_intCast, ← mul_zpow]
   congr 1
   ring
 
-theorem neg_even (hu : u < 0) {k : ℤ} (hk : Even k) : u ^ (k : ℝ) = (-u) ^ (k : ℝ) := by
-  rw [neg_int hu, hk.neg_one_zpow, one_mul]
+theorem rpow_even_of_neg_base (hu : u < 0) {k : ℤ} (hk : Even k) : u ^ (k : ℝ) = (-u) ^ (k : ℝ) := by
+  rw [rpow_int_of_neg_base hu, hk.neg_one_zpow, one_mul]
 
-theorem neg_odd (hu : u < 0) {k : ℤ} (hk : Odd k) : u ^ (k : ℝ) = -(-u) ^ (k : ℝ) := by
-  rw [neg_int hu, hk.neg_one_zpow, neg_one_mul]
+theorem rpow_odd_of_neg_base (hu : u < 0) {k : ℤ} (hk : Odd k) : u ^ (k : ℝ) = -(-u) ^ (k : ℝ) := by
+  rw [rpow_int_of_neg_base hu, hk.neg_one_zpow, neg_one_mul]
 
 /-- The power `q` of a positive power `v ^ m`. -/
-theorem pos_pow (h : RealPow v m) (hV : 0 < v ^ m)
+theorem rpow_rpow_of_rpow_pos (h : RealPowerIsDefined v m) (hV : 0 < v ^ m)
     (he : ∀ j : ℤ, m = j → Even j → ∃ i : ℤ, m * q = i ∧ Even i) :
-    RealPow v (m * q) ∧ (v ^ m) ^ q = v ^ (m * q) := by
+    RealPowerIsDefined v (m * q) ∧ (v ^ m) ^ q = v ^ (m * q) := by
   by_cases hv : 0 < v
   · exact ⟨.inl hv, (Real.rpow_mul hv.le m q).symm⟩
-  obtain ⟨j, rfl⟩ := h.of_neg hv
+  obtain ⟨j, rfl⟩ := h.exists_int_of_not_pos hv
   have hv' : v < 0 := lt_of_le_of_ne (not_lt.1 hv) h.ne_zero
   have hj : Even j := by
     by_contra hj
-    rw [neg_odd hv' (Int.not_even_iff_odd.1 hj)] at hV
+    rw [rpow_odd_of_neg_base hv' (Int.not_even_iff_odd.1 hj)] at hV
     linarith [Real.rpow_pos_of_pos (neg_pos.2 hv') (j : ℝ)]
   obtain ⟨i, hi, hi'⟩ := he j rfl hj
   refine ⟨.inr ⟨h.ne_zero, i, hi⟩, ?_⟩
-  rw [neg_even hv' hj, ← Real.rpow_mul (neg_pos.2 hv').le, hi, neg_even hv' hi']
+  rw [rpow_even_of_neg_base hv' hj, ← Real.rpow_mul (neg_pos.2 hv').le, hi, rpow_even_of_neg_base hv' hi']
 
 /-- The sign of `v` and the parity of `m` from `v ^ m < 0`. -/
-theorem neg_pow (h : RealPow v m) (hV : v ^ m < 0) : v < 0 ∧ ∃ j : ℤ, m = j ∧ Odd j := by
+theorem neg_and_odd_of_rpow_neg (h : RealPowerIsDefined v m) (hV : v ^ m < 0) : v < 0 ∧ ∃ j : ℤ, m = j ∧ Odd j := by
   by_cases hv : 0 < v
   · exact absurd hV (Real.rpow_pos_of_pos hv m).not_gt
-  obtain ⟨j, rfl⟩ := h.of_neg hv
+  obtain ⟨j, rfl⟩ := h.exists_int_of_not_pos hv
   have hv' : v < 0 := lt_of_le_of_ne (not_lt.1 hv) h.ne_zero
   refine ⟨hv', j, rfl, Int.not_even_iff_odd.1 fun hj => ?_⟩
-  rw [neg_even hv' hj] at hV
+  rw [rpow_even_of_neg_base hv' hj] at hV
   exact absurd hV (Real.rpow_pos_of_pos (neg_pos.2 hv') _).not_gt
 
 /-- **The power of a product of two powers**, `(v ^ m w ^ n) ^ q = v ^ (m q) w ^ (n q)`, for bases of
 any sign: where an even exponent hides the sign of a base, its exponent in the result must be even,
 and if both exponents are odd, those in the result must be integers. -/
-theorem prod_pow (h₁ : RealPow v m) (h₂ : RealPow w n) (h : RealPow (v ^ m * w ^ n) q)
+theorem product_pow (h₁ : RealPowerIsDefined v m) (h₂ : RealPowerIsDefined w n) (h : RealPowerIsDefined (v ^ m * w ^ n) q)
     (hm : (∃ k : ℤ, q = k) ∨ ∀ j : ℤ, m = j → Even j → ∃ i : ℤ, m * q = i ∧ Even i)
     (hn : (∃ k : ℤ, q = k) ∨ ∀ j : ℤ, n = j → Even j → ∃ i : ℤ, n * q = i ∧ Even i)
     (ho : (∃ k : ℤ, q = k) ∨ ∀ i j : ℤ, m = i → n = j → Odd i → Odd j →
       (∃ s : ℤ, m * q = s) ∧ ∃ t : ℤ, n * q = t) :
-    RealPow v (m * q) ∧ RealPow w (n * q) ∧
+    RealPowerIsDefined v (m * q) ∧ RealPowerIsDefined w (n * q) ∧
       (v ^ m * w ^ n) ^ q = v ^ (m * q) * w ^ (n * q) := by
   by_cases hq : ∃ k : ℤ, q = k
   · obtain ⟨k, rfl⟩ := hq
-    refine ⟨h₁.zpow_def k, h₂.zpow_def k, ?_⟩
+    refine ⟨h₁.mul_int k, h₂.mul_int k, ?_⟩
     rw [← h₁.zpow, ← h₂.zpow, Real.rpow_intCast, Real.rpow_intCast, Real.rpow_intCast, mul_zpow]
   replace hm := hm.resolve_left hq
   replace hn := hn.resolve_left hq
   replace ho := ho.resolve_left hq
   have hp := h.pos hq
   rcases pos_and_pos_or_neg_and_neg_of_mul_pos hp with ⟨hV, hW⟩ | ⟨hV, hW⟩
-  · obtain ⟨d₁, e₁⟩ := h₁.pos_pow hV hm
-    obtain ⟨d₂, e₂⟩ := h₂.pos_pow hW hn
+  · obtain ⟨d₁, e₁⟩ := h₁.rpow_rpow_of_rpow_pos hV hm
+    obtain ⟨d₂, e₂⟩ := h₂.rpow_rpow_of_rpow_pos hW hn
     exact ⟨d₁, d₂, by rw [Real.mul_rpow hV.le hW.le, e₁, e₂]⟩
-  · obtain ⟨hv, i, rfl, hi⟩ := h₁.neg_pow hV
-    obtain ⟨hw, j, rfl, hj⟩ := h₂.neg_pow hW
+  · obtain ⟨hv, i, rfl, hi⟩ := h₁.neg_and_odd_of_rpow_neg hV
+    obtain ⟨hw, j, rfl, hj⟩ := h₂.neg_and_odd_of_rpow_neg hW
     obtain ⟨⟨s, hs⟩, t, ht⟩ := ho i j rfl rfl hi hj
     refine ⟨.inr ⟨hv.ne, s, hs⟩, .inr ⟨hw.ne, t, ht⟩, ?_⟩
     have hst : j * s = i * t := by
@@ -132,14 +132,14 @@ theorem prod_pow (h₁ : RealPow v m) (h₂ : RealPow w n) (h : RealPow (v ^ m *
     have a₂ := (Real.rpow_pos_of_pos (neg_pos.2 hw) (j : ℝ)).le
     have e : ((-1 : ℝ)) ^ s * (-1) ^ t = 1 := by
       rw [← zpow_add₀ (by norm_num), hE.neg_one_zpow]
-    rw [neg_odd hv hi, neg_odd hw hj, neg_mul_neg, Real.mul_rpow a₁ a₂,
-      ← Real.rpow_mul (neg_pos.2 hv).le, ← Real.rpow_mul (neg_pos.2 hw).le, hs, ht, neg_int hv,
-      neg_int hw]
+    rw [rpow_odd_of_neg_base hv hi, rpow_odd_of_neg_base hw hj, neg_mul_neg, Real.mul_rpow a₁ a₂,
+      ← Real.rpow_mul (neg_pos.2 hv).le, ← Real.rpow_mul (neg_pos.2 hw).le, hs, ht, rpow_int_of_neg_base hv,
+      rpow_int_of_neg_base hw]
     linear_combination -((-v) ^ (s : ℝ) * (-w) ^ (t : ℝ)) * e
 
 /-- `(a v) ^ p` for `a > 0` or an integer `p`. -/
-theorem const_mul (h : RealPow (a * v) p) (ha : (∃ k : ℤ, p = k) ∨ 0 < a) :
-    RealPow v p ∧ (a * v) ^ p = a ^ p * v ^ p := by
+theorem const_mul (h : RealPowerIsDefined (a * v) p) (ha : (∃ k : ℤ, p = k) ∨ 0 < a) :
+    RealPowerIsDefined v p ∧ (a * v) ^ p = a ^ p * v ^ p := by
   have h₀ := mul_ne_zero_iff.1 h.ne_zero
   by_cases hp : ∃ k : ℤ, p = k
   · obtain ⟨k, rfl⟩ := hp
@@ -156,30 +156,30 @@ noncomputable def nestedFactor (a p q : ℝ) : ℝ :=
 
 /-- **The power of a multiple of a power**, `(a v ^ p) ^ q = g v ^ (p q)` with a factor `g` that does
 not depend on `v`, for a base `v` of any sign. -/
-theorem nested (h : RealPow v p) (hV : RealPow (a * v ^ p) q)
+theorem nested (h : RealPowerIsDefined v p) (hV : RealPowerIsDefined (a * v ^ p) q)
     (hp : (∃ k : ℤ, q = k) ∨ ∀ j : ℤ, p = j → Even j → ∃ i : ℤ, p * q = i ∧ Even i)
     (ha : (∃ k : ℤ, q = k) ∨ 0 < a ∨ ∀ j : ℤ, p = j → ∃ i : ℤ, p * q = i) :
-    RealPow v (p * q) ∧ (a * v ^ p) ^ q = nestedFactor a p q * v ^ (p * q) := by
+    RealPowerIsDefined v (p * q) ∧ (a * v ^ p) ^ q = nestedFactor a p q * v ^ (p * q) := by
   by_cases hq : ∃ k : ℤ, q = k
   · rw [nestedFactor, ite_eq_left (.inr hq)]
     obtain ⟨k, rfl⟩ := hq
-    refine ⟨h.zpow_def k, ?_⟩
+    refine ⟨h.mul_int k, ?_⟩
     rw [← h.zpow, Real.rpow_intCast, Real.rpow_intCast, Real.rpow_intCast, mul_zpow]
   replace hp := hp.resolve_left hq
   replace ha := ha.resolve_left hq
   rcases pos_and_pos_or_neg_and_neg_of_mul_pos (hV.pos hq) with ⟨h₁, h₂⟩ | ⟨h₁, h₂⟩
-  · obtain ⟨d, e⟩ := h.pos_pow h₂ hp
+  · obtain ⟨d, e⟩ := h.rpow_rpow_of_rpow_pos h₂ hp
     rw [nestedFactor, ite_eq_left (.inl h₁)]
     exact ⟨d, by rw [Real.mul_rpow h₁.le h₂.le, e]⟩
-  · obtain ⟨hv, j, rfl, hj⟩ := h.neg_pow h₂
+  · obtain ⟨hv, j, rfl, hj⟩ := h.neg_and_odd_of_rpow_neg h₂
     obtain ⟨s, hs⟩ := ha.resolve_left h₁.not_gt j rfl
     refine ⟨.inr ⟨hv.ne, s, hs⟩, ?_⟩
     have h₃ := (Real.rpow_pos_of_pos (neg_pos.2 hv) (j : ℝ)).le
     have e : ((-1 : ℝ)) ^ s * (-1) ^ s = 1 := by
       rw [← mul_zpow]
       norm_num
-    rw [nestedFactor, ite_eq_right (not_or.2 ⟨h₁.not_gt, hq⟩), neg_odd hv hj, mul_neg, ← neg_mul,
-      Real.mul_rpow (neg_pos.2 h₁).le h₃, ← Real.rpow_mul (neg_pos.2 hv).le, hs, neg_int hv,
+    rw [nestedFactor, ite_eq_right (not_or.2 ⟨h₁.not_gt, hq⟩), rpow_odd_of_neg_base hv hj, mul_neg, ← neg_mul,
+      Real.mul_rpow (neg_pos.2 h₁).le h₃, ← Real.rpow_mul (neg_pos.2 hv).le, hs, rpow_int_of_neg_base hv,
       Real.rpow_intCast (-1)]
     linear_combination -((-a) ^ q * (-v) ^ (s : ℝ)) * e
 
@@ -189,14 +189,14 @@ Each lemma gives, for an integer `k`, what a rule `C(x) ∫ H dx` needs where it
 the powers of the result are defined, the factor `C` is a constant that does not depend on the bases
 of unknown sign, and `C H` is the integrand. -/
 
-theorem sub_int (h : RealPow u p) (k : ℤ) : RealPow u (p + -1 * k) :=
+theorem sub_int (h : RealPowerIsDefined u p) (k : ℤ) : RealPowerIsDefined u (p + -1 * k) :=
   h.imp id fun h => ⟨h.1, h.2.elim fun i e => ⟨i - k, by rw [e]; push_cast; ring⟩⟩
 
-theorem int_pow (hu : u ≠ 0) (k : ℤ) : RealPow u k := .inr ⟨hu, k, rfl⟩
+theorem of_int_exponent (hu : u ≠ 0) (k : ℤ) : RealPowerIsDefined u k := .inr ⟨hu, k, rfl⟩
 
 /-- `u ^ p = u ^ (p - k) u ^ k`. -/
-theorem split (h : RealPow u p) (k : ℤ) : u ^ p = u ^ (p + -1 * k) * u ^ (k : ℝ) := by
-  rw [← (h.sub_int k).add (int_pow h.ne_zero k)]
+theorem split (h : RealPowerIsDefined u p) (k : ℤ) : u ^ p = u ^ (p + -1 * k) * u ^ (k : ℝ) := by
+  rw [← (h.sub_int k).add (of_int_exponent h.ne_zero k)]
   congr 1
   ring
 
@@ -204,8 +204,8 @@ theorem int_sub_int (k : ℤ) (h : ∃ i : ℤ, p = i) : ∃ i : ℤ, p + -1 * k
   h.elim fun i e => ⟨i - k, by rw [e]; push_cast; ring⟩
 
 /-- `(a v) ^ p` with the factor `a ^ k (a v) ^ (p - k) / v ^ (p - k)`. -/
-theorem const_rule (k : ℤ) (h : RealPow (a * v) p) (ha : (∃ i : ℤ, p = i) ∨ 0 < a) :
-    a ≠ 0 ∧ RealPow v p ∧ RealPow v (p + -1 * k) ∧
+theorem const_rule (k : ℤ) (h : RealPowerIsDefined (a * v) p) (ha : (∃ i : ℤ, p = i) ∨ 0 < a) :
+    a ≠ 0 ∧ RealPowerIsDefined v p ∧ RealPowerIsDefined v (p + -1 * k) ∧
       a ^ (k : ℝ) * (a * v) ^ (p + -1 * k) * (v ^ (p + -1 * k))⁻¹ =
         a ^ (k : ℝ) * a ^ (p + -1 * k) ∧
       a ^ (k : ℝ) * (a * v) ^ (p + -1 * k) * (v ^ (p + -1 * k))⁻¹ * v ^ p = (a * v) ^ p := by
@@ -221,11 +221,11 @@ theorem const_rule (k : ℤ) (h : RealPow (a * v) p) (ha : (∃ i : ℤ, p = i) 
   ring
 
 /-- `(a v ^ p) ^ n` with the factor `a ^ k (a v ^ p) ^ (n - k) / v ^ (p (n - k))`. -/
-theorem nested_rule (k : ℤ) (h : RealPow v p) (hV : RealPow (a * v ^ p) n)
+theorem nested_rule (k : ℤ) (h : RealPowerIsDefined v p) (hV : RealPowerIsDefined (a * v ^ p) n)
     (h₁ : (∃ i : ℤ, n = i) ∨ (∃ i : ℤ, n * p * 2⁻¹ = i) ∨ (¬ ∃ i : ℤ, p = i) ∨
       ∃ i : ℤ, (p + 1) * 2⁻¹ = i)
     (h₂ : (∃ i : ℤ, n = i) ∨ (∃ i : ℤ, n * p = i) ∨ (¬ ∃ i : ℤ, p = i) ∨ 0 < a) :
-    a ≠ 0 ∧ RealPow v (n * p) ∧ RealPow v (p * (n + -1 * k)) ∧
+    a ≠ 0 ∧ RealPowerIsDefined v (n * p) ∧ RealPowerIsDefined v (p * (n + -1 * k)) ∧
       a ^ (k : ℝ) * (a * v ^ p) ^ (n + -1 * k) * (v ^ (p * (n + -1 * k)))⁻¹ =
         a ^ (k : ℝ) * nestedFactor a p (n + -1 * k) ∧
       a ^ (k : ℝ) * (a * v ^ p) ^ (n + -1 * k) * (v ^ (p * (n + -1 * k)))⁻¹ * v ^ (n * p) =
@@ -257,11 +257,11 @@ theorem nested_rule (k : ℤ) (h : RealPow v p) (hV : RealPow (a * v ^ p) n)
     · exact .inr (.inl h)
   have h₀ := mul_ne_zero_iff.1 hV.ne_zero
   obtain ⟨d, e⟩ := h.nested (hV.sub_int k) c₁ c₂
-  have hk := h.zpow_def k
+  have hk := h.mul_int k
   have hd := d.pow_ne
   have ep : n * p = p * (n + -1 * k) + p * k := by ring
   have es : v ^ (n * p) = v ^ (p * (n + -1 * k)) * v ^ (p * k) := by rw [ep, d.add hk]
-  have dn : RealPow v (n * p) := by
+  have dn : RealPowerIsDefined v (n * p) := by
     rcases d with d | ⟨d, i, hi⟩
     · exact .inl d
     rcases hk with hk | ⟨-, j, hj⟩
@@ -277,15 +277,15 @@ theorem nested_rule (k : ℤ) (h : RealPow v p) (hV : RealPow (a * v ^ p) n)
 
 /-- `(v ^ m w ^ n) ^ p` with the factor `(v ^ m w ^ n) ^ (p - k) / (v ^ (m (p - k)) w ^ (n (p - k)))`,
 which is `1`. -/
-theorem prod_rule (k : ℤ) (h₁ : RealPow v m) (h₂ : RealPow w n) (h : RealPow (v ^ m * w ^ n) p)
+theorem product_rule (k : ℤ) (h₁ : RealPowerIsDefined v m) (h₂ : RealPowerIsDefined w n) (h : RealPowerIsDefined (v ^ m * w ^ n) p)
     (hm : (∃ i : ℤ, p = i) ∨ (¬ ∃ i : ℤ, m * 2⁻¹ = i) ∨ ∃ i : ℤ, m * p * 2⁻¹ = i)
     (hn : (∃ i : ℤ, p = i) ∨ (¬ ∃ i : ℤ, n * 2⁻¹ = i) ∨ ∃ i : ℤ, n * p * 2⁻¹ = i)
     (o₁ : (∃ i : ℤ, p = i) ∨ (¬ ∃ i : ℤ, (m + 1) * 2⁻¹ = i) ∨ (¬ ∃ i : ℤ, (n + 1) * 2⁻¹ = i) ∨
       ∃ i : ℤ, m * p = i)
     (o₂ : (∃ i : ℤ, p = i) ∨ (¬ ∃ i : ℤ, (m + 1) * 2⁻¹ = i) ∨ (¬ ∃ i : ℤ, (n + 1) * 2⁻¹ = i) ∨
       ∃ i : ℤ, n * p = i) :
-    (RealPow v (m * p) ∧ RealPow w (n * p)) ∧
-      (RealPow v (m * (p + -1 * k)) ∧ RealPow w (n * (p + -1 * k))) ∧
+    (RealPowerIsDefined v (m * p) ∧ RealPowerIsDefined w (n * p)) ∧
+      (RealPowerIsDefined v (m * (p + -1 * k)) ∧ RealPowerIsDefined w (n * (p + -1 * k))) ∧
       (v ^ m * w ^ n) ^ (p + -1 * k) *
         (v ^ (m * (p + -1 * k)) * w ^ (n * (p + -1 * k)))⁻¹ = 1 ∧
       v ^ (m * p) * w ^ (n * p) = (v ^ m * w ^ n) ^ p := by
@@ -323,10 +323,10 @@ theorem prod_rule (k : ℤ) (h₁ : RealPow v m) (h₂ : RealPow w n) (h : RealP
       rw [← ht, ← hj]
       ring
   have z : p + -1 * ((0 : ℤ) : ℝ) = p := by simp
-  have e₀ := h₁.prod_pow h₂ (h.sub_int 0) (E 0 hm) (E 0 hn) (O 0)
+  have e₀ := h₁.product_pow h₂ (h.sub_int 0) (E 0 hm) (E 0 hn) (O 0)
   rw [z] at e₀
   obtain ⟨d₁, d₂, e⟩ := e₀
-  obtain ⟨d₃, d₄, e'⟩ := h₁.prod_pow h₂ (h.sub_int k) (E k hm) (E k hn) (O k)
+  obtain ⟨d₃, d₄, e'⟩ := h₁.product_pow h₂ (h.sub_int k) (E k hm) (E k hn) (O k)
   refine ⟨⟨d₁, d₂⟩, ⟨d₃, d₄⟩, ?_, e.symm⟩
   rw [e', mul_inv_cancel₀ (mul_ne_zero d₃.pow_ne d₄.pow_ne)]
 
@@ -336,25 +336,25 @@ theorem neg_one_even {j : ℤ} (h : p = j) (hj : Even j) : (-1 : ℝ) ^ p = 1 :=
 theorem neg_one_odd {j : ℤ} (h : p = j) (hj : Odd j) : (-1 : ℝ) ^ p = -1 := by
   rw [h, Real.rpow_intCast, hj.neg_one_zpow]
 
-end RealPow
+end RealPowerIsDefined
 
 /-! ### The powers of the interpretation -/
 
-theorem realWith_pow (E : Ext ℝ) (u p : ℝ) : (PowerExt.realWith E).pow u p = u ^ p := rfl
+theorem realWithHeads_pow (E : HeadInterpretation ℝ) (u p : ℝ) : (PowerExtension.realWithHeads E).pow u p = u ^ p := rfl
 
-theorem realWith_powDefined (E : Ext ℝ) (u p : ℝ) :
-    (PowerExt.realWith E).powDefined u p ↔ RealPow u p := Iff.rfl
+theorem pow_defined_iff_real (E : HeadInterpretation ℝ) (u p : ℝ) :
+    (PowerExtension.realWithHeads E).powDefined u p ↔ RealPowerIsDefined u p := Iff.rfl
 
-theorem realWith_lt (E : Ext ℝ) (u v : ℝ) : (Interp.real.withExt E).lt u v ↔ u < v := Iff.rfl
+theorem realWithHeads_lt (E : HeadInterpretation ℝ) (u v : ℝ) : (FieldInterpretation.real.withHeadInterpretation E).lt u v ↔ u < v := Iff.rfl
 
 /-- Real functions that have a value everywhere. -/
-noncomputable def realFns (f : String → ℝ → ℝ) : Ext ℝ :=
-  { Ext.none with fn := fun s xs => f s (xs.headD 0), fnDefined := fun _ _ => True }
+noncomputable def realFunctionsOfHeads (f : String → ℝ → ℝ) : HeadInterpretation ℝ :=
+  { HeadInterpretation.none with fn := fun s xs => f s (xs.headD 0), fnDefined := fun _ _ => True }
 
-theorem realFns_fn (f : String → ℝ → ℝ) (s : String) (x : ℝ) (xs : List ℝ) :
-    (Interp.real.withExt (realFns f)).ext.fn s (x :: xs) = f s x := rfl
+theorem withHeadInterpretation_realFunctionsOfHeads_fn_apply (f : String → ℝ → ℝ) (s : String) (x : ℝ) (xs : List ℝ) :
+    (FieldInterpretation.real.withHeadInterpretation (realFunctionsOfHeads f)).ext.fn s (x :: xs) = f s x := rfl
 
-theorem realFns_fnDefined (f : String → ℝ → ℝ) (s : String) (xs : List ℝ) :
-    (Interp.real.withExt (realFns f)).ext.fnDefined s xs ↔ True := Iff.rfl
+theorem realFunctionsOfHeads_fn_defined (f : String → ℝ → ℝ) (s : String) (xs : List ℝ) :
+    (FieldInterpretation.real.withHeadInterpretation (realFunctionsOfHeads f)).ext.fnDefined s xs ↔ True := Iff.rfl
 
 end OSR.Toolkit

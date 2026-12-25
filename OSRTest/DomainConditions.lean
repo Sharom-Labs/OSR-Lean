@@ -17,10 +17,10 @@ namespace OSRTest.DomainConditions
 open OSR OSR.Heads OSRTest.Readings Filter Topology
 
 /-- `√y`, defined for `y ≥ 0`. -/
-noncomputable def root : PFun ℝ := ⟨fun y => √y, fun y => 0 ≤ y⟩
+noncomputable def root : PartialFunction ℝ := ⟨fun y => √y, fun y => 0 ≤ y⟩
 
 /-- `1 / y`, defined for `y ≠ 0`. -/
-noncomputable def reciprocal : PFun ℝ := ⟨fun y => y⁻¹, fun y => y ≠ 0⟩
+noncomputable def reciprocal : PartialFunction ℝ := ⟨fun y => y⁻¹, fun y => y ≠ 0⟩
 
 theorem defined_near_root_shift : Says definedNearMeaning [root, total fun x => x] := by
   intro t h

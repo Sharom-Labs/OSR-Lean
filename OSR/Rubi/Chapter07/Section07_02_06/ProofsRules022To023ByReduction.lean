@@ -1,0 +1,131 @@
+module
+
+public import OSR.FractionalPower.InverseFunctions
+public import OSR.Rubi.Chapter07.Section07_02_06.StatedRules022To023
+public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.ReductionDerivative
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.ReductionScale
+
+@[expose] public section
+noncomputable section
+
+/-! # Rubi section 7.2.6: proofs (core v2 layout, docs/core-v2.md) -/
+
+namespace OSR.Rubi
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
+
+/-- `rubi07_02_06Rule022ArccoshOfFunctionReduction` where the inner function is differentiable. -/
+def rubi07_02_06Rule022ArccoshOfFunctionReductionDifferentiableFunction : CalculusRule := {rubi07_02_06Rule022ArccoshOfFunctionReduction with
+  id := rubi07_02_06Rule022ArccoshOfFunctionReduction.id ++ "DifferentiableFunction"
+  conditions := rubi07_02_06Rule022ArccoshOfFunctionReduction.conditions ++ [.pred ⟨"osr1", "differentiable"⟩ "x" (.args [(.app1 .arccosh
+      (.fn "u" (.args [(.var "x")])))]) (.args [])]}
+
+noncomputable def rubi07_02_06Rule022ArccoshOfFunctionReductionDifferentiableFunction.heads : List HeadSemantics := [OSR.Heads.derivative,
+    OSR.Heads.differentiable]
+
+theorem rubi07_02_06Rule022ArccoshOfFunctionReductionDifferentiableFunction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (cc : ArccoshDerivativeLaws I) (he : ∀ u,
+    I.fnDefined .arccosh u → -1 + u ≠ 0)
+    (hi : HasDifferentiableInverseOn (I.fn .arccosh) (I.fnDefined .arccosh))
+    (rd : DerivativeHeadHasItsMeaning I) (dd : DifferentiableHeadHasItsMeaning I) :
+    ReductionHoldsForAllExponents I P "x" rubi07_02_06Rule022ArccoshOfFunctionReductionDifferentiableFunction.conditions rubi07_02_06Rule022ArccoshOfFunctionReductionDifferentiableFunction.body
+        rubi07_02_06Rule022ArccoshOfFunctionReductionDifferentiableFunction.result rubi07_02_06Rule022ArccoshOfFunctionReductionDifferentiableFunction.integrals := by
+  refine L.reduction_holds_near_point (derivative% rubi07_02_06Rule022ArccoshOfFunctionReductionDifferentiableFunction) rfl
+      (by decide) fun env hc x hF hN => ?_
+  simp only [rubi07_02_06Rule022ArccoshOfFunctionReductionDifferentiableFunction, rubi07_02_06Rule022ArccoshOfFunctionReduction, List.cons_append, List.nil_append, AllConditionsHold, ConditionHolds,
+      ConditionHoldsWithPowers, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals,
+    Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+        Function.update_self, ite_true,
+    ite_false, true_and, and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or,
+        Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_zero,
+        Int.cast_ofNat, zero_mul, add_zero, IsEmpty.forall_iff, IsDifferentiableTerm,
+    evalWithPowers, evalArgumentsWithPowers, evalBodies, evalBodiesAsFunctions, evalBodiesAsFunctionsWithPowers, eval, evalArguments, Defined, DefinedArguments, DefinedArgumentsWithPowers,
+        DefinedWithPowers,
+    DefinedSomewhere, DefinedSomewhereWithPowers, Expr.varList, List.mem_append, List.mem_cons, List.not_mem_nil,
+        or_false] at hc hF hN ⊢
+  obtain ⟨hu, hf⟩ := hF
+  obtain ⟨k1, k2⟩ := rd.derivative_head_defined_and_eq_at_inner hi hN ((dd _).1 hc.2 x hN)
+  obtain ⟨hr1, hr2, hr3⟩ := cc.root _ hf
+  have h0 := mul_ne_zero (L.root_ne_zero hr1 (he _ hf)) (L.root_ne_zero hr2 hr3)
+  refine ⟨⟨k1, ⟨⟨⟨hu, hr1⟩, hu, hr2⟩, h0⟩⟩, ⟨⟨hu, hf⟩, k2, FunctionHasDerivativeAt.arccosh cc hf (he _ hf) rfl⟩, ?_⟩
+  ring
+
+theorem rubi07_02_06Rule022ArccoshOfFunctionReductionDifferentiableFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_06Rule022ArccoshOfFunctionReductionDifferentiableFunction.heads
+    rubi07_02_06Rule022ArccoshOfFunctionReductionDifferentiableFunction .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi07_02_06Rule022ArccoshOfFunctionReductionDifferentiableFunction.heads, Heads.derivative, Heads.differentiable],
+    fun E hE => rubi07_02_06Rule022ArccoshOfFunctionReductionDifferentiableFunction_holds_of_laws (.complexWithHeads E) (ArccoshDerivativeLaws.complex_with_heads E)
+        (fun u h => fun h0 => Complex.slitPlane_ne_zero h (by linear_combination h0))
+        (.arccosh_complex E)
+      (derivativeHeadHasItsMeaning_complex (by simp [rubi07_02_06Rule022ArccoshOfFunctionReductionDifferentiableFunction.heads]) hE)
+          (differentiableHeadHasItsMeaning_complex (by simp [rubi07_02_06Rule022ArccoshOfFunctionReductionDifferentiableFunction.heads]) hE)⟩
+
+/-- `rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReduction` where the inner function is differentiable. -/
+def rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReductionDifferentiableFunction : CalculusRule := {rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReduction with
+  id := rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReduction.id ++ "DifferentiableFunction"
+  conditions := rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReduction.conditions ++ [.pred ⟨"osr1", "differentiable"⟩ "x" (.args [(.app1 .arccosh
+      (.fn "u" (.args [(.var "x")])))]) (.args [])]}
+
+noncomputable def rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReductionDifferentiableFunction.heads : List HeadSemantics := [OSR.Heads.derivative,
+    OSR.Heads.differentiable]
+
+theorem rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReductionDifferentiableFunction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (cc : ArccoshDerivativeLaws I) (he : ∀ u,
+    I.fnDefined .arccosh u → -1 + u ≠ 0)
+    (hi : HasDifferentiableInverseOn (I.fn .arccosh) (I.fnDefined .arccosh))
+    (rd : DerivativeHeadHasItsMeaning I) (dd : DifferentiableHeadHasItsMeaning I) :
+    ReductionHoldsForAllExponents I P "x" rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReductionDifferentiableFunction.conditions rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReductionDifferentiableFunction.body
+        rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReductionDifferentiableFunction.result rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReductionDifferentiableFunction.integrals := by
+  refine L.reduction_holds_near_point (derivative% rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReductionDifferentiableFunction) rfl
+      (by decide) fun env hc x hF hN => ?_
+  simp only [rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReductionDifferentiableFunction, rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReduction, List.cons_append, List.nil_append, AllConditionsHold, ConditionHolds,
+      ConditionHoldsWithPowers, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals,
+    Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+        Function.update_self, ite_true,
+    ite_false, true_and, and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or,
+        Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_zero,
+        Int.cast_ofNat, zero_mul, add_zero, IsEmpty.forall_iff, IsDifferentiableTerm,
+    evalWithPowers, evalArgumentsWithPowers, evalBodies, evalBodiesAsFunctions, evalBodiesAsFunctionsWithPowers, eval, evalArguments, Defined, DefinedArguments, DefinedArgumentsWithPowers,
+        DefinedWithPowers,
+    DefinedSomewhere, DefinedSomewhereWithPowers, Expr.varList, List.mem_append, List.mem_cons, List.not_mem_nil,
+        or_false] at hc hF hN ⊢
+  have hcd := hc.2.2.2.2.2
+  have H1 := hc.1
+  have H2 := hc.2.1
+  have hP := hF.1
+  have hF' := hF.2
+  have hN' := hN.mono fun v h => h.2
+  have hf := hF'.2
+  have hu := hF'.1
+  obtain ⟨k1, k2⟩ := rd.derivative_head_defined_and_eq_at_inner hi hN' ((dd _).1 hcd x hN')
+  obtain ⟨hr1, hr2, hr3⟩ := cc.root _ hf
+  have h0 := mul_ne_zero (L.root_ne_zero hr1 (he _ hf)) (L.root_ne_zero hr2 hr3)
+  have hm : env "m" + 1 ≠ 0 := fun h => H1 (by linear_combination h)
+  have hp := L.shift (v := env "c" + env "d" * x) (e := env "m" + 1)
+    (r := P.pow (env "c" + env "d" * x) (env "m") * (env "c" + env "d" * x)) 1 1 hP rfl
+    (by push_cast; ring) (by simp only [zpow_one])
+  have hq := L.shift (v := env "c" + env "d" * x) (e := env "m" + 1 + -1)
+    (r := P.pow (env "c" + env "d" * x) (env "m")) 1 0 hP rfl
+    (by push_cast; ring) (by simp only [zpow_one, zpow_zero, mul_one])
+  have hdm := mul_ne_zero H2 hm
+  simp only [hp.2, hq.2]
+  refine ⟨⟨⟨hp.1, k1⟩, ⟨⟨⟨hu, hr1⟩, hu, hr2⟩, h0⟩⟩, ⟨⟨⟨⟨hp.1, hF'⟩, hdm⟩, hdm⟩, k2,
+      FunctionHasDerivativeAt.arccosh cc hf (he _ hf) rfl⟩, ?_⟩
+  linear_combination (P.pow (env "c" + env "d" * x) (env "m") * (env "a" + env "b" *
+      (I.fn .arccosh) (I.ext.fn "u" [x]))) * mul_inv_cancel₀ hdm
+
+theorem rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReductionDifferentiableFunction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReductionDifferentiableFunction.heads
+    rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReductionDifferentiableFunction .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReductionDifferentiableFunction.heads, Heads.derivative, Heads.differentiable],
+    fun E hE => rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReductionDifferentiableFunction_holds_of_laws (.complexWithHeads E) (ArccoshDerivativeLaws.complex_with_heads E)
+        (fun u h => fun h0 => Complex.slitPlane_ne_zero h (by linear_combination h0))
+        (.arccosh_complex E)
+      (derivativeHeadHasItsMeaning_complex (by simp [rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReductionDifferentiableFunction.heads]) hE)
+          (differentiableHeadHasItsMeaning_complex (by simp [rubi07_02_06Rule023LinearPowerTimesLinearInArccoshOfFunctionReductionDifferentiableFunction.heads]) hE)⟩
+
+end
+
+end OSR.Rubi

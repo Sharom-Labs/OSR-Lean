@@ -26,7 +26,7 @@ noncomputable def intValue (v : α) : ℤ :=
   rw [dite_eq_left h]
   exact Int.cast_injective h.choose_spec
 
-noncomputable def gcdMeaning : Meaning α :=
+noncomputable def gcdMeaning : HeadMeaning α :=
   .point (fun xs => match xs with
       | [a, b] => (Int.gcd (intValue a) (intValue b) : α)
       | _ => 0)
@@ -34,7 +34,7 @@ noncomputable def gcdMeaning : Meaning α :=
       | [a, b] => (∃ m : ℤ, (m : α) = a) ∧ ∃ n : ℤ, (n : α) = b
       | _ => False)
 
-noncomputable def greatestCommonDivisor : HeadSem :=
+noncomputable def greatestCommonDivisor : HeadSemantics :=
   { sym := ⟨"arith1", "gcd"⟩, real := some gcdMeaning, complex := some gcdMeaning }
 
 end OSR.Heads

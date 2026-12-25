@@ -17,18 +17,18 @@ namespace OSR.Toolkit
 
 open OSR Filter Topology Heads
 
-theorem ReadsPi.real {E : Ext ℝ} (hE : E.Admits HeadSem.real [Heads.ellipticPi]) (n φ m : ℝ) :
-    (Interp.real.withExt E).ext.head ⟨"rubi1", "EllipticPi"⟩ [n, φ, m] = realEllipticPi n φ m ∧
-      ((Interp.real.withExt E).ext.headDefined ⟨"rubi1", "EllipticPi"⟩ [n, φ, m] ↔
+theorem ReadsPi.real {E : HeadInterpretation ℝ} (hE : E.Admits HeadSemantics.real [Heads.ellipticPi]) (n φ m : ℝ) :
+    (FieldInterpretation.real.withHeadInterpretation E).ext.head ⟨"rubi1", "EllipticPi"⟩ [n, φ, m] = realEllipticPi n φ m ∧
+      ((FieldInterpretation.real.withHeadInterpretation E).ext.headDefined ⟨"rubi1", "EllipticPi"⟩ [n, φ, m] ↔
         RealEllipticPiDomain n φ m) := by
   have h := hE Heads.ellipticPi (by simp) _ rfl
-  simp only [Ext.Gives, Heads.ellipticPi] at h
+  simp only [HeadInterpretation.GivesMeaning, Heads.ellipticPi] at h
   exact h [n, φ, m]
 
-theorem ellipticPi_supported_real : Supported HeadSem.real [Heads.ellipticPi] := by
-  simp [Supported, Heads.ellipticPi]
+theorem ellipticPi_allHeadsHaveMeaning_real : AllHeadsHaveMeaning HeadSemantics.real [Heads.ellipticPi] := by
+  simp [AllHeadsHaveMeaning, Heads.ellipticPi]
 
-theorem affine_Pi {e f n m A D t : ℝ} {g w s : ℝ → ℝ} (hA : A ≠ 0) (hD : 0 < D) (hn : n ≠ 1)
+theorem hasDerivAt_ellipticPi_affine {e f n m A D t : ℝ} {g w s : ℝ → ℝ} (hA : A ≠ 0) (hD : 0 < D) (hn : n ≠ 1)
     (hm : m < 1) (hg : ∀ v, g v = e + f * v) (hw : ∀ v, w v = A * (1 - n * Real.sin (g v) ^ 2))
     (hs : ∀ v, s v = D * (1 - m * Real.sin (g v) ^ 2)) (h : ∀ᶠ v in 𝓝 t, w v ≠ 0) :
     (∀ᶠ v in 𝓝 t, RealEllipticPiDomain n (g v) m) ∧
@@ -48,7 +48,7 @@ theorem affine_Pi {e f n m A D t : ℝ} {g w s : ℝ → ℝ} (hA : A ≠ 0) (hD
   have := (Real.sqrt_pos.2 hD).ne'
   field_simp
 
-theorem arcsin_Pi {q n m A C D t : ℝ} {w r s : ℝ → ℝ} (hA : A ≠ 0) (hC : 0 < C) (hD : 0 < D)
+theorem hasDerivAt_ellipticPi_arcsin {q n m A C D t : ℝ} {w r s : ℝ → ℝ} (hA : A ≠ 0) (hC : 0 < C) (hD : 0 < D)
     (hw : ∀ v, w v = A * (1 - n * (q * v) ^ 2)) (hr : ∀ v, r v = C * (1 - (q * v) ^ 2))
     (hs : ∀ v, s v = D * (1 - m * (q * v) ^ 2))
     (h : ∀ᶠ v in 𝓝 t, w v ≠ 0 ∧ 0 < r v ∧ 0 < s v) :

@@ -16,17 +16,17 @@ namespace OSR.Toolkit
 
 open OSR OSR.Calculus OSR.FractionalPower
 
-variable {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+variable {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
 /-- All powers of `A` and `B` have values, and a power of the product `Z = A B` is the product of the powers. -/
-structure ConjugatePowers (P : PowerExt I) (A B Z : 𝕜) : Prop where
+structure ConjugatePowers (P : PowerExtension I) (A B Z : 𝕜) : Prop where
   base : Z = A * B
   left : ∀ p, P.powDefined A p
   right : ∀ p, P.powDefined B p
   prod : ∀ p, P.powDefined Z p ∧ P.pow Z p = P.pow A p * P.pow B p
 
 /-- `(c V)^p = c^p V^p` for an integer `p` or `c > 0`. -/
-theorem Laws.split_constant (L : Laws I P) (J : PowerIdentities I P) {c p U V : 𝕜} (hc : (∃ k : ℤ, p = k) ∨ I.lt 0 c)
+theorem InterpretationLaws.pow_const_mul_eq_mul_pow (L : InterpretationLaws I P) (J : PowerIdentities I P) {c p U V : 𝕜} (hc : (∃ k : ℤ, p = k) ∨ I.lt 0 c)
     (c0 : c ≠ 0) (hU : U = c * V) (hd : P.powDefined U p) :
     P.powDefined c p ∧ P.powDefined V p ∧ P.pow U p = P.pow c p * P.pow V p := by
   have hV : P.powDefined V p := by
@@ -38,22 +38,22 @@ theorem Laws.split_constant (L : Laws I P) (J : PowerIdentities I P) {c p U V : 
   obtain ⟨h1, h2⟩ := L.alg.mul_base c V p hc hd hV
   exact ⟨h1, hV, h2⟩
 
-theorem PowerIdentities.offLog (E : Ext ℂ) : PowerIdentities (offLog E) (offLogPower E) :=
-  let J := PowerIdentities.complexWith E
+theorem PowerIdentities.complex_away_from_log_cut (E : HeadInterpretation ℂ) : PowerIdentities (complexAwayFromLogCut E) (powerAwayFromLogCut E) :=
+  let J := complexWithHeads E
   ⟨J.one, J.pos, J.pos_inv, J.mul_pos, J.inv, J.conj, J.shift, J.quot⟩
 
 /-- `1 + w` and `1 - w`, with `exp(n arctanh(w))`. -/
-theorem conjugatePowers_arctanh (L : FunLaws I P) (J : PowerIdentities I P) {w : 𝕜} (h : I.fnDefined .arctanh w) :
+theorem conjugatePowers_arctanh (L : InverseFunctionLawsNearPoint I P) (J : PowerIdentities I P) {w : 𝕜} (h : I.fnDefined .arctanh w) :
     ConjugatePowers P (1 + w) (1 + -w) (1 + -w ^ 2) ∧ ∀ n, I.exp (n * I.fn .arctanh w) =
       P.pow (1 + w) (n * 2⁻¹) * (P.pow (1 + -w) (n * 2⁻¹))⁻¹ := by
   have e : 1 + -w ^ 2 = (1 + w) * (1 - w) := by ring
   refine ⟨⟨by ring, fun p => (L.arctanh_pow w p h).1, fun p => (L.arctanh_pow w p h).2, fun p => ?_⟩, fun n =>
-    (L.exp_arctanh_half n h).2.2.2⟩
+    (L.exp_mul_arctanh n h).2.2.2⟩
   have := J.conj 1 w p J.one (L.arctanh_pow w p h).1 (by simpa [sub_eq_add_neg] using (L.arctanh_pow w p h).2)
   rwa [← e, sub_eq_add_neg] at this
 
 /-- Two numbers with the sum 2, the first one in the upper half plane. -/
-theorem arg_conjugate {u v : ℂ} (h : u + v = 2) (hu : 0 < u.im) :
+theorem arg_bounds_of_add_eq_two {u v : ℂ} (h : u + v = 2) (hu : 0 < u.im) :
     0 < Complex.arg u ∧ Complex.arg u < Real.pi ∧ -Real.pi < Complex.arg v ∧ Complex.arg v < 0 ∧
       Complex.arg u - Complex.arg v < Real.pi := by
   have hv : v.im = -u.im := by have := congrArg Complex.im h; simp at this; linarith
@@ -83,14 +83,14 @@ theorem arg_conjugate {u v : ℂ} (h : u + v = 2) (hu : 0 < u.im) :
   linarith
 
 /-- The two factors of `1 + w²` off its cut. -/
-theorem slitPlane_conjugate {u v : ℂ} (hs : u + v = 2) (h : u * v ∈ Complex.slitPlane) :
+theorem mem_slitPlane_and_arg_bounds_of_add_eq_two {u v : ℂ} (hs : u + v = 2) (h : u * v ∈ Complex.slitPlane) :
     u ∈ Complex.slitPlane ∧ v ∈ Complex.slitPlane ∧
       Complex.arg u + Complex.arg v ∈ Set.Ioo (-Real.pi) Real.pi ∧
       Complex.arg u - Complex.arg v ∈ Set.Ioo (-Real.pi) Real.pi := by
   have hv : v.im = -u.im := by have := congrArg Complex.im hs; simp at this; linarith
   have hr : v.re = 2 - u.re := by have := congrArg Complex.re hs; simp at this; linarith
   rcases lt_trichotomy u.im 0 with h0 | h0 | h0
-  · obtain ⟨h1, h2, h3, h4, h5⟩ := arg_conjugate (add_comm v u ▸ hs) (by linarith : 0 < v.im)
+  · obtain ⟨h1, h2, h3, h4, h5⟩ := arg_bounds_of_add_eq_two (add_comm v u ▸ hs) (by linarith : 0 < v.im)
     exact ⟨.inr h0.ne, .inr (by linarith), ⟨by linarith, by linarith⟩, by linarith, by linarith⟩
   · have h1 : 0 < u.re * v.re := by
       rcases h with h | h
@@ -105,16 +105,16 @@ theorem slitPlane_conjugate {u v : ℂ} (hs : u + v = 2) (h : u * v ∈ Complex.
     have := Real.pi_pos
     rw [e1, e2]
     exact ⟨.inl h2.1, .inl h2.2, by simpa using this, by simpa using this⟩
-  · obtain ⟨h1, h2, h3, h4, h5⟩ := arg_conjugate hs h0
+  · obtain ⟨h1, h2, h3, h4, h5⟩ := arg_bounds_of_add_eq_two hs h0
     exact ⟨.inr h0.ne', .inr (by linarith), ⟨by linarith, by linarith⟩, by linarith, by linarith⟩
 
 /-- `1 - i w` and `1 + i w`, with `exp(n arctan(w))`, off the cut of `1 + w²`. -/
-theorem conjugatePowers_arctan (E : Ext ℂ) {w : ℂ} (h : 1 + w ^ 2 ∈ Complex.slitPlane) :
-    ConjugatePowers (offLogPower E) (1 + -(Complex.I * w)) (1 + Complex.I * w) (1 + w ^ 2) ∧
-      ∀ n k, k = Complex.I * n * 2⁻¹ → (offLog E).exp (n * (offLog E).arctan w) =
-        (offLogPower E).pow (1 + -(Complex.I * w)) k * ((offLogPower E).pow (1 + Complex.I * w) k)⁻¹ := by
+theorem conjugatePowers_arctan (E : HeadInterpretation ℂ) {w : ℂ} (h : 1 + w ^ 2 ∈ Complex.slitPlane) :
+    ConjugatePowers (powerAwayFromLogCut E) (1 + -(Complex.I * w)) (1 + Complex.I * w) (1 + w ^ 2) ∧
+      ∀ n k, k = Complex.I * n * 2⁻¹ → (complexAwayFromLogCut E).exp (n * (complexAwayFromLogCut E).arctan w) =
+        (powerAwayFromLogCut E).pow (1 + -(Complex.I * w)) k * ((powerAwayFromLogCut E).pow (1 + Complex.I * w) k)⁻¹ := by
   have e : 1 + w ^ 2 = (1 + -(Complex.I * w)) * (1 + Complex.I * w) := by linear_combination w ^ 2 * Complex.I_sq
-  obtain ⟨h1, h2, h3, h4⟩ := slitPlane_conjugate (u := 1 + -(Complex.I * w)) (v := 1 + Complex.I * w) (by ring) (e ▸ h)
+  obtain ⟨h1, h2, h3, h4⟩ := mem_slitPlane_and_arg_bounds_of_add_eq_two (u := 1 + -(Complex.I * w)) (v := 1 + Complex.I * w) (by ring) (e ▸ h)
   have n1 := Complex.slitPlane_ne_zero h1
   have n2 := Complex.slitPlane_ne_zero h2
   refine ⟨⟨e, fun _ => .inl h1, fun _ => .inl h2, fun p => ⟨.inl h, ?_⟩⟩, fun n k hk => ?_⟩
@@ -134,8 +134,8 @@ theorem conjugatePowers_arctan (E : Ext ℂ) {w : ℂ} (h : 1 + w ^ 2 ∈ Comple
     ring
 
 /-- For an integer `k = i n/2` the exponential of `n arctan(w)` is a rational function of `w`. -/
-theorem exp_arctan_int (E : Ext ℂ) {w n : ℂ} (h : (Interp.complex.withExt E).arctanDefined w) (k : ℤ) (hk : Complex.I * n * 2⁻¹ = k) :
-    1 + -(Complex.I * w) ≠ 0 ∧ 1 + Complex.I * w ≠ 0 ∧ (Interp.complex.withExt E).exp (n * (Interp.complex.withExt E).arctan w) =
+theorem exp_mul_arctan_eq_zpow_div_zpow (E : HeadInterpretation ℂ) {w n : ℂ} (h : (FieldInterpretation.complex.withHeadInterpretation E).arctanDefined w) (k : ℤ) (hk : Complex.I * n * 2⁻¹ = k) :
+    1 + -(Complex.I * w) ≠ 0 ∧ 1 + Complex.I * w ≠ 0 ∧ (FieldInterpretation.complex.withHeadInterpretation E).exp (n * (FieldInterpretation.complex.withHeadInterpretation E).arctan w) =
       (1 + -(Complex.I * w)) ^ k * ((1 + Complex.I * w) ^ k)⁻¹ := by
   have n1 : 1 + -(Complex.I * w) ≠ 0 := fun e => Complex.slitPlane_ne_zero h (by linear_combination (1 + Complex.I * w) * e + w ^ 2 * Complex.I_sq)
   have n2 : 1 + Complex.I * w ≠ 0 := fun e => Complex.slitPlane_ne_zero h (by linear_combination (1 - Complex.I * w) * e + w ^ 2 * Complex.I_sq)
@@ -152,37 +152,37 @@ namespace ConjugatePowers
 variable {A B Z : 𝕜}
 
 /-- `Z^p A^k/B^k = A^(p + k) B^(p - k)`. -/
-theorem both (h : ConjugatePowers P A B Z) (L : Laws I P) {p k r s : 𝕜} (hr : r = p + k) (hs : s = p + -k) :
+theorem pow_product_mul_quotient_eq_pow_mul_pow (h : ConjugatePowers P A B Z) (L : InterpretationLaws I P) {p k r s : 𝕜} (hr : r = p + k) (hs : s = p + -k) :
     P.pow Z p * (P.pow A k * (P.pow B k)⁻¹) = P.pow A r * P.pow B s := by
   subst hr hs
   rw [(h.prod p).2, (L.alg.add _ _ _ (h.left p) (h.left k)).2,
-    (L.alg.add _ _ _ (h.right p) (L.dom_neg (h.right k))).2, L.pow_neg (h.right k)]
+    (L.alg.add _ _ _ (h.right p) (L.pow_neg_defined (h.right k))).2, L.pow_neg (h.right k)]
   ring
 
 /-- `Z^p A^k/B^k = Z^(p - k) A^(2 k)`. -/
-theorem left_only (h : ConjugatePowers P A B Z) (L : Laws I P) {p k r s : 𝕜} (hr : r = p + -k) (hs : s = k + k) :
+theorem pow_product_mul_quotient_eq_mul_left_pow (h : ConjugatePowers P A B Z) (L : InterpretationLaws I P) {p k r s : 𝕜} (hr : r = p + -k) (hs : s = k + k) :
     P.pow Z p * (P.pow A k * (P.pow B k)⁻¹) = P.pow Z r * P.pow A s := by
-  rw [h.both L rfl rfl, (h.prod r).2, hs, (L.alg.add _ _ _ (h.left k) (h.left k)).2,
-    (L.alg.add _ _ _ (h.left p) (h.left k)).2, hr, (L.alg.add _ _ _ (h.left p) (L.dom_neg (h.left k))).2,
+  rw [h.pow_product_mul_quotient_eq_pow_mul_pow L rfl rfl, (h.prod r).2, hs, (L.alg.add _ _ _ (h.left k) (h.left k)).2,
+    (L.alg.add _ _ _ (h.left p) (h.left k)).2, hr, (L.alg.add _ _ _ (h.left p) (L.pow_neg_defined (h.left k))).2,
     L.pow_neg (h.left k)]
   have := L.pow_ne (h.left k)
   field_simp
 
 /-- `Z^p A^k/B^k = Z^(p + k)/B^(2 k)`. -/
-theorem right_only (h : ConjugatePowers P A B Z) (L : Laws I P) {p k r s : 𝕜} (hr : r = p + k) (hs : s = k + k) :
+theorem pow_product_mul_quotient_eq_div_right_pow (h : ConjugatePowers P A B Z) (L : InterpretationLaws I P) {p k r s : 𝕜} (hr : r = p + k) (hs : s = k + k) :
     P.pow Z p * (P.pow A k * (P.pow B k)⁻¹) = P.pow Z r * (P.pow B s)⁻¹ := by
-  rw [h.both L rfl rfl, (h.prod r).2, hs, (L.alg.add _ _ _ (h.right k) (h.right k)).2,
-    (L.alg.add _ _ _ (h.right p) (L.dom_neg (h.right k))).2, hr, (L.alg.add _ _ _ (h.right p) (h.right k)).2,
+  rw [h.pow_product_mul_quotient_eq_pow_mul_pow L rfl rfl, (h.prod r).2, hs, (L.alg.add _ _ _ (h.right k) (h.right k)).2,
+    (L.alg.add _ _ _ (h.right p) (L.pow_neg_defined (h.right k))).2, hr, (L.alg.add _ _ _ (h.right p) (h.right k)).2,
     L.pow_neg (h.right k)]
   have := L.pow_ne (h.right k)
   field_simp
 
 /-- `A^k/B^k = A^(k + 1/2)/(B^(k - 1/2) √Z)`. -/
-theorem root (h : ConjugatePowers P A B Z) (L : Laws I P) {k r s : 𝕜} (hr : r = k + 2⁻¹) (hs : s = k + -2⁻¹) :
+theorem root (h : ConjugatePowers P A B Z) (L : InterpretationLaws I P) {k r s : 𝕜} (hr : r = k + 2⁻¹) (hs : s = k + -2⁻¹) :
     P.pow A k * (P.pow B k)⁻¹ = P.pow A r * (P.pow B s * I.root Z 2)⁻¹ := by
   have Z0 := L.pow.ne_zero _ _ (h.prod 1).1
   rw [← L.pow_half _ Z0, (h.prod _).2, hr, hs, (L.alg.add _ _ _ (h.left k) (h.left _)).2,
-    (L.alg.add _ _ _ (h.right k) (L.dom_neg (h.right _))).2, L.pow_neg (h.right _)]
+    (L.alg.add _ _ _ (h.right k) (L.pow_neg_defined (h.right _))).2, L.pow_neg (h.right _)]
   have a0 := L.pow_ne (h.left 2⁻¹)
   have b0 := L.pow_ne (h.right 2⁻¹)
   have b1 := L.pow_ne (h.right k)
@@ -190,7 +190,7 @@ theorem root (h : ConjugatePowers P A B Z) (L : Laws I P) {k r s : 𝕜} (hr : r
   field_simp
 
 /-- `√Z` has a value and is not 0. -/
-theorem root_defined (h : ConjugatePowers P A B Z) (L : Laws I P) : I.rootDefined Z 2 ∧ I.root Z 2 ≠ 0 := by
+theorem root_defined (h : ConjugatePowers P A B Z) (L : InterpretationLaws I P) : I.rootDefined Z 2 ∧ I.root Z 2 ≠ 0 := by
   have Z0 := L.pow.ne_zero _ _ (h.prod 1).1
   exact ⟨L.root_of_half _ 2⁻¹ 1 (h.prod _).1 (by norm_num), L.pow_half _ Z0 ▸ L.pow_ne (h.prod _).1⟩
 

@@ -6,16 +6,16 @@ public import OSR.Toolkit.ReductionFormula
 
 /-! # The square root of a quadratic polynomial, for Euler's substitutions
 
-`quadratic_root` gives the value and the strict derivative of `R = √(a + b x + c x²)` at a point
-around which `R` has a value.  `euler_first`, `euler_second`, and `euler_third` are the algebra of
+`hasStrictDerivAt_root_quadratic` gives the value and the strict derivative of `R = √(a + b x + c x²)` at a point
+around which `R` has a value.  `euler_substitution_of_sqrt_constant_coefficient`, `euler_substitution_of_sqrt_leading_coefficient`, and `euler_substitution_of_sqrt_discriminant` are the algebra of
 the substitutions `y = (R - √a)/x`, `y = √c x + R`, and `y = 2 c R/(b - √D + 2 c x)`. -/
 
 namespace OSR.Toolkit
 
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-theorem quadratic_root {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P)
-    (Q : RootEdge I) {a b c t : 𝕜} (hd : b ^ 2 - 4 * a * c ≠ 0)
+theorem hasStrictDerivAt_root_quadratic {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
+    (Q : QuadraticRadicandNonzeroLaw I) {a b c t : 𝕜} (hd : b ^ 2 - 4 * a * c ≠ 0)
     (h : ∀ᶠ v in 𝓝 t, I.rootDefined (a + b * v + c * v ^ 2) 2) :
     I.root (a + b * t + c * t ^ 2) 2 ^ 2 = a + b * t + c * t ^ 2 ∧
       I.root (a + b * t + c * t ^ 2) 2 ≠ 0 ∧
@@ -33,11 +33,11 @@ theorem quadratic_root {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerE
   have hr : HasStrictDerivAt (fun u => I.root u 2)
       (2⁻¹ * (I.root (a + b * t + c * t ^ 2) 2 * (a + b * t + c * t ^ 2)⁻¹))
       (a + b * t + c * t ^ 2) := by
-    have h4 := L.deriv_root (hasDerivAt_id' (a + b * t + c * t ^ 2)) h1 h0
+    have h4 := L.hasDerivAt_root_comp (hasDerivAt_id' (a + b * t + c * t ^ 2)) h1 h0
     refine hasStrictDerivAt_of_hasDerivAt_of_continuousAt
       (f' := fun u => 2⁻¹ * (I.root u 2 * u⁻¹)) ?_ ?_
     · filter_upwards [h4.2, eventually_ne_nhds h0] with u h5 h6
-      simpa using (L.deriv_root (hasDerivAt_id' u) h5 h6).1
+      simpa using (L.hasDerivAt_root_comp (hasDerivAt_id' u) h5 h6).1
     · exact continuousAt_const.mul (h4.1.continuousAt.mul (continuousAt_id.inv₀ h0))
   refine (hr.comp t hq).congr_deriv ?_
   generalize I.root (a + b * t + c * t ^ 2) 2 = R at *
@@ -47,7 +47,7 @@ theorem quadratic_root {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerE
 section
 variable {𝕜 : Type} [Field 𝕜] {a b c x R : 𝕜}
 
-theorem euler_first [CharZero 𝕜] {s : 𝕜} (hd : b ^ 2 - 4 * a * c ≠ 0) (hs : s ^ 2 = a)
+theorem euler_substitution_of_sqrt_constant_coefficient [CharZero 𝕜] {s : 𝕜} (hd : b ^ 2 - 4 * a * c ≠ 0) (hs : s ^ 2 = a)
     (hR : R ^ 2 = a + b * x + c * x ^ 2) (h0 : R ≠ 0) (hx : x ≠ 0) {y : 𝕜}
     (hy : y = (-1 * s + R) * x⁻¹) : c + -1 * y ^ 2 ≠ 0 ∧
       (-1 * b + 2 * s * y) * (c + -1 * y ^ 2)⁻¹ = x ∧
@@ -77,7 +77,7 @@ theorem euler_first [CharZero 𝕜] {s : 𝕜} (hd : b ^ 2 - 4 * a * c ≠ 0) (h
     rw [e3, mul_inv_eq_one₀ (mul_ne_zero w0 (pow_ne_zero 2 hx)), e2, hR]
     ring
 
-theorem euler_second [CharZero 𝕜] {k : 𝕜} (hd : b ^ 2 - 4 * a * c ≠ 0) (hk : k ^ 2 = c)
+theorem euler_substitution_of_sqrt_leading_coefficient [CharZero 𝕜] {k : 𝕜} (hd : b ^ 2 - 4 * a * c ≠ 0) (hk : k ^ 2 = c)
     (hR : R ^ 2 = a + b * x + c * x ^ 2) (h0 : R ≠ 0) {y : 𝕜}
     (hy : y = k * x + R) : b + 2 * k * y ≠ 0 ∧
       (-1 * a + y ^ 2) * (b + 2 * k * y)⁻¹ = x ∧
@@ -101,7 +101,7 @@ theorem euler_second [CharZero 𝕜] {k : 𝕜} (hd : b ^ 2 - 4 * a * c ≠ 0) (
     generalize b + 2 * k * y = w at *
     field_simp
 
-theorem euler_third [CharZero 𝕜] {D : 𝕜} (hD : D ≠ 0) (hs : D ^ 2 = b ^ 2 + -1 * (4 * a * c))
+theorem euler_substitution_of_sqrt_discriminant [CharZero 𝕜] {D : 𝕜} (hD : D ≠ 0) (hs : D ^ 2 = b ^ 2 + -1 * (4 * a * c))
     (hc : c ≠ 0) (hR : R ^ 2 = a + b * x + c * x ^ 2) (h0 : R ≠ 0) {y : 𝕜}
     (hy : y = 2 * c * R * (b + -1 * D + 2 * c * x)⁻¹) :
     b + -1 * D + 2 * c * x ≠ 0 ∧ c + -1 * y ^ 2 ≠ 0 ∧

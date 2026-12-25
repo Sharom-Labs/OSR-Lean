@@ -28,7 +28,7 @@ theorem hasDerivAt_arcsin_cos_sub_sin {u : ℝ} (h : 0 < Real.sin (2 * u)) :
   ring
 
 /-- `log |cos u + sin u + √(sin 2u)|` where `sin 2u > 0`. -/
-theorem hasDerivAt_log_cos_add_sin {u : ℝ} (h : 0 < Real.sin (2 * u)) :
+theorem hasDerivAt_log_cos_add_sin_add_sqrt_sin_two_mul {u : ℝ} (h : 0 < Real.sin (2 * u)) :
     Real.cos u + Real.sin u + √(Real.sin (2 * u)) ≠ 0 ∧
     HasDerivAt (fun v => Real.log (Real.cos v + Real.sin v + √(Real.sin (2 * v))))
       ((Real.cos u - Real.sin u) * (√(Real.sin (2 * u)))⁻¹) u := by
@@ -57,7 +57,7 @@ theorem hasDerivAt_log_cos_add_sin {u : ℝ} (h : 0 < Real.sin (2 * u)) :
   ring
 
 /-- `arctan (c x / √Q)` with `Q = a - c² x²`. -/
-theorem hasDerivAt_arctan_ratio {a b c t : ℝ} (hb : b + c ^ 2 = 0) (h : 0 < a + b * t ^ 2) :
+theorem hasDerivAt_arctan_mul_div_sqrt_quadratic {a b c t : ℝ} (hb : b + c ^ 2 = 0) (h : 0 < a + b * t ^ 2) :
     HasDerivAt (fun x => Real.arctan (c * x * (√(a + b * x ^ 2))⁻¹))
       (c * (√(a + b * t ^ 2))⁻¹) t := by
   have hq := Real.sqrt_pos.2 h
@@ -77,11 +77,11 @@ theorem hasDerivAt_arctan_ratio {a b c t : ℝ} (hb : b + c ^ 2 = 0) (h : 0 < a 
   field_simp
 
 /-- `arctan (1 / (c x / √Q))` with `Q = a - c² x²`. -/
-theorem hasDerivAt_arctan_inv_ratio {a b c t : ℝ} (hb : b + c ^ 2 = 0) (h : 0 < a + b * t ^ 2)
+theorem hasDerivAt_arctan_inv_mul_div_sqrt_quadratic {a b c t : ℝ} (hb : b + c ^ 2 = 0) (h : 0 < a + b * t ^ 2)
     (h0 : c * t * (√(a + b * t ^ 2))⁻¹ ≠ 0) :
     HasDerivAt (fun x => Real.arctan (c * x * (√(a + b * x ^ 2))⁻¹)⁻¹)
       (-(c * (√(a + b * t ^ 2))⁻¹)) t := by
-  have d := hasDerivAt_arctan_ratio hb h
+  have d := hasDerivAt_arctan_mul_div_sqrt_quadratic hb h
   have hc : ContinuousAt (fun x => c * x * (√(a + b * x ^ 2))⁻¹) t := by
     refine ContinuousAt.mul (by fun_prop) (ContinuousAt.inv₀ (by fun_prop) (Real.sqrt_pos.2 h).ne')
   rcases lt_or_gt_of_ne h0 with hn | hp
@@ -93,7 +93,7 @@ theorem hasDerivAt_arctan_inv_ratio {a b c t : ℝ} (hb : b + c ^ 2 = 0) (h : 0 
     exact Real.arctan_inv_of_pos hx
 
 /-- `artanh (c x / √Q)` with `Q = a + c² x²`. -/
-theorem hasDerivAt_artanh_ratio {a b c t : ℝ} (hb : b = c ^ 2) (h : 0 < a + b * t ^ 2)
+theorem hasDerivAt_artanh_mul_div_sqrt_quadratic {a b c t : ℝ} (hb : b = c ^ 2) (h : 0 < a + b * t ^ 2)
     (h1 : -1 < c * t * (√(a + b * t ^ 2))⁻¹) (h2 : c * t * (√(a + b * t ^ 2))⁻¹ < 1) :
     HasDerivAt (fun x => Real.artanh (c * x * (√(a + b * x ^ 2))⁻¹))
       (c * (√(a + b * t ^ 2))⁻¹) t := by
@@ -125,19 +125,19 @@ section
 open OSR OSR.Calculus OSR.FractionalPower
 variable {A : String → ℝ} (e : Expr)
 
-theorem def_ln : DefinedF Interp.real PowerExt.real A (.app1 .ln e) ↔
-    DefinedF Interp.real PowerExt.real A e ∧ 0 < evalF Interp.real PowerExt.real A e := Iff.rfl
+theorem definedWithPowers_ln_iff_real : DefinedWithPowers FieldInterpretation.real PowerExtension.real A (.app1 .ln e) ↔
+    DefinedWithPowers FieldInterpretation.real PowerExtension.real A e ∧ 0 < evalWithPowers FieldInterpretation.real PowerExtension.real A e := Iff.rfl
 
-theorem def_abs : DefinedF Interp.real PowerExt.real A (.app1 .abs e) ↔
-    DefinedF Interp.real PowerExt.real A e := and_iff_left trivial
+theorem definedWithPowers_abs_iff_real : DefinedWithPowers FieldInterpretation.real PowerExtension.real A (.app1 .abs e) ↔
+    DefinedWithPowers FieldInterpretation.real PowerExtension.real A e := and_iff_left trivial
 
-theorem eval_ln_abs (u : ℝ) : Interp.real.ln u = Real.log u ∧ Interp.real.fn .abs u = |u| :=
+theorem eval_ln_abs (u : ℝ) : FieldInterpretation.real.ln u = Real.log u ∧ FieldInterpretation.real.fn .abs u = |u| :=
   ⟨rfl, rfl⟩
 
 end
 
 /-- The four logarithms of 7.3.1 #157: with `g = -c² f`, and `w = 1/(c x)` in `(-1, 1)`. -/
-theorem four_logs {c f g x : ℝ} (hg : c ^ 2 * f + g = 0) (hx : c * x ≠ 0)
+theorem log_quadratic_sub_logs_eq_log_neg {c f g x : ℝ} (hg : c ^ 2 * f + g = 0) (hx : c * x ≠ 0)
     (h : 0 < f + g * x ^ 2) (h1 : -1 < (c * x)⁻¹) (h2 : (c * x)⁻¹ < 1) :
     Real.log (f + g * x ^ 2) - Real.log (c ^ 2 * x ^ 2) - Real.log (1 - (c * x)⁻¹) -
       Real.log (1 + (c * x)⁻¹) = Real.log (-f) := by

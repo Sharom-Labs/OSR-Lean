@@ -15,22 +15,22 @@ namespace OSR.Toolkit
 
 open OSR OSR.Calculus OSR.FractionalPower
 
-structure ProductsOfRoots {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : Interp 𝕜) (P : PowerExt I) : Prop where
+structure ProductsOfRoots {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : FieldInterpretation 𝕜) (P : PowerExtension I) : Prop where
   mul : ∀ u v p, I.rootDefined u 2 → I.rootDefined v 2 → u ≠ 0 → v ≠ 0 →
     P.powDefined (I.root u 2 * I.root v 2) p ∧
       P.pow (I.root u 2 * I.root v 2) p = P.pow (I.root u 2) p * P.pow (I.root v 2) p
   neg_mul_pos : ∀ a b : 𝕜, I.lt 0 a → I.lt b 0 → I.lt 0 (-b) ∧ I.lt 0 (-(a * b))
 
-theorem ProductsOfRoots.realWith (E : Ext ℝ) : ProductsOfRoots (Interp.real.withExt E) (PowerExt.realWith E) where
-  neg_mul_pos := ScaleLaws.real.neg_mul_pos
+theorem ProductsOfRoots.realWithHeads (E : HeadInterpretation ℝ) : ProductsOfRoots (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) where
+  neg_mul_pos := PositiveScaleLaws.real.neg_mul_pos
   mul u v p hu hv u0 v0 := by
     have h1 : 0 < √u := Real.sqrt_pos.2 (lt_of_le_of_ne hu.2 (Ne.symm u0))
     have h2 : 0 < √v := Real.sqrt_pos.2 (lt_of_le_of_ne hv.2 (Ne.symm v0))
     exact ⟨.inl (mul_pos h1 h2), Real.mul_rpow h1.le h2.le⟩
 
-theorem ProductsOfRoots.complexWith (E : Ext ℂ) :
-    ProductsOfRoots (Interp.complex.withExt E) (PowerExt.complexWith E) where
-  neg_mul_pos := ScaleLaws.complex.neg_mul_pos
+theorem ProductsOfRoots.complexWithHeads (E : HeadInterpretation ℂ) :
+    ProductsOfRoots (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) where
+  neg_mul_pos := PositiveScaleLaws.complex.neg_mul_pos
   mul u v p hu hv u0 v0 := by
     have key : ∀ u : ℂ, u ∈ Complex.slitPlane → 0 < (u ^ (2⁻¹ : ℂ)).re := by
       intro u hu
@@ -56,16 +56,16 @@ theorem ProductsOfRoots.complexWith (E : Ext ℂ) :
     exact ⟨by linarith [a1.2, a2.2], mul_ne_zero n1 n2⟩
 
 /-- `(√u √v)^(2p + 1) = u^p v^p √u √v`. -/
-theorem ProductsOfRoots.two_mul_add_one {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
-    (S : ProductsOfRoots I P) (R : PowersOfRoots I P) (L : Laws I P) {u v p r : 𝕜} (h : I.rootDefined u 2)
+theorem ProductsOfRoots.pow_two_mul_add_one {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
+    (S : ProductsOfRoots I P) (R : PowersOfRoots I P) (L : InterpretationLaws I P) {u v p r : 𝕜} (h : I.rootDefined u 2)
     (h' : I.rootDefined v 2) (h0 : u ≠ 0) (h0' : v ≠ 0) (hr : r = 2 * p + 1) :
     P.powDefined (I.root u 2 * I.root v 2) r ∧
       P.pow (I.root u 2 * I.root v 2) r = P.pow u p * I.root u 2 * (P.pow v p * I.root v 2) := by
   refine ⟨(S.mul u v r h h' h0 h0').1, ?_⟩
-  rw [(S.mul u v r h h' h0 h0').2, (R.two_mul_add_one L h h0 hr).2, (R.two_mul_add_one L h' h0' hr).2]
+  rw [(S.mul u v r h h' h0 h0').2, (R.root_pow_two_mul_add_one L h h0 hr).2, (R.root_pow_two_mul_add_one L h' h0' hr).2]
 
 /-- `√(d Q) = √d √Q` for `d > 0`. -/
-theorem root_pos_mul {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) {d Q : 𝕜}
+theorem root_pos_mul {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {d Q : 𝕜}
     (hd : I.lt 0 d) (h : I.rootDefined (d * Q) 2) (hQ : I.rootDefined Q 2) (Q0 : Q ≠ 0) :
     I.root (d * Q) 2 = I.root d 2 * I.root Q 2 := by
   obtain ⟨d1, d0⟩ := L.root_of_pos _ hd
@@ -74,7 +74,7 @@ theorem root_pos_mul {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp �
   exact (L.alg.mul_base _ _ _ (.inr hd) (L.root_pow _ _ h h0) (L.root_pow _ _ hQ Q0)).2
 
 /-- `√(d₁ + d₁ u) √(d₂ - d₂ u) = √(-d₁ d₂) √(1 + u) √(-1 + u)` for `d₁ > 0` and `d₂ < 0`. -/
-theorem split_root_const {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P)
+theorem split_root_const {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
     {d₁ d₂ u U V : 𝕜} (h1 : I.lt 0 d₁) (h2 : I.lt 0 (-d₂)) (h3 : I.lt 0 (-(d₁ * d₂))) (hU : I.rootDefined U 2)
     (hV : I.rootDefined V 2) (eU : U = d₁ * (1 + u)) (eV : V = -d₂ * (-1 + u)) (hA : I.rootDefined (1 + u) 2)
     (hB : I.rootDefined (-1 + u) 2) (A0 : 1 + u ≠ 0) (B0 : -1 + u ≠ 0) :
@@ -86,7 +86,7 @@ theorem split_root_const {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Inter
   obtain ⟨k1, k0⟩ := L.root_of_pos _ h3
   obtain ⟨m1, m0⟩ := L.root_of_pos _ h2
   subst eU eV
-  refine ⟨e ▸ k1, e ▸ L.root_ne k1 k0, ?_⟩
+  refine ⟨e ▸ k1, e ▸ L.root_ne_zero k1 k0, ?_⟩
   rw [e, root_pos_mul L h1 k1 m1 m0, root_pos_mul L h1 hU hA A0, root_pos_mul L h2 hV hB B0]
   ring
 

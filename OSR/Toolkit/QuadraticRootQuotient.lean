@@ -20,7 +20,7 @@ namespace OSR.Toolkit
 
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology Polynomial
 
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
 theorem hasDerivAt_quadratic_polynomial (a b c t : 𝕜) :
     HasDerivAt (fun v => a + b * v + c * v ^ 2) (b + 2 * c * t) t := by
@@ -28,7 +28,7 @@ theorem hasDerivAt_quadratic_polynomial (a b c t : 𝕜) :
   push_cast
   ring
 
-theorem InvCalc.quadratic_root_quotient (ic : InvCalc I) {a b c s t : 𝕜} (hs : s ^ 2 = 1) (hc : c ≠ 0)
+theorem InverseFunctionDerivativeLaws.hasDerivAt_quadratic_root_quotient (ic : InverseFunctionDerivativeLaws I) {a b c s t : 𝕜} (hs : s ^ 2 = 1) (hc : c ≠ 0)
     (h1 : I.rootDefined (s * c) 2) (h2 : I.rootDefined (a + b * t + c * t ^ 2) 2)
     (hT : a + b * t + c * t ^ 2 ≠ 0) :
     1 - s * ((b + 2 * c * t) * (2 * I.root (s * c) 2 * I.root (a + b * t + c * t ^ 2) 2)⁻¹) ^ 2 =
@@ -58,16 +58,16 @@ theorem InvCalc.quadratic_root_quotient (ic : InvCalc I) {a b c s t : 𝕜} (hs 
   field_simp
   linear_combination (-4 * R ^ 2 * s) * k1 + ((b + 2 * c * t) ^ 2 - 4 * c * R ^ 2) * hs
 
-theorem complex_rootDefined_of_power {E : Ext ℂ} {u p : ℂ} (hp : ¬∃ k : ℤ, p = k)
-    (h : (PowerExt.complexWith E).powDefined u p) : (Interp.complex.withExt E).rootDefined u 2 :=
-  ⟨(intValue?_eq _ _).2 (by norm_num), h.elim Or.inl fun h => absurd h.2 hp⟩
+theorem complex_root_defined_of_power {E : HeadInterpretation ℂ} {u p : ℂ} (hp : ¬∃ k : ℤ, p = k)
+    (h : (PowerExtension.complexWithHeads E).powDefined u p) : (FieldInterpretation.complex.withHeadInterpretation E).rootDefined u 2 :=
+  ⟨(intValue?_eq_some_iff _ _).2 (by norm_num), h.elim Or.inl fun h => absurd h.2 hp⟩
 
-theorem real_rootDefined_of_power {E : Ext ℝ} {u p : ℝ} (hp : ¬∃ k : ℤ, p = k)
-    (h : (PowerExt.realWith E).powDefined u p) : (Interp.real.withExt E).rootDefined u 2 :=
-  ⟨(intValue?_eq _ _).2 (by norm_num), h.elim le_of_lt fun h => absurd h.2 hp⟩
+theorem real_root_defined_of_power {E : HeadInterpretation ℝ} {u p : ℝ} (hp : ¬∃ k : ℤ, p = k)
+    (h : (PowerExtension.realWithHeads E).powDefined u p) : (FieldInterpretation.real.withHeadInterpretation E).rootDefined u 2 :=
+  ⟨(intValue?_eq_some_iff _ _).2 (by norm_num), h.elim le_of_lt fun h => absurd h.2 hp⟩
 
 /-- `T^(p + 1/2) = T^p √T`. -/
-theorem Laws.pow_add_half (L : Laws I P) {u p : 𝕜} (h : P.powDefined u p) (hr : I.rootDefined u 2) :
+theorem InterpretationLaws.pow_add_half (L : InterpretationLaws I P) {u p : 𝕜} (h : P.powDefined u p) (hr : I.rootDefined u 2) :
     P.powDefined u (p + 1 * 2⁻¹) ∧ P.pow u (p + 1 * 2⁻¹) = P.pow u p * I.root u 2 ∧ I.root u 2 ≠ 0 := by
   have h0 := L.pow.ne_zero _ _ h
   have h1 := L.root_pow u 2⁻¹ hr h0
@@ -76,8 +76,8 @@ theorem Laws.pow_add_half (L : Laws I P) {u p : 𝕜} (h : P.powDefined u p) (hr
   exact ⟨h2, by rw [h3, L.pow_half u h0], fun h => h0 (by rw [← L.root_sq u hr, h]; ring)⟩
 
 /-- `1 - z²` is off the negative axis only if `1 + z` and `1 - z` are. -/
-theorem arctanhDefined_of_one_sub_sq {E : Ext ℂ} {z : ℂ} (h : 1 - z ^ 2 ∈ Complex.slitPlane) :
-    (Interp.complex.withExt E).fnDefined .arctanh z := by
+theorem arctanh_defined_of_one_sub_sq {E : HeadInterpretation ℂ} {z : ℂ} (h : 1 - z ^ 2 ∈ Complex.slitPlane) :
+    (FieldInterpretation.complex.withHeadInterpretation E).fnDefined .arctanh z := by
   have key : ∀ w : ℂ, 1 - w ^ 2 ∈ Complex.slitPlane → 1 - w ∈ Complex.slitPlane := fun w hw => by
     by_contra hn
     rw [Complex.mem_slitPlane_iff, not_or, not_lt, not_not] at hn
@@ -92,8 +92,8 @@ theorem arctanhDefined_of_one_sub_sq {E : Ext ℂ} {z : ℂ} (h : 1 - z ^ 2 ∈ 
   exact ⟨by simpa using key (-z) (by simpa using h), key z h⟩
 
 /-- `½ ln|(1 + w)/(1 - w)|` over ℝ has the derivative of `arctanh`. -/
-theorem hasDerivAt_log_ratio {E : Ext ℝ} {w : ℝ} (h : 1 - w ^ 2 ≠ 0) :
-    HasDerivAt (fun w => 2⁻¹ * (Interp.real.withExt E).ln ((Interp.real.withExt E).fn .abs ((1 + w) * (1 + -1 * w)⁻¹)))
+theorem hasDerivAt_half_ln_abs_one_add_div_one_sub {E : HeadInterpretation ℝ} {w : ℝ} (h : 1 - w ^ 2 ≠ 0) :
+    HasDerivAt (fun w => 2⁻¹ * (FieldInterpretation.real.withHeadInterpretation E).ln ((FieldInterpretation.real.withHeadInterpretation E).fn .abs ((1 + w) * (1 + -1 * w)⁻¹)))
       (1 - w ^ 2)⁻¹ w := by
   simp only [ln_abs_real]
   have h1 : 1 + w ≠ 0 := fun e => h (by linear_combination (1 - w) * e)
@@ -107,13 +107,13 @@ theorem hasDerivAt_log_ratio {E : Ext ℝ} {w : ℝ} (h : 1 - w ^ 2 ≠ 0) :
   ring
 
 /-- `1 - s w²` varies where `√T` is off its cut. -/
-theorem varies_quadratic_root_quotient {E : Ext ℂ} {a b c s t : ℂ} (hs : s ^ 2 = 1) (hc : c ≠ 0)
-    (hk : 4 * a * c - b ^ 2 ≠ 0) (h1 : (Interp.complex.withExt E).rootDefined (s * c) 2)
-    (h2 : ∀ᶠ v in 𝓝 t, (Interp.complex.withExt E).rootDefined (a + b * v + c * v ^ 2) 2 ∧ a + b * v + c * v ^ 2 ≠ 0) :
-    Varies t fun v => 1 - s * ((b + 2 * c * v) * (2 * (Interp.complex.withExt E).root (s * c) 2 *
-      (Interp.complex.withExt E).root (a + b * v + c * v ^ 2) 2)⁻¹) ^ 2 := by
-  have hq : Varies t fun v => a + b * v + c * v ^ 2 :=
-    (varies_polynomial (p := C c * X ^ 2 + C b * X + C a) (by rw [natDegree_quadratic hc]; decide) t).congr
+theorem hasNonzeroDerivativeNear_quadratic_root_quotient {E : HeadInterpretation ℂ} {a b c s t : ℂ} (hs : s ^ 2 = 1) (hc : c ≠ 0)
+    (hk : 4 * a * c - b ^ 2 ≠ 0) (h1 : (FieldInterpretation.complex.withHeadInterpretation E).rootDefined (s * c) 2)
+    (h2 : ∀ᶠ v in 𝓝 t, (FieldInterpretation.complex.withHeadInterpretation E).rootDefined (a + b * v + c * v ^ 2) 2 ∧ a + b * v + c * v ^ 2 ≠ 0) :
+    HasNonzeroDerivativeNear t fun v => 1 - s * ((b + 2 * c * v) * (2 * (FieldInterpretation.complex.withHeadInterpretation E).root (s * c) 2 *
+      (FieldInterpretation.complex.withHeadInterpretation E).root (a + b * v + c * v ^ 2) 2)⁻¹) ^ 2 := by
+  have hq : HasNonzeroDerivativeNear t fun v => a + b * v + c * v ^ 2 :=
+    (hasNonzeroDerivativeNear_polynomial (p := C c * X ^ 2 + C b * X + C a) (by rw [natDegree_quadratic hc]; decide) t).congr
       fun v => by simp; ring
   obtain ⟨q', hq⟩ := hq
   refine ⟨fun v => (4 * a * c - b ^ 2) * (4 * c)⁻¹ * (-q' v * ((a + b * v + c * v ^ 2) ^ 2)⁻¹), ?_⟩
@@ -124,6 +124,6 @@ theorem varies_quadratic_root_quotient {E : Ext ℂ} {a b c s t : ℂ} (hs : s ^
       (hw.mono fun y hy => ?_), mul_ne_zero (mul_ne_zero hk (inv_ne_zero k))
         (mul_ne_zero (neg_ne_zero.2 hv.2) (inv_ne_zero (pow_ne_zero 2 h0)))⟩
   beta_reduce
-  rw [(InvCalc.quadratic_root_quotient (InvCalc.complexWith E) hs hc h1 hy.1 hy.2).1, mul_inv (4 * c), ← mul_assoc]
+  rw [(InverseFunctionDerivativeLaws.hasDerivAt_quadratic_root_quotient (InverseFunctionDerivativeLaws.complex_with_heads E) hs hc h1 hy.1 hy.2).1, mul_inv (4 * c), ← mul_assoc]
 
 end OSR.Toolkit

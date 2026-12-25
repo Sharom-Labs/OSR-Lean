@@ -27,7 +27,7 @@ namespace OSR.Toolkit
 open OSR.Heads Filter Topology Complex
 
 /-- A function with derivative `0` off `[0, ∞)` is constant there. -/
-theorem eq_at_neg_one {f : ℂ → ℂ} (h : ∀ w, -w ∈ slitPlane → HasDerivAt f 0 w) {w : ℂ}
+theorem eq_value_neg_one_of_hasDerivAt_zero {f : ℂ → ℂ} (h : ∀ w, -w ∈ slitPlane → HasDerivAt f 0 w) {w : ℂ}
     (hw : -w ∈ slitPlane) : f w = f (-1) := by
   have h1 : ∀ u ∈ slitPlane, HasDerivAt (fun u => f (-u)) 0 u := fun u hu =>
     ((h (-u) (by simpa using hu)).comp u (hasDerivAt_neg u)).congr_deriv (by simp)
@@ -37,47 +37,47 @@ theorem eq_at_neg_one {f : ℂ → ℂ} (h : ∀ w, -w ∈ slitPlane → HasDeri
     one_mem_slitPlane
   simpa using h2
 
-theorem ne_zero_of_neg {w : ℂ} (hw : -w ∈ slitPlane) : w ≠ 0 :=
+theorem ne_zero_of_neg_mem_slitPlane {w : ℂ} (hw : -w ∈ slitPlane) : w ≠ 0 :=
   neg_ne_zero.1 (slitPlane_ne_zero hw)
 
-theorem mem_plane {w : ℂ} (hw : -w ∈ slitPlane) : w ∈ polyLogPlane := by
+theorem mem_polyLogPlane_of_neg_mem_slitPlane {w : ℂ} (hw : -w ∈ slitPlane) : w ∈ polyLogPlane := by
   rcases mem_slitPlane_iff.1 hw with h | h
   · exact .inr (by simp at h; linarith)
   · exact .inl (by simpa using h)
 
-theorem inv_neg_mem {w : ℂ} (hw : -w ∈ slitPlane) : -w⁻¹ ∈ slitPlane := by
+theorem neg_inv_mem_slitPlane_of_neg_mem {w : ℂ} (hw : -w ∈ slitPlane) : -w⁻¹ ∈ slitPlane := by
   rw [← inv_neg]
   exact inv_mem_slitPlane hw
 
 theorem hasDerivAt_log_neg {w : ℂ} (hw : -w ∈ slitPlane) :
     HasDerivAt (fun v => log (-v)) w⁻¹ w :=
   ((hasDerivAt_log hw).comp w (hasDerivAt_neg w)).congr_deriv (by
-    have := ne_zero_of_neg hw
+    have := ne_zero_of_neg_mem_slitPlane hw
     field_simp)
 
 /-- The derivative of `Li_s (1/w)`. -/
 theorem hasDerivAt_polyLog_inv (s : ℂ) {w : ℂ} (hw : -w ∈ slitPlane) :
     HasDerivAt (fun v => complexPolyLog s v⁻¹) (-(complexPolyLog (s - 1) w⁻¹ / w)) w := by
-  have h0 := ne_zero_of_neg hw
-  refine ((hasDerivAt_complexPolyLog s (mem_plane (inv_neg_mem hw)) (inv_ne_zero h0)).comp w
+  have h0 := ne_zero_of_neg_mem_slitPlane hw
+  refine ((hasDerivAt_complexPolyLog s (mem_polyLogPlane_of_neg_mem_slitPlane (neg_inv_mem_slitPlane_of_neg_mem hw)) (inv_ne_zero h0)).comp w
     (hasDerivAt_inv h0)).congr_deriv ?_
   field_simp
 
-theorem inversion_one {w : ℂ} (hw : -w ∈ slitPlane) :
+theorem complexPolyLog_one_sub_inv {w : ℂ} (hw : -w ∈ slitPlane) :
     complexPolyLog 1 w - complexPolyLog 1 w⁻¹ = -log (-w) := by
-  have h := eq_at_neg_one (f := fun w => complexPolyLog 1 w - complexPolyLog 1 w⁻¹ + log (-w))
+  have h := eq_value_neg_one_of_hasDerivAt_zero (f := fun w => complexPolyLog 1 w - complexPolyLog 1 w⁻¹ + log (-w))
     (fun w hw => ?_) hw
   · simp at h
     linear_combination h
-  · have h0 := ne_zero_of_neg hw
+  · have h0 := ne_zero_of_neg_mem_slitPlane hw
     have h1 : 1 - w ≠ 0 := fun h => by
-      have := mem_plane hw
+      have := mem_polyLogPlane_of_neg_mem_slitPlane hw
       rw [← sub_eq_zero.1 h] at this
       simp [polyLogPlane] at this
-    refine (((hasDerivAt_complexPolyLog 1 (mem_plane hw) h0).fun_sub
+    refine (((hasDerivAt_complexPolyLog 1 (mem_polyLogPlane_of_neg_mem_slitPlane hw) h0).fun_sub
       (hasDerivAt_polyLog_inv 1 hw)).fun_add (hasDerivAt_log_neg hw)).congr_deriv ?_
-    rw [sub_self, complexPolyLog_zero_left (mem_plane hw),
-      complexPolyLog_zero_left (mem_plane (inv_neg_mem hw))]
+    rw [sub_self, complexPolyLog_zero_left (mem_polyLogPlane_of_neg_mem_slitPlane hw),
+      complexPolyLog_zero_left (mem_polyLogPlane_of_neg_mem_slitPlane (neg_inv_mem_slitPlane_of_neg_mem hw))]
     have h2 : 1 - w⁻¹ ≠ 0 := by
       rw [show 1 - w⁻¹ = -((1 - w) * w⁻¹) by field_simp; ring]
       exact neg_ne_zero.2 (mul_ne_zero h1 (inv_ne_zero h0))
@@ -116,11 +116,11 @@ theorem complexPolyLog_neg_one {k : ℕ} (hk : 2 ≤ k) {Z : ℝ}
   -- The even terms twice, minus all terms.
   have h2 : HasSum (fun n : ℕ => if Even n then 2 * ((1 : ℝ) / (n : ℝ) ^ k) else 0) (2 / 2 ^ k * Z) := by
     refine ((mul_right_injective₀ (two_ne_zero (α := ℕ))).hasSum_iff fun n hn => ?_).1 ?_
-    · refine if_neg fun h => hn ?_
+    · refine ite_eq_right fun h => hn ?_
       obtain ⟨m, rfl⟩ := h
       exact ⟨m, by simp [two_mul]⟩
     · refine (hZ.mul_left (2 / 2 ^ k)).congr_fun fun n => ?_
-      simp only [Function.comp_apply, even_two_mul, if_true]
+      simp only [Function.comp_apply, even_two_mul, ite_true]
       push_cast
       rw [mul_pow]
       field_simp
@@ -146,57 +146,57 @@ theorem complexPolyLog_neg_one {k : ℕ} (hk : 2 ≤ k) {Z : ℝ}
   simp [h7]
   ring
 
-theorem inversion_two {w : ℂ} (hw : -w ∈ slitPlane) :
+theorem complexPolyLog_two_add_inv {w : ℂ} (hw : -w ∈ slitPlane) :
     complexPolyLog 2 w + complexPolyLog 2 w⁻¹ = -Real.pi ^ 2 / 6 - log (-w) ^ 2 / 2 := by
-  have h := eq_at_neg_one (f := fun w => complexPolyLog 2 w + complexPolyLog 2 w⁻¹ + log (-w) ^ 2 / 2)
+  have h := eq_value_neg_one_of_hasDerivAt_zero (f := fun w => complexPolyLog 2 w + complexPolyLog 2 w⁻¹ + log (-w) ^ 2 / 2)
     (fun w hw => ?_) hw
   · have h1 := complexPolyLog_neg_one le_rfl hasSum_zeta_two
     norm_num at h h1
     rw [h1] at h
     push_cast at h
     linear_combination h
-  · have h0 := ne_zero_of_neg hw
-    refine (((hasDerivAt_complexPolyLog 2 (mem_plane hw) h0).fun_add
+  · have h0 := ne_zero_of_neg_mem_slitPlane hw
+    refine (((hasDerivAt_complexPolyLog 2 (mem_polyLogPlane_of_neg_mem_slitPlane hw) h0).fun_add
       (hasDerivAt_polyLog_inv 2 hw)).fun_add
         (((hasDerivAt_log_neg hw).fun_pow 2).div_const 2)).congr_deriv ?_
     rw [show (2 : ℂ) - 1 = 1 by norm_num]
     push_cast
-    linear_combination w⁻¹ * inversion_one hw
+    linear_combination w⁻¹ * complexPolyLog_one_sub_inv hw
 
-theorem inversion_three {w : ℂ} (hw : -w ∈ slitPlane) :
+theorem complexPolyLog_three_sub_inv {w : ℂ} (hw : -w ∈ slitPlane) :
     complexPolyLog 3 w - complexPolyLog 3 w⁻¹ =
       -(Real.pi ^ 2 / 6 * log (-w)) - log (-w) ^ 3 / 6 := by
-  have h := eq_at_neg_one (f := fun w => complexPolyLog 3 w - complexPolyLog 3 w⁻¹ +
+  have h := eq_value_neg_one_of_hasDerivAt_zero (f := fun w => complexPolyLog 3 w - complexPolyLog 3 w⁻¹ +
     Real.pi ^ 2 / 6 * log (-w) + log (-w) ^ 3 / 6) (fun w hw => ?_) hw
   · norm_num at h
     linear_combination h
-  · have h0 := ne_zero_of_neg hw
+  · have h0 := ne_zero_of_neg_mem_slitPlane hw
     have hl := hasDerivAt_log_neg hw
-    refine ((((hasDerivAt_complexPolyLog 3 (mem_plane hw) h0).fun_sub
+    refine ((((hasDerivAt_complexPolyLog 3 (mem_polyLogPlane_of_neg_mem_slitPlane hw) h0).fun_sub
       (hasDerivAt_polyLog_inv 3 hw)).fun_add (hl.const_mul (Real.pi ^ 2 / 6 : ℂ))).fun_add
         ((hl.fun_pow 3).div_const 6)).congr_deriv ?_
     rw [show (3 : ℂ) - 1 = 2 by norm_num]
     push_cast
-    linear_combination w⁻¹ * inversion_two hw
+    linear_combination w⁻¹ * complexPolyLog_two_add_inv hw
 
-theorem inversion_four {w : ℂ} (hw : -w ∈ slitPlane) :
+theorem complexPolyLog_four_add_inv {w : ℂ} (hw : -w ∈ slitPlane) :
     complexPolyLog 4 w + complexPolyLog 4 w⁻¹ =
       -(7 * Real.pi ^ 4 / 360) - Real.pi ^ 2 / 12 * log (-w) ^ 2 - log (-w) ^ 4 / 24 := by
-  have h := eq_at_neg_one (f := fun w => complexPolyLog 4 w + complexPolyLog 4 w⁻¹ +
+  have h := eq_value_neg_one_of_hasDerivAt_zero (f := fun w => complexPolyLog 4 w + complexPolyLog 4 w⁻¹ +
     Real.pi ^ 2 / 12 * log (-w) ^ 2 + log (-w) ^ 4 / 24) (fun w hw => ?_) hw
   · have h1 := complexPolyLog_neg_one (by norm_num) hasSum_zeta_four
     norm_num at h h1
     rw [h1] at h
     push_cast at h
     linear_combination h
-  · have h0 := ne_zero_of_neg hw
+  · have h0 := ne_zero_of_neg_mem_slitPlane hw
     have hl := hasDerivAt_log_neg hw
-    refine ((((hasDerivAt_complexPolyLog 4 (mem_plane hw) h0).fun_add
+    refine ((((hasDerivAt_complexPolyLog 4 (mem_polyLogPlane_of_neg_mem_slitPlane hw) h0).fun_add
       (hasDerivAt_polyLog_inv 4 hw)).fun_add ((hl.fun_pow 2).const_mul (Real.pi ^ 2 / 12 : ℂ))).fun_add
         ((hl.fun_pow 4).div_const 24)).congr_deriv ?_
     rw [show (4 : ℂ) - 1 = 3 by norm_num]
     push_cast
-    linear_combination w⁻¹ * inversion_three hw
+    linear_combination w⁻¹ * complexPolyLog_three_sub_inv hw
 
 section Limit
 
@@ -240,7 +240,7 @@ theorem tendsto_polyLog_inv (hz : 1 < z) (n : ℝ) :
       (differentiableAt_complexPolyLog n h1).continuousAt (continuousAt_inv₀ h0))).tendsto
   simpa [realPolyLog, Function.comp_def] using h2
 
-theorem neg_mem_of_im {w : ℂ} (hw : w.im ≠ 0) : -w ∈ slitPlane :=
+theorem neg_mem_slitPlane_of_im_ne_zero {w : ℂ} (hw : w.im ≠ 0) : -w ∈ slitPlane :=
   mem_slitPlane_iff.2 (.inr (by simpa using hw))
 
 /-- **Order 2.** -/
@@ -255,7 +255,7 @@ theorem tendsto_re_complexPolyLog_two (hz : 1 < z) :
   convert h4.congr' ?_ using 2
   · ring
   · filter_upwards [self_mem_nhdsWithin] with w hw
-    have h5 := congr_arg re (eq_sub_of_add_eq (inversion_two (neg_mem_of_im hw)))
+    have h5 := congr_arg re (eq_sub_of_add_eq (complexPolyLog_two_add_inv (neg_mem_slitPlane_of_im_ne_zero hw)))
     generalize log (-w) = l at *
     rw [h5]
     simp [← ofReal_pow, pow_two]
@@ -274,7 +274,7 @@ theorem tendsto_re_complexPolyLog_three (hz : 1 < z) :
   convert h4.congr' ?_ using 2
   · ring
   · filter_upwards [self_mem_nhdsWithin] with w hw
-    have h5 := congr_arg re (sub_eq_iff_eq_add.1 (inversion_three (neg_mem_of_im hw)))
+    have h5 := congr_arg re (sub_eq_iff_eq_add.1 (complexPolyLog_three_sub_inv (neg_mem_slitPlane_of_im_ne_zero hw)))
     generalize log (-w) = l at *
     rw [h5]
     simp [← ofReal_pow, pow_succ]
@@ -294,7 +294,7 @@ theorem tendsto_re_complexPolyLog_four (hz : 1 < z) :
   convert h4.congr' ?_ using 2
   · ring
   · filter_upwards [self_mem_nhdsWithin] with w hw
-    have h5 := congr_arg re (eq_sub_of_add_eq (inversion_four (neg_mem_of_im hw)))
+    have h5 := congr_arg re (eq_sub_of_add_eq (complexPolyLog_four_add_inv (neg_mem_slitPlane_of_im_ne_zero hw)))
     generalize log (-w) = l at *
     rw [h5]
     simp [← ofReal_pow, pow_succ]

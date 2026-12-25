@@ -8,7 +8,7 @@ import Mathlib.Data.String.Basic
 /-! # A logarithm and two integrals at a cube root
 
 Results `A + c₁ ∫ H₁ + c₂ ∫ H₂`, where both integrals are taken at the same `y = g(x)` and `A` is
-free of integrals (`antiderivSubstHoldsF_two`), and the partial fractions of `1/((a + b x) u)` and
+free of integrals (`substitutionHoldsForAllExponents_two_integrals`), and the partial fractions of `1/((a + b x) u)` and
 `1/((a + b x) u²)` for `u³ = c + d x`. -/
 
 namespace OSR.Toolkit
@@ -16,32 +16,32 @@ namespace OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
 section
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I} {x n₁ n₂ : String}
-  {cs : List Cond} {F G H₁ H₂ g : Expr}
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} {x n₁ n₂ : String}
+  {cs : List Condition} {F G H₁ H₂ g : Expr}
 
-theorem antiderivSubstHoldsF_two (hn : n₂ ≠ n₁)
-    (h : ∀ env : String → 𝕜, (∀ c ∈ cs, CondF I P env c) → ∃ (c₁ c₂ : 𝕜) (A : 𝕜 → 𝕜), ∀ t : 𝕜,
-      DefinedF I P (Function.update env x t) F → ∃ g' A' : 𝕜,
-        DefinedF I P (Function.update env x t) g ∧
-        HasDerivAt (fun v => evalF I P (Function.update env x v) g) g' t ∧
-        (∀ᶠ u in 𝓝 (evalF I P (Function.update env x t) g),
-          DefinedF I P (Function.update env x u) H₁ ∧ DefinedF I P (Function.update env x u) H₂) ∧
+theorem substitutionHoldsForAllExponents_two_integrals (hn : n₂ ≠ n₁)
+    (h : ∀ env : String → 𝕜, (∀ c ∈ cs, ConditionHoldsWithPowers I P env c) → ∃ (c₁ c₂ : 𝕜) (A : 𝕜 → 𝕜), ∀ t : 𝕜,
+      DefinedWithPowers I P (Function.update env x t) F → ∃ g' A' : 𝕜,
+        DefinedWithPowers I P (Function.update env x t) g ∧
+        HasDerivAt (fun v => evalWithPowers I P (Function.update env x v) g) g' t ∧
+        (∀ᶠ u in 𝓝 (evalWithPowers I P (Function.update env x t) g),
+          DefinedWithPowers I P (Function.update env x u) H₁ ∧ DefinedWithPowers I P (Function.update env x u) H₂) ∧
         HasDerivAt A A' t ∧
-        evalF I P (Function.update env x t) F =
-          A' + c₁ * (evalF I P (Function.update env x (evalF I P (Function.update env x t) g)) H₁ * g') +
-            c₂ * (evalF I P (Function.update env x (evalF I P (Function.update env x t) g)) H₂ * g') ∧
+        evalWithPowers I P (Function.update env x t) F =
+          A' + c₁ * (evalWithPowers I P (Function.update env x (evalWithPowers I P (Function.update env x t) g)) H₁ * g') +
+            c₂ * (evalWithPowers I P (Function.update env x (evalWithPowers I P (Function.update env x t) g)) H₂ * g') ∧
         ∀ Φ : String → 𝕜 → 𝕜,
-          DefinedF I P (substEnvF I P env [n₁, n₂] [(n₁, g), (n₂, g)] Φ x t) G ∧
-          evalF I P (substEnvF I P env [n₁, n₂] [(n₁, g), (n₂, g)] Φ x t) G =
-            A t + c₁ * Φ n₁ (evalF I P (Function.update env x t) g) +
-              c₂ * Φ n₂ (evalF I P (Function.update env x t) g)) :
-    AntiderivSubstHoldsF I P x cs F G [(n₁, H₁), (n₂, H₂)] [(n₁, g), (n₂, g)] := by
+          DefinedWithPowers I P (assignmentWithSubstitutedIntegralValuesWithPowers I P env [n₁, n₂] [(n₁, g), (n₂, g)] Φ x t) G ∧
+          evalWithPowers I P (assignmentWithSubstitutedIntegralValuesWithPowers I P env [n₁, n₂] [(n₁, g), (n₂, g)] Φ x t) G =
+            A t + c₁ * Φ n₁ (evalWithPowers I P (Function.update env x t) g) +
+              c₂ * Φ n₂ (evalWithPowers I P (Function.update env x t) g)) :
+    SubstitutionHoldsForAllExponents I P x cs F G [(n₁, H₁), (n₂, H₂)] [(n₁, g), (n₂, g)] := by
   intro env hcs t hF
   obtain ⟨c₁, c₂, A, h⟩ := h env hcs
-  have a₁ : ∀ v, substAtF I P env [(n₁, g), (n₂, g)] x n₁ v = evalF I P (Function.update env x v) g :=
-    fun v => by simp [substAtF]
-  have a₂ : ∀ v, substAtF I P env [(n₁, g), (n₂, g)] x n₂ v = evalF I P (Function.update env x v) g :=
-    fun v => by simp [substAtF, List.lookup, beq_false_of_ne hn]
+  have a₁ : ∀ v, substitutedValueAtWithPowers I P env [(n₁, g), (n₂, g)] x n₁ v = evalWithPowers I P (Function.update env x v) g :=
+    fun v => by simp [substitutedValueAtWithPowers]
+  have a₂ : ∀ v, substitutedValueAtWithPowers I P env [(n₁, g), (n₂, g)] x n₂ v = evalWithPowers I P (Function.update env x v) g :=
+    fun v => by simp [substitutedValueAtWithPowers, List.lookup, beq_false_of_ne hn]
   obtain ⟨g', A', hg, hd, hH, hA, hFt, -⟩ := h t hF.self_of_nhds
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨hF.mono fun v hv => ?_, ?_⟩⟩
   · rcases List.mem_cons.1 hi with rfl | hi
@@ -65,47 +65,47 @@ theorem antiderivSubstHoldsF_two (hn : n₂ ≠ n₁)
     obtain ⟨-, -, -, -, -, -, -, hG⟩ := h v hv
     exact (hG Φ).2
 
-/-- `antiderivSubstHoldsF_two` in terms of `Dom` and `val`. -/
-theorem Laws.subst_two (L : Laws I P) (hn : n₂ ≠ n₁)
-    (h : ∀ env : String → 𝕜, Conds I P env cs → ∃ (c₁ c₂ : 𝕜) (A y : 𝕜 → 𝕜),
-      (∀ v, val I P (Function.update env x v) g = y v) ∧ ∀ t : 𝕜,
-      Dom I P (Function.update env x t) F → ∃ g' A' : 𝕜,
-        Dom I P (Function.update env x t) g ∧ HasDerivAt y g' t ∧
-        (∀ᶠ u in 𝓝 (y t), Dom I P (Function.update env x u) H₁ ∧
-          Dom I P (Function.update env x u) H₂) ∧
+/-- `substitutionHoldsForAllExponents_two_integrals` in terms of `TermIsDefined` and `exprValue`. -/
+theorem InterpretationLaws.substitution_holds_two_integrals (L : InterpretationLaws I P) (hn : n₂ ≠ n₁)
+    (h : ∀ env : String → 𝕜, AllConditionsHold I P env cs → ∃ (c₁ c₂ : 𝕜) (A y : 𝕜 → 𝕜),
+      (∀ v, exprValue I P (Function.update env x v) g = y v) ∧ ∀ t : 𝕜,
+      TermIsDefined I P (Function.update env x t) F → ∃ g' A' : 𝕜,
+        TermIsDefined I P (Function.update env x t) g ∧ HasDerivAt y g' t ∧
+        (∀ᶠ u in 𝓝 (y t), TermIsDefined I P (Function.update env x u) H₁ ∧
+          TermIsDefined I P (Function.update env x u) H₂) ∧
         HasDerivAt A A' t ∧
-        val I P (Function.update env x t) F =
-          A' + c₁ * (val I P (Function.update env x (y t)) H₁ * g') +
-            c₂ * (val I P (Function.update env x (y t)) H₂ * g') ∧
+        exprValue I P (Function.update env x t) F =
+          A' + c₁ * (exprValue I P (Function.update env x (y t)) H₁ * g') +
+            c₂ * (exprValue I P (Function.update env x (y t)) H₂ * g') ∧
         ∀ Φ : String → 𝕜 → 𝕜,
-          Dom I P (substEnvF I P env [n₁, n₂] [(n₁, g), (n₂, g)] Φ x t) G ∧
-          val I P (substEnvF I P env [n₁, n₂] [(n₁, g), (n₂, g)] Φ x t) G =
+          TermIsDefined I P (assignmentWithSubstitutedIntegralValuesWithPowers I P env [n₁, n₂] [(n₁, g), (n₂, g)] Φ x t) G ∧
+          exprValue I P (assignmentWithSubstitutedIntegralValuesWithPowers I P env [n₁, n₂] [(n₁, g), (n₂, g)] Φ x t) G =
             A t + c₁ * Φ n₁ (y t) + c₂ * Φ n₂ (y t)) :
-    AntiderivSubstHoldsF I P x cs F G [(n₁, H₁), (n₂, H₂)] [(n₁, g), (n₂, g)] := by
-  refine antiderivSubstHoldsF_two hn fun env hc => ?_
-  have hc' : ∀ cs : List Cond, (∀ c ∈ cs, CondF I P env c) → Conds I P env cs := by
+    SubstitutionHoldsForAllExponents I P x cs F G [(n₁, H₁), (n₂, H₂)] [(n₁, g), (n₂, g)] := by
+  refine substitutionHoldsForAllExponents_two_integrals hn fun env hc => ?_
+  have hc' : ∀ cs : List Condition, (∀ c ∈ cs, ConditionHoldsWithPowers I P env c) → AllConditionsHold I P env cs := by
     intro cs
     induction cs with
     | nil => exact fun _ => trivial
     | cons c cs ih =>
-      exact fun h => ⟨(L.cond env c).1 (h c (by simp)), ih fun d hd => h d (by simp [hd])⟩
+      exact fun h => ⟨(L.conditionHoldsWithPowers_iff_conditionHolds env c).1 (h c (by simp)), ih fun d hd => h d (by simp [hd])⟩
   obtain ⟨c₁, c₂, A, y, hy, h⟩ := h env (hc' cs hc)
-  have hy' : ∀ v, evalF I P (Function.update env x v) g = y v := fun v => (L.read _ _).1.trans (hy v)
+  have hy' : ∀ v, evalWithPowers I P (Function.update env x v) g = y v := fun v => (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).1.trans (hy v)
   refine ⟨c₁, c₂, A, fun t hF => ?_⟩
-  obtain ⟨g', A', h1, h2, h3, h4, h5, h6⟩ := h t ((L.read _ _).2.1 hF)
+  obtain ⟨g', A', h1, h2, h3, h4, h5, h6⟩ := h t ((L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 hF)
   simp only [hy']
-  refine ⟨g', A', (L.read _ _).2.2 h1, h2, h3.mono fun u hu =>
-    ⟨(L.read _ _).2.2 hu.1, (L.read _ _).2.2 hu.2⟩, h4, ?_, fun Φ =>
-      ⟨(L.read _ _).2.2 (h6 Φ).1, (L.read _ _).1.trans (h6 Φ).2⟩⟩
-  rw [(L.read _ F).1, (L.read _ H₁).1, (L.read _ H₂).1]
+  refine ⟨g', A', (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.2 h1, h2, h3.mono fun u hu =>
+    ⟨(L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.2 hu.1, (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.2 hu.2⟩, h4, ?_, fun Φ =>
+      ⟨(L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.2 (h6 Φ).1, (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).1.trans (h6 Φ).2⟩⟩
+  rw [(L.evalWithPowers_eq_exprValue_and_defined_iff _ F).1, (L.evalWithPowers_eq_exprValue_and_defined_iff _ H₁).1, (L.evalWithPowers_eq_exprValue_and_defined_iff _ H₂).1]
   exact h5
 end
 
 section
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
 /-- `1/3` and `2/3` are no integers. -/
-theorem of_thirds {e : 𝕜} {Q : ℤ → Prop} {p : Prop} (he : e = 1 * 3⁻¹ ∨ e = 2 * 3⁻¹)
+theorem right_of_thirds_int_or {e : 𝕜} {Q : ℤ → Prop} {p : Prop} (he : e = 1 * 3⁻¹ ∨ e = 2 * 3⁻¹)
     (h : (∃ n : ℤ, e = n ∧ Q n) ∨ p) : p := by
   refine h.resolve_left ?_
   rintro ⟨n, hn, -⟩
@@ -118,7 +118,7 @@ theorem of_thirds {e : 𝕜} {Q : ℤ → Prop} {p : Prop} (he : e = 1 * 3⁻¹ 
     omega
 
 /-- `u = z^(1/3)` for `z = c + d x`. -/
-theorem PolyLaws.cube_root (L : PolyLaws I P) {c d x : 𝕜}
+theorem PolynomialLawsNearPoint.hasDerivAt_cube_root_linear (L : PolynomialLawsNearPoint I P) {c d x : 𝕜}
     (h : P.powDefined (c + d * x) (1 * 3⁻¹)) :
     P.pow (c + d * x) (1 * 3⁻¹) ^ 3 = c + d * x ∧ P.pow (c + d * x) (1 * 3⁻¹) ≠ 0 ∧
       HasDerivAt (fun v => P.pow (c + d * v) (1 * 3⁻¹))
@@ -140,7 +140,7 @@ theorem PolyLaws.cube_root (L : PolyLaws I P) {c d x : 𝕜}
   field_simp
 
 /-- `u = z^(1/3)` and `z^(2/3) = u²`, from the second one. -/
-theorem PolyLaws.cube_root_sq (L : PolyLaws I P) {z : 𝕜} (h : P.powDefined z (2 * 3⁻¹)) :
+theorem PolynomialLawsNearPoint.pow_two_thirds_eq_cube_root_sq (L : PolynomialLawsNearPoint I P) {z : 𝕜} (h : P.powDefined z (2 * 3⁻¹)) :
     P.powDefined z (1 * 3⁻¹) ∧ P.pow z (2 * 3⁻¹) = P.pow z (1 * 3⁻¹) ^ 2 := by
   have h1 : P.powDefined z (1 * 3⁻¹) := L.pow_of_nonint _ _ _ (by
     rintro ⟨k, hk⟩
@@ -154,18 +154,18 @@ theorem PolyLaws.cube_root_sq (L : PolyLaws I P) {z : 𝕜} (h : P.powDefined z 
 
 omit [CharZero 𝕜] in
 /-- The denominators of the partial fractions, for `u³ - r³ = d w/b ≠ 0`. -/
-theorem cube_factors {b d r u w : 𝕜} (hd : d ≠ 0) (hw : w ≠ 0) (h : b * (u ^ 3 - r ^ 3) = d * w) :
+theorem cube_difference_factors_ne_zero {b d r u w : 𝕜} (hd : d ≠ 0) (hw : w ≠ 0) (h : b * (u ^ 3 - r ^ 3) = d * w) :
     r + -1 * u ≠ 0 ∧ r ^ 2 + r * u + u ^ 2 ≠ 0 := by
   have h1 : -b * (r + -1 * u) * (r ^ 2 + r * u + u ^ 2) = d * w := by linear_combination h
   have h2 := h1 ▸ mul_ne_zero hd hw
   exact ⟨right_ne_zero_of_mul (left_ne_zero_of_mul h2), right_ne_zero_of_mul h2⟩
 
-theorem cube_fractions_one {b d r u w k : 𝕜} (hb : b ≠ 0) (hd : d ≠ 0) (hr : r ≠ 0) (hk : k ≠ 0)
+theorem inv_mul_cube_root_partial_fractions {b d r u w k : 𝕜} (hb : b ≠ 0) (hd : d ≠ 0) (hr : r ≠ 0) (hk : k ≠ 0)
     (hw : w ≠ 0) (hu : u ≠ 0) (h : b * (u ^ 3 - r ^ 3) = d * w) :
     1 * (w * u)⁻¹ = -1 * ((k * w)⁻¹ * (k * b)) * (2 * b * r)⁻¹ +
       -1 * 3 * (2 * b * r)⁻¹ * (1 * (r + -1 * u)⁻¹ * (d * (3 * u ^ 2)⁻¹)) +
       3 * (2 * b)⁻¹ * (1 * (r ^ 2 + r * u + u ^ 2)⁻¹ * (d * (3 * u ^ 2)⁻¹)) := by
-  obtain ⟨h1, h2⟩ := cube_factors hd hw h
+  obtain ⟨h1, h2⟩ := cube_difference_factors_ne_zero hd hw h
   have h3 : w = b * (u ^ 3 - r ^ 3) * d⁻¹ := by rw [h]; field_simp
   have h4 : u ^ 3 - r ^ 3 = -(r + -1 * u) * (r ^ 2 + r * u + u ^ 2) := by ring
   rw [h4] at h3
@@ -176,12 +176,12 @@ theorem cube_fractions_one {b d r u w k : 𝕜} (hb : b ≠ 0) (hd : d ≠ 0) (h
   subst hD hE
   ring
 
-theorem cube_fractions_two {b d r u w k : 𝕜} (hb : b ≠ 0) (hd : d ≠ 0) (hr : r ≠ 0) (hk : k ≠ 0)
+theorem inv_mul_cube_root_sq_partial_fractions {b d r u w k : 𝕜} (hb : b ≠ 0) (hd : d ≠ 0) (hr : r ≠ 0) (hk : k ≠ 0)
     (hw : w ≠ 0) (hu : u ≠ 0) (h : b * (u ^ 3 - r ^ 3) = d * w) :
     1 * (w * u ^ 2)⁻¹ = -1 * ((k * w)⁻¹ * (k * b)) * (2 * b * r ^ 2)⁻¹ +
       -1 * 3 * (2 * b * r ^ 2)⁻¹ * (1 * (r + -1 * u)⁻¹ * (d * (3 * u ^ 2)⁻¹)) +
       -1 * 3 * (2 * b * r)⁻¹ * (1 * (r ^ 2 + r * u + u ^ 2)⁻¹ * (d * (3 * u ^ 2)⁻¹)) := by
-  obtain ⟨h1, h2⟩ := cube_factors hd hw h
+  obtain ⟨h1, h2⟩ := cube_difference_factors_ne_zero hd hw h
   have h3 : w = b * (u ^ 3 - r ^ 3) * d⁻¹ := by rw [h]; field_simp
   have h4 : u ^ 3 - r ^ 3 = -(r + -1 * u) * (r ^ 2 + r * u + u ^ 2) := by ring
   rw [h4] at h3

@@ -35,12 +35,12 @@ noncomputable def complexCoshIntegral (z : ℂ) : ℂ :=
 
 theorem hasDerivAt_realCoshIntegral {x : ℝ} (hx : 0 < x) :
     HasDerivAt realCoshIntegral (Real.cosh x / x) x :=
-  slope_log_deriv _ hx.ne' Real.cosh_zero (Real.hasDerivAt_log hx.ne')
+  hasDerivAt_log_add_slope_integral _ hx.ne' Real.cosh_zero (Real.hasDerivAt_log hx.ne')
     (hasDerivAt_realSlopeIntegral Real.differentiable_cosh x)
 
 theorem hasDerivAt_complexCoshIntegral {z : ℂ} (hz : z ∈ Complex.slitPlane) :
     HasDerivAt complexCoshIntegral (Complex.cosh z / z) z :=
-  slope_log_deriv _ (Complex.slitPlane_ne_zero hz) Complex.cosh_zero (Complex.hasDerivAt_log hz)
+  hasDerivAt_log_add_slope_integral _ (Complex.slitPlane_ne_zero hz) Complex.cosh_zero (Complex.hasDerivAt_log hz)
     (hasDerivAt_complexSlopeIntegral Complex.differentiable_cosh z)
 
 /-- The complex function extends the real one. -/
@@ -52,7 +52,7 @@ theorem complexCoshIntegral_ofReal {x : ℝ} (hx : 0 < x) : complexCoshIntegral 
   rfl
 
 /-- RUBI's `CoshIntegral[z]`. -/
-noncomputable def coshIntegral : HeadSem where
+noncomputable def coshIntegral : HeadSemantics where
   sym := ⟨"rubi1", "CoshIntegral"⟩
   real := some (.point (fun xs => match xs with | [x] => realCoshIntegral x | _ => 0)
     (fun xs => match xs with | [x] => 0 < x | _ => False))

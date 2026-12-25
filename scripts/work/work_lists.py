@@ -40,6 +40,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import claims as claims_mod  # noqa: E402
 import fullform as ff  # noqa: E402
 import layout as layout_mod  # noqa: E402
+import rule_names  # noqa: E402
 import scratch as scratch_mod  # noqa: E402
 
 ROOT = layout_mod.ROOT
@@ -102,7 +103,7 @@ def similarity(a: collections.Counter, b: collections.Counter) -> float:
 
 
 def exponent_signal(rule: Rule, heads: bool = False) -> str:
-    plain, full = ("a `_v2_` proof", "with a `_v2fractional_` proof") if heads \
+    plain, full = ("a proof for integer exponents, with the rule's heads", "with a proof for all exponents and the rule's heads") if heads \
         else ("a v1 proof", "under fractional_powers/1")
     pattern, conds, _ = rule.tree
     syms, fractional = ff.exponent_symbols(pattern)
@@ -194,8 +195,7 @@ def build(status: dict, placements: dict, claims: dict[str, claims_mod.Claim]) -
             "id": place.id,
             "declaration": place.rule_declaration,
             "theorems": [t for t in place.theorems
-                         if any(t.endswith({"R": "_real", "C": "_complex"}[d]) for d in open_domains)
-                         and (not heads or "_v2" in t)],
+                         if any(rule_names.is_over(t, {"R": "real", "C": "complex"}[d]) for d in open_domains)],
             "status": {"R": LABELS.get(row["R"], row["R"]), "C": LABELS.get(row["C"], row["C"])},
             "open": open_domains,
             "task": task,
@@ -253,9 +253,8 @@ def md_rule(i: dict) -> str:
     lines = [f"### {i['rule']} `{i['declaration'].rsplit('.', 1)[-1]}` ({i['difficulty']})", ""]
     lines.append(f"- Open: {', '.join({'R': 'ℝ', 'C': 'ℂ'}[d] for d in i['open'])}; "
                  f"ℝ {i['status']['R']}, ℂ {i['status']['C']}. Task: {i['task']}.")
-    v2 = any("_v2" in t for t in i["theorems"][:2])
     lines.append(f"- Theorems to add: {', '.join('`' + t.rsplit('.', 1)[-1] + '`' for t in i['theorems'][:2])}"
-                 f" (or {'`_v2fractional_`' if v2 else '`_fractional_`'}, `_counterexample_` forms; "
+                 " (or `_integer_exponents`, `_not_holds_` forms; "
                  "CONTRIBUTING.md, Names).")
     if i["exponents"]:
         lines.append(f"- Exponents: {i['exponents']}.")

@@ -1,17 +1,17 @@
 module
 
-public import OSR.Rubi.C5.S5_1_1.Proofs
-public import OSR.Rubi.C5.S5_1_2.Proofs
-public import OSR.Rubi.C5.S5_1_3.Proofs1
-public import OSR.Rubi.C5.S5_1_4.Proofs1
-public import OSR.Rubi.C5.S5_1_4.Proofs2
-public import OSR.Rubi.C5.S5_1_6.Proofs2
+public import OSR.Rubi.Chapter05.Section05_01_01.ProofsRules001To006ByReduction
+public import OSR.Rubi.Chapter05.Section05_01_02.ProofsRules004To016OfXPower
+public import OSR.Rubi.Chapter05.Section05_01_03.ProofsRules005To029
+public import OSR.Rubi.Chapter05.Section05_01_04.ProofsRules001To018ByReduction
+public import OSR.Rubi.Chapter05.Section05_01_04.ProofsRules001To104
+public import OSR.Rubi.Chapter05.Section05_01_06.ProofsRules026To031
 public import OSRTest.Witnesses.Applies
 public import OSRTest.Witnesses.SampleValues
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.NormNum.RealSqrt
-import OSR.Rubi.C5.S5_1_4.RuleLemmas
+import OSR.Rubi.Chapter05.Section05_01_04.RuleLemmas
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.InverseHyperbolicCosine
 
@@ -27,51 +27,51 @@ namespace OSR.Toolkit
 section
 open OSR OSR.Calculus Filter Topology
 
-theorem asinLogWeight_parameters (env:String→ℝ) (gs:∀ g∈Rubi.S5_1_4.rule9.conditions,g.Holds .real env)
-    (t:ℝ) (_h:Defined Interp.real (Function.update env "x" t) Rubi.S5_1_4.rule9.body) :
+theorem p_positive_integer_of_arcsin_over_x_conditions (env:String→ℝ) (gs:∀ g∈Rubi.rubi05_01_04Rule009QuadraticBinomialPowerTimesLinearInArcsinOverXReduction.conditions,g.Holds .real env)
+    (t:ℝ) (_h:Defined FieldInterpretation.real (Function.update env "x" t) Rubi.rubi05_01_04Rule009QuadraticBinomialPowerTimesLinearInArcsinOverXReduction.body) :
     ∃ p:ℤ, 0<p ∧ env "p"=(p:ℝ) := by
-  have g1:=gs _ (show Rubi.S5_1_4.rule9.conditions[1]! ∈ Rubi.S5_1_4.rule9.conditions by simp [Rubi.S5_1_4.rule9])
-  have g2:=gs _ (show Rubi.S5_1_4.rule9.conditions[2]! ∈ Rubi.S5_1_4.rule9.conditions by simp [Rubi.S5_1_4.rule9])
-  norm_num [Rubi.S5_1_4.rule9,Defined,eval,Interp.real,Cond.Holds] at g1 g2
+  have g1:=gs _ (show Rubi.rubi05_01_04Rule009QuadraticBinomialPowerTimesLinearInArcsinOverXReduction.conditions[1]! ∈ Rubi.rubi05_01_04Rule009QuadraticBinomialPowerTimesLinearInArcsinOverXReduction.conditions by simp [Rubi.rubi05_01_04Rule009QuadraticBinomialPowerTimesLinearInArcsinOverXReduction])
+  have g2:=gs _ (show Rubi.rubi05_01_04Rule009QuadraticBinomialPowerTimesLinearInArcsinOverXReduction.conditions[2]! ∈ Rubi.rubi05_01_04Rule009QuadraticBinomialPowerTimesLinearInArcsinOverXReduction.conditions by simp [Rubi.rubi05_01_04Rule009QuadraticBinomialPowerTimesLinearInArcsinOverXReduction])
+  norm_num [Rubi.rubi05_01_04Rule009QuadraticBinomialPowerTimesLinearInArcsinOverXReduction,Defined,eval,FieldInterpretation.real,Condition.Holds] at g1 g2
   obtain ⟨p,hp⟩:=g1
-  have ep := (intValue?_eq _ _).1 hp
+  have ep := (intValue?_eq_some_iff _ _).1 hp
   exact ⟨p,by exact_mod_cast (show (0:ℝ)<(p:ℝ) by linarith),ep⟩
 
-theorem asinLogWeight_real_applies : ∃ (ρ:String→ℝ) (t:ℝ),
-    (∀ g∈Rubi.S5_1_4.rule9.conditions,g.Holds .real ρ) ∧
-    (∀ᶠ u in 𝓝 t,Defined Interp.real (Function.update ρ "x" u) Rubi.S5_1_4.rule9.body) ∧
-    eval Interp.real (Function.update ρ "x" t) Rubi.S5_1_4.rule9.body≠0 := ⟨_,(1/2),asinLogWeight_witness⟩
+theorem arcsin_mul_quadratic_pow_div_x_applies_somewhere_real : ∃ (ρ:String→ℝ) (t:ℝ),
+    (∀ g∈Rubi.rubi05_01_04Rule009QuadraticBinomialPowerTimesLinearInArcsinOverXReduction.conditions,g.Holds .real ρ) ∧
+    (∀ᶠ u in 𝓝 t,Defined FieldInterpretation.real (Function.update ρ "x" u) Rubi.rubi05_01_04Rule009QuadraticBinomialPowerTimesLinearInArcsinOverXReduction.body) ∧
+    eval FieldInterpretation.real (Function.update ρ "x" t) Rubi.rubi05_01_04Rule009QuadraticBinomialPowerTimesLinearInArcsinOverXReduction.body≠0 := ⟨_,(1/2),arcsin_over_x_reduction_applies_near_half⟩
 
-theorem asinLogWeight_no_guard_repair (extra : List Cond) (env:String→ℝ) (t:ℝ)
-    (gs:∀ g∈Rubi.S5_1_4.rule9.conditions++extra,g.Holds .real env)
-    (source:∀ᶠ u in 𝓝 t,Defined Interp.real (Function.update env "x" u) Rubi.S5_1_4.rule9.body) :
-    ¬ ({Rubi.S5_1_4.rule9 with conditions:=Rubi.S5_1_4.rule9.conditions++extra} : CRule).Holds .real := by
+theorem arcsin_mul_quadratic_pow_div_x_not_holds_with_extra_conditions (extra : List Condition) (env:String→ℝ) (t:ℝ)
+    (gs:∀ g∈Rubi.rubi05_01_04Rule009QuadraticBinomialPowerTimesLinearInArcsinOverXReduction.conditions++extra,g.Holds .real env)
+    (source:∀ᶠ u in 𝓝 t,Defined FieldInterpretation.real (Function.update env "x" u) Rubi.rubi05_01_04Rule009QuadraticBinomialPowerTimesLinearInArcsinOverXReduction.body) :
+    ¬ ({Rubi.rubi05_01_04Rule009QuadraticBinomialPowerTimesLinearInArcsinOverXReduction with conditions:=Rubi.rubi05_01_04Rule009QuadraticBinomialPowerTimesLinearInArcsinOverXReduction.conditions++extra} : CalculusRule).Holds .real := by
   intro valid
-  have h := (valid env gs t source).1 _ (show Rubi.S5_1_4.rule9.integrals[0]!∈Rubi.S5_1_4.rule9.integrals by simp [Rubi.S5_1_4.rule9])
-  exact asinLogWeight_no_residual env (fun g hg=>gs g (List.mem_append_left _ hg)) t h.self_of_nhds
+  have h := (valid env gs t source).1 _ (show Rubi.rubi05_01_04Rule009QuadraticBinomialPowerTimesLinearInArcsinOverXReduction.integrals[0]!∈Rubi.rubi05_01_04Rule009QuadraticBinomialPowerTimesLinearInArcsinOverXReduction.integrals by simp [Rubi.rubi05_01_04Rule009QuadraticBinomialPowerTimesLinearInArcsinOverXReduction])
+  exact false_of_arcsin_log_weight_residual_defined env (fun g hg=>gs g (List.mem_append_left _ hg)) t h.self_of_nhds
 
-theorem acosLogWeight_parameters (env:String→ℝ) (gs:∀ g∈Rubi.S5_1_4.rule10.conditions,g.Holds .real env)
-    (t:ℝ) (_h:Defined Interp.real (Function.update env "x" t) Rubi.S5_1_4.rule10.body) :
+theorem p_positive_integer_of_arccos_over_x_conditions (env:String→ℝ) (gs:∀ g∈Rubi.rubi05_01_04Rule010QuadraticBinomialPowerTimesLinearInArccosOverXReduction.conditions,g.Holds .real env)
+    (t:ℝ) (_h:Defined FieldInterpretation.real (Function.update env "x" t) Rubi.rubi05_01_04Rule010QuadraticBinomialPowerTimesLinearInArccosOverXReduction.body) :
     ∃ p:ℤ, 0<p ∧ env "p"=(p:ℝ) := by
-  have g1:=gs _ (show Rubi.S5_1_4.rule10.conditions[1]! ∈ Rubi.S5_1_4.rule10.conditions by simp [Rubi.S5_1_4.rule10])
-  have g2:=gs _ (show Rubi.S5_1_4.rule10.conditions[2]! ∈ Rubi.S5_1_4.rule10.conditions by simp [Rubi.S5_1_4.rule10])
-  norm_num [Rubi.S5_1_4.rule10,Defined,eval,Interp.real,Cond.Holds] at g1 g2
+  have g1:=gs _ (show Rubi.rubi05_01_04Rule010QuadraticBinomialPowerTimesLinearInArccosOverXReduction.conditions[1]! ∈ Rubi.rubi05_01_04Rule010QuadraticBinomialPowerTimesLinearInArccosOverXReduction.conditions by simp [Rubi.rubi05_01_04Rule010QuadraticBinomialPowerTimesLinearInArccosOverXReduction])
+  have g2:=gs _ (show Rubi.rubi05_01_04Rule010QuadraticBinomialPowerTimesLinearInArccosOverXReduction.conditions[2]! ∈ Rubi.rubi05_01_04Rule010QuadraticBinomialPowerTimesLinearInArccosOverXReduction.conditions by simp [Rubi.rubi05_01_04Rule010QuadraticBinomialPowerTimesLinearInArccosOverXReduction])
+  norm_num [Rubi.rubi05_01_04Rule010QuadraticBinomialPowerTimesLinearInArccosOverXReduction,Defined,eval,FieldInterpretation.real,Condition.Holds] at g1 g2
   obtain ⟨p,hp⟩:=g1
-  have ep := (intValue?_eq _ _).1 hp
+  have ep := (intValue?_eq_some_iff _ _).1 hp
   exact ⟨p,by exact_mod_cast (show (0:ℝ)<(p:ℝ) by linarith),ep⟩
 
-theorem acosLogWeight_real_applies : ∃ (ρ:String→ℝ) (t:ℝ),
-    (∀ g∈Rubi.S5_1_4.rule10.conditions,g.Holds .real ρ) ∧
-    (∀ᶠ u in 𝓝 t,Defined Interp.real (Function.update ρ "x" u) Rubi.S5_1_4.rule10.body) ∧
-    eval Interp.real (Function.update ρ "x" t) Rubi.S5_1_4.rule10.body≠0 := ⟨_,(1/2),acosLogWeight_witness⟩
+theorem arccos_mul_quadratic_pow_div_x_applies_somewhere_real : ∃ (ρ:String→ℝ) (t:ℝ),
+    (∀ g∈Rubi.rubi05_01_04Rule010QuadraticBinomialPowerTimesLinearInArccosOverXReduction.conditions,g.Holds .real ρ) ∧
+    (∀ᶠ u in 𝓝 t,Defined FieldInterpretation.real (Function.update ρ "x" u) Rubi.rubi05_01_04Rule010QuadraticBinomialPowerTimesLinearInArccosOverXReduction.body) ∧
+    eval FieldInterpretation.real (Function.update ρ "x" t) Rubi.rubi05_01_04Rule010QuadraticBinomialPowerTimesLinearInArccosOverXReduction.body≠0 := ⟨_,(1/2),arccos_over_x_reduction_applies_near_half⟩
 
-theorem acosLogWeight_no_guard_repair (extra : List Cond) (env:String→ℝ) (t:ℝ)
-    (gs:∀ g∈Rubi.S5_1_4.rule10.conditions++extra,g.Holds .real env)
-    (source:∀ᶠ u in 𝓝 t,Defined Interp.real (Function.update env "x" u) Rubi.S5_1_4.rule10.body) :
-    ¬ ({Rubi.S5_1_4.rule10 with conditions:=Rubi.S5_1_4.rule10.conditions++extra} : CRule).Holds .real := by
+theorem arccos_mul_quadratic_pow_div_x_not_holds_with_extra_conditions (extra : List Condition) (env:String→ℝ) (t:ℝ)
+    (gs:∀ g∈Rubi.rubi05_01_04Rule010QuadraticBinomialPowerTimesLinearInArccosOverXReduction.conditions++extra,g.Holds .real env)
+    (source:∀ᶠ u in 𝓝 t,Defined FieldInterpretation.real (Function.update env "x" u) Rubi.rubi05_01_04Rule010QuadraticBinomialPowerTimesLinearInArccosOverXReduction.body) :
+    ¬ ({Rubi.rubi05_01_04Rule010QuadraticBinomialPowerTimesLinearInArccosOverXReduction with conditions:=Rubi.rubi05_01_04Rule010QuadraticBinomialPowerTimesLinearInArccosOverXReduction.conditions++extra} : CalculusRule).Holds .real := by
   intro valid
-  have h := (valid env gs t source).1 _ (show Rubi.S5_1_4.rule10.integrals[0]!∈Rubi.S5_1_4.rule10.integrals by simp [Rubi.S5_1_4.rule10])
-  exact acosLogWeight_no_residual env (fun g hg=>gs g (List.mem_append_left _ hg)) t h.self_of_nhds
+  have h := (valid env gs t source).1 _ (show Rubi.rubi05_01_04Rule010QuadraticBinomialPowerTimesLinearInArccosOverXReduction.integrals[0]!∈Rubi.rubi05_01_04Rule010QuadraticBinomialPowerTimesLinearInArccosOverXReduction.integrals by simp [Rubi.rubi05_01_04Rule010QuadraticBinomialPowerTimesLinearInArccosOverXReduction])
+  exact false_of_arccos_log_weight_residual_defined env (fun g hg=>gs g (List.mem_append_left _ hg)) t h.self_of_nhds
 
 end
 
@@ -79,15 +79,15 @@ section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_two
 open OSR OSR.Calculus Filter Topology
 
-theorem asinWeightedRoot_parameters (env:String→ℝ) (_gs:∀ g∈Rubi.S5_1_4.rule17.conditions,g.Holds .real env)
-    (t:ℝ) (h:Defined Interp.real (Function.update env "x" t) Rubi.S5_1_4.rule17.body) :
+theorem m_and_n_integers_of_arcsin_sqrt_rule_conditions (env:String→ℝ) (_gs:∀ g∈Rubi.rubi05_01_04Rule017XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArcsinReduction.conditions,g.Holds .real env)
+    (t:ℝ) (h:Defined FieldInterpretation.real (Function.update env "x" t) Rubi.rubi05_01_04Rule017XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArcsinReduction.body) :
     (∃ j:ℤ,env "m"=(j:ℝ)) ∧ ∃ k:ℤ,env "n"=(k:ℝ) := by
-  norm_num [Rubi.S5_1_4.rule17,Defined,eval,Interp.real] at h
+  norm_num [Rubi.rubi05_01_04Rule017XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArcsinReduction,Defined,eval,FieldInterpretation.real] at h
   have m : ∃ j,intValue? (env "m")=some j := by grind
   have n : ∃ j,intValue? (env "n")=some j := by grind
   obtain ⟨j,hj⟩:=m
   obtain ⟨k,hk⟩:=n
-  exact ⟨⟨j,(intValue?_eq _ _).1 hj⟩,⟨k,(intValue?_eq _ _).1 hk⟩⟩
+  exact ⟨⟨j,(intValue?_eq_some_iff _ _).1 hj⟩,⟨k,(intValue?_eq_some_iff _ _).1 hk⟩⟩
 
 end
 
@@ -95,28 +95,28 @@ section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_one
 open OSR OSR.Calculus Filter Topology
 
-theorem asinWeightedRoot_witness :
-    (∀ g∈Rubi.S5_1_4.rule17.conditions,g.Holds .real (_root_.OSR.Handoff.Lp52HyperBoundaries.Helpers.witness false false)) ∧
-    (∀ᶠ u in 𝓝 ((1/2):ℝ),Defined Interp.real (Function.update (_root_.OSR.Handoff.Lp52HyperBoundaries.Helpers.witness false false) "x" u) Rubi.S5_1_4.rule17.body) ∧
-    eval Interp.real (Function.update (_root_.OSR.Handoff.Lp52HyperBoundaries.Helpers.witness false false) "x" (1/2)) Rubi.S5_1_4.rule17.body≠0 := by
+theorem arcsin_power_times_sqrt_rule_applies_at_half :
+    (∀ g∈Rubi.rubi05_01_04Rule017XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArcsinReduction.conditions,g.Holds .real (_root_.OSR.Toolkit.sampleWithMNegativeTwo false false)) ∧
+    (∀ᶠ u in 𝓝 ((1/2):ℝ),Defined FieldInterpretation.real (Function.update (_root_.OSR.Toolkit.sampleWithMNegativeTwo false false) "x" u) Rubi.rubi05_01_04Rule017XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArcsinReduction.body) ∧
+    eval FieldInterpretation.real (Function.update (_root_.OSR.Toolkit.sampleWithMNegativeTwo false false) "x" (1/2)) Rubi.rubi05_01_04Rule017XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArcsinReduction.body≠0 := by
   refine ⟨?_,?_,?_⟩
-  · norm_num [Rubi.S5_1_4.rule17,Defined,eval,Interp.real,Cond.Holds,_root_.OSR.Handoff.Lp52HyperBoundaries.Helpers.witness]
+  · norm_num [Rubi.rubi05_01_04Rule017XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArcsinReduction,Defined,eval,FieldInterpretation.real,Condition.Holds,_root_.OSR.Toolkit.sampleWithMNegativeTwo]
   · filter_upwards [eventually_gt_nhds (by norm_num :(0:ℝ)<1/2),eventually_lt_nhds (by norm_num :(1/2:ℝ)<1)] with z lo hi
     have a1:|z|≤1 := abs_le.mpr ⟨by linarith,hi.le⟩
     have l:(-1:ℝ)≤z := by linarith
-    norm_num [Rubi.S5_1_4.rule17,Defined,eval,Interp.real,_root_.OSR.Handoff.Lp52HyperBoundaries.Helpers.witness,lo.ne',hi.le,a1,l,sq_nonneg]
+    norm_num [Rubi.rubi05_01_04Rule017XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArcsinReduction,Defined,eval,FieldInterpretation.real,_root_.OSR.Toolkit.sampleWithMNegativeTwo,lo.ne',hi.le,a1,l,sq_nonneg]
   · have av:0<1+Real.arcsin (1/2) := by linarith [Real.arcsin_nonneg.mpr (by norm_num : (0:ℝ)≤1/2)]
-    norm_num [Rubi.S5_1_4.rule17,Defined,eval,Interp.real,_root_.OSR.Handoff.Lp52HyperBoundaries.Helpers.witness,av.ne']
+    norm_num [Rubi.rubi05_01_04Rule017XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArcsinReduction,Defined,eval,FieldInterpretation.real,_root_.OSR.Toolkit.sampleWithMNegativeTwo,av.ne']
 
 end
 
 section
 open OSR OSR.Calculus Filter Topology
 
-theorem asinWeightedRoot_real_applies : ∃ (ρ:String→ℝ) (t:ℝ),
-    (∀ g∈Rubi.S5_1_4.rule17.conditions,g.Holds .real ρ) ∧
-    (∀ᶠ u in 𝓝 t,Defined Interp.real (Function.update ρ "x" u) Rubi.S5_1_4.rule17.body) ∧
-    eval Interp.real (Function.update ρ "x" t) Rubi.S5_1_4.rule17.body≠0 := ⟨_,(1/2),asinWeightedRoot_witness⟩
+theorem arcsin_weighted_root_applies_somewhere_real : ∃ (ρ:String→ℝ) (t:ℝ),
+    (∀ g∈Rubi.rubi05_01_04Rule017XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArcsinReduction.conditions,g.Holds .real ρ) ∧
+    (∀ᶠ u in 𝓝 t,Defined FieldInterpretation.real (Function.update ρ "x" u) Rubi.rubi05_01_04Rule017XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArcsinReduction.body) ∧
+    eval FieldInterpretation.real (Function.update ρ "x" t) Rubi.rubi05_01_04Rule017XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArcsinReduction.body≠0 := ⟨_,(1/2),arcsin_power_times_sqrt_rule_applies_at_half⟩
 
 end
 
@@ -124,15 +124,15 @@ section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_two
 open OSR OSR.Calculus Filter Topology
 
-theorem acosWeightedRoot_parameters (env:String→ℝ) (_gs:∀ g∈Rubi.S5_1_4.rule18.conditions,g.Holds .real env)
-    (t:ℝ) (h:Defined Interp.real (Function.update env "x" t) Rubi.S5_1_4.rule18.body) :
+theorem m_and_n_integers_of_arccos_sqrt_rule_conditions (env:String→ℝ) (_gs:∀ g∈Rubi.rubi05_01_04Rule018XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArccosReduction.conditions,g.Holds .real env)
+    (t:ℝ) (h:Defined FieldInterpretation.real (Function.update env "x" t) Rubi.rubi05_01_04Rule018XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArccosReduction.body) :
     (∃ j:ℤ,env "m"=(j:ℝ)) ∧ ∃ k:ℤ,env "n"=(k:ℝ) := by
-  norm_num [Rubi.S5_1_4.rule18,Defined,eval,Interp.real] at h
+  norm_num [Rubi.rubi05_01_04Rule018XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArccosReduction,Defined,eval,FieldInterpretation.real] at h
   have m : ∃ j,intValue? (env "m")=some j := by grind
   have n : ∃ j,intValue? (env "n")=some j := by grind
   obtain ⟨j,hj⟩:=m
   obtain ⟨k,hk⟩:=n
-  exact ⟨⟨j,(intValue?_eq _ _).1 hj⟩,⟨k,(intValue?_eq _ _).1 hk⟩⟩
+  exact ⟨⟨j,(intValue?_eq_some_iff _ _).1 hj⟩,⟨k,(intValue?_eq_some_iff _ _).1 hk⟩⟩
 
 end
 
@@ -140,36 +140,36 @@ section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_one
 open OSR OSR.Calculus Filter Topology
 
-theorem acosWeightedRoot_witness :
-    (∀ g∈Rubi.S5_1_4.rule18.conditions,g.Holds .real (_root_.OSR.Handoff.Lp52HyperBoundaries.Helpers.witness false false)) ∧
-    (∀ᶠ u in 𝓝 ((1/2):ℝ),Defined Interp.real (Function.update (_root_.OSR.Handoff.Lp52HyperBoundaries.Helpers.witness false false) "x" u) Rubi.S5_1_4.rule18.body) ∧
-    eval Interp.real (Function.update (_root_.OSR.Handoff.Lp52HyperBoundaries.Helpers.witness false false) "x" (1/2)) Rubi.S5_1_4.rule18.body≠0 := by
+theorem arccos_power_times_sqrt_rule_applies_at_half :
+    (∀ g∈Rubi.rubi05_01_04Rule018XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArccosReduction.conditions,g.Holds .real (_root_.OSR.Toolkit.sampleWithMNegativeTwo false false)) ∧
+    (∀ᶠ u in 𝓝 ((1/2):ℝ),Defined FieldInterpretation.real (Function.update (_root_.OSR.Toolkit.sampleWithMNegativeTwo false false) "x" u) Rubi.rubi05_01_04Rule018XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArccosReduction.body) ∧
+    eval FieldInterpretation.real (Function.update (_root_.OSR.Toolkit.sampleWithMNegativeTwo false false) "x" (1/2)) Rubi.rubi05_01_04Rule018XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArccosReduction.body≠0 := by
   refine ⟨?_,?_,?_⟩
-  · norm_num [Rubi.S5_1_4.rule18,Defined,eval,Interp.real,Cond.Holds,_root_.OSR.Handoff.Lp52HyperBoundaries.Helpers.witness]
+  · norm_num [Rubi.rubi05_01_04Rule018XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArccosReduction,Defined,eval,FieldInterpretation.real,Condition.Holds,_root_.OSR.Toolkit.sampleWithMNegativeTwo]
   · filter_upwards [eventually_gt_nhds (by norm_num :(0:ℝ)<1/2),eventually_lt_nhds (by norm_num :(1/2:ℝ)<1)] with z lo hi
     have a1:|z|≤1 := abs_le.mpr ⟨by linarith,hi.le⟩
     have l:(-1:ℝ)≤z := by linarith
-    norm_num [Rubi.S5_1_4.rule18,Defined,eval,Interp.real,_root_.OSR.Handoff.Lp52HyperBoundaries.Helpers.witness,lo.ne',hi.le,a1,l,sq_nonneg]
+    norm_num [Rubi.rubi05_01_04Rule018XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArccosReduction,Defined,eval,FieldInterpretation.real,_root_.OSR.Toolkit.sampleWithMNegativeTwo,lo.ne',hi.le,a1,l,sq_nonneg]
   · have av:0<1+Real.arccos (1/2) := by linarith [Real.arccos_nonneg (1/2)]
-    norm_num [Rubi.S5_1_4.rule18,Defined,eval,Interp.real,_root_.OSR.Handoff.Lp52HyperBoundaries.Helpers.witness,av.ne']
+    norm_num [Rubi.rubi05_01_04Rule018XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArccosReduction,Defined,eval,FieldInterpretation.real,_root_.OSR.Toolkit.sampleWithMNegativeTwo,av.ne']
 
 end
 
 section
 open OSR OSR.Calculus Filter Topology
 
-theorem acosWeightedRoot_real_applies : ∃ (ρ:String→ℝ) (t:ℝ),
-    (∀ g∈Rubi.S5_1_4.rule18.conditions,g.Holds .real ρ) ∧
-    (∀ᶠ u in 𝓝 t,Defined Interp.real (Function.update ρ "x" u) Rubi.S5_1_4.rule18.body) ∧
-    eval Interp.real (Function.update ρ "x" t) Rubi.S5_1_4.rule18.body≠0 := ⟨_,(1/2),acosWeightedRoot_witness⟩
+theorem arccos_weighted_root_applies_somewhere_real : ∃ (ρ:String→ℝ) (t:ℝ),
+    (∀ g∈Rubi.rubi05_01_04Rule018XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArccosReduction.conditions,g.Holds .real ρ) ∧
+    (∀ᶠ u in 𝓝 t,Defined FieldInterpretation.real (Function.update ρ "x" u) Rubi.rubi05_01_04Rule018XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArccosReduction.body) ∧
+    eval FieldInterpretation.real (Function.update ρ "x" t) Rubi.rubi05_01_04Rule018XPowerTimesSqrtQuadraticBinomialTimesPowerOfLinearInArccosReduction.body≠0 := ⟨_,(1/2),arccos_power_times_sqrt_rule_applies_at_half⟩
 
 end
 
 section
-open OSR.SymDeriv OSR.NextInv OSR OSR.Calculus OSR.IntegrationNum1 OSR.BinomialProducts Filter Topology
+open OSR.SymbolicDerivative OSR.Toolkit OSR OSR.Calculus Filter Topology
 open Lean.Parser.Tactic
 
-theorem strictUpper {f : ℝ → ℝ} {u t slope : ℝ} (df : HasDerivAt f slope t)
+theorem lt_upper_bound_of_eventually_le_of_derivative_ne_zero {f : ℝ → ℝ} {u t slope : ℝ} (df : HasDerivAt f slope t)
     (ns : slope ≠ 0) (dom : ∀ᶠ w in 𝓝 t, f w ≤ u) : f t < u := by
   rcases dom.self_of_nhds.lt_or_eq with hl|he
   · exact hl
@@ -182,47 +182,47 @@ end
 
 section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_intCast
-open OSR.SymDeriv OSR.NextInv OSR OSR.Calculus OSR.IntegrationNum1 OSR.BinomialProducts Filter Topology
+open OSR.SymbolicDerivative OSR.Toolkit OSR OSR.Calculus Filter Topology
 open Lean.Parser.Tactic
 local syntax "ruleSimp" simpArgs (location)? : tactic
 macro_rules
 | `(tactic| ruleSimp [$xs,*] $[$loc:location]?) => `(tactic| simp [$xs,*] $[$loc:location]?)
 
 set_option maxHeartbeats 280000 in
-theorem rubi516r29NonzeroA_real : Rubi.S5_1_6.rule29_nondegenerate_proposal.Holds .real := by
-  apply FinalInverse.localScaleSubst Rubi.S5_1_6.rule29_nondegenerate_proposal.body (Rubi.S5_1_6.rule29_nondegenerate_proposal.integrals[0]!).2 (Rubi.S5_1_6.rule29_nondegenerate_proposal.substs[0]!).2 (_root_.OSR.FinalInverse.scale Rubi.S5_1_6.rule29_nondegenerate_proposal.result) (by decide)
+theorem _root_.OSR.Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCorrectedTemplate_holds_real_integer_exponents : Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCorrectedTemplate.Holds .real := by
+  apply substitution_holds_real_of_local_scale Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCorrectedTemplate.body (Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCorrectedTemplate.integrals[0]!).2 (Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCorrectedTemplate.substs[0]!).2 (_root_.OSR.Toolkit.leftFactorOrOne Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCorrectedTemplate.result) (by decide)
   intro env hcs t hF
   dsimp only
   rcases hp : intValue? (env "p") with _|kp
   · have hh := hF.self_of_nhds
-    ruleSimp [Rubi.S5_1_6.rule29_nondegenerate_proposal,rubi516r29Nondeg, Defined,eval,Interp.real,hp] at hh
-  have ep := (intValue?_eq _ _).1 hp
+    ruleSimp [Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCorrectedTemplate,Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCopy, Defined,eval,FieldInterpretation.real,hp] at hh
+  have ep := (intValue?_eq_some_iff _ _).1 hp
   rcases hn : intValue? (env "n") with _|kn
   · have hh := hF.self_of_nhds
-    ruleSimp [Rubi.S5_1_6.rule29_nondegenerate_proposal,rubi516r29Nondeg, Defined,eval,Interp.real,hn] at hh
-  have en := (intValue?_eq _ _).1 hn
-  have g0 := hcs _ (show Rubi.S5_1_6.rule29_nondegenerate_proposal.conditions[0]! ∈ _ by simp [Rubi.S5_1_6.rule29_nondegenerate_proposal,rubi516r29Nondeg])
-  ruleSimp [Rubi.S5_1_6.rule29_nondegenerate_proposal,rubi516r29Nondeg,Cond.Holds,Defined,eval,Interp.real,ep,en] at g0
-  have g2 := hcs _ (show Rubi.S5_1_6.rule29_nondegenerate_proposal.conditions[2]! ∈ _ by simp [Rubi.S5_1_6.rule29_nondegenerate_proposal,rubi516r29Nondeg])
-  ruleSimp [Rubi.S5_1_6.rule29_nondegenerate_proposal,rubi516r29Nondeg,Cond.Holds,Defined,eval,Interp.real,ep,en] at g2
-  have g3 := hcs _ (show Rubi.S5_1_6.rule29_nondegenerate_proposal.conditions[3]! ∈ _ by simp [Rubi.S5_1_6.rule29_nondegenerate_proposal,rubi516r29Nondeg])
-  ruleSimp [Rubi.S5_1_6.rule29_nondegenerate_proposal,rubi516r29Nondeg,Cond.Holds,Defined,eval,Interp.real,ep,en] at g3
+    ruleSimp [Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCorrectedTemplate,Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCopy, Defined,eval,FieldInterpretation.real,hn] at hh
+  have en := (intValue?_eq_some_iff _ _).1 hn
+  have g0 := hcs _ (show Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCorrectedTemplate.conditions[0]! ∈ _ by simp [Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCorrectedTemplate,Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCopy])
+  ruleSimp [Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCorrectedTemplate,Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCopy,Condition.Holds,Defined,eval,FieldInterpretation.real,ep,en] at g0
+  have g2 := hcs _ (show Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCorrectedTemplate.conditions[2]! ∈ _ by simp [Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCorrectedTemplate,Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCopy])
+  ruleSimp [Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCorrectedTemplate,Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCopy,Condition.Holds,Defined,eval,FieldInterpretation.real,ep,en] at g2
+  have g3 := hcs _ (show Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCorrectedTemplate.conditions[3]! ∈ _ by simp [Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCorrectedTemplate,Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCopy])
+  ruleSimp [Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCorrectedTemplate,Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCopy,Condition.Holds,Defined,eval,FieldInterpretation.real,ep,en] at g3
   have np : (kp:ℝ) ≠ 0 := by exact_mod_cast g3
   have pn : 0<kn := by exact_mod_cast g2
   have dom := hF.self_of_nhds
-  ruleSimp [Rubi.S5_1_6.rule29_nondegenerate_proposal, rubi516r29Nondeg, _root_.OSR.FinalInverse.scale,Defined,eval,Interp.real, ep,en] at dom
+  ruleSimp [Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCorrectedTemplate, Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCopy, _root_.OSR.Toolkit.leftFactorOrOne,Defined,eval,FieldInterpretation.real, ep,en] at dom
   have tz : t ≠0 := by tauto
   have az : env "a" ≠0 := by assumption
   have vv := mul_ne_zero az (zpow_ne_zero kp tz)
   have hu := (hasDerivAt_zpow kp t (Or.inl tz)).const_mul (env "a")
   have nn := mul_ne_zero az (mul_ne_zero np (zpow_ne_zero (kp-1) tz))
-  have lo := strictLower hu nn (u:=(-1)) (by
+  have lo := lt_of_eventually_le_of_hasDerivAt_ne_zero hu nn (u:=(-1)) (by
     filter_upwards [hF] with w hw
-    ruleSimp [Rubi.S5_1_6.rule29_nondegenerate_proposal, rubi516r29Nondeg, _root_.OSR.FinalInverse.scale,Defined,eval,Interp.real, ep,en] at hw
+    ruleSimp [Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCorrectedTemplate, Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCopy, _root_.OSR.Toolkit.leftFactorOrOne,Defined,eval,FieldInterpretation.real, ep,en] at hw
     tauto)
-  have hi := strictUpper hu nn (u:=1) (by
+  have hi := lt_upper_bound_of_eventually_le_of_derivative_ne_zero hu nn (u:=1) (by
     filter_upwards [hF] with w hw
-    ruleSimp [Rubi.S5_1_6.rule29_nondegenerate_proposal, rubi516r29Nondeg, _root_.OSR.FinalInverse.scale,Defined,eval,Interp.real, ep,en] at hw
+    ruleSimp [Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCorrectedTemplate, Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCopy, _root_.OSR.Toolkit.leftFactorOrOne,Defined,eval,FieldInterpretation.real, ep,en] at hw
     tauto)
   have pos : 0 < 1-(env "a"*t^kp)^2 := by nlinarith only [mul_pos (sub_pos.mpr hi) (sub_pos.mpr lo)]
   have hangle := (Real.hasDerivAt_arccos lo.ne' hi.ne).comp t hu
@@ -230,22 +230,22 @@ theorem rubi516r29NonzeroA_real : Rubi.S5_1_6.rule29_nondegenerate_proposal.Hold
   have vn : Real.cos (Real.arccos (env "a"*t^kp)) ≠0 := by rw [hcos]; exact vv
   have coW : ∀ᶠ w in 𝓝 (Real.arccos (env "a"*t^kp)), Real.cos w≠0 := Real.continuous_cos.continuousAt.tendsto.eventually (eventually_ne_nhds vn)
   have rn := (Real.sqrt_pos.2 pos).ne'
-  have gf (w:ℝ) : eval Interp.real (Function.update env "x" w) (Rubi.S5_1_6.rule29_nondegenerate_proposal.substs[0]!).2 = Real.arccos (env "a"*w^kp) := by
-    ruleSimp [Rubi.S5_1_6.rule29_nondegenerate_proposal,rubi516r29Nondeg,eval,Interp.real,ep]
+  have gf (w:ℝ) : eval FieldInterpretation.real (Function.update env "x" w) (Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCorrectedTemplate.substs[0]!).2 = Real.arccos (env "a"*w^kp) := by
+    ruleSimp [Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCorrectedTemplate,Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCopy,eval,FieldInterpretation.real,ep]
   refine ⟨-((kp:ℝ)⁻¹),(-(Real.sqrt (1-(env "a"*t^kp)^2))⁻¹)*(env "a"*((kp:ℝ)*t^(kp-1))),?_,?_,?_,?_⟩
   · filter_upwards [hF] with w hw
-    ruleSimp [Rubi.S5_1_6.rule29_nondegenerate_proposal, rubi516r29Nondeg, _root_.OSR.FinalInverse.scale,Defined,eval,Interp.real, ep,en] at hw ⊢
+    ruleSimp [Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCorrectedTemplate, Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCopy, _root_.OSR.Toolkit.leftFactorOrOne,Defined,eval,FieldInterpretation.real, ep,en] at hw ⊢
     tauto
   · rw [gf]
     filter_upwards [coW] with w hw
-    ruleSimp [Rubi.S5_1_6.rule29_nondegenerate_proposal, rubi516r29Nondeg, _root_.OSR.FinalInverse.scale,Defined,eval,Interp.real, ep,en]
+    ruleSimp [Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCorrectedTemplate, Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCopy, _root_.OSR.Toolkit.leftFactorOrOne,Defined,eval,FieldInterpretation.real, ep,en]
     exact ⟨fun hn => False.elim (by omega),hw⟩
   · simp only [gf]
     exact hangle.congr_deriv (by ring)
-  · ruleSimp [Rubi.S5_1_6.rule29_nondegenerate_proposal, rubi516r29Nondeg, _root_.OSR.FinalInverse.scale,Defined,eval,Interp.real, ep,en, Real.tan_arccos]
+  · ruleSimp [Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCorrectedTemplate, Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCopy, _root_.OSR.Toolkit.leftFactorOrOne,Defined,eval,FieldInterpretation.real, ep,en, Real.tan_arccos]
     generalize Real.arccos (env "a"*t^kp)^kn=B
     generalize Real.sqrt (1-(env "a"*t^kp)^2)=R at rn ⊢
-    rw [predPower (x:=t) (k:=kp) (fun _ => tz)]
+    rw [zpow_eq_zpow_pred_mul_self (x:=t) (k:=kp) (fun _ => tz)]
     have nz := zpow_ne_zero (kp-1) tz
     field_simp [np,tz,az,nz,rn]
 
@@ -253,143 +253,143 @@ end
 
 section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_one
-open OSR.SymDeriv OSR.NextInv OSR OSR.Calculus OSR.IntegrationNum1 OSR.BinomialProducts Filter Topology
+open OSR.SymbolicDerivative OSR.Toolkit OSR OSR.Calculus Filter Topology
 open Lean.Parser.Tactic
 local macro "domainCheck" : tactic =>
   `(tactic| (repeat' apply And.intro) <;> first | positivity | linarith | nlinarith)
 
-theorem rubi511r5Nondeg_feasible : finalInverseExamples_Feasible Rubi.S5_1_1.rule5_nondegenerate (inverseSample (1)) (1/2:ℝ) := by
+theorem _root_.OSR.Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate_applies_somewhere_real : RealRuleAppliesAt Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate (Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate.sharedSampleAssignment (1)) (1/2:ℝ) := by
   constructor
-  · norm_num [Rubi.S5_1_1.rule5_nondegenerate, Cond.Holds, Defined, eval, Interp.real, inverseSample]
+  · norm_num [Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate, Condition.Holds, Defined, eval, FieldInterpretation.real, Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate.sharedSampleAssignment]
   · filter_upwards [Ioo_mem_nhds (a:=(0:ℝ)) (b:=1) (by norm_num : _ < (1/2:ℝ)) (by norm_num : (1/2:ℝ) < _)] with w hw
     rcases hw with ⟨h₁,h₂⟩
-    norm_num [Rubi.S5_1_1.rule5_nondegenerate, Defined, eval, Interp.real, inverseSample]
+    norm_num [Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate, Defined, eval, FieldInterpretation.real, Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate.sharedSampleAssignment]
     all_goals domainCheck
 
-theorem rubi511r6Nondeg_feasible : finalInverseExamples_Feasible Rubi.S5_1_1.rule6_nondegenerate (inverseSample (1)) (1/2:ℝ) := by
+theorem _root_.OSR.Rubi.rubi05_01_01Rule006PowerOfLinearInArccosSubstitutionNondegenerate_applies_somewhere_real : RealRuleAppliesAt Rubi.rubi05_01_01Rule006PowerOfLinearInArccosSubstitutionNondegenerate (Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate.sharedSampleAssignment (1)) (1/2:ℝ) := by
   constructor
-  · norm_num [Rubi.S5_1_1.rule6_nondegenerate, Cond.Holds, Defined, eval, Interp.real, inverseSample]
+  · norm_num [Rubi.rubi05_01_01Rule006PowerOfLinearInArccosSubstitutionNondegenerate, Condition.Holds, Defined, eval, FieldInterpretation.real, Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate.sharedSampleAssignment]
   · filter_upwards [Ioo_mem_nhds (a:=(0:ℝ)) (b:=1) (by norm_num : _ < (1/2:ℝ)) (by norm_num : (1/2:ℝ) < _)] with w hw
     rcases hw with ⟨h₁,h₂⟩
-    norm_num [Rubi.S5_1_1.rule6_nondegenerate, Defined, eval, Interp.real, inverseSample]
+    norm_num [Rubi.rubi05_01_01Rule006PowerOfLinearInArccosSubstitutionNondegenerate, Defined, eval, FieldInterpretation.real, Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate.sharedSampleAssignment]
     all_goals domainCheck
 
 end
 
 section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_one
-open OSR.SymDeriv OSR.NextInv OSR OSR.Calculus OSR.IntegrationNum1 OSR.BinomialProducts Filter Topology
+open OSR.SymbolicDerivative OSR.Toolkit OSR OSR.Calculus Filter Topology
 open Lean.Parser.Tactic
 local macro "domainCheck" : tactic =>
   `(tactic| (repeat' apply And.intro) <;> first | positivity | linarith | nlinarith)
 
-theorem rubi512r11Nondeg_feasible : finalInverseExamples_Feasible Rubi.S5_1_2.rule13_nondegenerate (inverseSample (1)) (1/2:ℝ) := by
+theorem _root_.OSR.Rubi.rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitutionNondegenerate_applies_somewhere_real : RealRuleAppliesAt Rubi.rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitutionNondegenerate (Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate.sharedSampleAssignment (1)) (1/2:ℝ) := by
   constructor
-  · norm_num [Rubi.S5_1_2.rule13_nondegenerate, Cond.Holds, Defined, eval, Interp.real, inverseSample]
+  · norm_num [Rubi.rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitutionNondegenerate, Condition.Holds, Defined, eval, FieldInterpretation.real, Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate.sharedSampleAssignment]
   · filter_upwards [Ioo_mem_nhds (a:=(0:ℝ)) (b:=1) (by norm_num : _ < (1/2:ℝ)) (by norm_num : (1/2:ℝ) < _)] with w hw
     rcases hw with ⟨h₁,h₂⟩
-    norm_num [Rubi.S5_1_2.rule13_nondegenerate, Defined, eval, Interp.real, inverseSample]
+    norm_num [Rubi.rubi05_01_02Rule013XPowerTimesPowerOfLinearInArcsinSubstitutionNondegenerate, Defined, eval, FieldInterpretation.real, Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate.sharedSampleAssignment]
     all_goals domainCheck
 
-theorem rubi512r12Nondeg_feasible : finalInverseExamples_Feasible Rubi.S5_1_2.rule14_nondegenerate (inverseSample (1)) (1/2:ℝ) := by
+theorem _root_.OSR.Rubi.rubi05_01_02Rule014XPowerTimesPowerOfLinearInArccosSubstitutionNondegenerate_applies_somewhere_real : RealRuleAppliesAt Rubi.rubi05_01_02Rule014XPowerTimesPowerOfLinearInArccosSubstitutionNondegenerate (Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate.sharedSampleAssignment (1)) (1/2:ℝ) := by
   constructor
-  · norm_num [Rubi.S5_1_2.rule14_nondegenerate, Cond.Holds, Defined, eval, Interp.real, inverseSample]
+  · norm_num [Rubi.rubi05_01_02Rule014XPowerTimesPowerOfLinearInArccosSubstitutionNondegenerate, Condition.Holds, Defined, eval, FieldInterpretation.real, Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate.sharedSampleAssignment]
   · filter_upwards [Ioo_mem_nhds (a:=(0:ℝ)) (b:=1) (by norm_num : _ < (1/2:ℝ)) (by norm_num : (1/2:ℝ) < _)] with w hw
     rcases hw with ⟨h₁,h₂⟩
-    norm_num [Rubi.S5_1_2.rule14_nondegenerate, Defined, eval, Interp.real, inverseSample]
+    norm_num [Rubi.rubi05_01_02Rule014XPowerTimesPowerOfLinearInArccosSubstitutionNondegenerate, Defined, eval, FieldInterpretation.real, Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate.sharedSampleAssignment]
     all_goals domainCheck
 
 end
 
 section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_neg_one
-open OSR.SymDeriv OSR.NextInv OSR OSR.Calculus OSR.IntegrationNum1 OSR.BinomialProducts Filter Topology
+open OSR.SymbolicDerivative OSR.Toolkit OSR OSR.Calculus Filter Topology
 open Lean.Parser.Tactic
 local macro "domainCheck" : tactic =>
   `(tactic| (repeat' apply And.intro) <;> first | positivity | linarith | nlinarith)
 
-theorem rubi513r13Nondeg_feasible : finalInverseExamples_Feasible Rubi.S5_1_3.rule17_nondegenerate (inverseSample (-1)) (1/2:ℝ) := by
+theorem _root_.OSR.Rubi.rubi05_01_03Rule017PowerOfLinearInArcsinOverQuadraticBinomialSubstitutionNondegenerate_applies_somewhere_real : RealRuleAppliesAt Rubi.rubi05_01_03Rule017PowerOfLinearInArcsinOverQuadraticBinomialSubstitutionNondegenerate (Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate.sharedSampleAssignment (-1)) (1/2:ℝ) := by
   constructor
-  · norm_num [Rubi.S5_1_3.rule17_nondegenerate, Cond.Holds, Defined, eval, Interp.real, inverseSample]
+  · norm_num [Rubi.rubi05_01_03Rule017PowerOfLinearInArcsinOverQuadraticBinomialSubstitutionNondegenerate, Condition.Holds, Defined, eval, FieldInterpretation.real, Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate.sharedSampleAssignment]
   · filter_upwards [Ioo_mem_nhds (a:=(0:ℝ)) (b:=1) (by norm_num : _ < (1/2:ℝ)) (by norm_num : (1/2:ℝ) < _)] with w hw
     rcases hw with ⟨h₁,h₂⟩
-    norm_num [Rubi.S5_1_3.rule17_nondegenerate, Defined, eval, Interp.real, inverseSample]
+    norm_num [Rubi.rubi05_01_03Rule017PowerOfLinearInArcsinOverQuadraticBinomialSubstitutionNondegenerate, Defined, eval, FieldInterpretation.real, Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate.sharedSampleAssignment]
     all_goals domainCheck
 
-theorem rubi513r14Nondeg_feasible : finalInverseExamples_Feasible Rubi.S5_1_3.rule18_nondegenerate (inverseSample (-1)) (1/2:ℝ) := by
+theorem _root_.OSR.Rubi.rubi05_01_03Rule018PowerOfLinearInArccosOverQuadraticBinomialSubstitutionNondegenerate_applies_somewhere_real : RealRuleAppliesAt Rubi.rubi05_01_03Rule018PowerOfLinearInArccosOverQuadraticBinomialSubstitutionNondegenerate (Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate.sharedSampleAssignment (-1)) (1/2:ℝ) := by
   constructor
-  · norm_num [Rubi.S5_1_3.rule18_nondegenerate, Cond.Holds, Defined, eval, Interp.real, inverseSample]
+  · norm_num [Rubi.rubi05_01_03Rule018PowerOfLinearInArccosOverQuadraticBinomialSubstitutionNondegenerate, Condition.Holds, Defined, eval, FieldInterpretation.real, Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate.sharedSampleAssignment]
   · filter_upwards [Ioo_mem_nhds (a:=(0:ℝ)) (b:=1) (by norm_num : _ < (1/2:ℝ)) (by norm_num : (1/2:ℝ) < _)] with w hw
     rcases hw with ⟨h₁,h₂⟩
-    norm_num [Rubi.S5_1_3.rule18_nondegenerate, Defined, eval, Interp.real, inverseSample]
+    norm_num [Rubi.rubi05_01_03Rule018PowerOfLinearInArccosOverQuadraticBinomialSubstitutionNondegenerate, Defined, eval, FieldInterpretation.real, Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate.sharedSampleAssignment]
     all_goals domainCheck
 
-theorem rubi514r1Nondeg_feasible : finalInverseExamples_Feasible Rubi.S5_1_4.rule1_nondegenerate (inverseSample (-1)) (1/2:ℝ) := by
+theorem _root_.OSR.Rubi.rubi05_01_04Rule001XTimesPowerOfLinearInArcsinOverQuadraticBinomialSubstitutionNondegenerate_applies_somewhere_real : RealRuleAppliesAt Rubi.rubi05_01_04Rule001XTimesPowerOfLinearInArcsinOverQuadraticBinomialSubstitutionNondegenerate (Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate.sharedSampleAssignment (-1)) (1/2:ℝ) := by
   constructor
-  · norm_num [Rubi.S5_1_4.rule1_nondegenerate, Cond.Holds, Defined, eval, Interp.real, inverseSample]
+  · norm_num [Rubi.rubi05_01_04Rule001XTimesPowerOfLinearInArcsinOverQuadraticBinomialSubstitutionNondegenerate, Condition.Holds, Defined, eval, FieldInterpretation.real, Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate.sharedSampleAssignment]
   · filter_upwards [Ioo_mem_nhds (a:=(0:ℝ)) (b:=1) (by norm_num : _ < (1/2:ℝ)) (by norm_num : (1/2:ℝ) < _)] with w hw
     rcases hw with ⟨h₁,h₂⟩
-    norm_num [Rubi.S5_1_4.rule1_nondegenerate, Defined, eval, Interp.real, inverseSample]
+    norm_num [Rubi.rubi05_01_04Rule001XTimesPowerOfLinearInArcsinOverQuadraticBinomialSubstitutionNondegenerate, Defined, eval, FieldInterpretation.real, Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate.sharedSampleAssignment]
     all_goals domainCheck
 
-theorem rubi514r2Nondeg_feasible : finalInverseExamples_Feasible Rubi.S5_1_4.rule2_nondegenerate (inverseSample (-1)) (1/2:ℝ) := by
+theorem _root_.OSR.Rubi.rubi05_01_04Rule002XTimesPowerOfLinearInArccosOverQuadraticBinomialSubstitutionNondegenerate_applies_somewhere_real : RealRuleAppliesAt Rubi.rubi05_01_04Rule002XTimesPowerOfLinearInArccosOverQuadraticBinomialSubstitutionNondegenerate (Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate.sharedSampleAssignment (-1)) (1/2:ℝ) := by
   constructor
-  · norm_num [Rubi.S5_1_4.rule2_nondegenerate, Cond.Holds, Defined, eval, Interp.real, inverseSample]
+  · norm_num [Rubi.rubi05_01_04Rule002XTimesPowerOfLinearInArccosOverQuadraticBinomialSubstitutionNondegenerate, Condition.Holds, Defined, eval, FieldInterpretation.real, Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate.sharedSampleAssignment]
   · filter_upwards [Ioo_mem_nhds (a:=(0:ℝ)) (b:=1) (by norm_num : _ < (1/2:ℝ)) (by norm_num : (1/2:ℝ) < _)] with w hw
     rcases hw with ⟨h₁,h₂⟩
-    norm_num [Rubi.S5_1_4.rule2_nondegenerate, Defined, eval, Interp.real, inverseSample]
+    norm_num [Rubi.rubi05_01_04Rule002XTimesPowerOfLinearInArccosOverQuadraticBinomialSubstitutionNondegenerate, Defined, eval, FieldInterpretation.real, Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate.sharedSampleAssignment]
     all_goals domainCheck
 
-theorem rubi514r36Nondeg_feasible : finalInverseExamples_Feasible rubi514r36Nondeg (inverseSample (-1)) (1/2:ℝ) := by
+theorem _root_.OSR.Rubi.rubi05_01_04Rule042XPowerTimesPowerOfLinearInArccosOverSqrtQuadraticBinomialSubstitutionNondegenerateCopy_applies_somewhere_real : RealRuleAppliesAt Rubi.rubi05_01_04Rule042XPowerTimesPowerOfLinearInArccosOverSqrtQuadraticBinomialSubstitutionNondegenerateCopy (Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate.sharedSampleAssignment (-1)) (1/2:ℝ) := by
   constructor
-  · norm_num [rubi514r36Nondeg, Cond.Holds, Defined, eval, Interp.real, inverseSample]
+  · norm_num [Rubi.rubi05_01_04Rule042XPowerTimesPowerOfLinearInArccosOverSqrtQuadraticBinomialSubstitutionNondegenerateCopy, Condition.Holds, Defined, eval, FieldInterpretation.real, Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate.sharedSampleAssignment]
   · filter_upwards [Ioo_mem_nhds (a:=(0:ℝ)) (b:=1) (by norm_num : _ < (1/2:ℝ)) (by norm_num : (1/2:ℝ) < _)] with w hw
     rcases hw with ⟨h₁,h₂⟩
     have sq : 0 < 1 + -w^2 := by nlinarith only [mul_pos (sub_pos.mpr h₂) (show 0 < 1+w by linarith)]
     have rn := (Real.sqrt_pos.2 sq).ne'
-    norm_num [rubi514r36Nondeg, Defined, eval, Interp.real, inverseSample, abs_of_pos h₁, rn]
+    norm_num [Rubi.rubi05_01_04Rule042XPowerTimesPowerOfLinearInArccosOverSqrtQuadraticBinomialSubstitutionNondegenerateCopy, Defined, eval, FieldInterpretation.real, Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate.sharedSampleAssignment, abs_of_pos h₁, rn]
     all_goals domainCheck
 
 end
 
 section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_four
-open OSR.SymDeriv OSR.NextInv OSR OSR.Calculus OSR.IntegrationNum1 OSR.BinomialProducts Filter Topology
+open OSR.SymbolicDerivative OSR.Toolkit OSR OSR.Calculus Filter Topology
 open Lean.Parser.Tactic
 local macro "domainCheck" : tactic =>
   `(tactic| (repeat' apply And.intro) <;> first | positivity | linarith | nlinarith)
 
-theorem rubi514r41Nondeg_feasible : finalInverseExamples_Feasible Rubi.S5_1_4.rule47_nondegenerate (inverseSample (-1)) (1/2:ℝ) := by
+theorem _root_.OSR.Rubi.rubi05_01_04Rule047XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinSubstitutionNondegenerate_applies_somewhere_real : RealRuleAppliesAt Rubi.rubi05_01_04Rule047XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinSubstitutionNondegenerate (Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate.sharedSampleAssignment (-1)) (1/2:ℝ) := by
   constructor
-  · norm_num [Rubi.S5_1_4.rule47_nondegenerate, Cond.Holds, Defined, eval, Interp.real, inverseSample]
+  · norm_num [Rubi.rubi05_01_04Rule047XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinSubstitutionNondegenerate, Condition.Holds, Defined, eval, FieldInterpretation.real, Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate.sharedSampleAssignment]
   · filter_upwards [Ioo_mem_nhds (a:=(0:ℝ)) (b:=1) (by norm_num : _ < (1/2:ℝ)) (by norm_num : (1/2:ℝ) < _)] with w hw
     rcases hw with ⟨h₁,h₂⟩
-    norm_num [Rubi.S5_1_4.rule47_nondegenerate, Defined, eval, Interp.real, inverseSample]
+    norm_num [Rubi.rubi05_01_04Rule047XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinSubstitutionNondegenerate, Defined, eval, FieldInterpretation.real, Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate.sharedSampleAssignment]
     all_goals domainCheck
 
-theorem rubi514r42Nondeg_feasible : finalInverseExamples_Feasible Rubi.S5_1_4.rule48_nondegenerate (inverseSample (-1)) (1/2:ℝ) := by
+theorem _root_.OSR.Rubi.rubi05_01_04Rule048XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosSubstitutionNondegenerate_applies_somewhere_real : RealRuleAppliesAt Rubi.rubi05_01_04Rule048XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosSubstitutionNondegenerate (Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate.sharedSampleAssignment (-1)) (1/2:ℝ) := by
   constructor
-  · norm_num [Rubi.S5_1_4.rule48_nondegenerate, Cond.Holds, Defined, eval, Interp.real, inverseSample]
+  · norm_num [Rubi.rubi05_01_04Rule048XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosSubstitutionNondegenerate, Condition.Holds, Defined, eval, FieldInterpretation.real, Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate.sharedSampleAssignment]
   · filter_upwards [Ioo_mem_nhds (a:=(0:ℝ)) (b:=1) (by norm_num : _ < (1/2:ℝ)) (by norm_num : (1/2:ℝ) < _)] with w hw
     rcases hw with ⟨h₁,h₂⟩
-    norm_num [Rubi.S5_1_4.rule48_nondegenerate, Defined, eval, Interp.real, inverseSample]
+    norm_num [Rubi.rubi05_01_04Rule048XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccosSubstitutionNondegenerate, Defined, eval, FieldInterpretation.real, Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate.sharedSampleAssignment]
     all_goals domainCheck
 
 end
 
 section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_neg_one
-open OSR.SymDeriv OSR.NextInv OSR OSR.Calculus OSR.IntegrationNum1 OSR.BinomialProducts Filter Topology
+open OSR.SymbolicDerivative OSR.Toolkit OSR OSR.Calculus Filter Topology
 open Lean.Parser.Tactic
 local macro "domainCheck" : tactic =>
   `(tactic| (repeat' apply And.intro) <;> first | positivity | linarith | nlinarith)
 
-theorem rubi516r29Nondeg_feasible : finalInverseExamples_Feasible rubi516r29Nondeg (inverseSample (1)) (1/2:ℝ) := by
+theorem _root_.OSR.Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCopy_applies_somewhere_real : RealRuleAppliesAt Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCopy (Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate.sharedSampleAssignment (1)) (1/2:ℝ) := by
   constructor
-  · norm_num [rubi516r29Nondeg, Cond.Holds, Defined, eval, Interp.real, inverseSample]
+  · norm_num [Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCopy, Condition.Holds, Defined, eval, FieldInterpretation.real, Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate.sharedSampleAssignment]
   · filter_upwards [Ioo_mem_nhds (a:=(0:ℝ)) (b:=1) (by norm_num : _ < (1/2:ℝ)) (by norm_num : (1/2:ℝ) < _)] with w hw
     rcases hw with ⟨h₁,h₂⟩
-    norm_num [rubi516r29Nondeg, Defined, eval, Interp.real, inverseSample]
+    norm_num [Rubi.rubi05_01_06Rule029PowerOfArccosOfXPowerOverXSubstitutionNondegenerateCopy, Defined, eval, FieldInterpretation.real, Rubi.rubi05_01_01Rule005PowerOfLinearInArcsinSubstitutionNondegenerate.sharedSampleAssignment]
     all_goals domainCheck
 
 end

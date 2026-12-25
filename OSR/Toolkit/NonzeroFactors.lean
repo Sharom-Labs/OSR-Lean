@@ -19,25 +19,25 @@ namespace OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower
 
 /-- What the order of an interpretation says about `a + 1` and `2 a + 1`. -/
-structure OrderNe {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : Interp 𝕜) : Prop where
+structure OrderImpliesNonzeroLaws {𝕜 : Type} [NontriviallyNormedField 𝕜] (I : FieldInterpretation 𝕜) : Prop where
   below : ∀ a, I.lt a (-1) → ¬a + 1 = 0
   above : ∀ a, I.lt 0 a → ¬a + 1 = 0
   double : ∀ a, I.lt 0 a → ¬2 * a + 1 = 0
   pos : ∀ a, I.lt 0 a → ¬a = 0
   neg : ∀ a, I.lt a (-1) → ¬a = 0
 
-theorem OrderNe.realWith (E : Ext ℝ) : OrderNe (Interp.real.withExt E) :=
-  ⟨fun a h => (real_ne_of_one_lt_or_lt_neg_one.2 a h).2.1, OrdPos.real.add_one_ne,
-    OrdPos.real.odd_ne,
+theorem OrderImpliesNonzeroLaws.realWithHeads (E : HeadInterpretation ℝ) : OrderImpliesNonzeroLaws (FieldInterpretation.real.withHeadInterpretation E) :=
+  ⟨fun a h => (real_linear_ne_zero_of_one_lt_or_lt_neg_one.2 a h).2.1, PositiveAddOneNonzeroLaws.real.add_one_ne,
+    PositiveAddOneNonzeroLaws.real.odd_ne,
     fun _ h => ne_of_gt (show (0 : ℝ) < _ from h), fun a h =>
-        (real_ne_of_one_lt_or_lt_neg_one.2 a h).1⟩
+        (real_linear_ne_zero_of_one_lt_or_lt_neg_one.2 a h).1⟩
 
-theorem OrderNe.offLog (E : Ext ℂ) : OrderNe (offLog E) :=
-  ⟨fun a h => (complex_ne_of_one_lt_or_lt_neg_one.2 a h).2.1, OrdPos.complex.add_one_ne,
-    OrdPos.complex.odd_ne,
+theorem OrderImpliesNonzeroLaws.complex_away_from_log_cut (E : HeadInterpretation ℂ) : OrderImpliesNonzeroLaws (complexAwayFromLogCut E) :=
+  ⟨fun a h => (complex_linear_ne_zero_of_one_lt_or_lt_neg_one.2 a h).2.1, PositiveAddOneNonzeroLaws.complex.add_one_ne,
+    PositiveAddOneNonzeroLaws.complex.odd_ne,
     fun a h h0 => by
       have h1 : (0 : ℝ) < a.re := h.2.2
-      simp [h0] at h1, fun a h => (complex_ne_of_one_lt_or_lt_neg_one.2 a h).1⟩
+      simp [h0] at h1, fun a h => (complex_linear_ne_zero_of_one_lt_or_lt_neg_one.2 a h).1⟩
 
 theorem add_ne_zero_of_ne_neg {𝕜 : Type} [Field 𝕜] {a b : 𝕜} (h : ¬a = -b) : ¬a + b = 0 :=
   fun h0 => h (eq_neg_of_add_eq_zero_left h0)
@@ -45,9 +45,9 @@ theorem add_ne_zero_of_ne_neg {𝕜 : Type} [Field 𝕜] {a b : 𝕜} (h : ¬a =
 theorem two_mul_add_ne_zero {𝕜 : Type} [Field 𝕜] [CharZero 𝕜] {a b : 𝕜} (h : ¬a = -(b * 2⁻¹)) :
     ¬2 * a + b = 0 := fun h0 => h (by linear_combination h0 / 2)
 
-theorem _root_.OSR.FractionalPower.PowerCalc.pow_three {𝕜 : Type}
-    [NontriviallyNormedField 𝕜] {I : Interp 𝕜}
-    {P : PowerExt I} (K : PowerCalc I P) (u : 𝕜) : P.pow u 3 = u ^ 3 := by
+theorem _root_.OSR.FractionalPower.PowerDerivativeLaws.pow_three {𝕜 : Type}
+    [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜}
+    {P : PowerExtension I} (K : PowerDerivativeLaws I P) (u : 𝕜) : P.pow u 3 = u ^ 3 := by
   simpa using K.pow_int u 3
 
 /-- See the head of the file. -/

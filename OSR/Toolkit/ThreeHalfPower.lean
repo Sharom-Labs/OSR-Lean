@@ -11,7 +11,7 @@ public import OSR.Toolkit.LinearCombination
 namespace OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower
 
-theorem power_three_halves {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P) {u : 𝕜} (h : P.powDefined u (3 * 2⁻¹)) :
+theorem pow_three_halves_eq_mul_root_of_powDefined {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {u : 𝕜} (h : P.powDefined u (3 * 2⁻¹)) :
     I.rootDefined u 2 ∧ u ≠ 0 ∧ I.root u 2 ≠ 0 ∧ P.pow u (3 * 2⁻¹) = u * I.root u 2 := by
   have u0 := L.pow.ne_zero _ _ h
   have hr : I.rootDefined u 2 := L.root_of_half u _ 2 h (by norm_num)

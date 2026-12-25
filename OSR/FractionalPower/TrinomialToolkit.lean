@@ -15,7 +15,7 @@ open OSR OSR.Calculus
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 
 /-- The powers of `x^n` that occur in the rules, from one defined power. -/
-theorem powers {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
+theorem double_and_negative_power_values {I : FieldInterpretation 𝕜} {P : PowerExtension I} (K : PowerDerivativeLaws I P)
     (combine : ∀ (u m n : 𝕜) (k : ℤ), P.powDefined u m → P.powDefined u n →
       P.powDefined u (m + n * k) ∧ P.pow u (m + n * k) = P.pow u m * P.pow u n ^ k)
     {x n : 𝕜} (h : P.powDefined x n) :
@@ -37,24 +37,24 @@ theorem powers {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P)
   · rw [h4, zpow_neg, zpow_ofNat]; field_simp
 
 /-- Sums and integer multiples of defined real exponents. -/
-theorem real_combine (u m n : ℝ) (k : ℤ) (hm : PowerExt.real.powDefined u m)
-    (hn : PowerExt.real.powDefined u n) : PowerExt.real.powDefined u (m + n * k) ∧
-    PowerExt.real.pow u (m + n * k) = PowerExt.real.pow u m * PowerExt.real.pow u n ^ k := by
+theorem real_defined_and_pow_add_mul_int (u m n : ℝ) (k : ℤ) (hm : PowerExtension.real.powDefined u m)
+    (hn : PowerExtension.real.powDefined u n) : PowerExtension.real.powDefined u (m + n * k) ∧
+    PowerExtension.real.pow u (m + n * k) = PowerExtension.real.pow u m * PowerExtension.real.pow u n ^ k := by
   by_cases hu : 0 < u
   · exact ⟨Or.inl hu, (Real.rpow_add hu _ _).trans (by rw [Real.rpow_mul_intCast hu.le]; rfl)⟩
   obtain ⟨h0, i, rfl⟩ := hm.resolve_left hu
   obtain ⟨-, j, rfl⟩ := hn.resolve_left hu
   refine ⟨Or.inr ⟨h0, i + j * k, by push_cast; rfl⟩, ?_⟩
   rw [← Int.cast_mul, ← Int.cast_add]
-  simp only [PowerCalc.real.pow_int]
+  simp only [PowerDerivativeLaws.real.pow_int]
   rw [zpow_add₀ h0, zpow_mul]
 
 /-- Sums and integer multiples of defined complex exponents. -/
-theorem complex_combine (u m n : ℂ) (k : ℤ) (hm : PowerExt.complex.powDefined u m)
-    (hn : PowerExt.complex.powDefined u n) : PowerExt.complex.powDefined u (m + n * k) ∧
-    PowerExt.complex.pow u (m + n * k) =
-      PowerExt.complex.pow u m * PowerExt.complex.pow u n ^ k := by
-  refine ⟨?_, (Complex.cpow_add _ _ (PowerCalc.complex.ne_zero _ _ hm)).trans
+theorem complex_defined_and_pow_add_mul_int (u m n : ℂ) (k : ℤ) (hm : PowerExtension.complex.powDefined u m)
+    (hn : PowerExtension.complex.powDefined u n) : PowerExtension.complex.powDefined u (m + n * k) ∧
+    PowerExtension.complex.pow u (m + n * k) =
+      PowerExtension.complex.pow u m * PowerExtension.complex.pow u n ^ k := by
+  refine ⟨?_, (Complex.cpow_add _ _ (PowerDerivativeLaws.complex.ne_zero _ _ hm)).trans
     (by rw [mul_comm n, Complex.cpow_int_mul]; rfl)⟩
   by_cases hu : u ∈ Complex.slitPlane
   · exact Or.inl hu

@@ -17,8 +17,8 @@ differentiates it wherever it is defined therefore covers ℝ only.  (`arctan(z)
 branch cuts, so it has a derivative wherever it has a value.)
 
 `offLog I` is the complex interpretation in which it is defined only off its cut.  Such a
-proof covers it too, and `antiderivRecHoldsF_offCut` carries the result back: a rule holds off the
-cuts if it holds in `offLog`, and `CRule.offCutComplex` lists `z` for every `ln(z)` in the
+proof covers it too, and `reductionHoldsForAllExponents_awayFromBranchCuts` carries the result back: a rule holds off the
+cuts if it holds in `offLog`, and `CalculusRule.offCutComplex` lists `z` for every `ln(z)` in the
 integrand (`Listed`).
 -/
 
@@ -27,47 +27,47 @@ namespace OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
 /-- The complex interpretation, with `ln` defined only off its branch cut. -/
-noncomputable def offLog (E : Ext ℂ) : Interp ℂ :=
-  { Interp.complex.withExt E with
+noncomputable def complexAwayFromLogCut (E : HeadInterpretation ℂ) : FieldInterpretation ℂ :=
+  { FieldInterpretation.complex.withHeadInterpretation E with
     lnDefined := fun z => z ∈ Complex.slitPlane }
 
-/-- `PowerExt.complexWith` over `offLog`. -/
-noncomputable def offLogPower (E : Ext ℂ) : PowerExt (offLog E) where
+/-- `PowerExtension.complexWithHeads` over `complexAwayFromLogCut`. -/
+noncomputable def powerAwayFromLogCut (E : HeadInterpretation ℂ) : PowerExtension (complexAwayFromLogCut E) where
   pow u p := u ^ p
   powDefined u p := u ∈ Complex.slitPlane ∨ (u ≠ 0 ∧ ∃ k : ℤ, p = k)
 
 /-- No `ln`. -/
-def logFree : Expr → Bool
+def isLogarithmAndArctanFree : Expr → Bool
   | .app1 .ln _ => false
-  | .app1 _ a | .head _ a | .fn _ a => logFree a
-  | .app2 _ a b | .pow a b | .cons a b | .bind _ _ a b => logFree a && logFree b
+  | .app1 _ a | .head _ a | .fn _ a => isLogarithmAndArctanFree a
+  | .app2 _ a b | .pow a b | .cons a b | .bind _ _ a b => isLogarithmAndArctanFree a && isLogarithmAndArctanFree b
   | _ => true
 
 /-- No `ln` in the body of a binder. -/
-def plainBodies : Expr → Bool
-  | .bind _ _ bs as => logFree bs && plainBodies as
-  | .app1 _ a | .head _ a | .fn _ a => plainBodies a
-  | .app2 _ a b | .pow a b | .cons a b => plainBodies a && plainBodies b
+def hasLogarithmFreeBinderBodies : Expr → Bool
+  | .bind _ _ bs as => isLogarithmAndArctanFree bs && hasLogarithmFreeBinderBodies as
+  | .app1 _ a | .head _ a | .fn _ a => hasLogarithmFreeBinderBodies a
+  | .app2 _ a b | .pow a b | .cons a b => hasLogarithmFreeBinderBodies a && hasLogarithmFreeBinderBodies b
   | _ => true
 
 local instance memDecidable (a : Expr) (es : List Expr) : Decidable (a ∈ es) :=
   @List.instDecidableMemOfLawfulBEq _ instBEqOfDecidableEq inferInstance a es
 
 /-- `z` is listed in `es` for every `ln(z)` in the expression. -/
-def Listed (es : List Expr) : Expr → Bool
-  | .app1 .ln a => decide (a ∈ es) && Listed es a
-  | .app1 _ a | .head _ a | .fn _ a | .bind _ _ _ a => Listed es a
-  | .app2 _ a b | .pow a b | .cons a b => Listed es a && Listed es b
+def allLogarithmArgumentsAreListed (es : List Expr) : Expr → Bool
+  | .app1 .ln a => decide (a ∈ es) && allLogarithmArgumentsAreListed es a
+  | .app1 _ a | .head _ a | .fn _ a | .bind _ _ _ a => allLogarithmArgumentsAreListed es a
+  | .app2 _ a b | .pow a b | .cons a b => allLogarithmArgumentsAreListed es a && allLogarithmArgumentsAreListed es b
   | _ => true
 
-variable {E : Ext ℂ}
+variable {E : HeadInterpretation ℂ}
 
 /-! Values do not depend on where functions are defined. -/
 
-theorem eval_offLog_and (e : Expr) : ∀ env : String → ℂ,
-    eval (offLog E) env e = eval (Interp.complex.withExt E) env e ∧
-    evalArgs (offLog E) env e = evalArgs (Interp.complex.withExt E) env e ∧
-    ∀ x, evalBodies (offLog E) env x e = evalBodies (Interp.complex.withExt E) env x e := by
+theorem eval_arguments_bodies_complexAwayFromLogCut (e : Expr) : ∀ env : String → ℂ,
+    eval (complexAwayFromLogCut E) env e = eval (FieldInterpretation.complex.withHeadInterpretation E) env e ∧
+    evalArguments (complexAwayFromLogCut E) env e = evalArguments (FieldInterpretation.complex.withHeadInterpretation E) env e ∧
+    ∀ x, evalBodies (complexAwayFromLogCut E) env x e = evalBodies (FieldInterpretation.complex.withHeadInterpretation E) env x e := by
   induction e with
   | var _ => exact fun _ => ⟨rfl, rfl, fun _ => rfl⟩
   | int _ => exact fun _ => ⟨rfl, rfl, fun _ => rfl⟩
@@ -86,7 +86,7 @@ theorem eval_offLog_and (e : Expr) : ∀ env : String → ℂ,
     simp only [eval, (iha env).1, (ihb env).1]; rfl
   | nil => exact fun _ => ⟨rfl, rfl, fun _ => rfl⟩
   | cons a b iha ihb =>
-    exact fun env => ⟨rfl, by simp only [evalArgs, (iha env).1, (ihb env).2.1],
+    exact fun env => ⟨rfl, by simp only [evalArguments, (iha env).1, (ihb env).2.1],
       fun x => by simp only [evalBodies, (iha _).1, (ihb env).2.2 x]⟩
   | head s a ih => exact fun env => ⟨by simp only [eval, (ih env).2.1]; rfl, rfl, fun _ => rfl⟩
   | fn f a ih => exact fun env => ⟨by simp only [eval, (ih env).2.1]; rfl, rfl, fun _ => rfl⟩
@@ -95,11 +95,11 @@ theorem eval_offLog_and (e : Expr) : ∀ env : String → ℂ,
 
 variable {env : String → ℂ}
 
-theorem evalF_offLog_and (e : Expr) :
-    evalF (offLog E) (offLogPower E) env e =
-      evalF (Interp.complex.withExt E) (PowerExt.complexWith E) env e ∧
-    evalArgsF (offLog E) (offLogPower E) env e =
-      evalArgsF (Interp.complex.withExt E) (PowerExt.complexWith E) env e := by
+theorem evalWithPowers_and_evalArgumentsWithPowers_complexAwayFromLogCut (e : Expr) :
+    evalWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E) env e =
+      evalWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env e ∧
+    evalArgumentsWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E) env e =
+      evalArgumentsWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env e := by
   induction e with
   | var _ => exact ⟨rfl, rfl⟩
   | int _ => exact ⟨rfl, rfl⟩
@@ -107,331 +107,331 @@ theorem evalF_offLog_and (e : Expr) :
   | app1 o a ih =>
     refine ⟨?_, rfl⟩
     have := ih.1
-    cases o <;> simp only [evalF, this] <;> rfl
+    cases o <;> simp only [evalWithPowers, this] <;> rfl
   | app2 o a b iha ihb =>
     refine ⟨?_, rfl⟩
     have h1 := iha.1
     have h2 := ihb.1
-    cases o <;> simp only [evalF, h1, h2] <;> rfl
-  | pow a b iha ihb => exact ⟨by simp only [evalF, iha.1, ihb.1]; rfl, rfl⟩
+    cases o <;> simp only [evalWithPowers, h1, h2] <;> rfl
+  | pow a b iha ihb => exact ⟨by simp only [evalWithPowers, iha.1, ihb.1]; rfl, rfl⟩
   | nil => exact ⟨rfl, rfl⟩
-  | cons a b iha ihb => exact ⟨rfl, by simp only [evalArgsF, iha.1, ihb.2]⟩
-  | head s a ih => exact ⟨by simp only [evalF, ih.2]; rfl, rfl⟩
-  | fn f a ih => exact ⟨by simp only [evalF, ih.2]; rfl, rfl⟩
+  | cons a b iha ihb => exact ⟨rfl, by simp only [evalArgumentsWithPowers, iha.1, ihb.2]⟩
+  | head s a ih => exact ⟨by simp only [evalWithPowers, ih.2]; rfl, rfl⟩
+  | fn f a ih => exact ⟨by simp only [evalWithPowers, ih.2]; rfl, rfl⟩
   | bind s x bs as _ iha =>
-    exact ⟨by simp only [evalF, iha.2, (eval_offLog_and bs env).2.2 x]; rfl, rfl⟩
+    exact ⟨by simp only [evalWithPowers, iha.2, (eval_arguments_bodies_complexAwayFromLogCut bs env).2.2 x]; rfl, rfl⟩
 
-theorem evalF_offLog (e : Expr) :
-    evalF (offLog E) (offLogPower E) env e =
-      evalF (Interp.complex.withExt E) (PowerExt.complexWith E) env e :=
-  (evalF_offLog_and e).1
+theorem evalWithPowers_complexAwayFromLogCut (e : Expr) :
+    evalWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E) env e =
+      evalWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env e :=
+  (evalWithPowers_and_evalArgumentsWithPowers_complexAwayFromLogCut e).1
 
 /-- Without `ln`, nothing changes. -/
-theorem defined_offLog_and (e : Expr) : logFree e = true → ∀ env : String → ℂ,
-    (Defined (offLog E) env e ↔ Defined (Interp.complex.withExt E) env e) ∧
-    (DefinedArgs (offLog E) env e ↔ DefinedArgs (Interp.complex.withExt E) env e) ∧
-    ∀ x, (DefinedSomewhere (offLog E) env x e ↔
-        DefinedSomewhere (Interp.complex.withExt E) env x e) ∧
-      evalFns (offLog E) env x e = evalFns (Interp.complex.withExt E) env x e := by
+theorem defined_with_arguments_complexAwayFromLogCut_iff (e : Expr) : isLogarithmAndArctanFree e = true → ∀ env : String → ℂ,
+    (Defined (complexAwayFromLogCut E) env e ↔ Defined (FieldInterpretation.complex.withHeadInterpretation E) env e) ∧
+    (DefinedArguments (complexAwayFromLogCut E) env e ↔ DefinedArguments (FieldInterpretation.complex.withHeadInterpretation E) env e) ∧
+    ∀ x, (DefinedSomewhere (complexAwayFromLogCut E) env x e ↔
+        DefinedSomewhere (FieldInterpretation.complex.withHeadInterpretation E) env x e) ∧
+      evalBodiesAsFunctions (complexAwayFromLogCut E) env x e = evalBodiesAsFunctions (FieldInterpretation.complex.withHeadInterpretation E) env x e := by
   induction e with
   | var _ | int _ | const _ => exact fun _ _ => ⟨.rfl, .rfl, fun _ => ⟨.rfl, rfl⟩⟩
   | app1 o a ih =>
     refine fun h env => ⟨?_, .rfl, fun _ => ⟨.rfl, rfl⟩⟩
     cases o
-    case ln => simp [logFree] at h
+    case ln => simp [isLogarithmAndArctanFree] at h
     all_goals
-      simp only [Defined, (ih h env).1, (eval_offLog_and a env).1]
+      simp only [Defined, (ih h env).1, (eval_arguments_bodies_complexAwayFromLogCut a env).1]
       try rfl
   | app2 o a b iha ihb =>
     refine fun h env => ⟨?_, .rfl, fun _ => ⟨.rfl, rfl⟩⟩
-    simp only [logFree, Bool.and_eq_true] at h
+    simp only [isLogarithmAndArctanFree, Bool.and_eq_true] at h
     have h1 := (iha h.1 env).1
     have h2 := (ihb h.2 env).1
-    cases o <;> simp only [Defined, h1, h2, (eval_offLog_and a env).1, (eval_offLog_and b env).1]
+    cases o <;> simp only [Defined, h1, h2, (eval_arguments_bodies_complexAwayFromLogCut a env).1, (eval_arguments_bodies_complexAwayFromLogCut b env).1]
       <;> try rfl
   | pow a b iha ihb =>
     refine fun h env => ⟨?_, .rfl, fun _ => ⟨.rfl, rfl⟩⟩
-    simp only [logFree, Bool.and_eq_true] at h
-    simp only [Defined, (iha h.1 env).1, (ihb h.2 env).1, (eval_offLog_and a env).1,
-      (eval_offLog_and b env).1]
+    simp only [isLogarithmAndArctanFree, Bool.and_eq_true] at h
+    simp only [Defined, (iha h.1 env).1, (ihb h.2 env).1, (eval_arguments_bodies_complexAwayFromLogCut a env).1,
+      (eval_arguments_bodies_complexAwayFromLogCut b env).1]
     rfl
   | nil => exact fun _ _ => ⟨.rfl, .rfl, fun _ => ⟨.rfl, rfl⟩⟩
   | cons a b iha ihb =>
     intro h env
-    simp only [logFree, Bool.and_eq_true] at h
-    refine ⟨.rfl, by simp only [DefinedArgs, (iha h.1 env).1, (ihb h.2 env).2.1], fun x => ⟨?_, ?_⟩⟩
-    · simp only [DefinedSomewhere, DefinedSomewhereF, (iha h.1 _).1, ((ihb h.2 env).2.2 x).1]
-    · simp only [evalFns, evalFnsF, (iha h.1 _).1, (eval_offLog_and a _).1, ((ihb h.2 env).2.2 x).2]
+    simp only [isLogarithmAndArctanFree, Bool.and_eq_true] at h
+    refine ⟨.rfl, by simp only [DefinedArguments, (iha h.1 env).1, (ihb h.2 env).2.1], fun x => ⟨?_, ?_⟩⟩
+    · simp only [DefinedSomewhere, DefinedSomewhereWithPowers, (iha h.1 _).1, ((ihb h.2 env).2.2 x).1]
+    · simp only [evalBodiesAsFunctions, evalBodiesAsFunctionsWithPowers, (iha h.1 _).1, (eval_arguments_bodies_complexAwayFromLogCut a _).1, ((ihb h.2 env).2.2 x).2]
   | head s a ih =>
     refine fun h env => ⟨?_, .rfl, fun _ => ⟨.rfl, rfl⟩⟩
-    simp only [Defined, (ih h env).2.1, (eval_offLog_and a env).2.1]; rfl
+    simp only [Defined, (ih h env).2.1, (eval_arguments_bodies_complexAwayFromLogCut a env).2.1]; rfl
   | fn f a ih =>
     refine fun h env => ⟨?_, .rfl, fun _ => ⟨.rfl, rfl⟩⟩
-    simp only [Defined, (ih h env).2.1, (eval_offLog_and a env).2.1]; rfl
+    simp only [Defined, (ih h env).2.1, (eval_arguments_bodies_complexAwayFromLogCut a env).2.1]; rfl
   | bind s x bs as ihb iha =>
     refine fun h env => ⟨?_, .rfl, fun _ => ⟨.rfl, rfl⟩⟩
-    simp only [logFree, Bool.and_eq_true] at h
+    simp only [isLogarithmAndArctanFree, Bool.and_eq_true] at h
     simp only [Defined, (iha h.2 env).2.1, ((ihb h.1 env).2.2 x).1, ((ihb h.1 env).2.2 x).2,
-      (eval_offLog_and as env).2.1]
+      (eval_arguments_bodies_complexAwayFromLogCut as env).2.1]
     rfl
 
-/-- What is defined in `offLog` is defined. -/
-theorem definedF_of_offLog_and (e : Expr) : (plainBodies e = true →
-    DefinedF (offLog E) (offLogPower E) env e →
-      DefinedF (Interp.complex.withExt E) (PowerExt.complexWith E) env e) ∧
-    (plainBodies e = true → DefinedArgsF (offLog E) (offLogPower E) env e →
-      DefinedArgsF (Interp.complex.withExt E) (PowerExt.complexWith E) env e) := by
+/-- What is defined in `complexAwayFromLogCut` is defined. -/
+theorem definedWithPowers_and_arguments_of_complexAwayFromLogCut (e : Expr) : (hasLogarithmFreeBinderBodies e = true →
+    DefinedWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E) env e →
+      DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env e) ∧
+    (hasLogarithmFreeBinderBodies e = true → DefinedArgumentsWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E) env e →
+      DefinedArgumentsWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env e) := by
   induction e with
   | var _ | int _ | const _ => exact ⟨fun _ _ => trivial, fun _ h => h⟩
   | app1 o a ih =>
     refine ⟨fun h hd => ?_, fun _ h => h⟩
     have h1 := ih.1 h
-    have h2 := evalF_offLog (E := E) (env := env) a
+    have h2 := evalWithPowers_complexAwayFromLogCut (E := E) (env := env) a
     cases o
     case ln =>
-      simp only [DefinedF, h2] at hd ⊢
+      simp only [DefinedWithPowers, h2] at hd ⊢
       exact ⟨h1 hd.1, Complex.slitPlane_ne_zero hd.2⟩
     all_goals
-      simp only [DefinedF, h2] at hd ⊢
+      simp only [DefinedWithPowers, h2] at hd ⊢
       first
         | exact h1 hd
         | exact ⟨h1 hd.1, hd.2⟩
   | app2 o a b iha ihb =>
     refine ⟨fun h hd => ?_, fun _ h => h⟩
-    simp only [plainBodies, Bool.and_eq_true] at h
-    have h1 := evalF_offLog (E := E) (env := env) a
-    have h2 := evalF_offLog (E := E) (env := env) b
-    cases o <;> simp only [DefinedF, h1, h2] at hd ⊢ <;>
+    simp only [hasLogarithmFreeBinderBodies, Bool.and_eq_true] at h
+    have h1 := evalWithPowers_complexAwayFromLogCut (E := E) (env := env) a
+    have h2 := evalWithPowers_complexAwayFromLogCut (E := E) (env := env) b
+    cases o <;> simp only [DefinedWithPowers, h1, h2] at hd ⊢ <;>
       first
         | exact ⟨iha.1 h.1 hd.1, ihb.1 h.2 hd.2⟩
         | exact ⟨iha.1 h.1 hd.1, ihb.1 h.2 hd.2.1, hd.2.2⟩
   | pow a b iha ihb =>
     refine ⟨fun h hd => ?_, fun _ h => h⟩
-    simp only [plainBodies, Bool.and_eq_true] at h
-    simp only [DefinedF, evalF_offLog (E := E) (env := env) a,
-      evalF_offLog (E := E) (env := env) b] at hd ⊢
+    simp only [hasLogarithmFreeBinderBodies, Bool.and_eq_true] at h
+    simp only [DefinedWithPowers, evalWithPowers_complexAwayFromLogCut (E := E) (env := env) a,
+      evalWithPowers_complexAwayFromLogCut (E := E) (env := env) b] at hd ⊢
     exact ⟨iha.1 h.1 hd.1, ihb.1 h.2 hd.2.1, hd.2.2⟩
   | nil => exact ⟨fun _ h => h, fun _ h => h⟩
   | cons a b iha ihb =>
     refine ⟨fun _ h => h, fun h hd => ?_⟩
-    simp only [plainBodies, Bool.and_eq_true] at h
+    simp only [hasLogarithmFreeBinderBodies, Bool.and_eq_true] at h
     exact ⟨iha.1 h.1 hd.1, ihb.2 h.2 hd.2⟩
   | head s a ih =>
     refine ⟨fun h hd => ?_, fun _ h => h⟩
-    simp only [DefinedF, (evalF_offLog_and a).2] at hd ⊢
+    simp only [DefinedWithPowers, (evalWithPowers_and_evalArgumentsWithPowers_complexAwayFromLogCut a).2] at hd ⊢
     exact ⟨ih.2 h hd.1, hd.2⟩
   | fn f a ih =>
     refine ⟨fun h hd => ?_, fun _ h => h⟩
-    simp only [DefinedF, (evalF_offLog_and a).2] at hd ⊢
+    simp only [DefinedWithPowers, (evalWithPowers_and_evalArgumentsWithPowers_complexAwayFromLogCut a).2] at hd ⊢
     exact ⟨ih.2 h hd.1, hd.2⟩
   | bind s x bs as _ iha =>
     refine ⟨fun h hd => ?_, fun _ h => h⟩
-    simp only [plainBodies, Bool.and_eq_true] at h
-    have h1 := (defined_offLog_and (E := E) bs h.1 env).2.2 x
-    simp only [DefinedF, h1.1, h1.2, (evalF_offLog_and as).2] at hd ⊢
+    simp only [hasLogarithmFreeBinderBodies, Bool.and_eq_true] at h
+    have h1 := (defined_with_arguments_complexAwayFromLogCut_iff (E := E) bs h.1 env).2.2 x
+    simp only [DefinedWithPowers, h1.1, h1.2, (evalWithPowers_and_evalArgumentsWithPowers_complexAwayFromLogCut as).2] at hd ⊢
     exact ⟨iha.2 h.2 hd.1, hd.2⟩
 
-/-- Where every expression of `es` is off the cut, what is defined is defined in `offLog`. -/
-theorem definedF_offLog_and {es : List Expr}
-    (hes : ∀ e ∈ es, evalF (Interp.complex.withExt E) (PowerExt.complexWith E) env e ∈
-      Complex.slitPlane) (e : Expr) : (plainBodies e = true → Listed es e = true →
-    DefinedF (Interp.complex.withExt E) (PowerExt.complexWith E) env e →
-      DefinedF (offLog E) (offLogPower E) env e) ∧
-    (plainBodies e = true → Listed es e = true →
-      DefinedArgsF (Interp.complex.withExt E) (PowerExt.complexWith E) env e →
-        DefinedArgsF (offLog E) (offLogPower E) env e) := by
+/-- Where every expression of `es` is off the cut, what is defined is defined in `complexAwayFromLogCut`. -/
+theorem definedWithPowers_and_arguments_complexAwayFromLogCut_of_listed {es : List Expr}
+    (hes : ∀ e ∈ es, evalWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env e ∈
+      Complex.slitPlane) (e : Expr) : (hasLogarithmFreeBinderBodies e = true → allLogarithmArgumentsAreListed es e = true →
+    DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env e →
+      DefinedWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E) env e) ∧
+    (hasLogarithmFreeBinderBodies e = true → allLogarithmArgumentsAreListed es e = true →
+      DefinedArgumentsWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env e →
+        DefinedArgumentsWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E) env e) := by
   induction e with
   | var _ | int _ | const _ => exact ⟨fun _ _ _ => trivial, fun _ _ h => h⟩
   | app1 o a ih =>
     refine ⟨fun h hl hd => ?_, fun _ _ h => h⟩
     have h1 := ih.1 h
-    have h2 := evalF_offLog (E := E) (env := env) a
+    have h2 := evalWithPowers_complexAwayFromLogCut (E := E) (env := env) a
     cases o
     case ln =>
-      simp only [Listed, Bool.and_eq_true, decide_eq_true_eq] at hl
-      simp only [DefinedF, h2] at hd ⊢
+      simp only [allLogarithmArgumentsAreListed, Bool.and_eq_true, decide_eq_true_eq] at hl
+      simp only [DefinedWithPowers, h2] at hd ⊢
       exact ⟨h1 hl.2 hd.1, hes _ hl.1⟩
     all_goals
-      simp only [DefinedF, h2] at hd ⊢
+      simp only [DefinedWithPowers, h2] at hd ⊢
       first
         | exact h1 hl hd
         | exact ⟨h1 hl hd.1, hd.2⟩
   | app2 o a b iha ihb =>
     refine ⟨fun h hl hd => ?_, fun _ _ h => h⟩
-    simp only [plainBodies, Listed, Bool.and_eq_true] at h hl
-    have h1 := evalF_offLog (E := E) (env := env) a
-    have h2 := evalF_offLog (E := E) (env := env) b
-    cases o <;> simp only [DefinedF, h1, h2] at hd ⊢ <;>
+    simp only [hasLogarithmFreeBinderBodies, allLogarithmArgumentsAreListed, Bool.and_eq_true] at h hl
+    have h1 := evalWithPowers_complexAwayFromLogCut (E := E) (env := env) a
+    have h2 := evalWithPowers_complexAwayFromLogCut (E := E) (env := env) b
+    cases o <;> simp only [DefinedWithPowers, h1, h2] at hd ⊢ <;>
       first
         | exact ⟨iha.1 h.1 hl.1 hd.1, ihb.1 h.2 hl.2 hd.2⟩
         | exact ⟨iha.1 h.1 hl.1 hd.1, ihb.1 h.2 hl.2 hd.2.1, hd.2.2⟩
   | pow a b iha ihb =>
     refine ⟨fun h hl hd => ?_, fun _ _ h => h⟩
-    simp only [plainBodies, Listed, Bool.and_eq_true] at h hl
-    simp only [DefinedF, evalF_offLog (E := E) (env := env) a,
-      evalF_offLog (E := E) (env := env) b] at hd ⊢
+    simp only [hasLogarithmFreeBinderBodies, allLogarithmArgumentsAreListed, Bool.and_eq_true] at h hl
+    simp only [DefinedWithPowers, evalWithPowers_complexAwayFromLogCut (E := E) (env := env) a,
+      evalWithPowers_complexAwayFromLogCut (E := E) (env := env) b] at hd ⊢
     exact ⟨iha.1 h.1 hl.1 hd.1, ihb.1 h.2 hl.2 hd.2.1, hd.2.2⟩
   | nil => exact ⟨fun _ _ h => h, fun _ _ h => h⟩
   | cons a b iha ihb =>
     refine ⟨fun _ _ h => h, fun h hl hd => ?_⟩
-    simp only [plainBodies, Listed, Bool.and_eq_true] at h hl
+    simp only [hasLogarithmFreeBinderBodies, allLogarithmArgumentsAreListed, Bool.and_eq_true] at h hl
     exact ⟨iha.1 h.1 hl.1 hd.1, ihb.2 h.2 hl.2 hd.2⟩
   | head s a ih =>
     refine ⟨fun h hl hd => ?_, fun _ _ h => h⟩
-    simp only [DefinedF, (evalF_offLog_and a).2] at hd ⊢
+    simp only [DefinedWithPowers, (evalWithPowers_and_evalArgumentsWithPowers_complexAwayFromLogCut a).2] at hd ⊢
     exact ⟨ih.2 h hl hd.1, hd.2⟩
   | fn f a ih =>
     refine ⟨fun h hl hd => ?_, fun _ _ h => h⟩
-    simp only [DefinedF, (evalF_offLog_and a).2] at hd ⊢
+    simp only [DefinedWithPowers, (evalWithPowers_and_evalArgumentsWithPowers_complexAwayFromLogCut a).2] at hd ⊢
     exact ⟨ih.2 h hl hd.1, hd.2⟩
   | bind s x bs as _ iha =>
     refine ⟨fun h hl hd => ?_, fun _ _ h => h⟩
-    simp only [plainBodies, Bool.and_eq_true] at h
-    have h1 := (defined_offLog_and (E := E) bs h.1 env).2.2 x
-    simp only [DefinedF, h1.1, h1.2, (evalF_offLog_and as).2] at hd ⊢
+    simp only [hasLogarithmFreeBinderBodies, Bool.and_eq_true] at h
+    have h1 := (defined_with_arguments_complexAwayFromLogCut_iff (E := E) bs h.1 env).2.2 x
+    simp only [DefinedWithPowers, h1.1, h1.2, (evalWithPowers_and_evalArgumentsWithPowers_complexAwayFromLogCut as).2] at hd ⊢
     exact ⟨iha.2 h.2 hl hd.1, hd.2⟩
 
-theorem logFree_plain : ∀ {e : Expr}, logFree e = true → plainBodies e = true ∧ Listed [] e = true
+theorem hasLogarithmFreeBinderBodies_and_allLogarithmArgumentsAreListed_of_isLogarithmAndArctanFree : ∀ {e : Expr}, isLogarithmAndArctanFree e = true → hasLogarithmFreeBinderBodies e = true ∧ allLogarithmArgumentsAreListed [] e = true
   | .var _, _ | .int _, _ | .const _, _ | .nil, _ => ⟨rfl, rfl⟩
   | .app1 o a, h => by
     cases o
-    case ln => simp [logFree] at h
-    all_goals exact logFree_plain (e := a) h
-  | .head _ a, h | .fn _ a, h => logFree_plain (e := a) h
+    case ln => simp [isLogarithmAndArctanFree] at h
+    all_goals exact hasLogarithmFreeBinderBodies_and_allLogarithmArgumentsAreListed_of_isLogarithmAndArctanFree (e := a) h
+  | .head _ a, h | .fn _ a, h => hasLogarithmFreeBinderBodies_and_allLogarithmArgumentsAreListed_of_isLogarithmAndArctanFree (e := a) h
   | .app2 _ a b, h | .pow a b, h | .cons a b, h => by
-    simp only [logFree, Bool.and_eq_true] at h
-    obtain ⟨h1, h2⟩ := logFree_plain h.1
-    obtain ⟨h3, h4⟩ := logFree_plain h.2
-    simp only [plainBodies, Listed, h1, h2, h3, h4, Bool.and_self, and_self]
+    simp only [isLogarithmAndArctanFree, Bool.and_eq_true] at h
+    obtain ⟨h1, h2⟩ := hasLogarithmFreeBinderBodies_and_allLogarithmArgumentsAreListed_of_isLogarithmAndArctanFree h.1
+    obtain ⟨h3, h4⟩ := hasLogarithmFreeBinderBodies_and_allLogarithmArgumentsAreListed_of_isLogarithmAndArctanFree h.2
+    simp only [hasLogarithmFreeBinderBodies, allLogarithmArgumentsAreListed, h1, h2, h3, h4, Bool.and_self, and_self]
   | .bind _ _ bs as, h => by
-    simp only [logFree, Bool.and_eq_true] at h
-    obtain ⟨h1, h2⟩ := logFree_plain h.2
-    simp only [plainBodies, Listed, h.1, h1, h2, Bool.and_self, and_self]
+    simp only [isLogarithmAndArctanFree, Bool.and_eq_true] at h
+    obtain ⟨h1, h2⟩ := hasLogarithmFreeBinderBodies_and_allLogarithmArgumentsAreListed_of_isLogarithmAndArctanFree h.2
+    simp only [hasLogarithmFreeBinderBodies, allLogarithmArgumentsAreListed, h.1, h1, h2, Bool.and_self, and_self]
 
 /-- Without `ln`, nothing changes for the functions of a predicate. -/
-theorem evalFnsF_offLog (x : String) : ∀ {b : Expr}, logFree b = true →
-    (DefinedSomewhereF (offLog E) (offLogPower E) env x b ↔
-        DefinedSomewhereF (Interp.complex.withExt E) (PowerExt.complexWith E) env x b) ∧
-      evalFnsF (offLog E) (offLogPower E) env x b =
-        evalFnsF (Interp.complex.withExt E) (PowerExt.complexWith E) env x b
+theorem definedSomewhere_and_evalBodiesAsFunctionsWithPowers_complexAwayFromLogCut (x : String) : ∀ {b : Expr}, isLogarithmAndArctanFree b = true →
+    (DefinedSomewhereWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E) env x b ↔
+        DefinedSomewhereWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env x b) ∧
+      evalBodiesAsFunctionsWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E) env x b =
+        evalBodiesAsFunctionsWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env x b
   | .cons a b, h => by
-    simp only [logFree, Bool.and_eq_true] at h
-    obtain ⟨h1, h2⟩ := evalFnsF_offLog x h.2
-    obtain ⟨h3, h4⟩ := logFree_plain h.1
-    have hd : ∀ v, DefinedF (offLog E) (offLogPower E) (Function.update env x v) a ↔
-        DefinedF (Interp.complex.withExt E) (PowerExt.complexWith E) (Function.update env x v) a :=
-      fun v => ⟨(definedF_of_offLog_and a).1 h3, (definedF_offLog_and (es := []) (by simp) a).1 h3 h4⟩
-    exact ⟨by simp only [DefinedSomewhereF, hd, h1], by simp only [evalFnsF, hd, evalF_offLog, h2]⟩
+    simp only [isLogarithmAndArctanFree, Bool.and_eq_true] at h
+    obtain ⟨h1, h2⟩ := definedSomewhere_and_evalBodiesAsFunctionsWithPowers_complexAwayFromLogCut x h.2
+    obtain ⟨h3, h4⟩ := hasLogarithmFreeBinderBodies_and_allLogarithmArgumentsAreListed_of_isLogarithmAndArctanFree h.1
+    have hd : ∀ v, DefinedWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E) (Function.update env x v) a ↔
+        DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) (Function.update env x v) a :=
+      fun v => ⟨(definedWithPowers_and_arguments_of_complexAwayFromLogCut a).1 h3, (definedWithPowers_and_arguments_complexAwayFromLogCut_of_listed (es := []) (by simp) a).1 h3 h4⟩
+    exact ⟨by simp only [DefinedSomewhereWithPowers, hd, h1], by simp only [evalBodiesAsFunctionsWithPowers, hd, evalWithPowers_complexAwayFromLogCut, h2]⟩
   | .var _, _ | .int _, _ | .const _, _ | .nil, _ | .app1 _ _, _ | .app2 _ _ _, _ | .pow _ _, _
   | .head _ _, _ | .fn _ _, _ | .bind _ _ _ _, _ => ⟨Iff.rfl, rfl⟩
 
 /-- A condition without `ln`. -/
-def plainCond : Cond → Bool
+def isLogarithmFreeCondition : Condition → Bool
   | .ne a b | .gt a b | .eq a b | .ge a b =>
-    plainBodies a && plainBodies b && Listed [] a && Listed [] b
-  | .int a | .nint a | .rat a | .nrat a | .defined a => plainBodies a && Listed [] a
-  | .or c d => plainCond c && plainCond d
-  | .pred _ _ b a => logFree b && plainBodies a && Listed [] a
+    hasLogarithmFreeBinderBodies a && hasLogarithmFreeBinderBodies b && allLogarithmArgumentsAreListed [] a && allLogarithmArgumentsAreListed [] b
+  | .int a | .nint a | .rat a | .nrat a | .defined a => hasLogarithmFreeBinderBodies a && allLogarithmArgumentsAreListed [] a
+  | .or c d => isLogarithmFreeCondition c && isLogarithmFreeCondition d
+  | .pred _ _ b a => isLogarithmAndArctanFree b && hasLogarithmFreeBinderBodies a && allLogarithmArgumentsAreListed [] a
 
-theorem condF_offLog : ∀ {c : Cond}, plainCond c = true →
-    CondF (Interp.complex.withExt E) (PowerExt.complexWith E) env c →
-      CondF (offLog E) (offLogPower E) env c
+theorem conditionHoldsWithPowers_complexAwayFromLogCut : ∀ {c : Condition}, isLogarithmFreeCondition c = true →
+    ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env c →
+      ConditionHoldsWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E) env c
   | .ne a b, h, hc | .gt a b, h, hc | .eq a b, h, hc | .ge a b, h, hc => by
-    simp only [plainCond, Bool.and_eq_true] at h
+    simp only [isLogarithmFreeCondition, Bool.and_eq_true] at h
     obtain ⟨⟨⟨h1, h2⟩, h3⟩, h4⟩ := h
-    have k1 := (definedF_offLog_and (E := E) (env := env) (es := []) (by simp) a).1 h1 h3
-    have k2 := (definedF_offLog_and (E := E) (env := env) (es := []) (by simp) b).1 h2 h4
-    simp only [CondF, evalF_offLog (E := E) (env := env) a,
-      evalF_offLog (E := E) (env := env) b] at hc ⊢
+    have k1 := (definedWithPowers_and_arguments_complexAwayFromLogCut_of_listed (E := E) (env := env) (es := []) (by simp) a).1 h1 h3
+    have k2 := (definedWithPowers_and_arguments_complexAwayFromLogCut_of_listed (E := E) (env := env) (es := []) (by simp) b).1 h2 h4
+    simp only [ConditionHoldsWithPowers, evalWithPowers_complexAwayFromLogCut (E := E) (env := env) a,
+      evalWithPowers_complexAwayFromLogCut (E := E) (env := env) b] at hc ⊢
     exact ⟨k1 hc.1, k2 hc.2.1, hc.2.2⟩
   | .int a, h, hc | .nint a, h, hc | .rat a, h, hc | .nrat a, h, hc => by
-    simp only [plainCond, Bool.and_eq_true] at h
-    have k1 := (definedF_offLog_and (E := E) (env := env) (es := []) (by simp) a).1 h.1 h.2
-    simp only [CondF, evalF_offLog (E := E) (env := env) a] at hc ⊢
+    simp only [isLogarithmFreeCondition, Bool.and_eq_true] at h
+    have k1 := (definedWithPowers_and_arguments_complexAwayFromLogCut_of_listed (E := E) (env := env) (es := []) (by simp) a).1 h.1 h.2
+    simp only [ConditionHoldsWithPowers, evalWithPowers_complexAwayFromLogCut (E := E) (env := env) a] at hc ⊢
     exact ⟨k1 hc.1, hc.2⟩
   | .defined a, h, hc => by
-    simp only [plainCond, Bool.and_eq_true] at h
-    exact (definedF_offLog_and (E := E) (env := env) (es := []) (by simp) a).1 h.1 h.2 hc
+    simp only [isLogarithmFreeCondition, Bool.and_eq_true] at h
+    exact (definedWithPowers_and_arguments_complexAwayFromLogCut_of_listed (E := E) (env := env) (es := []) (by simp) a).1 h.1 h.2 hc
   | .or c d, h, hc => by
-    simp only [plainCond, Bool.and_eq_true] at h
-    exact hc.imp (condF_offLog h.1) (condF_offLog h.2)
+    simp only [isLogarithmFreeCondition, Bool.and_eq_true] at h
+    exact hc.imp (conditionHoldsWithPowers_complexAwayFromLogCut h.1) (conditionHoldsWithPowers_complexAwayFromLogCut h.2)
   | .pred s x b a, h, hc => by
-    simp only [plainCond, Bool.and_eq_true] at h
-    have h1 := evalFnsF_offLog (E := E) (env := env) x h.1.1
-    simp only [CondF, h1.1, h1.2, (evalF_offLog_and a).2] at hc ⊢
-    exact ⟨(definedF_offLog_and (E := E) (env := env) (es := []) (by simp) a).2 h.1.2 h.2 hc.1,
+    simp only [isLogarithmFreeCondition, Bool.and_eq_true] at h
+    have h1 := definedSomewhere_and_evalBodiesAsFunctionsWithPowers_complexAwayFromLogCut (E := E) (env := env) x h.1.1
+    simp only [ConditionHoldsWithPowers, h1.1, h1.2, (evalWithPowers_and_evalArgumentsWithPowers_complexAwayFromLogCut a).2] at hc ⊢
+    exact ⟨(definedWithPowers_and_arguments_complexAwayFromLogCut_of_listed (E := E) (env := env) (es := []) (by simp) a).2 h.1.2 h.2 hc.1,
       hc.2⟩
 
-variable {x : String} {cs : List Cond} {F G : Expr} {es : List Expr}
+variable {x : String} {cs : List Condition} {F G : Expr} {es : List Expr}
   {ints : List (String × Expr)}
 
-/-- A rule holds off the cuts over ℂ if it holds in `offLog`. -/
-theorem antiderivRecHoldsF_offCut (hF : plainBodies F = true) (hG : plainBodies G = true)
-    (hi : ∀ i ∈ ints, plainBodies i.2 = true) (hl : Listed es F = true)
-    (hcs : ∀ c ∈ cs, plainCond c = true)
-    (h : AntiderivRecHoldsF (offLog E) (offLogPower E) x cs F G ints) :
-    AntiderivRecHoldsF (Interp.complex.withExt E) (PowerExt.complexWith E) x cs
-      (cutAway F es) G ints := by
+/-- A rule holds off the cuts over ℂ if it holds in `complexAwayFromLogCut`. -/
+theorem reductionHoldsForAllExponents_awayFromBranchCuts (hF : hasLogarithmFreeBinderBodies F = true) (hG : hasLogarithmFreeBinderBodies G = true)
+    (hi : ∀ i ∈ ints, hasLogarithmFreeBinderBodies i.2 = true) (hl : allLogarithmArgumentsAreListed es F = true)
+    (hcs : ∀ c ∈ cs, isLogarithmFreeCondition c = true)
+    (h : ReductionHoldsForAllExponents (complexAwayFromLogCut E) (powerAwayFromLogCut E) x cs F G ints) :
+    ReductionHoldsForAllExponents (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) x cs
+      (undefinedOnBranchCutsOf F es) G ints := by
   intro env hc t ht
-  have ht' := ht.mono fun v hv => (definedF_cutAway_complex F es).1 hv
-  obtain ⟨h1, h2⟩ := h env (fun c hm => condF_offLog (hcs c hm) (hc c hm)) t
-    (ht'.mono fun v hv => (definedF_offLog_and (fun e he => (hv.2 e he).2) F).1 hF hl hv.1)
-  refine ⟨fun i him => (h1 i him).mono fun v => (definedF_of_offLog_and i.2).1 (hi i him),
+  have ht' := ht.mono fun v hv => (definedWithPowers_undefinedOnBranchCutsOf_complex F es).1 hv
+  obtain ⟨h1, h2⟩ := h env (fun c hm => conditionHoldsWithPowers_complexAwayFromLogCut (hcs c hm) (hc c hm)) t
+    (ht'.mono fun v hv => (definedWithPowers_and_arguments_complexAwayFromLogCut_of_listed (fun e he => (hv.2 e he).2) F).1 hF hl hv.1)
+  refine ⟨fun i him => (h1 i him).mono fun v => (definedWithPowers_and_arguments_of_complexAwayFromLogCut i.2).1 (hi i him),
     fun Φ hΦ => ?_⟩
   obtain ⟨h3, h4⟩ := h2 Φ fun i him => by
-    rw [evalF_offLog i.2]; exact hΦ i him
-  refine ⟨h3.mono fun v => (definedF_of_offLog_and G).1 hG, ?_⟩
-  simp only [evalF_offLog] at h4
-  simpa only [evalF_cutAway] using h4
+    rw [evalWithPowers_complexAwayFromLogCut i.2]; exact hΦ i him
+  refine ⟨h3.mono fun v => (definedWithPowers_and_arguments_of_complexAwayFromLogCut G).1 hG, ?_⟩
+  simp only [evalWithPowers_complexAwayFromLogCut] at h4
+  simpa only [evalWithPowers_undefinedOnBranchCutsOf] using h4
 
-/-- `antiderivRecHoldsF_offCut` for a rule without residual integrals. -/
-theorem antiderivHoldsUnderF_offCut (hF : plainBodies F = true) (hG : plainBodies G = true)
-    (hl : Listed es F = true) (hcs : ∀ c ∈ cs, plainCond c = true)
-    (h : AntiderivHoldsUnderF (offLog E) (offLogPower E) x cs F G) :
-    AntiderivHoldsUnderF (Interp.complex.withExt E) (PowerExt.complexWith E) x cs
-      (cutAway F es) G := by
+/-- `reductionHoldsForAllExponents_awayFromBranchCuts` for a rule without residual integrals. -/
+theorem antiderivativeHoldsForAllExponents_awayFromBranchCuts (hF : hasLogarithmFreeBinderBodies F = true) (hG : hasLogarithmFreeBinderBodies G = true)
+    (hl : allLogarithmArgumentsAreListed es F = true) (hcs : ∀ c ∈ cs, isLogarithmFreeCondition c = true)
+    (h : AntiderivativeHoldsForAllExponents (complexAwayFromLogCut E) (powerAwayFromLogCut E) x cs F G) :
+    AntiderivativeHoldsForAllExponents (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) x cs
+      (undefinedOnBranchCutsOf F es) G := by
   intro env hc t ht
-  have ht' := ht.mono fun v hv => (definedF_cutAway_complex F es).1 hv
-  obtain ⟨h1, h2⟩ := h env (fun c hm => condF_offLog (hcs c hm) (hc c hm)) t
-    (ht'.mono fun v hv => (definedF_offLog_and (fun e he => (hv.2 e he).2) F).1 hF hl hv.1)
-  refine ⟨h1.mono fun v => (definedF_of_offLog_and G).1 hG, ?_⟩
-  simp only [evalF_offLog] at h2
-  simpa only [evalF_cutAway] using h2
+  have ht' := ht.mono fun v hv => (definedWithPowers_undefinedOnBranchCutsOf_complex F es).1 hv
+  obtain ⟨h1, h2⟩ := h env (fun c hm => conditionHoldsWithPowers_complexAwayFromLogCut (hcs c hm) (hc c hm)) t
+    (ht'.mono fun v hv => (definedWithPowers_and_arguments_complexAwayFromLogCut_of_listed (fun e he => (hv.2 e he).2) F).1 hF hl hv.1)
+  refine ⟨h1.mono fun v => (definedWithPowers_and_arguments_of_complexAwayFromLogCut G).1 hG, ?_⟩
+  simp only [evalWithPowers_complexAwayFromLogCut] at h2
+  simpa only [evalWithPowers_undefinedOnBranchCutsOf] using h2
 
-/-- What `holdsFX_offCut` asks of a rule besides its proof; `by decide` shows it. -/
-def offCutReady (r : CRule) : Bool :=
+/-- What `holdsForAllExponentsWithHeads_awayFromBranchCuts` asks of a rule besides its proof; `by decide` shows it. -/
+def satisfiesOffCutRequirements (r : CalculusRule) : Bool :=
   decide (r.shape = .antideriv ∨ r.shape = .antiderivRec) && r.excluded.isEmpty &&
-    !r.offCutComplex.isEmpty && plainBodies r.body && plainBodies r.result &&
-    r.integrals.all (plainBodies ·.2) && Listed r.offCutComplex r.body && r.conditions.all plainCond
+    !r.offCutComplex.isEmpty && hasLogarithmFreeBinderBodies r.body && hasLogarithmFreeBinderBodies r.result &&
+    r.integrals.all (hasLogarithmFreeBinderBodies ·.2) && allLogarithmArgumentsAreListed r.offCutComplex r.body && r.conditions.all isLogarithmFreeCondition
 
-/-- **A rule off its branch cuts over ℂ**, from a proof in `offLog`. -/
-theorem holdsFX_offCut {hs : List HeadSem} {r : CRule} (hr : offCutReady r = true)
-    (hsup : Supported HeadSem.complex hs)
-    (hthin : ∀ E : Ext ℂ, E.Admits HeadSem.complex hs → CutThin (Interp.complex.withExt E)
-      (PowerExt.complexWith E) r.x r.conditions r.body r.offCutComplex)
-    (h : ∀ E : Ext ℂ, E.Admits HeadSem.complex hs →
-      r.HoldsShapeF (offLog E) (offLogPower E)) : r.HoldsFX hs .complex := by
+/-- **A rule off its branch cuts over ℂ**, from a proof in `complexAwayFromLogCut`. -/
+theorem holdsForAllExponentsWithHeads_awayFromBranchCuts {hs : List HeadSemantics} {r : CalculusRule} (hr : satisfiesOffCutRequirements r = true)
+    (hsup : AllHeadsHaveMeaning HeadSemantics.complex hs)
+    (hthin : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs → BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E)
+      (PowerExtension.complexWithHeads E) r.x r.conditions r.body r.offCutComplex)
+    (h : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs →
+      r.HoldsAwayFromExcludedPointsWithPowers (complexAwayFromLogCut E) (powerAwayFromLogCut E)) : r.HoldsForAllExponentsWithHeads hs .complex := by
   refine ⟨hsup, fun E hE => ?_⟩
   have h1 := hthin E hE
   have h2 := h E hE
-  simp only [offCutReady, Bool.and_eq_true, decide_eq_true_eq, List.isEmpty_iff,
+  simp only [satisfiesOffCutRequirements, Bool.and_eq_true, decide_eq_true_eq, List.isEmpty_iff,
     Bool.not_eq_true', List.all_eq_true] at hr
   obtain ⟨⟨⟨⟨⟨⟨⟨hshape, hex⟩, hne⟩, hF⟩, hG⟩, hi⟩, hl⟩, hcs⟩ := hr
   rcases hes : r.offCutComplex with _ | ⟨e, es⟩
   · simp [hes] at hne
   · rw [hes] at h1 hl
     refine ⟨h1, ?_⟩
-    simp only [CRule.HoldsShapeF, CRule.offCut, hex, CRule.HoldsShapeOfF] at h2 ⊢
+    simp only [CalculusRule.HoldsAwayFromExcludedPointsWithPowers, CalculusRule.awayFromBranchCuts, hex, CalculusRule.HoldsForIntegrandWithPowers] at h2 ⊢
     rcases hshape with hs | hs
     · simp only [hs] at h2 ⊢
-      exact antiderivHoldsUnderF_offCut hF hG hl hcs h2
+      exact antiderivativeHoldsForAllExponents_awayFromBranchCuts hF hG hl hcs h2
     · simp only [hs] at h2 ⊢
-      exact antiderivRecHoldsF_offCut hF hG hi hl hcs h2
+      exact reductionHoldsForAllExponents_awayFromBranchCuts hF hG hi hl hcs h2
 
-/-! ### What holds in `offLog` -/
+/-! ### What holds in `complexAwayFromLogCut` -/
 
-theorem Laws.offLog (E : Ext ℂ) : Laws (offLog E) (offLogPower E) :=
-  let L := Laws.complexWith E
+theorem InterpretationLaws.complex_away_from_log_cut (E : HeadInterpretation ℂ) : InterpretationLaws (complexAwayFromLogCut E) (powerAwayFromLogCut E) :=
+  let L := complexWithHeads E
   let K := L.pow
   let F := L.fn
   ⟨⟨K.ne_zero, K.int_defined, K.shift_defined, K.pow_add_int, K.pow_int, K.deriv, K.defined_nhds⟩,
@@ -445,16 +445,16 @@ theorem Laws.offLog (E : Ext ℂ) : Laws (offLog E) (offLogPower E) :=
     L.root_sq, L.root_pow, L.pow_half, L.root_of_half, L.root_of_pos, L.root_zero,
     L.sinh_defined, L.cosh_defined⟩
 
-theorem LogCalc.offLog (E : Ext ℂ) : LogCalc (offLog E) where
+theorem LogDerivativeLaws.complex_away_from_log_cut (E : HeadInterpretation ℂ) : LogDerivativeLaws (complexAwayFromLogCut E) where
   ln _ h := Complex.hasDerivAt_log h
   ln_ne _ h := Complex.slitPlane_ne_zero h
   nhds _ h := Complex.isOpen_slitPlane.mem_nhds h
 
-theorem OrdCalc.offLog (E : Ext ℂ) : OrdCalc (offLog E) :=
-  ⟨OrdCalc.complex.ne, OrdCalc.complex.trans⟩
+theorem StrictOrderLaws.complex_away_from_log_cut (E : HeadInterpretation ℂ) : StrictOrderLaws (complexAwayFromLogCut E) :=
+  ⟨StrictOrderLaws.complex.ne, StrictOrderLaws.complex.trans⟩
 
 /-- Off the cut of `arctan(z)`, the logarithm in its definition is off its own cut. -/
-theorem arctan_argument_mem {z : ℂ} (h : 1 + z ^ 2 ∈ Complex.slitPlane) :
+theorem arctan_logarithm_argument_mem_slitPlane {z : ℂ} (h : 1 + z ^ 2 ∈ Complex.slitPlane) :
     1 - z * Complex.I ≠ 0 ∧ (1 + z * Complex.I) / (1 - z * Complex.I) ∈ Complex.slitPlane := by
   have hf : 1 + z ^ 2 = (1 + z * Complex.I) * (1 - z * Complex.I) := by
     linear_combination z ^ 2 * Complex.I_sq
@@ -478,7 +478,7 @@ theorem arctan_argument_mem {z : ℂ} (h : 1 + z ^ 2 ∈ Complex.slitPlane) :
 
 theorem hasDerivAt_arctan_complex {z : ℂ} (h : 1 + z ^ 2 ∈ Complex.slitPlane) :
     HasDerivAt Complex.arctan (1 + z ^ 2)⁻¹ z := by
-  obtain ⟨h1, h2⟩ := arctan_argument_mem h
+  obtain ⟨h1, h2⟩ := arctan_logarithm_argument_mem_slitPlane h
   have h3 : 1 + z * Complex.I ≠ 0 := fun h0 => Complex.slitPlane_ne_zero h2 (by rw [h0, zero_div])
   have hm : HasDerivAt (fun w : ℂ => w * Complex.I) Complex.I z := by
     simpa using (hasDerivAt_id z).mul_const Complex.I
@@ -493,71 +493,71 @@ theorem hasDerivAt_arctan_complex {z : ℂ} (h : 1 + z ^ 2 ∈ Complex.slitPlane
   rw [show -Complex.I / 2 * (2 * Complex.I / B ^ 2 / (A / B)) = -(Complex.I * Complex.I) / (A * B) by
     field_simp, Complex.I_mul_I, neg_neg, one_div]
 
-theorem ArctanCalc.offLog (E : Ext ℂ) : ArctanCalc (offLog E) where
+theorem ArctanDerivativeLaws.complex_away_from_log_cut (E : HeadInterpretation ℂ) : ArctanDerivativeLaws (complexAwayFromLogCut E) where
   ne _ h := Complex.slitPlane_ne_zero h
   arctan u h := by
     exact hasDerivAt_arctan_complex h
   nhds u h := (by fun_prop : ContinuousAt (fun z : ℂ => 1 + z ^ 2) u).preimage_mem_nhds
     (Complex.isOpen_slitPlane.mem_nhds h)
 
-theorem ExpBase.offLog (E : Ext ℂ) : ExpBase (offLog E) (offLogPower E) where
+theorem ExponentialBaseLaws.complex_away_from_log_cut (E : HeadInterpretation ℂ) : ExponentialBaseLaws (complexAwayFromLogCut E) (powerAwayFromLogCut E) where
   rigid F q t hq h := by
     by_cases hF : F ∈ Complex.slitPlane
     · exact .inr ⟨hF, fun p =>
         ⟨.inl hF, Complex.cpow_def_of_ne_zero (Complex.slitPlane_ne_zero hF) p⟩⟩
-    · exact .inl (eventually_const_of_int hq (h.mono fun v hv => (hv.resolve_left hF).2))
-  ln_ne F hF h1 := (ExpBase.complex E).ln_ne F (Complex.slitPlane_ne_zero hF) h1
+    · exact .inl (eventually_eq_of_continuousAt_of_eventually_int hq (h.mono fun v hv => (hv.resolve_left hF).2))
+  ln_ne F hF h1 := (complex E).ln_ne F (Complex.slitPlane_ne_zero hF) h1
 
 /-! ### Which arguments of logarithms vary
 
-For `cutThin_within`: the arguments of the logarithms in RUBI's rules have a nonzero derivative. -/
+For `branchCutsAreThin_of_within_of_hasNonzeroDerivativeNear`: the arguments of the logarithms in RUBI's rules have a nonzero derivative. -/
 
 variable {t : ℂ}
 
-theorem powDefined_of_definedF {env : String → ℂ} {x n : String} (a : Expr) (hn : n ≠ x)
-    (h : ∀ᶠ v in 𝓝 t, DefinedF (Interp.complex.withExt E) (PowerExt.complexWith E)
+theorem pow_defined_of_definedWithPowers {env : String → ℂ} {x n : String} (a : Expr) (hn : n ≠ x)
+    (h : ∀ᶠ v in 𝓝 t, DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
       (Function.update env x v) (.pow a (.var n))) :
-    ∀ᶠ v in 𝓝 t, evalF (Interp.complex.withExt E) (PowerExt.complexWith E)
+    ∀ᶠ v in 𝓝 t, evalWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
         (Function.update env x v) a ∈ Complex.slitPlane ∨
-      (evalF (Interp.complex.withExt E) (PowerExt.complexWith E)
+      (evalWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
         (Function.update env x v) a ≠ 0 ∧ ∃ k : ℤ, env n = k) :=
   h.mono fun v hv => by
     have h1 := hv.2.2.resolve_left (by simp [Expr.closed])
-    simpa [evalF, hn, PowerExt.complexWith] using h1
+    simpa [evalWithPowers, hn, PowerExtension.complexWithHeads] using h1
 
 /-- Where `1/u` is defined, `u` is not zero. -/
-theorem ne_zero_of_definedF_inv {env : String → ℂ} {x : String} (a : Expr)
-    (h : ∀ᶠ v in 𝓝 t, DefinedF (Interp.complex.withExt E) (PowerExt.complexWith E)
+theorem ne_zero_of_definedWithPowers_inv {env : String → ℂ} {x : String} (a : Expr)
+    (h : ∀ᶠ v in 𝓝 t, DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
       (Function.update env x v) (.pow a (.int (-1)))) :
-    ∀ᶠ v in 𝓝 t, evalF (Interp.complex.withExt E) (PowerExt.complexWith E)
+    ∀ᶠ v in 𝓝 t, evalWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
         (Function.update env x v) a ≠ 0 :=
   h.mono fun v hv => by
     have := hv.2.2
-    simp [evalF] at this
-    exact (PowerCalc.complexWith E).ne_of_closed_neg_one this
+    simp [evalWithPowers] at this
+    exact (PowerDerivativeLaws.complexWithHeads E).ne_zero_of_ne_zero_or_powDefined_neg_one this
 
 /-- `c x^n`. -/
-theorem varies_mul_pow {env : String → ℂ} {x c n : String} (hcx : c ≠ x) (hnx : n ≠ x)
+theorem hasNonzeroDerivativeNear_mul_pow {env : String → ℂ} {x c n : String} (hcx : c ≠ x) (hnx : n ≠ x)
     (hc : env c ≠ 0) (hn : env n ≠ 0)
-    (h : ∀ᶠ v in 𝓝 t, DefinedF (Interp.complex.withExt E) (PowerExt.complexWith E)
+    (h : ∀ᶠ v in 𝓝 t, DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
       (Function.update env x v) (.pow (.var x) (.var n))) :
-    Varies t fun v => evalF (Interp.complex.withExt E) (PowerExt.complexWith E)
+    HasNonzeroDerivativeNear t fun v => evalWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
       (Function.update env x v) (.app2 .mul (.var c) (.pow (.var x) (.var n))) :=
-  (((Varies.var t).pow hn (by simpa [evalF] using powDefined_of_definedF _ hnx h)).const_mul hc).congr fun v => by
-    simp [evalF, hcx, hnx, PowerExt.complexWith]
+  (((HasNonzeroDerivativeNear.var t).pow hn (by simpa [evalWithPowers] using pow_defined_of_definedWithPowers _ hnx h)).const_mul hc).congr fun v => by
+    simp [evalWithPowers, hcx, hnx, PowerExtension.complexWithHeads]
 
-/-- `CutThin` for a rule whose only branch cut is that of `ln(c x^n)`. -/
-theorem cutThin_mul_pow {cs : List Cond} {F : Expr} {x c n : String} (hcx : c ≠ x) (hnx : n ≠ x)
+/-- `BranchCutsAreThin` for a rule whose only branch cut is that of `ln(c x^n)`. -/
+theorem branchCutsAreThin_mul_pow {cs : List Condition} {F : Expr} {x c n : String} (hcx : c ≠ x) (hnx : n ≠ x)
     (hc : .ne (.var c) (.int 0) ∈ cs) (hn : .ne (.var n) (.int 0) ∈ cs)
-    (hw : Within (.app2 .mul (.var c) (.pow (.var x) (.var n))) F = true)
-    (hw' : Within (.pow (.var x) (.var n)) F = true) :
-    CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) x cs F
+    (hw : containsSubterm (.app2 .mul (.var c) (.pow (.var x) (.var n))) F = true)
+    (hw' : containsSubterm (.pow (.var x) (.var n)) F = true) :
+    BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) x cs F
       [.app2 .mul (.var c) (.pow (.var x) (.var n))] :=
-  cutThin_within (by simpa using hw) fun env hcs t hF e he => by
+  branchCutsAreThin_of_within_of_hasNonzeroDerivativeNear (by simpa using hw) fun env hcs t hF e he => by
     obtain rfl := List.mem_singleton.1 he
     have h1 := hcs _ hc
     have h2 := hcs _ hn
-    simp only [CondF, DefinedF, evalF, Int.cast_zero, true_and] at h1 h2
-    exact varies_mul_pow hcx hnx h1 h2 (hF _ hw')
+    simp only [ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, Int.cast_zero, true_and] at h1 h2
+    exact hasNonzeroDerivativeNear_mul_pow hcx hnx h1 h2 (hF _ hw')
 
 end OSR.Toolkit

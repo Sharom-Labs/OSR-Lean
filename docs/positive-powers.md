@@ -43,7 +43,7 @@ concerns expressions, not the preservation of theorems over the enlarged
 domain, and it does not address complex powers.
 
 `OSRTest/RealPowerPrimitive.lean` checks the exact pattern and replacement
-expressions of the existing `integration.power` rule against the candidate
+expressions of the existing `integration.rubi01_01_01_01Version4_16Rule002XPowerClosedForm` rule against the candidate
 interpreter. It proves the full real statement with the published rule's
 original condition `m ≠ -1`, including neighborhood definedness of the
 replacement and its derivative. On the positive half-line this covers real,
@@ -51,7 +51,7 @@ possibly non-integer exponents. At nonpositive points, the hypothesis that
 the integrand is defined on a neighborhood implies that `m` is an integer;
 the proof then reuses the existing certificate, including its treatment of
 zero. This is a theorem for the test interpreter, not the production
-`CRule.Holds`; the rule's published status and exponent finding do not change.
+`CalculusRule.Holds`; the rule's published status and exponent finding do not change.
 
 A separate Lean counterexample demonstrates why theorem replay is essential:
 a claim about `2^(1/2)` is vacuously true under the old definedness guard but

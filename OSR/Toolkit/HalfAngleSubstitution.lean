@@ -16,17 +16,17 @@ namespace OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower
 
 /-- The sine and cosine of `u` in terms of `u/2`. -/
-structure HalfAngle {𝕜 : Type} [Field 𝕜] (I : Interp 𝕜) : Prop where
+structure HalfAngleLaws {𝕜 : Type} [Field 𝕜] (I : FieldInterpretation 𝕜) : Prop where
   sin : ∀ u, I.sin u = 2 * I.sin (u * 2⁻¹) * I.cos (u * 2⁻¹)
   cos : ∀ u, I.cos u = I.cos (u * 2⁻¹) ^ 2 - I.sin (u * 2⁻¹) ^ 2
   shift : ∀ u, I.sin (u + I.pi * 2⁻¹) = I.cos u
 
 /-- The sine and cosine of `u` in terms of `u/2 + π/4`. -/
-structure QuarterAngle {𝕜 : Type} [Field 𝕜] (I : Interp 𝕜) : Prop where
+structure HalfAnglePlusQuarterPiLaws {𝕜 : Type} [Field 𝕜] (I : FieldInterpretation 𝕜) : Prop where
   sin : ∀ u, I.sin u = I.sin (u * 2⁻¹ + I.pi * 4⁻¹) ^ 2 - I.cos (u * 2⁻¹ + I.pi * 4⁻¹) ^ 2
   cos : ∀ u, I.cos u = 2 * I.sin (u * 2⁻¹ + I.pi * 4⁻¹) * I.cos (u * 2⁻¹ + I.pi * 4⁻¹)
 
-theorem halfAngle_real {E : Ext ℝ} : HalfAngle (Interp.real.withExt E) where
+theorem halfAngleLaws_real {E : HeadInterpretation ℝ} : HalfAngleLaws (FieldInterpretation.real.withHeadInterpretation E) where
   sin u := by
     show Real.sin u = 2 * Real.sin (u * 2⁻¹) * Real.cos (u * 2⁻¹)
     rw [← Real.sin_two_mul]; ring_nf
@@ -37,7 +37,7 @@ theorem halfAngle_real {E : Ext ℝ} : HalfAngle (Interp.real.withExt E) where
     show Real.sin (u + Real.pi * 2⁻¹) = Real.cos u
     rw [← div_eq_mul_inv, Real.sin_add_pi_div_two]
 
-theorem halfAngle_complex {E : Ext ℂ} : HalfAngle (Interp.complex.withExt E) where
+theorem halfAngleLaws_complex {E : HeadInterpretation ℂ} : HalfAngleLaws (FieldInterpretation.complex.withHeadInterpretation E) where
   sin u := by
     show Complex.sin u = 2 * Complex.sin (u * 2⁻¹) * Complex.cos (u * 2⁻¹)
     rw [← Complex.sin_two_mul]; ring_nf
@@ -48,7 +48,7 @@ theorem halfAngle_complex {E : Ext ℂ} : HalfAngle (Interp.complex.withExt E) w
     show Complex.sin (u + (Real.pi : ℂ) * 2⁻¹) = Complex.cos u
     rw [← div_eq_mul_inv, Complex.sin_add_pi_div_two]
 
-theorem quarterAngle_real {E : Ext ℝ} : QuarterAngle (Interp.real.withExt E) where
+theorem halfAnglePlusQuarterPiLaws_real {E : HeadInterpretation ℝ} : HalfAnglePlusQuarterPiLaws (FieldInterpretation.real.withHeadInterpretation E) where
   sin u := by
     show Real.sin u = Real.sin (u * 2⁻¹ + Real.pi * 4⁻¹) ^ 2 - Real.cos (u * 2⁻¹ + Real.pi * 4⁻¹) ^ 2
     rw [← neg_sub, ← Real.cos_two_mul', show 2 * (u * 2⁻¹ + Real.pi * 4⁻¹) = u + Real.pi / 2 by ring, Real.cos_add_pi_div_two, neg_neg]
@@ -56,7 +56,7 @@ theorem quarterAngle_real {E : Ext ℝ} : QuarterAngle (Interp.real.withExt E) w
     show Real.cos u = 2 * Real.sin (u * 2⁻¹ + Real.pi * 4⁻¹) * Real.cos (u * 2⁻¹ + Real.pi * 4⁻¹)
     rw [← Real.sin_two_mul, show 2 * (u * 2⁻¹ + Real.pi * 4⁻¹) = u + Real.pi / 2 by ring, Real.sin_add_pi_div_two]
 
-theorem quarterAngle_complex {E : Ext ℂ} : QuarterAngle (Interp.complex.withExt E) where
+theorem halfAnglePlusQuarterPiLaws_complex {E : HeadInterpretation ℂ} : HalfAnglePlusQuarterPiLaws (FieldInterpretation.complex.withHeadInterpretation E) where
   sin u := by
     show Complex.sin u = Complex.sin (u * 2⁻¹ + (Real.pi : ℂ) * 4⁻¹) ^ 2 - Complex.cos (u * 2⁻¹ + (Real.pi : ℂ) * 4⁻¹) ^ 2
     rw [← neg_sub, ← Complex.cos_two_mul', show 2 * (u * 2⁻¹ + (Real.pi : ℂ) * 4⁻¹) = u + Real.pi / 2 by ring, Complex.cos_add_pi_div_two, neg_neg]

@@ -33,7 +33,7 @@ namespace OSR
 
 /-- The decision of a closed condition: `some b` if both sides have rational
 values, `none` otherwise. -/
-@[no_expose] def Cond.decide? : Cond → Option Bool
+@[no_expose] def Condition.decide? : Condition → Option Bool
   | .ne a b => do return decide ((← a.ratEval?) ≠ (← b.ratEval?))
   | .gt a b => do return decide ((← b.ratEval?) < (← a.ratEval?))
   | .eq a b => do return decide ((← a.ratEval?) = (← b.ratEval?))
@@ -51,7 +51,7 @@ values, `none` otherwise. -/
     | _, _ => none
 
 /-- Substitution in a condition. -/
-def Cond.subst (σ : Subst) : Cond → Cond
+def Condition.subst (σ : Substitution) : Condition → Condition
   | .ne a b => .ne (a.subst σ) (b.subst σ)
   | .gt a b => .gt (a.subst σ) (b.subst σ)
   | .eq a b => .eq (a.subst σ) (b.subst σ)
@@ -62,7 +62,7 @@ def Cond.subst (σ : Subst) : Cond → Cond
   | .rat a => .rat (a.subst σ)
   | .nrat a => .nrat (a.subst σ)
   | .defined a => .defined (a.subst σ)
-  | .pred s x b a => .pred s (Subst.fresh (Expr.bindAvoid σ x b))
-      (b.substArgs ((x, .var (Subst.fresh (Expr.bindAvoid σ x b))) :: σ)) (a.substArgs σ)
+  | .pred s x b a => .pred s (Substitution.fresh (Expr.namesToAvoidUnderBinder σ x b))
+      (b.substituteInArguments ((x, .var (Substitution.fresh (Expr.namesToAvoidUnderBinder σ x b))) :: σ)) (a.substituteInArguments σ)
 
 end OSR

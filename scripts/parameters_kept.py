@@ -10,7 +10,7 @@ are solved for a variable that is linear in them; the values are small, and ofte
 
 If the new conditions refuse the parameters, that is right only where the integrand, the result, or
 an integral in it, as BASE states them, has no value for any x: a denominator that is 0, or a base that is 0 with an exponent
-that contains a variable (`HoldsF` gives such a power no value).  If BASE proves the rule with integer
+that contains a variable (`HoldsForAllExponents` gives such a power no value).  If BASE proves the rule with integer
 powers (`Holds`), too, 0 has a value with every integer exponent >= 0.
 
 This is a sample, not a proof: it finds parameters that are lost, and does not show that none are.
@@ -26,6 +26,9 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import rule_names  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 FEW = 20
 ZERO = Fraction(0)
@@ -34,7 +37,7 @@ VALUES = [*map(Fraction, (-4, -3, -2, -1, 0, 0, 0, 1, 2, 3, 4)), Fraction(1, 2),
 POINTS = [Fraction(7, 11), Fraction(-23, 13), Fraction(41, 17)]
 SIGNS = {".ne": "!=", ".eq": "==", ".gt": ">", ".ge": ">="}
 TOKEN = re.compile(r'"(?:[^"\\]|\\.)*"|[()\[\],]|[^\s()\[\],"]+')
-DEFINITION = re.compile(r"^def (\S+) : CRule(?: where| := \{ (\S+) with)\n((?:.+\n)*)", re.M)
+DEFINITION = re.compile(r"^def (\S+) : CalculusRule(?: where| := \{ (\S+) with)\n((?:.+\n)*)", re.M)
 FIELD = re.compile(r"^\s+(\w+) :=\s*((?:.|\n(?!  \w+ :=))*)", re.M)
 
 
@@ -231,9 +234,8 @@ def rules(texts: list[str]) -> dict[str, dict]:
 
 
 def family(rule: str) -> str:
-    """The rule without the suffix of a variant."""
-    m = re.match(r".*?_r\d+(?!\d)", rule)
-    return m[0] if m else rule
+    """What the rule shares with its variants: its number."""
+    return rule_names.rule_number(rule)
 
 
 def compare(old: dict[str, dict], new: dict[str, dict], integer_powers: set[str], samples: int = 100

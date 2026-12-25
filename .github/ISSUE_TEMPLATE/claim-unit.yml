@@ -6,13 +6,13 @@ body:
   - type: markdown
     attributes:
       value: |
-        Pick an open unit on the [work board](https://sharom-labs.github.io/OSR-Lean/work/) and put its name in the title, for example `Claim C1.S1_1_1_2.Proofs2`. The first open claim for a unit wins; a maintainer confirms it here. Open a draft pull request within 3 days; a claim lapses after 14 days without activity. Until your first pull request is merged, hold one unit at a time. [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit) has the details.
+        Pick an open unit on the [work board](https://sharom-labs.github.io/OSR-Lean/work/) and put its name in the title, for example `Claim Chapter01.Section01_01_01_02.ProofsRules030To051AndVersion4_16Rules002To004`. The first open claim for a unit wins; a maintainer confirms it here. Open a draft pull request within 3 days; a claim lapses after 14 days without activity. Until your first pull request is merged, hold one unit at a time. [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit) has the details.
   - type: input
     id: unit
     attributes:
       label: Unit
       description: The unit's name from the work board, as in the title.
-      placeholder: C1.S1_1_1_2.Proofs2
+      placeholder: Chapter01.Section01_01_01_02.ProofsRules030To051AndVersion4_16Rules002To004
     validations:
       required: true
   - type: dropdown

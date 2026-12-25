@@ -64,10 +64,10 @@ the Integration faithfulness check counts strengthened rules separately.
 
 | Rule as stated | Added condition | Variant |
 |---|---|---|
-| 1.1.1.1 #4 `∫ (a + b x)^m` | `b (m + 1) ≠ 0` | `integration.linear_power_nondegenerate` |
-| 9.1 #9 `∫ a (b + c x)` | `2 c ≠ 0` | `integration.constant_times_linear_nondegenerate` |
-| 4.1.13 #11 `∫ (d + e x) sin(a + b x + c x²)` | `2 c ≠ 0` | `integration.rubi_4_1_13_r11_nondegenerate` |
-| 4.1.13 #12 `∫ (d + e x) cos(a + b x + c x²)` | `2 c ≠ 0` | `integration.rubi_4_1_13_r12_nondegenerate` |
+| 1.1.1.1 #4 `∫ (a + b x)^m` | `b (m + 1) ≠ 0` | `integration.rubi01_01_01_01Version4_16Rule004LinearPowerClosedFormNondegenerate` |
+| 9.1 #9 `∫ a (b + c x)` | `2 c ≠ 0` | `integration.rubi09_01Version4_16Rule009LinearClosedFormNondegenerate` |
+| 4.1.13 #11 `∫ (d + e x) sin(a + b x + c x²)` | `2 c ≠ 0` | `integration.rubi04_01_13Rule011LinearTimesSinOfQuadraticClosedFormNondegenerate` |
+| 4.1.13 #12 `∫ (d + e x) cos(a + b x + c x²)` | `2 c ≠ 0` | `integration.rubi04_01_13Rule012LinearTimesCosOfQuadraticClosedFormNondegenerate` |
 
 `OSR/IntegrationRec38.lean` proves four binomial variants over ℝ and ℂ, with
 integer exponents (`zpow`) and the points where a negative power is undefined
@@ -75,65 +75,65 @@ excluded by the definedness of the integrand:
 
 | Rule as stated | Added condition | Variant |
 |---|---|---|
-| 1.1.1.2 #1 `∫ (a + b x)^m (c + d x)`, `a d = b c (m + 2)` | `b (m + 2) ≠ 0` | `integration.rubi_1_1_1_2_r1_nondegenerate` |
-| 1.1.3.2 #3 `∫ x^m (a + b xⁿ)^p`, `m = n - 1` | `b n (p + 1) ≠ 0` | `integration.rubi_1_1_3_2_r3_nondegenerate` |
-| 1.1.3.1 #3 `∫ (a + b xⁿ)^p`, `1/n + p + 1 = 0` | `a ≠ 0` | `integration.rubi_1_1_3_1_r3_nondegenerate` |
-| 1.1.3.2 #6 `∫ (c x)^m (a + b xⁿ)^p`, `(m + 1)/n + p + 1 = 0` | `a c (m + 1) ≠ 0` | `integration.rubi_1_1_3_2_r6_nondegenerate` |
+| 1.1.1.2 #1 `∫ (a + b x)^m (c + d x)`, `a d = b c (m + 2)` | `b (m + 2) ≠ 0` | `integration.rubi01_01_01_02Rule004LinearPowerTimesLinearClosedFormNondegenerate` |
+| 1.1.3.2 #3 `∫ x^m (a + b xⁿ)^p`, `m = n - 1` | `b n (p + 1) ≠ 0` | `integration.rubi01_01_03_02Rule003XPowerTimesBinomialPowerClosedFormNondegenerate` |
+| 1.1.3.1 #3 `∫ (a + b xⁿ)^p`, `1/n + p + 1 = 0` | `a ≠ 0` | `integration.rubi01_01_03_01Rule001BinomialPowerClosedFormNondegenerate` |
+| 1.1.3.2 #6 `∫ (c x)^m (a + b xⁿ)^p`, `(m + 1)/n + p + 1 = 0` | `a c (m + 1) ≠ 0` | `integration.rubi01_01_03_02Rule006XPowerTimesBinomialPowerClosedFormNondegenerate` |
 
 `OSR/IntegrationRec39.lean` proves two variants with a second binomial factor,
 where `b c - a d ≠ 0` and the `EqQ` condition exclude `n = 0`:
 
 | Rule as stated | Added condition | Variant |
 |---|---|---|
-| 1.1.3.3 #10 `∫ (a + b xⁿ)^p (c + d xⁿ)` | `a ≠ 0` | `integration.rubi_1_1_3_3_r10_nondegenerate` |
-| 1.1.3.4 #14 `∫ (e x)^m (a + b xⁿ)^p (c + d xⁿ)` | `a e (m + 1) ≠ 0` | `integration.rubi_1_1_3_4_r14_nondegenerate` |
+| 1.1.3.3 #10 `∫ (a + b xⁿ)^p (c + d xⁿ)` | `a ≠ 0` | `integration.rubi01_01_03_03Rule013BinomialPowerTimesBinomialClosedFormNondegenerate` |
+| 1.1.3.4 #14 `∫ (e x)^m (a + b xⁿ)^p (c + d xⁿ)` | `a e (m + 1) ≠ 0` | `integration.rubi01_01_03_04Rule009XPowerTimesBinomialPowerTimesBinomialClosedFormNondegenerate` |
 
 `OSR/IntegrationRec40.lean` proves three variants on quadratic trinomials:
 
 | Rule as stated | Added condition | Variant |
 |---|---|---|
-| 1.2.1.2 #4 `∫ (d + e x) (a + b x + c x²)^p`, `2 c d = b e` | `b (p + 1) ≠ 0` (a condition of the rule itself) | `integration.rubi_1_2_1_2_r4` |
-| 1.2.1.3 #1 `∫ (e x)^m (f + g x) (b x + c x²)^p` | `c (m + 2 p + 2) ≠ 0` | `integration.rubi_1_2_1_3_r1_nondegenerate` |
+| 1.2.1.2 #4 `∫ (d + e x) (a + b x + c x²)^p`, `2 c d = b e` | `b (p + 1) ≠ 0` (a condition of the rule itself) | `integration.rubi01_02_01_02Version4_16Rule004LinearTimesQuadraticPowerClosedForm` |
+| 1.2.1.3 #1 `∫ (e x)^m (f + g x) (b x + c x²)^p` | `c (m + 2 p + 2) ≠ 0` | `integration.rubi01_02_01_03Version4_16Rule001XPowerTimesLinearTimesQuadraticPowerClosedFormNondegenerate` |
 | 1.2.1.4 #1 `∫ x^m (f + g x)^n (b x + c x²)` | `g (m + n + 3) ≠ 0` | `integration.rubi_1_2_1_4_r1_nondegenerate` |
 
 `OSR/IntegrationRec41.lean` proves two more:
 
 | Rule as stated | Added condition | Variant |
 |---|---|---|
-| 1.1.1.3 #2 `∫ (a + b x) (c + d x)^n (e + f x)^p` | `d f (n + p + 2) ≠ 0` | `integration.rubi_1_1_1_3_r2_nondegenerate` |
-| 1.2.1.1 #3 `∫ (a + b x + c x²)^p`, `b² = 4 a c` | `2 c (2 p + 1) ≠ 0` | `integration.rubi_1_2_1_1_r3_nondegenerate` |
+| 1.1.1.3 #2 `∫ (a + b x) (c + d x)^n (e + f x)^p` | `d f (n + p + 2) ≠ 0` | `integration.rubi01_01_01_03Version4_16Rule002LinearTimesTwoLinearPowersClosedFormNondegenerate` |
+| 1.2.1.1 #3 `∫ (a + b x + c x²)^p`, `b² = 4 a c` | `2 c (2 p + 1) ≠ 0` | `integration.rubi01_02_01_01Version4_16Rule003QuadraticPowerClosedFormNondegenerate` |
 
 `OSR/IntegrationRec42.lean` proves five more:
 
 | Rule as stated | Added condition | Variant |
 |---|---|---|
 | 1.2.1.2 #55 `∫ (d + e x)^m (a + b x + c x²)^p` | `e (p + 1) (b² - 4 a c) ≠ 0` | `integration.rubi_1_2_1_2_r55_nondegenerate` |
-| 4.1.12 #81 `∫ x^m sin(a + b xⁿ)^p cos(a + b xⁿ)`, `m = n - 1` | `b n (p + 1) ≠ 0` | `integration.rubi_4_1_12_r81_nondegenerate` |
-| 4.1.12 #82 `∫ x^m cos(a + b xⁿ)^p sin(a + b xⁿ)`, `m = n - 1` | `b n (p + 1) ≠ 0` | `integration.rubi_4_1_12_r82_nondegenerate` |
-| 1.2.1.4 #65 `∫ x² (d + e x)^m (a + b x + c x²)^p` | `c e (m + 2 p + 3) ≠ 0` | `integration.rubi_1_2_1_4_r65_nondegenerate` |
-| 1.2.1.4 #66 `∫ x² (d + e x)^m (a + c x²)^p` | `c e (m + 2 p + 3) ≠ 0` | `integration.rubi_1_2_1_4_r66_nondegenerate` |
+| 4.1.12 #81 `∫ x^m sin(a + b xⁿ)^p cos(a + b xⁿ)`, `m = n - 1` | `b n (p + 1) ≠ 0` | `integration.rubi04_01_12Rule093XPowerTimesPowerOfSinOfBinomialTimesCosOfBinomialClosedFormNondegenerate` |
+| 4.1.12 #82 `∫ x^m cos(a + b xⁿ)^p sin(a + b xⁿ)`, `m = n - 1` | `b n (p + 1) ≠ 0` | `integration.rubi04_01_12Rule094XPowerTimesPowerOfCosOfBinomialTimesSinOfBinomialClosedFormNondegenerate` |
+| 1.2.1.4 #65 `∫ x² (d + e x)^m (a + b x + c x²)^p` | `c e (m + 2 p + 3) ≠ 0` | `integration.rubi01_02_01_04Version4_16Rule065XSquaredTimesLinearPowerTimesQuadraticPowerClosedFormNondegenerate` |
+| 1.2.1.4 #66 `∫ x² (d + e x)^m (a + c x²)^p` | `c e (m + 2 p + 3) ≠ 0` | `integration.rubi01_02_01_04Version4_16Rule066XSquaredTimesLinearPowerTimesQuadraticBinomialPowerClosedFormNondegenerate` |
 
 `OSR/IntegrationRec43.lean` proves two more:
 
 | Rule as stated | Added condition | Variant |
 |---|---|---|
-| 1.2.3.5 #2 `∫ (d + e xⁿ + f x²ⁿ) (a + b xⁿ + c x²ⁿ)^p` | `a ≠ 0` | `integration.rubi_1_2_3_5_r2_nondegenerate` |
+| 1.2.3.5 #2 `∫ (d + e xⁿ + f x²ⁿ) (a + b xⁿ + c x²ⁿ)^p` | `a ≠ 0` | `integration.rubi01_02_03_05Rule002TrinomialTimesTrinomialPowerClosedFormNondegenerate` |
 | 1.2.1.3 #14 `∫ (d + e x) (f + g x) (a + c x²)^p` | `2 c (p + 1) (2 p + 3) ≠ 0` | `integration.rubi_1_2_1_3_r14_nondegenerate` |
 
 `OSR/IntegrationRec44.lean` proves two more:
 
 | Rule as stated | Added condition | Variant |
 |---|---|---|
-| 1.2.1.3 #13 `∫ (d + e x) (f + g x) (a + b x + c x²)^p` | `2 c² (p + 1) (2 p + 3) ≠ 0` | `integration.rubi_1_2_1_3_r13_nondegenerate` |
-| 1.1.1.7 #6 `∫ x^m (a₁ + b₁ xⁿ)^p (a₂ + b₂ xⁿ)^p`, `m = 2 n - 1` | `2 b₁ b₂ n (p + 1) ≠ 0` | `integration.rubi_1_1_1_7_r6_nondegenerate` |
+| 1.2.1.3 #13 `∫ (d + e x) (f + g x) (a + b x + c x²)^p` | `2 c² (p + 1) (2 p + 3) ≠ 0` | `integration.rubi01_02_01_03Version4_16Rule013TwoLinearsTimesQuadraticPowerClosedFormNondegenerate` |
+| 1.1.1.7 #6 `∫ x^m (a₁ + b₁ xⁿ)^p (a₂ + b₂ xⁿ)^p`, `m = 2 n - 1` | `2 b₁ b₂ n (p + 1) ≠ 0` | `integration.rubi01_04_01Rule026XPowerTimesTwoBinomialPowersClosedFormCopyFrom01_01_01_07Nondegenerate` |
 
 `OSR/IntegrationRec45.lean` proves 1.1.1.3 #9 with
 `d² f² (n + p + 2) (n + p + 3) ≠ 0`, and 1.2.1.3 #25 with two appended
 conditions, `c (m + 2 p + 2) ≠ 0` and `e ≠ 0`
-(`integration.rubi_1_1_1_3_r9_nondegenerate`,
-`integration.rubi_1_2_1_3_r25_nondegenerate`). `OSR/IntegrationRec46.lean`
+(`integration.rubi01_01_01_03Version4_16Rule009LinearSquaredTimesTwoLinearPowersClosedFormNondegenerate`,
+`integration.rubi01_02_01_03Version4_16Rule025LinearPowerTimesLinearTimesQuadraticBinomialPowerClosedFormNondegenerate`). `OSR/IntegrationRec46.lean`
 proves 1.2.1.3 #24 the same way, with `c (m + 2 p + 2) ≠ 0` and `e ≠ 0`
-(`integration.rubi_1_2_1_3_r24_nondegenerate`): with the first condition
+(`integration.rubi01_02_01_03Version4_16Rule024LinearPowerTimesLinearTimesQuadraticPowerClosedFormNondegenerate`): with the first condition
 alone it is false at `e = d = m = 0`, like #25.
 
 `OSR/IntegrationRec47.lean` begins the strengthened variants of rules with
@@ -193,14 +193,14 @@ the binomial product identity with a monomial factor.
 ℂ, including the scaled residual integral and its definedness. The complex
 proof is not exported as certified because the rule's mapping assurance for
 that domain is unsupported.
-The derived rule `integration.rubi_1_1_3_4_r16_order_free` retains the same
+The derived rule `integration.rubi01_01_03_04Rule011XPowerTimesBinomialPowerTimesBinomialReductionAnyExponentOrder` retains the same
 expressions and matching constraints with `a*e*(m + 1) ≠ 0` and
 `m + n*(p + 1) + 1 = 0`. It is proved over ℝ and ℂ with reviewed mappings;
 the original strengthened conditions imply these conditions.
 `OSR/IntegrationRec204.lean` proves the recursive rule 1.1.3.4 #27, including
 the polynomial residual integrand and the scaling of integer powers. Its
 complex mapping is likewise unsupported, so the complex proof is not certified.
-The separate derived rule `integration.rubi_1_1_3_4_r27_order_free` retains
+The separate derived rule `integration.rubi01_01_03_04Rule022XPowerTimesBinomialPowerTimesBinomialSquaredReductionAnyExponentOrder` retains
 the same expressions and matching constraints and needs only
 `a*e*(m + 1) ≠ 0`. Its mapping is reviewed over ℝ and ℂ; the original
 strengthened conditions imply its condition, and that rule remains catalogued.
@@ -227,7 +227,7 @@ symbols are now interpreted over ℂ ([symbolic derivative and generated
 proofs](integration-symbolic.md)); the complex domain of these rules is open
 unless a later proof or counterexample is recorded. The 7.3.4 rules
 have the same statement as their 7.3.1 twins and reuse their proofs. These
-variants leave `OSR.IntegrationNum1`'s unproved set through
+variants leave `OSR.Toolkit`'s unproved set through
 `Integration.promotedVariants` and are catalogued with the verified rules,
 without their `numerical:` finding.
 `OSR/IntegrationRec213.lean`, `OSR/IntegrationRec214.lean` and
@@ -417,16 +417,16 @@ exponent other than `-1` and `2` (`intValue?` of the literal is stated once), an
 #33 over ℝ.
 `OSR/IntegrationRec300.lean` proves the rules with one affine substitution once for every
 interpretation: when the integrand is the residual integrand with `x` replaced by `c + d x`
-and the result is `(1 · d⁻¹) · I1(c + d x)`, `antiderivSubst_affine` derives the rule from
-`d ≠ 0`. Evaluation and definedness commute with the substitution (`eval_subst`,
-`defined_subst`), the inverse map `x = (u − c)/d` carries the definedness of the integrand near
+and the result is `(1 · d⁻¹) · I1(c + d x)`, `substitutionHolds_cPlusDTimesX` derives the rule from
+`d ≠ 0`. Evaluation and definedness commute with the substitution (`eval_substitution`,
+`defined_substitution`), the inverse map `x = (u − c)/d` carries the definedness of the integrand near
 `t` to that of the residual integrand near `c + d t`, and the chain rule gives the derivative.
 Its instances are 3.3 #1, 3.4 #28 and 5.3.5 #1, #2 over ℝ and ℂ, and 5.1.6 #1, #2 over ℝ
 (`arcsin` and `arccos` had no complex interpretation in the fragment at the time).
-`OSR/IntegrationRec301.lean` relaxes the syntactic condition: `antiderivSubst_affine_of` only
+`OSR/IntegrationRec301.lean` relaxes the syntactic condition: `substitutionHolds_cPlusDTimesX_of_equal_values` only
 asks that the integrand and the substituted residual integrand be `K[y := A]` and `K[y := B]` for a
 common skeleton `K`, where each pair of subterms `A`, `B` has the same value and `B` is defined
-(`subst_congr`). `OSR/IntegrationRec302.lean` applies it to rules whose affine subterms agree
+(`defined_and_eval_subst_congr`). `OSR/IntegrationRec302.lean` applies it to rules whose affine subterms agree
 after an identity that uses the rule's relations and nonzero parameters, for instance
 `g + h x = h (e + f x)/f` when `f g = e h`: 3.3 #2, #20, #37, #46, 4.1.12 #75, #76 and
 5.3.5 #5, #6, #9, #10 over ℝ and ℂ, and 5.1.6 #3, #4 over ℝ.
@@ -438,13 +438,13 @@ The symbolic derivative and the proof batches built on it are described in
 recursive rules 1.1.3.4 #28 and #29, respectively, including their residual
 integrands and definedness conditions. Both complex proofs are exported as
 uncertified because their complex mapping assurance is unsupported.
-For #28 the same module proves `integration.rubi_1_1_3_4_r28_order_free`, a
+For #28 the same module proves `integration.rubi01_01_03_04Rule023XPowerTimesBinomialPowerTimesBinomialSquaredReductionAnyExponentOrder`, a
 separate derived rule with the same expressions and matching constraints and
 only the nonzero-denominator condition. Its complex mapping is certifiable;
 the original strengthened rule and its unsupported complex order mapping are
 unchanged. Integer-power definedness remains part of the semantics even though
 the generalized rule does not add explicit integer conditions.
-For #29 the separate derived rule `integration.rubi_1_1_3_4_r29_order_free`
+For #29 the separate derived rule `integration.rubi01_01_03_04Version4_16Rule029XPowerTimesBinomialPowerTimesBinomialSquaredReductionAnyExponentOrder`
 retains its expressions and matching constraints while requiring `e ≠ 0` and
 `b*e^(n + 1)*(m + n*(p + 2) + 1) ≠ 0`. Its proof covers negative integer
 exponents and both domains have reviewed symbol mappings. The original
@@ -521,7 +521,7 @@ integrations by parts of `(f x)^m (d + e x)^q (a + b log (c xⁿ))`, and
 `OSR/IntegrationRec71.lean` 3.1.4 #2 and 3.1.5 #3, those of
 `(f x)^m (d + e xʳ)^q (a + b log (c xⁿ))` when `m + r (q + 1) + 1 = 0`;
 `OSR/IntegrationRec72.lean` proves over ℝ the variant of
-`log_power_over_linear_square`, from `d/dx [x / (d (d + e x))] = 1/(d + e x)²`,
+`rubi03_01_03Rule008PowerOfLinearInLogOfXPowerOverLinearSquaredReduction`, from `d/dx [x / (d (d + e x))] = 1/(d + e x)²`,
 and `OSR/IntegrationRec73.lean` 3.1.3 #1, the integration by parts of
 `(d + e xʳ)^q (a + b log (c xⁿ))` when `r (q + 1) + 1 = 0`;
 `OSR/IntegrationRec74.lean` proves over ℝ 3.1.3 #10, 3.1.4 #13 and 3.1.5 #9,
@@ -565,7 +565,7 @@ integrand.
 
 ## Strengthened variants of the first named rules
 
-The first migrated rules carry names (`integration.power_log_linear`, …)
+The first migrated rules carry names (`integration.rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedForm`, …)
 rather than RUBI numbers, and the triage of variants had skipped them. Nineteen
 of them, refuted as stated, pass both numerical passes with their
 non-degeneracy conditions and are now proved directly. Over ℝ and ℂ:
@@ -634,7 +634,7 @@ a e) x²)(d + e x²) = (c d² - b d e + a e²) x⁴` and its analogues.
 `OSR/IntegrationRec115.lean` proves 1.1.1.3 #53 over ℝ and ℂ with `m, n > 0`
 and `f² ≠ 0`: `2 b d e = f (b c + a d)` gives `f² (a + b x)(c + d x) = b d (e +
 f x)² + (b e - a f)(d e - c f)`. Over ℝ only, `OSR/IntegrationRec114.lean`
-proves 3.4 #7 (`integration.power_log_binomial`) with `f (m + 1) ≠ 0` and
+proves 3.4 #7 (`integration.rubi03_04Rule010XPowerTimesLinearInLogOfBinomialPowerReductionListCopy`) with `f (m + 1) ≠ 0` and
 `p, n ≠ 0`; at `n = 0` the residual integrand `x^(n-1) (f x)^(m+1)/(d + e xⁿ)`
 is undefined at `x = 0`.
 
@@ -774,7 +774,7 @@ shifted exponent over ℝ: `1/(d + e x) = 1/d - e x/(d (d + e x))` with
 - 6.7.7 #1 to #4, #7 and 4.7.7 #13, #14, #17, #18: the fragment interprets
   `F^(c (a + b x))` for integer exponents only, so an integrand defined on a
   neighbourhood makes `c (a + b x)` an integer on an interval, hence `b c = 0`
-  (`int_valued_const`) and the power is constant; the rules reduce to the
+  (`slope_eq_zero_of_eventually_intValue`) and the power is constant; the rules reduce to the
   reduction formulas of `sinh^n`, `cosh^n`, `sec^n` and `csc^n`.
 - 6.7.8 #3 to #6: with `θ = d (a + b log(c xⁿ))`, `x θ' = b d n` wherever the
   logarithm is defined (also for `n = 0`), and `cosh² θ - sinh² θ = 1`.
@@ -872,7 +872,7 @@ a counterexample for 140; 91 of them have a Lean proof that checks
 are left out.
 
 Among the rules left, 50 have a result that is a combination of residual
-integrals with coefficients free of `x`. `OSR/IntegrationRec172.lean` proves
+integrals with coefficients free of `x`. `OSR/Toolkit/LinearSplitRules.lean` proves
 five of them over ℝ and ℂ with one template: each residual integrand is
 defined wherever the integrand is (its denominators are factors of the
 integrand's), the derivative of the combination is the same combination of
@@ -919,13 +919,13 @@ only) leaves the integrand nowhere defined under that condition, so such a
 rule says nothing in the fragment: 200 of them are reported in
 `Integration.notMigrated` (520 entries).
 
-The linear-split template of `OSR/IntegrationRec172.lean` proves 11 more
+The linear-split template of `OSR/Toolkit/LinearSplitRules.lean` proves 11 more
 rules (`OSR/IntegrationRec181.lean`): over ℝ all of them, over ℂ the three
 without `sec`, `csc` or `arctanh` (4.1.2.1 #14, 4.3.2.1 #29, 4.3.4.1 #9).
 The closing step now also rewrites `tan` and `cot` as quotients of `sin` and
 `cos` before `field_simp`.
 
-The five rules of `OSR/IntegrationRec172.lean`, and 3.4 #1, 3.5 #1 and
+The five rules of `OSR/Toolkit/LinearSplitRules.lean`, and 3.4 #1, 3.5 #1 and
 3.5 #2 refuted earlier, turned out to be catalogued already under named ids
 whose legacy id is built by interpolation; their second entries are removed
 and an `OSRTest` guard now rejects such duplicates.
@@ -983,7 +983,7 @@ translatable; the search finds a counterexample for 75 and 54 check
 
 RUBI writes many results with `Subst[Int[H, x], x, g]`, an antiderivative of
 `H` evaluated at `g`. OSR v1 now states such residual integrals as
-`int(λx. H)(g)` (shape `antiderivSubst`, `AntiderivSubstHolds`), and the
+`int(λx. H)(g)` (shape `antiderivSubst`, `SubstitutionHolds`), and the
 transcription and the faithfulness check read `Subst` so. Of the 427 rules
 this makes translatable, the definedness search (with `H` evaluated at
 `g(t)`) finds a counterexample for 326 and 275 check in Lean
@@ -1046,10 +1046,10 @@ the extension's record of the rule in `OSR/FractionalPower/Catalog.lean`:
 ```
 
 `counterexamples` mirrors the field of the v1 `CEntry`: each theorem has type
-exactly `¬ OSR.Calculus.CRule.HoldsF <rule> <domain>`, uses only the standard
+exactly `¬ OSR.Calculus.CalculusRule.HoldsForAllExponents <rule> <domain>`, uses only the standard
 axioms, and is exported as a verification with status `counterexample` and the
 extension's name; a counterexample is never certified. A domain has a proof or
-a counterexample, not both (`Entry.domainsDistinct`, checked by the exporter and
+a counterexample, not both (`ExportEntry.domainsDistinct`, checked by the exporter and
 by `OSRTest/FractionalPower.lean`). The field defaults to `[]`, so records
 without counterexamples are written as before.
 

@@ -8,7 +8,7 @@ public import OSR.HeadSemantics
 /-! # Lemmas for the rules with `Si`, `Ci`, `Shi`, `Chi`, and `Ei`
 
 Each of these functions `G` has the derivative `f u / u`, with `f = sin, cos, sinh, cosh, exp`.
-`IntegralCalc` says so in the form `G' u · u = f u`, which holds at `u = 0` too for the entire
+`IntegralFunctionDerivativeLaws` says so in the form `G' u · u = f u`, which holds at `u = 0` too for the entire
 functions `Si` and `Shi`.  The lemmas below are the integrations by parts of RUBI's sections 8.3,
 8.4, and 8.5, once for all five functions and both domains. -/
 
@@ -19,24 +19,24 @@ open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 
 /-- `I` reads the head `s` as `G`, defined on `D`, with `G' u · u = f u` there. -/
-structure IntegralCalc (I : Interp 𝕜) (s : OMSymbol) (G f : 𝕜 → 𝕜) (D : Set 𝕜) : Prop where
+structure IntegralFunctionDerivativeLaws (I : FieldInterpretation 𝕜) (s : OpenMathSymbol) (G f : 𝕜 → 𝕜) (D : Set 𝕜) : Prop where
   head : ∀ z, I.ext.head s [z] = G z
   dom : ∀ z, I.ext.headDefined s [z] ↔ z ∈ D
   deriv : ∀ z ∈ D, ∃ G', HasDerivAt G G' z ∧ G' * z = f z
 
-/-- The derivative of a slope integral, in the form of `IntegralCalc`. -/
-theorem slope_mul {f G : 𝕜 → 𝕜} {z : 𝕜} (h0 : f 0 = 0) (h : HasDerivAt G (dslope f 0 z) z) :
+/-- The derivative of a slope integral, in the form of `IntegralFunctionDerivativeLaws`. -/
+theorem exists_hasDerivAt_mul_eq_of_dslope {f G : 𝕜 → 𝕜} {z : 𝕜} (h0 : f 0 = 0) (h : HasDerivAt G (dslope f 0 z) z) :
     ∃ G', HasDerivAt G G' z ∧ G' * z = f z := by
   refine ⟨_, h, ?_⟩
   simpa [h0, mul_comm] using sub_smul_dslope f 0 z
 
-/-- The derivative `f z / z`, in the form of `IntegralCalc`. -/
-theorem quotient_mul {f G : 𝕜 → 𝕜} {z : 𝕜} (hz : z ≠ 0) (h : HasDerivAt G (f z / z) z) :
+/-- The derivative `f z / z`, in the form of `IntegralFunctionDerivativeLaws`. -/
+theorem exists_hasDerivAt_mul_eq_of_div {f G : 𝕜 → 𝕜} {z : 𝕜} (hz : z ≠ 0) (h : HasDerivAt G (f z / z) z) :
     ∃ G', HasDerivAt G G' z ∧ G' * z = f z := ⟨_, h, div_mul_cancel₀ _ hz⟩
 
-theorem lt_zero_add_one_ne_real {m : ℝ} (h : 0 < m) : m + 1 ≠ 0 := by positivity
+theorem add_one_ne_zero_of_pos_real {m : ℝ} (h : 0 < m) : m + 1 ≠ 0 := by positivity
 
-theorem lt_zero_add_one_ne_complex {E : Ext ℂ} {m : ℂ} (h : (Interp.complex.withExt E).lt 0 m) :
+theorem add_one_ne_zero_of_pos_complex {E : HeadInterpretation ℂ} {m : ℂ} (h : (FieldInterpretation.complex.withHeadInterpretation E).lt 0 m) :
     m + 1 ≠ 0 := by
   intro h1
   have h2 : (0 : ℂ).re < m.re := h.2.2
@@ -44,12 +44,12 @@ theorem lt_zero_add_one_ne_complex {E : Ext ℂ} {m : ℂ} (h : (Interp.complex.
   simp at h2 h3
   linarith
 
-namespace IntegralCalc
+namespace IntegralFunctionDerivativeLaws
 
-variable {I : Interp 𝕜} {P : PowerExt I} {s : OMSymbol} {G f : 𝕜 → 𝕜} {D : Set 𝕜}
+variable {I : FieldInterpretation 𝕜} {P : PowerExtension I} {s : OpenMathSymbol} {G f : 𝕜 → 𝕜} {D : Set 𝕜}
 
 /-- `x^m G(b x)²`, by parts. -/
-theorem parts_sq (ic : IntegralCalc I s G f D) (K : PowerCalc I P) {m b t : 𝕜} {Φ : 𝕜 → 𝕜}
+theorem hasDerivAt_power_mul_sq_by_parts (ic : IntegralFunctionDerivativeLaws I s G f D) (K : PowerDerivativeLaws I P) {m b t : 𝕜} {Φ : 𝕜 → 𝕜}
     (hp : P.powDefined t m) (hD : b * t ∈ D) (hm : m + 1 ≠ 0)
     (hΦ : HasDerivAt Φ (P.pow t m * f (b * t) * G (b * t)) t) :
     HasDerivAt (fun v => P.pow v (m + 1) * G (b * v) ^ 2 * (m + 1)⁻¹ + -(2 * (m + 1)⁻¹ * Φ v))
@@ -68,7 +68,7 @@ theorem parts_sq (ic : IntegralCalc I s G f D) (K : PowerCalc I P) {m b t : 𝕜
   ring
 
 /-- The derivative of `G (d (a + b ln (c x^n)))`. -/
-theorem log_arg (ic : IntegralCalc I s G f D) (K : PowerCalc I P) (Lc : LogCalc I)
+theorem hasDerivAt_comp_linear_ln_monomial (ic : IntegralFunctionDerivativeLaws I s G f D) (K : PowerDerivativeLaws I P) (Lc : LogDerivativeLaws I)
     {a b c d n t : 𝕜} (hp : P.powDefined t n) (hl : I.lnDefined (c * P.pow t n))
     (hD : d * (a + b * I.ln (c * P.pow t n)) ∈ D)
     (h0 : d * (a + b * I.ln (c * P.pow t n)) ≠ 0) :
@@ -80,11 +80,11 @@ theorem log_arg (ic : IntegralCalc I s G f D) (K : PowerCalc I P) (Lc : LogCalc 
   have hc0 := left_ne_zero_of_mul hc
   have hx0 := right_ne_zero_of_mul hc
   have ht := K.ne_zero _ _ hp
-  have h1 := (Lc.ln _ hl).comp t ((K.hasDerivAt_var hp).const_mul c)
+  have h1 := (Lc.ln _ hl).comp t ((K.hasDerivAt_pow_div hp).const_mul c)
   refine (hG.comp t (((h1.const_mul b).const_add a).const_mul d)).congr_deriv ?_
   rw [← hf, mul_assoc G', mul_inv_cancel₀ h0]
   field_simp
 
-end IntegralCalc
+end IntegralFunctionDerivativeLaws
 
 end OSR.Toolkit

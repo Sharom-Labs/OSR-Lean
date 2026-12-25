@@ -5,12 +5,13 @@ Reads the vendored rule lists (`data/rubi-rules.tsv`, `data/rubi-release-rules.t
 and an export directory written by `just export` (to know which rules already
 have a record). A rule it can state is added, unproved, to its section:
 
-* its declaration, `rule<n>` (`listRule<n>` for a rule only the converted list
-  has), in a new module `OSR/Rubi/C<chapter>/S<section>/Stated.lean`, or
-  `Stated2.lean` and so on where the section has one already (namespace
-  `OSR.Rubi.S<section>`; `S<section>List` for a list section whose number the
-  release uses for another section); a rule with core v2 constructs is followed
-  by `<rule>.heads`;
+* its declaration, `OSR.Rubi.rubi<section>Rule<n>` (`Version4_16Rule<n>` for a rule
+  only the converted list has), in a new module
+  `OSR/Rubi/Chapter<n>/Section<n>/StatedRules<first>To<last>.lean`
+  (`Section<n>Version4_16` for a list section whose number the release uses for
+  another section); a rule with core v2 constructs is followed by `<rule>.heads`.
+  Append to the name what the integrand is and what the rule does, in the
+  declaration, its id, and its rows alike (CONTRIBUTING.md, Names);
 * a new, empty proofs module for every 25 of the section's new rules;
 * a row in `data/layout-v2.tsv`, which is how the exporter finds it, and
 * its findings in `data/rule-notes.tsv`.
@@ -67,6 +68,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import rubi_readings
 import rubi_shapes  # noqa: E402
+import rule_names  # noqa: E402
 import extra_conditions  # noqa: E402
 import implied  # noqa: E402
 import rule_notes  # noqa: E402
@@ -75,7 +77,6 @@ import status_inventory as si  # noqa: E402
 RELEASE = "f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4"
 GENERATOR = "scripts/state_rubi_rules.py"
 # The statement families of OSRExport/Discovery.lean, as theorem name infixes.
-STATEMENTS = ("", "fractional_", "v2_", "v2fractional_")
 LAYOUT = ROOT / "data" / "layout-v2.tsv"
 NOT_MIGRATED = ROOT / "data" / "not-migrated.tsv"
 PRIORITY_BASE = 200000
@@ -156,14 +157,14 @@ UNSUPPORTED_WHY = {
 }
 
 # ---- core v2 (docs/core-v2.md)
-# Head symbols: (HeadSem constant, its module, the domains it has a meaning in).
+# Head symbols: (HeadSemantics constant, its module, the domains it has a meaning in).
 HEADS = {
-    "rubi1#PolyQ": ("OSR.Heads.polyQ", "OSR.Heads.Polynomial", ("real", "complex")),
+    "rubi1#PolyQ": ("OSR.Heads.isPolynomial", "OSR.Heads.Polynomial", ("real", "complex")),
     "rubi1#PolynomialQuotient": ("OSR.Heads.polynomialQuotient", "OSR.Heads.Polynomial", ("real", "complex")),
     "rubi1#PolynomialRemainder": ("OSR.Heads.polynomialRemainder", "OSR.Heads.Polynomial", ("real", "complex")),
-    "rubi1#Coeff": ("OSR.Heads.coefficient", "OSR.Heads.Polynomial", ("real", "complex")),
-    "rubi1#Expon": ("OSR.Heads.exponent", "OSR.Heads.Polynomial", ("real", "complex")),
-    "osr1#identity": ("OSR.Heads.identity", "OSR.Heads.Identity", ("real", "complex")),
+    "rubi1#Coeff": ("OSR.Heads.polynomialCoefficient", "OSR.Heads.Polynomial", ("real", "complex")),
+    "rubi1#Expon": ("OSR.Heads.polynomialDegree", "OSR.Heads.Polynomial", ("real", "complex")),
+    "osr1#identity": ("OSR.Heads.identicallyEqual", "OSR.Heads.Identity", ("real", "complex")),
     "osr1#constant": ("OSR.Heads.constant", "OSR.Heads.Identity", ("real", "complex")),
     "rubi1#Denominator": ("OSR.Heads.denominator", "OSR.Heads.Rational", ("real", "complex")),
     "rubi1#Numerator": ("OSR.Heads.numerator", "OSR.Heads.Rational", ("real", "complex")),
@@ -190,7 +191,7 @@ HEADS = {
     "rubi1#LogGamma": ("OSR.Heads.logGamma", "OSR.Heads.LogGamma", ("real", "complex")),
     "rubi1#PolyGamma": ("OSR.Heads.polyGamma", "OSR.Heads.PolyGamma", ("real", "complex")),
     "rubi1#Atan2": ("OSR.Heads.atan2", "OSR.Heads.Atan2", ("real", "complex")),
-    "rubi1#Zeta": ("OSR.Heads.zeta", "OSR.Heads.Zeta", ("real", "complex")),
+    "rubi1#Zeta": ("OSR.Heads.hurwitzZeta", "OSR.Heads.Zeta", ("real", "complex")),
     "rubi1#BesselJ": ("OSR.Heads.besselJ", "OSR.Heads.BesselJ", ("real", "complex")),
     "rubi1#HypergeometricPFQ": ("OSR.Heads.hypergeometricPFQ", "OSR.Heads.HypergeometricPFQ",
                                 ("real", "complex")),
@@ -223,10 +224,10 @@ EVALUATED_FIRST = {
         "has no factor b^n and would be wrong for other b",
         "b = 1"),
 }
-# Rules that hold off a branch cut (`CRule.offCutReal`, `CRule.offCutComplex`): legacy id -> the
+# Rules that hold off a branch cut (`CalculusRule.offCutReal`, `CalculusRule.offCutComplex`): legacy id -> the
 # expressions (FullForm) that must be positive over R, those that must be off the negative real axis
 # and 0 over C, and why.  Over C no open region may be left out, over R some interval must remain
-# (`CRule.HoldsFX`).
+# (`CalculusRule.HoldsForAllExponentsWithHeads`).
 _CXN = "Multiply[c, Power[x, n]]"
 _CDX = "Add[c, Multiply[d, x]]"
 _ABX = "Add[a, Multiply[b, x]]"
@@ -1953,7 +1954,7 @@ BRANCH_CUTS = {
         "is necessary."),
 }
 
-# Rules that hold except at isolated points (`CRule.excluded`):
+# Rules that hold except at isolated points (`CalculusRule.excluded`):
 # legacy id -> (the expressions whose zeros the rule leaves out, why it leaves them out).
 _ARGUMENT = "Add[c, Multiply[d, x]]"
 _LOGARITHM = "Add[a, Multiply[b, Log[Multiply[c, Power[x, n]]]]]"
@@ -3932,7 +3933,7 @@ def findings(rule: dict) -> list[str]:
 def findings_v2(rule: dict) -> list[str]:
     out = []
     heads = rule["heads"]
-    stmt = ("v2: the rule uses core v2 constructs; it is stated by CRule.HoldsX (and CRule.HoldsFX "
+    stmt = ("v2: the rule uses core v2 constructs; it is stated by CalculusRule.HoldsForIntegerExponentsWithHeads (and CalculusRule.HoldsForAllExponentsWithHeads "
             "under fractional_powers/1) with the head list `<rule>.heads`")
     stmt += (" (" + and_list(heads) + ")" if heads else
              " (empty: a condition says only that a term has a value)" if "'defined'" in str(rule["conditions"]) else
@@ -3941,7 +3942,7 @@ def findings_v2(rule: dict) -> list[str]:
     if rule["domains"] != ["real", "complex"]:
         stmt += f", over {and_list(['ℝ' if d == 'real' else 'ℂ' for d in rule['domains']])} only: " \
                 "a head it uses has no meaning in the other domain"
-    out.append(stmt + ". CRule.Holds and CRule.HoldsF do not apply to it.")
+    out.append(stmt + ". CalculusRule.Holds and CalculusRule.HoldsForAllExponents do not apply to it.")
     if rule["funcs"]:
         fs = rule["funcs"]
         out.append(
@@ -4052,29 +4053,29 @@ def plan_names(rows: list[Row], dup_numbers: set[str], taken_ids: set[str], layo
     stated, decls = {c[0] for c in layout}, {c[4] for c in layout}
     for r in rows:
         kind, path, n = r.name_loc
-        digits = section_digits(path)
+        number = si.split_section(path)[0]
+        r.id = "integration." + rule_names.rule_name(number, n, kind == "r")
         if kind == "r":
-            r.id = f"integration.release4173_{digits}_r{n}"
             r.legacy = f"rubi@{RELEASE}:{path}.m:{n}"
             r.description = f"Rubi 4.17.3.0 {si.split_section(path)[0]} #{n}"
         else:
-            r.id = f"integration.rubi_{digits}_r{n}"
             r.legacy = f"rubi:{path}:{n}"
             r.description = f"RUBI {si.split_section(path)[0]} #{n}"
         if r.id in taken_ids:
             # another section (of the other numbering) has the same number
-            r.id = r.id.replace(f"_{digits}_r", f"_{digits}_{module_suffix(path)}_r")
+            r.id += "Of" + module_suffix(path).capitalize()
         if r.id in taken_ids:
             raise SystemExit(f"duplicate id {r.id} for {path}:{n}")
         taken_ids.add(r.id)
         r.locator = f"{path}.m#{n}"
         hkind, hpath, hn = r.home
         r.section = si.split_section(hpath)[0]
-        r.ns = "S" + section_digits(hpath) + ("List" if r.home_old and r.section in dup_numbers else "")
-        r.module = f"OSR.Rubi.C{r.section.split('.')[0]}.{r.ns}"
-        r.decl = ("rule" if hkind == "r" else "listRule") + str(hn)
-        if r.id not in stated and f"OSR.Rubi.{r.ns}.{r.decl}" in decls:
-            raise SystemExit(f"{r.id}: OSR.Rubi.{r.ns}.{r.decl} is already in {LAYOUT.name}")
+        r.ns = rule_names.section_module(r.section, r.home_old and r.section in dup_numbers)
+        r.module = f"OSR.Rubi.Chapter{int(r.section.split('.')[0]):02}.{r.ns}"
+        r.number = hn
+        r.decl = r.id.removeprefix("integration.")
+        if r.id not in stated and f"OSR.Rubi.{r.decl}" in decls:
+            raise SystemExit(f"{r.id}: OSR.Rubi.{r.decl} is already in {LAYOUT.name}")
 
 
 def load_tsv_index(tsv: pathlib.Path) -> dict:
@@ -4133,9 +4134,9 @@ STATED_HEADER = """module
 Rules as RUBI states them (docs/integration.md, Encoding; docs/fork-changes.md, Mechanically stated
 rules).  Their proofs and counterexamples are found by name in this section's `Proofs` modules. -/
 
-namespace OSR.Rubi.{ns}
+namespace OSR.Rubi
 
-end OSR.Rubi.{ns}
+end OSR.Rubi
 """
 
 PROOFS_HEADER = """module
@@ -4151,9 +4152,9 @@ noncomputable section
 
 /-! # Rubi section {section}: proofs (core v2 layout, docs/core-v2.md) -/
 
-namespace OSR.Rubi.{ns}
+namespace OSR.Rubi
 
-end OSR.Rubi.{ns}
+end OSR.Rubi
 """
 UNIT = 25  # rules per proofs module, the unit of work
 
@@ -4169,7 +4170,7 @@ def rule_imports(d: dict) -> list[str]:
 
 def render_rule(r: Row, d: dict) -> str:
     lines = [f"/-- {r.description} -/",
-             f"def {r.decl} : CRule where",
+             f"def {r.decl} : CalculusRule where",
              f"  id := {lean_str(r.id)}; legacyId := some {lean_str(r.legacy)}",
              f"  shape := .{d['shape']}; x := {lean_str(d['x'])}",
              f"  body := {lean_expr(d['body'])}",
@@ -4201,37 +4202,41 @@ def render_rule(r: Row, d: dict) -> str:
     if d.get("v2"):
         hs = ", ".join(HEADS[h][0] for h in d["heads"])
         lines += ["", f"/-- The heads `{r.decl}` uses, with their registered meanings. -/",
-                  f"noncomputable def {r.decl}.heads : List OSR.HeadSem := [{hs}]"]
+                  f"noncomputable def {r.decl}.heads : List OSR.HeadSemantics := [{hs}]"]
     return "\n".join(lines) + "\n"
 
 
-def stated_text(title: str, ns: str, items: list) -> str:
+def stated_text(title: str, items: list) -> str:
     """A new stated module."""
-    text = STATED_HEADER.format(ns=ns, title=title)
+    text = STATED_HEADER.format(title=title)
     imports = "".join(f"public import {m}\n" for m in sorted({m for _, d in items for m in rule_imports(d)}))
     text = text.replace("module\n\n", f"module\n\n{imports}\n", 1)
-    end = f"\nend OSR.Rubi.{ns}\n"
+    end = "\nend OSR.Rubi\n"
     body = "\n".join(render_rule(r, d) for r, d in items)
     return (text[:-len(end)] + "\nsection\n\nopen OSR OSR.Calculus OSR.Rubi.Stated.Common\n\n"
             + body + "\nend\n" + end)
 
 
-def new_units(module: str, rows: list[list[str]], n: int) -> list[str]:
-    """Names of new proofs modules for n rules, after the section's existing ones (which other
+def file_name(prefix: str, rules: list[Row], taken: set[str]) -> str:
+    """The name of a new file for `rules`, such as `ProofsRules012To036`, and not one that is `taken`."""
+    a, b = min(r.number for r in rules), max(r.number for r in rules)
+    name = f"{prefix}Rule{a:03}" if a == b else f"{prefix}Rules{a:03}To{b:03}"
+    return next(n for n in (name, *(f"{name}Part{k}" for k in range(2, 100))) if n not in taken)
+
+
+def new_units(module: str, rows: list[list[str]], rules: list[Row]) -> list[str]:
+    """Names of new proofs modules for the rules, next to the section's existing ones (which other
     work is using, and which new rules must not make Lean rebuild)."""
-    have = {c[3].rsplit(".", 1)[1] for c in rows if c[3].startswith(module + ".")}
-    count = -(-n // UNIT)
-    if not have and count == 1:
-        return [f"{module}.Proofs"]
-    top = max((int(m.group(1) or 1) for u in have if (m := re.match(r"Proofs(\d*)", u))), default=0)
-    return [f"{module}.Proofs{top + 1 + i}" for i in range(count)]
+    have, out = {c[3].rsplit(".", 1)[1] for c in rows if c[3].startswith(module + ".")}, []
+    for k in range(0, len(rules), UNIT):
+        out.append(file_name("Proofs", rules[k:k + UNIT], have))
+        have.add(out[-1])
+    return [f"{module}.{name}" for name in out]
 
 
 def layout_row(r: Row, stated: str, proofs: str) -> list[str]:
-    decl = f"OSR.Rubi.{r.ns}.{r.decl}"
-    names = [f"{decl}_{k}{c}{dom}" for c in ("", "counterexample_") for k in STATEMENTS
-             for dom in ("real", "complex")]
-    return [r.id, r.section, stated, proofs, decl, " ".join(names)]
+    decl = f"OSR.Rubi.{r.decl}"
+    return [r.id, r.section, stated, proofs, decl, " ".join(rule_names.layout_names(decl))]
 
 
 def translate_shapes(src, reason: Unsupported, earlier: tuple | None = None) -> dict:
@@ -4601,10 +4606,10 @@ def stated_rule(row: list[str]) -> tuple[pathlib.Path, str, str]:
         text = path.read_text(encoding="utf-8")
         for form in (r" where\n(?:(?!\n\n).)*?\n  conditions := (\[.*?\])\n  \w+ :=.*?(?=\n\n)",
                      r" :=\s*\{ ?[\w.]+ with(?:(?!\n\n).)*? conditions := (.*?) ?\}(?=\n\n)"):
-            if m := re.search(rf"^(?:@\[.*?\] )?def {re.escape(name)} : CRule{form}", text, re.M | re.S):
+            if m := re.search(rf"^(?:@\[.*?\] )?def {re.escape(name)} : CalculusRule{form}", text, re.M | re.S):
                 return path, m[0], m[1]
         # A rule without conditions has no line for them.
-        if (m := re.search(rf"^def {re.escape(name)} : CRule where\n(?:(?!\n\n).)*(?=\n\n)", text, re.M | re.S)) \
+        if (m := re.search(rf"^def {re.escape(name)} : CalculusRule where\n(?:(?!\n\n).)*(?=\n\n)", text, re.M | re.S)) \
                 and "\n  conditions := " not in m[0]:
             return path, m[0], "[]"
     raise ValueError(f"{row[0]} has no statement in a form that {RANGES_PATH.name} can change")
@@ -4623,13 +4628,13 @@ def legacy_id(row: list[str], text: str) -> str:
 
 def with_heads(files: dict, path: pathlib.Path, name: str) -> None:
     """Give a rule its (empty) list of heads: Cond.defined is a core v2 construct, so the rule is
-    proved by CRule.HoldsFX."""
+    proved by CalculusRule.HoldsForAllExponentsWithHeads."""
     whole = files.get(path) or path.read_text(encoding="utf-8")
     if re.search(rf"def {re.escape(name)}\.heads\b", whole):
         return
-    end = whole.index("\n\n", re.search(rf"^(?:@\[.*?\] )?def {re.escape(name)} : CRule", whole, re.M).start())
+    end = whole.index("\n\n", re.search(rf"^(?:@\[.*?\] )?def {re.escape(name)} : CalculusRule", whole, re.M).start())
     whole = (whole[:end] + f"\n\n/-- The heads `{name}` uses, with their registered meanings. -/\n"
-             f"noncomputable def {name}.heads : List OSR.HeadSem := []" + whole[end:])
+             f"noncomputable def {name}.heads : List OSR.HeadSemantics := []" + whole[end:])
     if "import OSR.HeadSemantics\n" not in whole:
         whole = whole.replace("public import ", "public import OSR.HeadSemantics\npublic import ", 1)
     files[path] = whole
@@ -4648,7 +4653,7 @@ def ranged_files(files: dict, layout: list[list[str]]) -> None:
         if i not in rows:
             raise ValueError(f"{RANGES_PATH.name}: no such rule: {i}")
         path, text, old = stated_rule(rows[i])
-        main = text if "legacyId" in text else stated_rule(rows[i.removesuffix("_nondegenerate")])[1]
+        main = text if "legacyId" in text else stated_rule(rows[i.removesuffix("Nondegenerate")])[1]
         legacy = legacy_id(rows[i], main)
         where, n = legacy.split(":", 1)[1].rsplit(":", 1)
         src = (rel_idx[(where.removesuffix(".m"), int(n))] if legacy.startswith("rubi@")
@@ -4685,7 +4690,7 @@ def update_heads(files: dict, path: pathlib.Path, name: str, heads: list) -> Non
     if not heads:
         return
     whole = files.get(path) or path.read_text(encoding="utf-8")
-    m = re.search(rf"^noncomputable def {re.escape(name)}\.heads : List OSR\.HeadSem := \[(.*)\]$", whole, re.M)
+    m = re.search(rf"^noncomputable def {re.escape(name)}\.heads : List OSR\.HeadSemantics := \[(.*)\]$", whole, re.M)
     if m and m[1]:
         used = {HEADS[h][0] for h in heads}
         kept = ", ".join(h for h in m[1].split(", ") if h in used)
@@ -4814,13 +4819,13 @@ def unsupported_reason(u: Unsupported) -> str:
     return f"unsupported ({GENERATOR}): {why}; missing symbol: {what}"
 
 
-# The tables of points left out: field of the translated rule -> field of `CRule`.
+# The tables of points left out: field of the translated rule -> field of `CalculusRule`.
 LEFT_OUT = {"excluded": "excluded", "off_cut_real": "offCutReal", "off_cut_complex": "offCutComplex"}
 
 
 def stated_left_out(texts) -> dict[str, dict[str, str]]:
     """legacy id -> the fields of `LEFT_OUT` in the statement of the rule, from the texts of the
-    `Stated` modules. Variants (`<rule id>_<suffix>`) choose their own and are not included."""
+    `Stated` modules. Variants choose their own and are not included."""
     found = collections.defaultdict(dict)
     for text in texts:
         strings = dict(re.findall(r'^def ([\w.]+) : String := "([^"]*)"', text, re.M))
@@ -4832,7 +4837,7 @@ def stated_left_out(texts) -> dict[str, dict[str, str]]:
                           for f in LEFT_OUT.values()}
                 found[head[2]][head[1]] = {f: " ".join(m[1].split()) for f, m in fields.items() if m}
     return {legacy: fields for legacy, ids in found.items() for i, fields in ids.items()
-            if not any(i.startswith(other + "_") for other in ids)}
+            if not rule_names.variant_of(i, ids)}
 
 
 def left_out_differences(stated: dict[str, dict[str, str]], translated: dict[str, dict]) -> list[str]:
@@ -4866,10 +4871,10 @@ def check_left_out() -> list[str]:
 
 
 def variants_without_row(layout_ids) -> list[str]:
-    """The variants (`<rule id>_<suffix>`) of a rule with a real row in data/no-instance.tsv that
+    """The variants of a rule with a real row in data/no-instance.tsv that
     have no such row themselves: the status page would call them unproved over ℝ."""
     return sorted(i for i in layout_ids if i not in REAL_EMPTY
-                  and any(i.startswith(base + "_") for base in REAL_EMPTY))
+                  and rule_names.variant_of(i, REAL_EMPTY))
 
 
 def main(argv=None) -> int:
@@ -4932,13 +4937,13 @@ def render_all(stated, unsupported, layout: list[list[str]]) -> dict:
         r0 = items[0][0]
         base = module.replace(".", "/")
         # A new stated module: adding rules to an existing one would rebuild the section's proofs.
-        name = next(f"Stated{k}" for k in ["", *range(2, 100)] if not (ROOT / base / f"Stated{k}.lean").exists())
-        files[ROOT / base / f"{name}.lean"] = stated_text(r0.home[1].rsplit("/", 1)[-1], r0.ns, items)
+        name = file_name("Stated", [r for r, _ in items], {p.stem for p in (ROOT / base).glob("Stated*.lean")})
+        files[ROOT / base / f"{name}.lean"] = stated_text(r0.home[1].rsplit("/", 1)[-1], items)
         mine = [i for i, c in enumerate(rows) if c[3].startswith(f"{module}.")]
-        units = new_units(module, rows, len(items))
+        units = new_units(module, rows, [r for r, _ in items])
         for u in units:
             files[ROOT / (u.replace(".", "/") + ".lean")] = PROOFS_HEADER.format(
-                stated=f"{module}.{name}", section=r0.section, ns=r0.ns)
+                stated=f"{module}.{name}", section=r0.section)
         # A new rule goes after the section's rows.
         at = mine[-1] + 1 if mine else len(rows)
         rows[at:at] = [layout_row(r, f"{module}.{name}", units[i // UNIT])

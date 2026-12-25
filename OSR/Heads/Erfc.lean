@@ -37,7 +37,7 @@ theorem complexErfc_ofReal (x : ℝ) : complexErfc x = realErfc x := by
   rfl
 
 /-- RUBI's `Erfc[z]`. -/
-noncomputable def erfc : HeadSem where
+noncomputable def erfc : HeadSemantics where
   sym := ⟨"rubi1", "Erfc"⟩
   real := some (.point (fun xs => match xs with | [z] => realErfc z | _ => 0)
     (fun xs => match xs with | [_] => True | _ => False))

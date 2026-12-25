@@ -19,7 +19,7 @@ namespace OSRTest.Export
 
 open OSR
 
-private def render (e : Expr) : String := (Expr.toOMJson e).compress
+private def render (e : Expr) : String := (Expr.toOpenMathJson e).compress
 
 -- Variables and literals.
 #guard render (.var "x") == "{\"kind\":\"OMV\",\"name\":\"x\"}"
@@ -46,7 +46,7 @@ private def render (e : Expr) : String := (Expr.toOMJson e).compress
   "\"kind\":\"OMA\"}"
 
 -- Every symbol the expression language can emit is present in the registry.
-#guard Expr.allSymbols.all fun s => (Registry.lookup s).isSome
+#guard Expr.allFragmentSymbols.all fun s => (Registry.lookup s).isSome
 
 -- Each symbol has exactly one registry entry.  Every entry covers ℝ, and every
 -- entry except `relation1#gt` and `relation1#geq` (ℂ is not ordered) covers ℂ.
@@ -83,14 +83,14 @@ private def render (e : Expr) : String := (Expr.toOMJson e).compress
 #guard Registry.mappingAssurance [⟨"relation1", "geq"⟩] .complex == .formallyRelated
 -- A domain without proof or counterexample is unproved when the entry says so or when
 -- the registry interprets every symbol there, unsupported otherwise.
-#guard Export.openStatus true .unsupported == .unproved
-#guard Export.openStatus false .provisional == .unproved
-#guard Export.openStatus false .reviewed == .unproved
-#guard Export.openStatus false .unsupported == .unsupported
+#guard Export.statusWithoutProof true .unsupported == .unproved
+#guard Export.statusWithoutProof false .provisional == .unproved
+#guard Export.statusWithoutProof false .reviewed == .unproved
+#guard Export.statusWithoutProof false .unsupported == .unsupported
 
 -- Symbols of an expression are collected without duplicates, in first-use order.
 #guard (Expr.symbols (.app2 .add (.pow (.app1 .sin (.var "x")) (.int 2))
-    (.pow (.app1 .cos (.var "x")) (.int 2)))).map OMSymbol.uri ==
+    (.pow (.app1 .cos (.var "x")) (.int 2)))).map OpenMathSymbol.uri ==
   ["http://www.openmath.org/cd/arith1#plus",
    "http://www.openmath.org/cd/arith1#power",
    "http://www.openmath.org/cd/transc1#sin",

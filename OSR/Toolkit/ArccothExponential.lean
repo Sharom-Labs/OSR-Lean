@@ -14,9 +14,9 @@ namespace OSR.Toolkit
 
 open OSR OSR.Calculus OSR.FractionalPower
 
-variable {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+variable {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
-theorem FunLaws.exp_arccoth (L : FunLaws I P) (J : PowerIdentities I P)
+theorem InverseFunctionLawsNearPoint.exp_mul_arccoth_eq_pow_div_pow (L : InverseFunctionLawsNearPoint I P) (J : PowerIdentities I P)
     {w n : 𝕜} (w0 : w ≠ 0) (h : I.fnDefined .arctanh w⁻¹) (h1 : P.powDefined (-1 + w) (n * 2⁻¹)) :
     P.powDefined w (n * 2⁻¹) ∧ P.powDefined (1 + w) (n * 2⁻¹) ∧
       P.powDefined (1 + w⁻¹) (n * 2⁻¹) ∧
@@ -25,7 +25,7 @@ theorem FunLaws.exp_arccoth (L : FunLaws I P) (J : PowerIdentities I P)
       P.pow w (n * 2⁻¹) * P.pow (1 + w⁻¹) (n * 2⁻¹) = P.pow (1 + w) (n * 2⁻¹) ∧
       I.exp (n * I.fn .arctanh w⁻¹) =
         P.pow (1 + w) (n * 2⁻¹) * (P.pow (-1 + w) (n * 2⁻¹))⁻¹ := by
-  obtain ⟨d1, d2, d3, e⟩ := L.exp_arctanh_half n h
+  obtain ⟨d1, d2, d3, e⟩ := L.exp_mul_arctanh n h
   have k1 : (1 + w⁻¹) = (1 + w) * w⁻¹ := by field_simp; ring
   have k2 : (1 + -w⁻¹) = (-1 + w) * w⁻¹ := by field_simp; ring
   have w1 : 1 + w ≠ 0 := fun h => L.pow.ne_zero _ _ d1 (by rw [k1, h, zero_mul])

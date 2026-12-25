@@ -12,9 +12,9 @@ R = "OSR.Rubi."
 HOLDS = "Cond.Holds, Defined, eval"
 EDITS = {
     R + "S1_1_1_1.rule15_counterexample_real": [
-        ("(by simp [rule15]) (-1)", f"(by simp [rule15, {HOLDS}, Interp.real]) (-1)")],
+        ("(by simp [rule15]) (-1)", f"(by simp [rule15, {HOLDS}, FieldInterpretation.real]) (-1)")],
     R + "S1_1_1_1.rule15_counterexample_complex": [
-        ("(by simp [rule15]) (-1)", f"(by simp [rule15, {HOLDS}, Interp.complex]) (-1)")],
+        ("(by simp [rule15]) (-1)", f"(by simp [rule15, {HOLDS}, FieldInterpretation.complex]) (-1)")],
     R + "S2_3.fails": [
         ("  obtain ⟨env,_,bad,src,_⟩ := (Toolkit.witnesses I E h1 he).1\n",
          "  have zero : I.toInt? (0:K)=some 0 := by simpa using I.toInt?_cast 0\n"
@@ -64,4 +64,4 @@ def before(name: str, text: str, conditions: str) -> str:
     out = re.sub(rf"(?<![\w.]){rule}(?!\w)", rule + "Before", text)
     out = re.sub(rf"\[{rule}Before,", f"[{rule}Before, {rule},", out)
     return (f"/-- `{rule}` without the conditions `v ≠ 0` that its pattern implies. -/\n"
-            f"def {rule}Before : CRule := {{ {rule} with conditions := {conditions} }}\n\n") + out
+            f"def {rule}Before : CalculusRule := {{ {rule} with conditions := {conditions} }}\n\n") + out

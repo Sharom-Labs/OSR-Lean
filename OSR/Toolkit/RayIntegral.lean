@@ -22,13 +22,13 @@ namespace OSR.Toolkit
 open MeasureTheory Filter Topology Set
 
 /-- `rayIntegral` after `N` integrations by parts. -/
-noncomputable def rayIntegralAux : ℕ → ℂ → (ℂ → ℂ) → ℂ → ℂ
+noncomputable def rayIntegralByParts : ℕ → ℂ → (ℂ → ℂ) → ℂ → ℂ
   | 0, B, f, z => B * ∫ t in (0 : ℝ)..1, (t : ℂ) ^ (B - 1) * f (t * z)
-  | N + 1, B, f, z => f z - z / (B + 1) * rayIntegralAux N (B + 1) (deriv f) z
+  | N + 1, B, f, z => f z - z / (B + 1) * rayIntegralByParts N (B + 1) (deriv f) z
 
 /-- `B ∫₀¹ t^(B-1) f(t z) dt`, continued to `Re B ≤ 0`. -/
 noncomputable def rayIntegral (B : ℂ) (f : ℂ → ℂ) (z : ℂ) : ℂ :=
-  rayIntegralAux ⌈1 - B.re⌉₊ B f z
+  rayIntegralByParts ⌈1 - B.re⌉₊ B f z
 
 theorem intervalIntegrable_ray {B : ℂ} (hB : 0 < B.re) {g : ℝ → ℂ}
     (hg : ContinuousOn g (Icc 0 1)) :
@@ -36,10 +36,10 @@ theorem intervalIntegrable_ray {B : ℂ} (hB : 0 < B.re) {g : ℝ → ℂ}
   (intervalIntegral.intervalIntegrable_cpow' (by simpa using hB)).mul_continuousOn
     (by rwa [uIcc_of_le zero_le_one])
 
-theorem rayIntegralAux_zero_deriv {B z : ℂ} (hB : 0 < B.re) {f : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
+theorem exists_hasDerivAt_rayIntegralByParts_zero {B z : ℂ} (hB : 0 < B.re) {f : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
     (hf : DifferentiableOn ℂ f U) (hz : ∀ t ∈ Icc (0 : ℝ) 1, (t : ℂ) * z ∈ U) :
-    ∃ F', HasDerivAt (rayIntegralAux 0 B f) F' z ∧
-      z * F' + B * rayIntegralAux 0 B f z = B * f z := by
+    ∃ F', HasDerivAt (rayIntegralByParts 0 B f) F' z ∧
+      z * F' + B * rayIntegralByParts 0 B f z = B * f z := by
   have hf' : DifferentiableOn ℂ (deriv f) U := hf.deriv hU
   -- a neighbourhood of `z` whose rays stay in `U`, with a bound for `f'`
   obtain ⟨M, hM⟩ : ∃ M : ℝ, ∀ᶠ w in 𝓝 z, ∀ t ∈ Icc (0 : ℝ) 1,
@@ -104,7 +104,7 @@ theorem rayIntegralAux_zero_deriv {B z : ℂ} (hB : 0 < B.re) {f : ℂ → ℂ} 
       intervalIntegral.integral_const_mul, intervalIntegral.integral_const_mul] at key
     simp only [Complex.ofReal_one, Complex.one_cpow, one_mul, Complex.ofReal_zero,
       Complex.zero_cpow hB0, zero_mul, sub_zero] at key
-    simp only [rayIntegralAux]
+    simp only [rayIntegralByParts]
     linear_combination B * key
   · exact ((Complex.continuous_ofReal_cpow_const hB).continuousOn).mul (hc f hf.continuousOn z hz)
   · intro t ht
@@ -123,15 +123,15 @@ theorem rayIntegralAux_zero_deriv {B z : ℂ} (hB : 0 < B.re) {f : ℂ → ℂ} 
     rw [h5]
     ring
 
-theorem rayIntegralAux_deriv (N : ℕ) : ∀ {B z : ℂ}, 0 < B.re + N → (∀ m : ℕ, B ≠ -m) →
+theorem exists_hasDerivAt_rayIntegralByParts (N : ℕ) : ∀ {B z : ℂ}, 0 < B.re + N → (∀ m : ℕ, B ≠ -m) →
     ∀ {f : ℂ → ℂ} {U : Set ℂ}, IsOpen U → DifferentiableOn ℂ f U →
     (∀ t ∈ Icc (0 : ℝ) 1, (t : ℂ) * z ∈ U) →
-    ∃ F', HasDerivAt (rayIntegralAux N B f) F' z ∧
-      z * F' + B * rayIntegralAux N B f z = B * f z := by
+    ∃ F', HasDerivAt (rayIntegralByParts N B f) F' z ∧
+      z * F' + B * rayIntegralByParts N B f z = B * f z := by
   induction N with
   | zero =>
     intro B z hB _ f U hU hf hz
-    exact rayIntegralAux_zero_deriv (by simpa using hB) hU hf hz
+    exact exists_hasDerivAt_rayIntegralByParts_zero (by simpa using hB) hU hf hz
   | succ N ih =>
     intro B z hB hB' f U hU hf hz
     have hB1 : ∀ m : ℕ, B + 1 ≠ -m := fun m h => hB' (m + 1) (by
@@ -142,7 +142,7 @@ theorem rayIntegralAux_deriv (N : ℕ) : ∀ {B z : ℂ}, 0 < B.re + N → (∀ 
       hf.hasDerivAt (hU.mem_nhds (by simpa using hz 1 (by simp)))
     have h0 : B + 1 ≠ 0 := by simpa using hB1 0
     refine ⟨_, h3.sub (((hasDerivAt_id z).div_const (B + 1)).mul h1), ?_⟩
-    simp only [rayIntegralAux, id]
+    simp only [rayIntegralByParts, id]
     field_simp
     linear_combination (-z) * h2
 
@@ -151,13 +151,13 @@ theorem rayIntegralAux_deriv (N : ℕ) : ∀ {B z : ℂ}, 0 < B.re + N → (∀ 
 theorem rayIntegral_deriv {B z : ℂ} (hB : ∀ m : ℕ, B ≠ -m) {f : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
     (hf : DifferentiableOn ℂ f U) (hz : ∀ t ∈ Icc (0 : ℝ) 1, (t : ℂ) * z ∈ U) :
     ∃ F', HasDerivAt (rayIntegral B f) F' z ∧ z * F' + B * rayIntegral B f z = B * f z :=
-  rayIntegralAux_deriv _ (by linarith [Nat.le_ceil (1 - B.re)]) hB hU hf hz
+  exists_hasDerivAt_rayIntegralByParts _ (by linarith [Nat.le_ceil (1 - B.re)]) hB hU hf hz
 
 /-- `rayIntegral` is real for real `B` and `z` and a function that is real on the segment. -/
-theorem rayIntegralAux_conj (N : ℕ) : ∀ {B : ℂ} {x : ℝ}, 0 < B.re + N → B.im = 0 →
+theorem rayIntegralByParts_im_eq_zero (N : ℕ) : ∀ {B : ℂ} {x : ℝ}, 0 < B.re + N → B.im = 0 →
     ∀ {f : ℂ → ℂ} {U : Set ℂ}, IsOpen U → DifferentiableOn ℂ f U →
     (∀ y : ℝ, (y : ℂ) ∈ U → (f y).im = 0) → (∀ t ∈ Icc (0 : ℝ) 1, (t : ℂ) * x ∈ U) →
-    (rayIntegralAux N B f x).im = 0 := by
+    (rayIntegralByParts N B f x).im = 0 := by
   induction N with
   | zero =>
     intro B x hB hBi f U hU hf hr hz
@@ -171,7 +171,7 @@ theorem rayIntegralAux_conj (N : ℕ) : ∀ {B : ℂ} {x : ℝ}, 0 < B.re + N �
         exact this
       have h2 : B - 1 = ((B.re - 1 : ℝ) : ℂ) := by apply Complex.ext <;> simp [hBi]
       rw [h1, h2, Complex.ofReal_mul, Complex.ofReal_cpow ht.1, Complex.ofReal_re]
-    rw [rayIntegralAux, intervalIntegral.integral_congr e, intervalIntegral.integral_ofReal]
+    rw [rayIntegralByParts, intervalIntegral.integral_congr e, intervalIntegral.integral_ofReal]
     simp [hBi]
   | succ N ih =>
     intro B x hB hBi f U hU hf hr hz
@@ -189,12 +189,12 @@ theorem rayIntegralAux_conj (N : ℕ) : ∀ {B : ℂ} {x : ℝ}, 0 < B.re + N �
     have h1 : B + 1 = ((B.re + 1 : ℝ) : ℂ) := by apply Complex.ext <;> simp [hBi]
     have h2 : (f x).im = 0 := hr x (by simpa using hz 1 (by simp))
     have h3 : (x : ℂ) / (B + 1) = ((x / (B.re + 1) : ℝ) : ℂ) := by rw [h1]; push_cast; rfl
-    rw [rayIntegralAux, h3, Complex.sub_im, Complex.im_ofReal_mul, h, h2]
+    rw [rayIntegralByParts, h3, Complex.sub_im, Complex.im_ofReal_mul, h, h2]
     simp
 
 theorem rayIntegral_im {B x : ℝ} {f : ℂ → ℂ} {U : Set ℂ} (hU : IsOpen U)
     (hf : DifferentiableOn ℂ f U) (hr : ∀ y : ℝ, (y : ℂ) ∈ U → (f y).im = 0)
     (hz : ∀ t ∈ Icc (0 : ℝ) 1, (t : ℂ) * x ∈ U) : (rayIntegral B f x).im = 0 :=
-  rayIntegralAux_conj _ (by simpa using by linarith [Nat.le_ceil (1 - B)]) (by simp) hU hf hr hz
+  rayIntegralByParts_im_eq_zero _ (by simpa using by linarith [Nat.le_ceil (1 - B)]) (by simp) hU hf hr hz
 
 end OSR.Toolkit

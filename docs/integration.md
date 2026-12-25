@@ -35,15 +35,15 @@ a faithful representation before the corresponding entry can be migrated.
 
 A RUBI rule `Int[F, x] := G` becomes the calculus rule
 `int(λx. F) ⟶ λx. G`, with the OpenMath symbol `calculus1#int` applied to a
-`fns1#lambda` binder (shape `antideriv` of `OSR.Calculus.CRule`).  Its
-statement, `OSR.Calculus.AntiderivHolds`, reads:
+`fns1#lambda` binder (shape `antideriv` of `OSR.Calculus.CalculusRule`).  Its
+statement, `OSR.Calculus.AntiderivativeHolds`, reads:
 
 > for every assignment of the metavariables satisfying the rule's conditions
 > and every point `t` near which `F` is defined, `G` is defined near `t` and
 > `v ↦ G[x := v]` has derivative `F[x := t]` at `t` (`HasDerivAt`).
 
-(`OSR.Calculus.AntiderivHoldsUnder`; without conditions it is
-`AntiderivHolds`.)
+(`OSR.Calculus.AntiderivativeHoldsUnderConditions`; without conditions it is
+`AntiderivativeHolds`.)
 
 This is the CMP of `calculus1#int`, `diff(λy. int(λz. f(z))(y)) = f`, on the
 interior of the domain of the integrand.  Two consequences:
@@ -56,15 +56,15 @@ interior of the domain of the integrand.  Two consequences:
   the CD leaves open; the statement does not fix the constant.
 
 The reference rewriter applies the rule at the root of an `int` term, renaming
-the bound variable to the input's.  `antideriv_instance` proves the renamed
+the bound variable to the input's.  `antiderivativeHolds_of_match` proves the renamed
 instance from the rule's statement, and `apply?_sound` covers the three
 calculus shapes.  A conditional rule is applied only when every condition,
 with the match substituted, is closed rational arithmetic decided `true`
-(`OSR/Decide.lean`: `Expr.ratEval?`, `Cond.decide?`, proved sound by
-`Cond.decide?_sound`; `antideriv_instance_under`).  So `int(λt. t^3)` is
+(`OSR/Decide.lean`: `Expr.ratEval?`, `Condition.decide?`, proved sound by
+`Condition.decide?_sound`; `antiderivativeHolds_of_match_of_conditions`).  So `int(λt. t^3)` is
 rewritten by the power rule (`3 ≠ -1`), while `int(λt. t^(-1))` (decided
 false) and `int(λt. t^m)` (undecided) are left alone.  OpenSymbolicRules.jl
-does the same (`decide_condition`), and the Conformance suite checks both.  `not_antiderivHoldsUnder` refutes a rule
+does the same (`decide_condition`), and the Conformance suite checks both.  `not_antiderivativeHoldsUnderConditions_of_result_not_defined` refutes a rule
 from one assignment satisfying its conditions and one point at which the
 integrand is defined nearby and the result is not.
 
@@ -74,7 +74,7 @@ Most RUBI rules have another `Int` in their result.  Such a rule becomes a
 recursive antiderivative rule (`Shape.antiderivRec`, `OSR/IntegrationRec.lean`):
 each residual integral `Int[H, x]` of the result is a hole variable `I1`, `I2`,
 …, exported as `int(λx. H)(x)`, the form of the `calculus1#int` FMP
-(Specification V1-E-002b).  Its statement, `AntiderivRecHolds`, reads:
+(Specification V1-E-002b).  Its statement, `ReductionHolds`, reads:
 
 > wherever `F` is defined near `t` (and the conditions hold), every residual
 > integrand `H` is defined near `t`, and for **every** choice of functions
@@ -84,8 +84,8 @@ each residual integral `Int[H, x]` of the result is a hole variable `I1`, `I2`,
 So whatever antiderivatives a consumer later finds for the residual
 integrals, the result is an antiderivative of `F`.  Requiring the residual
 integrands to be defined keeps a rule from producing a meaningless integral,
-even with a zero coefficient.  `not_antiderivRecHolds_integrand` and
-`not_antiderivRecHolds_result` refute a recursive rule; the second uses
+even with a zero coefficient.  `not_reductionHolds_of_residual_integrand_undefined` and
+`not_reductionHolds_of_result_undefined` refute a recursive rule; the second uses
 linear functions `w ↦ w · H(t)` as the chosen antiderivatives.  Neither the
 reference rewriter nor OpenSymbolicRules.jl applies a recursive rule
 (V1-R-005c): rewriting does not continue inside residual integrals yet.
@@ -105,7 +105,7 @@ The converted v0.1 terms are kept without simplification:
 - `NeQ[a, b]` becomes the condition `a ≠ b` (`relation1#neq`), read
   semantically: both sides are defined and their values differ.  Mathematica
   tests instead that `a - b` is not possibly zero; conditions only mention
-  independent metavariables (`CRule.conditionsOk`).
+  independent metavariables (`CalculusRule.conditionsOk`).
 - `EqQ[a, b]` becomes the condition `a = b` (`relation1#eq`), read the same
   way: both sides are defined and their values are equal.
 
@@ -122,19 +122,19 @@ not migration claims.
 
 | Rule | v0.1 rule | ℝ | ℂ |
 |---|---|---|---|
-| `integration.constant` | 9.1 Integrand simplification #8, `∫ a = a x` | proved | proved |
-| `integration.log_monomial` | 3.1.1 #1, `∫ log(c xⁿ) = x log(c xⁿ) − n x` | proved | unproved (branch cut) |
-| `integration.reciprocal` | 1.1.1.1 #1, `∫ 1/x = log x` | counterexample at `x = −1` | unproved (branch cut) |
-| `integration.constant_times_linear` | 9.1 #9, `∫ a (b + c x) = a (b + c x)²/(2c)` | counterexample at `c = 0` | counterexample |
-| `integration.log_linear_over_x` | 3.1.2 #1, `∫ (a + b log(c xⁿ))/x = (a + b log(c xⁿ))²/(2bn)` | counterexample at `b = n = 0` | counterexample |
-| `integration.log_log_over_x` | 3.5 #2 | counterexample at `n = 0` | counterexample |
-| `integration.power` | 1.1.1.1 #2, `∫ xᵐ = xᵐ⁺¹/(m+1)`, `m ≠ −1` | proved | proved |
-| `integration.linear_power` | 1.1.1.1 #4, `∫ (a + b x)ᵐ`, `m ≠ −1` | counterexample at `b = 0` | counterexample |
-| `integration.power_log_linear` | 3.1.2 #4, `∫ (d x)ᵐ (a + b log(c xⁿ))`, `m ≠ −1` | counterexample at `d = 0` | counterexample |
-| `integration.sin_log` | 4.7.8 #1, `∫ sin(d (a + b log(c xⁿ)))` | proved | unproved (branch cut) |
-| `integration.cos_log` | 4.7.8 #2, `∫ cos(d (a + b log(c xⁿ)))` | proved | unproved (branch cut) |
-| `integration.power_sin_log` | 4.7.8 #11, `∫ (e x)ᵐ sin(…)` | counterexample at `e = 0` | counterexample |
-| `integration.power_cos_log` | 4.7.8 #12, `∫ (e x)ᵐ cos(…)` | counterexample at `e = 0` | counterexample |
+| `integration.rubi01_01_01_01Rule030ConstantClosedForm` | 9.1 Integrand simplification #8, `∫ a = a x` | proved | proved |
+| `integration.rubi03_01_01Rule001LogOfXPowerClosedForm` | 3.1.1 #1, `∫ log(c xⁿ) = x log(c xⁿ) − n x` | proved | unproved (branch cut) |
+| `integration.rubi01_01_01_01Version4_16Rule001OneOverXClosedForm` | 1.1.1.1 #1, `∫ 1/x = log x` | counterexample at `x = −1` | unproved (branch cut) |
+| `integration.rubi09_01Version4_16Rule009LinearClosedForm` | 9.1 #9, `∫ a (b + c x) = a (b + c x)²/(2c)` | counterexample at `c = 0` | counterexample |
+| `integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm` | 3.1.2 #1, `∫ (a + b log(c xⁿ))/x = (a + b log(c xⁿ))²/(2bn)` | counterexample at `b = n = 0` | counterexample |
+| `integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm` | 3.5 #2 | counterexample at `n = 0` | counterexample |
+| `integration.rubi01_01_01_01Version4_16Rule002XPowerClosedForm` | 1.1.1.1 #2, `∫ xᵐ = xᵐ⁺¹/(m+1)`, `m ≠ −1` | proved | proved |
+| `integration.rubi01_01_01_01Version4_16Rule004LinearPowerClosedForm` | 1.1.1.1 #4, `∫ (a + b x)ᵐ`, `m ≠ −1` | counterexample at `b = 0` | counterexample |
+| `integration.rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedForm` | 3.1.2 #4, `∫ (d x)ᵐ (a + b log(c xⁿ))`, `m ≠ −1` | counterexample at `d = 0` | counterexample |
+| `integration.rubi04_07_08Rule001SinOfLinearInLogOfXPowerClosedForm` | 4.7.8 #1, `∫ sin(d (a + b log(c xⁿ)))` | proved | unproved (branch cut) |
+| `integration.rubi04_07_08Rule002CosOfLinearInLogOfXPowerClosedForm` | 4.7.8 #2, `∫ cos(d (a + b log(c xⁿ)))` | proved | unproved (branch cut) |
+| `integration.rubi04_07_08Rule013XPowerTimesSinOfLinearInLogOfXPowerClosedForm` | 4.7.8 #11, `∫ (e x)ᵐ sin(…)` | counterexample at `e = 0` | counterexample |
+| `integration.rubi04_07_08Rule014XPowerTimesCosOfLinearInLogOfXPowerClosedForm` | 4.7.8 #12, `∫ (e x)ᵐ cos(…)` | counterexample at `e = 0` | counterexample |
 
 The seven other rules are not migrated: their integrands are powers with the
 exponent `3/2` or with an exponent that depends on `x`, and the fragment
@@ -157,13 +157,13 @@ fractional exponents were migrated first:
 
 | Rule | v0.1 rule | ℝ | ℂ |
 |---|---|---|---|
-| `integration.sin_add_square`, `integration.cos_add_square` | 4.1.12 #3, #4, `sin/cos(c + d (e + f x)²)` | proved | proved |
-| `integration.sin_add_power_over_x`, `integration.cos_add_power_over_x` | 4.1.12 #25, #26, `sin/cos(c + d xⁿ)/x` | proved | proved |
-| `integration.power_sin_square`, `integration.power_cos_square` | 4.1.12 #39, #40, `xᵐ sin²/cos²(a + b xⁿ/2)` | proved | proved |
-| `integration.log_linear_power` | 3.1.1 #2, `(a + b log(c xⁿ))ᵖ`, `p > 0`, `2p ∈ ℤ` | proved | unproved (branch cut) |
-| `integration.log_power_log` | 3.5 #1, `log(c log(d xⁿ)ᵖ)` | counterexample at `p = 0` (residual `1/log 1`) | counterexample |
-| `integration.sin_x_log_times_log`, `integration.cos_x_log_times_log` | 4.7.8 #45, #46 | counterexample at `a = 0` | counterexample |
-| `integration.linear_times_quadratic_power` | 1.2.1.2 #14, `NeQ[p, -1]` | counterexample at `c = 0` | counterexample |
+| `integration.rubi04_01_12Rule003SinOfQuadraticBinomialInLinearExpansion`, `integration.rubi04_01_12Rule004CosOfQuadraticBinomialInLinearExpansion` | 4.1.12 #3, #4, `sin/cos(c + d (e + f x)²)` | proved | proved |
+| `integration.rubi04_01_12Rule027SinOfBinomialOverXExpansion`, `integration.rubi04_01_12Rule028CosOfBinomialOverXExpansion` | 4.1.12 #25, #26, `sin/cos(c + d xⁿ)/x` | proved | proved |
+| `integration.rubi04_01_12Rule041XPowerTimesSquareOfSinOfBinomialExpansion`, `integration.rubi04_01_12Rule042XPowerTimesSquareOfCosOfBinomialExpansion` | 4.1.12 #39, #40, `xᵐ sin²/cos²(a + b xⁿ/2)` | proved | proved |
+| `integration.rubi03_01_01Rule002PowerOfLinearInLogOfXPowerReduction` | 3.1.1 #2, `(a + b log(c xⁿ))ᵖ`, `p > 0`, `2p ∈ ℤ` | proved | unproved (branch cut) |
+| `integration.rubi03_05Rule003LogOfPowerOfLogOfXPowerReductionListCopy` | 3.5 #1, `log(c log(d xⁿ)ᵖ)` | counterexample at `p = 0` (residual `1/log 1`) | counterexample |
+| `integration.rubi04_07_08Rule049SinOfProductOfXAndLogTimesLogReduction`, `integration.rubi04_07_08Rule050CosOfProductOfXAndLogTimesLogReduction` | 4.7.8 #45, #46 | counterexample at `a = 0` | counterexample |
+| `integration.rubi01_02_01_02Version4_16Rule014LinearTimesQuadraticBinomialPowerReduction` | 1.2.1.2 #14, `NeQ[p, -1]` | counterexample at `c = 0` | counterexample |
 
 ### Second recursive batch
 
@@ -173,38 +173,38 @@ does not bind:
 
 | Rule | v0.1 rule | ℝ | ℂ |
 |---|---|---|---|
-| `integration.partial_fractions_linear` | 1.1.1.2 #3, `1/((a + b x)(c + d x))`, `b c - a d ≠ 0` | proved | proved |
-| `integration.partial_fractions_power` | 1.1.3.3 #19, `1/((a + b xⁿ)(c + d xⁿ))` | proved | proved |
-| `integration.split_linear_factor_binomial` | 1.1.3.5 #11 | proved | proved |
-| `integration.split_linear_factor_quadratic` | 1.2.1.6 #13 | proved | proved |
-| `integration.linear_sin_trinomial`, `integration.linear_cos_trinomial` | 4.1.13 #17, #18 | counterexample at `c = 0` | counterexample |
-| `integration.linear_times_trinomial_power` | 1.2.1.2 #13 | counterexample at `c = 0` | counterexample |
-| `integration.product_over_trinomial`, `integration.product_over_quadratic` | 1.2.1.3 #11, #12 | counterexample at `c = 0` | counterexample |
-| `integration.power_ratio_split` | 1.1.3.5 #10 | counterexample at `d = 0` | counterexample |
-| `integration.log_power_binomial` | 3.4 #1 | counterexample at `p = 0` (residual `xⁿ/0`) | counterexample |
+| `integration.rubi01_01_01_02Version4_16Rule003OneOverTwoLinearsExpansion` | 1.1.1.2 #3, `1/((a + b x)(c + d x))`, `b c - a d ≠ 0` | proved | proved |
+| `integration.rubi01_01_03_03Rule022OneOverTwoBinomialsExpansion` | 1.1.3.3 #19, `1/((a + b xⁿ)(c + d xⁿ))` | proved | proved |
+| `integration.rubi01_01_03_05Rule010TwoBinomialPowersTimesBinomialExpansion` | 1.1.3.5 #11 | proved | proved |
+| `integration.rubi01_02_01_05Rule023LinearTimesTwoQuadraticBinomialPowersExpansion` | 1.2.1.6 #13 | proved | proved |
+| `integration.rubi04_01_13Rule017LinearTimesSinOfQuadraticReduction`, `integration.rubi04_01_13Rule018LinearTimesCosOfQuadraticReduction` | 4.1.13 #17, #18 | counterexample at `c = 0` | counterexample |
+| `integration.rubi01_02_01_02Version4_16Rule013LinearTimesQuadraticPowerReduction` | 1.2.1.2 #13 | counterexample at `c = 0` | counterexample |
+| `integration.rubi01_02_01_03Version4_16Rule011TwoLinearsOverQuadraticReduction`, `integration.rubi01_02_01_03Version4_16Rule012TwoLinearsOverQuadraticBinomialReduction` | 1.2.1.3 #11, #12 | counterexample at `c = 0` | counterexample |
+| `integration.rubi01_01_03_05Rule009BinomialPowerTimesBinomialOverBinomialExpansion` | 1.1.3.5 #10 | counterexample at `d = 0` | counterexample |
+| `integration.rubi03_04Rule002LogOfBinomialPowerReductionListCopy` | 3.4 #1 | counterexample at `p = 0` (residual `xⁿ/0`) | counterexample |
 
 ### Third recursive batch
 
 | Rule | v0.1 rule | ℝ | ℂ |
 |---|---|---|---|
-| `integration.partial_fractions_linear_quadratic` | 1.2.1.2 #79, `1/((d + e x)(a + c x²))` | proved | proved |
-| `integration.partial_fractions_linear_trinomial` | 1.2.1.2 #78, `1/((d + e x)(a + b x + c x²))` | proved | proved |
-| `integration.partial_fractions_power_weighted` | 1.1.3.4 #63, `(e x)ᵐ/((a + b xⁿ)(c + d xⁿ))` | proved | proved |
-| `integration.sin_cos_double_angle` | 4.7.9 #68, `sin u cos u = sin(2u)/2` | proved | proved |
-| `integration.partial_fractions_general` | 1.1.3.5 #2 | counterexample at `b c = a d` | counterexample |
-| `integration.linear_factor_over_linear` | 1.1.1.4 #17 | counterexample at `b = 0` | counterexample |
-| `integration.sin_trinomial_square`, `integration.cos_trinomial_square` | 4.1.13 #3, #4 | counterexample at `c = 0` (residual `sin/cos(…/(4c))`) | counterexample |
-| `integration.binomial_ratio_negative_power` | 1.1.3.3 #14, `n < 0` | counterexample at `a = 0` | counterexample |
-| `integration.power_log_log` | 3.5 #3 | counterexample (residual `1/log 1`) | counterexample |
-| `integration.linear_times_two_powers` | 1.1.1.3 #8 | counterexample at `d = 0` | counterexample |
-| `integration.power_log_binomial` | 3.4 #7 | counterexample (residual `…/0`) | counterexample |
+| `integration.rubi01_02_01_02Version4_16Rule079OneOverProductOfLinearAndQuadraticBinomialExpansion` | 1.2.1.2 #79, `1/((d + e x)(a + c x²))` | proved | proved |
+| `integration.rubi01_02_01_02Version4_16Rule078OneOverProductOfLinearAndQuadraticExpansion` | 1.2.1.2 #78, `1/((d + e x)(a + b x + c x²))` | proved | proved |
+| `integration.rubi01_01_03_04Rule071XPowerOverTwoBinomialsExpansion` | 1.1.3.4 #63, `(e x)ᵐ/((a + b xⁿ)(c + d xⁿ))` | proved | proved |
+| `integration.rubi04_07_09Rule070LinearPowerTimesPowerOfLinearInProductOfSinAndCosRewriting` | 4.7.9 #68, `sin u cos u = sin(2u)/2` | proved | proved |
+| `integration.rubi01_01_03_05Rule002BinomialOverTwoBinomialsExpansionListCopy` | 1.1.3.5 #2 | counterexample at `b c = a d` | counterexample |
+| `integration.rubi01_01_01_04Version4_16Rule017TwoLinearPowersTimesLinearOverLinearExpansion` | 1.1.1.4 #17 | counterexample at `b = 0` | counterexample |
+| `integration.rubi04_01_13Rule003SinOfQuadraticExpansionListCopy`, `integration.rubi04_01_13Rule004CosOfQuadraticExpansion` | 4.1.13 #3, #4 | counterexample at `c = 0` (residual `sin/cos(…/(4c))`) | counterexample |
+| `integration.rubi01_01_03_03Rule017BinomialOverBinomialReduction` | 1.1.3.3 #14, `n < 0` | counterexample at `a = 0` | counterexample |
+| `integration.rubi03_05Rule005XPowerTimesLinearInLogOfPowerOfLogOfXPowerReductionListCopy` | 3.5 #3 | counterexample (residual `1/log 1`) | counterexample |
+| `integration.rubi01_01_01_03Version4_16Rule008LinearTimesTwoLinearPowersReduction` | 1.1.1.3 #8 | counterexample at `d = 0` | counterexample |
+| `integration.rubi03_04Rule010XPowerTimesLinearInLogOfBinomialPowerReductionListCopy` | 3.4 #7 | counterexample (residual `…/0`) | counterexample |
 
 ### Fourth recursive batch
 
 `OSR/IntegrationRec2.lean` holds 25 more rules, transcribed by a tool from
 the converted v0.1 rules and checked by the Integration repository's
 `scripts/v1_faithfulness.py` (which also checks every earlier rule).  One is
-proved over ℝ and ℂ (`integration.split_log_linear_factor`, 3.3 #44, a
+proved over ℝ and ℂ (`integration.rubi03_03Rule054TwoFactorsOfLinearInLogOfLinearPowerOverXExpansion`, 3.3 #44, a
 linearity split); 24 are refuted.  22 refutations share one template: the
 conditions leave a coefficient free to vanish that the result divides by
 (`b`, `d`, `g`, `h`, `m`, `q`, `c`, `d n`, `b² d² (m+n+2)(m+n+3)`), or, at
@@ -212,7 +212,7 @@ conditions leave a coefficient free to vanish that the result divides by
 in RUBI's reading of `Log` and are refuted over ℝ, where `log x` or
 `log(d + e x)` is undefined at a point near which the integrand is defined
 (3.3 #4, 3.1.3 #3).  The reduction of `(d + e x)^m/(a + c x²)` for `m < -1`
-(1.2.1.2 #83, `integration.linear_power_over_quadratic`) is proved over ℝ
+(1.2.1.2 #83, `integration.rubi01_02_01_02Version4_16Rule083LinearPowerOverQuadraticBinomialReduction`) is proved over ℝ
 and ℂ.  Seven rules with integrands `F^(…)`, whose exponent
 depends on `x`, are not migrated.
 
@@ -232,7 +232,7 @@ of them is proved (42 over both ℝ and ℂ, 3 over one domain only, the other
 recorded as unproved). The initial pass left 82 rules to investigate:
 some may be true, and need proofs.
 
-`integration.linear_power_over_quadratic` is proved over ℂ but not
+`integration.rubi01_02_01_02Version4_16Rule083LinearPowerOverQuadraticBinomialReduction` is proved over ℂ but not
 certified there: its condition `m < -1` uses `relation1#gt`, whose complex
 reading is not an OpenMath mapping (registry).
 
@@ -269,13 +269,13 @@ second, stricter pass (guards analysed exactly instead of sampled) settles
 
 `OSR/IntegrationRec4.lean` proves five rules over ℝ and ℂ. They rewrite a
 binomial with a negative integer exponent `n` as
-`(a + b xⁿ)ᵖ = x^(n p) (b + a x^(-n))ᵖ` (`binom_core`, valid for `x ≠ 0`):
+`(a + b xⁿ)ᵖ = x^(n p) (b + a x^(-n))ᵖ` (`zpow_mul_add_mul_zpow_neg_zpow`, valid for `x ≠ 0`):
 
 | RUBI 4.16.1 rule | Rule |
 |---|---|
-| 1.1.3.1 #5 | `integration.binomial_negative_power` |
-| 4.1.11 #7, #8 | `integration.binomial_power_sin`, `integration.binomial_power_cos` |
-| 4.1.11 #19, #20 | `integration.monomial_binomial_power_sin`, `integration.monomial_binomial_power_cos` |
+| 1.1.3.1 #5 | `integration.rubi01_01_03_01Version4_16Rule005BinomialPowerRewriting` |
+| 4.1.11 #7, #8 | `integration.rubi04_01_11Rule007BinomialPowerTimesSinRewriting`, `integration.rubi04_01_11Rule008BinomialPowerTimesCosRewriting` |
+| 4.1.11 #19, #20 | `integration.rubi04_01_11Rule019XPowerTimesBinomialPowerTimesSinRewriting`, `integration.rubi04_01_11Rule020XPowerTimesBinomialPowerTimesCosRewriting` |
 
 `OSR/IntegrationRec5.lean` refutes 28 rules over both ℝ and ℂ: 1.1.1.3 #14,
 1.1.1.4 #3, 1.1.3.5 #24 and #26, 1.2.1.2 #12, 1.2.1.3 #15 and #16,
@@ -289,7 +289,7 @@ domain and are left out.
 That round brought Integration to 156 rules: 27 proved and 128 refuted over ℝ (one
 unproved), 23 proved and 124 refuted over ℂ (nine unproved). Of the
 complex proofs, 17 are certified: like
-`integration.linear_power_over_quadratic`, the five new rules state `n < 0`
+`integration.rubi01_02_01_02Version4_16Rule083LinearPowerOverQuadraticBinomialReduction`, the five new rules state `n < 0`
 with `relation1#gt`, whose complex reading is not an OpenMath mapping. Fourteen other rules remain explicitly
 reported as not migrated.
 
@@ -325,9 +325,9 @@ identities:
 
 | RUBI 4.16.1 rule | Rule | Argument |
 |---|---|---|
-| 3.1.5 #15 | `integration.split_power_linear_log_over_x` | `(d + e x)^q = (d + e x)^(q-1) (d + e x)` for an integer `q ≥ 1` |
-| 4.1.12 #35, #36 | `integration.power_sin_power_by_parts`, `integration.power_cos_power_by_parts` | integration by parts, for `m < -1` and `n > 0` |
-| 4.7.9 #71 | `integration.power_over_trig_squares` | `2 (a + b cos² u + c sin² u) = 2a + b + c + (b - c) cos 2u` |
+| 3.1.5 #15 | `integration.rubi03_01_04Rule022LinearPowerTimesPowerOfLinearInLogOfXPowerOverXExpansion` | `(d + e x)^q = (d + e x)^(q-1) (d + e x)` for an integer `q ≥ 1` |
+| 4.1.12 #35, #36 | `integration.rubi04_01_12Rule037XPowerTimesSinOfBinomialReduction`, `integration.rubi04_01_12Rule038XPowerTimesCosOfBinomialReduction` | integration by parts, for `m < -1` and `n > 0` |
+| 4.7.9 #71 | `integration.rubi04_07_09Rule073LinearPowerOverSumOfCosAndSinRewriting` | `2 (a + b cos² u + c sin² u) = 2a + b + c + (b - c) cos 2u` |
 
 Their conditions use `relation1#gt`, so the complex proofs are not
 certified.
@@ -338,19 +338,19 @@ including `x = 0`, where this forces `n = 0`):
 
 | RUBI 4.16.1 rule | Rule |
 |---|---|
-| 3.1.3 #8 | `integration.quadratic_power_log_by_parts` |
-| 3.1.5 #24 | `integration.power_log_times_power_log` |
-| 4.7.8 #3, #4 | `integration.sin_power_log_reduction`, `integration.cos_power_log_reduction` |
+| 3.1.3 #8 | `integration.rubi03_01_03Rule011QuadraticBinomialPowerTimesLinearInLogOfXPowerReduction` |
+| 3.1.5 #24 | `integration.rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReduction` |
+| 4.7.8 #3, #4 | `integration.rubi04_07_08Rule003PowerOfSinOfLinearInLogOfXPowerReduction`, `integration.rubi04_07_08Rule004PowerOfCosOfLinearInLogOfXPowerReduction` |
 
 RUBI 3.1.4 #16 states the same rule as 3.1.5 #15
-(`integration.split_power_linear_log_over_x_monomial`), proved over ℝ and ℂ
+(`integration.rubi03_01_04Rule022LinearPowerTimesPowerOfLinearInLogOfXPowerOverXExpansionMonomial`), proved over ℝ and ℂ
 by the same theorem.
 
 Over ℂ they stay unproved: `ln` is defined for `z ≠ 0`, but the principal
 logarithm is not differentiable across the negative real axis.
 
 `OSR/IntegrationRec8.lean` proves 4.1.12 #47 and #48
-(`integration.power_sin_power_reduction`, `integration.power_cos_power_reduction`)
+(`integration.rubi04_01_12Rule049XPowerTimesPowerOfSinOfBinomialReduction`, `integration.rubi04_01_12Rule050XPowerTimesPowerOfCosOfBinomialReduction`)
 over ℝ and ℂ: `∫ x^m sinᵖ(a + b xⁿ)` and its cosine analogue, integrated by
 parts twice, for integers `p ≥ 2`, `n > 0`, `m < -2n + 1` and
 `m + n + 1 ≠ 0` (a non-integer `p` leaves the integrand undefined, so the
@@ -369,8 +369,8 @@ assignment; it was found by reading the result and checked with the same
 evaluator before the Lean proofs.
 
 `OSR/IntegrationRec10.lean` proves the quadratic reductions 1.2.1.1 #7
-(`integration.quadratic_power_reduction`) and 1.2.1.2 #11
-(`integration.linear_quadratic_power_reduction`) over ℝ and ℂ, for integers
+(`integration.rubi01_02_01_01Version4_16Rule007QuadraticPowerReduction`) and 1.2.1.2 #11
+(`integration.rubi01_02_01_02Version4_16Rule011LinearTimesQuadraticPowerReduction`) over ℝ and ℂ, for integers
 `p < -1`: with `Q = a + b x + c x²` and `D = b² - 4 a c ≠ 0`, they rest on
 `(b + 2 c x)² - 4 c Q = D` and, with `L = b d - 2 a e + (2 c d - b e) x`,
 `L Q' - 2 (2 c d - b e) Q = D (d + e x)`. Their complex proofs are not
@@ -400,7 +400,7 @@ condition and the result, so the conditions fail and the case is no
 counterexample. These rules remain unproved.
 
 `OSR/IntegrationRec12.lean` proves the quartic reduction 1.2.2.1 #4
-(`integration.quartic_power_reduction`) over ℝ and ℂ for integers `p ≥ 1`,
+(`integration.rubi01_02_02_01Version4_16Rule004QuarticTrinomialPowerReduction`) over ℝ and ℂ for integers `p ≥ 1`,
 from `(x Qᵖ)' + 2 p (2 a + b x²) Qᵖ⁻¹ = (4 p + 1) Qᵖ` with
 `Q = a + b x² + c x⁴`; all powers are natural, so `Q` may vanish. The complex
 proof is not certified (`p > 0` uses `relation1#gt`).
@@ -425,17 +425,17 @@ in their pattern (vacuous in the fragment). A random-sampling search
 optional `a` may vanish, while their real integrands need `x > 0`, a guard the
 search does not classify, so the witnesses (`a = 0`, `b = n = 1`, `x = 1`) were
 written by hand (`OSR/IntegrationRec15.lean`, both domains).
-`OSR/IntegrationRec16.lean` proves 1.1.1.2 #4 (`integration.linear_linear_power`)
+`OSR/IntegrationRec16.lean` proves 1.1.1.2 #4 (`integration.rubi01_01_01_02Version4_16Rule004TwoLinearPowersClosedForm`)
 over ℝ and ℂ: when `m + n + 2 = 0`,
 `((a + b x)^(m+1) (c + d x)^(n+1))' = (m + 1) (b c - a d) (a + b x)^m (c + d x)^n`.
 Its conditions use only `relation1#neq` and `relation1#eq`, so the complex
 proof is certified, bringing the certified complex proofs to 18.
 
 `OSR/IntegrationRec17.lean` proves 1.1.3.2 #68
-(`integration.monomial_binomial_power_by_parts`) over ℝ and ℂ: integration by
+(`integration.rubi01_01_03_02Rule087XPowerTimesBinomialPowerReduction`) over ℝ and ℂ: integration by
 parts of `x^m (a + b xⁿ)ᵖ` for an integer `p ≥ 1`, where the condition
 `(m + 1)/n + p = 0` gives `m + 1 ≠ 0`; at `x = 0` the exponents are natural
-(`zpow_add_of`). The complex proof is not certified (`p > 0`).
+(`zpow_mul_zpow_of_ne_zero_or_nonneg`). The complex proof is not certified (`p > 0`).
 
 `OSR/IntegrationRec18.lean` proves seven rules that rewrite the integrand
 into a residual integral, over ℝ and ℂ:
@@ -524,18 +524,18 @@ result is `Ψ(x, log x)` with `Ψ(-1, π i) ≠ Ψ(-1, -π i)`
 
 | Rule | Witness | Result near the cut |
 |---|---|---|
-| `integration.reciprocal` | `x = -1` | `log x` |
-| `integration.log_monomial` | `c = n = 1`, `x = -1` | `x log x - x` |
-| `integration.sin_log`, `integration.cos_log` | `a = 0`, `b = c = d = n = 1`, `x = -1` | `(x sin(log x) ∓ x cos(log x))/2`; the jump is `sin(π i) = i sinh π ≠ 0` |
-| `integration.log_linear_over_x_split` | `a = c = d = 1`, `x = -1` | `log x` |
-| `integration.log_over_linear` | `a = c = d = 1`, `e = -1`, `x = 2` | `-log(1 - x)` |
+| `integration.rubi01_01_01_01Version4_16Rule001OneOverXClosedForm` | `x = -1` | `log x` |
+| `integration.rubi03_01_01Rule001LogOfXPowerClosedForm` | `c = n = 1`, `x = -1` | `x log x - x` |
+| `integration.rubi04_07_08Rule001SinOfLinearInLogOfXPowerClosedForm`, `integration.rubi04_07_08Rule002CosOfLinearInLogOfXPowerClosedForm` | `a = 0`, `b = c = d = n = 1`, `x = -1` | `(x sin(log x) ∓ x cos(log x))/2`; the jump is `sin(π i) = i sinh π ≠ 0` |
+| `integration.rubi03_03Rule004LinearInLogOfLinearOverXReduction` | `a = c = d = 1`, `x = -1` | `log x` |
+| `integration.rubi03_01_03Rule006LinearInLogOverLinearReduction` | `a = c = d = 1`, `e = -1`, `x = 2` | `-log(1 - x)` |
 
 `OSR/IntegrationRec27.lean` extends the argument to by-parts rules, whose
 result is `Ψ(x, log x)` plus residual antiderivatives (chosen linear, hence
-continuous; `not_continuous_clog_add`): `integration.log_linear_power`,
-`power_log_times_power_log` (result `x log x - Φ(x)`),
-`quadratic_power_log_by_parts` (`x log x/3 + …`), `sin_power_log_reduction`
-and `cos_power_log_reduction` at `p = 2` (jump `4 cos(π i) sin(π i)/5`, with
+continuous; `not_continuousAt_comp_log_add_of_jump`): `integration.rubi03_01_01Rule002PowerOfLinearInLogOfXPowerReduction`,
+`rubi03_01_05Rule034TwoPowersOfLinearInLogOfXPowerReduction` (result `x log x - Φ(x)`),
+`rubi03_01_03Rule011QuadraticBinomialPowerTimesLinearInLogOfXPowerReduction` (`x log x/3 + …`), `rubi04_07_08Rule003PowerOfSinOfLinearInLogOfXPowerReduction`
+and `rubi04_07_08Rule004PowerOfCosOfLinearInLogOfXPowerReduction` at `p = 2` (jump `4 cos(π i) sin(π i)/5`, with
 `cos(π i) = cosh π` and `sin(π i) = i sinh π`), and 3.3 #40 (result `log x`).
 3.2.3 #5, whose discontinuous factor multiplies residual integrals, needs
 another choice of antiderivatives (below).
@@ -575,17 +575,17 @@ of the 144 candidates without a grid proposal returned 17 proposals (four use
 `q = n = r`.
 
 `OSR/IntegrationRec32.lean` proves 1.2.3.1 #1 over ℝ and ℂ: for `n < 0`,
-`(a + b xⁿ + c x²ⁿ)^p = x^(2 n p) (c + b x^(-n) + a x^(-2n))^p` (`trinom_core`).
+`(a + b xⁿ + c x²ⁿ)^p = x^(2 n p) (c + b x^(-n) + a x^(-2n))^p` (`zpow_mul_trinomial_neg_zpow_eq`).
 
 `OSR/IntegrationRec33.lean` proves 1.1.3.4 #45 over ℝ and ℂ, a partial-fraction
 split of `(e x)^m/((a + b xⁿ)(c + d xⁿ))` when `b c - a d ≠ 0`.
 
 `OSR/IntegrationRec34.lean` proves 1.1.3.5 #41 and 1.1.3.6 #29 (with a factor
 `x^m`) over ℝ and ℂ:
-`(c + d x^(-n))^q = (d + c xⁿ)^q / x^(n q)` (`neg_flip`, for `x ≠ 0` or `n = 0`).
+`(c + d x^(-n))^q = (d + c xⁿ)^q / x^(n q)` (`add_mul_zpow_neg_zpow_flip`, for `x ≠ 0` or `n = 0`).
 
 `OSR/IntegrationRec35.lean` proves 1.1.3.5 #42 and 1.1.3.6 #30 over ℝ and ℂ:
-`(a + b xⁿ)^p = x^(n p) (b + a x^(-n))^p` (`pos_flip`) for the two binomials in
+`(a + b xⁿ)^p = x^(n p) (b + a x^(-n))^p` (`add_mul_zpow_zpow_flip`) for the two binomials in
 `xⁿ` when the third is in `x^(-n)`.
 
 `OSR/IntegrationRec36.lean` proves 1.2.3.3 #56 and #57 over ℝ and ℂ by
@@ -642,7 +642,7 @@ both `0 < n` and `n < m+1`. The earlier catalogue kept only the first
 comparison. Of 49 affected entries, 34 were originals. Ten originals use a
 power in the pattern whose exponent lies strictly between zero and one.
 The current integer-power interpretation cannot match such an exponent.
-The catalogue records these source IDs under `notMigrated`. The other 24
+The catalogue records these source IDs under `unmigratedRules`. The other 24
 originals now carry both comparisons. The 15 associated strengthened
 variants were withdrawn. The previous proof declarations remain in their
 historical modules.
@@ -673,7 +673,7 @@ separate from the exported integer-power catalogue.
   negative reals) or
   rational exponents (outside the fragment).
 - A rewriter that continues inside residual integrals would let engines apply
-  recursive rules: `AntiderivRecHolds` composes, since any antiderivative
+  recursive rules: `ReductionHolds` composes, since any antiderivative
   found for a residual integral may be substituted.
 - An engine applying conditional rules needs a decision procedure for the
   conditions on the matched terms.

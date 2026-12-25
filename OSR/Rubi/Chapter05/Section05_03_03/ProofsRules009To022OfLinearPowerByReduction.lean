@@ -1,0 +1,785 @@
+module
+
+public import OSR.FractionalPower.InverseFunctions
+public import OSR.Rubi.Chapter05.Section05_03_03.StatedRules001To022
+public import OSR.Toolkit.LinearCombination
+import Mathlib.Data.String.Basic
+import Mathlib.Tactic.Linter.Style
+import OSR.IntegrationFindings
+import OSR.Toolkit.BranchCutLogarithm
+import OSR.Toolkit.BranchCutShapes
+import OSR.Toolkit.General
+import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.InverseTrigonometric
+import OSR.Toolkit.ReductionFormula
+
+@[expose] public section
+noncomputable section
+
+/-! # Rubi section 5.3.3: proofs (core v2 layout, docs/core-v2.md) -/
+
+namespace OSR.Rubi
+
+section
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+set_option linter.unnecessarySeqFocus false
+open OSR OSR.Calculus Filter Topology
+
+end
+
+section
+open OSR OSR.Calculus OSR.SymbolicDerivative Filter Topology
+
+end
+
+section
+open OSR OSR.Calculus OSR.SymbolicDerivative Filter Topology
+
+end
+
+section
+open OSR OSR.Calculus OSR.SymbolicDerivative Filter Topology
+
+end
+
+section
+open OSR OSR.Calculus OSR.SymbolicDerivative Filter Topology
+
+end
+
+section
+open OSR OSR.Calculus OSR.SymbolicDerivative OSR.Toolkit Filter Topology
+open Lean.Parser.Tactic
+local syntax "invSimp" simpArgs (location)? : tactic
+macro_rules
+| `(tactic| invSimp [$xs,*] $[$loc:location]?) => `(tactic| simp [$xs,*] $[$loc:location]?)
+local macro "underGuard" : tactic =>
+  `(tactic| first | assumption | omega | (intro h; exfalso; omega) |
+    (solve | positivity) | grind -ring (ematch := 0))
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_intCast _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_add_one _root_.OSR.Toolkit.intValue_real_add_neg_one
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_neg_two
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_two
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_neg_one_add_neg_one
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_one_add_neg_one
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_two_add_neg_one
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_two_add_neg_one
+
+theorem Section05_03_03.real_intValue_neg_one_sub_one : intValue? (-1 + -1 : ℝ) = some (-2) := (intValue?_eq_some_iff _ _).2 (by norm_num)
+
+end
+
+section
+open OSR OSR.Calculus OSR.IntegrationFindings
+open OSR.Toolkit (provenanceFromIntegrationRulesAndRubi)
+
+/-- integration.rubi05_03_03Rule010LinearPowerTimesLinearInArccotReduction with non-degeneracy conditions (numerically checked) -/
+def rubi05_03_03Rule010LinearPowerTimesLinearInArccotReductionNondegenerate : CalculusRule where
+  id := "integration.rubi05_03_03Rule010LinearPowerTimesLinearInArccotReductionNondegenerate"; legacyId := some "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.3 (d+e x)^m (a+b arctan(c x^n))^p:10"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "q")) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctan (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1)))))))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "q") (.int 1))) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctan (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1))))))) (.pow (.app2 .mul (.var "e") (.app2 .add (.var "q") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.pow (.app2 .mul (.var "e") (.app2 .add (.var "q") (.int 1))) (.int (-1)))) (.var "I1")))
+  integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "q") (.int 1))) (.pow (.app2 .add (.int 1) (.app2 .mul (.pow (.var "c") (.int 2)) (.pow (.var "x") (.int 2)))) (.int (-1)))))]
+  independent := ["a", "b", "c", "d", "e", "q"]
+  conditions := [.ne (.var "q") (.int (-1)),
+    .ne (.app2 .mul (.var "e") (.app2 .add (.var "q") (.int 1))) (.int 0)]
+  priority := 15613
+  description := "RUBI 5.3.3 #10"
+  provenance := Toolkit.provenanceFromIntegrationRulesAndRubi "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.3 (d+e x)^m (a+b arctan(c x^n))^p:10" "5 Inverse trig functions/5.3 Inverse tangent/5.3.3 (d+e x)^m (a+b arctan(c x^n))^p.m#10"
+
+end
+
+section
+open OSR OSR.Calculus OSR.SymbolicDerivative OSR.Toolkit Filter Topology
+open Lean.Parser.Tactic
+local syntax "invSimp" simpArgs (location)? : tactic
+macro_rules
+| `(tactic| invSimp [$xs,*] $[$loc:location]?) => `(tactic| simp [$xs,*] $[$loc:location]?)
+local macro "underGuard" : tactic =>
+  `(tactic| first | assumption | omega | (intro h; exfalso; omega) |
+    (solve | positivity) | grind -ring (ematch := 0))
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_intCast _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_add_one _root_.OSR.Toolkit.intValue_real_add_neg_one
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_neg_two
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_two
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_neg_one_add_neg_one
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_one_add_neg_one
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_two_add_neg_one
+attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_two_add_neg_one
+attribute [local simp] _root_.OSR.Rubi.Section05_03_03.real_intValue_neg_one_sub_one
+
+set_option maxHeartbeats 1400000 in
+theorem rubi05_03_03Rule010LinearPowerTimesLinearInArccotReductionNondegenerate_holds_real_integer_exponents : rubi05_03_03Rule010LinearPowerTimesLinearInArccotReductionNondegenerate.Holds .real := by
+  refine reductionHolds_of_derivative_add_mul_pointwise DerivativeLaws.real rubi05_03_03Rule010LinearPowerTimesLinearInArccotReductionNondegenerate.body (leftSummandOrSelf rubi05_03_03Rule010LinearPowerTimesLinearInArccotReductionNondegenerate.result)
+    ((rubi05_03_03Rule010LinearPowerTimesLinearInArccotReductionNondegenerate.integrals[0]!).2) (leftFactorOfRightSummandOrOne rubi05_03_03Rule010LinearPowerTimesLinearInArccotReductionNondegenerate.result)
+    (by decide) (by decide) (by decide) ?_
+  intro env hcs t hF
+  rcases hq : intValue? (env "q") with _ | kq
+  · have hh := hF.self_of_nhds
+    invSimp [rubi05_03_03Rule010LinearPowerTimesLinearInArccotReductionNondegenerate, Defined, eval, FieldInterpretation.real, hq] at hh
+  have eq := (intValue?_eq_some_iff _ _).1 hq
+  have g0 := hcs _ List.mem_cons_self
+  invSimp [Condition.Holds, Defined, eval, FieldInterpretation.real, eq] at g0
+  have g1 := hcs _ (List.mem_cons_of_mem _ List.mem_cons_self)
+  invSimp [Condition.Holds, Defined, eval, FieldInterpretation.real, eq] at g1
+  have hDom := hF.self_of_nhds
+  invSimp [rubi05_03_03Rule010LinearPowerTimesLinearInArccotReductionNondegenerate, leftSummandOrSelf, leftFactorOfRightSummandOrOne, Defined, eval, IsDifferentiable, derivativeExpr, Expr.varList, FieldInterpretation.real, DerivativeLaws.real, sqrt_one_sub_mul_sq_eq_sqrt_one_add_neg, Real.sqrt_eq_zero', eq] at hDom
+  repeat' casesm* _ ∧ _
+  clear hcs hF
+  refine ⟨?_,?_,?_,?_,?_,?_⟩
+  all_goals invSimp [rubi05_03_03Rule010LinearPowerTimesLinearInArccotReductionNondegenerate, leftSummandOrSelf, leftFactorOfRightSummandOrOne, Defined, eval, IsDifferentiable, derivativeExpr, Expr.varList, FieldInterpretation.real, DerivativeLaws.real, sqrt_one_sub_mul_sq_eq_sqrt_one_add_neg, Real.sqrt_eq_zero', eq]
+  case refine_6 =>
+    have hL : kq<0 → (env "d"+env "e"*t)≠0 := by assumption
+    rw [real_zpow_add_one_of_neg_imp_ne_zero hL]
+    generalize (env "d"+env "e"*t)^kq=P
+    generalize Real.arctan (t⁻¹*(env "c")⁻¹)=A
+    have hc : env "c"≠0 := by assumption
+    have ht : t≠0 := by assumption
+    have hD : 1+(env "c")^2*t^2≠0 := by positivity
+    have hD' : 1+(t⁻¹*(env "c")⁻¹)^2≠0 := by positivity
+    field_simp [*]
+    ring
+  all_goals (repeat' apply And.intro) <;> underGuard
+
+end
+
+section
+open OSR OSR.Calculus OSR.IntegrationFindings
+open OSR.Toolkit (provenanceFromIntegrationRulesAndRubi)
+
+/-- integration.rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopy with non-degeneracy conditions (numerically checked) -/
+def rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopyNondegenerate : CalculusRule where
+  id := "integration.rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopyNondegenerate"; legacyId := some "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.3 (d+e x)^m (a+b arctan(c x^n))^p:9"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.var "q")) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctan (.app2 .mul (.var "c") (.var "x"))))))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "q") (.int 1))) (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctan (.app2 .mul (.var "c") (.var "x")))))) (.pow (.app2 .mul (.var "e") (.app2 .add (.var "q") (.int 1))) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "c")) (.pow (.app2 .mul (.var "e") (.app2 .add (.var "q") (.int 1))) (.int (-1)))) (.var "I1")))
+  integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.var "x"))) (.app2 .add (.var "q") (.int 1))) (.pow (.app2 .add (.int 1) (.app2 .mul (.pow (.var "c") (.int 2)) (.pow (.var "x") (.int 2)))) (.int (-1)))))]
+  independent := ["a", "b", "c", "d", "e", "q"]
+  conditions := [.ne (.var "q") (.int (-1)),
+    .ne (.app2 .mul (.var "e") (.app2 .add (.var "q") (.int 1))) (.int 0)]
+  priority := 9620
+  description := "RUBI 5.3.3 #9"
+  provenance := Toolkit.provenanceFromIntegrationRulesAndRubi "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.3 (d+e x)^m (a+b arctan(c x^n))^p:9" "5 Inverse trig functions/5.3 Inverse tangent/5.3.3 (d+e x)^m (a+b arctan(c x^n))^p.m#9"
+
+end
+
+section
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+set_option linter.unnecessarySeqFocus false
+open OSR OSR.Calculus Filter Topology
+
+end
+
+section
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+set_option linter.unnecessarySeqFocus false
+open OSR OSR.Calculus Filter Topology
+
+end
+
+section
+open OSR OSR.Calculus OSR.Toolkit Filter Topology
+
+theorem rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopyNondegenerate_holds_real_integer_exponents : rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopyNondegenerate.Holds .real := by
+  show ReductionHolds FieldInterpretation.real "x" rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopyNondegenerate.conditions rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopyNondegenerate.body
+    rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopyNondegenerate.result rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopyNondegenerate.integrals
+  intro env hc t hF
+  have hc1 :=
+      hc (.ne (.app2 .mul (.var "e") (.app2 .add (.var "q") (.int 1))) (.int 0)) (by simp [rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopyNondegenerate])
+  have hn1_0 : env "e" ≠ 0 :=
+      by intro h0; simp [Condition.Holds, Defined, eval, h0] at hc1
+  have hn1_1 : env "q" + 1 ≠ 0 :=
+      by intro h0; simp [Condition.Holds, Defined, eval, h0] at hc1
+  rcases hkm : intValue? (env "q") with _ | m
+  · exfalso
+    have h := hF.self_of_nhds
+    simp [rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopyNondegenerate, Defined, eval, FieldInterpretation.real, hkm] at h
+  have em1 : intValue? (env "q" + 1) = some (m + 1) :=
+    (intValue?_eq_some_iff _ _).2 (by rw [(intValue?_eq_some_iff _ _).1 hkm]; push_cast; ring)
+  have em2 : intValue? (env "q" + 2) = some (m + 2) :=
+    (intValue?_eq_some_iff _ _).2 (by rw [(intValue?_eq_some_iff _ _).1 hkm]; push_cast; ring)
+  have emm1 : intValue? (env "q" + -1) = some (m - 1) :=
+    (intValue?_eq_some_iff _ _).2 (by rw [(intValue?_eq_some_iff _ _).1 hkm]; push_cast; ring)
+  have ho1 : m + 1 < 0 → m < 0 := by omega
+  have ho2 : m + 2 < 0 → m < 0 := by omega
+  have hD : ∀ w, Defined FieldInterpretation.real (Function.update env "x" w) rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopyNondegenerate.body →
+      (m < 0 → (env "d" + (env "e" * w)) ≠ 0) := by
+    intro w h
+    simp [rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopyNondegenerate, Defined, eval, FieldInterpretation.real, hkm] at h ⊢
+    tauto
+  refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
+  · simp only [rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopyNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
+    subst hi
+    filter_upwards [hF] with w hw
+    have h := hD w hw
+    have hq : 1 + env "c" ^ 2 * w ^ 2 ≠ 0 := by positivity
+    simp [Defined, eval, FieldInterpretation.real, em1, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_two] at h ⊢
+    tauto
+  · filter_upwards [hF] with w hw
+    have h := hD w hw
+    simp [rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopyNondegenerate, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, em1, Toolkit.intValue_real_neg_one] at h hn1_0 hn1_1 ⊢
+    tauto
+  · simp only [rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopyNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
+    have hΦ' : HasDerivAt (Φ "I1") (((env "d" + (env "e" * t))) ^ (m + 1) *
+        ((1 + ((env "c") ^ 2 * (t) ^ 2)))⁻¹) t := by
+      convert hΦ using 1
+      simp [eval, FieldInterpretation.real, em1, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_two, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
+    have hfun : (fun w => eval FieldInterpretation.real (assignmentWithIntegralValues env (rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopyNondegenerate.integrals.map (·.1)) Φ
+        "x" w) rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopyNondegenerate.result) =
+            fun w => ((((env "d" + (env "e" * w))) ^ (m + 1) *
+            (env "a" + (env "b" * Real.arctan ((env "c" * w))))) * ((env "e" * (env "q" + 1)))⁻¹) +
+            ((((-1) * env "b") * env "c") * ((env "e" * (env "q" + 1)))⁻¹) * Φ "I1" w := by
+      funext w
+      simp [rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopyNondegenerate, eval, assignmentWithIntegralValues, FieldInterpretation.real, em1, Toolkit.intValue_real_neg_one, -mul_eq_mul_left_iff,
+          -mul_eq_mul_right_iff]
+    have hEF : eval FieldInterpretation.real (Function.update env "x" t) rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopyNondegenerate.body =
+        ((env "d" + (env "e" * t))) ^ (m) * (env "a" + (env "b" * Real.arctan ((env "c" * t)))) :=
+        by
+      simp [rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopyNondegenerate, eval, FieldInterpretation.real, hkm]
+    rw [hfun, hEF]
+    have hB0 := hD t hF.self_of_nhds
+    have hdz : ∀ E : ℤ, (E < 0 → m < 0) → (env "d" + (env "e" * t)) ≠ 0 ∨ 0 ≤ E := by
+      intro E hEm
+      by_cases hE : 0 ≤ E
+      · exact Or.inr hE
+      · exact Or.inl (hB0 (hEm (by omega)))
+    refine ((((HasDerivAt.comp t (hasDerivAt_zpow (m +
+        1) _ (hdz (m +
+        1) (by omega))) ((hasDerivAt_const t (env "d")).add ((hasDerivAt_const t (env "e")).mul (hasDerivAt_id' t)))).mul ((hasDerivAt_const t (env "a")).add ((hasDerivAt_const t (env "b")).mul ((Real.hasDerivAt_arctan _).comp t ((hasDerivAt_const t (env "c")).mul (hasDerivAt_id' t)))))).mul (hasDerivAt_const t (((env "e" * (env "q" + 1)))⁻¹))).add (hΦ'.const_mul _)).congr_deriv ?_
+    simp only [Function.comp_def, Pi.add_apply, Pi.mul_apply,
+
+      add_sub_cancel_right]
+    have hn1_1c : ((m : ℤ) : ℝ) + 1 ≠ 0 := by rw [← (intValue?_eq_some_iff _ _).1 hkm]; exact hn1_1
+    rw [(intValue?_eq_some_iff _ _).1 hkm] at *
+    push_cast
+    have hq0 : 1 + env "c" ^ 2 * t ^ 2 ≠ 0 := by positivity
+    rcases eq_or_ne m 0 with hm0 | hm0
+    · subst hm0
+      simp only [zero_add, zpow_zero, zpow_one, Int.cast_zero, zero_mul, mul_zero,
+          add_zero,
+        zero_add]
+      generalize Real.arctan (env "c" * t) = Z
+      field_simp
+      ring
+    · have hdm : (env "d" + (env "e" * t)) ≠ 0 ∨ 0 ≤ m - 1 := by
+        by_cases hm : m < 0
+        · exact Or.inl (hB0 hm)
+        · exact Or.inr (by omega)
+      have e0 : ((env "d" + (env "e" * t))) ^ m = ((env "d" + (env "e" * t))) ^ (m - 1) *
+          ((env "d" + (env "e" * t))) ^ 1 := by
+        have := zpow_add_natCast_of_ne_zero_or_nonneg ((env "d" + (env "e" * t))) (m - 1) 1 hdm
+        rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
+      have e1 : ((env "d" + (env "e" * t))) ^ (m + 1) = ((env "d" + (env "e" * t))) ^ (m - 1) *
+          ((env "d" + (env "e" * t))) ^ 2 := by
+        have := zpow_add_natCast_of_ne_zero_or_nonneg ((env "d" + (env "e" * t))) (m - 1) 2 hdm
+        rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
+      have e2 : ((env "d" + (env "e" * t))) ^ (m + 2) = ((env "d" + (env "e" * t))) ^ (m - 1) *
+          ((env "d" + (env "e" * t))) ^ 3 := by
+        have := zpow_add_natCast_of_ne_zero_or_nonneg ((env "d" + (env "e" * t))) (m - 1) 3 hdm
+        rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
+      simp only [e0, e1]
+      generalize ((env "d" + (env "e" * t))) ^ (m - 1) = P
+      generalize Real.arctan (env "c" * t) = Z
+      field_simp
+      ring
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
+variable [CharZero 𝕜]
+
+/-- 5.3.3 #9: raising `q` by 1. -/
+theorem rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopyNondegenerate_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
+    (atc : ArctanDerivativeLaws I) :
+    ReductionHoldsForAllExponents I P "x" rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopyNondegenerate.conditions
+      rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopyNondegenerate.body rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopyNondegenerate.result
+      rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopyNondegenerate.integrals := by
+  intro env hcs t hF
+  simp [rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopyNondegenerate, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "q" = q at *
+  simp only [K.pow_two, K.pow_neg_one] at *
+  obtain ⟨hba, hbb⟩ := hF
+  obtain ⟨hn1, hn2, hn3⟩ := hcs
+  have hbbi : ∀ᶠ x in 𝓝 t, ¬1 + (c * x) ^ 2 = 0 ∨ P.powDefined (1 + (c * x) ^ 2) (-1) :=
+    hbb.mono fun x h => Or.inl (atc.ne _ h)
+  have hba0 := K.ne_zero _ _ hba.self_of_nhds
+  have hbbi0 := K.ne_zero_of_ne_zero_or_powDefined_neg_one hbbi.self_of_nhds
+  have hd1 : ∀ᶠ x in 𝓝 t, P.powDefined (d + e * x) (q + 1) :=
+    hba.mono fun x h => K.defined_of_eq_add_int (1) h (by push_cast; ring)
+  have hdi1 : ∀ᶠ x in 𝓝 t, ¬1 + c ^ 2 * x ^ 2 = 0 ∨ P.powDefined (1 + c ^ 2 * x ^ 2) (-1) := by
+    filter_upwards [hba, hbb, hbbi] with x hba hbb hbbi
+    have hba0 := K.ne_zero _ _ hba
+    have hbbi0 := K.ne_zero_of_ne_zero_or_powDefined_neg_one hbbi
+    exact Or.inl (by grind)
+  refine ⟨by tauto, fun Φ h1 => ⟨by tauto, ?_⟩⟩
+  refine ((((K.hasDerivAt_comp_div (f := fun v => d + e * v) hd1.self_of_nhds
+    (((hasDerivAt_id' t).const_mul _).const_add _)).fun_mul
+    (((hasDerivAt_fun_comp (f := fun v => c * v) (atc.arctan _ hbb.self_of_nhds)
+    ((hasDerivAt_id' t).const_mul _)).const_mul _).const_add _)).mul_const _).fun_add
+    ((h1.const_mul _).fun_neg)).congr_deriv ?_
+  have hp1 : P.pow (d + e * t) (q + 1) = P.pow (d + e * t) q * (d + e * t) ^ 1 :=
+    K.pow_eq_pow_mul_of_eq_add_nat hba0 _ _ 1 (by push_cast; ring)
+  simp only [hp1]
+  clear hba hbb hbbi hd1 h1 hp1
+  generalize P.pow (d + e * t) (q + 1) = W1 at *
+  generalize P.pow (d + e * t) q = W2 at *
+  generalize I.arctan (c * t) = z1 at *
+  have hfa1 : 1 + (c * t) ^ 2 = 1 + c ^ 2 * t ^ 2 := by ring
+  simp only [hfa1] at *
+  generalize hzW : 1 + c ^ 2 * t ^ 2 = zW at *
+  generalize hz1 : d + e * t = z1 at *
+  generalize hw1 : q + 1 = w1 at *
+  field_simp
+  subst hw1 hz1
+  grind
+
+theorem rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopyNondegenerate_holds_real : rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopyNondegenerate.HoldsForAllExponents .real :=
+  rubi05_03_03Rule009LinearPowerTimesLinearInArctanReductionListCopyNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real ArctanDerivativeLaws.real
+
+/-- 5.3.3 #10: raising `q` by 1. -/
+theorem rubi05_03_03Rule010LinearPowerTimesLinearInArccotReductionNondegenerate_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
+    (atc : ArctanDerivativeLaws I) :
+    ReductionHoldsForAllExponents I P "x" rubi05_03_03Rule010LinearPowerTimesLinearInArccotReductionNondegenerate.conditions
+      rubi05_03_03Rule010LinearPowerTimesLinearInArccotReductionNondegenerate.body rubi05_03_03Rule010LinearPowerTimesLinearInArccotReductionNondegenerate.result
+      rubi05_03_03Rule010LinearPowerTimesLinearInArccotReductionNondegenerate.integrals := by
+  intro env hcs t hF
+  simp [rubi05_03_03Rule010LinearPowerTimesLinearInArccotReductionNondegenerate, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "q" = q at *
+  simp only [K.pow_two, K.pow_neg_one] at *
+  obtain ⟨hba, hbb, hbc⟩ := hF
+  obtain ⟨hn1, hn2, hn3⟩ := hcs
+  have hbci : ∀ᶠ x in 𝓝 t, ¬1 + (c * x)⁻¹ ^ 2 = 0 ∨ P.powDefined (1 + (c * x)⁻¹ ^ 2) (-1) :=
+    hbc.mono fun x h => Or.inl (atc.ne _ h)
+  have hba0 := K.ne_zero _ _ hba.self_of_nhds
+  obtain ⟨hbba0, hbbb0⟩ :=
+    hbb.self_of_nhds.elim id fun h => by simpa [not_or] using K.ne_zero _ _ h
+  have hbci0 := K.ne_zero_of_ne_zero_or_powDefined_neg_one hbci.self_of_nhds
+  have hd1 : ∀ᶠ x in 𝓝 t, P.powDefined (d + e * x) (q + 1) :=
+    hba.mono fun x h => K.defined_of_eq_add_int (1) h (by push_cast; ring)
+  have hdi1 : ∀ᶠ x in 𝓝 t, ¬1 + c ^ 2 * x ^ 2 = 0 ∨ P.powDefined (1 + c ^ 2 * x ^ 2) (-1) := by
+    filter_upwards [hba, hbb, hbc, hbci] with x hba hbb hbc hbci
+    have hba0 := K.ne_zero _ _ hba
+    have hbb0 := hbb.elim id fun h => by simpa [not_or] using K.ne_zero _ _ h
+    have hbci0 := K.ne_zero_of_ne_zero_or_powDefined_neg_one hbci
+    exact Or.inl (by grind)
+  refine ⟨by tauto, fun Φ h1 => ⟨by tauto, ?_⟩⟩
+  refine ((((K.hasDerivAt_comp_div (f := fun v => d + e * v) hd1.self_of_nhds
+    (((hasDerivAt_id' t).const_mul _).const_add _)).fun_mul
+    (((hasDerivAt_fun_comp (f := fun v => (c * v)⁻¹) (atc.arctan _ hbc.self_of_nhds)
+    (((hasDerivAt_id' t).const_mul _).fun_inv (by grind))).const_mul _).const_add _)).mul_const
+    _).fun_add (h1.const_mul _)).congr_deriv ?_
+  have hp1 : P.pow (d + e * t) (q + 1) = P.pow (d + e * t) q * (d + e * t) ^ 1 :=
+    K.pow_eq_pow_mul_of_eq_add_nat hba0 _ _ 1 (by push_cast; ring)
+  simp only [hp1]
+  clear hba hbb hbc hbci hd1 h1 hp1
+  generalize P.pow (d + e * t) (q + 1) = W1 at *
+  generalize I.arctan ((c * t)⁻¹) = z1 at *
+  generalize P.pow (d + e * t) q = W2 at *
+  have hfa1 : 1 + (c * t)⁻¹ ^ 2 = (1 + c ^ 2 * t ^ 2) * ((c * t) ^ 2)⁻¹ := by field_simp <;> ring
+  simp only [hfa1] at *
+  have hzW0 : 1 + c ^ 2 * t ^ 2 ≠ 0 := left_ne_zero_of_mul hbci0
+  generalize hzW : 1 + c ^ 2 * t ^ 2 = zW at *
+  generalize hz1 : d + e * t = z1 at *
+  generalize hw1 : q + 1 = w1 at *
+  field_simp
+  subst hw1 hz1
+  grind
+
+theorem rubi05_03_03Rule010LinearPowerTimesLinearInArccotReductionNondegenerate_holds_real : rubi05_03_03Rule010LinearPowerTimesLinearInArccotReductionNondegenerate.HoldsForAllExponents .real :=
+  rubi05_03_03Rule010LinearPowerTimesLinearInArccotReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real ArctanDerivativeLaws.real
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
+variable [CharZero 𝕜]
+
+omit [CharZero 𝕜] in
+/-- 5.3.3 #19: rewriting as the same integral. -/
+theorem rubi05_03_03Rule021LinearPowerTimesPowerOfLinearInArctanOfXPowerUnevaluated_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi05_03_03Rule021LinearPowerTimesPowerOfLinearInArctanOfXPowerUnevaluated.conditions
+      rubi05_03_03Rule021LinearPowerTimesPowerOfLinearInArctanOfXPowerUnevaluated.body rubi05_03_03Rule021LinearPowerTimesPowerOfLinearInArctanOfXPowerUnevaluated.result
+      rubi05_03_03Rule021LinearPowerTimesPowerOfLinearInArctanOfXPowerUnevaluated.integrals := by
+  intro env _ t hF
+  simp [rubi05_03_03Rule021LinearPowerTimesPowerOfLinearInArctanOfXPowerUnevaluated, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "m" = m, env
+    "n" = n, env "p" = p at *
+  try simp only [K.pow_two, K.pow_neg_one] at *
+  tauto
+
+theorem rubi05_03_03Rule021LinearPowerTimesPowerOfLinearInArctanOfXPowerUnevaluated_holds_real : rubi05_03_03Rule021LinearPowerTimesPowerOfLinearInArctanOfXPowerUnevaluated.HoldsForAllExponents .real :=
+  rubi05_03_03Rule021LinearPowerTimesPowerOfLinearInArctanOfXPowerUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
+
+theorem rubi05_03_03Rule021LinearPowerTimesPowerOfLinearInArctanOfXPowerUnevaluated_holds_complex : rubi05_03_03Rule021LinearPowerTimesPowerOfLinearInArctanOfXPowerUnevaluated.HoldsForAllExponents .complex :=
+  rubi05_03_03Rule021LinearPowerTimesPowerOfLinearInArctanOfXPowerUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
+
+omit [CharZero 𝕜] in
+/-- 5.3.3 #20: rewriting as the same integral. -/
+theorem rubi05_03_03Rule022LinearPowerTimesPowerOfLinearInArccotOfXPowerUnevaluated_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi05_03_03Rule022LinearPowerTimesPowerOfLinearInArccotOfXPowerUnevaluated.conditions
+      rubi05_03_03Rule022LinearPowerTimesPowerOfLinearInArccotOfXPowerUnevaluated.body rubi05_03_03Rule022LinearPowerTimesPowerOfLinearInArccotOfXPowerUnevaluated.result
+      rubi05_03_03Rule022LinearPowerTimesPowerOfLinearInArccotOfXPowerUnevaluated.integrals := by
+  intro env _ t hF
+  simp [rubi05_03_03Rule022LinearPowerTimesPowerOfLinearInArccotOfXPowerUnevaluated, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "m" = m, env
+    "n" = n, env "p" = p at *
+  simp only [K.pow_neg_one] at *
+  tauto
+
+theorem rubi05_03_03Rule022LinearPowerTimesPowerOfLinearInArccotOfXPowerUnevaluated_holds_real : rubi05_03_03Rule022LinearPowerTimesPowerOfLinearInArccotOfXPowerUnevaluated.HoldsForAllExponents .real :=
+  rubi05_03_03Rule022LinearPowerTimesPowerOfLinearInArccotOfXPowerUnevaluated_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
+
+theorem rubi05_03_03Rule022LinearPowerTimesPowerOfLinearInArccotOfXPowerUnevaluated_holds_complex : rubi05_03_03Rule022LinearPowerTimesPowerOfLinearInArccotOfXPowerUnevaluated.HoldsForAllExponents .complex :=
+  rubi05_03_03Rule022LinearPowerTimesPowerOfLinearInArccotOfXPowerUnevaluated_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
+
+theorem rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (ac : ArctanDerivativeLaws I) :
+    ReductionHoldsForAllExponents I P "x" rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReduction.conditions rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReduction.body rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReduction.result rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReduction.integrals := by
+  refine L.reduction_holds (derivative% rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReduction) rfl (by decide) fun env hc x hF => ?_
+  simp only [rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReduction, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_zero,
+    IsEmpty.forall_iff, IsDifferentiableTerm] at hc hF ⊢
+  generalize env "d" = d, env "e" = e, env "q" = q, env "a" = a, env "b" = b, env "c" = c,
+      env "p" = p at *
+  obtain ⟨⟨k1, rfl⟩, Ho1, ⟨k2, rfl⟩, H1, H2, H3, H4, H5, H6⟩ := hc
+  obtain ⟨H7, H8, H9⟩ := hF
+  have hp1 := L.pow_eq_of_zpow_eq (v := d + e * x) (e := (k2 : 𝕜)) (r := (d + e
+      * x) ^ k2) k2 (L.pow.ne_zero _ _ H7)
+      (by ring) (rfl)
+  have hn1 : a + I.arctan (c * x)
+      * b ≠ 0 := fun h => (L.pow.ne_zero _ _ H9) (by linear_combination h)
+  have hp2 := L.pow_eq_of_zpow_eq (v := a + b * I.arctan (c * x)) (e := (k1 : 𝕜)) (r := (a + I.arctan (c
+      * x) * b) ^ k1) k1 (L.pow.ne_zero _ _ H9)
+      (by ring) (by
+      rw [show a + b * I.arctan (c * x) = (a + I.arctan (c * x) * b) by ring, ])
+  have hz1 : (d + e * x) ^ (k2 + 1) = (d + e * x) ^ k2 * (d + e
+      * x) := zpow_eq_of_exponent_shift (n := k2) (L.pow.ne_zero _ _ H7) 1 1 (by ring) (by simp only [zpow_ofNat,
+      pow_one])
+  have hp3 := L.pow_eq_of_zpow_eq (v := d + e * x) (e := (k2 : 𝕜) + 1) (r := (d + e * x) ^ k2 * (d + e
+      * x)) (k2 + 1) ((L.pow.ne_zero _ _ H7))
+      (by push_cast; ring) (hz1)
+  have hp4 := L.pow_eq_of_zpow_eq (v := d + e * x) (e := (k2 : 𝕜) + 1 + -1) (r := (d + e
+      * x) ^ k2) k2 ((L.pow.ne_zero _ _ H7))
+      (by ring) (rfl)
+  have hz2 : (a + I.arctan (c * x) * b) ^ (k1 - 1) = (a + I.arctan (c * x) * b) ^ k1
+      * (a + I.arctan (c * x)
+      * b)⁻¹ := zpow_eq_of_exponent_shift (n := k1) hn1 1 (-1) (by ring) (by simp only [zpow_neg, zpow_ofNat,
+      pow_one])
+  have hp5 := L.pow_eq_of_zpow_eq (v := a + b * I.arctan (c
+      * x)) (e := (k1 : 𝕜) + -1) (r := (a + I.arctan (c * x) * b) ^ k1 * (a + I.arctan (c * x)
+      * b)⁻¹) (k1 - 1) ((L.pow.ne_zero _ _ H9))
+      (by push_cast; ring) (by
+      rw [show a + b * I.arctan (c * x) = (a + I.arctan (c * x) * b) by ring, hz2])
+  have hp6 := L.pow_eq_of_zpow_eq (v := a + b * I.arctan (c * x)) (e := (k1 : 𝕜) + -1
+      * 1) (r := (a + I.arctan (c * x) * b) ^ k1 * (a + I.arctan (c * x)
+      * b)⁻¹) (k1 - 1) ((L.pow.ne_zero _ _ H9))
+      (by push_cast; ring) (by
+      rw [show a + b * I.arctan (c * x) = (a + I.arctan (c * x) * b) by ring, hz2])
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2, hp5.2, hp6.2]
+  have hn2 : c ^ 2 * x ^ 2 + 1 ≠ 0 := fun h => (ac.ne _ H8) (by linear_combination h)
+  have hn3 : 1 + c ^ 2 * x ^ 2 ≠ 0 := fun h => hn2 (by linear_combination h)
+  have hn4 : (k2 : 𝕜) + 1 ≠ 0 := fun h => (sub_ne_zero.2 H1) (by linear_combination h)
+  have hn5 : e * ((k2 : 𝕜) + 1) ≠ 0 := by
+    rw [show e * ((k2 : 𝕜) + 1) = e * ((k2 : 𝕜) + 1) by ring]
+    exact mul_ne_zero (H3) (hn4)
+  refine ⟨⟨⟨H8, hp6.1⟩, hp3.1, hn3⟩, ⟨⟨⟨⟨hp3.1, H8, hp2.1⟩, hn5⟩, hn5⟩,
+      fun _ => FunctionHasDerivativeAt.arctan ac H8 rfl⟩, ?_⟩
+  have hn6 : a + I.arctan (c * x) * b ≠ 0 := fun h => hn1 (by linear_combination h)
+  have hx1 : 1 + (c * x) ^ 2 ≠ 0 := (ac.ne _ H8)
+  have hn7 : (k2 : 𝕜) + 1 ≠ 0 := fun h => hn4 (by linear_combination h)
+  rw [show 1 + c ^ 2 * x ^ 2 = 1 + (c * x) ^ 2 by ring]
+  generalize I.arctan (c * x) = X1 at *
+  generalize (d + e * x) ^ k2 = X2 at *
+  generalize (a + X1 * b) ^ k1 = X3 at *
+  generalize eD1 : a + X1 * b = D1 at *
+  generalize eD2 : 1 + (c * x) ^ 2 = D2 at *
+  generalize eD3 : (k2 : 𝕜) + 1 = D3 at *
+  field_simp
+  subst eD1 eD2 eD3
+  ring
+
+theorem rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReduction_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReduction.heads rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReduction .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReduction.heads], fun E _ =>
+    rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
+
+/-- Off the branch cuts, over ℂ. -/
+theorem rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReduction.heads rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReduction .complex :=
+  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReduction.heads])
+    (fun _ _ => branchCutsAreThin_of_moves (by decide))
+    fun E _ => rubi05_03_03Rule011LinearPowerTimesPowerOfLinearInArctanReduction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (ArctanDerivativeLaws.complex_away_from_log_cut E)
+
+theorem rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (ac : ArctanDerivativeLaws I) :
+    ReductionHoldsForAllExponents I P "x" rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReduction.conditions rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReduction.body rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReduction.result rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReduction.integrals := by
+  refine L.reduction_holds (derivative% rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReduction) rfl (by decide) fun env hc x hF => ?_
+  simp only [rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReduction, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_zero,
+    IsEmpty.forall_iff, IsDifferentiableTerm] at hc hF ⊢
+  generalize env "d" = d, env "e" = e, env "q" = q, env "a" = a, env "b" = b, env "c" = c,
+      env "p" = p at *
+  obtain ⟨⟨k1, rfl⟩, Ho1, ⟨k2, rfl⟩, H1, H2, H3, H4, H5, H6⟩ := hc
+  obtain ⟨H7, ⟨H8, H9⟩, H10⟩ := hF
+  have hp1 := L.pow_eq_of_zpow_eq (v := d + e * x) (e := (k2 : 𝕜)) (r := (d + e
+      * x) ^ k2) k2 (L.pow.ne_zero _ _ H7)
+      (by ring) (rfl)
+  have hn1 : a + I.arctan (c * x)⁻¹
+      * b ≠ 0 := fun h => (L.pow.ne_zero _ _ H10) (by linear_combination h)
+  have hp2 := L.pow_eq_of_zpow_eq (v := a + b * I.arctan (c * x)⁻¹) (e := (k1 : 𝕜)) (r := (a + I.arctan (c
+      * x)⁻¹ * b) ^ k1) k1 (L.pow.ne_zero _ _ H10)
+      (by ring) (by
+      rw [show a + b * I.arctan (c * x)⁻¹ = (a + I.arctan (c * x)⁻¹ * b) by ring, ])
+  have hz1 : (d + e * x) ^ (k2 + 1) = (d + e * x) ^ k2 * (d + e
+      * x) := zpow_eq_of_exponent_shift (n := k2) (L.pow.ne_zero _ _ H7) 1 1 (by ring) (by simp only [zpow_ofNat,
+      pow_one])
+  have hp3 := L.pow_eq_of_zpow_eq (v := d + e * x) (e := (k2 : 𝕜) + 1) (r := (d + e * x) ^ k2 * (d + e
+      * x)) (k2 + 1) ((L.pow.ne_zero _ _ H7))
+      (by push_cast; ring) (hz1)
+  have hp4 := L.pow_eq_of_zpow_eq (v := d + e * x) (e := (k2 : 𝕜) + 1 + -1) (r := (d + e
+      * x) ^ k2) k2 ((L.pow.ne_zero _ _ H7))
+      (by ring) (rfl)
+  have hz2 : (a + I.arctan (c * x)⁻¹ * b) ^ (k1 - 1) = (a + I.arctan (c * x)⁻¹ * b) ^ k1
+      * (a + I.arctan (c * x)⁻¹
+      * b)⁻¹ := zpow_eq_of_exponent_shift (n := k1) hn1 1 (-1) (by ring) (by simp only [zpow_neg, zpow_ofNat,
+      pow_one])
+  have hp5 := L.pow_eq_of_zpow_eq (v := a + b * I.arctan (c
+      * x)⁻¹) (e := (k1 : 𝕜) + -1) (r := (a + I.arctan (c * x)⁻¹ * b) ^ k1 * (a + I.arctan (c
+      * x)⁻¹ * b)⁻¹) (k1 - 1) ((L.pow.ne_zero _ _ H10))
+      (by push_cast; ring) (by
+      rw [show a + b * I.arctan (c * x)⁻¹ = (a + I.arctan (c * x)⁻¹ * b) by ring, hz2])
+  have hp6 := L.pow_eq_of_zpow_eq (v := a + b * I.arctan (c * x)⁻¹) (e := (k1 : 𝕜) + -1
+      * 1) (r := (a + I.arctan (c * x)⁻¹ * b) ^ k1 * (a + I.arctan (c * x)⁻¹
+      * b)⁻¹) (k1 - 1) ((L.pow.ne_zero _ _ H10))
+      (by push_cast; ring) (by
+      rw [show a + b * I.arctan (c * x)⁻¹ = (a + I.arctan (c * x)⁻¹ * b) by ring, hz2])
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2, hp5.2, hp6.2]
+  have hn3 : x ≠ 0 := fun h => H8 (by linear_combination c * h)
+  have hn2 : c ^ 2 * x ^ 2 + 1 ≠ 0 := fun h => (ac.ne _ H9) (by
+    rw [show 1 + (c * x)⁻¹ ^ 2 = (c ^ 2 * x ^ 2 + 1) * (1 / (c ^ 2 * x ^ 2)) by (field_simp), h,
+        zero_mul])
+  have hn4 : 1 + c ^ 2 * x ^ 2 ≠ 0 := fun h => hn2 (by linear_combination h)
+  have hn5 : (k2 : 𝕜) + 1 ≠ 0 := fun h => (sub_ne_zero.2 H1) (by linear_combination h)
+  have hn6 : e * ((k2 : 𝕜) + 1) ≠ 0 := by
+    rw [show e * ((k2 : 𝕜) + 1) = e * ((k2 : 𝕜) + 1) by ring]
+    exact mul_ne_zero (H3) (hn5)
+  refine ⟨⟨⟨⟨H8, H9⟩, hp6.1⟩, hp3.1, hn4⟩, ⟨⟨⟨⟨hp3.1, ⟨H8, H9⟩, hp2.1⟩, hn6⟩, hn6⟩,
+      fun _ => FunctionHasDerivativeAt.arctan ac H9 rfl⟩, ?_⟩
+  have hn7 : a + I.arctan (c * x)⁻¹ * b ≠ 0 := fun h => hn1 (by linear_combination h)
+  have hx1 : 1 + (c * x)⁻¹ ^ 2 ≠ 0 := (ac.ne _ H9)
+  have hn8 : (k2 : 𝕜) + 1 ≠ 0 := fun h => hn5 (by linear_combination h)
+  generalize I.arctan (c * x)⁻¹ = X1 at *
+  generalize (d + e * x) ^ k2 = X2 at *
+  generalize (a + X1 * b) ^ k1 = X3 at *
+  generalize eD1 : a + X1 * b = D1 at *
+  generalize eD2 : 1 + (c * x)⁻¹ ^ 2 = D2 at *
+  generalize eD3 : (k2 : 𝕜) + 1 = D3 at *
+  generalize eD4 : 1 + c ^ 2 * x ^ 2 = D4 at *
+  field_simp
+  subst eD1 eD2 eD3 eD4
+  field_simp
+  ring
+
+theorem rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReduction_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReduction.heads rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReduction .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReduction.heads], fun E _ =>
+    rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
+
+/-- Off the branch cuts, over ℂ. -/
+theorem rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReduction.heads rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReduction .complex :=
+  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReduction.heads])
+    (fun _ _ => branchCutsAreThin_of_moves (by decide))
+    fun E _ => rubi05_03_03Rule012LinearPowerTimesPowerOfLinearInArccotReduction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (ArctanDerivativeLaws.complex_away_from_log_cut E)
+
+theorem rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (ac : ArctanDerivativeLaws I) :
+    ReductionHoldsForAllExponents I P "x" rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReduction.conditions rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReduction.body rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReduction.result rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReduction.integrals := by
+  refine L.reduction_holds (derivative% rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReduction) rfl (by decide) fun env hc x hF => ?_
+  simp only [rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReduction, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_false, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, IsDifferentiableTerm] at hc hF ⊢
+  generalize env "d" = d, env "e" = e, env "m" = m, env "a" = a, env "b" = b, env "c" = c,
+      env "n" = n at *
+  obtain ⟨H1, H2, H3, H4, H5, H6, H7⟩ := hc
+  obtain ⟨H8, H9, H10⟩ := hF
+  have hp1 := L.shift (v := d + e * x) (e := m + 1) (r := P.pow (d + e * x) m * (d + e
+      * x)) 1 1 H8 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := d + e * x) (e := m + 1 + -1) (r := P.pow (d + e * x) m) 1 0 H8 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp3 := L.shift (v := x) (e := n + -1) (r := P.pow x n * x⁻¹) 1 (-1) H9 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp4 := L.shift (v := x) (e := n + -1 * 1) (r := P.pow x n * x⁻¹) 1 (-1) H9 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp5 := L.shift (v := x) (e := 2 * n) (r := P.pow x n ^ 2) 2 0 H9 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, mul_one])
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2, hp5.2]
+  have hn1 : P.pow x n ^ 2 * c ^ 2 + 1 ≠ 0 := fun h => (ac.ne _ H10) (by linear_combination h)
+  have hn2 : 1 + c ^ 2 * P.pow x n ^ 2 ≠ 0 := fun h => hn1 (by linear_combination h)
+  have hn3 : m + 1 ≠ 0 := fun h => (sub_ne_zero.2 H1) (by linear_combination h)
+  have hn4 : e * (m + 1) ≠ 0 := by
+    rw [show e * (m + 1) = e * (m + 1) by ring]
+    exact mul_ne_zero (H3) (hn3)
+  refine ⟨⟨⟨hp4.1, hp1.1⟩, hp5.1, hn2⟩, ⟨⟨⟨⟨hp1.1, H9, H10⟩, hn4⟩, hn4⟩,
+      fun _ => FunctionHasDerivativeAt.arctan ac H10 rfl⟩, ?_⟩
+  have hx1 : x ≠ 0 := (L.pow.ne_zero _ _ H9)
+  have hx2 : 1 + (c * P.pow x n) ^ 2 ≠ 0 := (ac.ne _ H10)
+  have hn5 : m + 1 ≠ 0 := fun h => hn3 (by linear_combination h)
+  rw [show 1 + c ^ 2 * P.pow x n ^ 2 = 1 + (c * P.pow x n) ^ 2 by ring]
+  generalize P.pow (d + e * x) m = X1 at *
+  generalize P.pow x n = X2 at *
+  generalize I.arctan (c * X2) = X3 at *
+  generalize eD1 : 1 + (c * X2) ^ 2 = D1 at *
+  generalize eD2 : m + 1 = D2 at *
+  field_simp
+  subst eD1 eD2
+  ring
+
+theorem rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReduction_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReduction.heads rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReduction .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReduction.heads], fun E _ =>
+    rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
+
+/-- Off the branch cuts, over ℂ. -/
+theorem rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReduction.heads rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReduction .complex :=
+  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReduction.heads])
+    (fun _ _ => branchCutsAreThin_of_moves (by decide))
+    fun E _ => rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReduction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (ArctanDerivativeLaws.complex_away_from_log_cut E)
+
+theorem rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReductionListCopy_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (ac : ArctanDerivativeLaws I) :
+    ReductionHoldsForAllExponents I P "x" rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReductionListCopy.conditions rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReductionListCopy.body
+        rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReductionListCopy.result rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReductionListCopy.integrals := by
+  refine L.reduction_holds (derivative% rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReductionListCopy) rfl (by decide) fun env hc x hF => ?_
+  simp only [rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReductionListCopy, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed,
+    String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self,
+    ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.and_true, Bool.false_eq_true,
+    false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
+    Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff,
+    IsDifferentiableTerm] at hc hF ⊢
+  generalize env "d" = d, env "e" = e, env "m" = m, env "a" = a, env "b" = b, env "c" = c,
+      env "n" = n at *
+  obtain ⟨H1, H2, H3, H4, H5, H6, H7⟩ := hc
+  obtain ⟨H8, H9, H10⟩ := hF
+  have hp1 := L.shift (v := d + e * x) (e := m + 1) (r := P.pow (d + e * x) m * (d + e
+      * x)) 1 1 H8 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := d + e * x) (e := m + 1 + -1) (r := P.pow (d + e * x) m) 1 0 H8 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp3 := L.shift (v := x) (e := n + -1) (r := P.pow x n * x⁻¹) 1 (-1) H9 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp4 := L.shift (v := x) (e := n + -1 * 1) (r := P.pow x n * x⁻¹) 1 (-1) H9 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp5 := L.shift (v := x) (e := 2 * n) (r := P.pow x n ^ 2) 2 0 H9 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, mul_one])
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2, hp5.2]
+  have hn1 : P.pow x n ^ 2 * c ^ 2 + 1 ≠ 0 := fun h => (ac.ne _ H10) (by linear_combination h)
+  have hn2 : 1 + c ^ 2 * P.pow x n ^ 2 ≠ 0 := fun h => hn1 (by linear_combination h)
+  have hn3 : m + 1 ≠ 0 := fun h => (sub_ne_zero.2 H1) (by linear_combination h)
+  have hn4 : e * (m + 1) ≠ 0 := by
+    rw [show e * (m + 1) = e * (m + 1) by ring]
+    exact mul_ne_zero (H3) (hn3)
+  refine ⟨⟨⟨hp4.1, hp1.1⟩, hp5.1, hn2⟩, ⟨⟨⟨⟨hp1.1, H9, H10⟩, hn4⟩, hn4⟩,
+      fun _ => FunctionHasDerivativeAt.arctan ac H10 rfl⟩, ?_⟩
+  have hx1 : x ≠ 0 := (L.pow.ne_zero _ _ H9)
+  have hx2 : 1 + (c * P.pow x n) ^ 2 ≠ 0 := (ac.ne _ H10)
+  have hn5 : m + 1 ≠ 0 := fun h => hn3 (by linear_combination h)
+  rw [show 1 + c ^ 2 * P.pow x n ^ 2 = 1 + (c * P.pow x n) ^ 2 by ring]
+  generalize P.pow (d + e * x) m = X1 at *
+  generalize P.pow x n = X2 at *
+  generalize I.arctan (c * X2) = X3 at *
+  generalize eD1 : 1 + (c * X2) ^ 2 = D1 at *
+  generalize eD2 : m + 1 = D2 at *
+  field_simp
+  subst eD1 eD2
+  ring
+
+theorem rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReductionListCopy_holds_real :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReductionListCopy.heads rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReductionListCopy .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReductionListCopy.heads], fun E _ =>
+    rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReductionListCopy_holds_of_laws (InterpretationLaws.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
+
+/-- Off the branch cuts, over ℂ. -/
+theorem rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReductionListCopy_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReductionListCopy.heads rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReductionListCopy .complex :=
+  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReductionListCopy.heads])
+    (fun _ _ => branchCutsAreThin_of_moves (by decide))
+    fun E _ => rubi05_03_03Rule017LinearPowerTimesLinearInArctanOfXPowerReductionListCopy_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (ArctanDerivativeLaws.complex_away_from_log_cut E)
+
+theorem rubi05_03_03Rule018LinearPowerTimesLinearInArccotOfXPowerReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (ac : ArctanDerivativeLaws I) :
+    ReductionHoldsForAllExponents I P "x" rubi05_03_03Rule018LinearPowerTimesLinearInArccotOfXPowerReduction.conditions rubi05_03_03Rule018LinearPowerTimesLinearInArccotOfXPowerReduction.body rubi05_03_03Rule018LinearPowerTimesLinearInArccotOfXPowerReduction.result rubi05_03_03Rule018LinearPowerTimesLinearInArccotOfXPowerReduction.integrals := by
+  refine L.reduction_holds (derivative% rubi05_03_03Rule018LinearPowerTimesLinearInArccotOfXPowerReduction) rfl (by decide) fun env hc x hF => ?_
+  simp only [rubi05_03_03Rule018LinearPowerTimesLinearInArccotOfXPowerReduction, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_false, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, IsDifferentiableTerm] at hc hF ⊢
+  generalize env "d" = d, env "e" = e, env "m" = m, env "a" = a, env "b" = b, env "c" = c,
+      env "n" = n at *
+  obtain ⟨H1, H2, H3, H4, H5, H6, H7⟩ := hc
+  obtain ⟨H8, ⟨H9, H10⟩, H11⟩ := hF
+  have hp1 := L.shift (v := d + e * x) (e := m + 1) (r := P.pow (d + e * x) m * (d + e
+      * x)) 1 1 H8 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := d + e * x) (e := m + 1 + -1) (r := P.pow (d + e * x) m) 1 0 H8 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp3 := L.shift (v := x) (e := n + -1) (r := P.pow x n * x⁻¹) 1 (-1) H9 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp4 := L.shift (v := x) (e := n + -1 * 1) (r := P.pow x n * x⁻¹) 1 (-1) H9 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp5 := L.shift (v := x) (e := 2 * n) (r := P.pow x n ^ 2) 2 0 H9 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, mul_one])
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2, hp5.2]
+  have hx1 : P.pow x n ≠ 0 := (L.pow_ne H9)
+  have hn1 : P.pow x n ^ 2 * c ^ 2 + 1 ≠ 0 := fun h => (ac.ne _ H11) (by
+    rw [show 1 + (c * P.pow x n)⁻¹ ^ 2 = (P.pow x n ^ 2 * c ^ 2 + 1) * (1 / (P.pow x n ^ 2
+        * c ^ 2)) by (generalize P.pow x n = X2 at *; field_simp), h, zero_mul])
+  have hn2 : 1 + c ^ 2 * P.pow x n ^ 2 ≠ 0 := fun h => hn1 (by linear_combination h)
+  have hn3 : m + 1 ≠ 0 := fun h => (sub_ne_zero.2 H1) (by linear_combination h)
+  have hn4 : e * (m + 1) ≠ 0 := by
+    rw [show e * (m + 1) = e * (m + 1) by ring]
+    exact mul_ne_zero (H3) (hn3)
+  refine ⟨⟨⟨hp4.1, hp1.1⟩, hp5.1, hn2⟩, ⟨⟨⟨⟨hp1.1, ⟨H9, H10⟩, H11⟩, hn4⟩, hn4⟩,
+      fun _ => FunctionHasDerivativeAt.arctan ac H11 rfl⟩, ?_⟩
+  have hx2 : x ≠ 0 := (L.pow.ne_zero _ _ H9)
+  have hx3 : 1 + (c * P.pow x n)⁻¹ ^ 2 ≠ 0 := (ac.ne _ H11)
+  have hn5 : m + 1 ≠ 0 := fun h => hn3 (by linear_combination h)
+  generalize P.pow (d + e * x) m = X1 at *
+  generalize P.pow x n = X2 at *
+  generalize I.arctan (c * X2)⁻¹ = X3 at *
+  generalize eD1 : 1 + (c * X2)⁻¹ ^ 2 = D1 at *
+  generalize eD2 : m + 1 = D2 at *
+  generalize eD3 : 1 + c ^ 2 * X2 ^ 2 = D3 at *
+  field_simp
+  subst eD1 eD2 eD3
+  field_simp
+  ring
+
+theorem rubi05_03_03Rule018LinearPowerTimesLinearInArccotOfXPowerReduction_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule018LinearPowerTimesLinearInArccotOfXPowerReduction.heads rubi05_03_03Rule018LinearPowerTimesLinearInArccotOfXPowerReduction .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi05_03_03Rule018LinearPowerTimesLinearInArccotOfXPowerReduction.heads], fun E _ =>
+    rubi05_03_03Rule018LinearPowerTimesLinearInArccotOfXPowerReduction_holds_of_laws (InterpretationLaws.realWithHeads E) (ArctanDerivativeLaws.real_with_heads E)⟩
+
+/-- Off the branch cuts, over ℂ. -/
+theorem rubi05_03_03Rule018LinearPowerTimesLinearInArccotOfXPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule018LinearPowerTimesLinearInArccotOfXPowerReduction.heads rubi05_03_03Rule018LinearPowerTimesLinearInArccotOfXPowerReduction .complex :=
+  holdsForAllExponentsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi05_03_03Rule018LinearPowerTimesLinearInArccotOfXPowerReduction.heads])
+    (fun _ _ => branchCutsAreThin_of_moves (by decide))
+    fun E _ => rubi05_03_03Rule018LinearPowerTimesLinearInArccotOfXPowerReduction_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (ArctanDerivativeLaws.complex_away_from_log_cut E)
+
+end
+
+end OSR.Rubi
+
+/-! ## Rules proved by a record with the same or weaker conditions -/
+

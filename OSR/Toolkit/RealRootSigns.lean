@@ -27,19 +27,19 @@ theorem sqrt_abs_ratio {a r v : ℝ} (hv : 0 < v) (h : a * r = v) :
   have h4 := right_ne_zero_of_mul h2
   exact ⟨by field_simp, h4⟩
 
-theorem arg_pos_of_sqrt_ne {v : ℝ} (h : √v ≠ 0) : 0 < v := Real.sqrt_ne_zero'.1 h
+theorem pos_of_real_sqrt_ne_zero {v : ℝ} (h : √v ≠ 0) : 0 < v := Real.sqrt_ne_zero'.1 h
 
-theorem real_root_two (u : ℝ) : Interp.real.root u 2 = √u := by
-  simp [Interp.real]
+theorem real_root_two (u : ℝ) : FieldInterpretation.real.root u 2 = √u := by
+  simp [FieldInterpretation.real]
 
-theorem real_rootDefined_two (u : ℝ) : Interp.real.rootDefined u 2 ↔ 0 ≤ u := by
-  simp [Interp.real, intValue_real_two]
+theorem real_root_defined_two (u : ℝ) : FieldInterpretation.real.rootDefined u 2 ↔ 0 ≤ u := by
+  simp [FieldInterpretation.real, intValue_real_two]
 
-theorem real_abs (u : ℝ) : Interp.real.fn .abs u = |u| := rfl
+theorem real_interpretation_abs_eq (u : ℝ) : FieldInterpretation.real.fn .abs u = |u| := rfl
 
-theorem real_abs_defined (u : ℝ) : Interp.real.fnDefined .abs u ↔ True := Iff.rfl
+theorem real_abs_defined (u : ℝ) : FieldInterpretation.real.fnDefined .abs u ↔ True := Iff.rfl
 
-theorem real_lt (u v : ℝ) : Interp.real.lt u v ↔ u < v := Iff.rfl
+theorem real_lt (u v : ℝ) : FieldInterpretation.real.lt u v ↔ u < v := Iff.rfl
 
 /-- `√(r v) / √v = √r`. -/
 theorem sqrt_mul_ratio {r v : ℝ} (hr : 0 < r) (hv : 0 < v) :
@@ -55,7 +55,7 @@ theorem linear_pos_of_near {a b t : ℝ} (h : a ≠ 0 ∨ b ≠ 0) (hn : ∀ᶠ 
     have := hn.self_of_nhds
     simp only [zero_mul, add_zero, ne_eq, not_true_eq_false, or_false] at h this ⊢
     exact lt_of_le_of_ne this (Ne.symm h)
-  · have := RealRule.above (r := -a) hb (hn.mono fun w hw => by linarith)
+  · have := RealRule.lt_const_mul_of_eventually_le (r := -a) hb (hn.mono fun w hw => by linarith)
     linarith
 
 theorem mul_inv_pos_of_mul_pos {u v : ℝ} (h : 0 < u * v) : 0 < u * v⁻¹ := by
@@ -89,10 +89,10 @@ theorem rpow_mul_pos_left {e x m : ℝ} (he : 0 < e)
     (0 < x ∨ x ≠ 0 ∧ ∃ k : ℤ, m = k) ∧ (e * x) ^ m = e ^ m * x ^ m ∧ x ^ m ≠ 0 := by
   have h1 : 0 < x ∨ x ≠ 0 ∧ ∃ k : ℤ, m = k :=
     h.imp (fun h => (pos_iff_pos_of_mul_pos h).1 he) fun h => ⟨right_ne_zero_of_mul h.1, h.2⟩
-  exact ⟨h1, (RealRule.mul_rpow (.inl he) h1).2, PowerAlg.real.ne_zero _ _ h1⟩
+  exact ⟨h1, (RealRule.mul_rpow (.inl he) h1).2, PowerAlgebraLaws.real.ne_zero _ _ h1⟩
 
 /-- `√(1 - q x) √(1 + q x) = √(a + b x²) / √a`, where `q = √(-b / a)`. -/
-theorem sqrt_factor {a b q x : ℝ} (ha : 0 < a) (hq : q * q = -1 * b * a⁻¹)
+theorem sqrt_mul_conjugate_linear_factors {a b q x : ℝ} (ha : 0 < a) (hq : q * q = -1 * b * a⁻¹)
     (h : 0 < a + b * x ^ 2) :
     0 < 1 + -1 * q * x ∧ 0 < 1 + q * x ∧
       √a * (√(1 + -1 * q * x) * √(1 + q * x)) = √(a + b * x ^ 2) := by
@@ -140,12 +140,12 @@ theorem rpow_monomial {a x n p : ℝ} (hp : ¬ ∃ k : ℤ, p = k)
   rw [← abs_of_pos h1, abs_mul, e, Real.mul_rpow (abs_nonneg _) (Real.rpow_nonneg hx0.le _),
     Real.rpow_mul hx0.le]
 
-theorem sqrt_withExt (E : Ext ℝ) (u : ℝ) :
-    (Interp.real.withExt E).root u 2 = √u := rfl
+theorem root_two_eq_sqrt_withHeadInterpretation (E : HeadInterpretation ℝ) (u : ℝ) :
+    (FieldInterpretation.real.withHeadInterpretation E).root u 2 = √u := rfl
 
-theorem rootDefined_withExt (E : Ext ℝ) (u : ℝ) :
-    (Interp.real.withExt E).rootDefined u 2 ↔ 0 ≤ u := by
-  simp [Interp.withExt, Interp.real, intValue_real_two]
+theorem root_two_defined_iff_nonneg_withHeadInterpretation (E : HeadInterpretation ℝ) (u : ℝ) :
+    (FieldInterpretation.real.withHeadInterpretation E).rootDefined u 2 ↔ 0 ≤ u := by
+  simp [FieldInterpretation.withHeadInterpretation, FieldInterpretation.real, intValue_real_two]
 
 theorem three_halves_ne_int : ¬ ∃ k : ℤ, (3 : ℝ) * 2⁻¹ = k := by
   rintro ⟨k, h⟩
@@ -154,7 +154,7 @@ theorem three_halves_ne_int : ¬ ∃ k : ℤ, (3 : ℝ) * 2⁻¹ = k := by
   omega
 
 /-- `∫ √(b x² + c x⁴) dx = (b x² + c x⁴) ^ (3/2) / (3 c x³)`, where the radicand is positive. -/
-theorem hasDerivAt_three_halves {b c t : ℝ} (hc : c ≠ 0) (ht : t ≠ 0)
+theorem hasDerivAt_even_quartic_three_halves_power_primitive {b c t : ℝ} (hc : c ≠ 0) (ht : t ≠ 0)
     (h : 0 < b * t ^ 2 + c * t ^ 4) :
     HasDerivAt (fun x => (b * x ^ 2 + c * x ^ 4) ^ ((3 : ℝ) * 2⁻¹) * (3 * c * x ^ 3)⁻¹)
       √(b * t ^ 2 + c * t ^ 4) t := by

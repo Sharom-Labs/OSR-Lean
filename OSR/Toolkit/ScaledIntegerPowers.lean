@@ -16,7 +16,7 @@ namespace OSR.Toolkit
 
 open OSR OSR.Calculus OSR.FractionalPower
 
-theorem scaled_integer_power {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I} (L : Laws I P)
+theorem mul_pow_shift_integer_exponent {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
     {b G φ p v : 𝕜} {N M : ℤ} (φ0 : φ ≠ 0) (h : P.powDefined (b * P.pow G N) p) (hz : P.powDefined (G * φ⁻¹) (N * p)) :
     P.powDefined (b * P.pow φ N) M ∧ P.powDefined (b * P.pow G N) (p + -1 * M) ∧
       P.powDefined (G * φ⁻¹) (N * (p + -1 * M)) ∧
@@ -45,7 +45,7 @@ theorem scaled_integer_power {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : I
   have m2 := zpow_ne_zero M n2
   field_simp
 
-theorem abs_zpow_rpow {G φ p : ℝ} (N : ℤ) (φ0 : φ ≠ 0) :
+theorem abs_zpow_rpow_eq_mul_rescaled {G φ p : ℝ} (N : ℤ) (φ0 : φ ≠ 0) :
     |G ^ N| ^ p = |φ| ^ (N * p) * |G * φ⁻¹| ^ (N * p) := by
   rw [abs_zpow, ← Real.rpow_intCast, ← Real.rpow_mul (abs_nonneg _), ← abs_mul_rpow, mul_comm φ, inv_mul_cancel_right₀ φ0]
 

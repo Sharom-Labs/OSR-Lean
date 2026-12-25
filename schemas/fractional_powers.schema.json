@@ -78,8 +78,8 @@
         },
         {
           "if": {"required": ["semantics"]},
-          "then": {"properties": {"statement": {"pattern": "\\bCRule\\.HoldsFX\\b"}}},
-          "else": {"properties": {"statement": {"pattern": "\\bCRule\\.HoldsF\\b"}}}
+          "then": {"properties": {"statement": {"pattern": "\\bCRule\\.HoldsForAllExponentsWithHeads\\b"}}},
+          "else": {"properties": {"statement": {"pattern": "\\bCRule\\.HoldsForAllExponents\\b"}}}
         }
       ]
     }

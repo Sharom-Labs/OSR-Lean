@@ -1,11 +1,11 @@
 module
 
-public import OSR.Rubi.C5.S5_3_6.Stated
-public import OSR.Rubi.C5.S5_3_7.Stated
-public import OSR.Rubi.C7.S7_3_6.Proofs1
-public import OSR.Rubi.C7.S7_3_7.Stated
+public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules007To078
+public import OSR.Rubi.Chapter05.Section05_03_07.StatedRules001To064
+public import OSR.Rubi.Chapter07.Section07_03_06.ProofsRules005To026OfExpOfArctanhByRewriting
+public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules001To050
 public import OSRTest.Witnesses.Applies
-import OSR.Rubi.C5.S5_3_6.Proofs1
+import OSR.Rubi.Chapter05.Section05_03_06.ProofsRules007To013OfExpOfArctan
 import OSR.Toolkit.IntegerLiterals
 import OSRTest.Witnesses.SampleValues
 
@@ -19,13 +19,13 @@ namespace OSR.Toolkit
 section
 open OSR OSR.Calculus Filter Topology
 
-theorem realSamples (r : CRule) (hr : r=Rubi.S5_3_6.rule78 ∨ r=Rubi.S5_3_7.rule12 ∨ r=Rubi.S7_3_6.rule88 ∨ r=Rubi.S7_3_7.rule12) :
-    lp54AngleDomains_Active .real r := by
+theorem arccot_and_arccoth_exp_and_power_rules_apply (r : CalculusRule) (hr : r=Rubi.rubi05_03_06Rule078FunctionTimesExpOfArccotOfOneOverLinearRewriting ∨ r=Rubi.rubi05_03_07Rule012FunctionTimesPowerOfArccotOfOneOverBinomialRewriting ∨ r=Rubi.rubi07_03_06Rule088FunctionTimesExpOfArccothOfOneOverLinearRewriting ∨ r=Rubi.rubi07_03_07Rule012FunctionTimesPowerOfArccothOfOneOverBinomialRewriting) :
+    RuleAppliesAtOneWithNonzeroIntegrand .real r := by
   have neg : intValue? (-1:ℝ)=some (-1) := by simpa using intValue_real_intCast (-1)
   have zero : intValue? (0:ℝ)=some 0 := by simpa using intValue_real_intCast 0
-  rcases hr with h|h|h|h <;> subst r <;> refine ⟨lp54AngleDomains_sample, ?_, ?_, ?_⟩ <;>
-    first | (filter_upwards with z; norm_num [Rubi.S5_3_6.rule78,Rubi.S5_3_7.rule12,Rubi.S7_3_6.rule88,Rubi.S7_3_7.rule12,Defined,eval,lp54AngleDomains_sample,Interp.real,neg,zero])
-          | norm_num [Rubi.S5_3_6.rule78,Rubi.S5_3_7.rule12,Rubi.S7_3_6.rule88,Rubi.S7_3_7.rule12,Defined,eval,lp54AngleDomains_sample,Interp.real,neg,zero]
+  rcases hr with h|h|h|h <;> subst r <;> refine ⟨sampleWithCEqTwoAndAEqUEqOne, ?_, ?_, ?_⟩ <;>
+    first | (filter_upwards with z; norm_num [Rubi.rubi05_03_06Rule078FunctionTimesExpOfArccotOfOneOverLinearRewriting,Rubi.rubi05_03_07Rule012FunctionTimesPowerOfArccotOfOneOverBinomialRewriting,Rubi.rubi07_03_06Rule088FunctionTimesExpOfArccothOfOneOverLinearRewriting,Rubi.rubi07_03_07Rule012FunctionTimesPowerOfArccothOfOneOverBinomialRewriting,Defined,eval,sampleWithCEqTwoAndAEqUEqOne,FieldInterpretation.real,neg,zero])
+          | norm_num [Rubi.rubi05_03_06Rule078FunctionTimesExpOfArccotOfOneOverLinearRewriting,Rubi.rubi05_03_07Rule012FunctionTimesPowerOfArccotOfOneOverBinomialRewriting,Rubi.rubi07_03_06Rule088FunctionTimesExpOfArccothOfOneOverLinearRewriting,Rubi.rubi07_03_07Rule012FunctionTimesPowerOfArccothOfOneOverBinomialRewriting,Defined,eval,sampleWithCEqTwoAndAEqUEqOne,FieldInterpretation.real,neg,zero]
 
 end
 
@@ -37,16 +37,16 @@ local syntax "projectNum" simpArgs (location)? : tactic
 macro_rules
   | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
 
-theorem sampleActive (r : CRule)
-    (hr : r=Rubi.S5_3_6.rule32 ∨ r=Rubi.S7_3_6.rule9_nondegenerate ∨ r=Rubi.S7_3_6.rule36) : lp55AngleWitnesses_Active .real r := by
-  have two : intValue? (2:ℝ)=some 2 := by simpa using (intValue?_eq (2:ℝ) 2).2 (by norm_num)
-  have one : intValue? (1:ℝ)=some 1 := (intValue?_eq ..).2 (by norm_num)
-  have neg : intValue? (-1:ℝ)=some (-1) := (intValue?_eq ..).2 (by norm_num)
-  refine ⟨Rubi.S5_3_6.setting 1,?_,?_,?_⟩
-  · rcases hr with h|h|h <;> subst r <;> projectNum [Rubi.S5_3_6.rule32,Rubi.S7_3_6.rule9_nondegenerate,Rubi.S7_3_6.rule9,Rubi.S7_3_6.rule36,Rubi.S5_3_6.setting,Defined,Cond.Holds,eval,Interp.real,two,one]
+theorem exp_arctan_and_arctanh_rules_apply (r : CalculusRule)
+    (hr : r=Rubi.rubi05_03_06Rule032FunctionTimesBinomialPowerTimesExpOfArctanRewriting ∨ r=Rubi.rubi07_03_06Rule009FunctionTimesBinomialPowerTimesExpOfArctanhRewritingNondegenerate ∨ r=Rubi.rubi07_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanhRewriting) : RuleAppliesAtOneWithNonzeroIntegrand .real r := by
+  have two : intValue? (2:ℝ)=some 2 := by simpa using (intValue?_eq_some_iff (2:ℝ) 2).2 (by norm_num)
+  have one : intValue? (1:ℝ)=some 1 := (intValue?_eq_some_iff ..).2 (by norm_num)
+  have neg : intValue? (-1:ℝ)=some (-1) := (intValue?_eq_some_iff ..).2 (by norm_num)
+  refine ⟨Rubi.Section05_03_06.sampleWithGivenD 1,?_,?_,?_⟩
+  · rcases hr with h|h|h <;> subst r <;> projectNum [Rubi.rubi05_03_06Rule032FunctionTimesBinomialPowerTimesExpOfArctanRewriting,Rubi.rubi07_03_06Rule009FunctionTimesBinomialPowerTimesExpOfArctanhRewritingNondegenerate,Rubi.rubi07_03_06Rule009FunctionTimesBinomialPowerTimesExpOfArctanhRewriting,Rubi.rubi07_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanhRewriting,Rubi.Section05_03_06.sampleWithGivenD,Defined,Condition.Holds,eval,FieldInterpretation.real,two,one]
   · filter_upwards [eventually_ne_nhds (one_ne_zero : (1:ℝ)≠0)] with v hv
-    rcases hr with h|h|h <;> subst r <;> projectNum [Rubi.S5_3_6.rule32,Rubi.S7_3_6.rule9_nondegenerate,Rubi.S7_3_6.rule9,Rubi.S7_3_6.rule36,Rubi.S5_3_6.setting,Defined,eval,Interp.real,neg,two,one,hv]
-  · rcases hr with h|h|h <;> subst r <;> projectNum [Rubi.S5_3_6.rule32,Rubi.S7_3_6.rule9_nondegenerate,Rubi.S7_3_6.rule9,Rubi.S7_3_6.rule36,Rubi.S5_3_6.setting,Defined,eval,Interp.real,neg,two,one]
+    rcases hr with h|h|h <;> subst r <;> projectNum [Rubi.rubi05_03_06Rule032FunctionTimesBinomialPowerTimesExpOfArctanRewriting,Rubi.rubi07_03_06Rule009FunctionTimesBinomialPowerTimesExpOfArctanhRewritingNondegenerate,Rubi.rubi07_03_06Rule009FunctionTimesBinomialPowerTimesExpOfArctanhRewriting,Rubi.rubi07_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanhRewriting,Rubi.Section05_03_06.sampleWithGivenD,Defined,eval,FieldInterpretation.real,neg,two,one,hv]
+  · rcases hr with h|h|h <;> subst r <;> projectNum [Rubi.rubi05_03_06Rule032FunctionTimesBinomialPowerTimesExpOfArctanRewriting,Rubi.rubi07_03_06Rule009FunctionTimesBinomialPowerTimesExpOfArctanhRewritingNondegenerate,Rubi.rubi07_03_06Rule009FunctionTimesBinomialPowerTimesExpOfArctanhRewriting,Rubi.rubi07_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanhRewriting,Rubi.Section05_03_06.sampleWithGivenD,Defined,eval,FieldInterpretation.real,neg,two,one]
 
 end
 

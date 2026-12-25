@@ -12,10 +12,10 @@ import OSR.Toolkit.PowerWeight
 
 * `Unscale`: the powers of `u` are defined where those of `b u` are, if `b` is positive or the
   exponent is an integer;
-* `PowExp`: a power is an exponential of a logarithm, on the cut as well;
+* `PowEqExpMulLnLaw`: a power is an exponential of a logarithm, on the cut as well;
 * `OffCutPowers`: where a power is defined for some exponents only, its base is a negative number
   and the exponent an integer;
-* `OppositeProd`: `(1 - z) ^ p (1 + z) ^ p = (1 - z ^ 2) ^ p`, for the powers of `a + b x` and
+* `MulPowOneSubOneAddLaw`: `(1 - z) ^ p (1 + z) ^ p = (1 - z ^ 2) ^ p`, for the powers of `a + b x` and
   `c + d x` with `b c + a d = 0` and positive `a` and `c`.
 -/
 
@@ -23,32 +23,32 @@ namespace OSR.Toolkit
 
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
 variable (I P) in
 /-- The powers of `u` are defined where those of `b u` are, for a positive `b` or an integer
 exponent. -/
-def Unscale : Prop := ∀ b u p : 𝕜, ((∃ k : ℤ, p = k) ∨ I.lt 0 b) → P.powDefined (b * u) p →
+def PowerDefinedOfPositiveScaleLaw : Prop := ∀ b u p : 𝕜, ((∃ k : ℤ, p = k) ∨ I.lt 0 b) → P.powDefined (b * u) p →
   P.powDefined u p
 
-theorem Unscale.real : Unscale Interp.real PowerExt.real := by
+theorem PowerDefinedOfPositiveScaleLaw.real : PowerDefinedOfPositiveScaleLaw FieldInterpretation.real PowerExtension.real := by
   intro b u p hb h
   rcases hb with ⟨k, rfl⟩ | hb
-  · exact PowerCalc.real.int_defined _ _
-      (right_ne_zero_of_mul (PowerCalc.real.ne_zero _ _ h))
-  · have := pos_mul_real b⁻¹ (b * u) p (inv_pos_real b hb) h
+  · exact PowerDerivativeLaws.real.int_defined _ _
+      (right_ne_zero_of_mul (PowerDerivativeLaws.real.ne_zero _ _ h))
+  · have := powDefined_pos_mul_real b⁻¹ (b * u) p (inv_pos_real b hb) h
     rwa [inv_mul_cancel_left₀ (ne_of_gt hb)] at this
 
-theorem Unscale.complex : Unscale Interp.complex PowerExt.complex := by
+theorem PowerDefinedOfPositiveScaleLaw.complex : PowerDefinedOfPositiveScaleLaw FieldInterpretation.complex PowerExtension.complex := by
   intro b u p hb h
-  have h0 := mul_ne_zero_iff.1 (PowerCalc.complex.ne_zero _ _ h)
+  have h0 := mul_ne_zero_iff.1 (PowerDerivativeLaws.complex.ne_zero _ _ h)
   rcases hb with ⟨k, rfl⟩ | hb
-  · exact PowerCalc.complex.int_defined _ _ h0.2
-  · have := pos_mul_complex b⁻¹ (b * u) p (inv_pos_complex b hb) h
+  · exact PowerDerivativeLaws.complex.int_defined _ _ h0.2
+  · have := powDefined_pos_mul_complex b⁻¹ (b * u) p (inv_pos_complex b hb) h
     rwa [inv_mul_cancel_left₀ h0.1] at this
 
 /-- `(b u) ^ p = b ^ p u ^ p` for a positive `b` or an integer `p`. -/
-theorem Unscale.split (U : Unscale I P) (A : PowerAlg I P) {b u p : 𝕜}
+theorem PowerDefinedOfPositiveScaleLaw.mul_pow_of_int_or_pos (U : PowerDefinedOfPositiveScaleLaw I P) (A : PowerAlgebraLaws I P) {b u p : 𝕜}
     (hb : (∃ k : ℤ, p = k) ∨ I.lt 0 b) (h : P.powDefined (b * u) p) :
     P.powDefined u p ∧ P.pow (b * u) p = P.pow b p * P.pow u p :=
   let hu := U b u p hb h
@@ -56,11 +56,11 @@ theorem Unscale.split (U : Unscale I P) (A : PowerAlg I P) {b u p : 𝕜}
 
 variable (I P) in
 /-- Powers are exponentials of logarithms, on the cut as well. -/
-def PowExp : Prop := ∀ u q : 𝕜, I.lnDefined u → P.pow u q = I.exp (q * I.ln u)
+def PowEqExpMulLnLaw : Prop := ∀ u q : 𝕜, I.lnDefined u → P.pow u q = I.exp (q * I.ln u)
 
-theorem PowExp.real : PowExp Interp.real PowerExt.real := LogPower.real.exp_ln
+theorem PowEqExpMulLnLaw.real : PowEqExpMulLnLaw FieldInterpretation.real PowerExtension.real := LogarithmPower.real.exp_ln
 
-theorem PowExp.complex : PowExp Interp.complex PowerExt.complex := fun u q h => by
+theorem PowEqExpMulLnLaw.complex : PowEqExpMulLnLaw FieldInterpretation.complex PowerExtension.complex := fun u q h => by
   change u ^ q = Complex.exp (q * Complex.log u)
   rw [Complex.cpow_def_of_ne_zero h, mul_comm]
 
@@ -73,11 +73,11 @@ structure OffCutPowers : Prop where
   int_of_lt : ∀ (d u m : 𝕜) (k : ℤ), I.lt u 0 → I.lt (d * (-1) ^ k) 0 →
     P.powDefined (d * u ^ k) m → ∃ j : ℤ, m = j
 
-theorem OffCutPowers.real : OffCutPowers Interp.real PowerExt.real where
+theorem OffCutPowers.real : OffCutPowers FieldInterpretation.real PowerExtension.real where
   all_or u p h := by
     rcases lt_trichotomy u 0 with hu | rfl | hu
     · exact .inr ⟨(h.resolve_left hu.not_gt).2, hu⟩
-    · exact absurd rfl (PowerCalc.real.ne_zero _ _ h)
+    · exact absurd rfl (PowerDerivativeLaws.real.ne_zero _ _ h)
     · exact .inl fun r => .inl hu
   int_of_lt d u m k hu hd h := by
     refine (h.resolve_left fun h0 => ?_).2
@@ -88,7 +88,7 @@ theorem OffCutPowers.real : OffCutPowers Interp.real PowerExt.real where
     rw [e] at h0
     exact absurd h0 (mul_neg_of_neg_of_pos hd (zpow_pos (neg_pos.2 hu) k)).not_gt
 
-theorem OffCutPowers.complex : OffCutPowers Interp.complex PowerExt.complex where
+theorem OffCutPowers.complex : OffCutPowers FieldInterpretation.complex PowerExtension.complex where
   all_or u p h := by
     by_cases hu : u ∈ Complex.slitPlane
     · exact .inl fun r => .inl hu
@@ -111,7 +111,7 @@ theorem OffCutPowers.complex : OffCutPowers Interp.complex PowerExt.complex wher
 
 /-- Where the powers `x ^ q` and `(d x ^ q) ^ m` are defined, so is `x ^ (m q)`, if `m q` is an
 integer, `q` is not one, or `d (-1) ^ q` is negative. -/
-theorem OffCutPowers.product (C : OffCutPowers I P) (L : Laws I P) {d q m t : 𝕜}
+theorem OffCutPowers.pow_defined_of_pow_mul_pow_defined (C : OffCutPowers I P) (L : InterpretationLaws I P) {d q m t : 𝕜}
     (h1 : P.powDefined t q) (h2 : P.powDefined (d * P.pow t q) m)
     (h : (∃ k : ℤ, m * q = k) ∨ (¬ ∃ k : ℤ, q = k) ∨ I.lt (d * P.pow (-1) q) 0) :
     P.powDefined t (m * q) := by
@@ -128,25 +128,25 @@ theorem OffCutPowers.product (C : OffCutPowers I P) (L : Laws I P) {d q m t : �
 
 variable (I P) in
 /-- `(1 - z) ^ p (1 + z) ^ p = ((1 - z) (1 + z)) ^ p` where both powers on the left are defined. -/
-def OppositeProd : Prop := ∀ z p : 𝕜, P.powDefined (1 - z) p → P.powDefined (1 + z) p →
+def MulPowOneSubOneAddLaw : Prop := ∀ z p : 𝕜, P.powDefined (1 - z) p → P.powDefined (1 + z) p →
   P.powDefined ((1 - z) * (1 + z)) p ∧
     P.pow ((1 - z) * (1 + z)) p = P.pow (1 - z) p * P.pow (1 + z) p
 
-theorem OppositeProd.real : OppositeProd Interp.real PowerExt.real := by
+theorem MulPowOneSubOneAddLaw.real : MulPowOneSubOneAddLaw FieldInterpretation.real PowerExtension.real := by
   intro z p h1 h2
-  have h : PowerExt.real.powDefined ((1 - z) * (1 + z)) p := by
+  have h : PowerExtension.real.powDefined ((1 - z) * (1 + z)) p := by
     rcases h1 with h1 | ⟨h1, h⟩
     · rcases h2 with h2 | ⟨h2, h⟩
       · exact .inl (mul_pos h1 h2)
       · exact .inr ⟨mul_ne_zero (ne_of_gt h1) h2, h⟩
-    · exact .inr ⟨mul_ne_zero h1 (PowerCalc.real.ne_zero _ _ h2), h⟩
-  exact ⟨h, (split_one_sub_sq_real z p h).2.2⟩
+    · exact .inr ⟨mul_ne_zero h1 (PowerDerivativeLaws.real.ne_zero _ _ h2), h⟩
+  exact ⟨h, (powDefined_and_pow_one_sub_mul_one_add_real z p h).2.2⟩
 
-theorem OppositeProd.complex : OppositeProd Interp.complex PowerExt.complex := by
+theorem MulPowOneSubOneAddLaw.complex : MulPowOneSubOneAddLaw FieldInterpretation.complex PowerExtension.complex := by
   intro z p h1 h2
-  have h : PowerExt.complex.powDefined ((1 - z) * (1 + z)) p := by
-    have h1' := PowerCalc.complex.ne_zero _ _ h1
-    have h2' := PowerCalc.complex.ne_zero _ _ h2
+  have h : PowerExtension.complex.powDefined ((1 - z) * (1 + z)) p := by
+    have h1' := PowerDerivativeLaws.complex.ne_zero _ _ h1
+    have h2' := PowerDerivativeLaws.complex.ne_zero _ _ h2
     rcases h1 with h1 | ⟨-, h⟩
     · rcases h2 with h2 | ⟨-, h⟩
       · refine .inl ?_
@@ -165,14 +165,14 @@ theorem OppositeProd.complex : OppositeProd Interp.complex PowerExt.complex := b
           · right; simp [hi, hr]
       · exact .inr ⟨mul_ne_zero h1' h2', h⟩
     · exact .inr ⟨mul_ne_zero h1' h2', h⟩
-  exact ⟨h, (split_one_sub_sq_complex z p h).2.2⟩
+  exact ⟨h, (powDefined_and_pow_one_sub_mul_one_add_complex z p h).2.2⟩
 
 /-- `(a + b x) ^ p (c + d x) ^ p = (a c + b d x ^ 2) ^ p` for `b c + a d = 0` and positive `a` and
 `c`. -/
-theorem OppositeProd.linear (Q : OppositeProd I P) (L : Laws I P) (S : ScaleLaws I P)
-    (U : Unscale I P) {a b c d p x : 𝕜} (hq : b * c + a * d = 0) (ha : I.lt 0 a) (hc : I.lt 0 c)
+theorem MulPowOneSubOneAddLaw.mul_pow_of_opposite_linears (Q : MulPowOneSubOneAddLaw I P) (L : InterpretationLaws I P) (S : PositiveScaleLaws I P)
+    (U : PowerDefinedOfPositiveScaleLaw I P) {a b c d p x : 𝕜} (hq : b * c + a * d = 0) (ha : I.lt 0 a) (hc : I.lt 0 c)
     (h1 : P.powDefined (a + b * x) p) (h2 : P.powDefined (c + d * x) p) :
-    PowerIs P (a * c + b * d * x ^ 2) p (P.pow (a + b * x) p * P.pow (c + d * x) p) := by
+    PowerHasValue P (a * c + b * d * x ^ 2) p (P.pow (a + b * x) p * P.pow (c + d * x) p) := by
   have ha0 := (L.root_of_pos a ha).2
   have hc0 := (L.root_of_pos c hc).2
   have hd : d = -(b * c) / a := by field_simp; linear_combination hq

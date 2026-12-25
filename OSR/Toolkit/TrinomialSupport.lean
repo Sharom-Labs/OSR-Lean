@@ -8,27 +8,27 @@ noncomputable section
 
 /-! Support for the trinomial proofs of section 1.2.3, with their global `simp` lemmas. -/
 
-namespace OSR.TrinomialProofs
+namespace OSR.Toolkit
 
 section
-open OSR OSR.Calculus OSR.SymDeriv
+open OSR OSR.Calculus OSR.SymbolicDerivative
 
-def explicitPart : Expr → Expr
+def leftSummandOrSelfInTrinomialSupport : Expr → Expr
   | .app2 .add E _ => E
   | E => E
 
-def coefficient : Expr → Expr
+def leftFactorOfRightSummandOrOneInTrinomialSupport : Expr → Expr
   | .app2 .add _ (.app2 .mul K _) => K
   | _ => .int 1
 
 end
 
-end OSR.TrinomialProofs
+end OSR.Toolkit
 
 namespace OSR.Toolkit
 
 section
-open OSR OSR.Calculus OSR.SymDeriv
+open OSR OSR.Calculus OSR.SymbolicDerivative
 
 theorem real_zpow_add_neg_one_mul (t : ℝ) (n : ℤ) (hn : n ≠ 0) (ht : n < 0 → t ≠ 0) :
     t ^ (n + -1) * t = t ^ n := by
@@ -41,21 +41,21 @@ end
 
 end OSR.Toolkit
 
-namespace OSR.TrinomialProofs
+namespace OSR.Toolkit
 
 section
-open OSR OSR.Calculus OSR.SymDeriv
+open OSR OSR.Calculus OSR.SymbolicDerivative
 
-@[simp] theorem readNegOne : Interp.real.toInt? (-1 : ℝ) = some (-1) := by
-  simpa using Interp.toInt?_cast Interp.real (-1)
+@[simp] theorem real_toInt?_neg_one : FieldInterpretation.real.toInt? (-1 : ℝ) = some (-1) := by
+  simpa using FieldInterpretation.toInt?_cast FieldInterpretation.real (-1)
 
-@[simp] theorem readTwo : Interp.real.toInt? (2 : ℝ) = some 2 := by
-  simpa using Interp.toInt?_cast Interp.real 2
+@[simp] theorem real_toInt?_two : FieldInterpretation.real.toInt? (2 : ℝ) = some 2 := by
+  simpa using FieldInterpretation.toInt?_cast FieldInterpretation.real 2
 
-@[simp] theorem readNegTwo : Interp.real.toInt? (-2 : ℝ) = some (-2) := by
-  simpa using Interp.toInt?_cast Interp.real (-2)
+@[simp] theorem real_toInt?_neg_two : FieldInterpretation.real.toInt? (-2 : ℝ) = some (-2) := by
+  simpa using FieldInterpretation.toInt?_cast FieldInterpretation.real (-2)
 
-theorem doublePred (x : ℝ) (n : ℤ) : x^(2*n-1) = x^(n-1)*x^n := by
+theorem zpow_two_mul_sub_one_eq_mul (x : ℝ) (n : ℤ) : x^(2*n-1) = x^(n-1)*x^n := by
   by_cases h : x = 0
   · subst x
     by_cases hn : n = 0
@@ -65,4 +65,4 @@ theorem doublePred (x : ℝ) (n : ℤ) : x^(2*n-1) = x^(n-1)*x^n := by
 
 end
 
-end OSR.TrinomialProofs
+end OSR.Toolkit

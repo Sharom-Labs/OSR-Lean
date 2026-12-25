@@ -6,11 +6,11 @@
     python3 scripts/work/claims.py scope AUTHOR CHANGES [--base REV] [--claims data/claims.tsv]
 
 A unit of work is one proofs module of core v2's layout, named without its
-`OSR.Rubi.` prefix: `C1.S1_1_1_2.Proofs2` is `OSR/Rubi/C1/S1_1_1_2/Proofs2.lean`.
+`OSR.Rubi.` prefix: `Chapter01.Section01_01_01_02.ProofsRules030To051AndVersion4_16Rules002To004` is `OSR/Rubi/Chapter01/Section01_01_01_02/ProofsRules030To051AndVersion4_16Rules002To004.lean`.
 `data/claims.tsv` records who holds which unit:
 
     unit	handle	claimed	issue
-    C1.S1_1_1_2.Proofs2	someone	2027-01-04	123
+    Chapter01.Section01_01_01_02.ProofsRules030To051AndVersion4_16Rules002To004	someone	2027-01-04	123
 
 **check** validates the file: known units (from the layout), one holder per
 unit, and dates.
@@ -62,7 +62,7 @@ COLUMNS = ["unit", "handle", "claimed", "issue"]
 COLUMNS_LAYOUT = layout_mod.COLUMNS
 LIMIT_NEW, LIMIT = 1, 3
 OPEN_PR_DAYS, IDLE_DAYS = 3, 14
-UNIT_RE = re.compile(r"\b(?:OSR[./]Rubi[./])?(C\d+[./]S[0-9A-Za-z_]+[./]Proofs(?:\d+(?:_\d+)?)?)(?:\.lean)?\b")
+UNIT_RE = re.compile(r"\b(?:OSR[./]Rubi[./])?(Chapter\d+[./]Section[0-9A-Za-z_]+[./]Proofs[0-9A-Za-z_]*)(?:\.lean)?\b")
 HEADER = """\
 # Claims of units of work (proofs modules of the core v2 layout), one per line, tab-separated.
 # Written by scripts/work/claims.py sync from the open claim issues; see CONTRIBUTING.md.
@@ -169,7 +169,7 @@ def sync(claims: dict[str, Claim], issues: list[dict], prs: list[dict], today: d
         who = issue["author"]["login"]
         found = find_units(issue["title"]) or find_units(issue.get("body", ""))
         if not found:
-            actions.append(f"refuse #{issue['number']} ({who}): no unit named; ask for one like C1.S1_1_1_2.Proofs2")
+            actions.append(f"refuse #{issue['number']} ({who}): no unit named; ask for one like Chapter01.Section01_01_01_02.ProofsRules030To051AndVersion4_16Rules002To004")
             continue
         unit = found[0]
         if units is not None and unit not in units:
@@ -206,12 +206,12 @@ def cmd_sync(args) -> int:
     return 0
 
 
-LEMMA_NEW = re.compile(r"OSR/Rubi/C\d+/S[0-9A-Za-z_]+/Lemmas/[A-Z][A-Za-z0-9]*\.lean")
+LEMMA_NEW = re.compile(r"OSR/Rubi/Chapter\d+/Section[0-9A-Za-z_]+/Lemmas/[A-Z][A-Za-z0-9]*\.lean")
 TOOLKIT_NEW = re.compile(r"OSR/Toolkit/[A-Z][A-Za-z0-9]*\.lean")
 
 
 LAYOUT_PATH, NOTES_PATH = "data/layout-v2.tsv", "data/rule-notes.tsv"
-VARIANT_SUFFIX = re.compile(r"(?:_[a-z][a-z0-9]*)*_(?:nondegenerate|corrected)")
+VARIANT_SUFFIX = re.compile(r"(?:[A-Z][A-Za-z0-9]*)?(?:Nondegenerate|Corrected)")
 
 
 def added_lines(base: str, head: str) -> list[str] | None:

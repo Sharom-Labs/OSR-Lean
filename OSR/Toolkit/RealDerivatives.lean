@@ -16,15 +16,15 @@ namespace OSR.RealDerivatives
 section
 open Filter Topology Set
 
-theorem arsinh_strict (x : ℝ) :
+theorem hasStrictDerivAt_arsinh (x : ℝ) :
     HasStrictDerivAt Real.arsinh (Real.sqrt (1 + x ^ 2))⁻¹ x :=
   Real.hasStrictDerivAt_arsinh x
 
-theorem arcosh_strict {x : ℝ} (hx : 1 < x) :
+theorem hasStrictDerivAt_arcosh {x : ℝ} (hx : 1 < x) :
     HasStrictDerivAt Real.arcosh (Real.sqrt (x ^ 2 - 1))⁻¹ x :=
   Real.hasStrictDerivAt_arcosh hx
 
-theorem artanh_strict {x : ℝ} (hl : -1 < x) (hr : x < 1) :
+theorem hasStrictDerivAt_artanh {x : ℝ} (hl : -1 < x) (hr : x < 1) :
     HasStrictDerivAt Real.artanh (1 - x ^ 2)⁻¹ x := by
   have heq : (fun y => 1 / 2 * Real.log ((1 + y) / (1 - y))) =ᶠ[𝓝 x] Real.artanh := by
     filter_upwards [Ioo_mem_nhds hl hr] with y hy

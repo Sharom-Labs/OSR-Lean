@@ -7,6 +7,9 @@ testDriver = "OSRTest"
 pp.unicode.fun = true
 autoImplicit = false
 relaxedAutoImplicit = false
+# `rfl` between a rule and its variant compares their ids, letter by letter, before it looks at the rest; the default,
+# 512, is not enough for that
+maxRecDepth = 2000
 
 [[require]]
 name = "mathlib"
@@ -23,7 +26,7 @@ globs = ["OSR.+"]
 # Per-declaration times need "-Dtrace.profiler=true" "-Dtrace.profiler.threshold=1000" as well,
 # which cost 26% (71.85 s user): add them for a profiling build only.
 # The unused-simp-argument linter is off: its warnings were 343 MB of a 366 MB build log.  To see
-# them for one file: lake env lean -Dlinter.unusedSimpArgs=true OSR/Rubi/C1/S1_1_1_1/Proofs1.lean
+# them for one file: lake env lean -Dlinter.unusedSimpArgs=true OSR/Rubi/Chapter01/Section01_01_01_01/ProofsRules002To057ByRewriting.lean
 weakLeanArgs = ["-Dprofiler=true", "-Dprofiler.threshold=500", "-Dlinter.unusedSimpArgs=false"]
 
 [[lean_lib]]

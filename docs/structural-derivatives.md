@@ -17,12 +17,12 @@ and prove that its operands are not differentiable at zero:
 
 | v0.1 rule | Operands | Composite | Lean theorem |
 |---|---|---|---|
-| Sum (`:1`) | `h`, `-h` | `0` | `OSR.Calculus.structuralSum_missingPremise` |
-| Product (`:2`) | `h`, `h` | `x^2` | `OSR.Calculus.structuralProduct_missingPremise` |
-| Difference (`:3`) | `h`, `h` | `0` | `OSR.Calculus.structuralDifference_missingPremise` |
+| Sum (`:1`) | `h`, `-h` | `0` | `OSR.Calculus.hasDerivAt_add_and_not_differentiableAt_operands` |
+| Product (`:2`) | `h`, `h` | `x^2` | `OSR.Calculus.hasDerivAt_mul_and_not_differentiableAt_operands` |
+| Difference (`:3`) | `h`, `h` | `0` | `OSR.Calculus.hasDerivAt_sub_and_not_differentiableAt_operands` |
 
 These are diagnostics of missing premises, not refutations of a
-`CRule.Holds` statement: `CRule` does not represent structural derivatives.
+`CalculusRule.Holds` statement: `CalculusRule` does not represent structural derivatives.
 In particular, Mathlib's totalized `deriv` returns zero when a function is
 not differentiable; a numerical equality between such values would not
 establish that the OpenMath derivatives exist.

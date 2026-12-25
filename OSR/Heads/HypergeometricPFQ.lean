@@ -42,40 +42,40 @@ namespace OSR.Heads
 open OSR.Toolkit
 
 /-- The value for the arguments `xs = (a₁, …, a_p, b₁, …, b_q, z)`. -/
-def pfqApply {𝕜 : Type} [Zero 𝕜] (F : Multiset 𝕜 → Multiset 𝕜 → 𝕜 → 𝕜) (p : ℕ) (xs : List 𝕜) : 𝕜 :=
+def evalHypergeometricPFQArguments {𝕜 : Type} [Zero 𝕜] (F : Multiset 𝕜 → Multiset 𝕜 → 𝕜 → 𝕜) (p : ℕ) (xs : List 𝕜) : 𝕜 :=
   F (xs.take p) (xs.drop p).dropLast (xs.getLastD 0)
 
 /-- Where `pFq` is defined, for the arguments `(p, a₁, …, a_p, b₁, …, b_q, z)`. -/
-def PFQDomain {𝕜 : Type} [Field 𝕜] : List 𝕜 → Prop
+def HypergeometricPFQDomain {𝕜 : Type} [Field 𝕜] : List 𝕜 → Prop
   | [] => False
   | p :: xs => ∃ k : ℕ, p = k ∧ 2 * k + 1 ≤ xs.length ∧
       ∀ b ∈ (xs.drop k).dropLast, ∀ m : ℕ, b ≠ -m
 
 /-- Where `₃F₂` is defined, for the arguments `(3, 1, s, s, s + 1/2, s + 1, z)`; `Off z` says that `z` is
 not on the cut. -/
-def ThreeF2Domain {𝕜 : Type} [Field 𝕜] (Off : 𝕜 → Prop) (p a s s' c d z : 𝕜) : Prop :=
-  p = 3 ∧ a = 1 ∧ s' = s ∧ c = s + 1 / 2 ∧ d = s + 1 ∧ ¬NonposInt s ∧ ¬NonposInt (s - 1 / 2) ∧ Off z
+def Hypergeometric3F2Domain {𝕜 : Type} [Field 𝕜] (Off : 𝕜 → Prop) (p a s s' c d z : 𝕜) : Prop :=
+  p = 3 ∧ a = 1 ∧ s' = s ∧ c = s + 1 / 2 ∧ d = s + 1 ∧ ¬IsNonpositiveInteger s ∧ ¬IsNonpositiveInteger (s - 1 / 2) ∧ Off z
 
 /-- Where `HypergeometricPFQ` is defined: `p ≤ q`, or `₃F₂` in RUBI's form. -/
-def PFQCutDomain {𝕜 : Type} [Field 𝕜] (Off : 𝕜 → Prop) : List 𝕜 → Prop
-  | [p, a, s, s', c, d, z] => PFQDomain [p, a, s, s', c, d, z] ∨ ThreeF2Domain Off p a s s' c d z
-  | xs => PFQDomain xs
+def HypergeometricPFQDomainOffCut {𝕜 : Type} [Field 𝕜] (Off : 𝕜 → Prop) : List 𝕜 → Prop
+  | [p, a, s, s', c, d, z] => HypergeometricPFQDomain [p, a, s, s', c, d, z] ∨ Hypergeometric3F2Domain Off p a s s' c d z
+  | xs => HypergeometricPFQDomain xs
 
 /-- The value: `T s z` for `(3, a, s, s', c, d, z)`, and otherwise that of `F` for `p` upper
 parameters. -/
-noncomputable def pfqCutApply {𝕜 : Type} [Field 𝕜] (T : 𝕜 → 𝕜 → 𝕜) (nat : 𝕜 → ℕ)
+noncomputable def evalHypergeometricPFQArgumentsWith3F2 {𝕜 : Type} [Field 𝕜] (T : 𝕜 → 𝕜 → 𝕜) (nat : 𝕜 → ℕ)
     (F : Multiset 𝕜 → Multiset 𝕜 → 𝕜 → 𝕜) : List 𝕜 → 𝕜
   | [p, a, s, s', c, d, z] =>
-    open Classical in if p = 3 then T s z else pfqApply F (nat p) [a, s, s', c, d, z]
-  | p :: xs => pfqApply F (nat p) xs
+    open Classical in if p = 3 then T s z else evalHypergeometricPFQArguments F (nat p) [a, s, s', c, d, z]
+  | p :: xs => evalHypergeometricPFQArguments F (nat p) xs
   | [] => 0
 
 /-- RUBI's `HypergeometricPFQ`, with the arguments `(p, a₁, …, a_p, b₁, …, b_q, z)`. -/
-noncomputable def hypergeometricPFQ : HeadSem where
+noncomputable def hypergeometricPFQ : HeadSemantics where
   sym := ⟨"rubi1", "HypergeometricPFQ"⟩
-  real := some (.point (pfqCutApply realHypergeometric3F2 (⌊·⌋₊) realHypergeometricPFQ)
-    (PFQCutDomain (· < 1)))
-  complex := some (.point (pfqCutApply hypergeometric3F2 (⌊·.re⌋₊) Toolkit.hypergeometricPFQ)
-    (PFQCutDomain fun z => 1 - z ∈ Complex.slitPlane))
+  real := some (.point (evalHypergeometricPFQArgumentsWith3F2 realSpecialHypergeometric3F2 (⌊·⌋₊) realHypergeometricPFQ)
+    (HypergeometricPFQDomainOffCut (· < 1)))
+  complex := some (.point (evalHypergeometricPFQArgumentsWith3F2 specialHypergeometric3F2 (⌊·.re⌋₊) Toolkit.hypergeometricPFQ)
+    (HypergeometricPFQDomainOffCut fun z => 1 - z ∈ Complex.slitPlane))
 
 end OSR.Heads

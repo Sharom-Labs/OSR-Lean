@@ -39,7 +39,7 @@ def rows(paths: list[Path], root: Path = ROOT) -> list[tuple[str, str]]:
 def page() -> tuple[str, list[str]]:
     toolkit = sorted((ROOT / "OSR/Toolkit").glob("*.lean"))
     checks = sorted((ROOT / "OSRTest/Witnesses").glob("*.lean"))
-    sections = [p for p in sorted((ROOT / "OSR/Rubi").glob("C*/S*/**/*.lean"))
+    sections = [p for p in sorted((ROOT / "OSR/Rubi").glob("Chapter*/Section*/**/*.lean"))
                 if "Lemmas" in p.relative_to(ROOT / "OSR/Rubi").as_posix()]
     out = ["# Shared lemmas", "",
            "<!-- Written by scripts/lemma_index.py from the comments at the top of the files; do not edit. -->", "",

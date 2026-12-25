@@ -10,10 +10,10 @@ namespace OSR.Toolkit
 
 open OSR OSR.Calculus OSR.FractionalPower
 
-variable {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+variable {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
 /-- `D^n (D B)^(p - n) Z^(n/2) = (D B)^p A^(n/2)/B^(n/2)` for `Z = A B`, and an integer `n` or `D > 0`. -/
-theorem ConjugatePowers.scaled {A B Z : 𝕜} (h : ConjugatePowers P A B Z) (L : Laws I P) (J : PowerIdentities I P)
+theorem ConjugatePowers.scaled {A B Z : 𝕜} (h : ConjugatePowers P A B Z) (L : InterpretationLaws I P) (J : PowerIdentities I P)
     {D n p q k : 𝕜} (hn : (∃ j : ℤ, n = j) ∨ I.lt 0 D) (hp : P.powDefined (D * B) p) (hq : q = p + -n) (hk : n = k + k) :
     P.powDefined D n ∧ P.powDefined (D * B) q ∧
       P.pow D n * (P.pow (D * B) q * P.pow Z k) = P.pow (D * B) p * (P.pow A k * (P.pow B k)⁻¹) := by
@@ -22,7 +22,7 @@ theorem ConjugatePowers.scaled {A B Z : 𝕜} (h : ConjugatePowers P A B Z) (L :
     · exact L.pow.int_defined _ _ (L.pow.ne_zero _ _ hp)
     · exact J.mul_pos _ _ _ hn (h.right n)
   obtain ⟨h2, h3⟩ := L.alg.mul_base D B n hn h1 (h.right n)
-  obtain ⟨h4, h5⟩ := L.alg.add _ _ _ hp (L.dom_neg h1)
+  obtain ⟨h4, h5⟩ := L.alg.add _ _ _ hp (L.pow_neg_defined h1)
   have n1 := L.pow_ne h2
   have n2 := L.pow_ne (h.right k)
   refine ⟨h2, hq ▸ h4, ?_⟩
@@ -32,7 +32,7 @@ theorem ConjugatePowers.scaled {A B Z : 𝕜} (h : ConjugatePowers P A B Z) (L :
   field_simp
 
 /-- `(t U)^p = t^k U^k` for an integer `p = k`, and `(1/t)^(q + p + 2) = (1/t)^(q + 2)/t^k`. -/
-theorem Laws.pow_mul_int (L : Laws I P) {t U p : 𝕜} (hp : ∃ k : ℤ, p = k) (h : P.powDefined (t * U) p) :
+theorem InterpretationLaws.pow_mul_int (L : InterpretationLaws I P) {t U p : 𝕜} (hp : ∃ k : ℤ, p = k) (h : P.powDefined (t * U) p) :
     ∃ T : 𝕜, T ≠ 0 ∧ P.powDefined U p ∧ P.pow (t * U) p = T * P.pow U p ∧ ∀ q, P.powDefined t⁻¹ q →
       P.powDefined t⁻¹ (q + p) ∧ P.pow t⁻¹ (q + p) = P.pow t⁻¹ q * T⁻¹ := by
   obtain ⟨k, rfl⟩ := hp
@@ -44,8 +44,8 @@ theorem Laws.pow_mul_int (L : Laws I P) {t U p : 𝕜} (hp : ∃ k : ℤ, p = k)
   · rw [L.pow.pow_add_int _ _ _ (inv_ne_zero t0), inv_zpow]
 
 /-- Where a power of `1 - z²` has a value, so have the powers of `1 + z` and `1 - z`, over ℝ. -/
-theorem split_square_real {E : Ext ℝ} {z p : ℝ} (h : (PowerExt.realWith E).powDefined (1 + -z ^ 2) p) :
-    (PowerExt.realWith E).powDefined (1 + z) p ∧ (PowerExt.realWith E).powDefined (1 - z) p := by
+theorem powDefined_one_add_and_one_sub_real {E : HeadInterpretation ℝ} {z p : ℝ} (h : (PowerExtension.realWithHeads E).powDefined (1 + -z ^ 2) p) :
+    (PowerExtension.realWithHeads E).powDefined (1 + z) p ∧ (PowerExtension.realWithHeads E).powDefined (1 - z) p := by
   have e : 1 + -z ^ 2 = (1 + z) * (1 - z) := by ring
   rw [e] at h
   rcases h with h | ⟨h0, k⟩
@@ -55,17 +55,17 @@ theorem split_square_real {E : Ext ℝ} {z p : ℝ} (h : (PowerExt.realWith E).p
   · exact ⟨.inr ⟨left_ne_zero_of_mul h0, k⟩, .inr ⟨right_ne_zero_of_mul h0, k⟩⟩
 
 /-- The same over ℂ. -/
-theorem split_square_complex {E : Ext ℂ} {z p : ℂ} (h : (PowerExt.complexWith E).powDefined (1 + -z ^ 2) p) :
-    (PowerExt.complexWith E).powDefined (1 + z) p ∧ (PowerExt.complexWith E).powDefined (1 - z) p := by
+theorem powDefined_one_add_and_one_sub_complex {E : HeadInterpretation ℂ} {z p : ℂ} (h : (PowerExtension.complexWithHeads E).powDefined (1 + -z ^ 2) p) :
+    (PowerExtension.complexWithHeads E).powDefined (1 + z) p ∧ (PowerExtension.complexWithHeads E).powDefined (1 - z) p := by
   have e : 1 + -z ^ 2 = (1 + z) * (1 - z) := by ring
   rw [e] at h
   rcases h with h | ⟨h0, k⟩
-  · obtain ⟨h1, h2, -⟩ := slitPlane_conjugate (u := 1 + z) (v := 1 - z) (by ring) h
+  · obtain ⟨h1, h2, -⟩ := mem_slitPlane_and_arg_bounds_of_add_eq_two (u := 1 + z) (v := 1 - z) (by ring) h
     exact ⟨.inl h1, .inl h2⟩
   · exact ⟨.inr ⟨left_ne_zero_of_mul h0, k⟩, .inr ⟨right_ne_zero_of_mul h0, k⟩⟩
 
 /-- `(1 + 1/w)^k/(1 - 1/w)^k = (-1)^k (1 + w)^k/(1 - w)^k` for an integer `k`. -/
-theorem reciprocal_ratio {F : Type} [Field F] {w : F} (hw : w ≠ 0) (k : ℤ) :
+theorem one_add_inv_zpow_ratio_eq {F : Type} [Field F] {w : F} (hw : w ≠ 0) (k : ℤ) :
     (-1) ^ k * ((1 + w⁻¹) ^ k * ((1 + -w⁻¹) ^ k)⁻¹) = (1 + w) ^ k * ((1 + -w) ^ k)⁻¹ := by
   have e1 : 1 + w⁻¹ = (1 + w) * w⁻¹ := by field_simp; ring
   have e2 : 1 + -w⁻¹ = -1 * (1 + -w) * w⁻¹ := by field_simp; ring

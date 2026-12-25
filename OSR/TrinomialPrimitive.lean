@@ -14,7 +14,7 @@ namespace OSR.TrinomialPrimitive
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
 
-private theorem multiply_derivative (t : 𝕜) (n : ℤ) :
+private theorem mul_intCast_mul_zpow_pred (t : 𝕜) (n : ℤ) :
     t * ((n : 𝕜) * t^(n-1)) = (n : 𝕜) * t^n := by
   by_cases ht : t = 0
   · subst t
@@ -23,7 +23,7 @@ private theorem multiply_derivative (t : 𝕜) (n : ℤ) :
       simpa using (zpow_add_one₀ ht (n-1)).symm
     linear_combination (n : 𝕜) * h
 
-theorem derivative (t a b c A B D : 𝕜) (n p : ℤ) (target : 𝕜)
+theorem hasDerivAt_linear_mul_trinomial_zpow (t a b c A B D : 𝕜) (n p : ℤ) (target : 𝕜)
     (ht : t ≠ 0 ∨ 0 ≤ n)
     (hq : a + b*t^n + c*(t^n)^2 ≠ 0 ∨ 0 ≤ p)
     (hD : D ≠ 0)
@@ -51,7 +51,7 @@ theorem derivative (t a b c A B D : 𝕜) (n p : ℤ) (target : 𝕜)
       rw [zpow_natCast, zpow_natCast, pow_succ]
   have he : (A+B*y)*Q + B*(n:𝕜)*y*Q +
       (A+B*y)*((p:𝕜)+1)*(b+2*c*y)*(n:𝕜)*y = D*target := hpoly
-  have ht' : t*v = (n:𝕜)*y := multiply_derivative t n
+  have ht' : t*v = (n:𝕜)*y := mul_intCast_mul_zpow_pred t n
   change ((1 * (A+B*y) + t*(B*v)) * Q^(p+1) +
     (t*(A+B*y))*((_ : 𝕜)*Q^((p+1)-1)*(b*v+c*(2*y*v))))*D⁻¹ = target*Q^p
   rw [hQpow]

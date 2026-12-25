@@ -113,7 +113,7 @@ theorem hasDerivAt_rePolyLogValue_four {z : ℝ} (hz : z ≠ 1) (h0 : z ≠ 0) :
     ring
 
 /-- `Re PolyLog[n, z]` for real `z ≠ 1` and `n = 2, 3, 4`. -/
-noncomputable def rePolyLog : HeadSem where
+noncomputable def rePolyLog : HeadSemantics where
   sym := ⟨"osr1", "re_polylog"⟩
   real := some (.point (fun xs => match xs with | [s, z] => rePolyLogValue s z | _ => 0)
     (fun xs => match xs with | [s, z] => (s = 2 ∨ s = 3 ∨ s = 4) ∧ z ≠ 1 | _ => False))

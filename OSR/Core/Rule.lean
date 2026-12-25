@@ -11,7 +11,7 @@ public import OSR.Core.Expr
 namespace OSR
 
 /-- An explicit side condition of a rule. -/
-inductive Cond where
+inductive Condition where
   /-- The two expressions are defined and have different values. -/
   | ne (a b : Expr)
   /-- The two expressions are defined and the first is greater than the second
@@ -25,7 +25,7 @@ inductive Cond where
   the second (`relation1#geq`; RUBI's `GeQ`, `LeQ`, `Not[LtQ]`, `Not[GtQ]`). -/
   | ge (a b : Expr)
   /-- One of the two conditions holds (`logic1#or`; RUBI's `Or`). -/
-  | or (c d : Cond)
+  | or (c d : Condition)
   /-- The expression is defined and not an integer (`set1#notin` with
   `setname1#Z`; RUBI's `Not[IntegerQ[a]]`). -/
   | nint (a : Expr)
@@ -40,34 +40,34 @@ inductive Cond where
   | defined (a : Expr)
   /-- A predicate head applied to functions of `x` and to values (core v2;
   `PolyQ[P, x]`, `FreeQ[u, x]` on compound `u`, functional `EqQ`). -/
-  | pred (s : OMSymbol) (x : String) (bodies args : Expr)
+  | pred (s : OpenMathSymbol) (x : String) (bodies args : Expr)
   deriving DecidableEq, Repr, Inhabited, BEq
 
-namespace Cond
+namespace Condition
 
 /-- Variables occurring in a condition. -/
-def vars : Cond → List String
+def vars : Condition → List String
   | .ne a b | .gt a b | .eq a b | .ge a b => (a.vars ++ b.vars).eraseDups
   | .int a | .nint a | .rat a | .nrat a | .defined a => a.vars
   | .or c d => (c.vars ++ d.vars).eraseDups
   | .pred s x b a => (Expr.bind s x b a).vars
 
 /-- Whether the condition is in the v1 fragment. -/
-def isV1 : Cond → Bool
+def isV1 : Condition → Bool
   | .ne a b | .gt a b | .eq a b | .ge a b => a.isV1 && b.isV1
   | .int a | .nint a | .rat a => a.isV1
   | .or c d => c.isV1 && d.isV1
   | .nrat _ | .defined _ | .pred _ _ _ _ => false
 
 /-- The head symbols of a condition (core v2). -/
-def headSymbols : Cond → List OMSymbol
+def headSymbols : Condition → List OpenMathSymbol
   | .ne a b | .gt a b | .eq a b | .ge a b => (a.headSymbols ++ b.headSymbols).eraseDups
   | .int a | .nint a | .rat a | .nrat a | .defined a => a.headSymbols
   | .or c d => (c.headSymbols ++ d.headSymbols).eraseDups
   | .pred s x b a => (Expr.bind s x b a).headSymbols
 
 /-- OpenMath symbols occurring in a condition (`relation1#neq` included). -/
-def symbols : Cond → List OMSymbol
+def symbols : Condition → List OpenMathSymbol
   | .ne a b => (⟨"relation1", "neq"⟩ :: a.symbols ++ b.symbols).eraseDups
   | .gt a b => (⟨"relation1", "gt"⟩ :: a.symbols ++ b.symbols).eraseDups
   | .eq a b => (⟨"relation1", "eq"⟩ :: a.symbols ++ b.symbols).eraseDups
@@ -80,7 +80,7 @@ def symbols : Cond → List OMSymbol
   | .defined a => (⟨"osr1", "defined"⟩ :: a.symbols).eraseDups
   | .pred s x b a => (Expr.bind s x b a).symbols
 
-end Cond
+end Condition
 
 /-- How the rule was obtained. -/
 inductive ProvenanceMethod where
@@ -121,7 +121,7 @@ structure Rule where
   vars : List String
   lhs : Expr
   rhs : Expr
-  conditions : List Cond := []
+  conditions : List Condition := []
   /-- Rewrite profiles in which the rule participates. -/
   profiles : List String
   /-- Engine priority within a profile; lower values are tried first. -/
@@ -133,14 +133,14 @@ structure Rule where
 namespace Rule
 
 /-- OpenMath symbols used by the rule, in first-use order. -/
-def symbols (r : Rule) : List OMSymbol :=
-  (r.lhs.symbols ++ r.rhs.symbols ++ (r.conditions.map Cond.symbols).flatten).eraseDups
+def symbols (r : Rule) : List OpenMathSymbol :=
+  (r.lhs.symbols ++ r.rhs.symbols ++ (r.conditions.map Condition.symbols).flatten).eraseDups
 
 /-- Structural problems that make a rule unusable as a rewrite.  The empty
 list means the rule is well formed. -/
 def wellFormed (r : Rule) : List String :=
   let lhsVars := r.lhs.vars
-  let used := (lhsVars ++ r.rhs.vars ++ (r.conditions.map Cond.vars).flatten).eraseDups
+  let used := (lhsVars ++ r.rhs.vars ++ (r.conditions.map Condition.vars).flatten).eraseDups
   (if r.vars.eraseDups.length == r.vars.length then [] else ["duplicate variable declaration"]) ++
   (if r.lhs.isVar then ["pattern is a bare variable"] else []) ++
   (used.filter (· ∉ r.vars)).map (s!"undeclared variable {·}") ++

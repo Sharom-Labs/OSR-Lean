@@ -18,9 +18,9 @@ namespace OSR.Toolkit
 
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-variable {𝕜 : Type} [RCLike 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+variable {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
-theorem Laws.power_weight (L : Laws I P) {A B : 𝕜 → 𝕜} {B' c p r s t : 𝕜} (hB : HasDerivAt B B' t)
+theorem InterpretationLaws.hasDerivAt_pow_div_pow_eq_zero_of_eq_const_mul_pow (L : InterpretationLaws I P) {A B : 𝕜 → 𝕜} {B' c p r s t : 𝕜} (hB : HasDerivAt B B' t)
     (hA : ∀ᶠ v in 𝓝 t, A v = c * P.pow (B v) p) (h1 : P.powDefined (A t) r) (h2 : P.powDefined (B t) p)
     (h3 : P.powDefined (B t) s) (hs : s = p * r) :
     HasDerivAt (fun v => P.pow (A v) r * (P.pow (B v) s)⁻¹) 0 t := by
@@ -31,8 +31,8 @@ theorem Laws.power_weight (L : Laws I P) {A B : 𝕜 → 𝕜} {B' c p r s t : �
   have z := L.alg.ne_zero _ _ h3
   have y := L.alg.ne_zero _ _ h2
   have hc : c ≠ 0 := fun h => a0 (by rw [e, h, zero_mul])
-  have dA := ((L.deriv_pow hB (.inr h2)).const_mul c).congr_of_eventuallyEq hA
-  refine ((L.deriv_pow dA (.inr h1)).fun_mul ((L.deriv_pow hB (.inr h3)).fun_inv z)).congr_deriv ?_
+  have dA := ((L.hasDerivAt_pow_comp hB (.inr h2)).const_mul c).congr_of_eventuallyEq hA
+  refine ((L.hasDerivAt_pow_comp dA (.inr h1)).fun_mul ((L.hasDerivAt_pow_comp hB (.inr h3)).fun_inv z)).congr_deriv ?_
   rw [a4, b4, c4, hs]
   rw [hs] at z
   generalize P.pow (A t) r = X
@@ -42,7 +42,7 @@ theorem Laws.power_weight (L : Laws I P) {A B : 𝕜 → 𝕜} {B' c p r s t : �
   field_simp
   ring
 
-theorem Laws.power_weight_value (L : Laws I P) {A B c p n k q s : 𝕜} {j : ℤ} (hk : k = (j : 𝕜))
+theorem InterpretationLaws.pow_eq_zpow_mul_weight_mul_pow (L : InterpretationLaws I P) {A B c p n k q s : 𝕜} {j : ℤ} (hk : k = (j : 𝕜))
     (e : A = c * P.pow B p) (h1 : P.powDefined A n) (h2 : P.powDefined B p) (h3 : P.powDefined B q)
     (hq : q = n * p) (hs : s = p * (n + -1 * k)) :
     P.powDefined A (n + -1 * k) ∧ P.powDefined B s ∧
@@ -54,7 +54,7 @@ theorem Laws.power_weight_value (L : Laws I P) {A B c p n k q s : 𝕜} {j : ℤ
   have z0 := L.alg.ne_zero _ _ h3
   have hc : c ≠ 0 := fun h => a0 (by rw [e, h, zero_mul])
   obtain ⟨d1, e1⟩ := L.shift (e := n + -1 * (j : 𝕜)) 1 (-j) h1 rfl (by push_cast; ring) rfl
-  obtain ⟨d2, e2⟩ := L.shift₂ (e := s) 1 (-j) 0 h3 h2 rfl (by rw [hs, hq]; push_cast; ring) rfl
+  obtain ⟨d2, e2⟩ := L.pow_eq_of_two_exponent_integer_shift (e := s) 1 (-j) 0 h3 h2 rfl (by rw [hs, hq]; push_cast; ring) rfl
   refine ⟨d1, d2, ?_⟩
   rw [e1, e2]
   generalize P.pow A n = X at *
@@ -66,7 +66,7 @@ theorem Laws.power_weight_value (L : Laws I P) {A B c p n k q s : 𝕜} {j : ℤ
   simp only [zpow_neg, mul_zpow, zpow_one, zpow_zero]
   field_simp
 
-theorem Laws.power_weight₂ (L : Laws I P) {A B D : 𝕜 → 𝕜} {B' D' p q r s u t : 𝕜} (hB : HasDerivAt B B' t)
+theorem InterpretationLaws.hasDerivAt_pow_div_two_powers_eq_zero (L : InterpretationLaws I P) {A B D : 𝕜 → 𝕜} {B' D' p q r s u t : 𝕜} (hB : HasDerivAt B B' t)
     (hD : HasDerivAt D D' t) (hA : ∀ᶠ v in 𝓝 t, A v = P.pow (B v) p * P.pow (D v) q)
     (h1 : P.powDefined (A t) r) (h2 : P.powDefined (B t) p) (h2' : P.powDefined (D t) q)
     (h3 : P.powDefined (B t) s) (h3' : P.powDefined (D t) u) (hs : s = p * r) (hu : u = q * r) :
@@ -81,9 +81,9 @@ theorem Laws.power_weight₂ (L : Laws I P) {A B D : 𝕜 → 𝕜} {B' D' p q r
   have y := L.alg.ne_zero _ _ h2
   have z' := L.alg.ne_zero _ _ h3'
   have y' := L.alg.ne_zero _ _ h2'
-  have dA := ((L.deriv_pow hB (.inr h2)).fun_mul (L.deriv_pow hD (.inr h2'))).congr_of_eventuallyEq hA
-  refine ((L.deriv_pow dA (.inr h1)).fun_mul (((L.deriv_pow hB (.inr h3)).fun_mul
-    (L.deriv_pow hD (.inr h3'))).fun_inv (mul_ne_zero z z'))).congr_deriv ?_
+  have dA := ((L.hasDerivAt_pow_comp hB (.inr h2)).fun_mul (L.hasDerivAt_pow_comp hD (.inr h2'))).congr_of_eventuallyEq hA
+  refine ((L.hasDerivAt_pow_comp dA (.inr h1)).fun_mul (((L.hasDerivAt_pow_comp hB (.inr h3)).fun_mul
+    (L.hasDerivAt_pow_comp hD (.inr h3'))).fun_inv (mul_ne_zero z z'))).congr_deriv ?_
   rw [a4, b4, c4, b4', c4']
   generalize P.pow (A t) r = X
   generalize P.pow (B t) s = Z at *
@@ -94,7 +94,7 @@ theorem Laws.power_weight₂ (L : Laws I P) {A B D : 𝕜 → 𝕜} {B' D' p q r
   field_simp
   ring
 
-theorem Laws.power_weight_value₂ (L : Laws I P) {A B D p q n k p' q' s u : 𝕜} {j : ℤ} (hk : k = (j : 𝕜))
+theorem InterpretationLaws.pow_eq_weight_mul_two_powers (L : InterpretationLaws I P) {A B D p q n k p' q' s u : 𝕜} {j : ℤ} (hk : k = (j : 𝕜))
     (e : A = P.pow B p * P.pow D q) (h1 : P.powDefined A n) (h2 : P.powDefined B p) (h2' : P.powDefined D q)
     (h3 : P.powDefined B p') (h3' : P.powDefined D q') (hp : p' = p * n) (hq : q' = q * n)
     (hs : s = p * (n + -1 * k)) (hu : u = q * (n + -1 * k)) :
@@ -106,8 +106,8 @@ theorem Laws.power_weight_value₂ (L : Laws I P) {A B D p q n k p' q' s u : �
   have y0' := L.alg.ne_zero _ _ h2'
   have z0' := L.alg.ne_zero _ _ h3'
   obtain ⟨d1, e1⟩ := L.shift (e := n + -1 * (j : 𝕜)) 1 (-j) h1 rfl (by push_cast; ring) rfl
-  obtain ⟨d2, e2⟩ := L.shift₂ (e := s) 1 (-j) 0 h3 h2 rfl (by rw [hs, hp]; push_cast; ring) rfl
-  obtain ⟨d2', e2'⟩ := L.shift₂ (e := u) 1 (-j) 0 h3' h2' rfl (by rw [hu, hq]; push_cast; ring) rfl
+  obtain ⟨d2, e2⟩ := L.pow_eq_of_two_exponent_integer_shift (e := s) 1 (-j) 0 h3 h2 rfl (by rw [hs, hp]; push_cast; ring) rfl
+  obtain ⟨d2', e2'⟩ := L.pow_eq_of_two_exponent_integer_shift (e := u) 1 (-j) 0 h3' h2' rfl (by rw [hu, hq]; push_cast; ring) rfl
   refine ⟨d1, d2, d2', ?_⟩
   rw [e1, e2, e2']
   generalize P.pow A n = X at *

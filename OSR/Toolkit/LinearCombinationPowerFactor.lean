@@ -15,26 +15,26 @@ namespace OSR.Toolkit
 
 open OSR OSR.Calculus OSR.FractionalPower
 
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : Interp 𝕜} {P : PowerExt I}
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
 /-- `u^s = u^r u^(s - r)`. -/
-theorem Laws.pow_split (L : Laws I P) {u r s : 𝕜} (hr : P.powDefined u r) (hs : P.powDefined u s) :
+theorem InterpretationLaws.pow_eq_pow_mul_pow_sub (L : InterpretationLaws I P) {u r s : 𝕜} (hr : P.powDefined u r) (hs : P.powDefined u s) :
     P.powDefined u (s + -1 * r) ∧ P.pow u s = P.pow u r * P.pow u (s + -1 * r) := by
-  have h := L.alg.combo L.pow (-1) 1 0 (s + -1 * r) hr hs (by push_cast; ring)
+  have h := L.alg.pow_eq_pow_mul_pow_mul_zpow L.pow (-1) 1 0 (s + -1 * r) hr hs (by push_cast; ring)
   have h0 := L.alg.ne_zero _ _ hr
   refine ⟨h.1, ?_⟩
   rw [h.2, zpow_neg_one, zpow_one, zpow_zero, mul_one, mul_inv_cancel_left₀ h0]
 
 /-- `u^r u^(-r) = 1`. -/
-theorem Laws.pow_opposite (L : Laws I P) {u r : 𝕜} (hr : P.powDefined u r) :
+theorem InterpretationLaws.pow_mul_pow_neg (L : InterpretationLaws I P) {u r : 𝕜} (hr : P.powDefined u r) :
     P.powDefined u (-1 * r) ∧ P.pow u r * P.pow u (-1 * r) = 1 := by
-  have h := L.alg.combo L.pow (-1) 0 0 (-1 * r) hr hr (by push_cast; ring)
+  have h := L.alg.pow_eq_pow_mul_pow_mul_zpow L.pow (-1) 0 0 (-1 * r) hr hr (by push_cast; ring)
   have h0 := L.alg.ne_zero _ _ hr
   refine ⟨h.1, ?_⟩
   rw [h.2, zpow_neg_one, zpow_zero, zpow_zero, mul_one, mul_one, mul_inv_cancel₀ h0]
 
 /-- `(u^r w)^p = u^(p r) w^p` for an integer `p`. -/
-theorem Laws.pow_factor (L : Laws I P) {u r p w v : 𝕜} (hp : ∃ k : ℤ, p = k)
+theorem InterpretationLaws.pow_mul_exponent_mul_pow_of_int (L : InterpretationLaws I P) {u r p w v : 𝕜} (hp : ∃ k : ℤ, p = k)
     (hr : P.powDefined u r) (hv : P.powDefined v p) (e : v = P.pow u r * w) :
     P.powDefined u (p * r) ∧ P.powDefined w p ∧ P.pow u (p * r) * P.pow w p = P.pow v p := by
   obtain ⟨k, rfl⟩ := hp

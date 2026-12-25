@@ -16,7 +16,7 @@ namespace OSR.Toolkit
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
 
 /-- The power of the linear factor is defined where the power of the quadratic is, and gives it. -/
-theorem perfectSquare_pow {I : Interp 𝕜} {P : PowerExt I} (K : PowerCalc I P) {a b c : 𝕜} (k : ℤ)
+theorem perfect_square_pow {I : FieldInterpretation 𝕜} {P : PowerExtension I} (K : PowerDerivativeLaws I P) {a b c : 𝕜} (k : ℤ)
     (h : b ^ 2 + -(4 * a * c) = 0) (hc : c ≠ 0) (x : 𝕜)
     (hx : P.powDefined (a + b * x + c * x ^ 2) k) :
     P.powDefined (b * 2⁻¹ + c * x) (2 * k) ∧

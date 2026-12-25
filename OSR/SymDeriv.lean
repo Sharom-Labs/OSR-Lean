@@ -20,62 +20,62 @@ with an exponent free of `x`.
 is applied in its region of differentiability, each divisor is nonzero, and each power has an
 integer exponent free of `x` with a nonzero base or a nonnegative exponent), the value of `e`
 has strict derivative the value of `d x e`. The derivative facts of an interpretation are
-collected in `Calc`; `Calc.real` and `Calc.complex` give them for ℝ and ℂ. -/
+collected in `Calc`; `DerivativeLaws.real` and `DerivativeLaws.complex` give them for ℝ and ℂ. -/
 
-namespace OSR.SymDeriv
+namespace OSR.SymbolicDerivative
 open OSR OSR.Calculus Filter Topology
 
 /-- The derivative of an expression with respect to `x`. -/
-def d (x : String) : Expr → Expr
+def derivativeExpr (x : String) : Expr → Expr
   | .var n => if n = x then .int 1 else .int 0
   | .int _ => .int 0
   | .const _ => .int 0
-  | .app1 .neg a => .app1 .neg (d x a)
-  | .app1 .sin a => .app2 .mul (.app1 .cos a) (d x a)
-  | .app1 .cos a => .app2 .mul (.app1 .neg (.app1 .sin a)) (d x a)
-  | .app1 .exp a => .app2 .mul (.app1 .exp a) (d x a)
-  | .app1 .ln a => .app2 .mul (.pow a (.int (-1))) (d x a)
-  | .app1 .tan a => .app2 .mul (.app2 .div (.int 1) (.pow (.app1 .cos a) (.int 2))) (d x a)
+  | .app1 .neg a => .app1 .neg (derivativeExpr x a)
+  | .app1 .sin a => .app2 .mul (.app1 .cos a) (derivativeExpr x a)
+  | .app1 .cos a => .app2 .mul (.app1 .neg (.app1 .sin a)) (derivativeExpr x a)
+  | .app1 .exp a => .app2 .mul (.app1 .exp a) (derivativeExpr x a)
+  | .app1 .ln a => .app2 .mul (.pow a (.int (-1))) (derivativeExpr x a)
+  | .app1 .tan a => .app2 .mul (.app2 .div (.int 1) (.pow (.app1 .cos a) (.int 2))) (derivativeExpr x a)
   | .app1 .arctan a =>
-    .app2 .mul (.app2 .div (.int 1) (.app2 .add (.int 1) (.pow a (.int 2)))) (d x a)
-  | .app1 .sinh a => .app2 .mul (.app1 .cosh a) (d x a)
-  | .app1 .cosh a => .app2 .mul (.app1 .sinh a) (d x a)
+    .app2 .mul (.app2 .div (.int 1) (.app2 .add (.int 1) (.pow a (.int 2)))) (derivativeExpr x a)
+  | .app1 .sinh a => .app2 .mul (.app1 .cosh a) (derivativeExpr x a)
+  | .app1 .cosh a => .app2 .mul (.app1 .sinh a) (derivativeExpr x a)
   | .app1 .arcsin a => .app2 .mul (.app2 .div (.int 1)
-      (.app2 .root (.app2 .sub (.int 1) (.pow a (.int 2))) (.int 2))) (d x a)
+      (.app2 .root (.app2 .sub (.int 1) (.pow a (.int 2))) (.int 2))) (derivativeExpr x a)
   | .app1 .arccos a => .app2 .mul (.app1 .neg (.app2 .div (.int 1)
-      (.app2 .root (.app2 .sub (.int 1) (.pow a (.int 2))) (.int 2)))) (d x a)
-  | .app1 .sec a => .app2 .mul (.app2 .div (.app1 .sin a) (.pow (.app1 .cos a) (.int 2))) (d x a)
+      (.app2 .root (.app2 .sub (.int 1) (.pow a (.int 2))) (.int 2)))) (derivativeExpr x a)
+  | .app1 .sec a => .app2 .mul (.app2 .div (.app1 .sin a) (.pow (.app1 .cos a) (.int 2))) (derivativeExpr x a)
   | .app1 .csc a =>
-    .app2 .mul (.app1 .neg (.app2 .div (.app1 .cos a) (.pow (.app1 .sin a) (.int 2)))) (d x a)
+    .app2 .mul (.app1 .neg (.app2 .div (.app1 .cos a) (.pow (.app1 .sin a) (.int 2)))) (derivativeExpr x a)
   | .app1 .cot a =>
-    .app2 .mul (.app1 .neg (.app2 .div (.int 1) (.pow (.app1 .sin a) (.int 2)))) (d x a)
-  | .app1 .tanh a => .app2 .mul (.app2 .div (.int 1) (.pow (.app1 .cosh a) (.int 2))) (d x a)
+    .app2 .mul (.app1 .neg (.app2 .div (.int 1) (.pow (.app1 .sin a) (.int 2)))) (derivativeExpr x a)
+  | .app1 .tanh a => .app2 .mul (.app2 .div (.int 1) (.pow (.app1 .cosh a) (.int 2))) (derivativeExpr x a)
   | .app1 .sech a =>
-    .app2 .mul (.app1 .neg (.app2 .div (.app1 .sinh a) (.pow (.app1 .cosh a) (.int 2)))) (d x a)
+    .app2 .mul (.app1 .neg (.app2 .div (.app1 .sinh a) (.pow (.app1 .cosh a) (.int 2)))) (derivativeExpr x a)
   | .app1 .csch a =>
-    .app2 .mul (.app1 .neg (.app2 .div (.app1 .cosh a) (.pow (.app1 .sinh a) (.int 2)))) (d x a)
+    .app2 .mul (.app1 .neg (.app2 .div (.app1 .cosh a) (.pow (.app1 .sinh a) (.int 2)))) (derivativeExpr x a)
   | .app1 .coth a =>
-    .app2 .mul (.app1 .neg (.app2 .div (.int 1) (.pow (.app1 .sinh a) (.int 2)))) (d x a)
+    .app2 .mul (.app1 .neg (.app2 .div (.int 1) (.pow (.app1 .sinh a) (.int 2)))) (derivativeExpr x a)
   | .app1 .arctanh a =>
-    .app2 .mul (.app2 .div (.int 1) (.app2 .sub (.int 1) (.pow a (.int 2)))) (d x a)
+    .app2 .mul (.app2 .div (.int 1) (.app2 .sub (.int 1) (.pow a (.int 2)))) (derivativeExpr x a)
   | .app1 .arcsinh a => .app2 .mul (.app2 .div (.int 1)
-      (.app2 .root (.app2 .add (.pow a (.int 2)) (.int 1)) (.int 2))) (d x a)
+      (.app2 .root (.app2 .add (.pow a (.int 2)) (.int 1)) (.int 2))) (derivativeExpr x a)
   | .app1 _ _ => .int 0
-  | .app2 .add a b => .app2 .add (d x a) (d x b)
-  | .app2 .sub a b => .app2 .sub (d x a) (d x b)
-  | .app2 .mul a b => .app2 .add (.app2 .mul (d x a) b) (.app2 .mul a (d x b))
+  | .app2 .add a b => .app2 .add (derivativeExpr x a) (derivativeExpr x b)
+  | .app2 .sub a b => .app2 .sub (derivativeExpr x a) (derivativeExpr x b)
+  | .app2 .mul a b => .app2 .add (.app2 .mul (derivativeExpr x a) b) (.app2 .mul a (derivativeExpr x b))
   | .app2 .div a b =>
-    .app2 .div (.app2 .sub (.app2 .mul (d x a) b) (.app2 .mul a (d x b))) (.pow b (.int 2))
+    .app2 .div (.app2 .sub (.app2 .mul (derivativeExpr x a) b) (.app2 .mul a (derivativeExpr x b))) (.pow b (.int 2))
   | .app2 .root a n =>
-    .app2 .mul (.app2 .div (.int 1) (.app2 .mul (.int 2) (.app2 .root a n))) (d x a)
-  | .pow a e => .app2 .mul (.app2 .mul e (.pow a (.app2 .add e (.int (-1))))) (d x a)
-  -- core v2 constructors are not differentiated symbolically (`Ok` is false)
+    .app2 .mul (.app2 .div (.int 1) (.app2 .mul (.int 2) (.app2 .root a n))) (derivativeExpr x a)
+  | .pow a e => .app2 .mul (.app2 .mul e (.pow a (.app2 .add e (.int (-1))))) (derivativeExpr x a)
+  -- core v2 constructors are not differentiated symbolically (`IsDifferentiable` is false)
   | .nil | .cons _ _ | .head _ _ | .fn _ _ | .bind _ _ _ _ => .int 0
 
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 
-/-- The derivative facts of an interpretation used by `d`. -/
-structure Calc (I : Interp 𝕜) where
+/-- The derivative facts of an interpretation used by `derivativeExpr`. -/
+structure DerivativeLaws (I : FieldInterpretation 𝕜) where
   /-- Where `ln` is differentiable. -/
   lnOk : 𝕜 → Prop
   /-- Where the square root is differentiable. -/
@@ -110,7 +110,7 @@ structure Calc (I : Interp 𝕜) where
     HasStrictDerivAt (I.fn .arccos) (-(1 / I.root (1 - z ^ (2 : ℤ)) ((2 : ℤ) : 𝕜))) z
   acosOpen : ∀ z, acosOk z → ∀ᶠ w in 𝓝 z, I.fnDefined .arccos w
   /-- Where `sec`, `csc`, `cot`, `tanh`, `sech`, `csch` are differentiable. -/
-  fnOk : Op1 → 𝕜 → Prop
+  fnOk : UnaryOperation → 𝕜 → Prop
   sec : ∀ z, fnOk .sec z → HasStrictDerivAt (I.fn .sec) (I.sin z / I.cos z ^ (2 : ℤ)) z
   csc : ∀ z, fnOk .csc z → HasStrictDerivAt (I.fn .csc) (-(I.cos z / I.sin z ^ (2 : ℤ))) z
   cot : ∀ z, fnOk .cot z → HasStrictDerivAt (I.fn .cot) (-(1 / I.sin z ^ (2 : ℤ))) z
@@ -126,42 +126,42 @@ structure Calc (I : Interp 𝕜) where
     HasStrictDerivAt (I.fn .arcsinh) (1 / I.root (z ^ (2 : ℤ) + 1) ((2 : ℤ) : 𝕜)) z
   fnOpen : ∀ o z, fnOk o z → ∀ᶠ w in 𝓝 z, I.fnDefined o w
 
-variable {I : Interp 𝕜}
+variable {I : FieldInterpretation 𝕜}
 
-/-- Where `d` is a derivative: the conditions of `hasStrictDerivAt_eval` at the assignment
+/-- Where `derivativeExpr` is a derivative: the conditions of `hasStrictDerivAt_eval` at the assignment
 `ρ` (whose value at `x` is the point). -/
-def Ok (C : Calc I) (x : String) (ρ : String → 𝕜) : Expr → Prop
+def IsDifferentiable (C : DerivativeLaws I) (x : String) (ρ : String → 𝕜) : Expr → Prop
   | .var _ => True
   | .int _ => True
   | .const _ => True
-  | .app1 .neg a => Ok C x ρ a
-  | .app1 .sin a => Ok C x ρ a
-  | .app1 .cos a => Ok C x ρ a
-  | .app1 .exp a => Ok C x ρ a
-  | .app1 .ln a => Ok C x ρ a ∧ C.lnOk (eval I ρ a)
-  | .app1 .tan a => Ok C x ρ a ∧ C.tanOk (eval I ρ a)
-  | .app1 .arctan a => Ok C x ρ a ∧ C.arctanOk (eval I ρ a)
-  | .app1 .sinh a => Ok C x ρ a
-  | .app1 .cosh a => Ok C x ρ a
-  | .app1 .arcsin a => Ok C x ρ a ∧ C.asinOk (eval I ρ a)
-  | .app1 .arccos a => Ok C x ρ a ∧ C.acosOk (eval I ρ a)
-  | .app1 .sec a => Ok C x ρ a ∧ C.fnOk .sec (eval I ρ a)
-  | .app1 .csc a => Ok C x ρ a ∧ C.fnOk .csc (eval I ρ a)
-  | .app1 .cot a => Ok C x ρ a ∧ C.fnOk .cot (eval I ρ a)
-  | .app1 .tanh a => Ok C x ρ a ∧ C.fnOk .tanh (eval I ρ a)
-  | .app1 .sech a => Ok C x ρ a ∧ C.fnOk .sech (eval I ρ a)
-  | .app1 .csch a => Ok C x ρ a ∧ C.fnOk .csch (eval I ρ a)
-  | .app1 .coth a => Ok C x ρ a ∧ C.fnOk .coth (eval I ρ a)
-  | .app1 .arctanh a => Ok C x ρ a ∧ C.fnOk .arctanh (eval I ρ a)
-  | .app1 .arcsinh a => Ok C x ρ a ∧ C.fnOk .arcsinh (eval I ρ a)
+  | .app1 .neg a => IsDifferentiable C x ρ a
+  | .app1 .sin a => IsDifferentiable C x ρ a
+  | .app1 .cos a => IsDifferentiable C x ρ a
+  | .app1 .exp a => IsDifferentiable C x ρ a
+  | .app1 .ln a => IsDifferentiable C x ρ a ∧ C.lnOk (eval I ρ a)
+  | .app1 .tan a => IsDifferentiable C x ρ a ∧ C.tanOk (eval I ρ a)
+  | .app1 .arctan a => IsDifferentiable C x ρ a ∧ C.arctanOk (eval I ρ a)
+  | .app1 .sinh a => IsDifferentiable C x ρ a
+  | .app1 .cosh a => IsDifferentiable C x ρ a
+  | .app1 .arcsin a => IsDifferentiable C x ρ a ∧ C.asinOk (eval I ρ a)
+  | .app1 .arccos a => IsDifferentiable C x ρ a ∧ C.acosOk (eval I ρ a)
+  | .app1 .sec a => IsDifferentiable C x ρ a ∧ C.fnOk .sec (eval I ρ a)
+  | .app1 .csc a => IsDifferentiable C x ρ a ∧ C.fnOk .csc (eval I ρ a)
+  | .app1 .cot a => IsDifferentiable C x ρ a ∧ C.fnOk .cot (eval I ρ a)
+  | .app1 .tanh a => IsDifferentiable C x ρ a ∧ C.fnOk .tanh (eval I ρ a)
+  | .app1 .sech a => IsDifferentiable C x ρ a ∧ C.fnOk .sech (eval I ρ a)
+  | .app1 .csch a => IsDifferentiable C x ρ a ∧ C.fnOk .csch (eval I ρ a)
+  | .app1 .coth a => IsDifferentiable C x ρ a ∧ C.fnOk .coth (eval I ρ a)
+  | .app1 .arctanh a => IsDifferentiable C x ρ a ∧ C.fnOk .arctanh (eval I ρ a)
+  | .app1 .arcsinh a => IsDifferentiable C x ρ a ∧ C.fnOk .arcsinh (eval I ρ a)
   | .app1 _ _ => False
-  | .app2 .add a b => Ok C x ρ a ∧ Ok C x ρ b
-  | .app2 .sub a b => Ok C x ρ a ∧ Ok C x ρ b
-  | .app2 .mul a b => Ok C x ρ a ∧ Ok C x ρ b
-  | .app2 .div a b => Ok C x ρ a ∧ Ok C x ρ b ∧ eval I ρ b ≠ 0
-  | .app2 .root a n => Ok C x ρ a ∧ x ∉ n.varList ∧ I.toInt? (eval I ρ n) = some 2 ∧
+  | .app2 .add a b => IsDifferentiable C x ρ a ∧ IsDifferentiable C x ρ b
+  | .app2 .sub a b => IsDifferentiable C x ρ a ∧ IsDifferentiable C x ρ b
+  | .app2 .mul a b => IsDifferentiable C x ρ a ∧ IsDifferentiable C x ρ b
+  | .app2 .div a b => IsDifferentiable C x ρ a ∧ IsDifferentiable C x ρ b ∧ eval I ρ b ≠ 0
+  | .app2 .root a n => IsDifferentiable C x ρ a ∧ x ∉ n.varList ∧ I.toInt? (eval I ρ n) = some 2 ∧
       C.rootOk (eval I ρ a)
-  | .pow a e => Ok C x ρ a ∧ x ∉ e.varList ∧
+  | .pow a e => IsDifferentiable C x ρ a ∧ x ∉ e.varList ∧
       ∃ m, I.toInt? (eval I ρ e) = some m ∧ (eval I ρ a ≠ 0 ∨ 0 ≤ m)
   | .nil | .cons _ _ | .head _ _ | .fn _ _ | .bind _ _ _ _ => False
 
@@ -172,11 +172,11 @@ theorem eval_update_free (env : String → 𝕜) {x : String} {e : Expr} (h : x 
     have : n ≠ x := fun h' => h (h' ▸ hn)
     simp [Function.update, this]
 
-/-- **Soundness of `d`.** -/
-theorem hasStrictDerivAt_eval (C : Calc I) (x : String) (env : String → 𝕜) (t : 𝕜) :
-    ∀ e : Expr, Ok C x (Function.update env x t) e →
+/-- **Soundness of `derivativeExpr`.** -/
+theorem hasStrictDerivAt_eval (C : DerivativeLaws I) (x : String) (env : String → 𝕜) (t : 𝕜) :
+    ∀ e : Expr, IsDifferentiable C x (Function.update env x t) e →
       HasStrictDerivAt (fun v => eval I (Function.update env x v) e)
-        (eval I (Function.update env x t) (d x e)) t := by
+        (eval I (Function.update env x t) (derivativeExpr x e)) t := by
   intro e
   induction e with
   | var n =>
@@ -187,18 +187,18 @@ theorem hasStrictDerivAt_eval (C : Calc I) (x : String) (env : String → 𝕜) 
         funext v; simp [eval]
       rw [hf]
       convert hasStrictDerivAt_id t using 1
-      all_goals first | rfl | simp [d, eval]
+      all_goals first | rfl | simp [derivativeExpr, eval]
     · have hf : (fun v => eval I (Function.update env x v) (.var n)) = fun _ => env n := by
         funext v; simp [eval, Function.update, hn]
       rw [hf]
-      simpa [eval, d, hn] using hasStrictDerivAt_const t (env n)
+      simpa [eval, derivativeExpr, hn] using hasStrictDerivAt_const t (env n)
   | int z =>
     intro _
-    simpa [eval, d] using hasStrictDerivAt_const t (z : 𝕜)
+    simpa [eval, derivativeExpr] using hasStrictDerivAt_const t (z : 𝕜)
   | const c =>
     intro _
     cases c
-    simpa [eval, d] using hasStrictDerivAt_const t I.pi
+    simpa [eval, derivativeExpr] using hasStrictDerivAt_const t I.pi
   | app1 o a ih =>
     intro h
     cases o
@@ -207,79 +207,79 @@ theorem hasStrictDerivAt_eval (C : Calc I) (x : String) (env : String → 𝕜) 
     case cos => exact (C.cos _).comp t (ih h)
     case exp => exact (C.exp _).comp t (ih h)
     case ln =>
-      have hm1 : I.toInt? (((-1 : ℤ)) : 𝕜) = some (-1) := Interp.toInt?_cast I (-1)
+      have hm1 : I.toInt? (((-1 : ℤ)) : 𝕜) = some (-1) := FieldInterpretation.toInt?_cast I (-1)
       convert (C.ln _ h.2).comp t (ih h.1) using 1
       · rfl
-      · simp only [d, eval]
+      · simp only [derivativeExpr, eval]
         simp only [hm1, zpow_neg_one]
     case sinh => exact (C.sinh _).comp t (ih h)
     case cosh => exact (C.cosh _).comp t (ih h)
     case tan =>
-      have h2 : I.toInt? (((2 : ℤ)) : 𝕜) = some 2 := Interp.toInt?_cast I 2
+      have h2 : I.toInt? (((2 : ℤ)) : 𝕜) = some 2 := FieldInterpretation.toInt?_cast I 2
       convert (C.tan _ h.2).comp t (ih h.1) using 1
       · rfl
-      · simp only [d, eval, h2, Int.cast_one]
+      · simp only [derivativeExpr, eval, h2, Int.cast_one]
     case arctan =>
-      have h2 : I.toInt? (((2 : ℤ)) : 𝕜) = some 2 := Interp.toInt?_cast I 2
+      have h2 : I.toInt? (((2 : ℤ)) : 𝕜) = some 2 := FieldInterpretation.toInt?_cast I 2
       convert (C.arctan _ h.2).comp t (ih h.1) using 1
       · rfl
-      · simp only [d, eval, h2, Int.cast_one]
+      · simp only [derivativeExpr, eval, h2, Int.cast_one]
     case arcsin =>
-      have h2 : I.toInt? (((2 : ℤ)) : 𝕜) = some 2 := Interp.toInt?_cast I 2
+      have h2 : I.toInt? (((2 : ℤ)) : 𝕜) = some 2 := FieldInterpretation.toInt?_cast I 2
       convert (C.asin _ h.2).comp t (ih h.1) using 1
       · rfl
-      · simp only [d, eval, h2, Int.cast_one]
+      · simp only [derivativeExpr, eval, h2, Int.cast_one]
     case arccos =>
-      have h2 : I.toInt? (((2 : ℤ)) : 𝕜) = some 2 := Interp.toInt?_cast I 2
+      have h2 : I.toInt? (((2 : ℤ)) : 𝕜) = some 2 := FieldInterpretation.toInt?_cast I 2
       convert (C.acos _ h.2).comp t (ih h.1) using 1
       · rfl
-      · simp only [d, eval, h2, Int.cast_one]
+      · simp only [derivativeExpr, eval, h2, Int.cast_one]
     case sec =>
-      have h2 : I.toInt? (((2 : ℤ)) : 𝕜) = some 2 := Interp.toInt?_cast I 2
+      have h2 : I.toInt? (((2 : ℤ)) : 𝕜) = some 2 := FieldInterpretation.toInt?_cast I 2
       convert (C.sec _ h.2).comp t (ih h.1) using 1
       · rfl
-      · simp only [d, eval, h2]
+      · simp only [derivativeExpr, eval, h2]
     case csc =>
-      have h2 : I.toInt? (((2 : ℤ)) : 𝕜) = some 2 := Interp.toInt?_cast I 2
+      have h2 : I.toInt? (((2 : ℤ)) : 𝕜) = some 2 := FieldInterpretation.toInt?_cast I 2
       convert (C.csc _ h.2).comp t (ih h.1) using 1
       · rfl
-      · simp only [d, eval, h2]
+      · simp only [derivativeExpr, eval, h2]
     case cot =>
-      have h2 : I.toInt? (((2 : ℤ)) : 𝕜) = some 2 := Interp.toInt?_cast I 2
+      have h2 : I.toInt? (((2 : ℤ)) : 𝕜) = some 2 := FieldInterpretation.toInt?_cast I 2
       convert (C.cot _ h.2).comp t (ih h.1) using 1
       · rfl
-      · simp only [d, eval, h2, Int.cast_one]
+      · simp only [derivativeExpr, eval, h2, Int.cast_one]
     case tanh =>
-      have h2 : I.toInt? (((2 : ℤ)) : 𝕜) = some 2 := Interp.toInt?_cast I 2
+      have h2 : I.toInt? (((2 : ℤ)) : 𝕜) = some 2 := FieldInterpretation.toInt?_cast I 2
       convert (C.tanh _ h.2).comp t (ih h.1) using 1
       · rfl
-      · simp only [d, eval, h2, Int.cast_one]
+      · simp only [derivativeExpr, eval, h2, Int.cast_one]
     case sech =>
-      have h2 : I.toInt? (((2 : ℤ)) : 𝕜) = some 2 := Interp.toInt?_cast I 2
+      have h2 : I.toInt? (((2 : ℤ)) : 𝕜) = some 2 := FieldInterpretation.toInt?_cast I 2
       convert (C.sech _ h.2).comp t (ih h.1) using 1
       · rfl
-      · simp only [d, eval, h2]
+      · simp only [derivativeExpr, eval, h2]
     case csch =>
-      have h2 : I.toInt? (((2 : ℤ)) : 𝕜) = some 2 := Interp.toInt?_cast I 2
+      have h2 : I.toInt? (((2 : ℤ)) : 𝕜) = some 2 := FieldInterpretation.toInt?_cast I 2
       convert (C.csch _ h.2).comp t (ih h.1) using 1
       · rfl
-      · simp only [d, eval, h2]
+      · simp only [derivativeExpr, eval, h2]
     case coth =>
-      have h2 : I.toInt? (((2 : ℤ)) : 𝕜) = some 2 := Interp.toInt?_cast I 2
+      have h2 : I.toInt? (((2 : ℤ)) : 𝕜) = some 2 := FieldInterpretation.toInt?_cast I 2
       convert (C.coth _ h.2).comp t (ih h.1) using 1
       · rfl
-      · simp only [d, eval, h2, Int.cast_one]
+      · simp only [derivativeExpr, eval, h2, Int.cast_one]
     case arctanh =>
-      have h2 : I.toInt? (((2 : ℤ)) : 𝕜) = some 2 := Interp.toInt?_cast I 2
+      have h2 : I.toInt? (((2 : ℤ)) : 𝕜) = some 2 := FieldInterpretation.toInt?_cast I 2
       convert (C.arctanh _ h.2).comp t (ih h.1) using 1
       · rfl
-      · simp only [d, eval, h2, Int.cast_one]
+      · simp only [derivativeExpr, eval, h2, Int.cast_one]
     case arcsinh =>
-      have h2 : I.toInt? (((2 : ℤ)) : 𝕜) = some 2 := Interp.toInt?_cast I 2
+      have h2 : I.toInt? (((2 : ℤ)) : 𝕜) = some 2 := FieldInterpretation.toInt?_cast I 2
       convert (C.arcsinh _ h.2).comp t (ih h.1) using 1
       · rfl
-      · simp only [d, eval, h2, Int.cast_one]
-    all_goals exact (by simp [Ok] at h)
+      · simp only [derivativeExpr, eval, h2, Int.cast_one]
+    all_goals exact (by simp [IsDifferentiable] at h)
   | app2 o a b iha ihb =>
     intro h
     cases o
@@ -287,10 +287,10 @@ theorem hasStrictDerivAt_eval (C : Calc I) (x : String) (env : String → 𝕜) 
     case sub => exact (iha h.1).sub (ihb h.2)
     case mul => exact (iha h.1).mul (ihb h.2)
     case div =>
-      have h2 : I.toInt? (((2 : ℤ)) : 𝕜) = some 2 := Interp.toInt?_cast I 2
+      have h2 : I.toInt? (((2 : ℤ)) : 𝕜) = some 2 := FieldInterpretation.toInt?_cast I 2
       convert (iha h.1).div (ihb h.2.1) h.2.2 using 1
       · rfl
-      · simp only [d, eval]
+      · simp only [derivativeExpr, eval]
         simp only [h2, zpow_ofNat]
     case root =>
       obtain ⟨ha, hx, h2, hr⟩ := h
@@ -299,14 +299,14 @@ theorem hasStrictDerivAt_eval (C : Calc I) (x : String) (env : String → 𝕜) 
       convert (C.root _ _ hr h2).comp t (iha ha) using 1
       · funext v
         simp only [eval, Function.comp_apply, hn v]
-      · simp only [d, eval]
+      · simp only [derivativeExpr, eval]
         push_cast
         ring
-  | nil => intro h; simp [Ok] at h
-  | cons _ _ _ _ => intro h; simp [Ok] at h
-  | head _ _ _ => intro h; simp [Ok] at h
-  | fn _ _ _ => intro h; simp [Ok] at h
-  | bind _ _ _ _ _ _ => intro h; simp [Ok] at h
+  | nil => intro h; simp [IsDifferentiable] at h
+  | cons _ _ _ _ => intro h; simp [IsDifferentiable] at h
+  | head _ _ _ => intro h; simp [IsDifferentiable] at h
+  | fn _ _ _ => intro h; simp [IsDifferentiable] at h
+  | bind _ _ _ _ _ _ => intro h; simp [IsDifferentiable] at h
   | pow a e iha ihe =>
     intro h
     obtain ⟨ha, hx, m, hm, h0⟩ := h
@@ -318,19 +318,19 @@ theorem hasStrictDerivAt_eval (C : Calc I) (x : String) (env : String → 𝕜) 
     convert (hasStrictDerivAt_zpow m _ h0).comp t (iha ha) using 1
     · funext v
       simp only [eval, Function.comp_apply, he v, hm]
-    · simp only [d, eval]
+    · simp only [derivativeExpr, eval]
       rw [hm1, hE]
 
 /-- The derivative facts of the real interpretation. -/
-noncomputable def Calc.real : Calc Interp.real where
+noncomputable def DerivativeLaws.real : DerivativeLaws FieldInterpretation.real where
   lnOk z := 0 < z
   rootOk z := 0 < z
   sin z := Real.hasStrictDerivAt_sin z
   cos z := Real.hasStrictDerivAt_cos z
   exp z := Real.hasStrictDerivAt_exp z
   ln z hz := Real.hasStrictDerivAt_log hz.ne'
-  root z n hz _ := by simpa [Interp.real] using Real.hasStrictDerivAt_sqrt hz.ne'
-  lnOpen z hz := by simpa [Interp.real] using eventually_gt_nhds hz
+  root z n hz _ := by simpa [FieldInterpretation.real] using Real.hasStrictDerivAt_sqrt hz.ne'
+  lnOpen z hz := by simpa [FieldInterpretation.real] using eventually_gt_nhds hz
   rootOpen z n hz hn := by
     filter_upwards [eventually_gt_nhds hz] with w hw
     exact ⟨hn, hw.le⟩
@@ -338,21 +338,21 @@ noncomputable def Calc.real : Calc Interp.real where
   arctanOk _ := True
   asinOk z := -1 < z ∧ z < 1
   acosOk z := -1 < z ∧ z < 1
-  tan z hz := by simpa [Interp.real] using Real.hasStrictDerivAt_tan hz
+  tan z hz := by simpa [FieldInterpretation.real] using Real.hasStrictDerivAt_tan hz
   tanOpen z hz := Real.continuous_cos.continuousAt.eventually_ne hz
-  arctan z _ := by simpa [Interp.real] using Real.hasStrictDerivAt_arctan z
+  arctan z _ := by simpa [FieldInterpretation.real] using Real.hasStrictDerivAt_arctan z
   arctanOpen _ _ := Filter.Eventually.of_forall fun _ => trivial
   sinh z := Real.hasStrictDerivAt_sinh z
   cosh z := Real.hasStrictDerivAt_cosh z
   sinhDef _ := trivial
   coshDef _ := trivial
   asin z hz := by
-    simpa [Interp.real] using Real.hasStrictDerivAt_arcsin (by linarith [hz.1]) (by linarith [hz.2])
+    simpa [FieldInterpretation.real] using Real.hasStrictDerivAt_arcsin (by linarith [hz.1]) (by linarith [hz.2])
   asinOpen z hz := by
     filter_upwards [Ioo_mem_nhds hz.1 hz.2] with w hw
     exact ⟨hw.1.le, hw.2.le⟩
   acos z hz := by
-    simpa [Interp.real] using Real.hasStrictDerivAt_arccos (by linarith [hz.1]) (by linarith [hz.2])
+    simpa [FieldInterpretation.real] using Real.hasStrictDerivAt_arccos (by linarith [hz.1]) (by linarith [hz.2])
   acosOpen z hz := by
     filter_upwards [Ioo_mem_nhds hz.1 hz.2] with w hw
     exact ⟨hw.1.le, hw.2.le⟩
@@ -365,40 +365,40 @@ noncomputable def Calc.real : Calc Interp.real where
   sec z hz := by
     have h := (hasStrictDerivAt_const z (1 : ℝ)).div (Real.hasStrictDerivAt_cos z) hz
     convert h using 1
-    · funext w; simp [Interp.real, Fn.sec]
-    · simp [Interp.real]
+    · funext w; simp [FieldInterpretation.real, RealFunctions.sec]
+    · simp [FieldInterpretation.real]
   csc z hz := by
     have h := (hasStrictDerivAt_const z (1 : ℝ)).div (Real.hasStrictDerivAt_sin z) hz
     convert h using 1
-    · funext w; simp [Interp.real, Fn.csc]
-    · simp [Interp.real]; ring
+    · funext w; simp [FieldInterpretation.real, RealFunctions.csc]
+    · simp [FieldInterpretation.real]; ring
   cot z hz := by
     have h := (Real.hasStrictDerivAt_cos z).div (Real.hasStrictDerivAt_sin z) hz
     convert h using 1
-    · funext w; simp [Interp.real, Real.cot_eq_cos_div_sin]
+    · funext w; simp [FieldInterpretation.real, Real.cot_eq_cos_div_sin]
     · have hs := Real.sin_sq_add_cos_sq z
-      simp [Interp.real]
+      simp [FieldInterpretation.real]
       field_simp
       linear_combination hs
   tanh z _ := by
     have hc : Real.cosh z ≠ 0 := (Real.cosh_pos z).ne'
     have h := (Real.hasStrictDerivAt_sinh z).div (Real.hasStrictDerivAt_cosh z) hc
     convert h using 1
-    · funext w; simp [Interp.real, Real.tanh_eq_sinh_div_cosh]
+    · funext w; simp [FieldInterpretation.real, Real.tanh_eq_sinh_div_cosh]
     · have hs := Real.cosh_sq_sub_sinh_sq z
-      simp [Interp.real]
+      simp [FieldInterpretation.real]
       field_simp
       linear_combination -hs
   sech z _ := by
     have h := (hasStrictDerivAt_const z (1 : ℝ)).div (Real.hasStrictDerivAt_cosh z) (Real.cosh_pos z).ne'
     convert h using 1
-    · funext w; simp [Interp.real, Fn.sech]
-    · simp [Interp.real]; ring
+    · funext w; simp [FieldInterpretation.real, RealFunctions.sech]
+    · simp [FieldInterpretation.real]; ring
   csch z hz := by
     have h := (hasStrictDerivAt_const z (1 : ℝ)).div (Real.hasStrictDerivAt_sinh z) hz
     convert h using 1
-    · funext w; simp [Interp.real, Fn.csch]
-    · simp [Interp.real]; ring
+    · funext w; simp [FieldInterpretation.real, RealFunctions.csch]
+    · simp [FieldInterpretation.real]; ring
   coth _ hz := False.elim hz
   arctanh _ hz := False.elim hz
   arcsinh _ hz := False.elim hz
@@ -413,7 +413,7 @@ noncomputable def Calc.real : Calc Interp.real where
     all_goals exact hz.elim
 
 namespace FnC
-open OSR.FnC
+open OSR.ComplexFunctions
 
 theorem sqrt_re_pos {w : ℂ} (hw : w ∈ Complex.slitPlane) : 0 < (sqrt w).re := by
   have hw0 : w ≠ 0 := Complex.slitPlane_ne_zero hw
@@ -525,7 +525,7 @@ end FnC
 
 /-- The derivative facts of the complex interpretation (principal logarithm and principal
 square root off the cut along the negative reals). -/
-noncomputable def Calc.complex : Calc Interp.complex where
+noncomputable def DerivativeLaws.complex : DerivativeLaws FieldInterpretation.complex where
   lnOk z := z ∈ Complex.slitPlane
   rootOk z := z ∈ Complex.slitPlane
   sin z := Complex.hasStrictDerivAt_sin z
@@ -534,16 +534,16 @@ noncomputable def Calc.complex : Calc Interp.complex where
   ln _ hz := Complex.hasStrictDerivAt_log hz
   root z _ hz _ := by
     have hz0 : z ≠ 0 := Complex.slitPlane_ne_zero hz
-    have hs : FnC.sqrt z ^ 2 = z := Complex.cpow_ofNat_inv_pow z 2
-    have hs0 : FnC.sqrt z ≠ 0 := by
+    have hs : ComplexFunctions.sqrt z ^ 2 = z := Complex.cpow_ofNat_inv_pow z 2
+    have hs0 : ComplexFunctions.sqrt z ≠ 0 := by
       intro h0
       rw [h0] at hs
       exact hz0 (by simpa using hs.symm)
     have h := Complex.hasStrictDerivAt_cpow_const (c := (2⁻¹ : ℂ)) hz
     refine h.congr_deriv ?_
     rw [Complex.cpow_sub _ _ hz0, Complex.cpow_one]
-    show 2⁻¹ * (FnC.sqrt z / z) = 1 / (2 * FnC.sqrt z)
-    generalize FnC.sqrt z = s at hs hs0 ⊢
+    show 2⁻¹ * (ComplexFunctions.sqrt z / z) = 1 / (2 * ComplexFunctions.sqrt z)
+    generalize ComplexFunctions.sqrt z = s at hs hs0 ⊢
     subst hs
     first | (field_simp; done) | (field_simp; ring)
   lnOpen z hz := by
@@ -556,10 +556,10 @@ noncomputable def Calc.complex : Calc Interp.complex where
   arctanOk z := z.re ≠ 0 ∨ (-1 < z.im ∧ z.im < 1)
   asinOk z := (1 - z ^ 2) ∈ Complex.slitPlane
   acosOk z := (1 - z ^ 2) ∈ Complex.slitPlane
-  tan z hz := by simpa [Interp.complex] using Complex.hasStrictDerivAt_tan hz
+  tan z hz := by simpa [FieldInterpretation.complex] using Complex.hasStrictDerivAt_tan hz
   tanOpen z hz := Complex.continuous_cos.continuousAt.eventually_ne hz
   arctan z hz := by
-    simpa [Interp.complex] using OSR.hasStrictDerivAt_complexArctan hz
+    simpa [FieldInterpretation.complex] using hasStrictDerivAt_complex_arctan hz
   arctanOpen z hz := by
     have hS : IsOpen ({w : ℂ | w.re ≠ 0} ∪ ({w : ℂ | -1 < w.im} ∩ {w : ℂ | w.im < 1})) :=
       (isOpen_ne_fun Complex.continuous_re continuous_const).union
@@ -610,39 +610,39 @@ noncomputable def Calc.complex : Calc Interp.complex where
   sec z hz := by
     have h := (hasStrictDerivAt_const z (1 : ℂ)).div (Complex.hasStrictDerivAt_cos z) hz
     convert h using 1
-    · funext w; simp [Interp.complex, FnC.sec]
-    · simp [Interp.complex]
+    · funext w; simp [FieldInterpretation.complex, ComplexFunctions.sec]
+    · simp [FieldInterpretation.complex]
   csc z hz := by
     have h := (hasStrictDerivAt_const z (1 : ℂ)).div (Complex.hasStrictDerivAt_sin z) hz
     convert h using 1
-    · funext w; simp [Interp.complex, FnC.csc]
-    · simp [Interp.complex]; ring
+    · funext w; simp [FieldInterpretation.complex, ComplexFunctions.csc]
+    · simp [FieldInterpretation.complex]; ring
   cot z hz := by
     have h := (Complex.hasStrictDerivAt_cos z).div (Complex.hasStrictDerivAt_sin z) hz
     convert h using 1
-    · funext w; simp [Interp.complex, Complex.cot_eq_cos_div_sin]
+    · funext w; simp [FieldInterpretation.complex, Complex.cot_eq_cos_div_sin]
     · have hs := Complex.sin_sq_add_cos_sq z
-      simp [Interp.complex]
+      simp [FieldInterpretation.complex]
       field_simp
       linear_combination hs
   tanh z hz := by
     have h := (Complex.hasStrictDerivAt_sinh z).div (Complex.hasStrictDerivAt_cosh z) hz
     convert h using 1
-    · funext w; simp [Interp.complex, Complex.tanh_eq_sinh_div_cosh]
+    · funext w; simp [FieldInterpretation.complex, Complex.tanh_eq_sinh_div_cosh]
     · have hs := Complex.cosh_sq_sub_sinh_sq z
-      simp [Interp.complex]
+      simp [FieldInterpretation.complex]
       field_simp
       linear_combination -hs
   sech z hz := by
     have h := (hasStrictDerivAt_const z (1 : ℂ)).div (Complex.hasStrictDerivAt_cosh z) hz
     convert h using 1
-    · funext w; simp [Interp.complex, FnC.sech]
-    · simp [Interp.complex]; ring
+    · funext w; simp [FieldInterpretation.complex, ComplexFunctions.sech]
+    · simp [FieldInterpretation.complex]; ring
   csch z hz := by
     have h := (hasStrictDerivAt_const z (1 : ℂ)).div (Complex.hasStrictDerivAt_sinh z) hz
     convert h using 1
-    · funext w; simp [Interp.complex, FnC.csch]
-    · simp [Interp.complex]; ring
+    · funext w; simp [FieldInterpretation.complex, ComplexFunctions.csch]
+    · simp [FieldInterpretation.complex]; ring
   coth z hz := by
     have h := (Complex.hasStrictDerivAt_cosh z).div (Complex.hasStrictDerivAt_sinh z) hz
     refine h.congr_deriv ?_
@@ -691,10 +691,10 @@ noncomputable def Calc.complex : Calc Interp.complex where
       exact ⟨a, b⟩
     all_goals exact hz.elim
 
-/-- Where `Ok` holds, definedness is an open condition: an expression defined at the point is
+/-- Where `IsDifferentiable` holds, definedness is an open condition: an expression defined at the point is
 defined near it. -/
-theorem eventually_defined (C : Calc I) (x : String) (env : String → 𝕜) (t : 𝕜) :
-    ∀ e : Expr, Ok C x (Function.update env x t) e → Defined I (Function.update env x t) e →
+theorem eventually_defined (C : DerivativeLaws I) (x : String) (env : String → 𝕜) (t : 𝕜) :
+    ∀ e : Expr, IsDifferentiable C x (Function.update env x t) e → Defined I (Function.update env x t) e →
       ∀ᶠ v in 𝓝 t, Defined I (Function.update env x v) e := by
   intro e
   induction e with
@@ -770,7 +770,7 @@ theorem eventually_defined (C : Calc I) (x : String) (env : String → 𝕜) (t 
       have hc := (hasStrictDerivAt_eval C x env t a h.1).hasDerivAt.continuousAt
       filter_upwards [ih h.1 hd.1, hc.eventually (C.fnOpen _ _ h.2)] with v h1 h2
       exact ⟨h1, h2⟩
-    all_goals exact (by simp [Ok] at h)
+    all_goals exact (by simp [IsDifferentiable] at h)
   | app2 o a b iha ihb =>
     intro h hd
     cases o
@@ -798,11 +798,11 @@ theorem eventually_defined (C : Calc I) (x : String) (env : String → 𝕜) (t 
       have hc := (hasStrictDerivAt_eval C x env t a ha).hasDerivAt.continuousAt
       filter_upwards [iha ha hd.1, hc.eventually (C.rootOpen _ _ hr h2)] with v h1 h3
       exact ⟨h1, (hnd v).2 hd.2.1, by rw [hn v]; exact h3⟩
-  | nil => intro h _; simp [Ok] at h
-  | cons _ _ _ _ => intro h _; simp [Ok] at h
-  | head _ _ _ => intro h _; simp [Ok] at h
-  | fn _ _ _ => intro h _; simp [Ok] at h
-  | bind _ _ _ _ _ _ => intro h _; simp [Ok] at h
+  | nil => intro h _; simp [IsDifferentiable] at h
+  | cons _ _ _ _ => intro h _; simp [IsDifferentiable] at h
+  | head _ _ _ => intro h _; simp [IsDifferentiable] at h
+  | fn _ _ _ => intro h _; simp [IsDifferentiable] at h
+  | bind _ _ _ _ _ _ => intro h _; simp [IsDifferentiable] at h
   | pow a e iha ihe =>
     intro h hd
     obtain ⟨ha, hx, m, hm, h0⟩ := h
@@ -825,29 +825,29 @@ theorem eventually_defined (C : Calc I) (x : String) (env : String → 𝕜) (t 
 /-! ## Substitution by the chain rule -/
 
 /-- **Substitution `u = g(x)`.** A rule `∫ F dx = K · ∫ H du` with `u = g(x)` holds once, near
-every point `t` where `F` is defined, `g` is differentiable in the sense of `Ok` with
+every point `t` where `F` is defined, `g` is differentiable in the sense of `IsDifferentiable` with
 `g'(t) ≠ 0`, `g` and `H ∘ g` are defined, and `F(t) = K · H(g(t)) · g'(t)`: the strict
 derivative makes `g` a local homeomorphism, which carries the definedness of `H ∘ g` near `t` to
 that of `H` near `g(t)`, and the chain rule gives the derivative. -/
-theorem antiderivSubst_chain [CompleteSpace 𝕜] (C : Calc I) {cs : List Cond} (F H g K : Expr)
+theorem substitutionHolds_of_chain_rule [CompleteSpace 𝕜] (C : DerivativeLaws I) {cs : List Condition} (F H g K : Expr)
     (hKx : "x" ∉ K.varList) (hKI : "I1" ∉ K.varList)
     (hobl : ∀ env : String → 𝕜, (∀ k ∈ cs, k.Holds I env) → ∀ t : 𝕜,
       (∀ᶠ v in 𝓝 t, Defined I (Function.update env "x" v) F) →
-      Defined I env K ∧ Ok C "x" (Function.update env "x" t) g ∧
-      eval I (Function.update env "x" t) (d "x" g) ≠ 0 ∧
+      Defined I env K ∧ IsDifferentiable C "x" (Function.update env "x" t) g ∧
+      eval I (Function.update env "x" t) (derivativeExpr "x" g) ≠ 0 ∧
       (∀ᶠ v in 𝓝 t, Defined I (Function.update env "x" v) g ∧
         Defined I (Function.update env "x" (eval I (Function.update env "x" v) g)) H) ∧
       eval I (Function.update env "x" t) F =
         eval I env K * eval I (Function.update env "x" (eval I (Function.update env "x" t) g)) H *
-          eval I (Function.update env "x" t) (d "x" g)) :
-    AntiderivSubstHolds I "x" cs F (.app2 .mul K (.var "I1")) [("I1", H)] [("I1", g)] := by
+          eval I (Function.update env "x" t) (derivativeExpr "x" g)) :
+    SubstitutionHolds I "x" cs F (.app2 .mul K (.var "I1")) [("I1", H)] [("I1", g)] := by
   intro env hcs t hF
   obtain ⟨hK, hok, hd0, hev, heq⟩ := hobl env hcs t hF
   set gf : 𝕜 → 𝕜 := fun v => eval I (Function.update env "x" v) g with hgf
-  have hs : HasStrictDerivAt gf (eval I (Function.update env "x" t) (d "x" g)) t :=
+  have hs : HasStrictDerivAt gf (eval I (Function.update env "x" t) (derivativeExpr "x" g)) t :=
     hasStrictDerivAt_eval C "x" env t g hok
-  have hsub : ∀ v, substAt I env [("I1", g)] "x" "I1" v = gf v := by
-    intro v; simp [substAt, hgf]
+  have hsub : ∀ v, substitutedValueAt I env [("I1", g)] "x" "I1" v = gf v := by
+    intro v; simp [substitutedValueAt, hgf]
   -- `K` does not see the bound variable nor the hole.
   have hKρ : ∀ ρ : String → 𝕜, (∀ n, n ≠ "x" → n ≠ "I1" → ρ n = env n) →
       eval I ρ K = eval I env K ∧ (Defined I ρ K ↔ Defined I env K) := by
@@ -868,18 +868,18 @@ theorem antiderivSubst_chain [CompleteSpace 𝕜] (C : Calc I) {cs : List Cond} 
     simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     rw [hsub] at hΦ
     have hρ : ∀ v, ∀ n, n ≠ "x" → n ≠ "I1" →
-        substEnv I env (([("I1", H)] : List (String × Expr)).map (·.1)) [("I1", g)] Φ "x" v n =
+        assignmentWithSubstitutedIntegralValues I env (([("I1", H)] : List (String × Expr)).map (·.1)) [("I1", g)] Φ "x" v n =
           env n := by
       intro v n hx hI
-      simp [substEnv, Function.update, hx, hI]
+      simp [assignmentWithSubstitutedIntegralValues, Function.update, hx, hI]
     refine ⟨Filter.Eventually.of_forall fun v => ?_, ?_⟩
     · simp only [Defined, (hKρ _ (hρ v)).2, hK, true_and]
-    · have hfun : (fun v => eval I (substEnv I env (([("I1", H)] : List (String × Expr)).map (·.1))
+    · have hfun : (fun v => eval I (assignmentWithSubstitutedIntegralValues I env (([("I1", H)] : List (String × Expr)).map (·.1))
           [("I1", g)] Φ "x" v) (.app2 .mul K (.var "I1"))) =
           fun v => eval I env K * Φ "I1" (gf v) := by
         funext v
         simp only [eval, (hKρ _ (hρ v)).1]
-        simp [substEnv, Function.update, hsub]
+        simp [assignmentWithSubstitutedIntegralValues, Function.update, hsub]
       rw [hfun, heq]
       have := (hΦ.comp t hs.hasDerivAt).const_mul (eval I env K)
       convert this using 1
@@ -887,28 +887,28 @@ theorem antiderivSubst_chain [CompleteSpace 𝕜] (C : Calc I) {cs : List Cond} 
       · simp only [hgf]
         ring
 
-/-- **Substitution `u = g(x)` by openness.** As `antiderivSubst_chain`, but with pointwise
-obligations and no condition on `g'(t)`: where `Ok` holds, definedness is open
+/-- **Substitution `u = g(x)` by openness.** As `substitutionHolds_of_chain_rule`, but with pointwise
+obligations and no condition on `g'(t)`: where `IsDifferentiable` holds, definedness is open
 (`eventually_defined`), so `g` defined at `t` and `H` defined at `g(t)` are defined near them. -/
-theorem antiderivSubst_chain_open [CompleteSpace 𝕜] (C : Calc I) {cs : List Cond}
+theorem substitutionHolds_of_chain_rule_pointwise [CompleteSpace 𝕜] (C : DerivativeLaws I) {cs : List Condition}
     (F H g K : Expr) (hKx : "x" ∉ K.varList) (hKI : "I1" ∉ K.varList)
     (hobl : ∀ env : String → 𝕜, (∀ k ∈ cs, k.Holds I env) → ∀ t : 𝕜,
       (∀ᶠ v in 𝓝 t, Defined I (Function.update env "x" v) F) →
-      Defined I env K ∧ Ok C "x" (Function.update env "x" t) g ∧
+      Defined I env K ∧ IsDifferentiable C "x" (Function.update env "x" t) g ∧
       Defined I (Function.update env "x" t) g ∧
-      Ok C "x" (Function.update env "x" (eval I (Function.update env "x" t) g)) H ∧
+      IsDifferentiable C "x" (Function.update env "x" (eval I (Function.update env "x" t) g)) H ∧
       Defined I (Function.update env "x" (eval I (Function.update env "x" t) g)) H ∧
       eval I (Function.update env "x" t) F =
         eval I env K * eval I (Function.update env "x" (eval I (Function.update env "x" t) g)) H *
-          eval I (Function.update env "x" t) (d "x" g)) :
-    AntiderivSubstHolds I "x" cs F (.app2 .mul K (.var "I1")) [("I1", H)] [("I1", g)] := by
+          eval I (Function.update env "x" t) (derivativeExpr "x" g)) :
+    SubstitutionHolds I "x" cs F (.app2 .mul K (.var "I1")) [("I1", H)] [("I1", g)] := by
   intro env hcs t hF
   obtain ⟨hK, hok, hgd, hokH, hHd, heq⟩ := hobl env hcs t hF
   set gf : 𝕜 → 𝕜 := fun v => eval I (Function.update env "x" v) g with hgf
-  have hs : HasStrictDerivAt gf (eval I (Function.update env "x" t) (d "x" g)) t :=
+  have hs : HasStrictDerivAt gf (eval I (Function.update env "x" t) (derivativeExpr "x" g)) t :=
     hasStrictDerivAt_eval C "x" env t g hok
-  have hsub : ∀ v, substAt I env [("I1", g)] "x" "I1" v = gf v := by
-    intro v; simp [substAt, hgf]
+  have hsub : ∀ v, substitutedValueAt I env [("I1", g)] "x" "I1" v = gf v := by
+    intro v; simp [substitutedValueAt, hgf]
   have hKρ : ∀ ρ : String → 𝕜, (∀ n, n ≠ "x" → n ≠ "I1" → ρ n = env n) →
       eval I ρ K = eval I env K ∧ (Defined I ρ K ↔ Defined I env K) := by
     intro ρ hρ
@@ -928,18 +928,18 @@ theorem antiderivSubst_chain_open [CompleteSpace 𝕜] (C : Calc I) {cs : List C
     simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     rw [hsub] at hΦ
     have hρ : ∀ v, ∀ n, n ≠ "x" → n ≠ "I1" →
-        substEnv I env (([("I1", H)] : List (String × Expr)).map (·.1)) [("I1", g)] Φ "x" v n =
+        assignmentWithSubstitutedIntegralValues I env (([("I1", H)] : List (String × Expr)).map (·.1)) [("I1", g)] Φ "x" v n =
           env n := by
       intro v n hx hI
-      simp [substEnv, Function.update, hx, hI]
+      simp [assignmentWithSubstitutedIntegralValues, Function.update, hx, hI]
     refine ⟨Filter.Eventually.of_forall fun v => ?_, ?_⟩
     · simp only [Defined, (hKρ _ (hρ v)).2, hK, true_and]
-    · have hfun : (fun v => eval I (substEnv I env (([("I1", H)] : List (String × Expr)).map (·.1))
+    · have hfun : (fun v => eval I (assignmentWithSubstitutedIntegralValues I env (([("I1", H)] : List (String × Expr)).map (·.1))
           [("I1", g)] Φ "x" v) (.app2 .mul K (.var "I1"))) =
           fun v => eval I env K * Φ "I1" (gf v) := by
         funext v
         simp only [eval, (hKρ _ (hρ v)).1]
-        simp [substEnv, Function.update, hsub]
+        simp [assignmentWithSubstitutedIntegralValues, Function.update, hsub]
       rw [hfun, heq]
       have := (hΦ.comp t hs.hasDerivAt).const_mul (eval I env K)
       convert this using 1
@@ -951,38 +951,38 @@ theorem antiderivSubst_chain_open [CompleteSpace 𝕜] (C : Calc I) {cs : List C
 
 /-- `E` evaluated with the holes of a recursive rule read as antiderivatives, when `E` mentions
 no hole. -/
-theorem eval_recEnv_free {E : Expr} (hE : "I1" ∉ E.varList) (env : String → 𝕜)
+theorem eval_assignmentWithIntegralValues_of_not_mem_single_integral {E : Expr} (hE : "I1" ∉ E.varList) (env : String → 𝕜)
     (Φ : String → 𝕜 → 𝕜) (v : 𝕜) :
-    eval I (recEnv env ["I1"] Φ "x" v) E = eval I (Function.update env "x" v) E ∧
-      (Defined I (recEnv env ["I1"] Φ "x" v) E ↔ Defined I (Function.update env "x" v) E) := by
-  have h : ∀ n ∈ E.varList, recEnv env ["I1"] Φ "x" v n = Function.update env "x" v n := by
+    eval I (assignmentWithIntegralValues env ["I1"] Φ "x" v) E = eval I (Function.update env "x" v) E ∧
+      (Defined I (assignmentWithIntegralValues env ["I1"] Φ "x" v) E ↔ Defined I (Function.update env "x" v) E) := by
+  have h : ∀ n ∈ E.varList, assignmentWithIntegralValues env ["I1"] Φ "x" v n = Function.update env "x" v n := by
     intro n hn
     have hI : n ≠ "I1" := fun h => hE (h ▸ hn)
-    simp [recEnv, Function.update, hI]
+    simp [assignmentWithIntegralValues, Function.update, hI]
   exact ⟨Calculus.eval_congr I E h, Calculus.defined_congr I E h⟩
 
 /-- **Explicit term plus `K` times a residual integral**, from pointwise obligations at `t`. -/
-theorem antiderivRec_open (C : Calc I) {cs : List Cond} (F E H K : Expr)
+theorem reductionHolds_of_derivative_add_mul_pointwise (C : DerivativeLaws I) {cs : List Condition} (F E H K : Expr)
     (hEI : "I1" ∉ E.varList) (hKx : "x" ∉ K.varList) (hKI : "I1" ∉ K.varList)
     (hobl : ∀ env : String → 𝕜, (∀ k ∈ cs, k.Holds I env) → ∀ t : 𝕜,
       (∀ᶠ v in 𝓝 t, Defined I (Function.update env "x" v) F) →
-      Defined I env K ∧ Ok C "x" (Function.update env "x" t) E ∧
-      Defined I (Function.update env "x" t) E ∧ Ok C "x" (Function.update env "x" t) H ∧
+      Defined I env K ∧ IsDifferentiable C "x" (Function.update env "x" t) E ∧
+      Defined I (Function.update env "x" t) E ∧ IsDifferentiable C "x" (Function.update env "x" t) H ∧
       Defined I (Function.update env "x" t) H ∧
       eval I (Function.update env "x" t) F =
-        eval I (Function.update env "x" t) (d "x" E) +
+        eval I (Function.update env "x" t) (derivativeExpr "x" E) +
           eval I env K * eval I (Function.update env "x" t) H) :
-    AntiderivRecHolds I "x" cs F (.app2 .add E (.app2 .mul K (.var "I1"))) [("I1", H)] := by
+    ReductionHolds I "x" cs F (.app2 .add E (.app2 .mul K (.var "I1"))) [("I1", H)] := by
   intro env hcs t hF
   obtain ⟨hK, hokE, hdE, hokH, hdH, heq⟩ := hobl env hcs t hF
-  have hKρ : ∀ v Φ, eval I (recEnv env ["I1"] Φ "x" v) K = eval I env K ∧
-      (Defined I (recEnv env ["I1"] Φ "x" v) K ↔ Defined I env K) := by
+  have hKρ : ∀ v Φ, eval I (assignmentWithIntegralValues env ["I1"] Φ "x" v) K = eval I env K ∧
+      (Defined I (assignmentWithIntegralValues env ["I1"] Φ "x" v) K ↔ Defined I env K) := by
     intro v Φ
-    have h' : ∀ n ∈ K.varList, recEnv env ["I1"] Φ "x" v n = env n := by
+    have h' : ∀ n ∈ K.varList, assignmentWithIntegralValues env ["I1"] Φ "x" v n = env n := by
       intro n hn
       have hx : n ≠ "x" := fun h => hKx (h ▸ hn)
       have hI : n ≠ "I1" := fun h => hKI (h ▸ hn)
-      simp [recEnv, Function.update, hx, hI]
+      simp [assignmentWithIntegralValues, Function.update, hx, hI]
     exact ⟨Calculus.eval_congr I K h', Calculus.defined_congr I K h'⟩
   refine ⟨?_, fun Φ hΦ => ?_⟩
   · intro i hi
@@ -992,29 +992,29 @@ theorem antiderivRec_open (C : Calc I) {cs : List Cond} (F E H K : Expr)
   · simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     refine ⟨?_, ?_⟩
     · filter_upwards [eventually_defined C "x" env t E hokE hdE] with v hv
-      simp only [List.map_cons, List.map_nil, Defined, (eval_recEnv_free hEI env Φ v).2,
+      simp only [List.map_cons, List.map_nil, Defined, (eval_assignmentWithIntegralValues_of_not_mem_single_integral hEI env Φ v).2,
         (hKρ v Φ).2, hK, hv, true_and]
-    · have hfun : (fun v => eval I (recEnv env (([("I1", H)] : List (String × Expr)).map (·.1))
+    · have hfun : (fun v => eval I (assignmentWithIntegralValues env (([("I1", H)] : List (String × Expr)).map (·.1))
           Φ "x" v) (.app2 .add E (.app2 .mul K (.var "I1")))) =
           fun v => eval I (Function.update env "x" v) E + eval I env K * Φ "I1" v := by
         funext v
-        simp only [List.map_cons, List.map_nil, eval, (eval_recEnv_free hEI env Φ v).1,
+        simp only [List.map_cons, List.map_nil, eval, (eval_assignmentWithIntegralValues_of_not_mem_single_integral hEI env Φ v).1,
           (hKρ v Φ).1]
-        simp [recEnv]
+        simp [assignmentWithIntegralValues]
       rw [hfun, heq]
       exact (hasStrictDerivAt_eval C "x" env t E hokE).hasDerivAt.add (hΦ.const_mul _)
 
 /-- **Explicit term plus a residual integral** (coefficient one). -/
-theorem antiderivRec_open1 (C : Calc I) {cs : List Cond} (F E H : Expr)
+theorem one_integral_reduction_holds_on_open (C : DerivativeLaws I) {cs : List Condition} (F E H : Expr)
     (hEI : "I1" ∉ E.varList)
     (hobl : ∀ env : String → 𝕜, (∀ k ∈ cs, k.Holds I env) → ∀ t : 𝕜,
       (∀ᶠ v in 𝓝 t, Defined I (Function.update env "x" v) F) →
-      Ok C "x" (Function.update env "x" t) E ∧
-      Defined I (Function.update env "x" t) E ∧ Ok C "x" (Function.update env "x" t) H ∧
+      IsDifferentiable C "x" (Function.update env "x" t) E ∧
+      Defined I (Function.update env "x" t) E ∧ IsDifferentiable C "x" (Function.update env "x" t) H ∧
       Defined I (Function.update env "x" t) H ∧
       eval I (Function.update env "x" t) F =
-        eval I (Function.update env "x" t) (d "x" E) + eval I (Function.update env "x" t) H) :
-    AntiderivRecHolds I "x" cs F (.app2 .add E (.var "I1")) [("I1", H)] := by
+        eval I (Function.update env "x" t) (derivativeExpr "x" E) + eval I (Function.update env "x" t) H) :
+    ReductionHolds I "x" cs F (.app2 .add E (.var "I1")) [("I1", H)] := by
   intro env hcs t hF
   obtain ⟨hokE, hdE, hokH, hdH, heq⟩ := hobl env hcs t hF
   refine ⟨?_, fun Φ hΦ => ?_⟩
@@ -1025,24 +1025,24 @@ theorem antiderivRec_open1 (C : Calc I) {cs : List Cond} (F E H : Expr)
   · simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     refine ⟨?_, ?_⟩
     · filter_upwards [eventually_defined C "x" env t E hokE hdE] with v hv
-      simp only [List.map_cons, List.map_nil, Defined, (eval_recEnv_free hEI env Φ v).2, hv,
+      simp only [List.map_cons, List.map_nil, Defined, (eval_assignmentWithIntegralValues_of_not_mem_single_integral hEI env Φ v).2, hv,
         true_and]
-    · have hfun : (fun v => eval I (recEnv env (([("I1", H)] : List (String × Expr)).map (·.1))
+    · have hfun : (fun v => eval I (assignmentWithIntegralValues env (([("I1", H)] : List (String × Expr)).map (·.1))
           Φ "x" v) (.app2 .add E (.var "I1"))) =
           fun v => eval I (Function.update env "x" v) E + Φ "I1" v := by
         funext v
-        simp only [List.map_cons, List.map_nil, eval, (eval_recEnv_free hEI env Φ v).1]
-        simp [recEnv]
+        simp only [List.map_cons, List.map_nil, eval, (eval_assignmentWithIntegralValues_of_not_mem_single_integral hEI env Φ v).1]
+        simp [assignmentWithIntegralValues]
       rw [hfun, heq]
       exact (hasStrictDerivAt_eval C "x" env t E hokE).hasDerivAt.add hΦ
 
 /-- **Closed-form antiderivative** from pointwise obligations at `t`. -/
-theorem antideriv_open (C : Calc I) {cs : List Cond} (F E : Expr)
+theorem antiderivative_holds_of_symbolic_derivative_on_open (C : DerivativeLaws I) {cs : List Condition} (F E : Expr)
     (hobl : ∀ env : String → 𝕜, (∀ k ∈ cs, k.Holds I env) → ∀ t : 𝕜,
       (∀ᶠ v in 𝓝 t, Defined I (Function.update env "x" v) F) →
-      Ok C "x" (Function.update env "x" t) E ∧ Defined I (Function.update env "x" t) E ∧
-      eval I (Function.update env "x" t) F = eval I (Function.update env "x" t) (d "x" E)) :
-    AntiderivHoldsUnder I "x" cs F E := by
+      IsDifferentiable C "x" (Function.update env "x" t) E ∧ Defined I (Function.update env "x" t) E ∧
+      eval I (Function.update env "x" t) F = eval I (Function.update env "x" t) (derivativeExpr "x" E)) :
+    AntiderivativeHoldsUnderConditions I "x" cs F E := by
   intro env hcs t hF
   obtain ⟨hokE, hdE, heq⟩ := hobl env hcs t hF
   refine ⟨eventually_defined C "x" env t E hokE hdE, ?_⟩
@@ -1051,48 +1051,48 @@ theorem antideriv_open (C : Calc I) {cs : List Cond} (F E : Expr)
 
 /-! ## Several residual integrals -/
 
-/-- An expression free of `x` and of the holes reads the same under `recEnv` as under `env`. -/
-theorem eval_recEnv_const {K : Expr} {holes : List String} (hKx : "x" ∉ K.varList)
+/-- An expression free of `x` and of the holes reads the same under `assignmentWithIntegralValues` as under `env`. -/
+theorem eval_assignmentWithIntegralValues_const {K : Expr} {holes : List String} (hKx : "x" ∉ K.varList)
     (hK : ∀ h ∈ holes, h ∉ K.varList) (env : String → 𝕜) (Φ : String → 𝕜 → 𝕜) (v : 𝕜) :
-    eval I (recEnv env holes Φ "x" v) K = eval I env K ∧
-      (Defined I (recEnv env holes Φ "x" v) K ↔ Defined I env K) := by
-  have h' : ∀ n ∈ K.varList, recEnv env holes Φ "x" v n = env n := by
+    eval I (assignmentWithIntegralValues env holes Φ "x" v) K = eval I env K ∧
+      (Defined I (assignmentWithIntegralValues env holes Φ "x" v) K ↔ Defined I env K) := by
+  have h' : ∀ n ∈ K.varList, assignmentWithIntegralValues env holes Φ "x" v n = env n := by
     intro n hn
     have hx : n ≠ "x" := fun h => hKx (h ▸ hn)
     have hh : n ∉ holes := fun h => hK n h hn
-    simp [recEnv, Function.update, hx, hh]
+    simp [assignmentWithIntegralValues, Function.update, hx, hh]
   exact ⟨Calculus.eval_congr I K h', Calculus.defined_congr I K h'⟩
 
-/-- An expression free of the holes reads the same under `recEnv` as under `update env x v`. -/
-theorem eval_recEnv_free' {E : Expr} {holes : List String} (hE : ∀ h ∈ holes, h ∉ E.varList)
+/-- An expression free of the holes reads the same under `assignmentWithIntegralValues` as under `update env x v`. -/
+theorem eval_assignmentWithIntegralValues_of_not_mem {E : Expr} {holes : List String} (hE : ∀ h ∈ holes, h ∉ E.varList)
     (env : String → 𝕜) (Φ : String → 𝕜 → 𝕜) (v : 𝕜) :
-    eval I (recEnv env holes Φ "x" v) E = eval I (Function.update env "x" v) E ∧
-      (Defined I (recEnv env holes Φ "x" v) E ↔ Defined I (Function.update env "x" v) E) := by
-  have h' : ∀ n ∈ E.varList, recEnv env holes Φ "x" v n = Function.update env "x" v n := by
+    eval I (assignmentWithIntegralValues env holes Φ "x" v) E = eval I (Function.update env "x" v) E ∧
+      (Defined I (assignmentWithIntegralValues env holes Φ "x" v) E ↔ Defined I (Function.update env "x" v) E) := by
+  have h' : ∀ n ∈ E.varList, assignmentWithIntegralValues env holes Φ "x" v n = Function.update env "x" v n := by
     intro n hn
     have hh : n ∉ holes := fun h => hE n h hn
     by_cases hx : n = "x"
-    · subst hx; simp [recEnv]
-    · simp [recEnv, Function.update, hx, hh]
+    · subst hx; simp [assignmentWithIntegralValues]
+    · simp [assignmentWithIntegralValues, Function.update, hx, hh]
   exact ⟨Calculus.eval_congr I E h', Calculus.defined_congr I E h'⟩
 
 /-- **Explicit term plus two residual integrals** `E + K₁ I₁ + K₂ I₂`, from pointwise
 obligations at `t`. -/
-theorem antiderivRec_open2 (C : Calc I) {cs : List Cond} (F E H₁ H₂ K₁ K₂ : Expr)
+theorem two_integral_reduction_holds_on_open (C : DerivativeLaws I) {cs : List Condition} (F E H₁ H₂ K₁ K₂ : Expr)
     (hE : ∀ h ∈ ["I1", "I2"], h ∉ E.varList)
     (hK₁ : "x" ∉ K₁.varList ∧ ∀ h ∈ ["I1", "I2"], h ∉ K₁.varList)
     (hK₂ : "x" ∉ K₂.varList ∧ ∀ h ∈ ["I1", "I2"], h ∉ K₂.varList)
     (hobl : ∀ env : String → 𝕜, (∀ k ∈ cs, k.Holds I env) → ∀ t : 𝕜,
       (∀ᶠ v in 𝓝 t, Defined I (Function.update env "x" v) F) →
-      Defined I env K₁ ∧ Defined I env K₂ ∧ Ok C "x" (Function.update env "x" t) E ∧
-      Defined I (Function.update env "x" t) E ∧ Ok C "x" (Function.update env "x" t) H₁ ∧
-      Defined I (Function.update env "x" t) H₁ ∧ Ok C "x" (Function.update env "x" t) H₂ ∧
+      Defined I env K₁ ∧ Defined I env K₂ ∧ IsDifferentiable C "x" (Function.update env "x" t) E ∧
+      Defined I (Function.update env "x" t) E ∧ IsDifferentiable C "x" (Function.update env "x" t) H₁ ∧
+      Defined I (Function.update env "x" t) H₁ ∧ IsDifferentiable C "x" (Function.update env "x" t) H₂ ∧
       Defined I (Function.update env "x" t) H₂ ∧
       eval I (Function.update env "x" t) F =
-        eval I (Function.update env "x" t) (d "x" E) +
+        eval I (Function.update env "x" t) (derivativeExpr "x" E) +
           eval I env K₁ * eval I (Function.update env "x" t) H₁ +
           eval I env K₂ * eval I (Function.update env "x" t) H₂) :
-    AntiderivRecHolds I "x" cs F
+    ReductionHolds I "x" cs F
       (.app2 .add (.app2 .add E (.app2 .mul K₁ (.var "I1"))) (.app2 .mul K₂ (.var "I2")))
       [("I1", H₁), ("I2", H₂)] := by
   intro env hcs t hF
@@ -1107,36 +1107,36 @@ theorem antiderivRec_open2 (C : Calc I) {cs : List Cond} (F E H₁ H₂ K₁ K�
     have hΦ₂ : HasDerivAt (Φ "I2") (eval I (Function.update env "x" t) H₂) t := hΦ ("I2", H₂) (by simp)
     refine ⟨?_, ?_⟩
     · filter_upwards [eventually_defined C "x" env t E hokE hdE] with v hv
-      simp only [List.map_cons, List.map_nil, Defined, (eval_recEnv_free' hE env Φ v).2,
-        (eval_recEnv_const hK₁.1 hK₁.2 env Φ v).2, (eval_recEnv_const hK₂.1 hK₂.2 env Φ v).2,
+      simp only [List.map_cons, List.map_nil, Defined, (eval_assignmentWithIntegralValues_of_not_mem hE env Φ v).2,
+        (eval_assignmentWithIntegralValues_const hK₁.1 hK₁.2 env Φ v).2, (eval_assignmentWithIntegralValues_const hK₂.1 hK₂.2 env Φ v).2,
         hk₁, hk₂, hv, true_and]
-    · have hfun : (fun v => eval I (recEnv env
+    · have hfun : (fun v => eval I (assignmentWithIntegralValues env
           (([("I1", H₁), ("I2", H₂)] : List (String × Expr)).map (·.1)) Φ "x" v)
           (.app2 .add (.app2 .add E (.app2 .mul K₁ (.var "I1"))) (.app2 .mul K₂ (.var "I2")))) =
           fun v => eval I (Function.update env "x" v) E + eval I env K₁ * Φ "I1" v +
             eval I env K₂ * Φ "I2" v := by
         funext v
-        simp only [List.map_cons, List.map_nil, eval, (eval_recEnv_free' hE env Φ v).1,
-          (eval_recEnv_const hK₁.1 hK₁.2 env Φ v).1, (eval_recEnv_const hK₂.1 hK₂.2 env Φ v).1]
-        simp [recEnv]
+        simp only [List.map_cons, List.map_nil, eval, (eval_assignmentWithIntegralValues_of_not_mem hE env Φ v).1,
+          (eval_assignmentWithIntegralValues_const hK₁.1 hK₁.2 env Φ v).1, (eval_assignmentWithIntegralValues_const hK₂.1 hK₂.2 env Φ v).1]
+        simp [assignmentWithIntegralValues]
       rw [hfun, heq]
       exact ((hasStrictDerivAt_eval C "x" env t E hokE).hasDerivAt.add
         (hΦ₁.const_mul _)).add (hΦ₂.const_mul _)
 
 /-- **Two residual integrals** `K₁ I₁ + K₂ I₂`: the integrand is pointwise
 `K₁ H₁ + K₂ H₂`. -/
-theorem antiderivRec_lin2 (C : Calc I) {cs : List Cond} (F H₁ H₂ K₁ K₂ : Expr)
+theorem two_integral_expansion_holds_of_pointwise_eq (C : DerivativeLaws I) {cs : List Condition} (F H₁ H₂ K₁ K₂ : Expr)
     (hK₁ : "x" ∉ K₁.varList ∧ ∀ h ∈ ["I1", "I2"], h ∉ K₁.varList)
     (hK₂ : "x" ∉ K₂.varList ∧ ∀ h ∈ ["I1", "I2"], h ∉ K₂.varList)
     (hobl : ∀ env : String → 𝕜, (∀ k ∈ cs, k.Holds I env) → ∀ t : 𝕜,
       (∀ᶠ v in 𝓝 t, Defined I (Function.update env "x" v) F) →
-      Defined I env K₁ ∧ Defined I env K₂ ∧ Ok C "x" (Function.update env "x" t) H₁ ∧
-      Defined I (Function.update env "x" t) H₁ ∧ Ok C "x" (Function.update env "x" t) H₂ ∧
+      Defined I env K₁ ∧ Defined I env K₂ ∧ IsDifferentiable C "x" (Function.update env "x" t) H₁ ∧
+      Defined I (Function.update env "x" t) H₁ ∧ IsDifferentiable C "x" (Function.update env "x" t) H₂ ∧
       Defined I (Function.update env "x" t) H₂ ∧
       eval I (Function.update env "x" t) F =
         eval I env K₁ * eval I (Function.update env "x" t) H₁ +
           eval I env K₂ * eval I (Function.update env "x" t) H₂) :
-    AntiderivRecHolds I "x" cs F
+    ReductionHolds I "x" cs F
       (.app2 .add (.app2 .mul K₁ (.var "I1")) (.app2 .mul K₂ (.var "I2")))
       [("I1", H₁), ("I2", H₂)] := by
   intro env hcs t hF
@@ -1151,29 +1151,29 @@ theorem antiderivRec_lin2 (C : Calc I) {cs : List Cond} (F H₁ H₂ K₁ K₂ :
     have hΦ₂ : HasDerivAt (Φ "I2") (eval I (Function.update env "x" t) H₂) t := hΦ ("I2", H₂) (by simp)
     refine ⟨Filter.Eventually.of_forall fun v => ?_, ?_⟩
     · simp only [List.map_cons, List.map_nil, Defined,
-        (eval_recEnv_const hK₁.1 hK₁.2 env Φ v).2, (eval_recEnv_const hK₂.1 hK₂.2 env Φ v).2,
+        (eval_assignmentWithIntegralValues_const hK₁.1 hK₁.2 env Φ v).2, (eval_assignmentWithIntegralValues_const hK₂.1 hK₂.2 env Φ v).2,
         hk₁, hk₂, true_and]
-    · have hfun : (fun v => eval I (recEnv env
+    · have hfun : (fun v => eval I (assignmentWithIntegralValues env
           (([("I1", H₁), ("I2", H₂)] : List (String × Expr)).map (·.1)) Φ "x" v)
           (.app2 .add (.app2 .mul K₁ (.var "I1")) (.app2 .mul K₂ (.var "I2")))) =
           fun v => eval I env K₁ * Φ "I1" v + eval I env K₂ * Φ "I2" v := by
         funext v
         simp only [List.map_cons, List.map_nil, eval,
-          (eval_recEnv_const hK₁.1 hK₁.2 env Φ v).1, (eval_recEnv_const hK₂.1 hK₂.2 env Φ v).1]
-        simp [recEnv]
+          (eval_assignmentWithIntegralValues_const hK₁.1 hK₁.2 env Φ v).1, (eval_assignmentWithIntegralValues_const hK₂.1 hK₂.2 env Φ v).1]
+        simp [assignmentWithIntegralValues]
       rw [hfun, heq]
       exact (hΦ₁.const_mul _).add (hΦ₂.const_mul _)
 
 /-- **One residual integral times a constant** `K I₁`: the integrand is pointwise `K H`. -/
-theorem antiderivRec_lin1 (C : Calc I) {cs : List Cond} (F H K : Expr)
+theorem scaled_rewriting_holds_of_pointwise_eq (C : DerivativeLaws I) {cs : List Condition} (F H K : Expr)
     (hK : "x" ∉ K.varList ∧ ∀ h ∈ ["I1"], h ∉ K.varList)
     (hobl : ∀ env : String → 𝕜, (∀ k ∈ cs, k.Holds I env) → ∀ t : 𝕜,
       (∀ᶠ v in 𝓝 t, Defined I (Function.update env "x" v) F) →
-      Defined I env K ∧ Ok C "x" (Function.update env "x" t) H ∧
+      Defined I env K ∧ IsDifferentiable C "x" (Function.update env "x" t) H ∧
       Defined I (Function.update env "x" t) H ∧
       eval I (Function.update env "x" t) F =
         eval I env K * eval I (Function.update env "x" t) H) :
-    AntiderivRecHolds I "x" cs F (.app2 .mul K (.var "I1")) [("I1", H)] := by
+    ReductionHolds I "x" cs F (.app2 .mul K (.var "I1")) [("I1", H)] := by
   intro env hcs t hF
   obtain ⟨hk, hok, hd, heq⟩ := hobl env hcs t hF
   refine ⟨?_, fun Φ hΦ => ?_⟩
@@ -1183,13 +1183,13 @@ theorem antiderivRec_lin1 (C : Calc I) {cs : List Cond} (F H K : Expr)
     exact eventually_defined C "x" env t H hok hd
   · have hΦ₁ : HasDerivAt (Φ "I1") (eval I (Function.update env "x" t) H) t := hΦ ("I1", H) (by simp)
     refine ⟨Filter.Eventually.of_forall fun v => ?_, ?_⟩
-    · simp only [List.map_cons, List.map_nil, Defined, (eval_recEnv_const hK.1 hK.2 env Φ v).2,
+    · simp only [List.map_cons, List.map_nil, Defined, (eval_assignmentWithIntegralValues_const hK.1 hK.2 env Φ v).2,
         hk, true_and]
-    · have hfun : (fun v => eval I (recEnv env (([("I1", H)] : List (String × Expr)).map (·.1))
+    · have hfun : (fun v => eval I (assignmentWithIntegralValues env (([("I1", H)] : List (String × Expr)).map (·.1))
           Φ "x" v) (.app2 .mul K (.var "I1"))) = fun v => eval I env K * Φ "I1" v := by
         funext v
-        simp only [List.map_cons, List.map_nil, eval, (eval_recEnv_const hK.1 hK.2 env Φ v).1]
-        simp [recEnv]
+        simp only [List.map_cons, List.map_nil, eval, (eval_assignmentWithIntegralValues_const hK.1 hK.2 env Φ v).1]
+        simp [assignmentWithIntegralValues]
       rw [hfun, heq]
       exact hΦ₁.const_mul _
 
@@ -1208,4 +1208,4 @@ theorem mem_Ioo_of_eventually_mul {c t : ℝ} (hc : c ≠ 0)
   rw [← e.preimage_interior, interior_Icc] at ht
   exact ht
 
-end OSR.SymDeriv
+end OSR.SymbolicDerivative

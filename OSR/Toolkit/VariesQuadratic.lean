@@ -13,9 +13,9 @@ namespace OSR.Toolkit
 open Filter Topology
 
 /-- `b y + c y ^ 2` varies with a `y` that varies. -/
-theorem varies_quadratic {t b c : ℂ} {y : ℂ → ℂ} (hy : Varies t y)
+theorem hasNonzeroDerivativeNear_quadratic {t b c : ℂ} {y : ℂ → ℂ} (hy : HasNonzeroDerivativeNear t y)
     (hd : ∀ᶠ v in 𝓝 t, DifferentiableAt ℂ y v) (hb : b ≠ 0 ∨ c ≠ 0) :
-    Varies t fun v => b * y v + c * y v ^ 2 := by
+    HasNonzeroDerivativeNear t fun v => b * y v + c * y v ^ 2 := by
   have h0 : ∀ᶠ v in 𝓝[≠] t, b + 2 * c * y v ≠ 0 := by
     by_cases hc : c = 0
     · exact .of_forall fun v => by simpa [hc] using hb.resolve_right (not_not.2 hc)
@@ -29,9 +29,9 @@ theorem varies_quadratic {t b c : ℂ} {y : ℂ → ℂ} (hy : Varies t y)
   ring
 
 /-- `1 + y ^ 2` varies with a `y` that varies. -/
-theorem varies_one_add_sq {t : ℂ} {y : ℂ → ℂ} (hy : Varies t y)
-    (hd : ∀ᶠ v in 𝓝 t, DifferentiableAt ℂ y v) : Varies t fun v => 1 + y v ^ 2 :=
-  ((varies_quadratic (b := 0) (c := 1) hy hd (.inr one_ne_zero)).const_add 1).congr
+theorem hasNonzeroDerivativeNear_one_add_sq {t : ℂ} {y : ℂ → ℂ} (hy : HasNonzeroDerivativeNear t y)
+    (hd : ∀ᶠ v in 𝓝 t, DifferentiableAt ℂ y v) : HasNonzeroDerivativeNear t fun v => 1 + y v ^ 2 :=
+  ((hasNonzeroDerivativeNear_quadratic (b := 0) (c := 1) hy hd (.inr one_ne_zero)).const_add 1).congr
     fun v => by ring
 
 end OSR.Toolkit

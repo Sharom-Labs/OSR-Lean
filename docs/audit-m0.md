@@ -117,7 +117,7 @@ The generated `trigonometry.report.md` is the authoritative per-rule record.
   `transc1#arctan` to `Complex.arctan` is `provisional`: the CMP gives
   arctan z = (i/2) ln((1 − iz)/(1 + iz)), Mathlib defines
   arctan z = −i/2 · log((1 + zi)/(1 − zi)).  They agree off the branch cuts
-  (`OSR.MappingEvidence.arctan_cmp1`) and differ by π on them (`arctan_cmp1_on_cut`).
+  (`OSR.MappingEvidence.arctan_eq_log_div`) and differ by π on them (`arctan_log_formula_eq_sub_pi_on_cut`).
   Since December 2026 `arctan` has no value on its branch cuts, as the other inverse functions, and the
   mapping is `formally_related`.
 - **The v0.1 profiles do not terminate.**  Three cycles:

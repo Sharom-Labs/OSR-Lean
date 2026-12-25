@@ -1,16 +1,16 @@
 # Claims of units of work (proofs modules of the core v2 layout), one per line, tab-separated.
 # Written by scripts/work/claims.py sync from the open claim issues; see CONTRIBUTING.md.
 unit	handle	claimed	issue
-C1.S1_2_1_3.Proofs1	csp256	2026-12-19	
-C1.S1_2_1_3.Proofs2	csp256	2026-12-19	
-C1.S1_2_1_3.Proofs3	csp256	2026-12-19	
-C1.S1_2_1_3.Proofs4	csp256	2026-12-19	
-C1.S1_2_1_3.Proofs5	csp256	2026-12-19	
-C4.S4_7_4.Proofs1	AlicesReflexion	2026-12-24	80
-C7.S7_3_4.Proofs1	csp256	2026-12-19	
-C7.S7_3_4.Proofs2	csp256	2026-12-19	
-C7.S7_3_4.Proofs3	csp256	2026-12-19	
-C7.S7_3_4.Proofs4	csp256	2026-12-19	
-C7.S7_3_4.Proofs5	csp256	2026-12-19	
-C7.S7_3_4.Proofs6	csp256	2026-12-19	
-C7.S7_3_4.Proofs7	csp256	2026-12-19	
+Chapter01.Section01_02_01_03.ProofsRules002To008OfQuadraticPowerAndTwoLinearPowersByRewriting	csp256	2026-12-19	
+Chapter01.Section01_02_01_03.ProofsRules028To036OfQuadraticPowerAndTwoLinearPowersByRewriting	csp256	2026-12-19	
+Chapter01.Section01_02_01_03.ProofsRules054To066OfLinearAndQuadraticPowerByReduction	csp256	2026-12-19	
+Chapter01.Section01_02_01_03.ProofsRules081To100	csp256	2026-12-19	
+Chapter01.Section01_02_01_03.ProofsRules117To118OfTwoLinearPowers	csp256	2026-12-19	
+Chapter04.Section04_07_04.ProofsRules001To025	AlicesReflexion	2026-12-24	80
+Chapter07.Section07_03_04.ProofsRules001To025	csp256	2026-12-19	
+Chapter07.Section07_03_04.ProofsRules029To052OfQuadraticBinomialPowerByReduction	csp256	2026-12-19	
+Chapter07.Section07_03_04.ProofsRules053To077ByReduction	csp256	2026-12-19	
+Chapter07.Section07_03_04.ProofsRules078To101OfXPowerByReduction	csp256	2026-12-19	
+Chapter07.Section07_03_04.ProofsRules103To127	csp256	2026-12-19	
+Chapter07.Section07_03_04.ProofsRules128To152OfXByExpansion	csp256	2026-12-19	
+Chapter07.Section07_03_04.ProofsRule160XTimesLinearInLogOfQuadraticBinomialTimesSquareOfLinearInArctanhReduction	csp256	2026-12-19	

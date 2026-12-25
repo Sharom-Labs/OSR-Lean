@@ -58,16 +58,16 @@ theorem hasDerivAt_realProductLog {x : ℝ} (hx : -Real.exp (-1) < x) :
     -- `W` is monotone with an open image, being the inverse of a strictly monotone function
     have hmono : StrictMonoOn realProductLog (Set.Ioi (-Real.exp (-1))) := fun a ha b hb hab => by
       by_contra hle
-      have := strictMonoOn_mul_exp_Ici.monotoneOn (realProductLog_spec (le_of_lt hb)).1
+      have := strict_mono_on_mul_exp_Ici.monotoneOn (realProductLog_spec (le_of_lt hb)).1
         (realProductLog_spec (le_of_lt ha)).1 (not_lt.1 hle)
       simp only [realProductLog_mul_exp ha, realProductLog_mul_exp hb] at this
       exact absurd hab (not_lt.2 this)
     refine hmono.continuousAt_of_image_mem_nhds (Ioi_mem_nhds hx) ?_
     filter_upwards [Ioi_mem_nhds hw1] with y hy
     have hy' : -Real.exp (-1) < y * Real.exp y := by
-      have := strictMonoOn_mul_exp_Ici (Set.self_mem_Ici) (Set.mem_Ici.2 (le_of_lt hy)) hy
+      have := strict_mono_on_mul_exp_Ici (Set.self_mem_Ici) (Set.mem_Ici.2 (le_of_lt hy)) hy
       simpa using this
-    exact ⟨y * Real.exp y, hy', strictMonoOn_mul_exp_Ici.injOn (realProductLog_spec hy'.le).1
+    exact ⟨y * Real.exp y, hy', strict_mono_on_mul_exp_Ici.injOn (realProductLog_spec hy'.le).1
       (Set.mem_Ici.2 (le_of_lt hy)) (realProductLog_mul_exp hy')⟩
   rw [one_div]
   exact hf.of_local_left_inverse hc
@@ -75,10 +75,10 @@ theorem hasDerivAt_realProductLog {x : ℝ} (hx : -Real.exp (-1) < x) :
     (Filter.Eventually.mono (Ioi_mem_nhds hx) fun y hy => realProductLog_mul_exp hy)
 
 /-- `W (y e^y) = y` for `y > -1`. -/
-theorem realProductLog_eq {y : ℝ} (hy : -1 < y) : realProductLog (y * Real.exp y) = y := by
+theorem realProductLog_of_mul_exp_self {y : ℝ} (hy : -1 < y) : realProductLog (y * Real.exp y) = y := by
   have h : -Real.exp (-1) < y * Real.exp y := by
-    simpa using strictMonoOn_mul_exp_Ici Set.self_mem_Ici (Set.mem_Ici.2 hy.le) hy
-  exact strictMonoOn_mul_exp_Ici.injOn (realProductLog_spec h.le).1 (Set.mem_Ici.2 hy.le)
+    simpa using strict_mono_on_mul_exp_Ici Set.self_mem_Ici (Set.mem_Ici.2 hy.le) hy
+  exact strict_mono_on_mul_exp_Ici.injOn (realProductLog_spec h.le).1 (Set.mem_Ici.2 hy.le)
     (realProductLog_mul_exp h)
 
 /-! ### Over ℂ -/
@@ -137,7 +137,7 @@ theorem complexProductLog_ofReal {x : ℝ} (hx : -Real.exp (-1) < x) :
       lambertLogMapInv_lambertLogMap hs]
 
 /-- RUBI's `ProductLog[z]`. -/
-noncomputable def productLog : HeadSem where
+noncomputable def productLog : HeadSemantics where
   sym := ⟨"rubi1", "ProductLog"⟩
   real := some (.point (fun xs => match xs with | [z] => realProductLog z | _ => 0)
     (fun xs => match xs with | [z] => -Real.exp (-1) < z | _ => False))

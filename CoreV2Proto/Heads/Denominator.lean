@@ -15,13 +15,13 @@ value is rational.
 namespace OSR.CoreV2.Heads
 
 /-- The rational number a value equals, if any. -/
-noncomputable def ratValue? {α : Type} [Field α] [CharZero α] (v : α) : Option ℚ :=
+noncomputable def rationalValue? {α : Type} [Field α] [CharZero α] (v : α) : Option ℚ :=
   open Classical in if h : ∃ q : ℚ, (q : α) = v then some h.choose else none
 
 /-- `Denominator[m]` in a field of characteristic zero. -/
-noncomputable def denominatorMeaning {α : Type} [Field α] [CharZero α] : Meaning α :=
+noncomputable def denominatorMeaning {α : Type} [Field α] [CharZero α] : HeadMeaning α :=
   .point (fun xs => match xs with
-      | [v] => match ratValue? v with
+      | [v] => match rationalValue? v with
         | some q => (q.den : α)
         | none => 0
       | _ => 0)
@@ -29,7 +29,7 @@ noncomputable def denominatorMeaning {α : Type} [Field α] [CharZero α] : Mean
       | [v] => ∃ q : ℚ, (q : α) = v
       | _ => False)
 
-noncomputable def denominator : HeadSem :=
+noncomputable def denominator : HeadSemantics :=
   { sym := ⟨"rubi1", "Denominator"⟩, real := some denominatorMeaning,
     complex := some denominatorMeaning }
 

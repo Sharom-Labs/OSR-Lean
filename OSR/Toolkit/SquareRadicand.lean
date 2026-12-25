@@ -10,9 +10,9 @@ import OSR.Core.FractionalEntry
 /-!
 # A radicand that is a constant times a square
 
-`NearLaws.radicand` needs a zero at which the radicand has a nonzero derivative. Where the radicand
+`InterpretationLawsNearPoint.radicand` needs a zero at which the radicand has a nonzero derivative. Where the radicand
 is `c w ^ 2` and `w` has a simple zero, its square root is over `ℂ` still not defined near the zero,
-since `c w ^ 2` takes negative real values there (`complex_square_radicand`). Over `ℝ` it is, for
+since `c w ^ 2` takes negative real values there (`ne_zero_of_eventually_rootDefined_mul_sq_complex`). Over `ℝ` it is, for
 positive `c`.
 -/
 
@@ -20,9 +20,9 @@ namespace OSR.Toolkit
 
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-theorem complex_square_radicand {c t w' : ℂ} {w : ℂ → ℂ} (hc : c ≠ 0)
+theorem ne_zero_of_eventually_rootDefined_mul_sq_complex {c t w' : ℂ} {w : ℂ → ℂ} (hc : c ≠ 0)
     (hw : HasStrictDerivAt w w' t) (hw' : w' ≠ 0)
-    (hd : ∀ᶠ y in 𝓝 t, Interp.complex.rootDefined (c * w y ^ 2) 2) : w t ≠ 0 := by
+    (hd : ∀ᶠ y in 𝓝 t, FieldInterpretation.complex.rootDefined (c * w y ^ 2) 2) : w t ≠ 0 := by
   intro h0
   have hz : ∀ᶠ z in 𝓝 (0 : ℂ), c * z ^ 2 ∈ Complex.slitPlane ∨ c * z ^ 2 = 0 := by
     have h1 := hw.map_nhds_eq hw'

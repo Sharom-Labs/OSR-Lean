@@ -48,6 +48,7 @@ import shutil
 from pathlib import Path
 
 import aggregate
+import rule_names
 
 ROOT = Path(__file__).resolve().parent.parent
 BUILD = ROOT / ".lake" / "build" / "lib" / "lean"
@@ -207,9 +208,8 @@ class Section:
 # The endings of the names that discovery looks up for a rule (`OSRExport/Discovery.lean`: `candidates`,
 # `offCutThinName`, `noCommonDomainName`, `heads`).
 def candidate_names(rule: str) -> list[str]:
-    return [f"{rule}_{kind}{refuted}{domain}" for refuted in ("", "counterexample_")
-            for kind in ("", "fractional_", "v2_", "v2fractional_") for domain in ("real", "complex")] + [
-        f"{rule}_offCutThin_real", f"{rule}_no_common_real_domain", f"{rule}.heads"]
+    return rule_names.proof_names(rule) + [
+        f"{rule}_branch_cuts_thin_real", f"{rule}_no_common_real_domain", f"{rule}.heads"]
 
 
 def read_sections() -> list[Section]:

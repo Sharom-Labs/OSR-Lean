@@ -30,14 +30,14 @@ namespace OSR.Heads
 noncomputable def realAtan2 (x y : ℝ) : ℝ := Complex.arg ⟨x, y⟩
 
 /-- `√(x² + y²)`, principal. -/
-noncomputable def complexRadius (x y : ℂ) : ℂ := FnC.sqrt (x ^ 2 + y ^ 2)
+noncomputable def complexRadius (x y : ℂ) : ℂ := ComplexFunctions.sqrt (x ^ 2 + y ^ 2)
 
 /-- `-i log ((x + i y) / √(x² + y²))`. -/
 noncomputable def complexAtan2 (x y : ℂ) : ℂ :=
   -Complex.I * Complex.log ((x + Complex.I * y) / complexRadius x y)
 
 theorem complexRadius_sq (x y : ℂ) : complexRadius x y ^ 2 = x ^ 2 + y ^ 2 := by
-  simp [complexRadius, FnC.sqrt]
+  simp [complexRadius, ComplexFunctions.sqrt]
 
 theorem sqrt_mul_cos_realAtan2 {x y : ℝ} (h : x ^ 2 + y ^ 2 ≠ 0) :
     √(x ^ 2 + y ^ 2) * Real.cos (realAtan2 x y) = x := by
@@ -100,7 +100,7 @@ theorem complexAtan2_ofReal {x y : ℝ} (h : x ^ 2 + y ^ 2 ≠ 0) :
     rw [Complex.norm_def, Complex.normSq_mk]; ring_nf
   have hr : complexRadius x y = (‖(⟨x, y⟩ : ℂ)‖ : ℂ) := by
     have h2 : ((2⁻¹ : ℝ) : ℂ) = 2⁻¹ := by push_cast; rfl
-    rw [complexRadius, FnC.sqrt, hn, Real.sqrt_eq_rpow, one_div, ← h2,
+    rw [complexRadius, ComplexFunctions.sqrt, hn, Real.sqrt_eq_rpow, one_div, ← h2,
       Complex.ofReal_cpow (by positivity)]
     push_cast; rfl
   have hz : (x : ℂ) + Complex.I * y = ⟨x, y⟩ := by
@@ -126,7 +126,7 @@ theorem complexAtan2Domain_ofReal {x y : ℝ} : ComplexAtan2Domain x y ↔ 0 < x
   have h0 : 0 < x ^ 2 + y ^ 2 := lt_of_le_of_ne (by positivity) (Ne.symm h)
   have hs := Real.sqrt_pos.2 h0
   have hr : complexRadius x y = (√(x ^ 2 + y ^ 2) : ℝ) := by
-    rw [complexRadius, FnC.sqrt, Real.sqrt_eq_rpow, Complex.ofReal_cpow h0.le]
+    rw [complexRadius, ComplexFunctions.sqrt, Real.sqrt_eq_rpow, Complex.ofReal_cpow h0.le]
     push_cast
     norm_num
   have e : ((x : ℂ) + Complex.I * y) / complexRadius x y =
@@ -140,7 +140,7 @@ theorem complexAtan2Domain_ofReal {x y : ℝ} : ComplexAtan2Domain x y ↔ 0 < x
   rw [div_pos_iff_of_pos_right hs, div_ne_zero_iff, and_iff_left hs.ne']
 
 /-- RUBI's `Atan2[x, y]`. -/
-noncomputable def atan2 : HeadSem where
+noncomputable def atan2 : HeadSemantics where
   sym := ⟨"rubi1", "Atan2"⟩
   real := some (.point (fun xs => match xs with | [x, y] => realAtan2 x y | _ => 0)
     (fun xs => match xs with | [x, y] => x ^ 2 + y ^ 2 ≠ 0 | _ => False))

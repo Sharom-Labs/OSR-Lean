@@ -1,7 +1,7 @@
-import OSR.Rubi.C1.S1_1_1_1.Stated
-import OSR.Rubi.C1.S1_1_1_2.Stated
-import OSR.Rubi.C1.S1_1_3_1.Stated
-import OSR.Rubi.C4.S4_1_2_1.Stated
+import OSR.Rubi.Chapter01.Section01_01_01_01.StatedRules002To037AndVersion4_16Rules001To005
+import OSR.Rubi.Chapter01.Section01_01_01_02.StatedRules001To051AndUnreleasedRules038To039AndVersion4_16Rules002To023
+import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules001To056AndVersion4_16Rules002To052
+import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules001To102
 import OSRExport.RuleIndex
 
 /-!
@@ -19,17 +19,17 @@ elab "rules_of% " modules:ident+ : term => do
   let env ← getEnv
   let modules := modules.map (·.getId)
   let names := env.constants.fold (init := #[]) fun out n info =>
-    if info.type.isConstOf ``OSR.Calculus.CRule && !n.isInternal &&
+    if info.type.isConstOf ``Calculus.CalculusRule && !n.isInternal &&
       ((env.getModuleIdxFor? n).map fun i => modules.contains env.header.moduleNames[i.toNat]!) == some true
     then out.push n else out
-  mkListLit (mkConst ``OSR.Calculus.CRule) ((names.qsort (·.toString < ·.toString)).toList.map mkConst)
+  mkListLit (mkConst ``Calculus.CalculusRule) ((names.qsort (·.toString < ·.toString)).toList.map mkConst)
 
-def rules : List Calculus.CRule := rules_of% OSR.Rubi.C1.S1_1_1_1.Stated OSR.Rubi.C1.S1_1_1_2.Stated
-  OSR.Rubi.C1.S1_1_3_1.Stated OSR.Rubi.C4.S4_1_2_1.Stated
+def rules : List Calculus.CalculusRule := rules_of% OSR.Rubi.Chapter01.Section01_01_01_01.StatedRules002To037AndVersion4_16Rules001To005 OSR.Rubi.Chapter01.Section01_01_01_02.StatedRules001To051AndUnreleasedRules038To039AndVersion4_16Rules002To023
+  OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules001To056AndVersion4_16Rules002To052 OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules001To102
 
-def seedsOf (r : Calculus.CRule) : List Calculus.CTerm :=
+def seedsOf (r : Calculus.CalculusRule) : List Calculus.CalculusTerm :=
   let vars := r.body.vars.filter (· != r.x)
-  let image (f : Nat → Int) : Subst := vars.zipIdx.map fun (v, i) => (v, .int (f i))
+  let image (f : Nat → Int) : Substitution := vars.zipIdx.map fun (v, i) => (v, .int (f i))
   [.integral r.x r.body, .integral "t" (r.body.subst [(r.x, .var "t")]),
    .integral r.x (r.body.subst (image fun i => i + 2)), .integral r.x (r.body.subst (image fun _ => 3)),
    .diff r.x r.body]
@@ -42,7 +42,7 @@ def seedsOf (r : Calculus.CRule) : List Calculus.CTerm :=
     let index := RuleIndex.ofRules order
     let mut hits : Nat := 0
     for t in seeds do
-      let direct := Calculus.rewrite order t
+      let direct := Calculus.rewriteWithFirstMatchingRule order t
       unless index.rewrite t == direct do throw <| IO.userError s!"the index differs from the rewriter on {repr t}"
       if direct.isSome then hits := hits + 1
     unless hits ≥ least do throw <| IO.userError s!"too few seeds with a rule: {hits}"
