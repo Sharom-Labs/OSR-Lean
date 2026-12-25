@@ -11,6 +11,7 @@ import re
 import shutil
 import subprocess
 import sys
+from functools import cache
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -75,26 +76,33 @@ def lean_text(modules: list[str]) -> str:
 
 
 UNKNOWN = re.compile(r": error: (\S+): `(\S+)` is not the name of a definition")
+UNKNOWN_NAMESPACE = re.compile(
+    r": error: \S+: the namespace (\S+) is not in PascalCase, and there is no declaration with that name"
+)
 
 
-def anywhere() -> set[str]:
-    """The definitions of the library, as the names of theorems write them."""
-    texts = [p.read_text(encoding="utf-8") for top in TOPS for p in (ROOT / top).rglob("*.lean")]
-    sources = map(Source, texts)
-    return style.constants(d.name.rpartition(".")[2] for s in sources for d in s.declarations if d.kind not in ("theorem", "lemma"))
+@cache
+def anywhere(root: Path = ROOT) -> tuple[set[str], set[str]]:
+    """Names used in theorem names, and full declaration names for checking namespaces."""
+    sources = (Source(p.read_text(encoding="utf-8")) for top in TOPS for p in (root / top).rglob("*.lean"))
+    declarations = [d for s in sources for d in s.declarations]
+    short = style.constants(d.name.rpartition(".")[2] for d in declarations if d.kind not in ("theorem", "lemma"))
+    return short, {d.name for d in declarations}
 
 
 def wrong(output: str, definitions) -> list[str]:
-    """What is wrong in the output of Lean.  A name may mention a definition that its file does not import, which Lean
-    does not know: `definitions()` has those."""
-    known: set[str] | None = None
+    """Keep real diagnostics even when an isolated test does not import the declaration that a name refers to."""
+    known = None
     out = []
     for block in re.split(r"\n(?=\S+:\d+:\d+: )", output):
         if ": error" not in block:
             continue
-        if m := UNKNOWN.search(block):
+        missing, namespace = UNKNOWN.search(block), UNKNOWN_NAMESPACE.search(block)
+        if missing or namespace:
             known = definitions() if known is None else known
-            if {m.group(2), m.group(2).rstrip("'")} & known:
+            if missing and {missing.group(2), missing.group(2).rstrip("'")} & known[0]:
+                continue
+            if namespace and namespace.group(1) in known[1]:
                 continue
         out.append(block.strip())
     return out

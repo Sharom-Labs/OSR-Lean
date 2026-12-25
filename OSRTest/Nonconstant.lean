@@ -44,15 +44,17 @@ theorem not_condition_const {E : HeadInterpretation ℂ} (hE : E.Admits HeadSema
     (hu : ∀ v, E.fn "u" [v] = -1) (hd : ∀ v, E.fnDefined "u" [v]) (env : String → ℂ) :
     ¬ ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env onU := fun h => by
   have h2 := (nonconstantHeadHasItsMeaning_complex List.mem_cons_self hE _).1 h.2.2 0
-    (.of_forall fun v => by simpa [Defined, DefinedArguments, eval, evalArguments, FieldInterpretation.withHeadInterpretation] using hd v)
-  exact h2 (.of_forall fun v => (by simp [eval, evalArguments, FieldInterpretation.withHeadInterpretation, hu]))
+    (.of_forall fun v => by simpa [DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers,
+      FieldInterpretation.withHeadInterpretation] using hd v)
+  exact h2 (.of_forall fun v => (by simp [evalWithPowers, evalArgumentsWithPowers, FieldInterpretation.withHeadInterpretation, hu]))
 
 /-- Must fail: over ℝ, `u = max(0, x) - 1` for `ln(u)`, constant for `x < 0` only. -/
 theorem not_condition_max {E : HeadInterpretation ℝ} (hE : E.Admits HeadSemantics.real [nonconstant])
     (hu : ∀ v, E.fn "u" [v] = max 0 v - 1) (hd : ∀ v, E.fnDefined "u" [v]) (env : String → ℝ) :
     ¬ ConditionHoldsWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) env onU := fun h => by
   have h2 := (nonconstantHeadHasItsMeaning_real List.mem_cons_self hE _).1 h.2.2 (-1)
-    (.of_forall fun v => by simpa [Defined, DefinedArguments, eval, evalArguments, FieldInterpretation.withHeadInterpretation] using hd v)
-  exact h2 (max_eventually.mono fun v hv => by simpa [eval, evalArguments, FieldInterpretation.withHeadInterpretation, hu] using hv)
+    (.of_forall fun v => by simpa [DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers,
+      FieldInterpretation.withHeadInterpretation] using hd v)
+  exact h2 (max_eventually.mono fun v hv => by simpa [evalWithPowers, evalArgumentsWithPowers, FieldInterpretation.withHeadInterpretation, hu] using hv)
 
 end OSRTest.Nonconstant

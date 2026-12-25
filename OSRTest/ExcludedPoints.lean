@@ -3,6 +3,9 @@ module
 public import OSR.HeadSemantics
 import OSR.Toolkit.ExcludedPoints
 
+public meta import OSR.Core.Calculus -- shake: keep
+public meta import OSR.Core.Expr -- shake: keep
+
 @[expose] public section
 
 /-!

@@ -1,7 +1,9 @@
 module
 
 public import OSR.Rubi.Chapter03.Section03_01_02.ProofsRules001To011OfXPower
+import OSR.Semantics -- shake: keep
 
+meta import OSR.Semantics -- shake: keep
 meta import OSR.Rubi.Chapter03.Section03_01_02.ProofsRules001To011OfXPower
 
 @[expose] public section

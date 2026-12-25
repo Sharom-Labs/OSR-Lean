@@ -7,6 +7,12 @@ import Mathlib.Tactic.Linter.Style
 import OSR.Calculus.Catalog
 import OSR.Core.CalculusObject
 
+public meta import OSR.Calculus.Catalog -- shake: keep
+public meta import OSR.Core.Calculus -- shake: keep
+public meta import OSR.Core.CalculusObject -- shake: keep
+public meta import OSR.Core.CalculusRewrite -- shake: keep
+public meta import OSR.Core.Expr -- shake: keep
+
 @[expose] public section
 
 /-!

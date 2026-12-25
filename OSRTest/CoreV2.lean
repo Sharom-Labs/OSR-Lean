@@ -6,6 +6,9 @@ public import OSR.Heads.Polynomial
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 
+public meta import OSR.Core.Expr -- shake: keep
+public meta import OSR.Core.Rewrite -- shake: keep
+
 @[expose] public section
 
 /-!

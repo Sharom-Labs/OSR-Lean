@@ -1610,3 +1610,21 @@ diff --git a/OSR/Rubi/Chapter04/Section04_07_04/ProofsRules001To025.lean b/OSR/R
      (Section04_07_04.eventually_sin_two_mul_mem_slitPlane.mono fun v hv => by
        have h0 := (EllipticRadicandLaws.complex .none).root_ne_zero ⟨intValue?_two_complex, Or.inl hv⟩ (Complex.slitPlane_ne_zero hv)
        replace h0 : ComplexFunctions.sqrt (Complex.sin (2 * v)) ≠ 0 := h0
+diff --git a/OSRExport/RuleIndex.lean b/OSRExport/RuleIndex.lean
+--- a/OSRExport/RuleIndex.lean
++++ b/OSRExport/RuleIndex.lean
+@@ -2 +2,2 @@
+ import OSR.Core.CalculusRewrite
++import OSR.Rewrite
+@@ -11 +12 @@
+-The matcher (`matchAux`) is syntactic: a variable of the pattern takes any expression (the same one at each of
++The matcher (`matchExprExtending`) is syntactic: a variable of the pattern takes any expression (the same one at each of
+@@ -85 +86 @@
+-      exact ⟨y, (matchAux_spec q f τ τ' hm).1 n _ hy⟩
++      exact ⟨y, (matchExprExtending_extends_and_subst_eq q f τ τ' hm).1 n _ hy⟩
+diff --git a/OSRTest/ComplexArctan.lean b/OSRTest/ComplexArctan.lean
+--- a/OSRTest/ComplexArctan.lean
++++ b/OSRTest/ComplexArctan.lean
+@@ -22 +22 @@
+-/-- info: 'OSR.hasStrictDerivAt_complexArctan' depends on axioms: [propext, Classical.choice, Quot.sound] -/
++/-- info: 'OSR.hasStrictDerivAt_complex_arctan' depends on axioms: [propext, Classical.choice, Quot.sound] -/
