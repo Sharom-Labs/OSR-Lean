@@ -1,6 +1,10 @@
 module
 
+public import OSR.FractionalPower.LiteralPowers
+public import OSR.Rubi.C3.S3_5.Proofs6
 public import OSR.Rubi.C3.S3_5.Stated5
+public import OSR.Toolkit.BranchCutResult
+public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.Nonconstant
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.C3.S3_5.Proofs6
@@ -39,7 +43,7 @@ theorem rule32_nonconstant_v2fractional_complex : CRule.HoldsFX rule32_nonconsta
       have dn := readsNonconstant_complex (by simp [rule32_nonconstant.heads]) hE
       refine cutThin_of_varies (x := "x") fun env hc t ht e he => ?_
       simp [rule32_nonconstant, rule32, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF,
-        evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, dd _, dn _] at hc ht he
+        evalFns, evalFnsF_literal (PowerCalc.complexWith E), literalPowers, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal (PowerCalc.complexWith E), dd _, dn _] at hc ht he
       obtain ⟨⟨-, du⟩, -, nu⟩ := hc
       obtain ⟨hu, u0⟩ := ht
       have Du := (eventually_eventually_nhds.2 hu).mono fun v h => du v h
@@ -77,7 +81,7 @@ theorem rule33_nonconstant_v2fractional_complex : CRule.HoldsFX rule33_nonconsta
       refine cutThin_of_varies (x := "x") fun env hc t ht e he => ?_
       have hb := ne_of_condF hc "b" (by simp [rule33_nonconstant, rule33])
       simp [rule33_nonconstant, rule33, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF,
-        evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, dd _, dn _,
+        evalFns, evalFnsF_literal (PowerCalc.complexWith E), literalPowers, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal (PowerCalc.complexWith E), dd _, dn _,
         Complex.cpow_neg_one] at hc ht he
       obtain ⟨⟨-, du⟩, -, -, nu⟩ := hc
       obtain ⟨⟨hu, u0⟩, h0⟩ := ht
@@ -96,8 +100,8 @@ theorem rule33_nonconstant_v2fractional_complex : CRule.HoldsFX rule33_nonconsta
       have K := (Laws.offLog E).pow
       have hb := ne_of_condF hc "b" (by simp [rule33_nonconstant, rule33])
       have du := hc _ (List.mem_cons_self)
-      simp [rule33_nonconstant, rule33, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns,
-        evalBodies, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, recEnv, dd _,
+      simp [rule33_nonconstant, rule33, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, evalFnsF_literal K, literalPowers,
+        evalBodies, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal K, recEnv, dd _,
         K.pow_neg_one] at du hF hcut ⊢
       obtain ⟨⟨hu, lu⟩, -⟩ := hF
       obtain ⟨-, la⟩ := hcut

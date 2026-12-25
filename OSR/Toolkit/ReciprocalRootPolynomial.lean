@@ -1,6 +1,9 @@
 module
 
+public import OSR.FractionalPower.LiteralPowers
 public import OSR.Heads.Polynomial
+public import OSR.Toolkit.PolynomialReduction
+public import OSR.Toolkit.ReciprocalRootSubstitution
 public import OSR.Toolkit.RootSubstitution
 import OSR.Toolkit.ReciprocalRootSubstitution
 
@@ -49,7 +52,7 @@ theorem Carry.reciprocal_root_polynomial (K : PowerCalc I P) {f : String}
   have hexp := r.exp
   have hq : (q : 𝕜) * q.den = q.num := by exact_mod_cast congrArg (Rat.cast (K := 𝕜)) (Rat.mul_den_eq_num q)
   have hfd : ∀ v, I.ext.fnDefined f [v] := by
-    simp only [CondF, evalFns, eval, evalArgs, Defined, DefinedArgs, Function.update_self, true_and, and_true] at hf
+    simp only [CondF, evalFns, evalFnsF_literal K, literalPowers, Bool.and_self, eval, evalArgs, Defined, DefinedArgs, Function.update_self, true_and, and_true] at hf
     exact fun v => (((hP _ _).1 hf.2.2).choose_spec v).1
   have hz : ∀ (e : 𝕜) (z : ℤ), e = z → P.powDefined y⁻¹ e ∧ P.pow y⁻¹ e = y⁻¹ ^ z := fun e z he =>
     he ▸ ⟨K.int_defined _ z hi, K.pow_int _ z⟩
@@ -66,8 +69,8 @@ theorem Carry.reciprocal_root_polynomial (K : PowerCalc I P) {f : String}
   have z2 := zpow_ne_zero (q.den * N : ℤ) hi
   have i1 : ∀ u : 𝕜, u ≠ 0 → P.powDefined u (-1) := fun u hu => by simpa using K.int_defined u (-1) hu
   have i2 : ∀ u : 𝕜, P.pow u (-1) = u⁻¹ := K.pow_neg_one
-  simp only [CondF, DefinedF, evalF, evalArgsF, DefinedArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, Function.update_self, Function.update_of_ne hmx, Function.update_of_ne hbx, ne_eq,
+  simp only [CondF, DefinedF, evalF, evalArgsF, DefinedArgsF, evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, DefinedSomewhereF, Function.update_self, Function.update_of_ne hmx, Function.update_of_ne hbx, ne_eq,
     Int.cast_neg, Int.cast_one, true_and, and_true] at hd h h1 d1 d2 ⊢
   simp only [d2, p0.2, i2] at h1
   simp only [hfd] at hd

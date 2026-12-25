@@ -43,8 +43,8 @@ theorem rule5_near (K : PowerCalc I P) (R : EllipticRoot I P) (rd : ReadsDerivat
     evalArgsF, DefinedArgsF, ne_eq,
     Function.update_self, true_and, and_true, Int.reduceNeg, Int.reduceLT, toInt?_neg_one, Option.some.injEq, exists_eq_left',
     forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
-    Int.cast_zero, evalBodies, evalFns, eval, evalArgs, Defined,
-    DefinedArgs, DefinedSomewhere, List.mem_cons, List.not_mem_nil, or_false,
+    Int.cast_zero, evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined,
+    DefinedArgs, DefinedSomewhere, DefinedSomewhereF, List.mem_cons, List.not_mem_nil, or_false,
     forall_eq_or_imp, forall_eq, K.pow_neg_one] at hcs hF hg ⊢
   obtain ⟨⟨-, c1⟩, ⟨-, c2⟩, -, c3⟩ := hcs
   obtain ⟨a, a0, hu⟩ := PiecewiseLinear.reads hP rd c1
@@ -115,8 +115,8 @@ theorem rule5_thin (E : Ext ℂ) (hE : E.Admits HeadSem.complex rule5.heads) :
     evalArgsF, DefinedArgsF, ne_eq,
     Function.update_self, true_and, and_true, Int.reduceNeg, Int.reduceLT, toInt?_neg_one, Option.some.injEq, exists_eq_left',
     forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
-    Int.cast_zero, evalBodies, evalFns, eval, evalArgs, Defined,
-    DefinedArgs, DefinedSomewhere, List.mem_cons, List.not_mem_nil, or_false,
+    Int.cast_zero, evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined,
+    DefinedArgs, DefinedSomewhere, DefinedSomewhereF, List.mem_cons, List.not_mem_nil, or_false,
     forall_eq_or_imp, forall_eq, K.pow_neg_one] at hcs hF ⊢
   obtain ⟨⟨-, c1⟩, ⟨-, c2⟩, -, c3⟩ := hcs
   obtain ⟨a, a0, hu⟩ := PiecewiseLinear.reads hP rd c1
@@ -173,8 +173,8 @@ theorem rule6_near (K : PowerCalc I P) (R : EllipticRoot I P) (rd : ReadsDerivat
     evalArgsF, DefinedArgsF, ne_eq,
     Function.update_self, true_and, and_true, Int.reduceNeg, Int.reduceLT, toInt?_neg_one, Option.some.injEq, exists_eq_left',
     forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
-    Int.cast_zero, evalBodies, evalFns, eval, evalArgs, Defined,
-    DefinedArgs, DefinedSomewhere, List.mem_cons, List.not_mem_nil, or_false,
+    Int.cast_zero, evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined,
+    DefinedArgs, DefinedSomewhere, DefinedSomewhereF, List.mem_cons, List.not_mem_nil, or_false,
     forall_eq_or_imp, forall_eq, K.pow_neg_one] at hcs hF hg ⊢
   obtain ⟨⟨-, c1⟩, ⟨-, c2⟩, -, c3⟩ := hcs
   obtain ⟨a, a0, hu⟩ := PiecewiseLinear.reads hP rd c1
@@ -237,8 +237,8 @@ theorem rule6_thin (E : Ext ℂ) (hE : E.Admits HeadSem.complex rule6.heads) :
     evalArgsF, DefinedArgsF, ne_eq,
     Function.update_self, true_and, and_true, Int.reduceNeg, Int.reduceLT, toInt?_neg_one, Option.some.injEq, exists_eq_left',
     forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
-    Int.cast_zero, evalBodies, evalFns, eval, evalArgs, Defined,
-    DefinedArgs, DefinedSomewhere, List.mem_cons, List.not_mem_nil, or_false,
+    Int.cast_zero, evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined,
+    DefinedArgs, DefinedSomewhere, DefinedSomewhereF, List.mem_cons, List.not_mem_nil, or_false,
     forall_eq_or_imp, forall_eq, K.pow_neg_one] at hcs hF ⊢
   obtain ⟨⟨-, c1⟩, ⟨-, c2⟩, -, c3⟩ := hcs
   obtain ⟨a, a0, hu⟩ := PiecewiseLinear.reads hP rd c1
@@ -296,8 +296,8 @@ theorem rule9_near (K : PowerCalc I P) (R : EllipticRoot I P) (rd : ReadsDerivat
     evalArgsF, DefinedArgsF, ne_eq,
     Function.update_self, true_and, and_true, Int.reduceNeg, Int.reduceLT, toInt?_neg_one, Option.some.injEq, exists_eq_left',
     forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
-    Int.cast_zero, evalBodies, evalFns, eval, evalArgs, Defined,
-    DefinedArgs, DefinedSomewhere, List.mem_cons, List.not_mem_nil, or_false,
+    Int.cast_zero, evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined,
+    DefinedArgs, DefinedSomewhere, DefinedSomewhereF, List.mem_cons, List.not_mem_nil, or_false,
     forall_eq_or_imp, forall_eq, K.pow_neg_one] at hcs hF hg ⊢
   obtain ⟨⟨-, c1⟩, ⟨-, c2⟩, ⟨-, c3⟩, -, c4⟩ := hcs
   obtain ⟨a, a0, hu⟩ := PiecewiseLinear.reads hP rd c1
@@ -379,8 +379,8 @@ theorem rule9_thin (E : Ext ℂ) (hE : E.Admits HeadSem.complex rule9.heads) :
     evalArgsF, DefinedArgsF, ne_eq,
     Function.update_self, true_and, and_true, Int.reduceNeg, Int.reduceLT, toInt?_neg_one, Option.some.injEq, exists_eq_left',
     forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
-    Int.cast_zero, evalBodies, evalFns, eval, evalArgs, Defined,
-    DefinedArgs, DefinedSomewhere, List.mem_cons, List.not_mem_nil, or_false,
+    Int.cast_zero, evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined,
+    DefinedArgs, DefinedSomewhere, DefinedSomewhereF, List.mem_cons, List.not_mem_nil, or_false,
     forall_eq_or_imp, forall_eq, K.pow_neg_one] at hcs hF ⊢
   obtain ⟨⟨-, c1⟩, ⟨-, c2⟩, -, -, c3⟩ := hcs
   obtain ⟨a, a0, hu⟩ := PiecewiseLinear.reads hP rd c1
@@ -446,8 +446,8 @@ theorem rule10_near (K : PowerCalc I P) (R : EllipticRoot I P) (rd : ReadsDeriva
     evalArgsF, DefinedArgsF, ne_eq,
     Function.update_self, true_and, and_true, Int.reduceNeg, Int.reduceLT, toInt?_neg_one, Option.some.injEq, exists_eq_left',
     forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
-    Int.cast_zero, evalBodies, evalFns, eval, evalArgs, Defined,
-    DefinedArgs, DefinedSomewhere, List.mem_cons, List.not_mem_nil, or_false,
+    Int.cast_zero, evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined,
+    DefinedArgs, DefinedSomewhere, DefinedSomewhereF, List.mem_cons, List.not_mem_nil, or_false,
     forall_eq_or_imp, forall_eq, K.pow_neg_one] at hcs hF hg ⊢
   obtain ⟨⟨-, c1⟩, ⟨-, c2⟩, ⟨-, c4⟩, -, c3⟩ := hcs
   obtain ⟨a, a0, hu⟩ := PiecewiseLinear.reads hP rd c1
@@ -521,8 +521,8 @@ theorem rule10_thin (E : Ext ℂ) (hE : E.Admits HeadSem.complex rule10.heads) :
     evalArgsF, DefinedArgsF, ne_eq,
     Function.update_self, true_and, and_true, Int.reduceNeg, Int.reduceLT, toInt?_neg_one, Option.some.injEq, exists_eq_left',
     forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
-    Int.cast_zero, evalBodies, evalFns, eval, evalArgs, Defined,
-    DefinedArgs, DefinedSomewhere, List.mem_cons, List.not_mem_nil, or_false,
+    Int.cast_zero, evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined,
+    DefinedArgs, DefinedSomewhere, DefinedSomewhereF, List.mem_cons, List.not_mem_nil, or_false,
     forall_eq_or_imp, forall_eq, K.pow_neg_one] at hcs hF ⊢
   obtain ⟨⟨-, c1⟩, ⟨-, c2⟩, ⟨-, c3⟩, -⟩ := hcs
   obtain ⟨a, a0, hu⟩ := PiecewiseLinear.reads hP rd c1

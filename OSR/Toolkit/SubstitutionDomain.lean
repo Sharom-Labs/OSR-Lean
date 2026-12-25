@@ -199,8 +199,8 @@ macro "read_rule" loc:(Lean.Parser.Tactic.location)? : tactic => `(tactic| simp 
     Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and, and_true,
     Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
     forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
-    Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, recEnv, List.mem_cons, List.not_mem_nil, or_false, or_true, true_or, beq_self_eq_true] $[$loc]?)
+    Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, DefinedSomewhereF, recEnv, List.mem_cons, List.not_mem_nil, or_false, or_true, true_or, beq_self_eq_true] $[$loc]?)
 
 /-- The derivative of an unknown function near a point where the integrand has it. -/
 theorem ReadsDerivative.near (rd : ReadsDerivative I) {f : String} {t : 𝕜}

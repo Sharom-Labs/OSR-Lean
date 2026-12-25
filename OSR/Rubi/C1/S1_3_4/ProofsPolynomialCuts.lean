@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.LiteralPowers
 public import OSR.Rubi.C1.S1_3_4.Stated2
 public import OSR.Rubi.C1.S1_3_4.StatedPolynomialAbsoluteValues
 public import OSR.Toolkit.CutResultLaws
@@ -11,6 +12,7 @@ import OSR.Toolkit.PolynomialDerivative
 import OSR.Toolkit.PolynomialFactors
 import OSR.Toolkit.PolynomialReduction
 import OSR.Toolkit.ReductionTwoIntegrals
+import OSR.FractionalPower.WithExt
 
 @[expose] public section
 noncomputable section
@@ -39,8 +41,8 @@ theorem rule17_parts {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜
       (∀ z : 𝕜, Dom I P (Function.update (fun k => if k = "I1" then z else env k) "x" t) rule17.result) ∧
       ∀ i ∈ rule17.integrals, A' + φ t * val I P (Function.update env "x" t) i.2 = val I P (Function.update env "x" t) rule17.body := by
   simp only [rule17, List.mem_singleton, forall_eq, Conds, CondVal, CondF, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
-    DefinedArgsF, condF_pred, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    DefinedArgsF, condF_pred, evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal L.pow, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
     Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
     Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
     Int.reduceLT, Int.reduceNegSucc, forall_const, forall_true_left, zpow_neg_one, zpow_neg,
@@ -66,8 +68,8 @@ theorem rule17_parts {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜
   simp only [hN, hKN, hM, hKM, toInt_neg_one, zpow_neg_one] at hc0 ⊢
   refine ⟨_, _, _, fun v z => rfl, hA, hc0, ?_, ?_, ?_⟩
   · simp only [Conds, CondVal, CondF, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
-    DefinedArgsF, condF_pred, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    DefinedArgsF, condF_pred, evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal L.pow, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
     Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
     Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
     Int.reduceLT, Int.reduceNegSucc, forall_const, forall_true_left, zpow_neg_one, zpow_neg,
@@ -75,8 +77,8 @@ theorem rule17_parts {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜
     IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero, neg_eq_zero, List.map_cons,
     List.map_nil, toInt_ofNat, toInt_one, toInt_neg_one, exists_eq_left', Option.some.injEq, exists_const, hdp, hdq, hD1, hD2, Filter.eventually_true, hN, hKN, hM, hKM, Hn, not_false_eq_true, and_self, or_true]
   · simp only [Conds, CondVal, CondF, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
-    DefinedArgsF, condF_pred, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    DefinedArgsF, condF_pred, evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal L.pow, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
     Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
     Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
     Int.reduceLT, Int.reduceNegSucc, forall_const, forall_true_left, zpow_neg_one, zpow_neg,
@@ -97,8 +99,8 @@ theorem rule17_v2fractional_complex : CRule.HoldsFX rule17.heads rule17 .complex
       have hX := hE Heads.exponent (by simp [rule17.heads]) _ rfl
       obtain rfl := List.mem_singleton.1 he
       simp only [rule17, Conds, CondVal, CondF, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
-    DefinedArgsF, condF_pred, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    DefinedArgsF, condF_pred, evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal L.pow, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
     Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
     Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
     Int.reduceLT, Int.reduceNegSucc, forall_const, forall_true_left, zpow_neg_one, zpow_neg,
@@ -108,8 +110,8 @@ theorem rule17_v2fractional_complex : CRule.HoldsFX rule17.heads rule17 .complex
       have hq := (hP _ _).1 hc.2.1.2
       refine ⟨.of_forall fun v => (L.read _ _).2.2 ?_, ?_⟩
       · simp only [Conds, CondVal, CondF, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
-    DefinedArgsF, condF_pred, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    DefinedArgsF, condF_pred, evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal L.pow, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
     Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
     Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
     Int.reduceLT, Int.reduceNegSucc, forall_const, forall_true_left, zpow_neg_one, zpow_neg,
@@ -140,8 +142,8 @@ theorem rule17_corrected_parts {𝕜 : Type} [NontriviallyNormedField 𝕜] [Cha
       (∀ z : 𝕜, Dom I P (Function.update (fun k => if k = "I1" then z else env k) "x" t) rule17_corrected.result) ∧
       ∀ i ∈ rule17_corrected.integrals, A' + φ t * val I P (Function.update env "x" t) i.2 = val I P (Function.update env "x" t) rule17_corrected.body := by
   simp only [rule17_corrected, List.mem_singleton, forall_eq, Conds, CondVal, CondF, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
-    DefinedArgsF, condF_pred, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    DefinedArgsF, condF_pred, evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal L.pow, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
     Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
     Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
     Int.reduceLT, Int.reduceNegSucc, forall_const, forall_true_left, zpow_neg_one, zpow_neg,
@@ -167,8 +169,8 @@ theorem rule17_corrected_parts {𝕜 : Type} [NontriviallyNormedField 𝕜] [Cha
   simp only [hN, hKN, hM, hKM, toInt_neg_one, zpow_neg_one] at hc0 ⊢
   refine ⟨_, _, _, fun v z => rfl, hA, hc0, ?_, ?_, ?_⟩
   · simp only [Conds, CondVal, CondF, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
-    DefinedArgsF, condF_pred, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    DefinedArgsF, condF_pred, evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal L.pow, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
     Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
     Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
     Int.reduceLT, Int.reduceNegSucc, forall_const, forall_true_left, zpow_neg_one, zpow_neg,
@@ -176,8 +178,8 @@ theorem rule17_corrected_parts {𝕜 : Type} [NontriviallyNormedField 𝕜] [Cha
     IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero, neg_eq_zero, List.map_cons,
     List.map_nil, toInt_ofNat, toInt_one, toInt_neg_one, exists_eq_left', Option.some.injEq, exists_const, hdp, hdq, hD1, hD2, Filter.eventually_true, hN, hKN, hM, hKM, Hn, not_false_eq_true, and_self, or_true]
   · simp only [Conds, CondVal, CondF, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
-    DefinedArgsF, condF_pred, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    DefinedArgsF, condF_pred, evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal L.pow, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
     Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
     Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
     Int.reduceLT, Int.reduceNegSucc, forall_const, forall_true_left, zpow_neg_one, zpow_neg,
@@ -194,8 +196,8 @@ theorem rule17_corrected_v2fractional_real : CRule.HoldsFX rule17_corrected.head
       (fun u hu => ⟨absDefined_real E u, (lnDefined_abs_real E u).2 hu⟩) env hc t hF.self_of_nhds (by
         have hF := hF.self_of_nhds
         simp only [rule17_corrected, Conds, CondVal, CondF, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
-    DefinedArgsF, condF_pred, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    DefinedArgsF, condF_pred, evalBodies, evalFns, evalFnsF_literal (PowerCalc.realWith E), literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal (PowerCalc.realWith E), Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
     Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
     Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
     Int.reduceLT, Int.reduceNegSucc, forall_const, forall_true_left, zpow_neg_one, zpow_neg,
@@ -220,8 +222,8 @@ theorem rule19_parts {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜
       (∀ z : 𝕜, Dom I P (Function.update (fun k => if k = "I1" then z else env k) "x" t) rule19.result) ∧
       ∀ i ∈ rule19.integrals, A' + φ t * val I P (Function.update env "x" t) i.2 = val I P (Function.update env "x" t) rule19.body := by
   simp only [rule19, List.mem_singleton, forall_eq, Conds, CondVal, CondF, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
-    DefinedArgsF, condF_pred, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    DefinedArgsF, condF_pred, evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal L.pow, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
     Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
     Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
     Int.reduceLT, Int.reduceNegSucc, forall_const, forall_true_left, zpow_neg_one, zpow_neg,
@@ -244,8 +246,8 @@ theorem rule19_parts {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜
   simp only [hN, hKN, hM, hKM, toInt_neg_one, zpow_neg_one] at ⊢
   refine ⟨_, _, _, fun v z => rfl, hA, hasDerivAt_const t _, ?_, ?_, ?_⟩
   · simp only [Conds, CondVal, CondF, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
-    DefinedArgsF, condF_pred, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    DefinedArgsF, condF_pred, evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal L.pow, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
     Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
     Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
     Int.reduceLT, Int.reduceNegSucc, forall_const, forall_true_left, zpow_neg_one, zpow_neg,
@@ -253,8 +255,8 @@ theorem rule19_parts {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜
     IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero, neg_eq_zero, List.map_cons,
     List.map_nil, toInt_ofNat, toInt_one, toInt_neg_one, exists_eq_left', Option.some.injEq, exists_const, hdp, hdq, hD1, hD2, Filter.eventually_true, hN, hKN, hM, hKM, Hn, not_false_eq_true, and_self, or_true]
   · simp only [Conds, CondVal, CondF, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
-    DefinedArgsF, condF_pred, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    DefinedArgsF, condF_pred, evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal L.pow, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
     Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
     Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
     Int.reduceLT, Int.reduceNegSucc, forall_const, forall_true_left, zpow_neg_one, zpow_neg,
@@ -275,8 +277,8 @@ theorem rule19_v2fractional_complex : CRule.HoldsFX rule19.heads rule19 .complex
       have hX := hE Heads.exponent (by simp [rule19.heads]) _ rfl
       obtain rfl := List.mem_singleton.1 he
       simp only [rule19, Conds, CondVal, CondF, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
-    DefinedArgsF, condF_pred, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    DefinedArgsF, condF_pred, evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal L.pow, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
     Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
     Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
     Int.reduceLT, Int.reduceNegSucc, forall_const, forall_true_left, zpow_neg_one, zpow_neg,
@@ -286,8 +288,8 @@ theorem rule19_v2fractional_complex : CRule.HoldsFX rule19.heads rule19 .complex
       have hq := (hP _ _).1 hc.2.1.2
       refine ⟨.of_forall fun v => (L.read _ _).2.2 ?_, ?_⟩
       · simp only [Conds, CondVal, CondF, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
-    DefinedArgsF, condF_pred, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    DefinedArgsF, condF_pred, evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal L.pow, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
     Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
     Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
     Int.reduceLT, Int.reduceNegSucc, forall_const, forall_true_left, zpow_neg_one, zpow_neg,
@@ -317,8 +319,8 @@ theorem rule19_corrected_parts {𝕜 : Type} [NontriviallyNormedField 𝕜] [Cha
       (∀ z : 𝕜, Dom I P (Function.update (fun k => if k = "I1" then z else env k) "x" t) rule19_corrected.result) ∧
       ∀ i ∈ rule19_corrected.integrals, A' + φ t * val I P (Function.update env "x" t) i.2 = val I P (Function.update env "x" t) rule19_corrected.body := by
   simp only [rule19_corrected, List.mem_singleton, forall_eq, Conds, CondVal, CondF, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
-    DefinedArgsF, condF_pred, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    DefinedArgsF, condF_pred, evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal L.pow, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
     Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
     Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
     Int.reduceLT, Int.reduceNegSucc, forall_const, forall_true_left, zpow_neg_one, zpow_neg,
@@ -341,8 +343,8 @@ theorem rule19_corrected_parts {𝕜 : Type} [NontriviallyNormedField 𝕜] [Cha
   simp only [hN, hKN, hM, hKM, toInt_neg_one, zpow_neg_one] at ⊢
   refine ⟨_, _, _, fun v z => rfl, hA, hasDerivAt_const t _, ?_, ?_, ?_⟩
   · simp only [Conds, CondVal, CondF, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
-    DefinedArgsF, condF_pred, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    DefinedArgsF, condF_pred, evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal L.pow, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
     Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
     Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
     Int.reduceLT, Int.reduceNegSucc, forall_const, forall_true_left, zpow_neg_one, zpow_neg,
@@ -350,8 +352,8 @@ theorem rule19_corrected_parts {𝕜 : Type} [NontriviallyNormedField 𝕜] [Cha
     IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero, neg_eq_zero, List.map_cons,
     List.map_nil, toInt_ofNat, toInt_one, toInt_neg_one, exists_eq_left', Option.some.injEq, exists_const, hdp, hdq, hD1, hD2, Filter.eventually_true, hN, hKN, hM, hKM, Hn, not_false_eq_true, and_self, or_true]
   · simp only [Conds, CondVal, CondF, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
-    DefinedArgsF, condF_pred, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    DefinedArgsF, condF_pred, evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal L.pow, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
     Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
     Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
     Int.reduceLT, Int.reduceNegSucc, forall_const, forall_true_left, zpow_neg_one, zpow_neg,
@@ -368,8 +370,8 @@ theorem rule19_corrected_v2fractional_real : CRule.HoldsFX rule19_corrected.head
       (fun u hu => ⟨absDefined_real E u, (lnDefined_abs_real E u).2 hu⟩) env hc t hF.self_of_nhds (by
         have hF := hF.self_of_nhds
         simp only [rule19_corrected, Conds, CondVal, CondF, Doms, Dom, val, withHoles, evalF, DefinedF, evalArgsF,
-    DefinedArgsF, condF_pred, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    DefinedArgsF, condF_pred, evalBodies, evalFns, evalFnsF_literal (PowerCalc.realWith E), literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal (PowerCalc.realWith E), Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
     Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
     Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
     Int.reduceLT, Int.reduceNegSucc, forall_const, forall_true_left, zpow_neg_one, zpow_neg,

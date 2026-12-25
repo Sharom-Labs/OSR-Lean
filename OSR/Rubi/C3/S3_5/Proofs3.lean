@@ -56,9 +56,9 @@ theorem rule31_differentiable_reduction [CharZero 𝕜] (L : Laws I P) (lc : Log
         Int.reduceNeg, Int.reduceLT,
     forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_zero,
         Int.cast_ofNat, zero_mul, add_zero, IsEmpty.forall_iff, Smooth,
-    evalF, evalArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF,
+    evalF, evalArgsF, evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF,
         DefinedF,
-    DefinedSomewhere, Expr.varList, List.mem_append, List.mem_cons, List.not_mem_nil,
+    DefinedSomewhere, DefinedSomewhereF, Expr.varList, List.mem_append, List.mem_cons, List.not_mem_nil,
         or_false] at hc hF hN ⊢
   obtain ⟨hu, hf⟩ := hF
   obtain ⟨k1, k2⟩ := rd.inner hi hN ((dd _).1 hc.2 x hN)
@@ -97,9 +97,9 @@ theorem rule34_differentiable_reduction [CharZero 𝕜] (L : Laws I P) (lc : Log
         Int.reduceNeg, Int.reduceLT,
     forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_zero,
         Int.cast_ofNat, zero_mul, add_zero, IsEmpty.forall_iff, Smooth,
-    evalF, evalArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF,
+    evalF, evalArgsF, evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF,
         DefinedF,
-    DefinedSomewhere, Expr.varList, List.mem_append, List.mem_cons, List.not_mem_nil,
+    DefinedSomewhere, DefinedSomewhereF, Expr.varList, List.mem_append, List.mem_cons, List.not_mem_nil,
         or_false] at hc hF hN ⊢
   have hcd := hc.2.2.2.2
   have H1 := hc.1
@@ -159,9 +159,9 @@ theorem rule39_differentiable_reduction [CharZero 𝕜] (L : Laws I P) (lc : Log
         Int.reduceNeg, Int.reduceLT,
     forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_zero,
         Int.cast_ofNat, zero_mul, add_zero, IsEmpty.forall_iff, Smooth,
-    evalF, evalArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF,
+    evalF, evalArgsF, evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF,
         DefinedF,
-    DefinedSomewhere, Expr.varList, List.mem_append, List.mem_cons, List.not_mem_nil,
+    DefinedSomewhere, DefinedSomewhereF, Expr.varList, List.mem_append, List.mem_cons, List.not_mem_nil,
         or_false] at hc hF hN ⊢
   obtain ⟨⟨-, hc1⟩, -, hc2⟩ := hc
   obtain ⟨k1, k2⟩ := rd.inner hi (hN.mono fun _ h => h.1) ((dd _).1 hc1 x hN)
@@ -206,9 +206,9 @@ theorem rule36_differentiable_reduction (K : PowerCalc I P) (lc : LogCalc I)
         or_false,
     forall_eq_or_imp, forall_eq, CondF, String.reduceEq, ne_eq, not_false_eq_true,
         Function.update_of_ne, Function.update_self,
-    ite_true, ite_false, true_and, evalF, evalArgsF, evalBodies, evalFns, eval, evalArgs, Defined,
+    ite_true, ite_false, true_and, evalF, evalArgsF, evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined,
         DefinedArgs, DefinedArgsF,
-    DefinedF, DefinedSomewhere, (dd _)] at hc hN ⊢
+    DefinedF, DefinedSomewhere, DefinedSomewhereF, (dd _)] at hc hN ⊢
   have hN' : ∀ᶠ v in 𝓝 t, I.ext.fnDefined "u" [v] ∧ I.lnDefined (I.ext.fn "u" [v]) :=
       hN.mono fun v hv => hv.2
   obtain ⟨ha', -, hdu⟩ := hc

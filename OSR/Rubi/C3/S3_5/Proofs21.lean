@@ -1,6 +1,18 @@
 module
 
+public import OSR.FractionalPower.LiteralPowers
+public import OSR.Heads.Polynomial
+public import OSR.Rubi.C3.S3_5.Proofs19
+public import OSR.Rubi.C3.S3_5.Stated5
 public import OSR.Rubi.C3.S3_5.Stated6
+public import OSR.Toolkit.BranchCutDirect
+public import OSR.Toolkit.BranchCutResult
+public import OSR.Toolkit.BranchCutShapes
+public import OSR.Toolkit.ExponentialRules
+public import OSR.Toolkit.LogarithmRatios
+public import OSR.Toolkit.Nonconstant
+public import OSR.Toolkit.OffLogLaws
+public import OSR.Toolkit.ReductionDerivative
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.C3.S3_5.Proofs19
@@ -60,8 +72,8 @@ theorem rule6_holdsF [CharZero 𝕜] (K : PowerCalc I P) (L : LogCalc I) (rd : R
     (hpoly : ∀ f, I.ext.pred ⟨"rubi1", "PolyQ"⟩ [f] [] ↔ Heads.IsPoly f) :
     AntiderivRecHoldsF I P "x" rule6.conditions rule6.body rule6.result rule6.integrals := by
   intro env hcs t hF
-  simp [rule6, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, recEnv, K.pow_neg_one, K.pow_two, rd.val, rd.dom, hpoly, -eventually_and, -mul_inv_rev] at hcs hF ⊢
+  simp [rule6, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalBodies, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal K, recEnv, K.pow_neg_one, K.pow_two, rd.val, rd.dom, hpoly, -eventually_and, -mul_inv_rev] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "n" = n, env "p" = p at *
   obtain ⟨⟨eP, pp, hp⟩, ⟨eQ, pq, hq⟩⟩ := hcs
   have q0 : ∀ v, (¬I.ext.fn "Q" [v] = 0 ∨ P.powDefined (I.ext.fn "Q" [v]) (-1)) → ¬I.ext.fn "Q" [v] = 0 :=
@@ -94,8 +106,8 @@ theorem rule8_holdsF [CharZero 𝕜] (K : PowerCalc I P) (L : LogCalc I) (rd : R
     (hpoly : ∀ f, I.ext.pred ⟨"rubi1", "PolyQ"⟩ [f] [] ↔ Heads.IsPoly f) :
     AntiderivRecHoldsF I P "x" rule8.conditions rule8.body rule8.result rule8.integrals := by
   intro env hcs t hF
-  simp [rule8, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, recEnv, K.pow_neg_one, K.pow_two, rd.val, rd.dom, hpoly, -eventually_and, -mul_inv_rev] at hcs hF ⊢
+  simp [rule8, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalBodies, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal K, recEnv, K.pow_neg_one, K.pow_two, rd.val, rd.dom, hpoly, -eventually_and, -mul_inv_rev] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "m" = m, env "n" = n, env "p" = p at *
   obtain ⟨m1, ⟨eP, pp, hp⟩, ⟨eQ, pq, hq⟩, e0⟩ := hcs
   have q0 : ∀ v, (¬I.ext.fn "Q" [v] = 0 ∨ P.powDefined (I.ext.fn "Q" [v]) (-1)) → ¬I.ext.fn "Q" [v] = 0 :=
@@ -134,8 +146,8 @@ theorem rule9_holdsF [CharZero 𝕜] (K : PowerCalc I P) (L : LogCalc I) (rd : R
     (hpoly : ∀ f, I.ext.pred ⟨"rubi1", "PolyQ"⟩ [f] [] ↔ Heads.IsPoly f) :
     AntiderivSharedHoldsF I P "x" rule9.conditions rule9.body rule9.result rule9.integrals := by
   intro env hcs t hF
-  simp [rule9, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, recEnv, K.pow_neg_one, K.pow_two, rd.val, rd.dom, hpoly, -eventually_and, -mul_inv_rev] at hcs hF ⊢
+  simp [rule9, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalBodies, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal K, recEnv, K.pow_neg_one, K.pow_two, rd.val, rd.dom, hpoly, -eventually_and, -mul_inv_rev] at hcs hF ⊢
   generalize env "c" = c, env "d" = d, env "e" = e, env "n" = n at *
   obtain ⟨⟨eP, pp, hp⟩, ⟨eQ, pq, hq⟩⟩ := hcs
   have q0 : ∀ v, (¬I.ext.fn "Q" [v] = 0 ∨ P.powDefined (I.ext.fn "Q" [v]) (-1)) → ¬I.ext.fn "Q" [v] = 0 :=
@@ -162,8 +174,8 @@ theorem rule9_holdsF [CharZero 𝕜] (K : PowerCalc I P) (L : LogCalc I) (rd : R
 theorem rule10_holdsF [CharZero 𝕜] (K : PowerCalc I P) (L : LogCalc I) :
     AntiderivSharedHoldsF I P "x" rule10.conditions rule10.body rule10.result rule10.integrals := by
   intro env _ t hF
-  simp [rule10, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, recEnv, K.pow_neg_one, K.pow_two, -eventually_and, -mul_inv_rev] at hF ⊢
+  simp [rule10, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalBodies, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal K, recEnv, K.pow_neg_one, K.pow_two, -eventually_and, -mul_inv_rev] at hF ⊢
   generalize env "c" = c, env "n" = n, env "Px0" = Px0, env "Px1" = Px1, env "Px2" = Px2, env "Qx0" = Qx0, env "Qx1" = Qx1, env "Qx2" = Qx2 at *
   have w := hF.self_of_nhds
   have u0 : ∀ v, P.powDefined (Px0 + Px1 * v + Px2 * v ^ 2) n → Px0 + Px1 * v + Px2 * v ^ 2 ≠ 0 := fun v h => K.ne_zero _ _ h
@@ -193,8 +205,8 @@ theorem rule6_nonconstant_v2fractional_complex : rule6_nonconstant.HoldsFX rule6
       have dn := readsNonconstant_complex (by simp [rule6_nonconstant.heads]) hE
       have hpoly : ∀ f, (Interp.complex.withExt E).ext.pred ⟨"rubi1", "PolyQ"⟩ [f] [] ↔ Heads.IsPoly f :=
         (fun f => hE Heads.polyQ (by simp [rule6_nonconstant.heads]) _ rfl [f] [])
-      simp [rule6_nonconstant, rule6, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, eval, evalArgs, Defined,
-        DefinedArgs, DefinedSomewhere, K.pow_neg_one, dn _, hpoly, -eventually_and] at hcs hF ⊢
+      simp [rule6_nonconstant, rule6, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined,
+        DefinedArgs, DefinedSomewhere, definedSomewhereF_literal K, K.pow_neg_one, dn _, hpoly, -eventually_and] at hcs hF ⊢
       obtain ⟨⟨-, pp, hp⟩, ⟨-, pq, hq⟩, p0, -, nu⟩ := hcs
       have hF' := hF.mono fun v w => w.1
       have q0 := hF'.mono fun v w => w.1.1.2.2.elim id (K.ne_zero _ _)
@@ -216,8 +228,8 @@ theorem rule7_real_form_v2fractional_real : rule7_real_form.HoldsFX rule7_real_f
     have rd := readsDerivative_real (by simp [rule7_real_form.heads]) hE
     have hpoly : ∀ f, (Interp.real.withExt E).ext.pred ⟨"rubi1", "PolyQ"⟩ [f] [] ↔ Heads.IsPoly f :=
       (fun f => hE Heads.polyQ (by simp [rule7_real_form.heads]) _ rfl [f] [])
-    simp [rule7_real_form, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, recEnv, K.pow_neg_one, K.pow_two, rd.val, rd.dom, hpoly, -eventually_and, -mul_inv_rev] at hcs hF ⊢
+    simp [rule7_real_form, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalBodies, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal K, recEnv, K.pow_neg_one, K.pow_two, rd.val, rd.dom, hpoly, -eventually_and, -mul_inv_rev] at hcs hF ⊢
     simp only [absDefined_real, ln_abs_real, lnDefined_abs_real, true_and, and_true] at hF ⊢
     generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "n" = n, env "p" = p at *
     obtain ⟨⟨eP, pp, hp⟩, ⟨eQ, pq, hq⟩, e0⟩ := hcs
@@ -259,8 +271,8 @@ theorem rule7_nonconstant_v2fractional_complex : rule7_nonconstant.HoldsFX rule7
       have dn := readsNonconstant_complex (by simp [rule7_nonconstant.heads]) hE
       have hpoly : ∀ f, (Interp.complex.withExt E).ext.pred ⟨"rubi1", "PolyQ"⟩ [f] [] ↔ Heads.IsPoly f :=
         (fun f => hE Heads.polyQ (by simp [rule7_nonconstant.heads]) _ rfl [f] [])
-      simp [rule7_nonconstant, rule7, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, eval, evalArgs, Defined,
-        DefinedArgs, DefinedSomewhere, K.pow_neg_one, dn _, hpoly, -eventually_and] at hcs hF ⊢
+      simp [rule7_nonconstant, rule7, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined,
+        DefinedArgs, DefinedSomewhere, definedSomewhereF_literal K, K.pow_neg_one, dn _, hpoly, -eventually_and] at hcs hF ⊢
       obtain ⟨⟨-, pp, hp⟩, ⟨-, pq, hq⟩, -, p0, -, nu⟩ := hcs
       have hF' := hF.mono fun v w => w.1.1
       have q0 := hF'.mono fun v w => w.1.1.2.2.elim id (K.ne_zero _ _)
@@ -277,8 +289,8 @@ theorem rule7_nonconstant_v2fractional_complex : rule7_nonconstant.HoldsFX rule7
     have hpoly : ∀ f, (offLog E).ext.pred ⟨"rubi1", "PolyQ"⟩ [f] [] ↔ Heads.IsPoly f :=
       (fun f => hE Heads.polyQ (by simp [rule7_nonconstant.heads]) _ rfl [f] [])
     replace hcs := fun c hc => hcs c (List.mem_append_left _ hc)
-    simp [rule7_nonconstant, rule7, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, recEnv, K.pow_neg_one, K.pow_two, rd.val, rd.dom, hpoly, -eventually_and, -mul_inv_rev] at hcs hF hD ⊢
+    simp [rule7_nonconstant, rule7, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalBodies, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal K, recEnv, K.pow_neg_one, K.pow_two, rd.val, rd.dom, hpoly, -eventually_and, -mul_inv_rev] at hcs hF hD ⊢
     generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "n" = n, env "p" = p at *
     obtain ⟨⟨eP, pp, hp⟩, ⟨eQ, pq, hq⟩, e0⟩ := hcs
     have q0 : ∀ v, (¬(offLog E).ext.fn "Q" [v] = 0 ∨ (offLogPower E).powDefined ((offLog E).ext.fn "Q" [v]) (-1)) → ¬(offLog E).ext.fn "Q" [v] = 0 :=
@@ -326,8 +338,8 @@ theorem rule8_nonconstant_v2fractional_complex : rule8_nonconstant.HoldsFX rule8
       have dn := readsNonconstant_complex (by simp [rule8_nonconstant.heads]) hE
       have hpoly : ∀ f, (Interp.complex.withExt E).ext.pred ⟨"rubi1", "PolyQ"⟩ [f] [] ↔ Heads.IsPoly f :=
         (fun f => hE Heads.polyQ (by simp [rule8_nonconstant.heads]) _ rfl [f] [])
-      simp [rule8_nonconstant, rule8, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, eval, evalArgs, Defined,
-        DefinedArgs, DefinedSomewhere, K.pow_neg_one, dn _, hpoly, -eventually_and] at hcs hF ⊢
+      simp [rule8_nonconstant, rule8, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined,
+        DefinedArgs, DefinedSomewhere, definedSomewhereF_literal K, K.pow_neg_one, dn _, hpoly, -eventually_and] at hcs hF ⊢
       obtain ⟨-, ⟨-, pp, hp⟩, ⟨-, pq, hq⟩, -, p0, -, nu⟩ := hcs
       have hF' := hF.mono fun v w => w.2.1
       have q0 := hF'.mono fun v w => w.1.1.2.2.elim id (K.ne_zero _ _)
@@ -357,8 +369,8 @@ theorem rule9_nonconstant_v2fractional_complex : rule9_nonconstant.HoldsFX rule9
       have dn := readsNonconstant_complex (by simp [rule9_nonconstant.heads]) hE
       have hpoly : ∀ f, (Interp.complex.withExt E).ext.pred ⟨"rubi1", "PolyQ"⟩ [f] [] ↔ Heads.IsPoly f :=
         (fun f => hE Heads.polyQ (by simp [rule9_nonconstant.heads]) _ rfl [f] [])
-      simp [rule9_nonconstant, rule9, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, eval, evalArgs, Defined,
-        DefinedArgs, DefinedSomewhere, K.pow_neg_one, dn _, hpoly, -eventually_and] at hcs hF ⊢
+      simp [rule9_nonconstant, rule9, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined,
+        DefinedArgs, DefinedSomewhere, definedSomewhereF_literal K, K.pow_neg_one, dn _, hpoly, -eventually_and] at hcs hF ⊢
       obtain ⟨⟨-, pp, hp⟩, ⟨-, pq, hq⟩, p0, -, nu⟩ := hcs
       have hF' := hF.mono fun v w => w.1
       have q0 := hF'.mono fun v w => w.1.1.2.2.elim id (K.ne_zero _ _)

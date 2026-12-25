@@ -175,7 +175,7 @@ theorem listRule8_linear [CharZero 𝕜] (L : NearLaws I P)
     AntiderivRecHoldsF I P "x" listRule8.conditions listRule8.body listRule8.result listRule8.integrals := by
   refine L.linear (by decide) fun env hc x hF => ?_
   simp only [listRule8, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, condF_pred,
-    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, evalArgsF,
+    evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, DefinedSomewhereF, evalArgsF,
     DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
     Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.and_true,
     Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg,

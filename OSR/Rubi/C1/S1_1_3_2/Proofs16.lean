@@ -22,7 +22,7 @@ theorem rule35_linear [CharZero 𝕜] (L : PolyLaws I P) (C : CosSums I)
     AntiderivRecHoldsF I P "x" rule35.conditions rule35.body rule35.result rule35.integrals := by
   refine L.linear (by decide) fun env hc x hF => ?_
   simp only [rule35, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF,
-    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, toInt?_neg_one,
+    evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, DefinedSomewhereF, toInt?_neg_one,
     toInt?_ofNat, Option.some.injEq, exists_eq_left', L.pow.pow_neg_one,
     evalArgsF, DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true,
     Function.update_of_ne, Function.update_self, ite_true, ite_false, true_or, IsEmpty.forall_iff,
@@ -103,7 +103,7 @@ theorem listRule112_linear [CharZero 𝕜] (L : PolyLaws I P) (C : CosSums I)
     AntiderivRecHoldsF I P "x" listRule112.conditions listRule112.body listRule112.result listRule112.integrals := by
   refine L.linear (by decide) fun env hc x hF => ?_
   simp only [listRule112, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF,
-    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, toInt?_neg_one,
+    evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, DefinedSomewhereF, toInt?_neg_one,
     toInt?_ofNat, Option.some.injEq, exists_eq_left', L.pow.pow_neg_one,
     evalArgsF, DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true,
     Function.update_of_ne, Function.update_self, ite_true, ite_false, true_or, IsEmpty.forall_iff,
@@ -184,7 +184,7 @@ theorem rule36_linear [CharZero 𝕜] (L : PolyLaws I P) (C : CosSums I)
     AntiderivRecHoldsF I P "x" rule36.conditions rule36.body rule36.result rule36.integrals := by
   refine L.linear (by decide) fun env hc x hF => ?_
   simp only [rule36, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF,
-    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, toInt?_neg_one,
+    evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, DefinedSomewhereF, toInt?_neg_one,
     toInt?_ofNat, Option.some.injEq, exists_eq_left', L.pow.pow_neg_one,
     evalArgsF, DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true,
     Function.update_of_ne, Function.update_self, ite_true, ite_false, true_or, IsEmpty.forall_iff,
@@ -265,7 +265,7 @@ theorem listRule113_linear [CharZero 𝕜] (L : PolyLaws I P) (C : CosSums I)
     AntiderivRecHoldsF I P "x" listRule113.conditions listRule113.body listRule113.result listRule113.integrals := by
   refine L.linear (by decide) fun env hc x hF => ?_
   simp only [listRule113, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF,
-    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, toInt?_neg_one,
+    evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, DefinedSomewhereF, toInt?_neg_one,
     toInt?_ofNat, Option.some.injEq, exists_eq_left', L.pow.pow_neg_one,
     evalArgsF, DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true,
     Function.update_of_ne, Function.update_self, ite_true, ite_false, true_or, IsEmpty.forall_iff,
@@ -346,7 +346,7 @@ theorem rule37_linear [CharZero 𝕜] (L : PolyLaws I P) (C : CosSums I)
     AntiderivRecHoldsF I P "x" rule37.conditions rule37.body rule37.result rule37.integrals := by
   refine L.linear (by decide) fun env hc x hF => ?_
   simp only [rule37, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF,
-    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, toInt?_neg_one,
+    evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, DefinedSomewhereF, toInt?_neg_one,
     toInt?_ofNat, Option.some.injEq, exists_eq_left', L.pow.pow_neg_one,
     evalArgsF, DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true,
     Function.update_of_ne, Function.update_self, ite_true, ite_false, true_or, IsEmpty.forall_iff,
@@ -434,7 +434,7 @@ theorem listRule114_linear [CharZero 𝕜] (L : PolyLaws I P) (C : CosSums I)
     AntiderivRecHoldsF I P "x" listRule114.conditions listRule114.body listRule114.result listRule114.integrals := by
   refine L.linear (by decide) fun env hc x hF => ?_
   simp only [listRule114, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF,
-    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, toInt?_neg_one,
+    evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, DefinedSomewhereF, toInt?_neg_one,
     toInt?_ofNat, Option.some.injEq, exists_eq_left', L.pow.pow_neg_one,
     evalArgsF, DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true,
     Function.update_of_ne, Function.update_self, ite_true, ite_false, true_or, IsEmpty.forall_iff,
@@ -522,7 +522,7 @@ theorem rule38_linear [CharZero 𝕜] (L : PolyLaws I P) (C : CosSums I)
     AntiderivRecHoldsF I P "x" rule38.conditions rule38.body rule38.result rule38.integrals := by
   refine L.linear (by decide) fun env hc x hF => ?_
   simp only [rule38, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF,
-    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, toInt?_neg_one,
+    evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, DefinedSomewhereF, toInt?_neg_one,
     toInt?_ofNat, Option.some.injEq, exists_eq_left', L.pow.pow_neg_one,
     evalArgsF, DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true,
     Function.update_of_ne, Function.update_self, ite_true, ite_false, true_or, IsEmpty.forall_iff,
@@ -610,7 +610,7 @@ theorem listRule115_linear [CharZero 𝕜] (L : PolyLaws I P) (C : CosSums I)
     AntiderivRecHoldsF I P "x" listRule115.conditions listRule115.body listRule115.result listRule115.integrals := by
   refine L.linear (by decide) fun env hc x hF => ?_
   simp only [listRule115, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF,
-    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, toInt?_neg_one,
+    evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, DefinedSomewhereF, toInt?_neg_one,
     toInt?_ofNat, Option.some.injEq, exists_eq_left', L.pow.pow_neg_one,
     evalArgsF, DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true,
     Function.update_of_ne, Function.update_self, ite_true, ite_false, true_or, IsEmpty.forall_iff,

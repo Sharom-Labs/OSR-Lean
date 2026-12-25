@@ -49,9 +49,9 @@ theorem rule22_nonconstant_reduction {E : Ext ℝ} (L : Laws (Interp.real.withEx
         Int.reduceNeg, Int.reduceLT,
     forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_zero,
         Int.cast_ofNat, zero_mul, add_zero, IsEmpty.forall_iff, Smooth,
-    evalF, evalArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF,
+    evalF, evalArgsF, evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF,
         DefinedF,
-    DefinedSomewhere, Expr.varList, List.mem_append, List.mem_cons, List.not_mem_nil,
+    DefinedSomewhere, DefinedSomewhereF, Expr.varList, List.mem_append, List.mem_cons, List.not_mem_nil,
         or_false] at hc hF hN ⊢
   obtain ⟨hu, hf⟩ := hF
   have hu' := hN.mono fun _ h => h.1
@@ -72,8 +72,8 @@ theorem rule22_nonconstant_thin {E : Ext ℝ} (dd : ReadsDifferentiable (Interp.
     simp [rule22_nonconstant, rule22, DefinedF, DefinedArgsF, evalF, evalArgsF] at h
     first | exact h.1 | exact h.2.1
   have ht' := ht
-  simp [rule22_nonconstant, rule22, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, eval, evalArgs,
-    Defined, DefinedArgs, DefinedSomewhere, dd _, dn _] at hc ht'
+  simp [rule22_nonconstant, rule22, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, evalFnsF, eval, evalArgs,
+    Defined, DefinedArgs, DefinedSomewhere, DefinedSomewhereF, dd _, dn _] at hc ht'
   obtain ⟨⟨-, d⟩, -, n⟩ := hc
   obtain ⟨l1, l2⟩ := ht'
   have D : ∀ᶠ v in 𝓝 t, ContinuousAt (fun v => (Interp.real.withExt E).ext.fn "u" [v]) v := by
@@ -135,9 +135,9 @@ theorem rule23_nonconstant_reduction {E : Ext ℝ} (L : Laws (Interp.real.withEx
         Int.reduceNeg, Int.reduceLT,
     forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_zero,
         Int.cast_ofNat, zero_mul, add_zero, IsEmpty.forall_iff, Smooth,
-    evalF, evalArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF,
+    evalF, evalArgsF, evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF,
         DefinedF,
-    DefinedSomewhere, Expr.varList, List.mem_append, List.mem_cons, List.not_mem_nil,
+    DefinedSomewhere, DefinedSomewhereF, Expr.varList, List.mem_append, List.mem_cons, List.not_mem_nil,
         or_false] at hc hF hN ⊢
   have H1 := hc.1
   have H2 := hc.2.1
@@ -175,8 +175,8 @@ theorem rule23_nonconstant_thin {E : Ext ℝ} (dd : ReadsDifferentiable (Interp.
     simp [rule23_nonconstant, rule23, DefinedF, DefinedArgsF, evalF, evalArgsF] at h
     first | exact h.1 | exact h.2.1
   have ht' := ht
-  simp [rule23_nonconstant, rule23, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, eval, evalArgs,
-    Defined, DefinedArgs, DefinedSomewhere, dd _, dn _] at hc ht'
+  simp [rule23_nonconstant, rule23, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, evalFnsF, eval, evalArgs,
+    Defined, DefinedArgs, DefinedSomewhere, DefinedSomewhereF, dd _, dn _] at hc ht'
   obtain ⟨-, -, -, -, ⟨-, d⟩, -, n⟩ := hc
   obtain ⟨-, l1, l2⟩ := ht'
   have D : ∀ᶠ v in 𝓝 t, ContinuousAt (fun v => (Interp.real.withExt E).ext.fn "u" [v]) v := by

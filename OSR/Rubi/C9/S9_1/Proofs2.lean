@@ -32,9 +32,9 @@ theorem rule4_reduction [CharZero 𝕜] (L : Laws I P)
         Int.reduceNeg, Int.reduceLT,
     forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_zero,
         Int.cast_ofNat, zero_mul, add_zero, IsEmpty.forall_iff, Smooth,
-    evalF, evalArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF,
+    evalF, evalArgsF, evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF,
         DefinedF,
-    DefinedSomewhere, Expr.varList, List.mem_append, List.mem_cons, List.not_mem_nil,
+    DefinedSomewhere, DefinedSomewhereF, Expr.varList, List.mem_append, List.mem_cons, List.not_mem_nil,
         or_false] at hc hF hN ⊢
   obtain ⟨hN1, hg⟩ := (rd.dom _ _).1 hF.2
   obtain ⟨k1, k2⟩ := rd.at hN1 hg
@@ -62,9 +62,9 @@ theorem rule5_reduction [CharZero 𝕜] (L : Laws I P)
         Int.reduceNeg, Int.reduceLT,
     forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_zero,
         Int.cast_ofNat, zero_mul, add_zero, IsEmpty.forall_iff, Smooth,
-    evalF, evalArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF,
+    evalF, evalArgsF, evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF,
         DefinedF,
-    DefinedSomewhere, Expr.varList, List.mem_append, List.mem_cons, List.not_mem_nil,
+    DefinedSomewhere, DefinedSomewhereF, Expr.varList, List.mem_append, List.mem_cons, List.not_mem_nil,
         or_false] at hc hF hN ⊢
   obtain ⟨hN1, hg⟩ := (rd.dom _ _).1 hF.2
   obtain ⟨k1, k2⟩ := rd.at hN1 hg
@@ -92,9 +92,9 @@ theorem rule2_reduction [CharZero 𝕜] (L : Laws I P) (B : ExpBase I P)
         Int.reduceNeg, Int.reduceLT,
     forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_zero,
         Int.cast_ofNat, zero_mul, add_zero, IsEmpty.forall_iff, Smooth, ExpSmooth, Bool.and_self,
-    evalF, evalArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF,
+    evalF, evalArgsF, evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF,
         DefinedF,
-    DefinedSomewhere, Expr.varList, List.mem_append, List.mem_cons, List.not_mem_nil,
+    DefinedSomewhere, DefinedSomewhereF, Expr.varList, List.mem_append, List.mem_cons, List.not_mem_nil,
         or_false] at hc hF hN ⊢
   obtain ⟨hl, hpF⟩ := B.defined (env "F") (env "a") (env "b") 0 x
     (hN.mono fun v h => by simpa only [zero_mul, add_zero] using h.1.1) (.inl hc.2.1)

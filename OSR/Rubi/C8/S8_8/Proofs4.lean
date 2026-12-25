@@ -39,7 +39,7 @@ theorem rule21_holdsShapeF [CharZero 𝕜] (K : PowerCalc I P) (pl : PolyLogCalc
     simpa [rule21, DefinedF, evalF] using eventually_ne_zero_linear (env "a") hb t
   refine antiderivSharedHoldsF_away.2 fun env hcs t hF Φ hΦ => ?_
   simp [NearAway, rule21, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, recEnv, pl.head,
-    pl.dom, K.pow_neg_one, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere,
+    pl.dom, K.pow_neg_one, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, DefinedSomewhereF,
     I.toInt?_eq] at hcs hF hΦ ⊢
   generalize env "c" = c, env "a" = a, env "b" = b, env "d" = d, env "e" = e,
     env "f" = f, env "g" = g, env "h" = h, env "n" = n at *
@@ -91,7 +91,7 @@ theorem rule22_holdsF [CharZero 𝕜] (K : PowerCalc I P) (pl : PolyLogCalc I Li
     AntiderivRecHoldsF I P "x" rule22.conditions rule22.body rule22.result rule22.integrals := by
   intro env hcs t hF
   simp [rule22, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalBodies, recEnv, pl.head,
-    pl.dom, K.pow_neg_one, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere,
+    pl.dom, K.pow_neg_one, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, DefinedSomewhereF,
     I.toInt?_eq] at hcs hF ⊢
   generalize env "c" = c, env "e" = e, env "g" = g, env "h" = h, env "m" = m at *
   obtain ⟨-, ⟨k, rfl⟩, -, -, ⟨⟨hP, hC⟩, -⟩, -, -, -⟩ := hcs
@@ -133,7 +133,7 @@ theorem rule23_holdsShapeF [CharZero 𝕜] (K : PowerCalc I P) (pl : PolyLogCalc
     simpa [rule23, DefinedF, evalF] using eventually_ne_zero_linear (env "a") hb t
   refine antiderivSharedHoldsF_away.2 fun env hcs t hF Φ hΦ => ?_
   simp [NearAway, rule23, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, recEnv, pl.head,
-    pl.dom, K.pow_neg_one, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere,
+    pl.dom, K.pow_neg_one, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, DefinedSomewhereF,
     I.toInt?_eq] at hcs hF hΦ ⊢
   generalize env "c" = c, env "a" = a, env "b" = b, env "d" = d, env "e" = e,
     env "f" = f, env "g" = g, env "h" = h, env "n" = n, env "m" = m at *

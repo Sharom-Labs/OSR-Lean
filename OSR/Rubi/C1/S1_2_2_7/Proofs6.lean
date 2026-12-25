@@ -149,7 +149,7 @@ theorem rule33_linear [CharZero 𝕜] (L : NearLaws I P)
     AntiderivRecHoldsF I P "x" rule33.conditions rule33.body rule33.result rule33.integrals := by
   refine L.linear (by decide) fun env hc x hF => ?_
   simp only [rule33, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, condF_pred,
-    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, toInt?_neg_one,
+    evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, DefinedSomewhereF, toInt?_neg_one,
     evalArgsF, DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true,
     Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and, and_true,
     Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
@@ -203,7 +203,7 @@ theorem rule34_linear [CharZero 𝕜] (L : NearLaws I P)
     AntiderivRecHoldsF I P "x" rule34.conditions rule34.body rule34.result rule34.integrals := by
   refine L.linear (by decide) fun env hc x hF => ?_
   simp only [rule34, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, condF_pred,
-    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, toInt?_neg_one,
+    evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, DefinedSomewhereF, toInt?_neg_one,
     evalArgsF, DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true,
     Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and, and_true,
     Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
@@ -255,7 +255,7 @@ theorem rule47_linear [CharZero 𝕜] (L : NearLaws I P)
     AntiderivRecHoldsF I P "x" rule47.conditions rule47.body rule47.result rule47.integrals := by
   refine L.linear (by decide) fun env hc x hF => ?_
   simp only [rule47, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, condF_pred,
-    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, toInt?_neg_one,
+    evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, DefinedSomewhereF, toInt?_neg_one,
     evalArgsF, DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true,
     Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and, and_true,
     Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, zpow_ofNat, Int.cast_neg,
@@ -304,7 +304,7 @@ theorem rule48_linear [CharZero 𝕜] (L : NearLaws I P)
     AntiderivRecHoldsF I P "x" rule48.conditions rule48.body rule48.result rule48.integrals := by
   refine L.linear (by decide) fun env hc x hF => ?_
   simp only [rule48, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, condF_pred,
-    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, toInt?_neg_one,
+    evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, DefinedSomewhereF, toInt?_neg_one,
     evalArgsF, DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true,
     Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and, and_true,
     Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, zpow_ofNat, Int.cast_neg,

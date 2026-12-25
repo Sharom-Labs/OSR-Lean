@@ -89,24 +89,24 @@ theorem rule1_holdsF [CharZero 𝕜] (K : PowerCalc I P) (pl : PolyLogCalc I Lis
     AntiderivHoldsUnderF I P "x" rule1.conditions rule1.body rule1.result := by
   intro env hcs t hF
   simp [rule1, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalBodies, pl.head, pl.dom,
-    K.pow_neg_one, hD.val, hD.dom, ha _ _, hpoly, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere] at hcs hF ⊢
+    K.pow_neg_one, hD.val, hD.dom, ha _ _, hpoly, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, DefinedSomewhereF] at hcs hF ⊢
   generalize env "m" = m at *
   obtain ⟨⟨n, hn⟩, -, ⟨-, pp, hp⟩, ⟨-, pq, hq⟩, ⟨⟨-, hk, -⟩, hag⟩, m0⟩ := hcs
   obtain ⟨⟨hP, hPm⟩, ⟨hp1, hq1, hq2⟩, hL⟩ := hF
   have hq3 := hq2.mono fun v hv => K.ne_of_closed_neg_one hv
   obtain rfl : m = n := (I.toInt?_eq _ _).1 hn
   have hag := hag t
-  simp only [hn] at hag
   have hu : DifferentiableAt 𝕜 (fun v => I.ext.fn "p" [v] * (I.ext.fn "q" [v])⁻¹) t := by
     have hp' : ∀ v, I.ext.fn "p" [v] = pp.eval v := fun v => (hp v).2
     have hq' : ∀ v, I.ext.fn "q" [v] = pq.eval v := fun v => (hq v).2
     simp only [hp', hq'] at hq3 ⊢
     exact (Polynomial.differentiableAt pp).fun_mul ((Polynomial.differentiableAt pq).fun_inv
       hq3.self_of_nhds)
-  have hag := hag hP.self_of_nhds n rfl (fun _ => K.ne_zero _ _ hPm.self_of_nhds)
-    hp1.self_of_nhds hq1.self_of_nhds hq3.self_of_nhds hk t hp1.self_of_nhds hq1.self_of_nhds
+  have hag := hag hP.self_of_nhds hPm.self_of_nhds
+    hp1.self_of_nhds hq1.self_of_nhds hq2.self_of_nhds hk t hp1.self_of_nhds hq1.self_of_nhds
     hq3.self_of_nhds hp1 hq1 hq3 hu
+  rw [K.pow_int] at hag
   have hL' : ∀ᶠ x in 𝓝 t, 1 + -(I.ext.fn "p" [x] * (I.ext.fn "q" [x])⁻¹) ∈ DLis :=
     hL.mono fun x h => by rw [← sub_eq_add_neg]; exact (hln _ h).2
   refine ⟨⟨hk, ⟨hp1, hq1, hq2⟩, hL'⟩, ?_⟩

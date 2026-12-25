@@ -49,7 +49,7 @@ theorem rule42_nonconstant_by_parts {E : Ext ℝ} (rd : ReadsDerivative (Interp.
   have ht := (L.read _ _).2.1 hN.self_of_nhds.1
   rw [← (L.read _ (cutAway _ _)).1, evalF_cutAway, (L.read _ _).1]
   simp only [Function.update_self] at hS
-  obtain ⟨D, N⟩ := innerConds_facts dd dn (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1)
+  obtain ⟨D, N⟩ := innerConds_facts L.pow dd dn (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1)
     (hN.mono fun v hv => productUV_read (by decide) (by decide) (by decide) env v hv.1)
   obtain ⟨m1, m2⟩ := rd.at (hu.mono fun _ h => h.1) D.self_of_nhds
   obtain ⟨m3, m4⟩ := m1
@@ -64,7 +64,7 @@ theorem rule42_nonconstant_by_parts {E : Ext ℝ} (rd : ReadsDerivative (Interp.
   simp only [rule42_nonconstant, rule42, Dom, val, String.reduceEq, ne_eq, not_false_eq_true,
     Function.update_of_ne, Function.update_self, true_and, and_true,
     Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, evalF, evalArgsF, DefinedF,
-    DefinedArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere,
+    DefinedArgsF, evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, DefinedSomewhereF,
     Int.cast_neg, Int.cast_one, IsEmpty.forall_iff, Smooth, Expr.varList, List.mem_append,
     List.mem_cons, List.not_mem_nil, or_false] at ht hz ⊢
   subst hz
@@ -127,7 +127,7 @@ theorem rule43_nonconstant_by_parts {E : Ext ℝ} (rd : ReadsDerivative (Interp.
   have ht := (L.read _ _).2.1 hN.self_of_nhds.1
   rw [← (L.read _ (cutAway _ _)).1, evalF_cutAway, (L.read _ _).1]
   simp only [Function.update_self] at hS
-  obtain ⟨D, N⟩ := innerConds_facts dd dn (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1)
+  obtain ⟨D, N⟩ := innerConds_facts L.pow dd dn (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1)
     (hN.mono fun v hv => productUV_read (by decide) (by decide) (by decide) env v hv.1)
   obtain ⟨m1, m2⟩ := rd.at (hu.mono fun _ h => h.1) D.self_of_nhds
   obtain ⟨m3, m4⟩ := m1
@@ -142,7 +142,7 @@ theorem rule43_nonconstant_by_parts {E : Ext ℝ} (rd : ReadsDerivative (Interp.
   simp only [rule43_nonconstant, rule43, Dom, val, String.reduceEq, ne_eq, not_false_eq_true,
     Function.update_of_ne, Function.update_self, true_and, and_true,
     Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, evalF, evalArgsF, DefinedF,
-    DefinedArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere,
+    DefinedArgsF, evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, DefinedSomewhereF,
     Int.cast_neg, Int.cast_one, IsEmpty.forall_iff, Smooth, Expr.varList, List.mem_append,
     List.mem_cons, List.not_mem_nil, or_false] at ht hz ⊢
   subst hz
@@ -205,7 +205,7 @@ theorem listRule42_nonconstant_by_parts {E : Ext ℝ} (rd : ReadsDerivative (Int
   have ht := (L.read _ _).2.1 hN.self_of_nhds.1
   rw [← (L.read _ (cutAway _ _)).1, evalF_cutAway, (L.read _ _).1]
   simp only [Function.update_self] at hS
-  obtain ⟨D, N⟩ := innerConds_facts dd dn (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1)
+  obtain ⟨D, N⟩ := innerConds_facts L.pow dd dn (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1)
     (hN.mono fun v hv => productUV_read (by decide) (by decide) (by decide) env v hv.1)
   obtain ⟨m1, m2⟩ := rd.at (hu.mono fun _ h => h.1) D.self_of_nhds
   obtain ⟨m3, m4⟩ := m1
@@ -220,7 +220,7 @@ theorem listRule42_nonconstant_by_parts {E : Ext ℝ} (rd : ReadsDerivative (Int
   simp only [listRule42_nonconstant, listRule42, Dom, val, String.reduceEq, ne_eq, not_false_eq_true,
     Function.update_of_ne, Function.update_self, true_and, and_true,
     Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, evalF, evalArgsF, DefinedF,
-    DefinedArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere,
+    DefinedArgsF, evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, DefinedSomewhereF,
     Int.cast_neg, Int.cast_one, IsEmpty.forall_iff, Smooth, Expr.varList, List.mem_append,
     List.mem_cons, List.not_mem_nil, or_false] at ht hz ⊢
   subst hz
@@ -283,7 +283,7 @@ theorem listRule43_nonconstant_by_parts {E : Ext ℝ} (rd : ReadsDerivative (Int
   have ht := (L.read _ _).2.1 hN.self_of_nhds.1
   rw [← (L.read _ (cutAway _ _)).1, evalF_cutAway, (L.read _ _).1]
   simp only [Function.update_self] at hS
-  obtain ⟨D, N⟩ := innerConds_facts dd dn (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1)
+  obtain ⟨D, N⟩ := innerConds_facts L.pow dd dn (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1)
     (hN.mono fun v hv => productUV_read (by decide) (by decide) (by decide) env v hv.1)
   obtain ⟨m1, m2⟩ := rd.at (hu.mono fun _ h => h.1) D.self_of_nhds
   obtain ⟨m3, m4⟩ := m1
@@ -298,7 +298,7 @@ theorem listRule43_nonconstant_by_parts {E : Ext ℝ} (rd : ReadsDerivative (Int
   simp only [listRule43_nonconstant, listRule43, Dom, val, String.reduceEq, ne_eq, not_false_eq_true,
     Function.update_of_ne, Function.update_self, true_and, and_true,
     Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, evalF, evalArgsF, DefinedF,
-    DefinedArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere,
+    DefinedArgsF, evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, DefinedSomewhereF,
     Int.cast_neg, Int.cast_one, IsEmpty.forall_iff, Smooth, Expr.varList, List.mem_append,
     List.mem_cons, List.not_mem_nil, or_false] at ht hz ⊢
   subst hz

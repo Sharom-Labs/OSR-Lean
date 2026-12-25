@@ -1,8 +1,16 @@
 module
 
+public import OSR.FractionalPower.LiteralPowers
+public import OSR.Registry
 public import OSR.Rubi.C7.S7_3_4.Stated4
+public import OSR.Toolkit.BranchCutPolyLog
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.LinearCombinationFunctions
+public import OSR.Toolkit.MathlibImports
+public import OSR.Toolkit.Nonconstant
 public import OSR.Toolkit.PolyLog
+public import OSR.Toolkit.PolyLogArcs
+public import OSR.Toolkit.PowerSubstitution
 public import OSR.Toolkit.ReadsDerivative
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
@@ -37,8 +45,8 @@ theorem rule129_holdsF [CharZero 𝕜] (K : PowerCalc I P) (ic : InvCalc I)
     AntiderivRecHoldsF I P "x" rule129.conditions rule129.body rule129.result rule129.integrals := by
   intro env hcs t hF
   simp [rule129, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, recEnv, pl.head, pl.dom,
-    K.pow_neg_one, K.pow_two, ha _ _, hd _, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, I.toInt?_eq] at hcs hF ⊢
+    K.pow_neg_one, K.pow_two, ha _ _, hd _, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal K, I.toInt?_eq] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "p" = p at *
   obtain ⟨-, -, he, ⟨-, hag⟩, ⟨-, hdu⟩, -, hc, hd0, -⟩ := hcs
   obtain ⟨⟨⟨hA, hp⟩, hu, hL⟩, hq⟩ := hF
@@ -79,7 +87,7 @@ theorem rule129_v2fractional_complex : CRule.HoldsFX rule129.heads rule129 .comp
       have hd := readsDifferentiable_complex (by simp [rule129.heads]) hE
       refine cutThin_of_varies (x := "x") fun env hcs t hF e he => ?_
       simp [rule129, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, K.pow_neg_one, K.pow_two, ha _ _,
-        hd _, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, -not_or] at hcs hF he
+        hd _, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal K, -not_or] at hcs hF he
       obtain ⟨-, -, he0, ⟨-, hag⟩, ⟨-, hdu⟩, -, hc, hd0, -⟩ := hcs
       obtain ⟨⟨⟨-, -⟩, hu, -⟩, hq⟩ := hF
       subst he
@@ -104,8 +112,8 @@ theorem rule130_holdsF [CharZero 𝕜] (K : PowerCalc I P) (ic : InvCalc I)
     AntiderivRecHoldsF I P "x" rule130.conditions rule130.body rule130.result rule130.integrals := by
   intro env hcs t hF
   simp [rule130, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, recEnv, pl.head, pl.dom,
-    K.pow_neg_one, K.pow_two, ha _ _, hd _, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, I.toInt?_eq] at hcs hF ⊢
+    K.pow_neg_one, K.pow_two, ha _ _, hd _, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal K, I.toInt?_eq] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "p" = p at *
   obtain ⟨-, -, he, ⟨-, hag⟩, ⟨-, hdu⟩, -, hc, hd0, -⟩ := hcs
   obtain ⟨⟨⟨⟨hx, hA⟩, hp⟩, hu, hL⟩, hq⟩ := hF
@@ -148,7 +156,7 @@ theorem rule130_v2fractional_complex : CRule.HoldsFX rule130.heads rule130 .comp
       have hd := readsDifferentiable_complex (by simp [rule130.heads]) hE
       refine cutThin_of_varies (x := "x") fun env hcs t hF e he => ?_
       simp [rule130, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, K.pow_neg_one, K.pow_two, ha _ _,
-        hd _, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, -not_or] at hcs hF he
+        hd _, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal K, -not_or] at hcs hF he
       obtain ⟨-, -, he0, ⟨-, hag⟩, ⟨-, hdu⟩, -, hc, hd0, -⟩ := hcs
       obtain ⟨⟨⟨⟨-, -⟩, -⟩, hu, -⟩, hq⟩ := hF
       subst he
@@ -173,8 +181,8 @@ theorem rule131_holdsF [CharZero 𝕜] (K : PowerCalc I P) (ic : InvCalc I)
     AntiderivRecHoldsF I P "x" rule131.conditions rule131.body rule131.result rule131.integrals := by
   intro env hcs t hF
   simp [rule131, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, recEnv, pl.head, pl.dom,
-    K.pow_neg_one, K.pow_two, ha _ _, hd _, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, I.toInt?_eq] at hcs hF ⊢
+    K.pow_neg_one, K.pow_two, ha _ _, hd _, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal K, I.toInt?_eq] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "p" = p at *
   obtain ⟨-, -, he, ⟨-, hag⟩, ⟨-, hdu⟩, -, hc, hd0, -⟩ := hcs
   obtain ⟨⟨⟨hA, hp⟩, hu, hL⟩, hq⟩ := hF
@@ -215,7 +223,7 @@ theorem rule131_v2fractional_complex : CRule.HoldsFX rule131.heads rule131 .comp
       have hd := readsDifferentiable_complex (by simp [rule131.heads]) hE
       refine cutThin_of_varies (x := "x") fun env hcs t hF e he => ?_
       simp [rule131, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, K.pow_neg_one, K.pow_two, ha _ _,
-        hd _, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, -not_or] at hcs hF he
+        hd _, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal K, -not_or] at hcs hF he
       obtain ⟨-, -, he0, ⟨-, hag⟩, ⟨-, hdu⟩, -, hc, hd0, -⟩ := hcs
       obtain ⟨⟨⟨-, -⟩, hu, -⟩, hq⟩ := hF
       subst he
@@ -241,8 +249,8 @@ theorem rule132_holdsF [CharZero 𝕜] (K : PowerCalc I P) (ic : InvCalc I)
     AntiderivRecHoldsF I P "x" rule132.conditions rule132.body rule132.result rule132.integrals := by
   intro env hcs t hF
   simp [rule132, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, recEnv, pl.head, pl.dom,
-    K.pow_neg_one, K.pow_two, ha _ _, hd _, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, I.toInt?_eq] at hcs hF ⊢
+    K.pow_neg_one, K.pow_two, ha _ _, hd _, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal K, I.toInt?_eq] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "p" = p at *
   obtain ⟨-, -, he, ⟨-, hag⟩, ⟨-, hdu⟩, -, hc, hd0, -⟩ := hcs
   obtain ⟨⟨⟨⟨hx, hA⟩, hp⟩, hu, hL⟩, hq⟩ := hF
@@ -285,7 +293,7 @@ theorem rule132_v2fractional_complex : CRule.HoldsFX rule132.heads rule132 .comp
       have hd := readsDifferentiable_complex (by simp [rule132.heads]) hE
       refine cutThin_of_varies (x := "x") fun env hcs t hF e he => ?_
       simp [rule132, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, K.pow_neg_one, K.pow_two, ha _ _,
-        hd _, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, -not_or] at hcs hF he
+        hd _, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal K, -not_or] at hcs hF he
       obtain ⟨-, -, he0, ⟨-, hag⟩, ⟨-, hdu⟩, -, hc, hd0, -⟩ := hcs
       obtain ⟨⟨⟨⟨-, -⟩, -⟩, hu, -⟩, hq⟩ := hF
       subst he
@@ -310,8 +318,8 @@ theorem rule133_holdsF [CharZero 𝕜] (K : PowerCalc I P) (ic : InvCalc I)
     AntiderivRecHoldsF I P "x" rule133.conditions rule133.body rule133.result rule133.integrals := by
   intro env hcs t hF
   simp [rule133, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, recEnv, pl.head, pl.dom,
-    K.pow_neg_one, K.pow_two, ha _ _, hd _, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, I.toInt?_eq] at hcs hF ⊢
+    K.pow_neg_one, K.pow_two, ha _ _, hd _, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal K, I.toInt?_eq] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "p" = p, env "k" = k at *
   obtain ⟨-, -, he, ⟨-, hag⟩, ⟨-, hdu⟩, -, hc, hd0, -⟩ := hcs
   obtain ⟨⟨⟨hA, hp⟩, hu, hL⟩, hq⟩ := hF
@@ -349,8 +357,8 @@ theorem rule134_holdsF [CharZero 𝕜] (K : PowerCalc I P) (ic : InvCalc I)
     AntiderivRecHoldsF I P "x" rule134.conditions rule134.body rule134.result rule134.integrals := by
   intro env hcs t hF
   simp [rule134, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, recEnv, pl.head, pl.dom,
-    K.pow_neg_one, K.pow_two, ha _ _, hd _, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, I.toInt?_eq] at hcs hF ⊢
+    K.pow_neg_one, K.pow_two, ha _ _, hd _, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal K, I.toInt?_eq] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "p" = p, env "k" = k at *
   obtain ⟨-, -, he, ⟨-, hag⟩, ⟨-, hdu⟩, -, hc, hd0, -⟩ := hcs
   obtain ⟨⟨⟨⟨hx, hA⟩, hp⟩, hu, hL⟩, hq⟩ := hF
@@ -390,8 +398,8 @@ theorem rule135_holdsF [CharZero 𝕜] (K : PowerCalc I P) (ic : InvCalc I)
     AntiderivRecHoldsF I P "x" rule135.conditions rule135.body rule135.result rule135.integrals := by
   intro env hcs t hF
   simp [rule135, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, recEnv, pl.head, pl.dom,
-    K.pow_neg_one, K.pow_two, ha _ _, hd _, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, I.toInt?_eq] at hcs hF ⊢
+    K.pow_neg_one, K.pow_two, ha _ _, hd _, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal K, I.toInt?_eq] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "p" = p, env "k" = k at *
   obtain ⟨-, -, he, ⟨-, hag⟩, ⟨-, hdu⟩, -, hc, hd0, -⟩ := hcs
   obtain ⟨⟨⟨hA, hp⟩, hu, hL⟩, hq⟩ := hF
@@ -429,8 +437,8 @@ theorem rule136_holdsF [CharZero 𝕜] (K : PowerCalc I P) (ic : InvCalc I)
     AntiderivRecHoldsF I P "x" rule136.conditions rule136.body rule136.result rule136.integrals := by
   intro env hcs t hF
   simp [rule136, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, recEnv, pl.head, pl.dom,
-    K.pow_neg_one, K.pow_two, ha _ _, hd _, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, I.toInt?_eq] at hcs hF ⊢
+    K.pow_neg_one, K.pow_two, ha _ _, hd _, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal K, I.toInt?_eq] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "p" = p, env "k" = k at *
   obtain ⟨-, -, he, ⟨-, hag⟩, ⟨-, hdu⟩, -, hc, hd0, -⟩ := hcs
   obtain ⟨⟨⟨⟨hx, hA⟩, hp⟩, hu, hL⟩, hq⟩ := hF

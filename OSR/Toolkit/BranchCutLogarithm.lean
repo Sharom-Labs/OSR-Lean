@@ -160,8 +160,8 @@ theorem defined_offLog_and (e : Expr) : logFree e = true → ∀ env : String �
     intro h env
     simp only [logFree, Bool.and_eq_true] at h
     refine ⟨.rfl, by simp only [DefinedArgs, (iha h.1 env).1, (ihb h.2 env).2.1], fun x => ⟨?_, ?_⟩⟩
-    · simp only [DefinedSomewhere, (iha h.1 _).1, ((ihb h.2 env).2.2 x).1]
-    · simp only [evalFns, (iha h.1 _).1, (eval_offLog_and a _).1, ((ihb h.2 env).2.2 x).2]
+    · simp only [DefinedSomewhere, DefinedSomewhereF, (iha h.1 _).1, ((ihb h.2 env).2.2 x).1]
+    · simp only [evalFns, evalFnsF, (iha h.1 _).1, (eval_offLog_and a _).1, ((ihb h.2 env).2.2 x).2]
   | head s a ih =>
     refine fun h env => ⟨?_, .rfl, fun _ => ⟨.rfl, rfl⟩⟩
     simp only [Defined, (ih h env).2.1, (eval_offLog_and a env).2.1]; rfl
@@ -291,6 +291,40 @@ theorem definedF_offLog_and {es : List Expr}
     simp only [DefinedF, h1.1, h1.2, (evalF_offLog_and as).2] at hd ⊢
     exact ⟨iha.2 h.2 hl hd.1, hd.2⟩
 
+theorem logFree_plain : ∀ {e : Expr}, logFree e = true → plainBodies e = true ∧ Listed [] e = true
+  | .var _, _ | .int _, _ | .const _, _ | .nil, _ => ⟨rfl, rfl⟩
+  | .app1 o a, h => by
+    cases o
+    case ln => simp [logFree] at h
+    all_goals exact logFree_plain (e := a) h
+  | .head _ a, h | .fn _ a, h => logFree_plain (e := a) h
+  | .app2 _ a b, h | .pow a b, h | .cons a b, h => by
+    simp only [logFree, Bool.and_eq_true] at h
+    obtain ⟨h1, h2⟩ := logFree_plain h.1
+    obtain ⟨h3, h4⟩ := logFree_plain h.2
+    simp only [plainBodies, Listed, h1, h2, h3, h4, Bool.and_self, and_self]
+  | .bind _ _ bs as, h => by
+    simp only [logFree, Bool.and_eq_true] at h
+    obtain ⟨h1, h2⟩ := logFree_plain h.2
+    simp only [plainBodies, Listed, h.1, h1, h2, Bool.and_self, and_self]
+
+/-- Without `ln`, nothing changes for the functions of a predicate. -/
+theorem evalFnsF_offLog (x : String) : ∀ {b : Expr}, logFree b = true →
+    (DefinedSomewhereF (offLog E) (offLogPower E) env x b ↔
+        DefinedSomewhereF (Interp.complex.withExt E) (PowerExt.complexWith E) env x b) ∧
+      evalFnsF (offLog E) (offLogPower E) env x b =
+        evalFnsF (Interp.complex.withExt E) (PowerExt.complexWith E) env x b
+  | .cons a b, h => by
+    simp only [logFree, Bool.and_eq_true] at h
+    obtain ⟨h1, h2⟩ := evalFnsF_offLog x h.2
+    obtain ⟨h3, h4⟩ := logFree_plain h.1
+    have hd : ∀ v, DefinedF (offLog E) (offLogPower E) (Function.update env x v) a ↔
+        DefinedF (Interp.complex.withExt E) (PowerExt.complexWith E) (Function.update env x v) a :=
+      fun v => ⟨(definedF_of_offLog_and a).1 h3, (definedF_offLog_and (es := []) (by simp) a).1 h3 h4⟩
+    exact ⟨by simp only [DefinedSomewhereF, hd, h1], by simp only [evalFnsF, hd, evalF_offLog, h2]⟩
+  | .var _, _ | .int _, _ | .const _, _ | .nil, _ | .app1 _ _, _ | .app2 _ _ _, _ | .pow _ _, _
+  | .head _ _, _ | .fn _ _, _ | .bind _ _ _ _, _ => ⟨Iff.rfl, rfl⟩
+
 /-- A condition without `ln`. -/
 def plainCond : Cond → Bool
   | .ne a b | .gt a b | .eq a b | .ge a b =>
@@ -323,7 +357,7 @@ theorem condF_offLog : ∀ {c : Cond}, plainCond c = true →
     exact hc.imp (condF_offLog h.1) (condF_offLog h.2)
   | .pred s x b a, h, hc => by
     simp only [plainCond, Bool.and_eq_true] at h
-    have h1 := (defined_offLog_and (E := E) b h.1.1 env).2.2 x
+    have h1 := evalFnsF_offLog (E := E) (env := env) x h.1.1
     simp only [CondF, h1.1, h1.2, (evalF_offLog_and a).2] at hc ⊢
     exact ⟨(definedF_offLog_and (E := E) (env := env) (es := []) (by simp) a).2 h.1.2 h.2 hc.1,
       hc.2⟩

@@ -1,7 +1,12 @@
 module
 
+public import OSR.FractionalPower.LiteralPowers
 public import OSR.Heads.Nonconstant
 public import OSR.Rubi.C9.S9_1.Stated
+public import OSR.Toolkit.EllipticPiComplex
+public import OSR.Toolkit.LogAbs
+public import OSR.Toolkit.Nonconstant
+public import OSR.Toolkit.SubstitutionDomain
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.InverseTangentSubstitution
@@ -69,6 +74,7 @@ theorem rule21_nonconstant_v2fractional_complex :
     refine cutThin_of_varies fun env hc t hF e he => ?_
     replace hc := L.conds hc
     rw [rule21_nonconstant] at hc
+    simp only [Conds, CondVal, condF_pred_literal L.pow, literalPowers, Bool.and_self] at hc
     read_rule at hc
     obtain rfl := List.mem_singleton.1 he
     obtain hF := hF.mono fun v hv => (L.read _ _).2.1 hv

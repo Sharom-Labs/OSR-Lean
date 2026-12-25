@@ -176,7 +176,7 @@ theorem rule13_linear [CharZero 𝕜] (L : PolyLaws I P)
     AntiderivRecHoldsF I P "x" rule13.conditions rule13.body rule13.result rule13.integrals := by
   refine L.linear (by decide) fun env hc x hF => ?_
   simp only [rule13, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, condF_pred,
-    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, toInt?_neg_one,
+    evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, DefinedSomewhereF, toInt?_neg_one,
     evalArgsF, DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true,
     Function.update_of_ne, Function.update_self, ite_true, true_and, and_true, Bool.and_false,
     Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT, zpow_neg, zpow_ofNat,

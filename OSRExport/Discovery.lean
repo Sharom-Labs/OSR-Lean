@@ -36,7 +36,7 @@ listed there must be one of them).  For each candidate that exists:
 5. a rule that is not v1 (`CRule.isV1 = false`) has no `Holds`/`HoldsF` theorem or
    counterexample: those statements are vacuous (or meaningless) under the v1 interpretation;
 6. the head list `<decl>.heads` names exactly the rule's head symbols, by declarations of `OSR/Heads`, and a
-   rule proved with fractional powers has only integer exponents inside heads, in its conditions and its integrand;
+   rule proved with fractional powers has only integer exponents inside binders, in its conditions and its integrand;
 7. a rule has no theorem in a domain where it has no instance (`data/no-instance.tsv`);
 8. a rule is listed in `data/no-common-domain.tsv` exactly if `<decl>_no_common_real_domain` exists,
    with the type `OSR.Calculus.CRule.NoCommonRealDomain <heads> <decl>` (`<heads>` is `<decl>.heads`, or
@@ -396,11 +396,12 @@ def noCommonDomainType (decl : Name) (isV1 : Bool) : Lean.Expr :=
     else mkConst (decl ++ `heads)
   mkApp2 (mkConst ``OSR.Calculus.CRule.NoCommonRealDomain) heads (mkConst decl)
 
-/-! ### Powers inside a head
+/-! ### Powers inside a binder
 
-The functions of `x` that a binder or a predicate head is applied to are read with integer powers under
-every semantics, `fractional_powers/1` too (`OSR.FractionalPower.evalF` passes `evalBodies`, and `CondF`
-passes `evalFns`).  A power there whose exponent need not be an integer would have no value, and a proof
+The functions of `x` that a binder is applied to are read with integer powers under every semantics,
+`fractional_powers/1` too (`OSR.FractionalPower.evalF` passes `evalBodies`).  The functions of a predicate
+are read with the powers of the semantics (`OSR.FractionalPower.CondF` passes `evalFnsF`), except inside a
+binder.  A power inside a binder whose exponent need not be an integer would have no value, and a proof
 with fractional powers would not say what it seems to.  In a result, an exponent can be an integer for a
 reason that the statement does not show, such as the index of a sum, so only conditions and integrands
 are checked. -/
@@ -432,9 +433,9 @@ def otherExponentsOfCond (known : List OSR.Expr) : Cond → List OSR.Expr
   | .ne a b | .gt a b | .eq a b | .ge a b => otherExponents known false a ++ otherExponents known false b
   | .int a | .nint a | .rat a | .nrat a | .defined a => otherExponents known false a
   | .or c d => otherExponentsOfCond known c ++ otherExponentsOfCond known d
-  | .pred _ _ b a => otherExponents known true b ++ otherExponents known false a
+  | .pred _ _ b a => otherExponents known false b ++ otherExponents known false a
 
-/-- The exponents inside heads, in the conditions and the integrand of a rule, that need not be integers. -/
+/-- The exponents inside binders, in the conditions and the integrand of a rule, that need not be integers. -/
 def otherExponentsInHeads (rule : Calculus.CRule) : List OSR.Expr :=
   let known := integerTerms rule.conditions
   otherExponents known false rule.body ++ rule.conditions.flatMap (otherExponentsOfCond known)
@@ -494,8 +495,8 @@ unsafe def locateRow (row : Row) : MetaM Discovered := do
       found := found.push (← locateCandidate row isV1 c thm)
   if found.any fun f => f.claim.kind == .holdsF || f.claim.kind == .holdsFX then
     if let p :: _ := otherExponentsInHeads rule then
-      throwError "{row.id}: a head is applied to a function with the exponent {repr p}, which the conditions \
-        do not declare to be an integer; inside a head, powers have integer exponents only"
+      throwError "{row.id}: a binder is applied to a function with the exponent {repr p}, which the conditions \
+        do not declare to be an integer; inside a binder, powers have integer exponents only"
   -- A statement and its negation cannot both be proved with the standard axioms; refuse it
   -- anyway rather than export a contradiction.
   for f in found do

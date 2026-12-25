@@ -30,8 +30,8 @@ theorem rule27_holdsF (K : PowerCalc I P) (pl : PolyLogCalc I Lis DLis)
     AntiderivHoldsUnderF I P "x" rule27.conditions rule27.body rule27.result := by
   intro env hcs t hF
   simp [rule27, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalBodies, pl.head, pl.dom,
-    K.pow_neg_one, hD.val, hD.dom, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere] at hcs hF ⊢
+    K.pow_neg_one, hD.val, hD.dom, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, DefinedSomewhereF] at hcs hF ⊢
   generalize env "q" = q, env "n" = n at *
   obtain ⟨⟨⟨-, hd1, hv⟩, -, h1⟩, -, hL⟩ := hF
   have H := pl.comp (s := n) (w := fun x => I.ext.fn "v" [x])
@@ -61,8 +61,8 @@ theorem rule28_holdsF [CharZero 𝕜] (K : PowerCalc I P) (pl : PolyLogCalc I Li
     AntiderivRecHoldsF I P "x" rule28.conditions rule28.body rule28.result rule28.integrals := by
   intro env hcs t hF
   simp [rule28, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalBodies, recEnv, pl.head, pl.dom,
-    K.pow_neg_one, hd _, hD.val, hD.dom, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere] at hcs hF ⊢
+    K.pow_neg_one, hd _, hD.val, hD.dom, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, DefinedSomewhereF] at hcs hF ⊢
   generalize env "q" = q, env "n" = n at *
   obtain ⟨-, -, hdu⟩ := hcs
   obtain ⟨⟨⟨⟨-, hd1, hv⟩, -, h1⟩, hu, hlu⟩, -, hL⟩ := hF

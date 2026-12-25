@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.LiteralPowers
 public import OSR.Rubi.C9.S9_2.Stated
 public import OSR.Toolkit.Hypergeometric2F1Calc
 public import OSR.Toolkit.SubstitutionDomain
@@ -179,6 +180,7 @@ theorem rule17_near (L : Laws I P) (H : Hyp2F1Calc I P F Off) (rd : ReadsDerivat
       HasDerivAt (fun v => evalF I P (Function.update env "x" v) rule17.result)
         (evalF I P (Function.update env "x" t) rule17.body) t := by
   rw [rule17] at hc hF ⊢
+  simp only [Conds, CondVal, condF_pred_literal L.pow, literalPowers, Bool.and_self] at hc
   read_rule at hc hF
   obtain ⟨a, ha, hu⟩ := PiecewiseLinear.reads (f := "u") hP rd hc.1.2
   replace hu := hu t (hF.mono fun y hy => hy.1.1)
@@ -221,6 +223,7 @@ theorem rule17_positive_near (L : Laws I P) (H : Hyp2F1Calc I P F Off) (rd : Rea
       HasDerivAt (fun v => evalF I P (Function.update env "x" v) rule17_positive.result)
         (evalF I P (Function.update env "x" t) rule17_positive.body) t := by
   simp only [rule17_positive, rule17, List.cons_append, List.nil_append, ratio] at hc hF ⊢
+  simp only [Conds, CondVal, condF_pred_literal L.pow, literalPowers, Bool.and_self] at hc
   read_rule at hc hF
   obtain ⟨a, ha, hu⟩ := PiecewiseLinear.reads (f := "u") hP rd hc.1.2
   replace hu := hu t (hF.mono fun y hy => hy.1.1)
@@ -273,6 +276,7 @@ theorem rule17_negative_near (L : Laws I P) (H : Hyp2F1Calc I P F Off) (rd : Rea
       HasDerivAt (fun v => evalF I P (Function.update env "x" v) rule17_negative.result)
         (evalF I P (Function.update env "x" t) rule17_negative.body) t := by
   simp only [rule17_negative, rule17, List.cons_append, List.nil_append, List.take_succ_cons, List.take_zero, ratioExchanged] at hc hF ⊢
+  simp only [Conds, CondVal, condF_pred_literal L.pow, literalPowers, Bool.and_self] at hc
   read_rule at hc hF
   obtain ⟨a, ha, hu⟩ := PiecewiseLinear.reads (f := "u") hP rd hc.1.2
   replace hu := hu t (hF.mono fun y hy => hy.1.1)
@@ -327,6 +331,7 @@ theorem rule8_near (L : Laws I P) (H : Hyp2F1Calc I P F Off) (rd : ReadsDerivati
       HasDerivAt (fun v => evalF I P (Function.update env "x" v) rule8.result)
         (evalF I P (Function.update env "x" t) rule8.body) t := by
   rw [rule8] at hc hF ⊢
+  simp only [Conds, CondVal, condF_pred_literal L.pow, literalPowers, Bool.and_self] at hc
   read_rule at hc hF
   obtain ⟨a, ha, hu⟩ := PiecewiseLinear.reads (f := "u") hP rd hc.1.2
   replace hu := hu t (hF.mono fun y hy => hy.2.1)
@@ -367,6 +372,7 @@ theorem rule8_positive_near (L : Laws I P) (H : Hyp2F1Calc I P F Off) (rd : Read
       HasDerivAt (fun v => evalF I P (Function.update env "x" v) rule8_positive.result)
         (evalF I P (Function.update env "x" t) rule8_positive.body) t := by
   simp only [rule8_positive, rule8, List.cons_append, List.nil_append, ratio] at hc hF ⊢
+  simp only [Conds, CondVal, condF_pred_literal L.pow, literalPowers, Bool.and_self] at hc
   read_rule at hc hF
   obtain ⟨a, ha, hu⟩ := PiecewiseLinear.reads (f := "u") hP rd hc.1.2
   replace hu := hu t (hF.mono fun y hy => hy.2.1)
@@ -416,6 +422,7 @@ theorem rule8_negative_near (L : Laws I P) (H : Hyp2F1Calc I P F Off) (rd : Read
       HasDerivAt (fun v => evalF I P (Function.update env "x" v) rule8_negative.result)
         (evalF I P (Function.update env "x" t) rule8_negative.body) t := by
   simp only [rule8_negative, rule8, List.cons_append, List.nil_append, List.take_succ_cons, List.take_zero] at hc hF ⊢
+  simp only [Conds, CondVal, condF_pred_literal L.pow, literalPowers, Bool.and_self] at hc
   read_rule at hc hF
   obtain ⟨a, ha, hu⟩ := PiecewiseLinear.reads (f := "u") hP rd hc.1.2
   replace hu := hu t (hF.mono fun y hy => hy.2.1)
@@ -506,6 +513,7 @@ theorem rule8_v2fractional_complex : CRule.HoldsFX rule8.heads rule8 .complex :=
     have hP := hE Heads.piecewiseLinear (by simp [rule8.heads]) _ rfl
     have hA := readsApart_complex (by simp [rule8.heads]) hE
     simp only [rule8] at hc hF
+    simp only [Conds, CondVal, condF_pred_literal L.pow, literalPowers, Bool.and_self] at hc
     read_rule at hc hF
     obtain rfl := List.mem_singleton.1 he
     obtain ⟨a, ha, hu⟩ := PiecewiseLinear.reads (f := "u") hP rd hc.1.2
@@ -555,6 +563,7 @@ theorem rule17_v2fractional_complex : CRule.HoldsFX rule17.heads rule17 .complex
     have hP := hE Heads.piecewiseLinear (by simp [rule17.heads]) _ rfl
     have hA := readsApart_complex (by simp [rule17.heads]) hE
     simp only [rule17] at hc hF
+    simp only [Conds, CondVal, condF_pred_literal L.pow, literalPowers, Bool.and_self] at hc
     read_rule at hc hF
     obtain rfl := List.mem_singleton.1 he
     obtain ⟨a, ha, hu⟩ := PiecewiseLinear.reads (f := "u") hP rd hc.1.2

@@ -11,7 +11,7 @@ Rules with no instance over ℝ.
 `data/no-instance.tsv` lists it and the exporter takes no proof there.
 
 Both readings of a power are special cases of `PowerExt.realWeak` (`CRule.noRealInstance_of`), so
-one argument about `CondF` and `DefinedF` settles both.
+one argument about `CondF` and `DefinedF` settles both, if no condition is a predicate.
 -/
 
 @[expose] public section
@@ -164,17 +164,23 @@ theorem definedF_realWeak_of_defined (e : Expr) :
     simp only [DefinedF, Defined]
     exact fun h => ⟨iha.2 h.1, h.2.1, by rw [ha a h.1]; exact h.2.2⟩
 
-theorem condF_realWeak (c : Cond) :
+/-- `c` is not about a function: it has no predicate.  Only then do both readings of a power
+imply the weak one, as the functions of a predicate have a larger domain with weaker powers. -/
+def _root_.OSR.Cond.withoutPredicates : Cond → Bool
+  | .or c d => c.withoutPredicates && d.withoutPredicates
+  | .pred _ _ _ _ => false
+  | _ => true
+
+theorem condF_realWeak (c : Cond) (hp : c.withoutPredicates = true) :
     CondF (Interp.real.withExt E) (PowerExt.realWith E) env c →
       CondF (Interp.real.withExt E) (PowerExt.realWeak E) env c := by
   have hv := fun e => (evalF_realWeak E env e).1
-  have ha := fun e => (evalF_realWeak E env e).2
   have hd := fun e => (definedF_realWeak E env e).1
-  have hda := fun e => (definedF_realWeak E env e).2
   induction c with
-  | or c d ihc ihd => exact Or.imp ihc ihd
-  | pred s x b a =>
-    simp only [CondF, ha]; exact fun h => ⟨hda _ h.1, h.2⟩
+  | or c d ihc ihd =>
+    simp only [Cond.withoutPredicates, Bool.and_eq_true] at hp
+    exact Or.imp (ihc hp.1) (ihd hp.2)
+  | pred s x b a => simp [Cond.withoutPredicates] at hp
   | _ =>
     simp only [CondF, hv]
     first
@@ -182,18 +188,16 @@ theorem condF_realWeak (c : Cond) :
       | exact fun h => ⟨hd _ h.1, h.2⟩
       | exact hd _
 
-theorem condF_realWeak_of_holds (c : Cond) :
+theorem condF_realWeak_of_holds (c : Cond) (hp : c.withoutPredicates = true) :
     c.Holds (Interp.real.withExt E) env →
       CondF (Interp.real.withExt E) (PowerExt.realWeak E) env c := by
   have hv := fun e => (evalF_realWeak_eq_eval E env e).1
-  have ha := fun e => (evalF_realWeak_eq_eval E env e).2
   have hd := fun e => (definedF_realWeak_of_defined E env e).1
-  have hda := fun e => (definedF_realWeak_of_defined E env e).2
   induction c with
-  | or c d ihc ihd => exact Or.imp ihc ihd
-  | pred s x b a =>
-    simp only [CondF, Cond.Holds]
-    exact fun h => ⟨hda _ h.1, h.2.1, by rw [ha _ h.1]; exact h.2.2⟩
+  | or c d ihc ihd =>
+    simp only [Cond.withoutPredicates, Bool.and_eq_true] at hp
+    exact Or.imp (ihc hp.1) (ihd hp.2)
+  | pred s x b a => simp [Cond.withoutPredicates] at hp
   | _ =>
     simp only [CondF, Cond.Holds]
     first
@@ -208,12 +212,14 @@ theorem CRule.noRealInstance_of {hs : List HeadSem} {r : CRule}
     (h : ∀ E : Ext ℝ, E.Admits HeadSem.real hs → ∀ env : String → ℝ,
       (∀ c ∈ r.conditions, CondF (Interp.real.withExt E) (PowerExt.realWeak E) env c) →
       ∀ t : ℝ, (∀ᶠ v in 𝓝 t, DefinedF (Interp.real.withExt E) (PowerExt.realWeak E)
-        (Function.update env r.x v) r.body) → False) :
+        (Function.update env r.x v) r.body) → False)
+    (hp : ∀ c ∈ r.conditions, c.withoutPredicates = true := by decide) :
     r.NoRealInstance hs :=
   fun E hE =>
-    ⟨fun env hc t ht => h E hE env (fun c hm => condF_realWeak_of_holds E env c (hc c hm)) t
+    ⟨fun env hc t ht => h E hE env
+        (fun c hm => condF_realWeak_of_holds E env c (hp c hm) (hc c hm)) t
         (ht.mono fun _ hv => (definedF_realWeak_of_defined E _ _).1 hv),
-      fun env hc t ht => h E hE env (fun c hm => condF_realWeak E env c (hc c hm)) t
+      fun env hc t ht => h E hE env (fun c hm => condF_realWeak E env c (hp c hm) (hc c hm)) t
         (ht.mono fun _ hv => (definedF_realWeak E _ _).1 hv)⟩
 
 /-- The conditions and the integrand at one point already contradict each other. -/
@@ -221,9 +227,10 @@ theorem CRule.noRealInstance_at {hs : List HeadSem} {r : CRule}
     (h : ∀ E : Ext ℝ, ∀ env : String → ℝ,
       (∀ c ∈ r.conditions, CondF (Interp.real.withExt E) (PowerExt.realWeak E) env c) →
       ∀ t : ℝ, DefinedF (Interp.real.withExt E) (PowerExt.realWeak E)
-        (Function.update env r.x t) r.body → False) :
+        (Function.update env r.x t) r.body → False)
+    (hp : ∀ c ∈ r.conditions, c.withoutPredicates = true := by decide) :
     r.NoRealInstance hs :=
-  noRealInstance_of fun E _ env hc t ht => h E env hc t ht.self_of_nhds
+  noRealInstance_of (fun E _ env hc t ht => h E env hc t ht.self_of_nhds) hp
 
 /-! ### Conditions that contradict each other -/
 
@@ -347,23 +354,26 @@ end
 
 /-- `a² + b² = 0` with `a ≠ 0`. -/
 theorem CRule.noRealInstance_sumSq_left {hs : List HeadSem} {r : CRule} (a b : String)
-    (h : sumSq a b ∈ r.conditions) (h' : .ne (.var a) (.int 0) ∈ r.conditions) :
+    (h : sumSq a b ∈ r.conditions) (h' : .ne (.var a) (.int 0) ∈ r.conditions)
+    (hp : ∀ c ∈ r.conditions, c.withoutPredicates = true := by decide) :
     r.NoRealInstance hs :=
-  noRealInstance_of fun _ _ _ hc _ _ => ne_zero_iff.1 (hc _ h') (sumSq_iff.1 (hc _ h)).1
+  noRealInstance_of (fun _ _ _ hc _ _ => ne_zero_iff.1 (hc _ h') (sumSq_iff.1 (hc _ h)).1) hp
 
 /-- `a² + b² = 0` with `b ≠ 0`. -/
 theorem CRule.noRealInstance_sumSq_right {hs : List HeadSem} {r : CRule} (a b : String)
-    (h : sumSq a b ∈ r.conditions) (h' : .ne (.var b) (.int 0) ∈ r.conditions) :
+    (h : sumSq a b ∈ r.conditions) (h' : .ne (.var b) (.int 0) ∈ r.conditions)
+    (hp : ∀ c ∈ r.conditions, c.withoutPredicates = true := by decide) :
     r.NoRealInstance hs :=
-  noRealInstance_of fun _ _ _ hc _ _ => ne_zero_iff.1 (hc _ h') (sumSq_iff.1 (hc _ h)).2
+  noRealInstance_of (fun _ _ _ hc _ _ => ne_zero_iff.1 (hc _ h') (sumSq_iff.1 (hc _ h)).2) hp
 
 /-- `a² + b² = 0` with `b c - a d ≠ 0`. -/
 theorem CRule.noRealInstance_sumSq_det {hs : List HeadSem} {r : CRule} (a b c d : String)
     (h : sumSq a b ∈ r.conditions)
     (h' : .ne (.app2 .add (.app2 .mul (.var b) (.var c))
-      (.app2 .mul (.app2 .mul (.int (-1)) (.var a)) (.var d))) (.int 0) ∈ r.conditions) :
+      (.app2 .mul (.app2 .mul (.int (-1)) (.var a)) (.var d))) (.int 0) ∈ r.conditions)
+    (hp : ∀ c ∈ r.conditions, c.withoutPredicates = true := by decide) :
     r.NoRealInstance hs :=
-  noRealInstance_of fun _ _ env hc _ _ => by
+  noRealInstance_of (hp := hp) fun _ _ env hc _ _ => by
     have h1 := sumSq_iff.1 (hc _ h)
     have h2 := hc _ h'
     simp [CondF, DefinedF, evalF, h1] at h2

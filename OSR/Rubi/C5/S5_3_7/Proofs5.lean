@@ -1,9 +1,16 @@
 module
 
+public import OSR.Calculus
+public import OSR.Expr
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.LiteralPowers
+public import OSR.Registry
 public import OSR.Rubi.C5.S5_3_7.Stated2
+public import OSR.Toolkit.LawsWithHeads
 public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.ReductionDerivative
+public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LawsWithHeads
@@ -44,9 +51,9 @@ theorem rule69_differentiable_reduction [CharZero 𝕜] (L : Laws I P) (ac : Arc
         Int.reduceNeg, Int.reduceLT,
     forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_zero,
         Int.cast_ofNat, zero_mul, add_zero, IsEmpty.forall_iff, Smooth,
-    evalF, evalArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF,
+    evalF, evalArgsF, evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF,
         DefinedF,
-    DefinedSomewhere, Expr.varList, List.mem_append, List.mem_cons, List.not_mem_nil,
+    DefinedSomewhere, definedSomewhereF_literal L.pow, Expr.varList, List.mem_append, List.mem_cons, List.not_mem_nil,
         or_false] at hc hF hN ⊢
   obtain ⟨hu, hf⟩ := hF
   obtain ⟨k1, k2⟩ := rd.inner hi hN ((dd _).1 hc.2 x hN)
@@ -86,9 +93,9 @@ theorem rule70_differentiable_reduction [CharZero 𝕜] (L : Laws I P) (ac : Arc
         Int.reduceNeg, Int.reduceLT,
     forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_zero,
         Int.cast_ofNat, zero_mul, add_zero, IsEmpty.forall_iff, Smooth,
-    evalF, evalArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF,
+    evalF, evalArgsF, evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF,
         DefinedF,
-    DefinedSomewhere, Expr.varList, List.mem_append, List.mem_cons, List.not_mem_nil,
+    DefinedSomewhere, definedSomewhereF_literal L.pow, Expr.varList, List.mem_append, List.mem_cons, List.not_mem_nil,
         or_false] at hc hF hN ⊢
   have e0 : I.toInt? (-1 : 𝕜) = some (-1) := (I.toInt?_eq _ _).2 (by simp)
   simp only [e0, Option.some.injEq, exists_eq_left', Int.reduceNeg, Int.reduceLT, forall_const,
@@ -152,9 +159,9 @@ theorem rule76_differentiable_reduction [CharZero 𝕜] (L : Laws I P) (ac : Arc
         Int.reduceNeg, Int.reduceLT,
     forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_zero,
         Int.cast_ofNat, zero_mul, add_zero, IsEmpty.forall_iff, Smooth,
-    evalF, evalArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF,
+    evalF, evalArgsF, evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF,
         DefinedF,
-    DefinedSomewhere, Expr.varList, List.mem_append, List.mem_cons, List.not_mem_nil,
+    DefinedSomewhere, definedSomewhereF_literal L.pow, Expr.varList, List.mem_append, List.mem_cons, List.not_mem_nil,
         or_false] at hc hF hN ⊢
   obtain ⟨⟨-, hc1⟩, -, hc2⟩ := hc
   obtain ⟨k1, k2⟩ := rd.inner hi (hN.mono fun _ h => h.1) ((dd _).1 hc1 x hN)
@@ -207,9 +214,9 @@ theorem rule77_differentiable_reduction [CharZero 𝕜] (L : Laws I P) (ac : Arc
         Int.reduceNeg, Int.reduceLT,
     forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_zero,
         Int.cast_ofNat, zero_mul, add_zero, IsEmpty.forall_iff, Smooth,
-    evalF, evalArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF,
+    evalF, evalArgsF, evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF,
         DefinedF,
-    DefinedSomewhere, Expr.varList, List.mem_append, List.mem_cons, List.not_mem_nil,
+    DefinedSomewhere, definedSomewhereF_literal L.pow, Expr.varList, List.mem_append, List.mem_cons, List.not_mem_nil,
         or_false] at hc hF hN ⊢
   have e0 : I.toInt? (-1 : 𝕜) = some (-1) := (I.toInt?_eq _ _).2 (by simp)
   simp only [e0, Option.some.injEq, exists_eq_left', Int.reduceNeg, Int.reduceLT, forall_const,
@@ -270,9 +277,9 @@ theorem rule73_differentiable_reduction (K : PowerCalc I P) (ac : ArctanCalc I)
         or_false,
     forall_eq_or_imp, forall_eq, CondF, String.reduceEq, ne_eq, not_false_eq_true,
         Function.update_of_ne, Function.update_self,
-    ite_true, ite_false, true_and, true_or, or_true, evalF, evalArgsF, evalBodies, evalFns, eval,
+    ite_true, ite_false, true_and, true_or, or_true, evalF, evalArgsF, evalBodies, evalFns, evalFnsF_literal K, literalPowers, Bool.and_self, eval,
         evalArgs, Defined, DefinedArgs, DefinedArgsF,
-    DefinedF, DefinedSomewhere, (dd _)] at hc hN hΦ ⊢
+    DefinedF, DefinedSomewhere, definedSomewhereF_literal K, (dd _)] at hc hN hΦ ⊢
   obtain ⟨-, -, hdu⟩ := hc
   have hN' := hN.mono fun v hv => hv.2
   obtain ⟨-, k2, -⟩ := rd.inner hi hN' (hdu t hN')

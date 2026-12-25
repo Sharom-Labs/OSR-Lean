@@ -33,8 +33,8 @@ theorem rule22_differentiable_necessary (cc : CoshCalc I) (K : PowerCalc I P)
     simp [rule22, evalF, evalArgsF, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF, DefinedF,
       K.pow_neg_one] at hv ⊢
     exact hv)).1
-  simp [rule22, evalF, evalArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF, DefinedF,
-    DefinedSomewhere, rd.dom] at h1
+  simp [rule22, evalF, evalArgsF, evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF, DefinedF,
+    DefinedSomewhere, DefinedSomewhereF, rd.dom] at h1
   have hv := hN.self_of_nhds
   simp [eval, evalArgs, Defined, DefinedArgs] at hv ⊢
   exact (cc.arccosh _ hv.2 (he _ hv.2)).differentiableAt.comp t h1.1.2.2.self_of_nhds

@@ -45,7 +45,7 @@ theorem rule19_nonconstant_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc
   have ht := (L.read _ _).2.1 hF.self_of_nhds
   rw [← (L.read _ F).1, hV, (L.read _ _).1]
   simp only [Function.update_self] at hS
-  obtain ⟨D, N⟩ := innerConds_facts dd dn (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1) (hF.mono fun v hv => inverseU_read L (by decide) (by decide) env v hv)
+  obtain ⟨D, N⟩ := innerConds_facts L.pow dd dn (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1) (hF.mono fun v hv => inverseU_read L (by decide) (by decide) env v hv)
   obtain ⟨m1, m2⟩ := rd.at (hu.mono fun _ h => h.1) D.self_of_nhds
   obtain ⟨m3, m4⟩ := m1
   obtain ⟨u1, u0, hf⟩ := hu.self_of_nhds
@@ -136,7 +136,7 @@ theorem rule20_nonconstant_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc
   have ht := (L.read _ _).2.1 hF.self_of_nhds
   rw [← (L.read _ F).1, hV, (L.read _ _).1]
   simp only [Function.update_self] at hS
-  obtain ⟨D, N⟩ := innerConds_facts dd dn (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1) (hF.mono fun v hv => inverseU_read L (by decide) (by decide) env v hv)
+  obtain ⟨D, N⟩ := innerConds_facts L.pow dd dn (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1) (hF.mono fun v hv => inverseU_read L (by decide) (by decide) env v hv)
   obtain ⟨m1, m2⟩ := rd.at (hu.mono fun _ h => h.1) D.self_of_nhds
   obtain ⟨m3, m4⟩ := m1
   obtain ⟨u1, u0, hf⟩ := hu.self_of_nhds
@@ -227,7 +227,7 @@ theorem rule21_nonconstant_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc
   have ht := (L.read _ _).2.1 hF.self_of_nhds
   rw [← (L.read _ F).1, hV, (L.read _ _).1]
   simp only [Function.update_self] at hS
-  obtain ⟨D, N⟩ := innerConds_facts dd dn (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1) (hF.mono fun v hv => inverseU_read L (by decide) (by decide) env v hv)
+  obtain ⟨D, N⟩ := innerConds_facts L.pow dd dn (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1) (hF.mono fun v hv => inverseU_read L (by decide) (by decide) env v hv)
   obtain ⟨m1, m2⟩ := rd.at (hu.mono fun _ h => h.1) D.self_of_nhds
   obtain ⟨m3, m4⟩ := m1
   obtain ⟨u1, u0, hf⟩ := hu.self_of_nhds
@@ -333,7 +333,7 @@ theorem rule22_nonconstant_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc
   have ht := (L.read _ _).2.1 hF.self_of_nhds
   rw [← (L.read _ F).1, hV, (L.read _ _).1]
   simp only [Function.update_self] at hS
-  obtain ⟨D, N⟩ := innerConds_facts dd dn (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1) (hF.mono fun v hv => inverseU_read L (by decide) (by decide) env v hv)
+  obtain ⟨D, N⟩ := innerConds_facts L.pow dd dn (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1) (hF.mono fun v hv => inverseU_read L (by decide) (by decide) env v hv)
   obtain ⟨m1, m2⟩ := rd.at (hu.mono fun _ h => h.1) D.self_of_nhds
   obtain ⟨m3, m4⟩ := m1
   obtain ⟨u1, u0, hf⟩ := hu.self_of_nhds

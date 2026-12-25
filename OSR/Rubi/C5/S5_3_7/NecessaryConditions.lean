@@ -32,8 +32,8 @@ theorem rule69_differentiable_necessary (ac : ArctanCalc I) (K : PowerCalc I P)
     simp [rule69, evalF, evalArgsF, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF, DefinedF,
       K.pow_neg_one] at hv ⊢
     exact hv)).1
-  simp [rule69, evalF, evalArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF, DefinedF,
-    DefinedSomewhere, rd.dom] at h1
+  simp [rule69, evalF, evalArgsF, evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF, DefinedF,
+    DefinedSomewhere, DefinedSomewhereF, rd.dom] at h1
   have hv := hN.self_of_nhds
   simp [eval, evalArgs, Defined, DefinedArgs] at hv ⊢
   exact (ac.arctan _ hv.2).differentiableAt.comp t h1.1.2.2.self_of_nhds
@@ -50,8 +50,8 @@ theorem rule70_differentiable_necessary (ac : ArctanCalc I) (K : PowerCalc I P)
     simp [rule70, evalF, evalArgsF, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF, DefinedF,
       K.pow_neg_one, (I.toInt?_eq (-1 : 𝕜) (-1)).2 (by simp)] at hv ⊢
     exact ⟨⟨hv.1.1, .inl hv.1.2⟩, hv.2⟩)).1
-  simp [rule70, evalF, evalArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF, DefinedF,
-    DefinedSomewhere, rd.dom] at h1
+  simp [rule70, evalF, evalArgsF, evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedArgsF, DefinedF,
+    DefinedSomewhere, DefinedSomewhereF, rd.dom] at h1
   have hv := hN.self_of_nhds
   simp [eval, evalArgs, Defined, DefinedArgs, (I.toInt?_eq (-1 : 𝕜) (-1)).2 (by simp)] at hv ⊢
   exact (ac.arctan _ hv.2).differentiableAt.comp t (h1.1.2.2.self_of_nhds.fun_inv hv.1.2)

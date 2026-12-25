@@ -92,7 +92,7 @@ theorem rule44_nonconstant_v {E : Ext ℂ} (hE : E.Admits HeadSem.complex rule44
       ¬∀ᶠ s in 𝓝 t, E.fn "v" [s] = E.fn "v" [t] := by
   obtain ⟨g1, g2, -, -⟩ := gamma_reads hE
   simp [rule44_nonconstant, rule44, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF,
-    evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, Interp.withExt, g1, g2] at hc
+    evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, DefinedSomewhereF, Interp.withExt, g1, g2] at hc
   obtain ⟨⟨-, du⟩, -, nu⟩ := hc
   have du := (readsDifferentiable_complex (by simp [rule44_nonconstant.heads]) hE _).1 du
   have nu := (readsNonconstant_complex (by simp [rule44_nonconstant.heads]) hE _).1 nu
@@ -127,7 +127,7 @@ theorem rule44_nonconstant_v2fractional_complex : CRule.HoldsFX rule44_nonconsta
     simp [rule44_nonconstant, rule44, DefinedF, DefinedArgsF, evalF, evalArgsF, recEnv, offLog,
       Interp.withExt, g1, g2, g3, g4] at ht1 hcut ⊢
     simp [rule44_nonconstant, rule44, onFunctions, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF,
-      evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, offLog, Interp.withExt, g1,
+      evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, DefinedSomewhereF, offLog, Interp.withExt, g1,
       g2] at hc
     obtain ⟨⟨-, du⟩, -⟩ := hc
     have du := (readsDifferentiable_complex (by simp [rule44_nonconstant.heads]) hE _).1 du

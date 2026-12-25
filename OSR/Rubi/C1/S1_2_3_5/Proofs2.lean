@@ -148,7 +148,7 @@ theorem rule4_linear [CharZero 𝕜] (L : NearLaws I P)
     AntiderivRecHoldsF I P "x" rule4.conditions rule4.body rule4.result rule4.integrals := by
   refine L.linear (by decide) fun env hc x hF => ?_
   simp only [rule4, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, condF_pred,
-    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, evalArgsF,
+    evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, DefinedSomewhereF, evalArgsF,
     DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
     Function.update_self, ite_true, true_and, and_true, Bool.and_false, Bool.false_eq_true,
     false_and, false_or, Int.cast_ofNat, Int.cast_zero] at hc hF ⊢

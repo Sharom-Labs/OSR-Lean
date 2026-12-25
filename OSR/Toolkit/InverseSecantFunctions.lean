@@ -1,8 +1,16 @@
 module
 
+public import OSR.FractionalPower.LiteralPowers
+public import OSR.HeadSemantics
+public import OSR.Toolkit.BranchCuts
 public import OSR.Toolkit.EllipticArc
 public import OSR.Toolkit.InverseSecantSubstitution
+public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.Nonconstant
+public import OSR.Toolkit.OffCutThin
+public import OSR.Toolkit.ReciprocalQuadratic
+public import OSR.Toolkit.ReciprocalRoots
+public import OSR.Toolkit.ReductionDerivative
 import OSR.Toolkit.ReciprocalQuadratic
 import OSR.Toolkit.ReciprocalRoots
 import OSR.Toolkit.SlitRoots
@@ -78,14 +86,15 @@ theorem inverseUV_read (L : Laws I P) {f : Op1} {F : Expr} (ho : f = .arccos ∨
   exact ⟨h2, h1⟩
 
 /-- What the conditions say near a point where `u` and `g` have values. -/
-theorem innerConds_facts (dd : ReadsDifferentiable I) (dn : ReadsNonconstant I) {g : Expr}
+theorem innerConds_facts (K : PowerCalc I P) (dd : ReadsDifferentiable I) (dn : ReadsNonconstant I) {g : Expr}
     {env : String → 𝕜} (hc : ∀ c ∈ innerConds g, CondF I P env c) {t : 𝕜}
     (h1 : ∀ᶠ v in 𝓝 t, I.ext.fnDefined "u" [v])
-    (h2 : ∀ᶠ v in 𝓝 t, Defined I (Function.update env "x" v) g) :
+    (h2 : ∀ᶠ v in 𝓝 t, Defined I (Function.update env "x" v) g)
+    (hl : literalPowers g = true := by first | rfl | assumption) :
     (∀ᶠ v in 𝓝 t, DifferentiableAt 𝕜 (fun w => I.ext.fn "u" [w]) v) ∧
       ¬∀ᶠ v in 𝓝 t, I.ext.fn "u" [v] = I.ext.fn "u" [t] := by
-  simp [innerConds, onFunctions, CondF, evalArgsF, evalFns, eval, evalArgs,
-    Defined, DefinedArgs, DefinedSomewhere, dd _, dn _] at hc
+  simp [innerConds, onFunctions, CondF, evalArgsF, evalFns, evalFnsF_literal K, literalPowers, hl, eval, evalArgs,
+    Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal K, dd _, dn _] at hc
   obtain ⟨⟨-, -, d⟩, -, -, n⟩ := hc
   constructor
   · filter_upwards [eventually_eventually_nhds.2 h1, eventually_eventually_nhds.2 h2] with v h1 h2
@@ -123,12 +132,13 @@ theorem cutThin_inverseU_real {E : Ext ℝ} {f : Op1} {F g : Expr} {cs : List Co
     (hf : ∀ y, (Interp.real.withExt E).fnDefined f y → -1 ≤ y ∧ y ≤ 1)
     (hg : ∀ env v, DefinedF (Interp.real.withExt E) (PowerExt.realWith E) (Function.update env "x" v) F →
       Defined (Interp.real.withExt E) (Function.update env "x" v) g)
-    (hs : ∀ c ∈ innerConds g, c ∈ cs) :
+    (hs : ∀ c ∈ innerConds g, c ∈ cs)
+    (hl : literalPowers g = true := by first | rfl | assumption) :
     CutThin (Interp.real.withExt E) (PowerExt.realWith E) "x" cs F [squareSubOne] := by
   intro env hc t ht
   have L := Laws.realWith E
   have h1 := ht.mono fun v hv => inverseU_defined L ho ((definedF_within F hF).1 hv)
-  obtain ⟨D, N⟩ := innerConds_facts dd dn (fun c h => hc c (hs c h)) (h1.mono fun _ h => h.1)
+  obtain ⟨D, N⟩ := innerConds_facts L.pow dd dn (fun c h => hc c (hs c h)) (h1.mono fun _ h => h.1)
     (ht.mono fun v hv => hg env v hv)
   have D' : ∀ᶠ v in 𝓝 t, ContinuousAt (fun w => ((Interp.real.withExt E).ext.fn "u" [w])⁻¹) v :=
     (D.and h1).mono fun v hv => (hv.1.continuousAt).inv₀ hv.2.2.1
@@ -156,13 +166,14 @@ theorem cutThin_inverseU_complex {E : Ext ℂ} {f : Op1} {F g : Expr} {cs : List
     (dd : ReadsDifferentiable (Interp.complex.withExt E)) (dn : ReadsNonconstant (Interp.complex.withExt E))
     (hg : ∀ env v, DefinedF (Interp.complex.withExt E) (PowerExt.complexWith E) (Function.update env "x" v) F →
       Defined (Interp.complex.withExt E) (Function.update env "x" v) g)
-    (hs : ∀ c ∈ innerConds g, c ∈ cs) :
+    (hs : ∀ c ∈ innerConds g, c ∈ cs)
+    (hl : literalPowers g = true := by first | rfl | assumption) :
     CutThin (Interp.complex.withExt E) (PowerExt.complexWith E) "x" cs F [squareU] := by
   refine cutThin_of_varies fun env hc t ht e he => ?_
   obtain rfl := List.mem_singleton.1 he
   have L := Laws.complexWith E
   have h1 := ht.mono fun v hv => inverseU_defined L ho ((definedF_within F hF).1 hv)
-  obtain ⟨D, N⟩ := innerConds_facts dd dn (fun c h => hc c (hs c h)) (h1.mono fun _ h => h.1)
+  obtain ⟨D, N⟩ := innerConds_facts L.pow dd dn (fun c h => hc c (hs c h)) (h1.mono fun _ h => h.1)
     (ht.mono fun v hv => hg env v hv)
   refine ⟨h1.mono fun v hv => by simpa [DefinedF, DefinedArgsF, evalF, evalArgsF] using hv.1, ?_⟩
   obtain ⟨u', h⟩ := Varies.of_nonconstant D N

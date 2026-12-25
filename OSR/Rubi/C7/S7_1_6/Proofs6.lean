@@ -51,7 +51,7 @@ theorem rule19_differentiable_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvC
     Int.cast_ofNat, zero_mul, one_mul, mul_one, add_zero, IsEmpty.forall_iff, Smooth, evalF,
     evalArgsF, DefinedF, DefinedArgsF, Expr.varList, List.mem_append, List.mem_cons,
     List.not_mem_nil, or_false, or_true, false_or, true_or,
-    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere] at hc hF hN hz ⊢
+    evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, DefinedSomewhereF] at hc hF hN hz ⊢
   have hN' : ∀ᶠ v in 𝓝 x, I.ext.fnDefined "u" [v] ∧ (I.fnDefined .arcsinh) (I.ext.fn "u" [v]) :=
     hN.mono fun v hv => by tauto
   obtain ⟨k1, k2⟩ := rd.inner hi hN' ((((dd _).1 hc.2.2 x (hN.mono fun v hv => by
@@ -91,8 +91,8 @@ theorem rule19_differentiable_necessary (K : PowerCalc I P) (ic : InvCalc I)
       tauto)
   have h1 := h1.self_of_nhds
   have hv := hN.self_of_nhds
-  simp [recEnv, evalF, evalArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedArgsF, DefinedF, DefinedSomewhere, rd.dom]
+  simp [recEnv, evalF, evalArgsF, evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs,
+    DefinedArgsF, DefinedF, DefinedSomewhere, DefinedSomewhereF, rd.dom]
     at h1 hv ⊢
   have hu : DifferentiableAt 𝕜 (fun v => I.ext.fn "u" [v]) t := by tauto
   have hf : (I.fnDefined .arcsinh) (I.ext.fn "u" [t]) := by tauto
@@ -149,7 +149,7 @@ theorem listRule21_differentiable_by_parts [CharZero 𝕜] (L : Laws I P) (ic : 
     Int.cast_ofNat, zero_mul, one_mul, mul_one, add_zero, IsEmpty.forall_iff, Smooth, evalF,
     evalArgsF, DefinedF, DefinedArgsF, Expr.varList, List.mem_append, List.mem_cons,
     List.not_mem_nil, or_false, or_true, false_or, true_or,
-    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere] at hc hF hN hz ⊢
+    evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, DefinedSomewhereF] at hc hF hN hz ⊢
   have hN' : ∀ᶠ v in 𝓝 x, I.ext.fnDefined "u" [v] ∧ (I.fnDefined .arcsinh) (I.ext.fn "u" [v]) :=
     hN.mono fun v hv => by tauto
   obtain ⟨k1, k2⟩ := rd.inner hi hN' ((((dd _).1 hc.2.2 x (hN.mono fun v hv => by
@@ -192,8 +192,8 @@ theorem listRule21_differentiable_necessary (K : PowerCalc I P) (ic : InvCalc I)
       tauto)
   have h1 := h1.self_of_nhds
   have hv := hN.self_of_nhds
-  simp [recEnv, evalF, evalArgsF, evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedArgsF, DefinedF, DefinedSomewhere, rd.dom]
+  simp [recEnv, evalF, evalArgsF, evalBodies, evalFns, evalFnsF, eval, evalArgs, Defined, DefinedArgs,
+    DefinedArgsF, DefinedF, DefinedSomewhere, DefinedSomewhereF, rd.dom]
     at h1 hv ⊢
   have hu : DifferentiableAt 𝕜 (fun v => I.ext.fn "u" [v]) t := by tauto
   have hf : (I.fnDefined .arcsinh) (I.ext.fn "u" [t]) := by tauto

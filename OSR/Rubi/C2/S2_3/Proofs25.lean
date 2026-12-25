@@ -26,8 +26,8 @@ theorem rule106_holdsF (K : PowerCalc I P) (C : FunCalc I) (B : ExpBase I P) (hD
     AntiderivHoldsUnderF I P "x" rule106.conditions rule106.body rule106.result := by
   intro env hcs t hF
   clear hcs
-  simp [rule106, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, evalBodies, eval, evalArgs, Defined,
-    DefinedArgs, DefinedSomewhere, K.pow_neg_one, hD.val, hD.dom,
+  simp [rule106, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, evalFnsF, evalBodies, eval, evalArgs, Defined,
+    DefinedArgs, DefinedSomewhere, DefinedSomewhereF, K.pow_neg_one, hD.val, hD.dom,
     -eventually_and, -mul_inv_rev] at hF ⊢
   have h := hF.self_of_nhds
   have h1 := h.1.2.2.1.2.1.self_of_nhds.2.1.2.2
@@ -64,8 +64,8 @@ theorem rule107_holdsF (K : PowerCalc I P) (C : FunCalc I) (B : ExpBase I P)
   intro env hcs t hF
   simp only [rule107, List.forall_mem_cons, condF_pred] at hcs
   obtain ⟨⟨-, -, hu⟩, ⟨-, -, hv⟩, ⟨-, -, hw⟩, hn, ⟨-, -, hid⟩, -⟩ := hcs
-  simp [CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, evalBodies, eval, evalArgs,
-    Defined, DefinedArgs, DefinedSomewhere, rule107, K.pow_neg_one, hD.val, hD.dom, -eventually_and] at hu hv hw hn hid hF ⊢
+  simp [CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, evalFns, evalFnsF, evalBodies, eval, evalArgs,
+    Defined, DefinedArgs, DefinedSomewhere, DefinedSomewhereF, rule107, K.pow_neg_one, hD.val, hD.dom, -eventually_and] at hu hv hw hn hid hF ⊢
   obtain ⟨pu, hu⟩ := (hP _ _).1 hu
   obtain ⟨pv, hv⟩ := (hP _ _).1 hv
   replace hid := (hI _ _).1 hid

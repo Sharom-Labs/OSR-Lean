@@ -40,7 +40,7 @@ theorem rule34_nonconstant_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc
   have ht := (L.read _ _).2.1 hF.self_of_nhds
   rw [← (L.read _ F).1, hV, (L.read _ _).1]
   simp only [Function.update_self] at hS
-  obtain ⟨D, -⟩ := innerConds_facts dd dn (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1) (hF.mono fun v hv => inverseHU_read L (by decide) (by decide) env v hv)
+  obtain ⟨D, -⟩ := innerConds_facts L.pow dd dn (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1) (hF.mono fun v hv => inverseHU_read L (by decide) (by decide) env v hv)
   have m0 := (D.and hu).mono fun v hv => (⟨hv.1.hasDerivAt, hv.2⟩ : HasDerivAt (fun w => I.ext.fn "u" [w]) _ v ∧ _)
   obtain ⟨m1, m2⟩ := rd.at (hu.mono fun _ h => h.1) D.self_of_nhds
   obtain ⟨m3, m4⟩ := m1
@@ -117,7 +117,7 @@ theorem rule36_nonconstant_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc
   have ht := (L.read _ _).2.1 hF.self_of_nhds
   rw [← (L.read _ F).1, hV, (L.read _ _).1]
   simp only [Function.update_self] at hS
-  obtain ⟨D, -⟩ := innerConds_facts dd dn (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1) (hF.mono fun v hv => inverseHU_read L (by decide) (by decide) env v hv)
+  obtain ⟨D, -⟩ := innerConds_facts L.pow dd dn (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1) (hF.mono fun v hv => inverseHU_read L (by decide) (by decide) env v hv)
   have m0 := (D.and hu).mono fun v hv => (⟨hv.1.hasDerivAt, hv.2⟩ : HasDerivAt (fun w => I.ext.fn "u" [w]) _ v ∧ _)
   obtain ⟨m1, m2⟩ := rd.at (hu.mono fun _ h => h.1) D.self_of_nhds
   obtain ⟨m3, m4⟩ := m1
@@ -209,7 +209,7 @@ theorem rule38_nonconstant_by_parts [CharZero 𝕜] (L : Laws I P) (ic : InvCalc
   have ht := (L.read _ _).2.1 hF.self_of_nhds
   rw [← (L.read _ F).1, hV, (L.read _ _).1]
   simp only [Function.update_self] at hS
-  obtain ⟨D, -⟩ := innerConds_facts dd dn (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1) (hF.mono fun v hv => inverseHUV_read L (by decide) (by decide) (by decide) env v hv)
+  obtain ⟨D, -⟩ := innerConds_facts L.pow dd dn (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1) (hF.mono fun v hv => inverseHUV_read L (by decide) (by decide) (by decide) env v hv)
   have m0 := (D.and hu).mono fun v hv => (⟨hv.1.hasDerivAt, hv.2⟩ : HasDerivAt (fun w => I.ext.fn "u" [w]) _ v ∧ _)
   obtain ⟨m1, m2⟩ := rd.at (hu.mono fun _ h => h.1) D.self_of_nhds
   obtain ⟨m3, m4⟩ := m1
@@ -288,7 +288,7 @@ theorem listRule36_nonconstant_by_parts [CharZero 𝕜] (L : Laws I P) (ic : Inv
   have ht := (L.read _ _).2.1 hF.self_of_nhds
   rw [← (L.read _ F).1, hV, (L.read _ _).1]
   simp only [Function.update_self] at hS
-  obtain ⟨D, -⟩ := innerConds_facts dd dn (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1) (hF.mono fun v hv => inverseHUV_read L (by decide) (by decide) (by decide) env v hv)
+  obtain ⟨D, -⟩ := innerConds_facts L.pow dd dn (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1) (hF.mono fun v hv => inverseHUV_read L (by decide) (by decide) (by decide) env v hv)
   have m0 := (D.and hu).mono fun v hv => (⟨hv.1.hasDerivAt, hv.2⟩ : HasDerivAt (fun w => I.ext.fn "u" [w]) _ v ∧ _)
   obtain ⟨m1, m2⟩ := rd.at (hu.mono fun _ h => h.1) D.self_of_nhds
   obtain ⟨m3, m4⟩ := m1
@@ -375,7 +375,7 @@ theorem rule34_real_form_v2fractional_real : CRule.HoldsFX rule34_real_form.head
   replace hF := hF.mono fun v hv => (L.read _ _).2.2 hv
   have hu := hF.mono fun v hv => inverseHU_defined (f := .arcsinh) L (by decide) ((definedF_within _ (by decide)).1 hv)
   have ht := (L.read _ _).2.1 hF.self_of_nhds
-  have D := diffConds_facts dd (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1) (hF.mono fun v hv => inverseHU_read L (by decide) (by decide) env v hv)
+  have D := diffConds_facts L.pow dd (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1) (hF.mono fun v hv => inverseHU_read L (by decide) (by decide) env v hv)
   obtain ⟨m1, m2⟩ := rd.at (hu.mono fun _ h => h.1) D.self_of_nhds
   obtain ⟨m3, m4⟩ := m1
   obtain ⟨u1, u0, hf⟩ := hu.self_of_nhds
@@ -436,7 +436,7 @@ theorem rule36_real_form_v2fractional_real : CRule.HoldsFX rule36_real_form.head
   replace hF := hF.mono fun v hv => (L.read _ _).2.2 hv
   have hu := hF.mono fun v hv => inverseHU_defined (f := .arcsinh) L (by decide) ((definedF_within _ (by decide)).1 hv)
   have ht := (L.read _ _).2.1 hF.self_of_nhds
-  have D := diffConds_facts dd (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1) (hF.mono fun v hv => inverseHU_read L (by decide) (by decide) env v hv)
+  have D := diffConds_facts L.pow dd (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1) (hF.mono fun v hv => inverseHU_read L (by decide) (by decide) env v hv)
   obtain ⟨m1, m2⟩ := rd.at (hu.mono fun _ h => h.1) D.self_of_nhds
   obtain ⟨m3, m4⟩ := m1
   obtain ⟨u1, u0, hf⟩ := hu.self_of_nhds
@@ -513,7 +513,7 @@ theorem rule38_real_form_v2fractional_real : CRule.HoldsFX rule38_real_form.head
   replace hF := hF.mono fun v hv => (L.read _ _).2.2 hv
   have hu := hF.mono fun v hv => inverseHU_defined (f := .arcsinh) L (by decide) ((definedF_within _ (by decide)).1 hv)
   have ht := (L.read _ _).2.1 hF.self_of_nhds
-  have D := diffConds_facts dd (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1) (hF.mono fun v hv => inverseHUV_read L (by decide) (by decide) (by decide) env v hv)
+  have D := diffConds_facts L.pow dd (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1) (hF.mono fun v hv => inverseHUV_read L (by decide) (by decide) (by decide) env v hv)
   obtain ⟨m1, m2⟩ := rd.at (hu.mono fun _ h => h.1) D.self_of_nhds
   obtain ⟨m3, m4⟩ := m1
   obtain ⟨u1, u0, hf⟩ := hu.self_of_nhds
@@ -577,7 +577,7 @@ theorem listRule36_real_form_v2fractional_real : CRule.HoldsFX listRule36_real_f
   replace hF := hF.mono fun v hv => (L.read _ _).2.2 hv
   have hu := hF.mono fun v hv => inverseHU_defined (f := .arcsinh) L (by decide) ((definedF_within _ (by decide)).1 hv)
   have ht := (L.read _ _).2.1 hF.self_of_nhds
-  have D := diffConds_facts dd (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1) (hF.mono fun v hv => inverseHUV_read L (by decide) (by decide) (by decide) env v hv)
+  have D := diffConds_facts L.pow dd (fun c h => hc c (List.mem_append_right _ h)) (hu.mono fun _ h => h.1) (hF.mono fun v hv => inverseHUV_read L (by decide) (by decide) (by decide) env v hv)
   obtain ⟨m1, m2⟩ := rd.at (hu.mono fun _ h => h.1) D.self_of_nhds
   obtain ⟨m3, m4⟩ := m1
   obtain ⟨u1, u0, hf⟩ := hu.self_of_nhds

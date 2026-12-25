@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.LiteralPowers
 public import OSR.Rubi.C9.S9_2.Stated2
 import OSR.FractionalPower.InverseFunctions
 import OSR.FractionalPower.WithExt
@@ -60,8 +61,8 @@ theorem rule6_corrected_v2fractional_real :
     evalArgsF, DefinedArgsF, ne_eq,
     Function.update_self, true_and, and_true, Int.reduceNeg, Int.reduceLT, toInt?_neg_one, Option.some.injEq, exists_eq_left',
     forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
-    Int.cast_zero, ln_abs_real, lnDefined_abs_real, absDefined_real, evalBodies, evalFns, eval, evalArgs, Defined,
-    DefinedArgs, DefinedSomewhere, List.mem_cons, List.not_mem_nil, or_false,
+    Int.cast_zero, ln_abs_real, lnDefined_abs_real, absDefined_real, evalBodies, evalFns, evalFnsF_literal K, literalPowers, Bool.and_self, eval, evalArgs, Defined,
+    DefinedArgs, DefinedSomewhere, definedSomewhereF_literal K, List.mem_cons, List.not_mem_nil, or_false,
     forall_eq_or_imp, forall_eq, K.pow_neg_one] at hcs hF ⊢
   obtain ⟨⟨-, c1⟩, ⟨-, c2⟩, -, c3⟩ := hcs
   obtain ⟨a, a0, hu⟩ := PiecewiseLinear.reads hP rd c1

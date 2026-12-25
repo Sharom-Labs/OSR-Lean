@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.LiteralPowers
 public import OSR.Rubi.C5.S5_3_4.Stated4
 public import OSR.Toolkit.BranchCutLogarithm
 import OSR.FractionalPower.WithExt
@@ -37,8 +38,8 @@ theorem rule129_offLog {E : Ext ℂ} (hE : E.Admits HeadSem.complex rule129.head
     (offLog E).ext.headDefined ⟨"nums1", "i"⟩ [] := imaginaryUnit_complex (by simp [rule129.heads]) hE
   intro env hcs t hF
   simp [rule129, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, recEnv, pl.head, pl.dom, hi.1, hi.2,
-    K.pow_neg_one, K.pow_two, ha _ _, hd _, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, (offLog E).toInt?_eq] at hcs hF ⊢
+    K.pow_neg_one, K.pow_two, ha _ _, hd _, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal K, (offLog E).toInt?_eq] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "p" = p at *
   obtain ⟨-, -, he, ⟨-, hag⟩, ⟨-, hdu⟩, -, hc, hd0, -⟩ := hcs
   obtain ⟨⟨⟨hA, hp⟩, hu, hL⟩, hq⟩ := hF
@@ -77,7 +78,7 @@ theorem rule129_v2fractional_complex : CRule.HoldsFX rule129.heads rule129 .comp
         imaginaryUnit_complex (by simp [rule129.heads]) hE
       refine cutThin_of_varies (x := "x") fun env hcs t hF e he => ?_
       simp [rule129, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, K.pow_neg_one, K.pow_two, ha _ _,
-        hd _, hi.1, hi.2, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, -not_or]
+        hd _, hi.1, hi.2, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal K, -not_or]
         at hcs hF he
       obtain ⟨-, -, he0, ⟨-, hag⟩, ⟨-, hdu⟩, -, hc, -, -⟩ := hcs
       obtain ⟨⟨⟨-, -⟩, hu, -⟩, hq⟩ := hF
@@ -113,8 +114,8 @@ theorem rule130_offLog {E : Ext ℂ} (hE : E.Admits HeadSem.complex rule130.head
     (offLog E).ext.headDefined ⟨"nums1", "i"⟩ [] := imaginaryUnit_complex (by simp [rule130.heads]) hE
   intro env hcs t hF
   simp [rule130, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, recEnv, pl.head, pl.dom, hi.1, hi.2,
-    K.pow_neg_one, K.pow_two, ha _ _, hd _, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, (offLog E).toInt?_eq] at hcs hF ⊢
+    K.pow_neg_one, K.pow_two, ha _ _, hd _, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal K, (offLog E).toInt?_eq] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "p" = p at *
   obtain ⟨-, -, he, ⟨-, hag⟩, ⟨-, hdu⟩, -, hc, hd0, -⟩ := hcs
   obtain ⟨⟨⟨⟨hx, hA⟩, hp⟩, hu, hL⟩, hq⟩ := hF
@@ -157,7 +158,7 @@ theorem rule130_v2fractional_complex : CRule.HoldsFX rule130.heads rule130 .comp
         imaginaryUnit_complex (by simp [rule130.heads]) hE
       refine cutThin_of_varies (x := "x") fun env hcs t hF e he => ?_
       simp [rule130, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, K.pow_neg_one, K.pow_two, ha _ _,
-        hd _, hi.1, hi.2, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, -not_or]
+        hd _, hi.1, hi.2, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal K, -not_or]
         at hcs hF he
       obtain ⟨-, -, he0, ⟨-, hag⟩, ⟨-, hdu⟩, -, hc, -, -⟩ := hcs
       obtain ⟨⟨⟨⟨hx, -⟩, -⟩, hu, -⟩, hq⟩ := hF
@@ -196,8 +197,8 @@ theorem rule131_offLog {E : Ext ℂ} (hE : E.Admits HeadSem.complex rule131.head
     (offLog E).ext.headDefined ⟨"nums1", "i"⟩ [] := imaginaryUnit_complex (by simp [rule131.heads]) hE
   intro env hcs t hF
   simp [rule131, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, recEnv, pl.head, pl.dom, hi.1, hi.2,
-    K.pow_neg_one, K.pow_two, ha _ _, hd _, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, (offLog E).toInt?_eq] at hcs hF ⊢
+    K.pow_neg_one, K.pow_two, ha _ _, hd _, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal K, (offLog E).toInt?_eq] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "p" = p at *
   obtain ⟨-, -, he, ⟨-, hag⟩, ⟨-, hdu⟩, -, hc, hd0, -⟩ := hcs
   obtain ⟨⟨⟨hA, hp⟩, hu, hL⟩, hq⟩ := hF
@@ -236,7 +237,7 @@ theorem rule131_v2fractional_complex : CRule.HoldsFX rule131.heads rule131 .comp
         imaginaryUnit_complex (by simp [rule131.heads]) hE
       refine cutThin_of_varies (x := "x") fun env hcs t hF e he => ?_
       simp [rule131, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, K.pow_neg_one, K.pow_two, ha _ _,
-        hd _, hi.1, hi.2, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, -not_or]
+        hd _, hi.1, hi.2, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal K, -not_or]
         at hcs hF he
       obtain ⟨-, -, he0, ⟨-, hag⟩, ⟨-, hdu⟩, -, hc, -, -⟩ := hcs
       obtain ⟨⟨⟨-, -⟩, hu, -⟩, hq⟩ := hF
@@ -272,8 +273,8 @@ theorem rule132_offLog {E : Ext ℂ} (hE : E.Admits HeadSem.complex rule132.head
     (offLog E).ext.headDefined ⟨"nums1", "i"⟩ [] := imaginaryUnit_complex (by simp [rule132.heads]) hE
   intro env hcs t hF
   simp [rule132, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, recEnv, pl.head, pl.dom, hi.1, hi.2,
-    K.pow_neg_one, K.pow_two, ha _ _, hd _, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, (offLog E).toInt?_eq] at hcs hF ⊢
+    K.pow_neg_one, K.pow_two, ha _ _, hd _, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal K, (offLog E).toInt?_eq] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "p" = p at *
   obtain ⟨-, -, he, ⟨-, hag⟩, ⟨-, hdu⟩, -, hc, hd0, -⟩ := hcs
   obtain ⟨⟨⟨⟨hx, hA⟩, hp⟩, hu, hL⟩, hq⟩ := hF
@@ -316,7 +317,7 @@ theorem rule132_v2fractional_complex : CRule.HoldsFX rule132.heads rule132 .comp
         imaginaryUnit_complex (by simp [rule132.heads]) hE
       refine cutThin_of_varies (x := "x") fun env hcs t hF e he => ?_
       simp [rule132, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, K.pow_neg_one, K.pow_two, ha _ _,
-        hd _, hi.1, hi.2, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, -not_or]
+        hd _, hi.1, hi.2, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal K, -not_or]
         at hcs hF he
       obtain ⟨-, -, he0, ⟨-, hag⟩, ⟨-, hdu⟩, -, hc, -, -⟩ := hcs
       obtain ⟨⟨⟨⟨hx, -⟩, -⟩, hu, -⟩, hq⟩ := hF
@@ -355,8 +356,8 @@ theorem rule133_offLog {E : Ext ℂ} (hE : E.Admits HeadSem.complex rule133.head
     (offLog E).ext.headDefined ⟨"nums1", "i"⟩ [] := imaginaryUnit_complex (by simp [rule133.heads]) hE
   intro env hcs t hF
   simp [rule133, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, recEnv, pl.head, pl.dom, hi.1, hi.2,
-    K.pow_neg_one, K.pow_two, ha _ _, hd _, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, (offLog E).toInt?_eq] at hcs hF ⊢
+    K.pow_neg_one, K.pow_two, ha _ _, hd _, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal K, (offLog E).toInt?_eq] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "p" = p, env "k" = k at *
   obtain ⟨-, -, he, ⟨-, hag⟩, ⟨-, hdu⟩, -, hc, hd0, -⟩ := hcs
   obtain ⟨⟨⟨hA, hp⟩, hu, hL⟩, hq⟩ := hF
@@ -391,7 +392,7 @@ theorem rule133_v2fractional_complex : CRule.HoldsFX rule133.heads rule133 .comp
         imaginaryUnit_complex (by simp [rule133.heads]) hE
       refine cutThin_of_varies (x := "x") fun env hcs t hF e he => ?_
       simp [rule133, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, K.pow_neg_one, K.pow_two, ha _ _,
-        hd _, hi.1, hi.2, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, -not_or]
+        hd _, hi.1, hi.2, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal K, -not_or]
         at hcs hF he
       obtain ⟨-, -, -, -, -, -, hc, -, -⟩ := hcs
       
@@ -413,8 +414,8 @@ theorem rule134_offLog {E : Ext ℂ} (hE : E.Admits HeadSem.complex rule134.head
     (offLog E).ext.headDefined ⟨"nums1", "i"⟩ [] := imaginaryUnit_complex (by simp [rule134.heads]) hE
   intro env hcs t hF
   simp [rule134, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, recEnv, pl.head, pl.dom, hi.1, hi.2,
-    K.pow_neg_one, K.pow_two, ha _ _, hd _, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, (offLog E).toInt?_eq] at hcs hF ⊢
+    K.pow_neg_one, K.pow_two, ha _ _, hd _, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal K, (offLog E).toInt?_eq] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "p" = p, env "k" = k at *
   obtain ⟨-, -, he, ⟨-, hag⟩, ⟨-, hdu⟩, -, hc, hd0, -⟩ := hcs
   obtain ⟨⟨⟨⟨hx, hA⟩, hp⟩, hu, hL⟩, hq⟩ := hF
@@ -453,7 +454,7 @@ theorem rule134_v2fractional_complex : CRule.HoldsFX rule134.heads rule134 .comp
         imaginaryUnit_complex (by simp [rule134.heads]) hE
       refine cutThin_of_varies (x := "x") fun env hcs t hF e he => ?_
       simp [rule134, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, K.pow_neg_one, K.pow_two, ha _ _,
-        hd _, hi.1, hi.2, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, -not_or]
+        hd _, hi.1, hi.2, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal K, -not_or]
         at hcs hF he
       obtain ⟨-, -, -, -, -, -, hc, -, -⟩ := hcs
       obtain ⟨⟨⟨⟨hx, -⟩, -⟩, -⟩, -⟩ := hF
@@ -478,8 +479,8 @@ theorem rule135_offLog {E : Ext ℂ} (hE : E.Admits HeadSem.complex rule135.head
     (offLog E).ext.headDefined ⟨"nums1", "i"⟩ [] := imaginaryUnit_complex (by simp [rule135.heads]) hE
   intro env hcs t hF
   simp [rule135, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, recEnv, pl.head, pl.dom, hi.1, hi.2,
-    K.pow_neg_one, K.pow_two, ha _ _, hd _, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, (offLog E).toInt?_eq] at hcs hF ⊢
+    K.pow_neg_one, K.pow_two, ha _ _, hd _, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal K, (offLog E).toInt?_eq] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "p" = p, env "k" = k at *
   obtain ⟨-, -, he, ⟨-, hag⟩, ⟨-, hdu⟩, -, hc, hd0, -⟩ := hcs
   obtain ⟨⟨⟨hA, hp⟩, hu, hL⟩, hq⟩ := hF
@@ -514,7 +515,7 @@ theorem rule135_v2fractional_complex : CRule.HoldsFX rule135.heads rule135 .comp
         imaginaryUnit_complex (by simp [rule135.heads]) hE
       refine cutThin_of_varies (x := "x") fun env hcs t hF e he => ?_
       simp [rule135, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, K.pow_neg_one, K.pow_two, ha _ _,
-        hd _, hi.1, hi.2, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, -not_or]
+        hd _, hi.1, hi.2, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal K, -not_or]
         at hcs hF he
       obtain ⟨-, -, -, -, -, -, hc, -, -⟩ := hcs
       
@@ -536,8 +537,8 @@ theorem rule136_offLog {E : Ext ℂ} (hE : E.Admits HeadSem.complex rule136.head
     (offLog E).ext.headDefined ⟨"nums1", "i"⟩ [] := imaginaryUnit_complex (by simp [rule136.heads]) hE
   intro env hcs t hF
   simp [rule136, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, recEnv, pl.head, pl.dom, hi.1, hi.2,
-    K.pow_neg_one, K.pow_two, ha _ _, hd _, evalFns, eval, evalArgs, Defined, DefinedArgs,
-    DefinedSomewhere, (offLog E).toInt?_eq] at hcs hF ⊢
+    K.pow_neg_one, K.pow_two, ha _ _, hd _, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs,
+    DefinedSomewhere, definedSomewhereF_literal K, (offLog E).toInt?_eq] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "p" = p, env "k" = k at *
   obtain ⟨-, -, he, ⟨-, hag⟩, ⟨-, hdu⟩, -, hc, hd0, -⟩ := hcs
   obtain ⟨⟨⟨⟨hx, hA⟩, hp⟩, hu, hL⟩, hq⟩ := hF
@@ -576,7 +577,7 @@ theorem rule136_v2fractional_complex : CRule.HoldsFX rule136.heads rule136 .comp
         imaginaryUnit_complex (by simp [rule136.heads]) hE
       refine cutThin_of_varies (x := "x") fun env hcs t hF e he => ?_
       simp [rule136, CondF, DefinedF, DefinedArgsF, evalF, evalArgsF, K.pow_neg_one, K.pow_two, ha _ _,
-        hd _, hi.1, hi.2, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, -not_or]
+        hd _, hi.1, hi.2, evalFns, evalFnsF_literal K, literalPowers, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal K, -not_or]
         at hcs hF he
       obtain ⟨-, -, -, -, -, -, hc, -, -⟩ := hcs
       obtain ⟨⟨⟨⟨hx, -⟩, -⟩, -⟩, -⟩ := hF

@@ -1,7 +1,14 @@
 module
 
+public import OSR.Calculus
+public import OSR.Expr
+public import OSR.FractionalPower.LiteralPowers
+public import OSR.Registry
 public import OSR.Rubi.C1.S1_2_2_8.Stated2
+public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.LinearCombinationPolynomials
+public import OSR.Toolkit.MathlibImports
 import OSR.Toolkit.ExcludedPoints
 
 @[expose] public section
@@ -153,7 +160,7 @@ theorem rule7_linear [CharZero 𝕜] (L : NearLaws I P)
     AntiderivRecHoldsF I P "x" rule7.conditions rule7.body rule7.result rule7.integrals := by
   refine L.linear (by decide) fun env hc x hF => ?_
   simp only [rule7, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, condF_pred,
-    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, evalArgsF,
+    evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal L.pow, evalArgsF,
     DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
     Function.update_self, ite_true, true_and, and_true, Bool.and_true, Bool.false_eq_true,
     false_and, false_or, Int.reduceLT, zpow_ofNat, Int.cast_one, Int.cast_zero,
@@ -189,7 +196,7 @@ theorem rule8_linear [CharZero 𝕜] (L : NearLaws I P)
     AntiderivRecHoldsF I P "x" rule8.conditions rule8.body rule8.result rule8.integrals := by
   refine L.linear (by decide) fun env hc x hF => ?_
   simp only [rule8, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, condF_pred,
-    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, evalArgsF,
+    evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal L.pow, evalArgsF,
     DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
     Function.update_self, ite_true, true_and, and_true, Bool.and_true, Bool.false_eq_true,
     false_and, false_or, Int.reduceLT, zpow_ofNat, Int.cast_one, Int.cast_zero,
@@ -224,7 +231,7 @@ theorem rule9_linear [CharZero 𝕜] (L : NearLaws I P)
     AntiderivRecHoldsF I P "x" rule9.conditions rule9.body rule9.result rule9.integrals := by
   refine L.linear (by decide) fun env hc x hF => ?_
   simp only [rule9, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, condF_pred,
-    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, toInt?_ofNat,
+    evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal L.pow, toInt?_ofNat,
     evalArgsF, DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true,
     Function.update_of_ne, Function.update_self, ite_true, true_and, and_true, Bool.and_true,
     Bool.false_eq_true, false_and, false_or, Int.reduceLT, zpow_ofNat, Int.cast_one, Int.cast_ofNat,
@@ -262,7 +269,7 @@ theorem rule10_linear [CharZero 𝕜] (L : NearLaws I P)
     AntiderivRecHoldsF I P "x" rule10.conditions rule10.body rule10.result rule10.integrals := by
   refine L.linear (by decide) fun env hc x hF => ?_
   simp only [rule10, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, condF_pred,
-    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, toInt?_ofNat,
+    evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal L.pow, toInt?_ofNat,
     evalArgsF, DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true,
     Function.update_of_ne, Function.update_self, ite_true, true_and, and_true, Bool.and_true,
     Bool.false_eq_true, false_and, false_or, Int.reduceLT, zpow_ofNat, Int.cast_one, Int.cast_ofNat,
@@ -297,7 +304,7 @@ theorem rule11_linear [CharZero 𝕜] (L : PolyLaws I P)
     AntiderivRecHoldsF I P "x" rule11.conditions rule11.body rule11.result rule11.integrals := by
   refine L.linear (by decide) fun env hc x hF => ?_
   simp only [rule11, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, condF_pred,
-    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, evalArgsF,
+    evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal L.pow, evalArgsF,
     DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
     Function.update_self, ite_true, true_and, and_true, Bool.and_true, Bool.false_eq_true,
     false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
@@ -340,7 +347,7 @@ theorem rule12_linear [CharZero 𝕜] (L : PolyLaws I P)
     AntiderivRecHoldsF I P "x" rule12.conditions rule12.body rule12.result rule12.integrals := by
   refine L.linear (by decide) fun env hc x hF => ?_
   simp only [rule12, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, condF_pred,
-    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, evalArgsF,
+    evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal L.pow, evalArgsF,
     DefinedArgsF, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
     Function.update_self, ite_true, true_and, and_true, Bool.and_true, Bool.false_eq_true,
     false_and, false_or, Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one,
@@ -379,8 +386,8 @@ theorem rule12_v2fractional_complex : CRule.HoldsFX rule12.heads rule12 .complex
 theorem rule18_isolated [CharZero 𝕜] (L : PolyLaws I P) :
     ExcludedIsolatedF I P "x" rule18.conditions rule18.body rule18.excluded := by
   refine L.isolated fun env hc x hN => ?_
-  simp only [rule18, Conds, CondVal, Dom, val, evalF, DefinedF, condF_pred, evalBodies, evalFns,
-    eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, evalArgsF, DefinedArgsF,
+  simp only [rule18, Conds, CondVal, Dom, val, evalF, DefinedF, condF_pred, evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, Bool.and_self,
+    eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal L.pow, evalArgsF, DefinedArgsF,
     String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self,
     true_and, and_true, Int.reduceNeg, Int.reduceLT, forall_const, zpow_ofNat, Int.cast_neg,
     Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff] at hc hN ⊢
@@ -397,7 +404,7 @@ theorem rule18_linear [CharZero 𝕜] (L : PolyLaws I P)
       (away rule18.body rule18.excluded) rule18.result rule18.integrals := by
   refine L.linear_near rule18.excluded (by decide) fun env hc x hN => ?_
   simp only [rule18, Away, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, condF_pred,
-    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, evalArgsF,
+    evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, Bool.and_self, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal L.pow, evalArgsF,
     DefinedArgsF, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
     Function.update_self, ite_true, ite_false, true_and, and_true, Int.reduceNeg, Int.reduceLT,
     forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
@@ -440,8 +447,8 @@ theorem rule18_v2fractional_complex : CRule.HoldsFX rule18.heads rule18 .complex
 theorem rule19_isolated [CharZero 𝕜] (L : PolyLaws I P) :
     ExcludedIsolatedF I P "x" rule19.conditions rule19.body rule19.excluded := by
   refine L.isolated fun env hc x hN => ?_
-  simp only [rule19, Conds, CondVal, Dom, val, evalF, DefinedF, condF_pred, evalBodies, evalFns,
-    eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, evalArgsF, DefinedArgsF,
+  simp only [rule19, Conds, CondVal, Dom, val, evalF, DefinedF, condF_pred, evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, Bool.and_self,
+    eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal L.pow, evalArgsF, DefinedArgsF,
     String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self,
     true_and, and_true, Int.reduceNeg, Int.reduceLT, forall_const, zpow_ofNat, Int.cast_neg,
     Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff] at hc hN ⊢
@@ -458,7 +465,7 @@ theorem rule19_linear [CharZero 𝕜] (L : PolyLaws I P)
       (away rule19.body rule19.excluded) rule19.result rule19.integrals := by
   refine L.linear_near rule19.excluded (by decide) fun env hc x hN => ?_
   simp only [rule19, Away, Conds, CondVal, Doms, Dom, val, withHoles, evalF, DefinedF, condF_pred,
-    evalBodies, evalFns, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, evalArgsF,
+    evalBodies, evalFns, evalFnsF_literal L.pow, literalPowers, Bool.and_self, eval, evalArgs, Defined, DefinedArgs, DefinedSomewhere, definedSomewhereF_literal L.pow, evalArgsF,
     DefinedArgsF, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
     Function.update_self, ite_true, ite_false, true_and, and_true, Int.reduceNeg, Int.reduceLT,
     forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
