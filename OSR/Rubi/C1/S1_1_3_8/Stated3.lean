@@ -230,20 +230,14 @@ def rule23 : CRule where
   substs := [("I1", (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1)))))]
   independent := ["c", "m", "a", "b", "n", "p"]
   conditions := [.pred ⟨"rubi1", "PolyQ"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args []),
-    .int (.var "n"),
-    .gt (.int 0) (.var "n"),
-    .nrat (.var "m"),
-    .ne (.var "c") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "p") (.int 0),
-    .ne (.bind ⟨"rubi1", "Coeff"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args [(.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args []))])) (.int 0)]
+    .defined (.bind ⟨"rubi1", "Expon"⟩ "x" (.args [(.fn "Pq" (.args [(.var "x")]))]) (.args []))]
+  offCutComplex := [(.var "x")]
   priority := 201404
   description := "RUBI 1.1.3.8 #28"
   provenance := migratedList "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.8 P(x) (c x)^m (a+b x^n)^p:28" "1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.8 P(x) (c x)^m (a+b x^n)^p.m#28"
 
 /-- The heads `rule23` uses, with their registered meanings. -/
-noncomputable def rule23.heads : List OSR.HeadSem := [OSR.Heads.polyQ, OSR.Heads.coefficient, OSR.Heads.exponent]
+noncomputable def rule23.heads : List OSR.HeadSem := [OSR.Heads.polyQ, OSR.Heads.exponent]
 
 /-- RUBI 1.1.3.8 #29 -/
 def rule24 : CRule where

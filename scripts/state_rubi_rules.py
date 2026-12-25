@@ -1289,6 +1289,12 @@ BRANCH_CUTS = {
             (60, ["x"]),
             (61, ["x"]),
         )),
+        ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.8 P(x) (c x)^m (a+b x^n)^p", _NO_POWER, (
+            (28, ["x"]),
+        )),
+        ("rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.6 P(x) (d x)^m (a+b x^n+c x^(2 n))^p", _NO_POWER, (
+            (25, ["x"]),
+        )),
         ("rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q", _NO_POWER, (
             (68, ["Add[v0, Multiply[v1, x]]"]),
             (53, ["x"]),

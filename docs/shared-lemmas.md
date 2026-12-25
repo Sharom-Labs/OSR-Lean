@@ -64,6 +64,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`CubeRootSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/CubeRootSubstitution.lean) | A logarithm and two integrals at a cube root. |
 | [`CutResultLaws.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/CutResultLaws.lean) | Rules whose result has a logarithm that the integrand does not have. |
 | [`CutResultSeveral.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/CutResultSeveral.lean) | Rules over ℂ with several integrals in the result, off branch cuts. |
+| [`CutSubstitutionHeads.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/CutSubstitutionHeads.lean) | Substitutions off a branch cut, for rules with heads. |
 | [`CutThinQuadratic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/CutThinQuadratic.lean) | The branch cut of `ln (f + g x²)` and `ln (f + g x)`. |
 | [`DefinedCondition.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/DefinedCondition.lean) | Linear combinations of integrals, with conditions that a value exists. |
 | [`DenominatorOf.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/DenominatorOf.lean) | Substitutions with the denominator of an expression. |

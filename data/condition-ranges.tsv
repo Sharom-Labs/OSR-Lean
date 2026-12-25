@@ -7049,3 +7049,9 @@ integration.rubi_1_2_3_6_r28	all	EqQ[n2, Multiply[2, n]]; NeQ[a, 0]; NeQ[b, 0]; 
 integration.rubi_1_2_3_6_r28	*	-	sufficient	sufficient	
 integration.rubi_1_2_3_5_r24	all	EqQ[n2, Multiply[2, n]]; NeQ[a, 0]; NeQ[b, 0]; NeQ[c, 0]; NeQ[Add[p, 1], 0]; NeQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]; IntegerQ[n]; GtQ[n, 0]	-	-	The formula needs only that the dividend and the divisor are polynomials, and numbers a, b, and c and denominators that are not 0. RUBI's tests only choose between rules.
 integration.rubi_1_2_3_5_r24	*	-	sufficient	sufficient	
+integration.rubi_1_1_3_8_r28	all	Defined[Expon[Pq, x]]	-	-	The formula needs only that the function is a polynomial with a degree. RUBI's tests only choose between rules.
+integration.rubi_1_1_3_8_r28	added	Defined[Expon[Pq, x]]	has no value	has no value	
+integration.rubi_1_1_3_8_r28	*	-	-	sufficient	
+integration.rubi_1_2_3_6_r25	all	EqQ[n2, Multiply[2, n]]; Defined[Expon[Pq, x]]	-	-	The formula needs only that the function is a polynomial with a degree. RUBI's tests only choose between rules.
+integration.rubi_1_2_3_6_r25	added	Defined[Expon[Pq, x]]	has no value	has no value	
+integration.rubi_1_2_3_6_r25	*	-	-	sufficient	
