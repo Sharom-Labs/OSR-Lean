@@ -151,6 +151,7 @@ just export       # audit rule and termination proofs, write generated/
                   #   algebra, logic, calculus, integration
                   #   sections with nothing changed are reused; --full: none
 just export-check # export with reused sections and in full, require identical bytes
+                  #   (once a day, and before every release)
 just determinism  # export twice (compiled and interpreted), require identical bytes
 just validate     # validate against schemas/ruleset.schema.json
 ```

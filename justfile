@@ -85,10 +85,7 @@ determinism:
 
 # Export with the stored parts and in full, and require byte-identical output.
 export-check:
-	rm -rf /tmp/osr-parts /tmp/osr-full
-	just export /tmp/osr-parts
-	just export /tmp/osr-full --full
-	diff -r /tmp/osr-parts /tmp/osr-full
+	just export --compare
 
 # Change a small copy of the library step by step (a proof, a condition, a note, ...), and require after every step that
 # the export with stored parts is the full export.  --whole does it with a copy of the whole library.

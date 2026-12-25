@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Audit the proofs and export the interchange JSON (`just export`).
 
-    python3 scripts/export.py [OUT] [--built] [--full] [--interpreted]
+    python3 scripts/export.py [OUT] [--built] [--full | --compare] [--interpreted]
 
 OUT defaults to `generated`.  The Integration rules and the fractional-power records are not
 listed anywhere: the exporter reads `data/layout-v2.tsv` (one row per rule, variants included)
@@ -10,7 +10,10 @@ and finds each rule's proofs by name in the row's proofs module (`OSRExport/Disc
 The export is put together from parts, for each section one with its rules and one with the status of its proofs.  A
 part is written again when anything that it depends on changed, and reused otherwise; `scripts/export_parts.py` says how
 that is found out.  If nothing changed, Lean is not started; otherwise it imports only what the stale parts need.
-`--full` ignores all stored parts.  The files are the same, byte for byte (`just export-check` compares them).
+`--full` ignores all stored parts.  The files are the same, byte for byte.  `--compare` checks that: it exports as usual,
+then writes every part anew in another place, and compares all parts and files.  If one differs, a part was reused
+wrongly: the export fails with the names of these parts, and forgets all stored parts.  Run it once a day and before
+every release.
 
 The exporter's code is the `OSRExport` library; this script builds it first, unless
 `--built` says that the caller just did (starting Lake to find nothing to do takes 5 s).  What it does with
@@ -248,15 +251,42 @@ class Exporter:
         return False
 
 
+def compare(plan: Plan, out: Path, digest: str) -> bool:
+    """Write every part anew, and compare the parts and the files with those of the export in `out`."""
+    path = export_parts.STORE.with_name("export-parts-compare")
+    shutil.rmtree(path, ignore_errors=True)
+    fresh = Plan(export_parts.Store(path, True))
+    if not Exporter(fresh, False).update(True):
+        return False
+    export_parts.assemble(fresh, path / "files", digest)
+    plan.check_unchanged()
+    wrong = [f"the part {name}" for name in sorted({*plan.keys, *fresh.keys} - {"names"})
+             if plan.store.index.get(name, [])[1:] != fresh.store.index.get(name, [])[1:]]
+    if plan.names != fresh.names:
+        wrong.append("the part names")
+    for file in sorted(p for p in (path / "files").rglob("*") if p.is_file()):
+        name = file.relative_to(path / "files")
+        if not (out / name).is_file() or (out / name).read_bytes() != file.read_bytes():
+            wrong.append(f"the file {name}")
+    if wrong:
+        print(f"export: ERROR: {len(wrong)} parts or files differ from those of a full export, so a part was reused "
+              f"wrongly; the full export is in {path}:\n  " + "\n  ".join(wrong[:50]), file=sys.stderr)
+        (plan.store.path / "index.json").unlink(missing_ok=True)
+        return False
+    print(f"export: compared {len(fresh.keys)} parts and all files with a full export: the same")
+    shutil.rmtree(path, ignore_errors=True)
+    return True
+
+
 def main(argv: list[str]) -> int:
-    options = ("--built", "--full", "--interpreted")
+    options = ("--built", "--full", "--interpreted", "--compare")
     rest = [a for a in argv if a not in options]
-    if len(rest) > 1 or any(a.startswith("-") for a in rest):
+    interpreted = "--interpreted" in argv
+    full = "--full" in argv or interpreted
+    if len(rest) > 1 or any(a.startswith("-") for a in rest) or ("--compare" in argv and full):
         print(__doc__, file=sys.stderr)
         return 2
     out = ROOT / (rest[0] if rest else "generated")
-    interpreted = "--interpreted" in argv
-    full = "--full" in argv or interpreted
     start = time.monotonic()
     if aggregate.main(["--check"]):
         print("generated module lists are out of date: run just build", file=sys.stderr)
@@ -286,6 +316,8 @@ def main(argv: list[str]) -> int:
     print(f"exported {n} integration rules and {records} fractional-power records to {rest[0] if rest else out.name}")
     print(f"export: start {ready - start:.1f} s, keys {planned - ready:.1f} s, parts {written - planned:.1f} s, "
           f"files {time.monotonic() - written:.1f} s", flush=True)
+    if "--compare" in argv and not compare(plan, out, digest):
+        return 1
     return 0
 
 

@@ -19,6 +19,7 @@ is changed.  `--whole` takes the whole library, not a few sections (only the ste
 from __future__ import annotations
 
 import filecmp
+import hashlib
 import json
 import os
 import resource
@@ -194,6 +195,23 @@ def refuse(what: str, reason: str) -> None:
     say(f"{what}: refused, with reused parts and in full")
 
 
+def check_comparison() -> None:
+    """`--compare` accepts the good parts, and finds a stored part that is wrong although its key and its hash fit."""
+    must(export("reused", "--compare"), "--compare")
+    index = json.loads(INDEX.read_text())
+    part = next(k for k in sorted(index) if k.startswith("cases/"))
+    file = INDEX.parent / part
+    wrong = file.read_bytes() + b" "
+    file.write_bytes(wrong)
+    index[part][1] = hashlib.sha256(wrong).hexdigest()
+    INDEX.write_text(json.dumps(index))
+    r = export("reused", "--compare")
+    if r.returncode == 0 or f"the part {part}\n" not in r.stdout or INDEX.exists():
+        sys.exit(f"FAILED: --compare doesn't refuse a wrong part {part}\n{r.stdout[-3000:]}")
+    must(export("reused", "--compare"), "--compare after a wrong part")
+    say("--compare finds a part that was reused wrongly, and the next export is right again")
+
+
 def check_validation() -> None:
     """scripts/validate.py with and without what it knows about the sections: the same result, also for a bad file."""
     file = COPY / "reused/integration.osr.json"
@@ -237,6 +255,7 @@ def main(argv: list[str]) -> int:
     say("built")
     must(export("full", "--full"), "the first export")
     compare("nothing changed", set())
+    check_comparison()
     check_validation()
 
     proofs = "OSR/Rubi/C6/S6_1_10/Proofs.lean"
