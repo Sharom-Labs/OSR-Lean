@@ -6,6 +6,7 @@ public import OSR.Toolkit.BranchCutPolyLog
 public import OSR.Toolkit.BranchCutResult
 public import OSR.Toolkit.BranchCutShapes
 public import OSR.Toolkit.LawsWithHeads
+public import OSR.Toolkit.EllipticPiComplex
 public import OSR.Toolkit.PolyLogShifted
 
 @[expose] public section
@@ -41,12 +42,24 @@ theorem linearRatio_thin {E : Ext ℂ} {c d e t : ℂ} {F : ℂ → Prop} (c0 : 
   · have hV : Varies t fun v => linearRatio c d e v :=
       ((Varies.moebius (a := d) (b := e) (c := 1) (d := c) (by intro h; exact h4 (by linear_combination -h)) h1).const_mul
         (c := 2 * c * (c * d + e)⁻¹) (by simp [c0, h3])).congr fun v => by rw [linearRatio]; ring
-    exact (hV.frequently_slitPlane.and_eventually (eventually_eventually_nhds.2 hF)).mono fun s hs => hs.2.and hs.1
+    exact ((Varies.frequently_slitPlane hV).and_eventually (eventually_eventually_nhds.2 hF)).mono fun s hs => hs.2.and hs.1
 
 omit [CharZero 𝕜] in
 theorem linearRatio_neg (c d e v : 𝕜) : 1 + -1 * 2 * c * (d + e * v) * ((c * d + e) * (1 + c * v))⁻¹ = 1 + -linearRatio c d e v := by
   rw [← linearRatio_eq]
   ring
+
+omit [CharZero 𝕜] in
+theorem pow_minus_one (L : Laws I P) (z : 𝕜) : P.pow z (-1) = z⁻¹ := by simpa using L.pow.pow_int z (-1)
+
+theorem minus_one_defined (L : Laws I P) (z : 𝕜) :
+    ((∃ n, I.toInt? (-1) = some n ∧ (n < 0 → ¬z = 0)) ∨ P.powDefined z (-1)) ↔ ¬z = 0 := by
+  have h : (-1 : 𝕜) = ((-1 : ℤ) : 𝕜) := by simp
+  refine ⟨?_, fun hz => .inr (by rw [h]; exact L.pow.int_defined z _ hz)⟩
+  rintro (⟨n, h1, h2⟩ | h1)
+  · rw [toInt?_neg_one, Option.some_inj] at h1
+    exact h2 (by omega)
+  · exact L.pow.ne_zero _ _ h1
 
 /-- The two logarithms and their polylogarithms have a value at `v`. -/
 def LogsAt (S : 𝕜 → Prop) (D : Set 𝕜) (c d e v : 𝕜) : Prop :=
@@ -71,7 +84,7 @@ theorem rule6_near (L : Laws I P) (ic : InvCalc I) {S : 𝕜 → Prop} {Li : �
       ∀ᶠ v in 𝓝 t, Dom I P (Function.update env "x" v) rule6.result ∧ val I P (Function.update env "x" v) rule6.result = A v := by
   simp only [rule6] at hc hF ⊢
   read_rule at hc hF ⊢
-  simp only [hd, hD]
+  simp only [hd, hD, pow_minus_one L, minus_one_defined L]
   obtain ⟨k0, e0⟩ := hc
   obtain ⟨hB, ⟨g1, g2⟩, g3, g4⟩ := hF.self_of_nhds
   have q0 : ¬env "c" * t = 0 := by tauto
@@ -85,7 +98,7 @@ theorem rule6_near (L : Laws I P) (ic : InvCalc I) {S : 𝕜 → Prop} {Li : �
   have m1 : ¬(env "c" * env "d" + env "e") * (1 + env "c" * v) = 0 := mul_ne_zero k0 n1
   have f1 : 1 + -1 * 2 * (1 + env "c" * v)⁻¹ = 1 + -(2 * (1 + env "c" * v)⁻¹) := by ring
   have two : ¬2 * env "e" = 0 := mul_ne_zero two_ne_zero e0
-  have four : ¬4 * env "e" = 0 := mul_ne_zero four_ne_zero e0
+  have four : ¬4 * env "e" = 0 := mul_ne_zero (by norm_num) e0
   rw [linearRatio_neg, linearRatio_eq, f1]
   refine ⟨by tauto, ?_⟩
   ring
@@ -105,7 +118,7 @@ theorem rule6_thin (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
     have hc := (Laws.complexWith E).conds hc
     simp only [rule6] at hc
     read_rule at hc
-    refine (linearRatio_thin (d := env "d") (e := env "e") k.self_of_nhds.1 hc.1 (hF.and k) (k.mono fun v hv => hv.2)).mono fun s hs =>
+    refine (linearRatio_thin (E := E) (d := env "d") (e := env "e") k.self_of_nhds.1 hc.1 (hF.and k) (k.mono fun v hv => hv.2)).mono fun s hs =>
       hs.mono fun v hv => (definedF_cutAway_complex _ _).2 ⟨hv.1.1, fun e he => ?_⟩
     obtain rfl := List.mem_singleton.1 he
     have m1 : ¬(env "c" * env "d" + env "e") * (1 + env "c" * v) = 0 := mul_ne_zero hc.1 hv.1.2.2
@@ -117,7 +130,7 @@ theorem rule6_thin (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
   · have hF' := hF.mono fun v hv => (definedF_cutAway_complex _ _).1 hv
     have k := hF'.mono fun v hv => key env v hv.1
     have c0 := k.self_of_nhds.1
-    refine (linearRatio_thin (d := 1) (e := 0) c0 (by simpa using c0) (hF.and k) (k.mono fun v hv => hv.2)).mono fun s hs =>
+    refine (linearRatio_thin (E := E) (d := 1) (e := 0) c0 (by simpa using c0) (hF.and k) (k.mono fun v hv => hv.2)).mono fun s hs =>
       hs.mono fun v hv => (definedF_cutAway_complex _ _).2 ⟨hv.1.1, fun e he => ?_⟩
     obtain rfl := List.mem_singleton.1 he
     have m1 := hv.1.2.2
@@ -153,7 +166,7 @@ theorem rule6_real_form_v2fractional_real : CRule.HoldsFX rule6_real_form.heads 
   have ic := InvCalc.realWith E
   simp only [rule6_real_form, rule6] at hc hF ⊢
   read_rule at hc hF ⊢
-  simp only [rl.head, rl.dom, absDefined_real, ln_abs_real, lnDefined_abs_real]
+  simp only [rl.head, rl.dom, absDefined_real, ln_abs_real, lnDefined_abs_real, pow_minus_one (Laws.realWith E), minus_one_defined (Laws.realWith E)]
   obtain ⟨k0, e0⟩ := hc
   have key : ∀ᶠ v in 𝓝 t, (¬env "c" * v = 0 ∧ (Interp.real.withExt E).fnDefined .arctanh (env "c" * v)⁻¹) ∧ 1 + env "c" * v ≠ 0 ∧
       1 - env "c" * v ≠ 0 ∧ 2 * (1 + env "c" * v)⁻¹ ≠ 0 ∧ linearRatio (env "c") (env "d") (env "e") v ≠ 0 := hF.mono fun v hv => by
@@ -171,7 +184,7 @@ theorem rule6_real_form_v2fractional_real : CRule.HoldsFX rule6_real_form.heads 
   have m1 : ¬(env "c" * env "d" + env "e") * (1 + env "c" * v) = 0 := mul_ne_zero k0 n1
   have f1 : 1 + -1 * 2 * (1 + env "c" * v)⁻¹ = 1 + -(2 * (1 + env "c" * v)⁻¹) := by ring
   have two : ¬2 * env "e" = 0 := mul_ne_zero two_ne_zero e0
-  have four : ¬4 * env "e" = 0 := mul_ne_zero four_ne_zero e0
+  have four : ¬4 * env "e" = 0 := mul_ne_zero (by norm_num) e0
   have d1 := ne1 g1
   have d3 := ne1 g3
   rw [linearRatio_neg, linearRatio_eq, f1]
@@ -187,7 +200,7 @@ theorem rule8_near (L : Laws I P) (ic : InvCalc I) {S : 𝕜 → Prop} {Li : �
       ∀ᶠ v in 𝓝 t, Dom I P (Function.update env "x" v) rule8.result ∧ val I P (Function.update env "x" v) rule8.result = A v := by
   simp only [rule8] at hc hF ⊢
   read_rule at hc hF ⊢
-  simp only [hd, hD]
+  simp only [hd, hD, pow_minus_one L, minus_one_defined L]
   obtain ⟨k0, e0⟩ := hc
   obtain ⟨hB, ⟨g1, g2⟩, g3, g4⟩ := hF.self_of_nhds
   have q0 : ¬env "c" * t = 0 := by tauto
@@ -201,7 +214,7 @@ theorem rule8_near (L : Laws I P) (ic : InvCalc I) {S : 𝕜 → Prop} {Li : �
   have m1 : ¬(env "c" * env "d" + env "e") * (1 + env "c" * v) = 0 := mul_ne_zero k0 n1
   have f1 : 1 + -1 * 2 * (1 + env "c" * v)⁻¹ = 1 + -(2 * (1 + env "c" * v)⁻¹) := by ring
   have two : ¬2 * env "e" = 0 := mul_ne_zero two_ne_zero e0
-  have four : ¬4 * env "e" = 0 := mul_ne_zero four_ne_zero e0
+  have four : ¬4 * env "e" = 0 := mul_ne_zero (by norm_num) e0
   rw [linearRatio_neg, linearRatio_eq, f1]
   refine ⟨by tauto, ?_⟩
   ring
@@ -221,7 +234,7 @@ theorem rule8_thin (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
     have hc := (Laws.complexWith E).conds hc
     simp only [rule8] at hc
     read_rule at hc
-    refine (linearRatio_thin (d := env "d") (e := env "e") k.self_of_nhds.1 hc.1 (hF.and k) (k.mono fun v hv => hv.2)).mono fun s hs =>
+    refine (linearRatio_thin (E := E) (d := env "d") (e := env "e") k.self_of_nhds.1 hc.1 (hF.and k) (k.mono fun v hv => hv.2)).mono fun s hs =>
       hs.mono fun v hv => (definedF_cutAway_complex _ _).2 ⟨hv.1.1, fun e he => ?_⟩
     obtain rfl := List.mem_singleton.1 he
     have m1 : ¬(env "c" * env "d" + env "e") * (1 + env "c" * v) = 0 := mul_ne_zero hc.1 hv.1.2.2
@@ -233,7 +246,7 @@ theorem rule8_thin (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt.
   · have hF' := hF.mono fun v hv => (definedF_cutAway_complex _ _).1 hv
     have k := hF'.mono fun v hv => key env v hv.1
     have c0 := k.self_of_nhds.1
-    refine (linearRatio_thin (d := 1) (e := 0) c0 (by simpa using c0) (hF.and k) (k.mono fun v hv => hv.2)).mono fun s hs =>
+    refine (linearRatio_thin (E := E) (d := 1) (e := 0) c0 (by simpa using c0) (hF.and k) (k.mono fun v hv => hv.2)).mono fun s hs =>
       hs.mono fun v hv => (definedF_cutAway_complex _ _).2 ⟨hv.1.1, fun e he => ?_⟩
     obtain rfl := List.mem_singleton.1 he
     have m1 := hv.1.2.2
@@ -269,7 +282,7 @@ theorem rule8_real_form_v2fractional_real : CRule.HoldsFX rule8_real_form.heads 
   have ic := InvCalc.realWith E
   simp only [rule8_real_form, rule8] at hc hF ⊢
   read_rule at hc hF ⊢
-  simp only [rl.head, rl.dom, absDefined_real, ln_abs_real, lnDefined_abs_real]
+  simp only [rl.head, rl.dom, absDefined_real, ln_abs_real, lnDefined_abs_real, pow_minus_one (Laws.realWith E), minus_one_defined (Laws.realWith E)]
   obtain ⟨k0, e0⟩ := hc
   have key : ∀ᶠ v in 𝓝 t, (¬env "c" * v = 0 ∧ (Interp.real.withExt E).fnDefined .arctanh (env "c" * v)⁻¹) ∧ 1 + env "c" * v ≠ 0 ∧
       1 - env "c" * v ≠ 0 ∧ 2 * (1 + env "c" * v)⁻¹ ≠ 0 ∧ linearRatio (env "c") (env "d") (env "e") v ≠ 0 := hF.mono fun v hv => by
@@ -287,7 +300,7 @@ theorem rule8_real_form_v2fractional_real : CRule.HoldsFX rule8_real_form.heads 
   have m1 : ¬(env "c" * env "d" + env "e") * (1 + env "c" * v) = 0 := mul_ne_zero k0 n1
   have f1 : 1 + -1 * 2 * (1 + env "c" * v)⁻¹ = 1 + -(2 * (1 + env "c" * v)⁻¹) := by ring
   have two : ¬2 * env "e" = 0 := mul_ne_zero two_ne_zero e0
-  have four : ¬4 * env "e" = 0 := mul_ne_zero four_ne_zero e0
+  have four : ¬4 * env "e" = 0 := mul_ne_zero (by norm_num) e0
   have d1 := ne1 g1
   have d3 := ne1 g3
   rw [linearRatio_neg, linearRatio_eq, f1]

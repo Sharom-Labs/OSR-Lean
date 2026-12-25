@@ -1,6 +1,7 @@
 module
 
 public import OSR.Rubi.C7.S7_5_1.Stated
+public import OSR.Toolkit.InverseTangentSubstitution
 public import OSR.Toolkit.ReductionScale
 public import OSR.Toolkit.CutResultSeveral
 public import OSR.Toolkit.CutResultLaws
@@ -18,9 +19,11 @@ namespace OSR.Rubi.S7_5_1
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : Interp 𝕜} {P : PowerExt I}
 
+theorem pow_two_eq (L : Laws I P) (z : 𝕜) : P.pow z 2 = z ^ 2 := by simpa using L.pow.pow_int z 2
+
 /-- The arguments of the three logarithms are not 0, and they vary. -/
 theorem rule11_arguments (L : Laws I P) (ic : InvCalc I) (hc : CoshCalc I) (R : ReciprocalRoots I) (C : RootConjugate I) (X : ExpInverse I) {env : String → 𝕜} {t : 𝕜}
-    (hc0 : env "d" ≠ 0 ∧ env "e" ≠ 0 ∧ I.rootDefined ((-1 * env "c" ^ 2 * env "d" ^ 2 + env "e" ^ 2) 2)
+    (hc0 : env "d" ≠ 0 ∧ env "e" ≠ 0 ∧ I.rootDefined (-1 * env "c" ^ 2 * env "d" ^ 2 + env "e" ^ 2) 2)
     (hF : ∀ᶠ v in 𝓝 t, (env "c" * v ≠ 0 ∧ I.fnDefined .arccosh (env "c" * v)⁻¹) ∧ env "d" + env "e" * v ≠ 0) :
     (1 + (env "e" + -1 * I.root (-1 * env "c" ^ 2 * env "d" ^ 2 + env "e" ^ 2) 2) * (env "c" * env "d" * I.exp (I.fn .arccosh (env "c" * t)⁻¹))⁻¹ ≠ 0 ∧
       1 + (env "e" + I.root (-1 * env "c" ^ 2 * env "d" ^ 2 + env "e" ^ 2) 2) * (env "c" * env "d" * I.exp (I.fn .arccosh (env "c" * t)⁻¹))⁻¹ ≠ 0 ∧ 1 + 1 * (I.exp (2 * I.fn .arccosh (env "c" * t)⁻¹))⁻¹ ≠ 0) ∧
@@ -64,6 +67,7 @@ theorem rule11_several (L : Laws I P) (ic : InvCalc I) (hc : CoshCalc I) (R : Re
     SeveralAt I P "x" rule11.integrals rule11.body rule11.result env t := by
   simp only [rule11, forall_eq_or_imp, forall_eq, List.mem_cons, List.not_mem_nil, or_false] at hc0 hF hcut
   read_rule at hc0 hF hcut
+  simp only [L.pow_two_defined, pow_two_eq L, true_and] at hc0
   obtain ⟨c1, c2, c3⟩ := hcut
   obtain ⟨d0, e0, hR⟩ := hc0
   have hN : ∀ᶠ v in 𝓝 t, env "c" * v ≠ 0 ∧ I.fnDefined .arccosh (env "c" * v)⁻¹ := hF.mono fun v hv => by tauto
@@ -112,6 +116,7 @@ theorem rule11_thin (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt
       refine hF.eventually_nhds.mono fun s hs => ?_
       simp only [rule11, List.mem_cons, List.not_mem_nil, or_false] at hc hs he
       read_rule at hc hs
+      simp only [(Laws.complexWith E).pow_two_defined, pow_two_eq (Laws.complexWith E), true_and] at hc
       obtain ⟨-, h1, h2, h3⟩ := rule11_arguments (Laws.complexWith E) (InvCalc.complexWith E) (CoshCalc.complexWith E) (.complex E) (.complex E) (ExpInverse.complexWith E) hc hs
       have h0 := hs.self_of_nhds
       have k0 : ¬env "c" * env "d" = 0 := mul_ne_zero (left_ne_zero_of_mul h0.1.1) hc.1
@@ -129,7 +134,7 @@ theorem rule11_thin (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt
         read_rule
         tauto
     exact ⟨fun v => if hv : ∃ f', HasDerivAt (fun v => val (Interp.complex.withExt E) (PowerExt.complexWith E) (Function.update env "x" v) e) f' v ∧
-      f' ≠ 0 then hv.choose else 0, h.mono fun v hv => ⟨hv.1, by rw [dif_pos hv.2]; exact hv.2.choose_spec⟩⟩
+      f' ≠ 0 then hv.choose else 0, h.mono fun v hv => ⟨hv.1, by beta_reduce; rw [dite_eq_left hv.2]; exact hv.2.choose_spec⟩⟩
   exact cutThin_cons_of_deriv (cutThin_cons_of_deriv (cutThin_cons_of_deriv cutThin_nil
     fun env hc t hF => key env hc t (hF.mono fun v hv => hv.1) _ (by simp [rule11]))
     fun env hc t hF => key env hc t (hF.mono fun v hv => hv.1) _ (by simp [rule11]))
@@ -170,6 +175,7 @@ theorem rule11_real_form_v2fractional_real : CRule.HoldsFX rule11_real_form.head
   replace hF := hF.mono fun v hv => (L.read _ _).2.1 hv
   simp only [rule11_real_form, rule11] at hc0 hF
   read_rule at hc0 hF
+  simp only [L.pow_two_defined, pow_two_eq L, true_and] at hc0
   obtain ⟨⟨c1, c2, c3⟩, -⟩ := rule11_arguments L ic hc R C X hc0 hF
   obtain ⟨d0, e0, hR⟩ := hc0
   have hN : ∀ᶠ v in 𝓝 t, env "c" * v ≠ 0 ∧ (Interp.real.withExt E).fnDefined .arccosh (env "c" * v)⁻¹ := hF.mono fun v hv => by tauto
@@ -206,7 +212,7 @@ theorem rule11_real_form_v2fractional_real : CRule.HoldsFX rule11_real_form.head
 
 /-- The arguments of the three logarithms are not 0, and they vary. -/
 theorem rule13_arguments (L : Laws I P) (ic : InvCalc I) (X : ExpInverse I) {env : String → 𝕜} {t : 𝕜}
-    (hc0 : env "d" ≠ 0 ∧ env "e" ≠ 0 ∧ I.rootDefined ((env "c" ^ 2 * env "d" ^ 2 + env "e" ^ 2) 2)
+    (hc0 : env "d" ≠ 0 ∧ env "e" ≠ 0 ∧ I.rootDefined (env "c" ^ 2 * env "d" ^ 2 + env "e" ^ 2) 2)
     (hF : ∀ᶠ v in 𝓝 t, (env "c" * v ≠ 0 ∧ I.fnDefined .arcsinh (env "c" * v)⁻¹) ∧ env "d" + env "e" * v ≠ 0) :
     (1 + -1 * (env "e" + -1 * I.root (env "c" ^ 2 * env "d" ^ 2 + env "e" ^ 2) 2) * I.exp (I.fn .arcsinh (env "c" * t)⁻¹) * (env "c" * env "d")⁻¹ ≠ 0 ∧
       1 + -1 * (env "e" + I.root (env "c" ^ 2 * env "d" ^ 2 + env "e" ^ 2) 2) * I.exp (I.fn .arcsinh (env "c" * t)⁻¹) * (env "c" * env "d")⁻¹ ≠ 0 ∧ 1 + -1 * I.exp (2 * I.fn .arcsinh (env "c" * t)⁻¹) ≠ 0) ∧
@@ -250,6 +256,7 @@ theorem rule13_several (L : Laws I P) (ic : InvCalc I) (X : ExpInverse I) {S : �
     SeveralAt I P "x" rule13.integrals rule13.body rule13.result env t := by
   simp only [rule13, forall_eq_or_imp, forall_eq, List.mem_cons, List.not_mem_nil, or_false] at hc0 hF hcut
   read_rule at hc0 hF hcut
+  simp only [L.pow_two_defined, pow_two_eq L, true_and] at hc0
   obtain ⟨c1, c2, c3⟩ := hcut
   obtain ⟨d0, e0, hR⟩ := hc0
   have hN : ∀ᶠ v in 𝓝 t, env "c" * v ≠ 0 ∧ I.fnDefined .arcsinh (env "c" * v)⁻¹ := hF.mono fun v hv => by tauto
@@ -297,6 +304,7 @@ theorem rule13_thin (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt
       refine hF.eventually_nhds.mono fun s hs => ?_
       simp only [rule13, List.mem_cons, List.not_mem_nil, or_false] at hc hs he
       read_rule at hc hs
+      simp only [(Laws.complexWith E).pow_two_defined, pow_two_eq (Laws.complexWith E), true_and] at hc
       obtain ⟨-, h1, h2, h3⟩ := rule13_arguments (Laws.complexWith E) (InvCalc.complexWith E) (ExpInverse.complexWith E) hc hs
       have h0 := hs.self_of_nhds
       have k0 : ¬env "c" * env "d" = 0 := mul_ne_zero (left_ne_zero_of_mul h0.1.1) hc.1
@@ -314,7 +322,7 @@ theorem rule13_thin (E : Ext ℂ) : CutThin (Interp.complex.withExt E) (PowerExt
         read_rule
         tauto
     exact ⟨fun v => if hv : ∃ f', HasDerivAt (fun v => val (Interp.complex.withExt E) (PowerExt.complexWith E) (Function.update env "x" v) e) f' v ∧
-      f' ≠ 0 then hv.choose else 0, h.mono fun v hv => ⟨hv.1, by rw [dif_pos hv.2]; exact hv.2.choose_spec⟩⟩
+      f' ≠ 0 then hv.choose else 0, h.mono fun v hv => ⟨hv.1, by beta_reduce; rw [dite_eq_left hv.2]; exact hv.2.choose_spec⟩⟩
   exact cutThin_cons_of_deriv (cutThin_cons_of_deriv (cutThin_cons_of_deriv cutThin_nil
     fun env hc t hF => key env hc t (hF.mono fun v hv => hv.1) _ (by simp [rule13]))
     fun env hc t hF => key env hc t (hF.mono fun v hv => hv.1) _ (by simp [rule13]))
@@ -352,6 +360,7 @@ theorem rule13_real_form_v2fractional_real : CRule.HoldsFX rule13_real_form.head
   replace hF := hF.mono fun v hv => (L.read _ _).2.1 hv
   simp only [rule13_real_form, rule13] at hc0 hF
   read_rule at hc0 hF
+  simp only [L.pow_two_defined, pow_two_eq L, true_and] at hc0
   obtain ⟨⟨c1, c2, c3⟩, -⟩ := rule13_arguments L ic X hc0 hF
   obtain ⟨d0, e0, hR⟩ := hc0
   have hN : ∀ᶠ v in 𝓝 t, env "c" * v ≠ 0 ∧ (Interp.real.withExt E).fnDefined .arcsinh (env "c" * v)⁻¹ := hF.mono fun v hv => by tauto
