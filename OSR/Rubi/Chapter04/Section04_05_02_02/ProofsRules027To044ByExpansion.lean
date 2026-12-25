@@ -9,7 +9,10 @@ import OSR.LinearCombinationOfIntegrals
 import OSR.Rubi.Chapter04.Section04_05.Lemmas
 import OSR.Toolkit.ConstantAngle
 import OSR.Toolkit.General
+import OSR.Toolkit.HalfAngles
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.LocallyConstantBases
+import OSR.Toolkit.LocallyConstantTrigonometric
 import OSR.Toolkit.Trigonometric
 import OSR.Toolkit.WeakerConditions
 
@@ -649,6 +652,89 @@ theorem rubi04_05_02_02Rule032CscTimesSqrtOfLinearInCscOverSqrtOfLinearInCscExpa
   all_goals first | assumption | (field_simp [*]; grobner)
 
 
+
+end
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+private theorem csc_power_three_halves {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {u : 𝕜} (h : P.powDefined u (3 * 2⁻¹)) :
+    I.rootDefined u 2 ∧ u ≠ 0 ∧ I.root u 2 ≠ 0 ∧ P.pow u (3 * 2⁻¹) = u * I.root u 2 := by
+  have u0 := L.pow.ne_zero _ _ h
+  have hr : I.rootDefined u 2 := L.root_of_half u _ 2 h (by norm_num)
+  refine ⟨hr, u0, fun e => u0 (by rw [← L.root_sq u hr, e]; ring), ?_⟩
+  rw [show (3 : 𝕜) * 2⁻¹ = 2⁻¹ + ((1 : ℤ) : 𝕜) by push_cast; norm_num, L.pow.pow_add_int _ _ _ u0, L.pow_half u u0, zpow_one, mul_comm]
+
+/-- RUBI 4.5.2.2 #26, off the branch cut of the new base -/
+def rubi04_05_02_02Rule026CscToThreeHalvesOverProductOfSqrtOfLinearInCscAndLinearInCscRewritingAwayFromBranchCuts : CalculusRule := { rubi04_05_02_02Rule026CscToThreeHalvesOverProductOfSqrtOfLinearInCscAndLinearInCscRewriting with
+  id := "integration.rubi04_05_02_02Rule026CscToThreeHalvesOverProductOfSqrtOfLinearInCscAndLinearInCscRewritingAwayFromBranchCuts"
+  offCutComplex := [(.app2 .add (.var "b") (.app2 .mul (.var "a") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))))]
+  description := "RUBI 4.5.2.2 #26, off the branch cut of the new base" }
+
+/-- The heads `rubi04_05_02_02Rule026CscToThreeHalvesOverProductOfSqrtOfLinearInCscAndLinearInCscRewritingAwayFromBranchCuts` uses, with their registered meanings. -/
+noncomputable def rubi04_05_02_02Rule026CscToThreeHalvesOverProductOfSqrtOfLinearInCscAndLinearInCscRewritingAwayFromBranchCuts.heads : List HeadSemantics := []
+
+private theorem rubi04_05_02_02Rule026CscToThreeHalvesOverProductOfSqrtOfLinearInCscAndLinearInCscRewritingAwayFromBranchCuts_holds_of_laws {F' : Expr} {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
+    (hB : RestrictedIntegrandHasValueAndPowers I P rubi04_05_02_02Rule026CscToThreeHalvesOverProductOfSqrtOfLinearInCscAndLinearInCscRewritingAwayFromBranchCuts.conditions rubi04_05_02_02Rule026CscToThreeHalvesOverProductOfSqrtOfLinearInCscAndLinearInCscRewritingAwayFromBranchCuts.body F'
+      [((.app2 .add (.var "b") (.app2 .mul (.var "a") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))), (.pow (.int 2) (.int (-1))))]) :
+    ReductionHoldsForAllExponents I P "x" rubi04_05_02_02Rule026CscToThreeHalvesOverProductOfSqrtOfLinearInCscAndLinearInCscRewritingAwayFromBranchCuts.conditions F' rubi04_05_02_02Rule026CscToThreeHalvesOverProductOfSqrtOfLinearInCscAndLinearInCscRewritingAwayFromBranchCuts.result rubi04_05_02_02Rule026CscToThreeHalvesOverProductOfSqrtOfLinearInCscAndLinearInCscRewritingAwayFromBranchCuts.integrals := by
+  refine L.rewriting_holds_of_equal_logarithmic_derivatives hB _ (by rfl) (by decide) fun env _ x hN hz => ?_
+  have hF := hN.self_of_nhds
+  simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true] at hz
+  simp only [rubi04_05_02_02Rule026CscToThreeHalvesOverProductOfSqrtOfLinearInCscAndLinearInCscRewritingAwayFromBranchCuts] at hF ⊢
+  slope_values [rubi04_05_02_02Rule026CscToThreeHalvesOverProductOfSqrtOfLinearInCscAndLinearInCscRewriting] at hF hz ⊢
+  generalize env "a" = a, env "b" = b, env "d" = d, env "e" = e, env "f" = f, env "c" = c, env "g" = g at *
+  obtain ⟨⟨hd, hu⟩, ⟨⟨-, hA⟩, -⟩, h0⟩ := hF
+  obtain ⟨hu, u0, R0, eu⟩ := csc_power_three_halves L (hu.resolve_left fun ⟨n, hn, _⟩ => three_half_ne_int n hn)
+  have hz' : I.rootDefined (b + a * I.sin (e + f * x)) 2 := L.root_of_half _ _ 1 hz (by norm_num)
+  have w0 := L.pow.ne_zero _ _ hz
+  have W0 := L.root_ne_zero hz' w0
+  obtain ⟨A0, k0⟩ := mul_ne_zero_iff.1 h0
+  have d0 := left_ne_zero_of_mul u0
+  have s0 := L.fn.csc_ne _ hd
+  have g1 := FunctionHasDerivativeAt.csc L.fn hd rfl
+  have v0 : I.fn .csc (e + f * x) ≠ 0 := by rw [L.fn.csc_eq]; exact inv_ne_zero s0
+  have rA := L.ne_zero_of_root_ne_zero hA A0
+  have n0 : d + c * I.sin (e + f * x) ≠ 0 := by
+    intro h
+    rw [L.fn.csc_eq] at k0
+    exact k0 (by field_simp; linear_combination h)
+  refine ⟨⟨hz', mul_ne_zero W0 n0⟩, ⟨⟨⟨d0, ⟨d0, hd, v0, g1⟩, hu⟩, w0, hz'⟩, ⟨hd, rA, g1⟩, hA⟩, ?_, ?_⟩
+  · rw [L.fn.cot_eq, L.fn.csc_eq]
+    generalize I.sin (e + f * x) = s at *
+    rw [show a + b * s⁻¹ = (b + a * s) * s⁻¹ by field_simp; ring]
+    obtain ⟨W, hW⟩ : ∃ W, W = b + a * s := ⟨_, rfl⟩
+    rw [← hW] at w0 ⊢
+    field_simp
+    rw [hW]
+    ring
+  · rw [eu, L.fn.csc_eq]
+    generalize I.root (g * (I.sin (e + f * x))⁻¹) 2 = R at *
+    generalize I.root (a + b * (I.sin (e + f * x))⁻¹) 2 = Q at *
+    generalize I.root (b + a * I.sin (e + f * x)) 2 = W at *
+    generalize I.sin (e + f * x) = s at *
+    rw [show c + d * s⁻¹ = (d + c * s) * s⁻¹ by field_simp; ring]
+    field_simp
+
+theorem rubi04_05_02_02Rule026CscToThreeHalvesOverProductOfSqrtOfLinearInCscAndLinearInCscRewritingAwayFromBranchCuts_branch_cuts_thin_complex (E : HeadInterpretation ℂ) : BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x"
+    rubi04_05_02_02Rule026CscToThreeHalvesOverProductOfSqrtOfLinearInCscAndLinearInCscRewritingAwayFromBranchCuts.conditions rubi04_05_02_02Rule026CscToThreeHalvesOverProductOfSqrtOfLinearInCscAndLinearInCscRewritingAwayFromBranchCuts.body rubi04_05_02_02Rule026CscToThreeHalvesOverProductOfSqrtOfLinearInCscAndLinearInCscRewritingAwayFromBranchCuts.offCutComplex := by
+  refine branchCutsAreThin_of_varying_bases fun env hc t _ _ e he => ?_
+  simp only [rubi04_05_02_02Rule026CscToThreeHalvesOverProductOfSqrtOfLinearInCscAndLinearInCscRewritingAwayFromBranchCuts] at hc
+  slope_values [rubi04_05_02_02Rule026CscToThreeHalvesOverProductOfSqrtOfLinearInCscAndLinearInCscRewriting] at hc
+  simp only [rubi04_05_02_02Rule026CscToThreeHalvesOverProductOfSqrtOfLinearInCscAndLinearInCscRewritingAwayFromBranchCuts, List.mem_cons, List.not_mem_nil, or_false] at he
+  obtain rfl := he
+  exact ⟨.of_forall fun _ => by slope_values [rubi04_05_02_02Rule026CscToThreeHalvesOverProductOfSqrtOfLinearInCscAndLinearInCscRewritingAwayFromBranchCuts],
+    (((hasNonzeroDerivativeNear_sine (E := E) (t := t) (a := env "e") (b := env "f")
+        (by tauto)).const_mul (c := env "a") (by tauto)).const_add (env "b")).congr
+      fun _ => by slope_values [rubi04_05_02_02Rule026CscToThreeHalvesOverProductOfSqrtOfLinearInCscAndLinearInCscRewritingAwayFromBranchCuts]⟩
+
+
+/-- Instance: `e = π/2 − 1`, `a = d = 2`, `b = c = f = g = 1`, at `x = 1`.
+The new radicand is `3`, and both denominators are nonzero. -/
+theorem rubi04_05_02_02Rule026CscToThreeHalvesOverProductOfSqrtOfLinearInCscAndLinearInCscRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_02_02Rule026CscToThreeHalvesOverProductOfSqrtOfLinearInCscAndLinearInCscRewritingAwayFromBranchCuts.heads rubi04_05_02_02Rule026CscToThreeHalvesOverProductOfSqrtOfLinearInCscAndLinearInCscRewritingAwayFromBranchCuts .complex :=
+  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_05_02_02Rule026CscToThreeHalvesOverProductOfSqrtOfLinearInCscAndLinearInCscRewritingAwayFromBranchCuts.heads]) rubi04_05_02_02Rule026CscToThreeHalvesOverProductOfSqrtOfLinearInCscAndLinearInCscRewritingAwayFromBranchCuts_branch_cuts_thin_complex (.inl rfl)
+    fun E => rubi04_05_02_02Rule026CscToThreeHalvesOverProductOfSqrtOfLinearInCscAndLinearInCscRewritingAwayFromBranchCuts_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_05_02_02Rule026CscToThreeHalvesOverProductOfSqrtOfLinearInCscAndLinearInCscRewritingAwayFromBranchCuts]))
 
 end
 
