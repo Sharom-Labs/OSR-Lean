@@ -1390,3 +1390,102 @@ theorem OSR.Rubi.rubi04_01_01_01Rule006SinClosedForm_holds_real_integer_exponent
   Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi04_01_01_01Rule006SinClosedFormNondegenerate) rfl []
     (by simp [rubi04_01_01_01Rule006SinClosedForm, rubi04_01_01_01Rule006SinClosedFormNondegenerate]) (by simp)
     rubi04_01_01_01Rule006SinClosedFormNondegenerate_holds_real_integer_exponents
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.IntegrationFindings OSR.Rubi.Stated.Common Filter Topology
+
+private theorem hasDerivAt_arctan_sine_sum {𝕜 : Type} [RCLike 𝕜] {sn cs T : 𝕜 → 𝕜} (hs : ∀ z, HasDerivAt sn (cs z) z)
+    (hc : ∀ z, HasDerivAt cs (-sn z) z) (h1 : ∀ z, sn z ^ 2 + cs z ^ 2 = 1) {a b c d s t : 𝕜}
+    (hq : s ^ 2 = a ^ 2 - b ^ 2) (s0 : s ≠ 0) (d0 : d ≠ 0) (A0 : a + s ≠ 0)
+    (D0 : a + s + b * sn (c + d * t) ≠ 0) (B0 : a + b * sn (c + d * t) ≠ 0)
+    (hT : HasDerivAt T (1 + (b * cs (c + d * t) * (a + s + b * sn (c + d * t))⁻¹) ^ 2)⁻¹
+      (b * cs (c + d * t) * (a + s + b * sn (c + d * t))⁻¹)) :
+    HasDerivAt (fun v => v * s⁻¹ + 2 * (d * s)⁻¹ * T (b * cs (c + d * v) * (a + s + b * sn (c + d * v))⁻¹))
+      (a + b * sn (c + d * t))⁻¹ t := by
+  have hl : HasDerivAt (fun v : 𝕜 => c + d * v) d t := (((hasDerivAt_id' t).const_mul d).const_add c).congr_deriv (mul_one d)
+  have hS := (hs (c + d * t)).comp t hl
+  have hC := (hc (c + d * t)).comp t hl
+  have hw := (hC.const_mul b).mul (((hS.const_mul b).const_add (a + s)).fun_inv D0)
+  have hT' := HasDerivAt.comp t (h := fun v => b * cs (c + d * v) * (a + s + b * sn (c + d * v))⁻¹) hT hw
+  refine (((hasDerivAt_id' t).mul_const s⁻¹).add (hT'.const_mul (2 * (d * s)⁻¹))).congr_deriv ?_
+  have h := h1 (c + d * t)
+  simp only [Function.comp_apply]
+  generalize sn (c + d * t) = S at *
+  generalize cs (c + d * t) = C at *
+  have e : 1 + (b * C * (a + s + b * S)⁻¹) ^ 2 = 2 * (a + s) * (a + b * S) * ((a + s + b * S) ^ 2)⁻¹ := by
+    field_simp
+    linear_combination b ^ 2 * h + hq
+  rw [e]
+  have two : (2 : 𝕜) ≠ 0 := two_ne_zero
+  linear_combination (norm := (field_simp; ring)) (-b ^ 2 / (s * (a + s) * (a + b * S))) * h - (1 / (s * (a + s) * (a + b * S))) * hq
+
+/-- Instance: `a = 2`, `b = d = 1`, and `c = 0`, near `x = 0`. -/
+theorem rubi04_01_01_01Rule027OneOverLinearInSinClosedForm_holds_real : rubi04_01_01_01Rule027OneOverLinearInSinClosedForm.HoldsForAllExponents .real := by
+  change AntiderivativeHoldsForAllExponents _ _ "x" rubi04_01_01_01Rule027OneOverLinearInSinClosedForm.conditions rubi04_01_01_01Rule027OneOverLinearInSinClosedForm.body rubi04_01_01_01Rule027OneOverLinearInSinClosedForm.result
+  intro env hcs t _
+  have K := PowerDerivativeLaws.real
+  have L := InterpretationLaws.real
+  simp [rubi04_01_01_01Rule027OneOverLinearInSinClosedForm, DefinedWithPowers, evalWithPowers, evalArgumentsWithPowers, DefinedArgumentsWithPowers, ConditionHoldsWithPowers, K.pow_neg_one, K.pow_two] at hcs ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
+  obtain ⟨hp, ha, b0, d0⟩ := hcs
+  change 0 < a ^ 2 + -b ^ 2 at hp
+  have hr : FieldInterpretation.real.rootDefined (a ^ 2 + -b ^ 2) 2 := (L.root_of_pos _ (show (0 : ℝ) < a ^ 2 + -b ^ 2 by linarith)).1
+  have hsn : 0 ≤ FieldInterpretation.real.root (a ^ 2 + -b ^ 2) 2 := Real.sqrt_nonneg _
+  have hq : FieldInterpretation.real.root (a ^ 2 + -b ^ 2) 2 ^ 2 = a ^ 2 - b ^ 2 := by rw [L.root_sq _ hr]; ring
+  have r0 : a ^ 2 + -b ^ 2 ≠ 0 := fun h => by linarith
+  generalize FieldInterpretation.real.root (a ^ 2 + -b ^ 2) 2 = s at *
+  have s0 : s ≠ 0 := fun h => r0 (by rw [h] at hq; linear_combination -hq)
+  have A0 : a + s ≠ 0 := fun h => b0 (pow_eq_zero_iff two_ne_zero |>.1 (show b ^ 2 = 0 by linear_combination (a - s) * h + hq))
+  have hsAbs : ∀ v, |b * Real.sin (c + d * v)| < |a| := fun v => by
+    have h1 := Real.sin_sq_le_one (c + d * v)
+    exact sq_lt_sq.1 (by nlinarith [mul_nonneg (sq_nonneg b) (sub_nonneg.2 h1)])
+  have hD : ∀ v, a + s + b * Real.sin (c + d * v) ≠ 0 := fun v => by
+    have h2 := hsAbs v
+    change 0 < a at ha
+    rw [abs_of_pos ha, abs_lt] at h2; exact ne_of_gt (by linarith [h2.1])
+  have B0 : a + b * Real.sin (c + d * t) ≠ 0 := fun h => by
+    have habs := hsAbs t
+    rwa [show b * Real.sin (c + d * t) = -a by linarith, abs_neg, lt_self_iff_false] at habs
+  have key := (hasDerivAt_arctan_sine_sum Real.hasDerivAt_sin Real.hasDerivAt_cos Real.sin_sq_add_cos_sq (s := s) (by linear_combination hq) s0 d0 A0 (hD t) B0 ((Real.hasDerivAt_arctan _).congr_deriv (by rw [one_div])))
+  refine ⟨?_, (key.congr_of_eventuallyEq (.of_forall fun v => ?_))⟩
+  · simpa [s0, d0, hD, FieldInterpretation.real] using hr
+  · show _ = _
+    simp only [FieldInterpretation.real]
+    ring
+
+/-- Instance: `a = -2`, `b = d = 1`, and `c = 0`, near `x = 0`. -/
+theorem rubi04_01_01_01Rule028OneOverLinearInSinClosedForm_holds_real : rubi04_01_01_01Rule028OneOverLinearInSinClosedForm.HoldsForAllExponents .real := by
+  change AntiderivativeHoldsForAllExponents _ _ "x" rubi04_01_01_01Rule028OneOverLinearInSinClosedForm.conditions rubi04_01_01_01Rule028OneOverLinearInSinClosedForm.body rubi04_01_01_01Rule028OneOverLinearInSinClosedForm.result
+  intro env hcs t _
+  have K := PowerDerivativeLaws.real
+  have L := InterpretationLaws.real
+  simp [rubi04_01_01_01Rule028OneOverLinearInSinClosedForm, DefinedWithPowers, evalWithPowers, evalArgumentsWithPowers, DefinedArgumentsWithPowers, ConditionHoldsWithPowers, K.pow_neg_one, K.pow_two] at hcs ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
+  obtain ⟨hp, ha, b0, d0⟩ := hcs
+  change 0 < a ^ 2 + -b ^ 2 at hp
+  have hr : FieldInterpretation.real.rootDefined (a ^ 2 + -b ^ 2) 2 := (L.root_of_pos _ (show (0 : ℝ) < a ^ 2 + -b ^ 2 by linarith)).1
+  have hsn : 0 ≤ FieldInterpretation.real.root (a ^ 2 + -b ^ 2) 2 := Real.sqrt_nonneg _
+  have hq : FieldInterpretation.real.root (a ^ 2 + -b ^ 2) 2 ^ 2 = a ^ 2 - b ^ 2 := by rw [L.root_sq _ hr]; ring
+  have r0 : a ^ 2 + -b ^ 2 ≠ 0 := fun h => by linarith
+  generalize FieldInterpretation.real.root (a ^ 2 + -b ^ 2) 2 = s at *
+  have s0 : s ≠ 0 := fun h => r0 (by rw [h] at hq; linear_combination -hq)
+  have A0 : a + -s ≠ 0 := fun h => b0 (pow_eq_zero_iff two_ne_zero |>.1 (show b ^ 2 = 0 by linear_combination (a + s) * h + hq))
+  have hsAbs : ∀ v, |b * Real.sin (c + d * v)| < |a| := fun v => by
+    have h1 := Real.sin_sq_le_one (c + d * v)
+    exact sq_lt_sq.1 (by nlinarith [mul_nonneg (sq_nonneg b) (sub_nonneg.2 h1)])
+  have hD : ∀ v, a + -s + b * Real.sin (c + d * v) ≠ 0 := fun v => by
+    have h2 := hsAbs v
+    change a < 0 at ha
+    rw [abs_of_neg ha, abs_lt] at h2; exact ne_of_lt (by linarith [h2.2])
+  have B0 : a + b * Real.sin (c + d * t) ≠ 0 := fun h => by
+    have habs := hsAbs t
+    rwa [show b * Real.sin (c + d * t) = -a by linarith, abs_neg, lt_self_iff_false] at habs
+  have key := (hasDerivAt_arctan_sine_sum Real.hasDerivAt_sin Real.hasDerivAt_cos Real.sin_sq_add_cos_sq (s := -s) (by linear_combination hq) (neg_ne_zero.2 s0) d0 A0 (hD t) B0 ((Real.hasDerivAt_arctan _).congr_deriv (by rw [one_div])))
+  refine ⟨?_, (key.congr_of_eventuallyEq (.of_forall fun v => ?_))⟩
+  · simpa [s0, d0, hD, FieldInterpretation.real] using hr
+  · show _ = _
+    simp only [FieldInterpretation.real]
+    ring
+
+end OSR.Rubi
