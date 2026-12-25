@@ -110,7 +110,7 @@ structure IsBinomialSumRewriting (r : CalculusRule) : Prop where
   offCutReal : r.offCutReal = [] := by rfl
   offCutComplex : r.offCutComplex = [] := by rfl
 
-theorem holdsForAllExponentsWithShape_of_binomialSum (L : PolynomialLawsNearPoint I P)
+theorem holdsAwayFromExcludedPointsWithPowers_of_binomialSum (L : PolynomialLawsNearPoint I P)
     (hB : I.ext.GivesMeaning Heads.binomialSum.sym binomialSumMeaning) (hr : IsBinomialSumRewriting r) :
     r.HoldsAwayFromExcludedPointsWithPowers I P := by
   have h : ReductionHoldsForAllExponents I P "x" r.conditions r.body (.var "I1")
@@ -131,14 +131,14 @@ theorem holdsForAllExponentsWithHeads_real_of_binomialSum (hr : IsBinomialSumRew
     r.HoldsForAllExponentsWithHeads [Heads.binomialSum] .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, Heads.binomialSum], fun E hE => ?_⟩
   rw [hr.offCutReal]
-  exact holdsForAllExponentsWithShape_of_binomialSum (PolynomialLawsNearPoint.realWithHeads E) (hE Heads.binomialSum (by simp) _ rfl) hr
+  exact holdsAwayFromExcludedPointsWithPowers_of_binomialSum (PolynomialLawsNearPoint.realWithHeads E) (hE Heads.binomialSum (by simp) _ rfl) hr
 
 /-- **A rule that writes powers of sums as `osr1#binomial_sum` holds over ℂ.** -/
 theorem holdsForAllExponentsWithHeads_complex_of_binomialSum (hr : IsBinomialSumRewriting r) :
     r.HoldsForAllExponentsWithHeads [Heads.binomialSum] .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, Heads.binomialSum], fun E hE => ?_⟩
   rw [hr.offCutComplex]
-  exact holdsForAllExponentsWithShape_of_binomialSum (PolynomialLawsNearPoint.complexWithHeads E)
+  exact holdsAwayFromExcludedPointsWithPowers_of_binomialSum (PolynomialLawsNearPoint.complexWithHeads E)
     (hE Heads.binomialSum (by simp) _ rfl) hr
 
 end Rules

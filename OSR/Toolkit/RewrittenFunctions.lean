@@ -341,7 +341,7 @@ structure IsFunctionRewriting (r : CalculusRule) : Prop where
   offCutReal : r.offCutReal = [] := by rfl
   offCutComplex : r.offCutComplex = [] := by rfl
 
-theorem holdsForAllExponentsWithShape_of_function_rewriting {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜}
+theorem holdsAwayFromExcludedPointsWithPowers_of_function_rewriting {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜}
     {P : PowerExtension I} (hP : ∀ (u : 𝕜) (k : ℤ), P.pow u k = u ^ k) (hR : ReadsRewrites I)
     (hr : IsFunctionRewriting r) : r.HoldsAwayFromExcludedPointsWithPowers I P := by
   have h := reductionHoldsForAllExponents_replace_functions (P := P) (σ := rewrittenFunctions r.conditions)
@@ -363,7 +363,7 @@ theorem holdsForAllExponentsWithHeads_real_of_function_rewriting (hr : IsFunctio
     r.HoldsForAllExponentsWithHeads [Heads.rewrites] .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, Heads.rewrites], fun E hE => ?_⟩
   rw [hr.offCutReal]
-  exact holdsForAllExponentsWithShape_of_function_rewriting (fun u k => Real.rpow_intCast u k)
+  exact holdsAwayFromExcludedPointsWithPowers_of_function_rewriting (fun u k => Real.rpow_intCast u k)
     (reads_rewrites_real List.mem_cons_self hE) hr
 
 /-- **A rule that only writes functions differently holds over ℂ.** -/
@@ -371,7 +371,7 @@ theorem holdsForAllExponentsWithHeads_complex_of_function_rewriting (hr : IsFunc
     r.HoldsForAllExponentsWithHeads [Heads.rewrites] .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, Heads.rewrites], fun E hE => ?_⟩
   rw [hr.offCutComplex]
-  exact holdsForAllExponentsWithShape_of_function_rewriting (fun u k => Complex.cpow_intCast u k)
+  exact holdsAwayFromExcludedPointsWithPowers_of_function_rewriting (fun u k => Complex.cpow_intCast u k)
     (reads_rewrites_complex List.mem_cons_self hE) hr
 
 end Rules

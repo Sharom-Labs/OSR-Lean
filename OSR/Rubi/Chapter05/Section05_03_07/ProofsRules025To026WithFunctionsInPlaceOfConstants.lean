@@ -52,7 +52,7 @@ theorem rubi05_03_07Rule025FunctionTimesArctanOfLinearInFunctionAndSqrtFunctionE
         })
 
 /-- The rule for constants, without the conditions that only the constants need. -/
-theorem rubi05_03_07Rule025FunctionTimesArctanOfLinearInFunctionAndSqrtFunctionExpansionFunctionVariablesConstants_holds_complex_integer_exponents (E : HeadInterpretation ℂ) :
+theorem rubi05_03_07Rule025FunctionTimesArctanOfLinearInFunctionAndSqrtFunctionExpansionFunctionVariables_reductionHoldsForAllExponents_complex_for_constants (E : HeadInterpretation ℂ) :
     ReductionHoldsForAllExponents (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x"
         rubi05_03_07Rule025FunctionTimesArctanOfLinearInFunctionAndSqrtFunctionExpansionFunctionVariables.conditions
       (.app2 .mul (.var "u") (.app1 .arctan (.app2 .add (.var "v")
@@ -89,7 +89,7 @@ theorem rubi05_03_07Rule025FunctionTimesArctanOfLinearInFunctionAndSqrtFunctionE
       (.app1 .arctan (.app2 .add (.var "v") (.app2 .mul (.var "s")
       (.app2 .root (.app2 .add (.pow (.var "v") (.int 2)) (.int 1)) (.int 2))))))
     (ints := [("I1", .var "u"), ("I2", .app2 .mul (.var "u") (.app1 .arctan (.var "v")))])
-    (by decide) (by decide) {} fun E => rubi05_03_07Rule025FunctionTimesArctanOfLinearInFunctionAndSqrtFunctionExpansionFunctionVariablesConstants_holds_complex_integer_exponents E
+    (by decide) (by decide) {} fun E => rubi05_03_07Rule025FunctionTimesArctanOfLinearInFunctionAndSqrtFunctionExpansionFunctionVariables_reductionHoldsForAllExponents_complex_for_constants E
 
 /-- The rule for constants, without the conditions that only the constants need. -/
 theorem rubi05_03_07Rule026FunctionTimesArccotOfLinearInFunctionAndSqrtFunctionExpansionFunctionVariables_constants_of_arctanLaws [CharZero 𝕜] (L : ArctanLaws I P) :
@@ -124,7 +124,7 @@ theorem rubi05_03_07Rule026FunctionTimesArccotOfLinearInFunctionAndSqrtFunctionE
         })
 
 /-- The rule for constants, without the conditions that only the constants need. -/
-theorem rubi05_03_07Rule026FunctionTimesArccotOfLinearInFunctionAndSqrtFunctionExpansionFunctionVariablesConstants_holds_complex_integer_exponents (E : HeadInterpretation ℂ) :
+theorem rubi05_03_07Rule026FunctionTimesArccotOfLinearInFunctionAndSqrtFunctionExpansionFunctionVariables_reductionHoldsForAllExponents_complex_for_constants (E : HeadInterpretation ℂ) :
     ReductionHoldsForAllExponents (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x"
         rubi05_03_07Rule026FunctionTimesArccotOfLinearInFunctionAndSqrtFunctionExpansionFunctionVariables.conditions
       (.app2 .mul (.var "u") (.app1 .arctan (.pow (.app2 .add (.var "v")
@@ -163,6 +163,6 @@ theorem rubi05_03_07Rule026FunctionTimesArccotOfLinearInFunctionAndSqrtFunctionE
       (.app1 .arctan (.pow (.app2 .add (.var "v") (.app2 .mul (.var "s")
       (.app2 .root (.app2 .add (.pow (.var "v") (.int 2)) (.int 1)) (.int 2)))) (.int (-1)))))
     (ints := [("I1", .var "u"), ("I2", .app2 .mul (.var "u") (.app1 .arctan (.var "v")))])
-    (by decide) (by decide) {} fun E => rubi05_03_07Rule026FunctionTimesArccotOfLinearInFunctionAndSqrtFunctionExpansionFunctionVariablesConstants_holds_complex_integer_exponents E
+    (by decide) (by decide) {} fun E => rubi05_03_07Rule026FunctionTimesArccotOfLinearInFunctionAndSqrtFunctionExpansionFunctionVariables_reductionHoldsForAllExponents_complex_for_constants E
 
 end OSR.Rubi

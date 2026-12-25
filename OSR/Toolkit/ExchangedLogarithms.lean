@@ -75,7 +75,7 @@ structure IsExchangedLogarithm (r : CalculusRule) (w a b p T S : Expr) : Prop wh
 
 variable {r : CalculusRule}
 
-theorem holdsForAllExponentsWithShape_of_exchanged_logarithm {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜}
+theorem holdsAwayFromExcludedPointsWithPowers_of_exchanged_logarithm {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜}
     {P : PowerExtension I} (hR : ReadsRewrites I) {w a b p T S : Expr}
     (hr : IsExchangedLogarithm r w a b p T S) : r.HoldsAwayFromExcludedPointsWithPowers I P := by
   have h : ReductionHoldsForAllExponents I P "x"
@@ -96,14 +96,14 @@ theorem holdsForAllExponentsWithHeads_real_of_exchanged_logarithm (w a b p T S :
     (hr : IsExchangedLogarithm r w a b p T S) : r.HoldsForAllExponentsWithHeads [Heads.rewrites] .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, Heads.rewrites], fun E hE => ?_⟩
   rw [hr.offCutReal]
-  exact holdsForAllExponentsWithShape_of_exchanged_logarithm (reads_rewrites_real List.mem_cons_self hE) hr
+  exact holdsAwayFromExcludedPointsWithPowers_of_exchanged_logarithm (reads_rewrites_real List.mem_cons_self hE) hr
 
 /-- **A rule that exchanges the term in a logarithm holds over ℂ.** -/
 theorem holdsForAllExponentsWithHeads_complex_of_exchanged_logarithm (w a b p T S : Expr)
     (hr : IsExchangedLogarithm r w a b p T S) : r.HoldsForAllExponentsWithHeads [Heads.rewrites] .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, Heads.rewrites], fun E hE => ?_⟩
   rw [hr.offCutComplex]
-  exact holdsForAllExponentsWithShape_of_exchanged_logarithm (reads_rewrites_complex List.mem_cons_self hE) hr
+  exact holdsAwayFromExcludedPointsWithPowers_of_exchanged_logarithm (reads_rewrites_complex List.mem_cons_self hE) hr
 
 section Real
 

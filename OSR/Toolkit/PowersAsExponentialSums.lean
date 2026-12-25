@@ -131,7 +131,7 @@ structure IsExponentialSumRewriting (terms : UnaryOperation → Expr → Option 
   offCutReal : r.offCutReal = [] := by rfl
   offCutComplex : r.offCutComplex = [] := by rfl
 
-theorem holdsForAllExponentsWithShape_of_exponential_sum {r : CalculusRule} (L : PolynomialLawsNearPoint I P) (hT : ReadsTerms I P terms)
+theorem holdsAwayFromExcludedPointsWithPowers_of_exponential_sum {r : CalculusRule} (L : PolynomialLawsNearPoint I P) (hT : ReadsTerms I P terms)
     (hB : I.ext.GivesMeaning Heads.binomialSum.sym binomialSumMeaning)
     (hr : IsExponentialSumRewriting terms r) : r.HoldsAwayFromExcludedPointsWithPowers I P := by
   have h : ReductionHoldsForAllExponents I P "x" r.conditions r.body (.var "I1")
@@ -219,7 +219,7 @@ theorem holdsForAllExponentsWithHeads_complex_of_trigonometric_exponentials {r :
   refine ⟨by simp [AllHeadsHaveMeaning, Heads.imaginaryUnit, Heads.binomialSum], fun E hE => ?_⟩
   have hi := hE Heads.imaginaryUnit (by simp) _ rfl []
   rw [hr.offCutComplex]
-  exact holdsForAllExponentsWithShape_of_exponential_sum (PolynomialLawsNearPoint.complexWithHeads E)
+  exact holdsAwayFromExcludedPointsWithPowers_of_exponential_sum (PolynomialLawsNearPoint.complexWithHeads E)
     (reads_terms_trigonometric ⟨hi.1, hi.2.2 rfl⟩) (hE Heads.binomialSum (by simp) _ rfl) hr
 
 /-! ### Hyperbolic functions -/
@@ -279,7 +279,7 @@ theorem holdsForAllExponentsWithHeads_real_of_hyperbolic_exponentials {r : Calcu
     r.HoldsForAllExponentsWithHeads [Heads.binomialSum] .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, Heads.binomialSum], fun E hE => ?_⟩
   rw [hr.offCutReal]
-  exact holdsForAllExponentsWithShape_of_exponential_sum (PolynomialLawsNearPoint.realWithHeads E) (reads_terms_hyperbolic_real E)
+  exact holdsAwayFromExcludedPointsWithPowers_of_exponential_sum (PolynomialLawsNearPoint.realWithHeads E) (reads_terms_hyperbolic_real E)
     (hE Heads.binomialSum (by simp) _ rfl) hr
 
 /-- **A rule that writes powers of `sinh` and `cosh` as sums of exponentials holds over ℂ.** -/
@@ -288,7 +288,7 @@ theorem holdsForAllExponentsWithHeads_complex_of_hyperbolic_exponentials {r : Ca
     r.HoldsForAllExponentsWithHeads [Heads.binomialSum] .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, Heads.binomialSum], fun E hE => ?_⟩
   rw [hr.offCutComplex]
-  exact holdsForAllExponentsWithShape_of_exponential_sum (PolynomialLawsNearPoint.complexWithHeads E) (reads_terms_hyperbolic_complex E)
+  exact holdsAwayFromExcludedPointsWithPowers_of_exponential_sum (PolynomialLawsNearPoint.complexWithHeads E) (reads_terms_hyperbolic_complex E)
     (hE Heads.binomialSum (by simp) _ rfl) hr
 
 end OSR.Toolkit

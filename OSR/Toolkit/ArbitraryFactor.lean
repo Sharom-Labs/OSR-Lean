@@ -227,18 +227,18 @@ def IsFunctionTimes (I : FieldInterpretation 𝕜) (P : PowerExtension I) (u x :
     evalWithPowers I P (Function.update env x v) F' =
       I.ext.fn u [v] * evalWithPowers I P (Function.update (Function.update env u 1) x v) F
 
-theorem mem_variableList_of_hasVariableFactor : ∀ {e : Expr}, hasVariableFactor u e = true → u ∈ e.varList
+theorem mem_varList_of_hasVariableFactor : ∀ {e : Expr}, hasVariableFactor u e = true → u ∈ e.varList
   | .var n, h => by
     obtain rfl : n = u := by simpa [hasVariableFactor] using h
     simp [Expr.varList]
-  | .app1 .neg a, h => mem_variableList_of_hasVariableFactor (e := a) h
+  | .app1 .neg a, h => mem_varList_of_hasVariableFactor (e := a) h
   | .app2 .mul a b, h => by
     simp only [hasVariableFactor, Bool.or_eq_true, Bool.and_eq_true] at h
-    exact List.mem_append.2 (h.imp (fun h => mem_variableList_of_hasVariableFactor h.1) fun h =>
-        mem_variableList_of_hasVariableFactor h.2)
+    exact List.mem_append.2 (h.imp (fun h => mem_varList_of_hasVariableFactor h.1) fun h =>
+        mem_varList_of_hasVariableFactor h.2)
   | .app2 .div a b, h => by
     simp only [hasVariableFactor, Bool.and_eq_true] at h
-    exact List.mem_append.2 (.inl (mem_variableList_of_hasVariableFactor h.1))
+    exact List.mem_append.2 (.inl (mem_varList_of_hasVariableFactor h.1))
 
 theorem is_function_times_with_functions {F : Expr} (hux : u ≠ x) (h : hasVariableFactor u F = true)
     (hb : bindersWithoutVariables [u] F = true) : IsFunctionTimes I P u x F
@@ -267,7 +267,7 @@ theorem is_function_times_with_functions {F : Expr} (hux : u ≠ x) (h : hasVari
   refine ⟨?_, hE.trans h₁⟩
   rw [hD, h₂]
   simp only [FunctionsDefined, List.mem_singleton, Function.update_self]
-  exact and_congr_right fun _ => ⟨fun h' => h' u (mem_variableList_of_hasVariableFactor h) rfl, fun h' n _ hn =>
+  exact and_congr_right fun _ => ⟨fun h' => h' u (mem_varList_of_hasVariableFactor h) rfl, fun h' n _ hn =>
       hn ▸ h'⟩
 
 /-- The values of the expressions left out don't depend on `u`. -/
@@ -424,7 +424,7 @@ structure IsFunctionFactorVariant (u : String) (r r' : CalculusRule) : Prop wher
 
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
-theorem holdsForAllExponentsWithShape_of_constant_factor (hr : constantFactorReplaceable u r = true)
+theorem holdsAwayFromExcludedPointsWithPowers_of_constant_factor (hr : constantFactorReplaceable u r = true)
     (hv : IsFunctionFactorVariant u r r')
     {F F' : Expr} (hF : IsFunctionTimes I P u r.x F F')
     (h : { r with body := F }.HoldsAwayFromExcludedPointsWithPowers I P) : { r' with body := F' }.HoldsAwayFromExcludedPointsWithPowers I P := by
@@ -469,7 +469,7 @@ theorem holdsForAllExponentsWithHeads_real_of_constant_factor (hr : constantFact
   have h' := h.2 E hE
   rw [hR] at h'
   rw [hv.offCutReal, hR]
-  exact holdsForAllExponentsWithShape_of_constant_factor hr hv (is_function_times_body hr hv) h'
+  exact holdsAwayFromExcludedPointsWithPowers_of_constant_factor hr hv (is_function_times_body hr hv) h'
 
 /-- **A rule with a constant factor over ℂ gives the rule for every function as the factor.** -/
 theorem holdsForAllExponentsWithHeads_complex_of_constant_factor (hr : constantFactorReplaceable u r = true)
@@ -487,9 +487,9 @@ theorem holdsForAllExponentsWithHeads_complex_of_constant_factor (hr : constantF
   have he := hr'.1.2.2
   rcases hx : r.offCutComplex with _ | ⟨e, es⟩
   · rw [hx] at h'
-    exact holdsForAllExponentsWithShape_of_constant_factor hr hv hF h'
+    exact holdsAwayFromExcludedPointsWithPowers_of_constant_factor hr hv hF h'
   · rw [hx] at h' he
-    refine ⟨?_, holdsForAllExponentsWithShape_of_constant_factor hr hv (hF.cut_away hux he) h'.2⟩
+    refine ⟨?_, holdsAwayFromExcludedPointsWithPowers_of_constant_factor hr hv (hF.cut_away hux he) h'.2⟩
     rw [hv.x, hv.conditions]
     exact cut_thin_of_constant_factor hF hux he hc h'.1
 

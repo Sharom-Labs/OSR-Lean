@@ -230,7 +230,7 @@ structure IsBinomialExpansion (r : CalculusRule) : Prop where
   offCutReal : r.offCutReal = [] := by rfl
   offCutComplex : r.offCutComplex = [] := by rfl
 
-theorem holdsForAllExponentsWithShape_of_binomial_expansion [CharZero 𝕜] (L : PolynomialLawsNearPoint I P)
+theorem holdsAwayFromExcludedPointsWithPowers_of_binomial_expansion [CharZero 𝕜] (L : PolynomialLawsNearPoint I P)
     (hB : I.ext.GivesMeaning binomial.sym binomialMeaning)
     (hS : I.ext.GivesMeaning finiteSum.sym finiteSumMeaning) (hr : IsBinomialExpansion r) :
     r.HoldsAwayFromExcludedPointsWithPowers I P := by
@@ -260,7 +260,7 @@ theorem holdsForAllExponentsWithHeads_real_of_binomial_expansion (hr : IsBinomia
     r.HoldsForAllExponentsWithHeads [binomial, finiteSum] .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, binomial, finiteSum], fun E hE => ?_⟩
   rw [hr.offCutReal]
-  exact holdsForAllExponentsWithShape_of_binomial_expansion (PolynomialLawsNearPoint.realWithHeads E) (hE binomial (by simp) _ rfl)
+  exact holdsAwayFromExcludedPointsWithPowers_of_binomial_expansion (PolynomialLawsNearPoint.realWithHeads E) (hE binomial (by simp) _ rfl)
     (hE finiteSum (by simp) _ rfl) hr
 
 /-- **A rule that multiplies out a power of a sum of two terms holds over ℂ.** -/
@@ -268,7 +268,7 @@ theorem holdsForAllExponentsWithHeads_complex_of_binomial_expansion (hr : IsBino
     r.HoldsForAllExponentsWithHeads [binomial, finiteSum] .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, binomial, finiteSum], fun E hE => ?_⟩
   rw [hr.offCutComplex]
-  exact holdsForAllExponentsWithShape_of_binomial_expansion (PolynomialLawsNearPoint.complexWithHeads E) (hE binomial (by simp) _ rfl)
+  exact holdsAwayFromExcludedPointsWithPowers_of_binomial_expansion (PolynomialLawsNearPoint.complexWithHeads E) (hE binomial (by simp) _ rfl)
     (hE finiteSum (by simp) _ rfl) hr
 
 end Rules

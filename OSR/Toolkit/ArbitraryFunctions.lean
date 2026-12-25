@@ -178,7 +178,7 @@ structure IsFunctionVariant (us : List String) (r r' : CalculusRule) : Prop wher
   offCutReal : r'.offCutReal = r.offCutReal := by rfl
   offCutComplex : r'.offCutComplex = r.offCutComplex := by rfl
 
-theorem holdsForAllExponentsWithShape_of_constant_rule {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜}
+theorem holdsAwayFromExcludedPointsWithPowers_of_constant_rule {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜}
     {P : PowerExtension I} {F : Expr} (hs : r.shape = .antiderivRec) (hx : r.excluded = [])
     (hcs : r.conditions.all (conditionWithoutVariables us) = true)
     (hok : constantsReplaceable us r.x F r.result r.integrals = true)
@@ -198,7 +198,7 @@ theorem holdsForAllExponentsWithHeads_real_of_constant_rule (hr : constantsRepla
   refine ⟨h.1, fun E hE => ?_⟩
   have h' := h.2 E hE
   rw [hR] at h'
-  have key := holdsForAllExponentsWithShape_of_constant_rule (F := r.body) hs hx hcs hok hv h'
+  have key := holdsAwayFromExcludedPointsWithPowers_of_constant_rule (F := r.body) hs hx hcs hok hv h'
   rw [← hv.body] at key
   rw [hv.offCutReal, hR]
   exact key
@@ -214,13 +214,13 @@ theorem holdsForAllExponentsWithHeads_complex_of_constant_rule (hr : constantsRe
   rw [hv.offCutComplex]
   rcases he : r.offCutComplex with _ | ⟨e, es⟩
   · rw [he] at h'
-    have key := holdsForAllExponentsWithShape_of_constant_rule (F := r.body) hs hx hcs hok hv h'
+    have key := holdsAwayFromExcludedPointsWithPowers_of_constant_rule (F := r.body) hs hx hcs hok hv h'
     rwa [← hv.body] at key
   · rw [he] at h' hes hcut
     refine ⟨?_, ?_⟩
     · rw [hv.x, hv.conditions, hv.body]
       exact cut_thin_with_functions hok hcs hes h'.1
-    · have key := holdsForAllExponentsWithShape_of_constant_rule hs hx hcs hcut hv h'.2
+    · have key := holdsAwayFromExcludedPointsWithPowers_of_constant_rule hs hx hcs hcut hv h'.2
       rwa [cut_away_with_functions hes, ← hv.body] at key
 
 /-- `r'` is the rule for the integrand `F` and the new integrals `ints`, with the function `u(x)` in
@@ -234,7 +234,7 @@ structure IsRuleForFunctions (us : List String) (F : Expr) (ints : List (String 
   offCutReal : r'.offCutReal = [] := by rfl
   offCutComplex : r'.offCutComplex = [] := by rfl
 
-theorem holdsForAllExponentsWithShape_of_constants {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜}
+theorem holdsAwayFromExcludedPointsWithPowers_of_constants {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜}
     {P : PowerExtension I} {F : Expr} {ints : List (String × Expr)}
     (hok : constantsReplaceable us r'.x F r'.result ints = true)
     (hcs : r'.conditions.all (conditionWithoutVariables us) = true)
@@ -253,7 +253,7 @@ theorem holdsForAllExponentsWithHeads_real_of_constants {F : Expr} {ints : List 
       r'.conditions F r'.result ints) : r'.HoldsForAllExponentsWithHeads [] .real := by
   refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
   rw [hv.offCutReal]
-  exact holdsForAllExponentsWithShape_of_constants hok hcs hv (h E)
+  exact holdsAwayFromExcludedPointsWithPowers_of_constants hok hcs hv (h E)
 
 /-- **A theorem for constants over ℂ gives the rule for functions of `x` in their place.** -/
 theorem holdsForAllExponentsWithHeads_complex_of_constants {F : Expr} {ints : List (String × Expr)}
@@ -264,7 +264,7 @@ theorem holdsForAllExponentsWithHeads_complex_of_constants {F : Expr} {ints : Li
       r'.conditions F r'.result ints) : r'.HoldsForAllExponentsWithHeads [] .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
   rw [hv.offCutComplex]
-  exact holdsForAllExponentsWithShape_of_constants hok hcs hv (h E)
+  exact holdsAwayFromExcludedPointsWithPowers_of_constants hok hcs hv (h E)
 
 end Rules
 

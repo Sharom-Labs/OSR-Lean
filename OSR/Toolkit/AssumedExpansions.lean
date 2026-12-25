@@ -84,7 +84,7 @@ structure IsAssumedExpansion (r : CalculusRule) : Prop where
 
 variable {r : CalculusRule}
 
-theorem holdsForAllExponentsWithShape_of_assumed_expansion {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜}
+theorem holdsAwayFromExcludedPointsWithPowers_of_assumed_expansion {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜}
     {P : PowerExtension I} (hR : ReadsRewrites I) (hr : IsAssumedExpansion r) : r.HoldsAwayFromExcludedPointsWithPowers I P := by
   have h : ReductionHoldsForAllExponents I P "x" [expansionCondition r.body] r.body (.var "I1")
       [("I1", .expansion)] :=
@@ -98,13 +98,13 @@ theorem holdsForAllExponentsWithHeads_real_of_assumed_expansion (hr : IsAssumedE
     r.HoldsForAllExponentsWithHeads [Heads.rewrites] .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, Heads.rewrites], fun E hE => ?_⟩
   rw [hr.offCutReal]
-  exact holdsForAllExponentsWithShape_of_assumed_expansion (reads_rewrites_real List.mem_cons_self hE) hr
+  exact holdsAwayFromExcludedPointsWithPowers_of_assumed_expansion (reads_rewrites_real List.mem_cons_self hE) hr
 
 /-- **A rule that assumes a right expansion holds over ℂ.** -/
 theorem holdsForAllExponentsWithHeads_complex_of_assumed_expansion (hr : IsAssumedExpansion r) :
     r.HoldsForAllExponentsWithHeads [Heads.rewrites] .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, Heads.rewrites], fun E hE => ?_⟩
   rw [hr.offCutComplex]
-  exact holdsForAllExponentsWithShape_of_assumed_expansion (reads_rewrites_complex List.mem_cons_self hE) hr
+  exact holdsAwayFromExcludedPointsWithPowers_of_assumed_expansion (reads_rewrites_complex List.mem_cons_self hE) hr
 
 end OSR.Toolkit

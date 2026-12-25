@@ -78,7 +78,7 @@ structure IsTwoLinearFactors (r : CalculusRule) : Prop where
   conditions : r.conditions = [.ne .linearFactorsDeterminant (.int 0)] := by rfl
   excluded : r.excluded = [] := by rfl
 
-theorem holdsForAllExponentsWithShape_of_two_linear_factors (K : PowerDerivativeLaws I P) {r : CalculusRule}
+theorem holdsAwayFromExcludedPointsWithPowers_of_two_linear_factors (K : PowerDerivativeLaws I P) {r : CalculusRule}
     (hr : IsTwoLinearFactors r) : r.HoldsAwayFromExcludedPointsWithPowers I P := by
   have h : ReductionHoldsForAllExponents I P "x" [.ne .linearFactorsDeterminant (.int 0)]
       (.app2 .mul .linearPower
@@ -139,12 +139,12 @@ theorem holdsForAllExponentsWithHeads_real_of_two_linear_factors {r : CalculusRu
     (h : r.offCutReal = [] := by rfl) : r.HoldsForAllExponentsWithHeads [] .real := by
   refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
   rw [h]
-  exact holdsForAllExponentsWithShape_of_two_linear_factors (PowerDerivativeLaws.realWithHeads E) hr
+  exact holdsAwayFromExcludedPointsWithPowers_of_two_linear_factors (PowerDerivativeLaws.realWithHeads E) hr
 
 theorem holdsForAllExponentsWithHeads_complex_of_two_linear_factors {r : CalculusRule} (hr : IsTwoLinearFactors r)
     (h : r.offCutComplex = [] := by rfl) : r.HoldsForAllExponentsWithHeads [] .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
   rw [h]
-  exact holdsForAllExponentsWithShape_of_two_linear_factors (PowerDerivativeLaws.complexWithHeads E) hr
+  exact holdsAwayFromExcludedPointsWithPowers_of_two_linear_factors (PowerDerivativeLaws.complexWithHeads E) hr
 
 end OSR.Toolkit

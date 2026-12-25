@@ -341,7 +341,7 @@ theorem not_exists_polynomial_condition {cs : List Condition}
     (h : withoutPolynomialFunctions cs = true) : ¬ ∃ f, polynomialCondition f ∈ cs :=
   fun ⟨f, hf⟩ => Bool.false_ne_true (List.all_eq_true.1 h _ hf)
 
-theorem holdsForAllExponentsWithShape_of_coefficient_expansion [CharZero 𝕜] (L : PolynomialLawsNearPoint I P)
+theorem holdsAwayFromExcludedPointsWithPowers_of_coefficient_expansion [CharZero 𝕜] (L : PolynomialLawsNearPoint I P)
     (hP : (∃ f, polynomialCondition f ∈ r.conditions) → I.ext.GivesMeaning isPolynomial.sym isPolynomialMeaning)
     (hC : I.ext.GivesMeaning polynomialCoefficient.sym polynomialCoefficientMeaning) (hX : I.ext.GivesMeaning polynomialDegree.sym polynomialDegreeMeaning)
     (hS : I.ext.GivesMeaning finiteSum.sym finiteSumMeaning) (hr : IsCoefficientExpansion r) :
@@ -375,7 +375,7 @@ theorem holdsForAllExponentsWithShape_of_coefficient_expansion [CharZero 𝕜] (
   rw [hr.integrals]
   exact h
 
-theorem holdsForAllExponentsWithShape_of_polynomial_division [CharZero 𝕜] (L : PolynomialLawsNearPoint I P)
+theorem holdsAwayFromExcludedPointsWithPowers_of_polynomial_division [CharZero 𝕜] (L : PolynomialLawsNearPoint I P)
     (hP : (∃ f, polynomialCondition f ∈ r.conditions) → I.ext.GivesMeaning isPolynomial.sym isPolynomialMeaning)
     (hQ : I.ext.GivesMeaning polynomialQuotient.sym polynomialQuotientMeaning)
     (hR : I.ext.GivesMeaning polynomialRemainder.sym polynomialRemainderMeaning) (hr : IsPolynomialDivision r) :
@@ -441,7 +441,7 @@ theorem holdsForAllExponentsWithHeads_real_of_coefficient_expansion (hr : IsCoef
     r.HoldsForAllExponentsWithHeads [polynomialCoefficient, polynomialDegree, finiteSum] .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, polynomialCoefficient, polynomialDegree, finiteSum], fun E hE => ?_⟩
   rw [hr.offCutReal]
-  exact holdsForAllExponentsWithShape_of_coefficient_expansion (PolynomialLawsNearPoint.realWithHeads E)
+  exact holdsAwayFromExcludedPointsWithPowers_of_coefficient_expansion (PolynomialLawsNearPoint.realWithHeads E)
     (fun hf => (not_exists_polynomial_condition h hf).elim) (hE polynomialCoefficient (by simp) _ rfl)
     (hE polynomialDegree (by simp) _ rfl) (hE finiteSum (by simp) _ rfl) hr
 
@@ -451,7 +451,7 @@ theorem holdsForAllExponentsWithHeads_complex_of_coefficient_expansion (hr : IsC
     r.HoldsForAllExponentsWithHeads [polynomialCoefficient, polynomialDegree, finiteSum] .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, polynomialCoefficient, polynomialDegree, finiteSum], fun E hE => ?_⟩
   rw [hr.offCutComplex]
-  exact holdsForAllExponentsWithShape_of_coefficient_expansion (PolynomialLawsNearPoint.complexWithHeads E)
+  exact holdsAwayFromExcludedPointsWithPowers_of_coefficient_expansion (PolynomialLawsNearPoint.complexWithHeads E)
     (fun hf => (not_exists_polynomial_condition h hf).elim) (hE polynomialCoefficient (by simp) _ rfl)
     (hE polynomialDegree (by simp) _ rfl) (hE finiteSum (by simp) _ rfl) hr
 
@@ -460,7 +460,7 @@ theorem holdsForAllExponentsWithHeads_real_of_polynomial_function_expansion (hr 
     r.HoldsForAllExponentsWithHeads [isPolynomial, polynomialCoefficient, polynomialDegree, finiteSum] .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, isPolynomial, polynomialCoefficient, polynomialDegree, finiteSum], fun E hE => ?_⟩
   rw [hr.offCutReal]
-  exact holdsForAllExponentsWithShape_of_coefficient_expansion (PolynomialLawsNearPoint.realWithHeads E)
+  exact holdsAwayFromExcludedPointsWithPowers_of_coefficient_expansion (PolynomialLawsNearPoint.realWithHeads E)
     (fun _ => hE isPolynomial (by simp) _ rfl) (hE polynomialCoefficient (by simp) _ rfl)
     (hE polynomialDegree (by simp) _ rfl) (hE finiteSum (by simp) _ rfl) hr
 
@@ -469,7 +469,7 @@ theorem holdsForAllExponentsWithHeads_complex_of_polynomial_function_expansion (
     r.HoldsForAllExponentsWithHeads [isPolynomial, polynomialCoefficient, polynomialDegree, finiteSum] .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, isPolynomial, polynomialCoefficient, polynomialDegree, finiteSum], fun E hE => ?_⟩
   rw [hr.offCutComplex]
-  exact holdsForAllExponentsWithShape_of_coefficient_expansion (PolynomialLawsNearPoint.complexWithHeads E)
+  exact holdsAwayFromExcludedPointsWithPowers_of_coefficient_expansion (PolynomialLawsNearPoint.complexWithHeads E)
     (fun _ => hE isPolynomial (by simp) _ rfl) (hE polynomialCoefficient (by simp) _ rfl)
     (hE polynomialDegree (by simp) _ rfl) (hE finiteSum (by simp) _ rfl) hr
 
@@ -479,7 +479,7 @@ theorem holdsForAllExponentsWithHeads_real_of_polynomial_division (hr : IsPolyno
     r.HoldsForAllExponentsWithHeads [polynomialQuotient, polynomialRemainder] .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, polynomialQuotient, polynomialRemainder], fun E hE => ?_⟩
   rw [hr.offCutReal]
-  exact holdsForAllExponentsWithShape_of_polynomial_division (PolynomialLawsNearPoint.realWithHeads E)
+  exact holdsAwayFromExcludedPointsWithPowers_of_polynomial_division (PolynomialLawsNearPoint.realWithHeads E)
     (fun hf => (not_exists_polynomial_condition h hf).elim)
     (hE polynomialQuotient (by simp) _ rfl) (hE polynomialRemainder (by simp) _ rfl) hr
 
@@ -489,7 +489,7 @@ theorem holdsForAllExponentsWithHeads_complex_of_polynomial_division (hr : IsPol
     r.HoldsForAllExponentsWithHeads [polynomialQuotient, polynomialRemainder] .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, polynomialQuotient, polynomialRemainder], fun E hE => ?_⟩
   rw [hr.offCutComplex]
-  exact holdsForAllExponentsWithShape_of_polynomial_division (PolynomialLawsNearPoint.complexWithHeads E)
+  exact holdsAwayFromExcludedPointsWithPowers_of_polynomial_division (PolynomialLawsNearPoint.complexWithHeads E)
     (fun hf => (not_exists_polynomial_condition h hf).elim)
     (hE polynomialQuotient (by simp) _ rfl) (hE polynomialRemainder (by simp) _ rfl) hr
 

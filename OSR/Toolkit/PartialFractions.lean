@@ -366,7 +366,7 @@ def ReadsNegativePowers (I : FieldInterpretation 𝕜) (P : PowerExtension I) (c
           (evalWithPowers I P (Function.update env "x" t) A ^ (M + 1))⁻¹ *
             (evalWithPowers I P (Function.update env "x" t) B ^ (N + 1))⁻¹
 
-theorem holdsForAllExponentsWithShape_of_partial_fractions [CharZero 𝕜] {e : Expr} (L : PolynomialLawsNearPoint I P)
+theorem holdsAwayFromExcludedPointsWithPowers_of_partial_fractions [CharZero 𝕜] {e : Expr} (L : PolynomialLawsNearPoint I P)
     (hB : I.ext.GivesMeaning binomial.sym binomialMeaning)
     (hS : I.ext.GivesMeaning finiteSum.sym finiteSumMeaning) (hr : IsPartialFractions r e A B u v D p q)
     (he : ReadsNegativePowers I P r.conditions e A B p q) (hD : IsDeterminant I P A B u v D) :
@@ -403,7 +403,7 @@ theorem holdsForAllExponentsWithHeads_real_of_partial_fractions {e : Expr} (hr :
     r.HoldsForAllExponentsWithHeads [binomial, finiteSum] .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, binomial, finiteSum], fun E hE => ?_⟩
   rw [hr.offCutReal]
-  exact holdsForAllExponentsWithShape_of_partial_fractions (PolynomialLawsNearPoint.realWithHeads E) (hE binomial (by simp) _ rfl)
+  exact holdsAwayFromExcludedPointsWithPowers_of_partial_fractions (PolynomialLawsNearPoint.realWithHeads E) (hE binomial (by simp) _ rfl)
     (hE finiteSum (by simp) _ rfl) hr (he E) (hD E)
 
 theorem holdsForAllExponentsWithHeads_complex_of_partial_fractions {e : Expr} (hr : IsPartialFractions r e A B u v D p q)
@@ -413,7 +413,7 @@ theorem holdsForAllExponentsWithHeads_complex_of_partial_fractions {e : Expr} (h
       A B u v D) : r.HoldsForAllExponentsWithHeads [binomial, finiteSum] .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, binomial, finiteSum], fun E hE => ?_⟩
   rw [hr.offCutComplex]
-  exact holdsForAllExponentsWithShape_of_partial_fractions (PolynomialLawsNearPoint.complexWithHeads E) (hE binomial (by simp) _ rfl)
+  exact holdsAwayFromExcludedPointsWithPowers_of_partial_fractions (PolynomialLawsNearPoint.complexWithHeads E) (hE binomial (by simp) _ rfl)
     (hE finiteSum (by simp) _ rfl) hr (he E) (hD E)
 
 /-! ### `(a + b x)^p (c + d x)^q` -/
