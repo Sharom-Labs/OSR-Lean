@@ -31,6 +31,13 @@ def noDoc.heads : List HeadSem := []
 def emptyDoc : CRule := { OSRTest.CoreV2.r91n12Wrong with id := "test.empty_doc", independent := ["a", "u"] }
 def emptyDoc.heads : List HeadSem := []
 
+/-- Uses the symbol of a head with a meaning that is not the one of `OSR/Heads`. -/
+def ownHead : CRule := { OSRTest.CoreV2.r91n12 with
+  id := "test.own_head", independent := ["a", "u"]
+  conditions := [.pred ⟨"rubi1", "PolyQ"⟩ "x" (OSR.Expr.args [.var "x"]) .nil] }
+def ownPolyQ : HeadSem := { sym := ⟨"rubi1", "PolyQ"⟩ }
+def ownHead.heads : List HeadSem := [ownPolyQ]
+
 /-- Not v1 (a function metavariable), with a v1 `Holds` theorem `vacuous_real`. -/
 def vacuous : CRule := { OSRTest.CoreV2.r91n12 with id := "test.vacuous", independent := ["a", "u"] }
 

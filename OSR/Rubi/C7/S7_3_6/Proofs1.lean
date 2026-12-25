@@ -359,8 +359,6 @@ theorem rule8_linear [CharZero 𝕜] (L : FunLaws I P) :
   rw [show -1 * a * x = -(a * x) by ring, h3]
   exact ⟨⟨⟨h1, d1⟩, d2, d3⟩, by ring⟩
 
-theorem rule8_fractional_real : rule8.HoldsF .real := rule8_linear FunLaws.real
-
 theorem rule8_fractional_complex : rule8.HoldsF .complex := rule8_linear FunLaws.complex
 
 theorem rule19_exponent_linear [CharZero 𝕜] (L : FunLaws I P) :
@@ -392,8 +390,6 @@ theorem rule19_exponent_linear [CharZero 𝕜] (L : FunLaws I P) :
   rw [zpow_neg, h6, mul_zpow, mul_zpow, mul_zpow, inv_zpow, zpow_add₀ h3, zpow_one]
   field_simp
 
-theorem rule19_exponent_fractional_real : rule19_exponent.HoldsF .real := rule19_exponent_linear FunLaws.real
-
 theorem rule19_exponent_fractional_complex : rule19_exponent.HoldsF .complex := rule19_exponent_linear FunLaws.complex
 
 theorem rule20_exponent_linear [CharZero 𝕜] (L : FunLaws I P) :
@@ -424,8 +420,6 @@ theorem rule20_exponent_linear [CharZero 𝕜] (L : FunLaws I P) :
   refine ⟨⟨p1.1, p3.1, zpow_ne_zero _ h4⟩, ⟨p2.1, h7⟩, ?_⟩
   rw [h6, mul_zpow, mul_zpow, mul_zpow, inv_zpow, zpow_add₀ h4, zpow_one]
   field_simp
-
-theorem rule20_exponent_fractional_real : rule20_exponent.HoldsF .real := rule20_exponent_linear FunLaws.real
 
 theorem rule20_exponent_fractional_complex : rule20_exponent.HoldsF .complex := rule20_exponent_linear FunLaws.complex
 

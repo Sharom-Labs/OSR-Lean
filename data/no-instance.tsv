@@ -166,7 +166,6 @@ integration.rubi_5_3_7_r62	real	The conditions say (c - d)^2 = -1 (written with 
 integration.rubi_6_7_7_r23	real	The conditions say f^2 + g^2 = 0 and g is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi_6_7_7_r26	real	The conditions say f^2 + g^2 = 0 and g is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi_6_7_7_r29	real	The conditions say f^2 + g^2 = 0 and g is not 0, and a sum of real squares that vanishes has only zero terms.
-integration.rubi_6_7_7_r32	real	The conditions say f^2 + g^2 = 0, so f = g = 0, and the integrand divides by f + g*sinh(d + e*x), which is then 0.
 integration.source_6_7_9_r3	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and the integrand divides by an expression that is a multiple of a and b, which is then 0.
 integration.rubi_6_7_9_r7	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and the integrand divides by an expression that is a multiple of a and b, which is then 0.
 integration.rubi_6_7_9_r15	real	The conditions say a^2 + b^2 = 0, so a = b = 0, and the integrand divides by an expression that is a multiple of a and b, which is then 0.
@@ -188,6 +187,8 @@ integration.rubi_7_3_1_r146	real	The integrand contains arctanh(c*x), which need
 integration.rubi_7_3_1_r147	real	The integrand contains arctanh(c*x), which needs c^2*x^2 < 1, and arctanh(1/(c*x)), which needs c^2*x^2 > 1.
 integration.rubi_7_3_1_r38	real	The integrand has a square root in a denominator, so it needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arctanh(1/(c*x)) needs c^2*x^2 > 1, and the conditions say d > 0.
 integration.rubi_7_3_1_r104	real	The integrand has a square root in a denominator, so it needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arctanh(1/(c*x)) needs c^2*x^2 > 1, and the conditions say d > 0.
+integration.rubi_7_3_1_r42	real	The integrand has a square root in a denominator, so it needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arctanh(1/(c*x)) needs c^2*x^2 > 1, and the conditions say d > 0.
+integration.rubi_7_3_1_r108	real	The integrand has a square root in a denominator, so it needs d + e*x^2 > 0. With e = -c^2*d this is d*(1 - c^2*x^2); arctanh(1/(c*x)) needs c^2*x^2 > 1, and the conditions say d > 0.
 integration.rubi_4_7_5_r11	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi_8_1_r56	real	The conditions say d^2 = -b^4 and d is not 0, so d^2 would be positive and not positive.
 integration.rubi_8_1_r57	real	The conditions say d^2 = -b^4 and d is not 0, so d^2 would be positive and not positive.

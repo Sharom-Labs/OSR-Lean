@@ -334,7 +334,6 @@ theorem rubi677r33_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     "f" = f, env "g" = g, env "h" = h, env "i" = i at *
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨⟨hb1, hb2⟩, hb3, hb4⟩ := hF
-  obtain ⟨he1, he2, he3⟩ := hcs
   have hb10 := K.ne_zero _ _ hb1.self_of_nhds
   have hb40 := K.ne_of_closed_neg_one hb4.self_of_nhds
   refine ⟨by tauto, fun Φ h1 h2 => ?_⟩
@@ -486,7 +485,6 @@ theorem rubi677r32_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
     "f" = f, env "g" = g, env "h" = h, env "i" = i at *
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨⟨hba, hbb⟩, hbc, hbd⟩ := hF
-  obtain ⟨he1, he2, he3⟩ := hcs
   have hba0 := K.ne_zero _ _ hba.self_of_nhds
   have hbd0 := K.ne_of_closed_neg_one hbd.self_of_nhds
   refine ⟨by tauto, fun Φ h1 h2 => ?_⟩
@@ -500,6 +498,9 @@ theorem rubi677r32_holdsF (I : Interp 𝕜) (P : PowerExt I) (K : PowerCalc I P)
   field_simp
   subst hz4
   grind
+
+theorem rule34_fractional_real : rule34.HoldsF .real :=
+  rubi677r32_holdsF Interp.real PowerExt.real PowerCalc.real FunCalc.real
 
 theorem rule34_fractional_complex : rule34.HoldsF .complex :=
   rubi677r32_holdsF Interp.complex PowerExt.complex PowerCalc.complex FunCalc.complex

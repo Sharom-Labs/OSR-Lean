@@ -22,6 +22,7 @@ import scratch  # noqa: E402
 import state_rubi_rules  # noqa: E402
 import statement_content  # noqa: E402
 import status_inventory  # noqa: E402
+import verify_changed  # noqa: E402
 import work_lists  # noqa: E402
 
 D = dt.date
@@ -591,6 +592,31 @@ class ConditionRanges(unittest.TestCase):
         for t in ("LeQ[-2, n, 2]", "EqQ[a, b, c]", "GtQ[a]"):
             with self.assertRaisesRegex(ValueError, "a comparison has two"):
                 state_rubi_rules.two_sides(parse(t))
+
+
+class Forbidden(unittest.TestCase):
+    def found(self, text: str) -> list[int]:
+        code = verify_changed.without_comments(text).split("\n")
+        self.assertEqual(len(code), text.count("\n") + 1)
+        return [n for n, line in enumerate(code, 1) if verify_changed.FORBIDDEN.search(line)]
+
+    def test_comments_do_not_count(self):
+        self.assertEqual(self.found("/-- a sorry\n/- nested axiom -/ sorry\n-/\ntheorem a : x := by simp -- sorry\n"), [])
+        self.assertEqual(self.found("/- one -/ sorry\n"), [1])
+
+    def test_strings_do_not_start_a_comment(self):
+        self.assertEqual(self.found('def a := "/-"\naxiom b : x\n'), [2])
+        self.assertEqual(self.found('def a := "--" ; sorry\n'), [1])
+        self.assertEqual(self.found("def a := '\"'\naxiom b : x -- \"\n"), [2])
+        self.assertEqual(self.found('def a := r#"/- " "#\naxiom b : x\n'), [2])
+
+    def test_names_with_a_prime(self):
+        self.assertEqual(self.found("theorem a' (h' : x) : x := by\n  sorry\n"), [2])
+
+    def test_what_a_proof_must_not_use(self):
+        for t in ("@[simp] @[grind] axiom a : x", "set_option debug.skipKernelTC true in", "addDeclCore d",
+                  "@[implemented_by f] def g := 1", "  native_decide"):
+            self.assertEqual(self.found(t), [1], t)
 
 
 if __name__ == "__main__":
