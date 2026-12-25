@@ -95,7 +95,7 @@ test-export *options:
 # Validate the generated JSON against the interchange schema (jsonschema-rs,
 # through uv: scripts/validate.py declares its dependency inline).
 validate out="generated":
-	uv run -q --script scripts/validate.py schemas/ruleset.schema.json {{out}}/trigonometry.osr.json {{out}}/algebra.osr.json {{out}}/logic.osr.json {{out}}/calculus.osr.json {{out}}/integration.osr.json
+	uv run -q --script scripts/validate.py schemas/ruleset.schema.json {{out}}/trigonometry.osr.json {{out}}/algebra.osr.json {{out}}/logic.osr.json {{out}}/calculus.osr.json {{out}}/integration.osr.json {{out}}/integration.fractional_powers.json
 
 # Write docs/shared-lemmas.md, the list of shared lemma files, from the comments at their tops.
 lemma-index *options:

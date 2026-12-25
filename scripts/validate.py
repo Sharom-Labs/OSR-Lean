@@ -12,6 +12,10 @@ reader must reject the file.
 And that the number of upper parameters in front of the arguments of `rubi1#HypergeometricPFQ` is a
 literal that fits them (OSR/Heads/HypergeometricPFQ.lean).
 
+A file `*.fractional_powers.json` has records for the rules of another file.  It is checked against
+`fractional_powers.schema.json`, next to SCHEMA; its records must name rules of that other file, one
+record for each domain and kind of statement, and its build and its metrics must be right.
+
 Sections that were valid before are not checked again: the export writes next to `integration.osr.json` where each
 section's rules are in it (`integration.sections.tsv`), and `.lake/export-parts/validated.json` has the hash of the text
 of every section that passed, for this schema and this script (see `sections_ok`).  This only ever saves
@@ -29,6 +33,7 @@ import os
 import re
 import sys
 import time
+from collections import Counter
 from importlib.metadata import version
 from pathlib import Path
 
@@ -99,6 +104,62 @@ def bad_operators(doc: dict) -> list[str]:
                     bad.add(rule["id"])
                 stack.extend(x.values())
     return sorted(bad)
+
+
+def bad_records(doc: dict, rules_doc: dict) -> list[str]:
+    """What is wrong with a file of records for the rules of `rules_doc`, both valid for their schemas."""
+    legacy = {r["id"]: r.get("legacy_id") for r in rules_doc["rules"]}
+    bad, ids = [], [r["id"] for r in doc["records"]]
+    if doc["ruleset"] != rules_doc["ruleset"]:
+        bad.append(f"the rules are those of {rules_doc['ruleset']}, not of {doc['ruleset']}")
+    if doc["build"]["source_digest"] != rules_doc["build"]["source_digest"]:
+        bad.append("the rules are from another build")
+    bad += [f"{i}: two records" for i, n in Counter(ids).items() if n > 1]
+    count = {d: Counter() for d in ("real", "complex")}
+    for r in doc["records"]:
+        if r["id"] not in legacy:
+            bad.append(f"{r['id']}: not a rule of {doc['rules_file']}")
+        elif r["legacy_id"] != legacy[r["id"]]:
+            bad.append(f"{r['id']}: another legacy_id than in {doc['rules_file']}")
+        for (domain, kind), n in Counter((v["domain"], v.get("semantics")) for v in r["verification"]).items():
+            if n > 1:
+                bad.append(f"{r['id']}: {n} statements of one kind over {domain}")
+        for d in {v["domain"] for v in r["verification"]}:
+            if len({v["status"] for v in r["verification"] if v["domain"] == d}) > 1:
+                bad.append(f"{r['id']}: proved and refuted over {d}")
+        if any(v["source_digest"] != doc["build"]["source_digest"] for v in r["verification"]):
+            bad.append(f"{r['id']}: a statement from another build")
+        # a rule with two proofs over one domain counts once
+        for d, what in {(v["domain"], v["status"]) for v in r["verification"]} | {
+                (v["domain"], "certified") for v in r["verification"] if v["certified"]}:
+            count[d][what] += 1
+    metrics = {"records": len(ids)} | {
+        d: {k: c[k] for k in ("proved", "counterexample", "certified")} for d, c in count.items()}
+    if doc["metrics"] != metrics:
+        bad.append(f"the metrics are {doc['metrics']}, but the records have {metrics}")
+    return bad
+
+
+def check_records(path: Path, schema_path: Path) -> bool:
+    """Check a file of records, and print the result."""
+    start = time.monotonic()
+    own = json.loads(schema_path.with_name("fractional_powers.schema.json").read_text(encoding="utf-8"))
+    rules_schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    registry = jsonschema_rs.Registry([(rules_schema["$id"], rules_schema)])
+    validator = jsonschema_rs.validator_for(own, registry=registry, validate_formats=True)
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+        bad = [f"at {'/'.join(map(str, e.instance_path)) or '(root)'}: {e.message}" for e in validator.iter_errors(doc)]
+        if not bad:
+            bad = bad_records(doc, json.loads(path.with_name(doc["rules_file"]).read_text(encoding="utf-8")))
+    except (OSError, ValueError, KeyError) as e:
+        bad = [f"cannot read it: {e!r}"]
+    for text in bad[:5]:
+        print(f"{path}: {text}")
+    if len(bad) > 5:
+        print(f"{path}: ... and {len(bad) - 5} more errors")
+    print(f"{path}: {'INVALID' if bad else 'ok'} ({time.monotonic() - start:.2f} s)")
+    return not bad
 
 
 VALIDATED = Path(os.environ.get("OSR_EXPORT_STORE")
@@ -180,6 +241,9 @@ def main(argv: list[str]) -> int:
     validator = jsonschema_rs.validator_for(json.loads(schema), validate_formats=True)
     bad = 0
     for path in files:
+        if path.endswith(".fractional_powers.json"):
+            bad += not check_records(Path(path), Path(schema_path))
+            continue
         start = time.monotonic()
         try:
             known = None if full else sections_ok(Path(path), schema, validator)

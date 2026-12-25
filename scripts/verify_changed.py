@@ -201,6 +201,7 @@ def main(argv: list[str]) -> int:
 
     step("validate")
     paths = [f"{out}/{name}.osr.json" for name in SCHEMA_FILES]
+    paths.append(f"{out}/integration.fractional_powers.json")
     if run(["uv", "run", "-q", "--script", "scripts/validate.py", "schemas/ruleset.schema.json",
             *paths]).returncode:
         print("FAILED: validate")
