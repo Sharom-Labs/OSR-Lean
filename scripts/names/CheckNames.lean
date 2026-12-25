@@ -115,4 +115,6 @@ def check (modules : List Name) : MetaM Unit := do
 
 end OSR.CheckNames
 
+-- Match the project setting: `lake lean` does not inherit the library options.
+set_option maxRecDepth 2000 in
 run_meta OSR.CheckNames.check [{modules}]

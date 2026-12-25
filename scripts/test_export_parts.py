@@ -82,6 +82,9 @@ def set_up(whole: bool) -> None:
     # The modules: what the sections and the exporter import.
     todo = [aggregate.module_name(p) for d in ("OSRExport", "OSRText") for p in sorted(Path(ROOT / d).glob("*.lean"))]
     todo += aggregate.osr_modules() if whole else [r[i] for r in rows for i in (2, 3)]
+    # A subset of rules still exports the full registry, including heads those rules do not use.
+    if not whole:
+        todo += sorted(aggregate.module_name(p) for p in (ROOT / "OSR/Heads").rglob("*.lean"))
     modules: set[str] = set()
     while todo:
         m = todo.pop()
