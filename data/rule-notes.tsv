@@ -6485,7 +6485,7 @@ integration.rubi_7_3_1_r61	=13	=593	complex: proved with the principal inverse h
 integration.rubi_7_3_1_r158	=13	=594	complex: proved with the principal inverse hyperbolic tangent off its branch cuts wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Rubi.S7_3_4.rule150_listRule158Section7_3_1_complex).
 integration.rubi_7_3_1_r152	=13	=595	complex: proved with the principal inverse hyperbolic tangent off its branch cuts wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Rubi.S7_3_4.rule144_listRule152Section7_3_1_complex).
 integration.rubi_5_3_4_r107	=13	=596
-integration.rubi_6_7_7_r33	=13	conditions: RUBI's EqQ[Add[Power[f, 2], Multiply[-1, Power[g, 2]]], 0]; EqQ[Add[Power[h, 2], Power[i, 2]], 0]; EqQ[Add[Multiply[g, h], Multiply[f, i]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=344
+integration.rubi_6_7_7_r33	=13	=344	range: the statement has no condition in place of RUBI's tests (EqQ[Add[Power[f, 2], Multiply[-1, Power[g, 2]]], 0]; EqQ[Add[Power[h, 2], Power[i, 2]], 0]; EqQ[Add[Multiply[g, h], Multiply[f, i]], 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The formula only splits the numerator: h + i u = 2 i u + (h - i u). With RUBI's tests the integrand is 0 or has no value.	=4780	=4781
 integration.rubi_4_1_12_r51	=71	=13	=315	=18	=3382
 integration.rubi_4_3_11_r12	=13	=67	=3325
 integration.rubi_4_3_12_r4	=318	=319	=3360
@@ -9057,7 +9057,7 @@ integration.release4173_4_3_2_1_r26	=1524	=1523
 integration.release4173_4_3_2_1_r27	=1524	=1523
 integration.release4173_4_3_2_1_r28	=1524	=1523
 integration.release4173_4_3_2_1_r29	=1523
-integration.release4173_4_3_2_1_r30	=1525	=1523	complex: proved with the order conditions read between real values wherever the source integrand is defined on a neighbourhood (Lean theorem OSR.Rubi.S4_3_2_1.rule30_complex).
+integration.release4173_4_3_2_1_r30	=1525	=1523
 integration.release4173_4_3_2_1_r31	=1525	=1523
 integration.release4173_4_3_2_1_r33	=1523
 integration.release4173_4_3_2_1_r34	=1524	=1523
@@ -12137,7 +12137,7 @@ integration.rubi_6_7_7_r26	=2397	=2398	=4844	=13	=340	range: the statement has E
 integration.rubi_6_7_7_r27	=1650	=13	=1666	=340	=4844	range: the statement has EqQ[Add[f, Multiply[-1, g]], 0], NeQ[c, 0], NeQ[b, 0], NeQ[f, 0], NeQ[e, 0], and NeQ[F, 1] in place of RUBI's tests (EqQ[Add[f, Multiply[-1, g]], 0]; Not[IntegerQ[n]]) and of the nonzero parameters of its pattern. RUBI's other tests only choose between rules.	=4495
 integration.rubi_6_7_7_r28	=2397	=2398	=4844	=13	=340	real: not proved for this formula; Sinh[d/2 + e x/2]^(2 n) has no real value where the hyperbolic sine is negative and 2 n is not an integer, and the integrand can have a value there. See the variant integration.rubi_6_7_7_r28_both_signs, which holds wherever the integrand has a value.	range: the statement has EqQ[Add[f, g], 0] and NeQ[e, 0] in place of RUBI's tests (EqQ[Add[f, g], 0]; Not[IntegerQ[n]]) and of the nonzero parameters of its pattern. RUBI's test Not[IntegerQ[n]] only chooses between rules. Over C the branch cut of the new base is left out, and with e = 0 that base is a constant that can lie on the cut.
 integration.rubi_6_7_7_r29	=1650	=13	=343	range: the statement has EqQ[Add[Power[f, 2], Power[g, 2]], 0], NeQ[g, 0], IntegerQ[m], and EqQ[Add[m, n], 0] in place of RUBI's tests (EqQ[Add[Power[f, 2], Power[g, 2]], 0]; IntegersQ[m, n]; EqQ[Add[m, n], 0]) and of the nonzero parameters of its pattern. The formula takes a constant out of a power, which needs an integer m; it needs nothing else. The result divides by 4 g.
-integration.rubi_6_7_7_r32	=1650	=13	conditions: RUBI's EqQ[Add[Power[f, 2], Power[g, 2]], 0]; EqQ[Add[Power[h, 2], Multiply[-1, Power[i, 2]]], 0]; EqQ[Add[Multiply[g, h], Multiply[-1, f, i]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=344
+integration.rubi_6_7_7_r32	=1650	=13	=344	range: the statement has no condition in place of RUBI's tests (EqQ[Add[Power[f, 2], Power[g, 2]], 0]; EqQ[Add[Power[h, 2], Multiply[-1, Power[i, 2]]], 0]; EqQ[Add[Multiply[g, h], Multiply[-1, f, i]], 0]) and of the nonzero parameters of its pattern. RUBI's tests only choose between rules. The formula only splits the numerator: h + i u = 2 i u + (h - i u). With RUBI's tests the integrand is 0 or has no value.	=4780	=4781
 integration.rubi_6_7_7_r35	=1650	=13	=2140	=1668	=2141	=3864	=3154
 integration.rubi_6_7_7_r36	=1650	=13	=2140	=1668	=2141	=3864	=3154
 integration.rubi_6_7_8_r1	=2397	=2398	=4593	=13	=1960	=4953

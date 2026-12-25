@@ -558,8 +558,6 @@ theorem rule30_linear [CharZero 𝕜] (L : FunLaws I P) :
   rw [zpow_neg, h6, mul_zpow, mul_zpow, mul_zpow, inv_zpow, zpow_add₀ h3, zpow_one]
   field_simp
 
-theorem rule30_fractional_real : rule30.HoldsF .real := rule30_linear FunLaws.real
-
 theorem rule30_fractional_complex : rule30.HoldsF .complex := rule30_linear FunLaws.complex
 
 theorem rule31_linear [CharZero 𝕜] (L : FunLaws I P) :
@@ -589,8 +587,6 @@ theorem rule31_linear [CharZero 𝕜] (L : FunLaws I P) :
   refine ⟨⟨⟨h0, p1.1⟩, p3.1, zpow_ne_zero _ h4⟩, ⟨p2.1, h7⟩, ?_⟩
   rw [h6, mul_zpow, mul_zpow, mul_zpow, inv_zpow, zpow_add₀ h4, zpow_one]
   field_simp
-
-theorem rule31_fractional_real : rule31.HoldsF .real := rule31_linear FunLaws.real
 
 theorem rule31_fractional_complex : rule31.HoldsF .complex := rule31_linear FunLaws.complex
 

@@ -95,7 +95,12 @@ test-export *options:
 # Validate the generated JSON against the interchange schema (jsonschema-rs,
 # through uv: scripts/validate.py declares its dependency inline).
 validate out="generated":
-	uv run -q --script scripts/validate.py schemas/ruleset.schema.json {{out}}/trigonometry.osr.json {{out}}/algebra.osr.json {{out}}/logic.osr.json {{out}}/calculus.osr.json {{out}}/integration.osr.json
+	uv run -q --script scripts/validate.py schemas/ruleset.schema.json {{out}}/trigonometry.osr.json {{out}}/algebra.osr.json {{out}}/logic.osr.json {{out}}/calculus.osr.json {{out}}/integration.osr.json {{out}}/integration.fractional_powers.json
+
+# Look for an instance of every proved rule: parameters and a point where its conditions hold and its
+# integrand has a value that is not 0.  Only rules that changed are searched; --full searches all.
+check-instances *options:
+	python3 scripts/check_instances.py {{options}}
 
 # Write docs/shared-lemmas.md, the list of shared lemma files, from the comments at their tops.
 lemma-index *options:
@@ -109,4 +114,4 @@ status export="generated" commit=`git rev-parse --short HEAD`:
 	python3 scripts/lemma_index.py
 
 # Everything CI runs.
-ci: build test check export determinism validate
+ci: build test check export determinism validate check-instances

@@ -60,8 +60,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import parameters_kept
-from verify_changed import (FORBIDDEN, ROOT, added_lines, changed_files, git, resolve_base, run, step,
-                            strip_comments)
+from verify_changed import ROOT, changed_files, forbidden, git, resolve_base, run, step
 
 LIMIT = 500
 FEW = 10  # modules that name a changed rule: up to this number they are built
@@ -557,8 +556,7 @@ def main(argv: list[str]) -> int:
         return 0
 
     step("forbidden tokens in added lines")
-    bad = [f"{f}:{n}: {t.strip()}" for f in lean
-           for n, t in strip_comments(added_lines(base, f)) if FORBIDDEN.search(t)]
+    bad = [x for f in lean for x in forbidden(base, f)]
     if bad:
         print("\n".join(bad))
         print("FAILED: forbidden tokens")

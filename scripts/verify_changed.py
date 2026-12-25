@@ -7,8 +7,8 @@ BASE defaults to `sharom/main`; if that ref does not exist, the `main` branch of
 points at Sharom-Labs/OSR-Lean is used.  The change is everything between the merge base of
 BASE and HEAD and the working tree, untracked files included.  Steps, each of which must pass:
 
-1. scan the added lines of changed Lean files for `sorry`, `admit`, `axiom`, `native_decide`,
-   `implemented_by`, `extern` and `unsafe`;
+1. scan the added lines of changed Lean files for what a proof must not use (`FORBIDDEN`), such as `sorry`,
+   `axiom`, and `native_decide`;
 2. write the generated module lists (`scripts/aggregate.py`) and build `OSR`, `OSRTest`, and `OSRExport`
    (the tests run at elaboration); Lake rebuilds only modules whose inputs changed;
 3. only with `--replay`: replay the changed OSR modules with `leanchecker`, `OSR_CHECK_JOBS` at
@@ -19,7 +19,8 @@ BASE and HEAD and the working tree, untracked files included.  Steps, each of wh
 4. export to DIR (default `generated`) with `scripts/export.py`, which audits the
    theorems of every section that changed, or whose imports did, and reuses the other sections' parts
    (scripts/export_parts.py);
-5. validate the export against the interchange schema.
+5. validate the export against the interchange schemas;
+6. look for an instance of every rule that is new or changed (`scripts/check_instances.py`).
 """
 from __future__ import annotations
 
@@ -34,9 +35,11 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# What a proof must not use: a missing proof, an axiom, or something that Lean's kernel does not see
+# (other code for a declaration, a declaration that is added to the environment directly).
 FORBIDDEN = re.compile(
-    r"\bsorry\b|\badmit\b|^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|public|noncomputable)\s+)*axiom\b"
-    r"|\bnative_decide\b|\bimplemented_by\b|\bextern\b|\bunsafe\b")
+    r"\bsorry\b|\badmit\b|\baxiom\b|\bnative_decide\b|\bimplemented_by\b|\bcsimp\b|\bextern\b|\bunsafe\b"
+    r"|\bskipKernelTC\b|\baddDecl\w*|\bmodifyEnv\b|\bsetEnv\b|\bofReduceBool\b|\btrustCompiler\b")
 SCHEMA_FILES = ["trigonometry", "algebra", "logic", "calculus", "integration"]
 # Changing one of these changes the generated module list.
 
@@ -83,23 +86,37 @@ def added_lines(base: str, path: str) -> list[tuple[int, str]]:
     return out
 
 
-def strip_comments(lines: list[tuple[int, str]]) -> list[tuple[int, str]]:
-    """Drop line comments and block or doc comments (`/- … -/`) from added lines."""
-    out, depth = [], 0
-    for n, text in lines:
-        kept, i = "", 0
-        while i < len(text):
-            if text.startswith("/-", i):
-                depth, i = depth + 1, i + 2
-            elif depth and text.startswith("-/", i):
-                depth, i = depth - 1, i + 2
-            elif not depth and text.startswith("--", i):
-                break
-            else:
-                kept += "" if depth else text[i]
-                i += 1
-        out.append((n, kept))
-    return out
+TOKEN = re.compile(r"""(?P<open>/-)|(?P<line>--[^\n]*)|(?P<raw>\br(?P<hash>\#*)".*?"(?P=hash))"""
+                   r"""|(?P<string>"(?:\\.|[^"\\])*")|(?P<char>'(?:\\.|[^'\\\n])')""", re.S)
+BLOCK = re.compile(r"/-|-/")
+
+
+def without_comments(text: str) -> str:
+    """The text of a Lean file with its comments and doc comments left out; the lines keep their numbers.
+    `/-`, `-/`, and `--` in a string start and end nothing."""
+    out, at = [], 0
+    while m := TOKEN.search(text, at):
+        out.append(text[at:m.start()])
+        end = m.end()
+        if m["open"]:
+            depth = 1
+            while depth and (b := BLOCK.search(text, end)):
+                depth, end = depth + (1 if b[0] == "/-" else -1), b.end()
+            if depth:
+                end = len(text)
+        if m["open"] or m["line"]:
+            out.append("\n" * text.count("\n", m.start(), end) or " ")
+        else:
+            out.append(m[0])
+        at = end
+    return "".join(out) + text[at:]
+
+
+def forbidden(base: str, path: str) -> list[str]:
+    """The added lines of a Lean file with something that a proof must not use.  Comments don't count;
+    where they begin and end is read from the whole file."""
+    code = without_comments((ROOT / path).read_text(encoding="utf-8")).split("\n")
+    return [f"{path}:{n}: {text.strip()}" for n, text in added_lines(base, path) if FORBIDDEN.search(code[n - 1])]
 
 
 START = time.monotonic()
@@ -129,8 +146,7 @@ def main(argv: list[str]) -> int:
     print(f"verify-changed: {len(files)} files changed since {base} ({len(lean)} Lean files)")
 
     step("forbidden tokens in added lines")
-    bad = [f"{f}:{n}: {t.strip()}" for f in lean
-           for n, t in strip_comments(added_lines(base, f)) if FORBIDDEN.search(t)]
+    bad = [x for f in lean for x in forbidden(base, f)]
     if bad:
         print("\n".join(bad))
         print("FAILED: forbidden tokens")
@@ -186,9 +202,14 @@ def main(argv: list[str]) -> int:
 
     step("validate")
     paths = [f"{out}/{name}.osr.json" for name in SCHEMA_FILES]
+    paths.append(f"{out}/integration.fractional_powers.json")
     if run(["uv", "run", "-q", "--script", "scripts/validate.py", "schemas/ruleset.schema.json",
             *paths]).returncode:
         print("FAILED: validate")
+        return 1
+    step("every proof is about something: an instance of each new or changed rule")
+    if run([sys.executable, "scripts/check_instances.py", out]).returncode:
+        print("FAILED: scripts/check_instances.py")
         return 1
     step("passed")
     return 0
