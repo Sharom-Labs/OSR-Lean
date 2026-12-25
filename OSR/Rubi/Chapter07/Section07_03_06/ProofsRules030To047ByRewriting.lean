@@ -8,6 +8,7 @@ import Mathlib.Tactic.Linter.Style
 import OSR.Rubi.Chapter07.Section07_03_06.Lemmas
 import OSR.Rubi.Chapter07.Section07_03_06.RuleLemmas
 import OSR.Toolkit.IntegerLiterals
+import OSR.Rubi.Chapter07.Section07_03_06.ProofsReciprocalPowers -- shake: keep (proof discovery)
 
 @[expose] public section
 noncomputable section

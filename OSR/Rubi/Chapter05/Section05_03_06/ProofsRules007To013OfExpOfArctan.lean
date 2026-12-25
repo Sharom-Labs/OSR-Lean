@@ -8,6 +8,7 @@ import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.WeakerConditions
+import OSR.Rubi.Chapter05.Section05_03_06.ProofsReciprocalPowers -- shake: keep (proof discovery)
 
 @[expose] public section
 noncomputable section

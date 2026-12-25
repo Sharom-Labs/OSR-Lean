@@ -4,6 +4,7 @@ public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules007To078
 public import OSR.Toolkit.General
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.Rubi.Chapter05.Section05_03_06.ProofsReciprocalPowers -- shake: keep (proof discovery)
 
 @[expose] public section
 noncomputable section

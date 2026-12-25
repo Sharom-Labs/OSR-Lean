@@ -1,0 +1,24 @@
+module
+
+public import OSR.Rubi.Chapter01.Section01_01_02_13.StatedRule004WithExplicitExpansions
+public import OSR.Toolkit.PolynomialExpansion
+
+@[expose] public section
+
+/-!
+# Rubi section 1.1.2.13: integrals with the expansion written out
+-/
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+theorem rubi01_01_02_13Rule004PolynomialTimesXPowerTimesLinearPowerTimesQuadraticBinomialPowerUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_13Rule004PolynomialTimesXPowerTimesLinearPowerTimesQuadraticBinomialPowerUnevaluatedCorrected.heads
+    rubi01_01_02_13Rule004PolynomialTimesXPowerTimesLinearPowerTimesQuadraticBinomialPowerUnevaluatedCorrected .real :=
+  holdsForAllExponentsWithHeads_real_of_polynomial_function_expansion {}
+
+theorem rubi01_01_02_13Rule004PolynomialTimesXPowerTimesLinearPowerTimesQuadraticBinomialPowerUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_13Rule004PolynomialTimesXPowerTimesLinearPowerTimesQuadraticBinomialPowerUnevaluatedCorrected.heads
+    rubi01_01_02_13Rule004PolynomialTimesXPowerTimesLinearPowerTimesQuadraticBinomialPowerUnevaluatedCorrected .complex :=
+  holdsForAllExponentsWithHeads_complex_of_polynomial_function_expansion {}
+
+end OSR.Rubi

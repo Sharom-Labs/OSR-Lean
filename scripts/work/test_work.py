@@ -208,6 +208,31 @@ class SaysLessThanRubi(unittest.TestCase):
         self.assertEqual(status_inventory.content_status(
             self.rule(f, self.apply("times", b, f, inverse)), expand, "p"), "re")
 
+    def test_a_function_that_equals_the_integrand_is_no_checked_expansion(self):
+        a, b, x = map(self.variable, "abx")
+        f = self.apply("times", a, self.apply("plus", b, x))
+        g = {"kind": "OMA", "applicant": self.variable("expansion"), "arguments": [x]}
+        expand = self.facts("Int[ExpandIntegrand[u, x], x]")
+
+        def rewrites(u, v):
+            return {"kind": "OMA", "applicant": {"kind": "OMS", "cd": "osr1", "name": "rewrites"},
+                    "arguments": [self.integral(w)["arguments"][0] for w in (u, v)]}
+
+        rule = {**self.rule(f, g), "conditions": [rewrites(f, g)]}
+        for proved in ("p", "pv", "i", "pd"):
+            self.assertEqual(status_inventory.content_status(rule, expand, proved), "ex")
+        self.assertEqual(status_inventory.content_status(rule, expand, "u"), "u")
+        # an expansion that is written out, a condition on another function, and no condition
+        written = self.apply("plus", self.apply("times", a, b), self.apply("times", a, x))
+        self.assertEqual(status_inventory.content_status(
+            {**self.rule(f, written), "conditions": [rewrites(f, written)]}, expand, "p"), "p")
+        self.assertEqual(status_inventory.content_status({**rule, "conditions": [rewrites(b, g)]}, expand, "p"), "p")
+        self.assertEqual(status_inventory.content_status({**rule, "conditions": []}, expand, "p"), "p")
+        # it doesn't count as a proof, and it ranks below every proof
+        self.assertNotIn("ex", status_inventory.PROOF)
+        self.assertLess(status_inventory.RANK["ex"], min(status_inventory.RANK[k] for k in ("p", "pv", "i", "iv", "pd", "cu")))
+        self.assertGreater(status_inventory.RANK["ex"], status_inventory.RANK["re"])
+
     def test_an_exchange_in_the_antiderivative_that_is_not_stated_is_no_proof(self):
         a, b = map(self.variable, "ab")
         exchange = self.facts("Subst[Int[u, x], Multiply[a, x], Multiply[m, x]]")

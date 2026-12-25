@@ -1,0 +1,32 @@
+module
+
+public import OSR.Rubi.Chapter01.Section01_01_03_07.StatedRules002To046WithExplicitExpansions
+public import OSR.Toolkit.PolynomialExpansion
+
+@[expose] public section
+
+/-!
+# Rubi section 1.1.3.7: integrals with the expansion written out
+-/
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+theorem rubi01_01_03_07Rule002PolynomialTimesBinomialPowerUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_07Rule002PolynomialTimesBinomialPowerUnevaluatedCorrected.heads
+    rubi01_01_03_07Rule002PolynomialTimesBinomialPowerUnevaluatedCorrected .real :=
+  holdsForAllExponentsWithHeads_real_of_polynomial_function_expansion {}
+
+theorem rubi01_01_03_07Rule002PolynomialTimesBinomialPowerUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_07Rule002PolynomialTimesBinomialPowerUnevaluatedCorrected.heads
+    rubi01_01_03_07Rule002PolynomialTimesBinomialPowerUnevaluatedCorrected .complex :=
+  holdsForAllExponentsWithHeads_complex_of_polynomial_function_expansion {}
+
+theorem rubi01_01_03_07Rule046PolynomialTimesBinomialPowerUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_07Rule046PolynomialTimesBinomialPowerUnevaluatedCorrected.heads
+    rubi01_01_03_07Rule046PolynomialTimesBinomialPowerUnevaluatedCorrected .real :=
+  holdsForAllExponentsWithHeads_real_of_polynomial_function_expansion {}
+
+theorem rubi01_01_03_07Rule046PolynomialTimesBinomialPowerUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_07Rule046PolynomialTimesBinomialPowerUnevaluatedCorrected.heads
+    rubi01_01_03_07Rule046PolynomialTimesBinomialPowerUnevaluatedCorrected .complex :=
+  holdsForAllExponentsWithHeads_complex_of_polynomial_function_expansion {}
+
+end OSR.Rubi

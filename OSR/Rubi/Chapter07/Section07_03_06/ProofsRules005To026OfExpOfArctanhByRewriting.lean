@@ -8,6 +8,7 @@ import Mathlib.Data.String.Basic
 import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.WeakerConditions
+import OSR.Rubi.Chapter07.Section07_03_06.ProofsReciprocalPowers -- shake: keep (proof discovery)
 
 @[expose] public section
 noncomputable section

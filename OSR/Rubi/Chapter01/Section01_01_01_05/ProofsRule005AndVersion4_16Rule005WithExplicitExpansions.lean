@@ -1,0 +1,32 @@
+module
+
+public import OSR.Rubi.Chapter01.Section01_01_01_05.StatedRule005AndVersion4_16Rule005WithExplicitExpansions
+public import OSR.Toolkit.PolynomialExpansion
+
+@[expose] public section
+
+/-!
+# Rubi section 1.1.1.5: integrals with the expansion written out
+-/
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+theorem rubi01_01_01_05Rule005PolynomialTimesTwoLinearPowersUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_05Rule005PolynomialTimesTwoLinearPowersUnevaluatedCorrected.heads
+    rubi01_01_01_05Rule005PolynomialTimesTwoLinearPowersUnevaluatedCorrected .real :=
+  holdsForAllExponentsWithHeads_real_of_polynomial_function_expansion {}
+
+theorem rubi01_01_01_05Rule005PolynomialTimesTwoLinearPowersUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_05Rule005PolynomialTimesTwoLinearPowersUnevaluatedCorrected.heads
+    rubi01_01_01_05Rule005PolynomialTimesTwoLinearPowersUnevaluatedCorrected .complex :=
+  holdsForAllExponentsWithHeads_complex_of_polynomial_function_expansion {}
+
+theorem rubi01_01_01_05Version4_16Rule005PolynomialTimesTwoLinearPowersUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_05Version4_16Rule005PolynomialTimesTwoLinearPowersUnevaluatedCorrected.heads
+    rubi01_01_01_05Version4_16Rule005PolynomialTimesTwoLinearPowersUnevaluatedCorrected .real :=
+  holdsForAllExponentsWithHeads_real_of_polynomial_function_expansion {}
+
+theorem rubi01_01_01_05Version4_16Rule005PolynomialTimesTwoLinearPowersUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_05Version4_16Rule005PolynomialTimesTwoLinearPowersUnevaluatedCorrected.heads
+    rubi01_01_01_05Version4_16Rule005PolynomialTimesTwoLinearPowersUnevaluatedCorrected .complex :=
+  holdsForAllExponentsWithHeads_complex_of_polynomial_function_expansion {}
+
+end OSR.Rubi

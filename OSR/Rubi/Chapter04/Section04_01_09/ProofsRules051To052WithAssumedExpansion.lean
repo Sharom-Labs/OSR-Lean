@@ -1,0 +1,34 @@
+module
+
+public import OSR.Rubi.Chapter04.Section04_01_09.StatedRules051To052WithAssumedExpansion
+public import OSR.Toolkit.AssumedExpansions
+
+@[expose] public section
+
+/-!
+# Rubi section 4.1.9: rules that assume a right expansion of the integrand
+
+All of these rules follow from one theorem (`OSR.Toolkit.AssumedExpansions`).
+-/
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+theorem rubi04_01_09Rule051LinearInSinTimesPowerOfQuadraticInSinUnevaluatedAssumedExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_09Rule051LinearInSinTimesPowerOfQuadraticInSinUnevaluatedAssumedExpansion.heads
+    rubi04_01_09Rule051LinearInSinTimesPowerOfQuadraticInSinUnevaluatedAssumedExpansion .real :=
+  holdsForAllExponentsWithHeads_real_of_assumed_expansion {}
+
+theorem rubi04_01_09Rule051LinearInSinTimesPowerOfQuadraticInSinUnevaluatedAssumedExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_09Rule051LinearInSinTimesPowerOfQuadraticInSinUnevaluatedAssumedExpansion.heads
+    rubi04_01_09Rule051LinearInSinTimesPowerOfQuadraticInSinUnevaluatedAssumedExpansion .complex :=
+  holdsForAllExponentsWithHeads_complex_of_assumed_expansion {}
+
+theorem rubi04_01_09Rule052LinearInCosTimesPowerOfQuadraticInCosUnevaluatedAssumedExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_09Rule052LinearInCosTimesPowerOfQuadraticInCosUnevaluatedAssumedExpansion.heads
+    rubi04_01_09Rule052LinearInCosTimesPowerOfQuadraticInCosUnevaluatedAssumedExpansion .real :=
+  holdsForAllExponentsWithHeads_real_of_assumed_expansion {}
+
+theorem rubi04_01_09Rule052LinearInCosTimesPowerOfQuadraticInCosUnevaluatedAssumedExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_09Rule052LinearInCosTimesPowerOfQuadraticInCosUnevaluatedAssumedExpansion.heads
+    rubi04_01_09Rule052LinearInCosTimesPowerOfQuadraticInCosUnevaluatedAssumedExpansion .complex :=
+  holdsForAllExponentsWithHeads_complex_of_assumed_expansion {}
+
+end OSR.Rubi

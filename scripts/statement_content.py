@@ -4,10 +4,12 @@ Read by scripts/status_inventory.py. A proof can be complete and still say less 
 
 - the statement can say only that ∫ f = ∫ f (`restates`): RUBI's answer is the integral of a rewritten
   integrand, such as `ExpandIntegrand[f, x]`, and the statement reads the rewritten integrand as f;
-- the statement can have a constant where RUBI has any function of x (`constant_functions`).
+- the statement can have a constant where RUBI has any function of x (`constant_functions`);
+- the statement can take the rewritten integrand as any function that equals f (`assumes_expansion`):
+  then it says nothing about the expansion that RUBI finds, which has to be checked for each integral.
 
 RUBI's own rule can also have nothing to prove: some return the integral as it is (`gives_no_answer`).
-All three are decided from the statement and the text of RUBI's rule, not from a list of rules.
+All four are decided from the statement and the text of RUBI's rule, not from a list of rules.
 """
 
 from __future__ import annotations
@@ -171,6 +173,28 @@ def restates(rule: dict, facts: dict) -> bool:
     antiderivative: that exchange is what RUBI's rule says, and the statement does not have it."""
     integral = only_integral(rule)
     return integral is not None and (facts["exchanges"] or normal(integral) == normal(rule["pattern"]))
+
+
+def _variables(x) -> set[str]:
+    if isinstance(x, list):
+        return set().union(*map(_variables, x)) if x else set()
+    if not isinstance(x, dict):
+        return set()
+    return ({x["name"]} if x.get("kind") == "OMV" else set()).union(*(_variables(v) for v in x.values()))
+
+
+def assumes_expansion(rule: dict) -> bool:
+    """Whether the statement is ∫ f = ∫ g for a function g that occurs nowhere else, with the condition
+    `osr1#rewrites[f, g]` that g is f written differently."""
+    integral = only_integral(rule)
+    if integral is None:
+        return False
+    f, g = rule["pattern"]["arguments"][0], integral["arguments"][0]
+    name = g["object"].get("applicant", {}) if g.get("kind") == "OMBIND" else {}
+    if name.get("kind") != "OMV" or name["name"] in _variables(f):
+        return False
+    return any(_applied(c) == "rewrites" and [normal(a) for a in c["arguments"]] == [normal(f), normal(g)]
+               for c in rule.get("conditions") or [])
 
 
 def constant_functions(rule: dict, facts: dict) -> list[str]:

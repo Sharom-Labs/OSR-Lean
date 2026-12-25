@@ -1,0 +1,26 @@
+module
+
+public import OSR.Rubi.Chapter01.Section01_02_02_06.StatedRule003WithAssumedExpansion
+public import OSR.Toolkit.AssumedExpansions
+
+@[expose] public section
+
+/-!
+# Rubi section 1.2.2.6: rules that assume a right expansion of the integrand
+
+All of these rules follow from one theorem (`OSR.Toolkit.AssumedExpansions`).
+-/
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+theorem rubi01_02_02_06Rule003XPowerTimesPolynomialInXSquaredTimesQuarticTrinomialPowerUnevaluatedAssumedExpansion_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_06Rule003XPowerTimesPolynomialInXSquaredTimesQuarticTrinomialPowerUnevaluatedAssumedExpansion.heads
+    rubi01_02_02_06Rule003XPowerTimesPolynomialInXSquaredTimesQuarticTrinomialPowerUnevaluatedAssumedExpansion .real :=
+  holdsForAllExponentsWithHeads_real_of_assumed_expansion {}
+
+theorem rubi01_02_02_06Rule003XPowerTimesPolynomialInXSquaredTimesQuarticTrinomialPowerUnevaluatedAssumedExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_06Rule003XPowerTimesPolynomialInXSquaredTimesQuarticTrinomialPowerUnevaluatedAssumedExpansion.heads
+    rubi01_02_02_06Rule003XPowerTimesPolynomialInXSquaredTimesQuarticTrinomialPowerUnevaluatedAssumedExpansion .complex :=
+  holdsForAllExponentsWithHeads_complex_of_assumed_expansion {}
+
+end OSR.Rubi

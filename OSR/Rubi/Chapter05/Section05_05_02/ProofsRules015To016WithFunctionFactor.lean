@@ -1,0 +1,35 @@
+module
+
+public import OSR.Rubi.Chapter05.Section05_05_02.ProofsRules015To016OfBinomialByRewriting
+public import OSR.Rubi.Chapter05.Section05_05_02.StatedRules015To016WithFunctionFactor
+public import OSR.Toolkit.ArbitraryFactor
+
+@[expose] public section
+
+/-!
+# Rubi section 5.5.2: the factor `u` is any function of `x`
+
+The theorems for a constant factor give these ones (`OSR.Toolkit.ArbitraryFactor`).
+-/
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+theorem rubi05_05_02Rule015FunctionTimesPowerOfArcsecOfOneOverBinomialRewritingFunctionFactor_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_02Rule015FunctionTimesPowerOfArcsecOfOneOverBinomialRewritingFunctionFactor.heads
+    rubi05_05_02Rule015FunctionTimesPowerOfArcsecOfOneOverBinomialRewritingFunctionFactor .real :=
+  holdsForAllExponentsWithHeads_real_of_constant_factor (u := "u") (by decide) {} rubi05_05_02Rule015FunctionTimesPowerOfArcsecOfOneOverBinomialRewriting_holds_real_with_heads
+
+theorem rubi05_05_02Rule015FunctionTimesPowerOfArcsecOfOneOverBinomialRewritingFunctionFactor_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_02Rule015FunctionTimesPowerOfArcsecOfOneOverBinomialRewritingFunctionFactor.heads
+    rubi05_05_02Rule015FunctionTimesPowerOfArcsecOfOneOverBinomialRewritingFunctionFactor .complex :=
+  holdsForAllExponentsWithHeads_complex_of_constant_factor (u := "u") (by decide) {} rubi05_05_02Rule015FunctionTimesPowerOfArcsecOfOneOverBinomialRewriting_holds_complex
+
+theorem rubi05_05_02Rule016FunctionTimesPowerOfArccscOfOneOverBinomialRewritingFunctionFactor_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_02Rule016FunctionTimesPowerOfArccscOfOneOverBinomialRewritingFunctionFactor.heads
+    rubi05_05_02Rule016FunctionTimesPowerOfArccscOfOneOverBinomialRewritingFunctionFactor .real :=
+  holdsForAllExponentsWithHeads_real_of_constant_factor (u := "u") (by decide) {} rubi05_05_02Rule016FunctionTimesPowerOfArccscOfOneOverBinomialRewriting_holds_real_with_heads
+
+theorem rubi05_05_02Rule016FunctionTimesPowerOfArccscOfOneOverBinomialRewritingFunctionFactor_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_05_02Rule016FunctionTimesPowerOfArccscOfOneOverBinomialRewritingFunctionFactor.heads
+    rubi05_05_02Rule016FunctionTimesPowerOfArccscOfOneOverBinomialRewritingFunctionFactor .complex :=
+  holdsForAllExponentsWithHeads_complex_of_constant_factor (u := "u") (by decide) {} rubi05_05_02Rule016FunctionTimesPowerOfArccscOfOneOverBinomialRewriting_holds_complex
+
+end OSR.Rubi

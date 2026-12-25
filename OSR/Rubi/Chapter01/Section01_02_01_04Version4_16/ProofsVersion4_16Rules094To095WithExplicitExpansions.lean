@@ -1,0 +1,33 @@
+module
+
+public import OSR.Rubi.Chapter01.Section01_02_01_04Version4_16.StatedVersion4_16Rules094To095WithExplicitExpansions
+public import OSR.Toolkit.BinomialExpansion
+public import OSR.Toolkit.PolynomialExpansion
+
+@[expose] public section
+
+/-!
+# Rubi section 1.2.1.4: integrals with the expansion written out
+-/
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+theorem rubi01_02_01_04Version4_16Rule094TwoLinearPowersTimesQuadraticPowerUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_04Version4_16Rule094TwoLinearPowersTimesQuadraticPowerUnevaluatedCorrected.heads
+    rubi01_02_01_04Version4_16Rule094TwoLinearPowersTimesQuadraticPowerUnevaluatedCorrected .real :=
+  holdsForAllExponentsWithHeads_real_of_coefficient_expansion {} (by decide)
+
+theorem rubi01_02_01_04Version4_16Rule094TwoLinearPowersTimesQuadraticPowerUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_04Version4_16Rule094TwoLinearPowersTimesQuadraticPowerUnevaluatedCorrected.heads
+    rubi01_02_01_04Version4_16Rule094TwoLinearPowersTimesQuadraticPowerUnevaluatedCorrected .complex :=
+  holdsForAllExponentsWithHeads_complex_of_coefficient_expansion {} (by decide)
+
+theorem rubi01_02_01_04Version4_16Rule095TwoLinearPowersTimesQuadraticBinomialPowerUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_04Version4_16Rule095TwoLinearPowersTimesQuadraticBinomialPowerUnevaluatedCorrected.heads
+    rubi01_02_01_04Version4_16Rule095TwoLinearPowersTimesQuadraticBinomialPowerUnevaluatedCorrected .real :=
+  holdsForAllExponentsWithHeads_real_of_binomial_expansion {}
+
+theorem rubi01_02_01_04Version4_16Rule095TwoLinearPowersTimesQuadraticBinomialPowerUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_04Version4_16Rule095TwoLinearPowersTimesQuadraticBinomialPowerUnevaluatedCorrected.heads
+    rubi01_02_01_04Version4_16Rule095TwoLinearPowersTimesQuadraticBinomialPowerUnevaluatedCorrected .complex :=
+  holdsForAllExponentsWithHeads_complex_of_binomial_expansion {}
+
+end OSR.Rubi

@@ -1,0 +1,33 @@
+module
+
+public import OSR.Rubi.Chapter03.Section03_03.StatedRules013To029WithExplicitExpansions
+public import OSR.Toolkit.BinomialExpansion
+public import OSR.Toolkit.PolynomialExpansion
+
+@[expose] public section
+
+/-!
+# Rubi section 3.3: integrals with the expansion written out
+-/
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+theorem rubi03_03Rule013LinearPowerTimesPowerOfLinearInLogOfLinearPowerUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi03_03Rule013LinearPowerTimesPowerOfLinearInLogOfLinearPowerUnevaluatedCorrected.heads
+    rubi03_03Rule013LinearPowerTimesPowerOfLinearInLogOfLinearPowerUnevaluatedCorrected .real :=
+  holdsForAllExponentsWithHeads_real_of_binomial_expansion {}
+
+theorem rubi03_03Rule013LinearPowerTimesPowerOfLinearInLogOfLinearPowerUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_03Rule013LinearPowerTimesPowerOfLinearInLogOfLinearPowerUnevaluatedCorrected.heads
+    rubi03_03Rule013LinearPowerTimesPowerOfLinearInLogOfLinearPowerUnevaluatedCorrected .complex :=
+  holdsForAllExponentsWithHeads_complex_of_binomial_expansion {}
+
+theorem rubi03_03Rule029PolynomialTimesPowerOfLinearInLogOfLinearPowerUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi03_03Rule029PolynomialTimesPowerOfLinearInLogOfLinearPowerUnevaluatedCorrected.heads
+    rubi03_03Rule029PolynomialTimesPowerOfLinearInLogOfLinearPowerUnevaluatedCorrected .real :=
+  holdsForAllExponentsWithHeads_real_of_polynomial_function_expansion {}
+
+theorem rubi03_03Rule029PolynomialTimesPowerOfLinearInLogOfLinearPowerUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_03Rule029PolynomialTimesPowerOfLinearInLogOfLinearPowerUnevaluatedCorrected.heads
+    rubi03_03Rule029PolynomialTimesPowerOfLinearInLogOfLinearPowerUnevaluatedCorrected .complex :=
+  holdsForAllExponentsWithHeads_complex_of_polynomial_function_expansion {}
+
+end OSR.Rubi

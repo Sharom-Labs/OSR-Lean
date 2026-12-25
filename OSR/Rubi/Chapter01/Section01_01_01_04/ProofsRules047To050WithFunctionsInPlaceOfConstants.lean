@@ -1,0 +1,50 @@
+module
+
+public import OSR.Rubi.Chapter01.Section01_01_01_04.StatedRules047To050WithFunctionsInPlaceOfConstants
+public import OSR.Toolkit.RewrittenFunctions
+
+@[expose] public section
+
+/-!
+# Rubi section 1.1.1.4: functions of `x` that RUBI writes differently
+
+All of these rules follow from one theorem (`OSR.Toolkit.RewrittenFunctions`).
+-/
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+theorem rubi01_01_01_04Rule047LinearPowerUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_04Rule047LinearPowerUnevaluatedFunctionVariables.heads
+    rubi01_01_01_04Rule047LinearPowerUnevaluatedFunctionVariables .real :=
+  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+
+theorem rubi01_01_01_04Rule047LinearPowerUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_04Rule047LinearPowerUnevaluatedFunctionVariables.heads
+    rubi01_01_01_04Rule047LinearPowerUnevaluatedFunctionVariables .complex :=
+  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+
+theorem rubi01_01_01_04Rule048TwoLinearPowersUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_04Rule048TwoLinearPowersUnevaluatedFunctionVariables.heads
+    rubi01_01_01_04Rule048TwoLinearPowersUnevaluatedFunctionVariables .real :=
+  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+
+theorem rubi01_01_01_04Rule048TwoLinearPowersUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_04Rule048TwoLinearPowersUnevaluatedFunctionVariables.heads
+    rubi01_01_01_04Rule048TwoLinearPowersUnevaluatedFunctionVariables .complex :=
+  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+
+theorem rubi01_01_01_04Rule049ThreeLinearPowersUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_04Rule049ThreeLinearPowersUnevaluatedFunctionVariables.heads
+    rubi01_01_01_04Rule049ThreeLinearPowersUnevaluatedFunctionVariables .real :=
+  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+
+theorem rubi01_01_01_04Rule049ThreeLinearPowersUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_04Rule049ThreeLinearPowersUnevaluatedFunctionVariables.heads
+    rubi01_01_01_04Rule049ThreeLinearPowersUnevaluatedFunctionVariables .complex :=
+  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+
+theorem rubi01_01_01_04Rule050FourLinearPowersUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_04Rule050FourLinearPowersUnevaluatedFunctionVariables.heads
+    rubi01_01_01_04Rule050FourLinearPowersUnevaluatedFunctionVariables .real :=
+  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+
+theorem rubi01_01_01_04Rule050FourLinearPowersUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_04Rule050FourLinearPowersUnevaluatedFunctionVariables.heads
+    rubi01_01_01_04Rule050FourLinearPowersUnevaluatedFunctionVariables .complex :=
+  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+
+end OSR.Rubi

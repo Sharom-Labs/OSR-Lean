@@ -1,0 +1,26 @@
+module
+
+public import OSR.Rubi.Chapter03.Section03_02_02.StatedRule014WithFunctionsInPlaceOfConstants
+public import OSR.Toolkit.RewrittenFunctions
+
+@[expose] public section
+
+/-!
+# Rubi section 3.2.2: functions of `x` that RUBI writes differently
+
+All of these rules follow from one theorem (`OSR.Toolkit.RewrittenFunctions`).
+-/
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+theorem rubi03_02_02Rule014TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi03_02_02Rule014TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearUnevaluatedFunctionVariables.heads
+    rubi03_02_02Rule014TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearUnevaluatedFunctionVariables .real :=
+  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+
+theorem rubi03_02_02Rule014TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_02_02Rule014TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearUnevaluatedFunctionVariables.heads
+    rubi03_02_02Rule014TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearUnevaluatedFunctionVariables .complex :=
+  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+
+end OSR.Rubi

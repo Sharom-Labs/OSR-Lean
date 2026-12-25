@@ -150,10 +150,12 @@ integration.rubi04_07_08Rule017XPowerTimesPowerOfSinOfLinearInLogRewritingAwayFr
 integration.rubi04_07_08Rule018XPowerTimesPowerOfCosOfLinearInLogRewriting	real	The conditions say p > 0 and b^2*d^2*p^2 + (m + 1)^2 = 0 with b and d not 0, but the first term is positive and the second is not negative.
 integration.rubi04_07_08Rule018XPowerTimesPowerOfCosOfLinearInLogRewritingAwayFromBranchCuts	real	The conditions say b^2*d^2*p^2 + (m + 1)^2 = 0 and m is not -1, but the first term is not negative and the second is positive.
 integration.rubi04_07_09Rule100FunctionTimesPowerOfLinearInCosOfFunctionAndSinOfFunctionRewriting	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_07_09Rule100FunctionTimesPowerOfLinearInCosOfFunctionAndSinOfFunctionRewritingFunctionVariables	real	The conditions say a^2 + b^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi04_07_09Rule100FunctionTimesPowerOfLinearInCosOfFunctionAndSinOfFunctionRewritingNondegenerate	real	The conditions say a^2 + b^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi05_03_03Rule001PowerOfLinearInArctanOverLinearReduction	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi05_03_03Rule002PowerOfLinearInArccotOverLinearReduction	real	The conditions say c^2*d^2 + e^2 = 0 and e is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi05_03_06Rule007FunctionTimesBinomialPowerTimesExpOfArctanRewriting	real	The conditions say c^2 + a^2*d^2 = 0 and c is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi05_03_06Rule007FunctionTimesBinomialPowerTimesExpOfArctanRewritingFunctionFactor	real	The conditions say c^2 + a^2*d^2 = 0 and c is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi05_03_06Rule007FunctionTimesBinomialPowerTimesExpOfArctanRewritingNondegenerate	real	The conditions say c^2 + a^2*d^2 = 0 and c is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi05_03_07Rule053ArctanOfLinearInTanhReduction	real	The conditions say (c - d)^2 = -1 (written with i*d in Rubi), and a real square is not negative.
 integration.rubi05_03_07Rule054ArccotOfLinearInTanhReduction	real	The conditions say (c - d)^2 = -1 (written with i*d in Rubi), and a real square is not negative.

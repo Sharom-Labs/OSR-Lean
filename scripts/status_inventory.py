@@ -41,7 +41,9 @@ counted as such, whatever their status.
 
 A proof counts only for what its statement says (scripts/statement_content.py): a statement that
 the integral equals itself gives "only restates the integral", and a statement with a constant where
-RUBI has any function of x gives "proved for constant u only"; another proof of the rule can still
+RUBI has any function of x gives "proved for constant u only". A statement that holds for every way to
+write the integrand, with the condition that it is a right one, gives "holds if the expansion is
+right": RUBI's own expansion isn't checked by it. None of the three counts as proved; another proof of the rule can still
 make it proved. A rule of RUBI that returns the integral as it is has the status "Rubi gives no
 answer" in both domains, whatever its records are.
 
@@ -79,7 +81,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # branch cut (`CalculusRule.offCutReal`) that is an interval there, so the rule covers a part of the line.
 # "cu", "re", and "no" are decided from the statement and from RUBI's rule (scripts/statement_content.py):
 # "cu" is a proof with a constant where RUBI has any function of x, "re" a proof that says only that the
-# integral equals itself, and "no" a rule of RUBI that returns the integral as it is.
+# integral equals itself, and "no" a rule of RUBI that returns the integral as it is. "ex" is a proof for
+# every expansion of the integrand that is right, which leaves RUBI's own expansion to be checked.
 LABELS = {
     "p": "fully proved",
     "pv": "fully proved, mapping provisional",
@@ -87,6 +90,7 @@ LABELS = {
     "iv": "proved for integer exponents only, mapping provisional",
     "pd": "proved on part of the domain",
     "cu": "proved for constant u only",
+    "ex": "holds if the expansion is right",
     "re": "only restates the integral",
     "u": "unproved",
     "x": "unsupported",
@@ -97,8 +101,8 @@ LABELS = {
     "nm": "non-integer powers, not yet stated",
     "ns": "not started",
 }
-RANK = {"p": 7, "pv": 6, "i": 5, "iv": 4, "pd": 3.5, "cu": 3.3, "re": 3.1, "u": 3, "x": 2, "na": 1.8, "no": 1.7, "b": 1.5, "r": 1}
-ORDER = ["p", "pv", "i", "iv", "pd", "cu", "re", "r", "b", "u", "x", "no", "na", "nm", "ns"]
+RANK = {"p": 7, "pv": 6, "i": 5, "iv": 4, "pd": 3.5, "cu": 3.3, "ex": 3.2, "re": 3.1, "u": 3, "x": 2, "na": 1.8, "no": 1.7, "b": 1.5, "r": 1}
+ORDER = ["p", "pv", "i", "iv", "pd", "cu", "ex", "re", "r", "b", "u", "x", "no", "na", "nm", "ns"]
 PROOF = {"p", "pv", "i", "iv", "pd"}
 INTEGER_ONLY = {"p": "i", "pv": "iv"}
 KINDS = {"r": "4.17.3.0", "o": "4.16.1", "l": "list"}
@@ -491,6 +495,8 @@ def content_status(rule: dict, facts: dict, status: str) -> str:
         return "no"
     if status in PROOF and statement_content.restates(rule, facts):
         return "re"
+    if status in PROOF and statement_content.assumes_expansion(rule):
+        return "ex"
     if status in ("p", "pv", "pd") and statement_content.constant_functions(rule, facts):
         return "cu"
     return status
@@ -1006,6 +1012,11 @@ def content_note(m: dict) -> str:
     if R.get("cu") or C.get("cu"):
         parts.append(f"**Proved for constant u only** ({count('cu')}): Rubi's rule holds for any function u of x "
                      "(sometimes called v, w, or Fx), and the proof covers only the case that u is a constant.")
+    if R.get("ex") or C.get("ex"):
+        parts.append(f"**Holds if the expansion is right** ({count('ex')}): Rubi's answer is the integral of the "
+                     "expanded integrand, and what the expansion is depends on the case. The proof covers every "
+                     "expansion that has the value of the integrand near every point near which the integrand has "
+                     "one. It does not check Rubi's expansion: that has to be done for each integral.")
     if R.get("re") or C.get("re"):
         parts.append(f"**Only restates the integral** ({count('re')}): Rubi's answer is the same integral, rewritten, "
                      "for example with the integrand expanded. The statement does not say what the rewritten "
@@ -1014,7 +1025,7 @@ def content_note(m: dict) -> str:
     if R.get("no") or C.get("no"):
         parts.append(f"**Rubi gives no answer** ({count('no')}): the rule returns the integral as it is, so there "
                      "is nothing to prove.")
-    return "Three groups are not counted as proved:\n\n" + "\n".join(f"- {x}" for x in parts) if parts else ""
+    return "These groups are not counted as proved:\n\n" + "\n".join(f"- {x}" for x in parts) if parts else ""
 
 
 def table_columns(m: dict) -> list[tuple[str, str, Callable[[dict], int]]]:
@@ -1025,12 +1036,12 @@ def table_columns(m: dict) -> list[tuple[str, str, Callable[[dict], int]]]:
     labels = {k: m["labels"][k][0].upper() + m["labels"][k][1:] for k in unstated(m)}
     columns = [("R", "ℝ proved", proved), ("R", "ℝ integer exponents only", integer_only),
                ("R", "ℝ proved on part of the domain", plain("pd")),
-               ("R", "ℝ constant u only", plain("cu")), ("R", "ℝ only restates", plain("re")),
+               ("R", "ℝ constant u only", plain("cu")), ("R", "ℝ if the expansion is right", plain("ex")), ("R", "ℝ only restates", plain("re")),
                ("R", "ℝ refuted", plain("r")),
                ("R", "ℝ unproved", plain("u")), ("R", "ℝ unsupported", plain("x")),
                ("R", "ℝ no answer", plain("no")), ("R", "ℝ not applicable", plain("na")), *(("R", v, plain(k)) for k, v in labels.items()),
                ("C", "ℂ proved", proved), ("C", "ℂ integer exponents only", integer_only),
-               ("C", "ℂ constant u only", plain("cu")), ("C", "ℂ only restates", plain("re")),
+               ("C", "ℂ constant u only", plain("cu")), ("C", "ℂ if the expansion is right", plain("ex")), ("C", "ℂ only restates", plain("re")),
                ("C", "ℂ refuted", plain("r")), ("C", "ℂ refuted, may hold at ordinary points", plain("b")),
                ("C", "ℂ unproved", plain("u")), ("C", "ℂ unsupported", plain("x")),
                ("C", "ℂ no answer", plain("no")), ("C", "ℂ not applicable", plain("na"))]
@@ -1151,6 +1162,8 @@ def readme_status(data: dict) -> str:
           if R.get("pd") or C.get("pd") else []),
         *([f"| Proved for constant u only, where Rubi's u is any function of x | {fmt(R.get('cu', 0))} | {fmt(C.get('cu', 0))} |"]
           if R.get("cu") or C.get("cu") else []),
+        *([f"| Holds if the expansion is right (the proof does not check Rubi's expansion of the integrand) | {fmt(R.get('ex', 0))} | {fmt(C.get('ex', 0))} |"]
+          if R.get("ex") or C.get("ex") else []),
         *([f"| Only restates the integral (Rubi rewrites the integrand; the statement does not say how) | {fmt(R.get('re', 0))} | {fmt(C.get('re', 0))} |"]
           if R.get("re") or C.get("re") else []),
         *([f"| Refuted as transcribed | {fmt(R.get('r', 0))} | {fmt(C.get('r', 0))} |"]
@@ -1198,7 +1211,7 @@ def issue_title(c: dict) -> str:
 
 
 def content_counts(c: dict) -> list[str]:
-    return [f"{LABELS[k]} {fmt(c[k])}" for k in ("cu", "re", "no") if c.get(k)]
+    return [f"{LABELS[k]} {fmt(c[k])}" for k in ("cu", "ex", "re", "no") if c.get(k)]
 
 
 def section_line(s: dict) -> str:

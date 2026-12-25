@@ -1,0 +1,32 @@
+module
+
+public import OSR.Rubi.Chapter07.Section07_03_03.StatedRules019To020WithExplicitExpansions
+public import OSR.Toolkit.BinomialExpansion
+
+@[expose] public section
+
+/-!
+# Rubi section 7.3.3: integrals with the expansion written out
+-/
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+theorem rubi07_03_03Rule019LinearPowerTimesPowerOfLinearInArctanhOfXPowerRewritingCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Rule019LinearPowerTimesPowerOfLinearInArctanhOfXPowerRewritingCorrected.heads
+    rubi07_03_03Rule019LinearPowerTimesPowerOfLinearInArctanhOfXPowerRewritingCorrected .real :=
+  holdsForAllExponentsWithHeads_real_of_binomial_expansion {}
+
+theorem rubi07_03_03Rule019LinearPowerTimesPowerOfLinearInArctanhOfXPowerRewritingCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Rule019LinearPowerTimesPowerOfLinearInArctanhOfXPowerRewritingCorrected.heads
+    rubi07_03_03Rule019LinearPowerTimesPowerOfLinearInArctanhOfXPowerRewritingCorrected .complex :=
+  holdsForAllExponentsWithHeads_complex_of_binomial_expansion {}
+
+theorem rubi07_03_03Rule020LinearPowerTimesPowerOfLinearInArccothOfXPowerRewritingCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Rule020LinearPowerTimesPowerOfLinearInArccothOfXPowerRewritingCorrected.heads
+    rubi07_03_03Rule020LinearPowerTimesPowerOfLinearInArccothOfXPowerRewritingCorrected .real :=
+  holdsForAllExponentsWithHeads_real_of_binomial_expansion {}
+
+theorem rubi07_03_03Rule020LinearPowerTimesPowerOfLinearInArccothOfXPowerRewritingCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_03Rule020LinearPowerTimesPowerOfLinearInArccothOfXPowerRewritingCorrected.heads
+    rubi07_03_03Rule020LinearPowerTimesPowerOfLinearInArccothOfXPowerRewritingCorrected .complex :=
+  holdsForAllExponentsWithHeads_complex_of_binomial_expansion {}
+
+end OSR.Rubi

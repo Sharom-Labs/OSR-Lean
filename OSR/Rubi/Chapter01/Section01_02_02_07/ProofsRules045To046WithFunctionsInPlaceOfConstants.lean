@@ -1,0 +1,34 @@
+module
+
+public import OSR.Rubi.Chapter01.Section01_02_02_07.StatedRules045To046WithFunctionsInPlaceOfConstants
+public import OSR.Toolkit.RewrittenFunctions
+
+@[expose] public section
+
+/-!
+# Rubi section 1.2.2.7: functions of `x` that RUBI writes differently
+
+All of these rules follow from one theorem (`OSR.Toolkit.RewrittenFunctions`).
+-/
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+theorem rubi01_02_02_07Rule045XPowerTimesPolynomialTimesTwoPolynomialPowersUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_07Rule045XPowerTimesPolynomialTimesTwoPolynomialPowersUnevaluatedFunctionVariables.heads
+    rubi01_02_02_07Rule045XPowerTimesPolynomialTimesTwoPolynomialPowersUnevaluatedFunctionVariables .real :=
+  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+
+theorem rubi01_02_02_07Rule045XPowerTimesPolynomialTimesTwoPolynomialPowersUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_07Rule045XPowerTimesPolynomialTimesTwoPolynomialPowersUnevaluatedFunctionVariables.heads
+    rubi01_02_02_07Rule045XPowerTimesPolynomialTimesTwoPolynomialPowersUnevaluatedFunctionVariables .complex :=
+  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+
+theorem rubi01_02_02_07Rule046XPowerTimesPolynomialTimesTwoPolynomialPowersUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_07Rule046XPowerTimesPolynomialTimesTwoPolynomialPowersUnevaluatedFunctionVariables.heads
+    rubi01_02_02_07Rule046XPowerTimesPolynomialTimesTwoPolynomialPowersUnevaluatedFunctionVariables .real :=
+  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+
+theorem rubi01_02_02_07Rule046XPowerTimesPolynomialTimesTwoPolynomialPowersUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_07Rule046XPowerTimesPolynomialTimesTwoPolynomialPowersUnevaluatedFunctionVariables.heads
+    rubi01_02_02_07Rule046XPowerTimesPolynomialTimesTwoPolynomialPowersUnevaluatedFunctionVariables .complex :=
+  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+
+end OSR.Rubi

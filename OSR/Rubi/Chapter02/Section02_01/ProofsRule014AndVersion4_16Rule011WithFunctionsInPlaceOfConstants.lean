@@ -1,0 +1,34 @@
+module
+
+public import OSR.Rubi.Chapter02.Section02_01.StatedRule014AndVersion4_16Rule011WithFunctionsInPlaceOfConstants
+public import OSR.Toolkit.RewrittenFunctions
+
+@[expose] public section
+
+/-!
+# Rubi section 2.1: functions of `x` that RUBI writes differently
+
+All of these rules follow from one theorem (`OSR.Toolkit.RewrittenFunctions`).
+-/
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+theorem rubi02_01Rule014LinearPowerTimesPowerOfBinomialInExpUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi02_01Rule014LinearPowerTimesPowerOfBinomialInExpUnevaluatedFunctionVariables.heads
+    rubi02_01Rule014LinearPowerTimesPowerOfBinomialInExpUnevaluatedFunctionVariables .real :=
+  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+
+theorem rubi02_01Rule014LinearPowerTimesPowerOfBinomialInExpUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi02_01Rule014LinearPowerTimesPowerOfBinomialInExpUnevaluatedFunctionVariables.heads
+    rubi02_01Rule014LinearPowerTimesPowerOfBinomialInExpUnevaluatedFunctionVariables .complex :=
+  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+
+theorem rubi02_01Version4_16Rule011FunctionPowerTimesPowerOfBinomialInExpUnevaluatedFunctionVariables_holds_real : CalculusRule.HoldsForAllExponentsWithHeads
+    rubi02_01Version4_16Rule011FunctionPowerTimesPowerOfBinomialInExpUnevaluatedFunctionVariables.heads rubi02_01Version4_16Rule011FunctionPowerTimesPowerOfBinomialInExpUnevaluatedFunctionVariables .real :=
+  holdsForAllExponentsWithHeads_real_of_function_rewriting {}
+
+theorem rubi02_01Version4_16Rule011FunctionPowerTimesPowerOfBinomialInExpUnevaluatedFunctionVariables_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads
+    rubi02_01Version4_16Rule011FunctionPowerTimesPowerOfBinomialInExpUnevaluatedFunctionVariables.heads rubi02_01Version4_16Rule011FunctionPowerTimesPowerOfBinomialInExpUnevaluatedFunctionVariables .complex :=
+  holdsForAllExponentsWithHeads_complex_of_function_rewriting {}
+
+end OSR.Rubi

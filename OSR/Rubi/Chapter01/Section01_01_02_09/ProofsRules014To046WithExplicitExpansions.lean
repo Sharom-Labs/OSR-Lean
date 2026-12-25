@@ -1,0 +1,33 @@
+module
+
+public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules014To046WithExplicitExpansions
+public import OSR.Toolkit.BinomialExpansion
+public import OSR.Toolkit.PolynomialExpansion
+
+@[expose] public section
+
+/-!
+# Rubi section 1.1.2.9: integrals with the expansion written out
+-/
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+theorem rubi01_01_02_09Rule014TwoLinearPowersTimesQuadraticBinomialPowerUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_09Rule014TwoLinearPowersTimesQuadraticBinomialPowerUnevaluatedCorrected.heads
+    rubi01_01_02_09Rule014TwoLinearPowersTimesQuadraticBinomialPowerUnevaluatedCorrected .real :=
+  holdsForAllExponentsWithHeads_real_of_binomial_expansion {}
+
+theorem rubi01_01_02_09Rule014TwoLinearPowersTimesQuadraticBinomialPowerUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_09Rule014TwoLinearPowersTimesQuadraticBinomialPowerUnevaluatedCorrected.heads
+    rubi01_01_02_09Rule014TwoLinearPowersTimesQuadraticBinomialPowerUnevaluatedCorrected .complex :=
+  holdsForAllExponentsWithHeads_complex_of_binomial_expansion {}
+
+theorem rubi01_01_02_09Rule046LinearPowerTimesLinearTimesQuadraticBinomialPowerRewritingCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_09Rule046LinearPowerTimesLinearTimesQuadraticBinomialPowerRewritingCorrected.heads
+    rubi01_01_02_09Rule046LinearPowerTimesLinearTimesQuadraticBinomialPowerRewritingCorrected .real :=
+  holdsForAllExponentsWithHeads_real_of_coefficient_expansion {} (by decide)
+
+theorem rubi01_01_02_09Rule046LinearPowerTimesLinearTimesQuadraticBinomialPowerRewritingCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_09Rule046LinearPowerTimesLinearTimesQuadraticBinomialPowerRewritingCorrected.heads
+    rubi01_01_02_09Rule046LinearPowerTimesLinearTimesQuadraticBinomialPowerRewritingCorrected .complex :=
+  holdsForAllExponentsWithHeads_complex_of_coefficient_expansion {} (by decide)
+
+end OSR.Rubi

@@ -1,0 +1,33 @@
+module
+
+public import OSR.Rubi.Chapter01.Section01_01_02_04.StatedRules021To030WithExplicitExpansions
+public import OSR.Toolkit.BinomialExpansion
+public import OSR.Toolkit.PolynomialExpansion
+
+@[expose] public section
+
+/-!
+# Rubi section 1.1.2.4: integrals with the expansion written out
+-/
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+theorem rubi01_01_02_04Rule021XPowerTimesTwoQuadraticBinomialPowersUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_04Rule021XPowerTimesTwoQuadraticBinomialPowersUnevaluatedCorrected.heads
+    rubi01_01_02_04Rule021XPowerTimesTwoQuadraticBinomialPowersUnevaluatedCorrected .real :=
+  holdsForAllExponentsWithHeads_real_of_coefficient_expansion {} (by decide)
+
+theorem rubi01_01_02_04Rule021XPowerTimesTwoQuadraticBinomialPowersUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_04Rule021XPowerTimesTwoQuadraticBinomialPowersUnevaluatedCorrected.heads
+    rubi01_01_02_04Rule021XPowerTimesTwoQuadraticBinomialPowersUnevaluatedCorrected .complex :=
+  holdsForAllExponentsWithHeads_complex_of_coefficient_expansion {} (by decide)
+
+theorem rubi01_01_02_04Rule030XPowerTimesQuadraticBinomialPowerOverQuadraticBinomialUnevaluatedCorrected_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_04Rule030XPowerTimesQuadraticBinomialPowerOverQuadraticBinomialUnevaluatedCorrected.heads
+    rubi01_01_02_04Rule030XPowerTimesQuadraticBinomialPowerOverQuadraticBinomialUnevaluatedCorrected .real :=
+  holdsForAllExponentsWithHeads_real_of_binomial_expansion {}
+
+theorem rubi01_01_02_04Rule030XPowerTimesQuadraticBinomialPowerOverQuadraticBinomialUnevaluatedCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_04Rule030XPowerTimesQuadraticBinomialPowerOverQuadraticBinomialUnevaluatedCorrected.heads
+    rubi01_01_02_04Rule030XPowerTimesQuadraticBinomialPowerOverQuadraticBinomialUnevaluatedCorrected .complex :=
+  holdsForAllExponentsWithHeads_complex_of_binomial_expansion {}
+
+end OSR.Rubi
