@@ -178,38 +178,6 @@ conditions: {FreeQ[{a, b, c, d}, x], EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 
 result:     Add[Multiply[2, Power[b, 2], d, Power[x, 3], Power[Multiply[3, Power[Add[a, Multiply[b, Sqrt[Add[c, Multiply[d, Power[x, 2]]]]]], Multiply[3, Power[2, -1]]]], -1]], Multiply[2, a, x, Power[Sqrt[Add[a, Multiply[b, Sqrt[Add[c, Multiply[d, Power[x, 2]]]]]]], -1]]]
 ```
 
-## [Chapter04.Section04_01_01_01.ProofsRules001To040](units/Chapter04.Section04_01_01_01.ProofsRules001To040.md)
-
-### 4.1.1.1 #27 `rubi04_01_01_01Rule027OneOverLinearInSinClosedForm` (easy)
-
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi04_01_01_01Rule027OneOverLinearInSinClosedForm_holds_real_integer_exponents`, `rubi04_01_01_01Rule027OneOverLinearInSinClosedForm_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
-- Exponents: no symbolic exponent: a v1 proof is complete.
-- Closest proved rule: 4.1.1.1 #18, `OSR.Rubi.rubi04_01_01_01Rule018OneOverSqrtOfLinearInSinSubstitution_holds_real_integer_exponents` in `OSR.Rubi.Chapter04.Section04_01_01_01.ProofsSubstitution` (similarity 0.74).
-- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
-
-```
-pattern:    Int[Multiply[1, Power[Add[a_, Multiply[b., sin[Add[c., Multiply[d., x_]]]]], -1]], x_symbol]
-conditions: {FreeQ[{a, b, c, d}, x], GtQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0], PosQ[a]}
-result:     With[{Set[q, Rt[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 2]]}, Add[Multiply[x, Power[q, -1]], Multiply[2, Power[Multiply[d, q], -1], Atan[Multiply[b, Cos[Add[c, Multiply[d, x]]], Power[Add[a, q, Multiply[b, Sin[Add[c, Multiply[d, x]]]]], -1]]]]]]
-```
-
-## [Chapter04.Section04_01_01_01.ProofsRules001To040](units/Chapter04.Section04_01_01_01.ProofsRules001To040.md)
-
-### 4.1.1.1 #28 `rubi04_01_01_01Rule028OneOverLinearInSinClosedForm` (easy)
-
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi04_01_01_01Rule028OneOverLinearInSinClosedForm_holds_real_integer_exponents`, `rubi04_01_01_01Rule028OneOverLinearInSinClosedForm_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
-- Exponents: no symbolic exponent: a v1 proof is complete.
-- Closest proved rule: 4.1.1.1 #18, `OSR.Rubi.rubi04_01_01_01Rule018OneOverSqrtOfLinearInSinSubstitution_holds_real_integer_exponents` in `OSR.Rubi.Chapter04.Section04_01_01_01.ProofsSubstitution` (similarity 0.72).
-- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
-
-```
-pattern:    Int[Multiply[1, Power[Add[a_, Multiply[b., sin[Add[c., Multiply[d., x_]]]]], -1]], x_symbol]
-conditions: {FreeQ[{a, b, c, d}, x], GtQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0], NegQ[a]}
-result:     With[{Set[q, Rt[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 2]]}, Add[Multiply[-1, x, Power[q, -1]], Multiply[-1, 2, Power[Multiply[d, q], -1], Atan[Multiply[b, Cos[Add[c, Multiply[d, x]]], Power[Add[a, Multiply[-1, q], Multiply[b, Sin[Add[c, Multiply[d, x]]]]], -1]]]]]]
-```
-
 ## [Chapter01.Section01_04_01.ProofsRules006To079](units/Chapter01.Section01_04_01.ProofsRules006To079.md)
 
 ### 1.4.1 #24 `rubi01_04_01Rule024PolynomialOverPolynomialClosedForm` (easy)
@@ -341,23 +309,6 @@ conditions: {FreeQ[{a, b, c, d, e, f}, x], EqQ[Add[Multiply[d, e], Multiply[c, f
 result:     Add[Multiply[Sqrt[Multiply[c, e]], Add[Multiply[b, f, x], Multiply[-1, 2, Add[Multiply[b, e], Multiply[-1, a, f]]]], Sqrt[Add[Power[e, 2], Multiply[-1, Power[f, 2], Power[x, 2]]]], Power[Multiply[2, e, Power[f, 2]], -1]], Multiply[-1, Sqrt[Multiply[c, e]], Add[Multiply[b, e], Multiply[-1, 2, a, f]], Asin[Multiply[f, x, Power[e, -1]]], Power[Multiply[2, Power[f, 2]], -1]]]
 ```
 
-## [Chapter04.Section04_03_12.ProofsRules001To010InUnevaluated](units/Chapter04.Section04_03_12.ProofsRules001To010InUnevaluated.md)
-
-### 4.3.12 #6 `rubi04_03_12Rule006LinearTimesCotOfQuadraticReduction` (easy)
-
-- Open: ℝ; ℝ unproved, ℂ proved. Task: prove or refute.
-- Theorems to add: `rubi04_03_12Rule006LinearTimesCotOfQuadraticReduction_holds_real_integer_exponents`, `rubi04_03_12Rule006LinearTimesCotOfQuadraticReduction_holds_real` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
-- Exponents: no symbolic exponent: a v1 proof is complete.
-- Result has 1 residual integral(s).
-- Closest proved rule: 4.3.12 #6, `OSR.Rubi.rubi04_03_12Rule006LinearTimesCotOfQuadraticReductionAwayFromBranchCuts_holds_complex` in `OSR.Rubi.Chapter04.Section04_03_12.ProofsRule006LinearTimesCotOfQuadraticReduction` (similarity 1.0).
-- Finding: The source conditions are transcribed.
-
-```
-pattern:    Int[Multiply[Add[d., Multiply[e., x_]], Cot[Add[a., Multiply[b., x_], Multiply[c., Power[x_, 2]]]]], x_symbol]
-conditions: {FreeQ[{a, b, c, d, e}, x], NeQ[Add[Multiply[2, c, d], Multiply[-1, b, e]], 0]}
-result:     Add[Multiply[e, Log[Sin[Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]]]], Power[Multiply[2, c], -1]], Star[Multiply[Add[Multiply[2, c, d], Multiply[-1, b, e]], Power[Multiply[2, c], -1]], Int[Cot[Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]]], x]]]
-```
-
 ## [Chapter01.Section01_01_03_03.ProofsRules001To027OfTwoBinomialPowers](units/Chapter01.Section01_01_03_03.ProofsRules001To027OfTwoBinomialPowers.md)
 
 ### 1.1.3.3 #37 `rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedForm` (easy)
@@ -432,7 +383,7 @@ result:     With[{Set[e, Coeff[P4, x, 0]], Set[f, Coeff[P4, x, 1]], Set[h, Coeff
 - Theorems to add: `rubi04_03_12Rule005LinearTimesTanOfQuadraticReduction_holds_real_integer_exponents`, `rubi04_03_12Rule005LinearTimesTanOfQuadraticReduction_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
 - Exponents: no symbolic exponent: a v1 proof is complete.
 - Result has 1 residual integral(s).
-- Closest proved rule: 4.3.12 #6, `OSR.Rubi.rubi04_03_12Rule006LinearTimesCotOfQuadraticReductionAwayFromBranchCuts_holds_complex` in `OSR.Rubi.Chapter04.Section04_03_12.ProofsRule006LinearTimesCotOfQuadraticReduction` (similarity 0.91).
+- Closest proved rule: 4.3.12 #6, `OSR.Rubi.rubi04_03_12Rule006LinearTimesCotOfQuadraticReductionAbsoluteValueForm_holds_real` in `OSR.Rubi.Chapter04.Section04_03_12.ProofsRule006LinearTimesCotOfQuadraticReduction` (similarity 0.91).
 - Finding: residual integrals: the result contains Int[…], exported as int(λx. H)(x) (the calculus1#int FMP form); the statement holds for every choice of antiderivatives of the residual integrands. The reference rewriter does not apply this rule.
 
 ```

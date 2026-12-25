@@ -20,11 +20,11 @@ result:     Multiply[Log[RemoveContent[Add[a, Multiply[b, Power[x, n]]], x]], Po
 
 ### 1.1.3.2 #95 `rubi01_01_03_02Rule095XPowerTimesBinomialPowerSubstitution` (hard)
 
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi01_01_03_02Rule095XPowerTimesBinomialPowerSubstitution_holds_real_integer_exponents`, `rubi01_01_03_02Rule095XPowerTimesBinomialPowerSubstitution_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
+- Open: ℂ; ℝ proved, ℂ unproved. Task: prove or refute.
+- Theorems to add: `rubi01_01_03_02Rule095XPowerTimesBinomialPowerSubstitution_holds_complex_integer_exponents`, `rubi01_01_03_02Rule095XPowerTimesBinomialPowerSubstitution_holds_complex` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
 - Exponents: symbolic exponent (m, n, p): fully proved only with a proof for all exponents and the rule's heads.
 - Result has 1 residual integral(s).
-- Closest proved rule: 1.1.3.2 #107, `OSR.Rubi.rubi01_01_03_02UnreleasedRule107XPowerTimesBinomialPowerSubstitution_holds_real` in `OSR.Rubi.Chapter01.Section01_01_03_02.ProofsQuotientByRoot` (similarity 1.0).
+- Closest proved rule: 1.1.3.2 #95, `OSR.Rubi.rubi01_01_03_02Rule095XPowerTimesBinomialPowerSubstitution_holds_real` in `OSR.Rubi.Chapter01.Section01_01_03_02.ProofsRules041To050OfXPowerAndBinomialByExpansion` (similarity 1.0).
 - Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.
 
 ```
@@ -35,11 +35,11 @@ result:     With[{Set[k, Denominator[p]]}, Star[Multiply[k, Power[a, Add[p, Simp
 
 ### 1.1.3.2 #96 `rubi01_01_03_02Rule096XPowerTimesTwoBinomialPowersSubstitution` (hard)
 
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi01_01_03_02Rule096XPowerTimesTwoBinomialPowersSubstitution_holds_real_integer_exponents`, `rubi01_01_03_02Rule096XPowerTimesTwoBinomialPowersSubstitution_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
+- Open: ℂ; ℝ proved, ℂ unproved. Task: prove or refute.
+- Theorems to add: `rubi01_01_03_02Rule096XPowerTimesTwoBinomialPowersSubstitution_holds_complex_integer_exponents`, `rubi01_01_03_02Rule096XPowerTimesTwoBinomialPowersSubstitution_holds_complex` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
 - Exponents: symbolic exponent (m, n, p): fully proved only with a proof for all exponents and the rule's heads.
 - Result has 1 residual integral(s).
-- Closest proved rule: 1.1.3.2 #108, `OSR.Rubi.rubi01_01_03_02UnreleasedRule108XPowerTimesTwoBinomialPowersSubstitution_holds_real` in `OSR.Rubi.Chapter01.Section01_01_03_02.ProofsQuotientByRoot` (similarity 1.0).
+- Closest proved rule: 1.1.3.2 #96, `OSR.Rubi.rubi01_01_03_02Rule096XPowerTimesTwoBinomialPowersSubstitution_holds_real` in `OSR.Rubi.Chapter01.Section01_01_03_02.ProofsRules041To050OfXPowerAndBinomialByExpansion` (similarity 1.0).
 - Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.
 
 ```
