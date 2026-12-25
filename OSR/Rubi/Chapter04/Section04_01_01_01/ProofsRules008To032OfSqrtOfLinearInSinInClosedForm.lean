@@ -4,6 +4,9 @@ public import OSR.Rubi.Chapter04.Section04_01_01_01.StatedRules023To032
 public import OSR.Toolkit.Elliptic
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
+import OSR.Toolkit.InverseTangentSubstitution
+import OSR.Toolkit.LocallyConstantSlope
+import OSR.Toolkit.RealRootSigns
 
 @[expose] public section
 noncomputable section
@@ -18,7 +21,8 @@ instances of `EllipticIntegralDerivativeLaws.affine_E` and `hasDerivAt_ellipticF
 Over ℂ the results are defined wherever the integrands are, when `d ≠ 0`.  Over ℝ this also needs
 `m < 1`: for `m > 1` the integrand is real on one interval in each period, and RUBI's result is
 real only on the one around amplitude `0`.  On the others it differs from a real antiderivative
-by a complex constant.  `m = 2` in #7 and #8, which are therefore proved over ℂ only. -/
+by a complex constant. For #7 and #8, `m = 2`; the real variants restrict the amplitude
+to the open interval `(-π/4, π/4)` without changing the closed form. -/
 
 namespace OSR.Rubi
 
@@ -295,6 +299,196 @@ theorem rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedFormNondegenerate_ho
   ⟨rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedForm_holds_complex.1, fun E hE env h => rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedForm_holds_complex.2 E hE env fun c hc =>
     h c ((by simp [rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedFormNondegenerate, rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedForm] :
       ∀ c ∈ rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedForm.conditions, c ∈ rubi04_01_01_01Rule032OneOverSqrtOfLinearInSinClosedFormNondegenerate.conditions) c hc)⟩
+
+end
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+private noncomputable def sineEllipticAmplitude (c d x : ℝ) : ℝ := 2⁻¹ * (c + -(Real.pi * 2⁻¹) + d * x)
+
+private theorem cos_two_mul_eq_one_sub_sin_sq (x : ℝ) :
+    Real.cos (2 * x) = 1 - 2 * Real.sin x ^ 2 := by
+  rw [Real.cos_two_mul]
+  nlinarith [Real.sin_sq_add_cos_sq x]
+
+private theorem sineEllipticAmplitude_radicand (c d x : ℝ) :
+    1 - 2 * Real.sin (sineEllipticAmplitude c d x) ^ 2 = Real.sin (c + d * x) := by
+  rw [← cos_two_mul_eq_one_sub_sin_sq, show 2 * sineEllipticAmplitude c d x = c + d * x - Real.pi / 2 by
+    unfold sineEllipticAmplitude; ring, Real.cos_sub_pi_div_two]
+
+private theorem sineEllipticAmplitude_domain {c d x : ℝ}
+    (h : |sineEllipticAmplitude c d x| < Real.pi / 4) :
+    Heads.RealEllipticDomain (sineEllipticAmplitude c d x) 2 := by
+  have hp := Real.pi_pos
+  have h₁ := abs_lt.1 h
+  refine Heads.realEllipticDomain_of_abs_le (by linarith [h₁.1]) (by linarith [h₁.2]) ?_
+  rw [← cos_two_mul_eq_one_sub_sin_sq]
+  exact Real.cos_pos_of_mem_Ioo ⟨by linarith [h₁.1], by linarith [h₁.2]⟩
+
+private theorem sineEllipticAmplitude_hasDerivAt (c d t : ℝ) :
+    HasDerivAt (sineEllipticAmplitude c d) (2⁻¹ * d) t := by
+  unfold sineEllipticAmplitude
+  convert ((((hasDerivAt_id' t).const_mul d).const_add (c + -(Real.pi * 2⁻¹))).const_mul 2⁻¹) using 1
+  ring
+
+/-- The original elliptic closed form, restricted to the real amplitude interval. -/
+def rubi04_01_01_01Rule008SqrtSinClosedFormInRealEllipticDomain : CalculusRule := { rubi04_01_01_01Rule008SqrtSinClosedForm with
+  id := "integration.rubi04_01_01_01Rule008SqrtSinClosedFormInRealEllipticDomain"
+  offCutReal := [(.app2 .add
+    (.app2 .mul (.app2 .mul (.const .pi) (.pow (.int 2) (.int (-1)))) (.pow (.int 2) (.int (-1))))
+    (.app2 .mul (.int (-1)) (.app1 .abs (.app2 .mul (.pow (.int 2) (.int (-1)))
+      (.app2 .add (.app2 .add (.var "c") (.app2 .mul (.app2 .mul (.int (-1)) (.const .pi))
+        (.pow (.int 2) (.int (-1))))) (.app2 .mul (.var "d") (.var "x")))))))]
+  description := "RUBI 4.1.1.1, with the amplitude in the real elliptic integral domain" }
+
+/-- The same registered heads as the original rule. -/
+noncomputable def rubi04_01_01_01Rule008SqrtSinClosedFormInRealEllipticDomain.heads : List HeadSemantics := rubi04_01_01_01Rule008SqrtSinClosedForm.heads
+
+set_option maxHeartbeats 400000 in
+private theorem rubi04_01_01_01Rule008SqrtSinClosedFormInRealEllipticDomain_cut (E : HeadInterpretation ℝ) :
+    BranchCutsLeaveAPoint (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E)
+      "x" rubi04_01_01_01Rule008SqrtSinClosedFormInRealEllipticDomain.conditions rubi04_01_01_01Rule008SqrtSinClosedFormInRealEllipticDomain.body rubi04_01_01_01Rule008SqrtSinClosedFormInRealEllipticDomain.offCutReal := by
+  intro env hcs _
+  have L := InterpretationLaws.realWithHeads E
+  have K := PowerDerivativeLaws.realWithHeads E
+  have h := L.allConditionsHold_of_conditions hcs
+  simp only [rubi04_01_01_01Rule008SqrtSinClosedFormInRealEllipticDomain] at h
+  slope_values [rubi04_01_01_01Rule008SqrtSinClosedForm] at h
+  let t := (Real.pi * 2⁻¹ - env "c") * (env "d")⁻¹
+  have hφ : sineEllipticAmplitude (env "c") (env "d") t = 0 := by
+    dsimp [sineEllipticAmplitude, t]
+    field_simp
+    ring
+  have hp : ∀ᶠ w in 𝓝 t, |sineEllipticAmplitude (env "c") (env "d") w| < Real.pi / 4 := by
+    refine ((sineEllipticAmplitude_hasDerivAt _ _ _).continuousAt.abs.eventually_lt continuousAt_const) ?_
+    rw [hφ, abs_zero]; positivity
+  have hm : (FieldInterpretation.real.withHeadInterpretation E).toInt? (-1 : ℝ) = some (-1) := by simp
+  refine ⟨t, hp.mono fun w hw => (definedWithPowers_undefinedOnBranchCutsOf_real _ _).2 ⟨?_, ?_⟩⟩
+  · have hs := (sineEllipticAmplitude_domain hw).pos
+    rw [sineEllipticAmplitude_radicand] at hs
+    have hroot := ((EllipticRadicandLaws.real E).pos _ hs).1
+    simp only [rubi04_01_01_01Rule008SqrtSinClosedFormInRealEllipticDomain]
+    slope_values [rubi04_01_01_01Rule008SqrtSinClosedForm]
+    exact hroot
+  · intro q hq
+    obtain rfl := List.mem_singleton.1 hq
+    slope_values [rubi04_01_01_01Rule008SqrtSinClosedFormInRealEllipticDomain]
+    refine ⟨?_, ?_⟩
+    · simp [hm]
+      trivial
+    · simp [K.pow_neg_one]
+      change |sineEllipticAmplitude (env "c") (env "d") w| < Real.pi * 2⁻¹ * 2⁻¹
+      linarith
+
+set_option maxHeartbeats 400000 in
+/-- Instance: `c = π/2` and `d = 1`, near `x = 0`. -/
+theorem rubi04_01_01_01Rule008SqrtSinClosedFormInRealEllipticDomain_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule008SqrtSinClosedFormInRealEllipticDomain.heads rubi04_01_01_01Rule008SqrtSinClosedFormInRealEllipticDomain .real := by
+  refine ⟨ellipticE_allHeadsHaveMeaning_real, fun E hE => ⟨rubi04_01_01_01Rule008SqrtSinClosedFormInRealEllipticDomain_cut E, ?_⟩⟩
+  change AntiderivativeHoldsForAllExponents _ _ "x" rubi04_01_01_01Rule008SqrtSinClosedFormInRealEllipticDomain.conditions
+    (undefinedOnBranchCutsOf rubi04_01_01_01Rule008SqrtSinClosedFormInRealEllipticDomain.body rubi04_01_01_01Rule008SqrtSinClosedFormInRealEllipticDomain.offCutReal) rubi04_01_01_01Rule008SqrtSinClosedFormInRealEllipticDomain.result
+  intro env hcs t hF
+  have K := PowerDerivativeLaws.realWithHeads E
+  have R := EllipticRadicandLaws.real E
+  have rd := EllipticEHeadHasItsMeaning.real hE
+  have hcut := hF.mono fun w hw => ((definedWithPowers_undefinedOnBranchCutsOf_real _ _).1 hw).2 _ (List.mem_singleton.2 rfl)
+  rw [evalWithPowers_undefinedOnBranchCutsOf]
+  clear hF
+  simp [rubi04_01_01_01Rule008SqrtSinClosedFormInRealEllipticDomain, rubi04_01_01_01Rule008SqrtSinClosedForm, DefinedWithPowers, evalWithPowers, evalArgumentsWithPowers,
+    DefinedArgumentsWithPowers, ConditionHoldsWithPowers, rd.val, rd.dom, K.pow_neg_one] at hcs hcut ⊢
+  generalize env "c" = c, env "d" = d at *
+  have hD : ∀ᶠ w in 𝓝 t, Heads.RealEllipticDomain (sineEllipticAmplitude c d w) 2 := hcut.2.mono fun w hw => by
+    apply sineEllipticAmplitude_domain
+    change |sineEllipticAmplitude c d w| < Real.pi * 2⁻¹ * 2⁻¹ at hw
+    linarith
+  have D := HasDerivAt.comp t (Heads.hasDerivAt_realEllipticE _ 2)
+    (sineEllipticAmplitude_hasDerivAt c d t)
+  rw [sineEllipticAmplitude_radicand] at D
+  refine ⟨⟨Or.inl hcs, hD.mono fun _ h => .inr h⟩,
+    (D.const_mul (2 * d⁻¹)).congr_deriv ?_⟩
+  rw [root_two_eq_sqrt_withHeadInterpretation]
+  change _ = Real.sqrt (Real.sin (c + d * t))
+  field_simp
+
+/-- The original elliptic closed form, restricted to the real amplitude interval. -/
+def rubi04_01_01_01Rule009OneOverSqrtSinClosedFormInRealEllipticDomain : CalculusRule := { rubi04_01_01_01Rule009OneOverSqrtSinClosedForm with
+  id := "integration.rubi04_01_01_01Rule009OneOverSqrtSinClosedFormInRealEllipticDomain"
+  offCutReal := [(.app2 .add
+    (.app2 .mul (.app2 .mul (.const .pi) (.pow (.int 2) (.int (-1)))) (.pow (.int 2) (.int (-1))))
+    (.app2 .mul (.int (-1)) (.app1 .abs (.app2 .mul (.pow (.int 2) (.int (-1)))
+      (.app2 .add (.app2 .add (.var "c") (.app2 .mul (.app2 .mul (.int (-1)) (.const .pi))
+        (.pow (.int 2) (.int (-1))))) (.app2 .mul (.var "d") (.var "x")))))))]
+  description := "RUBI 4.1.1.1, with the amplitude in the real elliptic integral domain" }
+
+/-- The same registered heads as the original rule. -/
+noncomputable def rubi04_01_01_01Rule009OneOverSqrtSinClosedFormInRealEllipticDomain.heads : List HeadSemantics := rubi04_01_01_01Rule009OneOverSqrtSinClosedForm.heads
+
+set_option maxHeartbeats 400000 in
+private theorem rubi04_01_01_01Rule009OneOverSqrtSinClosedFormInRealEllipticDomain_cut (E : HeadInterpretation ℝ) :
+    BranchCutsLeaveAPoint (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E)
+      "x" rubi04_01_01_01Rule009OneOverSqrtSinClosedFormInRealEllipticDomain.conditions rubi04_01_01_01Rule009OneOverSqrtSinClosedFormInRealEllipticDomain.body rubi04_01_01_01Rule009OneOverSqrtSinClosedFormInRealEllipticDomain.offCutReal := by
+  intro env hcs _
+  have L := InterpretationLaws.realWithHeads E
+  have K := PowerDerivativeLaws.realWithHeads E
+  have h := L.allConditionsHold_of_conditions hcs
+  simp only [rubi04_01_01_01Rule009OneOverSqrtSinClosedFormInRealEllipticDomain] at h
+  slope_values [rubi04_01_01_01Rule009OneOverSqrtSinClosedForm] at h
+  let t := (Real.pi * 2⁻¹ - env "c") * (env "d")⁻¹
+  have hφ : sineEllipticAmplitude (env "c") (env "d") t = 0 := by
+    dsimp [sineEllipticAmplitude, t]
+    field_simp
+    ring
+  have hp : ∀ᶠ w in 𝓝 t, |sineEllipticAmplitude (env "c") (env "d") w| < Real.pi / 4 := by
+    refine ((sineEllipticAmplitude_hasDerivAt _ _ _).continuousAt.abs.eventually_lt continuousAt_const) ?_
+    rw [hφ, abs_zero]; positivity
+  have hm : (FieldInterpretation.real.withHeadInterpretation E).toInt? (-1 : ℝ) = some (-1) := by simp
+  refine ⟨t, hp.mono fun w hw => (definedWithPowers_undefinedOnBranchCutsOf_real _ _).2 ⟨?_, ?_⟩⟩
+  · have hs := (sineEllipticAmplitude_domain hw).pos
+    rw [sineEllipticAmplitude_radicand] at hs
+    have hroot := ((EllipticRadicandLaws.real E).pos _ hs).1
+    have hroot0 : Real.sqrt (Real.sin (env "c" + env "d" * w)) ≠ 0 := (Real.sqrt_pos.2 hs).ne'
+    simp only [rubi04_01_01_01Rule009OneOverSqrtSinClosedFormInRealEllipticDomain]
+    slope_values [rubi04_01_01_01Rule009OneOverSqrtSinClosedForm]
+    exact ⟨hroot, .inl ⟨-1, hm, fun _ => hroot0⟩⟩
+  · intro q hq
+    obtain rfl := List.mem_singleton.1 hq
+    slope_values [rubi04_01_01_01Rule009OneOverSqrtSinClosedFormInRealEllipticDomain]
+    refine ⟨?_, ?_⟩
+    · simp [hm]
+      trivial
+    · simp [K.pow_neg_one]
+      change |sineEllipticAmplitude (env "c") (env "d") w| < Real.pi * 2⁻¹ * 2⁻¹
+      linarith
+
+set_option maxHeartbeats 400000 in
+/-- Instance: `c = π/2` and `d = 1`, near `x = 0`. -/
+theorem rubi04_01_01_01Rule009OneOverSqrtSinClosedFormInRealEllipticDomain_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_01_01Rule009OneOverSqrtSinClosedFormInRealEllipticDomain.heads rubi04_01_01_01Rule009OneOverSqrtSinClosedFormInRealEllipticDomain .real := by
+  refine ⟨ellipticF_allHeadsHaveMeaning_real, fun E hE => ⟨rubi04_01_01_01Rule009OneOverSqrtSinClosedFormInRealEllipticDomain_cut E, ?_⟩⟩
+  change AntiderivativeHoldsForAllExponents _ _ "x" rubi04_01_01_01Rule009OneOverSqrtSinClosedFormInRealEllipticDomain.conditions
+    (undefinedOnBranchCutsOf rubi04_01_01_01Rule009OneOverSqrtSinClosedFormInRealEllipticDomain.body rubi04_01_01_01Rule009OneOverSqrtSinClosedFormInRealEllipticDomain.offCutReal) rubi04_01_01_01Rule009OneOverSqrtSinClosedFormInRealEllipticDomain.result
+  intro env hcs t hF
+  have K := PowerDerivativeLaws.realWithHeads E
+  have R := EllipticRadicandLaws.real E
+  have rd := EllipticFHeadHasItsMeaning.real hE
+  have hcut := hF.mono fun w hw => ((definedWithPowers_undefinedOnBranchCutsOf_real _ _).1 hw).2 _ (List.mem_singleton.2 rfl)
+  rw [evalWithPowers_undefinedOnBranchCutsOf]
+  clear hF
+  simp [rubi04_01_01_01Rule009OneOverSqrtSinClosedFormInRealEllipticDomain, rubi04_01_01_01Rule009OneOverSqrtSinClosedForm, DefinedWithPowers, evalWithPowers, evalArgumentsWithPowers,
+    DefinedArgumentsWithPowers, ConditionHoldsWithPowers, rd.val, rd.dom, K.pow_neg_one] at hcs hcut ⊢
+  generalize env "c" = c, env "d" = d at *
+  have hD : ∀ᶠ w in 𝓝 t, Heads.RealEllipticDomain (sineEllipticAmplitude c d w) 2 := hcut.2.mono fun w hw => by
+    apply sineEllipticAmplitude_domain
+    change |sineEllipticAmplitude c d w| < Real.pi * 2⁻¹ * 2⁻¹ at hw
+    linarith
+  have D := HasDerivAt.comp t (Heads.hasDerivAt_realEllipticF hD.self_of_nhds)
+    (sineEllipticAmplitude_hasDerivAt c d t)
+  rw [sineEllipticAmplitude_radicand] at D
+  refine ⟨⟨Or.inl hcs, hD⟩,
+    (D.const_mul (2 * d⁻¹)).congr_deriv ?_⟩
+  rw [root_two_eq_sqrt_withHeadInterpretation]
+  change _ = (Real.sqrt (Real.sin (c + d * t)))⁻¹
+  field_simp
 
 end
 
