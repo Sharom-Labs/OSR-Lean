@@ -2,10 +2,12 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules001To114AndUnreleasedRules092To099AndVersion4_16Rules007To042
 public import OSR.Toolkit.LinearCombination
-import Mathlib.Data.String.Basic
 import OSR.FractionalPower.RealCounterexample
 import OSR.Rubi.Chapter01.Section01_02_02_03.Lemmas
+import OSR.Toolkit.FractionalRoots
 import OSR.Toolkit.General
+import OSR.Toolkit.QuarticRootFactors
+import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.TrinomialProducts
 
 @[expose] public section
@@ -135,6 +137,63 @@ theorem rubi01_02_02_03UnreleasedRule094OneOverProductOfQuadraticBinomialAndSqrt
 theorem rubi01_02_02_03UnreleasedRule094OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialExpansionNondegenerate_holds_real : rubi01_02_02_03UnreleasedRule094OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialExpansionNondegenerate.HoldsForAllExponents .real := rubi01_02_02_03UnreleasedRule094OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialExpansionNondegenerate_holds_of_laws InterpretationLaws.real
 
 theorem rubi01_02_02_03UnreleasedRule094OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialExpansionNondegenerate_holds_complex : rubi01_02_02_03UnreleasedRule094OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialExpansionNondegenerate.HoldsForAllExponents .complex := rubi01_02_02_03UnreleasedRule094OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialExpansionNondegenerate_holds_of_laws InterpretationLaws.complex
+
+end
+
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+/-- Use the absolute values only in the two new factor radicands. -/
+def rubi01_02_02_03UnreleasedRule099OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialRewritingAbsoluteValueForm : CalculusRule := { rubi01_02_02_03UnreleasedRule099OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialRewriting with
+  id := "integration.rubi01_02_02_03UnreleasedRule099OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialRewritingAbsoluteValueForm"
+  result := (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .root (.app1 .abs (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.pow (.var "x") (.int 2))) (.pow (.app2 .add (.var "b") (.app2 .mul (.int (-1)) (.app2 .root (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 2)))) (.int (-1)))))) (.int 2)) (.app2 .root (.app1 .abs (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.pow (.var "x") (.int 2))) (.pow (.app2 .add (.var "b") (.app2 .root (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 2))) (.int (-1)))))) (.int 2))) (.pow (.app2 .root (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 4)))) (.int 2)) (.int (-1)))) (.var "I1"))
+  integrals := [("I1", (.app2 .mul (.int 1) (.pow (.app2 .mul (.app2 .mul (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.app2 .root (.app1 .abs (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.pow (.var "x") (.int 2))) (.pow (.app2 .add (.var "b") (.app2 .mul (.int (-1)) (.app2 .root (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 2)))) (.int (-1)))))) (.int 2))) (.app2 .root (.app1 .abs (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.pow (.var "x") (.int 2))) (.pow (.app2 .add (.var "b") (.app2 .root (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 2))) (.int (-1)))))) (.int 2))) (.int (-1)))))]
+  conditions := [.ne (.var "a") (.int 0),
+    .ne (.var "c") (.int 0),
+    .defined (.app2 .root (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 2))]
+  description := "RUBI 1.2.2.3 #99, with absolute values" }
+
+def rubi01_02_02_03UnreleasedRule099OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialRewritingAbsoluteValueForm.heads : List HeadSemantics := []
+
+/-- Instance: `a = -1`, `b = c = 1`, `d = e = 1`, near `x = 2`. -/
+theorem rubi01_02_02_03UnreleasedRule099OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialRewritingAbsoluteValueForm_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03UnreleasedRule099OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialRewritingAbsoluteValueForm.heads rubi01_02_02_03UnreleasedRule099OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialRewritingAbsoluteValueForm .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_02_03UnreleasedRule099OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialRewritingAbsoluteValueForm.heads], fun E _ => ?_⟩
+  refine (InterpretationLaws.realWithHeads E).reduction_holds_of_factor_values (by decide) fun env hc t _ => ?_
+  simp only [rubi01_02_02_03UnreleasedRule099OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialRewritingAbsoluteValueForm, rubi01_02_02_03UnreleasedRule099OneOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialRewriting] at hc ⊢
+  read_real at hc ⊢
+  simp only [show ∀ z : ℝ, z ^ (2 : ℝ) = z ^ (2 : ℕ) from fun z => Real.rpow_natCast z 2,
+    show ∀ z : ℝ, z ^ (4 : ℝ) = z ^ (4 : ℕ) from fun z => Real.rpow_natCast z 4] at hc ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e at hc ⊢
+  casesm* _ ∧ _
+  have a0 : a ≠ 0 := by assumption
+  have c0 : c ≠ 0 := by assumption
+  have hD : 0 ≤ b ^ 2 + -1 * 4 * a * c := by assumption
+  have hq := Real.sq_sqrt hD
+  generalize √(b ^ 2 + -1 * 4 * a * c) = q at *
+  obtain ⟨n1, n2, fac⟩ := quartic_unit_factors a0 c0 hq
+  refine ⟨(√|a|)⁻¹, .of_forall fun x hF => ?_⟩
+  casesm* _ ∧ _
+  have hR : √(a + b * x ^ 2 + c * x ^ 4) ≠ 0 := by first | assumption | (apply right_ne_zero_of_mul; assumption)
+  have hT := Real.sqrt_ne_zero'.1 hR
+  have hn : d + e * x ^ 2 ≠ 0 := left_ne_zero_of_mul (by assumption)
+  obtain ⟨p1, p2, hK⟩ := sqrt_abs_mul_sqrt_abs_mul_inv_sqrt_of_pos (fac x) hT
+  have r1 := (Real.sqrt_pos.2 p1).ne'
+  have r2 := (Real.sqrt_pos.2 p2).ne'
+  have p1 := p1.le
+  have p2 := p2.le
+  refine ⟨?_, ?_, hK, ?_⟩
+  · repeat' apply And.intro
+    all_goals first | assumption | trivial | exact abs_nonneg _ | (simp only [ne_eq, mul_eq_zero, inv_eq_zero, not_or]; tauto)
+  · repeat' apply And.intro
+    all_goals first | assumption | trivial | exact abs_nonneg _ | (simp only [ne_eq, mul_eq_zero, inv_eq_zero, not_or]; tauto)
+  · rw [← hK]
+    have hcancel : √|1 + 2 * c * x ^ 2 * (b + -1 * q)⁻¹| * √|1 + 2 * c * x ^ 2 * (b + q)⁻¹| * (√(a + b * x ^ 2 + c * x ^ 4))⁻¹ * (√|1 + 2 * c * x ^ 2 * (b + -1 * q)⁻¹| * √|1 + 2 * c * x ^ 2 * (b + q)⁻¹|)⁻¹ = (√(a + b * x ^ 2 + c * x ^ 4))⁻¹ := by
+      rw [mul_comm _ (√(a + b * x ^ 2 + c * x ^ 4))⁻¹, mul_assoc, mul_inv_cancel₀ (mul_ne_zero r1 r2), mul_one]
+    simp only [mul_inv] at hcancel ⊢
+    have heq := congrArg (fun z : ℝ => ((d + e * x ^ 2)⁻¹) * z) hcancel
+    linear_combination heq
 
 end
 

@@ -2,9 +2,13 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules007To074AndVersion4_16Rules065To116
 public import OSR.Toolkit.LinearCombination
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LinearCombinationRoots
-import OSR.Toolkit.ReductionFormula
+import OSR.Toolkit.LocallyConstantBases
+import OSR.Toolkit.LogAbs
+import OSR.Toolkit.SquareRootRatio
 
 @[expose] public section
 noncomputable section
@@ -412,6 +416,96 @@ theorem rubi01_02_01_02Version4_16Rule116LinearPowerTimesQuadraticBinomialPowerR
 theorem rubi01_02_01_02Version4_16Rule116LinearPowerTimesQuadraticBinomialPowerReduction_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule116LinearPowerTimesQuadraticBinomialPowerReduction.heads rubi01_02_01_02Version4_16Rule116LinearPowerTimesQuadraticBinomialPowerReduction .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_02Version4_16Rule116LinearPowerTimesQuadraticBinomialPowerReduction.heads], fun E _ =>
     rubi01_02_01_02Version4_16Rule116LinearPowerTimesQuadraticBinomialPowerReduction_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
+
+end
+
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+private theorem hasDerivAt_scaled_trinomial_log {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
+    {log : 𝕜 → 𝕜} {a b c d e k t : 𝕜} (hb : b ≠ 0) (hk : k ≠ 0)
+    (h : 2 * c * d - b * e = 0)
+    (hl : HasDerivAt log (k * (a + b * t + c * t ^ 2))⁻¹ (k * (a + b * t + c * t ^ 2))) :
+    HasDerivAt (fun w => d * log (k * (a + b * w + c * w ^ 2)) * b⁻¹)
+      ((d + e * t) * (a + b * t + c * t ^ 2)⁻¹) t := by
+  have hx : HasDerivAt (fun w => k * (a + b * w + c * w ^ 2)) (k * (b + c * (2 * t))) t := by
+    apply (((((hasDerivAt_id t).const_mul b).const_add a).add ((hasDerivAt_pow 2 t).const_mul c)).const_mul k).congr_deriv
+    norm_num [id]
+  have he : d * (b + c * (2 * t)) = b * (d + e * t) := by linear_combination t * h
+  refine (((hl.comp t hx).const_mul d).mul_const b⁻¹).congr_deriv ?_
+  rw [mul_inv]
+  calc
+    _ = (k⁻¹ * k) * (d * (b + c * (2 * t))) * b⁻¹ * (a + b * t + c * t ^ 2)⁻¹ := by ring
+    _ = (d + e * t) * (a + b * t + c * t ^ 2)⁻¹ := by
+      rw [he, inv_mul_cancel₀ hk, one_mul, mul_comm b (d + e * t), mul_assoc (d + e * t), mul_inv_cancel₀ hb, mul_one]
+
+/-- Over the reals, write the logarithm of the absolute value. -/
+def rubi01_02_01_02Rule007LinearOverQuadraticClosedFormAbsoluteValueForm : CalculusRule := { rubi01_02_01_02Rule007LinearOverQuadraticClosedForm with
+  id := "integration.rubi01_02_01_02Rule007LinearOverQuadraticClosedFormAbsoluteValueForm"
+  result := (.app2 .mul (.app2 .mul (.var "d") (.app1 .ln (.app1 .abs (.app2 .mul (.fn "k" (.args [(.var "a"), (.var "b"), (.var "c")])) (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))))))) (.pow (.var "b") (.int (-1))))
+  description := "Linear numerator over a quadratic trinomial, with the real logarithm of an absolute value" }
+
+def rubi01_02_01_02Rule007LinearOverQuadraticClosedFormAbsoluteValueForm.heads : List HeadSemantics := []
+
+/-- Instance: `a = -4`, `b = c = d = k(a,b,c) = 1`, `e = 2`, near `x = 1`. -/
+theorem rubi01_02_01_02Rule007LinearOverQuadraticClosedFormAbsoluteValueForm_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule007LinearOverQuadraticClosedFormAbsoluteValueForm.heads rubi01_02_01_02Rule007LinearOverQuadraticClosedFormAbsoluteValueForm .real := by
+  refine ⟨by simp [rubi01_02_01_02Rule007LinearOverQuadraticClosedFormAbsoluteValueForm.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
+  change AntiderivativeHoldsForAllExponents _ _ "x" rubi01_02_01_02Rule007LinearOverQuadraticClosedFormAbsoluteValueForm.conditions rubi01_02_01_02Rule007LinearOverQuadraticClosedFormAbsoluteValueForm.body rubi01_02_01_02Rule007LinearOverQuadraticClosedFormAbsoluteValueForm.result
+  intro env hc t hF
+  have K := PowerDerivativeLaws.realWithHeads E
+  simp [rubi01_02_01_02Rule007LinearOverQuadraticClosedFormAbsoluteValueForm, rubi01_02_01_02Rule007LinearOverQuadraticClosedForm, ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers,
+    evalWithPowers, evalArgumentsWithPowers, K.pow_neg_one, K.pow_two, ln_defined_abs_real, ln_abs_real] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e at *
+  generalize (FieldInterpretation.real.withHeadInterpretation E).ext.fn "k" [a, b, c] = k at *
+  obtain ⟨h, ⟨kd, k0⟩, -, -, b0, -⟩ := hc
+  have h0 : ∀ᶠ w in 𝓝 t, a + b * w + c * w ^ 2 ≠ 0 := hF.mono fun w hw =>
+    hw.elim id fun hd => (InterpretationLaws.realWithHeads E).pow.ne_zero _ _ hd
+  refine ⟨⟨⟨⟨kd, .of_forall fun w => abs_defined_real E _⟩, k0, h0⟩, .inl b0⟩, ?_⟩
+  exact hasDerivAt_scaled_trinomial_log (a := a) b0 k0 h
+    (Real.hasDerivAt_log (mul_ne_zero k0 h0.self_of_nhds))
+
+/-- Keep the complex result unchanged, removing only the principal logarithm's cut. -/
+def rubi01_02_01_02Rule007LinearOverQuadraticClosedFormAwayFromBranchCuts : CalculusRule := { rubi01_02_01_02Rule007LinearOverQuadraticClosedForm with
+  id := "integration.rubi01_02_01_02Rule007LinearOverQuadraticClosedFormAwayFromBranchCuts"
+  offCutComplex := [(.app2 .mul (.fn "k" (.args [(.var "a"), (.var "b"), (.var "c")])) (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.var "c") (.pow (.var "x") (.int 2)))))]
+  description := "Linear numerator over a quadratic trinomial, off the principal logarithm's cut" }
+
+def rubi01_02_01_02Rule007LinearOverQuadraticClosedFormAwayFromBranchCuts.heads : List HeadSemantics := []
+
+private theorem rubi01_02_01_02Rule007LinearOverQuadraticClosedFormAwayFromBranchCuts_branch_cuts_thin_complex (E : HeadInterpretation ℂ) :
+    BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x" rubi01_02_01_02Rule007LinearOverQuadraticClosedFormAwayFromBranchCuts.conditions rubi01_02_01_02Rule007LinearOverQuadraticClosedFormAwayFromBranchCuts.body rubi01_02_01_02Rule007LinearOverQuadraticClosedFormAwayFromBranchCuts.offCutComplex := by
+  refine branchCutsAreThin_of_varying_bases fun env hc t _ _ e he => ?_
+  obtain rfl := List.mem_singleton.1 he
+  simp only [rubi01_02_01_02Rule007LinearOverQuadraticClosedFormAwayFromBranchCuts] at hc
+  slope_values [rubi01_02_01_02Rule007LinearOverQuadraticClosedForm] at hc
+  have hc0 : env "c" ≠ 0 := by tauto
+  have hk : (FieldInterpretation.complex.withHeadInterpretation E).ext.fn "k" [env "a", env "b", env "c"] ≠ 0 := by tauto
+  exact ⟨.of_forall fun w => by slope_values [rubi01_02_01_02Rule007LinearOverQuadraticClosedFormAwayFromBranchCuts]; tauto,
+    ((hasNonzeroDerivativeNear_of_quadratic (t := t) (a := env "a") (b := env "b") hc0 (fun _ => rfl)).const_mul hk).congr fun v => by
+      simp [exprValue, evalWithPowers, evalArgumentsWithPowers, (InterpretationLaws.complexWithHeads E).pow.pow_two]⟩
+
+/-- Instance: `a = -4`, `b = c = d = k(a,b,c) = 1`, `e = 2`, near `x = I`. -/
+theorem rubi01_02_01_02Rule007LinearOverQuadraticClosedFormAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule007LinearOverQuadraticClosedFormAwayFromBranchCuts.heads rubi01_02_01_02Rule007LinearOverQuadraticClosedFormAwayFromBranchCuts .complex := by
+  refine ⟨by simp [rubi01_02_01_02Rule007LinearOverQuadraticClosedFormAwayFromBranchCuts.heads, AllHeadsHaveMeaning], fun E _ => ⟨rubi01_02_01_02Rule007LinearOverQuadraticClosedFormAwayFromBranchCuts_branch_cuts_thin_complex E, ?_⟩⟩
+  change AntiderivativeHoldsForAllExponents _ _ "x" rubi01_02_01_02Rule007LinearOverQuadraticClosedFormAwayFromBranchCuts.conditions (undefinedOnBranchCutsOf rubi01_02_01_02Rule007LinearOverQuadraticClosedFormAwayFromBranchCuts.body rubi01_02_01_02Rule007LinearOverQuadraticClosedFormAwayFromBranchCuts.offCutComplex) rubi01_02_01_02Rule007LinearOverQuadraticClosedFormAwayFromBranchCuts.result
+  intro env hc t ht
+  have hF := ht.mono fun w hw => ((definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 hw).1
+  have hC := ht.mono fun w hw => ((definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 hw).2
+  rw [evalWithPowers_undefinedOnBranchCutsOf]
+  clear ht
+  have K := PowerDerivativeLaws.complexWithHeads E
+  simp [rubi01_02_01_02Rule007LinearOverQuadraticClosedFormAwayFromBranchCuts, rubi01_02_01_02Rule007LinearOverQuadraticClosedForm, ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers,
+    evalWithPowers, evalArgumentsWithPowers, K.pow_neg_one, K.pow_two] at hc hF hC ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e at *
+  generalize (FieldInterpretation.complex.withHeadInterpretation E).ext.fn "k" [a, b, c] = k at *
+  obtain ⟨h, ⟨kd, k0⟩, -, -, b0, -⟩ := hc
+  have hs := hC.2.self_of_nhds
+  refine ⟨⟨⟨kd, hC.2.mono fun w hw => show _ from Complex.slitPlane_ne_zero hw⟩, .inl b0⟩, ?_⟩
+  simp only [show ∀ w, (FieldInterpretation.complex.withHeadInterpretation E).ln w = Complex.log w from fun _ => rfl]
+  exact hasDerivAt_scaled_trinomial_log (a := a) b0 k0 h
+    (Complex.hasDerivAt_log hs)
 
 end
 
