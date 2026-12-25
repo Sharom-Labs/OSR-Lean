@@ -16,7 +16,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "docs" / "shared-lemmas.md"
 COMMENT = re.compile(r"/-!\s*(.*?)\s*-/", re.S)
-SKIP = {"RetiredCatalogue.lean", "RetiredStatements.lean"}
 
 
 def describe(text: str) -> str:

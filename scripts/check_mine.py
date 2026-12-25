@@ -67,7 +67,7 @@ FEW = 10  # modules that name a changed rule: up to this number they are built
 IMPORT = re.compile(r"^(?:public )?(?:meta )?import (?:all )?(OSR\S*)", re.M)
 RULE_MODULE = re.compile(r"OSR\.Rubi\.C\d+\.S\w+\.(?:Stated|Proofs|RuleLemmas)\w*")
 # Records about rules, which nothing else imports: checks at sample points, rules without an instance.
-RECORDS = re.compile(r"OSR\.Toolkit\.(?:Witnesses\.\w+|Retired\w+)|OSR\.Rubi\.C\d+\.NoInstance|OSRTest\..*|OSR\.Generated\..*")
+RECORDS = re.compile(r"OSR\.Rubi\.C\d+\.NoInstance|OSRTest\..*|OSR\.Generated\..*")
 THEOREM_NAME = re.compile(r"^(?:@\[[^\]]*\]\s*)?(?:(?:protected|public)\s+)*(?:theorem|lemma)\s+([^\s:({\[]+)", re.M)
 NO_INSTANCE = re.compile(r"^theorem (?:(\S+)\.)?(\w+)_no_(?:real|complex)_instance\b", re.M)
 WORD = re.compile(r"[\w'?!]+")
