@@ -337,16 +337,16 @@ def formProblems (r : CalculusRule) : List String :=
     | ns => [s!"{what} has {", ".intercalate ns}, {why}"]
   let undeclared := "which `independent` does not list"
   let found := free "the integrand" r.body r.independent undeclared ++
-    free "the result" r.result (r.body.varList ++ if residual then r.holes else [])
+    free "the result" r.result (r.body.varList ++ if residual then r.residualIntegralHoles else [])
       "which the integrand does not have, so matching it gives them no value" ++
     (if residual then
       (r.integrals.map fun (h, H) => free s!"the remaining integral {h}" H
-        (r.independent ++ if r.shape == .antiderivShared then r.holes else []) undeclared).flatten ++
+        (r.independent ++ if r.shape == .antiderivShared then r.residualIntegralHoles else []) undeclared).flatten ++
       (r.substs.map fun (h, g) => free s!"the substitution of {h}" g r.independent undeclared).flatten
     else [])
-  let checks := [(residual || r.wellFormed, "ill-formed calculus rule"), (r.recOk, "ill-formed residual integrals"),
-    (r.excludedOk, "ill-formed excluded points"), (r.offCutOk, "ill-formed branch cuts"),
-    (r.conditionsOk, "conditions that name the variable of integration or a variable that `independent` does not list")]
+  let checks := [(residual || r.wellFormed, "ill-formed calculus rule"), (r.residualIntegralsWellFormed, "ill-formed residual integrals"),
+    (r.excludedPointsWellFormed, "ill-formed excluded points"), (r.branchCutsWellFormed, "ill-formed branch cuts"),
+    (r.conditionsWellFormed, "conditions that name the variable of integration or a variable that `independent` does not list")]
   let failed := (checks.filter (!·.1)).map (·.2)
   if failed.isEmpty then [] else failed ++ found
 
