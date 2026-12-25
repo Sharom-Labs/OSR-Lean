@@ -159,7 +159,8 @@ def facts(modules: dict[str, Compiled], texts: dict[str, str], load: list[str] =
                 providers[n].add(r["namespacesOf"])
         else:
             m = r["needsOf"]
-            known[m] = ({(x, kind) for x, kind, _, _ in r["needs"]} | {(x, g.ANY) for x, _ in r["mentions"]},
+            words = set(re.findall(r"[\w'?!]+", texts[m]))
+            known[m] = ({(x, kind) for x, kind, _, _ in r["needs"]} | {(x, kind) for x, kind, w in r["doubtful"] if words & set(w)} | {(x, g.ANY) for x, _ in r["mentions"]},
                         {x for x, _ in r["indirect"] if g.ours(x)}, r["declares"])
             if not modules[m].elsewhere:
                 memory.put(m, modules[m], *known[m])

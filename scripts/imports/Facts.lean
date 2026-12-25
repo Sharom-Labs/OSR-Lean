@@ -97,7 +97,7 @@ deriving BEq, Hashable
 
 /-- What module `i` needs, each with an example: the user and the used declaration. -/
 def needsOf (env : Environment) (i : ModuleIdx) (constants : Array ConstantInfo) (attributed : Std.HashMap Name (Array ModuleIdx)) :
-    Std.HashMap Need (Name × Name) × Std.HashSet Name := Id.run do
+    Std.HashMap Need (Name × Name) × Std.HashSet Name × Array Need := Id.run do
   let mut out : Std.HashMap Need (Name × Name) := {}
   let mut used : Std.HashSet Name := {}
   let exporting := env.setExporting true
@@ -125,16 +125,39 @@ def needsOf (env : Environment) (i : ModuleIdx) (constants : Array ConstantInfo)
           let need := { module := j, kind := { k with comptime := k.comptime && !isDeclMeta' env c } }
           if j != i && !out.contains need then out := out.insert need (ci.name, c)
   -- The elaborator also notes the modules that give an attribute to a declaration it was asked about, such
-  -- as `Aesop.BuiltinRules` for `And`.  Only tactic modules among them can matter to Lean.
+  -- as `Aesop.BuiltinRules` for `And`.  One of them matters if the file uses its syntax: `scripts/fix_imports.py`
+  -- looks for its words in the text.
+  let mut doubtful := #[]
   let bystanders := used.fold (init := ({} : Std.HashSet ModuleIdx)) fun s c =>
     s.insertMany (attributed[c]?.getD #[])
   for use in getExtraModUses env i do
     if let some j := env.getModuleIdx? use.module then
-      if bystanders.contains j && !(`Mathlib.Tactic).isPrefixOf use.module && !(`OSR).isPrefixOf use.module then
-        continue
       let need := { module := j, kind := { pub := use.isExported, comptime := use.isMeta } }
+      if bystanders.contains j && !(`OSR).isPrefixOf use.module then
+        if !out.contains need && !doubtful.contains need then doubtful := doubtful.push need
+        continue
       if j != i && !out.contains need then out := out.insert need (.anonymous, .anonymous)
-  return (out, used)
+  return (out, used, doubtful)
+
+/-- The words of the syntax that module `i` declares. -/
+def syntaxWords (env : Environment) (i : ModuleIdx) : Array String := Id.run do
+  let mut out := #[]
+  for ci in env.header.moduleData[i]!.constants do
+    if ci.type.isConstOf ``ParserDescr || ci.type.isConstOf ``TrailingParserDescr then
+      if let some v := ci.value? (allowOpaque := true) then
+        let mut todo := #[v]
+        while !todo.isEmpty do
+          let e := todo.back!
+          todo := todo.pop
+          match e with
+          | .app f a =>
+            todo := todo.push f |>.push a
+            if let (.const c _, some (Expr.lit (.strVal w))) := (f.getAppFn, (f.getAppArgs.push a)[0]?) then
+              if c == ``ParserDescr.symbol || c == ``ParserDescr.nonReservedSymbol then
+                let w := w.trimAscii.toString
+                if w.length > 1 && w.front.isAlpha && !out.contains w then out := out.push w
+          | _ => pure ()
+  return out
 
 /-- The declarations of other modules that the source of `name` mentions. -/
 def mentions (name : Name) (ilean : System.FilePath) : IO (Array Name) := do
@@ -180,7 +203,7 @@ unsafe def main (args : List String) : IO Unit := do
   for (name, ilean, _) in request.modules do
     let some i := env.getModuleIdx? name | continue
     let constants := env.header.moduleData[i]!.constants
-    let (needs, used) := needsOf env i constants attributed
+    let (needs, used, doubtful) := needsOf env i constants attributed
     let mentioned := (← mentions name ilean).filterMap fun n => do
       let c := referent env n
       let j ← env.getModuleIdxFor? c
@@ -196,4 +219,6 @@ unsafe def main (args : List String) : IO Unit := do
       | none => a
     line [("needsOf", text name), ("declares", constants.size), ("needs", .arr <| needs.toArray.map fun (n, (user, c)) =>
       .arr #[text names[n.module]!, n.kind.text, text (privateToUserName user), text (privateToUserName c)]),
+      ("doubtful", .arr <| doubtful.map fun n =>
+        .arr #[text names[n.module]!, n.kind.text, toJson (syntaxWords env n.module)]),
       ("mentions", .arr <| mentioned.map fun (m, c) => .arr #[text m, text c]), ("indirect", .arr indirect)]
