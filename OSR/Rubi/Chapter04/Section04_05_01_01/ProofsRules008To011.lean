@@ -3,8 +3,12 @@ module
 public import OSR.Rubi.Chapter04.Section04_05_01_01.StatedRules001To021
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
-import OSR.Rubi.Chapter04.Section04_05_01_01.ProofsRules001To021 -- shake: keep (proof discovery)
-import OSR.Toolkit.ReductionFormula
+import OSR.Rubi.Chapter04.Section04_05_01_01.ProofsRules001To003OfCscPower -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_05_01_01.ProofsRules004To007WithPowersOfCsc -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_05_01_01.ProofsRules008To011WithPowersOfLinearInCsc -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_05_01_01.ProofsRules012To016OfPowersOfLinearInCsc -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_05_01_01.ProofsRules017To018WithPowersOfLinearInCscByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_05_01_01.ProofsRules020To021OfPowerOfLinearInCsc -- shake: keep (proof discovery)
 
 @[expose] public section
 noncomputable section

@@ -2,7 +2,7 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsRules002To028ByRewriting
 public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules001To114AndUnreleasedRules092To099AndVersion4_16Rules007To042
-public import OSR.Rubi.Chapter01.Section01_02_02_04.ProofsRules078To098ByExpansion
+public import OSR.Rubi.Chapter01.Section01_02_02_04.ProofsRules090To095WithPowersOfQuadraticBinomialByExpansion
 public import OSRTest.Witnesses.SampleValues
 import OSR.Rubi.Chapter01.Section01_02_01_01.RuleLemmas
 import OSR.Toolkit.IntegerLiterals

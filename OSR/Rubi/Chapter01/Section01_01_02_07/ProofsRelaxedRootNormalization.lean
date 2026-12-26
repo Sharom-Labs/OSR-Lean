@@ -1,6 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_01_02_07.StatedLocallyConstantFactor
+public import OSR.Toolkit.NoCommonDomain
 import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.LocallyConstantRatios
 import OSR.Toolkit.ReciprocalOfLinear
@@ -200,5 +201,21 @@ private theorem root_normalization_054_applies_complex :
     List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
   read_rule
   norm_num [rootNormalizationSample054, PowerExtension.complexWithHeads, Complex.slitPlane]
+
+/-- The sign flip admits no common real point, independently of the coefficient conditions. -/
+theorem rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients_no_common_real_domain : rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.NoCommonRealDomain rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.heads := by
+  refine CalculusRule.noCommonRealDomain_of_not_resultAndIntegrandsDefinedAt fun E _ env _ v hF hO => ?_
+  obtain ⟨w, hw, hR, -⟩ := hO
+  have ha : w "a" = env "a" := by rw [hw "a" (by simp [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting])]; simp [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting]
+  have hb : w "b" = env "b" := by rw [hw "b" (by simp [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting])]; simp [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting]
+  have hx : w "x" = v := by rw [hw "x" (by simp [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting])]; simp [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting]
+  simp only [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting] at hF hR
+  simp only [DefinedWithPowers, evalWithPowers, ha, hb, hx, ↓evalWithPowers_pow_neg_one, ↓definedWithPowers_pow_neg_one_iff] at hF hR
+  have h4 (k : ℤ) : (4 : ℝ)⁻¹ ≠ k := fun h => by
+    have h1 : 0 < k := by exact_mod_cast h ▸ (by norm_num : (0 : ℝ) < (4 : ℝ)⁻¹)
+    have h2 : k < 1 := by exact_mod_cast h ▸ (by norm_num : (4 : ℝ)⁻¹ < (1 : ℝ))
+    omega
+  simp [FieldInterpretation.real, FieldInterpretation.withHeadInterpretation, intValue?_eq_some_iff, h4] at hF hR
+  linarith [hF.1, hR.1]
 
 end OSR.Rubi
