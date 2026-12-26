@@ -1,6 +1,7 @@
 module
 
 public import OSR.HeadSemantics
+public import OSR.Toolkit.LinearCombination
 public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedRules005To041AndVersion4_16Rule006
 import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.HalfPowerExpansionOnSlit
@@ -31,7 +32,8 @@ def rubi01_02_03_02Rule023XPowerOverTrinomialExpansionHalfPowerOffCut : Calculus
 /-- The expansion uses only arithmetic and powers. -/
 noncomputable def rubi01_02_03_02Rule023XPowerOverTrinomialExpansionHalfPowerOffCut.heads : List HeadSemantics := []
 
-private theorem rubi01_02_03_02Rule023XPowerOverTrinomialExpansionHalfPowerOffCut_on_slit (L : InterpretationLaws I P)
+/-- Shared algebraic proof on the domain of the half power. -/
+theorem rubi01_02_03_02Rule023XPowerOverTrinomialExpansionHalfPowerOffCut_on_slit (L : InterpretationLaws I P)
     (H : ∀ u p, P.powDefined u p → (¬ ∃ k : ℤ, p = k) → I.rootDefined u 2) :
     ReductionHoldsForAllExponents I P "x" rubi01_02_03_02Rule023XPowerOverTrinomialExpansionHalfPowerOffCut.conditions
       (undefinedOnBranchCutsOf rubi01_02_03_02Rule023XPowerOverTrinomialExpansionHalfPowerOffCut.body [.var "x"])
@@ -103,7 +105,8 @@ def rubi01_02_03_02Rule024XPowerOverTrinomialExpansionHalfPowerOffCut : Calculus
 /-- The expansion uses only arithmetic and powers. -/
 noncomputable def rubi01_02_03_02Rule024XPowerOverTrinomialExpansionHalfPowerOffCut.heads : List HeadSemantics := []
 
-private theorem rubi01_02_03_02Rule024XPowerOverTrinomialExpansionHalfPowerOffCut_on_slit (L : InterpretationLaws I P)
+/-- Shared algebraic proof on the domain of the half power. -/
+theorem rubi01_02_03_02Rule024XPowerOverTrinomialExpansionHalfPowerOffCut_on_slit (L : InterpretationLaws I P)
     (H : ∀ u p, P.powDefined u p → (¬ ∃ k : ℤ, p = k) → I.rootDefined u 2) :
     ReductionHoldsForAllExponents I P "x" rubi01_02_03_02Rule024XPowerOverTrinomialExpansionHalfPowerOffCut.conditions
       (undefinedOnBranchCutsOf rubi01_02_03_02Rule024XPowerOverTrinomialExpansionHalfPowerOffCut.body [.var "x"])
@@ -185,7 +188,6 @@ private theorem rubi01_02_03_02Rule023XPowerOverTrinomialExpansionHalfPowerOffCu
     norm_num [oddHalfPowerSample, FieldInterpretation.withHeadInterpretation,
       FieldInterpretation.complex, PowerExtension.complexWithHeads, Complex.cpow_ofNat,
       intValue?_eq_some_iff, Complex.mem_slitPlane_iff, complex_sqrt_one]
-
 
 private theorem rubi01_02_03_02Rule024XPowerOverTrinomialExpansionHalfPowerOffCut_applies_complex :
     let r := rubi01_02_03_02Rule024XPowerOverTrinomialExpansionHalfPowerOffCut

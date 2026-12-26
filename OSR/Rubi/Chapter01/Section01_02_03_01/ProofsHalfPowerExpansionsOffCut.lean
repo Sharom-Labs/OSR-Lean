@@ -1,6 +1,7 @@
 module
 
 public import OSR.HeadSemantics
+public import OSR.Toolkit.LinearCombination
 public import OSR.Rubi.Chapter01.Section01_02_03_01.StatedRules001To010AndVersion4_16Rules001To008
 import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.HalfPowerExpansionOnSlit
@@ -32,7 +33,8 @@ def rubi01_02_03_01Rule006OneOverTrinomialExpansionHalfPowerOffCut : CalculusRul
 /-- The expansion uses only arithmetic and powers. -/
 noncomputable def rubi01_02_03_01Rule006OneOverTrinomialExpansionHalfPowerOffCut.heads : List HeadSemantics := []
 
-private theorem rubi01_02_03_01Rule006OneOverTrinomialExpansionHalfPowerOffCut_on_slit (L : InterpretationLaws I P)
+/-- Shared algebraic proof on the domain of the half power. -/
+theorem rubi01_02_03_01Rule006OneOverTrinomialExpansionHalfPowerOffCut_on_slit (L : InterpretationLaws I P)
     (H : ∀ u p, P.powDefined u p → (¬ ∃ k : ℤ, p = k) → I.rootDefined u 2) :
     ReductionHoldsForAllExponents I P "x" rubi01_02_03_01Rule006OneOverTrinomialExpansionHalfPowerOffCut.conditions
       (undefinedOnBranchCutsOf rubi01_02_03_01Rule006OneOverTrinomialExpansionHalfPowerOffCut.body [.var "x"])
