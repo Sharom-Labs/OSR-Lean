@@ -28,7 +28,7 @@ def quadratic := add (.int 1) (.pow (.var "x") (.int 2))
 def root (u : Expr) := Expr.app2 .root u (.int 2)
 
 inductive ChartKind where
-  | twoPowers | linearFactor | rootRatio
+  | twoPowers | linearFactor | rootRatio | overRootTan | threeHalvesOverLinear | threeHalvesOverRoot
 
 def integrand (kind : ChartKind) (y : Expr) :=
   let A := lin "a" "b" y
@@ -37,6 +37,9 @@ def integrand (kind : ChartKind) (y : Expr) :=
   | .twoPowers => mul (.pow A (.var "m")) (.pow C (.var "n"))
   | .linearFactor => mul (.pow A (.var "m")) C
   | .rootRatio => mul (root A) (inv (root C))
+  | .overRootTan => mul C (inv (root (mul (.var "b") y)))
+  | .threeHalvesOverLinear => mul (.pow A (mul (.int 3) (inv (.int 2)))) (inv C)
+  | .threeHalvesOverRoot => mul (.pow A (mul (.int 3) (inv (.int 2)))) (inv (root C))
 
 def chart (r : CalculusRule) (kind : ChartKind) : CalculusRule :=
   { r with
@@ -70,12 +73,13 @@ private theorem chart_holds (E : HeadInterpretation ℝ) (r : CalculusRule) (kin
     refine ⟨(env "f")⁻¹, .of_forall fun x hx => ?_⟩
     let z := env "e" + env "f" * x
     have hQ : 0 < 1 + Real.tan z ^ 2 := by positivity
-    have hC : Real.cos z ≠ 0 := hx.1.1
+    have hC : Real.cos z ≠ 0 := by first | exact hx.1.1 | exact hx.1
     refine ⟨⟨hC, FunctionHasDerivativeAt.tan L.fn hC rfl⟩, ?_, hc, rfl, ?_, mul_ne_zero hQ.ne' hc⟩
     · first
       | exact ⟨⟨hx.1.2, hx.2.2⟩, hQ.ne'⟩
       | exact ⟨hx.1.2, hQ.ne'⟩
       | exact ⟨⟨hx.1.2, hx.2.1.2, hx.2.2⟩, hQ.ne'⟩
+      | exact ⟨⟨hx.2.1.2, hx.2.2⟩, hQ.ne'⟩
     · dsimp only [z] at hQ
       field_simp [hc, hQ.ne']
 
@@ -168,6 +172,76 @@ private theorem real_tan_chart_instance_45 :
     let s : String → ℝ := fun s => if s = "e" then -1 else if s = "d" then 2 else 1
     (∀ c ∈ r.conditions, ConditionHoldsWithPowers I P s c) ∧ DefinedWithPowers I P s r.body := by
   simp [rubi04_03_02_01Rule045TwoPowersOfLinearInTanSubstitutionRealQuadraticJacobian, chart, integrand, coord, angle, lin, RealAffineTanChart.add, RealAffineTanChart.mul, RealAffineTanChart.inv, RealAffineTanChart.root,
+    ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.real,
+    FieldInterpretation.withHeadInterpretation, pow_defined_iff_real, realWithHeads_pow, RealPowerIsDefined, intValue_real_two, intValue_real_neg_one]
+
+/-- The new integral has no trigonometric functions and retains the full Jacobian of the tangent substitution. -/
+def rubi04_03_02_01Rule013LinearInTanOverSqrtTanSubstitutionRealQuadraticJacobian : CalculusRule :=
+  { chart rubi04_03_02_01Rule013LinearInTanOverSqrtTanSubstitution .overRootTan with
+    id := "integration.rubi04_03_02_01Rule013LinearInTanOverSqrtTanSubstitutionRealQuadraticJacobian" }
+
+def rubi04_03_02_01Rule013LinearInTanOverSqrtTanSubstitutionRealQuadraticJacobian.heads : List HeadSemantics := []
+
+theorem rubi04_03_02_01Rule013LinearInTanOverSqrtTanSubstitutionRealQuadraticJacobian_holds_real :
+    rubi04_03_02_01Rule013LinearInTanOverSqrtTanSubstitutionRealQuadraticJacobian.HoldsForAllExponentsWithHeads rubi04_03_02_01Rule013LinearInTanOverSqrtTanSubstitutionRealQuadraticJacobian.heads .real := by
+  refine ⟨by simp [rubi04_03_02_01Rule013LinearInTanOverSqrtTanSubstitutionRealQuadraticJacobian.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
+  exact chart_holds E rubi04_03_02_01Rule013LinearInTanOverSqrtTanSubstitution .overRootTan
+
+private theorem real_tan_chart_instance_13 :
+    let E := HeadInterpretation.none (α := ℝ)
+    let I := FieldInterpretation.real.withHeadInterpretation E
+    let P := PowerExtension.realWithHeads E
+    let r := rubi04_03_02_01Rule013LinearInTanOverSqrtTanSubstitutionRealQuadraticJacobian
+    let s : String → ℝ := fun s => if s = "e" then Real.pi / 4 - 1 else if s = "d" then 2 else 1
+    (∀ c ∈ r.conditions, ConditionHoldsWithPowers I P s c) ∧ DefinedWithPowers I P s r.body := by
+  simp [rubi04_03_02_01Rule013LinearInTanOverSqrtTanSubstitutionRealQuadraticJacobian, chart, integrand, coord, angle, lin, RealAffineTanChart.add, RealAffineTanChart.mul, RealAffineTanChart.inv, RealAffineTanChart.root,
+    ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.real,
+    FieldInterpretation.withHeadInterpretation, pow_defined_iff_real, realWithHeads_pow, RealPowerIsDefined, intValue_real_two, intValue_real_neg_one,
+    Real.tan_pi_div_four, Real.cos_pi_div_four]
+
+/-- The new integral has no trigonometric functions and retains the full Jacobian of the tangent substitution. -/
+def rubi04_03_02_01Rule035ThreeHalvesPowerOfLinearInTanOverLinearInTanExpansionRealQuadraticJacobian : CalculusRule :=
+  { chart rubi04_03_02_01Rule035ThreeHalvesPowerOfLinearInTanOverLinearInTanExpansion .threeHalvesOverLinear with
+    id := "integration.rubi04_03_02_01Rule035ThreeHalvesPowerOfLinearInTanOverLinearInTanExpansionRealQuadraticJacobian" }
+
+def rubi04_03_02_01Rule035ThreeHalvesPowerOfLinearInTanOverLinearInTanExpansionRealQuadraticJacobian.heads : List HeadSemantics := []
+
+theorem rubi04_03_02_01Rule035ThreeHalvesPowerOfLinearInTanOverLinearInTanExpansionRealQuadraticJacobian_holds_real :
+    rubi04_03_02_01Rule035ThreeHalvesPowerOfLinearInTanOverLinearInTanExpansionRealQuadraticJacobian.HoldsForAllExponentsWithHeads rubi04_03_02_01Rule035ThreeHalvesPowerOfLinearInTanOverLinearInTanExpansionRealQuadraticJacobian.heads .real := by
+  refine ⟨by simp [rubi04_03_02_01Rule035ThreeHalvesPowerOfLinearInTanOverLinearInTanExpansionRealQuadraticJacobian.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
+  exact chart_holds E rubi04_03_02_01Rule035ThreeHalvesPowerOfLinearInTanOverLinearInTanExpansion .threeHalvesOverLinear
+
+private theorem real_tan_chart_instance_35 :
+    let E := HeadInterpretation.none (α := ℝ)
+    let I := FieldInterpretation.real.withHeadInterpretation E
+    let P := PowerExtension.realWithHeads E
+    let r := rubi04_03_02_01Rule035ThreeHalvesPowerOfLinearInTanOverLinearInTanExpansionRealQuadraticJacobian
+    let s : String → ℝ := fun s => if s = "e" then -1 else if s = "d" then 2 else 1
+    (∀ c ∈ r.conditions, ConditionHoldsWithPowers I P s c) ∧ DefinedWithPowers I P s r.body := by
+  simp [rubi04_03_02_01Rule035ThreeHalvesPowerOfLinearInTanOverLinearInTanExpansionRealQuadraticJacobian, chart, integrand, coord, angle, lin, RealAffineTanChart.add, RealAffineTanChart.mul, RealAffineTanChart.inv, RealAffineTanChart.root,
+    ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.real,
+    FieldInterpretation.withHeadInterpretation, pow_defined_iff_real, realWithHeads_pow, RealPowerIsDefined, intValue_real_two, intValue_real_neg_one]
+
+/-- The new integral has no trigonometric functions and retains the full Jacobian of the tangent substitution. -/
+def rubi04_03_02_01Rule036ThreeHalvesPowerOfLinearInTanOverSqrtOfLinearInTanExpansionRealQuadraticJacobian : CalculusRule :=
+  { chart rubi04_03_02_01Rule036ThreeHalvesPowerOfLinearInTanOverSqrtOfLinearInTanExpansion .threeHalvesOverRoot with
+    id := "integration.rubi04_03_02_01Rule036ThreeHalvesPowerOfLinearInTanOverSqrtOfLinearInTanExpansionRealQuadraticJacobian" }
+
+def rubi04_03_02_01Rule036ThreeHalvesPowerOfLinearInTanOverSqrtOfLinearInTanExpansionRealQuadraticJacobian.heads : List HeadSemantics := []
+
+theorem rubi04_03_02_01Rule036ThreeHalvesPowerOfLinearInTanOverSqrtOfLinearInTanExpansionRealQuadraticJacobian_holds_real :
+    rubi04_03_02_01Rule036ThreeHalvesPowerOfLinearInTanOverSqrtOfLinearInTanExpansionRealQuadraticJacobian.HoldsForAllExponentsWithHeads rubi04_03_02_01Rule036ThreeHalvesPowerOfLinearInTanOverSqrtOfLinearInTanExpansionRealQuadraticJacobian.heads .real := by
+  refine ⟨by simp [rubi04_03_02_01Rule036ThreeHalvesPowerOfLinearInTanOverSqrtOfLinearInTanExpansionRealQuadraticJacobian.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
+  exact chart_holds E rubi04_03_02_01Rule036ThreeHalvesPowerOfLinearInTanOverSqrtOfLinearInTanExpansion .threeHalvesOverRoot
+
+private theorem real_tan_chart_instance_36 :
+    let E := HeadInterpretation.none (α := ℝ)
+    let I := FieldInterpretation.real.withHeadInterpretation E
+    let P := PowerExtension.realWithHeads E
+    let r := rubi04_03_02_01Rule036ThreeHalvesPowerOfLinearInTanOverSqrtOfLinearInTanExpansionRealQuadraticJacobian
+    let s : String → ℝ := fun s => if s = "e" then -1 else if s = "d" then 2 else 1
+    (∀ c ∈ r.conditions, ConditionHoldsWithPowers I P s c) ∧ DefinedWithPowers I P s r.body := by
+  simp [rubi04_03_02_01Rule036ThreeHalvesPowerOfLinearInTanOverSqrtOfLinearInTanExpansionRealQuadraticJacobian, chart, integrand, coord, angle, lin, RealAffineTanChart.add, RealAffineTanChart.mul, RealAffineTanChart.inv, RealAffineTanChart.root,
     ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.real,
     FieldInterpretation.withHeadInterpretation, pow_defined_iff_real, realWithHeads_pow, RealPowerIsDefined, intValue_real_two, intValue_real_neg_one]
 
