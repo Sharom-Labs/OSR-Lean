@@ -1,13 +1,14 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_04_01.ProofsRules001To026ByRewriting
-public import OSR.Rubi.Chapter01.Section01_04_01.ProofsRules034To057ByRewriting
-public import OSR.Rubi.Chapter01.Section01_04_01.ProofsRules062To066OfPowerOfQuotientOfBinomialByBinomialAndXPowerByRewriting
-public import OSR.Rubi.Chapter01.Section01_04_01.ProofsRules026To057
-public import OSR.Rubi.Chapter01.Section01_04_01.ProofsLocallyConstantFactor
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedRules001To077WithFunctionFactor
-public import OSR.Toolkit.ArbitraryFactor
-public import OSR.Toolkit.WithoutHeads
+import OSR.Rubi.Chapter01.Section01_04_01.ProofsLocallyConstantFactor
+import OSR.Rubi.Chapter01.Section01_04_01.ProofsRules026To057
+import OSR.Rubi.Chapter01.Section01_04_01.ProofsRules042To046WithPowersOfBinomialByRewriting
+import OSR.Rubi.Chapter01.Section01_04_01.ProofsRules052To055OfFunctionByRewriting
+import OSR.Rubi.Chapter01.Section01_04_01.ProofsRules056To057OfFunctionAndPowerOfQuotientOfBinomialByBinomialByRewriting
+import OSR.Rubi.Chapter01.Section01_04_01.ProofsRules062To066OfPowerOfQuotientOfBinomialByBinomialAndXPowerByRewriting
+import OSR.Toolkit.ArbitraryFactor
+import OSR.Toolkit.WithoutHeads
 
 @[expose] public section
 
