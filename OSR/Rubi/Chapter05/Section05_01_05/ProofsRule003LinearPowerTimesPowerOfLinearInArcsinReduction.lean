@@ -5,7 +5,6 @@ public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.Chapter05.Section05_01_05.StatedRules001To064
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
-import OSR.Toolkit.ConditionWeakening
 import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
@@ -116,23 +115,19 @@ variable [CharZero 𝕜]
 
 omit [CharZero 𝕜] in
 /-- 5.1.5 #3: raising `m` by 1 and lowering `n` by 1. -/
-def rubi05_01_05Rule003LinearPowerTimesPowerOfLinearInArcsinReductionListCopyWithDenominatorConditions : CalculusRule := { rubi05_01_05Rule003LinearPowerTimesPowerOfLinearInArcsinReductionListCopyNondegenerate with
-  id := "integration.rubi05_01_05Rule003LinearPowerTimesPowerOfLinearInArcsinReductionListCopyWithDenominatorConditions"
-  legacyId := some "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.5 u (a+b arcsin(c x))^n:3"
-  conditions := [.ne (.app2 .mul (.var "e") (.app2 .add (.var "m") (.int 1))) (.int 0)] }
-
-theorem rubi05_01_05Rule003LinearPowerTimesPowerOfLinearInArcsinReductionListCopyWithDenominatorConditions_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
+theorem rubi05_01_05Rule003LinearPowerTimesPowerOfLinearInArcsinReductionListCopyNondegenerate_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
     (ic : InverseFunctionDerivativeLaws I) (oc : StrictOrderLaws I) :
-    ReductionHoldsForAllExponents I P "x" rubi05_01_05Rule003LinearPowerTimesPowerOfLinearInArcsinReductionListCopyWithDenominatorConditions.conditions
-      rubi05_01_05Rule003LinearPowerTimesPowerOfLinearInArcsinReductionListCopyWithDenominatorConditions.body rubi05_01_05Rule003LinearPowerTimesPowerOfLinearInArcsinReductionListCopyWithDenominatorConditions.result
-      rubi05_01_05Rule003LinearPowerTimesPowerOfLinearInArcsinReductionListCopyWithDenominatorConditions.integrals := by
+    ReductionHoldsForAllExponents I P "x" rubi05_01_05Rule003LinearPowerTimesPowerOfLinearInArcsinReductionListCopyNondegenerate.conditions
+      rubi05_01_05Rule003LinearPowerTimesPowerOfLinearInArcsinReductionListCopyNondegenerate.body rubi05_01_05Rule003LinearPowerTimesPowerOfLinearInArcsinReductionListCopyNondegenerate.result
+      rubi05_01_05Rule003LinearPowerTimesPowerOfLinearInArcsinReductionListCopyNondegenerate.integrals := by
   intro env hcs t hF
-  simp [rubi05_01_05Rule003LinearPowerTimesPowerOfLinearInArcsinReductionListCopyWithDenominatorConditions, rubi05_01_05Rule003LinearPowerTimesPowerOfLinearInArcsinReductionListCopyNondegenerate, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hcs hF ⊢
+  simp [rubi05_01_05Rule003LinearPowerTimesPowerOfLinearInArcsinReductionListCopyNondegenerate, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "m" = m, env
     "n" = n at *
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨hba, hbb, hbc⟩ := hF
-  obtain ⟨hn2, hn3⟩ := hcs
+  obtain ⟨hi1, ho1, hn1, hn2, hn3⟩ := hcs
+  have ho1n := oc.ne _ _ ho1
   have hbbn := ic.eventually_root_defined_and_ne_zero_of_arcsin_mul (r := fun x => 1 + (-(c ^ 2 * x ^ 2))) hbb (fun x => by ring)
   have hbbr3 : ∀ᶠ x in 𝓝 t, I.rootDefined (1 + (-(c ^ 2 * x ^ 2))) 2 := hbbn.1
   have hbbs3 : ∀ᶠ x in 𝓝 t, ¬I.root (1 + (-(c ^ 2 * x ^ 2))) 2 = 0 ∨ P.powDefined
@@ -181,22 +176,6 @@ theorem rubi05_01_05Rule003LinearPowerTimesPowerOfLinearInArcsinReductionListCop
   field_simp
   subst hw1 hz1 hz3
   grind
-
-theorem rubi05_01_05Rule003LinearPowerTimesPowerOfLinearInArcsinReductionListCopyNondegenerate_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
-    (ic : InverseFunctionDerivativeLaws I) (oc : StrictOrderLaws I) :
-    ReductionHoldsForAllExponents I P "x" rubi05_01_05Rule003LinearPowerTimesPowerOfLinearInArcsinReductionListCopyNondegenerate.conditions
-      rubi05_01_05Rule003LinearPowerTimesPowerOfLinearInArcsinReductionListCopyNondegenerate.body rubi05_01_05Rule003LinearPowerTimesPowerOfLinearInArcsinReductionListCopyNondegenerate.result
-      rubi05_01_05Rule003LinearPowerTimesPowerOfLinearInArcsinReductionListCopyNondegenerate.integrals :=
-  ReductionHoldsForAllExponents.of_implied_conditions
-    (ConditionsImply.of_subset (by simp [List.Subset, rubi05_01_05Rule003LinearPowerTimesPowerOfLinearInArcsinReductionListCopyNondegenerate, rubi05_01_05Rule003LinearPowerTimesPowerOfLinearInArcsinReductionListCopyWithDenominatorConditions]))
-    (rubi05_01_05Rule003LinearPowerTimesPowerOfLinearInArcsinReductionListCopyWithDenominatorConditions_holds_of_laws I P K ic oc)
-
-theorem rubi05_01_05Rule003LinearPowerTimesPowerOfLinearInArcsinReductionListCopyWithDenominatorConditions_holds_real : rubi05_01_05Rule003LinearPowerTimesPowerOfLinearInArcsinReductionListCopyWithDenominatorConditions.HoldsForAllExponents .real :=
-  rubi05_01_05Rule003LinearPowerTimesPowerOfLinearInArcsinReductionListCopyWithDenominatorConditions_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real InverseFunctionDerivativeLaws.real StrictOrderLaws.real
-
-theorem rubi05_01_05Rule003LinearPowerTimesPowerOfLinearInArcsinReductionListCopyWithDenominatorConditions_holds_complex : rubi05_01_05Rule003LinearPowerTimesPowerOfLinearInArcsinReductionListCopyWithDenominatorConditions.HoldsForAllExponents .complex :=
-  rubi05_01_05Rule003LinearPowerTimesPowerOfLinearInArcsinReductionListCopyWithDenominatorConditions_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex
-    StrictOrderLaws.complex
 
 theorem rubi05_01_05Rule003LinearPowerTimesPowerOfLinearInArcsinReductionListCopyNondegenerate_holds_real : rubi05_01_05Rule003LinearPowerTimesPowerOfLinearInArcsinReductionListCopyNondegenerate.HoldsForAllExponents .real :=
   rubi05_01_05Rule003LinearPowerTimesPowerOfLinearInArcsinReductionListCopyNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real InverseFunctionDerivativeLaws.real StrictOrderLaws.real
