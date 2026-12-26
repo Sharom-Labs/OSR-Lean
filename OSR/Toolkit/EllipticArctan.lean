@@ -20,7 +20,7 @@ root of the product.
 
 namespace OSR.Toolkit
 
-open OSR OSR.Calculus OSR.Heads Filter Topology
+open OSR OSR.Calculus OSR.FractionalPower OSR.Heads Filter Topology
 
 private theorem cos_complex_arctan {y : ℂ} (hy : 1 + y ^ 2 ∈ Complex.slitPlane) :
     Complex.cos (Complex.arctan y) = (ComplexFunctions.sqrt (1 + y ^ 2))⁻¹ := by
@@ -282,5 +282,44 @@ theorem hasDerivAt_elliptic_double_arctan_quartic {a b c q m t : ℂ} (ha : a �
     rw [div_eq_mul_inv, div_eq_mul_inv]
     field_simp [hq]
     ring
+
+/-- The two double-arctangent cuts are thin whenever their expression evaluations have the
+standard rational forms. The second cut is considered only after excluding poles of its radicand. -/
+theorem branchCutsAreThin_of_double_arctan_quartic {E : HeadInterpretation ℂ} {x : String} {cs : List Condition}
+    {F U V : Expr}
+    (h : ∀ env : String → ℂ,
+      (∀ c ∈ cs, ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
+        (PowerExtension.complexWithHeads E) env c) →
+      let I := FieldInterpretation.complex.withHeadInterpretation E
+      let P := PowerExtension.complexWithHeads E
+      ∃ q m : ℂ, q ≠ 0 ∧ m ≠ 0 ∧
+        (∀ v : ℂ, DefinedWithPowers I P (Function.update env x v) U ∧
+          evalWithPowers I P (Function.update env x v) U = 1 + (q * v) ^ 2) ∧
+        (∀ v : ℂ, 1 + (q * v) ^ 2 ≠ 0 → DefinedWithPowers I P (Function.update env x v) V ∧
+          evalWithPowers I P (Function.update env x v) V =
+            1 - m * (4 * (q * v) ^ 2 / (1 + (q * v) ^ 2) ^ 2))) :
+    BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
+      x cs F [V, U] := by
+  refine BranchCutsAreThin.cons (branchCutsAreThin_of_hasNonzeroDerivativeNear ?_)
+    (branchCutsAreThin_of_hasNonzeroDerivativeNear ?_)
+  · intro env hc t _ e he
+    obtain rfl := List.mem_singleton.1 he
+    obtain ⟨q, m, hq, hm, hU, hV⟩ := h env hc
+    refine ⟨.of_forall fun v => (hU v).1, ?_⟩
+    refine (((HasNonzeroDerivativeNear.sq t).const_mul (pow_ne_zero 2 hq)).const_add 1).congr fun v => ?_
+    simpa only [mul_pow] using (hU v).2
+  · intro env hc t hF e he
+    obtain rfl := List.mem_singleton.1 he
+    obtain ⟨q, m, hq, hm, hU, hV⟩ := h env hc
+    have hU0 : ∀ᶠ v in 𝓝 t, 1 + (q * v) ^ 2 ≠ 0 := hF.mono fun v hv => by
+      have hs := ((definedWithPowers_undefinedOnBranchCutsOf_complex F [U]).1 hv).2 U (by simp)
+      exact (hU v).2 ▸ Complex.slitPlane_ne_zero hs.2
+    refine ⟨hU0.mono fun v hv => (hV v hv).1, ?_⟩
+    obtain ⟨d, hd⟩ := double_arctan_radicand_hasNonzeroDerivativeNear hm hq hU0
+    refine ⟨d, ?_⟩
+    filter_upwards [hd, nhdsWithin_le_nhds hU0] with v hv hu
+    refine ⟨hv.1.congr_of_eventuallyEq ?_, hv.2⟩
+    have hC : ContinuousAt (fun y : ℂ => 1 + (q * y) ^ 2) v := by fun_prop
+    exact (hC.eventually_ne hu).mono fun y hy => (hV y hy).2
 
 end OSR.Toolkit
