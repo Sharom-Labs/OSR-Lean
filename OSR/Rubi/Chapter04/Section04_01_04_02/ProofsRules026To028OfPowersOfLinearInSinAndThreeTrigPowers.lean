@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_01_04_02.StatedRules001To042
+public import OSR.Rubi.Chapter04.Section04_01_04_02.StatedRules015To029WithPowersOfLinearInSin
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.TrigReduction

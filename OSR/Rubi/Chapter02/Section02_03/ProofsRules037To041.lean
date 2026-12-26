@@ -2,12 +2,15 @@ module
 
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter02.Section02_03.Lemmas
-public import OSR.Rubi.Chapter02.Section02_03.StatedRules001To111AndUnreleasedRule090AndVersion4_16Rules001To061
+public import OSR.Rubi.Chapter02.Section02_03.StatedRules036To051OfExpOfLinearInLinearOrQuadratic
 import OSR.Decide
 import OSR.IntegrationFindings
+import OSR.Rubi.Chapter02.Section02_03.StatedRules001To035OfExpOfLinearOrBinomialInLinear
+import OSR.Rubi.Chapter02.Section02_03.StatedRules053To076WithPowersOfLinearInExp
+import OSR.Rubi.Chapter02.Section02_03.StatedRules077To111AndUnreleasedRule090OfExpOfPowersOfLinearInLogAndGeneralForms
 import OSR.Toolkit.Exponential
 import OSR.Toolkit.General
-import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerLiterals -- shake: keep (Lean needs it here; no declaration says why)
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

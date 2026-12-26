@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_01_05.StatedRules001To058
+public import OSR.HeadSemantics
+public import OSR.Rubi.Chapter01.Section01_02_01_05.StatedRules042To058WithPowersOfLinear
 import OSR.Toolkit.FractionalRoots
 import OSR.Toolkit.LinearFactorsOfQuadratic
 import OSR.Toolkit.QuarticRootFactors
