@@ -1,9 +1,11 @@
 module
 
+public import OSR.FractionalPower.Functions
 public import OSR.Rubi.Chapter04.Section04_01_01_03.StatedRules001To028
-public import OSR.Rubi.Chapter04.Section04_01_02_02.ProofsRules001To025OfCosPowerAndTwoPowersOfLinearInSin
+public import OSR.Rubi.Chapter04.Section04_01_02_02.ProofsRules001To002WithPowersOfCosAndLinearInSin
 public import OSR.Rubi.Chapter04.Section04_03_11.StatedRules001To024
 public import OSR.Rubi.Chapter04.Section04_05_11.StatedRules001To018
+public import OSR.Toolkit.Sine
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
 import OSR.Toolkit.General

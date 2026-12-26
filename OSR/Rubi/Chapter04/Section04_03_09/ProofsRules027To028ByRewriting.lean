@@ -1,11 +1,10 @@
 module
 
 public import OSR.Calculus
-public import OSR.Toolkit.RubiProvenance
 public import OSR.Rubi.Chapter04.Section04_03_09.StatedRules001To028
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
-import OSR.Rubi.Chapter04.Section04_03_09.ProofsRules001To022
+import OSR.Rubi.Chapter04.Section04_03_09.ProofsRule020CotPowerTimesPowerOfTrinomialInCotSubstitution
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LogarithmProducts
 import OSR.Toolkit.Sine
