@@ -1,10 +1,11 @@
 module
 
-public import OSR.Rubi.Chapter03.Section03_01_02.ProofsRules001To011OfXPower
+public import OSR.Rubi.Chapter03.Section03_01_02.ProofsRule007XPowerOverLogOfXPowerSubstitution
+public import OSR.Rubi.Chapter03.Section03_01_02.ProofsRules001To002OfX
 import OSR.Semantics -- shake: keep
-
+meta import OSR.Rubi.Chapter03.Section03_01_02.ProofsRule007XPowerOverLogOfXPowerSubstitution
+meta import OSR.Rubi.Chapter03.Section03_01_02.ProofsRules001To002OfX
 meta import OSR.Semantics -- shake: keep
-meta import OSR.Rubi.Chapter03.Section03_01_02.ProofsRules001To011OfXPower
 
 @[expose] public section
 

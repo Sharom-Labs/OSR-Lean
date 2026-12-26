@@ -1,13 +1,15 @@
 module
 
 public import OSR.Rubi.Chapter04.Section04_01_01_01.StatedRules001To036
-public import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules026To050ByReduction
+public import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules039To043OfSqrtOfLinearInSin
+import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.WithExt
 import OSR.IntegrationFindings
 import OSR.Toolkit.General
 import OSR.Toolkit.IsolatedCutPoints
 import OSR.Toolkit.PiecewiseLinearRoots
+import OSR.Toolkit.TrigReduction
 import OSR.Toolkit.VariesQuadratic
 import OSR.Toolkit.WeakerConditions
 

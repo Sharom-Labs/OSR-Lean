@@ -4,7 +4,7 @@ public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.Chapter05.Section05_03_02.StatedRules005To024
 import OSR.FractionalPower.WithExt
-import OSR.Rubi.Chapter05.Section05_03_02.ProofsRules005To024OfXPower
+import OSR.Rubi.Chapter05.Section05_03_02.ProofsRules005To009WithPowersOfXBySubstitution
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.BranchCutSubstitution
 import OSR.Toolkit.LawsWithHeads

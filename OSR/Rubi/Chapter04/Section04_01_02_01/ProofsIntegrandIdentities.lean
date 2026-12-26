@@ -2,8 +2,17 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules001To102
 public import OSR.Toolkit.LinearCombination
-import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules026To050ByReduction -- shake: keep (proof discovery)
-import OSR.Toolkit.ReductionFormula
+import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRule026SinSquaredTimesPowerOfLinearInSinReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRule027PowerOfLinearInSinTimesSquareOfLinearInSinReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRule028PowerOfLinearInSinTimesSquareOfLinearInSinReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRule029TwoPowersOfLinearInSinReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRule050TwoPowersOfLinearInSinReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules030To031OfTwoPowersOfLinearInSinByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules032To035WithPowersOfLinearInSinByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules036To038WithPowersOfLinearInSin -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules039To043OfSqrtOfLinearInSin -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules044To045OfSqrtOfLinearInSin -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules046To049WithPowersOfLinearInSin -- shake: keep (proof discovery)
 
 @[expose] public section
 

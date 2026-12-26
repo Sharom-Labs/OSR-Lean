@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter03.Section03_01_02.ProofsRules001To011OfXPower
+public import OSR.Rubi.Chapter03.Section03_01_02.ProofsRule007XPowerOverLogOfXPowerSubstitution
+public import OSR.Rubi.Chapter03.Section03_01_02.ProofsRules008To009OfXPower -- shake: keep (proof discovery)
 public import OSR.Toolkit.BasePowers
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.FactorReduction
