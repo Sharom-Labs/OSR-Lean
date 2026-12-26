@@ -1,0 +1,195 @@
+module
+
+public import OSR.Rubi.Chapter01.Section01_01_02_02.StatedRule039
+public import OSR.Toolkit.Hypergeometric2F1Calc
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.Chapter01.Section01_01_02_02.ProofsRule039XPowerTimesQuadraticBinomialPowerClosedForm
+import OSR.Toolkit.BinomialClosedFormsOffCut
+import OSR.Toolkit.EllipticPiComplex
+import OSR.Toolkit.Hypergeometric2F1Range
+import OSR.Toolkit.LawsWithHeads
+
+/-!
+# `(c x)^m (a + b x²)^p` for negative integers `p`
+
+The closed form with `₂F₁` holds for every integer `p` off the cut `1 + b x²/a ≤ 0` of the hypergeometric function, where the result has no value for negative `p`.
+Over ℝ it holds without an exception if `b/a ≥ 0`.
+-/
+
+@[expose] public section
+noncomputable section
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} {F : 𝕜 → 𝕜 → 𝕜 → 𝕜 → 𝕜} {Off : 𝕜 → Prop}
+
+/-- The printed result holds for every integer `p` wherever `1 + b x^2/a` is off the cut of the hypergeometric function, `(-∞, 0]`. -/
+def rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts : CalculusRule := { rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedForm with
+  id := rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedForm.id ++ "AwayFromBranchCuts"
+  conditions := [.or (.int (.var "p")) (.gt (.var "a") (.int 0)),
+    .ne (.var "a") (.int 0),
+    .or (.nint (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1))))) (.gt (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1)))) (.int 0))]
+  offCutReal := [(.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "x") (.int 2))) (.pow (.var "a") (.int (-1)))))]
+  offCutComplex := [(.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "x") (.int 2))) (.pow (.var "a") (.int (-1)))))]
+  description := "RUBI 1.1.2.2 #40 for every integer p, off the cut of the hypergeometric function" }
+
+/-- The heads `rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts` uses, with their registered meanings. -/
+def rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts.heads : List HeadSemantics := [OSR.Heads.hypergeometric2F1]
+
+/-- The rule at a point where the listed expression `1 + b x^2/a` is off the cut, over ℝ and over ℂ. -/
+theorem rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts_at_point [CharZero 𝕜] (K : PowerDerivativeLaws I P) (A : PowerAlgebraLaws I P)
+    (H : Hypergeometric2F1DerivativeLaws I P F Off) (env : String → 𝕜) (hcs : ∀ c ∈ rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts.conditions, ConditionHoldsWithPowers I P env c) (t : 𝕜)
+    (hF : ∀ᶠ v in 𝓝 t, DefinedWithPowers I P (Function.update env "x" v) rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts.body)
+    (ho : ∀ᶠ v in 𝓝 t, ∀ e ∈ rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts.offCutReal, Off (1 - evalWithPowers I P (Function.update env "x" v) e)) :
+    (∀ᶠ v in 𝓝 t, DefinedWithPowers I P (Function.update env "x" v) rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts.result) ∧
+      HasDerivAt (fun v => evalWithPowers I P (Function.update env "x" v) rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts.result)
+        (evalWithPowers I P (Function.update env "x" t) rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts.body) t := by
+  simp [rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts, rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedForm, ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, H.head, H.dom,
+    I.toInt?_eq, K.pow_neg_one, K.pow_two] at hcs hF ho ⊢
+  generalize env "c" = c, env "m" = m, env "a" = a, env "b" = b, env "p" = p at *
+  obtain ⟨h1, h0, hB⟩ := hcs
+  have hB' := H.not_isNonpositiveInteger_of_ne_intCast_or_pos hB
+  have hm : m + 1 ≠ 0 := left_ne_zero_of_mul (Hypergeometric2F1DerivativeLaws.ne_zero_of_not_isNonpositiveInteger hB')
+  obtain ⟨hF1, hF2⟩ := hF
+  have p1 := hF1.self_of_nhds
+  have p2 := hF2.self_of_nhds
+  have u0 := K.ne_zero _ _ p1
+  have hc : c ≠ 0 := left_ne_zero_of_mul u0
+  have t0 : t ≠ 0 := right_ne_zero_of_mul u0
+  refine ⟨⟨⟨⟨(H.pow_eq_mul_pow_inv_mul_of_int_or_pos K A h0 h1 p2).1, hF1.mono fun v hv => K.defined_add_one hv⟩,
+    .inl ⟨hc, hm⟩⟩, .inl h0, ho.mono fun v hv => .inl ⟨rfl, hB', .inl hv⟩⟩, ?_⟩
+  have h := (H.hasDerivAt_binomial_power_antiderivative_of_off K A (w := fun v => v ^ 2) (y := fun v => P.pow (c * v) (m + 1))
+    (ρ := 2 * t⁻¹) h0 h1 hB' rfl p2 ho.self_of_nhds ((hasDerivAt_pow 2 t).congr_deriv (by push_cast; field_simp))
+    ((K.hasDerivAt_const_mul_pow_div (K.defined_add_one p1)).congr_deriv (by field_simp))).mul_const
+      ((m + 1)⁻¹ * c⁻¹)
+  refine (h.congr_deriv ?_).congr_of_eventuallyEq (.of_forall fun v => by ring)
+  rw [K.pow_add_one m u0]
+  field_simp
+
+
+/-- For a negative integer exponent the result has no value on the cut, so no point is left out without need. -/
+theorem rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts_result_undefined_on_cut [CharZero 𝕜] (K : PowerDerivativeLaws I P) (H : Hypergeometric2F1DerivativeLaws I P F Off)
+    (env : String → 𝕜) (k : ℕ) (hk : env "p" = -((k : 𝕜) + 1)) (hz : ∀ e ∈ rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts.offCutReal, ¬Off (1 - evalWithPowers I P env e)) :
+    ¬DefinedWithPowers I P env rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts.result := by
+  simp [rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts, rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedForm, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, H.dom, K.pow_neg_one, K.pow_two,
+    hk] at hz ⊢
+  intros
+  exact not_hypergeometric2F1Domain_of_not_off k hz
+
+/-- Over ℝ some open interval is left. -/
+theorem rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts_leaves_a_point (E : HeadInterpretation ℝ) :
+    BranchCutsLeaveAPoint (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) "x"
+      rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts.conditions rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts.body rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts.offCutReal := by
+  intro env hcs ⟨t, hF⟩
+  have K := PowerDerivativeLaws.realWithHeads E
+  have L := (PowerOffCutLaws.real E).scale
+  have ht := hF.self_of_nhds
+  simp only [definedWithPowers_undefinedOnBranchCutsOf_real]
+  simp [rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts, rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedForm, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.toInt?_eq, K.pow_neg_one, K.pow_two] at hcs ht ⊢
+  generalize env "c" = c, env "m" = m, env "a" = a, env "b" = b, env "p" = p at *
+  obtain ⟨h1, h0, -⟩ := hcs
+  obtain ⟨p1, -⟩ := ht
+  obtain ⟨s, hs⟩ := real_binomial_off_cut_leaves_a_point E (b := b) h0 two_ne_zero h1
+    (by exact_mod_cast K.int_defined t 2 (right_ne_zero_of_mul (K.ne_zero _ _ p1)))
+  simp only [Real.rpow_two] at hs
+  refine ⟨s, ⟨hs.mono fun x ⟨⟨σ, h2, h3⟩, _⟩ => ?_, hs.mono fun x h => h.2.2.1⟩, .inl h0, hs.mono fun x h => h.2.2.2⟩
+  rw [show c * x = σ * (c * t) by rw [h3]; ring]
+  exact L _ _ _ h2 p1
+
+
+/-- Over ℂ the points left out contain no open region. -/
+theorem rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts_thin (E : HeadInterpretation ℂ) :
+    BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x"
+      rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts.conditions rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts.body rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts.offCutComplex := by
+  refine branchCutsAreThin_of_hasNonzeroDerivativeNear_or_mem_slitPlane fun env hcs t hF e he => ?_
+  have K := PowerDerivativeLaws.complexWithHeads E
+  obtain rfl := List.mem_singleton.1 he
+  simp [rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts, rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedForm, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.toInt?_eq, K.pow_neg_one, K.pow_two] at hcs hF ⊢
+  generalize env "c" = c, env "m" = m, env "a" = a, env "b" = b, env "p" = p at *
+  obtain ⟨-, h0, -⟩ := hcs
+  refine ⟨.inl h0, ?_⟩
+  by_cases hb : b = 0
+  · exact .inr (.of_forall fun v => by simp [hb])
+  · exact .inl (((HasNonzeroDerivativeNear.sq t).const_mul (mul_ne_zero (inv_ne_zero h0) hb)).const_add 1 |>.congr fun v => by ring)
+
+
+/-- Instance: `a = b = c = 1`, `m = 1/2`, `p = -2`, at `x = 1`. -/
+theorem rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts_holds_real : rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts.heads .real :=
+  holdsForAllExponentsWithHeads_real_off_cut_of_point rfl rfl (by simp [rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts]) hypergeometric2F1_allHeadsHaveMeaning_real rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts_leaves_a_point
+    fun E hE env hcs t hF ho => rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts_at_point (PowerDerivativeLaws.realWithHeads E) (PowerAlgebraLaws.real_with_heads E)
+      (Hypergeometric2F1DerivativeLaws.real (by simp [rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts.heads]) hE) env hcs t hF
+      (ho.mono fun _ h e he => sub_lt_self 1 (h e he).2)
+
+/-- Instance: `a = b = c = 1`, `m = 1/2`, `p = -2`, at `x = 1`. -/
+theorem rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts_holds_complex : rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts.heads .complex :=
+  holdsForAllExponentsWithHeads_complex_off_cut_of_point rfl rfl (by simp [rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts]) hypergeometric2F1_allHeadsHaveMeaning_complex rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts_thin
+    fun E hE env hcs t hF ho => rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts_at_point (PowerDerivativeLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)
+      (Hypergeometric2F1DerivativeLaws.complex (by simp [rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts.heads]) hE) env hcs t hF
+      (ho.mono fun _ h e he => by rw [sub_sub_cancel]; exact (h e he).2)
+
+/-- The printed result also holds over ℝ for a negative integer `p` if `b/a ≥ 0`: the argument `-b x^2/a` stays below 1. -/
+def rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOne : CalculusRule := { rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedForm with
+  id := rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedForm.id ++ "ArgumentBelowOne"
+  conditions := [.or (.int (.var "p")) (.gt (.var "a") (.int 0)),
+    .or (.or (.nint (.var "p")) (.ge (.var "p") (.int 0))) (.ge (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 0)),
+    .ne (.var "a") (.int 0),
+    .or (.nint (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1))))) (.gt (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1)))) (.int 0))]
+  description := "RUBI 1.1.2.2 #40 also for a negative integer p if b/a >= 0" }
+
+/-- The heads `rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOne` uses, with their registered meanings. -/
+def rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOne.heads : List HeadSemantics := [OSR.Heads.hypergeometric2F1]
+
+/-- Instance: `a = b = c = 1`, `m = 1/2`, `p = -2`, at `x = 1`. -/
+theorem rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOne_holds_real : rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOne.HoldsForAllExponentsWithHeads rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOne.heads .real := by
+  refine ⟨hypergeometric2F1_allHeadsHaveMeaning_real, fun E hE env hcs t hF => ?_⟩
+  have K := PowerDerivativeLaws.realWithHeads E
+  have A := PowerAlgebraLaws.real_with_heads E
+  have H := Hypergeometric2F1DerivativeLaws.real (l := rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOne.heads) (by simp [rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOne.heads]) hE
+  simp only [rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOne, List.forall_mem_cons] at hcs
+  by_cases h : ConditionHoldsWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) env (.or (.nint (.var "p")) (.ge (.var "p") (.int 0)))
+  · refine rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedForm_holds_of_laws K A H env ?_ t hF
+    simp only [rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedForm, List.forall_mem_cons]
+    exact ⟨hcs.1, h, hcs.2.2.1, hcs.2.2.2.1, by simp⟩
+  · refine rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts_at_point K A H env ?_ t hF (hF.mono fun v hv e he => ?_)
+    · simp only [rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts, List.forall_mem_cons]
+      exact ⟨hcs.1, hcs.2.2.1, hcs.2.2.2.1, by simp⟩
+    obtain ⟨-, h1, -⟩ := hcs
+    replace h1 := h1.resolve_left h
+    obtain rfl := List.mem_singleton.1 he
+    refine sub_lt_self 1 ?_
+    simp [rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOne, rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedForm, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.toInt?_eq, K.pow_neg_one, K.pow_two] at hv h1 ⊢
+    generalize env "c" = c, env "m" = m, env "a" = a, env "b" = b, env "p" = p at *
+    have h3 : 0 ≤ b * a⁻¹ := h1.2.elim (fun h : 0 < b * a⁻¹ => h.le) (by rintro (rfl | rfl) <;> simp)
+    linarith [mul_nonneg h3 (sq_nonneg v), show b * v ^ 2 * a⁻¹ = b * a⁻¹ * v ^ 2 by ring]
+
+/-- The parameters of the complex counterexample: `m = 0`, `p = -1`, all others `1`. -/
+private def rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOneSample : String → ℂ := fun s => if s = "m" then 0 else if s = "p" then -1 else 1
+
+/-- Over ℂ the condition is not enough: at `x = 2 i` the integrand is defined, and the argument `-b x^2/a = 4` of the hypergeometric function is on its cut. -/
+theorem rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOne_not_holds_complex : ¬rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOne.HoldsForAllExponentsWithHeads rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOne.heads .complex := by
+  intro h
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  have K := PowerDerivativeLaws.complexWithHeads E
+  have H := Hypergeometric2F1DerivativeLaws.complex (l := rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOne.heads) (by simp [rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOne.heads]) hE
+  have two : ∀ u : ℂ, u ^ (2 : ℂ) = u ^ 2 := fun u => Complex.cpow_ofNat u 2
+  have e2 : (2 * Complex.I) ^ 2 = -4 := by rw [mul_pow, Complex.I_sq]; norm_num
+  have half : ∀ k : ℤ, ((2 : ℂ))⁻¹ ≠ k := fun k h => by
+    have h1 : ((2 * k : ℤ) : ℂ) = ((1 : ℤ) : ℂ) := by push_cast; rw [← h]; norm_num
+    exact absurd (Int.cast_injective h1) (by omega)
+  refine not_antiderivativeHoldsForAllExponents_of_result_not_defined (x := "x") rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOneSample (2 * Complex.I) ?_ ?_ ?_ (h.2 E hE)
+  · simp only [rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOne, List.forall_mem_cons]
+    norm_num [rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOneSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
+      PowerExtension.complexWithHeads, Complex.cpow_neg_one, half, intValue?_eq_some_iff]
+  · have c1 : ContinuousAt (fun v : ℂ => 1 + v ^ 2) (2 * Complex.I) := by fun_prop
+    filter_upwards [c1.eventually_ne (by rw [e2]; norm_num : (1 : ℂ) + (2 * Complex.I) ^ 2 ≠ 0),
+      continuousAt_id.eventually_ne (by simp : id (2 * Complex.I) ≠ 0)] with v h1 h2
+    have h2 : v ≠ 0 := h2
+    simp [rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOne, rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedForm, rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOneSample, DefinedWithPowers, evalWithPowers, K.pow_two]
+    exact ⟨.inr ⟨h2, 0, by simp⟩, .inr ⟨h1, -1, by simp⟩⟩
+  · refine rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormAwayFromBranchCuts_result_undefined_on_cut K H _ 0 (by simp [rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOneSample]) fun e he => ?_
+    obtain rfl := List.mem_singleton.1 he
+    simp [rubi01_01_02_02Rule039XPowerTimesQuadraticBinomialPowerClosedFormArgumentBelowOneSample, evalWithPowers, PowerExtension.complexWithHeads, two, e2, Complex.mem_slitPlane_iff]
+
+end OSR.Rubi
