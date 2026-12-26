@@ -1,7 +1,9 @@
 module
 
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules007To078
-public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules001To077AndVersion4_16Rule033
+public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules019To040OfExpOfArctanTimesXPowersOrOfLinear
+public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules043To056OfExpOfArccot
+public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules058To071OfExpOfArccotAndPowersOfQuadraticBinomial
 import OSR.Toolkit.BranchCutConstants
 import OSR.Toolkit.ConjugatePowers
 import OSR.Toolkit.CutResultLaws

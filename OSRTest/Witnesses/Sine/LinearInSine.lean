@@ -4,7 +4,7 @@ public import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules039To043OfSqrtOfL
 public import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules044To045OfSqrtOfLinearInSin
 public import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules046To049WithPowersOfLinearInSin
 public import OSR.Rubi.Chapter04.Section04_01_02_02.ProofsRules001To002WithPowersOfCosAndLinearInSin
-public import OSR.Rubi.Chapter04.Section04_01_03_01.StatedRules002To046
+public import OSR.Rubi.Chapter04.Section04_01_03_01.StatedRules014To025WithPowersOfLinearInSin
 public import OSRTest.Witnesses.Applies
 public import OSRTest.Witnesses.SampleValues
 import Mathlib.Tactic.Linter.Style

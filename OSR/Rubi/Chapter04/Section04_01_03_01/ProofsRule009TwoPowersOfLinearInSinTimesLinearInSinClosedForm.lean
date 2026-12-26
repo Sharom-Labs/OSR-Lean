@@ -3,7 +3,9 @@ module
 public import OSR.FractionalPower.Toolkit
 public import OSR.Toolkit.ExpressionAbbreviations
 import OSR.IntegrationFindings
-import OSR.Rubi.Chapter04.Section04_01_03_01.StatedRules002To046
+import OSR.Rubi.Chapter04.Section04_01_03_01.StatedRules002To013WithPowersOfLinearInSin
+import OSR.Rubi.Chapter04.Section04_01_03_01.StatedRules014To025WithPowersOfLinearInSin
+import OSR.Rubi.Chapter04.Section04_01_03_01.StatedRules026To046WithPowersOfLinearInSinOrCos
 import OSR.Toolkit.Sine
 import OSR.Toolkit.Trigonometric
 

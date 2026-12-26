@@ -9,7 +9,7 @@ import OSRText.Json
 # The exported text of calculus rules
 
 Rules, conformance cases, and reports of the calculus rule sets (`OSR.Calculus.CalculusRule`), without any audit.
-`OSRExport/Catalogues.lean` uses it for the calculus set and `OSRExport/Integration.lean` for the sections of
+`OSRExport/CalculusRuleSets.lean` uses it for the calculus set and `OSRExport/Integration.lean` for the sections of
 the Integration set.
 -/
 
