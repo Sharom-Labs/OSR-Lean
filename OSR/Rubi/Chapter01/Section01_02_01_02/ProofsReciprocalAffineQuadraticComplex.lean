@@ -21,7 +21,7 @@ private theorem eventually_slit_at_zero (g : ℂ → ℂ) (hg : ContinuousAt g 0
 
 def reciprocalQuadraticNames : ReciprocalAffineNames := ⟨"a", some "b", "c", "d", "e", "m"⟩
 
-private theorem reciprocalQuadratic_sample_body (E : HeadInterpretation ℂ) :
+private theorem reciprocal_quadratic_sample_body (E : HeadInterpretation ℂ) :
     ∀ᶠ x in 𝓝 (0 : ℂ), DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
       (PowerExtension.complexWithHeads E) (Function.update reciprocalAffineSample "x" x) reciprocalQuadraticNames.body := by
   have hL := eventually_slit_at_zero (fun x => 1 + x) (by fun_prop) (by norm_num)
@@ -34,7 +34,7 @@ private theorem reciprocalQuadratic_sample_body (E : HeadInterpretation ℂ) :
     ReciprocalAffineNames.e, ReciprocalAffineNames.m, DefinedWithPowers, evalWithPowers,
     PowerExtension.complexWithHeads, Complex.cpow_ofNat, hx,hq]
 
-private theorem reciprocalQuadratic_sample_chart (E : HeadInterpretation ℂ) :
+private theorem reciprocal_quadratic_sample_chart (E : HeadInterpretation ℂ) :
     ∀ᶠ x in 𝓝 (0 : ℂ), DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
       (PowerExtension.complexWithHeads E) (Function.update reciprocalAffineSample "x" x)
       (undefinedOnBranchCutsOf reciprocalQuadraticNames.body [reciprocalQuadraticNames.cut]) := by
@@ -46,7 +46,7 @@ private theorem reciprocalQuadratic_sample_chart (E : HeadInterpretation ℂ) :
   have hc := eventually_slit_at_zero g hg (by norm_num [g, Complex.mem_slitPlane_iff, Complex.div_re,
     Complex.normSq_apply, Complex.inv_re, Complex.inv_im])
   have hl := ht.eventually_ne (by norm_num : (1:ℂ) + 0 ≠ 0)
-  filter_upwards [hc,hl,reciprocalQuadratic_sample_body E] with x hx hl hb
+  filter_upwards [hc,hl,reciprocal_quadratic_sample_body E] with x hx hl hb
   apply (definedWithPowers_undefinedOnBranchCutsOf_complex _ _).2
   refine ⟨hb, ?_⟩
   intro u hu
@@ -63,7 +63,7 @@ private theorem reciprocalQuadratic_sample_chart (E : HeadInterpretation ℂ) :
 
 def reciprocalLegacyBinomialNames : ReciprocalAffineNames := ⟨"a", none, "c", "d", "e", "m"⟩
 
-private theorem reciprocalLegacyBinomial_sample_body (E : HeadInterpretation ℂ) :
+private theorem reciprocal_legacy_binomial_sample_body (E : HeadInterpretation ℂ) :
     ∀ᶠ x in 𝓝 (0 : ℂ), DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
       (PowerExtension.complexWithHeads E) (Function.update reciprocalAffineSample "x" x) reciprocalLegacyBinomialNames.body := by
   have hL := eventually_slit_at_zero (fun x => 1 + x) (by fun_prop) (by norm_num)
@@ -76,7 +76,7 @@ private theorem reciprocalLegacyBinomial_sample_body (E : HeadInterpretation ℂ
     ReciprocalAffineNames.e, ReciprocalAffineNames.m, DefinedWithPowers, evalWithPowers,
     PowerExtension.complexWithHeads, Complex.cpow_ofNat, hx,hq]
 
-private theorem reciprocalLegacyBinomial_sample_chart (E : HeadInterpretation ℂ) :
+private theorem reciprocal_legacy_binomial_sample_chart (E : HeadInterpretation ℂ) :
     ∀ᶠ x in 𝓝 (0 : ℂ), DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
       (PowerExtension.complexWithHeads E) (Function.update reciprocalAffineSample "x" x)
       (undefinedOnBranchCutsOf reciprocalLegacyBinomialNames.body [reciprocalLegacyBinomialNames.cut]) := by
@@ -88,7 +88,7 @@ private theorem reciprocalLegacyBinomial_sample_chart (E : HeadInterpretation �
   have hc := eventually_slit_at_zero g hg (by norm_num [g, Complex.mem_slitPlane_iff, Complex.div_re,
     Complex.normSq_apply, Complex.inv_re, Complex.inv_im])
   have hl := ht.eventually_ne (by norm_num : (1:ℂ) + 0 ≠ 0)
-  filter_upwards [hc,hl,reciprocalLegacyBinomial_sample_body E] with x hx hl hb
+  filter_upwards [hc,hl,reciprocal_legacy_binomial_sample_body E] with x hx hl hb
   apply (definedWithPowers_undefinedOnBranchCutsOf_complex _ _).2
   refine ⟨hb, ?_⟩
   intro u hu
@@ -115,7 +115,7 @@ theorem rubi01_02_01_02Rule063LinearPowerTimesQuadraticPowerClosedForm_not_holds
     norm_num [rubi01_02_01_02Rule063LinearPowerTimesQuadraticPowerClosedForm, reciprocalAffineSample, ConditionHoldsWithPowers, DefinedWithPowers,
       evalWithPowers, PowerExtension.complexWithHeads, Complex.cpow_ofNat,
       FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex, intValue?_eq_some_iff, one_half_ne_int]
-  have bad := (h.2 E hE reciprocalAffineSample hc 0 (reciprocalQuadratic_sample_body E)).1.self_of_nhds
+  have bad := (h.2 E hE reciprocalAffineSample hc 0 (reciprocal_quadratic_sample_body E)).1.self_of_nhds
   norm_num [rubi01_02_01_02Rule063LinearPowerTimesQuadraticPowerClosedForm, reciprocalAffineSample, DefinedWithPowers, DefinedArgumentsWithPowers,
     evalWithPowers, PowerExtension.complexWithHeads, complex_root_two_defined_iff,
     Complex.mem_slitPlane_iff, Complex.cpow_ofNat] at bad
@@ -142,7 +142,7 @@ theorem rubi01_02_01_02Rule063LinearPowerTimesQuadraticPowerClosedFormReciprocal
       ∀ᶠ x in 𝓝 (0 : ℂ), DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
         (PowerExtension.complexWithHeads E) (Function.update env "x" x)
         (undefinedOnBranchCutsOf rubi01_02_01_02Rule063LinearPowerTimesQuadraticPowerClosedFormReciprocalAffineComplexForm.body rubi01_02_01_02Rule063LinearPowerTimesQuadraticPowerClosedFormReciprocalAffineComplexForm.offCutComplex) := by
-  refine ⟨reciprocalAffineSample, ?_, reciprocalQuadratic_sample_chart E⟩
+  refine ⟨reciprocalAffineSample, ?_, reciprocal_quadratic_sample_chart E⟩
   norm_num [rubi01_02_01_02Rule063LinearPowerTimesQuadraticPowerClosedFormReciprocalAffineComplexForm, ReciprocalAffineNames.chart, rubi01_02_01_02Rule063LinearPowerTimesQuadraticPowerClosedForm, reciprocalQuadraticNames, ReciprocalAffineNames.centralValue,
     ReciprocalAffineNames.resultant, ReciprocalAffineNames.linearTerm, ReciprocalAffineNames.a, ReciprocalAffineNames.b,
     ReciprocalAffineNames.c, ReciprocalAffineNames.d, ReciprocalAffineNames.e, reciprocalAffineSample,
@@ -161,7 +161,7 @@ theorem rubi01_02_01_02Version4_16Rule099LinearPowerTimesQuadraticPowerClosedFor
     norm_num [rubi01_02_01_02Version4_16Rule099LinearPowerTimesQuadraticPowerClosedForm, reciprocalAffineSample, ConditionHoldsWithPowers, DefinedWithPowers,
       evalWithPowers, PowerExtension.complexWithHeads, Complex.cpow_ofNat,
       FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex, intValue?_eq_some_iff, one_half_ne_int]
-  have bad := (h.2 E hE reciprocalAffineSample hc 0 (reciprocalQuadratic_sample_body E)).1.self_of_nhds
+  have bad := (h.2 E hE reciprocalAffineSample hc 0 (reciprocal_quadratic_sample_body E)).1.self_of_nhds
   norm_num [rubi01_02_01_02Version4_16Rule099LinearPowerTimesQuadraticPowerClosedForm, reciprocalAffineSample, DefinedWithPowers, DefinedArgumentsWithPowers,
     evalWithPowers, PowerExtension.complexWithHeads, complex_root_two_defined_iff,
     Complex.mem_slitPlane_iff, Complex.cpow_ofNat] at bad
@@ -188,7 +188,7 @@ theorem rubi01_02_01_02Version4_16Rule099LinearPowerTimesQuadraticPowerClosedFor
       ∀ᶠ x in 𝓝 (0 : ℂ), DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
         (PowerExtension.complexWithHeads E) (Function.update env "x" x)
         (undefinedOnBranchCutsOf rubi01_02_01_02Version4_16Rule099LinearPowerTimesQuadraticPowerClosedFormReciprocalAffineComplexForm.body rubi01_02_01_02Version4_16Rule099LinearPowerTimesQuadraticPowerClosedFormReciprocalAffineComplexForm.offCutComplex) := by
-  refine ⟨reciprocalAffineSample, ?_, reciprocalQuadratic_sample_chart E⟩
+  refine ⟨reciprocalAffineSample, ?_, reciprocal_quadratic_sample_chart E⟩
   norm_num [rubi01_02_01_02Version4_16Rule099LinearPowerTimesQuadraticPowerClosedFormReciprocalAffineComplexForm, ReciprocalAffineNames.chart, rubi01_02_01_02Version4_16Rule099LinearPowerTimesQuadraticPowerClosedForm, reciprocalQuadraticNames, ReciprocalAffineNames.centralValue,
     ReciprocalAffineNames.resultant, ReciprocalAffineNames.linearTerm, ReciprocalAffineNames.a, ReciprocalAffineNames.b,
     ReciprocalAffineNames.c, ReciprocalAffineNames.d, ReciprocalAffineNames.e, reciprocalAffineSample,
@@ -207,7 +207,7 @@ theorem rubi01_02_01_02Version4_16Rule100LinearPowerTimesQuadraticBinomialPowerC
     norm_num [rubi01_02_01_02Version4_16Rule100LinearPowerTimesQuadraticBinomialPowerClosedForm, reciprocalAffineSample, ConditionHoldsWithPowers, DefinedWithPowers,
       evalWithPowers, PowerExtension.complexWithHeads, Complex.cpow_ofNat,
       FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex, intValue?_eq_some_iff, one_half_ne_int]
-  have bad := (h.2 E hE reciprocalAffineSample hc 0 (reciprocalLegacyBinomial_sample_body E)).1.self_of_nhds
+  have bad := (h.2 E hE reciprocalAffineSample hc 0 (reciprocal_legacy_binomial_sample_body E)).1.self_of_nhds
   norm_num [rubi01_02_01_02Version4_16Rule100LinearPowerTimesQuadraticBinomialPowerClosedForm, reciprocalAffineSample, DefinedWithPowers, DefinedArgumentsWithPowers,
     evalWithPowers, PowerExtension.complexWithHeads, complex_root_two_defined_iff,
     Complex.mem_slitPlane_iff, Complex.cpow_ofNat] at bad
@@ -234,7 +234,7 @@ theorem rubi01_02_01_02Version4_16Rule100LinearPowerTimesQuadraticBinomialPowerC
       ∀ᶠ x in 𝓝 (0 : ℂ), DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
         (PowerExtension.complexWithHeads E) (Function.update env "x" x)
         (undefinedOnBranchCutsOf rubi01_02_01_02Version4_16Rule100LinearPowerTimesQuadraticBinomialPowerClosedFormReciprocalAffineComplexForm.body rubi01_02_01_02Version4_16Rule100LinearPowerTimesQuadraticBinomialPowerClosedFormReciprocalAffineComplexForm.offCutComplex) := by
-  refine ⟨reciprocalAffineSample, ?_, reciprocalLegacyBinomial_sample_chart E⟩
+  refine ⟨reciprocalAffineSample, ?_, reciprocal_legacy_binomial_sample_chart E⟩
   norm_num [rubi01_02_01_02Version4_16Rule100LinearPowerTimesQuadraticBinomialPowerClosedFormReciprocalAffineComplexForm, ReciprocalAffineNames.chart, rubi01_02_01_02Version4_16Rule100LinearPowerTimesQuadraticBinomialPowerClosedForm, reciprocalLegacyBinomialNames, ReciprocalAffineNames.centralValue,
     ReciprocalAffineNames.resultant, ReciprocalAffineNames.linearTerm, ReciprocalAffineNames.a, ReciprocalAffineNames.b,
     ReciprocalAffineNames.c, ReciprocalAffineNames.d, ReciprocalAffineNames.e, reciprocalAffineSample,
