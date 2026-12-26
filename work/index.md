@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `83edb209`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `88ba975e`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -78,13 +78,11 @@ Generated from the status at `83edb209`. One row per unit of work (a `Proofs<k>`
 | [Chapter01.Section01_03_03.Proofs](units/Chapter01.Section01_03_03.Proofs.md) | 1.3.3 P(x)^p | 2 | 0 / 1 / 1 | open |
 | [Chapter01.Section01_03_03.ProofsRules006To015](units/Chapter01.Section01_03_03.ProofsRules006To015.md) | 1.3.3 P(x)^p | 1 | 0 / 0 / 1 | open |
 | [Chapter01.Section01_03_04.ProofsRules012To016OfQuarticBinomialAndPolynomialInClosedForm](units/Chapter01.Section01_03_04.ProofsRules012To016OfQuarticBinomialAndPolynomialInClosedForm.md) | 1.3.4 P(x) Q(x)^p | 3 | 0 / 0 / 3 | open |
-| [Chapter01.Section01_04_01.ProofsRules006To079](units/Chapter01.Section01_04_01.ProofsRules006To079.md) | 1.4.1 Algebraic function simplification | 2 | 0 / 1 / 1 | open |
 | [Chapter01.Section01_04_01.ProofsRules023To061BySubstitution](units/Chapter01.Section01_04_01.ProofsRules023To061BySubstitution.md) | 1.4.1 Algebraic function simplification | 1 | 1 / 0 / 0 | open |
 | [Chapter01.Section01_04_03.ProofsRules001To027ByExpansion](units/Chapter01.Section01_04_03.ProofsRules001To027ByExpansion.md) | 1.4.3 Miscellaneous algebraic functions | 1 | 0 / 0 / 1 | open |
 | [Chapter01.Section01_04_03.ProofsRules029To053ByExpansion](units/Chapter01.Section01_04_03.ProofsRules029To053ByExpansion.md) | 1.4.3 Miscellaneous algebraic functions | 7 | 1 / 2 / 4 | open |
 | [Chapter01.Section01_04_03.ProofsRules054To063OfSumOfXPowerAndSqrtBinomial](units/Chapter01.Section01_04_03.ProofsRules054To063OfSumOfXPowerAndSqrtBinomial.md) | 1.4.3 Miscellaneous algebraic functions | 1 | 0 / 0 / 1 | open |
 | [Chapter01.Section01_04_03.ProofsRules056To059OfPolynomialAndCubicBinomialPowerByRewriting](units/Chapter01.Section01_04_03.ProofsRules056To059OfPolynomialAndCubicBinomialPowerByRewriting.md) | 1.4.3 Miscellaneous algebraic functions | 1 | 0 / 0 / 1 | open |
-| [Chapter04.Section04_01_00_01.ProofsRules002To028OfSinPowerByReduction](units/Chapter04.Section04_01_00_01.ProofsRules002To028OfSinPowerByReduction.md) | 4.1.0.1 (a sin)^m (b trg)^n | 1 | 1 / 0 / 0 | open |
 | [Chapter04.Section04_01_00_01.ProofsRules014To015OfCosPowerAndSinPowerBySubstitution](units/Chapter04.Section04_01_00_01.ProofsRules014To015OfCosPowerAndSinPowerBySubstitution.md) | 4.1.0.1 (a sin)^m (b trg)^n | 2 | 0 / 0 / 2 | open |
 | [Chapter04.Section04_01_00_01.ProofsRules018To019OfSinPowerAndCosPowerInClosedForm](units/Chapter04.Section04_01_00_01.ProofsRules018To019OfSinPowerAndCosPowerInClosedForm.md) | 4.1.0.1 (a sin)^m (b trg)^n | 2 | 0 / 0 / 2 | open |
 | [Chapter04.Section04_01_00_02.ProofsRule030SecPowerTimesTanPowerClosedForm](units/Chapter04.Section04_01_00_02.ProofsRule030SecPowerTimesTanPowerClosedForm.md) | 4.1.0.2 (a trg)^m (b tan)^n | 1 | 0 / 1 / 0 | open |
@@ -105,7 +103,6 @@ Generated from the status at `83edb209`. One row per unit of work (a `Proofs<k>`
 | [Chapter04.Section04_01_03_01.ProofsRules029To031InClosedForm](units/Chapter04.Section04_01_03_01.ProofsRules029To031InClosedForm.md) | 4.1.3.1 (a+b sin)^m (c+d sin)^n (A+B sin) | 2 | 0 / 0 / 2 | open |
 | [Chapter04.Section04_01_05.ProofsRules013To014OfPowerOfLinearInCosAndSinInClosedForm](units/Chapter04.Section04_01_05.ProofsRules013To014OfPowerOfLinearInCosAndSinInClosedForm.md) | 4.1.5 trig^m (a cos+b sin)^n | 2 | 0 / 2 / 0 | open |
 | [Chapter04.Section04_01_07.ProofsRule044AndVersion4_16Rule018OfBinomialInSinByRewriting](units/Chapter04.Section04_01_07.ProofsRule044AndVersion4_16Rule018OfBinomialInSinByRewriting.md) | 4.1.7 (d trig)^m (a+b (c sin)^n)^p | 2 | 0 / 2 / 0 | open |
-| [Chapter04.Section04_01_12.ProofsRules077To096](units/Chapter04.Section04_01_12.ProofsRules077To096.md) | 4.1.12 (e x)^m (a+b sin(c+d x^n))^p | 2 | 0 / 2 / 0 | open |
 | [Chapter04.Section04_03_01_02.ProofsRules007To031AndVersion4_16Rule027OfSecPowerAndPowerOfLinearInTanBySubstitution](units/Chapter04.Section04_03_01_02.ProofsRules007To031AndVersion4_16Rule027OfSecPowerAndPowerOfLinearInTanBySubstitution.md) | 4.3.1.2 (d sec)^m (a+b tan)^n | 2 | 0 / 0 / 2 | open |
 | [Chapter04.Section04_03_01_02.ProofsRules011To015OfSecPowerAndPowerOfLinearInTanByReduction](units/Chapter04.Section04_03_01_02.ProofsRules011To015OfSecPowerAndPowerOfLinearInTanByReduction.md) | 4.3.1.2 (d sec)^m (a+b tan)^n | 1 | 0 / 0 / 1 | open |
 | [Chapter04.Section04_03_01_02.ProofsRules028To034AndVersion4_16Rules022To026OfSecPower](units/Chapter04.Section04_03_01_02.ProofsRules028To034AndVersion4_16Rules022To026OfSecPower.md) | 4.3.1.2 (d sec)^m (a+b tan)^n | 1 | 1 / 0 / 0 | open |
@@ -122,13 +119,8 @@ Generated from the status at `83edb209`. One row per unit of work (a `Proofs<k>`
 | [Chapter04.Section04_05_02_02.ProofsRules001To025OfCsc](units/Chapter04.Section04_05_02_02.ProofsRules001To025OfCsc.md) | 4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n | 2 | 2 / 0 / 0 | open |
 | [Chapter04.Section04_05_02_02.ProofsRules019To046InClosedForm](units/Chapter04.Section04_05_02_02.ProofsRules019To046InClosedForm.md) | 4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n | 4 | 0 / 0 / 4 | open |
 | [Chapter04.Section04_05_02_02.ProofsRules024To033OfCscInClosedForm](units/Chapter04.Section04_05_02_02.ProofsRules024To033OfCscInClosedForm.md) | 4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n | 1 | 0 / 1 / 0 | open |
-| [Chapter04.Section04_05_02_02.ProofsRules027To044ByExpansion](units/Chapter04.Section04_05_02_02.ProofsRules027To044ByExpansion.md) | 4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n | 2 | 0 / 2 / 0 | open |
 | [Chapter04.Section04_05_03_01.ProofsRule009CscTimesLinearInCscOverSqrtOfLinearInCscClosedForm](units/Chapter04.Section04_05_03_01.ProofsRule009CscTimesLinearInCscOverSqrtOfLinearInCscClosedForm.md) | 4.5.3.1 (a+b sec)^m (d sec)^n (A+B sec) | 1 | 0 / 0 / 1 | open |
 | [Chapter04.Section04_05_03_01.ProofsRule011CscTimesPowerOfLinearInCscTimesLinearInCscClosedForm](units/Chapter04.Section04_05_03_01.ProofsRule011CscTimesPowerOfLinearInCscTimesLinearInCscClosedForm.md) | 4.5.3.1 (a+b sec)^m (d sec)^n (A+B sec) | 1 | 0 / 0 / 1 | open |
-| [Chapter04.Section04_07_01.ProofsRules001To025ByRewriting](units/Chapter04.Section04_07_01.ProofsRules001To025ByRewriting.md) | 4.7.1 Sine normalization rules | 2 | 0 / 2 / 0 | open |
-| [Chapter04.Section04_07_03.ProofsRules001To024ByRewriting](units/Chapter04.Section04_07_03.ProofsRules001To024ByRewriting.md) | 4.7.3 Secant normalization rules | 2 | 0 / 2 / 0 | open |
-| [Chapter04.Section04_07_05.ProofsRules014To058BySubstitution](units/Chapter04.Section04_07_05.ProofsRules014To058BySubstitution.md) | 4.7.5 Inert trig functions | 1 | 0 / 1 / 0 | open |
-| [Chapter04.Section04_07_05.ProofsRules061To085ByRewriting](units/Chapter04.Section04_07_05.ProofsRules061To085ByRewriting.md) | 4.7.5 Inert trig functions | 2 | 2 / 0 / 0 | open |
-| [Chapter04.Section04_07_05.ProofsRules069To083AndUnreleasedRule072OfFunctionOfTanBySubstitution](units/Chapter04.Section04_07_05.ProofsRules069To083AndUnreleasedRule072OfFunctionOfTanBySubstitution.md) | 4.7.5 Inert trig functions | 1 | 0 / 1 / 0 | open |
-| [Chapter04.Section04_07_08.ProofsRules001To014InClosedForm](units/Chapter04.Section04_07_08.ProofsRules001To014InClosedForm.md) | 4.7.8 u trig(a+b log(c x^n))^p | 2 | 2 / 0 / 0 | open |
-| [Chapter04.Section04_07_08.ProofsRules031To052BySubstitution](units/Chapter04.Section04_07_08.ProofsRules031To052BySubstitution.md) | 4.7.8 u trig(a+b log(c x^n))^p | 2 | 2 / 0 / 0 | open |
+| [Chapter04.Section04_07_05.ProofsRules014To058BySubstitution](units/Chapter04.Section04_07_05.ProofsRules014To058BySubstitution.md) | 4.7.5 Inert trig functions | 1 | 1 / 0 / 0 | open |
+| [Chapter04.Section04_07_05.ProofsRules061To085ByRewriting](units/Chapter04.Section04_07_05.ProofsRules061To085ByRewriting.md) | 4.7.5 Inert trig functions | 1 | 1 / 0 / 0 | open |
+| [Chapter04.Section04_07_05.ProofsRules069To083AndUnreleasedRule072OfFunctionOfTanBySubstitution](units/Chapter04.Section04_07_05.ProofsRules069To083AndUnreleasedRule072OfFunctionOfTanBySubstitution.md) | 4.7.5 Inert trig functions | 1 | 1 / 0 / 0 | open |

@@ -66,23 +66,6 @@ conditions: {FreeQ[{a, b, c, d}, x], EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 
 result:     Add[Multiply[2, Power[b, 2], d, Power[x, 3], Power[Multiply[3, Power[Add[a, Multiply[b, Sqrt[Add[c, Multiply[d, Power[x, 2]]]]]], Multiply[3, Power[2, -1]]]], -1]], Multiply[2, a, x, Power[Sqrt[Add[a, Multiply[b, Sqrt[Add[c, Multiply[d, Power[x, 2]]]]]]], -1]]]
 ```
 
-## [Chapter04.Section04_07_05.ProofsRules061To085ByRewriting](units/Chapter04.Section04_07_05.ProofsRules061To085ByRewriting.md)
-
-### 4.7.5 #80 `rubi04_07_05Rule080FunctionTimesFunctionPowerRewriting` (easy)
-
-- Open: ℝ; ℝ unproved, ℂ proved. Task: prove or refute.
-- Theorems to add: `rubi04_07_05Rule080FunctionTimesFunctionPowerRewriting_holds_real_integer_exponents`, `rubi04_07_05Rule080FunctionTimesFunctionPowerRewriting_holds_real` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
-- Exponents: symbolic exponent (m, p): fully proved only with a proof for all exponents and the rule's heads.
-- Result has 1 residual integral(s).
-- Closest proved rule: 4.7.5 #80, `OSR.Rubi.rubi04_07_05Rule080FunctionTimesFunctionPowerRewritingAwayFromBranchCuts_holds_complex` in `OSR.Rubi.Chapter04.Section04_07_05.ProofsOffCutFactors` (similarity 1.0).
-- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.
-
-```
-pattern:    Int[Multiply[u., Power[Power[v_, m_], p_]], x_symbol]
-conditions: {FreeQ[{m, p}, x], Not[IntegerQ[p]], Not[InertTrigFreeQ[v]]}
-result:     With[{Set[uu, ActivateTrig[u]], Set[vv, ActivateTrig[v]]}, Star[Multiply[Power[Power[vv, m], FracPart[p]], Power[Power[vv, Multiply[m, FracPart[p]]], -1]], Int[Multiply[uu, Power[vv, Multiply[m, p]]], x]]]
-```
-
 ## [Chapter01.Section01_01_04_03.ProofsRules001To007OfXPowerAndPowerOfXPowerSumByReduction](units/Chapter01.Section01_01_04_03.ProofsRules001To007OfXPowerAndPowerOfXPowerSumByReduction.md)
 
 ### 1.1.4.3 #3 `rubi01_01_04_03Rule003XPowerTimesPowerOfXPowerSumTimesBinomialClosedForm` (easy)
@@ -130,23 +113,6 @@ result:     Add[Multiply[Atan[Multiply[Add[1, Multiply[2, Rt[b, 3], x, Power[Pow
 pattern:    Int[Multiply[Power[Multiply[a., v_], m_], Power[Multiply[b., v_], n_], Fx.], x_symbol]
 conditions: {FreeQ[{a, b, m, n}, x], Not[IntegerQ[m]], Not[IntegerQ[n]], Not[IntegerQ[Add[m, n]]]}
 result:     Star[Multiply[Power[b, IntPart[n]], Power[Multiply[b, v], FracPart[n]], Power[Multiply[Power[a, IntPart[n]], Power[Multiply[a, v], FracPart[n]]], -1]], Int[Multiply[Power[Multiply[a, v], Add[m, n]], Fx], x]]
-```
-
-## [Chapter04.Section04_01_00_01.ProofsRules002To028OfSinPowerByReduction](units/Chapter04.Section04_01_00_01.ProofsRules002To028OfSinPowerByReduction.md)
-
-### 4.1.0.1 #11 `rubi04_01_00_01Rule011SqrtSinTimesSqrtCosRewriting` (easy)
-
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi04_01_00_01Rule011SqrtSinTimesSqrtCosRewriting_holds_real_integer_exponents`, `rubi04_01_00_01Rule011SqrtSinTimesSqrtCosRewriting_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
-- Exponents: no symbolic exponent: a v1 proof is complete.
-- Result has 1 residual integral(s).
-- Closest proved rule: 4.1.0.1 #12, `OSR.Rubi.rubi04_01_00_01Rule012OneOverProductOfSqrtSinAndSqrtCosRewritingRealForm_holds_real` in `OSR.Rubi.Chapter04.Section04_01_00_01.ProofsAbsoluteSine` (similarity 0.94).
-- Finding: complex: not proved; arith1#root is interpreted over ℂ as the principal square root exp(log z / 2), defined off the negative reals; no complex proof is given yet.
-
-```
-pattern:    Int[Multiply[Sqrt[Multiply[a., sin[Add[e., Multiply[f., x_]]]]], Sqrt[Multiply[b., cos[Add[e., Multiply[f., x_]]]]]], x_symbol]
-conditions: {FreeQ[{a, b, e, f}, x]}
-result:     Star[Multiply[Sqrt[Multiply[a, Sin[Add[e, Multiply[f, x]]]]], Sqrt[Multiply[b, Cos[Add[e, Multiply[f, x]]]]], Power[Sqrt[Sin[Add[Multiply[2, e], Multiply[2, f, x]]]], -1]], Int[Sqrt[Sin[Add[Multiply[2, e], Multiply[2, f, x]]]], x]]
 ```
 
 ## [Chapter01.Section01_01_01_03.ProofsRules001To025](units/Chapter01.Section01_01_01_03.ProofsRules001To025.md)
