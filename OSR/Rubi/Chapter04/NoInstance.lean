@@ -30,7 +30,7 @@ public import OSR.Rubi.Chapter04.Section04_03_10.ProofsTangentRootByParts
 public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedOffCutConjugateRadicands
 public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules001To085
 public import OSR.Rubi.Chapter04.Section04_07_05.StatedRules001To085
-public import OSR.Rubi.Chapter04.Section04_07_07.ProofsRules001To018OfExpByReduction
+public import OSR.Rubi.Chapter04.Section04_07_07.ProofsRules015To017OfExp
 public import OSR.Rubi.Chapter04.Section04_07_07.StatedReductionFormulas
 public import OSR.Rubi.Chapter04.Section04_07_08.StatedAngleExponential
 public import OSR.Rubi.Chapter04.Section04_07_08.StatedRules001To052

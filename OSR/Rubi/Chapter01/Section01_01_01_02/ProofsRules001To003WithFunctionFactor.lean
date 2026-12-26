@@ -1,11 +1,11 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_01_02.ProofsRules001To029OfTwoLinearPowers
-public import OSR.Rubi.Chapter01.Section01_01_01_02.ProofsRule002FunctionTimesTwoLinearPowersRewriting
-public import OSR.Rubi.Chapter01.Section01_01_01_02.ProofsLocallyConstantFactor
 public import OSR.Rubi.Chapter01.Section01_01_01_02.StatedRules001To003WithFunctionFactor
-public import OSR.Toolkit.ArbitraryFactor
-public import OSR.Toolkit.WithoutHeads
+import OSR.Rubi.Chapter01.Section01_01_01_02.ProofsLocallyConstantFactor
+import OSR.Rubi.Chapter01.Section01_01_01_02.ProofsRule002FunctionTimesTwoLinearPowersRewriting
+import OSR.Rubi.Chapter01.Section01_01_01_02.ProofsRules001To005WithPowersOfLinear
+import OSR.Toolkit.ArbitraryFactor
+import OSR.Toolkit.WithoutHeads
 
 @[expose] public section
 
