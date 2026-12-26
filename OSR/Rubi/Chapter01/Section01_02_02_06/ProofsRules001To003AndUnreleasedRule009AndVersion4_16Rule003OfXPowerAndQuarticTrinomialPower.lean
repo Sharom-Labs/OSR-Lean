@@ -2,8 +2,10 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_02_02_06.StatedRules001To007AndUnreleasedRules007To009AndVersion4_16Rule003
 public import OSR.Toolkit.LinearCombinationNear
-import OSR.Toolkit.LinearCombinationPolynomials
 import OSR.Toolkit.LinearCombinationSums
+import OSR.Toolkit.PolynomialCoefficients
+import OSR.Toolkit.PolynomialReduction
+import OSR.Toolkit.ShiftedPowerProducts
 import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
@@ -165,6 +167,73 @@ theorem rubi01_02_02_06UnreleasedRule009XPowerTimesPolynomialTimesQuarticTrinomi
 theorem rubi01_02_02_06UnreleasedRule009XPowerTimesPolynomialTimesQuarticTrinomialPowerExpansion_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_06UnreleasedRule009XPowerTimesPolynomialTimesQuarticTrinomialPowerExpansion.heads rubi01_02_02_06UnreleasedRule009XPowerTimesPolynomialTimesQuarticTrinomialPowerExpansion .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_02_06UnreleasedRule009XPowerTimesPolynomialTimesQuarticTrinomialPowerExpansion.heads, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree,
       Heads.finiteSum], fun E hE => rubi01_02_02_06UnreleasedRule009XPowerTimesPolynomialTimesQuarticTrinomialPowerExpansion_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_02_02_06UnreleasedRule009XPowerTimesPolynomialTimesQuarticTrinomialPowerExpansion.heads]) _ rfl) (hE Heads.polynomialCoefficient (by simp [rubi01_02_02_06UnreleasedRule009XPowerTimesPolynomialTimesQuarticTrinomialPowerExpansion.heads]) _ rfl) (hE Heads.polynomialDegree (by simp [rubi01_02_02_06UnreleasedRule009XPowerTimesPolynomialTimesQuarticTrinomialPowerExpansion.heads]) _ rfl) (hE Heads.finiteSum (by simp [rubi01_02_02_06UnreleasedRule009XPowerTimesPolynomialTimesQuarticTrinomialPowerExpansion.heads]) _ rfl)⟩
+
+open OSR.Toolkit in
+private theorem antiderivative_of_x_power_and_even_quartic_coefficients {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
+    {I : FieldInterpretation 𝕜} {P : PowerExtension I} (LP : PolynomialLawsNearPoint I P)
+    (hP : I.ext.GivesMeaning Heads.isPolynomial.sym Heads.isPolynomialMeaning)
+    (hC : I.ext.GivesMeaning Heads.polynomialCoefficient.sym Heads.polynomialCoefficientMeaning)
+    (hX : I.ext.GivesMeaning Heads.polynomialDegree.sym Heads.polynomialDegreeMeaning) :
+    AntiderivativeHoldsForAllExponents I P "x" rubi01_02_02_06Rule004XPowerTimesPolynomialInXSquaredTimesQuarticTrinomialPowerClosedForm.conditions rubi01_02_02_06Rule004XPowerTimesPolynomialInXSquaredTimesQuarticTrinomialPowerClosedForm.body rubi01_02_02_06Rule004XPowerTimesPolynomialInXSquaredTimesQuarticTrinomialPowerClosedForm.result := by
+  intro env hc t hF
+  let L := LP.toInterpretationLawsNearPoint.toInterpretationLaws
+  have pow_four (v : 𝕜) : P.pow v 4 = v ^ 4 := by simpa using L.pow_int (u := v) 4
+  have toInt_neg_one : I.toInt? (-1 : 𝕜) = some (-1) := by simp
+  simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq, rubi01_02_02_06Rule004XPowerTimesPolynomialInXSquaredTimesQuarticTrinomialPowerClosedForm, ConditionHoldsWithPowers, Expr.closed, Bool.and_true, Bool.and_false, Bool.false_and, Bool.false_eq_true, false_and, false_or, true_or, or_true, toInt?_ofNat, false_implies, Int.reduceNeg, Int.reduceLT, implies_true, DefinedWithPowers, DefinedArgumentsWithPowers,
+    evalWithPowers, evalArgumentsWithPowers, eval, evalArguments, Defined, DefinedArguments, evalBodies,
+    evalBodiesAsFunctions, evalBodiesAsFunctionsWithPowers, DefinedSomewhere, DefinedSomewhereWithPowers,
+    String.reduceEq, Function.update_of_ne, Function.update_self, ite_true, ite_false,
+    true_and, and_true, ne_eq, not_false_eq_true, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero,
+    zpow_neg, zpow_one, zpow_ofNat, pow_one, toInt_ofNat, exists_eq_left', Option.some.injEq, exists_const,
+    L.pow.pow_neg_one, L.pow.pow_two, pow_four, toInt_neg_one, Int.reduceNeg, Int.reduceLT, true_implies] at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "p" = p, env "d" = d, env "m" = m at *
+  obtain ⟨⟨_, hdegree⟩, ⟨_, h2⟩, ⟨_, h4⟩, hm, ⟨_, hpoly⟩, hd, _, ha, _, _, _⟩ := hc
+  let q : PartialFunction 𝕜 := ⟨fun v => I.ext.fn "Pq" [v], fun v => I.ext.fnDefined "Pq" [v]⟩
+  have hf : Heads.IsPolynomialFunction q := (hP _ _).1 hpoly
+  let g : PartialFunction 𝕜 := ⟨fun v => q.val (v ^ 2), fun v => q.dom (v ^ 2)⟩
+  have hg : ∀ v, g.dom v ∧ g.val v = q.val (v ^ 2) := fun v => ⟨(hf.choose_spec (v ^ 2)).1, rfl⟩
+  obtain ⟨k0, k2, k4, hk0, hk2, hk4, hv⟩ := coefficients_even LP hC hX hf hg (Or.inr hdegree.symm)
+  dsimp only [Heads.polynomialCoefficient, g, q] at hk0 hk2 hk4 hv
+  simp only [hk0.2, hk2.2, hk4.2] at h2 h4 ⊢
+  let u := fun v : 𝕜 => a + b * v ^ 2 + c * v ^ 4
+  have du : HasDerivAt u (2 * b * t + 4 * c * t ^ 3) t := by
+    unfold u
+    convert ((((hasDerivAt_id' t).fun_pow 2).const_mul b).const_add a).fun_add
+      (((hasDerivAt_id' t).fun_pow 4).const_mul c) using 1
+    ring
+  have hm1 : m + 1 ≠ 0 := fun h => hm (eq_neg_of_add_eq_zero_left h)
+  have hDen := mul_ne_zero (mul_ne_zero ha hd) hm1
+  have hs : ∃ v, g.dom v := ⟨t, (hg t).1⟩
+  refine ⟨hF.mono fun v hv' => ⟨⟨⟨⟨hs, hk0.1⟩, L.pow.defined_add_one hv'.1.1⟩, L.pow.defined_add_one hv'.2⟩, Or.inl hDen⟩, ?_⟩
+  have dF := OSR.Toolkit.PowerDerivativeLaws.hasDerivAt_mul_shifted_powers L.pow ((hasDerivAt_id' t).const_mul d) du hF.self_of_nhds.1.1 hF.self_of_nhds.2
+  simp only [mul_assoc k0 (P.pow _ (m + 1)) (P.pow _ (p + 1))]
+  refine ((dF.const_mul k0).mul_const (a * d * (m + 1))⁻¹).congr_deriv ?_
+  rw [hv t]
+  let S := (m + 1) * (d * 1) * u t + (p + 1) * (2 * b * t + 4 * c * t ^ 3) * (d * t)
+  have he : k0 * S = (k0 + k2 * t ^ 2 + k4 * t ^ 4) * (a * d * (m + 1)) := by
+    dsimp only [S, u]
+    linear_combination -d * t ^ 2 * h2 - d * t ^ 4 * h4
+  generalize P.pow (d * t) m = A, P.pow (u t) p = U
+  change k0 * (A * U * S) * (a * d * (m + 1))⁻¹ = A * (k0 + k2 * t ^ 2 + k4 * t ^ 4) * U
+  calc
+    _ = A * U * (k0 * S) * (a * d * (m + 1))⁻¹ := by ring
+    _ = _ := by rw [he]; field_simp
+
+theorem rubi01_02_02_06Rule004XPowerTimesPolynomialInXSquaredTimesQuarticTrinomialPowerClosedForm_holds_real :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_06Rule004XPowerTimesPolynomialInXSquaredTimesQuarticTrinomialPowerClosedForm.heads rubi01_02_02_06Rule004XPowerTimesPolynomialInXSquaredTimesQuarticTrinomialPowerClosedForm .real :=
+  ⟨by simp [rubi01_02_02_06Rule004XPowerTimesPolynomialInXSquaredTimesQuarticTrinomialPowerClosedForm.heads, AllHeadsHaveMeaning, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree],
+    fun E hE => antiderivative_of_x_power_and_even_quartic_coefficients (OSR.Toolkit.PolynomialLawsNearPoint.realWithHeads E)
+      (hE Heads.isPolynomial (by simp [rubi01_02_02_06Rule004XPowerTimesPolynomialInXSquaredTimesQuarticTrinomialPowerClosedForm.heads]) _ rfl)
+      (hE Heads.polynomialCoefficient (by simp [rubi01_02_02_06Rule004XPowerTimesPolynomialInXSquaredTimesQuarticTrinomialPowerClosedForm.heads]) _ rfl)
+      (hE Heads.polynomialDegree (by simp [rubi01_02_02_06Rule004XPowerTimesPolynomialInXSquaredTimesQuarticTrinomialPowerClosedForm.heads]) _ rfl)⟩
+
+theorem rubi01_02_02_06Rule004XPowerTimesPolynomialInXSquaredTimesQuarticTrinomialPowerClosedForm_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_06Rule004XPowerTimesPolynomialInXSquaredTimesQuarticTrinomialPowerClosedForm.heads rubi01_02_02_06Rule004XPowerTimesPolynomialInXSquaredTimesQuarticTrinomialPowerClosedForm .complex :=
+  ⟨by simp [rubi01_02_02_06Rule004XPowerTimesPolynomialInXSquaredTimesQuarticTrinomialPowerClosedForm.heads, AllHeadsHaveMeaning, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree],
+    fun E hE => antiderivative_of_x_power_and_even_quartic_coefficients (OSR.Toolkit.PolynomialLawsNearPoint.complexWithHeads E)
+      (hE Heads.isPolynomial (by simp [rubi01_02_02_06Rule004XPowerTimesPolynomialInXSquaredTimesQuarticTrinomialPowerClosedForm.heads]) _ rfl)
+      (hE Heads.polynomialCoefficient (by simp [rubi01_02_02_06Rule004XPowerTimesPolynomialInXSquaredTimesQuarticTrinomialPowerClosedForm.heads]) _ rfl)
+      (hE Heads.polynomialDegree (by simp [rubi01_02_02_06Rule004XPowerTimesPolynomialInXSquaredTimesQuarticTrinomialPowerClosedForm.heads]) _ rfl)⟩
 
 end
 
