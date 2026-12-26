@@ -816,8 +816,12 @@ def shorten_imports(names: list[str], jobs: int) -> bool:
                 graph = facts.graph
                 inside = set(graph.members(graph.everything(graph.through([i for i in first[m] if i.module in graph.index]))))
                 homes = [{h for h in f.homes(n).values() if h in inside} for n in set(f.UNKNOWN.findall(errors[m]))]
-                if more := sorted({min(h) for h in homes if h and not h & have}):
-                    new = [*tried[m], *(f.g.Import(x, keep=f.KEEP) for x in more)]
+                more = sorted({min(h) for h in homes if h and not h & have})
+                # Lean says so itself if an import has to be public
+                shown = set(re.findall(r"consider adding `public import (\S+)`", errors[m])) - {i.module for i in tried[m] if i.public}
+                if more or shown:
+                    new = [*(i for i in tried[m] if i.module not in shown), *(f.g.Import(x, keep=f.KEEP) for x in more if x not in shown),
+                           *(f.g.Import(x, public=True, keep=f.KEEP) for x in sorted(shown))]
                     tries[m] = [new, *rescues(m, new)]
             if not todo:
                 raise Stop("; ".join(f"{m}: {e[:300]}" for m, e in errors.items()))
@@ -936,14 +940,19 @@ def isMatcher : Name → Bool
 partial def inside (helpers : Std.HashMap Name ConstantInfo) (e : Expr) : Expr := e.replace fun
   | .const n us => helpers[n]?.bind fun c => c.value?.map fun v => inside helpers (v.instantiateLevelParams c.levelParams us)
   | _ => none
+/-- Lean writes such a lemma about `f`, when a proof needs it, into the file of that proof. -/
+def isAboutAnother (here : Std.HashSet Name) : Name → Bool
+  | .str f s => !here.contains f && (["congr_simp", "eq_def", "eq_unfold"].contains s || (s.startsWith "eq_" && (s.drop 3).isNat))
+  | _ => false
 def main (files : List String) : IO Unit := do
   for file in files do
     let (data, _) ← readModuleData file
+    let here := Std.HashSet.ofArray data.constNames
     -- two definitions of a file share the compiled form of the same `match`: compare what it is, not its name
     let matchers : Std.HashMap Name ConstantInfo := .ofList (data.constants.toList.filterMap fun c =>
       if isMatcher c.name then some (c.name, c) else none)
     for c in data.constants do
-      unless c.name.isInternalDetail || isPrivateName c.name || c.name.getString! == "congr_simp" do  -- made when needed
+      unless c.name.isInternalDetail || isPrivateName c.name || isAboutAnother here c.name do
         let value := match c with | .defnInfo d => s!"{(inside matchers d.value).hash}" | _ => ""
         IO.println s!"{c.name}\\t{c.levelParams}\\t{c.type.hash}\\t{value}"
 """
