@@ -7,7 +7,7 @@ import OSR.Toolkit.LinearCombinationPolynomials
 @[expose] public section
 noncomputable section
 
-/-! # Factoring a constrained sextic without introducing a radical -/
+/-! # The degenerate sextic and its polynomial conditions -/
 
 namespace OSR.Rubi
 
@@ -16,15 +16,16 @@ open OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Heads Polynomial Filter To
 
 local notation "𝕀" E => FieldInterpretation.complex.withHeadInterpretation E
 local notation "𝕡" E => PowerExtension.complexWithHeads E
+local notation "zeroRule" => rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant
 local notation "original" => rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewriting
 
-private def sexticFn (E : HeadInterpretation ℂ) (name : String) : PartialFunction ℂ :=
+def sexticFn (E : HeadInterpretation ℂ) (name : String) : PartialFunction ℂ :=
   ⟨fun v => E.fn name [v], fun v => E.fnDefined name [v]⟩
 
-private def sexticPolynomial (E : HeadInterpretation ℂ) : ℂ[X] :=
+def sexticPolynomial (E : HeadInterpretation ℂ) : ℂ[X] :=
   polynomialOfFunction (sexticFn E "Q6").val
 
-private theorem sextic_coeff (E : HeadInterpretation ℂ)
+theorem sextic_coeff (E : HeadInterpretation ℂ)
     (hC : E.GivesMeaning polynomialCoefficient.sym polynomialCoefficientMeaning)
     (hf : IsPolynomialFunction (sexticFn E "Q6")) (n : ℕ) (ρ : String → ℂ) :
     DefinedWithPowers (𝕀 E) (𝕡 E) ρ (sexticCoeff n) ∧
@@ -36,14 +37,14 @@ private theorem sextic_coeff (E : HeadInterpretation ℂ)
     Function.update_self, sexticFn, sexticPolynomial, polynomialCoefficient] using
     And.intro (And.intro (show ∃ v, (sexticFn E "Q6").dom v from ⟨0, (hf.choose_spec 0).1⟩) h.1) h.2
 
-private theorem sextic_pow_two (E : HeadInterpretation ℂ) (z : ℂ) : (𝕡 E).pow z 2 = z ^ 2 :=
+theorem sextic_pow_two (E : HeadInterpretation ℂ) (z : ℂ) : (𝕡 E).pow z 2 = z ^ 2 :=
   (PowerDerivativeLaws.complexWithHeads E).pow_two z
 
-private theorem sextic_pow_three (E : HeadInterpretation ℂ) (z : ℂ) : (𝕡 E).pow z 3 = z ^ 3 := by
+theorem sextic_pow_three (E : HeadInterpretation ℂ) (z : ℂ) : (𝕡 E).pow z 3 = z ^ 3 := by
   change z ^ (3 : ℂ) = z ^ (3 : ℕ)
   norm_cast
 
-private theorem sextic_positive_literal (E : HeadInterpretation ℂ) (ρ : String → ℂ)
+theorem sextic_positive_literal (E : HeadInterpretation ℂ) (ρ : String → ℂ)
     (a : Expr) (n : ℕ) (ha : DefinedWithPowers (𝕀 E) (𝕡 E) ρ a) :
     DefinedWithPowers (𝕀 E) (𝕡 E) ρ (.pow a (.int n)) := by
   exact ⟨ha, trivial, .inl ⟨rfl, n, (𝕀 E).toInt?_cast n, fun h => (not_lt_of_ge (Int.natCast_nonneg n) h).elim⟩⟩
@@ -57,7 +58,7 @@ local macro "read_sextic" loc:(location)? : tactic =>
     Bool.true_eq, false_and, false_or, true_and, and_true, Int.cast_ofNat, Int.cast_zero,
     Int.cast_neg, Int.cast_one, sextic_pow_two, sextic_pow_three] $[$loc]?)
 
-private theorem sextic_guards (E : HeadInterpretation ℂ) (ρ : String → ℂ)
+theorem sextic_guards (E : HeadInterpretation ℂ) (ρ : String → ℂ)
     (hP : E.GivesMeaning isPolynomial.sym isPolynomialMeaning)
     (hC : E.GivesMeaning polynomialCoefficient.sym polynomialCoefficientMeaning)
     (hX : E.GivesMeaning polynomialDegree.sym polynomialDegreeMeaning)
@@ -103,15 +104,15 @@ private theorem sextic_guards (E : HeadInterpretation ℂ) (ρ : String → ℂ)
     rw [c0, c2, c6] at H
     linear_combination H
 
-private theorem sextic_normalized (E : HeadInterpretation ℂ) (ρ : String → ℂ) (zero : Bool)
+private theorem sextic_zero_factor (E : HeadInterpretation ℂ) (ρ : String → ℂ)
     (hP : E.GivesMeaning isPolynomial.sym isPolynomialMeaning)
     (hC : E.GivesMeaning polynomialCoefficient.sym polynomialCoefficientMeaning)
     (hX : E.GivesMeaning polynomialDegree.sym polynomialDegreeMeaning)
     (hc : ∀ c ∈ (original).conditions, ConditionHoldsWithPowers (𝕀 E) (𝕡 E) ρ c)
     (hz : ConditionHoldsWithPowers (𝕀 E) (𝕡 E) ρ
-      (if zero then .eq (sexticCoeff 0) (.int 0) else .ne (sexticCoeff 0) (.int 0))) (x : ℂ) :
-    DefinedWithPowers (𝕀 E) (𝕡 E) (Function.update ρ "x" x) (sexticNormalized zero) ∧
-      evalWithPowers (𝕀 E) (𝕡 E) (Function.update ρ "x" x) (sexticNormalized zero) = E.fn "Q6" [x] := by
+      (.eq (sexticCoeff 0) (.int 0))) (x : ℂ) :
+    DefinedWithPowers (𝕀 E) (𝕡 E) (Function.update ρ "x" x) sexticZeroFactor ∧
+      evalWithPowers (𝕀 E) (𝕡 E) (Function.update ρ "x" x) sexticZeroFactor = E.fn "Q6" [x] := by
   obtain ⟨hf, hd, h1, h5, h2, h3⟩ := sextic_guards E ρ hP hC hX hc
   have ev := eval_coefficients hf (n := 7) (by change (sexticPolynomial E).natDegree < 7; omega) x
   change E.fn "Q6" [x] = ∑ i ∈ Finset.range 7, (sexticPolynomial E).coeff i * x ^ i at ev
@@ -119,65 +120,45 @@ private theorem sextic_normalized (E : HeadInterpretation ℂ) (ρ : String → 
     h1, h5, zero_mul, add_zero] at ev
   have co (n : ℕ) := sextic_coeff E hC hf n (Function.update ρ "x" x)
   have cz : evalWithPowers (𝕀 E) (𝕡 E) ρ (sexticCoeff 0) = _ := (sextic_coeff E hC hf 0 ρ).2
-  cases zero
-  · have ha : (sexticPolynomial E).coeff 0 ≠ 0 := by
-      have H : evalWithPowers (𝕀 E) (𝕡 E) ρ (sexticCoeff 0) ≠ 0 := by simpa only [evalWithPowers, Int.cast_zero] using hz.2.2
-      rwa [cz] at H
-    have a := co 0; have b := co 2; have d := co 3
-    change DefinedWithPowers _ _ _ (sexticCoeff 0) ∧
-      evalWithPowers _ _ _ (sexticCoeff 0) = _ at a
-    change DefinedWithPowers _ _ _ (sexticCoeff 2) ∧
-      evalWithPowers _ _ _ (sexticCoeff 2) = _ at b
-    change DefinedWithPowers _ _ _ (sexticCoeff 3) ∧
-      evalWithPowers _ _ _ (sexticCoeff 3) = _ at d
-    simp only [sexticNormalized, Bool.false_eq_true, ite_false]
-    constructor
-    · refine ⟨⟨sextic_positive_literal E _ _ 3 ⟨a.1, (show DefinedWithPowers (𝕀 E) (𝕡 E) _ (.app2 .div _ (.int 3)) from ⟨⟨b.1, sextic_positive_literal E _ _ 2 trivial⟩, trivial, by norm_num [evalWithPowers]⟩)⟩,
-        sextic_positive_literal E _ _ 2 a.1, ?_⟩, d.1, sextic_positive_literal E _ _ 3 trivial⟩
-      simp only [evalWithPowers, Int.cast_ofNat, sextic_pow_two, a.2]
-      exact pow_ne_zero 2 ha
-    · simp only [evalWithPowers, Function.update_self, sextic_pow_two, sextic_pow_three,
-        a.2, b.2, d.2, Int.cast_ofNat]
-      rw [ev]
-      field_simp [ha]
-      linear_combination 9 * (sexticPolynomial E).coeff 0 * x ^ 4 * h2 + x ^ 6 * h3
-  · have ha : (sexticPolynomial E).coeff 0 = 0 := by
-      have H : evalWithPowers (𝕀 E) (𝕡 E) ρ (sexticCoeff 0) = 0 := by simpa only [evalWithPowers, Int.cast_zero] using hz.2.2
-      rwa [cz] at H
-    have hb : (sexticPolynomial E).coeff 2 = 0 := by
-      rw [ha, mul_zero, zero_mul] at h2
-      exact by_contra fun h => pow_ne_zero 2 h h2
-    have d := co 3; have e := co 4; have f := co 6
-    change DefinedWithPowers _ _ _ (sexticCoeff 3) ∧
-      evalWithPowers _ _ _ (sexticCoeff 3) = _ at d
-    change DefinedWithPowers _ _ _ (sexticCoeff 4) ∧
-      evalWithPowers _ _ _ (sexticCoeff 4) = _ at e
-    change DefinedWithPowers _ _ _ (sexticCoeff 6) ∧
-      evalWithPowers _ _ _ (sexticCoeff 6) = _ at f
-    simp only [sexticNormalized, ite_true]
-    constructor
-    · exact ⟨sextic_positive_literal E _ _ 3 trivial, ⟨d.1, e.1, trivial⟩,
-        f.1, sextic_positive_literal E _ _ 3 trivial⟩
-    · simp only [evalWithPowers, Function.update_self, Int.cast_ofNat, sextic_pow_three,
-        d.2, e.2, f.2, ev, ha, hb]
-      ring
+  have ha : (sexticPolynomial E).coeff 0 = 0 := by
+    have H : evalWithPowers (𝕀 E) (𝕡 E) ρ (sexticCoeff 0) = 0 := by simpa only [evalWithPowers, Int.cast_zero] using hz.2.2
+    rwa [cz] at H
+  have hb : (sexticPolynomial E).coeff 2 = 0 := by
+    rw [ha, mul_zero, zero_mul] at h2
+    exact by_contra fun h => pow_ne_zero 2 h h2
+  have d := co 3; have e := co 4; have f := co 6
+  change DefinedWithPowers _ _ _ (sexticCoeff 3) ∧
+    evalWithPowers _ _ _ (sexticCoeff 3) = _ at d
+  change DefinedWithPowers _ _ _ (sexticCoeff 4) ∧
+    evalWithPowers _ _ _ (sexticCoeff 4) = _ at e
+  change DefinedWithPowers _ _ _ (sexticCoeff 6) ∧
+    evalWithPowers _ _ _ (sexticCoeff 6) = _ at f
+  simp only [sexticZeroFactor]
+  constructor
+  · exact ⟨sextic_positive_literal E _ _ 3 trivial, ⟨d.1, e.1, trivial⟩,
+      f.1, sextic_positive_literal E _ _ 3 trivial⟩
+  · simp only [evalWithPowers, Function.update_self, Int.cast_ofNat, sextic_pow_three,
+      d.2, e.2, f.2, ev, ha, hb]
+    ring
 
-private theorem sextic_variant (zero : Bool) (suffix : String) :
-    CalculusRule.HoldsForAllExponentsWithHeads sexticPowerHeads (sexticPowerVariant zero suffix) .complex := by
-  refine ⟨by simp [AllHeadsHaveMeaning, sexticPowerHeads, isPolynomial, polynomialCoefficient, polynomialDegree], ?_⟩
+
+/-- Factoring out `x³` preserves the source integrand without a new point exclusion. -/
+theorem rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant.heads zeroRule .complex := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant.heads, isPolynomial, polynomialCoefficient, polynomialDegree], ?_⟩
   intro E hE
-  have hP := hE isPolynomial (by simp [sexticPowerHeads]) _ rfl
-  have hC := hE polynomialCoefficient (by simp [sexticPowerHeads]) _ rfl
-  have hX := hE polynomialDegree (by simp [sexticPowerHeads]) _ rfl
-  change ReductionHoldsForAllExponents (𝕀 E) (𝕡 E) "x" (sexticPowerVariant zero suffix).conditions
-    (original).body (.var "I1") (sexticPowerVariant zero suffix).integrals
+  have hP := hE isPolynomial (by simp [rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant.heads]) _ rfl
+  have hC := hE polynomialCoefficient (by simp [rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant.heads]) _ rfl
+  have hX := hE polynomialDegree (by simp [rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant.heads]) _ rfl
+  change ReductionHoldsForAllExponents (𝕀 E) (𝕡 E) "x" (zeroRule).conditions
+    (original).body (.var "I1") (zeroRule).integrals
   intro ρ hc t hF
-  have hn := sextic_normalized E ρ zero hP hC hX
+  have hn := sextic_zero_factor E ρ hP hC hX
     (fun c h => hc c (List.mem_append_left _ h)) (hc _ (List.mem_append_right _ (by simp)))
-  let i := ((sexticPowerVariant zero suffix).integrals.head (by simp [sexticPowerVariant]))
+  let i := ((zeroRule).integrals.head (by simp [rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant]))
   have hv (x : ℂ) : evalWithPowers (𝕀 E) (𝕡 E) (Function.update ρ "x" x) i.2 =
       evalWithPowers (𝕀 E) (𝕡 E) (Function.update ρ "x" x) (original).body := by
-    simp only [i, sexticPowerVariant, rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewriting,
+    simp only [i, rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant, rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewriting,
       List.head_cons, evalWithPowers, evalArgumentsWithPowers, Expr.args, Function.update_self, (hn x).2]
     rfl
   refine ⟨?_, fun Φ hΦ => ⟨.of_forall fun _ => trivial, ?_⟩⟩
@@ -192,43 +173,43 @@ private theorem sextic_variant (zero : Bool) (suffix : String) :
     exact ⟨trivial, by rwa [(hn x).2]⟩
   · have H := hΦ i (by exact List.mem_cons_self ..)
     rw [hv t] at H
-    simpa [sexticPowerVariant, assignmentWithIntegralValues, evalWithPowers, Function.update_of_ne, i] using H
+    simpa [rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant, assignmentWithIntegralValues, evalWithPowers, Function.update_of_ne, i] using H
 
-/-- The normalized quadratic cube agrees with the source sextic at every point. -/
-theorem rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingQuadraticCube_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingQuadraticCube.heads
-      rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingQuadraticCube .complex :=
-  sextic_variant false _
+def sexticSamplePoly (zero : Bool) : ℂ[X] :=
+  (if zero then monomial 3 1 else monomial 0 1 + monomial 2 3 + monomial 3 1 + monomial 4 3) + monomial 6 1
 
-/-- Factoring out `x³` preserves the source integrand without a new point exclusion. -/
-theorem rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant.heads
-      rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant .complex :=
-  sextic_variant true _
-
-private def sexticSamplePoly (zero : Bool) : ℂ[X] :=
-  (if zero then monomial 3 1 else monomial 0 1 + monomial 2 3 + monomial 4 3) + monomial 6 1
-
-private def sexticSampleHeads (E : HeadInterpretation ℂ) (zero : Bool) : HeadInterpretation ℂ :=
+def sexticSampleHeads (E : HeadInterpretation ℂ) (zero : Bool) : HeadInterpretation ℂ :=
   { E with fn := fun name xs => if name = "Q6" then (sexticSamplePoly zero).eval (xs.headD 0) else 1
            fnDefined := fun _ _ => True }
 
-private theorem sextic_sample_admits (E : HeadInterpretation ℂ) (zero : Bool) (hs : List HeadSemantics)
+theorem sextic_sample_admits (E : HeadInterpretation ℂ) (zero : Bool) (hs : List HeadSemantics)
     (hE : E.Admits HeadSemantics.complex hs) : (sexticSampleHeads E zero).Admits HeadSemantics.complex hs := by
   intro h hm m he
   cases m <;> exact hE h hm _ he
 
-private def sexticSampleEnv (_ : String) : ℂ := -1
+def sexticSampleEnv (n : String) : ℂ := if n = "k" then 1 else -1
 
-private theorem sextic_sample_q (E : HeadInterpretation ℂ) (zero : Bool) :
+theorem sextic_sample_q (E : HeadInterpretation ℂ) (zero : Bool) :
     sexticPolynomial (sexticSampleHeads E zero) = sexticSamplePoly zero :=
   polynomialOfFunction_eq fun _ => by simp [sexticFn, sexticSampleHeads]
 
 private theorem sextic_sample_degree (zero : Bool) : (sexticSamplePoly zero).natDegree = 6 := by
-  cases zero <;> simp [sexticSamplePoly, natDegree_add_eq_right_of_natDegree_lt,
-    natDegree_monomial]
+  cases zero
+  · have h2 : ((1 : ℂ[X]) + monomial 2 3).natDegree = 2 := by
+      rw [natDegree_add_eq_right_of_natDegree_lt (by norm_num [natDegree_monomial])]
+      norm_num [natDegree_monomial]
+    have h3 : ((1 : ℂ[X]) + monomial 2 3 + monomial 3 1).natDegree = 3 := by
+      rw [natDegree_add_eq_right_of_natDegree_lt (by norm_num [h2, natDegree_monomial])]
+      norm_num [natDegree_monomial]
+    have h4 : ((1 : ℂ[X]) + monomial 2 3 + monomial 3 1 + monomial 4 3).natDegree = 4 := by
+      rw [natDegree_add_eq_right_of_natDegree_lt (by norm_num [h3, natDegree_monomial])]
+      norm_num [natDegree_monomial]
+    change ((1 : ℂ[X]) + monomial 2 3 + monomial 3 1 + monomial 4 3 + monomial 6 1).natDegree = _
+    rw [natDegree_add_eq_right_of_natDegree_lt (by norm_num [h4, natDegree_monomial])]
+    norm_num [natDegree_monomial]
+  · simp [sexticSamplePoly, natDegree_add_eq_right_of_natDegree_lt, natDegree_monomial]
 
-private theorem sextic_sample_guards {E : HeadInterpretation ℂ} (zero : Bool)
+theorem sextic_sample_guards {E : HeadInterpretation ℂ} (zero : Bool)
     (hP : E.GivesMeaning isPolynomial.sym isPolynomialMeaning)
     (hC : E.GivesMeaning polynomialCoefficient.sym polynomialCoefficientMeaning)
     (hX : E.GivesMeaning polynomialDegree.sym polynomialDegreeMeaning) :
@@ -296,7 +277,7 @@ private theorem sextic_sample_guards {E : HeadInterpretation ℂ} (zero : Bool)
   · read_sextic
     exact ⟨⟨0, trivial⟩, pred "Q" (con "Q" (by decide))⟩
 
-private theorem sextic_sample_body (E : HeadInterpretation ℂ) (zero : Bool) :
+theorem sextic_sample_body (E : HeadInterpretation ℂ) (zero : Bool) :
     ∀ᶠ x : ℂ in 𝓝 1, DefinedWithPowers (𝕀 (sexticSampleHeads E zero)) (𝕡 (sexticSampleHeads E zero))
       (Function.update sexticSampleEnv "x" x) (original).body := by
   have hn : (sexticSamplePoly zero).eval 1 ≠ 0 := by
@@ -341,17 +322,18 @@ theorem rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewriting
   · simp [Complex.mem_slitPlane_iff] at H
   · exact H.1 rfl
 
-private theorem sextic_variant_applies (zero : Bool) (suffix : String) :
-    ∃ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex sexticPowerHeads ∧
+theorem rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant_applies_complex :
+    ∃ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant.heads ∧
       ∃ ρ : String → ℂ,
-        (∀ c ∈ (sexticPowerVariant zero suffix).conditions, ConditionHoldsWithPowers (𝕀 E) (𝕡 E) ρ c) ∧
+        (∀ c ∈ (zeroRule).conditions, ConditionHoldsWithPowers (𝕀 E) (𝕡 E) ρ c) ∧
         ∀ᶠ x : ℂ in 𝓝 1, DefinedWithPowers (𝕀 E) (𝕡 E) (Function.update ρ "x" x)
-          (sexticPowerVariant zero suffix).body := by
-  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning HeadSemantics.complex sexticPowerHeads
-    (by simp [AllHeadsHaveMeaning, sexticPowerHeads, isPolynomial, polynomialCoefficient, polynomialDegree])
-  have hP := hE isPolynomial (by simp [sexticPowerHeads]) _ rfl
-  have hC := hE polynomialCoefficient (by simp [sexticPowerHeads]) _ rfl
-  have hX := hE polynomialDegree (by simp [sexticPowerHeads]) _ rfl
+          (zeroRule).body := by
+  let zero := true
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning HeadSemantics.complex rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant.heads
+    (by simp [AllHeadsHaveMeaning, rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant.heads, isPolynomial, polynomialCoefficient, polynomialDegree])
+  have hP := hE isPolynomial (by simp [rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant.heads]) _ rfl
+  have hC := hE polynomialCoefficient (by simp [rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant.heads]) _ rfl
+  have hX := hE polynomialDegree (by simp [rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant.heads]) _ rfl
   let S := sexticSampleHeads E zero
   refine ⟨S, sextic_sample_admits E zero _ hE, sexticSampleEnv, ?_, sextic_sample_body E zero⟩
   intro c hc
@@ -363,25 +345,6 @@ private theorem sextic_variant_applies (zero : Bool) (suffix : String) :
     obtain ⟨hd, he⟩ := sextic_coeff S hC hf 0 sexticSampleEnv
     change evalWithPowers _ _ _ (sexticCoeff 0) = _ at he
     rw [sextic_sample_q E zero] at he
-    cases zero <;> refine ⟨hd, trivial, ?_⟩ <;>
-      simp [he, evalWithPowers, sexticSamplePoly, coeff_monomial, coeff_one]
-
-theorem rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingQuadraticCube_applies_complex :
-    ∃ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex sexticPowerHeads ∧
-      ∃ ρ : String → ℂ,
-        (∀ c ∈ rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingQuadraticCube.conditions,
-          ConditionHoldsWithPowers (𝕀 E) (𝕡 E) ρ c) ∧
-        ∀ᶠ x : ℂ in 𝓝 1, DefinedWithPowers (𝕀 E) (𝕡 E) (Function.update ρ "x" x)
-          rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingQuadraticCube.body :=
-  sextic_variant_applies false _
-
-theorem rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant_applies_complex :
-    ∃ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex sexticPowerHeads ∧
-      ∃ ρ : String → ℂ,
-        (∀ c ∈ rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant.conditions,
-          ConditionHoldsWithPowers (𝕀 E) (𝕡 E) ρ c) ∧
-        ∀ᶠ x : ℂ in 𝓝 1, DefinedWithPowers (𝕀 E) (𝕡 E) (Function.update ρ "x" x)
-          rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant.body :=
-  sextic_variant_applies true _
+    exact ⟨hd, trivial, by simp [he, evalWithPowers, sexticSamplePoly, coeff_monomial, zero]⟩
 
 end OSR.Rubi
