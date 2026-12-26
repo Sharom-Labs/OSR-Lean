@@ -1,9 +1,9 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Heads.Rewrites
-public import OSR.Rubi.Chapter04.Section04_01_12.StatedRules003To094
+public import OSR.Rubi.Chapter04.Section04_01_12.StatedRules003To022OfPowersOfSinOrCosOfBinomialInLinear
 public import OSR.Rubi.Chapter04.Section04_01_12.StatedRules023To080
+public import OSR.Rubi.Chapter04.Section04_01_12.StatedRules055To094OfPowerTimesPowersOfSinOrCosOfBinomial
 
 @[expose] public section
 

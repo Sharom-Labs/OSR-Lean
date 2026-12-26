@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_01_12.StatedRules003To094
+public import OSR.Rubi.Chapter04.Section04_01_12.StatedRules027To050OfXPowerTimesSinOrCosOfBinomial
 public import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.IntegerLiterals
 

@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_01_12.StatedRules003To094
+public import OSR.Rubi.Chapter04.Section04_01_12.StatedRules027To050OfXPowerTimesSinOrCosOfBinomial
+public import OSR.Rubi.Chapter04.Section04_01_12.StatedRules055To094OfPowerTimesPowersOfSinOrCosOfBinomial
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.PowerOfPower
 import OSR.Toolkit.BranchCutListedExpressions

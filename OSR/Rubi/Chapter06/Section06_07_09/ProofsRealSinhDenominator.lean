@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter06.Section06_07_09.StatedRules001To096
+public import OSR.Rubi.Chapter06.Section06_07_09.StatedRules001To014OfLinearPower
+public import OSR.Rubi.Chapter06.Section06_07_09.StatedRules015To028OfLinearPowerByExpansion
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.RealPowers

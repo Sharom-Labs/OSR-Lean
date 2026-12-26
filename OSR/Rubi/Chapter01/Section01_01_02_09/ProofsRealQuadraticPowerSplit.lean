@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules001To116
+public import OSR.FractionalPower.Semantics
+public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules001To027WithPowersOfLinearAndQuadraticBinomial
 import OSR.Toolkit.LinearCombinationNear
 
 @[expose] public section

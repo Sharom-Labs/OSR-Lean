@@ -1,7 +1,7 @@
 module
 
 public import OSR.Calculus
-public import OSR.Rubi.Chapter04.Section04_01_12.StatedRules003To094
+public import OSR.Rubi.Chapter04.Section04_01_12.StatedRules027To050OfXPowerTimesSinOrCosOfBinomial
 import OSR.Decide
 import OSR.FractionalPower.Semantics
 import OSR.Toolkit.IntegerLiterals

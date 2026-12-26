@@ -446,6 +446,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`RealLinearFourthRootQuadratic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealLinearFourthRootQuadratic.lean) | Real antiderivatives of `(a + b x²)^(-1/4)/(c + d x)` and `x (a + b x²)^(-3/4)/(c + d x)`. |
 | [`RealNestedAffinePower.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealNestedAffinePower.lean) | Nested powers of a scaled trigonometric base with an affine weight. |
 | [`RealNestedPowerReduction.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealNestedPowerReduction.lean) | Real nested powers under an integral. |
+| [`RealPairedAffinePowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealPairedAffinePowers.lean) | Combining the common exponent of two opposite affine factors. |
 | [`RealPowerFactorReplacement.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealPowerFactorReplacement.lean) | Replace a real power by a positive factor on its source domain. |
 | [`RealPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealPowers.lean) | Real powers of powers with arbitrary bases. |
 | [`RealQuarticBinomialSquareRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealQuarticBinomialSquareRoot.lean) | The real antiderivative of `√(a + b x⁴)/(c + d x⁴)`. |
@@ -646,6 +647,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`Chapter04/Section04_01_06/Lemmas/ThinLogarithmCuts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter04/Section04_01_06/Lemmas/ThinLogarithmCuts.lean) | Section 4.1.6: the branch cut of `ln(a + b cos θ + c sin θ)` is thin. |
 | [`Chapter04/Section04_01_06/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter04/Section04_01_06/Lemmas.lean) | Section 4.1.6: sample values, and slopes that are not zero. |
 | [`Chapter04/Section04_01_10/Lemmas/PowersPlusOneAndTwo.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter04/Section04_01_10/Lemmas/PowersPlusOneAndTwo.lean) | Section 4.1.10: `z ^ (k + 1)` and `z ^ (k + 2)` as multiples of `z ^ k`. |
+| [`Chapter04/Section04_01_12/Lemmas/Provenance.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter04/Section04_01_12/Lemmas/Provenance.lean) | Where the rules of this section come from. |
 | [`Chapter04/Section04_01_12/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter04/Section04_01_12/Lemmas.lean) | Section 4.1.12: the record of the source of older rules. |
 | [`Chapter04/Section04_01_13/Lemmas/Provenance.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter04/Section04_01_13/Lemmas/Provenance.lean) | Where the rules of this section come from. |
 | [`Chapter04/Section04_03/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter04/Section04_03/Lemmas.lean) | Section 4.3: integer exponents, and squares of tangent and cotangent. |

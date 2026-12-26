@@ -2,7 +2,7 @@ module
 
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_02_03_03.Lemmas.Provenance
-public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules001To067AndVersion4_16Rules011To012
+public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules022To038WithPowersOfBinomial
 import OSR.Decide
 import OSR.FractionalPower.TrinomialToolkit
 import OSR.Toolkit.IntegerLiterals

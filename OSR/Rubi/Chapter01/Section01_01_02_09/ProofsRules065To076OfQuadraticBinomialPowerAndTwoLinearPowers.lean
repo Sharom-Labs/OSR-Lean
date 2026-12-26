@@ -1,10 +1,10 @@
 module
 
 public import OSR.FractionalPower.Toolkit
-public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules001To116
+public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules038To065OfQuadraticBinomialPower
+public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules066To090WithPowersOfLinearAndQuadraticBinomial
 import OSR.FractionalPower.RealCounterexample
-import OSR.SymDeriv
-import OSR.Toolkit.PowersOfSquares
+import OSR.LinearCombinationOfIntegrals
 
 @[expose] public section
 noncomputable section
