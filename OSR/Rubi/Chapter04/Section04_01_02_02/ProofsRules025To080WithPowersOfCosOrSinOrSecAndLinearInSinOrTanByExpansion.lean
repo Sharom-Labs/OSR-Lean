@@ -2,7 +2,7 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_01_02_02.ProofsRules068To069OfCosPowerAndSinPowerAndLinearInSinByExpansion
 public import OSR.Rubi.Chapter04.Section04_01_02_02.ProofsRules070To072OfCosPowerAndSinPowerAndLinearInSinByExpansion
-public import OSR.Rubi.Chapter04.Section04_03_01_02.ProofsRules001To026OfSecPowerAndPowerOfLinearInTan
+public import OSR.Rubi.Chapter04.Section04_03_01_02.ProofsRules022To026WithPowersOfSecAndLinearInTan
 public import OSR.Toolkit.RuleApplicability
 import OSR.Rubi.Chapter04.Section04.Lemmas
 import OSR.Rubi.Chapter04.Section04_01_02_02.Lemmas

@@ -3,7 +3,7 @@ module
 public import OSR.FractionalPower.Functions
 public import OSR.Rubi.Chapter03.Section03_02_02.StatedRules001To019
 import OSR.FractionalPower.WithExt
-import OSR.Rubi.Chapter03.Section03_02_02.ProofsRules001To019OfTwoLinearPowers
+import OSR.Rubi.Chapter03.Section03_02_02.ProofsRule001WithLinearPower
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.OffLogLaws

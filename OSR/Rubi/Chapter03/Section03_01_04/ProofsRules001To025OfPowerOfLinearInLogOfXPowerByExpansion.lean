@@ -3,9 +3,20 @@ module
 public import OSR.Rubi.Chapter03.Section03_01_04.StatedRules001To032
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
-import OSR.Rubi.Chapter03.Section03_01_04.ProofsRules001To077 -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter03.Section03_01_04.Lemmas.Provenance -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter03.Section03_01_04.ProofsRule004XPowerTimesBinomialPowerTimesLinearInLogOfXPowerReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter03.Section03_01_04.ProofsRule005OfXPowerAndBinomialPowerAndPowerOfLinearInLogOfXPowerBySubstitution -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter03.Section03_01_04.ProofsRule007XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter03.Section03_01_04.ProofsRule014XPowerTimesPowerOfLinearInLogOfXPowerOverBinomialExpansion -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter03.Section03_01_04.ProofsRule018XPowerTimesLinearPowerTimesLinearInLogOfXPowerReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter03.Section03_01_04.ProofsRule019OfXPowerAndQuadraticBinomialPowerAndLinearInLogOfXPowerByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter03.Section03_01_04.ProofsRule023OfLinearPowerAndPowerOfLinearInLogOfXPowerAndXByExpansion -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter03.Section03_01_04.ProofsRule025OfBinomialPowerAndPowerOfLinearInLogOfXPowerAndXByExpansion -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter03.Section03_01_04.ProofsRules001To003OfPowerOfLinearInLogOfXPower -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter03.Section03_01_04.ProofsRules008To012OfPowersOfLinearInLogOfXPowerOrBinomial -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter03.Section03_01_04.ProofsRules015To017OfXPowerAndLinearPowerAndPowerOfLinearInLogOfXPowerByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter03.Section03_01_04.ProofsRules028To077OfBinomialPowersAndLogOfXPower -- shake: keep (proof discovery)
 import OSR.Toolkit.PowerWeight
-import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 noncomputable section
