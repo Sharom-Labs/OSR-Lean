@@ -6351,6 +6351,10 @@
 =6350	At a = 0 the argument w is piecewise affine with intercept d. The correction uses (w−d)/w, not the quotient with a zero numerator coefficient and a potentially zero denominator in the printed reduction. At x = 1 with c=d=e=f=1 the source logarithm is log 3 and the printed residual denominator vanishes on the positive half-line.
 =6351	At a = 0 the argument w is piecewise affine with intercept d. The correction uses (w−d)/w, not the quotient with a zero numerator coefficient and a potentially zero denominator in the printed reduction. At x = 1 with c=d=e=f=1 the source logarithm is log 3 and the printed residual denominator vanishes on the positive half-line. For the weighted rule require m + 1 ≠ 0, and take g = m = 1 in the example.
 =6352	The finite binomial sum expands only the shifted angle. For example, at order 2 and a = b = 1 it gives 1 + 2 A + A² with the original inverse-angle value A and the original weight. Only a nonnegative integer order is needed; the identity neither differentiates A nor changes its branch.
+=6353	Split only the fixed rational factor in the coordinate y = x, without restrictions on the weight. For example, Q(y) = y² − 1 splits into simple fractions at y = ±1. Over ℝ a genuine irreducible quadratic cannot split into real linear divisors in y; over ℂ the constant square root exp(log(Δ)/2) also works for negative real Δ. A zero quadratic coefficient leaves a lower-degree divisor.
+=6354	At zero discriminant the two simple divisors coalesce. Use the first and second powers of the repeated linear divisor instead, retaining the original weight. For example, take the denominator y² in the coordinate y = x.
+=6355	At zero discriminant the two simple divisors coalesce. Use the first and second powers of the repeated linear divisor instead, retaining the original weight. For example, take the denominator (1 + y)² in the coordinate y = x.
+=6356	Split only the fixed rational factor in the coordinate y = x², without restrictions on the weight. For example, Q(y) = y² − 1 splits into simple fractions at y = ±1. Over ℝ a genuine irreducible quadratic cannot split into real linear divisors in y; over ℂ the constant square root exp(log(Δ)/2) also works for negative real Δ. A zero quadratic coefficient leaves a lower-degree divisor.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -21384,3 +21388,31 @@ integration.rubi07_03_04Rule051QuadraticBinomialPowerTimesPowerOfLinearInArctanh
 integration.rubi07_03_04Rule052QuadraticBinomialPowerTimesPowerOfLinearInArccothRewritingWithBinomialExpansion	=6352
 integration.rubi07_03_04Rule117XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhRewritingWithBinomialExpansion	=6352
 integration.rubi07_03_04Rule118XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccothRewritingWithBinomialExpansion	=6352
+integration.rubi01_01_02_07Rule035LinearPowerOverQuadraticBinomialRewritingWithQuadraticPartialFractions	=6353
+integration.rubi01_01_02_07Rule035LinearPowerOverQuadraticBinomialRewritingWithRepeatedQuadraticPartialFractions	=6354
+integration.rubi01_01_02_09Rule024TwoLinearPowersOverQuadraticBinomialRewritingWithQuadraticPartialFractions	=6353
+integration.rubi01_01_02_09Rule024TwoLinearPowersOverQuadraticBinomialRewritingWithRepeatedQuadraticPartialFractions	=6354
+integration.rubi01_02_01_02Rule058LinearPowerOverQuadraticRewritingWithQuadraticPartialFractions	=6353
+integration.rubi01_02_01_02Rule058LinearPowerOverQuadraticRewritingWithRepeatedQuadraticPartialFractions	=6355
+integration.rubi01_02_01_02Version4_16Rule084LinearPowerOverQuadraticRewritingWithQuadraticPartialFractions	=6353
+integration.rubi01_02_01_02Version4_16Rule084LinearPowerOverQuadraticRewritingWithRepeatedQuadraticPartialFractions	=6355
+integration.rubi01_02_01_02Version4_16Rule085LinearPowerOverQuadraticBinomialRewritingWithQuadraticPartialFractions	=6353
+integration.rubi01_02_01_02Version4_16Rule085LinearPowerOverQuadraticBinomialRewritingWithRepeatedQuadraticPartialFractions	=6354
+integration.rubi01_02_01_03Version4_16Rule068LinearPowerTimesLinearOverQuadraticRewritingWithQuadraticPartialFractions	=6353
+integration.rubi01_02_01_03Version4_16Rule068LinearPowerTimesLinearOverQuadraticRewritingWithRepeatedQuadraticPartialFractions	=6355
+integration.rubi01_02_01_03Version4_16Rule069LinearPowerTimesLinearOverQuadraticBinomialRewritingWithQuadraticPartialFractions	=6353
+integration.rubi01_02_01_03Version4_16Rule069LinearPowerTimesLinearOverQuadraticBinomialRewritingWithRepeatedQuadraticPartialFractions	=6354
+integration.rubi01_02_01_03Rule025TwoLinearPowersOverQuadraticRewritingWithQuadraticPartialFractions	=6353
+integration.rubi01_02_01_03Rule025TwoLinearPowersOverQuadraticRewritingWithRepeatedQuadraticPartialFractions	=6355
+integration.rubi01_02_01_04Version4_16Rule063TwoLinearPowersOverQuadraticRewritingWithQuadraticPartialFractions	=6353
+integration.rubi01_02_01_04Version4_16Rule063TwoLinearPowersOverQuadraticRewritingWithRepeatedQuadraticPartialFractions	=6355
+integration.rubi01_02_01_04Version4_16Rule064TwoLinearPowersOverQuadraticBinomialRewritingWithQuadraticPartialFractions	=6353
+integration.rubi01_02_01_04Version4_16Rule064TwoLinearPowersOverQuadraticBinomialRewritingWithRepeatedQuadraticPartialFractions	=6354
+integration.rubi01_02_02_04Version4_16Rule053XPowerTimesQuadraticBinomialPowerOverQuarticTrinomialRewritingWithQuadraticPartialFractions	=6356
+integration.rubi01_02_02_04Version4_16Rule053XPowerTimesQuadraticBinomialPowerOverQuarticTrinomialRewritingWithRepeatedQuadraticPartialFractions	At zero discriminant the two simple divisors coalesce. Use the first and second powers of the repeated linear divisor instead, retaining the original weight. For example, take the denominator (1 + y)² in the coordinate y = x².
+integration.rubi01_02_02_04Version4_16Rule054XPowerTimesQuadraticBinomialPowerOverQuarticBinomialRewritingWithQuadraticPartialFractions	=6356
+integration.rubi01_02_02_04Version4_16Rule054XPowerTimesQuadraticBinomialPowerOverQuarticBinomialRewritingWithRepeatedQuadraticPartialFractions	At zero discriminant the two simple divisors coalesce. Use the first and second powers of the repeated linear divisor instead, retaining the original weight. For example, take the denominator y² in the coordinate y = x².
+integration.rubi02_03Rule077ExpOfLinearPowerOverQuadraticRewritingWithQuadraticPartialFractions	=6353
+integration.rubi02_03Rule077ExpOfLinearPowerOverQuadraticRewritingWithRepeatedQuadraticPartialFractions	=6355
+integration.rubi02_03Rule078ExpOfLinearPowerOverQuadraticBinomialRewritingWithQuadraticPartialFractions	=6353
+integration.rubi02_03Rule078ExpOfLinearPowerOverQuadraticBinomialRewritingWithRepeatedQuadraticPartialFractions	=6354
