@@ -784,21 +784,21 @@ integration.rubi01_02_02_04Rule094XFourthPowerOverProductOfQuadraticBinomialAndS
 integration.rubi01_02_03_01Rule006OneOverTrinomialExpansion	all	EqQ[n2, Multiply[2, n]]; Or[Not[IntegerQ[n]], IntegerQ[Multiply[n, Power[2, -1]]]]; NeQ[Rt[Multiply[a, Power[c, -1]], 2], 0]; NeQ[Rt[Add[Multiply[2, Rt[Multiply[a, Power[c, -1]], 2]], Multiply[Multiply[-1, b], Power[c, -1]]], 2], 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi01_02_03_01Rule006OneOverTrinomialExpansion	added	NeQ[Rt[Multiply[a, Power[c, -1]], 2], 0]	-	has no value	
 integration.rubi01_02_03_01Rule006OneOverTrinomialExpansion	added	NeQ[Rt[Add[Multiply[2, Rt[Multiply[a, Power[c, -1]], 2]], Multiply[Multiply[-1, b], Power[c, -1]]], 2], 0]	-	has no value	
-integration.rubi01_02_03_01Rule006OneOverTrinomialExpansion	*	-	exact	exact	
+integration.rubi01_02_03_01Rule006OneOverTrinomialExpansion	*	-	exact	sufficient	
 integration.rubi01_02_03_03Rule027BinomialOverTrinomialExpansion	all	EqQ[n2, Multiply[2, n]]; Or[Not[IntegerQ[n]], IntegerQ[Multiply[n, Power[2, -1]]]]; NeQ[Rt[Multiply[a, Power[c, -1]], 2], 0]; NeQ[Rt[Add[Multiply[2, Rt[Multiply[a, Power[c, -1]], 2]], Multiply[Multiply[-1, b], Power[c, -1]]], 2], 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi01_02_03_03Rule027BinomialOverTrinomialExpansion	added	NeQ[Rt[Multiply[a, Power[c, -1]], 2], 0]	-	has no value	
 integration.rubi01_02_03_03Rule027BinomialOverTrinomialExpansion	added	NeQ[Rt[Add[Multiply[2, Rt[Multiply[a, Power[c, -1]], 2]], Multiply[Multiply[-1, b], Power[c, -1]]], 2], 0]	-	has no value	
-integration.rubi01_02_03_03Rule027BinomialOverTrinomialExpansion	*	-	exact	exact	
+integration.rubi01_02_03_03Rule027BinomialOverTrinomialExpansion	*	-	exact	sufficient	
 integration.rubi01_02_03_02Rule023XPowerOverTrinomialExpansion	all	EqQ[n2, Multiply[2, n]]; Or[Or[Not[IntegerQ[n]], IntegerQ[Multiply[n, Power[2, -1]]]], Not[IntegerQ[m]]]; NeQ[Rt[Add[Multiply[2, Rt[Multiply[a, Power[c, -1]], 2]], Multiply[Multiply[-1, b], Power[c, -1]]], 2], 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi01_02_03_02Rule023XPowerOverTrinomialExpansion	added	NeQ[Rt[Add[Multiply[2, Rt[Multiply[a, Power[c, -1]], 2]], Multiply[Multiply[-1, b], Power[c, -1]]], 2], 0]	-	has no value	
-integration.rubi01_02_03_02Rule023XPowerOverTrinomialExpansion	*	-	exact	exact	
+integration.rubi01_02_03_02Rule023XPowerOverTrinomialExpansion	*	-	exact	sufficient	
 integration.rubi01_02_03_02Rule024XPowerOverTrinomialExpansion	all	EqQ[n2, Multiply[2, n]]; Or[Or[Not[IntegerQ[n]], IntegerQ[Multiply[n, Power[2, -1]]]], Not[IntegerQ[m]]]; NeQ[Rt[Add[Multiply[2, Rt[Multiply[a, Power[c, -1]], 2]], Multiply[Multiply[-1, b], Power[c, -1]]], 2], 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi01_02_03_02Rule024XPowerOverTrinomialExpansion	added	NeQ[Rt[Add[Multiply[2, Rt[Multiply[a, Power[c, -1]], 2]], Multiply[Multiply[-1, b], Power[c, -1]]], 2], 0]	-	has no value	
-integration.rubi01_02_03_02Rule024XPowerOverTrinomialExpansion	*	-	exact	exact	
+integration.rubi01_02_03_02Rule024XPowerOverTrinomialExpansion	*	-	exact	sufficient	
 integration.rubi01_02_03_04Rule039XPowerTimesBinomialOverTrinomialExpansion	all	EqQ[n2, Multiply[2, n]]; Or[Or[Not[IntegerQ[n]], IntegerQ[Multiply[n, Power[2, -1]]]], Not[IntegerQ[m]]]; Or[Or[Not[IntegerQ[n]], IntegerQ[Multiply[n, Power[2, -1]]]], GtQ[f, 0]]; NeQ[Rt[Multiply[a, c], 2], 0]; NeQ[Rt[Add[Multiply[Multiply[2, c], Rt[Multiply[a, c], 2]], Multiply[Multiply[-1, b], c]], 2], 0]	-	-	RUBI's tests only choose between rules.
-integration.rubi01_02_03_04Rule039XPowerTimesBinomialOverTrinomialExpansion	*	-	exact	exact	
+integration.rubi01_02_03_04Rule039XPowerTimesBinomialOverTrinomialExpansion	*	-	exact	sufficient	
 integration.rubi01_02_03_04Rule041XPowerTimesBinomialOverTrinomialExpansion	all	EqQ[n2, Multiply[2, n]]; Or[Or[Not[IntegerQ[n]], IntegerQ[Multiply[n, Power[2, -1]]]], Not[IntegerQ[m]]]; Or[Or[Not[IntegerQ[n]], IntegerQ[Multiply[n, Power[2, -1]]]], GtQ[f, 0]]; NeQ[Rt[Multiply[a, c], 2], 0]; NeQ[Rt[Add[Multiply[Multiply[2, c], Rt[Multiply[a, c], 2]], Multiply[Multiply[-1, b], c]], 2], 0]	-	-	RUBI's tests only choose between rules.
-integration.rubi01_02_03_04Rule041XPowerTimesBinomialOverTrinomialExpansion	*	-	exact	exact	
+integration.rubi01_02_03_04Rule041XPowerTimesBinomialOverTrinomialExpansion	*	-	exact	sufficient	
 integration.rubi01_02_02_03Rule072QuarticTrinomialPowerOverQuadraticBinomialExpansion	all	Not[IntegerQ[p]]; Defined[Rt[Add[Power[b, 2], Multiply[Multiply[Multiply[-1, 4], a], c]], 2]]; NeQ[c, 0]; Defined[Power[Add[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[Multiply[-1, b], d], e]], Multiply[a, Power[e, 2]]], Add[p, Multiply[Multiply[-1, 1], Power[2, -1]]]]]; Defined[Power[e, Multiply[2, p]]]	-	-	RUBI's tests only choose between rules. The formula divides by √(a + b x^2 + c x^4), so this proof needs that p is not an integer; over ℝ the formula also holds for an integer p where that polynomial is positive for every x.
 integration.rubi01_02_02_03Rule072QuarticTrinomialPowerOverQuadraticBinomialExpansion	*	-	sufficient	sufficient	
 integration.rubi01_02_02_03Rule073QuarticTrinomialPowerOverQuadraticBinomialExpansion	all	Not[IntegerQ[p]]; Defined[Rt[Multiply[c, Power[a, -1]], 2]]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[-1, a], Power[e, 2]]], 0]; Defined[Power[Add[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[Multiply[-1, b], d], e]], Multiply[a, Power[e, 2]]], Add[p, Multiply[1, Power[2, -1]]]]]; Defined[Power[e, Multiply[2, p]]]	-	-	RUBI's tests only choose between rules. The formula divides by √(a + b x^2 + c x^4), so this proof needs that p is not an integer; over ℝ the formula also holds for an integer p where that polynomial is positive for every x.
@@ -858,7 +858,7 @@ integration.rubi01_02_02_07UnreleasedRule033QuadraticBinomialOverProductOfQuadra
 integration.rubi01_02_02_07UnreleasedRule034QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialExpansion	all	Defined[Rt[Multiply[c, Power[a, -1]], 2]]; NeQ[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[-1, a], Power[e, 2]]], 0]	-	-	RUBI's tests only choose between rules.
 integration.rubi01_02_02_07UnreleasedRule034QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialExpansion	*	-	exact	exact	
 integration.rubi01_02_03_03Rule017BinomialOverBinomialExpansion	all	EqQ[n2, Multiply[2, n]]; Or[Not[IntegerQ[n]], IntegerQ[Multiply[n, Power[2, -1]]]]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[-1, a], Power[e, 2]]], 0]; NeQ[c, 0]; NeQ[e, 0]; Defined[Rt[Multiply[Multiply[2, d], e], 2]]	-	-	RUBI's tests only choose between rules.
-integration.rubi01_02_03_03Rule017BinomialOverBinomialExpansion	*	-	exact	exact	
+integration.rubi01_02_03_03Rule017BinomialOverBinomialExpansion	*	-	exact	sufficient	
 integration.rubi01_02_03_03Rule018BinomialOverBinomialExpansion	all	EqQ[n2, Multiply[2, n]]; Or[Not[IntegerQ[n]], IntegerQ[Multiply[n, Power[2, -1]]]]; EqQ[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[-1, a], Power[e, 2]]], 0]; NeQ[a, 0]; NeQ[d, 0]; Defined[Rt[Multiply[Multiply[-2, d], e], 2]]	-	-	RUBI's tests only choose between rules. For c = 0 (then e = 0 and the integrand is constant) the formula also holds for some n2 other than 2 n.
 integration.rubi01_02_03_03Rule018BinomialOverBinomialExpansion	*	-	sufficient	sufficient	
 integration.rubi01_02_02_03Rule013QuadraticBinomialOverQuarticTrinomialExpansion	all	EqQ[Add[Multiply[c, Power[d, 2]], Multiply[Multiply[-1, a], Power[e, 2]]], 0]; Defined[Rt[Add[Multiply[Multiply[2, d], Power[e, -1]], Multiply[Multiply[-1, b], Power[c, -1]]], 2]]	-	-	RUBI's tests only choose between rules.
@@ -875,7 +875,7 @@ integration.rubi01_02_02_03Rule020QuadraticBinomialOverQuarticBinomialExpansion	
 integration.rubi01_02_02_03Rule020QuadraticBinomialOverQuarticBinomialExpansion	*	-	exact	exact	
 integration.rubi01_02_03_03Rule019BinomialOverBinomialExpansion	all	EqQ[n2, Multiply[2, n]]; Or[Not[IntegerQ[n]], IntegerQ[Multiply[n, Power[2, -1]]]]; Defined[Power[Multiply[a, Power[c, -1]], Power[4, -1]]]	-	-	RUBI's tests only choose between rules.
 integration.rubi01_02_03_03Rule019BinomialOverBinomialExpansion	added	Defined[Power[Multiply[a, Power[c, -1]], Power[4, -1]]]	-	has no value	
-integration.rubi01_02_03_03Rule019BinomialOverBinomialExpansion	*	-	exact	exact	
+integration.rubi01_02_03_03Rule019BinomialOverBinomialExpansion	*	-	exact	sufficient	
 integration.rubi01_02_03_03Rule020CubicBinomialOverBinomialExpansion	all	Defined[Power[Multiply[c, Power[a, -1]], Power[6, -1]]]	-	-	RUBI's tests only choose between rules.
 integration.rubi01_02_03_03Rule020CubicBinomialOverBinomialExpansion	*	-	exact	exact	
 integration.rubi01_02_02_03Rule067SqrtQuarticBinomialOverQuadraticBinomialExpansion	all	NeQ[e, 0]; NeQ[Add[e, Multiply[Multiply[-1, d], Rt[Multiply[c, Power[a, -1]], 2]]], 0]	-	-	RUBI's tests only choose between rules.

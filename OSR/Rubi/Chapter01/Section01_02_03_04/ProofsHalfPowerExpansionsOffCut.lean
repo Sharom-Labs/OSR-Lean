@@ -185,7 +185,7 @@ private theorem rubi01_02_03_04Rule039XPowerTimesBinomialOverTrinomialExpansionH
     norm_num [oddHalfPowerSample, FieldInterpretation.withHeadInterpretation,
       FieldInterpretation.complex, PowerExtension.complexWithHeads, Complex.cpow_ofNat,
       intValue?_eq_some_iff, Complex.mem_slitPlane_iff, complex_sqrt_one]
-  all_goals exact ⟨1, by norm_num⟩
+  exact ⟨1, by norm_num⟩
 
 
 private theorem rubi01_02_03_04Rule041XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffCut_applies_complex :
@@ -204,6 +204,6 @@ private theorem rubi01_02_03_04Rule041XPowerTimesBinomialOverTrinomialExpansionH
     norm_num [oddHalfPowerSample, FieldInterpretation.withHeadInterpretation,
       FieldInterpretation.complex, PowerExtension.complexWithHeads, Complex.cpow_ofNat,
       intValue?_eq_some_iff, Complex.mem_slitPlane_iff, complex_sqrt_one]
-  all_goals exact ⟨1, by norm_num⟩
+  exact ⟨1, by norm_num⟩
 
 end OSR.Rubi
