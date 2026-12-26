@@ -1,8 +1,9 @@
 module
 
-public import OSR.Rubi.Chapter03.Section03_03.StatedRules001To057
-public import OSR.Rubi.Chapter03.Section03_03.StatedRules030To059AndUnreleasedRule061
+public import OSR.Rubi.Chapter03.Section03_03.StatedRules001To013WithPowersOfLinearInLogOfLinear
 public import OSR.Rubi.Chapter03.Section03_03.StatedRules004To053
+public import OSR.Rubi.Chapter03.Section03_03.StatedRules030To059AndUnreleasedRule061
+public import OSR.Rubi.Chapter03.Section03_03.StatedRules042To057OfTwoFactorsOfLinearInLogOfLinear
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCutDirect
 import OSR.Toolkit.BranchCutResult

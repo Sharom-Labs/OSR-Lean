@@ -1,7 +1,7 @@
 module
 
 public import OSR.HeadSemantics
-public import OSR.Rubi.Chapter05.Section05_01_04.StatedRules001To060
+public import OSR.Rubi.Chapter05.Section05_01_04.StatedRules039To060OfXPowerOverSqrtQuadraticBinomialAndGeneralForms
 import OSR.Toolkit.HalfShiftInverseWeight
 import OSR.Toolkit.InverseLinearProductOrders
 import OSR.Toolkit.LawsWithHeads

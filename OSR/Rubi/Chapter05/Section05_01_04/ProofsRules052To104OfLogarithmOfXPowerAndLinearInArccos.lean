@@ -2,7 +2,7 @@ module
 
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.FractionalPower.Toolkit
-public import OSR.Rubi.Chapter05.Section05_01_04.StatedRules001To060
+public import OSR.Rubi.Chapter05.Section05_01_04.StatedRules039To060OfXPowerOverSqrtQuadraticBinomialAndGeneralForms
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.Functions
 import OSR.IntegrationFindings

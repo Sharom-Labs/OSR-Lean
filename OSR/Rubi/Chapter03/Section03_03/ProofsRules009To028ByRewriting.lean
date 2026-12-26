@@ -1,8 +1,9 @@
 module
 
-public import OSR.Rubi.Chapter03.Section03_03.StatedRules001To057
-public import OSR.Rubi.Chapter03.Section03_03.StatedRules016To062AndUnreleasedRules055To060
+public import OSR.Rubi.Chapter03.Section03_03.StatedRules001To013WithPowersOfLinearInLogOfLinear
 public import OSR.Rubi.Chapter03.Section03_03.StatedRules004To053
+public import OSR.Rubi.Chapter03.Section03_03.StatedRules014To039OfLinearInLogOfLinearTimesXPowersOrLog
+public import OSR.Rubi.Chapter03.Section03_03.StatedRules016To062AndUnreleasedRules055To060
 public import OSR.Toolkit.LocallyConstantBases
 public import OSR.Toolkit.OppositeRoots
 import Mathlib.Data.String.Basic

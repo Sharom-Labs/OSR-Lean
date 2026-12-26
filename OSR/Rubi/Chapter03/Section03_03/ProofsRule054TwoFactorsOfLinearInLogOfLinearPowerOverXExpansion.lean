@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter03.Section03_03.StatedRules001To057
+public import OSR.Rubi.Chapter03.Section03_03.StatedRules042To057OfTwoFactorsOfLinearInLogOfLinear
 public import OSR.Toolkit.LinearCombination
 
 @[expose] public section

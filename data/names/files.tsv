@@ -2320,7 +2320,9 @@ OSR/Rubi/C3/S3_3/ProofsCorrected.lean	OSR/Rubi/Chapter03/Section03_03/ProofsRule
 OSR/Rubi/C3/S3_3/ProofsExchangedLogarithm.lean	OSR/Rubi/Chapter03/Section03_03/ProofsRule061WithExchangedLogarithm.lean
 OSR/Rubi/C3/S3_3/ProofsFunctionVariables.lean	OSR/Rubi/Chapter03/Section03_03/ProofsRules033To060WithFunctionsInPlaceOfConstants.lean
 OSR/Rubi/C3/S3_3/ProofsLocallyConstantFactor.lean	OSR/Rubi/Chapter03/Section03_03/ProofsLocallyConstantFactor.lean
-OSR/Rubi/C3/S3_3/Stated.lean	OSR/Rubi/Chapter03/Section03_03/StatedRules001To057.lean
+OSR/Rubi/C3/S3_3/Stated.lean	OSR/Rubi/Chapter03/Section03_03/StatedRules001To013WithPowersOfLinearInLogOfLinear.lean
+OSR/Rubi/C3/S3_3/Stated.lean	OSR/Rubi/Chapter03/Section03_03/StatedRules014To039OfLinearInLogOfLinearTimesXPowersOrLog.lean
+OSR/Rubi/C3/S3_3/Stated.lean	OSR/Rubi/Chapter03/Section03_03/StatedRules042To057OfTwoFactorsOfLinearInLogOfLinear.lean
 OSR/Rubi/C3/S3_3/Stated2.lean	OSR/Rubi/Chapter03/Section03_03/StatedRules016To062AndUnreleasedRules055To060.lean
 OSR/Rubi/C3/S3_3/Stated3.lean	OSR/Rubi/Chapter03/Section03_03/StatedRules003To058.lean
 OSR/Rubi/C3/S3_3/Stated4.lean	OSR/Rubi/Chapter03/Section03_03/StatedRule033.lean
@@ -3939,7 +3941,9 @@ OSR/Rubi/C5/S5_1_4/Proofs7.lean	OSR/Rubi/Chapter05/Section05_01_04/ProofsRules01
 OSR/Rubi/C5/S5_1_4/Proofs9.lean	OSR/Rubi/Chapter05/Section05_01_04/ProofsRules019To026OfXPowerAndQuadraticBinomialPowerByReduction.lean
 OSR/Rubi/C5/S5_1_4/ProofsAssumedExpansion.lean	OSR/Rubi/Chapter05/Section05_01_04/ProofsRules055To056WithAssumedExpansion.lean
 OSR/Rubi/C5/S5_1_4/RuleLemmas.lean	OSR/Rubi/Chapter05/Section05_01_04/RuleLemmas.lean
-OSR/Rubi/C5/S5_1_4/Stated.lean	OSR/Rubi/Chapter05/Section05_01_04/StatedRules001To060.lean
+OSR/Rubi/C5/S5_1_4/Stated.lean	OSR/Rubi/Chapter05/Section05_01_04/StatedRules001To023WithPowersOfLinearInArccosOrArcsin.lean
+OSR/Rubi/C5/S5_1_4/Stated.lean	OSR/Rubi/Chapter05/Section05_01_04/StatedRules024To036OfXPowerByReduction.lean
+OSR/Rubi/C5/S5_1_4/Stated.lean	OSR/Rubi/Chapter05/Section05_01_04/StatedRules039To060OfXPowerOverSqrtQuadraticBinomialAndGeneralForms.lean
 OSR/Rubi/C5/S5_1_4/Stated2.lean	OSR/Rubi/Chapter05/Section05_01_04/StatedRules013To062AndUnreleasedRules055To060.lean
 OSR/Rubi/C5/S5_1_4/Stated3.lean	OSR/Rubi/Chapter05/Section05_01_04/StatedRules043To044.lean
 OSR/Rubi/C5/S5_1_4/StatedAssumedExpansion.lean	OSR/Rubi/Chapter05/Section05_01_04/StatedRules055To056WithAssumedExpansion.lean
@@ -4801,7 +4805,11 @@ OSR/Rubi/C7/S7_3_6/ProofsFunctionFactor.lean	OSR/Rubi/Chapter07/Section07_03_06/
 OSR/Rubi/C7/S7_3_6/ProofsLocallyConstantFactor.lean	OSR/Rubi/Chapter07/Section07_03_06/ProofsLocallyConstantFactor.lean
 OSR/Rubi/C7/S7_3_6/ProofsReciprocalPowers.lean	OSR/Rubi/Chapter07/Section07_03_06/ProofsReciprocalPowers.lean
 OSR/Rubi/C7/S7_3_6/RuleLemmas.lean	OSR/Rubi/Chapter07/Section07_03_06/RuleLemmas.lean
-OSR/Rubi/C7/S7_3_6/Stated.lean	OSR/Rubi/Chapter07/Section07_03_06/StatedRules001To088.lean
+OSR/Rubi/C7/S7_3_6/Stated.lean	OSR/Rubi/Chapter07/Section07_03_06/StatedRules001To011OfExpOfArctanhTimesPowersOfLinear.lean
+OSR/Rubi/C7/S7_3_6/Stated.lean	OSR/Rubi/Chapter07/Section07_03_06/StatedRules013To037OfExpOfArctanhTimesPowersOfQuadraticBinomial.lean
+OSR/Rubi/C7/S7_3_6/Stated.lean	OSR/Rubi/Chapter07/Section07_03_06/StatedRules041To047OfExpOfArctanhOfLinear.lean
+OSR/Rubi/C7/S7_3_6/Stated.lean	OSR/Rubi/Chapter07/Section07_03_06/StatedRules048To065OfExpOfArccothTimesPowersOfLinearOrBinomial.lean
+OSR/Rubi/C7/S7_3_6/Stated.lean	OSR/Rubi/Chapter07/Section07_03_06/StatedRules067To088WithExpOfArccoth.lean
 OSR/Rubi/C7/S7_3_6/Stated2.lean	OSR/Rubi/Chapter07/Section07_03_06/StatedRules021To081.lean
 OSR/Rubi/C7/S7_3_6/Stated3.lean	OSR/Rubi/Chapter07/Section07_03_06/StatedRules008To031.lean
 OSR/Rubi/C7/S7_3_6/Stated4.lean	OSR/Rubi/Chapter07/Section07_03_06/StatedRules042To084.lean
@@ -4833,7 +4841,11 @@ OSR/Rubi/C7/S7_3_7/Proofs8.lean	OSR/Rubi/Chapter07/Section07_03_07/ProofsRules04
 OSR/Rubi/C7/S7_3_7/Proofs9.lean	OSR/Rubi/Chapter07/Section07_03_07/ProofsRules051To066ByReduction.lean
 OSR/Rubi/C7/S7_3_7/ProofsFunctionFactor.lean	OSR/Rubi/Chapter07/Section07_03_07/ProofsRules011To012WithFunctionFactor.lean
 OSR/Rubi/C7/S7_3_7/RuleLemmas.lean	OSR/Rubi/Chapter07/Section07_03_07/RuleLemmas.lean
-OSR/Rubi/C7/S7_3_7/Stated.lean	OSR/Rubi/Chapter07/Section07_03_07/StatedRules001To050.lean
+OSR/Rubi/C7/S7_3_7/Stated.lean	OSR/Rubi/Chapter07/Section07_03_07/StatedRules001To012OfArctanhOrArccothOfBinomialPowerOrLinearInExp.lean
+OSR/Rubi/C7/S7_3_7/Stated.lean	OSR/Rubi/Chapter07/Section07_03_07/StatedRules013To024OfArctanhOrArccothOfQuotientOfXBySqrtQuadraticBinomial.lean
+OSR/Rubi/C7/S7_3_7/Stated.lean	OSR/Rubi/Chapter07/Section07_03_07/StatedRules027To034OfArctanhOrArccothOfLinearInTanhOrCoth.lean
+OSR/Rubi/C7/S7_3_7/Stated.lean	OSR/Rubi/Chapter07/Section07_03_07/StatedRules035To042OfLinearPowerTimesArctanhOrArccothOfLinearInTanhOrCoth.lean
+OSR/Rubi/C7/S7_3_7/Stated.lean	OSR/Rubi/Chapter07/Section07_03_07/StatedRules043To050OfArctanhOrArccothOfTanOrCot.lean
 OSR/Rubi/C7/S7_3_7/Stated2.lean	OSR/Rubi/Chapter07/Section07_03_07/StatedRules051To072AndUnreleasedRules071To072.lean
 OSR/Rubi/C7/S7_3_7/Stated3.lean	OSR/Rubi/Chapter07/Section07_03_07/StatedRules069To070.lean
 OSR/Rubi/C7/S7_3_7/Stated4.lean	OSR/Rubi/Chapter07/Section07_03_07/StatedRules025To026.lean

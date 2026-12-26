@@ -3,8 +3,11 @@ module
 public import OSR.Rubi.Chapter07.Section07_03_02.ProofsRule019XPowerTimesLinearInArctanhOfXPowerReduction
 public import OSR.Rubi.Chapter07.Section07_03_02.ProofsRules020To024OfXPower
 public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules001To161
-public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules001To088
-public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules001To050
+public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules013To037OfExpOfArctanhTimesPowersOfQuadraticBinomial
+public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules067To088WithExpOfArccoth
+public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules001To012OfArctanhOrArccothOfBinomialPowerOrLinearInExp
+public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules013To024OfArctanhOrArccothOfQuotientOfXBySqrtQuadraticBinomial
+public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules027To034OfArctanhOrArccothOfLinearInTanhOrCoth
 public import OSR.Toolkit.InverseHyperbolicTangent
 public import OSR.Toolkit.RuleApplicability
 import Mathlib.Analysis.Real.Pi.Bounds

@@ -6,11 +6,12 @@ public import OSR.Rubi.Chapter07.Section07_01_04.StatedRules007To031AndUnrelease
 public import OSR.Rubi.Chapter07.Section07_01_06.StatedRules001To016
 public import OSR.Rubi.Chapter07.Section07_01_06.StatedRules005To009
 public import OSR.Rubi.Chapter07.Section07_01_06.StatedRules007To010
+public import OSR.Rubi.Chapter07.Section07_03_04.StatedLocallyConstantFactor
 public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules001To161
 public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules023To092
-public import OSR.Rubi.Chapter07.Section07_03_04.StatedLocallyConstantFactor
-public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules001To088
 public import OSR.Rubi.Chapter07.Section07_03_06.StatedConstantFactor
+public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules001To011OfExpOfArctanhTimesPowersOfLinear
+public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules013To037OfExpOfArctanhTimesPowersOfQuadraticBinomial
 public import OSR.Toolkit.NoInstance
 
 @[expose] public section

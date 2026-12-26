@@ -2,7 +2,7 @@ module
 
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.FractionalPower.Toolkit
-public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules001To050
+public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules013To024OfArctanhOrArccothOfQuotientOfXBySqrtQuadraticBinomial
 import Mathlib.Tactic.NormNum.RealSqrt
 import OSR.FractionalPower.Functions
 import OSR.Toolkit.IntegerLiterals

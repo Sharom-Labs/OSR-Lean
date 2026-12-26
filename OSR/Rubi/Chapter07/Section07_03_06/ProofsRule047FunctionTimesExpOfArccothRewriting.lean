@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules001To088
+public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules041To047OfExpOfArctanhOfLinear
 public import OSR.Toolkit.NoCommonDomain
 import OSR.Rubi.Chapter07.Section07_03_06.ProofsRules030To047ByRewriting -- shake: keep (proof discovery)
 import OSR.Toolkit.BranchCutResult

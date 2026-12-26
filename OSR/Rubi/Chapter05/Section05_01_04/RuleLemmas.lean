@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter05.Section05_01_04.StatedRules001To060
+public import OSR.Rubi.Chapter05.Section05_01_04.StatedRules001To023WithPowersOfLinearInArccosOrArcsin
 public import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 
