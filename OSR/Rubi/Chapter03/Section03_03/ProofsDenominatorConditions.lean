@@ -1,7 +1,8 @@
 module
 
-public import OSR.Rubi.Chapter03.Section03_03.ProofsRules001To025OfPowerOfLinearInLogOfLinearPower
-public import OSR.Rubi.Chapter03.Section03_03.ProofsRules034To049
+public import OSR.Rubi.Chapter03.Section03_03.ProofsRule023TwoLinearPowersTimesPowerOfLinearInLogOfLinearPowerSubstitution
+public import OSR.Rubi.Chapter03.Section03_03.ProofsRules024To025OfXPowerAndBinomialPowerAndPowerOfLinearInLogOfLinearPower
+public import OSR.Rubi.Chapter03.Section03_03.ProofsRules039To043OfPowerOfLinearInLogOfLinearPower
 public import OSR.Rubi.Chapter03.Section03_03.ProofsRules052To057
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style

@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter03.Section03_02_03.ProofsRules001To015
+public import OSR.Rubi.Chapter03.Section03_02_03.ProofsRule009PowerOfLinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearReduction
 
 /-!
 # Reductions with the conditions on the denominators only

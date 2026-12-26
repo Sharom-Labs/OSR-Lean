@@ -1,6 +1,8 @@
 module
 
-public import OSR.Rubi.Chapter03.Section03_01_05.ProofsRules001To047OfTwoPowersOfLinearInLogOfXPower
+public import OSR.Rubi.Chapter03.Section03_01_05.ProofsRules001To015OfPowersOfLinearInLog
+public import OSR.Rubi.Chapter03.Section03_01_05.ProofsRules039To040OfXPowerAndTwoPowersOfLinearInLogOfXPower
+public import OSR.Rubi.Chapter03.Section03_01_05.ProofsRules044To047OfLogOfBinomialPowerAndPowerOfLinearInLogOfXPower
 
 /-!
 # Reductions with the conditions on the denominators only
