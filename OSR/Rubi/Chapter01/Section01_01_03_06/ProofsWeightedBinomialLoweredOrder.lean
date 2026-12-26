@@ -1,10 +1,8 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_03_06.StatedRules001To039
 public import OSR.Rubi.Chapter01.Section01_01_03_06.ProofsRule012XPowerTimesTwoBinomialPowersTimesBinomialReduction
 public import OSR.Rubi.Chapter01.Section01_01_03_06.ProofsRule016XPowerTimesTwoBinomialPowersTimesBinomialReduction
 public import OSR.Toolkit.ReductionScale
-import Mathlib.Data.String.Basic
 
 @[expose] public section
 noncomputable section
