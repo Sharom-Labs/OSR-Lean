@@ -7,7 +7,8 @@ public import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules077To085OfCscPowe
 public import OSR.Rubi.Chapter04.Section04_05_01_03.ProofsRules001To007OfPowerOfLinearInCscAndCosPower
 public import OSR.Rubi.Chapter04.Section04_05_01_04.StatedRules001To024
 public import OSR.Rubi.Chapter04.Section04_05_02_02.StatedRules001To044
-public import OSR.Rubi.Chapter04.Section04_05_03_01.StatedRules001To046
+public import OSR.Rubi.Chapter04.Section04_05_03_01.StatedRules020To033OfLinearInCsc
+public import OSR.Rubi.Chapter04.Section04_05_03_01.StatedRules034To046WithPowersOfLinearInCsc
 public import OSR.Rubi.Chapter04.Section04_05_07.ProofsRules008To025
 public import OSR.Toolkit.RuleApplicability
 import Mathlib.Analysis.Real.Pi.Bounds

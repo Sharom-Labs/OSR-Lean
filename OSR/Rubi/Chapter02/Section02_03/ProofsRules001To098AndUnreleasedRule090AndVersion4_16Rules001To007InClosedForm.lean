@@ -1,7 +1,10 @@
 module
 
-public import OSR.Rubi.Chapter02.Section02_03.StatedRules001To111AndUnreleasedRule090AndVersion4_16Rules001To061
+public import OSR.Rubi.Chapter02.Section02_03.StatedRules001To035OfExpOfLinearOrBinomialInLinear
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules002To107AndUnreleasedRule094AndVersion4_16Rules002To003
+public import OSR.Rubi.Chapter02.Section02_03.StatedRules036To051OfExpOfLinearInLinearOrQuadratic
+public import OSR.Rubi.Chapter02.Section02_03.StatedRules077To111AndUnreleasedRule090OfExpOfPowersOfLinearInLogAndGeneralForms
+public import OSR.Rubi.Chapter02.Section02_03.StatedVersion4_16Rules001To061WithExp
 public import OSR.Toolkit.ExponentialRules
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic

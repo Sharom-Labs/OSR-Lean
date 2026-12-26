@@ -4,10 +4,13 @@ public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter02.Section02_03.Lemmas
 import OSR.Decide
 import OSR.FractionalPower.RealCounterexample
-import OSR.Rubi.Chapter02.Section02_03.StatedRules001To111AndUnreleasedRule090AndVersion4_16Rules001To061
+import OSR.Rubi.Chapter02.Section02_03.StatedRules001To035OfExpOfLinearOrBinomialInLinear
+import OSR.Rubi.Chapter02.Section02_03.StatedRules036To051OfExpOfLinearInLinearOrQuadratic
+import OSR.Rubi.Chapter02.Section02_03.StatedRules053To076WithPowersOfLinearInExp
+import OSR.Rubi.Chapter02.Section02_03.StatedRules077To111AndUnreleasedRule090OfExpOfPowersOfLinearInLogAndGeneralForms
 import OSR.Toolkit.Exponential
 import OSR.Toolkit.General
-import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerLiterals -- shake: keep (Lean needs it here; no declaration says why)
 
 @[expose] public section
 noncomputable section
