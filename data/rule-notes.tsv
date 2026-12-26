@@ -6254,6 +6254,8 @@
 =6253	range: the statement has no condition in place of RUBI's tests (EqQ[Power[d, 2], Multiply[-1, Power[b, 4]]]) and of the nonzero parameters of its pattern. The exponential identity applies at every argument, with no relation between b and d. For example b = 1, d = 2, c = 1/3 and x = 1/2 works. The printed expansion uses the imaginary unit and is proved over ℂ only.
 =6254	range: the statement has no condition in place of RUBI's tests (EqQ[Power[d, 2], Power[b, 4]]) and of the nonzero parameters of its pattern. The exponential identity applies at every argument, with no relation between b and d. For example b = 1, d = 2, c = 1/3 and x = 1/2 works.
 =6255	range: the statement has no condition in place of RUBI's tests (EqQ[d, Power[b, 2]]) and of the nonzero parameters of its pattern. Erfc(z) = 1 − Erf(z) regardless of the exponential factor. In particular d = 2, b = 1, c = 0 works at x = 1/2, without d = b². In #41 the source already excludes x = 0.
+=6256	range: The change of variable scales c + d x by b and divides by b^(m + 1). At b = 0, a = c = d = x = 1 and m = 1 the source is defined but the coefficient has no value. Integer m allows any nonzero b; a positive b allows nonintegral m (e.g. b = 2, m = 1/2). For negative real b and m = 1/2 the coefficient need not be defined. Over ℂ, with c = −1 + i, d = 1, x = 0, b = i, a = 1 and m = 1/2, all three powers are defined but the arguments wrap across the principal cut, so the product identity fails. Neither a nor d appears in a denominator.
+=6257	range: With d = 0 the scale law is required only at c, so it suffices that the written constant powers have a value and (b c)^m = b^m c^m. At b = i, c = 1, m = 1/2 the identity holds, including with a = 1 and x = 0. At c = −1 + i instead, all three powers have a value but their principal arguments wrap, so the identity is false.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -20973,3 +20975,9 @@ integration.rubi08_01Rule066CoshOfQuadraticBinomialTimesErfcExpansionWithoutSele
 integration.rubi08_01Rule067CoshOfQuadraticBinomialTimesErfiExpansionWithoutSelection	=6254
 integration.rubi08_01Rule029ExpOfQuadraticBinomialTimesErfcExpansionWithoutSelection	=6255
 integration.rubi08_01Rule041ExpOfQuadraticBinomialTimesErfcOverXExpansionWithoutSelection	=6255
+integration.rubi08_01Rule019LinearPowerTimesErfSquaredSubstitutionWithPowerScaling	=6256
+integration.rubi08_01Rule020LinearPowerTimesErfcSquaredSubstitutionWithPowerScaling	=6256
+integration.rubi08_01Rule021LinearPowerTimesErfiSquaredSubstitutionWithPowerScaling	=6256
+integration.rubi08_01Rule019LinearPowerTimesErfSquaredSubstitutionWithConstantPowerBase	=6257
+integration.rubi08_01Rule020LinearPowerTimesErfcSquaredSubstitutionWithConstantPowerBase	=6257
+integration.rubi08_01Rule021LinearPowerTimesErfiSquaredSubstitutionWithConstantPowerBase	=6257
