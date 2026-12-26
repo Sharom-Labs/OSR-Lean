@@ -3,7 +3,8 @@
 # gives the domain the status "unsupported" and rejects a proof in it.  Under fractional_powers/1 a
 # real power with a non-integer exponent is defined only for a positive base.
 # Each row is proved in Lean: `<rule>_no_real_instance` or `<rule>_no_complex_instance` in
-# OSR/Rubi/C<chapter>/NoInstance.lean (OSR/Toolkit/NoInstance.lean has the statements).
+# OSR/Rubi/Chapter<nn>/NoInstance.lean, or in a file of the folder NoInstance of the chapter
+# (OSR/Toolkit/NoInstance.lean has the statements).
 # Not listed: a rule that is empty only because a test such as Not[GtQ[d, 0]] is read as d <= 0.  RUBI
 # also uses it when it cannot decide the sign of d, so it does apply; its note says so.
 id	domain	reason
