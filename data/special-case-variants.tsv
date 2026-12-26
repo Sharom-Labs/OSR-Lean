@@ -2,6 +2,7 @@
 # that the rule itself excludes, or an equality between the parameters that the rule's conditions
 # do not imply.  The status page shows them as records of the rule, but they do not count for its
 # status (scripts/status_inventory.py).  A variant with an added inequality is not listed here.
+# A third column, `real` or `complex`, says that this is so in that domain only.
 integration.rubi01_01_01_01Rule023LinearPowerClosedFormConstantCase	b = 0
 integration.rubi01_01_01_02Rule015OneOverTwoLinearsExpansionConstantCase	b = d = 0
 integration.rubi01_01_02_08Rule112XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansionConstantCase	d = 0
@@ -58,3 +59,7 @@ integration.rubi01_04_03Rule021QuadraticPowerTimesPowerOfSumOfXAndSqrtQuadraticS
 integration.rubi01_04_03Rule022QuadraticBinomialPowerTimesPowerOfSumOfXAndSqrtQuadraticBinomialSubstitutionVaryingSubstitution	a = 0
 integration.rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionPositiveArgument	m an integer
 integration.rubi01_02_01_02Rule078XPowerOverSqrtQuadraticSubstitutionAwayFromBranchCuts	m an integer
+integration.rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactor	c = e = 0	real
+integration.rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactorOnSecondBase	c = e = 0	real
+integration.rubi07_01_04Rule030XPowerTimesTwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactor	c = e = 0	real
+integration.rubi07_01_04Rule030XPowerTimesTwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactorOnSecondBase	c = e = 0	real

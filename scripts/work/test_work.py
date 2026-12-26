@@ -311,6 +311,31 @@ class ProvedAsWritten(unittest.TestCase):
                          [("r1", "ℂ", "NeQ[a, 0]")])
 
 
+class NotApplicable(unittest.TestCase):
+    """Variants of a rule that has no instance over ℝ."""
+
+    def test_a_variant_proved_over_the_reals_needs_no_row(self):
+        names = ["ruleSum", "ruleSumWithoutEquation", "ruleSumWithoutEquationRealForm", "ruleOther", "ruleOtherWide"]
+        missing = lambda **k: state_rubi_rules.variants_without_row(names, empty={"ruleSum", "ruleOther"}, **k)  # noqa: E731
+        self.assertEqual(missing(), ["ruleOtherWide", "ruleSumWithoutEquation", "ruleSumWithoutEquationRealForm"])
+        self.assertEqual(missing(proved={"ruleSumWithoutEquationRealForm"}), ["ruleOtherWide"])
+        # A proof of a special case doesn't count, so the other variant still needs a row.
+        self.assertEqual(missing(proved={"ruleSumWithoutEquationRealForm"}, special={"ruleSumWithoutEquationRealForm"}),
+                         ["ruleOtherWide", "ruleSumWithoutEquation"])
+
+    def test_special_case_in_one_domain(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "special.tsv"
+            f.write_text("# comment\na\tb = 0\nb\tc = 0\treal\n", encoding="utf-8")
+            self.assertEqual(status_inventory.load_special_cases(f),
+                             {("a", "R"): "b = 0", ("a", "C"): "b = 0", ("b", "R"): "c = 0"})
+            f.write_text("b\tc = 0\tR\n", encoding="utf-8")
+            self.assertRaises(ValueError, status_inventory.load_special_cases, f)
+        records = [{"id": "rule"}, {"id": "b", "xd": "R"}]
+        self.assertEqual(status_inventory.counted_in(records, "R"), records[:1])
+        self.assertEqual(status_inventory.counted_in(records, "C"), records)
+
+
 class FullForm(unittest.TestCase):
     def test_exponents(self):
         rule = work_lists.Rule(tree=(ff.parse("Int[Power[Add[a_, Multiply[b., x_]], m.], x_symbol]"),
