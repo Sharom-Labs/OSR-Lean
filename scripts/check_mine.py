@@ -19,6 +19,8 @@ rebuilds every module that imports a changed one.  This check therefore
    new one, directly or through others.
    If the link is right (a list rule that reuses the proof of its twin, say, in a module that
    nothing else imports), say why with --accept-link;
+   It also stops if a new file has more than MAX_LINES lines, or if a file that already has more grows
+   (import lines don't count).  Put the addition in a new file with one topic and a name that says it;
 3. scans the added lines for `sorry`, `axiom`, `native_decide` and the like;
 4. checks where the proofs of a rule are: the export finds a theorem of a rule only in the module that
    its row in data/layout-v2.tsv names, or in a module of the same section that this one imports,
@@ -69,8 +71,10 @@ import check as check_names
 from verify_changed import ROOT, changed_files, forbidden, git, resolve_base, run, step
 
 LIMIT = 500
+MAX_LINES = 1000
 FEW = 10  # modules that name a changed rule: up to this number they are built
 IMPORT = re.compile(r"^(?:public )?(?:meta )?import (?:all )?(OSR\S*)", re.M)
+IMPORT_LINE = re.compile(r"(?:public )?(?:meta )?import ")
 RULE_MODULE = re.compile(r"OSR\.Rubi\.Chapter\d+\.Section\w+\.(?:Stated|Proofs|RuleLemmas)\w*")
 # Records about rules, which nothing else imports: checks at sample points, rules without an instance.
 RECORDS = re.compile(r"OSR\.Rubi\.Chapter\d+\.NoInstance|OSRTest\..*|OSR\.Generated\..*")
@@ -94,6 +98,15 @@ def module(path: str) -> str:
 def is_source(path: str) -> bool:
     return (path.endswith(".lean") and path.startswith(("OSR/", "OSRTest/"))
             and not path.startswith(("OSR/Generated/", "OSRTest/Generated/")))
+
+
+def too_long(old: dict[str, str], new: dict[str, str]) -> list[tuple[str, int, int]]:
+    """The files (path, lines before, lines now) of `new` with more than MAX_LINES lines that are not in
+    `old` or have grown.  Import lines don't count, for `just fix-imports` writes them."""
+    def count(text: str) -> int:
+        return sum(not IMPORT_LINE.match(line) for line in text.splitlines())
+    sizes = ((f, count(old.get(f, "")), count(text)) for f, text in new.items())
+    return sorted((f, before, now) for f, before, now in sizes if now > max(before, MAX_LINES))
 
 
 def dependents(imports: dict[str, list[str]], start: str) -> set[str]:
@@ -446,6 +459,7 @@ def main(argv: list[str]) -> int:
 
     sources = [str(p.relative_to(ROOT)) for top in ("OSR", "OSRTest") for p in (ROOT / top).rglob("*.lean")]
     imports, old_imports, old_theorems = {}, {}, {}
+    old_texts = {}
     texts, old_names = {}, set()  # the text of each source; the theorems and rules of BASE in files that change
     for f in filter(is_source, sources):
         text = texts[f] = (ROOT / f).read_text(encoding="utf-8")
@@ -455,7 +469,15 @@ def main(argv: list[str]) -> int:
             old_theorems[module(f)] = len(THEOREM.findall(old))
             old_imports[module(f)] = IMPORT.findall(old)
             if f in edited:
+                old_texts[f] = old
                 old_names |= declared(old)
+    if long := too_long(old_texts, {f: texts[f] for f in lean}):
+        for f, n, k in long:
+            print(f"  {f} has {k} lines without its imports" + (f", {k - n} more than before" if n else ""))
+        print(f"FAILED: new files have at most {MAX_LINES} lines, and longer ones may not grow. Put the addition in a "
+              "new file with one topic (a rule family, or a group of lemmas) and a name that says it. Most files should "
+              "be much shorter.")
+        return 1
     total, single = rechecked(imports, old_theorems, [module(f) for f in edited])
     print(f"check-mine: {len(lean) - len(edited)} new and {len(edited)} edited modules since {base}; "
           f"{total} old theorems would be checked again")

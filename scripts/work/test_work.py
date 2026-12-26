@@ -293,6 +293,15 @@ class ProvedAsWritten(unittest.TestCase):
             with self.assertRaises(ValueError):
                 status_inventory.check_examined(rule, {"R": "p", "C": proved})
 
+    def test_files_over_the_limit_are_not_added_and_do_not_grow(self):
+        n = check_mine.MAX_LINES
+        lines = lambda k: "x\n" * k
+        self.assertEqual(check_mine.too_long({}, {"new": lines(n), "long": lines(n + 1)}), [("long", 0, n + 1)])
+        old = {"grows": lines(n + 5), "shrinks": lines(n + 5), "imports": lines(n + 5), "passes": lines(n - 1)}
+        new = {"grows": lines(n + 6), "shrinks": lines(n + 4), "passes": lines(n + 1),
+               "imports": "public import OSR.A\nimport OSR.B\n" + lines(n + 5)}
+        self.assertEqual(check_mine.too_long(old, new), [("grows", n + 5, n + 6), ("passes", n - 1, n + 1)])
+
     def test_not_examined_and_proved_stops_check_mine(self):
         ranges = ["# id", "r1\tadded\tNeQ[a, 0]\thas no value\tnot examined\tx", "r1\t*\t-\t-\tsufficient\t"]
         rows = ["r1\t1.1\tM\tP\tr1\tr1_holds_real r1_holds_complex r1_not_holds_complex"]
