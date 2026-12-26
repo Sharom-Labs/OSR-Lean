@@ -4,8 +4,6 @@ public import OSR.Rubi.Chapter05.Section05_03_01.StatedRules001To010
 public import OSR.Rubi.Chapter05.Section05_03_01.StatedRules003To008
 public import OSR.Toolkit.ZeroOrderArctangent
 import OSR.Toolkit.SubstitutionDomain
-import OSR.Toolkit.ReductionFormula
-import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section
 noncomputable section
