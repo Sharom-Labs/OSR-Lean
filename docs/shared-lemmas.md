@@ -197,12 +197,16 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`IntegerPowerProducts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegerPowerProducts.lean) | Integer powers of a product: moving a factor out of the power, and canceling it. |
 | [`IntegerPowerShift.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegerPowerShift.lean) | Powers with an exponent that is changed by an integer. |
 | [`IntegerPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegerPowers.lean) | Integer powers at a base that may be zero: shifts of the exponent on the domain of both sides. |
+| [`IntegralFactoredProductInstances.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralFactoredProductInstances.lean) | Witnesses for the two cuts of a factored base. |
+| [`IntegralFactoredProducts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralFactoredProducts.lean) | Integral powers of the factors of a defined power base. |
 | [`IntegralFunctions.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralFunctions.lean) | Lemmas for the rules with `Si`, `Ci`, `Shi`, `Chi`, and `Ei`. |
 | [`IntegralFunctionsAffine.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralFunctionsAffine.lean) | `Si`, `Ci`, `Shi`, `Chi`, and `Ei` at an affine argument. |
 | [`IntegralPowerOrdersAtXCut.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralPowerOrdersAtXCut.lean) | Product orders on the cut of `x`. |
 | [`IntegralPowerQuotient.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralPowerQuotient.lean) | Integral orders in a quotient of scaled powers. |
 | [`IntegralProductCutInstances.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralProductCutInstances.lean) | Witnesses on the cut of a product of two bases. |
 | [`IntegralProductCuts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralProductCuts.lean) | Integral powers of a product of two defined power bases. |
+| [`IntegralProportionalPowerInstances.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralProportionalPowerInstances.lean) | A point on the cut of a proportional quadratic base. |
+| [`IntegralProportionalPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralProportionalPowers.lean) | An integral power of a proportional base. |
 | [`IntegralScaleInstances.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralScaleInstances.lean) | Witnesses for scaled powers with an integral order. |
 | [`IntegralScaledFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralScaledFactor.lean) | A power of an integral order can be moved between scaled bases. |
 | [`IntegralSquareInstances.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralSquareInstances.lean) | Negative-base witnesses for half-integral square reductions. |
@@ -216,6 +220,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`InverseHyperbolicSecantParts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseHyperbolicSecantParts.lean) | Integration by parts with `arccosh(1/w)`. |
 | [`InverseHyperbolicSine.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseHyperbolicSine.lean) | Inverse hyperbolic sine: derivatives, and corrected rules. |
 | [`InverseHyperbolicTangent.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseHyperbolicTangent.lean) | Inverse hyperbolic tangent and cotangent: exponentials, derivatives, and corrected rules. |
+| [`InverseLinearProductOrders.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseLinearProductOrders.lean) | Combining powers of two linear factors in inverse-function integrands. |
 | [`InverseSecantFunctions.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseSecantFunctions.lean) | The inverse secant and cosecant of a function. |
 | [`InverseSecantSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseSecantSubstitution.lean) | Substitution by `arccos(1/u(x))` and `arcsin(1/u(x))`. |
 | [`InverseSine.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseSine.lean) | Inverse sine and cosine: domains, and corrected rules. |
@@ -225,6 +230,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`InverseTangentHalfPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseTangentHalfPowers.lean) | Powers of `cos y` for `y = arctan w`. |
 | [`InverseTangentSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseTangentSubstitution.lean) | One integral at `arctan w` or `arctanh w`. |
 | [`InverseTangentValues.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseTangentValues.lean) | The sine and cosine of an inverse tangent. |
+| [`InverseTrigLinearProductFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseTrigLinearProductFactor.lean) | Phase-preserving linear factor transfer for inverse trigonometric integrands. |
 | [`InverseTrigonometric.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseTrigonometric.lean) | Inverse sine and cosine over ℝ as other inverse functions. |
 | [`IsolatedCutPoints.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IsolatedCutPoints.lean) | Cuts of a base that has no value at some isolated points. |
 | [`IsolatedSumZeros.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IsolatedSumZeros.lean) | Isolated zeros of a sum of a cosine and a sine. |
@@ -239,6 +245,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`LinearCombinationPowerFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LinearCombinationPowerFactor.lean) | Linear combinations of integrals: a power taken out of a sum. |
 | [`LinearCombinationRoots.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LinearCombinationRoots.lean) | Linear combinations of integrals: constant roots and powers. |
 | [`LinearCombinationSums.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LinearCombinationSums.lean) | Linear combinations of integrals: sums over coefficients. |
+| [`LinearDenominatorLogCut.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LinearDenominatorLogCut.lean) | The cut of `log(2 / (1 + e x / d))`. |
 | [`LinearFactorsOfQuadratic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LinearFactorsOfQuadratic.lean) |  |
 | [`LinearRootArccosh.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LinearRootArccosh.lean) |  |
 | [`LinearSplitRules.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LinearSplitRules.lean) | Integration (RUBI): linear splits into residual integrals. |
@@ -391,6 +398,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`ReciprocalPowerNormalization.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalPowerNormalization.lean) | Normalizing a binomial by its monomial term. |
 | [`ReciprocalPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalPowers.lean) | The substitution `y = 1/x` in products of powers. |
 | [`ReciprocalQuadratic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalQuadratic.lean) | The substitution `y = 1/x` in powers of `d + e x²`. |
+| [`ReciprocalQuadraticOrders.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalQuadraticOrders.lean) | Quadratic powers under reciprocal substitution without order tests. |
 | [`ReciprocalQuartic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalQuartic.lean) | Reciprocal quartic with the odd centered coefficient zero. |
 | [`ReciprocalRootPolynomial.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalRootPolynomial.lean) | Substitution of `1/(b x)^(1/k)` in a polynomial. |
 | [`ReciprocalRootSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalRootSubstitution.lean) | Substitution of `1/(b x)^(1/k)`. |
@@ -556,6 +564,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`Chapter04/Section04_07_04/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter04/Section04_07_04/Lemmas.lean) | Section 4.7.4: a linear argument that is twice another. |
 | [`Chapter04/Section04_07_06/Lemmas/PartsForIntegerPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter04/Section04_07_06/Lemmas/PartsForIntegerPowers.lean) | Section 4.7.6: integration by parts for `L ^ m * S ^ n * g` with integer exponents. |
 | [`Chapter05/Section05_01/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter05/Section05_01/Lemmas.lean) | Section 5.1: where arcsine is differentiable: the argument lies strictly between -1 and 1. |
+| [`Chapter05/Section05_01_04/Lemmas/IntegerExponents.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter05/Section05_01_04/Lemmas/IntegerExponents.lean) | Section 5.1.4: the integer that `(k + 1) - 1` stands for. |
 | [`Chapter05/Section05_01_04/Lemmas/Provenance.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter05/Section05_01_04/Lemmas/Provenance.lean) | Where the rules of this section come from. |
 | [`Chapter05/Section05_01_04/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter05/Section05_01_04/Lemmas.lean) | Section 5.1.4: a sample point. |
 | [`Chapter05/Section05_01_04/RuleLemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter05/Section05_01_04/RuleLemmas.lean) | Section 5.1.4, about the statements of its rules: where rules 9 and 10 apply. |
@@ -566,6 +575,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`Chapter06/Section06_01_11/Lemmas/ReversedBinomials.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter06/Section06_01_11/Lemmas/ReversedBinomials.lean) | Section 6.1.11: `a + b w ^ n` as `w ^ n` times the binomial `b + a w ^ (-n)`. |
 | [`Chapter06/Section06_01_12/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter06/Section06_01_12/Lemmas.lean) | Rubi section 6.1.12: lemmas (core v2 layout, docs/core-v2.md). |
 | [`Chapter06/Section06_07_06/Lemmas/DerivativeValues.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter06/Section06_07_06/Lemmas/DerivativeValues.lean) | Section 6.7.6: the value of a derivative, read from the proof that it is one. |
+| [`Chapter06/Section06_07_08/Lemmas/LogarithmBranches.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter06/Section06_07_08/Lemmas/LogarithmBranches.lean) | Section 6.7.8: sinh and cosh of a logarithm on another branch, and the condition that the branch doesn't matter. |
 | [`Chapter07/Section07/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter07/Section07/Lemmas.lean) | Section 7: linear arguments, and canceling a factor. |
 | [`Chapter07/Section07_01/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter07/Section07_01/Lemmas.lean) | Section 7.1: taking `d` out of `√(d + e x²)`. |
 | [`Chapter07/Section07_01_04/RuleLemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter07/Section07_01_04/RuleLemmas.lean) | Section 7.1.4, about the statements of its rules: where rule 5 applies. |

@@ -3,11 +3,12 @@ module
 public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules001To161
 public import OSR.Toolkit.NonzeroFactors
 import OSR.FractionalPower.WithExt
+import OSR.Rubi.Chapter05.Section05_03_04.ProofsRule082XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccotReduction
 import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules005To025
 import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules029To052ByReduction
-import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules053To077ByReduction
-import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules078To102OfXPowerByReduction
 import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules033To122OfQuadraticBinomialPower
+import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules053To077ByReduction
+import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules080To081OfXPowerAndQuadraticBinomialPowerByReduction
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.General
 import OSR.Toolkit.OffLogLaws
