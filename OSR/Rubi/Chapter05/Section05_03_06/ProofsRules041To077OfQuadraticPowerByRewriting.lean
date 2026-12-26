@@ -1,7 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules007To078
-public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules001To077AndVersion4_16Rule033
+public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules072To077AndVersion4_16Rule033WithExpOfArccotOrArccothOfLinear
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.VariesQuadratic

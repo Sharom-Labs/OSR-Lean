@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter08.Section08_01.StatedRules001To067
+public import OSR.Rubi.Chapter08.Section08_01.StatedRules025To048OfExpTimesPowersOfErfErfcAndErfi
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.SubstitutionRule
 
