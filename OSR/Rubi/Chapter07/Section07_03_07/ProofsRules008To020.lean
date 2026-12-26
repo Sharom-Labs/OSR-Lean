@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules001To050
+public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules001To012OfArctanhOrArccothOfBinomialPowerOrLinearInExp
+public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules013To024OfArctanhOrArccothOfQuotientOfXBySqrtQuadraticBinomial
 public import OSR.Toolkit.CutResultLaws
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import OSR.Rubi.Chapter07.Section07_03_07.Lemmas.ArtanhOverSqrtQuadratic -- shake: keep (proof discovery)

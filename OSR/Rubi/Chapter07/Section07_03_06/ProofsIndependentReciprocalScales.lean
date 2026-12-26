@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules001To088
+public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules048To065OfExpOfArccothTimesPowersOfLinearOrBinomial
 import OSR.Toolkit.ConjugatePowers
 import OSR.Toolkit.LocallyConstantMonomials
 import OSR.Toolkit.LocallyConstantPowers

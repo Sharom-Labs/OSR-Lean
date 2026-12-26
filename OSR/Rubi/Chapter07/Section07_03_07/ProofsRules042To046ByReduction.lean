@@ -1,7 +1,8 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
-public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules001To050
+public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules035To042OfLinearPowerTimesArctanhOrArccothOfLinearInTanhOrCoth
+public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules043To050OfArctanhOrArccothOfTanOrCot
 public import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.ArctanhByParts
 import OSR.Toolkit.ReductionFormula

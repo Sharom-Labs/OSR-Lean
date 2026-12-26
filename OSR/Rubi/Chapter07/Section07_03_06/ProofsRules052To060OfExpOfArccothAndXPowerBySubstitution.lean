@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules001To088
+public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules048To065OfExpOfArccothTimesPowersOfLinearOrBinomial
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.LocallyConstantPowers
 import OSR.Toolkit.LogAbs
