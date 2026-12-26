@@ -3,7 +3,8 @@ module
 public import OSR.Rubi.Chapter01.Section01_01_01_04.StatedRules001To050AndVersion4_16Rules001To042
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
-import OSR.Rubi.Chapter01.Section01_01_01_04.ProofsRules001To025ByReduction
+import OSR.Rubi.Chapter01.Section01_01_01_04.ProofsRules012To014OfThreeLinearPowersAndLinearByReduction
+import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_02_06.ProofsRules001To020OfXPowerAndQuadraticBinomial
+public import OSR.Rubi.Chapter01.Section01_01_02_06.ProofsRules001To006OfXPower
+public import OSR.Rubi.Chapter01.Section01_01_02_06.ProofsRules007To008OfXPowerAndTwoQuadraticBinomialPowersAndQuadraticBinomialByReduction
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.Algebraic
 

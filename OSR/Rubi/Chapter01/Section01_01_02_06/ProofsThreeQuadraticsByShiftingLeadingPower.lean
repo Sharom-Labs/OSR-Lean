@@ -1,7 +1,8 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_02_06.ProofsRules001To020OfXPowerAndQuadraticBinomial
+public import OSR.Rubi.Chapter01.Section01_01_02_06.ProofsRules009To011OfXPowerAndTwoQuadraticBinomialPowersAndQuadraticBinomialByReduction
 import Mathlib.Data.String.Basic
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 noncomputable section

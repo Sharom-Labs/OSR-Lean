@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_02_06.ProofsRules001To020OfXPowerAndQuadraticBinomial
+public import OSR.Rubi.Chapter01.Section01_01_02_06.ProofsRule014XPowerTimesThreeQuadraticBinomialPowersExpansion
 
 @[expose] public section
 noncomputable section
