@@ -20,10 +20,10 @@ result:     Add[Multiply[2, Power[b, 2], d, Power[x, 3], Power[Multiply[3, Power
 
 ### 1.4.3 #52 `rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm` (medium)
 
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm_holds_real_integer_exponents`, `rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
+- Open: ℂ; ℝ proved, ℂ unproved. Task: prove or refute.
+- Theorems to add: `rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm_holds_complex_integer_exponents`, `rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm_holds_complex` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
 - Exponents: no symbolic exponent: a v1 proof is complete.
-- Closest proved rule: 1.2.2.7 #7, `OSR.Rubi.rubi01_02_02_07Rule007QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialExpansion_holds_real` in `OSR.Rubi.Chapter01.Section01_02_02_07.ProofsRules007To022OfQuadraticBinomialByExpansion` (similarity 0.76).
+- Closest proved rule: 1.4.3 #52, `OSR.Rubi.rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAbsoluteValueForm_holds_real` in `OSR.Rubi.Chapter01.Section01_04_03.ProofsCubicBinomialLinearFractions` (similarity 1.0).
 - Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
 
 ```
@@ -34,10 +34,10 @@ result:     Add[Multiply[Sqrt[3], f, Atan[Multiply[Add[1, Multiply[2, Rt[b, 3], 
 
 ### 1.4.3 #50 `rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm` (hard)
 
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm_holds_real_integer_exponents`, `rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
+- Open: ℂ; ℝ proved, ℂ unproved. Task: prove or refute.
+- Theorems to add: `rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm_holds_complex_integer_exponents`, `rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm_holds_complex` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
 - Exponents: no symbolic exponent: a v1 proof is complete.
-- Closest proved rule: 1.1.2.4 #16, `OSR.Rubi.rubi01_01_02_04Rule016XSquaredOverProductOfQuadraticBinomialToThreeFourthsAndQuadraticBinomialClosedFormRegularLogarithmicForm_holds_real` in `OSR.Rubi.Chapter01.Section01_01_02_04.ProofsFourthRootOfQuadraticQuotients` (similarity 0.79).
+- Closest proved rule: 1.4.3 #50, `OSR.Rubi.rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedFormAbsoluteValueForm_holds_real` in `OSR.Rubi.Chapter01.Section01_04_03.ProofsCubicBinomialLinearFractions` (similarity 1.0).
 - Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
 
 ```

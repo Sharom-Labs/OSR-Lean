@@ -10,7 +10,7 @@ Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/m
 - Theorems to add: `rubi01_01_03_07Rule035QuadraticBinomialOverSqrtBinomialClosedForm_holds_real_integer_exponents`, `rubi01_01_03_07Rule035QuadraticBinomialOverSqrtBinomialClosedForm_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
 - Exponents: no symbolic exponent: a proof for integer exponents, with the rule's heads is complete.
 - Result has special functions EllipticF.
-- Closest proved rule: 1.2.2.1 #18, `OSR.Rubi.rubi01_02_02_01Rule018XSquaredOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm_holds_real` in `OSR.Rubi.Chapter01.Section01_02_02_01.ProofsRules016To041OfSqrtQuarticTrinomialInClosedForm` (similarity 0.81).
+- Closest proved rule: 1.2.2.1 #18, `OSR.Rubi.rubi01_02_02_01Rule018XSquaredOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm_holds_real` in `OSR.Rubi.Chapter01.Section01_02_02_01.ProofsComplexExteriorRationalNegativeRatio` (similarity 0.81).
 - Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.
 
 ```
