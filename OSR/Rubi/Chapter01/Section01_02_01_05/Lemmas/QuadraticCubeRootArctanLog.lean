@@ -1,9 +1,14 @@
 module
 
-public import OSR.FractionalPower.InverseFunctions
-public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.BranchCutLogarithm
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.Toolkit.ComplexCubeRootQuotient
+import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.CubeRootQuotient
+import OSR.Toolkit.ExcludedPoints
 import OSR.Toolkit.LogarithmicDerivative
+import OSR.Toolkit.OppositeArguments
+import OSR.Toolkit.VariesQuadratic
 
 @[expose] public section
 
@@ -169,5 +174,198 @@ theorem hasDerivAt_real_quadratic_cube_root_arctan_log (E : HeadInterpretation �
     D * Real.arctan _ + 2⁻¹ * Real.log _ - (3 * 2⁻¹) * Real.log _
   rw [eqZ, eqW]
   rfl
+
+/-- Positive real scaling does not change which side of the principal cut a number lies on. -/
+theorem quadratic_cube_root_positive_scale {a w : ℂ} (ha : a.im = 0) (hp : 0 < a.re) :
+    (a * w ∈ Complex.slitPlane ↔ w ∈ Complex.slitPlane) ∧
+      ∀ p : ℂ, (a * w) ^ p = a ^ p * w ^ p := by
+  have ea : a = (a.re : ℂ) := Complex.ext rfl (by simpa using ha)
+  refine ⟨?_, fun p => ?_⟩
+  · rw [ea, Complex.mem_slitPlane_iff, Complex.mem_slitPlane_iff, Complex.re_ofReal_mul, Complex.im_ofReal_mul,
+      mul_pos_iff_of_pos_left hp, mul_ne_zero_iff, and_iff_right hp.ne']
+  · have harg : a.arg = 0 := Complex.arg_eq_zero_iff.2 ⟨hp.le, ha⟩
+    exact Complex.mul_cpow (by simpa [harg] using
+      (And.intro (Complex.neg_pi_lt_arg w) (Complex.arg_le_pi w))) p
+
+/-- Opposite imaginary parts of the two linear factors preserve the principal product of cube roots. -/
+theorem complex_split_one_sub_sq_third {v : ℂ} (h : (1 - v ^ 2) ∈ Complex.slitPlane) :
+    1 - v ∈ Complex.slitPlane ∧ 1 + v ∈ Complex.slitPlane ∧
+    (1 - v ^ 2) ^ (1 * 3⁻¹ : ℂ) = (1 - v) ^ (1 * 3⁻¹ : ℂ) * (1 + v) ^ (1 * 3⁻¹ : ℂ) := by
+  have hp : (1 + v) * (1 - v) ∈ Complex.slitPlane := by convert h using 1; ring
+  have h' : ((1 : ℂ) + (1 : ℝ) * v) * ((1 : ℝ) * (1 : ℂ)⁻¹ + (-1 : ℝ) * ((1 : ℝ) : ℂ)⁻¹ * v) ∈ Complex.slitPlane := by
+    push_cast; simpa [sub_eq_add_neg] using hp
+  obtain ⟨hu, hv, he⟩ := mul_cpow_of_opposite_linear_factors (a := 1) (c := -1) (d := 1) (e := 1)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) v (1 * 3⁻¹) h'
+  norm_num at hu hv he
+  refine ⟨by simpa [sub_eq_add_neg] using hv, hu, ?_⟩
+  rw [show 1 - v ^ 2 = (1 + v) * (1 - v) by ring, mul_comm ((1 - v) ^ (1 * 3⁻¹ : ℂ))]
+  simpa [sub_eq_add_neg] using he
+
+/-- Principal complex arctangent and logarithms give the normalized primitive off their cuts. -/
+theorem hasDerivAt_complex_quadratic_cube_root_arctan_log (E : HeadInterpretation ℂ) {u J : ℂ}
+    (hu : 1 - u ∈ Complex.slitPlane) (hv : 1 + u ∈ Complex.slitPlane)
+    (hJ : J * (3 + u ^ 2) ∈ Complex.slitPlane) :
+    let B : ℂ := 2 ^ (1 * 3⁻¹ : ℂ)
+    let D : ℂ := ComplexFunctions.sqrt 3
+    let R (v : ℂ) := (1 - v) ^ (1 * 3⁻¹ : ℂ)
+    let S (v : ℂ) := (1 + v) ^ (1 * 3⁻¹ : ℂ)
+    let Z (v : ℂ) := D⁻¹ + -B ^ 2 * R v ^ 2 * (D * S v)⁻¹
+    (R u ^ 2 + B * S u) ∈ Complex.slitPlane → 1 + Z u ^ 2 ∈ Complex.slitPlane →
+    HasDerivAt (fun v => D * (complexAwayFromLogCut E).arctan (Z v) +
+      2⁻¹ * Complex.log (J * (3 + v ^ 2)) - (3 * 2⁻¹) * Complex.log (R v ^ 2 + B * S v))
+      (B ^ 2 * (3 + u) * (R u * S u * (3 + u ^ 2))⁻¹) u := by
+  let B : ℂ := 2 ^ (1 * 3⁻¹ : ℂ)
+  let D : ℂ := ComplexFunctions.sqrt 3
+  let R (v : ℂ) := (1 - v) ^ (1 * 3⁻¹ : ℂ)
+  let S (v : ℂ) := (1 + v) ^ (1 * 3⁻¹ : ℂ)
+  change (R u ^ 2 + B * S u) ∈ Complex.slitPlane → _
+  intro hw hz
+  have hB : B ^ 3 = 2 := by simpa only [B, one_mul] using
+    (complex_third_power_and_derivative (hasDerivAt_const u (2 : ℂ)) (by norm_num [Complex.mem_slitPlane_iff])).1
+  have b0 : B ≠ 0 := by intro he; norm_num [he] at hB
+  have hD : D ^ 2 = 3 := by dsimp only [D]; rw [complex_sqrt_three, ← Complex.ofReal_pow, Real.sq_sqrt (by norm_num)]; norm_num
+  have d0 : D ≠ 0 := by intro he; norm_num [he] at hD
+  have w0 := Complex.slitPlane_ne_zero hw
+  have j0 := left_ne_zero_of_mul (Complex.slitPlane_ne_zero hJ)
+  have q0 := right_ne_zero_of_mul (Complex.slitPlane_ne_zero hJ)
+  have eqW (v : ℂ) (hs : S v ≠ 0) : R v ^ 2 + B * S v = B * S v * (1 + R v ^ 2 * (B * S v)⁻¹) := by
+    field_simp [b0, hs]; ring
+  have eqZ (v : ℂ) (hs : S v ≠ 0) :
+      D⁻¹ + -B ^ 2 * R v ^ 2 * (D * S v)⁻¹ = (1 - 2 * (R v ^ 2 * (B * S v)⁻¹)) * D⁻¹ := by
+    field_simp [b0, hs, d0]
+    linear_combination -(R v ^ 2) * hB
+  have S0 (v : ℂ) (h : 1 + v ∈ Complex.slitPlane) : S v ≠ 0 :=
+    Complex.cpow_ne_zero_iff.mpr (.inl (Complex.slitPlane_ne_zero h))
+  rw [eqW _ (S0 _ hv)] at hw w0
+  change 1 + (D⁻¹ + -B ^ 2 * R u ^ 2 * (D * S u)⁻¹) ^ 2 ∈ Complex.slitPlane at hz
+  rw [eqZ _ (S0 _ hv)] at hz
+  have d := hasDerivAt_quadratic_cube_root_arctan_log (InterpretationLaws.complex_away_from_log_cut E)
+    (ArctanDerivativeLaws.complex_away_from_log_cut E) (u := u) (J := J) hB hD (.inl hu) (.inl hv)
+    Complex.log Complex.log q0 j0 (Complex.hasDerivAt_log hJ) w0 (Complex.hasDerivAt_log hw) hz
+  refine d.congr_of_eventuallyEq ?_
+  have dh : ∀ᶠ v in 𝓝 u, 1 + v ∈ Complex.slitPlane :=
+    (continuousAt_const.add continuousAt_id).eventually (Complex.isOpen_slitPlane.mem_nhds hv)
+  filter_upwards [dh] with v hv
+  change D * (complexAwayFromLogCut E).arctan _ + 2⁻¹ * Complex.log _ - (3 * 2⁻¹) * Complex.log _ =
+    D * (complexAwayFromLogCut E).arctan _ + 2⁻¹ * Complex.log _ - (3 * 2⁻¹) * Complex.log _
+  rw [eqZ _ (S0 _ hv), eqW _ (S0 _ hv)]
+  rfl
+
+/-- The logarithm argument and the arctangent cut test of the normalized primitive vary near a source point. -/
+theorem quadratic_cube_root_complex_cuts_vary {t B D k z : ℂ} (hB : B ^ 3 = 2) (D0 : D ≠ 0) (k0 : k ≠ 0)
+    (hR : ∀ᶠ v in 𝓝 t, 1 - (z + k * v) ∈ Complex.slitPlane)
+    (hS : ∀ᶠ v in 𝓝 t, 1 + (z + k * v) ∈ Complex.slitPlane) :
+    let U (v : ℂ) := z + k * v
+    let R (v : ℂ) := (1 - U v) ^ (1 * 3⁻¹ : ℂ)
+    let S (v : ℂ) := (1 + U v) ^ (1 * 3⁻¹ : ℂ)
+    let Y (v : ℂ) := R v ^ 2 * (B * S v)⁻¹
+    let Z (v : ℂ) := (1 - 2 * Y v) * D⁻¹
+    HasNonzeroDerivativeNear t (fun v => R v ^ 2 + B * S v) ∧
+      HasNonzeroDerivativeNear t (fun v => 1 + Z v ^ 2) := by
+  let U (v : ℂ) := z + k * v
+  let R (v : ℂ) := (1 - U v) ^ (1 * 3⁻¹ : ℂ)
+  let S (v : ℂ) := (1 + U v) ^ (1 * 3⁻¹ : ℂ)
+  let Y (v : ℂ) := R v ^ 2 * (B * S v)⁻¹
+  let Z (v : ℂ) := (1 - 2 * Y v) * D⁻¹
+  let r' (v : ℂ) := 3⁻¹ * R v * (1 - U v)⁻¹ * -k
+  let s' (v : ℂ) := 3⁻¹ * S v * (1 + U v)⁻¹ * k
+  let w' (v : ℂ) := 2 * R v * r' v + B * s' v
+  let y' (v : ℂ) := -(Y v * (3 + U v) * (3 * ((1 - U v) * (1 + U v)))⁻¹ * k)
+  have b0 : B ≠ 0 := by intro h; norm_num [h] at hB
+  have dU (v : ℂ) : HasDerivAt U k v := by simpa [U] using ((hasDerivAt_id' v).const_mul k).const_add z
+  have derivs : ∀ᶠ v in 𝓝 t, R v ^ 3 = 1 - U v ∧ S v ^ 3 = 1 + U v ∧ R v ≠ 0 ∧ S v ≠ 0 ∧
+      HasDerivAt R (r' v) v ∧ HasDerivAt S (s' v) v := by
+    filter_upwards [hR, hS] with v hv hw
+    obtain ⟨hr1, hr2, hr3⟩ := complex_third_power_and_derivative ((dU v).const_sub 1) hv
+    obtain ⟨hs1, hs2, hs3⟩ := complex_third_power_and_derivative ((dU v).const_add 1) hw
+    simpa only [R, S, r', s', one_mul] using And.intro hr1 ⟨hs1, hr2, hs2, hr3, hs3⟩
+  have hY : ∀ᶠ v in 𝓝 t, HasDerivAt Y (y' v) v := by
+    filter_upwards [derivs,hR,hS] with v ⟨_, _, r0, s0, dr, ds⟩ hv hw
+    have d := (dr.fun_pow 2).mul ((ds.const_mul B).inv (mul_ne_zero b0 s0))
+    have h1 : 1 - U v ≠ 0 := Complex.slitPlane_ne_zero hv
+    have h2 : 1 + U v ≠ 0 := Complex.slitPlane_ne_zero hw
+    refine d.congr_deriv ?_
+    dsimp only [r', s', y', Y, Pi.inv_apply]
+    push_cast
+    field_simp [b0, r0, s0, h1, h2]
+    ring
+  have hW : ∀ᶠ v in 𝓝 t, HasDerivAt (fun v => R v ^ 2 + B * S v) (w' v) v := by
+    filter_upwards [derivs] with v hv
+    change HasDerivAt ((fun v => R v ^ 2) + (fun v => B * S v)) (w' v) v
+    simpa only [w', Nat.cast_ofNat, Nat.reduceSub, pow_one] using (hv.2.2.2.2.1.fun_pow 2).add (hv.2.2.2.2.2.const_mul B)
+  refine ⟨⟨w', ?_⟩, ?_⟩
+  · have near : ∀ᶠ v in 𝓝[≠] t, 1 - U v - 4 * (1 + U v) ^ 2 ≠ 0 := by
+      refine (eventually_ne_zero_quadratic (-3 - 9 * z - 4 * z ^ 2) (-9 * k - 8 * z * k)
+        (c := -4 * k ^ 2) (mul_ne_zero (by norm_num) (pow_ne_zero _ k0)) t).mono ?_
+      intro v hv
+      convert hv using 1
+      dsimp only [U]; ring
+    filter_upwards [nhdsWithin_le_nhds hW, nhdsWithin_le_nhds derivs, nhdsWithin_le_nhds hR,
+      nhdsWithin_le_nhds hS, near] with v dw ⟨r3, s3, _, _, _, _⟩ hvr hvs hn
+    refine ⟨dw, fun h0 => hn ?_⟩
+    have h1 : 1 - U v ≠ 0 := Complex.slitPlane_ne_zero hvr
+    have h2 : 1 + U v ≠ 0 := Complex.slitPlane_ne_zero hvs
+    have eq : 2 * R v ^ 2 * (1 + U v) = B * S v * (1 - U v) := by
+      dsimp only [w', r', s'] at h0
+      apply (mul_right_cancel₀ k0)
+      field_simp [h1, h2] at h0
+      linear_combination -h0
+    have e3 := congrArg (fun w : ℂ => w ^ 3) eq
+    simp only [mul_pow, show ((2 : ℂ) ^ 3) = 8 by norm_num, hB, s3,
+      show ∀ w : ℂ, (w ^ 2) ^ 3 = (w ^ 3) ^ 2 by intro; ring, r3] at e3
+    apply (mul_left_cancel₀ (mul_ne_zero (mul_ne_zero two_ne_zero h2) (pow_ne_zero 2 h1)))
+    linear_combination -e3
+  · have dz : ∀ᶠ v in 𝓝 t, HasDerivAt Z (-(2 * y' v) * D⁻¹) v := hY.mono fun _ hv =>
+      ((hv.const_mul 2).const_sub 1).mul_const D⁻¹
+    refine hasNonzeroDerivativeNear_one_add_sq ⟨fun v => -(2 * y' v) * D⁻¹, ?_⟩
+      (dz.mono fun _ hv => hv.differentiableAt)
+    filter_upwards [nhdsWithin_le_nhds dz, nhdsWithin_le_nhds derivs, nhdsWithin_le_nhds hR, nhdsWithin_le_nhds hS,
+      eventually_ne_zero_linear (3 + z) k0 t] with v hd ⟨_, _, r0, s0, _, _⟩ hv hw hn
+    refine ⟨hd, ?_⟩
+    have n : 3 + U v ≠ 0 := by simpa [U, add_assoc] using hn
+    have nY : Y v ≠ 0 := mul_ne_zero (pow_ne_zero _ r0) (inv_ne_zero (mul_ne_zero b0 s0))
+    have nd := mul_ne_zero (by norm_num : (3 : ℂ) ≠ 0) (mul_ne_zero (Complex.slitPlane_ne_zero hv) (Complex.slitPlane_ne_zero hw))
+    exact mul_ne_zero (neg_ne_zero.mpr (mul_ne_zero two_ne_zero
+      (neg_ne_zero.mpr (mul_ne_zero (mul_ne_zero (mul_ne_zero nY n) (inv_ne_zero nd)) k0)))) (inv_ne_zero D0)
+
+/-- The printed quadratic `-3 - u²` approaches the negative real cut from below
+along the ray `u = (1 + I) s`, so its logarithm is not continuous at zero. -/
+theorem not_continuousAt_log_negative_three_sub_sq :
+    ¬ ContinuousAt (fun u : ℂ => Complex.log (-3 - u ^ 2)) 0 := by
+  let Q (s : ℝ) : ℂ := -3 + 2 * Complex.I * (s : ℂ) ^ 2
+  let U (s : ℝ) : ℂ := (1 + Complex.I) * (s : ℂ)
+  let f := 𝓝[>] (0 : ℝ)
+  have hu : Tendsto U f (𝓝 0) := by
+    have ht : ContinuousAt U 0 := by dsimp only [U]; fun_prop
+    simpa [U] using ht.tendsto.mono_left (show f ≤ 𝓝 0 from nhdsWithin_le_nhds)
+  have hQre : (-3 : ℂ).re < 0 := by norm_num
+  have hQim : (-3 : ℂ).im = 0 := by norm_num
+  have him (s : ℝ) : (Q s).im = 2 * s ^ 2 := by
+    simp [Q, Complex.mul_im, Complex.mul_re, pow_two]
+  have hq : Tendsto Q f (𝓝[{z : ℂ | 0 ≤ z.im}] (-3)) := by
+    refine tendsto_nhdsWithin_iff.2 ⟨?_, .of_forall fun s => ?_⟩
+    · have ht : ContinuousAt Q 0 := by dsimp only [Q]; fun_prop
+      simpa [Q] using ht.tendsto.mono_left (show f ≤ 𝓝 0 from nhdsWithin_le_nhds)
+    · change 0 ≤ (Q s).im
+      rw [him]; positivity
+  have hlog := (Complex.continuousWithinAt_log_of_re_neg_of_im_zero hQre hQim).tendsto.comp hq
+  have hconj := (Complex.continuous_conj.tendsto (Complex.log (-3))).comp hlog
+  intro h
+  have hprint := h.tendsto.comp hu
+  have heq : (fun s : ℝ => Complex.log (-3 - U s ^ 2)) =ᶠ[f]
+      (fun s : ℝ => (starRingEnd ℂ) (Complex.log (Q s))) := by
+    filter_upwards [self_mem_nhdsWithin (s := Set.Ioi (0 : ℝ))] with s hs
+    have e : -3 - U s ^ 2 = (starRingEnd ℂ) (Q s) := by
+      simp only [U, Q, map_add, map_mul, map_pow, map_neg, map_ofNat, Complex.conj_I, Complex.conj_ofReal]
+      linear_combination -(s : ℂ) ^ 2 * Complex.I_sq
+    rw [e, Complex.log_conj]
+    intro hc
+    have hs : 0 < s := hs
+    exact (show (Q s).im ≠ 0 by rw [him]; exact (by positivity : 0 < 2 * s ^ 2).ne') (Complex.arg_eq_pi_iff.1 hc).2
+  have hlim : Complex.log (-3) = (starRingEnd ℂ) (Complex.log (-3)) :=
+    tendsto_nhds_unique ((by simpa [Function.comp_def] using hprint : Tendsto (fun s => Complex.log (-3 - U s ^ 2)) f (𝓝 (Complex.log (-3)))).congr' heq) hconj
+  have himlim := congrArg Complex.im hlim
+  rw [Complex.conj_im, Complex.log_im, Complex.arg_eq_pi_iff.2 ⟨hQre, hQim⟩] at himlim
+  linarith [Real.pi_pos]
 
 end OSR.Toolkit
