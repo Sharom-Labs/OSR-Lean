@@ -6,11 +6,11 @@ Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/m
 1 open rules, easiest first.
 ### 4.5.3.1 #11 `rubi04_05_03_01Rule011CscTimesPowerOfLinearInCscTimesLinearInCscClosedForm` (hard)
 
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi04_05_03_01Rule011CscTimesPowerOfLinearInCscTimesLinearInCscClosedForm_holds_real_integer_exponents`, `rubi04_05_03_01Rule011CscTimesPowerOfLinearInCscTimesLinearInCscClosedForm_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
+- Open: ℂ; ℝ proved, ℂ unproved. Task: prove or refute.
+- Theorems to add: `rubi04_05_03_01Rule011CscTimesPowerOfLinearInCscTimesLinearInCscClosedForm_holds_complex_integer_exponents`, `rubi04_05_03_01Rule011CscTimesPowerOfLinearInCscTimesLinearInCscClosedForm_holds_complex` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
 - Exponents: symbolic exponent (m): fully proved only with a proof for all exponents and the rule's heads.
 - Result has special functions AppellF1.
-- Closest proved rule: 4.5.3.1 #25, `OSR.Rubi.rubi04_05_03_01Rule025PowerOfLinearInCscTimesCscPowerTimesLinearInCscReduction_holds_real` in `OSR.Rubi.Chapter04.Section04_05_03_01.ProofsRules024To025OfPowerOfLinearInCscAndCscPowerAndLinearInCscByReduction` (similarity 0.84).
+- Closest proved rule: 4.5.3.1 #11, `OSR.Rubi.rubi04_05_03_01Rule011CscTimesPowerOfLinearInCscTimesLinearInCscClosedFormRealCharts_holds_real` in `OSR.Rubi.Chapter04.Section04_05_03_01.ProofsRealCosecantPowerAppell` (similarity 1.0).
 - Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.
 
 ```
