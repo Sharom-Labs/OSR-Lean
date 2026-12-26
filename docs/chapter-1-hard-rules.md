@@ -40,5 +40,4 @@ at `x/q = -2, 1.1, 3` for `(a,b) = (-1,1), (-4,1), (-2,3)` gave absolute
 errors below `2e-46`; the first two parameter pairs meet rule 25's integer
 condition as well. The printed arcsine square ranged from `2.25` to `11.53`.
 `OSR/Toolkit/EllipticReciprocalQuartic.lean` proves the common derivative and
-arcsine bound. The two rule-level refutations, real variants and their
-instances are still pending.
+arcsine bound. The two rule-level refutations are proved at the witness above. Each `RealForm` variant retains the original conditions and has a proved instance at the same witness.
