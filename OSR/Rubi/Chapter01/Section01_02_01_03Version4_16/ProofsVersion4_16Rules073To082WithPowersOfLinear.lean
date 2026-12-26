@@ -1,7 +1,7 @@
 module
 
 public import OSR.FractionalPower.Functions
-public import OSR.Rubi.Chapter01.Section01_02_01_03Version4_16.StatedVersion4_16Rules001To082
+public import OSR.Rubi.Chapter01.Section01_02_01_03Version4_16.StatedVersion4_16Rules055To082WithPowersOfLinear
 import OSR.Rubi.Chapter01.Section01_02_01_03.ProofsRules054To066OfLinearAndQuadraticPowerByReduction
 import OSR.Toolkit.WeakerConditions
 

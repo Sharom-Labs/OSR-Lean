@@ -1,12 +1,14 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules001To058
+public import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules001To021WithProductsOfPowerAndLinearInTan
+public import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules022To042WithTwoPowersOfLinearInTan
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter04.Section04_03.Lemmas
 import OSR.Rubi.Chapter04.Section04_03_02_01.Lemmas
+import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules043To058WithExpansionsInTanOrCot
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.Tangent
 import OSR.Toolkit.WeakerConditions

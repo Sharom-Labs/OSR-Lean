@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules001To085
+public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules031To050WithPowersOfCscAndLinearInCsc
 public import OSR.Toolkit.CosecantReduction
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style

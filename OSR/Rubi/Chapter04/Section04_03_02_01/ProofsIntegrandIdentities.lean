@@ -1,7 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules001To058
 public import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRule009AndUnreleasedRule057
+public import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules001To021WithProductsOfPowerAndLinearInTan
 public import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.ReductionFormula
 
