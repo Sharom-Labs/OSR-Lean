@@ -1,18 +1,16 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_01_05.StatedRules001To058
+public import OSR.Rubi.Chapter01.Section01_02_01_05.ProofsQuadraticCubeRootAbsoluteLogarithms
+public import OSR.Toolkit.BranchCutLogarithm
 import OSR.Rubi.Chapter01.Section01_02_01_05.Lemmas.QuadraticCubeRootArctanLog
-public import OSR.Toolkit.BranchCutResult
-import OSR.Toolkit.SubstitutionRule
-import OSR.Toolkit.SubstitutionDomain
-import OSR.Toolkit.CubeRootConstants
+import OSR.Toolkit.BranchCutResult
+import OSR.Toolkit.CubeRootQuotient
 import OSR.Toolkit.IntegerExponents
 import OSR.Toolkit.InverseTangentSubstitution
 import OSR.Toolkit.LocallyConstantBases
-import OSR.Toolkit.LocallyConstantSlope
-import OSR.Toolkit.ComplexSquareRoots
-import OSR.Toolkit.LinearFactorsOfQuadratic
 import OSR.Toolkit.SquareRootRatio
+import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 
@@ -649,5 +647,199 @@ theorem rubi01_02_01_05Rule053LinearOverProductOfCubeRootOfQuadraticAndQuadratic
   · simp only [rubi01_02_01_05Rule053LinearOverProductOfCubeRootOfQuadraticAndQuadraticClosedFormAwayFromBranchCuts, rubi01_02_01_05Rule053LinearOverProductOfCubeRootOfQuadraticAndQuadraticClosedForm]
     read_rule
     norm_num [quadraticTrinomialComplexSample, PowerExtension.complexWithHeads, Complex.cpow_ofNat, Complex.cpow_neg]
+
+/-- The two complex samples have the same normalized primitive, with the sign of the first logarithm argument selectable. -/
+noncomputable def cubeRootQuadraticSamplePrimitive (E : HeadInterpretation ℂ) (J u : ℂ) : ℂ :=
+  let B : ℂ := 2 ^ (1 * 3⁻¹ : ℂ)
+  let D : ℂ := ComplexFunctions.sqrt 3
+  let R := (1 - u) ^ (1 * 3⁻¹ : ℂ)
+  let S := (1 + u) ^ (1 * 3⁻¹ : ℂ)
+  let Z := D⁻¹ + -B ^ 2 * R ^ 2 * (D * S)⁻¹
+  D * (complexAwayFromLogCut E).arctan Z +
+    2⁻¹ * Complex.log (J * (3 + u ^ 2)) - (3 * 2⁻¹) * Complex.log (R ^ 2 + B * S)
+
+private theorem cubeRootQuadraticSamplePrimitive_not_continuous (E : HeadInterpretation ℂ) :
+    ¬ ContinuousAt (cubeRootQuadraticSamplePrimitive E (-1)) 0 := by
+  let B : ℂ := 2 ^ (1 * 3⁻¹ : ℂ)
+  let D : ℂ := ComplexFunctions.sqrt 3
+  have eqD : D = (Real.sqrt 3 : ℂ) := complex_sqrt_three
+  have eqB : B = (↑((2 : ℝ) ^ (1 * 3⁻¹ : ℝ)) : ℂ) := by
+    dsimp only [B]
+    rw [Complex.ofReal_cpow (by norm_num : (0 : ℝ) ≤ 2)]; push_cast; rfl
+  have hpos : ContinuousAt (cubeRootQuadraticSamplePrimitive E 1) 0 := by
+    refine (hasDerivAt_complex_quadratic_cube_root_arctan_log E (u := 0) (J := 1)
+      (by norm_num [Complex.mem_slitPlane_iff]) (by norm_num [Complex.mem_slitPlane_iff])
+      (by norm_num [Complex.mem_slitPlane_iff]) ?_ ?_).continuousAt
+    · simp only [sub_zero, add_zero, Complex.one_cpow, one_pow, mul_one, show (2 : ℂ) ^ (1 * 3⁻¹ : ℂ) = B from rfl]
+      exact .inl (by rw [Complex.add_re, eqB, Complex.ofReal_re, Complex.one_re]; positivity)
+    · simp only [sub_zero, add_zero, Complex.one_cpow, one_pow, mul_one]
+      change (1 + (D⁻¹ + -B ^ 2 * D⁻¹) ^ 2) ∈ Complex.slitPlane
+      refine .inl ?_
+      rw [eqD, eqB, ← Complex.ofReal_pow, ← Complex.ofReal_neg, ← Complex.ofReal_inv,
+        ← Complex.ofReal_mul, ← Complex.ofReal_add, ← Complex.ofReal_pow, Complex.add_re,
+        Complex.one_re, Complex.ofReal_re]
+      exact add_pos_of_pos_of_nonneg zero_lt_one (sq_nonneg _)
+  have hlog : ContinuousAt (fun u : ℂ => Complex.log (3 + u ^ 2)) 0 := by
+    have hq : ContinuousAt (fun u : ℂ => 3 + u ^ 2) 0 := by fun_prop
+    have hd : ContinuousAt Complex.log ((fun u : ℂ => 3 + u ^ 2) 0) :=
+      (Complex.hasDerivAt_log (by norm_num [Complex.mem_slitPlane_iff])).continuousAt
+    exact hd.comp (f := fun u : ℂ => 3 + u ^ 2) (x := 0) hq
+  intro h
+  have he (u : ℂ) : Complex.log (-3 - u ^ 2) =
+      2 * (cubeRootQuadraticSamplePrimitive E (-1) u - cubeRootQuadraticSamplePrimitive E 1 u) + Complex.log (3 + u ^ 2) := by
+    simp only [cubeRootQuadraticSamplePrimitive, neg_one_mul, one_mul, neg_add_rev]
+    rw [show -3 - u ^ 2 = -(u ^ 2) + -3 by ring]
+    ring
+  exact not_continuousAt_log_negative_three_sub_sq
+    (((h.sub hpos).const_mul 2).add hlog |>.congr (.of_forall fun u => (he u).symm))
+
+private def quadraticCubeRootComplexCounterexample021 : String → ℂ
+  | "a" | "h" => 1
+  | "c" | "f" => -1
+  | "d" => -3
+  | "g" => 3
+  | _ => 0
+
+/-- At the center `x = 0` the integrand is regular, but the printed first
+logarithm has argument `-3 - (x - 0)²` and jumps across its principal cut. -/
+theorem rubi01_02_01_05Rule021LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_not_holds_complex :
+    ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_05Rule021LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm.heads rubi01_02_01_05Rule021LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm .complex := by
+  intro h
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  let I := FieldInterpretation.complex.withHeadInterpretation E
+  let P := PowerExtension.complexWithHeads E
+  let env := quadraticCubeRootComplexCounterexample021
+  have L : InterpretationLaws I P := InterpretationLaws.complexWithHeads E
+  have hc : ∀ c ∈ rubi01_02_01_05Rule021LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm.conditions, ConditionHoldsWithPowers I P env c := by
+    simp only [rubi01_02_01_05Rule021LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
+    read_rule
+    norm_num [env, quadraticCubeRootComplexCounterexample021, I, P, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex,
+      PowerExtension.complexWithHeads, Complex.cpow_ofNat, Complex.cpow_neg, Complex.inv_im, Complex.inv_re, Complex.normSq_apply,
+      intValue?_eq_some_iff]
+  have hU : ∀ᶠ x in 𝓝 (0 : ℂ), 1 - (x - 0) ^ 2 ∈ Complex.slitPlane := by
+    have hq : ContinuousAt (fun x : ℂ => 1 - (x - 0) ^ 2) 0 := by fun_prop
+    exact hq.eventually (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.mem_slitPlane_iff]))
+  have hV : ∀ᶠ x in 𝓝 (0 : ℂ), -3 - (x - 0) ^ 2 ≠ 0 :=
+    (show ContinuousAt (fun x : ℂ => -3 - (x - 0) ^ 2) 0 from by fun_prop).eventually_ne (by norm_num)
+  have hF : ∀ᶠ x in 𝓝 (0 : ℂ), DefinedWithPowers I P (Function.update env "x" x) rubi01_02_01_05Rule021LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm.body := by
+    simp only [rubi01_02_01_05Rule021LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm]
+    read_rule
+    filter_upwards [hU, hV] with x hu hv
+    simp only [L.pow_two_defined, env, quadraticCubeRootComplexCounterexample021, true_and, and_true]
+    have p3 : P.pow 3 (-1) = 3⁻¹ := by simpa using L.pow.pow_int (3 : ℂ) (-1)
+    have p2 (x : ℂ) : P.pow x 2 = x ^ 2 := L.pow.pow_ofNat x 2
+    simp only [p2, p3]
+    have ds : P.powDefined (1 - (x - 0) ^ 2) (1 * 3⁻¹) := .inl hu
+    have di : ((∃ n, I.toInt? (-1) = some n ∧ (n < 0 → True)) ∨ P.powDefined 3 (-1)) :=
+      .inl ⟨-1, toInt?_neg_one I, fun _ => trivial⟩
+    have eU : (1 + -1 * x ^ 2 : ℂ) = 1 - (x - 0) ^ 2 := by ring
+    have eV : (-3 + -1 * x ^ 2 : ℂ) = -3 - (x - 0) ^ 2 := by ring
+    simp only [show quadraticCubeRootComplexCounterexample021 "a" = (1 : ℂ) from rfl, eU, eV]
+    exact ⟨⟨di, .inr ds⟩, (L.pow_neg_one_defined _).2 (mul_ne_zero (L.alg.ne_zero _ _ ds) hv)⟩
+  have bad := (h.2 E hE env hc 0 hF).2.continuousAt
+  have hshift : ContinuousAt (fun u : ℂ => evalWithPowers I P (Function.update env "x" (0 + u)) rubi01_02_01_05Rule021LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm.result) 0 := by
+    have hs : ContinuousAt (fun u : ℂ => 0 + u) 0 := by fun_prop
+    have hc' : ContinuousAt (fun x => evalWithPowers I P (Function.update env "x" x) rubi01_02_01_05Rule021LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm.result)
+        ((fun u : ℂ => 0 + u) 0) := by
+      change ContinuousAt (fun x => evalWithPowers I P (Function.update env "x" x) rubi01_02_01_05Rule021LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm.result) 0 at bad
+      simpa using bad
+    exact hc'.comp (f := fun u : ℂ => 0 + u) (x := 0) hs
+  let μ : ℂ := -(((2 : ℂ) ^ (1 * 3⁻¹ : ℂ)) ^ 2)⁻¹
+  have he (u : ℂ) : evalWithPowers I P (Function.update env "x" (0 + u)) rubi01_02_01_05Rule021LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm.result =
+      μ * cubeRootQuadraticSamplePrimitive E (-1) u := by
+    simp only [rubi01_02_01_05Rule021LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm]
+    read_rule
+    norm_num [env, quadraticCubeRootComplexCounterexample021, μ, cubeRootQuadraticSamplePrimitive, P, PowerExtension.complexWithHeads,
+      Complex.cpow_ofNat, Complex.cpow_neg, Complex.cpow_one]
+    have rt : I.root 3 2 = ComplexFunctions.sqrt 3 := rfl
+    have atn (z : ℂ) : I.arctan z = (complexAwayFromLogCut E).arctan z := rfl
+    have ln (z : ℂ) : I.ln z = Complex.log z := rfl
+    have twice (w : ℂ) : w ^ (2 / 3 : ℂ) = (w ^ (1 / 3 : ℂ)) ^ 2 := by
+      rw [← Complex.cpow_nat_mul]; norm_num
+    simp only [rt, atn, ln, twice]
+    rw [show (5 / 3 : ℂ) = 1 + 2 / 3 by norm_num, Complex.cpow_add _ _ (by norm_num : (2 : ℂ) ≠ 0), Complex.cpow_one, twice]
+    simp only [mul_inv_rev]
+    ring
+  have hμ : μ ≠ 0 := by
+    dsimp only [μ]
+    exact neg_ne_zero.mpr (inv_ne_zero (pow_ne_zero 2 (Complex.cpow_ne_zero_iff.mpr (.inl (by norm_num)))))
+  apply cubeRootQuadraticSamplePrimitive_not_continuous E
+  refine (hshift.const_mul μ⁻¹).congr (.of_forall fun u => ?_)
+  dsimp only
+  rw [he, ← mul_assoc, inv_mul_cancel₀ hμ, one_mul]
+
+private def quadraticCubeRootComplexCounterexample053 : String → ℂ
+  | "a" => 0
+  | "b" | "e" | "g" => 2
+  | "c" | "f" => -1
+  | "d" => -4
+  | "h" => 1
+  | _ => 0
+
+/-- At the center `x = 1` the integrand is regular, but the printed first
+logarithm has argument `-3 - (x - 1)²` and jumps across its principal cut. -/
+theorem rubi01_02_01_05Rule053LinearOverProductOfCubeRootOfQuadraticAndQuadraticClosedForm_not_holds_complex :
+    ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_05Rule053LinearOverProductOfCubeRootOfQuadraticAndQuadraticClosedForm.heads rubi01_02_01_05Rule053LinearOverProductOfCubeRootOfQuadraticAndQuadraticClosedForm .complex := by
+  intro h
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  let I := FieldInterpretation.complex.withHeadInterpretation E
+  let P := PowerExtension.complexWithHeads E
+  let env := quadraticCubeRootComplexCounterexample053
+  have L : InterpretationLaws I P := InterpretationLaws.complexWithHeads E
+  have hc : ∀ c ∈ rubi01_02_01_05Rule053LinearOverProductOfCubeRootOfQuadraticAndQuadraticClosedForm.conditions, ConditionHoldsWithPowers I P env c := by
+    simp only [rubi01_02_01_05Rule053LinearOverProductOfCubeRootOfQuadraticAndQuadraticClosedForm, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
+    read_rule
+    norm_num [env, quadraticCubeRootComplexCounterexample053, I, P, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex,
+      PowerExtension.complexWithHeads, Complex.cpow_ofNat, Complex.cpow_neg, Complex.inv_im, Complex.inv_re, Complex.normSq_apply,
+      intValue?_eq_some_iff]
+  have hU : ∀ᶠ x in 𝓝 (1 : ℂ), 1 - (x - 1) ^ 2 ∈ Complex.slitPlane := by
+    have hq : ContinuousAt (fun x : ℂ => 1 - (x - 1) ^ 2) 1 := by fun_prop
+    exact hq.eventually (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.mem_slitPlane_iff]))
+  have hV : ∀ᶠ x in 𝓝 (1 : ℂ), -3 - (x - 1) ^ 2 ≠ 0 :=
+    (show ContinuousAt (fun x : ℂ => -3 - (x - 1) ^ 2) 1 from by fun_prop).eventually_ne (by norm_num)
+  have hF : ∀ᶠ x in 𝓝 (1 : ℂ), DefinedWithPowers I P (Function.update env "x" x) rubi01_02_01_05Rule053LinearOverProductOfCubeRootOfQuadraticAndQuadraticClosedForm.body := by
+    simp only [rubi01_02_01_05Rule053LinearOverProductOfCubeRootOfQuadraticAndQuadraticClosedForm]
+    read_rule
+    filter_upwards [hU, hV] with x hu hv
+    simp only [L.pow_two_defined, env, quadraticCubeRootComplexCounterexample053, true_and, and_true]
+    have p3 : P.pow 3 (-1) = 3⁻¹ := by simpa using L.pow.pow_int (3 : ℂ) (-1)
+    have p2 (x : ℂ) : P.pow x 2 = x ^ 2 := L.pow.pow_ofNat x 2
+    simp only [p2, p3]
+    have ds : P.powDefined (1 - (x - 1) ^ 2) (1 * 3⁻¹) := .inl hu
+    have di : ((∃ n, I.toInt? (-1) = some n ∧ (n < 0 → True)) ∨ P.powDefined 3 (-1)) :=
+      .inl ⟨-1, toInt?_neg_one I, fun _ => trivial⟩
+    have eU : (0 + 2 * x + -1 * x ^ 2 : ℂ) = 1 - (x - 1) ^ 2 := by ring
+    have eV : (-4 + 2 * x + -1 * x ^ 2 : ℂ) = -3 - (x - 1) ^ 2 := by ring
+    simp only [show quadraticCubeRootComplexCounterexample053 "a" = (0 : ℂ) from rfl, eU, eV]
+    exact ⟨⟨di, .inr ds⟩, (L.pow_neg_one_defined _).2 (mul_ne_zero (L.alg.ne_zero _ _ ds) hv)⟩
+  have bad := (h.2 E hE env hc 1 hF).2.continuousAt
+  have hshift : ContinuousAt (fun u : ℂ => evalWithPowers I P (Function.update env "x" (1 + u)) rubi01_02_01_05Rule053LinearOverProductOfCubeRootOfQuadraticAndQuadraticClosedForm.result) 0 := by
+    have hs : ContinuousAt (fun u : ℂ => 1 + u) 0 := by fun_prop
+    have hc' : ContinuousAt (fun x => evalWithPowers I P (Function.update env "x" x) rubi01_02_01_05Rule053LinearOverProductOfCubeRootOfQuadraticAndQuadraticClosedForm.result)
+        ((fun u : ℂ => 1 + u) 0) := by
+      change ContinuousAt (fun x => evalWithPowers I P (Function.update env "x" x) rubi01_02_01_05Rule053LinearOverProductOfCubeRootOfQuadraticAndQuadraticClosedForm.result) 1 at bad
+      simpa using bad
+    exact hc'.comp (f := fun u : ℂ => 1 + u) (x := 0) hs
+  let μ : ℂ := -((9 : ℂ) * 36⁻¹) ^ (1 * 3⁻¹ : ℂ)
+  have he (u : ℂ) : evalWithPowers I P (Function.update env "x" (1 + u)) rubi01_02_01_05Rule053LinearOverProductOfCubeRootOfQuadraticAndQuadraticClosedForm.result =
+      μ * cubeRootQuadraticSamplePrimitive E (-1) u := by
+    simp only [rubi01_02_01_05Rule053LinearOverProductOfCubeRootOfQuadraticAndQuadraticClosedForm]
+    read_rule
+    norm_num [env, quadraticCubeRootComplexCounterexample053, μ, cubeRootQuadraticSamplePrimitive, P, PowerExtension.complexWithHeads,
+      Complex.cpow_ofNat, Complex.cpow_neg, Complex.cpow_one]
+    have rt : I.root 3 2 = ComplexFunctions.sqrt 3 := rfl
+    have atn (z : ℂ) : I.arctan z = (complexAwayFromLogCut E).arctan z := rfl
+    have ln (z : ℂ) : I.ln z = Complex.log z := rfl
+    have twice (w : ℂ) : w ^ (2 / 3 : ℂ) = (w ^ (1 / 3 : ℂ)) ^ 2 := by
+      rw [← Complex.cpow_nat_mul]; norm_num
+    simp only [rt, atn, ln, twice]
+    ring_nf
+  have hμ : μ ≠ 0 := by
+    dsimp only [μ]
+    exact neg_ne_zero.mpr (Complex.cpow_ne_zero_iff.mpr (.inl (by norm_num)))
+  apply cubeRootQuadraticSamplePrimitive_not_continuous E
+  refine (hshift.const_mul μ⁻¹).congr (.of_forall fun u => ?_)
+  dsimp only
+  rw [he, ← mul_assoc, inv_mul_cancel₀ hμ, one_mul]
 
 end OSR.Rubi

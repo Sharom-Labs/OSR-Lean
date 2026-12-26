@@ -1,17 +1,13 @@
 module
 
-public import OSR.FractionalPower.InverseFunctions
-public import OSR.Toolkit.LinearCombination
-import OSR.Toolkit.CubeRootQuotient
-import OSR.Toolkit.LogarithmicDerivative
-
 public import OSR.Toolkit.BranchCutLogarithm
-public import OSR.Toolkit.BranchCuts
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import OSR.Toolkit.ComplexCubeRootQuotient
-public import OSR.Toolkit.ComplexSquareRoots
-import OSR.Toolkit.OppositeArguments
+import OSR.Toolkit.ComplexSquareRoots
+import OSR.Toolkit.CubeRootQuotient
 import OSR.Toolkit.ExcludedPoints
+import OSR.Toolkit.LogarithmicDerivative
+import OSR.Toolkit.OppositeArguments
 import OSR.Toolkit.VariesQuadratic
 
 @[expose] public section
