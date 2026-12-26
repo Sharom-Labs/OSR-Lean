@@ -1,12 +1,11 @@
 module
 
 public import OSR.Rubi.Chapter04.Section04_05_03_01.StatedRule011
-public import OSR.Toolkit.CosecantAppellReal
 import OSR.FractionalPower.WithExt
-import OSR.Toolkit.RealCosecantEllipticCharts
-import OSR.Toolkit.RealRule
 import OSR.Toolkit.AppellF1Calc
-
+import OSR.Toolkit.CosecantAppellReal
+import OSR.Toolkit.RealRule
+import OSR.Toolkit.WeightedCosecantAppell
 
 @[expose] public section
 noncomputable section

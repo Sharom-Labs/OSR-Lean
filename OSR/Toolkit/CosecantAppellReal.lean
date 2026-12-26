@@ -1,7 +1,8 @@
 module
 
-public import OSR.Toolkit.WeightedCosecantAppell
+public import OSR.Toolkit.AppellF1
 public import OSR.Toolkit.RealCosecantEllipticCharts
+import OSR.Toolkit.WeightedCosecantAppell
 
 @[expose] public section
 noncomputable section
