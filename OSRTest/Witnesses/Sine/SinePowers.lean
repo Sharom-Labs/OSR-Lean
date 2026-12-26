@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_01_00_02.ProofsRules001To034OfTanPowerByReduction
+public import OSR.Rubi.Chapter04.Section04_01_00_02.ProofsRules001To005OfSinPowerAndTanPower
+public import OSR.Rubi.Chapter04.Section04_01_00_02.ProofsRules017To018OfSecPowerAndTanPower
 public import OSR.Rubi.Chapter04.Section04_01_00_03.ProofsRules002To020OfCscPowerAndSecPower
 public import OSR.Rubi.Chapter04.Section04_01_01_01.ProofsRules001To040
 public import OSR.Rubi.Chapter04.Section04_01_01_02.StatedRules001To038
