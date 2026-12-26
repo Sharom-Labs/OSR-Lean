@@ -24,29 +24,29 @@ def neg := Expr.app1 .neg
 def inv (u : Expr) := Expr.pow u (.int (-1))
 def sq (u : Expr) := Expr.pow u (.int 2)
 def z := add (.var "e") (mul (.var "f") (.var "x"))
-def V := mul (.var "d") (.app1 .sec z)
-def U := add (.var "a") (mul (.var "b") (.app1 .tan z))
+def secantBase := mul (.var "d") (.app1 .sec z)
+def tangentBase := add (.var "a") (mul (.var "b") (.app1 .tan z))
 def delta := add (sq (.var "a")) (sq (.var "b"))
-def shifted (m n : ℤ) := mul (.pow V (add (.var "m") (.int m))) (.pow U (add (.var "n") (.int n)))
-def H := add (add (.var "m") (.var "n")) (.int (-1))
-def J := add (.var "m") (mul (.int 2) (.var "n"))
+def shifted (m n : ℤ) := mul (.pow secantBase (add (.var "m") (.int m))) (.pow tangentBase (add (.var "n") (.int n)))
+def lowerDenominator := add (add (.var "m") (.var "n")) (.int (-1))
+def doubleDenominator := add (.var "m") (mul (.int 2) (.var "n"))
 def coefficient := mul (sq (.var "d")) (add (.var "m") (.int (-2)))
-def body := mul (.pow V (.var "m")) (.pow U (.var "n"))
-def lowered (dn : ℤ) := mul (.pow V (.var "m")) (.pow U (add (.var "n") (.int dn)))
+def body := mul (.pow secantBase (.var "m")) (.pow tangentBase (.var "n"))
+def lowered (dn : ℤ) := mul (.pow secantBase (.var "m")) (.pow tangentBase (add (.var "n") (.int dn)))
 def core (r : CalculusRule) : CalculusRule :=
   { r with shape := .antiderivRec, x := "x", body := body, excluded := [], offCutReal := [], offCutComplex := [] }
 def lower (r : CalculusRule) : CalculusRule :=
   { core r with
-    conditions := [.ne (.var "f") (.int 0), .ne H (.int 0)]
-    result := mul (inv H) (add
+    conditions := [.ne (.var "f") (.int 0), .ne lowerDenominator (.int 0)]
+    result := mul (inv lowerDenominator) (add
       (add (mul (mul (.var "b") (inv (.var "f"))) (lowered (-1)))
-        (mul (mul (.var "a") (add J (.int (-2)))) (.var "I1")))
+        (mul (mul (.var "a") (add doubleDenominator (.int (-2)))) (.var "I1")))
       (mul (neg (mul (add (.var "n") (.int (-1))) delta)) (.var "I2")))
     integrals := [("I1", lowered (-1)), ("I2", lowered (-2))]
     description := "Lower the tangent power while retaining the non-isotropic remainder" }
 
 def shift (r : CalculusRule) (double : Bool) : CalculusRule :=
-  let h := if double then J else H
+  let h := if double then doubleDenominator else lowerDenominator
   let c := if double then .int 2 else .int 1
   let n₁ := if double then 2 else 1
   let a₁ := if double then .int 1 else .var "a"
@@ -66,7 +66,7 @@ open RealSecantRemainder
 open Lean.Parser.Tactic in
 local macro "read_secant_remainder" loc:(location)? : tactic =>
   `(tactic| simp [lower, shift, core, RealSecantRemainder.body, RealSecantRemainder.delta, lowered, shifted, coefficient,
-    H, J, V, U, z, RealSecantRemainder.add, RealSecantRemainder.mul, RealSecantRemainder.neg, RealSecantRemainder.inv, RealSecantRemainder.sq,
+    lowerDenominator, doubleDenominator, secantBase, tangentBase, z, RealSecantRemainder.add, RealSecantRemainder.mul, RealSecantRemainder.neg, RealSecantRemainder.inv, RealSecantRemainder.sq,
     ConditionHoldsWithPowers, assignmentWithIntegralValues,
     AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, IsDifferentiableTerm,
     exprValue, assignmentWithIntegrals, evalWithPowers, DefinedWithPowers, Function.update,
@@ -130,10 +130,10 @@ private theorem lower_holds (E : HeadInterpretation ℝ) (r : CalculusRule) :
     -(n + -1) * (a ^ 2 + b ^ 2) * (v ^ m * u ^ (n + -2))) = v ^ m * u ^ n
   rw [show u ^ (n + -1) = u ^ n * u⁻¹ by simpa using power_shift hu (-1),
     show u ^ (n + -2) = u ^ n * (u ^ 2)⁻¹ by simpa using power_shift hu (-2)]
-  generalize v ^ m = V₀
-  generalize u ^ n = U₀
+  generalize v ^ m = secantBase₀
+  generalize u ^ n = tangentBase₀
   have hu0 := hu.ne_zero
-  generalize huEq : u = U₁ at hu0 ⊢
+  generalize huEq : u = tangentBase₁ at hu0 ⊢
   field_simp [hc.1, hc.2, hu0]
   rw [← huEq]
   dsimp only [u]
@@ -180,11 +180,11 @@ private theorem shift_holds (E : HeadInterpretation ℝ) (r : CalculusRule) (dou
     dsimp only [v, u, T]
     dsimp only [u, T] at hn₁ hn₂
     simp only [hn₁, hn₂]
-    generalize (d * RealFunctions.sec (e + f * x)) ^ (m + -2) = V₀
-    generalize (a + b * Real.tan (e + f * x)) ^ n = U₀
+    generalize (d * RealFunctions.sec (e + f * x)) ^ (m + -2) = secantBase₀
+    generalize (a + b * Real.tan (e + f * x)) ^ n = tangentBase₀
     have hU0 := hu.ne_zero
     change a + b * Real.tan (e + f * x) ≠ 0 at hU0
-    generalize hUeq : a + b * Real.tan (e + f * x) = U₁ at hU0 ⊢
+    generalize hUeq : a + b * Real.tan (e + f * x) = tangentBase₁ at hU0 ⊢
     have hf := hc.1
     have hb := hc.2.1
     have hden := hc.2.2
