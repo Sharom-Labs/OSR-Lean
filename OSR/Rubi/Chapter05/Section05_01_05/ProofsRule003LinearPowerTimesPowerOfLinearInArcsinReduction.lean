@@ -109,15 +109,6 @@ theorem rubi05_01_05Rule003LinearPowerTimesPowerOfLinearInArcsinReductionListCop
 end
 
 section
-open OSR OSR.Calculus OSR.SymbolicDerivative OSR.Toolkit Filter Topology
-open Lean.Parser.Tactic
-local syntax "invSimp" simpArgs (location)? : tactic
-macro_rules
-| `(tactic| invSimp [$xs,*] $[$loc:location]?) => `(tactic| simp [$xs,*] $[$loc:location]?)
-
-end
-
-section
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]

@@ -22,16 +22,6 @@ namespace OSR.Rubi
 
 section
 open OSR OSR.Calculus Filter Topology
-variable {K : Type} [NontriviallyNormedField K]
-open Lean.Parser.Tactic
-local syntax "projectNum" simpArgs (location)? : tactic
-macro_rules
-  | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
-
-end
-
-section
-open OSR OSR.Calculus Filter Topology
 open Lean.Parser.Tactic
 local syntax "projectNum" simpArgs (location)? : tactic
 macro_rules
@@ -54,15 +44,6 @@ open OSR OSR.Calculus
 def rubi01_01_02_01Rule009QuadraticBinomialPowerReductionNondegenerate : CalculusRule := {rubi01_01_02_01Rule009QuadraticBinomialPowerReductionCopy with
   id := "integration.rubi01_01_02_01Rule009QuadraticBinomialPowerReductionNondegenerate"
   conditions := rubi01_01_02_01Rule009QuadraticBinomialPowerReductionCopy.conditions ++ [.ne (.var "a") (.int 0)]}
-
-end
-
-section
-open OSR OSR.Calculus Filter Topology
-open Lean.Parser.Tactic
-local syntax "projectNum" simpArgs (location)? : tactic
-macro_rules
-  | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
 
 end
 

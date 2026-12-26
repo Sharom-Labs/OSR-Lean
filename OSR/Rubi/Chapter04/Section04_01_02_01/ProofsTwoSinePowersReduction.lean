@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules090To102
+public import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules091To092OfTwoPowersOfLinearInSin
+public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.ReductionFormula
 
