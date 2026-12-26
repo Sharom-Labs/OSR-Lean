@@ -110,7 +110,7 @@ theorem rubi01_01_03_01Rule028OneOverSqrtBinomialClosedFormComplexArccos_applies
           (Function.update env "x" 1) e ∈ Complex.slitPlane := by
   have henv : Function.update (fun _ : String => (1 : ℂ)) "x" 1 = fun _ => 1 := by
     funext v; by_cases hv : v = "x" <;> simp [hv]
-  refine ⟨fun _ => 1, ⟨?_, ?_⟩, henv.symm ▸ sexticArccosSample_cuts⟩
+  refine ⟨fun _ => 1, ⟨?_, ?_⟩, henv.symm ▸ sexticArccosSampleHead_cuts⟩
   · have h3 : intValue? (3 : ℂ) = some 3 := (intValue?_eq_some_iff _ _).mpr (by norm_num)
     norm_num [rubi01_01_03_01Rule028OneOverSqrtBinomialClosedFormComplexArccos, complexSexticConditions,
       complexSexticK, Condition.Holds, Defined, DefinedArguments, eval, evalArguments,

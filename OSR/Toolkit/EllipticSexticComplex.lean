@@ -211,7 +211,7 @@ private theorem eventually_ne_zero_sextic_quadratic {a b k t : ℂ} (ha : a ≠ 
   exact mul_ne_zero (mul_ne_zero (mul_ne_zero two_ne_zero hb) hk) ht
 
 /-- Neither rational cut radicand is locally constant, including near its isolated poles. -/
-theorem sextic_radicands_haveNonzeroDerivativeNear {k ρ : ℂ} (hρ : ρ ^ 2 = 3) (hk : k ≠ 0) (t : ℂ) :
+theorem sextic_radicands_have_nonzero_derivative_near {k ρ : ℂ} (hρ : ρ ^ 2 = 3) (hk : k ≠ 0) (t : ℂ) :
     let u := fun x : ℂ => k * x ^ 2
     let D := fun x : ℂ => 1 + (1 + ρ) * u x
     ∀ᶠ x in 𝓝[≠] t, D x ≠ 0 ∧
@@ -318,7 +318,7 @@ theorem complex_sextic_cuts_thin (E : HeadInterpretation ℂ) (body : Expr) :
   have hρ : ρ ^ 2 = 3 := SymbolicDerivative.FnC.sqrt_sq _
   have hrho : (3 : ℂ) ∈ Complex.slitPlane := Or.inl (by norm_num)
   let D := fun x : ℂ => 1 + (1 + ρ) * (k * x ^ 2)
-  have hD := sextic_radicands_haveNonzeroDerivativeNear hρ hk t
+  have hD := sextic_radicands_have_nonzero_derivative_near hρ hk t
   have K := PowerDerivativeLaws.complexWithHeads E
   filter_upwards [hD] with z hz cut hcut
   obtain ⟨hz0, hW, hB⟩ := hz
@@ -350,7 +350,7 @@ theorem complex_sextic_cuts_thin (E : HeadInterpretation ℂ) (body : Expr) :
 def sexticArccosSampleHead : HeadInterpretation ℂ :=
   { HeadInterpretation.none with fn := fun _ _ => 1, fnDefined := fun _ _ => True }
 
-theorem sexticArccosSample_cuts :
+theorem sexticArccosSampleHead_cuts :
     ∀ e ∈ [complexSexticW, complexSexticB], eval (FieldInterpretation.complex.withHeadInterpretation sexticArccosSampleHead)
       (fun _ => 1) e ∈ Complex.slitPlane := by
   have h3 : 0 < √(3 : ℝ) := by positivity
