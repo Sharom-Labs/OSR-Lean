@@ -2,7 +2,10 @@ module
 
 public import OSR.Rubi.Chapter06.Section06_07_07.ProofsRules008To012OfExp
 public import OSR.Rubi.Chapter06.Section06_07_07.ProofsRules017To018OfExpByReduction
+import OSR.FractionalPower.WithExt
 import OSR.Toolkit.Hyperbolic
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section
@@ -87,14 +90,19 @@ theorem rubi06_07_07Rule008ExpTimesCoshPowerReductionWithDenominatorConditions_h
   subst hw1 hw2 hw3
   grind
 
-theorem rubi06_07_07Rule008ExpTimesCoshPowerReductionWithDenominatorConditions_holds_real : rubi06_07_07Rule008ExpTimesCoshPowerReductionWithDenominatorConditions.HoldsForAllExponents .real
-  :=
-  rubi06_07_07Rule008ExpTimesCoshPowerReductionWithDenominatorConditions_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real PowerAlgebraLaws.real
+def rubi06_07_07Rule008ExpTimesCoshPowerReductionWithDenominatorConditions.heads : List HeadSemantics := []
 
-theorem rubi06_07_07Rule008ExpTimesCoshPowerReductionWithDenominatorConditions_holds_complex : rubi06_07_07Rule008ExpTimesCoshPowerReductionWithDenominatorConditions.HoldsForAllExponents
-  .complex :=
-  rubi06_07_07Rule008ExpTimesCoshPowerReductionWithDenominatorConditions_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
-    PowerAlgebraLaws.complex
+theorem rubi06_07_07Rule008ExpTimesCoshPowerReductionWithDenominatorConditions_holds_real :
+    rubi06_07_07Rule008ExpTimesCoshPowerReductionWithDenominatorConditions.HoldsForAllExponentsWithHeads rubi06_07_07Rule008ExpTimesCoshPowerReductionWithDenominatorConditions.heads .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi06_07_07Rule008ExpTimesCoshPowerReductionWithDenominatorConditions.heads], fun E _ =>
+    rubi06_07_07Rule008ExpTimesCoshPowerReductionWithDenominatorConditions_holds_of_laws _ _ (PowerDerivativeLaws.realWithHeads E)
+      (TrigAndExpLaws.realWithHeads E) (PowerAlgebraLaws.real_with_heads E)⟩
+
+theorem rubi06_07_07Rule008ExpTimesCoshPowerReductionWithDenominatorConditions_holds_complex :
+    rubi06_07_07Rule008ExpTimesCoshPowerReductionWithDenominatorConditions.HoldsForAllExponentsWithHeads rubi06_07_07Rule008ExpTimesCoshPowerReductionWithDenominatorConditions.heads .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi06_07_07Rule008ExpTimesCoshPowerReductionWithDenominatorConditions.heads], fun E _ =>
+    rubi06_07_07Rule008ExpTimesCoshPowerReductionWithDenominatorConditions_holds_of_laws _ _ (PowerDerivativeLaws.complexWithHeads E)
+      (TrigAndExpLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)⟩
 
 def rubi06_07_07Rule017ExpTimesSechPowerReductionWithDenominatorConditions : CalculusRule := { rubi06_07_07Rule017ExpTimesSechPowerReductionNondegenerate with
   id := "integration.rubi06_07_07Rule017ExpTimesSechPowerReductionWithDenominatorConditions"
@@ -169,14 +177,19 @@ theorem rubi06_07_07Rule017ExpTimesSechPowerReductionWithDenominatorConditions_h
   subst hw1 hw2 hw3
   grind
 
-theorem rubi06_07_07Rule017ExpTimesSechPowerReductionWithDenominatorConditions_holds_real : rubi06_07_07Rule017ExpTimesSechPowerReductionWithDenominatorConditions.HoldsForAllExponents
-  .real :=
-  rubi06_07_07Rule017ExpTimesSechPowerReductionWithDenominatorConditions_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real PowerAlgebraLaws.real
+def rubi06_07_07Rule017ExpTimesSechPowerReductionWithDenominatorConditions.heads : List HeadSemantics := []
 
-theorem rubi06_07_07Rule017ExpTimesSechPowerReductionWithDenominatorConditions_holds_complex : rubi06_07_07Rule017ExpTimesSechPowerReductionWithDenominatorConditions.HoldsForAllExponents
-  .complex :=
-  rubi06_07_07Rule017ExpTimesSechPowerReductionWithDenominatorConditions_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
-    PowerAlgebraLaws.complex
+theorem rubi06_07_07Rule017ExpTimesSechPowerReductionWithDenominatorConditions_holds_real :
+    rubi06_07_07Rule017ExpTimesSechPowerReductionWithDenominatorConditions.HoldsForAllExponentsWithHeads rubi06_07_07Rule017ExpTimesSechPowerReductionWithDenominatorConditions.heads .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi06_07_07Rule017ExpTimesSechPowerReductionWithDenominatorConditions.heads], fun E _ =>
+    rubi06_07_07Rule017ExpTimesSechPowerReductionWithDenominatorConditions_holds_of_laws _ _ (PowerDerivativeLaws.realWithHeads E)
+      (TrigAndExpLaws.realWithHeads E) (PowerAlgebraLaws.real_with_heads E)⟩
+
+theorem rubi06_07_07Rule017ExpTimesSechPowerReductionWithDenominatorConditions_holds_complex :
+    rubi06_07_07Rule017ExpTimesSechPowerReductionWithDenominatorConditions.HoldsForAllExponentsWithHeads rubi06_07_07Rule017ExpTimesSechPowerReductionWithDenominatorConditions.heads .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi06_07_07Rule017ExpTimesSechPowerReductionWithDenominatorConditions.heads], fun E _ =>
+    rubi06_07_07Rule017ExpTimesSechPowerReductionWithDenominatorConditions_holds_of_laws _ _ (PowerDerivativeLaws.complexWithHeads E)
+      (TrigAndExpLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)⟩
 
 def rubi06_07_07Rule018ExpTimesCschPowerReductionWithDenominatorConditions : CalculusRule := { rubi06_07_07Rule018ExpTimesCschPowerReductionNondegenerate with
   id := "integration.rubi06_07_07Rule018ExpTimesCschPowerReductionWithDenominatorConditions"
@@ -251,13 +264,18 @@ theorem rubi06_07_07Rule018ExpTimesCschPowerReductionWithDenominatorConditions_h
   subst hw1 hw2 hw3
   grind
 
-theorem rubi06_07_07Rule018ExpTimesCschPowerReductionWithDenominatorConditions_holds_real : rubi06_07_07Rule018ExpTimesCschPowerReductionWithDenominatorConditions.HoldsForAllExponents
-  .real :=
-  rubi06_07_07Rule018ExpTimesCschPowerReductionWithDenominatorConditions_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real PowerAlgebraLaws.real
+def rubi06_07_07Rule018ExpTimesCschPowerReductionWithDenominatorConditions.heads : List HeadSemantics := []
 
-theorem rubi06_07_07Rule018ExpTimesCschPowerReductionWithDenominatorConditions_holds_complex : rubi06_07_07Rule018ExpTimesCschPowerReductionWithDenominatorConditions.HoldsForAllExponents
-  .complex :=
-  rubi06_07_07Rule018ExpTimesCschPowerReductionWithDenominatorConditions_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
-    PowerAlgebraLaws.complex
+theorem rubi06_07_07Rule018ExpTimesCschPowerReductionWithDenominatorConditions_holds_real :
+    rubi06_07_07Rule018ExpTimesCschPowerReductionWithDenominatorConditions.HoldsForAllExponentsWithHeads rubi06_07_07Rule018ExpTimesCschPowerReductionWithDenominatorConditions.heads .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi06_07_07Rule018ExpTimesCschPowerReductionWithDenominatorConditions.heads], fun E _ =>
+    rubi06_07_07Rule018ExpTimesCschPowerReductionWithDenominatorConditions_holds_of_laws _ _ (PowerDerivativeLaws.realWithHeads E)
+      (TrigAndExpLaws.realWithHeads E) (PowerAlgebraLaws.real_with_heads E)⟩
+
+theorem rubi06_07_07Rule018ExpTimesCschPowerReductionWithDenominatorConditions_holds_complex :
+    rubi06_07_07Rule018ExpTimesCschPowerReductionWithDenominatorConditions.HoldsForAllExponentsWithHeads rubi06_07_07Rule018ExpTimesCschPowerReductionWithDenominatorConditions.heads .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi06_07_07Rule018ExpTimesCschPowerReductionWithDenominatorConditions.heads], fun E _ =>
+    rubi06_07_07Rule018ExpTimesCschPowerReductionWithDenominatorConditions_holds_of_laws _ _ (PowerDerivativeLaws.complexWithHeads E)
+      (TrigAndExpLaws.complexWithHeads E) (PowerAlgebraLaws.complex_with_heads E)⟩
 
 end OSR.Rubi
