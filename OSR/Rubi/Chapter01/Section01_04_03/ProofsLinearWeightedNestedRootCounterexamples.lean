@@ -2,7 +2,7 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_04_03.ProofsRules001To027ByExpansion
 import Mathlib.Tactic.NormNum.RealSqrt
-import OSR.Rubi.Chapter01.Section01_04_03.ProofsLinearWeightedNestedRootSetup
+import OSR.Rubi.Chapter01.Section01_04_03.ProofsLinearWeightedNestedRoot
 import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.Trigonometric

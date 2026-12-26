@@ -1,7 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_04_03.ProofsLinearWeightedNestedRootSetup
-import Mathlib.Tactic.NormNum.RealSqrt
+public import OSR.Rubi.Chapter01.Section01_04_03.ProofsLinearWeightedNestedRoot
 import OSR.Semantics
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LinearWeightedNestedRoot
