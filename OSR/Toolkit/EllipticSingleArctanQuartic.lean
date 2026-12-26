@@ -2,7 +2,6 @@ module
 
 public import OSR.Heads.EllipticE
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import OSR.FractionalPower.WithExt
 import OSR.SymDeriv
 import OSR.Toolkit.EllipticArctan
 
