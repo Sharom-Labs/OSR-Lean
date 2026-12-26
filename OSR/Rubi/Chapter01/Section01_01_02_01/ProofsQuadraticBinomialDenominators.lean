@@ -13,11 +13,6 @@ namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
-def rubi01_01_02_01Rule004QuadraticBinomialPowerUnevaluatedDenominatorOnly : CalculusRule := { rubi01_01_02_01Rule004QuadraticBinomialPowerUnevaluated with
-  id := "integration.rubi01_01_02_01Rule004QuadraticBinomialPowerUnevaluatedDenominatorOnly"
-  legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.1 (a+b x^2)^p:5"
-  conditions := [] }
-
 def rubi01_01_02_01Rule005QuadraticBinomialPowerReductionDenominatorOnly : CalculusRule := { rubi01_01_02_01Rule005QuadraticBinomialPowerReduction with
   id := "integration.rubi01_01_02_01Rule005QuadraticBinomialPowerReductionDenominatorOnly"
   legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.1 (a+b x^2)^p.m:5"
@@ -37,24 +32,6 @@ def rubi01_01_02_01Rule033PowerOfBinomialInLinearSubstitutionDenominatorOnly : C
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 
 set_option linter.unusedSimpArgs false
-
-theorem rubi01_01_02_01Rule004QuadraticBinomialPowerUnevaluatedDenominatorOnly_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P) :
-    ReductionHoldsForAllExponents I P "x" rubi01_01_02_01Rule004QuadraticBinomialPowerUnevaluatedDenominatorOnly.conditions
-      rubi01_01_02_01Rule004QuadraticBinomialPowerUnevaluatedDenominatorOnly.body rubi01_01_02_01Rule004QuadraticBinomialPowerUnevaluatedDenominatorOnly.result
-      rubi01_01_02_01Rule004QuadraticBinomialPowerUnevaluatedDenominatorOnly.integrals := by
-  intro env hcs t hF
-  simp [rubi01_01_02_01Rule004QuadraticBinomialPowerUnevaluatedDenominatorOnly, rubi01_01_02_01Rule004QuadraticBinomialPowerUnevaluated, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hcs hF ⊢
-  generalize env "a" = a, env "b" = b, env "n" = n, env "p" = p at *
-  simp only [K.pow_two] at *
-  tauto
-
-theorem rubi01_01_02_01Rule004QuadraticBinomialPowerUnevaluatedDenominatorOnly_holds_real :
-    rubi01_01_02_01Rule004QuadraticBinomialPowerUnevaluatedDenominatorOnly.HoldsForAllExponents .real :=
-  rubi01_01_02_01Rule004QuadraticBinomialPowerUnevaluatedDenominatorOnly_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
-
-theorem rubi01_01_02_01Rule004QuadraticBinomialPowerUnevaluatedDenominatorOnly_holds_complex :
-    rubi01_01_02_01Rule004QuadraticBinomialPowerUnevaluatedDenominatorOnly.HoldsForAllExponents .complex :=
-  rubi01_01_02_01Rule004QuadraticBinomialPowerUnevaluatedDenominatorOnly_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
 
 /-- The recurrence uses only the denominator shown in its condition. -/
 theorem rubi01_01_02_01Rule005QuadraticBinomialPowerReductionDenominatorOnly_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P) :
@@ -129,20 +106,17 @@ private def DenominatorSample {𝕜 : Type} [Field 𝕜] (I : FieldInterpretatio
 private theorem denominator_samples {I : FieldInterpretation 𝕜} {P : PowerExtension I}
     [CharZero 𝕜] (h1 : ∀ p, P.powDefined 1 p) (h2 : ∀ p, P.powDefined 2 p)
     (hv : ∀ p, P.pow 1 p = 1) :
-    DenominatorSample I P (-4) rubi01_01_02_01Rule004QuadraticBinomialPowerUnevaluatedDenominatorOnly ∧
     DenominatorSample I P (-5) rubi01_01_02_01Rule005QuadraticBinomialPowerReductionDenominatorOnly ∧
     DenominatorSample I P 5 rubi01_01_02_01Rule009QuadraticBinomialPowerReductionDenominatorOnly ∧
     DenominatorSample I P 0 rubi01_01_02_01Rule033PowerOfBinomialInLinearSubstitutionDenominatorOnly := by
   norm_num [DenominatorSample, denominatorSampleEnv, ConditionHoldsWithPowers,
     DefinedWithPowers, evalWithPowers, h1, h2, hv,
-    rubi01_01_02_01Rule004QuadraticBinomialPowerUnevaluatedDenominatorOnly, rubi01_01_02_01Rule004QuadraticBinomialPowerUnevaluated,
     rubi01_01_02_01Rule005QuadraticBinomialPowerReductionDenominatorOnly, rubi01_01_02_01Rule005QuadraticBinomialPowerReduction,
     rubi01_01_02_01Rule009QuadraticBinomialPowerReductionDenominatorOnly, rubi01_01_02_01Rule009QuadraticBinomialPowerReduction,
     rubi01_01_02_01Rule033PowerOfBinomialInLinearSubstitutionDenominatorOnly, rubi01_01_02_01Rule033PowerOfBinomialInLinearSubstitution]
 
-/-- All four rules apply outside the original conditions, at x = 1. -/
+/-- All three rules apply outside the original conditions, at x = 1. -/
 example :
-    DenominatorSample FieldInterpretation.real PowerExtension.real (-4) rubi01_01_02_01Rule004QuadraticBinomialPowerUnevaluatedDenominatorOnly ∧
     DenominatorSample FieldInterpretation.real PowerExtension.real (-5) rubi01_01_02_01Rule005QuadraticBinomialPowerReductionDenominatorOnly ∧
     DenominatorSample FieldInterpretation.real PowerExtension.real 5 rubi01_01_02_01Rule009QuadraticBinomialPowerReductionDenominatorOnly ∧
     DenominatorSample FieldInterpretation.real PowerExtension.real 0 rubi01_01_02_01Rule033PowerOfBinomialInLinearSubstitutionDenominatorOnly :=
@@ -150,7 +124,6 @@ example :
     Real.one_rpow
 
 example :
-    DenominatorSample FieldInterpretation.complex PowerExtension.complex (-4) rubi01_01_02_01Rule004QuadraticBinomialPowerUnevaluatedDenominatorOnly ∧
     DenominatorSample FieldInterpretation.complex PowerExtension.complex (-5) rubi01_01_02_01Rule005QuadraticBinomialPowerReductionDenominatorOnly ∧
     DenominatorSample FieldInterpretation.complex PowerExtension.complex 5 rubi01_01_02_01Rule009QuadraticBinomialPowerReductionDenominatorOnly ∧
     DenominatorSample FieldInterpretation.complex PowerExtension.complex 0 rubi01_01_02_01Rule033PowerOfBinomialInLinearSubstitutionDenominatorOnly :=
