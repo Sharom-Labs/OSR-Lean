@@ -19,13 +19,13 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 def rubi04_05_02_01Rule042TwoPowersOfLinearInCscRewritingIndependentExponents : CalculusRule :=
   { rubi04_05_02_01Rule042TwoPowersOfLinearInCscRewriting with
     id := "integration.rubi04_05_02_01Rule042TwoPowersOfLinearInCscRewritingIndependentExponents"
-    conditions := [.or (.ne (.var "f") (.int 0)) (.defined (.pow (.app1 .sin (.var "e")) (.pow (.int 2) (.int (-1))))),
-      .or (.ne (.app2 .mul (.var "a") (.var "f")) (.int 0)) (.defined (.pow (.app2 .add (.var "b") (.app2 .mul (.var "a") (.app1 .sin (.var "e")))) (.pow (.int 2) (.int (-1))))),
-      .or (.ne (.app2 .mul (.var "c") (.var "f")) (.int 0)) (.defined (.pow (.app2 .add (.var "d") (.app2 .mul (.var "c") (.app1 .sin (.var "e")))) (.pow (.int 2) (.int (-1)))))]
     offCutComplex := [(.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))),
       (.app2 .add (.var "b") (.app2 .mul (.var "a") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))),
       (.app2 .add (.var "d") (.app2 .mul (.var "c") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))))]
-    description := "Cosecant normalization with independent exponents" }
+    description := "Cosecant normalization with independent exponents"
+    conditions := [.or (.ne (.var "f") (.int 0)) (.defined (.pow (.app1 .sin (.var "e")) (.pow (.int 2) (.int (-1))))),
+      .or (.ne (.app2 .mul (.var "a") (.var "f")) (.int 0)) (.defined (.pow (.app2 .add (.var "b") (.app2 .mul (.var "a") (.app1 .sin (.var "e")))) (.pow (.int 2) (.int (-1))))),
+      .or (.ne (.app2 .mul (.var "c") (.var "f")) (.int 0)) (.defined (.pow (.app2 .add (.var "d") (.app2 .mul (.var "c") (.app1 .sin (.var "e")))) (.pow (.int 2) (.int (-1)))))] }
 
 def rubi04_05_02_01Rule042TwoPowersOfLinearInCscRewritingIndependentExponents.heads : List HeadSemantics := []
 

@@ -3,7 +3,11 @@ module
 public import OSR.Rubi.Chapter01.Section01_02_02_01.StatedRules002To042AndVersion4_16Rules001To004
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
-import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsRules002To028ByRewriting -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsRule010FunctionTimesBinomialPowerTimesTrinomialPowerRewriting -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsRules002To003OfTrinomialPowerByRewriting -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsRules004To005OfFunctionAndBinomialPowerByRewriting -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsRules011To012ByRewriting -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsRules021To028OfQuarticPower -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsRules029To033AndVersion4_16Rules003To004 -- shake: keep (proof discovery)
 import OSR.Toolkit.WeightedIntegral
 

@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_02_02.StatedRules001To042AndUnreleasedRules024To027AndVersion4_16Rules001To015
+public import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRule025XPowerTimesQuarticTrinomialPowerReduction -- shake: keep (proof discovery)
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRules026To041AndVersion4_16Rules001To005OfXPower -- shake: keep (proof discovery)

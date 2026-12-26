@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_01_02_03.ProofsRules001To024ByExpansion
+public import OSR.Rubi.Chapter04.Section04_01_02_03.ProofsRules008To013WithPowersOfSinAndLinearInSinByExpansion
+public import OSR.Rubi.Chapter04.Section04_01_02_03.ProofsRules015To021WithPowersOfSinAndLinearInSin -- shake: keep (proof discovery)
 public import OSR.Toolkit.TrigonometricRadicands
 
 @[expose] public section

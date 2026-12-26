@@ -3,7 +3,18 @@ module
 public import OSR.Rubi.Chapter01.Section01_02_01_05.StatedRules001To058
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
-import OSR.Rubi.Chapter01.Section01_02_01_05.ProofsRules001To033 -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_02_01_05.ProofsRule007LinearPowerTimesTwoQuadraticPowersRewriting -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_02_01_05.ProofsRule008LinearPowerTimesQuadraticBinomialPowerTimesQuadraticPowerRewriting -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_02_01_05.ProofsRule009LinearPowerTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_02_01_05.ProofsRule010LinearPowerTimesTwoQuadraticBinomialPowersRewriting -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_02_01_05.ProofsRule019XPowerTimesTwoQuadraticPowersRewriting -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_02_01_05.ProofsRule020XPowerTimesQuadraticBinomialPowerTimesQuadraticPowerRewriting -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_02_01_05.ProofsRule027QuadraticBinomialPowerTimesQuadraticPowerTimesLinearReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_02_01_05.ProofsRule032TwoQuadraticPowersTimesLinearReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_02_01_05.ProofsRule033QuadraticBinomialPowerTimesQuadraticPowerTimesLinearReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_02_01_05.ProofsRules001To004OfLinearPowerByRewriting -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_02_01_05.ProofsRules024To026OfLinear -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_02_01_05.ProofsRules028To031OfLinearByReduction -- shake: keep (proof discovery)
 import OSR.Toolkit.WeightedIntegral
 
 @[expose] public section
