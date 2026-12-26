@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_05_03_01.StatedRules001To046
+public import OSR.Calculus
+public import OSR.Rubi.Chapter04.Section04_05_03_01.StatedRules001To019WithPowersOfCsc
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.SymDeriv

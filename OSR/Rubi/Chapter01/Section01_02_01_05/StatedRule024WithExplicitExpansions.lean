@@ -1,9 +1,8 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Heads.Polynomial
 public import OSR.Heads.Sum
-public import OSR.Rubi.Chapter01.Section01_02_01_05.StatedRules001To058
+public import OSR.Rubi.Chapter01.Section01_02_01_05.StatedRules001To027WithPowersOfQuadratic
 
 @[expose] public section
 
