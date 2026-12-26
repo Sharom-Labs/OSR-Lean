@@ -2,7 +2,10 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules001To114AndUnreleasedRules092To099AndVersion4_16Rules007To042
 import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsRules026To050OfQuadraticBinomial -- shake: keep (the layout row also discovers the previous proofs here)
-import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsRules051To080OfQuadraticBinomialByExpansion -- shake: keep (the layout row also discovers the previous proofs here)
+import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsRules051To060WithPowersOfQuadraticBinomial -- shake: keep (the layout row also discovers the previous proofs here)
+import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsRules061To066WithPowersOfQuadraticBinomial -- shake: keep (the layout row also discovers the previous proofs here)
+import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsRules067To072OfQuadraticBinomialByExpansion -- shake: keep (the layout row also discovers the previous proofs here)
+import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsRules073To080WithPowersOfQuadraticBinomial -- shake: keep (the layout row also discovers the previous proofs here)
 import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsRules110To114AndUnreleasedRule092AndVersion4_16Rules007To042 -- shake: keep (the layout row also discovers the previous proofs here)
 import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsUnreleasedRules093To095OfProductOfQuadraticBinomialAndSqrtQuarticBinomialByExpansion -- shake: keep (the layout row also discovers the previous proofs here)
 import OSR.Toolkit.BalancedRootFactors
