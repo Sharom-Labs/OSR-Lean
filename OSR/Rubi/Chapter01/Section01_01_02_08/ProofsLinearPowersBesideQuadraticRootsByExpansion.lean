@@ -29,7 +29,7 @@ def rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWit
   id := "integration.rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers"
   legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p:176"
   conditions := [.or (.nint (.var "n")) (.eq (.var "d") (.int 0)),
-    .defined (.pow (.var "c") (.app2 .add (.var "n") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))))),
+    .defined (.pow (.var "c") (.app2 .add (.var "n") (.pow (.int 2) (.int (-1))))),
     .or (.ne (.var "a") (.int 0)) (.ne (.var "b") (.int 0))] }
 
 theorem rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers_holds_of_laws [CharZero 𝕜] (L : InterpretationLawsNearPoint I P)
@@ -48,7 +48,7 @@ theorem rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansio
   have hp2 : P.powDefined c (n + 1 * 2⁻¹) := by
     have he : P.pow (2 : 𝕜) (-1) = 2⁻¹ := by
       simpa using L.pow.pow_int (2 : 𝕜) (-1)
-    exact he ▸ hc.2
+    simpa only [one_mul, ← he] using hc.2
   obtain ⟨hr1, hR, hs, hv⟩ := linear_power_half_shift L.toInterpretationLaws H hn (.inl hp2) H6
   rw [hv]
   have hr2 := quadratic_ne_zero_at_nonzero_point L H8 hab
@@ -97,7 +97,7 @@ def rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWit
   id := "integration.rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers"
   legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p:177"
   conditions := [.or (.nint (.var "n")) (.eq (.var "d") (.int 0)),
-    .defined (.pow (.var "c") (.app2 .add (.var "n") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1)))))),
+    .defined (.pow (.var "c") (.app2 .add (.var "n") (.pow (.int 2) (.int (-1))))),
     .or (.ne (.var "a") (.int 0)) (.ne (.var "b") (.int 0))] }
 
 theorem rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers_holds_of_laws [CharZero 𝕜] (L : InterpretationLawsNearPoint I P)
@@ -116,7 +116,7 @@ theorem rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansio
   have hp2 : P.powDefined c (n + 1 * 2⁻¹) := by
     have he : P.pow (2 : 𝕜) (-1) = 2⁻¹ := by
       simpa using L.pow.pow_int (2 : 𝕜) (-1)
-    exact he ▸ hc.2
+    simpa only [one_mul, ← he] using hc.2
   obtain ⟨hr1, hR, hs, hv⟩ := linear_power_half_shift L.toInterpretationLaws H hn (.inl hp2) H6
   obtain ⟨hp, hInv⟩ := L.toInterpretationLaws.pow_neg_eq_inv_pow hs
     (e := -1 * n + -1 * 1 * 2⁻¹) (by ring)
@@ -166,7 +166,7 @@ def rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpan
   id := "integration.rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers"
   legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p:184"
   conditions := [.or (.nint (.var "n")) (.eq (.var "d") (.int 0)),
-    .defined (.pow (.var "c") (.app2 .add (.var "n") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))))] }
+    .defined (.pow (.var "c") (.app2 .add (.var "n") (.pow (.int 2) (.int (-1)))))] }
 
 theorem rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P)
     (H : ∀ u p, P.powDefined u p → (¬∃ k : ℤ, p = k) → I.rootDefined u 2) :
@@ -183,7 +183,7 @@ theorem rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialE
   have hp2 : P.powDefined c (n + 1 * 2⁻¹) := by
     have he : P.pow (2 : 𝕜) (-1) = 2⁻¹ := by
       simpa using L.pow.pow_int (2 : 𝕜) (-1)
-    exact he ▸ hc.2
+    simpa only [one_mul, ← he] using hc.2
   obtain ⟨hr1, hR, hs, hv⟩ := linear_power_half_shift L H hn (.inl hp2) H6
   rw [hv]
   have hp3 := hs
@@ -226,7 +226,7 @@ def rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpan
   id := "integration.rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers"
   legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p:185"
   conditions := [.or (.nint (.var "n")) (.eq (.var "d") (.int 0)),
-    .defined (.pow (.var "c") (.app2 .add (.var "n") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))))] }
+    .defined (.pow (.var "c") (.app2 .add (.var "n") (.pow (.int 2) (.int (-1)))))] }
 
 theorem rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P)
     (H : ∀ u p, P.powDefined u p → (¬∃ k : ℤ, p = k) → I.rootDefined u 2) :
@@ -243,7 +243,7 @@ theorem rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialE
   have hp2 : P.powDefined c (n + 1 * 2⁻¹) := by
     have he : P.pow (2 : 𝕜) (-1) = 2⁻¹ := by
       simpa using L.pow.pow_int (2 : 𝕜) (-1)
-    exact he ▸ hc.2
+    simpa only [one_mul, ← he] using hc.2
   obtain ⟨hr1, hR, hs, hv⟩ := linear_power_half_shift L H hn (.inl hp2) H6
   obtain ⟨hp, hInv⟩ := L.pow_neg_eq_inv_pow hs
     (e := -1 * n + -1 * 1 * 2⁻¹) (by ring)

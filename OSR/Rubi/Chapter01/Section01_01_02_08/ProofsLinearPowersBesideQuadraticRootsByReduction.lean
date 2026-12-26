@@ -20,7 +20,7 @@ def rubi01_01_02_08Rule116XPowerTimesLinearPowerTimesSqrtQuadraticBinomialReduct
   id := "integration.rubi01_01_02_08Rule116XPowerTimesLinearPowerTimesSqrtQuadraticBinomialReductionWithDefinedPowers"
   legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p:178"
   conditions := [.or (.nint (.var "n")) (.eq (.var "d") (.int 0)),
-    .defined (.pow (.var "c") (.app2 .add (.var "n") (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1)))))),
+    .defined (.pow (.var "c") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.pow (.int 2) (.int (-1)))))),
     .or (.ne (.var "a") (.int 0)) (.ne (.var "b") (.int 0)),
     .ne (.app2 .add (.var "m") (.int 1)) (.int 0)] }
 
@@ -41,7 +41,7 @@ theorem rubi01_01_02_08Rule116XPowerTimesLinearPowerTimesSqrtQuadraticBinomialRe
   have hc0 : P.powDefined c (n + -1 * 1 * 2⁻¹) := by
     have he : P.pow (2 : 𝕜) (-1) = 2⁻¹ := by
       simpa using L.pow.pow_int (2 : 𝕜) (-1)
-    exact he ▸ hc.2
+    simpa only [mul_one, ← he] using hc.2
   obtain ⟨hr1, hR, hs, hv⟩ := linear_power_half_shift L H hn (.inr hc0) H8
   rw [hv]
   have H1 : e ≠ 0 := fun he => L.pow.ne_zero _ _ H7 (by simp [he])
@@ -110,7 +110,7 @@ def rubi01_01_02_08Rule124XPowerTimesLinearPowerOverSqrtQuadraticBinomialReducti
   id := "integration.rubi01_01_02_08Rule124XPowerTimesLinearPowerOverSqrtQuadraticBinomialReductionWithDefinedPowers"
   legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p:186"
   conditions := [.or (.nint (.var "n")) (.eq (.var "d") (.int 0)),
-    .defined (.pow (.var "c") (.app2 .add (.var "n") (.app2 .mul (.app2 .mul (.int (-1)) (.int 1)) (.pow (.int 2) (.int (-1)))))),
+    .defined (.pow (.var "c") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.pow (.int 2) (.int (-1)))))),
     .ne (.app2 .add (.var "m") (.int 1)) (.int 0),
     .ne (.var "a") (.int 0)] }
 
@@ -131,7 +131,7 @@ theorem rubi01_01_02_08Rule124XPowerTimesLinearPowerOverSqrtQuadraticBinomialRed
   have hc0 : P.powDefined c (n + -1 * 1 * 2⁻¹) := by
     have he : P.pow (2 : 𝕜) (-1) = 2⁻¹ := by
       simpa using L.pow.pow_int (2 : 𝕜) (-1)
-    exact he ▸ hc.2
+    simpa only [mul_one, ← he] using hc.2
   obtain ⟨hr1, hR, hs, hv⟩ := linear_power_half_shift L H hn (.inr hc0) H8
   rw [hv]
   have H1 : e ≠ 0 := fun he => L.pow.ne_zero _ _ H7 (by simp [he])

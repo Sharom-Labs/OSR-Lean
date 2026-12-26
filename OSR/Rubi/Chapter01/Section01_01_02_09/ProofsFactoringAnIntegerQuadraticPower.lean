@@ -17,21 +17,21 @@ def rubi01_01_02_09Rule025TwoLinearPowersTimesQuadraticBinomialPowerRewritingInt
   id := "integration.rubi01_01_02_09Rule025TwoLinearPowersTimesQuadraticBinomialPowerRewritingIntegerQuadraticPower"
   legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p:107"
   conditions := [.int (.var "p"), .ne (.var "c") (.int 0),
-    .eq (.app2 .root (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "c")) (.int 2)) (.app2 .root (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "c")) (.int 2))] }
+    .defined (.app2 .root (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "c")) (.int 2))] }
 
 noncomputable def rubi01_01_02_09Rule025TwoLinearPowersTimesQuadraticBinomialPowerRewritingIntegerQuadraticPower.heads : List HeadSemantics := []
 
 theorem rubi01_01_02_09Rule025TwoLinearPowersTimesQuadraticBinomialPowerRewritingIntegerQuadraticPower_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
     ReductionHoldsForAllExponents I P "x" rubi01_01_02_09Rule025TwoLinearPowersTimesQuadraticBinomialPowerRewritingIntegerQuadraticPower.conditions rubi01_01_02_09Rule025TwoLinearPowersTimesQuadraticBinomialPowerRewritingIntegerQuadraticPower.body rubi01_01_02_09Rule025TwoLinearPowersTimesQuadraticBinomialPowerRewritingIntegerQuadraticPower.result rubi01_01_02_09Rule025TwoLinearPowersTimesQuadraticBinomialPowerRewritingIntegerQuadraticPower.integrals := by
   refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
-  simp only [rubi01_01_02_09Rule025TwoLinearPowersTimesQuadraticBinomialPowerRewritingIntegerQuadraticPower, rubi01_01_02_09Rule025TwoLinearPowersTimesQuadraticBinomialPowerRewritingAnyCoefficients, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed,
+  simp only [rubi01_01_02_09Rule025TwoLinearPowersTimesQuadraticBinomialPowerRewritingIntegerQuadraticPower, rubi01_01_02_09Rule025TwoLinearPowersTimesQuadraticBinomialPowerRewritingAnyCoefficients, AllConditionsHold, ConditionHolds, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed,
     String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self,
     ite_true, ite_false, true_and, and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
     Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
     Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
   generalize env "d" = d, env "e" = e, env "m" = m, env "f" = f, env "g" = g, env "n" = n,
       env "a" = a, env "c" = c, env "p" = p at *
-  obtain ⟨⟨k1, rfl⟩, H6, Hr, _⟩ := hc
+  obtain ⟨⟨k1, rfl⟩, H6, Hr⟩ := hc
   obtain ⟨⟨H7, H8⟩, H9⟩ := hF
   have hQ := L.pow.ne_zero _ _ H9
   generalize hs : I.root (-1 * a * c) 2 = r at Hr ⊢
