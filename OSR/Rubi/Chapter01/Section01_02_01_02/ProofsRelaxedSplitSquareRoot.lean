@@ -1,11 +1,9 @@
 module
 
-import Mathlib.Data.String.Basic
+public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedLocallyConstantFactor
+import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.LocallyConstantMonomials
 import OSR.Toolkit.LocallyConstantRatios
-import OSR.Toolkit.LocallyConstantSquares
-public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedLocallyConstantFactor
-public import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.ReciprocalOfLinear
 import OSR.Toolkit.ScaledPolynomialCuts
 import OSR.Toolkit.SubstitutionDomain

@@ -1,13 +1,8 @@
 module
 
-import Mathlib.Data.String.Basic
-import OSR.Toolkit.HalfAngles
-import OSR.Toolkit.LocallyConstantRatios
-import OSR.Toolkit.LocallyConstantSquares
-import OSR.Toolkit.VariesQuadratic
 public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedLocallyConstantFactor
-public import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.ConstantFactor
+import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.ReciprocalOfLinear
 import OSR.Toolkit.ScaledPolynomialCuts
 import OSR.Toolkit.SubstitutionDomain
