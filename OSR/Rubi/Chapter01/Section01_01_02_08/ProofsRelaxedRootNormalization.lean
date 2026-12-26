@@ -1,6 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedLocallyConstantFactor
+public import OSR.Toolkit.NoCommonDomain
 import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.LocallyConstantRatios
 import OSR.Toolkit.ReciprocalOfLinear
@@ -114,5 +115,21 @@ private theorem root_normalization_086_applies_complex :
     List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
   read_rule
   norm_num [rootNormalizationSample086, PowerExtension.complexWithHeads, Complex.slitPlane]
+
+/-- The sign flip admits no common real point, independently of the coefficient conditions. -/
+theorem rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients_no_common_real_domain : rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.NoCommonRealDomain rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients.heads := by
+  refine CalculusRule.noCommonRealDomain_of_not_resultAndIntegrandsDefinedAt fun E _ env _ v hF hO => ?_
+  obtain ⟨w, hw, hR, -⟩ := hO
+  have ha : w "a" = env "a" := by rw [hw "a" (by simp [rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients, rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting])]; simp [rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients, rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting]
+  have hb : w "b" = env "b" := by rw [hw "b" (by simp [rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients, rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting])]; simp [rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients, rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting]
+  have hx : w "x" = v := by rw [hw "x" (by simp [rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients, rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting])]; simp [rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients, rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting]
+  simp only [rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewritingIndependentCoefficients, rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting] at hF hR
+  simp only [DefinedWithPowers, evalWithPowers, ha, hb, hx, ↓evalWithPowers_pow_neg_one, ↓definedWithPowers_pow_neg_one_iff] at hF hR
+  have h4 (k : ℤ) : (3 : ℝ) * 4⁻¹ ≠ k := fun h => by
+    have h1 : 0 < k := by exact_mod_cast h ▸ (by norm_num : (0 : ℝ) < (3 : ℝ) * 4⁻¹)
+    have h2 : k < 1 := by exact_mod_cast h ▸ (by norm_num : (3 : ℝ) * 4⁻¹ < (1 : ℝ))
+    omega
+  simp [FieldInterpretation.real, FieldInterpretation.withHeadInterpretation, intValue?_eq_some_iff, h4] at hF hR
+  linarith [hF.1, hR.1]
 
 end OSR.Rubi

@@ -9,7 +9,7 @@ public import OSR.Rubi.Chapter04.Section04_01_06.StatedOffCutLogarithms
 public import OSR.Rubi.Chapter04.Section04_01_06.StatedRules001To059
 public import OSR.Rubi.Chapter04.Section04_01_06.StatedRules004To018
 public import OSR.Rubi.Chapter04.Section04_01_06.StatedRules021To023
-public import OSR.Rubi.Chapter04.Section04_03_01_01.ProofsRules001To015ByReduction
+public import OSR.Rubi.Chapter04.Section04_03_01_01.ProofsRules006To011WithPowersOfLinearInTan
 public import OSR.Rubi.Chapter04.Section04_03_01_02.ProofsRules011To015OfSecPowerAndPowerOfLinearInTanByReduction
 public import OSR.Rubi.Chapter04.Section04_03_01_02.StatedOffCutConjugate
 public import OSR.Rubi.Chapter04.Section04_03_01_02.StatedOffCutPowers
