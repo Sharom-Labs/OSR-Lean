@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import datetime as dt
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -630,6 +631,21 @@ class CheckMine(unittest.TestCase):
                   "C": "namespace OSR.Rubi.S1\ntheorem rule1_no_real_instance : x\n"}
         self.assertEqual(check_mine.without_instance(proofs, changed),
                          {"A": ["OSR.Rubi.S1.rule2"], "B": ["OSR.Rubi.S1.rule3"]})
+
+    def test_files_of_rules_without_an_instance(self):
+        with tempfile.TemporaryDirectory() as d:
+            rubi = Path(d) / "OSR" / "Rubi"
+            for f in ("Chapter01/NoInstance.lean", "Chapter04/NoInstance/Section04_01.lean", "Chapter04/NoInstance/Section04_07.lean",
+                      "Chapter04/Section04_01/NoInstance.lean", "Chapter04/Section04_01/StatedRules001.lean"):
+                (rubi / f).parent.mkdir(parents=True, exist_ok=True)
+                (rubi / f).write_text("", encoding="utf-8")
+            self.assertEqual([str(f.relative_to(rubi)) for f in check_mine.no_instance_files(Path(d))],
+                             ["Chapter01/NoInstance.lean", "Chapter04/NoInstance/Section04_01.lean", "Chapter04/NoInstance/Section04_07.lean"])
+        stated = "OSR.Rubi.Chapter04.Section04_01.StatedRules001"
+        # Nothing imports such a file, so its imports from many sections are no links.
+        for m in ("OSR.Rubi.Chapter04.NoInstance", "OSR.Rubi.Chapter04.NoInstance.Section04_01"):
+            self.assertEqual(check_mine.section_links({m: [stated]}), set())
+        self.assertEqual(check_mine.section_links({"OSR.Toolkit.NoInstance": [stated]}), {("OSR.Toolkit.NoInstance", stated)})
 
 
 class ConditionRanges(unittest.TestCase):

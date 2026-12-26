@@ -91,6 +91,7 @@ OSR/Rubi/Chapter<nn>/Section<nn_nn>/ProofsRules….lean  proofs of the unit's ru
 OSR/Rubi/Chapter<nn>/Section<nn_nn>/Lemmas.lean        helpers shared by the section   (maintainers)
 OSR/Rubi/Chapter<nn>/Section<nn_nn>/Lemmas/<Name>.lean new shared helpers              (anyone adds)
 OSR/Rubi/Chapter<nn>/NoInstance.lean               rules without an instance, proved   (with data/no-instance.tsv)
+OSR/Rubi/Chapter<nn>/NoInstance/<Section>.lean     the same, by section, where one file would be too long
 data/no-common-domain.tsv                         rules whose two sides never both have a value, proved
 OSR/Toolkit/<Concept>.lean                        general toolkits                    (anyone adds new ones)
 OSR/Heads/<Name>.lean                             meanings of functions and helpers   (reviewed separately)

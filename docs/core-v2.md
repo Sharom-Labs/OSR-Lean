@@ -119,7 +119,7 @@ integrand with a head or a function metavariable that the script cannot
 evaluate counts as fulfilled, and the script says for how many rules that
 is so. It finds mistakes in statements; it is not a proof that a rule has
 instances. That a rule has no instance is proved in the `NoInstance` file
-of its chapter, and `data/no-instance.tsv` lists it.
+or folder of its chapter, and `data/no-instance.tsv` lists it.
 
 **How proofs use them.** `hE : E.Admits hs` gives, per head, the equation
 of its meaning (`E.Gives`). A proof rewrites with it: `simp only [hP] at
