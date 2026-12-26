@@ -13,7 +13,7 @@ import OSR.Toolkit.SubstitutionPowers
 
 namespace OSR.Rubi
 
-open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Heads
 
 /-- Divide both consecutive powers after distributing the affine numerator. -/
 def rubi01_01_02_08Rule008XPowerTimesLinearOverQuadraticBinomialUnevaluatedWithGeometricDivision : CalculusRule :=

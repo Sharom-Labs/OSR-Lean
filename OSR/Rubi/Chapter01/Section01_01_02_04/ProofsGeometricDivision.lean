@@ -13,7 +13,7 @@ import OSR.Toolkit.SubstitutionPowers
 
 namespace OSR.Rubi
 
-open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Heads
 
 /-- Split off the finite geometric quotient and leave the original weight untouched. -/
 def rubi01_01_02_04Rule015XPowerOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialUnevaluatedWithGeometricDivision : CalculusRule :=
