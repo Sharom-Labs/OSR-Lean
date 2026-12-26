@@ -5,8 +5,8 @@ public import OSR.Rubi.Chapter03.Section03_01_04.ProofsRules001To077
 public import OSR.Rubi.Chapter03.Section03_01_05.ProofsRules001To047OfTwoPowersOfLinearInLogOfXPower
 public import OSR.Rubi.Chapter03.Section03_02_02.ProofsRules001To019OfTwoLinearPowers
 public import OSR.Rubi.Chapter03.Section03_02_03.ProofsRules001To015
-public import OSR.Rubi.Chapter03.Section03_03.ProofsRules001To025OfPowerOfLinearInLogOfLinearPower
-public import OSR.Rubi.Chapter03.Section03_05.ProofsRules027To045
+public import OSR.Rubi.Chapter03.Section03_03.ProofsRules014To015OfLinearAndQuadraticBinomial
+public import OSR.Rubi.Chapter03.Section03_05.ProofsRule027WithSumOfXPowerAndLogOfXPower
 public import OSR.Toolkit.MiscellaneousHyperbolic
 public import OSRTest.Witnesses.Applies
 import Mathlib.Tactic.Linter.Style

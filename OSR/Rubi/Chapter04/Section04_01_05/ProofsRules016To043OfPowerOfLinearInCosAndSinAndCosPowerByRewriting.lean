@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_01_05.ProofsRules001To025OfPowerOfLinearInCosAndSin
+public import OSR.Rubi.Chapter04.Section04_01_05.ProofsRules012To016OfPowerOfLinearInCosAndSin
 import OSR.Rubi.Chapter04.Section04_01_05.Lemmas.Provenance -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_05.Lemmas.ThreeIntegralExpansion -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_05.ProofsRule029SinPowerOverLinearInCosAndSinReduction -- shake: keep (proof discovery)
