@@ -515,10 +515,22 @@ def load_reasons(path: pathlib.Path) -> dict[tuple[str, str], str]:
     return {(i, d): why for i, d, why in rows}
 
 
-def load_special_cases(path: pathlib.Path = ROOT / "data" / "special-case-variants.tsv") -> dict[str, str]:
-    """The variants that cover only a special case of their rule: variant id -> the case."""
-    lines = path.read_text(encoding="utf-8").splitlines()
-    return dict(x.split("\t") for x in lines if x and not x.startswith("#"))
+def load_special_cases(path: pathlib.Path = ROOT / "data" / "special-case-variants.tsv") -> dict[tuple[str, str], str]:
+    """The variants that cover only a special case of their rule: (variant id, "R" or "C") -> the case.
+    A row whose third column is "real" or "complex" holds in that domain alone."""
+    out = {}
+    for x in path.read_text(encoding="utf-8").splitlines():
+        if x and not x.startswith("#"):
+            i, case, *domain = x.split("\t")
+            if domain not in ([], ["real"], ["complex"]):
+                raise ValueError(f"{path.name}: unknown domain {domain} of {i}")
+            out |= {(i, d): case for d in ({"real": "R", "complex": "C"}[domain[0]] if domain else "RC")}
+    return out
+
+
+def counted_in(recs: list[dict], d: str) -> list[dict]:
+    """The records that count for the status of a rule in the domain `d`."""
+    return [r for r in recs if d not in r.get("xd", "")] or recs
 
 
 def check_examined(rule: dict, status: dict[str, str]) -> None:
@@ -664,7 +676,7 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
     special, no_instance = load_special_points(), load_no_instance()
     no_common = load_reasons(ROOT / "data" / "no-common-domain.tsv")
     ranges = load_ranges()
-    excluded = {i.removeprefix("integration."): case for i, case in load_special_cases().items()}
+    special_cases = {(i.removeprefix("integration."), d): case for (i, d), case in load_special_cases().items()}
     by_id = {rule["id"]: rule for rule in export["rules"]}
     extra = {(i.removeprefix("integration."), d): x for i, rule in by_id.items() for d in "RC"
              if (x := extra_text(rule, by_id, d))}
@@ -772,12 +784,16 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
         whys = [why_of[i] for i in group if i in why_of]
         row["recs"].sort(key=lambda r: (r["id"], r.get("ext", "")))
         for r in row["recs"]:
-            if r["id"] in excluded:
-                r["xc"] = excluded[r["id"]]
+            in_domains = [d for d in "RC" if (r["id"], d) in special_cases]
+            if len(in_domains) == 2:
+                r["xc"] = special_cases[r["id"], "R"]
+            elif in_domains:
+                r["xd"] = in_domains[0]
         # A variant for a special case does not settle the rule.
         counted = [r for r in row["recs"] if "xc" not in r]
+        in_domain = {d: counted_in(counted, d) for d in "RC"}
         if counted:
-            for d in "RC":
+            for d, counted in in_domain.items():
                 row[d] = max((r[d] for r in counted if d in r), key=RANK.__getitem__)
                 if any(r.get("ext") and r.get(d) in ("p", "pv", "pd", "cu") for r in counted):
                     row["x" + d] = 1
@@ -792,12 +808,12 @@ def build(export: dict, report: dict, rules: list, release_rules: list, issue_ma
                 if row[d] in ("i", "iv") and all("cu" in r for r in counted if r.get(d) == row[d]):
                     row[d] = "cu"
             row["g"] = {d: found for d in "RC" if row[d] in ("p", "pv") and (
-                found := min((r["g"][d] for r in counted if d in r.get("g", {})), default=""))}
+                found := min((r["g"][d] for r in in_domain[d] if d in r.get("g", {})), default=""))}
             # Every proof asks for more than RUBI's rule does: it is of a variant with a further condition,
             # or the statement itself has a condition that does not follow from RUBI's tests.
             row["e"] = {}
             for d in "RC":
-                if row[d] in ("p", "pv", "pd", "cu") and (conditions := only_with(counted, extra, d)):
+                if row[d] in ("p", "pv", "pd", "cu") and (conditions := only_with(in_domain[d], extra, d)):
                     row["e"][d] = conditions
         elif whys:
             # A rule listed as unsupported (it uses a symbol or construct OSR has
