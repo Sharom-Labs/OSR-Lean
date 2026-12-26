@@ -37,7 +37,7 @@ def normalizedBinomialProduct (left : Bool) (base weight : Expr) : Expr :=
   if left then .app2 .mul (.pow base (.var "p")) weight else .app2 .mul weight (.pow base (.var "p"))
 
 /-- The same normalization works with any unchanged weight and in either factor order. -/
-theorem normalizedBinomialConstantScale_holds (L : InterpretationLaws I P)
+theorem normalized_binomial_constant_scale_holds (L : InterpretationLaws I P)
     (positive : ∀ a z p, I.lt 0 a → P.powDefined (a * z) p →
       P.powDefined a p ∧ P.powDefined z p ∧ P.pow (a * z) p = P.pow a p * P.pow z p)
     (left : Bool) (W : Expr) :
@@ -111,14 +111,14 @@ private theorem complex_positive_scale (a z p : ℂ) (ha : FieldInterpretation.c
     ring_nf
 
 /-- Positive real scaling preserves definedness, also over the complex slit plane. -/
-theorem normalizedBinomialConstantScale_holds_real (left : Bool) (W : Expr) :
+theorem normalized_binomial_constant_scale_holds_real (left : Bool) (W : Expr) :
     ReductionHoldsForAllExponents .real .real "x" cs (normalizedBinomialProduct left U₀ W)
       (.app2 .mul (.pow (.var "a") (.var "p")) (.var "I1")) [("I1", normalizedBinomialProduct left V₀ W)] :=
-  normalizedBinomialConstantScale_holds InterpretationLaws.real real_positive_scale left W
+  normalized_binomial_constant_scale_holds InterpretationLaws.real real_positive_scale left W
 
-theorem normalizedBinomialConstantScale_holds_complex (left : Bool) (W : Expr) :
+theorem normalized_binomial_constant_scale_holds_complex (left : Bool) (W : Expr) :
     ReductionHoldsForAllExponents .complex .complex "x" cs (normalizedBinomialProduct left U₀ W)
       (.app2 .mul (.pow (.var "a") (.var "p")) (.var "I1")) [("I1", normalizedBinomialProduct left V₀ W)] :=
-  normalizedBinomialConstantScale_holds InterpretationLaws.complex complex_positive_scale left W
+  normalized_binomial_constant_scale_holds InterpretationLaws.complex complex_positive_scale left W
 
 end OSR.Toolkit
