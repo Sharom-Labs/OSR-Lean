@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules001To081AndUnreleasedRules070To072AndVersion4_16Rules001To069
+public import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsVersion4_16Rules049To069
 public import OSR.Toolkit.BinomialProducts
 public import OSR.Toolkit.ReductionFormula
 import Aesop.Frontend.Tactic
@@ -938,6 +938,34 @@ theorem rubi01_01_01_03Rule024ThreeLinearPowersReductionNondegenerate_holds_real
 
 theorem rubi01_01_01_03Rule024ThreeLinearPowersReductionNondegenerate_holds_complex : rubi01_01_01_03Rule024ThreeLinearPowersReductionNondegenerate.HoldsForAllExponents .complex :=
     rubi01_01_01_03Rule024ThreeLinearPowersReductionNondegenerate_holds_of_laws InterpretationLaws.complex
+
+end
+
+/-! ### The copy of rule 70, over ℂ -/
+
+section
+open OSR OSR.Calculus
+
+/-- 1.1.1.3 #21 has the statement of 1.1.1.3 #70, which fails over ℝ. -/
+theorem rubi01_01_01_03Rule021OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedForm_not_holds_real : ¬rubi01_01_01_03Rule021OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedForm.HoldsForAllExponents .real :=
+  rubi01_01_01_03UnreleasedRule070OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedForm_not_holds_real
+
+/-- 1.1.1.3 #21 has the statement of 1.1.1.3 #70, which fails over ℂ. -/
+theorem rubi01_01_01_03Rule021OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedForm_not_holds_complex : ¬rubi01_01_01_03Rule021OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedForm.HoldsForAllExponents .complex :=
+  rubi01_01_01_03UnreleasedRule070OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedForm_not_holds_complex
+
+/-- Rule 70 of the list has the same integrand, conditions and antiderivative. -/
+def rubi01_01_01_03Rule021OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedFormAwayFromBranchCutsNondegenerate : CalculusRule := { rubi01_01_01_03Rule021OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedForm with
+  id := rubi01_01_01_03Rule021OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedForm.id ++ "AwayFromBranchCutsNondegenerate"
+  conditions := rubi01_01_01_03UnreleasedRule070OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedFormAwayFromBranchCutsNondegenerate.conditions
+  offCutComplex := rubi01_01_01_03UnreleasedRule070OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedFormAwayFromBranchCutsNondegenerate.offCutComplex
+  description := rubi01_01_01_03UnreleasedRule070OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedFormAwayFromBranchCutsNondegenerate.description }
+
+def rubi01_01_01_03Rule021OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedFormAwayFromBranchCutsNondegenerate.heads : List HeadSemantics := []
+
+/-- Instance: `a = 2`, `b = c = d = f = 1`, `e = 3`, at `x = 0`. -/
+theorem rubi01_01_01_03Rule021OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedFormAwayFromBranchCutsNondegenerate_holds_complex : rubi01_01_01_03Rule021OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule021OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedFormAwayFromBranchCutsNondegenerate.heads .complex :=
+  rubi01_01_01_03UnreleasedRule070OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedFormAwayFromBranchCutsNondegenerate_holds_complex
 
 end
 
