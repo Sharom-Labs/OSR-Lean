@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules001To067AndVersion4_16Rules011To012
+public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules001To021WithPowersOfBinomial
+public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules022To038WithPowersOfBinomial
 public import OSR.Toolkit.LinearCombinationNear
 import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.HalfPowerExpansionOnSlit

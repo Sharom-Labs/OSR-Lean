@@ -1,6 +1,10 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules001To116
+public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules001To027WithPowersOfLinearAndQuadraticBinomial
+public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules028To037WithPowersOfLinearAndQuadraticBinomial
+public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules038To065OfQuadraticBinomialPower
+public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules066To090WithPowersOfLinearAndQuadraticBinomial
+public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules091To116WithPowersOfLinear
 public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic

@@ -1,7 +1,8 @@
 module
 
 public import OSR.Rubi.Chapter06.Section06_07_07.StatedRules001To040
-public import OSR.Rubi.Chapter06.Section06_07_09.StatedRules001To096
+public import OSR.Rubi.Chapter06.Section06_07_09.StatedRules001To014OfLinearPower
+public import OSR.Rubi.Chapter06.Section06_07_09.StatedRules015To028OfLinearPowerByExpansion
 public import OSR.Toolkit.NoInstance
 
 @[expose] public section
