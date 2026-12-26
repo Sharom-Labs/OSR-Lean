@@ -1,7 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter04.Section04_03_01_02.StatedRules007To031AndVersion4_16Rule027
-import OSR.Toolkit.General
+import OSR.Toolkit.RealPowers
 import OSR.Toolkit.SubstitutionValues
 
 @[expose] public section
@@ -55,18 +55,20 @@ private theorem real_secant_integer_split {d s b f m : ℝ} (hd : d ≠ 0) (hs :
 /-- The older tangent substitution keeps the positive quadratic intact.
 Instance: `a=b=d=f=1, e=x=0, m=n=1/2, k(m/2)=0`. -/
 theorem rubi04_03_01_02Version4_16Rule027SecPowerTimesPowerOfLinearInTanSubstitution_holds_real :
-    rubi04_03_01_02Version4_16Rule027SecPowerTimesPowerOfLinearInTanSubstitution.HoldsForAllExponents .real := by
-  let L := InterpretationLaws.real
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_03_01_02Version4_16Rule027SecPowerTimesPowerOfLinearInTanSubstitution.heads
+      rubi04_03_01_02Version4_16Rule027SecPowerTimesPowerOfLinearInTanSubstitution .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi04_03_01_02Version4_16Rule027SecPowerTimesPowerOfLinearInTanSubstitution.heads], fun E _ => ?_⟩
+  let L := InterpretationLaws.realWithHeads E
   refine L.substitution_holds_of_locally_constant_factor nonzeroDerivativeMapsAreOpen_real (zs := [])
     (fun _ _ _ h => ⟨h, rfl, by simp⟩) _ (by rfl) (by decide) fun env hc t ht _ => ?_
   simp only [List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true, forall_true_left]
   slope_values [rubi04_03_01_02Version4_16Rule027SecPowerTimesPowerOfLinearInTanSubstitution] at hc ht ⊢
-  simp only [real_pow_defined_iff, real_pow_eq, Real.rpow_neg_one, Real.rpow_two, L.fn.sec_eq, L.fn.tan_eq,
-    show FieldInterpretation.real.sin = Real.sin from rfl,
-    show FieldInterpretation.real.cos = Real.cos from rfl] at hc ht ⊢
+  simp only [pow_defined_iff_real, realWithHeads_pow, Real.rpow_neg_one, Real.rpow_two, L.fn.sec_eq, L.fn.tan_eq,
+    show (FieldInterpretation.real.withHeadInterpretation E).sin = Real.sin from rfl,
+    show (FieldInterpretation.real.withHeadInterpretation E).cos = Real.cos from rfl] at hc ht ⊢
   generalize env "a" = a, env "b" = b, env "d" = d, env "e" = e, env "f" = f,
     env "m" = m, env "n" = n at *
-  generalize FieldInterpretation.real.ext.fn "k" [m*2⁻¹] = k at *
+  generalize (FieldInterpretation.real.withHeadInterpretation E).ext.fn "k" [m*2⁻¹] = k at *
   obtain ⟨_, _, ⟨hk, j, rfl⟩, hd, hf, _, _, hb, _⟩ := hc
   let U := fun v => d * (Real.cos (e+f*v))⁻¹
   have hct : Real.cos (e+f*t) ≠ 0 := L.fn.tan_ne _ ht.2.1
