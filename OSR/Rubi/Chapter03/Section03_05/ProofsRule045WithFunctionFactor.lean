@@ -1,9 +1,9 @@
 module
 
-public import OSR.Rubi.Chapter03.Section03_05.ProofsRules027To045
 public import OSR.Rubi.Chapter03.Section03_05.StatedRule045WithFunctionFactor
-public import OSR.Toolkit.ArbitraryFactor
-public import OSR.Toolkit.WithoutHeads
+import OSR.Rubi.Chapter03.Section03_05.ProofsRules041To045ByRewriting
+import OSR.Toolkit.ArbitraryFactor
+import OSR.Toolkit.WithoutHeads
 
 @[expose] public section
 

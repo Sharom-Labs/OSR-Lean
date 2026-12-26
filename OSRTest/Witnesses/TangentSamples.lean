@@ -1,7 +1,8 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_03_09.ProofsRules001To022
-public import OSRTest.Witnesses.Applies
+public import OSR.Rubi.Chapter04.Section04_03_09.ProofsRule019TanPowerTimesPowerOfTrinomialInTanSubstitution
+public import OSR.Rubi.Chapter04.Section04_03_09.ProofsRule020CotPowerTimesPowerOfTrinomialInCotSubstitution
+public import OSR.Toolkit.RuleApplicability
 public import OSRTest.Witnesses.SampleValues
 
 @[expose] public section

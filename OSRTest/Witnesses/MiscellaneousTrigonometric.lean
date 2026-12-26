@@ -1,7 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules026To050OfLinearPowerByExpansion
-public import OSR.Toolkit.Trigonometric
+public import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules049To050WithPowersOfCosOrSinOfQuotientOfLinearByLinearBySubstitution
 public import OSRTest.Witnesses.Applies
 public import OSRTest.Witnesses.SampleValues
 import OSR.Toolkit.IntegerLiterals
