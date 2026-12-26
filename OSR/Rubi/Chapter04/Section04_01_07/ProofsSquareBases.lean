@@ -1,7 +1,9 @@
 module
 
 public import OSR.Rubi.Chapter04.Section04_01_07.StatedOffCutSubstitution
-import OSR.Rubi.Chapter04.Section04_01_07.ProofsOffCutSubstitution
+import OSR.Rubi.Chapter04.Section04_01_07.ProofsRule021SinPowerTimesPowerOfQuadraticBinomialInSinSubstitutionAwayFromBranchCuts
+import OSR.Rubi.Chapter04.Section04_01_07.ProofsRule034CosPowerTimesSinPowerTimesPowerOfQuadraticBinomialInSinSubstitutionAwayFromBranchCuts
+import OSR.Rubi.Chapter04.Section04_01_07.ProofsRules024To025OfCosPowerAndPowerOfQuadraticBinomialInSinBySubstitution
 
 @[expose] public section
 
