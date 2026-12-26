@@ -3,7 +3,9 @@ module
 public import OSR.Rubi.Chapter01.Section01_01_02_02.StatedRules002To037
 public import OSR.Rubi.Chapter01.Section01_01_02_04.StatedRules001To065
 public import OSR.Rubi.Chapter01.Section01_01_02_05.ProofsRules031To032OfThreeQuadraticBinomialPowersByExpansion
-public import OSR.Rubi.Chapter01.Section01_01_02_06.ProofsRules001To020OfXPowerAndQuadraticBinomial
+public import OSR.Rubi.Chapter01.Section01_01_02_06.ProofsRule014XPowerTimesThreeQuadraticBinomialPowersExpansion
+public import OSR.Rubi.Chapter01.Section01_01_02_06.ProofsRules012To013OfXPowerAndTwoQuadraticBinomialPowersAndQuadraticBinomial
+public import OSR.Rubi.Chapter01.Section01_01_02_06.ProofsRules019To020OfXPower
 public import OSR.Toolkit.BinomialProducts
 public import OSR.Toolkit.RuleApplicability
 import OSR.Rubi.Chapter01.Section01_01_02_03.ProofsRules002To024
