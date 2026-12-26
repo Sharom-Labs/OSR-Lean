@@ -3,11 +3,11 @@ module
 public import OSR.Rubi.Chapter01.Section01_01_04_01.StatedRules001To015
 public import OSR.Toolkit.BinomialProducts
 public import OSR.Toolkit.ReductionFormula
-import Mathlib.Data.String.Basic
 import OSR.FractionalPower.RealCounterexample
-import OSR.SymDeriv
+import OSR.LinearCombinationOfIntegrals
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LiteralSubstitution
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section
@@ -456,6 +456,69 @@ theorem rubi01_01_04_01Rule007PowerOfXPowerSumReduction_holds_of_laws [CharZero 
 theorem rubi01_01_04_01Rule007PowerOfXPowerSumReduction_holds_real : rubi01_01_04_01Rule007PowerOfXPowerSumReduction.HoldsForAllExponents .real := rubi01_01_04_01Rule007PowerOfXPowerSumReduction_holds_of_laws InterpretationLaws.real .real
 
 theorem rubi01_01_04_01Rule007PowerOfXPowerSumReduction_holds_complex : rubi01_01_04_01Rule007PowerOfXPowerSumReduction.HoldsForAllExponents .complex := rubi01_01_04_01Rule007PowerOfXPowerSumReduction_holds_of_laws InterpretationLaws.complex .complex
+
+end
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {K : Type} [NontriviallyNormedField K] {I : FieldInterpretation K} {P : PowerExtension I}
+
+local notation "rule11" => rubi01_01_04_01Rule011OneOverSqrtOfXPowerSumReduction
+
+/-- The two ordering guards imply `n < 2` in the ordered real coordinates, so the
+coefficient denominator is nonzero without a new guard. -/
+private theorem sqrt_power_sum_reduction [CharZero K] (L : InterpretationLaws I P) (O : NatCombinationOfPositiveDifferencesNonzeroLaw I) :
+    ReductionHoldsForAllExponents I P "x" (rule11).conditions (rule11).body (rule11).result (rule11).integrals := by
+  refine L.reduction_holds (derivative% rubi01_01_04_01Rule011OneOverSqrtOfXPowerSumReduction) rfl (by decide) fun env hc x hF => ?_
+  simp only [rubi01_01_04_01Rule011OneOverSqrtOfXPowerSumReduction,
+    rubi01_01_04_01Rule011OneOverSqrtOfXPowerSumReductionCopy,
+    Toolkit.variableExpression, Toolkit.integerExpression, Toolkit.sumExpression, Toolkit.productExpression, assignmentWithIntegrals] at hc hF ⊢
+  read_rule at hc hF ⊢
+  simp only [IsDifferentiableTerm, Bool.and_false, Bool.false_eq_true, false_and, false_or,
+    and_true, true_and, neg_one_mul] at hc hF ⊢
+  read_rule
+  generalize env "a" = a, env "b" = b, env "j" = j, env "n" = n at hc hF ⊢
+  obtain ⟨hl, hu, _, _, hb, _⟩ := hc
+  obtain ⟨⟨⟨hj, hn⟩, hR⟩, hS⟩ := hF
+  have hD : n + -2 ≠ 0 := by
+    intro h
+    exact O.combination _ _ _ _ 1 1 0 (by decide) hl hu (by push_cast; linear_combination -h)
+  have hx := L.pow.ne_zero _ _ hn
+  have hJn := L.pow_ne hj
+  have hNn := L.pow_ne hn
+  have hC := mul_ne_zero hb hD
+  have sq := L.root_sq _ hR
+  have hj1 := L.shift (e := j + -1) (r := P.pow x j * x⁻¹) 1 (-1) hj rfl
+    (by push_cast; ring) (by simp)
+  have hn1 := L.shift (e := n + -1) (r := P.pow x n * x⁻¹) 1 (-1) hn rfl
+    (by push_cast; ring) (by simp)
+  have hn2 := L.shift (e := n + -1 + -1) (r := P.pow x n * (x⁻¹) ^ 2) 1 (-2) hn rfl
+    (by push_cast; ring) (by simp [zpow_neg, inv_pow])
+  have hnj := L.pow_eq_of_two_exponent_integer_shift (e := n + -j) (r := P.pow x n * (P.pow x j)⁻¹) 1 (-1) 0 hn hj rfl
+    (by push_cast; ring) (by simp)
+  simp only [hj1.2, hn1.2, hn2.2, hnj.2]
+  have hnJ := mul_ne_zero hNn (inv_ne_zero hJn)
+  have hnX := mul_ne_zero hNn (inv_ne_zero hx)
+  refine ⟨⟨⟨hnj.1, ⟨hj, hn⟩, hR⟩, mul_ne_zero hnJ hS⟩,
+    ⟨⟨⟨⟨⟨hj, hn⟩, hR⟩, hn1.1, mul_ne_zero hC hnX⟩, hC⟩, ?_⟩, ?_⟩
+  · intro _
+    exact L.ne_zero_of_root_ne_zero hR hS
+  · generalize I.root (a * P.pow x j + b * P.pow x n) 2 = S at hS sq ⊢
+    rw [← sq]
+    generalize P.pow x j = J at hJn sq ⊢
+    generalize P.pow x n = N at hNn sq ⊢
+    field_simp [hS, hJn, hNn, hx, hb, hD]
+    rw [sq]
+    ring
+
+/-- Instance: `a=b=n=1`, `j=1/2`, `x=1`. -/
+theorem rubi01_01_04_01Rule011OneOverSqrtOfXPowerSumReduction_holds_real : (rule11).HoldsForAllExponents .real :=
+  sqrt_power_sum_reduction InterpretationLaws.real NatCombinationOfPositiveDifferencesNonzeroLaw.real
+
+/-- Instance: `a=b=n=1`, `j=1/2`, `x=1`. -/
+theorem rubi01_01_04_01Rule011OneOverSqrtOfXPowerSumReduction_holds_complex : (rule11).HoldsForAllExponents .complex :=
+  sqrt_power_sum_reduction InterpretationLaws.complex NatCombinationOfPositiveDifferencesNonzeroLaw.complex
 
 end
 
