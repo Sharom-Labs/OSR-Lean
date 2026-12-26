@@ -43,20 +43,20 @@ theorem quartic_log_differential {K : Type*} [CommRing K] (x : K) :
   unfold quarticLogQ quarticLogB' quarticLogQ' quarticLogB quarticLogA
   ring
 
-theorem deriv_quartic_logQ {K : Type*} [NontriviallyNormedField K] (x : K) : HasDerivAt quarticLogQ (quarticLogQ' x) x := by
+theorem deriv_quarticLogQ {K : Type*} [NontriviallyNormedField K] (x : K) : HasDerivAt quarticLogQ (quarticLogQ' x) x := by
   have h := hasDerivAt_id' x
   refine (((h.pow 4).fun_add ((h.pow 2).const_mul 10)).fun_add (h.const_mul 96)).sub_const 71 |>.congr_deriv ?_
   simp only [quarticLogQ', Pi.pow_apply]
   ring
 
-theorem deriv_quartic_logA {K : Type*} [NontriviallyNormedField K] (x : K) : HasDerivAt quarticLogA (8 * x * quarticLogB x) x := by
+theorem deriv_quarticLogA {K : Type*} [NontriviallyNormedField K] (x : K) : HasDerivAt quarticLogA (8 * x * quarticLogB x) x := by
   have h := hasDerivAt_id' x
   refine ((((((h.pow 8).fun_add ((h.pow 6).const_mul 20)).fun_add ((h.pow 5).const_mul 128)).fun_add
     ((h.pow 4).const_mul 54)).fun_add ((h.pow 3).const_mul 1408)).fun_add ((h.pow 2).const_mul 3124)).add_const 10001 |>.congr_deriv ?_
   simp only [quarticLogB, Pi.pow_apply]
   ring
 
-theorem deriv_quartic_logB {K : Type*} [NontriviallyNormedField K] (x : K) : HasDerivAt quarticLogB (quarticLogB' x) x := by
+theorem deriv_quarticLogB {K : Type*} [NontriviallyNormedField K] (x : K) : HasDerivAt quarticLogB (quarticLogB' x) x := by
   have h := hasDerivAt_id' x
   refine (((((h.pow 6).fun_add ((h.pow 4).const_mul 15)).fun_add ((h.pow 3).const_mul 80)).fun_add
     ((h.pow 2).const_mul 27)).fun_add (h.const_mul 528)).add_const 781 |>.congr_deriv ?_

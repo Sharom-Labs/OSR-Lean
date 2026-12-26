@@ -30,8 +30,8 @@ theorem hasDerivAt_quartic_log_real {x : ℝ} (hQ : 0 < quarticLogQ x) :
       (quarticLogA x + quarticLogB x * S) * (quarticLogA x - quarticLogB x * S) by ring, h,
       zero_mul] at hm
     norm_num at hm
-  have dS := (deriv_quartic_logQ x).sqrt hQ.ne'
-  have dF := (deriv_quartic_logA x).fun_add ((deriv_quartic_logB x).fun_mul dS)
+  have dS := (deriv_quarticLogQ x).sqrt hQ.ne'
+  have dF := (deriv_quarticLogA x).fun_add ((deriv_quarticLogB x).fun_mul dS)
   have dF' : HasDerivAt (fun t => quarticLogA t + quarticLogB t * Real.sqrt (quarticLogQ t))
       (8 * x / S * (quarticLogA x + quarticLogB x * S)) x := by
     refine dF.congr_deriv ?_
@@ -200,13 +200,13 @@ def quarticLogLeft (x : ℝ) : ℝ :=
 def quarticLogRight (x : ℝ) : ℝ :=
   -Real.arctan (quarticLogJ x / (quarticLogNormRoot + quarticLogA x)) / 4
 
-private theorem deriv_quartic_logJ {x : ℝ} (hx : quarticLogQ x < 0) :
+private theorem deriv_quarticLogJ {x : ℝ} (hx : quarticLogQ x < 0) :
     HasDerivAt quarticLogJ (-8 * x * quarticLogA x / Real.sqrt (-quarticLogQ x)) x := by
   let S := Real.sqrt (-quarticLogQ x)
   have hs : S ≠ 0 := (Real.sqrt_pos.2 (neg_pos.mpr hx)).ne'
   have hs2 : S ^ 2 = -quarticLogQ x := Real.sq_sqrt (neg_nonneg.mpr hx.le)
-  refine ((deriv_quartic_logB x).fun_mul
-      ((deriv_quartic_logQ x).neg.sqrt (neg_pos.mpr hx).ne')).congr_deriv ?_
+  refine ((deriv_quarticLogB x).fun_mul
+      ((deriv_quarticLogQ x).neg.sqrt (neg_pos.mpr hx).ne')).congr_deriv ?_
   change quarticLogB' x * S + quarticLogB x * (-quarticLogQ' x / (2 * S)) = -8 * x * quarticLogA x / S
   field_simp [hs]
   rw [hs2]
@@ -231,11 +231,11 @@ private theorem deriv_quartic_log_angle {x ε : ℝ} (hx : quarticLogQ x < 0) (h
     dsimp only [P]
     linear_combination hcircle + A ^ 2 * hε
   have hA : HasDerivAt quarticLogA (8 * x * J / S) x := by
-    convert deriv_quartic_logA x using 1
+    convert deriv_quarticLogA x using 1
     change 8 * x * (quarticLogB x * S) / S = _
     field_simp [hs]
   have dP := (hA.const_mul ε).const_add D
-  have dR := (deriv_quartic_logJ hx).fun_div dP hP
+  have dR := (deriv_quarticLogJ hx).fun_div dP hP
   have d := (((Real.hasDerivAt_arctan' _).comp x dR).const_mul (-ε)).div_const 4
   refine d.congr_deriv ?_
   change -ε * ((1 + (J / P) ^ 2)⁻¹ *
