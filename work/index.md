@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `a6a04c1e`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `a21b3258`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -32,4 +32,3 @@ Generated from the status at `a6a04c1e`. One row per unit of work (a `Proofs<k>`
 | [Chapter01.Section01_04_03.ProofsRules029To053ByExpansion](units/Chapter01.Section01_04_03.ProofsRules029To053ByExpansion.md) | 1.4.3 Miscellaneous algebraic functions | 2 | 0 / 1 / 1 | dtj2000 |
 | [Chapter01.Section01_04_03.ProofsRules054To063OfSumOfXPowerAndSqrtBinomial](units/Chapter01.Section01_04_03.ProofsRules054To063OfSumOfXPowerAndSqrtBinomial.md) | 1.4.3 Miscellaneous algebraic functions | 1 | 0 / 0 / 1 | dtj2000 |
 | [Chapter04.Section04_01_01_02.ProofsRule037CosPowerTimesPowerOfLinearInSinClosedForm](units/Chapter04.Section04_01_01_02.ProofsRule037CosPowerTimesPowerOfLinearInSinClosedForm.md) | 4.1.1.2 (g cos)^p (a+b sin)^m | 1 | 0 / 0 / 1 | open |
-| [Chapter04.Section04_05_03_01.ProofsRule011CscTimesPowerOfLinearInCscTimesLinearInCscClosedForm](units/Chapter04.Section04_05_03_01.ProofsRule011CscTimesPowerOfLinearInCscTimesLinearInCscClosedForm.md) | 4.5.3.1 (a+b sec)^m (d sec)^n (A+B sec) | 1 | 0 / 0 / 1 | open |

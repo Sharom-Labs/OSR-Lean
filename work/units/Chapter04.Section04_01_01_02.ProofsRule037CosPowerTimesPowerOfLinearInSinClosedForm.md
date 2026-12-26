@@ -6,11 +6,11 @@ Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/m
 1 open rules, easiest first.
 ### 4.1.1.2 #37 `rubi04_01_01_02Rule037CosPowerTimesPowerOfLinearInSinClosedForm` (hard)
 
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi04_01_01_02Rule037CosPowerTimesPowerOfLinearInSinClosedForm_holds_real_integer_exponents`, `rubi04_01_01_02Rule037CosPowerTimesPowerOfLinearInSinClosedForm_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
+- Open: ℝ; ℝ unproved, ℂ proved. Task: prove or refute.
+- Theorems to add: `rubi04_01_01_02Rule037CosPowerTimesPowerOfLinearInSinClosedForm_holds_real_integer_exponents`, `rubi04_01_01_02Rule037CosPowerTimesPowerOfLinearInSinClosedForm_holds_real` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
 - Exponents: symbolic exponent (p): fully proved only with a proof for all exponents and the rule's heads.
 - Result has special functions AppellF1.
-- Closest proved rule: 4.1.1.2 #38, `OSR.Rubi.rubi04_01_01_02Rule038CosPowerTimesPowerOfLinearInSinSubstitutionRealForm_holds_real` in `OSR.Rubi.Chapter04.Section04_01_01_02.ProofsAbsoluteFactors` (similarity 0.84).
+- Closest proved rule: 4.1.1.2 #37, `OSR.Rubi.rubi04_01_01_02Rule037CosPowerTimesPowerOfLinearInSinClosedFormAwayFromBranchCuts_holds_complex` in `OSR.Rubi.Chapter04.Section04_01_01_02.ProofsRule037CosPowerTimesPowerOfLinearInSinClosedForm` (similarity 1.0).
 - Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.
 
 ```
