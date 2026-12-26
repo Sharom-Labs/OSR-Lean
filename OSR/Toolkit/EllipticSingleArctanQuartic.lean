@@ -163,7 +163,7 @@ def quarticArctanEllipticCut (negative : Bool) : Expr :=
   .app2 .mul (quarticArctanFactor (!negative)) (.pow (quarticArctanFactor negative) (.int (-1)))
 
 /-- Coefficients obtained by choosing either sign of the discriminant square root. -/
-theorem singleArctanQuarticCoefficients (E : HeadInterpretation ℂ) {a b c s : ℂ}
+theorem single_arctan_quartic_coefficients (E : HeadInterpretation ℂ) {a b c s : ℂ}
     (ha : a ≠ 0) (hc : c ≠ 0) (hs : s ≠ 0) (hsq : s ^ 2 = b ^ 2 + -(4 * a * c))
     (hp : (FieldInterpretation.complex.withHeadInterpretation E).lt 0 ((b + s) * a⁻¹)) :
     let I := FieldInterpretation.complex.withHeadInterpretation E
