@@ -2,7 +2,15 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules001To100
 public import OSR.Toolkit.SubstitutionDomain
-import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules026To050OfLinearPowerByExpansion -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_09.ProofsRule026LinearPowerTimesSinPowerTimesCosPowerOverLinearInCosExpansion -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_09.ProofsRule027LinearPowerTimesCosPowerTimesTanPowerOverLinearInSinExpansion -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_09.ProofsRule028LinearPowerTimesSinPowerTimesCotPowerOverLinearInCosExpansion -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_09.ProofsRule029LinearPowerTimesCosPowerTimesCotPowerOverLinearInSinExpansion -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_09.ProofsRule030LinearPowerTimesSinPowerTimesTanPowerOverLinearInCosExpansion -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_09.ProofsRule047PowerOfSinOfOneOverLinearSubstitution -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_09.ProofsRule048PowerOfCosOfOneOverLinearSubstitution -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules031To032OfLinearPowerByExpansion -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules049To050WithPowersOfCosOrSinOfQuotientOfLinearByLinearBySubstitution -- shake: keep (proof discovery)
 import OSR.Toolkit.LocallyConstantSubstitution
 
 @[expose] public section
