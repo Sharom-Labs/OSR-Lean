@@ -6,21 +6,18 @@ public import OSR.Toolkit.BinomialProducts
 public import OSR.Toolkit.ReductionFormula
 import Aesop.Frontend.Tactic
 import Aesop.Main
-import Mathlib.Data.String.Basic
 import OSR.FractionalPower.RealCounterexample
 import OSR.Rubi.Chapter01.Section01_01_02_04.RuleLemmas
+import OSR.Toolkit.FourthRootQuadratic
 import OSR.Toolkit.General
 import OSR.Toolkit.IntegerPowers
-import OSR.Toolkit.WeakerConditions
-
-import OSR.Toolkit.FourthRootQuadratic
 import OSR.Toolkit.LogAbs
-import OSR.Toolkit.RealPowers
-import OSR.Toolkit.RealRule
-import OSR.Toolkit.RealRootSigns
-import OSR.Toolkit.SubstitutionDomain
-
 import OSR.Toolkit.QuarticPositive
+import OSR.Toolkit.RealPowers
+import OSR.Toolkit.RealRootSigns
+import OSR.Toolkit.RealRule
+import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
 noncomputable section

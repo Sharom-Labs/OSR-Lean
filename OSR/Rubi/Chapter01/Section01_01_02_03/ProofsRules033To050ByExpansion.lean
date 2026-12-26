@@ -3,16 +3,14 @@ module
 public import OSR.Rubi.Chapter01.Section01_01_02_03.StatedRules002To056
 public import OSR.Toolkit.LinearCombinationNear
 import OSR.FractionalPower.RealCounterexample
-import OSR.SymDeriv
-
+import OSR.LinearCombinationOfIntegrals
 import OSR.Toolkit.FourthRootQuadratic
 import OSR.Toolkit.LogAbs
-import OSR.Toolkit.RealPowers
-import OSR.Toolkit.RealRule
-import OSR.Toolkit.RealRootSigns
-import OSR.Toolkit.SubstitutionDomain
-
 import OSR.Toolkit.QuarticPositive
+import OSR.Toolkit.RealPowers
+import OSR.Toolkit.RealRootSigns
+import OSR.Toolkit.RealRule
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section

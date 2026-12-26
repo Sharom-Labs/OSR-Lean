@@ -4,17 +4,16 @@ public import OSR.Rubi.Chapter01.Section01_01.Lemmas
 public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules001To056AndVersion4_16Rules002To052
 public import OSR.Toolkit.LinearCombination
 import OSR.FractionalPower.RealCounterexample
+import OSR.Toolkit.CubeRootCubic
+import OSR.Toolkit.CubeRootQuotient
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.LinearCombinationRoots
-import OSR.Toolkit.WeakerConditions
-
-import OSR.Toolkit.CubeRootCubic
-import OSR.Toolkit.CubeRootQuotient
 import OSR.Toolkit.LogAbs
 import OSR.Toolkit.RealPowers
 import OSR.Toolkit.RealRootSigns
 import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
 noncomputable section

@@ -2,10 +2,9 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRules001To079AndVersion4_16Rules029To051
 public import OSR.Toolkit.LinearCombinationNear
-import OSR.Toolkit.LinearCombinationRoots
-
 import OSR.Toolkit.CubeRootCubic
 import OSR.Toolkit.CubeRootQuotient
+import OSR.Toolkit.LinearCombinationRoots
 import OSR.Toolkit.LogAbs
 import OSR.Toolkit.RealPowers
 import OSR.Toolkit.RealRootSigns

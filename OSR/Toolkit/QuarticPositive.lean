@@ -2,10 +2,9 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
-import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
-import OSR.Toolkit.CubeRootQuadratic
+import Mathlib.Topology.Algebra.Module.ModuleTopology
 
 @[expose] public section
 

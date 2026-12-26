@@ -6,28 +6,26 @@ public import OSR.Toolkit.BinomialProducts
 public import OSR.Toolkit.LinearCombinationNear
 import Aesop.Frontend.Tactic
 import Aesop.Main
-import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.Decide
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter01.Section01.Lemmas
+import OSR.Toolkit.CubeRootCubic
+import OSR.Toolkit.CubeRootQuotient
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.LogAbs
 import OSR.Toolkit.LogarithmProducts
+import OSR.Toolkit.RealPowers
+import OSR.Toolkit.RealRootSigns
 import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.Sine
+import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.Tangent
 import OSR.Toolkit.Trigonometric
 import OSR.Toolkit.TrigonometricValues
 import OSR.Toolkit.TrinomialSupport
 import OSR.Toolkit.WeakerConditions
-
-import OSR.Toolkit.CubeRootCubic
-import OSR.Toolkit.CubeRootQuotient
-import OSR.Toolkit.LogAbs
-import OSR.Toolkit.RealPowers
-import OSR.Toolkit.RealRootSigns
-import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section

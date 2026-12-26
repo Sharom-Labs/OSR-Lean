@@ -1,9 +1,6 @@
 module
 
 public import OSR.HeadSemantics
-public import Mathlib.Analysis.Calculus.Deriv.Basic
-public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 import OSR.Toolkit.CubeRootQuadratic
 import OSR.Toolkit.RealRule
 
