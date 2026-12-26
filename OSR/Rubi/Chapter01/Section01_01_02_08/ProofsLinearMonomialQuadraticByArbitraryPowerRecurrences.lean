@@ -14,7 +14,7 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
-private theorem scaledCoordinateNonzero (L : InterpretationLaws I P) {e x m : 𝕜}
+private theorem scaled_coordinate_nonzero (L : InterpretationLaws I P) {e x m : 𝕜}
     (h : P.powDefined (e * x) m) : e ≠ 0 ∧ x ≠ 0 :=
   mul_ne_zero_iff.mp (L.pow.ne_zero _ _ h)
 
@@ -56,7 +56,7 @@ theorem rubi01_01_02_08Rule034XPowerTimesLinearTimesQuadraticBinomialPowerReduct
     rw [show 2 * b * (p + 1) = 2 * b * (p + 1) by ring]
     exact mul_ne_zero (mul_ne_zero (by norm_num) (H5)) (hn1)
   refine ⟨⟨hp5.1, hp2.1⟩, ⟨⟨⟨hp1.1, hp2.1⟩, hn2⟩, hn2⟩, ?_⟩
-  obtain ⟨he, hx⟩ := scaledCoordinateNonzero L H6
+  obtain ⟨he, hx⟩ := scaled_coordinate_nonzero L H6
   have hn4 : p + 1 ≠ 0 := fun h => hn1 (by linear_combination h)
   generalize P.pow (e * x) m = X1 at *
   generalize P.pow (a + b * x ^ 2) p = X2 at *
@@ -223,7 +223,7 @@ theorem rubi01_01_02_08Rule037XPowerTimesLinearTimesQuadraticBinomialPowerReduct
       (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
   simp only [hp1.2, hp2.2, hp3.2, hp4.2]
   refine ⟨⟨hp4.1, H9⟩, ⟨⟨⟨H8, hp1.1⟩, mul_ne_zero (H6) (H1)⟩, mul_ne_zero (H6) (H1)⟩, ?_⟩
-  obtain ⟨he, hx⟩ := scaledCoordinateNonzero L H8
+  obtain ⟨he, hx⟩ := scaled_coordinate_nonzero L H8
   generalize P.pow (e * x) m = X1 at *
   generalize P.pow (a + b * x ^ 2) p = X2 at *
   generalize eD1 : m + 2 * p + 2 = D1 at *
