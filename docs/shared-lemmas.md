@@ -86,8 +86,12 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`Elliptic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/Elliptic.lean) | Lemmas for the rules with `EllipticF` and `EllipticE`. |
 | [`EllipticArc.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticArc.lean) | `EllipticF` and `EllipticE` at the amplitudes `arcsin (w x)` and `arctan (w x)`. |
 | [`EllipticArctan.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticArctan.lean) | Complex elliptic amplitudes built from arctangent. |
+| [`EllipticBoundedQuartic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticBoundedQuartic.lean) | Real elliptic primitives between the positive roots of an even quartic. |
 | [`EllipticCubic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticCubic.lean) | Elliptic integrals of a cubic `f = a + b x³`, over ℝ and ℂ. |
+| [`EllipticExteriorArcsine.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticExteriorArcsine.lean) | A real exterior arcsine coordinate for an even quartic. |
 | [`EllipticExteriorQuartic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticExteriorQuartic.lean) | The real exterior of a quartic with one positive root in `x²`. |
+| [`EllipticFoldedArctanQuartic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticFoldedArctanQuartic.lean) | A full-domain real angle for the even quartic. |
+| [`EllipticFoldedWeightedQuartic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticFoldedWeightedQuartic.lean) | Real elliptic primitive for a weighted positive-leading quartic. |
 | [`EllipticPi.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticPi.lean) | `EllipticPi` in proofs of rules, over ℝ. |
 | [`EllipticPiComplex.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticPiComplex.lean) | `EllipticPi` in proofs of rules, over ℂ. |
 | [`EllipticPiFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticPiFactor.lean) | Rules whose result is `K Π(n; arcsin w \| m)` with `w²` a quotient of linear functions of `k`. |
@@ -295,9 +299,13 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`QuadraticRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuadraticRoot.lean) | A root of `a + b x + c x ^ 2` over ℝ. |
 | [`QuadraticRootQuotient.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuadraticRootQuotient.lean) | `w = (b + 2 c v)/(2 √(s c) √T)` for `T = a + b v + c v²` and `s = ±1`. |
 | [`QuarterTurn.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuarterTurn.lean) | `a + b sin r` as a square of a sine, for `a ^ 2 = b ^ 2`. |
+| [`QuarticLogarithmAlgebra.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuarticLogarithmAlgebra.lean) | Algebra of the normalized quartic logarithm. |
+| [`QuarticLogarithmComplex.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuarticLogarithmComplex.lean) | The two complex logarithm charts of the normalized quartic. |
+| [`QuarticLogarithmReal.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuarticLogarithmReal.lean) | The real logarithm and the two arctangent charts of the normalized quartic. |
 | [`QuarticPolynomials.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuarticPolynomials.lean) | The value of a polynomial with degree at most 4. |
 | [`QuarticPositive.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuarticPositive.lean) |  |
 | [`QuarticRational.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuarticRational.lean) | Real primitive of a normalized quartic-over-sextic rational function. |
+| [`QuarticRationalCharts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuarticRationalCharts.lean) | Rational quartic numerators from a cubic and a quadratic. |
 | [`QuarticRootFactors.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuarticRootFactors.lean) |  |
 | [`QuarticRootPrimitives.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuarticRootPrimitives.lean) | Differentiating a numerator divided by the square root of a quartic. |
 | [`QuotientByRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuotientByRoot.lean) | Substitution of `x / D^(1/n)`. |
@@ -431,7 +439,9 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`Chapter01/Section01_02_02_01/RuleLemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_02_02_01/RuleLemmas.lean) | Section 1.2.2.1, about the statements of its rules: where rule 24 is defined. |
 | [`Chapter01/Section01_02_02_02/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_02_02_02/Lemmas.lean) | Section 1.2.2.2: the quartic `a + b x² + c x⁴`, and shifted exponents of `x`. |
 | [`Chapter01/Section01_02_02_03/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_02_02_03/Lemmas.lean) | Section 1.2.2.3: the square of a root, and bounds for its power. |
+| [`Chapter01/Section01_02_03_03/Lemmas/RealIntegerLiterals.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_02_03_03/Lemmas/RealIntegerLiterals.lean) | Section 1.2.3.3: the integers that the real numbers -1, 2, and -2 stand for. |
 | [`Chapter01/Section01_02_03_04/Lemmas/Provenance.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_02_03_04/Lemmas/Provenance.lean) | Where the rules of this section come from. |
+| [`Chapter01/Section01_02_03_04/Lemmas/ProvenanceOfExpansions.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_02_03_04/Lemmas/ProvenanceOfExpansions.lean) | Where the expansion rules 51 to 75 of this section come from. |
 | [`Chapter01/Section01_04_01/RuleLemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_04_01/RuleLemmas.lean) | Section 1.4.1, about the statements of its rules: where the result of rule 56 is defined. |
 | [`Chapter02/Section02_03/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter02/Section02_03/Lemmas.lean) | Section 2.3: exponentials with a real or complex base: where the exponent varies, and the laws of their powers. |
 | [`Chapter02/Section02_03/RuleLemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter02/Section02_03/RuleLemmas.lean) | Section 2.3, about the statements of its rules: the corrected form of rule 83. |
@@ -445,11 +455,13 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`Chapter04/Section04_01_01_01/RuleLemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter04/Section04_01_01_01/RuleLemmas.lean) | Section 4.1.1.1, about the statements of its rules: where rule 5 is defined. |
 | [`Chapter04/Section04_01_02/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter04/Section04_01_02/Lemmas.lean) | Section 4.1.2: the product `√(a + b sin) √(c + d sin)` where the radicands are proportional to conjugates. |
 | [`Chapter04/Section04_01_02_02/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter04/Section04_01_02_02/Lemmas.lean) | Section 4.1.2.2: changing the signs in a rule with two residual integrals. |
+| [`Chapter04/Section04_01_04_02/Lemmas/LeftFactors.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter04/Section04_01_04_02/Lemmas/LeftFactors.lean) | Section 4.1.4.2: the left factor of a product, or the expression itself. |
 | [`Chapter04/Section04_01_06/Lemmas/CosineSineSum.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter04/Section04_01_06/Lemmas/CosineSineSum.lean) | Section 4.1.6: the slopes of `a + b cos θ + c sin θ` and of its logarithm, with `θ = d + e x`. |
 | [`Chapter04/Section04_01_06/Lemmas/SamplePhasePi.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter04/Section04_01_06/Lemmas/SamplePhasePi.lean) | Section 4.1.6: a counterexample at the angle π, on the branch cut of the logarithm of cos + sin. |
 | [`Chapter04/Section04_01_06/Lemmas/SamplePythagoreanTriple.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter04/Section04_01_06/Lemmas/SamplePythagoreanTriple.lean) | Section 4.1.6: a counterexample at the angle with cosine 3/5 and sine 4/5. |
 | [`Chapter04/Section04_01_06/Lemmas/ThinLogarithmCuts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter04/Section04_01_06/Lemmas/ThinLogarithmCuts.lean) | Section 4.1.6: the branch cut of `ln(a + b cos θ + c sin θ)` is thin. |
 | [`Chapter04/Section04_01_06/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter04/Section04_01_06/Lemmas.lean) | Section 4.1.6: sample values, and slopes that are not zero. |
+| [`Chapter04/Section04_01_10/Lemmas/PowersPlusOneAndTwo.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter04/Section04_01_10/Lemmas/PowersPlusOneAndTwo.lean) | Section 4.1.10: `z ^ (k + 1)` and `z ^ (k + 2)` as multiples of `z ^ k`. |
 | [`Chapter04/Section04_01_12/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter04/Section04_01_12/Lemmas.lean) | Section 4.1.12: the record of the source of older rules. |
 | [`Chapter04/Section04_01_13/Lemmas/Provenance.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter04/Section04_01_13/Lemmas/Provenance.lean) | Where the rules of this section come from. |
 | [`Chapter04/Section04_03/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter04/Section04_03/Lemmas.lean) | Section 4.3: integer exponents, and squares of tangent and cotangent. |
