@@ -1,10 +1,8 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter04.Section04_03_01_01.StatedRules001To015
-import OSR.Toolkit.IntegerLiterals
-import OSR.Toolkit.RealPowers
-import OSR.Toolkit.SubstitutionDomain
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.RealPowers
 import OSR.Toolkit.Trigonometric
 
 @[expose] public section

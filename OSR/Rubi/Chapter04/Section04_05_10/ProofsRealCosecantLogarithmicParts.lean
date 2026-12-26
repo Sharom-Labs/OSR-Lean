@@ -1,9 +1,9 @@
 module
 
 public import OSR.Rubi.Chapter04.Section04_05_10.StatedRules001To004
+public import OSR.Toolkit.IntegerLiterals
+public import OSR.Toolkit.RealPowers
 import OSR.FractionalPower.Toolkit
-import OSR.Toolkit.IntegerLiterals
-import OSR.Toolkit.RealPowers
 
 @[expose] public section
 noncomputable section
