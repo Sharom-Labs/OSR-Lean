@@ -11,7 +11,8 @@ import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import Mathlib.Tactic.NormNum.RealSqrt
-import OSR.Rubi.Chapter07.Section07_03_07.ProofsRules001To024
+import OSR.Rubi.Chapter07.Section07_03_07.ProofsRule022PowerOfArccothOfQuotientOfXBySqrtQuadraticBinomialOverSqrtQuadraticBinomialClosedForm
+import OSR.Rubi.Chapter07.Section07_03_07.ProofsRules018To020WithPowersOfArccothOrArctanhOfQuotientOfXBySqrtQuadraticBinomial
 import OSR.Toolkit.IntegerLiterals
 import OSRTest.Witnesses.InverseTangentSamples
 import OSRTest.Witnesses.SampleValues

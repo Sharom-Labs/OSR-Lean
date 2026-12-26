@@ -3,7 +3,10 @@ module
 public import OSR.Rubi.Chapter05.Section05_03_02.StatedRules005To024
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
-import OSR.Rubi.Chapter05.Section05_03_02.ProofsRules005To024OfXPower -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter05.Section05_03_02.ProofsRule019XPowerTimesLinearInArctanOfXPowerReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter05.Section05_03_02.ProofsRules005To009WithPowersOfXBySubstitution -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter05.Section05_03_02.ProofsRules010To015OfXPower -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter05.Section05_03_02.ProofsRules020To024OfXPower -- shake: keep (proof discovery)
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
