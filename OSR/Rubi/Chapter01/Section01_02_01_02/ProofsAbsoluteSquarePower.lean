@@ -3,10 +3,8 @@ module
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules004To075AndVersion4_16Rules018To118
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.AbsoluteRatios
-import OSR.Toolkit.RealPowers
-import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.LocallyConstantBases
-import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.RealPowers
 import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section

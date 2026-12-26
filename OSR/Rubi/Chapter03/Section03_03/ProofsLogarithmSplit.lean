@@ -1,7 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter03.Section03_03.StatedRules001To057
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
+import Mathlib.Tactic.TypeStar
 import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section
