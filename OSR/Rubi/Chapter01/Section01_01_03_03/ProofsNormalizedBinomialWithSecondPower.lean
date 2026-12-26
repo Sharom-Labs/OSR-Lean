@@ -16,8 +16,9 @@ def rubi01_01_03_03Rule067TwoBinomialPowersRewritingConstantScale : CalculusRule
   id := "integration.rubi01_01_03_03Rule067TwoBinomialPowersRewritingConstantScale"
   legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.3 (a+b x^n)^p (c+d x^n)^q:52"
   result := .app2 .mul (.pow (.var "a") (.var "p")) (.var "I1")
-  conditions := [.ne (.var "a") (.int 0), .or (.int (.var "p")) (.gt (.var "a") (.int 0))]
-  offCutComplex := [] }
+  offCutComplex := []
+  conditions := [.ne (.var "a") (.int 0),
+    .or (.int (.var "p")) (.gt (.var "a") (.int 0))] }
 
 local notation "W" => Expr.pow (Expr.app2 OSR.BinaryOperation.add (Expr.var "c")
   (Expr.app2 OSR.BinaryOperation.mul (Expr.var "d") (Expr.pow (Expr.var "x") (Expr.var "n")))) (Expr.var "q")
