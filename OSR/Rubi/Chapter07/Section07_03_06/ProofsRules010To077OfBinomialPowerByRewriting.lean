@@ -1,6 +1,8 @@
 module
 
-public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules001To088
+public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules001To011OfExpOfArctanhTimesPowersOfLinear
+public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules013To037OfExpOfArctanhTimesPowersOfQuadraticBinomial
+public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules067To088WithExpOfArccoth
 public import OSR.Toolkit.LinearCombinationFunctions
 public import OSR.Toolkit.PowerIdentities
 import OSR.Toolkit.ReductionTwoIntegrals

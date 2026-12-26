@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter05.Section05_01_04.StatedRules001To060
+public import OSR.Rubi.Chapter05.Section05_01_04.StatedRules039To060OfXPowerOverSqrtQuadraticBinomialAndGeneralForms
 public import OSR.Toolkit.InverseLinearProductOrders
 import OSR.Toolkit.InverseTrigLinearProductFactor
 import OSR.Toolkit.LawsWithHeads

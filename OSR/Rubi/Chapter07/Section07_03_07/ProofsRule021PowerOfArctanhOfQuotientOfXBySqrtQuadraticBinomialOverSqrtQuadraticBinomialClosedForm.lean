@@ -2,7 +2,7 @@ module
 
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.FractionalPower.Toolkit
-public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules001To050
+public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules013To024OfArctanhOrArccothOfQuotientOfXBySqrtQuadraticBinomial
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.Functions -- shake: keep (Lean needs it here; no declaration says why)
 import OSR.IntegrationFindings

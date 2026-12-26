@@ -1,9 +1,11 @@
 module
 
-public import OSR.HeadSemantics
-public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules001To088
-public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules008To031
 public import OSR.Rubi.Chapter07.Section07_03_06.StatedConstantFactor
+public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules001To011OfExpOfArctanhTimesPowersOfLinear
+public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules008To031
+public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules013To037OfExpOfArctanhTimesPowersOfQuadraticBinomial
+public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules041To047OfExpOfArctanhOfLinear
+public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules067To088WithExpOfArccoth
 
 @[expose] public section
 

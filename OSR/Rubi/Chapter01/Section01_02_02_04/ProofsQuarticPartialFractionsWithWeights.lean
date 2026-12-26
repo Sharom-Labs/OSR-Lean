@@ -1,0 +1,146 @@
+module
+
+public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedRules039To076
+public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedRules040To060
+public import OSR.Toolkit.LinearCombination
+
+@[expose] public section
+noncomputable section
+
+/-! # Quartic partial fractions with all defined weight exponents
+
+The factorization concerns only the denominator. Neither exponent in the
+common weight is constrained, including at zero order.
+-/
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
+
+private theorem weighted_partial_fractions {u v s Q A B w : 𝕜}
+    (hs : s ≠ 0) (hQ : Q ≠ 0) (hprod : u * v = s * Q) (hnum : A * v + B * u = s) :
+    u ≠ 0 ∧ v ≠ 0 ∧ A * (w * u⁻¹) + B * (w * v⁻¹) = w * Q⁻¹ := by
+  have huv : u * v ≠ 0 := hprod ▸ mul_ne_zero hs hQ
+  have hu := left_ne_zero_of_mul huv
+  have hv := right_ne_zero_of_mul huv
+  refine ⟨hu, hv, ?_⟩
+  calc
+    A * (w * u⁻¹) + B * (w * v⁻¹) = w * (A * v + B * u) * (u * v)⁻¹ := by
+      field_simp
+    _ = w * Q⁻¹ := by rw [hnum, hprod]; field_simp
+
+/-- Partial fractions depend on the quartic, not on the powers in the numerator. -/
+def rubi01_02_02_04Rule059XPowerTimesQuadraticBinomialPowerOverQuarticTrinomialExpansionAllWeightExponents : CalculusRule := { rubi01_02_02_04Rule059XPowerTimesQuadraticBinomialPowerOverQuarticTrinomialExpansionAnyCoefficients with
+  id := "integration.rubi01_02_02_04Rule059XPowerTimesQuadraticBinomialPowerOverQuarticTrinomialExpansionAllWeightExponents"
+  legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p:88"
+  description := "Rubi 4.17.3.0 1.2.2.4 #59, partial fractions with any defined weight"
+  conditions := [.ne (.var "c") (.int 0), .ne (.app2 .root (.app2 .add (.pow (.var "b") (.int 2))
+      (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 2)) (.int 0)] }
+
+theorem rubi01_02_02_04Rule059XPowerTimesQuadraticBinomialPowerOverQuarticTrinomialExpansionAllWeightExponents_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi01_02_02_04Rule059XPowerTimesQuadraticBinomialPowerOverQuarticTrinomialExpansionAllWeightExponents.conditions rubi01_02_02_04Rule059XPowerTimesQuadraticBinomialPowerOverQuarticTrinomialExpansionAllWeightExponents.body rubi01_02_02_04Rule059XPowerTimesQuadraticBinomialPowerOverQuarticTrinomialExpansionAllWeightExponents.result rubi01_02_02_04Rule059XPowerTimesQuadraticBinomialPowerOverQuarticTrinomialExpansionAllWeightExponents.integrals := by
+  refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
+  simp only [rubi01_02_02_04Rule059XPowerTimesQuadraticBinomialPowerOverQuarticTrinomialExpansionAllWeightExponents, rubi01_02_02_04Rule059XPowerTimesQuadraticBinomialPowerOverQuarticTrinomialExpansionAnyCoefficients, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed,
+    String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self,
+    ite_true, ite_false, true_and, and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "f" = f, env "m" = m, env "d" = d, env "e" = e, env "q" = q, env "a" = a,
+      env "b" = b, env "c" = c at *
+  obtain ⟨hc0, hr, hr0⟩ := hc
+  obtain ⟨⟨hm, hq⟩, hQ⟩ := hF
+  set r := I.root (b ^ 2 + -1 * 4 * a * c) 2 with er
+  have hr2 : r ^ 2 = b ^ 2 + -1 * 4 * a * c := er ▸ L.root_sq _ hr
+  have hprod : (b + -1 * r + 2 * c * x ^ 2) * (b + r + 2 * c * x ^ 2) =
+      (4 * c) * (a + b * x ^ 2 + c * x ^ 4) := by linear_combination -hr2
+  have hnum : 2 * c * r⁻¹ * (b + r + 2 * c * x ^ 2) +
+      -1 * 2 * c * r⁻¹ * (b + -1 * r + 2 * c * x ^ 2) = 4 * c := by
+    field_simp
+    ring
+  obtain ⟨h₁, h₂, heq⟩ := weighted_partial_fractions (mul_ne_zero (by norm_num) hc0) hQ hprod hnum
+  exact ⟨⟨⟨⟨hm, hq⟩, hr, h₁⟩, ⟨hm, hq⟩, hr, h₂⟩,
+    ⟨⟨hr, hr0⟩, hr, hr0⟩, heq⟩
+
+theorem rubi01_02_02_04Rule059XPowerTimesQuadraticBinomialPowerOverQuarticTrinomialExpansionAllWeightExponents_holds_real : rubi01_02_02_04Rule059XPowerTimesQuadraticBinomialPowerOverQuarticTrinomialExpansionAllWeightExponents.HoldsForAllExponents .real := rubi01_02_02_04Rule059XPowerTimesQuadraticBinomialPowerOverQuarticTrinomialExpansionAllWeightExponents_holds_of_laws InterpretationLaws.real
+
+theorem rubi01_02_02_04Rule059XPowerTimesQuadraticBinomialPowerOverQuarticTrinomialExpansionAllWeightExponents_holds_complex : rubi01_02_02_04Rule059XPowerTimesQuadraticBinomialPowerOverQuarticTrinomialExpansionAllWeightExponents.HoldsForAllExponents .complex := rubi01_02_02_04Rule059XPowerTimesQuadraticBinomialPowerOverQuarticTrinomialExpansionAllWeightExponents_holds_of_laws InterpretationLaws.complex
+
+/-- Partial fractions depend on the quartic, not on the powers in the numerator. -/
+def rubi01_02_02_04Rule060XPowerTimesQuadraticBinomialPowerOverQuarticBinomialExpansionAllWeightExponents : CalculusRule := { rubi01_02_02_04Rule060XPowerTimesQuadraticBinomialPowerOverQuarticBinomialExpansionAnyCoefficients with
+  id := "integration.rubi01_02_02_04Rule060XPowerTimesQuadraticBinomialPowerOverQuarticBinomialExpansionAllWeightExponents"
+  legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p:89"
+  description := "Rubi 4.17.3.0 1.2.2.4 #60, partial fractions with any defined weight"
+  conditions := [.ne (.app2 .root (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "c")) (.int 2)) (.int 0)] }
+
+theorem rubi01_02_02_04Rule060XPowerTimesQuadraticBinomialPowerOverQuarticBinomialExpansionAllWeightExponents_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi01_02_02_04Rule060XPowerTimesQuadraticBinomialPowerOverQuarticBinomialExpansionAllWeightExponents.conditions rubi01_02_02_04Rule060XPowerTimesQuadraticBinomialPowerOverQuarticBinomialExpansionAllWeightExponents.body rubi01_02_02_04Rule060XPowerTimesQuadraticBinomialPowerOverQuarticBinomialExpansionAllWeightExponents.result rubi01_02_02_04Rule060XPowerTimesQuadraticBinomialPowerOverQuarticBinomialExpansionAllWeightExponents.integrals := by
+  refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
+  simp only [rubi01_02_02_04Rule060XPowerTimesQuadraticBinomialPowerOverQuarticBinomialExpansionAllWeightExponents, rubi01_02_02_04Rule060XPowerTimesQuadraticBinomialPowerOverQuarticBinomialExpansionAnyCoefficients, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed,
+    String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self,
+    ite_true, ite_false, true_and, and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "f" = f, env "m" = m, env "d" = d, env "e" = e, env "q" = q, env "a" = a,
+      env "c" = c at *
+  obtain ⟨hr, hr0⟩ := hc
+  obtain ⟨⟨hm, hq⟩, hQ⟩ := hF
+  set r := I.root (-1 * a * c) 2 with er
+  have hr2 : r ^ 2 = -1 * a * c := er ▸ L.root_sq _ hr
+  have hc0 : c ≠ 0 := fun h => hr0 ((pow_eq_zero_iff two_ne_zero).mp (by rw [hr2, h, mul_zero]))
+  have hprod : (r + -1 * c * x ^ 2) * (r + c * x ^ 2) =
+      (-c) * (a + c * x ^ 4) := by linear_combination hr2
+  have hn : 2 * r ≠ 0 := mul_ne_zero (by norm_num) hr0
+  have hnum : -1 * c * (2 * r)⁻¹ * (r + c * x ^ 2) +
+      -1 * c * (2 * r)⁻¹ * (r + -1 * c * x ^ 2) = -c := by
+    field_simp
+    ring
+  obtain ⟨h₁, h₂, heq⟩ := weighted_partial_fractions (neg_ne_zero.mpr hc0) hQ hprod hnum
+  exact ⟨⟨⟨⟨hm, hq⟩, hr, h₁⟩, ⟨hm, hq⟩, hr, h₂⟩,
+    ⟨⟨hr, hn⟩, hr, hn⟩, heq⟩
+
+theorem rubi01_02_02_04Rule060XPowerTimesQuadraticBinomialPowerOverQuarticBinomialExpansionAllWeightExponents_holds_real : rubi01_02_02_04Rule060XPowerTimesQuadraticBinomialPowerOverQuarticBinomialExpansionAllWeightExponents.HoldsForAllExponents .real := rubi01_02_02_04Rule060XPowerTimesQuadraticBinomialPowerOverQuarticBinomialExpansionAllWeightExponents_holds_of_laws InterpretationLaws.real
+
+theorem rubi01_02_02_04Rule060XPowerTimesQuadraticBinomialPowerOverQuarticBinomialExpansionAllWeightExponents_holds_complex : rubi01_02_02_04Rule060XPowerTimesQuadraticBinomialPowerOverQuarticBinomialExpansionAllWeightExponents.HoldsForAllExponents .complex := rubi01_02_02_04Rule060XPowerTimesQuadraticBinomialPowerOverQuarticBinomialExpansionAllWeightExponents_holds_of_laws InterpretationLaws.complex
+
+def quarticWeightSample : String → ℝ
+  | "a" => -4
+  | "b" => 3
+  | "q" => 0
+  | _ => 1
+
+theorem rubi01_02_02_04Rule059XPowerTimesQuadraticBinomialPowerOverQuarticTrinomialExpansionAllWeightExponents_instance :
+    (∀ c ∈ rubi01_02_02_04Rule059XPowerTimesQuadraticBinomialPowerOverQuarticTrinomialExpansionAllWeightExponents.conditions,
+      ConditionHoldsWithPowers FieldInterpretation.real PowerExtension.real quarticWeightSample c) ∧
+    DefinedWithPowers FieldInterpretation.real PowerExtension.real
+      (Function.update quarticWeightSample "x" 2) rubi01_02_02_04Rule059XPowerTimesQuadraticBinomialPowerOverQuarticTrinomialExpansionAllWeightExponents.body ∧
+    ¬ (∀ c ∈ rubi01_02_02_04Rule059XPowerTimesQuadraticBinomialPowerOverQuarticTrinomialExpansionAnyCoefficients.conditions,
+      ConditionHoldsWithPowers FieldInterpretation.real PowerExtension.real quarticWeightSample c) := by
+  refine ⟨?_, ?_, ?_⟩
+  · norm_num [rubi01_02_02_04Rule059XPowerTimesQuadraticBinomialPowerOverQuarticTrinomialExpansionAllWeightExponents, quarticWeightSample, ConditionHoldsWithPowers,
+      DefinedWithPowers, evalWithPowers, FieldInterpretation.real, PowerExtension.real, intValue?_intCast]
+    simpa using (intValue?_intCast (α := ℝ) 2)
+  · norm_num [rubi01_02_02_04Rule059XPowerTimesQuadraticBinomialPowerOverQuarticTrinomialExpansionAllWeightExponents, rubi01_02_02_04Rule059XPowerTimesQuadraticBinomialPowerOverQuarticTrinomialExpansionAnyCoefficients, quarticWeightSample,
+      DefinedWithPowers, evalWithPowers, Function.update, FieldInterpretation.real, PowerExtension.real, intValue?_intCast]
+  · intro h
+    have hq := h (.ne (.var "q") (.int 0)) (by simp [rubi01_02_02_04Rule059XPowerTimesQuadraticBinomialPowerOverQuarticTrinomialExpansionAnyCoefficients])
+    norm_num [quarticWeightSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers] at hq
+
+theorem rubi01_02_02_04Rule060XPowerTimesQuadraticBinomialPowerOverQuarticBinomialExpansionAllWeightExponents_instance :
+    (∀ c ∈ rubi01_02_02_04Rule060XPowerTimesQuadraticBinomialPowerOverQuarticBinomialExpansionAllWeightExponents.conditions,
+      ConditionHoldsWithPowers FieldInterpretation.real PowerExtension.real quarticWeightSample c) ∧
+    DefinedWithPowers FieldInterpretation.real PowerExtension.real
+      (Function.update quarticWeightSample "x" 2) rubi01_02_02_04Rule060XPowerTimesQuadraticBinomialPowerOverQuarticBinomialExpansionAllWeightExponents.body ∧
+    ¬ (∀ c ∈ rubi01_02_02_04Rule060XPowerTimesQuadraticBinomialPowerOverQuarticBinomialExpansionAnyCoefficients.conditions,
+      ConditionHoldsWithPowers FieldInterpretation.real PowerExtension.real quarticWeightSample c) := by
+  refine ⟨?_, ?_, ?_⟩
+  · norm_num [rubi01_02_02_04Rule060XPowerTimesQuadraticBinomialPowerOverQuarticBinomialExpansionAllWeightExponents, quarticWeightSample, ConditionHoldsWithPowers,
+      DefinedWithPowers, evalWithPowers, FieldInterpretation.real, PowerExtension.real, intValue?_intCast]
+    simpa using (intValue?_intCast (α := ℝ) 2)
+  · norm_num [rubi01_02_02_04Rule060XPowerTimesQuadraticBinomialPowerOverQuarticBinomialExpansionAllWeightExponents, rubi01_02_02_04Rule060XPowerTimesQuadraticBinomialPowerOverQuarticBinomialExpansionAnyCoefficients, quarticWeightSample,
+      DefinedWithPowers, evalWithPowers, Function.update, FieldInterpretation.real, PowerExtension.real, intValue?_intCast]
+  · intro h
+    have hq := h (.ne (.var "q") (.int 0)) (by simp [rubi01_02_02_04Rule060XPowerTimesQuadraticBinomialPowerOverQuarticBinomialExpansionAnyCoefficients])
+    norm_num [quarticWeightSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers] at hq
+
+end OSR.Rubi
