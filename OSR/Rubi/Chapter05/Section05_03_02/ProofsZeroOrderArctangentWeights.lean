@@ -1,11 +1,9 @@
 module
 
-public import OSR.Rubi.Chapter05.Section05_03_02.StatedRules005To024
 public import OSR.Rubi.Chapter05.Section05_03_02.StatedRules001To022
+public import OSR.Rubi.Chapter05.Section05_03_02.StatedRules005To024
 public import OSR.Toolkit.ZeroOrderArctangent
-import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.SubstitutionDomain
-import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section
 noncomputable section

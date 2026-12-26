@@ -6177,6 +6177,11 @@
 =6176	Remove the constant phase c using the sine or cosine addition formula; integrate the zero-phase sine and cosine separately with the original weight, if any. No conditions are needed beyond input definedness. At x=π/2, c=−1 and other parameters one, the input has nonzero derivative, whereas the printed exponential terms require the undefined real imaginary unit.
 =6177	Remove the constant phase c using the sine or cosine addition formula; integrate the zero-phase sine and cosine separately with the original weight, if any. No conditions are needed beyond input definedness. At x=π/2, c=π/2 and other parameters one, the input has nonzero derivative, whereas the printed exponential terms require the undefined real imaginary unit.
 =6178	Remove the constant phase c using the sine or cosine addition formula; integrate the zero-phase sine and cosine separately with the original weight, if any. No conditions are needed beyond input definedness. At x=π/2, c=π and other parameters one, the input has nonzero derivative, whereas the printed exponential terms require the undefined real imaginary unit.
+=6179	At n=mn=0, both powers inside the logarithm have value 1 on the source domain. Factor out A+B*ln(e), or its p-th power, without the substitution, proportionality tests, or exponent-order tests. At x=0 with a=b=c=e=f=h=m=p=q=A=B=1, d=i=−1 and g=1, the integrand is defined near zero but the old n>0 condition fails.
+=6180	At g=0 the logarithm is constant, so extract ln(f) without using a derivative of the logarithm or requiring f>0. No recurrence denominator is introduced. At x=1 with g=0, f=−1, a=1−arctan(1) and other parameters 1, the integrand is locally defined while the old positivity alternative fails.
+=6181	At g=0 the logarithm is constant, so extract d+e*ln(f) without using a derivative of the logarithm or requiring f>0. No recurrence denominator is introduced. At x=1 with g=0, f=−1, a=1−arctan(1) and other parameters 1, the integrand is locally defined while the old positivity alternative fails.
+=6182	At b=c=0, factor the constant a^p out of the integral without dividing by a polynomial coefficient. The second quadratic need not be proportional or constant. With b=c=e=f=h=0, all other scalar parameters 1 and any function weight set to 1, the source is defined near x=1 but the old condition excludes it.
+=6183	At b=c=0, replace the sum under the existing principal power or root by a*x^q; do not split the power. The other orders need not be related. At x=1 with b=c=0 and the other parameters 1, the source is defined near x=1 but the old condition excludes it.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -20106,3 +20111,24 @@ integration.rubi04_01_12Rule039XPowerTimesSinOfBinomialExpansionRealPhaseSplit	=
 integration.rubi04_01_12Rule040XPowerTimesCosOfBinomialExpansionRealPhaseSplit	=6178
 integration.rubi04_01_12Rule073XPowerTimesSinOfBinomialExpansionRealPhaseSplit	=6177
 integration.rubi04_01_12Rule074XPowerTimesCosOfBinomialExpansionRealPhaseSplit	=6178
+integration.rubi03_02_01Rule017LinearPowerTimesPowerOfLinearInLogOfTwoLinearPowersSubstitutionZeroOrder	=6179
+integration.rubi03_02_01Rule019LinearPowerTimesPowerOfLinearInLogOfTwoLinearPowersSubstitutionZeroOrder	At n=mn=0, both powers inside the logarithm have value 1 on the source domain. Factor out A+B*ln(e), or its p-th power, without the substitution, proportionality tests, or exponent-order tests. At x=0 with a=b=c=e=f=h=m=p=q=A=B=1, d=i=−1 and g=−1, the integrand is defined near zero but the old n>0 condition fails.
+integration.rubi03_02_02Rule002LinearPowerTimesLinearTimesLinearInLogOfTwoLinearPowersReductionZeroOrder	=6179
+integration.rubi03_02_02Rule009TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersSubstitutionZeroOrder	=6179
+integration.rubi05_03_05Rule013ArctanOfLinearOverBinomialExpansionConstantArgument	At b=0, pull the constant angle outside the reciprocal binomial integral. The source angle must be defined, but there is no positivity test or cut from the two logarithms of the expansion. At a=1+i, c=d=n=x=1 and b=0, the source is defined near x=1 while 1+a^2=1+2*i is not positive real.
+integration.rubi05_03_05Rule014ArccotOfLinearOverBinomialExpansionConstantArgument	At b=0, pull the constant angle outside the reciprocal binomial integral. The source angle must be defined, but there is no positivity test or cut from the two logarithms of the expansion. At a=1/(1+i), c=d=n=x=1 and b=0, the source is defined near x=1 while 1+a^(-2)=1+2*i is not positive real.
+integration.rubi05_03_04Rule127PowerOfLinearInArctanTimesLogOfLinearOverQuadraticBinomialReductionConstantLog	=6180
+integration.rubi05_03_04Rule127PowerOfLinearInArctanTimesLogOfLinearOverQuadraticBinomialReductionListCopyConstantLog	=6180
+integration.rubi05_03_04Rule128PowerOfLinearInArccotTimesLogOfLinearOverQuadraticBinomialReductionCorrectedConstantLog	=6180
+integration.rubi05_03_04Rule146LinearInLogOfQuadraticBinomialTimesLinearInArctanReductionConstantLog	=6181
+integration.rubi05_03_04Rule147LinearInLogOfQuadraticBinomialTimesLinearInArccotReductionConstantLog	=6181
+integration.rubi05_03_04Rule154XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanReductionConstantLog	=6181
+integration.rubi05_03_04Rule155XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccotReductionConstantLog	=6181
+integration.rubi01_02_01_04Rule003TwoQuadraticPowersRewritingZeroCoefficients	=6182
+integration.rubi01_02_01_05Rule002LinearPowerTimesTwoQuadraticPowersRewritingZeroCoefficients	=6182
+integration.rubi01_02_01_07Version4_16Rule003TwoQuadraticPowersTimesQuadraticRewritingZeroCoefficients	=6182
+integration.rubi01_02_01_07Version4_16Rule004TwoQuadraticPowersTimesQuadraticBinomialRewritingZeroCoefficients	=6182
+integration.rubi01_02_01_09Rule002PolynomialTimesTwoQuadraticPowersRewritingZeroCoefficients	=6182
+integration.rubi01_02_04_01Rule003SqrtOfXPowerSumRewritingZeroCoefficients	=6183
+integration.rubi01_02_04_01Rule005OneOverSqrtOfXPowerSumRewritingZeroCoefficients	=6183
+integration.rubi01_02_04_01Rule008PowerOfXPowerSumRewritingZeroCoefficients	=6183
