@@ -1,7 +1,8 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules001To113
-public import OSR.Toolkit.IntegerPowerShift
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.IntegerPowerShift
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
