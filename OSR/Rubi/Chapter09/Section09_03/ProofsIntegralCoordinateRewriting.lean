@@ -1,12 +1,10 @@
 module
 
-public import OSR.Rubi.Chapter09.Section09_03.StatedRules009To068
 public import OSR.Rubi.Chapter09.Section09_03.ProofsRules044To065ByRewriting
 public import OSR.Toolkit.IntegralCutPointInstances
+import OSR.Toolkit.LogarithmicDerivative
 import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.SubstitutionPowers
-import OSR.Toolkit.FactorSlope
-import OSR.Toolkit.LogarithmicDerivative
 
 @[expose] public section
 

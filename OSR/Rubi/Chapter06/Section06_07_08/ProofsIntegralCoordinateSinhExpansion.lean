@@ -1,12 +1,13 @@
 module
 
-public import OSR.Rubi.Chapter06.Section06_07_08.ProofsRules029To030OfXPowerAndPowerOfLinearInLogOfXPowerByExpansion
+public import OSR.Rubi.Chapter06.Section06_07_08.StatedRules001To054
 public import OSR.Toolkit.IntegralCoordinateInstances
-import OSR.Toolkit.IntegralCutPointInstances
-import OSR.Toolkit.LocallyConstantBases
-import OSR.Toolkit.LawsWithHeads
-import OSR.Toolkit.RetainedComplexCuts
 import OSR.FractionalPower.WithExt
+import OSR.Rubi.Chapter06.Section06_07_08.ProofsRules029To030OfXPowerAndPowerOfLinearInLogOfXPowerByExpansion
+import OSR.Toolkit.IntegralCutPointInstances
+import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.LocallyConstantBases
+import OSR.Toolkit.RetainedComplexCuts
 import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section

@@ -1,16 +1,13 @@
 module
 
 public import OSR.Rubi.Chapter07.Section07_03_06.StatedLocallyConstantFactor
+public import OSR.Toolkit.IntegralCoordinateInstances
 import Mathlib.Data.String.Basic
 import OSR.Rubi.Chapter07.Section07_03_06.ProofsRule039FunctionTimesBinomialPowerTimesExpOfArctanhRewriting
 import OSR.Toolkit.ConjugatePowers
 import OSR.Toolkit.IntegralCoordinateCut
-public import OSR.Toolkit.IntegralCoordinateInstances
 import OSR.Toolkit.IntegralCutPointInstances
-import OSR.Toolkit.LinearCombinationFunctions
-import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.LocallyConstantMonomials
-import OSR.Toolkit.PowerIdentities
 import OSR.Toolkit.RetainedComplexCuts
 
 @[expose] public section
