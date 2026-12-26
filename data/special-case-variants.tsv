@@ -81,3 +81,7 @@ integration.rubi05_03_07Rule047ArctanOfCothReductionConstantArgument	b = 0
 integration.rubi05_03_07Rule048ArccotOfCothReductionConstantArgument	b = 0
 integration.rubi04_03_01_02Rule003SecPowerTimesPowerOfLinearInTanClosedFormRealPhaseProjection	m = 2 and n = -2	real
 integration.rubi04_03_01_02Rule008SecPowerTimesPowerOfLinearInTanClosedFormRealPhaseProjection	m = -2 and n = 2	real
+integration.rubi05_03_04Rule158XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanByPartsWithConstantLogWeight	e = 0 or g = 0	complex
+integration.rubi05_03_04Rule159XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccotByPartsWithConstantLogWeight	e = 0 or g = 0	complex
+integration.rubi05_03_04UnreleasedRule160XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArctanByPartsWithConstantLogWeight	e = 0 or g = 0	complex
+integration.rubi05_03_04UnreleasedRule161XPowerTimesLinearInLogOfQuadraticBinomialTimesLinearInArccotByPartsWithConstantLogWeight	e = 0 or g = 0	complex
