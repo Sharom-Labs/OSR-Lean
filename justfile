@@ -9,6 +9,8 @@ loial := loial_dir + "/bin/loial"
 
 # What `just build` uses: loial or lake.
 builder := env_var_or_default('OSR_BUILDER', "loial")
+export OSR_BUILDER := builder
+export OSR_LOIAL := loial
 
 # Where Loial has built, Lake must not copy the files into its cache, which other checkouts share.
 export LAKE_ARTIFACT_CACHE := if path_exists(justfile_directory() + "/.lake/build/loial/log.jsonl") == "true" { "false" } else { env_var_or_default('LAKE_ARTIFACT_CACHE', "true") }
@@ -39,9 +41,13 @@ build *args: gen
 	  *) echo "OSR_BUILDER is '{{builder}}', but it has to be loial or lake" >&2; exit 2 ;; \
 	esac
 
+# What the checks need: Loial, unless OSR_BUILDER is lake.
+setup-builder:
+	@[ "{{builder}}" = lake ] || "{{just_executable()}}" setup-loial
+
 # Run the test library (#guard checks and examples).
-test: gen
-	lake build OSRTest
+test: gen setup-builder
+	python3 -c 'import sys; sys.path.insert(0, "scripts"); import builder; sys.exit(builder.build_tests())'
 
 # Build the documentation and LLM text exports under docs/build/.
 doc:
@@ -71,7 +77,7 @@ scratch rule *args:
 # Write the import lists of Lean files: `just fix-imports [FILES]`, or without files those that you
 # changed.  Unused imports go, missing ones come, and Lean checks the result.  `--draft FILE` puts the
 # whole library in view while you write a proof; `--check` writes nothing (scripts/fix_imports.py).
-fix-imports *options: gen
+fix-imports *options: gen setup-builder
 	python3 scripts/fix_imports.py {{options}}
 
 # Write the work lists (index, one page per unit, good first proofs, work.json)
@@ -89,14 +95,14 @@ scope handle base="sharom/main":
 # `just check-mine --plan` only counts them (scripts/check_mine.py).  It also stops at a new
 # import of another section's rules.
 [positional-arguments]
-check-mine *options:
+check-mine *options: setup-builder
 	python3 scripts/check_mine.py "$@"
 
 # Verify a change against `base` when it is merged: build and test (only what changed is
 # rebuilt), export, and validate.  Options after the base: --out DIR, --replay
 # (leanchecker replay of the modules changed since `base`, OSR_CHECK_JOBS in
 # parallel), --replay-since REV (see the script).
-verify-changed base="sharom/main" *options:
+verify-changed base="sharom/main" *options: setup-builder
 	python3 scripts/verify_changed.py {{base}} {{options}}
 
 # Audit every proof and export the interchange JSON: `just export [OUT]`, OUT
@@ -150,4 +156,4 @@ check-names *options:
 # Everything CI runs, built with Lake.
 ci:
 	OSR_BUILDER=lake "{{just_executable()}}" build
-	"{{just_executable()}}" test check check-names export determinism validate check-instances
+	OSR_BUILDER=lake "{{just_executable()}}" test check check-names export determinism validate check-instances

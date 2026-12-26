@@ -30,7 +30,7 @@ rebuilds every module that imports a changed one.  This check therefore
    changed condition excludes parameters that the old one allowed, unless the integrand or the result
    divides by zero there (scripts/parameters_kept.py, which tries small parameters).  If the old
    statement was wrong there, say why with --accept-lost-parameters;
-5. builds the added and edited modules (with `one-lean` if it is on PATH), not their dependents,
+5. builds the added and edited modules (scripts/builder.py), not their dependents,
    except the proofs that a rule has no instance (`OSR/Rubi/Chapter<n>/NoInstance.lean`): if the
    statement of such a rule changes, that file is built too, for the proof may no longer hold.  The
    modules with the proofs of the variants of a rule whose statement changes are built
@@ -61,6 +61,7 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import builder
 import parameters_kept
 import rule_names
 sys.path.insert(0, str(Path(__file__).resolve().parent / "names"))
@@ -583,7 +584,7 @@ def main(argv: list[str]) -> int:
         print("FAILED: scripts/aggregate.py")
         return 1
     launcher = [found] if (found := shutil.which("one-lean")) else []
-    if build and run([*launcher, "lake", "build", "--log-level=error", *build]).returncode != 0:
+    if build and builder.build(build).returncode != 0:
         print("FAILED: build")
         if records:
             print("If the error is in a NoInstance file: a rule with a changed statement may have instances now. Then "
