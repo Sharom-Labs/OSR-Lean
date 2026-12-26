@@ -200,12 +200,11 @@ theorem rubi06_07_07Rule032ExpTimesSinhPowerTimesPowerOfLinearInCoshRewriting_ho
            rcases h0 with h0 | h0
            · exact h0
            · exact absurd h0 (Real.cosh_pos _).ne')]; ring)
-      | (trace_state; sorry)
   · filter_upwards [hF] with w hw
     simp [rubi06_07_07Rule032ExpTimesSinhPowerTimesPowerOfLinearInCoshRewriting, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1, hk_n, n2, hk_m] at hw ⊢
     intro hk hg
     rw [hfac, hg] at hw
-    first | exact hw.2 (by omega) (by ring) | (simp at hw; omega) | (trace_state; sorry)
+    first | exact hw.2 (by omega) (by ring) | (simp at hw; omega)
   · simp only [rubi06_07_07Rule032ExpTimesSinhPowerTimesPowerOfLinearInCoshRewriting, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have ht := hF.self_of_nhds
     rcases hq : intValue? (env "c" * (env "a" + env "b" * t)) with _ | q <;>

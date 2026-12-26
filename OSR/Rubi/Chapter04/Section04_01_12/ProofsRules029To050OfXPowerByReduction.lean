@@ -373,11 +373,11 @@ theorem rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopyNonde
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
     · have hM := hBody w hw
       simp [Defined, eval, hk_m, hk_n, hk_p, ea, ea', eb, eb', ec, ec', ep1, ep1', ep2, ep2', eq1, eq2, hk0, hj0, hkj, hkj1, hkj2, hq0, hq1, hq2]
-      first | done | exact hM hq0 | exact fun h => hM (by omega) | exact ⟨hM hq0, hM hq0⟩ | (trace_state; sorry)
+      first | done | exact hM hq0 | exact fun h => hM (by omega) | exact ⟨hM hq0, hM hq0⟩
   · filter_upwards [hF] with w hw
     have hM := hBody w hw
     simp [rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopyNondegenerate, Defined, eval, assignmentWithIntegralValues, hk_m, hk_n, hk_p, ea, ea', eb, eb', ec, ec', ep1, ep1', ep2, ep2', eq1, eq2, hk0, hj0, hkj, hkj1, hkj2, hq0, hq1, hq2, Toolkit.toInt_neg_one, Toolkit.toInt_two, hA0, hA1, hA2]
-    first | done | exact hM hq0 | exact ⟨hM hq0, hM hq0⟩ | exact fun h => hM (by omega) | exact ⟨fun h => hM (by omega), fun h => hM (by omega)⟩ | (trace_state; sorry)
+    first | done | exact hM hq0 | exact ⟨hM hq0, hM hq0⟩ | exact fun h => hM (by omega) | exact ⟨fun h => hM (by omega), fun h => hM (by omega)⟩
   · simp only [rubi04_01_12Rule047XPowerTimesPowerOfSinOfBinomialReductionListCopyNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     have hM0' := hBody t hF.self_of_nhds
@@ -525,11 +525,11 @@ theorem rubi04_01_12Rule048XPowerTimesPowerOfCosOfBinomialReductionListCopyNonde
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
     · have hM := hBody w hw
       simp [Defined, eval, hk_m, hk_n, hk_p, ea, ea', eb, eb', ec, ec', ep1, ep1', ep2, ep2', eq1, eq2, hk0, hj0, hkj, hkj1, hkj2, hq0, hq1, hq2]
-      first | done | exact hM hq0 | exact fun h => hM (by omega) | exact ⟨hM hq0, hM hq0⟩ | (trace_state; sorry)
+      first | done | exact hM hq0 | exact fun h => hM (by omega) | exact ⟨hM hq0, hM hq0⟩
   · filter_upwards [hF] with w hw
     have hM := hBody w hw
     simp [rubi04_01_12Rule048XPowerTimesPowerOfCosOfBinomialReductionListCopyNondegenerate, Defined, eval, assignmentWithIntegralValues, hk_m, hk_n, hk_p, ea, ea', eb, eb', ec, ec', ep1, ep1', ep2, ep2', eq1, eq2, hk0, hj0, hkj, hkj1, hkj2, hq0, hq1, hq2, Toolkit.toInt_neg_one, Toolkit.toInt_two, hA0, hA1, hA2]
-    first | done | exact hM hq0 | exact ⟨hM hq0, hM hq0⟩ | exact fun h => hM (by omega) | exact ⟨fun h => hM (by omega), fun h => hM (by omega)⟩ | (trace_state; sorry)
+    first | done | exact hM hq0 | exact ⟨hM hq0, hM hq0⟩ | exact fun h => hM (by omega) | exact ⟨fun h => hM (by omega), fun h => hM (by omega)⟩
   · simp only [rubi04_01_12Rule048XPowerTimesPowerOfCosOfBinomialReductionListCopyNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     have hM0' := hBody t hF.self_of_nhds
@@ -674,7 +674,7 @@ theorem rubi04_01_12Rule043XPowerTimesPowerOfSinOfBinomialReduction_holds_real_i
     simp [rubi04_01_12Rule043XPowerTimesPowerOfSinOfBinomialReduction, Defined, eval, FieldInterpretation.real, hk_m, hk_n, hk_p, p1, p1'] at hw ⊢
     have : ¬ kp - 1 < 0 := by omega
     have : ¬ kp < 1 := by omega
-    first | tauto | (trace_state; sorry)
+    tauto
   · filter_upwards [hF] with w hw
     simp [rubi04_01_12Rule043XPowerTimesPowerOfSinOfBinomialReduction, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, hk_m, hk_n, hk_p, m1, im1] at hw ⊢
     have : ¬ km + 1 < 0 → True := fun _ => trivial
@@ -748,7 +748,7 @@ theorem rubi04_01_12Rule043XPowerTimesPowerOfSinOfBinomialReduction_holds_comple
     simp [rubi04_01_12Rule043XPowerTimesPowerOfSinOfBinomialReduction, Defined, eval, FieldInterpretation.complex, hk_m, hk_n, hk_p, p1, p1'] at hw ⊢
     have : ¬ kp - 1 < 0 := by omega
     have : ¬ kp < 1 := by omega
-    first | tauto | (trace_state; sorry)
+    tauto
   · filter_upwards [hF] with w hw
     simp [rubi04_01_12Rule043XPowerTimesPowerOfSinOfBinomialReduction, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, hk_m, hk_n, hk_p, m1, im1] at hw ⊢
     have : ¬ km + 1 < 0 → True := fun _ => trivial
@@ -822,7 +822,7 @@ theorem rubi04_01_12Rule044XPowerTimesPowerOfCosOfBinomialReduction_holds_real_i
     simp [rubi04_01_12Rule044XPowerTimesPowerOfCosOfBinomialReduction, Defined, eval, FieldInterpretation.real, hk_m, hk_n, hk_p, p1, p1'] at hw ⊢
     have : ¬ kp - 1 < 0 := by omega
     have : ¬ kp < 1 := by omega
-    first | tauto | (trace_state; sorry)
+    tauto
   · filter_upwards [hF] with w hw
     simp [rubi04_01_12Rule044XPowerTimesPowerOfCosOfBinomialReduction, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, hk_m, hk_n, hk_p, m1, im1] at hw ⊢
     have : ¬ km + 1 < 0 → True := fun _ => trivial
@@ -896,7 +896,7 @@ theorem rubi04_01_12Rule044XPowerTimesPowerOfCosOfBinomialReduction_holds_comple
     simp [rubi04_01_12Rule044XPowerTimesPowerOfCosOfBinomialReduction, Defined, eval, FieldInterpretation.complex, hk_m, hk_n, hk_p, p1, p1'] at hw ⊢
     have : ¬ kp - 1 < 0 := by omega
     have : ¬ kp < 1 := by omega
-    first | tauto | (trace_state; sorry)
+    tauto
   · filter_upwards [hF] with w hw
     simp [rubi04_01_12Rule044XPowerTimesPowerOfCosOfBinomialReduction, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, hk_m, hk_n, hk_p, m1, im1] at hw ⊢
     have : ¬ km + 1 < 0 → True := fun _ => trivial
@@ -1015,7 +1015,7 @@ theorem rubi04_01_12Rule035XPowerTimesSinOfBinomialReductionNondegenerate_holds_
     subst hi
     exact Eventually.of_forall fun w => by
       simp [Defined, eval, hk_n, e2, e2']
-      first | done | (refine ⟨?_, ?_⟩ <;> intro h <;> omega) | (intro h; omega) | (trace_state; sorry)
+      first | done | (refine ⟨?_, ?_⟩ <;> intro h <;> omega) | (intro h; omega)
   · exact Eventually.of_forall fun w => by
       simp [rubi04_01_12Rule035XPowerTimesSinOfBinomialReductionNondegenerate, Defined, eval, assignmentWithIntegralValues, hk_n, e1, e3, e1', e3', Toolkit.toInt_neg_one]
       exact ⟨⟨⟨⟨fun h => absurd h (by omega), fun h => absurd h (by omega)⟩, fun h => absurd h (by omega)⟩, hW'⟩,
@@ -1107,7 +1107,7 @@ theorem rubi04_01_12Rule036XPowerTimesCosOfBinomialReductionListCopyNondegenerat
     subst hi
     exact Eventually.of_forall fun w => by
       simp [Defined, eval, hk_n, e2, e2']
-      first | done | (refine ⟨?_, ?_⟩ <;> intro h <;> omega) | (intro h; omega) | (trace_state; sorry)
+      first | done | (refine ⟨?_, ?_⟩ <;> intro h <;> omega) | (intro h; omega)
   · exact Eventually.of_forall fun w => by
       simp [rubi04_01_12Rule036XPowerTimesCosOfBinomialReductionListCopyNondegenerate, Defined, eval, assignmentWithIntegralValues, hk_n, e1, e3, e1', e3', Toolkit.toInt_neg_one]
       exact ⟨⟨⟨⟨fun h => absurd h (by omega), fun h => absurd h (by omega)⟩, fun h => absurd h (by omega)⟩, hW'⟩,
@@ -1747,16 +1747,16 @@ theorem rubi04_01_12Rule045XPowerTimesPowerOfSinOfBinomialReductionNondegenerate
     subst hi
     filter_upwards [hF] with w hw
     simp [rubi04_01_12Rule045XPowerTimesPowerOfSinOfBinomialReductionNondegenerate, Defined, eval, hk_m, hk_n, hk_p, e2, e2', hq0, hq2] at hw ⊢
-    first | exact hw | exact ⟨hw.1, hw.2.1⟩ | exact ⟨hw.1, hw.2⟩ | (trace_state; sorry)
+    first | exact hw | exact ⟨hw.1, hw.2.1⟩ | exact ⟨hw.1, hw.2⟩
   · filter_upwards [hF] with w hw
     simp [rubi04_01_12Rule045XPowerTimesPowerOfSinOfBinomialReductionNondegenerate, Defined, eval, assignmentWithIntegralValues, hk_m, hk_n, hk_p, e1, e1', Toolkit.toInt_neg_one, Toolkit.toInt_two, hq0, hq1, hb, hn, hp0] at hw ⊢
-    first | exact hw.2 | exact ⟨hw.2, hw.2⟩ | exact ⟨hw.2, hw.2, hw.2⟩ | (trace_state; sorry)
+    first | exact hw.2 | exact ⟨hw.2, hw.2⟩ | exact ⟨hw.2, hw.2, hw.2⟩
   · simp only [rubi04_01_12Rule045XPowerTimesPowerOfSinOfBinomialReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hD0 := hF.self_of_nhds
     simp [rubi04_01_12Rule045XPowerTimesPowerOfSinOfBinomialReductionNondegenerate, Defined, eval, hk_m, hk_n, hk_p, hq0] at hD0
     have hx : t ≠ 0 ∨ 0 ≤ j := by
       by_cases h : j < 0
-      · exact Or.inl (by first | exact hD0.2 h | exact hD0 h | (trace_state; sorry))
+      · exact Or.inl (by first | exact hD0.2 h | exact hD0 h)
       · exact Or.inr (by omega)
     have hΦ' : HasDerivAt (Φ "I1") (t ^ k * I.sin (env "a" + env "b" * t ^ j) ^ (q - 2)) t := by
       convert hΦ using 1
@@ -1869,16 +1869,16 @@ theorem rubi04_01_12Rule046XPowerTimesPowerOfCosOfBinomialReductionNondegenerate
     subst hi
     filter_upwards [hF] with w hw
     simp [rubi04_01_12Rule046XPowerTimesPowerOfCosOfBinomialReductionNondegenerate, Defined, eval, hk_m, hk_n, hk_p, e2, e2', hq0, hq2] at hw ⊢
-    first | exact hw | exact ⟨hw.1, hw.2.1⟩ | exact ⟨hw.1, hw.2⟩ | (trace_state; sorry)
+    first | exact hw | exact ⟨hw.1, hw.2.1⟩ | exact ⟨hw.1, hw.2⟩
   · filter_upwards [hF] with w hw
     simp [rubi04_01_12Rule046XPowerTimesPowerOfCosOfBinomialReductionNondegenerate, Defined, eval, assignmentWithIntegralValues, hk_m, hk_n, hk_p, e1, e1', Toolkit.toInt_neg_one, Toolkit.toInt_two, hq0, hq1, hb, hn, hp0] at hw ⊢
-    first | exact hw.2 | exact ⟨hw.2, hw.2⟩ | exact ⟨hw.2, hw.2, hw.2⟩ | (trace_state; sorry)
+    first | exact hw.2 | exact ⟨hw.2, hw.2⟩ | exact ⟨hw.2, hw.2, hw.2⟩
   · simp only [rubi04_01_12Rule046XPowerTimesPowerOfCosOfBinomialReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hD0 := hF.self_of_nhds
     simp [rubi04_01_12Rule046XPowerTimesPowerOfCosOfBinomialReductionNondegenerate, Defined, eval, hk_m, hk_n, hk_p, hq0] at hD0
     have hx : t ≠ 0 ∨ 0 ≤ j := by
       by_cases h : j < 0
-      · exact Or.inl (by first | exact hD0.2 h | exact hD0 h | (trace_state; sorry))
+      · exact Or.inl (by first | exact hD0.2 h | exact hD0 h)
       · exact Or.inr (by omega)
     have hΦ' : HasDerivAt (Φ "I1") (t ^ k * I.cos (env "a" + env "b" * t ^ j) ^ (q - 2)) t := by
       convert hΦ using 1

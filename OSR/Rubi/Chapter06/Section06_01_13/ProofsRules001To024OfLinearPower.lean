@@ -268,7 +268,7 @@ theorem rubi06_01_13Rule001SinhOfQuadraticExpansion_holds_real_integer_exponents
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi06_01_13Rule001SinhOfQuadraticExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi06_01_13Rule001SinhOfQuadraticExpansion, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
+    simp [rubi06_01_13Rule001SinhOfQuadraticExpansion, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> tauto
   · exact Eventually.of_forall fun w => by simp [rubi06_01_13Rule001SinhOfQuadraticExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1]
   · simp only [rubi06_01_13Rule001SinhOfQuadraticExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
@@ -279,7 +279,7 @@ theorem rubi06_01_13Rule001SinhOfQuadraticExpansion_holds_real_integer_exponents
         | exact (hΦ1.const_mul _).add (hΦ2.const_mul _)
         | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)) ?_
     simp only [Real.sinh_eq, Real.cosh_eq]
-    first | ring_nf | (trace_state; sorry)
+    ring_nf
 
 theorem rubi06_01_13Rule001SinhOfQuadraticExpansion_holds_complex_integer_exponents : rubi06_01_13Rule001SinhOfQuadraticExpansion.Holds .complex := by
   show ReductionHolds FieldInterpretation.complex "x" rubi06_01_13Rule001SinhOfQuadraticExpansion.conditions rubi06_01_13Rule001SinhOfQuadraticExpansion.body rubi06_01_13Rule001SinhOfQuadraticExpansion.result rubi06_01_13Rule001SinhOfQuadraticExpansion.integrals
@@ -289,7 +289,7 @@ theorem rubi06_01_13Rule001SinhOfQuadraticExpansion_holds_complex_integer_expone
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi06_01_13Rule001SinhOfQuadraticExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi06_01_13Rule001SinhOfQuadraticExpansion, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
+    simp [rubi06_01_13Rule001SinhOfQuadraticExpansion, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> tauto
   · exact Eventually.of_forall fun w => by simp [rubi06_01_13Rule001SinhOfQuadraticExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1]
   · simp only [rubi06_01_13Rule001SinhOfQuadraticExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
@@ -300,7 +300,7 @@ theorem rubi06_01_13Rule001SinhOfQuadraticExpansion_holds_complex_integer_expone
         | exact (hΦ1.const_mul _).add (hΦ2.const_mul _)
         | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)) ?_
     simp only [Complex.sinh, Complex.cosh]
-    first | ring_nf | (trace_state; sorry)
+    ring_nf
 
 theorem rubi06_01_13Rule002CoshOfQuadraticExpansion_holds_real_integer_exponents : rubi06_01_13Rule002CoshOfQuadraticExpansion.Holds .real := by
   show ReductionHolds FieldInterpretation.real "x" rubi06_01_13Rule002CoshOfQuadraticExpansion.conditions rubi06_01_13Rule002CoshOfQuadraticExpansion.body rubi06_01_13Rule002CoshOfQuadraticExpansion.result rubi06_01_13Rule002CoshOfQuadraticExpansion.integrals
@@ -310,7 +310,7 @@ theorem rubi06_01_13Rule002CoshOfQuadraticExpansion_holds_real_integer_exponents
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi06_01_13Rule002CoshOfQuadraticExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi06_01_13Rule002CoshOfQuadraticExpansion, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
+    simp [rubi06_01_13Rule002CoshOfQuadraticExpansion, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> tauto
   · exact Eventually.of_forall fun w => by simp [rubi06_01_13Rule002CoshOfQuadraticExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1]
   · simp only [rubi06_01_13Rule002CoshOfQuadraticExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
@@ -321,7 +321,7 @@ theorem rubi06_01_13Rule002CoshOfQuadraticExpansion_holds_real_integer_exponents
         | exact (hΦ1.const_mul _).add (hΦ2.const_mul _)
         | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)) ?_
     simp only [Real.sinh_eq, Real.cosh_eq]
-    first | ring_nf | (trace_state; sorry)
+    ring_nf
 
 theorem rubi06_01_13Rule002CoshOfQuadraticExpansion_holds_complex_integer_exponents : rubi06_01_13Rule002CoshOfQuadraticExpansion.Holds .complex := by
   show ReductionHolds FieldInterpretation.complex "x" rubi06_01_13Rule002CoshOfQuadraticExpansion.conditions rubi06_01_13Rule002CoshOfQuadraticExpansion.body rubi06_01_13Rule002CoshOfQuadraticExpansion.result rubi06_01_13Rule002CoshOfQuadraticExpansion.integrals
@@ -331,7 +331,7 @@ theorem rubi06_01_13Rule002CoshOfQuadraticExpansion_holds_complex_integer_expone
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi06_01_13Rule002CoshOfQuadraticExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi06_01_13Rule002CoshOfQuadraticExpansion, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
+    simp [rubi06_01_13Rule002CoshOfQuadraticExpansion, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> tauto
   · exact Eventually.of_forall fun w => by simp [rubi06_01_13Rule002CoshOfQuadraticExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1]
   · simp only [rubi06_01_13Rule002CoshOfQuadraticExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
@@ -342,7 +342,7 @@ theorem rubi06_01_13Rule002CoshOfQuadraticExpansion_holds_complex_integer_expone
         | exact (hΦ1.const_mul _).add (hΦ2.const_mul _)
         | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)) ?_
     simp only [Complex.sinh, Complex.cosh]
-    first | ring_nf | (trace_state; sorry)
+    ring_nf
 
 end
 

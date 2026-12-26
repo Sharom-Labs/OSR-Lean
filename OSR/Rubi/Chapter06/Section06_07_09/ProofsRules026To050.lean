@@ -346,9 +346,9 @@ theorem rubi06_07_09Rule045SinhTimesTanhRewriting_holds_real_integer_exponents :
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi06_07_09Rule045SinhTimesTanhRewriting, List.mem_cons, List.not_mem_nil, or_false] at hi
     (try rcases hi with hi) <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi06_07_09Rule045SinhTimesTanhRewriting, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> first | tauto | (apply ne_of_gt; positivity) | (trace_state; sorry)
+    simp [rubi06_07_09Rule045SinhTimesTanhRewriting, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> first | tauto | (apply ne_of_gt; positivity)
   · exact Eventually.of_forall fun w => by
-      simp [rubi06_07_09Rule045SinhTimesTanhRewriting, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1] <;> first | tauto | (apply ne_of_gt; positivity) | (trace_state; sorry)
+      simp [rubi06_07_09Rule045SinhTimesTanhRewriting, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1] <;> first | tauto | (apply ne_of_gt; positivity)
   · simp only [rubi06_07_09Rule045SinhTimesTanhRewriting, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     have hΦ1 := hΦ
     simp only [rubi06_07_09Rule045SinhTimesTanhRewriting, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1, List.map, List.mem_cons, List.not_mem_nil, or_false,
@@ -357,7 +357,7 @@ theorem rubi06_07_09Rule045SinhTimesTanhRewriting_holds_real_integer_exponents :
     convert hD using 1
     · funext v
       simp [rubi06_07_09Rule045SinhTimesTanhRewriting, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1]
-      all_goals first | ring1 | (trace_state; sorry)
+      all_goals ring1
     · simp [rubi06_07_09Rule045SinhTimesTanhRewriting, eval, FieldInterpretation.real, i2, im1] at hΦ1 ⊢
       all_goals first
       | ring1
@@ -376,7 +376,6 @@ theorem rubi06_07_09Rule045SinhTimesTanhRewriting_holds_real_integer_exponents :
            | linear_combination (mul_inv_cancel₀ hc)
            | linear_combination (mul_inv_cancel₀ hc.1)
            | linear_combination (mul_inv_cancel₀ hc.2))
-      | (trace_state; sorry)
 
 theorem rubi06_07_09Rule048CoshTimesTanhRewriting_holds_real_integer_exponents : rubi06_07_09Rule048CoshTimesTanhRewriting.Holds .real := by
   show ReductionHolds FieldInterpretation.real "x" rubi06_07_09Rule048CoshTimesTanhRewriting.conditions rubi06_07_09Rule048CoshTimesTanhRewriting.body rubi06_07_09Rule048CoshTimesTanhRewriting.result rubi06_07_09Rule048CoshTimesTanhRewriting.integrals
@@ -388,9 +387,9 @@ theorem rubi06_07_09Rule048CoshTimesTanhRewriting_holds_real_integer_exponents :
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi06_07_09Rule048CoshTimesTanhRewriting, List.mem_cons, List.not_mem_nil, or_false] at hi
     (try rcases hi with hi) <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi06_07_09Rule048CoshTimesTanhRewriting, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> first | tauto | (apply ne_of_gt; positivity) | (trace_state; sorry)
+    simp [rubi06_07_09Rule048CoshTimesTanhRewriting, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> first | tauto | (apply ne_of_gt; positivity)
   · exact Eventually.of_forall fun w => by
-      simp [rubi06_07_09Rule048CoshTimesTanhRewriting, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1] <;> first | tauto | (apply ne_of_gt; positivity) | (trace_state; sorry)
+      simp [rubi06_07_09Rule048CoshTimesTanhRewriting, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1] <;> first | tauto | (apply ne_of_gt; positivity)
   · simp only [rubi06_07_09Rule048CoshTimesTanhRewriting, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     have hΦ1 := hΦ
     simp only [rubi06_07_09Rule048CoshTimesTanhRewriting, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1, List.map, List.mem_cons, List.not_mem_nil, or_false,
@@ -399,7 +398,7 @@ theorem rubi06_07_09Rule048CoshTimesTanhRewriting_holds_real_integer_exponents :
     convert hD using 1
     · funext v
       simp [rubi06_07_09Rule048CoshTimesTanhRewriting, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1]
-      all_goals first | ring1 | (trace_state; sorry)
+      all_goals ring1
     · simp [rubi06_07_09Rule048CoshTimesTanhRewriting, eval, FieldInterpretation.real, i2, im1] at hΦ1 ⊢
       all_goals first
       | ring1
@@ -418,7 +417,6 @@ theorem rubi06_07_09Rule048CoshTimesTanhRewriting_holds_real_integer_exponents :
            | linear_combination (mul_inv_cancel₀ hc)
            | linear_combination (mul_inv_cancel₀ hc.1)
            | linear_combination (mul_inv_cancel₀ hc.2))
-      | (trace_state; sorry)
 
 end
 

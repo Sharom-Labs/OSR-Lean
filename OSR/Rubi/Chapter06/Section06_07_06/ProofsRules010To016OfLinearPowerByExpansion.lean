@@ -43,7 +43,7 @@ theorem rubi06_07_06Rule010LinearPowerTimesSechTimesTanhPowerExpansion_holds_rea
     have hkj : (kp : ℝ) = 2 * j := by linarith
     have hkj' : kp = 2 * j := by exact_mod_cast hkj
     have : (0 : ℝ) < kp := by
-      first | linarith | nlinarith | (have := h2; positivity) | (trace_state; sorry)
+      first | linarith | nlinarith | (have := h2; positivity)
     have : 0 < kp := by exact_mod_cast this
     omega
   have hq1 : ¬ kp - 2 < 0 := by omega
@@ -52,7 +52,7 @@ theorem rubi06_07_06Rule010LinearPowerTimesSechTimesTanhPowerExpansion_holds_rea
   · simp only [rubi06_07_06Rule010LinearPowerTimesSechTimesTanhPowerExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
     simp [rubi06_07_06Rule010LinearPowerTimesSechTimesTanhPowerExpansion, Defined, eval, FieldInterpretation.real, i2, im1, i3, hk_m, hk_p, p3, p4, p5, RealFunctions.sech, RealFunctions.csch, hch, hq1, hq2] at hw ⊢ <;>
-    first | tauto | (refine ⟨by tauto, by tauto, fun _ => ?_⟩; simp [RealFunctions.coth, Real.tanh_eq_sinh_div_cosh, hch]; tauto) | (trace_state; sorry)
+    first | tauto | (refine ⟨by tauto, by tauto, fun _ => ?_⟩; simp [RealFunctions.coth, Real.tanh_eq_sinh_div_cosh, hch]; tauto)
   · exact Eventually.of_forall fun w => by simp [rubi06_07_06Rule010LinearPowerTimesSechTimesTanhPowerExpansion, Defined, eval, assignmentWithIntegralValues]
   · simp only [rubi06_07_06Rule010LinearPowerTimesSechTimesTanhPowerExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
@@ -114,7 +114,7 @@ theorem rubi06_07_06Rule011LinearPowerTimesSechPowerTimesTanhPowerExpansion_hold
     have hkj : (kp : ℝ) = 2 * j := by linarith
     have hkj' : kp = 2 * j := by exact_mod_cast hkj
     have : (0 : ℝ) < kp := by
-      first | linarith | nlinarith | (have := h2; positivity) | (trace_state; sorry)
+      first | linarith | nlinarith | (have := h2; positivity)
     have : 0 < kp := by exact_mod_cast this
     omega
   have hq1 : ¬ kp - 2 < 0 := by omega
@@ -123,7 +123,7 @@ theorem rubi06_07_06Rule011LinearPowerTimesSechPowerTimesTanhPowerExpansion_hold
   · simp only [rubi06_07_06Rule011LinearPowerTimesSechPowerTimesTanhPowerExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
     simp [rubi06_07_06Rule011LinearPowerTimesSechPowerTimesTanhPowerExpansion, Defined, eval, FieldInterpretation.real, i2, im1, i3, hk_m, hk_n, n1, n2, n3, n4, n5, hk_p, p3, p4, p5, RealFunctions.sech, RealFunctions.csch, hch, hq1, hq2] at hw ⊢ <;>
-    first | tauto | (refine ⟨by tauto, by tauto, fun _ => ?_⟩; simp [RealFunctions.coth, Real.tanh_eq_sinh_div_cosh, hch]; tauto) | (trace_state; sorry)
+    first | tauto | (refine ⟨by tauto, by tauto, fun _ => ?_⟩; simp [RealFunctions.coth, Real.tanh_eq_sinh_div_cosh, hch]; tauto)
   · exact Eventually.of_forall fun w => by simp [rubi06_07_06Rule011LinearPowerTimesSechPowerTimesTanhPowerExpansion, Defined, eval, assignmentWithIntegralValues]
   · simp only [rubi06_07_06Rule011LinearPowerTimesSechPowerTimesTanhPowerExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
@@ -177,7 +177,7 @@ theorem rubi06_07_06Rule012LinearPowerTimesCschTimesCothPowerExpansion_holds_rea
     have hkj : (kp : ℝ) = 2 * j := by linarith
     have hkj' : kp = 2 * j := by exact_mod_cast hkj
     have : (0 : ℝ) < kp := by
-      first | linarith | nlinarith | (have := h2; positivity) | (trace_state; sorry)
+      first | linarith | nlinarith | (have := h2; positivity)
     have : 0 < kp := by exact_mod_cast this
     omega
   have hq1 : ¬ kp - 2 < 0 := by omega
@@ -186,7 +186,7 @@ theorem rubi06_07_06Rule012LinearPowerTimesCschTimesCothPowerExpansion_holds_rea
   · simp only [rubi06_07_06Rule012LinearPowerTimesCschTimesCothPowerExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
     simp [rubi06_07_06Rule012LinearPowerTimesCschTimesCothPowerExpansion, Defined, eval, FieldInterpretation.real, i2, im1, i3, hk_m, hk_p, p3, p4, p5, RealFunctions.sech, RealFunctions.csch, hch, hq1, hq2] at hw ⊢ <;>
-    first | tauto | (refine ⟨by tauto, by tauto, fun _ => ?_⟩; simp [RealFunctions.coth, Real.tanh_eq_sinh_div_cosh, hch]; tauto) | (trace_state; sorry)
+    first | tauto | (refine ⟨by tauto, by tauto, fun _ => ?_⟩; simp [RealFunctions.coth, Real.tanh_eq_sinh_div_cosh, hch]; tauto)
   · exact Eventually.of_forall fun w => by simp [rubi06_07_06Rule012LinearPowerTimesCschTimesCothPowerExpansion, Defined, eval, assignmentWithIntegralValues]
   · simp only [rubi06_07_06Rule012LinearPowerTimesCschTimesCothPowerExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
@@ -249,7 +249,7 @@ theorem rubi06_07_06Rule013LinearPowerTimesCschPowerTimesCothPowerExpansion_hold
     have hkj : (kp : ℝ) = 2 * j := by linarith
     have hkj' : kp = 2 * j := by exact_mod_cast hkj
     have : (0 : ℝ) < kp := by
-      first | linarith | nlinarith | (have := h2; positivity) | (trace_state; sorry)
+      first | linarith | nlinarith | (have := h2; positivity)
     have : 0 < kp := by exact_mod_cast this
     omega
   have hq1 : ¬ kp - 2 < 0 := by omega
@@ -258,7 +258,7 @@ theorem rubi06_07_06Rule013LinearPowerTimesCschPowerTimesCothPowerExpansion_hold
   · simp only [rubi06_07_06Rule013LinearPowerTimesCschPowerTimesCothPowerExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
     simp [rubi06_07_06Rule013LinearPowerTimesCschPowerTimesCothPowerExpansion, Defined, eval, FieldInterpretation.real, i2, im1, i3, hk_m, hk_n, n1, n2, n3, n4, n5, hk_p, p3, p4, p5, RealFunctions.sech, RealFunctions.csch, hch, hq1, hq2] at hw ⊢ <;>
-    first | tauto | (refine ⟨by tauto, by tauto, fun _ => ?_⟩; simp [RealFunctions.coth, Real.tanh_eq_sinh_div_cosh, hch]; tauto) | (trace_state; sorry)
+    first | tauto | (refine ⟨by tauto, by tauto, fun _ => ?_⟩; simp [RealFunctions.coth, Real.tanh_eq_sinh_div_cosh, hch]; tauto)
   · exact Eventually.of_forall fun w => by simp [rubi06_07_06Rule013LinearPowerTimesCschPowerTimesCothPowerExpansion, Defined, eval, assignmentWithIntegralValues]
   · simp only [rubi06_07_06Rule013LinearPowerTimesCschPowerTimesCothPowerExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ

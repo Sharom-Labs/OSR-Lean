@@ -75,7 +75,7 @@ theorem rubi06_01_12Rule021SinhOfBinomialOverXExpansion_holds_real_integer_expon
   · simp only [rubi06_01_12Rule021SinhOfBinomialOverXExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with rfl | rfl <;> filter_upwards [hF] with w hw <;>
       simp [rubi06_01_12Rule021SinhOfBinomialOverXExpansion, Defined, eval, FieldInterpretation.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_n] at hw ⊢ <;>
-      repeat' (first | assumption | linarith | (constructor; done) | constructor | tauto | (trace_state; sorry))
+      repeat' (first | assumption | linarith | (constructor; done) | constructor | tauto)
   · exact Eventually.of_forall fun w => by simp [rubi06_01_12Rule021SinhOfBinomialOverXExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_n]
   · simp only [rubi06_01_12Rule021SinhOfBinomialOverXExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨h1, h2⟩ := hΦ
@@ -99,7 +99,7 @@ theorem rubi06_01_12Rule022CoshOfBinomialOverXExpansion_holds_real_integer_expon
   · simp only [rubi06_01_12Rule022CoshOfBinomialOverXExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with rfl | rfl <;> filter_upwards [hF] with w hw <;>
       simp [rubi06_01_12Rule022CoshOfBinomialOverXExpansion, Defined, eval, FieldInterpretation.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_n] at hw ⊢ <;>
-      repeat' (first | assumption | linarith | (constructor; done) | constructor | tauto | (trace_state; sorry))
+      repeat' (first | assumption | linarith | (constructor; done) | constructor | tauto)
   · exact Eventually.of_forall fun w => by simp [rubi06_01_12Rule022CoshOfBinomialOverXExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_n]
   · simp only [rubi06_01_12Rule022CoshOfBinomialOverXExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨h1, h2⟩ := hΦ
@@ -131,7 +131,7 @@ theorem rubi06_01_12Rule001SinhOfBinomialExpansion_holds_real_integer_exponents 
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi06_01_12Rule001SinhOfBinomialExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi06_01_12Rule001SinhOfBinomialExpansion, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
+    simp [rubi06_01_12Rule001SinhOfBinomialExpansion, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> tauto
   · exact Eventually.of_forall fun w => by simp [rubi06_01_12Rule001SinhOfBinomialExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1]
   · simp only [rubi06_01_12Rule001SinhOfBinomialExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
@@ -142,7 +142,7 @@ theorem rubi06_01_12Rule001SinhOfBinomialExpansion_holds_real_integer_exponents 
         | exact (hΦ1.const_mul _).add (hΦ2.const_mul _)
         | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)) ?_
     simp only [Real.sinh_eq, Real.cosh_eq]
-    first | ring_nf | (trace_state; sorry)
+    ring_nf
 
 theorem rubi06_01_12Rule001SinhOfBinomialExpansion_holds_complex_integer_exponents : rubi06_01_12Rule001SinhOfBinomialExpansion.Holds .complex := by
   show ReductionHolds FieldInterpretation.complex "x" rubi06_01_12Rule001SinhOfBinomialExpansion.conditions rubi06_01_12Rule001SinhOfBinomialExpansion.body rubi06_01_12Rule001SinhOfBinomialExpansion.result rubi06_01_12Rule001SinhOfBinomialExpansion.integrals
@@ -152,7 +152,7 @@ theorem rubi06_01_12Rule001SinhOfBinomialExpansion_holds_complex_integer_exponen
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi06_01_12Rule001SinhOfBinomialExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi06_01_12Rule001SinhOfBinomialExpansion, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
+    simp [rubi06_01_12Rule001SinhOfBinomialExpansion, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> tauto
   · exact Eventually.of_forall fun w => by simp [rubi06_01_12Rule001SinhOfBinomialExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1]
   · simp only [rubi06_01_12Rule001SinhOfBinomialExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
@@ -163,7 +163,7 @@ theorem rubi06_01_12Rule001SinhOfBinomialExpansion_holds_complex_integer_exponen
         | exact (hΦ1.const_mul _).add (hΦ2.const_mul _)
         | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)) ?_
     simp only [Complex.sinh, Complex.cosh]
-    first | ring_nf | (trace_state; sorry)
+    ring_nf
 
 theorem rubi06_01_12Rule002CoshOfBinomialExpansion_holds_real_integer_exponents : rubi06_01_12Rule002CoshOfBinomialExpansion.Holds .real := by
   show ReductionHolds FieldInterpretation.real "x" rubi06_01_12Rule002CoshOfBinomialExpansion.conditions rubi06_01_12Rule002CoshOfBinomialExpansion.body rubi06_01_12Rule002CoshOfBinomialExpansion.result rubi06_01_12Rule002CoshOfBinomialExpansion.integrals
@@ -173,7 +173,7 @@ theorem rubi06_01_12Rule002CoshOfBinomialExpansion_holds_real_integer_exponents 
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi06_01_12Rule002CoshOfBinomialExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi06_01_12Rule002CoshOfBinomialExpansion, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
+    simp [rubi06_01_12Rule002CoshOfBinomialExpansion, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> tauto
   · exact Eventually.of_forall fun w => by simp [rubi06_01_12Rule002CoshOfBinomialExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1]
   · simp only [rubi06_01_12Rule002CoshOfBinomialExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
@@ -184,7 +184,7 @@ theorem rubi06_01_12Rule002CoshOfBinomialExpansion_holds_real_integer_exponents 
         | exact (hΦ1.const_mul _).add (hΦ2.const_mul _)
         | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)) ?_
     simp only [Real.sinh_eq, Real.cosh_eq]
-    first | ring_nf | (trace_state; sorry)
+    ring_nf
 
 theorem rubi06_01_12Rule002CoshOfBinomialExpansion_holds_complex_integer_exponents : rubi06_01_12Rule002CoshOfBinomialExpansion.Holds .complex := by
   show ReductionHolds FieldInterpretation.complex "x" rubi06_01_12Rule002CoshOfBinomialExpansion.conditions rubi06_01_12Rule002CoshOfBinomialExpansion.body rubi06_01_12Rule002CoshOfBinomialExpansion.result rubi06_01_12Rule002CoshOfBinomialExpansion.integrals
@@ -194,7 +194,7 @@ theorem rubi06_01_12Rule002CoshOfBinomialExpansion_holds_complex_integer_exponen
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi06_01_12Rule002CoshOfBinomialExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi06_01_12Rule002CoshOfBinomialExpansion, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
+    simp [rubi06_01_12Rule002CoshOfBinomialExpansion, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> tauto
   · exact Eventually.of_forall fun w => by simp [rubi06_01_12Rule002CoshOfBinomialExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1]
   · simp only [rubi06_01_12Rule002CoshOfBinomialExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
@@ -205,7 +205,7 @@ theorem rubi06_01_12Rule002CoshOfBinomialExpansion_holds_complex_integer_exponen
         | exact (hΦ1.const_mul _).add (hΦ2.const_mul _)
         | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)) ?_
     simp only [Complex.sinh, Complex.cosh]
-    first | ring_nf | (trace_state; sorry)
+    ring_nf
 
 theorem rubi06_01_12Rule009SinhOfBinomialExpansion_holds_real_integer_exponents : rubi06_01_12Rule009SinhOfBinomialExpansion.Holds .real := by
   show ReductionHolds FieldInterpretation.real "x" rubi06_01_12Rule009SinhOfBinomialExpansion.conditions rubi06_01_12Rule009SinhOfBinomialExpansion.body rubi06_01_12Rule009SinhOfBinomialExpansion.result rubi06_01_12Rule009SinhOfBinomialExpansion.integrals
@@ -215,7 +215,7 @@ theorem rubi06_01_12Rule009SinhOfBinomialExpansion_holds_real_integer_exponents 
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi06_01_12Rule009SinhOfBinomialExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi06_01_12Rule009SinhOfBinomialExpansion, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
+    simp [rubi06_01_12Rule009SinhOfBinomialExpansion, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> tauto
   · exact Eventually.of_forall fun w => by simp [rubi06_01_12Rule009SinhOfBinomialExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1]
   · simp only [rubi06_01_12Rule009SinhOfBinomialExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
@@ -226,7 +226,7 @@ theorem rubi06_01_12Rule009SinhOfBinomialExpansion_holds_real_integer_exponents 
         | exact (hΦ1.const_mul _).add (hΦ2.const_mul _)
         | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)) ?_
     simp only [Real.sinh_eq, Real.cosh_eq]
-    first | ring_nf | (trace_state; sorry)
+    ring_nf
 
 theorem rubi06_01_12Rule009SinhOfBinomialExpansion_holds_complex_integer_exponents : rubi06_01_12Rule009SinhOfBinomialExpansion.Holds .complex := by
   show ReductionHolds FieldInterpretation.complex "x" rubi06_01_12Rule009SinhOfBinomialExpansion.conditions rubi06_01_12Rule009SinhOfBinomialExpansion.body rubi06_01_12Rule009SinhOfBinomialExpansion.result rubi06_01_12Rule009SinhOfBinomialExpansion.integrals
@@ -236,7 +236,7 @@ theorem rubi06_01_12Rule009SinhOfBinomialExpansion_holds_complex_integer_exponen
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi06_01_12Rule009SinhOfBinomialExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi06_01_12Rule009SinhOfBinomialExpansion, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
+    simp [rubi06_01_12Rule009SinhOfBinomialExpansion, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> tauto
   · exact Eventually.of_forall fun w => by simp [rubi06_01_12Rule009SinhOfBinomialExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1]
   · simp only [rubi06_01_12Rule009SinhOfBinomialExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
@@ -247,7 +247,7 @@ theorem rubi06_01_12Rule009SinhOfBinomialExpansion_holds_complex_integer_exponen
         | exact (hΦ1.const_mul _).add (hΦ2.const_mul _)
         | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)) ?_
     simp only [Complex.sinh, Complex.cosh]
-    first | ring_nf | (trace_state; sorry)
+    ring_nf
 
 theorem rubi06_01_12Rule010CoshOfBinomialExpansion_holds_real_integer_exponents : rubi06_01_12Rule010CoshOfBinomialExpansion.Holds .real := by
   show ReductionHolds FieldInterpretation.real "x" rubi06_01_12Rule010CoshOfBinomialExpansion.conditions rubi06_01_12Rule010CoshOfBinomialExpansion.body rubi06_01_12Rule010CoshOfBinomialExpansion.result rubi06_01_12Rule010CoshOfBinomialExpansion.integrals
@@ -257,7 +257,7 @@ theorem rubi06_01_12Rule010CoshOfBinomialExpansion_holds_real_integer_exponents 
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi06_01_12Rule010CoshOfBinomialExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi06_01_12Rule010CoshOfBinomialExpansion, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
+    simp [rubi06_01_12Rule010CoshOfBinomialExpansion, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> tauto
   · exact Eventually.of_forall fun w => by simp [rubi06_01_12Rule010CoshOfBinomialExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1]
   · simp only [rubi06_01_12Rule010CoshOfBinomialExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
@@ -268,7 +268,7 @@ theorem rubi06_01_12Rule010CoshOfBinomialExpansion_holds_real_integer_exponents 
         | exact (hΦ1.const_mul _).add (hΦ2.const_mul _)
         | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)) ?_
     simp only [Real.sinh_eq, Real.cosh_eq]
-    first | ring_nf | (trace_state; sorry)
+    ring_nf
 
 theorem rubi06_01_12Rule010CoshOfBinomialExpansion_holds_complex_integer_exponents : rubi06_01_12Rule010CoshOfBinomialExpansion.Holds .complex := by
   show ReductionHolds FieldInterpretation.complex "x" rubi06_01_12Rule010CoshOfBinomialExpansion.conditions rubi06_01_12Rule010CoshOfBinomialExpansion.body rubi06_01_12Rule010CoshOfBinomialExpansion.result rubi06_01_12Rule010CoshOfBinomialExpansion.integrals
@@ -278,7 +278,7 @@ theorem rubi06_01_12Rule010CoshOfBinomialExpansion_holds_complex_integer_exponen
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi06_01_12Rule010CoshOfBinomialExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi06_01_12Rule010CoshOfBinomialExpansion, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
+    simp [rubi06_01_12Rule010CoshOfBinomialExpansion, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> tauto
   · exact Eventually.of_forall fun w => by simp [rubi06_01_12Rule010CoshOfBinomialExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1]
   · simp only [rubi06_01_12Rule010CoshOfBinomialExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
@@ -289,7 +289,7 @@ theorem rubi06_01_12Rule010CoshOfBinomialExpansion_holds_complex_integer_exponen
         | exact (hΦ1.const_mul _).add (hΦ2.const_mul _)
         | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)) ?_
     simp only [Complex.sinh, Complex.cosh]
-    first | ring_nf | (trace_state; sorry)
+    ring_nf
 
 end
 

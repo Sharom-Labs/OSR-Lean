@@ -826,10 +826,10 @@ theorem rubi01_01_01_03Version4_16Rule008LinearTimesTwoLinearPowersReductionNond
     subst hi
     filter_upwards [hF] with w hw
     simp [rubi01_01_01_03Version4_16Rule008LinearTimesTwoLinearPowersReductionNondegenerate, Defined, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hk_p, e_n1, e_p1] at hw ⊢ <;>
-    first | exact hw | tauto | (trace_state; sorry)
+    first | exact hw | tauto
   · filter_upwards [hF] with w hw
     simp [rubi01_01_01_03Version4_16Rule008LinearTimesTwoLinearPowersReductionNondegenerate, Defined, eval, assignmentWithIntegralValues, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hk_p, e_n1, e_p1, hN0, hN1] at hw ⊢ <;>
-    first | done | exact hw | exact ⟨fun h => hw.1 (by omega), fun h => hw.2 (by omega)⟩ | exact fun h => hw (by omega) | tauto | (trace_state; sorry)
+    first | done | exact hw | exact ⟨fun h => hw.1 (by omega), fun h => hw.2 (by omega)⟩ | exact fun h => hw (by omega) | tauto
   · simp only [rubi01_01_01_03Version4_16Rule008LinearTimesTwoLinearPowersReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hw := hF.self_of_nhds
     simp [rubi01_01_01_03Version4_16Rule008LinearTimesTwoLinearPowersReductionNondegenerate, Defined, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hk_p, e_n1, e_p1] at hw
@@ -867,7 +867,7 @@ theorem rubi01_01_01_03Version4_16Rule008LinearTimesTwoLinearPowersReductionNond
     simp [rubi01_01_01_03Version4_16Rule008LinearTimesTwoLinearPowersReductionNondegenerate, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hk_p, e_n1, e_p1]
     simp only [h_n, h_p] at *
     push_cast
-    first | (field_simp; ring) | (trace_state; sorry)
+    first | (field_simp; ring)
 
 theorem rubi01_01_01_03Version4_16Rule008LinearTimesTwoLinearPowersReductionNondegenerate_holds_real_integer_exponents : rubi01_01_01_03Version4_16Rule008LinearTimesTwoLinearPowersReductionNondegenerate.Holds .real := rubi01_01_01_03Version4_16Rule008LinearTimesTwoLinearPowersReductionNondegenerate_holds_of_laws_integer_exponents FieldInterpretation.real
 

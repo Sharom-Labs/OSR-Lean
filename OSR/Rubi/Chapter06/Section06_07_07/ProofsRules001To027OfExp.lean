@@ -150,12 +150,11 @@ theorem rubi06_07_07Rule026ExpTimesPowerOfLinearInCoshRewriting_holds_real_integ
            rcases h0 with h0 | h0
            · exact h0
            · exact absurd h0 (Real.cosh_pos _).ne')]; ring)
-      | (trace_state; sorry)
   · filter_upwards [hF] with w hw
     simp [rubi06_07_07Rule026ExpTimesPowerOfLinearInCoshRewriting, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1, hk_n, n2] at hw ⊢
     intro hk hg
     rw [hfac, hg] at hw
-    first | exact hw.2 (by omega) (by ring) | (simp at hw; omega) | (trace_state; sorry)
+    first | exact hw.2 (by omega) (by ring) | (simp at hw; omega)
   · simp only [rubi06_07_07Rule026ExpTimesPowerOfLinearInCoshRewriting, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have ht := hF.self_of_nhds
     rcases hq : intValue? (env "c" * (env "a" + env "b" * t)) with _ | q <;>
@@ -221,12 +220,11 @@ theorem rubi06_07_07Rule026ExpTimesPowerOfLinearInCoshRewriting_holds_complex_in
            rcases h0 with h0 | h0
            · exact h0
            · exact absurd h0 (Complex.cosh_pos _).ne')]; ring)
-      | (trace_state; sorry)
   · filter_upwards [hF] with w hw
     simp [rubi06_07_07Rule026ExpTimesPowerOfLinearInCoshRewriting, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1, hk_n, n2] at hw ⊢
     intro hk hg
     rw [hfac, hg] at hw
-    first | exact hw.2 (by omega) (by ring) | (simp at hw; omega) | (trace_state; sorry)
+    first | exact hw.2 (by omega) (by ring) | (simp at hw; omega)
   · simp only [rubi06_07_07Rule026ExpTimesPowerOfLinearInCoshRewriting, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have ht := hF.self_of_nhds
     rcases hq : intValue? (env "c" * (env "a" + env "b" * t)) with _ | q <;>
@@ -292,12 +290,11 @@ theorem rubi06_07_07Rule027ExpTimesPowerOfLinearInCoshRewriting_holds_real_integ
            rcases h0 with h0 | h0
            · exact h0
            · exact absurd h0 (Real.cosh_pos _).ne')]; ring)
-      | (trace_state; sorry)
   · filter_upwards [hF] with w hw
     simp [rubi06_07_07Rule027ExpTimesPowerOfLinearInCoshRewriting, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1, hk_n, n2] at hw ⊢
     intro hk hg
     rw [hfac, hg] at hw
-    first | exact hw.2 (by omega) (by ring) | (simp at hw; omega) | (trace_state; sorry)
+    first | exact hw.2 (by omega) (by ring) | (simp at hw; omega)
   · simp only [rubi06_07_07Rule027ExpTimesPowerOfLinearInCoshRewriting, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have ht := hF.self_of_nhds
     rcases hq : intValue? (env "c" * (env "a" + env "b" * t)) with _ | q <;>
@@ -363,12 +360,11 @@ theorem rubi06_07_07Rule027ExpTimesPowerOfLinearInCoshRewriting_holds_complex_in
            rcases h0 with h0 | h0
            · exact h0
            · exact absurd h0 (Complex.cosh_pos _).ne')]; ring)
-      | (trace_state; sorry)
   · filter_upwards [hF] with w hw
     simp [rubi06_07_07Rule027ExpTimesPowerOfLinearInCoshRewriting, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1, hk_n, n2] at hw ⊢
     intro hk hg
     rw [hfac, hg] at hw
-    first | exact hw.2 (by omega) (by ring) | (simp at hw; omega) | (trace_state; sorry)
+    first | exact hw.2 (by omega) (by ring) | (simp at hw; omega)
   · simp only [rubi06_07_07Rule027ExpTimesPowerOfLinearInCoshRewriting, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have ht := hF.self_of_nhds
     rcases hq : intValue? (env "c" * (env "a" + env "b" * t)) with _ | q <;>
@@ -415,7 +411,7 @@ theorem rubi06_07_07Rule001ExpTimesSinhClosedForm_holds_real_integer_exponents :
   refine ⟨?_, ?_⟩
   · filter_upwards [hF] with w hw
     simp [rubi06_07_07Rule001ExpTimesSinhClosedForm, Defined, eval, FieldInterpretation.real, i2, im1, hlin, hk0] at hw ⊢
-    first | tauto | (simp_all; done) | (trace_state; sorry)
+    first | tauto | (simp_all; done)
   · simp [rubi06_07_07Rule001ExpTimesSinhClosedForm, eval, FieldInterpretation.real, i2, im1, hlin, hk0, hbc, hbc2]
     have hu : HasDerivAt (fun v : ℝ => env "d" + env "e" * v) (env "e") t := by
       simpa using ((hasDerivAt_id t).const_mul (env "e")).const_add (env "d")
@@ -450,7 +446,7 @@ theorem rubi06_07_07Rule002ExpTimesCoshClosedForm_holds_real_integer_exponents :
   refine ⟨?_, ?_⟩
   · filter_upwards [hF] with w hw
     simp [rubi06_07_07Rule002ExpTimesCoshClosedForm, Defined, eval, FieldInterpretation.real, i2, im1, hlin, hk0] at hw ⊢
-    first | tauto | (simp_all; done) | (trace_state; sorry)
+    first | tauto | (simp_all; done)
   · simp [rubi06_07_07Rule002ExpTimesCoshClosedForm, eval, FieldInterpretation.real, i2, im1, hlin, hk0, hbc, hbc2]
     have hu : HasDerivAt (fun v : ℝ => env "d" + env "e" * v) (env "e") t := by
       simpa using ((hasDerivAt_id t).const_mul (env "e")).const_add (env "d")

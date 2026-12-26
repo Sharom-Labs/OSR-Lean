@@ -71,7 +71,7 @@ theorem rubi01_01_03_07Rule011LinearOverCubicBinomialRewritingNondegenerate_hold
   have hBody : ∀ w, Defined I (Function.update env "x" w) rubi01_01_03_07Rule011LinearOverCubicBinomialRewritingNondegenerate.body → (env "a" + env "b" * w ^ 3) ≠ 0 := by
     intro w h
     simp [rubi01_01_03_07Rule011LinearOverCubicBinomialRewritingNondegenerate, Defined, eval, h3, Toolkit.toInt_neg_one] at h
-    first | exact h | exact h.2 | (trace_state; sorry)
+    first | exact h | exact h.2
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi01_01_03_07Rule011LinearOverCubicBinomialRewritingNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
     subst hi

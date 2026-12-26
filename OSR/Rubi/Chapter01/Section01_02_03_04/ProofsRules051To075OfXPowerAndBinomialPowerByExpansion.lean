@@ -200,7 +200,7 @@ theorem rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionNonde
   have hBody : ∀ w, Defined I (Function.update env "x" w) rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionNondegenerate.body → (env "f" * w) ≠ 0 ∧ (env "d" + env "e" * w ^ j) ≠ 0 := by
     intro w h
     simp [rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionNondegenerate, Defined, eval, hk_m, hk_p, hk_n, e2, hsq, hj0, hj2, hq0, Toolkit.toInt_neg_one] at h
-    first | exact ⟨mul_ne_zero (h.1.1 hk0).1 (h.1.1 hk0).2, h.2⟩ | exact ⟨mul_ne_zero (h.1 hk0).1 (h.1 hk0).2, h.2⟩ | (trace_state; sorry)
+    first | exact ⟨mul_ne_zero (h.1.1 hk0).1 (h.1.1 hk0).2, h.2⟩ | exact ⟨mul_ne_zero (h.1 hk0).1 (h.1 hk0).2, h.2⟩
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi01_02_03_04Rule068XPowerTimesBinomialPowerOverBinomialExpansionNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
@@ -288,7 +288,7 @@ theorem rubi01_02_03_04Rule065XPowerTimesTrinomialPowerOverBinomialExpansionNond
   have hBody : ∀ w, Defined I (Function.update env "x" w) rubi01_02_03_04Rule065XPowerTimesTrinomialPowerOverBinomialExpansionNondegenerate.body → (env "f" * w) ≠ 0 ∧ (env "d" + env "e" * w ^ j) ≠ 0 := by
     intro w h
     simp [rubi01_02_03_04Rule065XPowerTimesTrinomialPowerOverBinomialExpansionNondegenerate, Defined, eval, hk_m, hk_p, hk_n, e2, hsq, hj0, hj2, hq0, Toolkit.toInt_neg_one] at h
-    first | exact ⟨mul_ne_zero (h.1.1 hk0).1 (h.1.1 hk0).2, h.2⟩ | exact ⟨mul_ne_zero (h.1 hk0).1 (h.1 hk0).2, h.2⟩ | (trace_state; sorry)
+    first | exact ⟨mul_ne_zero (h.1.1 hk0).1 (h.1.1 hk0).2, h.2⟩ | exact ⟨mul_ne_zero (h.1 hk0).1 (h.1 hk0).2, h.2⟩
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi01_02_03_04Rule065XPowerTimesTrinomialPowerOverBinomialExpansionNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>

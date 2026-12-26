@@ -120,7 +120,7 @@ theorem rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopyNondegenera
     subst hi
     filter_upwards [hF] with w hw
     simp [rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopyNondegenerate, Defined, eval, hkm, Toolkit.toInt_neg_one] at hw ⊢
-    first | tauto | (trace_state; sorry)
+    tauto
   · filter_upwards [hF] with w hw
     simp [rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopyNondegenerate, Defined, eval, assignmentWithIntegralValues, hkm, e2, Toolkit.toInt_neg_one] at hw ⊢
     have hW' := hW
@@ -130,7 +130,7 @@ theorem rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopyNondegenera
     have hU : env "a" + env "b" * eval I (Function.update env "x" t) (.pow (.pow (.var "F") (.app2 .mul (.var "g") (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "n")) ≠ 0 := by
       have h := hF.self_of_nhds
       simp [rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopyNondegenerate, Defined, eval, hkm, Toolkit.toInt_neg_one] at h ⊢
-      first | exact h.2 | tauto | (trace_state; sorry)
+      first | exact h.2 | tauto
     have hEF : eval I (Function.update env "x" t) rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopyNondegenerate.body = (env "c" + env "d" * t) ^ j * (env "a" + env "b" * eval I (Function.update env "x" t) (.pow (.pow (.var "F") (.app2 .mul (.var "g") (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "n")))⁻¹ := by
       simp [rubi02_01Rule010LinearPowerOverBinomialInExpReductionListCopyNondegenerate, eval, hkm, Toolkit.toInt_neg_one]
     have hΦ' : HasDerivAt (Φ "I1") ((env "c" + env "d" * t) ^ j * eval I (Function.update env "x" t) (.pow (.pow (.var "F") (.app2 .mul (.var "g") (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "n")) * (env "a" + env "b" * eval I (Function.update env "x" t) (.pow (.pow (.var "F") (.app2 .mul (.var "g") (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "n")))⁻¹) t := by
@@ -192,7 +192,7 @@ theorem rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansionNondegenera
   · simp only [rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansionNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
       simp [rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansionNondegenerate, Defined, eval, hkm, hkp, e2] at hw ⊢ <;>
-      first | exact ⟨hw.1, hw.2.1, fun _ => hw.2.2 hq⟩ | exact ⟨⟨hw.1, hw.2.1⟩, hw.2.1, hw.2.2⟩ | (trace_state; sorry)
+      first | exact ⟨hw.1, hw.2.1, fun _ => hw.2.2 hq⟩ | exact ⟨⟨hw.1, hw.2.1⟩, hw.2.1, hw.2.2⟩
   · filter_upwards [hF] with w hw
     simp [rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansionNondegenerate, Defined, eval, assignmentWithIntegralValues, hkm, hkp, e2, Toolkit.toInt_neg_one] at hw ⊢
     exact ha
@@ -200,7 +200,7 @@ theorem rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansionNondegenera
     have hU : (env "a" + env "b" * eval I (Function.update env "x" t) (.pow (.pow (.var "F") (.app2 .mul (.var "g") (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "n"))) ≠ 0 := by
       have h := hF.self_of_nhds
       simp [rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansionNondegenerate, Defined, eval, hkm, hkp] at h ⊢
-      first | exact h.2 hq | tauto | (trace_state; sorry)
+      first | exact h.2 hq | tauto
     have hEF : eval I (Function.update env "x" t) rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansionNondegenerate.body = (env "c" + env "d" * t) ^ j * (env "a" + env "b" * eval I (Function.update env "x" t) (.pow (.pow (.var "F") (.app2 .mul (.var "g") (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "n"))) ^ q := by
       simp [rubi02_01Rule012LinearPowerTimesPowerOfBinomialInExpExpansionNondegenerate, eval, hkm, hkp]
     have hΦ1 : HasDerivAt (Φ "I1") ((env "c" + env "d" * t) ^ j * (env "a" + env "b" * eval I (Function.update env "x" t) (.pow (.pow (.var "F") (.app2 .mul (.var "g") (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.var "n"))) ^ (q + 1)) t := by

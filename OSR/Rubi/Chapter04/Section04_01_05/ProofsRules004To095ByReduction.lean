@@ -2505,9 +2505,9 @@ theorem rubi04_01_05Rule027SinOverLinearInCosAndSinReduction_holds_real_integer_
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi04_01_05Rule027SinOverLinearInCosAndSinReduction, List.mem_cons, List.not_mem_nil, or_false] at hi
     (try rcases hi with hi) <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi04_01_05Rule027SinOverLinearInCosAndSinReduction, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> first | tauto | (apply ne_of_gt; positivity) | (trace_state; sorry)
+    simp [rubi04_01_05Rule027SinOverLinearInCosAndSinReduction, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> first | tauto | (apply ne_of_gt; positivity)
   · exact Eventually.of_forall fun w => by
-      simp [rubi04_01_05Rule027SinOverLinearInCosAndSinReduction, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1] <;> first | tauto | (apply ne_of_gt; positivity) | (trace_state; sorry)
+      simp [rubi04_01_05Rule027SinOverLinearInCosAndSinReduction, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1] <;> first | tauto | (apply ne_of_gt; positivity)
   · simp only [rubi04_01_05Rule027SinOverLinearInCosAndSinReduction, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     have hΦ1 := hΦ
     simp only [rubi04_01_05Rule027SinOverLinearInCosAndSinReduction, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1, List.map, List.mem_cons, List.not_mem_nil, or_false,
@@ -2516,7 +2516,7 @@ theorem rubi04_01_05Rule027SinOverLinearInCosAndSinReduction_holds_real_integer_
     convert hD using 1
     · funext v
       simp [rubi04_01_05Rule027SinOverLinearInCosAndSinReduction, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1]
-      all_goals first | ring1 | (trace_state; sorry)
+      all_goals ring1
     · simp [rubi04_01_05Rule027SinOverLinearInCosAndSinReduction, eval, FieldInterpretation.real, i2, im1] at hΦ1 ⊢
       all_goals first
       | ring1
@@ -2535,7 +2535,6 @@ theorem rubi04_01_05Rule027SinOverLinearInCosAndSinReduction_holds_real_integer_
            | linear_combination (mul_inv_cancel₀ hc)
            | linear_combination (mul_inv_cancel₀ hc.1)
            | linear_combination (mul_inv_cancel₀ hc.2))
-      | (trace_state; sorry)
 
 theorem rubi04_01_05Rule027SinOverLinearInCosAndSinReduction_holds_complex_integer_exponents : rubi04_01_05Rule027SinOverLinearInCosAndSinReduction.Holds .complex := by
   show ReductionHolds FieldInterpretation.complex "x" rubi04_01_05Rule027SinOverLinearInCosAndSinReduction.conditions rubi04_01_05Rule027SinOverLinearInCosAndSinReduction.body rubi04_01_05Rule027SinOverLinearInCosAndSinReduction.result rubi04_01_05Rule027SinOverLinearInCosAndSinReduction.integrals
@@ -2547,9 +2546,9 @@ theorem rubi04_01_05Rule027SinOverLinearInCosAndSinReduction_holds_complex_integ
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi04_01_05Rule027SinOverLinearInCosAndSinReduction, List.mem_cons, List.not_mem_nil, or_false] at hi
     (try rcases hi with hi) <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi04_01_05Rule027SinOverLinearInCosAndSinReduction, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> first | tauto | (apply ne_of_gt; positivity) | (trace_state; sorry)
+    simp [rubi04_01_05Rule027SinOverLinearInCosAndSinReduction, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> first | tauto | (apply ne_of_gt; positivity)
   · exact Eventually.of_forall fun w => by
-      simp [rubi04_01_05Rule027SinOverLinearInCosAndSinReduction, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1] <;> first | tauto | (apply ne_of_gt; positivity) | (trace_state; sorry)
+      simp [rubi04_01_05Rule027SinOverLinearInCosAndSinReduction, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1] <;> first | tauto | (apply ne_of_gt; positivity)
   · simp only [rubi04_01_05Rule027SinOverLinearInCosAndSinReduction, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     have hΦ1 := hΦ
     simp only [rubi04_01_05Rule027SinOverLinearInCosAndSinReduction, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1, List.map, List.mem_cons, List.not_mem_nil, or_false,
@@ -2558,7 +2557,7 @@ theorem rubi04_01_05Rule027SinOverLinearInCosAndSinReduction_holds_complex_integ
     convert hD using 1
     · funext v
       simp [rubi04_01_05Rule027SinOverLinearInCosAndSinReduction, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1]
-      all_goals first | ring1 | (trace_state; sorry)
+      all_goals ring1
     · simp [rubi04_01_05Rule027SinOverLinearInCosAndSinReduction, eval, FieldInterpretation.complex, i2, im1] at hΦ1 ⊢
       all_goals first
       | ring1
@@ -2577,7 +2576,6 @@ theorem rubi04_01_05Rule027SinOverLinearInCosAndSinReduction_holds_complex_integ
            | linear_combination (mul_inv_cancel₀ hc)
            | linear_combination (mul_inv_cancel₀ hc.1)
            | linear_combination (mul_inv_cancel₀ hc.2))
-      | (trace_state; sorry)
 
 theorem rubi04_01_05Rule028CosOverLinearInCosAndSinReduction_holds_real_integer_exponents : rubi04_01_05Rule028CosOverLinearInCosAndSinReduction.Holds .real := by
   show ReductionHolds FieldInterpretation.real "x" rubi04_01_05Rule028CosOverLinearInCosAndSinReduction.conditions rubi04_01_05Rule028CosOverLinearInCosAndSinReduction.body rubi04_01_05Rule028CosOverLinearInCosAndSinReduction.result rubi04_01_05Rule028CosOverLinearInCosAndSinReduction.integrals
@@ -2589,9 +2587,9 @@ theorem rubi04_01_05Rule028CosOverLinearInCosAndSinReduction_holds_real_integer_
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi04_01_05Rule028CosOverLinearInCosAndSinReduction, List.mem_cons, List.not_mem_nil, or_false] at hi
     (try rcases hi with hi) <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi04_01_05Rule028CosOverLinearInCosAndSinReduction, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> first | tauto | (apply ne_of_gt; positivity) | (trace_state; sorry)
+    simp [rubi04_01_05Rule028CosOverLinearInCosAndSinReduction, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> first | tauto | (apply ne_of_gt; positivity)
   · exact Eventually.of_forall fun w => by
-      simp [rubi04_01_05Rule028CosOverLinearInCosAndSinReduction, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1] <;> first | tauto | (apply ne_of_gt; positivity) | (trace_state; sorry)
+      simp [rubi04_01_05Rule028CosOverLinearInCosAndSinReduction, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1] <;> first | tauto | (apply ne_of_gt; positivity)
   · simp only [rubi04_01_05Rule028CosOverLinearInCosAndSinReduction, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     have hΦ1 := hΦ
     simp only [rubi04_01_05Rule028CosOverLinearInCosAndSinReduction, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1, List.map, List.mem_cons, List.not_mem_nil, or_false,
@@ -2600,7 +2598,7 @@ theorem rubi04_01_05Rule028CosOverLinearInCosAndSinReduction_holds_real_integer_
     convert hD using 1
     · funext v
       simp [rubi04_01_05Rule028CosOverLinearInCosAndSinReduction, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1]
-      all_goals first | ring1 | (trace_state; sorry)
+      all_goals ring1
     · simp [rubi04_01_05Rule028CosOverLinearInCosAndSinReduction, eval, FieldInterpretation.real, i2, im1] at hΦ1 ⊢
       all_goals first
       | ring1
@@ -2619,7 +2617,6 @@ theorem rubi04_01_05Rule028CosOverLinearInCosAndSinReduction_holds_real_integer_
            | linear_combination (mul_inv_cancel₀ hc)
            | linear_combination (mul_inv_cancel₀ hc.1)
            | linear_combination (mul_inv_cancel₀ hc.2))
-      | (trace_state; sorry)
 
 theorem rubi04_01_05Rule028CosOverLinearInCosAndSinReduction_holds_complex_integer_exponents : rubi04_01_05Rule028CosOverLinearInCosAndSinReduction.Holds .complex := by
   show ReductionHolds FieldInterpretation.complex "x" rubi04_01_05Rule028CosOverLinearInCosAndSinReduction.conditions rubi04_01_05Rule028CosOverLinearInCosAndSinReduction.body rubi04_01_05Rule028CosOverLinearInCosAndSinReduction.result rubi04_01_05Rule028CosOverLinearInCosAndSinReduction.integrals
@@ -2631,9 +2628,9 @@ theorem rubi04_01_05Rule028CosOverLinearInCosAndSinReduction_holds_complex_integ
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi04_01_05Rule028CosOverLinearInCosAndSinReduction, List.mem_cons, List.not_mem_nil, or_false] at hi
     (try rcases hi with hi) <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi04_01_05Rule028CosOverLinearInCosAndSinReduction, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> first | tauto | (apply ne_of_gt; positivity) | (trace_state; sorry)
+    simp [rubi04_01_05Rule028CosOverLinearInCosAndSinReduction, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> first | tauto | (apply ne_of_gt; positivity)
   · exact Eventually.of_forall fun w => by
-      simp [rubi04_01_05Rule028CosOverLinearInCosAndSinReduction, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1] <;> first | tauto | (apply ne_of_gt; positivity) | (trace_state; sorry)
+      simp [rubi04_01_05Rule028CosOverLinearInCosAndSinReduction, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1] <;> first | tauto | (apply ne_of_gt; positivity)
   · simp only [rubi04_01_05Rule028CosOverLinearInCosAndSinReduction, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     have hΦ1 := hΦ
     simp only [rubi04_01_05Rule028CosOverLinearInCosAndSinReduction, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1, List.map, List.mem_cons, List.not_mem_nil, or_false,
@@ -2642,7 +2639,7 @@ theorem rubi04_01_05Rule028CosOverLinearInCosAndSinReduction_holds_complex_integ
     convert hD using 1
     · funext v
       simp [rubi04_01_05Rule028CosOverLinearInCosAndSinReduction, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1]
-      all_goals first | ring1 | (trace_state; sorry)
+      all_goals ring1
     · simp [rubi04_01_05Rule028CosOverLinearInCosAndSinReduction, eval, FieldInterpretation.complex, i2, im1] at hΦ1 ⊢
       all_goals first
       | ring1
@@ -2661,7 +2658,6 @@ theorem rubi04_01_05Rule028CosOverLinearInCosAndSinReduction_holds_complex_integ
            | linear_combination (mul_inv_cancel₀ hc)
            | linear_combination (mul_inv_cancel₀ hc.1)
            | linear_combination (mul_inv_cancel₀ hc.2))
-      | (trace_state; sorry)
 
 end
 

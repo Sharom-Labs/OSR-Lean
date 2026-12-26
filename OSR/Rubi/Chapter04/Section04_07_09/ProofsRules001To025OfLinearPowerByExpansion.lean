@@ -242,7 +242,7 @@ theorem rubi04_07_09Rule017LinearPowerTimesSecPowerOverLinearInSinExpansion_hold
   have hD0 : env "a" + env "b" * Real.sin (env "c" + env "d" * t) ≠ 0 := by
     have h := hF.self_of_nhds
     simp [rubi04_07_09Rule017LinearPowerTimesSecPowerOverLinearInSinExpansion, Defined, eval, FieldInterpretation.real, i2, im1, hk_m, hk_n] at h
-    first | tauto | (trace_state; sorry)
+    tauto
   have ha : env "a" ≠ 0 := by
     intro h0; apply hD0; rw [h0] at hab ⊢; have : env "b" = 0 := by nlinarith
     rw [this]; ring
@@ -253,10 +253,10 @@ theorem rubi04_07_09Rule017LinearPowerTimesSecPowerOverLinearInSinExpansion_hold
   · simp only [rubi04_07_09Rule017LinearPowerTimesSecPowerOverLinearInSinExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
     simp [rubi04_07_09Rule017LinearPowerTimesSecPowerOverLinearInSinExpansion, Defined, eval, FieldInterpretation.real, i2, im1, hk_m, hk_n, n1, n2, n3, n4, n5, RealFunctions.sec, RealFunctions.csc, Real.tan_eq_sin_div_cos, Real.cot_eq_cos_div_sin] at hw ⊢ <;>
-    first | tauto | (refine ⟨?_, fun h => absurd h (by omega)⟩; tauto) | (simp only [(Real.cosh_pos _).ne', not_false_eq_true, implies_true, and_true, true_and] at hw ⊢; tauto) | (trace_state; sorry)
+    first | tauto | (refine ⟨?_, fun h => absurd h (by omega)⟩; tauto) | (simp only [(Real.cosh_pos _).ne', not_false_eq_true, implies_true, and_true, true_and] at hw ⊢; tauto)
   · filter_upwards [hF] with w hw
     simp [rubi04_07_09Rule017LinearPowerTimesSecPowerOverLinearInSinExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1, hk_m, hk_n, n1, n2, n3, n4, n5, RealFunctions.sec, RealFunctions.csc, Real.tan_eq_sin_div_cos, Real.cot_eq_cos_div_sin] at hw ⊢
-    first | tauto | (trace_state; sorry)
+    tauto
   · simp only [rubi04_07_09Rule017LinearPowerTimesSecPowerOverLinearInSinExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     have ht := hF.self_of_nhds
@@ -268,7 +268,7 @@ theorem rubi04_07_09Rule017LinearPowerTimesSecPowerOverLinearInSinExpansion_hold
         | exact (hΦ1.const_mul _).add (hΦ2.const_mul _)
         | exact ((hΦ1.const_mul _).neg).add ((hΦ2.const_mul _).neg)) ?_
     have hrel := Real.sin_sq_add_cos_sq (env "c" + env "d" * t)
-    have hB : Real.cos (env "c" + env "d" * t) ≠ 0 := by first | assumption | tauto | (intro h; simp_all) | (trace_state; sorry)
+    have hB : Real.cos (env "c" + env "d" * t) ≠ 0 := by first | assumption | tauto | (intro h; simp_all)
     simp only [zpow_add₀ hB, zpow_sub₀ hB, zpow_neg, zpow_ofNat, zpow_one] at ht ⊢
     generalize Real.cos (env "c" + env "d" * t) ^ kn = P at *
     generalize (env "e" + env "f" * t) ^ km = M at *
@@ -299,7 +299,7 @@ theorem rubi04_07_09Rule018LinearPowerTimesCscPowerOverLinearInCosExpansion_hold
   have hD0 : env "a" + env "b" * Real.cos (env "c" + env "d" * t) ≠ 0 := by
     have h := hF.self_of_nhds
     simp [rubi04_07_09Rule018LinearPowerTimesCscPowerOverLinearInCosExpansion, Defined, eval, FieldInterpretation.real, i2, im1, hk_m, hk_n] at h
-    first | tauto | (trace_state; sorry)
+    tauto
   have ha : env "a" ≠ 0 := by
     intro h0; apply hD0; rw [h0] at hab ⊢; have : env "b" = 0 := by nlinarith
     rw [this]; ring
@@ -310,10 +310,10 @@ theorem rubi04_07_09Rule018LinearPowerTimesCscPowerOverLinearInCosExpansion_hold
   · simp only [rubi04_07_09Rule018LinearPowerTimesCscPowerOverLinearInCosExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
     simp [rubi04_07_09Rule018LinearPowerTimesCscPowerOverLinearInCosExpansion, Defined, eval, FieldInterpretation.real, i2, im1, hk_m, hk_n, n1, n2, n3, n4, n5, RealFunctions.sec, RealFunctions.csc, Real.tan_eq_sin_div_cos, Real.cot_eq_cos_div_sin] at hw ⊢ <;>
-    first | tauto | (refine ⟨?_, fun h => absurd h (by omega)⟩; tauto) | (simp only [(Real.cosh_pos _).ne', not_false_eq_true, implies_true, and_true, true_and] at hw ⊢; tauto) | (trace_state; sorry)
+    first | tauto | (refine ⟨?_, fun h => absurd h (by omega)⟩; tauto) | (simp only [(Real.cosh_pos _).ne', not_false_eq_true, implies_true, and_true, true_and] at hw ⊢; tauto)
   · filter_upwards [hF] with w hw
     simp [rubi04_07_09Rule018LinearPowerTimesCscPowerOverLinearInCosExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1, hk_m, hk_n, n1, n2, n3, n4, n5, RealFunctions.sec, RealFunctions.csc, Real.tan_eq_sin_div_cos, Real.cot_eq_cos_div_sin] at hw ⊢
-    first | tauto | (trace_state; sorry)
+    tauto
   · simp only [rubi04_07_09Rule018LinearPowerTimesCscPowerOverLinearInCosExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     have ht := hF.self_of_nhds
@@ -325,7 +325,7 @@ theorem rubi04_07_09Rule018LinearPowerTimesCscPowerOverLinearInCosExpansion_hold
         | exact (hΦ1.const_mul _).add (hΦ2.const_mul _)
         | exact ((hΦ1.const_mul _).neg).add ((hΦ2.const_mul _).neg)) ?_
     have hrel := Real.sin_sq_add_cos_sq (env "c" + env "d" * t)
-    have hB : Real.sin (env "c" + env "d" * t) ≠ 0 := by first | assumption | tauto | (intro h; simp_all) | (trace_state; sorry)
+    have hB : Real.sin (env "c" + env "d" * t) ≠ 0 := by first | assumption | tauto | (intro h; simp_all)
     simp only [zpow_add₀ hB, zpow_sub₀ hB, zpow_neg, zpow_ofNat, zpow_one] at ht ⊢
     generalize Real.sin (env "c" + env "d" * t) ^ kn = P at *
     generalize (env "e" + env "f" * t) ^ km = M at *
@@ -355,15 +355,15 @@ theorem rubi04_07_09Rule019LinearPowerTimesSecPowerOverLinearInSinExpansion_hold
   have hD0 : env "a" + env "b" * Real.sin (env "c" + env "d" * t) ≠ 0 := by
     have h := hF.self_of_nhds
     simp [rubi04_07_09Rule019LinearPowerTimesSecPowerOverLinearInSinExpansion, Defined, eval, FieldInterpretation.real, i2, im1, hk_m, hk_n] at h
-    first | tauto | (trace_state; sorry)
+    tauto
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi04_07_09Rule019LinearPowerTimesSecPowerOverLinearInSinExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
     simp [rubi04_07_09Rule019LinearPowerTimesSecPowerOverLinearInSinExpansion, Defined, eval, FieldInterpretation.real, i2, im1, hk_m, hk_n, n1, n2, n3, n4, n5, RealFunctions.sec, RealFunctions.csc, Real.tan_eq_sin_div_cos, Real.cot_eq_cos_div_sin] at hw ⊢ <;>
-    first | tauto | (refine ⟨?_, fun h => absurd h (by omega)⟩; tauto) | (simp only [(Real.cosh_pos _).ne', not_false_eq_true, implies_true, and_true, true_and] at hw ⊢; tauto) | (trace_state; sorry)
+    first | tauto | (refine ⟨?_, fun h => absurd h (by omega)⟩; tauto) | (simp only [(Real.cosh_pos _).ne', not_false_eq_true, implies_true, and_true, true_and] at hw ⊢; tauto)
   · filter_upwards [hF] with w hw
     simp [rubi04_07_09Rule019LinearPowerTimesSecPowerOverLinearInSinExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1, hk_m, hk_n, n1, n2, n3, n4, n5, RealFunctions.sec, RealFunctions.csc, Real.tan_eq_sin_div_cos, Real.cot_eq_cos_div_sin] at hw ⊢
-    first | tauto | (trace_state; sorry)
+    tauto
   · simp only [rubi04_07_09Rule019LinearPowerTimesSecPowerOverLinearInSinExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     have ht := hF.self_of_nhds
@@ -375,7 +375,7 @@ theorem rubi04_07_09Rule019LinearPowerTimesSecPowerOverLinearInSinExpansion_hold
         | exact (hΦ1.const_mul _).add (hΦ2.const_mul _)
         | exact ((hΦ1.const_mul _).neg).add ((hΦ2.const_mul _).neg)) ?_
     have hrel := Real.sin_sq_add_cos_sq (env "c" + env "d" * t)
-    have hB : Real.cos (env "c" + env "d" * t) ≠ 0 := by first | assumption | tauto | (intro h; simp_all) | (trace_state; sorry)
+    have hB : Real.cos (env "c" + env "d" * t) ≠ 0 := by first | assumption | tauto | (intro h; simp_all)
     simp only [zpow_add₀ hB, zpow_sub₀ hB, zpow_neg, zpow_ofNat, zpow_one] at ht ⊢
     generalize Real.cos (env "c" + env "d" * t) ^ kn = P at *
     generalize (env "e" + env "f" * t) ^ km = M at *
@@ -405,15 +405,15 @@ theorem rubi04_07_09Rule020LinearPowerTimesCscPowerOverLinearInCosExpansion_hold
   have hD0 : env "a" + env "b" * Real.cos (env "c" + env "d" * t) ≠ 0 := by
     have h := hF.self_of_nhds
     simp [rubi04_07_09Rule020LinearPowerTimesCscPowerOverLinearInCosExpansion, Defined, eval, FieldInterpretation.real, i2, im1, hk_m, hk_n] at h
-    first | tauto | (trace_state; sorry)
+    tauto
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi04_07_09Rule020LinearPowerTimesCscPowerOverLinearInCosExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
     simp [rubi04_07_09Rule020LinearPowerTimesCscPowerOverLinearInCosExpansion, Defined, eval, FieldInterpretation.real, i2, im1, hk_m, hk_n, n1, n2, n3, n4, n5, RealFunctions.sec, RealFunctions.csc, Real.tan_eq_sin_div_cos, Real.cot_eq_cos_div_sin] at hw ⊢ <;>
-    first | tauto | (refine ⟨?_, fun h => absurd h (by omega)⟩; tauto) | (simp only [(Real.cosh_pos _).ne', not_false_eq_true, implies_true, and_true, true_and] at hw ⊢; tauto) | (trace_state; sorry)
+    first | tauto | (refine ⟨?_, fun h => absurd h (by omega)⟩; tauto) | (simp only [(Real.cosh_pos _).ne', not_false_eq_true, implies_true, and_true, true_and] at hw ⊢; tauto)
   · filter_upwards [hF] with w hw
     simp [rubi04_07_09Rule020LinearPowerTimesCscPowerOverLinearInCosExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1, hk_m, hk_n, n1, n2, n3, n4, n5, RealFunctions.sec, RealFunctions.csc, Real.tan_eq_sin_div_cos, Real.cot_eq_cos_div_sin] at hw ⊢
-    first | tauto | (trace_state; sorry)
+    tauto
   · simp only [rubi04_07_09Rule020LinearPowerTimesCscPowerOverLinearInCosExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     have ht := hF.self_of_nhds
@@ -425,7 +425,7 @@ theorem rubi04_07_09Rule020LinearPowerTimesCscPowerOverLinearInCosExpansion_hold
         | exact (hΦ1.const_mul _).add (hΦ2.const_mul _)
         | exact ((hΦ1.const_mul _).neg).add ((hΦ2.const_mul _).neg)) ?_
     have hrel := Real.sin_sq_add_cos_sq (env "c" + env "d" * t)
-    have hB : Real.sin (env "c" + env "d" * t) ≠ 0 := by first | assumption | tauto | (intro h; simp_all) | (trace_state; sorry)
+    have hB : Real.sin (env "c" + env "d" * t) ≠ 0 := by first | assumption | tauto | (intro h; simp_all)
     simp only [zpow_add₀ hB, zpow_sub₀ hB, zpow_neg, zpow_ofNat, zpow_one] at ht ⊢
     generalize Real.sin (env "c" + env "d" * t) ^ kn = P at *
     generalize (env "e" + env "f" * t) ^ km = M at *
@@ -1110,7 +1110,7 @@ theorem rubi04_07_09Rule011LinearPowerTimesCosPowerOverLinearInSinExpansionListC
       have hw' := hw
       simp [rubi04_07_09Rule011LinearPowerTimesCosPowerOverLinearInSinExpansionListCopyNondegenerate, Defined, eval, hk_m, hk_n, Toolkit.toInt_neg_one] at hw'
       simp [Defined, eval, hk_m, e1, e1', Toolkit.toInt_neg_one, hA]
-      first | done | exact ⟨hw'.1.1, fun h => absurd h (by omega)⟩ | exact fun h => absurd h (by omega) | (trace_state; sorry)
+      first | done | exact ⟨hw'.1.1, fun h => absurd h (by omega)⟩ | exact fun h => absurd h (by omega)
   · exact Eventually.of_forall fun w => by
       simp [rubi04_07_09Rule011LinearPowerTimesCosPowerOverLinearInSinExpansionListCopyNondegenerate, Defined, eval, assignmentWithIntegralValues, Toolkit.toInt_two, Toolkit.toInt_neg_one, hb0]
   · simp only [rubi04_07_09Rule011LinearPowerTimesCosPowerOverLinearInSinExpansionListCopyNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
@@ -1195,7 +1195,7 @@ theorem rubi04_07_09Rule012LinearPowerTimesSinPowerOverLinearInCosExpansionListC
       have hw' := hw
       simp [rubi04_07_09Rule012LinearPowerTimesSinPowerOverLinearInCosExpansionListCopyNondegenerate, Defined, eval, hk_m, hk_n, Toolkit.toInt_neg_one] at hw'
       simp [Defined, eval, hk_m, e1, e1', Toolkit.toInt_neg_one, hA]
-      first | done | exact ⟨hw'.1.1, fun h => absurd h (by omega)⟩ | exact fun h => absurd h (by omega) | (trace_state; sorry)
+      first | done | exact ⟨hw'.1.1, fun h => absurd h (by omega)⟩ | exact fun h => absurd h (by omega)
   · exact Eventually.of_forall fun w => by
       simp [rubi04_07_09Rule012LinearPowerTimesSinPowerOverLinearInCosExpansionListCopyNondegenerate, Defined, eval, assignmentWithIntegralValues, Toolkit.toInt_two, Toolkit.toInt_neg_one, hb0]
   · simp only [rubi04_07_09Rule012LinearPowerTimesSinPowerOverLinearInCosExpansionListCopyNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ

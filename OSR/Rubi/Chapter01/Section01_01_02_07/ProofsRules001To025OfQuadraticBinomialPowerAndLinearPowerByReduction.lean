@@ -426,11 +426,11 @@ theorem rubi01_01_02_07Rule020LinearPowerTimesQuadraticBinomialPowerReductionCop
     filter_upwards [hF] with w hw
     obtain ⟨hD, hQ⟩ := hBody w hw
     simp [Defined, eval, hk_m, hk_p, em1, em1', em2, em2', em3, ep1, Toolkit.toInt_neg_one, Toolkit.toInt_two]
-    first | exact ⟨fun _ => hD hk, hQ⟩ | (trace_state; sorry)
+    exact ⟨fun _ => hD hk, hQ⟩
   · filter_upwards [hF] with w hw
     obtain ⟨hD, hQ⟩ := hBody w hw
     simp [rubi01_01_02_07Rule020LinearPowerTimesQuadraticBinomialPowerReductionCopyFrom01_02_01_02Nondegenerate, Defined, eval, assignmentWithIntegralValues, hk_m, hk_p, em1, em1', em2, em2', em3, ep1, Toolkit.toInt_neg_one, Toolkit.toInt_two, hA0, hA1]
-    first | exact ⟨fun _ => hD hk, fun h => hQ (by omega)⟩ | (trace_state; sorry)
+    exact ⟨fun _ => hD hk, fun h => hQ (by omega)⟩
   · simp only [rubi01_01_02_07Rule020LinearPowerTimesQuadraticBinomialPowerReductionCopyFrom01_02_01_02Nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     obtain ⟨hD0', hQ0'⟩ := hBody t hF.self_of_nhds
     have hD0 : (env "d" + env "e" * t) ≠ 0 := hD0' hk

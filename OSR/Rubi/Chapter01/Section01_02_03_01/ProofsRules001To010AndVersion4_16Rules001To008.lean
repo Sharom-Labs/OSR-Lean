@@ -181,7 +181,7 @@ theorem rubi01_02_03_01Rule005TrinomialPowerReductionNondegenerate_holds_of_laws
     filter_upwards [hF] with w hw
     obtain ⟨⟨h1, h2⟩, h3⟩ := hD w hw
     simp [Defined, eval, hkn, e1', e2, Toolkit.toInt_two]
-    first | exact ⟨⟨h1, h2⟩, fun h => h3 (by omega)⟩ | exact ⟨h1, ⟨h1, h2⟩, fun h => h3 (by omega)⟩ | (trace_state; sorry)
+    first | exact ⟨⟨h1, h2⟩, fun h => h3 (by omega)⟩ | exact ⟨h1, ⟨h1, h2⟩, fun h => h3 (by omega)⟩
   · filter_upwards [hF] with w hw
     obtain ⟨⟨h1, h2⟩, h3⟩ := hD w hw
     simp [rubi01_02_03_01Rule005TrinomialPowerReductionNondegenerate, Defined, eval, assignmentWithIntegralValues, hkn, e1', e2, Toolkit.toInt_two, Toolkit.toInt_neg_one]

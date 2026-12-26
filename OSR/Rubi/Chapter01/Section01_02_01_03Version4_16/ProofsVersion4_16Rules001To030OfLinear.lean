@@ -183,7 +183,7 @@ theorem rubi01_02_01_03Version4_16Rule026LinearPowerTimesLinearTimesQuadraticPow
   have hBody : ∀ w, Defined I (Function.update env "x" w) rubi01_02_01_03Version4_16Rule026LinearPowerTimesLinearTimesQuadraticPowerReductionNondegenerate.body → (env "a" + env "b" * w + env "c" * w ^ 2) ≠ 0 := by
     intro w h
     simp [rubi01_02_01_03Version4_16Rule026LinearPowerTimesLinearTimesQuadraticPowerReductionNondegenerate, Defined, eval, hk_m, hk_p, em1, em1', ep1, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk0] at h
-    first | exact h (by omega) | exact h.2 (by omega) | (trace_state; sorry)
+    first | exact h (by omega) | exact h.2 (by omega)
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi01_02_01_03Version4_16Rule026LinearPowerTimesLinearTimesQuadraticPowerReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
     subst hi
@@ -1733,10 +1733,10 @@ theorem rubi01_02_01_03Version4_16Rule011TwoLinearsOverQuadraticReductionNondege
     subst hi
     filter_upwards [hF] with w hw
     simp [rubi01_02_01_03Version4_16Rule011TwoLinearsOverQuadraticReductionNondegenerate, Defined, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two] at hw ⊢
-    first | exact hw | tauto | (trace_state; sorry)
+    first | exact hw | tauto
   · filter_upwards [hF] with w hw
     simp [rubi01_02_01_03Version4_16Rule011TwoLinearsOverQuadraticReductionNondegenerate, Defined, eval, assignmentWithIntegralValues, Toolkit.toInt_neg_one, Toolkit.toInt_two, hN0, hN1] at hw ⊢
-    first | done | exact hw | tauto | (trace_state; sorry)
+    first | done | exact hw | tauto
   · simp only [rubi01_02_01_03Version4_16Rule011TwoLinearsOverQuadraticReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hw := hF.self_of_nhds
     simp [rubi01_02_01_03Version4_16Rule011TwoLinearsOverQuadraticReductionNondegenerate, Defined, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two] at hw
@@ -1749,7 +1749,7 @@ theorem rubi01_02_01_03Version4_16Rule011TwoLinearsOverQuadraticReductionNondege
     rw [hfun]
     refine ((((hasDerivAt_id' t).const_mul _).mul_const _).add (hΦ.const_mul _)).congr_deriv ?_
     simp [rubi01_02_01_03Version4_16Rule011TwoLinearsOverQuadraticReductionNondegenerate, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two]
-    first | (field_simp; ring) | (trace_state; sorry)
+    first | (field_simp; ring)
 
 theorem rubi01_02_01_03Version4_16Rule012TwoLinearsOverQuadraticBinomialReductionNondegenerate_holds_of_laws_integer_exponents (I : FieldInterpretation 𝕜) :
     ReductionHolds I "x" rubi01_02_01_03Version4_16Rule012TwoLinearsOverQuadraticBinomialReductionNondegenerate.conditions rubi01_02_01_03Version4_16Rule012TwoLinearsOverQuadraticBinomialReductionNondegenerate.body rubi01_02_01_03Version4_16Rule012TwoLinearsOverQuadraticBinomialReductionNondegenerate.result rubi01_02_01_03Version4_16Rule012TwoLinearsOverQuadraticBinomialReductionNondegenerate.integrals := by
@@ -1761,10 +1761,10 @@ theorem rubi01_02_01_03Version4_16Rule012TwoLinearsOverQuadraticBinomialReductio
     subst hi
     filter_upwards [hF] with w hw
     simp [rubi01_02_01_03Version4_16Rule012TwoLinearsOverQuadraticBinomialReductionNondegenerate, Defined, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two] at hw ⊢
-    first | exact hw | tauto | (trace_state; sorry)
+    first | exact hw | tauto
   · filter_upwards [hF] with w hw
     simp [rubi01_02_01_03Version4_16Rule012TwoLinearsOverQuadraticBinomialReductionNondegenerate, Defined, eval, assignmentWithIntegralValues, Toolkit.toInt_neg_one, Toolkit.toInt_two, hN0] at hw ⊢
-    first | done | exact hw | tauto | (trace_state; sorry)
+    first | done | exact hw | tauto
   · simp only [rubi01_02_01_03Version4_16Rule012TwoLinearsOverQuadraticBinomialReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hw := hF.self_of_nhds
     simp [rubi01_02_01_03Version4_16Rule012TwoLinearsOverQuadraticBinomialReductionNondegenerate, Defined, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two] at hw
@@ -1777,7 +1777,7 @@ theorem rubi01_02_01_03Version4_16Rule012TwoLinearsOverQuadraticBinomialReductio
     rw [hfun]
     refine ((((hasDerivAt_id' t).const_mul _).mul_const _).add (hΦ.const_mul _)).congr_deriv ?_
     simp [rubi01_02_01_03Version4_16Rule012TwoLinearsOverQuadraticBinomialReductionNondegenerate, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two]
-    first | (field_simp; ring) | (trace_state; sorry)
+    first | (field_simp; ring)
 
 theorem rubi01_02_01_03Version4_16Rule011TwoLinearsOverQuadraticReductionNondegenerate_holds_real_integer_exponents : rubi01_02_01_03Version4_16Rule011TwoLinearsOverQuadraticReductionNondegenerate.Holds .real := rubi01_02_01_03Version4_16Rule011TwoLinearsOverQuadraticReductionNondegenerate_holds_of_laws_integer_exponents FieldInterpretation.real
 

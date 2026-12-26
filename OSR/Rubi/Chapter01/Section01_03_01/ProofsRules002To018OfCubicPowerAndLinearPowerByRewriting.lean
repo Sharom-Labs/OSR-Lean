@@ -94,7 +94,7 @@ theorem rubi01_03_01Rule002CubicPowerRewritingNondegenerate_holds_of_laws_intege
   have hBody : ∀ w, Defined I (Function.update env "x" w) rubi01_03_01Rule002CubicPowerRewritingNondegenerate.body → (q < 0 → (env "a" + env "b" * w + env "d" * w ^ 3) ≠ 0) := by
     intro w h
     simp [rubi01_03_01Rule002CubicPowerRewritingNondegenerate, Defined, eval, hk_p, Toolkit.interpretation_toInt_three] at h
-    first | exact h | tauto | (trace_state; sorry)
+    first | exact h | tauto
   have hQ : ∀ w : 𝕜, q < 0 → (env "a" + env "b" * w + env "d" * w ^ 3) ≠ 0 → (3 * env "a" + -1 * env "b" * w) ≠ 0 ∧ (3 * env "a" + 2 * env "b" * w) ≠ 0 := by
     intro w hq hP
     have h := hpoly w
@@ -112,10 +112,10 @@ theorem rubi01_03_01Rule002CubicPowerRewritingNondegenerate_holds_of_laws_intege
       (hQ w hq (h1 hq)).1 (by linear_combination h0)
     have hA1' : q < 0 → ¬ 3 * env "a" + -1 * env "b" * w = 0 := fun hq => (hQ w hq (h1 hq)).1
     have hA2 : 2 * q < 0 → ¬ 3 * env "a" + 2 * env "b" * w = 0 := fun hq => (hQ w (by omega) (h1 (by omega))).2
-    first | done | tauto | (trace_state; sorry)
+    first | done | tauto
   · exact Eventually.of_forall fun w => by
       simp [rubi01_03_01Rule002CubicPowerRewritingNondegenerate, Defined, eval, assignmentWithIntegralValues, e2, e3, Toolkit.toInt_neg_one, Toolkit.interpretation_toInt_three]
-      first | done | exact hc0 | exact ⟨⟨fun _ => h3, fun h => ha0 (by omega)⟩, left_ne_zero_of_mul hc0, right_ne_zero_of_mul hc0⟩ | (trace_state; sorry)
+      first | done | exact hc0 | exact ⟨⟨fun _ => h3, fun h => ha0 (by omega)⟩, left_ne_zero_of_mul hc0, right_ne_zero_of_mul hc0⟩
   · simp only [rubi01_03_01Rule002CubicPowerRewritingNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1") ((3 * env "a" + -1 * env "b" * t) ^ q * (3 * env "a" + 2 * env "b" * t) ^ (2 * q)) t := by
       convert hΦ using 1
@@ -159,7 +159,7 @@ theorem rubi01_03_01Rule012LinearPowerTimesCubicPowerRewritingNondegenerate_hold
   have hBody : ∀ w, Defined I (Function.update env "x" w) rubi01_03_01Rule012LinearPowerTimesCubicPowerRewritingNondegenerate.body → (q < 0 → (env "a" + env "b" * w + env "d" * w ^ 3) ≠ 0) ∧ (km < 0 → (env "e" + env "f" * w) ≠ 0) := by
     intro w h
     simp [rubi01_03_01Rule012LinearPowerTimesCubicPowerRewritingNondegenerate, Defined, eval, hk_p, hk_m, Toolkit.interpretation_toInt_three] at h
-    first | exact h | tauto | (trace_state; sorry)
+    first | exact h | tauto
   have hQ : ∀ w : 𝕜, q < 0 → (env "a" + env "b" * w + env "d" * w ^ 3) ≠ 0 → (3 * env "a" + -1 * env "b" * w) ≠ 0 ∧ (3 * env "a" + 2 * env "b" * w) ≠ 0 := by
     intro w hq hP
     have h := hpoly w
@@ -180,7 +180,7 @@ theorem rubi01_03_01Rule012LinearPowerTimesCubicPowerRewritingNondegenerate_hold
     exact ⟨⟨h2, hA1⟩, hA2⟩
   · exact Eventually.of_forall fun w => by
       simp [rubi01_03_01Rule012LinearPowerTimesCubicPowerRewritingNondegenerate, Defined, eval, assignmentWithIntegralValues, e2, e3, Toolkit.toInt_neg_one, Toolkit.interpretation_toInt_three]
-      first | done | exact hc0 | exact ⟨⟨fun _ => h3, fun h => ha0 (by omega)⟩, left_ne_zero_of_mul hc0, right_ne_zero_of_mul hc0⟩ | (trace_state; sorry)
+      first | done | exact hc0 | exact ⟨⟨fun _ => h3, fun h => ha0 (by omega)⟩, left_ne_zero_of_mul hc0, right_ne_zero_of_mul hc0⟩
   · simp only [rubi01_03_01Rule012LinearPowerTimesCubicPowerRewritingNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1") ((env "e" + env "f" * t) ^ km * (3 * env "a" + -1 * env "b" * t) ^ q * (3 * env "a" + 2 * env "b" * t) ^ (2 * q)) t := by
       convert hΦ using 1

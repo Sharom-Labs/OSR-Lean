@@ -223,7 +223,8 @@ Done means all of the following:
 
 - Work only in your unit's file and in new lemma or toolkit files (and add the
   row and note of a new variant).
-- No `sorry`, `admit`, `native_decide`, new `axiom`, or metaprogramming. Every
+- No `sorry`, `admit`, `native_decide`, new `axiom`, or metaprogramming, also
+  not in a branch that is never taken, such as `first | simp | sorry`. Every
   theorem depends only on `propext`, `Classical.choice`, and `Quot.sound`.
 - Never change a rule's statement: pattern, result, conditions, id, or
   `legacyId`. Never edit generated files. Only the conditions can change, and only

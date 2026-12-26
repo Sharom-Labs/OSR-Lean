@@ -527,7 +527,7 @@ theorem rubi07_03_07Rule001ArctanhOfBinomialReductionCopyFrom07_03_04_holds_real
   have hBody : ∀ w, Defined FieldInterpretation.real (Function.update env "x" w) rubi07_03_07Rule001ArctanhOfBinomialReductionCopyFrom07_03_04.body → (k < 0 → w ≠ 0) ∧ -1 < (env "a" + env "b" * w ^ k) ∧ (env "a" + env "b" * w ^ k) < 1 := by
     intro w h
     simp [rubi07_03_07Rule001ArctanhOfBinomialReductionCopyFrom07_03_04, Defined, eval, FieldInterpretation.real, hk] at h
-    first | exact h | tauto | (trace_state; sorry)
+    first | exact h | tauto
   have hDnz : ∀ w, -1 < (env "a" + env "b" * w ^ k) → (env "a" + env "b" * w ^ k) < 1 → (1 - (env "a" + env "b" * w ^ k) ^ 2) ≠ 0 := by
     intro w h1 h2; nlinarith
   obtain ⟨hw0, hd1, hd2⟩ := hBody t hF.self_of_nhds
@@ -551,12 +551,12 @@ theorem rubi07_03_07Rule001ArctanhOfBinomialReductionCopyFrom07_03_04_holds_real
   · filter_upwards [hF] with w hw
     have hb := hBody w hw
     simp [rubi07_03_07Rule001ArctanhOfBinomialReductionCopyFrom07_03_04, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, hk]
-    first | done | tauto | (trace_state; sorry)
+    first | done | tauto
   · simp only [rubi07_03_07Rule001ArctanhOfBinomialReductionCopyFrom07_03_04, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1") (t ^ k * (1 - (env "a" + env "b" * t ^ k) ^ 2)⁻¹) t := by
       convert hΦ using 1
       simp [eval, FieldInterpretation.real, hk, e2, i2, im1, hsq]
-      first | ring1 | (left; ring1) | trivial | simp | (trace_state; sorry)
+      first | ring1 | (left; ring1) | trivial | simp
     have hfun : (fun w => eval FieldInterpretation.real (assignmentWithIntegralValues env (rubi07_03_07Rule001ArctanhOfBinomialReductionCopyFrom07_03_04.integrals.map (·.1)) Φ "x" w) rubi07_03_07Rule001ArctanhOfBinomialReductionCopyFrom07_03_04.result) =
         fun w => w * Real.artanh (env "a" + env "b" * w ^ k) + -1 * env "b" * env "n" * Φ "I1" w := by
       funext w; simp [rubi07_03_07Rule001ArctanhOfBinomialReductionCopyFrom07_03_04, eval, assignmentWithIntegralValues, FieldInterpretation.real, hk]
@@ -586,7 +586,7 @@ theorem rubi07_03_07Rule001ArctanhOfBinomialReduction_holds_real_integer_exponen
   have hBody : ∀ w, Defined FieldInterpretation.real (Function.update env "x" w) rubi07_03_07Rule001ArctanhOfBinomialReduction.body → (k < 0 → w ≠ 0) ∧ -1 < (env "a" + env "b" * w ^ k) ∧ (env "a" + env "b" * w ^ k) < 1 := by
     intro w h
     simp [rubi07_03_07Rule001ArctanhOfBinomialReduction, Defined, eval, FieldInterpretation.real, hk] at h
-    first | exact h | tauto | (trace_state; sorry)
+    first | exact h | tauto
   have hDnz : ∀ w, -1 < (env "a" + env "b" * w ^ k) → (env "a" + env "b" * w ^ k) < 1 → (1 - (env "a" + env "b" * w ^ k) ^ 2) ≠ 0 := by
     intro w h1 h2; nlinarith
   obtain ⟨hw0, hd1, hd2⟩ := hBody t hF.self_of_nhds
@@ -610,12 +610,12 @@ theorem rubi07_03_07Rule001ArctanhOfBinomialReduction_holds_real_integer_exponen
   · filter_upwards [hF] with w hw
     have hb := hBody w hw
     simp [rubi07_03_07Rule001ArctanhOfBinomialReduction, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, hk]
-    first | done | tauto | (trace_state; sorry)
+    first | done | tauto
   · simp only [rubi07_03_07Rule001ArctanhOfBinomialReduction, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1") (t ^ k * (1 - (env "a" + env "b" * t ^ k) ^ 2)⁻¹) t := by
       convert hΦ using 1
       simp [eval, FieldInterpretation.real, hk, e2, i2, im1, hsq]
-      first | ring1 | (left; ring1) | trivial | simp | (trace_state; sorry)
+      first | ring1 | (left; ring1) | trivial | simp
     have hfun : (fun w => eval FieldInterpretation.real (assignmentWithIntegralValues env (rubi07_03_07Rule001ArctanhOfBinomialReduction.integrals.map (·.1)) Φ "x" w) rubi07_03_07Rule001ArctanhOfBinomialReduction.result) =
         fun w => w * Real.artanh (env "a" + env "b" * w ^ k) + -1 * env "b" * env "n" * Φ "I1" w := by
       funext w; simp [rubi07_03_07Rule001ArctanhOfBinomialReduction, eval, assignmentWithIntegralValues, FieldInterpretation.real, hk]
@@ -650,7 +650,7 @@ theorem rubi07_03_07Rule003ArctanhOfBinomialOverXExpansion_holds_real_integer_ex
   · simp only [rubi07_03_07Rule003ArctanhOfBinomialOverXExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with rfl | rfl <;> filter_upwards [hF] with w hw <;>
       simp [rubi07_03_07Rule003ArctanhOfBinomialOverXExpansion, Defined, eval, FieldInterpretation.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_n] at hw ⊢ <;>
-      repeat' (first | assumption | linarith | (constructor; done) | constructor | tauto | (trace_state; sorry))
+      repeat' (first | assumption | linarith | (constructor; done) | constructor | tauto)
   · exact Eventually.of_forall fun w => by simp [rubi07_03_07Rule003ArctanhOfBinomialOverXExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_n]
   · simp only [rubi07_03_07Rule003ArctanhOfBinomialOverXExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨h1, h2⟩ := hΦ
@@ -664,7 +664,7 @@ theorem rubi07_03_07Rule003ArctanhOfBinomialOverXExpansion_holds_real_integer_ex
     simp [rubi07_03_07Rule003ArctanhOfBinomialOverXExpansion, eval, FieldInterpretation.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_n]
     rw [Toolkit.artanh_eq_half_log_sub_half_log]
     · ring_nf
-    all_goals (first | tauto | linarith | (trace_state; sorry))
+    all_goals (first | tauto | linarith)
 
 theorem rubi07_03_07Rule003ArctanhOfBinomialOverXExpansionCopyFrom07_03_04_holds_real_integer_exponents : rubi07_03_07Rule003ArctanhOfBinomialOverXExpansionCopyFrom07_03_04.Holds .real := by
   show ReductionHolds FieldInterpretation.real "x" rubi07_03_07Rule003ArctanhOfBinomialOverXExpansionCopyFrom07_03_04.conditions rubi07_03_07Rule003ArctanhOfBinomialOverXExpansionCopyFrom07_03_04.body rubi07_03_07Rule003ArctanhOfBinomialOverXExpansionCopyFrom07_03_04.result rubi07_03_07Rule003ArctanhOfBinomialOverXExpansionCopyFrom07_03_04.integrals
@@ -675,7 +675,7 @@ theorem rubi07_03_07Rule003ArctanhOfBinomialOverXExpansionCopyFrom07_03_04_holds
   · simp only [rubi07_03_07Rule003ArctanhOfBinomialOverXExpansionCopyFrom07_03_04, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with rfl | rfl <;> filter_upwards [hF] with w hw <;>
       simp [rubi07_03_07Rule003ArctanhOfBinomialOverXExpansionCopyFrom07_03_04, Defined, eval, FieldInterpretation.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_n] at hw ⊢ <;>
-      repeat' (first | assumption | linarith | (constructor; done) | constructor | tauto | (trace_state; sorry))
+      repeat' (first | assumption | linarith | (constructor; done) | constructor | tauto)
   · exact Eventually.of_forall fun w => by simp [rubi07_03_07Rule003ArctanhOfBinomialOverXExpansionCopyFrom07_03_04, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_n]
   · simp only [rubi07_03_07Rule003ArctanhOfBinomialOverXExpansionCopyFrom07_03_04, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨h1, h2⟩ := hΦ
@@ -689,7 +689,7 @@ theorem rubi07_03_07Rule003ArctanhOfBinomialOverXExpansionCopyFrom07_03_04_holds
     simp [rubi07_03_07Rule003ArctanhOfBinomialOverXExpansionCopyFrom07_03_04, eval, FieldInterpretation.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_n]
     rw [Toolkit.artanh_eq_half_log_sub_half_log]
     · ring_nf
-    all_goals (first | tauto | linarith | (trace_state; sorry))
+    all_goals (first | tauto | linarith)
 
 end
 
@@ -710,7 +710,7 @@ theorem rubi07_03_07Rule007ArctanhOfLinearInExpExpansionCopyFrom07_03_04_holds_r
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
     rcases hq : intValue? (env "c" + env "d" * w) with _ | q <;>
     simp [rubi07_03_07Rule007ArctanhOfLinearInExpExpansionCopyFrom07_03_04, Defined, eval, FieldInterpretation.real, i2, im1, hq] at hw ⊢ <;>
-    first | (refine ⟨?_, ?_⟩ <;> first | tauto | linarith | (refine ⟨by tauto, ?_⟩; linarith)) | (constructor <;> first | tauto | linarith) | linarith | (trace_state; sorry)
+    first | (refine ⟨?_, ?_⟩ <;> first | tauto | linarith | (refine ⟨by tauto, ?_⟩; linarith)) | (constructor <;> first | tauto | linarith) | linarith
   · exact Eventually.of_forall fun w => by simp [rubi07_03_07Rule007ArctanhOfLinearInExpExpansionCopyFrom07_03_04, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1]
   · simp only [rubi07_03_07Rule007ArctanhOfLinearInExpExpansionCopyFrom07_03_04, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
@@ -740,7 +740,7 @@ theorem rubi07_03_07Rule009XPowerTimesArctanhOfLinearInExpExpansionCopyFrom07_03
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
     rcases hq : intValue? (env "c" + env "d" * w) with _ | q <;>
     simp [rubi07_03_07Rule009XPowerTimesArctanhOfLinearInExpExpansionCopyFrom07_03_04, Defined, eval, FieldInterpretation.real, i2, im1, hk_m, hq] at hw ⊢ <;>
-    first | (refine ⟨?_, ?_⟩ <;> first | tauto | linarith | (refine ⟨by tauto, ?_⟩; linarith)) | (constructor <;> first | tauto | linarith) | linarith | (trace_state; sorry)
+    first | (refine ⟨?_, ?_⟩ <;> first | tauto | linarith | (refine ⟨by tauto, ?_⟩; linarith)) | (constructor <;> first | tauto | linarith) | linarith
   · exact Eventually.of_forall fun w => by simp [rubi07_03_07Rule009XPowerTimesArctanhOfLinearInExpExpansionCopyFrom07_03_04, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1]
   · simp only [rubi07_03_07Rule009XPowerTimesArctanhOfLinearInExpExpansionCopyFrom07_03_04, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
@@ -768,7 +768,7 @@ theorem rubi07_03_07Rule007ArctanhOfLinearInExpExpansion_holds_real_integer_expo
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
     rcases hq : intValue? (env "c" + env "d" * w) with _ | q <;>
     simp [rubi07_03_07Rule007ArctanhOfLinearInExpExpansion, Defined, eval, FieldInterpretation.real, i2, im1, hq] at hw ⊢ <;>
-    first | (refine ⟨?_, ?_⟩ <;> first | tauto | linarith | (refine ⟨by tauto, ?_⟩; linarith)) | (constructor <;> first | tauto | linarith) | linarith | (trace_state; sorry)
+    first | (refine ⟨?_, ?_⟩ <;> first | tauto | linarith | (refine ⟨by tauto, ?_⟩; linarith)) | (constructor <;> first | tauto | linarith) | linarith
   · exact Eventually.of_forall fun w => by simp [rubi07_03_07Rule007ArctanhOfLinearInExpExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1]
   · simp only [rubi07_03_07Rule007ArctanhOfLinearInExpExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
@@ -798,7 +798,7 @@ theorem rubi07_03_07Rule009XPowerTimesArctanhOfLinearInExpExpansion_holds_real_i
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
     rcases hq : intValue? (env "c" + env "d" * w) with _ | q <;>
     simp [rubi07_03_07Rule009XPowerTimesArctanhOfLinearInExpExpansion, Defined, eval, FieldInterpretation.real, i2, im1, hk_m, hq] at hw ⊢ <;>
-    first | (refine ⟨?_, ?_⟩ <;> first | tauto | linarith | (refine ⟨by tauto, ?_⟩; linarith)) | (constructor <;> first | tauto | linarith) | linarith | (trace_state; sorry)
+    first | (refine ⟨?_, ?_⟩ <;> first | tauto | linarith | (refine ⟨by tauto, ?_⟩; linarith)) | (constructor <;> first | tauto | linarith) | linarith
   · exact Eventually.of_forall fun w => by simp [rubi07_03_07Rule009XPowerTimesArctanhOfLinearInExpExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1]
   · simp only [rubi07_03_07Rule009XPowerTimesArctanhOfLinearInExpExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
@@ -856,24 +856,24 @@ theorem rubi07_03_07Rule023PowerOfArctanhOfQuotientOfXBySqrtQuadraticBinomialOve
     subst hi
     filter_upwards [hF] with w hw
     simp [rubi07_03_07Rule023PowerOfArctanhOfQuotientOfXBySqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingCopyFrom07_03_04, Defined, eval, FieldInterpretation.real, i2, im1, hk_m] at hw ⊢
-    first | tauto | (trace_state; sorry)
+    tauto
   · filter_upwards [hF] with w hw
     obtain ⟨h1, h2⟩ := hpt w hw
     simp [rubi07_03_07Rule023PowerOfArctanhOfQuotientOfXBySqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingCopyFrom07_03_04, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1, hk_m]
-    first | exact ⟨h1.le, h2.le, (Real.sqrt_pos.2 h2).ne'⟩ | (trace_state; sorry)
+    exact ⟨h1.le, h2.le, (Real.sqrt_pos.2 h2).ne'⟩
   · simp only [rubi07_03_07Rule023PowerOfArctanhOfQuotientOfXBySqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingCopyFrom07_03_04, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hev : (fun w => eval FieldInterpretation.real (assignmentWithIntegralValues env (rubi07_03_07Rule023PowerOfArctanhOfQuotientOfXBySqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingCopyFrom07_03_04.integrals.map (·.1)) Φ "x" w) rubi07_03_07Rule023PowerOfArctanhOfQuotientOfXBySqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingCopyFrom07_03_04.result) =ᶠ[𝓝 t]
         fun w => Real.sqrt (env "a" + env "b" * t ^ 2) * (Real.sqrt (env "d" + env "e" * t ^ 2))⁻¹ * Φ "I1" w := by
       filter_upwards [hF] with w hw
       obtain ⟨h1, h2⟩ := hpt w hw
       simp [rubi07_03_07Rule023PowerOfArctanhOfQuotientOfXBySqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingCopyFrom07_03_04, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1]
-      first | exact Or.inl rfl | (left; exact hK w h1 h2 hA0 hD0) | (rw [hK w h1 h2 hA0 hD0]) | (trace_state; sorry)
+      first | exact Or.inl rfl | (left; exact hK w h1 h2 hA0 hD0) | (rw [hK w h1 h2 hA0 hD0])
     refine HasDerivAt.congr_of_eventuallyEq ?_ hev
     refine (hΦ.const_mul _).congr_deriv ?_
     simp [rubi07_03_07Rule023PowerOfArctanhOfQuotientOfXBySqrtQuadraticBinomialOverSqrtQuadraticBinomialRewritingCopyFrom07_03_04, eval, FieldInterpretation.real, i2, im1, hk_m]
     have hsA : Real.sqrt (env "a" + env "b" * t ^ 2) ≠ 0 := (Real.sqrt_pos.2 hA0).ne'
     have hsD : Real.sqrt (env "d" + env "e" * t ^ 2) ≠ 0 := (Real.sqrt_pos.2 hD0).ne'
-    first | (field_simp) | (trace_state; sorry)
+    (field_simp)
 
 theorem rubi07_03_07Rule023PowerOfArctanhOfQuotientOfXBySqrtQuadraticBinomialOverSqrtQuadraticBinomialRewriting_holds_real_integer_exponents : rubi07_03_07Rule023PowerOfArctanhOfQuotientOfXBySqrtQuadraticBinomialOverSqrtQuadraticBinomialRewriting.Holds .real := by
   show ReductionHolds FieldInterpretation.real "x" rubi07_03_07Rule023PowerOfArctanhOfQuotientOfXBySqrtQuadraticBinomialOverSqrtQuadraticBinomialRewriting.conditions rubi07_03_07Rule023PowerOfArctanhOfQuotientOfXBySqrtQuadraticBinomialOverSqrtQuadraticBinomialRewriting.body rubi07_03_07Rule023PowerOfArctanhOfQuotientOfXBySqrtQuadraticBinomialOverSqrtQuadraticBinomialRewriting.result rubi07_03_07Rule023PowerOfArctanhOfQuotientOfXBySqrtQuadraticBinomialOverSqrtQuadraticBinomialRewriting.integrals
@@ -906,24 +906,24 @@ theorem rubi07_03_07Rule023PowerOfArctanhOfQuotientOfXBySqrtQuadraticBinomialOve
     subst hi
     filter_upwards [hF] with w hw
     simp [rubi07_03_07Rule023PowerOfArctanhOfQuotientOfXBySqrtQuadraticBinomialOverSqrtQuadraticBinomialRewriting, Defined, eval, FieldInterpretation.real, i2, im1, hk_m] at hw ⊢
-    first | tauto | (trace_state; sorry)
+    tauto
   · filter_upwards [hF] with w hw
     obtain ⟨h1, h2⟩ := hpt w hw
     simp [rubi07_03_07Rule023PowerOfArctanhOfQuotientOfXBySqrtQuadraticBinomialOverSqrtQuadraticBinomialRewriting, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1, hk_m]
-    first | exact ⟨h1.le, h2.le, (Real.sqrt_pos.2 h2).ne'⟩ | (trace_state; sorry)
+    exact ⟨h1.le, h2.le, (Real.sqrt_pos.2 h2).ne'⟩
   · simp only [rubi07_03_07Rule023PowerOfArctanhOfQuotientOfXBySqrtQuadraticBinomialOverSqrtQuadraticBinomialRewriting, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hev : (fun w => eval FieldInterpretation.real (assignmentWithIntegralValues env (rubi07_03_07Rule023PowerOfArctanhOfQuotientOfXBySqrtQuadraticBinomialOverSqrtQuadraticBinomialRewriting.integrals.map (·.1)) Φ "x" w) rubi07_03_07Rule023PowerOfArctanhOfQuotientOfXBySqrtQuadraticBinomialOverSqrtQuadraticBinomialRewriting.result) =ᶠ[𝓝 t]
         fun w => Real.sqrt (env "a" + env "b" * t ^ 2) * (Real.sqrt (env "d" + env "e" * t ^ 2))⁻¹ * Φ "I1" w := by
       filter_upwards [hF] with w hw
       obtain ⟨h1, h2⟩ := hpt w hw
       simp [rubi07_03_07Rule023PowerOfArctanhOfQuotientOfXBySqrtQuadraticBinomialOverSqrtQuadraticBinomialRewriting, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1]
-      first | exact Or.inl rfl | (left; exact hK w h1 h2 hA0 hD0) | (rw [hK w h1 h2 hA0 hD0]) | (trace_state; sorry)
+      first | exact Or.inl rfl | (left; exact hK w h1 h2 hA0 hD0) | (rw [hK w h1 h2 hA0 hD0])
     refine HasDerivAt.congr_of_eventuallyEq ?_ hev
     refine (hΦ.const_mul _).congr_deriv ?_
     simp [rubi07_03_07Rule023PowerOfArctanhOfQuotientOfXBySqrtQuadraticBinomialOverSqrtQuadraticBinomialRewriting, eval, FieldInterpretation.real, i2, im1, hk_m]
     have hsA : Real.sqrt (env "a" + env "b" * t ^ 2) ≠ 0 := (Real.sqrt_pos.2 hA0).ne'
     have hsD : Real.sqrt (env "d" + env "e" * t ^ 2) ≠ 0 := (Real.sqrt_pos.2 hD0).ne'
-    first | (field_simp) | (trace_state; sorry)
+    (field_simp)
 
 end
 
