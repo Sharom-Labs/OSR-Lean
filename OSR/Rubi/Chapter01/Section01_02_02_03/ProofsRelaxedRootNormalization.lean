@@ -1,13 +1,12 @@
 module
 
-import Mathlib.Data.String.Basic
-import OSR.Toolkit.LocallyConstantQuotients
-import OSR.Toolkit.LocallyConstantRatios
 public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedLocallyConstantFactor
-public import OSR.Toolkit.LocallyConstantBases
+import OSR.Toolkit.LocallyConstantBases
+import OSR.Toolkit.LocallyConstantRatios
+import OSR.Toolkit.ReciprocalOfLinear
 import OSR.Toolkit.ScaledPolynomialCuts
-import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.SquareRootRatio
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 

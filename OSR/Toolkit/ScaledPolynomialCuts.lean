@@ -1,7 +1,6 @@
 module
 
-public import OSR.Toolkit.ReciprocalOfLinear
-import OSR.Toolkit.LocallyConstantRatios
+public import OSR.Toolkit.BranchCuts
 
 @[expose] public section
 
