@@ -370,6 +370,33 @@ theorem rubi04_05_02_02Rule003CscTimesSqrtOfLinearInCscOverSqrtOfLinearInCscClos
       DefinedWithPowers,evalWithPowers,K.pow_neg_one,FieldInterpretation.real,intValue?_two_real,intValue?_neg_one_real,
       RealFunctions.csc,one_div,hv.ne',hu.le,hV,(Real.sqrt_pos_of_pos hu).ne']
 
+/-- With `a = -1`, `b = c = d = f = 1`, `e = π/6`, and `x = 0`, the two radicands are
+`1` and `3`. The absolute value makes the logarithm well-defined on this branch. -/
+theorem rubi04_05_02_02Rule003CscTimesSqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormLogAbs_instance :
+    let R := rubi04_05_02_02Rule003CscTimesSqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormLogAbs
+    let env : String → ℝ := fun s => if s = "e" then Real.pi / 6 else if s = "a" then -1 else 1
+    (∀ c ∈ R.conditions, ConditionHoldsWithPowers FieldInterpretation.real PowerExtension.real env c) ∧
+      ∀ᶠ v in 𝓝 (0 : ℝ), DefinedWithPowers FieldInterpretation.real PowerExtension.real (Function.update env "x" v) R.body := by
+  dsimp only
+  have K := PowerDerivativeLaws.real
+  constructor
+  · norm_num [rubi04_05_02_02Rule003CscTimesSqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormLogAbs,
+      rubi04_05_02_02Rule003CscTimesSqrtOfLinearInCscOverSqrtOfLinearInCscClosedForm,
+      Toolkit.productExpression,Toolkit.sumExpression,powerExpression,integerExpression,variableExpression,
+      ConditionHoldsWithPowers,DefinedWithPowers,evalWithPowers,K.pow_two,FieldInterpretation.real]
+  · have h : ContinuousAt (fun v : ℝ => Real.sin (Real.pi / 6 + v)) 0 := by fun_prop
+    have hs : ∀ᶠ v : ℝ in 𝓝 0, Real.sin (Real.pi / 6 + v) ∈ Set.Ioo 0 1 :=
+      h.eventually (Ioo_mem_nhds (by norm_num [Real.sin_pi_div_six]) (by norm_num [Real.sin_pi_div_six]))
+    filter_upwards [hs] with v ⟨hp, hlt⟩
+    have hi : 1 < (Real.sin (Real.pi / 6 + v))⁻¹ := (one_lt_inv₀ hp).2 hlt
+    have hu : 0 < -1 + (Real.sin (Real.pi / 6 + v))⁻¹ := by linarith
+    have hV : 0 ≤ 1 + (Real.sin (Real.pi / 6 + v))⁻¹ := by linarith
+    simp [rubi04_05_02_02Rule003CscTimesSqrtOfLinearInCscOverSqrtOfLinearInCscClosedFormLogAbs,
+      rubi04_05_02_02Rule003CscTimesSqrtOfLinearInCscOverSqrtOfLinearInCscClosedForm,
+      Toolkit.productExpression,Toolkit.sumExpression,rootExpression,powerExpression,integerExpression,variableExpression,
+      DefinedWithPowers,evalWithPowers,K.pow_neg_one,FieldInterpretation.real,intValue?_two_real,intValue?_neg_one_real,
+      RealFunctions.csc,one_div,hp.ne',hu.le,hV,(Real.sqrt_pos_of_pos hu).ne']
+
 end
 
 
