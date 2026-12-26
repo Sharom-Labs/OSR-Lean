@@ -44,6 +44,7 @@ from pathlib import Path
 from typing import NamedTuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import builder
 import check_file
 import check_mine
 from check_file import BUILD, ROOT, lean_path
@@ -302,10 +303,9 @@ def stamps() -> dict[str, list[int]]:
 
 
 def build(modules: list[str], why: str) -> None:
-    """Build modules with Lake."""
+    """Build modules (scripts/builder.py)."""
     print(f"fix-imports: {why}", flush=True)
-    slot = [found] if (found := shutil.which("one-lean")) else []
-    done = subprocess.run([*slot, "lake", "build", "--log-level=error", *modules], cwd=ROOT, capture_output=True, text=True)
+    done = builder.build(modules, capture_output=True)
     if done.returncode != 0:
         raise Refused(f"{', '.join(modules)} must build first:\n" + (done.stdout + done.stderr).strip()[-1500:])
     mods = check_file.sources()
@@ -317,7 +317,7 @@ def build_imports(file: Path) -> None:
     """Build the modules that `file` imports if they are not compiled or older than their sources."""
     mods = check_file.sources()
     if old := check_file.stale(check_file.closure(file, mods), mods, stamps()):
-        build([i for i in check_file.imports_of(file) if i in mods], f"{len(old)} imported modules may be out of date; Lake checks them")
+        build([i for i in check_file.imports_of(file) if i in mods], f"{len(old)} imported modules may be out of date")
 
 
 def up_to_date(module: str) -> bool:
