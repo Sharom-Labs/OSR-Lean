@@ -29,7 +29,7 @@ its place to the end of the file, so all parts with something below it repeat it
 left out, and so are the names in a local attribute that the part does not have.
 
 **Shared files.**  A file of lemmas has no rules to cut between: what counts is which files use which part, for all of
-them are checked again when a statement in it changes.  A plan lists the parts, with paths from OSR/:
+them are checked again when a statement in it changes.  A plan lists the parts, with paths from the folder of the library (OSR/):
 
     = OSR/Toolkit/General.lean
     Toolkit/EqualValues | Expressions with equal values wherever they are defined.
@@ -707,6 +707,7 @@ def split_by_plan(plan: Path) -> list[Path]:
     first, *lines = [l for l in plan.read_text(encoding="utf-8").splitlines() if l.strip()]
     path = ROOT / first.removeprefix("= ").strip()
     file = read(path.read_text(encoding="utf-8"))
+    library = path.relative_to(ROOT).parts[0]
     parts, where = [], {}
     opened = {n for x in file.items if x.kind == "context" and x.code.lstrip().startswith("open") for n in x.code.split()[1:]}
     around = lambda n: {n[:k] for k, c in enumerate(n) if c == "."}  # noqa: E731
@@ -715,7 +716,7 @@ def split_by_plan(plan: Path) -> list[Path]:
     for line in lines:
         if not line.startswith(" "):
             name, about = (x.strip() for x in line.split("|"))
-            if (ROOT / "OSR" / f"{name}.lean").exists():
+            if (ROOT / library / f"{name}.lean").exists():
                 raise Stop(f"{name} exists")
             parts.append(Part(name.replace("/", "."), set(), about=about))
             continue
@@ -729,8 +730,8 @@ def split_by_plan(plan: Path) -> list[Path]:
     if left := [file.items[i].name for i in file.declarations if i not in where]:
         raise Stop(f"in no part: {', '.join(left)}")
     for p in parts:
-        p.imports = sorted({f"OSR.{where[j].name}" for i in p.places for j in use[i] if where[j] is not p})
-    needs = {p.name: {m.removeprefix("OSR.") for m in p.imports} for p in parts}
+        p.imports = sorted({f"{library}.{where[j].name}" for i in p.places for j in use[i] if where[j] is not p})
+    needs = {p.name: {m.removeprefix(f"{library}.") for m in p.imports} for p in parts}
     if circle := [n for n in needs if n in reach(needs, n)]:
         raise Stop(f"parts that need each other: {', '.join(circle)}")
     heading = next((x.text for x in file.items if x.kind == "heading"), None)
@@ -741,7 +742,7 @@ def split_by_plan(plan: Path) -> list[Path]:
             text = text.replace(heading, f"/-! # {p.about} -/")
         elif p.about not in text:   # below the last import, and above the first command
             text = re.sub(r"(\n@\[expose\] public section\n(?:noncomputable section\n)?)", lambda m: f"{m[1]}\n/-! # {p.about} -/\n", text, count=1)
-        target = ROOT / "OSR" / (p.name.replace(".", "/") + ".lean")
+        target = ROOT / library / (p.name.replace(".", "/") + ".lean")
         target.parent.mkdir(exist_ok=True)
         target.write_text(text, encoding="utf-8")
         written.append(target)
@@ -821,7 +822,7 @@ def shorten_imports(names: list[str], jobs: int) -> bool:
                 shown = set(re.findall(r"consider adding `public import (\S+)`", errors[m])) - {i.module for i in tried[m] if i.public}
                 if more or shown:
                     new = [*(i for i in tried[m] if i.module not in shown), *(f.g.Import(x, keep=f.KEEP) for x in more if x not in shown),
-                           *(f.g.Import(x, public=True, keep=f.KEEP) for x in sorted(shown))]
+                           *(f.g.Import(x, public=True) for x in sorted(shown))]
                     tries[m] = [new, *rescues(m, new)]
             if not todo:
                 raise Stop("; ".join(f"{m}: {e[:300]}" for m, e in errors.items()))
