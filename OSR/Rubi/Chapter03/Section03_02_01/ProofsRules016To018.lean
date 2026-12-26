@@ -2,7 +2,13 @@ module
 
 public import OSR.Rubi.Chapter03.Section03_02_01.StatedRules001To025
 public import OSR.Toolkit.LinearCombination
-import OSR.Rubi.Chapter03.Section03_02_01.ProofsRules001To025OfLinearPower -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter03.Section03_02_01.ProofsRule001PowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter03.Section03_02_01.ProofsRule016LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter03.Section03_02_01.ProofsRule017LinearPowerTimesPowerOfLinearInLogOfTwoLinearPowersSubstitution -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter03.Section03_02_01.ProofsRule018LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter03.Section03_02_01.ProofsRules002To007OfPowerOfLinearInLogOfTwoLinearPowers -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter03.Section03_02_01.ProofsRules014To015OfLinearPowerByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter03.Section03_02_01.ProofsRules019To025OfLinearPower -- shake: keep (proof discovery)
 import OSR.Toolkit.PowerWeight
 import OSR.Toolkit.SubstitutionRule
 

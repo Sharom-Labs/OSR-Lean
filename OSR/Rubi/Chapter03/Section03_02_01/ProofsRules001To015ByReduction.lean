@@ -3,7 +3,7 @@ module
 public import OSR.Rubi.Chapter03.Section03_02_01.StatedRules001To025
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
-import OSR.Rubi.Chapter03.Section03_02_01.ProofsRules001To025OfLinearPower
+import OSR.Rubi.Chapter03.Section03_02_01.ProofsRules014To015OfLinearPowerByReduction
 import OSR.Toolkit.BranchCutLogarithm
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.LawsWithHeads
