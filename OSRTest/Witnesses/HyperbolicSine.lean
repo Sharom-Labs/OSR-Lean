@@ -2,7 +2,9 @@ module
 
 public import OSR.Rubi.Chapter06.Section06_01_11.ProofsRule014XPowerTimesBinomialPowerTimesCoshReduction
 public import OSR.Rubi.Chapter06.Section06_01_11.ProofsRules012To013OfXPowerAndBinomialPower
-public import OSR.Rubi.Chapter06.Section06_01_12.ProofsRules029To050OfXPowerByReduction
+public import OSR.Rubi.Chapter06.Section06_01_12.ProofsRule045XPowerTimesPowerOfSinhOfBinomialReduction
+public import OSR.Rubi.Chapter06.Section06_01_12.ProofsRule046XPowerTimesPowerOfCoshOfBinomialReduction
+public import OSR.Toolkit.HyperbolicSine
 public import OSRTest.Witnesses.Applies
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style

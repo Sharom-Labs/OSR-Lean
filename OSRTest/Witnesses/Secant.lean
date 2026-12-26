@@ -1,20 +1,19 @@
 module
 
 public import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules026To051OfCscPowerByReduction
-public import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules052To076ByReduction
+public import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules074To075OfSqrtOfLinearInCsc
 public import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules077To085OfCscPower
 public import OSR.Rubi.Chapter04.Section04_05_01_03.ProofsRules001To007OfPowerOfLinearInCscAndCosPower
 public import OSR.Rubi.Chapter04.Section04_05_01_04.StatedRules001To024
 public import OSR.Rubi.Chapter04.Section04_05_02_02.StatedRules001To044
 public import OSR.Rubi.Chapter04.Section04_05_03_01.StatedRules001To046
 public import OSR.Rubi.Chapter04.Section04_05_07.ProofsRules008To025
-public import OSR.Toolkit.Sine
-public import OSR.Toolkit.Trigonometric
-public import OSRTest.Witnesses.Applies
+public import OSR.Toolkit.RuleApplicability
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic.Linter.Style
 import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.Trigonometric
 
 @[expose] public section
 noncomputable section
