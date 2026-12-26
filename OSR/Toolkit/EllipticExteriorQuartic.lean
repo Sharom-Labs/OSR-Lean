@@ -1,7 +1,8 @@
 module
 
-public import OSR.Toolkit.EllipticReal
+public import OSR.Heads.EllipticE
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import OSR.Toolkit.EllipticReal
 
 @[expose] public section
 noncomputable section
