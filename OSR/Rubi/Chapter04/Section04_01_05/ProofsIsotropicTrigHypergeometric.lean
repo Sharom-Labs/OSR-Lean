@@ -14,7 +14,7 @@ namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
-private theorem isotropicArg_hasDerivAt {T U : ℂ → ℂ} {h k s t : ℂ}
+private theorem isotropic_arg_hasDerivAt {T U : ℂ → ℂ} {h k s t : ℂ}
     (hh : h ≠ 0) (hT : T t ≠ 0) (dt : HasDerivAt T (s*U t) t)
     (du : HasDerivAt U (-s*T t) t) (hsq : T t ^ 2 + U t ^ 2 = 1) :
     HasDerivAt (fun x => (h*T x + k*U x)/(2*h*T x)) (-k*s/(2*h*T t^2)) t := by
@@ -23,7 +23,7 @@ private theorem isotropicArg_hasDerivAt {T U : ℂ → ℂ} {h k s t : ℂ}
   field_simp
   linear_combination (-k*s) * hsq
 
-private theorem isotropicTrig_hypergeom_deriv (E : HeadInterpretation ℂ) {T U : ℂ → ℂ} {h k s n t : ℂ}
+private theorem isotropic_trig_hypergeom_deriv (E : HeadInterpretation ℂ) {T U : ℂ → ℂ} {h k s n t : ℂ}
     (hh : h ≠ 0) (hk : k ≠ 0) (hs : s ≠ 0) (hiso : h^2+k^2=0)
     (hn : ¬IsNonpositiveInteger n) (hn0 : n ≠ 0)
     (dt : HasDerivAt T (s*U t) t) (du : HasDerivAt U (-s*T t) t)
@@ -45,7 +45,7 @@ private theorem isotropicTrig_hypergeom_deriv (E : HeadInterpretation ℂ) {T U 
   have hz0 : z t ≠ 0 := div_ne_zero ha0 (mul_ne_zero (mul_ne_zero two_ne_zero hh) ht0)
   let zd := -k*s/(2*h*T t^2)
   let R := Y t*(zd/z t)
-  have dz : HasDerivAt z zd t := isotropicArg_hasDerivAt hh ht0 dt du hsq
+  have dz : HasDerivAt z zd t := isotropic_arg_hasDerivAt hh ht0 dt du hsq
   have eR : zd/z t = -k*s/(A t*T t) := by dsimp only [zd, z]; field_simp
   have dA := (dt.const_mul h).fun_add (du.const_mul k)
   have dy : HasDerivAt Y (n*R) t := by
@@ -126,7 +126,7 @@ private theorem isotropicSinCut_thin (E : HeadInterpretation ℂ) :
     have dU : HasDerivAt U (-(env "d")*T v) v := by
       simpa only [Function.comp_def, T, U, neg_mul, mul_neg, neg_neg, mul_comm] using (Complex.hasDerivAt_cos _).comp v dV
     have hsq : T v^2+U v^2=1 := by simp [T,U,add_comm, Complex.sin_sq_add_cos_sq]
-    have hd := (isotropicArg_hasDerivAt hh hv dT dU hsq (k := env "a")).const_sub 1
+    have hd := (isotropic_arg_hasDerivAt hh hv dT dU hsq (k := env "a")).const_sub 1
     refine ⟨?_, neg_ne_zero.mpr (div_ne_zero (mul_ne_zero (neg_ne_zero.mpr hk) (by simpa using hs))
       (mul_ne_zero (mul_ne_zero two_ne_zero hh) (pow_ne_zero 2 hv)))⟩
     convert hd using 1
@@ -201,7 +201,7 @@ theorem rubi04_01_05Rule013SinPowerTimesPowerOfLinearInCosAndSinClosedFormAwayFr
       simpa only [Function.comp_def, T, U, neg_mul, mul_neg, neg_neg, mul_comm] using (Complex.hasDerivAt_cos _).comp t dV
     have hsq : T t^2+U t^2=1 := by simp [T,U,add_comm, Complex.sin_sq_add_cos_sq]
     have hAe (v : ℂ) : b*T v+a*U v = A v := by simp [A,T,U,add_comm]
-    have main := isotropicTrig_hypergeom_deriv E hb ha (s := d) (by simpa using hs0)
+    have main := isotropic_trig_hypergeom_deriv E hb ha (s := d) (by simpa using hs0)
       (by linear_combination hab) hN' hn0 dT dU hsq hT.self_of_nhds ((hAe t).symm ▸ hA.self_of_nhds)
       (show 1-(b*T t+a*U t)/(2*b*T t) ∈ Complex.slitPlane by rw [hAe]; exact hZ.self_of_nhds)
     refine (main.congr_of_eventuallyEq (ht0.mono fun v ht => ?_)).congr_deriv ?_
@@ -263,7 +263,7 @@ private theorem isotropicCosCut_thin (E : HeadInterpretation ℂ) :
     have dU : HasDerivAt U (-(-env "d")*T v) v := by
       simpa only [Function.comp_def, T, U, neg_mul, mul_neg, neg_neg, mul_comm] using (Complex.hasDerivAt_sin _).comp v dV
     have hsq : T v^2+U v^2=1 := by simp [T,U,add_comm, Complex.sin_sq_add_cos_sq]
-    have hd := (isotropicArg_hasDerivAt hh hv dT dU hsq (k := env "b")).const_sub 1
+    have hd := (isotropic_arg_hasDerivAt hh hv dT dU hsq (k := env "b")).const_sub 1
     refine ⟨?_, neg_ne_zero.mpr (div_ne_zero (mul_ne_zero (neg_ne_zero.mpr hk) (by simpa using hs))
       (mul_ne_zero (mul_ne_zero two_ne_zero hh) (pow_ne_zero 2 hv)))⟩
     convert hd using 1
@@ -337,7 +337,7 @@ theorem rubi04_01_05Rule014CosPowerTimesPowerOfLinearInCosAndSinClosedFormAwayFr
       simpa only [Function.comp_def, T, U, neg_mul, mul_neg, neg_neg, mul_comm] using (Complex.hasDerivAt_sin _).comp t dV
     have hsq : T t^2+U t^2=1 := by simp [T,U,add_comm, Complex.sin_sq_add_cos_sq]
     have hAe (v : ℂ) : a*T v+b*U v = A v := by simp [A,T,U,add_comm]
-    have main := isotropicTrig_hypergeom_deriv E ha hb (s := -d) (by simpa using hs0)
+    have main := isotropic_trig_hypergeom_deriv E ha hb (s := -d) (by simpa using hs0)
       (hab) hN' hn0 dT dU hsq hT.self_of_nhds ((hAe t).symm ▸ hA.self_of_nhds)
       (show 1-(a*T t+b*U t)/(2*a*T t) ∈ Complex.slitPlane by rw [hAe]; exact hZ.self_of_nhds)
     refine (main.congr_of_eventuallyEq (ht0.mono fun v ht => ?_)).congr_deriv ?_

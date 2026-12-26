@@ -14,7 +14,7 @@ namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
-private theorem affineSine_hypergeom_deriv (E : HeadInterpretation ℂ) {a b e f g m t : ℂ}
+private theorem affine_sine_hypergeom_deriv (E : HeadInterpretation ℂ) {a b e f g m t : ℂ}
     (hD : a+b ≠ 0) (hK : b-a ≠ 0) (hf : f ≠ 0)
     (hm : ¬ IsNonpositiveInteger (m+1))
     (hC : (PowerExtension.complexWithHeads E).powDefined (g * Complex.cos (e+f*t)) (-(m+1)))
@@ -148,14 +148,14 @@ def rubi04_01_01_02Rule032CosPowerTimesPowerOfLinearInSinClosedFormAwayFromBranc
 noncomputable def rubi04_01_01_02Rule032CosPowerTimesPowerOfLinearInSinClosedFormAwayFromBranchCuts.heads : List HeadSemantics :=
   rubi04_01_01_02Rule032CosPowerTimesPowerOfLinearInSinClosedForm.heads
 
-private theorem affineSineDenom {u : ℂ} (hc : Complex.cos u ≠ 0) : 1 + Complex.sin u ≠ 0 := by
+private theorem affine_sine_denom_ne_zero {u : ℂ} (hc : Complex.cos u ≠ 0) : 1 + Complex.sin u ≠ 0 := by
   intro h
   have hs := Complex.sin_sq_add_cos_sq u
   have h' : Complex.sin u = -1 := by linear_combination h
   rw [h'] at hs
   exact (pow_ne_zero 2 hc) (by linear_combination hs)
 
-private theorem affineSineHypergeometric_cut_is_thin (E : HeadInterpretation ℂ) :
+private theorem affineSineHypergeometricCut_is_thin (E : HeadInterpretation ℂ) :
     let R := rubi04_01_01_02Rule032CosPowerTimesPowerOfLinearInSinClosedFormAwayFromBranchCuts
     BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
       "x" R.conditions R.body R.offCutComplex := by
@@ -180,14 +180,14 @@ private theorem affineSineHypergeometric_cut_is_thin (E : HeadInterpretation ℂ
   refine ⟨hcos.mono fun v hv => ?_, ?_⟩
   · simp [affineSineHypergeometricCut, DefinedWithPowers, evalWithPowers,
       FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex,
-      mul_ne_zero hD (affineSineDenom hv)]
+      mul_ne_zero hD (affine_sine_denom_ne_zero hv)]
   · refine ⟨fun v => -(2*(env "b"-env "a")*env "f"*Complex.cos (env "e"+env "f"*v)) /
         ((env "a"+env "b")*(1+Complex.sin (env "e"+env "f"*v))^2), ?_⟩
     filter_upwards [nhdsWithin_le_nhds hcos] with v hv
     have dx : HasDerivAt (fun v => env "e"+env "f"*v) (env "f") v := by
       simpa using ((hasDerivAt_id' v).const_mul (env "f")).const_add (env "e")
     have ds := (Complex.hasDerivAt_sin _).comp v dx
-    have hd := affineSineDenom hv
+    have hd := affine_sine_denom_ne_zero hv
     refine ⟨?_, div_ne_zero (neg_ne_zero.mpr (mul_ne_zero (mul_ne_zero (mul_ne_zero two_ne_zero hK) hf) hv))
       (mul_ne_zero hD (pow_ne_zero 2 hd))⟩
     simp only [affineSineHypergeometricCut, evalWithPowers, Function.update_self, Function.update_of_ne,
@@ -205,7 +205,7 @@ theorem rubi04_01_01_02Rule032CosPowerTimesPowerOfLinearInSinClosedFormAwayFromB
       rubi04_01_01_02Rule032CosPowerTimesPowerOfLinearInSinClosedFormAwayFromBranchCuts.heads .complex := by
   let R := rubi04_01_01_02Rule032CosPowerTimesPowerOfLinearInSinClosedFormAwayFromBranchCuts
   refine ⟨hypergeometric2F1_allHeadsHaveMeaning_complex, fun E hE =>
-    ⟨affineSineHypergeometric_cut_is_thin E, ?_⟩⟩
+    ⟨affineSineHypergeometricCut_is_thin E, ?_⟩⟩
   change AntiderivativeHoldsForAllExponents (FieldInterpretation.complex.withHeadInterpretation E)
     (PowerExtension.complexWithHeads E) "x" R.conditions (undefinedOnBranchCutsOf R.body R.offCutComplex) R.result
   intro env hc t hF
@@ -272,7 +272,7 @@ theorem rubi04_01_01_02Rule032CosPowerTimesPowerOfLinearInSinClosedFormAwayFromB
     have hA' := hA.mono fun v hv => K.defined_of_eq_add_int (q := m+1) 1 hv (by simp)
     repeat' first | assumption | apply And.intro
     exact .inl ⟨⟨hf,hD⟩,hm0⟩
-  · have main := affineSine_hypergeom_deriv E hD hK hf hM hC.self_of_nhds hA.self_of_nhds hB.self_of_nhds
+  · have main := affine_sine_hypergeom_deriv E hD hK hf hM hC.self_of_nhds hA.self_of_nhds hB.self_of_nhds
     refine main.congr_of_eventuallyEq (.of_forall fun v => ?_)
     change g * (g * Complex.cos (e+f*v)) ^ (-(m+1) + -1) * (1 + -S v) * A v^(m+1) *
       ((b + -a)*(1 + -S v)*((D v)⁻¹*(a+b)⁻¹))^(m*2⁻¹) * ((m+1)⁻¹*((a+b)⁻¹*f⁻¹)) *
