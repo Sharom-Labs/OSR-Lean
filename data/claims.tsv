@@ -12,6 +12,7 @@ Chapter01.Section01_01_02_07.ProofsRules026To041OfLinearPowerByReduction	dtj2000
 Chapter01.Section01_01_02_07.ProofsRules053To067ByRewriting	dtj2000	2026-12-26	84
 Chapter01.Section01_01_02_08.ProofsRules079To103OfLinearPower	dtj2000	2026-12-26	84
 Chapter01.Section01_01_03_01.ProofsRules001To029	dtj2000	2026-12-26	84
+Chapter01.Section01_01_03_02.ProofsRules019To080OfXPowerByReduction	dtj2000	2026-12-26	84
 Chapter01.Section01_01_03_02.ProofsRules055To074OfXPowerByReduction	dtj2000	2026-12-26	84
 Chapter01.Section01_01_03_03.ProofsRules001To027OfTwoBinomialPowers	dtj2000	2026-12-26	84
 Chapter01.Section01_01_03_04.ProofsRules041To048ByExpansion	dtj2000	2026-12-26	84
@@ -19,11 +20,15 @@ Chapter01.Section01_02_01_02.ProofsQuadraticCubeRootLinearFractions	dtj2000	2026
 Chapter01.Section01_02_01_02.ProofsRule088AndVersion4_16Rules002To017	dtj2000	2026-12-26	84
 Chapter01.Section01_02_01_02.ProofsUnreleasedRules129To130AndVersion4_16Rules119To128	dtj2000	2026-12-26	84
 Chapter01.Section01_02_01_02.ProofsVersion4_16Rules057To067OfLinearPower	dtj2000	2026-12-26	84
+Chapter01.Section01_02_01_03.ProofsRule099SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticClosedForm	dtj2000	2026-12-26	84
 Chapter01.Section01_02_01_03.ProofsRules002To008OfQuadraticPowerAndTwoLinearPowersByRewriting	csp256	2026-12-19	
 Chapter01.Section01_02_01_03.ProofsRules028To036OfQuadraticPowerAndTwoLinearPowersByRewriting	csp256	2026-12-19	
 Chapter01.Section01_02_01_03.ProofsRules054To066OfLinearAndQuadraticPowerByReduction	csp256	2026-12-19	
 Chapter01.Section01_02_01_03.ProofsRules081To100	csp256	2026-12-19	
 Chapter01.Section01_02_01_03.ProofsRules117To118OfTwoLinearPowers	csp256	2026-12-19	
+Chapter01.Section01_02_01_09.ProofsAbsoluteValues	dtj2000	2026-12-26	84
+Chapter01.Section01_02_01_09.ProofsRules001To017OfPolynomialByRewriting	dtj2000	2026-12-26	84
+Chapter01.Section01_02_02_07.ProofsRules013To016OfQuadraticBinomialInClosedForm	dtj2000	2026-12-26	84
 Chapter01.Section01_04_03.ProofsCubicBinomialLinearFractions	dtj2000	2026-12-26	84
 Chapter01.Section01_04_03.ProofsRules029To053ByExpansion	dtj2000	2026-12-26	84
 Chapter01.Section01_04_03.ProofsRules054To063OfSumOfXPowerAndSqrtBinomial	dtj2000	2026-12-26	84
