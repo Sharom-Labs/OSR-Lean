@@ -3,7 +3,7 @@
 export PATH := env_var('HOME') + "/.elan/bin:" + env_var('HOME') + "/.cargo/bin:" + env_var('PATH')
 
 # Loial builds Lake projects faster (https://github.com/Sharom-Labs/Loial).  This version is used everywhere.
-loial_rev := "2385de5d545c9354fee4db3b3730ce7c842dc9f8"
+loial_rev := "d7dc21916bd5872af6024397b410d773407e517c"
 loial_dir := env_var_or_default('XDG_CACHE_HOME', env_var('HOME') + "/.cache") + "/loial/" + loial_rev
 loial := loial_dir + "/bin/loial"
 
