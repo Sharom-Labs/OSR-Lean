@@ -247,7 +247,7 @@ theorem rubi06_07_09Rule093SinhOfSquareOfLinearInLogOfXPowerExpansion_holds_real
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi06_07_09Rule093SinhOfSquareOfLinearInLogOfXPowerExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi06_07_09Rule093SinhOfSquareOfLinearInLogOfXPowerExpansion, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
+    simp [rubi06_07_09Rule093SinhOfSquareOfLinearInLogOfXPowerExpansion, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> tauto
   · exact Eventually.of_forall fun w => by simp [rubi06_07_09Rule093SinhOfSquareOfLinearInLogOfXPowerExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1]
   · simp only [rubi06_07_09Rule093SinhOfSquareOfLinearInLogOfXPowerExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
@@ -258,7 +258,7 @@ theorem rubi06_07_09Rule093SinhOfSquareOfLinearInLogOfXPowerExpansion_holds_real
         | exact (hΦ1.const_mul _).add (hΦ2.const_mul _)
         | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)) ?_
     simp only [Real.sinh_eq, Real.cosh_eq]
-    first | ring_nf | (trace_state; sorry)
+    ring_nf
 
 theorem rubi06_07_09Rule093SinhOfSquareOfLinearInLogOfXPowerExpansion_holds_complex_integer_exponents : rubi06_07_09Rule093SinhOfSquareOfLinearInLogOfXPowerExpansion.Holds .complex := by
   show ReductionHolds FieldInterpretation.complex "x" rubi06_07_09Rule093SinhOfSquareOfLinearInLogOfXPowerExpansion.conditions rubi06_07_09Rule093SinhOfSquareOfLinearInLogOfXPowerExpansion.body rubi06_07_09Rule093SinhOfSquareOfLinearInLogOfXPowerExpansion.result rubi06_07_09Rule093SinhOfSquareOfLinearInLogOfXPowerExpansion.integrals
@@ -268,7 +268,7 @@ theorem rubi06_07_09Rule093SinhOfSquareOfLinearInLogOfXPowerExpansion_holds_comp
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi06_07_09Rule093SinhOfSquareOfLinearInLogOfXPowerExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi06_07_09Rule093SinhOfSquareOfLinearInLogOfXPowerExpansion, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
+    simp [rubi06_07_09Rule093SinhOfSquareOfLinearInLogOfXPowerExpansion, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> tauto
   · exact Eventually.of_forall fun w => by simp [rubi06_07_09Rule093SinhOfSquareOfLinearInLogOfXPowerExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1]
   · simp only [rubi06_07_09Rule093SinhOfSquareOfLinearInLogOfXPowerExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
@@ -279,7 +279,7 @@ theorem rubi06_07_09Rule093SinhOfSquareOfLinearInLogOfXPowerExpansion_holds_comp
         | exact (hΦ1.const_mul _).add (hΦ2.const_mul _)
         | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)) ?_
     simp only [Complex.sinh, Complex.cosh]
-    first | ring_nf | (trace_state; sorry)
+    ring_nf
 
 theorem rubi06_07_09Rule094CoshOfSquareOfLinearInLogOfXPowerExpansion_holds_real_integer_exponents : rubi06_07_09Rule094CoshOfSquareOfLinearInLogOfXPowerExpansion.Holds .real := by
   show ReductionHolds FieldInterpretation.real "x" rubi06_07_09Rule094CoshOfSquareOfLinearInLogOfXPowerExpansion.conditions rubi06_07_09Rule094CoshOfSquareOfLinearInLogOfXPowerExpansion.body rubi06_07_09Rule094CoshOfSquareOfLinearInLogOfXPowerExpansion.result rubi06_07_09Rule094CoshOfSquareOfLinearInLogOfXPowerExpansion.integrals
@@ -289,7 +289,7 @@ theorem rubi06_07_09Rule094CoshOfSquareOfLinearInLogOfXPowerExpansion_holds_real
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi06_07_09Rule094CoshOfSquareOfLinearInLogOfXPowerExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi06_07_09Rule094CoshOfSquareOfLinearInLogOfXPowerExpansion, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
+    simp [rubi06_07_09Rule094CoshOfSquareOfLinearInLogOfXPowerExpansion, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> tauto
   · exact Eventually.of_forall fun w => by simp [rubi06_07_09Rule094CoshOfSquareOfLinearInLogOfXPowerExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1]
   · simp only [rubi06_07_09Rule094CoshOfSquareOfLinearInLogOfXPowerExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
@@ -300,7 +300,7 @@ theorem rubi06_07_09Rule094CoshOfSquareOfLinearInLogOfXPowerExpansion_holds_real
         | exact (hΦ1.const_mul _).add (hΦ2.const_mul _)
         | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)) ?_
     simp only [Real.sinh_eq, Real.cosh_eq]
-    first | ring_nf | (trace_state; sorry)
+    ring_nf
 
 theorem rubi06_07_09Rule094CoshOfSquareOfLinearInLogOfXPowerExpansion_holds_complex_integer_exponents : rubi06_07_09Rule094CoshOfSquareOfLinearInLogOfXPowerExpansion.Holds .complex := by
   show ReductionHolds FieldInterpretation.complex "x" rubi06_07_09Rule094CoshOfSquareOfLinearInLogOfXPowerExpansion.conditions rubi06_07_09Rule094CoshOfSquareOfLinearInLogOfXPowerExpansion.body rubi06_07_09Rule094CoshOfSquareOfLinearInLogOfXPowerExpansion.result rubi06_07_09Rule094CoshOfSquareOfLinearInLogOfXPowerExpansion.integrals
@@ -310,7 +310,7 @@ theorem rubi06_07_09Rule094CoshOfSquareOfLinearInLogOfXPowerExpansion_holds_comp
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi06_07_09Rule094CoshOfSquareOfLinearInLogOfXPowerExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi06_07_09Rule094CoshOfSquareOfLinearInLogOfXPowerExpansion, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
+    simp [rubi06_07_09Rule094CoshOfSquareOfLinearInLogOfXPowerExpansion, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> tauto
   · exact Eventually.of_forall fun w => by simp [rubi06_07_09Rule094CoshOfSquareOfLinearInLogOfXPowerExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1]
   · simp only [rubi06_07_09Rule094CoshOfSquareOfLinearInLogOfXPowerExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
@@ -321,7 +321,7 @@ theorem rubi06_07_09Rule094CoshOfSquareOfLinearInLogOfXPowerExpansion_holds_comp
         | exact (hΦ1.const_mul _).add (hΦ2.const_mul _)
         | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)) ?_
     simp only [Complex.sinh, Complex.cosh]
-    first | ring_nf | (trace_state; sorry)
+    ring_nf
 
 theorem rubi06_07_09Rule095XPowerTimesSinhOfSquareOfLinearInLogOfXPowerExpansion_holds_real_integer_exponents : rubi06_07_09Rule095XPowerTimesSinhOfSquareOfLinearInLogOfXPowerExpansion.Holds .real := by
   show ReductionHolds FieldInterpretation.real "x" rubi06_07_09Rule095XPowerTimesSinhOfSquareOfLinearInLogOfXPowerExpansion.conditions rubi06_07_09Rule095XPowerTimesSinhOfSquareOfLinearInLogOfXPowerExpansion.body rubi06_07_09Rule095XPowerTimesSinhOfSquareOfLinearInLogOfXPowerExpansion.result rubi06_07_09Rule095XPowerTimesSinhOfSquareOfLinearInLogOfXPowerExpansion.integrals
@@ -331,7 +331,7 @@ theorem rubi06_07_09Rule095XPowerTimesSinhOfSquareOfLinearInLogOfXPowerExpansion
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi06_07_09Rule095XPowerTimesSinhOfSquareOfLinearInLogOfXPowerExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi06_07_09Rule095XPowerTimesSinhOfSquareOfLinearInLogOfXPowerExpansion, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
+    simp [rubi06_07_09Rule095XPowerTimesSinhOfSquareOfLinearInLogOfXPowerExpansion, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> tauto
   · exact Eventually.of_forall fun w => by simp [rubi06_07_09Rule095XPowerTimesSinhOfSquareOfLinearInLogOfXPowerExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1]
   · simp only [rubi06_07_09Rule095XPowerTimesSinhOfSquareOfLinearInLogOfXPowerExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
@@ -342,7 +342,7 @@ theorem rubi06_07_09Rule095XPowerTimesSinhOfSquareOfLinearInLogOfXPowerExpansion
         | exact (hΦ1.const_mul _).add (hΦ2.const_mul _)
         | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)) ?_
     simp only [Real.sinh_eq, Real.cosh_eq]
-    first | ring_nf | (trace_state; sorry)
+    ring_nf
 
 theorem rubi06_07_09Rule095XPowerTimesSinhOfSquareOfLinearInLogOfXPowerExpansion_holds_complex_integer_exponents : rubi06_07_09Rule095XPowerTimesSinhOfSquareOfLinearInLogOfXPowerExpansion.Holds .complex := by
   show ReductionHolds FieldInterpretation.complex "x" rubi06_07_09Rule095XPowerTimesSinhOfSquareOfLinearInLogOfXPowerExpansion.conditions rubi06_07_09Rule095XPowerTimesSinhOfSquareOfLinearInLogOfXPowerExpansion.body rubi06_07_09Rule095XPowerTimesSinhOfSquareOfLinearInLogOfXPowerExpansion.result rubi06_07_09Rule095XPowerTimesSinhOfSquareOfLinearInLogOfXPowerExpansion.integrals
@@ -352,7 +352,7 @@ theorem rubi06_07_09Rule095XPowerTimesSinhOfSquareOfLinearInLogOfXPowerExpansion
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi06_07_09Rule095XPowerTimesSinhOfSquareOfLinearInLogOfXPowerExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi06_07_09Rule095XPowerTimesSinhOfSquareOfLinearInLogOfXPowerExpansion, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
+    simp [rubi06_07_09Rule095XPowerTimesSinhOfSquareOfLinearInLogOfXPowerExpansion, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> tauto
   · exact Eventually.of_forall fun w => by simp [rubi06_07_09Rule095XPowerTimesSinhOfSquareOfLinearInLogOfXPowerExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1]
   · simp only [rubi06_07_09Rule095XPowerTimesSinhOfSquareOfLinearInLogOfXPowerExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
@@ -363,7 +363,7 @@ theorem rubi06_07_09Rule095XPowerTimesSinhOfSquareOfLinearInLogOfXPowerExpansion
         | exact (hΦ1.const_mul _).add (hΦ2.const_mul _)
         | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)) ?_
     simp only [Complex.sinh, Complex.cosh]
-    first | ring_nf | (trace_state; sorry)
+    ring_nf
 
 theorem rubi06_07_09Rule096XPowerTimesCoshOfSquareOfLinearInLogOfXPowerExpansion_holds_real_integer_exponents : rubi06_07_09Rule096XPowerTimesCoshOfSquareOfLinearInLogOfXPowerExpansion.Holds .real := by
   show ReductionHolds FieldInterpretation.real "x" rubi06_07_09Rule096XPowerTimesCoshOfSquareOfLinearInLogOfXPowerExpansion.conditions rubi06_07_09Rule096XPowerTimesCoshOfSquareOfLinearInLogOfXPowerExpansion.body rubi06_07_09Rule096XPowerTimesCoshOfSquareOfLinearInLogOfXPowerExpansion.result rubi06_07_09Rule096XPowerTimesCoshOfSquareOfLinearInLogOfXPowerExpansion.integrals
@@ -373,7 +373,7 @@ theorem rubi06_07_09Rule096XPowerTimesCoshOfSquareOfLinearInLogOfXPowerExpansion
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi06_07_09Rule096XPowerTimesCoshOfSquareOfLinearInLogOfXPowerExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi06_07_09Rule096XPowerTimesCoshOfSquareOfLinearInLogOfXPowerExpansion, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
+    simp [rubi06_07_09Rule096XPowerTimesCoshOfSquareOfLinearInLogOfXPowerExpansion, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> tauto
   · exact Eventually.of_forall fun w => by simp [rubi06_07_09Rule096XPowerTimesCoshOfSquareOfLinearInLogOfXPowerExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1]
   · simp only [rubi06_07_09Rule096XPowerTimesCoshOfSquareOfLinearInLogOfXPowerExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
@@ -384,7 +384,7 @@ theorem rubi06_07_09Rule096XPowerTimesCoshOfSquareOfLinearInLogOfXPowerExpansion
         | exact (hΦ1.const_mul _).add (hΦ2.const_mul _)
         | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)) ?_
     simp only [Real.sinh_eq, Real.cosh_eq]
-    first | ring_nf | (trace_state; sorry)
+    ring_nf
 
 theorem rubi06_07_09Rule096XPowerTimesCoshOfSquareOfLinearInLogOfXPowerExpansion_holds_complex_integer_exponents : rubi06_07_09Rule096XPowerTimesCoshOfSquareOfLinearInLogOfXPowerExpansion.Holds .complex := by
   show ReductionHolds FieldInterpretation.complex "x" rubi06_07_09Rule096XPowerTimesCoshOfSquareOfLinearInLogOfXPowerExpansion.conditions rubi06_07_09Rule096XPowerTimesCoshOfSquareOfLinearInLogOfXPowerExpansion.body rubi06_07_09Rule096XPowerTimesCoshOfSquareOfLinearInLogOfXPowerExpansion.result rubi06_07_09Rule096XPowerTimesCoshOfSquareOfLinearInLogOfXPowerExpansion.integrals
@@ -394,7 +394,7 @@ theorem rubi06_07_09Rule096XPowerTimesCoshOfSquareOfLinearInLogOfXPowerExpansion
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi06_07_09Rule096XPowerTimesCoshOfSquareOfLinearInLogOfXPowerExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi06_07_09Rule096XPowerTimesCoshOfSquareOfLinearInLogOfXPowerExpansion, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
+    simp [rubi06_07_09Rule096XPowerTimesCoshOfSquareOfLinearInLogOfXPowerExpansion, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> tauto
   · exact Eventually.of_forall fun w => by simp [rubi06_07_09Rule096XPowerTimesCoshOfSquareOfLinearInLogOfXPowerExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1]
   · simp only [rubi06_07_09Rule096XPowerTimesCoshOfSquareOfLinearInLogOfXPowerExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
@@ -405,7 +405,7 @@ theorem rubi06_07_09Rule096XPowerTimesCoshOfSquareOfLinearInLogOfXPowerExpansion
         | exact (hΦ1.const_mul _).add (hΦ2.const_mul _)
         | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)) ?_
     simp only [Complex.sinh, Complex.cosh]
-    first | ring_nf | (trace_state; sorry)
+    ring_nf
 
 end
 

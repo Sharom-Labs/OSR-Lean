@@ -597,12 +597,12 @@ theorem rubi07_03_04Rule097PowerOfLinearInArctanhOverProductOfXSquaredAndSqrtQua
     have hs := Real.sqrt_ne_zero'.2 (hb.2.2.1)
     have hle := (hb.2.2.1).le
     simp [Defined, eval, FieldInterpretation.real, hk, i2, im1, ep, ep', show ¬ k - 1 < 0 by omega]
-    first | done | tauto | (trace_state; sorry)
+    first | done | tauto
   · filter_upwards [hF] with w hw
     have hb := hBody w hw
     have hle := (hb.2.2.1).le
     simp [rubi07_03_04Rule097PowerOfLinearInArctanhOverProductOfXSquaredAndSqrtQuadraticBinomialReduction, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, hk, i2, im1, show ¬ k < 0 by omega, hd0]
-    first | done | tauto | (trace_state; sorry)
+    first | done | tauto
   · simp only [rubi07_03_04Rule097PowerOfLinearInArctanhOverProductOfXSquaredAndSqrtQuadraticBinomialReduction, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1") ((env "a" + env "b" * Real.artanh (env "c" * t)) ^ (k - 1) * (t * Real.sqrt (env "d" + env "e" * t ^ 2))⁻¹) t := by
       convert hΦ using 1; simp [eval, FieldInterpretation.real, hk, i2, im1, ep, ep']
@@ -673,12 +673,12 @@ theorem rubi07_03_04Rule097PowerOfLinearInArctanhOverProductOfXSquaredAndSqrtQua
     have hs := Real.sqrt_ne_zero'.2 (hb.2.2.1)
     have hle := (hb.2.2.1).le
     simp [Defined, eval, FieldInterpretation.real, hk, i2, im1, ep, ep', show ¬ k - 1 < 0 by omega]
-    first | done | tauto | (trace_state; sorry)
+    first | done | tauto
   · filter_upwards [hF] with w hw
     have hb := hBody w hw
     have hle := (hb.2.2.1).le
     simp [rubi07_03_04Rule097PowerOfLinearInArctanhOverProductOfXSquaredAndSqrtQuadraticBinomialReductionCopyFrom07_03_01, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, hk, i2, im1, show ¬ k < 0 by omega, hd0]
-    first | done | tauto | (trace_state; sorry)
+    first | done | tauto
   · simp only [rubi07_03_04Rule097PowerOfLinearInArctanhOverProductOfXSquaredAndSqrtQuadraticBinomialReductionCopyFrom07_03_01, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1") ((env "a" + env "b" * Real.artanh (env "c" * t)) ^ (k - 1) * (t * Real.sqrt (env "d" + env "e" * t ^ 2))⁻¹) t := by
       convert hΦ using 1; simp [eval, FieldInterpretation.real, hk, i2, im1, ep, ep']
@@ -762,7 +762,7 @@ theorem rubi07_03_04Rule099XPowerTimesPowerOfLinearInArctanhOverSqrtQuadraticBin
     have hsq : Real.sqrt (env "d" + env "e" * w ^ 2) ≠ 0 := by tauto
     have hle : 0 ≤ (env "d" + env "e" * w ^ 2) := by tauto
     have hlt : 0 < (env "d" + env "e" * w ^ 2) := lt_of_le_of_ne hle (fun h0 => hsq (by rw [← h0, Real.sqrt_zero]))
-    first | tauto | (trace_state; sorry)
+    tauto
   obtain ⟨hd1, hd2, hQ, hf0, ht0⟩ := hBody t hF.self_of_nhds
   have hd0 : env "d" ≠ 0 := by
     intro h0; rw [he, h0] at hQ; simp at hQ
@@ -773,12 +773,12 @@ theorem rubi07_03_04Rule099XPowerTimesPowerOfLinearInArctanhOverSqrtQuadraticBin
       have hs := Real.sqrt_ne_zero'.2 (hb.2.2.1)
       have hle := (hb.2.2.1).le
       simp [Defined, eval, FieldInterpretation.real, hk, i2, im1, ep, ep', em1, em2, show ¬ k - 1 < 0 by omega, show ¬ k < 0 by omega]
-      first | done | tauto | (trace_state; sorry)
+      first | done | tauto
   · filter_upwards [hF] with w hw
     have hb := hBody w hw
     have hle := (hb.2.2.1).le
     simp [rubi07_03_04Rule099XPowerTimesPowerOfLinearInArctanhOverSqrtQuadraticBinomialReduction, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, hk, i2, im1, em1, show ¬ k < 0 by omega, hd0, hm1']
-    first | done | tauto | (trace_state; sorry)
+    first | done | tauto
   · simp only [rubi07_03_04Rule099XPowerTimesPowerOfLinearInArctanhOverSqrtQuadraticBinomialReduction, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     have hΦ1' : HasDerivAt (Φ "I1") ((env "f" * t) ^ (km + 1) * (env "a" + env "b" * Real.artanh (env "c" * t)) ^ (k - 1) * (Real.sqrt (env "d" + env "e" * t ^ 2))⁻¹) t := by
@@ -826,7 +826,7 @@ theorem rubi07_03_04Rule099XPowerTimesPowerOfLinearInArctanhOverSqrtQuadraticBin
     push_cast
     have hm1x : 1 + (km : ℝ) ≠ 0 := by rw [add_comm]; exact hm1
     field_simp
-    first | ring1 | (push_cast; ring1) | (simp only [Int.cast_add, Int.cast_one]; ring1) | (trace_state; sorry)
+    first | ring1 | (push_cast; ring1) | (simp only [Int.cast_add, Int.cast_one]; ring1)
 
 theorem rubi07_03_04Rule099XPowerTimesPowerOfLinearInArctanhOverSqrtQuadraticBinomialReductionCopyFrom07_03_01_holds_real_integer_exponents : rubi07_03_04Rule099XPowerTimesPowerOfLinearInArctanhOverSqrtQuadraticBinomialReductionCopyFrom07_03_01.Holds .real := by
   show ReductionHolds FieldInterpretation.real "x" rubi07_03_04Rule099XPowerTimesPowerOfLinearInArctanhOverSqrtQuadraticBinomialReductionCopyFrom07_03_01.conditions rubi07_03_04Rule099XPowerTimesPowerOfLinearInArctanhOverSqrtQuadraticBinomialReductionCopyFrom07_03_01.body rubi07_03_04Rule099XPowerTimesPowerOfLinearInArctanhOverSqrtQuadraticBinomialReductionCopyFrom07_03_01.result rubi07_03_04Rule099XPowerTimesPowerOfLinearInArctanhOverSqrtQuadraticBinomialReductionCopyFrom07_03_01.integrals
@@ -866,7 +866,7 @@ theorem rubi07_03_04Rule099XPowerTimesPowerOfLinearInArctanhOverSqrtQuadraticBin
     have hsq : Real.sqrt (env "d" + env "e" * w ^ 2) ≠ 0 := by tauto
     have hle : 0 ≤ (env "d" + env "e" * w ^ 2) := by tauto
     have hlt : 0 < (env "d" + env "e" * w ^ 2) := lt_of_le_of_ne hle (fun h0 => hsq (by rw [← h0, Real.sqrt_zero]))
-    first | tauto | (trace_state; sorry)
+    tauto
   obtain ⟨hd1, hd2, hQ, hf0, ht0⟩ := hBody t hF.self_of_nhds
   have hd0 : env "d" ≠ 0 := by
     intro h0; rw [he, h0] at hQ; simp at hQ
@@ -877,12 +877,12 @@ theorem rubi07_03_04Rule099XPowerTimesPowerOfLinearInArctanhOverSqrtQuadraticBin
       have hs := Real.sqrt_ne_zero'.2 (hb.2.2.1)
       have hle := (hb.2.2.1).le
       simp [Defined, eval, FieldInterpretation.real, hk, i2, im1, ep, ep', em1, em2, show ¬ k - 1 < 0 by omega, show ¬ k < 0 by omega]
-      first | done | tauto | (trace_state; sorry)
+      first | done | tauto
   · filter_upwards [hF] with w hw
     have hb := hBody w hw
     have hle := (hb.2.2.1).le
     simp [rubi07_03_04Rule099XPowerTimesPowerOfLinearInArctanhOverSqrtQuadraticBinomialReductionCopyFrom07_03_01, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, hk, i2, im1, em1, show ¬ k < 0 by omega, hd0, hm1']
-    first | done | tauto | (trace_state; sorry)
+    first | done | tauto
   · simp only [rubi07_03_04Rule099XPowerTimesPowerOfLinearInArctanhOverSqrtQuadraticBinomialReductionCopyFrom07_03_01, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     have hΦ1' : HasDerivAt (Φ "I1") ((env "f" * t) ^ (km + 1) * (env "a" + env "b" * Real.artanh (env "c" * t)) ^ (k - 1) * (Real.sqrt (env "d" + env "e" * t ^ 2))⁻¹) t := by
@@ -930,7 +930,7 @@ theorem rubi07_03_04Rule099XPowerTimesPowerOfLinearInArctanhOverSqrtQuadraticBin
     push_cast
     have hm1x : 1 + (km : ℝ) ≠ 0 := by rw [add_comm]; exact hm1
     field_simp
-    first | ring1 | (push_cast; ring1) | (simp only [Int.cast_add, Int.cast_one]; ring1) | (trace_state; sorry)
+    first | ring1 | (push_cast; ring1) | (simp only [Int.cast_add, Int.cast_one]; ring1)
 
 end
 

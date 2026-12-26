@@ -617,10 +617,10 @@ theorem rubi04_07_09Rule098TwoTansReduction_holds_real_integer_exponents : rubi0
     subst hi
     filter_upwards [hF] with w hw
     simp [rubi04_07_09Rule098TwoTansReduction, Defined, eval, FieldInterpretation.real, i2, im1, RealFunctions.sec, RealFunctions.csc, Real.tan_eq_sin_div_cos, Real.cot_eq_cos_div_sin] at hw ⊢ <;>
-    first | tauto | (trace_state; sorry)
+    tauto
   · filter_upwards [hF] with w hw
     simp [rubi04_07_09Rule098TwoTansReduction, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1, RealFunctions.sec, RealFunctions.csc, Real.tan_eq_sin_div_cos, Real.cot_eq_cos_div_sin] at hw ⊢
-    first | tauto | (trace_state; sorry)
+    tauto
   · simp only [rubi04_07_09Rule098TwoTansReduction, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have ht := hF.self_of_nhds
     simp [rubi04_07_09Rule098TwoTansReduction, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1, RealFunctions.sec, RealFunctions.csc, Real.tan_eq_sin_div_cos, Real.cot_eq_cos_div_sin] at ht hΦ ⊢
@@ -697,10 +697,10 @@ theorem rubi04_07_09Rule099TwoCotsReduction_holds_real_integer_exponents : rubi0
     subst hi
     filter_upwards [hF] with w hw
     simp [rubi04_07_09Rule099TwoCotsReduction, Defined, eval, FieldInterpretation.real, i2, im1, RealFunctions.sec, RealFunctions.csc, Real.tan_eq_sin_div_cos, Real.cot_eq_cos_div_sin] at hw ⊢ <;>
-    first | tauto | (trace_state; sorry)
+    tauto
   · filter_upwards [hF] with w hw
     simp [rubi04_07_09Rule099TwoCotsReduction, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1, RealFunctions.sec, RealFunctions.csc, Real.tan_eq_sin_div_cos, Real.cot_eq_cos_div_sin] at hw ⊢
-    first | tauto | (trace_state; sorry)
+    tauto
   · simp only [rubi04_07_09Rule099TwoCotsReduction, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have ht := hF.self_of_nhds
     simp [rubi04_07_09Rule099TwoCotsReduction, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1, RealFunctions.sec, RealFunctions.csc, Real.tan_eq_sin_div_cos, Real.cot_eq_cos_div_sin] at ht hΦ ⊢
@@ -775,7 +775,6 @@ theorem rubi04_07_09Rule096TwoSecsExpansion_not_holds_real_integer_exponents : �
     first
       | (exact ⟨hv, by rw [add_comm, Real.cos_add_pi]; simpa using hv⟩)
       | (refine ⟨hv, ?_⟩; rw [add_comm, Real.cos_add_pi]; simpa using hv)
-      | (trace_state; sorry)
   · simp only [rubi04_07_09Rule096TwoSecsExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     simp [List.lookup]
     exact ⟨hasDerivAt_mul_const _, hasDerivAt_mul_const _⟩
@@ -798,7 +797,6 @@ theorem rubi04_07_09Rule097TwoCscsExpansion_not_holds_real_integer_exponents : �
     first
       | (exact ⟨hv, by rw [add_comm, Real.sin_add_pi]; simpa using hv⟩)
       | (refine ⟨hv, ?_⟩; rw [add_comm, Real.sin_add_pi]; simpa using hv)
-      | (trace_state; sorry)
   · simp only [rubi04_07_09Rule097TwoCscsExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     simp [List.lookup]
     exact ⟨hasDerivAt_mul_const _, hasDerivAt_mul_const _⟩

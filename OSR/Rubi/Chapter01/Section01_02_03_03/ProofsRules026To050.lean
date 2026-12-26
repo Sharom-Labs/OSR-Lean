@@ -205,7 +205,7 @@ theorem rubi01_02_03_03Rule035BinomialTimesBinomialPowerReductionNondegenerate_h
   have hBody : ∀ w, Defined I (Function.update env "x" w) rubi01_02_03_03Rule035BinomialTimesBinomialPowerReductionNondegenerate.body → (j < 0 → w ≠ 0) ∧ (env "a" + env "c" * (w ^ j) ^ 2) ≠ 0 := by
     intro w h
     simp [rubi01_02_03_03Rule035BinomialTimesBinomialPowerReductionNondegenerate, Defined, eval, hk_n, hk_p, e2, e2', hsq] at h
-    first | exact ⟨h.1, h.2.2 (by omega)⟩ | exact ⟨h.1.1, h.2.2 (by omega)⟩ | (trace_state; sorry)
+    first | exact ⟨h.1, h.2.2 (by omega)⟩ | exact ⟨h.1.1, h.2.2 (by omega)⟩
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi01_02_03_03Rule035BinomialTimesBinomialPowerReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
     subst hi
@@ -330,10 +330,10 @@ theorem rubi01_02_03_03Rule049BinomialPowerTimesTrinomialPowerRewriting_holds_of
       intro hk h0; apply h3 hk; rw [hPQ w h1, h0, mul_zero]
     rcases eq_or_ne j 0 with hj | hj
     · subst hj; simp [Defined, eval, hk_n, hk_p, hk_q, emn, emn2, e2n, esn0, esn1, esn2, esn3, esn4, e0, Toolkit.toInt_two, h_n, h_p, FieldInterpretation.toInt?_cast] at hQ h2 ⊢
-      first | done | simp (config := {contextual := true}) [hQ, h2] | (trace_state; sorry)
+      first | done | simp (config := {contextual := true}) [hQ, h2]
     · have hw0 := h1 hj
       simp (config := {contextual := true}) [Defined, eval, hk_n, hk_p, hk_q, emn, emn2, e2n, esn0, esn1, esn2, esn3, esn4, e0, Toolkit.toInt_two, hw0, hQ, h2]
-      first | done | (trace_state; sorry)
+      done
   · exact Eventually.of_forall fun w => by simp [rubi01_02_03_03Rule049BinomialPowerTimesTrinomialPowerRewriting, Defined, eval, assignmentWithIntegralValues]
   · simp only [rubi01_02_03_03Rule049BinomialPowerTimesTrinomialPowerRewriting, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     obtain ⟨h1, -, -⟩ := hBody t hF.self_of_nhds
@@ -346,7 +346,7 @@ theorem rubi01_02_03_03Rule049BinomialPowerTimesTrinomialPowerRewriting_holds_of
       rcases eq_or_ne j 0 with hj | hj
       · subst hj; simp [h_n, h_p, e0]
       · have ht0 := h1 hj
-        first | ring1 | (rw [zpow_add₀ ht0, zpow_neg]; ring1) | (rw [zpow_sub₀ ht0]; ring1) | (simp [zpow_sub₀ ht0]; ring1) | (trace_state; sorry)
+        first | ring1 | (rw [zpow_add₀ ht0, zpow_neg]; ring1) | (rw [zpow_sub₀ ht0]; ring1) | (simp [zpow_sub₀ ht0]; ring1)
     rw [hfun, heq]
     simpa [rubi01_02_03_03Rule049BinomialPowerTimesTrinomialPowerRewriting] using hΦ
 
@@ -397,10 +397,10 @@ theorem rubi01_02_03_03Rule050TwoBinomialPowersRewriting_holds_of_laws_integer_e
       intro hk h0; apply h3 hk; rw [hPQ w h1, h0, mul_zero]
     rcases eq_or_ne j 0 with hj | hj
     · subst hj; simp [Defined, eval, hk_n, hk_p, hk_q, emn2, e2n, esn0, esn1, esn2, esn3, esn4, e0, Toolkit.toInt_two, h_n, h_p, FieldInterpretation.toInt?_cast] at hQ h2 ⊢
-      first | done | simp (config := {contextual := true}) [hQ, h2] | (trace_state; sorry)
+      first | done | simp (config := {contextual := true}) [hQ, h2]
     · have hw0 := h1 hj
       simp (config := {contextual := true}) [Defined, eval, hk_n, hk_p, hk_q, emn2, e2n, esn0, esn1, esn2, esn3, esn4, e0, Toolkit.toInt_two, hw0, hQ, h2]
-      first | done | (trace_state; sorry)
+      done
   · exact Eventually.of_forall fun w => by simp [rubi01_02_03_03Rule050TwoBinomialPowersRewriting, Defined, eval, assignmentWithIntegralValues]
   · simp only [rubi01_02_03_03Rule050TwoBinomialPowersRewriting, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     obtain ⟨h1, -, -⟩ := hBody t hF.self_of_nhds
@@ -413,7 +413,7 @@ theorem rubi01_02_03_03Rule050TwoBinomialPowersRewriting_holds_of_laws_integer_e
       rcases eq_or_ne j 0 with hj | hj
       · subst hj; simp [h_n, h_p, e0]
       · have ht0 := h1 hj
-        first | ring1 | (rw [zpow_add₀ ht0, zpow_neg]; ring1) | (rw [zpow_sub₀ ht0]; ring1) | (simp [zpow_sub₀ ht0]; ring1) | (trace_state; sorry)
+        first | ring1 | (rw [zpow_add₀ ht0, zpow_neg]; ring1) | (rw [zpow_sub₀ ht0]; ring1) | (simp [zpow_sub₀ ht0]; ring1)
     rw [hfun, heq]
     simpa [rubi01_02_03_03Rule050TwoBinomialPowersRewriting] using hΦ
 

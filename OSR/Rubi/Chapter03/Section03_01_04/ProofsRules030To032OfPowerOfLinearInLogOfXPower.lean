@@ -98,18 +98,18 @@ theorem rubi03_01_04Rule032TwoLinearPowersTimesPowerOfLinearInLogOfXPowerReducti
       (env "d" + env "e" * w) ≠ 0 ∧ 0 < env "c" * w ^ i := by
     intro w h
     simp [rubi03_01_04Rule032TwoLinearPowersTimesPowerOfLinearInLogOfXPowerReductionNondegenerate, Defined, eval, FieldInterpretation.real, hk_m, hk_q, hk_p, hk_n, eq1, ep1, ep1', em1, hm1, h2, -Real.log_eq_zero, hk0, hkp0] at h
-    first | exact ⟨h.1 (by omega), h.2.2⟩ | exact ⟨h.1.2 (by omega), h.2.2⟩ | exact ⟨h.1.2 (by omega), h.2.2.2⟩ | (trace_state; sorry)
+    first | exact ⟨h.1 (by omega), h.2.2⟩ | exact ⟨h.1.2 (by omega), h.2.2⟩ | exact ⟨h.1.2 (by omega), h.2.2.2⟩
   refine ⟨fun i' hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi03_01_04Rule032TwoLinearPowersTimesPowerOfLinearInLogOfXPowerReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
     subst hi
     filter_upwards [hF] with w hw
     obtain ⟨h1, h3⟩ := hBody w hw
     simp [Defined, eval, FieldInterpretation.real, hk_m, hk_q, hk_p, hk_n, eq1, ep1, ep1', em1, hm1, h2, -Real.log_eq_zero, hk1, hkp1, h1, hw0 w h3]
-    first | exact h3 | done | exact ⟨fun _ => hw0 w h3, h3⟩ | (trace_state; sorry)
+    first | exact h3 | done | exact ⟨fun _ => hw0 w h3, h3⟩
   · filter_upwards [hF] with w hw
     obtain ⟨h1, h3⟩ := hBody w hw
     simp [rubi03_01_04Rule032TwoLinearPowersTimesPowerOfLinearInLogOfXPowerReductionNondegenerate, Defined, eval, FieldInterpretation.real, assignmentWithIntegralValues, hk_m, hk_q, hk_p, hk_n, eq1, ep1, ep1', em1, hm1, h2, -Real.log_eq_zero, hk1, hkp0, h1, hA0]
-    first | exact h3 | done | exact ⟨fun _ => hw0 w h3, h3⟩ | (trace_state; sorry)
+    first | exact h3 | done | exact ⟨fun _ => hw0 w h3, h3⟩
   · simp only [rubi03_01_04Rule032TwoLinearPowersTimesPowerOfLinearInLogOfXPowerReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     obtain ⟨hD0, hpos⟩ := hBody t hF.self_of_nhds
     have ht0 := hw0 t hpos

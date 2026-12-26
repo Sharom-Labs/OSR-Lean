@@ -282,7 +282,7 @@ theorem rubi03_04Rule010XPowerTimesLinearInLogOfBinomialPowerReductionListCopyNo
       (k < 0 → env "f" ≠ 0 ∧ w ≠ 0) ∧ 0 < env "c" * (env "d" + env "e" * w ^ jn) ^ jp ∧ (jn < 0 → w ≠ 0) := by
     intro w h
     simp [rubi03_04Rule010XPowerTimesLinearInLogOfBinomialPowerReductionListCopyNondegenerate, Defined, eval, FieldInterpretation.real, hk_m, hk_n, hk_p, em1, en1, en1', hm1, -Real.log_eq_zero] at h
-    first | tauto | (trace_state; sorry)
+    tauto
   have hw0 : ∀ w, Defined FieldInterpretation.real (Function.update env "x" w) rubi03_04Rule010XPowerTimesLinearInLogOfBinomialPowerReductionListCopyNondegenerate.body → (jn - 1 < 0 → w ≠ 0) := by
     intro w hw h
     obtain ⟨_, _, h3⟩ := hBody w hw

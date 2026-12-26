@@ -175,10 +175,10 @@ theorem rubi01_02_03_04Rule102XPowerTimesBinomialPowerTimesTrinomialPowerRewriti
       intro hk h0; apply h3 hk; rw [hPQ w h1, h0, mul_zero]
     rcases eq_or_ne j 0 with hj | hj
     · subst hj; simp [Defined, eval, hk_n, hk_p, hk_q, hk_m, emn, emn2, e2n, esn0, esn1, esn2, esn3, esn4, emk0, emk1, emk2, emk3, emk4, emk5, emk6, emk7, emk8, e0, Toolkit.toInt_two, h_n, h_p, FieldInterpretation.toInt?_cast] at hQ h2 ⊢
-      first | done | simp (config := {contextual := true}) [hQ, h2, h4] | (trace_state; sorry)
+      first | done | simp (config := {contextual := true}) [hQ, h2, h4]
     · have hw0 := h1 hj
       simp (config := {contextual := true}) [Defined, eval, hk_n, hk_p, hk_q, hk_m, emn, emn2, e2n, esn0, esn1, esn2, esn3, esn4, emk0, emk1, emk2, emk3, emk4, emk5, emk6, emk7, emk8, e0, Toolkit.toInt_two, hw0, hQ, h2]
-      first | done | (trace_state; sorry)
+      done
   · exact Eventually.of_forall fun w => by simp [rubi01_02_03_04Rule102XPowerTimesBinomialPowerTimesTrinomialPowerRewriting, Defined, eval, assignmentWithIntegralValues]
   · simp only [rubi01_02_03_04Rule102XPowerTimesBinomialPowerTimesTrinomialPowerRewriting, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     obtain ⟨h1, -, -, -⟩ := hBody t hF.self_of_nhds
@@ -191,7 +191,7 @@ theorem rubi01_02_03_04Rule102XPowerTimesBinomialPowerTimesTrinomialPowerRewriti
       rcases eq_or_ne j 0 with hj | hj
       · subst hj; simp [h_n, h_p, e0]
       · have ht0 := h1 hj
-        first | ring1 | (rw [zpow_add₀ ht0, zpow_neg]; ring1) | (rw [zpow_sub₀ ht0]; ring1) | (simp [zpow_sub₀ ht0]; ring1) | (trace_state; sorry)
+        first | ring1 | (rw [zpow_add₀ ht0, zpow_neg]; ring1) | (rw [zpow_sub₀ ht0]; ring1) | (simp [zpow_sub₀ ht0]; ring1)
     rw [hfun, heq]
     simpa [rubi01_02_03_04Rule102XPowerTimesBinomialPowerTimesTrinomialPowerRewriting] using hΦ
 
@@ -263,10 +263,10 @@ theorem rubi01_02_03_04Rule103XPowerTimesTwoBinomialPowersRewriting_holds_of_law
       intro hk h0; apply h3 hk; rw [hPQ w h1, h0, mul_zero]
     rcases eq_or_ne j 0 with hj | hj
     · subst hj; simp [Defined, eval, hk_n, hk_p, hk_q, hk_m, emn2, e2n, esn0, esn1, esn2, esn3, esn4, emk0, emk1, emk2, emk3, emk4, emk5, emk6, emk7, emk8, e0, Toolkit.toInt_two, h_n, h_p, FieldInterpretation.toInt?_cast] at hQ h2 ⊢
-      first | done | simp (config := {contextual := true}) [hQ, h2, h4] | (trace_state; sorry)
+      first | done | simp (config := {contextual := true}) [hQ, h2, h4]
     · have hw0 := h1 hj
       simp (config := {contextual := true}) [Defined, eval, hk_n, hk_p, hk_q, hk_m, emn2, e2n, esn0, esn1, esn2, esn3, esn4, emk0, emk1, emk2, emk3, emk4, emk5, emk6, emk7, emk8, e0, Toolkit.toInt_two, hw0, hQ, h2]
-      first | done | (trace_state; sorry)
+      done
   · exact Eventually.of_forall fun w => by simp [rubi01_02_03_04Rule103XPowerTimesTwoBinomialPowersRewriting, Defined, eval, assignmentWithIntegralValues]
   · simp only [rubi01_02_03_04Rule103XPowerTimesTwoBinomialPowersRewriting, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     obtain ⟨h1, -, -, -⟩ := hBody t hF.self_of_nhds
@@ -279,7 +279,7 @@ theorem rubi01_02_03_04Rule103XPowerTimesTwoBinomialPowersRewriting_holds_of_law
       rcases eq_or_ne j 0 with hj | hj
       · subst hj; simp [h_n, h_p, e0]
       · have ht0 := h1 hj
-        first | ring1 | (rw [zpow_add₀ ht0, zpow_neg]; ring1) | (rw [zpow_sub₀ ht0]; ring1) | (simp [zpow_sub₀ ht0]; ring1) | (trace_state; sorry)
+        first | ring1 | (rw [zpow_add₀ ht0, zpow_neg]; ring1) | (rw [zpow_sub₀ ht0]; ring1) | (simp [zpow_sub₀ ht0]; ring1)
     rw [hfun, heq]
     simpa [rubi01_02_03_04Rule103XPowerTimesTwoBinomialPowersRewriting] using hΦ
 
@@ -336,10 +336,10 @@ theorem rubi01_02_03_04Rule112XPowerTimesBinomialPowerTimesPowerOfXPowerSumRewri
       intro hk h0; apply h3 hk; rw [hPQ w h1, h0, mul_zero]
     rcases eq_or_ne j 0 with hj | hj
     · subst hj; simp [Defined, eval, hk_n, hk_p, hk_q, hk_m, emn, e2n, esn0, esn1, emk0, emk1, emk2, e0, Toolkit.toInt_two, h_n, h_p, FieldInterpretation.toInt?_cast] at hQ h2 ⊢
-      first | done | simp (config := {contextual := true}) [hQ, h2, h4] | (trace_state; sorry)
+      first | done | simp (config := {contextual := true}) [hQ, h2, h4]
     · have hw0 := h1 hj
       simp (config := {contextual := true}) [Defined, eval, hk_n, hk_p, hk_q, hk_m, emn, e2n, esn0, esn1, emk0, emk1, emk2, e0, Toolkit.toInt_two, hw0, hQ, h2]
-      first | done | (trace_state; sorry)
+      done
   · exact Eventually.of_forall fun w => by simp [rubi01_02_03_04Rule112XPowerTimesBinomialPowerTimesPowerOfXPowerSumRewriting, Defined, eval, assignmentWithIntegralValues]
   · simp only [rubi01_02_03_04Rule112XPowerTimesBinomialPowerTimesPowerOfXPowerSumRewriting, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     obtain ⟨h1, -, -, -⟩ := hBody t hF.self_of_nhds
@@ -352,7 +352,7 @@ theorem rubi01_02_03_04Rule112XPowerTimesBinomialPowerTimesPowerOfXPowerSumRewri
       rcases eq_or_ne j 0 with hj | hj
       · subst hj; simp [h_n, h_p, e0]
       · have ht0 := h1 hj
-        first | ring1 | (rw [zpow_add₀ ht0, zpow_neg]; ring1) | (rw [zpow_sub₀ ht0]; ring1) | (simp [zpow_sub₀ ht0]; ring1) | (trace_state; sorry)
+        first | ring1 | (rw [zpow_add₀ ht0, zpow_neg]; ring1) | (rw [zpow_sub₀ ht0]; ring1) | (simp [zpow_sub₀ ht0]; ring1)
     rw [hfun, heq]
     simpa [rubi01_02_03_04Rule112XPowerTimesBinomialPowerTimesPowerOfXPowerSumRewriting] using hΦ
 

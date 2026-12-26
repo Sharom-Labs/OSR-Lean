@@ -102,7 +102,7 @@ theorem rubi07_03_01Version4_16Rule168ArctanhOfXPowerReduction_holds_real_intege
   have hBody : ∀ w, Defined FieldInterpretation.real (Function.update env "x" w) rubi07_03_01Version4_16Rule168ArctanhOfXPowerReduction.body → (k < 0 → w ≠ 0) ∧ -1 < (env "c" * w ^ k) ∧ (env "c" * w ^ k) < 1 := by
     intro w h
     simp [rubi07_03_01Version4_16Rule168ArctanhOfXPowerReduction, Defined, eval, FieldInterpretation.real, hk] at h
-    first | exact h | tauto | (trace_state; sorry)
+    first | exact h | tauto
   have hDnz : ∀ w, -1 < (env "c" * w ^ k) → (env "c" * w ^ k) < 1 → (1 - (env "c" * w ^ k) ^ 2) ≠ 0 := by
     intro w h1 h2; nlinarith
   obtain ⟨hw0, hd1, hd2⟩ := hBody t hF.self_of_nhds
@@ -126,12 +126,12 @@ theorem rubi07_03_01Version4_16Rule168ArctanhOfXPowerReduction_holds_real_intege
   · filter_upwards [hF] with w hw
     have hb := hBody w hw
     simp [rubi07_03_01Version4_16Rule168ArctanhOfXPowerReduction, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, hk]
-    first | done | tauto | (trace_state; sorry)
+    first | done | tauto
   · simp only [rubi07_03_01Version4_16Rule168ArctanhOfXPowerReduction, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1") (t ^ k * (1 - (env "c" * t ^ k) ^ 2)⁻¹) t := by
       convert hΦ using 1
       simp [eval, FieldInterpretation.real, hk, e2, i2, im1, hsq]
-      first | ring1 | (left; ring1) | trivial | simp | (trace_state; sorry)
+      first | ring1 | (left; ring1) | trivial | simp
     have hfun : (fun w => eval FieldInterpretation.real (assignmentWithIntegralValues env (rubi07_03_01Version4_16Rule168ArctanhOfXPowerReduction.integrals.map (·.1)) Φ "x" w) rubi07_03_01Version4_16Rule168ArctanhOfXPowerReduction.result) =
         fun w => w * Real.artanh (env "c" * w ^ k) + -1 * env "c" * env "n" * Φ "I1" w := by
       funext w; simp [rubi07_03_01Version4_16Rule168ArctanhOfXPowerReduction, eval, assignmentWithIntegralValues, FieldInterpretation.real, hk]

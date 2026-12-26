@@ -117,7 +117,7 @@ theorem rubi06_07_06Rule005LinearPowerTimesCoshPowerTimesCothPowerExpansion_hold
   · simp only [rubi06_07_06Rule005LinearPowerTimesCoshPowerTimesCothPowerExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
     simp [rubi06_07_06Rule005LinearPowerTimesCoshPowerTimesCothPowerExpansion, Defined, eval, FieldInterpretation.real, i2, im1, i3, hk_m, hk_n, n1, n2, n3, n4, n5, hk_p, p3, p4, p5, RealFunctions.sech, RealFunctions.csch, hch] at hw ⊢ <;>
-    first | tauto | (refine ⟨by tauto, by tauto, fun _ => ?_⟩; simp [RealFunctions.coth, Real.tanh_eq_sinh_div_cosh, hch]; tauto) | (trace_state; sorry)
+    first | tauto | (refine ⟨by tauto, by tauto, fun _ => ?_⟩; simp [RealFunctions.coth, Real.tanh_eq_sinh_div_cosh, hch]; tauto)
   · exact Eventually.of_forall fun w => by simp [rubi06_07_06Rule005LinearPowerTimesCoshPowerTimesCothPowerExpansion, Defined, eval, assignmentWithIntegralValues]
   · simp only [rubi06_07_06Rule005LinearPowerTimesCoshPowerTimesCothPowerExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ

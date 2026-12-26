@@ -1022,13 +1022,13 @@ theorem rubi01_02_01_03Version4_16Rule033LinearPowerTimesLinearTimesQuadraticBin
       (j < 0 → ¬(env "d" + env "e" * w) = 0) ∧ (q < 0 → ¬(env "a" + env "c" * w ^ 2) = 0) := by
     intro w h
     simp [rubi01_02_01_03Version4_16Rule033LinearPowerTimesLinearTimesQuadraticBinomialPowerReductionNondegenerate, Defined, eval, hkm, hkp, Toolkit.toInt_two] at h
-    first | exact h | exact ⟨h.1, h.2⟩ | (trace_state; sorry)
+    first | exact h | exact ⟨h.1, h.2⟩
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi01_02_01_03Version4_16Rule033LinearPowerTimesLinearTimesQuadraticBinomialPowerReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
     subst hi
     filter_upwards [hF] with w hw
     simp [Defined, eval, hkm, hkp, Toolkit.toInt_two]
-    first | exact hBody w hw | (trace_state; sorry)
+    exact hBody w hw
   · filter_upwards [hF] with w hw
     obtain ⟨h1, h2⟩ := hBody w hw
     have g2 : q + 1 < 0 → ¬(env "a" + env "c" * w ^ 2) = 0 := fun h => h2 (by omega)

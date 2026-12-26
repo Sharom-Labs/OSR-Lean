@@ -1121,7 +1121,7 @@ theorem rubi04_07_08Rule015XPowerTimesPowerOfSinOfLinearInLogOfXPowerReductionNo
     have hw' := hw
     simp [rubi04_07_08Rule015XPowerTimesPowerOfSinOfLinearInLogOfXPowerReductionNondegenerate, Defined, eval, FieldInterpretation.real, hkm, hkn, hkp, hq0] at hw'
     simp [Defined, eval, FieldInterpretation.real, hkm, hkn, ep2, ep2', hq2]
-    first | exact hw' | (trace_state; sorry)
+    exact hw'
   · filter_upwards [hF] with w hw
     have hw' := hw
     simp [rubi04_07_08Rule015XPowerTimesPowerOfSinOfLinearInLogOfXPowerReductionNondegenerate, Defined, eval, FieldInterpretation.real, hkm, hkn, hkp, hq0] at hw'
@@ -1248,7 +1248,7 @@ theorem rubi04_07_08Rule016XPowerTimesPowerOfCosOfLinearInLogOfXPowerReductionNo
     have hw' := hw
     simp [rubi04_07_08Rule016XPowerTimesPowerOfCosOfLinearInLogOfXPowerReductionNondegenerate, Defined, eval, FieldInterpretation.real, hkm, hkn, hkp, hq0] at hw'
     simp [Defined, eval, FieldInterpretation.real, hkm, hkn, ep2, ep2', hq2]
-    first | exact hw' | (trace_state; sorry)
+    exact hw'
   · filter_upwards [hF] with w hw
     have hw' := hw
     simp [rubi04_07_08Rule016XPowerTimesPowerOfCosOfLinearInLogOfXPowerReductionNondegenerate, Defined, eval, FieldInterpretation.real, hkm, hkn, hkp, hq0] at hw'

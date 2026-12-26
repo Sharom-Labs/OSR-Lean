@@ -261,7 +261,7 @@ theorem rubi06_07_09Rule072LinearPowerTimesPowerOfLinearInProductOfSinhAndCoshRe
     subst hi
     filter_upwards [hF] with w hw
     simp [rubi06_07_09Rule072LinearPowerTimesPowerOfLinearInProductOfSinhAndCoshRewriting, Defined, eval, FieldInterpretation.real, i2, im1, hk_m, hk_n, hS, hS'] at hw ⊢
-    first | tauto | (simp_all; done) | (field_simp at hw ⊢; tauto) | (trace_state; sorry)
+    first | tauto | (simp_all; done) | (field_simp at hw ⊢; tauto)
   · exact Eventually.of_forall fun w => by simp [rubi06_07_09Rule072LinearPowerTimesPowerOfLinearInProductOfSinhAndCoshRewriting, Defined, eval, assignmentWithIntegralValues]
   · simp only [rubi06_07_09Rule072LinearPowerTimesPowerOfLinearInProductOfSinhAndCoshRewriting, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hfun : (fun w => eval FieldInterpretation.real (assignmentWithIntegralValues env (rubi06_07_09Rule072LinearPowerTimesPowerOfLinearInProductOfSinhAndCoshRewriting.integrals.map (·.1)) Φ "x" w) rubi06_07_09Rule072LinearPowerTimesPowerOfLinearInProductOfSinhAndCoshRewriting.result) = Φ "I1" := by
@@ -269,7 +269,7 @@ theorem rubi06_07_09Rule072LinearPowerTimesPowerOfLinearInProductOfSinhAndCoshRe
     rw [hfun]
     refine hΦ.congr_deriv ?_
     simp [rubi06_07_09Rule072LinearPowerTimesPowerOfLinearInProductOfSinhAndCoshRewriting, eval, FieldInterpretation.real, i2, im1, hk_m, hk_n, hS, hS']
-    first | done | (left; ring1) | (left; congr 2; ring) | (trace_state; sorry)
+    first | done | (left; ring1) | (left; congr 2; ring)
 
 theorem rubi06_07_09Rule072LinearPowerTimesPowerOfLinearInProductOfSinhAndCoshRewriting_holds_complex_integer_exponents : rubi06_07_09Rule072LinearPowerTimesPowerOfLinearInProductOfSinhAndCoshRewriting.Holds .complex := by
   show ReductionHolds FieldInterpretation.complex "x" rubi06_07_09Rule072LinearPowerTimesPowerOfLinearInProductOfSinhAndCoshRewriting.conditions rubi06_07_09Rule072LinearPowerTimesPowerOfLinearInProductOfSinhAndCoshRewriting.body rubi06_07_09Rule072LinearPowerTimesPowerOfLinearInProductOfSinhAndCoshRewriting.result rubi06_07_09Rule072LinearPowerTimesPowerOfLinearInProductOfSinhAndCoshRewriting.integrals
@@ -293,7 +293,7 @@ theorem rubi06_07_09Rule072LinearPowerTimesPowerOfLinearInProductOfSinhAndCoshRe
     subst hi
     filter_upwards [hF] with w hw
     simp [rubi06_07_09Rule072LinearPowerTimesPowerOfLinearInProductOfSinhAndCoshRewriting, Defined, eval, FieldInterpretation.complex, i2, im1, hk_m, hk_n, hS, hS'] at hw ⊢
-    first | tauto | (simp_all; done) | (field_simp at hw ⊢; tauto) | (trace_state; sorry)
+    first | tauto | (simp_all; done) | (field_simp at hw ⊢; tauto)
   · exact Eventually.of_forall fun w => by simp [rubi06_07_09Rule072LinearPowerTimesPowerOfLinearInProductOfSinhAndCoshRewriting, Defined, eval, assignmentWithIntegralValues]
   · simp only [rubi06_07_09Rule072LinearPowerTimesPowerOfLinearInProductOfSinhAndCoshRewriting, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hfun : (fun w => eval FieldInterpretation.complex (assignmentWithIntegralValues env (rubi06_07_09Rule072LinearPowerTimesPowerOfLinearInProductOfSinhAndCoshRewriting.integrals.map (·.1)) Φ "x" w) rubi06_07_09Rule072LinearPowerTimesPowerOfLinearInProductOfSinhAndCoshRewriting.result) = Φ "I1" := by
@@ -301,7 +301,7 @@ theorem rubi06_07_09Rule072LinearPowerTimesPowerOfLinearInProductOfSinhAndCoshRe
     rw [hfun]
     refine hΦ.congr_deriv ?_
     simp [rubi06_07_09Rule072LinearPowerTimesPowerOfLinearInProductOfSinhAndCoshRewriting, eval, FieldInterpretation.complex, i2, im1, hk_m, hk_n, hS, hS']
-    first | done | (left; ring1) | (left; congr 2; ring) | (trace_state; sorry)
+    first | done | (left; ring1) | (left; congr 2; ring)
 
 end
 

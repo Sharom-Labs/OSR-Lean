@@ -519,7 +519,7 @@ theorem rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionNo
       0 < env "f" * w ^ j ∧ 0 < env "c" * (env "d" + env "e" * w) ^ i := by
     intro w h
     simp [rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionNondegenerate, Defined, eval, FieldInterpretation.real, hk_m, hk_n, hm1, hi2, -Real.log_eq_zero] at h
-    first | exact ⟨h.1.1.2, h.1.2.2⟩ | exact ⟨h.1.1.2, h.1.2.2.2⟩ | exact ⟨h.1.1.2, h.1.2⟩ | tauto | (trace_state; sorry)
+    first | exact ⟨h.1.1.2, h.1.2.2⟩ | exact ⟨h.1.1.2, h.1.2.2.2⟩ | exact ⟨h.1.1.2, h.1.2⟩ | tauto
   refine ⟨fun i' hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi03_03Rule037LogOfXPowerTimesLinearInLogOfLinearPowerOverXReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
     subst hi
@@ -623,17 +623,17 @@ theorem rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReduc
       (kq < 0 → env "g" * w ≠ 0) ∧ 0 < env "f" * w ^ j ∧ 0 < env "c" * (env "d" + env "e" * w) ^ i := by
     intro w h
     simp [rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyNondegenerate, Defined, eval, FieldInterpretation.real, hk_q, hk_m, hk_n, eq1, hm1, hi2, -Real.log_eq_zero] at h
-    first | exact ⟨fun hk => mul_ne_zero (h.1.1 hk).1 (h.1.1 hk).2, h.1.2.2, h.2.2⟩ | exact ⟨fun hk => mul_ne_zero (h.1.1 hk).1 (h.1.1 hk).2, h.1.2.2, h.2.2.2⟩ | (trace_state; sorry)
+    first | exact ⟨fun hk => mul_ne_zero (h.1.1 hk).1 (h.1.1 hk).2, h.1.2.2, h.2.2⟩ | exact ⟨fun hk => mul_ne_zero (h.1.1 hk).1 (h.1.1 hk).2, h.1.2.2, h.2.2.2⟩
   refine ⟨fun i' hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
     · obtain ⟨h1, h2, h3⟩ := hBody w hw
       simp [Defined, eval, FieldInterpretation.real, hk_q, hk_m, hk_n, eq1, hm1, hi2, -Real.log_eq_zero, h2, h3, hDne w h3]
-      first | done | exact fun hk => ⟨left_ne_zero_of_mul (h1 (by omega)), right_ne_zero_of_mul (h1 (by omega))⟩ | exact ⟨fun hk => ⟨left_ne_zero_of_mul (h1 (by omega)), right_ne_zero_of_mul (h1 (by omega))⟩, fun hj => by intro h0; rw [h0, zero_zpow j (by omega), mul_zero] at h2; exact lt_irrefl 0 h2⟩ | exact ⟨fun hk => ⟨left_ne_zero_of_mul (h1 (by omega)), right_ne_zero_of_mul (h1 (by omega))⟩, fun hj => by intro h0; rw [h0, zero_zpow j (by omega), mul_zero] at h2; exact lt_irrefl 0 h2⟩ | (trace_state; sorry)
+      first | done | exact fun hk => ⟨left_ne_zero_of_mul (h1 (by omega)), right_ne_zero_of_mul (h1 (by omega))⟩ | exact ⟨fun hk => ⟨left_ne_zero_of_mul (h1 (by omega)), right_ne_zero_of_mul (h1 (by omega))⟩, fun hj => by intro h0; rw [h0, zero_zpow j (by omega), mul_zero] at h2; exact lt_irrefl 0 h2⟩ | exact ⟨fun hk => ⟨left_ne_zero_of_mul (h1 (by omega)), right_ne_zero_of_mul (h1 (by omega))⟩, fun hj => by intro h0; rw [h0, zero_zpow j (by omega), mul_zero] at h2; exact lt_irrefl 0 h2⟩
   · filter_upwards [hF] with w hw
     obtain ⟨h1, h2, h3⟩ := hBody w hw
     simp [rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyNondegenerate, Defined, eval, FieldInterpretation.real, assignmentWithIntegralValues, hk_q, hk_m, hk_n, eq1, hm1, hi2, -Real.log_eq_zero, h2, h3, hA0, hA1, hA2]
-    first | done | exact fun hk => ⟨left_ne_zero_of_mul (h1 (by omega)), right_ne_zero_of_mul (h1 (by omega))⟩ | exact ⟨fun hk => ⟨left_ne_zero_of_mul (h1 (by omega)), right_ne_zero_of_mul (h1 (by omega))⟩, fun hk => ⟨left_ne_zero_of_mul (h1 (by omega)), right_ne_zero_of_mul (h1 (by omega))⟩⟩ | exact ⟨⟨fun hk => right_ne_zero_of_mul (h1 (by omega)), fun hj => by intro h0; rw [h0, zero_zpow j (by omega), mul_zero] at h2; exact lt_irrefl 0 h2⟩, fun _ => hDne w h3⟩ | (trace_state; sorry)
+    first | done | exact fun hk => ⟨left_ne_zero_of_mul (h1 (by omega)), right_ne_zero_of_mul (h1 (by omega))⟩ | exact ⟨fun hk => ⟨left_ne_zero_of_mul (h1 (by omega)), right_ne_zero_of_mul (h1 (by omega))⟩, fun hk => ⟨left_ne_zero_of_mul (h1 (by omega)), right_ne_zero_of_mul (h1 (by omega))⟩⟩ | exact ⟨⟨fun hk => right_ne_zero_of_mul (h1 (by omega)), fun hj => by intro h0; rw [h0, zero_zpow j (by omega), mul_zero] at h2; exact lt_irrefl 0 h2⟩, fun _ => hDne w h3⟩
   · simp only [rubi03_03Rule038XPowerTimesLogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     obtain ⟨hG', hp1', hp2'⟩ := hBody t hF.self_of_nhds
@@ -743,18 +743,18 @@ theorem rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReduction
       (k < 0 → w ≠ 0) ∧ 0 < env "c" * (env "d" + env "e" * w) ^ i := by
     intro w h
     simp [rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReductionListCopyNondegenerate, Defined, eval, FieldInterpretation.real, hk_m, hk_n, em1, hm1, hi2, -Real.log_eq_zero] at h
-    first | exact ⟨h.1.1, h.1.2.2⟩ | exact ⟨h.1.1, h.2.2⟩ | tauto | (trace_state; sorry)
+    first | exact ⟨h.1.1, h.1.2.2⟩ | exact ⟨h.1.1, h.2.2⟩ | tauto
   refine ⟨fun i' hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReductionListCopyNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
     subst hi
     filter_upwards [hF] with w hw
     obtain ⟨h1, h2⟩ := hBody w hw
     simp [Defined, eval, FieldInterpretation.real, hk_m, hk_n, em1, hm1, hi2, -Real.log_eq_zero, h2, hDne w h2]
-    first | done | exact fun h => h1 (by omega) | (trace_state; sorry)
+    first | done | exact fun h => h1 (by omega)
   · filter_upwards [hF] with w hw
     obtain ⟨h1, h2⟩ := hBody w hw
     simp [rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReductionListCopyNondegenerate, Defined, eval, FieldInterpretation.real, assignmentWithIntegralValues, hk_m, hk_n, em1, hm1, hi2, -Real.log_eq_zero, h2, hA0]
-    first | done | exact fun h => h1 (by omega) | exact ⟨fun h => h1 (by omega), fun _ => hDne w h2⟩ | (trace_state; sorry)
+    first | done | exact fun h => h1 (by omega) | exact ⟨fun h => h1 (by omega), fun _ => hDne w h2⟩
   · simp only [rubi03_03Rule049XPowerTimesTwoFactorsOfLinearInLogOfLinearPowerReductionListCopyNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     obtain ⟨hx', hpos⟩ := hBody t hF.self_of_nhds
     have hD0 := hDne t hpos
@@ -893,7 +893,7 @@ theorem rubi03_03Rule039LogOfXPowerTimesPowerOfLinearInLogOfLinearPowerOverXRedu
       0 < env "f" * w ^ j ∧ 0 < env "c" * (env "d" + env "e" * w) ^ i := by
     intro w h
     simp [rubi03_03Rule039LogOfXPowerTimesPowerOfLinearInLogOfLinearPowerOverXReductionNondegenerate, Defined, eval, FieldInterpretation.real, hk_m, hk_n, hk_p, ep1, ep1', hm1, hi2, -Real.log_eq_zero, hp0, hp1] at h
-    first | exact ⟨h.1.1.2, h.1.2.2⟩ | exact ⟨h.1.1.2, h.1.2.2.2⟩ | exact ⟨h.1.1.2, h.1.2⟩ | tauto | (trace_state; sorry)
+    first | exact ⟨h.1.1.2, h.1.2.2⟩ | exact ⟨h.1.1.2, h.1.2.2.2⟩ | exact ⟨h.1.1.2, h.1.2⟩ | tauto
   refine ⟨fun i' hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi03_03Rule039LogOfXPowerTimesPowerOfLinearInLogOfLinearPowerOverXReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
     subst hi

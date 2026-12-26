@@ -464,10 +464,10 @@ theorem rubi01_02_01_02Version4_16Rule013LinearTimesQuadraticPowerReductionNonde
     subst hi
     filter_upwards [hF] with w hw
     simp [rubi01_02_01_02Version4_16Rule013LinearTimesQuadraticPowerReductionNondegenerate, Defined, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_p, e_p1] at hw ⊢ <;>
-    first | exact hw | tauto | (trace_state; sorry)
+    first | exact hw | tauto
   · filter_upwards [hF] with w hw
     simp [rubi01_02_01_02Version4_16Rule013LinearTimesQuadraticPowerReductionNondegenerate, Defined, eval, assignmentWithIntegralValues, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_p, e_p1, hN0, hN1, hN2, hN3] at hw ⊢ <;>
-    first | done | exact hw | exact ⟨fun h => hw.1 (by omega), fun h => hw.2 (by omega)⟩ | exact fun h => hw (by omega) | tauto | (trace_state; sorry)
+    first | done | exact hw | exact ⟨fun h => hw.1 (by omega), fun h => hw.2 (by omega)⟩ | exact fun h => hw (by omega) | tauto
   · simp only [rubi01_02_01_02Version4_16Rule013LinearTimesQuadraticPowerReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hw := hF.self_of_nhds
     simp [rubi01_02_01_02Version4_16Rule013LinearTimesQuadraticPowerReductionNondegenerate, Defined, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_p, e_p1] at hw
@@ -495,7 +495,7 @@ theorem rubi01_02_01_02Version4_16Rule013LinearTimesQuadraticPowerReductionNonde
     simp [rubi01_02_01_02Version4_16Rule013LinearTimesQuadraticPowerReductionNondegenerate, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_p, e_p1]
     simp only [h_p] at *
     push_cast
-    first | (field_simp; ring) | (trace_state; sorry)
+    first | (field_simp; ring)
 
 theorem rubi01_02_01_02Version4_16Rule014LinearTimesQuadraticBinomialPowerReductionNondegenerate_holds_of_laws_integer_exponents (I : FieldInterpretation 𝕜) :
     ReductionHolds I "x" rubi01_02_01_02Version4_16Rule014LinearTimesQuadraticBinomialPowerReductionNondegenerate.conditions rubi01_02_01_02Version4_16Rule014LinearTimesQuadraticBinomialPowerReductionNondegenerate.body rubi01_02_01_02Version4_16Rule014LinearTimesQuadraticBinomialPowerReductionNondegenerate.result rubi01_02_01_02Version4_16Rule014LinearTimesQuadraticBinomialPowerReductionNondegenerate.integrals := by
@@ -515,10 +515,10 @@ theorem rubi01_02_01_02Version4_16Rule014LinearTimesQuadraticBinomialPowerReduct
     subst hi
     filter_upwards [hF] with w hw
     simp [rubi01_02_01_02Version4_16Rule014LinearTimesQuadraticBinomialPowerReductionNondegenerate, Defined, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_p, e_p1] at hw ⊢ <;>
-    first | exact hw | tauto | (trace_state; sorry)
+    first | exact hw | tauto
   · filter_upwards [hF] with w hw
     simp [rubi01_02_01_02Version4_16Rule014LinearTimesQuadraticBinomialPowerReductionNondegenerate, Defined, eval, assignmentWithIntegralValues, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_p, e_p1, hN0, hN1] at hw ⊢ <;>
-    first | done | exact hw | exact ⟨fun h => hw.1 (by omega), fun h => hw.2 (by omega)⟩ | exact fun h => hw (by omega) | tauto | (trace_state; sorry)
+    first | done | exact hw | exact ⟨fun h => hw.1 (by omega), fun h => hw.2 (by omega)⟩ | exact fun h => hw (by omega) | tauto
   · simp only [rubi01_02_01_02Version4_16Rule014LinearTimesQuadraticBinomialPowerReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hw := hF.self_of_nhds
     simp [rubi01_02_01_02Version4_16Rule014LinearTimesQuadraticBinomialPowerReductionNondegenerate, Defined, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_p, e_p1] at hw
@@ -546,7 +546,7 @@ theorem rubi01_02_01_02Version4_16Rule014LinearTimesQuadraticBinomialPowerReduct
     simp [rubi01_02_01_02Version4_16Rule014LinearTimesQuadraticBinomialPowerReductionNondegenerate, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_p, e_p1]
     simp only [h_p] at *
     push_cast
-    first | (field_simp; ring) | (trace_state; sorry)
+    first | (field_simp; ring)
 
 theorem rubi01_02_01_02Version4_16Rule013LinearTimesQuadraticPowerReductionNondegenerate_holds_real_integer_exponents : rubi01_02_01_02Version4_16Rule013LinearTimesQuadraticPowerReductionNondegenerate.Holds .real := rubi01_02_01_02Version4_16Rule013LinearTimesQuadraticPowerReductionNondegenerate_holds_of_laws_integer_exponents FieldInterpretation.real
 

@@ -1042,7 +1042,7 @@ theorem rubi03_01_02Rule005XPowerTimesPowerOfLinearInLogOfXPowerReductionListCop
       (k < 0 → env "d" * w ≠ 0) ∧ (j < 0 → w ≠ 0) ∧ 0 < env "c" * w ^ j ∧ (q < 0 → (env "a" + env "b" * Real.log (env "c" * w ^ j)) ≠ 0) := by
     intro w h
     simp [rubi03_01_02Rule005XPowerTimesPowerOfLinearInLogOfXPowerReductionListCopyNondegenerate, Defined, eval, FieldInterpretation.real, hkm, hkp, hkn] at h
-    first | exact ⟨fun hk => by simpa using h.1 hk, h.2.1.1, h.2.1.2, h.2.2⟩ | (trace_state; sorry)
+    exact ⟨fun hk => by simpa using h.1 hk, h.2.1.1, h.2.1.2, h.2.2⟩
   have ht := hD t hF.self_of_nhds
   have hW1' := hW1
   have hW2' := hW2
@@ -1152,7 +1152,7 @@ theorem rubi03_01_02Rule006XPowerTimesPowerOfLinearInLogOfXPowerReductionListCop
       (k < 0 → env "d" * w ≠ 0) ∧ (j < 0 → w ≠ 0) ∧ 0 < env "c" * w ^ j ∧ (q < 0 → (env "a" + env "b" * Real.log (env "c" * w ^ j)) ≠ 0) := by
     intro w h
     simp [rubi03_01_02Rule006XPowerTimesPowerOfLinearInLogOfXPowerReductionListCopyNondegenerate, Defined, eval, FieldInterpretation.real, hkm, hkp, hkn] at h
-    first | exact ⟨fun hk => by simpa using h.1 hk, h.2.1.1, h.2.1.2, h.2.2⟩ | (trace_state; sorry)
+    exact ⟨fun hk => by simpa using h.1 hk, h.2.1.1, h.2.1.2, h.2.2⟩
   have ht := hD t hF.self_of_nhds
   have hW1' := hW1
   have hW2' := hW2
@@ -1267,7 +1267,6 @@ theorem rubi03_01_02Rule003XPowerTimesLinearInLogOfXPowerClosedFormNondegenerate
     first
       | exact ⟨⟨fun h => h1 (by omega), h2, h3⟩, hW'⟩
       | exact ⟨⟨⟨fun h => h1 (by omega), h2, h3⟩, hW'⟩, hW'⟩
-      | (trace_state; sorry)
   · obtain ⟨hk0, -, hc0⟩ := hD t hF.self_of_nhds
     have hEF : eval FieldInterpretation.real (Function.update env "x" t) rubi03_01_02Rule003XPowerTimesLinearInLogOfXPowerClosedFormNondegenerate.body =
         (env "d" * t) ^ k * (env "a" + env "b" * Real.log (env "c" * t ^ j)) := by
@@ -1328,7 +1327,7 @@ theorem rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedFormNondegenerate_holds
   · filter_upwards [hF] with w hw
     simp [rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedFormNondegenerate, Defined, eval, FieldInterpretation.real, hk_n, hm1] at hw
     simp [rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedFormNondegenerate, Defined, eval, FieldInterpretation.real, hk_n, h2, hm1, hN0]
-    first | exact hw.1 | exact hw.1.2 | tauto | (trace_state; sorry)
+    first | exact hw.1 | exact hw.1.2 | tauto
   · have hw := hF.self_of_nhds
     simp [rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedFormNondegenerate, Defined, eval, FieldInterpretation.real, hk_n, hm1] at hw
     have hpos : 0 < env "c" * t ^ j := by first | exact hw.1 | exact hw.1.2 | tauto
@@ -1374,7 +1373,7 @@ theorem rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormNondegenerate
   · filter_upwards [hF] with w hw
     simp [rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormNondegenerate, Defined, eval, FieldInterpretation.real, hk_m, hk_n, hm1] at hw
     simp [rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormNondegenerate, Defined, eval, FieldInterpretation.real, hk_n, e1, h2, hm1, hN0, hN1]
-    first | exact ⟨⟨⟨fun h => (hw.1 (by omega)).2, hw.2.1, hw.2.2⟩, fun h => (hw.1 (by omega)).2⟩⟩ | exact ⟨⟨fun h => (hw.1 (by omega)).2, hw.2.1, hw.2.2⟩, fun h => (hw.1 (by omega)).2⟩ | (trace_state; sorry)
+    first | exact ⟨⟨⟨fun h => (hw.1 (by omega)).2, hw.2.1, hw.2.2⟩, fun h => (hw.1 (by omega)).2⟩⟩ | exact ⟨⟨fun h => (hw.1 (by omega)).2, hw.2.1, hw.2.2⟩, fun h => (hw.1 (by omega)).2⟩
   · have hw := hF.self_of_nhds
     simp [rubi03_01_02Rule004XPowerTimesLinearInLogOfXPowerClosedFormNondegenerate, Defined, eval, FieldInterpretation.real, hk_m, hk_n, hm1] at hw
     have hpos : 0 < env "c" * t ^ j := by first | exact hw.2.2 | exact hw.2 | tauto

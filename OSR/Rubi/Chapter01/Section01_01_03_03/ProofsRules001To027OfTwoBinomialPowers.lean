@@ -226,11 +226,11 @@ theorem rubi01_01_03_03Rule007TwoBinomialPowersReductionNondegenerate_holds_of_l
     filter_upwards [hF] with w hw
     obtain ⟨h1, h2⟩ := hBody w hw
     simp [Defined, eval, hk_p, hk_q, hk_n, ep1, eq1, eq1', Toolkit.toInt_neg_one, hq1]
-    first | exact ⟨⟨h1, fun h => h2 (by omega)⟩, h1⟩ | exact ⟨h1, fun h => h2 (by omega), h1⟩ | (trace_state; sorry)
+    first | exact ⟨⟨h1, fun h => h2 (by omega)⟩, h1⟩ | exact ⟨h1, fun h => h2 (by omega), h1⟩
   · filter_upwards [hF] with w hw
     obtain ⟨h1, h2⟩ := hBody w hw
     simp [rubi01_01_03_03Rule007TwoBinomialPowersReductionNondegenerate, Defined, eval, assignmentWithIntegralValues, hk_p, hk_q, hk_n, ep1, eq1, eq1', Toolkit.toInt_neg_one, hq0, hA0]
-    first | exact ⟨⟨h1, fun h => h2 (by omega)⟩, h1⟩ | exact ⟨h1, fun h => h2 (by omega), h1⟩ | (trace_state; sorry)
+    first | exact ⟨⟨h1, fun h => h2 (by omega)⟩, h1⟩ | exact ⟨h1, fun h => h2 (by omega), h1⟩
   · simp only [rubi01_01_03_03Rule007TwoBinomialPowersReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     obtain ⟨ht0, hA0'⟩ := hBody t hF.self_of_nhds
     have hx : t ≠ 0 ∨ 0 ≤ j := by
@@ -821,7 +821,7 @@ theorem rubi01_01_03_03Rule019TwoBinomialPowersTimesBinomialReductionListCopyNon
     filter_upwards [hF] with w hw
     obtain ⟨⟨h1, h2⟩, h3⟩ := hBody w hw
     simp [Defined, eval, hkp, eh, Toolkit.toInt_neg_one, h2ne]
-    first | exact ⟨⟨h1, h2⟩, h1, h3⟩ | exact ⟨⟨h1, h2⟩, h3⟩ | (trace_state; sorry)
+    first | exact ⟨⟨h1, h2⟩, h1, h3⟩ | exact ⟨⟨h1, h2⟩, h3⟩
   · filter_upwards [hF] with w hw
     obtain ⟨⟨h1, h2⟩, h3⟩ := hBody w hw
     have g2 : q + 1 < 0 → ¬(env "a1" + env "b1" * w ^ h) = 0 := fun hh => h2 (by omega)
@@ -829,7 +829,7 @@ theorem rubi01_01_03_03Rule019TwoBinomialPowersTimesBinomialReductionListCopyNon
     have hW' := hW
     simp only [ne_eq, mul_eq_zero, not_or] at hW'
     simp [rubi01_01_03_03Rule019TwoBinomialPowersTimesBinomialReductionListCopyNondegenerate, Defined, eval, assignmentWithIntegralValues, hkp, eh, e1, Toolkit.toInt_neg_one, h2ne]
-    first | exact ⟨⟨⟨h1, g2⟩, h1, g3⟩, hW'⟩ | exact ⟨⟨⟨⟨h1, g2⟩, h1, g3⟩, hW'⟩, hW'⟩ | (trace_state; sorry)
+    first | exact ⟨⟨⟨h1, g2⟩, h1, g3⟩, hW'⟩ | exact ⟨⟨⟨⟨h1, g2⟩, h1, g3⟩, hW'⟩, hW'⟩
   · simp only [rubi01_01_03_03Rule019TwoBinomialPowersTimesBinomialReductionListCopyNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     obtain ⟨⟨hT, hA⟩, hB⟩ := hBody t hF.self_of_nhds
     have hx : t ≠ 0 ∨ 0 ≤ h := by
@@ -992,7 +992,7 @@ theorem rubi01_01_03_03Rule021BinomialPowerOverBinomialExpansionListCopyNondegen
       simp [rubi01_01_03_03Rule021BinomialPowerOverBinomialExpansionListCopyNondegenerate, Defined, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hk_p, e_n1, e_p1, em1, em1', hk1] at hw ⊢ <;> first | exact hw | exact hw.1.1 | exact ⟨hw.2.1, hw.2.2⟩ | exact ⟨hw.1.1, hw.2.1, hw.2.2⟩ | (simp [em1, em1', hk1] at hw ⊢; tauto) | (simp [em1, em1', hk1]; tauto)
   · filter_upwards [hF] with w hw
     simp [rubi01_01_03_03Rule021BinomialPowerOverBinomialExpansionListCopyNondegenerate, Defined, eval, assignmentWithIntegralValues, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hk_p, e_n1, e_p1, hN0, hN3, hN4] at hw ⊢ <;>
-    first | done | exact hw | exact ⟨fun h => hw.1 (by omega), fun h => hw.2 (by omega)⟩ | exact fun h => hw (by omega) | tauto | (trace_state; sorry)
+    first | done | exact hw | exact ⟨fun h => hw.1 (by omega), fun h => hw.2 (by omega)⟩ | exact fun h => hw (by omega) | tauto
   · simp only [rubi01_01_03_03Rule021BinomialPowerOverBinomialExpansionListCopyNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     have hw := hF.self_of_nhds
@@ -1008,7 +1008,7 @@ theorem rubi01_01_03_03Rule021BinomialPowerOverBinomialExpansionListCopyNondegen
     simp [rubi01_01_03_03Rule021BinomialPowerOverBinomialExpansionListCopyNondegenerate, eval, hk_n, hk_p, em1, em1', Toolkit.toInt_neg_one]
     rw [hk2] at *
     simp only [show (2 : ℤ) - 1 = 1 by norm_num, zpow_one] at *
-    first | (field_simp; ring) | (trace_state; sorry)
+    first | (field_simp; ring)
 
 theorem rubi01_01_03_03Rule021BinomialPowerOverBinomialExpansionListCopyNondegenerate_holds_real_integer_exponents : rubi01_01_03_03Rule021BinomialPowerOverBinomialExpansionListCopyNondegenerate.Holds .real := rubi01_01_03_03Rule021BinomialPowerOverBinomialExpansionListCopyNondegenerate_holds_of_laws_integer_exponents FieldInterpretation.real
 

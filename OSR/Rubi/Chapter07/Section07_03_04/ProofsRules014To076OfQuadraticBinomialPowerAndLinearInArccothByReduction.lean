@@ -3,9 +3,22 @@ module
 public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules001To161
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.Rubi.Chapter07.Section07_03_04.Lemmas.InverseBounds -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_04.ProofsRule055XPowerTimesPowerOfLinearInArctanhOverQuadraticBinomialExpansion -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_04.ProofsRule070XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_04.ProofsRule073XSquaredTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_04.ProofsRule074XSquaredTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_04.ProofsRule077XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter07.Section07_03_04.ProofsRules001To025 -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter07.Section07_03_04.ProofsRules029To052OfQuadraticBinomialPowerByReduction -- shake: keep (proof discovery)
-import OSR.Rubi.Chapter07.Section07_03_04.ProofsRules053To077ByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_04.ProofsRules053To054OfXPowerAndQuadraticBinomialByExpansion -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_04.ProofsRules056To057OfQuadraticBinomial -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_04.ProofsRules058To061ByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_04.ProofsRules062To063ByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_04.ProofsRules064To067 -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_04.ProofsRules068To069OfXByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_04.ProofsRules071To072OfXSquaredAndQuadraticBinomialPowerByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_04.ProofsRules075To076OfXPowerAndQuadraticBinomialPowerByReduction -- shake: keep (proof discovery)
 
 @[expose] public section
 noncomputable section

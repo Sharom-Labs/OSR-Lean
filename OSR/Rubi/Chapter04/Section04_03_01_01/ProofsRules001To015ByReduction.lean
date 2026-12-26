@@ -280,9 +280,9 @@ theorem rubi04_03_01_01Rule014OneOverLinearInTanReduction_holds_real_integer_exp
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi04_03_01_01Rule014OneOverLinearInTanReduction, List.mem_cons, List.not_mem_nil, or_false] at hi
     (try rcases hi with hi) <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi04_03_01_01Rule014OneOverLinearInTanReduction, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
+    simp [rubi04_03_01_01Rule014OneOverLinearInTanReduction, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> tauto
   · exact Eventually.of_forall fun w => by
-      simp [rubi04_03_01_01Rule014OneOverLinearInTanReduction, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1] <;> first | tauto | (trace_state; sorry)
+      simp [rubi04_03_01_01Rule014OneOverLinearInTanReduction, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1] <;> tauto
   · simp only [rubi04_03_01_01Rule014OneOverLinearInTanReduction, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     have hΦ1 := hΦ
     simp only [rubi04_03_01_01Rule014OneOverLinearInTanReduction, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1, List.map, List.mem_cons, List.not_mem_nil, or_false,
@@ -291,7 +291,7 @@ theorem rubi04_03_01_01Rule014OneOverLinearInTanReduction_holds_real_integer_exp
     convert hD using 1
     · funext v
       simp [rubi04_03_01_01Rule014OneOverLinearInTanReduction, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1]
-      all_goals first | ring1 | (trace_state; sorry)
+      all_goals ring1
     · simp [rubi04_03_01_01Rule014OneOverLinearInTanReduction, eval, FieldInterpretation.real, i2, im1] at hΦ1 ⊢
       all_goals first
       | ring1
@@ -302,7 +302,6 @@ theorem rubi04_03_01_01Rule014OneOverLinearInTanReduction_holds_real_integer_exp
            | linear_combination (mul_inv_cancel₀ hc)
            | linear_combination (mul_inv_cancel₀ hc.1)
            | linear_combination (mul_inv_cancel₀ hc.2))
-      | (trace_state; sorry)
 
 theorem rubi04_03_01_01Rule014OneOverLinearInTanReduction_holds_complex_integer_exponents : rubi04_03_01_01Rule014OneOverLinearInTanReduction.Holds .complex := by
   show ReductionHolds FieldInterpretation.complex "x" rubi04_03_01_01Rule014OneOverLinearInTanReduction.conditions rubi04_03_01_01Rule014OneOverLinearInTanReduction.body rubi04_03_01_01Rule014OneOverLinearInTanReduction.result rubi04_03_01_01Rule014OneOverLinearInTanReduction.integrals
@@ -314,9 +313,9 @@ theorem rubi04_03_01_01Rule014OneOverLinearInTanReduction_holds_complex_integer_
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi04_03_01_01Rule014OneOverLinearInTanReduction, List.mem_cons, List.not_mem_nil, or_false] at hi
     (try rcases hi with hi) <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi04_03_01_01Rule014OneOverLinearInTanReduction, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
+    simp [rubi04_03_01_01Rule014OneOverLinearInTanReduction, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> tauto
   · exact Eventually.of_forall fun w => by
-      simp [rubi04_03_01_01Rule014OneOverLinearInTanReduction, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1] <;> first | tauto | (trace_state; sorry)
+      simp [rubi04_03_01_01Rule014OneOverLinearInTanReduction, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1] <;> tauto
   · simp only [rubi04_03_01_01Rule014OneOverLinearInTanReduction, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     have hΦ1 := hΦ
     simp only [rubi04_03_01_01Rule014OneOverLinearInTanReduction, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1, List.map, List.mem_cons, List.not_mem_nil, or_false,
@@ -325,7 +324,7 @@ theorem rubi04_03_01_01Rule014OneOverLinearInTanReduction_holds_complex_integer_
     convert hD using 1
     · funext v
       simp [rubi04_03_01_01Rule014OneOverLinearInTanReduction, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1]
-      all_goals first | ring1 | (trace_state; sorry)
+      all_goals ring1
     · simp [rubi04_03_01_01Rule014OneOverLinearInTanReduction, eval, FieldInterpretation.complex, i2, im1] at hΦ1 ⊢
       all_goals first
       | ring1
@@ -336,7 +335,6 @@ theorem rubi04_03_01_01Rule014OneOverLinearInTanReduction_holds_complex_integer_
            | linear_combination (mul_inv_cancel₀ hc)
            | linear_combination (mul_inv_cancel₀ hc.1)
            | linear_combination (mul_inv_cancel₀ hc.2))
-      | (trace_state; sorry)
 
 end
 

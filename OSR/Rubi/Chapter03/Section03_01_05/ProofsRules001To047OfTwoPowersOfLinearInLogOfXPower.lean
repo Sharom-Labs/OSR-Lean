@@ -405,18 +405,18 @@ theorem rubi03_01_05Rule047LogOfBinomialPowerTimesPowerOfLinearInLogOfXPowerOver
       0 < env "d" * (env "e" + env "f" * w ^ j) ^ kr ∧ 0 < env "c" * w ^ i ∧ w ≠ 0 ∧ (j < 0 → w ≠ 0) := by
     intro w h
     simp [rubi03_01_05Rule047LogOfBinomialPowerTimesPowerOfLinearInLogOfXPowerOverXReductionNondegenerate, Defined, eval, FieldInterpretation.real, hk_m, hk_n, hk_p, hk_r, ep1, ej1, ej1', hm1, hi2, -Real.log_eq_zero, hp0] at h
-    first | tauto | (trace_state; sorry)
+    tauto
   refine ⟨fun i' hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi03_01_05Rule047LogOfBinomialPowerTimesPowerOfLinearInLogOfXPowerOverXReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
     subst hi
     filter_upwards [hF] with w hw
     obtain ⟨h1, h2, h3, h4⟩ := hBody w hw
     simp [Defined, eval, FieldInterpretation.real, hk_m, hk_n, hk_p, hk_r, ep1, ej1, ej1', hm1, hi2, -Real.log_eq_zero, hp1, h2, h3, hEne w h1]
-    first | done | exact ⟨fun _ => h3, fun _ => h3⟩ | exact fun _ => h3 | exact fun _ => hEne w h1 | exact ⟨fun _ => h3, fun _ => hEne w h1⟩ | exact ⟨h4, fun _ => hEne w h1⟩ | (trace_state; sorry)
+    first | done | exact ⟨fun _ => h3, fun _ => h3⟩ | exact fun _ => h3 | exact fun _ => hEne w h1 | exact ⟨fun _ => h3, fun _ => hEne w h1⟩ | exact ⟨h4, fun _ => hEne w h1⟩
   · filter_upwards [hF] with w hw
     obtain ⟨h1, h2, h3, h4⟩ := hBody w hw
     simp [rubi03_01_05Rule047LogOfBinomialPowerTimesPowerOfLinearInLogOfXPowerOverXReductionNondegenerate, Defined, eval, FieldInterpretation.real, assignmentWithIntegralValues, hk_m, hk_n, hk_p, hk_r, ep1, ej1, ej1', hm1, hi2, -Real.log_eq_zero, hp1, h1, h2, h3, hA0]
-    first | done | exact ⟨h4, fun _ => h3⟩ | exact h4 | exact fun _ => hEne w h1 | exact ⟨fun _ => hEne w h1, h4⟩ | exact ⟨h4, fun _ => hEne w h1⟩ | exact ⟨⟨h4, fun _ => hEne w h1⟩, fun _ => h3⟩ | (trace_state; sorry)
+    first | done | exact ⟨h4, fun _ => h3⟩ | exact h4 | exact fun _ => hEne w h1 | exact ⟨fun _ => hEne w h1, h4⟩ | exact ⟨h4, fun _ => hEne w h1⟩ | exact ⟨⟨h4, fun _ => hEne w h1⟩, fun _ => h3⟩
   · simp only [rubi03_01_05Rule047LogOfBinomialPowerTimesPowerOfLinearInLogOfXPowerOverXReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     obtain ⟨hp1', hp2', ht0, -⟩ := hBody t hF.self_of_nhds
     have hE0 := hEne t hp1'
@@ -451,7 +451,6 @@ theorem rubi03_01_05Rule047LogOfBinomialPowerTimesPowerOfLinearInLogOfXPowerOver
          field_simp
          push_cast
          ring)
-      | (trace_state; sorry)
 
 end
 
@@ -765,14 +764,12 @@ theorem rubi03_01_05Rule039XPowerTimesTwoPowersOfLinearInLogOfXPowerReductionNon
       first
         | exact ⟨⟨h1, h2, h3⟩, h4, fun h => absurd h (by omega)⟩
         | exact ⟨⟨h1, h2, fun h => absurd h (by omega)⟩, h4, h5⟩
-        | (trace_state; sorry)
   · filter_upwards [hF] with w hw
     obtain ⟨⟨h1, h2, h3⟩, h4, h5⟩ := hD w hw
     simp [rubi03_01_05Rule039XPowerTimesTwoPowersOfLinearInLogOfXPowerReductionNondegenerate, Defined, eval, FieldInterpretation.real, assignmentWithIntegralValues, hkp, hkq, hkn, hkr, e1, hm1]
     first
       | exact ⟨⟨⟨fun h => h1 (by omega), h2, h3⟩, h4, h5⟩, hW1'⟩
       | exact ⟨⟨⟨⟨fun h => h1 (by omega), h2, h3⟩, h4, h5⟩, hW1'⟩, hW2⟩
-      | (trace_state; sorry)
   · simp only [rubi03_01_05Rule039XPowerTimesTwoPowersOfLinearInLogOfXPowerReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     obtain ⟨⟨hk0, ⟨-, hc0⟩, -⟩, ⟨-, hf0⟩, -⟩ := hD t hF.self_of_nhds
