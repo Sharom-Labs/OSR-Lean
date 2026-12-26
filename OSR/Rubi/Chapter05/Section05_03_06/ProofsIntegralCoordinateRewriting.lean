@@ -20,7 +20,7 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 set_option linter.unusedSimpArgs false
 
-private theorem integralCoordinate_mul_inv_cancel_three_factors {𝕜 : Type} [Field 𝕜] {x y z w u e : 𝕜} (hx : x ≠ 0) (hz : z ≠ 0) (hw : w ≠ 0) :
+private theorem integral_coordinate_mul_inv_cancel_three_factors {𝕜 : Type} [Field 𝕜] {x y z w u e : 𝕜} (hx : x ≠ 0) (hz : z ≠ 0) (hw : w ≠ 0) :
     0 + x * y * (z * w)⁻¹ * (u * x⁻¹ * z * w * e) = u * y * e := by field_simp; ring
 
 /-- The coordinate cut is unnecessary at an integral order of the new coordinate power. -/
@@ -76,7 +76,7 @@ theorem rubi05_03_06Version4_16Rule033FunctionTimesBinomialPowerTimesExpOfArctan
   · simp [q0, hU, hi', dX, C.left, C.right, L.pow_ne (C.left _), L.pow_ne (C.right _)]
   · have h1 := L.pow_ne (C.left (env "p"))
     have h2 := L.pow_ne (C.right (env "p"))
-    exact integralCoordinate_mul_inv_cancel_three_factors X0 h1 h2
+    exact integral_coordinate_mul_inv_cancel_three_factors X0 h1 h2
 
 /-- The coordinate cut is unnecessary at an integral order of the new coordinate power. -/
 def rubi05_03_06Rule035FunctionTimesBinomialPowerTimesExpOfArctanRewritingIntegralXPower : CalculusRule :=
