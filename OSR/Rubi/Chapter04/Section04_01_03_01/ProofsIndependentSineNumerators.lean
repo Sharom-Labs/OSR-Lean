@@ -1,14 +1,12 @@
 module
 
 public import OSR.Rubi.Chapter04.Section04_01_03_01.StatedLocallyConstantFactor
-public import OSR.Toolkit.LocallyConstantBases
 public import OSR.Toolkit.NoCommonDomain
-import Mathlib.Data.String.Basic
-import OSR.Toolkit.ReciprocalOfLinear
-import OSR.Toolkit.SubstitutionDomain
-import OSR.Toolkit.PowersOfSquares
+import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.LocallyConstantRatios
 import OSR.Toolkit.OffCutWeights
+import OSR.Toolkit.ReciprocalOfLinear
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 
