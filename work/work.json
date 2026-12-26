@@ -1,5 +1,5 @@
 {
- "commit": "1e2fa56d",
+ "commit": "7917c945",
  "units": {
   "Chapter01.Section01_01_01_03.ProofsRules001To025": {
    "unit": "Chapter01.Section01_01_01_03.ProofsRules001To025",
@@ -592,56 +592,6 @@
     "hard": 1
    }
   },
-  "Chapter01.Section01_01_02_07.ProofsLocallyConstantFactor": {
-   "unit": "Chapter01.Section01_01_02_07.ProofsLocallyConstantFactor",
-   "path": "OSR/Rubi/Chapter01/Section01_01_02_07/ProofsLocallyConstantFactor.lean",
-   "section": "1.1.2.7",
-   "title": "(c+d x)^n (a+b x^2)^p",
-   "chapter": 1,
-   "provisional": false,
-   "items": [
-    {
-     "rule": "1.1.2.7 #51",
-     "numbering": "release",
-     "id": "integration.rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting",
-     "declaration": "OSR.Rubi.rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting",
-     "theorems": [
-      "OSR.Rubi.rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting_holds_real_integer_exponents",
-      "OSR.Rubi.rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting_holds_real",
-      "OSR.Rubi.rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting_not_holds_real_integer_exponents",
-      "OSR.Rubi.rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting_not_holds_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[1, Power[Multiply[Add[c_, Multiply[d., x_]], Power[Add[a_, Multiply[b., Power[x_, 2]]], Multiply[1, Power[4, -1]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d}, x], EqQ[Add[Multiply[b, Power[c, 2]], Multiply[2, a, Power[d, 2]]], 0], PosQ[a]}",
-     "result": "Star[Multiply[Power[Add[Multiply[-1, a], Multiply[-1, b, Power[x, 2]]], Multiply[1, Power[4, -1]]], Power[Power[Add[a, Multiply[b, Power[x, 2]]], Multiply[1, Power[4, -1]]], -1]], Int[Multiply[1, Power[Multiply[Add[c, Multiply[d, x]], Power[Add[Multiply[-1, a], Multiply[-1, b, Power[x, 2]]], Multiply[1, Power[4, -1]]]], -1]], x]]",
-     "exponents": "no symbolic exponent: a proof for integer exponents, with the rule's heads is complete",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where (-1) a + (-1) b x^2 is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "medium",
-     "score": 2.58,
-     "similar": {
-      "rule": "1.1.2.7 #51",
-      "theorem": "OSR.Rubi.rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting_holds_complex",
-      "module": "OSR.Rubi.Chapter01.Section01_01_02_07.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    }
-   ],
-   "claimed_by": "",
-   "counts": {
-    "medium": 1
-   }
-  },
   "Chapter01.Section01_01_02_07.ProofsRules026To041OfLinearPowerByReduction": {
    "unit": "Chapter01.Section01_01_02_07.ProofsRules026To041OfLinearPowerByReduction",
    "path": "OSR/Rubi/Chapter01/Section01_01_02_07/ProofsRules026To041OfLinearPowerByReduction.lean",
@@ -743,56 +693,6 @@
     }
    ],
    "claimed_by": "dtj2000",
-   "counts": {
-    "medium": 1
-   }
-  },
-  "Chapter01.Section01_01_02_08.ProofsLocallyConstantFactor": {
-   "unit": "Chapter01.Section01_01_02_08.ProofsLocallyConstantFactor",
-   "path": "OSR/Rubi/Chapter01/Section01_01_02_08/ProofsLocallyConstantFactor.lean",
-   "section": "1.1.2.8",
-   "title": "(e x)^m (c+d x)^n (a+b x^2)^p",
-   "chapter": 1,
-   "provisional": false,
-   "items": [
-    {
-     "rule": "1.1.2.8 #86",
-     "numbering": "release",
-     "id": "integration.rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting",
-     "declaration": "OSR.Rubi.rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting",
-     "theorems": [
-      "OSR.Rubi.rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting_holds_real_integer_exponents",
-      "OSR.Rubi.rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting_holds_real",
-      "OSR.Rubi.rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting_not_holds_real_integer_exponents",
-      "OSR.Rubi.rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting_not_holds_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[x_, Power[Multiply[Add[c_, Multiply[d., x_]], Power[Add[a_, Multiply[b., Power[x_, 2]]], Multiply[3, Power[4, -1]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d}, x], EqQ[Add[Multiply[b, Power[c, 2]], Multiply[2, a, Power[d, 2]]], 0], PosQ[a]}",
-     "result": "Star[Multiply[Power[Add[Multiply[-1, a], Multiply[-1, b, Power[x, 2]]], Multiply[3, Power[4, -1]]], Power[Power[Add[a, Multiply[b, Power[x, 2]]], Multiply[3, Power[4, -1]]], -1]], Int[Multiply[x, Power[Multiply[Add[c, Multiply[d, x]], Power[Add[Multiply[-1, a], Multiply[-1, b, Power[x, 2]]], Multiply[3, Power[4, -1]]]], -1]], x]]",
-     "exponents": "no symbolic exponent: a proof for integer exponents, with the rule's heads is complete",
-     "residual_integrals": 1,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "branch cut over C: stated where (-1) a + (-1) b x^2 is not 0 or a negative real number; the rule claims nothing at the other points, and a proof over ℂ also shows that they contain no open region.",
-     "difficulty": "medium",
-     "score": 2.58,
-     "similar": {
-      "rule": "1.1.2.8 #86",
-      "theorem": "OSR.Rubi.rubi01_01_02_08Rule086XOverProductOfLinearAndQuadraticBinomialToThreeFourthsRewriting_holds_complex",
-      "module": "OSR.Rubi.Chapter01.Section01_01_02_08.ProofsLocallyConstantFactor",
-      "similarity": 1.0
-     }
-    }
-   ],
-   "claimed_by": "",
    "counts": {
     "medium": 1
    }

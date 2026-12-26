@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `1e2fa56d`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `7917c945`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -10,10 +10,8 @@ Generated from the status at `1e2fa56d`. One row per unit of work (a `Proofs<k>`
 | [Chapter01.Section01_01_02_03.ProofsRules002To024](units/Chapter01.Section01_01_02_03.ProofsRules002To024.md) | 1.1.2.3 (a+b x^2)^p (c+d x^2)^q | 1 | 0 / 0 / 1 | dtj2000 |
 | [Chapter01.Section01_01_02_03.ProofsRules033To050ByExpansion](units/Chapter01.Section01_01_02_03.ProofsRules033To050ByExpansion.md) | 1.1.2.3 (a+b x^2)^p (c+d x^2)^q | 5 | 1 / 3 / 1 | dtj2000 |
 | [Chapter01.Section01_01_02_04.ProofsRules001To025OfXPowerAndTwoQuadraticBinomialPowers](units/Chapter01.Section01_01_02_04.ProofsRules001To025OfXPowerAndTwoQuadraticBinomialPowers.md) | 1.1.2.4 (e x)^m (a+b x^2)^p (c+d x^2)^q | 3 | 0 / 2 / 1 | dtj2000 |
-| [Chapter01.Section01_01_02_07.ProofsLocallyConstantFactor](units/Chapter01.Section01_01_02_07.ProofsLocallyConstantFactor.md) | 1.1.2.7 (c+d x)^n (a+b x^2)^p | 1 | 0 / 1 / 0 | open |
 | [Chapter01.Section01_01_02_07.ProofsRules026To041OfLinearPowerByReduction](units/Chapter01.Section01_01_02_07.ProofsRules026To041OfLinearPowerByReduction.md) | 1.1.2.7 (c+d x)^n (a+b x^2)^p | 1 | 0 / 1 / 0 | dtj2000 |
 | [Chapter01.Section01_01_02_07.ProofsRules053To067ByRewriting](units/Chapter01.Section01_01_02_07.ProofsRules053To067ByRewriting.md) | 1.1.2.7 (c+d x)^n (a+b x^2)^p | 1 | 0 / 1 / 0 | dtj2000 |
-| [Chapter01.Section01_01_02_08.ProofsLocallyConstantFactor](units/Chapter01.Section01_01_02_08.ProofsLocallyConstantFactor.md) | 1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p | 1 | 0 / 1 / 0 | open |
 | [Chapter01.Section01_01_02_08.ProofsRules079To103OfLinearPower](units/Chapter01.Section01_01_02_08.ProofsRules079To103OfLinearPower.md) | 1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p | 1 | 0 / 1 / 0 | dtj2000 |
 | [Chapter01.Section01_01_02_09.ProofsRule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedForm](units/Chapter01.Section01_01_02_09.ProofsRule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedForm.md) | 1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p | 1 | 0 / 0 / 1 | dtj2000 |
 | [Chapter01.Section01_01_03_01.ProofsRules001To029](units/Chapter01.Section01_01_03_01.ProofsRules001To029.md) | 1.1.3.1 (a+b x^n)^p | 1 | 1 / 0 / 0 | dtj2000 |
