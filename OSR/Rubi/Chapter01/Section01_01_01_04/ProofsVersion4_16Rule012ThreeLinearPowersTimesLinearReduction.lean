@@ -5,7 +5,7 @@ public import OSR.Rubi.Chapter01.Section01_01_01_04.StatedRules001To050AndVersio
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
-import OSR.Rubi.Chapter01.Section01_01_01_04.ProofsRules001To025ByReduction
+import OSR.Rubi.Chapter01.Section01_01_01_04.ProofsRules012To014OfThreeLinearPowersAndLinearByReduction
 import OSR.SymDeriv
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.WeakerConditions

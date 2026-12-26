@@ -7,7 +7,7 @@ import Mathlib.Data.String.Basic
 import OSR.Decide
 import OSR.FractionalPower.RealCounterexample
 import OSR.Rubi.Chapter01.Section01_01_01_03.Lemmas
-import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsVersion4_16Rules026To027OfThreeLinearPowersByReduction
+import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsVersion4_16Rule027OfThreeLinearPowersByReduction
 import OSR.Rubi.Chapter01.Section01_01_01_03.RuleLemmas
 import OSR.Toolkit.General
 import OSR.Toolkit.ReductionFormula
