@@ -1,0 +1,22 @@
+module
+
+public import OSR.Rubi.Chapter07.Section07_01_04.StatedShiftedInverseAngleExpansions
+import OSR.Toolkit.PowersAsBinomialSums
+
+@[expose] public section
+
+/-! # Proofs of the shifted inverse-angle expansions -/
+
+namespace OSR.Rubi
+
+open OSR.Toolkit
+
+theorem rubi07_01_04Rule028XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinhRewritingWithBinomialExpansion_holds_real :
+    rubi07_01_04Rule028XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinhRewritingWithBinomialExpansion.HoldsForAllExponentsWithHeads rubi07_01_04Rule028XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinhRewritingWithBinomialExpansion.heads .real :=
+  holdsForAllExponentsWithHeads_real_of_binomialSum {}
+
+theorem rubi07_01_04Rule028XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinhRewritingWithBinomialExpansion_holds_complex :
+    rubi07_01_04Rule028XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinhRewritingWithBinomialExpansion.HoldsForAllExponentsWithHeads rubi07_01_04Rule028XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArcsinhRewritingWithBinomialExpansion.heads .complex :=
+  holdsForAllExponentsWithHeads_complex_of_binomialSum {}
+
+end OSR.Rubi
