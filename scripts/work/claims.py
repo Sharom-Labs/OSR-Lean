@@ -33,7 +33,8 @@ actions for a maintainer to take (accept, refuse, lapse). The rules:
 output in the file CHANGES, or `-` for stdin) and checks that it edits only
 proofs modules of units its author holds, and otherwise only adds new lemma
 modules (`OSR/Rubi/C<n>/S<section>/Lemmas/<Name>.lean` in a section of a held
-unit, or `OSR/Toolkit/<Name>.lean`). The one exception is a new variant of a rule
+unit, or `OSR/Toolkit/<Name>.lean`) and new proofs files in a section of a held
+unit, where its variants can go. The one exception is a new variant of a rule
 in a held unit: its row in `data/layout-v2.tsv` and its note in
 `data/rule-notes.tsv` may be added (`variant_problems`; no existing line may
 change). `--base REV` lets it read those two files; without it, a change to them
@@ -226,11 +227,12 @@ def cmd_sync(args) -> int:
 
 
 LEMMA_NEW = re.compile(r"OSR/Rubi/Chapter\d+/Section[0-9A-Za-z_]+/Lemmas/[A-Z][A-Za-z0-9]*\.lean")
+PROOFS_NEW = re.compile(r"OSR/Rubi/Chapter\d+/Section[0-9A-Za-z_]+/Proofs[0-9A-Za-z_]+\.lean")
 TOOLKIT_NEW = re.compile(r"OSR/Toolkit/[A-Z][A-Za-z0-9]*\.lean")
 
 
 LAYOUT_PATH, NOTES_PATH = "data/layout-v2.tsv", "data/rule-notes.tsv"
-VARIANT_SUFFIX = re.compile(r"(?:[A-Z][A-Za-z0-9]*)?(?:Nondegenerate|Corrected)")
+VARIANT_SUFFIX = re.compile(r"[A-Z][A-Za-z0-9]*")
 
 
 def added_lines(base: str, head: str) -> list[str] | None:
@@ -272,9 +274,14 @@ def variant_problems(texts: dict[str, tuple[str, str]], held_units: set[str]) ->
             old = rows[parent]
             decl = old[4] + rid[len(parent):]
             theorems = " ".join(decl + t.removeprefix(old[4]) for t in old[5].split())
-            if row != [rid, *old[1:4], decl, theorems]:
+            # The variant's modules are its parent's, or proofs files of the same section (`scope`
+            # checks that those are new in the change).
+            home = old[3].rsplit(".", 1)[0]
+            placed = all(m == o or re.fullmatch(re.escape(home) + r"\.Proofs[0-9A-Za-z_]+", m)
+                         for m, o in zip(row[2:4], old[2:4]))
+            if row != [rid, old[1], *row[2:4], decl, theorems] or not placed:
                 problems.append(f"{LAYOUT_PATH}: the row of {rid} must be its parent's with the "
-                                f"declaration {decl} and its theorem names")
+                                f"declaration {decl}, its theorem names, and at most a new proofs file")
             elif normalize(old[3]) not in held_units:
                 problems.append(f"{LAYOUT_PATH}: {rid} is not in a unit you hold")
             else:
@@ -301,6 +308,13 @@ def scope(author: str, changes: list[tuple[str, str]], claims: dict[str, Claim],
     sections = {p.rsplit("/", 1)[0] for p in held}
     texts = {p: t for p, t in (texts or {}).items() if p in (LAYOUT_PATH, NOTES_PATH)}
     problems = variant_problems(texts, {c.unit for c in claims.values() if c.handle == author})
+    new = {path for status, path in changes if status[0] == "A"}
+    if LAYOUT_PATH in texts and not problems:
+        base, head = texts[LAYOUT_PATH]
+        known = {m for line in base.splitlines() for m in line.split("\t")[2:4]}
+        modules = {m for line in added_lines(base, head) for m in line.split("\t")[2:4]} - known
+        problems += [f"{LAYOUT_PATH}: {m} is not a file this change adds" for m in sorted(modules)
+                     if m.replace(".", "/") + ".lean" not in new]
     for status, path in changes:
         if status == "M" and path in texts:
             continue
@@ -308,10 +322,12 @@ def scope(author: str, changes: list[tuple[str, str]], claims: dict[str, Claim],
             continue
         if status[0] == "A" and LEMMA_NEW.fullmatch(path) and path.rsplit("/", 2)[0] in sections:
             continue
+        if status[0] == "A" and PROOFS_NEW.fullmatch(path) and path.rsplit("/", 1)[0] in sections:
+            continue
         if status[0] == "A" and TOOLKIT_NEW.fullmatch(path):
             continue
         why = "not a unit you hold" if path.startswith("OSR/Rubi/") and "/Proofs" in path else \
-            "only new lemma or toolkit modules may be added" if status[0] == "A" else \
+            "only new proofs, lemma, or toolkit modules may be added" if status[0] == "A" else \
             "outside your claim"
         problems.append(f"{status} {path}: {why}")
     return problems
