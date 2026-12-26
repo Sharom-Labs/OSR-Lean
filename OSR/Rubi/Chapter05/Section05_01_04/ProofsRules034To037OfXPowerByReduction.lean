@@ -5,9 +5,11 @@ public import OSR.FractionalPower.Toolkit
 public import OSR.Toolkit.InverseSine
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.Functions
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter05.Section05_01_04.Lemmas
-import OSR.Rubi.Chapter05.Section05_01_04.ProofsRules001To018ByReduction
+import OSR.Rubi.Chapter05.Section05_01_04.Lemmas.IntegerExponents
+import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.InverseTrigonometric
