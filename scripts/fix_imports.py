@@ -418,10 +418,24 @@ class Plan(NamedTuple):
 
 def survey(files: dict[str, Compiled], texts: dict[str, str], more: list[Import] = ()) -> Facts:
     """The facts about these modules and about all that depend on them."""
+    asked = list(files)
     others = {m for x in files for m in dependents(x) if built(m).olean.exists()} - files.keys()
     texts = texts | {m: sources()[m].read_text(encoding="utf-8") for m in others}
     load = [i.module for i in more if i.module not in (DRAFT, MATHLIB.module) and (not g.ours(i.module) or built(i.module).olean.exists())]
-    return facts(files | {m: built(m) for m in sorted(others)}, texts, [g.UMBRELLA, *load])
+    files = files | {m: built(m) for m in sorted(others)}
+    f = facts(files, texts, [g.UMBRELLA, *load])
+    if any(chooses(m, texts[m], f) for m in asked):
+        # which module is the smallest must not depend on what else happens to be loaded
+        f = facts(files, texts, [g.UMBRELLA, *load, *(m for m in sources() if m not in files and built(m).olean.exists())])
+    return f
+
+
+def chooses(module: str, text: str, f: Facts) -> bool:
+    """Whether the file gets an import only because it opens a namespace: one of several could do."""
+    chosen: set[str] = set()
+    if module not in f.empty:
+        g.wanted(f.graph, module, f.uses[module], [i for i in g.parse(text).imports if i.module in f.graph.index], f.providers, chosen)
+    return bool(chosen)
 
 
 def plan(module: str, old: list[Import], f: Facts) -> Plan:
