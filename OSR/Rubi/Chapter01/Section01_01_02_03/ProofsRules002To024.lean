@@ -10,6 +10,7 @@ import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.RealCounterexample
 import OSR.Rubi.Chapter01.Section01_01_02.Lemmas
+import OSR.Rubi.Chapter01.Section01_01_02_03.Lemmas.CubeRootQuadraticArctanhForm
 import OSR.Toolkit.Algebraic
 import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
@@ -972,6 +973,35 @@ theorem rubi01_01_02_03Rule019QuadraticBinomialPowerTimesQuadraticBinomialReduct
 
 theorem rubi01_01_02_03Rule019QuadraticBinomialPowerTimesQuadraticBinomialReduction_holds_complex : rubi01_01_02_03Rule019QuadraticBinomialPowerTimesQuadraticBinomialReduction.HoldsForAllExponents .complex := rubi01_01_02_03Rule019QuadraticBinomialPowerTimesQuadraticBinomialReduction_holds_of_laws InterpretationLaws.complex .complex
 
+end
+
+section
+open OSR.Calculus OSR.Toolkit OSR.FractionalPower Filter Topology
+
+/-- Keep the printed expression, ask for a value of `a^(1/3)`, and leave out the cuts of the inverse tangents. -/
+def rubi01_01_02_03Rule025OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate : CalculusRule := { rubi01_01_02_03Rule025OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm with
+  id := rubi01_01_02_03Rule025OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm.id ++ "AwayFromBranchCutsNondegenerate"
+  conditions := rubi01_01_02_03Rule025OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm.conditions ++ [.defined (.pow (.var "a") (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1)))))]
+  offCutComplex := [.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.pow (.app2 .mul (.app2 .root (.int 3) (.int 2)) (.pow (.app2 .mul (.app2 .root (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2)) (.var "x")) (.int (-1)))) (.int 2))),
+    .app2 .add (.int 1) (.app2 .mul (.int (-1)) (.pow (.app2 .mul (.app2 .mul (.app2 .root (.int 3) (.int 2)) (.app2 .add (.pow (.var "a") (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1))))) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.int 2) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1)))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1)))))))) (.pow (.app2 .mul (.app2 .mul (.pow (.var "a") (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1))))) (.app2 .root (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2))) (.var "x")) (.int (-1)))) (.int 2))),
+    .app2 .add (.int 1) (.pow (.app2 .mul (.app2 .root (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2)) (.var "x")) (.int 2)),
+    .app2 .add (.int 1) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "a") (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1))))) (.app2 .root (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2))) (.var "x")) (.pow (.app2 .add (.pow (.var "a") (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1))))) (.app2 .mul (.pow (.int 2) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 2)))) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1))))))) (.int (-1)))) (.int 2))]
+  description := "Cube-root antiderivative with c = -3 a d/b, off the cuts of its inverse tangents" }
+
+def rubi01_01_02_03Rule025OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.heads : List HeadSemantics := []
+
+theorem rubi01_01_02_03Rule025OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_complex : rubi01_01_02_03Rule025OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_01_02_03Rule025OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex :=
+  cube_root_quadratic_arctanh_form_holds_away_from_branch_cuts rfl rfl rfl rfl rfl rfl rfl
+
+/-- 1.1.2.3 #25 fails over ℝ at `a = b = d = 1`, `c = -3`: the integrand is defined near `x = 0`, and the printed result
+divides by `x`. -/
+theorem rubi01_01_02_03Rule025OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_not_holds_real : ¬rubi01_01_02_03Rule025OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm.HoldsForAllExponents .real :=
+  cube_root_quadratic_arctanh_form_not_holds_real rfl rfl rfl rfl rfl
+
+/-- 1.1.2.3 #25 fails over ℂ at `a = b = d = 1`, `c = -3`: the integrand is defined near `x = 0`, and the printed result
+divides by `x`. -/
+theorem rubi01_01_02_03Rule025OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_not_holds_complex : ¬rubi01_01_02_03Rule025OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm.HoldsForAllExponents .complex :=
+  cube_root_quadratic_arctanh_form_not_holds_complex rfl rfl rfl rfl rfl
 end
 
 end OSR.Rubi
