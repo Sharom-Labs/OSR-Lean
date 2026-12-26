@@ -2,6 +2,7 @@ module
 
 public import OSR.Heads.EllipticE
 public import OSR.Toolkit.BranchCuts
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import OSR.SymDeriv
 import OSR.Toolkit.Elliptic
 import OSR.Toolkit.RewrittenFunctions
@@ -191,5 +192,95 @@ theorem double_arctan_radicand_hasNonzeroDerivativeNear {m q t : ℂ} (hm : m �
   norm_num
   field_simp [hx]
   ring
+
+/-- Normalization of the even quartic with the double-arctangent coordinate. -/
+theorem double_arctan_quartic_radicand {a b c q m x : ℂ} (ha : a ≠ 0)
+    (hb : b = a * q ^ 2 * (2 - 4 * m)) (hc : c = a * q ^ 4) (hx : 1 + (q * x) ^ 2 ≠ 0) :
+    (a + b * x ^ 2 + c * x ^ 4) / (a * (1 + (q * x) ^ 2) ^ 2) =
+      1 - m * (4 * (q * x) ^ 2 / (1 + (q * x) ^ 2) ^ 2) := by
+  rw [hb, hc]
+  generalize hu : 1 + (q * x) ^ 2 = u at *
+  field_simp [ha, hx]
+  rw [← hu]
+  ring
+
+/-- The derivative of the algebraic term subtracted in the second-kind even-quartic formula. -/
+theorem hasDerivAt_double_arctan_quartic_algebraic {a b c q t : ℂ} (ha : a ≠ 0) (hc : c = a * q ^ 4)
+    (hU : 1 + (q * t) ^ 2 ≠ 0) (hA : a + b * t ^ 2 + c * t ^ 4 ∈ Complex.slitPlane) :
+    let A := fun x : ℂ => a + b * x ^ 2 + c * x ^ 4
+    let U := fun x : ℂ => 1 + (q * x) ^ 2
+    let V := fun x : ℂ => A x / (a * U x ^ 2)
+    HasDerivAt (fun x => x * ComplexFunctions.sqrt (A x) / (a * U x))
+      ((2 * V t - (1 - (q * t) ^ 2)) / ComplexFunctions.sqrt (A t)) t := by
+  dsimp only
+  let A := fun x : ℂ => a + b * x ^ 2 + c * x ^ 4
+  let U := fun x : ℂ => 1 + (q * x) ^ 2
+  change HasDerivAt (fun x => x * ComplexFunctions.sqrt (A x) / (a * U x))
+    ((2 * (A t / (a * U t ^ 2)) - (1 - (q * t) ^ 2)) / ComplexFunctions.sqrt (A t)) t
+  have dI := hasDerivAt_id' t
+  have dA : HasDerivAt A (2 * b * t + 4 * c * t ^ 3) t :=
+    ((((dI.fun_pow 2).const_mul b).const_add a).fun_add ((dI.fun_pow 4).const_mul c)).congr_deriv (by simp; ring)
+  have dU : HasDerivAt U (2 * q ^ 2 * t) t :=
+    (((dI.const_mul q).fun_pow 2).const_add 1).congr_deriv (by simp; ring)
+  have dS : HasDerivAt (fun x => ComplexFunctions.sqrt (A x))
+      ((2 * b * t + 4 * c * t ^ 3) * (2 * ComplexFunctions.sqrt (A t))⁻¹) t := by
+    refine (dA.cpow_const (c := (2 : ℂ)⁻¹) hA).congr_deriv ?_
+    rw [show (2 : ℂ)⁻¹ - 1 = -2⁻¹ by norm_num, Complex.cpow_neg, mul_inv]
+    dsimp only [ComplexFunctions.sqrt]
+    ring
+  refine ((dI.fun_mul dS).div (dU.const_mul a) (mul_ne_zero ha hU)).congr_deriv ?_
+  have hS := sqrt_ne_zero_of_mem_slitPlane hA
+  generalize hs : ComplexFunctions.sqrt (A t) = s at *
+  have hs2 : s ^ 2 = A t := hs ▸ SymbolicDerivative.FnC.sqrt_sq (A t)
+  change U t ≠ 0 at hU
+
+  generalize hu : U t = u at *
+  change u ≠ 0 at hU
+  field_simp [ha, hU, hS]
+  rw [hs2, ← hu]
+  dsimp [A, U]
+  rw [hc]
+  ring
+
+/-- Both double-arctangent primitives for the even quartic, with the principal-root signs intact. -/
+theorem hasDerivAt_elliptic_double_arctan_quartic {a b c q m t : ℂ} (ha : a ≠ 0) (hq : q ≠ 0)
+    (hm : m ≠ 1) (hb : b = a * q ^ 2 * (2 - 4 * m)) (hc : c = a * q ^ 4)
+    (hU : 1 + (q * t) ^ 2 ∈ Complex.slitPlane) (hA : a + b * t ^ 2 + c * t ^ 4 ∈ Complex.slitPlane)
+    (hV : (a + b * t ^ 2 + c * t ^ 4) / (a * (1 + (q * t) ^ 2) ^ 2) ∈ Complex.slitPlane) :
+    let A := fun x : ℂ => a + b * x ^ 2 + c * x ^ 4
+    let U := fun x : ℂ => 1 + (q * x) ^ 2
+    let V := fun x : ℂ => A x / (a * U x ^ 2)
+    let K := fun x : ℂ => U x * ComplexFunctions.sqrt (V x) * (ComplexFunctions.sqrt (A x))⁻¹
+    let θ := fun x : ℂ => 2 * Complex.arctan (q * x)
+    ComplexEllipticFDomain (θ t) m ∧
+    HasDerivAt (fun x => (2 * q)⁻¹ * (K x * complexEllipticF (θ x) m))
+      (ComplexFunctions.sqrt (A t))⁻¹ t ∧
+    HasDerivAt (fun x => q⁻¹ * (K x * complexEllipticE (θ x) m) - x * ComplexFunctions.sqrt (A x) / (a * U x))
+      ((1 - (q * t) ^ 2) / ComplexFunctions.sqrt (A t)) t := by
+  let A := fun x : ℂ => a + b * x ^ 2 + c * x ^ 4
+  let U := fun x : ℂ => 1 + (q * x) ^ 2
+  let V := fun x : ℂ => A x / (a * U x ^ 2)
+  have hu : U t ≠ 0 := Complex.slitPlane_ne_zero hU
+  have huc : ContinuousAt U t := by dsimp [U]; fun_prop
+  have hac : ContinuousAt A t := by dsimp [A]; fun_prop
+  have hvc : ContinuousAt V t := hac.div (continuousAt_const.mul (huc.pow 2)) (mul_ne_zero ha (pow_ne_zero _ hu))
+  have he : ∀ᶠ x in 𝓝 t, A x = a * U x ^ 2 * V x := by
+    filter_upwards [huc.eventually_ne hu] with x hx
+    dsimp only [V]
+    field_simp [ha, hx]
+  obtain ⟨hd, dF, dE⟩ := hasDerivAt_elliptic_double_arctan_with_prefactor ha hm
+    (show HasDerivAt (fun v => q * v) q t by simpa using (hasDerivAt_id' t).const_mul q)
+    hac hvc hU hA hV (double_arctan_quartic_radicand ha hb hc hu) he
+  refine ⟨hd, (dF.const_mul (2 * q)⁻¹).congr_deriv ?_,
+    ((dE.const_mul q⁻¹).sub (hasDerivAt_double_arctan_quartic_algebraic ha hc hu hA)).congr_deriv ?_⟩
+  · change (2 * q)⁻¹ * (2 * q * (ComplexFunctions.sqrt (A t))⁻¹) = (ComplexFunctions.sqrt (A t))⁻¹
+    field_simp [hq]
+  · change q⁻¹ * (2 * q * V t * (ComplexFunctions.sqrt (A t))⁻¹) -
+      (2 * V t - (1 - (q * t) ^ 2)) / ComplexFunctions.sqrt (A t) =
+      (1 - (q * t) ^ 2) / ComplexFunctions.sqrt (A t)
+    generalize ComplexFunctions.sqrt (A t) = z, V t = v
+    rw [div_eq_mul_inv, div_eq_mul_inv]
+    field_simp [hq]
+    ring
 
 end OSR.Toolkit
