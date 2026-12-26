@@ -18741,3 +18741,4 @@ integration.rubi01_02_03_03Rule019BinomialOverBinomialExpansionPositiveArgument	
 integration.rubi01_02_03_03Rule027BinomialOverTrinomialExpansionPositiveArgument	=5913
 integration.rubi01_02_03_02Rule023XPowerOverTrinomialExpansionPositiveArgument	=5913
 integration.rubi01_02_03_02Rule024XPowerOverTrinomialExpansionPositiveArgument	=5913
+integration.rubi01_01_02_01Rule001XPowerRewritingIntegralXPowers	strengthened: Over ℂ the cut of x is unnecessary when 2p is an integer, not only when p is an integer. Both new powers have integer exponents because k(p) is already an integer. The domain of the original power (b x²)^p is unchanged. For b = 1, p = 3/2, and k(p) = 1, the printed reduction works near x = −1, which the old cut excluded. For b = 1 and p = 1/3, the residual x^(2/3) has no value there, although the integrand does.
