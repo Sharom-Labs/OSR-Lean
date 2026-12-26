@@ -3,10 +3,11 @@
 
     python3 scripts/split_proofs.py plan FILE...          show the parts; change nothing
     python3 scripts/split_proofs.py split FILE...         write the parts, and remove the file
+    python3 scripts/split_proofs.py by-plan PLAN...       split shared files into the parts that a plan names
     python3 scripts/split_proofs.py imports [FILE...]     shorten the imports of the files, or of all changed ones
     python3 scripts/split_proofs.py check [BASE]          compare the texts with BASE (sharom/main)
     python3 scripts/split_proofs.py check --compiled DIR  and the compiled statements with a copy of the old
-                                                          .lake/build/lib/lean/OSR/Rubi in DIR
+                                                          .lake/build/lib/lean in DIR
 
 A big file is slow to build, for one file can't use many cores, and an edit in it makes all below it run again.
 
@@ -24,6 +25,15 @@ Rules that have no proof yet, but whose row names the file, go to the part with 
 variables, options, local attributes, and macros above that declaration.  A `macro_rules` that isn't local counts from
 its place to the end of the file, so all parts with something below it repeat it.  Macros that a part does not use are
 left out, and so are the names in a local attribute that the part does not have.
+
+**Shared files.**  A file of lemmas has no rules to cut between: what counts is which files use which part, for all of
+them are checked again when a statement in it changes.  A plan lists the parts, with paths from OSR/:
+
+    = OSR/Toolkit/General.lean
+    Toolkit/EqualValues | Expressions with equal values wherever they are defined.
+     EqualValuesWhereDefined rewriting_holds_of_equal_values
+
+`by-plan` writes the parts and removes the file.  The imports of other files are up to you.
 
 **What goes.**  The last branch of a `first | ... | (trace_state; sorry)`, a rest of the work on a proof.  No proof
 takes it, or it would depend on `sorryAx`.  `check` allows this one difference in the texts, and counts it.
@@ -172,6 +182,8 @@ def uses(file: File) -> dict[int, set[int]]:
         found = set()
         for m in IDENT.finditer(code):
             word = m.group().removeprefix("_root_.").split(".")
+            if len(word) > 1 and not re.match("[A-Z][a-z]", word[0]):   # `H.name`, with a variable `H`
+                found |= {i for k in range(1, len(word)) for i in ends.get(word[k], ())}
             for k in range(len(word), 0, -1):
                 if (places := ends.get(".".join(word[:k]))):
                     found |= places
@@ -603,6 +615,65 @@ def split(path: Path, file: File, parts: list[Part], module: str) -> list[Path]:
 uses_cache: dict[str, dict[int, set[int]]] = {}
 
 
+def names(code: str, inside: set[str], full: str) -> bool:
+    """Whether the code can mean this declaration: `FieldInterpretation.real` is not `DerivativeLaws.real`,
+    and `real` alone is that only in the namespace `DerivativeLaws`.  `inside`: the namespaces around the code, and open ones."""
+    parent, _, last = full.rpartition(".")
+    for m in re.finditer(rf"(?<![\w']){re.escape(last)}(?![\w'?!])", code):
+        q = re.search(r"[\w'?!.]*$", code[:m.start()])[0].removeprefix("_root_.")
+        # `h.last`, `(f x).last`, `.last`: what it is about decides; `Namespace.last`: the namespace does
+        if parent in inside if not q else not re.match("[A-Z][a-z]", q) or f".{parent}.".endswith(f".{q}"):
+            return True
+    return False
+
+
+def split_by_plan(plan: Path) -> list[Path]:
+    """Write the parts that a plan names.  Each declaration of the file has to be in one of them."""
+    first, *lines = [l for l in plan.read_text(encoding="utf-8").splitlines() if l.strip()]
+    path = ROOT / first.removeprefix("= ").strip()
+    file = read(path.read_text(encoding="utf-8"))
+    parts, where = [], {}
+    opened = {n for x in file.items if x.kind == "context" and x.code.lstrip().startswith("open") for n in x.code.split()[1:]}
+    around = lambda n: {n[:k] for k, c in enumerate(n) if c == "."}  # noqa: E731
+    use = {i: {j for j in js if names(file.items[i].code, opened | around(file.items[i].name), file.items[j].name)}
+           for i, js in uses(file).items()}
+    for line in lines:
+        if not line.startswith(" "):
+            name, about = (x.strip() for x in line.split("|"))
+            if (ROOT / "OSR" / f"{name}.lean").exists():
+                raise Stop(f"{name} exists")
+            parts.append(Part(name.replace("/", "."), set(), about=about))
+            continue
+        for word in line.split():
+            found = [i for i in file.declarations if f".{file.items[i].name}".endswith(f".{word}")]
+            found = [i for i in found if file.items[i].name.count(".") == min(file.items[j].name.count(".") for j in found)]
+            if len(found) != 1 or found[0] in where:
+                raise Stop(f"{word}: " + ("in two parts" if len(found) == 1 else f"{len(found)} declarations have this name"))
+            where[found[0]] = parts[-1]
+            parts[-1].places.add(found[0])
+    if left := [file.items[i].name for i in file.declarations if i not in where]:
+        raise Stop(f"in no part: {', '.join(left)}")
+    for p in parts:
+        p.imports = sorted({f"OSR.{where[j].name}" for i in p.places for j in use[i] if where[j] is not p})
+    needs = {p.name: {m.removeprefix("OSR.") for m in p.imports} for p in parts}
+    if circle := [n for n in needs if n in reach(needs, n)]:
+        raise Stop(f"parts that need each other: {', '.join(circle)}")
+    heading = next((x.text for x in file.items if x.kind == "heading"), None)
+    written = []
+    for p in parts:
+        text = render(file, parts, p)
+        if heading and heading in text:
+            text = text.replace(heading, f"/-! # {p.about} -/")
+        elif p.about not in text:   # below the last import, and above the first command
+            text = re.sub(r"(\n@\[expose\] public section\n(?:noncomputable section\n)?)", lambda m: f"{m[1]}\n/-! # {p.about} -/\n", text, count=1)
+        target = ROOT / "OSR" / (p.name.replace(".", "/") + ".lean")
+        target.parent.mkdir(exist_ok=True)
+        target.write_text(text, encoding="utf-8")
+        written.append(target)
+    path.unlink()
+    return written
+
+
 def repeat(table: Path, column: int, old: str, new: list[str]) -> None:
     out = []
     for line in table.read_text(encoding="utf-8").split("\n"):
@@ -698,18 +769,20 @@ def compare(base: str, compiled: Path | None) -> bool:
     """Whether the files that are new since BASE say exactly what the removed ones said."""
     git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, check=True).stdout  # noqa: E731
     base = git("merge-base", base, "HEAD").strip()
-    before = set(git("ls-tree", "-r", "--name-only", base, "OSR/Rubi").split())
-    now = {str(p.relative_to(ROOT)) for p in (ROOT / "OSR" / "Rubi").rglob("*.lean")}
+    source = lambda f: f.endswith(".lean") and "/Generated/" not in f  # noqa: E731
+    before = set(filter(source, git("ls-tree", "-r", "--name-only", base, "OSR").split()))
+    now = set(filter(source, (str(p.relative_to(ROOT)) for p in (ROOT / "OSR").rglob("*.lean"))))
     removed, added = sorted(before - now), sorted(now - before)
     texts, branches = {}, 0
     for f in removed:
         texts[f], n = without_sorry(git("show", f"{base}:{f}"))
         branches += n
     good, theorems, variants = True, 0, 0
-    for folder in sorted({f.rpartition("/")[0] for f in removed}):
-        old_files = [read(texts[f]) for f in removed if f.rpartition("/")[0] == folder]
-        new_files = {f: read((ROOT / f).read_text(encoding="utf-8")) for f in added
-                     if f.rpartition("/")[0] in (folder, folder + "/Lemmas")}
+    # a section goes with its `Lemmas`; the shared files can go anywhere outside OSR/Rubi
+    place = lambda f: f.rpartition("/")[0].removesuffix("/Lemmas") if f.startswith("OSR/Rubi/") else "OSR"  # noqa: E731
+    for folder in sorted(set(map(place, removed))):
+        old_files = [read(texts[f]) for f in removed if place(f) == folder]
+        new_files = {f: read((ROOT / f).read_text(encoding="utf-8")) for f in added if place(f) == folder}
         have = {f: {x.name for x in n.items if x.kind == "declaration"} for f, n in new_files.items()}
         needs = {f: {m.replace(".", "/") + ".lean" for _, m, _ in IMPORT.findall((ROOT / f).read_text(encoding="utf-8"))} & new_files.keys()
                  for f in new_files}
@@ -780,7 +853,7 @@ def compare_compiled(before: Path, removed: list[str], added: list[str]) -> bool
         if out.returncode != 0:
             raise Stop(out.stderr[-1000:] or out.stdout[-1000:])
         return dict(l.split("\t", 1) for l in out.stdout.splitlines())
-    a = constants([before / Path(f).relative_to("OSR/Rubi").with_suffix(".olean") for f in removed])
+    a = constants([before / Path(f).with_suffix(".olean") for f in removed])
     b = constants([LIBRARY / Path(f).with_suffix(".olean") for f in added])
     differ = sorted(k for k in a.keys() | b.keys() if a.get(k) != b.get(k))
     for k in differ[:20]:
@@ -791,7 +864,7 @@ def compare_compiled(before: Path, removed: list[str], added: list[str]) -> bool
 
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0], epilog="See the text at the top of this script.")
-    ap.add_argument("command", choices=("plan", "split", "imports", "check"))
+    ap.add_argument("command", choices=("plan", "split", "by-plan", "imports", "check"))
     ap.add_argument("files", nargs="*", help="proofs files; for `check`, the commit to compare with")
     ap.add_argument("--lines", type=int, default=500, help="the most lines of a part, unless one rule has more")
     ap.add_argument("--shared", action="append", default=[], metavar='"NAME|TEXT[|HELPERS]"', help="a file for shared helpers")
@@ -803,6 +876,11 @@ def main(argv: list[str]) -> int:
             return 0 if compare(a.files[0] if a.files else "sharom/main", a.compiled) else 1
         if a.command == "imports":
             return 0 if shorten_imports(a.files, a.jobs) else 1
+        if a.command == "by-plan":
+            for name in a.files:
+                for p in split_by_plan(Path(name).resolve()):
+                    print(f"wrote {p.relative_to(ROOT)}: {p.read_text(encoding='utf-8').count(chr(10))} lines")
+            return 0
         if a.shared and len(a.files) > 1:
             ap.error("--shared is for one file")
         for name in a.files:
