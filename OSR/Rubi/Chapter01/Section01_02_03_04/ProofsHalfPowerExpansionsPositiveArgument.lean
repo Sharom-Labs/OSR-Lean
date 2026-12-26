@@ -81,6 +81,7 @@ private theorem rubi01_02_03_04Rule039XPowerTimesBinomialOverTrinomialExpansionP
     norm_num [oddHalfPowerRealSample, FieldInterpretation.withHeadInterpretation,
       FieldInterpretation.real, PowerExtension.realWithHeads, Real.rpow_natCast,
       intValue?_eq_some_iff]
+  exact ⟨1, by norm_num⟩
 
 /-- RUBI 1.2.3.4 #111: the real expansion on the positive half-line. -/
 def rubi01_02_03_04Rule041XPowerTimesBinomialOverTrinomialExpansionPositiveArgument : CalculusRule := {
@@ -145,5 +146,6 @@ private theorem rubi01_02_03_04Rule041XPowerTimesBinomialOverTrinomialExpansionP
     norm_num [oddHalfPowerRealSample, FieldInterpretation.withHeadInterpretation,
       FieldInterpretation.real, PowerExtension.realWithHeads, Real.rpow_natCast,
       intValue?_eq_some_iff]
+  exact ⟨1, by norm_num⟩
 
 end OSR.Rubi
