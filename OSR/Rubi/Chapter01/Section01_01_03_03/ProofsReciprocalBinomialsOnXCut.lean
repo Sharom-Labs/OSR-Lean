@@ -1,13 +1,10 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_01_03_03.StatedLocallyConstantFactor
-import OSR.Rubi.Chapter01.Section01_01_03_03.ProofsLocallyConstantFactor
-import OSR.Toolkit.RetainedComplexCuts
 public import OSR.Toolkit.ScaledXCutInstances
-import OSR.Toolkit.BranchCuts
+import OSR.Rubi.Chapter01.Section01_01_03_03.ProofsLocallyConstantFactor
 import OSR.Toolkit.IntegralPowerOrdersAtXCut
-import OSR.Toolkit.LocallyConstantBases
-import OSR.Toolkit.LocallyConstantSlope
+import OSR.Toolkit.RetainedComplexCuts
 
 @[expose] public section
 noncomputable section
