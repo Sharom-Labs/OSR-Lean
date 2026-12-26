@@ -34,7 +34,7 @@ def rubi01_01_03_01Rule033BinomialPowerSubstitutionPositiveBase : CalculusRule :
     .or (.gt (.var "a") (.int 0)) (.int (.app2 .add (.var "p") (.app2 .mul (.int 1) (.pow (.var "n") (.int (-1)))))),
     .or (.nint (.var "p")) (.or (.gt (.var "a") (.int 0)) (.gt (.var "b") (.int 0)))]
   offCutReal := [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))]
-  description := "RUBI 1.1.3.1 #33: every exponent where the base is positive" }
+  description := "Rubi 4.17.3.0 1.1.3.1 #33: every exponent where the base is positive" }
 
 /-- The heads `rubi01_01_03_01Rule033BinomialPowerSubstitutionPositiveBase` uses, with their registered meanings. -/
 def rubi01_01_03_01Rule033BinomialPowerSubstitutionPositiveBase.heads : List HeadSemantics := []
@@ -48,7 +48,7 @@ def rubi01_01_03_01Rule033BinomialPowerSubstitutionSmallExponents : CalculusRule
     .ge (.var "n") (.int (-1)),
     .ge (.int 1) (.var "n")]
   offCutComplex := [.var "x"]
-  description := "RUBI 1.1.3.1 #33: every n from -1 to 1 for a > 0 and b >= 0" }
+  description := "Rubi 4.17.3.0 1.1.3.1 #33: every n from -1 to 1 for a > 0 and b >= 0" }
 
 /-- The heads `rubi01_01_03_01Rule033BinomialPowerSubstitutionSmallExponents` uses, with their registered meanings. -/
 def rubi01_01_03_01Rule033BinomialPowerSubstitutionSmallExponents.heads : List HeadSemantics := []
@@ -149,7 +149,7 @@ def rubi01_01_03_01Rule034BinomialPowerSubstitutionPositiveBase : CalculusRule :
     .or (.gt (.var "a") (.int 0)) (.int (.app2 .add (.var "p") (.app2 .mul (.int 1) (.pow (.var "n") (.int (-1)))))),
     .or (.nint (.var "p")) (.or (.gt (.var "a") (.int 0)) (.gt (.var "b") (.int 0)))]
   offCutReal := [(.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))]
-  description := "RUBI 1.1.3.1 #34: every exponent where the base is positive" }
+  description := "Rubi 4.17.3.0 1.1.3.1 #34: every exponent where the base is positive" }
 
 /-- The heads `rubi01_01_03_01Rule034BinomialPowerSubstitutionPositiveBase` uses, with their registered meanings. -/
 def rubi01_01_03_01Rule034BinomialPowerSubstitutionPositiveBase.heads : List HeadSemantics := []
@@ -163,7 +163,7 @@ def rubi01_01_03_01Rule034BinomialPowerSubstitutionSmallExponents : CalculusRule
     .ge (.var "n") (.int (-1)),
     .ge (.int 1) (.var "n")]
   offCutComplex := [.var "x"]
-  description := "RUBI 1.1.3.1 #34: every n from -1 to 1 for a > 0 and b >= 0" }
+  description := "Rubi 4.17.3.0 1.1.3.1 #34: every n from -1 to 1 for a > 0 and b >= 0" }
 
 /-- The heads `rubi01_01_03_01Rule034BinomialPowerSubstitutionSmallExponents` uses, with their registered meanings. -/
 def rubi01_01_03_01Rule034BinomialPowerSubstitutionSmallExponents.heads : List HeadSemantics := []

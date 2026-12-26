@@ -54,7 +54,7 @@ def rubi01_01_03_04Rule005XPowerTimesTwoBinomialPowersRewritingPositiveVariable 
     .or (.gt (.var "c") (.int 0)) (.gt (.var "d") (.int 0))]
   offCutReal := [.var "x"]
   offCutComplex := [.var "x"]
-  description := "RUBI 1.1.3.4 #5 for every exponent, where x > 0" }
+  description := "Rubi 4.17.3.0 1.1.3.4 #5 for every exponent, where x > 0" }
 
 /-- The heads `rubi01_01_03_04Rule005XPowerTimesTwoBinomialPowersRewritingPositiveVariable` uses, with their registered meanings. -/
 def rubi01_01_03_04Rule005XPowerTimesTwoBinomialPowersRewritingPositiveVariable.heads : List HeadSemantics := []
@@ -89,7 +89,7 @@ def rubi01_01_03_04Rule005XPowerTimesTwoBinomialPowersRewritingWithoutSignChange
     .or (.nint (.var "m")) (.or (.nint (.var "n")) (.or (.int (.var "p")) (.int (.app2 .mul (.app2 .mul (.var "n") (.app2 .add (.var "p") (.var "q"))) (.pow (.int 2) (.int (-1))))))),
     .or (.nint (.var "m")) (.or (.nint (.var "n")) (.or (.int (.var "q")) (.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))))),
     .or (.nint (.var "m")) (.or (.nint (.var "n")) (.or (.int (.var "q")) (.int (.app2 .mul (.app2 .mul (.var "n") (.app2 .add (.var "p") (.var "q"))) (.pow (.int 2) (.int (-1)))))))]
-  description := "RUBI 1.1.3.4 #5 for every exponent for which the powers of x keep their sign" }
+  description := "Rubi 4.17.3.0 1.1.3.4 #5 for every exponent for which the powers of x keep their sign" }
 
 theorem rubi01_01_03_04Rule005XPowerTimesTwoBinomialPowersRewritingWithoutSignChange_holds_real : rubi01_01_03_04Rule005XPowerTimesTwoBinomialPowersRewritingWithoutSignChange.HoldsForAllExponents .real := by
   intro env hcs t hF
@@ -118,7 +118,7 @@ def rubi01_01_03_04Rule005XPowerTimesTwoBinomialPowersRewritingAbsoluteBases : C
   id := rubi01_01_03_04Rule005XPowerTimesTwoBinomialPowersRewriting.id ++ "AbsoluteBases"
   conditions := [.nint (.var "p"), .nint (.var "q")]
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app1 .abs (.var "x")) (.app2 .mul (.var "n") (.app2 .add (.var "p") (.var "q"))))) (.pow (.app1 .abs (.app2 .add (.var "b") (.app2 .mul (.var "a") (.pow (.var "x") (.app2 .mul (.int (-1)) (.var "n")))))) (.var "p"))) (.pow (.app1 .abs (.app2 .add (.var "d") (.app2 .mul (.var "c") (.pow (.var "x") (.app2 .mul (.int (-1)) (.var "n")))))) (.var "q"))))]
-  description := "RUBI 1.1.3.4 #5 for exponents that are not integers, with absolute values" }
+  description := "Rubi 4.17.3.0 1.1.3.4 #5 for exponents that are not integers, with absolute values" }
 
 theorem rubi01_01_03_04Rule005XPowerTimesTwoBinomialPowersRewritingAbsoluteBases_holds_real : rubi01_01_03_04Rule005XPowerTimesTwoBinomialPowersRewritingAbsoluteBases.HoldsForAllExponents .real := by
   intro env hcs t hF
@@ -158,7 +158,7 @@ def rubi01_01_03_04Rule005XPowerTimesTwoBinomialPowersRewritingAwayFromBranchCut
     .or (.ge (.var "d") (.int 0)) (.ge (.int 0) (.var "d"))]
   offCutReal := [.var "x"]
   offCutComplex := [.var "x"]
-  description := "RUBI 1.1.3.4 #5 for every exponent, for -1 ≤ n ≤ 1 and real coefficients, off the cut of the powers of x" }
+  description := "Rubi 4.17.3.0 1.1.3.4 #5 for every exponent, for -1 ≤ n ≤ 1 and real coefficients, off the cut of the powers of x" }
 
 /-- The heads `rubi01_01_03_04Rule005XPowerTimesTwoBinomialPowersRewritingAwayFromBranchCuts` uses, with their registered meanings. -/
 def rubi01_01_03_04Rule005XPowerTimesTwoBinomialPowersRewritingAwayFromBranchCuts.heads : List HeadSemantics := []

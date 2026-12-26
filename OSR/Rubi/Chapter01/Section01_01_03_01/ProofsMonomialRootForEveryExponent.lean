@@ -36,7 +36,7 @@ def rubi01_01_03_01Rule053BinomialPowerSubstitutionPositiveBase : CalculusRule :
   conditions := [.ne (.var "q") (.int 0),
     .or (.nint (.var "n")) (.gt (.var "c") (.int 0)),
     .or (.nint (.var "n")) (.or (.nint (.var "q")) (.int (.app2 .mul (.var "q") (.pow (.int 2) (.int (-1))))))]
-  description := "RUBI 1.1.3.1 #53: every n over ℝ where c x^q is positive" }
+  description := "Rubi 4.17.3.0 1.1.3.1 #53: every n over ℝ where c x^q is positive" }
 
 /-- The heads `rubi01_01_03_01Rule053BinomialPowerSubstitutionPositiveBase` uses, with their registered meanings. -/
 def rubi01_01_03_01Rule053BinomialPowerSubstitutionPositiveBase.heads : List HeadSemantics := []
@@ -48,7 +48,7 @@ def rubi01_01_03_01Rule053BinomialPowerSubstitutionAbsoluteBase : CalculusRule :
     .or (.nint (.var "n")) (.int (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))))]
   result := (.app2 .mul (.app2 .mul (.var "x") (.pow (.pow (.app1 .abs (.app2 .mul (.var "c") (.pow (.var "x") (.var "q")))) (.app2 .mul (.int 1) (.pow (.var "q") (.int (-1))))) (.int (-1)))) (.var "I1"))
   substs := [("I1", (.pow (.app1 .abs (.app2 .mul (.var "c") (.pow (.var "x") (.var "q")))) (.app2 .mul (.int 1) (.pow (.var "q") (.int (-1))))))]
-  description := "RUBI 1.1.3.1 #53: every n that is not an odd integer, with an absolute value" }
+  description := "Rubi 4.17.3.0 1.1.3.1 #53: every n that is not an odd integer, with an absolute value" }
 
 /-- The heads `rubi01_01_03_01Rule053BinomialPowerSubstitutionAbsoluteBase` uses, with their registered meanings. -/
 def rubi01_01_03_01Rule053BinomialPowerSubstitutionAbsoluteBase.heads : List HeadSemantics := []
@@ -60,7 +60,7 @@ def rubi01_01_03_01Rule053BinomialPowerSubstitutionAwayFromBranchCuts : Calculus
     .or (.int (.app2 .mul (.var "n") (.var "q"))) (.ge (.int 1) (.pow (.var "q") (.int (-1)))),
     .or (.int (.app2 .mul (.var "n") (.var "q"))) (.ge (.pow (.var "q") (.int (-1))) (.int (-1)))]
   offCutComplex := [.app2 .mul (.var "c") (.pow (.var "x") (.var "q"))]
-  description := "RUBI 1.1.3.1 #53: every n off the cut of c x^q" }
+  description := "Rubi 4.17.3.0 1.1.3.1 #53: every n off the cut of c x^q" }
 
 /-- The heads `rubi01_01_03_01Rule053BinomialPowerSubstitutionAwayFromBranchCuts` uses, with their registered meanings. -/
 def rubi01_01_03_01Rule053BinomialPowerSubstitutionAwayFromBranchCuts.heads : List HeadSemantics := []
@@ -72,7 +72,7 @@ def rubi01_01_03_01Rule053BinomialPowerSubstitutionPositiveCoefficientOffCut : C
     .gt (.var "c") (.int 0),
     .or (.int (.var "p")) (.or (.gt (.var "a") (.int 0)) (.gt (.var "b") (.int 0)))]
   offCutReal := [.app2 .mul (.var "c") (.pow (.var "x") (.var "q"))]
-  description := "RUBI 1.1.3.1 #53: every n for c > 0, where c x^q is positive" }
+  description := "Rubi 4.17.3.0 1.1.3.1 #53: every n for c > 0, where c x^q is positive" }
 
 /-- The heads `rubi01_01_03_01Rule053BinomialPowerSubstitutionPositiveCoefficientOffCut` uses, with their registered meanings. -/
 def rubi01_01_03_01Rule053BinomialPowerSubstitutionPositiveCoefficientOffCut.heads : List HeadSemantics := []

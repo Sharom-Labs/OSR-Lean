@@ -32,7 +32,7 @@ def rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinom
   conditions := rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedForm.conditions ++ [.gt (.int 0) (.app2 .mul (.var "c") (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.int (-1)) (.app2 .mul (.var "d") (.var "g"))))),
     .gt (.app2 .mul (.var "c") (.app2 .add (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "f")) (.app2 .mul (.var "g") (.app2 .root (.app2 .mul (.app2 .mul (.int (-4)) (.var "a")) (.var "c")) (.int 2))))) (.int 0),
     .gt (.int 0) (.app2 .add (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "d")) (.app2 .mul (.var "e") (.app2 .root (.app2 .mul (.app2 .mul (.int (-4)) (.var "a")) (.var "c")) (.int 2))))]
-  description := "RUBI 1.1.2.9 #94, with a constant factor and the signs of the coefficients that make the elliptic integral real" }
+  description := "Rubi 4.17.3.0 1.1.2.9 #94, with a constant factor and the signs of the coefficients that make the elliptic integral real" }
 
 /-- The heads `rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormConstantFactorCorrected` uses, with their registered meanings. -/
 def rubi01_01_02_09Rule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedFormConstantFactorCorrected.heads : List HeadSemantics := [OSR.Heads.ellipticPi]

@@ -36,7 +36,7 @@ def rubi01_01_03_01Rule055BinomialPowerSubstitutionWithoutSignChange : CalculusR
     .ne (.var "q") (.int 0),
     .defined (.pow (.var "c") (.var "n")),
     .or (.or (.nint (.var "n")) (.nint (.var "q"))) (.or (.int (.app2 .mul (.app2 .mul (.var "n") (.var "q")) (.pow (.int 2) (.int (-1))))) (.int (.pow (.app2 .mul (.var "n") (.var "q")) (.int (-1)))))]
-  description := "RUBI 1.1.3.1 #55: every n where the base of y has no sign change" }
+  description := "Rubi 4.17.3.0 1.1.3.1 #55: every n where the base of y has no sign change" }
 
 /-- The heads `rubi01_01_03_01Rule055BinomialPowerSubstitutionWithoutSignChange` uses, with their registered meanings. -/
 def rubi01_01_03_01Rule055BinomialPowerSubstitutionWithoutSignChange.heads : List HeadSemantics := []
@@ -49,7 +49,7 @@ def rubi01_01_03_01Rule055BinomialPowerSubstitutionPositiveVariable : CalculusRu
     .defined (.pow (.var "c") (.var "n")),
     .or (.int (.var "p")) (.or (.gt (.var "a") (.int 0)) (.gt (.app2 .mul (.var "b") (.pow (.var "c") (.var "n"))) (.int 0)))]
   offCutReal := [.var "x"]
-  description := "RUBI 1.1.3.1 #55: every n for x > 0" }
+  description := "Rubi 4.17.3.0 1.1.3.1 #55: every n for x > 0" }
 
 /-- The heads `rubi01_01_03_01Rule055BinomialPowerSubstitutionPositiveVariable` uses, with their registered meanings. -/
 def rubi01_01_03_01Rule055BinomialPowerSubstitutionPositiveVariable.heads : List HeadSemantics := []
@@ -63,7 +63,7 @@ def rubi01_01_03_01Rule055BinomialPowerSubstitutionAwayFromBranchCuts : Calculus
     .or (.int (.app2 .mul (.var "n") (.var "q"))) (.ge (.int 1) (.pow (.app2 .mul (.var "n") (.var "q")) (.int (-1)))),
     .or (.int (.app2 .mul (.var "n") (.var "q"))) (.ge (.pow (.app2 .mul (.var "n") (.var "q")) (.int (-1))) (.int (-1)))]
   offCutComplex := [(.app2 .mul (.pow (.app2 .mul (.var "c") (.pow (.var "x") (.var "q"))) (.var "n")) (.pow (.pow (.var "c") (.var "n")) (.int (-1))))]
-  description := "RUBI 1.1.3.1 #55: every n off the cuts" }
+  description := "Rubi 4.17.3.0 1.1.3.1 #55: every n off the cuts" }
 
 /-- The heads `rubi01_01_03_01Rule055BinomialPowerSubstitutionAwayFromBranchCuts` uses, with their registered meanings. -/
 def rubi01_01_03_01Rule055BinomialPowerSubstitutionAwayFromBranchCuts.heads : List HeadSemantics := []
@@ -376,7 +376,7 @@ def rubi01_01_03_01Rule054BinomialPowerSubstitutionPositiveVariable : CalculusRu
     .nint (.var "n"),
     .gt (.var "c") (.int 0)]
   offCutReal := [.var "x"]
-  description := "RUBI 1.1.3.1 #54: every q for x > 0" }
+  description := "Rubi 4.17.3.0 1.1.3.1 #54: every q for x > 0" }
 
 /-- The heads `rubi01_01_03_01Rule054BinomialPowerSubstitutionPositiveVariable` uses, with their registered meanings. -/
 def rubi01_01_03_01Rule054BinomialPowerSubstitutionPositiveVariable.heads : List HeadSemantics := [OSR.Heads.denominator]

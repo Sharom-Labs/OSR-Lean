@@ -37,7 +37,7 @@ def rubi01_01_03_02Rule111XPowerTimesBinomialPowerSubstitutionWithoutSignChange 
     .defined (.pow (.var "c") (.var "n")),
     .or (.or (.nint (.var "n")) (.nint (.var "q"))) (.or (.int (.app2 .mul (.app2 .mul (.var "n") (.var "q")) (.pow (.int 2) (.int (-1))))) (.int (.pow (.app2 .mul (.var "n") (.var "q")) (.int (-1))))),
     .or (.int (.var "m")) (.gt (.var "d") (.int 0))]
-  description := "RUBI 1.1.3.2 #111: every n where the base of y has no sign change" }
+  description := "Rubi 4.17.3.0 1.1.3.2 #111: every n where the base of y has no sign change" }
 
 /-- The heads `rubi01_01_03_02Rule111XPowerTimesBinomialPowerSubstitutionWithoutSignChange` uses, with their registered meanings. -/
 def rubi01_01_03_02Rule111XPowerTimesBinomialPowerSubstitutionWithoutSignChange.heads : List HeadSemantics := []
@@ -51,7 +51,7 @@ def rubi01_01_03_02Rule111XPowerTimesBinomialPowerSubstitutionPositiveVariable :
     .or (.int (.var "p")) (.or (.gt (.var "a") (.int 0)) (.gt (.app2 .mul (.var "b") (.pow (.var "c") (.var "n"))) (.int 0))),
     .or (.int (.var "m")) (.gt (.var "d") (.int 0))]
   offCutReal := [.var "x"]
-  description := "RUBI 1.1.3.2 #111: every n for x > 0" }
+  description := "Rubi 4.17.3.0 1.1.3.2 #111: every n for x > 0" }
 
 /-- The heads `rubi01_01_03_02Rule111XPowerTimesBinomialPowerSubstitutionPositiveVariable` uses, with their registered meanings. -/
 def rubi01_01_03_02Rule111XPowerTimesBinomialPowerSubstitutionPositiveVariable.heads : List HeadSemantics := []
@@ -66,7 +66,7 @@ def rubi01_01_03_02Rule111XPowerTimesBinomialPowerSubstitutionAwayFromBranchCuts
     .or (.int (.app2 .mul (.var "n") (.var "q"))) (.ge (.pow (.app2 .mul (.var "n") (.var "q")) (.int (-1))) (.int (-1)))]
   offCutComplex := [(.app2 .mul (.var "d") (.pow (.app2 .mul (.pow (.app2 .mul (.var "c") (.pow (.var "x") (.var "q"))) (.var "n")) (.pow (.pow (.var "c") (.var "n")) (.int (-1)))) (.pow (.app2 .mul (.var "n") (.var "q")) (.int (-1))))),
     (.app2 .mul (.pow (.app2 .mul (.var "c") (.pow (.var "x") (.var "q"))) (.var "n")) (.pow (.pow (.var "c") (.var "n")) (.int (-1))))]
-  description := "RUBI 1.1.3.2 #111: every n off the cuts" }
+  description := "Rubi 4.17.3.0 1.1.3.2 #111: every n off the cuts" }
 
 /-- The heads `rubi01_01_03_02Rule111XPowerTimesBinomialPowerSubstitutionAwayFromBranchCuts` uses, with their registered meanings. -/
 def rubi01_01_03_02Rule111XPowerTimesBinomialPowerSubstitutionAwayFromBranchCuts.heads : List HeadSemantics := []
