@@ -68,4 +68,24 @@ noncomputable def rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomia
 noncomputable def rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant.heads : List HeadSemantics :=
   [isPolynomial, polynomialCoefficient, polynomialDegree]
 
+/-- The product of the conjugate quadratic factors, written with real coefficients. -/
+def sexticConjugateProduct : Expr :=
+  let x : Expr := .var "x"
+  let u := Expr.app2 .add (sexticCoeff 0)
+    (.app2 .div (.app2 .mul (sexticCoeff 2) (.pow x (.int 2))) (.int 3))
+  let y := Expr.app2 .mul (.var "k") x
+  .app2 .add (.app2 .add (.pow u (.int 2)) (.app2 .mul (.int (-1)) (.app2 .mul u y))) (.pow y (.int 2))
+
+/-- Pair the conjugate factors over ℝ, keeping the remaining quadratic separate. -/
+def rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingRealFactors : CalculusRule :=
+  let r := rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingQuadraticFactors
+  let x : Expr := .var "x"
+  let p : Expr := .var "p"
+  { r with id := rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewriting.id ++ "RealFactors"
+           integrals := [("I1", .app2 .mul (.app2 .mul (.fn "P" (.args [x])) (.pow (.fn "Q" (.args [x])) (.int (-1))))
+             (.app2 .mul (.pow (sexticQuadratic (.int 1)) p) (.pow sexticConjugateProduct p)))] }
+
+noncomputable def rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingRealFactors.heads : List HeadSemantics :=
+  rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant.heads
+
 end OSR.Rubi
