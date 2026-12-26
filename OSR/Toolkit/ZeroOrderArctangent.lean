@@ -1,7 +1,7 @@
 module
 
 public import OSR.Toolkit.IntegralCutPointInstances
-import OSR.Toolkit.LawsWithHeads
+public import OSR.Toolkit.ReciprocalCutInstances
 
 @[expose] public section
 noncomputable section
