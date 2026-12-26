@@ -3,7 +3,9 @@ module
 public import OSR.Heads.EllipticE
 public import OSR.Toolkit.BranchCuts
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import OSR.FractionalPower.WithExt
 import OSR.SymDeriv
+import OSR.Toolkit.EllipticRoot
 import OSR.Toolkit.EllipticScaledArcsine
 
 @[expose] public section
@@ -13,7 +15,7 @@ noncomputable section
 
 namespace OSR.Toolkit
 
-open OSR OSR.Calculus OSR.Heads Filter Topology
+open OSR OSR.Calculus OSR.FractionalPower OSR.Heads Filter Topology
 
 /-- The weighted exterior primitive uses the quotient-root prefactor without splitting
     principal roots. This also works for a nonreal quadratic coefficient. -/
@@ -107,5 +109,83 @@ theorem exterior_scaled_arcsine_hasNonzeroDerivativeNear {α β t : ℂ} (hα : 
     rw [mul_inv]
     field_simp [hα]
     simp
+
+def exteriorDisc : Expr :=
+  .app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.int (-4)) (.var "a")) (.var "c"))
+
+def exteriorD : Expr := .app2 .root exteriorDisc (.int 2)
+
+def exteriorScale : Expr := .pow (.app2 .mul (.int 2) exteriorD) (.int (-1))
+
+def exteriorAlpha : Expr := .app2 .mul (.var "a") (.pow exteriorD (.int (-1)))
+
+def exteriorP : Expr := .app2 .mul
+  (.app2 .add (.app2 .mul (.int 2) (.var "a"))
+    (.app2 .mul (.app2 .add (.var "b") exteriorD) (.pow (.var "x") (.int 2)))) exteriorScale
+
+def exteriorV : Expr := .app2 .mul exteriorAlpha (.pow exteriorP (.int (-1)))
+
+def exteriorU : Expr := .app2 .mul (.app2 .sub exteriorP (.pow (.var "x") (.int 2)))
+  (.pow exteriorP (.int (-1)))
+
+theorem exterior_discriminant {a b c : ℂ} {E : HeadInterpretation ℂ}
+    (h : (FieldInterpretation.complex.withHeadInterpretation E).lt (0 : ℂ) (b ^ 2 + -(4 * a * c))) :
+    let I := FieldInterpretation.complex.withHeadInterpretation E
+    let D := I.root (b ^ 2 + -(4 * a * c)) 2
+    I.rootDefined (b ^ 2 + -(4 * a * c)) 2 ∧ D ≠ 0 ∧ D ^ 2 = b ^ 2 - 4 * a * c := by
+  let z := b ^ 2 + -(4 * a * c)
+  have hz : z ∈ Complex.slitPlane := Or.inl h.2.2
+  exact ⟨⟨intValue?_two_complex, Or.inl hz⟩, sqrt_ne_zero_of_mem_slitPlane hz,
+    (SymbolicDerivative.FnC.sqrt_sq z).trans (sub_eq_add_neg _ _).symm⟩
+
+/-- The three cuts are defined wherever the quartic is nonzero, and are each thin. -/
+theorem exterior_trinomial_cuts (E : HeadInterpretation ℂ) {env : String → ℂ} {t : ℂ}
+    (ha0 : env "a" ≠ 0) (hc0 : env "c" ≠ 0)
+    (hd : (FieldInterpretation.complex.withHeadInterpretation E).lt 0
+      (env "b" ^ 2 + -(4 * env "a" * env "c")))
+    (hA : ∀ᶠ x in 𝓝 t, env "a" + env "b" * x ^ 2 + env "c" * x ^ 4 ∈ Complex.slitPlane)
+    (cut : Expr) (hcut : cut ∈ [exteriorP, exteriorU, exteriorV]) :
+    (∀ᶠ x in 𝓝 t, DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
+      (PowerExtension.complexWithHeads E) (Function.update env "x" x) cut) ∧
+    HasNonzeroDerivativeNear t (fun x => evalWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
+      (PowerExtension.complexWithHeads E) (Function.update env "x" x) cut) := by
+  have K := PowerDerivativeLaws.complexWithHeads E
+  generalize haeq : env "a" = a, hbeq : env "b" = b, hceq : env "c" = c at *
+  obtain ⟨hDdef, hD0, hDsq⟩ := exterior_discriminant hd
+  generalize hD : (FieldInterpretation.complex.withHeadInterpretation E).root (b ^ 2 + -(4 * a * c)) 2 = D at *
+  let α := a / D
+  let β := (b + D) / (2 * D)
+  let P := fun x : ℂ => α + β * x ^ 2
+  obtain ⟨hα, hβ, _, _, fac⟩ := exterior_scaled_arcsine_coefficients ha0 hc0 hD0 hDsq
+  have hp : ∀ᶠ x in 𝓝 t, P x ≠ 0 := hA.mono fun x hx hz =>
+    Complex.slitPlane_ne_zero hx (by rw [fac x, show α + β * x ^ 2 = 0 from hz, mul_zero, zero_mul])
+  have hTwoD : (2 : ℂ) * D ≠ 0 := mul_ne_zero (by norm_num) hD0
+  have pval (x : ℂ) : (2 * a + (b + D) * x ^ 2) * (2 * D)⁻¹ = P x := by
+    dsimp only [P, α, β]
+    field_simp
+  have hraw (x : ℂ) : (2 * a + (b + D) * x ^ 2) * (D⁻¹ * 2⁻¹) = P x := by
+    rw [mul_comm D⁻¹, ← mul_inv]; exact pval x
+  have hinv (x : ℂ) : (2 * D * (2 * a + (b + D) * x ^ 2)⁻¹) = (P x)⁻¹ := by
+    rw [← pval]
+    simp only [mul_inv, inv_inv]; ac_rfl
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hcut
+  obtain rfl | rfl | rfl := hcut
+  all_goals
+    have ds := exterior_scaled_arcsine_hasNonzeroDerivativeNear hα hβ hp
+    refine ⟨hp.mono fun x hx => ?_, ?_⟩
+    · have hz : 2 * a + (b + D) * x ^ 2 ≠ 0 := fun h => hx (by rw [← pval, h, zero_mul])
+      simp [exteriorP, exteriorU, exteriorV, exteriorAlpha, exteriorScale, exteriorD, exteriorDisc,
+        DefinedWithPowers, evalWithPowers, K.pow_neg_one, K.pow_two, neg_mul, hD, hDdef, hD0, hTwoD,
+        hraw, hz, hx, haeq, hbeq, hceq]
+    · first
+      | exact ds.1.congr fun x => by
+          simp [exteriorP, exteriorScale, exteriorD, exteriorDisc, evalWithPowers, K.pow_neg_one,
+            K.pow_two, neg_mul, hD, hraw, haeq, hbeq, hceq, P, α, β]
+      | exact ds.2.1.congr fun x => by
+          simp [exteriorU, exteriorP, exteriorScale, exteriorD, exteriorDisc, evalWithPowers, K.pow_neg_one,
+            K.pow_two, neg_mul, hD, hraw, hinv, haeq, hbeq, hceq, P, α, β]
+      | exact ds.2.2.congr fun x => by
+          simp [exteriorV, exteriorAlpha, exteriorP, exteriorScale, exteriorD, exteriorDisc, evalWithPowers,
+            K.pow_neg_one, K.pow_two, neg_mul, hD, hinv, haeq, hbeq, hceq, P, α, β, div_eq_mul_inv]
 
 end OSR.Toolkit
