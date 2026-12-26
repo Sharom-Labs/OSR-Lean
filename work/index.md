@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `dc909086`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `0b6fbca3`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -26,7 +26,7 @@ Generated from the status at `dc909086`. One row per unit of work (a `Proofs<k>`
 | [Chapter01.Section01_02_01_09.ProofsRules001To017OfPolynomialByRewriting](units/Chapter01.Section01_02_01_09.ProofsRules001To017OfPolynomialByRewriting.md) | 1.2.1.9 P(x) (a+b x+c x^2)^p (d+e x+f x^2)^q | 2 | 2 / 0 / 0 | dtj2000 |
 | [Chapter01.Section01_02_02_07.ProofsRules013To016OfQuadraticBinomialInClosedForm](units/Chapter01.Section01_02_02_07.ProofsRules013To016OfQuadraticBinomialInClosedForm.md) | 1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | dtj2000 |
 | [Chapter01.Section01_02_04_02.ProofsRules001To021OfXPowerAndPowerOfXPowerSumByReduction](units/Chapter01.Section01_02_04_02.ProofsRules001To021OfXPowerAndPowerOfXPowerSumByReduction.md) | 1.2.4.2 (d x)^m (a x^q+b x^n+c x^(2 n-q))^p | 1 | 0 / 1 / 0 | dtj2000 |
-| [Chapter01.Section01_03_01.ProofsDepressedCubicReal](units/Chapter01.Section01_03_01.ProofsDepressedCubicReal.md) | 1.3.1 u (a+b x+c x^2+d x^3)^p | 2 | 0 / 0 / 2 | open |
+| [Chapter01.Section01_03_01.ProofsDepressedCubicReal](units/Chapter01.Section01_03_01.ProofsDepressedCubicReal.md) | 1.3.1 u (a+b x+c x^2+d x^3)^p | 2 | 0 / 0 / 2 | dtj2000 |
 | [Chapter01.Section01_03_04.ProofsRules012To016OfQuarticBinomialAndPolynomialInClosedForm](units/Chapter01.Section01_03_04.ProofsRules012To016OfQuarticBinomialAndPolynomialInClosedForm.md) | 1.3.4 P(x) Q(x)^p | 1 | 0 / 0 / 1 | dtj2000 |
 | [Chapter01.Section01_04_03.ProofsRules029To053ByExpansion](units/Chapter01.Section01_04_03.ProofsRules029To053ByExpansion.md) | 1.4.3 Miscellaneous algebraic functions | 2 | 0 / 1 / 1 | dtj2000 |
 | [Chapter01.Section01_04_03.ProofsRules054To063OfSumOfXPowerAndSqrtBinomial](units/Chapter01.Section01_04_03.ProofsRules054To063OfSumOfXPowerAndSqrtBinomial.md) | 1.4.3 Miscellaneous algebraic functions | 1 | 0 / 0 / 1 | dtj2000 |

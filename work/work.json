@@ -1,5 +1,5 @@
 {
- "commit": "dc909086",
+ "commit": "0b6fbca3",
  "units": {
   "Chapter01.Section01_01_01_03.ProofsRules001To025": {
    "unit": "Chapter01.Section01_01_01_03.ProofsRules001To025",
@@ -1813,7 +1813,7 @@
      }
     }
    ],
-   "claimed_by": "",
+   "claimed_by": "dtj2000",
    "counts": {
     "hard": 2
    }
