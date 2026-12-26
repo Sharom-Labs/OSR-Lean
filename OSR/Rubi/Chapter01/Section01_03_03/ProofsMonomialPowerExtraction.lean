@@ -5,7 +5,7 @@ public import OSR.Rubi.Chapter01.Section01_03_03.StatedRules022To023
 import Mathlib.Analysis.Complex.CauchyIntegral
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.IntegerLiterals
-import OSR.Toolkit.LogarithmicDerivative
+import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.MonomialPowerExtraction
 import OSR.Toolkit.Nonconstant
 
@@ -589,6 +589,365 @@ theorem rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexChartNN_applies_compl
       ∀ᶠ x in 𝓝 extractionSamplePoint, DefinedWithPowers (I E) (K E) (Function.update v "x" x)
         (undefinedOnBranchCutsOf r.body r.offCutComplex) :=
   extraction_sample_chart E hE true (-1) (-1) (by decide) (by decide) "ComplexChartNN"
+
+
+section Constant
+
+/-- The exact coefficient conditions for the extracted sum to be constant,
+under the source conditions. All the nonconstant powers must cancel. -/
+def extractionConstantConditions (four : Bool) : List Condition :=
+  let eq := Condition.eq
+  let v := Expr.var
+  let sum := Expr.app2 .add (v "b") (v "c")
+  [eq (v "s") (v "t")] ++ if four then
+    [eq (v "s") (v "q"), eq (.app2 .add sum (v "d")) (.int 0)]
+  else [eq sum (.int 0)]
+
+private def ConstantExtraction (four : Bool) (v : String → ℂ) : Prop :=
+  v "s" = v "t" ∧ if four then v "s" = v "q" ∧ v "b" + v "c" + v "d" = 0 else v "b" + v "c" = 0
+
+private theorem extraction_constant_conditions_iff (E : HeadInterpretation ℂ) (four : Bool) (v : String → ℂ) :
+    (∀ c ∈ extractionConstantConditions four, ConditionHoldsWithPowers (I E) (K E) v c) ↔
+      ConstantExtraction four v := by
+  cases four <;> simp [extractionConstantConditions, ConstantExtraction, ConditionHoldsWithPowers,
+    DefinedWithPowers, evalWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex]
+
+private theorem extracted_value_constant {four : Bool} {v : String → ℂ} (h : ConstantExtraction four v) (x : ℂ) :
+    extractedValue four v x = v "a" := by
+  cases four
+  · have hs : v "s" = v "t" := h.1
+    have hbc : v "b" + v "c" = 0 := h.2
+    simp only [extractedValue, Bool.false_eq_true, ite_false, ← hs]
+    linear_combination x ^ (v "s" - v "r") * hbc
+  · have hs : v "s" = v "t" := h.1
+    have hq : v "s" = v "q" := h.2.1
+    have hbcd : v "b" + v "c" + v "d" = 0 := h.2.2
+    simp only [extractedValue, ite_true, ← hs, ← hq]
+    linear_combination x ^ (v "s" - v "r") * hbcd
+
+private theorem extraction_constant_necessary (E : HeadInterpretation ℂ) {four : Bool} {v : String → ℂ}
+    (h : ∀ c ∈ (extractionOriginal four).conditions, ConditionHoldsWithPowers (I E) (K E) v c)
+    {t : ℂ} (hd : ∀ᶠ x in 𝓝 t, DefinedWithPowers (I E) (K E) (Function.update v "x" x) (extractedSum four))
+    (hc : ∀ᶠ x in 𝓝 t, evalWithPowers (I E) (K E) (Function.update v "x" x) (extractedSum four) =
+      evalWithPowers (I E) (K E) (Function.update v "x" t) (extractedSum four)) : ConstantExtraction four v := by
+  have diff_ne (k : String) (hk : .gt (.app2 .add (.var k) (.app2 .mul (.int (-1)) (.var "r"))) (.int 0) ∈
+      (extractionOriginal four).conditions) : v k - v "r" ≠ 0 := by
+    intro hz
+    have H := (h _ hk).2.2.2.2
+    simp [evalWithPowers, ← sub_eq_add_neg, hz] at H
+  have hd' := hd
+  have read : (fun x => evalWithPowers (I E) (K E) (Function.update v "x" x) (extractedSum four)) = extractedValue four v := by
+    funext x
+    cases four <;> simp [extractedSum, extractedValue, evalWithPowers, PowerExtension.complexWithHeads]
+  have he := hc.mono fun x hx => (congrFun read x).symm.trans (hx.trans (congrFun read t))
+  have coeff_ne (n : String) (hn : Condition.ne (.var n) (.int 0) ∈ (extractionOriginal four).conditions) : v n ≠ 0 := by
+    simpa [evalWithPowers] using (h _ hn).2.2
+  have hb := coeff_ne "b" (by cases four <;> simp [extractionOriginal, rubi01_03_03Rule022PowerOfXPowerSumRewriting,
+      rubi01_03_03Rule023PowerOfXPowerSumRewriting])
+  have hs := diff_ne "s" (by cases four <;> simp [extractionOriginal, rubi01_03_03Rule022PowerOfXPowerSumRewriting,
+      rubi01_03_03Rule023PowerOfXPowerSumRewriting])
+  have ht := diff_ne "t" (by cases four <;> simp [extractionOriginal, rubi01_03_03Rule022PowerOfXPowerSumRewriting,
+      rubi01_03_03Rule023PowerOfXPowerSumRewriting])
+  cases four
+  · have hd'' : ∀ᶠ x in 𝓝 t, PowerExtension.complex.powDefined x (v "s" - v "r") ∧
+        PowerExtension.complex.powDefined x (v "t" - v "r") := by
+      simpa [extractedSum, DefinedWithPowers, evalWithPowers, PowerExtension.complexWithHeads, PowerExtension.complex] using hd'
+    obtain ⟨h₁, h₂⟩ := constant_cpow_sum_two hb hs ht hd'' he
+    exact ⟨sub_left_inj.mp h₁, h₂⟩
+  · have hcc := coeff_ne "c" (by simp [extractionOriginal, rubi01_03_03Rule023PowerOfXPowerSumRewriting])
+    have hdd := coeff_ne "d" (by simp [extractionOriginal, rubi01_03_03Rule023PowerOfXPowerSumRewriting])
+    have hq := diff_ne "q" (by simp [extractionOriginal, rubi01_03_03Rule023PowerOfXPowerSumRewriting])
+    have hd'' : ∀ᶠ x in 𝓝 t, PowerExtension.complex.powDefined x (v "s" - v "r") ∧
+        PowerExtension.complex.powDefined x (v "t" - v "r") ∧ PowerExtension.complex.powDefined x (v "q" - v "r") := by
+      simpa [extractedSum, DefinedWithPowers, evalWithPowers, PowerExtension.complexWithHeads, PowerExtension.complex, and_assoc] using hd'
+    obtain ⟨h₁, h₂, h₃⟩ := constant_cpow_sum_three hb hcc hdd hs ht hq hd'' he
+    exact ⟨sub_left_inj.mp h₁, sub_left_inj.mp h₂, h₃⟩
+
+
+def extractionConstantDen (s : ℤ) : Expr :=
+  .pow (signedBase s (.var "x")) (.app2 .mul (.var "p") (.var "r"))
+
+def extractionConstantFactor (four : Bool) (s : ℤ) : Expr :=
+  .app2 .mul (.pow (sourceSum four) (.var "p")) (.pow (extractionConstantDen s) (.int (-1)))
+
+def extractionConstantResidual (s : ℤ) : Expr := .app2 .mul (extractionConstantDen s) (.var "Fx")
+
+def extractionConstantChart (four : Bool) (s : ℤ) (suffix : String) : CalculusRule :=
+  let r := extractionOriginal four
+  { r with
+    id := r.id ++ suffix
+    conditions := r.conditions ++ extractionConstantConditions four
+    offCutComplex := [signedBase s (.var "x")]
+    result := .app2 .mul (extractionConstantFactor four s) (.var "I1")
+    integrals := [("I1", extractionConstantResidual s)] }
+
+private abbrev constChartDen (s : ℤ) (v : String → ℂ) (z : ℂ) : ℂ :=
+  ((s : ℂ) * z) ^ (v "p" * v "r")
+
+private theorem extraction_constant_read (E : HeadInterpretation ℂ) (four : Bool) (s : ℤ)
+    (v : String → ℂ) (z : ℂ) (hd : SourceExponentsDefined four v z)
+    (hp : PowerExtension.complex.powDefined (sourceValue four v z) (v "p"))
+    (hs : (s : ℂ) * z ∈ Complex.slitPlane) :
+    let ρ := Function.update v "x" z
+    DefinedWithPowers (I E) (K E) ρ (extractionConstantFactor four s) ∧
+    DefinedWithPowers (I E) (K E) ρ (extractionConstantResidual s) ∧
+    evalWithPowers (I E) (K E) ρ (extractionConstantFactor four s) =
+      sourceValue four v z ^ v "p" * (constChartDen s v z)⁻¹ ∧
+    evalWithPowers (I E) (K E) ρ (extractionConstantResidual s) = constChartDen s v z * v "Fx" := by
+  have hN : constChartDen s v z ≠ 0 := by simp [Complex.cpow_eq_zero_iff, Complex.slitPlane_ne_zero hs]
+  have hP := (extraction_source_read E four v z).1.mpr ⟨hd, hp⟩
+  have hD : DefinedWithPowers (I E) (K E) (Function.update v "x" z) (extractionConstantDen s) ∧
+      evalWithPowers (I E) (K E) (Function.update v "x" z) (extractionConstantDen s) = constChartDen s v z := by
+    simp only [extractionConstantDen, signedBase, DefinedWithPowers, evalWithPowers,
+      Function.update_self, Function.update_of_ne (by decide : "p" ≠ "x"),
+      Function.update_of_ne (by decide : "r" ≠ "x"), true_and, and_true, Expr.closed,
+      Bool.false_and, Bool.false_eq_true, false_and, false_or]
+    exact ⟨.inl hs, rfl⟩
+  have hP' : DefinedWithPowers (I E) (K E) (Function.update v "x" z) (.pow (sourceSum four) (.var "p")) ∧
+      evalWithPowers (I E) (K E) (Function.update v "x" z) (.pow (sourceSum four) (.var "p")) = sourceValue four v z ^ v "p" := by
+    constructor
+    · cases four <;> exact hP.1
+    · cases four <;> simp [sourceSum, sourceValue, evalWithPowers, PowerExtension.complexWithHeads]
+  simp only [extractionConstantFactor, extractionConstantResidual, DefinedWithPowers, evalWithPowers,
+    hD.1, hD.2, Function.update_of_ne (by decide : "Fx" ≠ "x"), true_and, and_true,
+    Expr.closed, Bool.false_and, Bool.false_eq_true, false_and, false_or, Bool.true_eq, Int.cast_neg, Int.cast_one,
+    toInt?_neg_one, Option.some.injEq]
+  have hPow : (K E).pow (constChartDen s v z) (-1) = (constChartDen s v z)⁻¹ := Complex.cpow_neg_one _
+  simp only [DefinedWithPowers, evalWithPowers, true_and, and_true, Expr.closed,
+    Bool.false_and, Bool.false_eq_true, false_and, false_or] at hP'
+  rw [hPow]
+  exact ⟨⟨hP'.1, .inl ⟨-1, rfl, fun _ => hN⟩⟩, by rw [hP'.2]⟩
+
+private theorem extraction_constant_reduction (E : HeadInterpretation ℂ) (four : Bool) (s : ℤ) (suffix : String) :
+    let r := extractionConstantChart four s suffix
+    ReductionHoldsForAllExponents (I E) (K E) "x" r.conditions
+      (undefinedOnBranchCutsOf r.body r.offCutComplex) r.result r.integrals := by
+  let L := InterpretationLaws.complexWithHeads E
+  refine L.reduction_holds_of_factor_derivative_zero ?_ fun v hc z hz => ?_
+  · cases four <;> exact ⟨by decide, rfl⟩
+  have hC : ConstantExtraction four v := (extraction_constant_conditions_iff E four v).1 fun c hm =>
+    L.conditionHoldsWithPowers_of_mem_of_allConditionsHold hc c (List.mem_append_right _ hm)
+  have he := fun x => (L.evalWithPowers_eq_exprValue_and_defined_iff (Function.update v "x" x) ·)
+  have hn : ∀ᶠ x in 𝓝 z, (SourceExponentsDefined four v x ∧
+      PowerExtension.complex.powDefined (sourceValue four v x) (v "p")) ∧ (s : ℂ) * x ∈ Complex.slitPlane :=
+    hz.mono fun x hx => by
+    have h := (definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 ((he x _).2.2 hx)
+    have hs : (s : ℂ) * x ∈ Complex.slitPlane := (h.2 (signedBase s (.var "x")) (by simp [extractionConstantChart])).2
+    exact ⟨(extraction_source_read E four v x).1.mp h.1, hs⟩
+  have h := hn.self_of_nhds
+  have hr := hn.mono fun x hx => extraction_constant_read E four s v x hx.1.1 hx.1.2 hx.2
+  have hz0 := right_ne_zero_of_mul (Complex.slitPlane_ne_zero h.2)
+  have hfact : sourceValue four v =ᶠ[𝓝 z] fun x => x ^ v "r" * v "a" :=
+    (continuousAt_id.eventually_ne hz0).mono fun x hx => by rw [extraction_value_factor four v (show x ≠ 0 from hx), extracted_value_constant hC]
+  have ha : v "a" ≠ 0 := by
+    intro e
+    have h0 := PowerDerivativeLaws.complex.ne_zero _ _ h.1.2
+    apply h0
+    simp [hfact.self_of_nhds, e]
+  have ha' : (v "a")⁻¹ * v "a" ∈ Complex.slitPlane := by
+    rw [inv_mul_cancel₀ ha]
+    exact .inl (by norm_num)
+  have hD := hasDerivAt_monomial_power_extraction h.1.1.1 h.1.2 h.2 ha'
+    (hasDerivAt_const z (v "a")) hfact
+  simp only [inv_mul_cancel₀ ha, Complex.one_cpow, mul_one] at hD
+  have H := hr.self_of_nhds
+  refine ⟨⟨(he z _).2.1 H.2.1, trivial⟩, (he z _).2.1 H.1, ?_, ?_⟩
+  · exact hD.congr_of_eventuallyEq (hr.mono fun x hx => (he x _).1.symm.trans hx.2.2.1)
+  · rw [← (he z _).1, ← (he z _).1, ← (he z _).1, H.2.2.1, H.2.2.2, evalWithPowers_undefinedOnBranchCutsOf,
+      show (extractionConstantChart four s suffix).body = (extractionOriginal four).body from rfl,
+      (extraction_source_read E four v z).2]
+    have hN : constChartDen s v z ≠ 0 := by simp [Complex.cpow_eq_zero_iff, Complex.slitPlane_ne_zero h.2]
+    rw [mul_assoc, ← mul_assoc ((constChartDen s v z)⁻¹), inv_mul_cancel₀ hN, one_mul]
+
+private theorem extraction_constant_holds (four : Bool) (s : ℤ) (suffix : String) (hs : s ≠ 0) :
+    (extractionConstantChart four s suffix).HoldsForAllExponentsWithHeads [] .complex := by
+  refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
+  have hthin : BranchCutsAreThin (I E) (K E) "x" (extractionConstantChart four s suffix).conditions
+      (extractionOriginal four).body [signedBase s (.var "x")] := by
+    refine branchCutsAreThin_of_hasNonzeroDerivativeNear fun _ _ t _ e he => ?_
+    obtain rfl := List.mem_singleton.1 he
+    exact ⟨.of_forall fun _ => ⟨trivial, trivial⟩,
+      (HasNonzeroDerivativeNear.var t).const_mul (show (s : ℂ) ≠ 0 by exact_mod_cast hs)⟩
+  cases four <;> exact ⟨hthin, extraction_constant_reduction E _ s suffix⟩
+
+
+private def constantExtractionSample (four : Bool) : String → ℂ
+  | "t" | "q" => 2
+  | "c" => if four then 1 else -1
+  | "d" => if four then -2 else 1
+  | k => extractionSample k
+
+private theorem extraction_constant_applies (E : HeadInterpretation ℂ) (four : Bool) (s : ℤ) (suffix : String)
+    (hs : s ≠ 0) :
+    let r := extractionConstantChart four s suffix
+    ∃ v : String → ℂ, (∀ c ∈ r.conditions, ConditionHoldsWithPowers (I E) (K E) v c) ∧
+      ∀ᶠ x in 𝓝 extractionSamplePoint, DefinedWithPowers (I E) (K E) (Function.update v "x" x)
+        (undefinedOnBranchCutsOf r.body r.offCutComplex) := by
+  let v := constantExtractionSample four
+  have hc : ConstantExtraction four v := by
+    cases four <;> norm_num [v, ConstantExtraction, constantExtractionSample, extractionSample]
+  refine ⟨v, ?_, ?_⟩
+  · intro c hm
+    rcases List.mem_append.1 hm with hm | hm
+    · have hall : ∀ c ∈ (extractionOriginal four).conditions, ConditionHoldsWithPowers (I E) (K E) v c := by
+        have hi : intValue? (1 / 2 : ℂ) = none := Option.eq_none_iff_forall_not_mem.mpr fun k hk =>
+          extraction_sample_noninteger ⟨k, (intValue?_eq_some_iff _ _).1 hk⟩
+        cases four <;> simp [extractionOriginal, rubi01_03_03Rule022PowerOfXPowerSumRewriting,
+          rubi01_03_03Rule023PowerOfXPowerSumRewriting, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
+          v, constantExtractionSample, extractionSample, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex]
+        all_goals (norm_num; intro k hk; rw [hi] at hk; cases hk)
+      exact hall c hm
+    · exact (extraction_constant_conditions_iff E four v).2 hc c hm
+  · have hS : (s : ℂ) * extractionSamplePoint ∈ Complex.slitPlane := .inr (by
+      simpa [extractionSamplePoint, Complex.mul_im] using (show (s : ℝ) ≠ 0 by exact_mod_cast hs))
+    have hP : extractionSamplePoint * (-3 : ℂ) ∈ Complex.slitPlane := .inr (by
+      norm_num [extractionSamplePoint, Complex.mul_im])
+    have hDs : Continuous (fun x : ℂ => (s : ℂ) * x) := by fun_prop
+    have hDp : Continuous (fun x : ℂ => x * (-3 : ℂ)) := by fun_prop
+    filter_upwards [hDs.continuousAt (Complex.isOpen_slitPlane.mem_nhds hS),
+      hDp.continuousAt (Complex.isOpen_slitPlane.mem_nhds hP)] with x hs hp
+    have h0 := right_ne_zero_of_mul (Complex.slitPlane_ne_zero hs)
+    have h₁ : PowerExtension.complex.powDefined x 1 := .inr ⟨h0, 1, by norm_num⟩
+    have h₂ : PowerExtension.complex.powDefined x 2 := .inr ⟨h0, 2, by norm_num⟩
+    have hd : SourceExponentsDefined four v x := ⟨h₁, h₂, h₂, fun _ => h₂⟩
+    have hb : sourceValue four v x ∈ Complex.slitPlane := by
+      rw [extraction_value_factor four v h0, extracted_value_constant hc]
+      simpa [v, constantExtractionSample, extractionSample] using hp
+    refine (definedWithPowers_undefinedOnBranchCutsOf_complex _ _).2
+      ⟨(extraction_source_read E four v x).1.2 ⟨hd, .inl hb⟩, ?_⟩
+    intro e he
+    obtain rfl := List.mem_singleton.1 he
+    exact ⟨⟨trivial, trivial⟩, hs⟩
+
+/-- Every source point belongs to at least one of the six charts for its rule. -/
+theorem monomial_power_extraction_chart_coverage (E : HeadInterpretation ℂ)
+    (hE : E.Admits HeadSemantics.complex extractionHeads) (four : Bool) (v : String → ℂ) (t : ℂ)
+    (hc : ∀ c ∈ (extractionOriginal four).conditions, ConditionHoldsWithPowers (I E) (K E) v c)
+    (ht : ∀ᶠ x in 𝓝 t, DefinedWithPowers (I E) (K E) (Function.update v "x" x) (extractionOriginal four).body) :
+    ∃ r : CalculusRule, (∀ c ∈ r.conditions, ConditionHoldsWithPowers (I E) (K E) v c) ∧
+      (∀ᶠ x in 𝓝 t, DefinedWithPowers (I E) (K E) (Function.update v "x" x)
+        (undefinedOnBranchCutsOf r.body r.offCutComplex)) ∧
+      ((∃ s q : ℤ, (s = 1 ∨ s = -1) ∧ (q = 1 ∨ q = -1) ∧ r = extractionChart four s q
+        (if s = 1 then if q = 1 then "ComplexChartPP" else "ComplexChartPN"
+        else if q = 1 then "ComplexChartNP" else "ComplexChartNN")) ∨
+      (∃ s : ℤ, (s = 1 ∨ s = -1) ∧ r = extractionConstantChart four s
+        (if s = 1 then "ComplexConstantP" else "ComplexConstantN"))) := by
+  have hd := ht.mono fun x hx => (extraction_source_read E four v x).1.mp hx
+  have hd₀ := hd.self_of_nhds
+  have h0 := PowerDerivativeLaws.complex.ne_zero _ _ hd₀.1.1
+  have hQ := hd.mono fun x hx => extraction_sum_read E four v x hx.1
+  have hq0 : extractedValue four v t ≠ 0 := by
+    intro he
+    have hn := PowerDerivativeLaws.complex.ne_zero _ _ hd₀.2
+    exact hn (by rw [extraction_value_factor four v h0, he, mul_zero])
+  obtain ⟨s, q, hS, hQ', hs, hq⟩ := monomial_extraction_charts h0 hq0
+  have hsN := ((continuous_id.const_mul (s : ℂ)).continuousAt (Complex.isOpen_slitPlane.mem_nhds hs))
+  by_cases hconst : ConstantExtraction four v
+  · refine ⟨extractionConstantChart four s _, ?_, ?_, .inr ⟨s, hS, rfl⟩⟩
+    · intro c hm
+      exact (List.mem_append.1 hm).elim (hc c) ((extraction_constant_conditions_iff E four v).2 hconst c)
+    · filter_upwards [ht, hsN] with x hx hxS
+      refine (definedWithPowers_undefinedOnBranchCutsOf_complex _ _).2 ⟨hx, ?_⟩
+      intro e he
+      obtain rfl := List.mem_singleton.1 he
+      exact ⟨⟨trivial, trivial⟩, hxS⟩
+  · refine ⟨extractionChart four s q _, ?_, ?_, .inl ⟨s, q, hS, hQ', rfl⟩⟩
+    · intro c hm
+      rcases List.mem_append.1 hm with hm | hm
+      · exact hc c hm
+      obtain rfl := List.mem_singleton.1 hm
+      let Q : PartialFunction ℂ := ⟨fun x => evalWithPowers (I E) (K E) (Function.update v "x" x) (extractedSum four),
+        fun x => DefinedWithPowers (I E) (K E) (Function.update v "x" x) (extractedSum four)⟩
+      refine ⟨trivial, ⟨⟨t, hQ.self_of_nhds.1⟩, trivial⟩, ?_⟩
+      apply (nonconstantHeadHasItsMeaning_complex (by simp [extractionHeads]) hE Q).mpr
+      exact fun _ hD hC => hconst (extraction_constant_necessary E hc hD hC)
+    · have hqN := ((extraction_sum_diff four v t hd₀.1).continuousAt.const_mul (q : ℂ))
+        (Complex.isOpen_slitPlane.mem_nhds hq)
+      filter_upwards [ht, hsN, hqN, hQ] with x hx hxS hxQ hr
+      refine (definedWithPowers_undefinedOnBranchCutsOf_complex _ _).2 ⟨hx, ?_⟩
+      intro e he
+      change e ∈ extractionCut four s q at he
+      simp only [extractionCut, List.mem_cons, List.not_mem_nil, or_false] at he
+      rcases he with rfl | rfl
+      · exact ⟨⟨trivial, trivial⟩, hxS⟩
+      · refine ⟨⟨trivial, hr.1⟩, ?_⟩
+        change (q : ℂ) * evalWithPowers (I E) (K E) (Function.update v "x" x) (extractedSum four) ∈ Complex.slitPlane
+        rw [hr.2]
+        exact hxQ
+
+/-- Cancel the constant extracted sum with the `P` sign on `x`. -/
+def rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexConstantP : CalculusRule :=
+  extractionConstantChart false 1 "ComplexConstantP"
+
+def rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexConstantP.heads : List HeadSemantics := []
+
+theorem rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexConstantP_holds_complex :
+    rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexConstantP.HoldsForAllExponentsWithHeads
+      rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexConstantP.heads .complex :=
+  extraction_constant_holds false 1 "ComplexConstantP" (by decide)
+
+theorem rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexConstantP_applies_complex (E : HeadInterpretation ℂ) :
+    let r := rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexConstantP
+    ∃ v : String → ℂ, (∀ c ∈ r.conditions, ConditionHoldsWithPowers (I E) (K E) v c) ∧
+      ∀ᶠ x in 𝓝 extractionSamplePoint, DefinedWithPowers (I E) (K E) (Function.update v "x" x)
+        (undefinedOnBranchCutsOf r.body r.offCutComplex) :=
+  extraction_constant_applies E false 1 "ComplexConstantP" (by decide)
+
+/-- Cancel the constant extracted sum with the `N` sign on `x`. -/
+def rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexConstantN : CalculusRule :=
+  extractionConstantChart false (-1) "ComplexConstantN"
+
+def rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexConstantN.heads : List HeadSemantics := []
+
+theorem rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexConstantN_holds_complex :
+    rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexConstantN.HoldsForAllExponentsWithHeads
+      rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexConstantN.heads .complex :=
+  extraction_constant_holds false (-1) "ComplexConstantN" (by decide)
+
+theorem rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexConstantN_applies_complex (E : HeadInterpretation ℂ) :
+    let r := rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexConstantN
+    ∃ v : String → ℂ, (∀ c ∈ r.conditions, ConditionHoldsWithPowers (I E) (K E) v c) ∧
+      ∀ᶠ x in 𝓝 extractionSamplePoint, DefinedWithPowers (I E) (K E) (Function.update v "x" x)
+        (undefinedOnBranchCutsOf r.body r.offCutComplex) :=
+  extraction_constant_applies E false (-1) "ComplexConstantN" (by decide)
+
+/-- Cancel the constant extracted sum with the `P` sign on `x`. -/
+def rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexConstantP : CalculusRule :=
+  extractionConstantChart true 1 "ComplexConstantP"
+
+def rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexConstantP.heads : List HeadSemantics := []
+
+theorem rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexConstantP_holds_complex :
+    rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexConstantP.HoldsForAllExponentsWithHeads
+      rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexConstantP.heads .complex :=
+  extraction_constant_holds true 1 "ComplexConstantP" (by decide)
+
+theorem rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexConstantP_applies_complex (E : HeadInterpretation ℂ) :
+    let r := rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexConstantP
+    ∃ v : String → ℂ, (∀ c ∈ r.conditions, ConditionHoldsWithPowers (I E) (K E) v c) ∧
+      ∀ᶠ x in 𝓝 extractionSamplePoint, DefinedWithPowers (I E) (K E) (Function.update v "x" x)
+        (undefinedOnBranchCutsOf r.body r.offCutComplex) :=
+  extraction_constant_applies E true 1 "ComplexConstantP" (by decide)
+
+/-- Cancel the constant extracted sum with the `N` sign on `x`. -/
+def rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexConstantN : CalculusRule :=
+  extractionConstantChart true (-1) "ComplexConstantN"
+
+def rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexConstantN.heads : List HeadSemantics := []
+
+theorem rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexConstantN_holds_complex :
+    rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexConstantN.HoldsForAllExponentsWithHeads
+      rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexConstantN.heads .complex :=
+  extraction_constant_holds true (-1) "ComplexConstantN" (by decide)
+
+theorem rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexConstantN_applies_complex (E : HeadInterpretation ℂ) :
+    let r := rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexConstantN
+    ∃ v : String → ℂ, (∀ c ∈ r.conditions, ConditionHoldsWithPowers (I E) (K E) v c) ∧
+      ∀ᶠ x in 𝓝 extractionSamplePoint, DefinedWithPowers (I E) (K E) (Function.update v "x" x)
+        (undefinedOnBranchCutsOf r.body r.offCutComplex) :=
+  extraction_constant_applies E true (-1) "ComplexConstantN" (by decide)
+
+end Constant
 
 end Charts
 
