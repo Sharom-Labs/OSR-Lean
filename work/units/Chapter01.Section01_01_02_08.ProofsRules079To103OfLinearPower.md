@@ -1,6 +1,6 @@
 # Chapter01.Section01_01_02_08.ProofsRules079To103OfLinearPower: 1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p
 
-File: `OSR/Rubi/Chapter01/Section01_01_02_08/ProofsRules079To103OfLinearPower.lean`. Claimed by: dtj2000.
+File: `OSR/Rubi/Chapter01/Section01_01_02_08/ProofsRules079To103OfLinearPower.lean`. Claimed by: nobody (open).
 Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn).
 
 1 open rules, easiest first.

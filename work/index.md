@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `dfdd8b11`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `f8cada17`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -11,10 +11,10 @@ Generated from the status at `dfdd8b11`. One row per unit of work (a `Proofs<k>`
 | [Chapter01.Section01_01_01_04.ProofsRules026To050AndVersion4_16Rules001To002](units/Chapter01.Section01_01_01_04.ProofsRules026To050AndVersion4_16Rules001To002.md) | 1.1.1.4 (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q | 2 | 0 / 0 / 2 | open |
 | [Chapter01.Section01_01_02_03.ProofsRules002To024](units/Chapter01.Section01_01_02_03.ProofsRules002To024.md) | 1.1.2.3 (a+b x^2)^p (c+d x^2)^q | 1 | 0 / 0 / 1 | dtj2000 |
 | [Chapter01.Section01_01_02_03.ProofsRules033To050ByExpansion](units/Chapter01.Section01_01_02_03.ProofsRules033To050ByExpansion.md) | 1.1.2.3 (a+b x^2)^p (c+d x^2)^q | 5 | 1 / 3 / 1 | dtj2000 |
-| [Chapter01.Section01_01_02_04.ProofsRules001To025OfXPowerAndTwoQuadraticBinomialPowers](units/Chapter01.Section01_01_02_04.ProofsRules001To025OfXPowerAndTwoQuadraticBinomialPowers.md) | 1.1.2.4 (e x)^m (a+b x^2)^p (c+d x^2)^q | 3 | 0 / 2 / 1 | dtj2000 |
-| [Chapter01.Section01_01_02_07.ProofsRules026To041OfLinearPowerByReduction](units/Chapter01.Section01_01_02_07.ProofsRules026To041OfLinearPowerByReduction.md) | 1.1.2.7 (c+d x)^n (a+b x^2)^p | 1 | 0 / 1 / 0 | dtj2000 |
-| [Chapter01.Section01_01_02_07.ProofsRules053To067ByRewriting](units/Chapter01.Section01_01_02_07.ProofsRules053To067ByRewriting.md) | 1.1.2.7 (c+d x)^n (a+b x^2)^p | 1 | 0 / 1 / 0 | dtj2000 |
-| [Chapter01.Section01_01_02_08.ProofsRules079To103OfLinearPower](units/Chapter01.Section01_01_02_08.ProofsRules079To103OfLinearPower.md) | 1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p | 1 | 0 / 1 / 0 | dtj2000 |
+| [Chapter01.Section01_01_02_04.ProofsRules001To025OfXPowerAndTwoQuadraticBinomialPowers](units/Chapter01.Section01_01_02_04.ProofsRules001To025OfXPowerAndTwoQuadraticBinomialPowers.md) | 1.1.2.4 (e x)^m (a+b x^2)^p (c+d x^2)^q | 3 | 0 / 2 / 1 | open |
+| [Chapter01.Section01_01_02_07.ProofsRules026To041OfLinearPowerByReduction](units/Chapter01.Section01_01_02_07.ProofsRules026To041OfLinearPowerByReduction.md) | 1.1.2.7 (c+d x)^n (a+b x^2)^p | 1 | 0 / 1 / 0 | open |
+| [Chapter01.Section01_01_02_07.ProofsRules053To067ByRewriting](units/Chapter01.Section01_01_02_07.ProofsRules053To067ByRewriting.md) | 1.1.2.7 (c+d x)^n (a+b x^2)^p | 1 | 0 / 1 / 0 | open |
+| [Chapter01.Section01_01_02_08.ProofsRules079To103OfLinearPower](units/Chapter01.Section01_01_02_08.ProofsRules079To103OfLinearPower.md) | 1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p | 1 | 0 / 1 / 0 | open |
 | [Chapter01.Section01_01_02_09.ProofsRule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedForm](units/Chapter01.Section01_01_02_09.ProofsRule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedForm.md) | 1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p | 1 | 0 / 0 / 1 | open |
 | [Chapter01.Section01_01_03_01.ProofsRule014OneOverBinomialExpansion](units/Chapter01.Section01_01_03_01.ProofsRule014OneOverBinomialExpansion.md) | 1.1.3.1 (a+b x^n)^p | 1 | 0 / 0 / 1 | open |
 | [Chapter01.Section01_01_03_01.ProofsRules001To029](units/Chapter01.Section01_01_03_01.ProofsRules001To029.md) | 1.1.3.1 (a+b x^n)^p | 1 | 1 / 0 / 0 | open |
@@ -22,7 +22,7 @@ Generated from the status at `dfdd8b11`. One row per unit of work (a `Proofs<k>`
 | [Chapter01.Section01_01_03_02.ProofsRules019To080OfXPowerByReduction](units/Chapter01.Section01_01_03_02.ProofsRules019To080OfXPowerByReduction.md) | 1.1.3.2 (c x)^m (a+b x^n)^p | 1 | 0 / 1 / 0 | open |
 | [Chapter01.Section01_01_03_02.ProofsRules055To074OfXPowerByReduction](units/Chapter01.Section01_01_03_02.ProofsRules055To074OfXPowerByReduction.md) | 1.1.3.2 (c x)^m (a+b x^n)^p | 1 | 1 / 0 / 0 | open |
 | [Chapter01.Section01_01_03_02.ProofsRules083To101OfXPowerAndBinomialPowerByReduction](units/Chapter01.Section01_01_03_02.ProofsRules083To101OfXPowerAndBinomialPowerByReduction.md) | 1.1.3.2 (c x)^m (a+b x^n)^p | 1 | 0 / 0 / 1 | open |
-| [Chapter01.Section01_01_03_03.ProofsRules001To027OfTwoBinomialPowers](units/Chapter01.Section01_01_03_03.ProofsRules001To027OfTwoBinomialPowers.md) | 1.1.3.3 (a+b x^n)^p (c+d x^n)^q | 2 | 0 / 2 / 0 | dtj2000 |
+| [Chapter01.Section01_01_03_03.ProofsRules001To027OfTwoBinomialPowers](units/Chapter01.Section01_01_03_03.ProofsRules001To027OfTwoBinomialPowers.md) | 1.1.3.3 (a+b x^n)^p (c+d x^n)^q | 2 | 0 / 2 / 0 | open |
 | [Chapter01.Section01_01_03_04.ProofsRules041To048ByExpansion](units/Chapter01.Section01_01_03_04.ProofsRules041To048ByExpansion.md) | 1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q | 5 | 0 / 1 / 4 | dtj2000 |
 | [Chapter01.Section01_01_03_07.ProofsRule035QuadraticBinomialOverSqrtBinomialClosedForm](units/Chapter01.Section01_01_03_07.ProofsRule035QuadraticBinomialOverSqrtBinomialClosedForm.md) | 1.1.3.7 P(x) (a+b x^n)^p | 1 | 0 / 0 / 1 | open |
 | [Chapter01.Section01_01_03_07.ProofsRule053PolynomialPowerTimesPowerOfBinomialInLinearSubstitution](units/Chapter01.Section01_01_03_07.ProofsRule053PolynomialPowerTimesPowerOfBinomialInLinearSubstitution.md) | 1.1.3.7 P(x) (a+b x^n)^p | 1 | 0 / 0 / 1 | open |
@@ -39,7 +39,6 @@ Generated from the status at `dfdd8b11`. One row per unit of work (a `Proofs<k>`
 | [Chapter01.Section01_02_03_04.ProofsRule094XPowerTimesTwoBinomialPowersRewriting](units/Chapter01.Section01_02_03_04.ProofsRule094XPowerTimesTwoBinomialPowersRewriting.md) | 1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p | 1 | 0 / 1 / 0 | open |
 | [Chapter01.Section01_02_04_02.ProofsRules001To021OfXPowerAndPowerOfXPowerSumByReduction](units/Chapter01.Section01_02_04_02.ProofsRules001To021OfXPowerAndPowerOfXPowerSumByReduction.md) | 1.2.4.2 (d x)^m (a x^q+b x^n+c x^(2 n-q))^p | 1 | 0 / 1 / 0 | open |
 | [Chapter01.Section01_03_01.ProofsRules002To018OfCubicPowerAndLinearPowerByRewriting](units/Chapter01.Section01_03_01.ProofsRules002To018OfCubicPowerAndLinearPowerByRewriting.md) | 1.3.1 u (a+b x+c x^2+d x^3)^p | 2 | 0 / 0 / 2 | open |
-| [Chapter01.Section01_03_02.Proofs](units/Chapter01.Section01_03_02.Proofs.md) | 1.3.2 u (a+b x+c x^2+d x^3+e x^4)^p | 2 | 0 / 2 / 0 | open |
 | [Chapter01.Section01_03_02.ProofsRules002To009OfPolynomialAndQuarticPowerByRewriting](units/Chapter01.Section01_03_02.ProofsRules002To009OfPolynomialAndQuarticPowerByRewriting.md) | 1.3.2 u (a+b x+c x^2+d x^3+e x^4)^p | 1 | 0 / 0 / 1 | open |
 | [Chapter01.Section01_03_03.Proofs](units/Chapter01.Section01_03_03.Proofs.md) | 1.3.3 P(x)^p | 2 | 0 / 1 / 1 | open |
 | [Chapter01.Section01_03_03.ProofsRules006To015](units/Chapter01.Section01_03_03.ProofsRules006To015.md) | 1.3.3 P(x)^p | 1 | 0 / 0 / 1 | open |
@@ -49,26 +48,17 @@ Generated from the status at `dfdd8b11`. One row per unit of work (a `Proofs<k>`
 | [Chapter01.Section01_04_03.ProofsRules029To053ByExpansion](units/Chapter01.Section01_04_03.ProofsRules029To053ByExpansion.md) | 1.4.3 Miscellaneous algebraic functions | 5 | 1 / 1 / 3 | open |
 | [Chapter01.Section01_04_03.ProofsRules054To063OfSumOfXPowerAndSqrtBinomial](units/Chapter01.Section01_04_03.ProofsRules054To063OfSumOfXPowerAndSqrtBinomial.md) | 1.4.3 Miscellaneous algebraic functions | 1 | 0 / 0 / 1 | open |
 | [Chapter01.Section01_04_03.ProofsRules056To059OfPolynomialAndCubicBinomialPowerByRewriting](units/Chapter01.Section01_04_03.ProofsRules056To059OfPolynomialAndCubicBinomialPowerByRewriting.md) | 1.4.3 Miscellaneous algebraic functions | 1 | 0 / 0 / 1 | open |
-| [Chapter04.Section04_01_01_02.ProofsRule032CosPowerTimesPowerOfLinearInSinClosedForm](units/Chapter04.Section04_01_01_02.ProofsRule032CosPowerTimesPowerOfLinearInSinClosedForm.md) | 4.1.1.2 (g cos)^p (a+b sin)^m | 1 | 0 / 0 / 1 | open |
 | [Chapter04.Section04_01_01_02.ProofsRule037CosPowerTimesPowerOfLinearInSinClosedForm](units/Chapter04.Section04_01_01_02.ProofsRule037CosPowerTimesPowerOfLinearInSinClosedForm.md) | 4.1.1.2 (g cos)^p (a+b sin)^m | 1 | 0 / 0 / 1 | open |
-| [Chapter04.Section04_01_02_01.ProofsRules051To055WithPowersOfLinearInSinBySubstitution](units/Chapter04.Section04_01_02_01.ProofsRules051To055WithPowersOfLinearInSinBySubstitution.md) | 4.1.2.1 (a+b sin)^m (c+d sin)^n | 1 | 0 / 0 / 1 | open |
 | [Chapter04.Section04_01_02_01.ProofsRules076To081OfSqrtOfLinearInSinAndSqrtSinInClosedForm](units/Chapter04.Section04_01_02_01.ProofsRules076To081OfSqrtOfLinearInSinAndSqrtSinInClosedForm.md) | 4.1.2.1 (a+b sin)^m (c+d sin)^n | 1 | 0 / 0 / 1 | open |
-| [Chapter04.Section04_01_02_01.ProofsRules085To088OfProductOfSqrtOfLinearInSinAndSqrtSinInClosedForm](units/Chapter04.Section04_01_02_01.ProofsRules085To088OfProductOfSqrtOfLinearInSinAndSqrtSinInClosedForm.md) | 4.1.2.1 (a+b sin)^m (c+d sin)^n | 3 | 0 / 0 / 3 | open |
-| [Chapter04.Section04_01_02_02.ProofsLocallyConstantFactor](units/Chapter04.Section04_01_02_02.ProofsLocallyConstantFactor.md) | 4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n | 1 | 0 / 1 / 0 | open |
-| [Chapter04.Section04_01_02_02.ProofsRules026To050OfPowerOfLinearInSinAndCosPower](units/Chapter04.Section04_01_02_02.ProofsRules026To050OfPowerOfLinearInSinAndCosPower.md) | 4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n | 1 | 0 / 0 / 1 | open |
-| [Chapter04.Section04_01_02_03.ProofsRule005SqrtOfLinearInSinOverProductOfSqrtSinAndLinearInSinClosedForm](units/Chapter04.Section04_01_02_03.ProofsRule005SqrtOfLinearInSinOverProductOfSqrtSinAndLinearInSinClosedForm.md) | 4.1.2.3 (g sin)^p (a+b sin)^m (c+d sin)^n | 1 | 0 / 0 / 1 | open |
-| [Chapter04.Section04_01_02_03.ProofsRules001To024ByExpansion](units/Chapter04.Section04_01_02_03.ProofsRules001To024ByExpansion.md) | 4.1.2.3 (g sin)^p (a+b sin)^m (c+d sin)^n | 1 | 1 / 0 / 0 | open |
+| [Chapter04.Section04_01_02_01.ProofsRules085To088OfProductOfSqrtOfLinearInSinAndSqrtSinInClosedForm](units/Chapter04.Section04_01_02_01.ProofsRules085To088OfProductOfSqrtOfLinearInSinAndSqrtSinInClosedForm.md) | 4.1.2.1 (a+b sin)^m (c+d sin)^n | 1 | 0 / 0 / 1 | open |
 | [Chapter04.Section04_01_02_03.ProofsRules010To018InClosedForm](units/Chapter04.Section04_01_02_03.ProofsRules010To018InClosedForm.md) | 4.1.2.3 (g sin)^p (a+b sin)^m (c+d sin)^n | 1 | 0 / 0 / 1 | open |
-| [Chapter04.Section04_01_03_01.ProofsRules029To031InClosedForm](units/Chapter04.Section04_01_03_01.ProofsRules029To031InClosedForm.md) | 4.1.3.1 (a+b sin)^m (c+d sin)^n (A+B sin) | 2 | 0 / 0 / 2 | open |
-| [Chapter04.Section04_01_05.ProofsRules013To014OfPowerOfLinearInCosAndSinInClosedForm](units/Chapter04.Section04_01_05.ProofsRules013To014OfPowerOfLinearInCosAndSinInClosedForm.md) | 4.1.5 trig^m (a cos+b sin)^n | 2 | 0 / 2 / 0 | open |
-| [Chapter04.Section04_03_10.ProofsRules005To026OfLinearPowerByReduction](units/Chapter04.Section04_03_10.ProofsRules005To026OfLinearPowerByReduction.md) | 4.3.10 (c+d x)^m (a+b tan)^n | 1 | 0 / 1 / 0 | open |
-| [Chapter04.Section04_03_10.ProofsRules022To024OfSqrtOfLinearInTanAndLinearByReduction](units/Chapter04.Section04_03_10.ProofsRules022To024OfSqrtOfLinearInTanAndLinearByReduction.md) | 4.3.10 (c+d x)^m (a+b tan)^n | 2 | 0 / 0 / 2 | open |
+| [Chapter04.Section04_01_03_01.ProofsRules029To031InClosedForm](units/Chapter04.Section04_01_03_01.ProofsRules029To031InClosedForm.md) | 4.1.3.1 (a+b sin)^m (c+d sin)^n (A+B sin) | 1 | 0 / 0 / 1 | open |
+| [Chapter04.Section04_03_10.ProofsTangentRootCounterexamples](units/Chapter04.Section04_03_10.ProofsTangentRootCounterexamples.md) | 4.3.10 (c+d x)^m (a+b tan)^n | 2 | 0 / 0 / 2 | open |
 | [Chapter04.Section04_05_01_01.ProofsRules015To019OfSqrtOfLinearInCscInClosedForm](units/Chapter04.Section04_05_01_01.ProofsRules015To019OfSqrtOfLinearInCscInClosedForm.md) | 4.5.1.1 (a+b sec)^n | 1 | 0 / 0 / 1 | open |
-| [Chapter04.Section04_05_01_02.ProofsRule047CscOverSqrtOfLinearInCscClosedForm](units/Chapter04.Section04_05_01_02.ProofsRule047CscOverSqrtOfLinearInCscClosedForm.md) | 4.5.1.2 (d sec)^n (a+b sec)^m | 1 | 0 / 0 / 1 | open |
+| [Chapter04.Section04_05_01_02.ProofsRule047CscOverSqrtOfLinearInCscClosedForm](units/Chapter04.Section04_05_01_02.ProofsRule047CscOverSqrtOfLinearInCscClosedForm.md) | 4.5.1.2 (d sec)^n (a+b sec)^m | 1 | 0 / 1 / 0 | open |
 | [Chapter04.Section04_05_01_04.ProofsRule011CotPowerTimesPowerOfLinearInCscClosedForm](units/Chapter04.Section04_05_01_04.ProofsRule011CotPowerTimesPowerOfLinearInCscClosedForm.md) | 4.5.1.4 (d tan)^n (a+b sec)^m | 1 | 0 / 0 / 1 | open |
-| [Chapter04.Section04_05_02_02.ProofsRules001To025OfCsc](units/Chapter04.Section04_05_02_02.ProofsRules001To025OfCsc.md) | 4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n | 2 | 2 / 0 / 0 | open |
-| [Chapter04.Section04_05_02_02.ProofsRules019To046InClosedForm](units/Chapter04.Section04_05_02_02.ProofsRules019To046InClosedForm.md) | 4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n | 4 | 0 / 0 / 4 | open |
+| [Chapter04.Section04_05_02_02.ProofsCosecantPowerRootComplex](units/Chapter04.Section04_05_02_02.ProofsCosecantPowerRootComplex.md) | 4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n | 1 | 1 / 0 / 0 | open |
+| [Chapter04.Section04_05_02_02.ProofsRules001To025OfCsc](units/Chapter04.Section04_05_02_02.ProofsRules001To025OfCsc.md) | 4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n | 1 | 1 / 0 / 0 | open |
 | [Chapter04.Section04_05_02_02.ProofsRules024To033OfCscInClosedForm](units/Chapter04.Section04_05_02_02.ProofsRules024To033OfCscInClosedForm.md) | 4.5.2.2 (g sec)^p (a+b sec)^m (c+d sec)^n | 1 | 0 / 1 / 0 | open |
 | [Chapter04.Section04_05_03_01.ProofsRule009CscTimesLinearInCscOverSqrtOfLinearInCscClosedForm](units/Chapter04.Section04_05_03_01.ProofsRule009CscTimesLinearInCscOverSqrtOfLinearInCscClosedForm.md) | 4.5.3.1 (a+b sec)^m (d sec)^n (A+B sec) | 1 | 0 / 0 / 1 | open |
 | [Chapter04.Section04_05_03_01.ProofsRule011CscTimesPowerOfLinearInCscTimesLinearInCscClosedForm](units/Chapter04.Section04_05_03_01.ProofsRule011CscTimesPowerOfLinearInCscTimesLinearInCscClosedForm.md) | 4.5.3.1 (a+b sec)^m (d sec)^n (A+B sec) | 1 | 0 / 0 / 1 | open |
-| [Chapter04.Section04_07_05.ProofsRules061To085ByRewriting](units/Chapter04.Section04_07_05.ProofsRules061To085ByRewriting.md) | 4.7.5 Inert trig functions | 1 | 1 / 0 / 0 | open |

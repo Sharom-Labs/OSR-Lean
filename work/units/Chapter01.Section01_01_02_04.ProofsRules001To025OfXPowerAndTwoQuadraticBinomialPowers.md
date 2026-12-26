@@ -1,6 +1,6 @@
 # Chapter01.Section01_01_02_04.ProofsRules001To025OfXPowerAndTwoQuadraticBinomialPowers: 1.1.2.4 (e x)^m (a+b x^2)^p (c+d x^2)^q
 
-File: `OSR/Rubi/Chapter01/Section01_01_02_04/ProofsRules001To025OfXPowerAndTwoQuadraticBinomialPowers.lean`. Claimed by: dtj2000.
+File: `OSR/Rubi/Chapter01/Section01_01_02_04/ProofsRules001To025OfXPowerAndTwoQuadraticBinomialPowers.lean`. Claimed by: nobody (open).
 Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn).
 
 3 open rules, easiest first.

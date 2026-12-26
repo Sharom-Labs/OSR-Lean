@@ -4,13 +4,13 @@ File: `OSR/Rubi/Chapter04/Section04_05_01_02/ProofsRule047CscOverSqrtOfLinearInC
 Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn).
 
 1 open rules, easiest first.
-### 4.5.1.2 #47 `rubi04_05_01_02Rule047CscOverSqrtOfLinearInCscClosedForm` (hard)
+### 4.5.1.2 #47 `rubi04_05_01_02Rule047CscOverSqrtOfLinearInCscClosedForm` (medium)
 
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi04_05_01_02Rule047CscOverSqrtOfLinearInCscClosedForm_holds_real_integer_exponents`, `rubi04_05_01_02Rule047CscOverSqrtOfLinearInCscClosedForm_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
+- Open: ℝ; ℝ unproved, ℂ proved. Task: prove or refute.
+- Theorems to add: `rubi04_05_01_02Rule047CscOverSqrtOfLinearInCscClosedForm_holds_real_integer_exponents`, `rubi04_05_01_02Rule047CscOverSqrtOfLinearInCscClosedForm_holds_real` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
 - Exponents: no symbolic exponent: a proof for integer exponents, with the rule's heads is complete.
 - Result has special functions EllipticF.
-- Closest proved rule: 4.5.1.1 #19, `OSR.Rubi.rubi04_05_01_01Rule019OneOverSqrtOfLinearInCscClosedForm_holds_complex` in `OSR.Rubi.Chapter04.Section04_05_01_01.ProofsRules015To019OfSqrtOfLinearInCscInClosedForm` (similarity 0.88).
+- Closest proved rule: 4.5.1.2 #47, `OSR.Rubi.rubi04_05_01_02Rule047CscOverSqrtOfLinearInCscClosedFormAwayFromBranchCuts_holds_complex` in `OSR.Rubi.Chapter04.Section04_05_01_02.ProofsCosecantEllipticF` (similarity 1.0).
 - Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.
 
 ```

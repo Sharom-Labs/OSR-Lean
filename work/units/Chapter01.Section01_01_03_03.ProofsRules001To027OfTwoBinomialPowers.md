@@ -1,6 +1,6 @@
 # Chapter01.Section01_01_03_03.ProofsRules001To027OfTwoBinomialPowers: 1.1.3.3 (a+b x^n)^p (c+d x^n)^q
 
-File: `OSR/Rubi/Chapter01/Section01_01_03_03/ProofsRules001To027OfTwoBinomialPowers.lean`. Claimed by: dtj2000.
+File: `OSR/Rubi/Chapter01/Section01_01_03_03/ProofsRules001To027OfTwoBinomialPowers.lean`. Claimed by: nobody (open).
 Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn).
 
 2 open rules, easiest first.
