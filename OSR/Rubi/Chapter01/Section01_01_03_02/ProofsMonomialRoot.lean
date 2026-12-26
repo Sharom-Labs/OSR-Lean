@@ -1,7 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules002To112AndUnreleasedRules107To108
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedMonomialRoot
+public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules002To112AndUnreleasedRules107To108
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.MonomialTower
 public import OSR.Toolkit.RootSubstitution
@@ -98,6 +98,14 @@ theorem rubi01_01_03_02Rule109XPowerTimesBinomialPowerSubstitution_holds_real : 
   simp only [rubi01_01_03_02Rule109XPowerTimesBinomialPowerSubstitution] at hc
   read_rule at hc
   exact ⟨hc.2.2, fun v _ h => by simpa using NonintegerPowerImpliesAllPowers.real (env "q")⁻¹ h hc.2.1, hc.1,
+    fun v _ h => .inl (Real.rpow_pos_of_pos (h.resolve_right fun h => hc.2.1 h.2) _)⟩
+
+/-- Instance: `a=b=c=d=m=p=1`, `q=2`, `n=1/2`, at `x=1`. -/
+theorem rubi01_01_03_02Rule109XPowerTimesBinomialPowerSubstitutionLargeExponents_holds_real : rubi01_01_03_02Rule109XPowerTimesBinomialPowerSubstitutionLargeExponents.HoldsForAllExponents .real := by
+  refine rubi01_01_03_02Rule109XPowerTimesBinomialPowerSubstitution_holds_of_laws InterpretationLaws.real fun env hc => ?_
+  simp only [rubi01_01_03_02Rule109XPowerTimesBinomialPowerSubstitutionLargeExponents] at hc
+  read_rule at hc
+  exact ⟨hc.2.2.1, fun v _ h => by simpa using NonintegerPowerImpliesAllPowers.real (env "q")⁻¹ h hc.2.1, hc.1,
     fun v _ h => .inl (Real.rpow_pos_of_pos (h.resolve_right fun h => hc.2.1 h.2) _)⟩
 
 theorem rubi01_01_03_02Rule109XPowerTimesBinomialPowerSubstitutionLargeExponents_holds_complex : rubi01_01_03_02Rule109XPowerTimesBinomialPowerSubstitutionLargeExponents.HoldsForAllExponents .complex := by
