@@ -2,8 +2,15 @@ module
 
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules001To081AndUnreleasedRules070To072AndVersion4_16Rules001To069
+import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsRule081AndVersion4_16Rules001To004WithPowersOfLinear -- shake: keep (the layout row also discovers the previous proofs here)
 import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsRules001To025 -- shake: keep (the layout row also discovers the previous proofs here)
-import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsRules002To081AndVersion4_16Rules001To023 -- shake: keep (the layout row also discovers the previous proofs here)
+import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsRules002To020WithPowersOfLinear -- shake: keep (the layout row also discovers the previous proofs here)
+import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsVersion4_16Rule009LinearSquaredTimesTwoLinearPowersClosedForm -- shake: keep (the layout row also discovers the previous proofs here)
+import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsVersion4_16Rule019LinearSquaredTimesTwoLinearPowersReduction -- shake: keep (the layout row also discovers the previous proofs here)
+import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsVersion4_16Rules006To008OfLinearAndTwoLinearPowersByReduction -- shake: keep (the layout row also discovers the previous proofs here)
+import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsVersion4_16Rules011To013OfLinearPowerAndTwoLinears -- shake: keep (the layout row also discovers the previous proofs here)
+import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsVersion4_16Rules014To018WithPowersOfLinear -- shake: keep (the layout row also discovers the previous proofs here)
+import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsVersion4_16Rules021To023OfThreeLinearPowers -- shake: keep (the layout row also discovers the previous proofs here)
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
