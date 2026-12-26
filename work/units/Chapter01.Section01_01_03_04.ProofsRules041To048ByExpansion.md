@@ -1,6 +1,6 @@
 # Chapter01.Section01_01_03_04.ProofsRules041To048ByExpansion: 1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q
 
-File: `OSR/Rubi/Chapter01/Section01_01_03_04/ProofsRules041To048ByExpansion.lean`. Claimed by: nobody (open).
+File: `OSR/Rubi/Chapter01/Section01_01_03_04/ProofsRules041To048ByExpansion.lean`. Claimed by: dtj2000.
 Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn).
 
 5 open rules, easiest first.

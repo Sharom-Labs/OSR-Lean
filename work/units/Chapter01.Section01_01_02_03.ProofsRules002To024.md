@@ -1,6 +1,6 @@
 # Chapter01.Section01_01_02_03.ProofsRules002To024: 1.1.2.3 (a+b x^2)^p (c+d x^2)^q
 
-File: `OSR/Rubi/Chapter01/Section01_01_02_03/ProofsRules002To024.lean`. Claimed by: nobody (open).
+File: `OSR/Rubi/Chapter01/Section01_01_02_03/ProofsRules002To024.lean`. Claimed by: dtj2000.
 Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn).
 
 1 open rules, easiest first.
