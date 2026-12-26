@@ -20,15 +20,6 @@ noncomputable section
 namespace OSR.Rubi
 
 section
-open OSR OSR.Calculus OSR.SymbolicDerivative OSR.Toolkit Filter Topology
-open Lean.Parser.Tactic
-local syntax "invSimp" simpArgs (location)? : tactic
-macro_rules
-| `(tactic| invSimp [$xs,*] $[$loc:location]?) => `(tactic| simp [$xs,*] $[$loc:location]?)
-
-end
-
-section
 open OSR OSR.Calculus OSR.IntegrationFindings
 open OSR.Toolkit (provenanceFromIntegrationRulesAndRubi)
 

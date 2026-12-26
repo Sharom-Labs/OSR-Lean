@@ -24,8 +24,8 @@ in a part of its own.
 Rules that have no proof yet, but whose row names the file, go to the part with their neighbors.
 
 **What a part repeats.**  The namespace, and each section that holds one of its declarations, with the `open`s,
-variables, options, local attributes, and macros above that declaration.  A `macro_rules` that isn't local counts from
-its place to the end of the file, so all parts with something below it repeat it.  Macros that a part does not use are
+variables, options, local attributes, and macros above that declaration.  A `macro_rules` counts from its place
+to the end of the file, unless it is for a `local syntax` of its section, so all parts with something below it repeat it.  Macros that a part does not use are
 left out, and so are the names in a local attribute that the part does not have.
 
 **Shared files.**  A file of lemmas has no rules to cut between: what counts is which files use which part, for all of
@@ -158,7 +158,11 @@ def read(text: str) -> File:
         elif re.match(r"(?:theorem|lemma|def|abbrev|instance|noncomputable|private|protected)\b", plain):
             raise Stop(f"line {item.line}: a declaration without a name that the script can read")
         else:
-            item.everywhere = bool(EVERYWHERE.match(plain))
+            # `macro_rules` for a `local syntax` of its own section has no use after that section
+            own = {w for x in file.items if x.kind == "context" and set(x.scopes) <= set(stack)
+                   for w in re.findall(r'local syntax[^"]*"([^"\s]+)', x.text)}
+            heads = re.findall(r"^\s*(?:macro_rules\s*)?\| `\((?:\w+\| *)?(\S+)", whole, re.M)
+            item.everywhere = bool(EVERYWHERE.match(plain)) and not (heads and own.issuperset(heads))
         file.items.append(item)
     if wait is not None:
         raise Stop(f"the comment at the end belongs to nothing: {text[wait:].strip()[:80]}")
@@ -189,7 +193,8 @@ def uses(file: File) -> dict[int, set[int]]:
         found = set()
         for m in IDENT.finditer(code):
             word = m.group().removeprefix("_root_.").split(".")
-            if len(word) > 1 and not re.match("[A-Z][a-z]", word[0]):   # `H.name`, with a variable `H`
+            known = any(".".join(word[:k]) in ends for k in range(2, len(word) + 1))   # `rule.name`, not every rule's `name`
+            if len(word) > 1 and not known and not re.match("[A-Z][a-z]", word[0]):   # `H.name`, with a variable `H`
                 found |= {i for k in range(1, len(word)) for i in ends.get(word[k], ()) if i not in fields}
             for k in range(len(word), 0, -1):
                 if (places := ends.get(".".join(word[:k]))):
@@ -747,6 +752,7 @@ def split_by_plan(plan: Path) -> list[Path]:
         target.write_text(text, encoding="utf-8")
         written.append(target)
     path.unlink()
+    repeat(FILES, 1, str(path.relative_to(ROOT)), [str(x.relative_to(ROOT)) for x in written])
     return written
 
 
@@ -938,8 +944,14 @@ open Lean
 def isMatcher : Name → Bool
   | .str _ s => s.startsWith "match_" || s.startsWith "_sparseCasesOn_"
   | _ => false
+def isProof : Name → Bool
+  | .str _ s => s.startsWith "_proof_"
+  | _ => false
 partial def inside (helpers : Std.HashMap Name ConstantInfo) (e : Expr) : Expr := e.replace fun
-  | .const n us => helpers[n]?.bind fun c => c.value?.map fun v => inside helpers (v.instantiateLevelParams c.levelParams us)
+  | .const n us => helpers[n]?.bind fun c =>
+    -- of a proof counts what it proves (the public part of a compiled file has only that)
+    if isProof n then some (.app (.const `proofOf []) (inside helpers (c.type.instantiateLevelParams c.levelParams us)))
+    else c.value?.map fun v => inside helpers (v.instantiateLevelParams c.levelParams us)
   | _ => none
 /-- Lean writes such a lemma about `f`, when a proof needs it, into the file of that proof. -/
 def isAboutAnother (here : Std.HashSet Name) : Name → Bool
@@ -949,9 +961,10 @@ def main (files : List String) : IO Unit := do
   for file in files do
     let (data, _) ← readModuleData file
     let here := Std.HashSet.ofArray data.constNames
-    -- two definitions of a file share the compiled form of the same `match`: compare what it is, not its name
+    -- two definitions of a file share the compiled form of the same `match`, and the proof of the same small fact:
+    -- compare what they are, not their names
     let matchers : Std.HashMap Name ConstantInfo := .ofList (data.constants.toList.filterMap fun c =>
-      if isMatcher c.name then some (c.name, c) else none)
+      if isMatcher c.name || isProof c.name then some (c.name, c) else none)
     for c in data.constants do
       unless c.name.isInternalDetail || isPrivateName c.name || isAboutAnother here c.name do
         let value := match c with | .defnInfo d => s!"{(inside matchers d.value).hash}" | _ => ""

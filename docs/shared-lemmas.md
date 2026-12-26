@@ -47,6 +47,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`BinomialHypergeometric.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BinomialHypergeometric.lean) | Complex binomial-power hypergeometric charts. |
 | [`BinomialPartialFractions.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BinomialPartialFractions.lean) | Partial fractions of `x^m / (a + b x^n)` with cosines. |
 | [`BinomialProducts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BinomialProducts.lean) | Products of powers of `a + b x^n`: recurrences, proportional factors, and corrected rules. |
+| [`BinomialQuotient.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BinomialQuotient.lean) | The substitution `y = x^n / (a + b x^n)` over ℂ. |
 | [`BoundedDegree.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BoundedDegree.lean) | Polynomials with a bounded degree. |
 | [`BracketMoves.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BracketMoves.lean) | Rules that only move brackets. |
 | [`BranchCutBody.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BranchCutBody.lean) | Rules whose proof uses that the listed expressions are off their cuts. |
@@ -73,6 +74,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`ConstantRemainder.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ConstantRemainder.lean) | Results `C ∫ H₁ + ∫ H₂` with a constant `C` that is written with `x`. |
 | [`ConstantsToFunctions.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ConstantsToFunctions.lean) | From a constant to a function of `x`. |
 | [`CosecantReduction.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/CosecantReduction.lean) | Reduction formulas with `a + b csc (e + f x)`. |
+| [`CotangentAppell.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/CotangentAppell.lean) | The cotangent Appell primitive has the same derivative calculation over either field; its real and complex domain checks supply the separate power and cut hypotheses. |
 | [`CubeRootConstants.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/CubeRootConstants.lean) | Cube roots of constants. |
 | [`CubeRootCubic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/CubeRootCubic.lean) |  |
 | [`CubeRootQuadratic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/CubeRootQuadratic.lean) | Differentiating normalized cube roots of quadratic binomials. |
@@ -98,6 +100,8 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`EllipticFoldedArctanQuartic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticFoldedArctanQuartic.lean) | A full-domain real angle for the even quartic. |
 | [`EllipticFoldedWeightedQuartic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticFoldedWeightedQuartic.lean) | Real elliptic primitive for a weighted positive-leading quartic. |
 | [`EllipticLinearArcsineQuartic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticLinearArcsineQuartic.lean) | Linear complex arcsine for a factored even quartic. |
+| [`EllipticOctic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticOctic.lean) |  |
+| [`EllipticOcticComplex.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticOcticComplex.lean) |  |
 | [`EllipticPi.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticPi.lean) | `EllipticPi` in proofs of rules, over ℝ. |
 | [`EllipticPiComplex.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticPiComplex.lean) | `EllipticPi` in proofs of rules, over ℂ. |
 | [`EllipticPiFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticPiFactor.lean) | Rules whose result is `K Π(n; arcsin w \| m)` with `w²` a quotient of linear functions of `k`. |
@@ -110,6 +114,8 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`EllipticRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticRoot.lean) | The square roots in elliptic integrands. |
 | [`EllipticRootFactors.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticRootFactors.lean) |  |
 | [`EllipticScaledArcsine.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticScaledArcsine.lean) | Scaled complex arcsine for a factored even quartic. |
+| [`EllipticSextic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticSextic.lean) |  |
+| [`EllipticSexticComplex.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticSexticComplex.lean) |  |
 | [`EllipticSingleArctanQuartic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticSingleArctanQuartic.lean) | Single-arctangent elliptic primitives for factored even quartics. |
 | [`EntireHypergeometric.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EntireHypergeometric.lean) | The entire generalized hypergeometric functions. |
 | [`ErrorFunctions.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ErrorFunctions.lean) | Error functions, for both domains. |
@@ -256,6 +262,10 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`MonomialPower.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/MonomialPower.lean) | Powers of products over ℝ. |
 | [`MonomialTower.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/MonomialTower.lean) | Powers of `c x^q`. |
 | [`NestedAbsolutePowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/NestedAbsolutePowers.lean) | Powers of powers, with absolute values. |
+| [`NestedQuadraticRoots.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/NestedQuadraticRoots.lean) | Primitives for nested quadratic roots. |
+| [`NestedQuadraticRootsComplex.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/NestedQuadraticRootsComplex.lean) | Square-root cuts on the complex nested quadratic domain. |
+| [`NestedQuadraticRootsReal.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/NestedQuadraticRootsReal.lean) | The real primitive at an outer square-root zero. |
+| [`NestedQuarticRootSplit.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/NestedQuarticRootSplit.lean) | A branch-preserving split of a square root nested over a quartic. |
 | [`NoCommonDomain.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/NoCommonDomain.lean) | Rules whose two sides never both have a real value. |
 | [`NoInstance.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/NoInstance.lean) | Rules with no instance over ℝ. |
 | [`NoInstanceVariant.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/NoInstanceVariant.lean) | Variants of rules with no instance. |
@@ -360,6 +370,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`RootsOfRealSum.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RootsOfRealSum.lean) | The product of two square roots whose arguments have a real sum. |
 | [`RubiProvenance.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RubiProvenance.lean) | Shared source information for the strengthened RUBI variants. |
 | [`RuleApplicability.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RuleApplicability.lean) | That a rule applies at a point. |
+| [`ScalarMultiplePowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ScalarMultiplePowers.lean) |  |
 | [`ScaledBase.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ScaledBase.lean) | Powers of a positive multiple. |
 | [`ScaledConjugatePowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ScaledConjugatePowers.lean) | Powers of a constant multiple of one conjugate factor. |
 | [`ScaledIntegerPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ScaledIntegerPowers.lean) | `(b G^N)^p` as a constant times `(G / φ)^(N p)`. |
@@ -520,7 +531,6 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 |---|---|
 | [`Witnesses/Algebraic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSRTest/Witnesses/Algebraic.lean) | Checks of rules (algebraic): sample points where a rule applies, conditions that cannot be dropped, and refuted or superseded variants. |
 | [`Witnesses/Applies.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSRTest/Witnesses/Applies.lean) | What it means that a rule applies at a sample point: its conditions hold, and its integrand is defined near the point (in some forms, also nonzero). |
-| [`Witnesses/BinomialProducts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSRTest/Witnesses/BinomialProducts.lean) | Checks of rules (binomial products): sample points where a rule applies, conditions that cannot be dropped, and refuted or superseded variants. |
 | [`Witnesses/Exponential.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSRTest/Witnesses/Exponential.lean) | Checks of rules (exponential): sample points where a rule applies, conditions that cannot be dropped, and refuted or superseded variants. |
 | [`Witnesses/General.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSRTest/Witnesses/General.lean) | Checks of rules (general): sample points where a rule applies, conditions that cannot be dropped, and refuted or superseded variants. |
 | [`Witnesses/HyperbolicSine.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSRTest/Witnesses/HyperbolicSine.lean) | Checks of rules (hyperbolic sine): sample points where a rule applies, conditions that cannot be dropped, and refuted or superseded variants. |
@@ -542,4 +552,3 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`Witnesses/Tangent.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSRTest/Witnesses/Tangent.lean) | Checks of rules (tangent): sample points where a rule applies, conditions that cannot be dropped, and refuted or superseded variants. |
 | [`Witnesses/TangentSamples.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSRTest/Witnesses/TangentSamples.lean) | Points where rules 19 and 20 of section 4.3.9 apply. |
 | [`Witnesses/Trigonometric.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSRTest/Witnesses/Trigonometric.lean) | Checks of rules (trigonometric): sample points where a rule applies, conditions that cannot be dropped, and refuted or superseded variants. |
-| [`Witnesses/TrinomialProducts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSRTest/Witnesses/TrinomialProducts.lean) | Checks of rules (trinomial products): sample points where a rule applies, conditions that cannot be dropped, and refuted or superseded variants. |

@@ -16,25 +16,6 @@ namespace OSR.Rubi
 
 section
 open OSR OSR.Calculus Filter Topology
-variable {K : Type} [NontriviallyNormedField K]
-open Lean.Parser.Tactic
-local syntax "projectNum" simpArgs (location)? : tactic
-macro_rules
-  | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
-
-end
-
-section
-open OSR OSR.Calculus Filter Topology
-open Lean.Parser.Tactic
-local syntax "projectNum" simpArgs (location)? : tactic
-macro_rules
-  | `(tactic| projectNum [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
-
-end
-
-section
-open OSR OSR.Calculus Filter Topology
 open Lean.Parser.Tactic
 local syntax "projectNum" simpArgs (location)? : tactic
 macro_rules
