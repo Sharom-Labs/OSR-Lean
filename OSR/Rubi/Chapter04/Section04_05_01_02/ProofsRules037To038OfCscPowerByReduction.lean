@@ -1,9 +1,13 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules001To085
+public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules031To050WithPowersOfCscAndLinearInCsc
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.String.Basic
+import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules001To016WithPowersOfCscAndLinearInCsc
+import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules017To030WithPowersOfLinearInCscAndCsc
+import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules051To066WithPowersOfCscAndLinearInCsc
+import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules067To085WithPowersOfCsc
 import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers

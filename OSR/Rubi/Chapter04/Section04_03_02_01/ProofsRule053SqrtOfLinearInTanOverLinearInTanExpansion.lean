@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules001To058
+public import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules043To058WithExpansionsInTanOrCot
 public import OSR.Toolkit.TrigonometricRadicands
 
 @[expose] public section

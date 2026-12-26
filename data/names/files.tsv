@@ -547,7 +547,9 @@ OSR/Rubi/C1/S1_1_2_7/ProofsLocallyConstantFactor.lean	OSR/Rubi/Chapter01/Section
 OSR/Rubi/C1/S1_1_2_7/ProofsReciprocalQuadratic.lean	OSR/Rubi/Chapter01/Section01_01_02_07/ProofsReciprocalQuadratic.lean
 OSR/Rubi/C1/S1_1_2_7/ProofsReductions.lean	OSR/Rubi/Chapter01/Section01_01_02_07/ProofsReductions.lean
 OSR/Rubi/C1/S1_1_2_7/ProofsSubstitutions.lean	OSR/Rubi/Chapter01/Section01_01_02_07/ProofsSubstitutions.lean
-OSR/Rubi/C1/S1_1_2_7/Stated.lean	OSR/Rubi/Chapter01/Section01_01_02_07/StatedRules001To067.lean
+OSR/Rubi/C1/S1_1_2_7/Stated.lean	OSR/Rubi/Chapter01/Section01_01_02_07/StatedRules001To016WithPowersOfLinearAndQuadraticBinomial.lean
+OSR/Rubi/C1/S1_1_2_7/Stated.lean	OSR/Rubi/Chapter01/Section01_01_02_07/StatedRules017To037WithPowersOfLinearAndQuadraticBinomial.lean
+OSR/Rubi/C1/S1_1_2_7/Stated.lean	OSR/Rubi/Chapter01/Section01_01_02_07/StatedRules038To067WithPowersOfLinear.lean
 OSR/Rubi/C1/S1_1_2_7/Stated2.lean	OSR/Rubi/Chapter01/Section01_01_02_07/StatedRules024To048.lean
 OSR/Rubi/C1/S1_1_2_7/Stated3.lean	OSR/Rubi/Chapter01/Section01_01_02_07/StatedRule039.lean
 OSR/Rubi/C1/S1_1_2_7/Stated4.lean	OSR/Rubi/Chapter01/Section01_01_02_07/StatedRules027To047.lean
@@ -1186,7 +1188,9 @@ OSR/Rubi/C1/S1_2_1_3List/ProofsLocallyConstantFactor.lean	OSR/Rubi/Chapter01/Sec
 OSR/Rubi/C1/S1_2_1_3List/ProofsPartialFractions.lean	OSR/Rubi/Chapter01/Section01_02_01_03Version4_16/ProofsVersion4_16Rules003To009ByPartialFractions.lean
 OSR/Rubi/C1/S1_2_1_3List/ProofsReductions.lean	OSR/Rubi/Chapter01/Section01_02_01_03Version4_16/ProofsReductions.lean
 OSR/Rubi/C1/S1_2_1_3List/ProofsSubstitutions.lean	OSR/Rubi/Chapter01/Section01_02_01_03Version4_16/ProofsSubstitutions.lean
-OSR/Rubi/C1/S1_2_1_3List/Stated.lean	OSR/Rubi/Chapter01/Section01_02_01_03Version4_16/StatedVersion4_16Rules001To082.lean
+OSR/Rubi/C1/S1_2_1_3List/Stated.lean	OSR/Rubi/Chapter01/Section01_02_01_03Version4_16/StatedVersion4_16Rules001To026WithPowersOfLinear.lean
+OSR/Rubi/C1/S1_2_1_3List/Stated.lean	OSR/Rubi/Chapter01/Section01_02_01_03Version4_16/StatedVersion4_16Rules027To054OfLinear.lean
+OSR/Rubi/C1/S1_2_1_3List/Stated.lean	OSR/Rubi/Chapter01/Section01_02_01_03Version4_16/StatedVersion4_16Rules055To082WithPowersOfLinear.lean
 OSR/Rubi/C1/S1_2_1_3List/Stated2.lean	OSR/Rubi/Chapter01/Section01_02_01_03Version4_16/StatedVersion4_16Rules046To069.lean
 OSR/Rubi/C1/S1_2_1_3List/Stated3.lean	OSR/Rubi/Chapter01/Section01_02_01_03Version4_16/Stated3.lean
 OSR/Rubi/C1/S1_2_1_3List/StatedAbsoluteValues.lean	OSR/Rubi/Chapter01/Section01_02_01_03Version4_16/StatedAbsoluteValues.lean
@@ -3238,7 +3242,9 @@ OSR/Rubi/C4/S4_3_2_1/ProofsLogarithms.lean	OSR/Rubi/Chapter04/Section04_03_02_01
 OSR/Rubi/C4/S4_3_2_1/ProofsNonzeroRadicandSplit.lean	OSR/Rubi/Chapter04/Section04_03_02_01/ProofsNonzeroRadicandSplit.lean
 OSR/Rubi/C4/S4_3_2_1/ProofsOffCutFactor.lean	OSR/Rubi/Chapter04/Section04_03_02_01/ProofsOffCutFactor.lean
 OSR/Rubi/C4/S4_3_2_1/ProofsSubstitution.lean	OSR/Rubi/Chapter04/Section04_03_02_01/ProofsSubstitution.lean
-OSR/Rubi/C4/S4_3_2_1/Stated.lean	OSR/Rubi/Chapter04/Section04_03_02_01/StatedRules001To058.lean
+OSR/Rubi/C4/S4_3_2_1/Stated.lean	OSR/Rubi/Chapter04/Section04_03_02_01/StatedRules001To021WithProductsOfPowerAndLinearInTan.lean
+OSR/Rubi/C4/S4_3_2_1/Stated.lean	OSR/Rubi/Chapter04/Section04_03_02_01/StatedRules022To042WithTwoPowersOfLinearInTan.lean
+OSR/Rubi/C4/S4_3_2_1/Stated.lean	OSR/Rubi/Chapter04/Section04_03_02_01/StatedRules043To058WithExpansionsInTanOrCot.lean
 OSR/Rubi/C4/S4_3_2_1/Stated2.lean	OSR/Rubi/Chapter04/Section04_03_02_01/StatedRules020To060.lean
 OSR/Rubi/C4/S4_3_2_1/Stated3.lean	OSR/Rubi/Chapter04/Section04_03_02_01/StatedRule056.lean
 OSR/Rubi/C4/S4_3_2_1/Stated4.lean	OSR/Rubi/Chapter04/Section04_03_02_01/StatedRule009AndUnreleasedRule057.lean
@@ -3432,7 +3438,11 @@ OSR/Rubi/C4/S4_5_1_2/ProofsOffCutPowers.lean	OSR/Rubi/Chapter04/Section04_05_01_
 OSR/Rubi/C4/S4_5_1_2/ProofsOffCutRoots.lean	OSR/Rubi/Chapter04/Section04_05_01_02/ProofsOffCutRoots.lean
 OSR/Rubi/C4/S4_5_1_2/ProofsOffCutSubstitution.lean	OSR/Rubi/Chapter04/Section04_05_01_02/ProofsOffCutSubstitution.lean
 OSR/Rubi/C4/S4_5_1_2/ProofsSubstitution.lean	OSR/Rubi/Chapter04/Section04_05_01_02/ProofsSubstitution.lean
-OSR/Rubi/C4/S4_5_1_2/Stated.lean	OSR/Rubi/Chapter04/Section04_05_01_02/StatedRules001To085.lean
+OSR/Rubi/C4/S4_5_1_2/Stated.lean	OSR/Rubi/Chapter04/Section04_05_01_02/StatedRules001To016WithPowersOfCscAndLinearInCsc.lean
+OSR/Rubi/C4/S4_5_1_2/Stated.lean	OSR/Rubi/Chapter04/Section04_05_01_02/StatedRules017To030WithPowersOfLinearInCscAndCsc.lean
+OSR/Rubi/C4/S4_5_1_2/Stated.lean	OSR/Rubi/Chapter04/Section04_05_01_02/StatedRules031To050WithPowersOfCscAndLinearInCsc.lean
+OSR/Rubi/C4/S4_5_1_2/Stated.lean	OSR/Rubi/Chapter04/Section04_05_01_02/StatedRules051To066WithPowersOfCscAndLinearInCsc.lean
+OSR/Rubi/C4/S4_5_1_2/Stated.lean	OSR/Rubi/Chapter04/Section04_05_01_02/StatedRules067To085WithPowersOfCsc.lean
 OSR/Rubi/C4/S4_5_1_2/Stated2.lean	OSR/Rubi/Chapter04/Section04_05_01_02/StatedRules005To086.lean
 OSR/Rubi/C4/S4_5_1_2/Stated3.lean	OSR/Rubi/Chapter04/Section04_05_01_02/StatedRule047.lean
 OSR/Rubi/C4/S4_5_1_2/StatedAbsoluteFactors.lean	OSR/Rubi/Chapter04/Section04_05_01_02/StatedAbsoluteFactors.lean
