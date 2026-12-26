@@ -5905,6 +5905,7 @@
 =5904	complex range: the exponent alternatives exclude odd n where the half power exists; for example, n = 1, n2 = 2, x = 1, and every other parameter equal to 1 except f = −1 gives a defined nonzero integrand and the same expansion. The HalfPowerOffCut variant covers these points.
 =5905	complex: removes the exponent alternatives on n (including the alternatives involving m or f where present). The same expansion holds off the cut x ∈ (−∞, 0], with its original coefficient conditions and root convention. A checked instance lost by the original is n = 1, n2 = 2, x = 1, and every other parameter equal to 1.
 =5906	complex: removes the exponent alternatives on n (including the alternatives involving m or f where present). The same expansion holds off the cut x ∈ (−∞, 0], with its original coefficient conditions and root convention. A checked instance lost by the original is n = 1, n2 = 2, x = 1, and every other parameter equal to 1 except f = −1.
+=5907	The weight Fx(x) is an arbitrary function, needed only where the source is defined. No derivative or nonzero condition on Fx enters the phase quotient.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -18697,18 +18698,18 @@ integration.rubi04_05_01_01Rule019OneOverSqrtOfLinearInCscClosedFormRealCharts	=
 integration.rubi04_05_02_02Rule024CscOverProductOfSqrtOfLinearInCscAndLinearInCscClosedFormRealCharts	=5897
 integration.rubi01_02_01_05Rule021LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCuts	=5898
 integration.rubi01_02_01_05Rule053LinearOverProductOfCubeRootOfQuadraticAndQuadraticClosedFormAwayFromBranchCuts	=5898
-integration.rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexChartPP	=5899
-integration.rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexChartPN	=5900
-integration.rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexChartNP	=5901
-integration.rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexChartNN	=5902
-integration.rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexChartPP	=5899
-integration.rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexChartPN	=5900
-integration.rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexChartNP	=5901
-integration.rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexChartNN	=5902
-integration.rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexConstantP	Constant extracted sum: s = t and b+c = 0. The residual integral is Fx*(+1*x)^(p*r); the locally constant quotient P^p/(+1*x)^(p*r) stays outside. This chart leaves out only the cut of +1*x. The two signs cover the constant case, and all six charts cover the whole source domain.
-integration.rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexConstantN	Constant extracted sum: s = t and b+c = 0. The residual integral is Fx*(-1*x)^(p*r); the locally constant quotient P^p/(-1*x)^(p*r) stays outside. This chart leaves out only the cut of -1*x. The two signs cover the constant case, and all six charts cover the whole source domain.
-integration.rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexConstantP	Constant extracted sum: s = t = q and b+c+d = 0. The residual integral is Fx*(+1*x)^(p*r); the locally constant quotient P^p/(+1*x)^(p*r) stays outside. This chart leaves out only the cut of +1*x. The two signs cover the constant case, and all six charts cover the whole source domain.
-integration.rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexConstantN	Constant extracted sum: s = t = q and b+c+d = 0. The residual integral is Fx*(-1*x)^(p*r); the locally constant quotient P^p/(-1*x)^(p*r) stays outside. This chart leaves out only the cut of -1*x. The two signs cover the constant case, and all six charts cover the whole source domain.
+integration.rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexChartPP	=5899	=5907
+integration.rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexChartPN	=5900	=5907
+integration.rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexChartNP	=5901	=5907
+integration.rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexChartNN	=5902	=5907
+integration.rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexChartPP	=5899	=5907
+integration.rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexChartPN	=5900	=5907
+integration.rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexChartNP	=5901	=5907
+integration.rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexChartNN	=5902	=5907
+integration.rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexConstantP	Constant extracted sum: s = t and b+c = 0. The residual integral is Fx*(+1*x)^(p*r); the locally constant quotient P^p/(+1*x)^(p*r) stays outside. This chart leaves out only the cut of +1*x. The two signs cover the constant case, and all six charts cover the whole source domain.	=5907
+integration.rubi01_03_03Rule022PowerOfXPowerSumRewritingComplexConstantN	Constant extracted sum: s = t and b+c = 0. The residual integral is Fx*(-1*x)^(p*r); the locally constant quotient P^p/(-1*x)^(p*r) stays outside. This chart leaves out only the cut of -1*x. The two signs cover the constant case, and all six charts cover the whole source domain.	=5907
+integration.rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexConstantP	Constant extracted sum: s = t = q and b+c+d = 0. The residual integral is Fx*(+1*x)^(p*r); the locally constant quotient P^p/(+1*x)^(p*r) stays outside. This chart leaves out only the cut of +1*x. The two signs cover the constant case, and all six charts cover the whole source domain.	=5907
+integration.rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexConstantN	Constant extracted sum: s = t = q and b+c+d = 0. The residual integral is Fx*(-1*x)^(p*r); the locally constant quotient P^p/(-1*x)^(p*r) stays outside. This chart leaves out only the cut of -1*x. The two signs cover the constant case, and all six charts cover the whole source domain.	=5907
 integration.rubi04_05_03_01Rule009CscTimesLinearInCscOverSqrtOfLinearInCscClosedFormRealCharts	corrected: Real elliptic F and E closed form in both sign charts, with no extra exclusions. The real formula also works when the two affine weight coefficients are arbitrary.
 integration.rubi01_02_03_01Rule006OneOverTrinomialExpansionHalfPowerOffCut	=5905
 integration.rubi01_02_03_04Rule039XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffCut	=5906
@@ -18718,3 +18719,4 @@ integration.rubi01_02_03_03Rule019BinomialOverBinomialExpansionHalfPowerOffCut	=
 integration.rubi01_02_03_03Rule027BinomialOverTrinomialExpansionHalfPowerOffCut	=5905
 integration.rubi01_02_03_02Rule023XPowerOverTrinomialExpansionHalfPowerOffCut	=5905
 integration.rubi01_02_03_02Rule024XPowerOverTrinomialExpansionHalfPowerOffCut	=5905
+integration.rubi04_05_03_01Rule011CscTimesPowerOfLinearInCscTimesLinearInCscClosedFormRealCharts	corrected: Real Appell F1 closed form. The sign of sine and the sign of the affine base at the sine extremum select the chart, with no extra exclusions. The formula also allows any affine weight and all nonintegral exponents.

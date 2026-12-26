@@ -3,7 +3,19 @@ module
 public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules001To161
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
-import OSR.Rubi.Chapter07.Section07_03_04.ProofsRules078To101OfXPowerByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_04.ProofsRule078XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccothReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_04.ProofsRule079XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_04.ProofsRule080XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccothReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_04.ProofsRule081XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_04.ProofsRule082XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccothReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_04.ProofsRule083XPowerTimesSqrtQuadraticBinomialTimesLinearInArctanhReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_04.ProofsRule089XPowerTimesPowerOfLinearInArctanhOverSqrtQuadraticBinomialReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_04.ProofsRule090XPowerTimesPowerOfLinearInArccothOverSqrtQuadraticBinomialReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_04.ProofsRule097PowerOfLinearInArctanhOverProductOfXSquaredAndSqrtQuadraticBinomialReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_04.ProofsRule098PowerOfLinearInArccothOverProductOfXSquaredAndSqrtQuadraticBinomialReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_04.ProofsRule099XPowerTimesPowerOfLinearInArctanhOverSqrtQuadraticBinomialReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_04.ProofsRules084To088OfXPower -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_04.ProofsRules100To101OfXPower -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter07.Section07_03_04.ProofsRules128To152OfXByExpansion -- shake: keep (proof discovery)
 
 @[expose] public section
