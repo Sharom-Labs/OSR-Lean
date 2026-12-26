@@ -1,7 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter04.Section04_01_01_03.StatedRules001To028
-public import OSR.Rubi.Chapter04.Section04_01_02_02.ProofsRules051To074OfSinPowerAndCosPower
+public import OSR.Rubi.Chapter04.Section04_01_02_02.ProofsRules068To069OfCosPowerAndSinPowerAndLinearInSinByExpansion
 public import OSR.Toolkit.Sine
 import OSR.Rubi.Chapter04.Section04.Lemmas
 import OSR.Rubi.Chapter04.Section04_01.Lemmas

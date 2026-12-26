@@ -3,8 +3,9 @@ module
 public import OSR.Rubi.Chapter03.Section03_05.StatedRules003To045
 public import OSR.Toolkit.NonzeroFactors
 import OSR.FractionalPower.WithExt
+import OSR.Rubi.Chapter03.Section03_05.ProofsRule028SumOfXPowerAndLogOfXPowerTimesPowerOfSumOfXPowerAndLogOfXPowerOverXReduction
+import OSR.Rubi.Chapter03.Section03_05.ProofsRule030LinearInLogOfXPowerOverSquareOfSumOfXAndLogOfXPowerReduction
 import OSR.Rubi.Chapter03.Section03_05.ProofsRules003To023ByReduction
-import OSR.Rubi.Chapter03.Section03_05.ProofsRules027To045
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.LawsWithHeads
 
