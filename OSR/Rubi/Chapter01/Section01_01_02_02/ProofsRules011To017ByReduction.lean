@@ -1,9 +1,9 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_01_02_02.StatedRules011To017
-import OSR.Toolkit.ConditionWeakening
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.Toolkit.ConditionWeakening
 
 @[expose] public section
 noncomputable section

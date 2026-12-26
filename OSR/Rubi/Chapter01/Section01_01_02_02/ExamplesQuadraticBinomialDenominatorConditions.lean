@@ -92,7 +92,7 @@ example : RealSample 0 1 rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPower
     ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, PowerExtension.real, FieldInterpretation.real,
     intValue?_eq_some_iff]
 
-example : RealSample 1 (-1) rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions := by
+example : RealSample 0 (-1) rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions := by
   norm_num [RealSample, sampleEnv, rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions, rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReduction,
     ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, PowerExtension.real, FieldInterpretation.real,
     intValue?_eq_some_iff]

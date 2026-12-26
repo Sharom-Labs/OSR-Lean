@@ -1,6 +1,7 @@
 module
 
 public import OSR.Toolkit.BranchCuts
+import OSR.Toolkit.VariesQuadratic
 
 @[expose] public section
 
@@ -28,5 +29,14 @@ theorem normalized_monomial_varies_or_off_cut {y : ℂ → ℂ} {t b : ℂ}
     (HasNonzeroDerivativeNear t fun v => 1 + b * y v) ∨
       ∀ᶠ v in 𝓝 t, 1 + b * y v ∈ Complex.slitPlane :=
   varies_or_off_cut_of_const_add_mul hy (.inr (by simp))
+
+/-- A normalized quadratic may also degenerate to the safe constant `1`. -/
+theorem normalized_quadratic_varies_or_off_cut {y : ℂ → ℂ} {t b c : ℂ}
+    (hy : HasNonzeroDerivativeNear t y) (hd : ∀ᶠ v in 𝓝 t, DifferentiableAt ℂ y v) :
+    (HasNonzeroDerivativeNear t fun v => 1 + (b * y v + c * (y v) ^ 2)) ∨
+      ∀ᶠ v in 𝓝 t, 1 + (b * y v + c * (y v) ^ 2) ∈ Complex.slitPlane := by
+  by_cases hz : b = 0 ∧ c = 0
+  · exact .inr (.of_forall fun _ => by simp [hz.1, hz.2])
+  · exact .inl ((hasNonzeroDerivativeNear_quadratic hy hd (by tauto)).const_add 1)
 
 end OSR.Toolkit

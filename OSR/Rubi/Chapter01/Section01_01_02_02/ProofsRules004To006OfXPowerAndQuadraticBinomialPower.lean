@@ -1,10 +1,10 @@
 module
 
 public import OSR.FractionalPower.Functions
-import OSR.Toolkit.ConditionWeakening
 public import OSR.Rubi.Chapter01.Section01_01_02_02.StatedRules002To037
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.Algebraic
+import OSR.Toolkit.ConditionWeakening
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

@@ -1,10 +1,9 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_01_02_02.StatedRules002To037
+public import OSR.Toolkit.ReductionFormula
 import OSR.Rubi.Chapter01.Section01_01_02_02.ProofsRules011To017ByReduction
 import OSR.Toolkit.ConditionWeakening
-public import OSR.Toolkit.ReductionFormula
-import Mathlib.Data.String.Basic
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

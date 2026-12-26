@@ -1,11 +1,11 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_01_02_02.StatedRules008To040
-import OSR.Toolkit.ConditionWeakening
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.RootSubstitution
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.WithExt
+import OSR.Toolkit.ConditionWeakening
 import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section

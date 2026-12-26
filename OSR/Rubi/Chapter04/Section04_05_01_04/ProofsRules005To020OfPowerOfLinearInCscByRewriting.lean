@@ -1,6 +1,8 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_05_01_04.ProofsRules002To024OfCotPower
+public import OSR.Rubi.Chapter04.Section04_05_01_04.ProofsRules004To007WithPowersOfCotAndLinearInCsc -- shake: keep (proof discovery)
+public import OSR.Rubi.Chapter04.Section04_05_01_04.ProofsRules012To014WithPowersOfCotAndLinearInCscByExpansion
+public import OSR.Rubi.Chapter04.Section04_05_01_04.ProofsRules015To020WithPowersOfCotAndLinearInCsc -- shake: keep (proof discovery)
 
 @[expose] public section
 noncomputable section

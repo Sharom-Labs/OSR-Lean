@@ -1,7 +1,6 @@
 module
 
 public import OSR.FractionalPower.HalfPowers
-import OSR.Toolkit.ConditionWeakening
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.Chapter01.Section01_01_02_02.StatedRules002To037
 public import OSR.Toolkit.LinearCombination
@@ -12,6 +11,7 @@ import Mathlib.Tactic.NormNum.RealSqrt
 import OSR.SymDeriv
 import OSR.Toolkit.BinomialProducts
 import OSR.Toolkit.ComplexSquareRoots
+import OSR.Toolkit.ConditionWeakening
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.ReductionFormula
 
