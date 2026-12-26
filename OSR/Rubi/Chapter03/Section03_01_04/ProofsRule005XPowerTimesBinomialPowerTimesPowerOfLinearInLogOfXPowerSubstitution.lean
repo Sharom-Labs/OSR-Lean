@@ -3,7 +3,7 @@ module
 public import OSR.Rubi.Chapter03.Section03_01_04.StatedRules001To032
 public import OSR.Toolkit.NonzeroFactors
 import OSR.FractionalPower.WithExt
-import OSR.Rubi.Chapter03.Section03_01_04.ProofsRules001To077
+import OSR.Rubi.Chapter03.Section03_01_04.ProofsRule005OfXPowerAndBinomialPowerAndPowerOfLinearInLogOfXPowerBySubstitution
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.BranchCutSubstitution
 import OSR.Toolkit.LawsWithHeads
