@@ -20,9 +20,12 @@ def rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormAwayFromBranchCut
   offCutComplex := [.var "x", (.app2 .mul (.fn "k" (.args [(.var "b"), (.var "c")])) (.app2 .add (.var "b") (.app2 .mul (.var "c") (.var "x"))))]
   description := "Quadratic reciprocal off the principal logarithms' cuts" }
 
+/-- This variant uses the same head meanings as the original formula. -/
+def rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormAwayFromBranchCuts.heads : List HeadSemantics := rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedForm.heads
+
 /-- Instance: `b = c = k(b,c) = 1`, at `x = 1`. -/
-theorem rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedForm.heads rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormAwayFromBranchCuts .complex := by
-  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedForm.heads], fun E _ => ?_⟩
+theorem rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormAwayFromBranchCuts.heads rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormAwayFromBranchCuts .complex := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormAwayFromBranchCuts.heads, rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedForm.heads], fun E _ => ?_⟩
   simp only [CalculusRule.HoldsOffBranchCutsWithPowers, CalculusRule.HoldsAwayFromExcludedPointsWithPowers,
     CalculusRule.HoldsForIntegrandWithPowers, CalculusRule.awayFromBranchCuts, rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormAwayFromBranchCuts, rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedForm]
   let I := FieldInterpretation.complex.withHeadInterpretation E
@@ -76,9 +79,12 @@ def rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormPositiveLogarithm
   offCutReal := [.var "x", (.app2 .mul (.fn "k" (.args [(.var "b"), (.var "c")])) (.app2 .add (.var "b") (.app2 .mul (.var "c") (.var "x"))))]
   description := "Quadratic reciprocal where both real logarithms have a nonempty common domain" }
 
+/-- This variant uses the same head meanings as the original formula. -/
+def rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormPositiveLogarithmDomain.heads : List HeadSemantics := rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedForm.heads
+
 /-- Instance: `b = c = k(b,c) = 1`, at `x = 1`. -/
-theorem rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormPositiveLogarithmDomain_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedForm.heads rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormPositiveLogarithmDomain .real := by
-  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedForm.heads], fun E _ => ?_⟩
+theorem rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormPositiveLogarithmDomain_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormPositiveLogarithmDomain.heads rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormPositiveLogarithmDomain .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormPositiveLogarithmDomain.heads, rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedForm.heads], fun E _ => ?_⟩
   simp only [CalculusRule.HoldsOffBranchCutsWithPowers, CalculusRule.HoldsAwayFromExcludedPointsWithPowers,
     CalculusRule.HoldsForIntegrandWithPowers, CalculusRule.awayFromBranchCuts, rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormPositiveLogarithmDomain, rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedForm]
   let I := FieldInterpretation.real.withHeadInterpretation E
@@ -166,9 +172,12 @@ def rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormAbsoluteValueForm
   result := (.app2 .add (.app2 .mul (.app1 .ln (.app1 .abs (.var "x"))) (.pow (.var "b") (.int (-1)))) (.app2 .mul (.app2 .mul (.int (-1)) (.app1 .ln (.app1 .abs (.app2 .mul (.fn "k" (.args [(.var "b"), (.var "c")])) (.app2 .add (.var "b") (.app2 .mul (.var "c") (.var "x"))))))) (.pow (.var "b") (.int (-1)))))
   description := "Quadratic reciprocal with real logarithms of absolute values" }
 
+/-- This variant uses the same head meanings as the original formula. -/
+def rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormAbsoluteValueForm.heads : List HeadSemantics := rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedForm.heads
+
 /-- Instance: `b = c = k(b,c) = 1`, at `x = -2`. -/
-theorem rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormAbsoluteValueForm_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedForm.heads rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormAbsoluteValueForm .real := by
-  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedForm.heads], fun E _ => ?_⟩
+theorem rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormAbsoluteValueForm_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormAbsoluteValueForm.heads rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormAbsoluteValueForm .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormAbsoluteValueForm.heads, rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedForm.heads], fun E _ => ?_⟩
   change AntiderivativeHoldsForAllExponents _ _ "x" rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormAbsoluteValueForm.conditions rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormAbsoluteValueForm.body rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedFormAbsoluteValueForm.result
   intro env hc t hF
   let I := FieldInterpretation.real.withHeadInterpretation E

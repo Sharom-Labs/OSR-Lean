@@ -57,9 +57,12 @@ def rubi01_01_03_06Rule032XPowerTimesTwoBinomialPowersTimesBinomialExpansionAway
   offCutComplex := [.var "x"]
   description := "Expansion away from the cut of the unscaled variable" }
 
+/-- This variant uses the same head meanings as the original formula. -/
+def rubi01_01_03_06Rule032XPowerTimesTwoBinomialPowersTimesBinomialExpansionAwayFromBranchCuts.heads : List HeadSemantics := rubi01_01_03_06Rule032XPowerTimesTwoBinomialPowersTimesBinomialExpansionIntegralScaleExponent.heads
+
 /-- Instance: all parameters `1`, at `x = 1`. -/
-theorem rubi01_01_03_06Rule032XPowerTimesTwoBinomialPowersTimesBinomialExpansionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_06Rule032XPowerTimesTwoBinomialPowersTimesBinomialExpansionIntegralScaleExponent.heads rubi01_01_03_06Rule032XPowerTimesTwoBinomialPowersTimesBinomialExpansionAwayFromBranchCuts .complex := by
-  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_06Rule032XPowerTimesTwoBinomialPowersTimesBinomialExpansionIntegralScaleExponent.heads], fun E _ => ?_⟩
+theorem rubi01_01_03_06Rule032XPowerTimesTwoBinomialPowersTimesBinomialExpansionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_06Rule032XPowerTimesTwoBinomialPowersTimesBinomialExpansionAwayFromBranchCuts.heads rubi01_01_03_06Rule032XPowerTimesTwoBinomialPowersTimesBinomialExpansionAwayFromBranchCuts .complex := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_06Rule032XPowerTimesTwoBinomialPowersTimesBinomialExpansionAwayFromBranchCuts.heads, rubi01_01_03_06Rule032XPowerTimesTwoBinomialPowersTimesBinomialExpansionIntegralScaleExponent.heads], fun E _ => ?_⟩
   simp only [CalculusRule.HoldsOffBranchCutsWithPowers, CalculusRule.HoldsAwayFromExcludedPointsWithPowers,
     CalculusRule.HoldsForIntegrandWithPowers, CalculusRule.awayFromBranchCuts, rubi01_01_03_06Rule032XPowerTimesTwoBinomialPowersTimesBinomialExpansionAwayFromBranchCuts, rubi01_01_03_06Rule032XPowerTimesTwoBinomialPowersTimesBinomialExpansion]
   have L := InterpretationLaws.complexWithHeads E

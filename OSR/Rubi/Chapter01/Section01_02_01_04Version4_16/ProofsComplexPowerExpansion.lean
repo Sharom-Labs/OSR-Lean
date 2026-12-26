@@ -80,9 +80,12 @@ def rubi01_02_01_04Version4_16Rule104XPowerTimesQuadraticBinomialPowerOverLinear
   excluded := [.app2 .add (.var "d") (.app2 .mul (.app2 .mul (.int (-1)) (.var "e")) (.var "x"))]
   description := "Rationalized expansion away from the cut and the new pole" }
 
+/-- This variant uses the same head meanings as the original formula. -/
+def rubi01_02_01_04Version4_16Rule104XPowerTimesQuadraticBinomialPowerOverLinearExpansionAwayFromBranchCuts.heads : List HeadSemantics := rubi01_02_01_04Version4_16Rule104XPowerTimesQuadraticBinomialPowerOverLinearExpansionIntegralScaleExponent.heads
+
 /-- Instance: `a = c = g = e = n = 1`, `d = 2`, `p = 1/3`, at `x = 1`. -/
-theorem rubi01_02_01_04Version4_16Rule104XPowerTimesQuadraticBinomialPowerOverLinearExpansionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_04Version4_16Rule104XPowerTimesQuadraticBinomialPowerOverLinearExpansionIntegralScaleExponent.heads rubi01_02_01_04Version4_16Rule104XPowerTimesQuadraticBinomialPowerOverLinearExpansionAwayFromBranchCuts .complex := by
-  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_04Version4_16Rule104XPowerTimesQuadraticBinomialPowerOverLinearExpansionIntegralScaleExponent.heads], fun E _ => ?_⟩
+theorem rubi01_02_01_04Version4_16Rule104XPowerTimesQuadraticBinomialPowerOverLinearExpansionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_04Version4_16Rule104XPowerTimesQuadraticBinomialPowerOverLinearExpansionAwayFromBranchCuts.heads rubi01_02_01_04Version4_16Rule104XPowerTimesQuadraticBinomialPowerOverLinearExpansionAwayFromBranchCuts .complex := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_04Version4_16Rule104XPowerTimesQuadraticBinomialPowerOverLinearExpansionAwayFromBranchCuts.heads, rubi01_02_01_04Version4_16Rule104XPowerTimesQuadraticBinomialPowerOverLinearExpansionIntegralScaleExponent.heads], fun E _ => ?_⟩
   simp only [CalculusRule.HoldsOffBranchCutsWithPowers, CalculusRule.HoldsAwayFromExcludedPointsWithPowers,
     CalculusRule.HoldsForIntegrandWithPowers, CalculusRule.awayFromBranchCuts, rubi01_02_01_04Version4_16Rule104XPowerTimesQuadraticBinomialPowerOverLinearExpansionAwayFromBranchCuts, rubi01_02_01_04Version4_16Rule104XPowerTimesQuadraticBinomialPowerOverLinearExpansion, undefinedAtZerosOf]
   have L := InterpretationLaws.complexWithHeads E

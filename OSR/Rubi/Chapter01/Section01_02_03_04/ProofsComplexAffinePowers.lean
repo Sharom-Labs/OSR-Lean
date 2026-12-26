@@ -18,10 +18,13 @@ def rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutio
   offCutComplex := [.app2 .add (.var "v0") (.app2 .mul (.var "v1") (.var "x"))]
   description := "Affine substitution off the cut of the new variable" }
 
+/-- This variant uses the same head meanings as the original formula. -/
+def rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionAwayFromBranchCuts.heads : List HeadSemantics := rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitution.heads
+
 /-- Instance: all parameters `1` except `n2 = 2`, at `x = 1`. -/
-theorem rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitution.heads rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionAwayFromBranchCuts .complex := by
+theorem rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionAwayFromBranchCuts.heads rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionAwayFromBranchCuts .complex := by
   refine holdsForAllExponentsWithHeads_substitution_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
-    (by simp [rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitution.heads, AllHeadsHaveMeaning]) (fun E => ?_) fun E => ?_
+    (by simp [rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionAwayFromBranchCuts.heads, rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitution.heads, AllHeadsHaveMeaning]) (fun E => ?_) fun E => ?_
   · refine branchCutsAreThin_of_varying_bases fun env hc t _ hF e he => ?_
     obtain rfl := List.mem_singleton.1 he
     simp only [rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionAwayFromBranchCuts, rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitution] at hc
@@ -65,9 +68,12 @@ def rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutio
   conditions := rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitution.conditions ++ [.int (.var "m")]
   description := "Affine substitution with an integral exponent of its linear prefactor" }
 
+/-- This variant uses the same head meanings as the original formula. -/
+def rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionIntegralAffineExponent.heads : List HeadSemantics := rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitution.heads
+
 /-- Instance: `v0 = v1 = -1`, `d = n2 = 2`, all other coefficients and exponents `1`, at `x = 0`. -/
-theorem rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionIntegralAffineExponent_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitution.heads rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionIntegralAffineExponent .complex := by
-  refine ⟨by simp [rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitution.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
+theorem rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionIntegralAffineExponent_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionIntegralAffineExponent.heads rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionIntegralAffineExponent .complex := by
+  refine ⟨by simp [rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionIntegralAffineExponent.heads, rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitution.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
   simp only [CalculusRule.HoldsOffBranchCutsWithPowers, CalculusRule.HoldsAwayFromExcludedPointsWithPowers,
     CalculusRule.HoldsForIntegrandWithPowers, rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitutionIntegralAffineExponent, rubi01_02_03_04Rule099LinearPowerTimesTwoPowersOfBinomialInLinearSubstitution]
   have L := InterpretationLaws.complexWithHeads E
