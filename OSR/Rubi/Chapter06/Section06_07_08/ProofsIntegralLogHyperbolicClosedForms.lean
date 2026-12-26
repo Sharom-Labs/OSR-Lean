@@ -3,7 +3,6 @@ module
 public import OSR.Rubi.Chapter06.Section06_07_08.ProofsRules003To004InClosedForm
 public import OSR.Toolkit.IntegralCutPointInstances
 import OSR.Toolkit.IntegralLogHyperbolicDerivative
-import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section
 

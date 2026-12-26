@@ -1,6 +1,7 @@
 module
 
-public import OSR.FractionalPower.WithExt
+public import OSR.HeadSemantics
+import OSR.FractionalPower.WithExt
 
 @[expose] public section
 
