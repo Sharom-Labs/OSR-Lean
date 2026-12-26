@@ -79,15 +79,6 @@ theorem rubi06_07_09Rule048CoshTimesTanhRewriting_holds_complex_integer_exponent
 end
 
 section
-open OSR OSR.Calculus Filter Topology
-open Lean.Parser.Tactic
-local syntax "normalise" simpArgs (location)? : tactic
-macro_rules
-  | `(tactic| normalise [$xs,*] $[$loc:location]?) => `(tactic| norm_num [$xs,*] $[$loc:location]?)
-
-end
-
-section
 set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 set_option linter.unreachableTactic false

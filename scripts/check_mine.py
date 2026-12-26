@@ -461,6 +461,7 @@ def main(argv: list[str]) -> int:
     imports, old_imports, old_theorems = {}, {}, {}
     old_texts = {}
     texts, old_names = {}, set()  # the text of each source; the theorems and rules of BASE in files that change
+    old_rules: set[str] = set()   # those of OSR/Rubi, as in `proved`: a witness in OSRTest proves no rule
     for f in filter(is_source, sources):
         text = texts[f] = (ROOT / f).read_text(encoding="utf-8")
         imports[module(f)] = IMPORT.findall(text)
@@ -470,7 +471,8 @@ def main(argv: list[str]) -> int:
             old_imports[module(f)] = IMPORT.findall(old)
             if f in edited:
                 old_texts[f] = old
-                old_names |= declared(old)
+                old_names |= (names := declared(old))
+                old_rules |= names if f.startswith("OSR/Rubi/") else set()
     if long := too_long(old_texts, {f: texts[f] for f in lean}):
         for f, n, k in long:
             print(f"  {f} has {k} lines without its imports" + (f", {k - n} more than before" if n else ""))
@@ -502,7 +504,8 @@ def main(argv: list[str]) -> int:
         print(f"accepted: {a.accept_link}")
     for f in before:
         if is_source(f) and not (ROOT / f).exists():
-            old_names |= declared(git("show", f"{merge_base}:{f}"))
+            old_names |= (names := declared(git("show", f"{merge_base}:{f}")))
+            old_rules |= names if f.startswith("OSR/Rubi/") else set()
     if old_names:  # one that moved to another file is not removed
         removed = old_names - set().union(*map(declared, texts.values()))
         others = {str(p.relative_to(ROOT)): p.read_text(encoding="utf-8") for p in (ROOT / "OSRExport").rglob("*.lean")}
@@ -530,7 +533,7 @@ def main(argv: list[str]) -> int:
         return 1
     # Files that did not change have the same theorems as before.
     now, fresh = set().union(*proved.values()), {module(f) for f in lean}
-    old_proved = old_names.union(*(names for m, names in proved.items() if m not in fresh))
+    old_proved = old_rules.union(*(names for m, names in proved.items() if m not in fresh))
     if missing := no_longer_proved(rows, old_rows, now, old_proved):
         for rule, domain in missing:
             print(f"  {rule} has a row in {layout}, but its theorems over {domain} are gone")
