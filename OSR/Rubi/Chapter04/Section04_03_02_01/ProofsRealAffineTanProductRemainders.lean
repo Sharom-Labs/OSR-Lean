@@ -113,10 +113,10 @@ private theorem product_deriv {a b c d e f p q t : ℝ}
   simp only [PowerExtension.real, FieldInterpretation.real]
   ring
 
-private theorem definedShift {u p : ℝ} (h : RealPowerIsDefined u p) (k : ℤ) :
+private theorem defined_shift {u p : ℝ} (h : RealPowerIsDefined u p) (k : ℤ) :
     RealPowerIsDefined u (p + k) := PowerDerivativeLaws.real.defined_add_int k h
 
-private theorem powerShift {u p : ℝ} (h : u ≠ 0) (k : ℤ) :
+private theorem power_shift {u p : ℝ} (h : u ≠ 0) (k : ℤ) :
     u ^ (p + (k : ℝ)) = u ^ p * u ^ k := PowerDerivativeLaws.real.pow_add_int u p k h
 
 private theorem other_ne_zero {a b c d : ℝ} (h : a * c + -(b * d) ≠ 0) : c ^ 2 + d ^ 2 ≠ 0 := by
@@ -135,11 +135,11 @@ private theorem chart_holds (E : HeadInterpretation ℝ) (r : CalculusRule) (kin
     have hcos := hF.1.1
     have hu := hF.1.2
     have hv := hF.2.2
-    have huUp := hu.mono fun _ h => by simpa using definedShift h 1
-    have huDown := hu.mono fun _ h => by simpa using definedShift h (-1)
-    have huDown₂ := hu.mono fun _ h => by simpa using definedShift h (-2)
-    have hvUp := hv.mono fun _ h => by simpa using definedShift h 1
-    have hvDown := hv.mono fun _ h => by simpa using definedShift h (-1)
+    have huUp := hu.mono fun _ h => by simpa using defined_shift h 1
+    have huDown := hu.mono fun _ h => by simpa using defined_shift h (-1)
+    have huDown₂ := hu.mono fun _ h => by simpa using defined_shift h (-2)
+    have hvUp := hv.mono fun _ h => by simpa using defined_shift h 1
+    have hvDown := hv.mono fun _ h => by simpa using defined_shift h (-1)
     have hu0 := hu.self_of_nhds.ne_zero
     have hv0 := hv.self_of_nhds.ne_zero
     refine ⟨by simp [hcos, hu, hv, huUp, huDown, huDown₂, hvUp, hvDown], fun Φ h1 h2 => ⟨?_, ?_⟩⟩
@@ -161,11 +161,11 @@ private theorem chart_holds (E : HeadInterpretation ℝ) (r : CalculusRule) (kin
   all_goals
     simp only [← neg_mul]
     refine (((hp.const_mul _).fun_add (h1.const_mul _)).fun_add (h2.const_mul _)).congr_deriv ?_
-    have huUp' := powerShift (p := m) hu0 1
-    have huDown' := powerShift (p := m) hu0 (-1)
-    have huDown₂' := powerShift (p := m) hu0 (-2)
-    have hvUp' := powerShift (p := n) hv0 1
-    have hvDown' := powerShift (p := n) hv0 (-1)
+    have huUp' := power_shift (p := m) hu0 1
+    have huDown' := power_shift (p := m) hu0 (-1)
+    have huDown₂' := power_shift (p := m) hu0 (-2)
+    have hvUp' := power_shift (p := n) hv0 1
+    have hvDown' := power_shift (p := n) hv0 (-1)
     simp only [Int.cast_one, Int.cast_neg, Int.cast_ofNat, zpow_one, zpow_neg, zpow_ofNat, pow_one] at huUp' huDown' huDown₂' hvUp' hvDown'
     simp only [huUp', huDown', huDown₂', hvUp', hvDown']
     generalize Real.tan (e + f * x) = t at hu0 hv0 ⊢
