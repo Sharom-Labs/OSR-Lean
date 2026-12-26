@@ -1,8 +1,12 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules001To085
+public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules067To085WithPowersOfCsc
 public import OSR.Toolkit.MonomialPower
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules001To016WithPowersOfCscAndLinearInCsc
+import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules017To030WithPowersOfLinearInCscAndCsc
+import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules031To050WithPowersOfCscAndLinearInCsc
+import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules051To066WithPowersOfCscAndLinearInCsc
 import OSR.Toolkit.FactorReduction
 import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals

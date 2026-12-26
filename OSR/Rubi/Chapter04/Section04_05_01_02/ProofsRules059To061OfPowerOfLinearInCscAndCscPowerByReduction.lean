@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules001To085
+public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules051To066WithPowersOfCscAndLinearInCsc
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.General

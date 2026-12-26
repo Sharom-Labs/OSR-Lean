@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules001To085
+public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules001To016WithPowersOfCscAndLinearInCsc
+public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules017To030WithPowersOfLinearInCscAndCsc
 public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedSubstitution
 public import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.LocallyConstantSubstitution

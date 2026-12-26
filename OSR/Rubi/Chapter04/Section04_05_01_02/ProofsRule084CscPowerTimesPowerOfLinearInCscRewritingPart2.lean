@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules001To085
+public import OSR.HeadSemantics
+public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules067To085WithPowersOfCsc
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.OffCutWeights
 import OSR.Toolkit.SubstitutionRule
