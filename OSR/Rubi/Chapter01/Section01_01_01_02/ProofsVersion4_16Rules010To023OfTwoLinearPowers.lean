@@ -8,6 +8,8 @@ import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.ReductionScale
+import OSR.Toolkit.SqrtRatio
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
@@ -61,6 +63,65 @@ theorem rubi01_01_01_02Version4_16Rule023OneOverTwoSqrtsOfLinearSubstitution_hol
     field_simp [show u≠0 from squ,sqb,sqc]
     clear * - pb
     nlinarith [Real.sq_sqrt pb.le]
+
+/-- Instance: `a = b = d = 1`, `c = 2`, at `x = I`. -/
+theorem rubi01_01_01_02Version4_16Rule023OneOverTwoSqrtsOfLinearSubstitution_holds_complex_integer_exponents : rubi01_01_01_02Version4_16Rule023OneOverTwoSqrtsOfLinearSubstitution.Holds .complex := by
+  apply Toolkit.substitutionHolds_of_chain_rule rubi01_01_01_02Version4_16Rule023OneOverTwoSqrtsOfLinearSubstitution.body (rubi01_01_01_02Version4_16Rule023OneOverTwoSqrtsOfLinearSubstitution.integrals[0]!).2 (rubi01_01_01_02Version4_16Rule023OneOverTwoSqrtsOfLinearSubstitution.substs[0]!).2 (Toolkit.leftFactorOrSelf rubi01_01_01_02Version4_16Rule023OneOverTwoSqrtsOfLinearSubstitution.result) (by decide) (by decide)
+  intro env guards t source
+  have g1 := guards _ (show rubi01_01_01_02Version4_16Rule023OneOverTwoSqrtsOfLinearSubstitution.conditions[1]! ∈ rubi01_01_01_02Version4_16Rule023OneOverTwoSqrtsOfLinearSubstitution.conditions by simp [rubi01_01_01_02Version4_16Rule023OneOverTwoSqrtsOfLinearSubstitution])
+  normalise [rubi01_01_01_02Version4_16Rule023OneOverTwoSqrtsOfLinearSubstitution,Toolkit.leftFactorOrSelf,Condition.Holds,Defined,eval,FieldInterpretation.complex,Toolkit.intValue_complex_two] at g1 source ⊢
+  let a := env "a"
+  let b := env "b"
+  let c := env "c"
+  let d := env "d"
+  let A := a + b * t
+  let C := c + d * t
+  let u := ComplexFunctions.sqrt A
+  have hA : A ∈ Complex.slitPlane := source.1.1.self_of_nhds.resolve_right (by
+    intro z
+    exact source.2.1.self_of_nhds (by simp [A, z, ComplexFunctions.sqrt]))
+  have hC : C ∈ Complex.slitPlane := source.1.2.self_of_nhds.resolve_right (by
+    intro z
+    exact source.2.2.self_of_nhds (by simp [C, z, ComplexFunctions.sqrt]))
+  have pb : FieldInterpretation.complex.lt 0 b := ⟨rfl, by simpa using g1.1, by simpa using g1.2⟩
+  have hb : b ∈ Complex.slitPlane := .inl pb.2.2
+  have b0 := Complex.slitPlane_ne_zero hb
+  have hbC : b * C ∈ Complex.slitPlane := by
+    have hbim : b.im = 0 := pb.2.1
+    rw [Complex.mem_slitPlane_iff] at hC ⊢
+    simp only [Complex.mul_re, Complex.mul_im, hbim, zero_mul, sub_zero, add_zero]
+    exact hC.imp (mul_pos pb.2.2) (mul_ne_zero pb.2.2.ne')
+  let P (y : ℂ) := b * c + -(a * d) + d * y ^ 2
+  have rep : P u = b * C := by dsimp only [P, C, u]; rw [Toolkit.complex_sqrt_sq]; dsimp only [A]; ring
+  have hp : ∀ᶠ v in 𝓝 u, P v ∈ Complex.slitPlane :=
+    (show ContinuousAt P u by dsimp only [P]; fun_prop).preimage_mem_nhds (Complex.isOpen_slitPlane.mem_nhds (rep ▸ hbC))
+  have root_eq : ComplexFunctions.sqrt (b * C) = ComplexFunctions.sqrt b * ComplexFunctions.sqrt C :=
+    Toolkit.PositiveScaleLaws.complex.root b C pb ⟨Toolkit.intValue_complex_two, .inl hC⟩
+  have rne (z : ℂ) (hz : z ∈ Complex.slitPlane) : ComplexFunctions.sqrt z ≠ 0 := fun h =>
+    Complex.slitPlane_ne_zero hz (by rw [← Toolkit.complex_sqrt_sq z, h, zero_pow two_ne_zero])
+  have du0 : HasDerivAt (fun z : ℂ => a + b * z) b t := by simpa using ((hasDerivAt_id' t).const_mul b).const_add a
+  have du : HasDerivAt (fun z : ℂ => ComplexFunctions.sqrt (a + b * z)) (b / (2 * u)) t := by
+    refine (du0.cpow_const (c := (2 : ℂ)⁻¹) hA).congr_deriv ?_
+    change 2⁻¹ * A ^ ((2 : ℂ)⁻¹ - 1) * b = _
+    rw [Complex.cpow_sub _ _ (Complex.slitPlane_ne_zero hA), Complex.cpow_one]
+    change 2⁻¹ * (u / A) * b = _
+    rw [← Toolkit.complex_sqrt_sq A]
+    have u0 := rne A hA
+    change 2⁻¹ * (u / u ^ 2) * b = _
+    field_simp
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · exact ⟨.inl hb, rne b hb⟩
+  · exact source.1.1
+  · exact ⟨hp.mono (fun _ h => .inl h), hp.mono (fun _ h => rne _ h)⟩
+  · refine ⟨_, du, ?_⟩
+    change _ = 2 * (ComplexFunctions.sqrt b)⁻¹ * (ComplexFunctions.sqrt (P u))⁻¹ * (b / (2 * u))
+    rw [rep, root_eq]
+    change (ComplexFunctions.sqrt C)⁻¹ * u⁻¹ = _
+    have u0 := rne A hA
+    have B0 := rne b hb
+    have C0 := rne C hC
+    field_simp
+    rw [Toolkit.complex_sqrt_sq]
 
 end
 
