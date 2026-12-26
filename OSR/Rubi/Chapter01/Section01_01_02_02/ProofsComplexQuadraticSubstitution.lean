@@ -3,11 +3,8 @@ module
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter01.Section01_01_02_02.StatedRules002To037
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import OSR.FractionalPower.Toolkit
-import OSR.Toolkit.BranchCuts
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LocallyConstantSubstitution
-import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section
@@ -80,7 +77,7 @@ private theorem normalized_log {A : ℝ} {q : ℂ} (ha : 0 < A) (hq : q ∈ Comp
   have hq0 := Complex.slitPlane_ne_zero hq
   have harg := (Complex.mem_slitPlane_iff_arg.mp hq).1
   have hinv : q⁻¹.arg ≠ Real.pi := by
-    rw [Complex.arg_inv, if_neg harg]
+    rw [Complex.arg_inv, ite_eq_right harg]
     linarith [Complex.neg_pi_lt_arg q]
   have ha0 : (A : ℂ) ≠ 0 := by exact_mod_cast ha.ne'
   refine ⟨Complex.mem_slitPlane_iff_arg.mpr ⟨by rwa [Complex.arg_real_mul _ ha], mul_ne_zero ha0 (inv_ne_zero hq0)⟩, ?_⟩
