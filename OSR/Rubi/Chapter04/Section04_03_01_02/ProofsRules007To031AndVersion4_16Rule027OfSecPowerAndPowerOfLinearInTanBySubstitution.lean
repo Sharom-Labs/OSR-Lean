@@ -2,7 +2,6 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_03_01_02.StatedRules007To031AndVersion4_16Rule027
 import OSR.Toolkit.General
-import OSR.Toolkit.LocallyConstantSlope
 import OSR.Toolkit.SubstitutionValues
 
 @[expose] public section

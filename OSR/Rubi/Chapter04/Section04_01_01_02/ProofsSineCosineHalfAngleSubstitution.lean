@@ -2,10 +2,8 @@ module
 
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter04.Section04_01_01_02.StatedRules001To038
-import OSR.Toolkit.General
-import OSR.Toolkit.LocallyConstantSlope
+import Mathlib.Tactic.TypeStar
 import OSR.Toolkit.SubstitutionValues
-import OSR.Toolkit.InverseTangentSubstitution
 
 @[expose] public section
 
