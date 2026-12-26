@@ -22,13 +22,13 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 local notation "original" => rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedForm
 local notation "copyRule" => rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCopyFrom01_03_03
 
-private def nested_linear_sample {K : Type*} [Field K] (s : String) : K :=
+private def nestedLinearSample {K : Type*} [Field K] (s : String) : K :=
   if s = "a" then 8 else if s = "b" then 10 else if s = "c" then 3 else
     if s = "d" then 3 else if s = "e" then 2 else 1
 
 private theorem linear_nested_not_holds_real (useCopy : Bool) :
     ¬ (if useCopy then copyRule else original).HoldsForAllExponents .real := by
-  let v : String → ℝ := nested_linear_sample
+  let v : String → ℝ := nestedLinearSample
   suffices ¬ AntiderivativeHoldsForAllExponents .real PowerExtension.real "x"
       (if useCopy then copyRule else original).conditions (copyRule).body (copyRule).result by
     cases useCopy <;> exact this
@@ -36,7 +36,7 @@ private theorem linear_nested_not_holds_real (useCopy : Bool) :
   · cases useCopy <;> norm_num [rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedForm,
       rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCopyFrom01_03_03,
       ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.real,
-      PowerExtension.real, intValue_real_two, Real.rpow_two, v, nested_linear_sample]
+      PowerExtension.real, intValue_real_two, Real.rpow_two, v, nestedLinearSample]
   · have hQ : Continuous (fun x : ℝ => 8 + 10 * x + 3 * x ^ 2) := by fun_prop
     have hU : Continuous (fun x : ℝ => 3 + 2 * x + Real.sqrt (8 + 10 * x + 3 * x ^ 2)) := by fun_prop
     have hq : ∀ᶠ x in 𝓝 (-1 : ℝ), 0 < 8 + 10 * x + 3 * x ^ 2 :=
@@ -46,22 +46,22 @@ private theorem linear_nested_not_holds_real (useCopy : Bool) :
     filter_upwards [hq, hu] with x hx hy
     norm_num [rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCopyFrom01_03_03,
       DefinedWithPowers, evalWithPowers, FieldInterpretation.real, PowerExtension.real, intValue_real_two,
-      Real.rpow_two, v, nested_linear_sample, hx.le, hy.le]
+      Real.rpow_two, v, nestedLinearSample, hx.le, hy.le]
   · intro H
     have hz := H.1.2.2
     norm_num [evalWithPowers, FieldInterpretation.real, PowerExtension.real, Function.update,
-      v, nested_linear_sample] at hz
+      v, nestedLinearSample] at hz
 
 /-- The printed denominator is zero at `x = -1` with both radicands strictly positive. -/
 theorem rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedForm_not_holds_real :
     ¬ (original).HoldsForAllExponents .real := linear_nested_not_holds_real false
-
+/-- The copied formula has the same zero denominator at `x = -1`, with radicands 1 and 2. -/
 theorem rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCopyFrom01_03_03_not_holds_real :
     ¬ (copyRule).HoldsForAllExponents .real := linear_nested_not_holds_real true
 
 private theorem linear_nested_not_holds_complex (useCopy : Bool) :
     ¬ (if useCopy then copyRule else original).HoldsForAllExponents .complex := by
-  let v : String → ℂ := nested_linear_sample
+  let v : String → ℂ := nestedLinearSample
   suffices ¬ AntiderivativeHoldsForAllExponents .complex PowerExtension.complex "x"
       (if useCopy then copyRule else original).conditions (copyRule).body (copyRule).result by
     cases useCopy <;> exact this
@@ -69,7 +69,7 @@ private theorem linear_nested_not_holds_complex (useCopy : Bool) :
   · cases useCopy <;> norm_num [rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedForm,
       rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCopyFrom01_03_03,
       ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.complex,
-      PowerExtension.complex, intValue_complex_two, Complex.cpow_ofNat, v, nested_linear_sample]
+      PowerExtension.complex, intValue_complex_two, Complex.cpow_ofNat, v, nestedLinearSample]
   · let Q := fun x : ℂ => 8 + 10 * x + 3 * x ^ 2
     let U := fun x : ℂ => 3 + 2 * x + ComplexFunctions.sqrt (Q x)
     have hQ : Continuous Q := by dsimp [Q]; fun_prop
@@ -86,16 +86,16 @@ private theorem linear_nested_not_holds_complex (useCopy : Bool) :
     change 3 + 2 * x + ComplexFunctions.sqrt (8 + 10 * x + 3 * x ^ 2) ∈ Complex.slitPlane at hy
     norm_num [rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCopyFrom01_03_03,
       DefinedWithPowers, evalWithPowers, FieldInterpretation.complex, PowerExtension.complex, intValue_complex_two,
-      Complex.cpow_ofNat, v, nested_linear_sample, hx, hy]
+      Complex.cpow_ofNat, v, nestedLinearSample, hx, hy]
   · intro H
     have hz := H.1.2.2
     norm_num [evalWithPowers, FieldInterpretation.complex, PowerExtension.complex, Function.update,
-      v, nested_linear_sample] at hz
+      v, nestedLinearSample] at hz
 
 /-- The same sample gives two slit-plane radicands and a zero denominator over ℂ. -/
 theorem rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedForm_not_holds_complex :
     ¬ (original).HoldsForAllExponents .complex := linear_nested_not_holds_complex false
-
+/-- The copied formula also divides by zero at this complex source point, off both radicand cuts. -/
 theorem rubi01_04_03Rule012LinearTimesSqrtOfSumOfXAndSqrtQuadraticClosedFormCopyFrom01_03_03_not_holds_complex :
     ¬ (copyRule).HoldsForAllExponents .complex := linear_nested_not_holds_complex true
 
@@ -559,7 +559,7 @@ private theorem lin_real_ordinary_conds (useCopy : Bool) (v : String → ℝ) :
     rw [he]
     tauto
 
-private def linRealGuards (chart : RealLinearChart) (v : String → ℝ) : Prop :=
+private def LinRealGuards (chart : RealLinearChart) (v : String → ℝ) : Prop :=
   match chart with
   | .ordinary => linA v ≠ 0 ∧ (0 < linA v * v "f" ∨ (-2 * linA v) / (linB v - v "e" ^ 2) < 0)
   | .regular => linA v * v "f" < 0 ∧ 0 < (-2 * linA v) / (linB v - v "e" ^ 2)
@@ -569,12 +569,12 @@ private theorem lin_real_chart_conditions (r : CalculusRule) (chart : RealLinear
     (hh : v "h" ≠ 0) (hd : linB v ≠ v "e" ^ 2) :
     (∀ c ∈ (nestedLinearReal r chart).conditions, ConditionHoldsWithPowers .real PowerExtension.real v c) ↔
       (∀ c ∈ (nestedLinearOrdinary r).conditions, ConditionHoldsWithPowers .real PowerExtension.real v c) ∧
-      linRealGuards chart v := by
+      LinRealGuards chart v := by
   have hn := sub_ne_zero.mpr hd
   unfold linB at hn
   cases chart <;> simp only [nestedLinearReal, List.forall_mem_append, List.forall_mem_cons, List.not_mem_nil,
     false_implies, implies_true, and_true] <;>
-    (simp [linRealGuards, linAExpr, linBExpr, linDExpr, linRatioExpr, linSignExpr,
+    (simp [LinRealGuards, linAExpr, linBExpr, linDExpr, linRatioExpr, linSignExpr,
       linA, linB, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.real,
       PowerExtension.real, Real.rpow_two, intValue_real_two, hh, hn, ← sub_eq_add_neg])
 
@@ -702,7 +702,7 @@ private theorem lin_real_chart_holds (chart : RealLinearChart) (useCopy : Bool) 
     unfold V
     rw [mul_pow, Real.sq_sqrt hx]; dsimp only [Q]; field_simp [show f ≠ 0 from hf]
   have hQ (hA : A ≠ 0) : 0 < A ^ 2 + 2 * A * E * z + B * z ^ 2 :=
-    centeredQuadratic_pos hA hD (hn.mono fun x hx => (div_nonneg_iff.1 hx.1).elim And.left (fun h => ((not_le_of_gt (sq_pos_of_ne_zero hf)) h.2).elim))
+    centered_quadratic_pos hA hD (hn.mono fun x hx => (div_nonneg_iff.1 hx.1).elim And.left (fun h => ((not_le_of_gt (sq_pos_of_ne_zero hf)) h.2).elim))
   have hs (x : ℝ) : 0 ≤ f * V x := by unfold V; rw [← mul_assoc, ← pow_two]; positivity
   have hZ : HasDerivAt (linZ v) 1 t := (hasDerivAt_id' t).add_const m
   have finish (P : ℝ → ℝ) (hP : HasDerivAt P (z * R z) z)
@@ -766,17 +766,17 @@ private theorem lin_real_chart_holds (chart : RealLinearChart) (useCopy : Bool) 
     have hRR (x : ℝ) : R x = Real.sqrt (E * x + f * Real.sqrt ((B / f ^ 2) * x ^ 2)) := by
       unfold R U V; rw [he, hA, zero_add]
     refine finish (fun x => (2 / 5 : ℝ) * x ^ 2 * R x) ?_ ?_
-    · simp only [hRR]; exact hasDerivAt_linearWeightedZeroPrimitive hc
+    · simp only [hRR]; exact hasDerivAt_linear_weighted_zero_primitive hc
     · filter_upwards [hsource] with x hx
       simpa only [eqR] using lin_real_chart_read .zero r v x hh hB hD hx.1 hx.2 trivial
 
-private def lin_square_sample {F : Type*} [Field F] (s : String) : F :=
+private def linSquareSample {F : Type*} [Field F] (s : String) : F :=
   if s = "a" then 9 else if s = "b" then 12 else if s = "c" then 4 else
     if s = "d" then 3 else if s = "e" then 2 else 1
 
-private def lin_chart_sample (chart : RealLinearChart) (s : String) : ℝ :=
+private def linChartSample (chart : RealLinearChart) (s : String) : ℝ :=
   match chart with
-  | .ordinary => nested_linear_sample s
+  | .ordinary => nestedLinearSample s
   | .regular => if s = "b" ∨ s = "c" then 2 else if s = "d" then 0 else 1
   | .zero => if s = "a" ∨ s = "c" then 3 else if s = "b" then 6 else 1
 
@@ -784,13 +784,13 @@ private theorem lin_complex_applies (useCopy square : Bool) :
     let r := (if square then nestedLinearSquare else nestedLinearOrdinary) (if useCopy then copyRule else original)
     ∃ v : String → ℂ, (∀ c ∈ r.conditions, ConditionHoldsWithPowers .complex PowerExtension.complex v c) ∧
       ∀ᶠ x in 𝓝 (-1 : ℂ), DefinedWithPowers .complex PowerExtension.complex (Function.update v "x" x) r.body := by
-  let v : String → ℂ := if square then lin_square_sample else nested_linear_sample
+  let v : String → ℂ := if square then linSquareSample else nestedLinearSample
   refine ⟨v, ?_, ?_⟩
   · cases square
-    · exact (lin_complex_conds useCopy v).2 (by norm_num [v, nested_linear_sample, linB])
-    · exact (lin_complex_square_conds useCopy v).2 (by norm_num [v, lin_square_sample, linB])
+    · exact (lin_complex_conds useCopy v).2 (by norm_num [v, nestedLinearSample, linB])
+    · exact (lin_complex_square_conds useCopy v).2 (by norm_num [v, linSquareSample, linB])
   · have hQ : Continuous (linQ v) := by unfold linQ; fun_prop
-    have hQt : linQ v (-1) = 1 := by cases square <;> norm_num [v, linQ, nested_linear_sample, lin_square_sample]
+    have hQt : linQ v (-1) = 1 := by cases square <;> norm_num [v, linQ, nestedLinearSample, linSquareSample]
     have hP : linQ v (-1) ∈ Complex.slitPlane := by rw [hQt]; exact Complex.one_mem_slitPlane
     have hS := (complex_root_sq_eq_and_hasDerivAt (linQ v (-1)) ⟨intValue_complex_two, .inl hP⟩
       ((complex_sqrt_eq_zero _).not.mpr (Complex.slitPlane_ne_zero hP))).2.continuousAt.comp hQ.continuousAt
@@ -799,7 +799,7 @@ private theorem lin_complex_applies (useCopy square : Bool) :
     have hUt : linU v (-1) = 2 := by
       change v "d" + v "e" * (-1) + v "f" * ComplexFunctions.sqrt (linQ v (-1)) = _
       rw [hQt, complex_sqrt_one]
-      cases square <;> norm_num [v, nested_linear_sample, lin_square_sample]
+      cases square <;> norm_num [v, nestedLinearSample, linSquareSample]
     have hD : linU v (-1) ∈ Complex.slitPlane := by rw [hUt]; exact .inl (by norm_num)
     have hb : ∀ᶠ x in 𝓝 (-1 : ℂ), DefinedWithPowers .complex PowerExtension.complex (Function.update v "x" x) (copyRule).body := by
       filter_upwards [hQ.continuousAt (Complex.isOpen_slitPlane.mem_nhds hP), hU (Complex.isOpen_slitPlane.mem_nhds hD)] with x hx hy
@@ -810,34 +810,34 @@ private theorem lin_real_applies (useCopy : Bool) (chart : Option RealLinearChar
     let r := (chart.elim nestedLinearSquare (fun c r => nestedLinearReal r c)) (if useCopy then copyRule else original)
     ∃ v : String → ℝ, (∀ c ∈ r.conditions, ConditionHoldsWithPowers .real PowerExtension.real v c) ∧
       ∀ᶠ x in 𝓝 (0 : ℝ), DefinedWithPowers .real PowerExtension.real (Function.update v "x" x) r.body := by
-  let v : String → ℝ := chart.elim lin_square_sample lin_chart_sample
+  let v : String → ℝ := chart.elim linSquareSample linChartSample
   refine ⟨v, ?_, ?_⟩
   · cases chart with
-    | none => exact (lin_real_square_conds useCopy v).2 (by norm_num [v, lin_square_sample, linB])
+    | none => exact (lin_real_square_conds useCopy v).2 (by norm_num [v, linSquareSample, linB])
     | some c =>
-      have hh : v "h" ≠ 0 := by cases c <;> norm_num [v, lin_chart_sample, nested_linear_sample]
-      have hd : linB v ≠ v "e" ^ 2 := by cases c <;> norm_num [v, lin_chart_sample, nested_linear_sample, linB]
+      have hh : v "h" ≠ 0 := by cases c <;> norm_num [v, linChartSample, nestedLinearSample]
+      have hd : linB v ≠ v "e" ^ 2 := by cases c <;> norm_num [v, linChartSample, nestedLinearSample, linB]
       apply (lin_real_chart_conditions _ c v hh hd).2
       refine ⟨(lin_real_ordinary_conds useCopy v).2 ?_, ?_⟩
-      · cases c <;> norm_num [v, lin_chart_sample, nested_linear_sample, linB]
-      · cases c <;> norm_num [linRealGuards, v, lin_chart_sample, nested_linear_sample, linA, linB]
+      · cases c <;> norm_num [v, linChartSample, nestedLinearSample, linB]
+      · cases c <;> norm_num [LinRealGuards, v, linChartSample, nestedLinearSample, linA, linB]
   · have hQ : Continuous (linQ v) := by unfold linQ; fun_prop
     have hU : Continuous (linRealU v) := by unfold linRealU linRealV linQ; fun_prop
     have hQt : 0 < linQ v 0 := by
       cases chart with
-      | none => norm_num [v, linQ, lin_square_sample]
-      | some c => cases c <;> norm_num [v, linQ, lin_chart_sample, nested_linear_sample]
+      | none => norm_num [v, linQ, linSquareSample]
+      | some c => cases c <;> norm_num [v, linQ, linChartSample, nestedLinearSample]
     have hUt : 0 < linRealU v 0 := by
       unfold linRealU linRealV
       have hS := Real.sqrt_pos.2 hQt
       cases chart with
-      | none => norm_num [v, lin_square_sample]; positivity
+      | none => norm_num [v, linSquareSample]; positivity
       | some c =>
         cases c
-        · norm_num [v, lin_chart_sample, nested_linear_sample]; positivity
+        · norm_num [v, linChartSample, nestedLinearSample]; positivity
         · have h : 0 < Real.sqrt (linQ v 0) := hS
-          simpa [v, lin_chart_sample] using h
-        · norm_num [v, lin_chart_sample]; positivity
+          simpa [v, linChartSample] using h
+        · norm_num [v, linChartSample]; positivity
     have hb : ∀ᶠ x in 𝓝 (0 : ℝ), DefinedWithPowers .real PowerExtension.real (Function.update v "x" x) (copyRule).body := by
       filter_upwards [hQ.continuousAt (lt_mem_nhds hQt), hU.continuousAt (lt_mem_nhds hUt)] with x hx hy
       exact (lin_read_real v x).1.mpr ⟨hx.le, hy.le⟩

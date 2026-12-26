@@ -257,7 +257,7 @@ theorem hasDerivAt_linearWeightedRegularPrimitive {A E B t : ℝ} {R K : ℝ →
       (by rw [Real.sq_sqrt hT, div_mul_cancel₀ _ hKx]))
 
 /-- If the centered constant vanishes, homogeneity gives a primitive even at zero. -/
-theorem hasDerivAt_linearWeightedZeroPrimitive {E c f t : ℝ} (hc : 0 ≤ c) :
+theorem hasDerivAt_linear_weighted_zero_primitive {E c f t : ℝ} (hc : 0 ≤ c) :
     let R (x : ℝ) := Real.sqrt (E * x + f * Real.sqrt (c * x ^ 2))
     HasDerivAt (fun x => (2 / 5 : ℝ) * x ^ 2 * R x) (t * R t) t := by
   intro R
@@ -294,7 +294,7 @@ theorem hasDerivAt_linearWeightedZeroPrimitive {E c f t : ℝ} (hc : 0 ≤ c) :
     simp only [id_eq, Pi.pow_apply]; field_simp; ring
 
 /-- A nonnegative quadratic in a real neighborhood cannot vanish there unless it has a double root. -/
-theorem centeredQuadratic_pos {A E B t : ℝ} (hA : A ≠ 0) (hD : B - E ^ 2 ≠ 0)
+theorem centered_quadratic_pos {A E B t : ℝ} (hA : A ≠ 0) (hD : B - E ^ 2 ≠ 0)
     (hN : ∀ᶠ x in 𝓝 t, 0 ≤ A ^ 2 + 2 * A * E * x + B * x ^ 2) :
     0 < A ^ 2 + 2 * A * E * t + B * t ^ 2 := by
   refine lt_of_le_of_ne hN.self_of_nhds (Ne.symm ?_)
