@@ -60,7 +60,6 @@ private theorem rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndep
   refine ⟨by grind, by grind, ?_, ?_⟩
   · linear_combination q * hl
   · rw [hm'.2]
-   
     generalize P.pow x (mn * q) = xq at *
     generalize P.pow (1 + d * P.pow x (-1 * mn) * e⁻¹) q = vq at *
     field_simp
