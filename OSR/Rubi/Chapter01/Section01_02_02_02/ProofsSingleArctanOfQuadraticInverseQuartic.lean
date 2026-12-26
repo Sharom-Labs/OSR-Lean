@@ -47,7 +47,7 @@ private theorem factored_quartic_37_cuts_thin (E : HeadInterpretation ℂ) :
   have hs2 := R.sq _ hD
   have hs0 := R.root_ne_zero hD hΔ0
   generalize hs' : (FieldInterpretation.complex.withHeadInterpretation E).root (b ^ 2 + -(4 * a * c)) 2 = s at *
-  obtain ⟨hQ, hq0, hr0, hm0, hbs, hq2, hb, hcf, hm⟩ := singleArctanQuarticCoefficients E ha hc hs0 hs2 hpos.2
+  obtain ⟨hQ, hq0, hr0, hm0, hbs, hq2, hb, hcf, hm⟩ := single_arctan_quartic_coefficients E ha hc hs0 hs2 hpos.2
   generalize hq' : (FieldInterpretation.complex.withHeadInterpretation E).root ((b + s) * (a⁻¹ * 2⁻¹)) 2 = q at *
   let r := (b - s) * (a⁻¹ * 2⁻¹)
   let U := fun x : ℂ => 1 + (q * x) ^ 2
@@ -91,7 +91,7 @@ theorem rubi01_02_02_02Rule037XSquaredOverSqrtQuarticTrinomialClosedFormAwayFrom
   have hs2 := R.sq _ hD
   have hs0 := R.root_ne_zero hD hΔ0
   generalize (FieldInterpretation.complex.withHeadInterpretation E).root (b ^ 2 + -(4 * a * c)) 2 = s at *
-  obtain ⟨hQ, hq0, hr0, hm0, hbs, hq2, hb, hcf, hm⟩ := singleArctanQuarticCoefficients E ha hc0 hs0 hs2 hpos.2
+  obtain ⟨hQ, hq0, hr0, hm0, hbs, hq2, hb, hcf, hm⟩ := single_arctan_quartic_coefficients E ha hc0 hs0 hs2 hpos.2
   generalize (FieldInterpretation.complex.withHeadInterpretation E).root ((b + s) * (a⁻¹ * 2⁻¹)) 2 = q at *
   let r := (b - s) * (a⁻¹ * 2⁻¹)
   let A := fun x : ℂ => a + b * x ^ 2 + c * x ^ 4
@@ -167,7 +167,7 @@ private theorem factored_quartic_38_cuts_thin (E : HeadInterpretation ℂ) :
   have hs2 := R.sq _ hD
   have hs0 := R.root_ne_zero hD hΔ0
   generalize hs' : (FieldInterpretation.complex.withHeadInterpretation E).root (b ^ 2 + -(4 * a * c)) 2 = s at *
-  obtain ⟨hQ, hq0, hr0, hm0, hbs, hq2, hb, hcf, hm⟩ := singleArctanQuarticCoefficients E (s := -s) ha hc (neg_ne_zero.mpr hs0) (by simpa using hs2) hpos.2
+  obtain ⟨hQ, hq0, hr0, hm0, hbs, hq2, hb, hcf, hm⟩ := single_arctan_quartic_coefficients E (s := -s) ha hc (neg_ne_zero.mpr hs0) (by simpa using hs2) hpos.2
   generalize hq' : (FieldInterpretation.complex.withHeadInterpretation E).root ((b + -s) * (a⁻¹ * 2⁻¹)) 2 = q at *
   simp only [sub_neg_eq_add, mul_neg, neg_mul] at hb hcf hm hr0
   let r := (b + s) * (a⁻¹ * 2⁻¹)
@@ -214,7 +214,7 @@ theorem rubi01_02_02_02Rule038XSquaredOverSqrtQuarticTrinomialClosedFormAwayFrom
   have hs2 := R.sq _ hD
   have hs0 := R.root_ne_zero hD hΔ0
   generalize (FieldInterpretation.complex.withHeadInterpretation E).root (b ^ 2 + -(4 * a * c)) 2 = s at *
-  obtain ⟨hQ, hq0, hr0, hm0, hbs, hq2, hb, hcf, hm⟩ := singleArctanQuarticCoefficients E (s := -s) ha hc0 (neg_ne_zero.mpr hs0) (by simpa using hs2) hpos.2
+  obtain ⟨hQ, hq0, hr0, hm0, hbs, hq2, hb, hcf, hm⟩ := single_arctan_quartic_coefficients E (s := -s) ha hc0 (neg_ne_zero.mpr hs0) (by simpa using hs2) hpos.2
   generalize (FieldInterpretation.complex.withHeadInterpretation E).root ((b + -s) * (a⁻¹ * 2⁻¹)) 2 = q at *
   simp only [sub_neg_eq_add, mul_neg, neg_mul] at hb hcf hm hr0
   let r := (b + s) * (a⁻¹ * 2⁻¹)
