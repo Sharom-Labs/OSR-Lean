@@ -1,0 +1,45 @@
+module
+
+public import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
+import OSR.FractionalPower.PrincipalValues.TurnedBranchLaws
+import OSR.Toolkit.BranchCutShapes
+public import OSR.Rubi.Chapter01.Section01_02_01_05.ProofsRules045To050WithPowersOfLinearAndQuadraticByExpansion
+
+@[expose] public section
+
+/-!
+# Rules of section 01.02.01.05 with principal values for the roots of constants
+
+Each theorem uses the proof for every interpretation with the laws, for the turned branch
+(`holdsWithPrincipalValuesWithHeads_of_turned`).
+-/
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+theorem rubi01_02_01_05Rule045LinearOverProductOfQuadraticAndSqrtQuadraticExpansion_holds_with_principal_values :
+    rubi01_02_01_05Rule045LinearOverProductOfQuadraticAndSqrtQuadraticExpansion.HoldsWithPrincipalValues .complex :=
+  holdsWithPrincipalValues_of_turned (by decide) fun δ h0 h1 => rubi01_02_01_05Rule045LinearOverProductOfQuadraticAndSqrtQuadraticExpansion_holds_of_laws (InterpretationLaws.turned_of_pos _ h0 h1)
+
+theorem rubi01_02_01_05Rule046LinearOverProductOfQuadraticBinomialAndSqrtQuadraticExpansion_holds_with_principal_values :
+    rubi01_02_01_05Rule046LinearOverProductOfQuadraticBinomialAndSqrtQuadraticExpansion.HoldsWithPrincipalValues .complex :=
+  holdsWithPrincipalValues_of_turned (by decide) fun δ h0 h1 => rubi01_02_01_05Rule046LinearOverProductOfQuadraticBinomialAndSqrtQuadraticExpansion_holds_of_laws (InterpretationLaws.turned_of_pos _ h0 h1)
+
+theorem rubi01_02_01_05Rule047LinearOverProductOfQuadraticAndSqrtQuadraticBinomialExpansion_holds_with_principal_values :
+    rubi01_02_01_05Rule047LinearOverProductOfQuadraticAndSqrtQuadraticBinomialExpansion.HoldsWithPrincipalValues .complex :=
+  holdsWithPrincipalValues_of_turned (by decide) fun δ h0 h1 => rubi01_02_01_05Rule047LinearOverProductOfQuadraticAndSqrtQuadraticBinomialExpansion_holds_of_laws (InterpretationLaws.turned_of_pos _ h0 h1)
+
+theorem rubi01_02_01_05Rule048LinearOverProductOfQuadraticAndSqrtQuadraticExpansion_holds_with_principal_values :
+    rubi01_02_01_05Rule048LinearOverProductOfQuadraticAndSqrtQuadraticExpansion.HoldsWithPrincipalValues .complex :=
+  holdsWithPrincipalValues_of_turned (by decide) fun δ h0 h1 => rubi01_02_01_05Rule048LinearOverProductOfQuadraticAndSqrtQuadraticExpansion_holds_of_laws (InterpretationLaws.turned_of_pos _ h0 h1)
+
+theorem rubi01_02_01_05Rule049LinearOverProductOfQuadraticBinomialAndSqrtQuadraticExpansion_holds_with_principal_values :
+    rubi01_02_01_05Rule049LinearOverProductOfQuadraticBinomialAndSqrtQuadraticExpansion.HoldsWithPrincipalValues .complex :=
+  holdsWithPrincipalValues_of_turned (by decide) fun δ h0 h1 => rubi01_02_01_05Rule049LinearOverProductOfQuadraticBinomialAndSqrtQuadraticExpansion_holds_of_laws (InterpretationLaws.turned_of_pos _ h0 h1)
+
+theorem rubi01_02_01_05Rule050LinearOverProductOfQuadraticAndSqrtQuadraticBinomialExpansion_holds_with_principal_values :
+    rubi01_02_01_05Rule050LinearOverProductOfQuadraticAndSqrtQuadraticBinomialExpansion.HoldsWithPrincipalValues .complex :=
+  holdsWithPrincipalValues_of_turned (by decide) fun δ h0 h1 => rubi01_02_01_05Rule050LinearOverProductOfQuadraticAndSqrtQuadraticBinomialExpansion_holds_of_laws (InterpretationLaws.turned_of_pos _ h0 h1)
+
+end OSR.Rubi
