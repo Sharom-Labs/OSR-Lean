@@ -22,7 +22,8 @@ def rubi03_05Rule020FunctionTimesLogOfSumOfXAndSqrtQuadraticUnevaluatedMonomialR
     conditions := [.eq (.var "u0") (.int 0), .eq (.var "u1") (.int 0), .ge (.var "u2") (.int 0)] }
 
 theorem rubi03_05Rule020FunctionTimesLogOfSumOfXAndSqrtQuadraticUnevaluatedMonomialRadical_holds_real :
-    rubi03_05Rule020FunctionTimesLogOfSumOfXAndSqrtQuadraticUnevaluatedMonomialRadical.HoldsForAllExponents .real := by
+    rubi03_05Rule020FunctionTimesLogOfSumOfXAndSqrtQuadraticUnevaluatedMonomialRadical.HoldsForAllExponentsWithHeads [] .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
   refine reductionHoldsForAllExponents_of_same_value (by decide) fun env hc t hd => ?_
   simp only [rubi03_05Rule020FunctionTimesLogOfSumOfXAndSqrtQuadraticUnevaluatedMonomialRadical,
     rubi03_05Rule020FunctionTimesLogOfSumOfXAndSqrtQuadraticUnevaluated] at hc hd ⊢
@@ -30,11 +31,13 @@ theorem rubi03_05Rule020FunctionTimesLogOfSumOfXAndSqrtQuadraticUnevaluatedMonom
   have h1 := hc (.eq (.var "u1") (.int 0)) (by simp)
   have h2 := hc (.ge (.var "u2") (.int 0)) (by simp)
   read_rule at h0 h1 h2 hd ⊢
-  simp only [h0, h1, zero_mul, add_zero, zero_add] at hd
+  simp only [h0, h1, zero_mul, add_zero, zero_add] at hd ⊢
   have hr : Real.sqrt (env "u2" * t ^ 2) = Real.sqrt (env "u2") * |t| := by
     rw [Real.sqrt_mul' _ (sq_nonneg t), Real.sqrt_sq_eq_abs]
-  simp only [FieldInterpretation.real, hr] at hd ⊢
-  tauto
+  simp only [FieldInterpretation.withHeadInterpretation, FieldInterpretation.real, PowerExtension.realWithHeads,
+    Real.rpow_two] at h2 hd ⊢
+  rw [← hr]
+  exact ⟨⟨hd.1, ⟨⟨hd.2.1.2.1, h2.elim le_of_lt (fun h => le_of_eq h.symm)⟩, trivial⟩, hd.2.2⟩, rfl⟩
 
 /-- With the free weight `v(x) = x`, the integrand is `x log(1 + |x|)` near `-1`. -/
 theorem rubi03_05Rule020FunctionTimesLogOfSumOfXAndSqrtQuadraticUnevaluatedMonomialRadical_instance :
