@@ -1,9 +1,9 @@
 module
 
 public import OSR.Rubi.Chapter05.Section05_03_03.StatedRules003To016
-import OSR.Toolkit.ConditionWeakening
 public import OSR.Toolkit.RootSubstitution
 import OSR.FractionalPower.WithExt
+import OSR.Toolkit.ConditionWeakening
 import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section

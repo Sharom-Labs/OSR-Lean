@@ -61,3 +61,8 @@ example : DefinedSample (-1) (1 / 2) rubi01_01_03_04Rule039XPowerTimesTwoBinomia
     rubi01_01_03_04Rule039XPowerTimesTwoBinomialPowersReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
     PowerExtension.real, FieldInterpretation.real, intValue?_eq_some_iff, Real.one_rpow]
   exact ⟨0, by norm_num⟩
+
+example : DefinedSample 1 (1 / 3) rubi01_01_03_04Rule040XPowerTimesTwoBinomialPowersReductionScaleConditions := by
+  norm_num [DefinedSample, coefficients, rubi01_01_03_04Rule040XPowerTimesTwoBinomialPowersReductionScaleConditions,
+    rubi01_01_03_04Rule040XPowerTimesTwoBinomialPowersReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
+    PowerExtension.real, FieldInterpretation.real, intValue?_eq_some_iff, Real.one_rpow]

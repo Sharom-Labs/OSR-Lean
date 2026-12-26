@@ -1,12 +1,9 @@
 module
 
-public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.InverseFunctions
+public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter05.Section05_01_04.StatedRules001To060
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
-import OSR.Rubi.Chapter05.Section05_01.Lemmas
-import OSR.Toolkit.General
-import OSR.Toolkit.IntegerLiterals
+import OSR.FractionalPower.Functions
 
 @[expose] public section
 noncomputable section
