@@ -6019,6 +6019,7 @@
 =6018	For integral p neither affine cubic factor needs a complex cut. At a=2, b=3, d=-1 and all other parameters 1, the first factor is -3 at x=3 and the second is -6 at x=-2. The source cubic bases are -16 and 4, respectively.
 =6019	For integral p the affine factor cuts are unnecessary; the original condition on the normalizing constant still controls the m power. With c=-1 and all other parameters 1, the positive-sign normalized factor is -1 at x=-2 and the opposite-sign factor is -1 at x=2. The source quadratic is -3 at both points.
 =6020	For integral p both normalized affine-factor cuts can go, with the existing condition on the m power unchanged. With b=0, c=-1 and all other parameters 1, the normalized factors are -1 at x=-2 and x=2 respectively, and the source quadratic is -3 at both points.
+=6021	At integral m the scaled monomial and any integral shift of its order require no cut of x. At x=-2 with a=3, n2=2 where used, other parameters 1 and Pq identically 1, the old cut fails but all source and transformed powers have values locally.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -19318,3 +19319,10 @@ integration.rubi01_02_01_02Version4_16Rule051LinearPowerTimesQuadraticBinomialPo
 integration.rubi01_01_02_08Rule073XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewritingIntegralAffineOrder	For integral p both affine-factor cuts can go when n is integral or c is positive. The latter is enough because positive rescaling preserves the domain of the original n power. With b=-1 and all other parameters 1, the normalized factors are -1 at x=-2 and x=2 respectively, and the source quadratic is -3 at both points.
 integration.rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingCorrectedIntegralAffineOrder	=6020
 integration.rubi01_02_01_02Rule042LinearPowerTimesQuadraticPowerRewritingCorrectedIntegralAffineOrder	=6020
+integration.rubi01_01_03_08Rule007XPowerTimesPolynomialInXPowerTimesBinomialPowerRewritingIntegralXPower	=6021
+integration.rubi01_01_03_08Rule025XPowerTimesPolynomialTimesBinomialPowerRewritingIntegralXPower	=6021
+integration.rubi01_01_03_08Rule027XPowerTimesPolynomialInXPowerTimesBinomialPowerRewritingIntegralXPower	=6021
+integration.rubi01_02_03_06Rule006XPowerTimesPolynomialInXPowerTimesTrinomialPowerRewritingIntegralXPower	=6021
+integration.rubi01_01_04_04Rule008XPowerTimesPolynomialInXPowerTimesPowerOfXPowerSumRewritingIntegralXPower	=6021
+integration.rubi01_01_04_04Rule009XPowerTimesPolynomialInXPowerTimesPowerOfXPowerSumRewritingIntegralXPower	=6021
+integration.rubi01_01_04_04Rule003XPowerTimesPolynomialInXPowerTimesPowerOfXPowerSumRewritingIntegralXPower	=6021
