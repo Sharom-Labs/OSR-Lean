@@ -1,6 +1,6 @@
 # Chapter01.Section01_01_02_07.ProofsRules026To041OfLinearPowerByReduction: 1.1.2.7 (c+d x)^n (a+b x^2)^p
 
-File: `OSR/Rubi/Chapter01/Section01_01_02_07/ProofsRules026To041OfLinearPowerByReduction.lean`. Claimed by: nobody (open).
+File: `OSR/Rubi/Chapter01/Section01_01_02_07/ProofsRules026To041OfLinearPowerByReduction.lean`. Claimed by: dtj2000.
 Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn).
 
 1 open rules, easiest first.
@@ -9,7 +9,7 @@ Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/m
 - Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
 - Theorems to add: `rubi01_01_02_07Rule049OneOverProductOfLinearAndFourthRootOfQuadraticBinomialClosedForm_holds_real_integer_exponents`, `rubi01_01_02_07Rule049OneOverProductOfLinearAndFourthRootOfQuadraticBinomialClosedForm_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
 - Exponents: no symbolic exponent: a v1 proof is complete.
-- Closest proved rule: 1.1.1.2 #39, `OSR.Rubi.rubi01_01_01_02UnreleasedRule039OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedForm_holds_real` in `OSR.Rubi.Chapter01.Section01_01_01_02.ProofsCubeRootQuotients` (similarity 0.85).
+- Closest proved rule: 1.1.2.7 #52, `OSR.Rubi.rubi01_01_02_07Rule052OneOverProductOfLinearAndCubeRootOfQuadraticBinomialClosedFormAbsoluteValueForm_holds_real` in `OSR.Rubi.Chapter01.Section01_01_02_07.ProofsQuadraticBinomialCubeRootLinearFraction` (similarity 0.88).
 - Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
 
 ```
