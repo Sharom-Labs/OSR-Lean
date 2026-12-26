@@ -1,12 +1,13 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_01_01.ProofsRules002To057ByRewriting
-public import OSR.Rubi.Chapter01.Section01_01_01_01.ProofsRules015To037AndVersion4_16Rule001
-public import OSR.Rubi.Chapter01.Section01_01_01_01.ProofsAbsoluteValues
-public import OSR.Rubi.Chapter01.Section01_01_01_01.ProofsLocallyConstantFactor
+public import OSR.Rubi.Chapter01.Section01_01_01_01.ProofsRules002To006OfFunctionByRewriting
 public import OSR.Rubi.Chapter01.Section01_01_01_01.StatedRules002To038WithFunctionFactor
-public import OSR.Toolkit.ArbitraryFactor
 public import OSR.Toolkit.WithoutHeads
+import OSR.Rubi.Chapter01.Section01_01_01_01.ProofsAbsoluteValues
+import OSR.Rubi.Chapter01.Section01_01_01_01.ProofsLocallyConstantFactor
+import OSR.Rubi.Chapter01.Section01_01_01_01.ProofsRules009To013OfFunctionByRewriting
+import OSR.Rubi.Chapter01.Section01_01_01_01.ProofsRules015To037AndVersion4_16Rule001
+import OSR.Toolkit.ArbitraryFactor
 
 @[expose] public section
 

@@ -1,7 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRules001To079AndVersion4_16Rules029To051
-import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsRules004To028OfXPowerByReduction
+import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsRule019XPowerTimesBinomialPowerTimesBinomialReduction
 
 @[expose] public section
 

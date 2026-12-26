@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_04_03.ProofsRules029To053ByExpansion
+public import OSR.Rubi.Chapter01.Section01_04_03.ProofsRules029To031WithSqrtOfSumWithSqrtQuadraticBinomial
 public import OSR.Toolkit.RuleApplicability
 import Mathlib.Tactic.Linter.Style
 import Mathlib.Tactic.NormNum.RealSqrt

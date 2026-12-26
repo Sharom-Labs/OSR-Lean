@@ -4,7 +4,10 @@ public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules010To105AndVersio
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.WithExt
-import OSR.Rubi.Chapter01.Section01_01_03_02.ProofsRules019To080OfXPowerByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_03_02.ProofsRules019To022OfXPowerByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_03_02.ProofsRules027To030OfXPowerByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_03_02.ProofsRules031To059OfXPowerByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_03_02.ProofsRules061To080OfXPower -- shake: keep (proof discovery)
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.SquareRootRatio

@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_02_03.ProofsRules002To024
+public import OSR.Rubi.Chapter01.Section01_01_02_03.ProofsRules019To025WithPowersOfQuadraticBinomial
 public import OSR.Rubi.Chapter01.Section01_01_02_06.ProofsRules007To008OfXPowerAndTwoQuadraticBinomialPowersAndQuadraticBinomialByReduction
 public import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsRules001To025AndVersion4_16Rule067OfLinearPowerAndQuadraticPower
 public import OSR.Rubi.Chapter03.Section03_01_02.ProofsRules003To004OfXPowerAndLinearInLogOfXPowerInClosedForm
@@ -12,6 +12,7 @@ public import OSR.Rubi.Chapter07.Section07_03_07.ProofsRules018To020WithPowersOf
 public import OSR.Toolkit.LogarithmProducts
 public import OSR.Toolkit.MiscellaneousHyperbolic
 public import OSRTest.Witnesses.Applies
+import OSR.Rubi.Chapter01.Section01_01_02_03.ProofsRules007To013OfTwoQuadraticBinomialPowers
 import OSR.Toolkit.IntegerLiterals
 import OSRTest.Witnesses.InverseTangentSamples
 
