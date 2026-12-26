@@ -17,7 +17,7 @@ namespace OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
 /-- The exponents of two nonzero positive factors add in a product of powered monomials. -/
-theorem positiveMonomialPowers_mul {u v A B : ℝ} (hu : 0 < u) (hv : 0 < v)
+theorem positive_monomial_powers_mul {u v A B : ℝ} (hu : 0 < u) (hv : 0 < v)
     (hA : 0 ≤ A) (hB : 0 ≤ B) (i j k l m n : ℝ) :
     (A * (u ^ i * v ^ j)) ^ m * (B * (u ^ k * v ^ l)) ^ n =
       (A ^ m * B ^ n) * (u ^ (i*m + k*n) * v ^ (j*m + l*n)) := by
@@ -32,7 +32,7 @@ theorem positiveMonomialPowers_mul {u v A B : ℝ} (hu : 0 < u) (hv : 0 < v)
 
 /-- Factor two signed real powers into a locally constant coefficient and the
 product of absolute monomial powers. `U` and `V` need not be positive. -/
-theorem eventually_signedMonomialPowers_mul {X Y U V : ℝ → ℝ} {t A B i j k l m n : ℝ}
+theorem eventually_signed_monomial_powers_mul {X Y U V : ℝ → ℝ} {t A B i j k l m n : ℝ}
     (hX : ContinuousAt X t) (hY : ContinuousAt Y t)
     (DX : 0 < X t ∨ X t ≠ 0 ∧ ∃ a : ℤ, m = a)
     (DY : 0 < Y t ∨ Y t ≠ 0 ∧ ∃ a : ℤ, n = a)
@@ -46,7 +46,7 @@ theorem eventually_signedMonomialPowers_mul {X Y U V : ℝ → ℝ} {t A B i j k
   refine ⟨s*q*(A^m*B^n), ?_⟩
   filter_upwards [hs, hq, hM] with v ⟨_, hx⟩ ⟨_, hy⟩ ⟨hu, hv, hU, hV⟩
   refine ⟨mul_pos (Real.rpow_pos_of_pos hu _) (Real.rpow_pos_of_pos hv _), ?_⟩
-  rw [hx, hy, hU, hV, mul_mul_mul_comm s, positiveMonomialPowers_mul hu hv hA hB]
+  rw [hx, hy, hU, hV, mul_mul_mul_comm s, positive_monomial_powers_mul hu hv hA hB]
   ring
 
 /-- Real trigonometric functions whose absolute values are monomials in sine and cosine. -/
@@ -238,7 +238,7 @@ theorem trigProductReduction_holds (r : CalculusRule) (k l : TrigMonomial) (weig
     filter_upwards [hS.eventually_ne hs0, hC.eventually_ne hc0] with v hS hC
     exact ⟨abs_pos.2 hS, abs_pos.2 hC, by simp only [X,S,C,abs_mul,k.abs_value],
       by simp only [Y,S,C,abs_mul,l.abs_value]⟩
-  obtain ⟨K,hK⟩ := eventually_signedMonomialPowers_mul hX hY DX DY (abs_nonneg _) (abs_nonneg _) hM
+  obtain ⟨K,hK⟩ := eventually_signed_monomial_powers_mul hX hY DX DY (abs_nonneg _) (abs_nonneg _) hM
   refine ⟨K, ?_⟩
   filter_upwards [hK,hM] with v ⟨hH,hProd⟩ ⟨hvs,hvc,_,_⟩ hsrc
   clear ha hb hc hd hm hn hx
