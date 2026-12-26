@@ -277,6 +277,14 @@ interpretation with the usual laws (`LogDerivativeLaws`, `ArctanDerivativeLaws`,
 gives the statement over ℂ off the cuts. `holdsForAllExponentsWithHeads_awayFromBranchCuts_excludedExpressionsNonzero` in
 `OSR/Toolkit/BranchCutPoints.lean` does the same for a rule that also leaves out isolated points.
 
+**Roots of constants.** `HoldsForAllExponentsWithHeads` also says nothing over ℂ where the radicand of a constant
+is a negative real: `(-a)^(1/2)` with `a = 4`. `HoldsWithPrincipalValuesWithHeads`
+(`OSR/FractionalPower/PrincipalValues/Statement.lean`) gives such a root its principal value, `2 i`, as Mathlib
+does. A radicand with `x` in it still has to stay off the cut, since the root jumps there and has no derivative.
+`0^p` with a `p` that is not an integer has no value in either statement. The theorems in
+`PrincipalValues/Transfer.lean`, `DoubledExponents.lean`, and `RootAsParameter.lean` derive the new statement from
+the older one. The exporter doesn't read the new statement yet.
+
 **Rules with a function `u`.** If the argument of `ln` is an arbitrary function `u`, a constant `u = -1`
 is on the cut everywhere, and the guards rightly reject the rule. Such a rule is stated as a variant with
 two more conditions, `osr1#differentiable[u]` and `osr1#nonconstant[u]`: `u` is not constant near any point
