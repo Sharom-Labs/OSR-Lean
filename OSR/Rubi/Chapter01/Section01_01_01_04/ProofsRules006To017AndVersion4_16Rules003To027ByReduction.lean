@@ -1472,7 +1472,7 @@ theorem rubi01_01_01_04Version4_16Rule003TwoLinearPowersTimesTwoLinearsReduction
     have g1 : j + 1 < 0 → ¬(env "a" + env "b" * w) = 0 := fun h => h1 (by omega)
     have g2 : k + 1 < 0 → ¬(env "c" + env "d" * w) = 0 := fun h => h2 (by omega)
     simp [rubi01_01_01_04Version4_16Rule003TwoLinearPowersTimesTwoLinearsReductionNondegenerate, Defined, eval, assignmentWithIntegralValues, hkm, hkn, e1, e2, Toolkit.toInt_two, Toolkit.toInt_neg_one]
-    first | exact ⟨⟨⟨hD', g1⟩, g2⟩, hD'⟩ | exact ⟨⟨⟨by simpa using hD', g1⟩, g2⟩, by simpa using hD'⟩ | (trace_state; sorry)
+    first | exact ⟨⟨⟨hD', g1⟩, g2⟩, hD'⟩ | exact ⟨⟨⟨by simpa using hD', g1⟩, g2⟩, by simpa using hD'⟩
   · simp only [rubi01_01_01_04Version4_16Rule003TwoLinearPowersTimesTwoLinearsReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     obtain ⟨hA, hC⟩ := hBody t hF.self_of_nhds
     have hA0 : (env "a" + env "b" * t) ≠ 0 ∨ 0 ≤ j := by
@@ -1580,7 +1580,7 @@ theorem rubi01_01_01_04Version4_16Rule017TwoLinearPowersTimesLinearOverLinearExp
       simp [rubi01_01_01_04Version4_16Rule017TwoLinearPowersTimesLinearOverLinearExpansionNondegenerate, Defined, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hk_p] at hw ⊢ <;> first | exact hw | tauto
   · filter_upwards [hF] with w hw
     simp [rubi01_01_01_04Version4_16Rule017TwoLinearPowersTimesLinearOverLinearExpansionNondegenerate, Defined, eval, assignmentWithIntegralValues, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hk_p, hN0] at hw ⊢
-    first | done | exact hw | tauto | (trace_state; sorry)
+    first | done | exact hw | tauto
   · simp only [rubi01_01_01_04Version4_16Rule017TwoLinearPowersTimesLinearOverLinearExpansionNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     have hw := hF.self_of_nhds
@@ -1594,7 +1594,7 @@ theorem rubi01_01_01_04Version4_16Rule017TwoLinearPowersTimesLinearOverLinearExp
     rw [hfun]
     refine ((hΦ1.const_mul _).add (hΦ2.const_mul _)).congr_deriv ?_
     simp [rubi01_01_01_04Version4_16Rule017TwoLinearPowersTimesLinearOverLinearExpansionNondegenerate, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two, hk_n, hk_p]
-    first | (field_simp; ring) | (trace_state; sorry)
+    first | (field_simp; ring)
 
 theorem rubi01_01_01_04Version4_16Rule017TwoLinearPowersTimesLinearOverLinearExpansionNondegenerate_holds_real_integer_exponents : rubi01_01_01_04Version4_16Rule017TwoLinearPowersTimesLinearOverLinearExpansionNondegenerate.Holds .real := rubi01_01_01_04Version4_16Rule017TwoLinearPowersTimesLinearOverLinearExpansionNondegenerate_holds_of_laws_integer_exponents FieldInterpretation.real
 

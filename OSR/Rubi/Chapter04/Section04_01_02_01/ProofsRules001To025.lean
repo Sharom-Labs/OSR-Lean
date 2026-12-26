@@ -514,9 +514,9 @@ theorem rubi04_01_02_01Rule014OneOverTwoFactorsOfLinearInSinExpansion_holds_real
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi04_01_02_01Rule014OneOverTwoFactorsOfLinearInSinExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi04_01_02_01Rule014OneOverTwoFactorsOfLinearInSinExpansion, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
+    simp [rubi04_01_02_01Rule014OneOverTwoFactorsOfLinearInSinExpansion, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> tauto
   · exact Eventually.of_forall fun w => by
-      simp [rubi04_01_02_01Rule014OneOverTwoFactorsOfLinearInSinExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1] <;> first | tauto | (trace_state; sorry)
+      simp [rubi04_01_02_01Rule014OneOverTwoFactorsOfLinearInSinExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1] <;> tauto
   · simp only [rubi04_01_02_01Rule014OneOverTwoFactorsOfLinearInSinExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     simp [rubi04_01_02_01Rule014OneOverTwoFactorsOfLinearInSinExpansion, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1] at hΦ1 hΦ2 ⊢
@@ -526,8 +526,7 @@ theorem rubi04_01_02_01Rule014OneOverTwoFactorsOfLinearInSinExpansion_holds_real
         | exact (hΦ1.const_mul _).add ((hΦ2.const_mul _).neg)
         | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)
         | exact (hΦ1.const_mul _).sub (hΦ2.const_mul _)
-        | exact (hΦ1.mul_const _).add (hΦ2.mul_const _)
-        | (trace_state; sorry)) ?_
+        | exact (hΦ1.mul_const _).add (hΦ2.mul_const _)) ?_
     first
       | ring1
       | ((try casesm* _ ∧ _); field_simp <;> ring1)
@@ -542,7 +541,6 @@ theorem rubi04_01_02_01Rule014OneOverTwoFactorsOfLinearInSinExpansion_holds_real
            | linear_combination (mul_inv_cancel₀ hc.2)
            | linear_combination (mul_inv_cancel₀ hc.2.1)
            | linear_combination (mul_inv_cancel₀ hc.2.2))
-      | (trace_state; sorry)
 
 theorem rubi04_01_02_01Rule014OneOverTwoFactorsOfLinearInSinExpansion_holds_complex_integer_exponents : rubi04_01_02_01Rule014OneOverTwoFactorsOfLinearInSinExpansion.Holds .complex := by
   show ReductionHolds FieldInterpretation.complex "x" rubi04_01_02_01Rule014OneOverTwoFactorsOfLinearInSinExpansion.conditions rubi04_01_02_01Rule014OneOverTwoFactorsOfLinearInSinExpansion.body rubi04_01_02_01Rule014OneOverTwoFactorsOfLinearInSinExpansion.result rubi04_01_02_01Rule014OneOverTwoFactorsOfLinearInSinExpansion.integrals
@@ -554,9 +552,9 @@ theorem rubi04_01_02_01Rule014OneOverTwoFactorsOfLinearInSinExpansion_holds_comp
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi04_01_02_01Rule014OneOverTwoFactorsOfLinearInSinExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi04_01_02_01Rule014OneOverTwoFactorsOfLinearInSinExpansion, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
+    simp [rubi04_01_02_01Rule014OneOverTwoFactorsOfLinearInSinExpansion, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> tauto
   · exact Eventually.of_forall fun w => by
-      simp [rubi04_01_02_01Rule014OneOverTwoFactorsOfLinearInSinExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1] <;> first | tauto | (trace_state; sorry)
+      simp [rubi04_01_02_01Rule014OneOverTwoFactorsOfLinearInSinExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1] <;> tauto
   · simp only [rubi04_01_02_01Rule014OneOverTwoFactorsOfLinearInSinExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     simp [rubi04_01_02_01Rule014OneOverTwoFactorsOfLinearInSinExpansion, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1] at hΦ1 hΦ2 ⊢
@@ -566,8 +564,7 @@ theorem rubi04_01_02_01Rule014OneOverTwoFactorsOfLinearInSinExpansion_holds_comp
         | exact (hΦ1.const_mul _).add ((hΦ2.const_mul _).neg)
         | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)
         | exact (hΦ1.const_mul _).sub (hΦ2.const_mul _)
-        | exact (hΦ1.mul_const _).add (hΦ2.mul_const _)
-        | (trace_state; sorry)) ?_
+        | exact (hΦ1.mul_const _).add (hΦ2.mul_const _)) ?_
     first
       | ring1
       | ((try casesm* _ ∧ _); field_simp <;> ring1)
@@ -582,7 +579,6 @@ theorem rubi04_01_02_01Rule014OneOverTwoFactorsOfLinearInSinExpansion_holds_comp
            | linear_combination (mul_inv_cancel₀ hc.2)
            | linear_combination (mul_inv_cancel₀ hc.2.1)
            | linear_combination (mul_inv_cancel₀ hc.2.2))
-      | (trace_state; sorry)
 
 end
 

@@ -847,14 +847,13 @@ theorem rubi03_01_04Rule004XPowerTimesBinomialPowerTimesLinearInLogOfXPowerReduc
     filter_upwards [hF] with w hw
     obtain ⟨⟨h1, h2, h3⟩, h4, h5⟩ := hD w hw
     simp [Defined, eval, FieldInterpretation.real, hkm, hkr, e2]
-    first | exact ⟨h1, h2, fun h => h3 (by omega)⟩ | (trace_state; sorry)
+    exact ⟨h1, h2, fun h => h3 (by omega)⟩
   · filter_upwards [hF] with w hw
     obtain ⟨⟨h1, h2, h3⟩, h4, h5⟩ := hD w hw
     simp [rubi03_01_04Rule004XPowerTimesBinomialPowerTimesLinearInLogOfXPowerReductionListCopyNondegenerate, Defined, eval, FieldInterpretation.real, assignmentWithIntegralValues, e1, e2, hkr, hkn, hm1]
     first
       | exact ⟨⟨⟨fun h => h1 (by omega), h2, fun h => h3 (by omega)⟩, h4, h5⟩, hW1', hW2'⟩
       | exact ⟨⟨⟨⟨fun h => h1 (by omega), h2, fun h => h3 (by omega)⟩, h4, h5⟩, hW1'⟩, hW2'⟩
-      | (trace_state; sorry)
   · simp only [rubi03_01_04Rule004XPowerTimesBinomialPowerTimesLinearInLogOfXPowerReductionListCopyNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     obtain ⟨⟨hk0, hr0, hl0⟩, -, hc0⟩ := hD t hF.self_of_nhds
     have hΦ' : HasDerivAt (Φ "I1") ((env "f" * t) ^ k * (env "d" + env "e" * t ^ r) ^ (l + 1)) t := by
@@ -1001,14 +1000,13 @@ theorem rubi03_01_04Rule004XPowerTimesBinomialPowerTimesLinearInLogOfXPowerReduc
     filter_upwards [hF] with w hw
     obtain ⟨⟨h1, h2, h3⟩, h4, h5⟩ := hD w hw
     simp [Defined, eval, FieldInterpretation.real, hkm, hkr, e2]
-    first | exact ⟨h1, h2, fun h => h3 (by omega)⟩ | (trace_state; sorry)
+    exact ⟨h1, h2, fun h => h3 (by omega)⟩
   · filter_upwards [hF] with w hw
     obtain ⟨⟨h1, h2, h3⟩, h4, h5⟩ := hD w hw
     simp [rubi03_01_04Rule004XPowerTimesBinomialPowerTimesLinearInLogOfXPowerReductionCopyFrom03_01_05Rule3Nondegenerate, Defined, eval, FieldInterpretation.real, assignmentWithIntegralValues, e1, e2, hkr, hkn, hm1]
     first
       | exact ⟨⟨⟨fun h => h1 (by omega), h2, fun h => h3 (by omega)⟩, h4, h5⟩, hW1', hW2'⟩
       | exact ⟨⟨⟨⟨fun h => h1 (by omega), h2, fun h => h3 (by omega)⟩, h4, h5⟩, hW1'⟩, hW2'⟩
-      | (trace_state; sorry)
   · simp only [rubi03_01_04Rule004XPowerTimesBinomialPowerTimesLinearInLogOfXPowerReductionCopyFrom03_01_05Rule3Nondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     obtain ⟨⟨hk0, hr0, hl0⟩, -, hc0⟩ := hD t hF.self_of_nhds
     have hΦ' : HasDerivAt (Φ "I1") ((env "f" * t) ^ k * (env "d" + env "e" * t ^ r) ^ (l + 1)) t := by
@@ -1341,18 +1339,18 @@ theorem rubi03_01_04Rule015XPowerTimesLinearPowerTimesPowerOfLinearInLogOfXPower
       (env "d" + env "e" * w) ≠ 0 ∧ (i < 0 → w ≠ 0) ∧ 0 < env "c" * w ^ i := by
     intro w h
     simp [rubi03_01_04Rule015XPowerTimesLinearPowerTimesPowerOfLinearInLogOfXPowerReductionNondegenerate, Defined, eval, FieldInterpretation.real, hk_m, hk_q, hk_p, hk_n, eq1, ep1, ep1', em1, hm1, h2, -Real.log_eq_zero, hk0, hkp0] at h
-    first | exact ⟨h.1 (by omega), h.2.1, h.2.2⟩ | exact ⟨h.1.1 (by omega), h.2.1, h.2.2⟩ | exact ⟨h.1.2 (by omega), h.2.1, h.2.2⟩ | (trace_state; sorry)
+    first | exact ⟨h.1 (by omega), h.2.1, h.2.2⟩ | exact ⟨h.1.1 (by omega), h.2.1, h.2.2⟩ | exact ⟨h.1.2 (by omega), h.2.1, h.2.2⟩
   refine ⟨fun i' hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi03_01_04Rule015XPowerTimesLinearPowerTimesPowerOfLinearInLogOfXPowerReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
     subst hi
     filter_upwards [hF] with w hw
     obtain ⟨h1, h2', h3⟩ := hBody w hw
     simp [Defined, eval, FieldInterpretation.real, hk_m, hk_q, hk_p, hk_n, eq1, ep1, ep1', em1, hm1, h2, -Real.log_eq_zero, hk0, hkp1, h1]
-    first | exact ⟨h2', h3⟩ | done | (trace_state; sorry)
+    first | exact ⟨h2', h3⟩ | done
   · filter_upwards [hF] with w hw
     obtain ⟨h1, h2', h3⟩ := hBody w hw
     simp [rubi03_01_04Rule015XPowerTimesLinearPowerTimesPowerOfLinearInLogOfXPowerReductionNondegenerate, Defined, eval, FieldInterpretation.real, assignmentWithIntegralValues, hk_m, hk_q, hk_p, hk_n, eq1, ep1, ep1', em1, hm1, h2, -Real.log_eq_zero, hk1, hkp0, h1, hA0, hA1]
-    first | exact ⟨h2', h3⟩ | done | (trace_state; sorry)
+    first | exact ⟨h2', h3⟩ | done
   · simp only [rubi03_01_04Rule015XPowerTimesLinearPowerTimesPowerOfLinearInLogOfXPowerReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     obtain ⟨hD0, -, hpos⟩ := hBody t hF.self_of_nhds
     have hΦ' : HasDerivAt (Φ "I1") ((env "f" * t) ^ k * (env "d" + env "e" * t) ^ (kq + 1) * (env "a" + env "b" * Real.log (env "c" * t ^ i)) ^ (kp - 1)) t := by
@@ -2064,7 +2062,7 @@ theorem rubi03_01_04Rule018XPowerTimesLinearPowerTimesLinearInLogOfXPowerReducti
       (env "d" + env "e" * w) ≠ 0 ∧ (j < 0 → w ≠ 0) ∧ 0 < env "c" * w ^ j := by
     intro w h
     simp [rubi03_01_04Rule018XPowerTimesLinearPowerTimesLinearInLogOfXPowerReductionListCopyNondegenerate, Defined, eval, FieldInterpretation.real, hkm, hkq, hkn] at h
-    first | exact ⟨h.1.2 (by omega), h.2.1, h.2.2⟩ | exact ⟨h.1.2 (by omega), h.2⟩ | (trace_state; sorry)
+    first | exact ⟨h.1.2 (by omega), h.2.1, h.2.2⟩ | exact ⟨h.1.2 (by omega), h.2⟩
   have ht := hD t hF.self_of_nhds
   have hW' := hW
   simp only [ne_eq, mul_eq_zero, not_or] at hW'
@@ -2161,7 +2159,7 @@ theorem rubi03_01_04Rule018XPowerTimesLinearPowerTimesLinearInLogOfXPowerReducti
       (env "d" + env "e" * w) ≠ 0 ∧ (j < 0 → w ≠ 0) ∧ 0 < env "c" * w ^ j := by
     intro w h
     simp [rubi03_01_04Rule018XPowerTimesLinearPowerTimesLinearInLogOfXPowerReductionCopyFrom03_01_05Rule8Nondegenerate, Defined, eval, FieldInterpretation.real, hkm, hkq, hkn] at h
-    first | exact ⟨h.1.2 (by omega), h.2.1, h.2.2⟩ | exact ⟨h.1.2 (by omega), h.2⟩ | (trace_state; sorry)
+    first | exact ⟨h.1.2 (by omega), h.2.1, h.2.2⟩ | exact ⟨h.1.2 (by omega), h.2⟩
   have ht := hD t hF.self_of_nhds
   have hW' := hW
   simp only [ne_eq, mul_eq_zero, not_or] at hW'
@@ -2271,7 +2269,7 @@ theorem rubi03_01_04Rule019XPowerTimesQuadraticBinomialPowerTimesLinearInLogOfXP
       ¬env "f" = 0 ∧ ¬w = 0 ∧ (env "d" + env "e" * w ^ 2) ≠ 0 ∧ (j < 0 → ¬w = 0) ∧ 0 < env "c" * w ^ j := by
     intro w h
     simp [rubi03_01_04Rule019XPowerTimesQuadraticBinomialPowerTimesLinearInLogOfXPowerReductionNondegenerate, Defined, eval, FieldInterpretation.real, hkm, hkq, hkn, h2] at h
-    first | exact ⟨(h.1.1 hk).1, (h.1.1 hk).2, h.1.2 (by omega), h.2.1, h.2.2⟩ | (trace_state; sorry)
+    exact ⟨(h.1.1 hk).1, (h.1.1 hk).2, h.1.2 (by omega), h.2.1, h.2.2⟩
   have hW1' := hW1
   have hW2' := hW2
   simp only [ne_eq, mul_eq_zero, not_or] at hW1' hW2'
@@ -2281,7 +2279,7 @@ theorem rubi03_01_04Rule019XPowerTimesQuadraticBinomialPowerTimesLinearInLogOfXP
     filter_upwards [hF] with w hw
     obtain ⟨hf, hw0, h1, h3, h4⟩ := hD w hw
     simp [Defined, eval, FieldInterpretation.real, hkm, hkn, e2, h2]
-    first | exact ⟨⟨fun _ => ⟨hf, hw0⟩, fun _ => h1⟩, h3, h4⟩ | (trace_state; sorry)
+    exact ⟨⟨fun _ => ⟨hf, hw0⟩, fun _ => h1⟩, h3, h4⟩
   · filter_upwards [hF] with w hw
     obtain ⟨hf, hw0, h1, h3, h4⟩ := hD w hw
     simp [rubi03_01_04Rule019XPowerTimesQuadraticBinomialPowerTimesLinearInLogOfXPowerReductionNondegenerate, Defined, eval, FieldInterpretation.real, assignmentWithIntegralValues, e1, e2, hkn, h2, hm1]
@@ -2370,7 +2368,7 @@ theorem rubi03_01_04Rule019XPowerTimesQuadraticBinomialPowerTimesLinearInLogOfXP
       ¬env "f" = 0 ∧ ¬w = 0 ∧ (env "d" + env "e" * w ^ 2) ≠ 0 ∧ (j < 0 → ¬w = 0) ∧ 0 < env "c" * w ^ j := by
     intro w h
     simp [rubi03_01_04Rule019XPowerTimesQuadraticBinomialPowerTimesLinearInLogOfXPowerReductionCopyFrom03_01_05Nondegenerate, Defined, eval, FieldInterpretation.real, hkm, hkq, hkn, h2] at h
-    first | exact ⟨(h.1.1 hk).1, (h.1.1 hk).2, h.1.2 (by omega), h.2.1, h.2.2⟩ | (trace_state; sorry)
+    exact ⟨(h.1.1 hk).1, (h.1.1 hk).2, h.1.2 (by omega), h.2.1, h.2.2⟩
   have hW1' := hW1
   have hW2' := hW2
   simp only [ne_eq, mul_eq_zero, not_or] at hW1' hW2'
@@ -2380,7 +2378,7 @@ theorem rubi03_01_04Rule019XPowerTimesQuadraticBinomialPowerTimesLinearInLogOfXP
     filter_upwards [hF] with w hw
     obtain ⟨hf, hw0, h1, h3, h4⟩ := hD w hw
     simp [Defined, eval, FieldInterpretation.real, hkm, hkn, e2, h2]
-    first | exact ⟨⟨fun _ => ⟨hf, hw0⟩, fun _ => h1⟩, h3, h4⟩ | (trace_state; sorry)
+    exact ⟨⟨fun _ => ⟨hf, hw0⟩, fun _ => h1⟩, h3, h4⟩
   · filter_upwards [hF] with w hw
     obtain ⟨hf, hw0, h1, h3, h4⟩ := hD w hw
     simp [rubi03_01_04Rule019XPowerTimesQuadraticBinomialPowerTimesLinearInLogOfXPowerReductionCopyFrom03_01_05Nondegenerate, Defined, eval, FieldInterpretation.real, assignmentWithIntegralValues, e1, e2, hkn, h2, hm1]

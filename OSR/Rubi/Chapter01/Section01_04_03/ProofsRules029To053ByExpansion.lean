@@ -583,11 +583,11 @@ theorem rubi01_04_03Rule031SqrtOfProductOfXAndSumOfXAndSqrtQuadraticBinomialOver
     subst hi
     filter_upwards [hF] with w hw
     simp [rubi01_04_03Rule031SqrtOfProductOfXAndSumOfXAndSqrtQuadraticBinomialOverProductOfXAndSqrtQuadraticBinomialRewritingCopyFrom01_03_03, Defined, eval, FieldInterpretation.real, i0, i1, i2, i3, i4, im1, im2] at hw ⊢
-    first | (simp only [hd] at hw; tauto) | (trace_state; sorry)
+    first | (simp only [hd] at hw; tauto)
   · exact Eventually.of_forall fun w => by simp [rubi01_04_03Rule031SqrtOfProductOfXAndSumOfXAndSqrtQuadraticBinomialOverProductOfXAndSqrtQuadraticBinomialRewritingCopyFrom01_03_03, Defined, eval, assignmentWithIntegralValues]
   · simp only [rubi01_04_03Rule031SqrtOfProductOfXAndSumOfXAndSqrtQuadraticBinomialOverProductOfXAndSqrtQuadraticBinomialRewritingCopyFrom01_03_03, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     simp [rubi01_04_03Rule031SqrtOfProductOfXAndSumOfXAndSqrtQuadraticBinomialOverProductOfXAndSqrtQuadraticBinomialRewritingCopyFrom01_03_03, eval, assignmentWithIntegralValues, FieldInterpretation.real, i0, i1, i2, i3, i4, im1, im2] at hΦ ⊢
-    first | (simp only [hd]; exact hΦ) | (rw [hd]; exact hΦ) | (trace_state; sorry)
+    first | (simp only [hd]; exact hΦ) | (rw [hd]; exact hΦ)
 
 end
 

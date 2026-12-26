@@ -344,7 +344,7 @@ theorem rubi06_01_11Rule007BinomialPowerTimesSinhRewriting_holds_real_integer_ex
     simp only [Condition.Holds, Defined, eval, true_and] at h
     rw [hkn] at h
     simp [FieldInterpretation.real] at h
-    first | exact_mod_cast h | exact_mod_cast h.2 | exact_mod_cast h.2.2 | (trace_state; sorry)
+    first | exact_mod_cast h | exact_mod_cast h.2 | exact_mod_cast h.2.2
   have hnp : intValue? (env "n" * env "p") = some (kn * kp) := (intValue?_eq_some_iff _ _).2 (by rw [hkn, hkp]; push_cast; ring)
   have hpn : intValue? (env "p" * env "n") = some (kn * kp) := (intValue?_eq_some_iff _ _).2 (by rw [hkn, hkp]; push_cast; ring)
   have hmn : intValue? (-1 * env "n") = some (-kn) := (intValue?_eq_some_iff _ _).2 (by rw [hkn]; push_cast; ring)
@@ -354,9 +354,9 @@ theorem rubi06_01_11Rule007BinomialPowerTimesSinhRewriting_holds_real_integer_ex
     subst hi
     filter_upwards [hF] with w hw
     simp [rubi06_01_11Rule007BinomialPowerTimesSinhRewriting, Defined, eval, FieldInterpretation.real, hk_n, hk_p, hnp, hpn, hmn, hmn'] at hw ⊢
-    have hw0 : w ≠ 0 := by first | exact hw.1 hn0 | exact hw.2.1 hn0 | exact hw.1.1 hn0 | exact (hw.1.1 hn0).2 | exact hw.1.2 hn0 | exact (hw.1.2 hn0) | (trace_state; sorry)
+    have hw0 : w ≠ 0 := by first | exact hw.1 hn0 | exact hw.2.1 hn0 | exact hw.1.1 hn0 | exact (hw.1.1 hn0).2 | exact hw.1.2 hn0 | exact (hw.1.2 hn0)
     have hA := Section06_01_11.reversed_binomial_ne_zero (env "a") (env "b") w kn hw0
-    first | tauto | (trace_state; sorry)
+    tauto
   · exact Eventually.of_forall fun w => by simp [rubi06_01_11Rule007BinomialPowerTimesSinhRewriting, Defined, eval, assignmentWithIntegralValues]
   · simp only [rubi06_01_11Rule007BinomialPowerTimesSinhRewriting, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hfun : (fun w => eval FieldInterpretation.real (assignmentWithIntegralValues env (rubi06_01_11Rule007BinomialPowerTimesSinhRewriting.integrals.map (·.1)) Φ "x" w) rubi06_01_11Rule007BinomialPowerTimesSinhRewriting.result) = Φ "I1" := by
@@ -365,14 +365,13 @@ theorem rubi06_01_11Rule007BinomialPowerTimesSinhRewriting_holds_real_integer_ex
     refine hΦ.congr_deriv ?_
     have ht := hF.self_of_nhds
     simp [rubi06_01_11Rule007BinomialPowerTimesSinhRewriting, Defined, eval, FieldInterpretation.real, hk_n, hk_p, hnp, hpn, hmn, hmn'] at ht
-    have ht0 : t ≠ 0 := by first | exact ht.1 hn0 | exact ht.2.1 hn0 | exact ht.1.1 hn0 | exact (ht.1.1 hn0).2 | exact ht.1.2 hn0 | (trace_state; sorry)
+    have ht0 : t ≠ 0 := by first | exact ht.1 hn0 | exact ht.2.1 hn0 | exact ht.1.1 hn0 | exact (ht.1.1 hn0).2 | exact ht.1.2 hn0
     simp [rubi06_01_11Rule007BinomialPowerTimesSinhRewriting, eval, FieldInterpretation.real, hk_n, hk_p, hnp, hpn, hmn, hmn']
     first
       | (left; rw [Section06_01_11.binomial_zpow_eq_mul_reversed_binomial_zpow _ _ _ _ _ ht0])
       | (rw [Section06_01_11.binomial_zpow_eq_mul_reversed_binomial_zpow _ _ _ _ _ ht0])
       | (left; rw [Section06_01_11.binomial_zpow_eq_mul_reversed_binomial_zpow _ _ _ _ _ ht0]; simp [zpow_neg])
       | (rw [Section06_01_11.binomial_zpow_eq_mul_reversed_binomial_zpow _ _ _ _ _ ht0]; simp [zpow_neg])
-      | (trace_state; sorry)
 
 theorem rubi06_01_11Rule007BinomialPowerTimesSinhRewriting_holds_complex_integer_exponents : rubi06_01_11Rule007BinomialPowerTimesSinhRewriting.Holds .complex := by
   show ReductionHolds FieldInterpretation.complex "x" rubi06_01_11Rule007BinomialPowerTimesSinhRewriting.conditions rubi06_01_11Rule007BinomialPowerTimesSinhRewriting.body rubi06_01_11Rule007BinomialPowerTimesSinhRewriting.result rubi06_01_11Rule007BinomialPowerTimesSinhRewriting.integrals
@@ -388,7 +387,7 @@ theorem rubi06_01_11Rule007BinomialPowerTimesSinhRewriting_holds_complex_integer
     simp only [Condition.Holds, Defined, eval, true_and] at h
     rw [hkn] at h
     simp [FieldInterpretation.complex] at h
-    first | exact_mod_cast h | exact_mod_cast h.2 | exact_mod_cast h.2.2 | (trace_state; sorry)
+    first | exact_mod_cast h | exact_mod_cast h.2 | exact_mod_cast h.2.2
   have hnp : intValue? (env "n" * env "p") = some (kn * kp) := (intValue?_eq_some_iff _ _).2 (by rw [hkn, hkp]; push_cast; ring)
   have hpn : intValue? (env "p" * env "n") = some (kn * kp) := (intValue?_eq_some_iff _ _).2 (by rw [hkn, hkp]; push_cast; ring)
   have hmn : intValue? (-1 * env "n") = some (-kn) := (intValue?_eq_some_iff _ _).2 (by rw [hkn]; push_cast; ring)
@@ -398,9 +397,9 @@ theorem rubi06_01_11Rule007BinomialPowerTimesSinhRewriting_holds_complex_integer
     subst hi
     filter_upwards [hF] with w hw
     simp [rubi06_01_11Rule007BinomialPowerTimesSinhRewriting, Defined, eval, FieldInterpretation.complex, hk_n, hk_p, hnp, hpn, hmn, hmn'] at hw ⊢
-    have hw0 : w ≠ 0 := by first | exact hw.1 hn0 | exact hw.2.1 hn0 | exact hw.1.1 hn0 | exact (hw.1.1 hn0).2 | exact hw.1.2 hn0 | exact (hw.1.2 hn0) | (trace_state; sorry)
+    have hw0 : w ≠ 0 := by first | exact hw.1 hn0 | exact hw.2.1 hn0 | exact hw.1.1 hn0 | exact (hw.1.1 hn0).2 | exact hw.1.2 hn0 | exact (hw.1.2 hn0)
     have hA := Section06_01_11.reversed_binomial_ne_zero (env "a") (env "b") w kn hw0
-    first | tauto | (trace_state; sorry)
+    tauto
   · exact Eventually.of_forall fun w => by simp [rubi06_01_11Rule007BinomialPowerTimesSinhRewriting, Defined, eval, assignmentWithIntegralValues]
   · simp only [rubi06_01_11Rule007BinomialPowerTimesSinhRewriting, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hfun : (fun w => eval FieldInterpretation.complex (assignmentWithIntegralValues env (rubi06_01_11Rule007BinomialPowerTimesSinhRewriting.integrals.map (·.1)) Φ "x" w) rubi06_01_11Rule007BinomialPowerTimesSinhRewriting.result) = Φ "I1" := by
@@ -409,14 +408,13 @@ theorem rubi06_01_11Rule007BinomialPowerTimesSinhRewriting_holds_complex_integer
     refine hΦ.congr_deriv ?_
     have ht := hF.self_of_nhds
     simp [rubi06_01_11Rule007BinomialPowerTimesSinhRewriting, Defined, eval, FieldInterpretation.complex, hk_n, hk_p, hnp, hpn, hmn, hmn'] at ht
-    have ht0 : t ≠ 0 := by first | exact ht.1 hn0 | exact ht.2.1 hn0 | exact ht.1.1 hn0 | exact (ht.1.1 hn0).2 | exact ht.1.2 hn0 | (trace_state; sorry)
+    have ht0 : t ≠ 0 := by first | exact ht.1 hn0 | exact ht.2.1 hn0 | exact ht.1.1 hn0 | exact (ht.1.1 hn0).2 | exact ht.1.2 hn0
     simp [rubi06_01_11Rule007BinomialPowerTimesSinhRewriting, eval, FieldInterpretation.complex, hk_n, hk_p, hnp, hpn, hmn, hmn']
     first
       | (left; rw [Section06_01_11.binomial_zpow_eq_mul_reversed_binomial_zpow _ _ _ _ _ ht0])
       | (rw [Section06_01_11.binomial_zpow_eq_mul_reversed_binomial_zpow _ _ _ _ _ ht0])
       | (left; rw [Section06_01_11.binomial_zpow_eq_mul_reversed_binomial_zpow _ _ _ _ _ ht0]; simp [zpow_neg])
       | (rw [Section06_01_11.binomial_zpow_eq_mul_reversed_binomial_zpow _ _ _ _ _ ht0]; simp [zpow_neg])
-      | (trace_state; sorry)
 
 theorem rubi06_01_11Rule008BinomialPowerTimesCoshRewriting_holds_real_integer_exponents : rubi06_01_11Rule008BinomialPowerTimesCoshRewriting.Holds .real := by
   show ReductionHolds FieldInterpretation.real "x" rubi06_01_11Rule008BinomialPowerTimesCoshRewriting.conditions rubi06_01_11Rule008BinomialPowerTimesCoshRewriting.body rubi06_01_11Rule008BinomialPowerTimesCoshRewriting.result rubi06_01_11Rule008BinomialPowerTimesCoshRewriting.integrals
@@ -432,7 +430,7 @@ theorem rubi06_01_11Rule008BinomialPowerTimesCoshRewriting_holds_real_integer_ex
     simp only [Condition.Holds, Defined, eval, true_and] at h
     rw [hkn] at h
     simp [FieldInterpretation.real] at h
-    first | exact_mod_cast h | exact_mod_cast h.2 | exact_mod_cast h.2.2 | (trace_state; sorry)
+    first | exact_mod_cast h | exact_mod_cast h.2 | exact_mod_cast h.2.2
   have hnp : intValue? (env "n" * env "p") = some (kn * kp) := (intValue?_eq_some_iff _ _).2 (by rw [hkn, hkp]; push_cast; ring)
   have hpn : intValue? (env "p" * env "n") = some (kn * kp) := (intValue?_eq_some_iff _ _).2 (by rw [hkn, hkp]; push_cast; ring)
   have hmn : intValue? (-1 * env "n") = some (-kn) := (intValue?_eq_some_iff _ _).2 (by rw [hkn]; push_cast; ring)
@@ -442,9 +440,9 @@ theorem rubi06_01_11Rule008BinomialPowerTimesCoshRewriting_holds_real_integer_ex
     subst hi
     filter_upwards [hF] with w hw
     simp [rubi06_01_11Rule008BinomialPowerTimesCoshRewriting, Defined, eval, FieldInterpretation.real, hk_n, hk_p, hnp, hpn, hmn, hmn'] at hw ⊢
-    have hw0 : w ≠ 0 := by first | exact hw.1 hn0 | exact hw.2.1 hn0 | exact hw.1.1 hn0 | exact (hw.1.1 hn0).2 | exact hw.1.2 hn0 | exact (hw.1.2 hn0) | (trace_state; sorry)
+    have hw0 : w ≠ 0 := by first | exact hw.1 hn0 | exact hw.2.1 hn0 | exact hw.1.1 hn0 | exact (hw.1.1 hn0).2 | exact hw.1.2 hn0 | exact (hw.1.2 hn0)
     have hA := Section06_01_11.reversed_binomial_ne_zero (env "a") (env "b") w kn hw0
-    first | tauto | (trace_state; sorry)
+    tauto
   · exact Eventually.of_forall fun w => by simp [rubi06_01_11Rule008BinomialPowerTimesCoshRewriting, Defined, eval, assignmentWithIntegralValues]
   · simp only [rubi06_01_11Rule008BinomialPowerTimesCoshRewriting, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hfun : (fun w => eval FieldInterpretation.real (assignmentWithIntegralValues env (rubi06_01_11Rule008BinomialPowerTimesCoshRewriting.integrals.map (·.1)) Φ "x" w) rubi06_01_11Rule008BinomialPowerTimesCoshRewriting.result) = Φ "I1" := by
@@ -453,14 +451,13 @@ theorem rubi06_01_11Rule008BinomialPowerTimesCoshRewriting_holds_real_integer_ex
     refine hΦ.congr_deriv ?_
     have ht := hF.self_of_nhds
     simp [rubi06_01_11Rule008BinomialPowerTimesCoshRewriting, Defined, eval, FieldInterpretation.real, hk_n, hk_p, hnp, hpn, hmn, hmn'] at ht
-    have ht0 : t ≠ 0 := by first | exact ht.1 hn0 | exact ht.2.1 hn0 | exact ht.1.1 hn0 | exact (ht.1.1 hn0).2 | exact ht.1.2 hn0 | (trace_state; sorry)
+    have ht0 : t ≠ 0 := by first | exact ht.1 hn0 | exact ht.2.1 hn0 | exact ht.1.1 hn0 | exact (ht.1.1 hn0).2 | exact ht.1.2 hn0
     simp [rubi06_01_11Rule008BinomialPowerTimesCoshRewriting, eval, FieldInterpretation.real, hk_n, hk_p, hnp, hpn, hmn, hmn']
     first
       | (left; rw [Section06_01_11.binomial_zpow_eq_mul_reversed_binomial_zpow _ _ _ _ _ ht0])
       | (rw [Section06_01_11.binomial_zpow_eq_mul_reversed_binomial_zpow _ _ _ _ _ ht0])
       | (left; rw [Section06_01_11.binomial_zpow_eq_mul_reversed_binomial_zpow _ _ _ _ _ ht0]; simp [zpow_neg])
       | (rw [Section06_01_11.binomial_zpow_eq_mul_reversed_binomial_zpow _ _ _ _ _ ht0]; simp [zpow_neg])
-      | (trace_state; sorry)
 
 theorem rubi06_01_11Rule008BinomialPowerTimesCoshRewriting_holds_complex_integer_exponents : rubi06_01_11Rule008BinomialPowerTimesCoshRewriting.Holds .complex := by
   show ReductionHolds FieldInterpretation.complex "x" rubi06_01_11Rule008BinomialPowerTimesCoshRewriting.conditions rubi06_01_11Rule008BinomialPowerTimesCoshRewriting.body rubi06_01_11Rule008BinomialPowerTimesCoshRewriting.result rubi06_01_11Rule008BinomialPowerTimesCoshRewriting.integrals
@@ -476,7 +473,7 @@ theorem rubi06_01_11Rule008BinomialPowerTimesCoshRewriting_holds_complex_integer
     simp only [Condition.Holds, Defined, eval, true_and] at h
     rw [hkn] at h
     simp [FieldInterpretation.complex] at h
-    first | exact_mod_cast h | exact_mod_cast h.2 | exact_mod_cast h.2.2 | (trace_state; sorry)
+    first | exact_mod_cast h | exact_mod_cast h.2 | exact_mod_cast h.2.2
   have hnp : intValue? (env "n" * env "p") = some (kn * kp) := (intValue?_eq_some_iff _ _).2 (by rw [hkn, hkp]; push_cast; ring)
   have hpn : intValue? (env "p" * env "n") = some (kn * kp) := (intValue?_eq_some_iff _ _).2 (by rw [hkn, hkp]; push_cast; ring)
   have hmn : intValue? (-1 * env "n") = some (-kn) := (intValue?_eq_some_iff _ _).2 (by rw [hkn]; push_cast; ring)
@@ -486,9 +483,9 @@ theorem rubi06_01_11Rule008BinomialPowerTimesCoshRewriting_holds_complex_integer
     subst hi
     filter_upwards [hF] with w hw
     simp [rubi06_01_11Rule008BinomialPowerTimesCoshRewriting, Defined, eval, FieldInterpretation.complex, hk_n, hk_p, hnp, hpn, hmn, hmn'] at hw ⊢
-    have hw0 : w ≠ 0 := by first | exact hw.1 hn0 | exact hw.2.1 hn0 | exact hw.1.1 hn0 | exact (hw.1.1 hn0).2 | exact hw.1.2 hn0 | exact (hw.1.2 hn0) | (trace_state; sorry)
+    have hw0 : w ≠ 0 := by first | exact hw.1 hn0 | exact hw.2.1 hn0 | exact hw.1.1 hn0 | exact (hw.1.1 hn0).2 | exact hw.1.2 hn0 | exact (hw.1.2 hn0)
     have hA := Section06_01_11.reversed_binomial_ne_zero (env "a") (env "b") w kn hw0
-    first | tauto | (trace_state; sorry)
+    tauto
   · exact Eventually.of_forall fun w => by simp [rubi06_01_11Rule008BinomialPowerTimesCoshRewriting, Defined, eval, assignmentWithIntegralValues]
   · simp only [rubi06_01_11Rule008BinomialPowerTimesCoshRewriting, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hfun : (fun w => eval FieldInterpretation.complex (assignmentWithIntegralValues env (rubi06_01_11Rule008BinomialPowerTimesCoshRewriting.integrals.map (·.1)) Φ "x" w) rubi06_01_11Rule008BinomialPowerTimesCoshRewriting.result) = Φ "I1" := by
@@ -497,14 +494,13 @@ theorem rubi06_01_11Rule008BinomialPowerTimesCoshRewriting_holds_complex_integer
     refine hΦ.congr_deriv ?_
     have ht := hF.self_of_nhds
     simp [rubi06_01_11Rule008BinomialPowerTimesCoshRewriting, Defined, eval, FieldInterpretation.complex, hk_n, hk_p, hnp, hpn, hmn, hmn'] at ht
-    have ht0 : t ≠ 0 := by first | exact ht.1 hn0 | exact ht.2.1 hn0 | exact ht.1.1 hn0 | exact (ht.1.1 hn0).2 | exact ht.1.2 hn0 | (trace_state; sorry)
+    have ht0 : t ≠ 0 := by first | exact ht.1 hn0 | exact ht.2.1 hn0 | exact ht.1.1 hn0 | exact (ht.1.1 hn0).2 | exact ht.1.2 hn0
     simp [rubi06_01_11Rule008BinomialPowerTimesCoshRewriting, eval, FieldInterpretation.complex, hk_n, hk_p, hnp, hpn, hmn, hmn']
     first
       | (left; rw [Section06_01_11.binomial_zpow_eq_mul_reversed_binomial_zpow _ _ _ _ _ ht0])
       | (rw [Section06_01_11.binomial_zpow_eq_mul_reversed_binomial_zpow _ _ _ _ _ ht0])
       | (left; rw [Section06_01_11.binomial_zpow_eq_mul_reversed_binomial_zpow _ _ _ _ _ ht0]; simp [zpow_neg])
       | (rw [Section06_01_11.binomial_zpow_eq_mul_reversed_binomial_zpow _ _ _ _ _ ht0]; simp [zpow_neg])
-      | (trace_state; sorry)
 
 theorem rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting_holds_real_integer_exponents : rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting.Holds .real := by
   show ReductionHolds FieldInterpretation.real "x" rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting.conditions rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting.body rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting.result rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting.integrals
@@ -522,7 +518,7 @@ theorem rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting_holds_real
     simp only [Condition.Holds, Defined, eval, true_and] at h
     rw [hkn] at h
     simp [FieldInterpretation.real] at h
-    first | exact_mod_cast h | exact_mod_cast h.2 | exact_mod_cast h.2.2 | (trace_state; sorry)
+    first | exact_mod_cast h | exact_mod_cast h.2 | exact_mod_cast h.2.2
   have hnp : intValue? (env "n" * env "p") = some (kn * kp) := (intValue?_eq_some_iff _ _).2 (by rw [hkn, hkp]; push_cast; ring)
   have hpn : intValue? (env "p" * env "n") = some (kn * kp) := (intValue?_eq_some_iff _ _).2 (by rw [hkn, hkp]; push_cast; ring)
   have hmn : intValue? (-1 * env "n") = some (-kn) := (intValue?_eq_some_iff _ _).2 (by rw [hkn]; push_cast; ring)
@@ -534,9 +530,9 @@ theorem rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting_holds_real
     subst hi
     filter_upwards [hF] with w hw
     simp [rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting, Defined, eval, FieldInterpretation.real, hk_n, hk_p, hnp, hpn, hmn, hmn', hk_m, hmnp] at hw ⊢
-    have hw0 : w ≠ 0 := by first | exact hw.1 hn0 | exact hw.2.1 hn0 | exact hw.1.1 hn0 | exact (hw.1.1 hn0).2 | exact hw.1.2 hn0 | exact (hw.1.2 hn0) | (trace_state; sorry)
+    have hw0 : w ≠ 0 := by first | exact hw.1 hn0 | exact hw.2.1 hn0 | exact hw.1.1 hn0 | exact (hw.1.1 hn0).2 | exact hw.1.2 hn0 | exact (hw.1.2 hn0)
     have hA := Section06_01_11.reversed_binomial_ne_zero (env "a") (env "b") w kn hw0
-    first | tauto | (trace_state; sorry)
+    tauto
   · exact Eventually.of_forall fun w => by simp [rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting, Defined, eval, assignmentWithIntegralValues]
   · simp only [rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hfun : (fun w => eval FieldInterpretation.real (assignmentWithIntegralValues env (rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting.integrals.map (·.1)) Φ "x" w) rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting.result) = Φ "I1" := by
@@ -545,14 +541,13 @@ theorem rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting_holds_real
     refine hΦ.congr_deriv ?_
     have ht := hF.self_of_nhds
     simp [rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting, Defined, eval, FieldInterpretation.real, hk_n, hk_p, hnp, hpn, hmn, hmn', hk_m, hmnp] at ht
-    have ht0 : t ≠ 0 := by first | exact ht.1 hn0 | exact ht.2.1 hn0 | exact ht.1.1 hn0 | exact (ht.1.1 hn0).2 | exact ht.1.2 hn0 | (trace_state; sorry)
+    have ht0 : t ≠ 0 := by first | exact ht.1 hn0 | exact ht.2.1 hn0 | exact ht.1.1 hn0 | exact (ht.1.1 hn0).2 | exact ht.1.2 hn0
     simp [rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting, eval, FieldInterpretation.real, hk_n, hk_p, hnp, hpn, hmn, hmn', hk_m, hmnp]
     first
       | (left; rw [Section06_01_11.binomial_zpow_eq_mul_reversed_binomial_zpow _ _ _ _ _ ht0, zpow_add₀ ht0]; ring)
       | (rw [Section06_01_11.binomial_zpow_eq_mul_reversed_binomial_zpow _ _ _ _ _ ht0, zpow_add₀ ht0]; ring)
       | (left; rw [Section06_01_11.binomial_zpow_eq_mul_reversed_binomial_zpow _ _ _ _ _ ht0, zpow_add₀ ht0]; simp [zpow_neg]; ring)
       | (rw [Section06_01_11.binomial_zpow_eq_mul_reversed_binomial_zpow _ _ _ _ _ ht0, zpow_add₀ ht0]; simp [zpow_neg]; ring)
-      | (trace_state; sorry)
 
 theorem rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting_holds_complex_integer_exponents : rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting.Holds .complex := by
   show ReductionHolds FieldInterpretation.complex "x" rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting.conditions rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting.body rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting.result rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting.integrals
@@ -570,7 +565,7 @@ theorem rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting_holds_comp
     simp only [Condition.Holds, Defined, eval, true_and] at h
     rw [hkn] at h
     simp [FieldInterpretation.complex] at h
-    first | exact_mod_cast h | exact_mod_cast h.2 | exact_mod_cast h.2.2 | (trace_state; sorry)
+    first | exact_mod_cast h | exact_mod_cast h.2 | exact_mod_cast h.2.2
   have hnp : intValue? (env "n" * env "p") = some (kn * kp) := (intValue?_eq_some_iff _ _).2 (by rw [hkn, hkp]; push_cast; ring)
   have hpn : intValue? (env "p" * env "n") = some (kn * kp) := (intValue?_eq_some_iff _ _).2 (by rw [hkn, hkp]; push_cast; ring)
   have hmn : intValue? (-1 * env "n") = some (-kn) := (intValue?_eq_some_iff _ _).2 (by rw [hkn]; push_cast; ring)
@@ -582,9 +577,9 @@ theorem rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting_holds_comp
     subst hi
     filter_upwards [hF] with w hw
     simp [rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting, Defined, eval, FieldInterpretation.complex, hk_n, hk_p, hnp, hpn, hmn, hmn', hk_m, hmnp] at hw ⊢
-    have hw0 : w ≠ 0 := by first | exact hw.1 hn0 | exact hw.2.1 hn0 | exact hw.1.1 hn0 | exact (hw.1.1 hn0).2 | exact hw.1.2 hn0 | exact (hw.1.2 hn0) | (trace_state; sorry)
+    have hw0 : w ≠ 0 := by first | exact hw.1 hn0 | exact hw.2.1 hn0 | exact hw.1.1 hn0 | exact (hw.1.1 hn0).2 | exact hw.1.2 hn0 | exact (hw.1.2 hn0)
     have hA := Section06_01_11.reversed_binomial_ne_zero (env "a") (env "b") w kn hw0
-    first | tauto | (trace_state; sorry)
+    tauto
   · exact Eventually.of_forall fun w => by simp [rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting, Defined, eval, assignmentWithIntegralValues]
   · simp only [rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hfun : (fun w => eval FieldInterpretation.complex (assignmentWithIntegralValues env (rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting.integrals.map (·.1)) Φ "x" w) rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting.result) = Φ "I1" := by
@@ -593,14 +588,13 @@ theorem rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting_holds_comp
     refine hΦ.congr_deriv ?_
     have ht := hF.self_of_nhds
     simp [rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting, Defined, eval, FieldInterpretation.complex, hk_n, hk_p, hnp, hpn, hmn, hmn', hk_m, hmnp] at ht
-    have ht0 : t ≠ 0 := by first | exact ht.1 hn0 | exact ht.2.1 hn0 | exact ht.1.1 hn0 | exact (ht.1.1 hn0).2 | exact ht.1.2 hn0 | (trace_state; sorry)
+    have ht0 : t ≠ 0 := by first | exact ht.1 hn0 | exact ht.2.1 hn0 | exact ht.1.1 hn0 | exact (ht.1.1 hn0).2 | exact ht.1.2 hn0
     simp [rubi06_01_11Rule019XPowerTimesBinomialPowerTimesSinhRewriting, eval, FieldInterpretation.complex, hk_n, hk_p, hnp, hpn, hmn, hmn', hk_m, hmnp]
     first
       | (left; rw [Section06_01_11.binomial_zpow_eq_mul_reversed_binomial_zpow _ _ _ _ _ ht0, zpow_add₀ ht0]; ring)
       | (rw [Section06_01_11.binomial_zpow_eq_mul_reversed_binomial_zpow _ _ _ _ _ ht0, zpow_add₀ ht0]; ring)
       | (left; rw [Section06_01_11.binomial_zpow_eq_mul_reversed_binomial_zpow _ _ _ _ _ ht0, zpow_add₀ ht0]; simp [zpow_neg]; ring)
       | (rw [Section06_01_11.binomial_zpow_eq_mul_reversed_binomial_zpow _ _ _ _ _ ht0, zpow_add₀ ht0]; simp [zpow_neg]; ring)
-      | (trace_state; sorry)
 
 theorem rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting_holds_real_integer_exponents : rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting.Holds .real := by
   show ReductionHolds FieldInterpretation.real "x" rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting.conditions rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting.body rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting.result rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting.integrals
@@ -618,7 +612,7 @@ theorem rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting_holds_real
     simp only [Condition.Holds, Defined, eval, true_and] at h
     rw [hkn] at h
     simp [FieldInterpretation.real] at h
-    first | exact_mod_cast h | exact_mod_cast h.2 | exact_mod_cast h.2.2 | (trace_state; sorry)
+    first | exact_mod_cast h | exact_mod_cast h.2 | exact_mod_cast h.2.2
   have hnp : intValue? (env "n" * env "p") = some (kn * kp) := (intValue?_eq_some_iff _ _).2 (by rw [hkn, hkp]; push_cast; ring)
   have hpn : intValue? (env "p" * env "n") = some (kn * kp) := (intValue?_eq_some_iff _ _).2 (by rw [hkn, hkp]; push_cast; ring)
   have hmn : intValue? (-1 * env "n") = some (-kn) := (intValue?_eq_some_iff _ _).2 (by rw [hkn]; push_cast; ring)
@@ -630,9 +624,9 @@ theorem rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting_holds_real
     subst hi
     filter_upwards [hF] with w hw
     simp [rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting, Defined, eval, FieldInterpretation.real, hk_n, hk_p, hnp, hpn, hmn, hmn', hk_m, hmnp] at hw ⊢
-    have hw0 : w ≠ 0 := by first | exact hw.1 hn0 | exact hw.2.1 hn0 | exact hw.1.1 hn0 | exact (hw.1.1 hn0).2 | exact hw.1.2 hn0 | exact (hw.1.2 hn0) | (trace_state; sorry)
+    have hw0 : w ≠ 0 := by first | exact hw.1 hn0 | exact hw.2.1 hn0 | exact hw.1.1 hn0 | exact (hw.1.1 hn0).2 | exact hw.1.2 hn0 | exact (hw.1.2 hn0)
     have hA := Section06_01_11.reversed_binomial_ne_zero (env "a") (env "b") w kn hw0
-    first | tauto | (trace_state; sorry)
+    tauto
   · exact Eventually.of_forall fun w => by simp [rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting, Defined, eval, assignmentWithIntegralValues]
   · simp only [rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hfun : (fun w => eval FieldInterpretation.real (assignmentWithIntegralValues env (rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting.integrals.map (·.1)) Φ "x" w) rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting.result) = Φ "I1" := by
@@ -641,14 +635,13 @@ theorem rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting_holds_real
     refine hΦ.congr_deriv ?_
     have ht := hF.self_of_nhds
     simp [rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting, Defined, eval, FieldInterpretation.real, hk_n, hk_p, hnp, hpn, hmn, hmn', hk_m, hmnp] at ht
-    have ht0 : t ≠ 0 := by first | exact ht.1 hn0 | exact ht.2.1 hn0 | exact ht.1.1 hn0 | exact (ht.1.1 hn0).2 | exact ht.1.2 hn0 | (trace_state; sorry)
+    have ht0 : t ≠ 0 := by first | exact ht.1 hn0 | exact ht.2.1 hn0 | exact ht.1.1 hn0 | exact (ht.1.1 hn0).2 | exact ht.1.2 hn0
     simp [rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting, eval, FieldInterpretation.real, hk_n, hk_p, hnp, hpn, hmn, hmn', hk_m, hmnp]
     first
       | (left; rw [Section06_01_11.binomial_zpow_eq_mul_reversed_binomial_zpow _ _ _ _ _ ht0, zpow_add₀ ht0]; ring)
       | (rw [Section06_01_11.binomial_zpow_eq_mul_reversed_binomial_zpow _ _ _ _ _ ht0, zpow_add₀ ht0]; ring)
       | (left; rw [Section06_01_11.binomial_zpow_eq_mul_reversed_binomial_zpow _ _ _ _ _ ht0, zpow_add₀ ht0]; simp [zpow_neg]; ring)
       | (rw [Section06_01_11.binomial_zpow_eq_mul_reversed_binomial_zpow _ _ _ _ _ ht0, zpow_add₀ ht0]; simp [zpow_neg]; ring)
-      | (trace_state; sorry)
 
 theorem rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting_holds_complex_integer_exponents : rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting.Holds .complex := by
   show ReductionHolds FieldInterpretation.complex "x" rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting.conditions rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting.body rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting.result rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting.integrals
@@ -666,7 +659,7 @@ theorem rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting_holds_comp
     simp only [Condition.Holds, Defined, eval, true_and] at h
     rw [hkn] at h
     simp [FieldInterpretation.complex] at h
-    first | exact_mod_cast h | exact_mod_cast h.2 | exact_mod_cast h.2.2 | (trace_state; sorry)
+    first | exact_mod_cast h | exact_mod_cast h.2 | exact_mod_cast h.2.2
   have hnp : intValue? (env "n" * env "p") = some (kn * kp) := (intValue?_eq_some_iff _ _).2 (by rw [hkn, hkp]; push_cast; ring)
   have hpn : intValue? (env "p" * env "n") = some (kn * kp) := (intValue?_eq_some_iff _ _).2 (by rw [hkn, hkp]; push_cast; ring)
   have hmn : intValue? (-1 * env "n") = some (-kn) := (intValue?_eq_some_iff _ _).2 (by rw [hkn]; push_cast; ring)
@@ -678,9 +671,9 @@ theorem rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting_holds_comp
     subst hi
     filter_upwards [hF] with w hw
     simp [rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting, Defined, eval, FieldInterpretation.complex, hk_n, hk_p, hnp, hpn, hmn, hmn', hk_m, hmnp] at hw ⊢
-    have hw0 : w ≠ 0 := by first | exact hw.1 hn0 | exact hw.2.1 hn0 | exact hw.1.1 hn0 | exact (hw.1.1 hn0).2 | exact hw.1.2 hn0 | exact (hw.1.2 hn0) | (trace_state; sorry)
+    have hw0 : w ≠ 0 := by first | exact hw.1 hn0 | exact hw.2.1 hn0 | exact hw.1.1 hn0 | exact (hw.1.1 hn0).2 | exact hw.1.2 hn0 | exact (hw.1.2 hn0)
     have hA := Section06_01_11.reversed_binomial_ne_zero (env "a") (env "b") w kn hw0
-    first | tauto | (trace_state; sorry)
+    tauto
   · exact Eventually.of_forall fun w => by simp [rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting, Defined, eval, assignmentWithIntegralValues]
   · simp only [rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hfun : (fun w => eval FieldInterpretation.complex (assignmentWithIntegralValues env (rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting.integrals.map (·.1)) Φ "x" w) rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting.result) = Φ "I1" := by
@@ -689,14 +682,13 @@ theorem rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting_holds_comp
     refine hΦ.congr_deriv ?_
     have ht := hF.self_of_nhds
     simp [rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting, Defined, eval, FieldInterpretation.complex, hk_n, hk_p, hnp, hpn, hmn, hmn', hk_m, hmnp] at ht
-    have ht0 : t ≠ 0 := by first | exact ht.1 hn0 | exact ht.2.1 hn0 | exact ht.1.1 hn0 | exact (ht.1.1 hn0).2 | exact ht.1.2 hn0 | (trace_state; sorry)
+    have ht0 : t ≠ 0 := by first | exact ht.1 hn0 | exact ht.2.1 hn0 | exact ht.1.1 hn0 | exact (ht.1.1 hn0).2 | exact ht.1.2 hn0
     simp [rubi06_01_11Rule020XPowerTimesBinomialPowerTimesCoshRewriting, eval, FieldInterpretation.complex, hk_n, hk_p, hnp, hpn, hmn, hmn', hk_m, hmnp]
     first
       | (left; rw [Section06_01_11.binomial_zpow_eq_mul_reversed_binomial_zpow _ _ _ _ _ ht0, zpow_add₀ ht0]; ring)
       | (rw [Section06_01_11.binomial_zpow_eq_mul_reversed_binomial_zpow _ _ _ _ _ ht0, zpow_add₀ ht0]; ring)
       | (left; rw [Section06_01_11.binomial_zpow_eq_mul_reversed_binomial_zpow _ _ _ _ _ ht0, zpow_add₀ ht0]; simp [zpow_neg]; ring)
       | (rw [Section06_01_11.binomial_zpow_eq_mul_reversed_binomial_zpow _ _ _ _ _ ht0, zpow_add₀ ht0]; simp [zpow_neg]; ring)
-      | (trace_state; sorry)
 
 end
 

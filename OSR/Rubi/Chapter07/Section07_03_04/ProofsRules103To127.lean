@@ -194,7 +194,7 @@ theorem rubi07_03_04Rule119XPowerTimesQuadraticBinomialPowerTimesLinearInArctanh
   · simp only [rubi07_03_04Rule119XPowerTimesQuadraticBinomialPowerTimesLinearInArctanhExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with rfl | rfl <;> filter_upwards [hF] with w hw <;>
       simp [rubi07_03_04Rule119XPowerTimesQuadraticBinomialPowerTimesLinearInArctanhExpansion, Defined, eval, FieldInterpretation.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_m, hk_q] at hw ⊢ <;>
-      repeat' (first | assumption | linarith | (constructor; done) | constructor | tauto | (trace_state; sorry))
+      repeat' (first | assumption | linarith | (constructor; done) | constructor | tauto)
   · exact Eventually.of_forall fun w => by simp [rubi07_03_04Rule119XPowerTimesQuadraticBinomialPowerTimesLinearInArctanhExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_m, hk_q]
   · simp only [rubi07_03_04Rule119XPowerTimesQuadraticBinomialPowerTimesLinearInArctanhExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨h1, h2⟩ := hΦ
@@ -206,7 +206,7 @@ theorem rubi07_03_04Rule119XPowerTimesQuadraticBinomialPowerTimesLinearInArctanh
     rw [hfun]
     refine ((h1.const_mul _).add (h2.const_mul _)).congr_deriv ?_
     simp [rubi07_03_04Rule119XPowerTimesQuadraticBinomialPowerTimesLinearInArctanhExpansion, eval, FieldInterpretation.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_m, hk_q]
-    first | ring1 | ring_nf | (trace_state; sorry)
+    first | ring1 | ring_nf
 
 theorem rubi07_03_04Rule119XPowerTimesQuadraticBinomialPowerTimesLinearInArctanhExpansionCopyFrom07_03_01_holds_real_integer_exponents : rubi07_03_04Rule119XPowerTimesQuadraticBinomialPowerTimesLinearInArctanhExpansionCopyFrom07_03_01.Holds .real := by
   show ReductionHolds FieldInterpretation.real "x" rubi07_03_04Rule119XPowerTimesQuadraticBinomialPowerTimesLinearInArctanhExpansionCopyFrom07_03_01.conditions rubi07_03_04Rule119XPowerTimesQuadraticBinomialPowerTimesLinearInArctanhExpansionCopyFrom07_03_01.body rubi07_03_04Rule119XPowerTimesQuadraticBinomialPowerTimesLinearInArctanhExpansionCopyFrom07_03_01.result rubi07_03_04Rule119XPowerTimesQuadraticBinomialPowerTimesLinearInArctanhExpansionCopyFrom07_03_01.integrals
@@ -219,7 +219,7 @@ theorem rubi07_03_04Rule119XPowerTimesQuadraticBinomialPowerTimesLinearInArctanh
   · simp only [rubi07_03_04Rule119XPowerTimesQuadraticBinomialPowerTimesLinearInArctanhExpansionCopyFrom07_03_01, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with rfl | rfl <;> filter_upwards [hF] with w hw <;>
       simp [rubi07_03_04Rule119XPowerTimesQuadraticBinomialPowerTimesLinearInArctanhExpansionCopyFrom07_03_01, Defined, eval, FieldInterpretation.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_m, hk_q] at hw ⊢ <;>
-      repeat' (first | assumption | linarith | (constructor; done) | constructor | tauto | (trace_state; sorry))
+      repeat' (first | assumption | linarith | (constructor; done) | constructor | tauto)
   · exact Eventually.of_forall fun w => by simp [rubi07_03_04Rule119XPowerTimesQuadraticBinomialPowerTimesLinearInArctanhExpansionCopyFrom07_03_01, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_m, hk_q]
   · simp only [rubi07_03_04Rule119XPowerTimesQuadraticBinomialPowerTimesLinearInArctanhExpansionCopyFrom07_03_01, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨h1, h2⟩ := hΦ
@@ -231,7 +231,7 @@ theorem rubi07_03_04Rule119XPowerTimesQuadraticBinomialPowerTimesLinearInArctanh
     rw [hfun]
     refine ((h1.const_mul _).add (h2.const_mul _)).congr_deriv ?_
     simp [rubi07_03_04Rule119XPowerTimesQuadraticBinomialPowerTimesLinearInArctanhExpansionCopyFrom07_03_01, eval, FieldInterpretation.real, Toolkit.intValue_real_zero, Toolkit.intValue_real_one, Toolkit.intValue_real_two, Toolkit.intValue_real_three, Toolkit.intValue_real_four, Toolkit.intValue_real_neg_one, Toolkit.intValue_real_neg_two, Toolkit.intValue_real_neg_three, Toolkit.intValue_real_neg_four, hk_m, hk_q]
-    first | ring1 | ring_nf | (trace_state; sorry)
+    first | ring1 | ring_nf
 
 end
 
@@ -270,7 +270,7 @@ theorem rubi07_03_04Rule103XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearIn
       w ≠ 0 ∧ env "d" + env "e" * w ^ 2 ≠ 0 ∧ (kp < 0 → env "a" + env "b" * Real.artanh (env "c" * w) ≠ 0) ∧ -1 < env "c" * w ∧ env "c" * w < 1 := by
     intro w h
     simp [rubi07_03_04Rule103XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhExpansion, Defined, eval, FieldInterpretation.real, hk_m, hk_q, hk_p, i2, im1, hkm, show kq < 0 by omega] at h
-    first | tauto | (trace_state; sorry)
+    tauto
   obtain ⟨ht0, hB, -, -, -⟩ := hBody t hF.self_of_nhds
   have hd0 : env "d" ≠ 0 := by
     intro h0; apply hB; rw [heq, h0]; ring
@@ -279,7 +279,7 @@ theorem rubi07_03_04Rule103XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearIn
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
     · have hb := hBody w hw
       simp [Defined, eval, FieldInterpretation.real, hk_m, hk_q, hk_p, em2, eq1, i2, im1, show kq + 1 < 0 by omega] at hw ⊢
-      first | tauto | (trace_state; sorry)
+      tauto
   · exact Eventually.of_forall fun w => by simp [rubi07_03_04Rule103XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1, hd0]
   · simp only [rubi07_03_04Rule103XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨h1, h2⟩ := hΦ
@@ -324,7 +324,7 @@ theorem rubi07_03_04Rule103XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearIn
       w ≠ 0 ∧ env "d" + env "e" * w ^ 2 ≠ 0 ∧ (kp < 0 → env "a" + env "b" * Real.artanh (env "c" * w) ≠ 0) ∧ -1 < env "c" * w ∧ env "c" * w < 1 := by
     intro w h
     simp [rubi07_03_04Rule103XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhExpansionCopyFrom07_03_01, Defined, eval, FieldInterpretation.real, hk_m, hk_q, hk_p, i2, im1, hkm, show kq < 0 by omega] at h
-    first | tauto | (trace_state; sorry)
+    tauto
   obtain ⟨ht0, hB, -, -, -⟩ := hBody t hF.self_of_nhds
   have hd0 : env "d" ≠ 0 := by
     intro h0; apply hB; rw [heq, h0]; ring
@@ -333,7 +333,7 @@ theorem rubi07_03_04Rule103XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearIn
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
     · have hb := hBody w hw
       simp [Defined, eval, FieldInterpretation.real, hk_m, hk_q, hk_p, em2, eq1, i2, im1, show kq + 1 < 0 by omega] at hw ⊢
-      first | tauto | (trace_state; sorry)
+      tauto
   · exact Eventually.of_forall fun w => by simp [rubi07_03_04Rule103XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhExpansionCopyFrom07_03_01, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1, hd0]
   · simp only [rubi07_03_04Rule103XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhExpansionCopyFrom07_03_01, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨h1, h2⟩ := hΦ

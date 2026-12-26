@@ -644,9 +644,9 @@ theorem rubi04_03_04_02Rule020QuadraticInTanOverTwoFactorsOfLinearInTanReduction
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi04_03_04_02Rule020QuadraticInTanOverTwoFactorsOfLinearInTanReduction, List.mem_cons, List.not_mem_nil, or_false] at hi
     (try rcases hi with hi | hi) <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi04_03_04_02Rule020QuadraticInTanOverTwoFactorsOfLinearInTanReduction, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> first | tauto | (apply ne_of_gt; positivity) | (trace_state; sorry)
+    simp [rubi04_03_04_02Rule020QuadraticInTanOverTwoFactorsOfLinearInTanReduction, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> first | tauto | (apply ne_of_gt; positivity)
   · exact Eventually.of_forall fun w => by
-      simp [rubi04_03_04_02Rule020QuadraticInTanOverTwoFactorsOfLinearInTanReduction, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1] <;> first | tauto | (apply ne_of_gt; positivity) | (trace_state; sorry)
+      simp [rubi04_03_04_02Rule020QuadraticInTanOverTwoFactorsOfLinearInTanReduction, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1] <;> first | tauto | (apply ne_of_gt; positivity)
   · simp only [rubi04_03_04_02Rule020QuadraticInTanOverTwoFactorsOfLinearInTanReduction, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     simp only [rubi04_03_04_02Rule020QuadraticInTanOverTwoFactorsOfLinearInTanReduction, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1, List.map, List.mem_cons, List.not_mem_nil, or_false,
@@ -655,7 +655,7 @@ theorem rubi04_03_04_02Rule020QuadraticInTanOverTwoFactorsOfLinearInTanReduction
     convert hD using 1
     · funext v
       simp [rubi04_03_04_02Rule020QuadraticInTanOverTwoFactorsOfLinearInTanReduction, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1]
-      all_goals first | ring1 | (trace_state; sorry)
+      all_goals ring1
     · simp [rubi04_03_04_02Rule020QuadraticInTanOverTwoFactorsOfLinearInTanReduction, eval, FieldInterpretation.real, i2, im1] at hΦ1 ⊢
       all_goals first
       | ring1
@@ -674,7 +674,6 @@ theorem rubi04_03_04_02Rule020QuadraticInTanOverTwoFactorsOfLinearInTanReduction
            | linear_combination (mul_inv_cancel₀ hc)
            | linear_combination (mul_inv_cancel₀ hc.1)
            | linear_combination (mul_inv_cancel₀ hc.2))
-      | (trace_state; sorry)
 
 theorem rubi04_03_04_02Rule020QuadraticInTanOverTwoFactorsOfLinearInTanReduction_holds_complex_integer_exponents : rubi04_03_04_02Rule020QuadraticInTanOverTwoFactorsOfLinearInTanReduction.Holds .complex := by
   show ReductionHolds FieldInterpretation.complex "x" rubi04_03_04_02Rule020QuadraticInTanOverTwoFactorsOfLinearInTanReduction.conditions rubi04_03_04_02Rule020QuadraticInTanOverTwoFactorsOfLinearInTanReduction.body rubi04_03_04_02Rule020QuadraticInTanOverTwoFactorsOfLinearInTanReduction.result rubi04_03_04_02Rule020QuadraticInTanOverTwoFactorsOfLinearInTanReduction.integrals
@@ -686,9 +685,9 @@ theorem rubi04_03_04_02Rule020QuadraticInTanOverTwoFactorsOfLinearInTanReduction
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi04_03_04_02Rule020QuadraticInTanOverTwoFactorsOfLinearInTanReduction, List.mem_cons, List.not_mem_nil, or_false] at hi
     (try rcases hi with hi | hi) <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi04_03_04_02Rule020QuadraticInTanOverTwoFactorsOfLinearInTanReduction, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> first | tauto | (apply ne_of_gt; positivity) | (trace_state; sorry)
+    simp [rubi04_03_04_02Rule020QuadraticInTanOverTwoFactorsOfLinearInTanReduction, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> first | tauto | (apply ne_of_gt; positivity)
   · exact Eventually.of_forall fun w => by
-      simp [rubi04_03_04_02Rule020QuadraticInTanOverTwoFactorsOfLinearInTanReduction, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1] <;> first | tauto | (apply ne_of_gt; positivity) | (trace_state; sorry)
+      simp [rubi04_03_04_02Rule020QuadraticInTanOverTwoFactorsOfLinearInTanReduction, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1] <;> first | tauto | (apply ne_of_gt; positivity)
   · simp only [rubi04_03_04_02Rule020QuadraticInTanOverTwoFactorsOfLinearInTanReduction, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     simp only [rubi04_03_04_02Rule020QuadraticInTanOverTwoFactorsOfLinearInTanReduction, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1, List.map, List.mem_cons, List.not_mem_nil, or_false,
@@ -697,7 +696,7 @@ theorem rubi04_03_04_02Rule020QuadraticInTanOverTwoFactorsOfLinearInTanReduction
     convert hD using 1
     · funext v
       simp [rubi04_03_04_02Rule020QuadraticInTanOverTwoFactorsOfLinearInTanReduction, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1]
-      all_goals first | ring1 | (trace_state; sorry)
+      all_goals ring1
     · simp [rubi04_03_04_02Rule020QuadraticInTanOverTwoFactorsOfLinearInTanReduction, eval, FieldInterpretation.complex, i2, im1] at hΦ1 ⊢
       all_goals first
       | ring1
@@ -716,7 +715,6 @@ theorem rubi04_03_04_02Rule020QuadraticInTanOverTwoFactorsOfLinearInTanReduction
            | linear_combination (mul_inv_cancel₀ hc)
            | linear_combination (mul_inv_cancel₀ hc.1)
            | linear_combination (mul_inv_cancel₀ hc.2))
-      | (trace_state; sorry)
 
 theorem rubi04_03_04_02Rule021QuadraticBinomialInTanOverTwoFactorsOfLinearInTanReduction_holds_real_integer_exponents : rubi04_03_04_02Rule021QuadraticBinomialInTanOverTwoFactorsOfLinearInTanReduction.Holds .real := by
   show ReductionHolds FieldInterpretation.real "x" rubi04_03_04_02Rule021QuadraticBinomialInTanOverTwoFactorsOfLinearInTanReduction.conditions rubi04_03_04_02Rule021QuadraticBinomialInTanOverTwoFactorsOfLinearInTanReduction.body rubi04_03_04_02Rule021QuadraticBinomialInTanOverTwoFactorsOfLinearInTanReduction.result rubi04_03_04_02Rule021QuadraticBinomialInTanOverTwoFactorsOfLinearInTanReduction.integrals
@@ -728,9 +726,9 @@ theorem rubi04_03_04_02Rule021QuadraticBinomialInTanOverTwoFactorsOfLinearInTanR
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi04_03_04_02Rule021QuadraticBinomialInTanOverTwoFactorsOfLinearInTanReduction, List.mem_cons, List.not_mem_nil, or_false] at hi
     (try rcases hi with hi | hi) <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi04_03_04_02Rule021QuadraticBinomialInTanOverTwoFactorsOfLinearInTanReduction, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> first | tauto | (apply ne_of_gt; positivity) | (trace_state; sorry)
+    simp [rubi04_03_04_02Rule021QuadraticBinomialInTanOverTwoFactorsOfLinearInTanReduction, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> first | tauto | (apply ne_of_gt; positivity)
   · exact Eventually.of_forall fun w => by
-      simp [rubi04_03_04_02Rule021QuadraticBinomialInTanOverTwoFactorsOfLinearInTanReduction, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1] <;> first | tauto | (apply ne_of_gt; positivity) | (trace_state; sorry)
+      simp [rubi04_03_04_02Rule021QuadraticBinomialInTanOverTwoFactorsOfLinearInTanReduction, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1] <;> first | tauto | (apply ne_of_gt; positivity)
   · simp only [rubi04_03_04_02Rule021QuadraticBinomialInTanOverTwoFactorsOfLinearInTanReduction, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     simp only [rubi04_03_04_02Rule021QuadraticBinomialInTanOverTwoFactorsOfLinearInTanReduction, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1, List.map, List.mem_cons, List.not_mem_nil, or_false,
@@ -739,7 +737,7 @@ theorem rubi04_03_04_02Rule021QuadraticBinomialInTanOverTwoFactorsOfLinearInTanR
     convert hD using 1
     · funext v
       simp [rubi04_03_04_02Rule021QuadraticBinomialInTanOverTwoFactorsOfLinearInTanReduction, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1]
-      all_goals first | ring1 | (trace_state; sorry)
+      all_goals ring1
     · simp [rubi04_03_04_02Rule021QuadraticBinomialInTanOverTwoFactorsOfLinearInTanReduction, eval, FieldInterpretation.real, i2, im1] at hΦ1 ⊢
       all_goals first
       | ring1
@@ -758,7 +756,6 @@ theorem rubi04_03_04_02Rule021QuadraticBinomialInTanOverTwoFactorsOfLinearInTanR
            | linear_combination (mul_inv_cancel₀ hc)
            | linear_combination (mul_inv_cancel₀ hc.1)
            | linear_combination (mul_inv_cancel₀ hc.2))
-      | (trace_state; sorry)
 
 theorem rubi04_03_04_02Rule021QuadraticBinomialInTanOverTwoFactorsOfLinearInTanReduction_holds_complex_integer_exponents : rubi04_03_04_02Rule021QuadraticBinomialInTanOverTwoFactorsOfLinearInTanReduction.Holds .complex := by
   show ReductionHolds FieldInterpretation.complex "x" rubi04_03_04_02Rule021QuadraticBinomialInTanOverTwoFactorsOfLinearInTanReduction.conditions rubi04_03_04_02Rule021QuadraticBinomialInTanOverTwoFactorsOfLinearInTanReduction.body rubi04_03_04_02Rule021QuadraticBinomialInTanOverTwoFactorsOfLinearInTanReduction.result rubi04_03_04_02Rule021QuadraticBinomialInTanOverTwoFactorsOfLinearInTanReduction.integrals
@@ -770,9 +767,9 @@ theorem rubi04_03_04_02Rule021QuadraticBinomialInTanOverTwoFactorsOfLinearInTanR
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi04_03_04_02Rule021QuadraticBinomialInTanOverTwoFactorsOfLinearInTanReduction, List.mem_cons, List.not_mem_nil, or_false] at hi
     (try rcases hi with hi | hi) <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi04_03_04_02Rule021QuadraticBinomialInTanOverTwoFactorsOfLinearInTanReduction, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> first | tauto | (apply ne_of_gt; positivity) | (trace_state; sorry)
+    simp [rubi04_03_04_02Rule021QuadraticBinomialInTanOverTwoFactorsOfLinearInTanReduction, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> first | tauto | (apply ne_of_gt; positivity)
   · exact Eventually.of_forall fun w => by
-      simp [rubi04_03_04_02Rule021QuadraticBinomialInTanOverTwoFactorsOfLinearInTanReduction, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1] <;> first | tauto | (apply ne_of_gt; positivity) | (trace_state; sorry)
+      simp [rubi04_03_04_02Rule021QuadraticBinomialInTanOverTwoFactorsOfLinearInTanReduction, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1] <;> first | tauto | (apply ne_of_gt; positivity)
   · simp only [rubi04_03_04_02Rule021QuadraticBinomialInTanOverTwoFactorsOfLinearInTanReduction, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     simp only [rubi04_03_04_02Rule021QuadraticBinomialInTanOverTwoFactorsOfLinearInTanReduction, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1, List.map, List.mem_cons, List.not_mem_nil, or_false,
@@ -781,7 +778,7 @@ theorem rubi04_03_04_02Rule021QuadraticBinomialInTanOverTwoFactorsOfLinearInTanR
     convert hD using 1
     · funext v
       simp [rubi04_03_04_02Rule021QuadraticBinomialInTanOverTwoFactorsOfLinearInTanReduction, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1]
-      all_goals first | ring1 | (trace_state; sorry)
+      all_goals ring1
     · simp [rubi04_03_04_02Rule021QuadraticBinomialInTanOverTwoFactorsOfLinearInTanReduction, eval, FieldInterpretation.complex, i2, im1] at hΦ1 ⊢
       all_goals first
       | ring1
@@ -800,7 +797,6 @@ theorem rubi04_03_04_02Rule021QuadraticBinomialInTanOverTwoFactorsOfLinearInTanR
            | linear_combination (mul_inv_cancel₀ hc)
            | linear_combination (mul_inv_cancel₀ hc.1)
            | linear_combination (mul_inv_cancel₀ hc.2))
-      | (trace_state; sorry)
 
 end
 

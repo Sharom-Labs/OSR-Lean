@@ -432,9 +432,9 @@ theorem rubi04_03_02_01Rule032OneOverTwoFactorsOfLinearInTanExpansion_holds_comp
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi04_03_02_01Rule032OneOverTwoFactorsOfLinearInTanExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi04_03_02_01Rule032OneOverTwoFactorsOfLinearInTanExpansion, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
+    simp [rubi04_03_02_01Rule032OneOverTwoFactorsOfLinearInTanExpansion, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> tauto
   · exact Eventually.of_forall fun w => by
-      simp [rubi04_03_02_01Rule032OneOverTwoFactorsOfLinearInTanExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1] <;> first | tauto | (trace_state; sorry)
+      simp [rubi04_03_02_01Rule032OneOverTwoFactorsOfLinearInTanExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1] <;> tauto
   · simp only [rubi04_03_02_01Rule032OneOverTwoFactorsOfLinearInTanExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     simp [rubi04_03_02_01Rule032OneOverTwoFactorsOfLinearInTanExpansion, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1] at hΦ1 hΦ2 ⊢
@@ -444,8 +444,7 @@ theorem rubi04_03_02_01Rule032OneOverTwoFactorsOfLinearInTanExpansion_holds_comp
         | exact (hΦ1.const_mul _).add ((hΦ2.const_mul _).neg)
         | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)
         | exact (hΦ1.const_mul _).sub (hΦ2.const_mul _)
-        | exact (hΦ1.mul_const _).add (hΦ2.mul_const _)
-        | (trace_state; sorry)) ?_
+        | exact (hΦ1.mul_const _).add (hΦ2.mul_const _)) ?_
     first
       | ring1
       | ((try casesm* _ ∧ _); field_simp <;> ring1)
@@ -460,7 +459,6 @@ theorem rubi04_03_02_01Rule032OneOverTwoFactorsOfLinearInTanExpansion_holds_comp
            | linear_combination (mul_inv_cancel₀ hc.2)
            | linear_combination (mul_inv_cancel₀ hc.2.1)
            | linear_combination (mul_inv_cancel₀ hc.2.2))
-      | (trace_state; sorry)
 
 end
 
@@ -481,9 +479,9 @@ theorem rubi04_03_02_01Rule052OneOverTwoFactorsOfLinearInTanReduction_holds_real
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi04_03_02_01Rule052OneOverTwoFactorsOfLinearInTanReduction, List.mem_cons, List.not_mem_nil, or_false] at hi
     (try rcases hi with hi | hi) <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi04_03_02_01Rule052OneOverTwoFactorsOfLinearInTanReduction, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> first | tauto | (apply ne_of_gt; positivity) | (trace_state; sorry)
+    simp [rubi04_03_02_01Rule052OneOverTwoFactorsOfLinearInTanReduction, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> first | tauto | (apply ne_of_gt; positivity)
   · exact Eventually.of_forall fun w => by
-      simp [rubi04_03_02_01Rule052OneOverTwoFactorsOfLinearInTanReduction, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1] <;> first | tauto | (apply ne_of_gt; positivity) | (trace_state; sorry)
+      simp [rubi04_03_02_01Rule052OneOverTwoFactorsOfLinearInTanReduction, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1] <;> first | tauto | (apply ne_of_gt; positivity)
   · simp only [rubi04_03_02_01Rule052OneOverTwoFactorsOfLinearInTanReduction, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     simp only [rubi04_03_02_01Rule052OneOverTwoFactorsOfLinearInTanReduction, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1, List.map, List.mem_cons, List.not_mem_nil, or_false,
@@ -492,7 +490,7 @@ theorem rubi04_03_02_01Rule052OneOverTwoFactorsOfLinearInTanReduction_holds_real
     convert hD using 1
     · funext v
       simp [rubi04_03_02_01Rule052OneOverTwoFactorsOfLinearInTanReduction, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1]
-      all_goals first | ring1 | (trace_state; sorry)
+      all_goals ring1
     · simp [rubi04_03_02_01Rule052OneOverTwoFactorsOfLinearInTanReduction, eval, FieldInterpretation.real, i2, im1] at hΦ1 ⊢
       all_goals first
       | ring1
@@ -511,7 +509,6 @@ theorem rubi04_03_02_01Rule052OneOverTwoFactorsOfLinearInTanReduction_holds_real
            | linear_combination (mul_inv_cancel₀ hc)
            | linear_combination (mul_inv_cancel₀ hc.1)
            | linear_combination (mul_inv_cancel₀ hc.2))
-      | (trace_state; sorry)
 
 theorem rubi04_03_02_01Rule052OneOverTwoFactorsOfLinearInTanReduction_holds_complex_integer_exponents : rubi04_03_02_01Rule052OneOverTwoFactorsOfLinearInTanReduction.Holds .complex := by
   show ReductionHolds FieldInterpretation.complex "x" rubi04_03_02_01Rule052OneOverTwoFactorsOfLinearInTanReduction.conditions rubi04_03_02_01Rule052OneOverTwoFactorsOfLinearInTanReduction.body rubi04_03_02_01Rule052OneOverTwoFactorsOfLinearInTanReduction.result rubi04_03_02_01Rule052OneOverTwoFactorsOfLinearInTanReduction.integrals
@@ -523,9 +520,9 @@ theorem rubi04_03_02_01Rule052OneOverTwoFactorsOfLinearInTanReduction_holds_comp
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi04_03_02_01Rule052OneOverTwoFactorsOfLinearInTanReduction, List.mem_cons, List.not_mem_nil, or_false] at hi
     (try rcases hi with hi | hi) <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi04_03_02_01Rule052OneOverTwoFactorsOfLinearInTanReduction, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> first | tauto | (apply ne_of_gt; positivity) | (trace_state; sorry)
+    simp [rubi04_03_02_01Rule052OneOverTwoFactorsOfLinearInTanReduction, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> first | tauto | (apply ne_of_gt; positivity)
   · exact Eventually.of_forall fun w => by
-      simp [rubi04_03_02_01Rule052OneOverTwoFactorsOfLinearInTanReduction, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1] <;> first | tauto | (apply ne_of_gt; positivity) | (trace_state; sorry)
+      simp [rubi04_03_02_01Rule052OneOverTwoFactorsOfLinearInTanReduction, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1] <;> first | tauto | (apply ne_of_gt; positivity)
   · simp only [rubi04_03_02_01Rule052OneOverTwoFactorsOfLinearInTanReduction, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     simp only [rubi04_03_02_01Rule052OneOverTwoFactorsOfLinearInTanReduction, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1, List.map, List.mem_cons, List.not_mem_nil, or_false,
@@ -534,7 +531,7 @@ theorem rubi04_03_02_01Rule052OneOverTwoFactorsOfLinearInTanReduction_holds_comp
     convert hD using 1
     · funext v
       simp [rubi04_03_02_01Rule052OneOverTwoFactorsOfLinearInTanReduction, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1]
-      all_goals first | ring1 | (trace_state; sorry)
+      all_goals ring1
     · simp [rubi04_03_02_01Rule052OneOverTwoFactorsOfLinearInTanReduction, eval, FieldInterpretation.complex, i2, im1] at hΦ1 ⊢
       all_goals first
       | ring1
@@ -553,7 +550,6 @@ theorem rubi04_03_02_01Rule052OneOverTwoFactorsOfLinearInTanReduction_holds_comp
            | linear_combination (mul_inv_cancel₀ hc)
            | linear_combination (mul_inv_cancel₀ hc.1)
            | linear_combination (mul_inv_cancel₀ hc.2))
-      | (trace_state; sorry)
 
 end
 

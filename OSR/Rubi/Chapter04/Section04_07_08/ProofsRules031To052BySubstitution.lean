@@ -437,7 +437,7 @@ theorem rubi04_07_08Rule051XPowerTimesSinOfProductOfXPowerAndLogTimesLogReductio
       0 < env "b" * w ∧ (j < 0 → ¬w = 0) := by
     intro w h
     simp [rubi04_07_08Rule051XPowerTimesSinOfProductOfXPowerAndLogTimesLogReductionNondegenerate, Defined, eval, FieldInterpretation.real, hkm, hkn] at h
-    first | exact ⟨h.2, h.1.2.1⟩ | exact ⟨h.1.2.2, h.1.2.1⟩ | tauto | (trace_state; sorry)
+    first | exact ⟨h.2, h.1.2.1⟩ | exact ⟨h.1.2.2, h.1.2.1⟩ | tauto
   have hW' := hW
   simp only [ne_eq, mul_eq_zero, not_or] at hW'
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
@@ -447,11 +447,11 @@ theorem rubi04_07_08Rule051XPowerTimesSinOfProductOfXPowerAndLogTimesLogReductio
     have hw' := hw
     simp [rubi04_07_08Rule051XPowerTimesSinOfProductOfXPowerAndLogTimesLogReductionNondegenerate, Defined, eval, FieldInterpretation.real, hkm, hkn] at hw'
     simp [Defined, eval, FieldInterpretation.real, hkm, hkn]
-    first | exact hw'.1 | tauto | (trace_state; sorry)
+    first | exact hw'.1 | tauto
   · filter_upwards [hF] with w hw
     obtain ⟨h1, h2⟩ := hD w hw
     simp [rubi04_07_08Rule051XPowerTimesSinOfProductOfXPowerAndLogTimesLogReductionNondegenerate, Defined, eval, FieldInterpretation.real, assignmentWithIntegralValues, hkn, hm1]
-    first | exact ⟨⟨⟨h2, h1⟩, hW'⟩, hn0⟩ | exact ⟨⟨h2, h1⟩, hW', hn0⟩ | tauto | (trace_state; sorry)
+    first | exact ⟨⟨⟨h2, h1⟩, hW'⟩, hn0⟩ | exact ⟨⟨h2, h1⟩, hW', hn0⟩ | tauto
   · simp only [rubi04_07_08Rule051XPowerTimesSinOfProductOfXPowerAndLogTimesLogReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     obtain ⟨hb0, -⟩ := hD t hF.self_of_nhds
     have ht0 : t ≠ 0 := by rintro rfl; simp at hb0
@@ -519,7 +519,7 @@ theorem rubi04_07_08Rule052XPowerTimesCosOfProductOfXPowerAndLogTimesLogReductio
       0 < env "b" * w ∧ (j < 0 → ¬w = 0) := by
     intro w h
     simp [rubi04_07_08Rule052XPowerTimesCosOfProductOfXPowerAndLogTimesLogReductionNondegenerate, Defined, eval, FieldInterpretation.real, hkm, hkn] at h
-    first | exact ⟨h.2, h.1.2.1⟩ | exact ⟨h.1.2.2, h.1.2.1⟩ | tauto | (trace_state; sorry)
+    first | exact ⟨h.2, h.1.2.1⟩ | exact ⟨h.1.2.2, h.1.2.1⟩ | tauto
   have hW' := hW
   simp only [ne_eq, mul_eq_zero, not_or] at hW'
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
@@ -529,11 +529,11 @@ theorem rubi04_07_08Rule052XPowerTimesCosOfProductOfXPowerAndLogTimesLogReductio
     have hw' := hw
     simp [rubi04_07_08Rule052XPowerTimesCosOfProductOfXPowerAndLogTimesLogReductionNondegenerate, Defined, eval, FieldInterpretation.real, hkm, hkn] at hw'
     simp [Defined, eval, FieldInterpretation.real, hkm, hkn]
-    first | exact hw'.1 | tauto | (trace_state; sorry)
+    first | exact hw'.1 | tauto
   · filter_upwards [hF] with w hw
     obtain ⟨h1, h2⟩ := hD w hw
     simp [rubi04_07_08Rule052XPowerTimesCosOfProductOfXPowerAndLogTimesLogReductionNondegenerate, Defined, eval, FieldInterpretation.real, assignmentWithIntegralValues, hkn, hm1]
-    first | exact ⟨⟨⟨h2, h1⟩, hW'⟩, hn0⟩ | exact ⟨⟨h2, h1⟩, hW', hn0⟩ | tauto | (trace_state; sorry)
+    first | exact ⟨⟨⟨h2, h1⟩, hW'⟩, hn0⟩ | exact ⟨⟨h2, h1⟩, hW', hn0⟩ | tauto
   · simp only [rubi04_07_08Rule052XPowerTimesCosOfProductOfXPowerAndLogTimesLogReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     obtain ⟨hb0, -⟩ := hD t hF.self_of_nhds
     have ht0 : t ≠ 0 := by rintro rfl; simp at hb0
@@ -593,10 +593,10 @@ theorem rubi04_07_08Rule049SinOfProductOfXAndLogTimesLogReductionNondegenerate_h
     subst hi
     filter_upwards [hF] with w hw
     simp [Defined, eval, FieldInterpretation.real]
-    first | exact hD w hw | (trace_state; sorry)
+    exact hD w hw
   · filter_upwards [hF] with w hw
     simp [rubi04_07_08Rule049SinOfProductOfXAndLogTimesLogReductionNondegenerate, Defined, eval, FieldInterpretation.real, assignmentWithIntegralValues, hm1, hN0]
-    first | exact hD w hw | (trace_state; sorry)
+    exact hD w hw
   · simp only [rubi04_07_08Rule049SinOfProductOfXAndLogTimesLogReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hbt := hD t hF.self_of_nhds
     have ht0 : t ≠ 0 := by rintro rfl; simp at hbt
@@ -616,7 +616,7 @@ theorem rubi04_07_08Rule049SinOfProductOfXAndLogTimesLogReductionNondegenerate_h
     try simp only [Function.comp_def]
     simp [rubi04_07_08Rule049SinOfProductOfXAndLogTimesLogReductionNondegenerate, eval, FieldInterpretation.real]
     have hb0 : env "b" ≠ 0 := by rintro h; simp [h] at hbt
-    first | (field_simp; ring) | (trace_state; sorry)
+    first | (field_simp; ring)
 
 theorem rubi04_07_08Rule050CosOfProductOfXAndLogTimesLogReductionNondegenerate_holds_real_integer_exponents : rubi04_07_08Rule050CosOfProductOfXAndLogTimesLogReductionNondegenerate.Holds .real := by
   show ReductionHolds FieldInterpretation.real "x" rubi04_07_08Rule050CosOfProductOfXAndLogTimesLogReductionNondegenerate.conditions rubi04_07_08Rule050CosOfProductOfXAndLogTimesLogReductionNondegenerate.body rubi04_07_08Rule050CosOfProductOfXAndLogTimesLogReductionNondegenerate.result rubi04_07_08Rule050CosOfProductOfXAndLogTimesLogReductionNondegenerate.integrals
@@ -634,10 +634,10 @@ theorem rubi04_07_08Rule050CosOfProductOfXAndLogTimesLogReductionNondegenerate_h
     subst hi
     filter_upwards [hF] with w hw
     simp [Defined, eval, FieldInterpretation.real]
-    first | exact hD w hw | (trace_state; sorry)
+    exact hD w hw
   · filter_upwards [hF] with w hw
     simp [rubi04_07_08Rule050CosOfProductOfXAndLogTimesLogReductionNondegenerate, Defined, eval, FieldInterpretation.real, assignmentWithIntegralValues, hm1, hN0]
-    first | exact hD w hw | (trace_state; sorry)
+    exact hD w hw
   · simp only [rubi04_07_08Rule050CosOfProductOfXAndLogTimesLogReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hbt := hD t hF.self_of_nhds
     have ht0 : t ≠ 0 := by rintro rfl; simp at hbt
@@ -657,7 +657,7 @@ theorem rubi04_07_08Rule050CosOfProductOfXAndLogTimesLogReductionNondegenerate_h
     try simp only [Function.comp_def]
     simp [rubi04_07_08Rule050CosOfProductOfXAndLogTimesLogReductionNondegenerate, eval, FieldInterpretation.real]
     have hb0 : env "b" ≠ 0 := by rintro h; simp [h] at hbt
-    first | (field_simp; ring) | (trace_state; sorry)
+    first | (field_simp; ring)
 
 end
 
