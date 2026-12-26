@@ -64,6 +64,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`CenteredQuartic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/CenteredQuartic.lean) | Rational primitives of a centered reciprocal quartic. |
 | [`ComplexCubeRootQuotient.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ComplexCubeRootQuotient.lean) |  |
 | [`ComplexSquareRoots.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ComplexSquareRoots.lean) | The complex square root at nonnegative real numbers and at small literals. |
+| [`ComplexTrigRadicand.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ComplexTrigRadicand.lean) |  |
 | [`ConjugatePowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ConjugatePowers.lean) | Exponentials of `arctan(w)` and `arctanh(w)` as powers of two conjugate factors. |
 | [`ConjugateQuotient.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ConjugateQuotient.lean) | Quotients of two conjugate factors. |
 | [`ConjugateRadicands.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ConjugateRadicands.lean) | Radicands `a + b s` and `c + d s` with `b c + a d = 0` and `a² = b²`. |
@@ -107,6 +108,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`EllipticReal.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticReal.lean) | Elliptic integrals over ℝ at a differentiable amplitude. |
 | [`EllipticReciprocalQuartic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticReciprocalQuartic.lean) | A real elliptic form on both exterior components of a quartic. |
 | [`EllipticRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticRoot.lean) | The square roots in elliptic integrands. |
+| [`EllipticRootFactors.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticRootFactors.lean) |  |
 | [`EllipticScaledArcsine.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticScaledArcsine.lean) | Scaled complex arcsine for a factored even quartic. |
 | [`EllipticSingleArctanQuartic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticSingleArctanQuartic.lean) | Single-arctangent elliptic primitives for factored even quartics. |
 | [`EntireHypergeometric.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EntireHypergeometric.lean) | The entire generalized hypergeometric functions. |
@@ -266,6 +268,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`OppositeArguments.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/OppositeArguments.lean) | Powers of products over ℂ, by the signs of the imaginary parts. |
 | [`OppositeFactors.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/OppositeFactors.lean) | Two linear factors in the sine whose product is a multiple of the squared cosine. |
 | [`OppositeRoots.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/OppositeRoots.lean) | `√u √v = √(u v)` for `u = r + g x` and `v = s - (s g/r) x` with `r, s > 0`. |
+| [`PalindromicQuartic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PalindromicQuartic.lean) | A quadratic quotient on the square root of a palindromic quartic. |
 | [`PartialFractions.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PartialFractions.lean) | Partial fractions for two linear factors with negative integer exponents. |
 | [`PerfectSquarePower.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PerfectSquarePower.lean) | An integer power of a quadratic with discriminant `0`: if `b ^ 2 = 4 a c` and `c ≠ 0`, then `(a + b x + c x ^ 2) ^ k = c ^ (-k) (b / 2 + c x) ^ (2 k)`. |
 | [`Phase.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/Phase.lean) | `x cos u + y sin u` as one cosine. |
@@ -300,6 +303,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`PowersOfSquares.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PowersOfSquares.lean) | Integer powers of products of squares. |
 | [`ProductsOfRoots.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ProductsOfRoots.lean) | Powers of a product of two square roots. |
 | [`Provenance.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/Provenance.lean) | Source records of the rules that the proof modules state themselves. |
+| [`QuadraticCubeRootLinearFractions.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuadraticCubeRootLinearFractions.lean) |  |
 | [`QuadraticHypergeometric.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuadraticHypergeometric.lean) |  |
 | [`QuadraticPartialFractions.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuadraticPartialFractions.lean) | Partial fractions over the roots of a quadratic. |
 | [`QuadraticRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuadraticRoot.lean) | A root of `a + b x + c x ^ 2` over ℝ. |
@@ -318,6 +322,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`QuotientBySquareRootAlgebra.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuotientBySquareRootAlgebra.lean) | The algebra of substitutions `y = N/√D`. |
 | [`QuotientRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuotientRoot.lean) | Roots of a quotient of linear terms. |
 | [`QuotientWeight.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuotientWeight.lean) | The substitution `y = x ^ n / (a + b x ^ n)` over ℝ. |
+| [`RationalHalfAngle.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RationalHalfAngle.lean) | Rational half-angle substitutions. |
 | [`RayIntegral.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RayIntegral.lean) | The solution of `z F' + B F = B f` that is regular at `0`. |
 | [`RePolyLogArctanh.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RePolyLogArctanh.lean) | Powers of `a + b arctanh (c x)` over `d + e x`, over ℝ on both sides of the cut. |
 | [`RePolyLogLimit.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RePolyLogLimit.lean) | `re_polylog` is the real part of the polylogarithm on its branch cut. |
@@ -484,6 +489,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`Chapter05/Section05_01/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter05/Section05_01/Lemmas.lean) | Section 5.1: where arcsine is differentiable: the argument lies strictly between -1 and 1. |
 | [`Chapter05/Section05_01_04/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter05/Section05_01_04/Lemmas.lean) | Section 5.1.4: a sample point. |
 | [`Chapter05/Section05_01_04/RuleLemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter05/Section05_01_04/RuleLemmas.lean) | Section 5.1.4, about the statements of its rules: where rules 9 and 10 apply. |
+| [`Chapter05/Section05_01_05/Lemmas/LeftFactors.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter05/Section05_01_05/Lemmas/LeftFactors.lean) | Section 5.1.5: the left factor of a product, or 1. |
 | [`Chapter05/Section05_03/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter05/Section05_03/Lemmas.lean) | Section 5.3: the derivative of `arctan(1 / f)`. |
 | [`Chapter05/Section05_03_07/RuleLemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter05/Section05_03_07/RuleLemmas.lean) | Section 5.3.7, about the statements of its rules: the corrected forms of rules 50 and 52. |
 | [`Chapter05/Section05_05/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter05/Section05_05/Lemmas.lean) | Section 5.5: where arcsine and arccosine are defined over ℝ. |
