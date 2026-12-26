@@ -4,9 +4,9 @@ public import OSR.Rubi.Chapter05.Section05_01_01.ProofsRules001To006ByReduction
 public import OSR.Rubi.Chapter05.Section05_01_02.ProofsRules004To016OfXPower
 public import OSR.Rubi.Chapter05.Section05_01_03.ProofsRules005To029
 public import OSR.Rubi.Chapter05.Section05_01_04.ProofsRules001To018ByReduction
-public import OSR.Rubi.Chapter05.Section05_01_04.ProofsRules001To104
+public import OSR.Rubi.Chapter05.Section05_01_04.ProofsRules047To048OfXPowerAndQuadraticBinomialPowerBySubstitution
 public import OSR.Rubi.Chapter05.Section05_01_06.ProofsRules026To031
-public import OSRTest.Witnesses.Applies
+public import OSR.Toolkit.RuleApplicability
 public import OSRTest.Witnesses.SampleValues
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 import Mathlib.Data.String.Basic
