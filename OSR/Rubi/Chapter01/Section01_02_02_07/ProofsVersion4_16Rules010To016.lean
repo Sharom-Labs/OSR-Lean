@@ -9,6 +9,7 @@ import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.Algebraic
 import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.SqrtRatio
 
 @[expose] public section
 noncomputable section
@@ -66,6 +67,64 @@ theorem rubi01_02_02_07Version4_16Rule010QuadraticBinomialOverProductOfQuadratic
   have nearD := Toolkit.eventually_ne_zero_of_continuousAt (f:=P) (t:=u) (by dsimp [P]; fun_prop) pn
   have dq := (((hasDerivAt_id t).pow 4).const_mul c).const_add a
   have ds := dq.sqrt pq.ne'
+  have du := (hasDerivAt_id t).mul (ds.inv sn)
+  refine ⟨?_,?_,_,du,?_⟩
+  · exact ⟨source.1,source.2.2⟩
+  · exact nearD
+  · change (A+B*t^2)*(S⁻¹*D⁻¹) = A*(P u)⁻¹ * _
+    generalize hy : P u = y at pn phi ⊢
+    dsimp only [id] at *
+    change _ = A*y⁻¹*(1*S⁻¹ + t*(-(c*(4*t^(4-1)*1)/(2*S))/S^2))
+    field_simp [sn,nzD,pn]
+    dsimp only [D,Q] at *
+    clear * - ss rel relB phi nzD nz nzA
+    grobner
+
+
+/-- Instance: `a=c=d=e=A=1`, `B=-1`, and `x=0`. -/
+theorem rubi01_02_02_07Version4_16Rule010QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialSubstitution_holds_complex_integer_exponents : rubi01_02_02_07Version4_16Rule010QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialSubstitution.Holds .complex := by
+  apply Toolkit.substitutionHolds_of_chain_rule rubi01_02_02_07Version4_16Rule010QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialSubstitution.body (rubi01_02_02_07Version4_16Rule010QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialSubstitution.integrals[0]!).2 (rubi01_02_02_07Version4_16Rule010QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialSubstitution.substs[0]!).2 (Toolkit.leftFactorOrSelf rubi01_02_02_07Version4_16Rule010QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialSubstitution.result) (by decide) (by decide)
+  intro env guards t source
+  have g0 := guards _ (show rubi01_02_02_07Version4_16Rule010QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialSubstitution.conditions[0]! ∈ rubi01_02_02_07Version4_16Rule010QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialSubstitution.conditions by simp [rubi01_02_02_07Version4_16Rule010QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialSubstitution])
+  have g1 := guards _ (show rubi01_02_02_07Version4_16Rule010QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialSubstitution.conditions[1]! ∈ rubi01_02_02_07Version4_16Rule010QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialSubstitution.conditions by simp [rubi01_02_02_07Version4_16Rule010QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialSubstitution])
+  have g2 := guards _ (show rubi01_02_02_07Version4_16Rule010QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialSubstitution.conditions[2]! ∈ rubi01_02_02_07Version4_16Rule010QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialSubstitution.conditions by simp [rubi01_02_02_07Version4_16Rule010QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialSubstitution])
+  normalise [rubi01_02_02_07Version4_16Rule010QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticBinomialSubstitution,Toolkit.leftFactorOrSelf,Condition.Holds,Defined,eval,FieldInterpretation.complex, Toolkit.intValue_complex_two, Toolkit.intValue_complex_four] at g0 g1 g2 source ⊢
+  let a := env "a"
+  let c := env "c"
+  let d := env "d"
+  let e := env "e"
+  let A := env "A"
+  let B := env "B"
+  let Q (x:ℂ) := a+c*x^4
+  let S := ComplexFunctions.sqrt (Q t)
+  let u := t*S⁻¹
+  let D := d+e*t^2
+  let P (y:ℂ) := d+2*a*e*y^2
+  have pq : Q t ∈ Complex.slitPlane := source.1.self_of_nhds.resolve_right (by
+    intro hz
+    exact source.2.2.self_of_nhds (by simp [Q, hz, ComplexFunctions.sqrt]))
+  have ss : S^2 = Q t := Toolkit.complex_sqrt_sq _
+  have sn : S ≠ 0 := fun h => Complex.slitPlane_ne_zero pq (by rw [← ss, h, zero_pow two_ne_zero])
+  have nzD : D≠0 := source.2.1.self_of_nhds
+  have nz : d≠0 := by
+    intro hz; apply g0
+    change env "d"=0 at hz
+    rw [hz] at g1 ⊢
+    linear_combination -g1
+  have nzA : a≠0 := by
+    intro hz; apply g0
+    change env "a"=0 at hz
+    rw [hz] at g1 ⊢
+    linear_combination g1
+  have rel : c*d^2 = a*e^2 := by dsimp [a,c,d,e]; linear_combination g1
+  have relB : B*d = -A*e := by dsimp [A,B,d,e]; linear_combination g2
+  have phi : d*P u*S^2 = a*D^2 := by
+    dsimp [P,u,D]; field_simp [sn]
+    rw [ss]; dsimp [Q]; linear_combination t^4*rel
+  have pn : P u≠0 := by intro z; rw [z,mul_zero,zero_mul] at phi; exact mul_ne_zero nzA (pow_ne_zero _ nzD) phi.symm
+  have nearD := (show ContinuousAt P u by dsimp [P]; fun_prop).eventually_ne pn
+  have ds := (SymbolicDerivative.FnC.hasStrictDerivAt_sqrt_comp
+    ((((hasStrictDerivAt_id t).pow 4).const_mul c).const_add a) pq).hasDerivAt
   have du := (hasDerivAt_id t).mul (ds.inv sn)
   refine ⟨?_,?_,_,du,?_⟩
   · exact ⟨source.1,source.2.2⟩
