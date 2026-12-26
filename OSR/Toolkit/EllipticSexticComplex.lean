@@ -347,4 +347,26 @@ theorem complex_sextic_cuts_thin (E : HeadInterpretation ℂ) (body : Expr) :
       exact Or.inl hx
     · first | exact hW.congr evalW | exact hB.congr evalB
 
+def sexticArccosSampleHead : HeadInterpretation ℂ :=
+  { HeadInterpretation.none with fn := fun _ _ => 1, fnDefined := fun _ _ => True }
+
+theorem sexticArccosSample_cuts :
+    ∀ e ∈ [complexSexticW, complexSexticB], eval (FieldInterpretation.complex.withHeadInterpretation sexticArccosSampleHead)
+      (fun _ => 1) e ∈ Complex.slitPlane := by
+  have h3 : 0 < √(3 : ℝ) := by positivity
+  have hD : 0 < 2 + √(3 : ℝ) := by positivity
+  intro e he
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at he
+  rcases he with rfl | rfl
+  · norm_num [complexSexticW, complexSexticU, complexSexticD, complexSexticRho, complexSexticK, eval,
+      evalArguments, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex,
+      intValue?_two_complex, intValue?_neg_one_complex, sexticArccosSampleHead, complex_sqrt_three]
+    norm_cast
+    exact Complex.ofReal_mem_slitPlane.mpr (by positivity)
+  · norm_num [complexSexticB, complexSexticU, complexSexticD, complexSexticRho, complexSexticK, eval,
+      evalArguments, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex,
+      intValue?_two_complex, intValue?_neg_one_complex, sexticArccosSampleHead, complex_sqrt_three]
+    norm_cast
+    exact Complex.ofReal_mem_slitPlane.mpr (by positivity)
+
 end OSR.Toolkit

@@ -103,28 +103,6 @@ theorem rubi01_01_03_01Rule028OneOverSqrtBinomialClosedFormComplexArccos_holds_c
       FieldInterpretation.complex, intValue?_two_complex]
     simpa only [← hA, div_eq_mul_inv] using deriv
 
-def sexticArccosSampleHead : HeadInterpretation ℂ :=
-  { HeadInterpretation.none with fn := fun _ _ => 1, fnDefined := fun _ _ => True }
-
-theorem sexticArccosSample_cuts :
-    ∀ e ∈ [complexSexticW, complexSexticB], eval (FieldInterpretation.complex.withHeadInterpretation sexticArccosSampleHead)
-      (fun _ => 1) e ∈ Complex.slitPlane := by
-  have h3 : 0 < √(3 : ℝ) := by positivity
-  have hD : 0 < 2 + √(3 : ℝ) := by positivity
-  intro e he
-  simp only [List.mem_cons, List.not_mem_nil, or_false] at he
-  rcases he with rfl | rfl
-  · norm_num [complexSexticW, complexSexticU, complexSexticD, complexSexticRho, complexSexticK, eval,
-      evalArguments, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex,
-      intValue?_two_complex, intValue?_neg_one_complex, sexticArccosSampleHead, complex_sqrt_three]
-    norm_cast
-    exact Complex.ofReal_mem_slitPlane.mpr (by positivity)
-  · norm_num [complexSexticB, complexSexticU, complexSexticD, complexSexticRho, complexSexticK, eval,
-      evalArguments, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex,
-      intValue?_two_complex, intValue?_neg_one_complex, sexticArccosSampleHead, complex_sqrt_three]
-    norm_cast
-    exact Complex.ofReal_mem_slitPlane.mpr (by positivity)
-
 /-- With `a = b = r = x = 1`, both cut radicands and the original radicand are positive. -/
 theorem rubi01_01_03_01Rule028OneOverSqrtBinomialClosedFormComplexArccos_applies_complex :
     ∃ env, RuleAppliesAt (FieldInterpretation.complex.withHeadInterpretation sexticArccosSampleHead)
