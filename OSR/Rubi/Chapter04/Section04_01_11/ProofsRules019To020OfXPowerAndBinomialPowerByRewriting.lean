@@ -2,7 +2,13 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_01_11.StatedRules001To022
 public import OSR.Toolkit.LinearCombination
-import OSR.Rubi.Chapter04.Section04_01_11.ProofsRules001To022OfBinomialPower -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_11.ProofsRule013XPowerTimesBinomialPowerTimesSinReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_11.ProofsRule014XPowerTimesBinomialPowerTimesCosReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_11.ProofsRules001To003OfBinomialPower -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_11.ProofsRules004To006OfBinomialPower -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_11.ProofsRules007To012OfBinomialPower -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_11.ProofsRules015To017OfXPowerAndBinomialPower -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_11.ProofsRules018To022OfXPowerAndBinomialPower -- shake: keep (proof discovery)
 
 @[expose] public section
 noncomputable section
