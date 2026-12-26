@@ -1,9 +1,6 @@
 module
 
-public import OSR.HeadSemantics
-public import OSR.Toolkit.RubiProvenance
-public import OSR.Toolkit.Statements
-import OSR.Rubi.Stated.Common
+public import OSR.Rubi.Chapter01.Section01_01_01_04.StatedRules001To050AndVersion4_16Rules001To042
 
 @[expose] public section
 
@@ -68,5 +65,44 @@ def rubi01_01_01_04Version4_16Rule036SqrtLinearOverProductOfLinearToThreeHalvesA
 
 /-- The heads of `rubi01_01_01_04Version4_16Rule036SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitutionAwayFromBranchCuts`. -/
 noncomputable def rubi01_01_01_04Version4_16Rule036SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitutionAwayFromBranchCuts.heads : List HeadSemantics := []
+
+/-- Rubi 4.17.3.0 1.1.1.4 #25, off the two quotient-radicand branch cuts over ℂ. -/
+def rubi01_01_01_04Rule025SqrtLinearOverThreeSqrtsOfLinearSubstitutionAwayFromBranchCuts : CalculusRule :=
+  { rubi01_01_01_04Rule025SqrtLinearOverThreeSqrtsOfLinearSubstitution with
+    id := "integration.rubi01_01_01_04Rule025SqrtLinearOverThreeSqrtsOfLinearSubstitutionAwayFromBranchCuts"
+    conditions := rubi01_01_01_04Version4_16Rule025SqrtLinearOverThreeSqrtsOfLinearSubstitutionAwayFromBranchCuts.conditions
+    offCutComplex := rubi01_01_01_04Version4_16Rule025SqrtLinearOverThreeSqrtsOfLinearSubstitutionAwayFromBranchCuts.offCutComplex }
+
+/-- The heads of `rubi01_01_01_04Rule025SqrtLinearOverThreeSqrtsOfLinearSubstitutionAwayFromBranchCuts`. -/
+noncomputable def rubi01_01_01_04Rule025SqrtLinearOverThreeSqrtsOfLinearSubstitutionAwayFromBranchCuts.heads : List HeadSemantics := rubi01_01_01_04Version4_16Rule025SqrtLinearOverThreeSqrtsOfLinearSubstitutionAwayFromBranchCuts.heads
+
+/-- Rubi 4.17.3.0 1.1.1.4 #31, off the two quotient-radicand branch cuts over ℂ. -/
+def rubi01_01_01_04Rule031OneOverFourSqrtsOfLinearSubstitutionAwayFromBranchCuts : CalculusRule :=
+  { rubi01_01_01_04Rule031OneOverFourSqrtsOfLinearSubstitution with
+    id := "integration.rubi01_01_01_04Rule031OneOverFourSqrtsOfLinearSubstitutionAwayFromBranchCuts"
+    conditions := rubi01_01_01_04Version4_16Rule030OneOverFourSqrtsOfLinearSubstitutionAwayFromBranchCuts.conditions
+    offCutComplex := rubi01_01_01_04Version4_16Rule030OneOverFourSqrtsOfLinearSubstitutionAwayFromBranchCuts.offCutComplex }
+
+/-- The heads of `rubi01_01_01_04Rule031OneOverFourSqrtsOfLinearSubstitutionAwayFromBranchCuts`. -/
+noncomputable def rubi01_01_01_04Rule031OneOverFourSqrtsOfLinearSubstitutionAwayFromBranchCuts.heads : List HeadSemantics := rubi01_01_01_04Version4_16Rule030OneOverFourSqrtsOfLinearSubstitutionAwayFromBranchCuts.heads
+
+/-- Rubi 4.17.3.0 1.1.1.4 #38, off the two quotient-radicand branch cuts over ℂ. -/
+def rubi01_01_01_04Rule038SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitutionAwayFromBranchCuts : CalculusRule :=
+  { rubi01_01_01_04Rule038SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitution with
+    id := "integration.rubi01_01_01_04Rule038SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitutionAwayFromBranchCuts"
+    conditions := rubi01_01_01_04Version4_16Rule036SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitutionAwayFromBranchCuts.conditions
+    offCutComplex := rubi01_01_01_04Version4_16Rule036SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitutionAwayFromBranchCuts.offCutComplex }
+
+/-- The heads of `rubi01_01_01_04Rule038SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitutionAwayFromBranchCuts`. -/
+noncomputable def rubi01_01_01_04Rule038SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitutionAwayFromBranchCuts.heads : List HeadSemantics := rubi01_01_01_04Version4_16Rule036SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitutionAwayFromBranchCuts.heads
+
+/-- Rubi 4.17.3.0 1.1.1.4 #38, with both quotient radicands positive over ℝ. -/
+def rubi01_01_01_04Rule038SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitutionNondegenerate : CalculusRule :=
+  { rubi01_01_01_04Rule038SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitution with
+    id := "integration.rubi01_01_01_04Rule038SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitutionNondegenerate"
+    conditions := rubi01_01_01_04Version4_16Rule036SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitution.conditions }
+
+/-- The heads of `rubi01_01_01_04Rule038SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitutionNondegenerate`. -/
+noncomputable def rubi01_01_01_04Rule038SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitutionNondegenerate.heads : List HeadSemantics := rubi01_01_01_04Version4_16Rule036SqrtLinearOverProductOfLinearToThreeHalvesAndTwoSqrtsOfLinearSubstitution.heads
 
 end OSR.Rubi
