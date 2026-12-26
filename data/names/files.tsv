@@ -2232,7 +2232,12 @@ OSR/Rubi/C3/S3_5/StatedAssumedExpansion.lean	OSR/Rubi/Chapter03/Section03_05/Sta
 OSR/Rubi/C3/S3_5/StatedCorrected.lean	OSR/Rubi/Chapter03/Section03_05/StatedRule022WithExplicitExpansions.lean
 OSR/Rubi/C3/S3_5/StatedFunctionFactor.lean	OSR/Rubi/Chapter03/Section03_05/StatedRule045WithFunctionFactor.lean
 OSR/Rubi/C3/S3_5/StatedFunctionVariables.lean	OSR/Rubi/Chapter03/Section03_05/StatedRules020To041WithFunctionsInPlaceOfConstants.lean
-OSR/Rubi/C4/NoInstance.lean	OSR/Rubi/Chapter04/NoInstance.lean
+OSR/Rubi/C4/NoInstance.lean	OSR/Rubi/Chapter04/NoInstance/Section04_01.lean
+OSR/Rubi/C4/NoInstance.lean	OSR/Rubi/Chapter04/NoInstance/Section04_03_01.lean
+OSR/Rubi/C4/NoInstance.lean	OSR/Rubi/Chapter04/NoInstance/Section04_03_02.lean
+OSR/Rubi/C4/NoInstance.lean	OSR/Rubi/Chapter04/NoInstance/Section04_03_03To04_03_10.lean
+OSR/Rubi/C4/NoInstance.lean	OSR/Rubi/Chapter04/NoInstance/Section04_05.lean
+OSR/Rubi/C4/NoInstance.lean	OSR/Rubi/Chapter04/NoInstance/Section04_07.lean
 OSR/Rubi/C4/S4/Lemmas.lean	OSR/Rubi/Chapter04/Section04/Lemmas.lean
 OSR/Rubi/C4/S4_1/Lemmas.lean	OSR/Rubi/Chapter04/Section04_01/Lemmas.lean
 OSR/Rubi/C4/S4_1_0_1/Proofs1.lean	OSR/Rubi/Chapter04/Section04_01_00_01/ProofsRule002SinPowerTimesCosPowerClosedForm.lean

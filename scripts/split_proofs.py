@@ -883,8 +883,8 @@ def compare(base: str, compiled: Path | None) -> bool:
         branches += n
     good, theorems, variants, declared = True, 0, 0, {}
     published: set[str] = set()   # private before, and used in several parts now
-    # a section goes with its `Lemmas`; the shared files can go anywhere outside OSR/Rubi
-    place = lambda f: f.rpartition("/")[0].removesuffix("/Lemmas") if f.startswith("OSR/Rubi/") else f.partition("/")[0]  # noqa: E731
+    # a section goes with its `Lemmas`, and a chapter with its `NoInstance`; the shared files can go anywhere outside OSR/Rubi
+    place = lambda f: f.rpartition("/")[0].removesuffix("/Lemmas").removesuffix("/NoInstance") if f.startswith("OSR/Rubi/") else f.partition("/")[0]  # noqa: E731
     for folder in sorted(set(map(place, removed))):
         old_files = [read(texts[f]) for f in removed if place(f) == folder]
         new_files = {f: read((ROOT / f).read_text(encoding="utf-8")) for f in added if place(f) == folder}
