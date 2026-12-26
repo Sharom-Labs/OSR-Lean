@@ -33,7 +33,8 @@ rebuilds every module that imports a changed one.  This check therefore
    divides by zero there (scripts/parameters_kept.py, which tries small parameters).  If the old
    statement was wrong there, say why with --accept-lost-parameters;
 5. builds the added and edited modules (scripts/builder.py), not their dependents,
-   except the proofs that a rule has no instance (`OSR/Rubi/Chapter<n>/NoInstance.lean`): if the
+   except the proofs that a rule has no instance (`OSR/Rubi/Chapter<n>/NoInstance.lean`, or the
+   files of the folder `NoInstance/` of the chapter): if the
    statement of such a rule changes, that file is built too, for the proof may no longer hold.  The
    modules with the proofs of the variants of a rule whose statement changes are built
    too, for a variant `{rule with ...}` changes with it.  Other modules that name such a rule are built
@@ -77,7 +78,7 @@ IMPORT = re.compile(r"^(?:public )?(?:meta )?import (?:all )?(OSR\S*)", re.M)
 IMPORT_LINE = re.compile(r"(?:public )?(?:meta )?import ")
 RULE_MODULE = re.compile(r"OSR\.Rubi\.Chapter\d+\.Section\w+\.(?:Stated|Proofs|RuleLemmas)\w*")
 # Records about rules, which nothing else imports: checks at sample points, rules without an instance.
-RECORDS = re.compile(r"OSR\.Rubi\.Chapter\d+\.NoInstance|OSRTest\..*|OSR\.Generated\..*")
+RECORDS = re.compile(r"OSR\.Rubi\.Chapter\d+\.NoInstance(?:\.\w+)?|OSRTest\..*|OSR\.Generated\..*")
 THEOREM_NAME = re.compile(r"^(?:@\[[^\]]*\]\s*)?(?:(?:protected|public)\s+)*(?:theorem|lemma)\s+([^\s:({\[]+)", re.M)
 NO_INSTANCE = re.compile(r"^theorem (?:(\S+)\.)?(\w+)_no_(?:real|complex)_instance\b", re.M)
 WORD = re.compile(r"[\w'?!]+")
@@ -431,6 +432,12 @@ def not_reached(imports: dict[str, list[str]], texts: dict[str, str], moved: dic
     return sorted(out)
 
 
+def no_instance_files(root: Path) -> list[Path]:
+    """The files that prove that rules have no instance: one of a chapter, or several in a folder, by section."""
+    rubi = root / "OSR" / "Rubi"
+    return sorted([*rubi.glob("Chapter*/NoInstance.lean"), *rubi.glob("Chapter*/NoInstance/*.lean")])
+
+
 def without_instance(texts: dict[str, str], changed: set[str]) -> dict[str, list[str]]:
     """The modules of `texts` that prove that one of the `changed` rules has no instance, with these rules."""
     out = {}
@@ -572,7 +579,7 @@ def main(argv: list[str]) -> int:
                 print(f"  {m} names {rule}, now in {new}")
             return 1
     records = without_instance({module(str(p.relative_to(ROOT))): p.read_text(encoding="utf-8")
-                                for p in (ROOT / "OSR" / "Rubi").glob("Chapter*/NoInstance.lean")}, changed)
+                                for p in no_instance_files(ROOT)}, changed)
     for m, names in sorted(records.items()):
         print(f"{m} proves that rules have no instance whose statements change; it is built too: {', '.join(names)}")
     planned = {*map(module, lean), *records, *variant_modules(rows, changed, proved)}
