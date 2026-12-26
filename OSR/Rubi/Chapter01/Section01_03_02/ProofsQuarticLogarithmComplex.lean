@@ -46,7 +46,6 @@ def quarticComplexResult (σ : ℤ) : Expr :=
 /-- Use the root of the actual radicand, and take the logarithm of `L` off its cut. -/
 def rubi01_03_02Rule015XOverSqrtQuarticClosedFormComplexForm : CalculusRule := { quarticRule with
   id := "integration.rubi01_03_02Rule015XOverSqrtQuarticClosedFormComplexForm"
-  legacyId := none
   result := quarticComplexResult 1
   offCutComplex := [quarticComplexFactorExpr 1]
   description := "Quartic radical: complex logarithm of the normalized factor" }
@@ -54,7 +53,6 @@ def rubi01_03_02Rule015XOverSqrtQuarticClosedFormComplexForm : CalculusRule := {
 /-- The complementary chart takes the logarithm of `−L` off its cut. -/
 def rubi01_03_02Rule015XOverSqrtQuarticClosedFormNegativeComplexForm : CalculusRule := { quarticRule with
   id := "integration.rubi01_03_02Rule015XOverSqrtQuarticClosedFormNegativeComplexForm"
-  legacyId := none
   result := quarticComplexResult (-1)
   offCutComplex := [quarticComplexFactorExpr (-1)]
   description := "Quartic radical: complex logarithm of the negative normalized factor" }

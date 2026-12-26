@@ -65,7 +65,7 @@ def quarticRationalLogExpr (trinomial : Bool) (σ : ℤ) : Expr :=
     (.app2 .mul (.int 2) (quarticRationalScaleExpr trinomial)))
 
 def quarticRationalComplexChart (trinomial : Bool) (σ : ℤ) (id description : String) : CalculusRule := { quarticRationalSource trinomial with
-  id, legacyId := none, description
+  id, description
   result := quarticRationalLogExpr trinomial σ
   offCutComplex := [quarticRationalCutExpr trinomial σ] }
 
