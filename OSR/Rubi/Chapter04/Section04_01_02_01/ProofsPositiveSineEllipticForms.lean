@@ -1,13 +1,12 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules073To081
-public import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules076To081OfSqrtOfLinearInSinAndSqrtSinInClosedForm
+public import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules076To081OfSqrtOfLinearInSinAndSqrtSinInClosedForm -- shake: keep (export reads the complex proof through this layout module)
 public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules083To088
-import OSR.Toolkit.EllipticPositiveSine
 import OSR.Toolkit.Elliptic
 import OSR.Toolkit.EllipticPi
-import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.EllipticPositiveSine
 import OSR.Toolkit.FractionalRoots
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section
