@@ -1,7 +1,7 @@
 module
 
+public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_01_04_01.StatedRules001To015
-public import OSR.FractionalPower.Functions
 import OSR.Toolkit.RealPowers
 import OSR.Toolkit.SubstitutionDomain
 

@@ -2,9 +2,9 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_03_10.StatedRules001To024AndUnreleasedRule027
 public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.RealPowers
 import OSR.Toolkit.SharedIntegrals
 import OSR.Toolkit.SubstitutionDomain
-import OSR.Toolkit.RealPowers
 
 @[expose] public section
 noncomputable section

@@ -1,8 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_03_10.StatedRules005To028
 public import OSR.HeadSemantics
-import OSR.Toolkit.LinearCombination
+public import OSR.Rubi.Chapter04.Section04_03_10.StatedRules005To028
 import OSR.Toolkit.RealPowers
 import OSR.Toolkit.SubstitutionDomain
 

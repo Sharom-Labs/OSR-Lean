@@ -1,11 +1,10 @@
 module
 
 public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedOffCutConjugateRadicands
-public import OSR.HeadSemantics
 import OSR.Toolkit.BranchCuts
 import OSR.Toolkit.IntegerLiterals
-import OSR.Toolkit.RealRule
 import OSR.Toolkit.RealPowers
+import OSR.Toolkit.RealRule
 import OSR.Toolkit.Trigonometric
 
 @[expose] public section

@@ -1,12 +1,11 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_02_02.StatedRules002To037
 public import OSR.HeadSemantics
+public import OSR.Rubi.Chapter01.Section01_01_02_02.StatedRules002To037
 import OSR.Toolkit.BranchCuts
 import OSR.Toolkit.FractionalRoots
-import OSR.Toolkit.RealPowers
 import OSR.Toolkit.IntegerLiterals
-import OSR.Toolkit.SubstitutionPowers
+import OSR.Toolkit.RealPowers
 import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
