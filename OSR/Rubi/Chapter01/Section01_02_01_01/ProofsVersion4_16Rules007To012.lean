@@ -1,5 +1,6 @@
 module
 
+public import OSR.Rubi.Chapter01.Section01_02_01_01.ProofsSqrtQuadraticSubstitutionComplex
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_02_01_01.StatedRules001To025AndVersion4_16Rules002To012
 import Mathlib.Data.String.Basic
