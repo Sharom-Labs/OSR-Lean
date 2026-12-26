@@ -5,6 +5,8 @@ public import OSR.Toolkit.LinearCombinationNear
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
+import OSR.Rubi.Chapter01.Section01_04_03.ProofsCubicRootOverLinearExpansions -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_04_03.ProofsNestedSquareRootSubstitution -- shake: keep (proof discovery)
 import OSR.Toolkit.General
 import OSR.Toolkit.LinearCombinationRoots
 import OSR.Toolkit.MiscellaneousAlgebraic

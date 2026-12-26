@@ -25,6 +25,23 @@ theorem quadratic_same_discriminant_factor {𝕜 : Type} [CommRing 𝕜] {a b c 
     (b + q + 2 * c * x) * (2 * a + (b + q) * x) = (2 * (b + q)) * (a + b * x + c * x ^ 2) := by
   linear_combination x * hq
 
+/-- The ratio between the square roots of two absolute affine factors and the source root. -/
+theorem sqrt_abs_affine_factors_div_sqrt_quadratic {a b c q x : ℝ} (hq : q ^ 2 = b ^ 2 + -1 * 4 * a * c)
+    (hbq : b + q ≠ 0) (h : 0 < a + b * x + c * x ^ 2) :
+    0 < |b + q + 2 * c * x| ∧ 0 < |2 * a + (b + q) * x| ∧
+      √|b + q + 2 * c * x| * √|2 * a + (b + q) * x| * (√(a + b * x + c * x ^ 2))⁻¹ =
+        √|2 * (b + q)| := by
+  have fac := quadratic_same_discriminant_factor hq x
+  have h0 := (Real.sqrt_pos.2 h).ne'
+  have hK : √|b + q + 2 * c * x| * √|2 * a + (b + q) * x| =
+      √|2 * (b + q)| * √(a + b * x + c * x ^ 2) := by
+    rw [← Real.sqrt_mul (abs_nonneg _), ← abs_mul, fac, abs_mul, abs_of_pos h, Real.sqrt_mul (abs_nonneg _)]
+  have n1 : a + b * x + c * x ^ 2 ≠ 0 := h.ne'
+  have fac0 : (b + q + 2 * c * x) * (2 * a + (b + q) * x) ≠ 0 :=
+    fun z => mul_ne_zero (mul_ne_zero two_ne_zero hbq) n1 (fac ▸ z)
+  refine ⟨abs_pos.mpr (left_ne_zero_of_mul fac0), abs_pos.mpr (right_ne_zero_of_mul fac0), ?_⟩
+  rw [hK, mul_assoc, mul_inv_cancel₀ h0, mul_one]
+
 theorem hasNonzeroDerivativeNear_affine_of_slope_ne_zero {A B t : ℂ} (hB : B ≠ 0) :
     HasNonzeroDerivativeNear t (fun x => A + B * x) :=
   hasNonzeroDerivativeNear_of_hasDerivAt (fun v => ((hasDerivAt_id' v).const_mul B).const_add A)
