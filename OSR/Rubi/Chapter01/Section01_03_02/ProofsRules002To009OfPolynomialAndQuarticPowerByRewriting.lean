@@ -2,7 +2,11 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_03_02.StatedRules001To015
 public import OSR.Toolkit.LinearCombinationNear
+import Mathlib.Tactic.TypeStar
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.ExcludedPoints
+import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LinearCombinationRoots
 
 @[expose] public section
@@ -832,6 +836,88 @@ theorem rubi01_03_02Rule009XPowerTimesPolynomialTimesQuarticPowerRewriting_holds
 theorem rubi01_03_02Rule009XPowerTimesPolynomialTimesQuarticPowerRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_02Rule009XPowerTimesPolynomialTimesQuarticPowerRewriting.heads rubi01_03_02Rule009XPowerTimesPolynomialTimesQuarticPowerRewriting .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_03_02Rule009XPowerTimesPolynomialTimesQuarticPowerRewriting.heads, Heads.isPolynomial],
       fun E _ => ⟨rubi01_03_02Rule009XPowerTimesPolynomialTimesQuarticPowerRewriting_excluded_points_isolated (InterpretationLawsNearPoint.complexWithHeads E), rubi01_03_02Rule009XPowerTimesPolynomialTimesQuarticPowerRewriting_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E)⟩⟩
+
+end
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+attribute [local simp] intValue_neg_one intValue_two intValue_four
+
+private def negativeQuarticLeadingSample {𝕜 : Type*} [Ring 𝕜] (s : String) : 𝕜 :=
+  if s = "a" then 71 else if s = "b" then 96 else if s = "c" then -10 else -1
+
+/-- At `a=71`, `b=96`, `c=-10`, `e=-1`, `x=1` the quartic equals 156, but
+its printed result requires `√e`. The parameter equations hold exactly. -/
+theorem rubi01_03_02Rule015XOverSqrtQuarticClosedForm_not_holds_real :
+    ¬CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_02Rule015XOverSqrtQuarticClosedForm.heads rubi01_03_02Rule015XOverSqrtQuarticClosedForm .real := by
+  intro h
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  let I := FieldInterpretation.real.withHeadInterpretation E
+  let P := PowerExtension.realWithHeads E
+  have K := PowerDerivativeLaws.realWithHeads E
+  have hc : ∀ c ∈ rubi01_03_02Rule015XOverSqrtQuarticClosedForm.conditions,
+      ConditionHoldsWithPowers I P negativeQuarticLeadingSample c := by
+    norm_num [rubi01_03_02Rule015XOverSqrtQuarticClosedForm, negativeQuarticLeadingSample, ConditionHoldsWithPowers,
+      DefinedWithPowers, evalWithPowers, I, P, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation]
+    have e2 : P.pow (-10 : ℝ) 2 = (-10 : ℝ) ^ (2 : ℕ) := by
+      convert K.pow_int (-10) 2 using 1; norm_num
+    have e3 : P.pow (-10 : ℝ) 3 = (-10 : ℝ) ^ (3 : ℕ) := by
+      convert K.pow_int (-10) 3 using 1; norm_num
+    have e96 : P.pow (96 : ℝ) 2 = (96 : ℝ) ^ (2 : ℕ) := by
+      convert K.pow_int 96 2 using 1; norm_num
+    norm_num [show (PowerExtension.realWithHeads E) = P from rfl, e2, e3, e96]
+  have hF : ∀ᶠ x in 𝓝 (1 : ℝ), DefinedWithPowers I P (Function.update negativeQuarticLeadingSample "x" x)
+      rubi01_03_02Rule015XOverSqrtQuarticClosedForm.body := by
+    have dq : ContinuousAt (fun x : ℝ => 71 + 96 * x - 10 * x ^ 2 - x ^ 4) 1 := by fun_prop
+    have near := dq (isOpen_Ioi.mem_nhds (show ((fun x : ℝ => 71 + 96 * x - 10 * x ^ 2 - x ^ 4) 1) > 0 from by norm_num))
+    filter_upwards [near] with x hx
+    change (71 + 96 * x - 10 * x ^ 2 - x ^ 4) > 0 at hx
+    have hsqrt : Real.sqrt (71 + 96 * x - 10 * x ^ 2 - x ^ 4) ≠ 0 := ne_of_gt (Real.sqrt_pos.2 hx)
+    have e : (71 : ℝ) + 96 * x + -10 * x ^ 2 - x ^ 4 = 71 + 96 * x - 10 * x ^ 2 - x ^ 4 := by ring
+    simp [rubi01_03_02Rule015XOverSqrtQuarticClosedForm, negativeQuarticLeadingSample, DefinedWithPowers, evalWithPowers,
+      I, P, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation, K.pow_int _ 2, K.pow_int _ 4, zpow_natCast,
+      neg_mul, ← sub_eq_add_neg, e, hx, hsqrt, PowerExtension.realWithHeads]
+    linarith only [hx]
+  have bad := (h.2 E hE negativeQuarticLeadingSample hc 1 hF).1.self_of_nhds
+  norm_num [rubi01_03_02Rule015XOverSqrtQuarticClosedForm, negativeQuarticLeadingSample, DefinedWithPowers, evalWithPowers,
+    FieldInterpretation.real, FieldInterpretation.withHeadInterpretation, PowerExtension.realWithHeads] at bad
+
+/-- At `a=71`, `b=96`, `c=-10`, `e=-1`, `x=1` the quartic equals 156, but
+its printed result requires `√e`. The parameter equations hold exactly. -/
+theorem rubi01_03_02Rule015XOverSqrtQuarticClosedForm_not_holds_complex :
+    ¬CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_02Rule015XOverSqrtQuarticClosedForm.heads rubi01_03_02Rule015XOverSqrtQuarticClosedForm .complex := by
+  intro h
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  let I := FieldInterpretation.complex.withHeadInterpretation E
+  let P := PowerExtension.complexWithHeads E
+  have K := PowerDerivativeLaws.complexWithHeads E
+  have hc : ∀ c ∈ rubi01_03_02Rule015XOverSqrtQuarticClosedForm.conditions,
+      ConditionHoldsWithPowers I P negativeQuarticLeadingSample c := by
+    norm_num [rubi01_03_02Rule015XOverSqrtQuarticClosedForm, negativeQuarticLeadingSample, ConditionHoldsWithPowers,
+      DefinedWithPowers, evalWithPowers, I, P, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation]
+    have e2 : P.pow (-10 : ℂ) 2 = (-10 : ℂ) ^ (2 : ℕ) := by
+      convert K.pow_int (-10) 2 using 1; norm_num
+    have e3 : P.pow (-10 : ℂ) 3 = (-10 : ℂ) ^ (3 : ℕ) := by
+      convert K.pow_int (-10) 3 using 1; norm_num
+    have e96 : P.pow (96 : ℂ) 2 = (96 : ℂ) ^ (2 : ℕ) := by
+      convert K.pow_int 96 2 using 1; norm_num
+    norm_num [show (PowerExtension.complexWithHeads E) = P from rfl, e2, e3, e96]
+  have hF : ∀ᶠ x in 𝓝 (1 : ℂ), DefinedWithPowers I P (Function.update negativeQuarticLeadingSample "x" x)
+      rubi01_03_02Rule015XOverSqrtQuarticClosedForm.body := by
+    have dq : ContinuousAt (fun x : ℂ => 71 + 96 * x - 10 * x ^ 2 - x ^ 4) 1 := by fun_prop
+    have near := dq (Complex.isOpen_slitPlane.mem_nhds (show ((fun x : ℂ => 71 + 96 * x - 10 * x ^ 2 - x ^ 4) 1) ∈ Complex.slitPlane from Or.inl (by norm_num)))
+    filter_upwards [near] with x hx
+    change (71 + 96 * x - 10 * x ^ 2 - x ^ 4) ∈ Complex.slitPlane at hx
+    have hsqrt : ComplexFunctions.sqrt (71 + 96 * x - 10 * x ^ 2 - x ^ 4) ≠ 0 := (complex_sqrt_eq_zero _).not.mpr (Complex.slitPlane_ne_zero hx)
+    have e : (71 : ℂ) + 96 * x + -10 * x ^ 2 - x ^ 4 = 71 + 96 * x - 10 * x ^ 2 - x ^ 4 := by ring
+    simp [rubi01_03_02Rule015XOverSqrtQuarticClosedForm, negativeQuarticLeadingSample, DefinedWithPowers, evalWithPowers,
+      I, P, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, K.pow_int _ 2, K.pow_int _ 4, zpow_natCast,
+      neg_mul, ← sub_eq_add_neg, e, hx, hsqrt, PowerExtension.complexWithHeads]
+  have bad := (h.2 E hE negativeQuarticLeadingSample hc 1 hF).1.self_of_nhds
+  norm_num [rubi01_03_02Rule015XOverSqrtQuarticClosedForm, negativeQuarticLeadingSample, DefinedWithPowers, evalWithPowers,
+    FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads, Complex.mem_slitPlane_iff, Complex.cpow_ofNat] at bad
 
 end
 
