@@ -2,7 +2,17 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_05_03_01.ProofsRules003To004OfCscAndLinearInCsc
 public import OSR.Toolkit.LinearCombination
-import OSR.Rubi.Chapter04.Section04_05_03_01.ProofsRules026To044OfLinearInCscAndCscPowerByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_05_03_01.ProofsRule026PowerOfLinearInCscTimesCscPowerTimesLinearInCscReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_05_03_01.ProofsRule027PowerOfLinearInCscTimesCscPowerTimesLinearInCscReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_05_03_01.ProofsRule028PowerOfLinearInCscTimesCscPowerTimesLinearInCscExpansion -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_05_03_01.ProofsRule029SquareOfLinearInCscTimesCscPowerTimesLinearInCscReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_05_03_01.ProofsRule030PowerOfLinearInCscTimesCscPowerTimesLinearInCscReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_05_03_01.ProofsRule033CscCubedTimesPowerOfLinearInCscTimesLinearInCscReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_05_03_01.ProofsRule034PowerOfLinearInCscTimesCscPowerTimesLinearInCscReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_05_03_01.ProofsRules031To032OfPowerOfLinearInCscAndCscPowerAndLinearInCscByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_05_03_01.ProofsRules035To038OfPowerOfLinearInCscAndCscPowerAndLinearInCscByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_05_03_01.ProofsRules039To040WithPowersOfLinearInCscAndCsc -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_05_03_01.ProofsRules042To044OfLinearInCsc -- shake: keep (proof discovery)
 
 @[expose] public section
 noncomputable section
