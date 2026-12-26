@@ -1,6 +1,6 @@
 module
 
-public import OSR.FractionalPower.Functions
+public import OSR.HeadSemantics
 public import OSR.Toolkit.RealPowers
 import OSR.Toolkit.IntegerLiterals
 

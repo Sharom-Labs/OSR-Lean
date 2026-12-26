@@ -2,7 +2,7 @@ module
 
 public import OSR.Rubi.Chapter08.Section08_02.StatedRules001To018OfPowersOfFresnelSAndFresnelC
 public import OSR.Toolkit.RealLogarithmicIntegralParts
-public import OSR.Toolkit.ErrorIntegrals
+import OSR.Toolkit.ErrorIntegrals
 import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section

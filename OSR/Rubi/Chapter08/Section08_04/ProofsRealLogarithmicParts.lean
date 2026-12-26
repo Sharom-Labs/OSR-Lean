@@ -2,7 +2,7 @@ module
 
 public import OSR.Rubi.Chapter08.Section08_04.StatedRules003To004
 public import OSR.Toolkit.RealLogarithmicIntegralParts
-public import OSR.Rubi.Chapter08.Section08_04.Lemmas
+import OSR.Rubi.Chapter08.Section08_04.Lemmas
 import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section
