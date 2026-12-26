@@ -376,7 +376,7 @@ noncomputable def orderTestSquaredPoleSample : String → ℝ
   | "p" => -(1 / 2)
   | _ => 1
 
-private theorem artanh_half_posSquaredPole : 0 < Real.artanh (1 / 2) := by
+private theorem artanh_half_pos_at_squared_pole : 0 < Real.artanh (1 / 2) := by
   rw [Real.artanh_eq_half_log (show (1 / 2 : ℝ) ∈ Set.Icc (-1) 1 by constructor <;> norm_num)]
   norm_num
   positivity
@@ -385,7 +385,7 @@ theorem rubi07_03_04Rule029PowerOfLinearInArctanhOverQuadraticBinomialSquaredRed
     (∀ c ∈ rubi07_03_04Rule029PowerOfLinearInArctanhOverQuadraticBinomialSquaredReductionWithoutOrderTest.conditions, ConditionHoldsWithPowers FieldInterpretation.real PowerExtension.real orderTestSquaredPoleSample c) ∧
     DefinedWithPowers FieldInterpretation.real PowerExtension.real (Function.update orderTestSquaredPoleSample "x" (1 / 2)) rubi07_03_04Rule029PowerOfLinearInArctanhOverQuadraticBinomialSquaredReductionWithoutOrderTest.body ∧
     ¬ (∀ c ∈ rubi07_03_04Rule029PowerOfLinearInArctanhOverQuadraticBinomialSquaredReduction.conditions, ConditionHoldsWithPowers FieldInterpretation.real PowerExtension.real orderTestSquaredPoleSample c) := by
-  have hp : (0 : ℝ) < 4 + 2 * Real.artanh (1 / 2) := by have := artanh_half_posSquaredPole; positivity
+  have hp : (0 : ℝ) < 4 + 2 * Real.artanh (1 / 2) := by have := artanh_half_pos_at_squared_pole; positivity
   refine ⟨?_, ?_, ?_⟩ <;>
     norm_num [rubi07_03_04Rule029PowerOfLinearInArctanhOverQuadraticBinomialSquaredReductionWithoutOrderTest, rubi07_03_04Rule029PowerOfLinearInArctanhOverQuadraticBinomialSquaredReduction, orderTestSquaredPoleSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, Function.update,
       FieldInterpretation.real, PowerExtension.real]
@@ -395,7 +395,7 @@ theorem rubi07_03_04Rule070XTimesPowerOfLinearInArccothOverQuadraticBinomialSqua
     (∀ c ∈ rubi07_03_04Rule070XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredReductionWithoutOrderTest.conditions, ConditionHoldsWithPowers FieldInterpretation.real PowerExtension.real orderTestSquaredPoleSample c) ∧
     DefinedWithPowers FieldInterpretation.real PowerExtension.real (Function.update orderTestSquaredPoleSample "x" 2) rubi07_03_04Rule070XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredReductionWithoutOrderTest.body ∧
     ¬ (∀ c ∈ rubi07_03_04Rule070XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredReduction.conditions, ConditionHoldsWithPowers FieldInterpretation.real PowerExtension.real orderTestSquaredPoleSample c) := by
-  have hp : (0 : ℝ) < 4 + 2 * Real.artanh (1 / 2) := by have := artanh_half_posSquaredPole; positivity
+  have hp : (0 : ℝ) < 4 + 2 * Real.artanh (1 / 2) := by have := artanh_half_pos_at_squared_pole; positivity
   refine ⟨?_, ?_, ?_⟩ <;>
     norm_num [rubi07_03_04Rule070XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredReductionWithoutOrderTest, rubi07_03_04Rule070XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredReduction, orderTestSquaredPoleSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, Function.update,
       FieldInterpretation.real, PowerExtension.real]
@@ -405,7 +405,7 @@ theorem rubi07_03_04Rule073XSquaredTimesPowerOfLinearInArctanhOverQuadraticBinom
     (∀ c ∈ rubi07_03_04Rule073XSquaredTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredReductionWithoutOrderTest.conditions, ConditionHoldsWithPowers FieldInterpretation.real PowerExtension.real orderTestSquaredPoleSample c) ∧
     DefinedWithPowers FieldInterpretation.real PowerExtension.real (Function.update orderTestSquaredPoleSample "x" (1 / 2)) rubi07_03_04Rule073XSquaredTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredReductionWithoutOrderTest.body ∧
     ¬ (∀ c ∈ rubi07_03_04Rule073XSquaredTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredReduction.conditions, ConditionHoldsWithPowers FieldInterpretation.real PowerExtension.real orderTestSquaredPoleSample c) := by
-  have hp : (0 : ℝ) < 4 + 2 * Real.artanh (1 / 2) := by have := artanh_half_posSquaredPole; positivity
+  have hp : (0 : ℝ) < 4 + 2 * Real.artanh (1 / 2) := by have := artanh_half_pos_at_squared_pole; positivity
   refine ⟨?_, ?_, ?_⟩ <;>
     norm_num [rubi07_03_04Rule073XSquaredTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredReductionWithoutOrderTest, rubi07_03_04Rule073XSquaredTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredReduction, orderTestSquaredPoleSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, Function.update,
       FieldInterpretation.real, PowerExtension.real]
@@ -415,7 +415,7 @@ theorem rubi07_03_04Rule074XSquaredTimesPowerOfLinearInArccothOverQuadraticBinom
     (∀ c ∈ rubi07_03_04Rule074XSquaredTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredReductionWithoutOrderTest.conditions, ConditionHoldsWithPowers FieldInterpretation.real PowerExtension.real orderTestSquaredPoleSample c) ∧
     DefinedWithPowers FieldInterpretation.real PowerExtension.real (Function.update orderTestSquaredPoleSample "x" 2) rubi07_03_04Rule074XSquaredTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredReductionWithoutOrderTest.body ∧
     ¬ (∀ c ∈ rubi07_03_04Rule074XSquaredTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredReduction.conditions, ConditionHoldsWithPowers FieldInterpretation.real PowerExtension.real orderTestSquaredPoleSample c) := by
-  have hp : (0 : ℝ) < 4 + 2 * Real.artanh (1 / 2) := by have := artanh_half_posSquaredPole; positivity
+  have hp : (0 : ℝ) < 4 + 2 * Real.artanh (1 / 2) := by have := artanh_half_pos_at_squared_pole; positivity
   refine ⟨?_, ?_, ?_⟩ <;>
     norm_num [rubi07_03_04Rule074XSquaredTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredReductionWithoutOrderTest, rubi07_03_04Rule074XSquaredTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredReduction, orderTestSquaredPoleSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, Function.update,
       FieldInterpretation.real, PowerExtension.real]
