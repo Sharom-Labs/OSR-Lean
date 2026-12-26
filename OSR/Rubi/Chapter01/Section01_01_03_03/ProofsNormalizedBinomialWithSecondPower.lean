@@ -24,10 +24,10 @@ local notation "W" => Expr.pow (Expr.app2 OSR.BinaryOperation.add (Expr.var "c")
 
 theorem rubi01_01_03_03Rule067TwoBinomialPowersRewritingConstantScale_holds_real :
     rubi01_01_03_03Rule067TwoBinomialPowersRewritingConstantScale.HoldsForAllExponents .real :=
-  normalizedBinomialConstantScale_holds_real true W
+  normalized_binomial_constant_scale_holds_real true W
 
 theorem rubi01_01_03_03Rule067TwoBinomialPowersRewritingConstantScale_holds_complex :
     rubi01_01_03_03Rule067TwoBinomialPowersRewritingConstantScale.HoldsForAllExponents .complex :=
-  normalizedBinomialConstantScale_holds_complex true W
+  normalized_binomial_constant_scale_holds_complex true W
 
 end OSR.Rubi

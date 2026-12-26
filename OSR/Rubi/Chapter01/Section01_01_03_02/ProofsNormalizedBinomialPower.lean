@@ -26,9 +26,9 @@ local notation "rule" => rubi01_01_03_02Rule105XPowerTimesBinomialPowerRewriting
 
 
 theorem rubi01_01_03_02Rule105XPowerTimesBinomialPowerRewritingConstantScale_holds_real : (rule).HoldsForAllExponents .real :=
-  normalizedBinomialConstantScale_holds_real false (.pow (.app2 .mul (.var "c") (.var "x")) (.var "m"))
+  normalized_binomial_constant_scale_holds_real false (.pow (.app2 .mul (.var "c") (.var "x")) (.var "m"))
 
 theorem rubi01_01_03_02Rule105XPowerTimesBinomialPowerRewritingConstantScale_holds_complex : (rule).HoldsForAllExponents .complex :=
-  normalizedBinomialConstantScale_holds_complex false (.pow (.app2 .mul (.var "c") (.var "x")) (.var "m"))
+  normalized_binomial_constant_scale_holds_complex false (.pow (.app2 .mul (.var "c") (.var "x")) (.var "m"))
 
 end OSR.Rubi
