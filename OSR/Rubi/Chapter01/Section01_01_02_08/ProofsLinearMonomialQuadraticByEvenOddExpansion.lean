@@ -75,12 +75,15 @@ theorem rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerE
   rw [p2.2, p3.2, e1]
   exact key _ _ _ r2
 
-theorem rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansionNonnegativeIntegerPower_holds_real : CalculusRule.HoldsForAllExponentsWithHeads [Heads.finiteSum, Heads.binomial] rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansionNonnegativeIntegerPower .real :=
-  ⟨by simp [AllHeadsHaveMeaning, Heads.finiteSum, Heads.binomial],
-      fun E hE => rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansionNonnegativeIntegerPower_holds_of_laws (PolynomialLawsNearPoint.realWithHeads E) (hE Heads.finiteSum (by simp) _ rfl) (hE Heads.binomial (by simp) _ rfl)⟩
+def rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansionNonnegativeIntegerPower.heads : List HeadSemantics :=
+  [Heads.finiteSum, Heads.binomial]
 
-theorem rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansionNonnegativeIntegerPower_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads [Heads.finiteSum, Heads.binomial] rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansionNonnegativeIntegerPower .complex :=
-  ⟨by simp [AllHeadsHaveMeaning, Heads.finiteSum, Heads.binomial],
-      fun E hE => rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansionNonnegativeIntegerPower_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E) (hE Heads.finiteSum (by simp) _ rfl) (hE Heads.binomial (by simp) _ rfl)⟩
+theorem rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansionNonnegativeIntegerPower_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansionNonnegativeIntegerPower.heads rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansionNonnegativeIntegerPower .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansionNonnegativeIntegerPower.heads, Heads.finiteSum, Heads.binomial],
+      fun E hE => rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansionNonnegativeIntegerPower_holds_of_laws (PolynomialLawsNearPoint.realWithHeads E) (hE Heads.finiteSum (by simp [rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansionNonnegativeIntegerPower.heads]) _ rfl) (hE Heads.binomial (by simp [rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansionNonnegativeIntegerPower.heads]) _ rfl)⟩
+
+theorem rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansionNonnegativeIntegerPower_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansionNonnegativeIntegerPower.heads rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansionNonnegativeIntegerPower .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansionNonnegativeIntegerPower.heads, Heads.finiteSum, Heads.binomial],
+      fun E hE => rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansionNonnegativeIntegerPower_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E) (hE Heads.finiteSum (by simp [rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansionNonnegativeIntegerPower.heads]) _ rfl) (hE Heads.binomial (by simp [rubi01_01_02_08Rule046XPowerTimesLinearPowerTimesQuadraticBinomialPowerExpansionNonnegativeIntegerPower.heads]) _ rfl)⟩
 
 end OSR.Rubi
