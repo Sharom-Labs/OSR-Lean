@@ -186,10 +186,10 @@ def cubicConstantHeads : HeadInterpretation ℂ :=
     fn := fun _ _ => 1
     fnDefined := fun _ _ => True }
 
-private theorem cubicConstantPolynomial : Heads.polynomialOfFunction (fun _ : ℂ => (1 : ℂ)) = 1 :=
+private theorem cubic_constant_polynomial : Heads.polynomialOfFunction (fun _ : ℂ => (1 : ℂ)) = 1 :=
   Heads.polynomialOfFunction_eq (fun _ => by simp)
 
-private theorem cubicConstantIsPolynomial : Heads.IsPolynomialFunction
+private theorem cubic_constant_is_polynomial : Heads.IsPolynomialFunction
     (⟨fun _ : ℂ => 1, fun _ => True⟩ : PartialFunction ℂ) := ⟨1, by simp⟩
 
 /-- The complex cubic may have a nonreal constant term. -/
@@ -202,7 +202,7 @@ theorem rubi01_01_03_07Rule026PolynomialOverCubicBinomialExpansionDefinedCubeRoo
   norm_num [rubi01_01_03_07Rule026PolynomialOverCubicBinomialExpansionDefinedCubeRoot, rubi01_01_03_07Rule026PolynomialOverCubicBinomialExpansion, AllConditionsHold, ConditionHolds, TermIsDefined, exprValue,
     conditionHoldsWithPowers_pred, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, DefinedArgumentsWithPowers, evalArgumentsWithPowers, DefinedSomewhereWithPowers, eval, evalArguments, DefinedSomewhere, Defined, DefinedArguments,
     evalBodiesAsFunctionsWithPowers, evalBodiesAsFunctions, evalBodies, cubicConstantHeads, HeadInterpretation.ofList, lookupMeaning, Heads.isPolynomial,
-    Heads.polynomialDegree, Heads.isPolynomialMeaning, Heads.polynomialDegreeMeaning, cubicConstantPolynomial, cubicConstantIsPolynomial,
+    Heads.polynomialDegree, Heads.isPolynomialMeaning, Heads.polynomialDegreeMeaning, cubic_constant_polynomial, cubic_constant_is_polynomial,
     FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex, PowerExtension.complexWithHeads,
     PowerExtension.complex, Complex.mem_slitPlane_iff, Expr.closed, Function.update, one_third_int_or_iff]
 
@@ -216,7 +216,7 @@ theorem rubi01_01_03_07Rule027PolynomialOverCubicBinomialExpansionDefinedCubeRoo
   norm_num [rubi01_01_03_07Rule027PolynomialOverCubicBinomialExpansionDefinedCubeRoot, rubi01_01_03_07Rule027PolynomialOverCubicBinomialExpansion, AllConditionsHold, ConditionHolds, TermIsDefined, exprValue,
     conditionHoldsWithPowers_pred, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, DefinedArgumentsWithPowers, evalArgumentsWithPowers, DefinedSomewhereWithPowers, eval, evalArguments, DefinedSomewhere, Defined, DefinedArguments,
     evalBodiesAsFunctionsWithPowers, evalBodiesAsFunctions, evalBodies, cubicConstantHeads, HeadInterpretation.ofList, lookupMeaning, Heads.isPolynomial,
-    Heads.polynomialDegree, Heads.isPolynomialMeaning, Heads.polynomialDegreeMeaning, cubicConstantPolynomial, cubicConstantIsPolynomial,
+    Heads.polynomialDegree, Heads.isPolynomialMeaning, Heads.polynomialDegreeMeaning, cubic_constant_polynomial, cubic_constant_is_polynomial,
     FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex, PowerExtension.complexWithHeads,
     PowerExtension.complex, Complex.mem_slitPlane_iff, Expr.closed, Function.update, one_third_int_or_iff]
 
