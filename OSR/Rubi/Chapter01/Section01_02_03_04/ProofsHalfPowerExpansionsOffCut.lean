@@ -1,7 +1,7 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules001To115AndUnreleasedRules119To120AndVersion4_16Rules011To084
+public import OSR.Toolkit.LinearCombinationNear
 import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.HalfPowerExpansionOnSlit
 import OSR.Toolkit.PowerSplit
@@ -32,7 +32,8 @@ def rubi01_02_03_04Rule039XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffC
 /-- The expansion uses only arithmetic and powers. -/
 noncomputable def rubi01_02_03_04Rule039XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffCut.heads : List HeadSemantics := []
 
-private theorem rubi01_02_03_04Rule039XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffCut_on_slit (N : InterpretationLawsNearPoint I P)
+/-- Shared algebraic proof on the domain of the half power. -/
+theorem rubi01_02_03_04Rule039XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffCut_on_slit (N : InterpretationLawsNearPoint I P)
     (H : ∀ u p, P.powDefined u p → (¬ ∃ k : ℤ, p = k) → I.rootDefined u 2) :
     ReductionHoldsForAllExponents I P "x" rubi01_02_03_04Rule039XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffCut.conditions
       (undefinedOnBranchCutsOf rubi01_02_03_04Rule039XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffCut.body [.var "x"])
@@ -104,7 +105,8 @@ def rubi01_02_03_04Rule041XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffC
 /-- The expansion uses only arithmetic and powers. -/
 noncomputable def rubi01_02_03_04Rule041XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffCut.heads : List HeadSemantics := []
 
-private theorem rubi01_02_03_04Rule041XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffCut_on_slit (N : InterpretationLawsNearPoint I P)
+/-- Shared algebraic proof on the domain of the half power. -/
+theorem rubi01_02_03_04Rule041XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffCut_on_slit (N : InterpretationLawsNearPoint I P)
     (H : ∀ u p, P.powDefined u p → (¬ ∃ k : ℤ, p = k) → I.rootDefined u 2) :
     ReductionHoldsForAllExponents I P "x" rubi01_02_03_04Rule041XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffCut.conditions
       (undefinedOnBranchCutsOf rubi01_02_03_04Rule041XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffCut.body [.var "x"])
@@ -186,7 +188,6 @@ private theorem rubi01_02_03_04Rule039XPowerTimesBinomialOverTrinomialExpansionH
       FieldInterpretation.complex, PowerExtension.complexWithHeads, Complex.cpow_ofNat,
       intValue?_eq_some_iff, Complex.mem_slitPlane_iff, complex_sqrt_one]
   exact ⟨1, by norm_num⟩
-
 
 private theorem rubi01_02_03_04Rule041XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffCut_applies_complex :
     let r := rubi01_02_03_04Rule041XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffCut
