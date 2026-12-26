@@ -1,7 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_01_03_03.StatedRules004To067
-import OSR.Rubi.Chapter01.Section01_01_03_02.ProofsNormalizedBinomialPower
+import OSR.Toolkit.NormalizedBinomialPower
 
 @[expose] public section
 noncomputable section
@@ -9,7 +9,7 @@ noncomputable section
 /-! # Normalize the first binomial without changing the second -/
 
 namespace OSR.Rubi
-open OSR OSR.Calculus OSR.FractionalPower
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 /-- For integral `p` or positive real `a`, the factor pulled out is `a^p`. -/
 def rubi01_01_03_03Rule067TwoBinomialPowersRewritingConstantScale : CalculusRule := { rubi01_01_03_03Rule067TwoBinomialPowersRewriting with
