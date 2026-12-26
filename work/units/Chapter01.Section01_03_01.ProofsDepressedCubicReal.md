@@ -1,16 +1,16 @@
-# Chapter01.Section01_03_01.ProofsRules002To018OfCubicPowerAndLinearPowerByRewriting: 1.3.1 u (a+b x+c x^2+d x^3)^p
+# Chapter01.Section01_03_01.ProofsDepressedCubicReal: 1.3.1 u (a+b x+c x^2+d x^3)^p
 
-File: `OSR/Rubi/Chapter01/Section01_03_01/ProofsRules002To018OfCubicPowerAndLinearPowerByRewriting.lean`. Claimed by: nobody (open).
+File: `OSR/Rubi/Chapter01/Section01_03_01/ProofsDepressedCubicReal.lean`. Claimed by: nobody (open).
 Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn).
 
 2 open rules, easiest first.
 ### 1.3.1 #5 `rubi01_03_01Rule005CubicPowerRewriting` (hard)
 
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi01_03_01Rule005CubicPowerRewriting_holds_real_integer_exponents`, `rubi01_03_01Rule005CubicPowerRewriting_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
+- Open: ℂ; ℝ proved, ℂ unproved. Task: prove or refute.
+- Theorems to add: `rubi01_03_01Rule005CubicPowerRewriting_holds_complex_integer_exponents`, `rubi01_03_01Rule005CubicPowerRewriting_holds_complex` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
 - Exponents: symbolic exponent (p): fully proved only under fractional_powers/1.
 - Result has 1 residual integral(s).
-- Closest proved rule: 1.2.2.4 #66, `OSR.Rubi.rubi01_02_02_04Rule066XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion_holds_real` in `OSR.Rubi.Chapter01.Section01_02_02_04.ProofsRules064To066OfXPowerAndQuadraticBinomialByExpansion` (similarity 0.68).
+- Closest proved rule: 1.3.1 #5, `OSR.Rubi.rubi01_03_01Rule005CubicPowerRewritingRealRootFactors_holds_real` in `OSR.Rubi.Chapter01.Section01_03_01.ProofsDepressedCubicReal` (similarity 1.0).
 - Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
 
 ```
@@ -21,11 +21,11 @@ result:     With[{Set[r, Rt[Add[Multiply[-9, a, Power[d, 2]], Multiply[Sqrt[3], 
 
 ### 1.3.1 #16 `rubi01_03_01Rule016LinearPowerTimesCubicPowerRewriting` (hard)
 
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi01_03_01Rule016LinearPowerTimesCubicPowerRewriting_holds_real_integer_exponents`, `rubi01_03_01Rule016LinearPowerTimesCubicPowerRewriting_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
+- Open: ℂ; ℝ proved, ℂ unproved. Task: prove or refute.
+- Theorems to add: `rubi01_03_01Rule016LinearPowerTimesCubicPowerRewriting_holds_complex_integer_exponents`, `rubi01_03_01Rule016LinearPowerTimesCubicPowerRewriting_holds_complex` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
 - Exponents: symbolic exponent (m, p): fully proved only under fractional_powers/1.
 - Result has 1 residual integral(s).
-- Closest proved rule: 1.2.2.4 #66, `OSR.Rubi.rubi01_02_02_04Rule066XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion_holds_real` in `OSR.Rubi.Chapter01.Section01_02_02_04.ProofsRules064To066OfXPowerAndQuadraticBinomialByExpansion` (similarity 0.7).
+- Closest proved rule: 1.3.1 #16, `OSR.Rubi.rubi01_03_01Rule016LinearPowerTimesCubicPowerRewritingRealRootFactors_holds_real` in `OSR.Rubi.Chapter01.Section01_03_01.ProofsDepressedCubicReal` (similarity 1.0).
 - Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
 
 ```

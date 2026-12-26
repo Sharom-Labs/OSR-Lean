@@ -3,7 +3,7 @@
 File: `OSR/Rubi/Chapter01/Section01_04_03/ProofsRules029To053ByExpansion.lean`. Claimed by: dtj2000.
 Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn).
 
-4 open rules, easiest first.
+2 open rules, easiest first.
 ### 1.4.3 #52 `rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm` (medium)
 
 - Open: ℂ; ℝ proved, ℂ unproved. Task: prove or refute.
@@ -30,34 +30,4 @@ result:     Add[Multiply[Sqrt[3], f, Atan[Multiply[Add[1, Multiply[2, Rt[b, 3], 
 pattern:    Int[Multiply[1, Power[Multiply[Add[c_, Multiply[d., x_]], Power[Add[a_, Multiply[b., Power[x_, 3]]], Multiply[1, Power[3, -1]]]], -1]], x_symbol]
 conditions: {FreeQ[{a, b, c, d}, x], EqQ[Add[Multiply[b, Power[c, 3]], Multiply[a, Power[d, 3]]], 0]}
 result:     Add[Multiply[Sqrt[3], Atan[Multiply[Add[1, Multiply[-1, Power[2, Multiply[1, Power[3, -1]]], Rt[b, 3], Add[c, Multiply[-1, d, x]], Power[Multiply[d, Power[Add[a, Multiply[b, Power[x, 3]]], Multiply[1, Power[3, -1]]]], -1]]], Power[Sqrt[3], -1]]], Power[Multiply[Power[2, Multiply[4, Power[3, -1]]], Rt[b, 3], c], -1]], Multiply[Log[Multiply[Power[Add[c, Multiply[d, x]], 2], Add[c, Multiply[-1, d, x]]]], Power[Multiply[Power[2, Multiply[7, Power[3, -1]]], Rt[b, 3], c], -1]], Multiply[-1, 3, Log[Add[Multiply[Rt[b, 3], Add[c, Multiply[-1, d, x]]], Multiply[Power[2, Multiply[2, Power[3, -1]]], d, Power[Add[a, Multiply[b, Power[x, 3]]], Multiply[1, Power[3, -1]]]]]], Power[Multiply[Power[2, Multiply[7, Power[3, -1]]], Rt[b, 3], c], -1]]]
-```
-
-### 1.4.3 #43 `rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution` (hard)
-
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution_holds_real_integer_exponents`, `rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
-- Exponents: no symbolic exponent: a v1 proof is complete.
-- Result has 1 residual integral(s).
-- Closest proved rule: 1.4.3 #41, `OSR.Rubi.rubi01_04_03Rule041LinearOverProductOfLinearAndSqrtCubicBinomialExpansion_holds_real` in `OSR.Rubi.Chapter01.Section01_04_03.ProofsRules029To053ByExpansion` (similarity 0.75).
-- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
-
-```
-pattern:    Int[Multiply[Add[e_, Multiply[f., x_]], Power[Multiply[Add[c_, Multiply[d., x_]], Sqrt[Add[a_, Multiply[b., Power[x_, 3]]]]], -1]], x_symbol]
-conditions: {FreeQ[{a, b, c, d, e, f}, x], NeQ[Add[Multiply[d, e], Multiply[-1, c, f]], 0], EqQ[Add[Multiply[b, Power[e, 3]], Multiply[-1, 2, Add[5, Multiply[3, Sqrt[3]]], a, Power[f, 3]]], 0], NeQ[Add[Multiply[b, Power[c, 3]], Multiply[-1, 2, Add[5, Multiply[-1, 3, Sqrt[3]]], a, Power[d, 3]]], 0]}
-result:     With[{Set[q, Simplify[Multiply[Add[1, Sqrt[3]], f, Power[e, -1]]]]}, Star[Multiply[4, Power[3, Multiply[1, Power[4, -1]]], Sqrt[Add[2, Multiply[-1, Sqrt[3]]]], f, Add[1, Multiply[q, x]], Sqrt[Multiply[Add[1, Multiply[-1, q, x], Multiply[Power[q, 2], Power[x, 2]]], Power[Power[Add[1, Sqrt[3], Multiply[q, x]], 2], -1]]], Power[Multiply[q, Sqrt[Add[a, Multiply[b, Power[x, 3]]]], Sqrt[Multiply[Add[1, Multiply[q, x]], Power[Power[Add[1, Sqrt[3], Multiply[q, x]], 2], -1]]]], -1]], Subst[Int[Multiply[1, Power[Multiply[Add[Multiply[Add[1, Multiply[-1, Sqrt[3]]], d], Multiply[-1, c, q], Multiply[Add[Multiply[Add[1, Sqrt[3]], d], Multiply[-1, c, q]], x]], Sqrt[Add[1, Multiply[-1, Power[x, 2]]]], Sqrt[Add[7, Multiply[-1, 4, Sqrt[3]], Power[x, 2]]]], -1]], x], x, Multiply[Add[-1, Sqrt[3], Multiply[-1, q, x]], Power[Add[1, Sqrt[3], Multiply[q, x]], -1]]]]]
-```
-
-### 1.4.3 #44 `rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution` (hard)
-
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution_holds_real_integer_exponents`, `rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
-- Exponents: no symbolic exponent: a v1 proof is complete.
-- Result has 1 residual integral(s).
-- Closest proved rule: 1.4.3 #41, `OSR.Rubi.rubi01_04_03Rule041LinearOverProductOfLinearAndSqrtCubicBinomialExpansion_holds_real` in `OSR.Rubi.Chapter01.Section01_04_03.ProofsRules029To053ByExpansion` (similarity 0.74).
-- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
-
-```
-pattern:    Int[Multiply[Add[e_, Multiply[f., x_]], Power[Multiply[Add[c_, Multiply[d., x_]], Sqrt[Add[a_, Multiply[b., Power[x_, 3]]]]], -1]], x_symbol]
-conditions: {FreeQ[{a, b, c, d, e, f}, x], NeQ[Add[Multiply[d, e], Multiply[-1, c, f]], 0], EqQ[Add[Multiply[b, Power[e, 3]], Multiply[-1, 2, Add[5, Multiply[-1, 3, Sqrt[3]]], a, Power[f, 3]]], 0], NeQ[Add[Multiply[b, Power[c, 3]], Multiply[-1, 2, Add[5, Multiply[3, Sqrt[3]]], a, Power[d, 3]]], 0]}
-result:     With[{Set[q, Simplify[Multiply[Add[-1, Sqrt[3]], f, Power[e, -1]]]]}, Star[Multiply[4, Power[3, Multiply[1, Power[4, -1]]], Sqrt[Add[2, Sqrt[3]]], f, Add[1, Multiply[-1, q, x]], Sqrt[Multiply[Add[1, Multiply[q, x], Multiply[Power[q, 2], Power[x, 2]]], Power[Power[Add[1, Multiply[-1, Sqrt[3]], Multiply[-1, q, x]], 2], -1]]], Power[Multiply[q, Sqrt[Add[a, Multiply[b, Power[x, 3]]]], Sqrt[Multiply[-1, Add[1, Multiply[-1, q, x]], Power[Power[Add[1, Multiply[-1, Sqrt[3]], Multiply[-1, q, x]], 2], -1]]]], -1]], Subst[Int[Multiply[1, Power[Multiply[Add[Multiply[Add[1, Sqrt[3]], d], Multiply[c, q], Multiply[Add[Multiply[Add[1, Multiply[-1, Sqrt[3]]], d], Multiply[c, q]], x]], Sqrt[Add[1, Multiply[-1, Power[x, 2]]]], Sqrt[Add[7, Multiply[4, Sqrt[3]], Power[x, 2]]]], -1]], x], x, Multiply[Add[1, Sqrt[3], Multiply[-1, q, x]], Power[Add[-1, Sqrt[3], Multiply[q, x]], -1]]]]]
 ```
