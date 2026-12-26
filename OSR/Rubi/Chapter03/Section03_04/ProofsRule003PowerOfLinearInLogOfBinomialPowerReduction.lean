@@ -3,7 +3,7 @@ module
 public import OSR.Rubi.Chapter03.Section03_04.StatedRules002To040
 public import OSR.Toolkit.NonzeroFactors
 import OSR.FractionalPower.WithExt
-import OSR.Rubi.Chapter03.Section03_04.ProofsRules002To023OfPowerOfLinearInLogOfBinomialPower
+import OSR.Rubi.Chapter03.Section03_04.ProofsRules002To003ByReduction
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.OffLogLaws
