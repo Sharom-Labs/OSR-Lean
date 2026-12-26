@@ -21,6 +21,9 @@ HEADS["osr1#open_domain"] = ("OSR.Heads.openDomain", "OSR.Heads.DomainConditions
 HEADS["osr1#nonconstant"] = ("OSR.Heads.nonconstant", "OSR.Heads.Nonconstant", ("real", "complex"))
 HEADS["osr1#rewrites"] = ("OSR.Heads.rewrites", "OSR.Heads.Rewrites", ("real", "complex"))
 HEADS["osr1#binomial_sum"] = ("OSR.Heads.binomialSum", "OSR.Heads.BinomialSum", ("real", "complex"))
+for suffix, name in (("quotient", "monomialQuotientHead"), ("remainder", "monomialRemainderHead")):
+    HEADS[f"osr1#monomial_binomial_{suffix}"] = (
+        f"OSR.Toolkit.{name}", "OSR.Toolkit.GeometricDivisionExpressions", ("real", "complex"))
 HEADS["osr1#multiple_angle_sum"] = ("OSR.Heads.multipleAngleSum", "OSR.Heads.MultipleAngleSums", ("real", "complex"))
 HEADS["osr1#multiple_angle_product_sum"] = (
     "OSR.Heads.multipleAngleProductSum", "OSR.Heads.MultipleAngleSums", ("real", "complex"))
