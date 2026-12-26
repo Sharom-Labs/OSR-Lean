@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `6991ad97`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `54b9b525`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -42,7 +42,7 @@ Generated from the status at `6991ad97`. One row per unit of work (a `Proofs<k>`
 | [Chapter01.Section01_02_01_04.ProofsRules032To041](units/Chapter01.Section01_02_01_04.ProofsRules032To041.md) | 1.2.1.4 (a+b x+c x^2)^p (d+e x+f x^2)^q | 2 | 0 / 2 / 0 | open |
 | [Chapter01.Section01_02_01_04Version4_16.ProofsVersion4_16Rules051To066](units/Chapter01.Section01_02_01_04Version4_16.ProofsVersion4_16Rules051To066.md) | 1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p | 2 | 2 / 0 / 0 | open |
 | [Chapter01.Section01_02_01_05.ProofsRules001To033](units/Chapter01.Section01_02_01_05.ProofsRules001To033.md) | 1.2.1.5 (g+h x)^m (a+b x+c x^2)^p (d+e x+f x^2)^q | 1 | 0 / 0 / 1 | open |
-| [Chapter01.Section01_02_01_05.ProofsRules034To058OfLinearByExpansion](units/Chapter01.Section01_02_01_05.ProofsRules034To058OfLinearByExpansion.md) | 1.2.1.5 (g+h x)^m (a+b x+c x^2)^p (d+e x+f x^2)^q | 4 | 0 / 1 / 3 | open |
+| [Chapter01.Section01_02_01_05.ProofsRules051To058WithPowersOfLinear](units/Chapter01.Section01_02_01_05.ProofsRules051To058WithPowersOfLinear.md) | 1.2.1.5 (g+h x)^m (a+b x+c x^2)^p (d+e x+f x^2)^q | 4 | 0 / 1 / 3 | open |
 | [Chapter01.Section01_02_01_09.ProofsRules001To017OfPolynomialByRewriting](units/Chapter01.Section01_02_01_09.ProofsRules001To017OfPolynomialByRewriting.md) | 1.2.1.9 P(x) (a+b x+c x^2)^p (d+e x+f x^2)^q | 2 | 2 / 0 / 0 | open |
 | [Chapter01.Section01_02_02_01.ProofsExteriorQuarticRealForms](units/Chapter01.Section01_02_02_01.ProofsExteriorQuarticRealForms.md) | 1.2.2.1 (a+b x^2+c x^4)^p | 2 | 0 / 0 / 2 | open |
 | [Chapter01.Section01_02_02_01.ProofsExteriorWeightedQuarticRatio](units/Chapter01.Section01_02_02_01.ProofsExteriorWeightedQuarticRatio.md) | 1.2.2.1 (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
@@ -52,7 +52,7 @@ Generated from the status at `6991ad97`. One row per unit of work (a `Proofs<k>`
 | [Chapter01.Section01_02_02_03.ProofsExteriorEllipticERealForms](units/Chapter01.Section01_02_02_03.ProofsExteriorEllipticERealForms.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 3 | 0 / 0 / 3 | open |
 | [Chapter01.Section01_02_02_07.ProofsRules013To016OfQuadraticBinomialInClosedForm](units/Chapter01.Section01_02_02_07.ProofsRules013To016OfQuadraticBinomialInClosedForm.md) | 1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
 | [Chapter01.Section01_02_02_07.ProofsVersion4_16Rules010To016](units/Chapter01.Section01_02_02_07.ProofsVersion4_16Rules010To016.md) | 1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p | 1 | 1 / 0 / 0 | open |
-| [Chapter01.Section01_02_03_03.ProofsRules001To025OfBinomial](units/Chapter01.Section01_02_03_03.ProofsRules001To025OfBinomial.md) | 1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p | 1 | 0 / 0 / 1 | open |
+| [Chapter01.Section01_02_03_03.ProofsRules023To025OfBinomialAndTrinomialByExpansion](units/Chapter01.Section01_02_03_03.ProofsRules023To025OfBinomialAndTrinomialByExpansion.md) | 1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p | 1 | 0 / 0 / 1 | open |
 | [Chapter01.Section01_02_03_04.ProofsRule094XPowerTimesTwoBinomialPowersRewriting](units/Chapter01.Section01_02_03_04.ProofsRule094XPowerTimesTwoBinomialPowersRewriting.md) | 1.2.3.4 (f x)^m (d+e x^n)^q (a+b x^n+c x^(2 n))^p | 1 | 0 / 1 / 0 | open |
 | [Chapter01.Section01_02_04_02.ProofsRules001To021OfXPowerAndPowerOfXPowerSumByReduction](units/Chapter01.Section01_02_04_02.ProofsRules001To021OfXPowerAndPowerOfXPowerSumByReduction.md) | 1.2.4.2 (d x)^m (a x^q+b x^n+c x^(2 n-q))^p | 1 | 0 / 1 / 0 | open |
 | [Chapter01.Section01_03_01.ProofsRules002To018OfCubicPowerAndLinearPowerByRewriting](units/Chapter01.Section01_03_01.ProofsRules002To018OfCubicPowerAndLinearPowerByRewriting.md) | 1.3.1 u (a+b x+c x^2+d x^3)^p | 2 | 0 / 0 / 2 | open |
@@ -69,7 +69,7 @@ Generated from the status at `6991ad97`. One row per unit of work (a `Proofs<k>`
 | [Chapter01.Section01_04_03.ProofsRules056To059OfPolynomialAndCubicBinomialPowerByRewriting](units/Chapter01.Section01_04_03.ProofsRules056To059OfPolynomialAndCubicBinomialPowerByRewriting.md) | 1.4.3 Miscellaneous algebraic functions | 1 | 0 / 0 / 1 | open |
 | [Chapter04.Section04_01_01_02.ProofsRule032CosPowerTimesPowerOfLinearInSinClosedForm](units/Chapter04.Section04_01_01_02.ProofsRule032CosPowerTimesPowerOfLinearInSinClosedForm.md) | 4.1.1.2 (g cos)^p (a+b sin)^m | 1 | 0 / 0 / 1 | open |
 | [Chapter04.Section04_01_01_02.ProofsRule037CosPowerTimesPowerOfLinearInSinClosedForm](units/Chapter04.Section04_01_01_02.ProofsRule037CosPowerTimesPowerOfLinearInSinClosedForm.md) | 4.1.1.2 (g cos)^p (a+b sin)^m | 1 | 0 / 0 / 1 | open |
-| [Chapter04.Section04_01_02_01.ProofsRules051To072](units/Chapter04.Section04_01_02_01.ProofsRules051To072.md) | 4.1.2.1 (a+b sin)^m (c+d sin)^n | 1 | 0 / 0 / 1 | open |
+| [Chapter04.Section04_01_02_01.ProofsRules051To055WithPowersOfLinearInSinBySubstitution](units/Chapter04.Section04_01_02_01.ProofsRules051To055WithPowersOfLinearInSinBySubstitution.md) | 4.1.2.1 (a+b sin)^m (c+d sin)^n | 1 | 0 / 0 / 1 | open |
 | [Chapter04.Section04_01_02_01.ProofsRules076To081OfSqrtOfLinearInSinAndSqrtSinInClosedForm](units/Chapter04.Section04_01_02_01.ProofsRules076To081OfSqrtOfLinearInSinAndSqrtSinInClosedForm.md) | 4.1.2.1 (a+b sin)^m (c+d sin)^n | 1 | 0 / 0 / 1 | open |
 | [Chapter04.Section04_01_02_01.ProofsRules085To088OfProductOfSqrtOfLinearInSinAndSqrtSinInClosedForm](units/Chapter04.Section04_01_02_01.ProofsRules085To088OfProductOfSqrtOfLinearInSinAndSqrtSinInClosedForm.md) | 4.1.2.1 (a+b sin)^m (c+d sin)^n | 3 | 0 / 0 / 3 | open |
 | [Chapter04.Section04_01_02_02.ProofsLocallyConstantFactor](units/Chapter04.Section04_01_02_02.ProofsLocallyConstantFactor.md) | 4.1.2.2 (g cos)^p (a+b sin)^m (c+d sin)^n | 1 | 0 / 1 / 0 | open |

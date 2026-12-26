@@ -1,5 +1,5 @@
 {
- "commit": "6991ad97",
+ "commit": "54b9b525",
  "units": {
   "Chapter01.Section01_01_01_02.ProofsReductions": {
    "unit": "Chapter01.Section01_01_01_02.ProofsReductions",
@@ -2887,9 +2887,9 @@
     "hard": 1
    }
   },
-  "Chapter01.Section01_02_01_05.ProofsRules034To058OfLinearByExpansion": {
-   "unit": "Chapter01.Section01_02_01_05.ProofsRules034To058OfLinearByExpansion",
-   "path": "OSR/Rubi/Chapter01/Section01_02_01_05/ProofsRules034To058OfLinearByExpansion.lean",
+  "Chapter01.Section01_02_01_05.ProofsRules051To058WithPowersOfLinear": {
+   "unit": "Chapter01.Section01_02_01_05.ProofsRules051To058WithPowersOfLinear",
+   "path": "OSR/Rubi/Chapter01/Section01_02_01_05/ProofsRules051To058WithPowersOfLinear.lean",
    "section": "1.2.1.5",
    "title": "(g+h x)^m (a+b x+c x^2)^p (d+e x+f x^2)^q",
    "chapter": 1,
@@ -2927,7 +2927,7 @@
      "similar": {
       "rule": "1.2.1.5 #54",
       "theorem": "OSR.Rubi.rubi01_02_01_05Rule054LinearOverProductOfCubeRootOfQuadraticAndQuadraticRewritingAwayFromBranchCuts_holds_complex",
-      "module": "OSR.Rubi.Chapter01.Section01_02_01_05.ProofsRules034To058OfLinearByExpansion",
+      "module": "OSR.Rubi.Chapter01.Section01_02_01_05.ProofsRules051To058WithPowersOfLinear",
       "similarity": 1.0
      }
     },
@@ -2963,7 +2963,7 @@
      "similar": {
       "rule": "1.2.1.5 #52",
       "theorem": "OSR.Rubi.rubi01_02_01_05Rule052LinearOverProductOfSqrtQuadraticAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts_holds_complex",
-      "module": "OSR.Rubi.Chapter01.Section01_02_01_05.ProofsRules034To058OfLinearByExpansion",
+      "module": "OSR.Rubi.Chapter01.Section01_02_01_05.ProofsRules051To058WithPowersOfLinear",
       "similarity": 1.0
      }
     },
@@ -2999,7 +2999,7 @@
      "similar": {
       "rule": "1.2.1.5 #51",
       "theorem": "OSR.Rubi.rubi01_02_01_05Rule051LinearOverTwoSqrtsOfQuadraticRewritingAwayFromBranchCuts_holds_complex",
-      "module": "OSR.Rubi.Chapter01.Section01_02_01_05.ProofsRules034To058OfLinearByExpansion",
+      "module": "OSR.Rubi.Chapter01.Section01_02_01_05.ProofsRules051To058WithPowersOfLinear",
       "similarity": 1.0
      }
     },
@@ -3740,9 +3740,9 @@
     "easy": 1
    }
   },
-  "Chapter01.Section01_02_03_03.ProofsRules001To025OfBinomial": {
-   "unit": "Chapter01.Section01_02_03_03.ProofsRules001To025OfBinomial",
-   "path": "OSR/Rubi/Chapter01/Section01_02_03_03/ProofsRules001To025OfBinomial.lean",
+  "Chapter01.Section01_02_03_03.ProofsRules023To025OfBinomialAndTrinomialByExpansion": {
+   "unit": "Chapter01.Section01_02_03_03.ProofsRules023To025OfBinomialAndTrinomialByExpansion",
+   "path": "OSR/Rubi/Chapter01/Section01_02_03_03/ProofsRules023To025OfBinomialAndTrinomialByExpansion.lean",
    "section": "1.2.3.3",
    "title": "(d+e x^n)^q (a+b x^n+c x^(2 n))^p",
    "chapter": 1,
@@ -3940,7 +3940,7 @@
      "similar": {
       "rule": "1.2.2.4 #66",
       "theorem": "OSR.Rubi.rubi01_02_02_04Rule066XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion_holds_real",
-      "module": "OSR.Rubi.Chapter01.Section01_02_02_04.ProofsRules053To077OfXPowerAndQuadraticBinomialByExpansion",
+      "module": "OSR.Rubi.Chapter01.Section01_02_02_04.ProofsRules064To066OfXPowerAndQuadraticBinomialByExpansion",
       "similarity": 0.68
      }
     },
@@ -3981,7 +3981,7 @@
      "similar": {
       "rule": "1.2.2.4 #66",
       "theorem": "OSR.Rubi.rubi01_02_02_04Rule066XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion_holds_real",
-      "module": "OSR.Rubi.Chapter01.Section01_02_02_04.ProofsRules053To077OfXPowerAndQuadraticBinomialByExpansion",
+      "module": "OSR.Rubi.Chapter01.Section01_02_02_04.ProofsRules064To066OfXPowerAndQuadraticBinomialByExpansion",
       "similarity": 0.7
      }
     }
@@ -5094,9 +5094,9 @@
     "hard": 1
    }
   },
-  "Chapter04.Section04_01_02_01.ProofsRules051To072": {
-   "unit": "Chapter04.Section04_01_02_01.ProofsRules051To072",
-   "path": "OSR/Rubi/Chapter04/Section04_01_02_01/ProofsRules051To072.lean",
+  "Chapter04.Section04_01_02_01.ProofsRules051To055WithPowersOfLinearInSinBySubstitution": {
+   "unit": "Chapter04.Section04_01_02_01.ProofsRules051To055WithPowersOfLinearInSinBySubstitution",
+   "path": "OSR/Rubi/Chapter04/Section04_01_02_01/ProofsRules051To055WithPowersOfLinearInSinBySubstitution.lean",
    "section": "4.1.2.1",
    "title": "(a+b sin)^m (c+d sin)^n",
    "chapter": 4,
@@ -5134,7 +5134,7 @@
      "similar": {
       "rule": "4.1.2.1 #52",
       "theorem": "OSR.Rubi.rubi04_01_02_01Rule052PowerOfLinearInSinTimesSinPowerSubstitution_holds_real",
-      "module": "OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules051To072",
+      "module": "OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules051To055WithPowersOfLinearInSinBySubstitution",
       "similarity": 1.0
      }
     }

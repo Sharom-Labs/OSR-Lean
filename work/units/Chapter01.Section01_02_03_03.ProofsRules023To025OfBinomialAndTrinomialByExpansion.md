@@ -1,6 +1,6 @@
-# Chapter01.Section01_02_03_03.ProofsRules001To025OfBinomial: 1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p
+# Chapter01.Section01_02_03_03.ProofsRules023To025OfBinomialAndTrinomialByExpansion: 1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p
 
-File: `OSR/Rubi/Chapter01/Section01_02_03_03/ProofsRules001To025OfBinomial.lean`. Claimed by: nobody (open).
+File: `OSR/Rubi/Chapter01/Section01_02_03_03/ProofsRules023To025OfBinomialAndTrinomialByExpansion.lean`. Claimed by: nobody (open).
 Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn).
 
 1 open rules, easiest first.
