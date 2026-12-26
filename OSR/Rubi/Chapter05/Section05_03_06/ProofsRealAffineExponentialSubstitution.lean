@@ -27,8 +27,8 @@ def c := Expr.var "c"
 def m := Expr.var "m"
 def n := Expr.var "n"
 def x := Expr.var "x"
-def T := Expr.app1 .tan x
-def back := div (sub (div T c) a) b
+def tangent := Expr.app1 .tan x
+def back := div (sub (div tangent c) a) b
 def arg := mul c (add a (mul b x))
 def y := Expr.app1 .arctan arg
 
@@ -36,7 +36,7 @@ def chart (r : CalculusRule) : CalculusRule :=
   { r with
     body := mul (.pow x m) (.app1 .exp (mul n y))
     result := div (.var "I1") (mul c b)
-    integrals := [("I1", mul (mul (.pow back m) (.app1 .exp (mul n x))) (add (.int 1) (.pow T (.int 2))))]
+    integrals := [("I1", mul (mul (.pow back m) (.app1 .exp (mul n x))) (add (.int 1) (.pow tangent (.int 2))))]
     substs := [("I1", y)]
     offCutComplex := []
     description := "Use the affine inverse angle as a real coordinate, without splitting the monomial power"
@@ -44,7 +44,7 @@ def chart (r : CalculusRule) : CalculusRule :=
 
 open Lean.Parser.Tactic in
 macro "read_affine_exponential_substitution" loc:(location)? : tactic =>
-  `(tactic| simp [chart, back, arg, y, T, a, b, c, m, n, x,
+  `(tactic| simp [chart, back, arg, y, tangent, a, b, c, m, n, x,
     RealAffineExponentialSubstitution.add, RealAffineExponentialSubstitution.sub,
     RealAffineExponentialSubstitution.mul, RealAffineExponentialSubstitution.div,
     AllConditionsHold, ConditionHolds, TermIsDefined, exprValue, DefinedWithPowers, evalWithPowers,
