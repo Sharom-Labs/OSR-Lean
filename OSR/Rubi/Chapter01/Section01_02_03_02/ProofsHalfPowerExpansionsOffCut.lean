@@ -1,8 +1,7 @@
 module
 
-public import OSR.HeadSemantics
-public import OSR.Toolkit.LinearCombination
 public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedRules005To041AndVersion4_16Rule006
+public import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.HalfPowerExpansionOnSlit
 import OSR.Toolkit.PowerSplit

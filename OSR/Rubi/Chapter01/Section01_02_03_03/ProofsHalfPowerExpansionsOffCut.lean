@@ -1,14 +1,11 @@
 module
 
-public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.LinearCombinationNear
-
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules001To067AndVersion4_16Rules011To012
+public import OSR.Toolkit.LinearCombinationNear
 import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.HalfPowerExpansionOnSlit
 import OSR.Toolkit.PowerSplit
 import OSR.Toolkit.SubstitutionDomain
-
 
 @[expose] public section
 

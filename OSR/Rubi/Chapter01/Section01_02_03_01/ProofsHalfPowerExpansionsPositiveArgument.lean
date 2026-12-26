@@ -1,11 +1,10 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter01.Section01_02_03_01.ProofsHalfPowerExpansionsOffCut
-import OSR.Toolkit.SubstitutionDomain
-import OSR.Toolkit.PowerSplit
 import OSR.Toolkit.HalfPowerPositiveRange
+import OSR.Toolkit.PowerSplit
 import OSR.Toolkit.RealPowers
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 

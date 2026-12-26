@@ -1,10 +1,10 @@
 module
 
+public import OSR.HeadSemantics
 public import OSR.Toolkit.HalfPowerExpansionOnSlit
-import OSR.Toolkit.RealPowers
+import OSR.Toolkit.BranchCuts
 import OSR.Toolkit.IntegerLiterals
-import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
-import Mathlib.Tactic.Linarith
+import OSR.Toolkit.RealPowers
 
 @[expose] public section
 
