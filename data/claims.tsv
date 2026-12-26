@@ -1,9 +1,12 @@
 # Claims of units of work (proofs modules of the core v2 layout), one per line, tab-separated.
 # Written by scripts/work/claims.py sync from the open claim issues; see CONTRIBUTING.md.
 unit	handle	claimed	issue
+Chapter01.Section01_01_01_02.ProofsRules044To049AndVersion4_16Rule031InClosedForm	dtj2000	2026-12-26	84
 Chapter01.Section01_01_01_03.ProofsRules001To025	dtj2000	2026-12-26	84
 Chapter01.Section01_01_01_03.ProofsRules056To069AndVersion4_16Rule053	dtj2000	2026-12-26	84
+Chapter01.Section01_01_01_03.ProofsRules073To078AndVersion4_16Rules061To066InClosedForm	dtj2000	2026-12-26	84
 Chapter01.Section01_01_01_03.ProofsVersion4_16Rules049To069	dtj2000	2026-12-26	84
+Chapter01.Section01_01_02_02.ProofsRule039XPowerTimesQuadraticBinomialPowerClosedForm	dtj2000	2026-12-26	84
 Chapter01.Section01_01_02_03.ProofsCubeRootQuadratics	dtj2000	2026-12-26	84
 Chapter01.Section01_01_02_03.ProofsRules002To024	dtj2000	2026-12-26	84
 Chapter01.Section01_01_02_03.ProofsRules033To050ByExpansion	dtj2000	2026-12-26	84
@@ -12,7 +15,9 @@ Chapter01.Section01_01_02_07.ProofsRules026To041OfLinearPowerByReduction	dtj2000
 Chapter01.Section01_01_02_07.ProofsRules053To067ByRewriting	dtj2000	2026-12-26	84
 Chapter01.Section01_01_02_08.ProofsRules079To103OfLinearPower	dtj2000	2026-12-26	84
 Chapter01.Section01_01_02_09.ProofsRule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedForm	dtj2000	2026-12-26	84
+Chapter01.Section01_01_03_01.ProofsRule043BinomialPowerClosedForm	dtj2000	2026-12-26	84
 Chapter01.Section01_01_03_01.ProofsRules001To029	dtj2000	2026-12-26	84
+Chapter01.Section01_01_03_02.ProofsRule103XPowerTimesBinomialPowerClosedForm	dtj2000	2026-12-26	84
 Chapter01.Section01_01_03_02.ProofsRules019To080OfXPowerByReduction	dtj2000	2026-12-26	84
 Chapter01.Section01_01_03_02.ProofsRules055To074OfXPowerByReduction	dtj2000	2026-12-26	84
 Chapter01.Section01_01_03_03.ProofsRules001To027OfTwoBinomialPowers	dtj2000	2026-12-26	84
