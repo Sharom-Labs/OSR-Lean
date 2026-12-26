@@ -2,7 +2,11 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_01_12.StatedRules003To094
 public import OSR.Toolkit.SubstitutionDomain
-import OSR.Rubi.Chapter04.Section04_01_12.ProofsRules055To070OfXPower -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_12.ProofsRule055XPowerTimesPowerOfSinOfBinomialReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_12.ProofsRule056XPowerTimesPowerOfCosOfBinomialReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_12.ProofsRule057XPowerTimesPowerOfSinOfBinomialReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_12.ProofsRule058XPowerTimesPowerOfCosOfBinomialReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_12.ProofsRules059To070OfXPowerBySubstitution -- shake: keep (proof discovery)
 import OSR.Toolkit.SubstitutionValues
 
 @[expose] public section
