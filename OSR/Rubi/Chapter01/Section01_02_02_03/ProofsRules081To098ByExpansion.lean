@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules001To114AndUnreleasedRules092To099AndVersion4_16Rules007To042
+public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules077To087OfOneOverProductOfQuadraticBinomialAndSqrtQuartic
+public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules088To114OfPowersOfQuadraticBinomialAndQuartic
 public import OSR.Toolkit.ReductionFormula
 import OSR.FractionalPower.RealCounterexample
 import OSR.LinearCombinationOfIntegrals

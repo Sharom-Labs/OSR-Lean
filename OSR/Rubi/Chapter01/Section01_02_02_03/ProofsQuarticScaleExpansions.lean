@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules001To114AndUnreleasedRules092To099AndVersion4_16Rules007To042
+public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules064To076OfQuarticPowerOverQuadraticBinomial
+public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules088To114OfPowersOfQuadraticBinomialAndQuartic
 public import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.DefinedCondition
 import OSR.Toolkit.General

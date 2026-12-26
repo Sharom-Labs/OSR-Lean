@@ -493,6 +493,8 @@ class CheckMine(unittest.TestCase):
                  "C": "S1.rule20 S11.rule2"}
         self.assertEqual(check_mine.not_reached(imports, texts, {"OSR.Rubi.S1.rule2": "New"}),
                          [("B", "OSR.Rubi.S1.rule2", "New")])
+        comments = {"D": 'namespace OSR.Rubi.S1\n/-- rule2 with more conditions -/\ndef a := "rule2" -- rule2'}
+        self.assertEqual(check_mine.not_reached({}, comments, {"OSR.Rubi.S1.rule2": "New"}), [])
 
     def test_dependents(self):
         self.assertEqual(check_mine.dependents(self.imports, "L"), {"P1", "P2", "New"})

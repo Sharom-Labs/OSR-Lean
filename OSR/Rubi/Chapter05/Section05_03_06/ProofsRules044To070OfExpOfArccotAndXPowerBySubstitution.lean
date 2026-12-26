@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules001To077AndVersion4_16Rule033
+public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules043To056OfExpOfArccot
+public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules058To071OfExpOfArccotAndPowersOfQuadraticBinomial
 import OSR.Toolkit.BranchCutConstants
 import OSR.Toolkit.BranchCutSubstitution
 import OSR.Toolkit.ConjugatePowers

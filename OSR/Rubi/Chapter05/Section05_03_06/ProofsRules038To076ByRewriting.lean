@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules001To077AndVersion4_16Rule033
+public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules019To040OfExpOfArctanTimesXPowersOrOfLinear
+public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules072To077AndVersion4_16Rule033WithExpOfArccotOrArccothOfLinear
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.BranchCutSubstitution
 import OSR.Toolkit.ConjugatePowers

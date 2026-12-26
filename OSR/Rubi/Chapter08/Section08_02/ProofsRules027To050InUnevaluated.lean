@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter08.Section08_02.StatedRules001To055
+public import OSR.Rubi.Chapter08.Section08_02.StatedRules019To034OfExpSinOrCosTimesPowersOfFresnelSAndFresnelC
+public import OSR.Rubi.Chapter08.Section08_02.StatedRules035To050OfXPowerTimesSinOrCosTimesPowersOfFresnelSAndFresnelC
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.SubstitutionRule
 

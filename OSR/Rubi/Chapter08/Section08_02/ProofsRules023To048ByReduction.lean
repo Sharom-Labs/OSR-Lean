@@ -1,7 +1,8 @@
 module
 
 public import OSR.FractionalPower.Functions
-public import OSR.Rubi.Chapter08.Section08_02.StatedRules001To055
+public import OSR.Rubi.Chapter08.Section08_02.StatedRules019To034OfExpSinOrCosTimesPowersOfFresnelSAndFresnelC
+public import OSR.Rubi.Chapter08.Section08_02.StatedRules035To050OfXPowerTimesSinOrCosTimesPowersOfFresnelSAndFresnelC
 public import OSR.Toolkit.ErrorIntegrals
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.WithExt

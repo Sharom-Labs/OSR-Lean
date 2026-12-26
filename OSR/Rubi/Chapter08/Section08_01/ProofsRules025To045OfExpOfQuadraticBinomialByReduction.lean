@@ -1,7 +1,7 @@
 module
 
 public import OSR.FractionalPower.Functions
-public import OSR.Rubi.Chapter08.Section08_01.StatedRules001To067
+public import OSR.Rubi.Chapter08.Section08_01.StatedRules025To048OfExpTimesPowersOfErfErfcAndErfi
 public import OSR.Toolkit.ErrorIntegrals
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.WithExt
