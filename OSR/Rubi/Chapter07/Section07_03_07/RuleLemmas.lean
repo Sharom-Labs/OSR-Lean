@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules001To050
+public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules013To024OfArctanhOrArccothOfQuotientOfXBySqrtQuadraticBinomial
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.InverseHyperbolicTangent
 

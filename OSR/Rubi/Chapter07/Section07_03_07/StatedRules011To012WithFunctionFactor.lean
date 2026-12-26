@@ -1,7 +1,6 @@
 module
 
-public import OSR.HeadSemantics
-public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules001To050
+public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules001To012OfArctanhOrArccothOfBinomialPowerOrLinearInExp
 
 @[expose] public section
 

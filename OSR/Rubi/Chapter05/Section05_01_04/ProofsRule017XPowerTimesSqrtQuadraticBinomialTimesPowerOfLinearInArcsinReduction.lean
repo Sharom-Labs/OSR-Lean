@@ -2,7 +2,7 @@ module
 
 public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.InverseFunctions
-public import OSR.Rubi.Chapter05.Section05_01_04.StatedRules001To060
+public import OSR.Rubi.Chapter05.Section05_01_04.StatedRules001To023WithPowersOfLinearInArccosOrArcsin
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 import OSR.Rubi.Chapter05.Section05_01.Lemmas
 import OSR.Toolkit.General

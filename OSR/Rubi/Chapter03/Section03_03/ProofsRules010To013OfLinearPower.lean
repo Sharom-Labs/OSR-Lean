@@ -1,7 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter03.Section03.Lemmas
-public import OSR.Rubi.Chapter03.Section03_03.StatedRules001To057
+public import OSR.Rubi.Chapter03.Section03_03.StatedRules001To013WithPowersOfLinearInLogOfLinear
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style

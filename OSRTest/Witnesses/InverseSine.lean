@@ -7,7 +7,7 @@ public import OSR.Rubi.Chapter05.Section05_01_02.ProofsRules014To016OfXPower
 public import OSR.Rubi.Chapter05.Section05_01_03.ProofsRules017To029WithPowersOfQuadraticBinomial
 public import OSR.Rubi.Chapter05.Section05_01_04.ProofsRules001To002OfXAndQuadraticBinomialBySubstitution
 public import OSR.Rubi.Chapter05.Section05_01_04.ProofsRules047To048OfXPowerAndQuadraticBinomialPowerBySubstitution
-public import OSR.Rubi.Chapter05.Section05_01_04.StatedRules001To060
+public import OSR.Rubi.Chapter05.Section05_01_04.StatedRules001To023WithPowersOfLinearInArccosOrArcsin
 public import OSR.Rubi.Chapter05.Section05_01_06.ProofsRules026To031
 public import OSR.Toolkit.RuleApplicability
 public import OSRTest.Witnesses.SampleValues
