@@ -1,6 +1,6 @@
 # Chapter01.Section01_01_03_01.ProofsRules001To029: 1.1.3.1 (a+b x^n)^p
 
-File: `OSR/Rubi/Chapter01/Section01_01_03_01/ProofsRules001To029.lean`. Claimed by: nobody (open).
+File: `OSR/Rubi/Chapter01/Section01_01_03_01/ProofsRules001To029.lean`. Claimed by: dtj2000.
 Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn).
 
 1 open rules, easiest first.

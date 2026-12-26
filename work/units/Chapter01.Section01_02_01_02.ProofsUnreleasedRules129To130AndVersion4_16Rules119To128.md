@@ -1,6 +1,6 @@
 # Chapter01.Section01_02_01_02.ProofsUnreleasedRules129To130AndVersion4_16Rules119To128: 1.2.1.2 (d+e x)^m (a+b x+c x^2)^p
 
-File: `OSR/Rubi/Chapter01/Section01_02_01_02/ProofsUnreleasedRules129To130AndVersion4_16Rules119To128.lean`. Claimed by: nobody (open).
+File: `OSR/Rubi/Chapter01/Section01_02_01_02/ProofsUnreleasedRules129To130AndVersion4_16Rules119To128.lean`. Claimed by: dtj2000.
 Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn).
 
 2 open rules, easiest first.

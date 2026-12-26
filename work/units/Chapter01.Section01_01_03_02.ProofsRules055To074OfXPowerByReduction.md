@@ -1,6 +1,6 @@
 # Chapter01.Section01_01_03_02.ProofsRules055To074OfXPowerByReduction: 1.1.3.2 (c x)^m (a+b x^n)^p
 
-File: `OSR/Rubi/Chapter01/Section01_01_03_02/ProofsRules055To074OfXPowerByReduction.lean`. Claimed by: nobody (open).
+File: `OSR/Rubi/Chapter01/Section01_01_03_02/ProofsRules055To074OfXPowerByReduction.lean`. Claimed by: dtj2000.
 Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn).
 
 1 open rules, easiest first.

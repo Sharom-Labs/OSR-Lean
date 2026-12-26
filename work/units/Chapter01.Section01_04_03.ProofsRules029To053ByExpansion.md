@@ -1,6 +1,6 @@
 # Chapter01.Section01_04_03.ProofsRules029To053ByExpansion: 1.4.3 Miscellaneous algebraic functions
 
-File: `OSR/Rubi/Chapter01/Section01_04_03/ProofsRules029To053ByExpansion.lean`. Claimed by: nobody (open).
+File: `OSR/Rubi/Chapter01/Section01_04_03/ProofsRules029To053ByExpansion.lean`. Claimed by: dtj2000.
 Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn).
 
 4 open rules, easiest first.

@@ -1,5 +1,5 @@
 {
- "commit": "c5fbd09e",
+ "commit": "ae2dcee1",
  "units": {
   "Chapter01.Section01_01_01_03.ProofsRules001To025": {
    "unit": "Chapter01.Section01_01_01_03.ProofsRules001To025",
@@ -727,7 +727,7 @@
      }
     }
    ],
-   "claimed_by": "",
+   "claimed_by": "dtj2000",
    "counts": {
     "medium": 2,
     "hard": 1
@@ -783,7 +783,7 @@
      }
     }
    ],
-   "claimed_by": "",
+   "claimed_by": "dtj2000",
    "counts": {
     "medium": 1
    }
@@ -833,7 +833,7 @@
      }
     }
    ],
-   "claimed_by": "",
+   "claimed_by": "dtj2000",
    "counts": {
     "medium": 1
    }
@@ -888,7 +888,7 @@
      }
     }
    ],
-   "claimed_by": "",
+   "claimed_by": "dtj2000",
    "counts": {
     "medium": 1
    }
@@ -990,7 +990,7 @@
      }
     }
    ],
-   "claimed_by": "",
+   "claimed_by": "dtj2000",
    "counts": {
     "easy": 1
    }
@@ -1140,7 +1140,7 @@
      }
     }
    ],
-   "claimed_by": "",
+   "claimed_by": "dtj2000",
    "counts": {
     "easy": 1
    }
@@ -1281,7 +1281,7 @@
      }
     }
    ],
-   "claimed_by": "",
+   "claimed_by": "dtj2000",
    "counts": {
     "medium": 2
    }
@@ -1582,7 +1582,7 @@
      }
     }
    ],
-   "claimed_by": "",
+   "claimed_by": "dtj2000",
    "counts": {
     "hard": 2
    }
@@ -1668,7 +1668,7 @@
      }
     }
    ],
-   "claimed_by": "",
+   "claimed_by": "dtj2000",
    "counts": {
     "hard": 2
    }
@@ -1723,7 +1723,7 @@
      }
     }
    ],
-   "claimed_by": "",
+   "claimed_by": "dtj2000",
    "counts": {
     "hard": 1
    }
@@ -2849,7 +2849,7 @@
      }
     }
    ],
-   "claimed_by": "",
+   "claimed_by": "dtj2000",
    "counts": {
     "medium": 1,
     "hard": 3
@@ -2900,7 +2900,7 @@
      }
     }
    ],
-   "claimed_by": "",
+   "claimed_by": "dtj2000",
    "counts": {
     "hard": 1
    }
