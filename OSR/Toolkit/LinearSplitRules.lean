@@ -109,9 +109,9 @@ theorem rubi01_01_01_02Version4_16Rule003OneOverTwoLinearsExpansionCopy_holds_re
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi01_01_01_02Version4_16Rule003OneOverTwoLinearsExpansionCopy, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi01_01_01_02Version4_16Rule003OneOverTwoLinearsExpansionCopy, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
+    simp [rubi01_01_01_02Version4_16Rule003OneOverTwoLinearsExpansionCopy, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> tauto
   · exact Eventually.of_forall fun w => by
-      simp [rubi01_01_01_02Version4_16Rule003OneOverTwoLinearsExpansionCopy, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1] <;> first | tauto | (trace_state; sorry)
+      simp [rubi01_01_01_02Version4_16Rule003OneOverTwoLinearsExpansionCopy, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1] <;> tauto
   · simp only [rubi01_01_01_02Version4_16Rule003OneOverTwoLinearsExpansionCopy, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     simp [rubi01_01_01_02Version4_16Rule003OneOverTwoLinearsExpansionCopy, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1] at hΦ1 hΦ2 ⊢
@@ -121,8 +121,7 @@ theorem rubi01_01_01_02Version4_16Rule003OneOverTwoLinearsExpansionCopy_holds_re
         | exact (hΦ1.const_mul _).add ((hΦ2.const_mul _).neg)
         | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)
         | exact (hΦ1.const_mul _).sub (hΦ2.const_mul _)
-        | exact (hΦ1.mul_const _).add (hΦ2.mul_const _)
-        | (trace_state; sorry)) ?_
+        | exact (hΦ1.mul_const _).add (hΦ2.mul_const _)) ?_
     first
       | (rw [Real.sin_add (env "c")] <;> ring1)
       | (rw [Real.cos_add (env "c")] <;> ring1)
@@ -134,7 +133,6 @@ theorem rubi01_01_01_02Version4_16Rule003OneOverTwoLinearsExpansionCopy_holds_re
            | linear_combination (mul_inv_cancel₀ hc.2)
            | linear_combination (mul_inv_cancel₀ hc.2.1)
            | linear_combination (mul_inv_cancel₀ hc.2.2))
-      | (trace_state; sorry)
 
 theorem rubi01_01_01_02Version4_16Rule003OneOverTwoLinearsExpansionCopy_holds_complex_integer_exponents : rubi01_01_01_02Version4_16Rule003OneOverTwoLinearsExpansionCopy.Holds .complex := by
   show ReductionHolds FieldInterpretation.complex "x" rubi01_01_01_02Version4_16Rule003OneOverTwoLinearsExpansionCopy.conditions rubi01_01_01_02Version4_16Rule003OneOverTwoLinearsExpansionCopy.body rubi01_01_01_02Version4_16Rule003OneOverTwoLinearsExpansionCopy.result rubi01_01_01_02Version4_16Rule003OneOverTwoLinearsExpansionCopy.integrals
@@ -146,9 +144,9 @@ theorem rubi01_01_01_02Version4_16Rule003OneOverTwoLinearsExpansionCopy_holds_co
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi01_01_01_02Version4_16Rule003OneOverTwoLinearsExpansionCopy, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi01_01_01_02Version4_16Rule003OneOverTwoLinearsExpansionCopy, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
+    simp [rubi01_01_01_02Version4_16Rule003OneOverTwoLinearsExpansionCopy, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> tauto
   · exact Eventually.of_forall fun w => by
-      simp [rubi01_01_01_02Version4_16Rule003OneOverTwoLinearsExpansionCopy, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1] <;> first | tauto | (trace_state; sorry)
+      simp [rubi01_01_01_02Version4_16Rule003OneOverTwoLinearsExpansionCopy, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1] <;> tauto
   · simp only [rubi01_01_01_02Version4_16Rule003OneOverTwoLinearsExpansionCopy, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     simp [rubi01_01_01_02Version4_16Rule003OneOverTwoLinearsExpansionCopy, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1] at hΦ1 hΦ2 ⊢
@@ -158,8 +156,7 @@ theorem rubi01_01_01_02Version4_16Rule003OneOverTwoLinearsExpansionCopy_holds_co
         | exact (hΦ1.const_mul _).add ((hΦ2.const_mul _).neg)
         | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)
         | exact (hΦ1.const_mul _).sub (hΦ2.const_mul _)
-        | exact (hΦ1.mul_const _).add (hΦ2.mul_const _)
-        | (trace_state; sorry)) ?_
+        | exact (hΦ1.mul_const _).add (hΦ2.mul_const _)) ?_
     first
       | (rw [Complex.sin_add (env "c")] <;> ring1)
       | (rw [Complex.cos_add (env "c")] <;> ring1)
@@ -171,7 +168,6 @@ theorem rubi01_01_01_02Version4_16Rule003OneOverTwoLinearsExpansionCopy_holds_co
            | linear_combination (mul_inv_cancel₀ hc.2)
            | linear_combination (mul_inv_cancel₀ hc.2.1)
            | linear_combination (mul_inv_cancel₀ hc.2.2))
-      | (trace_state; sorry)
 
 theorem rubi01_02_01_02Version4_16Rule078OneOverProductOfLinearAndQuadraticExpansionCopy_holds_real_integer_exponents : rubi01_02_01_02Version4_16Rule078OneOverProductOfLinearAndQuadraticExpansionCopy.Holds .real := by
   show ReductionHolds FieldInterpretation.real "x" rubi01_02_01_02Version4_16Rule078OneOverProductOfLinearAndQuadraticExpansionCopy.conditions rubi01_02_01_02Version4_16Rule078OneOverProductOfLinearAndQuadraticExpansionCopy.body rubi01_02_01_02Version4_16Rule078OneOverProductOfLinearAndQuadraticExpansionCopy.result rubi01_02_01_02Version4_16Rule078OneOverProductOfLinearAndQuadraticExpansionCopy.integrals
@@ -183,9 +179,9 @@ theorem rubi01_02_01_02Version4_16Rule078OneOverProductOfLinearAndQuadraticExpan
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi01_02_01_02Version4_16Rule078OneOverProductOfLinearAndQuadraticExpansionCopy, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi01_02_01_02Version4_16Rule078OneOverProductOfLinearAndQuadraticExpansionCopy, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
+    simp [rubi01_02_01_02Version4_16Rule078OneOverProductOfLinearAndQuadraticExpansionCopy, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> tauto
   · exact Eventually.of_forall fun w => by
-      simp [rubi01_02_01_02Version4_16Rule078OneOverProductOfLinearAndQuadraticExpansionCopy, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1] <;> first | tauto | (trace_state; sorry)
+      simp [rubi01_02_01_02Version4_16Rule078OneOverProductOfLinearAndQuadraticExpansionCopy, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1] <;> tauto
   · simp only [rubi01_02_01_02Version4_16Rule078OneOverProductOfLinearAndQuadraticExpansionCopy, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     simp [rubi01_02_01_02Version4_16Rule078OneOverProductOfLinearAndQuadraticExpansionCopy, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1] at hΦ1 hΦ2 ⊢
@@ -195,8 +191,7 @@ theorem rubi01_02_01_02Version4_16Rule078OneOverProductOfLinearAndQuadraticExpan
         | exact (hΦ1.const_mul _).add ((hΦ2.const_mul _).neg)
         | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)
         | exact (hΦ1.const_mul _).sub (hΦ2.const_mul _)
-        | exact (hΦ1.mul_const _).add (hΦ2.mul_const _)
-        | (trace_state; sorry)) ?_
+        | exact (hΦ1.mul_const _).add (hΦ2.mul_const _)) ?_
     first
       | (rw [Real.sin_add (env "c")] <;> ring1)
       | (rw [Real.cos_add (env "c")] <;> ring1)
@@ -208,7 +203,6 @@ theorem rubi01_02_01_02Version4_16Rule078OneOverProductOfLinearAndQuadraticExpan
            | linear_combination (mul_inv_cancel₀ hc.2)
            | linear_combination (mul_inv_cancel₀ hc.2.1)
            | linear_combination (mul_inv_cancel₀ hc.2.2))
-      | (trace_state; sorry)
 
 theorem rubi01_02_01_02Version4_16Rule078OneOverProductOfLinearAndQuadraticExpansionCopy_holds_complex_integer_exponents : rubi01_02_01_02Version4_16Rule078OneOverProductOfLinearAndQuadraticExpansionCopy.Holds .complex := by
   show ReductionHolds FieldInterpretation.complex "x" rubi01_02_01_02Version4_16Rule078OneOverProductOfLinearAndQuadraticExpansionCopy.conditions rubi01_02_01_02Version4_16Rule078OneOverProductOfLinearAndQuadraticExpansionCopy.body rubi01_02_01_02Version4_16Rule078OneOverProductOfLinearAndQuadraticExpansionCopy.result rubi01_02_01_02Version4_16Rule078OneOverProductOfLinearAndQuadraticExpansionCopy.integrals
@@ -220,9 +214,9 @@ theorem rubi01_02_01_02Version4_16Rule078OneOverProductOfLinearAndQuadraticExpan
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi01_02_01_02Version4_16Rule078OneOverProductOfLinearAndQuadraticExpansionCopy, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi01_02_01_02Version4_16Rule078OneOverProductOfLinearAndQuadraticExpansionCopy, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
+    simp [rubi01_02_01_02Version4_16Rule078OneOverProductOfLinearAndQuadraticExpansionCopy, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> tauto
   · exact Eventually.of_forall fun w => by
-      simp [rubi01_02_01_02Version4_16Rule078OneOverProductOfLinearAndQuadraticExpansionCopy, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1] <;> first | tauto | (trace_state; sorry)
+      simp [rubi01_02_01_02Version4_16Rule078OneOverProductOfLinearAndQuadraticExpansionCopy, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1] <;> tauto
   · simp only [rubi01_02_01_02Version4_16Rule078OneOverProductOfLinearAndQuadraticExpansionCopy, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     simp [rubi01_02_01_02Version4_16Rule078OneOverProductOfLinearAndQuadraticExpansionCopy, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1] at hΦ1 hΦ2 ⊢
@@ -232,8 +226,7 @@ theorem rubi01_02_01_02Version4_16Rule078OneOverProductOfLinearAndQuadraticExpan
         | exact (hΦ1.const_mul _).add ((hΦ2.const_mul _).neg)
         | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)
         | exact (hΦ1.const_mul _).sub (hΦ2.const_mul _)
-        | exact (hΦ1.mul_const _).add (hΦ2.mul_const _)
-        | (trace_state; sorry)) ?_
+        | exact (hΦ1.mul_const _).add (hΦ2.mul_const _)) ?_
     first
       | (rw [Complex.sin_add (env "c")] <;> ring1)
       | (rw [Complex.cos_add (env "c")] <;> ring1)
@@ -245,7 +238,6 @@ theorem rubi01_02_01_02Version4_16Rule078OneOverProductOfLinearAndQuadraticExpan
            | linear_combination (mul_inv_cancel₀ hc.2)
            | linear_combination (mul_inv_cancel₀ hc.2.1)
            | linear_combination (mul_inv_cancel₀ hc.2.2))
-      | (trace_state; sorry)
 
 theorem rubi01_02_01_02Version4_16Rule079OneOverProductOfLinearAndQuadraticBinomialExpansionCopy_holds_real_integer_exponents : rubi01_02_01_02Version4_16Rule079OneOverProductOfLinearAndQuadraticBinomialExpansionCopy.Holds .real := by
   show ReductionHolds FieldInterpretation.real "x" rubi01_02_01_02Version4_16Rule079OneOverProductOfLinearAndQuadraticBinomialExpansionCopy.conditions rubi01_02_01_02Version4_16Rule079OneOverProductOfLinearAndQuadraticBinomialExpansionCopy.body rubi01_02_01_02Version4_16Rule079OneOverProductOfLinearAndQuadraticBinomialExpansionCopy.result rubi01_02_01_02Version4_16Rule079OneOverProductOfLinearAndQuadraticBinomialExpansionCopy.integrals
@@ -257,9 +249,9 @@ theorem rubi01_02_01_02Version4_16Rule079OneOverProductOfLinearAndQuadraticBinom
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi01_02_01_02Version4_16Rule079OneOverProductOfLinearAndQuadraticBinomialExpansionCopy, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi01_02_01_02Version4_16Rule079OneOverProductOfLinearAndQuadraticBinomialExpansionCopy, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
+    simp [rubi01_02_01_02Version4_16Rule079OneOverProductOfLinearAndQuadraticBinomialExpansionCopy, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> tauto
   · exact Eventually.of_forall fun w => by
-      simp [rubi01_02_01_02Version4_16Rule079OneOverProductOfLinearAndQuadraticBinomialExpansionCopy, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1] <;> first | tauto | (trace_state; sorry)
+      simp [rubi01_02_01_02Version4_16Rule079OneOverProductOfLinearAndQuadraticBinomialExpansionCopy, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1] <;> tauto
   · simp only [rubi01_02_01_02Version4_16Rule079OneOverProductOfLinearAndQuadraticBinomialExpansionCopy, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     simp [rubi01_02_01_02Version4_16Rule079OneOverProductOfLinearAndQuadraticBinomialExpansionCopy, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1] at hΦ1 hΦ2 ⊢
@@ -269,8 +261,7 @@ theorem rubi01_02_01_02Version4_16Rule079OneOverProductOfLinearAndQuadraticBinom
         | exact (hΦ1.const_mul _).add ((hΦ2.const_mul _).neg)
         | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)
         | exact (hΦ1.const_mul _).sub (hΦ2.const_mul _)
-        | exact (hΦ1.mul_const _).add (hΦ2.mul_const _)
-        | (trace_state; sorry)) ?_
+        | exact (hΦ1.mul_const _).add (hΦ2.mul_const _)) ?_
     first
       | (rw [Real.sin_add (env "c")] <;> ring1)
       | (rw [Real.cos_add (env "c")] <;> ring1)
@@ -282,7 +273,6 @@ theorem rubi01_02_01_02Version4_16Rule079OneOverProductOfLinearAndQuadraticBinom
            | linear_combination (mul_inv_cancel₀ hc.2)
            | linear_combination (mul_inv_cancel₀ hc.2.1)
            | linear_combination (mul_inv_cancel₀ hc.2.2))
-      | (trace_state; sorry)
 
 theorem rubi01_02_01_02Version4_16Rule079OneOverProductOfLinearAndQuadraticBinomialExpansionCopy_holds_complex_integer_exponents : rubi01_02_01_02Version4_16Rule079OneOverProductOfLinearAndQuadraticBinomialExpansionCopy.Holds .complex := by
   show ReductionHolds FieldInterpretation.complex "x" rubi01_02_01_02Version4_16Rule079OneOverProductOfLinearAndQuadraticBinomialExpansionCopy.conditions rubi01_02_01_02Version4_16Rule079OneOverProductOfLinearAndQuadraticBinomialExpansionCopy.body rubi01_02_01_02Version4_16Rule079OneOverProductOfLinearAndQuadraticBinomialExpansionCopy.result rubi01_02_01_02Version4_16Rule079OneOverProductOfLinearAndQuadraticBinomialExpansionCopy.integrals
@@ -294,9 +284,9 @@ theorem rubi01_02_01_02Version4_16Rule079OneOverProductOfLinearAndQuadraticBinom
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi01_02_01_02Version4_16Rule079OneOverProductOfLinearAndQuadraticBinomialExpansionCopy, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi01_02_01_02Version4_16Rule079OneOverProductOfLinearAndQuadraticBinomialExpansionCopy, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
+    simp [rubi01_02_01_02Version4_16Rule079OneOverProductOfLinearAndQuadraticBinomialExpansionCopy, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> tauto
   · exact Eventually.of_forall fun w => by
-      simp [rubi01_02_01_02Version4_16Rule079OneOverProductOfLinearAndQuadraticBinomialExpansionCopy, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1] <;> first | tauto | (trace_state; sorry)
+      simp [rubi01_02_01_02Version4_16Rule079OneOverProductOfLinearAndQuadraticBinomialExpansionCopy, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1] <;> tauto
   · simp only [rubi01_02_01_02Version4_16Rule079OneOverProductOfLinearAndQuadraticBinomialExpansionCopy, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     simp [rubi01_02_01_02Version4_16Rule079OneOverProductOfLinearAndQuadraticBinomialExpansionCopy, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1] at hΦ1 hΦ2 ⊢
@@ -306,8 +296,7 @@ theorem rubi01_02_01_02Version4_16Rule079OneOverProductOfLinearAndQuadraticBinom
         | exact (hΦ1.const_mul _).add ((hΦ2.const_mul _).neg)
         | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)
         | exact (hΦ1.const_mul _).sub (hΦ2.const_mul _)
-        | exact (hΦ1.mul_const _).add (hΦ2.mul_const _)
-        | (trace_state; sorry)) ?_
+        | exact (hΦ1.mul_const _).add (hΦ2.mul_const _)) ?_
     first
       | (rw [Complex.sin_add (env "c")] <;> ring1)
       | (rw [Complex.cos_add (env "c")] <;> ring1)
@@ -319,7 +308,6 @@ theorem rubi01_02_01_02Version4_16Rule079OneOverProductOfLinearAndQuadraticBinom
            | linear_combination (mul_inv_cancel₀ hc.2)
            | linear_combination (mul_inv_cancel₀ hc.2.1)
            | linear_combination (mul_inv_cancel₀ hc.2.2))
-      | (trace_state; sorry)
 
 theorem rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionStatementCopy_holds_real_integer_exponents : rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionStatementCopy.Holds .real := by
   show ReductionHolds FieldInterpretation.real "x" rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionStatementCopy.conditions rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionStatementCopy.body rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionStatementCopy.result rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionStatementCopy.integrals
@@ -331,9 +319,9 @@ theorem rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionStatementCopy_hol
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionStatementCopy, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionStatementCopy, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
+    simp [rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionStatementCopy, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> tauto
   · exact Eventually.of_forall fun w => by
-      simp [rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionStatementCopy, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1] <;> first | tauto | (trace_state; sorry)
+      simp [rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionStatementCopy, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1] <;> tauto
   · simp only [rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionStatementCopy, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     simp [rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionStatementCopy, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1] at hΦ1 hΦ2 ⊢
@@ -343,8 +331,7 @@ theorem rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionStatementCopy_hol
         | exact (hΦ1.const_mul _).add ((hΦ2.const_mul _).neg)
         | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)
         | exact (hΦ1.const_mul _).sub (hΦ2.const_mul _)
-        | exact (hΦ1.mul_const _).add (hΦ2.mul_const _)
-        | (trace_state; sorry)) ?_
+        | exact (hΦ1.mul_const _).add (hΦ2.mul_const _)) ?_
     first
       | (rw [Real.sin_add (env "c")] <;> ring1)
       | (rw [Real.cos_add (env "c")] <;> ring1)
@@ -356,7 +343,6 @@ theorem rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionStatementCopy_hol
            | linear_combination (mul_inv_cancel₀ hc.2)
            | linear_combination (mul_inv_cancel₀ hc.2.1)
            | linear_combination (mul_inv_cancel₀ hc.2.2))
-      | (trace_state; sorry)
 
 theorem rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionStatementCopy_holds_complex_integer_exponents : rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionStatementCopy.Holds .complex := by
   show ReductionHolds FieldInterpretation.complex "x" rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionStatementCopy.conditions rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionStatementCopy.body rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionStatementCopy.result rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionStatementCopy.integrals
@@ -368,9 +354,9 @@ theorem rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionStatementCopy_hol
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionStatementCopy, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionStatementCopy, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
+    simp [rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionStatementCopy, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> tauto
   · exact Eventually.of_forall fun w => by
-      simp [rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionStatementCopy, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1] <;> first | tauto | (trace_state; sorry)
+      simp [rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionStatementCopy, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1] <;> tauto
   · simp only [rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionStatementCopy, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     simp [rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionStatementCopy, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1] at hΦ1 hΦ2 ⊢
@@ -380,8 +366,7 @@ theorem rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionStatementCopy_hol
         | exact (hΦ1.const_mul _).add ((hΦ2.const_mul _).neg)
         | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)
         | exact (hΦ1.const_mul _).sub (hΦ2.const_mul _)
-        | exact (hΦ1.mul_const _).add (hΦ2.mul_const _)
-        | (trace_state; sorry)) ?_
+        | exact (hΦ1.mul_const _).add (hΦ2.mul_const _)) ?_
     first
       | (rw [Complex.sin_add (env "c")] <;> ring1)
       | (rw [Complex.cos_add (env "c")] <;> ring1)
@@ -393,7 +378,6 @@ theorem rubi04_01_01_02Rule003CosPowerTimesLinearInSinReductionStatementCopy_hol
            | linear_combination (mul_inv_cancel₀ hc.2)
            | linear_combination (mul_inv_cancel₀ hc.2.1)
            | linear_combination (mul_inv_cancel₀ hc.2.2))
-      | (trace_state; sorry)
 
 theorem rubi04_01_01_02Rule004CosPowerTimesPowerOfLinearInSinRewritingStatementCopy_holds_real_integer_exponents : rubi04_01_01_02Rule004CosPowerTimesPowerOfLinearInSinRewritingStatementCopy.Holds .real := by
   show ReductionHolds FieldInterpretation.real "x" rubi04_01_01_02Rule004CosPowerTimesPowerOfLinearInSinRewritingStatementCopy.conditions rubi04_01_01_02Rule004CosPowerTimesPowerOfLinearInSinRewritingStatementCopy.body rubi04_01_01_02Rule004CosPowerTimesPowerOfLinearInSinRewritingStatementCopy.result rubi04_01_01_02Rule004CosPowerTimesPowerOfLinearInSinRewritingStatementCopy.integrals
@@ -405,9 +389,9 @@ theorem rubi04_01_01_02Rule004CosPowerTimesPowerOfLinearInSinRewritingStatementC
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi04_01_01_02Rule004CosPowerTimesPowerOfLinearInSinRewritingStatementCopy, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi04_01_01_02Rule004CosPowerTimesPowerOfLinearInSinRewritingStatementCopy, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
+    simp [rubi04_01_01_02Rule004CosPowerTimesPowerOfLinearInSinRewritingStatementCopy, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> tauto
   · exact Eventually.of_forall fun w => by
-      simp [rubi04_01_01_02Rule004CosPowerTimesPowerOfLinearInSinRewritingStatementCopy, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1] <;> first | tauto | (trace_state; sorry)
+      simp [rubi04_01_01_02Rule004CosPowerTimesPowerOfLinearInSinRewritingStatementCopy, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1] <;> tauto
   · simp only [rubi04_01_01_02Rule004CosPowerTimesPowerOfLinearInSinRewritingStatementCopy, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     simp [rubi04_01_01_02Rule004CosPowerTimesPowerOfLinearInSinRewritingStatementCopy, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1] at hΦ1 hΦ2 ⊢
@@ -417,8 +401,7 @@ theorem rubi04_01_01_02Rule004CosPowerTimesPowerOfLinearInSinRewritingStatementC
         | exact (hΦ1.const_mul _).add ((hΦ2.const_mul _).neg)
         | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)
         | exact (hΦ1.const_mul _).sub (hΦ2.const_mul _)
-        | exact (hΦ1.mul_const _).add (hΦ2.mul_const _)
-        | (trace_state; sorry)) ?_
+        | exact (hΦ1.mul_const _).add (hΦ2.mul_const _)) ?_
     first
       | (rw [Real.sin_add (env "c")] <;> ring1)
       | (rw [Real.cos_add (env "c")] <;> ring1)
@@ -430,7 +413,6 @@ theorem rubi04_01_01_02Rule004CosPowerTimesPowerOfLinearInSinRewritingStatementC
            | linear_combination (mul_inv_cancel₀ hc.2)
            | linear_combination (mul_inv_cancel₀ hc.2.1)
            | linear_combination (mul_inv_cancel₀ hc.2.2))
-      | (trace_state; sorry)
 
 theorem rubi04_01_01_02Rule004CosPowerTimesPowerOfLinearInSinRewritingStatementCopy_holds_complex_integer_exponents : rubi04_01_01_02Rule004CosPowerTimesPowerOfLinearInSinRewritingStatementCopy.Holds .complex := by
   show ReductionHolds FieldInterpretation.complex "x" rubi04_01_01_02Rule004CosPowerTimesPowerOfLinearInSinRewritingStatementCopy.conditions rubi04_01_01_02Rule004CosPowerTimesPowerOfLinearInSinRewritingStatementCopy.body rubi04_01_01_02Rule004CosPowerTimesPowerOfLinearInSinRewritingStatementCopy.result rubi04_01_01_02Rule004CosPowerTimesPowerOfLinearInSinRewritingStatementCopy.integrals
@@ -442,9 +424,9 @@ theorem rubi04_01_01_02Rule004CosPowerTimesPowerOfLinearInSinRewritingStatementC
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi04_01_01_02Rule004CosPowerTimesPowerOfLinearInSinRewritingStatementCopy, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi04_01_01_02Rule004CosPowerTimesPowerOfLinearInSinRewritingStatementCopy, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> first | tauto | (trace_state; sorry)
+    simp [rubi04_01_01_02Rule004CosPowerTimesPowerOfLinearInSinRewritingStatementCopy, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> tauto
   · exact Eventually.of_forall fun w => by
-      simp [rubi04_01_01_02Rule004CosPowerTimesPowerOfLinearInSinRewritingStatementCopy, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1] <;> first | tauto | (trace_state; sorry)
+      simp [rubi04_01_01_02Rule004CosPowerTimesPowerOfLinearInSinRewritingStatementCopy, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1] <;> tauto
   · simp only [rubi04_01_01_02Rule004CosPowerTimesPowerOfLinearInSinRewritingStatementCopy, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     simp [rubi04_01_01_02Rule004CosPowerTimesPowerOfLinearInSinRewritingStatementCopy, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1] at hΦ1 hΦ2 ⊢
@@ -454,8 +436,7 @@ theorem rubi04_01_01_02Rule004CosPowerTimesPowerOfLinearInSinRewritingStatementC
         | exact (hΦ1.const_mul _).add ((hΦ2.const_mul _).neg)
         | exact ((hΦ1.const_mul _).neg).add (hΦ2.const_mul _)
         | exact (hΦ1.const_mul _).sub (hΦ2.const_mul _)
-        | exact (hΦ1.mul_const _).add (hΦ2.mul_const _)
-        | (trace_state; sorry)) ?_
+        | exact (hΦ1.mul_const _).add (hΦ2.mul_const _)) ?_
     first
       | (rw [Complex.sin_add (env "c")] <;> ring1)
       | (rw [Complex.cos_add (env "c")] <;> ring1)
@@ -467,6 +448,5 @@ theorem rubi04_01_01_02Rule004CosPowerTimesPowerOfLinearInSinRewritingStatementC
            | linear_combination (mul_inv_cancel₀ hc.2)
            | linear_combination (mul_inv_cancel₀ hc.2.1)
            | linear_combination (mul_inv_cancel₀ hc.2.2))
-      | (trace_state; sorry)
 
 end OSR.Rubi

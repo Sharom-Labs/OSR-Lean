@@ -2055,7 +2055,7 @@ theorem rubi01_01_03_04Rule020XPowerTimesTwoBinomialPowersTimesBinomialReduction
     filter_upwards [hF] with w hw
     obtain ⟨⟨h0, h1, h2⟩, h3⟩ := hBody w hw
     simp [Defined, eval, hkm, hkp, eh, Toolkit.toInt_neg_one, h2ne]
-    first | exact ⟨⟨h0, h1, h2⟩, h1, h3⟩ | exact ⟨⟨h0, ⟨h1, h2⟩⟩, h1, h3⟩ | (trace_state; sorry)
+    first | exact ⟨⟨h0, h1, h2⟩, h1, h3⟩ | exact ⟨⟨h0, ⟨h1, h2⟩⟩, h1, h3⟩
   · filter_upwards [hF] with w hw
     obtain ⟨⟨h0, h1, h2⟩, h3⟩ := hBody w hw
     have g0 : k + 1 < 0 → ¬env "e" = 0 ∧ ¬w = 0 := fun hh => h0 (by omega)

@@ -452,7 +452,7 @@ theorem rubi07_03_04Rule005XPowerTimesPowerOfLinearInArctanhOverLinearExpansion_
       env "f" ≠ 0 ∧ w ≠ 0 ∧ env "d" + env "e" * w ≠ 0 ∧ -1 < env "c" * w ∧ env "c" * w < 1 := by
     intro w h
     simp [rubi07_03_04Rule005XPowerTimesPowerOfLinearInArctanhOverLinearExpansion, Defined, eval, FieldInterpretation.real, hk_m, hk_p, i2, im1, show km < 0 by omega, show ¬ kp < 0 by omega] at h
-    first | tauto | (trace_state; sorry)
+    tauto
   obtain ⟨hf0, ht0, hde, -, -⟩ := hBody t hF.self_of_nhds
   have hd0 : env "d" ≠ 0 := by
     intro h0
@@ -465,7 +465,7 @@ theorem rubi07_03_04Rule005XPowerTimesPowerOfLinearInArctanhOverLinearExpansion_
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
     · have hb := hBody w hw
       simp [Defined, eval, FieldInterpretation.real, hk_m, hk_p, em1, i2, im1, show ¬ kp < 0 by omega] at hw ⊢
-      first | tauto | (trace_state; sorry)
+      tauto
   · filter_upwards [hF] with w hw
     simp [rubi07_03_04Rule005XPowerTimesPowerOfLinearInArctanhOverLinearExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1, hd0, hf0]
   · simp only [rubi07_03_04Rule005XPowerTimesPowerOfLinearInArctanhOverLinearExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
@@ -508,7 +508,7 @@ theorem rubi07_03_04Rule005XPowerTimesPowerOfLinearInArctanhOverLinearExpansionC
       env "f" ≠ 0 ∧ w ≠ 0 ∧ env "d" + env "e" * w ≠ 0 ∧ -1 < env "c" * w ∧ env "c" * w < 1 := by
     intro w h
     simp [rubi07_03_04Rule005XPowerTimesPowerOfLinearInArctanhOverLinearExpansionCopyFrom07_03_01, Defined, eval, FieldInterpretation.real, hk_m, hk_p, i2, im1, show km < 0 by omega, show ¬ kp < 0 by omega] at h
-    first | tauto | (trace_state; sorry)
+    tauto
   obtain ⟨hf0, ht0, hde, -, -⟩ := hBody t hF.self_of_nhds
   have hd0 : env "d" ≠ 0 := by
     intro h0
@@ -521,7 +521,7 @@ theorem rubi07_03_04Rule005XPowerTimesPowerOfLinearInArctanhOverLinearExpansionC
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
     · have hb := hBody w hw
       simp [Defined, eval, FieldInterpretation.real, hk_m, hk_p, em1, i2, im1, show ¬ kp < 0 by omega] at hw ⊢
-      first | tauto | (trace_state; sorry)
+      tauto
   · filter_upwards [hF] with w hw
     simp [rubi07_03_04Rule005XPowerTimesPowerOfLinearInArctanhOverLinearExpansionCopyFrom07_03_01, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1, hd0, hf0]
   · simp only [rubi07_03_04Rule005XPowerTimesPowerOfLinearInArctanhOverLinearExpansionCopyFrom07_03_01, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ

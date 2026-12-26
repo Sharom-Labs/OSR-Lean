@@ -226,7 +226,7 @@ theorem rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionL
       (env "e" + env "f" * w) ≠ 0 ∧ ∃ N : ℤ, I.toInt? (env "a" + env "b" * (env "c" + env "d" * w) ^ 2) = some N ∧ (N < 0 → env "F" ≠ 0) := by
     intro w h
     simp [rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopyNondegenerate, Defined, eval, hk_m, hk0, Toolkit.toInt_two] at h
-    first | exact h | tauto | (trace_state; sorry)
+    first | exact h | tauto
   obtain ⟨hu0, N0, hN0, hNF⟩ := hBody t hF.self_of_nhds
   rcases eq_or_ne (env "d") 0 with hd | hd0
   · have hNa : I.toInt? (env "a" + env "b" * env "c" ^ 2) = some N0 := by simpa [hd] using hN0
@@ -235,11 +235,11 @@ theorem rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionL
       rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
       · obtain ⟨h1, N, hN, hNF'⟩ := hBody w hw
         simp [Defined, eval, hk_m, em1, em2, Toolkit.toInt_two, h1, hN, hNF', hk1]
-        first | done | tauto | (trace_state; sorry)
+        first | done | tauto
     · filter_upwards [hF] with w hw
       obtain ⟨h1, N, hN, hNF'⟩ := hBody w hw
       simp [rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopyNondegenerate, Defined, eval, assignmentWithIntegralValues, hk_m, em1, ek1, Toolkit.toInt_two, h1, hN, hNF', hk1, hv0, hm1, h_m, Toolkit.toInt_neg_one, Toolkit.toInt_two, hFl]
-      first | done | tauto | (trace_state; sorry)
+      first | done | tauto
     · simp only [rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopyNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
       obtain ⟨hΦ1, hΦ2⟩ := hΦ
       have hfun : (fun w => eval I (assignmentWithIntegralValues env (rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopyNondegenerate.integrals.map (·.1)) Φ "x" w) rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopyNondegenerate.result) =
@@ -288,11 +288,11 @@ theorem rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionL
       rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
       · obtain ⟨h1, N, hN, hNF'⟩ := hBody w hw
         simp [Defined, eval, hk_m, em1, em2, Toolkit.toInt_two, h1, hN, hNF', hk1]
-        first | done | tauto | (trace_state; sorry)
+        first | done | tauto
     · filter_upwards [hF] with w hw
       obtain ⟨h1, N, hN, hNF'⟩ := hBody w hw
       simp [rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopyNondegenerate, Defined, eval, assignmentWithIntegralValues, hk_m, em1, ek1, Toolkit.toInt_two, h1, hN, hNF', hk1, hv0, hm1, h_m, Toolkit.toInt_neg_one, Toolkit.toInt_two, hFl]
-      first | done | tauto | (trace_state; sorry)
+      first | done | tauto
     · simp only [rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopyNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
       obtain ⟨hΦ1, hΦ2⟩ := hΦ
       have hfun : (fun w => eval I (assignmentWithIntegralValues env (rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopyNondegenerate.integrals.map (·.1)) Φ "x" w) rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopyNondegenerate.result) =
@@ -359,7 +359,7 @@ theorem rubi02_03Rule028LinearPowerTimesExpOfBinomialInLinearReductionListCopyNo
       (env "e" + env "f" * w) ≠ 0 ∧ ∃ N : ℤ, I.toInt? (env "a" + env "b" * (env "c" + env "d" * w) ^ j) = some N ∧ (N < 0 → env "F" ≠ 0) := by
     intro w h
     simp [rubi02_03Rule028LinearPowerTimesExpOfBinomialInLinearReductionListCopyNondegenerate, Defined, eval, hk_m, hk0, hk_n, hj0] at h
-    first | exact h | tauto | (trace_state; sorry)
+    first | exact h | tauto
   obtain ⟨hu0, N0, hN0, hNF⟩ := hBody t hF.self_of_nhds
   rcases eq_or_ne (env "d") 0 with hd | hd0
   · have hNa : I.toInt? (env "a" + env "b" * env "c" ^ j) = some N0 := by simpa [hd] using hN0
@@ -369,11 +369,11 @@ theorem rubi02_03Rule028LinearPowerTimesExpOfBinomialInLinearReductionListCopyNo
       filter_upwards [hF] with w hw
       obtain ⟨h1, N, hN, hNF'⟩ := hBody w hw
       simp [Defined, eval, hk_m, hk_n, em1, en1, en1', hj1, h1, hN, hNF', hk1]
-      first | done | tauto | (trace_state; sorry)
+      first | done | tauto
     · filter_upwards [hF] with w hw
       obtain ⟨h1, N, hN, hNF'⟩ := hBody w hw
       simp [rubi02_03Rule028LinearPowerTimesExpOfBinomialInLinearReductionListCopyNondegenerate, Defined, eval, assignmentWithIntegralValues, hk_m, hk_n, em1, ek1, h1, hN, hNF', hk1, hv0, hm1, h_m, Toolkit.toInt_neg_one, Toolkit.toInt_two, hFl]
-      first | done | tauto | (trace_state; sorry)
+      first | done | tauto
     · simp only [rubi02_03Rule028LinearPowerTimesExpOfBinomialInLinearReductionListCopyNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
       have hΦ1 := hΦ
       have hfun : (fun w => eval I (assignmentWithIntegralValues env (rubi02_03Rule028LinearPowerTimesExpOfBinomialInLinearReductionListCopyNondegenerate.integrals.map (·.1)) Φ "x" w) rubi02_03Rule028LinearPowerTimesExpOfBinomialInLinearReductionListCopyNondegenerate.result) =
@@ -423,11 +423,11 @@ theorem rubi02_03Rule028LinearPowerTimesExpOfBinomialInLinearReductionListCopyNo
       filter_upwards [hF] with w hw
       obtain ⟨h1, N, hN, hNF'⟩ := hBody w hw
       simp [Defined, eval, hk_m, hk_n, em1, en1, en1', hj1, h1, hN, hNF', hk1]
-      first | done | tauto | (trace_state; sorry)
+      first | done | tauto
     · filter_upwards [hF] with w hw
       obtain ⟨h1, N, hN, hNF'⟩ := hBody w hw
       simp [rubi02_03Rule028LinearPowerTimesExpOfBinomialInLinearReductionListCopyNondegenerate, Defined, eval, assignmentWithIntegralValues, hk_m, hk_n, em1, ek1, h1, hN, hNF', hk1, hv0, hm1, h_m, Toolkit.toInt_neg_one, Toolkit.toInt_two, hFl]
-      first | done | tauto | (trace_state; sorry)
+      first | done | tauto
     · simp only [rubi02_03Rule028LinearPowerTimesExpOfBinomialInLinearReductionListCopyNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
       have hΦ1 := hΦ
       have hfun : (fun w => eval I (assignmentWithIntegralValues env (rubi02_03Rule028LinearPowerTimesExpOfBinomialInLinearReductionListCopyNondegenerate.integrals.map (·.1)) Φ "x" w) rubi02_03Rule028LinearPowerTimesExpOfBinomialInLinearReductionListCopyNondegenerate.result) =
@@ -481,7 +481,7 @@ theorem rubi02_03Rule030LinearPowerTimesExpOfBinomialInLinearReductionNondegener
       (env "e" + env "f" * w) ≠ 0 ∧ (env "c" + env "d" * w) ≠ 0 ∧ ∃ N : ℤ, I.toInt? (env "a" + env "b" * (env "c" + env "d" * w)⁻¹) = some N ∧ (N < 0 → env "F" ≠ 0) := by
     intro w h
     simp [rubi02_03Rule030LinearPowerTimesExpOfBinomialInLinearReductionNondegenerate, Defined, eval, hk_m, hk0, Toolkit.toInt_neg_one] at h
-    first | exact h | tauto | (trace_state; sorry)
+    first | exact h | tauto
   obtain ⟨hu0, hc0, N0, hN0, hNF⟩ := hBody t hF.self_of_nhds
   rcases eq_or_ne (env "d") 0 with hd | hd0
   · have hNa : I.toInt? (env "a" + env "b" * (env "c")⁻¹) = some N0 := by simpa [hd] using hN0
@@ -491,11 +491,11 @@ theorem rubi02_03Rule030LinearPowerTimesExpOfBinomialInLinearReductionNondegener
       filter_upwards [hF] with w hw
       obtain ⟨h1, hc1, N, hN, hNF'⟩ := hBody w hw
       simp [Defined, eval, hk_m, em1, Toolkit.toInt_neg_one, Toolkit.toInt_two, h1, hc1, hN, hNF', hk1]
-      first | done | tauto | (trace_state; sorry)
+      first | done | tauto
     · filter_upwards [hF] with w hw
       obtain ⟨h1, hc1, N, hN, hNF'⟩ := hBody w hw
       simp [rubi02_03Rule030LinearPowerTimesExpOfBinomialInLinearReductionNondegenerate, Defined, eval, assignmentWithIntegralValues, hk_m, em1, ek1, h1, hc1, hN, hNF', hk1, hv0, hm1, h_m, Toolkit.toInt_neg_one, Toolkit.toInt_two, hFl]
-      first | done | tauto | (trace_state; sorry)
+      first | done | tauto
     · simp only [rubi02_03Rule030LinearPowerTimesExpOfBinomialInLinearReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
       have hΦ1 := hΦ
       have hfun : (fun w => eval I (assignmentWithIntegralValues env (rubi02_03Rule030LinearPowerTimesExpOfBinomialInLinearReductionNondegenerate.integrals.map (·.1)) Φ "x" w) rubi02_03Rule030LinearPowerTimesExpOfBinomialInLinearReductionNondegenerate.result) =
@@ -533,11 +533,11 @@ theorem rubi02_03Rule030LinearPowerTimesExpOfBinomialInLinearReductionNondegener
       filter_upwards [hF] with w hw
       obtain ⟨h1, hc1, N, hN, hNF'⟩ := hBody w hw
       simp [Defined, eval, hk_m, em1, Toolkit.toInt_neg_one, Toolkit.toInt_two, h1, hc1, hN, hNF', hk1]
-      first | done | tauto | (trace_state; sorry)
+      first | done | tauto
     · filter_upwards [hF] with w hw
       obtain ⟨h1, hc1, N, hN, hNF'⟩ := hBody w hw
       simp [rubi02_03Rule030LinearPowerTimesExpOfBinomialInLinearReductionNondegenerate, Defined, eval, assignmentWithIntegralValues, hk_m, em1, ek1, h1, hc1, hN, hNF', hk1, hv0, hm1, h_m, Toolkit.toInt_neg_one, Toolkit.toInt_two, hFl]
-      first | done | tauto | (trace_state; sorry)
+      first | done | tauto
     · simp only [rubi02_03Rule030LinearPowerTimesExpOfBinomialInLinearReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
       have hΦ1 := hΦ
       have hfun : (fun w => eval I (assignmentWithIntegralValues env (rubi02_03Rule030LinearPowerTimesExpOfBinomialInLinearReductionNondegenerate.integrals.map (·.1)) Φ "x" w) rubi02_03Rule030LinearPowerTimesExpOfBinomialInLinearReductionNondegenerate.result) =
@@ -595,7 +595,7 @@ theorem rubi02_03Rule039LinearPowerTimesExpOfLinearInLinearReductionNondegenerat
       (env "g" + env "h" * w) ≠ 0 ∧ (env "c" + env "d" * w) ≠ 0 ∧ ∃ N : ℤ, I.toInt? (env "e" + env "f" * (env "a" + env "b" * w) * (env "c" + env "d" * w)⁻¹) = some N ∧ (N < 0 → env "F" ≠ 0) := by
     intro w h
     simp [rubi02_03Rule039LinearPowerTimesExpOfLinearInLinearReductionNondegenerate, Defined, eval, hk_m, hk0, Toolkit.toInt_neg_one] at h
-    first | exact h | tauto | (trace_state; sorry)
+    first | exact h | tauto
   obtain ⟨hu0, hc0, N0, hN0, hNF⟩ := hBody t hF.self_of_nhds
   have hgd : HasDerivAt (fun w => env "e" + env "f" * (env "a" + env "b" * w) * (env "c" + env "d" * w)⁻¹)
       (env "f" * (env "b" * env "c" - env "a" * env "d") / (env "c" + env "d" * t) ^ 2) t := by
@@ -621,11 +621,11 @@ theorem rubi02_03Rule039LinearPowerTimesExpOfLinearInLinearReductionNondegenerat
     filter_upwards [hF] with w hw
     obtain ⟨h1, hc1, N, hN, hNF'⟩ := hBody w hw
     simp [Defined, eval, hk_m, em1, Toolkit.toInt_neg_one, Toolkit.toInt_two, h1, hc1, hN, hNF', hk1]
-    first | done | tauto | (trace_state; sorry)
+    first | done | tauto
   · filter_upwards [hF] with w hw
     obtain ⟨h1, hc1, N, hN, hNF'⟩ := hBody w hw
     simp [rubi02_03Rule039LinearPowerTimesExpOfLinearInLinearReductionNondegenerate, Defined, eval, assignmentWithIntegralValues, hk_m, em1, ek1, h1, hc1, hN, hNF', hk1, hv0, hm1, h_m, Toolkit.toInt_neg_one, Toolkit.toInt_two, hFl]
-    first | done | tauto | (trace_state; sorry)
+    first | done | tauto
   · simp only [rubi02_03Rule039LinearPowerTimesExpOfLinearInLinearReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hΦ1 := hΦ
     have hfun : (fun w => eval I (assignmentWithIntegralValues env (rubi02_03Rule039LinearPowerTimesExpOfLinearInLinearReductionNondegenerate.integrals.map (·.1)) Φ "x" w) rubi02_03Rule039LinearPowerTimesExpOfLinearInLinearReductionNondegenerate.result) =
@@ -812,7 +812,7 @@ theorem rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewritingNondegenerat
     obtain ⟨h1, h2, N, hN, hNF⟩ := hD w hw
     rw [← hX w h2] at hN
     simp [Defined, eval, hkm, Toolkit.toInt_neg_one, hd0, h2]
-    first | exact ⟨h1, N, hN, hNF⟩ | (refine ⟨h1, N, ?_, hNF⟩; simpa using hN) | (trace_state; sorry)
+    first | exact ⟨h1, N, hN, hNF⟩ | (refine ⟨h1, N, ?_, hNF⟩; simpa using hN)
   · exact Eventually.of_forall fun w => by simp [rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewritingNondegenerate, Defined, eval, assignmentWithIntegralValues]
   · simp only [rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewritingNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hfun : (fun w => eval I (assignmentWithIntegralValues env (rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewritingNondegenerate.integrals.map (·.1)) Φ "x" w) rubi02_03Rule037LinearPowerTimesExpOfLinearInLinearRewritingNondegenerate.result) =

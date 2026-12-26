@@ -1125,7 +1125,7 @@ theorem rubi01_02_03_04Rule038XPowerTimesBinomialTimesBinomialPowerReductionNond
   have hBody : ∀ w, Defined I (Function.update env "x" w) rubi01_02_03_04Rule038XPowerTimesBinomialTimesBinomialPowerReductionNondegenerate.body → (env "f" * w) ≠ 0 ∧ (q < 0 → (env "a" + env "c" * (w ^ j) ^ 2) ≠ 0) := by
     intro w h
     simp [rubi01_02_03_04Rule038XPowerTimesBinomialTimesBinomialPowerReductionNondegenerate, Defined, eval, hk_m, hk_n, hk_p, e2, e2', hsq, em1, ep1, emn, emn', emj, emj', emj1, emj1', ej1, ej1', Toolkit.toInt_neg_one, Toolkit.toInt_two, hj0, hj2] at h
-    first | exact ⟨mul_ne_zero (h.1 (by omega)).1 (h.1 (by omega)).2, h.2⟩ | (trace_state; sorry)
+    exact ⟨mul_ne_zero (h.1 (by omega)).1 (h.1 (by omega)).2, h.2⟩
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi01_02_03_04Rule038XPowerTimesBinomialTimesBinomialPowerReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
     subst hi
@@ -1133,12 +1133,12 @@ theorem rubi01_02_03_04Rule038XPowerTimesBinomialTimesBinomialPowerReductionNond
     obtain ⟨h1, h2⟩ := hBody w hw
     have h1' : env "f" ≠ 0 ∧ w ≠ 0 := ⟨left_ne_zero_of_mul h1, right_ne_zero_of_mul h1⟩
     simp [Defined, eval, hk_m, hk_n, hk_p, e2, e2', hsq, em1, ep1, emn, emn', emj, emj', emj1, emj1', ej1, ej1', Toolkit.toInt_neg_one, Toolkit.toInt_two, hj0, hj2, h1'.1, h1'.2]
-    first | exact h2 | done | (trace_state; sorry)
+    first | exact h2 | done
   · filter_upwards [hF] with w hw
     obtain ⟨h1, h2⟩ := hBody w hw
     have h1' : env "f" ≠ 0 ∧ w ≠ 0 := ⟨left_ne_zero_of_mul h1, right_ne_zero_of_mul h1⟩
     simp [rubi01_02_03_04Rule038XPowerTimesBinomialTimesBinomialPowerReductionNondegenerate, Defined, eval, assignmentWithIntegralValues, hk_m, hk_n, hk_p, e2, e2', hsq, em1, ep1, emn, emn', emj, emj', emj1, emj1', ej1, ej1', Toolkit.toInt_neg_one, Toolkit.toInt_two, hj0, hj2, h1'.1, h1'.2, hA0, hA1]
-    first | exact fun h => h2 (by omega) | done | (trace_state; sorry)
+    first | exact fun h => h2 (by omega) | done
   · simp only [rubi01_02_03_04Rule038XPowerTimesBinomialTimesBinomialPowerReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     obtain ⟨hE0, hQ0'⟩ := hBody t hF.self_of_nhds
     have hf0 : env "f" ≠ 0 := left_ne_zero_of_mul hE0
@@ -1235,18 +1235,18 @@ theorem rubi01_02_03_04Rule032XPowerTimesBinomialTimesBinomialPowerReductionNond
   have hBody : ∀ w, Defined I (Function.update env "x" w) rubi01_02_03_04Rule032XPowerTimesBinomialTimesBinomialPowerReductionNondegenerate.body → (q < 0 → (env "a" + env "c" * (w ^ j) ^ 2) ≠ 0) := by
     intro w h
     simp [rubi01_02_03_04Rule032XPowerTimesBinomialTimesBinomialPowerReductionNondegenerate, Defined, eval, hk_m, hk_n, hk_p, e2, e2', hsq, em1, ep1, emn, emn', emj, emj', emj1, emj1', ej1, ej1', Toolkit.toInt_neg_one, Toolkit.toInt_two, hj0, hj2, hk0] at h
-    first | exact h | exact h.2 | (trace_state; sorry)
+    first | exact h | exact h.2
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi01_02_03_04Rule032XPowerTimesBinomialTimesBinomialPowerReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
     subst hi
     filter_upwards [hF] with w hw
     have h2 := hBody w hw
     simp [Defined, eval, hk_m, hk_n, hk_p, e2, e2', hsq, em1, ep1, emn, emn', emj, emj', emj1, emj1', ej1, ej1', Toolkit.toInt_neg_one, Toolkit.toInt_two, hj0, hj2, hkj]
-    first | done | exact h2 | exact fun h => h2 (by omega) | (trace_state; sorry)
+    first | done | exact h2 | exact fun h => h2 (by omega)
   · filter_upwards [hF] with w hw
     have h2 := hBody w hw
     simp [rubi01_02_03_04Rule032XPowerTimesBinomialTimesBinomialPowerReductionNondegenerate, Defined, eval, assignmentWithIntegralValues, hk_m, hk_n, hk_p, e2, e2', hsq, em1, ep1, emn, emn', emj, emj', emj1, emj1', ej1, ej1', Toolkit.toInt_neg_one, Toolkit.toInt_two, hj0, hj2, hj1, hkj1, hA0]
-    first | done | exact fun h => h2 (by omega) | (trace_state; sorry)
+    first | done | exact fun h => h2 (by omega)
   · simp only [rubi01_02_03_04Rule032XPowerTimesBinomialTimesBinomialPowerReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hQ0' := hBody t hF.self_of_nhds
     have hQ0 : (env "a" + env "c" * (t ^ j) ^ 2) ≠ 0 := hQ0' (by omega)
@@ -1343,18 +1343,18 @@ theorem rubi01_02_03_04Rule036XPowerTimesBinomialTimesBinomialPowerReductionList
   have hBody : ∀ w, Defined I (Function.update env "x" w) rubi01_02_03_04Rule036XPowerTimesBinomialTimesBinomialPowerReductionListCopyNondegenerate.body → (q < 0 → (env "a" + env "c" * (w ^ j) ^ 2) ≠ 0) := by
     intro w h
     simp [rubi01_02_03_04Rule036XPowerTimesBinomialTimesBinomialPowerReductionListCopyNondegenerate, Defined, eval, hk_m, hk_n, hk_p, e2, e2', hsq, em1, ep1, emn, emn', emj, emj', emj1, emj1', ej1, ej1', Toolkit.toInt_neg_one, Toolkit.toInt_two, hj0, hj2, hk0] at h
-    first | exact h | exact h.2 | (trace_state; sorry)
+    first | exact h | exact h.2
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi01_02_03_04Rule036XPowerTimesBinomialTimesBinomialPowerReductionListCopyNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
     subst hi
     filter_upwards [hF] with w hw
     have h2 := hBody w hw
     simp [Defined, eval, hk_m, hk_n, hk_p, e2, e2', hsq, em1, ep1, emn, emn', emj, emj', emj1, emj1', ej1, ej1', Toolkit.toInt_neg_one, Toolkit.toInt_two, hj0, hj2, hkj]
-    first | done | exact h2 | exact fun h => h2 (by omega) | (trace_state; sorry)
+    first | done | exact h2 | exact fun h => h2 (by omega)
   · filter_upwards [hF] with w hw
     have h2 := hBody w hw
     simp [rubi01_02_03_04Rule036XPowerTimesBinomialTimesBinomialPowerReductionListCopyNondegenerate, Defined, eval, assignmentWithIntegralValues, hk_m, hk_n, hk_p, e2, e2', hsq, em1, ep1, emn, emn', emj, emj', emj1, emj1', ej1, ej1', Toolkit.toInt_neg_one, Toolkit.toInt_two, hj0, hj2, hj1, hkj1, hA0]
-    first | done | exact fun h => h2 (by omega) | (trace_state; sorry)
+    first | done | exact fun h => h2 (by omega)
   · simp only [rubi01_02_03_04Rule036XPowerTimesBinomialTimesBinomialPowerReductionListCopyNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hQ0' := hBody t hF.self_of_nhds
     have hQq : (env "a" + env "c" * (t ^ j) ^ 2) ≠ 0 ∨ 0 ≤ q := by
