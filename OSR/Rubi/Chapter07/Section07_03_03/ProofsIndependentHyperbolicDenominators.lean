@@ -26,9 +26,9 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 def rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionIndependentDenominator : CalculusRule :=
   { rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReduction with
     id := "integration.rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionIndependentDenominator"
-    conditions := [.ne (.var "d") (.int 0), .ne (.var "e") (.int 0)]
     offCutComplex := [linearDenominatorLogArgument]
-    description := "Inverse hyperbolic reduction with independent denominator" }
+    description := "Inverse hyperbolic reduction with independent denominator"
+    conditions := [.ne (.var "d") (.int 0), .ne (.var "e") (.int 0)] }
 
 def rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionIndependentDenominator.heads : List HeadSemantics := []
 
@@ -72,9 +72,9 @@ def rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionIndependentDenom
   id := "integration.rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionIndependentDenominatorRealForm"
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.app2 .mul (.var "c") (.var "x"))))) (.var "p"))) (.app1 .ln (.app1 .abs (.app2 .mul (.int 2) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.var "d") (.int (-1))))) (.int (-1))))))) (.pow (.var "e") (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.var "p")) (.pow (.var "e") (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.app2 .mul (.var "c") (.var "x"))))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))) (.app1 .ln (.app1 .abs (.app2 .mul (.int 2) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.var "d") (.int (-1))))) (.int (-1))))))) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2)))) (.int (-1)))))]
-  conditions := [.ne (.var "d") (.int 0), .ne (.var "e") (.int 0)]
   offCutComplex := []
-  description := "Real inverse hyperbolic reduction with independent denominator" }
+  description := "Real inverse hyperbolic reduction with independent denominator"
+  conditions := [.ne (.var "d") (.int 0), .ne (.var "e") (.int 0)] }
 
 def rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionIndependentDenominatorRealForm.heads : List HeadSemantics := []
 
@@ -112,9 +112,9 @@ theorem rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionIndependentD
 def rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionCopyFrom07_03_01IndependentDenominator : CalculusRule :=
   { rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionCopyFrom07_03_01 with
     id := "integration.rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionCopyFrom07_03_01IndependentDenominator"
-    conditions := [.ne (.var "d") (.int 0), .ne (.var "e") (.int 0)]
     offCutComplex := [linearDenominatorLogArgument]
-    description := "Inverse hyperbolic reduction with independent denominator" }
+    description := "Inverse hyperbolic reduction with independent denominator"
+    conditions := [.ne (.var "d") (.int 0), .ne (.var "e") (.int 0)] }
 
 def rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionCopyFrom07_03_01IndependentDenominator.heads : List HeadSemantics := []
 
@@ -126,9 +126,9 @@ def rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionCopyFrom07_03_01
   id := "integration.rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionCopyFrom07_03_01IndependentDenominatorRealForm"
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.app2 .mul (.var "c") (.var "x"))))) (.var "p"))) (.app1 .ln (.app1 .abs (.app2 .mul (.int 2) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.var "d") (.int (-1))))) (.int (-1))))))) (.pow (.var "e") (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.var "p")) (.pow (.var "e") (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.app2 .mul (.var "c") (.var "x"))))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))) (.app1 .ln (.app1 .abs (.app2 .mul (.int 2) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.var "d") (.int (-1))))) (.int (-1))))))) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2)))) (.int (-1)))))]
-  conditions := [.ne (.var "d") (.int 0), .ne (.var "e") (.int 0)]
   offCutComplex := []
-  description := "Real inverse hyperbolic reduction with independent denominator" }
+  description := "Real inverse hyperbolic reduction with independent denominator"
+  conditions := [.ne (.var "d") (.int 0), .ne (.var "e") (.int 0)] }
 
 def rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionCopyFrom07_03_01IndependentDenominatorRealForm.heads : List HeadSemantics := []
 
@@ -139,9 +139,9 @@ theorem rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionCopyFrom07_0
 def rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionIndependentDenominator : CalculusRule :=
   { rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReduction with
     id := "integration.rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionIndependentDenominator"
-    conditions := [.ne (.var "d") (.int 0), .ne (.var "e") (.int 0)]
     offCutComplex := [linearDenominatorLogArgument]
-    description := "Inverse hyperbolic reduction with independent denominator" }
+    description := "Inverse hyperbolic reduction with independent denominator"
+    conditions := [.ne (.var "d") (.int 0), .ne (.var "e") (.int 0)] }
 
 def rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionIndependentDenominator.heads : List HeadSemantics := []
 
@@ -187,9 +187,9 @@ def rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionIndependentDenom
   id := "integration.rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionIndependentDenominatorRealForm"
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1)))))) (.var "p"))) (.app1 .ln (.app1 .abs (.app2 .mul (.int 2) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.var "d") (.int (-1))))) (.int (-1))))))) (.pow (.var "e") (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.var "p")) (.pow (.var "e") (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1)))))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))) (.app1 .ln (.app1 .abs (.app2 .mul (.int 2) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.var "d") (.int (-1))))) (.int (-1))))))) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2)))) (.int (-1)))))]
-  conditions := [.ne (.var "d") (.int 0), .ne (.var "e") (.int 0)]
   offCutComplex := []
-  description := "Real inverse hyperbolic reduction with independent denominator" }
+  description := "Real inverse hyperbolic reduction with independent denominator"
+  conditions := [.ne (.var "d") (.int 0), .ne (.var "e") (.int 0)] }
 
 def rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionIndependentDenominatorRealForm.heads : List HeadSemantics := []
 
@@ -229,9 +229,9 @@ theorem rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionIndependentD
 def rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionCopyFrom07_03_01IndependentDenominator : CalculusRule :=
   { rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionCopyFrom07_03_01 with
     id := "integration.rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionCopyFrom07_03_01IndependentDenominator"
-    conditions := [.ne (.var "d") (.int 0), .ne (.var "e") (.int 0)]
     offCutComplex := [linearDenominatorLogArgument]
-    description := "Inverse hyperbolic reduction with independent denominator" }
+    description := "Inverse hyperbolic reduction with independent denominator"
+    conditions := [.ne (.var "d") (.int 0), .ne (.var "e") (.int 0)] }
 
 def rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionCopyFrom07_03_01IndependentDenominator.heads : List HeadSemantics := []
 
@@ -243,9 +243,9 @@ def rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionCopyFrom07_03_01
   id := "integration.rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionCopyFrom07_03_01IndependentDenominatorRealForm"
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1)))))) (.var "p"))) (.app1 .ln (.app1 .abs (.app2 .mul (.int 2) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.var "d") (.int (-1))))) (.int (-1))))))) (.pow (.var "e") (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.var "p")) (.pow (.var "e") (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1)))))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))) (.app1 .ln (.app1 .abs (.app2 .mul (.int 2) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.var "d") (.int (-1))))) (.int (-1))))))) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2)))) (.int (-1)))))]
-  conditions := [.ne (.var "d") (.int 0), .ne (.var "e") (.int 0)]
   offCutComplex := []
-  description := "Real inverse hyperbolic reduction with independent denominator" }
+  description := "Real inverse hyperbolic reduction with independent denominator"
+  conditions := [.ne (.var "d") (.int 0), .ne (.var "e") (.int 0)] }
 
 def rubi07_03_03Rule002PowerOfLinearInArccothOverLinearReductionCopyFrom07_03_01IndependentDenominatorRealForm.heads : List HeadSemantics := []
 
@@ -257,16 +257,16 @@ def rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionCopyFrom07_03_01
   id := "integration.rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionCopyFrom07_03_01NondegenerateIndependentDenominator"
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.app2 .mul (.var "c") (.var "x"))))) (.var "p"))) (.app1 .ln (.app1 .abs (.app2 .mul (.int 2) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.var "d") (.int (-1))))) (.int (-1))))))) (.pow (.var "e") (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.var "p")) (.pow (.var "e") (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.app2 .mul (.var "c") (.var "x"))))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))) (.app1 .ln (.app1 .abs (.app2 .mul (.int 2) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.var "d") (.int (-1))))) (.int (-1))))))) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2)))) (.int (-1)))))]
-  conditions := [.int (.var "p"), .gt (.var "p") (.int 0), .ne (.var "d") (.int 0), .ne (.var "e") (.int 0)]
-  description := "Real integer inverse hyperbolic reduction with independent denominator" }
+  description := "Real integer inverse hyperbolic reduction with independent denominator"
+  conditions := [.int (.var "p"), .gt (.var "p") (.int 0), .ne (.var "d") (.int 0), .ne (.var "e") (.int 0)] }
 
 /-- The integer-exponent reduction, including zero bases for positive exponents. -/
 def rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionNondegenerateIndependentDenominator : CalculusRule := { rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionNondegenerate with
   id := "integration.rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionNondegenerateIndependentDenominator"
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.app2 .mul (.var "c") (.var "x"))))) (.var "p"))) (.app1 .ln (.app1 .abs (.app2 .mul (.int 2) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.var "d") (.int (-1))))) (.int (-1))))))) (.pow (.var "e") (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.var "p")) (.pow (.var "e") (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctanh (.app2 .mul (.var "c") (.var "x"))))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))) (.app1 .ln (.app1 .abs (.app2 .mul (.int 2) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.var "d") (.int (-1))))) (.int (-1))))))) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "c") (.int 2))) (.pow (.var "x") (.int 2)))) (.int (-1)))))]
-  conditions := [.int (.var "p"), .gt (.var "p") (.int 0), .ne (.var "d") (.int 0), .ne (.var "e") (.int 0)]
-  description := "Real integer inverse hyperbolic reduction with independent denominator" }
+  description := "Real integer inverse hyperbolic reduction with independent denominator"
+  conditions := [.int (.var "p"), .gt (.var "p") (.int 0), .ne (.var "d") (.int 0), .ne (.var "e") (.int 0)] }
 
 theorem rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionCopyFrom07_03_01NondegenerateIndependentDenominator_holds_real_integer_exponents : rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionCopyFrom07_03_01NondegenerateIndependentDenominator.Holds .real := by
   show ReductionHolds FieldInterpretation.real "x" rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionCopyFrom07_03_01NondegenerateIndependentDenominator.conditions rubi07_03_03Rule001PowerOfLinearInArctanhOverLinearReductionCopyFrom07_03_01NondegenerateIndependentDenominator.body

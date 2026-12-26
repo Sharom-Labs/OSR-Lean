@@ -22,13 +22,13 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
 def rubi01_02_03_03Rule017BinomialOverBinomialExpansionHalfPowerOffCut : CalculusRule := {
   rubi01_02_03_03Rule017BinomialOverBinomialExpansion with
   id := "integration.rubi01_02_03_03Rule017BinomialOverBinomialExpansionHalfPowerOffCut"
+  offCutComplex := [.var "x"]
+  description := "RUBI 1.2.3.3 #60, off the cut of x"
   conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
     .eq (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "e") (.int 2)))) (.int 0),
     .ne (.var "c") (.int 0),
     .ne (.var "e") (.int 0),
     .defined (.app2 .root (.app2 .mul (.app2 .mul (.int 2) (.var "d")) (.var "e")) (.int 2))]
-  offCutComplex := [.var "x"]
-  description := "RUBI 1.2.3.3 #60, off the cut of x"
 }
 
 /-- The expansion uses only arithmetic and powers. -/
@@ -92,10 +92,10 @@ theorem rubi01_02_03_03Rule017BinomialOverBinomialExpansionHalfPowerOffCut_holds
 def rubi01_02_03_03Rule019BinomialOverBinomialExpansionHalfPowerOffCut : CalculusRule := {
   rubi01_02_03_03Rule019BinomialOverBinomialExpansion with
   id := "integration.rubi01_02_03_03Rule019BinomialOverBinomialExpansionHalfPowerOffCut"
-  conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
-    .defined (.pow (.app2 .mul (.var "a") (.pow (.var "c") (.int (-1)))) (.pow (.int 4) (.int (-1))))]
   offCutComplex := [.var "x"]
   description := "RUBI 1.2.3.3 #62, off the cut of x"
+  conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
+    .defined (.pow (.app2 .mul (.var "a") (.pow (.var "c") (.int (-1)))) (.pow (.int 4) (.int (-1))))]
 }
 
 /-- The expansion uses only arithmetic and powers. -/
@@ -169,11 +169,11 @@ theorem rubi01_02_03_03Rule019BinomialOverBinomialExpansionHalfPowerOffCut_holds
 def rubi01_02_03_03Rule027BinomialOverTrinomialExpansionHalfPowerOffCut : CalculusRule := {
   rubi01_02_03_03Rule027BinomialOverTrinomialExpansion with
   id := "integration.rubi01_02_03_03Rule027BinomialOverTrinomialExpansionHalfPowerOffCut"
+  offCutComplex := [.var "x"]
+  description := "RUBI 1.2.3.3 #69, off the cut of x"
   conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
     .ne (.app2 .root (.app2 .mul (.var "a") (.pow (.var "c") (.int (-1)))) (.int 2)) (.int 0),
     .ne (.app2 .root (.app2 .add (.app2 .mul (.int 2) (.app2 .root (.app2 .mul (.var "a") (.pow (.var "c") (.int (-1)))) (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "c") (.int (-1))))) (.int 2)) (.int 0)]
-  offCutComplex := [.var "x"]
-  description := "RUBI 1.2.3.3 #69, off the cut of x"
 }
 
 /-- The expansion uses only arithmetic and powers. -/

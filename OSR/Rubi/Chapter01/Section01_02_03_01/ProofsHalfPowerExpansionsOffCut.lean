@@ -22,11 +22,11 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
 def rubi01_02_03_01Rule006OneOverTrinomialExpansionHalfPowerOffCut : CalculusRule := {
   rubi01_02_03_01Rule006OneOverTrinomialExpansion with
   id := "integration.rubi01_02_03_01Rule006OneOverTrinomialExpansionHalfPowerOffCut"
+  offCutComplex := [.var "x"]
+  description := "RUBI 1.2.3.1 #11, off the cut of x"
   conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
     .ne (.app2 .root (.app2 .mul (.var "a") (.pow (.var "c") (.int (-1)))) (.int 2)) (.int 0),
     .ne (.app2 .root (.app2 .add (.app2 .mul (.int 2) (.app2 .root (.app2 .mul (.var "a") (.pow (.var "c") (.int (-1)))) (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "c") (.int (-1))))) (.int 2)) (.int 0)]
-  offCutComplex := [.var "x"]
-  description := "RUBI 1.2.3.1 #11, off the cut of x"
 }
 
 /-- The expansion uses only arithmetic and powers. -/
