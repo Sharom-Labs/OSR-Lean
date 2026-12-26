@@ -1,8 +1,8 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules010To105AndVersion4_16Rules074To075
-import OSR.Toolkit.LinearCombinationNear
-import OSR.Toolkit.LocallyConstantFactor
+public import OSR.Toolkit.LinearCombinationNear
+public import OSR.Toolkit.LocallyConstantFactor
 
 @[expose] public section
 noncomputable section
@@ -18,7 +18,7 @@ namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
-private theorem scaled_monomial_ratio_holds {𝕜 : Type} [RCLike 𝕜]
+theorem scaled_monomial_ratio_holds {𝕜 : Type} [RCLike 𝕜]
     {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
     {F H : Expr}
     (check : monomialCheck [.ne (.var "c") (.int 0), .or (.int (.var "m")) (.or (.gt (.var "c") (.int 0)) (.nint (.var "n")))]
