@@ -1,0 +1,92 @@
+module
+
+public import OSR.FractionalPower.PrincipalValues.ThinCuts
+public import OSR.FractionalPower.PrincipalValues.TurnedBranchTransfer
+
+@[expose] public section
+
+/-!
+# The statement of a rule with principal values, from the turned branches
+
+`holdsWithPrincipalValuesWithHeads_of_turned` is `holdsOnDomain_of_turned` for the whole statement of a rule, with its branch cuts and
+excluded points.  An old proof for every interpretation with `InterpretationLaws` proves its last hypothesis, with
+`InterpretationLaws.turned`.
+-/
+
+namespace OSR.FractionalPower
+
+open OSR OSR.Calculus OSR.Toolkit Filter Topology
+
+/-- The integrand where no listed expression is on a cut. -/
+def _root_.OSR.Calculus.CalculusRule.bodyOffCuts (r : CalculusRule) : Expr := undefinedOnBranchCutsOf r.body r.offCutComplex
+
+/-- The integrand where no listed expression is on a cut and no excluded expression is 0. -/
+def _root_.OSR.Calculus.CalculusRule.restrictedBody (r : CalculusRule) : Expr := undefinedAtZerosOf r.bodyOffCuts r.excluded
+
+/-- The whole statement of the rule can be read with the turned branch; `by decide` proves it. -/
+def _root_.OSR.Calculus.CalculusRule.canUseTurnedBranch (r : CalculusRule) : Bool :=
+  r.canBeTurned r.restrictedBody &&
+    (r.excluded.isEmpty || (r.canBeTurned r.bodyOffCuts &&
+      r.excluded.all fun e => e.canBeTurned r.x r.residualIntegralHoles r.bodyOffCuts))
+
+section
+
+variable {E : HeadInterpretation ℂ}
+
+local notation "J" => FieldInterpretation.complex.withHeadInterpretation E
+local notation "Q" => PowerExtension.complexWithHeads E
+
+theorem holdsOnDomainOffBranchCuts_of_turned {r : CalculusRule} (hr : r.canUseTurnedBranch = true)
+    (hthin : r.offCutComplex ≠ [] →
+      BranchCutsAreThin J Q r.x r.conditionsWithoutConstantBases r.partsWithoutConstantBases r.offCutComplex)
+    (hex : r.excluded ≠ [] → ∀ δ : ℝ, 0 < δ → δ < Real.pi →
+      ExcludedPointsAreIsolatedForAllExponents _ (PowerExtension.turned E δ) r.x r.conditions r.bodyOffCuts r.excluded)
+    (h : ∀ δ : ℝ, 0 < δ → δ < Real.pi → r.HoldsForIntegrandWithPowers _ (PowerExtension.turned E δ) r.restrictedBody) :
+    r.HoldsOnDomainOffBranchCuts J Q (HasValueOffCuts J Q .complex r.varyingVariables)
+      (ConditionHoldsWithPrincipalValues J Q .complex) r.offCutComplex := by
+  obtain ⟨hr, hx⟩ := Bool.and_eq_true_iff.1 hr
+  refine ⟨fun hne env hc t => cutsAreThin_of_parts (hthin hne) env hc t, fun env hc t hF e he => ?_, holdsOnDomain_of_turned hr h⟩
+  have hne : r.excluded ≠ [] := List.ne_nil_of_mem he
+  simp only [Bool.or_eq_true, List.isEmpty_iff, hne, false_or, Bool.and_eq_true] at hx
+  obtain ⟨hb, hx⟩ := hx
+  simp only [CalculusRule.canBeTurned, Bool.and_eq_true] at hb
+  obtain ⟨⟨⟨⟨-, hcs⟩, hbF⟩, -⟩, -⟩ := hb
+  have hu : ChangesOnlyHoles env r.x r.residualIntegralHoles fun v => Function.update env r.x v := fun _ _ _ => rfl
+  have small : ∀ᶠ δ in 𝓝[>] (0 : ℝ), 0 < δ ∧ δ < Real.pi := by
+    filter_upwards [self_mem_nhdsWithin, nhdsWithin_le_nhds (eventually_lt_nhds Real.pi_pos)] with δ h1 h2
+    exact ⟨h1, h2⟩
+  obtain ⟨δ, ⟨h0, h1⟩, hC', hF', he'⟩ := (small.and ((eventually_conditions_turned hcs hc).and
+    ((eventually_turned_eq hu hF hbF).and (eventually_turned_eq hu hF (List.all_eq_true.1 hx e he))))).exists
+  have := hex hne δ h0 h1 env hC' t (by filter_upwards [hF, hF'] with v h h' using h'.2.2 h) e he
+  filter_upwards [this, nhdsWithin_le_nhds he'] with v h h'
+  exact ⟨h'.2.1 h.1, h'.1 ▸ h.2⟩
+
+end
+
+/-- **A rule with principal values from its proof for every branch.** -/
+theorem holdsWithPrincipalValuesWithHeads_of_turned {hs : List HeadSemantics} {r : CalculusRule} (hr : r.canUseTurnedBranch = true)
+    (hsup : AllHeadsHaveMeaning HeadSemantics.complex hs)
+    (hthin : r.offCutComplex ≠ [] → ∀ E : HeadInterpretation ℂ, BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E)
+      (PowerExtension.complexWithHeads E) r.x r.conditionsWithoutConstantBases r.partsWithoutConstantBases r.offCutComplex)
+    (hex : r.excluded = [] ∨ r.excluded = [.var r.x])
+    (h : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs → ∀ δ : ℝ, 0 < δ → δ < Real.pi →
+      r.HoldsForIntegrandWithPowers _ (PowerExtension.turned E δ) r.restrictedBody) :
+    r.HoldsWithPrincipalValuesWithHeads hs .complex :=
+  ⟨hsup, fun E hE => holdsOnDomainOffBranchCuts_of_turned hr (fun hne => hthin hne E) (fun hne δ _ _ => by
+    rw [hex.resolve_left hne]
+    intro env _ t _ e he
+    obtain rfl := List.mem_singleton.1 he
+    have h0 : ∀ᶠ v in 𝓝[≠] t, v ≠ 0 := by
+      by_cases ht : t = 0
+      · exact ht ▸ self_mem_nhdsWithin
+      · exact nhdsWithin_le_nhds (eventually_ne_nhds ht)
+    exact h0.mono fun v hv => ⟨trivial, by simpa only [evalWithPowers, Function.update_self] using hv⟩) (h E hE)⟩
+
+/-- The same for a rule without heads, cuts, and excluded points. -/
+theorem holdsWithPrincipalValues_of_turned {r : CalculusRule} (hr : r.canBeTurned r.body = true)
+    (h : ∀ δ : ℝ, 0 < δ → δ < Real.pi →
+      r.HoldsForIntegrandWithPowers _ (PowerExtension.turned FieldInterpretation.complex.ext δ) r.body) :
+    r.HoldsWithPrincipalValues .complex :=
+  holdsOnDomain_of_turned (E := FieldInterpretation.complex.ext) hr h
+
+end OSR.FractionalPower
