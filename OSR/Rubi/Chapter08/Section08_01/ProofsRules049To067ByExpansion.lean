@@ -1,7 +1,8 @@
 module
 
 public import OSR.FractionalPower.Functions
-public import OSR.Rubi.Chapter08.Section08_01.StatedRules001To067
+public import OSR.Rubi.Chapter08.Section08_01.StatedRules049To055OfErfErfcAndErfiOfLinearInLog
+public import OSR.Rubi.Chapter08.Section08_01.StatedRules056To067OfSinCosSinhOrCoshTimesErfErfcAndErfi
 public import OSR.Toolkit.ErrorIntegrals
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common

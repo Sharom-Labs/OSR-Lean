@@ -3,9 +3,11 @@ module
 public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.HalfPowers
 public import OSR.FractionalPower.InverseFunctions
-public import OSR.Rubi.Chapter04.Section04_01_03_01.StatedRules002To046
+public import OSR.Rubi.Chapter04.Section04_01_03_01.StatedRules026To046WithPowersOfLinearInSinOrCos
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
+import OSR.Rubi.Chapter04.Section04_01_03_01.StatedRules002To013WithPowersOfLinearInSin
+import OSR.Rubi.Chapter04.Section04_01_03_01.StatedRules014To025WithPowersOfLinearInSin
 import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.Trigonometric

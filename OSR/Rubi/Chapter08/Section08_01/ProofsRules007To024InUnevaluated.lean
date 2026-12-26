@@ -1,12 +1,11 @@
 module
 
-public import OSR.Rubi.Chapter08.Section08_01.StatedRules001To067
+public import OSR.Rubi.Chapter08.Section08_01.StatedRules001To024OfPowersOfErfErfcAndErfi
 public import OSR.Toolkit.ErrorIntegrals
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.BranchCuts
-import OSR.Toolkit.PowersOfSquares
 import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section

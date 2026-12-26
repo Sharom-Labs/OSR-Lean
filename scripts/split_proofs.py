@@ -883,6 +883,7 @@ def compare(base: str, compiled: Path | None) -> bool:
         branches += n
     good, theorems, variants, declared = True, 0, 0, {}
     published: set[str] = set()   # private before, and used in several parts now
+    moved: set[str] = set()
     # a section goes with its `Lemmas`, and a chapter with its `NoInstance`; the shared files can go anywhere outside OSR/Rubi
     place = lambda f: f.rpartition("/")[0].removesuffix("/Lemmas").removesuffix("/NoInstance") if f.startswith("OSR/Rubi/") else f.partition("/")[0]  # noqa: E731
     for folder in sorted(set(map(place, removed))):
@@ -893,6 +894,7 @@ def compare(base: str, compiled: Path | None) -> bool:
         needs = {f: {m.replace(".", "/") + ".lean" for _, m, _ in IMPORT.findall((ROOT / f).read_text(encoding="utf-8"))} & new_files.keys()
                  for f in new_files}
         everything = {x.name for o in old_files for x in o.items if x.kind == "declaration"}
+        moved |= everything
         reached = {f: set().union(have[f], *(have[g] for g in reach(needs, f))) for f in new_files}
         old: dict[str, tuple[File, tuple]] = {}
         home = {n: f for f, names in have.items() for n in names}
@@ -923,7 +925,9 @@ def compare(base: str, compiled: Path | None) -> bool:
     if a != b:
         good = False
         print(f"  the rules of the layout differ: {sorted(k for k in a.keys() | b.keys() if a.get(k) != b.get(k))[:5]}")
-    if wrong := [c[4] for l in rows.splitlines() if len(c := l.split("\t")) > 5 and c[2] in homes and c[4] not in declared[homes[c[2]]]]:
+    # the row of a variant that is stated with its proofs names the file with the rule's other statements
+    if wrong := [c[4] for l in rows.splitlines() if len(c := l.split("\t")) > 5 and c[2] in homes
+                 and c[4] in moved and c[4] not in declared[homes[c[2]]]]:
         good = False
         print(f"  the layout names another file for the statements of {wrong[:5]}")
     if missing := {m for l in rows.splitlines() if len(c := l.split("\t")) > 5

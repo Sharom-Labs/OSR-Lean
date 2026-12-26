@@ -69,6 +69,7 @@ import parameters_kept
 import rule_names
 sys.path.insert(0, str(Path(__file__).resolve().parent / "names"))
 import check as check_names
+from lean_source import blank
 from verify_changed import ROOT, changed_files, forbidden, git, resolve_base, run, step
 
 LIMIT = 500
@@ -415,11 +416,15 @@ def used_modules(imports: dict[str, list[str]], start: str) -> set[str]:
 def not_reached(imports: dict[str, list[str]], texts: dict[str, str], moved: dict[str, str]
                 ) -> list[tuple[str, str, str]]:
     """The modules that name a rule of `moved` (full name -> the module that states it now) without
-    importing that module, directly or through others: (module, rule, module of the rule)."""
+    importing that module, directly or through others: (module, rule, module of the rule).  Comments and strings
+    don't count."""
     by_name, out = defaultdict(list), []
     for rule, new in moved.items():
         by_name[rule.rpartition(".")[2]].append((rule, new))
     for m, text in texts.items():
+        if not set(re.findall(r"\w+", text)) & by_name.keys():
+            continue
+        text = blank(text)
         spaces, reach = set(NAMESPACE.findall(text)), None
         for name in set(re.findall(r"\w+", text)) & by_name.keys():
             for rule, new in by_name[name]:

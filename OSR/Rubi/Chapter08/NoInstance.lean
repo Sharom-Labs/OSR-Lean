@@ -1,7 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter08.Section08_01.StatedRules001To067
-public import OSR.Rubi.Chapter08.Section08_02.StatedRules001To055
+public import OSR.Rubi.Chapter08.Section08_01.StatedRules056To067OfSinCosSinhOrCoshTimesErfErfcAndErfi
+public import OSR.Rubi.Chapter08.Section08_02.StatedRules019To034OfExpSinOrCosTimesPowersOfFresnelSAndFresnelC
 public import OSR.Toolkit.NoInstance
 
 @[expose] public section

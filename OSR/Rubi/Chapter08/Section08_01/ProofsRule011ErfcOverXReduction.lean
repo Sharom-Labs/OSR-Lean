@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter08.Section08_01.StatedRules001To067
+public import OSR.Rubi.Chapter08.Section08_01.StatedRules001To024OfPowersOfErfErfcAndErfi
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.ErrorIntegrals
 import OSR.Toolkit.LogAbs

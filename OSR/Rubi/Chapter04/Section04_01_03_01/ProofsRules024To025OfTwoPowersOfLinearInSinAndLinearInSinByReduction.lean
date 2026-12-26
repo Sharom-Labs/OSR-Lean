@@ -1,9 +1,11 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_01_03_01.StatedRules002To046
+public import OSR.Rubi.Chapter04.Section04_01_03_01.StatedRules014To025WithPowersOfLinearInSin
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
+import OSR.Rubi.Chapter04.Section04_01_03_01.StatedRules002To013WithPowersOfLinearInSin
+import OSR.Rubi.Chapter04.Section04_01_03_01.StatedRules026To046WithPowersOfLinearInSinOrCos
 import OSR.Toolkit.General
 import OSR.Toolkit.TrigReduction
 import OSR.Toolkit.Trigonometric
