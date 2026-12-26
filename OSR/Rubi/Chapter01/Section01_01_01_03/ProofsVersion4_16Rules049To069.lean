@@ -2,15 +2,21 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules001To081AndUnreleasedRules070To072AndVersion4_16Rules001To069
 public import OSR.Toolkit.LinearCombination
-public import OSR.Toolkit.Provenance
-import Mathlib.Data.String.Basic
 import OSR.Decide
 import OSR.FractionalPower.RealCounterexample
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.BranchCutResult
+import OSR.Toolkit.ComplexCubeRootLinearQuotient
+import OSR.Toolkit.ComplexCubeRootPowers
+import OSR.Toolkit.ComplexCubeRootSquaredQuotient
+import OSR.Toolkit.CubeRootQuotient
+import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.LiteralSubstitution
 import OSR.Toolkit.ReductionFormula
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section
@@ -611,6 +617,375 @@ theorem rubi01_01_01_03Version4_16Rule059ThreeLinearPowersReductionNondegenerate
 
 theorem rubi01_01_01_03Version4_16Rule059ThreeLinearPowersReductionNondegenerate_holds_complex : rubi01_01_01_03Version4_16Rule059ThreeLinearPowersReductionNondegenerate.HoldsForAllExponents .complex :=
     rubi01_01_01_03Version4_16Rule059ThreeLinearPowersReductionNondegenerate_holds_of_laws InterpretationLaws.complex
+
+end
+
+/-! ### The square of a cube root over a cube root, over ℂ -/
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+/-- 1.1.1.3 #72 fails over ℝ at `a = b = d = f = 1`, `c = 0`, `e = 1/2`: the integrand is defined near `x = 1`, and
+`b (b e - a f)/(b c - a d)^2 = -1/2` has no real cube root in the result. -/
+theorem rubi01_01_01_03UnreleasedRule072OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedForm_not_holds_real : ¬rubi01_01_01_03UnreleasedRule072OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedForm.HoldsForAllExponents .real := by
+  intro h
+  have K := PowerDerivativeLaws.real
+  have p1 (u : ℝ) : PowerExtension.real.powDefined u (3⁻¹) ↔ 0 < u := (real_with_heads_pow_defined_thirds HeadInterpretation.none u).2.2
+  have toInt (u : ℝ) : FieldInterpretation.real.toInt? u = intValue? u := rfl
+  have pr (u p : ℝ) : PowerExtension.real.pow u p = u ^ p := rfl
+  have hΦ := RealCounterexample.closed_result_defined_at_one _ h (fun s => if s = "c" then 0 else if s = "e" then 1 / 2 else 1)
+    (by norm_num [rubi01_01_01_03UnreleasedRule072OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedForm, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers])
+    (fun v h1 h2 => by
+      dsimp only [rubi01_01_01_03UnreleasedRule072OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedForm]
+      read_rule
+      simp only [K.pow_neg_one, one_mul, inv_three_int_or_iff, p1, toInt, intValue?_eq_some_iff, pr]
+      have h3 : 0 < 0 + v := by linarith
+      have h4 : 0 < 1 + v := by linarith
+      have h5 : 0 < 1 / 2 + v := by linarith
+      have at3 : ∃ n : ℤ, (-1 : ℝ) = n ∧ (n < 0 → True) := ⟨-1, by simp, fun _ => trivial⟩
+      exact ⟨⟨⟨.inl at3, h3⟩, .inl at3, h5⟩, .inl ⟨-1, by simp, fun _ => (mul_pos (mul_pos h4 (Real.rpow_pos_of_pos h3 _)) (Real.rpow_pos_of_pos h5 _)).ne'⟩⟩)
+  dsimp only [rubi01_01_01_03UnreleasedRule072OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedForm] at hΦ
+  read_rule at hΦ
+  simp only [K.pow_neg_one, one_mul, inv_three_int_or_iff, p1, toInt, intValue?_eq_some_iff] at hΦ
+  have h1 := hΦ.1.1.2.1.2.2
+  norm_num [K.pow_two] at h1
+
+/-- 1.1.1.3 #72 fails over ℂ at `a = b = d = f = 1`, `c = 0`, `e = 1/2`: the integrand is defined near `x = 1`, and
+`b (b e - a f)/(b c - a d)^2 = -1/2` is on the cut of the cube root in the result. -/
+theorem rubi01_01_01_03UnreleasedRule072OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedForm_not_holds_complex : ¬rubi01_01_01_03UnreleasedRule072OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedForm.HoldsForAllExponents .complex := by
+  have K := PowerDerivativeLaws.complex
+  have pd (z : ℂ) : PowerExtension.complex.powDefined z (3⁻¹) ↔ z ∈ Complex.slitPlane := complexWithHeads_powDefined_third_iff HeadInterpretation.none z
+  have pr (u p : ℂ) : PowerExtension.complex.pow u p = u ^ p := rfl
+  have toInt (u : ℂ) : FieldInterpretation.complex.toInt? u = intValue? u := rfl
+  have near {a : ℂ} (ha : a + 1 ∈ Complex.slitPlane) : ∀ᶠ v in 𝓝 (1 : ℂ), a + v ∈ Complex.slitPlane :=
+    (continuousAt_const.add continuousAt_id : ContinuousAt (fun v : ℂ => a + v) 1) (Complex.isOpen_slitPlane.mem_nhds ha)
+  refine not_antiderivativeHoldsForAllExponents_of_result_not_defined (fun s => if s = "c" then 0 else if s = "e" then 2⁻¹ else 1) 1 ?_ ?_ fun h => ?_
+  · norm_num [rubi01_01_01_03UnreleasedRule072OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedForm, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers]
+  · dsimp only [rubi01_01_01_03UnreleasedRule072OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedForm]
+    read_rule
+    simp only [K.pow_neg_one, one_mul, toInt, inv_three_int_or_iff, intValue?_eq_some_iff, pd, pr]
+    filter_upwards [near (a := 0) (.inl (by simp)), near (a := 1) (.inl (by norm_num)), near (a := 2⁻¹) (.inl (by norm_num))] with v h3 h4 h5
+    have at3 : ∃ n : ℤ, (-1 : ℂ) = n ∧ (n < 0 → True) := exists_int_eq_neg_one trivial
+    have pow_ne {u p : ℂ} (hu : u ∈ Complex.slitPlane) : u ^ p ≠ 0 := Complex.cpow_ne_zero_iff.mpr (.inl (Complex.slitPlane_ne_zero hu))
+    exact ⟨⟨⟨.inl at3, h3⟩, .inl at3, h5⟩, .inl ⟨-1, by simp, fun _ => mul_ne_zero (mul_ne_zero (Complex.slitPlane_ne_zero h4) (pow_ne h3)) (pow_ne h5)⟩⟩
+  · dsimp only [rubi01_01_01_03UnreleasedRule072OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedForm] at h
+    read_rule at h
+    simp only [K.pow_neg_one, one_mul, toInt, inv_three_int_or_iff, intValue?_eq_some_iff, pd] at h
+    have h1 := h.1.1.2.1.2.2
+    norm_num [K.pow_two, Complex.mem_slitPlane_iff] at h1
+
+/-- Keep the printed expression and leave out the cuts of its two logarithms and arctangent. -/
+def rubi01_01_01_03UnreleasedRule072OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedFormAwayFromBranchCutsNondegenerate : CalculusRule := { rubi01_01_01_03UnreleasedRule072OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedForm with
+  id := rubi01_01_01_03UnreleasedRule072OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedForm.id ++ "AwayFromBranchCutsNondegenerate"
+  conditions := rubi01_01_01_03UnreleasedRule072OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedForm.conditions ++
+    [.ne (.pow (.app2 .mul (.app2 .mul (.var "b") (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "f")))) (.pow (.pow (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 2)) (.int (-1)))) (.pow (.int 3) (.int (-1)))) (.int 0)]
+  offCutComplex := [.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")),
+    .app2 .add (.app2 .mul (.pow (.app2 .mul (.app2 .mul (.var "b") (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "f")))) (.pow (.pow (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 2)) (.int (-1)))) (.pow (.int 3) (.int (-1)))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .mul (.int 2) (.pow (.int 3) (.int (-1)))))) (.app2 .mul (.int (-1)) (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1)))))),
+    .app2 .add (.int 1) (.pow (.app2 .add (.app2 .mul (.int 1) (.pow (.app2 .root (.int 3) (.int 2)) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.pow (.app2 .mul (.app2 .mul (.var "b") (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "f")))) (.pow (.pow (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 2)) (.int (-1)))) (.pow (.int 3) (.int (-1))))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .mul (.int 2) (.pow (.int 3) (.int (-1)))))) (.pow (.app2 .mul (.app2 .root (.int 3) (.int 2)) (.pow (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1)))))) (.int (-1))))) (.int 2))]
+  description := "Squared cube-root quotient antiderivative, off the cuts of its logarithms and its arctangent" }
+
+def rubi01_01_01_03UnreleasedRule072OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedFormAwayFromBranchCutsNondegenerate.heads : List HeadSemantics := []
+
+private theorem rubi01_01_01_03UnreleasedRule072OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedFormAwayFromBranchCutsNondegenerate_thin (E : HeadInterpretation ℂ) :
+    BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
+      "x" rubi01_01_01_03UnreleasedRule072OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedFormAwayFromBranchCutsNondegenerate.conditions rubi01_01_01_03UnreleasedRule072OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedFormAwayFromBranchCutsNondegenerate.body rubi01_01_01_03UnreleasedRule072OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedFormAwayFromBranchCutsNondegenerate.offCutComplex := by
+  refine branchCutsAreThin_of_hasNonzeroDerivativeNear_or_mem_slitPlane fun env hc t hF e he => ?_
+  simp only [rubi01_01_01_03UnreleasedRule072OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedFormAwayFromBranchCutsNondegenerate, rubi01_01_01_03UnreleasedRule072OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedForm, List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_assoc,
+    forall_eq_or_imp, forall_eq] at hc hF he
+  read_rule at hc hF
+  set K := PowerDerivativeLaws.complexWithHeads E
+  have pr (u p : ℂ) : (PowerExtension.complexWithHeads E).pow u p = u ^ p := rfl
+  have toInt (u : ℂ) : (FieldInterpretation.complex.withHeadInterpretation E).toInt? u = intValue? u := rfl
+  simp only [toInt, K.pow_neg_one, K.pow_two, one_mul, intValue?_eq_some_iff, inv_three_int_or_iff, complexWithHeads_powDefined_third_iff, pr] at hc hF
+  let a := env "a"; let b := env "b"; let c := env "c"
+  let d := env "d"; let e' := env "e"; let f := env "f"
+  obtain ⟨hrel, b0, d0, f0, qdef, q0⟩ := hc
+  let q := (b * (b * e' + -1 * a * f) * ((b * c + -1 * a * d) ^ 2)⁻¹) ^ (3⁻¹ : ℂ)
+  let S := ComplexFunctions.sqrt (3 : ℂ)
+  have sq0 : S ≠ 0 := complex_sqrt_three_ne_zero
+  have hu := hF.mono fun v hv => hv.1.1.2
+  have hv := hF.mono fun v hv => hv.1.2.2
+  have hw : ∀ᶠ v in 𝓝 t, 2 * d * (e' + f * v) - f * (c + d * v) ≠ 0 := hF.mono fun v h1 h2 => by
+    have u0 : a + b * v ≠ 0 := fun h0 => by
+      have e0 : (a + b * v) * (c + d * v) ^ (3⁻¹ : ℂ) * (e' + f * v) ^ (3⁻¹ : ℂ) = 0 := by rw [h0, zero_mul, zero_mul]
+      rcases h1.2 with ⟨n, hn, h3⟩ | h3 | h3
+      · obtain rfl : n = -1 := by exact_mod_cast hn.symm
+        exact h3 (by norm_num) e0
+      · exact Complex.slitPlane_ne_zero h3 e0
+      · exact h3.1 e0
+    exact mul_ne_zero (mul_ne_zero d0 f0) u0 (by linear_combination b * h2 - hrel)
+  have dA := complex_cube_root_squared_quotient_varies (p := q) (s := S) q0 sq0 hu hv hw
+  have dL := complex_cube_root_squared_difference_varies (p := q) q0 d0 f0 hu hv
+  have sq (u : ℂ) : (FieldInterpretation.complex.withHeadInterpretation E).root u 2 = ComplexFunctions.sqrt u := rfl
+  have sr : (FieldInterpretation.complex.withHeadInterpretation E).rootDefined 3 2 :=
+    ⟨intValue_complex_two, .inl (by simp)⟩
+  rcases he with rfl | rfl | rfl
+  · refine ⟨.of_forall fun v => by simp [DefinedWithPowers], .inl ?_⟩
+    refine ⟨fun _ => b, .of_forall fun v => ⟨?_, b0⟩⟩
+    simpa only [evalWithPowers, Function.update_of_ne (by decide : "a" ≠ "x"),
+      Function.update_of_ne (by decide : "b" ≠ "x"), Function.update_self, mul_one] using
+        ((hasDerivAt_id' v).const_mul b).const_add a
+  · refine ⟨?_, .inl ?_⟩
+    · filter_upwards [hu, hv] with v hU hV
+      read_rule
+      simp only [K.pow_neg_one, K.pow_two, one_mul, toInt, inv_three_int_or_iff, or_iff_of_two_thirds_not_int, intValue?_eq_some_iff,
+        complexWithHeads_powDefined_third_iff, complexWithHeads_powDefined_two_thirds_iff]
+      exact ⟨⟨qdef, .inl (exists_int_eq_neg_one trivial), hU⟩, .inl (exists_int_eq_neg_one trivial), hV⟩
+    · simp only [evalWithPowers, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+        Function.update_self, Int.cast_ofNat, Int.cast_neg, Int.cast_one, K.pow_neg_one, K.pow_two, pr, one_mul, cpow_two_thirds]
+      convert dL using 1
+      funext v
+      dsimp only [q, a, b, c, d, e', f]
+      ring
+  · refine ⟨?_, .inl ?_⟩
+    · filter_upwards [hu, hv] with v hU hV
+      read_rule
+      simp only [K.pow_neg_one, K.pow_two, one_mul, toInt, inv_three_int_or_iff, or_iff_of_two_thirds_not_int, intValue?_eq_some_iff,
+        complexWithHeads_powDefined_third_iff, complexWithHeads_powDefined_two_thirds_iff, pr, sq]
+      let z := (e' + f * v) ^ (3⁻¹ : ℂ)
+      have z0 : z ≠ 0 := Complex.cpow_ne_zero_iff.mpr (.inl (Complex.slitPlane_ne_zero hV))
+      refine ⟨?_, .inl ⟨2, by norm_num, by omega⟩⟩
+      repeat' first | assumption | exact Or.inl (exists_int_eq_neg_one trivial) |
+        exact Or.inl (exists_int_eq_neg_one (mul_ne_zero sq0 z0)) | exact Or.inl (exists_int_eq_neg_one sq0) | apply And.intro
+    · simp only [evalWithPowers, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+        Function.update_self, Int.cast_ofNat, Int.cast_neg, Int.cast_one, K.pow_neg_one, K.pow_two, pr, sq, one_mul, cpow_two_thirds]
+      have eq (v : ℂ) := cube_root_arctangent_argument S q (((c + d * v) ^ (3⁻¹ : ℂ)) ^ 2) ((e' + f * v) ^ (3⁻¹ : ℂ))
+      dsimp only [q, S, a, b, c, d, e', f] at eq
+      simp_rw [eq]
+      exact dA
+
+/-- Instance: `a = 0`, `b = d = e = f = 1`, `c = 2`, at `x = 1`. -/
+theorem rubi01_01_01_03UnreleasedRule072OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedFormAwayFromBranchCutsNondegenerate_holds_complex : rubi01_01_01_03UnreleasedRule072OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_01_01_03UnreleasedRule072OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
+  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_result (by decide) (by simp [AllHeadsHaveMeaning, rubi01_01_01_03UnreleasedRule072OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedFormAwayFromBranchCutsNondegenerate.heads])
+    (fun E _ => rubi01_01_01_03UnreleasedRule072OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedFormAwayFromBranchCutsNondegenerate_thin E) fun E _ env hc t hF hC => ?_
+  simp only [rubi01_01_01_03UnreleasedRule072OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedFormAwayFromBranchCutsNondegenerate, rubi01_01_01_03UnreleasedRule072OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedForm, List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_assoc,
+    forall_eq_or_imp, forall_eq] at hc hF hC ⊢
+  read_rule at hc hF hC ⊢
+  obtain ⟨pr, toInt, sq, sr, ac, ad, lc, ld, pd, pd₂⟩ := cube_root_readings_away_from_cuts E
+  simp only [pr, Complex.cpow_neg_one, Complex.cpow_two, toInt, intValue?_eq_some_iff, inv_three_int_or_iff, or_iff_of_two_thirds_not_int,
+    pd, pd₂, sq, ac, ad, lc, ld, one_mul, neg_mul,
+    ← sub_eq_add_neg] at hc hF hC ⊢
+  let a := env "a"; let b := env "b"; let c := env "c"
+  let d := env "d"; let e' := env "e"; let f := env "f"
+  obtain ⟨hrel, b0, d0, _, qdef, q0⟩ := hc
+  let q := (b * (b * e' - a * f) * ((b * c - a * d) ^ 2)⁻¹) ^ (3⁻¹ : ℂ)
+  let S := ComplexFunctions.sqrt (3 : ℂ)
+  have sq0 : S ≠ 0 := complex_sqrt_three_ne_zero
+  have qdom : b * (b * e' - a * f) * ((b * c - a * d) ^ 2)⁻¹ ∈ Complex.slitPlane := qdef.2.2
+  have k0 : b * c - a * d ≠ 0 := fun h => Complex.slitPlane_ne_zero qdom (by rw [h]; simp)
+  have q3 : q ^ 3 * (b * c - a * d) ^ 2 = b * (b * e' - a * f) := cube_root_quotient_cubed_mul qdom
+  have hu := hF.mono fun v hv => hv.1.1.2
+  have hv := hF.mono fun v hv => hv.1.2.2
+  have arg (v : ℂ) := cube_root_arctangent_argument S q (((c + d * v) ^ (3⁻¹ : ℂ)) ^ 2) ((e' + f * v) ^ (3⁻¹ : ℂ))
+  refine ⟨?_, ?_⟩
+  · filter_upwards [hu, hv, hC] with v hU hV ⟨hW, hL, hA⟩
+    let z := (e' + f * v) ^ (3⁻¹ : ℂ)
+    have z0 : z ≠ 0 := Complex.cpow_ne_zero_iff.mpr (.inl (Complex.slitPlane_ne_zero hV))
+    have den := mul_ne_zero (mul_ne_zero (two_ne_zero (α := ℂ)) q0) k0
+    have den₂ := mul_ne_zero (mul_ne_zero (show (4 : ℂ) ≠ 0 by norm_num) q0) k0
+    repeat' first
+      | assumption
+      | exact Or.inl (exists_int_eq_neg_one trivial)
+      | exact Or.inl (exists_int_eq_neg_one den)
+      | exact Or.inl (exists_int_eq_neg_one den₂)
+      | exact Or.inl (exists_int_eq_neg_one (mul_ne_zero sq0 z0))
+      | exact Or.inl (exists_int_eq_neg_one sq0)
+      | apply And.intro
+  · simp only [cpow_two_thirds] at hC ⊢
+    obtain ⟨hW, hL, hA⟩ := hC.self_of_nhds
+    dsimp only [q, S, a, b, c, d, e', f] at arg
+    rw [arg] at hA
+    have D := hasDerivAt_complex_cube_root_squared_linear_quotient (p := q) hW hu.self_of_nhds hv.self_of_nhds
+      hrel q3 q0 b0 d0 k0 complex_sqrt_three_sq hA hL
+    refine D.congr_of_eventuallyEq (.of_forall fun v => ?_)
+    dsimp only
+    rw [← arg]
+    ring
+
+end
+
+/-! ### Three linear forms with a cube-root quotient, over ℂ -/
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+/-- 1.1.1.3 #70 fails over ℝ at `a = 0`, `b = c = d = f = 1`, `e = 1/2`: the integrand is defined near `x = 1`, and
+`(d e - c f)/(b e - a f) = -1` has no real cube root in the result. -/
+theorem rubi01_01_01_03UnreleasedRule070OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedForm_not_holds_real : ¬rubi01_01_01_03UnreleasedRule070OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedForm.HoldsForAllExponents .real := by
+  intro h
+  have K := PowerDerivativeLaws.real
+  have p1 (u : ℝ) : PowerExtension.real.powDefined u (3⁻¹) ↔ 0 < u := (real_with_heads_pow_defined_thirds HeadInterpretation.none u).2.2
+  have p2 (u : ℝ) : PowerExtension.real.powDefined u (2 * 3⁻¹) ↔ 0 < u := (real_with_heads_pow_defined_thirds HeadInterpretation.none u).2.1
+  have toInt (u : ℝ) : FieldInterpretation.real.toInt? u = intValue? u := rfl
+  have pr (u p : ℝ) : PowerExtension.real.pow u p = u ^ p := rfl
+  have hΦ := RealCounterexample.closed_result_defined_at_one _ h (fun s => if s = "a" then 0 else if s = "e" then 1 / 2 else 1)
+    (by norm_num [rubi01_01_01_03UnreleasedRule070OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedForm, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers])
+    (fun v h1 h2 => by
+      dsimp only [rubi01_01_01_03UnreleasedRule070OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedForm]
+      read_rule
+      simp only [K.pow_neg_one, one_mul, inv_three_int_or_iff, or_iff_of_two_thirds_not_int, p1, p2, toInt, intValue?_eq_some_iff, pr]
+      have h3 : 0 < 0 + v := by linarith
+      have h4 : 0 < 1 + v := by linarith
+      have h5 : 0 < 1 / 2 + v := by linarith
+      have at3 : ∃ n : ℤ, (-1 : ℝ) = n ∧ (n < 0 → True) := ⟨-1, by simp, fun _ => trivial⟩
+      exact ⟨⟨⟨.inl at3, h3⟩, .inl at3, h4⟩, .inl ⟨-1, by simp, fun _ => (mul_pos (mul_pos (Real.rpow_pos_of_pos h3 _) (Real.rpow_pos_of_pos h4 _)) h5).ne'⟩⟩)
+  dsimp only [rubi01_01_01_03UnreleasedRule070OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedForm] at hΦ
+  read_rule at hΦ
+  simp only [K.pow_neg_one, one_mul, inv_three_int_or_iff, p1, toInt, intValue?_eq_some_iff] at hΦ
+  have h1 := hΦ.1.1.1.1.2.2.2
+  norm_num [K.pow_two] at h1
+
+/-- 1.1.1.3 #70 fails over ℂ at `a = 0`, `b = c = d = f = 1`, `e = 1/2`: the integrand is defined near `x = 1`, and
+`(d e - c f)/(b e - a f) = -1` is on the cut of the cube root in the result. -/
+theorem rubi01_01_01_03UnreleasedRule070OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedForm_not_holds_complex : ¬rubi01_01_01_03UnreleasedRule070OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedForm.HoldsForAllExponents .complex := by
+  have K := PowerDerivativeLaws.complex
+  have pd (z : ℂ) : PowerExtension.complex.powDefined z (3⁻¹) ↔ z ∈ Complex.slitPlane := complexWithHeads_powDefined_third_iff HeadInterpretation.none z
+  have pd₂ (z : ℂ) : PowerExtension.complex.powDefined z (2 * 3⁻¹) ↔ z ∈ Complex.slitPlane := complexWithHeads_powDefined_two_thirds_iff HeadInterpretation.none z
+  have pr (u p : ℂ) : PowerExtension.complex.pow u p = u ^ p := rfl
+  have toInt (u : ℂ) : FieldInterpretation.complex.toInt? u = intValue? u := rfl
+  have near {a : ℂ} (ha : a + 1 ∈ Complex.slitPlane) : ∀ᶠ v in 𝓝 (1 : ℂ), a + v ∈ Complex.slitPlane :=
+    (continuousAt_const.add continuousAt_id : ContinuousAt (fun v : ℂ => a + v) 1) (Complex.isOpen_slitPlane.mem_nhds ha)
+  refine not_antiderivativeHoldsForAllExponents_of_result_not_defined (fun s => if s = "a" then 0 else if s = "e" then 2⁻¹ else 1) 1 ?_ ?_ fun h => ?_
+  · norm_num [rubi01_01_01_03UnreleasedRule070OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedForm, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers]
+  · dsimp only [rubi01_01_01_03UnreleasedRule070OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedForm]
+    read_rule
+    simp only [K.pow_neg_one, one_mul, toInt, inv_three_int_or_iff, or_iff_of_two_thirds_not_int, intValue?_eq_some_iff, pd, pd₂, pr]
+    filter_upwards [near (a := 0) (.inl (by simp)), near (a := 1) (.inl (by norm_num)), near (a := 2⁻¹) (.inl (by norm_num))] with v h3 h4 h5
+    have at3 : ∃ n : ℤ, (-1 : ℂ) = n ∧ (n < 0 → True) := exists_int_eq_neg_one trivial
+    have pow_ne {u p : ℂ} (hu : u ∈ Complex.slitPlane) : u ^ p ≠ 0 := Complex.cpow_ne_zero_iff.mpr (.inl (Complex.slitPlane_ne_zero hu))
+    exact ⟨⟨⟨.inl at3, h3⟩, .inl at3, h4⟩, .inl ⟨-1, by simp, fun _ => mul_ne_zero (mul_ne_zero (pow_ne h3) (pow_ne h4)) (Complex.slitPlane_ne_zero h5)⟩⟩
+  · dsimp only [rubi01_01_01_03UnreleasedRule070OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedForm] at h
+    read_rule at h
+    simp only [K.pow_neg_one, one_mul, toInt, inv_three_int_or_iff, intValue?_eq_some_iff, pd] at h
+    have h1 := h.1.1.1.1.2.2.2
+    norm_num [K.pow_two, Complex.mem_slitPlane_iff] at h1
+
+/-- Keep the printed expression and leave out the cuts of its two logarithms and arctangent. -/
+def rubi01_01_01_03UnreleasedRule070OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedFormAwayFromBranchCutsNondegenerate : CalculusRule := { rubi01_01_01_03UnreleasedRule070OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedForm with
+  id := rubi01_01_01_03UnreleasedRule070OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedForm.id ++ "AwayFromBranchCutsNondegenerate"
+  conditions := rubi01_01_01_03UnreleasedRule070OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedForm.conditions ++
+    [.ne (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.var "a") (.var "d")),
+      .ne (.pow (.app2 .mul (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f"))) (.pow (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "f"))) (.int (-1)))) (.pow (.int 3) (.int (-1)))) (.int 0)]
+  offCutComplex := [.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")),
+    .app2 .add (.app2 .mul (.pow (.app2 .mul (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f"))) (.pow (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "f"))) (.int (-1)))) (.pow (.int 3) (.int (-1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1)))))) (.app2 .mul (.int (-1)) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1)))))),
+    .app2 .add (.int 1) (.pow (.app2 .add (.app2 .mul (.int 1) (.pow (.app2 .root (.int 3) (.int 2)) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.pow (.app2 .mul (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "f"))) (.pow (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "f"))) (.int (-1)))) (.pow (.int 3) (.int (-1))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1)))))) (.pow (.app2 .mul (.app2 .root (.int 3) (.int 2)) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1)))))) (.int (-1))))) (.int 2))]
+  description := "Three-linear cube-root antiderivative, off the cuts of its logarithms and its arctangent" }
+
+def rubi01_01_01_03UnreleasedRule070OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedFormAwayFromBranchCutsNondegenerate.heads : List HeadSemantics := []
+
+private theorem rubi01_01_01_03UnreleasedRule070OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedFormAwayFromBranchCutsNondegenerate_thin (E : HeadInterpretation ℂ) :
+    BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
+      "x" rubi01_01_01_03UnreleasedRule070OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedFormAwayFromBranchCutsNondegenerate.conditions rubi01_01_01_03UnreleasedRule070OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedFormAwayFromBranchCutsNondegenerate.body rubi01_01_01_03UnreleasedRule070OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedFormAwayFromBranchCutsNondegenerate.offCutComplex := by
+  refine branchCutsAreThin_of_hasNonzeroDerivativeNear_or_mem_slitPlane fun env hc t hF e he => ?_
+  simp only [rubi01_01_01_03UnreleasedRule070OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedFormAwayFromBranchCutsNondegenerate, rubi01_01_01_03UnreleasedRule070OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedForm, List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_assoc,
+    forall_eq_or_imp, forall_eq] at hc hF he
+  read_rule at hc hF
+  set K := PowerDerivativeLaws.complexWithHeads E
+  have pr (u p : ℂ) : (PowerExtension.complexWithHeads E).pow u p = u ^ p := rfl
+  have toInt (u : ℂ) : (FieldInterpretation.complex.withHeadInterpretation E).toInt? u = intValue? u := rfl
+  simp only [toInt, K.pow_neg_one, one_mul, intValue?_eq_some_iff, inv_three_int_or_iff, or_iff_of_two_thirds_not_int, complexWithHeads_powDefined_third_iff, complexWithHeads_powDefined_two_thirds_iff, pr] at hc hF
+  let a := env "a"; let b := env "b"; let c := env "c"
+  let d := env "d"; let e' := env "e"; let f := env "f"
+  obtain ⟨b0, d0, f0, det, qdef, q0⟩ := hc
+  let q := ((d * e' + -1 * c * f) * (b * e' + -1 * a * f)⁻¹) ^ (3⁻¹ : ℂ)
+  let S := ComplexFunctions.sqrt (3 : ℂ)
+  have sq0 : S ≠ 0 := complex_sqrt_three_ne_zero
+  have qdom := qdef.2.2
+  have ε0 : b * e' + -1 * a * f ≠ 0 := fun h => Complex.slitPlane_ne_zero qdom (by
+    change (d * e' + -1 * c * f) * (b * e' + -1 * a * f)⁻¹ = 0; rw [h, inv_zero, mul_zero])
+  have q3 : q ^ 3 * (b * e' + -1 * a * f) = d * e' + -1 * c * f := cube_root_quotient_cubed_mul qdom
+  have q3' : q ^ 3 * b ≠ d := fun h => by
+    have e1 : f * (b * c - a * d) = 0 := by linear_combination b * q3 - (b * e' + -1 * a * f) * h
+    exact (mul_ne_zero f0 (sub_ne_zero.2 det)) e1
+  have hu := hF.mono fun v hv => hv.1.1.2
+  have hv := hF.mono fun v hv => hv.1.2.2
+  obtain ⟨-, dA⟩ := complex_cube_root_quotient_varies (q := q) (s := S) (k := 1) det q0 sq0 one_ne_zero hu hv
+  have dL := complex_cube_root_difference_varies (q := q) b0 d0 q3' hu hv
+  have sq (u : ℂ) : (FieldInterpretation.complex.withHeadInterpretation E).root u 2 = ComplexFunctions.sqrt u := rfl
+  have sr : (FieldInterpretation.complex.withHeadInterpretation E).rootDefined 3 2 :=
+    ⟨intValue_complex_two, .inl (by simp)⟩
+  rcases he with rfl | rfl | rfl
+  · refine ⟨.of_forall fun v => by simp [DefinedWithPowers], .inl ?_⟩
+    refine ⟨fun _ => f, .of_forall fun v => ⟨?_, f0⟩⟩
+    simpa only [evalWithPowers, Function.update_of_ne (by decide : "e" ≠ "x"),
+      Function.update_of_ne (by decide : "f" ≠ "x"), Function.update_self, mul_one] using
+        ((hasDerivAt_id' v).const_mul f).const_add e'
+  · refine ⟨?_, .inl ?_⟩
+    · filter_upwards [hu, hv] with v hU hV
+      read_rule
+      simp only [K.pow_neg_one, one_mul, toInt, inv_three_int_or_iff, intValue?_eq_some_iff,
+        complexWithHeads_powDefined_third_iff]
+      exact ⟨⟨⟨.inl (exists_int_eq_neg_one ε0), .inl (exists_int_eq_neg_one trivial), qdom⟩, .inl (exists_int_eq_neg_one trivial), hU⟩, .inl (exists_int_eq_neg_one trivial), hV⟩
+    · simp only [evalWithPowers, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+        Function.update_self, Int.cast_ofNat, Int.cast_neg, Int.cast_one, K.pow_neg_one, pr, one_mul]
+      convert dL using 1
+      funext v
+      dsimp only [q, a, b, c, d, e', f]
+      ring
+  · refine ⟨?_, ?_⟩
+    · filter_upwards [hu, hv] with v hU hV
+      read_rule
+      simp only [K.pow_neg_one, one_mul, toInt, inv_three_int_or_iff, intValue?_eq_some_iff,
+        complexWithHeads_powDefined_third_iff, pr, sq]
+      let z := (c + d * v) ^ (3⁻¹ : ℂ)
+      have z0 : z ≠ 0 := Complex.cpow_ne_zero_iff.mpr (.inl (Complex.slitPlane_ne_zero hV))
+      refine ⟨?_, .inl ⟨2, by norm_num, by omega⟩⟩
+      repeat' first | assumption | exact Or.inl (exists_int_eq_neg_one trivial) |
+        exact Or.inl (exists_int_eq_neg_one (mul_ne_zero sq0 z0)) | exact Or.inl (exists_int_eq_neg_one sq0) | apply And.intro
+    · simp only [evalWithPowers, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+        Function.update_self, Int.cast_ofNat, Int.cast_neg, Int.cast_one, K.pow_neg_one, K.pow_two, pr, sq, one_mul]
+      have eq (v : ℂ) := cube_root_arctangent_argument S q ((a + b * v) ^ (3⁻¹ : ℂ)) ((c + d * v) ^ (3⁻¹ : ℂ))
+      dsimp only [q, S, a, b, c, d, e', f] at eq
+      simp_rw [eq]
+      exact dA
+
+/-- Instance: `a = 2`, `b = c = d = f = 1`, `e = 3`, at `x = 0`. -/
+theorem rubi01_01_01_03UnreleasedRule070OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedFormAwayFromBranchCutsNondegenerate_holds_complex : rubi01_01_01_03UnreleasedRule070OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_01_01_03UnreleasedRule070OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
+  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_result (by decide) (by simp [AllHeadsHaveMeaning, rubi01_01_01_03UnreleasedRule070OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedFormAwayFromBranchCutsNondegenerate.heads])
+    (fun E _ => rubi01_01_01_03UnreleasedRule070OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedFormAwayFromBranchCutsNondegenerate_thin E) fun E _ env hc t hF hC => ?_
+  simp only [rubi01_01_01_03UnreleasedRule070OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedFormAwayFromBranchCutsNondegenerate, rubi01_01_01_03UnreleasedRule070OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsAndLinearClosedForm, List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_assoc,
+    forall_eq_or_imp, forall_eq] at hc hF hC ⊢
+  read_rule at hc hF hC ⊢
+  obtain ⟨pr, toInt, sq, sr, ac, ad, lc, ld, pd, pd₂⟩ := cube_root_readings_away_from_cuts E
+  simp only [pr, Complex.cpow_neg_one, Complex.cpow_two, toInt, intValue?_eq_some_iff, inv_three_int_or_iff, or_iff_of_two_thirds_not_int,
+    pd, pd₂, sq, ac, ad, lc, ld, one_mul, neg_mul,
+    ← sub_eq_add_neg] at hc hF hC ⊢
+  let a := env "a"; let b := env "b"; let c := env "c"
+  let d := env "d"; let e' := env "e"; let f := env "f"
+  obtain ⟨_, d0, f0, det, qdef, q0⟩ := hc
+  let q := ((d * e' - c * f) * (b * e' - a * f)⁻¹) ^ (3⁻¹ : ℂ)
+  let S := ComplexFunctions.sqrt (3 : ℂ)
+  have sq0 : S ≠ 0 := complex_sqrt_three_ne_zero
+  have qdom : (d * e' - c * f) * (b * e' - a * f)⁻¹ ∈ Complex.slitPlane := qdef.2.2
+  have ε0 : b * e' - a * f ≠ 0 := fun h => Complex.slitPlane_ne_zero qdom (by rw [h, inv_zero, mul_zero])
+  have δ0 : d * e' - c * f ≠ 0 := fun h => Complex.slitPlane_ne_zero qdom (by rw [h, zero_mul])
+  have q3 : q ^ 3 * (b * e' - a * f) = d * e' - c * f := cube_root_quotient_cubed_mul qdom
+  have hu := hF.mono fun v hv => hv.1.1.2
+  have hv := hF.mono fun v hv => hv.1.2.2
+  have arg (v : ℂ) := cube_root_arctangent_argument S q ((a + b * v) ^ (3⁻¹ : ℂ)) ((c + d * v) ^ (3⁻¹ : ℂ))
+  refine ⟨?_, ?_⟩
+  · filter_upwards [hu, hv, hC] with v hU hV ⟨hW, hL, hA⟩
+    let z := (c + d * v) ^ (3⁻¹ : ℂ)
+    have z0 : z ≠ 0 := Complex.cpow_ne_zero_iff.mpr (.inl (Complex.slitPlane_ne_zero hV))
+    have den := mul_ne_zero (two_ne_zero (α := ℂ)) δ0
+    repeat' first
+      | assumption
+      | exact Or.inl (exists_int_eq_neg_one trivial)
+      | exact Or.inl (exists_int_eq_neg_one δ0)
+      | exact Or.inl (exists_int_eq_neg_one den)
+      | exact Or.inl (exists_int_eq_neg_one (mul_ne_zero sq0 z0))
+      | exact Or.inl (exists_int_eq_neg_one sq0)
+      | apply And.intro
+  · obtain ⟨hW, hL, hA⟩ := hC.self_of_nhds
+    dsimp only [q, S, a, b, c, d, e', f] at arg
+    rw [arg] at hA
+    have D := hasDerivAt_complex_cube_root_linear_quotient (q := q) hu.self_of_nhds hv.self_of_nhds hW q3 δ0 det
+      complex_sqrt_three_sq hA hL
+    rw [cpow_two_thirds]
+    refine D.congr_of_eventuallyEq (.of_forall fun v => ?_)
+    dsimp only
+    rw [← arg]
+    ring
 
 end
 
