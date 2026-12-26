@@ -92,6 +92,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`EllipticExteriorQuartic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticExteriorQuartic.lean) | The real exterior of a quartic with one positive root in `x²`. |
 | [`EllipticFoldedArctanQuartic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticFoldedArctanQuartic.lean) | A full-domain real angle for the even quartic. |
 | [`EllipticFoldedWeightedQuartic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticFoldedWeightedQuartic.lean) | Real elliptic primitive for a weighted positive-leading quartic. |
+| [`EllipticLinearArcsineQuartic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticLinearArcsineQuartic.lean) | Linear complex arcsine for a factored even quartic. |
 | [`EllipticPi.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticPi.lean) | `EllipticPi` in proofs of rules, over ℝ. |
 | [`EllipticPiComplex.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticPiComplex.lean) | `EllipticPi` in proofs of rules, over ℂ. |
 | [`EllipticPiFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticPiFactor.lean) | Rules whose result is `K Π(n; arcsin w \| m)` with `w²` a quotient of linear functions of `k`. |
@@ -102,6 +103,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`EllipticReal.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticReal.lean) | Elliptic integrals over ℝ at a differentiable amplitude. |
 | [`EllipticReciprocalQuartic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticReciprocalQuartic.lean) | A real elliptic form on both exterior components of a quartic. |
 | [`EllipticRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticRoot.lean) | The square roots in elliptic integrands. |
+| [`EllipticScaledArcsine.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticScaledArcsine.lean) | Scaled complex arcsine for a factored even quartic. |
 | [`EllipticSingleArctanQuartic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticSingleArctanQuartic.lean) | Single-arctangent elliptic primitives for factored even quartics. |
 | [`EntireHypergeometric.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EntireHypergeometric.lean) | The entire generalized hypergeometric functions. |
 | [`ErrorFunctions.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ErrorFunctions.lean) | Error functions, for both domains. |
@@ -322,6 +324,8 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`RealRule.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealRule.lean) | Substitution rules over ℝ, one point at a time. |
 | [`RealSumPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealSumPowers.lean) | Powers of two factors with a real sum. |
 | [`RealTrigRule.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealTrigRule.lean) | Substitutions with a factor `√(cos² w) / cos w`, over ℝ. |
+| [`ReciprocalAffineHypergeometric.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalAffineHypergeometric.lean) | A quadratic power after taking the reciprocal of the affine factor. |
+| [`ReciprocalAffineRule.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalAffineRule.lean) | Reciprocal affine chart for Rubi's linear times quadratic powers. |
 | [`ReciprocalExponent.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalExponent.lean) | The substitution `y = x ^ n` where `1/n` is an integer. |
 | [`ReciprocalLocalFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalLocalFactor.lean) | The substitution `y = 1/x` with a factor that is constant only near each point. |
 | [`ReciprocalOfLinear.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalOfLinear.lean) | The substitution `y = 1/(d + e x)`. |
@@ -428,6 +432,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`Chapter01/Section01_01_03_02/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_01_03_02/Lemmas.lean) | Section 1.1.3.2: `1 - x⁴` is positive near 0. |
 | [`Chapter01/Section01_01_03_03/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_01_03_03/Lemmas.lean) | Section 1.1.3.3: where a product of two powers is defined. |
 | [`Chapter01/Section01_01_03_04/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_01_03_04/Lemmas.lean) | Section 1.1.3.4: a sum of exponents in `x^m (a + b x^n)^p (c + d x^n)^q`. |
+| [`Chapter01/Section01_01_03_06/Lemmas/PowersMinusOne.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_01_03_06/Lemmas/PowersMinusOne.lean) | Section 1.1.3.6: `x ^ (n - 1) * x = x ^ n` for integers `n`. |
 | [`Chapter01/Section01_01_03_06/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_01_03_06/Lemmas.lean) | Section 1.1.3.6: sums and differences of integer exponents. |
 | [`Chapter01/Section01_02/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_02/Lemmas.lean) | Section 1.2: points near -1, and powers of conjugate factors. |
 | [`Chapter01/Section01_02_01/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_02_01/Lemmas.lean) | Section 1.2.1: the derivative of a quadratic, and the quotient that substitutes for it. |
