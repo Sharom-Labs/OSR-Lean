@@ -1,11 +1,13 @@
 module
 
+public import OSR.Rubi.Chapter06.Section06_07_06.ProofsRule021LinearPowerTimesSechSquaredTimesPowerOfLinearInTanhReduction
+public import OSR.Rubi.Chapter06.Section06_07_06.ProofsRule022LinearPowerTimesCschSquaredTimesPowerOfLinearInCothReduction
+public import OSR.Rubi.Chapter06.Section06_07_06.ProofsRule023LinearPowerTimesSechTimesTanhTimesPowerOfLinearInSechReduction
+public import OSR.Rubi.Chapter06.Section06_07_06.ProofsRule024LinearPowerTimesCschTimesCothTimesPowerOfLinearInCschReduction
 public import OSR.Rubi.Chapter06.Section06_07_06.ProofsRules006To009OfLinearPowerByReduction
-public import OSR.Rubi.Chapter06.Section06_07_06.ProofsRules021To024OfLinearPowerByReduction
 public import OSR.Rubi.Chapter06.Section06_07_08.ProofsRules003To028
 public import OSR.Rubi.Chapter06.Section06_07_09.ProofsRules051To075ByRewriting
 public import OSRTest.Witnesses.Applies
-public import OSR.Toolkit.RuleApplicability
 
 @[expose] public section
 noncomputable section
