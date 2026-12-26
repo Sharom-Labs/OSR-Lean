@@ -1,4 +1,4 @@
-import OSR.FractionalPower.ConstantBases
+import OSR.FractionalPower.PrincipalValues.RootAsParameter
 import OSR.Rubi.Chapter01.Section01_02_01_01.StatedRules007To012AndUnreleasedRule015
 import OSR.Toolkit.DefinedCondition
 import OSR.Toolkit.LinearCombinationRoots

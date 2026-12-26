@@ -1,4 +1,4 @@
-import OSR.FractionalPower.PrincipalValues
+import OSR.FractionalPower.PrincipalValues.Statement
 import OSR.Toolkit.PowersOfXOutOfSums
 import OSR.Rubi.Chapter01.Section01_01_02_07.ProofsRelaxedRootNormalization
 

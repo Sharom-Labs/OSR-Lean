@@ -1,103 +1,21 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues
-import Mathlib.Data.String.Basic
+public import OSR.FractionalPower.PrincipalValues.OtherParameters
 import OSR.Rewrite
 
 @[expose] public section
 
 /-!
-# Rules with roots of constants: other parameters, or a new parameter for the root
+# A parameter in place of the root of a constant
 
-`PrincipalValues` derives the statement with principal values from the older one only for rules without roots of
-constants.  A rule with such a root, `√(b² - 4 a c)`, needs one of two arguments, and neither touches the toolkits:
-
-* `holdsWithPrincipalValuesWithHeads_of_constant_as_parameter`: write `s` for the root.  The rule with the
-  parameter `s` and the condition `s² = b² - 4 a c` has no root of a constant, so the older statement of it is enough.
-* `holdsWithPrincipalValuesWithHeads_of_other_parameters`: for each choice of the parameters give another one, with
-  the same integrand and result, for which the older statement speaks.  For a base `F` that is a negative real,
-  `F ^ (g u) = (√F) ^ (2 g u)` and `√F` is off the cut.
+`holdsWithPrincipalValuesWithHeads_of_root_as_parameter`: write `s` for the root `√(b² - 4 a c)`.  The rule with the
+parameter `s` and the condition `s² = b² - 4 a c` has no root of a constant, so the older statement of it is enough, and
+its proof is the older one with `s` for the root.
 -/
 
 namespace OSR.FractionalPower
 
 open OSR OSR.Calculus Filter Topology
-
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
-
-/-- The rule with `f` applied to each of its expressions, and with the conditions `cs`. -/
-def _root_.OSR.Calculus.CalculusRule.mapExpressions (r : CalculusRule) (f : Expr → Expr) (cs : List Condition) : CalculusRule :=
-  { r with
-    body := f r.body
-    result := f r.result
-    conditions := cs
-    integrals := r.integrals.map fun i => (i.1, f i.2)
-    substs := r.substs.map fun i => (i.1, f i.2)
-    excluded := r.excluded.map f
-    offCutReal := r.offCutReal.map f
-    offCutComplex := r.offCutComplex.map f }
-
-/-- `σ` is `env`, with other values for the variables that vary. -/
-def AgreesOffVarying (varying : List String) (env σ : String → 𝕜) : Prop := ∀ n, n ∉ varying → σ n = env n
-
-/-- **Other parameters.**  For each assignment `env` that satisfies the conditions, let `env'` satisfy the conditions
-of the rule `r.mapExpressions f cs`, such that the integrand, the result, and the residual integrals have the same
-values.  Then the statement for that rule gives the statement for `r`. -/
-theorem holdsOnDomain_of_other_parameters {r : CalculusRule} {f : Expr → Expr} {cs : List Condition}
-    {D D' : (String → 𝕜) → Expr → Prop} {C C' : (String → 𝕜) → Condition → Prop} (hlimit : r.shape ≠ .limit)
-    (hderiv : r.shape ≠ .deriv) (hsubst : r.shape ≠ .antiderivSubst)
-    (h : ∀ env : String → 𝕜, (∀ c ∈ r.conditions, C' env c) → ∃ env' : String → 𝕜, (∀ c ∈ cs, C env' c) ∧
-      (∀ n ∈ r.varyingVariables, env' n = env n) ∧
-      ∀ σ σ' : String → 𝕜, AgreesOffVarying r.varyingVariables env σ → AgreesOffVarying r.varyingVariables env' σ' →
-        (∀ n ∈ r.varyingVariables, σ' n = σ n) →
-        (D' σ r.body → D σ' (f r.body)) ∧ evalWithPowers I P σ' (f r.body) = evalWithPowers I P σ r.body ∧
-        ∀ e ∈ r.claimedExpressions, (D σ' (f e) → D' σ e) ∧ evalWithPowers I P σ' (f e) = evalWithPowers I P σ e)
-    (hr : (r.mapExpressions f cs).HoldsOnDomain I P D C (f r.body)) : r.HoldsOnDomain I P D' C' r.body := by
-  have hx : r.x ∈ r.varyingVariables := List.mem_cons_self
-  have hholes : ∀ n ∈ r.integrals.map (·.1), n ∈ r.varyingVariables := fun n hn => List.mem_cons_of_mem _ hn
-  have up : ∀ (env : String → 𝕜) (v : 𝕜), AgreesOffVarying r.varyingVariables env (Function.update env r.x v) :=
-    fun env v n hn => Function.update_of_ne (fun e => hn (by rw [e]; exact hx)) _ _
-  have upΦ : ∀ (env : String → 𝕜) (Φ : String → 𝕜 → 𝕜) (v : 𝕜), AgreesOffVarying r.varyingVariables env
-      (assignmentWithIntegralValues env (r.integrals.map (·.1)) Φ r.x v) := fun env Φ v n hn => by
-    have e : n ≠ r.x := fun e => hn (by rw [e]; exact hx)
-    rw [assignmentWithIntegralValues, Function.update_of_ne e, ite_eq_right fun h => hn (hholes n h)]
-  have hG : r.result ∈ r.claimedExpressions := List.mem_cons_self
-  have hI : ∀ i ∈ r.integrals, i.2 ∈ r.claimedExpressions := fun i hi =>
-    List.mem_cons_of_mem _ (List.mem_append_left _ (List.mem_map_of_mem hi))
-  have hn : (r.integrals.map fun i => (i.1, f i.2)).map (·.1) = r.integrals.map (·.1) := by simp
-  unfold CalculusRule.HoldsOnDomain at hr ⊢
-  simp only [CalculusRule.mapExpressions, hn, List.forall_mem_map] at hr
-  cases hs : r.shape <;> simp only [hs] at hr ⊢ <;>
-    try first | exact absurd hs hlimit | exact absurd hs hderiv | exact absurd hs hsubst
-  all_goals
-    intro env hc t ht
-    obtain ⟨env', hc', henv, hv⟩ := h env hc
-    have hu : ∀ v, _ := fun v => hv _ _ (up env v) (up env' v) fun n hn => by
-      by_cases e : n = r.x
-      · subst e; simp
-      · rw [Function.update_of_ne e, Function.update_of_ne e, henv n hn]
-    have huΦ : ∀ (Φ : String → 𝕜 → 𝕜) (v), _ := fun Φ v => hv _ _ (upΦ env Φ v) (upΦ env' Φ v) fun n hn => by
-      unfold assignmentWithIntegralValues
-      by_cases e : n = r.x
-      · subst e; simp
-      · rw [Function.update_of_ne e, Function.update_of_ne e, henv n hn]
-    have hr := hr env' hc' t (ht.mono fun v => (hu v).1)
-  · rw [(hu t).2.1] at hr
-    simp only [((hu _).2.2 _ hG).2] at hr
-    exact ⟨hr.1.mono fun v => ((hu v).2.2 _ hG).1, hr.2⟩
-  · refine ⟨fun i hi => (hr.1 i hi).mono fun v => ((hu v).2.2 _ (hI i hi)).1, fun Φ hΦ => ?_⟩
-    have h2 := hr.2 Φ fun i hi => by rw [((hu t).2.2 _ (hI i hi)).2]; exact hΦ i hi
-    rw [(hu t).2.1] at h2
-    simp only [((huΦ Φ _).2.2 _ hG).2] at h2
-    exact ⟨h2.1.mono fun v => ((huΦ Φ v).2.2 _ hG).1, h2.2⟩
-  · intro Φ hΦ
-    have h2 := hr Φ fun i hi => by rw [((huΦ Φ t).2.2 _ (hI i hi)).2]; exact hΦ i hi
-    rw [(hu t).2.1] at h2
-    simp only [((huΦ Φ _).2.2 _ hG).2] at h2
-    exact ⟨fun i hi => (h2.1 i hi).mono fun v => ((huΦ Φ v).2.2 _ (hI i hi)).1,
-      h2.2.1.mono fun v => ((huΦ Φ v).2.2 _ hG).1, h2.2.2⟩
-
-/-! ## A parameter for the root -/
 
 /-- The expression with the parameter `s` for the root or power `K`.  Bodies of binder heads stay as they are. -/
 def _root_.OSR.Expr.replaceConstant (e K : Expr) (s : String) : Expr :=
@@ -186,7 +104,7 @@ theorem variesWith_replaceConstant (hK : K.variesWith varying = false) (hs : s �
   | .var _ | .int _ | .const _ | .nil => rfl
 
 /-- The value and the domain with a parameter for the root or power `K` of a constant. -/
-theorem replaceConstant_reading (hK : K.closed = false) (hv : K.variesWith varying = false) (hs : s ∉ varying)
+theorem value_and_domain_of_replaceConstant (hK : K.closed = false) (hv : K.variesWith varying = false) (hs : s ∉ varying)
     {σ σ' : String → α} (hσ : ∀ n, n ≠ s → σ' n = σ n) (hσs : σ' s = evalWithPowers J Q σ K)
     (hd : HasValueOffCuts J Q V varying σ K) (e : Expr) : s ∉ e.varList →
     (evalWithPowers J Q σ' (e.replaceConstant K s) = evalWithPowers J Q σ e ∧
@@ -256,7 +174,7 @@ theorem replaceConstant_reading (hK : K.closed = false) (hv : K.variesWith varyi
       evalBodies_congr J x b hb, evalBodiesAsFunctions_congr J x b hb, definedSomewhere_congr J x b hb, and_self]
 
 /-- An expression without a variable that varies: its value and its domain depend on its own variables only. -/
-theorem constant_reading {σ env : String → α} (e : Expr) : (∀ n ∈ e.varList, n ∉ varying) → (∀ n ∈ e.varList, σ n = env n) →
+theorem value_and_domain_of_constant {σ env : String → α} (e : Expr) : (∀ n ∈ e.varList, n ∉ varying) → (∀ n ∈ e.varList, σ n = env n) →
     (evalWithPowers J Q σ e = evalWithPowers J Q env e ∧ evalArgumentsWithPowers J Q σ e = evalArgumentsWithPowers J Q env e) ∧
     (HasValueOffCuts J Q V varying σ e ↔ HasValueOffCuts J Q V [] env e) ∧
     (ArgumentsHaveValuesOffCuts J Q V varying σ e ↔ ArgumentsHaveValuesOffCuts J Q V [] env e) := by
@@ -311,7 +229,7 @@ theorem conditionHoldsWithPrincipalValues_replaceConstant (hK : K.closed = false
     (hσ : ∀ n, n ≠ s → σ' n = σ n) (hσs : σ' s = evalWithPowers J Q σ K) (hd : HasValueOffCuts J Q V [] σ K) :
     ∀ c : Condition, c.isTermConditionWithout s = true → ConditionHoldsWithPrincipalValues J Q V σ c →
       ConditionHoldsWithPrincipalValues J Q V σ' (c.replaceConstant K s) := by
-  have R := fun (e : Expr) (h : e.varList.contains s = false) => replaceConstant_reading (V := V) hK (by simp [Expr.variesWith]) (by simp)
+  have R := fun (e : Expr) (h : e.varList.contains s = false) => value_and_domain_of_replaceConstant (V := V) hK (by simp [Expr.variesWith]) (by simp)
     hσ hσs hd e (by simpa using h)
   exact go R
 where
@@ -385,7 +303,7 @@ theorem holdsWithPrincipalValuesWithHeads_of_root_as_parameter {r : CalculusRule
   have hKd : ∀ {V : List String} {σ : String → ℂ}, (∀ n ∈ d.varList, n ∉ V) → (∀ n ∈ d.varList, σ n = env n) →
       HasValueOffCuts _ (PowerExtension.complexWithHeads E) .complex V σ K ∧
         evalWithPowers _ (PowerExtension.complexWithHeads E) σ K = v := fun {V σ} hV hσ => by
-    have c := constant_reading (J := FieldInterpretation.complex.withHeadInterpretation E)
+    have c := value_and_domain_of_constant (J := FieldInterpretation.complex.withHeadInterpretation E)
       (Q := PowerExtension.complexWithHeads E) (V := .complex) d hV hσ
     have hvar : d.variesWith V = false := by simpa [Expr.variesWith] using hV
     refine ⟨?_, by simp only [hv, hKdef, evalWithPowers, c.1.1]⟩
@@ -398,7 +316,7 @@ theorem holdsWithPrincipalValuesWithHeads_of_root_as_parameter {r : CalculusRule
     rw [List.forall_mem_cons]
     refine ⟨?_, List.forall_mem_map.2 fun c hc' => conditionHoldsWithPrincipalValues_replaceConstant hK hup
       (by rw [Function.update_self]) hK0 c (hsC c hc') (hc c hc')⟩
-    have c := constant_reading (J := FieldInterpretation.complex.withHeadInterpretation E) (varying := [])
+    have c := value_and_domain_of_constant (J := FieldInterpretation.complex.withHeadInterpretation E) (varying := [])
       (Q := PowerExtension.complexWithHeads E) (V := .complex) (σ := Function.update env s v) (env := env) d (by simp)
       fun n hn => hup n (hne n hn)
     simp only [ConditionHoldsWithPrincipalValues, HasValueOffCuts, c.1.1, c.2.1, evalWithPowers, Function.update_self]
@@ -410,7 +328,7 @@ theorem holdsWithPrincipalValuesWithHeads_of_root_as_parameter {r : CalculusRule
       · exact hσσ n h
       · rw [hσ' n h, hup n hn, hσ n h]
     have k := hKd hdV fun n hn => hσ n (hdV n hn)
-    have R := replaceConstant_reading (J := FieldInterpretation.complex.withHeadInterpretation E)
+    have R := value_and_domain_of_replaceConstant (J := FieldInterpretation.complex.withHeadInterpretation E)
       (Q := PowerExtension.complexWithHeads E) (V := .complex) hK hKv hsv hσs
       (by rw [hσ' s hsv, Function.update_self, k.2]) k.1
     exact ⟨(R _ hsF).2.1.2, (R _ hsF).1.1, fun e he => ⟨(R e (hsG e he)).2.1.1, (R e (hsG e he)).1.1⟩⟩
