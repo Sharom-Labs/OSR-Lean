@@ -39,8 +39,8 @@ def rubi01_01_03_02Rule105XPowerTimesBinomialPowerRewritingNormalizedQuotient : 
   id := "integration.rubi01_01_03_02Rule105XPowerTimesBinomialPowerRewritingNormalizedQuotient"
   legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.2 (c x)^m (a+b x^n)^p:81"
   result := .app2 .mul C₀ (.var "I1")
-  conditions := [.ne (.var "a") (.int 0), .ne (.var "b") (.int 0), .ne (.var "n") (.int 0)]
-  offCutComplex := [V₀] }
+  offCutComplex := [V₀]
+  conditions := [.ne (.var "a") (.int 0), .ne (.var "b") (.int 0), .ne (.var "n") (.int 0)] }
 
 def rubi01_01_03_02Rule105XPowerTimesBinomialPowerRewritingNormalizedQuotient.heads : List HeadSemantics := []
 
