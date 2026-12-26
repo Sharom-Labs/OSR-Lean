@@ -95,4 +95,23 @@ theorem cube_root_quotient_value {q b d r t : ℝ} (hq : q ^ 3 * b = d) (d0 : d 
   field_simp
   ring
 
+/-- The derivative of the result of 1.1.1.3 #70, with `δ = d e - c f`, `ε = b e - a f`, and `w = e + f x`. -/
+theorem cube_root_quotient_linear_value {q b d f r t w δ ε ρ : ℝ} (hq : q ^ 3 * ε = δ) (δ0 : δ ≠ 0) (r0 : r ≠ 0) (t0 : t ≠ 0) (w0 : w ≠ 0) (ρ0 : ρ ≠ 0)
+    (h1 : δ * r ^ 3 - ε * t ^ 3 = ρ * w) (h2 : d * r ^ 3 - b * t ^ 3 = ρ) (h3 : δ * b - ε * d = ρ * f) :
+    q * δ⁻¹ * (-(3 * 2⁻¹) * ((q * r * t⁻¹) ^ 2 + 2 * (q * r * t⁻¹)) * ((q * r * t⁻¹) ^ 3 - 1)⁻¹ *
+      (q * r * t⁻¹ * (3⁻¹ * (b * t ^ 3 - d * r ^ 3) * (r ^ 3 * t ^ 3)⁻¹))) + q * (2 * δ)⁻¹ * (f * w⁻¹) + -1 * q * (2 * δ)⁻¹ * (d * (t ^ 3)⁻¹) =
+      1 * (r * t ^ 2 * w)⁻¹ := by
+  subst hq
+  have q0 : q ≠ 0 := by rintro rfl; simp at δ0
+  have ε0 := right_ne_zero_of_mul δ0
+  have e : (q * r * t⁻¹) ^ 3 - 1 = (q ^ 3 * r ^ 3 - t ^ 3) / t ^ 3 := by field_simp
+  have ew : w = (q ^ 3 * ε * r ^ 3 - ε * t ^ 3) / ρ := by rw [eq_div_iff ρ0]; linear_combination -h1
+  have ef : f = (q ^ 3 * ε * b - ε * d) / ρ := by rw [eq_div_iff ρ0]; linear_combination -h3
+  have n1 : q ^ 3 * r ^ 3 - t ^ 3 ≠ 0 := fun z => w0 (by rw [ew, show q ^ 3 * ε * r ^ 3 - ε * t ^ 3 = ε * (q ^ 3 * r ^ 3 - t ^ 3) by ring, z]; simp)
+  rw [e, ew, ef, show q ^ 3 * ε * r ^ 3 - ε * t ^ 3 = ε * (q ^ 3 * r ^ 3 - t ^ 3) by ring]
+  subst h2
+  have hρ : r ^ 3 * d - t ^ 3 * b ≠ 0 := by convert ρ0 using 1; ring
+  field_simp
+  ring_nf
+
 end OSR.Toolkit
