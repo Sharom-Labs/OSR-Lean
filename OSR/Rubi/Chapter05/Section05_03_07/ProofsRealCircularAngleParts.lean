@@ -3,6 +3,7 @@ module
 public import OSR.Rubi.Chapter05.Section05_03_07.StatedRules003To079AndUnreleasedRules076To079
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.RealPowers
+import OSR.FractionalPower.Toolkit
 
 @[expose] public section
 noncomputable section
@@ -78,9 +79,46 @@ private theorem parts {A Φ : ℝ → ℝ} {t k D : ℝ} (hA : HasDerivAt A (k/D
   simp only [div_eq_mul_inv]
   ring
 
+def linear := add (.var "e") (mul (.var "f") x)
+def width := mul (.var "f") (add (.var "m") (.int 1))
+def raised := Expr.pow linear (add (.var "m") (.int 1))
+def weightedChart (r : CalculusRule) (inner outer : Bool) : CalculusRule :=
+  { chart r inner outer with
+    body := mul (.pow linear (.var "m")) (angle inner outer)
+    result := sub (mul (mul raised (angle inner outer)) (inv width))
+      (mul (mul (slope inner outer) (inv width)) (.var "I1"))
+    integrals := [("I1", mul raised (inv (phaseDen inner)))]
+    conditions := [.ne width (.int 0)] }
+
+private theorem parts_deriv {A : ℝ → ℝ} {k D e f m t : ℝ}
+    (hp : RealPowerIsDefined (e + f * t) m) (hwidth : f * (m + 1) ≠ 0)
+    (hA : HasDerivAt A (k * D⁻¹) t) {Φ : ℝ → ℝ}
+    (hΦ : HasDerivAt Φ ((e + f * t) ^ (m + 1) * D⁻¹) t) :
+    HasDerivAt (fun x => (e + f * x) ^ (m + 1) * A x * (f * (m + 1))⁻¹ +
+      (-k * (f * (m + 1))⁻¹) * Φ x) ((e + f * t) ^ m * A t) t := by
+  have K := PowerDerivativeLaws.real
+  have hL : HasDerivAt (fun x => e + f * x) f t := ((hasDerivAt_id' t).const_mul f).const_add e |>.congr_deriv (mul_one f)
+  have hpow := K.defined_of_eq_add_int 1 hp (by push_cast; rfl : m + 1 = m + (↑(1 : ℤ) : ℝ))
+  have hD := K.hasDerivAt_comp_div (f := fun x => e + f * x) hpow hL
+  change HasDerivAt (fun x => (e + f * x) ^ (m + 1)) _ t at hD
+  rw [K.pow_eq_pow_mul_of_eq_add_nat (K.ne_zero _ _ hp) (m + 1) m 1 (by push_cast; rfl)] at hD
+  have hd : HasDerivAt (fun x => (e + f * x) ^ (m + 1)) (f * (m + 1) * (e + f * t) ^ m) t := by
+    refine hD.congr_deriv ?_
+    simp only [PowerExtension.real, pow_one, div_eq_mul_inv]
+    field_simp [K.ne_zero _ _ hp]
+  refine (((hd.fun_mul hA).mul_const _).fun_add (hΦ.const_mul _)).congr_deriv ?_
+  change (_ + _) * (f * (m + 1))⁻¹ + _ = _
+  rw [add_mul]
+  have hcancel : f * (m + 1) * (e + f * t) ^ m * A t * (f * (m + 1))⁻¹ = (e + f * t) ^ m * A t := by
+    calc
+      _ = ((e + f * t) ^ m * A t) * ((f * (m + 1)) * (f * (m + 1))⁻¹) := by ring
+      _ = _ := by rw [mul_inv_cancel₀ hwidth, mul_one]
+  rw [hcancel]
+  ring
+
 open Lean.Parser.Tactic in
 macro "read_circular_angle_parts" loc:(location)? : tactic =>
-  `(tactic| simp [chart, z, phaseDen, angle, argument, slope, x, sq, inv,
+  `(tactic| simp [weightedChart, linear, raised, width, chart, z, phaseDen, angle, argument, slope, x, sq, inv,
     RealCircularAngleParts.mul, RealCircularAngleParts.add, RealCircularAngleParts.sub,
     ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues, Function.update,
     FieldInterpretation.withHeadInterpretation, FieldInterpretation.real, pow_defined_iff_real, realWithHeads_pow,
@@ -96,7 +134,7 @@ macro "finish_circular_angle_parts" "(" cotInner:term "," cotOuter:term ")" : ta
   let w v := env "c"+env "d"*R v
   let D v := (C v)^2+(env "c"*C v+env "d"*S v)^2
   let k := if $cotInner = $cotOuter then env "b"*env "d" else -(env "b"*env "d")
-  have hC : ∀ᶠ v in 𝓝 t, C v ≠ 0 := by first | exact hF | exact hF.1
+  have hC : ∀ᶠ v in 𝓝 t, C v ≠ 0 := by first | exact hF | exact hF.1 | exact hF.2 | exact hF.2.1
   have hD := hC.mono fun v hv => show D v ≠ 0 by dsimp [D]; positivity
   have hz : HasDerivAt z (env "b") t := ((hasDerivAt_id' t).const_mul (env "b")).const_add (env "a") |>.congr_deriv (mul_one _)
   have hR : HasDerivAt R ((if $cotInner then -env "b" else env "b")/(C t)^2) t := by
@@ -111,8 +149,8 @@ macro "finish_circular_angle_parts" "(" cotInner:term "," cotOuter:term ")" : ta
   have hzSign : $cotOuter = true → w t ≠ 0 := by
     intro h
     first
-    | have hf := hF.2.self_of_nhds
-      simpa [w,R,z,Real.tan_eq_sin_div_cos,Real.cot_eq_cos_div_sin] using hf
+    | simpa [w,R,z,Real.tan_eq_sin_div_cos,Real.cot_eq_cos_div_sin] using hF.2.self_of_nhds
+    | simpa [w,R,z,Real.tan_eq_sin_div_cos,Real.cot_eq_cos_div_sin] using hF.2.2.self_of_nhds
     | cases h
   have hA : HasDerivAt (fun v => Real.arctan (if $cotOuter then (w v)⁻¹ else w v)) (k/D t) t := by
     simp only [ite_true, ite_false, Bool.false_eq_true]
@@ -121,9 +159,22 @@ macro "finish_circular_angle_parts" "(" cotInner:term "," cotOuter:term ")" : ta
       rw [hDz]; simp only [k, ite_true, ite_false, Bool.false_eq_true, Bool.true_eq_false, mul_div_assoc, div_div, neg_div] <;> ring
     | refine (arctan_slope hW).congr_deriv ?_
       rw [hDz]; simp only [k, ite_true, ite_false, Bool.false_eq_true, Bool.true_eq_false, mul_div_assoc, div_div, neg_div] <;> ring
-  refine ⟨hD, fun Φ hI => ⟨?_, ?_⟩⟩
-  · exact hF
-  · simpa [z,S,C,R,w,D,k,Real.tan_eq_sin_div_cos,Real.cot_eq_cos_div_sin] using parts hA hI
+  first
+  | refine ⟨hD, fun Φ hI => ⟨hF, ?_⟩⟩
+    simpa [z,S,C,R,w,D,k,Real.tan_eq_sin_div_cos,Real.cot_eq_cos_div_sin] using parts hA hI
+  | have hP := hF.1.mono fun _ hv => PowerDerivativeLaws.real.defined_of_eq_add_int 1 hv
+      (by push_cast; rfl : env "m" + 1 = env "m" + (↑(1 : ℤ) : ℝ))
+    have hWidth : env "f" * (env "m" + 1) ≠ 0 := by
+      have hh := hc (.ne width (.int 0)) (by simp)
+      simpa [width, RealCircularAngleParts.mul, RealCircularAngleParts.add,
+        ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.real,
+        FieldInterpretation.withHeadInterpretation, -mul_eq_zero] using hh
+    refine ⟨⟨hP,hD⟩, fun Φ hI => ⟨?_, ?_⟩⟩
+    · first | exact ⟨⟨hP,hF.2⟩, hWidth⟩ | exact ⟨hP, hF.2, hWidth⟩
+    · have H := parts_deriv hF.1.self_of_nhds hWidth
+        (by simpa only [div_eq_mul_inv] using hA) (Φ := Φ "I1") (by simpa [D,C,S,z] using hI)
+      simpa [z,S,C,R,w,D,k,Real.tan_eq_sin_div_cos,Real.cot_eq_cos_div_sin, sub_eq_add_neg,
+        neg_mul, mul_assoc, -mul_inv_rev] using H
   ))
 
 private theorem holds (E : HeadInterpretation ℝ) (r : CalculusRule) (inner outer : Bool)
@@ -132,6 +183,18 @@ private theorem holds (E : HeadInterpretation ℝ) (r : CalculusRule) (inner out
       (PowerExtension.realWithHeads E) (chart r inner outer).body := by
   simp only [CalculusRule.HoldsForIntegrandWithPowers, chart, hs, hx]
   cases inner <;> cases outer <;> intro env _ t hF
+  all_goals read_circular_angle_parts at hF ⊢
+  case false.false => finish_circular_angle_parts (false, false)
+  case false.true => finish_circular_angle_parts (false, true)
+  case true.false => finish_circular_angle_parts (true, false)
+  case true.true => finish_circular_angle_parts (true, true)
+
+private theorem weighted_holds (E : HeadInterpretation ℝ) (r : CalculusRule) (inner outer : Bool)
+    (hs : r.shape = .antiderivRec) (hx : r.x = "x") :
+    (weightedChart r inner outer).HoldsForIntegrandWithPowers (FieldInterpretation.real.withHeadInterpretation E)
+      (PowerExtension.realWithHeads E) (weightedChart r inner outer).body := by
+  simp only [CalculusRule.HoldsForIntegrandWithPowers, weightedChart, chart, hs, hx]
+  cases inner <;> cases outer <;> intro env hc t hF
   all_goals read_circular_angle_parts at hF ⊢
   case false.false => finish_circular_angle_parts (false, false)
   case false.true => finish_circular_angle_parts (false, true)
@@ -239,5 +302,93 @@ theorem rubi05_03_07Rule036ArccotOfLinearInCotReductionRealDerivativeParts_holds
 private theorem tangent_example : Real.tan (Real.pi/4) = 1 ∧ Real.cot (Real.pi/4) = 1 := by
   simp [Real.tan_pi_div_four, Real.cot_eq_cos_div_sin, Real.sin_pi_div_four,
     Real.cos_pi_div_four, show (√2 : ℝ)/2 ≠ 0 by positivity]
+
+/-- Integrate by parts with the affine power and the full real angle derivative. -/
+def rubi05_03_07Rule037LinearPowerTimesArctanOfLinearInTanReductionRealDerivativeParts : CalculusRule :=
+  { RealCircularAngleParts.weightedChart rubi05_03_07Rule037LinearPowerTimesArctanOfLinearInTanReduction false false with id := "integration.rubi05_03_07Rule037LinearPowerTimesArctanOfLinearInTanReductionRealDerivativeParts" }
+
+def rubi05_03_07Rule037LinearPowerTimesArctanOfLinearInTanReductionRealDerivativeParts.heads : List HeadSemantics := []
+
+theorem rubi05_03_07Rule037LinearPowerTimesArctanOfLinearInTanReductionRealDerivativeParts_holds_real :
+    rubi05_03_07Rule037LinearPowerTimesArctanOfLinearInTanReductionRealDerivativeParts.HoldsForAllExponentsWithHeads rubi05_03_07Rule037LinearPowerTimesArctanOfLinearInTanReductionRealDerivativeParts.heads .real :=
+  ⟨by simp [rubi05_03_07Rule037LinearPowerTimesArctanOfLinearInTanReductionRealDerivativeParts.heads, AllHeadsHaveMeaning],
+    fun E _ => RealCircularAngleParts.weighted_holds E rubi05_03_07Rule037LinearPowerTimesArctanOfLinearInTanReduction false false rfl rfl⟩
+
+/-- Integrate by parts with the affine power and the full real angle derivative. -/
+def rubi05_03_07Rule038LinearPowerTimesArccotOfLinearInTanReductionRealDerivativeParts : CalculusRule :=
+  { RealCircularAngleParts.weightedChart rubi05_03_07Rule038LinearPowerTimesArccotOfLinearInTanReduction false true with id := "integration.rubi05_03_07Rule038LinearPowerTimesArccotOfLinearInTanReductionRealDerivativeParts" }
+
+def rubi05_03_07Rule038LinearPowerTimesArccotOfLinearInTanReductionRealDerivativeParts.heads : List HeadSemantics := []
+
+theorem rubi05_03_07Rule038LinearPowerTimesArccotOfLinearInTanReductionRealDerivativeParts_holds_real :
+    rubi05_03_07Rule038LinearPowerTimesArccotOfLinearInTanReductionRealDerivativeParts.HoldsForAllExponentsWithHeads rubi05_03_07Rule038LinearPowerTimesArccotOfLinearInTanReductionRealDerivativeParts.heads .real :=
+  ⟨by simp [rubi05_03_07Rule038LinearPowerTimesArccotOfLinearInTanReductionRealDerivativeParts.heads, AllHeadsHaveMeaning],
+    fun E _ => RealCircularAngleParts.weighted_holds E rubi05_03_07Rule038LinearPowerTimesArccotOfLinearInTanReduction false true rfl rfl⟩
+
+/-- Integrate by parts with the affine power and the full real angle derivative. -/
+def rubi05_03_07Rule039LinearPowerTimesArctanOfLinearInCotReductionRealDerivativeParts : CalculusRule :=
+  { RealCircularAngleParts.weightedChart rubi05_03_07Rule039LinearPowerTimesArctanOfLinearInCotReduction true false with id := "integration.rubi05_03_07Rule039LinearPowerTimesArctanOfLinearInCotReductionRealDerivativeParts" }
+
+def rubi05_03_07Rule039LinearPowerTimesArctanOfLinearInCotReductionRealDerivativeParts.heads : List HeadSemantics := []
+
+theorem rubi05_03_07Rule039LinearPowerTimesArctanOfLinearInCotReductionRealDerivativeParts_holds_real :
+    rubi05_03_07Rule039LinearPowerTimesArctanOfLinearInCotReductionRealDerivativeParts.HoldsForAllExponentsWithHeads rubi05_03_07Rule039LinearPowerTimesArctanOfLinearInCotReductionRealDerivativeParts.heads .real :=
+  ⟨by simp [rubi05_03_07Rule039LinearPowerTimesArctanOfLinearInCotReductionRealDerivativeParts.heads, AllHeadsHaveMeaning],
+    fun E _ => RealCircularAngleParts.weighted_holds E rubi05_03_07Rule039LinearPowerTimesArctanOfLinearInCotReduction true false rfl rfl⟩
+
+/-- Integrate by parts with the affine power and the full real angle derivative. -/
+def rubi05_03_07Rule040LinearPowerTimesArccotOfLinearInCotReductionRealDerivativeParts : CalculusRule :=
+  { RealCircularAngleParts.weightedChart rubi05_03_07Rule040LinearPowerTimesArccotOfLinearInCotReduction true true with id := "integration.rubi05_03_07Rule040LinearPowerTimesArccotOfLinearInCotReductionRealDerivativeParts" }
+
+def rubi05_03_07Rule040LinearPowerTimesArccotOfLinearInCotReductionRealDerivativeParts.heads : List HeadSemantics := []
+
+theorem rubi05_03_07Rule040LinearPowerTimesArccotOfLinearInCotReductionRealDerivativeParts_holds_real :
+    rubi05_03_07Rule040LinearPowerTimesArccotOfLinearInCotReductionRealDerivativeParts.HoldsForAllExponentsWithHeads rubi05_03_07Rule040LinearPowerTimesArccotOfLinearInCotReductionRealDerivativeParts.heads .real :=
+  ⟨by simp [rubi05_03_07Rule040LinearPowerTimesArccotOfLinearInCotReductionRealDerivativeParts.heads, AllHeadsHaveMeaning],
+    fun E _ => RealCircularAngleParts.weighted_holds E rubi05_03_07Rule040LinearPowerTimesArccotOfLinearInCotReduction true true rfl rfl⟩
+
+/-- Integrate by parts with the affine power and the full real angle derivative. -/
+def rubi05_03_07Rule041LinearPowerTimesArctanOfLinearInTanReductionRealDerivativeParts : CalculusRule :=
+  { RealCircularAngleParts.weightedChart rubi05_03_07Rule041LinearPowerTimesArctanOfLinearInTanReduction false false with id := "integration.rubi05_03_07Rule041LinearPowerTimesArctanOfLinearInTanReductionRealDerivativeParts" }
+
+def rubi05_03_07Rule041LinearPowerTimesArctanOfLinearInTanReductionRealDerivativeParts.heads : List HeadSemantics := []
+
+theorem rubi05_03_07Rule041LinearPowerTimesArctanOfLinearInTanReductionRealDerivativeParts_holds_real :
+    rubi05_03_07Rule041LinearPowerTimesArctanOfLinearInTanReductionRealDerivativeParts.HoldsForAllExponentsWithHeads rubi05_03_07Rule041LinearPowerTimesArctanOfLinearInTanReductionRealDerivativeParts.heads .real :=
+  ⟨by simp [rubi05_03_07Rule041LinearPowerTimesArctanOfLinearInTanReductionRealDerivativeParts.heads, AllHeadsHaveMeaning],
+    fun E _ => RealCircularAngleParts.weighted_holds E rubi05_03_07Rule041LinearPowerTimesArctanOfLinearInTanReduction false false rfl rfl⟩
+
+/-- Integrate by parts with the affine power and the full real angle derivative. -/
+def rubi05_03_07Rule042LinearPowerTimesArccotOfLinearInTanReductionRealDerivativeParts : CalculusRule :=
+  { RealCircularAngleParts.weightedChart rubi05_03_07Rule042LinearPowerTimesArccotOfLinearInTanReduction false true with id := "integration.rubi05_03_07Rule042LinearPowerTimesArccotOfLinearInTanReductionRealDerivativeParts" }
+
+def rubi05_03_07Rule042LinearPowerTimesArccotOfLinearInTanReductionRealDerivativeParts.heads : List HeadSemantics := []
+
+theorem rubi05_03_07Rule042LinearPowerTimesArccotOfLinearInTanReductionRealDerivativeParts_holds_real :
+    rubi05_03_07Rule042LinearPowerTimesArccotOfLinearInTanReductionRealDerivativeParts.HoldsForAllExponentsWithHeads rubi05_03_07Rule042LinearPowerTimesArccotOfLinearInTanReductionRealDerivativeParts.heads .real :=
+  ⟨by simp [rubi05_03_07Rule042LinearPowerTimesArccotOfLinearInTanReductionRealDerivativeParts.heads, AllHeadsHaveMeaning],
+    fun E _ => RealCircularAngleParts.weighted_holds E rubi05_03_07Rule042LinearPowerTimesArccotOfLinearInTanReduction false true rfl rfl⟩
+
+/-- Integrate by parts with the affine power and the full real angle derivative. -/
+def rubi05_03_07Rule043LinearPowerTimesArctanOfLinearInCotReductionRealDerivativeParts : CalculusRule :=
+  { RealCircularAngleParts.weightedChart rubi05_03_07Rule043LinearPowerTimesArctanOfLinearInCotReduction true false with id := "integration.rubi05_03_07Rule043LinearPowerTimesArctanOfLinearInCotReductionRealDerivativeParts" }
+
+def rubi05_03_07Rule043LinearPowerTimesArctanOfLinearInCotReductionRealDerivativeParts.heads : List HeadSemantics := []
+
+theorem rubi05_03_07Rule043LinearPowerTimesArctanOfLinearInCotReductionRealDerivativeParts_holds_real :
+    rubi05_03_07Rule043LinearPowerTimesArctanOfLinearInCotReductionRealDerivativeParts.HoldsForAllExponentsWithHeads rubi05_03_07Rule043LinearPowerTimesArctanOfLinearInCotReductionRealDerivativeParts.heads .real :=
+  ⟨by simp [rubi05_03_07Rule043LinearPowerTimesArctanOfLinearInCotReductionRealDerivativeParts.heads, AllHeadsHaveMeaning],
+    fun E _ => RealCircularAngleParts.weighted_holds E rubi05_03_07Rule043LinearPowerTimesArctanOfLinearInCotReduction true false rfl rfl⟩
+
+/-- Integrate by parts with the affine power and the full real angle derivative. -/
+def rubi05_03_07Rule044LinearPowerTimesArccotOfLinearInCotReductionRealDerivativeParts : CalculusRule :=
+  { RealCircularAngleParts.weightedChart rubi05_03_07Rule044LinearPowerTimesArccotOfLinearInCotReduction true true with id := "integration.rubi05_03_07Rule044LinearPowerTimesArccotOfLinearInCotReductionRealDerivativeParts" }
+
+def rubi05_03_07Rule044LinearPowerTimesArccotOfLinearInCotReductionRealDerivativeParts.heads : List HeadSemantics := []
+
+theorem rubi05_03_07Rule044LinearPowerTimesArccotOfLinearInCotReductionRealDerivativeParts_holds_real :
+    rubi05_03_07Rule044LinearPowerTimesArccotOfLinearInCotReductionRealDerivativeParts.HoldsForAllExponentsWithHeads rubi05_03_07Rule044LinearPowerTimesArccotOfLinearInCotReductionRealDerivativeParts.heads .real :=
+  ⟨by simp [rubi05_03_07Rule044LinearPowerTimesArccotOfLinearInCotReductionRealDerivativeParts.heads, AllHeadsHaveMeaning],
+    fun E _ => RealCircularAngleParts.weighted_holds E rubi05_03_07Rule044LinearPowerTimesArccotOfLinearInCotReduction true true rfl rfl⟩
 
 end OSR.Rubi
