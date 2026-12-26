@@ -3,8 +3,6 @@ module
 public import OSR.Toolkit.AnalyticPowerExpressions
 import OSR.Toolkit.AcrossThinCuts
 import OSR.Toolkit.BranchCuts
-import OSR.Toolkit.ConstantFactor
-import OSR.Toolkit.LogarithmicDerivative
 
 @[expose] public section
 
