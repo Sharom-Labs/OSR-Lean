@@ -1,6 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_01_02_02.StatedRules002To037
+import OSR.Toolkit.ConditionWeakening
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.RealCounterexample
@@ -105,18 +106,22 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
 
 /-- 1.1.2.2 #33: lowering `p` by 1. -/
-theorem rubi01_01_02_02Rule032XPowerTimesQuadraticBinomialPowerReduction_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
-    (oc : StrictOrderLaws I) :
-    ReductionHoldsForAllExponents I P "x" rubi01_01_02_02Rule032XPowerTimesQuadraticBinomialPowerReduction.conditions
-      rubi01_01_02_02Rule032XPowerTimesQuadraticBinomialPowerReduction.body rubi01_01_02_02Rule032XPowerTimesQuadraticBinomialPowerReduction.result
-      rubi01_01_02_02Rule032XPowerTimesQuadraticBinomialPowerReduction.integrals := by
+def rubi01_01_02_02Rule032XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions : CalculusRule := { rubi01_01_02_02Rule032XPowerTimesQuadraticBinomialPowerReduction with
+  id := "integration.rubi01_01_02_02Rule032XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions"
+  legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.2 (c x)^m (a+b x^2)^p:33"
+  conditions := [.ne (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "p"))) (.int 1)) (.int 0)] }
+
+theorem rubi01_01_02_02Rule032XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
+    :
+    ReductionHoldsForAllExponents I P "x" rubi01_01_02_02Rule032XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions.conditions
+      rubi01_01_02_02Rule032XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions.body rubi01_01_02_02Rule032XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions.result
+      rubi01_01_02_02Rule032XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions.integrals := by
   intro env hcs t hF
-  simp [rubi01_01_02_02Rule032XPowerTimesQuadraticBinomialPowerReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hcs hF ⊢
+  simp [rubi01_01_02_02Rule032XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions, rubi01_01_02_02Rule032XPowerTimesQuadraticBinomialPowerReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "m" = m, env "p" = p at *
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨hba, hbb⟩ := hF
-  obtain ⟨-, ho1, hn1⟩ := hcs
-  have ho1n := oc.ne _ _ ho1
+  have hn1 := hcs
   have hba0 := K.ne_zero _ _ hba.self_of_nhds
   have hbb0 := K.ne_zero _ _ hbb.self_of_nhds
   have hd1 : ∀ᶠ x in 𝓝 t, P.powDefined (a + b * x ^ 2) (p + (-1)) :=
@@ -152,6 +157,21 @@ theorem rubi01_01_02_02Rule032XPowerTimesQuadraticBinomialPowerReduction_holds_o
   subst hw1 hz2
   grind
 
+theorem rubi01_01_02_02Rule032XPowerTimesQuadraticBinomialPowerReduction_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
+    (oc : StrictOrderLaws I) :
+    ReductionHoldsForAllExponents I P "x" rubi01_01_02_02Rule032XPowerTimesQuadraticBinomialPowerReduction.conditions
+      rubi01_01_02_02Rule032XPowerTimesQuadraticBinomialPowerReduction.body rubi01_01_02_02Rule032XPowerTimesQuadraticBinomialPowerReduction.result
+      rubi01_01_02_02Rule032XPowerTimesQuadraticBinomialPowerReduction.integrals :=
+  ReductionHoldsForAllExponents.of_implied_conditions
+    (ConditionsImply.of_subset (by simp [List.Subset, rubi01_01_02_02Rule032XPowerTimesQuadraticBinomialPowerReduction, rubi01_01_02_02Rule032XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions]))
+    (rubi01_01_02_02Rule032XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions_holds_of_laws I P K)
+
+theorem rubi01_01_02_02Rule032XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions_holds_real : rubi01_01_02_02Rule032XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions.HoldsForAllExponents .real :=
+  rubi01_01_02_02Rule032XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
+
+theorem rubi01_01_02_02Rule032XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions_holds_complex : rubi01_01_02_02Rule032XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions.HoldsForAllExponents .complex :=
+  rubi01_01_02_02Rule032XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
+
 theorem rubi01_01_02_02Rule032XPowerTimesQuadraticBinomialPowerReduction_holds_real : rubi01_01_02_02Rule032XPowerTimesQuadraticBinomialPowerReduction.HoldsForAllExponents .real :=
   rubi01_01_02_02Rule032XPowerTimesQuadraticBinomialPowerReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real StrictOrderLaws.real
 
@@ -178,21 +198,25 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
 
 /-- 1.1.2.2 #36: raising `p` by 1. -/
-theorem rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReductionNondegenerate_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
-    (ord : (∀ a, I.lt 1 a → ¬a = 0 ∧ ¬a + -1 = 0 ∧ ¬2 * a + -1 = 0) ∧
-      ∀ a, I.lt a (-1) → ¬a = 0 ∧ ¬a + 1 = 0 ∧ ¬2 * a + 1 = 0) :
-    ReductionHoldsForAllExponents I P "x" rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReductionNondegenerate.conditions
-      rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReductionNondegenerate.body
-        rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReductionNondegenerate.result
-      rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReductionNondegenerate.integrals := by
+def rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions : CalculusRule := { rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReductionNondegenerate with
+  id := "integration.rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions"
+  legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.2 (c x)^m (a+b x^2)^p:36"
+  conditions := [.ne (.app2 .add (.var "p") (.int 1)) (.int 0),
+    .ne (.var "a") (.int 0)] }
+
+theorem rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
+    :
+    ReductionHoldsForAllExponents I P "x" rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions.conditions
+      rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions.body
+        rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions.result
+      rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions.integrals := by
   intro env hcs t hF
-  simp [rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReductionNondegenerate, rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReduction, ConditionHoldsWithPowers,
+  simp [rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions, rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReductionNondegenerate, rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReduction, ConditionHoldsWithPowers,
     DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "m" = m, env "p" = p at *
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨hba, hbb⟩ := hF
-  obtain ⟨-, hl1, hn1⟩ := hcs
-  have hl1 := ord.2 _ hl1
+  obtain ⟨hg2, hn1⟩ := hcs
   have hba0 := K.ne_zero _ _ hba.self_of_nhds
   have hbb0 := K.ne_zero _ _ hbb.self_of_nhds
   have hd1 : ∀ᶠ x in 𝓝 t, P.powDefined (a + b * x ^ 2) (p + 1) :=
@@ -200,7 +224,6 @@ theorem rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReductionNondegen
   have hd2 : ∀ᶠ x in 𝓝 t, P.powDefined (c * x) (m + 1) :=
     hba.mono fun x h => K.defined_of_eq_add_int (1) h (by push_cast; ring)
   have hg1 : ¬c = 0 := by grind
-  have hg2 : ¬p + 1 = 0 := by grind
   refine ⟨by tauto, fun Φ h1 => ⟨by tauto, ?_⟩⟩
   refine (((((K.hasDerivAt_comp_div (f := fun v => c * v) hd2.self_of_nhds
     ((hasDerivAt_id' t).const_mul _)).fun_mul (K.hasDerivAt_comp_div (f := fun v => a + b * v ^ 2)
@@ -228,6 +251,30 @@ theorem rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReductionNondegen
   subst hw1 hz2
   grind
 
+theorem rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReductionNondegenerate_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
+    (ord : (∀ a, I.lt 1 a → ¬a = 0 ∧ ¬a + -1 = 0 ∧ ¬2 * a + -1 = 0) ∧
+      ∀ a, I.lt a (-1) → ¬a = 0 ∧ ¬a + 1 = 0 ∧ ¬2 * a + 1 = 0) :
+    ReductionHoldsForAllExponents I P "x" rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReductionNondegenerate.conditions
+      rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReductionNondegenerate.body
+        rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReductionNondegenerate.result
+      rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReductionNondegenerate.integrals :=
+  ReductionHoldsForAllExponents.of_implied_conditions
+    (by
+      intro env hs
+      have hp := (hs (.gt (.int (-1)) (.var "p")) (by simp [rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReductionNondegenerate])).2.2
+      have hn := (ord.2 (env "p") (by simpa [evalWithPowers] using hp)).2.1
+      simp [rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, hn]
+      simpa [evalWithPowers] using (hs (.ne (.var "a") (.int 0)) (by simp [rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReductionNondegenerate])).2.2)
+    (rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions_holds_of_laws I P K)
+
+theorem rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions_holds_real : rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions.HoldsForAllExponents .real
+  :=
+  rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
+
+theorem rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions_holds_complex : rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions.HoldsForAllExponents
+  .complex :=
+  rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
+
 theorem rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReductionNondegenerate_holds_real : rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReductionNondegenerate.HoldsForAllExponents .real
   :=
   rubi01_01_02_02Rule035XPowerTimesQuadraticBinomialPowerReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_linear_ne_zero_of_one_lt_or_lt_neg_one
@@ -246,17 +293,21 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
 
 /-- 1.1.2.2 #30: lowering the exponent of `a + b x^2` when `m + 1 = -2 p`. -/
-theorem rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReduction_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
-    (signs : ∀ p : 𝕜, (I.lt 0 p → p ≠ 0 ∧ 2 * p + 1 ≠ 0 ∧ 4 * p + 1 ≠ 0) ∧
-      (I.lt p (-1) → p + 1 ≠ 0)) :
-    ReductionHoldsForAllExponents I P "x" rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReduction.conditions rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReduction.body
-      rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReduction.result rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReduction.integrals := by
+def rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions : CalculusRule := { rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReduction with
+  id := "integration.rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions"
+  legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.2 (c x)^m (a+b x^2)^p.m:30"
+  conditions := [.eq (.app2 .add (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1)))) (.var "p")) (.int 0),
+    .ne (.var "p") (.int 0)] }
+
+theorem rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
+    :
+    ReductionHoldsForAllExponents I P "x" rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions.conditions rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions.body
+      rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions.result rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions.integrals := by
   intro env hcs t hF
-  simp [rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hcs hF ⊢
+  simp [rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions, rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "m" = m, env "p" = p at *
   simp only [K.pow_two, K.pow_neg_one] at *
-  obtain ⟨hmp, hp⟩ := hcs
-  obtain ⟨hp0, -⟩ := (signs p).1 hp
+  obtain ⟨hmp, hp0⟩ := hcs
   obtain rfl : m = -2 * p - 1 := by linear_combination 2 * hmp
   obtain ⟨hX, hA⟩ := hF
   have hX0 := K.ne_zero _ _ hX.self_of_nhds
@@ -273,6 +324,30 @@ theorem rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReduction_holds_o
   field_simp
   ring
 
+theorem rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReduction_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
+    (signs : ∀ p : 𝕜, (I.lt 0 p → p ≠ 0 ∧ 2 * p + 1 ≠ 0 ∧ 4 * p + 1 ≠ 0) ∧
+      (I.lt p (-1) → p + 1 ≠ 0)) :
+    ReductionHoldsForAllExponents I P "x" rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReduction.conditions rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReduction.body
+      rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReduction.result rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReduction.integrals :=
+  ReductionHoldsForAllExponents.of_implied_conditions
+    (by
+      intro env hs
+      have he := hs (.eq (.app2 .add (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int (2)) (.int (-1)))) (.var "p")) (.int 0)) (by simp [rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReduction])
+      have hp := (hs (.gt (.var "p") (.int 0)) (by simp [rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReduction])).2.2
+      exact fun c hc => by
+        simp only [rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions, List.mem_cons, List.not_mem_nil, or_false] at hc
+        rcases hc with rfl | rfl
+        · exact he
+        · refine ⟨trivial, trivial, ?_⟩
+          simpa [evalWithPowers] using ((signs (env "p")).1 (by simpa [evalWithPowers] using hp)).1)
+    (rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions_holds_of_laws I P K)
+
+theorem rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions_holds_real : rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions.HoldsForAllExponents .real :=
+  rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
+
+theorem rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions_holds_complex : rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions.HoldsForAllExponents .complex :=
+  rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
+
 theorem rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReduction_holds_real : rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReduction.HoldsForAllExponents .real :=
   rubi01_01_02_02Rule030XPowerTimesQuadraticBinomialPowerReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Section01_01_02.real_exponent_ne_zero_of_order_condition
 
@@ -285,16 +360,22 @@ section
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
-theorem rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
-    ReductionHoldsForAllExponents I P "x" rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReduction.conditions rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReduction.body rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReduction.result rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReduction.integrals := by
+def rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReductionDenominatorConditions : CalculusRule := { rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReduction with
+  id := "integration.rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReductionDenominatorConditions"
+  legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.2 (c x)^m (a+b x^2)^p:37"
+  conditions := [.ne (.app2 .add (.var "m") (.int (-1))) (.int 0),
+    .ne (.var "b") (.int 0)] }
+
+theorem rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReductionDenominatorConditions_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReductionDenominatorConditions.conditions rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReductionDenominatorConditions.body rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReductionDenominatorConditions.result rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReductionDenominatorConditions.integrals := by
   refine L.reduction_holds (derivative% rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReduction) rfl (by decide) fun env hc x hF => ?_
-  simp only [rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReduction, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,
+  simp only [rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReductionDenominatorConditions, rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReduction, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,
     not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
     and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
     forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
     Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, IsDifferentiableTerm] at hc hF ⊢
   generalize env "m" = m, env "a" = a, env "b" = b at *
-  obtain ⟨-, Ho1, H1, H2, H3⟩ := hc
+  obtain ⟨hm, H3⟩ := hc
   obtain ⟨H4, H5⟩ := hF
   have hp1 := L.shift (v := x) (e := m + -1 * 1) (r := P.pow x m * x⁻¹) 1 (-1) H4 rfl
       (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
@@ -303,7 +384,7 @@ theorem rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReduction_holds_of_laws
   have hp3 := L.shift (v := x) (e := m + -1 * 2) (r := P.pow x m * (x ^ 2)⁻¹) 1 (-2) H4 rfl
       (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
   simp only [hp2.2, hp3.2]
-  have hn1 : m - 1 ≠ 0 := fun h => Ho1 ⟨1, by push_cast; linear_combination (1 / 2) * h⟩
+  have hn1 : m - 1 ≠ 0 := by simpa [sub_eq_add_neg] using hm
   have hn2 : b * (m + -1 * 1) ≠ 0 := by
     rw [show b * (m + -1 * 1) = (m - 1) * b by ring]
     exact mul_ne_zero (hn1) (H3)
@@ -317,20 +398,46 @@ theorem rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReduction_holds_of_laws
   subst eD1 eD2
   ring
 
+theorem rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReduction.conditions rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReduction.body rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReduction.result rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReduction.integrals :=
+  ReductionHoldsForAllExponents.of_implied_conditions
+    (by
+      intro env hs
+      have hi := (hs (.nint (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1)))))
+        (by simp [rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReduction])).2
+      have hm : env "m" + (-1 : 𝕜) ≠ 0 := by
+        intro hz
+        apply hi
+        refine ⟨1, (I.toInt?_eq _ _).2 ?_⟩
+        simp [evalWithPowers, L.pow.pow_neg_one, show env "m" = 1 by linear_combination hz] <;> norm_num
+      simp [rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReductionDenominatorConditions, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, hm]
+      simpa [evalWithPowers] using (hs (.ne (.var "b") (.int 0)) (by simp [rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReduction])).2.2)
+    (rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReductionDenominatorConditions_holds_of_laws L)
+
+theorem rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReductionDenominatorConditions_holds_real : rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReductionDenominatorConditions.HoldsForAllExponents .real := rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReductionDenominatorConditions_holds_of_laws InterpretationLaws.real
+
+theorem rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReductionDenominatorConditions_holds_complex : rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReductionDenominatorConditions.HoldsForAllExponents .complex := rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReductionDenominatorConditions_holds_of_laws InterpretationLaws.complex
+
 theorem rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReduction_holds_real : rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReduction.HoldsForAllExponents .real := rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReduction_holds_of_laws InterpretationLaws.real
 
 theorem rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReduction_holds_complex : rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReduction.HoldsForAllExponents .complex := rubi01_01_02_02Rule036XPowerOverQuadraticBinomialReduction_holds_of_laws InterpretationLaws.complex
 
-theorem rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
-    ReductionHoldsForAllExponents I P "x" rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReduction.conditions rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReduction.body rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReduction.result rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReduction.integrals := by
+def rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReductionDenominatorConditions : CalculusRule := { rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReduction with
+  id := "integration.rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReductionDenominatorConditions"
+  legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.2 (c x)^m (a+b x^2)^p:38"
+  conditions := [.ne (.app2 .add (.var "m") (.int 1)) (.int 0),
+    .ne (.var "a") (.int 0)] }
+
+theorem rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReductionDenominatorConditions_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReductionDenominatorConditions.conditions rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReductionDenominatorConditions.body rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReductionDenominatorConditions.result rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReductionDenominatorConditions.integrals := by
   refine L.reduction_holds (derivative% rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReduction) rfl (by decide) fun env hc x hF => ?_
-  simp only [rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReduction, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,
+  simp only [rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReductionDenominatorConditions, rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReduction, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,
     not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
     and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
     forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
     Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, IsDifferentiableTerm] at hc hF ⊢
   generalize env "m" = m, env "a" = a, env "b" = b at *
-  obtain ⟨-, Ho1, H1, H2, H3⟩ := hc
+  obtain ⟨hm, H2⟩ := hc
   obtain ⟨H4, H5⟩ := hF
   have hp1 := L.shift (v := x) (e := m + 1) (r := P.pow x m * x) 1 1 H4 rfl
       (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
@@ -339,7 +446,7 @@ theorem rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReduction_holds_of_laws
   have hp3 := L.shift (v := x) (e := m + 2) (r := P.pow x m * x ^ 2) 1 2 H4 rfl
       (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
   simp only [hp2.2, hp3.2]
-  have hn1 : m + 1 ≠ 0 := fun h => Ho1 ⟨0, by push_cast; linear_combination (1 / 2) * h⟩
+  have hn1 : m + 1 ≠ 0 := by simpa using hm
   have hn2 : a * (m + 1) ≠ 0 := by
     rw [show a * (m + 1) = a * (m + 1) by ring]
     exact mul_ne_zero (H2) (hn1)
@@ -351,6 +458,26 @@ theorem rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReduction_holds_of_laws
   field_simp
   subst eD1 eD2
   ring
+
+theorem rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReduction.conditions rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReduction.body rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReduction.result rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReduction.integrals :=
+  ReductionHoldsForAllExponents.of_implied_conditions
+    (by
+      intro env hs
+      have hi := (hs (.nint (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.pow (.int 2) (.int (-1)))))
+        (by simp [rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReduction])).2
+      have hm : env "m" + (1 : 𝕜) ≠ 0 := by
+        intro hz
+        apply hi
+        refine ⟨0, (I.toInt?_eq _ _).2 ?_⟩
+        simp [evalWithPowers, L.pow.pow_neg_one, show env "m" = -1 by linear_combination hz] <;> norm_num
+      simp [rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReductionDenominatorConditions, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, hm]
+      simpa [evalWithPowers] using (hs (.ne (.var "a") (.int 0)) (by simp [rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReduction])).2.2)
+    (rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReductionDenominatorConditions_holds_of_laws L)
+
+theorem rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReductionDenominatorConditions_holds_real : rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReductionDenominatorConditions.HoldsForAllExponents .real := rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReductionDenominatorConditions_holds_of_laws InterpretationLaws.real
+
+theorem rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReductionDenominatorConditions_holds_complex : rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReductionDenominatorConditions.HoldsForAllExponents .complex := rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReductionDenominatorConditions_holds_of_laws InterpretationLaws.complex
 
 theorem rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReduction_holds_real : rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReduction.HoldsForAllExponents .real := rubi01_01_02_02Rule037XPowerOverQuadraticBinomialReduction_holds_of_laws InterpretationLaws.real
 
@@ -367,44 +494,63 @@ def rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionNondegenerat
   id := rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReduction.id ++ "Nondegenerate"
   conditions := rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReduction.conditions ++ [.ne (.app2 .add (.var "m") (.int 1)) (.int 0)]}
 
-theorem rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionNondegenerate_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
-    ReductionHoldsForAllExponents I P "x" rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionNondegenerate.conditions rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionNondegenerate.body
-        rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionNondegenerate.result rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionNondegenerate.integrals := by
+def rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions : CalculusRule := { rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionNondegenerate with
+  id := "integration.rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions"
+  legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.2 (c x)^m (a+b x^2)^p:27"
+  conditions := [.ne (.app2 .add (.var "m") (.int 1)) (.int 0),
+    .ne (.var "a") (.int 0)] }
+
+theorem rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions.conditions rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions.body
+        rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions.result rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions.integrals := by
   refine L.reduction_holds (derivative% rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionNondegenerate) rfl (by decide) fun env hc x hF => ?_
-  simp only [rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionNondegenerate, rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReduction, List.cons_append, List.nil_append, AllConditionsHold, ConditionHolds, AllIntegrandsDefined,
+  simp only [rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions, rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionNondegenerate, rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReduction, List.cons_append, List.nil_append, AllConditionsHold, ConditionHolds, AllIntegrandsDefined,
     TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true,
     Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and, and_true,
     Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
     forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
     Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, IsDifferentiableTerm] at hc hF ⊢
   generalize env "c" = c, env "m" = m, env "a" = a, env "b" = b, env "p" = p at *
-  obtain ⟨⟨k1, hi1⟩, Ho1, H1, H2, H3, H4, H5, H6⟩ := hc
-  obtain rfl : m = (-1) * 2 * p + 2 * (k1 : 𝕜) - 1 := by linear_combination 2 * hi1
+  obtain ⟨H6, H3⟩ := hc
   obtain ⟨H7, H8⟩ := hF
-  have hp1 := L.shift (v := c * x) (e := (-1) * 2 * p + 2 * (k1 : 𝕜) - 1 + 1) (r := P.pow (c
-      * x) ((-1) * 2 * p + 2 * (k1 : 𝕜) - 1) * (c * x)) 1 1 H7 rfl
+  have H1 : c ≠ 0 := fun h => (L.pow.ne_zero _ _ H7) (by simp [h])
+  have hp1 := L.shift (v := c * x) (e := m + 1) (r := P.pow (c
+      * x) (m) * (c * x)) 1 1 H7 rfl
       (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
   have hp2 := L.shift (v := a + b * x ^ 2) (e := p + 1) (r := P.pow (a + b * x ^ 2) p * (a + b
       * x ^ 2)) 1 1 H8 rfl
       (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
-  have hp3 := L.shift (v := c * x) (e := (-1) * 2 * p + 2 * (k1 : 𝕜) - 1 + 1 + -1) (r := P.pow (c
-      * x) ((-1) * 2 * p + 2 * (k1 : 𝕜) - 1)) 1 0 H7 rfl
+  have hp3 := L.shift (v := c * x) (e := m + 1 + -1) (r := P.pow (c
+      * x) (m)) 1 0 H7 rfl
       (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
   have hp4 := L.shift (v := a + b * x ^ 2) (e := p + 1 + -1) (r := P.pow (a + b
       * x ^ 2) p) 1 0 H8 rfl
       (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
-  have hp5 := L.shift (v := c * x) (e := (-1) * 2 * p + 2 * (k1 : 𝕜) - 1 + 2) (r := P.pow (c
-      * x) ((-1) * 2 * p + 2 * (k1 : 𝕜) - 1) * (c * x) ^ 2) 1 2 H7 rfl
+  have hp5 := L.shift (v := c * x) (e := m + 2) (r := P.pow (c
+      * x) (m) * (c * x) ^ 2) 1 2 H7 rfl
       (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
   simp only [hp1.2, hp2.2, hp3.2, hp4.2, hp5.2]
   refine ⟨⟨hp5.1, H8⟩, ⟨⟨⟨hp1.1, hp2.1⟩, mul_ne_zero (mul_ne_zero (H3) (H1)) (H6)⟩,
       mul_ne_zero (mul_ne_zero (H3) (pow_ne_zero _ (H1))) (H6)⟩, ?_⟩
   generalize P.pow (a + b * x ^ 2) p = X1 at *
-  generalize P.pow (c * x) ((-1) * 2 * p + 2 * (k1 : 𝕜) - 1) = X2 at *
-  generalize eD1 : (-1) * 2 * p + 2 * (k1 : 𝕜) - 1 + 1 = D1 at *
+  generalize P.pow (c * x) (m) = X2 at *
+  generalize eD1 : m + 1 = D1 at *
   field_simp
   subst eD1
   ring
+
+theorem rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionNondegenerate_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionNondegenerate.conditions rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionNondegenerate.body
+        rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionNondegenerate.result rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionNondegenerate.integrals :=
+  ReductionHoldsForAllExponents.of_implied_conditions
+    (ConditionsImply.of_subset (by simp [List.Subset, rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReduction, rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionNondegenerate, rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions]))
+    (rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions_holds_of_laws L)
+
+theorem rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions_holds_real : rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions.HoldsForAllExponents .real :=
+    rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions_holds_of_laws InterpretationLaws.real
+
+theorem rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions_holds_complex : rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions.HoldsForAllExponents .complex :=
+    rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionDenominatorConditions_holds_of_laws InterpretationLaws.complex
 
 theorem rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionNondegenerate_holds_real : rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionNondegenerate.HoldsForAllExponents .real :=
     rubi01_01_02_02Rule026XPowerTimesQuadraticBinomialPowerReductionNondegenerate_holds_of_laws InterpretationLaws.real
