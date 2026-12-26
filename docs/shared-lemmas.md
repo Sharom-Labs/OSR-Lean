@@ -14,12 +14,14 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`AbsoluteMonomial.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AbsoluteMonomial.lean) | Monomials with absolute values. |
 | [`AbsoluteRatios.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AbsoluteRatios.lean) | Powers over ℝ of a multiple of a function, with absolute values. |
 | [`AbsoluteSquares.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AbsoluteSquares.lean) | A power of a square over ℝ, with an absolute value. |
+| [`AcrossThinCuts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AcrossThinCuts.lean) | Extending an integration identity across thin complex cuts. |
 | [`AddedTerm.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AddedTerm.lean) | A rule for `0 D + F` gives one for `F`: the term `D` carries what a cut leaves out. |
 | [`AffineSineEndpointAppell.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AffineSineEndpointAppell.lean) |  |
 | [`AffineSinePoleAppell.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AffineSinePoleAppell.lean) |  |
 | [`AffineSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AffineSubstitution.lean) | The substitution `y = a + b x`. |
 | [`Algebraic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/Algebraic.lean) | Powers of sums, products, and conjugates. |
 | [`AmplitudeIntegral.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AmplitudeIntegral.lean) | Integrals in an amplitude. |
+| [`AnalyticPowerExpressions.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AnalyticPowerExpressions.lean) | Local analyticity of arithmetic expressions with constant exponents. |
 | [`AppellF1.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AppellF1.lean) | Appell's `F₁(a; b₁, b₂; a + 1; x, y)`. |
 | [`AppellF1Calc.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AppellF1Calc.lean) | `AppellF1` in rule proofs. |
 | [`ArbitraryFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ArbitraryFactor.lean) | A rule for a constant factor holds for every function as the factor. |
@@ -358,6 +360,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`RealRootSigns.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealRootSigns.lean) | Square roots and powers over ℝ where the sign of a constant factor matters. |
 | [`RealRule.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealRule.lean) | Substitution rules over ℝ, one point at a time. |
 | [`RealSumPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealSumPowers.lean) | Powers of two factors with a real sum. |
+| [`RealTrigProductPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealTrigProductPowers.lean) | Real powers of two trigonometric monomials. |
 | [`RealTrigRule.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealTrigRule.lean) | Substitutions with a factor `√(cos² w) / cos w`, over ℝ. |
 | [`ReciprocalAffineHypergeometric.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalAffineHypergeometric.lean) | A quadratic power after taking the reciprocal of the affine factor. |
 | [`ReciprocalAffineRule.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalAffineRule.lean) | Reciprocal affine chart for Rubi's linear times quadratic powers. |
@@ -393,6 +396,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`ScaledIntegerPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ScaledIntegerPowers.lean) | `(b G^N)^p` as a constant times `(G / φ)^(N p)`. |
 | [`ScaledRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ScaledRoot.lean) | Powers of `x` in terms of a root of `c x`, over ℝ. |
 | [`ScaledRootRatio.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ScaledRootRatio.lean) |  |
+| [`ScaledXPowersAcrossCut.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ScaledXPowersAcrossCut.lean) | Scaled powers across the complex cut of `x`. |
 | [`Secant.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/Secant.lean) | Secant and cosecant: signs under roots, where cotangent is defined, and corrected rules. |
 | [`SegmentPrimitive.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SegmentPrimitive.lean) | Primitives along segments from the origin. |
 | [`SharedIntegrals.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SharedIntegrals.lean) | Integration by parts with an integral in the next integrand. |
@@ -531,13 +535,16 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`Chapter05/Section05_03/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter05/Section05_03/Lemmas.lean) | Section 5.3: the derivative of `arctan(1 / f)`. |
 | [`Chapter05/Section05_03_07/RuleLemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter05/Section05_03_07/RuleLemmas.lean) | Section 5.3.7, about the statements of its rules: the corrected forms of rules 50 and 52. |
 | [`Chapter05/Section05_05/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter05/Section05_05/Lemmas.lean) | Section 5.5: where arcsine and arccosine are defined over ℝ. |
+| [`Chapter06/Section06_01_11/Lemmas/ReversedBinomials.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter06/Section06_01_11/Lemmas/ReversedBinomials.lean) | Section 6.1.11: `a + b w ^ n` as `w ^ n` times the binomial `b + a w ^ (-n)`. |
 | [`Chapter06/Section06_01_12/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter06/Section06_01_12/Lemmas.lean) | Rubi section 6.1.12: lemmas (core v2 layout, docs/core-v2.md). |
+| [`Chapter06/Section06_07_06/Lemmas/DerivativeValues.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter06/Section06_07_06/Lemmas/DerivativeValues.lean) | Section 6.7.6: the value of a derivative, read from the proof that it is one. |
 | [`Chapter07/Section07/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter07/Section07/Lemmas.lean) | Section 7: linear arguments, and canceling a factor. |
 | [`Chapter07/Section07_01/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter07/Section07_01/Lemmas.lean) | Section 7.1: taking `d` out of `√(d + e x²)`. |
 | [`Chapter07/Section07_01_04/RuleLemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter07/Section07_01_04/RuleLemmas.lean) | Section 7.1.4, about the statements of its rules: where rule 5 applies. |
 | [`Chapter07/Section07_02_04/RuleLemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter07/Section07_02_04/RuleLemmas.lean) | Section 7.2.4, about the statements of its rules: where rule 8 applies, and sample points for the corrected rules 3, 4, 6, and 19. |
 | [`Chapter07/Section07_03/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter07/Section07_03/Lemmas.lean) | Section 7.3: derivatives of `artanh`, `artanh` as a logarithm, and `exp(n artanh(a x))`. |
 | [`Chapter07/Section07_03_01/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter07/Section07_03_01/Lemmas.lean) | Section 7.3.1: `artanh` as logarithms, and powers of `1 / x`. |
+| [`Chapter07/Section07_03_02/Lemmas/ScaledPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter07/Section07_03_02/Lemmas/ScaledPowers.lean) | Section 7.3.2: a product of an integer, a power of `d t`, and a power of `t`. |
 | [`Chapter07/Section07_03_04/Lemmas/InverseBounds.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter07/Section07_03_04/Lemmas/InverseBounds.lean) | A number whose inverse lies strictly between -1 and 1 is neither 1 nor -1. |
 | [`Chapter07/Section07_03_06/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter07/Section07_03_06/Lemmas.lean) | Section 7.3.6: `exp(n artanh(a x))` as a quotient of powers. |
 | [`Chapter07/Section07_03_06/RuleLemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter07/Section07_03_06/RuleLemmas.lean) | Section 7.3.6, about the statements of its rules: rule 47 and its remaining integral are defined at different points. |
