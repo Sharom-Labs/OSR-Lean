@@ -2,7 +2,18 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_01_00_02.StatedRules001To025
 public import OSR.Toolkit.LinearCombination
-import OSR.Rubi.Chapter04.Section04_01_00_02.ProofsRules001To034OfTanPowerByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_00_02.ProofsRule021SecPowerTimesTanPowerReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_00_02.ProofsRule022SecPowerTimesTanPowerReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_00_02.ProofsRule023SecPowerTimesTanPowerReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_00_02.ProofsRule024SecPowerTimesTanPowerReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_00_02.ProofsRules001To005OfSinPowerAndTanPower -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_00_02.ProofsRules006To008WithPowersOfSinAndTanByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_00_02.ProofsRules009To010OfSinPowerAndTanPowerByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_00_02.ProofsRules011To012OfSinPowerAndTanPower -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_00_02.ProofsRules013To016OfTanPowerByRewriting -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_00_02.ProofsRules017To018OfSecPowerAndTanPower -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_00_02.ProofsRules019To020OfSecPowerAndTanPower -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_00_02.ProofsRules025To034ByReduction -- shake: keep (proof discovery)
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
