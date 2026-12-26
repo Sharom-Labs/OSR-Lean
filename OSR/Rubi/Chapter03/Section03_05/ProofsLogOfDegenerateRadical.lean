@@ -1,9 +1,8 @@
 module
 
 public import OSR.Rubi.Chapter03.Section03_05.StatedRules003To045
-import OSR.Toolkit.SquareRootCalc
+import OSR.FractionalPower.Functions
 import OSR.FractionalPower.WithExt
-import OSR.Toolkit.SubstitutionPowers
 
 @[expose] public noncomputable section
 

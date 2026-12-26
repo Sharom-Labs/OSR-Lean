@@ -1,7 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter09.Section09_03.StatedRules037To045
 public import OSR.Rubi.Chapter09.Section09_03.ProofsIntegralOuterFunctionPower
+public import OSR.Rubi.Chapter09.Section09_03.StatedRules037To045
 import OSR.Toolkit.ExpandedFactors
 import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.SubstitutionPowers
