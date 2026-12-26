@@ -1,13 +1,15 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsRules002To028ByRewriting
-public import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsRules010To022
-public import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsRules003To029AndVersion4_16Rule004OfQuarticTrinomialPowerByReduction
-public import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsAbsoluteValues
-public import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsLocallyConstantFactor
 public import OSR.Rubi.Chapter01.Section01_02_02_01.StatedRules003To011WithFunctionFactor
-public import OSR.Toolkit.ArbitraryFactor
-public import OSR.Toolkit.WithoutHeads
+import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsAbsoluteValues
+import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsLocallyConstantFactor
+import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsRule010FunctionTimesBinomialPowerTimesTrinomialPowerRewriting
+import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsRules003To029AndVersion4_16Rule004OfQuarticTrinomialPowerByReduction
+import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsRules004To005OfFunctionAndBinomialPowerByRewriting
+import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsRules010To022
+import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsRules011To012ByRewriting
+import OSR.Toolkit.ArbitraryFactor
+import OSR.Toolkit.WithoutHeads
 
 @[expose] public section
 
