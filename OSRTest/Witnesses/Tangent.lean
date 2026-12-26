@@ -3,10 +3,9 @@ module
 public import OSR.Rubi.Chapter04.Section04_03_01_02.ProofsRules001To026OfSecPowerAndPowerOfLinearInTan
 public import OSR.Rubi.Chapter04.Section04_03_02_01.ProofsRules005To052ByReduction
 public import OSR.Rubi.Chapter04.Section04_03_03_01.ProofsRules001To093OfLinearInTan
-public import OSR.Rubi.Chapter04.Section04_03_04_02.ProofsRules001To023ByReduction
+public import OSR.Rubi.Chapter04.Section04_03_04_02.ProofsRule003TwoPowersOfLinearInTanTimesQuadraticBinomialInTanSubstitution
+public import OSR.Rubi.Chapter04.Section04_03_04_02.ProofsRule005LinearInTanTimesPowerOfLinearInTanTimesQuadraticBinomialInTanReduction
 public import OSR.Rubi.Chapter04.Section04_03_09.ProofsRules001To022
-public import OSR.Toolkit.Sine
-public import OSR.Toolkit.Trigonometric
 public import OSRTest.Witnesses.Applies
 public import OSRTest.Witnesses.SampleValues
 import Mathlib.Analysis.Real.Pi.Bounds

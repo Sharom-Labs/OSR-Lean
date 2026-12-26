@@ -1,6 +1,10 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_05_04_01.ProofsRules001To025
+public import OSR.Rubi.Chapter04.Section04_05_04_01.ProofsRules004To005OfCscPowerAndQuadraticBinomialInCsc -- shake: keep (proof discovery)
+public import OSR.Rubi.Chapter04.Section04_05_04_01.ProofsRules007To008OfQuadraticInCsc
+public import OSR.Rubi.Chapter04.Section04_05_04_01.ProofsRules009To010OfLinearInCsc
+public import OSR.Rubi.Chapter04.Section04_05_04_01.ProofsRules017To019WithPowersOfLinearInCsc -- shake: keep (proof discovery)
+public import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
