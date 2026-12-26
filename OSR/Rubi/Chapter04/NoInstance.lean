@@ -3,6 +3,7 @@ module
 public import OSR.Rubi.Chapter04.Section04_01_01_01.StatedRules014To022
 public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules024To099
 public import OSR.Rubi.Chapter04.Section04_01_05.ProofsRules001To025OfPowerOfLinearInCosAndSin
+public import OSR.Rubi.Chapter04.Section04_01_05.ProofsIsotropicTrigHypergeometric
 public import OSR.Rubi.Chapter04.Section04_01_05.StatedRules007To008
 public import OSR.Rubi.Chapter04.Section04_01_05.StatedRules013To014
 public import OSR.Rubi.Chapter04.Section04_01_06.StatedRules001To059
@@ -10,6 +11,7 @@ public import OSR.Rubi.Chapter04.Section04_01_06.StatedRules004To018
 public import OSR.Rubi.Chapter04.Section04_01_06.StatedRules021To023
 public import OSR.Rubi.Chapter04.Section04_01_06.StatedOffCutLogarithms
 public import OSR.Rubi.Chapter04.Section04_03_10.ProofsRules005To026OfLinearPowerByReduction
+public import OSR.Rubi.Chapter04.Section04_03_10.ProofsTangentRootByParts
 public import OSR.Rubi.Chapter04.Section04_03_10.StatedRules001To024AndUnreleasedRule027
 public import OSR.Rubi.Chapter04.Section04_03_01_01.ProofsRules001To015ByReduction
 public import OSR.Rubi.Chapter04.Section04_03_01_02.ProofsRules011To015OfSecPowerAndPowerOfLinearInTanByReduction
@@ -155,9 +157,17 @@ theorem rubi04_01_05Rule013SinPowerTimesPowerOfLinearInCosAndSinClosedForm_no_re
   CalculusRule.noRealInstance_conditionSumOfSquaresIsZero_left "a" "b" (List.mem_of_getElem? (i := 1) rfl)
     (List.mem_of_getElem? (i := 5) rfl)
 
+theorem rubi04_01_05Rule013SinPowerTimesPowerOfLinearInCosAndSinClosedFormAwayFromBranchCuts_no_real_instance :
+    rubi04_01_05Rule013SinPowerTimesPowerOfLinearInCosAndSinClosedFormAwayFromBranchCuts.NoRealInstance [] :=
+  rubi04_01_05Rule013SinPowerTimesPowerOfLinearInCosAndSinClosedForm_no_real_instance.of_conditions_subset rfl rfl (fun _ h => h)
+
 theorem rubi04_01_05Rule014CosPowerTimesPowerOfLinearInCosAndSinClosedForm_no_real_instance : rubi04_01_05Rule014CosPowerTimesPowerOfLinearInCosAndSinClosedForm.NoRealInstance [] :=
   CalculusRule.noRealInstance_conditionSumOfSquaresIsZero_left "a" "b" (List.mem_of_getElem? (i := 1) rfl)
     (List.mem_of_getElem? (i := 5) rfl)
+
+theorem rubi04_01_05Rule014CosPowerTimesPowerOfLinearInCosAndSinClosedFormAwayFromBranchCuts_no_real_instance :
+    rubi04_01_05Rule014CosPowerTimesPowerOfLinearInCosAndSinClosedFormAwayFromBranchCuts.NoRealInstance [] :=
+  rubi04_01_05Rule014CosPowerTimesPowerOfLinearInCosAndSinClosedForm_no_real_instance.of_conditions_subset rfl rfl (fun _ h => h)
 
 end OSR.Rubi
 
@@ -700,6 +710,10 @@ theorem rubi04_03_10Rule015LinearPowerTimesPowerOfLinearInTanRewriting_no_real_i
 theorem rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReduction_no_real_instance : rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReduction.NoRealInstance [] :=
   CalculusRule.noRealInstance_conditionSumOfSquaresIsZero_left "a" "b" (List.mem_of_getElem? (i := 0) rfl)
     (List.mem_of_getElem? (i := 2) rfl)
+
+theorem rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReductionByParts_no_real_instance :
+    rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReductionByParts.NoRealInstance [] :=
+  rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReduction_no_real_instance.of_conditions_subset rfl rfl (fun _ h => h)
 
 theorem rubi04_03_10Rule023LinearOverSqrtOfLinearInTanExpansion_no_real_instance : rubi04_03_10Rule023LinearOverSqrtOfLinearInTanExpansion.NoRealInstance [] := by
   refine CalculusRule.noRealInstance_of_false_at_point fun E env hc t hv => ?_

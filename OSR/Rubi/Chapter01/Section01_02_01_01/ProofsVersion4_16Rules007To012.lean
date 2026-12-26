@@ -1,7 +1,7 @@
 module
 
 public import OSR.FractionalPower.Toolkit
-public import OSR.Rubi.Chapter01.Section01_02_01_01.StatedRules001To025AndVersion4_16Rules002To012
+public import OSR.Rubi.Chapter01.Section01_02_01_01.ProofsSqrtQuadraticSubstitutionComplex -- shake: keep (export reads the proof through this layout module)
 import Mathlib.Data.String.Basic
 import OSR.Decide
 import OSR.Rubi.Chapter01.Section01_02_01.Lemmas
