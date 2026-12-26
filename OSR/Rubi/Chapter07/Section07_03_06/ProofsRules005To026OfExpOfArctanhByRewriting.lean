@@ -1,14 +1,15 @@
 module
 
-public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules001To088
+public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules001To011OfExpOfArctanhTimesPowersOfLinear
+public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules013To037OfExpOfArctanhTimesPowersOfQuadraticBinomial
 public import OSR.Toolkit.General
 public import OSR.Toolkit.LinearCombinationFunctions
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.RealCounterexample
+import OSR.Rubi.Chapter07.Section07_03_06.ProofsReciprocalPowers -- shake: keep (proof discovery)
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.WeakerConditions
-import OSR.Rubi.Chapter07.Section07_03_06.ProofsReciprocalPowers -- shake: keep (proof discovery)
 
 @[expose] public section
 noncomputable section

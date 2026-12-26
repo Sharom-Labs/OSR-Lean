@@ -1,7 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter05.Section05_03_07.RuleLemmas
-public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules001To050
+public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules043To050OfArctanhOrArccothOfTanOrCot
 public import OSR.Toolkit.InverseHyperbolicTangent
 import OSR.Toolkit.HyperbolicSine
 import OSR.Toolkit.IntegerLiterals
