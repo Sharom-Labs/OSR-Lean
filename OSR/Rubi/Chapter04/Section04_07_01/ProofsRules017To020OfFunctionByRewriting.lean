@@ -1,0 +1,174 @@
+module
+
+public import OSR.Rubi.Chapter04.Section04_07_01.StatedRules001To026
+public import OSR.Toolkit.LinearCombination
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.TrigReduction
+
+@[expose] public section
+noncomputable section
+
+/-! # Rubi section 4.7.1: proofs (core v2 layout, docs/core-v2.md) -/
+
+namespace OSR.Rubi
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
+
+theorem rubi04_07_01Rule017FunctionTimesSinPowerTimesQuadraticBinomialInCscRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi04_07_01Rule017FunctionTimesSinPowerTimesQuadraticBinomialInCscRewriting.conditions rubi04_07_01Rule017FunctionTimesSinPowerTimesQuadraticBinomialInCscRewriting.body rubi04_07_01Rule017FunctionTimesSinPowerTimesQuadraticBinomialInCscRewriting.result rubi04_07_01Rule017FunctionTimesSinPowerTimesQuadraticBinomialInCscRewriting.integrals := by
+  refine L.reduction_holds (derivative% rubi04_07_01Rule017FunctionTimesSinPowerTimesQuadraticBinomialInCscRewriting) rfl (by decide) fun env hc x hF => ?_
+  simp only [rubi04_07_01Rule017FunctionTimesSinPowerTimesQuadraticBinomialInCscRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers, DefinedWithPowers, evalArgumentsWithPowers,
+    DefinedArgumentsWithPowers, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, IsDifferentiableTerm, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "c" = c, env "a" = a, env "b" = b, env "n" = n, env "A" = A, env "C" = C at *
+  have hdu : I.ext.fnDefined "u" [x] := hF.1.1
+  simp only [hdu, true_and, and_true] at hc hF ⊢
+  generalize I.ext.fn "u" [x] = u at *
+  obtain ⟨H1, H2, H3, H4, H5⟩ := hc
+  obtain ⟨H6, H7⟩ := hF
+  have hp1 := L.shift (v := c * I.sin (a + b * x)) (e := n + -1 * 2) (r := P.pow (c * I.sin
+      (a + b * x)) n * ((c * I.sin (a + b * x)) ^ 2)⁻¹) 1 (-2) H6 rfl
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  simp only [hp1.2, and_true]
+  refine ⟨hp1.1, ?_⟩
+  refine eq_of_eq_add_mul_sub ((-(P.pow (c * I.sin (a + b * x)) n * C * I.fn .csc (a + b * x) * u *
+      (I.fn .csc (a + b * x) * I.sin (a + b * x) + 1))) / I.sin (a + b * x) ^ 2) (L.fn.sin_csc
+      (a + b * x)) ?_
+  have hx1 : I.fn .csc (a + b * x) ≠ 0 := (L.fn.csc_ne_zero H7)
+  have hx2 : I.sin (a + b * x) ≠ 0 := (L.fn.csc_ne _ H7)
+  generalize I.sin (a + b * x) = X1 at *
+  generalize P.pow (c * X1) n = X2 at *
+  generalize I.fn .csc (a + b * x) = X3 at *
+  field_simp
+  ring
+
+theorem rubi04_07_01Rule017FunctionTimesSinPowerTimesQuadraticBinomialInCscRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_01Rule017FunctionTimesSinPowerTimesQuadraticBinomialInCscRewriting.heads rubi04_07_01Rule017FunctionTimesSinPowerTimesQuadraticBinomialInCscRewriting .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_07_01Rule017FunctionTimesSinPowerTimesQuadraticBinomialInCscRewriting.heads], fun E _ => rubi04_07_01Rule017FunctionTimesSinPowerTimesQuadraticBinomialInCscRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
+
+theorem rubi04_07_01Rule017FunctionTimesSinPowerTimesQuadraticBinomialInCscRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_01Rule017FunctionTimesSinPowerTimesQuadraticBinomialInCscRewriting.heads rubi04_07_01Rule017FunctionTimesSinPowerTimesQuadraticBinomialInCscRewriting .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_07_01Rule017FunctionTimesSinPowerTimesQuadraticBinomialInCscRewriting.heads], fun E _ => rubi04_07_01Rule017FunctionTimesSinPowerTimesQuadraticBinomialInCscRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
+
+theorem rubi04_07_01Rule018FunctionTimesCosPowerTimesQuadraticBinomialInSecRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi04_07_01Rule018FunctionTimesCosPowerTimesQuadraticBinomialInSecRewriting.conditions rubi04_07_01Rule018FunctionTimesCosPowerTimesQuadraticBinomialInSecRewriting.body rubi04_07_01Rule018FunctionTimesCosPowerTimesQuadraticBinomialInSecRewriting.result rubi04_07_01Rule018FunctionTimesCosPowerTimesQuadraticBinomialInSecRewriting.integrals := by
+  refine L.reduction_holds (derivative% rubi04_07_01Rule018FunctionTimesCosPowerTimesQuadraticBinomialInSecRewriting) rfl (by decide) fun env hc x hF => ?_
+  simp only [rubi04_07_01Rule018FunctionTimesCosPowerTimesQuadraticBinomialInSecRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers, DefinedWithPowers, evalArgumentsWithPowers,
+    DefinedArgumentsWithPowers, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, IsDifferentiableTerm, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "c" = c, env "a" = a, env "b" = b, env "n" = n, env "A" = A, env "C" = C at *
+  have hdu : I.ext.fnDefined "u" [x] := hF.1.1
+  simp only [hdu, true_and, and_true] at hc hF ⊢
+  generalize I.ext.fn "u" [x] = u at *
+  obtain ⟨H1, H2, H3, H4, H5⟩ := hc
+  obtain ⟨H6, H7⟩ := hF
+  have hp1 := L.shift (v := c * I.cos (a + b * x)) (e := n + -1 * 2) (r := P.pow (c * I.cos
+      (a + b * x)) n * ((c * I.cos (a + b * x)) ^ 2)⁻¹) 1 (-2) H6 rfl
+      (by push_cast; ring) (by
+          simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat, pow_zero, pow_one,
+            mul_one, one_mul])
+  simp only [hp1.2, and_true]
+  refine ⟨hp1.1, ?_⟩
+  refine eq_of_eq_add_mul_sub ((-(P.pow (c * I.cos (a + b * x)) n * C * I.fn .sec (a + b * x) * u *
+      (I.cos (a + b * x) * I.fn .sec (a + b * x) + 1))) / I.cos (a + b * x) ^ 2) (L.fn.cos_eq_inv_sec
+      (a + b * x)) ?_
+  have hx1 : I.cos (a + b * x) ≠ 0 := (L.fn.sec_ne _ H7)
+  have hx2 : I.fn .sec (a + b * x) ≠ 0 := (L.fn.sec_ne_zero H7)
+  generalize I.cos (a + b * x) = X1 at *
+  generalize P.pow (c * X1) n = X2 at *
+  generalize I.fn .sec (a + b * x) = X3 at *
+  field_simp
+  ring
+
+theorem rubi04_07_01Rule018FunctionTimesCosPowerTimesQuadraticBinomialInSecRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_01Rule018FunctionTimesCosPowerTimesQuadraticBinomialInSecRewriting.heads rubi04_07_01Rule018FunctionTimesCosPowerTimesQuadraticBinomialInSecRewriting .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_07_01Rule018FunctionTimesCosPowerTimesQuadraticBinomialInSecRewriting.heads], fun E _ => rubi04_07_01Rule018FunctionTimesCosPowerTimesQuadraticBinomialInSecRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
+
+theorem rubi04_07_01Rule018FunctionTimesCosPowerTimesQuadraticBinomialInSecRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_01Rule018FunctionTimesCosPowerTimesQuadraticBinomialInSecRewriting.heads rubi04_07_01Rule018FunctionTimesCosPowerTimesQuadraticBinomialInSecRewriting .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_07_01Rule018FunctionTimesCosPowerTimesQuadraticBinomialInSecRewriting.heads], fun E _ => rubi04_07_01Rule018FunctionTimesCosPowerTimesQuadraticBinomialInSecRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
+
+theorem rubi04_07_01Rule019FunctionTimesQuadraticInCscRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi04_07_01Rule019FunctionTimesQuadraticInCscRewriting.conditions rubi04_07_01Rule019FunctionTimesQuadraticInCscRewriting.body rubi04_07_01Rule019FunctionTimesQuadraticInCscRewriting.result rubi04_07_01Rule019FunctionTimesQuadraticInCscRewriting.integrals := by
+  refine L.reduction_holds (derivative% rubi04_07_01Rule019FunctionTimesQuadraticInCscRewriting) rfl (by decide) fun env hc x hF => ?_
+  simp only [rubi04_07_01Rule019FunctionTimesQuadraticInCscRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers, DefinedWithPowers, evalArgumentsWithPowers,
+    DefinedArgumentsWithPowers, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, IsDifferentiableTerm, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "A" = A, env "B" = B, env "a" = a, env "b" = b, env "C" = C at *
+  have hdu : I.ext.fnDefined "u" [x] := hF.1
+  simp only [hdu, true_and, and_true] at hc hF ⊢
+  generalize I.ext.fn "u" [x] = u at *
+  obtain ⟨H1, H2, H3⟩ := hc
+  obtain ⟨H4, H5⟩ := hF
+  refine ⟨pow_ne_zero _ ((L.fn.csc_ne _ H4)), ?_⟩
+  refine eq_of_eq_add_mul_sub ((-(I.fn .csc (a + b * x) * u * (B * I.sin (a + b * x) + C * I.fn .csc
+      (a + b * x) * I.sin (a + b * x) + C))) / I.sin (a + b * x) ^ 2) (L.fn.sin_csc (a + b * x)) ?_
+  have hx1 : I.fn .csc (a + b * x) ≠ 0 := (L.fn.csc_ne_zero H4)
+  have hx2 : I.sin (a + b * x) ≠ 0 := (L.fn.csc_ne _ H4)
+  generalize I.fn .csc (a + b * x) = X1 at *
+  generalize I.sin (a + b * x) = X2 at *
+  field_simp
+  ring
+
+theorem rubi04_07_01Rule019FunctionTimesQuadraticInCscRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_01Rule019FunctionTimesQuadraticInCscRewriting.heads rubi04_07_01Rule019FunctionTimesQuadraticInCscRewriting .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_07_01Rule019FunctionTimesQuadraticInCscRewriting.heads], fun E _ => rubi04_07_01Rule019FunctionTimesQuadraticInCscRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
+
+theorem rubi04_07_01Rule019FunctionTimesQuadraticInCscRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_01Rule019FunctionTimesQuadraticInCscRewriting.heads rubi04_07_01Rule019FunctionTimesQuadraticInCscRewriting .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_07_01Rule019FunctionTimesQuadraticInCscRewriting.heads], fun E _ => rubi04_07_01Rule019FunctionTimesQuadraticInCscRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
+
+theorem rubi04_07_01Rule020FunctionTimesQuadraticInSecRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi04_07_01Rule020FunctionTimesQuadraticInSecRewriting.conditions rubi04_07_01Rule020FunctionTimesQuadraticInSecRewriting.body rubi04_07_01Rule020FunctionTimesQuadraticInSecRewriting.result rubi04_07_01Rule020FunctionTimesQuadraticInSecRewriting.integrals := by
+  refine L.reduction_holds (derivative% rubi04_07_01Rule020FunctionTimesQuadraticInSecRewriting) rfl (by decide) fun env hc x hF => ?_
+  simp only [rubi04_07_01Rule020FunctionTimesQuadraticInSecRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers, DefinedWithPowers, evalArgumentsWithPowers,
+    DefinedArgumentsWithPowers, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
+    Function.update_self, ite_true, ite_false, true_and, and_true, Bool.and_false, Bool.false_and,
+    Bool.and_true, Bool.true_and, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+        Int.reduceLT, Int.reduceNegSucc,
+    forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
+        Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
+    neg_eq_zero, IsDifferentiableTerm, List.map_cons, List.map_nil] at hc hF ⊢
+  generalize env "A" = A, env "B" = B, env "a" = a, env "b" = b, env "C" = C at *
+  have hdu : I.ext.fnDefined "u" [x] := hF.1
+  simp only [hdu, true_and, and_true] at hc hF ⊢
+  generalize I.ext.fn "u" [x] = u at *
+  obtain ⟨H1, H2, H3⟩ := hc
+  obtain ⟨H4, H5⟩ := hF
+  refine ⟨pow_ne_zero _ ((L.fn.sec_ne _ H4)), ?_⟩
+  refine eq_of_eq_add_mul_sub ((-(I.fn .sec (a + b * x) * u * (B * I.cos (a + b * x) + C * I.cos
+      (a + b * x) * I.fn .sec (a + b * x) + C))) / I.cos (a + b * x) ^ 2) (L.fn.cos_eq_inv_sec
+      (a + b * x)) ?_
+  have hx1 : I.cos (a + b * x) ≠ 0 := (L.fn.sec_ne _ H4)
+  have hx2 : I.fn .sec (a + b * x) ≠ 0 := (L.fn.sec_ne_zero H4)
+  generalize I.fn .sec (a + b * x) = X1 at *
+  generalize I.cos (a + b * x) = X2 at *
+  field_simp
+  ring
+
+theorem rubi04_07_01Rule020FunctionTimesQuadraticInSecRewriting_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_01Rule020FunctionTimesQuadraticInSecRewriting.heads rubi04_07_01Rule020FunctionTimesQuadraticInSecRewriting .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_07_01Rule020FunctionTimesQuadraticInSecRewriting.heads], fun E _ => rubi04_07_01Rule020FunctionTimesQuadraticInSecRewriting_holds_of_laws (InterpretationLaws.realWithHeads E)⟩
+
+theorem rubi04_07_01Rule020FunctionTimesQuadraticInSecRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_07_01Rule020FunctionTimesQuadraticInSecRewriting.heads rubi04_07_01Rule020FunctionTimesQuadraticInSecRewriting .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_07_01Rule020FunctionTimesQuadraticInSecRewriting.heads], fun E _ => rubi04_07_01Rule020FunctionTimesQuadraticInSecRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E)⟩
+
+end
+
+end OSR.Rubi

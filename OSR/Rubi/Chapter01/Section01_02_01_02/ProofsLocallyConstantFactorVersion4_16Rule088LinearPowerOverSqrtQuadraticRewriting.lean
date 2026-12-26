@@ -1,0 +1,104 @@
+module
+
+public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedLocallyConstantFactor
+public import OSR.Toolkit.LocallyConstantBases
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.LocallyConstantMonomials
+
+@[expose] public section
+
+/-!
+# Rubi section 1.2.1.2: a locally constant factor taken out of the integral
+
+The factor has the logarithmic derivative 0 (`InterpretationLaws.rewriting_holds_of_logarithmic_derivative`).
+-/
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+theorem rubi01_02_01_02Version4_16Rule088LinearPowerOverSqrtQuadraticRewriting_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
+    Expr}
+    (hB : RestrictedIntegrandHasValueAndPowers I P rubi01_02_01_02Version4_16Rule088LinearPowerOverSqrtQuadraticRewriting.conditions rubi01_02_01_02Version4_16Rule088LinearPowerOverSqrtQuadraticRewriting.body F'
+      [((.var "x"), (.pow (.int 2) (.int (-1)))), ((.app2 .add (.var "b")
+        (.app2 .mul (.var "c") (.var "x"))), (.pow (.int 2) (.int (-1))))]) :
+    ReductionHoldsForAllExponents I P "x" rubi01_02_01_02Version4_16Rule088LinearPowerOverSqrtQuadraticRewriting.conditions F' rubi01_02_01_02Version4_16Rule088LinearPowerOverSqrtQuadraticRewriting.result rubi01_02_01_02Version4_16Rule088LinearPowerOverSqrtQuadraticRewriting.integrals := by
+  refine L.rewriting_holds_of_equal_logarithmic_derivatives hB _ (by rfl) (by decide) fun env hc x hN hz => ?_
+  have hF := hN.self_of_nhds
+  simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true,
+    and_true] at hz
+  slope_values [rubi01_02_01_02Version4_16Rule088LinearPowerOverSqrtQuadraticRewriting] at hc hF hz ⊢
+  generalize env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "m" = m at *
+  obtain ⟨q1, q2⟩ := hc
+  have dx0 : P.powDefined x (2)⁻¹ := by grind
+  have x0 := L.pow.ne_zero _ _ dx0
+  have rx := L.root_of_half _ _ 1 dx0 (by norm_num)
+  have a0 : PowerEquals P x (2)⁻¹ (I.root x 2) := ⟨dx0, L.pow_half _ x0⟩
+  have na0 := a0.ne_zero L
+  have dv00 : P.powDefined ((b + (c * x))) ((2)⁻¹) := by grind
+  have v00n := L.pow.ne_zero _ _ dv00
+  have rv00 := L.root_of_half _ _ 1 dv00 (by norm_num)
+  have v00 : PowerEquals P ((b + (c * x))) ((2)⁻¹) (I.root ((b + (c * x))) 2) :=
+      ⟨dv00, L.pow_half _ v00n⟩
+  have nv00 := v00.ne_zero L
+  have e0 : ((b * x) + (c * (x) ^ 2)) = x * ((b + (c * x))) := by
+    all_goals try generalize I.root x 2 = y0 at *
+    all_goals first
+      | ring1
+      | (field_simp; done)
+      | (field_simp; ring1)
+      | grind
+  have ru0 : I.rootDefined (((b * x) + (c * (x) ^ 2))) 2 := by grind
+  have u0n : ((b * x) + (c * (x) ^ 2)) ≠ 0 := by
+    rw [e0]
+    simp_all
+  have u00 : PowerEquals P (((b * x) + (c * (x) ^ 2))) ((2)⁻¹) (I.root (((b * x) + (c * (x) ^ 2))) 2)
+      := ⟨L.root_pow _ _ ru0 u0n, L.pow_half _ u0n⟩
+  have nu00 := u00.ne_zero L
+  have l0 : (((b * 1) + (c * (2 * x ^ 1 * 1)))) * (((b * x) + (c * (x) ^ 2)))⁻¹ = (1) * x⁻¹ +
+      ((c * 1)) * ((b + (c * x)))⁻¹ := logarithmic_derivative_xPower_mul u0n v00n x0 (by
+    try generalize I.root x 2 = y0 at *
+    first | ring1 | (field_simp; done) | (field_simp; ring1) | (field_simp; grind) | grind)
+  refine ⟨by grind, by grind, ?_, ?_⟩
+  · first | ring1 | linear_combination (((-1) * (2)⁻¹)) * l0
+  · have sq0 := L.root_sq _ rv00
+    obtain ⟨u0b, hu0⟩ : ∃ u, u = ((b * x) + (c * (x) ^ 2)) := ⟨_, rfl⟩
+    have f0 := hu0.trans e0
+    simp only [← hu0] at nu00 u0n ⊢
+    generalize (b + (c * x)) = v0b at *
+    try simp only [L.pow.pow_int, zpow_neg_one]
+    try generalize I.root x 2 = y0 at *
+    try generalize I.root v0b 2 = yv0 at *
+    try generalize I.root u0b 2 = yv1 at *
+    try obtain rfl := sq0
+    first | (field_simp; done) | (field_simp; ring1)
+
+theorem rubi01_02_01_02Version4_16Rule088LinearPowerOverSqrtQuadraticRewriting_branch_cuts_thin_complex (E : HeadInterpretation ℂ) : BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x"
+    rubi01_02_01_02Version4_16Rule088LinearPowerOverSqrtQuadraticRewriting.conditions rubi01_02_01_02Version4_16Rule088LinearPowerOverSqrtQuadraticRewriting.body rubi01_02_01_02Version4_16Rule088LinearPowerOverSqrtQuadraticRewriting.offCutComplex := by
+  refine branchCutsAreThin_of_varying_bases fun env hc t t0 hF e he => ?_
+  have hc' := hc
+  slope_values [rubi01_02_01_02Version4_16Rule088LinearPowerOverSqrtQuadraticRewriting] at hc'
+  simp only [rubi01_02_01_02Version4_16Rule088LinearPowerOverSqrtQuadraticRewriting, List.mem_cons, List.not_mem_nil, or_false] at he
+  rcases he with rfl | rfl
+  · exact ⟨hF.mono fun v hv => by
+      slope_values [rubi01_02_01_02Version4_16Rule088LinearPowerOverSqrtQuadraticRewriting] at hv ⊢
+      try grind,
+      ((HasNonzeroDerivativeNear.var t).const_add (0)).congr fun v => by
+      slope_values [rubi01_02_01_02Version4_16Rule088LinearPowerOverSqrtQuadraticRewriting]
+      try ring⟩
+  · exact ⟨hF.mono fun v hv => by
+      slope_values [rubi01_02_01_02Version4_16Rule088LinearPowerOverSqrtQuadraticRewriting] at hv ⊢
+      try grind,
+      (((HasNonzeroDerivativeNear.var t).const_mul (c := (env "c")) (by grind)).const_add ((env "b"))).congr fun v =>
+        by
+      slope_values [rubi01_02_01_02Version4_16Rule088LinearPowerOverSqrtQuadraticRewriting]
+      try ring⟩
+
+/-- Off the branch cuts of the new bases, over ℂ. -/
+theorem rubi01_02_01_02Version4_16Rule088LinearPowerOverSqrtQuadraticRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule088LinearPowerOverSqrtQuadraticRewriting.heads rubi01_02_01_02Version4_16Rule088LinearPowerOverSqrtQuadraticRewriting .complex :=
+  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_02Version4_16Rule088LinearPowerOverSqrtQuadraticRewriting.heads]) rubi01_02_01_02Version4_16Rule088LinearPowerOverSqrtQuadraticRewriting_branch_cuts_thin_complex
+      (.inl rfl)
+    fun E => rubi01_02_01_02Version4_16Rule088LinearPowerOverSqrtQuadraticRewriting_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _
+      (by simp [rubi01_02_01_02Version4_16Rule088LinearPowerOverSqrtQuadraticRewriting]))
+
+end OSR.Rubi
