@@ -206,10 +206,13 @@ def builtin(module: str) -> bool:
     return module.partition(".")[0] == "Init"
 
 
-def wanted(graph: Graph, module: str, uses: Uses, old: list[Import], providers: dict[str, set[str]]) -> list[Import]:
+def wanted(graph: Graph, module: str, uses: Uses, old: list[Import], providers: dict[str, set[str]],
+           chosen: set[str] | None = None) -> list[Import]:
     """The imports that `module` should have, from what it uses.  `old`, its imports today, matters in two
     places: imports marked `shake: keep` stay, and a module that gives an attribute to a used declaration
-    stays if it is there.  `providers`: the modules that declare something in a namespace."""
+    stays if it is there.  `providers`: the modules that declare something in a namespace.
+    If the file opens a namespace that nothing else brings along, the smallest of its providers is imported.
+    `chosen` collects these: the choice is only right if `graph` has all modules that could provide it."""
     before = graph.everything(graph.through(old))
     # every file has `Init` without an import
     needs = {n for n in uses.needs if n[0] in graph.index and not builtin(n[0])}
@@ -223,7 +226,13 @@ def wanted(graph: Graph, module: str, uses: Uses, old: list[Import], providers: 
             who = [m for n in names for m in providers.get(n, ()) if m in graph.index]
             if who and module not in who and not any(builtin(m) or seen >> graph.index[m] & 1 for m in who):
                 size = lambda m: (graph.everything(graph.reach[graph.index[m]]).bit_count(), m)  # noqa: E731
-                needs.add((min(who, key=lambda m: (bool(RULE_MODULE.match(m)), *size(m))), PRIVATE))
+                # a module that imports this one can't be imported by it
+                if not (free := [m for m in who if may_import(graph, module, m)]):
+                    continue
+                best = min(free, key=lambda m: (bool(RULE_MODULE.match(m)), *size(m)))
+                needs.add((best, PRIVATE))
+                if chosen is not None:
+                    chosen.add(best)
                 found = graph.cover(needs, have)
         return found
 

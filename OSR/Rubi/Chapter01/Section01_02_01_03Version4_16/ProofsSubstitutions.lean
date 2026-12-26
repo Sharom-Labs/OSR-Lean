@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_01_03Version4_16.StatedVersion4_16Rules001To082
+public import OSR.Rubi.Chapter01.Section01_02_01_03Version4_16.StatedVersion4_16Rules055To082WithPowersOfLinear
 public import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.DerivedSubstitution
 import OSR.Toolkit.SubstitutionDomain

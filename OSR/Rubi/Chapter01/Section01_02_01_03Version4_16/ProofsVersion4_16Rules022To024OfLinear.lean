@@ -1,7 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_01_03Version4_16.Lemmas.Provenance
-public import OSR.Rubi.Chapter01.Section01_02_01_03Version4_16.StatedVersion4_16Rules001To082
+public import OSR.Rubi.Chapter01.Section01_02_01_03Version4_16.StatedVersion4_16Rules001To026WithPowersOfLinear
 public import OSR.Toolkit.LinearCombinationNear
 import OSR.FractionalPower.QuadraticToolkit
 import OSR.Toolkit.IntegerLiterals -- shake: keep (Lean needs it here; no declaration says why)

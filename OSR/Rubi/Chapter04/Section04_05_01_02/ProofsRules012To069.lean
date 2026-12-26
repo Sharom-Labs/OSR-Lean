@@ -1,6 +1,9 @@
 module
 
 public import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules039To048WithPowersOfCscAndLinearInCsc
+public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules001To016WithPowersOfCscAndLinearInCsc
+public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules051To066WithPowersOfCscAndLinearInCsc
+public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules067To085WithPowersOfCsc
 public import OSR.Toolkit.MonomialPower
 public import OSR.Toolkit.TrigonometricRadicands
 import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRule054CscCubedTimesPowerOfLinearInCscReduction -- shake: keep (proof discovery)

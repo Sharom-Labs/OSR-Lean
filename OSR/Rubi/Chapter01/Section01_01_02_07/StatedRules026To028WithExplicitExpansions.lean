@@ -1,10 +1,9 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Heads.Binomial
 public import OSR.Heads.Polynomial
 public import OSR.Heads.Sum
-public import OSR.Rubi.Chapter01.Section01_01_02_07.StatedRules001To067
+public import OSR.Rubi.Chapter01.Section01_01_02_07.StatedRules017To037WithPowersOfLinearAndQuadraticBinomial
 
 @[expose] public section
 
