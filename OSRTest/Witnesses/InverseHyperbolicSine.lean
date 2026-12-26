@@ -1,8 +1,10 @@
 module
 
 public import OSR.Rubi.Chapter07.Section07_01_02.ProofsRules002To007OfXPowerAndPowerOfLinearInArcsinhByReduction
-public import OSR.Rubi.Chapter07.Section07_01_04.ProofsRules001To026OfPowerOfLinearInArcsinhAndXPowerByReduction
-public import OSRTest.Witnesses.Applies
+public import OSR.Rubi.Chapter07.Section07_01_04.ProofsRule020XPowerTimesPowerOfLinearInArcsinhOverSqrtQuadraticBinomialReduction
+public import OSR.Rubi.Chapter07.Section07_01_04.ProofsRules024To025OfXPowerAndQuadraticBinomialPowerAndPowerOfLinearInArcsinh
+public import OSR.Toolkit.InverseHyperbolicSamples
+public import OSR.Toolkit.RuleApplicability
 public import OSRTest.Witnesses.SampleValues
 import Mathlib.Tactic.NormNum.RealSqrt
 import OSR.Rubi.Chapter07.Section07_01_04.RuleLemmas

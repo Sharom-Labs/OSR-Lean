@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter05.Section05_01_01.ProofsRules001To006ByReduction
+public import OSR.Rubi.Chapter05.Section05_01_01.ProofsRule005PowerOfLinearInArcsinSubstitution
+public import OSR.Rubi.Chapter05.Section05_01_01.ProofsRule006PowerOfLinearInArccosSubstitution
 public import OSR.Rubi.Chapter05.Section05_01_02.ProofsRule013XPowerTimesPowerOfLinearInArcsinSubstitution
 public import OSR.Rubi.Chapter05.Section05_01_02.ProofsRules014To016OfXPower
 public import OSR.Rubi.Chapter05.Section05_01_03.ProofsRules005To029
