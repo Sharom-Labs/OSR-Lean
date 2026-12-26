@@ -1,7 +1,8 @@
 module
 
-import OSR.Rubi.Chapter05.Section05_03_02.ProofsRules021To022OfXPowerByRewriting
-public import OSR.Toolkit.LocallyConstantBases
+public import OSR.Rubi.Chapter05.Section05_03_02.ProofsRules021To022OfXPowerByRewriting
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.LocallyConstantBases
 
 /-! # Factoring out the monomial scale on the slit plane -/
 
@@ -61,7 +62,7 @@ theorem rubi05_03_02Rule021XPowerTimesPowerOfLinearInArctanOfXPowerRewritingCorr
     ring
   have y0 := L.alg.ne_zero _ _ d2
   refine ⟨by tauto, by tauto, ?_, ?_⟩
-  · field_simp
+  · field_simp <;> ring
   · rw [sh _ U0, sh _ t0, show P.pow d (I.ext.fn "k" [m]) = d ^ j by rw [hj, L.pow.pow_int], mul_zpow]
     generalize m + -1 * I.ext.fn "k" [m] = q at *
     field_simp
@@ -120,7 +121,7 @@ theorem rubi05_03_02Rule022XPowerTimesPowerOfLinearInArccotOfXPowerRewritingCorr
     ring
   have y0 := L.alg.ne_zero _ _ d2
   refine ⟨by tauto, by tauto, ?_, ?_⟩
-  · field_simp
+  · field_simp <;> ring
   · rw [sh _ U0, sh _ t0, show P.pow d (I.ext.fn "k" [m]) = d ^ j by rw [hj, L.pow.pow_int], mul_zpow]
     generalize m + -1 * I.ext.fn "k" [m] = q at *
     field_simp
