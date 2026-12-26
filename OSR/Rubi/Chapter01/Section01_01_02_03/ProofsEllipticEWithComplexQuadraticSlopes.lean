@@ -1,14 +1,10 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_01_02_03.StatedRules008To052
-public import OSR.Toolkit.SlitRoots
 public import OSR.Toolkit.LinearCombination
-import Mathlib.Analysis.SpecialFunctions.Sqrt
+public import OSR.Toolkit.SlitRoots
+import OSR.FractionalPower.InverseFunctions
 import OSR.FractionalPower.WithExt
-import OSR.Toolkit.BranchCutConstants
-import OSR.Toolkit.EllipticPiComplex
-import OSR.Toolkit.EllipticReal
-import OSR.Toolkit.SquareRootCalc
 
 @[expose] public section
 noncomputable section

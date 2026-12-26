@@ -1,15 +1,14 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules064To065AndVersion4_16Rules056To057
-public import OSR.Toolkit.LinearCombination
 public import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsRules064To065AndVersion4_16Rules056To057OfThreeLinearPowersInClosedFormPart2
+public import OSR.Toolkit.LinearCombination
 import OSR.FractionalPower.WithExt
+import OSR.Toolkit.BranchCuts
 import OSR.Toolkit.EllipticRoot
 import OSR.Toolkit.Hypergeometric2F1Calc
-import OSR.Toolkit.Hypergeometric2F1Real
 import OSR.Toolkit.Hypergeometric2F1Complex
+import OSR.Toolkit.Hypergeometric2F1Real
 import OSR.Toolkit.ThreeAffineHypergeometric
-import OSR.Toolkit.BranchCuts
 
 @[expose] public section
 noncomputable section

@@ -1,9 +1,10 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules076To081OfSqrtOfLinearInSinAndSqrtSinInClosedForm
+public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules073To081
 public import OSR.Toolkit.LinearCombination
-import OSR.Toolkit.ReductionDerivative
+import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules076To081OfSqrtOfLinearInSinAndSqrtSinInClosedForm
 import OSR.Toolkit.EllipticRoot
+import OSR.Toolkit.ReductionDerivative
 
 @[expose] public section
 noncomputable section
