@@ -3,17 +3,6 @@ module
 public import OSR.Rubi.Chapter07.Section07_03_04.ProofsRule013QuadraticBinomialPowerTimesLinearInArctanhReduction
 public import OSR.Rubi.Chapter07.Section07_03_04.ProofsRule015QuadraticBinomialPowerTimesPowerOfLinearInArctanhReduction
 public import OSR.Rubi.Chapter07.Section07_03_04.ProofsRule030PowerOfLinearInArccothOverQuadraticBinomialSquaredReduction
-import Mathlib.Tactic.Linter.Style
-import OSR.FractionalPower.Functions
-import OSR.FractionalPower.InverseFunctions
-import OSR.IntegrationFindings
-import OSR.Rubi.Chapter07.Section07_03.Lemmas
-import OSR.Rubi.Chapter07.Section07_03_04.StatedRules001To161
-import OSR.Toolkit.IntegerLiterals
-import OSR.Toolkit.IntegerPowers
-import OSR.Toolkit.InverseHyperbolic
-import OSR.Toolkit.InverseHyperbolicTangent
-import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
 noncomputable section

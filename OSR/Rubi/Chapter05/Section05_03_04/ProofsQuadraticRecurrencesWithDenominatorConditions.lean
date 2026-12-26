@@ -1,15 +1,6 @@
 module
 
 public import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules005To025
-import Mathlib.Data.String.Basic
-import Mathlib.Tactic.Linter.Style
-import OSR.FractionalPower.Functions
-import OSR.FractionalPower.InverseFunctions
-import OSR.IntegrationFindings
-import OSR.Rubi.Chapter05.Section05_03_04.StatedRules001To161
-import OSR.Toolkit.General
-import OSR.Toolkit.IntegerLiterals
-import OSR.Toolkit.Syntax
 
 @[expose] public section
 noncomputable section
