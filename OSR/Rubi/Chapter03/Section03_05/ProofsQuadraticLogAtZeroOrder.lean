@@ -1,7 +1,6 @@
 module
 
 public import OSR.Rubi.Chapter03.Section03_05.StatedRules004To044AndUnreleasedRules041To043
-import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section

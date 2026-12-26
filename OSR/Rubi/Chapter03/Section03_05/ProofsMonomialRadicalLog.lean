@@ -2,7 +2,6 @@ module
 
 public import OSR.Rubi.Chapter03.Section03_05.StatedRules020To040AndUnreleasedRules041To043
 import OSR.Toolkit.ExpandedFactors
-import OSR.FractionalPower.WithExt
 import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section

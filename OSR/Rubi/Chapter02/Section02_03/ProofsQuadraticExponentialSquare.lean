@@ -1,7 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter02.Section02_03.StatedRules036To051OfExpOfLinearInLinearOrQuadratic
 public import OSR.FractionalPower.Semantics
+public import OSR.Rubi.Chapter02.Section02_03.StatedRules036To051OfExpOfLinearInLinearOrQuadratic
 import OSR.Toolkit.LinearCombinationFunctions
 import OSR.Toolkit.SubstitutionDomain
 
