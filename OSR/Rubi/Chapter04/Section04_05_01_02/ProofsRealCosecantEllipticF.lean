@@ -2,6 +2,7 @@ module
 public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRule047
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.Elliptic
+import OSR.Toolkit.EllipticReal
 import OSR.Toolkit.RealCosecantEllipticCharts
 
 noncomputable section

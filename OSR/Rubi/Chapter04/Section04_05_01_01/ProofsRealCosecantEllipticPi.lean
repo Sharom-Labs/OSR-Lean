@@ -1,10 +1,11 @@
 module
 
 public import OSR.Rubi.Chapter04.Section04_05_01_01.StatedRules015To019
+public import OSR.Toolkit.RealCosecantEllipticCharts
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.Elliptic
 import OSR.Toolkit.EllipticPi
-public import OSR.Toolkit.RealCosecantEllipticCharts
+import OSR.Toolkit.EllipticReal
 
 @[expose] public section
 noncomputable section
