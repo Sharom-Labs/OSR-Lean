@@ -1,13 +1,9 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_04_03.StatedLocallyConstantFactor
-public import OSR.Toolkit.LocallyConstantBases
-public import OSR.Toolkit.PowerIdentities
-import Mathlib.Data.String.Basic
-import OSR.Toolkit.LocallyConstantQuotients
-import OSR.Toolkit.LocallyConstantRatios
 import OSR.Toolkit.LinearCombinationRoots
-import OSR.Toolkit.ReciprocalOfLinear
+import OSR.Toolkit.LocallyConstantBases
+import OSR.Toolkit.LocallyConstantRatios
 import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
