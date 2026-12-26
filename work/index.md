@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `9ed65e09`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `83edb209`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -26,8 +26,6 @@ Generated from the status at `9ed65e09`. One row per unit of work (a `Proofs<k>`
 | [Chapter01.Section01_01_02_08.ProofsRules001To024OfXPowerAndQuadraticBinomialPowerByReduction](units/Chapter01.Section01_01_02_08.ProofsRules001To024OfXPowerAndQuadraticBinomialPowerByReduction.md) | 1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p | 1 | 0 / 1 / 0 | open |
 | [Chapter01.Section01_01_02_08.ProofsRules079To103OfLinearPower](units/Chapter01.Section01_01_02_08.ProofsRules079To103OfLinearPower.md) | 1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p | 1 | 0 / 0 / 1 | open |
 | [Chapter01.Section01_01_02_09.ProofsRule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedForm](units/Chapter01.Section01_01_02_09.ProofsRule094SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticBinomialClosedForm.md) | 1.1.2.9 (c+d x)^m (e+f x)^n (a+b x^2)^p | 1 | 0 / 0 / 1 | open |
-| [Chapter01.Section01_01_02_11.ProofsRule003XPowerTimesPolynomialTimesQuadraticBinomialPowerUnevaluated](units/Chapter01.Section01_01_02_11.ProofsRule003XPowerTimesPolynomialTimesQuadraticBinomialPowerUnevaluated.md) | 1.1.2.11 P(x) (c x)^m (a+b x^2)^p | 1 | 0 / 1 / 0 | open |
-| [Chapter01.Section01_01_02_12.ProofsRules001To008OfPolynomialAndLinearPowerByRewriting](units/Chapter01.Section01_01_02_12.ProofsRules001To008OfPolynomialAndLinearPowerByRewriting.md) | 1.1.2.12 P(x) (c+d x)^n (a+b x^2)^p | 1 | 0 / 1 / 0 | open |
 | [Chapter01.Section01_01_03_01.ProofsRule014OneOverBinomialExpansion](units/Chapter01.Section01_01_03_01.ProofsRule014OneOverBinomialExpansion.md) | 1.1.3.1 (a+b x^n)^p | 1 | 0 / 0 / 1 | open |
 | [Chapter01.Section01_01_03_01.ProofsRules001To029](units/Chapter01.Section01_01_03_01.ProofsRules001To029.md) | 1.1.3.1 (a+b x^n)^p | 1 | 1 / 0 / 0 | open |
 | [Chapter01.Section01_01_03_01.ProofsRules023To024AndVersion4_16Rule022OfSqrtQuarticBinomialInClosedForm](units/Chapter01.Section01_01_03_01.ProofsRules023To024AndVersion4_16Rule022OfSqrtQuarticBinomialInClosedForm.md) | 1.1.3.1 (a+b x^n)^p | 2 | 1 / 1 / 0 | open |
@@ -43,8 +41,6 @@ Generated from the status at `9ed65e09`. One row per unit of work (a `Proofs<k>`
 | [Chapter01.Section01_01_03_04.ProofsRules041To048ByExpansion](units/Chapter01.Section01_01_03_04.ProofsRules041To048ByExpansion.md) | 1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q | 5 | 0 / 1 / 4 | open |
 | [Chapter01.Section01_01_03_07.ProofsRule035QuadraticBinomialOverSqrtBinomialClosedForm](units/Chapter01.Section01_01_03_07.ProofsRule035QuadraticBinomialOverSqrtBinomialClosedForm.md) | 1.1.3.7 P(x) (a+b x^n)^p | 1 | 0 / 0 / 1 | open |
 | [Chapter01.Section01_01_03_07.ProofsRule053PolynomialPowerTimesPowerOfBinomialInLinearSubstitution](units/Chapter01.Section01_01_03_07.ProofsRule053PolynomialPowerTimesPowerOfBinomialInLinearSubstitution.md) | 1.1.3.7 P(x) (a+b x^n)^p | 1 | 0 / 0 / 1 | open |
-| [Chapter01.Section01_01_03_07.ProofsRules002To048OfPolynomialByRewriting](units/Chapter01.Section01_01_03_07.ProofsRules002To048OfPolynomialByRewriting.md) | 1.1.3.7 P(x) (a+b x^n)^p | 2 | 1 / 1 / 0 | open |
-| [Chapter01.Section01_01_03_08.ProofsRules005To030AndVersion4_16Rule008OfPolynomialAndXPower](units/Chapter01.Section01_01_03_08.ProofsRules005To030AndVersion4_16Rule008OfPolynomialAndXPower.md) | 1.1.3.8 P(x) (c x)^m (a+b x^n)^p | 2 | 1 / 1 / 0 | open |
 | [Chapter01.Section01_01_04_01.ProofsRules002To015OfPowerOfXPowerSumByReduction](units/Chapter01.Section01_01_04_01.ProofsRules002To015OfPowerOfXPowerSumByReduction.md) | 1.1.4.1 (a x^j+b x^n)^p | 1 | 0 / 0 / 1 | open |
 | [Chapter01.Section01_01_04_03.ProofsRules001To007OfXPowerAndPowerOfXPowerSumByReduction](units/Chapter01.Section01_01_04_03.ProofsRules001To007OfXPowerAndPowerOfXPowerSumByReduction.md) | 1.1.4.3 (e x)^m (a x^j+b x^k)^p (c+d x^n)^q | 1 | 1 / 0 / 0 | open |
 | [Chapter01.Section01_02_01_01.ProofsRule024AndUnreleasedRule019OfQuadraticPowerInClosedForm](units/Chapter01.Section01_02_01_01.ProofsRule024AndUnreleasedRule019OfQuadraticPowerInClosedForm.md) | 1.2.1.1 (a+b x+c x^2)^p | 2 | 0 / 2 / 0 | open |
@@ -61,7 +57,6 @@ Generated from the status at `9ed65e09`. One row per unit of work (a `Proofs<k>`
 | [Chapter01.Section01_02_01_04Version4_16.ProofsVersion4_16Rules051To066](units/Chapter01.Section01_02_01_04Version4_16.ProofsVersion4_16Rules051To066.md) | 1.2.1.4 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p | 2 | 2 / 0 / 0 | open |
 | [Chapter01.Section01_02_01_05.ProofsRules001To033](units/Chapter01.Section01_02_01_05.ProofsRules001To033.md) | 1.2.1.5 (g+h x)^m (a+b x+c x^2)^p (d+e x+f x^2)^q | 1 | 0 / 0 / 1 | open |
 | [Chapter01.Section01_02_01_05.ProofsRules034To058OfLinearByExpansion](units/Chapter01.Section01_02_01_05.ProofsRules034To058OfLinearByExpansion.md) | 1.2.1.5 (g+h x)^m (a+b x+c x^2)^p (d+e x+f x^2)^q | 4 | 0 / 1 / 3 | open |
-| [Chapter01.Section01_02_01_07.ProofsRules001To017OfPolynomialAndQuadraticPowerByRewriting](units/Chapter01.Section01_02_01_07.ProofsRules001To017OfPolynomialAndQuadraticPowerByRewriting.md) | 1.2.1.7 P(x) (d+e x)^m (a+b x+c x^2)^p | 1 | 0 / 0 / 1 | open |
 | [Chapter01.Section01_02_01_09.ProofsRules001To017OfPolynomialByRewriting](units/Chapter01.Section01_02_01_09.ProofsRules001To017OfPolynomialByRewriting.md) | 1.2.1.9 P(x) (a+b x+c x^2)^p (d+e x+f x^2)^q | 2 | 2 / 0 / 0 | open |
 | [Chapter01.Section01_02_02_01.ProofsRules002To028ByRewriting](units/Chapter01.Section01_02_02_01.ProofsRules002To028ByRewriting.md) | 1.2.2.1 (a+b x^2+c x^4)^p | 2 | 2 / 0 / 0 | open |
 | [Chapter01.Section01_02_02_01.ProofsRules014To041OfSqrtQuarticTrinomialInClosedForm](units/Chapter01.Section01_02_02_01.ProofsRules014To041OfSqrtQuarticTrinomialInClosedForm.md) | 1.2.2.1 (a+b x^2+c x^4)^p | 8 | 0 / 0 / 8 | open |
@@ -71,8 +66,6 @@ Generated from the status at `9ed65e09`. One row per unit of work (a `Proofs<k>`
 | [Chapter01.Section01_02_02_03.ProofsRules034To106OfSqrtQuarticTrinomialAndQuadraticBinomialInClosedForm](units/Chapter01.Section01_02_02_03.ProofsRules034To106OfSqrtQuarticTrinomialAndQuadraticBinomialInClosedForm.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 7 | 0 / 0 / 7 | open |
 | [Chapter01.Section01_02_02_03.ProofsRules045To106OfSqrtQuarticTrinomialInClosedForm](units/Chapter01.Section01_02_02_03.ProofsRules045To106OfSqrtQuarticTrinomialInClosedForm.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
 | [Chapter01.Section01_02_02_04.ProofsRules028To052OfXPower](units/Chapter01.Section01_02_02_04.ProofsRules028To052OfXPower.md) | 1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
-| [Chapter01.Section01_02_02_05.ProofsRules003To006AndUnreleasedRule010OfQuarticTrinomialPowerAndPolynomialByExpansion](units/Chapter01.Section01_02_02_05.ProofsRules003To006AndUnreleasedRule010OfQuarticTrinomialPowerAndPolynomialByExpansion.md) | 1.2.2.5 P(x) (a+b x^2+c x^4)^p | 2 | 0 / 1 / 1 | open |
-| [Chapter01.Section01_02_02_06.ProofsRules001To003AndUnreleasedRule009AndVersion4_16Rule003OfXPowerAndQuarticTrinomialPower](units/Chapter01.Section01_02_02_06.ProofsRules001To003AndUnreleasedRule009AndVersion4_16Rule003OfXPowerAndQuarticTrinomialPower.md) | 1.2.2.6 P(x) (d x)^m (a+b x^2+c x^4)^p | 1 | 0 / 1 / 0 | open |
 | [Chapter01.Section01_02_02_07.ProofsRules013To016OfQuadraticBinomialInClosedForm](units/Chapter01.Section01_02_02_07.ProofsRules013To016OfQuadraticBinomialInClosedForm.md) | 1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
 | [Chapter01.Section01_02_02_07.ProofsVersion4_16Rules010To016](units/Chapter01.Section01_02_02_07.ProofsVersion4_16Rules010To016.md) | 1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p | 1 | 1 / 0 / 0 | open |
 | [Chapter01.Section01_02_03_03.ProofsRules001To025OfBinomial](units/Chapter01.Section01_02_03_03.ProofsRules001To025OfBinomial.md) | 1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p | 1 | 0 / 0 / 1 | open |
@@ -85,12 +78,12 @@ Generated from the status at `9ed65e09`. One row per unit of work (a `Proofs<k>`
 | [Chapter01.Section01_03_03.Proofs](units/Chapter01.Section01_03_03.Proofs.md) | 1.3.3 P(x)^p | 2 | 0 / 1 / 1 | open |
 | [Chapter01.Section01_03_03.ProofsRules006To015](units/Chapter01.Section01_03_03.ProofsRules006To015.md) | 1.3.3 P(x)^p | 1 | 0 / 0 / 1 | open |
 | [Chapter01.Section01_03_04.ProofsRules012To016OfQuarticBinomialAndPolynomialInClosedForm](units/Chapter01.Section01_03_04.ProofsRules012To016OfQuarticBinomialAndPolynomialInClosedForm.md) | 1.3.4 P(x) Q(x)^p | 3 | 0 / 0 / 3 | open |
-| [Chapter01.Section01_04_01.ProofsRules006To079](units/Chapter01.Section01_04_01.ProofsRules006To079.md) | 1.4.1 Algebraic function simplification | 3 | 1 / 1 / 1 | open |
+| [Chapter01.Section01_04_01.ProofsRules006To079](units/Chapter01.Section01_04_01.ProofsRules006To079.md) | 1.4.1 Algebraic function simplification | 2 | 0 / 1 / 1 | open |
 | [Chapter01.Section01_04_01.ProofsRules023To061BySubstitution](units/Chapter01.Section01_04_01.ProofsRules023To061BySubstitution.md) | 1.4.1 Algebraic function simplification | 1 | 1 / 0 / 0 | open |
 | [Chapter01.Section01_04_03.ProofsRules001To027ByExpansion](units/Chapter01.Section01_04_03.ProofsRules001To027ByExpansion.md) | 1.4.3 Miscellaneous algebraic functions | 1 | 0 / 0 / 1 | open |
 | [Chapter01.Section01_04_03.ProofsRules029To053ByExpansion](units/Chapter01.Section01_04_03.ProofsRules029To053ByExpansion.md) | 1.4.3 Miscellaneous algebraic functions | 7 | 1 / 2 / 4 | open |
 | [Chapter01.Section01_04_03.ProofsRules054To063OfSumOfXPowerAndSqrtBinomial](units/Chapter01.Section01_04_03.ProofsRules054To063OfSumOfXPowerAndSqrtBinomial.md) | 1.4.3 Miscellaneous algebraic functions | 1 | 0 / 0 / 1 | open |
-| [Chapter01.Section01_04_03.ProofsRules056To059OfPolynomialAndCubicBinomialPowerByRewriting](units/Chapter01.Section01_04_03.ProofsRules056To059OfPolynomialAndCubicBinomialPowerByRewriting.md) | 1.4.3 Miscellaneous algebraic functions | 3 | 2 / 0 / 1 | open |
+| [Chapter01.Section01_04_03.ProofsRules056To059OfPolynomialAndCubicBinomialPowerByRewriting](units/Chapter01.Section01_04_03.ProofsRules056To059OfPolynomialAndCubicBinomialPowerByRewriting.md) | 1.4.3 Miscellaneous algebraic functions | 1 | 0 / 0 / 1 | open |
 | [Chapter04.Section04_01_00_01.ProofsRules002To028OfSinPowerByReduction](units/Chapter04.Section04_01_00_01.ProofsRules002To028OfSinPowerByReduction.md) | 4.1.0.1 (a sin)^m (b trg)^n | 1 | 1 / 0 / 0 | open |
 | [Chapter04.Section04_01_00_01.ProofsRules014To015OfCosPowerAndSinPowerBySubstitution](units/Chapter04.Section04_01_00_01.ProofsRules014To015OfCosPowerAndSinPowerBySubstitution.md) | 4.1.0.1 (a sin)^m (b trg)^n | 2 | 0 / 0 / 2 | open |
 | [Chapter04.Section04_01_00_01.ProofsRules018To019OfSinPowerAndCosPowerInClosedForm](units/Chapter04.Section04_01_00_01.ProofsRules018To019OfSinPowerAndCosPowerInClosedForm.md) | 4.1.0.1 (a sin)^m (b trg)^n | 2 | 0 / 0 / 2 | open |

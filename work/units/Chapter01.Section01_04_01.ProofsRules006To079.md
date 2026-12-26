@@ -3,21 +3,7 @@
 File: `OSR/Rubi/Chapter01/Section01_04_01/ProofsRules006To079.lean`. Claimed by: nobody (open).
 Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn).
 
-3 open rules, easiest first.
-### 1.4.1 #24 `rubi01_04_01Rule024PolynomialOverPolynomialClosedForm` (easy)
-
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi01_04_01Rule024PolynomialOverPolynomialClosedForm_holds_real_integer_exponents`, `rubi01_04_01Rule024PolynomialOverPolynomialClosedForm_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
-- Exponents: no symbolic exponent: a proof for integer exponents, with the rule's heads is complete.
-- Closest proved rule: 1.4.1 #28, `OSR.Rubi.rubi01_04_01Rule028PolynomialTimesPowerOfBinomialInPolynomialSubstitution_holds_real` in `OSR.Rubi.Chapter01.Section01_04_01.ProofsPolynomialSubstitution` (similarity 0.72).
-- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.
-
-```
-pattern:    Int[Multiply[Pp_, Power[Qq_, -1]], x_symbol]
-conditions: {PolyQ[Pp, x], PolyQ[Qq, x]}
-result:     With[{Set[p, Expon[Pp, x]], Set[q, Expon[Qq, x]]}, Condition[Multiply[Coeff[Pp, x, p], Log[RemoveContent[Qq, x]], Power[Multiply[q, Coeff[Qq, x, q]], -1]], And[EqQ[p, Add[q, Multiply[-1, 1]]], EqQ[Pp, Simplify[Multiply[Coeff[Pp, x, p], Power[Multiply[q, Coeff[Qq, x, q]], -1], D[Qq, x]]]]]]]
-```
-
+2 open rules, easiest first.
 ### 1.4.1 #25 `rubi01_04_01Rule025PolynomialTimesPolynomialPowerClosedForm` (medium)
 
 - Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
