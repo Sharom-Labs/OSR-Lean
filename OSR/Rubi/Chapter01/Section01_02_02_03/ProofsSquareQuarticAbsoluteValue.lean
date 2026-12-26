@@ -72,7 +72,7 @@ private def squareQuarticSample : String → ℝ
 
 /-- The rule has a nonzero instance at `x = 0`. At `x = 1`, where the quartic vanishes,
 its residual integrand is defined as well. -/
-private theorem squareQuartic_absoluteValueForm_applies_real :
+private theorem square_quartic_absolute_value_form_applies_real :
     let r := rubi01_02_02_03Rule066SqrtQuarticTrinomialOverQuadraticBinomialExpansionAbsoluteValueForm
     let env := squareQuarticSample
     let I := FieldInterpretation.real
@@ -88,7 +88,7 @@ private theorem squareQuartic_absoluteValueForm_applies_real :
 
 /-- Merely deleting the discriminant condition would leave a residual reciprocal
 square root undefined at `x = 1`, where the original integrand is zero. -/
-private theorem squareQuartic_original_residual_undefined_at_double_root :
+private theorem square_quartic_original_residual_undefined_at_double_root :
     let r := rubi01_02_02_03Rule066SqrtQuarticTrinomialOverQuadraticBinomialExpansion
     let env := Function.update squareQuarticSample "x" 1
     DefinedWithPowers FieldInterpretation.real PowerExtension.real env r.body ∧

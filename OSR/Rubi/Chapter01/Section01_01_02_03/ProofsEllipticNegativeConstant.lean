@@ -112,7 +112,7 @@ private theorem radicand_pos_of_negative_constant (E : HeadInterpretation ℝ) {
       norm_num at hzero
       exact (mul_ne_zero hb.ne' (mul_ne_zero two_ne_zero ht)) (by simpa [mul_assoc] using hzero)))
 
-private theorem ellipticCoefficientFacts {a b c d : ℝ} (hc : 0 < c) (hdc : d * c⁻¹ < 0)
+private theorem elliptic_coefficient_facts {a b c d : ℝ} (hc : 0 < c) (hdc : d * c⁻¹ < 0)
     (ha : 0 < a + -(b * c * d⁻¹)) :
     d < 0 ∧ 0 < -d * c⁻¹ ∧ 0 < a - b * c / d ∧ b * c + -(a * d) ≠ 0 := by
   have hd : d < 0 := neg_of_mul_neg_left hdc (inv_nonneg.2 hc.le)
@@ -172,7 +172,7 @@ theorem rubi01_01_02_03Rule046OneOverTwoSqrtsOfQuadraticBinomialClosedFormSigned
   obtain ⟨⟨-, hdc⟩, hc, ⟨-, hA⟩, ha⟩ := hc
   have hA : 0 < a + -(b * c * d⁻¹) := by simpa only [neg_mul] using hA
   have hA' : 0 < a - b * c / d := by simpa only [sub_eq_add_neg, div_eq_mul_inv] using hA
-  obtain ⟨hd, hq, -, hm⟩ := ellipticCoefficientFacts hc hdc hA
+  obtain ⟨hd, hq, -, hm⟩ := elliptic_coefficient_facts hc hdc hA
   have hden := mul_ne_zero (Real.sqrt_pos.2 hc).ne' (Real.sqrt_pos.2 hq).ne'
   have hA0 := (Real.sqrt_pos.2 hA).ne'
   have han : a ≤ 0 := ha.elim le_of_lt (fun h => h ▸ le_rfl)
@@ -230,7 +230,7 @@ theorem rubi01_01_02_03Rule052SqrtQuadraticBinomialOverSqrtQuadraticBinomialClos
   obtain ⟨⟨-, hdc⟩, hc, ⟨-, hA⟩, ha⟩ := hc
   have hA : 0 < a + -(b * c * d⁻¹) := by simpa only [neg_mul] using hA
   have hA' : 0 < a - b * c / d := by simpa only [sub_eq_add_neg, div_eq_mul_inv] using hA
-  obtain ⟨hd, hq, -, hm⟩ := ellipticCoefficientFacts hc hdc hA
+  obtain ⟨hd, hq, -, hm⟩ := elliptic_coefficient_facts hc hdc hA
   have hden := mul_ne_zero (Real.sqrt_pos.2 hc).ne' (Real.sqrt_pos.2 hq).ne'
   have hA0 := (Real.sqrt_pos.2 hA).ne'
   have han : a ≤ 0 := ha.le
@@ -273,7 +273,7 @@ private noncomputable def signedAmplitudeSample : String → ℝ
 
 /-- The printed negative-argument amplitude crosses `π/2` at the sample, where
 `m = 4/3`. Neither printed real elliptic head is defined along that path. -/
-private theorem printedAmplitude_sample_not_defined :
+private theorem printed_amplitude_sample_not_defined :
     ¬Heads.RealEllipticEDomain (Real.arccos (-(3 / 4))) (4 / 3) := by
   rintro (h | h)
   · norm_num at h
@@ -284,7 +284,7 @@ private theorem printedAmplitude_sample_not_defined :
 
 /-- The new variants admit `a=-1, b=1, c=4, d=-1, x=-3/2`, where both roots
 are positive and both integrands are nonzero. -/
-private theorem signedAmplitude_forms_apply_real (reciprocal : Bool) :
+private theorem signed_amplitude_forms_apply_real (reciprocal : Bool) :
     let r := if reciprocal then rubi01_01_02_03Rule046OneOverTwoSqrtsOfQuadraticBinomialClosedFormSignedAmplitude
       else rubi01_01_02_03Rule052SqrtQuadraticBinomialOverSqrtQuadraticBinomialClosedFormSignedAmplitude
     let env := signedAmplitudeSample

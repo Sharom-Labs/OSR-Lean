@@ -39,7 +39,7 @@ def rubi01_01_03_01Rule039BinomialPowerSubstitutionAbsoluteValueForm : CalculusR
       (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) x))) (.int (-1)))]
     description := "Rubi 4.17.3.0 1.1.3.1 #39, absolute value in the substituted power" }
 
-private theorem binomial_absoluteWeight_deriv {a b n p v : ℝ} (hv : v ≠ 0)
+private theorem binomial_absolute_weight_deriv {a b n p v : ℝ} (hv : v ≠ 0)
     (hY : v ^ n * (a + b * v ^ n)⁻¹ ≠ 0) (hQ : a + b * v ^ n ≠ 0) (hp : 1 + n * p = 0) :
     HasDerivAt (fun x : ℝ => x * (a + b * x ^ n) ^ p * |x ^ n * (a + b * x ^ n)⁻¹| ^ p * n⁻¹) 0 v := by
   have hD := hasStrictDerivAt_rpow_div_binomial (a := a) (b := b) (n := n) hv hQ
@@ -84,7 +84,7 @@ theorem rubi01_01_03_01Rule039BinomialPowerSubstitutionAbsoluteValueForm_holds_r
     have hYp := (Real.rpow_pos_of_pos hpos (env "p")).ne'
     have hB : 1 + -1 * env "b" * (v ^ env "n" * (env "a" + env "b" * v ^ env "n")⁻¹) =
         env "a" * (env "a" + env "b" * v ^ env "n")⁻¹ := by field_simp; ring
-    refine ⟨binomial_absoluteWeight_deriv hv hY hQ hnp, ⟨hV, hV, hQ⟩, fun E hE hx => ?_,
+    refine ⟨binomial_absolute_weight_deriv hv hY hQ hnp, ⟨hV, hV, hQ⟩, fun E hE hx => ?_,
       ⟨.inl hpos, mul_ne_zero (mul_ne_zero hYp hY) (hB.symm ▸ mul_ne_zero ha (inv_ne_zero hQ))⟩,
       _, hasStrictDerivAt_rpow_div_binomial hv hQ,
       mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero hn hX) (inv_ne_zero hv)) ha)
@@ -108,7 +108,7 @@ private noncomputable def reciprocalBinomialSample : String → ℝ
 
 /-- At `x = -1`, the body is `1` and the signed substitution is `-1`. The absolute
 value makes the residual integrand defined even though `p = 1/3`. -/
-private theorem reciprocalBinomial_absoluteValueForm_applies_real :
+private theorem reciprocal_binomial_absolute_value_form_applies_real :
     let r := rubi01_01_03_01Rule039BinomialPowerSubstitutionAbsoluteValueForm
     let env := reciprocalBinomialSample
     let I := FieldInterpretation.real
