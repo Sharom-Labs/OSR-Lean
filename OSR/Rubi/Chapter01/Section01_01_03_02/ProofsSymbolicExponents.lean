@@ -1,8 +1,8 @@
 module
 
+public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules002To112AndUnreleasedRules107To108
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules010To105AndVersion4_16Rules074To075
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules017To018
-public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules002To112AndUnreleasedRules107To108
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedSymbolicExponents
 public import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.AbsoluteFactors
@@ -214,5 +214,53 @@ theorem rubi01_01_03_02Rule017XPowerTimesBinomialPowerSubstitution_holds_real : 
 theorem rubi01_01_03_02Rule017XPowerTimesBinomialPowerSubstitution_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule017XPowerTimesBinomialPowerSubstitution.heads rubi01_01_03_02Rule017XPowerTimesBinomialPowerSubstitution .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule017XPowerTimesBinomialPowerSubstitution.heads, Heads.greatestCommonDivisor], fun E hE => rubi01_01_03_02Rule017XPowerTimesBinomialPowerSubstitution_holds_of_laws (InterpretationLaws.complexWithHeads E)
     (hE Heads.greatestCommonDivisor (by simp [rubi01_01_03_02Rule017XPowerTimesBinomialPowerSubstitution.heads]) _ rfl)⟩
+
+/-- Use the printed substitution when its new inner power has an integral exponent. -/
+def rubi01_01_03_02Rule018XPowerTimesTwoBinomialPowersSubstitutionIntegralQuotientExponent : CalculusRule := { rubi01_01_03_02Rule018XPowerTimesTwoBinomialPowersSubstitution with
+  id := "integration.rubi01_01_03_02Rule018XPowerTimesTwoBinomialPowersSubstitutionIntegralQuotientExponent"
+  conditions := rubi01_01_03_02Rule018XPowerTimesTwoBinomialPowersSubstitution.conditions ++ [.int (.app2 .mul (.var "n")
+    (.pow (.head ⟨"arith1", "gcd"⟩ (.args [(.app2 .add (.var "m") (.int 1)), (.app2 .mul (.int 2) (.var "n"))])) (.int (-1))))]
+  description := "Substitution with an integral quotient exponent for the new inner power" }
+
+/-- The substitution uses the original greatest-common-divisor head. -/
+noncomputable def rubi01_01_03_02Rule018XPowerTimesTwoBinomialPowersSubstitutionIntegralQuotientExponent.heads : List HeadSemantics := rubi01_01_03_02Rule018XPowerTimesTwoBinomialPowersSubstitution.heads
+
+theorem rubi01_01_03_02Rule018XPowerTimesTwoBinomialPowersSubstitutionIntegralQuotientExponent_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P)
+    (G : I.ext.GivesMeaning ⟨"arith1", "gcd"⟩ Heads.gcdMeaning) :
+    SubstitutionHoldsForAllExponents I P "x" rubi01_01_03_02Rule018XPowerTimesTwoBinomialPowersSubstitutionIntegralQuotientExponent.conditions rubi01_01_03_02Rule018XPowerTimesTwoBinomialPowersSubstitutionIntegralQuotientExponent.body rubi01_01_03_02Rule018XPowerTimesTwoBinomialPowersSubstitutionIntegralQuotientExponent.result rubi01_01_03_02Rule018XPowerTimesTwoBinomialPowersSubstitutionIntegralQuotientExponent.integrals rubi01_01_03_02Rule018XPowerTimesTwoBinomialPowersSubstitutionIntegralQuotientExponent.substs := by
+  refine L.substitution_holds_with_locally_constant_factor (fun _ => True) (by decide) (fun ρ h => ⟨(L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 h, trivial⟩) (fun ρ => (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).1)
+    fun env hc t hF => ?_
+  simp only [rubi01_01_03_02Rule018XPowerTimesTwoBinomialPowersSubstitutionIntegralQuotientExponent, rubi01_01_03_02Rule018XPowerTimesTwoBinomialPowersSubstitution, List.cons_append, List.nil_append] at hc hF ⊢
+  read_rule at hc hF ⊢
+  generalize env "m" = m, env "a1" = a1, env "b1" = b1, env "a2" = a2, env "b2" = b2, env "n" = n, env "p" = p at hc hF ⊢
+  obtain ⟨-, hn, -, hm, -, -, -, -, n0, -, -, -, hInt⟩ := hc
+  obtain ⟨k, i, _, k0, g1, g2, hi1, -⟩ :=
+    exists_gcd_factorization_of_integers G hm hn (.inr (mul_ne_zero (by norm_num) n0))
+  simp only [g2, L.pow.pow_neg_one] at hInt
+  obtain ⟨l, hl⟩ := hInt.2
+  have en : n = k * l := by field_simp at hl; linear_combination hl
+  simp only [g1, g2, L.pow.pow_int, L.pow.pow_neg_one]
+  refine ⟨(k : 𝕜)⁻¹, fun v => k * (v ^ k * v⁻¹), ?_⟩
+  filter_upwards [hF] with v hv
+  have v0 : v ≠ 0 := L.pow.ne_zero _ _ (show P.powDefined v m by simp only [hv])
+  have y0 := zpow_ne_zero k v0
+  obtain ⟨w1, w2⟩ := L.pow_eq_pow_zpow_mul_zpow_mul_inv k0 v0 hi1
+  obtain ⟨hnDef, hnVal⟩ := L.zpow_pow_div_eq_pow k0 v0 en
+  refine ⟨⟨by simp only [and_self, L.pow.int_defined _ _ v0], hasStrictDerivAt_zpow_of_ne_zero v0 k, mul_ne_zero k0 (mul_ne_zero y0 (inv_ne_zero v0))⟩, ?_, ?_, ?_⟩
+  · simp only [k0, one_mul, not_false_eq_true, and_self]
+  · simp only [hv, k0, w1, hnDef, hnVal, not_false_eq_true, or_true, and_self]
+  · rw [w2]
+    simp only [hnVal]
+    field_simp
+
+/-- Instance: `m = 1`, `n = 2`, `p = 1/2`, `a1 = a2 = b1 = 1`, `b2 = -1`, at `x = 1/2`. -/
+theorem rubi01_01_03_02Rule018XPowerTimesTwoBinomialPowersSubstitutionIntegralQuotientExponent_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule018XPowerTimesTwoBinomialPowersSubstitutionIntegralQuotientExponent.heads rubi01_01_03_02Rule018XPowerTimesTwoBinomialPowersSubstitutionIntegralQuotientExponent .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule018XPowerTimesTwoBinomialPowersSubstitutionIntegralQuotientExponent.heads, rubi01_01_03_02Rule018XPowerTimesTwoBinomialPowersSubstitution.heads, Heads.greatestCommonDivisor], fun E hE => rubi01_01_03_02Rule018XPowerTimesTwoBinomialPowersSubstitutionIntegralQuotientExponent_holds_of_laws (InterpretationLaws.realWithHeads E)
+    (hE Heads.greatestCommonDivisor (by simp [rubi01_01_03_02Rule018XPowerTimesTwoBinomialPowersSubstitutionIntegralQuotientExponent.heads, rubi01_01_03_02Rule018XPowerTimesTwoBinomialPowersSubstitution.heads]) _ rfl)⟩
+
+/-- Instance: `m = 1`, `n = 2`, `p = 1/2`, `a1 = a2 = b1 = 1`, `b2 = -1`, at `x = 1/2`. -/
+theorem rubi01_01_03_02Rule018XPowerTimesTwoBinomialPowersSubstitutionIntegralQuotientExponent_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule018XPowerTimesTwoBinomialPowersSubstitutionIntegralQuotientExponent.heads rubi01_01_03_02Rule018XPowerTimesTwoBinomialPowersSubstitutionIntegralQuotientExponent .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_02Rule018XPowerTimesTwoBinomialPowersSubstitutionIntegralQuotientExponent.heads, rubi01_01_03_02Rule018XPowerTimesTwoBinomialPowersSubstitution.heads, Heads.greatestCommonDivisor], fun E hE => rubi01_01_03_02Rule018XPowerTimesTwoBinomialPowersSubstitutionIntegralQuotientExponent_holds_of_laws (InterpretationLaws.complexWithHeads E)
+    (hE Heads.greatestCommonDivisor (by simp [rubi01_01_03_02Rule018XPowerTimesTwoBinomialPowersSubstitutionIntegralQuotientExponent.heads, rubi01_01_03_02Rule018XPowerTimesTwoBinomialPowersSubstitution.heads]) _ rfl)⟩
 
 end OSR.Rubi

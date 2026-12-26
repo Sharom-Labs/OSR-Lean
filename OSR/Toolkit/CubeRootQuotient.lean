@@ -1,0 +1,98 @@
+module
+
+public import OSR.HeadSemantics
+public import OSR.Toolkit.CubeRootConstants
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import OSR.Toolkit.CubeRootSubstitution
+
+@[expose] public section
+
+/-! # Differentiating antiderivatives with a cube root of a quotient -/
+
+namespace OSR.Toolkit
+
+open OSR OSR.Calculus OSR.FractionalPower Filter Topology
+
+/-- The derivative of `-√3 arctan(1/√3 + 2 y/√3) - 3/2 ln|y - 1|`, the antiderivative in the rules with a cube root of a quotient. -/
+theorem hasDerivAt_cube_root_quotient {y : ℝ} (h : y ≠ 1) :
+    HasDerivAt (fun y => -1 * √3 * Real.arctan (1 * (√3)⁻¹ + 2 * y * (√3)⁻¹) + -1 * (3 * 2⁻¹ * Real.log (y - 1)))
+      (-(3 * 2⁻¹) * (y ^ 2 + 2 * y) * (y ^ 3 - 1)⁻¹) y := by
+  have s0 : √(3 : ℝ) ≠ 0 := (Real.sqrt_pos.2 (by norm_num)).ne'
+  have s2 : √(3 : ℝ) ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have y1 : y - 1 ≠ 0 := sub_ne_zero.2 h
+  have y2 : y ^ 2 + y + 1 ≠ 0 := by nlinarith [sq_nonneg (2 * y + 1)]
+  have y3 : y ^ 3 - 1 ≠ 0 := by rw [show y ^ 3 - 1 = (y - 1) * (y ^ 2 + y + 1) by ring]; exact mul_ne_zero y1 y2
+  have h1 : HasDerivAt (fun y : ℝ => 1 * (√3)⁻¹ + 2 * y * (√3)⁻¹) (2 * (√3)⁻¹) y :=
+    ((((hasDerivAt_id' y).const_mul 2).mul_const (√3)⁻¹).const_add (1 * (√3)⁻¹)).congr_deriv (by ring)
+  have h2 : HasDerivAt (fun y : ℝ => y - 1) 1 y := (hasDerivAt_id' y).sub_const 1
+  refine ((h1.arctan.const_mul (-1 * √3)).add (((h2.log y1).const_mul (3 * 2⁻¹)).const_mul (-1))).congr_deriv ?_
+  have e : 1 + (1 * (√(3 : ℝ))⁻¹ + 2 * y * (√3)⁻¹) ^ 2 = 4 * 3⁻¹ * (y ^ 2 + y + 1) := by
+    rw [show (1 * (√(3 : ℝ))⁻¹ + 2 * y * (√3)⁻¹) ^ 2 = (1 + 2 * y) ^ 2 * (√3 ^ 2)⁻¹ by field_simp, s2]; ring
+  rw [e, show y ^ 3 - 1 = (y - 1) * (y ^ 2 + y + 1) by ring]
+  have y2' : 1 + y + y ^ 2 ≠ 0 := by convert y2 using 1; ring
+  field_simp [y1, y2]
+  ring_nf
+  field_simp [y2']
+  ring
+
+/-- `y = q u^(1/3)/v^(1/3)` for linear `u`, `v`: its cube and its derivative. -/
+theorem cube_root_quotient_pow_three_and_hasDerivAt {b d u v q : ℝ} {U V : ℝ → ℝ} {x : ℝ} (hU : HasDerivAt U b x) (hV : HasDerivAt V d x) (eu : U x = u) (ev : V x = v)
+    (u0 : 0 < u) (v0 : 0 < v) :
+    (q * U x ^ (1 * 3⁻¹ : ℝ) * (V x ^ (1 * 3⁻¹ : ℝ))⁻¹) ^ 3 = q ^ 3 * (u * v⁻¹) ∧
+      HasDerivAt (fun x => q * U x ^ (1 * 3⁻¹ : ℝ) * (V x ^ (1 * 3⁻¹ : ℝ))⁻¹)
+        (q * U x ^ (1 * 3⁻¹ : ℝ) * (V x ^ (1 * 3⁻¹ : ℝ))⁻¹ * (3⁻¹ * (b * v - d * u) * (u * v)⁻¹)) x := by
+  subst eu ev
+  have cube : ∀ w : ℝ, 0 < w → (w ^ (1 * 3⁻¹ : ℝ)) ^ 3 = w := fun w hw => by
+    rw [← Real.rpow_natCast, ← Real.rpow_mul hw.le]; norm_num
+  have r1 := (Real.rpow_pos_of_pos u0 (1 * 3⁻¹ : ℝ)).ne'
+  have r2 := (Real.rpow_pos_of_pos v0 (1 * 3⁻¹ : ℝ)).ne'
+  refine ⟨by rw [mul_pow, mul_pow, inv_pow, cube _ u0, cube _ v0, mul_assoc], ?_⟩
+  have h1 := hU.rpow_const (p := (1 * 3⁻¹ : ℝ)) (.inl u0.ne')
+  have h2 := (hV.rpow_const (p := (1 * 3⁻¹ : ℝ)) (.inl v0.ne')).inv r2
+  refine ((h1.const_mul q).mul h2).congr_deriv ?_
+  simp only [Pi.inv_apply]
+  rw [Real.rpow_sub_one u0.ne', Real.rpow_sub_one v0.ne']
+  have u1 := u0.ne'
+  have v1 := v0.ne'
+  generalize U x ^ (1 * 3⁻¹ : ℝ) = A at *
+  generalize V x ^ (1 * 3⁻¹ : ℝ) = B at *
+  field_simp
+  ring
+
+/-- Over ℝ a power with exponent 1/3 or 2/3 has a value for a positive base only. -/
+theorem real_with_heads_pow_defined_thirds (E : HeadInterpretation ℝ) (u : ℝ) :
+    ((PowerExtension.realWithHeads E).powDefined u (1 * 3⁻¹) ↔ 0 < u) ∧
+      ((PowerExtension.realWithHeads E).powDefined u (2 * 3⁻¹) ↔ 0 < u) ∧
+      ((PowerExtension.realWithHeads E).powDefined u 3⁻¹ ↔ 0 < u) := by
+  have h (e : ℝ) (he : e = 1 * 3⁻¹ ∨ e = 2 * 3⁻¹) :
+      (PowerExtension.realWithHeads E).powDefined u e ↔ 0 < u := by
+    refine ⟨fun hd => ?_, Or.inl⟩
+    rcases hd with hp | ⟨_, hi⟩
+    · exact hp
+    · exact right_of_thirds_int_or (Q := fun _ => True) he (Or.inl (hi.imp fun _ h => ⟨h, trivial⟩))
+  exact ⟨h _ (.inl rfl), h _ (.inr rfl), h _ (.inl (one_mul _).symm)⟩
+
+/-- `u^(1/3)` is a cube root, `u^(2/3)` is its square. -/
+theorem rpow_thirds {u : ℝ} (hu : 0 < u) : (u ^ (1 * 3⁻¹ : ℝ)) ^ 3 = u ∧ u ^ (2 * 3⁻¹ : ℝ) = (u ^ (1 * 3⁻¹ : ℝ)) ^ 2 ∧
+    (u ^ (3⁻¹ : ℝ)) ^ 3 = u ∧ 0 < u ^ (1 * 3⁻¹ : ℝ) ∧ 0 < u ^ (3⁻¹ : ℝ) := by
+  refine ⟨?_, ?_, ?_, Real.rpow_pos_of_pos hu _, Real.rpow_pos_of_pos hu _⟩
+  · rw [← Real.rpow_natCast, ← Real.rpow_mul hu.le]; norm_num
+  · rw [← Real.rpow_natCast (u ^ (1 * 3⁻¹ : ℝ)), ← Real.rpow_mul hu.le]; congr 1; norm_num
+  · rw [← Real.rpow_natCast, ← Real.rpow_mul hu.le]; norm_num
+
+/-! ### Cube roots of quotients: the values -/
+
+/-- The derivative of the result of 1.1.1.2 #38, with `r = (a + b x)^(1/3)` and `t = (c + d x)^(1/3)`. -/
+theorem cube_root_quotient_value {q b d r t : ℝ} (hq : q ^ 3 * b = d) (d0 : d ≠ 0) (r0 : r ≠ 0) (t0 : t ≠ 0) (h : (q * r * t⁻¹) ^ 3 ≠ 1) :
+    q * d⁻¹ * (-(3 * 2⁻¹) * ((q * r * t⁻¹) ^ 2 + 2 * (q * r * t⁻¹)) * ((q * r * t⁻¹) ^ 3 - 1)⁻¹ *
+      (q * r * t⁻¹ * (3⁻¹ * (b * t ^ 3 - d * r ^ 3) * (r ^ 3 * t ^ 3)⁻¹))) + -1 * q * (2 * d)⁻¹ * (d * (t ^ 3)⁻¹) = 1 * (r * t ^ 2)⁻¹ := by
+  subst hq
+  have q0 : q ≠ 0 := by rintro rfl; simp at d0
+  have b0 := right_ne_zero_of_mul d0
+  have e : (q * r * t⁻¹) ^ 3 - 1 = (q ^ 3 * r ^ 3 - t ^ 3) / t ^ 3 := by field_simp
+  have h1 : q ^ 3 * r ^ 3 - t ^ 3 ≠ 0 := fun z => h (by rw [z, zero_div] at e; linear_combination e)
+  rw [e]
+  field_simp
+  ring
+
+end OSR.Toolkit
