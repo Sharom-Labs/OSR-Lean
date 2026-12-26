@@ -9,7 +9,7 @@ Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/m
 - Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
 - Theorems to add: `rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedForm_holds_real_integer_exponents`, `rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedForm_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
 - Exponents: no symbolic exponent: a v1 proof is complete.
-- Closest proved rule: 1.3.1 #15, `OSR.Rubi.rubi01_03_01Rule015LinearPowerTimesCubicPowerRewritingAnyCoefficients_holds_real` in `OSR.Rubi.Chapter01.Section01_03_01.ProofsRules004To015OfCubicPowerByRewriting` (similarity 0.75).
+- Closest proved rule: 1.1.1.3 #55, `OSR.Rubi.rubi01_01_01_03Rule055OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedFormAbsoluteValueForm_holds_real` in `OSR.Rubi.Chapter01.Section01_01_01_03.ProofsCubeRootQuotients` (similarity 0.76).
 - Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
 
 ```

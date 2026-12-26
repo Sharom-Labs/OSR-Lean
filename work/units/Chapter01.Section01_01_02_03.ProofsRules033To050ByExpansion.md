@@ -23,7 +23,7 @@ result:     With[{Set[q, Rt[Multiply[-1, Power[b, 2], Power[a, -1]], 4]]}, Add[M
 - Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
 - Theorems to add: `rubi01_01_02_03Rule029OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_holds_real_integer_exponents`, `rubi01_01_02_03Rule029OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
 - Exponents: no symbolic exponent: a v1 proof is complete.
-- Closest proved rule: 1.1.2.3 #15, `OSR.Rubi.rubi01_01_02_03Rule015TwoQuadraticBinomialPowersClosedFormNondegenerate_holds_real` in `OSR.Rubi.Chapter01.Section01_01_02_03.ProofsRules014To015OfTwoQuadraticBinomialPowersInClosedForm` (similarity 0.78).
+- Closest proved rule: 1.1.2.3 #27, `OSR.Rubi.rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAbsoluteValueForm_holds_real` in `OSR.Rubi.Chapter01.Section01_01_02_03.ProofsCubeRootQuadratics` (similarity 0.83).
 - Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
 
 ```
@@ -32,12 +32,12 @@ conditions: {FreeQ[{a, b, c, d}, x], EqQ[Add[Multiply[b, c], Multiply[-1, 2, a, 
 result:     With[{Set[q, Rt[Multiply[Power[b, 2], Power[a, -1]], 4]]}, Add[Multiply[-1, b, Power[Multiply[2, a, d, q], -1], Atan[Multiply[Add[b, Multiply[Power[q, 2], Sqrt[Add[a, Multiply[b, Power[x, 2]]]]]], Power[Multiply[Power[q, 3], x, Power[Add[a, Multiply[b, Power[x, 2]]], Multiply[1, Power[4, -1]]]], -1]]]], Multiply[-1, b, Power[Multiply[2, a, d, q], -1], Atanh[Multiply[Add[b, Multiply[-1, Power[q, 2], Sqrt[Add[a, Multiply[b, Power[x, 2]]]]]], Power[Multiply[Power[q, 3], x, Power[Add[a, Multiply[b, Power[x, 2]]], Multiply[1, Power[4, -1]]]], -1]]]]]]
 ```
 
-### 1.1.2.3 #27 `rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm` (hard)
+### 1.1.2.3 #27 `rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm` (medium)
 
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_holds_real_integer_exponents`, `rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
+- Open: ℂ; ℝ proved, ℂ unproved. Task: prove or refute.
+- Theorems to add: `rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_holds_complex_integer_exponents`, `rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_holds_complex` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
 - Exponents: no symbolic exponent: a v1 proof is complete.
-- Closest proved rule: 1.2.2.3 #96, `OSR.Rubi.rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredClosedFormNondegenerate_holds_real` in `OSR.Rubi.Chapter01.Section01_02_02_03.ProofsRules045To106OfSqrtQuarticTrinomialInClosedForm` (similarity 0.74).
+- Closest proved rule: 1.1.2.3 #27, `OSR.Rubi.rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAbsoluteValueForm_holds_real` in `OSR.Rubi.Chapter01.Section01_01_02_03.ProofsCubeRootQuadratics` (similarity 1.0).
 - Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
 
 ```
@@ -46,12 +46,12 @@ conditions: {FreeQ[{a, b, c, d}, x], NeQ[Add[Multiply[b, c], Multiply[-1, a, d]]
 result:     With[{Set[q, Rt[Multiply[b, Power[a, -1]], 2]]}, Add[Multiply[q, Atan[Multiply[q, x, Power[3, -1]]], Power[Multiply[12, Rt[a, 3], d], -1]], Multiply[q, Atan[Multiply[Power[Add[Rt[a, 3], Multiply[-1, Power[Add[a, Multiply[b, Power[x, 2]]], Multiply[1, Power[3, -1]]]]], 2], Power[Multiply[3, Power[Rt[a, 3], 2], q, x], -1]]], Power[Multiply[12, Rt[a, 3], d], -1]], Multiply[-1, q, Atanh[Multiply[Sqrt[3], Add[Rt[a, 3], Multiply[-1, Power[Add[a, Multiply[b, Power[x, 2]]], Multiply[1, Power[3, -1]]]]], Power[Multiply[Rt[a, 3], q, x], -1]]], Power[Multiply[4, Sqrt[3], Rt[a, 3], d], -1]]]]
 ```
 
-### 1.1.2.3 #28 `rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm` (hard)
+### 1.1.2.3 #28 `rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm` (medium)
 
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_holds_real_integer_exponents`, `rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
+- Open: ℂ; ℝ proved, ℂ unproved. Task: prove or refute.
+- Theorems to add: `rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_holds_complex_integer_exponents`, `rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_holds_complex` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
 - Exponents: no symbolic exponent: a v1 proof is complete.
-- Closest proved rule: 1.2.1.2 #134, `OSR.Rubi.rubi01_02_01_02UnreleasedRule134OneOverProductOfLinearAndCubeRootOfQuadraticRewritingAwayFromBranchCuts_holds_complex` in `OSR.Rubi.Chapter01.Section01_02_01_02.ProofsUnreleasedRules129To130AndVersion4_16Rules119To128` (similarity 0.73).
+- Closest proved rule: 1.1.2.3 #28, `OSR.Rubi.rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAbsoluteValueForm_holds_real` in `OSR.Rubi.Chapter01.Section01_01_02_03.ProofsCubeRootQuadratics` (similarity 1.0).
 - Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
 
 ```
@@ -62,10 +62,10 @@ result:     With[{Set[q, Rt[Multiply[-1, b, Power[a, -1]], 2]]}, Add[Multiply[-1
 
 ### 1.1.2.3 #26 `rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm` (hard)
 
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_holds_real_integer_exponents`, `rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
+- Open: ℂ; ℝ proved, ℂ unproved. Task: prove or refute.
+- Theorems to add: `rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_holds_complex_integer_exponents`, `rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_holds_complex` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
 - Exponents: no symbolic exponent: a v1 proof is complete.
-- Closest proved rule: 1.3.1 #15, `OSR.Rubi.rubi01_03_01Rule015LinearPowerTimesCubicPowerRewritingAnyCoefficients_holds_real` in `OSR.Rubi.Chapter01.Section01_03_01.ProofsRules004To015OfCubicPowerByRewriting` (similarity 0.73).
+- Closest proved rule: 1.1.2.3 #26, `OSR.Rubi.rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAbsoluteValueForm_holds_real` in `OSR.Rubi.Chapter01.Section01_01_02_03.ProofsCubeRootQuadratics` (similarity 1.0).
 - Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
 
 ```
