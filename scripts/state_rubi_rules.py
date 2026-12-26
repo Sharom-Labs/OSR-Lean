@@ -4870,11 +4870,30 @@ def check_left_out() -> list[str]:
     return left_out_differences(stated_left_out(texts), translated)
 
 
-def variants_without_row(layout_ids) -> list[str]:
+def proved_over_reals(rows) -> set[str]:
+    """The ids of the layout rows whose module of proofs proves the rule over ℝ, for all exponents."""
+    modules = collections.defaultdict(set)
+    for i, _, _, module, decl, _ in rows:
+        modules[module].add((i, decl.rpartition(".")[2]))
+    out = set()
+    for module, rules in modules.items():
+        path = ROOT / (module.replace(".", "/") + ".lean")
+        proved = set(re.findall(r"^theorem (\w+)_holds_real(?:_with_heads)?\b",
+                                path.read_text(encoding="utf-8"), re.M)) if path.exists() else set()
+        out |= {i for i, name in rules if name in proved}
+    return out
+
+
+def variants_without_row(layout_ids, proved=frozenset(), empty=None, special=frozenset()) -> list[str]:
     """The variants of a rule with a real row in data/no-instance.tsv that
-    have no such row themselves: the status page would call them unproved over ℝ."""
-    return sorted(i for i in layout_ids if i not in REAL_EMPTY
-                  and rule_names.variant_of(i, REAL_EMPTY))
+    have no such row themselves: the status page would call them unproved over ℝ.
+    If one variant of the rule is proved over ℝ, the status page counts that proof,
+    so none of them needs a row.  `special` are the variants that cover only a special
+    case over ℝ (data/special-case-variants.tsv): they don't count, proved or not."""
+    empty = REAL_EMPTY if empty is None else empty
+    rule = {i: rule_names.variant_of(i, empty) for i in layout_ids if i not in empty and i not in special}
+    done = {rule[i] for i in proved if i in rule}
+    return sorted(i for i, r in rule.items() if r and r not in done)
 
 
 def main(argv=None) -> int:
@@ -4883,7 +4902,7 @@ def main(argv=None) -> int:
     ap.add_argument("--write", action="store_true", help="add the rules to the sources")
     ap.add_argument("--check", action="store_true",
                     help="fail if --write would change a file, or if a variant of a rule "
-                         "with no instance over ℝ has no row in data/no-instance.tsv, if "
+                         "with no instance over ℝ has neither a row in data/no-instance.tsv nor a proved sibling, if "
                          "data/special-case-variants.tsv names a rule that does not exist, or if a "
                          "stated rule leaves out other points than BRANCH_CUTS and EXCLUDED_POINTS say")
     ap.add_argument("--report", action="store_true", help="print counts per category")
@@ -4904,12 +4923,15 @@ def main(argv=None) -> int:
     if a.check:
         for p in files:
             print(f"differs: {p.relative_to(ROOT)}")
-        ids = [line.split("\t")[0] for line in
-               (ROOT / "data" / "layout-v2.tsv").read_text(encoding="utf-8").splitlines()]
-        missing = variants_without_row(ids)
+        rows = [line.split("\t") for line in
+                (ROOT / "data" / "layout-v2.tsv").read_text(encoding="utf-8").splitlines()]
+        ids = [row[0] for row in rows]
+        special = si.load_special_cases()
+        missing = variants_without_row(ids, proved_over_reals(r for r in rows if r[0].startswith("integration.")),
+                                       special={i for i, d in special if d == "R"})
         for i in missing:
             print(f"no row in data/no-instance.tsv: {i}, but its rule has one for the real domain")
-        unknown = sorted(set(si.load_special_cases()) - set(ids))
+        unknown = sorted({i for i, _ in special} - set(ids))
         for i in unknown:
             print(f"no such rule: {i} (data/special-case-variants.tsv)")
         left_out = check_left_out()
