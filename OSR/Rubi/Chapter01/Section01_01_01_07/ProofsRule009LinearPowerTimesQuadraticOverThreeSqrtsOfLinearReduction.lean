@@ -3,7 +3,12 @@ module
 public import OSR.Rubi.Chapter01.Section01_01_01_07.StatedRules001To014AndVersion4_16Rules003To011
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
-import OSR.Rubi.Chapter01.Section01_01_01_07.ProofsRules001To014AndVersion4_16Rules003To011ByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_01_07.ProofsRule009WithQuadratic -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_01_07.ProofsRules001To006OfThreeSqrtsOfLinearByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_01_07.ProofsRules007To008OfLinear -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_01_07.ProofsRules010To014WithPowersOfLinearByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_01_07.ProofsVersion4_16Rules003To004OfFunctionAndXPowerAndPowerOfXPowerSumByRewriting -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_01_07.ProofsVersion4_16Rules007To011ByRewriting -- shake: keep (proof discovery)
 
 @[expose] public section
 noncomputable section

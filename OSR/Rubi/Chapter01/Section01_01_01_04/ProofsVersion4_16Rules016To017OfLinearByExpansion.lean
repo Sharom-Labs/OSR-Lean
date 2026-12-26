@@ -4,7 +4,7 @@ public import OSR.Rubi.Chapter01.Section01.Lemmas
 public import OSR.Rubi.Chapter01.Section01_01_01_04.StatedRules001To050AndVersion4_16Rules001To042
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
-import OSR.Rubi.Chapter01.Section01_01_01_04.ProofsRules001To025ByReduction
+import OSR.Rubi.Chapter01.Section01_01_01_04.ProofsRules015To019OfLinearByExpansion
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.WeakerConditions
 

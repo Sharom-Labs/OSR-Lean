@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_02_07.ProofsRules001To025OfQuadraticBinomialPowerAndLinearPowerByReduction
+public import OSR.Rubi.Chapter01.Section01_01_02_07.ProofsRules001To003OfLinear
 public import OSR.Toolkit.RuleApplicability
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
