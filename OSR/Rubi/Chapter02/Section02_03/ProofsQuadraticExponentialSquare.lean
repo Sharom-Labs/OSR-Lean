@@ -91,24 +91,30 @@ private theorem holds_weighted_quadratic_exp (L : InverseFunctionLawsNearPoint I
   refine ⟨⟨hF.1, mul_ne_zero two_ne_zero hv, hl⟩, ⟨mul_ne_zero two_ne_zero hv, hl⟩, ?_⟩
   rw [mul_left_comm, hs]
 
+/-- The rule uses no registered operator heads. -/
+noncomputable def rubi02_03Rule042ExpOfQuadraticUnevaluatedCompletedSquare.heads : List HeadSemantics := []
+
 theorem rubi02_03Rule042ExpOfQuadraticUnevaluatedCompletedSquare_holds_real :
-    rubi02_03Rule042ExpOfQuadraticUnevaluatedCompletedSquare.HoldsForAllExponentsWithHeads [] .real := by
-  refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
+    rubi02_03Rule042ExpOfQuadraticUnevaluatedCompletedSquare.HoldsForAllExponentsWithHeads rubi02_03Rule042ExpOfQuadraticUnevaluatedCompletedSquare.heads .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule042ExpOfQuadraticUnevaluatedCompletedSquare.heads], fun E _ => ?_⟩
   exact holds_quadratic_exp (InverseFunctionLawsNearPoint.realWithHeads E)
 
 theorem rubi02_03Rule042ExpOfQuadraticUnevaluatedCompletedSquare_holds_complex :
-    rubi02_03Rule042ExpOfQuadraticUnevaluatedCompletedSquare.HoldsForAllExponentsWithHeads [] .complex := by
-  refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
+    rubi02_03Rule042ExpOfQuadraticUnevaluatedCompletedSquare.HoldsForAllExponentsWithHeads rubi02_03Rule042ExpOfQuadraticUnevaluatedCompletedSquare.heads .complex := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule042ExpOfQuadraticUnevaluatedCompletedSquare.heads], fun E _ => ?_⟩
   exact holds_quadratic_exp (InverseFunctionLawsNearPoint.complexWithHeads E)
 
+/-- The rule uses no registered operator heads. -/
+noncomputable def rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedCompletedSquare.heads : List HeadSemantics := []
+
 theorem rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedCompletedSquare_holds_real :
-    rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedCompletedSquare.HoldsForAllExponentsWithHeads [] .real := by
-  refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
+    rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedCompletedSquare.HoldsForAllExponentsWithHeads rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedCompletedSquare.heads .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedCompletedSquare.heads], fun E _ => ?_⟩
   exact holds_weighted_quadratic_exp (InverseFunctionLawsNearPoint.realWithHeads E)
 
 theorem rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedCompletedSquare_holds_complex :
-    rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedCompletedSquare.HoldsForAllExponentsWithHeads [] .complex := by
-  refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
+    rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedCompletedSquare.HoldsForAllExponentsWithHeads rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedCompletedSquare.heads .complex := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule051LinearPowerTimesExpOfQuadraticUnevaluatedCompletedSquare.heads], fun E _ => ?_⟩
   exact holds_weighted_quadratic_exp (InverseFunctionLawsNearPoint.complexWithHeads E)
 
 def quadraticExpSample (s : String) : ℝ :=

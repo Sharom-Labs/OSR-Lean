@@ -21,9 +21,12 @@ def rubi03_05Rule020FunctionTimesLogOfSumOfXAndSqrtQuadraticUnevaluatedMonomialR
     description := "Replace the real square root of u2 x² by √u2 |x|"
     conditions := [.eq (.var "u0") (.int 0), .eq (.var "u1") (.int 0), .ge (.var "u2") (.int 0)] }
 
+/-- The rule uses no registered operator heads. -/
+noncomputable def rubi03_05Rule020FunctionTimesLogOfSumOfXAndSqrtQuadraticUnevaluatedMonomialRadical.heads : List HeadSemantics := []
+
 theorem rubi03_05Rule020FunctionTimesLogOfSumOfXAndSqrtQuadraticUnevaluatedMonomialRadical_holds_real :
-    rubi03_05Rule020FunctionTimesLogOfSumOfXAndSqrtQuadraticUnevaluatedMonomialRadical.HoldsForAllExponentsWithHeads [] .real := by
-  refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
+    rubi03_05Rule020FunctionTimesLogOfSumOfXAndSqrtQuadraticUnevaluatedMonomialRadical.HoldsForAllExponentsWithHeads rubi03_05Rule020FunctionTimesLogOfSumOfXAndSqrtQuadraticUnevaluatedMonomialRadical.heads .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi03_05Rule020FunctionTimesLogOfSumOfXAndSqrtQuadraticUnevaluatedMonomialRadical.heads], fun E _ => ?_⟩
   refine reductionHoldsForAllExponents_of_same_value (by decide) fun env hc t hd => ?_
   simp only [rubi03_05Rule020FunctionTimesLogOfSumOfXAndSqrtQuadraticUnevaluatedMonomialRadical,
     rubi03_05Rule020FunctionTimesLogOfSumOfXAndSqrtQuadraticUnevaluated] at hc hd ⊢
