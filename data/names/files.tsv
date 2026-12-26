@@ -4704,7 +4704,9 @@ OSRTest/Witnesses/MiscellaneousHyperbolic.lean	OSRTest/Witnesses/MiscellaneousHy
 OSRTest/Witnesses/MiscellaneousTrigonometric.lean	OSRTest/Witnesses/MiscellaneousTrigonometric.lean
 OSRTest/Witnesses/SampleValues.lean	OSRTest/Witnesses/SampleValues.lean
 OSRTest/Witnesses/Secant.lean	OSRTest/Witnesses/Secant.lean
-OSRTest/Witnesses/Sine.lean	OSRTest/Witnesses/Sine.lean
+OSRTest/Witnesses/Sine.lean	OSRTest/Witnesses/Sine/SinePowers.lean
+OSRTest/Witnesses/Sine.lean	OSRTest/Witnesses/Sine/LinearInSine.lean
+OSRTest/Witnesses/Sine.lean	OSRTest/Witnesses/Sine/CosineAndSineSums.lean
 OSRTest/Witnesses/Tangent.lean	OSRTest/Witnesses/Tangent.lean
 OSRTest/Witnesses/TangentSamples.lean	OSRTest/Witnesses/TangentSamples.lean
 OSRTest/Witnesses/Trigonometric.lean	OSRTest/Witnesses/Trigonometric.lean
