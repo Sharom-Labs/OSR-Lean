@@ -29,7 +29,7 @@ theorem rubi05_01_02Rule005XPowerTimesPowerOfLinearInArcsinReductionWithDenomina
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨hba, hbb, hbc⟩ := hF
   have hn3 := hcs
-  obtain ⟨hbbr3, hroot, hd2⟩ := inverseSinePowerShiftData I P K ic .arcsin hbb hbc (-1)
+  obtain ⟨hbbr3, hroot, hd2⟩ := inverse_sine_power_shift_data I P K ic .arcsin hbb hbc (-1)
   simp at hd2
   have hba0 := K.ne_zero _ _ hba.self_of_nhds
   have hn1 := (mul_ne_zero_iff.mp hba0).1
@@ -92,7 +92,7 @@ theorem rubi05_01_02Rule006XPowerTimesPowerOfLinearInArccosReductionWithDenomina
   obtain ⟨hba, hbb, hbc⟩ := hF
   have hn3 := hcs
   have hD := hbb.mono fun x h => (ic.arccos_iff _).1 h
-  obtain ⟨hbbr3, hroot, hd2⟩ := inverseSinePowerShiftData I P K ic .arccos hD hbc (-1)
+  obtain ⟨hbbr3, hroot, hd2⟩ := inverse_sine_power_shift_data I P K ic .arccos hD hbc (-1)
   simp at hd2
   have hba0 := K.ne_zero _ _ hba.self_of_nhds
   have hn1 := (mul_ne_zero_iff.mp hba0).1
@@ -153,7 +153,7 @@ theorem rubi05_01_02Rule007XPowerTimesPowerOfLinearInArcsinReductionWithDenomina
   generalize env "a" = a, env "b" = b, env "c" = c, env "m" = m, env "n" = n at *
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨hba, hbb, hbc⟩ := hF
-  obtain ⟨hbbr3, hroot, hd2⟩ := inverseSinePowerShiftData I P K ic .arcsin hbb hbc (-1)
+  obtain ⟨hbbr3, hroot, hd2⟩ := inverse_sine_power_shift_data I P K ic .arcsin hbb hbc (-1)
   simp at hd2
   have hba0 := K.ne_zero _ _ hba.self_of_nhds
   have hbc0 := K.ne_zero _ _ hbc.self_of_nhds
@@ -211,7 +211,7 @@ theorem rubi05_01_02Rule008XPowerTimesPowerOfLinearInArccosReductionWithDenomina
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨hba, hbb, hbc⟩ := hF
   have hD := hbb.mono fun x h => (ic.arccos_iff _).1 h
-  obtain ⟨hbbr3, hroot, hd2⟩ := inverseSinePowerShiftData I P K ic .arccos hD hbc (-1)
+  obtain ⟨hbbr3, hroot, hd2⟩ := inverse_sine_power_shift_data I P K ic .arccos hD hbc (-1)
   simp at hd2
   have hba0 := K.ne_zero _ _ hba.self_of_nhds
   have hbc0 := K.ne_zero _ _ hbc.self_of_nhds

@@ -37,7 +37,7 @@ theorem rubi05_01_03Rule009SqrtQuadraticBinomialTimesPowerOfLinearInArcsinReduct
   have hv1 : e = -(c ^ 2 * d) := by linear_combination he1
   subst hv1
   clear he1
-  obtain ⟨hbbr3, hroot, hshift⟩ := inverseSinePowerShiftData I P K ic .arcsin hbb hbc (-1)
+  obtain ⟨hbbr3, hroot, hshift⟩ := inverse_sine_power_shift_data I P K ic .arcsin hbb hbc (-1)
   have hbbs3 : ∀ᶠ x in 𝓝 t, ¬I.root (1 + (-(c ^ 2 * x ^ 2))) 2 = 0 ∨ P.powDefined
     (I.root (1 + (-(c ^ 2 * x ^ 2))) 2) (-1) := hroot.mono fun _ h => Or.inl h
   have hba2 := ic.root_sq _ hba.self_of_nhds
@@ -117,7 +117,7 @@ theorem rubi05_01_03Rule010SqrtQuadraticBinomialTimesPowerOfLinearInArccosReduct
   subst hv1
   clear he1
   have hD := hbb.mono fun x h => (ic.arccos_iff _).1 h
-  obtain ⟨hbbr3, hroot, hshift⟩ := inverseSinePowerShiftData I P K ic .arccos hD hbc (-1)
+  obtain ⟨hbbr3, hroot, hshift⟩ := inverse_sine_power_shift_data I P K ic .arccos hD hbc (-1)
   have hbbs3 : ∀ᶠ x in 𝓝 t, ¬I.root (1 + (-(c ^ 2 * x ^ 2))) 2 = 0 ∨ P.powDefined
     (I.root (1 + (-(c ^ 2 * x ^ 2))) 2) (-1) := hroot.mono fun _ h => Or.inl h
   have hba2 := ic.root_sq _ hba.self_of_nhds
@@ -198,7 +198,7 @@ theorem rubi05_01_03Rule013PowerOfLinearInArcsinOverQuadraticBinomialToThreeHalv
   have hv1 : e = -(c ^ 2 * d) := by linear_combination he1
   subst hv1
   clear he1
-  obtain ⟨hbar5, hroot, hshift⟩ := inverseSinePowerShiftData I P K ic .arcsin hba hbb (-1)
+  obtain ⟨hbar5, hroot, hshift⟩ := inverse_sine_power_shift_data I P K ic .arcsin hba hbb (-1)
   have hbas5 : ∀ᶠ x in 𝓝 t, ¬I.root (1 + (-(c ^ 2 * x ^ 2))) 2 = 0 ∨ P.powDefined
     (I.root (1 + (-(c ^ 2 * x ^ 2))) 2) (-1) := hroot.mono fun _ h => Or.inl h
   have hbb0 := K.ne_zero _ _ hbb.self_of_nhds
@@ -299,7 +299,7 @@ theorem rubi05_01_03Rule014PowerOfLinearInArccosOverQuadraticBinomialToThreeHalv
   subst hv1
   clear he1
   have hD := hba.mono fun x h => (ic.arccos_iff _).1 h
-  obtain ⟨hbar5, hroot, hshift⟩ := inverseSinePowerShiftData I P K ic .arccos hD hbb (-1)
+  obtain ⟨hbar5, hroot, hshift⟩ := inverse_sine_power_shift_data I P K ic .arccos hD hbb (-1)
   have hbas5 : ∀ᶠ x in 𝓝 t, ¬I.root (1 + (-(c ^ 2 * x ^ 2))) 2 = 0 ∨ P.powDefined
     (I.root (1 + (-(c ^ 2 * x ^ 2))) 2) (-1) := hroot.mono fun _ h => Or.inl h
   have hbb0 := K.ne_zero _ _ hbb.self_of_nhds

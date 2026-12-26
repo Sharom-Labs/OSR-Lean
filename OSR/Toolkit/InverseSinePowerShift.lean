@@ -11,7 +11,7 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 
 /-- A shift by an integer preserves the power domain. For inverse sine, local
     definedness also supplies the nonzero square root used by its derivative. -/
-theorem inverseSinePowerShiftData (I : FieldInterpretation 𝕜) (P : PowerExtension I)
+theorem inverse_sine_power_shift_data (I : FieldInterpretation 𝕜) (P : PowerExtension I)
     (K : PowerDerivativeLaws I P) (ic : InverseFunctionDerivativeLaws I) {a b c n t : 𝕜}
     (op : UnaryOperation) (hD : ∀ᶠ v in 𝓝 t, I.fnDefined .arcsin (c * v))
     (hP : ∀ᶠ v in 𝓝 t, P.powDefined (a + b * I.fn op (c * v)) n) (j : ℤ) :

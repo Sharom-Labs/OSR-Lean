@@ -37,7 +37,7 @@ theorem rubi05_01_01Rule003PowerOfLinearInArcsinReductionWithDenominatorConditio
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨hba, hbb⟩ := hF
   obtain ⟨⟨hn1, hn2⟩, hn3⟩ := hcs
-  obtain ⟨hbar2, hroot, hd1⟩ := inverseSinePowerShiftData I P K ic .arcsin hba hbb (1)
+  obtain ⟨hbar2, hroot, hd1⟩ := inverse_sine_power_shift_data I P K ic .arcsin hba hbb (1)
   simp at hd1
   have hbb0 := K.ne_zero _ _ hbb.self_of_nhds
   have hbas20 := hroot.self_of_nhds
@@ -90,7 +90,7 @@ theorem rubi05_01_01Rule004PowerOfLinearInArccosReductionWithDenominatorConditio
   obtain ⟨hba, hbb⟩ := hF
   obtain ⟨⟨hn1, hn2⟩, hn3⟩ := hcs
   have hD := hba.mono fun x h => (ic.arccos_iff _).1 h
-  obtain ⟨hbar2, hroot, hd1⟩ := inverseSinePowerShiftData I P K ic .arccos hD hbb (1)
+  obtain ⟨hbar2, hroot, hd1⟩ := inverse_sine_power_shift_data I P K ic .arccos hD hbb (1)
   simp at hd1
   have hbb0 := K.ne_zero _ _ hbb.self_of_nhds
   have hbas20 := hroot.self_of_nhds
