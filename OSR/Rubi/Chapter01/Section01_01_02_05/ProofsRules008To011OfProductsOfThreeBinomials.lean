@@ -18,15 +18,6 @@ noncomputable section
 namespace OSR.Rubi
 
 section
-open OSR OSR.Calculus Filter Topology
-open Lean.Parser.Tactic
-local syntax "simplifyExpr" simpArgs (location)? : tactic
-macro_rules
-  | `(tactic| simplifyExpr [$xs,*] $[$loc:location]?) => `(tactic| simp [$xs,*] $[$loc:location]?)
-
-end
-
-section
 open OSR OSR.Calculus
 
 def rubi01_01_02_05Rule010QuadraticBinomialPowerTimesQuadraticBinomialOverQuadraticBinomialExpansionNondegenerate : CalculusRule := {rubi01_01_02_05Rule010QuadraticBinomialPowerTimesQuadraticBinomialOverQuadraticBinomialExpansion with

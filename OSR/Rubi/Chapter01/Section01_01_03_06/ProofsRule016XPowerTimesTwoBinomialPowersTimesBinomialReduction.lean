@@ -19,20 +19,6 @@ noncomputable section
 namespace OSR.Rubi
 
 section
-open OSR OSR.Calculus OSR.Toolkit OSR.SymbolicDerivative Filter Topology
-attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_one
-attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_neg_one_eq_add_neg_one
-attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_one
-attribute [local simp] _root_.OSR.Toolkit.intValue_real_intCast
-attribute [local simp] _root_.OSR.Rubi.Section01_01_03_06.real_intValue_add _root_.OSR.Rubi.Section01_01_03_06.real_intValue_sub _root_.OSR.Rubi.Section01_01_03_06.real_intValue_sub_add_one
-open Lean.Parser.Tactic
-local syntax "binSimp" simpArgs (location)? : tactic
-macro_rules
-| `(tactic| binSimp [$xs,*] $[$loc:location]?) => `(tactic| simp [$xs,*] $[$loc:location]?)
-
-end
-
-section
 open OSR OSR.Calculus OSR.IntegrationFindings
 open OSR.Toolkit (provenanceFromIntegrationRulesAndRubi)
 
@@ -139,34 +125,6 @@ theorem rubi01_01_03_06Rule016XPowerTimesTwoBinomialPowersTimesBinomialReduction
     generalize (env "g")^(kn + -1) = G
     field_simp (disch := first | assumption | positivity | exact_mod_cast (by assumption : kn ≠ 0))
     ring
-
-end
-
-section
-open OSR OSR.Calculus OSR.Toolkit OSR.SymbolicDerivative Filter Topology
-attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_one
-attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_neg_one_eq_add_neg_one
-attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_one
-attribute [local simp] _root_.OSR.Toolkit.intValue_real_intCast
-attribute [local simp] _root_.OSR.Rubi.Section01_01_03_06.real_intValue_add _root_.OSR.Rubi.Section01_01_03_06.real_intValue_sub _root_.OSR.Rubi.Section01_01_03_06.real_intValue_sub_add_one
-open Lean.Parser.Tactic
-local syntax "binSimp" simpArgs (location)? : tactic
-macro_rules
-| `(tactic| binSimp [$xs,*] $[$loc:location]?) => `(tactic| simp [$xs,*] $[$loc:location]?)
-
-end
-
-section
-open OSR OSR.Calculus OSR.Toolkit OSR.SymbolicDerivative Filter Topology
-attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_one
-attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_neg_one_eq_add_neg_one
-attribute [local simp] _root_.OSR.Toolkit.intValue_real_add_one
-attribute [local simp] _root_.OSR.Toolkit.intValue_real_intCast
-attribute [local simp] _root_.OSR.Rubi.Section01_01_03_06.real_intValue_add _root_.OSR.Rubi.Section01_01_03_06.real_intValue_sub _root_.OSR.Rubi.Section01_01_03_06.real_intValue_sub_add_one
-open Lean.Parser.Tactic
-local syntax "binSimp" simpArgs (location)? : tactic
-macro_rules
-| `(tactic| binSimp [$xs,*] $[$loc:location]?) => `(tactic| simp [$xs,*] $[$loc:location]?)
 
 end
 
