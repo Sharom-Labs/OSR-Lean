@@ -178,4 +178,3 @@ theorem complex_cube_root_quotient_varies {a b c d q s k t : ℂ}
     simpa only [Nat.cast_ofNat, Nat.reduceSub, pow_one, Pi.pow_apply] using (hv.1.pow 2).const_add 1
 
 end OSR.Toolkit
-

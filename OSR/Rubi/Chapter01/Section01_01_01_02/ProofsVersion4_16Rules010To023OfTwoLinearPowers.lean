@@ -1,17 +1,16 @@
 module
 
-public import OSR.FractionalPower.Functions
-public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter01.Section01_01_01_02.StatedRules001To051AndUnreleasedRules038To039AndVersion4_16Rules002To023
+public import OSR.Toolkit.ReductionScale
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.RealCounterexample
 import OSR.Rubi.Chapter01.Section01_01_01_02.ProofsRules030To051AndVersion4_16Rules002To004
 import OSR.Toolkit.ComplexSquareRoots
+import OSR.Toolkit.DerivedSubstitution
 import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LinearRootArccosh
-import OSR.Toolkit.ReductionScale
 import OSR.Toolkit.SqrtRatio
 import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.WeakerConditions
@@ -574,5 +573,57 @@ theorem rubi01_01_01_02UnreleasedRule038OneOverProductOfCubeRootOfLinearAndLinea
     exact h.1 env (hc env H)
   · intro env H
     exact h.2 env (hc env H)
+
+end OSR.Rubi
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
+
+local notation "sqrtSubst23" => rubi01_01_01_02Version4_16Rule023OneOverTwoSqrtsOfLinearSubstitution
+
+theorem rubi01_01_01_02Version4_16Rule023OneOverTwoSqrtsOfLinearSubstitution_holds_of_laws
+    [CharZero 𝕜] (L : InterpretationLaws I P) (S : PositiveScaleLaws I P) :
+    SubstitutionHoldsForAllExponents I P "x" (sqrtSubst23).conditions (sqrtSubst23).body (sqrtSubst23).result (sqrtSubst23).integrals (sqrtSubst23).substs := by
+  refine L.substitution_holds_of_symbolic_derivative (derivative% (ruleForSubstitutionVariable sqrtSubst23))
+    (derivative% (ruleForSubstitutedIntegrand sqrtSubst23)) rfl rfl (by decide) fun env hc t hF _ => ?_
+  simp only [rubi01_01_01_02Version4_16Rule023OneOverTwoSqrtsOfLinearSubstitution] at hc hF ⊢
+  read_derived at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at hc hF ⊢
+  obtain ⟨⟨hA, hC⟩, hprod⟩ := hF
+  have ha := left_ne_zero_of_mul hprod
+  have hc' := right_ne_zero_of_mul hprod
+  have sa := L.root_sq _ hA
+  have sc := L.root_sq _ hC
+  have na : a + b * t ≠ 0 := sa ▸ pow_ne_zero 2 ha
+  have nc : c + d * t ≠ 0 := sc ▸ pow_ne_zero 2 hc'
+  obtain ⟨hb, nb⟩ := L.root_of_pos _ hc.2
+  have sb := L.root_sq _ hb
+  have rb : I.root b 2 ≠ 0 := fun h => nb (by rw [← sb, h, zero_pow two_ne_zero])
+  have e : b * c + -1 * a * d + d * I.root (a + b * t) 2 ^ 2 = b * (c + d * t) := by
+    rw [sa]
+    ring
+  rw [e, S.root _ _ hc.2 hC]
+  -- A negative half-power detects definedness of the rescaled square root.
+  have hd := S.scale b (c + d * t) (-(2 : 𝕜)⁻¹) (.inr hc.2) nb (L.root_pow _ _ hC nc)
+  have hd' := L.root_of_half _ _ 0 hd (by simp)
+  refine ⟨⟨hA, na⟩, ⟨⟨hd', mul_ne_zero rb hc'⟩, mul_ne_zero nb nc⟩, ⟨hb, rb⟩, ?_⟩
+  generalize I.root (a + b * t) 2 = u at *
+  generalize I.root (c + d * t) 2 = v at *
+  generalize I.root b 2 = w at *
+
+  rw [← sa, ← sb]
+  field_simp
+
+/-- Instance: `a = b = d = 1`, `c = 2`, at `x = 0`. -/
+theorem rubi01_01_01_02Version4_16Rule023OneOverTwoSqrtsOfLinearSubstitution_holds_real :
+    (sqrtSubst23).HoldsForAllExponents .real :=
+  rubi01_01_01_02Version4_16Rule023OneOverTwoSqrtsOfLinearSubstitution_holds_of_laws InterpretationLaws.real .real
+
+/-- Instance: `a = b = d = 1`, `c = 2`, at `x = I`. -/
+theorem rubi01_01_01_02Version4_16Rule023OneOverTwoSqrtsOfLinearSubstitution_holds_complex :
+    (sqrtSubst23).HoldsForAllExponents .complex :=
+  rubi01_01_01_02Version4_16Rule023OneOverTwoSqrtsOfLinearSubstitution_holds_of_laws InterpretationLaws.complex .complex
 
 end OSR.Rubi
