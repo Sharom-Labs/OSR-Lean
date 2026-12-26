@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_01_05.ProofsRules001To025OfPowerOfLinearInCosAndSin
+public import OSR.Rubi.Chapter04.Section04_01_05.ProofsRules004To005WithLinearInCosAndSin
+public import OSR.Rubi.Chapter04.Section04_01_05.ProofsRules017To018OfPowerOfLinearInCosAndSinBySubstitution
 public import OSR.Rubi.Chapter04.Section04_01_10.StatedRules001To037
 public import OSR.Rubi.Chapter04.Section04_01_12.ProofsRules003To022
 public import OSR.Rubi.Chapter04.Section04_01_12.ProofsRules029To034OfXPowerBySubstitution

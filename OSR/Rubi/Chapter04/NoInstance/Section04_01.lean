@@ -3,7 +3,7 @@ module
 public import OSR.Rubi.Chapter04.Section04_01_01_01.StatedRules014To022
 public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules024To099
 public import OSR.Rubi.Chapter04.Section04_01_05.ProofsIsotropicTrigHypergeometric
-public import OSR.Rubi.Chapter04.Section04_01_05.ProofsRules001To025OfPowerOfLinearInCosAndSin
+public import OSR.Rubi.Chapter04.Section04_01_05.ProofsRules001To003OfPowerOfLinearInCosAndSin
 public import OSR.Rubi.Chapter04.Section04_01_05.StatedRules007To008
 public import OSR.Rubi.Chapter04.Section04_01_06.StatedOffCutLogarithms
 public import OSR.Rubi.Chapter04.Section04_01_06.StatedRules001To059
