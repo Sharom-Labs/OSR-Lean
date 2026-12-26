@@ -2,6 +2,7 @@ module
 
 public import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.AcrossThinCuts
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 @[expose] public section
 
@@ -15,6 +16,17 @@ namespace OSR.Toolkit
 
 open OSR.Calculus OSR.FractionalPower Filter Topology
 
+/-- Trigonometric and hyperbolic operations without branch choices. Their
+poles are still excluded by `DefinedWithPowers`. -/
+inductive MeromorphicUnary : UnaryOperation → Prop
+  | sin : MeromorphicUnary .sin
+  | cos : MeromorphicUnary .cos
+  | tan : MeromorphicUnary .tan
+  | cot : MeromorphicUnary .cot
+  | sech : MeromorphicUnary .sech
+  | csch : MeromorphicUnary .csch
+  | coth : MeromorphicUnary .coth
+
 /-- Arithmetic operations that preserve analyticity at points of definedness. -/
 inductive AnalyticPowerExpression (x : String) : Expr → Prop
   | parameter {a : Expr} : x ∉ a.varList → AnalyticPowerExpression x a
@@ -24,6 +36,7 @@ inductive AnalyticPowerExpression (x : String) : Expr → Prop
   | sub {a b : Expr} : AnalyticPowerExpression x a → AnalyticPowerExpression x b → AnalyticPowerExpression x (.app2 .sub a b)
   | mul {a b : Expr} : AnalyticPowerExpression x a → AnalyticPowerExpression x b → AnalyticPowerExpression x (.app2 .mul a b)
   | div {a b : Expr} : AnalyticPowerExpression x a → AnalyticPowerExpression x b → AnalyticPowerExpression x (.app2 .div a b)
+  | meromorphic {o a} : MeromorphicUnary o → AnalyticPowerExpression x a → AnalyticPowerExpression x (.app1 o a)
   | pow {a q : Expr} : AnalyticPowerExpression x a → x ∉ q.varList → AnalyticPowerExpression x (.pow a q)
 
 /-- A certified expression is analytic and remains defined near each point of
@@ -70,6 +83,42 @@ theorem AnalyticPowerExpression.local_complex {E : HeadInterpretation ℂ} {x : 
     intro hd
     exact ⟨(ih₁ hd.1).1.div (ih₂ hd.2.1).1 hd.2.2,
       (ih₁ hd.1).2.and ((ih₂ hd.2.1).2.and ((ih₂ hd.2.1).1.continuousAt.eventually_ne hd.2.2))⟩
+  | @meromorphic o a ho _ ih =>
+    let f := fun v : ℂ => evalWithPowers I P (Function.update env x v) a
+    have quotient {g k : ℂ → ℂ} (hg : AnalyticAt ℂ g t) (hk : AnalyticAt ℂ k t) (h0 : k t ≠ 0)
+        (hd : ∀ᶠ v in 𝓝 t, DefinedWithPowers I P (Function.update env x v) a) :
+        AnalyticAt ℂ (fun v => g v / k v) t ∧
+          ∀ᶠ v in 𝓝 t, DefinedWithPowers I P (Function.update env x v) a ∧ k v ≠ 0 :=
+      ⟨hg.div hk h0, hd.and (hk.continuousAt.eventually_ne h0)⟩
+    cases ho with
+    | sin =>
+      intro hd
+      obtain ⟨h, hd⟩ := ih hd
+      exact ⟨(Complex.analyticAt_sin (x := f t)).comp h, hd⟩
+    | cos =>
+      intro hd
+      obtain ⟨h, hd⟩ := ih hd
+      exact ⟨(Complex.analyticAt_cos (x := f t)).comp h, hd⟩
+    | tan =>
+      intro hd
+      obtain ⟨h, he⟩ := ih hd.1
+      exact quotient (Complex.analyticAt_sin.comp h) (Complex.analyticAt_cos.comp h) hd.2 he
+    | cot =>
+      intro hd
+      obtain ⟨h, he⟩ := ih hd.1
+      exact quotient (Complex.analyticAt_cos.comp h) (Complex.analyticAt_sin.comp h) hd.2 he
+    | sech =>
+      intro hd
+      obtain ⟨h, he⟩ := ih hd.1
+      exact quotient analyticAt_const (Complex.analyticAt_cosh.comp h) hd.2 he
+    | csch =>
+      intro hd
+      obtain ⟨h, he⟩ := ih hd.1
+      exact quotient analyticAt_const (Complex.analyticAt_sinh.comp h) hd.2 he
+    | coth =>
+      intro hd
+      obtain ⟨h, he⟩ := ih hd.1
+      exact quotient (Complex.analyticAt_cosh.comp h) (Complex.analyticAt_sinh.comp h) hd.2 he
   | @pow a q _ hq ih =>
     intro hd
     let f := fun v : ℂ => evalWithPowers I P (Function.update env x v) a
@@ -138,6 +187,7 @@ macro "analytic_power_expression" : tactic => `(tactic|
     | apply AnalyticPowerExpression.sub
     | apply AnalyticPowerExpression.mul
     | apply AnalyticPowerExpression.div
-    | refine AnalyticPowerExpression.pow ?_ (by decide))
+    | refine AnalyticPowerExpression.pow ?_ (by decide)
+    | refine AnalyticPowerExpression.meromorphic (by constructor) ?_)
 
 end OSR.Toolkit
