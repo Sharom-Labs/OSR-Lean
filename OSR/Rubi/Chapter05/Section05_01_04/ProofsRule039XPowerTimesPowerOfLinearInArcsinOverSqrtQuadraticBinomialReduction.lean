@@ -1,6 +1,7 @@
 module
 
 public import OSR.FractionalPower.Functions
+import OSR.Toolkit.ConditionWeakening
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.Chapter05.Section05_01_04.StatedRules001To060
 import Mathlib.Data.String.Basic
@@ -168,25 +169,26 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 variable [CharZero 𝕜]
 
 /-- 5.1.4 #33: splitting into two integrals. -/
-theorem rubi05_01_04Rule039XPowerTimesPowerOfLinearInArcsinOverSqrtQuadraticBinomialReductionNondegenerate_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
-    (ic : InverseFunctionDerivativeLaws I) (oc : StrictOrderLaws I)
-    (ord : (∀ a, I.lt 1 a → ¬a = 0 ∧ ¬a + -1 = 0 ∧ ¬2 * a + -1 = 0) ∧
-      ∀ a, I.lt a (-1) → ¬a = 0 ∧ ¬a + 1 = 0 ∧ ¬2 * a + 1 = 0) :
-    ReductionHoldsForAllExponents I P "x" rubi05_01_04Rule039XPowerTimesPowerOfLinearInArcsinOverSqrtQuadraticBinomialReductionNondegenerate.conditions
-      rubi05_01_04Rule039XPowerTimesPowerOfLinearInArcsinOverSqrtQuadraticBinomialReductionNondegenerate.body rubi05_01_04Rule039XPowerTimesPowerOfLinearInArcsinOverSqrtQuadraticBinomialReductionNondegenerate.result
-      rubi05_01_04Rule039XPowerTimesPowerOfLinearInArcsinOverSqrtQuadraticBinomialReductionNondegenerate.integrals := by
+def rubi05_01_04Rule039XPowerTimesPowerOfLinearInArcsinOverSqrtQuadraticBinomialReductionWithDenominatorConditions : CalculusRule := { rubi05_01_04Rule039XPowerTimesPowerOfLinearInArcsinOverSqrtQuadraticBinomialReductionNondegenerate with
+  id := "integration.rubi05_01_04Rule039XPowerTimesPowerOfLinearInArcsinOverSqrtQuadraticBinomialReductionWithDenominatorConditions"
+  legacyId := some "rubi:5 Inverse trig functions/5.1 Inverse sine/5.1.4 (f x)^m (d+e x^2)^p (a+b arcsin(c x))^n:33"
+  conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0), .ne (.app2 .mul (.var "e") (.var "m")) (.int 0)] }
+
+theorem rubi05_01_04Rule039XPowerTimesPowerOfLinearInArcsinOverSqrtQuadraticBinomialReductionWithDenominatorConditions_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
+    (ic : InverseFunctionDerivativeLaws I) :
+    ReductionHoldsForAllExponents I P "x" rubi05_01_04Rule039XPowerTimesPowerOfLinearInArcsinOverSqrtQuadraticBinomialReductionWithDenominatorConditions.conditions
+      rubi05_01_04Rule039XPowerTimesPowerOfLinearInArcsinOverSqrtQuadraticBinomialReductionWithDenominatorConditions.body rubi05_01_04Rule039XPowerTimesPowerOfLinearInArcsinOverSqrtQuadraticBinomialReductionWithDenominatorConditions.result
+      rubi05_01_04Rule039XPowerTimesPowerOfLinearInArcsinOverSqrtQuadraticBinomialReductionWithDenominatorConditions.integrals := by
   intro env hcs t hF
-  simp [rubi05_01_04Rule039XPowerTimesPowerOfLinearInArcsinOverSqrtQuadraticBinomialReductionNondegenerate, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hcs hF ⊢
+  simp [rubi05_01_04Rule039XPowerTimesPowerOfLinearInArcsinOverSqrtQuadraticBinomialReductionWithDenominatorConditions, rubi05_01_04Rule039XPowerTimesPowerOfLinearInArcsinOverSqrtQuadraticBinomialReductionNondegenerate, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hcs hF ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env
     "m" = m, env "n" = n at *
   simp only [K.pow_two, K.pow_neg_one] at *
   obtain ⟨⟨hba, hbb, hbc⟩, hbd, hbe⟩ := hF
-  obtain ⟨he1, ho1, hi1, hl1, hn1, hn2⟩ := hcs
+  obtain ⟨he1, hn1, hn2⟩ := hcs
   have hv1 : e = -(c ^ 2 * d) := by linear_combination he1
   subst hv1
   clear he1
-  have ho1n := oc.ne _ _ ho1
-  have hl1 := ord.1 _ hl1
   have hbbn := ic.eventually_root_defined_and_ne_zero_of_arcsin_mul (r := fun x => 1 + (-(c ^ 2 * x ^ 2))) hbb (fun x => by ring)
   have hbbr5 : ∀ᶠ x in 𝓝 t, I.rootDefined (1 + (-(c ^ 2 * x ^ 2))) 2 := hbbn.1
   have hbbs5 : ∀ᶠ x in 𝓝 t, ¬I.root (1 + (-(c ^ 2 * x ^ 2))) 2 = 0 ∨ P.powDefined
@@ -256,6 +258,23 @@ theorem rubi05_01_04Rule039XPowerTimesPowerOfLinearInArcsinOverSqrtQuadraticBino
   field_simp
   subst hz3
   grind
+
+theorem rubi05_01_04Rule039XPowerTimesPowerOfLinearInArcsinOverSqrtQuadraticBinomialReductionNondegenerate_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
+    (ic : InverseFunctionDerivativeLaws I) (oc : StrictOrderLaws I)
+    (ord : (∀ a, I.lt 1 a → ¬a = 0 ∧ ¬a + -1 = 0 ∧ ¬2 * a + -1 = 0) ∧
+      ∀ a, I.lt a (-1) → ¬a = 0 ∧ ¬a + 1 = 0 ∧ ¬2 * a + 1 = 0) :
+    ReductionHoldsForAllExponents I P "x" rubi05_01_04Rule039XPowerTimesPowerOfLinearInArcsinOverSqrtQuadraticBinomialReductionNondegenerate.conditions
+      rubi05_01_04Rule039XPowerTimesPowerOfLinearInArcsinOverSqrtQuadraticBinomialReductionNondegenerate.body rubi05_01_04Rule039XPowerTimesPowerOfLinearInArcsinOverSqrtQuadraticBinomialReductionNondegenerate.result
+      rubi05_01_04Rule039XPowerTimesPowerOfLinearInArcsinOverSqrtQuadraticBinomialReductionNondegenerate.integrals :=
+  ReductionHoldsForAllExponents.of_implied_conditions
+    (ConditionsImply.of_subset (by simp [List.Subset, rubi05_01_04Rule039XPowerTimesPowerOfLinearInArcsinOverSqrtQuadraticBinomialReductionNondegenerate, rubi05_01_04Rule039XPowerTimesPowerOfLinearInArcsinOverSqrtQuadraticBinomialReductionWithDenominatorConditions]))
+    (rubi05_01_04Rule039XPowerTimesPowerOfLinearInArcsinOverSqrtQuadraticBinomialReductionWithDenominatorConditions_holds_of_laws I P K ic)
+
+theorem rubi05_01_04Rule039XPowerTimesPowerOfLinearInArcsinOverSqrtQuadraticBinomialReductionWithDenominatorConditions_holds_real : rubi05_01_04Rule039XPowerTimesPowerOfLinearInArcsinOverSqrtQuadraticBinomialReductionWithDenominatorConditions.HoldsForAllExponents .real :=
+  rubi05_01_04Rule039XPowerTimesPowerOfLinearInArcsinOverSqrtQuadraticBinomialReductionWithDenominatorConditions_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real InverseFunctionDerivativeLaws.real
+
+theorem rubi05_01_04Rule039XPowerTimesPowerOfLinearInArcsinOverSqrtQuadraticBinomialReductionWithDenominatorConditions_holds_complex : rubi05_01_04Rule039XPowerTimesPowerOfLinearInArcsinOverSqrtQuadraticBinomialReductionWithDenominatorConditions.HoldsForAllExponents .complex :=
+  rubi05_01_04Rule039XPowerTimesPowerOfLinearInArcsinOverSqrtQuadraticBinomialReductionWithDenominatorConditions_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex
 
 theorem rubi05_01_04Rule039XPowerTimesPowerOfLinearInArcsinOverSqrtQuadraticBinomialReductionNondegenerate_holds_real : rubi05_01_04Rule039XPowerTimesPowerOfLinearInArcsinOverSqrtQuadraticBinomialReductionNondegenerate.HoldsForAllExponents .real :=
   rubi05_01_04Rule039XPowerTimesPowerOfLinearInArcsinOverSqrtQuadraticBinomialReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real InverseFunctionDerivativeLaws.real StrictOrderLaws.real
