@@ -130,8 +130,9 @@ private theorem affine_shift_holds {𝕜 : Type} [NontriviallyNormedField 𝕜] 
 
 
 theorem rubi01_02_01_03Rule090TwoLinearPowersTimesQuadraticPowerReductionDefinedAffinePowersReal_holds_real :
-    rubi01_02_01_03Rule090TwoLinearPowersTimesQuadraticPowerReductionDefinedAffinePowersReal.HoldsForAllExponents .real := by
-  refine affine_shift_holds InterpretationLaws.real (cs := rubi01_02_01_03Rule090TwoLinearPowersTimesQuadraticPowerReductionDefinedAffinePowersReal.conditions) fun env hc => ?_
+    rubi01_02_01_03Rule090TwoLinearPowersTimesQuadraticPowerReductionDefinedAffinePowersReal.HoldsForAllExponentsWithHeads rubi01_02_01_03Rule090TwoLinearPowersTimesQuadraticPowerReductionDefinedAffinePowersReal.heads .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_03Rule090TwoLinearPowersTimesQuadraticPowerReductionDefinedAffinePowersReal.heads], fun E _ => ?_⟩
+  refine affine_shift_holds (InterpretationLaws.realWithHeads E) (cs := rubi01_02_01_03Rule090TwoLinearPowersTimesQuadraticPowerReductionDefinedAffinePowersReal.conditions) fun env hc => ?_
   simp only [rubi01_02_01_03Rule090TwoLinearPowersTimesQuadraticPowerReductionDefinedAffinePowersReal, AllConditionsHold, ConditionHolds, ConditionHoldsWithPowers,
     TermIsDefined, exprValue, DefinedWithPowers, evalWithPowers, Expr.closed, Bool.false_eq_true,
     false_and, false_or, true_and, and_true, Int.cast_zero, Int.cast_one, Int.cast_neg, Int.cast_ofNat,
@@ -158,8 +159,9 @@ theorem rubi01_02_01_03Rule090TwoLinearPowersTimesQuadraticPowerReductionDefined
 
 
 theorem rubi01_02_01_03Rule090TwoLinearPowersTimesQuadraticPowerReductionDefinedAffinePowersComplex_holds_complex :
-    rubi01_02_01_03Rule090TwoLinearPowersTimesQuadraticPowerReductionDefinedAffinePowersComplex.HoldsForAllExponents .complex := by
-  refine affine_shift_holds InterpretationLaws.complex (cs := rubi01_02_01_03Rule090TwoLinearPowersTimesQuadraticPowerReductionDefinedAffinePowersComplex.conditions) fun env hc => ?_
+    rubi01_02_01_03Rule090TwoLinearPowersTimesQuadraticPowerReductionDefinedAffinePowersComplex.HoldsForAllExponentsWithHeads rubi01_02_01_03Rule090TwoLinearPowersTimesQuadraticPowerReductionDefinedAffinePowersComplex.heads .complex := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_01_03Rule090TwoLinearPowersTimesQuadraticPowerReductionDefinedAffinePowersComplex.heads], fun E _ => ?_⟩
+  refine affine_shift_holds (InterpretationLaws.complexWithHeads E) (cs := rubi01_02_01_03Rule090TwoLinearPowersTimesQuadraticPowerReductionDefinedAffinePowersComplex.conditions) fun env hc => ?_
   simp only [rubi01_02_01_03Rule090TwoLinearPowersTimesQuadraticPowerReductionDefinedAffinePowersComplex, AllConditionsHold, ConditionHolds, ConditionHoldsWithPowers,
     TermIsDefined, exprValue, DefinedWithPowers, evalWithPowers, Expr.closed, Bool.false_eq_true,
     false_and, false_or, true_and, and_true, Int.cast_zero, Int.cast_one, Int.cast_neg, Int.cast_ofNat,
@@ -200,11 +202,11 @@ theorem rubi01_02_01_03Rule090TwoLinearPowersTimesQuadraticPowerReductionDefined
 
 
 theorem rubi01_02_01_03Rule116TwoLinearPowersTimesQuadraticPowerReductionDefinedAffinePowersReal_holds_real :
-    rubi01_02_01_03Rule116TwoLinearPowersTimesQuadraticPowerReductionDefinedAffinePowersReal.HoldsForAllExponents .real := by
+    rubi01_02_01_03Rule116TwoLinearPowersTimesQuadraticPowerReductionDefinedAffinePowersReal.HoldsForAllExponentsWithHeads rubi01_02_01_03Rule116TwoLinearPowersTimesQuadraticPowerReductionDefinedAffinePowersReal.heads .real := by
   exact rubi01_02_01_03Rule090TwoLinearPowersTimesQuadraticPowerReductionDefinedAffinePowersReal_holds_real
 
 theorem rubi01_02_01_03Rule116TwoLinearPowersTimesQuadraticPowerReductionDefinedAffinePowersComplex_holds_complex :
-    rubi01_02_01_03Rule116TwoLinearPowersTimesQuadraticPowerReductionDefinedAffinePowersComplex.HoldsForAllExponents .complex := by
+    rubi01_02_01_03Rule116TwoLinearPowersTimesQuadraticPowerReductionDefinedAffinePowersComplex.HoldsForAllExponentsWithHeads rubi01_02_01_03Rule116TwoLinearPowersTimesQuadraticPowerReductionDefinedAffinePowersComplex.heads .complex := by
   exact rubi01_02_01_03Rule090TwoLinearPowersTimesQuadraticPowerReductionDefinedAffinePowersComplex_holds_complex
 
 end OSR.Rubi
