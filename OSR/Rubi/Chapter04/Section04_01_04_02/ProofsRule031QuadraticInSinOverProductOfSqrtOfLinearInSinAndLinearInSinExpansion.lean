@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_01_04_02.StatedRules001To042
+public import OSR.Rubi.Chapter04.Section04_01_04_02.StatedRules030To042WithPowersOfQuadraticInCosOrSin
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style

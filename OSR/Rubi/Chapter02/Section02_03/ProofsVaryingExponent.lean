@@ -1,7 +1,8 @@
 module
 
 public import OSR.FractionalPower.Toolkit
-public import OSR.Rubi.Chapter02.Section02_03.StatedRules001To111AndUnreleasedRule090AndVersion4_16Rules001To061
+public import OSR.Rubi.Chapter02.Section02_03.StatedRules001To035OfExpOfLinearOrBinomialInLinear
+public import OSR.Rubi.Chapter02.Section02_03.StatedRules036To051OfExpOfLinearInLinearOrQuadratic
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import OSR.Rubi.Chapter02.Section02_03.Lemmas
 import OSR.Toolkit.Exponential

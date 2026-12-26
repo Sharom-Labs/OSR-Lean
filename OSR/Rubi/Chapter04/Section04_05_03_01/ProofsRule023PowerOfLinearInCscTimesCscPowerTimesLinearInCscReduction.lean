@@ -1,7 +1,9 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_05_03_01.StatedRules001To046
+public import OSR.Rubi.Chapter04.Section04_05_03_01.StatedRules020To033OfLinearInCsc
 public import OSR.Toolkit.IntegerExponents
+import OSR.Rubi.Chapter04.Section04_05_03_01.StatedRules001To019WithPowersOfCsc
+import OSR.Rubi.Chapter04.Section04_05_03_01.StatedRules034To046WithPowersOfLinearInCsc
 import OSR.Toolkit.Secant
 import OSR.Toolkit.Trigonometric
 import OSR.Toolkit.WeakerConditions

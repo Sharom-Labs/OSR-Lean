@@ -1,9 +1,10 @@
 module
 
-public import OSR.Rubi.Chapter02.Section02_03.StatedRules001To111AndUnreleasedRule090AndVersion4_16Rules001To061
+public import OSR.Rubi.Chapter02.Section02_03.StatedRules036To051OfExpOfLinearInLinearOrQuadratic
 public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.Rubi.Stated.Common
 import OSR.Toolkit.ReductionExponent
 import OSR.Toolkit.SubstitutionRule
 

@@ -1,8 +1,8 @@
 module
 
 public import OSR.Rubi.Chapter02.Section02_03.StatedConstantFactor
-public import OSR.Rubi.Chapter02.Section02_03.StatedRules001To111AndUnreleasedRule090AndVersion4_16Rules001To061
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules022To106AndUnreleasedRule107AndVersion4_16Rules004To030
+public import OSR.Rubi.Chapter02.Section02_03.StatedRules077To111AndUnreleasedRule090OfExpOfPowersOfLinearInLogAndGeneralForms
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules089To091AndUnreleasedRule107
 public import OSR.Toolkit.BranchCuts
 public import OSR.Toolkit.ExponentialRules
