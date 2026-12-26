@@ -1,0 +1,153 @@
+module
+
+public import OSR.HeadSemantics
+public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules001To056AndVersion4_16Rules002To052
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.Chapter01.Section01_01_03_01.ProofsRules001To029 -- shake: keep (proof discovery)
+import OSR.Toolkit.BranchCutListedExpressions
+import OSR.Toolkit.ComplexCubeRootPowers
+import OSR.Toolkit.ComplexCubicBinomialCubeRoot
+import OSR.Toolkit.ComplexCubicBinomialCubeRootPowers
+import OSR.Toolkit.CubeRootConstants
+import OSR.Toolkit.RootQuadraticReadings
+import OSR.Toolkit.SubstitutionDomain
+
+/-!
+# The reciprocal cube root of a cubic binomial over ℂ
+
+The closed form of `1/(a + b x³)^(1/3)` holds off the cuts of its logarithm and its inverse tangent where `b^(1/3)` has a value. The printed rule
+leaves out negative `b`.
+-/
+
+@[expose] public section
+noncomputable section
+
+namespace OSR.Rubi
+
+open OSR.Calculus OSR.Toolkit OSR.FractionalPower Filter Topology
+
+/-- Keep the printed expression, ask for a value of the printed cube root of `b`, and leave out the cuts of the logarithm and the inverse tangent. -/
+def rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate : CalculusRule := { rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedForm with
+  id := rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedForm.id ++ "AwayFromBranchCutsNondegenerate"
+  conditions := rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedForm.conditions ++ [.defined (.pow (.var "b") (.pow (.int 3) (.int (-1))))]
+  offCutComplex := [.app2 .add (.int 1) (.pow (.app2 .mul (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.pow (.var "b") (.pow (.int 3) (.int (-1))))) (.var "x")) (.pow (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1))))) (.int (-1))))) (.pow (.app2 .root (.int 3) (.int 2)) (.int (-1)))) (.int 2)),
+    (.app2 .add (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1))))) (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.pow (.int 3) (.int (-1))))) (.var "x")))]
+  description := "Antiderivative with the cube root of a cubic binomial, off the cuts of its logarithm and inverse tangent" }
+
+def rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads : List HeadSemantics := []
+
+theorem rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_thin (E : HeadInterpretation ℂ) :
+    BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x" rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.conditions rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.body rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.offCutComplex := by
+  refine branchCutsAreThin_of_defined_near_and_varying fun env hc t hF e he => ?_
+  simp only [rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate, rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedForm, List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_assoc, forall_eq_or_imp, forall_eq] at hc hF he
+  read_rule at hc hF
+  obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex E
+  have ln : ∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation E).ln u = Complex.log u := fun _ => rfl
+  have ld : ∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation E).lnDefined u ↔ u ≠ 0 := fun _ => .rfl
+  simp only [pr, pn, Complex.cpow_neg_one, Complex.cpow_ofNat, toInt, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_two_iff, exists_int_eq_three_iff,
+    exists_int_eq_neg_one_and_true_iff, inv_three_int_or_iff, complexWithHeads_powDefined_third_iff, or_iff_of_two_thirds_not_int, complexWithHeads_powDefined_two_thirds_iff, cpow_two_thirds,
+    three_mem_slitPlane, sq, sr, ac, ad, ln, ld, one_mul, true_or, true_and, and_true, or_self] at hc hF
+  obtain ⟨a0, b0, hk⟩ := hc
+  have hq : (env "b" ^ (3⁻¹ : ℂ)) ^ 3 = env "b" := Complex.cpow_ofNat_inv_pow _ 3
+  have q0 : env "b" ^ (3⁻¹ : ℂ) ≠ 0 := Complex.cpow_ne_zero_iff.mpr (.inl b0)
+  have r0 := complex_sqrt_three_ne_zero
+  replace hF : ∀ᶠ v in 𝓝 t, env "a" + env "b" * v ^ 3 ∈ Complex.slitPlane := hF.mono fun v hv => hv.1
+  obtain ⟨V1, V2, -⟩ := cubic_binomial_powers_vary (t := t) complex_sqrt_three_sq q0 a0 hF
+  rcases he with rfl | rfl
+  · refine ⟨?_, V1.congr fun v => by simp [evalWithPowers, pr, sq, Complex.cpow_neg_one, mul_assoc]⟩
+    filter_upwards [nhdsWithin_le_nhds hF] with v hu
+    have w0 := (complex_cube_root_of_cubic_binomial hu).2.1
+    read_rule
+    simp only [pr, pn, Complex.cpow_neg_one, Complex.cpow_ofNat, toInt, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_two_iff, exists_int_eq_three_iff,
+    exists_int_eq_neg_one_and_true_iff, inv_three_int_or_iff, complexWithHeads_powDefined_third_iff, or_iff_of_two_thirds_not_int, complexWithHeads_powDefined_two_thirds_iff, cpow_two_thirds,
+    three_mem_slitPlane, sq, sr, ac, ad, ln, ld, one_mul, true_or, true_and, and_true, or_self]
+    simp only [hk, r0, w0, hu, not_false_eq_true, true_and, and_self]
+  · refine ⟨?_, V2.congr fun v => by simp [evalWithPowers, pr, sq, Complex.cpow_neg_one, mul_assoc]⟩
+    filter_upwards [nhdsWithin_le_nhds hF] with v hu
+    have w0 := (complex_cube_root_of_cubic_binomial hu).2.1
+    read_rule
+    simp only [pr, pn, Complex.cpow_neg_one, Complex.cpow_ofNat, toInt, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_two_iff, exists_int_eq_three_iff,
+    exists_int_eq_neg_one_and_true_iff, inv_three_int_or_iff, complexWithHeads_powDefined_third_iff, or_iff_of_two_thirds_not_int, complexWithHeads_powDefined_two_thirds_iff, cpow_two_thirds,
+    three_mem_slitPlane, sq, sr, ac, ad, ln, ld, one_mul, true_or, true_and, and_true, or_self]
+    simp only [hk, r0, w0, hu, not_false_eq_true, true_and, and_self]
+
+theorem rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_complex : rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
+  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate]) (by simp [AllHeadsHaveMeaning, rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads])
+    rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_thin fun E env hc t hF hC => ?_
+  simp only [rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate, rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedForm, List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_assoc, forall_eq_or_imp, forall_eq] at hc hF hC ⊢
+  read_rule at hc hF hC ⊢
+  obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex E
+  have ln : ∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation E).ln u = Complex.log u := fun _ => rfl
+  have ld : ∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation E).lnDefined u ↔ u ≠ 0 := fun _ => .rfl
+  simp only [pr, pn, Complex.cpow_neg_one, Complex.cpow_ofNat, toInt, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_two_iff, exists_int_eq_three_iff,
+    exists_int_eq_neg_one_and_true_iff, inv_three_int_or_iff, complexWithHeads_powDefined_third_iff, or_iff_of_two_thirds_not_int, complexWithHeads_powDefined_two_thirds_iff, cpow_two_thirds,
+    three_mem_slitPlane, sq, sr, ac, ad, ln, ld, one_mul, true_or, true_and, and_true, or_self] at hc hF hC ⊢
+  obtain ⟨a0, b0, hk⟩ := hc
+  have hq : (env "b" ^ (3⁻¹ : ℂ)) ^ 3 = env "b" := Complex.cpow_ofNat_inv_pow _ 3
+  have q0 : env "b" ^ (3⁻¹ : ℂ) ≠ 0 := Complex.cpow_ne_zero_iff.mpr (.inl b0)
+  have r0 := complex_sqrt_three_ne_zero
+  refine ⟨hC.mono fun v h => ?_, ?_⟩
+  · simp only [h.1.2, h.2.2, h.2.1.1, h.1.1.1.2.2, Complex.slitPlane_ne_zero h.2.2, hk, r0, q0, OfNat.ofNat_ne_zero, pow_eq_zero_iff, mul_eq_zero, ne_eq, not_false_eq_true, true_and, and_true, or_self, and_self]
+  · have h := hC.self_of_nhds
+    exact hasDerivAt_complex_cubic_binomial_neg_one_third h.2.1.1 complex_sqrt_three_sq hq q0 h.1.2 h.2.2
+
+/-- At `a = b = 1` the conditions of the variant hold, and the integrand is defined near `x = 0`. -/
+theorem rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_instance_complex (E : HeadInterpretation ℂ) :
+    (∀ c ∈ rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.conditions, ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) (fun _ => 1) c) ∧
+      ∀ᶠ v in 𝓝 (0 : ℂ), DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) (Function.update (fun _ => 1) "x" v) rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.body := by
+  obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex E
+  have ln : ∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation E).ln u = Complex.log u := fun _ => rfl
+  have ld : ∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation E).lnDefined u ↔ u ≠ 0 := fun _ => .rfl
+  constructor
+  · simp only [rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate, rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedForm, List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_assoc, forall_eq_or_imp, forall_eq]
+    read_rule
+    simp only [pr, pn, Complex.cpow_neg_one, Complex.cpow_ofNat, toInt, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_two_iff, exists_int_eq_three_iff,
+    exists_int_eq_neg_one_and_true_iff, inv_three_int_or_iff, complexWithHeads_powDefined_third_iff, or_iff_of_two_thirds_not_int, complexWithHeads_powDefined_two_thirds_iff, cpow_two_thirds,
+    three_mem_slitPlane, sq, sr, ac, ad, ln, ld, one_mul, true_or, true_and, and_true, or_self]
+    norm_num [Complex.slitPlane]
+  · dsimp only [rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate, rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedForm]
+    read_rule
+    simp only [pr, pn, Complex.cpow_neg_one, Complex.cpow_ofNat, toInt, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_two_iff, exists_int_eq_three_iff,
+    exists_int_eq_neg_one_and_true_iff, inv_three_int_or_iff, complexWithHeads_powDefined_third_iff, or_iff_of_two_thirds_not_int, complexWithHeads_powDefined_two_thirds_iff, cpow_two_thirds,
+    three_mem_slitPlane, sq, sr, ac, ad, ln, ld, one_mul, true_or, true_and, and_true, or_self]
+    have c1 : ContinuousAt (fun v : ℂ => 1 + v ^ 3) 0 := by fun_prop
+    filter_upwards [c1.eventually (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.slitPlane]))] with v h1
+    exact ⟨h1, Complex.cpow_ne_zero_iff.mpr (.inl (Complex.slitPlane_ne_zero h1))⟩
+
+/-- The variant leaves something: with `a = b = 1`, its conditions hold, and near some point the integrand and the listed expressions are off the cuts. -/
+theorem rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_applies_complex (E : HeadInterpretation ℂ) :
+    ∃ (env : String → ℂ) (s : ℂ), (∀ c ∈ rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.conditions, ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env c) ∧
+      ∀ᶠ x in 𝓝 s, DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) (Function.update env "x" x)
+        (undefinedOnBranchCutsOf rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.body rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.offCutComplex) := by
+  obtain ⟨hc, hF⟩ := rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_instance_complex E
+  obtain ⟨s, hs⟩ := (rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_thin E _ hc _ hF).exists
+  exact ⟨_, s, hc, hs⟩
+
+/-- The printed rule fails over ℂ at `a = 1`, `b = -1` and `x = 0`: the integrand is defined there, and the printed `b^(1/3)` is `(-1)^(1/3)`, on
+the branch cut. -/
+theorem rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedForm_not_holds_complex : ¬rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedForm.HoldsForAllExponents .complex := by
+  obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
+  have ln : ∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation .none).ln u = Complex.log u := fun _ => rfl
+  have ld : ∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation .none).lnDefined u ↔ u ≠ 0 := fun _ => .rfl
+  refine not_antiderivativeHoldsForAllExponents_of_result_not_defined (I := FieldInterpretation.complex.withHeadInterpretation .none)
+    (P := PowerExtension.complexWithHeads .none) (fun s => if s = "b" then -1 else 1) 0 ?_ ?_ fun h => ?_
+  · simp only [rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedForm, List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_assoc, forall_eq_or_imp, forall_eq]
+    read_rule
+    norm_num
+  · dsimp only [rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedForm]
+    read_rule
+    simp only [pr, pn, Complex.cpow_neg_one, Complex.cpow_ofNat, toInt, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_two_iff, exists_int_eq_three_iff,
+    exists_int_eq_neg_one_and_true_iff, inv_three_int_or_iff, complexWithHeads_powDefined_third_iff, or_iff_of_two_thirds_not_int, complexWithHeads_powDefined_two_thirds_iff, cpow_two_thirds,
+    three_mem_slitPlane, sq, sr, ac, ad, ln, ld, one_mul, true_or, true_and, and_true, or_self]
+    have c1 : ContinuousAt (fun v : ℂ => 1 + -1 * v ^ 3) 0 := by fun_prop
+    filter_upwards [c1.eventually (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.slitPlane]))] with v h1
+    exact ⟨h1, Complex.cpow_ne_zero_iff.mpr (.inl (Complex.slitPlane_ne_zero h1))⟩
+  · dsimp only [rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedForm] at h
+    read_rule at h
+    simp only [pr, pn, Complex.cpow_neg_one, Complex.cpow_ofNat, toInt, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_two_iff, exists_int_eq_three_iff,
+    exists_int_eq_neg_one_and_true_iff, inv_three_int_or_iff, complexWithHeads_powDefined_third_iff, or_iff_of_two_thirds_not_int, complexWithHeads_powDefined_two_thirds_iff, cpow_two_thirds,
+    three_mem_slitPlane, sq, sr, ac, ad, ln, ld, one_mul, true_or, true_and, and_true, or_self] at h
+    replace h := h.1.2.1
+    norm_num [Complex.slitPlane] at h
+
+end OSR.Rubi
