@@ -1,10 +1,10 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
-import OSR.Toolkit.ConditionWeakening
 public import OSR.Rubi.Chapter05.Section05_01_06.StatedRules001To037
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.Toolkit.ConditionWeakening
 import OSR.Toolkit.ReductionScale
 
 @[expose] public section

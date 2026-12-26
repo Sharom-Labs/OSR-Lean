@@ -254,4 +254,78 @@ theorem rubi01_01_03_04Rule035XPowerTimesTwoBinomialPowersReductionScaleConditio
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_04Rule035XPowerTimesTwoBinomialPowersReductionScaleConditions.heads], fun E _ =>
     rubi01_01_03_04Rule035XPowerTimesTwoBinomialPowersReductionScaleConditions_holds_of_laws (InterpretationLaws.complexWithHeads E) (PositiveScaleLaws.complexWithHeads E)⟩
 
+
+def rubi01_01_03_04Rule040XPowerTimesTwoBinomialPowersReductionScaleConditions : CalculusRule := { rubi01_01_03_04Rule040XPowerTimesTwoBinomialPowersReduction with
+  id := "integration.rubi01_01_03_04Rule040XPowerTimesTwoBinomialPowersReductionScaleConditions"
+  legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.4 (e x)^m (a+b x^n)^p (c+d x^n)^q:43"
+  conditions := [.or (.int (.var "n")) (.gt (.var "e") (.int 0)),
+    .ne (.var "a") (.int 0),
+    .ne (.var "c") (.int 0),
+    .ne (.app2 .add (.var "m") (.int 1)) (.int 0)] }
+
+noncomputable def rubi01_01_03_04Rule040XPowerTimesTwoBinomialPowersReductionScaleConditions.heads : List HeadSemantics := []
+
+theorem rubi01_01_03_04Rule040XPowerTimesTwoBinomialPowersReductionScaleConditions_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (S : PositiveScaleLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi01_01_03_04Rule040XPowerTimesTwoBinomialPowersReductionScaleConditions.conditions rubi01_01_03_04Rule040XPowerTimesTwoBinomialPowersReductionScaleConditions.body rubi01_01_03_04Rule040XPowerTimesTwoBinomialPowersReductionScaleConditions.result rubi01_01_03_04Rule040XPowerTimesTwoBinomialPowersReductionScaleConditions.integrals := by
+  refine L.reduction_holds (derivative% rubi01_01_03_04Rule040XPowerTimesTwoBinomialPowersReductionScaleConditions) rfl (by decide) fun env hc x hF => ?_
+  simp only [rubi01_01_03_04Rule040XPowerTimesTwoBinomialPowersReductionScaleConditions, rubi01_01_03_04Rule040XPowerTimesTwoBinomialPowersReduction, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_false, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg,
+    Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_ofNat, Int.cast_zero, IsDifferentiableTerm] at hc hF ⊢
+  generalize env "e" = e, env "m" = m, env "a" = a, env "b" = b, env "n" = n, env "p" = p,
+      env "c" = c, env "d" = d, env "q" = q at *
+  obtain ⟨hs, H3, H6, hn1⟩ := hc
+  obtain ⟨⟨H9, H10, H11⟩, H12, H13⟩ := hF
+  have H2 := (mul_ne_zero_iff.mp (L.pow.ne_zero _ _ H9)).1
+  obtain ⟨hp3, hp6⟩ := raised_weight L S hs H9 H10
+  have hp2 := L.shift (v := e * x) (e := m + 1) (r := P.pow (e * x) m * (e * x)) 1 1 H9 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp4 := L.shift (v := e * x) (e := m + 1 + -1) (r := P.pow (e * x) m) 1 0 H9 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp5 := L.shift (v := x) (e := n + -1) (r := P.pow x n * x⁻¹) 1 (-1) H10 rfl
+    (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  simp only [hp2.2, hp4.2, hp5.2, hp6.2]
+  have hp7 := L.shift (v := a + b * P.pow x n) (e := p + 1) (r := P.pow (a + b * P.pow x n) p * (a + b
+      * P.pow x n)) 1 1 H11 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp8 := L.shift (v := c + d * P.pow x n) (e := q + 1) (r := P.pow (c + d * P.pow x n) q * (c + d
+      * P.pow x n)) 1 1 H13 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp9 := L.shift (v := a + b * P.pow x n) (e := p + 1 + -1) (r := P.pow (a + b
+      * P.pow x n) p) 1 0 H11 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp10 := L.shift (v := c + d * P.pow x n) (e := q + 1 + -1) (r := P.pow (c + d
+      * P.pow x n) q) 1 0 H13 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  simp only [hp7.2, hp8.2, hp9.2, hp10.2]
+  have hn2 : a * c * e * (m + 1) ≠ 0 := by
+    rw [show a * c * e * (m + 1) = a * c * e * (m + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (mul_ne_zero (H3) (H6)) (H2)) (hn1)
+  have hn3 : a * c * P.pow e n * (m + 1) ≠ 0 := by
+    rw [show a * c * P.pow e n * (m + 1) = P.pow e n * a * c * (m + 1) by ring]
+    exact mul_ne_zero (mul_ne_zero (mul_ne_zero ((L.alg.ne_zero _ _ hp3)) (H3)) (H6)) (hn1)
+  refine ⟨⟨⟨⟨hp6.1, H10, H11⟩, H10, H13⟩, H10⟩, ⟨⟨⟨⟨hp2.1, H10, hp7.1⟩, H10, hp8.1⟩,
+      hn2⟩, hp3, hn3⟩, ?_⟩
+  have hx1 : P.pow e n ≠ 0 := (L.alg.ne_zero _ _ hp3)
+  have hx2 : x ≠ 0 := (L.pow.ne_zero _ _ H10)
+  have hn4 : m + 1 ≠ 0 := fun h => hn1 (by linear_combination h)
+  generalize P.pow (e * x) m = X1 at *
+  generalize P.pow x n = X2 at *
+  generalize P.pow e n = X3 at *
+  generalize P.pow (a + b * X2) p = X4 at *
+  generalize P.pow (c + d * X2) q = X5 at *
+  generalize eD1 : m + 1 = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem rubi01_01_03_04Rule040XPowerTimesTwoBinomialPowersReductionScaleConditions_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule040XPowerTimesTwoBinomialPowersReductionScaleConditions.heads rubi01_01_03_04Rule040XPowerTimesTwoBinomialPowersReductionScaleConditions .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_04Rule040XPowerTimesTwoBinomialPowersReductionScaleConditions.heads], fun E _ =>
+    rubi01_01_03_04Rule040XPowerTimesTwoBinomialPowersReductionScaleConditions_holds_of_laws (InterpretationLaws.realWithHeads E) (PositiveScaleLaws.realWithHeads E)⟩
+
+theorem rubi01_01_03_04Rule040XPowerTimesTwoBinomialPowersReductionScaleConditions_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule040XPowerTimesTwoBinomialPowersReductionScaleConditions.heads rubi01_01_03_04Rule040XPowerTimesTwoBinomialPowersReductionScaleConditions .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_04Rule040XPowerTimesTwoBinomialPowersReductionScaleConditions.heads], fun E _ =>
+    rubi01_01_03_04Rule040XPowerTimesTwoBinomialPowersReductionScaleConditions_holds_of_laws (InterpretationLaws.complexWithHeads E) (PositiveScaleLaws.complexWithHeads E)⟩
+
 end OSR.Rubi

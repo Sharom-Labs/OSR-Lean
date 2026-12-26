@@ -1,6 +1,8 @@
 module
 
 import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsWeightedLinearFactorReductions
+import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsWeightedReductionBinomialOrder
+import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsWeightedReductionCombinedOrder
 import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsWeightedTotalDegreeReductions
 
 /-! # Weighted recurrences away from the printed denominator poles -/
@@ -38,4 +40,29 @@ example : DefinedSample rubi01_01_03_04Rule036XPowerTimesTwoBinomialPowersReduct
 example : DefinedSample rubi01_01_03_04Rule037XPowerTimesTwoBinomialPowersReductionDenominatorConditions := by
   norm_num [DefinedSample, coefficients, rubi01_01_03_04Rule037XPowerTimesTwoBinomialPowersReductionDenominatorConditions,
     rubi01_01_03_04Rule037XPowerTimesTwoBinomialPowersReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
+    PowerExtension.real, FieldInterpretation.real, intValue?_eq_some_iff, Real.one_rpow]
+
+example : DefinedSample rubi01_01_03_04Rule065XPowerTimesTwoBinomialPowersReductionDenominatorConditions := by
+  norm_num [DefinedSample, coefficients, rubi01_01_03_04Rule065XPowerTimesTwoBinomialPowersReductionDenominatorConditions,
+    rubi01_01_03_04Rule065XPowerTimesTwoBinomialPowersReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
+    PowerExtension.real, FieldInterpretation.real, intValue?_eq_some_iff, Real.one_rpow]
+
+example : DefinedSample rubi01_01_03_04Rule066XPowerTimesTwoBinomialPowersReductionDenominatorConditions := by
+  norm_num [DefinedSample, coefficients, rubi01_01_03_04Rule066XPowerTimesTwoBinomialPowersReductionDenominatorConditions,
+    rubi01_01_03_04Rule066XPowerTimesTwoBinomialPowersReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
+    PowerExtension.real, FieldInterpretation.real, intValue?_eq_some_iff, Real.one_rpow]
+
+example : DefinedSample rubi01_01_03_04Rule067XPowerTimesTwoBinomialPowersReductionDenominatorConditions := by
+  norm_num [DefinedSample, coefficients, rubi01_01_03_04Rule067XPowerTimesTwoBinomialPowersReductionDenominatorConditions,
+    rubi01_01_03_04Rule067XPowerTimesTwoBinomialPowersReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
+    PowerExtension.real, FieldInterpretation.real, intValue?_eq_some_iff, Real.one_rpow]
+
+example : DefinedSample rubi01_01_03_04Rule068XPowerTimesTwoBinomialPowersReductionDenominatorConditions := by
+  norm_num [DefinedSample, coefficients, rubi01_01_03_04Rule068XPowerTimesTwoBinomialPowersReductionDenominatorConditions,
+    rubi01_01_03_04Rule068XPowerTimesTwoBinomialPowersReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
+    PowerExtension.real, FieldInterpretation.real, intValue?_eq_some_iff, Real.one_rpow]
+
+example : DefinedSample rubi01_01_03_04Rule069XPowerTimesTwoBinomialPowersReductionDenominatorConditions := by
+  norm_num [DefinedSample, coefficients, rubi01_01_03_04Rule069XPowerTimesTwoBinomialPowersReductionDenominatorConditions,
+    rubi01_01_03_04Rule069XPowerTimesTwoBinomialPowersReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
     PowerExtension.real, FieldInterpretation.real, intValue?_eq_some_iff, Real.one_rpow]
