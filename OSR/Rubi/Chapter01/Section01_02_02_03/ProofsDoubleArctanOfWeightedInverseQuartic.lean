@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules034To106
 import OSR.FractionalPower.WithExt
+import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsBoundedWeightedInverseQuartic -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsRules045To106OfSqrtQuarticTrinomialInClosedForm -- shake: keep (proof discovery)
 import OSR.Toolkit.EllipticArctan
 import OSR.Toolkit.EllipticPiComplex
