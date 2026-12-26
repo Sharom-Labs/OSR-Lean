@@ -136,6 +136,12 @@ Where helpers go instead:
   Look in [docs/shared-lemmas.md](docs/shared-lemmas.md) first, and import no
   `Stated` or `Proofs` module of another section (`just check-mine` stops at one).
 
+Prefer many small files. Give each file one topic, such as a rule family or a
+group of lemmas with its helpers, and a name that says it; divide along the
+content, not at a line count. Most files should have 100 to 400 lines.
+`just check-mine` stops at a new file with more than 1,000 lines, and at one
+that already has more and grows (import lines don't count).
+
 ## 5. Machine etiquette (shared machines)
 
 - Each Lean process that imports Mathlib holds about 3 GB, or about 1.3 GB
