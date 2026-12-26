@@ -5925,6 +5925,8 @@
 =5924	real range: no parameter guards. The residual integrand uses the absolute trigonometric base; the quotient of powers retains the source sign and is locally constant wherever the source has a value. This restores negative-base points, for example b = 1, p = 2, m = -5/3 at trigonometric base -1; the printed flattened power has no real value there.
 =5925	real range: no parameter guards. Use the absolute scaled trigonometric base in the residual power and retain the source sign in the locally constant quotient. For example, take a = b = 1, p = 2, m = -5/3 where the reciprocal trigonometric base is -1. The inner power is 1 but the flattened exponent -10/3 is not an integer.
 =5926	real range: no parameter guards. Use the absolute scaled trigonometric base in the residual power and retain the source sign in the locally constant quotient. For example, take a = 3, b = c = d = m = 1, p = 2, n = -5/3 where the reciprocal trigonometric base is -1. The inner power is 1 but the flattened exponent -10/3 is not an integer.
+=5927	strengthened: Over ℂ the reduction needs no cut of x when m is an integer. The unchanged factors retain their original domains. For c = −1, m = 3, k(m) = 1, binomial coefficients all 1 and p = 3/2 where present, x = −1 was excluded even though the formula holds near it. Without integrality, c = i and m = 1/2 give an integrand defined near that same x, but the residual x^(1/2) has no value there.
+=5928	strengthened: Over ℂ the reduction needs no cut of x when m is an integer. The unchanged factors retain their original domains. For c = −1, m = 3, k(m) = 1, n = 2, binomial coefficients all 1 and p = 3/2 where present, x = −1 was excluded even though the formula holds near it. Without integrality, c = i and m = 1/2 give an integrand defined near that same x, but the residual x^(1/2) has no value there.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -18780,3 +18782,13 @@ integration.rubi04_05_04_02Rule045PowerOfLinearInSecTimesSecPowerTimesQuadraticI
 integration.rubi04_05_04_02Rule046PowerOfLinearInCscTimesCscPowerTimesQuadraticInCscRewritingAbsoluteBase	=5926
 integration.rubi04_05_04_02Rule047PowerOfLinearInSecTimesSecPowerTimesQuadraticBinomialInSecRewritingAbsoluteBase	=5926
 integration.rubi04_05_04_02Rule048PowerOfLinearInCscTimesCscPowerTimesQuadraticBinomialInCscRewritingAbsoluteBase	=5926
+integration.rubi01_01_02_02Rule031XPowerTimesQuadraticBinomialPowerRewritingIntegralXPowers	=5927
+integration.rubi01_01_02_02Rule034XPowerTimesQuadraticBinomialPowerRewritingIntegralXPowers	=5927
+integration.rubi01_01_02_02Rule038XPowerOverQuadraticBinomialRewritingIntegralXPowers	=5927
+integration.rubi01_01_03_02Rule089XPowerTimesBinomialPowerRewritingIntegralXPowers	=5928
+integration.rubi01_01_03_02Rule090XPowerTimesTwoBinomialPowersRewritingIntegralXPowers	=5928
+integration.rubi01_01_03_02Rule098XPowerTimesBinomialPowerRewritingIntegralXPowers	=5928
+integration.rubi01_01_03_02Rule099XPowerTimesTwoBinomialPowersRewritingIntegralXPowers	=5928
+integration.rubi01_01_03_02Rule102XPowerOverBinomialRewritingIntegralXPowers	=5928
+integration.rubi01_01_03_02Version4_16Rule074XPowerTimesBinomialPowerRewritingIntegralXPowers	=5928
+integration.rubi01_01_03_02Version4_16Rule075XPowerTimesTwoBinomialPowersRewritingIntegralXPowers	=5928
