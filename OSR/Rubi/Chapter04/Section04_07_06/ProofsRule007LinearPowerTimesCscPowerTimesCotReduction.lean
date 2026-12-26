@@ -1,0 +1,207 @@
+module
+
+public import OSR.FractionalPower.Functions
+public import OSR.Rubi.Chapter04.Section04_07_06.StatedRules001To024
+import OSR.Decide
+import OSR.IntegrationFindings
+import OSR.Rubi.Chapter04.Section04_07_06.Lemmas.PartsForIntegerPowers
+import OSR.Toolkit.General
+import OSR.Toolkit.Trigonometric
+import OSR.Toolkit.WeakerConditions
+
+@[expose] public section
+noncomputable section
+
+/-! # Rubi section 4.7.6: proofs (core v2 layout, docs/core-v2.md) -/
+
+namespace OSR.Rubi
+
+section
+open OSR OSR.Calculus OSR.IntegrationFindings
+open OSR.Toolkit (provenanceFromIntegrationRulesAndRubi)
+
+/-- integration.rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReduction with non-degeneracy conditions (numerically checked) -/
+def rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionNondegenerate : CalculusRule where
+  id := "integration.rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionNondegenerate"; legacyId := some "rubi:4 Trig functions/4.7 Miscellaneous/4.7.6 (c+d x)^m trig(a+b x)^n trig(a+b x)^p:7"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "m")) (.pow (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.var "n"))) (.pow (.app1 .cot (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.var "p")))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "m"))) (.pow (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.var "n"))) (.pow (.app2 .mul (.var "b") (.var "n")) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.var "m")) (.pow (.app2 .mul (.var "b") (.var "n")) (.int (-1)))) (.var "I1")))
+  integrals := [("I1", (.app2 .mul (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1)))) (.pow (.app1 .csc (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x")))) (.var "n"))))]
+  independent := ["a", "b", "c", "d", "n", "m", "p"]
+  conditions := [.eq (.var "p") (.int 1),
+    .gt (.var "m") (.int 0),
+    .ne (.app2 .mul (.var "b") (.var "n")) (.int 0)]
+  priority := 10608
+  description := "RUBI 4.7.6 #7"
+  provenance := Toolkit.provenanceFromIntegrationRulesAndRubi "rubi:4 Trig functions/4.7 Miscellaneous/4.7.6 (c+d x)^m trig(a+b x)^n trig(a+b x)^p:7" "4 Trig functions/4.7 Miscellaneous/4.7.6 (c+d x)^m trig(a+b x)^n trig(a+b x)^p.m#7"
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
+variable [CharZero 𝕜]
+
+omit [CharZero 𝕜] in
+/-- 4.7.6 #7: lowering `m` by 1. -/
+theorem rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionNondegenerate_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
+    (fc : TrigAndExpLaws I) (oc : StrictOrderLaws I) :
+    ReductionHoldsForAllExponents I P "x" rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionNondegenerate.conditions
+      rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionNondegenerate.body rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionNondegenerate.result
+      rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionNondegenerate.integrals := by
+  intro env hcs t hF
+  simp [rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionNondegenerate, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "m" = m, env "n" = n, env
+    "p" = p at *
+  simp only [K.pow_neg_one] at *
+  obtain ⟨⟨hb1, hb2, hb3⟩, hb4, hb5⟩ := hF
+  obtain ⟨he1, ho1, hn1, hn2⟩ := hcs
+  subst he1
+  have ho1n := oc.ne _ _ ho1
+  simp only [K.pow_one] at *
+  have hb10 := K.ne_zero _ _ hb1.self_of_nhds
+  have hb20 := fc.csc_ne _ hb2.self_of_nhds
+  have hb30 := K.ne_zero _ _ hb3.self_of_nhds
+  have hb40 := fc.cot_ne _ hb4.self_of_nhds
+  have hb50 := K.ne_zero _ _ hb5.self_of_nhds
+  have hd1 : ∀ᶠ x in 𝓝 t, P.powDefined (c + d * x) (m + (-1)) :=
+    hb1.mono fun x h => K.defined_of_eq_add_int (-1) h (by push_cast; ring)
+  refine ⟨by tauto, fun Φ h1 => ⟨by tauto, ?_⟩⟩
+  refine (((((K.hasDerivAt_comp_div (f := fun v => c + d * v) hb1.self_of_nhds
+    (((hasDerivAt_id' t).const_mul _).const_add _)).fun_mul
+    (K.hasDerivAt_comp_div (f := fun v => I.fn UnaryOperation.csc (a + b * v)) hb3.self_of_nhds
+    (hasDerivAt_fun_comp (f := fun v => a + b * v) (Toolkit.hasDerivAt_fieldInterpretation_csc fc hb20) (((hasDerivAt_id' t).const_mul _).const_add
+    _)))).mul_const _).fun_neg).fun_add (h1.const_mul _)).congr_deriv ?_
+  have hp1 : P.pow (c + d * t) (m + (-1)) = P.pow (c + d * t) m / (c + d * t) ^ 1 := by
+    rw [K.pow_eq_pow_mul_of_eq_add_nat hb10 m (m + (-1)) 1 (by push_cast; ring)]
+    exact (mul_div_cancel_right₀ _ (pow_ne_zero _ hb10)).symm
+  simp only [hp1]
+  clear hb1 hb2 hb3 hb4 hb5 hd1 h1 hp1
+  simp only [fc.cot_eq, fc.csc_eq] at *
+  generalize P.pow ((I.sin (a + b * t))⁻¹) n = W1 at *
+  generalize P.pow (c + d * t) (m + (-1)) = W2 at *
+  generalize P.pow (c + d * t) m = W3 at *
+  have hsc3 := fc.sq (a + b * t)
+  generalize I.sin (a + b * t) = sn1 at *
+  generalize I.cos (a + b * t) = cs1 at *
+  generalize hz1 : c + d * t = z1 at *
+  have hb3_sn1 : sn1 ≠ 0 := by
+    rintro rfl
+    simp at hb30
+  have hb5_cs1 : cs1 ≠ 0 := by
+    rintro rfl
+    simp at hb50
+  have hb5_sn1 : sn1 ≠ 0 := by
+    rintro rfl
+    simp at hb50
+  field_simp
+  subst hz1
+  grind
+
+theorem rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionNondegenerate_holds_real : rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionNondegenerate.HoldsForAllExponents .real :=
+  rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real TrigAndExpLaws.real StrictOrderLaws.real
+
+theorem rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionNondegenerate_holds_complex : rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionNondegenerate.HoldsForAllExponents .complex :=
+  rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
+    StrictOrderLaws.complex
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
+
+/-- 4.7.6 #7 for integer exponents, in any interpretation with the usual derivatives. -/
+theorem rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionNondegenerate_holds_of_laws_integer_exponents (I : FieldInterpretation 𝕜) (fc : TrigAndExpLaws I)
+    (hlt : ∀ q r : ℚ, I.lt (q : 𝕜) (r : 𝕜) ↔ q < r) :
+    ReductionHolds I "x" rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionNondegenerate.conditions rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionNondegenerate.body
+      rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionNondegenerate.result rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionNondegenerate.integrals := by
+  intro env hcs t hF
+  rcases hm : I.toInt? (env "m") with _ | m
+  · simpa [rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionNondegenerate, Defined, eval, hm] using hF.self_of_nhds
+  rcases hn : I.toInt? (env "n") with _ | n
+  · simpa [rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionNondegenerate, Defined, eval, hn] using hF.self_of_nhds
+  have em := (I.toInt?_eq _ _).1 hm
+  have en := (I.toInt?_eq _ _).1 hn
+  have hp : env "p" = 1 := by
+    simpa [rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionNondegenerate, Condition.Holds, Defined, eval] using hcs (.eq (.var "p") (.int 1))
+      (by simp [rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionNondegenerate])
+  simp [rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionNondegenerate, Condition.Holds, Defined, eval, assignmentWithIntegralValues, hm, hn, hp,
+    Toolkit.toInt_sub_one hm] at hcs hF ⊢
+  obtain ⟨hm0, hb, hn0⟩ := hcs
+  have hm0 := Section04_07_06.int_pos_of_lt hlt em hm0
+  obtain ⟨⟨h1, h2, h3⟩, h4⟩ := hF
+  have hsin := fc.csc_ne _ h2.self_of_nhds
+  refine ⟨⟨fun h => absurd h (by omega), h2, h3⟩, fun Φ hΦ => ⟨⟨⟨h1, h2, h3⟩, hb, hn0⟩, ?_⟩⟩
+  have hS := (Toolkit.hasDerivAt_fieldInterpretation_csc fc hsin).comp t (Section04_07_06.hasDerivAt_affine (env "a") (env "b") t)
+  have hs : I.fn .csc (env "a" + env "b" * t) ≠ 0 := by
+    rw [fc.csc_eq]; exact inv_ne_zero hsin
+  rw [em]
+  rw [en] at hn0 ⊢
+  have hΦ' : HasDerivAt (Φ "I1") ((env "c" + env "d" * t) ^ (m + -1) *
+      I.fn .csc (env "a" + env "b" * t) ^ (n - 1 + 1)) t := by simpa using hΦ
+  have key := Section04_07_06.hasDerivAt_zpow_mul_zpow_parts (n := n - 1) (K := (-((n : 𝕜)⁻¹ * (env "b")⁻¹)))
+    (Section04_07_06.hasDerivAt_affine (env "c") (env "d") t) hS hm0 (.inl hs) rfl hΦ'
+  simp only [sub_add_cancel, Function.comp_apply] at key
+  refine (key.congr_deriv ?_).congr_of_eventuallyEq (.of_forall fun x => ?_)
+  · rw [zpow_sub_one₀ hs]
+    simp only [fc.cot_eq, fc.csc_eq]
+    push_cast
+    field_simp
+    ring
+  · ring
+
+theorem rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionNondegenerate_holds_real_integer_exponents : rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionNondegenerate.Holds .real :=
+  rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionNondegenerate_holds_of_laws_integer_exponents FieldInterpretation.real TrigAndExpLaws.real FieldInterpretation.real_lt_ratCast_iff
+
+end
+
+end OSR.Rubi
+
+/-! ## Rules proved by a record with the same or weaker conditions -/
+
+theorem OSR.Rubi.rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReduction_holds_complex : rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReduction.HoldsForAllExponents .complex :=
+  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionNondegenerate) rfl [(.ne (.app2 .mul (.var "b") (.var "n")) (.int 0))]
+    (by simp [rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReduction, rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionNondegenerate]) (by
+      intro env h
+      have h0 := h (.ne (.var "b") (.int 0)) (by simp [rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReduction])
+      have h1 := h (.ne (.var "n") (.int 0)) (by simp [rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReduction])
+      norm_num [FractionalPower.ConditionHoldsWithPowers, FractionalPower.DefinedWithPowers, FractionalPower.evalWithPowers, FractionalPower.PowerExtension.real, FractionalPower.PowerExtension.complex, Real.rpow_neg_one, Complex.cpow_neg_one, FieldInterpretation.complex] at h0 h1 ⊢ <;>
+        (repeat' apply And.intro) <;> first
+        | assumption
+        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
+        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
+        | grind
+        | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
+    rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionNondegenerate_holds_complex
+
+theorem OSR.Rubi.rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReduction_holds_real : rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReduction.HoldsForAllExponents .real :=
+  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionNondegenerate) rfl [(.ne (.app2 .mul (.var "b") (.var "n")) (.int 0))]
+    (by simp [rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReduction, rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionNondegenerate]) (by
+      intro env h
+      have h0 := h (.ne (.var "b") (.int 0)) (by simp [rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReduction])
+      have h1 := h (.ne (.var "n") (.int 0)) (by simp [rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReduction])
+      norm_num [FractionalPower.ConditionHoldsWithPowers, FractionalPower.DefinedWithPowers, FractionalPower.evalWithPowers, FractionalPower.PowerExtension.real, FractionalPower.PowerExtension.complex, Real.rpow_neg_one, Complex.cpow_neg_one, FieldInterpretation.real] at h0 h1 ⊢ <;>
+        (repeat' apply And.intro) <;> first
+        | assumption
+        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
+        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
+        | grind)
+    rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionNondegenerate_holds_real
+
+theorem OSR.Rubi.rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReduction_holds_real_integer_exponents : rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReduction.Holds .real :=
+  Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionNondegenerate) rfl [(.ne (.app2 .mul (.var "b") (.var "n")) (.int 0))]
+    (by simp [rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReduction, rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionNondegenerate]) (by
+      intro env h
+      have h0 := h (.ne (.var "b") (.int 0)) (by simp [rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReduction])
+      have h1 := h (.ne (.var "n") (.int 0)) (by simp [rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReduction])
+      norm_num [Condition.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, FieldInterpretation.real] at h0 h1 ⊢ <;>
+        (repeat' apply And.intro) <;> first
+        | assumption
+        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
+        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
+        | grind)
+    rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionNondegenerate_holds_real_integer_exponents

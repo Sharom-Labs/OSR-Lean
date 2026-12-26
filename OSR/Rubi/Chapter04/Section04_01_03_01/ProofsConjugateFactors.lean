@@ -2,8 +2,19 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_01_03_01.StatedRules002To046
 public import OSR.Toolkit.LinearCombination
-import OSR.Rubi.Chapter04.Section04_01_03_01.ProofsRules002To025OfLinearInSinAndTwoPowersOfLinearInSin -- shake: keep (proof discovery)
-import OSR.Toolkit.ReductionFormula
+import OSR.Rubi.Chapter04.Section04_01_03_01.ProofsRule005TwoPowersOfLinearInSinTimesLinearInSinClosedForm -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_03_01.ProofsRule008TwoPowersOfLinearInSinTimesLinearInSinReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_03_01.ProofsRule009TwoPowersOfLinearInSinTimesLinearInSinClosedForm -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_03_01.ProofsRule018TwoPowersOfLinearInSinTimesLinearInSinReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_03_01.ProofsRule019TwoPowersOfLinearInSinTimesLinearInSinReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_03_01.ProofsRule022TwoPowersOfLinearInSinTimesLinearInSinExpansion -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_03_01.ProofsRule023SquareOfLinearInSinTimesPowerOfLinearInSinTimesLinearInSinReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_03_01.ProofsRules002To004WithPowersOfLinearInSin -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_03_01.ProofsRules006To007OfLinearInSin -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_03_01.ProofsRules010To012OfTwoPowersOfLinearInSinAndLinearInSinByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_03_01.ProofsRules013To017OfLinearInSin -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_03_01.ProofsRules020To021WithPowersOfLinearInSinByExpansion -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_03_01.ProofsRules024To025OfTwoPowersOfLinearInSinAndLinearInSinByReduction -- shake: keep (proof discovery)
 
 @[expose] public section
 
