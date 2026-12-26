@@ -1,5 +1,5 @@
 {
- "commit": "ae2dcee1",
+ "commit": "25345de4",
  "units": {
   "Chapter01.Section01_01_01_03.ProofsRules001To025": {
    "unit": "Chapter01.Section01_01_01_03.ProofsRules001To025",
@@ -2471,9 +2471,9 @@
     "hard": 1
    }
   },
-  "Chapter01.Section01_03_03.ProofsRules006To015": {
-   "unit": "Chapter01.Section01_03_03.ProofsRules006To015",
-   "path": "OSR/Rubi/Chapter01/Section01_03_03/ProofsRules006To015.lean",
+  "Chapter01.Section01_03_03.ProofsSexticPower": {
+   "unit": "Chapter01.Section01_03_03.ProofsSexticPower",
+   "path": "OSR/Rubi/Chapter01/Section01_03_03/ProofsSexticPower.lean",
    "section": "1.3.3",
    "title": "P(x)^p",
    "chapter": 1,
@@ -2485,17 +2485,17 @@
      "id": "integration.rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewriting",
      "declaration": "OSR.Rubi.rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewriting",
      "theorems": [
-      "OSR.Rubi.rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewriting_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewriting_holds_complex",
-      "OSR.Rubi.rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewriting_not_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewriting_not_holds_complex"
+      "OSR.Rubi.rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewriting_holds_real_integer_exponents",
+      "OSR.Rubi.rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewriting_holds_real",
+      "OSR.Rubi.rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewriting_not_holds_real_integer_exponents",
+      "OSR.Rubi.rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewriting_not_holds_real"
      ],
      "status": {
-      "R": "not applicable",
-      "C": "unproved"
+      "R": "unproved",
+      "C": "proved"
      },
      "open": [
-      "C"
+      "R"
      ],
      "task": "prove or refute",
      "pattern": "Int[Multiply[u., Power[Q6_, p_]], x_symbol]",
@@ -2507,12 +2507,12 @@
      "special_functions": [],
      "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.",
      "difficulty": "hard",
-     "score": 13.64,
+     "score": 10.92,
      "similar": {
-      "rule": "1.3.1 #9",
-      "theorem": "OSR.Rubi.rubi01_03_01Rule009PolynomialPowerRewriting_holds_real",
-      "module": "OSR.Rubi.Chapter01.Section01_03_01.ProofsPolynomialReductions",
-      "similarity": 0.69
+      "rule": "1.3.3 #19",
+      "theorem": "OSR.Rubi.rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingQuadraticFactors_holds_complex",
+      "module": "OSR.Rubi.Chapter01.Section01_03_03.ProofsSexticQuadratics",
+      "similarity": 1.0
      }
     }
    ],
@@ -2905,56 +2905,6 @@
     "hard": 1
    }
   },
-  "Chapter01.Section01_04_03.ProofsRules056To059OfPolynomialAndCubicBinomialPowerByRewriting": {
-   "unit": "Chapter01.Section01_04_03.ProofsRules056To059OfPolynomialAndCubicBinomialPowerByRewriting",
-   "path": "OSR/Rubi/Chapter01/Section01_04_03/ProofsRules056To059OfPolynomialAndCubicBinomialPowerByRewriting.lean",
-   "section": "1.4.3",
-   "title": "Miscellaneous algebraic functions",
-   "chapter": 1,
-   "provisional": false,
-   "items": [
-    {
-     "rule": "1.4.3 #33",
-     "numbering": "release",
-     "id": "integration.rubi01_04_03Rule033TwoPolynomialPowersTimesSqrtOfSumOfXPowerAndSqrtQuarticBinomialExpansion",
-     "declaration": "OSR.Rubi.rubi01_04_03Rule033TwoPolynomialPowersTimesSqrtOfSumOfXPowerAndSqrtQuarticBinomialExpansion",
-     "theorems": [
-      "OSR.Rubi.rubi01_04_03Rule033TwoPolynomialPowersTimesSqrtOfSumOfXPowerAndSqrtQuarticBinomialExpansion_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_04_03Rule033TwoPolynomialPowersTimesSqrtOfSumOfXPowerAndSqrtQuarticBinomialExpansion_holds_complex",
-      "OSR.Rubi.rubi01_04_03Rule033TwoPolynomialPowersTimesSqrtOfSumOfXPowerAndSqrtQuarticBinomialExpansion_not_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_04_03Rule033TwoPolynomialPowersTimesSqrtOfSumOfXPowerAndSqrtQuarticBinomialExpansion_not_holds_complex"
-     ],
-     "status": {
-      "R": "not applicable",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Add[c., Multiply[d., x_]], m.], Sqrt[Add[Multiply[b., Power[x_, 2]], Sqrt[Add[a_, Multiply[e., Power[x_, 4]]]]]], Power[Sqrt[Add[a_, Multiply[e., Power[x_, 4]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, m}, x], EqQ[e, Power[b, 2]], GtQ[a, 0]}",
-     "result": "Add[Star[Multiply[Add[1, Multiply[-1, ImaginaryI]], Power[2, -1]], Int[Multiply[Power[Add[c, Multiply[d, x]], m], Power[Sqrt[Add[Sqrt[a], Multiply[-1, ImaginaryI, b, Power[x, 2]]]], -1]], x]], Star[Multiply[Add[1, ImaginaryI], Power[2, -1]], Int[Multiply[Power[Add[c, Multiply[d, x]], m], Power[Sqrt[Add[Sqrt[a], Multiply[ImaginaryI, b, Power[x, 2]]]], -1]], x]]]",
-     "exponents": "symbolic exponent (m): fully proved only with a proof for all exponents and the rule's heads",
-     "residual_integrals": 2,
-     "placeholder_result": false,
-     "special_functions": [],
-     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.",
-     "difficulty": "hard",
-     "score": 6.47,
-     "similar": {
-      "rule": "1.4.3 #11",
-      "theorem": "OSR.Rubi.rubi01_04_03Rule011OneOverProductOfLinearAndTwoSqrtsOfQuadraticBinomialExpansion_holds_real",
-      "module": "OSR.Rubi.Chapter01.Section01_04_03.ProofsRules001To027ByExpansion",
-      "similarity": 0.84
-     }
-    }
-   ],
-   "claimed_by": "",
-   "counts": {
-    "hard": 1
-   }
-  },
   "Chapter04.Section04_01_01_02.ProofsRule037CosPowerTimesPowerOfLinearInSinClosedForm": {
    "unit": "Chapter04.Section04_01_01_02.ProofsRule037CosPowerTimesPowerOfLinearInSinClosedForm",
    "path": "OSR/Rubi/Chapter04/Section04_01_01_02/ProofsRule037CosPowerTimesPowerOfLinearInSinClosedForm.lean",
@@ -3270,58 +3220,6 @@
    "claimed_by": "",
    "counts": {
     "medium": 1
-   }
-  },
-  "Chapter04.Section04_05_01_04.ProofsRule011CotPowerTimesPowerOfLinearInCscClosedForm": {
-   "unit": "Chapter04.Section04_05_01_04.ProofsRule011CotPowerTimesPowerOfLinearInCscClosedForm",
-   "path": "OSR/Rubi/Chapter04/Section04_05_01_04/ProofsRule011CotPowerTimesPowerOfLinearInCscClosedForm.lean",
-   "section": "4.5.1.4",
-   "title": "(d tan)^n (a+b sec)^m",
-   "chapter": 4,
-   "provisional": false,
-   "items": [
-    {
-     "rule": "4.5.1.4 #11",
-     "numbering": "release",
-     "id": "integration.rubi04_05_01_04Rule011CotPowerTimesPowerOfLinearInCscClosedForm",
-     "declaration": "OSR.Rubi.rubi04_05_01_04Rule011CotPowerTimesPowerOfLinearInCscClosedForm",
-     "theorems": [
-      "OSR.Rubi.rubi04_05_01_04Rule011CotPowerTimesPowerOfLinearInCscClosedForm_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi04_05_01_04Rule011CotPowerTimesPowerOfLinearInCscClosedForm_holds_complex",
-      "OSR.Rubi.rubi04_05_01_04Rule011CotPowerTimesPowerOfLinearInCscClosedForm_not_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi04_05_01_04Rule011CotPowerTimesPowerOfLinearInCscClosedForm_not_holds_complex"
-     ],
-     "status": {
-      "R": "proved",
-      "C": "unproved"
-     },
-     "open": [
-      "C"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Power[Multiply[e., cot[Add[c., Multiply[d., x_]]]], m_], Power[Add[a_, Multiply[b., csc[Add[c., Multiply[d., x_]]]]], n_]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, m, n}, x], EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0], Not[IntegerQ[n]]}",
-     "result": "Multiply[-1, Power[2, Add[m, n, 1]], Power[Multiply[e, Cot[Add[c, Multiply[d, x]]]], Add[m, 1]], Power[Add[a, Multiply[b, Csc[Add[c, Multiply[d, x]]]]], n], Power[Multiply[d, e, Add[m, 1]], -1], Power[Multiply[a, Power[Add[a, Multiply[b, Csc[Add[c, Multiply[d, x]]]]], -1]], Add[m, n, 1]], AppellF1[Multiply[Add[m, 1], Power[2, -1]], Add[m, n], 1, Multiply[Add[m, 3], Power[2, -1]], Multiply[-1, Add[a, Multiply[-1, b, Csc[Add[c, Multiply[d, x]]]]], Power[Add[a, Multiply[b, Csc[Add[c, Multiply[d, x]]]]], -1]], Multiply[Add[a, Multiply[-1, b, Csc[Add[c, Multiply[d, x]]]]], Power[Add[a, Multiply[b, Csc[Add[c, Multiply[d, x]]]]], -1]]]]",
-     "exponents": "symbolic exponent (m, n): fully proved only with a proof for all exponents and the rule's heads",
-     "residual_integrals": 0,
-     "placeholder_result": false,
-     "special_functions": [
-      "AppellF1"
-     ],
-     "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.",
-     "difficulty": "hard",
-     "score": 9.08,
-     "similar": {
-      "rule": "4.5.1.4 #11",
-      "theorem": "OSR.Rubi.rubi04_05_01_04Rule011CotPowerTimesPowerOfLinearInCscClosedFormNondegenerate_holds_real",
-      "module": "OSR.Rubi.Chapter04.Section04_05_01_04.ProofsRule011CotPowerTimesPowerOfLinearInCscClosedForm",
-      "similarity": 1.0
-     }
-    }
-   ],
-   "claimed_by": "",
-   "counts": {
-    "hard": 1
    }
   },
   "Chapter04.Section04_05_02_02.ProofsCosecantPowerRootComplex": {

@@ -1,16 +1,16 @@
-# Chapter01.Section01_03_03.ProofsRules006To015: 1.3.3 P(x)^p
+# Chapter01.Section01_03_03.ProofsSexticPower: 1.3.3 P(x)^p
 
-File: `OSR/Rubi/Chapter01/Section01_03_03/ProofsRules006To015.lean`. Claimed by: nobody (open).
+File: `OSR/Rubi/Chapter01/Section01_03_03/ProofsSexticPower.lean`. Claimed by: nobody (open).
 Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn).
 
 1 open rules, easiest first.
 ### 1.3.3 #19 `rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewriting` (hard)
 
-- Open: ℂ; ℝ not applicable, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewriting_holds_complex_integer_exponents`, `rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewriting_holds_complex` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
+- Open: ℝ; ℝ unproved, ℂ proved. Task: prove or refute.
+- Theorems to add: `rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewriting_holds_real_integer_exponents`, `rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewriting_holds_real` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
 - Exponents: integer exponents only: a proof for integer exponents, with the rule's heads is complete.
 - Result has 1 residual integral(s).
-- Closest proved rule: 1.3.1 #9, `OSR.Rubi.rubi01_03_01Rule009PolynomialPowerRewriting_holds_real` in `OSR.Rubi.Chapter01.Section01_03_01.ProofsPolynomialReductions` (similarity 0.69).
+- Closest proved rule: 1.3.3 #19, `OSR.Rubi.rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingQuadraticFactors_holds_complex` in `OSR.Rubi.Chapter01.Section01_03_03.ProofsSexticQuadratics` (similarity 1.0).
 - Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.
 
 ```
