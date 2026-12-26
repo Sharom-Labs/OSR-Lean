@@ -22,10 +22,10 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
 def rubi01_02_03_02Rule023XPowerOverTrinomialExpansionHalfPowerOffCut : CalculusRule := {
   rubi01_02_03_02Rule023XPowerOverTrinomialExpansion with
   id := "integration.rubi01_02_03_02Rule023XPowerOverTrinomialExpansionHalfPowerOffCut"
-  conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
-    .ne (.app2 .root (.app2 .add (.app2 .mul (.int 2) (.app2 .root (.app2 .mul (.var "a") (.pow (.var "c") (.int (-1)))) (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "c") (.int (-1))))) (.int 2)) (.int 0)]
   offCutComplex := [.var "x"]
   description := "RUBI 1.2.3.2 #33, off the cut of x"
+  conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
+    .ne (.app2 .root (.app2 .add (.app2 .mul (.int 2) (.app2 .root (.app2 .mul (.var "a") (.pow (.var "c") (.int (-1)))) (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "c") (.int (-1))))) (.int 2)) (.int 0)]
 }
 
 /-- The expansion uses only arithmetic and powers. -/
@@ -95,10 +95,10 @@ theorem rubi01_02_03_02Rule023XPowerOverTrinomialExpansionHalfPowerOffCut_holds_
 def rubi01_02_03_02Rule024XPowerOverTrinomialExpansionHalfPowerOffCut : CalculusRule := {
   rubi01_02_03_02Rule024XPowerOverTrinomialExpansion with
   id := "integration.rubi01_02_03_02Rule024XPowerOverTrinomialExpansionHalfPowerOffCut"
-  conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
-    .ne (.app2 .root (.app2 .add (.app2 .mul (.int 2) (.app2 .root (.app2 .mul (.var "a") (.pow (.var "c") (.int (-1)))) (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "c") (.int (-1))))) (.int 2)) (.int 0)]
   offCutComplex := [.var "x"]
   description := "RUBI 1.2.3.2 #34, off the cut of x"
+  conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
+    .ne (.app2 .root (.app2 .add (.app2 .mul (.int 2) (.app2 .root (.app2 .mul (.var "a") (.pow (.var "c") (.int (-1)))) (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "c") (.int (-1))))) (.int 2)) (.int 0)]
 }
 
 /-- The expansion uses only arithmetic and powers. -/

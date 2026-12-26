@@ -22,11 +22,11 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
 def rubi01_02_03_04Rule039XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffCut : CalculusRule := {
   rubi01_02_03_04Rule039XPowerTimesBinomialOverTrinomialExpansion with
   id := "integration.rubi01_02_03_04Rule039XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffCut"
+  offCutComplex := [.var "x"]
+  description := "RUBI 1.2.3.4 #109, off the cut of x"
   conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
     .ne (.app2 .root (.app2 .mul (.var "a") (.var "c")) (.int 2)) (.int 0),
     .ne (.app2 .root (.app2 .add (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.app2 .root (.app2 .mul (.var "a") (.var "c")) (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "c"))) (.int 2)) (.int 0)]
-  offCutComplex := [.var "x"]
-  description := "RUBI 1.2.3.4 #109, off the cut of x"
 }
 
 /-- The expansion uses only arithmetic and powers. -/
@@ -95,11 +95,11 @@ theorem rubi01_02_03_04Rule039XPowerTimesBinomialOverTrinomialExpansionHalfPower
 def rubi01_02_03_04Rule041XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffCut : CalculusRule := {
   rubi01_02_03_04Rule041XPowerTimesBinomialOverTrinomialExpansion with
   id := "integration.rubi01_02_03_04Rule041XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffCut"
+  offCutComplex := [.var "x"]
+  description := "RUBI 1.2.3.4 #111, off the cut of x"
   conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
     .ne (.app2 .root (.app2 .mul (.var "a") (.var "c")) (.int 2)) (.int 0),
     .ne (.app2 .root (.app2 .add (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.app2 .root (.app2 .mul (.var "a") (.var "c")) (.int 2))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "c"))) (.int 2)) (.int 0)]
-  offCutComplex := [.var "x"]
-  description := "RUBI 1.2.3.4 #111, off the cut of x"
 }
 
 /-- The expansion uses only arithmetic and powers. -/
