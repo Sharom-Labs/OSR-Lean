@@ -16,6 +16,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`AbsoluteSquares.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AbsoluteSquares.lean) | A power of a square over ℝ, with an absolute value. |
 | [`AcrossThinCuts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AcrossThinCuts.lean) | Extending an integration identity across thin complex cuts. |
 | [`AddedTerm.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AddedTerm.lean) | A rule for `0 D + F` gives one for `F`: the term `D` carries what a cut leaves out. |
+| [`AffineScaleInstances.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AffineScaleInstances.lean) | Instances on the cut of a scaled affine base. |
 | [`AffineSineEndpointAppell.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AffineSineEndpointAppell.lean) |  |
 | [`AffineSinePoleAppell.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AffineSinePoleAppell.lean) |  |
 | [`AffineSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AffineSubstitution.lean) | The substitution `y = a + b x`. |
@@ -197,6 +198,9 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`IntegralFunctions.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralFunctions.lean) | Lemmas for the rules with `Si`, `Ci`, `Shi`, `Chi`, and `Ei`. |
 | [`IntegralFunctionsAffine.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralFunctionsAffine.lean) | `Si`, `Ci`, `Shi`, `Chi`, and `Ei` at an affine argument. |
 | [`IntegralPowerOrdersAtXCut.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralPowerOrdersAtXCut.lean) | Product orders on the cut of `x`. |
+| [`IntegralPowerQuotient.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralPowerQuotient.lean) | Integral orders in a quotient of scaled powers. |
+| [`IntegralScaleInstances.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralScaleInstances.lean) | Witnesses for scaled powers with an integral order. |
+| [`IntegralScaledFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralScaledFactor.lean) | A power of an integral order can be moved between scaled bases. |
 | [`InverseAngles.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseAngles.lean) | Multiples of `arctan(tan u)`, `arccos(cos u)`, and `arcsin(sin u)`. |
 | [`InverseFunctionPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseFunctionPowers.lean) | Powers in rules with an inverse function over ℝ. |
 | [`InverseHyperbolic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseHyperbolic.lean) | Inverse hyperbolic functions over ℝ: definitions as logarithms, and derivatives. |
@@ -339,6 +343,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`QuarticLogarithmAlgebra.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuarticLogarithmAlgebra.lean) | Algebra of the normalized quartic logarithm. |
 | [`QuarticLogarithmComplex.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuarticLogarithmComplex.lean) | The two complex logarithm charts of the normalized quartic. |
 | [`QuarticLogarithmReal.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuarticLogarithmReal.lean) | The real logarithm and the two arctangent charts of the normalized quartic. |
+| [`QuarticOrderExpansion.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuarticOrderExpansion.lean) | Fourth-power partial fractions without an order restriction. |
 | [`QuarticPolynomials.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuarticPolynomials.lean) | The value of a polynomial with degree at most 4. |
 | [`QuarticPositive.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuarticPositive.lean) |  |
 | [`QuarticRational.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuarticRational.lean) | Real primitive of a normalized quartic-over-sextic rational function. |
@@ -377,6 +382,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`ReciprocalLocalFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalLocalFactor.lean) | The substitution `y = 1/x` with a factor that is constant only near each point. |
 | [`ReciprocalOfLinear.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalOfLinear.lean) | The substitution `y = 1/(d + e x)`. |
 | [`ReciprocalPowerFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalPowerFactor.lean) | The factor `d^k / x^k` of `(c + d / x)^k`. |
+| [`ReciprocalPowerNormalization.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalPowerNormalization.lean) | Normalizing a binomial by its monomial term. |
 | [`ReciprocalPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalPowers.lean) | The substitution `y = 1/x` in products of powers. |
 | [`ReciprocalQuadratic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalQuadratic.lean) | The substitution `y = 1/x` in powers of `d + e x²`. |
 | [`ReciprocalQuartic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalQuartic.lean) | Reciprocal quartic with the odd centered coefficient zero. |
@@ -514,6 +520,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`Chapter03/Section03/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter03/Section03/Lemmas.lean) | Section 3: antiderivatives of `ln` of a linear function. |
 | [`Chapter03/Section03_02/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter03/Section03_02/Lemmas.lean) | Section 3.2: the record of the source of older rules. |
 | [`Chapter03/Section03_02_03/RuleLemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter03/Section03_02_03/RuleLemmas.lean) | Section 3.2.3, about the statements of its rules: the corrected form of rule 1 and its proportional factors. |
+| [`Chapter03/Section03_04/Lemmas/Provenance.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter03/Section03_04/Lemmas/Provenance.lean) | Where the rules of this section come from. |
 | [`Chapter03/Section03_05/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter03/Section03_05/Lemmas.lean) | Section 3.5: reading the exponent `n + 1`. |
 | [`Chapter03/Section03_05/RuleLemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter03/Section03_05/RuleLemmas.lean) | Section 3.5, about the statements of its rules: the corrected form of rule 41. |
 | [`Chapter04/Section04/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter04/Section04/Lemmas.lean) | Section 4: coefficients, signs, and quotients in trigonometric integrands. |
