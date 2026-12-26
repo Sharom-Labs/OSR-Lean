@@ -16,7 +16,7 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation �
 
 /-- Once the scale separates from `x^r`, every displayed shift of the weight
 by `-r` and an integer uses the same separated power. -/
-private theorem shifted_weight [CharZero 𝕜] (L : InterpretationLaws I P)
+theorem weighted_binomial_lowered_weight [CharZero 𝕜] (L : InterpretationLaws I P)
     {e x m r w : 𝕜} (j : ℤ) (hm : P.powDefined (e * x) m)
     (hr : P.powDefined (e * x) r) (split : P.pow (e * x) r = P.pow e r * P.pow x r)
     (hw : w = m - r + j) :
@@ -56,11 +56,11 @@ theorem rubi01_01_03_04Rule027XPowerTimesTwoBinomialPowersReductionScaleConditio
   obtain ⟨hEr, hsplit⟩ := L.alg.mul_base e x n hs hsc H9
   have hp2 := L.shift (v := e) (e := n + -1 * 1) (r := P.pow e n * e⁻¹) 1 (-1) hEr rfl
     (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
-  have hp3 := shifted_weight L 1 H8 hsc hsplit (w := m + -1 * n + 1) (by push_cast; ring)
-  have hp5 := shifted_weight L 0 H8 hsc hsplit (w := m + -1 * n + 1 + -1) (by push_cast; ring)
+  have hp3 := weighted_binomial_lowered_weight L 1 H8 hsc hsplit (w := m + -1 * n + 1) (by push_cast; ring)
+  have hp5 := weighted_binomial_lowered_weight L 0 H8 hsc hsplit (w := m + -1 * n + 1 + -1) (by push_cast; ring)
   have hp6 := L.shift (v := x) (e := n + -1) (r := P.pow x n * x⁻¹) 1 (-1) H9 rfl
     (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
-  have hp7 := shifted_weight L 0 H8 hsc hsplit (w := m + -1 * n) (by push_cast; ring)
+  have hp7 := weighted_binomial_lowered_weight L 0 H8 hsc hsplit (w := m + -1 * n) (by push_cast; ring)
   simp only [hp2.2, hp3.2, hp5.2, hp6.2, hp7.2, zpow_one, zpow_zero]
   have hp8 := L.shift (v := a + b * P.pow x n) (e := p + 1) (r := P.pow (a + b * P.pow x n) p * (a + b
       * P.pow x n)) 1 1 H10 rfl
@@ -136,11 +136,11 @@ theorem rubi01_01_03_04Rule030XPowerTimesTwoBinomialPowersReductionScaleConditio
   obtain ⟨hEr, hsplit⟩ := L.alg.mul_base e x (2 * n) hs hsc hxr.1
   have hp2 := L.shift (v := e) (e := (2 * n) + -1 * 1) (r := P.pow e (2 * n) * e⁻¹) 1 (-1) hEr rfl
     (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
-  have hp3 := shifted_weight L 1 H9 hsc hsplit (w := m + -1 * 2 * n + 1) (by push_cast; ring)
-  have hp5 := shifted_weight L 0 H9 hsc hsplit (w := m + -1 * 2 * n + 1 + -1) (by push_cast; ring)
+  have hp3 := weighted_binomial_lowered_weight L 1 H9 hsc hsplit (w := m + -1 * 2 * n + 1) (by push_cast; ring)
+  have hp5 := weighted_binomial_lowered_weight L 0 H9 hsc hsplit (w := m + -1 * 2 * n + 1 + -1) (by push_cast; ring)
   have hp6 := L.shift (v := x) (e := n + -1) (r := P.pow x n * x⁻¹) 1 (-1) H10 rfl
     (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
-  have hp7 := shifted_weight L 0 H9 hsc hsplit (w := m + -1 * 2 * n) (by push_cast; ring)
+  have hp7 := weighted_binomial_lowered_weight L 0 H9 hsc hsplit (w := m + -1 * 2 * n) (by push_cast; ring)
   simp only [hp2.2, hp3.2, hp5.2, hp6.2, hp7.2, zpow_one, zpow_zero, hxr.2]
   have hp8 := L.shift (v := a + b * P.pow x n) (e := p + 1) (r := P.pow (a + b * P.pow x n) p * (a + b
       * P.pow x n)) 1 1 H11 rfl
@@ -215,11 +215,11 @@ theorem rubi01_01_03_04Rule031XPowerTimesTwoBinomialPowersReductionScaleConditio
   obtain ⟨hEr, hsplit⟩ := L.alg.mul_base e x n hs hsc H10
   have hp2 := L.shift (v := e) (e := n + -1 * 1) (r := P.pow e n * e⁻¹) 1 (-1) hEr rfl
     (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
-  have hp3 := shifted_weight L 1 H9 hsc hsplit (w := m + -1 * n + 1) (by push_cast; ring)
-  have hp5 := shifted_weight L 0 H9 hsc hsplit (w := m + -1 * n + 1 + -1) (by push_cast; ring)
+  have hp3 := weighted_binomial_lowered_weight L 1 H9 hsc hsplit (w := m + -1 * n + 1) (by push_cast; ring)
+  have hp5 := weighted_binomial_lowered_weight L 0 H9 hsc hsplit (w := m + -1 * n + 1 + -1) (by push_cast; ring)
   have hp6 := L.shift (v := x) (e := n + -1) (r := P.pow x n * x⁻¹) 1 (-1) H10 rfl
     (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
-  have hp7 := shifted_weight L 0 H9 hsc hsplit (w := m + -1 * n) (by push_cast; ring)
+  have hp7 := weighted_binomial_lowered_weight L 0 H9 hsc hsplit (w := m + -1 * n) (by push_cast; ring)
   simp only [hp2.2, hp3.2, hp5.2, hp6.2, hp7.2, zpow_one, zpow_zero]
   have hp8 := L.shift (v := a + b * P.pow x n) (e := p + 1) (r := P.pow (a + b * P.pow x n) p * (a + b
       * P.pow x n)) 1 1 H11 rfl
