@@ -37,7 +37,7 @@ theorem signedGeometricQuotient_mul {K : Type*} [Field K] (y r : K) (n : ℤ)
     ring
 
 /-- Polynomial or Laurent-polynomial division by `a + by`, followed by a single remainder term. -/
-theorem signedGeometricDivision {K : Type*} [Field K] {a b y : K} (n : ℤ) (hb : b ≠ 0)
+theorem signed_geometric_division {K : Type*} [Field K] {a b y : K} (n : ℤ) (hb : b ≠ 0)
     (hq : a + b * y ≠ 0) (h : n < 0 → y ≠ 0 ∧ a ≠ 0) :
     let r := -a / b
     signedGeometricQuotient y r n / b + r ^ n / (a + b * y) = y ^ n / (a + b * y) := by
@@ -68,11 +68,11 @@ noncomputable def monomialBinomialRemainder {K : Type*} [Field K] (x a b : K) (m
   x ^ (m % d) * (-a / b) ^ (m / d)
 
 /-- Divide the quotient of signed powers in `xᵈ`, retaining the factor `x^(m % d)`. -/
-theorem monomialBinomialDivision {K : Type*} [Field K] {x a b : K} (m : ℤ) (d : ℕ)
+theorem monomial_binomial_division {K : Type*} [Field K] {x a b : K} (m : ℤ) (d : ℕ)
     (hb : b ≠ 0) (hq : a + b * x ^ d ≠ 0) (h : m < 0 → x ≠ 0 ∧ a ≠ 0) :
     monomialBinomialQuotient x a b m d + monomialBinomialRemainder x a b m d / (a + b * x ^ d) =
       x ^ m / (a + b * x ^ d) := by
-  have hs := signedGeometricDivision (m / (d : ℤ)) hb hq (fun hn => by
+  have hs := signed_geometric_division (m / (d : ℤ)) hb hq (fun hn => by
     have hm : m < 0 := lt_of_not_ge fun hm => hn.not_ge (Int.ediv_nonneg hm (Int.natCast_nonneg d))
     exact ⟨pow_ne_zero _ (h hm).1, (h hm).2⟩)
   simp only [monomialBinomialQuotient, monomialBinomialRemainder, mul_div_assoc, ← mul_add]

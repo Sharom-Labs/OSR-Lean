@@ -93,6 +93,6 @@ theorem read_monomial_binomial_expansion (L : PowerDerivativeLaws I P)
   · change (evalWithPowers I P ρ _ + evalWithPowers I P ρ _ /
         (evalWithPowers I P ρ a + evalWithPowers I P ρ b * evalWithPowers I P ρ (.pow x (.int d)))) = _
     rw [hQv, hRv, hp]
-    exact monomialBinomialDivision M d hb0 hd hn
+    exact monomial_binomial_division M d hb0 hd hn
 
 end OSR.Toolkit
