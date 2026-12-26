@@ -3,7 +3,7 @@ module
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.Chapter05.Section05_01_06.StatedRules001To037
 public import OSR.Toolkit.LinearCombination
-import OSR.SymDeriv
+import OSR.LinearCombinationOfIntegrals
 import OSR.Toolkit.ReductionScale
 
 @[expose] public section
