@@ -3,7 +3,13 @@ module
 public import OSR.Rubi.Chapter01.Section01_01_02_04.StatedRules001To065
 import Mathlib.Tactic.NormNum.RealSqrt
 import OSR.FractionalPower.WithExt
-import OSR.Rubi.Chapter01.Section01_01_02_04.ProofsRules001To025OfXPowerAndTwoQuadraticBinomialPowers -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_02_04.ProofsRules001To002OfTwoQuadraticBinomialPowers -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_02_04.ProofsRules003To005OfXPowerAndTwoQuadraticBinomialPowers -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_02_04.ProofsRules006To008OfXPowerAndTwoQuadraticBinomialPowersByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_02_04.ProofsRules009To011WithPowersOfXAndQuadraticBinomial -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_02_04.ProofsRules015To020WithPowersOfXAndQuadraticBinomial -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_02_04.ProofsRules021To022OfXPower -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_02_04.ProofsRules023To025OfXPowerAndQuadraticBinomialPowerAndQuadraticBinomialByReduction -- shake: keep (proof discovery)
 import OSR.Toolkit.BranchCutListedExpressions
 import OSR.Toolkit.ComplexFourthRootQuadratic
 import OSR.Toolkit.ComplexFourthRootQuadraticNumerators

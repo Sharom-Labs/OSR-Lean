@@ -3,7 +3,11 @@ module
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules001To126
 import OSR.FractionalPower.WithExt
-import OSR.Rubi.Chapter01.Section01_01_02_08.ProofsRules079To103OfLinearPower -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_02_08.ProofsRules079To084OfXAndLinearPowerByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_02_08.ProofsRules088To093WithPowersOfLinearAndQuadraticBinomial -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_02_08.ProofsRules094To096OfLinearPowerByExpansion -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_02_08.ProofsRules097To099OfXPowerAndLinearPowerAndQuadraticBinomial -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_02_08.ProofsRules100To103WithPowersOfXAndLinearAndQuadraticBinomial -- shake: keep (proof discovery)
 import OSR.Toolkit.BranchCutListedExpressions
 import OSR.Toolkit.ComplexFourthRootQuadratic
 import OSR.Toolkit.ComplexLinearFourthRootQuadratic

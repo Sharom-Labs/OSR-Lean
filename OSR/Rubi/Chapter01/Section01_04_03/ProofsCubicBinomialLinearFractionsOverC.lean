@@ -2,7 +2,7 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_04_03.StatedRules001To063
 import OSR.FractionalPower.WithExt
-import OSR.Rubi.Chapter01.Section01_04_03.ProofsRules029To053ByExpansion -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_04_03.ProofsRules029To031WithSqrtOfSumWithSqrtQuadraticBinomial -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter01.Section01_04_03.ProofsRules054To063OfSumOfXPowerAndSqrtBinomial -- shake: keep (proof discovery)
 import OSR.Toolkit.BranchCutListedExpressions
 import OSR.Toolkit.ComplexCubeRootPowers

@@ -5,7 +5,9 @@ public import OSR.Toolkit.LinearCombinationNear
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.Rubi.Chapter01.Section01.Lemmas
-import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsRules004To028OfXPowerByReduction
+import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsRule011XPowerTimesBinomialPowerTimesBinomialReduction
+import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsRule022XPowerTimesBinomialPowerTimesBinomialSquaredReduction
+import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsRule023XPowerTimesBinomialPowerTimesBinomialSquaredReduction
 import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsVersion4_16Rules029To051OfXPower
 import OSR.Toolkit.AffineSubstitution
 import OSR.Toolkit.BinomialProducts
