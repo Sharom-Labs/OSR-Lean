@@ -1,12 +1,10 @@
 module
 
-public import OSR.Toolkit.EllipticSingleArctanQuartic
 public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules034To106
+public import OSR.Toolkit.EllipticSingleArctanQuartic
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsScaledWeightedQuarticReal -- shake: keep (proof discovery)
 import OSR.Toolkit.ComplexSquareRoots
-import OSR.Toolkit.Elliptic
-import OSR.Toolkit.EllipticRoot
 import OSR.Toolkit.EllipticLinearArcsineQuartic
 import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.SlitRoots

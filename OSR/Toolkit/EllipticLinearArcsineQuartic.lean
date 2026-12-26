@@ -1,13 +1,10 @@
 module
 
-public import OSR.Heads.EllipticE
 public import OSR.Toolkit.EllipticSingleArctanQuartic
-import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import OSR.SymDeriv
 import OSR.FractionalPower.WithExt
+import OSR.SymDeriv
 import OSR.Toolkit.EllipticArc
 import OSR.Toolkit.RootQuotient
-import OSR.Toolkit.BranchCuts
 
 @[expose] public section
 noncomputable section

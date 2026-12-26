@@ -1,12 +1,10 @@
 module
 
-public import OSR.Toolkit.EllipticSingleArctanQuartic
 public import OSR.Rubi.Chapter01.Section01_02_02_01.StatedRules014To041
+public import OSR.Toolkit.EllipticSingleArctanQuartic
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsExteriorArcsineOfInverseQuartic -- shake: keep (proof discovery)
 import OSR.Toolkit.ComplexSquareRoots
-import OSR.Toolkit.Elliptic
-import OSR.Toolkit.EllipticRoot
 import OSR.Toolkit.EllipticLinearArcsineQuartic
 import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.SlitRoots
