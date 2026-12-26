@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_05_03_01.ProofsRules001To025OfLinearInCscAndPowerOfLinearInCscByReduction
+public import OSR.Rubi.Chapter04.Section04_05_03_01.ProofsRules003To004OfCscAndLinearInCsc
+public import OSR.Toolkit.LinearCombination
 import OSR.Rubi.Chapter04.Section04_05_03_01.ProofsRules026To044OfLinearInCscAndCscPowerByReduction -- shake: keep (proof discovery)
 
 @[expose] public section

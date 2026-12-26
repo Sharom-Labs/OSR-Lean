@@ -1,0 +1,723 @@
+module
+
+public import OSR.FractionalPower.Toolkit
+public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules001To102
+import Mathlib.Tactic.Linter.Style
+import OSR.IntegrationFindings
+import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.Trigonometric
+import OSR.Toolkit.WeakerConditions
+
+@[expose] public section
+noncomputable section
+
+/-! # Rubi section 4.1.2.1: proofs (core v2 layout, docs/core-v2.md) -/
+
+namespace OSR.Rubi
+
+section
+open OSR OSR.Calculus OSR.IntegrationFindings
+open OSR.Toolkit (provenanceFromIntegrationRulesAndRubi)
+
+/-- integration.rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm with non-degeneracy conditions (numerically checked) -/
+def rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate : CalculusRule where
+  id := "integration.rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:9"
+  shape := .antideriv; x := "x"
+  body := (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "m")) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "n")))
+  result := (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.app1 .cos (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "m"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "n"))) (.pow (.app2 .mul (.app2 .mul (.var "a") (.var "f")) (.app2 .add (.app2 .mul (.int 2) (.var "m")) (.int 1))) (.int (-1))))
+  independent := ["a", "b", "c", "d", "e", "f", "m", "n"]
+  conditions := [.eq (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.var "a") (.var "d"))) (.int 0),
+    .eq (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0),
+    .eq (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 1)) (.int 0),
+    .ne (.var "m") (.app2 .mul (.int (-1)) (.pow (.int 2) (.int (-1)))),
+    .ne (.app2 .mul (.app2 .mul (.var "a") (.var "f")) (.app2 .add (.app2 .mul (.int 2) (.var "m")) (.int 1))) (.int 0)]
+  priority := 13106
+  description := "RUBI 4.1.2.1 #9"
+  provenance := Toolkit.provenanceFromIntegrationRulesAndRubi "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:9" "4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n.m#9"
+
+end
+
+section
+open OSR OSR.Calculus OSR.Toolkit Filter Topology
+
+set_option maxHeartbeats 1000000 in
+theorem rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate_holds_real_integer_exponents : rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate.Holds .real := by
+  show AntiderivativeHoldsUnderConditions FieldInterpretation.real "x" rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate.conditions rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate.body
+    rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate.result
+  intro env hc t hF
+  have hr0 : (env "b" * env "c") + (env "a" * env "d") - (0) = 0 := by
+    have h := hc (.eq (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.var "a") (.var "d"))) (.int 0)) (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate])
+    simp [Condition.Holds, Defined, eval] at h
+    linear_combination h
+  have hr1 : (env "a") ^ 2 + ((-1) * (env "b") ^ 2) - (0) = 0 := by
+    have h := hc (.eq (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0)) (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate])
+    simp [Condition.Holds, Defined, eval, FieldInterpretation.real, Toolkit.intValue_real_two] at h
+    linear_combination h
+  have hr2 : (env "m" + env "n") + 1 - (0) = 0 := by
+    have h := hc (.eq (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 1)) (.int 0)) (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate])
+    simp [Condition.Holds, Defined, eval] at h
+    linear_combination h
+  have hc4 :=
+      hc (.ne (.app2 .mul (.app2 .mul (.var "a") (.var "f")) (.app2 .add (.app2 .mul (.int 2) (.var "m")) (.int 1))) (.int 0)) (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate])
+  have hn4_0 : env "a" ≠ 0 :=
+      by intro h0; simp [Condition.Holds, Defined, eval, h0] at hc4
+  have hn4_1 : env "f" ≠ 0 :=
+      by intro h0; simp [Condition.Holds, Defined, eval, h0] at hc4
+  have hn4_2 : (2 * env "m") + 1 ≠ 0 := by
+    have h := hc4
+    simp [Condition.Holds, Defined, eval] at h
+    tauto
+  have hdb : env "b" ≠ 0 := by
+    intro hzb
+    have hza : env "a" = 0 := by
+      have h2 : env "a" ^ 2 = 0 := by linear_combination (1) * hr1 - (-env "b") * hzb
+      exact pow_eq_zero_iff (by norm_num) |>.1 h2
+    exact hn4_0 (by linear_combination (1) * hza)
+  rcases hkm : intValue? (env "m") with _ | m
+  · exfalso
+    have h := hF.self_of_nhds
+    simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate, Defined, eval, FieldInterpretation.real, hkm] at h
+  rcases hkk : intValue? (env "n") with _ | k
+  · exfalso
+    have h := hF.self_of_nhds
+    simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate, Defined, eval, FieldInterpretation.real, hkm, hkk] at h
+  have emm1 : intValue? (env "m" + 1) = some (m + 1) :=
+    (intValue?_eq_some_iff _ _).2 (by rw [(intValue?_eq_some_iff _ _).1 hkm]; push_cast; ring)
+  have emm2 : intValue? (env "m" + 2) = some (m + 2) :=
+    (intValue?_eq_some_iff _ _).2 (by rw [(intValue?_eq_some_iff _ _).1 hkm]; push_cast; ring)
+  have emmm1 : intValue? (env "m" + -1) = some (m - 1) :=
+    (intValue?_eq_some_iff _ _).2 (by rw [(intValue?_eq_some_iff _ _).1 hkm]; push_cast; ring)
+  have emmm2 : intValue? (env "m" + -2) = some (m - 2) :=
+    (intValue?_eq_some_iff _ _).2 (by rw [(intValue?_eq_some_iff _ _).1 hkm]; push_cast; ring)
+  have hom1 : m + 1 < 0 → m < 0 := by omega
+  have hom2 : m + 2 < 0 → m < 0 := by omega
+  have emk1 : intValue? (env "n" + 1) = some (k + 1) :=
+    (intValue?_eq_some_iff _ _).2 (by rw [(intValue?_eq_some_iff _ _).1 hkk]; push_cast; ring)
+  have emk2 : intValue? (env "n" + 2) = some (k + 2) :=
+    (intValue?_eq_some_iff _ _).2 (by rw [(intValue?_eq_some_iff _ _).1 hkk]; push_cast; ring)
+  have emmk1 : intValue? (env "n" + -1) = some (k - 1) :=
+    (intValue?_eq_some_iff _ _).2 (by rw [(intValue?_eq_some_iff _ _).1 hkk]; push_cast; ring)
+  have emmk2 : intValue? (env "n" + -2) = some (k - 2) :=
+    (intValue?_eq_some_iff _ _).2 (by rw [(intValue?_eq_some_iff _ _).1 hkk]; push_cast; ring)
+  have hok1 : k + 1 < 0 → k < 0 := by omega
+  have hok2 : k + 2 < 0 → k < 0 := by omega
+  have hD : ∀ w, Defined FieldInterpretation.real (Function.update env "x" w) rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate.body →
+      (m < 0 → (env "a" + (env "b" * Real.sin ((env "e" + (env "f" * w))))) ≠ 0) ∧
+          (k < 0 → (env "c" + (env "d" * Real.sin ((env "e" + (env "f" * w))))) ≠ 0) := by
+    intro w h
+    simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate, Defined, eval, FieldInterpretation.real, hkm, hkk] at h ⊢
+    tauto
+  refine ⟨?_, ?_⟩
+  · filter_upwards [hF] with w hw
+    have h := hD w hw
+    simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate, Defined, eval, FieldInterpretation.real, hkm, hkk,
+        Toolkit.intValue_real_neg_one] at h hn4_0 hn4_1 hn4_2 hdb ⊢
+    tauto
+  · have hfun : (fun w => eval FieldInterpretation.real (Function.update env "x" w)
+        rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate.result) =
+            fun w => ((((env "b" * Real.cos ((env "e" + (env "f" * w)))) *
+            ((env "a" + (env "b" * Real.sin ((env "e" + (env "f" * w)))))) ^ (m)) *
+            ((env "c" + (env "d" * Real.sin ((env "e" + (env "f" * w)))))) ^ (k)) *
+            (((env "a" * env "f") * ((2 * env "m") + 1)))⁻¹) := by
+      funext w
+      simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate, eval, FieldInterpretation.real, hkm, hkk, Toolkit.intValue_real_neg_one, -mul_eq_mul_left_iff,
+          -mul_eq_mul_right_iff]
+    have hEF : eval FieldInterpretation.real (Function.update env "x" t) rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate.body =
+        ((env "a" + (env "b" * Real.sin ((env "e" + (env "f" * t)))))) ^ (m) *
+        ((env "c" + (env "d" * Real.sin ((env "e" + (env "f" * t)))))) ^ (k) := by
+      simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate, eval, FieldInterpretation.real, hkm, hkk]
+    rw [hfun, hEF]
+    obtain ⟨hBm0, hBk0⟩ := hD t hF.self_of_nhds
+    have hdzm : ∀ E : ℤ, (E < 0 → m < 0) →
+        (env "a" + (env "b" * Real.sin ((env "e" + (env "f" * t))))) ≠ 0 ∨ 0 ≤ E := by
+      intro E hEm
+      by_cases hE : 0 ≤ E
+      · exact Or.inr hE
+      · exact Or.inl (hBm0 (hEm (by omega)))
+    have hdzk : ∀ E : ℤ, (E < 0 → k < 0) →
+        (env "c" + (env "d" * Real.sin ((env "e" + (env "f" * t))))) ≠ 0 ∨ 0 ≤ E := by
+      intro E hEm
+      by_cases hE : 0 ≤ E
+      · exact Or.inr hE
+      · exact Or.inl (hBk0 (hEm (by omega)))
+    refine (((((hasDerivAt_const t (env "b")).mul ((Real.hasDerivAt_cos _).comp t ((hasDerivAt_const t (env "e")).add ((hasDerivAt_const t (env "f")).mul (hasDerivAt_id' t))))).mul (HasDerivAt.comp t (hasDerivAt_zpow (m) _ (hdzm (m) (by omega))) ((hasDerivAt_const t (env "a")).add ((hasDerivAt_const t (env "b")).mul ((Real.hasDerivAt_sin _).comp t ((hasDerivAt_const t (env "e")).add ((hasDerivAt_const t (env "f")).mul (hasDerivAt_id' t)))))))).mul (HasDerivAt.comp t (hasDerivAt_zpow (k) _ (hdzk (k) (by omega))) ((hasDerivAt_const t (env "c")).add ((hasDerivAt_const t (env "d")).mul ((Real.hasDerivAt_sin _).comp t ((hasDerivAt_const t (env "e")).add ((hasDerivAt_const t (env "f")).mul (hasDerivAt_id' t)))))))).mul (hasDerivAt_const t ((((env "a" * env "f") * ((2 * env "m") + 1)))⁻¹))).congr_deriv ?_
+    simp only [Function.comp_def, Pi.add_apply, Pi.mul_apply]
+    have hr2c : (((m : ℤ) : ℝ) + ((k : ℤ) : ℝ)) + 1 - (0) = 0 :=
+        by rw [← (intValue?_eq_some_iff _ _).1 hkm, ← (intValue?_eq_some_iff _ _).1 hkk]; exact hr2
+    have hn4_2c : (2 * ((m : ℤ) : ℝ)) + 1 ≠ 0 := by rw [← (intValue?_eq_some_iff _ _).1 hkm]; exact hn4_2
+    rw [(intValue?_eq_some_iff _ _).1 hkm] at *
+    rw [(intValue?_eq_some_iff _ _).1 hkk] at *
+    have hP := Real.sin_sq_add_cos_sq (env "e" + env "f" * t)
+    rcases eq_or_ne m 0 with hm0 | hm0
+    · rcases eq_or_ne k 0 with hk0 | hk0
+      · subst hm0
+        subst hk0
+        simp only [zero_add, zero_sub, zpow_zero, Int.cast_zero, zero_mul, mul_zero,
+            add_zero]
+        generalize Real.sin (env "e" + env "f" * t) = S at hP ⊢
+        generalize Real.cos (env "e" + env "f" * t) = C at hP ⊢
+        field_simp
+        linear_combination (0) * hP + (0) * hr0 + (0) * hr1 + (-env "a" - env "b"*S) * hr2c
+      · subst hm0
+        simp only [zero_add, zero_sub, zpow_zero, Int.cast_zero, zero_mul, mul_zero,
+            add_zero]
+        have hdmk : (env "c" + (env "d" * Real.sin ((env "e" + (env "f" * t))))) ≠ 0 ∨ 0 ≤ k - 1 :=
+            by
+          by_cases hm : k < 0
+          · exact Or.inl (hBk0 hm)
+          · exact Or.inr (by omega)
+        have e0k : ((env "c" + (env "d" * Real.sin ((env "e" + (env "f" * t)))))) ^ k =
+            ((env "c" + (env "d" * Real.sin ((env "e" + (env "f" * t)))))) ^ (k - 1) *
+            ((env "c" + (env "d" * Real.sin ((env "e" + (env "f" * t)))))) ^ 1 := by
+          have := zpow_add_natCast_of_ne_zero_or_nonneg ((env "c" + (env "d" * Real.sin ((env "e" + (env "f" * t)))))) (k -
+              1) 1 hdmk
+          rwa [show k - 1 + ((1 : ℕ) : ℤ) = k by push_cast; ring] at this
+        have e1k : ((env "c" + (env "d" * Real.sin ((env "e" + (env "f" * t)))))) ^ (k + 1) =
+            ((env "c" + (env "d" * Real.sin ((env "e" + (env "f" * t)))))) ^ (k - 1) *
+            ((env "c" + (env "d" * Real.sin ((env "e" + (env "f" * t)))))) ^ 2 := by
+          have := zpow_add_natCast_of_ne_zero_or_nonneg ((env "c" + (env "d" * Real.sin ((env "e" + (env "f" * t)))))) (k -
+              1) 2 hdmk
+          rwa [show k - 1 + ((2 : ℕ) : ℤ) = k + 1 by push_cast; ring] at this
+        have e2k : ((env "c" + (env "d" * Real.sin ((env "e" + (env "f" * t)))))) ^ (k + 2) =
+            ((env "c" + (env "d" * Real.sin ((env "e" + (env "f" * t)))))) ^ (k - 1) *
+            ((env "c" + (env "d" * Real.sin ((env "e" + (env "f" * t)))))) ^ 3 := by
+          have := zpow_add_natCast_of_ne_zero_or_nonneg ((env "c" + (env "d" * Real.sin ((env "e" + (env "f" * t)))))) (k -
+              1) 3 hdmk
+          rwa [show k - 1 + ((3 : ℕ) : ℤ) = k + 2 by push_cast; ring] at this
+        simp only [e0k]
+        generalize ((env "c" + (env "d" * Real.sin ((env "e" + (env "f" * t)))))) ^ (k - 1) = Pk
+        generalize Real.sin (env "e" + env "f" * t) = S at hP ⊢
+        generalize Real.cos (env "e" + env "f" * t) = C at hP ⊢
+        field_simp
+        refine mul_left_cancel₀ hn4_0 ?_
+        linear_combination (env "a"*env "b"*env "d"*Pk*((k : ℤ) : ℝ)) * hP +
+            (-env "a"*Pk*S - env "b"*Pk*S^2*((k : ℤ) : ℝ) - env "b"*Pk*S^2 +
+            env "b"*Pk*((k : ℤ) : ℝ)) * hr0 + (-env "c"*Pk) * hr1 +
+            (env "b"^2*env "c"*Pk*S^2 - env "b"^2*env "c"*Pk) * hr2c
+    · rcases eq_or_ne k 0 with hk0 | hk0
+      · subst hk0
+        simp only [zero_add, zero_sub, zpow_zero, Int.cast_zero, zero_mul, mul_zero,
+            add_zero]
+        have hdmm : (env "a" + (env "b" * Real.sin ((env "e" + (env "f" * t))))) ≠ 0 ∨ 0 ≤ m - 1 :=
+            by
+          by_cases hm : m < 0
+          · exact Or.inl (hBm0 hm)
+          · exact Or.inr (by omega)
+        have e0m : ((env "a" + (env "b" * Real.sin ((env "e" + (env "f" * t)))))) ^ m =
+            ((env "a" + (env "b" * Real.sin ((env "e" + (env "f" * t)))))) ^ (m - 1) *
+            ((env "a" + (env "b" * Real.sin ((env "e" + (env "f" * t)))))) ^ 1 := by
+          have := zpow_add_natCast_of_ne_zero_or_nonneg ((env "a" + (env "b" * Real.sin ((env "e" + (env "f" * t)))))) (m -
+              1) 1 hdmm
+          rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
+        have e1m : ((env "a" + (env "b" * Real.sin ((env "e" + (env "f" * t)))))) ^ (m + 1) =
+            ((env "a" + (env "b" * Real.sin ((env "e" + (env "f" * t)))))) ^ (m - 1) *
+            ((env "a" + (env "b" * Real.sin ((env "e" + (env "f" * t)))))) ^ 2 := by
+          have := zpow_add_natCast_of_ne_zero_or_nonneg ((env "a" + (env "b" * Real.sin ((env "e" + (env "f" * t)))))) (m -
+              1) 2 hdmm
+          rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
+        have e2m : ((env "a" + (env "b" * Real.sin ((env "e" + (env "f" * t)))))) ^ (m + 2) =
+            ((env "a" + (env "b" * Real.sin ((env "e" + (env "f" * t)))))) ^ (m - 1) *
+            ((env "a" + (env "b" * Real.sin ((env "e" + (env "f" * t)))))) ^ 3 := by
+          have := zpow_add_natCast_of_ne_zero_or_nonneg ((env "a" + (env "b" * Real.sin ((env "e" + (env "f" * t)))))) (m -
+              1) 3 hdmm
+          rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
+        simp only [e0m]
+        generalize ((env "a" + (env "b" * Real.sin ((env "e" + (env "f" * t)))))) ^ (m - 1) = Pm
+        generalize Real.sin (env "e" + env "f" * t) = S at hP ⊢
+        generalize Real.cos (env "e" + env "f" * t) = C at hP ⊢
+        field_simp
+        have hden : ((m : ℤ) : ℝ) * 2 + 1 ≠ 0 := fun h0 => hn4_2c (by linear_combination (1) * h0)
+        rw [div_eq_iff hden]
+        linear_combination (env "b"^2*Pm*((m : ℤ) : ℝ)) * hP + (0) * hr0 +
+            (-2*Pm*((m : ℤ) : ℝ) - Pm) * hr1 +
+            (-2*env "a"*env "b"*Pm*S - env "b"^2*Pm*S^2 - env "b"^2*Pm) * hr2c
+      · have hdmm : (env "a" + (env "b" * Real.sin ((env "e" + (env "f" * t))))) ≠ 0 ∨ 0 ≤ m - 1 :=
+          by
+          by_cases hm : m < 0
+          · exact Or.inl (hBm0 hm)
+          · exact Or.inr (by omega)
+        have e0m : ((env "a" + (env "b" * Real.sin ((env "e" + (env "f" * t)))))) ^ m =
+            ((env "a" + (env "b" * Real.sin ((env "e" + (env "f" * t)))))) ^ (m - 1) *
+            ((env "a" + (env "b" * Real.sin ((env "e" + (env "f" * t)))))) ^ 1 := by
+          have := zpow_add_natCast_of_ne_zero_or_nonneg ((env "a" + (env "b" * Real.sin ((env "e" + (env "f" * t)))))) (m -
+              1) 1 hdmm
+          rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
+        have e1m : ((env "a" + (env "b" * Real.sin ((env "e" + (env "f" * t)))))) ^ (m + 1) =
+            ((env "a" + (env "b" * Real.sin ((env "e" + (env "f" * t)))))) ^ (m - 1) *
+            ((env "a" + (env "b" * Real.sin ((env "e" + (env "f" * t)))))) ^ 2 := by
+          have := zpow_add_natCast_of_ne_zero_or_nonneg ((env "a" + (env "b" * Real.sin ((env "e" + (env "f" * t)))))) (m -
+              1) 2 hdmm
+          rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
+        have e2m : ((env "a" + (env "b" * Real.sin ((env "e" + (env "f" * t)))))) ^ (m + 2) =
+            ((env "a" + (env "b" * Real.sin ((env "e" + (env "f" * t)))))) ^ (m - 1) *
+            ((env "a" + (env "b" * Real.sin ((env "e" + (env "f" * t)))))) ^ 3 := by
+          have := zpow_add_natCast_of_ne_zero_or_nonneg ((env "a" + (env "b" * Real.sin ((env "e" + (env "f" * t)))))) (m -
+              1) 3 hdmm
+          rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
+        simp only [e0m]
+        have hdmk : (env "c" + (env "d" * Real.sin ((env "e" + (env "f" * t))))) ≠ 0 ∨ 0 ≤ k - 1 :=
+            by
+          by_cases hm : k < 0
+          · exact Or.inl (hBk0 hm)
+          · exact Or.inr (by omega)
+        have e0k : ((env "c" + (env "d" * Real.sin ((env "e" + (env "f" * t)))))) ^ k =
+            ((env "c" + (env "d" * Real.sin ((env "e" + (env "f" * t)))))) ^ (k - 1) *
+            ((env "c" + (env "d" * Real.sin ((env "e" + (env "f" * t)))))) ^ 1 := by
+          have := zpow_add_natCast_of_ne_zero_or_nonneg ((env "c" + (env "d" * Real.sin ((env "e" + (env "f" * t)))))) (k -
+              1) 1 hdmk
+          rwa [show k - 1 + ((1 : ℕ) : ℤ) = k by push_cast; ring] at this
+        have e1k : ((env "c" + (env "d" * Real.sin ((env "e" + (env "f" * t)))))) ^ (k + 1) =
+            ((env "c" + (env "d" * Real.sin ((env "e" + (env "f" * t)))))) ^ (k - 1) *
+            ((env "c" + (env "d" * Real.sin ((env "e" + (env "f" * t)))))) ^ 2 := by
+          have := zpow_add_natCast_of_ne_zero_or_nonneg ((env "c" + (env "d" * Real.sin ((env "e" + (env "f" * t)))))) (k -
+              1) 2 hdmk
+          rwa [show k - 1 + ((2 : ℕ) : ℤ) = k + 1 by push_cast; ring] at this
+        have e2k : ((env "c" + (env "d" * Real.sin ((env "e" + (env "f" * t)))))) ^ (k + 2) =
+            ((env "c" + (env "d" * Real.sin ((env "e" + (env "f" * t)))))) ^ (k - 1) *
+            ((env "c" + (env "d" * Real.sin ((env "e" + (env "f" * t)))))) ^ 3 := by
+          have := zpow_add_natCast_of_ne_zero_or_nonneg ((env "c" + (env "d" * Real.sin ((env "e" + (env "f" * t)))))) (k -
+              1) 3 hdmk
+          rwa [show k - 1 + ((3 : ℕ) : ℤ) = k + 2 by push_cast; ring] at this
+        simp only [e0k]
+        generalize ((env "a" + (env "b" * Real.sin ((env "e" + (env "f" * t)))))) ^ (m - 1) = Pm
+        generalize ((env "c" + (env "d" * Real.sin ((env "e" + (env "f" * t)))))) ^ (k - 1) = Pk
+        generalize Real.sin (env "e" + env "f" * t) = S at hP ⊢
+        generalize Real.cos (env "e" + env "f" * t) = C at hP ⊢
+        have hdn0 : ((m : ℤ) : ℝ) * 2 + 1 ≠ 0 := fun h0 => hn4_2c (by linear_combination (1) * h0)
+        field_simp
+        linear_combination (env "a"*env "b"*env "d"*env "f"*Pk*Pm*((k : ℤ) : ℝ) +
+            env "b"^2*env "c"*env "f"*Pk*Pm*((m : ℤ) : ℝ) +
+            env "b"^2*env "d"*env "f"*Pk*Pm*S*((k : ℤ) : ℝ) +
+            env "b"^2*env "d"*env "f"*Pk*Pm*S*((m : ℤ) : ℝ)) * hP +
+            (-2*env "a"*env "f"*Pk*Pm*S*((m : ℤ) : ℝ) - 2*env "a"*env "f"*Pk*Pm*S -
+            env "b"*env "f"*Pk*Pm*S^2*((m : ℤ) : ℝ) - env "b"*env "f"*Pk*Pm*S^2 -
+            env "b"*env "f"*Pk*Pm*((m : ℤ) : ℝ) - env "b"*env "f"*Pk*Pm) * hr0 +
+            (-2*env "c"*env "f"*Pk*Pm*((m : ℤ) : ℝ) - env "c"*env "f"*Pk*Pm +
+            env "d"*env "f"*Pk*Pm*S) * hr1 +
+            (-env "a"*env "b"*env "d"*env "f"*Pk*Pm*S^2 + env "a"*env "b"*env "d"*env "f"*Pk*Pm -
+            env "b"^2*env "d"*env "f"*Pk*Pm*S^3 + env "b"^2*env "d"*env "f"*Pk*Pm*S) * hr2c
+
+set_option maxHeartbeats 1000000 in
+theorem rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate_holds_complex_integer_exponents : rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate.Holds .complex := by
+  show AntiderivativeHoldsUnderConditions FieldInterpretation.complex "x" rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate.conditions rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate.body
+    rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate.result
+  intro env hc t hF
+  have hr0 : (env "b" * env "c") + (env "a" * env "d") - (0) = 0 := by
+    have h := hc (.eq (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.var "a") (.var "d"))) (.int 0)) (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate])
+    simp [Condition.Holds, Defined, eval] at h
+    linear_combination h
+  have hr1 : (env "a") ^ 2 + ((-1) * (env "b") ^ 2) - (0) = 0 := by
+    have h := hc (.eq (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0)) (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate])
+    simp [Condition.Holds, Defined, eval, FieldInterpretation.complex, Toolkit.intValue_complex_two] at h
+    linear_combination h
+  have hr2 : (env "m" + env "n") + 1 - (0) = 0 := by
+    have h := hc (.eq (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 1)) (.int 0)) (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate])
+    simp [Condition.Holds, Defined, eval] at h
+    linear_combination h
+  have hc4 :=
+      hc (.ne (.app2 .mul (.app2 .mul (.var "a") (.var "f")) (.app2 .add (.app2 .mul (.int 2) (.var "m")) (.int 1))) (.int 0)) (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate])
+  have hn4_0 : env "a" ≠ 0 :=
+      by intro h0; simp [Condition.Holds, Defined, eval, h0] at hc4
+  have hn4_1 : env "f" ≠ 0 :=
+      by intro h0; simp [Condition.Holds, Defined, eval, h0] at hc4
+  have hn4_2 : (2 * env "m") + 1 ≠ 0 := by
+    have h := hc4
+    simp [Condition.Holds, Defined, eval] at h
+    tauto
+  have hdb : env "b" ≠ 0 := by
+    intro hzb
+    have hza : env "a" = 0 := by
+      have h2 : env "a" ^ 2 = 0 := by linear_combination (1) * hr1 - (-env "b") * hzb
+      exact pow_eq_zero_iff (by norm_num) |>.1 h2
+    exact hn4_0 (by linear_combination (1) * hza)
+  rcases hkm : intValue? (env "m") with _ | m
+  · exfalso
+    have h := hF.self_of_nhds
+    simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate, Defined, eval, FieldInterpretation.complex, hkm] at h
+  rcases hkk : intValue? (env "n") with _ | k
+  · exfalso
+    have h := hF.self_of_nhds
+    simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate, Defined, eval, FieldInterpretation.complex, hkm, hkk] at h
+  have emm1 : intValue? (env "m" + 1) = some (m + 1) :=
+    (intValue?_eq_some_iff _ _).2 (by rw [(intValue?_eq_some_iff _ _).1 hkm]; push_cast; ring)
+  have emm2 : intValue? (env "m" + 2) = some (m + 2) :=
+    (intValue?_eq_some_iff _ _).2 (by rw [(intValue?_eq_some_iff _ _).1 hkm]; push_cast; ring)
+  have emmm1 : intValue? (env "m" + -1) = some (m - 1) :=
+    (intValue?_eq_some_iff _ _).2 (by rw [(intValue?_eq_some_iff _ _).1 hkm]; push_cast; ring)
+  have emmm2 : intValue? (env "m" + -2) = some (m - 2) :=
+    (intValue?_eq_some_iff _ _).2 (by rw [(intValue?_eq_some_iff _ _).1 hkm]; push_cast; ring)
+  have hom1 : m + 1 < 0 → m < 0 := by omega
+  have hom2 : m + 2 < 0 → m < 0 := by omega
+  have emk1 : intValue? (env "n" + 1) = some (k + 1) :=
+    (intValue?_eq_some_iff _ _).2 (by rw [(intValue?_eq_some_iff _ _).1 hkk]; push_cast; ring)
+  have emk2 : intValue? (env "n" + 2) = some (k + 2) :=
+    (intValue?_eq_some_iff _ _).2 (by rw [(intValue?_eq_some_iff _ _).1 hkk]; push_cast; ring)
+  have emmk1 : intValue? (env "n" + -1) = some (k - 1) :=
+    (intValue?_eq_some_iff _ _).2 (by rw [(intValue?_eq_some_iff _ _).1 hkk]; push_cast; ring)
+  have emmk2 : intValue? (env "n" + -2) = some (k - 2) :=
+    (intValue?_eq_some_iff _ _).2 (by rw [(intValue?_eq_some_iff _ _).1 hkk]; push_cast; ring)
+  have hok1 : k + 1 < 0 → k < 0 := by omega
+  have hok2 : k + 2 < 0 → k < 0 := by omega
+  have hD : ∀ w, Defined FieldInterpretation.complex (Function.update env "x" w) rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate.body →
+      (m < 0 → (env "a" + (env "b" * Complex.sin ((env "e" + (env "f" * w))))) ≠ 0) ∧
+          (k < 0 → (env "c" + (env "d" * Complex.sin ((env "e" + (env "f" * w))))) ≠ 0) := by
+    intro w h
+    simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate, Defined, eval, FieldInterpretation.complex, hkm, hkk] at h ⊢
+    tauto
+  refine ⟨?_, ?_⟩
+  · filter_upwards [hF] with w hw
+    have h := hD w hw
+    simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate, Defined, eval, FieldInterpretation.complex, hkm, hkk,
+        Toolkit.intValue_complex_neg_one] at h hn4_0 hn4_1 hn4_2 hdb ⊢
+    tauto
+  · have hfun : (fun w => eval FieldInterpretation.complex (Function.update env "x" w)
+        rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate.result) =
+            fun w => ((((env "b" * Complex.cos ((env "e" + (env "f" * w)))) *
+            ((env "a" + (env "b" * Complex.sin ((env "e" + (env "f" * w)))))) ^ (m)) *
+            ((env "c" + (env "d" * Complex.sin ((env "e" + (env "f" * w)))))) ^ (k)) *
+            (((env "a" * env "f") * ((2 * env "m") + 1)))⁻¹) := by
+      funext w
+      simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate, eval, FieldInterpretation.complex, hkm, hkk, Toolkit.intValue_complex_neg_one, -mul_eq_mul_left_iff,
+          -mul_eq_mul_right_iff]
+    have hEF : eval FieldInterpretation.complex (Function.update env "x" t) rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate.body =
+        ((env "a" + (env "b" * Complex.sin ((env "e" + (env "f" * t)))))) ^ (m) *
+        ((env "c" + (env "d" * Complex.sin ((env "e" + (env "f" * t)))))) ^ (k) := by
+      simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate, eval, FieldInterpretation.complex, hkm, hkk]
+    rw [hfun, hEF]
+    obtain ⟨hBm0, hBk0⟩ := hD t hF.self_of_nhds
+    have hdzm : ∀ E : ℤ, (E < 0 → m < 0) →
+        (env "a" + (env "b" * Complex.sin ((env "e" + (env "f" * t))))) ≠ 0 ∨ 0 ≤ E := by
+      intro E hEm
+      by_cases hE : 0 ≤ E
+      · exact Or.inr hE
+      · exact Or.inl (hBm0 (hEm (by omega)))
+    have hdzk : ∀ E : ℤ, (E < 0 → k < 0) →
+        (env "c" + (env "d" * Complex.sin ((env "e" + (env "f" * t))))) ≠ 0 ∨ 0 ≤ E := by
+      intro E hEm
+      by_cases hE : 0 ≤ E
+      · exact Or.inr hE
+      · exact Or.inl (hBk0 (hEm (by omega)))
+    refine (((((hasDerivAt_const t (env "b")).mul ((Complex.hasDerivAt_cos _).comp t ((hasDerivAt_const t (env "e")).add ((hasDerivAt_const t (env "f")).mul (hasDerivAt_id' t))))).mul (HasDerivAt.comp t (hasDerivAt_zpow (m) _ (hdzm (m) (by omega))) ((hasDerivAt_const t (env "a")).add ((hasDerivAt_const t (env "b")).mul ((Complex.hasDerivAt_sin _).comp t ((hasDerivAt_const t (env "e")).add ((hasDerivAt_const t (env "f")).mul (hasDerivAt_id' t)))))))).mul (HasDerivAt.comp t (hasDerivAt_zpow (k) _ (hdzk (k) (by omega))) ((hasDerivAt_const t (env "c")).add ((hasDerivAt_const t (env "d")).mul ((Complex.hasDerivAt_sin _).comp t ((hasDerivAt_const t (env "e")).add ((hasDerivAt_const t (env "f")).mul (hasDerivAt_id' t)))))))).mul (hasDerivAt_const t ((((env "a" * env "f") * ((2 * env "m") + 1)))⁻¹))).congr_deriv ?_
+    simp only [Function.comp_def, Pi.add_apply, Pi.mul_apply]
+    have hr2c : (((m : ℤ) : ℂ) + ((k : ℤ) : ℂ)) + 1 - (0) = 0 :=
+        by rw [← (intValue?_eq_some_iff _ _).1 hkm, ← (intValue?_eq_some_iff _ _).1 hkk]; exact hr2
+    have hn4_2c : (2 * ((m : ℤ) : ℂ)) + 1 ≠ 0 := by rw [← (intValue?_eq_some_iff _ _).1 hkm]; exact hn4_2
+    rw [(intValue?_eq_some_iff _ _).1 hkm] at *
+    rw [(intValue?_eq_some_iff _ _).1 hkk] at *
+    have hP := Complex.sin_sq_add_cos_sq (env "e" + env "f" * t)
+    rcases eq_or_ne m 0 with hm0 | hm0
+    · rcases eq_or_ne k 0 with hk0 | hk0
+      · subst hm0
+        subst hk0
+        simp only [zero_add, zero_sub, zpow_zero, Int.cast_zero, zero_mul, mul_zero,
+            add_zero]
+        generalize Complex.sin (env "e" + env "f" * t) = S at hP ⊢
+        generalize Complex.cos (env "e" + env "f" * t) = C at hP ⊢
+        field_simp
+        linear_combination (0) * hP + (0) * hr0 + (0) * hr1 + (-env "a" - env "b"*S) * hr2c
+      · subst hm0
+        simp only [zero_add, zero_sub, zpow_zero, Int.cast_zero, zero_mul, mul_zero,
+            add_zero]
+        have hdmk : (env "c" + (env "d" * Complex.sin ((env "e" + (env "f" * t))))) ≠ 0 ∨ 0 ≤ k -
+            1 := by
+          by_cases hm : k < 0
+          · exact Or.inl (hBk0 hm)
+          · exact Or.inr (by omega)
+        have e0k : ((env "c" + (env "d" * Complex.sin ((env "e" + (env "f" * t)))))) ^ k =
+            ((env "c" + (env "d" * Complex.sin ((env "e" + (env "f" * t)))))) ^ (k - 1) *
+            ((env "c" + (env "d" * Complex.sin ((env "e" + (env "f" * t)))))) ^ 1 := by
+          have := zpow_add_natCast_of_ne_zero_or_nonneg ((env "c" + (env "d" * Complex.sin ((env "e" + (env "f" * t)))))) (k -
+              1) 1 hdmk
+          rwa [show k - 1 + ((1 : ℕ) : ℤ) = k by push_cast; ring] at this
+        have e1k : ((env "c" + (env "d" * Complex.sin ((env "e" + (env "f" * t)))))) ^ (k + 1) =
+            ((env "c" + (env "d" * Complex.sin ((env "e" + (env "f" * t)))))) ^ (k - 1) *
+            ((env "c" + (env "d" * Complex.sin ((env "e" + (env "f" * t)))))) ^ 2 := by
+          have := zpow_add_natCast_of_ne_zero_or_nonneg ((env "c" + (env "d" * Complex.sin ((env "e" + (env "f" * t)))))) (k -
+              1) 2 hdmk
+          rwa [show k - 1 + ((2 : ℕ) : ℤ) = k + 1 by push_cast; ring] at this
+        have e2k : ((env "c" + (env "d" * Complex.sin ((env "e" + (env "f" * t)))))) ^ (k + 2) =
+            ((env "c" + (env "d" * Complex.sin ((env "e" + (env "f" * t)))))) ^ (k - 1) *
+            ((env "c" + (env "d" * Complex.sin ((env "e" + (env "f" * t)))))) ^ 3 := by
+          have := zpow_add_natCast_of_ne_zero_or_nonneg ((env "c" + (env "d" * Complex.sin ((env "e" + (env "f" * t)))))) (k -
+              1) 3 hdmk
+          rwa [show k - 1 + ((3 : ℕ) : ℤ) = k + 2 by push_cast; ring] at this
+        simp only [e0k]
+        generalize ((env "c" + (env "d" * Complex.sin ((env "e" + (env "f" * t)))))) ^ (k - 1) = Pk
+        generalize Complex.sin (env "e" + env "f" * t) = S at hP ⊢
+        generalize Complex.cos (env "e" + env "f" * t) = C at hP ⊢
+        field_simp
+        refine mul_left_cancel₀ hn4_0 ?_
+        linear_combination (env "a"*env "b"*env "d"*Pk*((k : ℤ) : ℂ)) * hP +
+            (-env "a"*Pk*S - env "b"*Pk*S^2*((k : ℤ) : ℂ) - env "b"*Pk*S^2 +
+            env "b"*Pk*((k : ℤ) : ℂ)) * hr0 + (-env "c"*Pk) * hr1 +
+            (env "b"^2*env "c"*Pk*S^2 - env "b"^2*env "c"*Pk) * hr2c
+    · rcases eq_or_ne k 0 with hk0 | hk0
+      · subst hk0
+        simp only [zero_add, zero_sub, zpow_zero, Int.cast_zero, zero_mul, mul_zero,
+            add_zero]
+        have hdmm : (env "a" + (env "b" * Complex.sin ((env "e" + (env "f" * t))))) ≠ 0 ∨ 0 ≤ m -
+            1 := by
+          by_cases hm : m < 0
+          · exact Or.inl (hBm0 hm)
+          · exact Or.inr (by omega)
+        have e0m : ((env "a" + (env "b" * Complex.sin ((env "e" + (env "f" * t)))))) ^ m =
+            ((env "a" + (env "b" * Complex.sin ((env "e" + (env "f" * t)))))) ^ (m - 1) *
+            ((env "a" + (env "b" * Complex.sin ((env "e" + (env "f" * t)))))) ^ 1 := by
+          have := zpow_add_natCast_of_ne_zero_or_nonneg ((env "a" + (env "b" * Complex.sin ((env "e" + (env "f" * t)))))) (m -
+              1) 1 hdmm
+          rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
+        have e1m : ((env "a" + (env "b" * Complex.sin ((env "e" + (env "f" * t)))))) ^ (m + 1) =
+            ((env "a" + (env "b" * Complex.sin ((env "e" + (env "f" * t)))))) ^ (m - 1) *
+            ((env "a" + (env "b" * Complex.sin ((env "e" + (env "f" * t)))))) ^ 2 := by
+          have := zpow_add_natCast_of_ne_zero_or_nonneg ((env "a" + (env "b" * Complex.sin ((env "e" + (env "f" * t)))))) (m -
+              1) 2 hdmm
+          rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
+        have e2m : ((env "a" + (env "b" * Complex.sin ((env "e" + (env "f" * t)))))) ^ (m + 2) =
+            ((env "a" + (env "b" * Complex.sin ((env "e" + (env "f" * t)))))) ^ (m - 1) *
+            ((env "a" + (env "b" * Complex.sin ((env "e" + (env "f" * t)))))) ^ 3 := by
+          have := zpow_add_natCast_of_ne_zero_or_nonneg ((env "a" + (env "b" * Complex.sin ((env "e" + (env "f" * t)))))) (m -
+              1) 3 hdmm
+          rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
+        simp only [e0m]
+        generalize ((env "a" + (env "b" * Complex.sin ((env "e" + (env "f" * t)))))) ^ (m - 1) = Pm
+        generalize Complex.sin (env "e" + env "f" * t) = S at hP ⊢
+        generalize Complex.cos (env "e" + env "f" * t) = C at hP ⊢
+        field_simp
+        have hden : ((m : ℤ) : ℂ) * 2 + 1 ≠ 0 := fun h0 => hn4_2c (by linear_combination (1) * h0)
+        rw [div_eq_iff hden]
+        linear_combination (env "b"^2*Pm*((m : ℤ) : ℂ)) * hP + (0) * hr0 +
+            (-2*Pm*((m : ℤ) : ℂ) - Pm) * hr1 +
+            (-2*env "a"*env "b"*Pm*S - env "b"^2*Pm*S^2 - env "b"^2*Pm) * hr2c
+      · have hdmm : (env "a" + (env "b" * Complex.sin ((env "e" + (env "f" * t))))) ≠ 0 ∨ 0 ≤ m -
+          1 := by
+          by_cases hm : m < 0
+          · exact Or.inl (hBm0 hm)
+          · exact Or.inr (by omega)
+        have e0m : ((env "a" + (env "b" * Complex.sin ((env "e" + (env "f" * t)))))) ^ m =
+            ((env "a" + (env "b" * Complex.sin ((env "e" + (env "f" * t)))))) ^ (m - 1) *
+            ((env "a" + (env "b" * Complex.sin ((env "e" + (env "f" * t)))))) ^ 1 := by
+          have := zpow_add_natCast_of_ne_zero_or_nonneg ((env "a" + (env "b" * Complex.sin ((env "e" + (env "f" * t)))))) (m -
+              1) 1 hdmm
+          rwa [show m - 1 + ((1 : ℕ) : ℤ) = m by push_cast; ring] at this
+        have e1m : ((env "a" + (env "b" * Complex.sin ((env "e" + (env "f" * t)))))) ^ (m + 1) =
+            ((env "a" + (env "b" * Complex.sin ((env "e" + (env "f" * t)))))) ^ (m - 1) *
+            ((env "a" + (env "b" * Complex.sin ((env "e" + (env "f" * t)))))) ^ 2 := by
+          have := zpow_add_natCast_of_ne_zero_or_nonneg ((env "a" + (env "b" * Complex.sin ((env "e" + (env "f" * t)))))) (m -
+              1) 2 hdmm
+          rwa [show m - 1 + ((2 : ℕ) : ℤ) = m + 1 by push_cast; ring] at this
+        have e2m : ((env "a" + (env "b" * Complex.sin ((env "e" + (env "f" * t)))))) ^ (m + 2) =
+            ((env "a" + (env "b" * Complex.sin ((env "e" + (env "f" * t)))))) ^ (m - 1) *
+            ((env "a" + (env "b" * Complex.sin ((env "e" + (env "f" * t)))))) ^ 3 := by
+          have := zpow_add_natCast_of_ne_zero_or_nonneg ((env "a" + (env "b" * Complex.sin ((env "e" + (env "f" * t)))))) (m -
+              1) 3 hdmm
+          rwa [show m - 1 + ((3 : ℕ) : ℤ) = m + 2 by push_cast; ring] at this
+        simp only [e0m]
+        have hdmk : (env "c" + (env "d" * Complex.sin ((env "e" + (env "f" * t))))) ≠ 0 ∨ 0 ≤ k -
+            1 := by
+          by_cases hm : k < 0
+          · exact Or.inl (hBk0 hm)
+          · exact Or.inr (by omega)
+        have e0k : ((env "c" + (env "d" * Complex.sin ((env "e" + (env "f" * t)))))) ^ k =
+            ((env "c" + (env "d" * Complex.sin ((env "e" + (env "f" * t)))))) ^ (k - 1) *
+            ((env "c" + (env "d" * Complex.sin ((env "e" + (env "f" * t)))))) ^ 1 := by
+          have := zpow_add_natCast_of_ne_zero_or_nonneg ((env "c" + (env "d" * Complex.sin ((env "e" + (env "f" * t)))))) (k -
+              1) 1 hdmk
+          rwa [show k - 1 + ((1 : ℕ) : ℤ) = k by push_cast; ring] at this
+        have e1k : ((env "c" + (env "d" * Complex.sin ((env "e" + (env "f" * t)))))) ^ (k + 1) =
+            ((env "c" + (env "d" * Complex.sin ((env "e" + (env "f" * t)))))) ^ (k - 1) *
+            ((env "c" + (env "d" * Complex.sin ((env "e" + (env "f" * t)))))) ^ 2 := by
+          have := zpow_add_natCast_of_ne_zero_or_nonneg ((env "c" + (env "d" * Complex.sin ((env "e" + (env "f" * t)))))) (k -
+              1) 2 hdmk
+          rwa [show k - 1 + ((2 : ℕ) : ℤ) = k + 1 by push_cast; ring] at this
+        have e2k : ((env "c" + (env "d" * Complex.sin ((env "e" + (env "f" * t)))))) ^ (k + 2) =
+            ((env "c" + (env "d" * Complex.sin ((env "e" + (env "f" * t)))))) ^ (k - 1) *
+            ((env "c" + (env "d" * Complex.sin ((env "e" + (env "f" * t)))))) ^ 3 := by
+          have := zpow_add_natCast_of_ne_zero_or_nonneg ((env "c" + (env "d" * Complex.sin ((env "e" + (env "f" * t)))))) (k -
+              1) 3 hdmk
+          rwa [show k - 1 + ((3 : ℕ) : ℤ) = k + 2 by push_cast; ring] at this
+        simp only [e0k]
+        generalize ((env "a" + (env "b" * Complex.sin ((env "e" + (env "f" * t)))))) ^ (m - 1) = Pm
+        generalize ((env "c" + (env "d" * Complex.sin ((env "e" + (env "f" * t)))))) ^ (k - 1) = Pk
+        generalize Complex.sin (env "e" + env "f" * t) = S at hP ⊢
+        generalize Complex.cos (env "e" + env "f" * t) = C at hP ⊢
+        have hdn0 : ((m : ℤ) : ℂ) * 2 + 1 ≠ 0 := fun h0 => hn4_2c (by linear_combination (1) * h0)
+        field_simp
+        linear_combination (env "a"*env "b"*env "d"*env "f"*Pk*Pm*((k : ℤ) : ℂ) +
+            env "b"^2*env "c"*env "f"*Pk*Pm*((m : ℤ) : ℂ) +
+            env "b"^2*env "d"*env "f"*Pk*Pm*S*((k : ℤ) : ℂ) +
+            env "b"^2*env "d"*env "f"*Pk*Pm*S*((m : ℤ) : ℂ)) * hP +
+            (-2*env "a"*env "f"*Pk*Pm*S*((m : ℤ) : ℂ) - 2*env "a"*env "f"*Pk*Pm*S -
+            env "b"*env "f"*Pk*Pm*S^2*((m : ℤ) : ℂ) - env "b"*env "f"*Pk*Pm*S^2 -
+            env "b"*env "f"*Pk*Pm*((m : ℤ) : ℂ) - env "b"*env "f"*Pk*Pm) * hr0 +
+            (-2*env "c"*env "f"*Pk*Pm*((m : ℤ) : ℂ) - env "c"*env "f"*Pk*Pm +
+            env "d"*env "f"*Pk*Pm*S) * hr1 +
+            (-env "a"*env "b"*env "d"*env "f"*Pk*Pm*S^2 + env "a"*env "b"*env "d"*env "f"*Pk*Pm -
+            env "b"^2*env "d"*env "f"*Pk*Pm*S^3 + env "b"^2*env "d"*env "f"*Pk*Pm*S) * hr2c
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower Filter Topology
+attribute [local simp] _root_.OSR.Rubi.rubi04_01_02_01Rule015SinPowerTimesLinearInSinExpansion
+  _root_.OSR.Rubi.rubi04_01_02_01Rule050TwoPowersOfLinearInSinReduction
+  _root_.OSR.Rubi.rubi04_01_02_01Rule027PowerOfLinearInSinTimesSquareOfLinearInSinReduction
+  _root_.OSR.Rubi.rubi04_01_02_01Rule016PowerOfLinearInSinTimesLinearInSinClosedForm
+  _root_.OSR.Rubi.rubi04_01_02_01Rule017PowerOfLinearInSinTimesLinearInSinReduction
+  _root_.OSR.Rubi.rubi04_01_02_01Rule023PowerOfLinearInSinTimesLinearInSinExpansion
+  _root_.OSR.Rubi.rubi04_01_02_01Rule025SinSquaredTimesPowerOfLinearInSinReductionListCopy
+  _root_.OSR.Rubi.rubi04_01_02_01Rule056SinPowerTimesSquareOfLinearInSinExpansion
+  _root_.OSR.Rubi.rubi04_01_02_01Rule057PowerOfLinearInSinTimesSquareOfLinearInSinReductionListCopy
+  _root_.OSR.Rubi.rubi04_01_02_01Rule092TwoPowersOfLinearInSinExpansionListCopy
+  _root_.OSR.Rubi.rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm
+  _root_.OSR.Rubi.rubi04_01_02_01Rule093SinPowerOverLinearInSinExpansionListCopy
+  _root_.OSR.Rubi.rubi04_01_02_01Rule028PowerOfLinearInSinTimesSquareOfLinearInSinReduction
+  _root_.OSR.Rubi.rubi04_01_02_01Rule058PowerOfLinearInSinTimesSquareOfLinearInSinReduction
+  _root_.OSR.Rubi.rubi04_01_02_01Rule018PowerOfLinearInSinTimesLinearInSinReduction
+  _root_.OSR.Rubi.rubi04_01_02_01Rule026SinSquaredTimesPowerOfLinearInSinReduction
+  _root_.OSR.Rubi.rubi04_01_02_01Rule029TwoPowersOfLinearInSinReduction
+  _root_.OSR.Rubi.rubi04_01_02_01Rule030TwoPowersOfLinearInSinReduction
+  _root_.OSR.Rubi.rubi04_01_02_01Rule060TwoPowersOfLinearInSinReduction
+  _root_.OSR.Rubi.rubi04_01_02_01Rule045PowerOfLinearInSinOverSqrtOfLinearInSinReduction
+  _root_.OSR.Rubi.rubi04_01_02_01Rule046PowerOfLinearInSinOverSqrtOfLinearInSinReduction
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
+variable [CharZero 𝕜]
+
+/-- 4.1.2.1 #9: closed form. -/
+theorem rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
+    (trig : (∀ z, HasDerivAt I.sin (I.cos z) z) ∧ (∀ z, HasDerivAt I.cos (-I.sin z) z) ∧
+      ∀ z, I.sin z ^ 2 + I.cos z ^ 2 = 1) :
+    AntiderivativeHoldsForAllExponents I P "x" rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate.conditions
+      rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate.body
+      rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate.result := by
+  intro env hcs t hF
+  simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env
+    "m" = m, env "n" = n at *
+  simp only [K.pow_two, K.pow_neg_one] at *
+  obtain ⟨hb1, hb2⟩ := hF
+  obtain ⟨he1, he2, he3, hn1, ⟨hn2, hn3⟩, hn4⟩ := hcs
+  have hb10 := K.ne_zero _ _ hb1.self_of_nhds
+  have hb20 := K.ne_zero _ _ hb2.self_of_nhds
+  refine ⟨by tauto, ?_⟩
+  have hs := Toolkit.hasDerivAt_fieldInterpretation_sin_linear trig e f t
+  have hc := Toolkit.hasDerivAt_fieldInterpretation_cos_linear trig e f t
+  refine ((((hc.const_mul _).mul (K.hasDerivAt_comp_div (f := fun v => a + b * I.sin (e + f * v))
+    hb1.self_of_nhds ((hs.const_mul _).const_add _))).mul
+    (K.hasDerivAt_comp_div (f := fun v => c + d * I.sin (e + f * v)) hb2.self_of_nhds
+    ((hs.const_mul _).const_add _))).mul_const _).congr_deriv ?_
+  simp only [Pi.mul_apply]
+  generalize P.pow (a + b * I.sin (e + f * t)) m = U
+  generalize P.pow (c + d * I.sin (e + f * t)) n = V
+  have hsc := trig.2.2 (e + f * t)
+  generalize I.sin (e + f * t) = sn at *
+  generalize I.cos (e + f * t) = cs at *
+  generalize hz1 : a + b * sn = z1 at *
+  generalize hz2 : c + d * sn = z2 at *
+  clear trig
+  generalize hw1 : 2 * m + 1 = w1 at *
+  obtain rfl | rfl := sq_eq_sq_iff_eq_or_eq_neg.1 (add_neg_eq_zero.1 he2)
+  · field_simp
+    subst hw1 hz1 hz2
+    clear hn1 hn2 hn3 hn4 hb10 hb20
+    grind
+  · field_simp
+    subst hw1 hz1 hz2
+    clear hn1 hn2 hn3 hn4 hb10 hb20
+    grind
+
+theorem rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate_holds_real : rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate.HoldsForAllExponents .real :=
+  rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_trig_derivatives
+
+theorem rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate_holds_complex : rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate.HoldsForAllExponents .complex :=
+  rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_trig_derivatives
+
+end
+
+/-! Substitutions with a factor `√(cos² w) / cos w` -/
+
+end OSR.Rubi
+
+/-! ## Rules proved by a record with the same or weaker conditions -/
+
+theorem OSR.Rubi.rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm_holds_complex_integer_exponents : rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm.Holds .complex :=
+  Calculus.CalculusRule.Holds.complex_of_stronger_conditions (r := rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "a") (.var "f")) (.app2 .add (.app2 .mul (.int 2) (.var "m")) (.int 1))) (.int 0))]
+    (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm, rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate]) (by
+      intro env h
+      have h0 := h (.eq (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.var "a") (.var "d"))) (.int 0)) (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm])
+      have h1 := h (.eq (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0)) (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm])
+      have h2 := h (.eq (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 1)) (.int 0)) (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm])
+      have h3 := h (.ne (.var "m") (.app2 .mul (.int (-1)) (.pow (.int 2) (.int (-1))))) (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm])
+      have h4 := h (.ne (.var "a") (.int 0)) (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm])
+      have h5 := h (.ne (.var "f") (.int 0)) (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm])
+      have h6 := h (.ne (.var "m") (.int 0)) (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm])
+      norm_num [Condition.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, FieldInterpretation.complex] at h0 h1 h2 h3 h4 h5 h6 ⊢ <;>
+        (repeat' apply And.intro) <;> first
+        | assumption
+        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
+        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
+        | grind
+        | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
+    rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate_holds_complex_integer_exponents
+
+theorem OSR.Rubi.rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm_holds_complex : rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm.HoldsForAllExponents .complex :=
+  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "a") (.var "f")) (.app2 .add (.app2 .mul (.int 2) (.var "m")) (.int 1))) (.int 0))]
+    (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm, rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate]) (by
+      intro env h
+      have h0 := h (.eq (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.var "a") (.var "d"))) (.int 0)) (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm])
+      have h1 := h (.eq (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0)) (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm])
+      have h2 := h (.eq (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 1)) (.int 0)) (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm])
+      have h3 := h (.ne (.var "m") (.app2 .mul (.int (-1)) (.pow (.int 2) (.int (-1))))) (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm])
+      have h4 := h (.ne (.var "a") (.int 0)) (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm])
+      have h5 := h (.ne (.var "f") (.int 0)) (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm])
+      have h6 := h (.ne (.var "m") (.int 0)) (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm])
+      norm_num [FractionalPower.ConditionHoldsWithPowers, FractionalPower.DefinedWithPowers, FractionalPower.evalWithPowers, FractionalPower.PowerExtension.real, FractionalPower.PowerExtension.complex, Real.rpow_neg_one, Complex.cpow_neg_one, FieldInterpretation.complex] at h0 h1 h2 h3 h4 h5 h6 ⊢ <;>
+        (repeat' apply And.intro) <;> first
+        | assumption
+        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
+        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
+        | grind
+        | (intro e; have e1 := congrArg Complex.re e; have e2 := congrArg Complex.im e; norm_num at e1 e2; grind))
+    rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate_holds_complex
+
+theorem OSR.Rubi.rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm_holds_real : rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm.HoldsForAllExponents .real :=
+  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "a") (.var "f")) (.app2 .add (.app2 .mul (.int 2) (.var "m")) (.int 1))) (.int 0))]
+    (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm, rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate]) (by
+      intro env h
+      have h0 := h (.eq (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.var "a") (.var "d"))) (.int 0)) (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm])
+      have h1 := h (.eq (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0)) (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm])
+      have h2 := h (.eq (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 1)) (.int 0)) (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm])
+      have h3 := h (.ne (.var "m") (.app2 .mul (.int (-1)) (.pow (.int 2) (.int (-1))))) (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm])
+      have h4 := h (.ne (.var "a") (.int 0)) (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm])
+      have h5 := h (.ne (.var "f") (.int 0)) (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm])
+      have h6 := h (.ne (.var "m") (.int 0)) (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm])
+      norm_num [FractionalPower.ConditionHoldsWithPowers, FractionalPower.DefinedWithPowers, FractionalPower.evalWithPowers, FractionalPower.PowerExtension.real, FractionalPower.PowerExtension.complex, Real.rpow_neg_one, Complex.cpow_neg_one, FieldInterpretation.real] at h0 h1 h2 h3 h4 h5 h6 ⊢ <;>
+        (repeat' apply And.intro) <;> first
+        | assumption
+        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
+        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
+        | grind)
+    rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate_holds_real
+
+theorem OSR.Rubi.rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm_holds_real_integer_exponents : rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm.Holds .real :=
+  Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate) rfl [(.ne (.app2 .mul (.app2 .mul (.var "a") (.var "f")) (.app2 .add (.app2 .mul (.int 2) (.var "m")) (.int 1))) (.int 0))]
+    (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm, rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate]) (by
+      intro env h
+      have h0 := h (.eq (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.var "a") (.var "d"))) (.int 0)) (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm])
+      have h1 := h (.eq (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0)) (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm])
+      have h2 := h (.eq (.app2 .add (.app2 .add (.var "m") (.var "n")) (.int 1)) (.int 0)) (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm])
+      have h3 := h (.ne (.var "m") (.app2 .mul (.int (-1)) (.pow (.int 2) (.int (-1))))) (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm])
+      have h4 := h (.ne (.var "a") (.int 0)) (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm])
+      have h5 := h (.ne (.var "f") (.int 0)) (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm])
+      have h6 := h (.ne (.var "m") (.int 0)) (by simp [rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm])
+      norm_num [Condition.Holds, OSR.Defined, OSR.eval, OSR.Calculus.intValue?_zero, OSR.Calculus.intValue?_one, OSR.Calculus.intValue?_neg_one, OSR.Calculus.intValue?_ofNat, OSR.Calculus.intValue?_neg_ofNat, FieldInterpretation.real] at h0 h1 h2 h3 h4 h5 h6 ⊢ <;>
+        (repeat' apply And.intro) <;> first
+        | assumption
+        | exact OSR.Calculus.add_one_ne_zero_of_nonint (by assumption)
+        | exact OSR.Calculus.ne_neg_one_of_nonint (by assumption)
+        | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
+        | grind)
+    rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedFormNondegenerate_holds_real_integer_exponents
