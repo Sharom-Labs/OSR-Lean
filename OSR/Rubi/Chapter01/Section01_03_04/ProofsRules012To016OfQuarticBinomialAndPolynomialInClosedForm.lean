@@ -1,5 +1,6 @@
 module
 
+public import OSR.Rubi.Chapter01.Section01_03_04.StatedRules012To016
 import OSR.Calculus
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.TrigonometricValues
@@ -37,3 +38,78 @@ open OSR OSR.Calculus Filter Topology
 end
 
 end OSR.Rubi.Section01_03_04
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.Toolkit Filter Topology
+
+attribute [local simp] intValue_neg_one intValue_two intValue_three intValue_four intValue_six
+
+private def negativeLeadingSample15 {𝕜 : Type*} [Ring 𝕜] (s : String) : 𝕜 :=
+  if s = "b" then -1 else if s = "c" then 2 else if s = "d" then -1 else if s = "e" then 3 else if s = "f" then -2 else if s = "g" then -1 else 1
+
+/-- A printed arctangent argument takes a square root of a negative number, although
+all the parameter conditions hold and the denominator is nonzero at `x = 0`. -/
+theorem rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedForm_not_holds_real : ¬rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedForm.Holds .real := by
+  apply not_antiderivativeHoldsUnderConditions_of_result_not_defined negativeLeadingSample15 (0 : ℝ)
+  · norm_num [rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedForm, negativeLeadingSample15, Condition.Holds, Defined, eval,
+      FieldInterpretation.real]
+  · have h : ContinuousAt (fun x : ℝ => -1 + 3 * x ^ 2 - 2 * x ^ 4 - x ^ 6) 0 := by fun_prop
+    have near := h (isOpen_ne.mem_nhds (show (fun x : ℝ => -1 + 3 * x ^ 2 - 2 * x ^ 4 - x ^ 6) 0 ≠ 0 by norm_num))
+    filter_upwards [near] with x hx
+    change -1 + 3 * x ^ 2 - 2 * x ^ 4 - x ^ 6 ≠ 0 at hx
+    norm_num [rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedForm, negativeLeadingSample15, Defined, eval, FieldInterpretation.real,
+      zpow_natCast] at ⊢
+    exact hx
+  · norm_num [rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedForm, negativeLeadingSample15, Defined, eval, FieldInterpretation.real]
+
+/-- A printed arctangent argument takes a square root of a negative number, although
+all the parameter conditions hold and the denominator is nonzero at `x = 0`. -/
+theorem rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedForm_not_holds_complex : ¬rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedForm.Holds .complex := by
+  apply not_antiderivativeHoldsUnderConditions_of_result_not_defined negativeLeadingSample15 (0 : ℂ)
+  · norm_num [rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedForm, negativeLeadingSample15, Condition.Holds, Defined, eval,
+      FieldInterpretation.complex]
+  · have h : ContinuousAt (fun x : ℂ => -1 + 3 * x ^ 2 - 2 * x ^ 4 - x ^ 6) 0 := by fun_prop
+    have near := h (isOpen_ne.mem_nhds (show (fun x : ℂ => -1 + 3 * x ^ 2 - 2 * x ^ 4 - x ^ 6) 0 ≠ 0 by norm_num))
+    filter_upwards [near] with x hx
+    change -1 + 3 * x ^ 2 - 2 * x ^ 4 - x ^ 6 ≠ 0 at hx
+    norm_num [rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedForm, negativeLeadingSample15, Defined, eval, FieldInterpretation.complex,
+      zpow_natCast] at ⊢
+    exact hx
+  · norm_num [rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedForm, negativeLeadingSample15, Defined, eval, FieldInterpretation.complex, Complex.mem_slitPlane_iff]
+
+private def negativeLeadingSample16 {𝕜 : Type*} [Ring 𝕜] (s : String) : 𝕜 :=
+  if s = "c" then 3 else if s = "d" then -1 else if s = "e" then 4
+  else if s = "f" then -5 else if s = "g" then -2 else 1
+
+/-- A printed arctangent argument takes a square root of a negative number, although
+all the parameter conditions hold and the denominator is nonzero at `x = 0`. -/
+theorem rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedForm_not_holds_real : ¬rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedForm.Holds .real := by
+  apply not_antiderivativeHoldsUnderConditions_of_result_not_defined negativeLeadingSample16 (0 : ℝ)
+  · norm_num [rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedForm, negativeLeadingSample16, Condition.Holds, Defined, eval,
+      FieldInterpretation.real]
+  · have h : ContinuousAt (fun x : ℝ => -1 + 4 * x ^ 2 - 5 * x ^ 4 - 2 * x ^ 6) 0 := by fun_prop
+    have near := h (isOpen_ne.mem_nhds (show (fun x : ℝ => -1 + 4 * x ^ 2 - 5 * x ^ 4 - 2 * x ^ 6) 0 ≠ 0 by norm_num))
+    filter_upwards [near] with x hx
+    change -1 + 4 * x ^ 2 - 5 * x ^ 4 - 2 * x ^ 6 ≠ 0 at hx
+    norm_num [rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedForm, negativeLeadingSample16, Defined, eval, FieldInterpretation.real,
+      zpow_natCast] at ⊢
+    exact hx
+  · norm_num [rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedForm, negativeLeadingSample16, Defined, eval, FieldInterpretation.real]
+
+/-- A printed arctangent argument takes a square root of a negative number, although
+all the parameter conditions hold and the denominator is nonzero at `x = 0`. -/
+theorem rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedForm_not_holds_complex : ¬rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedForm.Holds .complex := by
+  apply not_antiderivativeHoldsUnderConditions_of_result_not_defined negativeLeadingSample16 (0 : ℂ)
+  · norm_num [rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedForm, negativeLeadingSample16, Condition.Holds, Defined, eval,
+      FieldInterpretation.complex]
+  · have h : ContinuousAt (fun x : ℂ => -1 + 4 * x ^ 2 - 5 * x ^ 4 - 2 * x ^ 6) 0 := by fun_prop
+    have near := h (isOpen_ne.mem_nhds (show (fun x : ℂ => -1 + 4 * x ^ 2 - 5 * x ^ 4 - 2 * x ^ 6) 0 ≠ 0 by norm_num))
+    filter_upwards [near] with x hx
+    change -1 + 4 * x ^ 2 - 5 * x ^ 4 - 2 * x ^ 6 ≠ 0 at hx
+    norm_num [rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedForm, negativeLeadingSample16, Defined, eval, FieldInterpretation.complex,
+      zpow_natCast] at ⊢
+    exact hx
+  · norm_num [rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedForm, negativeLeadingSample16, Defined, eval, FieldInterpretation.complex, Complex.mem_slitPlane_iff]
+
+end OSR.Rubi
