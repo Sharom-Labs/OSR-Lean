@@ -75,7 +75,6 @@ def quarticTrinomialRealResult : Expr :=
 /-- Fix the shift radicand in the printed rule without shrinking its real domain. -/
 def rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedFormRealForm : CalculusRule := { sourceRule with
   id := "integration.rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedFormRealForm"
-  legacyId := none
   result := quarticTrinomialRealResult
   description := "Quartic trinomial over a sextic: full real form" }
 
