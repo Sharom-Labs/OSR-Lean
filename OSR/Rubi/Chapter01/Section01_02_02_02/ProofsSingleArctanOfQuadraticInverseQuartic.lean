@@ -7,7 +7,6 @@ import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRule038XSquaredOverSqrtQuarti
 import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRules037To038OfSqrtQuarticTrinomialAndXSquaredInClosedForm -- shake: keep (proof discovery)
 import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.EllipticPiComplex
-import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.SlitRoots
 
 @[expose] public section
