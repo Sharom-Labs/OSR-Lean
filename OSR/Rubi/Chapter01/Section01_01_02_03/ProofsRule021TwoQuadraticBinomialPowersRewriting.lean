@@ -1,8 +1,8 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_01_02_03.StatedRule021
-import OSR.Toolkit.ConditionWeakening
 public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.ConditionWeakening
 
 @[expose] public section
 noncomputable section

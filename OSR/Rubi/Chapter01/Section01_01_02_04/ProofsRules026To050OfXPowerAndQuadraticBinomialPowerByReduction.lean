@@ -1,11 +1,10 @@
 module
 
-import OSR.Rubi.Chapter01.Section01_01_02_04.PowerRecurrenceConditionTransport
-import OSR.Toolkit.ConditionWeakening
 public import OSR.Rubi.Chapter01.Section01_01_02_04.StatedRules001To065
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.RealCounterexample
+import OSR.Rubi.Chapter01.Section01_01_02_04.PowerRecurrenceConditionTransport
 import OSR.Toolkit.BinomialProducts
 import OSR.Toolkit.General
 import OSR.Toolkit.IntegerPowers
@@ -566,7 +565,7 @@ theorem rubi01_01_02_04Rule032XPowerTimesQuadraticBinomialPowerTimesQuadraticBin
     ReductionHoldsForAllExponents I P "x" rubi01_01_02_04Rule032XPowerTimesQuadraticBinomialPowerTimesQuadraticBinomialSquaredReduction.conditions rubi01_01_02_04Rule032XPowerTimesQuadraticBinomialPowerTimesQuadraticBinomialSquaredReduction.body rubi01_01_02_04Rule032XPowerTimesQuadraticBinomialPowerTimesQuadraticBinomialSquaredReduction.result rubi01_01_02_04Rule032XPowerTimesQuadraticBinomialPowerTimesQuadraticBinomialSquaredReduction.integrals :=
   ReductionHoldsForAllExponents.of_implied_conditions
     (by
-      apply quadraticPowerAddOneConditions O "p" (by simp [rubi01_01_02_04Rule032XPowerTimesQuadraticBinomialPowerTimesQuadraticBinomialSquaredReduction])
+      apply quadratic_power_add_one_conditions O "p" (by simp [rubi01_01_02_04Rule032XPowerTimesQuadraticBinomialPowerTimesQuadraticBinomialSquaredReduction])
       simp [List.Subset, rubi01_01_02_04Rule032XPowerTimesQuadraticBinomialPowerTimesQuadraticBinomialSquaredReductionDenominatorConditions, rubi01_01_02_04Rule032XPowerTimesQuadraticBinomialPowerTimesQuadraticBinomialSquaredReduction])
     (rubi01_01_02_04Rule032XPowerTimesQuadraticBinomialPowerTimesQuadraticBinomialSquaredReductionDenominatorConditions_holds_of_laws L)
 

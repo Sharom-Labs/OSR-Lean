@@ -13,7 +13,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 /-- A power less than `-1` avoids the pole at `-1`. Only that pole is needed
 by the recurrences that divide by the exponent plus one. -/
-theorem quadraticPowerAddOneConditions {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
+theorem quadratic_power_add_one_conditions {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
     {I : FieldInterpretation 𝕜} {P : PowerExtension I}
     (O : NatCombinationOfPositiveDifferencesNonzeroLaw I) (name : String)
     {strong weak : List Condition} (ho : .gt (.int (-1)) (.var name) ∈ strong)

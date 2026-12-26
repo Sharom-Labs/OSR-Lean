@@ -1,10 +1,9 @@
 module
 
-import OSR.Rubi.Chapter01.Section01_01_02_04.PowerRecurrenceConditionTransport
-import OSR.Toolkit.ConditionWeakening
 public import OSR.Rubi.Chapter01.Section01_01_02_04.StatedRules028To067
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
+import OSR.Rubi.Chapter01.Section01_01_02_04.PowerRecurrenceConditionTransport
 
 @[expose] public section
 noncomputable section
@@ -332,7 +331,7 @@ theorem rubi01_01_02_04Rule048XPowerTimesTwoQuadraticBinomialPowersReduction_hol
     ReductionHoldsForAllExponents I P "x" rubi01_01_02_04Rule048XPowerTimesTwoQuadraticBinomialPowersReduction.conditions rubi01_01_02_04Rule048XPowerTimesTwoQuadraticBinomialPowersReduction.body rubi01_01_02_04Rule048XPowerTimesTwoQuadraticBinomialPowersReduction.result rubi01_01_02_04Rule048XPowerTimesTwoQuadraticBinomialPowersReduction.integrals :=
   ReductionHoldsForAllExponents.of_implied_conditions
     (by
-      apply quadraticPowerAddOneConditions O "m" (by simp [rubi01_01_02_04Rule048XPowerTimesTwoQuadraticBinomialPowersReduction])
+      apply quadratic_power_add_one_conditions O "m" (by simp [rubi01_01_02_04Rule048XPowerTimesTwoQuadraticBinomialPowersReduction])
       simp [List.Subset, rubi01_01_02_04Rule048XPowerTimesTwoQuadraticBinomialPowersReductionDenominatorConditions, rubi01_01_02_04Rule048XPowerTimesTwoQuadraticBinomialPowersReduction])
     (rubi01_01_02_04Rule048XPowerTimesTwoQuadraticBinomialPowersReductionDenominatorConditions_holds_of_laws L)
 
