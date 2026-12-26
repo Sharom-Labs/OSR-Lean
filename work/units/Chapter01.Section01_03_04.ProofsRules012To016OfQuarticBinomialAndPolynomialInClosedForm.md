@@ -1,6 +1,6 @@
 # Chapter01.Section01_03_04.ProofsRules012To016OfQuarticBinomialAndPolynomialInClosedForm: 1.3.4 P(x) Q(x)^p
 
-File: `OSR/Rubi/Chapter01/Section01_03_04/ProofsRules012To016OfQuarticBinomialAndPolynomialInClosedForm.lean`. Claimed by: nobody (open).
+File: `OSR/Rubi/Chapter01/Section01_03_04/ProofsRules012To016OfQuarticBinomialAndPolynomialInClosedForm.lean`. Claimed by: dtj2000.
 Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn).
 
 1 open rules, easiest first.

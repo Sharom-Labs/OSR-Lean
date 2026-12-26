@@ -1,5 +1,5 @@
 {
- "commit": "82e3d636",
+ "commit": "0c4a6145",
  "units": {
   "Chapter01.Section01_01_01_03.ProofsRules001To025": {
    "unit": "Chapter01.Section01_01_01_03.ProofsRules001To025",
@@ -799,7 +799,7 @@
      }
     }
    ],
-   "claimed_by": "",
+   "claimed_by": "dtj2000",
    "counts": {
     "hard": 1
    }
@@ -1473,11 +1473,11 @@
      "special_functions": [],
      "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.",
      "difficulty": "hard",
-     "score": 10.9,
+     "score": 10.89,
      "similar": {
-      "rule": "1.4.3 #55",
-      "theorem": "OSR.Rubi.rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedFormAbsoluteValueForm_holds_real",
-      "module": "OSR.Rubi.Chapter01.Section01_04_03.ProofsCubicBinomialLinearFractions",
+      "rule": "1.2.1.5 #21",
+      "theorem": "OSR.Rubi.rubi01_02_01_05Rule021LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAbsoluteLogarithms_holds_real",
+      "module": "OSR.Rubi.Chapter01.Section01_02_01_05.ProofsQuadraticCubeRootAbsoluteLogarithms",
       "similarity": 0.84
      }
     }
@@ -1539,9 +1539,9 @@
     "hard": 1
    }
   },
-  "Chapter01.Section01_02_01_05.ProofsRules001To033": {
-   "unit": "Chapter01.Section01_02_01_05.ProofsRules001To033",
-   "path": "OSR/Rubi/Chapter01/Section01_02_01_05/ProofsRules001To033.lean",
+  "Chapter01.Section01_02_01_05.ProofsQuadraticCubeRootAbsoluteLogarithms": {
+   "unit": "Chapter01.Section01_02_01_05.ProofsQuadraticCubeRootAbsoluteLogarithms",
+   "path": "OSR/Rubi/Chapter01/Section01_02_01_05/ProofsQuadraticCubeRootAbsoluteLogarithms.lean",
    "section": "1.2.1.5",
    "title": "(g+h x)^m (a+b x+c x^2)^p (d+e x+f x^2)^q",
    "chapter": 1,
@@ -1553,21 +1553,16 @@
      "id": "integration.rubi01_02_01_05Rule021LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm",
      "declaration": "OSR.Rubi.rubi01_02_01_05Rule021LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm",
      "theorems": [
-      "OSR.Rubi.rubi01_02_01_05Rule021LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_holds_real_integer_exponents",
       "OSR.Rubi.rubi01_02_01_05Rule021LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_02_01_05Rule021LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_holds_real",
       "OSR.Rubi.rubi01_02_01_05Rule021LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_holds_complex",
-      "OSR.Rubi.rubi01_02_01_05Rule021LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_not_holds_real_integer_exponents",
       "OSR.Rubi.rubi01_02_01_05Rule021LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_not_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_02_01_05Rule021LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_not_holds_real",
       "OSR.Rubi.rubi01_02_01_05Rule021LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_not_holds_complex"
      ],
      "status": {
-      "R": "unproved",
+      "R": "proved",
       "C": "unproved"
      },
      "open": [
-      "R",
       "C"
      ],
      "task": "prove or refute",
@@ -1580,49 +1575,30 @@
      "special_functions": [],
      "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.",
      "difficulty": "hard",
-     "score": 10.82,
+     "score": 8.42,
      "similar": {
-      "rule": "1.4.3 #55",
-      "theorem": "OSR.Rubi.rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedFormAbsoluteValueForm_holds_real",
-      "module": "OSR.Rubi.Chapter01.Section01_04_03.ProofsCubicBinomialLinearFractions",
-      "similarity": 0.78
+      "rule": "1.2.1.5 #21",
+      "theorem": "OSR.Rubi.rubi01_02_01_05Rule021LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAbsoluteLogarithms_holds_real",
+      "module": "OSR.Rubi.Chapter01.Section01_02_01_05.ProofsQuadraticCubeRootAbsoluteLogarithms",
+      "similarity": 1.0
      }
-    }
-   ],
-   "claimed_by": "",
-   "counts": {
-    "hard": 1
-   }
-  },
-  "Chapter01.Section01_02_01_05.ProofsRules051To058WithPowersOfLinear": {
-   "unit": "Chapter01.Section01_02_01_05.ProofsRules051To058WithPowersOfLinear",
-   "path": "OSR/Rubi/Chapter01/Section01_02_01_05/ProofsRules051To058WithPowersOfLinear.lean",
-   "section": "1.2.1.5",
-   "title": "(g+h x)^m (a+b x+c x^2)^p (d+e x+f x^2)^q",
-   "chapter": 1,
-   "provisional": false,
-   "items": [
+    },
     {
      "rule": "1.2.1.5 #53",
      "numbering": "release",
      "id": "integration.rubi01_02_01_05Rule053LinearOverProductOfCubeRootOfQuadraticAndQuadraticClosedForm",
      "declaration": "OSR.Rubi.rubi01_02_01_05Rule053LinearOverProductOfCubeRootOfQuadraticAndQuadraticClosedForm",
      "theorems": [
-      "OSR.Rubi.rubi01_02_01_05Rule053LinearOverProductOfCubeRootOfQuadraticAndQuadraticClosedForm_holds_real_integer_exponents",
       "OSR.Rubi.rubi01_02_01_05Rule053LinearOverProductOfCubeRootOfQuadraticAndQuadraticClosedForm_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_02_01_05Rule053LinearOverProductOfCubeRootOfQuadraticAndQuadraticClosedForm_holds_real",
       "OSR.Rubi.rubi01_02_01_05Rule053LinearOverProductOfCubeRootOfQuadraticAndQuadraticClosedForm_holds_complex",
-      "OSR.Rubi.rubi01_02_01_05Rule053LinearOverProductOfCubeRootOfQuadraticAndQuadraticClosedForm_not_holds_real_integer_exponents",
       "OSR.Rubi.rubi01_02_01_05Rule053LinearOverProductOfCubeRootOfQuadraticAndQuadraticClosedForm_not_holds_complex_integer_exponents",
-      "OSR.Rubi.rubi01_02_01_05Rule053LinearOverProductOfCubeRootOfQuadraticAndQuadraticClosedForm_not_holds_real",
       "OSR.Rubi.rubi01_02_01_05Rule053LinearOverProductOfCubeRootOfQuadraticAndQuadraticClosedForm_not_holds_complex"
      ],
      "status": {
-      "R": "unproved",
+      "R": "proved",
       "C": "unproved"
      },
      "open": [
-      "R",
       "C"
      ],
      "task": "prove or refute",
@@ -1635,18 +1611,18 @@
      "special_functions": [],
      "finding": "stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.",
      "difficulty": "hard",
-     "score": 14.6,
+     "score": 12.25,
      "similar": {
-      "rule": "1.2.2.7 #13",
-      "theorem": "OSR.Rubi.rubi01_02_02_07Rule013QuadraticBinomialOverProductOfQuadraticBinomialAndSqrtQuarticTrinomialClosedFormNondegenerate_holds_real",
-      "module": "OSR.Rubi.Chapter01.Section01_02_02_07.ProofsRules013To015AndUnreleasedRules031To032",
-      "similarity": 0.79
+      "rule": "1.2.1.5 #53",
+      "theorem": "OSR.Rubi.rubi01_02_01_05Rule053LinearOverProductOfCubeRootOfQuadraticAndQuadraticClosedFormAbsoluteLogarithms_holds_real",
+      "module": "OSR.Rubi.Chapter01.Section01_02_01_05.ProofsQuadraticCubeRootAbsoluteLogarithms",
+      "similarity": 1.0
      }
     }
    ],
    "claimed_by": "",
    "counts": {
-    "hard": 1
+    "hard": 2
    }
   },
   "Chapter01.Section01_02_01_09.ProofsRules001To017OfPolynomialByRewriting": {
@@ -1837,7 +1813,7 @@
      }
     }
    ],
-   "claimed_by": "",
+   "claimed_by": "dtj2000",
    "counts": {
     "medium": 1
    }
@@ -2065,7 +2041,7 @@
      }
     }
    ],
-   "claimed_by": "",
+   "claimed_by": "dtj2000",
    "counts": {
     "hard": 1
    }
@@ -2317,162 +2293,6 @@
    "claimed_by": "",
    "counts": {
     "hard": 1
-   }
-  },
-  "Chapter04.Section04_01_02_03.ProofsRules010To018InClosedForm": {
-   "unit": "Chapter04.Section04_01_02_03.ProofsRules010To018InClosedForm",
-   "path": "OSR/Rubi/Chapter04/Section04_01_02_03/ProofsRules010To018InClosedForm.lean",
-   "section": "4.1.2.3",
-   "title": "(g sin)^p (a+b sin)^m (c+d sin)^n",
-   "chapter": 4,
-   "provisional": false,
-   "items": [
-    {
-     "rule": "4.1.2.3 #10",
-     "numbering": "release",
-     "id": "integration.rubi04_01_02_03Rule010SqrtSinOverProductOfSqrtOfLinearInSinAndLinearInSinClosedForm",
-     "declaration": "OSR.Rubi.rubi04_01_02_03Rule010SqrtSinOverProductOfSqrtOfLinearInSinAndLinearInSinClosedForm",
-     "theorems": [
-      "OSR.Rubi.rubi04_01_02_03Rule010SqrtSinOverProductOfSqrtOfLinearInSinAndLinearInSinClosedForm_holds_real_integer_exponents",
-      "OSR.Rubi.rubi04_01_02_03Rule010SqrtSinOverProductOfSqrtOfLinearInSinAndLinearInSinClosedForm_holds_real",
-      "OSR.Rubi.rubi04_01_02_03Rule010SqrtSinOverProductOfSqrtOfLinearInSinAndLinearInSinClosedForm_not_holds_real_integer_exponents",
-      "OSR.Rubi.rubi04_01_02_03Rule010SqrtSinOverProductOfSqrtOfLinearInSinAndLinearInSinClosedForm_not_holds_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[Sqrt[Multiply[g., sin[Add[e., Multiply[f., x_]]]]], Power[Multiply[Sqrt[Add[a_, Multiply[b., sin[Add[e., Multiply[f., x_]]]]]], Add[c_, Multiply[d., sin[Add[e., Multiply[f., x_]]]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, f, g}, x], NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0], NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0], NeQ[Add[Power[c, 2], Multiply[-1, Power[d, 2]]], 0]}",
-     "result": "Multiply[2, Sqrt[Multiply[-1, Power[Cot[Add[e, Multiply[f, x]]], 2]]], Sqrt[Multiply[g, Sin[Add[e, Multiply[f, x]]]]], Power[Multiply[f, Add[c, d], Cot[Add[e, Multiply[f, x]]], Sqrt[Add[a, Multiply[b, Sin[Add[e, Multiply[f, x]]]]]]], -1], Sqrt[Multiply[Add[b, Multiply[a, Csc[Add[e, Multiply[f, x]]]]], Power[Add[a, b], -1]]], EllipticPi[Multiply[2, c, Power[Add[c, d], -1]], Asin[Multiply[Sqrt[Add[1, Multiply[-1, Csc[Add[e, Multiply[f, x]]]]]], Power[Sqrt[2], -1]]], Multiply[2, a, Power[Add[a, b], -1]]]]",
-     "exponents": "no symbolic exponent: a proof for integer exponents, with the rule's heads is complete",
-     "residual_integrals": 0,
-     "placeholder_result": false,
-     "special_functions": [
-      "EllipticPi"
-     ],
-     "finding": "branch cut over C: stated where (-1) cot(e + f x)^2 is not 0 or a negative real number and (b + a csc(e + f x)) (a + b)^(-1) is not 0 or a negative real number and (d + c csc(e + f x)) (c + d)^(-1) is not 0 or a negative real number; the rule claims nothing at the other points…",
-     "difficulty": "hard",
-     "score": 6.58,
-     "similar": {
-      "rule": "4.1.2.3 #10",
-      "theorem": "OSR.Rubi.rubi04_01_02_03Rule010SqrtSinOverProductOfSqrtOfLinearInSinAndLinearInSinClosedForm_holds_complex",
-      "module": "OSR.Rubi.Chapter04.Section04_01_02_03.ProofsRules010To018InClosedForm",
-      "similarity": 1.0
-     }
-    }
-   ],
-   "claimed_by": "",
-   "counts": {
-    "hard": 1
-   }
-  },
-  "Chapter04.Section04_05_01_01.ProofsRules015To019OfSqrtOfLinearInCscInClosedForm": {
-   "unit": "Chapter04.Section04_05_01_01.ProofsRules015To019OfSqrtOfLinearInCscInClosedForm",
-   "path": "OSR/Rubi/Chapter04/Section04_05_01_01/ProofsRules015To019OfSqrtOfLinearInCscInClosedForm.lean",
-   "section": "4.5.1.1",
-   "title": "(a+b sec)^n",
-   "chapter": 4,
-   "provisional": false,
-   "items": [
-    {
-     "rule": "4.5.1.1 #19",
-     "numbering": "release",
-     "id": "integration.rubi04_05_01_01Rule019OneOverSqrtOfLinearInCscClosedForm",
-     "declaration": "OSR.Rubi.rubi04_05_01_01Rule019OneOverSqrtOfLinearInCscClosedForm",
-     "theorems": [
-      "OSR.Rubi.rubi04_05_01_01Rule019OneOverSqrtOfLinearInCscClosedForm_holds_real_integer_exponents",
-      "OSR.Rubi.rubi04_05_01_01Rule019OneOverSqrtOfLinearInCscClosedForm_holds_real",
-      "OSR.Rubi.rubi04_05_01_01Rule019OneOverSqrtOfLinearInCscClosedForm_not_holds_real_integer_exponents",
-      "OSR.Rubi.rubi04_05_01_01Rule019OneOverSqrtOfLinearInCscClosedForm_not_holds_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[1, Power[Sqrt[Add[a_, Multiply[b., csc[Add[c., Multiply[d., x_]]]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d}, x], NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]}",
-     "result": "Multiply[2, Rt[Add[a, b], 2], Power[Multiply[a, d, Cot[Add[c, Multiply[d, x]]]], -1], Sqrt[Multiply[b, Add[1, Multiply[-1, Csc[Add[c, Multiply[d, x]]]]], Power[Add[a, b], -1]]], Sqrt[Multiply[-1, b, Add[1, Csc[Add[c, Multiply[d, x]]]], Power[Add[a, Multiply[-1, b]], -1]]], EllipticPi[Multiply[Add[a, b], Power[a, -1]], Asin[Multiply[Sqrt[Add[a, Multiply[b, Csc[Add[c, Multiply[d, x]]]]]], Power[Rt[Add[a, b], 2], -1]]], Multiply[Add[a, b], Power[Add[a, Multiply[-1, b]], -1]]]]",
-     "exponents": "no symbolic exponent: a proof for integer exponents, with the rule's heads is complete",
-     "residual_integrals": 0,
-     "placeholder_result": false,
-     "special_functions": [
-      "EllipticPi"
-     ],
-     "finding": "branch cut over C: stated where b (1 + (-1) csc(c + d x)) (a + b)^(-1) is not 0 or a negative real number and (-1) b (1 + csc(c + d x)) (a + (-1) b)^(-1) is not 0 or a negative real number and (-1) b csc(c + d x) a^(-1) is not 0 or a negative real number; the rule claims nothi…",
-     "difficulty": "hard",
-     "score": 6.33,
-     "similar": {
-      "rule": "4.5.1.1 #19",
-      "theorem": "OSR.Rubi.rubi04_05_01_01Rule019OneOverSqrtOfLinearInCscClosedForm_holds_complex",
-      "module": "OSR.Rubi.Chapter04.Section04_05_01_01.ProofsRules015To019OfSqrtOfLinearInCscInClosedForm",
-      "similarity": 1.0
-     }
-    }
-   ],
-   "claimed_by": "",
-   "counts": {
-    "hard": 1
-   }
-  },
-  "Chapter04.Section04_05_02_02.ProofsRules024To033OfCscInClosedForm": {
-   "unit": "Chapter04.Section04_05_02_02.ProofsRules024To033OfCscInClosedForm",
-   "path": "OSR/Rubi/Chapter04/Section04_05_02_02/ProofsRules024To033OfCscInClosedForm.lean",
-   "section": "4.5.2.2",
-   "title": "(g sec)^p (a+b sec)^m (c+d sec)^n",
-   "chapter": 4,
-   "provisional": false,
-   "items": [
-    {
-     "rule": "4.5.2.2 #24",
-     "numbering": "release",
-     "id": "integration.rubi04_05_02_02Rule024CscOverProductOfSqrtOfLinearInCscAndLinearInCscClosedForm",
-     "declaration": "OSR.Rubi.rubi04_05_02_02Rule024CscOverProductOfSqrtOfLinearInCscAndLinearInCscClosedForm",
-     "theorems": [
-      "OSR.Rubi.rubi04_05_02_02Rule024CscOverProductOfSqrtOfLinearInCscAndLinearInCscClosedForm_holds_real_integer_exponents",
-      "OSR.Rubi.rubi04_05_02_02Rule024CscOverProductOfSqrtOfLinearInCscAndLinearInCscClosedForm_holds_real",
-      "OSR.Rubi.rubi04_05_02_02Rule024CscOverProductOfSqrtOfLinearInCscAndLinearInCscClosedForm_not_holds_real_integer_exponents",
-      "OSR.Rubi.rubi04_05_02_02Rule024CscOverProductOfSqrtOfLinearInCscAndLinearInCscClosedForm_not_holds_real"
-     ],
-     "status": {
-      "R": "unproved",
-      "C": "proved"
-     },
-     "open": [
-      "R"
-     ],
-     "task": "prove or refute",
-     "pattern": "Int[Multiply[csc[Add[e., Multiply[f., x_]]], Power[Multiply[Sqrt[Add[a_, Multiply[b., csc[Add[e., Multiply[f., x_]]]]]], Add[c_, Multiply[d., csc[Add[e., Multiply[f., x_]]]]]], -1]], x_symbol]",
-     "conditions": "{FreeQ[{a, b, c, d, e, f}, x], NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0], NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0], NeQ[Add[Power[c, 2], Multiply[-1, Power[d, 2]]], 0]}",
-     "result": "Multiply[-2, Cot[Add[e, Multiply[f, x]]], Power[Multiply[f, Add[c, d], Sqrt[Add[a, Multiply[b, Csc[Add[e, Multiply[f, x]]]]]], Sqrt[Multiply[-1, Power[Cot[Add[e, Multiply[f, x]]], 2]]]], -1], Sqrt[Multiply[Add[a, Multiply[b, Csc[Add[e, Multiply[f, x]]]]], Power[Add[a, b], -1]]], EllipticPi[Multiply[2, d, Power[Add[c, d], -1]], Asin[Multiply[Sqrt[Add[1, Multiply[-1, Csc[Add[e, Multiply[f, x]]]]]], Power[Sqrt[2], -1]]], Multiply[2, b, Power[Add[a, b], -1]]]]",
-     "exponents": "no symbolic exponent: a proof for integer exponents, with the rule's heads is complete",
-     "residual_integrals": 0,
-     "placeholder_result": false,
-     "special_functions": [
-      "EllipticPi"
-     ],
-     "finding": "branch cut over C: stated where (-1) cot(e + f x)^2 is not 0 or a negative real number and (a + b csc(e + f x)) (a + b)^(-1) is not 0 or a negative real number and (c + d csc(e + f x)) (c + d)^(-1) is not 0 or a negative real number; the rule claims nothing at the other points…",
-     "difficulty": "medium",
-     "score": 5.83,
-     "similar": {
-      "rule": "4.5.2.2 #24",
-      "theorem": "OSR.Rubi.rubi04_05_02_02Rule024CscOverProductOfSqrtOfLinearInCscAndLinearInCscClosedForm_holds_complex",
-      "module": "OSR.Rubi.Chapter04.Section04_05_02_02.ProofsRules024To033OfCscInClosedForm",
-      "similarity": 1.0
-     }
-    }
-   ],
-   "claimed_by": "",
-   "counts": {
-    "medium": 1
    }
   },
   "Chapter04.Section04_05_03_01.ProofsRule009CscTimesLinearInCscOverSqrtOfLinearInCscClosedForm": {

@@ -1,6 +1,6 @@
 # Chapter01.Section01_02_04_02.ProofsRules001To021OfXPowerAndPowerOfXPowerSumByReduction: 1.2.4.2 (d x)^m (a x^q+b x^n+c x^(2 n-q))^p
 
-File: `OSR/Rubi/Chapter01/Section01_02_04_02/ProofsRules001To021OfXPowerAndPowerOfXPowerSumByReduction.lean`. Claimed by: nobody (open).
+File: `OSR/Rubi/Chapter01/Section01_02_04_02/ProofsRules001To021OfXPowerAndPowerOfXPowerSumByReduction.lean`. Claimed by: dtj2000.
 Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn).
 
 1 open rules, easiest first.
