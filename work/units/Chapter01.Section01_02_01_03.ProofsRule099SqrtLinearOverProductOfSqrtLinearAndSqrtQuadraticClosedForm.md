@@ -1,6 +1,6 @@
 # Chapter01.Section01_02_01_03.ProofsRule099SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticClosedForm: 1.2.1.3 (d+e x)^m (f+g x)^n (a+b x+c x^2)^p
 
-File: `OSR/Rubi/Chapter01/Section01_02_01_03/ProofsRule099SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticClosedForm.lean`. Claimed by: nobody (open).
+File: `OSR/Rubi/Chapter01/Section01_02_01_03/ProofsRule099SqrtLinearOverProductOfSqrtLinearAndSqrtQuadraticClosedForm.lean`. Claimed by: dtj2000.
 Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn).
 
 1 open rules, easiest first.

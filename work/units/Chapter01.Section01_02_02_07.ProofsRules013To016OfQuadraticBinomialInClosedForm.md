@@ -1,6 +1,6 @@
 # Chapter01.Section01_02_02_07.ProofsRules013To016OfQuadraticBinomialInClosedForm: 1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p
 
-File: `OSR/Rubi/Chapter01/Section01_02_02_07/ProofsRules013To016OfQuadraticBinomialInClosedForm.lean`. Claimed by: nobody (open).
+File: `OSR/Rubi/Chapter01/Section01_02_02_07/ProofsRules013To016OfQuadraticBinomialInClosedForm.lean`. Claimed by: dtj2000.
 Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn).
 
 1 open rules, easiest first.

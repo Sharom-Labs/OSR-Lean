@@ -1,6 +1,6 @@
 # Chapter01.Section01_02_01_09.ProofsRules001To017OfPolynomialByRewriting: 1.2.1.9 P(x) (a+b x+c x^2)^p (d+e x+f x^2)^q
 
-File: `OSR/Rubi/Chapter01/Section01_02_01_09/ProofsRules001To017OfPolynomialByRewriting.lean`. Claimed by: nobody (open).
+File: `OSR/Rubi/Chapter01/Section01_02_01_09/ProofsRules001To017OfPolynomialByRewriting.lean`. Claimed by: dtj2000.
 Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn).
 
 2 open rules, easiest first.
