@@ -63,15 +63,18 @@ private theorem rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRew
      field_simp
      ring)
 
+/-- No additional heads are used. -/
+def rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactor.heads : List HeadSemantics := []
+
 theorem rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactor_holds_real :
-    CalculusRule.HoldsForAllExponentsWithHeads [] rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactor .real :=
-  ⟨by simp [AllHeadsHaveMeaning], fun E _ => rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactor_holds_of_laws
+    CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactor.heads rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactor .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactor.heads], fun E _ => rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactor_holds_of_laws
     (InterpretationLaws.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E)
     (all_orders_of_noninteger_real E)⟩
 
 theorem rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactor_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads [] rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactor .complex :=
-  ⟨by simp [AllHeadsHaveMeaning], fun E _ => rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactor_holds_of_laws
+    CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactor.heads rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactor .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactor.heads], fun E _ => rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactor_holds_of_laws
     (InterpretationLaws.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E)
     (all_orders_of_noninteger_complex E)⟩
 
@@ -142,14 +145,17 @@ private theorem rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRew
      ring)
 
 
+/-- No additional heads are used. -/
+def rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactorOnSecondBase.heads : List HeadSemantics := []
+
 theorem rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactorOnSecondBase_holds_real :
-    CalculusRule.HoldsForAllExponentsWithHeads [] rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactorOnSecondBase .real :=
-  ⟨by simp [AllHeadsHaveMeaning], fun E _ => rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactorOnSecondBase_holds_of_laws
+    CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactorOnSecondBase.heads rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactorOnSecondBase .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactorOnSecondBase.heads], fun E _ => rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactorOnSecondBase_holds_of_laws
     (InterpretationLaws.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E)⟩
 
 theorem rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactorOnSecondBase_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads [] rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactorOnSecondBase .complex :=
-  ⟨by simp [AllHeadsHaveMeaning], fun E _ => rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactorOnSecondBase_holds_of_laws
+    CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactorOnSecondBase.heads rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactorOnSecondBase .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactorOnSecondBase.heads], fun E _ => rubi07_01_03Rule016TwoLinearPowersTimesPowerOfLinearInArcsinhRewritingLocalFactorOnSecondBase_holds_of_laws
     (InterpretationLaws.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E)⟩
 
 /-- When `p = 0` and `q = 1/2`, the first base can be negative. -/

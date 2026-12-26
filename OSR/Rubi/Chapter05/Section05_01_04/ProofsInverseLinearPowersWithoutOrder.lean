@@ -80,16 +80,19 @@ private theorem rubi05_01_04Rule059XPowerTimesTwoLinearPowersTimesPowerOfLinearI
   generalize P.pow (1 + -1 * c ^ 2 * x ^ 2) q = X7 at *
   field_simp
   linear_combination P.pow (h₀ * x) m * X5 * X3 * X1 * h12
+/-- No additional heads are used. -/
+def rubi05_01_04Rule059XPowerTimesTwoLinearPowersTimesPowerOfLinearInArcsinRewritingWithoutOrder.heads : List HeadSemantics := []
+
 theorem rubi05_01_04Rule059XPowerTimesTwoLinearPowersTimesPowerOfLinearInArcsinRewritingWithoutOrder_holds_real :
-    CalculusRule.HoldsForAllExponentsWithHeads [] rubi05_01_04Rule059XPowerTimesTwoLinearPowersTimesPowerOfLinearInArcsinRewritingWithoutOrder .real :=
-  ⟨by simp [AllHeadsHaveMeaning], fun E _ => rubi05_01_04Rule059XPowerTimesTwoLinearPowersTimesPowerOfLinearInArcsinRewritingWithoutOrder_holds_of_laws
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_04Rule059XPowerTimesTwoLinearPowersTimesPowerOfLinearInArcsinRewritingWithoutOrder.heads rubi05_01_04Rule059XPowerTimesTwoLinearPowersTimesPowerOfLinearInArcsinRewritingWithoutOrder .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi05_01_04Rule059XPowerTimesTwoLinearPowersTimesPowerOfLinearInArcsinRewritingWithoutOrder.heads], fun E _ => rubi05_01_04Rule059XPowerTimesTwoLinearPowersTimesPowerOfLinearInArcsinRewritingWithoutOrder_holds_of_laws
     (InterpretationLawsNearPoint.realWithHeads E) (RealSumPowers.realWithHeads E)
     (PositiveScaleLaws.realWithHeads E) (InverseLinearProductDomain.real E)
     (inverseFunctionDerivativeLaws_realWithHeads E)⟩
 
 theorem rubi05_01_04Rule059XPowerTimesTwoLinearPowersTimesPowerOfLinearInArcsinRewritingWithoutOrder_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads [] rubi05_01_04Rule059XPowerTimesTwoLinearPowersTimesPowerOfLinearInArcsinRewritingWithoutOrder .complex :=
-  ⟨by simp [AllHeadsHaveMeaning], fun E _ => rubi05_01_04Rule059XPowerTimesTwoLinearPowersTimesPowerOfLinearInArcsinRewritingWithoutOrder_holds_of_laws
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_04Rule059XPowerTimesTwoLinearPowersTimesPowerOfLinearInArcsinRewritingWithoutOrder.heads rubi05_01_04Rule059XPowerTimesTwoLinearPowersTimesPowerOfLinearInArcsinRewritingWithoutOrder .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi05_01_04Rule059XPowerTimesTwoLinearPowersTimesPowerOfLinearInArcsinRewritingWithoutOrder.heads], fun E _ => rubi05_01_04Rule059XPowerTimesTwoLinearPowersTimesPowerOfLinearInArcsinRewritingWithoutOrder_holds_of_laws
     (InterpretationLawsNearPoint.complexWithHeads E) (RealSumPowers.complexWithHeads E)
     (PositiveScaleLaws.complexWithHeads E) (InverseLinearProductDomain.complex E)
     (inverseFunctionDerivativeLaws_complexWithHeads E)⟩
