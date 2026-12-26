@@ -35,6 +35,8 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import builder
+
 ROOT = Path(__file__).resolve().parent.parent
 # What a proof must not use: a missing proof, an axiom, or something that Lean's kernel does not see
 # (other code for a declaration, a declaration that is added to the environment directly).
@@ -174,9 +176,7 @@ def main(argv: list[str]) -> int:
     if run([sys.executable, "scripts/aggregate.py"]).returncode != 0:
         print("FAILED: scripts/aggregate.py")
         return 1
-    # Errors only: Lake repeats the stored output of every unchanged module (the profiler's too,
-    # over 300 MB in all).  `lake build` shows it, for scripts/build_profile.py.
-    if run(["lake", "build", "--log-level=error", "OSR", "OSRTest", "OSRExport"]).returncode != 0:
+    if builder.build(None).returncode != 0 or builder.build_tests() != 0:
         print("FAILED: build")
         return 1
 
