@@ -64,7 +64,7 @@ def rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosed
     id := rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm.id ++ "AbsoluteValueForm"
     result := Eᵢ 3 *ₑ Eᵥ "f" *ₑ invₑ(Kₑ *ₑ Dₑ) *ₑ cubicLinearFractionPrimitive Zₑ }
 
-private theorem cubeNormalization {a b c d t : ℝ} (hb : b ≠ 0) (hc : c ≠ 0) (hd : d ≠ 0)
+private theorem normalized_cubic_root_derivative {a b c d t : ℝ} (hb : b ≠ 0) (hc : c ≠ 0) (hd : d ≠ 0)
     (hp : 0 < a + b * t ^ 3) :
     let k := b * ((b ^ 2) ^ (1 * 3⁻¹ : ℝ))⁻¹
     let X (v : ℝ) := d * v * c⁻¹
@@ -89,7 +89,7 @@ private theorem cubeNormalization {a b c d t : ℝ} (hb : b ≠ 0) (hc : c ≠ 0
     rw [← k3]
     field_simp [hw.ne']
 
-private theorem frac50 {X U : ℝ → ℝ} {t δ : ℝ}
+private theorem substitution_of_cubic_minus_one {X U : ℝ → ℝ} {t δ : ℝ}
     (dx : HasDerivAt X δ t) (du : HasDerivAt U (δ * X t ^ 2 / U t ^ 2) t)
     (hu : U t ≠ 0) (eq : U t ^ 3 = X t ^ 3 - 1) (hp : 1 + X t ≠ 0) :
     let q := (2 : ℝ) ^ (1 * 3⁻¹ : ℝ)
@@ -120,7 +120,7 @@ private theorem frac50 {X U : ℝ → ℝ} {t δ : ℝ}
     field_simp
     linear_combination (2 * δ * (1 - X t ^ 2)) * q3
 
-private theorem frac52 {X U : ℝ → ℝ} {t δ : ℝ}
+private theorem shifted_substitution_of_cubic_plus_two {X U : ℝ → ℝ} {t δ : ℝ}
     (dx : HasDerivAt X δ t) (du : HasDerivAt U (δ * X t ^ 2 / U t ^ 2) t)
     (hu : U t ≠ 0) (eq : U t ^ 3 = X t ^ 3 + 2) (hp : 1 + X t ≠ 0) :
     let Z (v : ℝ) := (X v + 2) * (U v)⁻¹
@@ -171,7 +171,7 @@ theorem rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClose
         HasDerivAt Y (d * c⁻¹ * (X v ^ 2 - 1) / (q ^ 2 * U v ^ 4)) v ∧
         (d * c⁻¹ * (X v ^ 2 - 1) / (q ^ 2 * U v ^ 4)) / (1 - Y v ^ 3) =
           2 * q * (d * c⁻¹) / (3 * (1 + X v) * U v) := by
-    obtain ⟨hk, hk3, hu, hrel, dx, du⟩ := cubeNormalization hb hc hd hqv
+    obtain ⟨hk, hk3, hu, hrel, dx, du⟩ := normalized_cubic_root_derivative hb hc hd hqv
     have eq : U v ^ 3 = X v ^ 3 - 1 := by
       apply mul_right_cancel₀ (pow_ne_zero 3 (mul_ne_zero hc hk))
       rw [show U v ^ 3 * (c * k) ^ 3 = _ from hrel, show (c * k) ^ 3 = c ^ 3 * b by rw [mul_pow, show k ^ 3 = b from hk3]]
@@ -179,7 +179,7 @@ theorem rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClose
       field_simp
       linear_combination hr
     have hp : 1 + X v ≠ 0 := right_ne_zero_of_mul ((hX v) ▸ hl)
-    exact ⟨hk, hu, frac50 dx du hu eq hp⟩
+    exact ⟨hk, hu, substitution_of_cubic_minus_one dx du hu eq hp⟩
   have hN : ∀ᶠ v in 𝓝 t, 0 < a + b * v ^ 3 ∧ c + d * v ≠ 0 := hF.mono fun v h => ⟨(real_with_heads_pow_defined_thirds E _).1.1 h.1, left_ne_zero_of_mul h.2⟩
   obtain ⟨ht, hl⟩ := hN.self_of_nhds
   obtain ⟨hk, hu, ny, dy, ddy⟩ := n t ht hl
@@ -234,7 +234,7 @@ theorem rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialCl
         HasDerivAt Z (2 * (d * c⁻¹) * (1 - X v ^ 2) / U v ^ 4) v ∧
         (2 * (d * c⁻¹) * (1 - X v ^ 2) / U v ^ 4) / (1 - Z v ^ 3) =
           (d * c⁻¹) * (X v - 1) / (3 * (1 + X v) * U v) := by
-    obtain ⟨hk, hk3, hu, hrel, dx, du⟩ := cubeNormalization hb hc hd hqv
+    obtain ⟨hk, hk3, hu, hrel, dx, du⟩ := normalized_cubic_root_derivative hb hc hd hqv
     have eq : U v ^ 3 = X v ^ 3 + 2 := by
       apply mul_right_cancel₀ (pow_ne_zero 3 (mul_ne_zero hc hk))
       rw [show U v ^ 3 * (c * k) ^ 3 = _ from hrel, show (c * k) ^ 3 = c ^ 3 * b by rw [mul_pow, show k ^ 3 = b from hk3]]
@@ -242,7 +242,7 @@ theorem rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialCl
       field_simp
       linear_combination -hr
     have hp : 1 + X v ≠ 0 := right_ne_zero_of_mul ((hX v) ▸ hl)
-    exact ⟨hk, hu, frac52 dx du hu eq hp⟩
+    exact ⟨hk, hu, shifted_substitution_of_cubic_plus_two dx du hu eq hp⟩
   have hN : ∀ᶠ v in 𝓝 t, 0 < a + b * v ^ 3 ∧ c + d * v ≠ 0 := hF.mono fun v h => ⟨(real_with_heads_pow_defined_thirds E _).1.1 h.1, left_ne_zero_of_mul h.2⟩
   obtain ⟨ht, hl⟩ := hN.self_of_nhds
   obtain ⟨hk, hu, ny, dy, ddy⟩ := n t ht hl
@@ -268,7 +268,7 @@ theorem rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialCl
       all_goals first | assumption | exact ad _ | trivial | positivity
     · simp only [ar, Function.comp_apply, Z, X, U, W, k, sub_eq_add_neg, neg_mul]
 
-private theorem frac55Aux {X U : ℝ → ℝ} {t δ : ℝ}
+private theorem unshifted_substitution_of_cubic_plus_two {X U : ℝ → ℝ} {t δ : ℝ}
     (dx : HasDerivAt X δ t) (du : HasDerivAt U (δ * X t ^ 2 / U t ^ 2) t)
     (hu : U t ≠ 0) (eq : U t ^ 3 = X t ^ 3 + 2) :
     let V (v : ℝ) := X v * (U v)⁻¹
@@ -326,7 +326,7 @@ theorem rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClos
         HasDerivAt Z (2 * (d * c⁻¹) * (1 - X v ^ 2) / U v ^ 4) v ∧
         (2 * (d * c⁻¹) * (1 - X v ^ 2) / U v ^ 4) / (1 - Z v ^ 3) =
           (d * c⁻¹) * (X v - 1) / (3 * (1 + X v) * U v) := by
-    obtain ⟨hk, hk3, hu, hrel, dx, du⟩ := cubeNormalization hb hc hd hqv
+    obtain ⟨hk, hk3, hu, hrel, dx, du⟩ := normalized_cubic_root_derivative hb hc hd hqv
     have eq : U v ^ 3 = X v ^ 3 + 2 := by
       apply mul_right_cancel₀ (pow_ne_zero 3 (mul_ne_zero hc hk))
       rw [show U v ^ 3 * (c * k) ^ 3 = _ from hrel, show (c * k) ^ 3 = c ^ 3 * b by rw [mul_pow, show k ^ 3 = b from hk3]]
@@ -334,8 +334,8 @@ theorem rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClos
       field_simp
       linear_combination -hr
     have hp : 1 + X v ≠ 0 := right_ne_zero_of_mul ((hX v) ▸ hl)
-    obtain ⟨nv, dv, ddv⟩ := frac55Aux dx du hu eq
-    exact ⟨hk, hu, nv, dv, ddv, frac52 dx du hu eq hp⟩
+    obtain ⟨nv, dv, ddv⟩ := unshifted_substitution_of_cubic_plus_two dx du hu eq
+    exact ⟨hk, hu, nv, dv, ddv, shifted_substitution_of_cubic_plus_two dx du hu eq hp⟩
   have hN : ∀ᶠ v in 𝓝 t, 0 < a + b * v ^ 3 ∧ c + d * v ≠ 0 := hF.mono fun v h => ⟨(real_with_heads_pow_defined_thirds E _).2.1.1 h.1, left_ne_zero_of_mul h.2⟩
   obtain ⟨ht, hl⟩ := hN.self_of_nhds
   obtain ⟨hk, hu, nv, dv, ddv, nz, dz, ddz⟩ := n t ht hl
