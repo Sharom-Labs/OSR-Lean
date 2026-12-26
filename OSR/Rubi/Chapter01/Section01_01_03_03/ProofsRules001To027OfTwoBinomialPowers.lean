@@ -16,7 +16,6 @@ import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.LogAbs
 import OSR.Toolkit.LogarithmProducts
-import OSR.Toolkit.RealPowers
 import OSR.Toolkit.RealRootSigns
 import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.Sine
@@ -2124,7 +2123,7 @@ theorem rubi01_01_03_03Rule005OneOverProductOfCubeRootOfCubicBinomialAndCubicBin
   have rootTwo (u : ℝ) : (FieldInterpretation.real.withHeadInterpretation E).root u 2 = √u := rfl
   have rootTwoDefined (u : ℝ) : (FieldInterpretation.real.withHeadInterpretation E).rootDefined u 2 ↔ 0 ≤ u := real_root_defined_two u
   simp only [ln_defined_abs_real, ln_abs_real, abs_defined_real]
-  simp only [one_third_int_or_iff, or_iff_of_two_thirds_not_int, inv_three_int_or_iff, pr, p1, p2, p3, ar, ad, realWithHeads_lt, lr, ld, rootTwo, rootTwoDefined, true_and, and_true] at hc hF ⊢
+  simp only [one_third_int_or_iff, or_iff_of_two_thirds_not_int, inv_three_int_or_iff, pr, p1, p2, p3, ar, ad, (show ∀ u v : ℝ, (FieldInterpretation.real.withHeadInterpretation E).lt u v ↔ u < v from fun _ _ => Iff.rfl), lr, ld, rootTwo, rootTwoDefined, true_and, and_true] at hc hF ⊢
   obtain ⟨det0, a0, _, c0, _⟩ := hc
   have KBase0 : (b * c - a * d) * c⁻¹ ≠ 0 := by
     apply mul_ne_zero _ (inv_ne_zero c0)
