@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules001To116
+public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules091To116WithPowersOfLinear
 import OSR.Toolkit.LiteralSubstitution
 
 @[expose] public section

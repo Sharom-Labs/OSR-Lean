@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules001To116
+public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules001To027WithPowersOfLinearAndQuadraticBinomial
 public import OSR.Toolkit.LocallyConstantFactor
 public import OSR.Toolkit.SquareRootCalc
 public import OSR.Toolkit.SubstitutionBoundaryTerm
