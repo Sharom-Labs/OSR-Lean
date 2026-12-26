@@ -2,8 +2,11 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_01_04_03.StatedRules001To007
 public import OSR.Toolkit.ReductionScale
-import Mathlib.Data.String.Basic
+import OSR.Toolkit.BinomialProducts
+import OSR.Toolkit.DerivedSubstitution
+import OSR.Toolkit.PowerSplit
 import OSR.Toolkit.PowerSuccSubstitution
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section
@@ -263,6 +266,98 @@ theorem rubi01_01_04_03Rule006XPowerTimesPowerOfXPowerSumTimesBinomialReduction_
 theorem rubi01_01_04_03Rule006XPowerTimesPowerOfXPowerSumTimesBinomialReduction_holds_real : rubi01_01_04_03Rule006XPowerTimesPowerOfXPowerSumTimesBinomialReduction.HoldsForAllExponents .real := rubi01_01_04_03Rule006XPowerTimesPowerOfXPowerSumTimesBinomialReduction_holds_of_laws InterpretationLaws.real .real
 
 theorem rubi01_01_04_03Rule006XPowerTimesPowerOfXPowerSumTimesBinomialReduction_holds_complex : rubi01_01_04_03Rule006XPowerTimesPowerOfXPowerSumTimesBinomialReduction.HoldsForAllExponents .complex := rubi01_01_04_03Rule006XPowerTimesPowerOfXPowerSumTimesBinomialReduction_holds_of_laws InterpretationLaws.complex .complex
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
+  {I : FieldInterpretation 𝕜} {P : PowerExtension I}
+
+private theorem rubi01_01_04_03Rule003XPowerTimesPowerOfXPowerSumTimesBinomialClosedForm_reduction_of_laws (L : InterpretationLaws I P) (A : PowerLaws I P) :
+    ReductionHoldsForAllExponents I P "x"
+      rubi01_01_04_03Rule003XPowerTimesPowerOfXPowerSumTimesBinomialClosedForm.conditions
+      rubi01_01_04_03Rule003XPowerTimesPowerOfXPowerSumTimesBinomialClosedForm.body
+      rubi01_01_04_03Rule003XPowerTimesPowerOfXPowerSumTimesBinomialClosedForm.result
+      rubi01_01_04_03Rule003XPowerTimesPowerOfXPowerSumTimesBinomialClosedForm.integrals := by
+  refine L.reduction_holds (derivative% rubi01_01_04_03Rule003XPowerTimesPowerOfXPowerSumTimesBinomialClosedForm) rfl (by decide) fun env hc x hF => ?_
+  simp only [rubi01_01_04_03Rule003XPowerTimesPowerOfXPowerSumTimesBinomialClosedForm] at hc hF ⊢
+  read_derived at hc hF ⊢
+  simp only [assignmentWithIntegrals, Function.update_self,
+    Function.update_of_ne (by decide : "a" ≠ "x"), Function.update_of_ne (by decide : "b" ≠ "x"),
+    Function.update_of_ne (by decide : "c" ≠ "x"),
+    Function.update_of_ne (by decide : "e" ≠ "x"), Function.update_of_ne (by decide : "j" ≠ "x"),
+    Function.update_of_ne (by decide : "m" ≠ "x"), Function.update_of_ne (by decide : "n" ≠ "x"),
+    Function.update_of_ne (by decide : "p" ≠ "x"), mul_one, neg_one_mul]
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e,
+    env "j" = j, env "jn" = jn, env "m" = m, env "n" = n, env "p" = p at hc hF ⊢
+  obtain ⟨rfl, _, _, hcoef, hscale, hm, he, _, ha, _, _, _, _, _, _⟩ := hc
+  obtain ⟨⟨hex, ⟨hj, hjn⟩, hp⟩, hn⟩ := hF
+  have hu := L.pow.ne_zero _ _ hp
+  have hx := L.pow.ne_zero _ _ hj
+  have heX := L.pow.ne_zero _ _ hex
+  have hj1 : P.powDefined x (j + -1) := by simpa using L.pow.shift_defined x j (-1) hj
+  have hpos : (∃ k : ℤ, (-1 : 𝕜) * (j + -1) = k) ∨ I.lt 0 e := by
+    rcases hscale with he | ⟨k, hk⟩
+    · exact .inr he
+    · exact .inl ⟨1 - k, by rw [hk]; push_cast; ring⟩
+  have K := L.pow.scaled (k := -1) (r := j + -1) A hex hj1 (by simpa using hpos)
+  have heJ : P.powDefined e (j + -1) := by
+    rcases hscale with h | ⟨k, hk⟩
+    · exact A.pos_defined _ _ h
+    · simpa [hk, sub_eq_add_neg] using L.pow.int_defined e (k - 1) he
+  have hpowE : P.pow e (-(j + -1)) = (P.pow e (j + -1))⁻¹ := by
+    simpa using A.pow_mul_int e (j + -1) (-1) heJ
+  have hkexp : m + (-1 : 𝕜) * (j + -1) = m + -j + 1 := by ring
+  have hprod := K.2.2.2
+  push_cast at hprod
+  rw [hkexp, neg_one_mul, hpowE, zpow_neg_one, L.pow_sub_one hx, mul_inv] at hprod
+  have hD : P.powDefined (e * x) (m + -j + 1) := by
+    have := K.2.2.1
+    push_cast at this
+    rwa [hkexp] at this
+  have hU1 := L.pow.shift_defined _ p 1 hp
+  refine ⟨⟨⟨⟨heJ, hD⟩, ⟨⟨hj, hjn⟩, by simpa using hU1⟩⟩, mul_ne_zero ha hm⟩, ?_⟩
+  simp only [show p + 1 + -1 = p by ring]
+  simp only [L.pow_sub_one heX, L.pow_sub_one hx, hprod, inv_inv, L.pow_add_one hu]
+  simp only [A.pow_add x j n hj hn]
+  have hpE := A.pow_ne _ _ heJ
+  have hpJ := A.pow_ne _ _ hj
+  generalize P.pow e (j + -1) = E at hpE ⊢
+  generalize P.pow x j = J at hpJ ⊢
+  generalize P.pow x n = N
+  generalize P.pow (e * x) m = M
+  generalize P.pow (a * J + b * (J * N)) p = V
+  field_simp
+  linear_combination -(M * V * N) * hcoef
+
+private theorem rubi01_01_04_03Rule003XPowerTimesPowerOfXPowerSumTimesBinomialClosedForm_holds_of_laws (L : InterpretationLaws I P)
+    (hs : ∀ e x q, I.lt 0 e → P.powDefined x q → P.powDefined (e * x) q) :
+    AntiderivativeHoldsForAllExponents I P "x" rubi01_01_04_03Rule003XPowerTimesPowerOfXPowerSumTimesBinomialClosedForm.conditions
+      rubi01_01_04_03Rule003XPowerTimesPowerOfXPowerSumTimesBinomialClosedForm.body rubi01_01_04_03Rule003XPowerTimesPowerOfXPowerSumTimesBinomialClosedForm.result := by
+  have A : PowerLaws I P := {
+    pow_ne := L.alg.ne_zero
+    defined_mul_int := fun u p k h => (L.alg.mul_int u p k h).1
+    pow_mul_int := fun u p k h => (L.alg.mul_int u p k h).2
+    defined_add := fun u p q hp hq => (L.alg.add u p q hp hq).1
+    pow_add := fun u p q hp hq => (L.alg.add u p q hp hq).2
+    pos_defined := fun e q he => L.root_pow e q (L.root_of_pos e he).1 (L.root_of_pos e he).2
+    pos_mul_defined := hs
+    pos_mul_pow := fun e x q he hx => (L.alg.mul_base e x q (.inr he) (hs e x q he hx) hx).2 }
+  intro env hc t hF
+  have h := (rubi01_01_04_03Rule003XPowerTimesPowerOfXPowerSumTimesBinomialClosedForm_reduction_of_laws L A env hc t hF).2 (fun _ _ => 0) (by simp [rubi01_01_04_03Rule003XPowerTimesPowerOfXPowerSumTimesBinomialClosedForm])
+  simpa only [rubi01_01_04_03Rule003XPowerTimesPowerOfXPowerSumTimesBinomialClosedForm, List.map_nil, assignmentWithIntegralValues, List.not_mem_nil, ite_false] using h
+
+/-- Instance: `a=b=c=e=j=n=m=1`, `jn=2`, `p=1/2`, `d=8/5`, at `x=1`. -/
+theorem rubi01_01_04_03Rule003XPowerTimesPowerOfXPowerSumTimesBinomialClosedForm_holds_real :
+    rubi01_01_04_03Rule003XPowerTimesPowerOfXPowerSumTimesBinomialClosedForm.HoldsForAllExponents .real :=
+  rubi01_01_04_03Rule003XPowerTimesPowerOfXPowerSumTimesBinomialClosedForm_holds_of_laws InterpretationLaws.real powDefined_pos_mul_real
+
+/-- Instance: `a=b=c=e=j=n=m=1`, `jn=2`, `p=1/2`, `d=8/5`, at `x=1`. -/
+theorem rubi01_01_04_03Rule003XPowerTimesPowerOfXPowerSumTimesBinomialClosedForm_holds_complex :
+    rubi01_01_04_03Rule003XPowerTimesPowerOfXPowerSumTimesBinomialClosedForm.HoldsForAllExponents .complex :=
+  rubi01_01_04_03Rule003XPowerTimesPowerOfXPowerSumTimesBinomialClosedForm_holds_of_laws InterpretationLaws.complex powDefined_pos_mul_complex
 
 end
 
