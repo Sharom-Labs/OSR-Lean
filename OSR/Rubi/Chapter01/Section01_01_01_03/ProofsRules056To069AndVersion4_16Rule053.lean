@@ -1,15 +1,17 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules001To081AndUnreleasedRules070To072AndVersion4_16Rules001To069
-public import OSR.Toolkit.LinearCombination
+public import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsVersion4_16Rules049To069
 import OSR.FractionalPower.RealCounterexample
-import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsVersion4_16Rules049To069
+import OSR.FractionalPower.WithExt
+import OSR.Toolkit.EllipticPiComplex
+import OSR.Toolkit.ExponentialRules
 import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LocalSubstitution
+import OSR.Toolkit.LogarithmSlopes
 import OSR.Toolkit.OppositeArguments
 import OSR.Toolkit.RealRule
-import OSR.Toolkit.ReductionFormula
+import OSR.Toolkit.SquareRootRatio
 import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.WeakerConditions
 
@@ -629,6 +631,144 @@ theorem rubi01_01_01_03Rule068ThreeLinearPowersSubstitution_holds_complex : rubi
   have db : HasStrictDerivAt (fun v => a + b * v) b v := (((hasStrictDerivAt_id v).const_mul b).const_add a).congr_deriv (by simp)
   rw [key, hm.2]
   exact ⟨⟨db, b0⟩, ⟨b0, one_mul _⟩, ⟨h1, ⟨mul_ne_zero (mul_ne_zero (by norm_num) d0) f0, pow_ne_zero 2 b0⟩, hm.1⟩, by field_simp⟩
+
+end
+
+/-! ### Substitution with a factor that is locally constant over ℂ -/
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+/-- 1.1.1.3 #69 fails over ℂ at `a = c = e = i`, `b = d = f = 1`, `m = n = p = 1/2`: the integrand is defined near `x = 0`,
+and there the base of the residual integrand has the value `(c + d x) (e + f x) = -1`, on the cut of the square root. -/
+theorem rubi01_01_01_03Rule069ThreeLinearPowersSubstitution_not_holds_complex : ¬rubi01_01_01_03Rule069ThreeLinearPowersSubstitution.HoldsForAllExponents .complex := by
+  intro h
+  change SubstitutionHoldsForAllExponents FieldInterpretation.complex PowerExtension.complex "x" _ _ _ _ _ at h
+  have K := PowerDerivativeLaws.complex
+  let env : String → ℂ := fun s => if s = "a" ∨ s = "c" ∨ s = "e" then Complex.I else if s = "m" ∨ s = "n" ∨ s = "p" then 2⁻¹ else 1
+  have near : ∀ᶠ v in 𝓝 (0 : ℂ), Complex.I + v ∈ Complex.slitPlane :=
+    (continuousAt_const.add continuousAt_id : ContinuousAt (fun v : ℂ => Complex.I + v) 0)
+      (Complex.isOpen_slitPlane.mem_nhds (.inr (by simp)))
+  have half : ¬∃ k : ℤ, (2⁻¹ : ℂ) = k := fun ⟨k, hk⟩ => by
+    have h2 : (1 : ℂ) = 2 * (k : ℂ) := by rw [← hk]; norm_num
+    have h3 : (1 : ℤ) = 2 * k := by exact_mod_cast h2
+    omega
+  have bad := ((h env ?_ 0 ?_).1 _ (List.mem_singleton_self _)).2.self_of_nhds
+  · have at0 : substitutedValueAtWithPowers FieldInterpretation.complex PowerExtension.complex env
+        rubi01_01_01_03Rule069ThreeLinearPowersSubstitution.substs "x" "I1" 0 = Complex.I := by
+      simp [substitutedValueAtWithPowers, rubi01_01_01_03Rule069ThreeLinearPowersSubstitution, evalWithPowers, env]
+    change DefinedWithPowers _ _ (Function.update env "x" (substitutedValueAtWithPowers _ _ env
+      rubi01_01_01_03Rule069ThreeLinearPowersSubstitution.substs "x" "I1" 0)) _ at bad
+    rw [at0] at bad
+    read_rule at bad
+    simp only [K.pow_neg_one, K.pow_two] at bad
+    have base : env "c" * env "e" + -1 * (env "d" * env "e" + env "c" * env "f") ^ 2 * (4 * env "d" * env "f")⁻¹ +
+        env "d" * env "f" * Complex.I ^ 2 * (env "b" ^ 2)⁻¹ = -1 := by
+      norm_num [env]
+      linear_combination -Complex.I_sq
+    have bad := bad.2.2
+    rw [base] at bad
+    rcases bad with bad | ⟨-, bad⟩
+    · norm_num [Complex.mem_slitPlane_iff] at bad
+    · exact half bad
+  · norm_num [rubi01_01_01_03Rule069ThreeLinearPowersSubstitution, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, env]
+    ring
+  · filter_upwards [near] with v hv
+    dsimp only [rubi01_01_01_03Rule069ThreeLinearPowersSubstitution]
+    read_rule
+    simpa [env] using .inl hv
+
+/-- Leave out the cut of the power of the expanded product `(c + d x) (e + f x)`. -/
+def rubi01_01_01_03Rule069ThreeLinearPowersSubstitutionAwayFromBranchCutsNondegenerate : CalculusRule := { rubi01_01_01_03Rule069ThreeLinearPowersSubstitution with
+  id := rubi01_01_01_03Rule069ThreeLinearPowersSubstitution.id ++ "AwayFromBranchCutsNondegenerate"
+  offCutComplex := [.app2 .add (.app2 .add (.app2 .mul (.var "c") (.var "e")) (.app2 .mul (.app2 .add (.app2 .mul (.var "d") (.var "e")) (.app2 .mul (.var "c") (.var "f"))) (.var "x"))) (.app2 .mul (.app2 .mul (.var "d") (.var "f")) (.pow (.var "x") (.int 2)))]
+  description := "Substitution for a product of three linear powers, off the cut of the expanded product" }
+
+def rubi01_01_01_03Rule069ThreeLinearPowersSubstitutionAwayFromBranchCutsNondegenerate.heads : List HeadSemantics := []
+
+/-- Instance: `a = b = c = d = e = f = 1`, `m = n = p = 1/2`, at `x = 0`. -/
+theorem rubi01_01_01_03Rule069ThreeLinearPowersSubstitutionAwayFromBranchCutsNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule069ThreeLinearPowersSubstitutionAwayFromBranchCutsNondegenerate.heads rubi01_01_01_03Rule069ThreeLinearPowersSubstitutionAwayFromBranchCutsNondegenerate .complex := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_01_01_03Rule069ThreeLinearPowersSubstitutionAwayFromBranchCutsNondegenerate.heads], fun E _ => ⟨?_, ?_⟩⟩
+  · refine branchCutsAreThin_of_hasNonzeroDerivativeNear_or_mem_slitPlane fun env hc t _ e he => ?_
+    simp only [rubi01_01_01_03Rule069ThreeLinearPowersSubstitutionAwayFromBranchCutsNondegenerate, rubi01_01_01_03Rule069ThreeLinearPowersSubstitution, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hc he
+    subst he
+    read_rule at hc
+    have K := PowerDerivativeLaws.complexWithHeads E
+    refine ⟨.of_forall fun v => ?_, .inl ?_⟩
+    · read_rule
+      exact .inl ⟨2, by norm_num, by omega⟩
+    · refine hasNonzeroDerivativeNear_of_quadratic (a := env "c" * env "e") (b := env "d" * env "e" + env "c" * env "f")
+        (mul_ne_zero hc.2.2.2.2.1 hc.2.2.2.2.2.2.1) fun v => ?_
+      change env "c" * env "e" + (env "d" * env "e" + env "c" * env "f") * v +
+        env "d" * env "f" * (PowerExtension.complexWithHeads E).pow v (2 : ℤ) = _
+      rw [Int.cast_ofNat, K.pow_two]
+  · change SubstitutionHoldsForAllExponents _ _ "x" rubi01_01_01_03Rule069ThreeLinearPowersSubstitutionAwayFromBranchCutsNondegenerate.conditions
+      (undefinedOnBranchCutsOf rubi01_01_01_03Rule069ThreeLinearPowersSubstitutionAwayFromBranchCutsNondegenerate.body rubi01_01_01_03Rule069ThreeLinearPowersSubstitutionAwayFromBranchCutsNondegenerate.offCutComplex)
+      rubi01_01_01_03Rule069ThreeLinearPowersSubstitutionAwayFromBranchCutsNondegenerate.result _ _
+    refine Toolkit.substitutionHoldsForAllExponents_of_locally_constant_factor (by decide) fun env hc t hF => ?_
+    have hF := hF.mono fun v hv => (definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 hv
+    rw [evalWithPowers_undefinedOnBranchCutsOf]
+    have L := InterpretationLaws.complexWithHeads E
+    simp only [rubi01_01_01_03Rule069ThreeLinearPowersSubstitutionAwayFromBranchCutsNondegenerate, rubi01_01_01_03Rule069ThreeLinearPowersSubstitution, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hc hF ⊢
+    read_rule at hc hF ⊢
+    simp only [L.pow.pow_two, L.pow.pow_neg_one] at *
+    have two : (FieldInterpretation.complex.withHeadInterpretation E).toInt? 2 = some 2 := intValue_complex_two
+    have neg : (FieldInterpretation.complex.withHeadInterpretation E).toInt? (-1) = some (-1) := intValue_complex_neg_one
+    simp only [two, neg, Option.some.injEq, exists_eq_left', Int.reduceNeg, Int.reduceLT, false_implies, true_implies, true_or, true_and]
+    generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "n" = n, env "m" = m, env "p" = p at *
+    obtain ⟨rfl, hrel, b0, -, d0, -, f0, -⟩ := hc
+    have eQ (v : ℂ) : c * e + (d * e + c * f) * v + d * f * v ^ 2 = (c + d * v) * (e + f * v) := by ring
+    have eH (v : ℂ) : c * e + -1 * (d * e + c * f) ^ 2 * (4 * d * f)⁻¹ + d * f * (a + b * v) ^ 2 * (b ^ 2)⁻¹ =
+        (c + d * v) * (e + f * v) := by
+      obtain rfl : a = b * (d * e + c * f) * (2 * d * f)⁻¹ := by field_simp; linear_combination -hrel
+      field_simp
+      ring
+    have hd : ∀ᶠ v in 𝓝 t, (PowerExtension.complexWithHeads E).powDefined ((c + d * v) * (e + f * v)) p :=
+      hF.mono fun v hv => .inl (eQ v ▸ hv.2.2)
+    obtain ⟨⟨⟨-, dV⟩, dW⟩, -⟩ := hF.self_of_nhds
+    have sV := hasLogarithmicDerivativeAt_linear (L.pow.ne_zero _ _ dV)
+    have sW := hasLogarithmicDerivativeAt_linear (L.pow.ne_zero _ _ dW)
+    refine ⟨fun v => (PowerExtension.complexWithHeads E).pow (c + d * v) p * (PowerExtension.complexWithHeads E).pow (e + f * v) p *
+      (b * (PowerExtension.complexWithHeads E).pow ((c + d * v) * (e + f * v)) p)⁻¹, fun v => a + b * v, b,
+      by simpa using ((hasStrictDerivAt_id t).const_mul b).const_add a, b0, ?_, ?_, ?_⟩
+    · exact (((sV.pow L dV).mul (sW.pow L dW)).mul (((HasLogarithmicDerivativeAt.const b0 t).mul
+        ((sV.mul sW).pow L hd.self_of_nhds)).inv)).hasDerivAt_zero (by ring)
+    · have h0 := L.alg.ne_zero _ _ hd.self_of_nhds
+      dsimp only
+      rw [eH]
+      generalize (PowerExtension.complexWithHeads E).pow ((c + d * t) * (e + f * t)) p = Z at *
+      field_simp
+    · filter_upwards [hF, hd] with v ⟨⟨⟨h1, h2⟩, h3⟩, _⟩ h4
+      rw [eH, eQ]
+      exact ⟨rfl, ⟨h1, ⟨.inl (mul_ne_zero (mul_ne_zero (show (4 : ℂ) ≠ 0 by norm_num) d0) f0), .inl (pow_ne_zero 2 b0)⟩, h4⟩,
+        ⟨⟨h2, h3⟩, h4, .inl (mul_ne_zero b0 (L.alg.ne_zero _ _ h4))⟩, rfl⟩
+end
+
+/-! ### The copy of rule 72, over ℂ -/
+
+section
+open OSR OSR.Calculus
+
+/-- 1.1.1.3 #55 has the statement of 1.1.1.3 #72, which fails over ℝ. -/
+theorem rubi01_01_01_03Rule055OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedForm_not_holds_real : ¬rubi01_01_01_03Rule055OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedForm.HoldsForAllExponents .real :=
+  rubi01_01_01_03UnreleasedRule072OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedForm_not_holds_real
+
+/-- 1.1.1.3 #55 has the statement of 1.1.1.3 #72, which fails over ℂ. -/
+theorem rubi01_01_01_03Rule055OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedForm_not_holds_complex : ¬rubi01_01_01_03Rule055OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedForm.HoldsForAllExponents .complex :=
+  rubi01_01_01_03UnreleasedRule072OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedForm_not_holds_complex
+
+/-- Rule 72 of the list has the same integrand, conditions and antiderivative. -/
+def rubi01_01_01_03Rule055OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedFormAwayFromBranchCutsNondegenerate : CalculusRule := { rubi01_01_01_03Rule055OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedForm with
+  id := rubi01_01_01_03Rule055OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedForm.id ++ "AwayFromBranchCutsNondegenerate"
+  conditions := rubi01_01_01_03UnreleasedRule072OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedFormAwayFromBranchCutsNondegenerate.conditions
+  offCutComplex := rubi01_01_01_03UnreleasedRule072OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedFormAwayFromBranchCutsNondegenerate.offCutComplex
+  description := rubi01_01_01_03UnreleasedRule072OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedFormAwayFromBranchCutsNondegenerate.description }
+
+def rubi01_01_01_03Rule055OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedFormAwayFromBranchCutsNondegenerate.heads : List HeadSemantics := []
+
+/-- Instance: `a = 0`, `b = d = e = f = 1`, `c = 2`, at `x = 1`. -/
+theorem rubi01_01_01_03Rule055OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedFormAwayFromBranchCutsNondegenerate_holds_complex : rubi01_01_01_03Rule055OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_01_01_03Rule055OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedFormAwayFromBranchCutsNondegenerate.heads .complex :=
+  rubi01_01_01_03UnreleasedRule072OneOverProductOfLinearAndTwoCubeRootsOfLinearClosedFormAwayFromBranchCutsNondegenerate_holds_complex
 
 end
 
