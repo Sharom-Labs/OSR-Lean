@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter05.Section05_03_05.ProofsRules001To020OfLinearPowerBySubstitution
+public import OSR.Rubi.Chapter05.Section05_03_05.ProofsRules005To006OfLinearPowerBySubstitution
+public import OSR.Rubi.Chapter05.Section05_03_05.ProofsRules010To020WithPowersOfLinearInArccotOrArctanOfLinear
 public import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.PowerWeight
 

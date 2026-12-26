@@ -1,7 +1,7 @@
 module
 
-public import OSR.Toolkit.ReductionFormula
-import OSR.Toolkit.LocallyConstantSlope
+public import OSR.HeadSemantics
+import OSR.Toolkit.LinearCombination
 
 @[expose] public section
 
