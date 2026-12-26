@@ -3,7 +3,15 @@ module
 public import OSR.Rubi.Chapter01.Section01_01_03_05.StatedRules001To018
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
-import OSR.Rubi.Chapter01.Section01_01_03_05.ProofsRules001To018 -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_03_05.Lemmas.BinomialFactorReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_03_05.Lemmas.ComplexIntegerExponents -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_03_05.ProofsRule005TwoBinomialPowersTimesBinomialReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_03_05.ProofsRule006TwoBinomialPowersTimesBinomialReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_03_05.ProofsRule007TwoBinomialPowersTimesBinomialReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_03_05.ProofsRule012ThreeBinomialPowersExpansion -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_03_05.ProofsRules001To004WithPowersOfBinomial -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_03_05.ProofsRules010To011WithPowersOfBinomialByExpansion -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_03_05.ProofsRules014To018OfThreeBinomialPowers -- shake: keep (proof discovery)
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section

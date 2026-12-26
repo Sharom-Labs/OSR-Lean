@@ -4,7 +4,7 @@ public import OSR.Rubi.Chapter04.Section04_01_00_02.ProofsRules001To034OfTanPowe
 public import OSR.Rubi.Chapter04.Section04_01_00_03.ProofsRules002To020OfCscPowerAndSecPower
 public import OSR.Rubi.Chapter04.Section04_01_01_01.ProofsRules001To040
 public import OSR.Rubi.Chapter04.Section04_01_01_02.StatedRules001To038
-public import OSR.Rubi.Chapter04.Section04_01_01_03.ProofsRules001To072OfPowerOfLinearInSin
+public import OSR.Rubi.Chapter04.Section04_01_01_03.ProofsRules001To002OfTanPower
 public import OSRTest.Witnesses.Applies
 import Mathlib.Tactic.Linter.Style
 import OSR.Toolkit.IntegerLiterals
