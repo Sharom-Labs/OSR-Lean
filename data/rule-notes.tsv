@@ -18705,3 +18705,4 @@ integration.rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexConstantP	Constan
 integration.rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexConstantN	Constant extracted sum: s = t = q and b+c+d = 0. The residual integral is Fx*(-1*x)^(p*r); the locally constant quotient P^p/(-1*x)^(p*r) stays outside. This chart leaves out only the cut of -1*x. The two signs cover the constant case, and all six charts cover the whole source domain.
 integration.rubi01_02_01_05Rule021LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCuts	=5902
 integration.rubi01_02_01_05Rule053LinearOverProductOfCubeRootOfQuadraticAndQuadraticClosedFormAwayFromBranchCuts	=5902
+integration.rubi04_05_03_01Rule009CscTimesLinearInCscOverSqrtOfLinearInCscClosedFormRealCharts	corrected: Real elliptic F and E closed form in both sign charts, with no extra exclusions. The real formula also works when the two affine weight coefficients are arbitrary.
