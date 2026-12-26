@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules026To050ByReduction
+public import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules039To043OfSqrtOfLinearInSin
 public import OSRTest.Witnesses.Applies
 import Mathlib.Tactic.Linter.Style
 

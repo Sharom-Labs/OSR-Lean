@@ -3,12 +3,11 @@ module
 public import OSR.FractionalPower.Functions
 public import OSR.Rubi.Chapter04.Section04_07_08.StatedRules001To052
 public import OSR.Toolkit.MiscellaneousTrigonometric
-public import OSR.Toolkit.Provenance
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.RealCounterexample
 import OSR.IntegrationFindings
-import OSR.Rubi.Chapter04.Section04_07_08.ProofsRules001To024
+import OSR.Rubi.Chapter04.Section04_07_08.ProofsRules005To013OfSinOrCosOfLinearInLogOfXPower
 import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers

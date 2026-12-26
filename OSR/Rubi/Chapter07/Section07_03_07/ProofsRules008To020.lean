@@ -3,7 +3,16 @@ module
 public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules001To050
 public import OSR.Toolkit.CutResultLaws
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
-import OSR.Rubi.Chapter07.Section07_03_07.ProofsRules001To024 -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_07.Lemmas.ArtanhOverSqrtQuadratic -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_07.ProofsRule017XPowerTimesArctanhOfQuotientOfXBySqrtQuadraticBinomialReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_07.ProofsRule021PowerOfArctanhOfQuotientOfXBySqrtQuadraticBinomialOverSqrtQuadraticBinomialClosedForm -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_07.ProofsRule022PowerOfArccothOfQuotientOfXBySqrtQuadraticBinomialOverSqrtQuadraticBinomialClosedForm -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_07.ProofsRules001To002WithArccothOrArctanhOfBinomialByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_07.ProofsRules003To005WithPowersOfX -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_07.ProofsRules006To007WithArccothOrArctanh -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_07.ProofsRules009To012OfArctanhOfExpAndArccothOfBinomial -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_07.ProofsRules018To020WithPowersOfArccothOrArctanhOfQuotientOfXBySqrtQuadraticBinomial -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter07.Section07_03_07.ProofsRules023To024OfSqrtQuadraticBinomialByRewriting -- shake: keep (proof discovery)
 import OSR.Toolkit.ArctanhByParts
 import OSR.Toolkit.ArctanhLogarithm
 import OSR.Toolkit.BranchCutShapes

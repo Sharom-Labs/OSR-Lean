@@ -3,7 +3,8 @@ module
 public import OSR.Rubi.Chapter03.Section03_01_05.StatedRules001To051
 public import OSR.Toolkit.NonzeroFactors
 import OSR.FractionalPower.WithExt
-import OSR.Rubi.Chapter03.Section03_01_05.ProofsRules001To047OfTwoPowersOfLinearInLogOfXPower
+import OSR.Rubi.Chapter03.Section03_01_05.ProofsRules039To040OfXPowerAndTwoPowersOfLinearInLogOfXPower
+import OSR.Rubi.Chapter03.Section03_01_05.ProofsRules044To047OfLogOfBinomialPowerAndPowerOfLinearInLogOfXPower
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.OffLogLaws

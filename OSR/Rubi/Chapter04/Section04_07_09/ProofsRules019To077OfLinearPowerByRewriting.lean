@@ -3,8 +3,16 @@ module
 public import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules018To020OfLinearPowerByExpansion -- shake: keep (proof discovery)
 public import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules021To022OfLinearPowerByExpansion
 public import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules031To032OfLinearPowerByExpansion
+import OSR.Rubi.Chapter04.Section04_07_09.ProofsRule079LinearTimesLinearInCosOverSquareOfLinearInCosReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules053To075ByRewriting -- shake: keep (proof discovery)
-import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules076To100 -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules076To078WithPowersOfLinear -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules080To081OfXSquaredByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules082To084WithPowersOfX -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules085To086OfXPowerByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules087To088OfPowersOfTrigFunctionsAndXPower -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules089To093ByRewriting -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules096To098OfTwoSecsCscsOrTans -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules099To100OfTwoCotsAndOfLinearInCosAndSinOfFunction -- shake: keep (proof discovery)
 
 @[expose] public section
 noncomputable section

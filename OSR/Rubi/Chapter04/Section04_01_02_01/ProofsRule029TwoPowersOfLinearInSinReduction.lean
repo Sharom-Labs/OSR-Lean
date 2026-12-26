@@ -1,0 +1,230 @@
+module
+
+public import OSR.FractionalPower.Toolkit
+public import OSR.Toolkit.ExpressionAbbreviations
+import Mathlib.Data.String.Basic
+import OSR.IntegrationFindings
+import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules001To102
+import OSR.Toolkit.General
+import OSR.Toolkit.Trigonometric
+
+@[expose] public section
+noncomputable section
+
+/-! # Rubi section 4.1.2.1: proofs (core v2 layout, docs/core-v2.md) -/
+
+namespace OSR.Rubi
+
+section
+open OSR OSR.Calculus OSR.IntegrationFindings
+open OSR.Toolkit (provenanceFromIntegrationRulesAndRubi)
+
+/-- integration.rubi04_01_02_01Rule029TwoPowersOfLinearInSinReduction with non-degeneracy conditions (numerically checked) -/
+def rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate : CalculusRule where
+  id := "integration.rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate"; legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:29"
+  shape := .antiderivRec; x := "x"
+  body := (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "m")) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.var "n")))
+  result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d")))) (.app1 .cos (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 2))))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.app2 .add (.var "n") (.int 1)))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.var "f")) (.app2 .add (.var "n") (.int 1))) (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.var "a") (.var "d")))) (.int (-1)))) (.app2 .mul (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.app2 .mul (.app2 .mul (.var "d") (.app2 .add (.var "n") (.int 1))) (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.var "a") (.var "d")))) (.int (-1)))) (.var "I1")))
+  integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 2)))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.app2 .add (.var "n") (.int 1)))) (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.var "a") (.var "c")) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 2)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.var "n"))) (.app2 .mul (.int (-1)) (.int 4))))) (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .add (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d")) (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 2) (.var "n"))) (.int 1))))) (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))))))]
+  independent := ["a", "b", "c", "d", "e", "f", "m", "n"]
+  conditions := [.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0),
+    .eq (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.int 0),
+    .ne (.app2 .add (.pow (.var "c") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "d") (.int 2)))) (.int 0),
+    .gt (.var "m") (.int 1),
+    .gt (.int (-1)) (.var "n"),
+    .or (.or (.int (.app2 .mul (.int 2) (.var "m"))) (.int (.app2 .add (.var "m") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))))) (.int (.var "m")),
+    .or (.or (.int (.app2 .mul (.int 2) (.var "m"))) (.int (.app2 .add (.var "m") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))))) (.eq (.var "c") (.int 0)),
+    .or (.or (.int (.app2 .mul (.int 2) (.var "n"))) (.int (.app2 .add (.var "m") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))))) (.int (.var "m")),
+    .or (.or (.int (.app2 .mul (.int 2) (.var "n"))) (.int (.app2 .add (.var "m") (.app2 .mul (.int 1) (.pow (.int 2) (.int (-1))))))) (.eq (.var "c") (.int 0)),
+    .ne (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.var "f")) (.app2 .add (.var "n") (.int 1))) (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.var "a") (.var "d")))) (.int 0)]
+  priority := 18622
+  description := "RUBI 4.1.2.1 #29"
+  provenance := Toolkit.provenanceFromIntegrationRulesAndRubi "rubi:4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n:29" "4 Trig functions/4.1 Sine/4.1.2.1 (a+b sin)^m (c+d sin)^n.m#29"
+
+end
+
+section
+open OSR OSR.Calculus OSR.SymbolicDerivative OSR.Toolkit Filter Topology
+
+set_option maxHeartbeats 1750000 in
+theorem rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate_holds_real_integer_exponents : rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate.Holds .real := by
+  refine reductionHolds_of_derivative_add_mul_pointwise DerivativeLaws.real rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate.body (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2))) (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d")))) (.app1 .cos (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.app2 .add (.var "m") (.app2 .mul (.int (-1)) (.int 2))))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))) (.app2 .add (.var "n") (.int 1)))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.var "f")) (.app2 .add (.var "n") (.int 1))) (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.var "a") (.var "d")))) (.int (-1)))) (rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate.integrals[0]!).2 (.app2 .mul (.pow (.var "b") (.int 2)) (.pow (.app2 .mul (.app2 .mul (.var "d") (.app2 .add (.var "n") (.int 1))) (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.var "a") (.var "d")))) (.int (-1)))) (by decide) (by decide) (by decide) ?_
+  intro env hcs t hF
+  rcases hm : intValue? (env "m") with _ | m
+  · have h := hF.self_of_nhds
+    simp [rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate, FieldInterpretation.real, Defined, eval, hm] at h
+  have em := (intValue?_eq_some_iff _ _).mp hm
+  rcases hn : intValue? (env "n") with _ | n
+  · have h := hF.self_of_nhds
+    simp [rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate, FieldInterpretation.real, Defined, eval, hn] at h
+  have en := (intValue?_eq_some_iff _ _).mp hn
+  have idx0 : intValue? ((((m:ℝ) + (-1*2)) + -1) : ℝ) = some (m - 3) :=
+    (intValue?_eq_some_iff _ _).mpr (by push_cast; ring)
+  have idx1 : intValue? ((((n:ℝ) + 1) + -1) : ℝ) = some (n) :=
+    (intValue?_eq_some_iff _ _).mpr (by ring)
+  have idx2 : intValue? (((m:ℝ) + (-1*2)) : ℝ) = some (m - 2) :=
+    (intValue?_eq_some_iff _ _).mpr (by push_cast; ring)
+  have idx3 : intValue? (((n:ℝ) + 1) : ℝ) = some (n + 1) :=
+    (intValue?_eq_some_iff _ _).mpr (by push_cast; ring)
+  have idx4 : intValue? ((-1 + -1) : ℝ) = some (-2) :=
+    (intValue?_eq_some_iff _ _).mpr (by push_cast; ring)
+  have idx5 : intValue? ((2 + -1) : ℝ) = some (1) :=
+    (intValue?_eq_some_iff _ _).mpr (by push_cast; ring)
+  have idx6 : intValue? ((m:ℝ) : ℝ) = some (m) :=
+    (intValue?_eq_some_iff _ _).mpr (by ring)
+  have idx7 : intValue? ((n:ℝ) : ℝ) = some (n) :=
+    (intValue?_eq_some_iff _ _).mpr (by ring)
+  have idx8 : intValue? (-1 : ℝ) = some (-1) :=
+    (intValue?_eq_some_iff _ _).mpr (by push_cast; ring)
+  have idx9 : intValue? (-2 : ℝ) = some (-2) :=
+    (intValue?_eq_some_iff _ _).mpr (by push_cast; ring)
+  have idx10 : intValue? (0 : ℝ) = some (0) :=
+    (intValue?_eq_some_iff _ _).mpr (by push_cast; ring)
+  have idx11 : intValue? (1 : ℝ) = some (1) :=
+    (intValue?_eq_some_iff _ _).mpr (by push_cast; ring)
+  have idx12 : intValue? (2 : ℝ) = some (2) :=
+    (intValue?_eq_some_iff _ _).mpr (by push_cast; ring)
+  have idx13 : intValue? (3 : ℝ) = some (3) :=
+    (intValue?_eq_some_iff _ _).mpr (by push_cast; ring)
+  norm_num at idx0 idx1 idx2 idx3 idx4 idx5 idx6 idx7 idx8 idx9 idx10 idx11 idx12 idx13
+  try simp only [sub_eq_add_neg] at idx0 idx1 idx2 idx3 idx4 idx5 idx6 idx7 idx8 idx9 idx10 idx11 idx12 idx13
+  have guard0 := hcs (rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate.conditions[0]!) (by simp [rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate])
+  norm_num [rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate, Condition.Holds, Defined, eval, FieldInterpretation.real, em, en, idx0, idx1, idx2, idx3, idx4, idx5, idx6, idx7, idx8, idx9, idx10, idx11, idx12, idx13] at guard0
+  have guard1 := hcs (rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate.conditions[1]!) (by simp [rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate])
+  norm_num [rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate, Condition.Holds, Defined, eval, FieldInterpretation.real, em, en, idx0, idx1, idx2, idx3, idx4, idx5, idx6, idx7, idx8, idx9, idx10, idx11, idx12, idx13] at guard1
+  have guard2 := hcs (rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate.conditions[2]!) (by simp [rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate])
+  norm_num [rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate, Condition.Holds, Defined, eval, FieldInterpretation.real, em, en, idx0, idx1, idx2, idx3, idx4, idx5, idx6, idx7, idx8, idx9, idx10, idx11, idx12, idx13] at guard2
+  have guard3 := hcs (rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate.conditions[3]!) (by simp [rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate])
+  norm_num [rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate, Condition.Holds, Defined, eval, FieldInterpretation.real, em, en, idx0, idx1, idx2, idx3, idx4, idx5, idx6, idx7, idx8, idx9, idx10, idx11, idx12, idx13] at guard3
+  have bound3 : 1 < m := by exact_mod_cast guard3
+  have guard4 := hcs (rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate.conditions[4]!) (by simp [rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate])
+  norm_num [rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate, Condition.Holds, Defined, eval, FieldInterpretation.real, em, en, idx0, idx1, idx2, idx3, idx4, idx5, idx6, idx7, idx8, idx9, idx10, idx11, idx12, idx13] at guard4
+  have bound4 : n < -1 := by exact_mod_cast guard4
+  have guard9 := hcs (rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate.conditions[9]!) (by simp [rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate])
+  norm_num [rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate, Condition.Holds, Defined, eval, FieldInterpretation.real, em, en, idx0, idx1, idx2, idx3, idx4, idx5, idx6, idx7, idx8, idx9, idx10, idx11, idx12, idx13] at guard9
+  have h0 := hF.self_of_nhds
+  norm_num [rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate, Defined, eval, FieldInterpretation.real, em, en, idx0, idx1, idx2, idx3, idx4, idx5, idx6, idx7, idx8, idx9, idx10, idx11, idx12, idx13] at h0
+  repeat' casesm* _ ∧ _
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
+  all_goals norm_num [rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate, Defined, eval, IsDifferentiable, derivativeExpr, Expr.varList, DerivativeLaws.real, FieldInterpretation.real, em, en, idx0, idx1, idx2, idx3, idx4, idx5, idx6, idx7, idx8, idx9, idx10, idx11, idx12, idx13]
+  all_goals try solve | grind -ring (splits := 5)
+  have dom1 : (env "c" + (env "d" * (Real.sin (env "e" + (env "f" * t))))) ≠ 0 ∨ 0 ≤ n := by grind -ring
+  have power1_1 : (env "c" + (env "d" * (Real.sin (env "e" + (env "f" * t)))))^(n + (1)) = (env "c" + (env "d" * (Real.sin (env "e" + (env "f" * t)))))^n * (env "c" + (env "d" * (Real.sin (env "e" + (env "f" * t)))))^1 := by
+    exact (congrArg (fun exponent : ℤ => (env "c" + (env "d" * (Real.sin (env "e" + (env "f" * t)))))^exponent)
+      (show (n + (1)) = n+(1:ℕ) by omega)).trans (zpow_add_int (env "c" + (env "d" * (Real.sin (env "e" + (env "f" * t))))) n 1 dom1)
+  try simp only [power1_1]
+  generalize (env "c" + (env "d" * (Real.sin (env "e" + (env "f" * t)))))^n = W1
+  have circle := Real.sin_sq_add_cos_sq (env "e" + (env "f" * t))
+  generalize Real.sin (env "e" + (env "f" * t)) = S at *
+  generalize Real.cos (env "e" + (env "f" * t)) = C at *
+  have haCases : env "a" = env "b" ∨ env "a" = -env "b" := by
+    have hz : (env "a"-env "b")*(env "a"+env "b")=0 := by linear_combination guard1
+    rcases mul_eq_zero.mp hz with h | h
+    · left; linarith only [h]
+    · right; linarith only [h]
+  have hC : C^2 = 1-S^2 := by linarith only [circle]
+  by_cases hm2 : m=2
+  · subst m
+    norm_num
+    field_simp [*]
+    rcases haCases with ha | ha
+    all_goals rw [ha]
+    all_goals (ring_nf; rw [hC]; ring)
+  · have dom0 : (env "a"+env "b"*S) ≠ 0 ∨ 0 ≤ m + -3 := Or.inr (by omega)
+    have h1 := zpow_add_int (env "a"+env "b"*S) (m + -3) 1 dom0
+    have h3 := zpow_add_int (env "a"+env "b"*S) (m + -3) 3 dom0
+    rw [show m + -3 + (1:ℕ) = m + -2 by omega] at h1
+    rw [show m + -3 + (3:ℕ) = m by omega] at h3
+    rw [h1,h3]
+    generalize (env "a"+env "b"*S)^(m + -3)=W0
+    field_simp [*]
+    rcases haCases with ha | ha
+    all_goals rw [ha]
+    all_goals (ring_nf; rw [hC]; ring)
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower Filter Topology
+attribute [local simp] _root_.OSR.Rubi.rubi04_01_02_01Rule015SinPowerTimesLinearInSinExpansion
+  _root_.OSR.Rubi.rubi04_01_02_01Rule050TwoPowersOfLinearInSinReduction
+  _root_.OSR.Rubi.rubi04_01_02_01Rule027PowerOfLinearInSinTimesSquareOfLinearInSinReduction
+  _root_.OSR.Rubi.rubi04_01_02_01Rule016PowerOfLinearInSinTimesLinearInSinClosedForm
+  _root_.OSR.Rubi.rubi04_01_02_01Rule017PowerOfLinearInSinTimesLinearInSinReduction
+  _root_.OSR.Rubi.rubi04_01_02_01Rule023PowerOfLinearInSinTimesLinearInSinExpansion
+  _root_.OSR.Rubi.rubi04_01_02_01Rule025SinSquaredTimesPowerOfLinearInSinReductionListCopy
+  _root_.OSR.Rubi.rubi04_01_02_01Rule056SinPowerTimesSquareOfLinearInSinExpansion
+  _root_.OSR.Rubi.rubi04_01_02_01Rule057PowerOfLinearInSinTimesSquareOfLinearInSinReductionListCopy
+  _root_.OSR.Rubi.rubi04_01_02_01Rule092TwoPowersOfLinearInSinExpansionListCopy
+  _root_.OSR.Rubi.rubi04_01_02_01Rule009TwoPowersOfLinearInSinClosedForm
+  _root_.OSR.Rubi.rubi04_01_02_01Rule093SinPowerOverLinearInSinExpansionListCopy
+  _root_.OSR.Rubi.rubi04_01_02_01Rule028PowerOfLinearInSinTimesSquareOfLinearInSinReduction
+  _root_.OSR.Rubi.rubi04_01_02_01Rule058PowerOfLinearInSinTimesSquareOfLinearInSinReduction
+  _root_.OSR.Rubi.rubi04_01_02_01Rule018PowerOfLinearInSinTimesLinearInSinReduction
+  _root_.OSR.Rubi.rubi04_01_02_01Rule026SinSquaredTimesPowerOfLinearInSinReduction
+  _root_.OSR.Rubi.rubi04_01_02_01Rule029TwoPowersOfLinearInSinReduction
+  _root_.OSR.Rubi.rubi04_01_02_01Rule030TwoPowersOfLinearInSinReduction
+  _root_.OSR.Rubi.rubi04_01_02_01Rule060TwoPowersOfLinearInSinReduction
+  _root_.OSR.Rubi.rubi04_01_02_01Rule045PowerOfLinearInSinOverSqrtOfLinearInSinReduction
+  _root_.OSR.Rubi.rubi04_01_02_01Rule046PowerOfLinearInSinOverSqrtOfLinearInSinReduction
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
+variable [CharZero 𝕜]
+
+/-- 4.1.2.1 #29: lowering `m` by 2 and raising `n` by 1. -/
+theorem rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
+    (trig : (∀ z, HasDerivAt I.sin (I.cos z) z) ∧ (∀ z, HasDerivAt I.cos (-I.sin z) z) ∧
+      ∀ z, I.sin z ^ 2 + I.cos z ^ 2 = 1) :
+    ReductionHoldsForAllExponents I P "x" rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate.conditions
+      rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate.body
+      rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate.result rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate.integrals := by
+  intro env hcs t hF
+  simp [rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env
+    "m" = m, env "n" = n at *
+  simp only [K.pow_two, K.pow_neg_one] at *
+  obtain ⟨hb1, hb2⟩ := hF
+  obtain ⟨hn1, he1, hn2, -, -, -, -, -, -, ⟨⟨hn3, hn4⟩, hn5⟩, hn6⟩ := hcs
+  have hb10 := K.ne_zero _ _ hb1.self_of_nhds
+  have hb20 := K.ne_zero _ _ hb2.self_of_nhds
+  have hb1n := hb1.mono fun x h => K.defined_add_neg_two h
+  have hb2p := hb2.mono fun x h => K.defined_add_one h
+  refine ⟨by tauto, fun Φ h1 => ⟨by tauto, ?_⟩⟩
+  have hs := Toolkit.hasDerivAt_fieldInterpretation_sin_linear trig e f t
+  have hc := Toolkit.hasDerivAt_fieldInterpretation_cos_linear trig e f t
+  refine ((((((hc.const_mul _).mul (K.hasDerivAt_comp_div (f := fun v => a + b * I.sin (e + f * v))
+    hb1n.self_of_nhds ((hs.const_mul _).const_add _))).mul
+    (K.hasDerivAt_comp_div (f := fun v => c + d * I.sin (e + f * v)) hb2p.self_of_nhds
+    ((hs.const_mul _).const_add _))).mul_const _).neg).add (h1.const_mul _)).congr_deriv ?_
+  simp only [Pi.mul_apply]
+  rw [K.pow_add_neg_two _ hb10, K.pow_add_one _ hb20]
+  generalize P.pow (a + b * I.sin (e + f * t)) m = U
+  generalize P.pow (c + d * I.sin (e + f * t)) n = V
+  have hsc := trig.2.2 (e + f * t)
+  generalize I.sin (e + f * t) = sn at *
+  generalize I.cos (e + f * t) = cs at *
+  generalize hz1 : a + b * sn = z1 at *
+  generalize hz2 : c + d * sn = z2 at *
+  clear trig
+  generalize hw1 : b * c + -(a * d) = w1 at *
+  generalize hw2 : c ^ 2 + -d ^ 2 = w2 at *
+  generalize hw3 : n + 1 = w3 at *
+  generalize hw4 : b * c + a * d = w4 at *
+  obtain rfl | rfl := sq_eq_sq_iff_eq_or_eq_neg.1 (add_neg_eq_zero.1 he1)
+  · field_simp
+    subst hw1 hw2 hw3 hw4 hz1 hz2
+    clear hn1 hn2 hn3 hn4 hn5 hn6 hb10 hb20
+    grind
+  · field_simp
+    subst hw1 hw2 hw3 hw4 hz1 hz2
+    clear hn1 hn2 hn3 hn4 hn5 hn6 hb10 hb20
+    grind
+
+theorem rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate_holds_real : rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate.HoldsForAllExponents .real :=
+  rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real Toolkit.real_trig_derivatives
+
+theorem rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate_holds_complex : rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate.HoldsForAllExponents .complex :=
+  rubi04_01_02_01Rule029TwoPowersOfLinearInSinReductionNondegenerate_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Toolkit.complex_trig_derivatives
+
+end
+
+end OSR.Rubi

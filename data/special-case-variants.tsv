@@ -79,3 +79,5 @@ integration.rubi05_03_07Rule045ArctanOfTanhReductionConstantArgument	b = 0
 integration.rubi05_03_07Rule046ArccotOfTanhReductionConstantArgument	b = 0
 integration.rubi05_03_07Rule047ArctanOfCothReductionConstantArgument	b = 0
 integration.rubi05_03_07Rule048ArccotOfCothReductionConstantArgument	b = 0
+integration.rubi04_03_01_02Rule003SecPowerTimesPowerOfLinearInTanClosedFormRealPhaseProjection	m = 2 and n = -2	real
+integration.rubi04_03_01_02Rule008SecPowerTimesPowerOfLinearInTanClosedFormRealPhaseProjection	m = -2 and n = 2	real
