@@ -882,6 +882,7 @@ def compare(base: str, compiled: Path | None) -> bool:
         texts[f], n = without_sorry(git("show", f"{base}:{f}"))
         branches += n
     good, theorems, variants, declared = True, 0, 0, {}
+    published: set[str] = set()   # private before, and used in several parts now
     # a section goes with its `Lemmas`; the shared files can go anywhere outside OSR/Rubi
     place = lambda f: f.rpartition("/")[0].removesuffix("/Lemmas") if f.startswith("OSR/Rubi/") else f.partition("/")[0]  # noqa: E731
     for folder in sorted(set(map(place, removed))):
@@ -909,6 +910,7 @@ def compare(base: str, compiled: Path | None) -> bool:
             a, b = old.get(n), new.get(n)
             if a and b and a != b and a[0] == b[0] and re.sub(r"^private ", "", a[1], flags=re.M) == b[1]:
                 print(f"  {n}: private before")
+                published.add(n)
             elif a != b:
                 good = False
                 print(f"  {n}: " + ("gone" if not b else "new" if not a else "its text differs" if a[1] != b[1] else
@@ -935,7 +937,7 @@ def compare(base: str, compiled: Path | None) -> bool:
         print(f"the only difference in the texts: {branches} branches `| (trace_state; sorry)` are gone" if good else
               f"{branches} branches `| (trace_state; sorry)` were left out of the comparison")
     if compiled and removed:
-        good &= compare_compiled(compiled, removed, added)
+        good &= compare_compiled(compiled, removed, added, published)
     return good
 
 
@@ -972,7 +974,7 @@ def main (files : List String) : IO Unit := do
 """
 
 
-def compare_compiled(before: Path, removed: list[str], added: list[str]) -> bool:
+def compare_compiled(before: Path, removed: list[str], added: list[str], published: set[str] = frozenset()) -> bool:
     """Whether the compiled files have the same declarations, with the same types, and definitions with the same values."""
     program = ROOT / ".lake" / "build" / "split_dump.lean"
     program.write_text(DUMP, encoding="utf-8")
@@ -986,6 +988,9 @@ def compare_compiled(before: Path, removed: list[str], added: list[str]) -> bool
         return dict(l.split("\t", 1) for l in out.stdout.splitlines())
     a = constants([before / Path(f).with_suffix(".olean") for f in removed])
     b = constants([LIBRARY / Path(f).with_suffix(".olean") for f in added])
+    for k in sorted(published & b.keys() - a.keys()):   # the public part of a compiled file has no private lemmas; the texts agree
+        print(f"  compiled: {k}: private before")
+        del b[k]
     differ = sorted(k for k in a.keys() | b.keys() if a.get(k) != b.get(k))
     for k in differ[:20]:
         print(f"  compiled: {k}: " + ("gone" if k not in b else "new" if k not in a else "differs"))
