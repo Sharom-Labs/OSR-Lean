@@ -1,11 +1,12 @@
 module
 
-public import OSR.Rubi.Chapter07.Section07_03_02.ProofsRules005To024OfXPower
+public import OSR.Rubi.Chapter07.Section07_03_02.ProofsRule019XPowerTimesLinearInArctanhOfXPowerReduction
+public import OSR.Rubi.Chapter07.Section07_03_02.ProofsRules020To024OfXPower
 public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules001To161
 public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules001To088
 public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules001To050
 public import OSR.Toolkit.InverseHyperbolicTangent
-public import OSRTest.Witnesses.Applies
+public import OSR.Toolkit.RuleApplicability
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style

@@ -1,6 +1,8 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_05_02_01.ProofsRules002To025OfLinearInCsc
+public import OSR.Rubi.Chapter04.Section04_05_02_01.ProofsRules013To015OfLinearInCsc -- shake: keep (proof discovery)
+public import OSR.Rubi.Chapter04.Section04_05_02_01.ProofsRules016To019OfLinearInCsc
+public import OSR.Rubi.Chapter04.Section04_05_02_01.ProofsRules022To025OfLinearInCscByExpansion
 public import OSR.Rubi.Chapter04.Section04_05_02_01.ProofsRules027To046
 public import OSR.Toolkit.TrigonometricRadicands
 import Mathlib.Data.String.Basic
