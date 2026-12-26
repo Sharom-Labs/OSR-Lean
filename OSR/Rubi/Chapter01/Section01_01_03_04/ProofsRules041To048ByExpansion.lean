@@ -2,12 +2,22 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRules001To079AndVersion4_16Rules029To051
 public import OSR.Toolkit.LinearCombinationNear
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.Chapter01.Section01_01_03_04.Lemmas.CubicSquareRootAwayFromBranchCuts
+import OSR.Toolkit.BranchCutListedExpressions
+import OSR.Toolkit.ComplexCubeRootPowers
+import OSR.Toolkit.ComplexCubicBinomialCubeRoot
+import OSR.Toolkit.ComplexCubicBinomialSquareRoot
+import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.CubeRootCubic
 import OSR.Toolkit.CubeRootQuotient
+import OSR.Toolkit.HalfAngles
 import OSR.Toolkit.LinearCombinationRoots
 import OSR.Toolkit.LogAbs
 import OSR.Toolkit.RealPowers
 import OSR.Toolkit.RealRootSigns
+import OSR.Toolkit.RootQuadraticReadings
+import OSR.Toolkit.SqrtRatio
 import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
@@ -291,5 +301,629 @@ theorem rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBino
         (first | simpa only [neg_one_mul, neg_mul, one_mul, ← sub_eq_add_neg, W] using S.1 |
                  simpa only [neg_one_mul, neg_mul, one_mul, ← sub_eq_add_neg, W] using S.2.1)
     · simp only [sub_eq_add_neg, neg_one_mul, neg_mul, one_mul, W]
+
+end OSR.Rubi
+
+namespace OSR.Rubi
+
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+open OSR.Calculus OSR.Toolkit OSR.FractionalPower Filter Topology
+
+/-- Keep the printed expression, ask for a value of the printed cube root, and leave out the cuts of the inverse tangents. -/
+def rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate : CalculusRule := { rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm with
+  id := rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.id ++ "AwayFromBranchCutsNondegenerate"
+  conditions := rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.conditions ++ [.defined (.pow (.app2 .mul (.var "d") (.pow (.var "c") (.int (-1)))) (.pow (.int 3) (.int (-1))))]
+  offCutComplex := [.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.pow (.app2 .mul (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 3)))) (.int 2)) (.pow (.app2 .root (.var "c") (.int 2)) (.int (-1)))) (.int 2))),
+    .app2 .add (.int 1) (.pow (.app2 .mul (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 3)))) (.int 2)) (.pow (.app2 .mul (.app2 .root (.int 3) (.int 2)) (.app2 .root (.var "c") (.int 2))) (.int (-1)))) (.int 2)),
+    .app2 .add (.int 1) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .root (.int 3) (.int 2)) (.app2 .root (.var "c") (.int 2))) (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.pow (.int 2) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1))))) (.pow (.app2 .mul (.var "d") (.pow (.var "c") (.int (-1)))) (.pow (.int 3) (.int (-1))))) (.var "x")))) (.pow (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 3)))) (.int 2)) (.int (-1)))) (.int 2)),
+    .app2 .add (.int 1) (.app2 .mul (.int (-1)) (.pow (.app2 .mul (.app2 .mul (.app2 .root (.var "c") (.int 2)) (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.int 2) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1)))))) (.pow (.app2 .mul (.var "d") (.pow (.var "c") (.int (-1)))) (.pow (.int 3) (.int (-1))))) (.var "x")))) (.pow (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 3)))) (.int 2)) (.int (-1)))) (.int 2)))]
+  description := "Antiderivative with the square root of a cubic binomial, off the cuts of its inverse tangents" }
+
+def rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads : List HeadSemantics := []
+
+/-- Instance: `a = 4`, `b = c = d = 1`, at `x = 1 + i`. -/
+theorem rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_complex : rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex :=
+  cubic_square_root_four_positive_printed_form_holds_away_from_branch_cuts rfl rfl rfl rfl rfl rfl rfl
+
+/-- The antiderivative with real logarithms in place of the printed inverse hyperbolic tangents, which have no real value where their arguments pass `±1`. -/
+def rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormRealLogarithmsCorrected : CalculusRule := { rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm with
+  id := rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.id ++ "RealLogarithmsCorrected"
+  result := (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.pow (.var "c") (.int (-1)))) (.pow (.pow (.pow (.app2 .mul (.var "d") (.pow (.var "c") (.int (-1)))) (.int 2)) (.pow (.int 3) (.int (-1)))) (.int (-1)))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.int 9) (.pow (.pow (.int 2) (.pow (.int 3) (.int (-1)))) (.int 2))) (.var "b")) (.app2 .root (.var "c") (.int 2))) (.int (-1)))) (.app2 .add (.app2 .add (.app2 .add (.app2 .add (.app1 .ln (.app2 .add (.int 1) (.app2 .mul (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 3)))) (.int 2)) (.pow (.app2 .root (.var "c") (.int 2)) (.int (-1)))))) (.app2 .mul (.app2 .mul (.int 3) (.pow (.int 2) (.int (-1)))) (.app1 .ln (.app2 .add (.app2 .add (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.pow (.var "c") (.int (-1)))) (.pow (.pow (.pow (.app2 .mul (.var "d") (.pow (.var "c") (.int (-1)))) (.int 2)) (.pow (.int 3) (.int (-1)))) (.int (-1)))) (.var "x")) (.int 2)) (.app2 .mul (.int (-1)) (.app2 .mul (.pow (.pow (.int 2) (.pow (.int 3) (.int (-1)))) (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.pow (.var "c") (.int (-1)))) (.pow (.pow (.pow (.app2 .mul (.var "d") (.pow (.var "c") (.int (-1)))) (.int 2)) (.pow (.int 3) (.int (-1)))) (.int (-1)))) (.var "x"))))) (.app2 .mul (.int 2) (.pow (.int 2) (.pow (.int 3) (.int (-1))))))))) (.app2 .mul (.int (-1)) (.app2 .mul (.int 3) (.app1 .ln (.app2 .add (.app2 .add (.int 1) (.app2 .mul (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 3)))) (.int 2)) (.pow (.app2 .root (.var "c") (.int 2)) (.int (-1))))) (.app2 .mul (.int (-1)) (.app2 .mul (.pow (.int 2) (.pow (.int 3) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.pow (.var "c") (.int (-1)))) (.pow (.pow (.pow (.app2 .mul (.var "d") (.pow (.var "c") (.int (-1)))) (.int 2)) (.pow (.int 3) (.int (-1)))) (.int (-1)))) (.var "x"))))))))) (.app2 .mul (.app2 .root (.int 3) (.int 2)) (.app1 .arctan (.app2 .mul (.app2 .mul (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 3)))) (.int 2)) (.pow (.app2 .root (.var "c") (.int 2)) (.int (-1)))) (.pow (.app2 .root (.int 3) (.int 2)) (.int (-1))))))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .root (.int 3) (.int 2)) (.app1 .arctan (.app2 .mul (.app2 .mul (.app2 .root (.int 3) (.int 2)) (.app2 .add (.int 1) (.app2 .mul (.pow (.int 2) (.pow (.int 3) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.pow (.var "c") (.int (-1)))) (.pow (.pow (.pow (.app2 .mul (.var "d") (.pow (.var "c") (.int (-1)))) (.int 2)) (.pow (.int 3) (.int (-1)))) (.int (-1)))) (.var "x"))))) (.pow (.app2 .mul (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 3)))) (.int 2)) (.pow (.app2 .root (.var "c") (.int 2)) (.int (-1)))) (.int (-1)))))))))
+  description := "Antiderivative with real logarithms for a d = 4 b c" }
+
+def rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormRealLogarithmsCorrected.heads : List HeadSemantics := []
+
+/-- Instance: `a = 4`, `b = c = d = 1`, at `x = 1`. -/
+theorem rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormRealLogarithmsCorrected_holds_real : rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormRealLogarithmsCorrected.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormRealLogarithmsCorrected.heads .real :=
+  cubic_square_root_four_positive_logarithms_hold_real rfl rfl rfl rfl rfl rfl rfl
+
+/-- 1.1.3.4 #78 fails over ℝ at `a = 4`, `b = c = d = 1` and `x = 0`: the integrand is defined there, and the argument of the first printed
+`arctanh`, `√(c + d x³)/√c`, is 1. -/
+theorem rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm_not_holds_real : ¬rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.HoldsForAllExponents .real := by
+  obtain ⟨pr, pn, toInt, lt, p3, -⟩ := root_quadratic_readings_real
+  have h3 : √3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  refine not_antiderivativeHoldsForAllExponents_of_result_not_defined (fun s => if s = "a" then 4 else 1) 0 ?_ ?_ fun h => ?_
+  · dsimp only [rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm]
+    simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
+    read_rule
+    simp only [pr, pn, toInt, lt, p3, Real.rpow_neg_one, Real.rpow_ofNat, Real.rpow_natCast, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_two_iff, one_mul, true_or, true_and, and_true]
+    norm_num
+  · dsimp only [rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm]
+    read_rule
+    simp only [pr, pn, toInt, lt, p3, Real.rpow_neg_one, Real.rpow_ofNat, Real.rpow_natCast, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_neg_one_and_true_iff, exists_int_eq_two_iff, exists_int_eq_three_iff,
+      or_iff_of_two_thirds_not_int, one_mul, true_or, true_and, and_true, or_self]
+    have c1 : ContinuousAt (fun v : ℝ => 1 + v ^ 3) 0 := by fun_prop
+    have c2 : ContinuousAt (fun v : ℝ => 4 + v ^ 3) 0 := by fun_prop
+    filter_upwards [c1.eventually (lt_mem_nhds (a := 0) (by norm_num)), c2.eventually_ne (show (4 + 0 ^ 3 : ℝ) ≠ 0 from by norm_num)] with v h1 h2
+    exact ⟨(real_root_defined_two _).2 h1.le, mul_ne_zero h2 (Real.sqrt_ne_zero'.2 h1)⟩
+  · dsimp only [rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm] at h
+    read_rule at h
+    replace h := h.1.1.1.1.2.2
+    simp only [pr] at h
+    change _ < _ ∧ √_ * (√1) ^ (-1 : ℝ) < 1 at h
+    norm_num at h
+
+/-- 1.1.3.4 #78 fails over ℂ at `a = 4`, `b = c = d = 1` and `x = 0`: the integrand is defined there, and the argument of the first printed
+`arctanh`, `√(c + d x³)/√c`, is 1. -/
+theorem rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm_not_holds_complex : ¬rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.HoldsForAllExponents .complex := by
+  obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
+  have h3 : ((√3 : ℝ) : ℂ) ^ 2 = 3 := by exact_mod_cast Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num)
+  refine not_antiderivativeHoldsForAllExponents_of_result_not_defined (I := FieldInterpretation.complex.withHeadInterpretation .none)
+    (P := PowerExtension.complexWithHeads .none) (fun s => if s = "a" then 4 else 1) 0 ?_ ?_ fun h => ?_
+  · dsimp only [rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm]
+    simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
+    read_rule
+    simp only [pr, pn, toInt, lt, sq, sr, Complex.cpow_neg_one, Complex.cpow_ofNat, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_two_iff, one_mul, true_or, true_and, and_true]
+    norm_num
+  · dsimp only [rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm]
+    read_rule
+    simp only [pr, pn, toInt, lt, sq, sr, Complex.cpow_neg_one, Complex.cpow_ofNat, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_neg_one_and_true_iff, exists_int_eq_two_iff, exists_int_eq_three_iff,
+      or_iff_of_two_thirds_not_int, complexWithHeads_powDefined_two_thirds_iff, one_mul, true_or, true_and, and_true, or_self]
+    have c1 : ContinuousAt (fun v : ℂ => 1 + v ^ 3) 0 := by fun_prop
+    have c2 : ContinuousAt (fun v : ℂ => 4 + v ^ 3) 0 := by fun_prop
+    filter_upwards [c1.eventually (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.slitPlane])),
+      c2.eventually_ne (show (4 + 0 ^ 3 : ℂ) ≠ 0 from by norm_num)] with v h1 h2
+    exact ⟨.inl h1, mul_ne_zero h2 (fun h => Complex.slitPlane_ne_zero h1 ((complex_sqrt_eq_zero _).1 h))⟩
+  · dsimp only [rubi01_01_03_04Rule046XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm] at h
+    read_rule at h
+    replace h := h.1.1.1.1.2.2
+    simp only [pr, sq] at h
+    change _ ∧ _ - _ ∈ Complex.slitPlane at h
+    norm_num [complex_sqrt_one] at h
+
+/-- Keep the printed expression, ask for a value of the printed cube root, and leave out the cuts of the inverse tangents. -/
+def rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate : CalculusRule := { rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm with
+  id := rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.id ++ "AwayFromBranchCutsNondegenerate"
+  conditions := rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.conditions ++ [.defined (.pow (.app2 .mul (.var "d") (.pow (.var "c") (.int (-1)))) (.pow (.int 3) (.int (-1))))]
+  offCutComplex := [.app2 .add (.int 1) (.pow (.app2 .mul (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 3)))) (.int 2)) (.pow (.app2 .root (.app2 .mul (.int (-1)) (.var "c")) (.int 2)) (.int (-1)))) (.int 2)),
+    .app2 .add (.int 1) (.app2 .mul (.int (-1)) (.pow (.app2 .mul (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 3)))) (.int 2)) (.pow (.app2 .mul (.app2 .root (.int 3) (.int 2)) (.app2 .root (.app2 .mul (.int (-1)) (.var "c")) (.int 2))) (.int (-1)))) (.int 2))),
+    .app2 .add (.int 1) (.app2 .mul (.int (-1)) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .root (.int 3) (.int 2)) (.app2 .root (.app2 .mul (.int (-1)) (.var "c")) (.int 2))) (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.pow (.int 2) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1))))) (.pow (.app2 .mul (.var "d") (.pow (.var "c") (.int (-1)))) (.pow (.int 3) (.int (-1))))) (.var "x")))) (.pow (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 3)))) (.int 2)) (.int (-1)))) (.int 2))),
+    .app2 .add (.int 1) (.pow (.app2 .mul (.app2 .mul (.app2 .root (.app2 .mul (.int (-1)) (.var "c")) (.int 2)) (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.int 2) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1)))))) (.pow (.app2 .mul (.var "d") (.pow (.var "c") (.int (-1)))) (.pow (.int 3) (.int (-1))))) (.var "x")))) (.pow (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 3)))) (.int 2)) (.int (-1)))) (.int 2))]
+  description := "Antiderivative with the square root of a cubic binomial, off the cuts of its inverse tangents" }
+
+def rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads : List HeadSemantics := []
+
+/-- Instance: `a = 4`, `b = 1`, `c = d = -1`, at `x = 1 + i`. -/
+theorem rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_complex : rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex :=
+  cubic_square_root_four_negative_printed_form_holds_away_from_branch_cuts rfl rfl rfl rfl rfl rfl rfl
+
+/-- The antiderivative with real logarithms in place of the printed inverse hyperbolic tangents, which have no real value where their arguments pass `±1`. -/
+def rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormRealLogarithmsCorrected : CalculusRule := { rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm with
+  id := rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.id ++ "RealLogarithmsCorrected"
+  result := (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.pow (.var "c") (.int (-1)))) (.pow (.pow (.pow (.app2 .mul (.var "d") (.pow (.var "c") (.int (-1)))) (.int 2)) (.pow (.int 3) (.int (-1)))) (.int (-1)))) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.int 9) (.pow (.pow (.int 2) (.pow (.int 3) (.int (-1)))) (.int 2))) (.var "b")) (.app2 .root (.app2 .mul (.int (-1)) (.var "c")) (.int 2))) (.int (-1)))) (.app2 .add (.app2 .add (.app2 .add (.app2 .mul (.int (-1)) (.app1 .arctan (.app2 .mul (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 3)))) (.int 2)) (.pow (.app2 .root (.app2 .mul (.int (-1)) (.var "c")) (.int 2)) (.int (-1)))))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .root (.int 3) (.int 2)) (.app2 .mul (.pow (.int 2) (.int (-1))) (.app1 .ln (.app1 .abs (.app2 .mul (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 3)))) (.int 2)) (.pow (.app2 .root (.app2 .mul (.int (-1)) (.var "c")) (.int 2)) (.int (-1)))) (.pow (.app2 .root (.int 3) (.int 2)) (.int (-1))))) (.pow (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 3)))) (.int 2)) (.pow (.app2 .root (.app2 .mul (.int (-1)) (.var "c")) (.int 2)) (.int (-1)))) (.pow (.app2 .root (.int 3) (.int 2)) (.int (-1)))))) (.int (-1)))))))))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .root (.int 3) (.int 2)) (.app2 .mul (.pow (.int 2) (.int (-1))) (.app1 .ln (.app1 .abs (.app2 .mul (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .root (.int 3) (.int 2)) (.app2 .add (.int 1) (.app2 .mul (.pow (.int 2) (.pow (.int 3) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.pow (.var "c") (.int (-1)))) (.pow (.pow (.pow (.app2 .mul (.var "d") (.pow (.var "c") (.int (-1)))) (.int 2)) (.pow (.int 3) (.int (-1)))) (.int (-1)))) (.var "x"))))) (.pow (.app2 .mul (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 3)))) (.int 2)) (.pow (.app2 .root (.app2 .mul (.int (-1)) (.var "c")) (.int 2)) (.int (-1)))) (.int (-1))))) (.pow (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .root (.int 3) (.int 2)) (.app2 .add (.int 1) (.app2 .mul (.pow (.int 2) (.pow (.int 3) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.pow (.var "c") (.int (-1)))) (.pow (.pow (.pow (.app2 .mul (.var "d") (.pow (.var "c") (.int (-1)))) (.int 2)) (.pow (.int 3) (.int (-1)))) (.int (-1)))) (.var "x"))))) (.pow (.app2 .mul (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 3)))) (.int 2)) (.pow (.app2 .root (.app2 .mul (.int (-1)) (.var "c")) (.int 2)) (.int (-1)))) (.int (-1)))))) (.int (-1)))))))))) (.app2 .mul (.int (-1)) (.app2 .mul (.int 3) (.app1 .arctan (.app2 .mul (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.app2 .mul (.pow (.int 2) (.pow (.int 3) (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "d") (.pow (.var "c") (.int (-1)))) (.pow (.pow (.pow (.app2 .mul (.var "d") (.pow (.var "c") (.int (-1)))) (.int 2)) (.pow (.int 3) (.int (-1)))) (.int (-1)))) (.var "x"))))) (.pow (.app2 .mul (.app2 .root (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 3)))) (.int 2)) (.pow (.app2 .root (.app2 .mul (.int (-1)) (.var "c")) (.int 2)) (.int (-1)))) (.int (-1)))))))))
+  description := "Antiderivative with real logarithms for a d = 4 b c" }
+
+def rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormRealLogarithmsCorrected.heads : List HeadSemantics := []
+
+/-- Instance: `a = 4`, `b = 1`, `c = d = -1`, at `x = -2`. -/
+theorem rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormRealLogarithmsCorrected_holds_real : rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormRealLogarithmsCorrected.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormRealLogarithmsCorrected.heads .real :=
+  cubic_square_root_four_negative_logarithms_hold_real rfl rfl rfl rfl rfl rfl rfl
+
+/-- 1.1.3.4 #79 fails over ℝ at `a = -4`, `b = d = 1`, `c = -1` and `x = 2`: the integrand is defined there, and the printed `(d/c)^(1/3)` is
+`(-1)^(1/3)`, which has no value. -/
+theorem rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm_not_holds_real : ¬rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.HoldsForAllExponents .real := by
+  obtain ⟨pr, pn, toInt, lt, p3, -⟩ := root_quadratic_readings_real
+  have h3 : √3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  refine not_antiderivativeHoldsForAllExponents_of_result_not_defined (fun s => if s = "a" then (-4) else if s = "c" then -1 else 1) 2 ?_ ?_ fun h => ?_
+  · dsimp only [rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm]
+    simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
+    read_rule
+    simp only [pr, pn, toInt, lt, p3, Real.rpow_neg_one, Real.rpow_ofNat, Real.rpow_natCast, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_two_iff, one_mul, true_or, true_and, and_true]
+    norm_num
+  · dsimp only [rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm]
+    read_rule
+    simp only [pr, pn, toInt, lt, p3, Real.rpow_neg_one, Real.rpow_ofNat, Real.rpow_natCast, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_neg_one_and_true_iff, exists_int_eq_two_iff, exists_int_eq_three_iff,
+      or_iff_of_two_thirds_not_int, one_mul, true_or, true_and, and_true, or_self]
+    have c1 : ContinuousAt (fun v : ℝ => -1 + v ^ 3) 2 := by fun_prop
+    have c2 : ContinuousAt (fun v : ℝ => -4 + v ^ 3) 2 := by fun_prop
+    filter_upwards [c1.eventually (lt_mem_nhds (a := 0) (by norm_num)), c2.eventually_ne (show (-4 + 2 ^ 3 : ℝ) ≠ 0 from by norm_num)] with v h1 h2
+    exact ⟨(real_root_defined_two _).2 h1.le, mul_ne_zero h2 (Real.sqrt_ne_zero'.2 h1)⟩
+  · dsimp only [rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm] at h
+    read_rule at h
+    replace h := h.1.1.1.1.1.2.2
+    simp only [pr, toInt, Real.rpow_neg_one, p3, intValue?_eq_some_iff, inv_three_int_or_iff] at h
+    norm_num at h
+
+/-- 1.1.3.4 #79 fails over ℂ at `a = -4`, `b = d = 1`, `c = -1` and `x = 2`: the integrand is defined there, and the printed `(d/c)^(1/3)` is
+`(-1)^(1/3)`, which has no value. -/
+theorem rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm_not_holds_complex : ¬rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.HoldsForAllExponents .complex := by
+  obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
+  have h3 : ((√3 : ℝ) : ℂ) ^ 2 = 3 := by exact_mod_cast Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num)
+  refine not_antiderivativeHoldsForAllExponents_of_result_not_defined (I := FieldInterpretation.complex.withHeadInterpretation .none)
+    (P := PowerExtension.complexWithHeads .none) (fun s => if s = "a" then (-4) else if s = "c" then -1 else 1) 2 ?_ ?_ fun h => ?_
+  · dsimp only [rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm]
+    simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
+    read_rule
+    simp only [pr, pn, toInt, lt, sq, sr, Complex.cpow_neg_one, Complex.cpow_ofNat, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_two_iff, one_mul, true_or, true_and, and_true]
+    norm_num
+  · dsimp only [rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm]
+    read_rule
+    simp only [pr, pn, toInt, lt, sq, sr, Complex.cpow_neg_one, Complex.cpow_ofNat, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_neg_one_and_true_iff, exists_int_eq_two_iff, exists_int_eq_three_iff,
+      or_iff_of_two_thirds_not_int, complexWithHeads_powDefined_two_thirds_iff, one_mul, true_or, true_and, and_true, or_self]
+    have c1 : ContinuousAt (fun v : ℂ => -1 + v ^ 3) 2 := by fun_prop
+    have c2 : ContinuousAt (fun v : ℂ => -4 + v ^ 3) 2 := by fun_prop
+    filter_upwards [c1.eventually (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.slitPlane])),
+      c2.eventually_ne (show (-4 + 2 ^ 3 : ℂ) ≠ 0 from by norm_num)] with v h1 h2
+    exact ⟨.inl h1, mul_ne_zero h2 (fun h => Complex.slitPlane_ne_zero h1 ((complex_sqrt_eq_zero _).1 h))⟩
+  · dsimp only [rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm] at h
+    read_rule at h
+    replace h := h.1.1.1.1.1.2.2
+    simp only [pr, toInt, Complex.cpow_neg_one, complexWithHeads_powDefined_third_iff, intValue?_eq_some_iff, inv_three_int_or_iff] at h
+    norm_num [Complex.slitPlane] at h
+
+/-- Keep the printed expression, ask for values of the printed cube root and square root, and leave out the cuts of the inverse tangents. -/
+def rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate : CalculusRule := { rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm with
+  id := rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.id ++ "AwayFromBranchCutsNondegenerate"
+  conditions := rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.conditions ++ [.defined (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.int 3) (.int (-1)))),
+    .defined (.app2 .root (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 10)) (.var "a")) (.var "d"))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))) (.int 2))]
+  offCutComplex := [.app2 .add (.int 1) (.pow (.app2 .mul (.app2 .mul (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 10)) (.var "a")) (.var "d"))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))))) (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.int 2))) (.pow (.app2 .mul (.app2 .mul (.app2 .root (.int 2) (.int 2)) (.app2 .root (.var "a") (.int 2))) (.pow (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 10)) (.var "a")) (.var "d"))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))) (.app2 .mul (.int 3) (.pow (.int 2) (.int (-1)))))) (.int (-1)))) (.int 2)),
+    .app2 .add (.int 1) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .root (.var "a") (.int 2)) (.app2 .root (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 10)) (.var "a")) (.var "d"))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))) (.int 2))) (.app2 .add (.int 1) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 10)) (.var "a")) (.var "d"))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))))) (.app2 .add (.int 1) (.app2 .mul (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.int 3) (.int (-1)))) (.var "x")))) (.pow (.app2 .mul (.app2 .root (.int 2) (.int 2)) (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.int 2))) (.int (-1)))) (.int 2)),
+    .app2 .add (.int 1) (.app2 .mul (.int (-1)) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .root (.var "a") (.int 2)) (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 10)) (.var "a")) (.var "d"))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1))))))) (.app2 .root (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 10)) (.var "a")) (.var "d"))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))) (.int 2))) (.app2 .add (.int 1) (.app2 .mul (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.int 3) (.int (-1)))) (.var "x")))) (.pow (.app2 .mul (.app2 .root (.int 2) (.int 2)) (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.int 2))) (.int (-1)))) (.int 2))),
+    .app2 .add (.int 1) (.app2 .mul (.int (-1)) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .root (.var "a") (.int 2)) (.app2 .root (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 10)) (.var "a")) (.var "d"))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))) (.int 2))) (.app2 .add (.app2 .add (.int 1) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 10)) (.var "a")) (.var "d"))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1))))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.int 3) (.int (-1))))) (.var "x")))) (.pow (.app2 .mul (.app2 .root (.int 2) (.int 2)) (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.int 2))) (.int (-1)))) (.int 2)))]
+  description := "Antiderivative with the square root of a cubic binomial, off the cuts of its inverse tangents" }
+
+def rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads : List HeadSemantics := []
+
+theorem rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_thin (E : HeadInterpretation ℂ) :
+    BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
+      "x" rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.conditions rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.body rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.offCutComplex := by
+  refine branchCutsAreThin_of_defined_near_and_varying fun env hc t hF e he => ?_
+  simp only [rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate, rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm, List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_assoc, forall_eq_or_imp, forall_eq] at hc hF he
+  read_rule at hc hF
+  obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex E
+  have ln : ∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation E).ln u = Complex.log u := fun _ => rfl
+  have ld : ∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation E).lnDefined u ↔ u ≠ 0 := fun _ => .rfl
+  simp only [pr, pn, Complex.cpow_neg_one, Complex.cpow_ofNat, toInt, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_two_iff,
+    exists_int_eq_three_iff, exists_int_eq_neg_one_and_true_iff, inv_three_int_or_iff, or_iff_of_two_thirds_not_int, complexWithHeads_powDefined_third_iff,
+    complexWithHeads_powDefined_two_thirds_iff, two_mem_slitPlane, three_mem_slitPlane, complexWithHeads_powDefined_three_halves_iff, three_halves_int_or_iff, sq, sr, ac, ad, fa, ln, ld, lt, one_mul, true_or, true_and, and_true, or_self] at hc hF
+  obtain ⟨-, hc, ⟨-, -, hm2⟩, -, d0, -, ⟨a0, hk⟩, n6, hR⟩ := hc
+  simp only [Complex.zero_re] at hm2
+  have hcs : env "a" ∈ Complex.slitPlane := .inl hm2
+  obtain ⟨hc', hr, r0, hR⟩ := cubic_square_root_twenty_ratio a0 d0 hc hR
+  have hκ : ((env "b" * (env "a")⁻¹) ^ (3⁻¹ : ℂ)) ^ 3 * env "a" = env "b" := cube_root_quotient_cubed_mul hk
+  have κ0 : (env "b" * (env "a")⁻¹) ^ (3⁻¹ : ℂ) ≠ 0 := Complex.cpow_ne_zero_iff.mpr (.inl (Complex.slitPlane_ne_zero hk))
+  have hs : ComplexFunctions.sqrt (env "a") ^ 2 = 1 * env "a" := by rw [complex_sqrt_sq]; ring
+  have q0 : ComplexFunctions.sqrt 2 ≠ 0 := fun h => two_ne_zero ((complex_sqrt_eq_zero _).1 h)
+  have p0 : ComplexFunctions.sqrt ((env "b" * env "c" + -1 * 10 * env "a" * env "d") * (6 * env "a" * env "d")⁻¹) ≠ 0 := fun h => r0 ((complex_sqrt_eq_zero _).1 h)
+  have s0 : ComplexFunctions.sqrt (env "a") ≠ 0 := fun h => Complex.slitPlane_ne_zero hcs ((complex_sqrt_eq_zero _).1 h)
+  obtain ⟨V1, V2, V3, V4⟩ := cubic_square_root_twenty_varies (ε := 1) (t := t) (by norm_num) (complex_sqrt_sq _) hr (complex_sqrt_sq 2) hs hκ a0 κ0
+    (hF.mono fun v hv => hv.1.resolve_right fun h => hv.2 (by simp [h, (complex_sqrt_eq_zero _).2]))
+  rcases he with rfl | rfl | rfl | rfl
+  on_goal 1 => refine ⟨?_, by simpa [evalWithPowers, pr, sq, Complex.cpow_neg_one, complex_cpow_three_halves, mul_assoc] using V1⟩
+  on_goal 2 => refine ⟨?_, by simpa [evalWithPowers, pr, sq, Complex.cpow_neg_one, complex_cpow_three_halves, mul_assoc] using V2⟩
+  on_goal 3 => refine ⟨?_, by simpa [evalWithPowers, pr, sq, Complex.cpow_neg_one, complex_cpow_three_halves, mul_assoc] using V3⟩
+  on_goal 4 => refine ⟨?_, by simpa [evalWithPowers, pr, sq, Complex.cpow_neg_one, complex_cpow_three_halves, mul_assoc] using V4⟩
+  all_goals
+    filter_upwards [nhdsWithin_le_nhds hF] with v hu
+    have w0 := right_ne_zero_of_mul hu.2
+    read_rule
+    simp only [pr, pn, Complex.cpow_neg_one, Complex.cpow_ofNat, toInt, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_two_iff,
+    exists_int_eq_three_iff, exists_int_eq_neg_one_and_true_iff, inv_three_int_or_iff, or_iff_of_two_thirds_not_int, complexWithHeads_powDefined_third_iff,
+    complexWithHeads_powDefined_two_thirds_iff, two_mem_slitPlane, three_mem_slitPlane, complexWithHeads_powDefined_three_halves_iff, three_halves_int_or_iff, sq, sr, ac, ad, fa, ln, ld, lt, one_mul, true_or, true_and, and_true, or_self]
+    simp only [complex_cpow_three_halves, pow_eq_zero_iff (three_ne_zero), hcs, a0, n6, hk, hR, p0, q0, s0, w0, hu.1, mul_eq_zero, not_false_eq_true, true_or, true_and, or_self]
+
+/-- Instance: `a = b = d = 1`, `c = 10 + 6√3`, at `x = 1`. -/
+theorem rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_complex : rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
+  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate]) (by simp [AllHeadsHaveMeaning, rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads])
+    rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_thin fun E env hc t hF hC => ?_
+  simp only [rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate, rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm, List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_assoc, forall_eq_or_imp, forall_eq] at hc hF hC ⊢
+  read_rule at hc hF hC ⊢
+  obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex E
+  have ln : ∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation E).ln u = Complex.log u := fun _ => rfl
+  have ld : ∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation E).lnDefined u ↔ u ≠ 0 := fun _ => .rfl
+  simp only [pr, pn, Complex.cpow_neg_one, Complex.cpow_ofNat, toInt, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_two_iff,
+    exists_int_eq_three_iff, exists_int_eq_neg_one_and_true_iff, inv_three_int_or_iff, or_iff_of_two_thirds_not_int, complexWithHeads_powDefined_third_iff,
+    complexWithHeads_powDefined_two_thirds_iff, two_mem_slitPlane, three_mem_slitPlane, complexWithHeads_powDefined_three_halves_iff, three_halves_int_or_iff, sq, sr, ac, ad, fa, ln, ld, lt, one_mul, true_or, true_and, and_true, or_self] at hc hF hC ⊢
+  obtain ⟨-, hc, ⟨-, -, hm2⟩, -, d0, -, ⟨a0, hk⟩, n6, hR⟩ := hc
+  simp only [Complex.zero_re] at hm2
+  have hcs : env "a" ∈ Complex.slitPlane := .inl hm2
+  obtain ⟨hc', hr, r0, hR⟩ := cubic_square_root_twenty_ratio a0 d0 hc hR
+  have hκ : ((env "b" * (env "a")⁻¹) ^ (3⁻¹ : ℂ)) ^ 3 * env "a" = env "b" := cube_root_quotient_cubed_mul hk
+  have κ0 : (env "b" * (env "a")⁻¹) ^ (3⁻¹ : ℂ) ≠ 0 := Complex.cpow_ne_zero_iff.mpr (.inl (Complex.slitPlane_ne_zero hk))
+  have hs : ComplexFunctions.sqrt (env "a") ^ 2 = 1 * env "a" := by rw [complex_sqrt_sq]; ring
+  have q0 : ComplexFunctions.sqrt 2 ≠ 0 := fun h => two_ne_zero ((complex_sqrt_eq_zero _).1 h)
+  have p0 : ComplexFunctions.sqrt ((env "b" * env "c" + -1 * 10 * env "a" * env "d") * (6 * env "a" * env "d")⁻¹) ≠ 0 := fun h => r0 ((complex_sqrt_eq_zero _).1 h)
+  have s0 : ComplexFunctions.sqrt (env "a") ≠ 0 := fun h => Complex.slitPlane_ne_zero hcs ((complex_sqrt_eq_zero _).1 h)
+  refine ⟨hC.mono fun v ⟨⟨h, h1⟩, ⟨h', h2⟩, ⟨_, h3⟩, _, h4⟩ => ?_, ?_⟩
+  · have w0 := right_ne_zero_of_mul h'.2.2
+    simp only [complex_cpow_three_halves] at h1
+    simp only [complex_cpow_three_halves, pow_eq_zero_iff (three_ne_zero), hcs, a0, d0, n6, hk, hR, p0, q0, s0, OfNat.ofNat_ne_zero, w0, h.1.2, h1, h2, h3, h4, fd _ h3, fd _ h4, mul_eq_zero,
+      not_false_eq_true, true_or, true_and, and_true, or_self]
+  · obtain ⟨⟨-, h1⟩, ⟨-, h2⟩, ⟨-, h3⟩, -, h4⟩ := hC.self_of_nhds
+    have hu := hF.self_of_nhds
+    simp only [complex_cpow_three_halves] at h1 ⊢
+    have D := hasDerivAt_principal_cubic_square_root_twenty (ε := 1) (c := env "c") hasDerivAt_complex_arctan_one_add_one_mul_sq (by simpa using hasDerivAt_complex_arctanh_one_add_neg_one_mul_sq) (by norm_num) (complex_sqrt_sq _) hr
+      (complex_sqrt_sq 2) hs hκ a0 d0 hc' (hu.1.resolve_right fun h => hu.2 (by simp [h, (complex_sqrt_eq_zero _).2]))
+      (by simpa using h1) (by simpa using h2) (by simpa using h3) (by simpa using h4)
+    refine D.congr_of_eventuallyEq (.of_forall fun v => ?_)
+    ring_nf
+
+/-- The antiderivative with real logarithms where `(b c - 10 a d)/(6 a d)`, a square root of 3, is positive. -/
+def rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormPositiveRatioRealLogarithmsCorrected : CalculusRule := { rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm with
+  id := rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.id ++ "PositiveRatioRealLogarithmsCorrected"
+  conditions := rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.conditions ++ [.gt (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))) (.int 0)]
+  result := (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.pow (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2)) (.pow (.int 3) (.int (-1)))) (.int (-1))))) (.app2 .add (.int 2) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1))))))) (.pow (.app2 .mul (.app2 .mul (.app2 .root (.int 2) (.int 2)) (.app2 .root (.var "a") (.int 2))) (.var "d")) (.int (-1)))) (.app2 .add (.app2 .add (.app2 .mul (.app1 .arctan (.app2 .mul (.app2 .mul (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))))) (.app2 .mul (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.int 2)) (.pow (.app2 .root (.var "a") (.int 2)) (.int (-1))))) (.pow (.app2 .mul (.app2 .root (.int 2) (.int 2)) (.pow (.app2 .root (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))) (.int 2)) (.int 3))) (.int (-1))))) (.pow (.app2 .mul (.int 3) (.pow (.app2 .root (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))) (.int 2)) (.int 3))) (.int (-1)))) (.app2 .mul (.app1 .arctan (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .root (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))) (.int 2)) (.app2 .add (.int 1) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))))) (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.pow (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2)) (.pow (.int 3) (.int (-1)))) (.int (-1)))) (.var "x")))) (.pow (.app2 .mul (.app2 .root (.int 2) (.int 2)) (.app2 .mul (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.int 2)) (.pow (.app2 .root (.var "a") (.int 2)) (.int (-1))))) (.int (-1))))) (.pow (.app2 .mul (.int 2) (.pow (.app2 .root (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))) (.int 2)) (.int 3))) (.int (-1))))) (.app2 .mul (.app2 .add (.app2 .add (.app2 .add (.app1 .ln (.app1 .abs (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.pow (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2)) (.pow (.int 3) (.int (-1)))) (.int (-1)))) (.var "x"))))) (.app2 .mul (.int 4) (.app1 .ln (.app2 .add (.app2 .mul (.app2 .root (.int 2) (.int 2)) (.app2 .mul (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.int 2)) (.pow (.app2 .root (.var "a") (.int 2)) (.int (-1))))) (.app2 .mul (.app2 .root (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))) (.int 2)) (.app2 .add (.app2 .add (.int 1) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1))))) (.app2 .mul (.int (-1)) (.app2 .mul (.int 2) (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.pow (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2)) (.pow (.int 3) (.int (-1)))) (.int (-1)))) (.var "x")))))))))) (.app2 .mul (.int (-1)) (.app2 .mul (.int 2) (.app1 .ln (.app2 .add (.app2 .mul (.app2 .root (.int 2) (.int 2)) (.app2 .mul (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.int 2)) (.pow (.app2 .root (.var "a") (.int 2)) (.int (-1))))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))))) (.app2 .root (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))) (.int 2))) (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.pow (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2)) (.pow (.int 3) (.int (-1)))) (.int (-1)))) (.var "x")))))))))) (.app2 .mul (.int (-1)) (.app2 .mul (.int 2) (.app1 .ln (.app2 .add (.app2 .add (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.pow (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2)) (.pow (.int 3) (.int (-1)))) (.int (-1)))) (.var "x")) (.int 2)) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.int 1) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1))))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.pow (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2)) (.pow (.int 3) (.int (-1)))) (.int (-1)))) (.var "x"))))) (.app2 .add (.int 4) (.app2 .mul (.int 2) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1))))))))))) (.pow (.app2 .mul (.int 12) (.app2 .root (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))) (.int 2))) (.int (-1))))))
+  description := "Antiderivative with real logarithms for (b c - 10 a d)/(6 a d) > 0" }
+
+def rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormPositiveRatioRealLogarithmsCorrected.heads : List HeadSemantics := []
+
+/-- Instance: `a = b = d = 1`, `c = 10 + 6√3`, at `x = 1`. -/
+theorem rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormPositiveRatioRealLogarithmsCorrected_holds_real : rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormPositiveRatioRealLogarithmsCorrected.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormPositiveRatioRealLogarithmsCorrected.heads .real :=
+  cubic_square_root_twenty_positive_positive_ratio_logarithms_hold_real rfl rfl rfl rfl rfl rfl rfl
+
+/-- The antiderivative with real logarithms where `(b c - 10 a d)/(6 a d)`, a square root of 3, is negative. -/
+def rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormNegativeRatioRealLogarithmsCorrected : CalculusRule := { rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm with
+  id := rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.id ++ "NegativeRatioRealLogarithmsCorrected"
+  conditions := rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.conditions ++ [.gt (.int 0) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1))))]
+  result := (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.pow (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2)) (.pow (.int 3) (.int (-1)))) (.int (-1))))) (.app2 .add (.int 2) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1))))))) (.pow (.app2 .mul (.app2 .mul (.app2 .root (.int 2) (.int 2)) (.app2 .root (.var "a") (.int 2))) (.var "d")) (.int (-1)))) (.app2 .add (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .mul (.pow (.int 2) (.int (-1))) (.app1 .ln (.app1 .abs (.app2 .mul (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))))) (.app2 .mul (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.int 2)) (.pow (.app2 .root (.var "a") (.int 2)) (.int (-1))))) (.pow (.app2 .mul (.app2 .root (.int 2) (.int 2)) (.pow (.app2 .root (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1))))) (.int 2)) (.int 3))) (.int (-1))))) (.pow (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))))) (.app2 .mul (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.int 2)) (.pow (.app2 .root (.var "a") (.int 2)) (.int (-1))))) (.pow (.app2 .mul (.app2 .root (.int 2) (.int 2)) (.pow (.app2 .root (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1))))) (.int 2)) (.int 3))) (.int (-1)))))) (.int (-1)))))))) (.pow (.app2 .mul (.int 3) (.pow (.app2 .root (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1))))) (.int 2)) (.int 3))) (.int (-1)))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.pow (.int 2) (.int (-1))) (.app1 .ln (.app1 .abs (.app2 .mul (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .root (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1))))) (.int 2)) (.app2 .add (.int 1) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))))) (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.pow (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2)) (.pow (.int 3) (.int (-1)))) (.int (-1)))) (.var "x")))) (.pow (.app2 .mul (.app2 .root (.int 2) (.int 2)) (.app2 .mul (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.int 2)) (.pow (.app2 .root (.var "a") (.int 2)) (.int (-1))))) (.int (-1))))) (.pow (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .root (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1))))) (.int 2)) (.app2 .add (.int 1) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))))) (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.pow (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2)) (.pow (.int 3) (.int (-1)))) (.int (-1)))) (.var "x")))) (.pow (.app2 .mul (.app2 .root (.int 2) (.int 2)) (.app2 .mul (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.int 2)) (.pow (.app2 .root (.var "a") (.int 2)) (.int (-1))))) (.int (-1)))))) (.int (-1))))))) (.pow (.app2 .mul (.int 2) (.pow (.app2 .root (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1))))) (.int 2)) (.int 3))) (.int (-1)))))) (.app2 .mul (.app1 .arctan (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))))) (.app2 .root (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1))))) (.int 2))) (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.pow (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2)) (.pow (.int 3) (.int (-1)))) (.int (-1)))) (.var "x")))) (.pow (.app2 .mul (.app2 .root (.int 2) (.int 2)) (.app2 .mul (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.int 2)) (.pow (.app2 .root (.var "a") (.int 2)) (.int (-1))))) (.int (-1))))) (.pow (.app2 .mul (.int 6) (.app2 .root (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1))))) (.int 2))) (.int (-1))))) (.app2 .mul (.app1 .arctan (.app2 .mul (.app2 .mul (.app2 .root (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1))))) (.int 2)) (.app2 .add (.app2 .add (.int 1) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1))))) (.app2 .mul (.int (-1)) (.app2 .mul (.int 2) (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.pow (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2)) (.pow (.int 3) (.int (-1)))) (.int (-1)))) (.var "x")))))) (.pow (.app2 .mul (.app2 .root (.int 2) (.int 2)) (.app2 .mul (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.int 2)) (.pow (.app2 .root (.var "a") (.int 2)) (.int (-1))))) (.int (-1))))) (.pow (.app2 .mul (.int 3) (.app2 .root (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1))))) (.int 2))) (.int (-1))))))
+  description := "Antiderivative with real logarithms for (b c - 10 a d)/(6 a d) < 0" }
+
+def rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormNegativeRatioRealLogarithmsCorrected.heads : List HeadSemantics := []
+
+/-- Instance: `a = b = d = 1`, `c = 10 - 6√3`, at `x = 1`. -/
+theorem rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormNegativeRatioRealLogarithmsCorrected_holds_real : rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormNegativeRatioRealLogarithmsCorrected.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormNegativeRatioRealLogarithmsCorrected.heads .real :=
+  cubic_square_root_twenty_positive_negative_ratio_logarithms_hold_real rfl rfl rfl rfl rfl rfl rfl
+
+/-- 1.1.3.4 #81 fails over ℝ at `a = b = d = 1`, `c = 10 - 6√3` and `x = 0`: the integrand is defined there, and the printed square root of
+`(b c - 10 a d)/(6 a d) = -√3` has no value. -/
+theorem rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm_not_holds_real : ¬rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.HoldsForAllExponents .real := by
+  obtain ⟨pr, pn, toInt, lt, p3, -⟩ := root_quadratic_readings_real
+  have h3 : √3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  refine not_antiderivativeHoldsForAllExponents_of_result_not_defined (fun s => if s = "c" then (10 - 6 * √3) else 1) 0 ?_ ?_ fun h => ?_
+  · dsimp only [rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm]
+    simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
+    read_rule
+    simp only [pr, pn, toInt, lt, p3, Real.rpow_neg_one, Real.rpow_ofNat, Real.rpow_natCast, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_two_iff, one_mul, true_or, true_and, and_true]
+    have k (m : ℝ) (hm : m ^ 2 ≠ 108) : m - 6 * √3 ≠ 0 := fun h => hm (by rw [sub_eq_zero.1 h, mul_pow, h3]; norm_num)
+    refine ⟨fun h => k (9) (by norm_num) (by linear_combination (1) * h), by linear_combination 36 * h3, by norm_num, k 10 (by norm_num), by norm_num, by norm_num⟩
+  · dsimp only [rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm]
+    read_rule
+    simp only [pr, pn, toInt, lt, p3, Real.rpow_neg_one, Real.rpow_ofNat, Real.rpow_natCast, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_neg_one_and_true_iff, exists_int_eq_two_iff, exists_int_eq_three_iff,
+      or_iff_of_two_thirds_not_int, one_mul, true_or, true_and, and_true, or_self]
+    have k (m : ℝ) (hm : m ^ 2 ≠ 108) : m - 6 * √3 ≠ 0 := fun h => hm (by rw [sub_eq_zero.1 h, mul_pow, h3]; norm_num)
+    have c1 : ContinuousAt (fun v : ℝ => 1 + v ^ 3) 0 := by fun_prop
+    have c2 : ContinuousAt (fun v : ℝ => 10 - 6 * √3 + v ^ 3) 0 := by fun_prop
+    filter_upwards [c1.eventually (lt_mem_nhds (a := 0) (by norm_num)), c2.eventually_ne (show (10 - 6 * √3 + 0 ^ 3 : ℝ) ≠ 0 from fun h => k 10 (by norm_num) (by linear_combination h))] with v h1 h2
+    exact ⟨(real_root_defined_two _).2 h1.le, mul_ne_zero h2 (Real.sqrt_ne_zero'.2 h1)⟩
+  · dsimp only [rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm] at h
+    read_rule at h
+    replace h := h.1.1.1.1.2.1.2.1.2.2.2
+    simp only [pr, toInt, Real.rpow_neg_one, intValue?_eq_some_iff] at h
+    replace h := h.resolve_left fun ⟨m, e, _⟩ => three_half_ne_int m e
+    have e : (1 * (10 - 6 * √3) + -1 * 10 * 1 * 1) * (6 * 1 * 1)⁻¹ = -√3 := by ring
+    rw [e] at h
+    have p : 0 < √3 := by positivity
+    exact h.elim (fun h => by linarith) fun ⟨_, m, k⟩ => three_half_ne_int m k
+
+/-- 1.1.3.4 #81 fails over ℂ at `a = b = d = 1`, `c = 10 - 6√3` and `x = 0`: the integrand is defined there, and the printed square root of
+`(b c - 10 a d)/(6 a d) = -√3` has no value. -/
+theorem rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm_not_holds_complex : ¬rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.HoldsForAllExponents .complex := by
+  obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
+  have h3 : ((√3 : ℝ) : ℂ) ^ 2 = 3 := by exact_mod_cast Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num)
+  refine not_antiderivativeHoldsForAllExponents_of_result_not_defined (I := FieldInterpretation.complex.withHeadInterpretation .none)
+    (P := PowerExtension.complexWithHeads .none) (fun s => if s = "c" then (10 - 6 * ((√3 : ℝ) : ℂ)) else 1) 0 ?_ ?_ fun h => ?_
+  · dsimp only [rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm]
+    simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
+    read_rule
+    simp only [pr, pn, toInt, lt, sq, sr, Complex.cpow_neg_one, Complex.cpow_ofNat, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_two_iff, one_mul, true_or, true_and, and_true]
+    have k (m : ℂ) (hm : m ^ 2 ≠ 108) : m - 6 * ((√3 : ℝ) : ℂ) ≠ 0 := fun h => hm (by rw [sub_eq_zero.1 h, mul_pow, h3]; norm_num)
+    refine ⟨fun h => k (9) (by norm_num) (by linear_combination (1) * h), by linear_combination 36 * h3, by norm_num, k 10 (by norm_num), by norm_num, by norm_num⟩
+  · dsimp only [rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm]
+    read_rule
+    simp only [pr, pn, toInt, lt, sq, sr, Complex.cpow_neg_one, Complex.cpow_ofNat, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_neg_one_and_true_iff, exists_int_eq_two_iff, exists_int_eq_three_iff,
+      or_iff_of_two_thirds_not_int, complexWithHeads_powDefined_two_thirds_iff, one_mul, true_or, true_and, and_true, or_self]
+    have k (m : ℂ) (hm : m ^ 2 ≠ 108) : m - 6 * ((√3 : ℝ) : ℂ) ≠ 0 := fun h => hm (by rw [sub_eq_zero.1 h, mul_pow, h3]; norm_num)
+    have c1 : ContinuousAt (fun v : ℂ => 1 + v ^ 3) 0 := by fun_prop
+    have c2 : ContinuousAt (fun v : ℂ => 10 - 6 * ((√3 : ℝ) : ℂ) + v ^ 3) 0 := by fun_prop
+    filter_upwards [c1.eventually (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.slitPlane])),
+      c2.eventually_ne (show (10 - 6 * ((√3 : ℝ) : ℂ) + 0 ^ 3 : ℂ) ≠ 0 from fun h => k 10 (by norm_num) (by linear_combination h))] with v h1 h2
+    exact ⟨.inl h1, mul_ne_zero h2 (fun h => Complex.slitPlane_ne_zero h1 ((complex_sqrt_eq_zero _).1 h))⟩
+  · dsimp only [rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm] at h
+    read_rule at h
+    replace h := h.1.1.1.1.2.1.2.1.2.2.2
+    simp only [pr, toInt, Complex.cpow_neg_one, complexWithHeads_powDefined_three_halves_iff, intValue?_eq_some_iff] at h
+    replace h := h.resolve_left fun ⟨m, e, _⟩ => three_half_ne_int m e
+    have e : (1 * (10 - 6 * ((√3 : ℝ) : ℂ)) + -1 * 10 * 1 * 1) * (6 * 1 * 1)⁻¹ = ((-√3 : ℝ) : ℂ) := by push_cast; ring
+    rw [e, Complex.ofReal_mem_slitPlane] at h
+    linarith [Real.sqrt_nonneg 3]
+
+/-- Keep the printed expression, ask for values of the printed cube root and square root, and leave out the cuts of the inverse tangents. -/
+def rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate : CalculusRule := { rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm with
+  id := rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.id ++ "AwayFromBranchCutsNondegenerate"
+  conditions := rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.conditions ++ [.defined (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.int 3) (.int (-1)))),
+    .defined (.app2 .root (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 10)) (.var "a")) (.var "d"))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))) (.int 2))]
+  offCutComplex := [.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.pow (.app2 .mul (.app2 .mul (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 10)) (.var "a")) (.var "d"))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))))) (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.int 2))) (.pow (.app2 .mul (.app2 .mul (.app2 .root (.int 2) (.int 2)) (.app2 .root (.app2 .mul (.int (-1)) (.var "a")) (.int 2))) (.pow (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 10)) (.var "a")) (.var "d"))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))) (.app2 .mul (.int 3) (.pow (.int 2) (.int (-1)))))) (.int (-1)))) (.int 2))),
+    .app2 .add (.int 1) (.app2 .mul (.int (-1)) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .root (.app2 .mul (.int (-1)) (.var "a")) (.int 2)) (.app2 .root (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 10)) (.var "a")) (.var "d"))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))) (.int 2))) (.app2 .add (.int 1) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 10)) (.var "a")) (.var "d"))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))))) (.app2 .add (.int 1) (.app2 .mul (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.int 3) (.int (-1)))) (.var "x")))) (.pow (.app2 .mul (.app2 .root (.int 2) (.int 2)) (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.int 2))) (.int (-1)))) (.int 2))),
+    .app2 .add (.int 1) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .root (.app2 .mul (.int (-1)) (.var "a")) (.int 2)) (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 10)) (.var "a")) (.var "d"))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1))))))) (.app2 .root (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 10)) (.var "a")) (.var "d"))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))) (.int 2))) (.app2 .add (.int 1) (.app2 .mul (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.int 3) (.int (-1)))) (.var "x")))) (.pow (.app2 .mul (.app2 .root (.int 2) (.int 2)) (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.int 2))) (.int (-1)))) (.int 2)),
+    .app2 .add (.int 1) (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .root (.app2 .mul (.int (-1)) (.var "a")) (.int 2)) (.app2 .root (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 10)) (.var "a")) (.var "d"))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))) (.int 2))) (.app2 .add (.app2 .add (.int 1) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 10)) (.var "a")) (.var "d"))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1))))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 2)) (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.int 3) (.int (-1))))) (.var "x")))) (.pow (.app2 .mul (.app2 .root (.int 2) (.int 2)) (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.int 2))) (.int (-1)))) (.int 2))]
+  description := "Antiderivative with the square root of a cubic binomial, off the cuts of its inverse tangents" }
+
+def rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads : List HeadSemantics := []
+
+theorem rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_thin (E : HeadInterpretation ℂ) :
+    BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
+      "x" rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.conditions rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.body rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.offCutComplex := by
+  refine branchCutsAreThin_of_defined_near_and_varying fun env hc t hF e he => ?_
+  simp only [rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate, rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm, List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_assoc, forall_eq_or_imp, forall_eq] at hc hF he
+  read_rule at hc hF
+  obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex E
+  have ln : ∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation E).ln u = Complex.log u := fun _ => rfl
+  have ld : ∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation E).lnDefined u ↔ u ≠ 0 := fun _ => .rfl
+  simp only [pr, pn, Complex.cpow_neg_one, Complex.cpow_ofNat, toInt, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_two_iff,
+    exists_int_eq_three_iff, exists_int_eq_neg_one_and_true_iff, inv_three_int_or_iff, or_iff_of_two_thirds_not_int, complexWithHeads_powDefined_third_iff,
+    complexWithHeads_powDefined_two_thirds_iff, two_mem_slitPlane, three_mem_slitPlane, complexWithHeads_powDefined_three_halves_iff, three_halves_int_or_iff, sq, sr, ac, ad, fa, ln, ld, lt, one_mul, true_or, true_and, and_true, or_self] at hc hF
+  obtain ⟨-, hc, ⟨-, -, hm2⟩, -, d0, -, ⟨a0, hk⟩, n6, hR⟩ := hc
+  simp only [Complex.zero_re] at hm2
+  have hcs : -1 * env "a" ∈ Complex.slitPlane := .inl (by rw [neg_one_mul, Complex.neg_re]; linarith)
+  obtain ⟨hc', hr, r0, hR⟩ := cubic_square_root_twenty_ratio a0 d0 hc hR
+  have hκ : ((env "b" * (env "a")⁻¹) ^ (3⁻¹ : ℂ)) ^ 3 * env "a" = env "b" := cube_root_quotient_cubed_mul hk
+  have κ0 : (env "b" * (env "a")⁻¹) ^ (3⁻¹ : ℂ) ≠ 0 := Complex.cpow_ne_zero_iff.mpr (.inl (Complex.slitPlane_ne_zero hk))
+  have hs : ComplexFunctions.sqrt (-1 * env "a") ^ 2 = -1 * env "a" := by rw [complex_sqrt_sq]
+  have q0 : ComplexFunctions.sqrt 2 ≠ 0 := fun h => two_ne_zero ((complex_sqrt_eq_zero _).1 h)
+  have p0 : ComplexFunctions.sqrt ((env "b" * env "c" + -1 * 10 * env "a" * env "d") * (6 * env "a" * env "d")⁻¹) ≠ 0 := fun h => r0 ((complex_sqrt_eq_zero _).1 h)
+  have s0 : ComplexFunctions.sqrt (-1 * env "a") ≠ 0 := fun h => Complex.slitPlane_ne_zero hcs ((complex_sqrt_eq_zero _).1 h)
+  obtain ⟨V1, V2, V3, V4⟩ := cubic_square_root_twenty_varies (ε := -1) (t := t) (by norm_num) (complex_sqrt_sq _) hr (complex_sqrt_sq 2) hs hκ a0 κ0
+    (hF.mono fun v hv => hv.1.resolve_right fun h => hv.2 (by simp [h, (complex_sqrt_eq_zero _).2]))
+  rcases he with rfl | rfl | rfl | rfl
+  on_goal 1 => refine ⟨?_, by simpa [evalWithPowers, pr, sq, Complex.cpow_neg_one, complex_cpow_three_halves, mul_assoc] using V1⟩
+  on_goal 2 => refine ⟨?_, by simpa [evalWithPowers, pr, sq, Complex.cpow_neg_one, complex_cpow_three_halves, mul_assoc] using V2⟩
+  on_goal 3 => refine ⟨?_, by simpa [evalWithPowers, pr, sq, Complex.cpow_neg_one, complex_cpow_three_halves, mul_assoc] using V3⟩
+  on_goal 4 => refine ⟨?_, by simpa [evalWithPowers, pr, sq, Complex.cpow_neg_one, complex_cpow_three_halves, mul_assoc] using V4⟩
+  all_goals
+    filter_upwards [nhdsWithin_le_nhds hF] with v hu
+    have w0 := right_ne_zero_of_mul hu.2
+    read_rule
+    simp only [pr, pn, Complex.cpow_neg_one, Complex.cpow_ofNat, toInt, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_two_iff,
+    exists_int_eq_three_iff, exists_int_eq_neg_one_and_true_iff, inv_three_int_or_iff, or_iff_of_two_thirds_not_int, complexWithHeads_powDefined_third_iff,
+    complexWithHeads_powDefined_two_thirds_iff, two_mem_slitPlane, three_mem_slitPlane, complexWithHeads_powDefined_three_halves_iff, three_halves_int_or_iff, sq, sr, ac, ad, fa, ln, ld, lt, one_mul, true_or, true_and, and_true, or_self]
+    simp only [complex_cpow_three_halves, pow_eq_zero_iff (three_ne_zero), hcs, a0, n6, hk, hR, p0, q0, s0, w0, hu.1, mul_eq_zero, not_false_eq_true, true_or, true_and, or_self]
+
+/-- Instance: `a = b = -1`, `d = 1`, `c = 10 + 6√3`, at `x = 1 + i`. -/
+theorem rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_complex : rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
+  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate]) (by simp [AllHeadsHaveMeaning, rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads])
+    rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_thin fun E env hc t hF hC => ?_
+  simp only [rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate, rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm, List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_assoc, forall_eq_or_imp, forall_eq] at hc hF hC ⊢
+  read_rule at hc hF hC ⊢
+  obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex E
+  have ln : ∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation E).ln u = Complex.log u := fun _ => rfl
+  have ld : ∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation E).lnDefined u ↔ u ≠ 0 := fun _ => .rfl
+  simp only [pr, pn, Complex.cpow_neg_one, Complex.cpow_ofNat, toInt, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_two_iff,
+    exists_int_eq_three_iff, exists_int_eq_neg_one_and_true_iff, inv_three_int_or_iff, or_iff_of_two_thirds_not_int, complexWithHeads_powDefined_third_iff,
+    complexWithHeads_powDefined_two_thirds_iff, two_mem_slitPlane, three_mem_slitPlane, complexWithHeads_powDefined_three_halves_iff, three_halves_int_or_iff, sq, sr, ac, ad, fa, ln, ld, lt, one_mul, true_or, true_and, and_true, or_self] at hc hF hC ⊢
+  obtain ⟨-, hc, ⟨-, -, hm2⟩, -, d0, -, ⟨a0, hk⟩, n6, hR⟩ := hc
+  simp only [Complex.zero_re] at hm2
+  have hcs : -1 * env "a" ∈ Complex.slitPlane := .inl (by rw [neg_one_mul, Complex.neg_re]; linarith)
+  obtain ⟨hc', hr, r0, hR⟩ := cubic_square_root_twenty_ratio a0 d0 hc hR
+  have hκ : ((env "b" * (env "a")⁻¹) ^ (3⁻¹ : ℂ)) ^ 3 * env "a" = env "b" := cube_root_quotient_cubed_mul hk
+  have κ0 : (env "b" * (env "a")⁻¹) ^ (3⁻¹ : ℂ) ≠ 0 := Complex.cpow_ne_zero_iff.mpr (.inl (Complex.slitPlane_ne_zero hk))
+  have hs : ComplexFunctions.sqrt (-1 * env "a") ^ 2 = -1 * env "a" := by rw [complex_sqrt_sq]
+  have q0 : ComplexFunctions.sqrt 2 ≠ 0 := fun h => two_ne_zero ((complex_sqrt_eq_zero _).1 h)
+  have p0 : ComplexFunctions.sqrt ((env "b" * env "c" + -1 * 10 * env "a" * env "d") * (6 * env "a" * env "d")⁻¹) ≠ 0 := fun h => r0 ((complex_sqrt_eq_zero _).1 h)
+  have s0 : ComplexFunctions.sqrt (-1 * env "a") ≠ 0 := fun h => Complex.slitPlane_ne_zero hcs ((complex_sqrt_eq_zero _).1 h)
+  refine ⟨hC.mono fun v ⟨⟨h, h1⟩, ⟨h', h2⟩, ⟨_, h3⟩, _, h4⟩ => ?_, ?_⟩
+  · have w0 := right_ne_zero_of_mul h'.2.2
+    simp only [complex_cpow_three_halves] at h1
+    simp only [complex_cpow_three_halves, pow_eq_zero_iff (three_ne_zero), hcs, a0, d0, n6, hk, hR, p0, q0, s0, OfNat.ofNat_ne_zero, w0, h.1.2, h1, h2, h3, h4, fd _ h1, fd _ h2, mul_eq_zero,
+      not_false_eq_true, true_or, true_and, and_true, or_self]
+  · obtain ⟨⟨-, h1⟩, ⟨-, h2⟩, ⟨-, h3⟩, -, h4⟩ := hC.self_of_nhds
+    have hu := hF.self_of_nhds
+    simp only [complex_cpow_three_halves] at h1 ⊢
+    have D := hasDerivAt_principal_cubic_square_root_twenty (ε := -1) (c := env "c") hasDerivAt_complex_arctanh_one_add_neg_one_mul_sq (by simpa using hasDerivAt_complex_arctan_one_add_one_mul_sq) (by norm_num) (complex_sqrt_sq _) hr
+      (complex_sqrt_sq 2) hs hκ a0 d0 hc' (hu.1.resolve_right fun h => hu.2 (by simp [h, (complex_sqrt_eq_zero _).2]))
+      (by simpa using h1) (by simpa using h2) (by simpa using h3) (by simpa using h4)
+    refine D.congr_of_eventuallyEq (.of_forall fun v => ?_)
+    ring_nf
+
+/-- The antiderivative with real logarithms where `(b c - 10 a d)/(6 a d)`, a square root of 3, is positive. -/
+def rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormPositiveRatioRealLogarithmsCorrected : CalculusRule := { rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm with
+  id := rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.id ++ "PositiveRatioRealLogarithmsCorrected"
+  conditions := rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.conditions ++ [.gt (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))) (.int 0)]
+  result := (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.pow (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2)) (.pow (.int 3) (.int (-1)))) (.int (-1))))) (.app2 .add (.int 2) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1))))))) (.pow (.app2 .mul (.app2 .mul (.app2 .root (.int 2) (.int 2)) (.app2 .root (.app2 .mul (.int (-1)) (.var "a")) (.int 2))) (.var "d")) (.int (-1)))) (.app2 .add (.app2 .add (.app2 .add (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .mul (.pow (.int 2) (.int (-1))) (.app1 .ln (.app1 .abs (.app2 .mul (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))))) (.app2 .mul (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.int 2)) (.pow (.app2 .root (.app2 .mul (.int (-1)) (.var "a")) (.int 2)) (.int (-1))))) (.pow (.app2 .mul (.app2 .root (.int 2) (.int 2)) (.pow (.app2 .root (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))) (.int 2)) (.int 3))) (.int (-1))))) (.pow (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))))) (.app2 .mul (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.int 2)) (.pow (.app2 .root (.app2 .mul (.int (-1)) (.var "a")) (.int 2)) (.int (-1))))) (.pow (.app2 .mul (.app2 .root (.int 2) (.int 2)) (.pow (.app2 .root (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))) (.int 2)) (.int 3))) (.int (-1)))))) (.int (-1)))))))) (.pow (.app2 .mul (.int 3) (.pow (.app2 .root (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))) (.int 2)) (.int 3))) (.int (-1)))) (.app2 .mul (.app2 .mul (.pow (.int 2) (.int (-1))) (.app1 .ln (.app1 .abs (.app2 .mul (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .root (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))) (.int 2)) (.app2 .add (.int 1) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))))) (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.pow (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2)) (.pow (.int 3) (.int (-1)))) (.int (-1)))) (.var "x")))) (.pow (.app2 .mul (.app2 .root (.int 2) (.int 2)) (.app2 .mul (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.int 2)) (.pow (.app2 .root (.app2 .mul (.int (-1)) (.var "a")) (.int 2)) (.int (-1))))) (.int (-1))))) (.pow (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .root (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))) (.int 2)) (.app2 .add (.int 1) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))))) (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.pow (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2)) (.pow (.int 3) (.int (-1)))) (.int (-1)))) (.var "x")))) (.pow (.app2 .mul (.app2 .root (.int 2) (.int 2)) (.app2 .mul (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.int 2)) (.pow (.app2 .root (.app2 .mul (.int (-1)) (.var "a")) (.int 2)) (.int (-1))))) (.int (-1)))))) (.int (-1))))))) (.pow (.app2 .mul (.int 2) (.pow (.app2 .root (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))) (.int 2)) (.int 3))) (.int (-1))))) (.app2 .mul (.app1 .arctan (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))))) (.app2 .root (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))) (.int 2))) (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.pow (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2)) (.pow (.int 3) (.int (-1)))) (.int (-1)))) (.var "x")))) (.pow (.app2 .mul (.app2 .root (.int 2) (.int 2)) (.app2 .mul (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.int 2)) (.pow (.app2 .root (.app2 .mul (.int (-1)) (.var "a")) (.int 2)) (.int (-1))))) (.int (-1))))) (.pow (.app2 .mul (.int 6) (.app2 .root (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))) (.int 2))) (.int (-1))))) (.app2 .mul (.app1 .arctan (.app2 .mul (.app2 .mul (.app2 .root (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))) (.int 2)) (.app2 .add (.app2 .add (.int 1) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1))))) (.app2 .mul (.int (-1)) (.app2 .mul (.int 2) (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.pow (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2)) (.pow (.int 3) (.int (-1)))) (.int (-1)))) (.var "x")))))) (.pow (.app2 .mul (.app2 .root (.int 2) (.int 2)) (.app2 .mul (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.int 2)) (.pow (.app2 .root (.app2 .mul (.int (-1)) (.var "a")) (.int 2)) (.int (-1))))) (.int (-1))))) (.pow (.app2 .mul (.int 3) (.app2 .root (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))) (.int 2))) (.int (-1))))))
+  description := "Antiderivative with real logarithms for (b c - 10 a d)/(6 a d) > 0" }
+
+def rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormPositiveRatioRealLogarithmsCorrected.heads : List HeadSemantics := []
+
+/-- Instance: `a = b = -1`, `d = 1`, `c = 10 + 6√3`, at `x = -2`. -/
+theorem rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormPositiveRatioRealLogarithmsCorrected_holds_real : rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormPositiveRatioRealLogarithmsCorrected.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormPositiveRatioRealLogarithmsCorrected.heads .real :=
+  cubic_square_root_twenty_negative_positive_ratio_logarithms_hold_real rfl rfl rfl rfl rfl rfl rfl
+
+/-- The antiderivative with real logarithms where `(b c - 10 a d)/(6 a d)`, a square root of 3, is negative. -/
+def rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormNegativeRatioRealLogarithmsCorrected : CalculusRule := { rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm with
+  id := rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.id ++ "NegativeRatioRealLogarithmsCorrected"
+  conditions := rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.conditions ++ [.gt (.int 0) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1))))]
+  result := (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.pow (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2)) (.pow (.int 3) (.int (-1)))) (.int (-1))))) (.app2 .add (.int 2) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1))))))) (.pow (.app2 .mul (.app2 .mul (.app2 .root (.int 2) (.int 2)) (.app2 .root (.app2 .mul (.int (-1)) (.var "a")) (.int 2))) (.var "d")) (.int (-1)))) (.app2 .add (.app2 .add (.app2 .mul (.app1 .arctan (.app2 .mul (.app2 .mul (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))))) (.app2 .mul (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.int 2)) (.pow (.app2 .root (.app2 .mul (.int (-1)) (.var "a")) (.int 2)) (.int (-1))))) (.pow (.app2 .mul (.app2 .root (.int 2) (.int 2)) (.pow (.app2 .root (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1))))) (.int 2)) (.int 3))) (.int (-1))))) (.pow (.app2 .mul (.int 3) (.pow (.app2 .root (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1))))) (.int 2)) (.int 3))) (.int (-1)))) (.app2 .mul (.int (-1)) (.app2 .mul (.app1 .arctan (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .root (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1))))) (.int 2)) (.app2 .add (.int 1) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))))) (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.pow (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2)) (.pow (.int 3) (.int (-1)))) (.int (-1)))) (.var "x")))) (.pow (.app2 .mul (.app2 .root (.int 2) (.int 2)) (.app2 .mul (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.int 2)) (.pow (.app2 .root (.app2 .mul (.int (-1)) (.var "a")) (.int 2)) (.int (-1))))) (.int (-1))))) (.pow (.app2 .mul (.int 2) (.pow (.app2 .root (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1))))) (.int 2)) (.int 3))) (.int (-1)))))) (.app2 .mul (.app2 .add (.app2 .add (.app2 .add (.app1 .ln (.app1 .abs (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.pow (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2)) (.pow (.int 3) (.int (-1)))) (.int (-1)))) (.var "x"))))) (.app2 .mul (.int 4) (.app1 .ln (.app2 .add (.app2 .mul (.app2 .root (.int 2) (.int 2)) (.app2 .mul (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.int 2)) (.pow (.app2 .root (.app2 .mul (.int (-1)) (.var "a")) (.int 2)) (.int (-1))))) (.app2 .mul (.app2 .root (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1))))) (.int 2)) (.app2 .add (.app2 .add (.int 1) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1))))) (.app2 .mul (.int (-1)) (.app2 .mul (.int 2) (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.pow (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2)) (.pow (.int 3) (.int (-1)))) (.int (-1)))) (.var "x")))))))))) (.app2 .mul (.int (-1)) (.app2 .mul (.int 2) (.app1 .ln (.app2 .add (.app2 .mul (.app2 .root (.int 2) (.int 2)) (.app2 .mul (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.int 2)) (.pow (.app2 .root (.app2 .mul (.int (-1)) (.var "a")) (.int 2)) (.int (-1))))) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.app2 .add (.int 1) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1)))))) (.app2 .root (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1))))) (.int 2))) (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.pow (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2)) (.pow (.int 3) (.int (-1)))) (.int (-1)))) (.var "x")))))))))) (.app2 .mul (.int (-1)) (.app2 .mul (.int 2) (.app1 .ln (.app2 .add (.app2 .add (.pow (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.pow (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2)) (.pow (.int 3) (.int (-1)))) (.int (-1)))) (.var "x")) (.int 2)) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.int 1) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1))))) (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.pow (.pow (.pow (.app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))) (.int 2)) (.pow (.int 3) (.int (-1)))) (.int (-1)))) (.var "x"))))) (.app2 .add (.int 4) (.app2 .mul (.int 2) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1))))))))))) (.pow (.app2 .mul (.int 12) (.app2 .root (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.int (-1)) (.app2 .mul (.app2 .mul (.int 10) (.var "a")) (.var "d")))) (.pow (.app2 .mul (.app2 .mul (.int 6) (.var "a")) (.var "d")) (.int (-1))))) (.int 2))) (.int (-1))))))
+  description := "Antiderivative with real logarithms for (b c - 10 a d)/(6 a d) < 0" }
+
+def rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormNegativeRatioRealLogarithmsCorrected.heads : List HeadSemantics := []
+
+/-- Instance: `a = b = -1`, `d = 1`, `c = 10 - 6√3`, at `x = -2`. -/
+theorem rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormNegativeRatioRealLogarithmsCorrected_holds_real : rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormNegativeRatioRealLogarithmsCorrected.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormNegativeRatioRealLogarithmsCorrected.heads .real :=
+  cubic_square_root_twenty_negative_negative_ratio_logarithms_hold_real rfl rfl rfl rfl rfl rfl rfl
+
+/-- 1.1.3.4 #82 fails over ℝ at `a = b = -1`, `d = 1`, `c = 10 - 6√3` and `x = -2`: the integrand is defined there, and the printed square root
+of `(b c - 10 a d)/(6 a d) = -√3` has no value. -/
+theorem rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm_not_holds_real : ¬rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.HoldsForAllExponents .real := by
+  obtain ⟨pr, pn, toInt, lt, p3, -⟩ := root_quadratic_readings_real
+  have h3 : √3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  refine not_antiderivativeHoldsForAllExponents_of_result_not_defined (fun s => if s = "a" then (-1) else if s = "b" then -1 else if s = "c" then 10 - 6 * √3 else 1) (-2) ?_ ?_ fun h => ?_
+  · dsimp only [rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm]
+    simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
+    read_rule
+    simp only [pr, pn, toInt, lt, p3, Real.rpow_neg_one, Real.rpow_ofNat, Real.rpow_natCast, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_two_iff, one_mul, true_or, true_and, and_true]
+    have k (m : ℝ) (hm : m ^ 2 ≠ 108) : m - 6 * √3 ≠ 0 := fun h => hm (by rw [sub_eq_zero.1 h, mul_pow, h3]; norm_num)
+    refine ⟨fun h => k (9) (by norm_num) (by linear_combination (-1) * h), by linear_combination 36 * h3, by norm_num, k 10 (by norm_num), by norm_num, by norm_num⟩
+  · dsimp only [rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm]
+    read_rule
+    simp only [pr, pn, toInt, lt, p3, Real.rpow_neg_one, Real.rpow_ofNat, Real.rpow_natCast, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_neg_one_and_true_iff, exists_int_eq_two_iff, exists_int_eq_three_iff,
+      or_iff_of_two_thirds_not_int, one_mul, true_or, true_and, and_true, or_self]
+    have k (m : ℝ) (hm : m ^ 2 ≠ 108) : m - 6 * √3 ≠ 0 := fun h => hm (by rw [sub_eq_zero.1 h, mul_pow, h3]; norm_num)
+    have c1 : ContinuousAt (fun v : ℝ => -1 + -1 * v ^ 3) (-2) := by fun_prop
+    have c2 : ContinuousAt (fun v : ℝ => 10 - 6 * √3 + v ^ 3) (-2) := by fun_prop
+    filter_upwards [c1.eventually (lt_mem_nhds (a := 0) (by norm_num)), c2.eventually_ne (show (10 - 6 * √3 + (-2) ^ 3 : ℝ) ≠ 0 from fun h => k 2 (by norm_num) (by linear_combination h))] with v h1 h2
+    exact ⟨(real_root_defined_two _).2 h1.le, mul_ne_zero h2 (Real.sqrt_ne_zero'.2 h1)⟩
+  · dsimp only [rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm] at h
+    read_rule at h
+    replace h := h.1.1.1.1.2.1.2.1.2.2.2
+    simp only [pr, toInt, Real.rpow_neg_one, intValue?_eq_some_iff] at h
+    replace h := h.resolve_left fun ⟨m, e, _⟩ => three_half_ne_int m e
+    have e : (-1 * (10 - 6 * √3) + -1 * 10 * -1 * 1) * (6 * -1 * 1)⁻¹ = -√3 := by ring
+    rw [e] at h
+    have p : 0 < √3 := by positivity
+    exact h.elim (fun h => by linarith) fun ⟨_, m, k⟩ => three_half_ne_int m k
+
+/-- 1.1.3.4 #82 fails over ℂ at `a = b = -1`, `d = 1`, `c = 10 - 6√3` and `x = -2`: the integrand is defined there, and the printed square root
+of `(b c - 10 a d)/(6 a d) = -√3` has no value. -/
+theorem rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm_not_holds_complex : ¬rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.HoldsForAllExponents .complex := by
+  obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
+  have h3 : ((√3 : ℝ) : ℂ) ^ 2 = 3 := by exact_mod_cast Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num)
+  refine not_antiderivativeHoldsForAllExponents_of_result_not_defined (I := FieldInterpretation.complex.withHeadInterpretation .none)
+    (P := PowerExtension.complexWithHeads .none) (fun s => if s = "a" then (-1) else if s = "b" then -1 else if s = "c" then 10 - 6 * ((√3 : ℝ) : ℂ) else 1) (-2) ?_ ?_ fun h => ?_
+  · dsimp only [rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm]
+    simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
+    read_rule
+    simp only [pr, pn, toInt, lt, sq, sr, Complex.cpow_neg_one, Complex.cpow_ofNat, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_two_iff, one_mul, true_or, true_and, and_true]
+    have k (m : ℂ) (hm : m ^ 2 ≠ 108) : m - 6 * ((√3 : ℝ) : ℂ) ≠ 0 := fun h => hm (by rw [sub_eq_zero.1 h, mul_pow, h3]; norm_num)
+    refine ⟨fun h => k (9) (by norm_num) (by linear_combination (-1) * h), by linear_combination 36 * h3, by norm_num, k 10 (by norm_num), by norm_num, by norm_num⟩
+  · dsimp only [rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm]
+    read_rule
+    simp only [pr, pn, toInt, lt, sq, sr, Complex.cpow_neg_one, Complex.cpow_ofNat, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_neg_one_and_true_iff, exists_int_eq_two_iff, exists_int_eq_three_iff,
+      or_iff_of_two_thirds_not_int, complexWithHeads_powDefined_two_thirds_iff, one_mul, true_or, true_and, and_true, or_self]
+    have k (m : ℂ) (hm : m ^ 2 ≠ 108) : m - 6 * ((√3 : ℝ) : ℂ) ≠ 0 := fun h => hm (by rw [sub_eq_zero.1 h, mul_pow, h3]; norm_num)
+    have c1 : ContinuousAt (fun v : ℂ => -1 + -1 * v ^ 3) (-2) := by fun_prop
+    have c2 : ContinuousAt (fun v : ℂ => 10 - 6 * ((√3 : ℝ) : ℂ) + v ^ 3) (-2) := by fun_prop
+    filter_upwards [c1.eventually (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.slitPlane])),
+      c2.eventually_ne (show (10 - 6 * ((√3 : ℝ) : ℂ) + (-2) ^ 3 : ℂ) ≠ 0 from fun h => k 2 (by norm_num) (by linear_combination h))] with v h1 h2
+    exact ⟨.inl h1, mul_ne_zero h2 (fun h => Complex.slitPlane_ne_zero h1 ((complex_sqrt_eq_zero _).1 h))⟩
+  · dsimp only [rubi01_01_03_04Rule050XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm] at h
+    read_rule at h
+    replace h := h.1.1.1.1.2.1.2.1.2.2.2
+    simp only [pr, toInt, Complex.cpow_neg_one, complexWithHeads_powDefined_three_halves_iff, intValue?_eq_some_iff] at h
+    replace h := h.resolve_left fun ⟨m, e, _⟩ => three_half_ne_int m e
+    have e : (-1 * (10 - 6 * ((√3 : ℝ) : ℂ)) + -1 * 10 * -1 * 1) * (6 * -1 * 1)⁻¹ = ((-√3 : ℝ) : ℂ) := by push_cast; ring
+    rw [e, Complex.ofReal_mem_slitPlane] at h
+    linarith [Real.sqrt_nonneg 3]
+
+/-- Keep the printed expression, ask for a value of the printed cube root, and leave out the cuts of the logarithms and the inverse tangent. -/
+def rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormAwayFromBranchCutsNondegenerate : CalculusRule := { rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedForm with
+  id := rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedForm.id ++ "AwayFromBranchCutsNondegenerate"
+  conditions := rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedForm.conditions ++ [.defined (.pow (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.pow (.var "c") (.int (-1)))) (.pow (.int 3) (.int (-1))))]
+  offCutComplex := [.app2 .add (.int 1) (.pow (.app2 .mul (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.pow (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.pow (.var "c") (.int (-1)))) (.pow (.int 3) (.int (-1))))) (.var "x")) (.pow (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1))))) (.int (-1))))) (.pow (.app2 .root (.int 3) (.int 2)) (.int (-1)))) (.int 2)),
+    (.app2 .add (.var "c") (.app2 .mul (.var "d") (.pow (.var "x") (.int 3)))),
+    (.app2 .add (.app2 .mul (.pow (.app2 .mul (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.pow (.var "c") (.int (-1)))) (.pow (.int 3) (.int (-1)))) (.var "x")) (.app2 .mul (.int (-1)) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.int 3)))) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1)))))))]
+  description := "Antiderivative with the two-thirds power of a cubic binomial, off the cuts of its logarithms and inverse tangent" }
+
+def rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads : List HeadSemantics := []
+
+theorem rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_thin (E : HeadInterpretation ℂ) :
+    BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
+      "x" rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.conditions rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.body rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.offCutComplex := by
+  refine branchCutsAreThin_of_defined_near_and_varying fun env hc t hF e he => ?_
+  simp only [rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormAwayFromBranchCutsNondegenerate, rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedForm, List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_assoc, forall_eq_or_imp, forall_eq] at hc hF he
+  read_rule at hc hF
+  obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex E
+  have ln : ∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation E).ln u = Complex.log u := fun _ => rfl
+  have ld : ∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation E).lnDefined u ↔ u ≠ 0 := fun _ => .rfl
+  simp only [pr, pn, Complex.cpow_neg_one, Complex.cpow_ofNat, toInt, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_two_iff,
+    exists_int_eq_three_iff, exists_int_eq_neg_one_and_true_iff, inv_three_int_or_iff, or_iff_of_two_thirds_not_int, complexWithHeads_powDefined_third_iff,
+    complexWithHeads_powDefined_two_thirds_iff, two_mem_slitPlane, three_mem_slitPlane, complexWithHeads_powDefined_three_halves_iff, three_halves_int_or_iff, sq, sr, ac, ad, fa, ln, ld, lt, one_mul, true_or, true_and, and_true, or_self] at hc hF
+  obtain ⟨-, a0, -, c0, d0, -, hk⟩ := hc
+  have hq : (((env "b" * env "c" + -1 * env "a" * env "d") * (env "c")⁻¹) ^ (3⁻¹ : ℂ)) ^ 3 * env "c" = env "b" * env "c" - env "a" * env "d" := by rw [cube_root_quotient_cubed_mul hk]; ring
+  have q0 : ((env "b" * env "c" + -1 * env "a" * env "d") * (env "c")⁻¹) ^ (3⁻¹ : ℂ) ≠ 0 := Complex.cpow_ne_zero_iff.mpr (.inl (Complex.slitPlane_ne_zero hk))
+  have r0 := complex_sqrt_three_ne_zero
+  obtain ⟨V1, V2, V3⟩ := cubic_binomial_two_thirds_varies (c := env "c") (t := t) complex_sqrt_three_sq q0 a0 d0 (hF.mono fun v hv => hv.1)
+  rcases he with rfl | rfl | rfl
+  · refine ⟨?_, by simpa [evalWithPowers, pr, sq, Complex.cpow_neg_one, mul_assoc] using V1⟩
+    filter_upwards [nhdsWithin_le_nhds hF] with v hu
+    have w0 := (complex_cube_root_of_cubic_binomial hu.1).2.1
+    read_rule
+    simp only [pr, pn, Complex.cpow_neg_one, Complex.cpow_ofNat, toInt, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_two_iff,
+    exists_int_eq_three_iff, exists_int_eq_neg_one_and_true_iff, inv_three_int_or_iff, or_iff_of_two_thirds_not_int, complexWithHeads_powDefined_third_iff,
+    complexWithHeads_powDefined_two_thirds_iff, two_mem_slitPlane, three_mem_slitPlane, complexWithHeads_powDefined_three_halves_iff, three_halves_int_or_iff, sq, sr, ac, ad, fa, ln, ld, lt, one_mul, true_or, true_and, and_true, or_self]
+    simp only [c0, hk, r0, w0, hu.1, not_false_eq_true, true_or, true_and, or_self]
+  · refine ⟨?_, by simpa [evalWithPowers, pr, sq, Complex.cpow_neg_one, mul_assoc] using V2⟩
+    filter_upwards [nhdsWithin_le_nhds hF] with v hu
+    read_rule
+    simp only [pr, pn, Complex.cpow_neg_one, Complex.cpow_ofNat, toInt, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_two_iff,
+    exists_int_eq_three_iff, exists_int_eq_neg_one_and_true_iff, inv_three_int_or_iff, or_iff_of_two_thirds_not_int, complexWithHeads_powDefined_third_iff,
+    complexWithHeads_powDefined_two_thirds_iff, two_mem_slitPlane, three_mem_slitPlane, complexWithHeads_powDefined_three_halves_iff, three_halves_int_or_iff, sq, sr, ac, ad, fa, ln, ld, lt, one_mul, true_or, true_and, and_true, or_self]
+  · refine ⟨?_, by simpa [evalWithPowers, pr, sq, Complex.cpow_neg_one, mul_assoc] using V3⟩
+    filter_upwards [nhdsWithin_le_nhds hF] with v hu
+    have w0 := (complex_cube_root_of_cubic_binomial hu.1).2.1
+    read_rule
+    simp only [pr, pn, Complex.cpow_neg_one, Complex.cpow_ofNat, toInt, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_two_iff,
+    exists_int_eq_three_iff, exists_int_eq_neg_one_and_true_iff, inv_three_int_or_iff, or_iff_of_two_thirds_not_int, complexWithHeads_powDefined_third_iff,
+    complexWithHeads_powDefined_two_thirds_iff, two_mem_slitPlane, three_mem_slitPlane, complexWithHeads_powDefined_three_halves_iff, three_halves_int_or_iff, sq, sr, ac, ad, fa, ln, ld, lt, one_mul, true_or, true_and, and_true, or_self]
+    simp only [c0, hk, r0, w0, hu.1, not_false_eq_true, true_or, true_and, or_self]
+
+/-- Instance: `a = c = d = 1`, `b = 2`, at `x = 1 + i`. -/
+theorem rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_holds_complex : rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads .complex := by
+  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_of_defined_listed rfl rfl (by simp [rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormAwayFromBranchCutsNondegenerate]) (by simp [AllHeadsHaveMeaning, rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormAwayFromBranchCutsNondegenerate.heads])
+    rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormAwayFromBranchCutsNondegenerate_thin fun E env hc t hF hC => ?_
+  simp only [rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedFormAwayFromBranchCutsNondegenerate, rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedForm, List.mem_append, List.mem_cons, List.not_mem_nil, or_false, or_assoc, forall_eq_or_imp, forall_eq] at hc hF hC ⊢
+  read_rule at hc hF hC ⊢
+  obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex E
+  have ln : ∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation E).ln u = Complex.log u := fun _ => rfl
+  have ld : ∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation E).lnDefined u ↔ u ≠ 0 := fun _ => .rfl
+  simp only [pr, pn, Complex.cpow_neg_one, Complex.cpow_ofNat, toInt, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_two_iff,
+    exists_int_eq_three_iff, exists_int_eq_neg_one_and_true_iff, inv_three_int_or_iff, or_iff_of_two_thirds_not_int, complexWithHeads_powDefined_third_iff,
+    complexWithHeads_powDefined_two_thirds_iff, two_mem_slitPlane, three_mem_slitPlane, complexWithHeads_powDefined_three_halves_iff, three_halves_int_or_iff, sq, sr, ac, ad, fa, ln, ld, lt, one_mul, true_or, true_and, and_true, or_self] at hc hF hC ⊢
+  obtain ⟨-, a0, -, c0, d0, -, hk⟩ := hc
+  have hq : (((env "b" * env "c" + -1 * env "a" * env "d") * (env "c")⁻¹) ^ (3⁻¹ : ℂ)) ^ 3 * env "c" = env "b" * env "c" - env "a" * env "d" := by rw [cube_root_quotient_cubed_mul hk]; ring
+  have q0 : ((env "b" * env "c" + -1 * env "a" * env "d") * (env "c")⁻¹) ^ (3⁻¹ : ℂ) ≠ 0 := Complex.cpow_ne_zero_iff.mpr (.inl (Complex.slitPlane_ne_zero hk))
+  have r0 := complex_sqrt_three_ne_zero
+  refine ⟨hC.mono fun v ⟨⟨h, h1⟩, h2, _, h3⟩ => ?_, ?_⟩
+  · simp only [pow_eq_zero_iff two_ne_zero, c0, hk, r0, q0, OfNat.ofNat_ne_zero, h.1.2.1, h.1.2.2, h1, Complex.slitPlane_ne_zero h2, Complex.slitPlane_ne_zero h3, ne_eq, mul_eq_zero,
+      not_false_eq_true, true_and, and_true, or_self]
+  · obtain ⟨⟨h, h1⟩, h2, -, h3⟩ := hC.self_of_nhds
+    simp only [cpow_two_thirds]
+    exact hasDerivAt_complex_cubic_binomial_two_thirds h.1.2.1 complex_sqrt_three_sq hq q0 a0 c0 h1 h2 h3
+
+/-- 1.1.3.4 #84 fails over ℂ at `a = 2`, `b = c = d = 1` and `x = 0`: the integrand is defined there, and the printed `((b c - a d)/c)^(1/3)` is
+`(-1)^(1/3)`, on the branch cut. -/
+theorem rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedForm_not_holds_complex : ¬rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedForm.HoldsForAllExponents .complex := by
+  obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
+  have h3 : ((√3 : ℝ) : ℂ) ^ 2 = 3 := by exact_mod_cast Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num)
+  refine not_antiderivativeHoldsForAllExponents_of_result_not_defined (I := FieldInterpretation.complex.withHeadInterpretation .none)
+    (P := PowerExtension.complexWithHeads .none) (fun s => if s = "a" then 2 else 1) 0 ?_ ?_ fun h => ?_
+  · dsimp only [rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedForm]
+    simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
+    read_rule
+    simp only [pr, pn, toInt, lt, sq, sr, Complex.cpow_neg_one, Complex.cpow_ofNat, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_two_iff, one_mul, true_or, true_and, and_true]
+    norm_num
+  · dsimp only [rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedForm]
+    read_rule
+    simp only [pr, pn, toInt, lt, sq, sr, Complex.cpow_neg_one, Complex.cpow_ofNat, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_neg_one_and_true_iff, exists_int_eq_two_iff, exists_int_eq_three_iff,
+      or_iff_of_two_thirds_not_int, complexWithHeads_powDefined_two_thirds_iff, one_mul, true_or, true_and, and_true, or_self]
+    have c1 : ContinuousAt (fun v : ℂ => 2 + v ^ 3) 0 := by fun_prop
+    have c2 : ContinuousAt (fun v : ℂ => 1 + v ^ 3) 0 := by fun_prop
+    filter_upwards [c1.eventually (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.slitPlane])),
+      c2.eventually_ne (show (1 + 0 ^ 3 : ℂ) ≠ 0 from by norm_num)] with v h1 h2
+    exact ⟨h1, mul_ne_zero (Complex.cpow_ne_zero_iff.mpr (.inl (Complex.slitPlane_ne_zero h1))) h2⟩
+  · dsimp only [rubi01_01_03_04Rule052XOverProductOfCubicBinomialToTwoThirdsAndCubicBinomialClosedForm] at h
+    read_rule at h
+    replace h := h.1.1.1.1.1.1.2.2
+    simp only [pr, toInt, Complex.cpow_neg_one, complexWithHeads_powDefined_third_iff, intValue?_eq_some_iff, inv_three_int_or_iff] at h
+    norm_num [Complex.slitPlane] at h
 
 end OSR.Rubi
