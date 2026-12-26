@@ -241,4 +241,46 @@ theorem rubi01_02_01_02Version4_16Rule100LinearPowerTimesQuadraticBinomialPowerC
     ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, PowerExtension.complexWithHeads, Complex.cpow_ofNat,
     FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex, intValue?_eq_some_iff, one_half_ne_int]
 
+private def reciprocalTerminatingSample (n : String) : ℂ :=
+  if n = "m" then -4 else if n = "c" then -(1/2) else if n = "b" then -1 else 1
+
+/-- Positive integral quadratic exponent terminates the series, so this
+chart has no branch cut beyond those of the integrand. -/
+def rubi01_02_01_02Rule063LinearPowerTimesQuadraticPowerClosedFormReciprocalAffineTerminatingComplexForm : CalculusRule :=
+  reciprocalQuadraticNames.chart rubi01_02_01_02Rule063LinearPowerTimesQuadraticPowerClosedForm true
+
+def rubi01_02_01_02Rule063LinearPowerTimesQuadraticPowerClosedFormReciprocalAffineTerminatingComplexForm.heads : List HeadSemantics := rubi01_02_01_02Rule063LinearPowerTimesQuadraticPowerClosedForm.heads
+
+theorem rubi01_02_01_02Rule063LinearPowerTimesQuadraticPowerClosedFormReciprocalAffineTerminatingComplexForm_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule063LinearPowerTimesQuadraticPowerClosedFormReciprocalAffineTerminatingComplexForm.heads rubi01_02_01_02Rule063LinearPowerTimesQuadraticPowerClosedFormReciprocalAffineTerminatingComplexForm .complex := by
+  exact reciprocalQuadraticNames.holds_complex rubi01_02_01_02Rule063LinearPowerTimesQuadraticPowerClosedForm rfl rfl rfl rfl
+    (by simp [reciprocalQuadraticNames])
+    (by simp [reciprocalQuadraticNames, ReciprocalAffineNames.e, rubi01_02_01_02Rule063LinearPowerTimesQuadraticPowerClosedForm])
+    (by simp [reciprocalQuadraticNames, ReciprocalAffineNames.powerRelation, ReciprocalAffineNames.m, rubi01_02_01_02Rule063LinearPowerTimesQuadraticPowerClosedForm]) true
+
+/-- At `x = 0`, both integrand bases are `1` and `1-z = -2`:
+the terminating series still has a value on the usual cut. -/
+theorem rubi01_02_01_02Rule063LinearPowerTimesQuadraticPowerClosedFormReciprocalAffineTerminatingComplexForm_applies_complex (E : HeadInterpretation ℂ) :
+    ∃ env : String → ℂ, (∀ c ∈ rubi01_02_01_02Rule063LinearPowerTimesQuadraticPowerClosedFormReciprocalAffineTerminatingComplexForm.conditions,
+      ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
+        (PowerExtension.complexWithHeads E) env c) ∧
+      ∀ᶠ x in 𝓝 (0 : ℂ), DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
+        (PowerExtension.complexWithHeads E) (Function.update env "x" x) rubi01_02_01_02Rule063LinearPowerTimesQuadraticPowerClosedFormReciprocalAffineTerminatingComplexForm.body := by
+  refine ⟨reciprocalTerminatingSample, ?_, ?_⟩
+  · norm_num [rubi01_02_01_02Rule063LinearPowerTimesQuadraticPowerClosedFormReciprocalAffineTerminatingComplexForm, ReciprocalAffineNames.chart, rubi01_02_01_02Rule063LinearPowerTimesQuadraticPowerClosedForm, reciprocalQuadraticNames,
+      ReciprocalAffineNames.centralValue, ReciprocalAffineNames.resultant, ReciprocalAffineNames.linearTerm,
+      ReciprocalAffineNames.a, ReciprocalAffineNames.b, ReciprocalAffineNames.c, ReciprocalAffineNames.d,
+      ReciprocalAffineNames.e, reciprocalTerminatingSample, ConditionHoldsWithPowers, DefinedWithPowers,
+      evalWithPowers, PowerExtension.complexWithHeads, Complex.cpow_ofNat, FieldInterpretation.withHeadInterpretation,
+      FieldInterpretation.complex, intValue?_eq_some_iff]
+  · have hL := eventually_slit_at_zero (fun x => 1+x) (by fun_prop) (by norm_num)
+    have hQ := eventually_slit_at_zero (fun x => 1 + -1 * x + (-(1/2))*x^2) (by fun_prop) (by norm_num)
+    filter_upwards [hL,hQ] with x hx hq
+    change 1+x ∈ Complex.slitPlane at hx
+    change 1 + -1 * x + (-(1/2))*x^2 ∈ Complex.slitPlane at hq
+    simp [rubi01_02_01_02Rule063LinearPowerTimesQuadraticPowerClosedFormReciprocalAffineTerminatingComplexForm, ReciprocalAffineNames.chart, rubi01_02_01_02Rule063LinearPowerTimesQuadraticPowerClosedForm, reciprocalTerminatingSample,
+      DefinedWithPowers, evalWithPowers, PowerExtension.complexWithHeads, Complex.cpow_ofNat, hx,hq]
+    left
+    simpa only [one_div, neg_mul, neg_one_mul, one_mul] using hq
+
 end OSR.Rubi

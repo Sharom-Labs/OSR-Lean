@@ -17,6 +17,30 @@ namespace OSR.Toolkit
 
 open OSR OSR.FractionalPower Filter Topology
 
+private theorem hasDerivAt_normalized_mul_terminating_series {E : HeadInterpretation ℂ}
+    {b p t R z' : ℂ} {y z : ℂ → ℂ} (hb : ¬IsNonpositiveInteger b)
+    (hp : IsNonpositiveInteger (-p)) (hB : 1-z t ≠ 0) (hz : HasDerivAt z z' t)
+    (hy : HasDerivAt y (b * R - p * (z' / (1-z t)) * y t) t) (e : y t * z' = R * z t) :
+    HasDerivAt (fun x => y x * (1-z x)^(-p) * hypergeometric2F1 b (-p) (b+1) (z x)) (b*R) t := by
+  let K := PowerDerivativeLaws.complexWithHeads E
+  let B := 1-z t
+  obtain ⟨n, hn⟩ := hp
+  have hm : -p = ((-(n : ℤ) : ℤ) : ℂ) := by push_cast; exact hn
+  have hd : (PowerExtension.complexWithHeads E).powDefined B (-p) :=
+    hm.symm ▸ K.int_defined _ _ hB
+  have dP := K.hasDerivAt_comp_div (f := fun x => 1-z x) (t := t) hd (hz.const_sub 1)
+  have dY : HasDerivAt (fun x => y x * (1-z x)^(-p)) (b*(R * B^(-p))) t := by
+    refine (hy.fun_mul dP).congr_deriv ?_
+    change (b * R - p * (z' / B) * y t) * B^(-p) + y t * (-p * B^(-p) * -z' / B) = _
+    ring
+  have rel : (y t * (1-z t)^(-p)) * z' = (R * B^(-p)) * z t := by
+    change (y t * B^(-p)) * z' = _
+    linear_combination B^(-p) * e
+  refine (hasDerivAt_mul_hypergeometric2F1_complex hb (.inr ⟨n, hn⟩) dY hz rel).congr_deriv ?_
+  rw [Complex.cpow_neg]
+  field_simp [show B^p ≠ 0 from Complex.cpow_ne_zero_iff.mpr (Or.inl hB)]
+  rfl
+
 /-- Common normalized derivative. `Y` is an affine function of `1/L` and
 `k Y² + H = e² Q / L²`. This identity is used only for logarithmic
 derivatives: splitting complex powers of a product is not needed. -/
@@ -28,7 +52,7 @@ theorem hasDerivAt_reciprocal_affine_hypergeometric2F1 {E : HeadInterpretation �
     (hW : ∀ᶠ x in 𝓝 t, k * Y x ^ 2 + H = e ^ 2 * Q x / L x ^ 2)
     (hL : (PowerExtension.complexWithHeads E).powDefined (L t) m)
     (hQ : (PowerExtension.complexWithHeads E).powDefined (Q t) p)
-    (hcut : 1 - (-k * Y t ^ 2 / H) ∈ Complex.slitPlane) :
+    (hcut : 1 - (-k * Y t ^ 2 / H) ∈ Complex.slitPlane ∨ IsNonpositiveInteger (-p)) :
     HasDerivAt (fun x => (Y x * L x ^ (m + 2) * Q x ^ p * (1 - (-k * Y x ^ 2 / H)) ^ (-p) *
       hypergeometric2F1 (1/2) (-p) (3/2) (-k * Y x ^ 2 / H)) / (-e)) (L t ^ m * Q t ^ p) t := by
   let K := PowerDerivativeLaws.complexWithHeads E
@@ -51,8 +75,8 @@ theorem hasDerivAt_reciprocal_affine_hypergeometric2F1 {E : HeadInterpretation �
     have hd := (dQ.const_mul (e ^ 2)).fun_div (dL.pow 2) (pow_ne_zero _ hL0)
     have hEq : W =ᶠ[𝓝 t] (fun x => e ^ 2 * Q x / L x ^ 2) := hW
     simpa [pow_one] using hd.congr_of_eventuallyEq hEq
+  have h₁ : 1-z t = W t / H := by dsimp only [z,W]; field_simp; ring
   have dlog : zd / (1-z t) = -(qd / Q t - 2 * e / L t) := by
-    have h₁ : 1-z t = W t / H := by dsimp only [z,W]; field_simp; ring
     have h₂ : zd / (W t / H) = -(k * (2 * Y t * u)) / W t := by
       dsimp only [zd]; field_simp
     rw [h₁, h₂, dW₁.unique dW₂]
@@ -84,7 +108,10 @@ theorem hasDerivAt_reciprocal_affine_hypergeometric2F1 {E : HeadInterpretation �
       exact hh
     have hn0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
     linarith
-  have main := hasDerivAt_normalized_mul_hypergeometric2F1_complex (z := z) (y := y) hr hcut dz dy rel
+  have main : HasDerivAt (fun x => y x * (1-z x)^(-p) * hypergeometric2F1 (1/2) (-p) (1/2+1) (z x)) ((1/2)*R) t := by
+    rcases hcut with hcut | hp
+    · exact hasDerivAt_normalized_mul_hypergeometric2F1_complex hr hcut dz dy rel
+    · exact hasDerivAt_normalized_mul_terminating_series (E := E) hr hp (h₁.symm ▸ div_ne_zero hW0 hH) dz dy rel
   refine (main.div_const (-e)).congr_deriv ?_ |>.congr_of_eventuallyEq ?_
   · dsimp only [R, u, V]
     rw [Complex.cpow_add _ _ hL0, Complex.cpow_ofNat]

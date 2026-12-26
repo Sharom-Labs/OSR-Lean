@@ -63,11 +63,12 @@ def result (s : ReciprocalAffineNames) : Expr :=
 
 def powerRelation (s : ReciprocalAffineNames) : Condition := .eq (s.m +ₑ (Expr.int 2) *ₑ .var "p" +ₑ (Expr.int 2)) ((Expr.int 0))
 
-def chart (s : ReciprocalAffineNames) (r : CalculusRule) : CalculusRule :=
-  { r with id := r.id ++ "ReciprocalAffineComplexForm"
+def chart (s : ReciprocalAffineNames) (r : CalculusRule) (terminating : Bool := false) : CalculusRule :=
+  { r with id := r.id ++ (if terminating then "ReciprocalAffineTerminatingComplexForm" else "ReciprocalAffineComplexForm")
            result := s.result
-           conditions := r.conditions ++ [.ne s.resultant ((Expr.int 0)), .ne s.centralValue ((Expr.int 0))]
-           offCutComplex := [s.cut] }
+           conditions := (r.conditions ++ [.ne s.resultant (Expr.int 0), .ne s.centralValue (Expr.int 0)]) ++
+             (if terminating then [.int (.var "p"), .gt (.var "p") (.int 0)] else [])
+           offCutComplex := if terminating then [] else [s.cut] }
 
 end ReciprocalAffineNames
 
@@ -88,8 +89,8 @@ theorem ReciprocalAffineNames.holds_complex (s : ReciprocalAffineNames) (r : Cal
     (hx : r.x = "x") (hshape : r.shape = .antideriv) (hExcluded : r.excluded = []) (hb : r.body = s.body)
     (hnames : s.aName ≠ "x" ∧ (∀ b ∈ s.bName, b ≠ "x") ∧ s.cName ≠ "x" ∧
       s.dName ≠ "x" ∧ s.eName ≠ "x" ∧ s.mName ≠ "x")
-    (heMem : .ne s.e (.int 0) ∈ r.conditions) (hmMem : s.powerRelation ∈ r.conditions) :
-    CalculusRule.HoldsForAllExponentsWithHeads [Heads.hypergeometric2F1] (s.chart r) .complex := by
+    (heMem : .ne s.e (.int 0) ∈ r.conditions) (hmMem : s.powerRelation ∈ r.conditions) (terminating : Bool := false) :
+    CalculusRule.HoldsForAllExponentsWithHeads [Heads.hypergeometric2F1] (s.chart r terminating) .complex := by
   obtain ⟨haX, hbX, hcX, hdX, heX, hmX⟩ := hnames
   refine ⟨hypergeometric2F1_allHeadsHaveMeaning_complex, fun E hE => ?_⟩
   let K := PowerDerivativeLaws.complexWithHeads E
@@ -113,12 +114,12 @@ theorem ReciprocalAffineNames.holds_complex (s : ReciprocalAffineNames) (r : Cal
     cases h : s.bName with
     | none => simp [b, h]
     | some n => simp [b, h, hbX n (by simp [h])]
-  have coeff (env : String → ℂ) (hc : ∀ cond ∈ (s.chart r).conditions, 𝒞[E, env] cond) :
+  have coeff (env : String → ℂ) (hc : ∀ cond ∈ (s.chart r terminating).conditions, 𝒞[E, env] cond) :
       e env ≠ 0 ∧ m env + 2 * env "p" + 2 = 0 ∧ A env ≠ 0 ∧ H env ≠ 0 := by
-    have he := hc _ (List.mem_append_left _ heMem)
-    have hm := hc _ (List.mem_append_left _ hmMem)
-    have hA := hc (.ne s.resultant (.int 0)) (List.mem_append_right _ (by simp))
-    have hH := hc (.ne s.centralValue (.int 0)) (List.mem_append_right _ (by simp))
+    have he := hc _ (List.mem_append_left _ (List.mem_append_left _ heMem))
+    have hm := hc _ (List.mem_append_left _ (List.mem_append_left _ hmMem))
+    have hA := hc (.ne s.resultant (.int 0)) (List.mem_append_left _ (List.mem_append_right _ (by simp)))
+    have hH := hc (.ne s.centralValue (.int 0)) (List.mem_append_left _ (List.mem_append_right _ (by simp)))
     simp [ReciprocalAffineNames.powerRelation, ReciprocalAffineNames.m, ReciprocalAffineNames.e,
       ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, e, m] at he hm
     refine ⟨he, ?_, ?_, ?_⟩
@@ -163,10 +164,10 @@ theorem ReciprocalAffineNames.holds_complex (s : ReciprocalAffineNames) (r : Cal
       toInt_two, haX,hcX,hdX,heX,
       show d env + e env * v ≠ 0 from hl, show e env^2 * a env - e env*b env*d env + c env*d env^2 ≠ 0 from hA,
       show c env - J env^2/(4*A env) ≠ 0 from hH, A, H, J, a,c,d,e]
-  change BranchCutsAreThin _ _ (s.chart r).x (s.chart r).conditions (s.chart r).body [s.cut] ∧ _
-  refine ⟨?_, ?_⟩
-  · intro env hc t ht
-    rw [show (s.chart r).x = "x" from hx, show (s.chart r).body = s.body from hb] at *
+  have thin : BranchCutsAreThin (I[E]) (P[E]) (s.chart r terminating).x
+      (s.chart r terminating).conditions (s.chart r terminating).body [s.cut] := by
+    intro env hc t ht
+    rw [show (s.chart r terminating).x = "x" from hx, show (s.chart r terminating).body = s.body from hb] at *
     obtain ⟨he, _, hA, hH⟩ := coeff env hc
     have hl : ∀ᶠ v in 𝓝 t, L env v ≠ 0 := ht.mono fun v hv => K.ne_zero _ _ ((bodydom env v).1 hv).1
     have hfreq := frequently_reciprocal_affine_cut (s := J env / (2*A env)) he hA hH hl.self_of_nhds
@@ -178,25 +179,21 @@ theorem ReciprocalAffineNames.holds_complex (s : ReciprocalAffineNames) (r : Cal
     filter_upwards [hFv, hlv, hcut] with w hF hw hB
     exact (definedWithPowers_undefinedOnBranchCutsOf_complex _ _).2
       ⟨hF, fun u hu => by obtain rfl := List.mem_singleton.1 hu; exact ⟨cutdom env w hw hA hH, cutval env w ▸ hB⟩⟩
-  · simp only [CalculusRule.HoldsAwayFromExcludedPointsWithPowers, CalculusRule.HoldsForIntegrandWithPowers,
-      CalculusRule.awayFromBranchCuts, ReciprocalAffineNames.chart, hx, hshape, hExcluded, hb]
-    intro env hc t ht
+  have mainProof (env : String → ℂ) (hc : ∀ cond ∈ (s.chart r terminating).conditions, 𝒞[E, env] cond) (t : ℂ)
+      (near : ∀ᶠ v in 𝓝 t, (P[E]).powDefined (L env v) (m env) ∧
+        (P[E]).powDefined (Q env v) (env "p") ∧ (1-z env v ∈ Complex.slitPlane ∨ IsNonpositiveInteger (-(env "p")))) :
+      (∀ᶠ v in 𝓝 t, 𝒟[E, Function.update env "x" v] s.result) ∧
+      HasDerivAt (fun v => 𝑣[E, Function.update env "x" v] s.result) (L env t ^ m env * Q env t ^ env "p") t := by
     obtain ⟨he, hm, hA, hH⟩ := coeff env hc
-    have near : ∀ᶠ v in 𝓝 t, (P[E]).powDefined (L env v) (m env) ∧
-        (P[E]).powDefined (Q env v) (env "p") ∧ 1-z env v ∈ Complex.slitPlane := by
-      filter_upwards [ht] with v hv
-      obtain ⟨hbv, hcut⟩ := (definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 hv
-      obtain ⟨hLv, hQv⟩ := (bodydom env v).1 hbv
-      exact ⟨hLv, hQv, cutval env v ▸ (hcut _ List.mem_cons_self).2⟩
     have hl : ∀ᶠ v in 𝓝 t, L env v ≠ 0 := near.mono fun v hv => K.ne_zero _ _ hv.1
     have dL : HasDerivAt (L env) (e env) t := by simpa [L] using
       ((hasDerivAt_id' t).const_mul (e env)).const_add (d env)
     have dQ := hasDerivAt_quadratic_polynomial (a env) (b env) (c env) t
     have dY : HasDerivAt (Y env) (-(e env) / L env t ^ 2) t :=
       hasDerivAt_reciprocal_affine_shift hl.self_of_nhds
-    have hW : ∀ᶠ v in 𝓝 t, A env * (Y env v)^2 + H env = (e env)^2 * Q env v / L env v^2 :=
-      hl.mono fun v hv => reciprocal_affine_complete_square hA hv rfl rfl rfl
-    have main := hasDerivAt_reciprocal_affine_hypergeometric2F1 he hH hm dL dQ dY hW
+    have hW (v : ℂ) (hv : L env v ≠ 0) : A env * (Y env v)^2 + H env = (e env)^2 * Q env v / L env v^2 :=
+      reciprocal_affine_complete_square hA hv rfl rfl rfl
+    have main := hasDerivAt_reciprocal_affine_hypergeometric2F1 he hH hm dL dQ dY (hl.mono hW)
       near.self_of_nhds.1 near.self_of_nhds.2.1 near.self_of_nhds.2.2
     have argval (v : ℂ) : 𝑣[E, Function.update env "x" v] s.argument = z env v := by
       have h := cutval env v
@@ -207,13 +204,22 @@ theorem ReciprocalAffineNames.holds_complex (s : ReciprocalAffineNames) (r : Cal
         ReciprocalAffineNames.a, ReciprocalAffineNames.c, ReciprocalAffineNames.d, ReciprocalAffineNames.e,
         evalWithPowers, K.pow_two, bval, bu, lval, A, J, Y, a,c,d,e,haX,hcX,hdX,heX,one_div]
     have pX : "p" ≠ "x" := by decide
-    refine ⟨?_, (main.congr_deriv ?_).congr_of_eventuallyEq ?_⟩
+    refine ⟨?_, main.congr_of_eventuallyEq ?_⟩
     · filter_upwards [near,hl] with v ⟨hLv,hQv,hBv⟩ hlv
       have hL₂ := K.defined_of_eq_add_int (q := m env + 2) 2 hLv (by norm_num)
-      have hBP : (P[E]).powDefined (1-z env v) (-(env "p")) := Or.inl hBv
+      have hB0 : 1-z env v ≠ 0 := by
+        have ev : 1-z env v = (A env * Y env v ^ 2 + H env) / H env := by
+          dsimp only [z]; field_simp; ring
+        rw [ev, hW v hlv]
+        exact div_ne_zero (div_ne_zero (mul_ne_zero (pow_ne_zero _ he) (K.ne_zero _ _ hQv))
+          (pow_ne_zero _ hlv)) hH
+      have hBP : (P[E]).powDefined (1-z env v) (-(env "p")) := by
+        rcases hBv with h | ⟨n, hn⟩
+        · exact Or.inl h
+        · exact Or.inr ⟨hB0, -(n : ℤ), by push_cast; exact hn⟩
       have hhead : Hypergeometric2F1Domain (fun z => 1-z ∈ Complex.slitPlane) (2 : ℂ)⁻¹
           (-(env "p")) (3/2) (z env v) :=
-        Or.inr ⟨by ring, by simpa only [one_div] using reciprocal_affine_half_not_pole, Or.inl hBv⟩
+        Or.inr ⟨by ring, by simpa only [one_div] using reciprocal_affine_half_not_pole, hBv⟩
       have hparts := cutdom env v hlv hA hH
       change True ∧ 𝒟[E, Function.update env "x" v] s.argument at hparts
       have hy : 𝒟[E, Function.update env "x" v] s.centered := hparts.2.1.2.1
@@ -223,14 +229,54 @@ theorem ReciprocalAffineNames.holds_complex (s : ReciprocalAffineNames) (r : Cal
       simp [ReciprocalAffineNames.result, ReciprocalAffineNames.m, ReciprocalAffineNames.e,
         DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers,
         m,e,hmX,heX,pX,hy,hlin,defined_q,lval,qval,cutval,argval,hparts.2,cutdom env v hlv hA hH,
-        hL₂,hQv,hBv,hBP,F.dom,hhead,he]
-    · simp [evalWithPowers_undefinedOnBranchCutsOf, ReciprocalAffineNames.body, ReciprocalAffineNames.m,
-        evalWithPowers, complex_expr_pow, lval, qval, Q, m, hmX, pX]
+        hL₂,hQv,hBP,F.dom,hhead,he]
     · apply Eventually.of_forall
       intro v
       simp [ReciprocalAffineNames.result, ReciprocalAffineNames.m, ReciprocalAffineNames.e,
         evalWithPowers, evalArgumentsWithPowers, complex_expr_pow, lval, qval, cutval, argval, yval,
         F.head, m,e,hmX,heX,pX,z,Q]
 
+  have evalBody (env : String → ℂ) (v : ℂ) :
+      𝑣[E, Function.update env "x" v] s.body = L env v ^ m env * Q env v ^ env "p" := by
+    simp [ReciprocalAffineNames.body, ReciprocalAffineNames.m,
+      evalWithPowers, complex_expr_pow, lval, qval, m, hmX, show "p" ≠ "x" by decide]
+  cases terminating with
+  | false =>
+    refine ⟨thin, ?_⟩
+    simp only [CalculusRule.HoldsAwayFromExcludedPointsWithPowers, CalculusRule.HoldsForIntegrandWithPowers,
+      CalculusRule.awayFromBranchCuts, ReciprocalAffineNames.chart, hx, hshape, hExcluded, hb]
+    intro env hc t ht
+    have near : ∀ᶠ v in 𝓝 t, (P[E]).powDefined (L env v) (m env) ∧
+        (P[E]).powDefined (Q env v) (env "p") ∧ (1-z env v ∈ Complex.slitPlane ∨ IsNonpositiveInteger (-(env "p"))) := by
+      filter_upwards [ht] with v hv
+      obtain ⟨hbv, hcut⟩ := (definedWithPowers_undefinedOnBranchCutsOf_complex _ _).1 hv
+      obtain ⟨hLv, hQv⟩ := (bodydom env v).1 hbv
+      exact ⟨hLv, hQv, .inl (cutval env v ▸ (hcut _ List.mem_cons_self).2)⟩
+    rw [evalWithPowers_undefinedOnBranchCutsOf, evalBody]
+    exact mainProof env hc t near
+  | true =>
+    simp only [CalculusRule.HoldsOffBranchCutsWithPowers, CalculusRule.HoldsAwayFromExcludedPointsWithPowers,
+      CalculusRule.HoldsForIntegrandWithPowers, ReciprocalAffineNames.chart, hx, hshape, hExcluded, hb, ite_true]
+    intro env hc t ht
+    have hpI := hc (.int (.var "p")) (List.mem_append_right _ (by simp))
+    obtain ⟨-, n, hn⟩ := hpI
+    have ep : env "p" = n := (intValue?_eq_some_iff _ _).1 hn
+    have hpPos := hc (.gt (.var "p") (.int 0)) (List.mem_append_right _ (by simp))
+    have hn0 : 0 ≤ n := by
+      have h : (0 : ℝ) < n := by
+        simpa [ConditionHoldsWithPowers, evalWithPowers, DefinedWithPowers, ep,
+          FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation] using hpPos
+      exact_mod_cast h.le
+    have hp : IsNonpositiveInteger (-(env "p")) := by
+      refine ⟨n.toNat, ?_⟩
+      rw [ep]
+      exact_mod_cast congrArg Neg.neg (Int.toNat_of_nonneg hn0).symm
+    have near : ∀ᶠ v in 𝓝 t, (P[E]).powDefined (L env v) (m env) ∧
+        (P[E]).powDefined (Q env v) (env "p") ∧ (1-z env v ∈ Complex.slitPlane ∨ IsNonpositiveInteger (-(env "p"))) :=
+      ht.mono fun v hv =>
+        let h := (bodydom env v).1 hv
+        ⟨h.1, h.2, Or.inr hp⟩
+    rw [evalBody]
+    exact mainProof env hc t near
 
 end OSR.Toolkit
