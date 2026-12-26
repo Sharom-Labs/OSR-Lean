@@ -3,7 +3,7 @@ module
 public import OSR.Rubi.Chapter06.Section06_07_08.ProofsRules011To048ByRewriting
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import OSR.FractionalPower.WithExt
-import OSR.Rubi.Chapter06.Section06_07_08.ProofsRules031To054
+import OSR.Rubi.Chapter06.Section06_07_08.ProofsRules031To036WithPowersOfCothOrTanhOfLinearInLogByRewriting
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.SubstitutionRule

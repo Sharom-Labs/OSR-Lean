@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter06.Section06_07_08.ProofsRules031To054
+public import OSR.Rubi.Chapter06.Section06_07_08.ProofsRules031To036WithPowersOfCothOrTanhOfLinearInLogByRewriting
 import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section

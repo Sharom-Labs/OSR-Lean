@@ -202,15 +202,19 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`IntegralFactoredProducts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralFactoredProducts.lean) | Integral powers of the factors of a defined power base. |
 | [`IntegralFunctions.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralFunctions.lean) | Lemmas for the rules with `Si`, `Ci`, `Shi`, `Chi`, and `Ei`. |
 | [`IntegralFunctionsAffine.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralFunctionsAffine.lean) | `Si`, `Ci`, `Shi`, `Chi`, and `Ei` at an affine argument. |
+| [`IntegralNormalizedFactors.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralNormalizedFactors.lean) | Integral orders of factors of normalized polynomial bases. |
 | [`IntegralPowerOrdersAtXCut.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralPowerOrdersAtXCut.lean) | Product orders on the cut of `x`. |
 | [`IntegralPowerQuotient.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralPowerQuotient.lean) | Integral orders in a quotient of scaled powers. |
 | [`IntegralProductCutInstances.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralProductCutInstances.lean) | Witnesses on the cut of a product of two bases. |
 | [`IntegralProductCuts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralProductCuts.lean) | Integral powers of a product of two defined power bases. |
 | [`IntegralProportionalPowerInstances.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralProportionalPowerInstances.lean) | A point on the cut of a proportional quadratic base. |
 | [`IntegralProportionalPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralProportionalPowers.lean) | An integral power of a proportional base. |
+| [`IntegralReciprocalOrders.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralReciprocalOrders.lean) | Reciprocal substitution at integral orders. |
 | [`IntegralRescaledBaseInstances.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralRescaledBaseInstances.lean) | Witnesses for rescaled bases at integral orders. |
 | [`IntegralScaleInstances.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralScaleInstances.lean) | Witnesses for scaled powers with an integral order. |
 | [`IntegralScaledFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralScaledFactor.lean) | A power of an integral order can be moved between scaled bases. |
+| [`IntegralScaledMonomial.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralScaledMonomial.lean) | Pulling an integral monomial scale out of a power. |
+| [`IntegralScaledPolynomialInstances.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralScaledPolynomialInstances.lean) | Sample parameters for scaled polynomial rewritings. |
 | [`IntegralSquareInstances.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralSquareInstances.lean) | Negative-base witnesses for half-integral square reductions. |
 | [`IntegralSquaredBase.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralSquaredBase.lean) | Definedness of the linear base after completing a square. |
 | [`IntegralXOrder.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralXOrder.lean) | Powers of a nonzero coordinate at integral orders. |
@@ -538,7 +542,10 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`Chapter02/Section02_03/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter02/Section02_03/Lemmas.lean) | Section 2.3: exponentials with a real or complex base: where the exponent varies, and the laws of their powers. |
 | [`Chapter02/Section02_03/RuleLemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter02/Section02_03/RuleLemmas.lean) | Section 2.3, about the statements of its rules: the corrected form of rule 83. |
 | [`Chapter03/Section03/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter03/Section03/Lemmas.lean) | Section 3: antiderivatives of `ln` of a linear function. |
+| [`Chapter03/Section03_01_04/Lemmas/Provenance.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter03/Section03_01_04/Lemmas/Provenance.lean) | Where the rules of this section come from. |
 | [`Chapter03/Section03_02/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter03/Section03_02/Lemmas.lean) | Section 3.2: the record of the source of older rules. |
+| [`Chapter03/Section03_02_03/Lemmas/LogarithmOfNestedPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter03/Section03_02_03/Lemmas/LogarithmOfNestedPowers.lean) | Section 3.2.3: the derivative of `log (e (f A ^ p C ^ q) ^ r)` with linear `A` and `C`. |
+| [`Chapter03/Section03_02_03/Lemmas/Provenance.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter03/Section03_02_03/Lemmas/Provenance.lean) | Where the rules of this section come from. |
 | [`Chapter03/Section03_02_03/RuleLemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter03/Section03_02_03/RuleLemmas.lean) | Section 3.2.3, about the statements of its rules: the corrected form of rule 1 and its proportional factors. |
 | [`Chapter03/Section03_04/Lemmas/Provenance.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter03/Section03_04/Lemmas/Provenance.lean) | Where the rules of this section come from. |
 | [`Chapter03/Section03_05/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter03/Section03_05/Lemmas.lean) | Section 3.5: reading the exponent `n + 1`. |

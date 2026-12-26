@@ -11,12 +11,17 @@ import OSR.Rubi.Chapter05.Section05_03_04.ProofsRule068XTimesQuadraticBinomialPo
 import OSR.Rubi.Chapter05.Section05_03_04.ProofsRule073XSquaredTimesPowerOfLinearInArctanOverQuadraticBinomialSquaredReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter05.Section05_03_04.ProofsRule074XSquaredTimesPowerOfLinearInArccotOverQuadraticBinomialSquaredReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter05.Section05_03_04.ProofsRule077XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanReduction -- shake: keep (proof discovery)
-import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules033To122OfQuadraticBinomialPower -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter05.Section05_03_04.ProofsRule111XTimesQuadraticBinomialPowerTimesLinearInArctanReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules033To104WithPowersOfLinearInCoshOrArccotOrArctan -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules059To064OfQuadraticBinomialByReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules065To067WithPowersOfXAndQuadraticBinomial -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules069To070OfXAndQuadraticBinomialSquaredByReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules071To072OfXSquaredAndQuadraticBinomialPowerByReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules075To076OfXPowerAndQuadraticBinomialPowerByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules105To106OfXPowerAndQuadraticBinomialPowerByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules112To115OfX -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules116To119WithPowersOfXAndQuadraticBinomialByExpansion -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules120To122WithPowersOfQuadraticBinomial -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules138To152OfXByExpansion -- shake: keep (proof discovery)
 
 @[expose] public section
