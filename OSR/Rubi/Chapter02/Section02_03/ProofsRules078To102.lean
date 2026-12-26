@@ -8,6 +8,9 @@ import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.RealCounterexample
 import OSR.Rubi.Chapter02.Section02_03.Lemmas
+import OSR.Rubi.Chapter02.Section02_03.StatedRules001To035OfExpOfLinearOrBinomialInLinear
+import OSR.Rubi.Chapter02.Section02_03.StatedRules036To051OfExpOfLinearInLinearOrQuadratic
+import OSR.Rubi.Chapter02.Section02_03.StatedRules053To076WithPowersOfLinearInExp
 import OSR.Toolkit.AffineSubstitution
 import OSR.Toolkit.BranchCutLogarithm
 import OSR.Toolkit.BranchCutShapes

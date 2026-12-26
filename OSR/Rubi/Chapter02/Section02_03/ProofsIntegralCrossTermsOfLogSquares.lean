@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter02.Section02_03.StatedRules001To111AndUnreleasedRule090AndVersion4_16Rules001To061
+public import OSR.Rubi.Chapter02.Section02_03.StatedRules077To111AndUnreleasedRule090OfExpOfPowersOfLinearInLogAndGeneralForms
 public import OSR.Toolkit.IntegralCutPointInstances
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.ExponentialRules

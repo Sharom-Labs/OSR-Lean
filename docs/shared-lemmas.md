@@ -46,6 +46,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`BalancedRootFactors.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BalancedRootFactors.lean) |  |
 | [`BasePowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BasePowers.lean) | Powers of a base that changes sign. |
 | [`BesselJ.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BesselJ.lean) | Derivatives of the Bessel function `J`. |
+| [`BinomialClosedFormsOffCut.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BinomialClosedFormsOffCut.lean) | Closed forms of binomials with `₂F₁` and `F₁` off their cuts, for every integer exponent. |
 | [`BinomialExpansion.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BinomialExpansion.lean) | Rules that multiply out a power of a sum of two terms. |
 | [`BinomialFractionGoals.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BinomialFractionGoals.lean) | Rules whose result is a term and a finite sum. |
 | [`BinomialFractionResults.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BinomialFractionResults.lean) | `x^j / (a + b x^n)` as RUBI writes its partial fractions. |
@@ -59,6 +60,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`BranchCutBody.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BranchCutBody.lean) | Rules whose proof uses that the listed expressions are off their cuts. |
 | [`BranchCutConstants.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BranchCutConstants.lean) | Branch cuts of arctangents without a condition on the coefficient. |
 | [`BranchCutDirect.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BranchCutDirect.lean) | Rules with a branch cut where the integrand has other logarithms. |
+| [`BranchCutListedExpressions.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BranchCutListedExpressions.lean) | Listed expressions of a rule away from its branch cuts. |
 | [`BranchCutLogarithm.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BranchCutLogarithm.lean) | Logarithms off their branch cuts. |
 | [`BranchCutOpenMap.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BranchCutOpenMap.lean) | The logarithm of a function that maps neighborhoods onto neighborhoods jumps where the function meets the branch cut. |
 | [`BranchCutPoints.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BranchCutPoints.lean) | Rules that leave out a branch cut and isolated points. |
@@ -67,10 +69,25 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`BranchCutShapes.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BranchCutShapes.lean) | Expressions that vary, by a check on their shape. |
 | [`BranchCutSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BranchCutSubstitution.lean) | Substitution rules off their branch cuts. |
 | [`BranchCuts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BranchCuts.lean) | Rules that leave out branch cuts. |
+| [`CardanoFactors.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/CardanoFactors.lean) | Cardano's factors of a cubic without a quadratic term. |
 | [`CarriedIntegrand.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/CarriedIntegrand.lean) | Integrands carried through a substitution. |
 | [`CenteredQuartic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/CenteredQuartic.lean) | Rational primitives of a centered reciprocal quartic. |
 | [`ComplexArctanDerivative.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ComplexArctanDerivative.lean) | Complex arctangent differentiation with the ordinary logarithm domain. |
+| [`ComplexCubeRootLinearQuotient.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ComplexCubeRootLinearQuotient.lean) | Cube roots of two linear forms over a third linear form, over ℂ. |
+| [`ComplexCubeRootPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ComplexCubeRootPowers.lean) | Powers with the exponents 1/3 and 2/3 over ℂ. |
+| [`ComplexCubeRootQuadratic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ComplexCubeRootQuadratic.lean) | Antiderivatives of `(a + b x²)^(-1/3) (c + d x²)⁻¹` over ℂ. |
+| [`ComplexCubeRootQuadraticTrinomial.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ComplexCubeRootQuadraticTrinomial.lean) | The antiderivative of `1/((d + e x) (a + b x + c x²)^(1/3))` over ℂ. |
 | [`ComplexCubeRootQuotient.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ComplexCubeRootQuotient.lean) |  |
+| [`ComplexCubeRootSquaredQuotient.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ComplexCubeRootSquaredQuotient.lean) | The square of a cube root over a cube root, over ℂ. |
+| [`ComplexCubicBinomialCubeRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ComplexCubicBinomialCubeRoot.lean) | The antiderivatives of `x / ((a + b x³)^(2/3) (c + d x³))` and `1 / ((a + b x³)^(1/3) (c + d x³))` over ℂ. |
+| [`ComplexCubicBinomialCubeRootPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ComplexCubicBinomialCubeRootPowers.lean) | The antiderivatives of `(a + b x³)^(-1/3)` and `x (a + b x³)^(-2/3)` over ℂ. |
+| [`ComplexCubicBinomialLinearFractions.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ComplexCubicBinomialLinearFractions.lean) | The antiderivatives of linear fractions over cube roots of cubic binomials over ℂ. |
+| [`ComplexCubicBinomialSquareRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ComplexCubicBinomialSquareRoot.lean) | Antiderivatives of `x / ((a + b x³) √(c + d x³))` over ℂ. |
+| [`ComplexFourthRootQuadratic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ComplexFourthRootQuadratic.lean) | Antiderivatives of `(a + b x²)^(-1/4) (c + d x²)⁻¹` over ℂ. |
+| [`ComplexFourthRootQuadraticNumerators.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ComplexFourthRootQuadraticNumerators.lean) | Antiderivatives of `x/((a + b x²)^(1/4) (c + d x²))` and `x²/((a + b x²)^(3/4) (c + d x²))` over ℂ. |
+| [`ComplexLinearCubeRootQuadratic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ComplexLinearCubeRootQuadratic.lean) | The antiderivative of `1/((c + d x) (a + b x²)^(1/3))` over ℂ. |
+| [`ComplexLinearFourthRootQuadratic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ComplexLinearFourthRootQuadratic.lean) | The listed branch cuts of the antiderivatives of `(a + b x²)^(-1/4)/(c + d x)` and `x (a + b x²)^(-3/4)/(c + d x)`. |
+| [`ComplexQuarticBinomialSquareRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ComplexQuarticBinomialSquareRoot.lean) | The listed branch cuts of the antiderivative of `√(a + b x⁴)/(c + d x⁴)`. |
 | [`ComplexSquareRoots.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ComplexSquareRoots.lean) | The complex square root at nonnegative real numbers and at small literals. |
 | [`ComplexTrigRadicand.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ComplexTrigRadicand.lean) |  |
 | [`ConditionWeakening.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ConditionWeakening.lean) | Transport calculus proofs to stronger conditions. |
@@ -92,6 +109,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`CubeRootQuadratic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/CubeRootQuadratic.lean) | Differentiating normalized cube roots of quadratic binomials. |
 | [`CubeRootQuotient.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/CubeRootQuotient.lean) | Differentiating antiderivatives with a cube root of a quotient. |
 | [`CubeRootSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/CubeRootSubstitution.lean) | A logarithm and two integrals at a cube root. |
+| [`CubicBinomialSquareRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/CubicBinomialSquareRoot.lean) | The slopes in the antiderivatives of `x / ((a + b x³) √(c + d x³))`. |
 | [`CubicToBiquadratic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/CubicToBiquadratic.lean) | Two Möbius charts from a cubic to a biquadratic radical. |
 | [`CutResultLaws.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/CutResultLaws.lean) | Rules whose result has a logarithm that the integrand does not have. |
 | [`CutResultSeveral.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/CutResultSeveral.lean) | Rules over ℂ with several integrals in the result, off branch cuts. |
@@ -120,6 +138,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`EllipticPiComplex.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticPiComplex.lean) | `EllipticPi` in proofs of rules, over ℂ. |
 | [`EllipticPiFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticPiFactor.lean) | Rules whose result is `K Π(n; arcsin w \| m)` with `w²` a quotient of linear functions of `k`. |
 | [`EllipticPiLinear.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticPiLinear.lean) | Rules with `EllipticPi` and three roots of polynomials, over ℂ. |
+| [`EllipticPiLinearRatio.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticPiLinearRatio.lean) | `√(d + e x)/(√(f + g x) √(a + b x + c x²))` over ℝ. |
 | [`EllipticPiQuartic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticPiQuartic.lean) | Rules with `EllipticPi` and the root of a quartic, over ℂ. |
 | [`EllipticPiReal.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticPiReal.lean) | Sums of an arctangent and an elliptic integral of the third kind, over ℝ. |
 | [`EllipticPositiveSine.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticPositiveSine.lean) | Real elliptic forms through the turning point of a positive sine. |
@@ -270,6 +289,8 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`LinearCombinationSums.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LinearCombinationSums.lean) | Linear combinations of integrals: sums over coefficients. |
 | [`LinearDenominatorLogCut.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LinearDenominatorLogCut.lean) | The cut of `log(2 / (1 + e x / d))`. |
 | [`LinearFactorsOfQuadratic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LinearFactorsOfQuadratic.lean) |  |
+| [`LinearFourthRootLogarithm.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LinearFourthRootLogarithm.lean) | The antiderivative of `1/((d + e x) (a + c x²)^(1/4))` with one logarithm of a quotient. |
+| [`LinearFourthRootQuadratic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LinearFourthRootQuadratic.lean) | The slopes in the antiderivatives of `(a + b x²)^(-1/4)/(c + d x)` and `x (a + b x²)^(-3/4)/(c + d x)`. |
 | [`LinearRootArccosh.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LinearRootArccosh.lean) |  |
 | [`LinearSplitRules.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LinearSplitRules.lean) | Integration (RUBI): linear splits into residual integrals. |
 | [`LinearWeightedNestedRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LinearWeightedNestedRoot.lean) | The centered primitive for a linear weight times a nested root. |
@@ -355,20 +376,31 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`PolynomialEvenDivision.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PolynomialEvenDivision.lean) | Division of a polynomial in `x²` by `a + b x² + c x⁴`. |
 | [`PolynomialExpansion.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PolynomialExpansion.lean) | Rules that multiply out or divide polynomials. |
 | [`PolynomialFactors.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PolynomialFactors.lean) | Powers of the factors of a polynomial. |
+| [`PolynomialHead.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PolynomialHead.lean) | Rules with a polynomial `Pq` whose only head is `PolyQ`. |
 | [`PolynomialReduction.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PolynomialReduction.lean) | Reduction formulas with the quotient and the remainder of a polynomial. |
 | [`PolynomialSums.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PolynomialSums.lean) | Sums over the coefficients of a polynomial. |
 | [`PositiveFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PositiveFactor.lean) | A constant factor inside a power. |
+| [`PositivePoints.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PositivePoints.lean) | Points `x > 0` where sums of real powers have a value. |
+| [`PositivePointsOfFunctions.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PositivePointsOfFunctions.lean) | Points `x > 0` where `(a + b F(c + d x^n))^p` has a value. |
+| [`PositivePointsOfInverseFunctions.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PositivePointsOfInverseFunctions.lean) | Points `x > 0` where a power of `a + b F(c x^n)` has a value, for a logarithm or an inverse function `F`. |
+| [`PositivePointsOfPowerSums.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PositivePointsOfPowerSums.lean) | Points `x > 0` where a real power of `a x^j + b x^k` has a value. |
+| [`PositivePointsOfProducts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PositivePointsOfProducts.lean) | Points `x > 0` where a product of real powers of sums has a value. |
+| [`PositivePointsOfQuotientsAndRoots.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PositivePointsOfQuotientsAndRoots.lean) | Points `x > 0` where a power of a quotient or the reciprocal of a sum with a root has a value. |
 | [`PowerBase.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PowerBase.lean) | The base of a power with a nonconstant exponent. |
 | [`PowerIdentities.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PowerIdentities.lean) | Identities of powers with principal values. |
+| [`PowerOfPower.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PowerOfPower.lean) | When `(x^k)^s = x^(k s)`. |
 | [`PowerSplit.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PowerSplit.lean) | Powers of products: a positive factor, and `1 - z ^ 2`. |
 | [`PowerSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PowerSubstitution.lean) | Reciprocal substitutions, square roots of powers, and integer multiples in exponentials. |
 | [`PowerSuccSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PowerSuccSubstitution.lean) | The substitution `y = x ^ (m + 1)`. |
+| [`PowerVariable.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PowerVariable.lean) | The substitution `y = x^n` for every exponent. |
 | [`PowerWeight.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PowerWeight.lean) | Substitutions `y = c x ^ n` and `y = ln (c x ^ n)`. |
 | [`PowerWeights.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PowerWeights.lean) | Powers of a power. |
 | [`PowersAsBinomialSums.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PowersAsBinomialSums.lean) | Rules that multiply out powers of a sum whose terms have any exponents. |
 | [`PowersAsExponentialSums.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PowersAsExponentialSums.lean) | Rules that write powers of trigonometric functions as sums of exponentials. |
 | [`PowersAsMultipleAngleSums.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PowersAsMultipleAngleSums.lean) | Rules that write powers of sines and cosines as sums of cosines of multiple angles. |
+| [`PowersOfFunctionsOutOfSums.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PowersOfFunctionsOutOfSums.lean) | Moving a power of a function out of a sum, for every exponent. |
 | [`PowersOfSquares.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PowersOfSquares.lean) | Integer powers of products of squares. |
+| [`PowersOfXOutOfSums.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/PowersOfXOutOfSums.lean) | Moving a power of `x` out of a sum, for every exponent. |
 | [`ProductsOfRoots.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ProductsOfRoots.lean) | Powers of a product of two square roots. |
 | [`Provenance.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/Provenance.lean) | Source records of the rules that the proof modules state themselves. |
 | [`QuadraticCubeRootLinearFractions.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuadraticCubeRootLinearFractions.lean) |  |
@@ -377,6 +409,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`QuadraticRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuadraticRoot.lean) | A root of `a + b x + c x ^ 2` over ℝ. |
 | [`QuadraticRootQuotient.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuadraticRootQuotient.lean) | `w = (b + 2 c v)/(2 √(s c) √T)` for `T = a + b v + c v²` and `s = ±1`. |
 | [`QuarterTurn.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuarterTurn.lean) | `a + b sin r` as a square of a sine, for `a ^ 2 = b ^ 2`. |
+| [`QuarticBinomialSquareRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuarticBinomialSquareRoot.lean) | The antiderivative of `√(a + b x⁴)/(c + d x⁴)` for `b c + a d = 0`. |
 | [`QuarticLogarithmAlgebra.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuarticLogarithmAlgebra.lean) | Algebra of the normalized quartic logarithm. |
 | [`QuarticLogarithmComplex.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuarticLogarithmComplex.lean) | The two complex logarithm charts of the normalized quartic. |
 | [`QuarticLogarithmReal.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuarticLogarithmReal.lean) | The real logarithm and the two arctangent charts of the normalized quartic. |
@@ -385,10 +418,15 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`QuarticPositive.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuarticPositive.lean) |  |
 | [`QuarticRational.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuarticRational.lean) | Real primitive of a normalized quartic-over-sextic rational function. |
 | [`QuarticRationalCharts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuarticRationalCharts.lean) | Rational quartic numerators from a cubic and a quadratic. |
+| [`QuarticRegularLogarithm.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuarticRegularLogarithm.lean) | A logarithm and elliptic integrals without a pole between the zeros of `d + e x²`, over ℝ. |
 | [`QuarticRootFactors.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuarticRootFactors.lean) |  |
 | [`QuarticRootPrimitives.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuarticRootPrimitives.lean) | Differentiating a numerator divided by the square root of a quartic. |
+| [`QuarticTrinomialSquareRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuarticTrinomialSquareRoot.lean) | The antiderivative of `√(a + b x² + c x⁴)/(d + e x⁴)` for `c d + a e = 0`. |
 | [`QuotientByRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuotientByRoot.lean) | Substitution of `x / D^(1/n)`. |
+| [`QuotientByRootForEveryExponent.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuotientByRootForEveryExponent.lean) | The substitution `y = x/(a + b x^n)^(1/n)` for every exponent `n`. |
+| [`QuotientByRootOverBinomial.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuotientByRootOverBinomial.lean) | `(a + b x^n)^p/(c + d x^n)` with `y = x/(a + b x^n)^(1/n)` for every exponent `n`. |
 | [`QuotientBySquareRootAlgebra.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuotientBySquareRootAlgebra.lean) | The algebra of substitutions `y = N/√D`. |
+| [`QuotientOfRoots.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuotientOfRoots.lean) | The substitution `y = x^(n/k)/(a + b x^n)^(1/k)` for every exponent `n`. |
 | [`QuotientRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuotientRoot.lean) | Roots of a quotient of linear terms. |
 | [`QuotientWeight.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuotientWeight.lean) | The substitution `y = x ^ n / (a + b x ^ n)` over ℝ. |
 | [`RationalHalfAngle.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RationalHalfAngle.lean) | Rational half-angle substitutions. |
@@ -397,12 +435,15 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`RePolyLogLimit.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RePolyLogLimit.lean) | `re_polylog` is the real part of the polylogarithm on its branch cut. |
 | [`ReadsDerivative.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReadsDerivative.lean) | The predicates "agree" and "differentiable", and the derivative of an unknown function of `x`: what a rule with these heads means in an interpretation. |
 | [`RealCosecantEllipticCharts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealCosecantEllipticCharts.lean) | Real elliptic charts for the even quartic `(1-y²)(A+B y²)`, and the half-angle coordinate used for cosecant rules. |
+| [`RealCubicBinomialSquareRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealCubicBinomialSquareRoot.lean) | Antiderivatives of `x / ((a + b x³) √(c + d x³))` over ℝ. |
 | [`RealDerivatives.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealDerivatives.lean) | Strict derivatives of real functions used by the symbolic derivative. |
 | [`RealDistributedPowerFactors.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealDistributedPowerFactors.lean) | Move a reciprocal factor between two real powers. |
+| [`RealLinearFourthRootQuadratic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealLinearFourthRootQuadratic.lean) | Real antiderivatives of `(a + b x²)^(-1/4)/(c + d x)` and `x (a + b x²)^(-3/4)/(c + d x)`. |
 | [`RealNestedAffinePower.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealNestedAffinePower.lean) | Nested powers of a scaled trigonometric base with an affine weight. |
 | [`RealNestedPowerReduction.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealNestedPowerReduction.lean) | Real nested powers under an integral. |
 | [`RealPowerFactorReplacement.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealPowerFactorReplacement.lean) | Replace a real power by a positive factor on its source domain. |
 | [`RealPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealPowers.lean) | Real powers of powers with arbitrary bases. |
+| [`RealQuarticBinomialSquareRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealQuarticBinomialSquareRoot.lean) | The real antiderivative of `√(a + b x⁴)/(c + d x⁴)`. |
 | [`RealReciprocalTrigFactors.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealReciprocalTrigFactors.lean) | Remove a scale or a reciprocal trigonometric function from a real power. |
 | [`RealRootSigns.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealRootSigns.lean) | Square roots and powers over ℝ where the sign of a constant factor matters. |
 | [`RealRule.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealRule.lean) | Substitution rules over ℝ, one point at a time. |
@@ -426,6 +467,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`ReciprocalQuadratic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalQuadratic.lean) | The substitution `y = 1/x` in powers of `d + e x²`. |
 | [`ReciprocalQuadraticOrders.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalQuadraticOrders.lean) | Quadratic powers under reciprocal substitution without order tests. |
 | [`ReciprocalQuartic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalQuartic.lean) | Reciprocal quartic with the odd centered coefficient zero. |
+| [`ReciprocalRootBase.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalRootBase.lean) | `x` as `1/(b y^k)`. |
 | [`ReciprocalRootPolynomial.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalRootPolynomial.lean) | Substitution of `1/(b x)^(1/k)` in a polynomial. |
 | [`ReciprocalRootSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalRootSubstitution.lean) | Substitution of `1/(b x)^(1/k)`. |
 | [`ReciprocalRoots.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReciprocalRoots.lean) | Square roots in the derivatives of inverse functions of `1/w`. |
@@ -438,13 +480,17 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`ReductionScale.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReductionScale.lean) | Constant factors and endpoints in reduction formulas. |
 | [`ReductionTwoIntegrals.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReductionTwoIntegrals.lean) | Results with a boundary term, locally constant factors, and up to two integrals. |
 | [`ReductionWithSimpleZeros.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReductionWithSimpleZeros.lean) | Reductions with a finite zero exclusion and no cut. |
+| [`ResidualIntegrandValue.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ResidualIntegrandValue.lean) | Comparing the values in a rule that takes a factor out of an integral. |
 | [`RetainedComplexCuts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RetainedComplexCuts.lean) | Extending a reduction while retaining other cuts. |
 | [`RewrittenFunctions.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RewrittenFunctions.lean) | Rules that write a function in the integrand differently. |
 | [`RewrittenIntegrand.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RewrittenIntegrand.lean) | Rules that rewrite the integrand. |
 | [`RootLeaves.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RootLeaves.lean) | More subexpressions for the substitution `y = u ^ (1/k)`. |
 | [`RootOfUnitySums.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RootOfUnitySums.lean) | Partial fractions of `1 / (1 - y^N)` over the roots of unity. |
+| [`RootQuadraticReadings.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RootQuadraticReadings.lean) | Reading rules with cube roots and fourth roots of a quadratic binomial. |
 | [`RootQuotient.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RootQuotient.lean) | The substitution `y = √N/√D` with square roots in front of the new integral. |
 | [`RootSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RootSubstitution.lean) | The substitution `y = u ^ (1/k)`. |
+| [`RootsOfMonomialPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RootsOfMonomialPowers.lean) | The substitution of a root of `(c x^q)^n`, and of `x^(1/k)`. |
+| [`RootsOfMonomials.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RootsOfMonomials.lean) | The substitution of a root of `c x^q`. |
 | [`RootsOfRealSum.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RootsOfRealSum.lean) | The product of two square roots whose arguments have a real sum. |
 | [`RubiProvenance.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RubiProvenance.lean) | Shared source information for the strengthened RUBI variants. |
 | [`RuleApplicability.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RuleApplicability.lean) | That a rule applies at a point. |
@@ -494,6 +540,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`ThreeHalfPower.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ThreeHalfPower.lean) | The power with the exponent 3/2. |
 | [`ThreeIntegrals.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ThreeIntegrals.lean) | Integration by parts with three integrals. |
 | [`ThreeLogarithms.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ThreeLogarithms.lean) | `arccosh(1/(c x))/(d + e x)` and `arcsinh(1/(c x))/(d + e x)`. |
+| [`ThreeQuarterPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ThreeQuarterPowers.lean) | The powers `3/4` in a reading rule. |
 | [`TrigCarry.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/TrigCarry.lean) | Integrands of sin and cos with `y = γ T(a + k x)`. |
 | [`TrigExcluded.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/TrigExcluded.lean) | An unknown function of sin, cos, or cosh, away from the zeros of the derivative. |
 | [`TrigReduction.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/TrigReduction.lean) | Rules for the trigonometric functions. |
@@ -535,11 +582,14 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`Chapter01/Section01_01_02/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_01_02/Lemmas.lean) | Section 1.1.2: signs of an exponent, and squares near 1. |
 | [`Chapter01/Section01_01_02_01/Lemmas/IntegerExponentFromDomain.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_01_02_01/Lemmas/IntegerExponentFromDomain.lean) | Section 1.1.2.1: if the integrand is defined near a point, its exponent is an integer. |
 | [`Chapter01/Section01_01_02_01/Lemmas/ReciprocalSquare.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_01_02_01/Lemmas/ReciprocalSquare.lean) | `1/(a + b x²)` and powers of `a + b x²`. |
+| [`Chapter01/Section01_01_02_03/Lemmas/CubeRootQuadraticArctanhForm.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_01_02_03/Lemmas/CubeRootQuadraticArctanhForm.lean) | `1/((a + b x²)^(1/3) (c + d x²))` with `b c = -3 a d` and `b/a > 0`. |
 | [`Chapter01/Section01_01_02_04/RuleLemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_01_02_04/RuleLemmas.lean) | Section 1.1.2.4, about the statements of its rules: where the results of rules 2 and 3 are undefined. |
 | [`Chapter01/Section01_01_02_09/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_01_02_09/Lemmas.lean) | Section 1.1.2.9: a power shifted by one half, as a root. |
 | [`Chapter01/Section01_01_03/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_01_03/Lemmas.lean) | Section 1.1.3: exponents of `x` with the sign changed. |
 | [`Chapter01/Section01_01_03_02/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_01_03_02/Lemmas.lean) | Section 1.1.3.2: `1 - x⁴` is positive near 0. |
 | [`Chapter01/Section01_01_03_03/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_01_03_03/Lemmas.lean) | Section 1.1.3.3: where a product of two powers is defined. |
+| [`Chapter01/Section01_01_03_04/Lemmas/CubicSquareRootAwayFromBranchCuts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_01_03_04/Lemmas/CubicSquareRootAwayFromBranchCuts.lean) | `x/((a + b x³) √(c + d x³))` with `a d = 4 b c` over ℂ. |
+| [`Chapter01/Section01_01_03_04/Lemmas/CubicSquareRootLogarithms.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_01_03_04/Lemmas/CubicSquareRootLogarithms.lean) | `x/((a + b x³) √(c + d x³))` over ℝ with real logarithms. |
 | [`Chapter01/Section01_01_03_04/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_01_03_04/Lemmas.lean) | Section 1.1.3.4: a sum of exponents in `x^m (a + b x^n)^p (c + d x^n)^q`. |
 | [`Chapter01/Section01_01_03_05/Lemmas/BinomialFactorReduction.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_01_03_05/Lemmas/BinomialFactorReduction.lean) | Section 1.1.3.5: a reduction with a binomial factor and a linear remainder. |
 | [`Chapter01/Section01_01_03_05/Lemmas/ComplexIntegerExponents.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_01_03_05/Lemmas/ComplexIntegerExponents.lean) | Section 1.1.3.5: the exponents `k + 1` and `k - 1` over the complex numbers. |
