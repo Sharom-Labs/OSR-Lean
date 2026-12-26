@@ -18707,3 +18707,4 @@ integration.rubi01_03_03Rule023PowerOfXPowerSumRewritingComplexConstantN	Constan
 integration.rubi01_02_01_05Rule021LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedFormAwayFromBranchCuts	=5902
 integration.rubi01_02_01_05Rule053LinearOverProductOfCubeRootOfQuadraticAndQuadraticClosedFormAwayFromBranchCuts	=5902
 integration.rubi04_05_03_01Rule009CscTimesLinearInCscOverSqrtOfLinearInCscClosedFormRealCharts	corrected: Real elliptic F and E closed form in both sign charts, with no extra exclusions. The real formula also works when the two affine weight coefficients are arbitrary.
+integration.rubi04_05_03_01Rule011CscTimesPowerOfLinearInCscTimesLinearInCscClosedFormRealCharts	corrected: Real Appell F1 closed form. The sign of sine and the sign of the affine base at the sine extremum select the chart, with no extra exclusions. The formula also allows any affine weight and all nonintegral exponents.
