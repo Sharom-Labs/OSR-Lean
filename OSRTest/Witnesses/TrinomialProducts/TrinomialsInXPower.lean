@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules001To067AndVersion4_16Rules011To012
+public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules039To067AndVersion4_16Rules011To012WithPowersOfBinomialAndTrinomial
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules001To115AndUnreleasedRules119To120AndVersion4_16Rules011To084
 public import OSR.Rubi.Chapter01.Section01_02_03_05.ProofsRules002To008OfTrinomialPowerInClosedForm
 public import OSR.Toolkit.RuleApplicability

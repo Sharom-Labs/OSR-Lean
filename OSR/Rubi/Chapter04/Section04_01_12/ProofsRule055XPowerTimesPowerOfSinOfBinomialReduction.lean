@@ -1,7 +1,7 @@
 module
 
 public import OSR.FractionalPower.Functions
-public import OSR.Rubi.Chapter04.Section04_01_12.StatedRules003To094
+public import OSR.Rubi.Chapter04.Section04_01_12.StatedRules055To094OfPowerTimesPowersOfSinOrCosOfBinomial
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
 import OSR.Toolkit.General

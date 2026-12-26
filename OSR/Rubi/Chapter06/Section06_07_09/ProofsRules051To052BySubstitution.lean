@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter06.Section06_07_09.StatedRules001To096
+public import OSR.Rubi.Chapter06.Section06_07_09.StatedRules051To096WithHyperbolicFunctionsOfOtherArguments
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.SubstitutionRule

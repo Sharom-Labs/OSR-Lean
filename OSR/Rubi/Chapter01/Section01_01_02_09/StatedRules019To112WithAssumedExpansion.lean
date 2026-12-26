@@ -1,8 +1,9 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Heads.Rewrites
-public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules001To116
+public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules001To027WithPowersOfLinearAndQuadraticBinomial
+public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules066To090WithPowersOfLinearAndQuadraticBinomial
+public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules091To116WithPowersOfLinear
 
 @[expose] public section
 

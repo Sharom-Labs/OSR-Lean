@@ -1,6 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter06.Section06_07_09.ProofsRules080To096
+public import OSR.Rubi.Chapter06.Section06_07_09.StatedRules001To014OfLinearPower
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.Rubi.Chapter06.Section06_07_09.ProofsRules046To089ByRewriting

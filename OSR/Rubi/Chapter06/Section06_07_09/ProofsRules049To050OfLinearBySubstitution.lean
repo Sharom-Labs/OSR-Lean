@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter06.Section06_07_09.StatedRules001To096
+public import OSR.Rubi.Chapter06.Section06_07_09.StatedRules029To050WithProductsOfHyperbolicFunctions
 public import OSR.SymDeriv
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
