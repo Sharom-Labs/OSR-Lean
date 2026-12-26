@@ -118,4 +118,54 @@ theorem rubi01_02_03_04Rule108XPowerTimesBinomialPowerTimesTrinomialPowerRewriti
     rw [mul_inv] at he
     linear_combination (P.pow t m * P.pow (d + e * X t) q) * he
 
+private def reversedTrinomialSampleHeads : HeadInterpretation ℂ :=
+  { HeadInterpretation.none with fn := fun _ _ => 0, fnDefined := fun _ _ => True }
+
+private noncomputable def reversedTrinomialSample : String → ℂ
+  | "mn" => -1
+  | "mn2" => -2
+  | "p" | "q" => 1 * 2⁻¹
+  | _ => 1
+
+private theorem reversedTrinomialSample_noninteger : ¬ ∃ k : ℤ, (1 * 2⁻¹ : ℂ) = k := by
+  rintro ⟨k, hk⟩
+  have hr := congrArg Complex.re hk
+  norm_num [Complex.inv_re, Complex.normSq_apply] at hr
+  have : (2 * k : ℤ) = 1 := by exact_mod_cast (show (2 : ℝ) * k = 1 by linarith)
+  omega
+
+/-- A nonzero source instance with `k(p) = 0` at `x = 1`. -/
+theorem rubi01_02_03_04Rule108XPowerTimesBinomialPowerTimesTrinomialPowerRewritingAwayFromBranchCuts_applies_complex :
+    let r := rubi01_02_03_04Rule108XPowerTimesBinomialPowerTimesTrinomialPowerRewritingAwayFromBranchCuts
+    ∃ (E : HeadInterpretation ℂ) (env : String → ℂ),
+      let I := FieldInterpretation.complex.withHeadInterpretation E
+      let P := PowerExtension.complexWithHeads E
+      (∀ c ∈ r.conditions, ConditionHoldsWithPowers I P env c) ∧
+        DefinedWithPowers I P env (undefinedOnBranchCutsOf r.body r.offCutComplex) ∧
+        evalWithPowers I P env r.body ≠ 0 := by
+  refine ⟨reversedTrinomialSampleHeads, reversedTrinomialSample, ?_, ?_, ?_⟩
+  · simp only [rubi01_02_03_04Rule108XPowerTimesBinomialPowerTimesTrinomialPowerRewritingAwayFromBranchCuts,
+      rubi01_02_03_04Rule108XPowerTimesBinomialPowerTimesTrinomialPowerRewriting, List.mem_cons, List.not_mem_nil,
+      or_false, forall_eq_or_imp, forall_eq]
+    read_rule
+    norm_num [reversedTrinomialSample, reversedTrinomialSampleHeads, FieldInterpretation.withHeadInterpretation,
+      FieldInterpretation.complex, intValue?_eq_some_iff]
+    exact fun k hk => reversedTrinomialSample_noninteger ⟨k, by simpa using hk⟩
+  · apply (definedWithPowers_undefinedOnBranchCutsOf_complex _ _).2
+    refine ⟨?_, ?_⟩
+    · simp only [rubi01_02_03_04Rule108XPowerTimesBinomialPowerTimesTrinomialPowerRewritingAwayFromBranchCuts,
+        rubi01_02_03_04Rule108XPowerTimesBinomialPowerTimesTrinomialPowerRewriting]
+      read_rule
+      norm_num [reversedTrinomialSample, PowerExtension.complexWithHeads, Complex.mem_slitPlane_iff]
+    · intro u hu
+      simp only [rubi01_02_03_04Rule108XPowerTimesBinomialPowerTimesTrinomialPowerRewritingAwayFromBranchCuts,
+        List.mem_cons, List.not_mem_nil, or_false] at hu
+      obtain rfl | rfl := hu <;>
+        norm_num [DefinedWithPowers, evalWithPowers, reversedTrinomialSample, PowerExtension.complexWithHeads,
+          Complex.mem_slitPlane_iff, Complex.cpow_ofNat]
+  · simp only [rubi01_02_03_04Rule108XPowerTimesBinomialPowerTimesTrinomialPowerRewritingAwayFromBranchCuts,
+      rubi01_02_03_04Rule108XPowerTimesBinomialPowerTimesTrinomialPowerRewriting]
+    read_rule
+    norm_num [reversedTrinomialSample, PowerExtension.complexWithHeads, Complex.cpow_ne_zero_iff]
+
 end OSR.Rubi
