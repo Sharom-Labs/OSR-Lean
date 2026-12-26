@@ -5,7 +5,7 @@ public import OSR.Toolkit.ReductionFormula
 import OSR.Decide
 import OSR.FractionalPower.RealCounterexample
 import OSR.IntegrationFindings
-import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRules001To025AndVersion4_16Rules008To014OfXPowerByReduction
+import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRules014To016OfQuarticTrinomialPower
 import OSR.Toolkit.AddedTerm
 import OSR.Toolkit.DefinedCondition
 import OSR.Toolkit.FactorSlope
@@ -16,6 +16,7 @@ import OSR.Toolkit.LinearCombinationRoots
 import OSR.Toolkit.QuarticRootFactors
 import OSR.Toolkit.RootQuotient
 import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.TrinomialProducts
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

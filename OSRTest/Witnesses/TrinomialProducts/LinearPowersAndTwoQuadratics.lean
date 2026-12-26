@@ -2,7 +2,7 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_02_01_04.ProofsRules001To031
 public import OSR.Rubi.Chapter01.Section01_02_01_04.ProofsRules032To041
-public import OSR.Rubi.Chapter01.Section01_02_01_05.ProofsRules001To033
+public import OSR.Rubi.Chapter01.Section01_02_01_05.ProofsRules001To004OfLinearPowerByRewriting
 public import OSR.Rubi.Chapter01.Section01_02_01_07Version4_16.ProofsVersion4_16Rule027QuadraticOverProductOfQuadraticAndSqrtQuadraticExpansion
 public import OSR.Rubi.Chapter01.Section01_02_01_07Version4_16.ProofsVersion4_16Rule028QuadraticBinomialOverProductOfQuadraticAndSqrtQuadraticExpansion
 import Mathlib.Data.String.Basic

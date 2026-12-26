@@ -2,10 +2,8 @@ module
 
 public import OSR.Rubi.Chapter09.Section09_01Version4_16.StatedVersion4_16Rules009To027
 public import OSR.Toolkit.LinearCombinationFunctions
-public import OSR.Toolkit.Provenance
 import OSR.IntegrationFindings
-import OSR.Toolkit.LinearSplitRules
-import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsRules002To028ByRewriting
+import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsRules002To003OfTrinomialPowerByRewriting
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LinearCombinationRoots
 import OSR.Toolkit.WeakerConditions
