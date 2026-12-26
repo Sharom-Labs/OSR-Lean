@@ -1164,7 +1164,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 
 def rubi01_04_03Rule031SqrtOfProductOfXAndSumOfXAndSqrtQuadraticBinomialOverProductOfXAndSqrtQuadraticBinomialRewritingCopyFrom01_03_03.heads : List HeadSemantics := []
 
-/-- Instance: `a = b = c = d = e = 1`, at `x = 1`. -/
+/-- Instance: `a = -1`, `b = c = d = e = 1`, at `x = 1`. -/
 theorem rubi01_04_03Rule031SqrtOfProductOfXAndSumOfXAndSqrtQuadraticBinomialOverProductOfXAndSqrtQuadraticBinomialRewritingCopyFrom01_03_03_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_03Rule031SqrtOfProductOfXAndSumOfXAndSqrtQuadraticBinomialOverProductOfXAndSqrtQuadraticBinomialRewritingCopyFrom01_03_03.heads rubi01_04_03Rule031SqrtOfProductOfXAndSumOfXAndSqrtQuadraticBinomialOverProductOfXAndSqrtQuadraticBinomialRewritingCopyFrom01_03_03 .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_04_03Rule031SqrtOfProductOfXAndSumOfXAndSqrtQuadraticBinomialOverProductOfXAndSqrtQuadraticBinomialRewritingCopyFrom01_03_03.heads], fun E _ => ?_⟩
   refine (InterpretationLaws.complexWithHeads E).reductionHolds_of_linear_combination (by decide) fun env _ t hF => ?_

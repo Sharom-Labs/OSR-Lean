@@ -1,7 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules014To055AndUnreleasedRule065AndVersion4_16Rules050To051
 public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedMonomialRoot
+public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules014To055AndUnreleasedRule065AndVersion4_16Rules050To051
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.MonomialTower
 public import OSR.Toolkit.RootSubstitution
@@ -216,6 +216,22 @@ theorem rubi01_01_03_01Rule055BinomialPowerSubstitution_holds_real : rubi01_01_0
   refine ⟨.inl c0, .inl w0, T.1, T.2.trans ?_⟩
   rw [inv_mul_cancel₀ (mul_ne_zero n0 q0)]; exact Real.rpow_one _
 
+/-- Instance: `a=b=c=q=1`, `n=1/2`, at `x=1`. -/
+theorem rubi01_01_03_01Rule055BinomialPowerSubstitutionSmallExponents_holds_real : rubi01_01_03_01Rule055BinomialPowerSubstitutionSmallExponents.HoldsForAllExponents .real := by
+  refine rubi01_01_03_01Rule055BinomialPowerSubstitution_holds_of_laws InterpretationLaws.real fun env hc => ?_
+  simp only [rubi01_01_03_01Rule055BinomialPowerSubstitutionSmallExponents] at hc
+  read_rule at hc
+  generalize env "c" = c, env "n" = n, env "q" = q at hc ⊢
+  obtain ⟨hn, c0, q0, -, -, -, -⟩ := hc
+  have n0 : n ≠ 0 := fun h => hn ⟨0, by simp [h]⟩
+  refine ⟨n0, q0, fun v h1 h2 => ?_⟩
+  have u0 := h2.resolve_right fun h => hn h.2
+  have w0 : 0 < PowerExtension.real.pow (c * PowerExtension.real.pow v q) n * (PowerExtension.real.pow c n)⁻¹ :=
+    mul_pos (Real.rpow_pos_of_pos u0 _) (inv_pos.2 (Real.rpow_pos_of_pos c0 _))
+  have T := PowersOfPowerMultiplyAt.real w0 (n * q)⁻¹ (n * q)
+  refine ⟨.inl c0, .inl w0, T.1, T.2.trans ?_⟩
+  rw [inv_mul_cancel₀ (mul_ne_zero n0 q0)]; exact Real.rpow_one _
+
 theorem rubi01_01_03_01Rule055BinomialPowerSubstitutionSmallExponents_holds_complex : rubi01_01_03_01Rule055BinomialPowerSubstitutionSmallExponents.HoldsForAllExponents .complex := by
   refine rubi01_01_03_01Rule055BinomialPowerSubstitution_holds_of_laws InterpretationLaws.complex fun env hc => ?_
   simp only [rubi01_01_03_01Rule055BinomialPowerSubstitutionSmallExponents] at hc
@@ -301,6 +317,22 @@ theorem rubi01_01_03_01Version4_16Rule051BinomialPowerSubstitution_holds_real : 
   read_rule at hc
   generalize env "c" = c, env "n" = n, env "q" = q at hc ⊢
   obtain ⟨hn, c0, q0⟩ := hc
+  have n0 : n ≠ 0 := fun h => hn ⟨0, by simp [h]⟩
+  refine ⟨n0, q0, fun v h1 h2 => ?_⟩
+  have u0 := h2.resolve_right fun h => hn h.2
+  have w0 : 0 < PowerExtension.real.pow (c * PowerExtension.real.pow v q) n * (PowerExtension.real.pow c n)⁻¹ :=
+    mul_pos (Real.rpow_pos_of_pos u0 _) (inv_pos.2 (Real.rpow_pos_of_pos c0 _))
+  have T := PowersOfPowerMultiplyAt.real w0 (n * q)⁻¹ (n * q)
+  refine ⟨.inl c0, .inl w0, T.1, T.2.trans ?_⟩
+  rw [inv_mul_cancel₀ (mul_ne_zero n0 q0)]; exact Real.rpow_one _
+
+/-- Instance: `a=b=c=q=1`, `n=1/2`, at `x=1`. -/
+theorem rubi01_01_03_01Version4_16Rule051BinomialPowerSubstitutionSmallExponents_holds_real : rubi01_01_03_01Version4_16Rule051BinomialPowerSubstitutionSmallExponents.HoldsForAllExponents .real := by
+  refine rubi01_01_03_01Version4_16Rule051BinomialPowerSubstitution_holds_of_laws InterpretationLaws.real fun env hc => ?_
+  simp only [rubi01_01_03_01Version4_16Rule051BinomialPowerSubstitutionSmallExponents] at hc
+  read_rule at hc
+  generalize env "c" = c, env "n" = n, env "q" = q at hc ⊢
+  obtain ⟨hn, c0, q0, -, -, -, -⟩ := hc
   have n0 : n ≠ 0 := fun h => hn ⟨0, by simp [h]⟩
   refine ⟨n0, q0, fun v h1 h2 => ?_⟩
   have u0 := h2.resolve_right fun h => hn h.2
