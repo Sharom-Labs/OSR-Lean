@@ -2,7 +2,7 @@ module
 
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter04.Section04_01_01_02.StatedRules001To038
-import Mathlib.Tactic.TypeStar
+public import OSR.Toolkit.RationalHalfAngle
 import OSR.Toolkit.SubstitutionValues
 
 @[expose] public section
@@ -13,58 +13,10 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 /-- The unsquared half-angle coordinate avoids the removable `0/0` of the printed coordinate. -/
 def rubi04_01_01_02Rule031OneOverProductOfSqrtCosAndSqrtOfLinearInSinSubstitutionHalfAngleForm : CalculusRule :=
-  let R := rubi04_01_01_02Rule031OneOverProductOfSqrtCosAndSqrtOfLinearInSinSubstitution
-  let X := .var "x"
-  let u := .app2 .mul (.pow (.int 2) (.int (-1))) (.app2 .add (.var "e") (.app2 .mul (.var "f") X))
-  let S := .app1 .sin u
-  let C := .app1 .cos u
-  let Y := .app2 .mul (.app2 .add C S) (.pow (.app2 .add C (.app1 .neg S)) (.int (-1)))
-  let Q := .app2 .add (.int 1) (.pow X (.int 2))
-  let V := .pow Q (.int (-1))
-  let Cos := .app2 .mul (.app2 .mul (.int 2) X) V
-  let Sin := .app2 .mul (.app2 .add (.pow X (.int 2)) (.int (-1))) V
-  let B := .app2 .mul
-    (.app2 .root (.app2 .mul (.var "g") Cos) (.int 2))
-    (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") Sin)) (.int 2))
-  let K := .app2 .mul (.int 2) (.pow (.var "f") (.int (-1)))
-  { R with
-    id := R.id ++ "HalfAngleForm"
-    conditions := [.ne (.var "f") (.int 0)]
-    result := .app2 .mul K (.var "I1")
-    integrals := [("I1", .app2 .mul V (.pow B (.int (-1))))]
-    substs := [("I1", Y)]
-    description := "Use the unsquared half-angle coordinate, preserving both input square roots" }
-
-private theorem half_angle_coordinate_values {𝕜 : Type*} [Field 𝕜] [CharZero 𝕜]
-    (s c f : 𝕜) (hsc : s^2+c^2=1) (h : c^2-s^2 ≠ 0) (hf : f ≠ 0) :
-    let A := c+s
-    let B := c+-s
-    let Y := A*B⁻¹
-    let Q := 1+Y^2
-    let dy := (-s*(2⁻¹*f)+c*(2⁻¹*f))*B⁻¹ + A*(-1*B^(-2:ℤ)*(-s*(2⁻¹*f) + -(c*(2⁻¹*f))))
-    B ≠ 0 ∧ Q ≠ 0 ∧ (2*Y)*Q⁻¹ = c^2-s^2 ∧ (Y^2 + -1)*Q⁻¹ = 2*s*c ∧ dy = 2⁻¹*f*Q ∧ dy ≠ 0 := by
-  intro A B Y Q dy
-  have hAB : A*B = c^2-s^2 := by dsimp [A, B]; ring
-  have hB : B ≠ 0 := right_ne_zero_of_mul (hAB ▸ h)
-  have hQ : Q = 2*(B^2)⁻¹ := by dsimp [Q, Y]; field_simp; dsimp [A, B]; linear_combination 2*hsc
-  have hQ0 : Q ≠ 0 := by rw [hQ]; exact mul_ne_zero two_ne_zero (inv_ne_zero (pow_ne_zero 2 hB))
-  have hy : dy = 2⁻¹*f*Q := by
-    dsimp only [dy]
-    rw [hQ]
-    simp only [zpow_neg, zpow_ofNat]
-    field_simp
-    dsimp [A, B]
-    linear_combination 2*hsc
-  refine ⟨hB, hQ0, ?_, ?_, hy, by rw [hy]; exact mul_ne_zero (mul_ne_zero (inv_ne_zero two_ne_zero) hf) hQ0⟩
-  · rw [hQ]
-    dsimp only [Y]
-    field_simp
-    exact hAB
-  · rw [hQ]
-    dsimp only [Y]
-    field_simp
-    dsimp [A, B]
-    ring
+  rationalHalfAngleRule rubi04_01_01_02Rule031OneOverProductOfSqrtCosAndSqrtOfLinearInSinSubstitution fun c s =>
+    .pow (.app2 .mul
+      (.app2 .root (.app2 .mul (.var "g") c) (.int 2))
+      (.app2 .root (.app2 .add (.var "a") (.app2 .mul (.var "b") s)) (.int 2))) (.int (-1))
 
 private theorem sqrt_cos_sin_half_angle_holds {𝕜 : Type} [RCLike 𝕜] [CharZero 𝕜]
     {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) (hM : NonzeroDerivativeMapsAreOpen 𝕜) :
@@ -77,7 +29,7 @@ private theorem sqrt_cos_sin_half_angle_holds {𝕜 : Type} [RCLike 𝕜] [CharZ
   refine L.substitution_holds_of_locally_constant_factor hM (zs := [])
     (fun _ _ _ h => ⟨h, rfl, by simp⟩) _ (by rfl) (by decide) fun env hc t ht _ => ?_
   simp only [List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true, forall_true_left]
-  simp only [rubi04_01_01_02Rule031OneOverProductOfSqrtCosAndSqrtOfLinearInSinSubstitutionHalfAngleForm] at hc ht ⊢
+  simp only [rubi04_01_01_02Rule031OneOverProductOfSqrtCosAndSqrtOfLinearInSinSubstitutionHalfAngleForm, rationalHalfAngleRule] at hc ht ⊢
   slope_values [rubi04_01_01_02Rule031OneOverProductOfSqrtCosAndSqrtOfLinearInSinSubstitution] at hc ht ⊢
   generalize env "a" = a, env "b" = b, env "e" = e, env "f" = f, env "g" = g at *
   have hf : f ≠ 0 := hc
@@ -91,7 +43,7 @@ private theorem sqrt_cos_sin_half_angle_holds {𝕜 : Type} [RCLike 𝕜] [CharZ
   have hC : I.cos (e+f*x) ≠ 0 := right_ne_zero_of_mul
     (L.ne_zero_of_root_ne_zero hx.1.1 (left_ne_zero_of_mul hx.2))
   have hC' : I.cos u^2 - I.sin u^2 ≠ 0 := hcos ▸ hC
-  have H := half_angle_coordinate_values (I.sin u) (I.cos u) f (L.fn.sq u) hC' hf
+  have H := rational_half_angle_values (I.sin u) (I.cos u) f (L.fn.sq u) hC' hf
   obtain ⟨hB, hQ, hCeq, hSeq, hDy, hDy0⟩ := H
   dsimp [u] at hCeq hSeq hDy hDy0 hQ hB hcos hsin
   simp only [hCeq, hSeq, ← hcos, ← hsin, one_mul]
