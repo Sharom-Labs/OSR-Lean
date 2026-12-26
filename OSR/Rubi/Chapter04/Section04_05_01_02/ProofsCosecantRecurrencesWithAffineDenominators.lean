@@ -1,6 +1,9 @@
 module
 
+public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules031To050WithPowersOfCscAndLinearInCsc
 public import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules032To034OfCscPowerAndLinearInCscByReduction
+public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules051To066WithPowersOfCscAndLinearInCsc
+public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules067To085WithPowersOfCsc
 public import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.TrigReduction
 import OSR.Toolkit.Trigonometric

@@ -1,5 +1,6 @@
 module
 
+public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules031To050WithPowersOfCscAndLinearInCsc
 public import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRule051CscSquaredTimesPowerOfLinearInCscReduction
 public import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRule054CscCubedTimesPowerOfLinearInCscReduction
 public import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules007To008OfCsc

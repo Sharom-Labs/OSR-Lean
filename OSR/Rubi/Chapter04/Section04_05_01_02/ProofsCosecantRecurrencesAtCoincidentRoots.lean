@@ -1,5 +1,7 @@
 module
 
+public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules017To030WithPowersOfLinearInCscAndCsc
+public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules031To050WithPowersOfCscAndLinearInCsc
 public import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules024To025OfPowerOfLinearInCscAndCscPowerByReduction
 public import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules029To031OfPowerOfLinearInCscAndCscPowerByReduction
 import OSR.Toolkit.Trigonometric
