@@ -2,22 +2,6 @@
 
 Easy rules over ℝ in unclaimed units, each with a close proved rule to copy from. Claim the unit (the whole file) first; at most two picks per unit.
 
-## [Chapter01.Section01_01_01_02.ProofsRules001To029OfTwoLinearPowers](units/Chapter01.Section01_01_01_02.ProofsRules001To029OfTwoLinearPowers.md)
-
-### 1.1.1.2 #9 `rubi01_01_01_02Rule009OneOverTwoSqrtsOfLinearClosedForm` (easy)
-
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi01_01_01_02Rule009OneOverTwoSqrtsOfLinearClosedForm_holds_real_integer_exponents`, `rubi01_01_01_02Rule009OneOverTwoSqrtsOfLinearClosedForm_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
-- Exponents: no symbolic exponent: a v1 proof is complete.
-- Closest proved rule: 1.1.1.2 #21, `OSR.Rubi.rubi01_01_01_02Version4_16Rule021OneOverTwoSqrtsOfLinearClosedForm_holds_real_integer_exponents` in `OSR.Rubi.Chapter01.Section01_01_01_02.ProofsVersion4_16Rules010To023OfTwoLinearPowers` (similarity 0.74).
-- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
-
-```
-pattern:    Int[Multiply[1, Power[Multiply[Sqrt[Add[a_, Multiply[b., x_]]], Sqrt[Add[c_, Multiply[d., x_]]]], -1]], x_symbol]
-conditions: {FreeQ[{a, b, c, d}, x], EqQ[Add[Multiply[b, c], Multiply[a, d]], 0], GtQ[a, 0], GtQ[Multiply[d, Power[b, -1]], 0]}
-result:     Multiply[Acosh[Multiply[b, x, Power[a, -1]]], Power[Multiply[b, Sqrt[Multiply[d, Power[b, -1]]]], -1]]
-```
-
 ## [Chapter04.Section04_05_02_02.ProofsRules001To025OfCsc](units/Chapter04.Section04_05_02_02.ProofsRules001To025OfCsc.md)
 
 ### 4.5.2.2 #4 `rubi04_05_02_02Rule004CscTimesPowerOfLinearInCscTimesSqrtOfLinearInCscClosedForm` (easy)
@@ -82,22 +66,6 @@ conditions: {FreeQ[{a, b, c, d, e, j, m, n, p}, x], EqQ[jn, Add[j, n]], Not[Inte
 result:     Multiply[c, Power[e, Add[j, Multiply[-1, 1]]], Power[Multiply[e, x], Add[m, Multiply[-1, j], 1]], Power[Add[Multiply[a, Power[x, j]], Multiply[b, Power[x, Add[j, n]]]], Add[p, 1]], Power[Multiply[a, Add[m, Multiply[j, p], 1]], -1]]
 ```
 
-## [Chapter01.Section01_01_03_01.ProofsRules001To029](units/Chapter01.Section01_01_03_01.ProofsRules001To029.md)
-
-### 1.1.3.1 #31 `rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedForm` (easy)
-
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedForm_holds_real_integer_exponents`, `rubi01_01_03_01Rule031OneOverCubeRootOfCubicBinomialClosedForm_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
-- Exponents: no symbolic exponent: a v1 proof is complete.
-- Closest proved rule: 1.1.3.1 #29, `OSR.Rubi.rubi01_01_03_01Rule029OneOverSqrtBinomialExpansionAnyCoefficients_holds_real` in `OSR.Rubi.Chapter01.Section01_01_03_01.ProofsRules005To029ByExpansion` (similarity 0.8).
-- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
-
-```
-pattern:    Int[Multiply[1, Power[Power[Add[a_, Multiply[b., Power[x_, 3]]], Multiply[1, Power[3, -1]]], -1]], x_symbol]
-conditions: {FreeQ[{a, b}, x]}
-result:     Add[Multiply[Atan[Multiply[Add[1, Multiply[2, Rt[b, 3], x, Power[Power[Add[a, Multiply[b, Power[x, 3]]], Multiply[1, Power[3, -1]]], -1]]], Power[Sqrt[3], -1]]], Power[Multiply[Sqrt[3], Rt[b, 3]], -1]], Multiply[-1, Log[Add[Power[Add[a, Multiply[b, Power[x, 3]]], Multiply[1, Power[3, -1]]], Multiply[-1, Rt[b, 3], x]]], Power[Multiply[2, Rt[b, 3]], -1]]]
-```
-
 ## [Chapter01.Section01_04_01.ProofsRules023To061BySubstitution](units/Chapter01.Section01_04_01.ProofsRules023To061BySubstitution.md)
 
 ### 1.4.1 #40 `rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewriting` (easy)
@@ -113,36 +81,4 @@ result:     Add[Multiply[Atan[Multiply[Add[1, Multiply[2, Rt[b, 3], x, Power[Pow
 pattern:    Int[Multiply[Power[Multiply[a., v_], m_], Power[Multiply[b., v_], n_], Fx.], x_symbol]
 conditions: {FreeQ[{a, b, m, n}, x], Not[IntegerQ[m]], Not[IntegerQ[n]], Not[IntegerQ[Add[m, n]]]}
 result:     Star[Multiply[Power[b, IntPart[n]], Power[Multiply[b, v], FracPart[n]], Power[Multiply[Power[a, IntPart[n]], Power[Multiply[a, v], FracPart[n]]], -1]], Int[Multiply[Power[Multiply[a, v], Add[m, n]], Fx], x]]
-```
-
-## [Chapter01.Section01_01_01_03.ProofsRules001To025](units/Chapter01.Section01_01_01_03.ProofsRules001To025.md)
-
-### 1.1.1.3 #8 `rubi01_01_01_03Rule008LinearTimesSqrtLinearOverSqrtLinearClosedForm` (easy)
-
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi01_01_01_03Rule008LinearTimesSqrtLinearOverSqrtLinearClosedForm_holds_real_integer_exponents`, `rubi01_01_01_03Rule008LinearTimesSqrtLinearOverSqrtLinearClosedForm_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
-- Exponents: no symbolic exponent: a v1 proof is complete.
-- Closest proved rule: 1.1.1.3 #33, `OSR.Rubi.rubi01_01_01_03Version4_16Rule033OneOverProductOfLinearAndSqrtLinearAndFourthRootOfLinearRewriting_holds_real` in `OSR.Rubi.Chapter01.Section01_01_01_03.ProofsLocallyConstantFactor` (similarity 0.76).
-- Finding: nonzero: RUBI's pattern cannot match with b = 0 or d = 0 or f = 0, because Mathematica evaluates 0 u to 0, u^0 to 1, and 0 + u to u; so the statement has the conditions b ≠ 0, d ≠ 0, f ≠ 0, which RUBI's rule leaves to its pattern.
-
-```
-pattern:    Int[Multiply[Add[a., Multiply[b., x_]], Sqrt[Add[c_, Multiply[d., x_]]], Power[Sqrt[Add[e_, Multiply[f., x_]]], -1]], x_]
-conditions: {FreeQ[{a, b, c, d, e, f}, x], EqQ[Add[Multiply[d, e], Multiply[c, f]], 0], GtQ[c, 0], GtQ[e, 0]}
-result:     Add[Multiply[Sqrt[Multiply[c, e]], Add[Multiply[b, f, x], Multiply[-1, 2, Add[Multiply[b, e], Multiply[-1, a, f]]]], Sqrt[Add[Power[e, 2], Multiply[-1, Power[f, 2], Power[x, 2]]]], Power[Multiply[2, e, Power[f, 2]], -1]], Multiply[-1, Sqrt[Multiply[c, e]], Add[Multiply[b, e], Multiply[-1, 2, a, f]], Asin[Multiply[f, x, Power[e, -1]]], Power[Multiply[2, Power[f, 2]], -1]]]
-```
-
-## [Chapter01.Section01_01_03_03.ProofsRules001To027OfTwoBinomialPowers](units/Chapter01.Section01_01_03_03.ProofsRules001To027OfTwoBinomialPowers.md)
-
-### 1.1.3.3 #37 `rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedForm` (easy)
-
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedForm_holds_real_integer_exponents`, `rubi01_01_03_03Rule037SqrtQuarticBinomialOverQuarticBinomialClosedForm_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
-- Exponents: no symbolic exponent: a v1 proof is complete.
-- Closest proved rule: 1.1.3.3 #41, `OSR.Rubi.rubi01_01_03_03Rule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansionAnyCoefficients_holds_real` in `OSR.Rubi.Chapter01.Section01_01_03_03.ProofsRule041OneOverProductOfSqrtQuarticBinomialAndQuarticBinomialExpansion` (similarity 0.8).
-- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
-
-```
-pattern:    Int[Multiply[Sqrt[Add[a_, Multiply[b., Power[x_, 4]]]], Power[Add[c_, Multiply[d., Power[x_, 4]]], -1]], x_symbol]
-conditions: {FreeQ[{a, b, c, d}, x], EqQ[Add[Multiply[b, c], Multiply[a, d]], 0], NegQ[Multiply[a, b]]}
-result:     With[{Set[q, Rt[Multiply[-1, a, b], 4]]}, Add[Multiply[a, Power[Multiply[2, c, q], -1], Atan[Multiply[q, x, Add[a, Multiply[Power[q, 2], Power[x, 2]]], Power[Multiply[a, Sqrt[Add[a, Multiply[b, Power[x, 4]]]]], -1]]]], Multiply[a, Power[Multiply[2, c, q], -1], Atanh[Multiply[q, x, Add[a, Multiply[-1, Power[q, 2], Power[x, 2]]], Power[Multiply[a, Sqrt[Add[a, Multiply[b, Power[x, 4]]]]], -1]]]]]]
 ```
