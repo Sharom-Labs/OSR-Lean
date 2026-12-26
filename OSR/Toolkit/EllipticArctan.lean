@@ -2,7 +2,6 @@ module
 
 public import OSR.Heads.EllipticE
 public import OSR.Toolkit.BranchCuts
-
 import OSR.SymDeriv
 import OSR.Toolkit.Elliptic
 import OSR.Toolkit.RewrittenFunctions
