@@ -2,8 +2,8 @@ module
 
 public import OSR.Toolkit.BranchCuts
 public import OSR.Toolkit.DefinedCondition
-public import OSR.Toolkit.HalfPower
 public import OSR.Toolkit.LocallyConstantBases
+import OSR.Toolkit.HalfPower
 
 @[expose] public section
 

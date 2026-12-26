@@ -1,10 +1,10 @@
 module
 
+public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules001To115AndUnreleasedRules119To120AndVersion4_16Rules011To084
-public import OSR.Toolkit.HalfPowerExpansionOnSlit
-import OSR.Toolkit.LinearCombinationNear
-import OSR.Toolkit.PowerSplit
 import OSR.Toolkit.ComplexSquareRoots
+import OSR.Toolkit.HalfPowerExpansionOnSlit
+import OSR.Toolkit.PowerSplit
 import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
