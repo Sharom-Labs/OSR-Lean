@@ -239,4 +239,66 @@ theorem rubi01_01_03_01Rule026OneOverSqrtQuarticBinomialClosedForm_not_holds_com
   have hn := bad.2.1.1.1
   norm_num [Complex.mem_slitPlane_iff, Complex.div_re, Complex.div_im, Complex.normSq_apply] at hn
 
+/-- Use the principal-root ratio form, retaining the integer condition on the coefficient. -/
+def rubi01_01_03_01Rule025OneOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts : CalculusRule :=
+  { rubi01_01_03_01Rule025OneOverSqrtQuarticBinomialClosedForm with
+    id := rubi01_01_03_01Rule025OneOverSqrtQuarticBinomialClosedForm.id ++ "AwayFromBranchCuts"
+    result := rubi01_01_03_01Rule026OneOverSqrtQuarticBinomialClosedForm.result
+    offCutComplex := scaledArcsineAxisCuts "x" }
+
+def rubi01_01_03_01Rule025OneOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts.heads : List HeadSemantics := rubi01_01_03_01Rule025OneOverSqrtQuarticBinomialClosedForm.heads
+
+theorem rubi01_01_03_01Rule025OneOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule025OneOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts.heads rubi01_01_03_01Rule025OneOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts .complex := by
+  refine ⟨ellipticF_allHeadsHaveMeaning_complex, fun E hE => ⟨branchCutsAreThin_scaledArcsineAxisCuts, ?_⟩⟩
+  intro env hc t hF
+  have hsub : ∀ c ∈ rubi01_01_03_01Rule026OneOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts.conditions,
+      ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env c := by
+    intro c hm
+    apply hc c
+    simp [rubi01_01_03_01Rule026OneOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts, rubi01_01_03_01Rule026OneOverSqrtQuarticBinomialClosedForm] at hm
+    rcases hm with rfl | rfl <;> simp [CalculusRule.awayFromBranchCuts, rubi01_01_03_01Rule025OneOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts, rubi01_01_03_01Rule025OneOverSqrtQuarticBinomialClosedForm]
+  exact rubi01_01_03_01Rule026OneOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts_holds_complex.2 E hE |>.2 env hsub t hF
+
+theorem rubi01_01_03_01Rule025OneOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts_applies_complex :
+    ∃ env, RuleAppliesAt FieldInterpretation.complex rubi01_01_03_01Rule025OneOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts env (2 + Complex.I) := by
+  have hs : ((-1 + (2 + Complex.I) ^ 4 : ℂ)).im ≠ 0 := by
+    norm_num [pow_succ, Complex.mul_re, Complex.mul_im]
+  refine ⟨scaledArcsineSample, ?_, ?_⟩
+  · norm_num [rubi01_01_03_01Rule025OneOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts, rubi01_01_03_01Rule025OneOverSqrtQuarticBinomialClosedForm, scaledArcsineSample, Condition.Holds,
+      Defined, eval, FieldInterpretation.complex, intValue?_neg_one_complex, intValue?_two_complex, complex_sqrt_one,
+      show intValue? (1 : ℂ) = some 1 from (intValue?_eq_some_iff _ _).mpr (by norm_num)]
+  · filter_upwards [scaled_arcsine_sample_near (Complex.mem_slitPlane_iff.2 (Or.inr hs))] with x hx
+    norm_num [rubi01_01_03_01Rule025OneOverSqrtQuarticBinomialClosedFormAwayFromBranchCuts, rubi01_01_03_01Rule025OneOverSqrtQuarticBinomialClosedForm, scaledArcsineSample, Defined, eval,
+      FieldInterpretation.complex, intValue?_neg_one_complex, intValue?_two_complex,
+      show intValue? (4 : ℂ) = some 4 from (intValue?_eq_some_iff _ _).mpr (by norm_num),
+      hx, sqrt_ne_zero_of_mem_slitPlane hx]
+
+/-- With `a = -1`, `b = 1`, `x = 2i`, the quartic is 15 but the amplitude root has radicand `-5/2`. -/
+theorem rubi01_01_03_01Rule025OneOverSqrtQuarticBinomialClosedForm_not_holds_complex :
+    ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_01Rule025OneOverSqrtQuarticBinomialClosedForm.heads rubi01_01_03_01Rule025OneOverSqrtQuarticBinomialClosedForm .complex := by
+  intro h
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  let t : ℂ := 2 * Complex.I
+  let I := FieldInterpretation.complex.withHeadInterpretation E
+  let P := PowerExtension.complexWithHeads E
+  have K := PowerDerivativeLaws.complexWithHeads E
+  have hc : ∀ c ∈ rubi01_01_03_01Rule025OneOverSqrtQuarticBinomialClosedForm.conditions, ConditionHoldsWithPowers I P scaledArcsineSample c := by
+    norm_num [rubi01_01_03_01Rule025OneOverSqrtQuarticBinomialClosedForm, scaledArcsineSample, I, P, ConditionHoldsWithPowers, DefinedWithPowers,
+      evalWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex, complex_sqrt_one, intValue?_two_complex,
+      show intValue? (1 : ℂ) = some 1 from (intValue?_eq_some_iff _ _).mpr (by norm_num)]
+  have h2 : t ^ 2 = -4 := by dsimp [t]; rw [mul_pow, Complex.I_sq]; norm_num
+  have h4 : t ^ 4 = 16 := by rw [show t ^ 4 = (t ^ 2) ^ 2 by ring, h2]; norm_num
+  have ht : -1 + t ^ 4 ∈ Complex.slitPlane := by rw [h4]; exact Or.inl (by norm_num)
+  have hF : ∀ᶠ x in 𝓝 t, DefinedWithPowers I P (Function.update scaledArcsineSample "x" x) rubi01_01_03_01Rule025OneOverSqrtQuarticBinomialClosedForm.body := by
+    filter_upwards [scaled_arcsine_sample_near ht] with x hx
+    norm_num [rubi01_01_03_01Rule025OneOverSqrtQuarticBinomialClosedForm, scaledArcsineSample, I, P, DefinedWithPowers, evalWithPowers, FieldInterpretation.complex,
+      FieldInterpretation.withHeadInterpretation, intValue?_neg_one_complex, intValue?_two_complex, complex_pow4,
+      hx, sqrt_ne_zero_of_mem_slitPlane hx]
+  have bad := (h.2 E hE scaledArcsineSample hc t hF).1.self_of_nhds
+  norm_num [rubi01_01_03_01Rule025OneOverSqrtQuarticBinomialClosedForm, scaledArcsineSample, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers,
+    evalArgumentsWithPowers, complex_pow4, K.pow_neg_one, K.pow_two, intValue?_neg_one_complex, intValue?_two_complex,
+    FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, complex_sqrt_one, h2, h4] at bad
+  norm_num [Complex.mem_slitPlane_iff, Complex.div_re, Complex.div_im, Complex.normSq_apply] at bad
+
 end OSR.Rubi
