@@ -23,6 +23,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`Algebraic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/Algebraic.lean) | Powers of sums, products, and conjugates. |
 | [`AmplitudeIntegral.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AmplitudeIntegral.lean) | Integrals in an amplitude. |
 | [`AnalyticPowerExpressions.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AnalyticPowerExpressions.lean) | Local analyticity of arithmetic expressions with constant exponents. |
+| [`AnalyticReductionsWithRetainedCuts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AnalyticReductionsWithRetainedCuts.lean) | Extending analytic reductions from their off-cut forms. |
 | [`AppellF1.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AppellF1.lean) | Appell's `F₁(a; b₁, b₂; a + 1; x, y)`. |
 | [`AppellF1Calc.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/AppellF1Calc.lean) | `AppellF1` in rule proofs. |
 | [`ArbitraryFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ArbitraryFactor.lean) | A rule for a constant factor holds for every function as the factor. |
@@ -72,6 +73,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`ComplexSquareRoots.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ComplexSquareRoots.lean) | The complex square root at nonnegative real numbers and at small literals. |
 | [`ComplexTrigRadicand.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ComplexTrigRadicand.lean) |  |
 | [`ConditionWeakening.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ConditionWeakening.lean) | Transport calculus proofs to stronger conditions. |
+| [`ConjugateBinomialPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ConjugateBinomialPowers.lean) | Definedness of a conjugate binomial power. |
 | [`ConjugatePowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ConjugatePowers.lean) | Exponentials of `arctan(w)` and `arctanh(w)` as powers of two conjugate factors. |
 | [`ConjugateQuotient.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ConjugateQuotient.lean) | Quotients of two conjugate factors. |
 | [`ConjugateRadicands.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ConjugateRadicands.lean) | Radicands `a + b s` and `c + d s` with `b c + a d = 0` and `a² = b²`. |
@@ -212,12 +214,14 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`IntegralProductCuts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralProductCuts.lean) | Integral powers of a product of two defined power bases. |
 | [`IntegralProportionalPowerInstances.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralProportionalPowerInstances.lean) | A point on the cut of a proportional quadratic base. |
 | [`IntegralProportionalPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralProportionalPowers.lean) | An integral power of a proportional base. |
+| [`IntegralReciprocalBinomial.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralReciprocalBinomial.lean) | Reciprocal binomial factorization at integral order. |
 | [`IntegralReciprocalOrders.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralReciprocalOrders.lean) | Reciprocal substitution at integral orders. |
 | [`IntegralRescaledBaseInstances.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralRescaledBaseInstances.lean) | Witnesses for rescaled bases at integral orders. |
 | [`IntegralScaleInstances.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralScaleInstances.lean) | Witnesses for scaled powers with an integral order. |
 | [`IntegralScaledFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralScaledFactor.lean) | A power of an integral order can be moved between scaled bases. |
 | [`IntegralScaledMonomial.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralScaledMonomial.lean) | Pulling an integral monomial scale out of a power. |
 | [`IntegralScaledPolynomialInstances.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralScaledPolynomialInstances.lean) | Sample parameters for scaled polynomial rewritings. |
+| [`IntegralScaledReciprocalBinomial.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralScaledReciprocalBinomial.lean) | A scaled reciprocal binomial at integral orders. |
 | [`IntegralSquareInstances.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralSquareInstances.lean) | Negative-base witnesses for half-integral square reductions. |
 | [`IntegralSquaredBase.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralSquaredBase.lean) | Definedness of the linear base after completing a square. |
 | [`IntegralXOrder.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralXOrder.lean) | Powers of a nonzero coordinate at integral orders. |
@@ -236,6 +240,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`InverseSecantSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseSecantSubstitution.lean) | Substitution by `arccos(1/u(x))` and `arcsin(1/u(x))`. |
 | [`InverseSine.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseSine.lean) | Inverse sine and cosine: domains, and corrected rules. |
 | [`InverseSineFunctions.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseSineFunctions.lean) | The inverse sine and cosine of a function over ℝ. |
+| [`InverseSinePowerShift.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseSinePowerShift.lean) |  |
 | [`InverseSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseSubstitution.lean) | Substitutions with a known inverse. |
 | [`InverseTangent.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseTangent.lean) | Inverse tangent and cotangent, also of hyperbolic functions, and corrected rules. |
 | [`InverseTangentHalfPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/InverseTangentHalfPowers.lean) | Powers of `cos y` for `y = arctan w`. |

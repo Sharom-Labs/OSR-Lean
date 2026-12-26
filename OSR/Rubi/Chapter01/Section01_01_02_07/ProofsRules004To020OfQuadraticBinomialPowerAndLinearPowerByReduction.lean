@@ -3,7 +3,15 @@ module
 public import OSR.Rubi.Chapter01.Section01_01_02_07.StatedRules001To067
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
-import OSR.Rubi.Chapter01.Section01_01_02_07.ProofsRules001To025OfQuadraticBinomialPowerAndLinearPowerByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_02_07.ProofsRule015LinearPowerTimesQuadraticBinomialPowerReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_02_07.ProofsRule018LinearPowerTimesQuadraticBinomialPowerReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_02_07.ProofsRules001To003OfLinear -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_02_07.ProofsRules004To007OfQuadraticBinomialPower -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_02_07.ProofsRules009To010OfLinearPowerAndQuadraticBinomialPower -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_02_07.ProofsRules011To012OfLinearPowerByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_02_07.ProofsRules013To014OfLinearPowerAndQuadraticBinomialPower -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_02_07.ProofsRules016To017OfLinearPowerAndQuadraticBinomialPowerByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_02_07.ProofsRules019To025OfLinearPowerAndQuadraticBinomialPowerByReduction -- shake: keep (proof discovery)
 
 @[expose] public section
 noncomputable section

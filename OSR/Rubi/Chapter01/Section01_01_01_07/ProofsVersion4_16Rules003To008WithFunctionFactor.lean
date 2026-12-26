@@ -1,9 +1,10 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_01_07.ProofsRules001To014AndVersion4_16Rules003To011ByReduction
 public import OSR.Rubi.Chapter01.Section01_01_01_07.StatedVersion4_16Rules003To008WithFunctionFactor
-public import OSR.Toolkit.ArbitraryFactor
-public import OSR.Toolkit.WithoutHeads
+import OSR.Rubi.Chapter01.Section01_01_01_07.ProofsVersion4_16Rules003To004OfFunctionAndXPowerAndPowerOfXPowerSumByRewriting
+import OSR.Rubi.Chapter01.Section01_01_01_07.ProofsVersion4_16Rules007To011ByRewriting
+import OSR.Toolkit.ArbitraryFactor
+import OSR.Toolkit.WithoutHeads
 
 @[expose] public section
 
