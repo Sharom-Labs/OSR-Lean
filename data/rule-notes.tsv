@@ -6028,6 +6028,8 @@
 =6027	range: the statement has EqQ[p, 1] and NeQ[Multiply[b, n], 0] in place of RUBI's tests (EqQ[p, 1]; GtQ[m, 0]) and of the nonzero parameters of its pattern. The condition on m chooses a recurrence; it is not used by integration by parts. It also works at m = −1/2, n = 3/4, p = 1, a = b = d = 1, c = 2 and x = 1/4. The formula divides by b n and uses p = 1 to identify the derivative of the reciprocal hyperbolic power.
 =6028	range: the statement has EqQ[Add[Add[m, Multiply[Multiply[-1, 2], n]], 1], 0], NeQ[p, -2], and NeQ[Multiply[Multiply[b, n], Add[p, 1]], 0] in place of RUBI's tests (EqQ[Add[m, Multiply[-1, 2, n], 1], 0]; LtQ[p, -1]; NeQ[p, -2]) and of the nonzero parameters of its pattern. The order on p only selects the recurrence. It works at p = 1/2, m = 0, n = 1/2, a = b = 1 and x = 1/4. The matching equation lets x^m become x^(2n−1); the coefficients divide by p+2 and b n (p+1).
 =6029	range: the statement has EqQ[Add[Add[m, Multiply[Multiply[-1, 2], n]], 1], 0], NeQ[b, 0], NeQ[n, 0], and NeQ[p, 0] in place of RUBI's tests (EqQ[Add[m, Multiply[-1, 2, n], 1]]; GtQ[p, 1]) and of the nonzero parameters of its pattern. The order on p selects the reduction, which also works for p = 1/2, m = 0, n = 1/2, a = b = 1 and x = 1/4. The exponent equation rewrites x^m as x^(2n−1), and the coefficients divide by b, n and p.
+=6030	At integral m the scaled monomial and any integral shift of its order require no cut of x. At x=-2 with a=3, n2=2 where used, other parameters 1 and Pq identically 1, the old cut fails but all source and transformed powers have values locally.
+=6031	At integral m and n, reciprocal substitution is valid also on the negative axis: x=-2, a=3, n2=2 where present, all other parameters 1, k identically 1. The old x cut excludes this locally defined point. The integer restrictions are relevant: the reciprocal identity x^n=(1/x)^(-n) fails at x=-2, n=1/2 on the principal branch.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -19366,3 +19368,14 @@ integration.rubi06_01_12Rule045XPowerTimesPowerOfSinhOfBinomialReductionDenomina
 integration.rubi06_01_12Rule046XPowerTimesPowerOfCoshOfBinomialReductionDenominatorConditions	=6028
 integration.rubi06_01_12Rule035XPowerTimesPowerOfSinhOfBinomialReductionDenominatorConditions	=6029
 integration.rubi06_01_12Rule036XPowerTimesPowerOfCoshOfBinomialReductionDenominatorConditions	=6029
+integration.rubi01_01_03_08Rule007XPowerTimesPolynomialInXPowerTimesBinomialPowerRewritingIntegralXPower	=6030
+integration.rubi01_01_03_08Rule025XPowerTimesPolynomialTimesBinomialPowerRewritingIntegralXPower	=6030
+integration.rubi01_01_03_08Rule027XPowerTimesPolynomialInXPowerTimesBinomialPowerRewritingIntegralXPower	=6030
+integration.rubi01_02_03_06Rule006XPowerTimesPolynomialInXPowerTimesTrinomialPowerRewritingIntegralXPower	=6030
+integration.rubi01_01_04_04Rule008XPowerTimesPolynomialInXPowerTimesPowerOfXPowerSumRewritingIntegralXPower	=6030
+integration.rubi01_01_04_04Rule009XPowerTimesPolynomialInXPowerTimesPowerOfXPowerSumRewritingIntegralXPower	=6030
+integration.rubi01_01_04_04Rule003XPowerTimesPolynomialInXPowerTimesPowerOfXPowerSumRewritingIntegralXPower	=6030
+integration.rubi01_02_03_04Rule080XPowerTimesTwoBinomialPowersSubstitutionIntegralXOrders	=6031
+integration.rubi01_02_03_04Rule079XPowerTimesBinomialPowerTimesTrinomialPowerSubstitutionIntegralXOrders	=6031
+integration.rubi01_01_03_06Rule023XPowerTimesThreeBinomialPowersSubstitutionIntegralXOrders	=6031
+integration.rubi01_02_03_02Rule029XPowerTimesTrinomialPowerSubstitutionIntegralXOrders	=6031
