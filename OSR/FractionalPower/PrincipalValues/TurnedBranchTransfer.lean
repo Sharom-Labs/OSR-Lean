@@ -123,7 +123,7 @@ theorem mem_slitPlane_or_eventually_eq_zero_of_isRadicandIn
   · rename_i b p
     simp only [Bool.and_eq_true, decide_eq_true_eq] at h
     obtain ⟨rfl, hp⟩ := h
-    have hn := not_integer_of_isNonIntegerFraction (I := J) (P := Q) (ρ := Function.update env x v) hp
+    have hn := not_integer_of_isNonIntegerFraction (E := E) (ρ := Function.update env x v) hp
     simp only [HasValueOffCuts, hv] at hd
     refine ⟨hd.1, hd.2.2.elim (fun h => ?_) fun h => .inl (h.resolve_right fun h => hn h.2)⟩
     obtain ⟨-, n, h, -⟩ := h

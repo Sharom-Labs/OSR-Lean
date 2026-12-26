@@ -28,6 +28,11 @@ def _root_.OSR.Expr.fraction? : Expr → Option (ℤ × ℤ)
     match a.fraction?, b.fraction? with
     | some p, some q => if q.1 = 0 then none else some (p.1 * q.2, p.2 * q.1)
     | _, _ => none
+  | .app2 .mul a b =>
+    match a.fraction?, b.fraction? with
+    | some p, some q => some (p.1 * q.1, p.2 * q.2)
+    | _, _ => none
+  | .pow (.int n) (.int k) => if n ≠ 0 ∧ k = -1 then some (1, n) else none
   | _ => none
 
 /-- A fraction that is written out and is not an integer. -/
@@ -78,10 +83,13 @@ def _root_.OSR.Expr.isCoveredBy (x : String) (holes : List String) (parts : List
 
 section
 
-variable {I : FieldInterpretation ℂ} {P : PowerExtension I} {ρ : String → ℂ}
+variable {E : HeadInterpretation ℂ} {ρ : String → ℂ}
+
+local notation "J" => FieldInterpretation.complex.withHeadInterpretation E
+local notation "Q" => PowerExtension.complexWithHeads E
 
 theorem evalWithPowers_of_fraction? : ∀ {e : Expr} {q : ℤ × ℤ}, e.fraction? = some q →
-    q.2 ≠ 0 ∧ evalWithPowers I P ρ e = q.1 / q.2
+    q.2 ≠ 0 ∧ evalWithPowers J Q ρ e = q.1 / q.2
   | .int n, q, h => by
     obtain rfl := Option.some.inj h
     simp [evalWithPowers]
@@ -104,22 +112,43 @@ theorem evalWithPowers_of_fraction? : ∀ {e : Expr} {q : ℤ × ℤ}, e.fractio
         push_cast
         rw [div_div_div_eq]
     · cases h
+  | .app2 .mul a b, q, h => by
+    simp only [Expr.fraction?] at h
+    split at h
+    · rename_i p r hp hr
+      obtain rfl := Option.some.inj h
+      obtain ⟨h1, h2⟩ := evalWithPowers_of_fraction? hp
+      obtain ⟨h3, h4⟩ := evalWithPowers_of_fraction? hr
+      refine ⟨mul_ne_zero h1 h3, ?_⟩
+      simp only [evalWithPowers, h2, h4]
+      push_cast
+      rw [div_mul_div_comm]
+    · cases h
+  | .pow (.int n) (.int k), q, h => by
+    simp only [Expr.fraction?] at h
+    split at h
+    · rename_i hk
+      obtain rfl := Option.some.inj h
+      refine ⟨hk.1, ?_⟩
+      change ((n : ℂ) ^ ((k : ℤ) : ℂ)) = _
+      rw [Complex.cpow_intCast, hk.2, zpow_neg_one, Int.cast_one, one_div]
+    · cases h
 
 theorem not_integer_of_isNonIntegerFraction {e : Expr} (h : e.isNonIntegerFraction = true) :
-    ¬ ∃ k : ℤ, evalWithPowers I P ρ e = k := by
+    ¬ ∃ k : ℤ, evalWithPowers J Q ρ e = k := by
   rintro ⟨k, hk⟩
   unfold Expr.isNonIntegerFraction at h
   split at h
   · rename_i q hq
-    obtain ⟨h0, h1⟩ := evalWithPowers_of_fraction? (I := I) (P := P) (ρ := ρ) hq
+    obtain ⟨h0, h1⟩ := evalWithPowers_of_fraction? (E := E) (ρ := ρ) hq
     refine of_decide_eq_true h ⟨k, ?_⟩
     rw [h1, div_eq_iff (Int.cast_ne_zero.2 h0)] at hk
     rw [mul_comm]
     exact_mod_cast hk
   · cases h
 
-theorem integer_of_isIntegerIf {ps : List Expr} (hp : ∀ p ∈ ps, ∃ k : ℤ, evalWithPowers I P ρ p = k) :
-    ∀ e : Expr, e.isIntegerIf ps = true → ∃ k : ℤ, evalWithPowers I P ρ e = k := by
+theorem integer_of_isIntegerIf {ps : List Expr} (hp : ∀ p ∈ ps, ∃ k : ℤ, evalWithPowers J Q ρ p = k) :
+    ∀ e : Expr, e.isIntegerIf ps = true → ∃ k : ℤ, evalWithPowers J Q ρ e = k := by
   intro e
   induction e with
   | int n => exact fun _ => ⟨n, by simp only [evalWithPowers]⟩
@@ -148,6 +177,12 @@ theorem integer_of_isIntegerIf {ps : List Expr} (hp : ∀ p ∈ ps, ∃ k : ℤ,
           | exact ⟨k * m, by simp only [evalWithPowers, hk, hm]; push_cast; rfl⟩
     | _ => exact hp _ (mem_of_isOneOf h)
   | _ => exact fun h => hp _ (mem_of_isOneOf h)
+
+end
+
+section
+
+variable {I : FieldInterpretation ℂ} {P : PowerExtension I} {ρ : String → ℂ}
 
 /-- A logarithm, root, or power in an expression with a value has a value. -/
 theorem hasValueOffCuts_of_mem_branchedParts {V : PrincipalDomain ℂ} {varying : List String} {q : Expr} (e : Expr) :
