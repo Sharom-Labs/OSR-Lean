@@ -24,17 +24,18 @@ def complement : Expr := .app2 .add
 
 def primary (useQuadratic : Bool) : Expr := if useQuadratic then quadratic else linear
 
-def residual (constant useQuadratic : Bool) : Expr :=
-  let z := .pow (primary (useQuadratic && !constant)) (.app2 .add (.var "m") (.var "p"))
+def residual (constant useQuadratic : Bool) (plainLinear : Bool := false) : Expr :=
+  let m := if plainLinear then .int 1 else .var "m"
+  let z := .pow (primary (useQuadratic && !constant)) (.app2 .add m (.var "p"))
   if constant then z else .app2 .mul z
-    (.pow complement (if useQuadratic then .app2 .mul (.int (-1)) (.var "m") else .var "p"))
+    (.pow complement (if useQuadratic then .app2 .mul (.int (-1)) m else .var "p"))
 
 def cuts (constant useQuadratic : Bool) : List Expr :=
   if constant then [linear] else [primary useQuadratic, complement]
 
-private def reduction (r : CalculusRule) (constant useQuadratic : Bool) : CalculusRule := { r with
-  result := .app2 .mul (.app2 .div r.body (residual constant useQuadratic)) (.var "I1")
-  integrals := [("I1", residual constant useQuadratic)]
+def reduction (r : CalculusRule) (constant useQuadratic plainLinear : Bool) : CalculusRule := { r with
+  result := .app2 .mul (.app2 .div r.body (residual constant useQuadratic plainLinear)) (.var "I1")
+  integrals := [("I1", residual constant useQuadratic plainLinear)]
   offCutComplex := cuts constant useQuadratic
   conditions := [.eq (.app2 .add (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2)))
       (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "e")))
@@ -49,12 +50,12 @@ private theorem quadratic_varies {a b c : ℂ} (hc : c ≠ 0) (t : ℂ) :
   convert (((hasDerivAt_id' z).const_mul b).const_add a).add
     (((hasDerivAt_id' z).pow 2).const_mul c) using 1; ring
 
-private theorem reduction_holds (r : CalculusRule) (constant useQuadratic : Bool)
+theorem reduction_holds (r : CalculusRule) (constant useQuadratic plainLinear : Bool)
     (hx : r.x = "x") (hs : r.shape = .antiderivRec) (he : r.excluded = [])
-    (hf : r.body = .app2 .mul (.pow linear (.var "m")) (.pow quadratic (.var "p"))) :
-    (reduction r constant useQuadratic).HoldsForAllExponentsWithHeads [] .complex := by
+    (hf : r.body = .app2 .mul (if plainLinear then linear else .pow linear (.var "m")) (.pow quadratic (.var "p"))) :
+    (reduction r constant useQuadratic plainLinear).HoldsForAllExponentsWithHeads [] .complex := by
   refine holdsForAllExponentsWithHeads_awayFromBranchCuts_locally_constant_factor ⟨hs,hx,he,rfl,rfl⟩
-    (by rw [hf]; cases constant <;> cases useQuadratic <;> decide)
+    (by rw [hf]; cases constant <;> cases useQuadratic <;> cases plainLinear <;> decide)
     (by cases constant <;> simp [reduction, cuts]) (by simp [AllHeadsHaveMeaning]) ?_
   intro E _ env hc t ht
   let I := FieldInterpretation.complex.withHeadInterpretation E
@@ -76,18 +77,12 @@ private theorem reduction_holds (r : CalculusRule) (constant useQuadratic : Bool
       TermIsDefined I P (Function.update env "x" z) complement := by
     simp only [linear, quadratic, complement]
     read_rule
-  have readBody (z : ℂ) : TermIsDefined I P (Function.update env "x" z) r.body ↔
-      P.powDefined (env "d" + env "e" * z) (env "m") ∧
-      P.powDefined (env "a" + env "b" * z + env "c" * z^2) (env "p") := by
-    rw [hf]
-    simp only [linear, quadratic]
-    read_rule
   let a := env "a"
   let b := env "b"
   let c := env "c"
   let d := env "d"
   let e := env "e"
-  let m := env "m"
+  let m : ℂ := if plainLinear then 1 else env "m"
   let p := env "p"
   let u (z : ℂ) := d + e*z
   let q (z : ℂ) := a + b*z + c*z^2
@@ -101,6 +96,19 @@ private theorem reduction_holds (r : CalculusRule) (constant useQuadratic : Bool
   have hc0 : if constant then c = 0 else c ≠ 0 := by
     cases constant <;> simp only [reduction, ite_false, ite_true] at hc ⊢ <;> read_rule at hc <;> exact hc.2.2
   have hq (z : ℂ) : q z * e ^ 2 = u z * v z := by dsimp [u,q,v]; linear_combination hFactor
+  have readBody (z : ℂ) : TermIsDefined I P (Function.update env "x" z) r.body ↔
+      P.powDefined (u z) m ∧ P.powDefined (q z) p := by
+    rw [hf]
+    cases plainLinear
+    · simp only [Bool.false_eq_true, ite_false, linear, quadratic, u, q, a, b, c, d, e, m, p]
+      read_rule
+    · simp only [ite_true, linear, quadratic, u, q, a, b, c, d, e, m, p]
+      read_rule
+      refine ⟨fun DQ => ⟨?_, DQ⟩, And.right⟩
+      refine Or.inr ⟨?_, 1, by norm_num⟩
+      intro h
+      change u z = 0 at h
+      exact (mul_ne_zero (L.pow.ne_zero _ _ DQ) (pow_ne_zero 2 he0)) (by rw [hq z, h, zero_mul])
   have hl : HasNonzeroDerivativeNear t u := ((HasNonzeroDerivativeNear.var t).const_mul he0).const_add d
   have hr (h : c ≠ 0) : HasNonzeroDerivativeNear t v :=
     ((HasNonzeroDerivativeNear.var t).const_mul (mul_ne_zero h he0)).const_add (b*e + -1*c*d)
@@ -164,42 +172,56 @@ private theorem reduction_holds (r : CalculusRule) (constant useQuadratic : Bool
         exact (su.pow L D₁).congr_logarithmic_derivative (by rw [hLv]; ring)
     have hSum : HasDerivAt (fun z => (P.pow (u z) m * P.pow (q z) p) * (H z)⁻¹) 0 t :=
       (sNum.mul sDen.inv).hasDerivAt_zero (by ring)
-    have evalH (z : ℂ) : exprValue I P (Function.update env "x" z) (residual constant useQuadratic) = H z := by
-      cases constant <;> cases useQuadratic <;> simp only [residual, primary, ite_true, ite_false, Bool.false_eq_true,
+    have evalH (z : ℂ) : exprValue I P (Function.update env "x" z) (residual constant useQuadratic plainLinear) = H z := by
+      cases constant <;> cases useQuadratic <;> cases plainLinear <;> simp only [residual, primary, ite_true, ite_false, Bool.false_eq_true,
         Bool.true_and, Bool.false_and, Bool.not_true, Bool.not_false, H] <;> read_rule <;>
-        simp only [(readScalar z).1, (readScalar z).2.1, (readScalar z).2.2, neg_one_mul, u, q, v, a, b, c, d, e, m, p]
-    have df : TermIsDefined I P (Function.update env "x" t) (residual constant useQuadratic) := by
-      cases constant <;> cases useQuadratic <;> simp only [residual, primary, ite_true, ite_false, Bool.false_eq_true,
+        simp only [(readScalar z).1, (readScalar z).2.1, (readScalar z).2.2, Int.cast_one, neg_one_mul, u, q, v, a, b, c, d, e, m, p, ite_true, ite_false, Bool.false_eq_true]
+    have df : TermIsDefined I P (Function.update env "x" t) (residual constant useQuadratic plainLinear) := by
+      cases constant <;> cases useQuadratic <;> cases plainLinear <;> simp only [residual, primary, ite_true, ite_false, Bool.false_eq_true,
         Bool.true_and, Bool.false_and, Bool.not_true, Bool.not_false] <;> read_rule <;>
         simp only [(definedScalar t).1, (definedScalar t).2.1, (definedScalar t).2.2, and_true, true_and,
-          Bool.false_and, Bool.true_and, Bool.false_eq_true, false_and, false_or]
-      · exact ⟨Or.inl (hcut linear (by simp [reduction,cuts,primary])),
+          Bool.false_and, Bool.true_and, Bool.false_eq_true, false_and, false_or, or_true]
+      case false.false.false | false.false.true =>
+        exact ⟨Or.inl (hcut linear (by simp [reduction,cuts,primary])),
           Or.inl (hcut complement (by simp [reduction,cuts]))⟩
-      · exact ⟨Or.inl (hcut quadratic (by simp [reduction,cuts,primary])),
+      case false.true.false =>
+        exact ⟨Or.inl (hcut quadratic (by simp [reduction,cuts,primary])),
           Or.inl (hcut complement (by simp [reduction,cuts]))⟩
+      case false.true.true =>
+        exact ⟨Or.inl (hcut quadratic (by simp [reduction,cuts,primary])),
+          Or.inl ⟨-1, by norm_num, fun _ hz => hv0 (by simpa only [(readScalar t).2.2] using hz)⟩⟩
       all_goals exact Or.inl (hcut linear (by simp [reduction,cuts]))
     have ev (z : ℂ) := L.evalWithPowers_eq_exprValue_and_defined_iff (Function.update env "x" z)
     have evalF (z : ℂ) : exprValue I P (Function.update env "x" z) r.body = P.pow (u z) m * P.pow (q z) p := by
       rw [hf]
-      change P.pow (exprValue I P (Function.update env "x" z) linear) ((Function.update env "x" z) "m") *
-        P.pow (exprValue I P (Function.update env "x" z) quadratic) ((Function.update env "x" z) "p") = _
-      rw [(readScalar z).1, (readScalar z).2.1, Function.update_of_ne (by decide : "m" ≠ "x"),
-        Function.update_of_ne (by decide : "p" ≠ "x")]
-    have evalC (z : ℂ) : exprValue I P (Function.update env "x" z) (.app2 .div r.body (residual constant useQuadratic)) =
+      cases plainLinear
+      · simp only [Bool.false_eq_true, ite_false]
+        change P.pow (exprValue I P (Function.update env "x" z) linear) ((Function.update env "x" z) "m") *
+          P.pow (exprValue I P (Function.update env "x" z) quadratic) ((Function.update env "x" z) "p") = _
+        rw [(readScalar z).1, (readScalar z).2.1, Function.update_of_ne (by decide : "m" ≠ "x"),
+          Function.update_of_ne (by decide : "p" ≠ "x")]
+        rfl
+      · simp only [ite_true]
+        change exprValue I P (Function.update env "x" z) linear *
+          P.pow (exprValue I P (Function.update env "x" z) quadratic) ((Function.update env "x" z) "p") = _
+        rw [(readScalar z).1, (readScalar z).2.1, Function.update_of_ne (by decide : "p" ≠ "x")]
+        change u z * P.pow (q z) p = (u z) ^ (1 : ℂ) * P.pow (q z) p
+        rw [Complex.cpow_one]
+    have evalC (z : ℂ) : exprValue I P (Function.update env "x" z) (.app2 .div r.body (residual constant useQuadratic plainLinear)) =
         P.pow (u z) m * P.pow (q z) p * (H z)⁻¹ := by
       rw [← (ev z _).1]
       change evalWithPowers I P (Function.update env "x" z) r.body /
-        evalWithPowers I P (Function.update env "x" z) (residual constant useQuadratic) = _
-      rw [(ev z r.body).1, (ev z (residual constant useQuadratic)).1, evalF, evalH, div_eq_mul_inv]
+        evalWithPowers I P (Function.update env "x" z) (residual constant useQuadratic plainLinear) = _
+      rw [(ev z r.body).1, (ev z (residual constant useQuadratic plainLinear)).1, evalF, evalH, div_eq_mul_inv]
     refine ⟨df, ?_, hSum.congr_of_eventuallyEq (.of_forall evalC), ?_⟩
-    · change TermIsDefined I P (Function.update env "x" t) (.app2 .div r.body (residual constant useQuadratic))
+    · change TermIsDefined I P (Function.update env "x" t) (.app2 .div r.body (residual constant useQuadratic plainLinear))
       rw [← (ev t _).2]
       change DefinedWithPowers I P (Function.update env "x" t) r.body ∧
-        DefinedWithPowers I P (Function.update env "x" t) (residual constant useQuadratic) ∧
-          evalWithPowers I P (Function.update env "x" t) (residual constant useQuadratic) ≠ 0
+        DefinedWithPowers I P (Function.update env "x" t) (residual constant useQuadratic plainLinear) ∧
+          evalWithPowers I P (Function.update env "x" t) (residual constant useQuadratic plainLinear) ≠ 0
       exact ⟨(ev t r.body).2.2 ht.self_of_nhds, (ev t _).2.2 df, by rw [(ev t _).1, evalH]; exact sDen.1⟩
-    · change exprValue I P _ (.app2 .div r.body (residual constant useQuadratic)) *
-        exprValue I P _ (residual constant useQuadratic) = exprValue I P _ r.body
+    · change exprValue I P _ (.app2 .div r.body (residual constant useQuadratic plainLinear)) *
+        exprValue I P _ (residual constant useQuadratic plainLinear) = exprValue I P _ r.body
       rw [evalC, evalH, evalF, mul_assoc, inv_mul_cancel₀ sDen.1, mul_one]
 
 end SharedQuadratic
@@ -226,7 +248,7 @@ def rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingComplexFactorsO
 
 theorem rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingComplexFactorsOffCut_holds_complex :
     CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingComplexFactorsOffCut.heads rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingComplexFactorsOffCut .complex :=
-  SharedQuadratic.reduction_holds rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewriting false false rfl rfl rfl rfl
+  SharedQuadratic.reduction_holds rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewriting false false false rfl rfl rfl rfl
 
 example : (∀ c ∈ rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingComplexFactorsOffCut.conditions,
     ConditionHoldsWithPowers .complex .complex varyingFactorsSample c) ∧
@@ -254,7 +276,7 @@ def rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingConstantComplem
 
 theorem rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingConstantComplement_holds_complex :
     CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingConstantComplement.heads rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingConstantComplement .complex :=
-  SharedQuadratic.reduction_holds rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewriting true false rfl rfl rfl rfl
+  SharedQuadratic.reduction_holds rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewriting true false false rfl rfl rfl rfl
 
 example : (∀ c ∈ rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingConstantComplement.conditions,
     ConditionHoldsWithPowers .complex .complex constantComplementSample c) ∧
@@ -282,7 +304,7 @@ def rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingComplexFactorsO
 
 theorem rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingComplexFactorsOffCut_holds_complex :
     CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingComplexFactorsOffCut.heads rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingComplexFactorsOffCut .complex :=
-  SharedQuadratic.reduction_holds rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewriting false true rfl rfl rfl rfl
+  SharedQuadratic.reduction_holds rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewriting false true false rfl rfl rfl rfl
 
 example : (∀ c ∈ rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingComplexFactorsOffCut.conditions,
     ConditionHoldsWithPowers .complex .complex varyingFactorsSample c) ∧
@@ -310,7 +332,7 @@ def rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingConstantComplem
 
 theorem rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingConstantComplement_holds_complex :
     CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingConstantComplement.heads rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingConstantComplement .complex :=
-  SharedQuadratic.reduction_holds rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewriting true false rfl rfl rfl rfl
+  SharedQuadratic.reduction_holds rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewriting true false false rfl rfl rfl rfl
 
 example : (∀ c ∈ rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingConstantComplement.conditions,
     ConditionHoldsWithPowers .complex .complex constantComplementSample c) ∧
@@ -338,7 +360,7 @@ def rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingComp
 
 theorem rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingComplexFactorsOffCut_holds_complex :
     CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingComplexFactorsOffCut.heads rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingComplexFactorsOffCut .complex :=
-  SharedQuadratic.reduction_holds rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewriting false true rfl rfl rfl rfl
+  SharedQuadratic.reduction_holds rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewriting false true false rfl rfl rfl rfl
 
 example : (∀ c ∈ rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingComplexFactorsOffCut.conditions,
     ConditionHoldsWithPowers .complex .complex varyingFactorsSample c) ∧
@@ -366,7 +388,7 @@ def rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingCons
 
 theorem rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingConstantComplement_holds_complex :
     CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingConstantComplement.heads rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingConstantComplement .complex :=
-  SharedQuadratic.reduction_holds rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewriting true false rfl rfl rfl rfl
+  SharedQuadratic.reduction_holds rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewriting true false false rfl rfl rfl rfl
 
 example : (∀ c ∈ rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingConstantComplement.conditions,
     ConditionHoldsWithPowers .complex .complex constantComplementSample c) ∧
