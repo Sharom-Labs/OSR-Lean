@@ -53,13 +53,20 @@ theorem positive_sine_elliptic_square {a b θ : ℝ} (hs : 0 < Real.sin θ) (ha 
   field_simp
   ring
 
+/-- On the signed amplitude the real elliptic square is positive along the whole segment. -/
+theorem positive_sine_elliptic_domain {a b θ : ℝ} (hA : 0 < a + b) (hs : 0 < Real.sin θ)
+    (hr : 0 < a + b * Real.sin θ) :
+    RealEllipticDomain (positiveSineAmplitude θ) ((b - a) / (a + b)) := by
+  apply realEllipticDomain_of_abs_le (φ := positiveSineAmplitude θ) (Real.neg_pi_div_two_le_arcsin _) (Real.arcsin_le_pi_div_two _)
+  rw [positive_sine_elliptic_square hs hA]
+  exact div_pos (mul_pos two_pos hr) (mul_pos hA (by linarith))
+
 /-- The common first-kind derivative, with a signed amplitude that also works where `cos θ = 0`. -/
-theorem hasDerivAt_ellipticF_positive_sine {a b θ : ℝ} (ha : 0 < a) (hA : 0 < a + b)
+theorem hasDerivAt_ellipticF_positive_sine_of_anchor {a b θ : ℝ} (hA : 0 < a + b)
     (hs : 0 < Real.sin θ) (hr : 0 < a + b * Real.sin θ) :
     HasDerivAt (fun θ => realEllipticF (positiveSineAmplitude θ) ((b - a) / (a + b)))
       (√(a + b) / (2 * √(Real.sin θ) * √(a + b * Real.sin θ))) θ := by
-  have hm : (b - a) / (a + b) < 1 := (div_lt_one hA).2 (by linarith)
-  refine (hasDerivAt_realEllipticF_comp (realEllipticDomain_of_lt_one hm _) (positive_sine_amplitude hs).2
+  refine (hasDerivAt_realEllipticF_comp (positive_sine_elliptic_domain hA hs hr) (positive_sine_amplitude hs).2
     (positive_sine_elliptic_square hs hA)).congr_deriv ?_
   let s := Real.sin θ
   let R := a + b * s
@@ -73,6 +80,13 @@ theorem hasDerivAt_ellipticF_positive_sine {a b θ : ℝ} (ha : 0 < a) (hA : 0 <
     convert Real.sqrt_sq (show (0 : ℝ) ≤ 2 by norm_num) using 1; norm_num
   rw [he, Real.sqrt_div (by positivity : 0 ≤ 4 * s * R), Real.sqrt_mul (by positivity : 0 ≤ 4 * s),
     Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 4), h4, inv_div]
+
+/-- First-kind derivative when the constant term of the radicand is positive. -/
+theorem hasDerivAt_ellipticF_positive_sine {a b θ : ℝ} (_ha : 0 < a) (hA : 0 < a + b)
+    (hs : 0 < Real.sin θ) (hr : 0 < a + b * Real.sin θ) :
+    HasDerivAt (fun θ => realEllipticF (positiveSineAmplitude θ) ((b - a) / (a + b)))
+      (√(a + b) / (2 * √(Real.sin θ) * √(a + b * Real.sin θ))) θ :=
+  hasDerivAt_ellipticF_positive_sine_of_anchor hA hs hr
 
 /-- Weighting the first-kind derivative by the sine is a difference of third and first kinds. -/
 theorem hasDerivAt_ellipticPi_weight_positive_sine {a b θ : ℝ} (ha : 0 < a) (hA : 0 < a + b)
