@@ -45,8 +45,8 @@ private theorem turned_root (δ s : ℝ) (hs : s = 1 ∨ s = -1) (h1 : -Real.pi 
   congr 1; ring
 
 /-- `√(-4) = 2 i` for the cut that the transfer uses. -/
-theorem turned_root_neg_four {δ : ℝ} (h0 : 0 < δ) (h1 : δ < Real.pi) : turnedPower δ (-4) 2⁻¹ = 2 * Complex.I := by
-  have := turned_root δ 1 (.inl rfl) (by linarith) (by linarith)
+theorem turned_root_neg_four {δ : ℝ} (h0 : 0 < δ) (h1 : δ < 1) : turnedPower δ (-4) 2⁻¹ = 2 * Complex.I := by
+  have := turned_root δ 1 (.inl rfl) (by linarith [Real.pi_gt_three]) (by linarith)
   simpa using this
 
 /-- The other direction gives the other root. -/
@@ -91,7 +91,7 @@ theorem rootTimesExponential_holds_of_laws {I : FieldInterpretation ℂ} {P : Po
 /-- It holds with principal values, so for `c = -4` too. -/
 theorem rootTimesExponential_holds : rootTimesExponential.HoldsWithPrincipalValues .complex :=
   holdsWithPrincipalValues_of_turned (by decide) fun _ h0 h1 =>
-    rootTimesExponential_holds_of_laws (InterpretationLaws.turned _ (by linarith [Real.pi_pos]) h1)
+    rootTimesExponential_holds_of_laws (InterpretationLaws.turned_of_pos _ h0 h1)
 
 /-- `d/dx (2 i (-4)^x / ln(-4)) = 2 i (-4)^x`, with `ln(-4) = ln 4 + i π`. -/
 theorem rootTimesExponential_at_neg_four (t : ℂ) :

@@ -39,9 +39,9 @@ local notation "Q" => PowerExtension.complexWithHeads E
 theorem holdsOnDomainOffBranchCuts_of_turned {r : CalculusRule} (hr : r.canUseTurnedBranch = true)
     (hthin : r.offCutComplex ≠ [] →
       BranchCutsAreThin J Q r.x r.conditionsWithoutConstantBases r.partsWithoutConstantBases r.offCutComplex)
-    (hex : r.excluded ≠ [] → ∀ δ : ℝ, 0 < δ → δ < Real.pi →
+    (hex : r.excluded ≠ [] → ∀ δ : ℝ, 0 < δ → δ < 1 →
       ExcludedPointsAreIsolatedForAllExponents _ (PowerExtension.turned E δ) r.x r.conditions r.bodyOffCuts r.excluded)
-    (h : ∀ δ : ℝ, 0 < δ → δ < Real.pi → r.HoldsForIntegrandWithPowers _ (PowerExtension.turned E δ) r.restrictedBody) :
+    (h : ∀ δ : ℝ, 0 < δ → δ < 1 → r.HoldsForIntegrandWithPowers _ (PowerExtension.turned E δ) r.restrictedBody) :
     r.HoldsOnDomainOffBranchCuts J Q (HasValueOffCuts J Q .complex r.varyingVariables)
       (ConditionHoldsWithPrincipalValues J Q .complex) r.offCutComplex := by
   obtain ⟨hr, hx⟩ := Bool.and_eq_true_iff.1 hr
@@ -52,8 +52,8 @@ theorem holdsOnDomainOffBranchCuts_of_turned {r : CalculusRule} (hr : r.canUseTu
   simp only [CalculusRule.canBeTurned, Bool.and_eq_true] at hb
   obtain ⟨⟨⟨⟨-, hcs⟩, hbF⟩, -⟩, -⟩ := hb
   have hu : ChangesOnlyHoles env r.x r.residualIntegralHoles fun v => Function.update env r.x v := fun _ _ _ => rfl
-  have small : ∀ᶠ δ in 𝓝[>] (0 : ℝ), 0 < δ ∧ δ < Real.pi := by
-    filter_upwards [self_mem_nhdsWithin, nhdsWithin_le_nhds (eventually_lt_nhds Real.pi_pos)] with δ h1 h2
+  have small : ∀ᶠ δ in 𝓝[>] (0 : ℝ), 0 < δ ∧ δ < 1 := by
+    filter_upwards [self_mem_nhdsWithin, nhdsWithin_le_nhds (eventually_lt_nhds one_pos)] with δ h1 h2
     exact ⟨h1, h2⟩
   obtain ⟨δ, ⟨h0, h1⟩, hC', hF', he'⟩ := (small.and ((eventually_conditions_turned hcs hc).and
     ((eventually_turned_eq hu hF hbF).and (eventually_turned_eq hu hF (List.all_eq_true.1 hx e he))))).exists
@@ -69,7 +69,7 @@ theorem holdsWithPrincipalValuesWithHeads_of_turned {hs : List HeadSemantics} {r
     (hthin : r.offCutComplex ≠ [] → ∀ E : HeadInterpretation ℂ, BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E)
       (PowerExtension.complexWithHeads E) r.x r.conditionsWithoutConstantBases r.partsWithoutConstantBases r.offCutComplex)
     (hex : r.excluded = [] ∨ r.excluded = [.var r.x])
-    (h : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs → ∀ δ : ℝ, 0 < δ → δ < Real.pi →
+    (h : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs → ∀ δ : ℝ, 0 < δ → δ < 1 →
       r.HoldsForIntegrandWithPowers _ (PowerExtension.turned E δ) r.restrictedBody) :
     r.HoldsWithPrincipalValuesWithHeads hs .complex :=
   ⟨hsup, fun E hE => holdsOnDomainOffBranchCuts_of_turned hr (fun hne => hthin hne E) (fun hne δ _ _ => by
@@ -84,7 +84,7 @@ theorem holdsWithPrincipalValuesWithHeads_of_turned {hs : List HeadSemantics} {r
 
 /-- The same for a rule without heads, cuts, and excluded points. -/
 theorem holdsWithPrincipalValues_of_turned {r : CalculusRule} (hr : r.canBeTurned r.body = true)
-    (h : ∀ δ : ℝ, 0 < δ → δ < Real.pi →
+    (h : ∀ δ : ℝ, 0 < δ → δ < 1 →
       r.HoldsForIntegrandWithPowers _ (PowerExtension.turned FieldInterpretation.complex.ext δ) r.body) :
     r.HoldsWithPrincipalValues .complex :=
   holdsOnDomain_of_turned (E := FieldInterpretation.complex.ext) hr h

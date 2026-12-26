@@ -313,15 +313,15 @@ theorem eventually_conditions_turned {cs : List Condition} (hc : cs.all Conditio
 
 /-- **Principal values from a proof for the turned branches.** -/
 theorem holdsOnDomain_of_turned {r : CalculusRule} {F : Expr} (hr : r.canBeTurned F = true)
-    (h : ∀ δ : ℝ, 0 < δ → δ < Real.pi → r.HoldsForIntegrandWithPowers _ (PowerExtension.turned E δ) F) :
+    (h : ∀ δ : ℝ, 0 < δ → δ < 1 → r.HoldsForIntegrandWithPowers _ (PowerExtension.turned E δ) F) :
     r.HoldsOnDomain J Q (HasValueOffCuts J Q .complex r.varyingVariables)
       (ConditionHoldsWithPrincipalValues J Q .complex) F := by
   simp only [CalculusRule.canBeTurned, Bool.and_eq_true, Bool.not_eq_true'] at hr
   obtain ⟨⟨⟨⟨⟨hs, hx⟩, hc⟩, hbF⟩, hbG⟩, hbI⟩ := hr
   have hx : r.x ∉ r.residualIntegralHoles := by simpa using hx
   have hbI : ∀ i ∈ r.integrals, i.2.canBeTurned r.x r.residualIntegralHoles F = true := List.all_eq_true.1 hbI
-  have small : ∀ᶠ δ in 𝓝[>] (0 : ℝ), 0 < δ ∧ δ < Real.pi := by
-    filter_upwards [self_mem_nhdsWithin, nhdsWithin_le_nhds (eventually_lt_nhds Real.pi_pos)] with δ h1 h2
+  have small : ∀ᶠ δ in 𝓝[>] (0 : ℝ), 0 < δ ∧ δ < 1 := by
+    filter_upwards [self_mem_nhdsWithin, nhdsWithin_le_nhds (eventually_lt_nhds one_pos)] with δ h1 h2
     exact ⟨h1, h2⟩
   have hu : ∀ env : String → ℂ, ChangesOnlyHoles env r.x r.residualIntegralHoles fun v => Function.update env r.x v :=
     fun _ _ _ _ => rfl
