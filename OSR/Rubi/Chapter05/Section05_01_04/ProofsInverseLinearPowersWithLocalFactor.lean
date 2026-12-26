@@ -2,11 +2,10 @@ module
 
 public import OSR.Rubi.Chapter05.Section05_01_04.StatedRules001To060
 public import OSR.Toolkit.InverseLinearProductOrders
-import OSR.Toolkit.ReductionFormula
-import OSR.Toolkit.ReductionTwoIntegrals
-import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.InverseTrigLinearProductFactor
 import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.ReductionTwoIntegrals
+import OSR.Toolkit.SubstitutionDomain
 
 /-! # Rewrite inverse trigonometric integrands using a locally constant factor. -/
 
