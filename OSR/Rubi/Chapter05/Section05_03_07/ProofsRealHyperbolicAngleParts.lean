@@ -195,6 +195,18 @@ private theorem holds (E : HeadInterpretation ℝ) (r : CalculusRule) (inner out
   case true.false => finish_hyperbolic_angle_parts (true, false)
   case true.true => finish_hyperbolic_angle_parts (true, true)
 
+private theorem weighted_holds (E : HeadInterpretation ℝ) (r : CalculusRule) (inner outer : Bool)
+    (hs : r.shape = .antiderivRec) (hx : r.x = "x") :
+    (weightedChart r inner outer).HoldsForIntegrandWithPowers (FieldInterpretation.real.withHeadInterpretation E)
+      (PowerExtension.realWithHeads E) (weightedChart r inner outer).body := by
+  simp only [CalculusRule.HoldsForIntegrandWithPowers, weightedChart, chart, hs, hx]
+  cases inner <;> cases outer <;> intro env hc t hF
+  all_goals read_hyperbolic_angle_parts at hF ⊢
+  case false.false => finish_hyperbolic_angle_parts (false, false)
+  case false.true => finish_hyperbolic_angle_parts (false, true)
+  case true.false => finish_hyperbolic_angle_parts (true, false)
+  case true.true => finish_hyperbolic_angle_parts (true, true)
+
 end RealHyperbolicAngleParts
 
 /-- Integrate by parts using a real sum of squares for the derivative denominator. -/
@@ -294,5 +306,60 @@ private theorem hyperbolic_example :
   simp only [Real.tanh_eq_sinh_div_cosh, RealFunctions.coth, one_div_div]
   exact ⟨div_pos hs hc, div_pos hc hs, div_ne_zero one_ne_zero (pow_ne_zero _ hc.ne'),
     div_ne_zero (by norm_num) (pow_ne_zero _ hs.ne')⟩
+
+/-- Integrate by parts using a real sum of squares for the derivative denominator. -/
+def rubi05_03_07Rule063LinearPowerTimesArctanOfLinearInCothReductionRealDerivativeParts : CalculusRule :=
+  { RealHyperbolicAngleParts.weightedChart rubi05_03_07Rule063LinearPowerTimesArctanOfLinearInCothReduction true false with id := "integration.rubi05_03_07Rule063LinearPowerTimesArctanOfLinearInCothReductionRealDerivativeParts" }
+
+def rubi05_03_07Rule063LinearPowerTimesArctanOfLinearInCothReductionRealDerivativeParts.heads : List HeadSemantics := []
+
+theorem rubi05_03_07Rule063LinearPowerTimesArctanOfLinearInCothReductionRealDerivativeParts_holds_real :
+    rubi05_03_07Rule063LinearPowerTimesArctanOfLinearInCothReductionRealDerivativeParts.HoldsForAllExponentsWithHeads rubi05_03_07Rule063LinearPowerTimesArctanOfLinearInCothReductionRealDerivativeParts.heads .real :=
+  ⟨by simp [rubi05_03_07Rule063LinearPowerTimesArctanOfLinearInCothReductionRealDerivativeParts.heads, AllHeadsHaveMeaning],
+    fun E _ => RealHyperbolicAngleParts.weighted_holds E rubi05_03_07Rule063LinearPowerTimesArctanOfLinearInCothReduction true false rfl rfl⟩
+
+/-- Integrate by parts using a real sum of squares for the derivative denominator. -/
+def rubi05_03_07Rule065LinearPowerTimesArctanOfLinearInTanhReductionRealDerivativeParts : CalculusRule :=
+  { RealHyperbolicAngleParts.weightedChart rubi05_03_07Rule065LinearPowerTimesArctanOfLinearInTanhReduction false false with id := "integration.rubi05_03_07Rule065LinearPowerTimesArctanOfLinearInTanhReductionRealDerivativeParts" }
+
+def rubi05_03_07Rule065LinearPowerTimesArctanOfLinearInTanhReductionRealDerivativeParts.heads : List HeadSemantics := []
+
+theorem rubi05_03_07Rule065LinearPowerTimesArctanOfLinearInTanhReductionRealDerivativeParts_holds_real :
+    rubi05_03_07Rule065LinearPowerTimesArctanOfLinearInTanhReductionRealDerivativeParts.HoldsForAllExponentsWithHeads rubi05_03_07Rule065LinearPowerTimesArctanOfLinearInTanhReductionRealDerivativeParts.heads .real :=
+  ⟨by simp [rubi05_03_07Rule065LinearPowerTimesArctanOfLinearInTanhReductionRealDerivativeParts.heads, AllHeadsHaveMeaning],
+    fun E _ => RealHyperbolicAngleParts.weighted_holds E rubi05_03_07Rule065LinearPowerTimesArctanOfLinearInTanhReduction false false rfl rfl⟩
+
+/-- Integrate by parts using a real sum of squares for the derivative denominator. -/
+def rubi05_03_07Rule066LinearPowerTimesArccotOfLinearInTanhReductionRealDerivativeParts : CalculusRule :=
+  { RealHyperbolicAngleParts.weightedChart rubi05_03_07Rule066LinearPowerTimesArccotOfLinearInTanhReduction false true with id := "integration.rubi05_03_07Rule066LinearPowerTimesArccotOfLinearInTanhReductionRealDerivativeParts" }
+
+def rubi05_03_07Rule066LinearPowerTimesArccotOfLinearInTanhReductionRealDerivativeParts.heads : List HeadSemantics := []
+
+theorem rubi05_03_07Rule066LinearPowerTimesArccotOfLinearInTanhReductionRealDerivativeParts_holds_real :
+    rubi05_03_07Rule066LinearPowerTimesArccotOfLinearInTanhReductionRealDerivativeParts.HoldsForAllExponentsWithHeads rubi05_03_07Rule066LinearPowerTimesArccotOfLinearInTanhReductionRealDerivativeParts.heads .real :=
+  ⟨by simp [rubi05_03_07Rule066LinearPowerTimesArccotOfLinearInTanhReductionRealDerivativeParts.heads, AllHeadsHaveMeaning],
+    fun E _ => RealHyperbolicAngleParts.weighted_holds E rubi05_03_07Rule066LinearPowerTimesArccotOfLinearInTanhReduction false true rfl rfl⟩
+
+/-- Integrate by parts using a real sum of squares for the derivative denominator. -/
+def rubi05_03_07Rule067LinearPowerTimesArctanOfLinearInCothReductionRealDerivativeParts : CalculusRule :=
+  { RealHyperbolicAngleParts.weightedChart rubi05_03_07Rule067LinearPowerTimesArctanOfLinearInCothReduction true false with id := "integration.rubi05_03_07Rule067LinearPowerTimesArctanOfLinearInCothReductionRealDerivativeParts" }
+
+def rubi05_03_07Rule067LinearPowerTimesArctanOfLinearInCothReductionRealDerivativeParts.heads : List HeadSemantics := []
+
+theorem rubi05_03_07Rule067LinearPowerTimesArctanOfLinearInCothReductionRealDerivativeParts_holds_real :
+    rubi05_03_07Rule067LinearPowerTimesArctanOfLinearInCothReductionRealDerivativeParts.HoldsForAllExponentsWithHeads rubi05_03_07Rule067LinearPowerTimesArctanOfLinearInCothReductionRealDerivativeParts.heads .real :=
+  ⟨by simp [rubi05_03_07Rule067LinearPowerTimesArctanOfLinearInCothReductionRealDerivativeParts.heads, AllHeadsHaveMeaning],
+    fun E _ => RealHyperbolicAngleParts.weighted_holds E rubi05_03_07Rule067LinearPowerTimesArctanOfLinearInCothReduction true false rfl rfl⟩
+
+/-- Integrate by parts using a real sum of squares for the derivative denominator. -/
+def rubi05_03_07Rule068LinearPowerTimesArccotOfLinearInCothReductionRealDerivativeParts : CalculusRule :=
+  { RealHyperbolicAngleParts.weightedChart rubi05_03_07Rule068LinearPowerTimesArccotOfLinearInCothReduction true true with id := "integration.rubi05_03_07Rule068LinearPowerTimesArccotOfLinearInCothReductionRealDerivativeParts" }
+
+def rubi05_03_07Rule068LinearPowerTimesArccotOfLinearInCothReductionRealDerivativeParts.heads : List HeadSemantics := []
+
+theorem rubi05_03_07Rule068LinearPowerTimesArccotOfLinearInCothReductionRealDerivativeParts_holds_real :
+    rubi05_03_07Rule068LinearPowerTimesArccotOfLinearInCothReductionRealDerivativeParts.HoldsForAllExponentsWithHeads rubi05_03_07Rule068LinearPowerTimesArccotOfLinearInCothReductionRealDerivativeParts.heads .real :=
+  ⟨by simp [rubi05_03_07Rule068LinearPowerTimesArccotOfLinearInCothReductionRealDerivativeParts.heads, AllHeadsHaveMeaning],
+    fun E _ => RealHyperbolicAngleParts.weighted_holds E rubi05_03_07Rule068LinearPowerTimesArccotOfLinearInCothReduction true true rfl rfl⟩
 
 end OSR.Rubi
