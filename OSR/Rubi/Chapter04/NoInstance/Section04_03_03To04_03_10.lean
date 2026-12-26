@@ -4,7 +4,7 @@ public import OSR.Rubi.Chapter04.Section04_03_03_01.ProofsRules006To010OfTwoPowe
 public import OSR.Rubi.Chapter04.Section04_03_03_01.ProofsRules011To013OfLinearInTan
 public import OSR.Rubi.Chapter04.Section04_03_04_01.StatedRules001To015
 public import OSR.Rubi.Chapter04.Section04_03_04_02.StatedRules001To023
-public import OSR.Rubi.Chapter04.Section04_03_10.ProofsRules005To026OfLinearPowerByReduction
+public import OSR.Rubi.Chapter04.Section04_03_10.ProofsRules009To014WithPowersOfLinearAndLinearInTan
 public import OSR.Rubi.Chapter04.Section04_03_10.ProofsTangentRootByParts
 public import OSR.Toolkit.NoInstance
 import OSR.Toolkit.NoInstanceVariant

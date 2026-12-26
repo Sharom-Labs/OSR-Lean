@@ -4,7 +4,12 @@ public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.Chapter05.Section05_03_07.StatedRules001To064
 public import OSR.Toolkit.LinearCombination
 import OSR.FractionalPower.WithExt
-import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules001To025 -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter05.Section05_03_07.ProofsRule018XPowerTimesArccotOfQuotientOfXBySqrtQuadraticBinomialReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules001To002WithArccotOrArctanOfBinomialByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules005To012OfArctanOrArccotOfBinomial -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules016To017WithPowersOfXByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules019To021WithPowersOfQuadraticBinomialAndArctanOfQuotientOfXBySqrtQuadraticBinomialInClosedForm -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules022To025OfPowersOfArctanOrArccotOfXOverSqrtQuadraticBinomial -- shake: keep (proof discovery)
 import OSR.Toolkit.BranchCutConstants
 import OSR.Toolkit.CutResultLaws
 import OSR.Toolkit.LogAbs

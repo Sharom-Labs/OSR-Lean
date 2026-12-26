@@ -4,7 +4,10 @@ public import OSR.FractionalPower.InverseFunctions
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter05.Section05_03_07.StatedRules001To064
 import OSR.FractionalPower.WithExt
-import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules001To025
+import OSR.Rubi.Chapter05.Section05_03_07.ProofsRule018XPowerTimesArccotOfQuotientOfXBySqrtQuadraticBinomialReduction
+import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules016To017WithPowersOfXByReduction
+import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules019To021WithPowersOfQuadraticBinomialAndArctanOfQuotientOfXBySqrtQuadraticBinomialInClosedForm
+import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules022To025OfPowersOfArctanOrArccotOfXOverSqrtQuadraticBinomial
 import OSR.Toolkit.BranchCutConstants
 import OSR.Toolkit.Nonconstant
 import OSR.Toolkit.NonzeroFactors
