@@ -1,6 +1,8 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_01_02_07.ProofsRules001To003OfLinear
+public import OSR.Rubi.Chapter01.Section01_01_02_07.StatedRules017To037WithPowersOfLinearAndQuadraticBinomial
+public import OSR.Rubi.Chapter01.Section01_01_02_07.StatedRules038To067WithPowersOfLinear
 public import OSR.Toolkit.RuleApplicability
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style

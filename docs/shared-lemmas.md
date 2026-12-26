@@ -438,12 +438,14 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`RePolyLogArctanh.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RePolyLogArctanh.lean) | Powers of `a + b arctanh (c x)` over `d + e x`, over ℝ on both sides of the cut. |
 | [`RePolyLogLimit.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RePolyLogLimit.lean) | `re_polylog` is the real part of the polylogarithm on its branch cut. |
 | [`ReadsDerivative.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ReadsDerivative.lean) | The predicates "agree" and "differentiable", and the derivative of an unknown function of `x`: what a rule with these heads means in an interpretation. |
+| [`RealBinomialFunctionFractions.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealBinomialFunctionFractions.lean) | Real partial fractions in an arbitrary function. |
 | [`RealCosecantEllipticCharts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealCosecantEllipticCharts.lean) | Real elliptic charts for the even quartic `(1-y²)(A+B y²)`, and the half-angle coordinate used for cosecant rules. |
 | [`RealCubicBinomialSquareRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealCubicBinomialSquareRoot.lean) | Antiderivatives of `x / ((a + b x³) √(c + d x³))` over ℝ. |
 | [`RealDerivatives.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealDerivatives.lean) | Strict derivatives of real functions used by the symbolic derivative. |
 | [`RealDistributedPowerFactors.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealDistributedPowerFactors.lean) | Move a reciprocal factor between two real powers. |
 | [`RealInverseAngleLogParts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealInverseAngleLogParts.lean) | Integration by parts with an inverse angle and a logarithmic kernel. |
 | [`RealLinearFourthRootQuadratic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealLinearFourthRootQuadratic.lean) | Real antiderivatives of `(a + b x²)^(-1/4)/(c + d x)` and `x (a + b x²)^(-3/4)/(c + d x)`. |
+| [`RealLogarithmicIntegralParts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealLogarithmicIntegralParts.lean) | Integrate a scaled head times `1/x` using `log \|x\|`. |
 | [`RealNestedAffinePower.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealNestedAffinePower.lean) | Nested powers of a scaled trigonometric base with an affine weight. |
 | [`RealNestedPowerReduction.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealNestedPowerReduction.lean) | Real nested powers under an integral. |
 | [`RealPairedAffinePowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealPairedAffinePowers.lean) | Combining the common exponent of two opposite affine factors. |
@@ -451,6 +453,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`RealPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealPowers.lean) | Real powers of powers with arbitrary bases. |
 | [`RealQuarticBinomialSquareRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealQuarticBinomialSquareRoot.lean) | The real antiderivative of `√(a + b x⁴)/(c + d x⁴)`. |
 | [`RealReciprocalTrigFactors.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealReciprocalTrigFactors.lean) | Remove a scale or a reciprocal trigonometric function from a real power. |
+| [`RealRootOfUnitySums.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealRootOfUnitySums.lean) | Real-valued binomial partial fractions. |
 | [`RealRootSigns.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealRootSigns.lean) | Square roots and powers over ℝ where the sign of a constant factor matters. |
 | [`RealRule.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealRule.lean) | Substitution rules over ℝ, one point at a time. |
 | [`RealScaledPowerReduction.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/RealScaledPowerReduction.lean) | Pull a scale out of a power over the entire real source domain. |
@@ -569,6 +572,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`WeightedIntegral.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/WeightedIntegral.lean) | Results with a locally constant weight. |
 | [`WeightedInverseFunction.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/WeightedInverseFunction.lean) | Integration by parts for `(f x)^m (d + e x²)^p W^n`. |
 | [`WeightedInverseFunctionFree.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/WeightedInverseFunctionFree.lean) | Integration by parts for `x^k (d + e x²)^p W^n` without a general power of `x`. |
+| [`WeightedPartialFractions.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/WeightedPartialFractions.lean) |  |
 | [`WeightedPower.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/WeightedPower.lean) | Derivatives of `(d + e x²) ^ p (a + b arcsin (c x)) ^ n` and its relatives. |
 | [`WithoutHeads.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/WithoutHeads.lean) | Rules without heads, over ℝ and ℂ, with an open part. |
 | [`ZeroOrderArctangent.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ZeroOrderArctangent.lean) | Zero-order inverse tangent factors and their test points. |

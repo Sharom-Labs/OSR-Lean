@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules001To058
+public import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules022To042WithTwoPowersOfLinearInTan
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 import Mathlib.Data.String.Basic
@@ -8,6 +8,8 @@ import Mathlib.Tactic.Linter.Style
 import OSR.LinearCombinationOfIntegrals
 import OSR.Rubi.Chapter04.Section04_03.Lemmas
 import OSR.Rubi.Chapter04.Section04_03_02_01.Lemmas
+import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules001To021WithProductsOfPowerAndLinearInTan
+import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules043To058WithExpansionsInTanOrCot
 import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.Tangent
 
