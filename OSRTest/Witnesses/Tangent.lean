@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_03_01_02.ProofsRules001To026OfSecPowerAndPowerOfLinearInTan
+public import OSR.Rubi.Chapter04.Section04_03_01_02.ProofsRules022To026WithPowersOfSecAndLinearInTan
 public import OSR.Rubi.Chapter04.Section04_03_02_01.ProofsRules005To052ByReduction
 public import OSR.Rubi.Chapter04.Section04_03_03_01.ProofsRules015To018OfLinearInTan
 public import OSR.Rubi.Chapter04.Section04_03_04_02.ProofsRule003TwoPowersOfLinearInTanTimesQuadraticBinomialInTanSubstitution
