@@ -4,7 +4,11 @@ public import OSR.Rubi.Chapter04.Section04_05_02_02.StatedRules001To044
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.TrigonometricRadicands
 import Mathlib.Data.String.Basic
-import OSR.Rubi.Chapter04.Section04_05_02_02.ProofsRules001To025OfCsc -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_05_02_02.ProofsRule001CscTimesTwoPowersOfLinearInCscClosedForm -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_05_02_02.ProofsRule007CscTimesPowerOfLinearInCscOverSqrtOfLinearInCscReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_05_02_02.ProofsRules002To005OfCsc -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_05_02_02.ProofsRules008To020WithPowersOfCscAndLinearInCsc -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_05_02_02.ProofsRules021To025WithPowersOfCscAndLinearInCscByExpansion -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_05_02_02.ProofsRules026To029WithPowersOfCscAndLinearInCsc -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_05_02_02.ProofsRules030To037WithPowersOfCscAndLinearInCsc -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_05_02_02.ProofsRules038To039OfCscPowerAndTwoPowersOfLinearInCsc -- shake: keep (proof discovery)
