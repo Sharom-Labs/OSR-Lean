@@ -6,11 +6,11 @@ Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/m
 1 open rules, easiest first.
 ### 4.5.3.1 #9 `rubi04_05_03_01Rule009CscTimesLinearInCscOverSqrtOfLinearInCscClosedForm` (hard)
 
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi04_05_03_01Rule009CscTimesLinearInCscOverSqrtOfLinearInCscClosedForm_holds_real_integer_exponents`, `rubi04_05_03_01Rule009CscTimesLinearInCscOverSqrtOfLinearInCscClosedForm_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
+- Open: ℝ; ℝ unproved, ℂ proved. Task: prove or refute.
+- Theorems to add: `rubi04_05_03_01Rule009CscTimesLinearInCscOverSqrtOfLinearInCscClosedForm_holds_real_integer_exponents`, `rubi04_05_03_01Rule009CscTimesLinearInCscOverSqrtOfLinearInCscClosedForm_holds_real` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
 - Exponents: no symbolic exponent: a proof for integer exponents, with the rule's heads is complete.
 - Result has special functions EllipticE.
-- Closest proved rule: 4.5.2.2 #19, `OSR.Rubi.rubi04_05_02_02Rule019CscTimesSqrtOfLinearInCscOverLinearInCscClosedFormNondegenerate_holds_real` in `OSR.Rubi.Chapter04.Section04_05_02_02.ProofsRule019CscTimesSqrtOfLinearInCscOverLinearInCscClosedForm` (similarity 0.85).
+- Closest proved rule: 4.5.3.1 #9, `OSR.Rubi.rubi04_05_03_01Rule009CscTimesLinearInCscOverSqrtOfLinearInCscClosedFormAwayFromBranchCuts_holds_complex` in `OSR.Rubi.Chapter04.Section04_05_03_01.ProofsWeightedCosecantEllipticE` (similarity 1.0).
 - Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.
 
 ```
