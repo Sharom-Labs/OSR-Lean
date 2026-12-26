@@ -1,9 +1,8 @@
 module
 
 public import OSR.Toolkit.AppellF1
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
-import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 @[expose] public section
 noncomputable section
