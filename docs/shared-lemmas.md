@@ -184,6 +184,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`LinearCombinationPowerFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LinearCombinationPowerFactor.lean) | Linear combinations of integrals: a power taken out of a sum. |
 | [`LinearCombinationRoots.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LinearCombinationRoots.lean) | Linear combinations of integrals: constant roots and powers. |
 | [`LinearCombinationSums.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LinearCombinationSums.lean) | Linear combinations of integrals: sums over coefficients. |
+| [`LinearFactorsOfQuadratic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LinearFactorsOfQuadratic.lean) |  |
 | [`LinearSplitRules.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LinearSplitRules.lean) | Integration (RUBI): linear splits into residual integrals. |
 | [`LiteralSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LiteralSubstitution.lean) | Rules whose integrand is literally `H[g(x)]`. |
 | [`LocalFactor.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/LocalFactor.lean) | Substitutions with a factor that is constant only near each point. |
@@ -279,6 +280,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`QuadraticRootQuotient.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuadraticRootQuotient.lean) | `w = (b + 2 c v)/(2 √(s c) √T)` for `T = a + b v + c v²` and `s = ±1`. |
 | [`QuarterTurn.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuarterTurn.lean) | `a + b sin r` as a square of a sine, for `a ^ 2 = b ^ 2`. |
 | [`QuarticPolynomials.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuarticPolynomials.lean) | The value of a polynomial with degree at most 4. |
+| [`QuarticRootFactors.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuarticRootFactors.lean) |  |
 | [`QuotientByRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuotientByRoot.lean) | Substitution of `x / D^(1/n)`. |
 | [`QuotientBySquareRootAlgebra.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuotientBySquareRootAlgebra.lean) | The algebra of substitutions `y = N/√D`. |
 | [`QuotientRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/QuotientRoot.lean) | Roots of a quotient of linear terms. |
@@ -322,6 +324,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`ScaledConjugatePowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ScaledConjugatePowers.lean) | Powers of a constant multiple of one conjugate factor. |
 | [`ScaledIntegerPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ScaledIntegerPowers.lean) | `(b G^N)^p` as a constant times `(G / φ)^(N p)`. |
 | [`ScaledRoot.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ScaledRoot.lean) | Powers of `x` in terms of a root of `c x`, over ℝ. |
+| [`ScaledRootRatio.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ScaledRootRatio.lean) |  |
 | [`Secant.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/Secant.lean) | Secant and cosecant: signs under roots, where cotangent is defined, and corrected rules. |
 | [`SegmentPrimitive.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SegmentPrimitive.lean) | Primitives along segments from the origin. |
 | [`SharedIntegrals.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SharedIntegrals.lean) | Integration by parts with an integral in the next integrand. |
@@ -342,6 +345,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`SubstitutionBoundaryTerm.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SubstitutionBoundaryTerm.lean) | A substitution with a boundary term, and powers of a square root. |
 | [`SubstitutionByParts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SubstitutionByParts.lean) | A substitution with an additional term in the result. |
 | [`SubstitutionDomain.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SubstitutionDomain.lean) | Substitution rules whose substitution may have the derivative 0. |
+| [`SubstitutionInIntegralSums.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SubstitutionInIntegralSums.lean) | Substitution in a sum of integrals. |
 | [`SubstitutionOpenMap.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SubstitutionOpenMap.lean) | Substitutions with an open map. |
 | [`SubstitutionPowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SubstitutionPowers.lean) | Substitutions `y = y(x)` in powers of an unknown function. |
 | [`SubstitutionRange.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/SubstitutionRange.lean) | The exact range of a rule that substitutes `y = x ^ n / (a + b x ^ n)`. |
@@ -439,6 +443,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`Chapter07/Section07_02_04/RuleLemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter07/Section07_02_04/RuleLemmas.lean) | Section 7.2.4, about the statements of its rules: where rule 8 applies, and sample points for the corrected rules 3, 4, 6, and 19. |
 | [`Chapter07/Section07_03/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter07/Section07_03/Lemmas.lean) | Section 7.3: derivatives of `artanh`, `artanh` as a logarithm, and `exp(n artanh(a x))`. |
 | [`Chapter07/Section07_03_01/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter07/Section07_03_01/Lemmas.lean) | Section 7.3.1: `artanh` as logarithms, and powers of `1 / x`. |
+| [`Chapter07/Section07_03_04/Lemmas/InverseBounds.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter07/Section07_03_04/Lemmas/InverseBounds.lean) | A number whose inverse lies strictly between -1 and 1 is neither 1 nor -1. |
 | [`Chapter07/Section07_03_06/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter07/Section07_03_06/Lemmas.lean) | Section 7.3.6: `exp(n artanh(a x))` as a quotient of powers. |
 | [`Chapter07/Section07_03_06/RuleLemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter07/Section07_03_06/RuleLemmas.lean) | Section 7.3.6, about the statements of its rules: rule 47 and its remaining integral are defined at different points. |
 | [`Chapter07/Section07_03_07/RuleLemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter07/Section07_03_07/RuleLemmas.lean) | Section 7.3.7, about the statements of its rules: the derivative that rule 20 needs, and the corrected forms of rules 48 and 50. |

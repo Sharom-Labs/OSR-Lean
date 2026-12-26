@@ -594,7 +594,8 @@ class CheckMine(unittest.TestCase):
         text = check_mine.row_check(found)
         self.assertIn("import P1\nimport P2\nimport Stated\n", text)
         self.assertIn('let ids := ["a", "c"]', text)
-        for check in ("wellFormed", "recOk", "excludedOk", "offCutOk", "conditionsOk"):  # as the export
+        for check in ("wellFormed", "residualIntegralsWellFormed", "excludedPointsWellFormed", "branchCutsWellFormed",
+                      "conditionsWellFormed"):  # as the export
             self.assertIn(f"r.{check}, ", text)
 
     def test_theorem_lines(self):
