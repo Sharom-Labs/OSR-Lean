@@ -2,7 +2,13 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_01_00_03.StatedRules001To014
 public import OSR.Toolkit.SubstitutionDomain
-import OSR.Rubi.Chapter04.Section04_01_00_03.ProofsRules002To020OfCscPowerAndSecPower -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_00_03.ProofsRule009CscPowerTimesSecPowerReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_00_03.ProofsRule010CscPowerTimesSecPowerReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_00_03.ProofsRules002To004OfSecPowerAndCscPowerBySubstitution -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_00_03.ProofsRules005To006OfCscPowerAndSecPowerByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_00_03.ProofsRules007To008OfCscPowerAndSecPowerByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_00_03.ProofsRules011To013OfCscPowerAndSecPowerByRewriting -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_00_03.ProofsRules014To020OfPowersOfSecAndCsc -- shake: keep (proof discovery)
 import OSR.Toolkit.SubstitutionValues
 
 @[expose] public section
