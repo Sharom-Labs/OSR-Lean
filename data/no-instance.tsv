@@ -130,6 +130,7 @@ integration.rubi04_03_10Rule013LinearPowerOverLinearInTanReduction	real	The cond
 integration.rubi04_03_10Rule014LinearPowerTimesPowerOfLinearInTanRewriting	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi04_03_10Rule015LinearPowerTimesPowerOfLinearInTanRewriting	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReduction	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReductionByParts	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi04_03_10Rule023LinearOverSqrtOfLinearInTanExpansion	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi04_03_10Rule016LinearPowerTimesPowerOfLinearInTanByParts	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi04_03_10UnreleasedRule027LinearPowerTimesPowerOfLinearInTanByParts	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
@@ -203,7 +204,9 @@ integration.rubi08_02Rule020ExpOfQuadraticBinomialTimesFresnelCExpansion	real	Th
 integration.rubi01_01_02_02Rule028XPowerTimesQuadraticBinomialPowerSubstitution	complex	The conditions say -1 < p < 0, p is not -1/2, and m and p + (m + 1)/2 are integers. Then 2*p is an integer strictly between -2 and 0, so p = -1/2. An order condition over ℂ says that both sides are real.
 integration.rubi01_01_04_01Rule004PowerOfXPowerSumReduction	complex	The conditions say p > 0, j > 0 and j*p + 1 < 0, but j*p is positive. An order condition over ℂ says that both sides are real.
 integration.rubi04_01_05Rule013SinPowerTimesPowerOfLinearInCosAndSinClosedForm	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_01_05Rule013SinPowerTimesPowerOfLinearInCosAndSinClosedFormAwayFromBranchCuts	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi04_01_05Rule014CosPowerTimesPowerOfLinearInCosAndSinClosedForm	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
+integration.rubi04_01_05Rule014CosPowerTimesPowerOfLinearInCosAndSinClosedFormAwayFromBranchCuts	real	The conditions say a^2 + b^2 = 0 and a is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi04_01_06Rule021LinearInCosAndSinOverLinearInCosAndSinClosedForm	real	The conditions say b^2 + c^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi04_01_06Rule021LinearInCosAndSinOverLinearInCosAndSinClosedFormAwayFromBranchCuts	real	The conditions say b^2 + c^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
 integration.rubi04_01_06Rule022LinearInSinOverLinearInCosAndSinClosedForm	real	The conditions say b^2 + c^2 = 0 and b is not 0, and a sum of real squares that vanishes has only zero terms.
