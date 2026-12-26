@@ -26,14 +26,14 @@ def tangentRootByPartsVariant (r : CalculusRule) (id : String) (inverse : Bool) 
     result := byPartsResult
     integrals := [("I1", if inverse then .pow tangentRoot (.int (-1)) else tangentRoot), ("I2", .var "I1")] }
 
-private theorem linearWeight_shared_reduction {I : FieldInterpretation ℂ} {P : PowerExtension I}
+private theorem linearWeight_shared_reduction {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
     {H : Expr} {cs : List Condition} (hH : containsNoIntegral ["I1", "I2"] H = true) :
     SharedIntegralReductionHoldsForAllExponents I P "x" cs (.app2 .mul linearWeight H) byPartsResult
       [("I1",H), ("I2", .var "I1")] := by
   intro env _ t hF Φ hΦ
   let σ := assignmentWithIntegralValues env ["I1", "I2"] Φ "x"
   have hh := fun z => evalWithPowers_assignmentWithIntegralValues_of_containsNoIntegral (I := I) (P := P) hH env Φ z
-  have w (z : ℂ) : σ z "c" = env "c" ∧ σ z "d" = env "d" ∧ σ z "x" = z ∧
+  have w (z : 𝕜) : σ z "c" = env "c" ∧ σ z "d" = env "d" ∧ σ z "x" = z ∧
       σ z "I1" = Φ "I1" z ∧ σ z "I2" = Φ "I2" z := by simp [σ, assignmentWithIntegralValues]
   have d1 := hΦ ("I1",H) List.mem_cons_self
   have d2 := hΦ ("I2", .var "I1") (by simp)
@@ -161,5 +161,61 @@ theorem rubi04_03_10Rule024LinearOverSqrtOfLinearInTanReductionByParts_instance 
       rubi04_03_10Rule024LinearOverSqrtOfLinearInTanReduction, DefinedWithPowers, evalWithPowers,
       FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, intValue?_two_complex,
       intValue?_neg_one_complex, hc, hr, ComplexFunctions.sqrt, Complex.cpow_eq_zero_iff, Complex.slitPlane_ne_zero hr]
+
+/-- The radicand stays positive near the common real instance at `x = 0`. -/
+private theorem near_real_unit_tangent_root :
+    ∀ᶠ v in 𝓝 (0 : ℝ), Real.cos v ≠ 0 ∧ 0 < 1 + Real.tan v := by
+  have hc := Real.continuous_cos.continuousAt (x := (0 : ℝ))
+  have ht : ContinuousAt Real.tan (0 : ℝ) := by
+    rw [show Real.tan = Real.sin / Real.cos from funext Real.tan_eq_sin_div_cos]
+    exact Real.continuous_sin.continuousAt.div hc (by simp)
+  exact (hc.eventually_ne (by simp)).and
+    ((continuousAt_const.add ht).eventually (Ioi_mem_nhds (by simp)))
+
+/-- The same integration-by-parts reduction over ℝ, with no additional restrictions. -/
+theorem rubi04_03_10Rule022LinearTimesSqrtOfLinearInTanReductionByParts_holds_real :
+    rubi04_03_10Rule022LinearTimesSqrtOfLinearInTanReductionByParts.HoldsForAllExponentsWithHeads rubi04_03_10Rule022LinearTimesSqrtOfLinearInTanReductionByParts.heads .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_03_10Rule022LinearTimesSqrtOfLinearInTanReductionByParts.heads],
+    fun _ _ => linearWeight_shared_reduction (by decide)⟩
+
+/-- Real instance: `a = b = c = d = f = 1`, `e = x = 0`. -/
+theorem rubi04_03_10Rule022LinearTimesSqrtOfLinearInTanReductionByParts_real_instance :
+    let env : String → ℝ := fun s => if s = "e" then 0 else 1
+    (∀ c ∈ rubi04_03_10Rule022LinearTimesSqrtOfLinearInTanReductionByParts.conditions,
+      ConditionHoldsWithPowers FieldInterpretation.real PowerExtension.real env c) ∧
+    (∀ᶠ v in 𝓝 (0 : ℝ), DefinedWithPowers FieldInterpretation.real PowerExtension.real
+      (Function.update env "x" v) rubi04_03_10Rule022LinearTimesSqrtOfLinearInTanReductionByParts.body) := by
+  dsimp only
+  constructor
+  · norm_num [rubi04_03_10Rule022LinearTimesSqrtOfLinearInTanReductionByParts, tangentRootByPartsVariant,
+      rubi04_03_10Rule022LinearTimesSqrtOfLinearInTanReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
+      FieldInterpretation.real, PowerExtension.real, Real.rpow_natCast]
+  · filter_upwards [near_real_unit_tangent_root] with v ⟨hc, hr⟩
+    simp [rubi04_03_10Rule022LinearTimesSqrtOfLinearInTanReductionByParts, tangentRootByPartsVariant,
+      rubi04_03_10Rule022LinearTimesSqrtOfLinearInTanReduction, DefinedWithPowers, evalWithPowers,
+      FieldInterpretation.real, intValue?_two_real, intValue?_neg_one_real, hc, hr.le, Real.sqrt_ne_zero'.2 hr]
+
+/-- The same integration-by-parts reduction over ℝ, with no additional restrictions. -/
+theorem rubi04_03_10Rule024LinearOverSqrtOfLinearInTanReductionByParts_holds_real :
+    rubi04_03_10Rule024LinearOverSqrtOfLinearInTanReductionByParts.HoldsForAllExponentsWithHeads rubi04_03_10Rule024LinearOverSqrtOfLinearInTanReductionByParts.heads .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_03_10Rule024LinearOverSqrtOfLinearInTanReductionByParts.heads],
+    fun _ _ => linearWeight_shared_reduction (by decide)⟩
+
+/-- Real instance: `a = b = c = d = f = 1`, `e = x = 0`. -/
+theorem rubi04_03_10Rule024LinearOverSqrtOfLinearInTanReductionByParts_real_instance :
+    let env : String → ℝ := fun s => if s = "e" then 0 else 1
+    (∀ c ∈ rubi04_03_10Rule024LinearOverSqrtOfLinearInTanReductionByParts.conditions,
+      ConditionHoldsWithPowers FieldInterpretation.real PowerExtension.real env c) ∧
+    (∀ᶠ v in 𝓝 (0 : ℝ), DefinedWithPowers FieldInterpretation.real PowerExtension.real
+      (Function.update env "x" v) rubi04_03_10Rule024LinearOverSqrtOfLinearInTanReductionByParts.body) := by
+  dsimp only
+  constructor
+  · norm_num [rubi04_03_10Rule024LinearOverSqrtOfLinearInTanReductionByParts, tangentRootByPartsVariant,
+      rubi04_03_10Rule024LinearOverSqrtOfLinearInTanReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
+      FieldInterpretation.real, PowerExtension.real, Real.rpow_natCast]
+  · filter_upwards [near_real_unit_tangent_root] with v ⟨hc, hr⟩
+    simp [rubi04_03_10Rule024LinearOverSqrtOfLinearInTanReductionByParts, tangentRootByPartsVariant,
+      rubi04_03_10Rule024LinearOverSqrtOfLinearInTanReduction, DefinedWithPowers, evalWithPowers,
+      FieldInterpretation.real, intValue?_two_real, intValue?_neg_one_real, hc, hr.le, Real.sqrt_ne_zero'.2 hr]
 
 end OSR.Rubi
