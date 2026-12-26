@@ -1,11 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules077To085OfCscPower
-import OSR.Toolkit.ReductionFormula
-import OSR.Toolkit.LocallyConstantSlope
-import OSR.Toolkit.TrigReduction
-
-import OSR.Toolkit.MathlibImports
+import Mathlib.Data.String.Basic
 
 @[expose] public section
 

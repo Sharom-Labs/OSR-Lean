@@ -1,10 +1,8 @@
 module
 
 public import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules090To102
+import Mathlib.Data.String.Basic
 import OSR.Toolkit.ReductionFormula
-import OSR.Toolkit.LocallyConstantSlope
-
-import OSR.Toolkit.MathlibImports
 
 @[expose] public section
 

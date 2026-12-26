@@ -1,9 +1,8 @@
 module
 
 public import OSR.Rubi.Chapter04.Section04_01_00_01.StatedRules014To015
-import OSR.Toolkit.LocallyConstantSlope
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import OSR.Toolkit.AbsoluteFactors
-import OSR.Toolkit.RealRootSigns
 import OSR.Toolkit.SubstitutionValues
 
 @[expose] public section
@@ -136,6 +135,194 @@ theorem rubi04_01_00_01Rule015CosPowerTimesSinPowerSubstitution_holds_real :
   · rw [hn]
     simpa only [neg_one_mul, neg_neg, neg_mul, one_mul] using H.2.2
   · simpa only [neg_one_mul, neg_neg, neg_mul, one_mul] using H.2.1
+
+
+/-- Build the logarithmic-ratio substitution for the sine/cosine pair. -/
+def logRatioSubstitution (R : CalculusRule) (first second : UnaryOperation) (sgn : ℤ) : CalculusRule :=
+  let θ := .app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))
+  let A := .app2 .mul (.var "a") (.app1 first θ)
+  let B := .app2 .mul (.var "b") (.app1 second θ)
+  let Y := .app2 .add (.app1 .ln A) (.app2 .mul (.int (-1)) (.app1 .ln B))
+  let H := .app2 .mul (.app1 .exp (.app2 .mul (.app2 .add (.var "m") (.int 1)) (.var "x")))
+    (.pow (.app2 .add (.pow (.var "a") (.int 2))
+      (.app2 .mul (.pow (.var "b") (.int 2)) (.app1 .exp (.app2 .mul (.int 2) (.var "x"))))) (.int (-1)))
+  let K := .app2 .mul (.app2 .mul (.app2 .mul (.int sgn) (.var "a")) (.var "b")) (.pow (.var "f") (.int (-1)))
+  { R with
+    id := R.id ++ "LogarithmicRatioForm"
+    conditions := R.conditions.take 3 ++ R.conditions.drop 5
+    result := .app2 .mul K (.var "I1")
+    integrals := [("I1", H)]
+    substs := [("I1", Y)]
+    description := "Complex substitution using the difference of the two principal logarithms" }
+
+private theorem complex_log_ratio_identity {a b s c f m σ : ℂ} (ha : a ≠ 0) (hb : b ≠ 0)
+    (hf : f ≠ 0) (hσ : σ * σ = 1) (hsc : s ^ 2 + c ^ 2 = 1)
+    (hU : a * s ∈ Complex.slitPlane) (hV : b * c ∈ Complex.slitPlane) :
+    let U := a*s
+    let V := b*c
+    let Y := Complex.log U + -1 * Complex.log V
+    let D := a^2 + b^2 * Complex.exp (2*Y)
+    let dy := U⁻¹ * (a * (σ*c*f)) + -1 * (V⁻¹ * (b * ((-σ*s)*f)))
+    D ≠ 0 ∧ dy ≠ 0 ∧ σ*a*b*f⁻¹ * (Complex.exp ((m+1)*Y) * D⁻¹ * dy) = (U:ℂ)^m * V^(-m) := by
+  intro U V Y D dy
+  have hu : U ≠ 0 := Complex.slitPlane_ne_zero hU
+  have hv : V ≠ 0 := Complex.slitPlane_ne_zero hV
+  have hs : s ≠ 0 := right_ne_zero_of_mul hu
+  have hc : c ≠ 0 := right_ne_zero_of_mul hv
+  have hY : Complex.exp Y = U*V⁻¹ := by
+    simp only [Y, neg_one_mul, Complex.exp_add, Complex.exp_neg, Complex.exp_log hu, Complex.exp_log hv]
+  have hD : D = a^2 * b^2 * (V^2)⁻¹ := by
+    dsimp [D]
+    rw [two_mul, Complex.exp_add, hY]
+    dsimp [U, V]
+    field_simp [hb, hc]
+    simpa [add_comm] using hsc
+  have hdy : dy = σ * f * a * b * (U*V)⁻¹ := by
+    dsimp [dy, U, V]
+    field_simp [ha, hb, hs, hc]
+    linear_combination σ * hsc
+  have hσ0 : σ ≠ 0 := fun h => by simp [h] at hσ
+  refine ⟨by rw [hD]; exact mul_ne_zero (mul_ne_zero (pow_ne_zero 2 ha) (pow_ne_zero 2 hb)) (inv_ne_zero (pow_ne_zero 2 hv)),
+    by rw [hdy]; exact mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero hσ0 hf) ha) hb) (inv_ne_zero (mul_ne_zero hu hv)), ?_⟩
+  rw [hdy, hD, Complex.cpow_def_of_ne_zero hu, Complex.cpow_def_of_ne_zero hv, ← Complex.exp_add]
+  have hE : Complex.exp ((m+1)*Y) = Complex.exp (Complex.log U * m + Complex.log V * (-m)) * (U*V⁻¹) := by
+    rw [← hY, ← Complex.exp_add]
+    congr 1
+    dsimp [Y]
+    ring
+  rw [hE]
+  generalize Complex.exp (Complex.log U * m + Complex.log V * (-m)) = W
+  field_simp
+  have hσ2 : σ ^ 2 = 1 := by simpa [pow_two] using hσ
+  ring_nf
+  rw [hσ2, one_mul]
+
+/-- Use the difference of the logarithms, not the principal logarithm of their quotient. -/
+def rubi04_01_00_01Rule014SinPowerTimesCosPowerSubstitutionLogarithmicRatioForm : CalculusRule :=
+  logRatioSubstitution rubi04_01_00_01Rule014SinPowerTimesCosPowerSubstitution .sin .cos 1
+
+/-- Instance: `a=b=f=1`, `m=1/2`, `n=-1/2`, `e=π/4`, and `x=0`. -/
+theorem rubi04_01_00_01Rule014SinPowerTimesCosPowerSubstitutionLogarithmicRatioForm_holds_complex :
+    rubi04_01_00_01Rule014SinPowerTimesCosPowerSubstitutionLogarithmicRatioForm.HoldsForAllExponents .complex := by
+  let L := InterpretationLaws.complex
+  refine L.substitution_holds_of_locally_constant_factor nonzeroDerivativeMapsAreOpen_complex (zs := [])
+    (fun _ _ _ h => ⟨h, rfl, by simp⟩) _ (by rfl) (by decide) fun env hc t h0 _ => ?_
+  simp only [List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true, forall_true_left]
+  simp only [rubi04_01_00_01Rule014SinPowerTimesCosPowerSubstitutionLogarithmicRatioForm, logRatioSubstitution, rubi04_01_00_01Rule014SinPowerTimesCosPowerSubstitution, List.take_succ_cons, List.take_zero,
+    List.drop_succ_cons, List.drop_zero, List.nil_append, List.cons_append] at hc h0 ⊢
+  slope_values [rubi04_01_00_01Rule014SinPowerTimesCosPowerSubstitution] at hc h0 ⊢
+  generalize env "a" = a, env "b" = b, env "e" = e, env "f" = f, env "m" = m, env "n" = n at *
+  obtain ⟨hmn, hm0, hm1, ha, hf, hb, _⟩ := hc
+  have hm (j : ℤ) : m ≠ j := by
+    intro hj
+    have h0 : (0 : ℝ) < (j : ℝ) := by
+      have h := hm0.2.2
+      simpa [hj] using h
+    have h1 : (j : ℝ) < 1 := by
+      have h := hm1.2.2
+      simpa [hj] using h
+    have j0 : 0 < j := by exact_mod_cast h0
+    have j1 : j < 1 := by exact_mod_cast h1
+    omega
+  have hn : n = -m := eq_neg_of_add_eq_zero_right hmn
+  subst n
+  refine ⟨(1 : ℂ) * a * b * f⁻¹, .of_forall fun x hx => ?_⟩
+  simp only [hf, not_false_eq_true, true_and, and_true]
+  let U := a * Complex.sin (e + f * x)
+  let V := b * Complex.cos (e + f * x)
+  have hU : U ∈ Complex.slitPlane := hx.1.resolve_right fun ⟨_, j, hj⟩ =>
+    hm j hj
+  have hV : V ∈ Complex.slitPlane := hx.2.resolve_right fun ⟨_, j, hj⟩ =>
+    hm (-j) (by push_cast; rw [← hj, neg_neg])
+  have hu := Complex.slitPlane_ne_zero hU
+  have hv := Complex.slitPlane_ne_zero hV
+  have du : FunctionHasDerivativeAt FieldInterpretation.complex .ln U :=
+    ⟨Complex.hasDerivAt_log hU, Filter.Eventually.mono (Complex.isOpen_slitPlane.mem_nhds hU) fun _ => Complex.slitPlane_ne_zero⟩
+  have dv : FunctionHasDerivativeAt FieldInterpretation.complex .ln V :=
+    ⟨Complex.hasDerivAt_log hV, Filter.Eventually.mono (Complex.isOpen_slitPlane.mem_nhds hV) fun _ => Complex.slitPlane_ne_zero⟩
+  have hid := complex_log_ratio_identity (m := m) (σ := (1 : ℂ)) ha hb hf (by norm_num)
+    (by linear_combination Complex.sin_sq_add_cos_sq (e + f * x)) hU hV
+  simp only [show FieldInterpretation.complex.sin = Complex.sin from rfl,
+    show FieldInterpretation.complex.cos = Complex.cos from rfl,
+    show FieldInterpretation.complex.ln = Complex.log from rfl,
+    show FieldInterpretation.complex.exp = Complex.exp from rfl,
+    show ∀ u v : ℂ, PowerExtension.complex.pow u v = u ^ v from fun _ _ => rfl,
+    one_mul, neg_one_mul, neg_mul, neg_neg] at hid ⊢
+  repeat' apply And.intro
+  all_goals first
+    | exact hu
+    | exact hv
+    | exact du.1
+    | exact du.2
+    | exact dv.1
+    | exact dv.2
+    | exact hid.1
+    | exact hid.2.2
+    | exact hid.2.1
+
+
+/-- Use the difference of the logarithms, not the principal logarithm of their quotient. -/
+def rubi04_01_00_01Rule015CosPowerTimesSinPowerSubstitutionLogarithmicRatioForm : CalculusRule :=
+  logRatioSubstitution rubi04_01_00_01Rule015CosPowerTimesSinPowerSubstitution .cos .sin (-1)
+
+/-- Instance: `a=b=f=1`, `m=1/2`, `n=-1/2`, `e=π/4`, and `x=0`. -/
+theorem rubi04_01_00_01Rule015CosPowerTimesSinPowerSubstitutionLogarithmicRatioForm_holds_complex :
+    rubi04_01_00_01Rule015CosPowerTimesSinPowerSubstitutionLogarithmicRatioForm.HoldsForAllExponents .complex := by
+  let L := InterpretationLaws.complex
+  refine L.substitution_holds_of_locally_constant_factor nonzeroDerivativeMapsAreOpen_complex (zs := [])
+    (fun _ _ _ h => ⟨h, rfl, by simp⟩) _ (by rfl) (by decide) fun env hc t h0 _ => ?_
+  simp only [List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true, forall_true_left]
+  simp only [rubi04_01_00_01Rule015CosPowerTimesSinPowerSubstitutionLogarithmicRatioForm, logRatioSubstitution, rubi04_01_00_01Rule015CosPowerTimesSinPowerSubstitution, List.take_succ_cons, List.take_zero,
+    List.drop_succ_cons, List.drop_zero, List.nil_append, List.cons_append] at hc h0 ⊢
+  slope_values [rubi04_01_00_01Rule015CosPowerTimesSinPowerSubstitution] at hc h0 ⊢
+  generalize env "a" = a, env "b" = b, env "e" = e, env "f" = f, env "m" = m, env "n" = n at *
+  obtain ⟨hmn, hm0, hm1, ha, hf, hb, _⟩ := hc
+  have hm (j : ℤ) : m ≠ j := by
+    intro hj
+    have h0 : (0 : ℝ) < (j : ℝ) := by
+      have h := hm0.2.2
+      simpa [hj] using h
+    have h1 : (j : ℝ) < 1 := by
+      have h := hm1.2.2
+      simpa [hj] using h
+    have j0 : 0 < j := by exact_mod_cast h0
+    have j1 : j < 1 := by exact_mod_cast h1
+    omega
+  have hn : n = -m := eq_neg_of_add_eq_zero_right hmn
+  subst n
+  refine ⟨(-1 : ℂ) * a * b * f⁻¹, .of_forall fun x hx => ?_⟩
+  simp only [hf, not_false_eq_true, true_and, and_true]
+  let U := a * Complex.cos (e + f * x)
+  let V := b * Complex.sin (e + f * x)
+  have hU : U ∈ Complex.slitPlane := hx.1.resolve_right fun ⟨_, j, hj⟩ =>
+    hm j hj
+  have hV : V ∈ Complex.slitPlane := hx.2.resolve_right fun ⟨_, j, hj⟩ =>
+    hm (-j) (by push_cast; rw [← hj, neg_neg])
+  have hu := Complex.slitPlane_ne_zero hU
+  have hv := Complex.slitPlane_ne_zero hV
+  have du : FunctionHasDerivativeAt FieldInterpretation.complex .ln U :=
+    ⟨Complex.hasDerivAt_log hU, Filter.Eventually.mono (Complex.isOpen_slitPlane.mem_nhds hU) fun _ => Complex.slitPlane_ne_zero⟩
+  have dv : FunctionHasDerivativeAt FieldInterpretation.complex .ln V :=
+    ⟨Complex.hasDerivAt_log hV, Filter.Eventually.mono (Complex.isOpen_slitPlane.mem_nhds hV) fun _ => Complex.slitPlane_ne_zero⟩
+  have hid := complex_log_ratio_identity (m := m) (σ := (-1 : ℂ)) ha hb hf (by norm_num)
+    (by linear_combination Complex.sin_sq_add_cos_sq (e + f * x)) hU hV
+  simp only [show FieldInterpretation.complex.sin = Complex.sin from rfl,
+    show FieldInterpretation.complex.cos = Complex.cos from rfl,
+    show FieldInterpretation.complex.ln = Complex.log from rfl,
+    show FieldInterpretation.complex.exp = Complex.exp from rfl,
+    show ∀ u v : ℂ, PowerExtension.complex.pow u v = u ^ v from fun _ _ => rfl,
+    one_mul, neg_one_mul, neg_mul, neg_neg] at hid ⊢
+  repeat' apply And.intro
+  all_goals first
+    | exact hu
+    | exact hv
+    | exact du.1
+    | exact du.2
+    | exact dv.1
+    | exact dv.2
+    | exact hid.1
+    | exact hid.2.2
+    | exact hid.2.1
 
 
 end OSR.Rubi
