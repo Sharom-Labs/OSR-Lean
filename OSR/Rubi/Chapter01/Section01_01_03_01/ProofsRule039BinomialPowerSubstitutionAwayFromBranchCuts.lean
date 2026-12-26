@@ -5,6 +5,7 @@ public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules001To056AndVersio
 import OSR.Toolkit.BinomialQuotient
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.LocallyConstantBases
+import OSR.Toolkit.PowerWeight
 import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
