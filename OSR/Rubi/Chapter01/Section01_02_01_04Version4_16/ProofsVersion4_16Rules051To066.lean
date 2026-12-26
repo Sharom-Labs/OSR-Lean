@@ -2,9 +2,9 @@ module
 
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_02_01_04Version4_16.StatedVersion4_16Rules001To109
-public import OSR.Toolkit.Provenance
 import OSR.FractionalPower.RealCounterexample
 import OSR.IntegrationFindings
+import OSR.Rubi.Chapter01.Section01_02.Lemmas
 import OSR.Toolkit.Algebraic
 import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
@@ -832,5 +832,71 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
 end
+
+end OSR.Rubi
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower Filter Topology
+
+private theorem complex_combine_affine_powers {d e f g m : ℂ}
+    (hrel : e * f + d * g = 0)
+    (hd : (∃ j, FieldInterpretation.complex.toInt? m = some j) ∨ FieldInterpretation.complex.lt 0 d)
+    (hf : (∃ j, FieldInterpretation.complex.toInt? m = some j) ∨ FieldInterpretation.complex.lt 0 f)
+    (z : ℂ) (h₁ : PowerExtension.complex.powDefined (d + e * z) m)
+    (h₂ : PowerExtension.complex.powDefined (f + g * z) m) :
+    PowerExtension.complex.powDefined (d * f + e * g * z ^ 2) m ∧
+      PowerExtension.complex.pow (d * f + e * g * z ^ 2) m =
+        PowerExtension.complex.pow (d + e * z) m * PowerExtension.complex.pow (f + g * z) m := by
+  rw [show d * f + e * g * z ^ 2 = (d + e * z) * (f + g * z) by linear_combination -z * hrel]
+  by_cases hi : ∃ j : ℤ, m = j
+  · obtain ⟨j, rfl⟩ := hi
+    have K := PowerDerivativeLaws.complex
+    exact ⟨K.int_defined _ j (mul_ne_zero (K.ne_zero _ _ h₁) (K.ne_zero _ _ h₂)),
+      by rw [K.pow_int _ j, K.pow_int _ j, K.pow_int _ j, mul_zpow]⟩
+  · have hi' : ¬∃ j, FieldInterpretation.complex.toInt? m = some j :=
+      fun ⟨j, hj⟩ => hi ⟨j, (FieldInterpretation.complex.toInt?_eq _ _).1 hj⟩
+    exact Section01_02.complex_pow_mul_of_opposite_slopes d e f g m z
+      (hd.resolve_left hi') (hf.resolve_left hi') hrel hi h₁ h₂
+
+/-- Instance: `a=c=d=e=f=1`, `g=-1`, `m=n=p=1/2`, and `x=0`; use `b=1` in the trinomial. -/
+theorem rubi01_02_01_04Version4_16Rule051TwoLinearPowersTimesQuadraticPowerRewriting_holds_complex : rubi01_02_01_04Version4_16Rule051TwoLinearPowersTimesQuadraticPowerRewriting.HoldsForAllExponents .complex := by
+  have K := PowerDerivativeLaws.complex
+  change ReductionHoldsForAllExponents FieldInterpretation.complex PowerExtension.complex "x"
+    rubi01_02_01_04Version4_16Rule051TwoLinearPowersTimesQuadraticPowerRewriting.conditions
+    rubi01_02_01_04Version4_16Rule051TwoLinearPowersTimesQuadraticPowerRewriting.body rubi01_02_01_04Version4_16Rule051TwoLinearPowersTimesQuadraticPowerRewriting.result
+      rubi01_02_01_04Version4_16Rule051TwoLinearPowersTimesQuadraticPowerRewriting.integrals
+  intro env hcs t hF
+  simp [rubi01_02_01_04Version4_16Rule051TwoLinearPowersTimesQuadraticPowerRewriting, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env
+    "g" = g, env "m" = m, env "n" = n, env "p" = p at *
+  simp only [K.pow_two] at *
+  obtain ⟨⟨h1, h2⟩, h3⟩ := hF
+  obtain ⟨hmn, hrel, hd, hf⟩ := hcs
+  obtain rfl : m = n := by linear_combination hmn
+  have step := complex_combine_affine_powers hrel hd hf
+  refine ⟨⟨?_, h3⟩, fun Φ h => ?_⟩
+  · filter_upwards [h1, h2] with z hu hv using (step z hu hv).1
+  rwa [(step t h1.self_of_nhds h2.self_of_nhds).2] at h
+
+/-- Instance: `a=c=d=e=f=1`, `g=-1`, `m=n=p=1/2`, and `x=0`; use `b=1` in the trinomial. -/
+theorem rubi01_02_01_04Version4_16Rule052TwoLinearPowersTimesQuadraticBinomialPowerRewriting_holds_complex : rubi01_02_01_04Version4_16Rule052TwoLinearPowersTimesQuadraticBinomialPowerRewriting.HoldsForAllExponents .complex := by
+  have K := PowerDerivativeLaws.complex
+  change ReductionHoldsForAllExponents FieldInterpretation.complex PowerExtension.complex "x"
+    rubi01_02_01_04Version4_16Rule052TwoLinearPowersTimesQuadraticBinomialPowerRewriting.conditions
+    rubi01_02_01_04Version4_16Rule052TwoLinearPowersTimesQuadraticBinomialPowerRewriting.body rubi01_02_01_04Version4_16Rule052TwoLinearPowersTimesQuadraticBinomialPowerRewriting.result
+      rubi01_02_01_04Version4_16Rule052TwoLinearPowersTimesQuadraticBinomialPowerRewriting.integrals
+  intro env hcs t hF
+  simp [rubi01_02_01_04Version4_16Rule052TwoLinearPowersTimesQuadraticBinomialPowerRewriting, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hcs hF ⊢
+  generalize env "a" = a, env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "g" = g, env
+    "m" = m, env "n" = n, env "p" = p at *
+  simp only [K.pow_two] at *
+  obtain ⟨⟨h1, h2⟩, h3⟩ := hF
+  obtain ⟨hmn, hrel, hd, hf⟩ := hcs
+  obtain rfl : m = n := by linear_combination hmn
+  have step := complex_combine_affine_powers hrel hd hf
+  refine ⟨⟨?_, h3⟩, fun Φ h => ?_⟩
+  · filter_upwards [h1, h2] with z hu hv using (step z hu hv).1
+  rwa [(step t h1.self_of_nhds h2.self_of_nhds).2] at h
 
 end OSR.Rubi
