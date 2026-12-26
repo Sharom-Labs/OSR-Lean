@@ -1,11 +1,11 @@
 module
 
 public import OSR.FractionalPower.Functions
-import OSR.Toolkit.ConditionWeakening
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.Chapter05.Section05_01_04.StatedRules001To060
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
+import OSR.Toolkit.ConditionWeakening
 import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
