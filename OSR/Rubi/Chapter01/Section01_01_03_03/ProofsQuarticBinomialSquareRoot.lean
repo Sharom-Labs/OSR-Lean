@@ -2,7 +2,15 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_01_03_03.StatedRules001To072AndVersion4_16Rule015
 import OSR.FractionalPower.WithExt
-import OSR.Rubi.Chapter01.Section01_01_03_03.ProofsRules001To027OfTwoBinomialPowers -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_03_03.Lemmas.Provenance -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_03_03.ProofsRule007TwoBinomialPowersReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_03_03.ProofsRule010TwoBinomialPowersClosedForm -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_03_03.ProofsRule014TwoBinomialPowersTimesBinomialClosedForm -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_03_03.ProofsRule019TwoBinomialPowersTimesBinomialReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_03_03.ProofsRules001To003OfTwoBinomialPowers -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_03_03.ProofsRules012To013WithPowersOfBinomial -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_03_03.ProofsRules015To018OfBinomialByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_01_03_03.ProofsRules021To027ByExpansion -- shake: keep (proof discovery)
 import OSR.Toolkit.BranchCutListedExpressions
 import OSR.Toolkit.ComplexFourthRootQuadratic
 import OSR.Toolkit.ComplexQuarticBinomialSquareRoot

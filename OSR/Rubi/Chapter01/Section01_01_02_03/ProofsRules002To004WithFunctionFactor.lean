@@ -1,11 +1,11 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_02_03.ProofsRules002To024
-public import OSR.Rubi.Chapter01.Section01_01_02_03.ProofsRules003To048
-public import OSR.Rubi.Chapter01.Section01_01_02_03.ProofsLocallyConstantFactor
 public import OSR.Rubi.Chapter01.Section01_01_02_03.StatedRules002To004WithFunctionFactor
-public import OSR.Toolkit.ArbitraryFactor
-public import OSR.Toolkit.WithoutHeads
+import OSR.Rubi.Chapter01.Section01_01_02_03.ProofsLocallyConstantFactor
+import OSR.Rubi.Chapter01.Section01_01_02_03.ProofsRules002To006OfTwoBinomialPowers
+import OSR.Rubi.Chapter01.Section01_01_02_03.ProofsRules003To048
+import OSR.Toolkit.ArbitraryFactor
+import OSR.Toolkit.WithoutHeads
 
 @[expose] public section
 
