@@ -18779,3 +18779,4 @@ integration.rubi04_05_04_02Rule045PowerOfLinearInSecTimesSecPowerTimesQuadraticI
 integration.rubi04_05_04_02Rule046PowerOfLinearInCscTimesCscPowerTimesQuadraticInCscRewritingAbsoluteBase	=5926
 integration.rubi04_05_04_02Rule047PowerOfLinearInSecTimesSecPowerTimesQuadraticBinomialInSecRewritingAbsoluteBase	=5926
 integration.rubi04_05_04_02Rule048PowerOfLinearInCscTimesCscPowerTimesQuadraticBinomialInCscRewritingAbsoluteBase	=5926
+integration.rubi01_01_02_01Rule001XPowerRewritingIntegralXPowers	strengthened: Over ℂ the cut of x is unnecessary when 2p is an integer, not only when p is an integer. Both new powers have integer exponents because k(p) is already an integer. The domain of the original power (b x²)^p is unchanged. For b = 1, p = 3/2, and k(p) = 1, the printed reduction works near x = −1, which the old cut excluded. For b = 1 and p = 1/3, the residual x^(2/3) has no value there, although the integrand does.
