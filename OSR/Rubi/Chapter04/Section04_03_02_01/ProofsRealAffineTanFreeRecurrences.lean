@@ -45,12 +45,15 @@ def sumMinusOne := shift sum (-1)
 def sumPlusOne := shift sum 1
 def mMinusTwo := shift m (-2)
 def nPlusOne := shift n 1
+def mixed := add (mul b c) (mul a d)
+def half := mul (.int 1) (inv (.int 2))
+def halfPowers (i j : ℤ) := mul (.pow base (shift m i)) (.pow factor (shift half j))
 
 def term (u v w : Expr) := mul (mul u v) w
 def poly (constant linear : Expr) := add constant (mul linear tangent)
 
 inductive Family where
-  | lowerFirst | lowerSecondViaFirst | raiseFirst | lowerSecond | raiseSecond
+  | lowerMixed | raiseRadical | lowerFirst | lowerSecondViaFirst | raiseFirst | lowerSecond | raiseSecond
 
 def fromParts (r : CalculusRule) (guards : List Expr) (denom lead first residual : Expr)
     (direct : Expr) (terms : Expr × Expr) : CalculusRule :=
@@ -66,6 +69,23 @@ def fromParts (r : CalculusRule) (guards : List Expr) (denom lead first residual
     description := "Real two-power tangent recurrence retaining the quadratic remainder" }
 
 def chart (r : CalculusRule) : Family → CalculusRule
+  | .lowerMixed =>
+      let p := poly (mul b (add (term b c mMinusTwo) (neg (term a d (add (add m (mul (.int (-2)) n)) (.int (-4)))))))
+        (add (term (mul a b) c mMinusTwo) (add (term (sq b) d nPlusOne) (neg (term (sq a) d sumMinusOne))))
+      let q₁ := mul (sq a) (poly (term c d sumMinusOne) (term (sq d) mMinusTwo (.int 1)))
+      let q₂ := term (sq b) (term c d nPlusOne) (sq tangent)
+      let q₃ := mul (mul a b) (poly (neg (mul (sq c) mMinusTwo))
+        (term c d (add (add (neg m) (mul (.int 2) n)) (.int 4))))
+      fromParts r [d, mixed, nPlusOne] (term d mixed nPlusOne) (neg (mul (sq a) cross)) a delta
+        (powers (-2) 1) (mul (powers (-2) 1) p, mul (powers (-3) 0) (mul tangent (add (add q₁ q₂) q₃)))
+  | .raiseRadical =>
+      let p := poly (add (term (mul (.int 2) a) c m) (mul b d))
+        (term a d (add (mul (.int 2) m) (.int 1)))
+      let q := add (poly (term (mul (.int 2) a) c m) (term a d (add (mul (.int 2) m) (.int (-1)))))
+        (neg (term b d (sq tangent)))
+      { fromParts r [a, m] (term (.int 4) (sq a) m) (neg (term (.int 2) a b)) (.int 1) delta
+          (halfPowers 0 0) (mul (halfPowers 1 (-1)) p, mul (halfPowers (-1) (-1)) q) with
+        body := halfPowers 0 0 }
   | .lowerFirst =>
       let p := poly (add (term b c mMinusTwo) (term a d (add m (mul (.int 2) n))))
         (add (term a c mMinusTwo) (term b d (add (add (mul (.int 3) m) (mul (.int 2) n)) (.int (-4)))))
@@ -102,9 +122,15 @@ end RealAffineTanFree
 
 open RealAffineTanFree
 
+private theorem int_value_inv_two : intValue? ((2 : ℝ)⁻¹) = none := by
+  simpa only [one_div] using intValue_real_half_eq_none
+
+private theorem int_value_inv_two_sub_one : intValue? ((2 : ℝ)⁻¹ + -1) = none := by
+  convert intValue_real_neg_half_eq_none using 1 <;> norm_num
+
 open Lean.Parser.Tactic in
 local macro "read_affine_product" loc:(location)? : tactic =>
-  `(tactic| simp [chart, fromParts, tangent, base, factor, powers, shift, cross, quad, sum, sumMinusOne, sumPlusOne, mMinusTwo, nPlusOne, term, poly,
+  `(tactic| simp [chart, fromParts, tangent, base, factor, powers, halfPowers, half, shift, cross, mixed, quad, sum, sumMinusOne, sumPlusOne, mMinusTwo, nPlusOne, term, poly,
     RealAffineTanFree.delta, otherDelta, RealAffineTanFree.add, RealAffineTanFree.mul,
     RealAffineTanFree.neg, RealAffineTanFree.inv, RealAffineTanFree.sq,
     RealAffineTanFree.a, RealAffineTanFree.b, RealAffineTanFree.c, RealAffineTanFree.d,
@@ -112,7 +138,7 @@ local macro "read_affine_product" loc:(location)? : tactic =>
     assignmentWithIntegralValues, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined,
     IsDifferentiableTerm, exprValue, assignmentWithIntegrals, evalWithPowers, DefinedWithPowers,
     Function.update, FieldInterpretation.real, FieldInterpretation.withHeadInterpretation, pow_defined_iff_real,
-    realWithHeads_pow, Real.rpow_two, Real.rpow_neg_one, intValue_real_two, intValue_real_neg_one] $[$loc]?)
+    realWithHeads_pow, Real.rpow_two, Real.rpow_neg_one, intValue_real_two, intValue_real_neg_one, int_value_inv_two, int_value_inv_two_sub_one] $[$loc]?)
 
 private theorem product_deriv {a b c d e f p q t : ℝ}
     (hc : Real.cos (e + f * t) ≠ 0)
@@ -168,10 +194,12 @@ private theorem chart_holds (E : HeadInterpretation ℝ) (r : CalculusRule) (kin
     · rcases hc with ⟨hf, h, hrest⟩
       first
       | rcases hrest with ⟨h₂, h₃⟩
-        simp [hf, h, h₂, h₃, hcos, hu, hvUp]
-      | simp [hf, h, hrest, hC, hcos, hu, huDown₂, hvUp, hvDown]
-  case' lowerFirst.refine_2 =>
+        simp [hf, h, h₂, h₃, hcos, hu, huDown₂, hvUp]
+      | simp [hf, h, hrest, hC, hcos, hu, hv, huDown₂, hvUp, hvDown]
+  case' lowerMixed.refine_2 | lowerFirst.refine_2 =>
     have hp := product_deriv hcos.self_of_nhds huDown₂.self_of_nhds hvUp.self_of_nhds
+  case' raiseRadical.refine_2 =>
+    have hp := product_deriv hcos.self_of_nhds hu.self_of_nhds hv.self_of_nhds
   case' lowerSecondViaFirst.refine_2 | lowerSecond.refine_2 =>
     have hp := product_deriv hcos.self_of_nhds hu.self_of_nhds hvDown.self_of_nhds
   case' raiseFirst.refine_2 | raiseSecond.refine_2 =>
@@ -194,8 +222,25 @@ private theorem chart_holds (E : HeadInterpretation ℝ) (r : CalculusRule) (kin
     generalize Real.tan (e + f * x) = t at hu0 hv0 ⊢
     generalize (a + b * t) ^ m = u
     generalize (c + d * t) ^ n = v
+    try
+      have hvHalfDown := power_shift (p := (2 : ℝ)⁻¹) hv0 (-1)
+      simp only [Int.cast_one, Int.cast_neg, zpow_neg, zpow_one] at hvHalfDown
+      simp only [hvHalfDown]
+      generalize (c + d * t) ^ ((2 : ℝ)⁻¹) = w
     generalize hBase : a + b * t = baseAt at hu0 ⊢
     generalize hFactor : c + d * t = factorAt at hv0 ⊢
+  case lowerMixed.refine_2 =>
+    obtain ⟨hf, hd, hH, hn⟩ := hc
+    generalize hMixed : b * c + a * d = mixedAt at hH ⊢
+    generalize hNext : n + 1 = nAt at hn ⊢
+    field_simp [hf, hd, hH, hn, hu0, hv0]
+    simp only [← hBase, ← hFactor, ← hMixed, ← hNext]
+    ring
+  case raiseRadical.refine_2 =>
+    obtain ⟨hf, ha, hm⟩ := hc
+    field_simp [hf, ha, hm, hu0, hv0]
+    simp only [← hBase, ← hFactor]
+    ring
   case lowerFirst.refine_2 =>
     obtain ⟨hf, hd, hJ⟩ := hc
     generalize hSum : m + n + -1 = sumAt at hJ ⊢
@@ -350,6 +395,54 @@ private theorem affine_free_instance_42 :
       if s = "n" then -2 else if s = "c" then 2 else if s = "d" then 3 else 1
     (∀ c ∈ r.conditions, ConditionHoldsWithPowers I P s c) ∧ DefinedWithPowers I P s r.body := by
   simp only [rubi04_03_02_01Rule042TwoPowersOfLinearInTanReductionRealRemainder]
+  read_affine_product
+  norm_num [RealPowerIsDefined]
+
+/-- Keep the real remainder proportional to `a² + b²`. -/
+def rubi04_03_02_01Rule034TwoPowersOfLinearInTanReductionRealRemainder : CalculusRule :=
+  { chart rubi04_03_02_01Rule034TwoPowersOfLinearInTanReduction .lowerMixed with
+    id := "integration.rubi04_03_02_01Rule034TwoPowersOfLinearInTanReductionRealRemainder" }
+
+def rubi04_03_02_01Rule034TwoPowersOfLinearInTanReductionRealRemainder.heads : List HeadSemantics := []
+
+theorem rubi04_03_02_01Rule034TwoPowersOfLinearInTanReductionRealRemainder_holds_real :
+    rubi04_03_02_01Rule034TwoPowersOfLinearInTanReductionRealRemainder.HoldsForAllExponentsWithHeads rubi04_03_02_01Rule034TwoPowersOfLinearInTanReductionRealRemainder.heads .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi04_03_02_01Rule034TwoPowersOfLinearInTanReductionRealRemainder.heads], fun E _ => ?_⟩
+  exact chart_holds E rubi04_03_02_01Rule034TwoPowersOfLinearInTanReduction .lowerMixed
+
+private theorem tan_recurrence_instance_34 :
+    let E := HeadInterpretation.none (α := ℝ)
+    let I := FieldInterpretation.real.withHeadInterpretation E
+    let P := PowerExtension.realWithHeads E
+    let r := rubi04_03_02_01Rule034TwoPowersOfLinearInTanReductionRealRemainder
+    let s : String → ℝ := fun s => if s = "e" then -1 else if s = "m" then 2 else
+      if s = "n" then -2 else if s = "c" then 2 else if s = "d" then 3 else 1
+    (∀ c ∈ r.conditions, ConditionHoldsWithPowers I P s c) ∧ DefinedWithPowers I P s r.body := by
+  simp only [rubi04_03_02_01Rule034TwoPowersOfLinearInTanReductionRealRemainder]
+  read_affine_product
+  norm_num [RealPowerIsDefined]
+
+/-- Keep the real remainder proportional to `a² + b²`. -/
+def rubi04_03_02_01Rule038PowerOfLinearInTanTimesSqrtOfLinearInTanReductionRealRemainder : CalculusRule :=
+  { chart rubi04_03_02_01Rule038PowerOfLinearInTanTimesSqrtOfLinearInTanReduction .raiseRadical with
+    id := "integration.rubi04_03_02_01Rule038PowerOfLinearInTanTimesSqrtOfLinearInTanReductionRealRemainder" }
+
+def rubi04_03_02_01Rule038PowerOfLinearInTanTimesSqrtOfLinearInTanReductionRealRemainder.heads : List HeadSemantics := []
+
+theorem rubi04_03_02_01Rule038PowerOfLinearInTanTimesSqrtOfLinearInTanReductionRealRemainder_holds_real :
+    rubi04_03_02_01Rule038PowerOfLinearInTanTimesSqrtOfLinearInTanReductionRealRemainder.HoldsForAllExponentsWithHeads rubi04_03_02_01Rule038PowerOfLinearInTanTimesSqrtOfLinearInTanReductionRealRemainder.heads .real := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi04_03_02_01Rule038PowerOfLinearInTanTimesSqrtOfLinearInTanReductionRealRemainder.heads], fun E _ => ?_⟩
+  exact chart_holds E rubi04_03_02_01Rule038PowerOfLinearInTanTimesSqrtOfLinearInTanReduction .raiseRadical
+
+private theorem tan_recurrence_instance_38 :
+    let E := HeadInterpretation.none (α := ℝ)
+    let I := FieldInterpretation.real.withHeadInterpretation E
+    let P := PowerExtension.realWithHeads E
+    let r := rubi04_03_02_01Rule038PowerOfLinearInTanTimesSqrtOfLinearInTanReductionRealRemainder
+    let s : String → ℝ := fun s => if s = "e" then -1 else if s = "m" then -2 else
+      if s = "n" then -2 else if s = "c" then 2 else if s = "d" then 3 else 1
+    (∀ c ∈ r.conditions, ConditionHoldsWithPowers I P s c) ∧ DefinedWithPowers I P s r.body := by
+  simp only [rubi04_03_02_01Rule038PowerOfLinearInTanTimesSqrtOfLinearInTanReductionRealRemainder]
   read_affine_product
   norm_num [RealPowerIsDefined]
 
