@@ -12,6 +12,9 @@ import OSR.Toolkit.FactorReduction
 import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.LocallyConstantBases
+import OSR.Toolkit.LocallyConstantTrigonometric
+import OSR.Toolkit.RealRootSigns
 import OSR.Toolkit.Secant
 import OSR.Toolkit.Syntax
 import OSR.Toolkit.Trigonometric
@@ -2474,3 +2477,229 @@ theorem OSR.Rubi.rubi04_05_01_02Rule076OneOverProductOfCscAndSqrtOfLinearInCscRe
         | exact OSR.Calculus.add_one_ne_zero_of_half_int (by assumption)
         | grind)
     rubi04_05_01_02Rule076OneOverProductOfCscAndSqrtOfLinearInCscReductionListCopyNondegenerate_holds_real_integer_exponents
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+private theorem real_cosecant_root_split {A B s : ℝ} (hA : 0 ≤ A) (h : B = A * s) :
+    √|B| = √A * √|s| := by
+  rw [h, abs_mul, abs_of_nonneg hA, Real.sqrt_mul hA]
+
+/-- Real form using the absolute value of the new radicand. -/
+def rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewritingAbsoluteValueForm : CalculusRule :=
+  { rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewriting with
+    id := "integration.rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewritingAbsoluteValueForm"
+    result := .app2 .mul (.pow (.app2 .root (.app1 .abs (.var "d")) (.int 2)) (.int (-1))) (.var "osrIntegral1")
+    integrals := [("osrIntegral1", (.app2 .root (.app1 .abs (.app2 .add (.var "b") (.app2 .mul (.var "a") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))))) (.int 2)))]
+    description := "Real cosecant rewriting using the absolute value of the new radicand" }
+
+/-- Instance: `a = 2`, `b = d = f = 1`, `e = π/2 − 1`, and `x = 1`.
+The two source radicands are `3` and `1`, and the new radicand is `3`. -/
+theorem rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewritingAbsoluteValueForm_holds_real : rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewritingAbsoluteValueForm.HoldsForAllExponents .real := by
+  let L := InterpretationLaws.real
+  refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
+  simp only [rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewritingAbsoluteValueForm] at hc hF ⊢
+  slope_values [rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewriting] at hc hF ⊢
+  simp only [AllIntegrandsDefined, assignmentWithIntegrals, TermIsDefined, exprValue,
+    Function.update_self, Function.update_of_ne, String.reduceEq, ne_eq, not_false_eq_true, ite_true, ite_false,
+    L.pow.pow_neg_one, real_root_two, real_root_defined_two, real_interpretation_abs_eq,
+    real_abs_defined, Int.cast_ofNat, Int.cast_neg, Int.cast_one, Int.reduceLT, zpow_neg_one, mul_eq_zero, not_or, and_true, true_and, one_mul] at hF ⊢
+  generalize env "a" = a, env "b" = b, env "d" = d, env "e" = e, env "f" = f at *
+  have hs := L.fn.csc_ne _ hF.1.1
+  rw [L.fn.csc_eq] at hF ⊢
+  generalize FieldInterpretation.real.sin (e + f * x) = s at hs hF ⊢
+  have hB : b + a * s = (a + b * s⁻¹) * s := by field_simp; ring
+  have hC := real_cosecant_root_split hF.1.2 hB
+  have hD : d = (d * s⁻¹) * s := by field_simp
+  have hE := real_cosecant_root_split hF.2.1.2 hD
+  have hs' : √|s| ≠ 0 := (Real.sqrt_pos.2 (abs_pos.2 hs)).ne'
+  have hd : √|d| ≠ 0 := (Real.sqrt_pos.2 (abs_pos.2 hc.2.2.2.2)).ne'
+  refine ⟨abs_nonneg _, ⟨abs_nonneg _, hd⟩, ?_⟩
+  rw [hC, hE]
+  field_simp [hF.2.2]
+
+/-- Real form using the absolute value of the new radicand. -/
+def rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewritingAbsoluteValueForm : CalculusRule :=
+  { rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewriting with
+    id := "integration.rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewritingAbsoluteValueForm"
+    result := .app2 .mul (.app2 .root (.app1 .abs (.var "d")) (.int 2)) (.var "osrIntegral1")
+    integrals := [("osrIntegral1", (.pow (.app2 .root (.app1 .abs (.app2 .add (.var "b") (.app2 .mul (.var "a") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))))) (.int 2)) (.int (-1))))]
+    description := "Real cosecant rewriting using the absolute value of the new radicand" }
+
+/-- Instance: `a = 2`, `b = d = f = 1`, `e = π/2 − 1`, and `x = 1`.
+The two source radicands are `3` and `1`, and the new radicand is `3`. -/
+theorem rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewritingAbsoluteValueForm_holds_real : rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewritingAbsoluteValueForm.HoldsForAllExponents .real := by
+  let L := InterpretationLaws.real
+  refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
+  simp only [rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewritingAbsoluteValueForm] at hc hF ⊢
+  slope_values [rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewriting] at hc hF ⊢
+  simp only [AllIntegrandsDefined, assignmentWithIntegrals, TermIsDefined, exprValue,
+    Function.update_self, Function.update_of_ne, String.reduceEq, ne_eq, not_false_eq_true, ite_true, ite_false,
+    L.pow.pow_neg_one, real_root_two, real_root_defined_two, real_interpretation_abs_eq,
+    real_abs_defined, Int.cast_ofNat, Int.cast_neg, Int.cast_one, Int.reduceLT, zpow_neg_one, mul_eq_zero, not_or, and_true, true_and, one_mul] at hF ⊢
+  generalize env "a" = a, env "b" = b, env "d" = d, env "e" = e, env "f" = f at *
+  have hs := L.fn.csc_ne _ hF.1.1
+  rw [L.fn.csc_eq] at hF ⊢
+  generalize FieldInterpretation.real.sin (e + f * x) = s at hs hF ⊢
+  have hB : b + a * s = (a + b * s⁻¹) * s := by field_simp; ring
+  have hC := real_cosecant_root_split hF.2.1.2 hB
+  have hD : d = (d * s⁻¹) * s := by field_simp
+  have hE := real_cosecant_root_split hF.1.2 hD
+  have hs' : √|s| ≠ 0 := (Real.sqrt_pos.2 (abs_pos.2 hs)).ne'
+  have hbn : √|b + a * s| ≠ 0 := by rw [hC]; exact mul_ne_zero hF.2.2 hs'
+  refine ⟨⟨abs_nonneg _, fun _ => hbn⟩, abs_nonneg _, ?_⟩
+  rw [hC, hE]
+  field_simp [hF.2.2]
+
+/-- Cosecant root rewriting on the domain of the new complex root. -/
+def rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewritingAwayFromBranchCuts : CalculusRule :=
+  { rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewriting with
+    id := "integration.rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewritingAwayFromBranchCuts"
+    offCutComplex := [(.app2 .add (.var "b") (.app2 .mul (.var "a") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))))]
+    description := "Cosecant root rewriting off the new radicand's branch cut" }
+
+/-- No additional heads are needed. -/
+def rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewritingAwayFromBranchCuts.heads : List HeadSemantics := []
+
+private theorem rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewritingAwayFromBranchCuts_holds_of_laws {F' : Expr} (E : HeadInterpretation ℂ)
+    (hB : RestrictedIntegrandHasValueAndPowers (FieldInterpretation.complex.withHeadInterpretation E)
+      (PowerExtension.complexWithHeads E) rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewriting.conditions rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewriting.body F'
+      [((.app2 .add (.var "b") (.app2 .mul (.var "a") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))), (.pow (.int 2) (.int (-1))))]) :
+    ReductionHoldsForAllExponents (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
+      "x" rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewriting.conditions F' rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewriting.result rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewriting.integrals := by
+  have L := InterpretationLaws.complexWithHeads E
+  refine L.rewriting_holds_of_equal_logarithmic_derivatives hB _ (by rfl) (by decide) fun env hc x hN hz => ?_
+  have hF := hN.self_of_nhds
+  simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true] at hz
+  slope_values [rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewriting] at hc hF hz ⊢
+  generalize env "a" = a, env "b" = b, env "d" = d, env "e" = e, env "f" = f at *
+  have hd : d ≠ 0 := by tauto
+  have hsin := L.fn.csc_ne _ hF.1.1
+  have hcsc : (FieldInterpretation.complex.withHeadInterpretation E).fn .csc (e + f * x) ≠ 0 := by
+    rw [L.fn.csc_eq]
+    exact inv_ne_zero hsin
+  have hderiv := FunctionHasDerivativeAt.csc L.fn hF.1.1 rfl
+  have hbn := L.pow.ne_zero _ _ hz
+  have hB := L.root_of_half _ _ 1 hz (by norm_num)
+  have hbr := L.root_ne_zero hB hbn
+  have han : a + b * (FieldInterpretation.complex.withHeadInterpretation E).fn .csc (e + f * x) ≠ 0 := by
+    rw [L.fn.csc_eq]
+    generalize (FieldInterpretation.complex.withHeadInterpretation E).sin (e + f * x) = s at hsin hbn ⊢
+    rw [show a + b * s⁻¹ = (b + a * s) * s⁻¹ by field_simp; ring]
+    exact mul_ne_zero hbn (inv_ne_zero hsin)
+  refine ⟨hB, ⟨⟨⟨hF.1.1, han, hderiv⟩, hF.1.2⟩, ⟨⟨hd, hF.1.1, hcsc, hderiv⟩, hF.2.1.2⟩, hbn, hB⟩, ?_, ?_⟩
+  · rw [L.fn.cot_eq, L.fn.csc_eq]
+    generalize (FieldInterpretation.complex.withHeadInterpretation E).sin (e + f * x) = s at hsin hbn ⊢
+    rw [show a + b * s⁻¹ = (b + a * s) * s⁻¹ by field_simp; ring]
+    generalize (FieldInterpretation.complex.withHeadInterpretation E).cos (e + f * x) = C
+    generalize hW : b + a * s = W at hbn ⊢
+    field_simp
+    rw [← hW]
+    ring
+  · generalize (FieldInterpretation.complex.withHeadInterpretation E).root
+      (b + a * (FieldInterpretation.complex.withHeadInterpretation E).sin (e + f * x)) 2 = B at hbr ⊢
+    generalize (FieldInterpretation.complex.withHeadInterpretation E).root
+      (d * (FieldInterpretation.complex.withHeadInterpretation E).fn .csc (e + f * x)) 2 = D at hF ⊢
+    have hD := hF.2.2
+    field_simp
+
+theorem rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewritingAwayFromBranchCuts_branch_cuts_thin_complex (E : HeadInterpretation ℂ) :
+    BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
+      "x" rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewritingAwayFromBranchCuts.conditions rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewritingAwayFromBranchCuts.body rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewritingAwayFromBranchCuts.offCutComplex := by
+  refine branchCutsAreThin_of_varying_bases fun env hc t _ _ e he => ?_
+  simp only [rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewritingAwayFromBranchCuts] at hc
+  slope_values [rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewriting] at hc
+  simp only [rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewritingAwayFromBranchCuts, List.mem_cons, List.not_mem_nil, or_false] at he
+  obtain rfl := he
+  exact ⟨.of_forall fun _ => by slope_values [rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewritingAwayFromBranchCuts],
+    (((hasNonzeroDerivativeNear_sine (E := E) (t := t) (a := env "e") (b := env "f")
+        (by tauto)).const_mul (c := env "a") (by tauto)).const_add (env "b")).congr
+      fun _ => by slope_values [rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewritingAwayFromBranchCuts]⟩
+
+/-- Instance: `a = 2`, `b = d = f = 1`, `e = π/2 − 1`, and `x = 1`.
+The two source radicands are `3` and `1`, and the new radicand is `3`. -/
+theorem rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewritingAwayFromBranchCuts_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewritingAwayFromBranchCuts.heads rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewritingAwayFromBranchCuts .complex :=
+  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
+    (by simp [AllHeadsHaveMeaning, rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewritingAwayFromBranchCuts.heads])
+    rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewritingAwayFromBranchCuts_branch_cuts_thin_complex (Or.inl rfl)
+    fun E => rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewritingAwayFromBranchCuts_holds_of_laws E
+      (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewritingAwayFromBranchCuts]))
+
+/-- Cosecant root rewriting on the domain of the new complex root. -/
+def rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewritingAwayFromBranchCuts : CalculusRule :=
+  { rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewriting with
+    id := "integration.rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewritingAwayFromBranchCuts"
+    offCutComplex := [(.app2 .add (.var "b") (.app2 .mul (.var "a") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x"))))))]
+    description := "Cosecant root rewriting off the new radicand's branch cut" }
+
+/-- No additional heads are needed. -/
+def rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewritingAwayFromBranchCuts.heads : List HeadSemantics := []
+
+private theorem rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewritingAwayFromBranchCuts_holds_of_laws {F' : Expr} (E : HeadInterpretation ℂ)
+    (hB : RestrictedIntegrandHasValueAndPowers (FieldInterpretation.complex.withHeadInterpretation E)
+      (PowerExtension.complexWithHeads E) rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewriting.conditions rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewriting.body F'
+      [((.app2 .add (.var "b") (.app2 .mul (.var "a") (.app1 .sin (.app2 .add (.var "e") (.app2 .mul (.var "f") (.var "x")))))), (.pow (.int 2) (.int (-1))))]) :
+    ReductionHoldsForAllExponents (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
+      "x" rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewriting.conditions F' rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewriting.result rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewriting.integrals := by
+  have L := InterpretationLaws.complexWithHeads E
+  refine L.rewriting_holds_of_equal_logarithmic_derivatives hB _ (by rfl) (by decide) fun env hc x hN hz => ?_
+  have hF := hN.self_of_nhds
+  simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true] at hz
+  slope_values [rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewriting] at hc hF hz ⊢
+  generalize env "a" = a, env "b" = b, env "d" = d, env "e" = e, env "f" = f at *
+  have hd : d ≠ 0 := by tauto
+  have hsin := L.fn.csc_ne _ hF.1.1
+  have hcsc : (FieldInterpretation.complex.withHeadInterpretation E).fn .csc (e + f * x) ≠ 0 := by
+    rw [L.fn.csc_eq]
+    exact inv_ne_zero hsin
+  have hderiv := FunctionHasDerivativeAt.csc L.fn hF.1.1 rfl
+  have hbn := L.pow.ne_zero _ _ hz
+  have hB := L.root_of_half _ _ 1 hz (by norm_num)
+  have hbr := L.root_ne_zero hB hbn
+  have han : a + b * (FieldInterpretation.complex.withHeadInterpretation E).fn .csc (e + f * x) ≠ 0 := by
+    rw [L.fn.csc_eq]
+    generalize (FieldInterpretation.complex.withHeadInterpretation E).sin (e + f * x) = s at hsin hbn ⊢
+    rw [show a + b * s⁻¹ = (b + a * s) * s⁻¹ by field_simp; ring]
+    exact mul_ne_zero hbn (inv_ne_zero hsin)
+  refine ⟨⟨hB, hbr⟩, ⟨⟨⟨⟨hd, hF.1.1, hcsc, hderiv⟩, hF.1.2⟩, hbn, hB⟩, ⟨hF.1.1, han, hderiv⟩, hF.2.1.2⟩, ?_, ?_⟩
+  · rw [L.fn.cot_eq, L.fn.csc_eq]
+    generalize (FieldInterpretation.complex.withHeadInterpretation E).sin (e + f * x) = s at hsin hbn ⊢
+    rw [show a + b * s⁻¹ = (b + a * s) * s⁻¹ by field_simp; ring]
+    generalize (FieldInterpretation.complex.withHeadInterpretation E).cos (e + f * x) = C
+    generalize hW : b + a * s = W at hbn ⊢
+    field_simp
+    rw [← hW]
+    ring
+  · generalize (FieldInterpretation.complex.withHeadInterpretation E).root
+      (b + a * (FieldInterpretation.complex.withHeadInterpretation E).sin (e + f * x)) 2 = B at hbr ⊢
+    generalize (FieldInterpretation.complex.withHeadInterpretation E).root
+      (a + b * (FieldInterpretation.complex.withHeadInterpretation E).fn .csc (e + f * x)) 2 = A at hF ⊢
+    have hA := hF.2.2
+    field_simp
+
+theorem rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewritingAwayFromBranchCuts_branch_cuts_thin_complex (E : HeadInterpretation ℂ) :
+    BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
+      "x" rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewritingAwayFromBranchCuts.conditions rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewritingAwayFromBranchCuts.body rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewritingAwayFromBranchCuts.offCutComplex := by
+  refine branchCutsAreThin_of_varying_bases fun env hc t _ _ e he => ?_
+  simp only [rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewritingAwayFromBranchCuts] at hc
+  slope_values [rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewriting] at hc
+  simp only [rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewritingAwayFromBranchCuts, List.mem_cons, List.not_mem_nil, or_false] at he
+  obtain rfl := he
+  exact ⟨.of_forall fun _ => by slope_values [rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewritingAwayFromBranchCuts],
+    (((hasNonzeroDerivativeNear_sine (E := E) (t := t) (a := env "e") (b := env "f")
+        (by tauto)).const_mul (c := env "a") (by tauto)).const_add (env "b")).congr
+      fun _ => by slope_values [rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewritingAwayFromBranchCuts]⟩
+
+/-- Instance: `a = 2`, `b = d = f = 1`, `e = π/2 − 1`, and `x = 1`.
+The two source radicands are `3` and `1`, and the new radicand is `3`. -/
+theorem rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewritingAwayFromBranchCuts_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewritingAwayFromBranchCuts.heads rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewritingAwayFromBranchCuts .complex :=
+  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
+    (by simp [AllHeadsHaveMeaning, rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewritingAwayFromBranchCuts.heads])
+    rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewritingAwayFromBranchCuts_branch_cuts_thin_complex (Or.inl rfl)
+    fun E => rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewritingAwayFromBranchCuts_holds_of_laws E
+      (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewritingAwayFromBranchCuts]))
+
+end OSR.Rubi
