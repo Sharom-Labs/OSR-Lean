@@ -19,11 +19,11 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 def rubi04_03_09Rule017TanPowerTimesPowerOfTrinomialInTanRewritingIntegralSquareOrder : CalculusRule :=
   { rubi04_03_09Rule017TanPowerTimesPowerOfTrinomialInTanRewriting with
     id := "integration.rubi04_03_09Rule017TanPowerTimesPowerOfTrinomialInTanRewritingIntegralSquareOrder"
+    offCutComplex := []
     conditions := [.int (.app2 .mul (.int 2) (.var "p")),
     .eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
     .eq (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
-    .ne (.var "c") (.int 0)]
-    offCutComplex := [] }
+    .ne (.var "c") (.int 0)] }
 
 noncomputable def rubi04_03_09Rule017TanPowerTimesPowerOfTrinomialInTanRewritingIntegralSquareOrder.heads : List HeadSemantics := []
 

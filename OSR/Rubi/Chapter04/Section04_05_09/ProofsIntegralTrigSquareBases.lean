@@ -19,11 +19,11 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 def rubi04_05_09Rule013SecPowerTimesPowerOfTrinomialInSecRewritingIntegralSquareOrder : CalculusRule :=
   { rubi04_05_09Rule013SecPowerTimesPowerOfTrinomialInSecRewriting with
     id := "integration.rubi04_05_09Rule013SecPowerTimesPowerOfTrinomialInSecRewritingIntegralSquareOrder"
+    offCutComplex := []
     conditions := [.int (.app2 .mul (.int 2) (.var "p")),
     .eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
     .eq (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
-    .ne (.var "c") (.int 0)]
-    offCutComplex := [] }
+    .ne (.var "c") (.int 0)] }
 
 noncomputable def rubi04_05_09Rule013SecPowerTimesPowerOfTrinomialInSecRewritingIntegralSquareOrder.heads : List HeadSemantics := []
 
@@ -110,11 +110,11 @@ theorem rubi04_05_09Rule013SecPowerTimesPowerOfTrinomialInSecRewritingIntegralSq
 def rubi04_05_09Rule003PowerOfTrinomialInSecRewritingIntegralSquareOrder : CalculusRule :=
   { rubi04_05_09Rule003PowerOfTrinomialInSecRewriting with
     id := "integration.rubi04_05_09Rule003PowerOfTrinomialInSecRewritingIntegralSquareOrder"
+    offCutComplex := []
     conditions := [.int (.app2 .mul (.int 2) (.var "p")),
     .eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
     .eq (.app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.int 4)) (.var "a")) (.var "c"))) (.int 0),
-    .ne (.var "c") (.int 0)]
-    offCutComplex := [] }
+    .ne (.var "c") (.int 0)] }
 
 noncomputable def rubi04_05_09Rule003PowerOfTrinomialInSecRewritingIntegralSquareOrder.heads : List HeadSemantics := []
 
