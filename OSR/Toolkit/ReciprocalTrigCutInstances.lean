@@ -27,7 +27,7 @@ theorem reciprocal_sample_tan : Complex.tan a = 1 := by
 theorem reciprocal_sample_sec : ComplexFunctions.sec a = ((r⁻¹ : ℝ) : ℂ) := by
   rw [ComplexFunctions.sec, one_div, reciprocal_sample_cos, Complex.ofReal_inv, Complex.ofReal_div, Complex.ofReal_ofNat]
 
-private theorem reciprocal_sample_csc : ComplexFunctions.csc a = ((r⁻¹ : ℝ) : ℂ) := by
+theorem reciprocal_sample_csc : ComplexFunctions.csc a = ((r⁻¹ : ℝ) : ℂ) := by
   rw [ComplexFunctions.csc, one_div, reciprocal_sample_sin, Complex.ofReal_inv, Complex.ofReal_div, Complex.ofReal_ofNat]
 
 private theorem reciprocal_sample_cot : Complex.cot a = 1 := by
@@ -40,7 +40,8 @@ The argument is `π/4+x`, so the sample does not require a constant argument. -/
 theorem reciprocal_trig_sample_near : ∀ᶠ x : ℂ in 𝓝 0,
     Complex.sin (a+x) ≠ 0 ∧ Complex.cos (a+x) ≠ 0 ∧ Complex.tan (a+x) ≠ 0 ∧
     Complex.cot (a+x) ≠ 0 ∧ ComplexFunctions.sec (a+x) ≠ 0 ∧ ComplexFunctions.csc (a+x) ≠ 0 ∧
-    1 + Complex.sin (a+x) ≠ 0 ∧ 1 + Complex.tan (a+x) ≠ 0 ∧ 1 + ComplexFunctions.sec (a+x) ≠ 0 := by
+    1 + Complex.sin (a+x) ≠ 0 ∧ 1 + Complex.tan (a+x) ≠ 0 ∧ 1 + ComplexFunctions.sec (a+x) ≠ 0 ∧
+    1 + ComplexFunctions.csc (a+x) ≠ 0 ∧ 1 + Complex.cos (a+x) ≠ 0 := by
   have hr : 0 < r := by positivity
   have hs : ContinuousAt (fun x : ℂ => Complex.sin (a+x)) 0 :=
     Complex.continuous_sin.continuousAt.comp (continuousAt_id.const_add _)
@@ -61,7 +62,8 @@ theorem reciprocal_trig_sample_near : ∀ᶠ x : ℂ in 𝓝 0,
   simp only [Filter.eventually_and]
   refine ⟨hs.eventually_ne hs0, hc.eventually_ne hc0, ht.eventually_ne ?_, hcot.eventually_ne ?_,
     hsec.eventually_ne ?_, hcsc.eventually_ne ?_, (continuousAt_const.add hs).eventually_ne ?_,
-    (continuousAt_const.add ht).eventually_ne ?_, (continuousAt_const.add hsec).eventually_ne ?_⟩
+    (continuousAt_const.add ht).eventually_ne ?_, (continuousAt_const.add hsec).eventually_ne ?_,
+    (continuousAt_const.add hcsc).eventually_ne ?_, (continuousAt_const.add hc).eventually_ne ?_⟩
   all_goals simp only [Pi.add_apply, add_zero, reciprocal_sample_sin, reciprocal_sample_cos, reciprocal_sample_tan,
     reciprocal_sample_cot, reciprocal_sample_sec, reciprocal_sample_csc]
   · norm_num
@@ -71,16 +73,19 @@ theorem reciprocal_trig_sample_near : ∀ᶠ x : ℂ in 𝓝 0,
   · exact_mod_cast (show 0 < 1 + r by positivity).ne'
   · norm_num
   · exact_mod_cast (show 0 < 1 + r⁻¹ by positivity).ne'
+  · exact_mod_cast (show 0 < 1 + r⁻¹ by positivity).ne'
+  · exact_mod_cast (show 0 < 1 + r by positivity).ne'
 
 macro "reciprocal_trig_sample" " [" v:Lean.Parser.Tactic.simpLemma "," o:Lean.Parser.Tactic.simpLemma ","
     e:Lean.Parser.Tactic.simpLemma "]" : tactic => `(tactic|
   (refine ⟨?_, ?_, ?_⟩
    all_goals integral_cut_point_values [$v, $o]
    all_goals norm_num [$e, intValue?_eq_some_iff, -Filter.eventually_and]
+   all_goals try exact ⟨1, by norm_num⟩
    · simp only [← Filter.eventually_and]
-     filter_upwards [reciprocal_trig_sample_near] with x ⟨hs, hc, ht, hcot, hsec, hcsc, h1s, h1t, h1sec⟩
+     filter_upwards [reciprocal_trig_sample_near] with x ⟨hs, hc, ht, hcot, hsec, hcsc, h1s, h1t, h1sec, h1csc, h1c⟩
      repeat' apply And.intro
      all_goals first | assumption | exact Or.inr ⟨by assumption, 1, by norm_num⟩
-   · norm_num [reciprocal_sample_sin, reciprocal_sample_cos, reciprocal_sample_tan, reciprocal_sample_sec] <;> positivity))
+   · norm_num [reciprocal_sample_sin, reciprocal_sample_cos, reciprocal_sample_tan, reciprocal_sample_sec, reciprocal_sample_csc] <;> (first | positivity | exact ⟨by positivity, by simp⟩)))
 
 end OSR.Toolkit
