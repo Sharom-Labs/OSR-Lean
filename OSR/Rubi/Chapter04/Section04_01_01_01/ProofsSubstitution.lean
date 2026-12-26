@@ -2,7 +2,12 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_01_01_01.StatedRules001To036
 public import OSR.Toolkit.SubstitutionDomain
-import OSR.Rubi.Chapter04.Section04_01_01_01.ProofsRules001To040 -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_01_01.ProofsRules001To003WithPowersOfSin -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_01_01.ProofsRules004To005WithPowersOfSin -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_01_01.ProofsRules006To013OfPowersOfSinAndLinearInSin -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_01_01.ProofsRules015To018WithPowersOfLinearInSin -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_01_01.ProofsRules019To026OfPowerOfLinearInSinByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_01_01.ProofsRules027To040OfLinearInSin -- shake: keep (proof discovery)
 import OSR.Toolkit.LocallyConstantSubstitution
 
 @[expose] public section
