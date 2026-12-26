@@ -1,6 +1,7 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
+import OSR.Toolkit.ConditionWeakening
 public import OSR.Rubi.Chapter05.Section05_01_06.StatedRules001To037
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
@@ -19,18 +20,25 @@ section
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
-theorem rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (ic : InverseFunctionDerivativeLaws I) :
-    ReductionHoldsForAllExponents I P "x" rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReduction.conditions (undefinedAtZerosOf rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReduction.body rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReduction.excluded) rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReduction.result
-        rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReduction.integrals := by
+def rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReductionDenominatorConditions : CalculusRule := { rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReduction with
+  id := "integration.rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReductionDenominatorConditions"
+  legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:5 Inverse trig functions/5.1 Inverse sine/5.1.6 Miscellaneous inverse sine.m:13"
+  conditions := [.eq (.pow (.var "c") (.int 2)) (.int 1), .ne (.var "d") (.int 0)] }
+
+noncomputable def rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReductionDenominatorConditions.heads : List HeadSemantics := rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReduction.heads
+
+theorem rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReductionDenominatorConditions_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (ic : InverseFunctionDerivativeLaws I) :
+    ReductionHoldsForAllExponents I P "x" rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReductionDenominatorConditions.conditions (undefinedAtZerosOf rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReductionDenominatorConditions.body rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReductionDenominatorConditions.excluded) rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReductionDenominatorConditions.result
+        rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReductionDenominatorConditions.integrals := by
   refine L.reduction_holds_near_point (derivative% rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReduction) rfl (by decide) fun env hc x hF hN => ?_
-  simp only [rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReduction, undefinedAtZerosOf, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers, DefinedWithPowers, Expr.closed,
+  simp only [rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReductionDenominatorConditions, rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReduction, undefinedAtZerosOf, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers, DefinedWithPowers, Expr.closed,
     String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne, Function.update_self,
     ite_true, ite_false, true_and, and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or,
     Int.reduceNeg, Int.reduceLT, forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg,
     Int.cast_one, Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, zero_div, add_zero,
     IsDifferentiableTerm] at hc hF hN ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "n" = n at *
-  obtain ⟨hq1, Ho1, H1, H2, H3⟩ := hc
+  obtain ⟨hq1, H3⟩ := hc
   obtain ⟨⟨H5, H6⟩, H4⟩ := hF
   have hp1 := L.shift (v := a + b * I.fn .arccos (c + d * x ^ 2)) (e := n + -1
       * 1) (r := P.pow (a + b * I.fn .arccos (c + d * x ^ 2)) n * (a + b * I.fn .arccos (c + d
@@ -99,6 +107,23 @@ theorem rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReduction_hol
   field_simp
   subst eD1 eD2 eD3
   ring
+
+theorem rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (ic : InverseFunctionDerivativeLaws I) :
+    ReductionHoldsForAllExponents I P "x" rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReduction.conditions (undefinedAtZerosOf rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReduction.body rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReduction.excluded) rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReduction.result
+        rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReduction.integrals :=
+  ReductionHoldsForAllExponents.of_implied_conditions
+    (ConditionsImply.of_subset (by simp [List.Subset, rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReduction, rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReductionDenominatorConditions]))
+    (rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReductionDenominatorConditions_holds_of_laws L ic)
+
+theorem rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReductionDenominatorConditions_holds_real :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReductionDenominatorConditions.heads rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReductionDenominatorConditions .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReductionDenominatorConditions.heads, rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReduction.heads], fun E _ =>
+    ⟨excludedPointsAreIsolated_x _ _, rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReductionDenominatorConditions_holds_of_laws (InterpretationLaws.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E)⟩⟩
+
+theorem rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReductionDenominatorConditions_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReductionDenominatorConditions.heads rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReductionDenominatorConditions .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReductionDenominatorConditions.heads, rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReduction.heads], fun E _ =>
+    ⟨excludedPointsAreIsolated_x _ _, rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReductionDenominatorConditions_holds_of_laws (InterpretationLaws.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E)⟩⟩
 
 theorem rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReduction_holds_real :
     CalculusRule.HoldsForAllExponentsWithHeads rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReduction.heads rubi05_01_06Rule013PowerOfLinearInArccosOfQuadraticBinomialReduction .real :=
