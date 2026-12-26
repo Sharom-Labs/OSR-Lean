@@ -2,8 +2,8 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_01_00_02.ProofsRules001To005OfSinPowerAndTanPower
 public import OSR.Rubi.Chapter04.Section04_01_00_02.ProofsRules017To018OfSecPowerAndTanPower
-public import OSR.Rubi.Chapter04.Section04_01_00_03.ProofsRules002To020OfCscPowerAndSecPower
-public import OSR.Rubi.Chapter04.Section04_01_01_01.ProofsRules001To040
+public import OSR.Rubi.Chapter04.Section04_01_00_03.ProofsRules002To004OfSecPowerAndCscPowerBySubstitution
+public import OSR.Rubi.Chapter04.Section04_01_01_01.ProofsRules015To018WithPowersOfLinearInSin
 public import OSR.Rubi.Chapter04.Section04_01_01_02.StatedRules001To038
 public import OSR.Rubi.Chapter04.Section04_01_01_03.ProofsRules001To002OfTanPower
 public import OSRTest.Witnesses.Applies

@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter06.Section06_07_08.ProofsRules003To028
+public import OSR.Rubi.Chapter06.Section06_07_08.ProofsRules018To028WithPowersOfCoshOrSinhOfLinearInLogOfX
 public import OSR.Toolkit.BasePowers
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.WeightedIntegral
