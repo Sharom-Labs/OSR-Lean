@@ -4,7 +4,6 @@ public import OSR.Rubi.Chapter05.Section05_03_02.ProofsRule019XPowerTimesLinearI
 public import OSR.Rubi.Chapter05.Section05_03_02.ProofsRules020To024OfXPower
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.ComplexArctanDerivative
-import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section
 noncomputable section

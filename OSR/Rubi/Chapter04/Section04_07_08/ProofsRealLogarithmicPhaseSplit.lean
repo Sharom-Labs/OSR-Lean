@@ -59,6 +59,17 @@ private theorem holds (E : HeadInterpretation ℝ) (r : CalculusRule) (cosine ex
       | exact ((hI.const_mul (Real.sin (env "d" * env "a"))).fun_add (hJ.const_mul (Real.cos (env "d" * env "a")))).congr_deriv (by rw [Real.sin_add]; ring)
       | exact ((hI.const_mul (Real.cos (env "d" * env "a"))).fun_sub (hJ.const_mul (Real.sin (env "d" * env "a")))).congr_deriv (by rw [Real.cos_add]; ring)
 
+/-- Both monomial logarithms still have positive arguments at `x = -1` when
+`c = g = -1` and the powers `n = m = 1`. This also works with the extra weight. -/
+private theorem negative_input_is_defined (r : CalculusRule) (cosine external : Bool) :
+    let E := HeadInterpretation.none (α := ℝ)
+    let I := FieldInterpretation.real.withHeadInterpretation E
+    let P := PowerExtension.realWithHeads E
+    let env : String → ℝ := fun v => if v = "x" ∨ v = "c" ∨ v = "g" ∨ v = "i" then -1 else 1
+    DefinedWithPowers I P env (chart r cosine external).body := by
+  cases cosine <;> cases external <;> read_log_phase <;> norm_num [RealPowerIsDefined]
+  all_goals exact ⟨1, by norm_num⟩
+
 end RealLogarithmicPhaseSplit
 
 /-- Expand the constant phase, retaining the real power weights. -/
