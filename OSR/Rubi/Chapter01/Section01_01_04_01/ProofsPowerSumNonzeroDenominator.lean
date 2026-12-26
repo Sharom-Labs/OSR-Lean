@@ -75,4 +75,19 @@ private theorem power_sum_instance :
   norm_num [FieldInterpretation.real, FieldInterpretation.withHeadInterpretation, pow_defined_iff_real,
     RealPowerIsDefined, realWithHeads_pow, Real.rpow_two, Real.rpow_one]
 
+/-- The recurrence has the same single denominator condition over ℂ. -/
+theorem rubi01_01_04_01Rule004PowerOfXPowerSumReductionNonzeroDenominator_holds_complex :
+    rubi01_01_04_01Rule004PowerOfXPowerSumReductionNonzeroDenominator.HoldsForAllExponents .complex :=
+  rubi01_01_04_01Rule004PowerOfXPowerSumReductionNonzeroDenominator_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
+
+private theorem power_sum_complex_instance :
+    let I := FieldInterpretation.complex
+    let P := PowerExtension.complex
+    let env : String → ℂ := fun s => if s = "n" then 2 else if s = "x" then 2 + Complex.I else if s = "p" then 1/2 else 1
+    let r := rubi01_01_04_01Rule004PowerOfXPowerSumReductionNonzeroDenominator
+    (∀ c ∈ r.conditions, ConditionHoldsWithPowers I P env c) ∧ DefinedWithPowers I P env r.body := by
+  simp only [rubi01_01_04_01Rule004PowerOfXPowerSumReductionNonzeroDenominator, rubi01_01_04_01Rule004PowerOfXPowerSumReduction, List.mem_singleton, forall_eq]
+  read_rule
+  norm_num [FieldInterpretation.complex, PowerExtension.complex, Complex.cpow_two, pow_two, Complex.mem_slitPlane_iff, Complex.add_re, Complex.mul_re, Complex.mul_im, Complex.div_re]
+
 end OSR.Rubi
