@@ -1,11 +1,10 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules014To055AndUnreleasedRule065AndVersion4_16Rules050To051
+public import OSR.Toolkit.EllipticSextic
 public import OSR.Toolkit.RuleApplicability
 import OSR.FractionalPower.WithExt -- shake: keep (power derivative laws)
-import OSR.Toolkit.CubeRootQuotient
 import OSR.Toolkit.Elliptic
-import OSR.Toolkit.EllipticSextic
 
 @[expose] public section
 noncomputable section
@@ -13,17 +12,6 @@ noncomputable section
 namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Heads OSR.Toolkit Filter Topology
-
-def sexticRatio : Expr := .app2 .mul (.var "b") (.pow (.var "a") (.int (-1)))
-def signedSexticCubeRoot : Expr := .app2 .mul
-  (.app2 .mul sexticRatio (.pow (.app1 .abs sexticRatio) (.int (-1))))
-  (.pow (.app1 .abs sexticRatio) (.pow (.int 3) (.int (-1))))
-def sexticRho : Expr := .app2 .mul
-  (.app2 .mul (.var "b") (.pow (.app1 .abs (.var "b")) (.int (-1)))) (.app2 .root (.int 3) (.int 2))
-def realSexticR : Expr := .app2 .root
-  (.app2 .mul (.app2 .mul (.var "a") sexticRho) signedSexticCubeRoot) (.int 2)
-def realSexticP : Expr := .app2 .mul (.var "a")
-  (.app2 .add (.int 1) (.app2 .mul signedSexticCubeRoot (.pow (.var "x") (.int 2))))
 
 /-- Use the doubled arctangent and the signed real cube root. The auxiliary `s`
     cancels, and neither the formula nor its derivative divides by `x`. -/
@@ -40,30 +28,6 @@ def rubi01_01_03_01Rule028OneOverSqrtBinomialClosedFormRealArctangent : Calculus
          .app2 .mul (.app2 .add (.int 2) sexticRho) (.pow (.int 4) (.int (-1)))])) }
 
 def rubi01_01_03_01Rule028OneOverSqrtBinomialClosedFormRealArctangent.heads : List HeadSemantics := [ellipticF]
-
-private theorem real_sextic_constants {a b : ℝ} (ha : a ≠ 0) (hb : b ≠ 0) :
-    let z := b * a⁻¹
-    let k := z * |z|⁻¹ * |z| ^ (3⁻¹ : ℝ)
-    let ρ := b * |b|⁻¹ * √3
-    k ^ 3 = z ∧ ρ ^ 2 = 3 ∧ 0 < a * ρ * k := by
-  dsimp only
-  let z := b * a⁻¹
-  have hz : z ≠ 0 := mul_ne_zero hb (inv_ne_zero ha)
-  have hp := abs_pos.mpr hz
-  have k3 := (rpow_thirds hp).2.2.1
-  have kpos := (rpow_thirds hp).2.2.2.2
-  refine ⟨?_, ?_, ?_⟩
-  · change (z * |z|⁻¹ * |z| ^ (3⁻¹ : ℝ)) ^ 3 = z
-    rw [mul_pow, mul_pow, k3, inv_pow]
-    rcases abs_choice z with h | h <;> rw [h] <;> field_simp [hz]
-  · rw [mul_pow, mul_pow, Real.sq_sqrt (by norm_num), inv_pow, sq_abs]
-    field_simp [hb]
-  · change 0 < a * (b * |b|⁻¹ * √3) * (z * |z|⁻¹ * |z| ^ (3⁻¹ : ℝ))
-    have he : a * (b * |b|⁻¹ * √3) * (z * |z|⁻¹ * |z| ^ (3⁻¹ : ℝ)) =
-        b ^ 2 * (|b|⁻¹ * √3 * |z|⁻¹ * |z| ^ (3⁻¹ : ℝ)) := by
-      dsimp only [z]; field_simp [ha, abs_ne_zero.mpr hb, abs_ne_zero.mpr hz]
-    rw [he]
-    positivity
 
 /-- This replacement is valid on the full real integrand domain. -/
 theorem rubi01_01_03_01Rule028OneOverSqrtBinomialClosedFormRealArctangent_holds_real :
