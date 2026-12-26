@@ -4,7 +4,7 @@ public import OSR.Rubi.Chapter03.Section03_03.StatedRules001To057
 public import OSR.Toolkit.NonzeroFactors
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter03.Section03_03.ProofsRules001To025OfPowerOfLinearInLogOfLinearPower
-import OSR.Rubi.Chapter03.Section03_03.ProofsRules034To049
+import OSR.Rubi.Chapter03.Section03_03.ProofsRules039To043OfPowerOfLinearInLogOfLinearPower
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.General
 import OSR.Toolkit.LawsWithHeads
