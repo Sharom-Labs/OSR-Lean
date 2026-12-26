@@ -2,11 +2,10 @@ module
 
 public import OSR.Rubi.Chapter06.Section06_07_08.StatedRules001To054
 public import OSR.Toolkit.IntegralCutPointInstances
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import OSR.Rubi.Chapter06.Section06_07_08.ProofsRules031To036ByRewriting
-import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.ScaledXCutInstances
-import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 
 @[expose] public section
 
