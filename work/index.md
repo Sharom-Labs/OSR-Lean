@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `9f3622b6`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `312393f7`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -30,6 +30,3 @@ Generated from the status at `9f3622b6`. One row per unit of work (a `Proofs<k>`
 | [Chapter01.Section01_03_04.ProofsRules012To016OfQuarticBinomialAndPolynomialInClosedForm](units/Chapter01.Section01_03_04.ProofsRules012To016OfQuarticBinomialAndPolynomialInClosedForm.md) | 1.3.4 P(x) Q(x)^p | 1 | 0 / 0 / 1 | dtj2000 |
 | [Chapter01.Section01_04_03.ProofsRules029To053ByExpansion](units/Chapter01.Section01_04_03.ProofsRules029To053ByExpansion.md) | 1.4.3 Miscellaneous algebraic functions | 2 | 0 / 1 / 1 | dtj2000 |
 | [Chapter01.Section01_04_03.ProofsRules054To063OfSumOfXPowerAndSqrtBinomial](units/Chapter01.Section01_04_03.ProofsRules054To063OfSumOfXPowerAndSqrtBinomial.md) | 1.4.3 Miscellaneous algebraic functions | 1 | 0 / 0 / 1 | dtj2000 |
-| [Chapter05.Section05_03_01.ProofsRules003To004ByRewriting](units/Chapter05.Section05_03_01.ProofsRules003To004ByRewriting.md) | 5.3.1 (a+b arctan(c x^n))^p | 2 | 2 / 0 / 0 | open |
-| [Chapter05.Section05_03_02.ProofsRules001To012](units/Chapter05.Section05_03_02.ProofsRules001To012.md) | 5.3.2 (d x)^m (a+b arctan(c x^n))^p | 2 | 2 / 0 / 0 | open |
-| [Chapter05.Section05_03_04.ProofsRules045To143ByExpansion](units/Chapter05.Section05_03_04.ProofsRules045To143ByExpansion.md) | 5.3.4 u (a+b arctan(c x))^p | 2 | 0 / 2 / 0 | open |
