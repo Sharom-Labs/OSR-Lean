@@ -2,10 +2,9 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules083To088
 import OSR.FractionalPower.WithExt
-import OSR.Toolkit.EllipticRootFactors
-import OSR.Toolkit.EllipticPiFactor
 import OSR.Toolkit.EllipticPiComplex
-import OSR.Toolkit.EllipticRoot
+import OSR.Toolkit.EllipticPiFactor
+import OSR.Toolkit.EllipticRootFactors
 
 @[expose] public section
 noncomputable section

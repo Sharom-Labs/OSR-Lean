@@ -1,5 +1,6 @@
 module
 
+public import OSR.Heads.EllipticF
 public import OSR.Toolkit.EllipticArc
 import OSR.Toolkit.EllipticPiComplex
 
