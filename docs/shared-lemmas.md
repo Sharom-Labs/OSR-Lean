@@ -61,6 +61,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`BranchCutSubstitution.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BranchCutSubstitution.lean) | Substitution rules off their branch cuts. |
 | [`BranchCuts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/BranchCuts.lean) | Rules that leave out branch cuts. |
 | [`CarriedIntegrand.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/CarriedIntegrand.lean) | Integrands carried through a substitution. |
+| [`CenteredQuartic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/CenteredQuartic.lean) | Rational primitives of a centered reciprocal quartic. |
 | [`ComplexCubeRootQuotient.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ComplexCubeRootQuotient.lean) |  |
 | [`ComplexSquareRoots.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ComplexSquareRoots.lean) | The complex square root at nonnegative real numbers and at small literals. |
 | [`ConjugatePowers.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/ConjugatePowers.lean) | Exponentials of `arctan(w)` and `arctanh(w)` as powers of two conjugate factors. |
@@ -90,6 +91,9 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`EllipticCubic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticCubic.lean) | Elliptic integrals of a cubic `f = a + b x³`, over ℝ and ℂ. |
 | [`EllipticExteriorArcsine.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticExteriorArcsine.lean) | A real exterior arcsine coordinate for an even quartic. |
 | [`EllipticExteriorQuartic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticExteriorQuartic.lean) | The real exterior of a quartic with one positive root in `x²`. |
+| [`EllipticExteriorRationalNegativeRatio.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticExteriorRationalNegativeRatio.lean) | Exterior rational quartics with negative quadratic ratio. |
+| [`EllipticExteriorRationalQuartic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticExteriorRationalQuartic.lean) | Complex exterior elliptic forms for a rational quartic. |
+| [`EllipticExteriorScaledArcsine.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticExteriorScaledArcsine.lean) | The scaled arcsine coordinate for exterior quartics, and its weighted primitive. |
 | [`EllipticFoldedArctanQuartic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticFoldedArctanQuartic.lean) | A full-domain real angle for the even quartic. |
 | [`EllipticFoldedWeightedQuartic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticFoldedWeightedQuartic.lean) | Real elliptic primitive for a weighted positive-leading quartic. |
 | [`EllipticLinearArcsineQuartic.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/EllipticLinearArcsineQuartic.lean) | Linear complex arcsine for a factored even quartic. |
@@ -425,6 +429,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`Chapter01/Section01_01_01_03/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_01_01_03/Lemmas.lean) | Section 1.1.1.3: a rule for three powers that lowers the exponent of the middle one. |
 | [`Chapter01/Section01_01_01_03/RuleLemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_01_01_03/RuleLemmas.lean) | Section 1.1.1.3, about the statements of its rules: the proof of list rule 30, which splits the integral in two. |
 | [`Chapter01/Section01_01_02/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_01_02/Lemmas.lean) | Section 1.1.2: signs of an exponent, and squares near 1. |
+| [`Chapter01/Section01_01_02_01/Lemmas/IntegerExponentFromDomain.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_01_02_01/Lemmas/IntegerExponentFromDomain.lean) | Section 1.1.2.1: if the integrand is defined near a point, its exponent is an integer. |
 | [`Chapter01/Section01_01_02_01/Lemmas/ReciprocalSquare.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_01_02_01/Lemmas/ReciprocalSquare.lean) | `1/(a + b x²)` and powers of `a + b x²`. |
 | [`Chapter01/Section01_01_02_04/RuleLemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_01_02_04/RuleLemmas.lean) | Section 1.1.2.4, about the statements of its rules: where the results of rules 2 and 3 are undefined. |
 | [`Chapter01/Section01_01_02_09/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_01_02_09/Lemmas.lean) | Section 1.1.2.9: a power shifted by one half, as a root. |
@@ -444,6 +449,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`Chapter01/Section01_02_02_01/RuleLemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_02_02_01/RuleLemmas.lean) | Section 1.2.2.1, about the statements of its rules: where rule 24 is defined. |
 | [`Chapter01/Section01_02_02_02/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_02_02_02/Lemmas.lean) | Section 1.2.2.2: the quartic `a + b x² + c x⁴`, and shifted exponents of `x`. |
 | [`Chapter01/Section01_02_02_03/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_02_02_03/Lemmas.lean) | Section 1.2.2.3: the square of a root, and bounds for its power. |
+| [`Chapter01/Section01_02_03_03/Lemmas/Provenance.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_02_03_03/Lemmas/Provenance.lean) | Where the rules of this section come from. |
 | [`Chapter01/Section01_02_03_03/Lemmas/RealIntegerLiterals.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_02_03_03/Lemmas/RealIntegerLiterals.lean) | Section 1.2.3.3: the integers that the real numbers -1, 2, and -2 stand for. |
 | [`Chapter01/Section01_02_03_04/Lemmas/Provenance.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_02_03_04/Lemmas/Provenance.lean) | Where the rules of this section come from. |
 | [`Chapter01/Section01_02_03_04/Lemmas/ProvenanceOfExpansions.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter01/Section01_02_03_04/Lemmas/ProvenanceOfExpansions.lean) | Where the expansion rules 51 to 75 of this section come from. |
