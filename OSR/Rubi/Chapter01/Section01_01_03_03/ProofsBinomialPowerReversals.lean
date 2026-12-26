@@ -2,8 +2,6 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_01_03_03.StatedRules020To070
 public import OSR.Toolkit.LinearCombination
-import OSR.Toolkit.MonomialPower
-import OSR.Toolkit.LawsWithHeads
 
 @[expose] public section
 noncomputable section
