@@ -352,4 +352,181 @@ private theorem log_cot_weight_instance :
   norm_num [RealPowerIsDefined, Real.sin_pi_div_four, Real.cos_pi_div_four,
     Real.tan_pi_div_four, Real.cot_eq_cos_div_sin]
 
+
+/-- Substitute `t = ln x` and keep the reciprocal trigonometric power real. -/
+def rubi04_07_08Rule037PowerOfSecOfLinearInLogRewritingRealLogCoordinate : CalculusRule :=
+  { RealLogarithmicTrigPowers.chart rubi04_07_08Rule037PowerOfSecOfLinearInLogRewriting .sec false with
+    id := "integration.rubi04_07_08Rule037PowerOfSecOfLinearInLogRewritingRealLogCoordinate" }
+
+def rubi04_07_08Rule037PowerOfSecOfLinearInLogRewritingRealLogCoordinate.heads : List HeadSemantics := []
+
+theorem rubi04_07_08Rule037PowerOfSecOfLinearInLogRewritingRealLogCoordinate_holds_real :
+    rubi04_07_08Rule037PowerOfSecOfLinearInLogRewritingRealLogCoordinate.HoldsForAllExponentsWithHeads rubi04_07_08Rule037PowerOfSecOfLinearInLogRewritingRealLogCoordinate.heads .real :=
+  ⟨by simp [rubi04_07_08Rule037PowerOfSecOfLinearInLogRewritingRealLogCoordinate.heads, AllHeadsHaveMeaning],
+    fun E _ => RealLogarithmicTrigPowers.holds E rubi04_07_08Rule037PowerOfSecOfLinearInLogRewriting .sec false⟩
+
+private theorem log_sec_instance :
+    let E := HeadInterpretation.none (α := ℝ)
+    let I := FieldInterpretation.real.withHeadInterpretation E
+    let P := PowerExtension.realWithHeads E
+    let env : String → ℝ := fun v => if v = "a" then Real.pi / 4 else if v = "p" then 3 else 1
+    DefinedWithPowers I P env rubi04_07_08Rule037PowerOfSecOfLinearInLogRewritingRealLogCoordinate.body := by
+  simp only [rubi04_07_08Rule037PowerOfSecOfLinearInLogRewritingRealLogCoordinate, RealLogarithmicTrigPowers.chart]
+  read_log_chart
+  norm_num [RealPowerIsDefined, RealFunctions.sec, RealFunctions.csc, Real.sin_pi_div_four, Real.cos_pi_div_four]
+
+/-- Substitute `t = ln x` and keep the reciprocal trigonometric power real. -/
+def rubi04_07_08Rule038PowerOfCscOfLinearInLogRewritingRealLogCoordinate : CalculusRule :=
+  { RealLogarithmicTrigPowers.chart rubi04_07_08Rule038PowerOfCscOfLinearInLogRewriting .csc false with
+    id := "integration.rubi04_07_08Rule038PowerOfCscOfLinearInLogRewritingRealLogCoordinate" }
+
+def rubi04_07_08Rule038PowerOfCscOfLinearInLogRewritingRealLogCoordinate.heads : List HeadSemantics := []
+
+theorem rubi04_07_08Rule038PowerOfCscOfLinearInLogRewritingRealLogCoordinate_holds_real :
+    rubi04_07_08Rule038PowerOfCscOfLinearInLogRewritingRealLogCoordinate.HoldsForAllExponentsWithHeads rubi04_07_08Rule038PowerOfCscOfLinearInLogRewritingRealLogCoordinate.heads .real :=
+  ⟨by simp [rubi04_07_08Rule038PowerOfCscOfLinearInLogRewritingRealLogCoordinate.heads, AllHeadsHaveMeaning],
+    fun E _ => RealLogarithmicTrigPowers.holds E rubi04_07_08Rule038PowerOfCscOfLinearInLogRewriting .csc false⟩
+
+private theorem log_csc_instance :
+    let E := HeadInterpretation.none (α := ℝ)
+    let I := FieldInterpretation.real.withHeadInterpretation E
+    let P := PowerExtension.realWithHeads E
+    let env : String → ℝ := fun v => if v = "a" then Real.pi / 4 else if v = "p" then 3 else 1
+    DefinedWithPowers I P env rubi04_07_08Rule038PowerOfCscOfLinearInLogRewritingRealLogCoordinate.body := by
+  simp only [rubi04_07_08Rule038PowerOfCscOfLinearInLogRewritingRealLogCoordinate, RealLogarithmicTrigPowers.chart]
+  read_log_chart
+  norm_num [RealPowerIsDefined, RealFunctions.sec, RealFunctions.csc, Real.sin_pi_div_four, Real.cos_pi_div_four]
+
+/-- Substitute `t = ln x` and keep the reciprocal trigonometric power real. -/
+def rubi04_07_08Rule039PowerOfSecOfLinearInLogRewritingRealLogCoordinate : CalculusRule :=
+  { RealLogarithmicTrigPowers.chart rubi04_07_08Rule039PowerOfSecOfLinearInLogRewriting .sec false with
+    id := "integration.rubi04_07_08Rule039PowerOfSecOfLinearInLogRewritingRealLogCoordinate" }
+
+def rubi04_07_08Rule039PowerOfSecOfLinearInLogRewritingRealLogCoordinate.heads : List HeadSemantics := []
+
+theorem rubi04_07_08Rule039PowerOfSecOfLinearInLogRewritingRealLogCoordinate_holds_real :
+    rubi04_07_08Rule039PowerOfSecOfLinearInLogRewritingRealLogCoordinate.HoldsForAllExponentsWithHeads rubi04_07_08Rule039PowerOfSecOfLinearInLogRewritingRealLogCoordinate.heads .real :=
+  ⟨by simp [rubi04_07_08Rule039PowerOfSecOfLinearInLogRewritingRealLogCoordinate.heads, AllHeadsHaveMeaning],
+    fun E _ => RealLogarithmicTrigPowers.holds E rubi04_07_08Rule039PowerOfSecOfLinearInLogRewriting .sec false⟩
+
+private theorem log_sec_fractional_instance :
+    let E := HeadInterpretation.none (α := ℝ)
+    let I := FieldInterpretation.real.withHeadInterpretation E
+    let P := PowerExtension.realWithHeads E
+    let env : String → ℝ := fun v => if v = "a" then Real.pi / 4 else if v = "p" then (1 / 2) else 1
+    DefinedWithPowers I P env rubi04_07_08Rule039PowerOfSecOfLinearInLogRewritingRealLogCoordinate.body := by
+  simp only [rubi04_07_08Rule039PowerOfSecOfLinearInLogRewritingRealLogCoordinate, RealLogarithmicTrigPowers.chart]
+  read_log_chart
+  norm_num [RealPowerIsDefined, RealFunctions.sec, RealFunctions.csc, Real.sin_pi_div_four, Real.cos_pi_div_four]
+
+/-- Substitute `t = ln x` and keep the reciprocal trigonometric power real. -/
+def rubi04_07_08Rule040PowerOfCscOfLinearInLogRewritingRealLogCoordinate : CalculusRule :=
+  { RealLogarithmicTrigPowers.chart rubi04_07_08Rule040PowerOfCscOfLinearInLogRewriting .csc false with
+    id := "integration.rubi04_07_08Rule040PowerOfCscOfLinearInLogRewritingRealLogCoordinate" }
+
+def rubi04_07_08Rule040PowerOfCscOfLinearInLogRewritingRealLogCoordinate.heads : List HeadSemantics := []
+
+theorem rubi04_07_08Rule040PowerOfCscOfLinearInLogRewritingRealLogCoordinate_holds_real :
+    rubi04_07_08Rule040PowerOfCscOfLinearInLogRewritingRealLogCoordinate.HoldsForAllExponentsWithHeads rubi04_07_08Rule040PowerOfCscOfLinearInLogRewritingRealLogCoordinate.heads .real :=
+  ⟨by simp [rubi04_07_08Rule040PowerOfCscOfLinearInLogRewritingRealLogCoordinate.heads, AllHeadsHaveMeaning],
+    fun E _ => RealLogarithmicTrigPowers.holds E rubi04_07_08Rule040PowerOfCscOfLinearInLogRewriting .csc false⟩
+
+private theorem log_csc_fractional_instance :
+    let E := HeadInterpretation.none (α := ℝ)
+    let I := FieldInterpretation.real.withHeadInterpretation E
+    let P := PowerExtension.realWithHeads E
+    let env : String → ℝ := fun v => if v = "a" then Real.pi / 4 else if v = "p" then (1 / 2) else 1
+    DefinedWithPowers I P env rubi04_07_08Rule040PowerOfCscOfLinearInLogRewritingRealLogCoordinate.body := by
+  simp only [rubi04_07_08Rule040PowerOfCscOfLinearInLogRewritingRealLogCoordinate, RealLogarithmicTrigPowers.chart]
+  read_log_chart
+  norm_num [RealPowerIsDefined, RealFunctions.sec, RealFunctions.csc, Real.sin_pi_div_four, Real.cos_pi_div_four]
+
+/-- Substitute `t = ln x` and keep the reciprocal trigonometric power real. -/
+def rubi04_07_08Rule043XPowerTimesPowerOfSecOfLinearInLogRewritingRealLogCoordinate : CalculusRule :=
+  { RealLogarithmicTrigPowers.chart rubi04_07_08Rule043XPowerTimesPowerOfSecOfLinearInLogRewriting .sec true with
+    id := "integration.rubi04_07_08Rule043XPowerTimesPowerOfSecOfLinearInLogRewritingRealLogCoordinate" }
+
+def rubi04_07_08Rule043XPowerTimesPowerOfSecOfLinearInLogRewritingRealLogCoordinate.heads : List HeadSemantics := []
+
+theorem rubi04_07_08Rule043XPowerTimesPowerOfSecOfLinearInLogRewritingRealLogCoordinate_holds_real :
+    rubi04_07_08Rule043XPowerTimesPowerOfSecOfLinearInLogRewritingRealLogCoordinate.HoldsForAllExponentsWithHeads rubi04_07_08Rule043XPowerTimesPowerOfSecOfLinearInLogRewritingRealLogCoordinate.heads .real :=
+  ⟨by simp [rubi04_07_08Rule043XPowerTimesPowerOfSecOfLinearInLogRewritingRealLogCoordinate.heads, AllHeadsHaveMeaning],
+    fun E _ => RealLogarithmicTrigPowers.holds E rubi04_07_08Rule043XPowerTimesPowerOfSecOfLinearInLogRewriting .sec true⟩
+
+private theorem log_sec_weight_instance :
+    let E := HeadInterpretation.none (α := ℝ)
+    let I := FieldInterpretation.real.withHeadInterpretation E
+    let P := PowerExtension.realWithHeads E
+    let env : String → ℝ := fun v => if v = "a" then Real.pi / 4 else if v = "p" then 3 else 1
+    DefinedWithPowers I P env rubi04_07_08Rule043XPowerTimesPowerOfSecOfLinearInLogRewritingRealLogCoordinate.body := by
+  simp only [rubi04_07_08Rule043XPowerTimesPowerOfSecOfLinearInLogRewritingRealLogCoordinate, RealLogarithmicTrigPowers.chart]
+  read_log_chart
+  norm_num [RealPowerIsDefined, RealFunctions.sec, RealFunctions.csc, Real.sin_pi_div_four, Real.cos_pi_div_four]
+
+/-- Substitute `t = ln x` and keep the reciprocal trigonometric power real. -/
+def rubi04_07_08Rule044XPowerTimesPowerOfCscOfLinearInLogRewritingRealLogCoordinate : CalculusRule :=
+  { RealLogarithmicTrigPowers.chart rubi04_07_08Rule044XPowerTimesPowerOfCscOfLinearInLogRewriting .csc true with
+    id := "integration.rubi04_07_08Rule044XPowerTimesPowerOfCscOfLinearInLogRewritingRealLogCoordinate" }
+
+def rubi04_07_08Rule044XPowerTimesPowerOfCscOfLinearInLogRewritingRealLogCoordinate.heads : List HeadSemantics := []
+
+theorem rubi04_07_08Rule044XPowerTimesPowerOfCscOfLinearInLogRewritingRealLogCoordinate_holds_real :
+    rubi04_07_08Rule044XPowerTimesPowerOfCscOfLinearInLogRewritingRealLogCoordinate.HoldsForAllExponentsWithHeads rubi04_07_08Rule044XPowerTimesPowerOfCscOfLinearInLogRewritingRealLogCoordinate.heads .real :=
+  ⟨by simp [rubi04_07_08Rule044XPowerTimesPowerOfCscOfLinearInLogRewritingRealLogCoordinate.heads, AllHeadsHaveMeaning],
+    fun E _ => RealLogarithmicTrigPowers.holds E rubi04_07_08Rule044XPowerTimesPowerOfCscOfLinearInLogRewriting .csc true⟩
+
+private theorem log_csc_weight_instance :
+    let E := HeadInterpretation.none (α := ℝ)
+    let I := FieldInterpretation.real.withHeadInterpretation E
+    let P := PowerExtension.realWithHeads E
+    let env : String → ℝ := fun v => if v = "a" then Real.pi / 4 else if v = "p" then 3 else 1
+    DefinedWithPowers I P env rubi04_07_08Rule044XPowerTimesPowerOfCscOfLinearInLogRewritingRealLogCoordinate.body := by
+  simp only [rubi04_07_08Rule044XPowerTimesPowerOfCscOfLinearInLogRewritingRealLogCoordinate, RealLogarithmicTrigPowers.chart]
+  read_log_chart
+  norm_num [RealPowerIsDefined, RealFunctions.sec, RealFunctions.csc, Real.sin_pi_div_four, Real.cos_pi_div_four]
+
+/-- Substitute `t = ln x` and keep the reciprocal trigonometric power real. -/
+def rubi04_07_08Rule045XPowerTimesPowerOfSecOfLinearInLogRewritingRealLogCoordinate : CalculusRule :=
+  { RealLogarithmicTrigPowers.chart rubi04_07_08Rule045XPowerTimesPowerOfSecOfLinearInLogRewriting .sec true with
+    id := "integration.rubi04_07_08Rule045XPowerTimesPowerOfSecOfLinearInLogRewritingRealLogCoordinate" }
+
+def rubi04_07_08Rule045XPowerTimesPowerOfSecOfLinearInLogRewritingRealLogCoordinate.heads : List HeadSemantics := []
+
+theorem rubi04_07_08Rule045XPowerTimesPowerOfSecOfLinearInLogRewritingRealLogCoordinate_holds_real :
+    rubi04_07_08Rule045XPowerTimesPowerOfSecOfLinearInLogRewritingRealLogCoordinate.HoldsForAllExponentsWithHeads rubi04_07_08Rule045XPowerTimesPowerOfSecOfLinearInLogRewritingRealLogCoordinate.heads .real :=
+  ⟨by simp [rubi04_07_08Rule045XPowerTimesPowerOfSecOfLinearInLogRewritingRealLogCoordinate.heads, AllHeadsHaveMeaning],
+    fun E _ => RealLogarithmicTrigPowers.holds E rubi04_07_08Rule045XPowerTimesPowerOfSecOfLinearInLogRewriting .sec true⟩
+
+private theorem log_sec_weight_fractional_instance :
+    let E := HeadInterpretation.none (α := ℝ)
+    let I := FieldInterpretation.real.withHeadInterpretation E
+    let P := PowerExtension.realWithHeads E
+    let env : String → ℝ := fun v => if v = "a" then Real.pi / 4 else if v = "p" then (1 / 2) else 1
+    DefinedWithPowers I P env rubi04_07_08Rule045XPowerTimesPowerOfSecOfLinearInLogRewritingRealLogCoordinate.body := by
+  simp only [rubi04_07_08Rule045XPowerTimesPowerOfSecOfLinearInLogRewritingRealLogCoordinate, RealLogarithmicTrigPowers.chart]
+  read_log_chart
+  norm_num [RealPowerIsDefined, RealFunctions.sec, RealFunctions.csc, Real.sin_pi_div_four, Real.cos_pi_div_four]
+
+/-- Substitute `t = ln x` and keep the reciprocal trigonometric power real. -/
+def rubi04_07_08Rule046XPowerTimesPowerOfCscOfLinearInLogRewritingRealLogCoordinate : CalculusRule :=
+  { RealLogarithmicTrigPowers.chart rubi04_07_08Rule046XPowerTimesPowerOfCscOfLinearInLogRewriting .csc true with
+    id := "integration.rubi04_07_08Rule046XPowerTimesPowerOfCscOfLinearInLogRewritingRealLogCoordinate" }
+
+def rubi04_07_08Rule046XPowerTimesPowerOfCscOfLinearInLogRewritingRealLogCoordinate.heads : List HeadSemantics := []
+
+theorem rubi04_07_08Rule046XPowerTimesPowerOfCscOfLinearInLogRewritingRealLogCoordinate_holds_real :
+    rubi04_07_08Rule046XPowerTimesPowerOfCscOfLinearInLogRewritingRealLogCoordinate.HoldsForAllExponentsWithHeads rubi04_07_08Rule046XPowerTimesPowerOfCscOfLinearInLogRewritingRealLogCoordinate.heads .real :=
+  ⟨by simp [rubi04_07_08Rule046XPowerTimesPowerOfCscOfLinearInLogRewritingRealLogCoordinate.heads, AllHeadsHaveMeaning],
+    fun E _ => RealLogarithmicTrigPowers.holds E rubi04_07_08Rule046XPowerTimesPowerOfCscOfLinearInLogRewriting .csc true⟩
+
+private theorem log_csc_weight_fractional_instance :
+    let E := HeadInterpretation.none (α := ℝ)
+    let I := FieldInterpretation.real.withHeadInterpretation E
+    let P := PowerExtension.realWithHeads E
+    let env : String → ℝ := fun v => if v = "a" then Real.pi / 4 else if v = "p" then (1 / 2) else 1
+    DefinedWithPowers I P env rubi04_07_08Rule046XPowerTimesPowerOfCscOfLinearInLogRewritingRealLogCoordinate.body := by
+  simp only [rubi04_07_08Rule046XPowerTimesPowerOfCscOfLinearInLogRewritingRealLogCoordinate, RealLogarithmicTrigPowers.chart]
+  read_log_chart
+  norm_num [RealPowerIsDefined, RealFunctions.sec, RealFunctions.csc, Real.sin_pi_div_four, Real.cos_pi_div_four]
+
 end OSR.Rubi
