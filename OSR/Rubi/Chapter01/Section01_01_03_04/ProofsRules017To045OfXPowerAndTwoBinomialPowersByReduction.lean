@@ -3,9 +3,10 @@ module
 public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRules002To081AndVersion4_16Rule071
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.RootSubstitution
-import Mathlib.Data.String.Basic
 import OSR.FractionalPower.WithExt
+import OSR.Toolkit.FactorSlope
 import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
@@ -1532,6 +1533,66 @@ theorem rubi01_01_03_04Rule045XTimesBinomialPowerOverBinomialExpansionCorrected_
 theorem rubi01_01_03_04Rule045XTimesBinomialPowerOverBinomialExpansionCorrected_holds_real : rubi01_01_03_04Rule045XTimesBinomialPowerOverBinomialExpansionCorrected.HoldsForAllExponents .real := rubi01_01_03_04Rule045XTimesBinomialPowerOverBinomialExpansionCorrected_holds_of_laws InterpretationLaws.real
 
 theorem rubi01_01_03_04Rule045XTimesBinomialPowerOverBinomialExpansionCorrected_holds_complex : rubi01_01_03_04Rule045XTimesBinomialPowerOverBinomialExpansionCorrected.HoldsForAllExponents .complex := rubi01_01_03_04Rule045XTimesBinomialPowerOverBinomialExpansionCorrected_holds_of_laws InterpretationLaws.complex
+
+end
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+/-- The printed monomial extraction, where the powers of the new base `x` have values. -/
+def rubi01_01_03_04Rule002TwoXPowersTimesBinomialPowerRewritingAwayFromBranchCuts : CalculusRule := { rubi01_01_03_04Rule002TwoXPowersTimesBinomialPowerRewriting with
+  id := "integration.rubi01_01_03_04Rule002TwoXPowersTimesBinomialPowerRewritingAwayFromBranchCuts"
+  offCutComplex := [.var "x"]
+  description := "Monomial power extraction away from the cut of x" }
+
+def rubi01_01_03_04Rule002TwoXPowersTimesBinomialPowerRewritingAwayFromBranchCuts.heads : List HeadSemantics := []
+
+/-- Instance: `m = 1`, `n = 3`, `p = q = 1/2`, `k(p) = 0`, other coefficients `1`, at `x = 1`. -/
+theorem rubi01_01_03_04Rule002TwoXPowersTimesBinomialPowerRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_04Rule002TwoXPowersTimesBinomialPowerRewritingAwayFromBranchCuts.heads rubi01_01_03_04Rule002TwoXPowersTimesBinomialPowerRewritingAwayFromBranchCuts .complex := by
+  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_locally_constant_factor
+    ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi01_01_03_04Rule002TwoXPowersTimesBinomialPowerRewritingAwayFromBranchCuts])
+    (by simp [AllHeadsHaveMeaning, rubi01_01_03_04Rule002TwoXPowersTimesBinomialPowerRewritingAwayFromBranchCuts.heads]) fun E _ env hc t hF => ?_
+  let I := FieldInterpretation.complex.withHeadInterpretation E
+  let P := PowerExtension.complexWithHeads E
+  have O := InterpretationLawsNearPoint.complexWithHeads E
+  have L := InterpretationLaws.complexWithHeads E
+  have hF := hF.self_of_nhds
+  simp only [rubi01_01_03_04Rule002TwoXPowersTimesBinomialPowerRewritingAwayFromBranchCuts, rubi01_01_03_04Rule002TwoXPowersTimesBinomialPowerRewriting, List.mem_singleton, forall_eq] at hc hF ⊢
+  read_rule at hc hF ⊢
+  generalize env "e" = e, env "m" = m, env "b" = b, env "n" = n, env "p" = p, env "c" = c, env "d" = d, env "q" = q at hc hF ⊢
+  generalize I.ext.fn "k" [p] = j at hc hF ⊢
+  casesm* _ ∧ _
+  obtain ⟨k, rfl⟩ : ∃ k : ℤ, j = (k : ℂ) := by assumption
+  refine ⟨⟨.of_forall (fun _ => trivial), HasNonzeroDerivativeNear.var t⟩, fun cut => ?_⟩
+  let U : ℂ → ℂ := fun x => b * P.pow x n
+  have hv (r : ℂ) : P.powDefined t r := .inl cut
+  have ho (r : ℂ) : P.powDefined 1 r := .inl (by simp [Complex.mem_slitPlane_iff])
+  have ht : t ≠ 0 := Complex.slitPlane_ne_zero cut
+  have ha : P.powDefined (e * t) m := by assumption
+  have hscale : (∃ k : ℤ, m = k) ∨ I.lt 0 e := by assumption
+  obtain ⟨haD, -, haE⟩ := O.scale e t m hscale ha
+  have hU : P.powDefined (U t) p := by assumption
+  have l : HasLogarithmicDerivativeAt (fun x : ℂ => x) t⁻¹ t :=
+    ⟨ht, (hasDerivAt_id' t).congr_deriv (by simp [ht])⟩
+  have h10 : P.pow 1 0 = 1 := pow_one_zero L
+  have idU : ∀ᶠ x in 𝓝 t, U x = b * P.pow x n * P.pow 1 0 * P.pow 1 0 :=
+    .of_forall fun _ => by simp only [U, h10, mul_one]
+  have hOne := HasLogarithmicDerivativeAt.const (c := (1 : ℂ)) one_ne_zero t
+  obtain ⟨b0, hD, hN, dh, he⟩ := L.hasDerivAt_product_pow_factor_zero (k := k) (e := p + -1 * (k : ℂ)) rfl idU hU l hOne hOne hv ho ho
+  simp only [zero_mul, pow_one_zero L, mul_one] at hN dh he
+  have eSum := (L.alg.add t m (n * p) (hv _) (hv _)).2
+  have dk := L.pow.int_defined b k b0
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · simp only [Bool.and_false, Bool.false_and, Bool.false_eq_true, false_and, false_or]
+    repeat' first | assumption | exact hv _ | apply And.intro
+  · simp only [Bool.and_false, Bool.false_and, Bool.false_eq_true, false_and, false_or]
+    repeat' first | assumption | exact hv _ | exact hD | exact hN | exact dk | apply And.intro
+  · simpa only [L.pow.pow_int, mul_assoc, mul_zero, U, P] using dh.const_mul (P.pow e m)
+  · rw [haE, eSum]
+    simp only [L.pow.pow_int]
+    dsimp only [U, P] at he
+    linear_combination (P.pow e m * P.pow t m * P.pow (c + d * P.pow t n) q) * he
 
 end
 

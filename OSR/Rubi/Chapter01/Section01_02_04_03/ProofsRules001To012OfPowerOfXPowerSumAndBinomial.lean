@@ -2,8 +2,14 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_02_04_03.StatedRules001To012
 public import OSR.Toolkit.ReductionFormula
-import Mathlib.Data.String.Basic
 import OSR.Toolkit.AffineSubstitution
+import OSR.Toolkit.FactorSlope
+import OSR.Toolkit.HalfRoot
+import OSR.Toolkit.RootQuotient
+import OSR.Toolkit.ScaledRootRatio
+import OSR.Toolkit.SquareRootRatio
+import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.VariesQuadratic
 
 @[expose] public section
 noncomputable section
@@ -386,6 +392,89 @@ theorem rubi01_02_04_03Rule008BinomialTimesPowerOfXPowerSumReduction_holds_of_la
 theorem rubi01_02_04_03Rule008BinomialTimesPowerOfXPowerSumReduction_holds_real : rubi01_02_04_03Rule008BinomialTimesPowerOfXPowerSumReduction.HoldsForAllExponents .real := rubi01_02_04_03Rule008BinomialTimesPowerOfXPowerSumReduction_holds_of_laws InterpretationLaws.real .real
 
 theorem rubi01_02_04_03Rule008BinomialTimesPowerOfXPowerSumReduction_holds_complex : rubi01_02_04_03Rule008BinomialTimesPowerOfXPowerSumReduction.HoldsForAllExponents .complex := rubi01_02_04_03Rule008BinomialTimesPowerOfXPowerSumReduction_holds_of_laws InterpretationLaws.complex .complex
+
+end
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+/-- Keep the monomial factor outside the root wherever the remaining radicand is off its cut. -/
+def rubi01_02_04_03Rule005LinearOverSqrtQuarticRewritingAwayFromBranchCuts : CalculusRule := { rubi01_02_04_03Rule005LinearOverSqrtQuarticRewriting with
+  id := "integration.rubi01_02_04_03Rule005LinearOverSqrtQuarticRewritingAwayFromBranchCuts"
+  offCutComplex := [(.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.var "q")))))) (.app2 .mul (.var "c") (.pow (.var "x") (.app2 .mul (.int 2) (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.var "q")))))))]
+  description := "Square-root monomial extraction away from the cut of the new radicand" }
+
+def rubi01_02_04_03Rule005LinearOverSqrtQuarticRewritingAwayFromBranchCuts.heads : List HeadSemantics := []
+
+/-- Instance: `n = 3`, `q = 2`, `r = 4`, `j = 1`, all coefficients `1`, at `x = 1`. -/
+theorem rubi01_02_04_03Rule005LinearOverSqrtQuarticRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_04_03Rule005LinearOverSqrtQuarticRewritingAwayFromBranchCuts.heads rubi01_02_04_03Rule005LinearOverSqrtQuarticRewritingAwayFromBranchCuts .complex := by
+  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_locally_constant_factor
+    ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi01_02_04_03Rule005LinearOverSqrtQuarticRewritingAwayFromBranchCuts])
+    (by simp [AllHeadsHaveMeaning, rubi01_02_04_03Rule005LinearOverSqrtQuarticRewritingAwayFromBranchCuts.heads]) fun E _ env hc t hF => ?_
+  let I := FieldInterpretation.complex.withHeadInterpretation E
+  let P := PowerExtension.complexWithHeads E
+  have L := InterpretationLaws.complexWithHeads E
+  simp only [rubi01_02_04_03Rule005LinearOverSqrtQuarticRewritingAwayFromBranchCuts, rubi01_02_04_03Rule005LinearOverSqrtQuarticRewriting, List.mem_singleton, forall_eq] at hc hF ⊢
+  read_rule at hc hF ⊢
+  generalize env "A" = A, env "B" = B, env "j" = j, env "a" = a, env "q" = q, env "b" = b, env "n" = n, env "c" = c, env "r" = r at hc hF ⊢
+  casesm* _ ∧ _
+  have hj : j = n + -1 * q := by assumption
+  have hr : r = 2 * n + -1 * q := by assumption
+  have hq : q = 2 := by assumption
+  have hn : n = 3 := by assumption
+  subst j r n q
+  norm_num at hF ⊢
+  have p1 (x : ℂ) : (PowerExtension.complexWithHeads E).pow x 1 = x := L.pow.pow_one x
+  have p2 (x : ℂ) : (PowerExtension.complexWithHeads E).pow x 2 = x ^ 2 := by simpa using L.pow.pow_int x 2
+  have p3 (x : ℂ) : (PowerExtension.complexWithHeads E).pow x 3 = x ^ 3 := by simpa using L.pow.pow_int x 3
+  have p4 (x : ℂ) : (PowerExtension.complexWithHeads E).pow x 4 = x ^ 4 := by simpa using L.pow.pow_int x 4
+  simp only [p1, p2, p3, p4] at hF ⊢
+  casesm* _ ∧ _
+  let W : ℂ → ℂ := fun x => a * x ^ 2 + b * x ^ 3 + c * x ^ 4
+  let U : ℂ → ℂ := fun x => a + b * x + c * x ^ 2
+  let V : ℂ → ℂ := fun x => x
+  have b0 : b ≠ 0 := by assumption
+  have hvar : HasNonzeroDerivativeNear t U := by
+    refine ((hasNonzeroDerivativeNear_quadratic (b := b) (c := c) (HasNonzeroDerivativeNear.var t)
+      (.of_forall fun x => differentiableAt_id) (.inl b0)).const_add a).congr ?_
+    intro x
+    dsimp [U]
+    ring
+  have hnear : ∀ᶠ x in 𝓝 t, P.powDefined x 3 := by assumption
+  have hnz := hnear.mono fun x h => L.pow.ne_zero x 3 h
+  have pD (k : ℤ) : ∀ᶠ x in 𝓝 t, P.powDefined x k := hnz.mono fun x h => L.pow.int_defined x k h
+  refine ⟨⟨?_, hvar⟩, fun cut => ?_⟩
+  · exact ⟨by simpa using pD 1, by simpa using pD 2⟩
+  have hV : ContinuousAt V t := continuousAt_id
+  have eWV : ∀ᶠ x in 𝓝 t, W x = V x ^ 2 * U x := .of_forall fun x => by dsimp [W, U, V]; ring
+  have hU : I.rootDefined (U t) 2 := rootDefined_complex_of_mem_slitPlane E cut
+  have ed : ∀ᶠ x in 𝓝 t, I.rootDefined (W x) 2 := by assumption
+  have er : ∀ᶠ x in 𝓝 t, I.root (W x) 2 ≠ 0 := by assumption
+  have hW := ed.self_of_nhds
+  have wR := er.self_of_nhds
+  have w0 := (L.radicand_ne_zero_of_root_ne_zero ⟨hW, wR⟩).2
+  have uR := (L.root_sq_eq_and_root_ne_zero ⟨hU, Complex.slitPlane_ne_zero cut⟩).2.2.2
+  have v0 : V t ≠ 0 := fun h => w0 (by rw [eWV.self_of_nhds, h, zero_pow two_ne_zero, zero_mul])
+  have hu : DifferentiableAt ℂ U t := by dsimp [U]; fun_prop
+  have hw : DifferentiableAt ℂ W t := by dsimp [W]; fun_prop
+  have hd := L.hasDerivAt_mul_root_div_root_of_eventually_sq_mul hu.hasDerivAt hw.hasDerivAt hV hU hW w0 eWV
+  have nt := hnz.self_of_nhds
+  have d1 : P.powDefined t 1 := by simpa using L.pow.int_defined t 1 nt
+  have d2 : P.powDefined t 2 := by simpa using L.pow.int_defined t 2 nt
+  have d3 : P.powDefined t 3 := hnear.self_of_nhds
+  have d4 : P.powDefined t 4 := by simpa using L.pow.int_defined t 4 nt
+  refine ⟨?_, ?_, ?_, ?_⟩
+  rotate_left 2
+  · simpa only [W, U, V, P, pow_one, one_div] using hd
+  rotate_right 1
+  all_goals simp only [ne_eq, mul_eq_zero, inv_eq_zero, not_or, mul_inv, one_mul] at *
+  all_goals try casesm* _ ∧ _
+  all_goals try (solve | repeat' first | assumption | trivial | apply And.intro)
+  generalize I.root (U t) 2 = S at uR ⊢
+  generalize I.root (W t) 2 = T at wR ⊢
+  generalize V t = X at v0 ⊢
+  field_simp
 
 end
 

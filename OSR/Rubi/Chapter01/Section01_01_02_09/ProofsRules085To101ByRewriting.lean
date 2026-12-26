@@ -2,9 +2,13 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules001To116
 public import OSR.Toolkit.LinearCombinationNear
-import Mathlib.Data.String.Basic
 import OSR.FractionalPower.RealCounterexample
+import OSR.Toolkit.FactorSlope
 import OSR.Toolkit.General
+import OSR.Toolkit.RootQuotient
+import OSR.Toolkit.ScaledRootRatio
+import OSR.Toolkit.SquareRootRatio
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 noncomputable section
@@ -356,6 +360,81 @@ theorem rubi01_01_02_09Rule100OneOverProductOfSqrtLinearAndLinearAndSqrtQuadrati
 theorem rubi01_01_02_09Rule100OneOverProductOfSqrtLinearAndLinearAndSqrtQuadraticBinomialRewriting_holds_real : rubi01_01_02_09Rule100OneOverProductOfSqrtLinearAndLinearAndSqrtQuadraticBinomialRewriting.HoldsForAllExponents .real := rubi01_01_02_09Rule100OneOverProductOfSqrtLinearAndLinearAndSqrtQuadraticBinomialRewriting_holds_of_laws InterpretationLawsNearPoint.real
 
 theorem rubi01_01_02_09Rule100OneOverProductOfSqrtLinearAndLinearAndSqrtQuadraticBinomialRewriting_holds_complex : rubi01_01_02_09Rule100OneOverProductOfSqrtLinearAndLinearAndSqrtQuadraticBinomialRewriting.HoldsForAllExponents .complex := rubi01_01_02_09Rule100OneOverProductOfSqrtLinearAndLinearAndSqrtQuadraticBinomialRewriting_holds_of_laws InterpretationLawsNearPoint.complex
+
+end
+
+section
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+/-- Factor the quadratic away from the cut of its normalized radicand. -/
+def rubi01_01_02_09Rule101OneOverProductOfSqrtLinearAndLinearAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts : CalculusRule := { rubi01_01_02_09Rule101OneOverProductOfSqrtLinearAndLinearAndSqrtQuadraticBinomialRewriting with
+  id := "integration.rubi01_01_02_09Rule101OneOverProductOfSqrtLinearAndLinearAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts"
+  offCutComplex := [(.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "b") (.pow (.var "x") (.int 2))) (.pow (.var "a") (.int (-1)))))]
+  description := "Factor the quadratic away from the cut of its normalized radicand" }
+
+def rubi01_01_02_09Rule101OneOverProductOfSqrtLinearAndLinearAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts.heads : List HeadSemantics := []
+
+/-- Instance: `a = -1`, `b = 4`, `c = d = e = f = 1`, at `x = (1 + Complex.I) / 2`. -/
+theorem rubi01_01_02_09Rule101OneOverProductOfSqrtLinearAndLinearAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_09Rule101OneOverProductOfSqrtLinearAndLinearAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts.heads rubi01_01_02_09Rule101OneOverProductOfSqrtLinearAndLinearAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts .complex := by
+  refine holdsForAllExponentsWithHeads_awayFromBranchCuts_locally_constant_factor
+    ⟨rfl, rfl, rfl, rfl, rfl⟩ (by decide) (by simp [rubi01_01_02_09Rule101OneOverProductOfSqrtLinearAndLinearAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts])
+    (by simp [AllHeadsHaveMeaning, rubi01_01_02_09Rule101OneOverProductOfSqrtLinearAndLinearAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts.heads]) fun E _ env hc t hF => ?_
+  let I := FieldInterpretation.complex.withHeadInterpretation E
+  have O := InterpretationLawsNearPoint.complexWithHeads E
+  have L := InterpretationLaws.complexWithHeads E
+  have onePos : I.lt 0 1 := by simpa using O.lt_nat 1 one_ne_zero
+  have hF := hF.self_of_nhds
+  simp only [rubi01_01_02_09Rule101OneOverProductOfSqrtLinearAndLinearAndSqrtQuadraticBinomialRewritingAwayFromBranchCuts, rubi01_01_02_09Rule101OneOverProductOfSqrtLinearAndLinearAndSqrtQuadraticBinomialRewriting, List.mem_singleton, forall_eq] at hc hF ⊢
+  read_rule at hc hF ⊢
+  try simp only [L.pow.pow_two, L.pow.pow_neg_one] at *
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "e" = e, env "f" = f at hc hF ⊢
+  casesm* _ ∧ _
+  have hW : I.rootDefined (a + b * t ^ 2) 2 := by assumption
+  have hneg : FieldInterpretation.complex.lt (b * a⁻¹) 0 := by assumption
+  have hn := (complex_lt_iff _ _).1 hneg
+  have hs : -1 * b * a⁻¹ ∈ Complex.slitPlane := by
+    rw [show (-1 : ℂ) * b * a⁻¹ = -(b * a⁻¹) by ring, Complex.mem_slitPlane_iff]
+    exact Or.inl (by simpa using hn.2.2)
+  have hD := rootDefined_complex_of_mem_slitPlane E hs
+  have hq := L.root_sq _ hD
+  generalize I.root (-1 * b * a⁻¹) 2 = q at *
+  have hA : a ≠ 0 := by assumption
+  have hB : b ≠ 0 := by assumption
+  let W : ℂ → ℂ := fun x => a + b * x ^ 2
+  let U : ℂ → ℂ := fun x => 1 + b * x ^ 2 * a⁻¹
+  have fac : ∀ x, U x = a⁻¹ * W x := fun x => by dsimp [U, W]; field_simp [hA] <;> ring
+  have hd : HasDerivAt W (b * (2 * t)) t := by
+    simpa [W] using (((hasDerivAt_id' t).fun_pow 2).const_mul b).const_add a
+  have slope : HasNonzeroDerivativeNear t U := by
+    refine (((HasNonzeroDerivativeNear.sq t).const_mul (mul_ne_zero hB (inv_ne_zero hA))).const_add 1).congr ?_
+    intro x
+    dsimp [U] <;> ring
+  refine ⟨⟨.of_forall (fun _ => by first | exact hA | exact ⟨hA, trivial⟩ | tauto), slope⟩, fun cut => ?_⟩
+  have hU : I.rootDefined (U t) 2 := rootDefined_complex_of_mem_slitPlane E cut
+  have u0 : U t ≠ 0 := Complex.slitPlane_ne_zero cut
+  have w0 : W t ≠ 0 := fun h => u0 (by rw [fac, h, mul_zero])
+  have wR := (L.root_sq_eq_and_root_ne_zero ⟨hW, w0⟩).2.2.2
+  have fact : (1 + -1 * q * t) * (1 + q * t) = U t := by
+    dsimp [U]
+    linear_combination -t^2 * hq
+  have huv := O.root_mul_of_positive_weighted_sum (1 + -1 * q * t) (1 + q * t) 1 1 onePos onePos (by ring)
+  obtain ⟨hU1, hV1⟩ := huv.1.1 (fact.symm ▸ hU)
+  have eUV := huv.2 (fact.symm ▸ hU)
+  rw [fact] at eUV
+  have uv0 := fact.symm ▸ u0
+  have uR := (L.root_sq_eq_and_root_ne_zero ⟨hU1, left_ne_zero_of_mul uv0⟩).2.2.2
+  have vR := (L.root_sq_eq_and_root_ne_zero ⟨hV1, right_ne_zero_of_mul uv0⟩).2.2.2
+  refine ⟨?_, ?_, L.hasDerivAt_scaled_root_div_root_eq_zero (inv_ne_zero hA) hd hW w0 hU fac, ?_⟩
+  all_goals simp only [ne_eq, mul_eq_zero, inv_eq_zero, not_or, mul_inv, one_mul] at *
+  all_goals try casesm* _ ∧ _
+  all_goals try (solve | repeat' apply And.intro <;> first | assumption | trivial)
+  change I.root (U t) 2 * (I.root (W t) 2)⁻¹ * _ = _
+  rw [eUV]
+  generalize I.root (1 + -1 * q * t) 2 = R at uR ⊢
+  generalize I.root (1 + q * t) 2 = S at vR ⊢
+  generalize I.root (W t) 2 = T at wR ⊢
+  field_simp
 
 end
 

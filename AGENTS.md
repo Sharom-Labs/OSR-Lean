@@ -27,8 +27,16 @@ what changed.
 Build your unit once, which also builds what it imports:
 
 ```bash
-LEAN_NUM_THREADS=2 nice -n 10 lake build OSR.Rubi.Chapter01.Section01_01_01_02.ProofsRules030To051AndVersion4_16Rules002To004
+nice -n 10 just build -j 2 OSR/Rubi/Chapter01/Section01_01_01_02/ProofsRules030To051AndVersion4_16Rules002To004.lean
 ```
+
+This uses [Loial](https://github.com/Sharom-Labs/Loial), and installs it the first time
+(it needs Rust). After you change a proof, run the same command again: it checks only what
+the change can affect. Its background process ends after 10 idle minutes. Without Rust, set
+`OSR_BUILDER=lake` and `LEAN_NUM_THREADS=2`, and leave out `-j 2`: `just build` then uses Lake.
+
+In a checkout where Loial has built, set `LAKE_ARTIFACT_CACHE=false` when you call `lake`
+yourself. The `just` commands do that.
 
 Install the resident checker if it is not on `PATH`. It builds against Lean
 alone, with no Mathlib, in a minute or two:
@@ -132,13 +140,13 @@ Where helpers go instead:
 
 - Each Lean process that imports Mathlib holds about 3 GB, or about 1.3 GB
   after the narrowing. Run one Lean command at a time.
-- Prefix builds with `LEAN_NUM_THREADS=2 nice -n 10` (or `=1` when others
-  are working). `LEAN_NUM_THREADS` caps both the threads per process and how
+- Build with `nice -n 10 just build -j 2 FILE` (or `-j 1` when others are
+  working). For Lake, use `LEAN_NUM_THREADS=2 nice -n 10`: it caps both the threads per process and how
   many modules Lake builds at once. Lake has no jobs option.
 - The resident checker counts as one resident process. Stop it
   (`just check-file --stop`) when you are done.
 - Never run `just check` (a kernel replay of every module), a full
-  `lake build`, or `just export` unless the person asks.
+  `just build` or `lake build`, or `just export` unless the person asks.
 
 ## 6. The order of work for one rule
 
