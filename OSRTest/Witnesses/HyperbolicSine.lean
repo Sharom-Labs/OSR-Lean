@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter06.Section06_01_11.ProofsRules001To022OfBinomialPower
+public import OSR.Rubi.Chapter06.Section06_01_11.ProofsRule014XPowerTimesBinomialPowerTimesCoshReduction
+public import OSR.Rubi.Chapter06.Section06_01_11.ProofsRules012To013OfXPowerAndBinomialPower
 public import OSR.Rubi.Chapter06.Section06_01_12.ProofsRules029To050OfXPowerByReduction
 public import OSRTest.Witnesses.Applies
 import Mathlib.Data.String.Basic
