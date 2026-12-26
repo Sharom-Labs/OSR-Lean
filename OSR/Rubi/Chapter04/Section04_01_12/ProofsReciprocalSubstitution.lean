@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_01_12.StatedRules003To094
+public import OSR.Rubi.Chapter04.Section04_01_12.StatedRules055To094OfPowerTimesPowersOfSinOrCosOfBinomial
 public import OSR.Toolkit.SubstitutionDomain
 import OSR.Rubi.Chapter04.Section04_01_12.ProofsRule055XPowerTimesPowerOfSinOfBinomialReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_12.ProofsRule056XPowerTimesPowerOfCosOfBinomialReduction -- shake: keep (proof discovery)

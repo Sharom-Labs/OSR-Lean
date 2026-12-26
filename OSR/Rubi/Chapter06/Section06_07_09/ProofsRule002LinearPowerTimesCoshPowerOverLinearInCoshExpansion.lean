@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter06.Section06_07_09.StatedRules001To096
+public import OSR.Rubi.Chapter06.Section06_07_09.StatedRules001To014OfLinearPower
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
 import OSR.Toolkit.IntegerLiterals

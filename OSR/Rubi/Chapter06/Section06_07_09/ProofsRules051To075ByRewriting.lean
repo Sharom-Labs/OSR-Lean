@@ -1,7 +1,7 @@
 module
 
 public import OSR.FractionalPower.Functions
-public import OSR.Rubi.Chapter06.Section06_07_09.StatedRules001To096
+public import OSR.Rubi.Chapter06.Section06_07_09.StatedRules051To096WithHyperbolicFunctionsOfOtherArguments
 public import OSR.Toolkit.MiscellaneousHyperbolic
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style

@@ -1,10 +1,9 @@
 module
 
 public import OSR.FractionalPower.Toolkit
-public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules001To116
+public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules091To116WithPowersOfLinear
 import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.LiteralSubstitution
-import OSR.Toolkit.PowersOfSquares
 
 @[expose] public section
 noncomputable section
