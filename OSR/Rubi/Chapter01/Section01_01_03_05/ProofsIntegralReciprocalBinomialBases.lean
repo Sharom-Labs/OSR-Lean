@@ -1,0 +1,69 @@
+module
+
+public import OSR.Rubi.Chapter01.Section01_01_03_05.StatedLocallyConstantFactor
+public import OSR.Toolkit.IntegralCutPointInstances
+public import OSR.Toolkit.IntegralReciprocalBinomial
+import OSR.Toolkit.LocallyConstantSlope
+
+@[expose] public section
+
+/-! # Reciprocal binomial powers without branch cuts at integral order -/
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+
+/-- At integral `q`, the normalization factor is `1` even on the old cuts. -/
+def rubi01_01_03_05Rule019ThreeBinomialPowersRewritingIntegralBinomialOrder : CalculusRule :=
+  { rubi01_01_03_05Rule019ThreeBinomialPowersRewriting with
+    id := "integration.rubi01_01_03_05Rule019ThreeBinomialPowersRewritingIntegralBinomialOrder"
+    conditions := [.int (.var "q"), .int (.fn "k" (.args [(.var "q")])),
+      .eq (.var "mn") (.app2 .mul (.int (-1)) (.var "n"))]
+    offCutComplex := [] }
+
+noncomputable def rubi01_01_03_05Rule019ThreeBinomialPowersRewritingIntegralBinomialOrder.heads : List HeadSemantics := rubi01_01_03_05Rule019ThreeBinomialPowersRewriting.heads
+
+set_option maxHeartbeats 800000 in
+theorem rubi01_01_03_05Rule019ThreeBinomialPowersRewritingIntegralBinomialOrder_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_05Rule019ThreeBinomialPowersRewritingIntegralBinomialOrder.heads rubi01_01_03_05Rule019ThreeBinomialPowersRewritingIntegralBinomialOrder .complex := by
+  refine ⟨by simp [rubi01_01_03_05Rule019ThreeBinomialPowersRewritingIntegralBinomialOrder.heads, rubi01_01_03_05Rule019ThreeBinomialPowersRewriting.heads, AllHeadsHaveMeaning], fun E _ => ?_⟩
+  let L := InterpretationLaws.complexWithHeads E
+  refine L.reduction_holds_of_factor_derivative_zero (by decide) fun env hc t hN => ?_
+  slope_values [rubi01_01_03_05Rule019ThreeBinomialPowersRewritingIntegralBinomialOrder] at hc
+  have hmn := hc.2.2
+  have pointwise := hN.mono fun x hF => by
+    slope_values [rubi01_01_03_05Rule019ThreeBinomialPowersRewritingIntegralBinomialOrder] at hF
+    slope_values [rubi01_01_03_05Rule019ThreeBinomialPowersRewriting] at hF
+    have hq := hc.1
+    have hk := hc.2.1.1
+    have hK := hc.2.1.2
+    rw [hmn] at hF
+    obtain ⟨hn, hnq, hns, hus, hvs, hvq, he, hval⟩ :=
+      integral_reciprocal_binomial L hF.1.2.1 hF.1.2.2 hq hK
+    have hiq := (PowerEquals.self hnq).ne_zero L
+    have his := (PowerEquals.self hvs).ne_zero L
+    exact And.intro hk (And.intro hF (And.intro hn (And.intro hnq
+      (And.intro hns (And.intro hus (And.intro hvs (And.intro hvq
+        (And.intro hiq (And.intro his (And.intro he hval))))))))))
+  simp only [AllIntegrandsDefined, List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true]
+  slope_values [rubi01_01_03_05Rule019ThreeBinomialPowersRewritingIntegralBinomialOrder]
+  slope_values [rubi01_01_03_05Rule019ThreeBinomialPowersRewriting]
+  obtain ⟨hk, hF, hn, hnq, hns, hus, hvs, hvq, hiq, his, he, hval⟩ := pointwise.self_of_nhds
+  rw [hmn]
+  refine ⟨⟨⟨⟨hF.1.1, hn, hvq⟩, hF.2⟩, hnq, hiq⟩, ⟨⟨⟨⟨hk, hns⟩, hF.1.2.1, hk, hus⟩, ⟨hn, hk, hvs⟩, his⟩, ?_, ?_⟩⟩
+  · refine (hasDerivAt_const t (1 : ℂ)).congr_of_eventuallyEq ?_
+    filter_upwards [pointwise] with _ ⟨_, _, _, _, _, _, _, _, _, _, h, _⟩
+    exact h
+  · rw [he, one_mul]
+    rw [← hval]
+    ring
+
+theorem rubi01_01_03_05Rule019ThreeBinomialPowersRewritingIntegralBinomialOrder_instance :
+    IntegralCutPointInstance rubi01_01_03_05Rule019ThreeBinomialPowersRewritingIntegralBinomialOrder rubi01_01_03_05Rule019ThreeBinomialPowersRewriting.offCutComplex[1]! integralReciprocalBinomialSample 1 := by
+  apply integral_cut_point_instance_of_defined (by analytic_power_expression)
+  all_goals integral_cut_point_values [rubi01_01_03_05Rule019ThreeBinomialPowersRewritingIntegralBinomialOrder, rubi01_01_03_05Rule019ThreeBinomialPowersRewriting]
+  all_goals norm_num [integralReciprocalBinomialSample, intValue?_eq_some_iff]
+  all_goals exact ⟨1, by norm_num⟩
+
+end OSR.Rubi
