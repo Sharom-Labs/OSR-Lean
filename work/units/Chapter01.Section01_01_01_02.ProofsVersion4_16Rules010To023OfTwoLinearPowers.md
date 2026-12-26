@@ -3,7 +3,7 @@
 File: `OSR/Rubi/Chapter01/Section01_01_01_02/ProofsVersion4_16Rules010To023OfTwoLinearPowers.lean`. Claimed by: nobody (open).
 Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn).
 
-5 open rules, easiest first.
+4 open rules, easiest first.
 ### 1.1.1.2 #21 `rubi01_01_01_02Version4_16Rule021OneOverTwoSqrtsOfLinearClosedForm` (easy)
 
 - Open: ℂ; ℝ proved, ℂ unproved. Task: prove or refute.
@@ -16,21 +16,6 @@ Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/m
 pattern:    Int[Multiply[1, Power[Multiply[Sqrt[Add[a_, Multiply[b., x_]]], Sqrt[Add[c_, Multiply[d., x_]]]], -1]], x_symbol]
 conditions: {FreeQ[{a, b, c, d}, x], EqQ[Add[a, c], 0], EqQ[Add[b, Multiply[-1, d]], 0], GtQ[a, 0]}
 result:     Multiply[Acosh[Multiply[b, x, Power[a, -1]]], Power[b, -1]]
-```
-
-### 1.1.1.2 #22 `rubi01_01_01_02Version4_16Rule022OneOverTwoSqrtsOfLinearRewriting` (easy)
-
-- Open: ℂ; ℝ proved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi01_01_01_02Version4_16Rule022OneOverTwoSqrtsOfLinearRewriting_holds_complex_integer_exponents`, `rubi01_01_01_02Version4_16Rule022OneOverTwoSqrtsOfLinearRewriting_holds_complex` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
-- Exponents: no symbolic exponent: a v1 proof is complete.
-- Result has 1 residual integral(s).
-- Closest proved rule: 1.1.1.2 #30, `OSR.Rubi.rubi01_01_01_02Rule030OneOverTwoSqrtsOfLinearRewriting_holds_real` in `OSR.Rubi.Chapter01.Section01_01_01_02.ProofsRules030To051AndVersion4_16Rules002To004` (similarity 1.0).
-- Finding: The source conditions are transcribed.
-
-```
-pattern:    Int[Multiply[1, Power[Multiply[Sqrt[Add[a_, Multiply[b., x_]]], Sqrt[Add[c., Multiply[d., x_]]]], -1]], x_symbol]
-conditions: {FreeQ[{a, b, c, d}, x], EqQ[Add[b, d], 0], GtQ[Add[a, c], 0]}
-result:     Int[Multiply[1, Power[Sqrt[Add[Multiply[a, c], Multiply[-1, b, Add[a, Multiply[-1, c]], x], Multiply[-1, Power[b, 2], Power[x, 2]]]], -1]], x]
 ```
 
 ### 1.1.1.2 #23 `rubi01_01_01_02Version4_16Rule023OneOverTwoSqrtsOfLinearSubstitution` (easy)

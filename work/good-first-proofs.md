@@ -18,38 +18,6 @@ conditions: {FreeQ[{a, b, c, d}, x], EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]
 result:     Multiply[Acosh[Multiply[b, x, Power[a, -1]]], Power[Multiply[b, Sqrt[Multiply[d, Power[b, -1]]]], -1]]
 ```
 
-## [Chapter01.Section01_02_01_01.ProofsRule012AndUnreleasedRule015AndVersion4_16Rule004OfQuadraticPowerByRewriting](units/Chapter01.Section01_02_01_01.ProofsRule012AndUnreleasedRule015AndVersion4_16Rule004OfQuadraticPowerByRewriting.md)
-
-### 1.2.1.1 #8 `rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedForm` (easy)
-
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedForm_holds_real_integer_exponents`, `rubi01_02_01_01Version4_16Rule008OneOverQuadraticClosedForm_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
-- Exponents: no symbolic exponent: a proof for integer exponents, with the rule's heads is complete.
-- Closest proved rule: 1.1.2.2 #1, `OSR.Rubi.rubi01_01_02_02Rule001XOverQuadraticBinomialClosedFormAbsoluteValueForm_holds_real` in `OSR.Rubi.Chapter01.Section01_01_02_02.ProofsRule015XPowerOverQuadraticBinomialUnevaluated` (similarity 0.85).
-- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.
-
-```
-pattern:    Int[Multiply[1, Power[Add[Multiply[b., x_], Multiply[c., Power[x_, 2]]], -1]], x_symbol]
-conditions: {FreeQ[{b, c}, x]}
-result:     Add[Multiply[Log[x], Power[b, -1]], Multiply[-1, Log[RemoveContent[Add[b, Multiply[c, x]], x]], Power[b, -1]]]
-```
-
-## [Chapter04.Section04_07_04.ProofsRules026To050OfTwoSinPowersAndCosPowerByReduction](units/Chapter04.Section04_07_04.ProofsRules026To050OfTwoSinPowersAndCosPowerByReduction.md)
-
-### 4.7.4 #53 `rubi04_07_04Rule053CosPowerTimesSinClosedForm` (easy)
-
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi04_07_04Rule053CosPowerTimesSinClosedForm_holds_real_integer_exponents`, `rubi04_07_04Rule053CosPowerTimesSinClosedForm_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
-- Exponents: symbolic exponent (m): fully proved only under fractional_powers/1.
-- Closest proved rule: 4.7.4 #8, `OSR.Rubi.rubi04_07_04Rule008CosPowerTimesSinPowerClosedForm_holds_real` in `OSR.Rubi.Chapter04.Section04_07_04.ProofsRules001To025` (similarity 0.78).
-- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
-
-```
-pattern:    Int[Multiply[Power[Multiply[e., cos[Add[a., Multiply[b., x_]]]], m.], sin[Add[c., Multiply[d., x_]]]], x_symbol]
-conditions: {FreeQ[{a, b, c, d, e, m}, x], EqQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0], EqQ[Multiply[d, Power[b, -1]], Abs[Add[m, 2]]]}
-result:     Multiply[-1, Add[m, 2], Power[Multiply[e, Cos[Add[a, Multiply[b, x]]]], Add[m, 1]], Cos[Multiply[Add[m, 1], Add[a, Multiply[b, x]]]], Power[Multiply[d, e, Add[m, 1]], -1]]
-```
-
 ## [Chapter04.Section04_05_02_02.ProofsRules001To025OfCsc](units/Chapter04.Section04_05_02_02.ProofsRules001To025OfCsc.md)
 
 ### 4.5.2.2 #4 `rubi04_05_02_02Rule004CscTimesPowerOfLinearInCscTimesSqrtOfLinearInCscClosedForm` (easy)
@@ -245,40 +213,6 @@ conditions: {FreeQ[{a, b, c, d}, x], EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]
 result:     With[{Set[q, Rt[Multiply[-1, a, b], 4]]}, Add[Multiply[a, Power[Multiply[2, c, q], -1], Atan[Multiply[q, x, Add[a, Multiply[Power[q, 2], Power[x, 2]]], Power[Multiply[a, Sqrt[Add[a, Multiply[b, Power[x, 4]]]]], -1]]]], Multiply[a, Power[Multiply[2, c, q], -1], Atanh[Multiply[q, x, Add[a, Multiply[-1, Power[q, 2], Power[x, 2]]], Power[Multiply[a, Sqrt[Add[a, Multiply[b, Power[x, 4]]]]], -1]]]]]]
 ```
 
-## [Chapter04.Section04_01_10.ProofsRules001To027OfLinearPowerByReduction](units/Chapter04.Section04_01_10.ProofsRules001To027OfLinearPowerByReduction.md)
-
-### 4.1.10 #23 `rubi04_01_10Rule023LinearPowerTimesPowerOfLinearInSinRewriting` (easy)
-
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi04_01_10Rule023LinearPowerTimesPowerOfLinearInSinRewriting_holds_real_integer_exponents`, `rubi04_01_10Rule023LinearPowerTimesPowerOfLinearInSinRewriting_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
-- Exponents: symbolic exponent (m): fully proved only under fractional_powers/1.
-- Result has 1 residual integral(s).
-- Closest proved rule: 4.1.10 #32, `OSR.Rubi.rubi04_01_10Rule032LinearPowerOverLinearInSinRewriting_holds_complex` in `OSR.Rubi.Chapter04.Section04_01_10.ProofsExponentialForm` (similarity 0.81).
-- Finding: independence: n is not in the source FreeQ list but must be free of x for the rule to apply; the transcription declares it independent.
-
-```
-pattern:    Int[Multiply[Power[Add[c., Multiply[d., x_]], m.], Power[Add[a_, Multiply[b., sin[Add[e., Multiply[f., x_]]]]], n.]], x_symbol]
-conditions: {FreeQ[{a, b, c, d, e, f, m}, x], EqQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0], IntegerQ[n], Or[GtQ[n, 0], IGtQ[m, 0]]}
-result:     Star[Power[Multiply[2, a], n], Int[Multiply[Power[Add[c, Multiply[d, x]], m], Power[Sin[Add[Multiply[1, Power[2, -1], Add[e, Multiply[Pi, a, Power[Multiply[2, b], -1]]]], Multiply[f, x, Power[2, -1]]]], Multiply[2, n]]], x]]
-```
-
-## [Chapter04.Section04_05_01_02.ProofsRules052To076ByReduction](units/Chapter04.Section04_05_01_02.ProofsRules052To076ByReduction.md)
-
-### 4.5.1.2 #71 `rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewriting` (easy)
-
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewriting_holds_real_integer_exponents`, `rubi04_05_01_02Rule071SqrtOfLinearInCscOverSqrtCscRewriting_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
-- Exponents: no symbolic exponent: a v1 proof is complete.
-- Result has 1 residual integral(s).
-- Closest proved rule: 4.5.1.2 #63, `OSR.Rubi.rubi04_05_01_02Rule063SqrtCscOverLinearInCscRewriting_holds_real_integer_exponents` in `OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules012To069` (similarity 0.92).
-- Finding: The source conditions are transcribed.
-
-```
-pattern:    Int[Multiply[Sqrt[Add[a_, Multiply[b., csc[Add[e., Multiply[f., x_]]]]]], Power[Sqrt[Multiply[d., csc[Add[e., Multiply[f., x_]]]]], -1]], x_symbol]
-conditions: {FreeQ[{a, b, d, e, f}, x], NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]}
-result:     Star[Multiply[Sqrt[Add[a, Multiply[b, Csc[Add[e, Multiply[f, x]]]]]], Power[Multiply[Sqrt[Multiply[d, Csc[Add[e, Multiply[f, x]]]]], Sqrt[Add[b, Multiply[a, Sin[Add[e, Multiply[f, x]]]]]]], -1]], Int[Sqrt[Add[b, Multiply[a, Sin[Add[e, Multiply[f, x]]]]]], x]]
-```
-
 ## [Chapter01.Section01_01_03_08.ProofsRules005To030AndVersion4_16Rule008OfPolynomialAndXPower](units/Chapter01.Section01_01_03_08.ProofsRules005To030AndVersion4_16Rule008OfPolynomialAndXPower.md)
 
 ### 1.1.3.8 #11 `rubi01_01_03_08Rule011XSquaredTimesPolynomialOverQuarticBinomialToThreeHalvesClosedForm` (easy)
@@ -310,21 +244,4 @@ result:     With[{Set[e, Coeff[P4, x, 0]], Set[f, Coeff[P4, x, 1]], Set[h, Coeff
 pattern:    Int[Multiply[Add[d., Multiply[e., x_]], Tan[Add[a., Multiply[b., x_], Multiply[c., Power[x_, 2]]]]], x_symbol]
 conditions: {FreeQ[{a, b, c, d, e}, x], NeQ[Add[Multiply[2, c, d], Multiply[-1, b, e]], 0]}
 result:     Add[Multiply[-1, e, Log[Cos[Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]]]], Power[Multiply[2, c], -1]], Star[Multiply[Add[Multiply[2, c, d], Multiply[-1, b, e]], Power[Multiply[2, c], -1]], Int[Tan[Add[a, Multiply[b, x], Multiply[c, Power[x, 2]]]], x]]]
-```
-
-## [Chapter04.Section04_05_01_02.ProofsRules052To076ByReduction](units/Chapter04.Section04_05_01_02.ProofsRules052To076ByReduction.md)
-
-### 4.5.1.2 #73 `rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewriting` (easy)
-
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewriting_holds_real_integer_exponents`, `rubi04_05_01_02Rule073SqrtCscOverSqrtOfLinearInCscRewriting_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
-- Exponents: no symbolic exponent: a v1 proof is complete.
-- Result has 1 residual integral(s).
-- Closest proved rule: 4.5.1.2 #63, `OSR.Rubi.rubi04_05_01_02Rule063SqrtCscOverLinearInCscRewriting_holds_real_integer_exponents` in `OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules012To069` (similarity 0.93).
-- Finding: The source conditions are transcribed.
-
-```
-pattern:    Int[Multiply[Sqrt[Multiply[d., csc[Add[e., Multiply[f., x_]]]]], Power[Sqrt[Add[a_, Multiply[b., csc[Add[e., Multiply[f., x_]]]]]], -1]], x_symbol]
-conditions: {FreeQ[{a, b, d, e, f}, x], NeQ[Add[Power[a, 2], Multiply[-1, Power[b, 2]]], 0]}
-result:     Star[Multiply[Sqrt[Multiply[d, Csc[Add[e, Multiply[f, x]]]]], Sqrt[Add[b, Multiply[a, Sin[Add[e, Multiply[f, x]]]]]], Power[Sqrt[Add[a, Multiply[b, Csc[Add[e, Multiply[f, x]]]]]], -1]], Int[Multiply[1, Power[Sqrt[Add[b, Multiply[a, Sin[Add[e, Multiply[f, x]]]]]], -1]], x]]
 ```

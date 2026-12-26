@@ -11,7 +11,7 @@ Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/m
 - Exponents: symbolic exponent (m, n): fully proved only under fractional_powers/1.
 - Result has 1 residual integral(s).
 - Closest proved rule: 1.1.1.2 #18, `OSR.Rubi.rubi01_01_01_02Rule018TwoLinearPowersReduction_holds_real` in `OSR.Rubi.Chapter01.Section01_01_01_02.ProofsReductions` (similarity 1.0).
-- Finding: range: the statement has EqQ[Add[Multiply[b, c], Multiply[a, d]], 0], EqQ[Add[m, Multiply[-1, n]], 1], NeQ[d, 0], and NeQ[Add[n, 1], 0] in place of RUBI's tests (EqQ[Add[Multiply[b, c], Multiply[a, d]], 0]; EqQ[Add[m, Multiply[-1, n]], 1]; GtQ[m, 0]; Or[IntegerQ[m], And[GtQ[a,…
+- Finding: Complex counterexample: take a=c=-1+i, b=-1, d=1, m=3/2, n=1/2 and x=0. Both sides are defined and the coefficients obey the source conditions. The original integrand is -2i. The derivative of the explicit even-power term vanishes, and the remaining term contributes (+2i), bec…
 
 ```
 pattern:    Int[Multiply[Power[Add[a_, Multiply[b., x_]], m_], Power[Add[c_, Multiply[d., x_]], n_]], x_symbol]
