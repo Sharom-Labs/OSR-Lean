@@ -136,33 +136,6 @@ theorem rubi07_02_04Rule003XTimesQuadraticBinomialPowerTimesPowerOfLinearInArcco
 end
 
 section
-open OSR OSR.Calculus OSR.SymbolicDerivative OSR.Toolkit Filter Topology
-open Lean.Parser.Tactic
-local syntax "invSimp" simpArgs (location)? : tactic
-macro_rules
-| `(tactic| invSimp [$xs,*] $[$loc:location]?) => `(tactic| simp [$xs,*] $[$loc:location]?)
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymbolicDerivative OSR.Toolkit Filter Topology
-open Lean.Parser.Tactic
-local syntax "invSimp" simpArgs (location)? : tactic
-macro_rules
-| `(tactic| invSimp [$xs,*] $[$loc:location]?) => `(tactic| simp [$xs,*] $[$loc:location]?)
-
-end
-
-section
-open OSR OSR.Calculus OSR.SymbolicDerivative OSR.Toolkit Filter Topology
-open Lean.Parser.Tactic
-local syntax "invSimp" simpArgs (location)? : tactic
-macro_rules
-| `(tactic| invSimp [$xs,*] $[$loc:location]?) => `(tactic| simp [$xs,*] $[$loc:location]?)
-
-end
-
-section
 attribute [local simp] _root_.OSR.Toolkit.intValue_real_neg_half_eq_none _root_.OSR.Toolkit.intValue_real_half_eq_none _root_.OSR.Toolkit.intValue_real_neg_three _root_.OSR.Toolkit.intValue_real_neg_two _root_.OSR.Toolkit.intValue_real_neg_one _root_.OSR.Toolkit.intValue_real_three _root_.OSR.Toolkit.intValue_real_two _root_.OSR.Toolkit.intValue_real_one _root_.OSR.Toolkit.intValue_real_zero
 open OSR OSR.Calculus OSR.Toolkit Filter Topology
 open Lean.Parser.Tactic
