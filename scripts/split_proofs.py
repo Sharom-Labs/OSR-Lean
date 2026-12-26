@@ -15,10 +15,12 @@ A big file is slow to build, for one file can't use many cores, and an edit in i
 helpers that only they use.  A helper that several parts use goes into a new file of the folder `Lemmas` of the section.
 `--shared "Name|What it is about."` names that file; without it, `plan` lists the helpers, and `split` stops.  With
 `--shared "Name|What it is about.|helper,helper"`, given several times, they go into several files.  If a rule uses the
-theorem of another rule, its part imports the other one's.
+theorem of another rule, its part imports the other one's.  A rule with more than 850 lines has its proofs over the reals
+in a part of its own.
 
 **Where it cuts.**  The rules are taken in the order of their numbers, and cut into parts of at most about LINES lines
-(`--lines`, 500), or fewer where Lean needed long: Lake's logs in `.lake/build` say which steps took over half a second.
+(`--lines`, 500), rather between two kinds of integrands than within one, or fewer where Lean needed long: Lake's logs in `.lake/build` say which steps took over half a second.
+`--name OLD=NEW` gives a part a better name than the one that `plan` shows.
 Rules that have no proof yet, but whose row names the file, go to the part with their neighbors.
 
 **What a part repeats.**  The namespace, and each section that holds one of its declarations, with the `open`s,
@@ -64,6 +66,7 @@ from lean_source import DECL, IDENT, SCOPE, blank  # noqa: E402
 ROOT = HERE.parent
 LIBRARY = ROOT / ".lake" / "build" / "lib" / "lean"
 LAYOUT, CLAIMS, FILES = (ROOT / "data" / n for n in ("layout-v2.tsv", "claims.tsv", "names/files.tsv"))
+LONG = 850         # lines of a part whose proofs over the reals go into a file of their own
 SECONDS = 60       # of steps over half a second in Lake's logs, for one part
 RULE = re.compile(r"rubi\d+[A-Z]?(?:_\d+[A-Z]?)*(Unreleased|Version4_16)?Rule(\d{3})")
 KINDS = ("", "Unreleased", "Version4_16")
@@ -178,12 +181,16 @@ def uses(file: File) -> dict[int, set[int]]:
         for k in range(len(parts)):
             ends[".".join(parts[k:])].add(i)
 
+    # `rule.heads` declares something about `rule`: it takes the name of the rule to use it
+    all_names = {file.items[i].name for i in file.declarations}
+    fields = {i for i in file.declarations if file.items[i].name.rpartition(".")[0] in all_names}
+
     def named(code: str) -> set[int]:
         found = set()
         for m in IDENT.finditer(code):
             word = m.group().removeprefix("_root_.").split(".")
             if len(word) > 1 and not re.match("[A-Z][a-z]", word[0]):   # `H.name`, with a variable `H`
-                found |= {i for k in range(1, len(word)) for i in ends.get(word[k], ())}
+                found |= {i for k in range(1, len(word)) for i in ends.get(word[k], ()) if i not in fields}
             for k in range(len(word), 0, -1):
                 if (places := ends.get(".".join(word[:k]))):
                     found |= places
@@ -290,8 +297,8 @@ def groups(file: File, use: dict[int, set[int]], rows: set[tuple[int, int]]) -> 
     return of, shared
 
 
-def cut(keys: list, weight: dict, links: dict[int, set]) -> list[list]:
-    """The rules in parts: near weight 1, and few cuts between rules that share something."""
+def cut(keys: list, weight: dict, links: dict[int, set], family: dict) -> list[list]:
+    """The rules in parts: near weight 1, few cuts between rules that share something, and few families in one part."""
     n, best = len(keys), {0: (0.0, 0)}
     place = {k: i for i, k in enumerate(keys)}
     spans = [(min(place[k] for k in ks), max(place[k] for k in ks)) for ks in links.values()]
@@ -303,7 +310,8 @@ def cut(keys: list, weight: dict, links: dict[int, set]) -> list[list]:
             if w > 1.1 and heavy > 1:
                 continue
             across = sum(lo < a <= hi for lo, hi in spans)
-            options.append((best[a][0] + (w ** 2 if w <= 1 else 1 + 4 * (w - 1)) + 0.8 + 0.3 * across, a))
+            mixed = sum(family[x] != family[y] for x, y in zip(keys[a:b], keys[a + 1:b]))
+            options.append((best[a][0] + (w ** 2 if w <= 1 else 1 + 4 * (w - 1)) + 0.8 + 0.3 * across + 0.25 * min(mixed, 3), a))
         best[b] = min(options)
     out, b = [], n
     while b:
@@ -328,16 +336,58 @@ def ranges(keys: list) -> str:
     return "And".join(out)
 
 
+def kinds_of(title: str) -> list[str]:
+    """The kinds of the factors in the name of a rule, without their exponents: `TwoLinearPowersOverSqrtQuadratic...` has
+    `Linear` and `Quadratic`."""
+    title = m[1] if (m := TITLE.fullmatch(title)) else title
+    out = []
+    for f in re.split(r"Times(?=[A-Z])|Over(?=[A-Z])|(?<=[a-z])And(?=[A-Z])", title.replace("ProductOf", "")):
+        before = None
+        while f != before:
+            before = f
+            f = re.sub(r"^(?:Two|Three|Four|Five|One(?=$)|Sqrts?(?:Of)?|(?:Cube|Fourth|Sixth|Eighth)Roots?Of|"
+                       r"(?:Fractional|ThreeHalves|FiveHalves|HalfInteger)?Powers?Of|SquareOf|CubeOf|Unary)(?=[A-Z]|$)", "", f)
+            f = re.sub(r"(?:Powers?|Squared|Cubed|To[A-Z][a-z]+(?:Halves|Thirds|Fourths|Fifths|Sixths|Half|Third|Fourth))$", "", f)
+        f = re.sub(r"^(X|Linear|Binomial|Trinomial|Quadratic|QuadraticBinomial|Polynomial)s$", r"\1", f)
+        if f and f not in out:
+            out.append(f)
+    return out
+
+
+FUNCTION = re.compile(r"(?:Arc)?(?:Sin|Cos|Tan|Cot|Sec|Csc)h?(?![a-z])")
+
+
+def loosely(titles: list[str]) -> str:
+    """What the rules have in common if exponents, and pairs such as sine and cosine, don't count."""
+    kinds = [kinds_of(x) for x in titles]
+    for simpler in (lambda k: k, lambda k: FUNCTION.sub("@", k), lambda k: FUNCTION.sub("@", k.replace("Binomial", "") if k.startswith("Quadratic") else k)):
+        same = [k for k in dict.fromkeys(map(simpler, kinds[0])) if all(k in map(simpler, ks) for ks in kinds)]
+        if not same:
+            continue
+        found = []
+        for k in same:
+            if "@" in k:
+                functions = list(dict.fromkeys(x for ks in kinds for y in ks if simpler(y) == k for x in FUNCTION.findall(y)))
+                if len(functions) > 3:
+                    return ""
+                k = k.replace("@", "Or".join(functions), 1).replace("@", "Or".join(functions))
+            found.append(k)
+        return "WithPowersOf" + "And".join(found) if any("Power" in x or "Sqrt" in x or "Root" in x for x in titles) else "With" + "And".join(found)
+    return ""
+
+
 def described(names: list[str]) -> str:
     """What the rules have in common, as the names of the files say it: `OfLinearPowerByReduction`."""
-    titles = {RULE.sub("", n, count=1) for n in names}
+    titles = {re.sub(r"(?:Nondegenerate|ListCopy)+$", "", RULE.sub("", n, count=1)) for n in names}
     found = [m for t in titles if (m := TITLE.fullmatch(t))]
     if not found or len(found) < len(titles):
-        return ""
+        return loosely(sorted(titles))
     factors = [[f for f in re.split(r"Times(?=[A-Z])|Over(?=[A-Z])", m[1]) if f != "One"] for m in found]
     same = [] if any("ProductOf" in m[1] for m in found) else \
         [f for f in dict.fromkeys(factors[0]) if all(f in x for x in factors)]
     actions = {m[2] for m in found}
+    if not same:
+        return loosely(sorted(titles)) + (ACTIONS[actions.pop()] if len(actions) == 1 else "")
     return ("Of" + "And".join(same) if same else "") + (ACTIONS[actions.pop()] if len(actions) == 1 else "")
 
 
@@ -359,7 +409,7 @@ def rows_of(module: str, text: str) -> list[list[str]]:
     return [c for line in text.splitlines() if not line.startswith("#") and len(c := line.split("\t")) > 5 and c[3] == module]
 
 
-def split_plan(path: Path, lines: int, shared_files: list[str]) -> tuple[File, list[Part], dict, list[str]]:
+def split_plan(path: Path, lines: int, shared_files: list[str], renamed: dict[str, str] = {}) -> tuple[File, list[Part], dict, list[str]]:
     module = ".".join(path.relative_to(ROOT).with_suffix("").parts)
     text = path.read_text(encoding="utf-8")
     file, notes = read(text), []
@@ -374,7 +424,8 @@ def split_plan(path: Path, lines: int, shared_files: list[str]) -> tuple[File, l
     of, shared = groups(file, use, {key(c[0]) for c in mine})
     size = {k: sum(file.items[i].text.count("\n") + 2 for i in v) for k, v in of.items()}
     weight = {k: max(size[k] / (0.9 * lines), sum(took[i] for i in v) / SECONDS) for k, v in of.items()}
-    chunks = cut(sorted(of), weight, shared)
+    family = {k: tuple(sorted({FUNCTION.sub("@", x) for n in names_of[k] for x in kinds_of(RULE.sub("", n, count=1))})) for k in of}
+    chunks = cut(sorted(of), weight, shared, family)
     # parts whose rules use each other in both directions become one
     while True:
         at = {k: n for n, ks in enumerate(chunks) for k in ks}
@@ -386,17 +437,22 @@ def split_plan(path: Path, lines: int, shared_files: list[str]) -> tuple[File, l
             break
         a, b = sorted(circle)
         chunks[a] = sorted(chunks[a] + chunks.pop(b))
+    # a file named after a concept gives its name to its parts, unless the names of the rules say the same
+    concept = path.stem.removeprefix("Proofs") if not re.search(r"Rules?\d", path.stem) else ""
+    if concept in ("Corrected", "OffCutSubstitution") and all(re.search("Corrected|AwayFromBranchCuts", n) for v in names_of.values() for n in v):
+        concept = ""
     parts, taken = [], {p.stem for p in path.parent.glob("*.lean")} - {path.stem}
     for ks in chunks:
         rules = base_names(set().union(*(names_of[k] for k in ks)))
         what = described(rules)
         if len(ks) == 1 and len(rules) == 1:
-            what = RULE.sub("", rules[0], count=1)
-        name = f"Proofs{ranges(ks)}{what}"
+            what = re.sub(r"(?:Nondegenerate|ListCopy)+$", "", RULE.sub("", rules[0], count=1))
+        name = f"Proofs{concept}{ranges(ks)}{what}"
+        name = renamed.get(name, name)
         if name in taken or name == path.stem:
             factors = [f for f, n in Counter(x for r in rules for x in set(re.split(r"Times(?=[A-Z])|Over(?=[A-Z])|" + "|".join(
                 f"{a}(?![a-z]).*" for a in ACTIONS), RULE.sub("", r, count=1))) if x).most_common(1)]
-            name = f"Proofs{ranges(ks)}With{factors[0]}"
+            name = f"Proofs{concept}{ranges(ks)}With{factors[0]}"
         if name in taken:
             raise Stop(f"there is a file {name} already")
         taken.add(name)
@@ -417,6 +473,8 @@ def split_plan(path: Path, lines: int, shared_files: list[str]) -> tuple[File, l
     left |= {j for h in list(left) for j in reach(use, h) if key(file.items[j].name) is None}
     for p in parts:
         p.places -= left
+    if left and all(file.items[h].name.rpartition(".")[2].startswith("provenanceFrom") for h in left):
+        shared_files = [*shared_files, "Provenance|Where the rules of this section come from."]
     for spec in shared_files:
         name, about, *which = spec.split("|")
         chosen = left if not which else {h for h in left if any(file.items[h].name.endswith("." + w) for w in which[0].split(","))}
@@ -426,6 +484,15 @@ def split_plan(path: Path, lines: int, shared_files: list[str]) -> tuple[File, l
             raise Stop(f"Lemmas/{name}.lean exists")
         parts.insert(0, Part(f"Lemmas.{name}", chosen, about=about))
         left = left - chosen
+    for p in [p for p in parts if sum(file.items[i].text.count("\n") + 2 for i in p.places) > LONG]:
+        of_reals = lambda i: re.search(r"_holds_real(?:_|$)", file.items[i].name)  # noqa: E731
+        first = {i for i in p.places if of_reals(i) and file.items[i].text.count("\n") > 50}
+        first |= {j for i in list(first) for j in reach(use, i) if j in p.places}
+        if first and first < p.places and not any(j in p.places - first for i in first for j in use[i]):
+            parts.insert(parts.index(p), Part(f"{p.name}OverReals", first))
+            p.places -= first
+        else:
+            notes.append(f"{p.name} is long, and its proofs over the reals don't stand apart")
     where = {i: n for n, p in enumerate(parts) for i in p.places}
     folder = module.rpartition(".")[0]
     for n, p in enumerate(parts):
@@ -868,6 +935,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("files", nargs="*", help="proofs files; for `check`, the commit to compare with")
     ap.add_argument("--lines", type=int, default=500, help="the most lines of a part, unless one rule has more")
     ap.add_argument("--shared", action="append", default=[], metavar='"NAME|TEXT[|HELPERS]"', help="a file for shared helpers")
+    ap.add_argument("--name", action="append", default=[], metavar="OLD=NEW", help="another name for a part")
     ap.add_argument("--jobs", type=int, default=3, help="cores for Loial")
     ap.add_argument("--compiled", type=Path, metavar="DIR", help="compiled files from before, for `check`")
     a = ap.parse_args(argv)
@@ -885,7 +953,7 @@ def main(argv: list[str]) -> int:
             ap.error("--shared is for one file")
         for name in a.files:
             path = (ROOT / name).resolve()
-            file, parts, facts, notes = split_plan(path, a.lines, a.shared)
+            file, parts, facts, notes = split_plan(path, a.lines, a.shared, dict(x.split("=") for x in a.name))
             show(path, file, parts, facts, notes)
             if a.command == "split" and len(parts) > 1:
                 if facts["left"]:
