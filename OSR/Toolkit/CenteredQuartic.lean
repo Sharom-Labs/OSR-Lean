@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
-public import Mathlib.Analysis.SpecialFunctions.Complex.Log
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 import OSR.Toolkit.MathlibImports
 
@@ -95,6 +94,35 @@ theorem hasDerivAt_centered_quartic_log_real {e j l k q y : ℝ}
   rw [div_sub_div _ _ hv hu, mul_comm (U - q * y) (U + q * y), div_mul_cancel₀ _ hn]
   dsimp only [U]
   unfold centeredQuarticU
+  ring
+
+def centeredQuarticRatio (e j k q y : ℂ) : ℂ :=
+  (centeredQuarticU e j k y - q * y) / (centeredQuarticU e j k y + q * y)
+
+theorem hasDerivAt_centered_quartic_ratio {e j l k q y : ℂ}
+    (he : e ≠ 0) (hq : q ^ 2 = centeredQuarticDiscr e j l k) (hP : centeredQuartic e j l k y ≠ 0) :
+    HasDerivAt (centeredQuarticRatio e j k q)
+      (q * ((y ^ 2 + k) / centeredQuartic e j l k y) * centeredQuarticRatio e j k q y) y := by
+  have hf := centered_quartic_factor (y := y) hq
+  have hn := hf ▸ mul_ne_zero (mul_ne_zero (by norm_num) he) hP
+  have hu := left_ne_zero_of_mul hn
+  have hv := right_ne_zero_of_mul hn
+  have du := hasDerivAt_centeredQuarticU e j k y
+  have dv := (hasDerivAt_id' y).const_mul q
+  refine ((du.sub dv).div (du.add dv) hu).congr_deriv ?_
+  simp only [Pi.add_apply, Pi.sub_apply, mul_one, centeredQuarticRatio]
+  rw [show centeredQuartic e j l k y =
+    (centeredQuarticU e j k y + q * y) * (centeredQuarticU e j k y - q * y) / (4 * e) by
+    rw [hf, mul_div_cancel_left₀ _ (mul_ne_zero (by norm_num) he)]]
+  set U := centeredQuarticU e j k y
+  set A := U + q * y
+  set B := U - q * y
+  have hA : A = U + q * y := rfl
+  have hB : B = U - q * y := rfl
+  clear_value A B
+  field_simp [hu, hv, he]
+  rw [hA, hB]
+  dsimp [U, centeredQuarticU]
   ring
 
 /-- A sign choice allows either principal-log chart. -/
