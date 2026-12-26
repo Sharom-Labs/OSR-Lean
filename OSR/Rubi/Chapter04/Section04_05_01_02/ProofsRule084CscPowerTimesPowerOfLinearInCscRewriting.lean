@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules001To085
+public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules067To085WithPowersOfCsc
 public import OSR.Toolkit.BasePowers
 public import OSR.Toolkit.PowerSubstitution
 import Mathlib.Data.String.Basic

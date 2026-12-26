@@ -1,13 +1,17 @@
 module
 
 public import OSR.FractionalPower.HalfPowers
-public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules001To085
+public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules067To085WithPowersOfCsc
 public import OSR.Toolkit.CosecantReduction
 public import OSR.Toolkit.Secant
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.RealCounterexample
+import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules001To016WithPowersOfCscAndLinearInCsc
+import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules017To030WithPowersOfLinearInCscAndCsc
+import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules031To050WithPowersOfCscAndLinearInCsc
+import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules051To066WithPowersOfCscAndLinearInCsc
 import OSR.Toolkit.ConstantAngle
 import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals

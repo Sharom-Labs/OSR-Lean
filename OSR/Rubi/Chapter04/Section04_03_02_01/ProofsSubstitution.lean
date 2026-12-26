@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules001To058
+public import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules001To021WithProductsOfPowerAndLinearInTan
 public import OSR.Rubi.Chapter04.Section04_03_02_01.StatedSubstitution
 public import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.LocallyConstantSubstitution

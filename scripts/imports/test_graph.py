@@ -5,6 +5,7 @@ from __future__ import annotations
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from imports.graph import (ANY, PRIVATE, PUBLIC, PUBLIC_META, UMBRELLA, Graph, Import, Uses, lost, opened, parse,  # noqa: E402
@@ -91,6 +92,18 @@ class Choice(unittest.TestCase):
         self.assertEqual(self.pick(u, providers={"OSR.N": {"OSR.Low"}}), [PUB("OSR.Low")])
         self.assertEqual(self.pick(u), [PUB("OSR.Low")])
 
+    def test_the_chosen_module_is_reported(self):
+        u, chosen = uses(("OSR.Low", PUBLIC), namespaces=(("OSR.N",),)), set()
+        wanted(self.g, "OSR.New", u, [], {"OSR.N": {"OSR.Low"}}, chosen)
+        self.assertEqual(chosen, set())   # it is there anyway: nothing to choose
+        wanted(self.g, "OSR.New", u, [], {"OSR.N": {"OSR.Top", "OSR.Other"}}, chosen)
+        self.assertEqual(chosen, {"OSR.Other"})
+
+    def test_an_open_namespace_makes_no_cycle(self):
+        u = uses(namespaces=(("OSR.N",),))
+        self.assertEqual(wanted(self.g, "OSR.Low", u, [], {"OSR.N": {"OSR.Mid", "OSR.Other"}}), [PLAIN("OSR.Other")])
+        self.assertEqual(wanted(self.g, "OSR.Low", u, [], {"OSR.N": {"OSR.Mid"}}), [])
+
     def test_shared_files_do_not_open_rules(self):
         stated = "OSR.Rubi.Chapter01.Section01_01_01_01.StatedRule033"
         g = Graph([(stated, []), ("OSR.Low", []), ("OSR.Big", [PUB("OSR.Low")])])
@@ -151,6 +164,57 @@ class Opens(unittest.TestCase):
 
     def test_relative(self):
         self.assertIn("OSR.T.K", next(n for n in opened("namespace OSR.T\nopen K\n")))
+
+
+class AloneOrTogether(unittest.TestCase):
+    """fix_imports gives a file the same header, whether it is looked at alone or with others."""
+    # User opens OSR.N and uses nothing else of it.  Big declares names there, and so does Small, which User's
+    # imports don't reach; Above does too, but it imports User.
+    LIBRARY = {"OSR.Low": ([], []), "OSR.Big": ([PUB("OSR.Low")], ["OSR.N"]), "OSR.Small": ([], ["OSR.N"]),
+               "OSR.User": ([PLAIN("OSR.Big")], []), "OSR.Other": ([PLAIN("OSR.Small")], []),
+               "OSR.Above": ([PLAIN("OSR.User")], ["OSR.N"]), UMBRELLA: ([], [])}
+    TEXTS = {m: render(parse("theorem t : True := trivial\n"), i) for m, (i, _) in LIBRARY.items()}
+    TEXTS["OSR.User"] += "open OSR.N\n"
+
+    def setUp(self):
+        import fix_imports as f
+        self.f, self.asked = f, []
+        built = f.Compiled(Path(__file__), Path(__file__))   # any file that exists
+        path = lambda m: mock.Mock(read_text=lambda encoding: self.TEXTS[m])  # noqa: E731
+        ours = [m for m in self.LIBRARY if m != UMBRELLA]
+        for name, value in {"ask": self.ask, "built": lambda m: built, "Remembered": mock.Mock(return_value=mock.Mock(get=lambda *_: None)),
+                            "sources": lambda: {m: path(m) for m in ours},
+                            "dependents": lambda m: {"OSR.Above"} if m == "OSR.User" else set()}.items():
+            patch = mock.patch.object(f, name, value)
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    def ask(self, request: dict) -> list[dict]:
+        self.asked.append(request)
+        examined, seen = [m for m, _ in request["modules"]], []
+
+        def visit(m):
+            if m not in seen:
+                for i in self.LIBRARY[m][0]:
+                    visit(i.module)
+                seen.append(m)
+        for m in [*request["load"], *examined]:
+            visit(m)
+        return [*({"module": m, "imports": [(i.module, i.public, i.meta, i.all) for i in self.LIBRARY[m][0]]} for m in seen),
+                *({"namespacesOf": m, "found": self.LIBRARY[m][1]} for m in seen),
+                *({"needsOf": m, "needs": [], "doubtful": [], "mentions": [], "indirect": [], "declares": 1} for m in examined)]
+
+    def header(self, *files: str) -> list[Import]:
+        facts = self.f.survey({m: self.f.built(m) for m in files}, {m: self.TEXTS[m] for m in files})
+        return self.f.plan("OSR.User", list(parse(self.TEXTS["OSR.User"]).imports), facts).imports
+
+    def test_same_header(self):
+        self.assertEqual(self.header("OSR.User", "OSR.Other"), [PLAIN("OSR.Small")])
+        self.assertEqual(self.header("OSR.User"), [PLAIN("OSR.Small")])
+
+    def test_the_whole_library_only_if_there_is_a_choice(self):
+        self.f.survey({"OSR.Other": self.f.built("OSR.Other")}, {"OSR.Other": self.TEXTS["OSR.Other"]})
+        self.assertEqual(len(self.asked), 1)
 
 
 if __name__ == "__main__":

@@ -2,7 +2,9 @@ module
 
 public import OSR.Interp
 import OSR.Core.FractionalEntry
-import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules001To058
+import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules001To021WithProductsOfPowerAndLinearInTan
+import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules022To042WithTwoPowersOfLinearInTan
+import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules043To058WithExpansionsInTanOrCot
 import OSR.Toolkit.Tangent
 
 @[expose] public section
