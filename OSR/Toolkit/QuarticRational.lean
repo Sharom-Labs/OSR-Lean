@@ -190,4 +190,78 @@ theorem hasDerivAt_quartic_rational {s v t : ℝ} (hs : s ≠ 0) (hβ : 0 < v + 
   field_simp [hB, hD, hP]
   linear_combination 4 * quartic_rational_numerator_cancel s v t
 
+/-- A single expression for the two arctangent charts. The arctangents
+from the inactive chart cancel the correction term. -/
+theorem quarticRationalPair_eq_four_arctans (s v B x : ℝ) :
+    let r := s - v
+    let A := Real.sqrt ((Real.sqrt (r ^ 2) + r) / 2)
+    let C := Real.sqrt ((Real.sqrt (r ^ 2) - r) / 2)
+    quarticRationalPair s v B x =
+      Real.arctan ((A + 2 * x) / B) - Real.arctan ((A - 2 * x) / B) +
+      (Real.arctan (2 * x / (B + C)) + Real.arctan (2 * x / (B - C))) -
+      2 * Real.arctan (2 * x / B) := by
+  dsimp only
+  rw [Real.sqrt_sq_eq_abs]
+  by_cases h : 0 ≤ s - v
+  · rw [abs_of_nonneg h, show (s - v + (s - v)) / 2 = s - v by ring,
+      sub_self, zero_div, Real.sqrt_zero]
+    simp only [quarticRationalPair, ite_eq_left h, add_zero, sub_zero]
+    ring
+  · rw [abs_of_neg (lt_of_not_ge h), neg_add_cancel, zero_div, Real.sqrt_zero,
+      show (-(s - v) - (s - v)) / 2 = v - s by ring]
+    simp only [quarticRationalPair, ite_eq_right h, zero_add, zero_sub, neg_div, Real.arctan_neg]
+    ring
+
+/-- The two split radical arguments are always nonnegative, and the two
+scales on the negative-shift chart cannot vanish. -/
+theorem quartic_rational_split_radicals {s v : ℝ} (hs : s ≠ 0) (hβ : 0 < v + 3 * s) :
+    let r := s - v
+    let m := Real.sqrt (r ^ 2)
+    let B := Real.sqrt (v + 3 * s)
+    let C := Real.sqrt ((m - r) / 2)
+    0 ≤ (m + r) / 2 ∧ 0 ≤ (m - r) / 2 ∧ B + C ≠ 0 ∧ B - C ≠ 0 := by
+  dsimp only
+  rw [Real.sqrt_sq_eq_abs]
+  refine ⟨by linarith [neg_abs_le (s - v)], by linarith [le_abs_self (s - v)], ?_, ?_⟩
+  · exact (add_pos_of_pos_of_nonneg (Real.sqrt_pos.2 hβ) (Real.sqrt_nonneg _)).ne'
+  · by_cases h : 0 ≤ s - v
+    · rw [abs_of_nonneg h, sub_self, zero_div, Real.sqrt_zero, sub_zero]
+      exact (Real.sqrt_pos.2 hβ).ne'
+    · rw [abs_of_neg (lt_of_not_ge h), show (-(s - v) - (s - v)) / 2 = v - s by ring]
+      intro he
+      have he' := congrArg (· ^ (2 : ℕ)) (sub_eq_zero.mp he)
+      rw [Real.sq_sqrt hβ.le, Real.sq_sqrt (show 0 ≤ v - s by linarith [lt_of_not_ge h])] at he'
+      exact hs (by linarith)
+
+/-- The normalized form of the binomial rule's two coefficient conditions. -/
+theorem quartic_rational_binomial_coefficients {A u v w : ℝ}
+    (hA : A ≠ 0) (hu : u ≠ 0) (hH : 3 * u - A * v ≠ 0)
+    (h₁ : (3 * u - A * v) ^ 2 = 12 * A ^ 3)
+    (h₂ : u * (3 * u - A * v) * w - A ^ 2 * v * (3 * u - A * v) - 12 * A ^ 4 + 12 * A * u ^ 2 = 0) :
+    let s := (3 * u - A * v) / (3 * A)
+    s ≠ 0 ∧ A = 3 * s ^ 2 / 4 ∧ u = s ^ 2 * (v + 3 * s) / 4 ∧
+      w = -s * (v + 3 * s / 4) := by
+  let s := (3 * u - A * v) / (3 * A)
+  have hs : s ≠ 0 := div_ne_zero hH (mul_ne_zero (by norm_num) hA)
+  have hS : 3 * u - A * v = 3 * A * s := by
+    dsimp only [s]
+    field_simp
+  have hAs : A = 3 * s ^ 2 / 4 := by
+    dsimp only [s]
+    field_simp
+    linear_combination -h₁
+  have hus : u = s ^ 2 * (v + 3 * s) / 4 := by
+    calc
+      u = A * (v + 3 * s) / 3 := by linear_combination hS / 3
+      _ = _ := by rw [hAs]; ring
+  refine ⟨hs, hAs, hus, ?_⟩
+  change w = -s * (v + 3 * s / 4)
+  clear_value s
+  apply (mul_left_cancel₀ (mul_ne_zero hu hH))
+  have hf : - A ^ 2 * v * (3 * u - A * v) - 12 * A ^ 4 + 12 * A * u ^ 2 =
+      u * (3 * u - A * v) * (s * (v + 3 * s / 4)) := by
+    rw [hAs, hus]
+    ring
+  linear_combination h₂ - hf
+
 end OSR.Toolkit
