@@ -6267,6 +6267,12 @@
 =6266	range: the statement has no condition in place of RUBI's tests (EqQ[d, Power[b, 2]]) and of the nonzero parameters of its pattern. Erfc(z) = 1 − Erf(z) regardless of the exponential factor. In particular d = 2, b = 1, c = 0 works at x = 1/2, without d = b². In #41 the source already excludes x = 0.
 =6267	Only the slope must be nonzero: the Jacobian is u1 and the factors are carried unchanged. At u0 = 0, u1 = 1, all other parameters and x equal to 1, the substitution is the identity and the original formula has a value.
 =6268	range: the statement has NeQ[u1, 0] in place of RUBI's tests (LinearQ[u, x]; NeQ[u, x]) and of the nonzero parameters of its pattern. Only the slope must be nonzero: the Jacobian is u1 and the factors are carried unchanged. At u0 = 0, u1 = 1, all other parameters and x equal to 1, the substitution is the identity and the original formula has a value.
+=6269	Use the bounded real arcsine coordinate and retain the original weight, including any arbitrary function. With a=c=d=m=n=p=1, the input is positive with positive derivative at x=1. The same parameters at x=1 (with u(x)=1 for a function weight) give a positive real input, while the printed result uses the nonreal bases 1±i.
+=6270	Use the bounded real arcsine coordinate and retain the original weight, including any arbitrary function. With a=c=d=n=p=1, u(x)=x−1 gives a simple zero at x=1. The same parameters at x=1 (with u(x)=1 for a function weight) give a positive real input, while the printed result uses the nonreal bases 1±i.
+=6271	Use the bounded real arcsine coordinate and retain the original weight, including any arbitrary function. With a=0 and b=c=d=e=m=n=1 (where present), the input is positive with positive derivative at x=1. The same parameters at x=1 (with u(x)=1 for a function weight) give a positive real input, while the printed result uses the nonreal bases 1±i.
+=6272	Substitute the reciprocal inverse tangent itself, so y=atan(1/(ax)) and x=cot(y)/a. The input already excludes ax=0. The Jacobian has the negative sign of the reciprocal-angle derivative, and all weights remain intact. At x=1 with a=c=d=n=p=1 and m=2 (where present), the input is positive with nonzero derivative, while the printed substitution uses nonreal factors involving 1±i.
+=6273	Use the bounded real arcsine coordinate of the reciprocal argument and retain the original weight. With a=n=c=d=p=1 (where present), u(x)=x−1 gives a simple zero at x=1. At x=1 with these parameters (and u(x)=1 for a function weight), the real input is positive, but the printed factors use complex bases involving 1±i.
+=6274	On both real components use positive powers of 1±1/(c(a+bx)), without splitting the original weight. Take a=b=c=1, n=2 and m=1 (and d=0, e=1 for the affine weight). For x>0 the input is x·(x+2)/x=x+2, while at x=1 the printed expression uses complex factors involving i and the exponent i n/2 is not real.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -21026,3 +21032,35 @@ integration.rubi01_02_01_09Rule023TwoPowersOfQuadraticInLinearTimesQuadraticBino
 integration.rubi01_02_01_09Rule024PowerOfQuadraticBinomialInLinearTimesPowerOfQuadraticInLinearTimesQuadraticInLinearSubstitutionNonzeroSlope	=6267	=6268
 integration.rubi01_02_01_09Rule025PowerOfQuadraticBinomialInLinearTimesPowerOfQuadraticInLinearTimesLinearSubstitutionNonzeroSlope	=6267	=6268
 integration.rubi01_02_01_09Rule026PowerOfQuadraticBinomialInLinearTimesPowerOfQuadraticInLinearTimesQuadraticBinomialInLinearSubstitutionNonzeroSlope	=6267	=6268
+integration.rubi05_03_06Rule024XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewritingRealArcsineCoordinate	=6269
+integration.rubi05_03_06Rule025XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewritingRealArcsineCoordinate	=6269
+integration.rubi05_03_06Rule026XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewritingRealArcsineCoordinate	=6269
+integration.rubi05_03_06Rule027XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewritingRealArcsineCoordinate	=6269
+integration.rubi05_03_06Rule029FunctionTimesQuadraticBinomialPowerTimesExpOfArctanRewritingRealArcsineCoordinate	=6270
+integration.rubi05_03_06Rule030FunctionTimesQuadraticBinomialPowerTimesExpOfArctanRewritingRealArcsineCoordinate	=6270
+integration.rubi05_03_06Rule033FunctionTimesBinomialPowerTimesExpOfArctanRewritingRealArcsineCoordinate	=6270
+integration.rubi05_03_06Rule035FunctionTimesBinomialPowerTimesExpOfArctanRewritingRealArcsineCoordinate	=6270
+integration.rubi05_03_06Rule037ExpOfArctanOfLinearRewritingRealArcsineCoordinate	=6271
+integration.rubi05_03_06Rule039LinearPowerTimesExpOfArctanOfLinearRewritingRealArcsineCoordinate	=6271
+integration.rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewritingRealArcsineCoordinate	Use the bounded real arcsine coordinate and retain the original weight, including any arbitrary function. With a=d=0 and b=c=e=n=p=1, u(x)=x−1 gives a simple zero at x=1. The same parameters at x=1 (with u(x)=1 for a function weight) give a positive real input, while the printed result uses the nonreal bases 1±i.
+integration.rubi05_03_06Version4_16Rule033FunctionTimesBinomialPowerTimesExpOfArctanRewritingRealArcsineCoordinate	=6270
+integration.rubi05_03_06Rule038XPowerTimesExpOfArctanOfLinearSubstitutionRealAngleCoordinate	Substitute y=atan(c(a+bx)) and keep the power of the inverse coordinate intact. Require b and c nonzero for the Jacobian; no integrality or restriction on n is needed. With a=0 and b=c=d=e=m=n=1 (where present), the input is positive with positive derivative at x=1; the printed substitution uses the nonreal bases 1±i and the condition comparing i n to real bounds has no meaning for n=1.
+integration.rubi05_03_06Rule044ExpOfArccotSubstitutionRealAngleCoordinate	=6272
+integration.rubi05_03_06Rule045XPowerTimesExpOfArccotSubstitutionRealAngleCoordinate	=6272
+integration.rubi05_03_06Rule046ExpOfArccotSubstitutionRealAngleCoordinate	=6272
+integration.rubi05_03_06Rule047XPowerTimesExpOfArccotSubstitutionRealAngleCoordinate	=6272
+integration.rubi05_03_06Rule048XPowerTimesExpOfArccotSubstitutionRealAngleCoordinate	=6272
+integration.rubi05_03_06Rule049XPowerTimesExpOfArccotSubstitutionRealAngleCoordinate	=6272
+integration.rubi05_03_06Rule052BinomialPowerTimesExpOfArccotSubstitutionRealAngleCoordinate	=6272
+integration.rubi05_03_06Rule053XPowerTimesBinomialPowerTimesExpOfArccotSubstitutionRealAngleCoordinate	=6272
+integration.rubi05_03_06Rule055XPowerTimesBinomialPowerTimesExpOfArccotSubstitutionRealAngleCoordinate	=6272
+integration.rubi05_03_06Rule068BinomialPowerTimesExpOfArccotSubstitutionRealAngleCoordinate	=6272
+integration.rubi05_03_06Rule069XPowerTimesBinomialPowerTimesExpOfArccotSubstitutionRealAngleCoordinate	=6272
+integration.rubi05_03_06Rule070XPowerTimesBinomialPowerTimesExpOfArccotSubstitutionRealAngleCoordinate	=6272
+integration.rubi05_03_06Rule043FunctionTimesExpOfArccotRewritingRealArcsineCoordinate	=6273
+integration.rubi05_03_06Rule067FunctionTimesBinomialPowerTimesExpOfArccotRewritingRealArcsineCoordinate	=6273
+integration.rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewritingRealArcsineCoordinate	Use the bounded real arcsine coordinate of the reciprocal argument and retain the original weight. With a=0, b=c=n=1, u(x)=x−1 gives a simple zero at x=1. At x=1 with these parameters (and u(x)=1 for a function weight), the real input is positive, but the printed factors use complex bases involving 1±i.
+integration.rubi05_03_06Rule073ExpOfArccotOfLinearRewritingRealArcsineCoordinate	Use the bounded real arcsine coordinate of the reciprocal argument and retain the original weight. With a=0, b=c=n=1, the input has negative derivative at x=1. At x=1 with these parameters (and u(x)=1 for a function weight), the real input is positive, but the printed factors use complex bases involving 1±i.
+integration.rubi05_03_06Rule074XPowerTimesExpOfArccothOfLinearSubstitutionRealPositivePowers	=6274
+integration.rubi05_03_06Rule075LinearPowerTimesExpOfArccothOfLinearRewritingRealPositivePowers	=6274
+integration.rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewritingRealArcsineCoordinate	Use the bounded real arcsine coordinate of the reciprocal argument and retain the original weight. With a=d=0 and b=c=e=n=p=1, u(x)=x−1 gives a simple zero at x=1. At x=1 with these parameters (and u(x)=1 for a function weight), the real input is positive, but the printed factors use complex bases involving 1±i.
