@@ -25,9 +25,9 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 def rubi05_03_03Rule001PowerOfLinearInArctanOverLinearReductionIndependentDenominator : CalculusRule :=
   { rubi05_03_03Rule001PowerOfLinearInArctanOverLinearReduction with
     id := "integration.rubi05_03_03Rule001PowerOfLinearInArctanOverLinearReductionIndependentDenominator"
-    conditions := [.ne (.var "d") (.int 0), .ne (.var "e") (.int 0)]
     offCutComplex := [linearDenominatorLogArgument, (.app2 .add (.int 1) (.pow (.app2 .mul (.var "c") (.var "x")) (.int 2)))]
-    description := "Logarithmic reduction with independent denominator" }
+    description := "Logarithmic reduction with independent denominator"
+    conditions := [.ne (.var "d") (.int 0), .ne (.var "e") (.int 0)] }
 
 def rubi05_03_03Rule001PowerOfLinearInArctanOverLinearReductionIndependentDenominator.heads : List HeadSemantics := []
 
@@ -90,9 +90,9 @@ theorem rubi05_03_03Rule001PowerOfLinearInArctanOverLinearReductionIndependentDe
 def rubi05_03_03Rule002PowerOfLinearInArccotOverLinearReductionIndependentDenominator : CalculusRule :=
   { rubi05_03_03Rule002PowerOfLinearInArccotOverLinearReduction with
     id := "integration.rubi05_03_03Rule002PowerOfLinearInArccotOverLinearReductionIndependentDenominator"
-    conditions := [.ne (.var "d") (.int 0), .ne (.var "e") (.int 0)]
     offCutComplex := [linearDenominatorLogArgument, (.app2 .add (.int 1) (.pow (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1))) (.int 2)))]
-    description := "Logarithmic reduction with independent denominator" }
+    description := "Logarithmic reduction with independent denominator"
+    conditions := [.ne (.var "d") (.int 0), .ne (.var "e") (.int 0)] }
 
 def rubi05_03_03Rule002PowerOfLinearInArccotOverLinearReductionIndependentDenominator.heads : List HeadSemantics := []
 
@@ -190,9 +190,9 @@ def rubi05_03_03Rule001PowerOfLinearInArctanOverLinearReductionIndependentDenomi
   id := "integration.rubi05_03_03Rule001PowerOfLinearInArctanOverLinearReductionIndependentDenominatorRealForm"
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctan (.app2 .mul (.var "c") (.var "x"))))) (.var "p"))) (.app1 .ln (.app1 .abs (.app2 .mul (.int 2) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.var "d") (.int (-1))))) (.int (-1))))))) (.pow (.var "e") (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.var "b") (.var "c")) (.var "p")) (.pow (.var "e") (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctan (.app2 .mul (.var "c") (.var "x"))))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))) (.app1 .ln (.app1 .abs (.app2 .mul (.int 2) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.var "d") (.int (-1))))) (.int (-1))))))) (.pow (.app2 .add (.int 1) (.app2 .mul (.pow (.var "c") (.int 2)) (.pow (.var "x") (.int 2)))) (.int (-1)))))]
-  conditions := [.ne (.var "d") (.int 0), .ne (.var "e") (.int 0)]
   offCutComplex := []
-  description := "Real inverse tangent reduction with independent denominator" }
+  description := "Real inverse tangent reduction with independent denominator"
+  conditions := [.ne (.var "d") (.int 0), .ne (.var "e") (.int 0)] }
 
 def rubi05_03_03Rule001PowerOfLinearInArctanOverLinearReductionIndependentDenominatorRealForm.heads : List HeadSemantics := []
 
@@ -235,9 +235,9 @@ def rubi05_03_03Rule002PowerOfLinearInArccotOverLinearReductionIndependentDenomi
   id := "integration.rubi05_03_03Rule002PowerOfLinearInArccotOverLinearReductionIndependentDenominatorRealForm"
   result := (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctan (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1)))))) (.var "p"))) (.app1 .ln (.app1 .abs (.app2 .mul (.int 2) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.var "d") (.int (-1))))) (.int (-1))))))) (.pow (.var "e") (.int (-1)))) (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "c")) (.var "p")) (.pow (.var "e") (.int (-1)))) (.var "I1")))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arctan (.pow (.app2 .mul (.var "c") (.var "x")) (.int (-1)))))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))) (.app1 .ln (.app1 .abs (.app2 .mul (.int 2) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "e") (.var "x")) (.pow (.var "d") (.int (-1))))) (.int (-1))))))) (.pow (.app2 .add (.int 1) (.app2 .mul (.pow (.var "c") (.int 2)) (.pow (.var "x") (.int 2)))) (.int (-1)))))]
-  conditions := [.ne (.var "d") (.int 0), .ne (.var "e") (.int 0)]
   offCutComplex := []
-  description := "Real inverse tangent reduction with independent denominator" }
+  description := "Real inverse tangent reduction with independent denominator"
+  conditions := [.ne (.var "d") (.int 0), .ne (.var "e") (.int 0)] }
 
 def rubi05_03_03Rule002PowerOfLinearInArccotOverLinearReductionIndependentDenominatorRealForm.heads : List HeadSemantics := []
 

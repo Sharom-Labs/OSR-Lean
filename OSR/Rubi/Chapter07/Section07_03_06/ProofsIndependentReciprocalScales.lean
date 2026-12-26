@@ -60,9 +60,9 @@ private theorem reciprocal_binomial_log_derivatives {𝕜 : Type} [NontriviallyN
 def rubi07_03_06Rule057LinearPowerTimesExpOfArccothSubstitutionIndependentScale : CalculusRule :=
   { rubi07_03_06Rule057LinearPowerTimesExpOfArccothSubstitution with
     id := "integration.rubi07_03_06Rule057LinearPowerTimesExpOfArccothSubstitutionIndependentScale"
-    conditions := [.ne (.var "d") (.int 0)]
     offCutComplex := [(.var "x"), reciprocalBinomialBase]
-    description := "Reciprocal substitution with independent inverse-hyperbolic scale" }
+    description := "Reciprocal substitution with independent inverse-hyperbolic scale"
+    conditions := [.ne (.var "d") (.int 0)] }
 
 def rubi07_03_06Rule057LinearPowerTimesExpOfArccothSubstitutionIndependentScale.heads : List HeadSemantics := []
 
@@ -118,9 +118,9 @@ theorem rubi07_03_06Rule057LinearPowerTimesExpOfArccothSubstitutionIndependentSc
 def rubi07_03_06Rule060XPowerTimesLinearPowerTimesExpOfArccothSubstitutionIndependentScale : CalculusRule :=
   { rubi07_03_06Rule060XPowerTimesLinearPowerTimesExpOfArccothSubstitution with
     id := "integration.rubi07_03_06Rule060XPowerTimesLinearPowerTimesExpOfArccothSubstitutionIndependentScale"
-    conditions := [.ne (.var "d") (.int 0)]
     offCutComplex := [(.var "x"), reciprocalBinomialBase]
-    description := "Reciprocal substitution with independent inverse-hyperbolic scale" }
+    description := "Reciprocal substitution with independent inverse-hyperbolic scale"
+    conditions := [.ne (.var "d") (.int 0)] }
 
 def rubi07_03_06Rule060XPowerTimesLinearPowerTimesExpOfArccothSubstitutionIndependentScale.heads : List HeadSemantics := []
 
@@ -175,10 +175,10 @@ theorem rubi07_03_06Rule060XPowerTimesLinearPowerTimesExpOfArccothSubstitutionIn
 
 def rubi07_03_06Rule057LinearPowerTimesExpOfArccothSubstitutionIndependentScaleRealForm : CalculusRule := {rubi07_03_06Rule057LinearPowerTimesExpOfArccothSubstitution with
   id := "integration.rubi07_03_06Rule057LinearPowerTimesExpOfArccothSubstitutionIndependentScaleRealForm"
-  conditions := [.ne (.var "d") (.int 0)]
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.app1 .abs (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1))))) (.var "p"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "p"))) (.pow (.pow (.app1 .abs (.app2 .add (.int 1) (.app2 .mul (.var "c") (.pow (.app2 .mul (.var "d") (.var "x")) (.int (-1)))))) (.var "p")) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app1 .abs (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "c") (.var "x")) (.pow (.var "d") (.int (-1)))))) (.var "p")) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.var "x")) (.pow (.var "a") (.int (-1))))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "n")) (.pow (.int 2) (.int (-1)))))) (.pow (.app2 .add (.int 1) (.app2 .mul (.var "x") (.pow (.var "a") (.int (-1))))) (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))))) (.pow (.app2 .mul (.pow (.var "x") (.int 2)) (.pow (.app1 .abs (.var "x")) (.var "p"))) (.int (-1)))))]
-  offCutComplex := []}
+  offCutComplex := []
+  conditions := [.ne (.var "d") (.int 0)]}
 
 def rubi07_03_06Rule057LinearPowerTimesExpOfArccothSubstitutionIndependentScaleRealForm.heads : List HeadSemantics := []
 
@@ -225,10 +225,10 @@ theorem rubi07_03_06Rule057LinearPowerTimesExpOfArccothSubstitutionIndependentSc
 
 def rubi07_03_06Rule060XPowerTimesLinearPowerTimesExpOfArccothSubstitutionIndependentScaleRealForm : CalculusRule := {rubi07_03_06Rule060XPowerTimesLinearPowerTimesExpOfArccothSubstitution with
   id := "integration.rubi07_03_06Rule060XPowerTimesLinearPowerTimesExpOfArccothSubstitutionIndependentScaleRealForm"
-  conditions := [.ne (.var "d") (.int 0)]
   result := (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m"))) (.pow (.app1 .abs (.app2 .mul (.int 1) (.pow (.var "x") (.int (-1))))) (.app2 .add (.var "m") (.var "p")))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "p"))) (.pow (.pow (.app1 .abs (.app2 .add (.int 1) (.app2 .mul (.var "c") (.pow (.app2 .mul (.var "d") (.var "x")) (.int (-1)))))) (.var "p")) (.int (-1)))) (.var "I1"))
   integrals := [("I1", (.app2 .mul (.app2 .mul (.app2 .mul (.pow (.app1 .abs (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "c") (.var "x")) (.pow (.var "d") (.int (-1)))))) (.var "p")) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.int (-1)) (.var "x")) (.pow (.var "a") (.int (-1))))) (.app2 .mul (.app2 .mul (.int (-1)) (.var "n")) (.pow (.int 2) (.int (-1)))))) (.pow (.app2 .add (.int 1) (.app2 .mul (.var "x") (.pow (.var "a") (.int (-1))))) (.app2 .mul (.var "n") (.pow (.int 2) (.int (-1)))))) (.pow (.app2 .mul (.pow (.var "x") (.int 2)) (.pow (.app1 .abs (.var "x")) (.app2 .add (.var "m") (.var "p")))) (.int (-1)))))]
-  offCutComplex := []}
+  offCutComplex := []
+  conditions := [.ne (.var "d") (.int 0)]}
 
 def rubi07_03_06Rule060XPowerTimesLinearPowerTimesExpOfArccothSubstitutionIndependentScaleRealForm.heads : List HeadSemantics := []
 
