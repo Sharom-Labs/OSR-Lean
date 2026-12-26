@@ -652,8 +652,9 @@ def split(path: Path, file: File, parts: list[Part], module: str) -> list[Path]:
     out = []
     for line in LAYOUT.read_text(encoding="utf-8").split("\n"):
         c = line.split("\t")
-        if len(c) > 5 and c[column_of(module)] == module:
-            c[column_of(module)] = home[key(c[0])]
+        for n in (2, 3):   # a variant can be stated in the file with its proofs
+            if len(c) > 5 and c[n] == module:
+                c[n] = home[key(c[0])]
         out.append("\t".join(c))
     LAYOUT.write_text("\n".join(out), encoding="utf-8")
     # data/claims.tsv and data/names/files.tsv: a line for each part
@@ -851,8 +852,10 @@ def in_context(file: File, names: set[str] | None = None) -> dict[str, tuple]:
     return out
 
 
-def rules_and_theorems(layout: str) -> dict[str, tuple]:
-    return {c[0]: (*c[1:3], *c[4:]) for l in layout.splitlines() if len(c := l.split("\t")) > 5 and not l.startswith("#")}
+def rules_and_theorems(layout: str, moved: set[str]) -> dict[str, tuple]:
+    """The rows of the layout, without the names of modules in `moved`, and without the module of the proofs."""
+    return {c[0]: (c[1], "" if c[2] in moved else c[2], *c[4:])
+            for l in layout.splitlines() if len(c := l.split("\t")) > 5 and not l.startswith("#")}
 
 
 def compare(base: str, compiled: Path | None) -> bool:
@@ -860,20 +863,21 @@ def compare(base: str, compiled: Path | None) -> bool:
     git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, check=True).stdout  # noqa: E731
     base = git("merge-base", base, "HEAD").strip()
     source = lambda f: f.endswith(".lean") and "/Generated/" not in f  # noqa: E731
-    before = set(filter(source, git("ls-tree", "-r", "--name-only", base, "OSR").split()))
-    now = set(filter(source, (str(p.relative_to(ROOT)) for p in (ROOT / "OSR").rglob("*.lean"))))
+    before = set(filter(source, git("ls-tree", "-r", "--name-only", base, "OSR", "OSRTest", "OSRExport").split()))
+    now = set(filter(source, (str(p.relative_to(ROOT)) for d in ("OSR", "OSRTest", "OSRExport") for p in (ROOT / d).rglob("*.lean"))))
     removed, added = sorted(before - now), sorted(now - before)
     texts, branches = {}, 0
     for f in removed:
         texts[f], n = without_sorry(git("show", f"{base}:{f}"))
         branches += n
-    good, theorems, variants = True, 0, 0
+    good, theorems, variants, declared = True, 0, 0, {}
     # a section goes with its `Lemmas`; the shared files can go anywhere outside OSR/Rubi
-    place = lambda f: f.rpartition("/")[0].removesuffix("/Lemmas") if f.startswith("OSR/Rubi/") else "OSR"  # noqa: E731
+    place = lambda f: f.rpartition("/")[0].removesuffix("/Lemmas") if f.startswith("OSR/Rubi/") else f.partition("/")[0]  # noqa: E731
     for folder in sorted(set(map(place, removed))):
         old_files = [read(texts[f]) for f in removed if place(f) == folder]
         new_files = {f: read((ROOT / f).read_text(encoding="utf-8")) for f in added if place(f) == folder}
         have = {f: {x.name for x in n.items if x.kind == "declaration"} for f, n in new_files.items()}
+        declared |= have
         needs = {f: {m.replace(".", "/") + ".lean" for _, m, _ in IMPORT.findall((ROOT / f).read_text(encoding="utf-8"))} & new_files.keys()
                  for f in new_files}
         everything = {x.name for o in old_files for x in o.items if x.kind == "declaration"}
@@ -900,11 +904,16 @@ def compare(base: str, compiled: Path | None) -> bool:
                                     f"other commands are in effect: {[*(set(a[0]) ^ set(b[0]))][:3] or 'their order'}"))
         theorems += sum(bool(re.search(r"^\s*(?:private )?(?:theorem|lemma)\b", v[1], re.M)) for v in old.values())
         variants += len(old)
-    a, b = (rules_and_theorems(t) for t in (git("show", f"{base}:data/layout-v2.tsv"), LAYOUT.read_text(encoding="utf-8")))
+    rows = LAYOUT.read_text(encoding="utf-8")
+    a = rules_and_theorems(git("show", f"{base}:data/layout-v2.tsv"), {f[:-5].replace("/", ".") for f in removed})
+    b = rules_and_theorems(rows, set(homes := {f[:-5].replace("/", "."): f for f in added}))
     if a != b:
         good = False
         print(f"  the rules of the layout differ: {sorted(k for k in a.keys() | b.keys() if a.get(k) != b.get(k))[:5]}")
-    if missing := {m for l in LAYOUT.read_text(encoding="utf-8").splitlines() if len(c := l.split("\t")) > 5
+    if wrong := [c[4] for l in rows.splitlines() if len(c := l.split("\t")) > 5 and c[2] in homes and c[4] not in declared[homes[c[2]]]]:
+        good = False
+        print(f"  the layout names another file for the statements of {wrong[:5]}")
+    if missing := {m for l in rows.splitlines() if len(c := l.split("\t")) > 5
                    for m in c[2:4] if m.replace(".", "/") + ".lean" in before - now}:
         good = False
         print(f"  the layout names files that are gone: {sorted(missing)[:5]}")
@@ -921,12 +930,21 @@ def compare(base: str, compiled: Path | None) -> bool:
 
 DUMP = """import Lean
 open Lean
+def isMatcher : Name → Bool
+  | .str _ s => s.startsWith "match_" || s.startsWith "_sparseCasesOn_"
+  | _ => false
+partial def inside (helpers : Std.HashMap Name ConstantInfo) (e : Expr) : Expr := e.replace fun
+  | .const n us => helpers[n]?.bind fun c => c.value?.map fun v => inside helpers (v.instantiateLevelParams c.levelParams us)
+  | _ => none
 def main (files : List String) : IO Unit := do
   for file in files do
     let (data, _) ← readModuleData file
+    -- two definitions of a file share the compiled form of the same `match`: compare what it is, not its name
+    let matchers : Std.HashMap Name ConstantInfo := .ofList (data.constants.toList.filterMap fun c =>
+      if isMatcher c.name then some (c.name, c) else none)
     for c in data.constants do
       unless c.name.isInternalDetail || isPrivateName c.name || c.name.getString! == "congr_simp" do  -- made when needed
-        let value := match c with | .defnInfo d => s!"{d.value.hash}" | _ => ""
+        let value := match c with | .defnInfo d => s!"{(inside matchers d.value).hash}" | _ => ""
         IO.println s!"{c.name}\\t{c.levelParams}\\t{c.type.hash}\\t{value}"
 """
 
