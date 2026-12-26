@@ -33,7 +33,7 @@ def rubi01_02_03_03Rule017BinomialOverBinomialExpansionHalfPowerOffCut : Calculu
 /-- The expansion uses only arithmetic and powers. -/
 noncomputable def rubi01_02_03_03Rule017BinomialOverBinomialExpansionHalfPowerOffCut.heads : List HeadSemantics := []
 
-private theorem halfPowerRule017BinomialOverBinomialExpansionHalfPowerOffCut_on_slit (L : InterpretationLaws I P)
+private theorem rubi01_02_03_03Rule017BinomialOverBinomialExpansionHalfPowerOffCut_on_slit (L : InterpretationLaws I P)
     (H : ∀ u p, P.powDefined u p → (¬ ∃ k : ℤ, p = k) → I.rootDefined u 2) :
     ReductionHoldsForAllExponents I P "x" rubi01_02_03_03Rule017BinomialOverBinomialExpansionHalfPowerOffCut.conditions
       (undefinedOnBranchCutsOf rubi01_02_03_03Rule017BinomialOverBinomialExpansionHalfPowerOffCut.body [.var "x"])
@@ -84,7 +84,7 @@ theorem rubi01_02_03_03Rule017BinomialOverBinomialExpansionHalfPowerOffCut_holds
   refine holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
     (by simp [AllHeadsHaveMeaning, rubi01_02_03_03Rule017BinomialOverBinomialExpansionHalfPowerOffCut.heads])
     (fun E => branchCutsAreThin_x E _ _) (.inl rfl) fun E => ?_
-  exact halfPowerRule017BinomialOverBinomialExpansionHalfPowerOffCut_on_slit (InterpretationLaws.complexWithHeads E) root_defined_of_pow_defined_of_not_int_complex
+  exact rubi01_02_03_03Rule017BinomialOverBinomialExpansionHalfPowerOffCut_on_slit (InterpretationLaws.complexWithHeads E) root_defined_of_pow_defined_of_not_int_complex
 
 /-- RUBI 1.2.3.3 #62: expansion where the half power is defined off the cut of `x`. -/
 def rubi01_02_03_03Rule019BinomialOverBinomialExpansionHalfPowerOffCut : CalculusRule := {
@@ -99,7 +99,7 @@ def rubi01_02_03_03Rule019BinomialOverBinomialExpansionHalfPowerOffCut : Calculu
 /-- The expansion uses only arithmetic and powers. -/
 noncomputable def rubi01_02_03_03Rule019BinomialOverBinomialExpansionHalfPowerOffCut.heads : List HeadSemantics := []
 
-private theorem halfPowerRule019BinomialOverBinomialExpansionHalfPowerOffCut_on_slit (N : InterpretationLawsNearPoint I P)
+private theorem rubi01_02_03_03Rule019BinomialOverBinomialExpansionHalfPowerOffCut_on_slit (N : InterpretationLawsNearPoint I P)
     (H : ∀ u p, P.powDefined u p → (¬ ∃ k : ℤ, p = k) → I.rootDefined u 2) :
     ReductionHoldsForAllExponents I P "x" rubi01_02_03_03Rule019BinomialOverBinomialExpansionHalfPowerOffCut.conditions
       (undefinedOnBranchCutsOf rubi01_02_03_03Rule019BinomialOverBinomialExpansionHalfPowerOffCut.body [.var "x"])
@@ -160,7 +160,7 @@ theorem rubi01_02_03_03Rule019BinomialOverBinomialExpansionHalfPowerOffCut_holds
   refine holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
     (by simp [AllHeadsHaveMeaning, rubi01_02_03_03Rule019BinomialOverBinomialExpansionHalfPowerOffCut.heads])
     (fun E => branchCutsAreThin_x E _ _) (.inl rfl) fun E => ?_
-  exact halfPowerRule019BinomialOverBinomialExpansionHalfPowerOffCut_on_slit (InterpretationLawsNearPoint.complexWithHeads E) root_defined_of_pow_defined_of_not_int_complex
+  exact rubi01_02_03_03Rule019BinomialOverBinomialExpansionHalfPowerOffCut_on_slit (InterpretationLawsNearPoint.complexWithHeads E) root_defined_of_pow_defined_of_not_int_complex
 
 /-- RUBI 1.2.3.3 #69: expansion where the half power is defined off the cut of `x`. -/
 def rubi01_02_03_03Rule027BinomialOverTrinomialExpansionHalfPowerOffCut : CalculusRule := {
@@ -176,7 +176,7 @@ def rubi01_02_03_03Rule027BinomialOverTrinomialExpansionHalfPowerOffCut : Calcul
 /-- The expansion uses only arithmetic and powers. -/
 noncomputable def rubi01_02_03_03Rule027BinomialOverTrinomialExpansionHalfPowerOffCut.heads : List HeadSemantics := []
 
-private theorem halfPowerRule027BinomialOverTrinomialExpansionHalfPowerOffCut_on_slit (L : InterpretationLaws I P)
+private theorem rubi01_02_03_03Rule027BinomialOverTrinomialExpansionHalfPowerOffCut_on_slit (L : InterpretationLaws I P)
     (H : ∀ u p, P.powDefined u p → (¬ ∃ k : ℤ, p = k) → I.rootDefined u 2) :
     ReductionHoldsForAllExponents I P "x" rubi01_02_03_03Rule027BinomialOverTrinomialExpansionHalfPowerOffCut.conditions
       (undefinedOnBranchCutsOf rubi01_02_03_03Rule027BinomialOverTrinomialExpansionHalfPowerOffCut.body [.var "x"])
@@ -229,7 +229,7 @@ theorem rubi01_02_03_03Rule027BinomialOverTrinomialExpansionHalfPowerOffCut_hold
   refine holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
     (by simp [AllHeadsHaveMeaning, rubi01_02_03_03Rule027BinomialOverTrinomialExpansionHalfPowerOffCut.heads])
     (fun E => branchCutsAreThin_x E _ _) (.inl rfl) fun E => ?_
-  exact halfPowerRule027BinomialOverTrinomialExpansionHalfPowerOffCut_on_slit (InterpretationLaws.complexWithHeads E) root_defined_of_pow_defined_of_not_int_complex
+  exact rubi01_02_03_03Rule027BinomialOverTrinomialExpansionHalfPowerOffCut_on_slit (InterpretationLaws.complexWithHeads E) root_defined_of_pow_defined_of_not_int_complex
 
 /-- Odd exponent `n = 1`, `n2 = 2`, and `x = 1` with all remaining coefficients 1,
 except for `f = -1` in the two scaled-power examples. -/

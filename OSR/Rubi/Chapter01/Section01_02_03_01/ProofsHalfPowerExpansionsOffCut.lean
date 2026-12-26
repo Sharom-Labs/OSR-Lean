@@ -32,7 +32,7 @@ def rubi01_02_03_01Rule006OneOverTrinomialExpansionHalfPowerOffCut : CalculusRul
 /-- The expansion uses only arithmetic and powers. -/
 noncomputable def rubi01_02_03_01Rule006OneOverTrinomialExpansionHalfPowerOffCut.heads : List HeadSemantics := []
 
-private theorem halfPowerRule006OneOverTrinomialExpansionHalfPowerOffCut_on_slit (L : InterpretationLaws I P)
+private theorem rubi01_02_03_01Rule006OneOverTrinomialExpansionHalfPowerOffCut_on_slit (L : InterpretationLaws I P)
     (H : ∀ u p, P.powDefined u p → (¬ ∃ k : ℤ, p = k) → I.rootDefined u 2) :
     ReductionHoldsForAllExponents I P "x" rubi01_02_03_01Rule006OneOverTrinomialExpansionHalfPowerOffCut.conditions
       (undefinedOnBranchCutsOf rubi01_02_03_01Rule006OneOverTrinomialExpansionHalfPowerOffCut.body [.var "x"])
@@ -85,7 +85,7 @@ theorem rubi01_02_03_01Rule006OneOverTrinomialExpansionHalfPowerOffCut_holds_com
   refine holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
     (by simp [AllHeadsHaveMeaning, rubi01_02_03_01Rule006OneOverTrinomialExpansionHalfPowerOffCut.heads])
     (fun E => branchCutsAreThin_x E _ _) (.inl rfl) fun E => ?_
-  exact halfPowerRule006OneOverTrinomialExpansionHalfPowerOffCut_on_slit (InterpretationLaws.complexWithHeads E) root_defined_of_pow_defined_of_not_int_complex
+  exact rubi01_02_03_01Rule006OneOverTrinomialExpansionHalfPowerOffCut_on_slit (InterpretationLaws.complexWithHeads E) root_defined_of_pow_defined_of_not_int_complex
 
 /-- Odd exponent `n = 1`, `n2 = 2`, and `x = 1` with all remaining coefficients 1,
 except for `f = -1` in the two scaled-power examples. -/

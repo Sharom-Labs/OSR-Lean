@@ -32,7 +32,7 @@ def rubi01_02_03_04Rule039XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffC
 /-- The expansion uses only arithmetic and powers. -/
 noncomputable def rubi01_02_03_04Rule039XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffCut.heads : List HeadSemantics := []
 
-private theorem halfPowerRule039XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffCut_on_slit (N : InterpretationLawsNearPoint I P)
+private theorem rubi01_02_03_04Rule039XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffCut_on_slit (N : InterpretationLawsNearPoint I P)
     (H : ∀ u p, P.powDefined u p → (¬ ∃ k : ℤ, p = k) → I.rootDefined u 2) :
     ReductionHoldsForAllExponents I P "x" rubi01_02_03_04Rule039XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffCut.conditions
       (undefinedOnBranchCutsOf rubi01_02_03_04Rule039XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffCut.body [.var "x"])
@@ -88,7 +88,7 @@ theorem rubi01_02_03_04Rule039XPowerTimesBinomialOverTrinomialExpansionHalfPower
   refine holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
     (by simp [AllHeadsHaveMeaning, rubi01_02_03_04Rule039XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffCut.heads])
     (fun E => branchCutsAreThin_x E _ _) (.inl rfl) fun E => ?_
-  exact halfPowerRule039XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffCut_on_slit (InterpretationLawsNearPoint.complexWithHeads E) root_defined_of_pow_defined_of_not_int_complex
+  exact rubi01_02_03_04Rule039XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffCut_on_slit (InterpretationLawsNearPoint.complexWithHeads E) root_defined_of_pow_defined_of_not_int_complex
 
 /-- RUBI 1.2.3.4 #111: expansion where the half power is defined off the cut of `x`. -/
 def rubi01_02_03_04Rule041XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffCut : CalculusRule := {
@@ -104,7 +104,7 @@ def rubi01_02_03_04Rule041XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffC
 /-- The expansion uses only arithmetic and powers. -/
 noncomputable def rubi01_02_03_04Rule041XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffCut.heads : List HeadSemantics := []
 
-private theorem halfPowerRule041XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffCut_on_slit (N : InterpretationLawsNearPoint I P)
+private theorem rubi01_02_03_04Rule041XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffCut_on_slit (N : InterpretationLawsNearPoint I P)
     (H : ∀ u p, P.powDefined u p → (¬ ∃ k : ℤ, p = k) → I.rootDefined u 2) :
     ReductionHoldsForAllExponents I P "x" rubi01_02_03_04Rule041XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffCut.conditions
       (undefinedOnBranchCutsOf rubi01_02_03_04Rule041XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffCut.body [.var "x"])
@@ -160,7 +160,7 @@ theorem rubi01_02_03_04Rule041XPowerTimesBinomialOverTrinomialExpansionHalfPower
   refine holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩
     (by simp [AllHeadsHaveMeaning, rubi01_02_03_04Rule041XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffCut.heads])
     (fun E => branchCutsAreThin_x E _ _) (.inl rfl) fun E => ?_
-  exact halfPowerRule041XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffCut_on_slit (InterpretationLawsNearPoint.complexWithHeads E) root_defined_of_pow_defined_of_not_int_complex
+  exact rubi01_02_03_04Rule041XPowerTimesBinomialOverTrinomialExpansionHalfPowerOffCut_on_slit (InterpretationLawsNearPoint.complexWithHeads E) root_defined_of_pow_defined_of_not_int_complex
 
 /-- Odd exponent `n = 1`, `n2 = 2`, and `x = 1` with all remaining coefficients 1,
 except for `f = -1` in the two scaled-power examples. -/
