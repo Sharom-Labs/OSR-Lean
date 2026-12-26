@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_04_03.ProofsRules029To053ByExpansion
+public import OSR.Rubi.Chapter01.Section01_04_03.ProofsRules029To031WithSqrtOfSumWithSqrtQuadraticBinomial
 
 @[expose] public section
 noncomputable section

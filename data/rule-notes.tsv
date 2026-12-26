@@ -6265,19 +6265,27 @@
 =6264	range: the statement has no condition in place of RUBI's tests (EqQ[Power[d, 2], Multiply[-1, Power[b, 4]]]) and of the nonzero parameters of its pattern. The exponential identity applies at every argument, with no relation between b and d. For example b = 1, d = 2, c = 1/3 and x = 1/2 works. The printed expansion uses the imaginary unit and is proved over ℂ only.
 =6265	range: the statement has no condition in place of RUBI's tests (EqQ[Power[d, 2], Power[b, 4]]) and of the nonzero parameters of its pattern. The exponential identity applies at every argument, with no relation between b and d. For example b = 1, d = 2, c = 1/3 and x = 1/2 works.
 =6266	range: the statement has no condition in place of RUBI's tests (EqQ[d, Power[b, 2]]) and of the nonzero parameters of its pattern. Erfc(z) = 1 − Erf(z) regardless of the exponential factor. In particular d = 2, b = 1, c = 0 works at x = 1/2, without d = b². In #41 the source already excludes x = 0.
-=6267	range: The change of variable scales c + d x by b and divides by b^(m + 1). At b = 0, a = c = d = x = 1 and m = 1 the source is defined but the coefficient has no value. Integer m allows any nonzero b; a positive b allows nonintegral m (e.g. b = 2, m = 1/2). For negative real b and m = 1/2 the coefficient need not be defined. Over ℂ, with c = −1 + i, d = 1, x = 0, b = i, a = 1 and m = 1/2, all three powers are defined but the arguments wrap across the principal cut, so the product identity fails. Neither a nor d appears in a denominator.
-=6268	range: With d = 0 the scale law is required only at c, so it suffices that the written constant powers have a value and (b c)^m = b^m c^m. At b = i, c = 1, m = 1/2 the identity holds, including with a = 1 and x = 0. At c = −1 + i instead, all three powers have a value but their principal arguments wrap, so the identity is false.
-=6269	range: The sine or cosine addition law has no relation between d and b (e.g. c = 1, d = 2, b = 1, x = 1/2). It still has a value for zero b or d. Keep c ≠ 0 so the expansion does not return its input: at c = 0 the surviving integral is the original one.
-=6270	range: The written reduction divides by m + 1. At m = −1 and x = 1/2 with the other parameters 1, the source has a value but the result does not. The same parameters with m = 1/3 work. b only multiplies the remaining integral and can be zero. The formula also divides by d: at d = 0, c = 1 and m = 1, the source has a value but the result does not.
-=6271	range: The written reduction divides by m + 1. At m = −1 and x = 1/2 with the other parameters 1, the source has a value but the result does not. The same parameters with m = 1/3 work. b only multiplies the remaining integral and can be zero.
-=6272	range: The written reduction combines the phase d x² with the Fresnel derivative at b x. At b = 1, d = π/4, x = 1 and m = 1/3, the Fresnel angle is π/2 but the reduced trigonometric products use π/4; the resulting derivative differs. At d = π/2 the same fractional order works. At b = d = 0 and x = 1 the source has a value but the written denominator involving b is zero. With b ≠ 0 the matching equation forces d ≠ 0.
-=6273	range: The written reduction combines the phase d x² with the Fresnel derivative at b x. At b = 1, d = π/4, x = 1 and m = 1/3, the Fresnel angle is π/2 but the reduced trigonometric products use π/4; the resulting derivative differs. At d = π/2 the same fractional order works. When b = 0 the differentiated Fresnel factor is constant and the phase equation is not needed. The written denominator still needs d ≠ 0; b = d = 0 and x = 1 gives a defined source and a zero divisor.
-=6274	conditions: the by-parts identity does not use the order or integrality tests. Retain only m ≠ −1 (at m = −1 and x = 1 with unit power base and integral argument 1, the source is defined but the printed 1/(m+1) is not).
-=6275	conditions: the by-parts identity does not use the order or integrality tests. Retain only b ≠ 0 (at b = 0 take c = 1 for the integral argument and a nonzero power base; the printed 1/b or 1/(b(m+1)) is undefined).
-=6276	conditions: the by-parts identity does not use the order or integrality tests. Retain only m ≠ −1 (at m = −1 and x = 1 with unit power base and integral argument 1, the source is defined but the printed 1/(m+1) is not); b ≠ 0 (at b = 0 take a = 1 for the integral argument and a nonzero power base; the printed 1/b or 1/(b(m+1)) is undefined).
-=6277	conditions: the by-parts identity does not use the order or integrality tests. Retain only m ≠ −1 (at m = −1 and x = 1 with unit power base and integral argument 1, the source is defined but the printed 1/(m+1) is not); f ≠ 0 (at f = 0 take e = c = 1 and m = 1; the source is defined but 1/(f(m+1)) is not).
-=6278	conditions: the by-parts identity does not use the order or integrality tests. Retain only b ≠ 0 (at b = 0 take c = 1 for the integral argument and a nonzero power base; the printed 1/b or 1/(b(m+1)) is undefined); c ≠ 0 or d ≠ 0 (at c = d = 0 the sine integral has a value, but the written residual integrand divides by zero identically; a nonconstant affine argument only excludes its isolated zero).
-=6279	conditions: the by-parts identity does not use the order or integrality tests. Retain only m ≠ −1 (at m = −1 and x = 1 with unit power base and integral argument 1, the source is defined but the printed 1/(m+1) is not); f ≠ 0 (at f = 0 take e = c = 1 and m = 1; the source is defined but 1/(f(m+1)) is not); c ≠ 0 or d ≠ 0 (at c = d = 0 the sine integral has a value, but the written residual integrand divides by zero identically; a nonconstant affine argument only excludes its isolated zero).
+=6267	Only the slope must be nonzero: the Jacobian is u1 and the factors are carried unchanged. At u0 = 0, u1 = 1, all other parameters and x equal to 1, the substitution is the identity and the original formula has a value.
+=6268	range: the statement has NeQ[u1, 0] in place of RUBI's tests (LinearQ[u, x]; NeQ[u, x]) and of the nonzero parameters of its pattern. Only the slope must be nonzero: the Jacobian is u1 and the factors are carried unchanged. At u0 = 0, u1 = 1, all other parameters and x equal to 1, the substitution is the identity and the original formula has a value.
+=6269	Use the bounded real arcsine coordinate and retain the original weight, including any arbitrary function. With a=c=d=m=n=p=1, the input is positive with positive derivative at x=1. The same parameters at x=1 (with u(x)=1 for a function weight) give a positive real input, while the printed result uses the nonreal bases 1±i.
+=6270	Use the bounded real arcsine coordinate and retain the original weight, including any arbitrary function. With a=c=d=n=p=1, u(x)=x−1 gives a simple zero at x=1. The same parameters at x=1 (with u(x)=1 for a function weight) give a positive real input, while the printed result uses the nonreal bases 1±i.
+=6271	Use the bounded real arcsine coordinate and retain the original weight, including any arbitrary function. With a=0 and b=c=d=e=m=n=1 (where present), the input is positive with positive derivative at x=1. The same parameters at x=1 (with u(x)=1 for a function weight) give a positive real input, while the printed result uses the nonreal bases 1±i.
+=6272	Substitute the reciprocal inverse tangent itself, so y=atan(1/(ax)) and x=cot(y)/a. The input already excludes ax=0. The Jacobian has the negative sign of the reciprocal-angle derivative, and all weights remain intact. At x=1 with a=c=d=n=p=1 and m=2 (where present), the input is positive with nonzero derivative, while the printed substitution uses nonreal factors involving 1±i.
+=6273	Use the bounded real arcsine coordinate of the reciprocal argument and retain the original weight. With a=n=c=d=p=1 (where present), u(x)=x−1 gives a simple zero at x=1. At x=1 with these parameters (and u(x)=1 for a function weight), the real input is positive, but the printed factors use complex bases involving 1±i.
+=6274	On both real components use positive powers of 1±1/(c(a+bx)), without splitting the original weight. Take a=b=c=1, n=2 and m=1 (and d=0, e=1 for the affine weight). For x>0 the input is x·(x+2)/x=x+2, while at x=1 the printed expression uses complex factors involving i and the exponent i n/2 is not real.
+=6275	range: The change of variable scales c + d x by b and divides by b^(m + 1). At b = 0, a = c = d = x = 1 and m = 1 the source is defined but the coefficient has no value. Integer m allows any nonzero b; a positive b allows nonintegral m (e.g. b = 2, m = 1/2). For negative real b and m = 1/2 the coefficient need not be defined. Over ℂ, with c = −1 + i, d = 1, x = 0, b = i, a = 1 and m = 1/2, all three powers are defined but the arguments wrap across the principal cut, so the product identity fails. Neither a nor d appears in a denominator.
+=6276	range: With d = 0 the scale law is required only at c, so it suffices that the written constant powers have a value and (b c)^m = b^m c^m. At b = i, c = 1, m = 1/2 the identity holds, including with a = 1 and x = 0. At c = −1 + i instead, all three powers have a value but their principal arguments wrap, so the identity is false.
+=6277	range: The sine or cosine addition law has no relation between d and b (e.g. c = 1, d = 2, b = 1, x = 1/2). It still has a value for zero b or d. Keep c ≠ 0 so the expansion does not return its input: at c = 0 the surviving integral is the original one.
+=6278	range: The written reduction divides by m + 1. At m = −1 and x = 1/2 with the other parameters 1, the source has a value but the result does not. The same parameters with m = 1/3 work. b only multiplies the remaining integral and can be zero. The formula also divides by d: at d = 0, c = 1 and m = 1, the source has a value but the result does not.
+=6279	range: The written reduction divides by m + 1. At m = −1 and x = 1/2 with the other parameters 1, the source has a value but the result does not. The same parameters with m = 1/3 work. b only multiplies the remaining integral and can be zero.
+=6280	range: The written reduction combines the phase d x² with the Fresnel derivative at b x. At b = 1, d = π/4, x = 1 and m = 1/3, the Fresnel angle is π/2 but the reduced trigonometric products use π/4; the resulting derivative differs. At d = π/2 the same fractional order works. At b = d = 0 and x = 1 the source has a value but the written denominator involving b is zero. With b ≠ 0 the matching equation forces d ≠ 0.
+=6281	range: The written reduction combines the phase d x² with the Fresnel derivative at b x. At b = 1, d = π/4, x = 1 and m = 1/3, the Fresnel angle is π/2 but the reduced trigonometric products use π/4; the resulting derivative differs. At d = π/2 the same fractional order works. When b = 0 the differentiated Fresnel factor is constant and the phase equation is not needed. The written denominator still needs d ≠ 0; b = d = 0 and x = 1 gives a defined source and a zero divisor.
+=6282	conditions: the by-parts identity does not use the order or integrality tests. Retain only m ≠ −1 (at m = −1 and x = 1 with unit power base and integral argument 1, the source is defined but the printed 1/(m+1) is not).
+=6283	conditions: the by-parts identity does not use the order or integrality tests. Retain only m ≠ −1 (at m = −1 and x = 1 with unit power base and integral argument 1, the source is defined but the printed 1/(m+1) is not); b ≠ 0 (at b = 0 take a = 1 for the integral argument and a nonzero power base; the printed 1/b or 1/(b(m+1)) is undefined).
+=6284	conditions: the by-parts identity does not use the order or integrality tests. Retain only b ≠ 0 (at b = 0 take c = 1 for the integral argument and a nonzero power base; the printed 1/b or 1/(b(m+1)) is undefined).
+=6285	conditions: the by-parts identity does not use the order or integrality tests. Retain only m ≠ −1 (at m = −1 and x = 1 with unit power base and integral argument 1, the source is defined but the printed 1/(m+1) is not); f ≠ 0 (at f = 0 take e = c = 1 and m = 1; the source is defined but 1/(f(m+1)) is not).
+=6286	conditions: the by-parts identity does not use the order or integrality tests. Retain only b ≠ 0 (at b = 0 take c = 1 for the integral argument and a nonzero power base; the printed 1/b or 1/(b(m+1)) is undefined); c ≠ 0 or d ≠ 0 (at c = d = 0 the sine integral has a value, but the written residual integrand divides by zero identically; a nonconstant affine argument only excludes its isolated zero).
+=6287	conditions: the by-parts identity does not use the order or integrality tests. Retain only m ≠ −1 (at m = −1 and x = 1 with unit power base and integral argument 1, the source is defined but the printed 1/(m+1) is not); f ≠ 0 (at f = 0 take e = c = 1 and m = 1; the source is defined but 1/(f(m+1)) is not); c ≠ 0 or d ≠ 0 (at c = d = 0 the sine integral has a value, but the written residual integrand divides by zero identically; a nonconstant affine argument only excludes its isolated zero).
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -21029,49 +21037,89 @@ integration.rubi08_01Rule066CoshOfQuadraticBinomialTimesErfcExpansionWithoutSele
 integration.rubi08_01Rule067CoshOfQuadraticBinomialTimesErfiExpansionWithoutSelection	=6265
 integration.rubi08_01Rule029ExpOfQuadraticBinomialTimesErfcExpansionWithoutSelection	=6266
 integration.rubi08_01Rule041ExpOfQuadraticBinomialTimesErfcOverXExpansionWithoutSelection	=6266
-integration.rubi08_01Rule019LinearPowerTimesErfSquaredSubstitutionWithPowerScaling	=6267
-integration.rubi08_01Rule020LinearPowerTimesErfcSquaredSubstitutionWithPowerScaling	=6267
-integration.rubi08_01Rule021LinearPowerTimesErfiSquaredSubstitutionWithPowerScaling	=6267
-integration.rubi08_01Rule019LinearPowerTimesErfSquaredSubstitutionWithConstantPowerBase	=6268
-integration.rubi08_01Rule020LinearPowerTimesErfcSquaredSubstitutionWithConstantPowerBase	=6268
-integration.rubi08_01Rule021LinearPowerTimesErfiSquaredSubstitutionWithConstantPowerBase	=6268
-integration.rubi08_02Rule025SinOfQuadraticBinomialTimesFresnelSExpansionWithNonzeroPhase	=6269
-integration.rubi08_02Rule026CosOfQuadraticBinomialTimesFresnelCExpansionWithNonzeroPhase	=6269
-integration.rubi08_02Rule031CosOfQuadraticBinomialTimesFresnelSExpansionWithNonzeroPhase	=6269
-integration.rubi08_02Rule032SinOfQuadraticBinomialTimesFresnelCExpansionWithNonzeroPhase	=6269
-integration.rubi08_02Rule015LinearPowerTimesFresnelSSquaredSubstitutionWithPowerScaling	=6267
-integration.rubi08_02Rule016LinearPowerTimesFresnelCSquaredSubstitutionWithPowerScaling	=6267
-integration.rubi08_02Rule015LinearPowerTimesFresnelSSquaredSubstitutionWithConstantPowerBase	=6268
-integration.rubi08_02Rule016LinearPowerTimesFresnelCSquaredSubstitutionWithConstantPowerBase	=6268
-integration.rubi08_02Rule011LinearPowerTimesFresnelSReductionWithDenominatorConditions	=6270
-integration.rubi08_02Rule012LinearPowerTimesFresnelCReductionWithDenominatorConditions	=6270
-integration.rubi08_02Rule013XPowerTimesFresnelSSquaredReductionWithDenominatorConditions	=6271
-integration.rubi08_02Rule014XPowerTimesFresnelCSquaredReductionWithDenominatorConditions	=6271
-integration.rubi08_02Rule037XPowerTimesSinOfXSquaredTimesFresnelSReductionWithMatchedPhase	=6272
-integration.rubi08_02Rule038XPowerTimesCosOfXSquaredTimesFresnelCReductionWithMatchedPhase	=6273
+integration.rubi01_01_02_07Rule067LinearPowerTimesPowerOfQuadraticBinomialInLinearSubstitutionNonzeroSlope	=6267	=6268
+integration.rubi01_01_03_05Rule016ThreePowersOfBinomialInLinearSubstitutionNonzeroSlope	=6267	range: the statement has NeQ[u1, 0] in place of RUBI's tests (EqQ[u, v]; EqQ[u, w]; LinearQ[u, x]; NeQ[u, x]) and of the nonzero parameters of its pattern. Only the slope must be nonzero: the Jacobian is u1 and the factors are carried unchanged. At u0 = 0, u1 = 1, all other parameters and x equal to 1, the substitution is the identity and the original formula has a value.
+integration.rubi01_02_01_09Rule021TwoPowersOfQuadraticInLinearTimesQuadraticInLinearSubstitutionNonzeroSlope	=6267	=6268
+integration.rubi01_02_01_09Rule022TwoPowersOfQuadraticInLinearTimesLinearSubstitutionNonzeroSlope	=6267	=6268
+integration.rubi01_02_01_09Rule023TwoPowersOfQuadraticInLinearTimesQuadraticBinomialInLinearSubstitutionNonzeroSlope	=6267	=6268
+integration.rubi01_02_01_09Rule024PowerOfQuadraticBinomialInLinearTimesPowerOfQuadraticInLinearTimesQuadraticInLinearSubstitutionNonzeroSlope	=6267	=6268
+integration.rubi01_02_01_09Rule025PowerOfQuadraticBinomialInLinearTimesPowerOfQuadraticInLinearTimesLinearSubstitutionNonzeroSlope	=6267	=6268
+integration.rubi01_02_01_09Rule026PowerOfQuadraticBinomialInLinearTimesPowerOfQuadraticInLinearTimesQuadraticBinomialInLinearSubstitutionNonzeroSlope	=6267	=6268
+integration.rubi05_03_06Rule024XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewritingRealArcsineCoordinate	=6269
+integration.rubi05_03_06Rule025XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewritingRealArcsineCoordinate	=6269
+integration.rubi05_03_06Rule026XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewritingRealArcsineCoordinate	=6269
+integration.rubi05_03_06Rule027XPowerTimesQuadraticBinomialPowerTimesExpOfArctanRewritingRealArcsineCoordinate	=6269
+integration.rubi05_03_06Rule029FunctionTimesQuadraticBinomialPowerTimesExpOfArctanRewritingRealArcsineCoordinate	=6270
+integration.rubi05_03_06Rule030FunctionTimesQuadraticBinomialPowerTimesExpOfArctanRewritingRealArcsineCoordinate	=6270
+integration.rubi05_03_06Rule033FunctionTimesBinomialPowerTimesExpOfArctanRewritingRealArcsineCoordinate	=6270
+integration.rubi05_03_06Rule035FunctionTimesBinomialPowerTimesExpOfArctanRewritingRealArcsineCoordinate	=6270
+integration.rubi05_03_06Rule037ExpOfArctanOfLinearRewritingRealArcsineCoordinate	=6271
+integration.rubi05_03_06Rule039LinearPowerTimesExpOfArctanOfLinearRewritingRealArcsineCoordinate	=6271
+integration.rubi05_03_06Rule040FunctionTimesQuadraticPowerTimesExpOfArctanOfLinearRewritingRealArcsineCoordinate	Use the bounded real arcsine coordinate and retain the original weight, including any arbitrary function. With a=d=0 and b=c=e=n=p=1, u(x)=x−1 gives a simple zero at x=1. The same parameters at x=1 (with u(x)=1 for a function weight) give a positive real input, while the printed result uses the nonreal bases 1±i.
+integration.rubi05_03_06Version4_16Rule033FunctionTimesBinomialPowerTimesExpOfArctanRewritingRealArcsineCoordinate	=6270
+integration.rubi05_03_06Rule038XPowerTimesExpOfArctanOfLinearSubstitutionRealAngleCoordinate	Substitute y=atan(c(a+bx)) and keep the power of the inverse coordinate intact. Require b and c nonzero for the Jacobian; no integrality or restriction on n is needed. With a=0 and b=c=d=e=m=n=1 (where present), the input is positive with positive derivative at x=1; the printed substitution uses the nonreal bases 1±i and the condition comparing i n to real bounds has no meaning for n=1.
+integration.rubi05_03_06Rule044ExpOfArccotSubstitutionRealAngleCoordinate	=6272
+integration.rubi05_03_06Rule045XPowerTimesExpOfArccotSubstitutionRealAngleCoordinate	=6272
+integration.rubi05_03_06Rule046ExpOfArccotSubstitutionRealAngleCoordinate	=6272
+integration.rubi05_03_06Rule047XPowerTimesExpOfArccotSubstitutionRealAngleCoordinate	=6272
+integration.rubi05_03_06Rule048XPowerTimesExpOfArccotSubstitutionRealAngleCoordinate	=6272
+integration.rubi05_03_06Rule049XPowerTimesExpOfArccotSubstitutionRealAngleCoordinate	=6272
+integration.rubi05_03_06Rule052BinomialPowerTimesExpOfArccotSubstitutionRealAngleCoordinate	=6272
+integration.rubi05_03_06Rule053XPowerTimesBinomialPowerTimesExpOfArccotSubstitutionRealAngleCoordinate	=6272
+integration.rubi05_03_06Rule055XPowerTimesBinomialPowerTimesExpOfArccotSubstitutionRealAngleCoordinate	=6272
+integration.rubi05_03_06Rule068BinomialPowerTimesExpOfArccotSubstitutionRealAngleCoordinate	=6272
+integration.rubi05_03_06Rule069XPowerTimesBinomialPowerTimesExpOfArccotSubstitutionRealAngleCoordinate	=6272
+integration.rubi05_03_06Rule070XPowerTimesBinomialPowerTimesExpOfArccotSubstitutionRealAngleCoordinate	=6272
+integration.rubi05_03_06Rule043FunctionTimesExpOfArccotRewritingRealArcsineCoordinate	=6273
+integration.rubi05_03_06Rule067FunctionTimesBinomialPowerTimesExpOfArccotRewritingRealArcsineCoordinate	=6273
+integration.rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewritingRealArcsineCoordinate	Use the bounded real arcsine coordinate of the reciprocal argument and retain the original weight. With a=0, b=c=n=1, u(x)=x−1 gives a simple zero at x=1. At x=1 with these parameters (and u(x)=1 for a function weight), the real input is positive, but the printed factors use complex bases involving 1±i.
+integration.rubi05_03_06Rule073ExpOfArccotOfLinearRewritingRealArcsineCoordinate	Use the bounded real arcsine coordinate of the reciprocal argument and retain the original weight. With a=0, b=c=n=1, the input has negative derivative at x=1. At x=1 with these parameters (and u(x)=1 for a function weight), the real input is positive, but the printed factors use complex bases involving 1±i.
+integration.rubi05_03_06Rule074XPowerTimesExpOfArccothOfLinearSubstitutionRealPositivePowers	=6274
+integration.rubi05_03_06Rule075LinearPowerTimesExpOfArccothOfLinearRewritingRealPositivePowers	=6274
+integration.rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewritingRealArcsineCoordinate	Use the bounded real arcsine coordinate of the reciprocal argument and retain the original weight. With a=d=0 and b=c=e=n=p=1, u(x)=x−1 gives a simple zero at x=1. At x=1 with these parameters (and u(x)=1 for a function weight), the real input is positive, but the printed factors use complex bases involving 1±i.
+integration.rubi08_01Rule019LinearPowerTimesErfSquaredSubstitutionWithPowerScaling	=6275
+integration.rubi08_01Rule020LinearPowerTimesErfcSquaredSubstitutionWithPowerScaling	=6275
+integration.rubi08_01Rule021LinearPowerTimesErfiSquaredSubstitutionWithPowerScaling	=6275
+integration.rubi08_01Rule019LinearPowerTimesErfSquaredSubstitutionWithConstantPowerBase	=6276
+integration.rubi08_01Rule020LinearPowerTimesErfcSquaredSubstitutionWithConstantPowerBase	=6276
+integration.rubi08_01Rule021LinearPowerTimesErfiSquaredSubstitutionWithConstantPowerBase	=6276
+integration.rubi08_02Rule025SinOfQuadraticBinomialTimesFresnelSExpansionWithNonzeroPhase	=6277
+integration.rubi08_02Rule026CosOfQuadraticBinomialTimesFresnelCExpansionWithNonzeroPhase	=6277
+integration.rubi08_02Rule031CosOfQuadraticBinomialTimesFresnelSExpansionWithNonzeroPhase	=6277
+integration.rubi08_02Rule032SinOfQuadraticBinomialTimesFresnelCExpansionWithNonzeroPhase	=6277
+integration.rubi08_02Rule015LinearPowerTimesFresnelSSquaredSubstitutionWithPowerScaling	=6275
+integration.rubi08_02Rule016LinearPowerTimesFresnelCSquaredSubstitutionWithPowerScaling	=6275
+integration.rubi08_02Rule015LinearPowerTimesFresnelSSquaredSubstitutionWithConstantPowerBase	=6276
+integration.rubi08_02Rule016LinearPowerTimesFresnelCSquaredSubstitutionWithConstantPowerBase	=6276
+integration.rubi08_02Rule011LinearPowerTimesFresnelSReductionWithDenominatorConditions	=6278
+integration.rubi08_02Rule012LinearPowerTimesFresnelCReductionWithDenominatorConditions	=6278
+integration.rubi08_02Rule013XPowerTimesFresnelSSquaredReductionWithDenominatorConditions	=6279
+integration.rubi08_02Rule014XPowerTimesFresnelCSquaredReductionWithDenominatorConditions	=6279
+integration.rubi08_02Rule037XPowerTimesSinOfXSquaredTimesFresnelSReductionWithMatchedPhase	=6280
+integration.rubi08_02Rule038XPowerTimesCosOfXSquaredTimesFresnelCReductionWithMatchedPhase	=6281
 integration.rubi08_02Rule039XPowerTimesSinOfXSquaredTimesFresnelSReductionWithMatchedPhase	range: The written reduction combines the phase d x² with the Fresnel derivative at b x. At b = 1, d = π/4, x = 1 and m = 1/3, the Fresnel angle is π/2 but the reduced trigonometric products use π/4; the resulting derivative differs. At d = π/2 the same fractional order works. At b = d = 0 and x = 1 the source has a value but the written denominator involving b is zero. With b ≠ 0 the matching equation forces d ≠ 0. When d = 0 the written sine contribution vanishes, without requiring matched frequencies. At m = −1, b = 1, d = π/2 and x = 1 the written m + 1 denominator is zero but the source is defined. At m = −2 with the same b, d and x, the written m + 2 denominator is zero but the source is defined.
 integration.rubi08_02Rule040XPowerTimesCosOfXSquaredTimesFresnelCReductionWithMatchedPhase	range: The written reduction combines the phase d x² with the Fresnel derivative at b x. At b = 1, d = π/4, x = 1 and m = 1/3, the Fresnel angle is π/2 but the reduced trigonometric products use π/4; the resulting derivative differs. At d = π/2 the same fractional order works. When b = 0 the differentiated Fresnel factor is constant and the phase equation is not needed. At m = −1, b = 1, d = π/2 and x = 1 the written m + 1 denominator is zero but the source is defined. At m = −2 with the same b, d and x, the written m + 2 denominator is zero but the source is defined.
-integration.rubi08_02Rule045XPowerTimesCosOfXSquaredTimesFresnelSReductionWithMatchedPhase	=6272
-integration.rubi08_02Rule046XPowerTimesSinOfXSquaredTimesFresnelCReductionWithMatchedPhase	=6273
+integration.rubi08_02Rule045XPowerTimesCosOfXSquaredTimesFresnelSReductionWithMatchedPhase	=6280
+integration.rubi08_02Rule046XPowerTimesSinOfXSquaredTimesFresnelCReductionWithMatchedPhase	=6281
 integration.rubi08_02Rule047XPowerTimesCosOfXSquaredTimesFresnelSReductionWithMatchedPhase	range: The written reduction combines the phase d x² with the Fresnel derivative at b x. At b = 1, d = π/4, x = 1 and m = 1/3, the Fresnel angle is π/2 but the reduced trigonometric products use π/4; the resulting derivative differs. At d = π/2 the same fractional order works. At b = d = 0 and x = 1 the source has a value but the written denominator involving b is zero. With b ≠ 0 the matching equation forces d ≠ 0. At m = −1, b = 1, d = π/2 and x = 1 the written m + 1 denominator is zero but the source is defined.
 integration.rubi08_02Rule048XPowerTimesSinOfXSquaredTimesFresnelCReductionWithMatchedPhase	range: The written reduction combines the phase d x² with the Fresnel derivative at b x. At b = 1, d = π/4, x = 1 and m = 1/3, the Fresnel angle is π/2 but the reduced trigonometric products use π/4; the resulting derivative differs. At d = π/2 the same fractional order works. When b = 0 the differentiated Fresnel factor is constant and the phase equation is not needed. When d = 0 the written sine contribution vanishes, without requiring matched frequencies. At m = −1, b = 1, d = π/2 and x = 1 the written m + 1 denominator is zero but the source is defined.
-integration.rubi08_03Rule015XPowerTimesExpIntegralEiSquaredReductionWithDenominatorConditions	=6274
-integration.rubi08_03Rule016XPowerTimesExpIntegralEiSquaredReductionWithDenominatorConditions	=6276
-integration.rubi08_03Rule019XPowerTimesExpTimesExpIntegralEiReductionWithDenominatorConditions	=6275
-integration.rubi08_03Rule020XPowerTimesExpTimesExpIntegralEiReductionWithDenominatorConditions	=6274
-integration.rubi08_04Rule009XPowerTimesSinIntegralSquaredReductionWithDenominatorConditions	=6274
-integration.rubi08_04Rule010XPowerTimesCosIntegralSquaredReductionWithDenominatorConditions	=6274
-integration.rubi08_04Rule011LinearPowerTimesSinIntegralSquaredReductionWithDenominatorConditions	=6276
-integration.rubi08_04Rule012LinearPowerTimesCosIntegralSquaredReductionWithDenominatorConditions	=6276
-integration.rubi08_04Rule018LinearPowerTimesCosTimesCosIntegralReductionWithDenominatorConditions	=6275
-integration.rubi08_04Rule020LinearPowerTimesCosTimesCosIntegralReductionWithDenominatorConditions	=6277
-integration.rubi08_04Rule024LinearPowerTimesSinTimesCosIntegralReductionWithDenominatorConditions	=6275
-integration.rubi08_04Rule026LinearPowerTimesSinTimesCosIntegralReductionWithDenominatorConditions	=6277
-integration.rubi08_04Rule017LinearPowerTimesSinTimesSinIntegralReductionWithDenominatorConditions	=6278
-integration.rubi08_04Rule019LinearPowerTimesSinTimesSinIntegralReductionWithDenominatorConditions	=6279
-integration.rubi08_04Rule023LinearPowerTimesCosTimesSinIntegralReductionWithDenominatorConditions	=6278
-integration.rubi08_04Rule025LinearPowerTimesCosTimesSinIntegralReductionWithDenominatorConditions	=6279
-integration.rubi08_05Rule009XPowerTimesSinhIntegralSquaredReductionWithDenominatorConditions	=6274
-integration.rubi08_05Rule010XPowerTimesCoshIntegralSquaredReductionWithDenominatorConditions	=6274
-integration.rubi08_05Rule011LinearPowerTimesSinhIntegralSquaredReductionWithDenominatorConditions	=6276
-integration.rubi08_05Rule012LinearPowerTimesCoshIntegralSquaredReductionWithDenominatorConditions	=6276
+integration.rubi08_03Rule015XPowerTimesExpIntegralEiSquaredReductionWithDenominatorConditions	=6282
+integration.rubi08_03Rule016XPowerTimesExpIntegralEiSquaredReductionWithDenominatorConditions	=6283
+integration.rubi08_03Rule019XPowerTimesExpTimesExpIntegralEiReductionWithDenominatorConditions	=6284
+integration.rubi08_03Rule020XPowerTimesExpTimesExpIntegralEiReductionWithDenominatorConditions	=6282
+integration.rubi08_04Rule009XPowerTimesSinIntegralSquaredReductionWithDenominatorConditions	=6282
+integration.rubi08_04Rule010XPowerTimesCosIntegralSquaredReductionWithDenominatorConditions	=6282
+integration.rubi08_04Rule011LinearPowerTimesSinIntegralSquaredReductionWithDenominatorConditions	=6283
+integration.rubi08_04Rule012LinearPowerTimesCosIntegralSquaredReductionWithDenominatorConditions	=6283
+integration.rubi08_04Rule018LinearPowerTimesCosTimesCosIntegralReductionWithDenominatorConditions	=6284
+integration.rubi08_04Rule020LinearPowerTimesCosTimesCosIntegralReductionWithDenominatorConditions	=6285
+integration.rubi08_04Rule024LinearPowerTimesSinTimesCosIntegralReductionWithDenominatorConditions	=6284
+integration.rubi08_04Rule026LinearPowerTimesSinTimesCosIntegralReductionWithDenominatorConditions	=6285
+integration.rubi08_04Rule017LinearPowerTimesSinTimesSinIntegralReductionWithDenominatorConditions	=6286
+integration.rubi08_04Rule019LinearPowerTimesSinTimesSinIntegralReductionWithDenominatorConditions	=6287
+integration.rubi08_04Rule023LinearPowerTimesCosTimesSinIntegralReductionWithDenominatorConditions	=6286
+integration.rubi08_04Rule025LinearPowerTimesCosTimesSinIntegralReductionWithDenominatorConditions	=6287
+integration.rubi08_05Rule009XPowerTimesSinhIntegralSquaredReductionWithDenominatorConditions	=6282
+integration.rubi08_05Rule010XPowerTimesCoshIntegralSquaredReductionWithDenominatorConditions	=6282
+integration.rubi08_05Rule011LinearPowerTimesSinhIntegralSquaredReductionWithDenominatorConditions	=6283
+integration.rubi08_05Rule012LinearPowerTimesCoshIntegralSquaredReductionWithDenominatorConditions	=6283

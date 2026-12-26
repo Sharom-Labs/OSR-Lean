@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_01_01.ProofsRules002To057ByRewriting
+public import OSR.Rubi.Chapter01.Section01_01_01_01.ProofsRule014FunctionTimesPowerOfProductOfFunctionAndTwoBinomialPowersRewriting
+public import OSR.Rubi.Chapter01.Section01_01_01_01.ProofsRules009To013OfFunctionByRewriting
 public import OSR.Toolkit.RuleApplicability
 import OSR.Toolkit.IntegerLiterals
 
