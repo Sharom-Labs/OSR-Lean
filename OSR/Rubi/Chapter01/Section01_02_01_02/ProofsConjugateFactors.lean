@@ -152,4 +152,24 @@ theorem rubi01_02_01_02Rule042LinearPowerTimesQuadraticPowerRewritingNondegenera
     CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule042LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected.heads rubi01_02_01_02Rule042LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected .real :=
   rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected_holds_real
 
+/-- Instance: `a = c = d = e = m = p = 1`, `b = 2`, at `x = 1`. -/
+theorem rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected.heads rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected .complex := by
+  refine holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected.heads]) (fun E => ?_) (.inl rfl)
+    (fun E => rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingCorrected_holds_of_laws (InterpretationLaws.complexWithHeads E) (fun _ h => ?_)
+      (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected])))
+  · intro env hc x hx
+    apply rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingCorrected_branch_cuts_thin_complex _ env _ x hx
+    intro q hq
+    apply hc q
+    simp only [rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingCorrected, rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected, List.mem_cons, List.not_mem_nil, or_false] at hq ⊢
+    tauto
+  · slope_values [rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected] at h
+    slope_values [rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingCorrected]
+    exact ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1⟩
+
+/-- Instance: `a = c = d = e = m = p = 1`, `b = 2`, at `x = 1`. -/
+theorem rubi01_02_01_02Rule042LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule042LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected.heads rubi01_02_01_02Rule042LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected .complex :=
+  rubi01_02_01_02Version4_16Rule050LinearPowerTimesQuadraticPowerRewritingNondegenerateCorrected_holds_complex
+
 end OSR.Rubi
