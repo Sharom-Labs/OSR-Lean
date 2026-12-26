@@ -4,6 +4,7 @@ public import OSR.Rubi.Chapter01.Section01_02_01_05.ProofsQuadraticCubeRootAbsol
 public import OSR.Toolkit.BranchCutLogarithm
 import OSR.Rubi.Chapter01.Section01_02_01_05.Lemmas.QuadraticCubeRootArctanLog
 import OSR.Toolkit.BranchCutResult
+import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.CubeRootQuotient
 import OSR.Toolkit.IntegerExponents
 import OSR.Toolkit.InverseTangentSubstitution
