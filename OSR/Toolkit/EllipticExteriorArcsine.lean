@@ -135,4 +135,17 @@ theorem hasDerivAt_elliptic_exterior_arcsine_weighted {a b c d e p r t : ℝ}
   field_simp [hc, ht0, hs]
   ring
 
+/-- The two coefficients of the even-quartic factors, in the order for `a < 0`. -/
+theorem exterior_arcsine_quartic_parameters {a b c D : ℝ} (ha : a < 0) (hD : 0 < D)
+    (hDsq : D ^ 2 = b ^ 2 - 4 * a * c) (hb : (b + D) * a⁻¹ < 0) :
+    let p := -(b + D) * (a⁻¹ * 2⁻¹)
+    let r := -(b - D) * (a⁻¹ * 2⁻¹)
+    0 < p ∧ r < p ∧ ∀ x : ℝ, a + b * x ^ 2 + c * x ^ 4 = -a * ((p * x ^ 2 - 1) * (1 - r * x ^ 2)) := by
+  dsimp only
+  refine ⟨by linarith only [show 0 < -(b + D) * a⁻¹ by rwa [neg_mul, Right.neg_pos_iff]], ?_, fun x => ?_⟩
+  · have h := mul_neg_of_pos_of_neg hD (inv_lt_zero.mpr ha)
+    linarith
+  · field_simp [ha.ne]
+    linear_combination x ^ 4 * hDsq
+
 end OSR.Toolkit
