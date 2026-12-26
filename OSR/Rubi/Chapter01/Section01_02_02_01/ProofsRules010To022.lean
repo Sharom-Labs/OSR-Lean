@@ -2,8 +2,11 @@ module
 
 public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter01.Section01_02_02_01.StatedRules002To042AndVersion4_16Rules001To004
+import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.ExcludedPoints
+import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.LinearCombinationNear
 import OSR.Toolkit.RealRootSigns
 import OSR.Toolkit.ReductionFormula
 
@@ -58,6 +61,67 @@ theorem rubi01_02_02_01Rule022SqrtQuarticClosedFormNondegenerate_holds_real : Ca
       String.reduceEq, not_false_eq_true, Function.update_of_ne, Int.cast_ofNat, Int.cast_neg,
       Int.cast_one, Real.rpow_neg_one, Real.rpow_ofNat]
     exact d
+/-- Instance: `b = c = 1` and `x = 1`. -/
+theorem rubi01_02_02_01Rule022SqrtQuarticClosedFormNondegenerate_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_01Rule022SqrtQuarticClosedFormNondegenerate.heads rubi01_02_02_01Rule022SqrtQuarticClosedFormNondegenerate .complex := by
+  refine ⟨by simp [AllHeadsHaveMeaning, rubi01_02_02_01Rule022SqrtQuarticClosedFormNondegenerate.heads], fun E _ => ⟨?_, ?_⟩⟩
+  · intro env hc t _ e' he'
+    obtain rfl := List.mem_singleton.1 he'
+    exact (eventually_ne_zero_linear 0 (b := 1) one_ne_zero t).mono fun v hv =>
+      ⟨trivial, by simpa [evalWithPowers, rubi01_02_02_01Rule022SqrtQuarticClosedFormNondegenerate, rubi01_02_02_01Rule022SqrtQuarticClosedForm] using hv⟩
+  change AntiderivativeHoldsForAllExponents (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x" rubi01_02_02_01Rule022SqrtQuarticClosedFormNondegenerate.conditions
+    (undefinedAtZerosOf rubi01_02_02_01Rule022SqrtQuarticClosedForm.body [.var "x"]) rubi01_02_02_01Rule022SqrtQuarticClosedForm.result
+  intro env hc t hF
+  have hc0 : env "c" ≠ 0 := by
+    simpa [ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers] using hc (.ne (.var "c") (.int 0)) (by simp [rubi01_02_02_01Rule022SqrtQuarticClosedFormNondegenerate])
+  let Q (v : ℂ) := env "b" * v ^ 2 + env "c" * v ^ 4
+  have hF1 : ∀ᶠ v in 𝓝 t, v ≠ 0 ∧
+      (FieldInterpretation.complex.withHeadInterpretation E).rootDefined (Q v) 2 := by
+    refine hF.mono fun v hv => ?_
+    obtain ⟨h1, h2⟩ := (definedWithPowers_excludedExpressionsNonzero _ _ _ _ _).1 hv
+    have h3 := h2 _ (List.mem_singleton_self _)
+    simp [rubi01_02_02_01Rule022SqrtQuarticClosedForm, DefinedWithPowers, evalWithPowers,
+      PowerExtension.complexWithHeads, Complex.cpow_ofNat] at h1 h3
+    exact ⟨h3, h1⟩
+  have hpos : ∀ᶠ v in 𝓝 t, v ≠ 0 ∧ Q v ∈ Complex.slitPlane := by
+    filter_upwards [hF1.eventually_nhds] with v hv
+    have hd := (((hasStrictDerivAt_pow 2 v).const_mul (env "b")).add
+      ((hasStrictDerivAt_pow 4 v).const_mul (env "c")))
+    have h0 := (InterpretationLawsNearPoint.complexWithHeads E).radicand Q _ v hd
+      (hv.mono fun _ h => h.2) (fun hz hdz => ?_)
+    · exact ⟨hv.self_of_nhds.1, hv.self_of_nhds.2.2.resolve_right h0⟩
+    · have hv0 := hv.self_of_nhds.1
+      have hz' : env "b" * v ^ 2 + env "c" * v ^ 4 = 0 := hz
+      have hdz' : env "b" * (2 * v) + env "c" * (4 * v ^ 3) = 0 := by simpa using hdz
+      exact mul_ne_zero (mul_ne_zero two_ne_zero hc0) (pow_ne_zero 4 hv0)
+        (by linear_combination v * hdz' - 2 * hz')
+  rw [evalWithPowers_excludedExpressionsNonzero]
+  constructor
+  · refine hpos.mono fun v hv => ?_
+    simp [rubi01_02_02_01Rule022SqrtQuarticClosedForm, DefinedWithPowers, evalWithPowers,
+      PowerExtension.complexWithHeads, Complex.cpow_ofNat]
+    exact ⟨.inr (.inl hv.2), .inl ⟨hc0, hv.1⟩⟩
+  · have hv := hpos.self_of_nhds
+    have dQ := ((hasDerivAt_pow 2 t).const_mul (env "b")).add ((hasDerivAt_pow 4 t).const_mul (env "c"))
+    have d3 := (hasDerivAt_pow 3 t).const_mul (3 * env "c")
+    have hn : (3 : ℂ) * env "c" * t ^ 3 ≠ 0 := mul_ne_zero (mul_ne_zero (by norm_num) hc0) (pow_ne_zero 3 hv.1)
+    have hd := ((dQ.cpow_const (c := 3 * 2⁻¹) hv.2).mul (d3.inv hn))
+    simp only [rubi01_02_02_01Rule022SqrtQuarticClosedForm, evalWithPowers,
+      PowerExtension.complexWithHeads, FieldInterpretation.withHeadInterpretation,
+      FieldInterpretation.complex, Function.update_self, ne_eq, String.reduceEq, not_false_eq_true,
+      Function.update_of_ne, Int.cast_ofNat, Int.cast_neg, Int.cast_one, Complex.cpow_neg_one,
+      Complex.cpow_ofNat, intValue_complex_two]
+    refine hd.congr_deriv ?_
+    change 3 * 2⁻¹ * Q t ^ ((3 : ℂ) * 2⁻¹ - 1) * _ * _ + Q t ^ ((3 : ℂ) * 2⁻¹) * _ = _
+    rw [show (3 : ℂ) * 2⁻¹ - 1 = 2⁻¹ by norm_num,
+      show (Q t) ^ ((3 : ℂ) * 2⁻¹) = Q t * (Q t) ^ ((2 : ℂ)⁻¹) by
+        rw [show (3 : ℂ) * 2⁻¹ = 1 + 2⁻¹ by norm_num, Complex.cpow_add _ _ (Complex.slitPlane_ne_zero hv.2), Complex.cpow_one]]
+    change _ = ComplexFunctions.sqrt (Q t)
+    change _ = (Q t) ^ ((2 : ℂ)⁻¹)
+    generalize (Q t) ^ ((2 : ℂ)⁻¹) = z
+    dsimp [Q]
+    push_cast
+    field_simp [hv.1, hc0]
+    ring
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
