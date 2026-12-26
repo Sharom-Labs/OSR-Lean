@@ -1,7 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_02_09.ProofsRules115To116OfTwoLinearPowers
-import Mathlib.Data.String.Basic
+public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules001To116
 import OSR.Toolkit.LiteralSubstitution
 
 @[expose] public section

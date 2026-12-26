@@ -1,7 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_02_09.ProofsRule018TwoLinearPowersOverQuadraticBinomialSubstitution
-import Mathlib.Data.String.Basic
+public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules012To113
+public import OSR.Toolkit.RootSubstitution
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.RootLeaves

@@ -1,9 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_02_09.ProofsRule025TwoLinearPowersTimesQuadraticBinomialPowerRewriting
-import Mathlib.Data.String.Basic
-import OSR.FractionalPower.WithExt
-import OSR.Toolkit.LinearCombinationRoots
+public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRule025
+public import OSR.Toolkit.LinearCombination
 
 @[expose] public section
 noncomputable section
