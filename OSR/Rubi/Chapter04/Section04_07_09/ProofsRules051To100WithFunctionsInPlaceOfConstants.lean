@@ -1,14 +1,14 @@
 module
 
-public import OSR.FractionalPower.WithExt
-public import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules076To100
-public import OSR.Rubi.Chapter04.Section04_07_09.ProofsLinearRewrites
 public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules051To100WithFunctionsInPlaceOfConstants
-public import OSR.Toolkit.ArbitraryFunctions
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.NoInstance
-public import OSR.Toolkit.RewrittenFunctions
-public import OSR.Toolkit.WithoutHeads
+import OSR.FractionalPower.WithExt
+import OSR.Rubi.Chapter04.Section04_07_09.ProofsLinearRewrites
+import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules099To100OfTwoCotsAndOfLinearInCosAndSinOfFunction
+import OSR.Toolkit.ArbitraryFunctions
+import OSR.Toolkit.RewrittenFunctions
+import OSR.Toolkit.WithoutHeads
 
 @[expose] public section
 
