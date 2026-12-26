@@ -2,7 +2,6 @@ module
 
 public import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.AcrossThinCuts
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 @[expose] public section
 

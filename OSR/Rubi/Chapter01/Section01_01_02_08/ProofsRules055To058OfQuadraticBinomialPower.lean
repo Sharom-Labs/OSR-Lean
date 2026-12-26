@@ -1,0 +1,263 @@
+module
+
+public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules001To126
+public import OSR.Toolkit.LinearCombination
+import Mathlib.Data.String.Basic
+import OSR.Toolkit.LinearCombinationRoots
+import OSR.Toolkit.ReductionFormula
+
+@[expose] public section
+noncomputable section
+
+/-! # Rubi section 1.1.2.8: proofs (core v2 layout, docs/core-v2.md) -/
+
+namespace OSR.Rubi
+
+section
+open OSR OSR.Calculus OSR.FractionalPower Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
+variable [CharZero 𝕜]
+
+/-- 1.1.2.8 #122: raising `n` by 1. -/
+theorem rubi01_01_02_08Rule057XTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi01_01_02_08Rule057XTimesLinearPowerTimesQuadraticBinomialPowerReduction.conditions
+      rubi01_01_02_08Rule057XTimesLinearPowerTimesQuadraticBinomialPowerReduction.body
+        rubi01_01_02_08Rule057XTimesLinearPowerTimesQuadraticBinomialPowerReduction.result
+      rubi01_01_02_08Rule057XTimesLinearPowerTimesQuadraticBinomialPowerReduction.integrals := by
+  intro env hcs t hF
+  simp [rubi01_01_02_08Rule057XTimesLinearPowerTimesQuadraticBinomialPowerReduction, ConditionHoldsWithPowers,
+    DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hcs hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "n" = n, env "p" = p at *
+  simp only [K.pow_two, K.pow_neg_one] at *
+  obtain ⟨hba, hbb⟩ := hF
+  obtain ⟨hk1, hn2, hn1, hk2⟩ := hcs
+  have hba0 := K.ne_zero _ _ hba.self_of_nhds
+  have hbb0 := K.ne_zero _ _ hbb.self_of_nhds
+  have hd1 : ∀ᶠ x in 𝓝 t, P.powDefined (c + d * x) (n + 1) :=
+    hba.mono fun x h => K.defined_of_eq_add_int (1) h (by push_cast; ring)
+  have hd2 : ∀ᶠ x in 𝓝 t, P.powDefined (a + b * x ^ 2) (p + 1) :=
+    hbb.mono fun x h => K.defined_of_eq_add_int (1) h (by push_cast; ring)
+  have hg1 : ¬d = 0 := by grind
+  refine ⟨by tauto, fun Φ h1 => ⟨by tauto, ?_⟩⟩
+  refine ((((K.hasDerivAt_comp_div (f := fun v => c + d * v) hba.self_of_nhds
+    (((hasDerivAt_id' t).const_mul _).const_add _)).fun_mul
+    (K.hasDerivAt_comp_div (f := fun v => a + b * v ^ 2) hd2.self_of_nhds
+    ((((hasDerivAt_id' t).fun_pow 2).const_mul _).const_add _))).mul_const _).fun_add
+    (h1.const_mul _)).congr_deriv ?_
+  have hp1 : P.pow (a + b * t ^ 2) (p + 1) = P.pow (a + b * t ^ 2) p * (a + b * t ^ 2) ^ 1 :=
+    K.pow_eq_pow_mul_of_eq_add_nat hbb0 _ _ 1 (by push_cast; ring)
+  have hp2 : P.pow (c + d * t) (n + 1) = P.pow (c + d * t) n * (c + d * t) ^ 1 :=
+    K.pow_eq_pow_mul_of_eq_add_nat hba0 _ _ 1 (by push_cast; ring)
+  simp only [hp1, hp2]
+  clear hba hbb hd1 hd2 h1 hp1 hp2
+  generalize P.pow (a + b * t ^ 2) (p + 1) = W1 at *
+  generalize P.pow (c + d * t) (n + 1) = W2 at *
+  generalize P.pow (a + b * t ^ 2) p = W3 at *
+  generalize P.pow (c + d * t) n = W4 at *
+  generalize hz1 : c + d * t = z1 at *
+  generalize hz2 : a + b * t ^ 2 = z2 at *
+  generalize hw1 : n + p + 1 = w1 at *
+  field_simp
+  subst hw1 hz1 hz2
+  linear_combination W3 * W4 * (mul_eq_zero.2 hk1)
+
+theorem rubi01_01_02_08Rule057XTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_real : rubi01_01_02_08Rule057XTimesLinearPowerTimesQuadraticBinomialPowerReduction.HoldsForAllExponents
+  .real :=
+  rubi01_01_02_08Rule057XTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real
+
+theorem rubi01_01_02_08Rule057XTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_complex : rubi01_01_02_08Rule057XTimesLinearPowerTimesQuadraticBinomialPowerReduction.HoldsForAllExponents
+  .complex :=
+  rubi01_01_02_08Rule057XTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex
+
+end
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
+
+theorem rubi01_01_02_08Rule055XPowerTimesQuadraticBinomialPowerOverLinearReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi01_01_02_08Rule055XPowerTimesQuadraticBinomialPowerOverLinearReduction.conditions rubi01_01_02_08Rule055XPowerTimesQuadraticBinomialPowerOverLinearReduction.body rubi01_01_02_08Rule055XPowerTimesQuadraticBinomialPowerOverLinearReduction.result rubi01_01_02_08Rule055XPowerTimesQuadraticBinomialPowerOverLinearReduction.integrals := by
+  refine L.reduction_holds (derivative% rubi01_01_02_08Rule055XPowerTimesQuadraticBinomialPowerOverLinearReduction) rfl (by decide) fun env hc x hF => ?_
+  simp only [rubi01_01_02_08Rule055XPowerTimesQuadraticBinomialPowerOverLinearReduction, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, IsEmpty.forall_iff, IsDifferentiableTerm] at hc hF ⊢
+  generalize env "m" = m, env "a" = a, env "b" = b, env "p" = p, env "c" = c, env "d" = d at *
+  obtain ⟨hq1, ⟨k1, hi1⟩, Ho1, H1, H2, H3, H4, H5, H6⟩ := hc
+  obtain rfl : m = (-1) * 2 * p + (k1 : 𝕜) := by linear_combination hi1
+  have hn1 : d ^ 2 ≠ 0 := by
+    rw [show d ^ 2 = d ^ 2 by ring]
+    exact pow_ne_zero _ H6
+  obtain rfl : a = -(b * c ^ 2) / d ^ 2 := (eq_div_iff (hn1)).2 (by linear_combination hq1)
+  obtain ⟨⟨H7, H8⟩, H9⟩ := hF
+  have hp1 := L.shift (v := x) (e := (-1) * 2 * p + (k1 : 𝕜) + 1) (r := P.pow x ((-1) * 2
+      * p + (k1 : 𝕜)) * x) 1 1 H7 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := -(b * c ^ 2) / d ^ 2 + b * x ^ 2) (e := p + 1) (r := P.pow (-(b
+      * c ^ 2) / d ^ 2 + b * x ^ 2) p * (-(b * c ^ 2) / d ^ 2 + b * x ^ 2)) 1 1 H8 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp3 := L.shift (v := x) (e := (-1) * 2 * p + (k1 : 𝕜) + 1 + -1) (r := P.pow x ((-1) * 2
+      * p + (k1 : 𝕜))) 1 0 H7 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  have hp4 := L.shift (v := -(b * c ^ 2) / d ^ 2 + b * x ^ 2) (e := p + 1 + -1) (r := P.pow (-(b
+      * c ^ 2) / d ^ 2 + b * x ^ 2) p) 1 0 H8 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2]
+  refine ⟨⟨H7, H8⟩, ⟨⟨⟨hp1.1, hp2.1⟩,
+      mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) (H2)) (H4)) (H9)⟩,
+      mul_ne_zero (mul_ne_zero (by norm_num) (pow_ne_zero _ (H5))) (H4)⟩, ?_⟩
+  generalize P.pow (-(b * c ^ 2) / d ^ 2 + b * x ^ 2) p = X1 at *
+  generalize P.pow x ((-1) * 2 * p + (k1 : 𝕜)) = X2 at *
+  generalize eD1 : c + d * x = D1 at *
+  field_simp
+  subst eD1
+  ring
+
+theorem rubi01_01_02_08Rule055XPowerTimesQuadraticBinomialPowerOverLinearReduction_holds_real : rubi01_01_02_08Rule055XPowerTimesQuadraticBinomialPowerOverLinearReduction.HoldsForAllExponents .real := rubi01_01_02_08Rule055XPowerTimesQuadraticBinomialPowerOverLinearReduction_holds_of_laws InterpretationLaws.real
+
+theorem rubi01_01_02_08Rule055XPowerTimesQuadraticBinomialPowerOverLinearReduction_holds_complex : rubi01_01_02_08Rule055XPowerTimesQuadraticBinomialPowerOverLinearReduction.HoldsForAllExponents .complex := rubi01_01_02_08Rule055XPowerTimesQuadraticBinomialPowerOverLinearReduction_holds_of_laws InterpretationLaws.complex
+
+theorem rubi01_01_02_08Rule058XTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi01_01_02_08Rule058XTimesLinearPowerTimesQuadraticBinomialPowerReduction.conditions rubi01_01_02_08Rule058XTimesLinearPowerTimesQuadraticBinomialPowerReduction.body rubi01_01_02_08Rule058XTimesLinearPowerTimesQuadraticBinomialPowerReduction.result rubi01_01_02_08Rule058XTimesLinearPowerTimesQuadraticBinomialPowerReduction.integrals := by
+  refine L.reduction_holds (derivative% rubi01_01_02_08Rule058XTimesLinearPowerTimesQuadraticBinomialPowerReduction) rfl (by decide) fun env hc x hF => ?_
+  simp only [rubi01_01_02_08Rule058XTimesLinearPowerTimesQuadraticBinomialPowerReduction, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_true, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, IsEmpty.forall_iff, IsDifferentiableTerm] at hc hF ⊢
+  generalize env "c" = c, env "d" = d, env "n" = n, env "a" = a, env "b" = b, env "p" = p at *
+  obtain ⟨hq1, H1, H2, H3, H4, H5, H6, H7⟩ := hc
+  have hn1 : d ^ 2 ≠ 0 := by
+    rw [show d ^ 2 = d ^ 2 by ring]
+    exact pow_ne_zero _ H3
+  obtain rfl : a = -(b * c ^ 2) / d ^ 2 := (eq_div_iff (hn1)).2 (by linear_combination hq1)
+  obtain ⟨H8, H9⟩ := hF
+  have hp1 := L.shift (v := -(b * c ^ 2) / d ^ 2 + b * x ^ 2) (e := p + 1) (r := P.pow (-(b
+      * c ^ 2) / d ^ 2 + b * x ^ 2) p * (-(b * c ^ 2) / d ^ 2 + b * x ^ 2)) 1 1 H9 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_one])
+  have hp2 := L.shift (v := c + d * x) (e := n + -1) (r := P.pow (c + d * x) n * (c + d
+      * x)⁻¹) 1 (-1) H8 rfl
+      (by push_cast; ring) (by simp only [zpow_neg, zpow_ofNat, pow_one])
+  have hp3 := L.shift (v := -(b * c ^ 2) / d ^ 2 + b * x ^ 2) (e := p + 1 + -1) (r := P.pow (-(b
+      * c ^ 2) / d ^ 2 + b * x ^ 2) p) 1 0 H9 rfl
+      (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, pow_one, mul_one])
+  simp only [hp1.2, hp2.2, hp3.2]
+  refine ⟨⟨H8, H9⟩, ⟨⟨⟨H8, hp1.1⟩, mul_ne_zero (H6) (H1)⟩, mul_ne_zero (H3) (H1)⟩, ?_⟩
+  have hx1 : c + d * x ≠ 0 := (L.pow.ne_zero _ _ H8)
+  generalize P.pow (c + d * x) n = X1 at *
+  generalize P.pow (-(b * c ^ 2) / d ^ 2 + b * x ^ 2) p = X2 at *
+  generalize eD1 : c + d * x = D1 at *
+  generalize eD2 : n + 2 * p + 2 = D2 at *
+  field_simp
+  subst eD1 eD2
+  ring
+
+theorem rubi01_01_02_08Rule058XTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_real : rubi01_01_02_08Rule058XTimesLinearPowerTimesQuadraticBinomialPowerReduction.HoldsForAllExponents .real := rubi01_01_02_08Rule058XTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_of_laws InterpretationLaws.real
+
+theorem rubi01_01_02_08Rule058XTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_complex : rubi01_01_02_08Rule058XTimesLinearPowerTimesQuadraticBinomialPowerReduction.HoldsForAllExponents .complex := rubi01_01_02_08Rule058XTimesLinearPowerTimesQuadraticBinomialPowerReduction_holds_of_laws InterpretationLaws.complex
+
+end
+
+end OSR.Rubi
+
+/-! ## Rules proved by a record with the same or weaker conditions -/
+
+/-! ### Results that are linear combinations of integrals -/
+
+namespace OSR.Rubi
+
+section
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
+
+theorem rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewriting.conditions rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewriting.body rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewriting.result rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewriting.integrals := by
+  refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
+  simp only [rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, ite_false, true_and,
+    and_true, Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one, Int.cast_ofNat,
+    Int.cast_zero, IsEmpty.forall_iff] at hc hF ⊢
+  generalize env "e" = e, env "m" = m, env "c" = c, env "d" = d, env "n" = n, env "a" = a,
+      env "b" = b, env "p" = p at *
+  obtain ⟨hq1, ⟨k1, rfl⟩, -, -, H1, H2, H3, H4, H5, H6, H7⟩ := hc
+  have hn1 : d ^ 2 ≠ 0 := by
+    rw [show d ^ 2 = d ^ 2 by ring]
+    exact pow_ne_zero _ H4
+  obtain rfl : a = -(b * c ^ 2) / d ^ 2 := (eq_div_iff (hn1)).2 (by linear_combination hq1)
+  obtain ⟨⟨H8, H9⟩, H10⟩ := hF
+  have hp1 := L.pow_eq_of_zpow_eq (v := c + d * x) (e := (k1 : 𝕜)) (r := (c + d
+      * x) ^ k1) k1 (L.pow.ne_zero _ _ H9)
+      (by ring) (rfl)
+  have hz1 : c ^ (2 * k1) = (c ^ k1) ^ 2 := zpow_eq_of_exponent_shift (n := k1) H3 2 0 (by ring) (by simp only [zpow_ofNat, pow_zero, mul_one])
+  have hp2 := L.pow_eq_of_zpow_eq (v := c) (e := 2 * (k1 : 𝕜)) (r := (c ^ k1) ^ 2) (2 * k1) (H3)
+      (by push_cast; ring) (hz1)
+  have hz2 : d ^ (-(2 * k1)) = ((d ^ k1) ^ 2)⁻¹ := zpow_eq_of_exponent_shift (n := k1) H4 (-2) 0 (by ring) (by simp only [zpow_neg, zpow_ofNat, pow_zero, mul_one])
+  have hp3 := L.pow_eq_of_zpow_eq (v := -(b * c ^ 2) / d ^ 2) (e := (k1 : 𝕜)) (r := (-1 : 𝕜) ^ k1 * b ^ k1
+      * (c ^ k1) ^ 2 * ((d ^ k1) ^ 2)⁻¹) k1 (H5)
+      (by ring) (by
+      rw [show -(b * c ^ 2) / d ^ 2 = (-1 : 𝕜) * b * c ^ (2 : ℤ) * d ^ (-2 : ℤ) by (field_simp),
+          mul_zpow, mul_zpow, mul_zpow, ← zpow_mul c, ← zpow_mul d,
+          show (2 : ℤ) * k1 = 2 * k1 by ring, show (-2 : ℤ) * k1 = -(2 * k1) by ring, hz1, hz2])
+  have hn2 : -c + d * x ≠ 0 := fun h => (L.pow.ne_zero _ _ H10) (by
+    rw [show -(b * c ^ 2) / d ^ 2 + b * x ^ 2 = (-c + d * x) * (b * (c + d
+        * x) / d ^ 2) by (field_simp; ring), h, zero_mul])
+  have hb1 : (-(b * c ^ 2) / d ^ 2 + b * x ^ 2) ^ k1 = b ^ k1 * (-c + d * x) ^ k1 * (c + d
+      * x) ^ k1 * ((d ^ k1) ^ 2)⁻¹ := by
+    rw [show -(b * c ^ 2) / d ^ 2 + b * x ^ 2 = b * (-c + d * x) * (c + d * x)
+        * d ^ (-2 : ℤ) by (field_simp; ring), mul_zpow, mul_zpow, mul_zpow, ← zpow_mul d,
+        show (-2 : ℤ) * k1 = -(2 * k1) by ring, hz2]
+  have hp4 := L.shift (v := -(b * c ^ 2) / d ^ 2 + b
+      * x ^ 2) (e := (k1 : 𝕜) + p) (r := P.pow (-(b * c ^ 2) / d ^ 2 + b * x ^ 2) p * (b ^ k1
+      * (-c + d * x) ^ k1 * (c + d * x) ^ k1 * ((d ^ k1) ^ 2)⁻¹)) 1 k1 H10 rfl
+      (by push_cast; ring) (by rw [hb1]; simp only [zpow_ofNat, pow_one])
+  have hn3 : c + -1 * d * x ≠ 0 := fun h => hn2 (by linear_combination -h)
+  have hp5 := L.pow_eq_of_zpow_eq (v := c + -1 * d * x) (e := (k1 : 𝕜)) (r := (-1 : 𝕜) ^ k1 * (-c + d
+      * x) ^ k1) k1 (hn3)
+      (by ring) (by
+      rw [show c + -1 * d * x = (-1 : 𝕜) * (-c + d * x) by ring, mul_zpow])
+  simp only [hp1.2, hp2.2, hp3.2, hp4.2, hp5.2]
+  have hx1 : d ^ k1 ≠ 0 := (zpow_ne_zero k1 H4)
+  have hn4 : (-1 : 𝕜) ^ k1 * b ^ k1 * (c ^ k1) ^ 2 * ((d ^ k1) ^ 2)⁻¹ ≠ 0 := by
+    rw [show (-1 : 𝕜) ^ k1 * b ^ k1 * (c ^ k1) ^ 2 * ((d ^ k1) ^ 2)⁻¹ = ((-1 : 𝕜) ^ k1 * b ^ k1
+        * (c ^ k1) ^ 2) / ((d ^ k1) ^ 2) by (generalize d ^ k1 = X7 at *; generalize b ^ k1 = X6 at *; generalize (-1 : 𝕜) ^ k1 = X5 at *; generalize c ^ k1 = X4 at *; field_simp)]
+    exact div_ne_zero (mul_ne_zero (mul_ne_zero ((zpow_ne_zero k1 (by norm_num))) ((zpow_ne_zero k1 H6))) (pow_ne_zero _ (zpow_ne_zero k1 H3))) (pow_ne_zero _ (zpow_ne_zero k1 H4))
+  refine ⟨⟨⟨H8, hp4.1⟩, hp5.1,
+      mul_ne_zero ((zpow_ne_zero k1 (by norm_num))) ((zpow_ne_zero k1 hn2))⟩, ⟨hp2.1, hp3.1, hn4⟩,
+      ?_⟩
+  rcases neg_one_zpow_cases (𝕜 := 𝕜) k1 with hsg | hsg
+  · rw [hsg]
+    have hx2 : (-1 : 𝕜) ^ k1 ≠ 0 := (zpow_ne_zero k1 (by norm_num))
+    have hx3 : (-c + d * x) ^ k1 ≠ 0 := (zpow_ne_zero k1 hn2)
+    have hx4 : b ^ k1 ≠ 0 := (zpow_ne_zero k1 H6)
+    have hx5 : c ^ k1 ≠ 0 := (zpow_ne_zero k1 H3)
+    generalize P.pow (e * x) m = X1 at *
+    generalize P.pow (-(b * c ^ 2) / d ^ 2 + b * x ^ 2) p = X2 at *
+    generalize (c + d * x) ^ k1 = X3 at *
+    generalize c ^ k1 = X4 at *
+    generalize b ^ k1 = X6 at *
+    generalize d ^ k1 = X7 at *
+    generalize (-c + d * x) ^ k1 = X8 at *
+    field_simp
+  · rw [hsg]
+    have hx2 : (-1 : 𝕜) ^ k1 ≠ 0 := (zpow_ne_zero k1 (by norm_num))
+    have hx3 : (-c + d * x) ^ k1 ≠ 0 := (zpow_ne_zero k1 hn2)
+    have hx4 : b ^ k1 ≠ 0 := (zpow_ne_zero k1 H6)
+    have hx5 : c ^ k1 ≠ 0 := (zpow_ne_zero k1 H3)
+    generalize P.pow (e * x) m = X1 at *
+    generalize P.pow (-(b * c ^ 2) / d ^ 2 + b * x ^ 2) p = X2 at *
+    generalize (c + d * x) ^ k1 = X3 at *
+    generalize c ^ k1 = X4 at *
+    generalize b ^ k1 = X6 at *
+    generalize d ^ k1 = X7 at *
+    generalize (-c + d * x) ^ k1 = X8 at *
+    field_simp
+
+theorem rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewriting_holds_real : rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewriting.HoldsForAllExponents .real := rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewriting_holds_of_laws InterpretationLaws.real
+
+theorem rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewriting_holds_complex : rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewriting.HoldsForAllExponents .complex := rubi01_01_02_08Rule056XPowerTimesLinearPowerTimesQuadraticBinomialPowerRewriting_holds_of_laws InterpretationLaws.complex
+
+end
+
+end OSR.Rubi
