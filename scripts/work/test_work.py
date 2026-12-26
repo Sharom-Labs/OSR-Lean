@@ -394,11 +394,12 @@ class Claims(unittest.TestCase):
     def test_scope(self):
         held = {self.unit: claims.Claim(self.unit, "ann", D(2027, 1, 1))}
         ok = [("M", "OSR/Rubi/Chapter01/Section01_01_01_02/ProofsRules030To051.lean"), ("A", "OSR/Rubi/Chapter01/Section01_01_01_02/Lemmas/Scaling.lean"),
-              ("A", "OSR/Toolkit/PowerSums.lean")]
+              ("A", "OSR/Toolkit/PowerSums.lean"), ("A", "OSR/Rubi/Chapter01/Section01_01_01_02/ProofsHalfPowers.lean")]
         self.assertEqual(claims.scope("ann", ok, held), [])
         bad = [("M", "OSR/Rubi/Chapter01/Section01_01_01_02/ProofsRules001To029.lean"), ("M", "OSR/Rubi/Chapter01/Section01_01_01_02/Stated.lean"),
                ("M", "OSR/Rubi/Chapter01/Section01_01_01_02/Lemmas.lean"), ("M", "justfile"),
-               ("A", "OSR/Rubi/Chapter01/Section01_01_01_03/Lemmas/Other.lean"), ("M", "OSR/Toolkit/Existing.lean")]
+               ("A", "OSR/Rubi/Chapter01/Section01_01_01_03/Lemmas/Other.lean"), ("A", "OSR/Rubi/Chapter01/Section01_01_01_03/ProofsOther.lean"), ("A", "OSR/Rubi/Chapter01/Section01_01_01_02/StatedOther.lean"),
+               ("M", "OSR/Toolkit/Existing.lean")]
         self.assertEqual(len(claims.scope("ann", bad, held)), len(bad))
         self.assertEqual(len(claims.scope("bob", ok[:1], held)), 1)
 
@@ -425,9 +426,9 @@ class Claims(unittest.TestCase):
         held = {self.unit: claims.Claim(self.unit, "ann", D(2027, 1, 1))}
         rows, notes = claims.LAYOUT_PATH, claims.NOTES_PATH
 
-        def problems(new_rows, new_notes="", who="ann"):
+        def problems(new_rows, new_notes="", who="ann", files=()):
             texts = {rows: (base, new_rows), notes: ("# notes\n", "# notes\n" + new_notes)}
-            return claims.scope(who, [("M", rows), ("M", notes)], held, texts)
+            return claims.scope(who, [("M", rows), ("M", notes), *(("A", f) for f in files)], held, texts)
         self.assertEqual(problems(head + parent + variant + last, note), [])
         self.assertTrue(problems(head + parent + variant + last, note, who="bob"))
         self.assertTrue(problems(head + variant + last, note))                      # parent removed
@@ -435,6 +436,12 @@ class Claims(unittest.TestCase):
         self.assertTrue(problems(base + row("integration.rubi01Rule007X", "rubi01Rule007X")))          # not a variant
         self.assertTrue(problems(base + variant.replace("ProofsRules030To051", "ProofsRules001To029")))     # other module
         self.assertTrue(problems(base + variant.replace("Nondegenerate_holds_real", "_holds_real")))
+        moved = variant.replace("ProofsRules030To051", "ProofsHalfPowers")          # in a new proofs file
+        file = "OSR/Rubi/Chapter01/Section01_01_01_02/ProofsHalfPowers.lean"
+        self.assertEqual(problems(base + moved, note, files=[file]), [])
+        self.assertTrue(problems(base + moved, note))                               # which isn't in the change
+        self.assertTrue(problems(base + variant.replace("Section01_01_01_02.ProofsRules030To051", "Section01_01_01_03.ProofsNew"), note,
+                                 files=["OSR/Rubi/Chapter01/Section01_01_01_03/ProofsNew.lean"]))
         self.assertTrue(problems(base, note))                                       # note without row
         self.assertTrue(problems(base + variant, "=9\tshared\n"))
         self.assertTrue(claims.scope("ann", [("M", rows)], held))                   # texts not given

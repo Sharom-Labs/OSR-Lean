@@ -161,7 +161,7 @@ then by what it does:
 | Rule 32 of section 4.7.4 in release 4.17.3.0 | `rubi04_07_04Rule032…`, in the namespace `OSR.Rubi`; its id is `integration.` and the same name |
 | A rule that only the later rule list has, or only 4.16.1 | `rubi04_07_04UnreleasedRule…`, `rubi04_07_04Version4_16Rule…` |
 | What it does, the last words | `ClosedForm`, `Reduction` (to integrals of the same kind), `Expansion` (a sum of integrals), `Rewriting`, `Substitution`, `ByParts`, `Unevaluated` |
-| A variant | the whole name of its rule, and how it differs: `…ReductionNondegenerate`, `…ReductionCorrected` |
+| A variant | the whole name of its rule, and how it differs: `…ReductionNondegenerate`, `…ReductionCorrected`, `…ReductionAwayFromBranchCuts` |
 | Proof, for every exponent | `<rule>_holds_real`, `<rule>_holds_complex`: `<rule>.HoldsForAllExponents .real`, or `CalculusRule.HoldsForAllExponentsWithHeads <rule>.heads <rule> .real` for a rule with open heads |
 | Proof, only for integer exponents | `<rule>_holds_real_integer_exponents`: `<rule>.Holds .real`, or `CalculusRule.HoldsForIntegerExponentsWithHeads <rule>.heads <rule> .real` |
 | Counterexample | the same with `_not_holds_`: `<rule>_not_holds_real_integer_exponents` |
@@ -263,6 +263,8 @@ whole family: `not_antiderivativeHoldsUnderConditions_of_result_not_defined`, `n
   `integration.rubi07_01_01Rule002PowerOfLinearInArcsinhReductionListCopyNondegenerate`, and the same `legacyId`.
 - In [`data/layout-v2.tsv`](data/layout-v2.tsv), below the parent's row, add a
   copy of that row with the new id, declaration, and theorem names.
+  If the unit is long, put the variant into a new file `Proofs<Topic>.lean` in the same folder instead,
+  and name that file's module in the row, for the statement and for the proofs.
 - In [`data/rule-notes.tsv`](data/rule-notes.tsv), next to another rule of the
   section, add a line: the id, a tab, and a note that says what was added and
   names the parent, which stays refuted. For example: `strengthened: the
@@ -319,7 +321,8 @@ A proof of the wrong statement is worse than no proof. These are hard rules:
 A pull request is ready for review when:
 
 1. It edits only files of units you hold, plus new `Lemmas/<Name>.lean` or
-   `OSR/Toolkit/<Name>.lean` files, and the rows and notes of new variants. `just scope YOUR_HANDLE` checks this.
+   `OSR/Toolkit/<Name>.lean` files, new `Proofs<Topic>.lean` files in the folder of such a unit,
+   and the rows and notes of new variants. `just scope YOUR_HANDLE` checks this.
 2. `just verify-changed` passes. It builds what changed, scans the added
    lines, and runs the export audit, which finds each new theorem by name in
    its unit and checks its type and axioms.
