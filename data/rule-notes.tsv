@@ -19790,3 +19790,9 @@ integration.rubi04_03_07Rule018CotPowerTimesPowerOfBinomialInTanRewritingFullSou
 integration.rubi04_03_07Rule025CscPowerTimesPowerOfBinomialInTanRewritingFullSourceDomain	=6123
 integration.rubi04_01_00_02Rule015CosPowerTimesTanPowerRewritingFullSourceDomain	=6124
 integration.rubi04_01_00_02Rule031CscPowerTimesTanPowerRewritingFullSourceDomain	=6124
+integration.rubi04_05_01_02Rule086CosPowerTimesPowerOfLinearInSecRewritingFullSourceDomain	=6123
+integration.rubi04_05_07Rule018CosPowerTimesPowerOfBinomialInSecRewritingFullSourceDomain	=6123
+integration.rubi04_05_07Rule032CscPowerTimesPowerOfBinomialInSecRewritingFullSourceDomain	=6123
+integration.rubi04_05_07Rule026CotPowerTimesPowerOfBinomialInSecRewritingFullSourceDomain	=6123
+integration.rubi04_03_01_03Rule004CscPowerTimesPowerOfLinearInTanRewritingFullSourceDomain	=6123
+integration.rubi04_05_01_01Rule007CscPowerRewritingFullSourceDomain	At x=0, c=pi/4, b=-1 and all other parameters 1, the reciprocal base is negative real while the source is locally defined; use k(m)=1 where present. The source power certifies the reciprocal power at the opposite order everywhere, not just at integral n. The extracted factor is 1. No scale or slope test is needed beyond the source domain. This does not fill the cosecant pole: at x=0 and c=0 the source is undefined.
