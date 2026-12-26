@@ -37,7 +37,8 @@ def chart (r : CalculusRule) (cot : Bool) : CalculusRule :=
     description := "Real rational tangent or cotangent chart in place of isotropic hypergeometric factorization"
     conditions := [.eq (add (.var "m") (.var "n")) (.int 0), .ne (.var "d") (.int 0)] }
 
-private theorem ratio_power {u s n : ℝ} (hu : RealPowerIsDefined u n) (hs : RealPowerIsDefined s (-n)) :
+/-- Divide the bases when the source exponents are opposite, without changing their real power domains. -/
+theorem ratio_power {u s n : ℝ} (hu : RealPowerIsDefined u n) (hs : RealPowerIsDefined s (-n)) :
     RealPowerIsDefined (u / s) n ∧ (u / s) ^ n = s ^ (-n) * u ^ n := by
   by_cases h : ∃ k : ℤ, n = k
   · obtain ⟨k, rfl⟩ := h
