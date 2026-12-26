@@ -4,6 +4,7 @@ public import OSR.Heads.EllipticE
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import OSR.SymDeriv
 import OSR.Toolkit.EllipticArctan
+import OSR.Toolkit.EllipticRoot
 
 @[expose] public section
 noncomputable section
@@ -138,5 +139,64 @@ theorem branchCutsAreThin_of_single_arctan_quartic {E : HeadInterpretation ℂ} 
     refine ⟨hv.1.congr_of_eventuallyEq ?_, hv.2⟩
     have hC : ContinuousAt (fun y : ℂ => 1 + (q * y) ^ 2) v := by fun_prop
     exact (hC.eventually_ne hu).mono fun y hy => (hV y hy).2
+
+/-- The discriminant of the quadratic in `x²`. -/
+def quarticArctanDiscriminant : Expr :=
+  .app2 .add (.pow (.var "b") (.int 2)) (.app2 .mul (.app2 .mul (.int (-4)) (.var "a")) (.var "c"))
+
+/-- `b ± sqrt(b² - 4ac)`, with `negative` selecting the minus sign. -/
+def quarticArctanCoefficient (negative : Bool) : Expr :=
+  let s := Expr.app2 .root quarticArctanDiscriminant (.int 2)
+  .app2 .add (.var "b") (if negative then .app2 .mul (.int (-1)) s else s)
+
+/-- `2a + (b ± sqrt(b² - 4ac))x²`. -/
+def quarticArctanFactor (negative : Bool) : Expr :=
+  .app2 .add (.app2 .mul (.int 2) (.var "a"))
+    (.app2 .mul (quarticArctanCoefficient negative) (.pow (.var "x") (.int 2)))
+
+/-- The arctangent's cut radicand, normalized to take the value one at zero. -/
+def quarticArctanCut (negative : Bool) : Expr :=
+  .app2 .mul (quarticArctanFactor negative) (.pow (.app2 .mul (.int 2) (.var "a")) (.int (-1)))
+
+/-- The elliptic kernel's cut radicand is the ratio of the two factors. -/
+def quarticArctanEllipticCut (negative : Bool) : Expr :=
+  .app2 .mul (quarticArctanFactor (!negative)) (.pow (quarticArctanFactor negative) (.int (-1)))
+
+/-- Coefficients obtained by choosing either sign of the discriminant square root. -/
+theorem singleArctanQuarticCoefficients (E : HeadInterpretation ℂ) {a b c s : ℂ}
+    (ha : a ≠ 0) (hc : c ≠ 0) (hs : s ≠ 0) (hsq : s ^ 2 = b ^ 2 + -(4 * a * c))
+    (hp : (FieldInterpretation.complex.withHeadInterpretation E).lt 0 ((b + s) * a⁻¹)) :
+    let I := FieldInterpretation.complex.withHeadInterpretation E
+    let q := I.root ((b + s) * (a⁻¹ * 2⁻¹)) 2
+    let r := (b - s) * (a⁻¹ * 2⁻¹)
+    let m := 2 * s * (b + s)⁻¹
+    I.rootDefined ((b + s) * (a⁻¹ * 2⁻¹)) 2 ∧ q ≠ 0 ∧ r ≠ 0 ∧ m ≠ 0 ∧ b + s ≠ 0 ∧
+      q ^ 2 = (b + s) * (a⁻¹ * 2⁻¹) ∧ b = a * (q ^ 2 + r) ∧ c = a * q ^ 2 * r ∧ m = 1 - r / q ^ 2 := by
+  dsimp only
+  let I := FieldInterpretation.complex.withHeadInterpretation E
+  let R := EllipticRadicandLaws.complex E
+  let z := (b + s) * a⁻¹
+  have hz : I.lt 0 z := hp
+  obtain ⟨-, hzim, hzre⟩ := hz
+  have hpos : I.lt 0 (z * 2⁻¹) := by
+    refine ⟨?_, ?_, ?_⟩
+    · norm_num [Complex.mul_im]
+    · norm_num [Complex.mul_im, hzim]
+    · norm_num [Complex.mul_re] at *
+      positivity
+  have hpos' : I.lt 0 ((b + s) * (a⁻¹ * 2⁻¹)) := by simpa only [z, mul_assoc] using hpos
+  obtain ⟨hD, hj⟩ := R.pos _ hpos'
+  have hq2 := R.sq _ hD
+  have hbs : b + s ≠ 0 := fun h => hj (by rw [h, zero_mul])
+  have hbr : b - s ≠ 0 := by
+    intro h
+    have h' : b = s := sub_eq_zero.1 h
+    rw [h'] at hsq
+    exact (mul_ne_zero (mul_ne_zero (by norm_num : (4 : ℂ) ≠ 0) ha) hc) (by linear_combination hsq)
+  refine ⟨hD, R.root_ne_zero hD hj, mul_ne_zero hbr (mul_ne_zero (inv_ne_zero ha) (by norm_num)),
+    mul_ne_zero (mul_ne_zero (by norm_num) hs) (inv_ne_zero hbs), hbs, hq2, ?_, ?_, ?_⟩
+  · rw [hq2]; field_simp [ha]; ring
+  · rw [hq2]; field_simp [ha]; linear_combination hsq
+  · rw [hq2]; field_simp [ha, hbs]; ring
 
 end OSR.Toolkit
