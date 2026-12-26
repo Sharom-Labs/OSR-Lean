@@ -1,12 +1,10 @@
 module
 
 public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules067To085WithPowersOfCsc
-public import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules065To070WithPowersOfCscAndLinearInCsc
-public import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules071To073OfSqrtOfLinearInCsc
-public import OSR.Toolkit.CosecantReduction
+public import OSR.Toolkit.TrigReduction
 import OSR.Toolkit.CarriedIntegrand
+import OSR.Toolkit.CosecantReduction
 import OSR.Toolkit.SubstitutionRule
-import OSR.Toolkit.Trigonometric
 
 @[expose] public section
 noncomputable section
@@ -18,7 +16,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
-private theorem cscRadicandEventuallyNonzero {cs : List Condition} {F : Expr}
+private theorem csc_radicand_eventually_nonzero {cs : List Condition} {F : Expr}
     (C : TrigAndExpLaws I)
     (h : ∀ env : String → 𝕜, (∀ c ∈ cs, ConditionHoldsWithPowers I P env c) →
       (env "a" ≠ 0 ∨ env "b" ≠ 0) ∧ env "f" ≠ 0) :
@@ -127,7 +125,7 @@ theorem rubi04_05_01_02Rule070SqrtOfLinearInCscTimesCscPowerReductionWithDenomin
 
 theorem rubi04_05_01_02Rule070SqrtOfLinearInCscTimesCscPowerReductionWithDenominatorConditions_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_02Rule070SqrtOfLinearInCscTimesCscPowerReductionWithDenominatorConditions.heads rubi04_05_01_02Rule070SqrtOfLinearInCscTimesCscPowerReductionWithDenominatorConditions .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_05_01_02Rule070SqrtOfLinearInCscTimesCscPowerReductionWithDenominatorConditions.heads], fun E _ => ⟨?_, ?_⟩⟩
-  · apply cscRadicandEventuallyNonzero (TrigAndExpLaws.realWithHeads E)
+  · apply csc_radicand_eventually_nonzero (TrigAndExpLaws.realWithHeads E)
     intro env hc
     have hab := hc _ (List.mem_of_getElem? (i := 0) rfl)
     have hf := env_ne_zero_of_condition_ne_zero (hc _ (List.mem_of_getElem? (i := 1) rfl))
@@ -136,7 +134,7 @@ theorem rubi04_05_01_02Rule070SqrtOfLinearInCscTimesCscPowerReductionWithDenomin
 
 theorem rubi04_05_01_02Rule070SqrtOfLinearInCscTimesCscPowerReductionWithDenominatorConditions_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_02Rule070SqrtOfLinearInCscTimesCscPowerReductionWithDenominatorConditions.heads rubi04_05_01_02Rule070SqrtOfLinearInCscTimesCscPowerReductionWithDenominatorConditions .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_05_01_02Rule070SqrtOfLinearInCscTimesCscPowerReductionWithDenominatorConditions.heads], fun E _ => ⟨?_, ?_⟩⟩
-  · apply cscRadicandEventuallyNonzero (TrigAndExpLaws.complexWithHeads E)
+  · apply csc_radicand_eventually_nonzero (TrigAndExpLaws.complexWithHeads E)
     intro env hc
     have hab := hc _ (List.mem_of_getElem? (i := 0) rfl)
     have hf := env_ne_zero_of_condition_ne_zero (hc _ (List.mem_of_getElem? (i := 1) rfl))
@@ -211,7 +209,7 @@ theorem rubi04_05_01_02Rule072SqrtOfLinearInCscTimesCscPowerReductionWithDenomin
 
 theorem rubi04_05_01_02Rule072SqrtOfLinearInCscTimesCscPowerReductionWithDenominatorConditions_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_02Rule072SqrtOfLinearInCscTimesCscPowerReductionWithDenominatorConditions.heads rubi04_05_01_02Rule072SqrtOfLinearInCscTimesCscPowerReductionWithDenominatorConditions .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_05_01_02Rule072SqrtOfLinearInCscTimesCscPowerReductionWithDenominatorConditions.heads], fun E _ => ⟨?_, ?_⟩⟩
-  · apply cscRadicandEventuallyNonzero (TrigAndExpLaws.realWithHeads E)
+  · apply csc_radicand_eventually_nonzero (TrigAndExpLaws.realWithHeads E)
     intro env hc
     have hab := hc _ (List.mem_of_getElem? (i := 0) rfl)
     have hf := env_ne_zero_of_condition_ne_zero (hc _ (List.mem_of_getElem? (i := 1) rfl))
@@ -220,7 +218,7 @@ theorem rubi04_05_01_02Rule072SqrtOfLinearInCscTimesCscPowerReductionWithDenomin
 
 theorem rubi04_05_01_02Rule072SqrtOfLinearInCscTimesCscPowerReductionWithDenominatorConditions_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_05_01_02Rule072SqrtOfLinearInCscTimesCscPowerReductionWithDenominatorConditions.heads rubi04_05_01_02Rule072SqrtOfLinearInCscTimesCscPowerReductionWithDenominatorConditions .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi04_05_01_02Rule072SqrtOfLinearInCscTimesCscPowerReductionWithDenominatorConditions.heads], fun E _ => ⟨?_, ?_⟩⟩
-  · apply cscRadicandEventuallyNonzero (TrigAndExpLaws.complexWithHeads E)
+  · apply csc_radicand_eventually_nonzero (TrigAndExpLaws.complexWithHeads E)
     intro env hc
     have hab := hc _ (List.mem_of_getElem? (i := 0) rfl)
     have hf := env_ne_zero_of_condition_ne_zero (hc _ (List.mem_of_getElem? (i := 1) rfl))

@@ -2,10 +2,8 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules017To030WithPowersOfLinearInCscAndCsc
 public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules031To050WithPowersOfCscAndLinearInCsc
-public import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules029To031OfPowerOfLinearInCscAndCscPowerByReduction
-public import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules037To038OfCscPowerByReduction
-public import OSR.Toolkit.CosecantReduction
-import OSR.Toolkit.Trigonometric
+public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.TrigReduction
 
 @[expose] public section
 noncomputable section

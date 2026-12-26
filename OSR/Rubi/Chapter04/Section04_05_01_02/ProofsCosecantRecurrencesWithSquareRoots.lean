@@ -2,12 +2,10 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules017To030WithPowersOfLinearInCscAndCsc
 public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules067To085WithPowersOfCsc
-public import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules016To019OfSqrtOfLinearInCsc
-public import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules077To085OfCscPower
-public import OSR.Toolkit.CosecantReduction
+public import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.CarriedIntegrand
+import OSR.Toolkit.CosecantReduction
 import OSR.Toolkit.SubstitutionRule
-import OSR.Toolkit.Trigonometric
 
 @[expose] public section
 noncomputable section
