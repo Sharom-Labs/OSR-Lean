@@ -35,6 +35,28 @@ theorem hasDerivAt_cube_root_quotient {y : ℝ} (h : y ≠ 1) :
   field_simp [y2']
   ring
 
+/-- The derivative of `-√3 arctan(1/√3 + 2 y/√3) + 3/2 ln|y - 1|`, the antiderivative in the rules with a cube root of a quotient. -/
+theorem hasDerivAt_cube_root_quotient_add_log {y : ℝ} (h : y ≠ 1) :
+    HasDerivAt (fun y => -1 * √3 * Real.arctan (1 * (√3)⁻¹ + 2 * y * (√3)⁻¹) + 3 * 2⁻¹ * Real.log (y - 1))
+      ((3 * 2⁻¹) * (y ^ 2 + 2) * (y ^ 3 - 1)⁻¹) y := by
+  have s0 : √(3 : ℝ) ≠ 0 := (Real.sqrt_pos.2 (by norm_num)).ne'
+  have s2 : √(3 : ℝ) ^ 2 = 3 := Real.sq_sqrt (by norm_num)
+  have y1 : y - 1 ≠ 0 := sub_ne_zero.2 h
+  have y2 : y ^ 2 + y + 1 ≠ 0 := by nlinarith [sq_nonneg (2 * y + 1)]
+  have y3 : y ^ 3 - 1 ≠ 0 := by rw [show y ^ 3 - 1 = (y - 1) * (y ^ 2 + y + 1) by ring]; exact mul_ne_zero y1 y2
+  have h1 : HasDerivAt (fun y : ℝ => 1 * (√3)⁻¹ + 2 * y * (√3)⁻¹) (2 * (√3)⁻¹) y :=
+    ((((hasDerivAt_id' y).const_mul 2).mul_const (√3)⁻¹).const_add (1 * (√3)⁻¹)).congr_deriv (by ring)
+  have h2 : HasDerivAt (fun y : ℝ => y - 1) 1 y := (hasDerivAt_id' y).sub_const 1
+  refine ((h1.arctan.const_mul (-1 * √3)).add ((h2.log y1).const_mul (3 * 2⁻¹))).congr_deriv ?_
+  have e : 1 + (1 * (√(3 : ℝ))⁻¹ + 2 * y * (√3)⁻¹) ^ 2 = 4 * 3⁻¹ * (y ^ 2 + y + 1) := by
+    rw [show (1 * (√(3 : ℝ))⁻¹ + 2 * y * (√3)⁻¹) ^ 2 = (1 + 2 * y) ^ 2 * (√3 ^ 2)⁻¹ by field_simp, s2]; ring
+  rw [e, show y ^ 3 - 1 = (y - 1) * (y ^ 2 + y + 1) by ring]
+  have y2' : 1 + y + y ^ 2 ≠ 0 := by convert y2 using 1; ring
+  field_simp [y1, y2]
+  ring_nf
+  field_simp [y2']
+  ring
+
 /-- `y = q u^(1/3)/v^(1/3)` for linear `u`, `v`: its cube and its derivative. -/
 theorem cube_root_quotient_pow_three_and_hasDerivAt {b d u v q : ℝ} {U V : ℝ → ℝ} {x : ℝ} (hU : HasDerivAt U b x) (hV : HasDerivAt V d x) (eu : U x = u) (ev : V x = v)
     (u0 : 0 < u) (v0 : 0 < v) :
@@ -113,5 +135,62 @@ theorem cube_root_quotient_linear_value {q b d f r t w δ ε ρ : ℝ} (hq : q ^
   have hρ : r ^ 3 * d - t ^ 3 * b ≠ 0 := by convert ρ0 using 1; ring
   field_simp
   ring_nf
+
+/-- Derivative of the second quotient, with the square of the numerator root. -/
+theorem cube_root_squared_quotient_hasDerivAt {V W : ℝ → ℝ} {x d f q : ℝ}
+    (hV : HasDerivAt V d x) (hW : HasDerivAt W f x) (hv : 0 < V x) (hw : 0 < W x) :
+    HasDerivAt (fun v => q * V v ^ (2 * 3⁻¹ : ℝ) * (W v ^ (1 * 3⁻¹ : ℝ))⁻¹)
+      (q * V x ^ (2 * 3⁻¹ : ℝ) * (W x ^ (1 * 3⁻¹ : ℝ))⁻¹ *
+        (3⁻¹ * (2 * d * W x - f * V x) * (V x * W x)⁻¹)) x := by
+  have hV' := hV.rpow_const (p := (2 * 3⁻¹ : ℝ)) (.inl hv.ne')
+  have r0 : W x ^ (1 * 3⁻¹ : ℝ) ≠ 0 := (Real.rpow_pos_of_pos hw _).ne'
+  have hW' := (hW.rpow_const (p := (1 * 3⁻¹ : ℝ)) (.inl hw.ne')).inv r0
+  refine ((hV'.const_mul q).mul hW').congr_deriv ?_
+  simp only [Pi.inv_apply]
+  rw [Real.rpow_sub_one hv.ne', Real.rpow_sub_one hw.ne']
+  have v0 := hv.ne'
+  have w0 := hw.ne'
+  generalize V x ^ (2 * 3⁻¹ : ℝ) = A at *
+  generalize W x ^ (1 * 3⁻¹ : ℝ) = B at *
+  field_simp
+  ring
+
+/-- For the squared-root quotient, the condition on the three slopes cancels the apparent pole at `y = 1`. -/
+theorem cube_root_squared_quotient_value {b d f u v w q ρ y : ℝ}
+    (b0 : b ≠ 0) (d0 : d ≠ 0) (q0 : q ≠ 0) (ρ0 : ρ ≠ 0)
+    (u0 : u ≠ 0) (v0 : v ≠ 0) (w0 : w ≠ 0)
+    (hρ : ρ = b * v - d * u) (h : 2 * b * d * w - b * f * v - d * f * u = 0)
+    (hq : q ^ 3 * ρ ^ 2 = b * (b * w - f * u)) (hy : y ^ 3 * w = q ^ 3 * v ^ 2) :
+    y ^ 3 ≠ 1 ∧
+      (2 * q * ρ)⁻¹ * (-b * u⁻¹ + (3 * 2⁻¹) * (y ^ 2 + 2) * (y ^ 3 - 1)⁻¹ *
+        (y * (3⁻¹ * (2 * d * w - f * v) * (v * w)⁻¹)) + 2⁻¹ * (f * w⁻¹)) = y / (q * u * v) := by
+  have hf : 2 * d * q ^ 3 * ρ = b * f := by
+    apply (mul_left_cancel₀ ρ0)
+    linear_combination 2 * d * hq + b * h - b * f * hρ
+  have hfw : q ^ 3 * ρ * v - b * w = -(f * u) / 2 := by
+    apply (mul_left_cancel₀ (mul_ne_zero two_ne_zero d0))
+    linear_combination v * hf - h
+  have hw : q ^ 3 * v ^ 2 - w = q ^ 3 * d ^ 2 * u ^ 2 / b ^ 2 := by
+    apply (mul_left_cancel₀ (pow_ne_zero 2 b0))
+    simp only [mul_div_cancel₀ _ (pow_ne_zero 2 b0)]
+    linear_combination b * hfw + u / 2 * hf - q ^ 3 * (b * v + d * u) * hρ
+  have hy' : (y ^ 3 - 1) * w = q ^ 3 * d ^ 2 * u ^ 2 / b ^ 2 := by linear_combination hy + hw
+  have yn : y ^ 3 - 1 ≠ 0 := by
+    intro hz
+    rw [hz, zero_mul] at hy'
+    exact (div_ne_zero (mul_ne_zero (mul_ne_zero (pow_ne_zero _ q0) (pow_ne_zero _ d0)) (pow_ne_zero _ u0)) (pow_ne_zero _ b0)) hy'.symm
+  have hr : (y ^ 3 - 1)⁻¹ * ((2 * d * w - f * v) * (v * w)⁻¹) = 2 * ρ / (u * v) := by
+    field_simp
+    linear_combination (norm := skip) u / b * h - d * u ^ 2 / b ^ 2 * hf - 2 * ρ * hy'
+    field_simp
+    ring
+  refine ⟨sub_ne_zero.mp yn, ?_⟩
+  have cancel : -b * u⁻¹ + ρ * y ^ 3 / (u * v) + 2⁻¹ * (f * w⁻¹) = 0 := by
+    field_simp
+    linear_combination 2 * ρ * hy + 2 * v * hfw
+  rw [show (3 * 2⁻¹) * (y ^ 2 + 2) * (y ^ 3 - 1)⁻¹ * (y * (3⁻¹ * (2 * d * w - f * v) * (v * w)⁻¹)) =
+      2⁻¹ * (y ^ 2 + 2) * y * ((y ^ 3 - 1)⁻¹ * ((2 * d * w - f * v) * (v * w)⁻¹)) by ring, hr]
+  field_simp at cancel ⊢
+  linear_combination cancel
 
 end OSR.Toolkit
