@@ -1,8 +1,11 @@
 module
 
 public import OSR.Heads.EllipticE
+public import OSR.Toolkit.BranchCuts
+
 import OSR.SymDeriv
 import OSR.Toolkit.Elliptic
+import OSR.Toolkit.RewrittenFunctions
 import OSR.Toolkit.RootQuotient
 
 @[expose] public section
@@ -77,5 +80,57 @@ theorem hasDerivAt_complex_scaled_root_quotient {u v W : ℂ → ℂ} {k t : ℂ
     rw [show k * u x ^ 2 * v x = k * (u x ^ 2 * v x) by ring, mul_inv,
       mul_comm k⁻¹, ← mul_assoc, mul_inv_cancel₀ h1, one_mul]
   exact (hasDerivAt_const t (κ t)).congr_of_eventuallyEq (eventually_const_of_sq hκ (inv_ne_zero hk) hsq)
+
+/-- The double-angle derivative with the printed principal-root prefactor. -/
+theorem hasDerivAt_elliptic_double_arctan_with_prefactor {y A V : ℂ → ℂ} {y' t m k : ℂ}
+    (hk : k ≠ 0) (hm : m ≠ 1) (hy : HasDerivAt y y' t) (hA : ContinuousAt A t)
+    (hV : ContinuousAt V t) (hys : 1 + y t ^ 2 ∈ Complex.slitPlane)
+    (hAs : A t ∈ Complex.slitPlane) (hVs : V t ∈ Complex.slitPlane)
+    (hv : V t = 1 - m * (4 * y t ^ 2 / (1 + y t ^ 2) ^ 2))
+    (he : ∀ᶠ x in 𝓝 t, A x = k * (1 + y x ^ 2) ^ 2 * V x) :
+    ComplexEllipticFDomain (2 * Complex.arctan (y t)) m ∧
+    HasDerivAt (fun x => ((1 + y x ^ 2) * ComplexFunctions.sqrt (V x) * (ComplexFunctions.sqrt (A x))⁻¹) *
+      complexEllipticF (2 * Complex.arctan (y x)) m) (2 * y' * (ComplexFunctions.sqrt (A t))⁻¹) t ∧
+    HasDerivAt (fun x => ((1 + y x ^ 2) * ComplexFunctions.sqrt (V x) * (ComplexFunctions.sqrt (A x))⁻¹) *
+      complexEllipticE (2 * Complex.arctan (y x)) m) (2 * y' * V t * (ComplexFunctions.sqrt (A t))⁻¹) t := by
+  have hs : 1 - m * Complex.sin (2 * Complex.arctan (y t)) ^ 2 = V t := by
+    rw [sin_sq_two_mul_complex_arctan hys, hv]
+  have hd : ComplexEllipticFDomain (2 * Complex.arctan (y t)) m := ⟨hs ▸ hVs, fun h => (hm h).elim⟩
+  have h0 := Complex.slitPlane_ne_zero hys
+  have hz := sqrt_ne_zero_of_mem_slitPlane hVs
+  have du := (hasDerivAt_complex_arctan_of_mem_slitPlane hy hys).const_mul 2
+  have hU : ContinuousAt (fun x => 1 + y x ^ 2) t := continuousAt_const.add (hy.continuousAt.pow 2)
+  have dκ := hasDerivAt_complex_scaled_root_quotient hk hU hV hA hVs hAs he
+  have dF := (hasDerivAt_complexEllipticF hd).comp t du
+  have dE := (hasDerivAt_complexEllipticE hd.1).comp t du
+  refine ⟨hd, (dκ.fun_mul dF).congr_deriv ?_, (dκ.fun_mul dE).congr_deriv ?_⟩
+  · simp only [Function.comp_apply, hs, zero_mul, zero_add]
+    field_simp
+  · simp only [Function.comp_apply, hs, zero_mul, zero_add]
+    calc
+      _ = 2 * y' * ComplexFunctions.sqrt (V t) ^ 2 * (ComplexFunctions.sqrt (A t))⁻¹ := by
+        field_simp
+      _ = _ := by rw [SymbolicDerivative.FnC.sqrt_sq]
+
+/-- The rational elliptic radicand of the double-angle substitution varies off its poles. -/
+theorem double_arctan_radicand_hasNonzeroDerivativeNear {m q t : ℂ} (hm : m ≠ 0) (hq : q ≠ 0)
+    (hU : ∀ᶠ x in 𝓝 t, 1 + (q * x) ^ 2 ≠ 0) :
+    HasNonzeroDerivativeNear t fun x => 1 - m * (4 * (q * x) ^ 2 / (1 + (q * x) ^ 2) ^ 2) := by
+  refine ⟨fun x => 8 * m * q ^ 2 * x * ((q * x) ^ 2 - 1) / (1 + (q * x) ^ 2) ^ 3, ?_⟩
+  have h1 := eventually_ne_zero_square_of_or (a := (-1 : ℂ)) (b := q ^ 2) (.inl (by norm_num)) t
+  filter_upwards [nhdsWithin_le_nhds hU, h1,
+    eventually_ne_zero_linear_of_or (a := (0 : ℂ)) (b := 1) (.inr one_ne_zero) t] with x hx hx1 hx0
+  simp only [zero_add, one_mul] at hx0
+  have h2 : (q * x) ^ 2 - 1 ≠ 0 := by simpa only [sub_eq_add_neg, add_comm, mul_pow] using hx1
+  refine ⟨?_, div_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) hm)
+    (pow_ne_zero _ hq)) hx0) h2) (pow_ne_zero _ hx)⟩
+  have dy := (hasDerivAt_id' x).const_mul q
+  have d2 := dy.fun_pow 2
+  have dn := d2.const_mul 4
+  have dd := (d2.const_add 1).fun_pow 2
+  refine (((dn.div dd (pow_ne_zero _ hx)).const_mul m).const_sub 1).congr_deriv ?_
+  norm_num
+  field_simp [hx]
+  ring
 
 end OSR.Toolkit
