@@ -3,8 +3,9 @@ module
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules007To078
 public import OSR.Rubi.Chapter05.Section05_03_07.StatedRules001To064
 public import OSR.Rubi.Chapter07.Section07_03_06.ProofsRules005To026OfExpOfArctanhByRewriting
-public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules001To050
-public import OSRTest.Witnesses.Applies
+public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules067To088WithExpOfArccoth
+public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules001To012OfArctanhOrArccothOfBinomialPowerOrLinearInExp
+public import OSR.Toolkit.RuleApplicability
 import OSR.Rubi.Chapter05.Section05_03_06.ProofsRules007To013OfExpOfArctan
 import OSR.Toolkit.IntegerLiterals
 import OSRTest.Witnesses.SampleValues

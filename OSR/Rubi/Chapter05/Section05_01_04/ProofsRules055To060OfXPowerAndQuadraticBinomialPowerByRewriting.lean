@@ -1,7 +1,7 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
-public import OSR.Rubi.Chapter05.Section05_01_04.StatedRules001To060
+public import OSR.Rubi.Chapter05.Section05_01_04.StatedRules039To060OfXPowerOverSqrtQuadraticBinomialAndGeneralForms
 public import OSR.Toolkit.LinearCombinationNear
 public import OSR.Toolkit.RootsOfRealSum
 

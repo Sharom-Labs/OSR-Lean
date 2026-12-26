@@ -1,10 +1,8 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Heads.Binomial
-public import OSR.Heads.Polynomial
 public import OSR.Heads.Sum
-public import OSR.Rubi.Chapter03.Section03_03.StatedRules001To057
+public import OSR.Rubi.Chapter03.Section03_03.StatedRules001To013WithPowersOfLinearInLogOfLinear
 public import OSR.Rubi.Chapter03.Section03_03.StatedRules016To062AndUnreleasedRules055To060
 
 @[expose] public section

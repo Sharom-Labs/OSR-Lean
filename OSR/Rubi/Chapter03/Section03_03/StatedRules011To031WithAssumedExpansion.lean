@@ -1,8 +1,8 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Heads.Rewrites
-public import OSR.Rubi.Chapter03.Section03_03.StatedRules001To057
+public import OSR.Rubi.Chapter03.Section03_03.StatedRules001To013WithPowersOfLinearInLogOfLinear
+public import OSR.Rubi.Chapter03.Section03_03.StatedRules014To039OfLinearInLogOfLinearTimesXPowersOrLog
 public import OSR.Rubi.Chapter03.Section03_03.StatedRules030To059AndUnreleasedRule061
 
 @[expose] public section
