@@ -111,7 +111,7 @@ theorem hasDerivAt_cosecant_appell_complex {E : HeadInterpretation ℂ}
       (PowerExtension.complexWithHeads E) appellF1 (fun z => 1-z ∈ Complex.slitPlane))
     {a b c d e f m σ t : ℂ} (hσ : σ^2 = 1) (hf : f ≠ 0) (hA : a+σ*b ≠ 0)
     (hs : Complex.sin (e+f*t) ≠ 0)
-    (hU : a+b*(Complex.sin (e+f*t))⁻¹ ∈ Complex.slitPlane)
+    (hU : (PowerExtension.complexWithHeads E).powDefined (a+b*(Complex.sin (e+f*t))⁻¹) m)
     (hG : (a+b*(Complex.sin (e+f*t))⁻¹)/(a+σ*b) ∈ Complex.slitPlane)
     (hR : (1+σ*(Complex.sin (e+f*t))⁻¹)/2 ∈ Complex.slitPlane) :
     let Z := fun v => (Complex.sin (e+f*v))⁻¹
@@ -156,10 +156,10 @@ theorem hasDerivAt_cosecant_appell_complex {E : HeadInterpretation ℂ}
   have dU := (dz.const_mul b).const_add a
   have dG := dU.div_const A
   have K := PowerDerivativeLaws.complexWithHeads E
-  have duM := K.hasDerivAt_comp_div (f := U) (t := t) (p := m) (Or.inl hU) dU
+  have duM := K.hasDerivAt_comp_div (f := U) (t := t) (p := m) hU dU
   have dgM := K.hasDerivAt_comp_div (f := G) (t := t) (p := m) (Or.inl hG) dG
   have hg0 : G t^m ≠ 0 := Complex.cpow_ne_zero_iff.2 (.inl (Complex.slitPlane_ne_zero hG))
-  have hu0 : U t ≠ 0 := Complex.slitPlane_ne_zero hU
+  have hu0 : U t ≠ 0 := K.ne_zero _ _ hU
   have dRatio : HasDerivAt (fun v => U v^m/G v^m) 0 t := by
     refine (duM.div dgM hg0).congr_deriv ?_
     change (m*U t^m*_/(U t)*G t^m - U t^m*(m*G t^m*(_/A)/(G t)))/(G t^m)^2 = _

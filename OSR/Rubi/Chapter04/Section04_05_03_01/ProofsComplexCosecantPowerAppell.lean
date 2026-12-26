@@ -47,7 +47,7 @@ def cosecantPowerAppellComplexVariant (j : ℤ) (id : String) : CalculusRule :=
   { R with
     id := id
     conditions := (R.conditions.drop 1).take 1 ++ (R.conditions.drop 4).take 1 ++
-      [Condition.ne (.var "b") (.int 0), Condition.nint (.var "m")]
+      [Condition.ne (.var "b") (.int 0)]
     result := cosecantPowerAppellComplexResult j
     offCutComplex := [cosecantRadicand j,cosecantNormalizedBase j] }
 
@@ -62,7 +62,7 @@ private theorem cosecant_power_appell_complex_cuts {j : ℤ} (hj : (j:ℂ)^2 = 1
     ConditionHoldsWithPowers,DefinedWithPowers,evalWithPowers,K.pow_two,FieldInterpretation.withHeadInterpretation,
     FieldInterpretation.complex,h2] at hcs hF
   generalize ha : env "a" = a, hb : env "b" = b, he : env "e" = e, hf : env "f" = f at *
-  obtain ⟨hab,hf0,hb0,_⟩ := hcs
+  obtain ⟨hab,hf0,hb0⟩ := hcs
   have hσ0 : (j:ℂ) ≠ 0 := fun h => by simp [h] at hj
   have hA : a+(j:ℂ)*b ≠ 0 := fun h => hab (by linear_combination (a-(j:ℂ)*b)*h+b^2*hj)
   have hs := hF.1.1
@@ -101,7 +101,7 @@ private theorem cosecant_power_appell_complex_holds {j : ℤ} (hj : (j:ℂ)^2 = 
     ConditionHoldsWithPowers,DefinedWithPowers,DefinedArgumentsWithPowers,evalWithPowers,evalArgumentsWithPowers,
     FieldInterpretation.withHeadInterpretation,FieldInterpretation.complex,K.pow_two,hp3,h2,h3,hvF,hdF,ComplexFunctions.csc,one_div] at hcs hF hC ⊢
   generalize env "e" = e, env "f" = f, env "a" = a, env "b" = b, env "A" = c, env "B" = d, env "m" = m at *
-  obtain ⟨hab,hf,hb,hm⟩ := hcs
+  obtain ⟨hab,hf,hb⟩ := hcs
   let Z := fun v => (Complex.sin (e+f*v))⁻¹
   let U := fun v => a+b*Z v
   let A := a+(j:ℂ)*b
@@ -110,20 +110,17 @@ private theorem cosecant_power_appell_complex_holds {j : ℤ} (hj : (j:ℂ)^2 = 
   let u := fun v => Complex.cot (e+f*v)/ComplexFunctions.sqrt (B v)
   have hs : ∀ᶠ v in 𝓝 t, Complex.sin (e+f*v) ≠ 0 := hF.1.1
   have hA : A ≠ 0 := fun h => hab (by dsimp [A] at h; linear_combination (a-(j:ℂ)*b)*h+b^2*hj)
-  have hU : ∀ᶠ v in 𝓝 t, U v ∈ Complex.slitPlane := hF.1.2.mono fun v hv => by
-    rcases hv with hv | ⟨_,k,hk⟩
-    · exact hv
-    · exact (hm k ((intValue?_eq_some_iff _ _).2 hk)).elim
   have hG : ∀ᶠ v in 𝓝 t, G v ∈ Complex.slitPlane := hC.2
   have hB : ∀ᶠ v in 𝓝 t, B v ∈ Complex.slitPlane := hC.1
-  have hder {c d m : ℂ} (v : ℂ) (hs' : Complex.sin (e+f*v) ≠ 0) (hU' : U v ∈ Complex.slitPlane)
+  have hder {c d : ℂ} (v : ℂ) (hs' : Complex.sin (e+f*v) ≠ 0) (hU' : (PowerExtension.complexWithHeads E).powDefined (U v) m)
       (hG' : G v ∈ Complex.slitPlane) (hB' : B v ∈ Complex.slitPlane) :=
     hasDerivAt_cosecant_appell_complex H (c := c) (d := d) (m := m) hj hf hA hs' hU' hG' hB'
+  have hU : ∀ᶠ v in 𝓝 t, (PowerExtension.complexWithHeads E).powDefined (U v) m := hF.1.2
   have hdom (r : ℂ) (hr : r = 2⁻¹ ∨ r = 3/2) : ∀ᶠ v in 𝓝 t,
       AppellF1Domain (fun z => 1-z ∈ Complex.slitPlane) r (-m) 2⁻¹ (r+1)
         (-(↑j*b)/(2*A)*(u v)^2) (-1/4*(u v)^2) := by
     filter_upwards [hs,hU,hG,hB] with v h1 h2 h3 h4
-    have hd := (hder (c := c) (d := d) (m := m) v h1 h2 h3 h4).1
+    have hd := (hder (c := c) (d := d) v h1 h2 h3 h4).1
     refine ⟨rfl,half_not_nonpositive_integer (by simpa [div_eq_mul_inv] using hr),.inl ?_,.inl ?_⟩
     · simpa only [u,B,A,Z,Complex.cot_eq_cos_div_sin,div_eq_mul_inv,neg_mul] using hd.1
     · simpa only [u,B,Z,Complex.cot_eq_cos_div_sin,div_eq_mul_inv] using hd.2
@@ -136,12 +133,12 @@ private theorem cosecant_power_appell_complex_holds {j : ℤ} (hj : (j:ℂ)^2 = 
   · repeat' apply And.intro
     all_goals first | exact hf | exact hs | exact hF.1.2 | exact hA | exact hGd | exact hGn | exact hBd | exact hBn | exact hdom _ (.inl rfl) | exact hdom _ (.inr rfl)
   · simpa only [PowerExtension.complexWithHeads,Complex.cot_eq_cos_div_sin,div_eq_mul_inv,neg_mul,neg_neg,neg_div] using
-      (hder (c := c) (d := d) (m := m) t hs.self_of_nhds hU.self_of_nhds hG.self_of_nhds hB.self_of_nhds).2
+      (hder (c := c) (d := d) t hs.self_of_nhds hU.self_of_nhds hG.self_of_nhds hB.self_of_nhds).2
 
 /-- A concrete local domain for each complex chart, including the chart cuts. -/
 def CosecantPowerAppellComplexExample (j : ℤ) (R : CalculusRule) : Prop :=
-    let env : String → ℂ := fun s => if s = "e" then (j:ℂ)*Real.pi/2 else if s = "a" then 2 else
-      if s = "m" then Complex.I else 1
+    let env : String → ℂ := fun s => if s = "e" then (j:ℂ)*Real.pi/2 else if s = "a" then -2 else
+      if s = "m" then -1 else 1
     (∀ c ∈ R.conditions, ConditionHoldsWithPowers FieldInterpretation.complex PowerExtension.complex env c) ∧
       (∀ᶠ v in 𝓝 (0:ℂ), DefinedWithPowers FieldInterpretation.complex PowerExtension.complex (Function.update env "x" v) R.body) ∧
       ∀ d ∈ R.offCutComplex, ∀ᶠ v in 𝓝 (0:ℂ),
@@ -159,29 +156,26 @@ private theorem cosecant_power_appell_complex_instance {j : ℤ} (hj : j = 1 ∨
   have hc : ContinuousAt s 0 := Complex.continuous_sin.continuousAt.comp (continuousAt_id.const_add _)
   have h0 : s 0 ≠ 0 := by rw [hs]; rcases hj with rfl|rfl <;> norm_num
   have hs' : ∀ᶠ v in 𝓝 (0:ℂ), s v ≠ 0 := hc.eventually_ne h0
-  have hU := ((hc.inv₀ h0).const_add 2).eventually_mem (s := Complex.slitPlane) (Complex.isOpen_slitPlane.mem_nhds (by
-    change 2+(s 0)⁻¹ ∈ Complex.slitPlane
-    rw [hs]; rcases hj with rfl|rfl <;> norm_num [Complex.mem_slitPlane_iff]))
+  have hU := ((hc.inv₀ h0).const_add (-2)).eventually_ne (by
+    change -2+(s 0)⁻¹ ≠ 0
+    rw [hs]; rcases hj with rfl|rfl <;> norm_num)
   have hR := (((hc.inv₀ h0).const_mul (j:ℂ)).const_add 1).div_const 2 |>.eventually_mem
     (s := Complex.slitPlane) (Complex.isOpen_slitPlane.mem_nhds (by
       change (1+(j:ℂ)*(s 0)⁻¹)/2 ∈ Complex.slitPlane
       rw [hs]; rcases hj with rfl|rfl <;> norm_num [Complex.mem_slitPlane_iff]))
-  have hG := ((hc.inv₀ h0).const_add 2).div_const (2+(j:ℂ)) |>.eventually_mem
+  have hG := ((hc.inv₀ h0).const_add (-2)).div_const (-2+(j:ℂ)) |>.eventually_mem
     (s := Complex.slitPlane) (Complex.isOpen_slitPlane.mem_nhds (by
-      change (2+(s 0)⁻¹)/(2+(j:ℂ)) ∈ Complex.slitPlane
+      change (-2+(s 0)⁻¹)/(-2+(j:ℂ)) ∈ Complex.slitPlane
       rw [hs]; rcases hj with rfl|rfl <;> norm_num [Complex.mem_slitPlane_iff]))
   have h2 : intValue? (2:ℂ) = some 2 := (intValue?_eq_some_iff _ _).2 (by norm_num)
   have K := PowerDerivativeLaws.complex
   refine ⟨?_, ?_, ?_⟩
   · norm_num [cosecantPowerAppellComplexVariant,rubi04_05_03_01Rule011CscTimesPowerOfLinearInCscTimesLinearInCscClosedForm,
       ConditionHoldsWithPowers,DefinedWithPowers,evalWithPowers,K.pow_two,h2,FieldInterpretation.complex]
-    intro k hk
-    have h := congrArg Complex.im ((intValue?_eq_some_iff _ _).1 hk)
-    simp at h
   · filter_upwards [hs',hU] with v h1 h2'
     simp [cosecantPowerAppellComplexVariant,rubi04_05_03_01Rule011CscTimesPowerOfLinearInCscTimesLinearInCscClosedForm,
       DefinedWithPowers,evalWithPowers,FieldInterpretation.complex,ComplexFunctions.csc,PowerExtension.complex,s,h1] at *
-    exact .inl h2'
+    exact Or.inr ⟨h2',-1,by norm_num⟩
   · intro d hd
     simp only [cosecantPowerAppellComplexVariant,List.mem_cons,List.not_mem_nil,or_false] at hd
     rcases hd with rfl|rfl
@@ -200,7 +194,7 @@ theorem rubi04_05_03_01Rule011CscTimesPowerOfLinearInCscTimesLinearInCscClosedFo
       rubi04_05_03_01Rule011CscTimesPowerOfLinearInCscTimesLinearInCscClosedFormComplexPositive.heads .complex :=
   cosecant_power_appell_complex_holds (j := (1)) (by norm_num) _
 
-/-- At phase 1·π/2, the normalized power base and the square-root argument are both one. -/
+/-- At phase π/2, the exponent is −1 and the original base is −1, on the noninteger power cut. -/
 theorem rubi04_05_03_01Rule011CscTimesPowerOfLinearInCscTimesLinearInCscClosedFormComplexPositive_instance :
     CosecantPowerAppellComplexExample (1) rubi04_05_03_01Rule011CscTimesPowerOfLinearInCscTimesLinearInCscClosedFormComplexPositive :=
   cosecant_power_appell_complex_instance (j := (1)) (.inl rfl) "integration.rubi04_05_03_01Rule011CscTimesPowerOfLinearInCscTimesLinearInCscClosedFormComplexPositive"
@@ -216,7 +210,7 @@ theorem rubi04_05_03_01Rule011CscTimesPowerOfLinearInCscTimesLinearInCscClosedFo
       rubi04_05_03_01Rule011CscTimesPowerOfLinearInCscTimesLinearInCscClosedFormComplexNegative.heads .complex :=
   cosecant_power_appell_complex_holds (j := (-1)) (by norm_num) _
 
-/-- At phase -1·π/2, the normalized power base and the square-root argument are both one. -/
+/-- At phase −π/2, the exponent is −1 and the original base is −3, on the noninteger power cut. -/
 theorem rubi04_05_03_01Rule011CscTimesPowerOfLinearInCscTimesLinearInCscClosedFormComplexNegative_instance :
     CosecantPowerAppellComplexExample (-1) rubi04_05_03_01Rule011CscTimesPowerOfLinearInCscTimesLinearInCscClosedFormComplexNegative :=
   cosecant_power_appell_complex_instance (j := (-1)) (.inr rfl) "integration.rubi04_05_03_01Rule011CscTimesPowerOfLinearInCscTimesLinearInCscClosedFormComplexNegative"
