@@ -3,37 +3,7 @@
 File: `OSR/Rubi/Chapter01/Section01_02_02_01/ProofsRules014To041OfSqrtQuarticTrinomialInClosedForm.lean`. Claimed by: nobody (open).
 Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn).
 
-3 open rules, easiest first.
-### 1.2.2.1 #17 `rubi01_02_02_01Rule017XSquaredOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm` (hard)
-
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi01_02_02_01Rule017XSquaredOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm_holds_real_integer_exponents`, `rubi01_02_02_01Rule017XSquaredOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
-- Exponents: no symbolic exponent: a proof for integer exponents, with the rule's heads is complete.
-- Result has special functions EllipticE.
-- Closest proved rule: 1.2.2.1 #16, `OSR.Rubi.rubi01_02_02_01Rule016OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm_holds_real` in `OSR.Rubi.Chapter01.Section01_02_02_01.ProofsRules016To041OfSqrtQuarticTrinomialInClosedForm` (similarity 0.87).
-- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.
-
-```
-pattern:    Int[Multiply[Power[x_, 2], Power[Multiply[Add[d_, Multiply[e., Power[x_, 2]]], Sqrt[Add[a_, Multiply[c., Power[x_, 4]]]]], -1]], x_symbol]
-conditions: {FreeQ[{a, c, d, e}, x], EqQ[Add[Multiply[c, Power[d, 2]], Multiply[a, Power[e, 2]]], 0], LtQ[a, 0], GtQ[c, 0], PosQ[Multiply[e, Power[d, -1]]]}
-result:     Add[Multiply[-1, x, Power[Multiply[e, Sqrt[Add[a, Multiply[c, Power[x, 4]]]]], -1]], Multiply[Sqrt[Add[-1, Multiply[e, Power[d, -1], Power[x, 2]]]], Sqrt[Add[1, Multiply[e, Power[d, -1], Power[x, 2]]]], EllipticE[Asin[Multiply[Sqrt[2], Rt[Multiply[e, Power[d, -1]], 2], x, Power[Sqrt[Add[-1, Multiply[e, Power[d, -1], Power[x, 2]]]], -1]]], Multiply[1, Power[2, -1]]], Power[Multiply[Sqrt[2], e, Rt[Multiply[e, Power[d, -1]], 2], Sqrt[Add[a, Multiply[c, Power[x, 4]]]]], -1]]]
-```
-
-### 1.2.2.1 #39 `rubi01_02_02_01Rule039OneOverSqrtQuarticTrinomialClosedForm` (hard)
-
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi01_02_02_01Rule039OneOverSqrtQuarticTrinomialClosedForm_holds_real_integer_exponents`, `rubi01_02_02_01Rule039OneOverSqrtQuarticTrinomialClosedForm_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
-- Exponents: no symbolic exponent: a proof for integer exponents, with the rule's heads is complete.
-- Result has special functions EllipticF.
-- Closest proved rule: 1.2.2.1 #37, `OSR.Rubi.rubi01_02_02_01Rule037OneOverSqrtQuarticTrinomialClosedForm_holds_real` in `OSR.Rubi.Chapter01.Section01_02_02_01.ProofsSingleArctanOfInverseQuarticTrinomial` (similarity 0.94).
-- Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.
-
-```
-pattern:    Int[Multiply[1, Power[Sqrt[Add[a_, Multiply[b., Power[x_, 2]], Multiply[c., Power[x_, 4]]]], -1]], x_symbol]
-conditions: {FreeQ[{a, b, c}, x], GtQ[Add[Power[b, 2], Multiply[-1, 4, a, c]], 0]}
-result:     With[{Set[q, Rt[Add[Power[b, 2], Multiply[-1, 4, a, c]], 2]]}, Condition[Multiply[Sqrt[Add[1, Multiply[Add[b, q], Power[x, 2], Power[Multiply[2, a], -1]]]], Sqrt[Add[1, Multiply[Add[b, Multiply[-1, q]], Power[x, 2], Power[Multiply[2, a], -1]]]], Power[Multiply[Rt[Multiply[-1, Add[b, q], Power[Multiply[2, a], -1]], 2], Sqrt[Add[a, Multiply[b, Power[x, 2]], Multiply[c, Power[x, 4]]]]], -1], EllipticF[Asin[Multiply[Rt[Multiply[-1, Add[b, q], Power[Multiply[2, a], -1]], 2], x]], Multiply[Add[b, Multiply[-1, q]], Power[Add[b, q], -1]]]], And[NegQ[Multiply[Add[b, q], Power[a, -1]]], Not[And[NegQ[Multiply[Add[b, Multiply[-1, q]], Power[a, -1]]], SimplerSqrtQ[Multiply[-1, Add[b, Multiply[-1, q]], Power[Multiply[2, a], -1]], Multiply[-1, Add[b, q], Power[Multiply[2, a], -1]]]]]]]]
-```
-
+1 open rules, easiest first.
 ### 1.2.2.1 #14 `rubi01_02_02_01Rule014OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedForm` (hard)
 
 - Open: ℂ; ℝ proved, ℂ unproved. Task: prove or refute.

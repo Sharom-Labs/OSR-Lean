@@ -1,6 +1,6 @@
 # Work board
 
-Generated from the status at `910c112a`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
+Generated from the status at `29469008`. One row per unit of work (a `Proofs<k>` module). Claim a unit before you start: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#claim-a-unit).
 
 | Unit | Section | Open rules | Easy / medium / hard | Claimed by |
 |---|---|---|---|---|
@@ -10,7 +10,6 @@ Generated from the status at `910c112a`. One row per unit of work (a `Proofs<k>`
 | [Chapter01.Section01_01_01_03.ProofsVersion4_16Rules049To069](units/Chapter01.Section01_01_01_03.ProofsVersion4_16Rules049To069.md) | 1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p | 2 | 0 / 0 / 2 | dtj2000 |
 | [Chapter01.Section01_01_01_04.ProofsRules001To025ByReduction](units/Chapter01.Section01_01_01_04.ProofsRules001To025ByReduction.md) | 1.1.1.4 (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q | 1 | 0 / 0 / 1 | open |
 | [Chapter01.Section01_01_01_04.ProofsRules026To050AndVersion4_16Rules001To002](units/Chapter01.Section01_01_01_04.ProofsRules026To050AndVersion4_16Rules001To002.md) | 1.1.1.4 (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q | 2 | 0 / 0 / 2 | open |
-| [Chapter01.Section01_01_02_03.ProofsRule014TwoQuadraticBinomialPowersClosedForm](units/Chapter01.Section01_01_02_03.ProofsRule014TwoQuadraticBinomialPowersClosedForm.md) | 1.1.2.3 (a+b x^2)^p (c+d x^2)^q | 1 | 0 / 1 / 0 | open |
 | [Chapter01.Section01_01_02_03.ProofsRules002To024](units/Chapter01.Section01_01_02_03.ProofsRules002To024.md) | 1.1.2.3 (a+b x^2)^p (c+d x^2)^q | 1 | 0 / 0 / 1 | open |
 | [Chapter01.Section01_01_02_03.ProofsRules033To050ByExpansion](units/Chapter01.Section01_01_02_03.ProofsRules033To050ByExpansion.md) | 1.1.2.3 (a+b x^2)^p (c+d x^2)^q | 5 | 1 / 3 / 1 | open |
 | [Chapter01.Section01_01_02_04.ProofsRules001To025OfXPowerAndTwoQuadraticBinomialPowers](units/Chapter01.Section01_01_02_04.ProofsRules001To025OfXPowerAndTwoQuadraticBinomialPowers.md) | 1.1.2.4 (e x)^m (a+b x^2)^p (c+d x^2)^q | 3 | 0 / 2 / 1 | open |
@@ -49,14 +48,14 @@ Generated from the status at `910c112a`. One row per unit of work (a `Proofs<k>`
 | [Chapter01.Section01_02_01_05.ProofsRules001To033](units/Chapter01.Section01_02_01_05.ProofsRules001To033.md) | 1.2.1.5 (g+h x)^m (a+b x+c x^2)^p (d+e x+f x^2)^q | 1 | 0 / 0 / 1 | open |
 | [Chapter01.Section01_02_01_05.ProofsRules034To058OfLinearByExpansion](units/Chapter01.Section01_02_01_05.ProofsRules034To058OfLinearByExpansion.md) | 1.2.1.5 (g+h x)^m (a+b x+c x^2)^p (d+e x+f x^2)^q | 4 | 0 / 1 / 3 | open |
 | [Chapter01.Section01_02_01_09.ProofsRules001To017OfPolynomialByRewriting](units/Chapter01.Section01_02_01_09.ProofsRules001To017OfPolynomialByRewriting.md) | 1.2.1.9 P(x) (a+b x+c x^2)^p (d+e x+f x^2)^q | 2 | 2 / 0 / 0 | open |
-| [Chapter01.Section01_02_02_01.ProofsDoubleArctanOfInverseQuarticTrinomial](units/Chapter01.Section01_02_02_01.ProofsDoubleArctanOfInverseQuarticTrinomial.md) | 1.2.2.1 (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
+| [Chapter01.Section01_02_02_01.ProofsExteriorArcsineOfInverseQuartic](units/Chapter01.Section01_02_02_01.ProofsExteriorArcsineOfInverseQuartic.md) | 1.2.2.1 (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
 | [Chapter01.Section01_02_02_01.ProofsExteriorQuarticRealForms](units/Chapter01.Section01_02_02_01.ProofsExteriorQuarticRealForms.md) | 1.2.2.1 (a+b x^2+c x^4)^p | 2 | 0 / 0 / 2 | open |
+| [Chapter01.Section01_02_02_01.ProofsExteriorWeightedQuarticRatio](units/Chapter01.Section01_02_02_01.ProofsExteriorWeightedQuarticRatio.md) | 1.2.2.1 (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
 | [Chapter01.Section01_02_02_01.ProofsRules002To028ByRewriting](units/Chapter01.Section01_02_02_01.ProofsRules002To028ByRewriting.md) | 1.2.2.1 (a+b x^2+c x^4)^p | 2 | 2 / 0 / 0 | open |
-| [Chapter01.Section01_02_02_01.ProofsRules014To041OfSqrtQuarticTrinomialInClosedForm](units/Chapter01.Section01_02_02_01.ProofsRules014To041OfSqrtQuarticTrinomialInClosedForm.md) | 1.2.2.1 (a+b x^2+c x^4)^p | 3 | 0 / 0 / 3 | open |
+| [Chapter01.Section01_02_02_01.ProofsRules014To041OfSqrtQuarticTrinomialInClosedForm](units/Chapter01.Section01_02_02_01.ProofsRules014To041OfSqrtQuarticTrinomialInClosedForm.md) | 1.2.2.1 (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
 | [Chapter01.Section01_02_02_01.ProofsRules016To041OfSqrtQuarticTrinomialInClosedForm](units/Chapter01.Section01_02_02_01.ProofsRules016To041OfSqrtQuarticTrinomialInClosedForm.md) | 1.2.2.1 (a+b x^2+c x^4)^p | 2 | 0 / 1 / 1 | open |
-| [Chapter01.Section01_02_02_03.ProofsDoubleArctanOfWeightedInverseQuartic](units/Chapter01.Section01_02_02_03.ProofsDoubleArctanOfWeightedInverseQuartic.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
 | [Chapter01.Section01_02_02_03.ProofsExteriorEllipticERealForms](units/Chapter01.Section01_02_02_03.ProofsExteriorEllipticERealForms.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 3 | 0 / 0 / 3 | open |
-| [Chapter01.Section01_02_02_03.ProofsRules034To106OfSqrtQuarticTrinomialAndQuadraticBinomialInClosedForm](units/Chapter01.Section01_02_02_03.ProofsRules034To106OfSqrtQuarticTrinomialAndQuadraticBinomialInClosedForm.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
+| [Chapter01.Section01_02_02_03.ProofsScaledWeightedQuarticReal](units/Chapter01.Section01_02_02_03.ProofsScaledWeightedQuarticReal.md) | 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
 | [Chapter01.Section01_02_02_04.ProofsRules028To052OfXPower](units/Chapter01.Section01_02_02_04.ProofsRules028To052OfXPower.md) | 1.2.2.4 (f x)^m (d+e x^2)^q (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
 | [Chapter01.Section01_02_02_07.ProofsRules013To016OfQuadraticBinomialInClosedForm](units/Chapter01.Section01_02_02_07.ProofsRules013To016OfQuadraticBinomialInClosedForm.md) | 1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p | 1 | 0 / 0 / 1 | open |
 | [Chapter01.Section01_02_02_07.ProofsVersion4_16Rules010To016](units/Chapter01.Section01_02_02_07.ProofsVersion4_16Rules010To016.md) | 1.2.2.7 P(x) (d+e x^2)^q (a+b x^2+c x^4)^p | 1 | 1 / 0 / 0 | open |

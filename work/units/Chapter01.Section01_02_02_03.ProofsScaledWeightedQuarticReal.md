@@ -1,16 +1,16 @@
-# Chapter01.Section01_02_02_03.ProofsRules034To106OfSqrtQuarticTrinomialAndQuadraticBinomialInClosedForm: 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p
+# Chapter01.Section01_02_02_03.ProofsScaledWeightedQuarticReal: 1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p
 
-File: `OSR/Rubi/Chapter01/Section01_02_02_03/ProofsRules034To106OfSqrtQuarticTrinomialAndQuadraticBinomialInClosedForm.lean`. Claimed by: nobody (open).
+File: `OSR/Rubi/Chapter01/Section01_02_02_03/ProofsScaledWeightedQuarticReal.lean`. Claimed by: nobody (open).
 Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn).
 
 1 open rules, easiest first.
 ### 1.2.2.3 #43 `rubi01_02_02_03Rule043QuadraticBinomialOverSqrtQuarticTrinomialClosedForm` (hard)
 
-- Open: ℝ, ℂ; ℝ unproved, ℂ unproved. Task: prove or refute.
-- Theorems to add: `rubi01_02_02_03Rule043QuadraticBinomialOverSqrtQuarticTrinomialClosedForm_holds_real_integer_exponents`, `rubi01_02_02_03Rule043QuadraticBinomialOverSqrtQuarticTrinomialClosedForm_holds_complex_integer_exponents` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
+- Open: ℂ; ℝ proved, ℂ unproved. Task: prove or refute.
+- Theorems to add: `rubi01_02_02_03Rule043QuadraticBinomialOverSqrtQuarticTrinomialClosedForm_holds_complex_integer_exponents`, `rubi01_02_02_03Rule043QuadraticBinomialOverSqrtQuarticTrinomialClosedForm_holds_complex` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
 - Exponents: no symbolic exponent: a proof for integer exponents, with the rule's heads is complete.
 - Result has special functions EllipticE.
-- Closest proved rule: 1.2.2.3 #45, `OSR.Rubi.rubi01_02_02_03Rule045QuadraticBinomialOverSqrtQuarticTrinomialClosedFormNondegenerate_holds_real` in `OSR.Rubi.Chapter01.Section01_02_02_03.ProofsRules045To106OfSqrtQuarticTrinomialInClosedForm` (similarity 0.96).
+- Closest proved rule: 1.2.2.3 #43, `OSR.Rubi.rubi01_02_02_03Rule043QuadraticBinomialOverSqrtQuarticTrinomialClosedFormNegativeRealForm_holds_real` in `OSR.Rubi.Chapter01.Section01_02_02_03.ProofsScaledWeightedQuarticReal` (similarity 1.0).
 - Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py with core v2 constructs (docs/core-v2.md) from the vendored rule list.
 
 ```
