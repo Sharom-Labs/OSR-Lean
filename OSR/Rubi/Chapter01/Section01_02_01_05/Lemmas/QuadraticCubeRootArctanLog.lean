@@ -11,7 +11,7 @@ namespace OSR.Toolkit
 
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-private theorem normalizedCubeRootSlope {K : Type} [Field K] [CharZero K]
+private theorem normalized_cube_root_slope {K : Type} [Field K] [CharZero K]
     {u R S B y : K} (hR : R ^ 3 = 1 - u) (hS : S ^ 3 = 1 + u) (hB : B ^ 3 = 2)
     (hy : y = R ^ 2 * (B * S)⁻¹) (r0 : R ≠ 0) (s0 : S ≠ 0)
     (j0 : 3 + u ^ 2 ≠ 0) (h0 : 1 + y ≠ 0) (d0 : y ^ 2 - y + 1 ≠ 0) :
@@ -125,7 +125,7 @@ theorem hasDerivAt_quadratic_cube_root_arctan_log {K : Type} [NontriviallyNormed
   have dlnQ := ((dJ.comp u dQ).const_mul 2⁻¹).congr_deriv
     (show 2⁻¹ * ((J * (3 + u ^ 2))⁻¹ * (J * (2 * u))) = u * (3 + u ^ 2)⁻¹ by field_simp [j0, hJ])
   exact (((dAt.add dlnQ).sub (dlnW.const_mul (3 * 2⁻¹)))).congr_deriv
-    (normalizedCubeRootSlope r3 s3 hB rfl r0 s0 hJ y0 fac)
+    (normalized_cube_root_slope r3 s3 hB rfl r0 s0 hJ y0 fac)
 
 /-- Real form: use absolute values under the logarithms, without a sign restriction on `J`. -/
 theorem hasDerivAt_real_quadratic_cube_root_arctan_log (E : HeadInterpretation ℝ) {u J : ℝ}
