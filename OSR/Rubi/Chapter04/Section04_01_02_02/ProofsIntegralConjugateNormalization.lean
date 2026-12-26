@@ -2,9 +2,8 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_01_02_02.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralCutPointInstances
-import OSR.Toolkit.AnalyticPowerExpressions
-import OSR.Toolkit.LocallyConstantSquares
 import OSR.Toolkit.LocallyConstantSlope
+import OSR.Toolkit.LocallyConstantSquares
 import OSR.Toolkit.ReciprocalTrigCutInstances
 
 @[expose] public section
