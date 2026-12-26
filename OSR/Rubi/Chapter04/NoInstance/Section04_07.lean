@@ -5,7 +5,7 @@ public import OSR.Rubi.Chapter04.Section04_07_07.ProofsRules015To017OfExp
 public import OSR.Rubi.Chapter04.Section04_07_07.StatedReductionFormulas
 public import OSR.Rubi.Chapter04.Section04_07_08.StatedAngleExponential
 public import OSR.Rubi.Chapter04.Section04_07_08.StatedRules001To052
-public import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules076To100
+public import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules099To100OfTwoCotsAndOfLinearInCosAndSinOfFunction
 public import OSR.Toolkit.NoInstance
 
 @[expose] public section

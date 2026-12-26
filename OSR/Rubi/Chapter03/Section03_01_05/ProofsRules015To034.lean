@@ -3,7 +3,11 @@ module
 public import OSR.Rubi.Chapter03.Section03_01_05.StatedRules001To051
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
-import OSR.Rubi.Chapter03.Section03_01_05.ProofsRules001To047OfTwoPowersOfLinearInLogOfXPower -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter03.Section03_01_05.ProofsRule037WithTwoPowersOfLinearInLogOfXPower -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter03.Section03_01_05.ProofsRules001To015OfPowersOfLinearInLog -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter03.Section03_01_05.ProofsRules032To035OfTwoPowersOfLinearInLogOfXPower -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter03.Section03_01_05.ProofsRules039To040OfXPowerAndTwoPowersOfLinearInLogOfXPower -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter03.Section03_01_05.ProofsRules044To047OfLogOfBinomialPowerAndPowerOfLinearInLogOfXPower -- shake: keep (proof discovery)
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section

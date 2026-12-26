@@ -1,14 +1,15 @@
 module
 
-public import OSR.Rubi.Chapter05.Section05_03_02.ProofsRules005To024OfXPower
+public import OSR.Rubi.Chapter05.Section05_03_02.ProofsRules005To009WithPowersOfXBySubstitution
 public import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules005To025
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules007To078
 public import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules026To050OfLinearPowerByReduction
 public import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules051To052OfLinearPowerByReduction
-public import OSRTest.Witnesses.Applies
+public import OSR.Toolkit.RuleApplicability
 public import OSRTest.Witnesses.SampleValues
 import Mathlib.Tactic.NormNum.RealSqrt
-import OSR.Rubi.Chapter07.Section07_03_07.ProofsRules001To024
+import OSR.Rubi.Chapter07.Section07_03_07.ProofsRule022PowerOfArccothOfQuotientOfXBySqrtQuadraticBinomialOverSqrtQuadraticBinomialClosedForm
+import OSR.Rubi.Chapter07.Section07_03_07.ProofsRules018To020WithPowersOfArccothOrArctanhOfQuotientOfXBySqrtQuadraticBinomial
 import OSR.Toolkit.IntegerLiterals
 import OSRTest.Witnesses.InverseTangentSamples
 

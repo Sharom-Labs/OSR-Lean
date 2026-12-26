@@ -1,6 +1,8 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules026To050ByReduction
+public import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules039To043OfSqrtOfLinearInSin
+public import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules044To045OfSqrtOfLinearInSin
+public import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules046To049WithPowersOfLinearInSin
 public import OSR.Rubi.Chapter04.Section04_01_02_02.ProofsRules001To002WithPowersOfCosAndLinearInSin
 public import OSR.Rubi.Chapter04.Section04_01_03_01.StatedRules002To046
 public import OSRTest.Witnesses.Applies

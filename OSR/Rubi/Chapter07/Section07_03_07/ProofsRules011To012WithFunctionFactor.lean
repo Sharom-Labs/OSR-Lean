@@ -1,9 +1,9 @@
 module
 
-public import OSR.Rubi.Chapter07.Section07_03_07.ProofsRules001To024
 public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules011To012WithFunctionFactor
-public import OSR.Toolkit.ArbitraryFactor
-public import OSR.Toolkit.WithoutHeads
+import OSR.Rubi.Chapter07.Section07_03_07.ProofsRules009To012OfArctanhOfExpAndArccothOfBinomial
+import OSR.Toolkit.ArbitraryFactor
+import OSR.Toolkit.WithoutHeads
 
 @[expose] public section
 
