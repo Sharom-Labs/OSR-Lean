@@ -6262,6 +6262,9 @@
 =6261	Substitute the reciprocal inverse tangent itself, so y=atan(1/(ax)) and x=cot(y)/a. The input already excludes ax=0. The Jacobian has the negative sign of the reciprocal-angle derivative, and all weights remain intact. At x=1 with a=c=d=n=p=1 and m=2 (where present), the input is positive with nonzero derivative, while the printed substitution uses nonreal factors involving 1±i.
 =6262	Use the bounded real arcsine coordinate of the reciprocal argument and retain the original weight. With a=n=c=d=p=1 (where present), u(x)=x−1 gives a simple zero at x=1. At x=1 with these parameters (and u(x)=1 for a function weight), the real input is positive, but the printed factors use complex bases involving 1±i.
 =6263	On both real components use positive powers of 1±1/(c(a+bx)), without splitting the original weight. Take a=b=c=1, n=2 and m=1 (and d=0, e=1 for the affine weight). For x>0 the input is x·(x+2)/x=x+2, while at x=1 the printed expression uses complex factors involving i and the exponent i n/2 is not real.
+=6264	Replace the complex logarithms with a bounded real arcsine coordinate, keeping the factor 1/x. At x=1 with a=0 and b=n=1, the input is π/4 and has nonzero derivative; the printed logarithms take the nonreal arguments 1±i.
+=6265	Use the bounded real arcsine coordinate without changing the exponential or monomial factors. At x=1 choose a=0, b=d=1, c=−1, f=exp(1) and m=2 where present. The input is π/4 and has nonzero derivative, but the printed logarithms take the nonreal arguments 1±i.
+=6266	Use the full real derivative by parts: clear the tangent or cotangent ratio so the denominator is a sum of two squares. No parameter condition beyond input definedness is needed. At x=1, take a=π/4−1 and b=c=d=1. The inner tangent or cotangent equals one and its derivative is nonzero, so the real input has nonzero derivative; the printed parts use complex coefficients and exp(2i·π/4)=i.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -21014,3 +21017,18 @@ integration.rubi05_03_06Rule073ExpOfArccotOfLinearRewritingRealArcsineCoordinate
 integration.rubi05_03_06Rule074XPowerTimesExpOfArccothOfLinearSubstitutionRealPositivePowers	=6263
 integration.rubi05_03_06Rule075LinearPowerTimesExpOfArccothOfLinearRewritingRealPositivePowers	=6263
 integration.rubi05_03_06Rule076FunctionTimesQuadraticPowerTimesExpOfArccotOfLinearRewritingRealArcsineCoordinate	Use the bounded real arcsine coordinate of the reciprocal argument and retain the original weight. With a=d=0 and b=c=e=n=p=1, u(x)=x−1 gives a simple zero at x=1. At x=1 with these parameters (and u(x)=1 for a function weight), the real input is positive, but the printed factors use complex bases involving 1±i.
+integration.rubi05_03_07Rule003ArctanOfBinomialOverXExpansionRealArcsineCoordinate	=6264
+integration.rubi05_03_07Rule004ArccotOfBinomialOverXExpansionRealArcsineCoordinate	=6264
+integration.rubi05_03_07Rule007ArctanOfLinearInExpExpansionRealArcsineCoordinate	=6265
+integration.rubi05_03_07Rule008ArccotOfLinearInExpExpansionRealArcsineCoordinate	=6265
+integration.rubi05_03_07Rule009XPowerTimesArctanOfLinearInExpExpansionRealArcsineCoordinate	=6265
+integration.rubi05_03_07Rule010XPowerTimesArccotOfLinearInExpExpansionRealArcsineCoordinate	=6265
+integration.rubi05_03_07Rule075ArctanOfLinearTimesLogOfLinearOverLinearExpansionRealArcsineCoordinate	Use the bounded real arcsine coordinate and keep the entire logarithmic weight and linear denominator. For v0=w0=0 and v1=w1=a=b=1, the input has a simple zero at x=1 (and is nonzero immediately to its right), but the printed logarithms take the nonreal arguments 1±i there.
+integration.rubi05_03_07Rule029ArctanOfLinearInTanReductionRealDerivativeParts	=6266
+integration.rubi05_03_07Rule030ArccotOfLinearInTanReductionRealDerivativeParts	=6266
+integration.rubi05_03_07Rule031ArctanOfLinearInCotReductionRealDerivativeParts	=6266
+integration.rubi05_03_07Rule032ArccotOfLinearInCotReductionRealDerivativeParts	=6266
+integration.rubi05_03_07Rule033ArctanOfLinearInTanReductionRealDerivativeParts	=6266
+integration.rubi05_03_07Rule034ArccotOfLinearInTanReductionRealDerivativeParts	=6266
+integration.rubi05_03_07Rule035ArctanOfLinearInCotReductionRealDerivativeParts	=6266
+integration.rubi05_03_07Rule036ArccotOfLinearInCotReductionRealDerivativeParts	=6266
