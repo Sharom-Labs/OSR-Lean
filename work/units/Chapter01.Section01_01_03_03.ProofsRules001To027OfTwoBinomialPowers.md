@@ -9,7 +9,7 @@ Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/m
 - Open: ℂ; ℝ proved, ℂ unproved. Task: prove or refute.
 - Theorems to add: `rubi01_01_03_03Rule005OneOverProductOfCubeRootOfCubicBinomialAndCubicBinomialClosedForm_holds_complex_integer_exponents`, `rubi01_01_03_03Rule005OneOverProductOfCubeRootOfCubicBinomialAndCubicBinomialClosedForm_holds_complex` (or `_integer_exponents`, `_not_holds_` forms; CONTRIBUTING.md, Names).
 - Exponents: no symbolic exponent: a v1 proof is complete.
-- Closest proved rule: 1.1.3.3 #5, `OSR.Rubi.rubi01_01_03_03Rule005OneOverProductOfCubeRootOfCubicBinomialAndCubicBinomialClosedFormAbsoluteValueForm_holds_real` in `OSR.Rubi.Chapter01.Section01_01_03_03.ProofsRules001To027OfTwoBinomialPowers` (similarity 1.0).
+- Closest proved rule: 1.1.3.3 #5, `OSR.Rubi.rubi01_01_03_03Rule005OneOverProductOfCubeRootOfCubicBinomialAndCubicBinomialClosedFormAbsoluteValueForm_holds_real` in `OSR.Rubi.Chapter01.Section01_01_03_03.ProofsCubicBinomialCubeRoot` (similarity 1.0).
 - Finding: stated: transcribed mechanically by scripts/state_rubi_rules.py from the vendored rule list.
 
 ```

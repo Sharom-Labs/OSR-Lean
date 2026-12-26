@@ -1,6 +1,6 @@
 # Chapter01.Section01_01_01_03.ProofsRules056To069AndVersion4_16Rule053: 1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p
 
-File: `OSR/Rubi/Chapter01/Section01_01_01_03/ProofsRules056To069AndVersion4_16Rule053.lean`. Claimed by: nobody (open).
+File: `OSR/Rubi/Chapter01/Section01_01_01_03/ProofsRules056To069AndVersion4_16Rule053.lean`. Claimed by: dtj2000.
 Worked example: [CONTRIBUTING.md](https://github.com/Sharom-Labs/OSR-Lean/blob/main/CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn).
 
 2 open rules, easiest first.
