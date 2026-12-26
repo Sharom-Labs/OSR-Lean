@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_01_01_02.StatedRule037
+public import OSR.Rubi.Chapter04.Section04_01_01_02.ProofsCosinePowerRealEndpoint -- shake: keep (the exporter looks up the real counterexample)
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.AppellF1Calc
 import OSR.Toolkit.EllipticPiComplex
