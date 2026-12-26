@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import argparse
 import re
-import shutil
 import subprocess
 import sys
 from functools import cache
@@ -17,6 +16,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(1, str(HERE.parent))
+import builder  # noqa: E402
 import style  # noqa: E402
 from lean_source import SCOPE, Source, conclusion, signature  # noqa: E402
 
@@ -112,12 +113,11 @@ def lean_check(files: list[str]) -> bool:
     """Whether Lean finds the names in these files right.  Tests may repeat each other's names, so each is alone."""
     modules = [f.removesuffix(".lean").replace("/", ".") for f in files]
     groups = [[m for m in modules if not m.startswith("OSRTest.")], *([m] for m in modules if m.startswith("OSRTest."))]
-    launcher = [found] if (found := shutil.which("one-lean")) else []
     good = True
     for group in filter(None, groups):
         path = ROOT / ".lake" / "build" / "check_names.lean"
         path.write_text(lean_text(group), encoding="utf-8")
-        done = subprocess.run([*launcher, "lake", "lean", str(path)], cwd=ROOT, stdout=subprocess.PIPE, text=True)
+        done = builder.lean(path, stdout=subprocess.PIPE)
         found = wrong(done.stdout, anywhere)
         # without `names checked`, Lean did not get as far as the names
         if found or "names checked" not in done.stdout:
