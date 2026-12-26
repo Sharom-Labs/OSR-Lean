@@ -197,4 +197,9 @@ theorem InterpretationLaws.turned (E : HeadInterpretation ℂ) {δ : ℝ} (h0 : 
   · exact fun _ => trivial
   · exact fun _ => trivial
 
+/-- `InterpretationLaws.turned` for the angles that `holdsWithPrincipalValuesWithHeads_of_turned` asks for. -/
+theorem InterpretationLaws.turned_of_pos (E : HeadInterpretation ℂ) {δ : ℝ} (h0 : 0 < δ) (h1 : δ < Real.pi) :
+    InterpretationLaws (FieldInterpretation.turned E δ) (PowerExtension.turned E δ) :=
+  InterpretationLaws.turned E (by linarith) h1
+
 end OSR.FractionalPower
