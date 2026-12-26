@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter03.Section03_02_03.ProofsRules001To015
+public import OSR.Rubi.Chapter03.Section03_02_03.ProofsRule001FunctionTimesPowerOfLogOfPowerOfTwoLinearPowersRewriting -- shake: keep (proof discovery)
+public import OSR.Rubi.Chapter03.Section03_02_03.ProofsRules011To015OfPowersOfLinearInLogUnevaluatedOrBySubstitution
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.String.Basic

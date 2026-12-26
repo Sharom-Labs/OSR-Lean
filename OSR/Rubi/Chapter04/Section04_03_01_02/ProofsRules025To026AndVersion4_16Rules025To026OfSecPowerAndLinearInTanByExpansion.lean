@@ -1,7 +1,8 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_03_01_02.ProofsRules001To026OfSecPowerAndPowerOfLinearInTan
+public import OSR.Rubi.Chapter04.Section04_03_01_02.ProofsRules022To026WithPowersOfSecAndLinearInTan
 public import OSR.Rubi.Chapter04.Section04_03_01_02.ProofsRules028To034AndVersion4_16Rules022To026OfSecPower
+public import OSR.Toolkit.LinearCombination
 
 @[expose] public section
 noncomputable section
