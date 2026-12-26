@@ -90,7 +90,7 @@ theorem rubi04_01_07Rule044OneOverBinomialInSinRewritingRealCotangent_holds_real
   ⟨by simp [rubi04_01_07Rule044OneOverBinomialInSinRewritingRealCotangent.heads, AllHeadsHaveMeaning], fun E _ => RealEvenSineBinomial.holds E rubi04_01_07Rule044OneOverBinomialInSinRewriting⟩
 
 /-- With `n=6, a=-1, b=f=1, e=π/6, x=0` the integrand has nonzero derivative. -/
-private theorem binomial_cotangent_instance_Rule044 :
+private theorem binomial_cotangent_instance_current :
     let E := HeadInterpretation.none (α := ℝ)
     let I := FieldInterpretation.real.withHeadInterpretation E
     let P := PowerExtension.realWithHeads E
@@ -114,7 +114,7 @@ theorem rubi04_01_07Version4_16Rule018OneOverBinomialInSinRewritingRealCotangent
   ⟨by simp [rubi04_01_07Version4_16Rule018OneOverBinomialInSinRewritingRealCotangent.heads, AllHeadsHaveMeaning], fun E _ => RealEvenSineBinomial.holds E rubi04_01_07Version4_16Rule018OneOverBinomialInSinRewriting⟩
 
 /-- With `n=6, a=-1, b=f=1, e=π/6, x=0` the integrand has nonzero derivative. -/
-private theorem binomial_cotangent_instance_Version4_16Rule018 :
+private theorem binomial_cotangent_instance_legacy :
     let E := HeadInterpretation.none (α := ℝ)
     let I := FieldInterpretation.real.withHeadInterpretation E
     let P := PowerExtension.realWithHeads E
