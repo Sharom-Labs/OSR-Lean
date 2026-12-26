@@ -2,8 +2,18 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_07_04.StatedRules001To053
 public import OSR.Toolkit.LinearCombination
+import OSR.Rubi.Chapter04.Section04_07_04.Lemmas.DoubleAnglePowers -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_04.ProofsRule033CosPowerTimesTwoSinPowersRewriting -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_07_04.ProofsRules001To025 -- shake: keep (proof discovery)
-import OSR.Rubi.Chapter04.Section04_07_04.ProofsRules026To050OfTwoSinPowersAndCosPowerByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_04.ProofsRules026To027OfSinPowerByRewriting -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_04.ProofsRules030To032WithPowersOfSin -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_04.ProofsRules034To037OfCosPowerAndTwoSinPowers -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_04.ProofsRules038To039OfCosPowerAndTwoSinPowersByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_04.ProofsRules040To041OfCosPowerAndTwoSinPowersByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_04.ProofsRules042To043OfCosPowerAndTwoSinPowersByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_04.ProofsRules044To045OfCosPowerAndTwoSinPowersByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_04.ProofsRules046To049OfCosPowerAndTwoSinPowersByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_04.ProofsRules050To053OfCosPower -- shake: keep (proof discovery)
 
 @[expose] public section
 noncomputable section
