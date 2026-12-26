@@ -2,7 +2,19 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_02_02_02.StatedRules001To042AndUnreleasedRules024To027AndVersion4_16Rules001To015
 import Mathlib.Tactic.Linter.Style
-import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRules001To025AndVersion4_16Rules008To014OfXPowerByReduction -- shake: keep (the layout row also discovers the previous proofs here)
+import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRule018XPowerTimesQuarticTrinomialPowerReduction -- shake: keep (the layout row also discovers the previous proofs here)
+import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRule019XPowerTimesQuarticTrinomialPowerReduction -- shake: keep (the layout row also discovers the previous proofs here)
+import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRule022XPowerTimesQuarticTrinomialPowerReduction -- shake: keep (the layout row also discovers the previous proofs here)
+import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRule023XPowerTimesQuarticTrinomialPowerReduction -- shake: keep (the layout row also discovers the previous proofs here)
+import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRule024XPowerTimesQuarticTrinomialPowerReduction -- shake: keep (the layout row also discovers the previous proofs here)
+import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRule025XPowerTimesQuarticTrinomialPowerReduction -- shake: keep (the layout row also discovers the previous proofs here)
+import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRules001To004OfXPowerAndQuarticPower -- shake: keep (the layout row also discovers the previous proofs here)
+import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRules005To007OfXPowerAndQuarticPowerByReduction -- shake: keep (the layout row also discovers the previous proofs here)
+import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRules008To009OfXPowerAndQuarticPowerByReduction -- shake: keep (the layout row also discovers the previous proofs here)
+import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRules010To012OfXPowerAndQuarticPowerByReduction -- shake: keep (the layout row also discovers the previous proofs here)
+import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRules014To016OfQuarticTrinomialPower -- shake: keep (the layout row also discovers the previous proofs here)
+import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRules020To021OfXPowerAndQuarticTrinomialPowerByReduction -- shake: keep (the layout row also discovers the previous proofs here)
+import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsVersion4_16Rules008To014OfXPowerAndQuarticTrinomialPower -- shake: keep (the layout row also discovers the previous proofs here)
 import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section

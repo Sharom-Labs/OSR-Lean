@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_01_02_03.ProofsRules001To024ByExpansion
+public import OSR.Rubi.Chapter04.Section04_01_02_03.ProofsRules015To021WithPowersOfSinAndLinearInSin
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.ComplexTrigRadicand
 import OSR.Toolkit.EllipticRoot

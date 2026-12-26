@@ -2,7 +2,7 @@ module
 
 public import OSR.FractionalPower.Functions
 public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedRules003To109AndUnreleasedRules090To091AndVersion4_16Rules007To066
-import OSR.Rubi.Chapter01.Section01_02_02_04.ProofsUnreleasedRules090To091AndVersion4_16Rules055To066ByExpansion
+import OSR.Rubi.Chapter01.Section01_02_02_04.ProofsVersion4_16Rule056XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansion
 import OSR.Toolkit.General
 import OSR.Toolkit.WeakerConditions
 

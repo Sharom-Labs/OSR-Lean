@@ -1,0 +1,43 @@
+module
+
+public import OSR.Rubi.Chapter01.Section01_02_02_02.StatedRules001To042AndUnreleasedRules024To027AndVersion4_16Rules001To015
+import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRule023XPowerTimesQuarticTrinomialPowerReduction
+import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRules014To016OfQuarticTrinomialPower
+import OSR.Toolkit.WeakerConditions
+
+@[expose] public section
+noncomputable section
+
+/-! # Rubi section 1.2.2.2: proofs (core v2 layout, docs/core-v2.md) -/
+
+/-! ## Rules proved by a record with the same or weaker conditions -/
+
+theorem OSR.Rubi.rubi01_02_02_02Version4_16Rule014XPowerTimesQuarticTrinomialPowerReduction_holds_complex : rubi01_02_02_02Version4_16Rule014XPowerTimesQuarticTrinomialPowerReduction.HoldsForAllExponents .complex :=
+  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_02_02_02Rule023XPowerTimesQuarticTrinomialPowerReductionNondegenerate) rfl []
+    (by simp [rubi01_02_02_02Version4_16Rule014XPowerTimesQuarticTrinomialPowerReduction, rubi01_02_02_02Rule023XPowerTimesQuarticTrinomialPowerReductionNondegenerate, rubi01_02_02_02Rule023XPowerTimesQuarticTrinomialPowerReductionCopy]) (by simp)
+    rubi01_02_02_02Rule023XPowerTimesQuarticTrinomialPowerReductionNondegenerate_holds_complex
+
+theorem OSR.Rubi.rubi01_02_02_02Version4_16Rule014XPowerTimesQuarticTrinomialPowerReduction_holds_real : rubi01_02_02_02Version4_16Rule014XPowerTimesQuarticTrinomialPowerReduction.HoldsForAllExponents .real :=
+  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_02_02_02Rule023XPowerTimesQuarticTrinomialPowerReductionNondegenerate) rfl []
+    (by simp [rubi01_02_02_02Version4_16Rule014XPowerTimesQuarticTrinomialPowerReduction, rubi01_02_02_02Rule023XPowerTimesQuarticTrinomialPowerReductionNondegenerate, rubi01_02_02_02Rule023XPowerTimesQuarticTrinomialPowerReductionCopy]) (by simp)
+    rubi01_02_02_02Rule023XPowerTimesQuarticTrinomialPowerReductionNondegenerate_holds_real
+
+theorem OSR.Rubi.rubi01_02_02_02Version4_16Rule008XPowerTimesQuarticTrinomialPowerSubstitution_holds_complex_integer_exponents : rubi01_02_02_02Version4_16Rule008XPowerTimesQuarticTrinomialPowerSubstitution.Holds .complex :=
+  Calculus.CalculusRule.Holds.complex_of_stronger_conditions (r := rubi01_02_02_02Rule016XPowerTimesQuarticTrinomialPowerSubstitution) rfl []
+    (by simp [rubi01_02_02_02Version4_16Rule008XPowerTimesQuarticTrinomialPowerSubstitution, rubi01_02_02_02Rule016XPowerTimesQuarticTrinomialPowerSubstitution]) (by simp)
+    rubi01_02_02_02Rule016XPowerTimesQuarticTrinomialPowerSubstitution_holds_complex_integer_exponents
+
+theorem OSR.Rubi.rubi01_02_02_02Version4_16Rule008XPowerTimesQuarticTrinomialPowerSubstitution_holds_complex : rubi01_02_02_02Version4_16Rule008XPowerTimesQuarticTrinomialPowerSubstitution.HoldsForAllExponents .complex :=
+  Calculus.CalculusRule.HoldsForAllExponents.complex_of_stronger_conditions (r := rubi01_02_02_02Rule016XPowerTimesQuarticTrinomialPowerSubstitution) rfl []
+    (by simp [rubi01_02_02_02Version4_16Rule008XPowerTimesQuarticTrinomialPowerSubstitution, rubi01_02_02_02Rule016XPowerTimesQuarticTrinomialPowerSubstitution]) (by simp)
+    rubi01_02_02_02Rule016XPowerTimesQuarticTrinomialPowerSubstitution_holds_complex
+
+theorem OSR.Rubi.rubi01_02_02_02Version4_16Rule008XPowerTimesQuarticTrinomialPowerSubstitution_holds_real : rubi01_02_02_02Version4_16Rule008XPowerTimesQuarticTrinomialPowerSubstitution.HoldsForAllExponents .real :=
+  Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_02_02_02Rule016XPowerTimesQuarticTrinomialPowerSubstitution) rfl []
+    (by simp [rubi01_02_02_02Version4_16Rule008XPowerTimesQuarticTrinomialPowerSubstitution, rubi01_02_02_02Rule016XPowerTimesQuarticTrinomialPowerSubstitution]) (by simp)
+    rubi01_02_02_02Rule016XPowerTimesQuarticTrinomialPowerSubstitution_holds_real
+
+theorem OSR.Rubi.rubi01_02_02_02Version4_16Rule008XPowerTimesQuarticTrinomialPowerSubstitution_holds_real_integer_exponents : rubi01_02_02_02Version4_16Rule008XPowerTimesQuarticTrinomialPowerSubstitution.Holds .real :=
+  Calculus.CalculusRule.Holds.real_of_stronger_conditions (r := rubi01_02_02_02Rule016XPowerTimesQuarticTrinomialPowerSubstitution) rfl []
+    (by simp [rubi01_02_02_02Version4_16Rule008XPowerTimesQuarticTrinomialPowerSubstitution, rubi01_02_02_02Rule016XPowerTimesQuarticTrinomialPowerSubstitution]) (by simp)
+    rubi01_02_02_02Rule016XPowerTimesQuarticTrinomialPowerSubstitution_holds_real_integer_exponents
