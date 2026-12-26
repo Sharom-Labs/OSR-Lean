@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_03_03.StatedSexticPower
 import OSR.FractionalPower.WithExt
+import OSR.Rubi.Chapter01.Section01_03_03.ProofsSexticRealZero
 import OSR.Toolkit.LinearCombinationPolynomials
 
 @[expose] public section
@@ -346,5 +347,19 @@ theorem rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewriting
     change evalWithPowers _ _ _ (sexticCoeff 0) = _ at he
     rw [sextic_sample_q E zero] at he
     exact ⟨hd, trivial, by simp [he, evalWithPowers, sexticSamplePoly, coeff_monomial, zero]⟩
+
+/-- The zero-constant factorization exposes `x³` also over ℝ, without splitting its power. -/
+theorem rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant_holds_real :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant.heads zeroRule .real :=
+  sextic_zero_holds_real_core
+
+theorem rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant_applies_real :
+    ∃ E : HeadInterpretation ℝ, E.Admits HeadSemantics.real rubi01_03_03Rule019PolynomialTimesPolynomialPowerOverPolynomialRewritingZeroConstant.heads ∧
+      ∃ ρ : String → ℝ,
+        (∀ c ∈ (zeroRule).conditions, ConditionHoldsWithPowers (FieldInterpretation.real.withHeadInterpretation E)
+          (PowerExtension.realWithHeads E) ρ c) ∧
+        ∀ᶠ x : ℝ in 𝓝 1, DefinedWithPowers (FieldInterpretation.real.withHeadInterpretation E)
+          (PowerExtension.realWithHeads E) (Function.update ρ "x" x) (zeroRule).body :=
+  sextic_zero_applies_real_core
 
 end OSR.Rubi
