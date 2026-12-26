@@ -3,13 +3,15 @@ module
 public import OSR.FractionalPower.Functions
 public import OSR.Rubi.Chapter01.Section01_01_01_02.StatedRules001To051AndUnreleasedRules038To039AndVersion4_16Rules002To023
 import Mathlib.Analysis.SpecialFunctions.Sqrt
-import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.RealCounterexample
+import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.LinearRootArccosh
 import OSR.Toolkit.ReductionScale
 import OSR.Toolkit.SqrtRatio
+import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section
@@ -483,3 +485,58 @@ theorem OSR.Rubi.rubi01_01_01_02Version4_16Rule010TwoLinearPowersReduction_holds
   Calculus.CalculusRule.HoldsForAllExponents.real_of_stronger_conditions (r := rubi01_01_01_02Version4_16Rule010TwoLinearPowersReductionNondegenerate) rfl []
     (by simp [rubi01_01_01_02Version4_16Rule010TwoLinearPowersReduction, rubi01_01_01_02Version4_16Rule010TwoLinearPowersReductionNondegenerate]) (by simp)
     rubi01_01_01_02Version4_16Rule010TwoLinearPowersReductionNondegenerate_holds_real
+
+namespace OSR.Rubi
+
+open OSR.Calculus OSR.Toolkit OSR.FractionalPower Filter Topology
+
+/-- Instance: `a = b = d = 1`, `c = -1`, at `x = 2`. -/
+theorem rubi01_01_01_02Version4_16Rule021OneOverTwoSqrtsOfLinearClosedForm_holds_complex :
+    rubi01_01_01_02Version4_16Rule021OneOverTwoSqrtsOfLinearClosedForm.HoldsForAllExponents .complex := by
+  change AntiderivativeHoldsForAllExponents _ _ "x" rubi01_01_01_02Version4_16Rule021OneOverTwoSqrtsOfLinearClosedForm.conditions
+    rubi01_01_01_02Version4_16Rule021OneOverTwoSqrtsOfLinearClosedForm.body rubi01_01_01_02Version4_16Rule021OneOverTwoSqrtsOfLinearClosedForm.result
+  have L := InterpretationLaws.complex
+  refine L.antiderivative_holds_near_point fun env hc t hF => ?_
+  simp only [rubi01_01_01_02Version4_16Rule021OneOverTwoSqrtsOfLinearClosedForm,
+    List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hc hF ⊢
+  simp only [Toolkit.squareRootExpression, Toolkit.reciprocalExpression, Toolkit.sumExpression,
+    Toolkit.productExpression, Toolkit.variableX, Toolkit.variableExpression] at hc hF ⊢
+  read_rule at hc hF ⊢
+  generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at hc hF ⊢
+  have rootTwo (u : ℂ) : FieldInterpretation.complex.root u 2 = ComplexFunctions.sqrt u := rfl
+  have rootTwoDefined (u : ℂ) : FieldInterpretation.complex.rootDefined u 2 ↔ u ∈ Complex.slitPlane ∨ u = 0 := and_iff_right intValue_complex_two
+  have ar (u : ℂ) : FieldInterpretation.complex.fn .arccosh u = ComplexFunctions.arccosh u := rfl
+  have ad (u : ℂ) : FieldInterpretation.complex.fnDefined .arccosh u ↔ u - 1 ∈ Complex.slitPlane := Iff.rfl
+  simp only [rootTwo, rootTwoDefined, ar, ad, complex_lt_iff, Complex.zero_im, Complex.zero_re, one_mul, true_and, and_true] at hc hF ⊢
+  obtain ⟨hac, hbd, aim, arp⟩ := hc
+  have ea : (a.re : ℂ) = a := by apply Complex.ext <;> simp [aim]
+  have C : c = -a := by linear_combination hac
+  have D : d = b := by linear_combination -hbd
+  have hF' : ∀ᶠ v in 𝓝 t, a + b * v ∈ Complex.slitPlane ∧ c + d * v ∈ Complex.slitPlane := hF.mono fun v h => by
+    refine ⟨h.1.1.resolve_right ?_, h.1.2.resolve_right ?_⟩
+    · rw [← complex_sqrt_eq_zero]
+      exact left_ne_zero_of_mul h.2
+    · rw [← complex_sqrt_eq_zero]
+      exact right_ne_zero_of_mul h.2
+  have b0 : b ≠ 0 := by
+    intro bz
+    have hh := hF'.self_of_nhds.2
+    rw [D, bz, C, ← ea, zero_mul, add_zero, ← Complex.ofReal_neg, Complex.ofReal_mem_slitPlane] at hh
+    exact (not_lt_of_ge (neg_nonpos.2 arp.le)) hh
+  have V (v : ℂ) : (1 : ℂ) * (b * v - a) = c + d * v := by rw [C, D]; ring
+  have H (v : ℂ) (hv : a + b * v ∈ Complex.slitPlane ∧ c + d * v ∈ Complex.slitPlane) :=
+    linear_root_arccosh_slopes (q := 1) arp (by norm_num) b0
+      (show (a.re : ℂ) + b * v ∈ Complex.slitPlane by simpa only [ea] using hv.1)
+      (show ((1 : ℝ) : ℂ) * (b * v - (a.re : ℂ)) ∈ Complex.slitPlane by simpa only [ea, Complex.ofReal_one, V] using hv.2)
+  have ht := (H t hF'.self_of_nhds).2
+  dsimp only at ht
+  rw [ea, Complex.ofReal_one, V, complex_sqrt_one, mul_one] at ht
+  refine ⟨_, _, ht, rfl, ?_⟩
+  filter_upwards [hF'] with v hv
+  have zc := (H v hv).1
+  rw [ea] at zc
+  refine ⟨⟨⟨?_, zc⟩, b0⟩, rfl⟩
+  rw [← ea]
+  exact_mod_cast arp.ne'
+
+end OSR.Rubi
