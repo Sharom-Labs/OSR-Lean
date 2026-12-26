@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_01_03_01.StatedRules002To046
+public import OSR.Rubi.Chapter04.Section04_01_03_01.StatedRules002To013WithPowersOfLinearInSin
+public import OSR.Rubi.Chapter04.Section04_01_03_01.StatedRules014To025WithPowersOfLinearInSin
 public import OSR.Toolkit.LinearCombination
 import OSR.Rubi.Chapter04.Section04_01_03_01.ProofsRule005TwoPowersOfLinearInSinTimesLinearInSinClosedForm -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_03_01.ProofsRule008TwoPowersOfLinearInSinTimesLinearInSinReduction -- shake: keep (proof discovery)

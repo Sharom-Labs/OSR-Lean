@@ -4,7 +4,7 @@ public import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsRule010FunctionTimesBi
 public import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsRules002To003OfTrinomialPowerByRewriting
 public import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsRules011To012ByRewriting
 public import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsSqrtQuarticSubstitutionComplex -- shake: keep (export reads the proof through this layout module)
-public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules001To114AndUnreleasedRules092To099AndVersion4_16Rules007To042
+public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules028To063OfQuadraticBinomialTimesOrOverSqrtQuartic
 public import OSR.Rubi.Chapter01.Section01_02_02_04.ProofsRules090To095WithPowersOfQuadraticBinomialByExpansion
 public import OSR.Toolkit.RuleApplicability
 public import OSRTest.Witnesses.SampleValues

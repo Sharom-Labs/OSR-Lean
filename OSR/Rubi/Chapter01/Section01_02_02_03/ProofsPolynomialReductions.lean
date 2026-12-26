@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules001To114AndUnreleasedRules092To099AndVersion4_16Rules007To042
+public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules001To027OfQuadraticBinomialPowerTimesOrOverQuartic
 public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules007To059
 public import OSR.Toolkit.LinearCombinationPolynomials
 import Mathlib.Data.String.Basic

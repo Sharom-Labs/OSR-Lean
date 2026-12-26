@@ -355,7 +355,7 @@ covers every emitted symbol at its arity (`registry_covers_toOpenMath`, from
 
 ## Rule sets
 
-The exporter knows rule sets through `RuleSet` records (`OSRExport/Catalogues.lean`,
+The exporter knows rule sets through `RuleSet` records (`OSRExport/RuleSets.lean`,
 `ruleSets`): name, catalogue, profiles, termination theorems, extra seeds and
 the v0.1 rules not migrated.  Per rule set it writes `<set>.osr.json`,
 `<set>.report.json`, `<set>.report.md` and `conformance/<set>.cases.json`;
