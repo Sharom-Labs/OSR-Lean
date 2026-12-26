@@ -6331,6 +6331,10 @@
 =6330	conditions: the by-parts identity needs no order or integrality test. Keep m + 1 ≠ 0 and f ≠ 0 (at x = 1 and c = 1 choose m = −1 and e = f = 1, or m = 1 and e = 1 and f = 0; these give a defined source but make 1/(f(m+1)) undefined).
 =6331	conditions: the by-parts identity needs no order or integrality test. Keep b ≠ 0 (at b = 0 use c = e = 1 and d = 0; the printed 1/b is undefined); c ≠ 0 or d ≠ 0 (when both vanish, the source hyperbolic sine integral is defined but its argument is an identically zero divisor of the written residual integrand).
 =6332	conditions: the by-parts identity needs no order or integrality test. Keep m + 1 ≠ 0 and f ≠ 0 (at x = 1 and c = 1 choose m = −1 and e = f = 1, or m = 1 and e = 1 and f = 0; these give a defined source but make 1/(f(m+1)) undefined); c ≠ 0 or d ≠ 0 (when both vanish, the source hyperbolic sine integral is defined but its argument is an identically zero divisor of the written residual integrand).
+=6333	range: The old p ≠ 0 test excludes a defined substitution at p = 0, a = 1/2, c = 2, b = d = n = 1 and x = 1/2. The same Jacobian change of variables works for any defined trigonometric weight. The written result needs n ≠ 0: at n = 0 with the other sample values unchanged the source still has a value but the result divides by n.
+=6334	range: the statement has NeQ[n, 0] in place of RUBI's tests (Or[NeQ[c, 1], NeQ[n, 1]]) and of the nonzero parameters of its pattern. The substitution and its factor divide by n.
+=6335	range over ℝ: sufficient; not known to be necessary. The order tests and the other parameter tests only select this substitution.
+=6336	range over ℝ: sufficient; not known to be necessary. The selection excludes p = 0 at a = 1/2, c = 2, b = d = n = 1 and x = 1/2. The Jacobian change of variables works for any defined trigonometric weight.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -8109,7 +8113,7 @@ integration.rubi04_01_12Rule011PowerOfLinearInSinOfBinomialInLinearSubstitution	
 integration.rubi04_01_00_02Rule002SinPowerTimesTanPowerSubstitution	=104	=13	=1133	=1134	=3604
 integration.rubi04_07_09Rule049PowerOfSinOfQuotientOfLinearByLinearSubstitution	=1135	=13	=1136	=1137	=3605
 integration.rubi04_07_08Rule024XPowerTimesPowerOfCosOfLinearInLogOfXPowerSubstitution	=13	=1138	=1139	=3606
-integration.rubi04_07_08Rule041PowerOfSecOfLinearInLogOfXPowerSubstitution	=13	=1138	=399	=3607
+integration.rubi04_07_08Rule041PowerOfSecOfLinearInLogOfXPowerSubstitution	=13	=1138	=399	=3607	=6336
 integration.rubi04_03_01_02Rule002SecPowerTimesPowerOfLinearInTanSubstitution	=85	=13	conditions: RUBI's EqQ[Add[Power[a, 2], Power[b, 2]], 0]; IntegerQ[Multiply[m, Power[2, -1]]] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=908	=3264
 integration.rubi04_03_01_02Rule032SqrtOfLinearInTanOverSqrtCosSubstitution	=455	=13	=775	=766	=3275
 integration.rubi04_03_09Rule019TanPowerTimesPowerOfTrinomialInTanSubstitution	=360	=13	=1140	=1141	=3259
@@ -8213,7 +8217,7 @@ integration.rubi04_01_12Rule009PowerOfLinearInSinOfBinomialInLinearSubstitution	
 integration.rubi04_01_12Rule034XPowerTimesCosOfBinomialSubstitution	=13	=1193	=18	=3382
 integration.rubi04_01_01_01Rule018OneOverSqrtOfLinearInSinSubstitution	=13	=759	=130	=3244
 integration.rubi04_07_09Rule047PowerOfSinOfOneOverLinearSubstitution	=77	=13	=78	=1144	=3608
-integration.rubi04_07_08Rule012PowerOfCosOfLinearInLogOfXPowerSubstitution	=13	=1138	=399	=3607
+integration.rubi04_07_08Rule012PowerOfCosOfLinearInLogOfXPowerSubstitution	=13	=1138	=399	=3607	=6336
 integration.rubi04_07_08Rule035XPowerTimesPowerOfTanOfLinearInLogOfXPowerSubstitution	=13	=1138	=1139	=3606
 integration.rubi04_03_01_01Rule011PowerOfLinearInTanSubstitution	=13	=775	=130	=3623
 integration.rubi04_03_01_02Rule023SecPowerTimesPowerOfLinearInTanSubstitution	=85	=13	=1194	=908	=3264
@@ -8269,8 +8273,8 @@ integration.rubi04_01_02_02Rule090CosPowerTimesTwoPowersOfLinearInSinSubstitutio
 integration.rubi04_01_12Rule033XPowerTimesSinOfBinomialSubstitution	=13	=1193	=18	=3382
 integration.rubi04_01_12Rule088LinearPowerTimesPowerOfLinearInCosOfBinomialInLinearSubstitution	=127	=13	=1206	=1207	=3634
 integration.rubi04_01_06Rule016OneOverSqrtOfLinearInCosAndSinSubstitution	=13	=1208	=791	=3245
-integration.rubi04_07_08Rule011PowerOfSinOfLinearInLogOfXPowerSubstitution	=13	=1138	=399	=3607
-integration.rubi04_07_08Rule032PowerOfCotOfLinearInLogOfXPowerSubstitution	=13	=1138	=399	=3607
+integration.rubi04_07_08Rule011PowerOfSinOfLinearInLogOfXPowerSubstitution	=13	=1138	=399	=3607	=6336
+integration.rubi04_07_08Rule032PowerOfCotOfLinearInLogOfXPowerSubstitution	=13	=1138	=399	=3607	=6336
 integration.rubi04_07_08Rule047XPowerTimesPowerOfSecOfLinearInLogOfXPowerSubstitution	=13	=1138	=1139	=3606
 integration.rubi04_03_01_01Rule010SqrtOfLinearInTanSubstitution	=455	=13	=775	=130	=3244
 integration.rubi04_03_01_02Rule010SqrtSecTimesSqrtOfLinearInTanSubstitution	=455	=13	=775	=839	=3516
@@ -8330,8 +8334,8 @@ integration.rubi04_01_12Rule012PowerOfLinearInCosOfBinomialInLinearSubstitution	
 integration.rubi04_01_12Rule087LinearPowerTimesPowerOfLinearInSinOfBinomialInLinearSubstitution	=127	=13	=1206	=1207	=3634
 integration.rubi04_01_06Rule006SqrtOfLinearInCosAndSinSubstitution	=455	=13	=1208	=791	=3245
 integration.rubi04_07_09Rule050PowerOfCosOfQuotientOfLinearByLinearSubstitution	=1135	=13	=1136	=1137	=3605
-integration.rubi04_07_08Rule031PowerOfTanOfLinearInLogOfXPowerSubstitution	=13	=1138	=399	=3607
-integration.rubi04_07_08Rule042PowerOfCscOfLinearInLogOfXPowerSubstitution	=616	=13	=1138	=399	=3607
+integration.rubi04_07_08Rule031PowerOfTanOfLinearInLogOfXPowerSubstitution	=13	=1138	=399	=3607	=6336
+integration.rubi04_07_08Rule042PowerOfCscOfLinearInLogOfXPowerSubstitution	=616	=13	=1138	=399	=3607	=6336
 integration.rubi04_03_03_01Rule031TwoPowersOfLinearInTanTimesLinearInTanSubstitution	=13	conditions: RUBI's NeQ[Add[Multiply[b, c], Multiply[-1, a, d]], 0]; NeQ[Add[Power[a, 2], Power[b, 2]], 0]; EqQ[Add[Power[A, 2], Power[B, 2]], 0] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=913	=3638
 integration.rubi04_03_09Rule007SinPowerTimesPowerOfTrinomialInTanSubstitution	=1159	=13	=1177	=1209	=3259
 integration.rubi04_03_09Rule020CotPowerTimesPowerOfTrinomialInCotSubstitution	=360	=13	=1140	=1141	=3259
@@ -21266,3 +21270,9 @@ integration.rubi08_09Rule029XPowerOverLinearInProductLogReductionWithDenominator
 integration.rubi08_09Rule031XPowerOverLinearInProductLogReductionWithDenominatorConditions	conditions: the derivative identity does not need the rule-selection tests; m + 1 ≠ 0: at a = d = x = 1 and m = −1 the source is defined but the printed divisor vanishes.
 integration.rubi08_09Rule040XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerReductionWithDenominatorConditions	conditions: the derivative identity does not need the rule-selection tests; m + 1 ≠ 0: at a = c = d = x = n = p = 1 and m = −1 the source is defined but the printed divisor vanishes.
 integration.rubi08_09Rule041XPowerTimesPowerOfProductLogOfXPowerOverLinearInProductLogOfXPowerReductionWithDenominatorConditions	conditions: the derivative identity does not need the rule-selection tests; m + n p + 1 ≠ 0: at a = c = d = x = n = p = 1 and m = −2 the source is defined but the printed divisor vanishes.
+integration.rubi04_07_08Rule011PowerOfSinOfLinearInLogOfXPowerSubstitutionWithoutSelection	=6334
+integration.rubi04_07_08Rule012PowerOfCosOfLinearInLogOfXPowerSubstitutionWithoutSelection	=6334
+integration.rubi04_07_08Rule031PowerOfTanOfLinearInLogOfXPowerSubstitutionWithoutSelection	=6334
+integration.rubi04_07_08Rule032PowerOfCotOfLinearInLogOfXPowerSubstitutionWithoutSelection	=6334
+integration.rubi04_07_08Rule041PowerOfSecOfLinearInLogOfXPowerSubstitutionWithoutSelection	=6334
+integration.rubi04_07_08Rule042PowerOfCscOfLinearInLogOfXPowerSubstitutionWithoutSelection	=6334
