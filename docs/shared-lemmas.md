@@ -204,6 +204,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`IntegralFactoredProducts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralFactoredProducts.lean) | Integral powers of the factors of a defined power base. |
 | [`IntegralFunctions.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralFunctions.lean) | Lemmas for the rules with `Si`, `Ci`, `Shi`, `Chi`, and `Ei`. |
 | [`IntegralFunctionsAffine.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralFunctionsAffine.lean) | `Si`, `Ci`, `Shi`, `Chi`, and `Ei` at an affine argument. |
+| [`IntegralHyperbolicLogFactors.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralHyperbolicLogFactors.lean) | Factoring powers of hyperbolic functions of a logarithm. |
 | [`IntegralNormalizedFactors.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralNormalizedFactors.lean) | Integral orders of factors of normalized polynomial bases. |
 | [`IntegralPowerOrdersAtXCut.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralPowerOrdersAtXCut.lean) | Product orders on the cut of `x`. |
 | [`IntegralPowerQuotient.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Toolkit/IntegralPowerQuotient.lean) | Integral orders in a quotient of scaled powers. |
@@ -569,6 +570,7 @@ statement of a rule in the `RuleLemmas` file of its section ([core v2](core-v2.m
 | [`Chapter04/Section04_01_12/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter04/Section04_01_12/Lemmas.lean) | Section 4.1.12: the record of the source of older rules. |
 | [`Chapter04/Section04_01_13/Lemmas/Provenance.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter04/Section04_01_13/Lemmas/Provenance.lean) | Where the rules of this section come from. |
 | [`Chapter04/Section04_03/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter04/Section04_03/Lemmas.lean) | Section 4.3: integer exponents, and squares of tangent and cotangent. |
+| [`Chapter04/Section04_03_02_01/Lemmas/IntegerProducts.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter04/Section04_03_02_01/Lemmas/IntegerProducts.lean) | Section 4.3.2.1: the complex numbers `2 * 2` and `-(2 * 2)` are integers. |
 | [`Chapter04/Section04_03_02_01/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter04/Section04_03_02_01/Lemmas.lean) | Section 4.3.2.1: more integer exponents. |
 | [`Chapter04/Section04_03_09/Lemmas/DoubledExponents.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter04/Section04_03_09/Lemmas/DoubledExponents.lean) | Section 4.3.9: `u ^ (2 p)` as the square of `u ^ p`. |
 | [`Chapter04/Section04_05/Lemmas.lean`](https://github.com/Sharom-Labs/OSR-Lean/blob/main/OSR/Rubi/Chapter04/Section04_05/Lemmas.lean) | Section 4.5: where `a + b csc(e + f x)` under a root is positive. |

@@ -1,10 +1,10 @@
 module
 
-public import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules001To025
-public import OSR.Rubi.Chapter05.Section05_03_07.ProofsRule012FunctionTimesPowerOfArccotOfOneOverBinomialRewriting
 public import OSR.Rubi.Chapter05.Section05_03_07.StatedRules011To012WithFunctionFactor
-public import OSR.Toolkit.ArbitraryFactor
-public import OSR.Toolkit.WithoutHeads
+import OSR.Rubi.Chapter05.Section05_03_07.ProofsRule012FunctionTimesPowerOfArccotOfOneOverBinomialRewriting
+import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules005To012OfArctanOrArccotOfBinomial
+import OSR.Toolkit.ArbitraryFactor
+import OSR.Toolkit.WithoutHeads
 
 @[expose] public section
 

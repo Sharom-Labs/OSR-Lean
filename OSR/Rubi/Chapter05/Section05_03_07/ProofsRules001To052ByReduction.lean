@@ -4,7 +4,8 @@ public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.Chapter05.Section05_03_07.StatedRules001To064
 public import OSR.Toolkit.LinearCombination
 import OSR.FractionalPower.WithExt
-import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules001To025
+import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules001To002WithArccotOrArctanOfBinomialByReduction
+import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules005To012OfArctanOrArccotOfBinomial
 import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules049To051OfLinearPowerByReduction
 import OSR.Toolkit.ArctanByParts
 import OSR.Toolkit.BranchCutConstants
