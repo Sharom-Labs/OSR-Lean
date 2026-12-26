@@ -1,0 +1,69 @@
+module
+
+public import OSR.Rubi.Chapter01.Section01_04_01.StatedLocallyConstantFactor
+import OSR.Toolkit.SubstitutionDomain
+
+@[expose] public section
+
+/-! The coefficients in the rule with constant slots `u` and `v` need not be proportional. -/
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+/-- The extra denominator power must have a value; proportionality is unnecessary for constants. -/
+def rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases : CalculusRule :=
+  { rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewriting with
+    id := "integration.rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases"
+    conditions := [.defined (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "v"))) (.var "m"))]
+    description := "Rewriting with two independent constant bases" }
+
+private theorem rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : PolynomialLawsNearPoint I P) :
+    ReductionHoldsForAllExponents I P "x" rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases.conditions rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases.body rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases.result rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases.integrals := by
+  refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
+  simp only [rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases, rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,
+    not_false_eq_true, Function.update_of_ne, ite_true, ite_false, true_and, and_true,
+    Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.reduceLT,
+    forall_const, zpow_neg, zpow_ofNat, pow_one, Int.cast_neg, Int.cast_one,
+    Int.cast_zero] at hF ⊢
+  simp only [rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases, AllConditionsHold, List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true, ConditionHolds, TermIsDefined, exprValue] at hc
+  read_rule at hc
+
+  generalize env "u" = u, env "a" = a, env "b" = b, env "v" = v, env "m" = m, env "c" = c,
+      env "d" = d, env "n" = n at *
+  obtain ⟨h1, h2⟩ := hF
+  have h3 := hc
+  have p1 := L.alg.add (c + d * v) m n h3 h2
+  have h4 := L.pow_ne h3
+  refine ⟨p1.1, ⟨h1, h3, h4⟩, ?_⟩
+  rw [p1.2]
+  generalize P.pow (a + b * v) m = X
+  generalize P.pow (c + d * v) m = Y at *
+  generalize P.pow (c + d * v) n = Z
+  field_simp
+
+theorem rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases_holds_real : rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases.HoldsForAllExponents .real := rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases_holds_of_laws PolynomialLawsNearPoint.real
+
+theorem rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases_holds_complex : rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases.HoldsForAllExponents .complex := rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases_holds_of_laws PolynomialLawsNearPoint.complex
+
+private def constantBasesSample : String → ℝ
+  | "b" | "m" => 2
+  | "c" | "n" => 3
+  | "d" => 4
+  | _ => 1
+
+private theorem independent_constant_bases_applies_real :
+    let I := FieldInterpretation.real
+    let P := PowerExtension.real
+    let env := constantBasesSample
+    let r := rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases
+    (∀ c ∈ r.conditions, ConditionHoldsWithPowers I P env c) ∧
+      DefinedWithPowers I P env r.body ∧
+      ¬ ConditionHoldsWithPowers I P env rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewriting.conditions[0]! := by
+  dsimp only
+  simp only [rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewritingIndependentConstantBases, rubi01_04_01Rule014FunctionTimesTwoPowersOfLinearInFunctionRewriting, List.getElem!_cons_zero,
+    List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
+  read_rule
+  norm_num [constantBasesSample, PowerExtension.real, FieldInterpretation.real]
+
+end OSR.Rubi
