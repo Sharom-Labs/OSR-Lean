@@ -2,7 +2,18 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedRules005To041AndVersion4_16Rule006
 public import OSR.Toolkit.LinearCombination
-import OSR.Rubi.Chapter01.Section01_02_03_02.ProofsRules005To027OfXPowerAndTrinomialPower -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_02_03_02.Lemmas.Provenance -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_02_03_02.ProofsRule012XPowerTimesTrinomialPowerReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_02_03_02.ProofsRule013XPowerTimesTrinomialPowerReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_02_03_02.ProofsRule014XPowerTimesTrinomialPowerReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_02_03_02.ProofsRule017XPowerTimesTrinomialPowerReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_02_03_02.ProofsRule018XPowerTimesTrinomialPowerReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_02_03_02.ProofsRule022XPowerOverTrinomialReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_02_03_02.ProofsRules005To008OfXPowerAndTrinomialPower -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_02_03_02.ProofsRules015To016OfXPowerAndTrinomialPowerByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_02_03_02.ProofsRules019To020OfXPowerByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_02_03_02.ProofsRules023To025OfXPowerAndTrinomialByExpansion -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter01.Section01_02_03_02.ProofsRules026To027OfXPower -- shake: keep (proof discovery)
 import OSR.Toolkit.PowerWeight
 
 @[expose] public section
