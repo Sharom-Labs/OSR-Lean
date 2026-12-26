@@ -6,9 +6,7 @@ public import OSR.Toolkit.RuleApplicability
 import OSR.FractionalPower.WithExt -- shake: keep (power derivative laws)
 import OSR.SymDeriv
 import OSR.Toolkit.Elliptic
-import OSR.Toolkit.EllipticRoot
 import OSR.Toolkit.EllipticPiComplex
-import OSR.Toolkit.ComplexSquareRoots
 
 @[expose] public section
 noncomputable section

@@ -6,10 +6,10 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import OSR.FractionalPower.WithExt -- shake: keep (power derivative laws)
 import OSR.SymDeriv
 import OSR.Toolkit.ComplexSquareRoots
-import OSR.Toolkit.EllipticRoot
-import OSR.Toolkit.ExcludedPoints
 import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.EllipticPiQuartic
+import OSR.Toolkit.EllipticRoot
+import OSR.Toolkit.ExcludedPoints
 import OSR.Toolkit.InverseAngles
 
 @[expose] public section
