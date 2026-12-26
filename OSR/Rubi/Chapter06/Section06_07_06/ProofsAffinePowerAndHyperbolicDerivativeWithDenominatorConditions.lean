@@ -6,10 +6,7 @@ public import OSR.Rubi.Chapter06.Section06_07_06.ProofsRule021LinearPowerTimesSe
 public import OSR.Rubi.Chapter06.Section06_07_06.ProofsRule022LinearPowerTimesCschSquaredTimesPowerOfLinearInCothReduction
 public import OSR.Rubi.Chapter06.Section06_07_06.ProofsRule023LinearPowerTimesSechTimesTanhTimesPowerOfLinearInSechReduction
 public import OSR.Rubi.Chapter06.Section06_07_06.ProofsRule024LinearPowerTimesCschTimesCothTimesPowerOfLinearInCschReduction
-import OSR.Toolkit.General
 import OSR.Toolkit.Hyperbolic
-
-import OSR.Toolkit.IntegerPowers
 
 @[expose] public section
 noncomputable section

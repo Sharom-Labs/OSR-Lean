@@ -1,9 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter06.Section06_07_07.ProofsRule003ExpTimesSinhPowerReduction
-public import OSR.Rubi.Chapter06.Section06_07_07.ProofsRule004ExpTimesCoshPowerReduction
-import OSR.Toolkit.General
-import OSR.Toolkit.IntegerPowers
+public import OSR.FractionalPower.Functions
+public import OSR.Rubi.Chapter06.Section06_07_07.StatedRules001To040
 
 @[expose] public section
 noncomputable section

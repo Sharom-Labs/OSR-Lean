@@ -2,10 +2,7 @@ module
 
 public import OSR.Rubi.Chapter06.Section06_07_07.ProofsRules008To012OfExp
 public import OSR.Rubi.Chapter06.Section06_07_07.ProofsRules017To018OfExpByReduction
-import OSR.Toolkit.General
 import OSR.Toolkit.Hyperbolic
-
-import OSR.Toolkit.IntegerPowers
 
 @[expose] public section
 noncomputable section
