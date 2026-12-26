@@ -12,10 +12,16 @@ namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
+/-- This rule uses no additional semantic heads. -/
+def rubi01_02_01_05Rule021LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm.heads : List HeadSemantics := []
+
+/-- This rule uses no additional semantic heads. -/
+def rubi01_02_01_05Rule053LinearOverProductOfCubeRootOfQuadraticAndQuadraticClosedForm.heads : List HeadSemantics := []
+
 /-- At `x = 0`, with `a = 1`, `c = -1`, `d = -3`, `f = -1`, `g = 3`, `h = 1`, the source
 is defined near the point, but the first logarithm's argument is `-3`. -/
 theorem rubi01_02_01_05Rule021LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_not_holds_real :
-    ¬CalculusRule.HoldsForAllExponentsWithHeads [] rubi01_02_01_05Rule021LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm .real := by
+    ¬CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_05Rule021LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm.heads rubi01_02_01_05Rule021LinearOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm .real := by
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
   let env : String → ℝ := fun | "a" => 1 | "c" => -1 | "d" => -3 | "f" => -1 | "g" => 3 | "h" => 1 | _ => 0
@@ -58,7 +64,7 @@ theorem rubi01_02_01_05Rule021LinearOverProductOfCubeRootOfQuadraticBinomialAndQ
 /-- At `x = 1`, with `a = 0`, `b = 2`, `c = -1`, `d = -4`, `e = 2`, `f = -1`, `g = 2`, `h = 1`, the source
 is defined near the point, but the first logarithm's argument is `-3`. -/
 theorem rubi01_02_01_05Rule053LinearOverProductOfCubeRootOfQuadraticAndQuadraticClosedForm_not_holds_real :
-    ¬CalculusRule.HoldsForAllExponentsWithHeads [] rubi01_02_01_05Rule053LinearOverProductOfCubeRootOfQuadraticAndQuadraticClosedForm .real := by
+    ¬CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_05Rule053LinearOverProductOfCubeRootOfQuadraticAndQuadraticClosedForm.heads rubi01_02_01_05Rule053LinearOverProductOfCubeRootOfQuadraticAndQuadraticClosedForm .real := by
   intro h
   obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
   let env : String → ℝ := fun | "a" => 0 | "b" => 2 | "c" => -1 | "d" => -4 | "e" => 2 | "f" => -1 | "g" => 2 | "h" => 1 | _ => 0
