@@ -2,8 +2,11 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_01_03_07.StatedRules002To048
 public import OSR.Toolkit.LinearCombinationPolynomials
+import OSR.Toolkit.ExponentialPowerQuadratic
 import OSR.Toolkit.LinearCombinationRoots
 import OSR.Toolkit.LinearCombinationSums
+import OSR.Toolkit.PolynomialReduction
+import OSR.Toolkit.QuarticRootPrimitives
 import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
@@ -256,6 +259,201 @@ theorem rubi01_01_03_07Rule025PolynomialOverCubicBinomialRewriting_holds_real : 
 theorem rubi01_01_03_07Rule025PolynomialOverCubicBinomialRewriting_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_07Rule025PolynomialOverCubicBinomialRewriting.heads rubi01_01_03_07Rule025PolynomialOverCubicBinomialRewriting .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_03_07Rule025PolynomialOverCubicBinomialRewriting.heads, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree],
       fun E hE => rubi01_01_03_07Rule025PolynomialOverCubicBinomialRewriting_holds_of_laws (PolynomialLawsNearPoint.complexWithHeads E) (hE Heads.isPolynomial (by simp [rubi01_01_03_07Rule025PolynomialOverCubicBinomialRewriting.heads]) _ rfl) (hE Heads.polynomialCoefficient (by simp [rubi01_01_03_07Rule025PolynomialOverCubicBinomialRewriting.heads]) _ rfl) (hE Heads.polynomialDegree (by simp [rubi01_01_03_07Rule025PolynomialOverCubicBinomialRewriting.heads]) _ rfl)⟩
+
+open OSR.Toolkit in
+private theorem antiderivative_of_quartic_coefficients {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
+    {I : FieldInterpretation 𝕜} {P : PowerExtension I} (LP : PolynomialLawsNearPoint I P)
+    (hP : I.ext.GivesMeaning Heads.isPolynomial.sym Heads.isPolynomialMeaning)
+    (hC : I.ext.GivesMeaning Heads.polynomialCoefficient.sym Heads.polynomialCoefficientMeaning)
+    (hX : I.ext.GivesMeaning Heads.polynomialDegree.sym Heads.polynomialDegreeMeaning) :
+    AntiderivativeHoldsForAllExponents I P "x" rubi01_01_03_07Rule008PolynomialOverQuarticBinomialToThreeHalvesClosedForm.conditions rubi01_01_03_07Rule008PolynomialOverQuarticBinomialToThreeHalvesClosedForm.body rubi01_01_03_07Rule008PolynomialOverQuarticBinomialToThreeHalvesClosedForm.result := by
+  intro env hc t hF
+  let L := LP.toInterpretationLawsNearPoint.toInterpretationLaws
+  have pow_four (v : 𝕜) : P.pow v 4 = v ^ 4 := by simpa using L.pow_int (u := v) 4
+  have pow_three (v : 𝕜) : P.pow v 3 = v ^ 3 := by simpa using L.pow_int (u := v) 3
+  have toInt_neg_one : I.toInt? (-1 : 𝕜) = some (-1) := by simp
+  simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq, rubi01_01_03_07Rule008PolynomialOverQuarticBinomialToThreeHalvesClosedForm, ConditionHoldsWithPowers, Expr.closed, Bool.and_true, Bool.and_false, Bool.false_and, Bool.false_eq_true, false_and, false_or, true_or, or_true, toInt?_ofNat, false_implies, Int.reduceNeg, Int.reduceLT, implies_true, DefinedWithPowers, DefinedArgumentsWithPowers,
+    evalWithPowers, evalArgumentsWithPowers, eval, evalArguments, Defined, DefinedArguments, evalBodies,
+    evalBodiesAsFunctions, evalBodiesAsFunctionsWithPowers, DefinedSomewhere, DefinedSomewhereWithPowers,
+    String.reduceEq, Function.update_of_ne, Function.update_self, ite_true, ite_false, Bool.false_eq_true,
+    true_and, and_true, ne_eq, not_false_eq_true, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero,
+    zpow_neg, zpow_one, zpow_ofNat, pow_one, toInt_ofNat, exists_eq_left', Option.some.injEq, exists_const,
+    L.pow.pow_neg_one, L.pow.pow_two, pow_four, pow_three, toInt_neg_one, Int.reduceNeg, Int.reduceLT, true_implies] at hc hF ⊢
+  generalize env "a" = a, env "b" = b at *
+  obtain ⟨⟨_, hpoly⟩, ⟨_, hdegree⟩, ⟨_, h4⟩, ⟨_, h2⟩, ⟨_, hrel⟩, ha, hb⟩ := hc
+  let q : PartialFunction 𝕜 := ⟨fun v => I.ext.fn "P4" [v], fun v => I.ext.fnDefined "P4" [v]⟩
+  have hf : Heads.IsPolynomialFunction q := (hP _ _).1 hpoly
+  have hn := natDegree_eq_of_exponent_head_eq hX (f := q) 4 (by simpa only [Nat.cast_ofNat, Heads.polynomialDegree, q] using hdegree)
+  have hlt : (Heads.polynomialOfFunction q.val).natDegree < 5 := by rw [hn]; decide
+  obtain ⟨hd0, hk0⟩ := coefficient_head_eq_polynomial_coeff hC hf 0 (by norm_num : (0 : 𝕜) = (0 : ℕ))
+  obtain ⟨hd1, hk1⟩ := coefficient_head_eq_polynomial_coeff hC hf 1 (by norm_num : (1 : 𝕜) = (1 : ℕ))
+  obtain ⟨hd2, hk2⟩ := coefficient_head_eq_polynomial_coeff hC hf 2 (by norm_num : (2 : 𝕜) = (2 : ℕ))
+  obtain ⟨hd3, hk3⟩ := coefficient_head_eq_polynomial_coeff hC hf 3 (by norm_num : (3 : 𝕜) = (3 : ℕ))
+  obtain ⟨hd4, hk4⟩ := coefficient_head_eq_polynomial_coeff hC hf 4 (by norm_num : (4 : 𝕜) = (4 : ℕ))
+  dsimp only [Heads.polynomialCoefficient, q] at hd0 hk0 hd1 hk1 hd2 hk2 hd3 hk3 hd4 hk4
+  simp only [hk0, hk1, hk2, hk3, hk4] at h4 h2 hrel ⊢
+  have hv := eval_coefficients hf hlt t
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, pow_zero, pow_one, mul_one] at hv
+  let u := fun v : 𝕜 => a + b * v ^ 4
+  have hu : HasDerivAt u (4 * b * t ^ 3) t := by
+    unfold u
+    convert (((hasDerivAt_id' t).fun_pow 4).const_mul b).const_add a using 1
+    ring
+  let k0 := (Heads.polynomialOfFunction q.val).coeff 0
+  let k1 := (Heads.polynomialOfFunction q.val).coeff 1
+  let k2 := (Heads.polynomialOfFunction q.val).coeff 2
+  let k3 := (Heads.polynomialOfFunction q.val).coeff 3
+  let k4 := (Heads.polynomialOfFunction q.val).coeff 4
+  let f := fun v : 𝕜 => -(a * k3 + 2 * a * k4 * v + -1 * b * k1 * v ^ 2)
+  have hd : HasDerivAt f (-2 * a * k4 + 2 * b * k1 * t) t := by
+    unfold f
+    convert ((((hasDerivAt_id' t).const_mul (2 * a * k4)).const_add (a * k3)).fun_add (((hasDerivAt_id' t).fun_pow 2).const_mul (-1 * b * k1))).fun_neg using 1
+    ring
+  have hk : (2 * a * b) ≠ 0 := by apply_rules [mul_ne_zero, two_ne_zero]
+  have hp {v : 𝕜} (hv : (∃ z, I.toInt? (3 * 2⁻¹ : 𝕜) = some z ∧ (z < 0 → u v ≠ 0)) ∨
+      P.powDefined (u v) (3 * 2⁻¹)) : P.powDefined (u v) (3 * 2⁻¹) := by
+    refine hv.resolve_left ?_
+    rintro ⟨z, hz, -⟩
+    have hz' := (I.toInt?_eq _ _).mp hz
+    have hi : ((2 * z : ℤ) : 𝕜) = 3 := by push_cast; rw [← hz']; field_simp
+    have : (2 * z : ℤ) = 3 := Int.cast_injective (by simpa using hi : ((2 * z : ℤ) : 𝕜) = ((3 : ℤ) : 𝕜))
+    omega
+  refine ⟨hF.mono fun v hv' => ?_, ?_⟩
+  · obtain ⟨hr, hu0, _⟩ := L.pow_three_halves (hp hv'.2.1.2)
+    have hs : ∃ v, q.dom v := ⟨t, hF.self_of_nhds.1⟩
+    exact ⟨⟨⟨⟨hs, hd3⟩, hs, hd4⟩, hs, hd1⟩, hr, Or.inl (mul_ne_zero hk (L.root_ne_zero hr hu0))⟩
+  have h := (L.hasDerivAt_div_scaled_root_of_three_halves hd hu (hp hF.self_of_nhds.2.1.2) hk)
+  have hfun := h.congr_deriv (show _ = (q.val t * (P.pow (u t) (3 * 2⁻¹))⁻¹) by
+    have he : (-2 * a * k4 + 2 * b * k1 * t) * u t - f t * (2⁻¹ * (4 * b * t ^ 3)) = ((k0 + k1 * t + k2 * t ^ 2 + k3 * t ^ 3 + k4 * t ^ 4)) * (2 * a * b) := by
+      change k2 = 0 at h2
+      change b * k0 + a * k4 = 0 at hrel
+      dsimp only [u, f]
+      rw [show (2⁻¹ : 𝕜) * (4 * b * t ^ 3) = 2 * b * t ^ 3 by field_simp; ring]
+      linear_combination -2 * a * hrel - 2 * a * b * t ^ 2 * h2
+    change q.val t = _ at hv
+    rw [he, hv]
+    generalize (P.pow (u t) (3 * 2⁻¹))⁻¹ = r
+    generalize (2 * a * b) = d at hk ⊢
+    rw [mul_assoc _ d d⁻¹, mul_inv_cancel₀ hk, mul_one])
+  simpa only [f, u, q, k0, k1, k2, k3, k4, neg_one_mul] using hfun
+
+
+theorem rubi01_01_03_07Rule008PolynomialOverQuarticBinomialToThreeHalvesClosedForm_holds_real :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_07Rule008PolynomialOverQuarticBinomialToThreeHalvesClosedForm.heads rubi01_01_03_07Rule008PolynomialOverQuarticBinomialToThreeHalvesClosedForm .real :=
+  ⟨by simp [rubi01_01_03_07Rule008PolynomialOverQuarticBinomialToThreeHalvesClosedForm.heads, AllHeadsHaveMeaning, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree],
+    fun E hE => antiderivative_of_quartic_coefficients (OSR.Toolkit.PolynomialLawsNearPoint.realWithHeads E)
+      (hE Heads.isPolynomial (by simp [rubi01_01_03_07Rule008PolynomialOverQuarticBinomialToThreeHalvesClosedForm.heads]) _ rfl)
+      (hE Heads.polynomialCoefficient (by simp [rubi01_01_03_07Rule008PolynomialOverQuarticBinomialToThreeHalvesClosedForm.heads]) _ rfl)
+      (hE Heads.polynomialDegree (by simp [rubi01_01_03_07Rule008PolynomialOverQuarticBinomialToThreeHalvesClosedForm.heads]) _ rfl)⟩
+
+theorem rubi01_01_03_07Rule008PolynomialOverQuarticBinomialToThreeHalvesClosedForm_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_07Rule008PolynomialOverQuarticBinomialToThreeHalvesClosedForm.heads rubi01_01_03_07Rule008PolynomialOverQuarticBinomialToThreeHalvesClosedForm .complex :=
+  ⟨by simp [rubi01_01_03_07Rule008PolynomialOverQuarticBinomialToThreeHalvesClosedForm.heads, AllHeadsHaveMeaning, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree],
+    fun E hE => antiderivative_of_quartic_coefficients (OSR.Toolkit.PolynomialLawsNearPoint.complexWithHeads E)
+      (hE Heads.isPolynomial (by simp [rubi01_01_03_07Rule008PolynomialOverQuarticBinomialToThreeHalvesClosedForm.heads]) _ rfl)
+      (hE Heads.polynomialCoefficient (by simp [rubi01_01_03_07Rule008PolynomialOverQuarticBinomialToThreeHalvesClosedForm.heads]) _ rfl)
+      (hE Heads.polynomialDegree (by simp [rubi01_01_03_07Rule008PolynomialOverQuarticBinomialToThreeHalvesClosedForm.heads]) _ rfl)⟩
+
+open OSR.Toolkit in
+private theorem antiderivative_of_sextic_coefficients {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
+    {I : FieldInterpretation 𝕜} {P : PowerExtension I} (LP : PolynomialLawsNearPoint I P)
+    (hP : I.ext.GivesMeaning Heads.isPolynomial.sym Heads.isPolynomialMeaning)
+    (hC : I.ext.GivesMeaning Heads.polynomialCoefficient.sym Heads.polynomialCoefficientMeaning)
+    (hX : I.ext.GivesMeaning Heads.polynomialDegree.sym Heads.polynomialDegreeMeaning) :
+    AntiderivativeHoldsForAllExponents I P "x" rubi01_01_03_07Rule009PolynomialOverQuarticBinomialToThreeHalvesClosedForm.conditions rubi01_01_03_07Rule009PolynomialOverQuarticBinomialToThreeHalvesClosedForm.body rubi01_01_03_07Rule009PolynomialOverQuarticBinomialToThreeHalvesClosedForm.result := by
+  intro env hc t hF
+  let L := LP.toInterpretationLawsNearPoint.toInterpretationLaws
+  have pow_four (v : 𝕜) : P.pow v 4 = v ^ 4 := by simpa using L.pow_int (u := v) 4
+  have pow_three (v : 𝕜) : P.pow v 3 = v ^ 3 := by simpa using L.pow_int (u := v) 3
+  have toInt_neg_one : I.toInt? (-1 : 𝕜) = some (-1) := by simp
+  simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq, rubi01_01_03_07Rule009PolynomialOverQuarticBinomialToThreeHalvesClosedForm, ConditionHoldsWithPowers, Expr.closed, Bool.and_true, Bool.and_false, Bool.false_and, Bool.false_eq_true, false_and, false_or, true_or, or_true, toInt?_ofNat, false_implies, Int.reduceNeg, Int.reduceLT, implies_true, DefinedWithPowers, DefinedArgumentsWithPowers,
+    evalWithPowers, evalArgumentsWithPowers, eval, evalArguments, Defined, DefinedArguments, evalBodies,
+    evalBodiesAsFunctions, evalBodiesAsFunctionsWithPowers, DefinedSomewhere, DefinedSomewhereWithPowers,
+    String.reduceEq, Function.update_of_ne, Function.update_self, ite_true, ite_false, Bool.false_eq_true,
+    true_and, and_true, ne_eq, not_false_eq_true, Int.cast_neg, Int.cast_one, Int.cast_ofNat, Int.cast_zero,
+    zpow_neg, zpow_one, zpow_ofNat, pow_one, toInt_ofNat, exists_eq_left', Option.some.injEq, exists_const,
+    L.pow.pow_neg_one, L.pow.pow_two, pow_four, pow_three, toInt_neg_one, Int.reduceNeg, Int.reduceLT, true_implies] at hc hF ⊢
+  generalize env "a" = a, env "b" = b at *
+  obtain ⟨⟨_, hpoly⟩, ⟨_, hdegree⟩, ⟨_, h6⟩, ⟨_, h1⟩, ⟨_, h5⟩, ⟨_, hrel2⟩, ⟨_, hrel⟩, ha, hb⟩ := hc
+  let q : PartialFunction 𝕜 := ⟨fun v => I.ext.fn "P6" [v], fun v => I.ext.fnDefined "P6" [v]⟩
+  have hf : Heads.IsPolynomialFunction q := (hP _ _).1 hpoly
+  have hn := natDegree_eq_of_exponent_head_eq hX (f := q) 6 (by simpa only [Nat.cast_ofNat, Heads.polynomialDegree, q] using hdegree)
+  have hlt : (Heads.polynomialOfFunction q.val).natDegree < 7 := by rw [hn]; decide
+  obtain ⟨hd0, hk0⟩ := coefficient_head_eq_polynomial_coeff hC hf 0 (by norm_num : (0 : 𝕜) = (0 : ℕ))
+  obtain ⟨hd1, hk1⟩ := coefficient_head_eq_polynomial_coeff hC hf 1 (by norm_num : (1 : 𝕜) = (1 : ℕ))
+  obtain ⟨hd2, hk2⟩ := coefficient_head_eq_polynomial_coeff hC hf 2 (by norm_num : (2 : 𝕜) = (2 : ℕ))
+  obtain ⟨hd3, hk3⟩ := coefficient_head_eq_polynomial_coeff hC hf 3 (by norm_num : (3 : 𝕜) = (3 : ℕ))
+  obtain ⟨hd4, hk4⟩ := coefficient_head_eq_polynomial_coeff hC hf 4 (by norm_num : (4 : 𝕜) = (4 : ℕ))
+  obtain ⟨hd5, hk5⟩ := coefficient_head_eq_polynomial_coeff hC hf 5 (by norm_num : (5 : 𝕜) = (5 : ℕ))
+  obtain ⟨hd6, hk6⟩ := coefficient_head_eq_polynomial_coeff hC hf 6 (by norm_num : (6 : 𝕜) = (6 : ℕ))
+  dsimp only [Heads.polynomialCoefficient, q] at hd0 hk0 hd1 hk1 hd2 hk2 hd3 hk3 hd4 hk4
+  dsimp only [Heads.polynomialCoefficient, q] at hd5 hk5 hd6 hk6
+  simp only [hk0, hk1, hk2, hk3, hk4, hk5, hk6] at h6 h1 h5 hrel2 hrel ⊢
+  have hv := eval_coefficients hf hlt t
+  simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, pow_zero, pow_one, mul_one] at hv
+  let u := fun v : 𝕜 => a + b * v ^ 4
+  have hu : HasDerivAt u (4 * b * t ^ 3) t := by
+    unfold u
+    convert (((hasDerivAt_id' t).fun_pow 4).const_mul b).const_add a using 1
+    ring
+  let k0 := (Heads.polynomialOfFunction q.val).coeff 0
+  let k1 := (Heads.polynomialOfFunction q.val).coeff 1
+  let k2 := (Heads.polynomialOfFunction q.val).coeff 2
+  let k3 := (Heads.polynomialOfFunction q.val).coeff 3
+  let k4 := (Heads.polynomialOfFunction q.val).coeff 4
+  let k5 := (Heads.polynomialOfFunction q.val).coeff 5
+  let k6 := (Heads.polynomialOfFunction q.val).coeff 6
+  let f := fun v : 𝕜 => -(a * k3 + -1 * 2 * b * k0 * v + -1 * 2 * a * k6 * v ^ 3)
+  have hd : HasDerivAt f (2 * b * k0 + 6 * a * k6 * t ^ 2) t := by
+    unfold f
+    convert ((((hasDerivAt_id' t).const_mul (-1 * 2 * b * k0)).const_add (a * k3)).fun_add (((hasDerivAt_id' t).fun_pow 3).const_mul (-1 * 2 * a * k6))).fun_neg using 1
+    ring
+  have hk : (2 * a * b) ≠ 0 := by apply_rules [mul_ne_zero, two_ne_zero]
+  have hp {v : 𝕜} (hv : (∃ z, I.toInt? (3 * 2⁻¹ : 𝕜) = some z ∧ (z < 0 → u v ≠ 0)) ∨
+      P.powDefined (u v) (3 * 2⁻¹)) : P.powDefined (u v) (3 * 2⁻¹) := by
+    refine hv.resolve_left ?_
+    rintro ⟨z, hz, -⟩
+    have hz' := (I.toInt?_eq _ _).mp hz
+    have hi : ((2 * z : ℤ) : 𝕜) = 3 := by push_cast; rw [← hz']; field_simp
+    have : (2 * z : ℤ) = 3 := Int.cast_injective (by simpa using hi : ((2 * z : ℤ) : 𝕜) = ((3 : ℤ) : 𝕜))
+    omega
+  refine ⟨hF.mono fun v hv' => ?_, ?_⟩
+  · obtain ⟨hr, hu0, _⟩ := L.pow_three_halves (hp hv'.2.1.2)
+    have hs : ∃ v, q.dom v := ⟨t, hF.self_of_nhds.1⟩
+    exact ⟨⟨⟨⟨hs, hd3⟩, hs, hd0⟩, hs, hd6⟩, hr, Or.inl (mul_ne_zero hk (L.root_ne_zero hr hu0))⟩
+  have h := (L.hasDerivAt_div_scaled_root_of_three_halves hd hu (hp hF.self_of_nhds.2.1.2) hk)
+  have hfun := h.congr_deriv (show _ = (q.val t * (P.pow (u t) (3 * 2⁻¹))⁻¹) by
+    have he : (2 * b * k0 + 6 * a * k6 * t ^ 2) * u t - f t * (2⁻¹ * (4 * b * t ^ 3)) = ((k0 + k1 * t + k2 * t ^ 2 + k3 * t ^ 3 + k4 * t ^ 4 + k5 * t ^ 5 + k6 * t ^ 6)) * (2 * a * b) := by
+      change k1 = 0 at h1
+      change k5 = 0 at h5
+      change b * k2 + -1 * 3 * a * k6 = 0 at hrel2
+      change b * k0 + a * k4 = 0 at hrel
+      dsimp only [u, f]
+      rw [show (2⁻¹ : 𝕜) * (4 * b * t ^ 3) = 2 * b * t ^ 3 by field_simp; ring]
+      linear_combination -2 * a * b * t * h1 - 2 * a * b * t ^ 5 * h5 - 2 * a * t ^ 2 * hrel2 - 2 * b * t ^ 4 * hrel
+    change q.val t = _ at hv
+    rw [he, hv]
+    generalize (P.pow (u t) (3 * 2⁻¹))⁻¹ = r
+    generalize (2 * a * b) = d at hk ⊢
+    rw [mul_assoc _ d d⁻¹, mul_inv_cancel₀ hk, mul_one])
+  simpa only [f, u, q, k0, k1, k2, k3, k4, k5, k6, neg_one_mul] using hfun
+
+
+theorem rubi01_01_03_07Rule009PolynomialOverQuarticBinomialToThreeHalvesClosedForm_holds_real :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_07Rule009PolynomialOverQuarticBinomialToThreeHalvesClosedForm.heads rubi01_01_03_07Rule009PolynomialOverQuarticBinomialToThreeHalvesClosedForm .real :=
+  ⟨by simp [rubi01_01_03_07Rule009PolynomialOverQuarticBinomialToThreeHalvesClosedForm.heads, AllHeadsHaveMeaning, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree],
+    fun E hE => antiderivative_of_sextic_coefficients (OSR.Toolkit.PolynomialLawsNearPoint.realWithHeads E)
+      (hE Heads.isPolynomial (by simp [rubi01_01_03_07Rule009PolynomialOverQuarticBinomialToThreeHalvesClosedForm.heads]) _ rfl)
+      (hE Heads.polynomialCoefficient (by simp [rubi01_01_03_07Rule009PolynomialOverQuarticBinomialToThreeHalvesClosedForm.heads]) _ rfl)
+      (hE Heads.polynomialDegree (by simp [rubi01_01_03_07Rule009PolynomialOverQuarticBinomialToThreeHalvesClosedForm.heads]) _ rfl)⟩
+
+theorem rubi01_01_03_07Rule009PolynomialOverQuarticBinomialToThreeHalvesClosedForm_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_03_07Rule009PolynomialOverQuarticBinomialToThreeHalvesClosedForm.heads rubi01_01_03_07Rule009PolynomialOverQuarticBinomialToThreeHalvesClosedForm .complex :=
+  ⟨by simp [rubi01_01_03_07Rule009PolynomialOverQuarticBinomialToThreeHalvesClosedForm.heads, AllHeadsHaveMeaning, Heads.isPolynomial, Heads.polynomialCoefficient, Heads.polynomialDegree],
+    fun E hE => antiderivative_of_sextic_coefficients (OSR.Toolkit.PolynomialLawsNearPoint.complexWithHeads E)
+      (hE Heads.isPolynomial (by simp [rubi01_01_03_07Rule009PolynomialOverQuarticBinomialToThreeHalvesClosedForm.heads]) _ rfl)
+      (hE Heads.polynomialCoefficient (by simp [rubi01_01_03_07Rule009PolynomialOverQuarticBinomialToThreeHalvesClosedForm.heads]) _ rfl)
+      (hE Heads.polynomialDegree (by simp [rubi01_01_03_07Rule009PolynomialOverQuarticBinomialToThreeHalvesClosedForm.heads]) _ rfl)⟩
 
 end
 
