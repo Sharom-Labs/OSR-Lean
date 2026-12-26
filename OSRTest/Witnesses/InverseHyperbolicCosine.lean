@@ -1,11 +1,11 @@
 module
 
-public import OSR.Rubi.Chapter07.Section07_02_02.ProofsRules001To007OfPowerOfLinearInArccoshAndXPower
+public import OSR.Rubi.Chapter07.Section07_02_02.ProofsRule005WithXPower
 public import OSR.Rubi.Chapter07.Section07_02_03.ProofsRules001To025OfPowerOfLinearInArccosh
 public import OSR.Rubi.Chapter07.Section07_02_04.ProofsRules045To055OfXPowerAndPowerOfLinearInArccosh
 public import OSR.Rubi.Chapter07.Section07_02_06.ProofsRules001To018BySubstitution
 public import OSR.Toolkit.InverseHyperbolicSamples
-public import OSRTest.Witnesses.Applies
+public import OSR.Toolkit.RuleApplicability
 public import OSRTest.Witnesses.SampleValues
 import OSR.Rubi.Chapter07.Section07_02_04.RuleLemmas
 import OSR.Toolkit.IntegerLiterals

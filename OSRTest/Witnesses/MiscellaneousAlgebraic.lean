@@ -2,7 +2,9 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_03_01Version4_16.ProofsVersion4_16Rule001CubicPowerSubstitution
 public import OSR.Rubi.Chapter01.Section01_04_01.ProofsRules001To026ByRewriting
-public import OSR.Rubi.Chapter01.Section01_04_01.ProofsRules034To057ByRewriting
+public import OSR.Rubi.Chapter01.Section01_04_01.ProofsRules034To039OfTwoFunctionPowersByRewriting
+public import OSR.Rubi.Chapter01.Section01_04_01.ProofsRules052To055OfFunctionByRewriting
+public import OSR.Rubi.Chapter01.Section01_04_01.ProofsRules056To057OfFunctionAndPowerOfQuotientOfBinomialByBinomialByRewriting
 public import OSR.Rubi.Chapter01.Section01_04_03.ProofsRules029To053ByExpansion
 public import OSRTest.Witnesses.Applies
 import OSR.Toolkit.IntegerLiterals
