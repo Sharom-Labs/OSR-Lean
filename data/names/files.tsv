@@ -639,7 +639,11 @@ OSR/Rubi/C1/S1_1_2_9/ProofsReductionsWeakest.lean	OSR/Rubi/Chapter01/Section01_0
 OSR/Rubi/C1/S1_1_2_9/ProofsRootQuotient.lean	OSR/Rubi/Chapter01/Section01_01_02_09/ProofsRootQuotient.lean
 OSR/Rubi/C1/S1_1_2_9/ProofsSquareRootSubstitution.lean	OSR/Rubi/Chapter01/Section01_01_02_09/ProofsSquareRootSubstitution.lean
 OSR/Rubi/C1/S1_1_2_9/ProofsSubstitutions.lean	OSR/Rubi/Chapter01/Section01_01_02_09/ProofsSubstitutions.lean
-OSR/Rubi/C1/S1_1_2_9/Stated.lean	OSR/Rubi/Chapter01/Section01_01_02_09/StatedRules001To116.lean
+OSR/Rubi/C1/S1_1_2_9/Stated.lean	OSR/Rubi/Chapter01/Section01_01_02_09/StatedRules001To027WithPowersOfLinearAndQuadraticBinomial.lean
+OSR/Rubi/C1/S1_1_2_9/Stated.lean	OSR/Rubi/Chapter01/Section01_01_02_09/StatedRules028To037WithPowersOfLinearAndQuadraticBinomial.lean
+OSR/Rubi/C1/S1_1_2_9/Stated.lean	OSR/Rubi/Chapter01/Section01_01_02_09/StatedRules038To065OfQuadraticBinomialPower.lean
+OSR/Rubi/C1/S1_1_2_9/Stated.lean	OSR/Rubi/Chapter01/Section01_01_02_09/StatedRules066To090WithPowersOfLinearAndQuadraticBinomial.lean
+OSR/Rubi/C1/S1_1_2_9/Stated.lean	OSR/Rubi/Chapter01/Section01_01_02_09/StatedRules091To116WithPowersOfLinear.lean
 OSR/Rubi/C1/S1_1_2_9/Stated2.lean	OSR/Rubi/Chapter01/Section01_01_02_09/StatedRules012To113.lean
 OSR/Rubi/C1/S1_1_2_9/Stated3.lean	OSR/Rubi/Chapter01/Section01_01_02_09/StatedRule094.lean
 OSR/Rubi/C1/S1_1_2_9/Stated4.lean	OSR/Rubi/Chapter01/Section01_01_02_09/StatedRules025To081.lean
@@ -1702,7 +1706,9 @@ OSR/Rubi/C1/S1_2_3_3/ProofsLocallyConstantFactor.lean	OSR/Rubi/Chapter01/Section
 OSR/Rubi/C1/S1_2_3_3/ProofsLocallyConstantFactor.lean	OSR/Rubi/Chapter01/Section01_02_03_03/ProofsLocallyConstantFactorVersion4_16Rules013To014WithPowersOfBinomialByRewriting.lean
 OSR/Rubi/C1/S1_2_3_3/ProofsPolynomialReductions.lean	OSR/Rubi/Chapter01/Section01_02_03_03/ProofsPolynomialReductions.lean
 OSR/Rubi/C1/S1_2_3_3/ProofsReductions.lean	OSR/Rubi/Chapter01/Section01_02_03_03/ProofsReductions.lean
-OSR/Rubi/C1/S1_2_3_3/Stated.lean	OSR/Rubi/Chapter01/Section01_02_03_03/StatedRules001To067AndVersion4_16Rules011To012.lean
+OSR/Rubi/C1/S1_2_3_3/Stated.lean	OSR/Rubi/Chapter01/Section01_02_03_03/StatedRules001To021WithPowersOfBinomial.lean
+OSR/Rubi/C1/S1_2_3_3/Stated.lean	OSR/Rubi/Chapter01/Section01_02_03_03/StatedRules022To038WithPowersOfBinomial.lean
+OSR/Rubi/C1/S1_2_3_3/Stated.lean	OSR/Rubi/Chapter01/Section01_02_03_03/StatedRules039To067AndVersion4_16Rules011To012WithPowersOfBinomialAndTrinomial.lean
 OSR/Rubi/C1/S1_2_3_3/Stated2.lean	OSR/Rubi/Chapter01/Section01_02_03_03/StatedRules005To006.lean
 OSR/Rubi/C1/S1_2_3_3/Stated3.lean	OSR/Rubi/Chapter01/Section01_02_03_03/StatedRules040To041.lean
 OSR/Rubi/C1/S1_2_3_3/Stated4.lean	OSR/Rubi/Chapter01/Section01_02_03_03/StatedRule032.lean
@@ -2556,7 +2562,9 @@ OSR/Rubi/C4/S4_1_12/ProofsOffCutFactor.lean	OSR/Rubi/Chapter04/Section04_01_12/P
 OSR/Rubi/C4/S4_1_12/ProofsOffCutIntegralFunctions.lean	OSR/Rubi/Chapter04/Section04_01_12/ProofsOffCutIntegralFunctions.lean
 OSR/Rubi/C4/S4_1_12/ProofsOffCutReciprocal.lean	OSR/Rubi/Chapter04/Section04_01_12/ProofsOffCutReciprocal.lean
 OSR/Rubi/C4/S4_1_12/ProofsReciprocalSubstitution.lean	OSR/Rubi/Chapter04/Section04_01_12/ProofsReciprocalSubstitution.lean
-OSR/Rubi/C4/S4_1_12/Stated.lean	OSR/Rubi/Chapter04/Section04_01_12/StatedRules003To094.lean
+OSR/Rubi/C4/S4_1_12/Stated.lean	OSR/Rubi/Chapter04/Section04_01_12/StatedRules003To022OfPowersOfSinOrCosOfBinomialInLinear.lean
+OSR/Rubi/C4/S4_1_12/Stated.lean	OSR/Rubi/Chapter04/Section04_01_12/StatedRules027To050OfXPowerTimesSinOrCosOfBinomial.lean
+OSR/Rubi/C4/S4_1_12/Stated.lean	OSR/Rubi/Chapter04/Section04_01_12/StatedRules055To094OfPowerTimesPowersOfSinOrCosOfBinomial.lean
 OSR/Rubi/C4/S4_1_12/Stated2.lean	OSR/Rubi/Chapter04/Section04_01_12/StatedRules005To076.lean
 OSR/Rubi/C4/S4_1_12/Stated3.lean	OSR/Rubi/Chapter04/Section04_01_12/StatedRules001To002.lean
 OSR/Rubi/C4/S4_1_12/Stated4.lean	OSR/Rubi/Chapter04/Section04_01_12/StatedRules023To080.lean
@@ -4436,7 +4444,10 @@ OSR/Rubi/C6/S6_7_9/Proofs8.lean	OSR/Rubi/Chapter06/Section06_07_09/ProofsRules09
 OSR/Rubi/C6/S6_7_9/Proofs9.lean	OSR/Rubi/Chapter06/Section06_07_09/ProofsRules005To006OfLinearPowerByReduction.lean
 OSR/Rubi/C6/S6_7_9/ProofsCorrected.lean	OSR/Rubi/Chapter06/Section06_07_09/ProofsRules057To087WithExplicitExpansions.lean
 OSR/Rubi/C6/S6_7_9/ProofsFunctionVariables.lean	OSR/Rubi/Chapter06/Section06_07_09/ProofsRules053To092WithFunctionsInPlaceOfConstants.lean
-OSR/Rubi/C6/S6_7_9/Stated.lean	OSR/Rubi/Chapter06/Section06_07_09/StatedRules001To096.lean
+OSR/Rubi/C6/S6_7_9/Stated.lean	OSR/Rubi/Chapter06/Section06_07_09/StatedRules001To014OfLinearPower.lean
+OSR/Rubi/C6/S6_7_9/Stated.lean	OSR/Rubi/Chapter06/Section06_07_09/StatedRules015To028OfLinearPowerByExpansion.lean
+OSR/Rubi/C6/S6_7_9/Stated.lean	OSR/Rubi/Chapter06/Section06_07_09/StatedRules029To050WithProductsOfHyperbolicFunctions.lean
+OSR/Rubi/C6/S6_7_9/Stated.lean	OSR/Rubi/Chapter06/Section06_07_09/StatedRules051To096WithHyperbolicFunctionsOfOtherArguments.lean
 OSR/Rubi/C6/S6_7_9/Stated2.lean	OSR/Rubi/Chapter06/Section06_07_09/StatedRules086To087.lean
 OSR/Rubi/C6/S6_7_9/Stated3.lean	OSR/Rubi/Chapter06/Section06_07_09/StatedRules057To063.lean
 OSR/Rubi/C6/S6_7_9/Stated4.lean	OSR/Rubi/Chapter06/Section06_07_09/StatedRules021To071.lean

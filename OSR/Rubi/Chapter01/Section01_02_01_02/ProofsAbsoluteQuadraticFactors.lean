@@ -19,35 +19,36 @@ def sharedQuadratic : Expr := .app2 .add (.app2 .add (.var "a") (.app2 .mul (.va
 def sharedComplementaryFactor : Expr := .app2 .add
   (.app2 .add (.app2 .mul (.var "b") (.var "e")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "c")) (.var "d")))
   (.app2 .mul (.app2 .mul (.var "c") (.var "e")) (.var "x"))
-def quadraticAbsoluteResidual (quadratic : Bool) : Expr := .app2 .mul
-  (.pow (.app1 .abs (if quadratic then sharedQuadratic else sharedLinearFactor)) (.app2 .add (.var "m") (.var "p")))
-  (.pow (.app1 .abs sharedComplementaryFactor) (if quadratic then .app2 .mul (.int (-1)) (.var "m") else .var "p"))
+def quadraticAbsoluteResidual (quadratic : Bool) (plainLinear : Bool := false) : Expr := .app2 .mul
+  (.pow (.app1 .abs (if quadratic then sharedQuadratic else sharedLinearFactor)) (.app2 .add (if plainLinear then .int 1 else .var "m") (.var "p")))
+  (.pow (.app1 .abs sharedComplementaryFactor) (if quadratic then .app2 .mul (.int (-1)) (if plainLinear then .int 1 else .var "m") else .var "p"))
 
-private def absoluteReduction (r : CalculusRule) (quadratic : Bool) : CalculusRule := { r with
+def absoluteReduction (r : CalculusRule) (quadratic plainLinear : Bool) : CalculusRule := { r with
   id := r.id ++ "AbsoluteFactors"
-  result := .app2 .mul (.app2 .div r.body (quadraticAbsoluteResidual quadratic)) (.var "I1")
-  integrals := [("I1", quadraticAbsoluteResidual quadratic)]
+  result := .app2 .mul (.app2 .div r.body (quadraticAbsoluteResidual quadratic plainLinear)) (.var "I1")
+  integrals := [("I1", quadraticAbsoluteResidual quadratic plainLinear)]
   conditions := [.eq (.app2 .add (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2)))
       (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "e")))
       (.app2 .mul (.var "a") (.pow (.var "e") (.int 2)))) (.int 0), .ne (.var "e") (.int 0)] }
 
 /-- Factoring the quadratic leaves its original sign in the locally constant coefficient. -/
-private theorem absoluteReduction_holds (r : CalculusRule) (quadratic : Bool)
+theorem absoluteReduction_holds (r : CalculusRule) (quadratic plainLinear : Bool)
     (hx : r.x = "x") (hs : r.shape = .antiderivRec) (he : r.excluded = []) (hc : r.offCutReal = [])
-    (hf : r.body = .app2 .mul (.pow sharedLinearFactor (.var "m")) (.pow sharedQuadratic (.var "p"))) :
-    (absoluteReduction r quadratic).HoldsForAllExponentsWithHeads [] .real := by
+    (hf : r.body = .app2 .mul (if plainLinear then sharedLinearFactor else .pow sharedLinearFactor (.var "m")) (.pow sharedQuadratic (.var "p"))) :
+    (absoluteReduction r quadratic plainLinear).HoldsForAllExponentsWithHeads [] .real := by
   refine ⟨by simp [AllHeadsHaveMeaning], fun E _ => ?_⟩
   let I := FieldInterpretation.real.withHeadInterpretation E
   let P := PowerExtension.realWithHeads E
   have L := InterpretationLaws.realWithHeads E
   simp only [absoluteReduction, hs, hx, he, hc, hf, CalculusRule.HoldsOffBranchCutsWithPowers,
     CalculusRule.HoldsAwayFromExcludedPointsWithPowers, CalculusRule.HoldsForIntegrandWithPowers]
-  refine L.reduction_holds_of_factor_values (by cases quadratic <;> decide) ?_
+  refine L.reduction_holds_of_factor_values (by cases quadratic <;> cases plainLinear <;> decide) ?_
   intro env hc t ht
   read_rule at hc
   generalize ha : env "a" = a, hb : env "b" = b, hc₀ : env "c" = c, hd : env "d" = d,
-    he₀ : env "e" = e, hm : env "m" = m, hp : env "p" = p at hc ⊢
+    he₀ : env "e" = e, hm : env "m" = m₀, hp : env "p" = p at hc ⊢
   obtain ⟨hFactor, he⟩ := hc
+  let m : ℝ := if plainLinear then 1 else m₀
   let u (x : ℝ) := d + e * x
   let q (x : ℝ) := a + b * x + c * x ^ 2
   let v (x : ℝ) := b * e + -1 * c * d + c * e * x
@@ -58,11 +59,19 @@ private theorem absoluteReduction_holds (r : CalculusRule) (quadratic : Bool)
   have hv : ContinuousAt v t := by unfold v; fun_prop
   have hqCont : ContinuousAt q t := by unfold q; fun_prop
   have hread (x : ℝ) : TermIsDefined I P (Function.update env "x" x)
-      (.app2 .mul (.pow sharedLinearFactor (.var "m")) (.pow sharedQuadratic (.var "p"))) ↔
+      (.app2 .mul (if plainLinear then sharedLinearFactor else .pow sharedLinearFactor (.var "m")) (.pow sharedQuadratic (.var "p"))) ↔
       P.powDefined (u x) m ∧ P.powDefined (q x) p := by
-    simp only [sharedLinearFactor, sharedQuadratic]
-    read_rule
-    simp only [ha, hb, hc₀, hd, he₀, hm, hp, u, q]
+    cases plainLinear
+    · simp only [Bool.false_eq_true, ite_false, sharedLinearFactor, sharedQuadratic]
+      read_rule
+      simp only [ha, hb, hc₀, hd, he₀, hm, hp, u, q, m, Bool.false_eq_true, ite_false]
+    · simp only [ite_true, sharedLinearFactor, sharedQuadratic]
+      read_rule
+      simp only [ha, hb, hc₀, hd, he₀, hp, q, m, ite_true]
+      refine ⟨fun DQ => ⟨?_, DQ⟩, And.right⟩
+      refine Or.inr ⟨?_, 1, by norm_num⟩
+      intro h
+      exact (mul_ne_zero (L.pow.ne_zero _ _ DQ) (pow_ne_zero 2 he)) (by rw [hq x, h, zero_mul])
   obtain ⟨DU, DQ⟩ := (hread t).1 ht
   have hu0 := L.pow.ne_zero _ _ DU
   have hq0 := L.pow.ne_zero _ _ DQ
@@ -110,15 +119,17 @@ private theorem absoluteReduction_holds (r : CalculusRule) (quadratic : Bool)
   have DU₁ (z : ℝ) : P.powDefined |u x| z := Or.inl (abs_pos.2 hU)
   have DQ₁ (z : ℝ) : P.powDefined |q x| z := Or.inl (abs_pos.2 hQ)
   dsimp only [I, P] at Du Dq hi2 hp2 hAbs Dv DU₁ DQ₁
-  cases quadratic <;>
+  cases quadratic <;> cases plainLinear <;>
+    dsimp [m] at Du <;>
     simp only [quadraticAbsoluteResidual, Bool.false_eq_true, ite_false, ite_true, sharedLinearFactor, sharedQuadratic, sharedComplementaryFactor] at ⊢ <;> read_rule <;>
-    simp only [ha, hb, hc₀, hd, he₀, hm, hp, hp2, hi2, true_or, Bool.false_and, Bool.true_and,
+    simp only [ha, hb, hc₀, hd, he₀, hm, hp, hp2, Int.cast_one, hi2, true_or, or_true, Bool.false_and, Bool.true_and,
       Bool.false_eq_true, false_and, false_or, true_and, and_true,
       show d + e * x = u x from rfl, show a + b * x + c * x ^ 2 = q x from rfl,
       show b * e + -c * d + c * e * x = v x by dsimp [v]; ring,
-      show (FieldInterpretation.real.withHeadInterpretation E).fn .abs = abs from rfl, neg_one_mul, hAbs, Du, Dq, DU₁, DQ₁, Dv] <;>
-    dsimp [U₁, p₂] at hpos hprod <;>
-    simp only [PowerExtension.realWithHeads] <;>
+      show (FieldInterpretation.real.withHeadInterpretation E).fn .abs = abs from rfl, neg_one_mul, mul_one, hAbs, Du, Dq, DU₁, DQ₁, Dv] <;>
+    dsimp [U₁, p₂, m] at hpos hprod <;>
+    simp (config := { failIfUnchanged := false }) only [Real.rpow_one] at hprod <;>
+    simp only [PowerExtension.realWithHeads, Real.rpow_one] <;>
 
     change (_ ≠ 0) ∧ (_ / _ = K) ∧ _ <;>
     exact ⟨hpos.ne', by rw [hprod, mul_div_cancel_right₀ _ hpos.ne'], hprod.symm⟩
@@ -137,7 +148,7 @@ def rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingAbsoluteFactors
 
 theorem rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingAbsoluteFactors_holds_real :
     CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingAbsoluteFactors.heads rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewritingAbsoluteFactors .real :=
-  absoluteReduction_holds rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewriting false rfl rfl rfl rfl rfl
+  absoluteReduction_holds rubi01_02_01_02Rule024LinearPowerTimesQuadraticPowerRewriting false false rfl rfl rfl rfl rfl
 
 private noncomputable def testLeft (k : String) : ℝ :=
   if k = "a" || k = "x" then -2 else if k = "b" then -1 else if k = "m" then 3 else
@@ -165,7 +176,7 @@ def rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingAbsoluteFactors
 
 theorem rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingAbsoluteFactors_holds_real :
     CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingAbsoluteFactors.heads rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewritingAbsoluteFactors .real :=
-  absoluteReduction_holds rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewriting true rfl rfl rfl rfl rfl
+  absoluteReduction_holds rubi01_02_01_02Rule031LinearPowerTimesQuadraticPowerRewriting true false rfl rfl rfl rfl rfl
 
 private noncomputable def testRight (k : String) : ℝ :=
   if k = "a" then -2 else if k = "b" then -1 else if k = "m" then 1 / 2 else
@@ -193,7 +204,7 @@ def rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingAbso
 
 theorem rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingAbsoluteFactors_holds_real :
     CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingAbsoluteFactors.heads rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingAbsoluteFactors .real :=
-  absoluteReduction_holds rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewriting true rfl rfl rfl rfl rfl
+  absoluteReduction_holds rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewriting true false rfl rfl rfl rfl rfl
 
 example : (∀ c ∈ rubi01_02_01_02Version4_16Rule027LinearPowerTimesQuadraticPowerRewritingAbsoluteFactors.conditions,
     ConditionHoldsWithPowers .real .real testRight c) ∧

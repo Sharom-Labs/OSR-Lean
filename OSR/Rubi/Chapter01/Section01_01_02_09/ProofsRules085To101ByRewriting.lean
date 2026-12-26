@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules001To116
+public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules066To090WithPowersOfLinearAndQuadraticBinomial
+public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules091To116WithPowersOfLinear
 public import OSR.Toolkit.LinearCombinationNear
 import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.FactorSlope
