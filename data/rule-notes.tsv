@@ -6257,6 +6257,14 @@
 =6256	Replace the complex powers by the equivalent real exponential in a bounded arcsine coordinate, retaining the weight unchanged. For a=n=m=1 the input has positive derivative at x=1. At x=1 with these parameters (and u(x)=1 for an arbitrary-function weight), the input is nonzero and real while the printed factors use the nonreal bases 1±i.
 =6257	Replace the complex powers by the equivalent real exponential in a bounded arcsine coordinate, retaining the weight unchanged. With a=n=c=d=p=1 and u(x)=x−1, the input has a simple zero at x=1. At x=1 with these parameters (and u(x)=1 for an arbitrary-function weight), the input is nonzero and real while the printed factors use the nonreal bases 1±i.
 =6258	Replace the complex powers by the equivalent real exponential in a bounded arcsine coordinate, retaining the weight unchanged. With a=n=c=d=p=1, the input has positive derivative at x=1. At x=1 with these parameters (and u(x)=1 for an arbitrary-function weight), the input is nonzero and real while the printed factors use the nonreal bases 1±i.
+=6259	range: Over ℂ the numerator square root needs only its printed radicand off the cut, not positive real d. Take c = 1, d = 1 + i, e = −1 − i, m = 1/3, p = 1/3, a = 3, b = 1 and x = 1/4. Changing e alone to −2 breaks the proportionality with 1 − c² x² while both roots remain defined; the quotient then has nonzero derivative. For a constant radicand the cut is thin only if the root is already defined and nonzero: e = c = 0, d = −1, p = 1 gives a defined source and an undefined square root.
+=6260	range: The corrected remaining integral keeps x^n under the angle. Over ℝ, positive d and either nonintegral source order m or nonintegral inner order n force x > 0 wherever the source is defined. With d = 2, m = 1/3, n = 1, k(m) = 1/2, a = 3, b = c = p = 1 and x = 1/2 the factorization has a value. If d = −2 and x = −1/2 instead, d^k has no value. If m = n = 1, d = 2 and x = −1/2 instead, x^(m−k) has no value. A value of k(m) is required because the printed coefficient uses it. The integral-k range remains covered by the prior corrected rule.
+=6261	range: the statement has NeQ[Add[m, 1], 0] in place of RUBI's tests (Or[IGtQ[m, 0], ILtQ[Multiply[Add[m, 1], Power[2, -1]], 0]]) and of the nonzero parameters of its pattern. The printed reduction divides by m + 1. With b = 1, x = 1/2 and m = −1/3 it still works; at m = −1 the source has a value but the result divides by zero. b = 0 is allowed because b is a multiplier, not a divisor.
+=6262	range: the statement has NeQ[d, 0] in place of RUBI's tests (IGtQ[m, 1]) and of the nonzero parameters of its pattern. The written reduction divides by d; at d = 0, b = 1, a = c = 0, x = 1/2 and m = 1/3 the source is defined but the result is not. At d = 1 the same nonintegral m works, and at b = 0 the formula still works because b only multiplies.
+=6263	range: the statement has NeQ[Add[m, 1], 0] in place of RUBI's tests (ILtQ[m, -1]) and of the nonzero parameters of its pattern. At m = −1, a = c = 0, d = b = 1 and x = 1/2, the source is defined but the result divides by m + 1. The reduction also works at m = 1/3. Both b and d only multiply, so neither needs to be nonzero.
+=6264	range: the statement has no condition in place of RUBI's tests (EqQ[Power[d, 2], Multiply[-1, Power[b, 4]]]) and of the nonzero parameters of its pattern. The exponential identity applies at every argument, with no relation between b and d. For example b = 1, d = 2, c = 1/3 and x = 1/2 works. The printed expansion uses the imaginary unit and is proved over ℂ only.
+=6265	range: the statement has no condition in place of RUBI's tests (EqQ[Power[d, 2], Power[b, 4]]) and of the nonzero parameters of its pattern. The exponential identity applies at every argument, with no relation between b and d. For example b = 1, d = 2, c = 1/3 and x = 1/2 works.
+=6266	range: the statement has no condition in place of RUBI's tests (EqQ[d, Power[b, 2]]) and of the nonzero parameters of its pattern. Erfc(z) = 1 − Erf(z) regardless of the exponential factor. In particular d = 2, b = 1, c = 0 works at x = 1/2, without d = b². In #41 the source already excludes x = 0.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -20983,3 +20991,28 @@ integration.rubi05_03_06Rule014QuadraticBinomialPowerTimesExpOfArctanRewritingRe
 integration.rubi05_03_06Rule015QuadraticBinomialPowerTimesExpOfArctanRewritingRealArcsineCoordinate	=6258
 integration.rubi05_03_06Rule016QuadraticBinomialPowerTimesExpOfArctanRewritingRealArcsineCoordinate	=6258
 integration.rubi05_03_06Rule017QuadraticBinomialPowerTimesExpOfArctanRewritingRealArcsineCoordinate	=6258
+integration.rubi05_01_04UnreleasedRule057XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinByPartsAwayFromRadicandCut	=6259
+integration.rubi05_01_04UnreleasedRule058XPowerTimesQuadraticBinomialPowerTimesLinearInArccosByPartsAwayFromRadicandCut	=6259
+integration.rubi05_03_02Rule021XPowerTimesPowerOfLinearInArctanOfXPowerRewritingCorrectedWithPositiveSourceCoordinate	=6260
+integration.rubi05_03_02Rule022XPowerTimesPowerOfLinearInArccotOfXPowerRewritingCorrectedWithPositiveSourceCoordinate	=6260
+integration.rubi08_01Rule016XPowerTimesErfSquaredReductionWithDenominatorConditions	=6261
+integration.rubi08_01Rule017XPowerTimesErfcSquaredReductionWithDenominatorConditions	=6261
+integration.rubi08_01Rule037XPowerTimesExpOfQuadraticBinomialTimesErfReductionWithDenominatorConditions	=6262
+integration.rubi08_01Rule038XPowerTimesExpOfQuadraticBinomialTimesErfcReductionWithDenominatorConditions	=6262
+integration.rubi08_01Rule043XPowerTimesExpOfQuadraticBinomialTimesErfReductionWithDenominatorConditions	=6263
+integration.rubi08_01Rule044XPowerTimesExpOfQuadraticBinomialTimesErfcReductionWithDenominatorConditions	=6263
+integration.rubi08_01Rule045XPowerTimesExpOfQuadraticBinomialTimesErfiReductionWithDenominatorConditions	=6263
+integration.rubi08_01Rule056SinOfQuadraticBinomialTimesErfExpansionWithoutSelection	=6264
+integration.rubi08_01Rule057SinOfQuadraticBinomialTimesErfcExpansionWithoutSelection	=6264
+integration.rubi08_01Rule058SinOfQuadraticBinomialTimesErfiExpansionWithoutSelection	=6264
+integration.rubi08_01Rule059CosOfQuadraticBinomialTimesErfExpansionWithoutSelection	=6264
+integration.rubi08_01Rule060CosOfQuadraticBinomialTimesErfcExpansionWithoutSelection	=6264
+integration.rubi08_01Rule061CosOfQuadraticBinomialTimesErfiExpansionWithoutSelection	=6264
+integration.rubi08_01Rule062SinhOfQuadraticBinomialTimesErfExpansionWithoutSelection	=6265
+integration.rubi08_01Rule063SinhOfQuadraticBinomialTimesErfcExpansionWithoutSelection	=6265
+integration.rubi08_01Rule064SinhOfQuadraticBinomialTimesErfiExpansionWithoutSelection	=6265
+integration.rubi08_01Rule065CoshOfQuadraticBinomialTimesErfExpansionWithoutSelection	=6265
+integration.rubi08_01Rule066CoshOfQuadraticBinomialTimesErfcExpansionWithoutSelection	=6265
+integration.rubi08_01Rule067CoshOfQuadraticBinomialTimesErfiExpansionWithoutSelection	=6265
+integration.rubi08_01Rule029ExpOfQuadraticBinomialTimesErfcExpansionWithoutSelection	=6266
+integration.rubi08_01Rule041ExpOfQuadraticBinomialTimesErfcOverXExpansionWithoutSelection	=6266
