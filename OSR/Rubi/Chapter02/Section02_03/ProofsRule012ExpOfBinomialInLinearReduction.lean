@@ -83,7 +83,7 @@ theorem rubi02_03Rule012ExpOfBinomialInLinearReductionListCopyNondegenerate_hold
       (env "c" + env "d" * w) ≠ 0 ∧ ∃ N : ℤ, I.toInt? (env "a" + env "b" * (env "c" + env "d" * w) ^ k) = some N ∧ (N < 0 → env "F" ≠ 0) := by
     intro w h
     simp [rubi02_03Rule012ExpOfBinomialInLinearReductionListCopyNondegenerate, Defined, eval, hk_n, hk] at h
-    first | exact h | exact ⟨h.1, h.2⟩ | tauto | (trace_state; sorry)
+    first | exact h | exact ⟨h.1, h.2⟩ | tauto
   obtain ⟨hc0, N0, hN0, hNF⟩ := hBody t hF.self_of_nhds
   -- the exponent is a locally constant integer
   have hgd : HasDerivAt (fun w => env "a" + env "b" * (env "c" + env "d" * w) ^ k)
@@ -110,11 +110,11 @@ theorem rubi02_03Rule012ExpOfBinomialInLinearReductionListCopyNondegenerate_hold
     filter_upwards [hF] with w hw
     obtain ⟨h1, N, hN, hNF'⟩ := hBody w hw
     simp [Defined, eval, hk_n, hk, h1]
-    first | exact ⟨N, hN, hNF'⟩ | exact ⟨fun _ => h1, N, hN, hNF'⟩ | (trace_state; sorry)
+    first | exact ⟨N, hN, hNF'⟩ | exact ⟨fun _ => h1, N, hN, hNF'⟩
   · filter_upwards [hF] with w hw
     obtain ⟨h1, N, hN, hNF'⟩ := hBody w hw
     simp [rubi02_03Rule012ExpOfBinomialInLinearReductionListCopyNondegenerate, Defined, eval, assignmentWithIntegralValues, hk_n, hk, h1, hd0, Toolkit.toInt_neg_one, hFl]
-    first | exact ⟨N, hN, hNF'⟩ | tauto | (trace_state; sorry)
+    first | exact ⟨N, hN, hNF'⟩ | tauto
   · simp only [rubi02_03Rule012ExpOfBinomialInLinearReductionListCopyNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hfun : (fun w => eval I (assignmentWithIntegralValues env (rubi02_03Rule012ExpOfBinomialInLinearReductionListCopyNondegenerate.integrals.map (·.1)) Φ "x" w) rubi02_03Rule012ExpOfBinomialInLinearReductionListCopyNondegenerate.result) =
         fun w => (env "c" + env "d" * w) * env "F" ^ N0 * (env "d")⁻¹ + 0 * Φ "I1" w := by

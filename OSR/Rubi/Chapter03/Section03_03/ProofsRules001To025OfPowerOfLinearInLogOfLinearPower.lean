@@ -476,7 +476,7 @@ theorem rubi03_03Rule007LinearPowerTimesLinearInLogOfLinearPowerReductionListCop
     rw [Toolkit.real_zpow_succ_of _ _ hFk]
     simp only [h_q, h_n] at *
     try casesm* _ ∧ _
-    first | (field_simp; ring) | (trace_state; sorry)
+    first | (field_simp; ring)
 
 end
 
@@ -636,7 +636,7 @@ theorem rubi03_03Rule012LinearPowerTimesPowerOfLinearInLogOfLinearPowerReduction
       0 < env "c" * (env "d" + env "e" * w) ^ i ∧ (env "a" + env "b" * Real.log (env "c" * (env "d" + env "e" * w) ^ i)) ≠ 0 := by
     intro w h
     simp [rubi03_03Rule012LinearPowerTimesPowerOfLinearInLogOfLinearPowerReductionListCopyNondegenerate, Defined, eval, FieldInterpretation.real, hk_q, hk_p, hk_n, eq1, eq1', ep1, hm1, h2, -Real.log_eq_zero, hq0] at h
-    first | exact ⟨h.1.2, h.2 (by omega)⟩ | exact ⟨h.1.2.2, h.2 (by omega)⟩ | exact ⟨h.1.2, h.2.2 (by omega)⟩ | (trace_state; sorry)
+    first | exact ⟨h.1.2, h.2 (by omega)⟩ | exact ⟨h.1.2.2, h.2 (by omega)⟩ | exact ⟨h.1.2, h.2.2 (by omega)⟩
   refine ⟨fun i' hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi03_03Rule012LinearPowerTimesPowerOfLinearInLogOfLinearPowerReductionListCopyNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>

@@ -311,7 +311,7 @@ theorem rubi06_07_09Rule008LinearPowerTimesSinhPowerOverLinearInCoshExpansion_ho
   have hD0 : env "a" + env "b" * Real.cosh (env "c" + env "d" * t) ≠ 0 := by
     have h := hF.self_of_nhds
     simp [rubi06_07_09Rule008LinearPowerTimesSinhPowerOverLinearInCoshExpansion, Defined, eval, FieldInterpretation.real, i2, im1, hk_m, hk_n] at h
-    first | tauto | (trace_state; sorry)
+    tauto
   have ha : env "a" ≠ 0 := by
     intro h0; apply hD0; rw [h0] at hab ⊢; have : env "b" = 0 := by nlinarith
     rw [this]; ring
@@ -328,10 +328,10 @@ theorem rubi06_07_09Rule008LinearPowerTimesSinhPowerOverLinearInCoshExpansion_ho
   · simp only [rubi06_07_09Rule008LinearPowerTimesSinhPowerOverLinearInCoshExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
     simp [rubi06_07_09Rule008LinearPowerTimesSinhPowerOverLinearInCoshExpansion, Defined, eval, FieldInterpretation.real, i2, im1, hk_m, hk_n, n1, n2, n3, n4, n5, RealFunctions.sech, RealFunctions.csch, RealFunctions.coth, Real.tanh_eq_sinh_div_cosh] at hw ⊢ <;>
-    first | tauto | (refine ⟨?_, fun h => absurd h (by omega)⟩; tauto) | (simp only [(Real.cosh_pos _).ne', not_false_eq_true, implies_true, and_true, true_and] at hw ⊢; tauto) | (trace_state; sorry)
+    first | tauto | (refine ⟨?_, fun h => absurd h (by omega)⟩; tauto) | (simp only [(Real.cosh_pos _).ne', not_false_eq_true, implies_true, and_true, true_and] at hw ⊢; tauto)
   · filter_upwards [hF] with w hw
     simp [rubi06_07_09Rule008LinearPowerTimesSinhPowerOverLinearInCoshExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1, hk_m, hk_n, n1, n2, n3, n4, n5, RealFunctions.sech, RealFunctions.csch, RealFunctions.coth, Real.tanh_eq_sinh_div_cosh] at hw ⊢
-    first | tauto | (trace_state; sorry)
+    tauto
   · simp only [rubi06_07_09Rule008LinearPowerTimesSinhPowerOverLinearInCoshExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     have ht := hF.self_of_nhds
@@ -378,7 +378,7 @@ theorem rubi06_07_09Rule008LinearPowerTimesSinhPowerOverLinearInCoshExpansion_ho
   have hD0 : env "a" + env "b" * Complex.cosh (env "c" + env "d" * t) ≠ 0 := by
     have h := hF.self_of_nhds
     simp [rubi06_07_09Rule008LinearPowerTimesSinhPowerOverLinearInCoshExpansion, Defined, eval, FieldInterpretation.complex, i2, im1, hk_m, hk_n] at h
-    first | tauto | (trace_state; sorry)
+    tauto
   have ha : env "a" ≠ 0 := by
     intro h0; apply hD0; rw [h0] at hab ⊢; have : env "b" = 0 := pow_eq_zero_iff two_ne_zero |>.1 (by rw [← hab]; ring)
     rw [this]; ring
@@ -390,15 +390,15 @@ theorem rubi06_07_09Rule008LinearPowerTimesSinhPowerOverLinearInCoshExpansion_ho
     simp only [Condition.Holds, Defined, eval, true_and] at h
     rw [hkn] at h
     simp [FieldInterpretation.complex] at h
-    first | exact_mod_cast h | exact_mod_cast h.2.2 | exact_mod_cast h.2 | (trace_state; sorry)
+    first | exact_mod_cast h | exact_mod_cast h.2.2 | exact_mod_cast h.2
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi06_07_09Rule008LinearPowerTimesSinhPowerOverLinearInCoshExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
     simp [rubi06_07_09Rule008LinearPowerTimesSinhPowerOverLinearInCoshExpansion, Defined, eval, FieldInterpretation.complex, i2, im1, hk_m, hk_n, n1, n2, n3, n4, n5, RealFunctions.sech, RealFunctions.csch, RealFunctions.coth, Real.tanh_eq_sinh_div_cosh] at hw ⊢ <;>
-    first | tauto | (refine ⟨?_, fun h => absurd h (by omega)⟩; tauto) | (simp only [(Complex.cosh_pos _).ne', not_false_eq_true, implies_true, and_true, true_and] at hw ⊢; tauto) | (trace_state; sorry)
+    first | tauto | (refine ⟨?_, fun h => absurd h (by omega)⟩; tauto) | (simp only [(Complex.cosh_pos _).ne', not_false_eq_true, implies_true, and_true, true_and] at hw ⊢; tauto)
   · filter_upwards [hF] with w hw
     simp [rubi06_07_09Rule008LinearPowerTimesSinhPowerOverLinearInCoshExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1, hk_m, hk_n, n1, n2, n3, n4, n5, RealFunctions.sech, RealFunctions.csch, RealFunctions.coth, Real.tanh_eq_sinh_div_cosh] at hw ⊢
-    first | tauto | (trace_state; sorry)
+    tauto
   · simp only [rubi06_07_09Rule008LinearPowerTimesSinhPowerOverLinearInCoshExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     have ht := hF.self_of_nhds
@@ -444,7 +444,7 @@ theorem rubi06_07_09Rule016LinearPowerTimesCschPowerOverLinearInCoshExpansion_ho
   have hD0 : env "a" + env "b" * Real.cosh (env "c" + env "d" * t) ≠ 0 := by
     have h := hF.self_of_nhds
     simp [rubi06_07_09Rule016LinearPowerTimesCschPowerOverLinearInCoshExpansion, Defined, eval, FieldInterpretation.real, i2, im1, hk_m, hk_n] at h
-    first | tauto | (trace_state; sorry)
+    tauto
   have ha : env "a" ≠ 0 := by
     intro h0; apply hD0; rw [h0] at hab ⊢; have : env "b" = 0 := by nlinarith
     rw [this]; ring
@@ -455,10 +455,10 @@ theorem rubi06_07_09Rule016LinearPowerTimesCschPowerOverLinearInCoshExpansion_ho
   · simp only [rubi06_07_09Rule016LinearPowerTimesCschPowerOverLinearInCoshExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
     simp [rubi06_07_09Rule016LinearPowerTimesCschPowerOverLinearInCoshExpansion, Defined, eval, FieldInterpretation.real, i2, im1, hk_m, hk_n, n1, n2, n3, n4, n5, RealFunctions.sech, RealFunctions.csch, RealFunctions.coth, Real.tanh_eq_sinh_div_cosh] at hw ⊢ <;>
-    first | tauto | (refine ⟨?_, fun h => absurd h (by omega)⟩; tauto) | (simp only [(Real.cosh_pos _).ne', not_false_eq_true, implies_true, and_true, true_and] at hw ⊢; tauto) | (trace_state; sorry)
+    first | tauto | (refine ⟨?_, fun h => absurd h (by omega)⟩; tauto) | (simp only [(Real.cosh_pos _).ne', not_false_eq_true, implies_true, and_true, true_and] at hw ⊢; tauto)
   · filter_upwards [hF] with w hw
     simp [rubi06_07_09Rule016LinearPowerTimesCschPowerOverLinearInCoshExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1, hk_m, hk_n, n1, n2, n3, n4, n5, RealFunctions.sech, RealFunctions.csch, RealFunctions.coth, Real.tanh_eq_sinh_div_cosh] at hw ⊢
-    first | tauto | (trace_state; sorry)
+    tauto
   · simp only [rubi06_07_09Rule016LinearPowerTimesCschPowerOverLinearInCoshExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     have ht := hF.self_of_nhds
@@ -471,7 +471,7 @@ theorem rubi06_07_09Rule016LinearPowerTimesCschPowerOverLinearInCoshExpansion_ho
         | exact ((hΦ1.const_mul _).neg).add ((hΦ2.const_mul _).neg)) ?_
     have hrel := Real.cosh_sq_sub_sinh_sq (env "c" + env "d" * t)
     have hCne : Real.cosh (env "c" + env "d" * t) ≠ 0 := (Real.cosh_pos _).ne'
-    have hB : Real.sinh (env "c" + env "d" * t) ≠ 0 := by first | assumption | tauto | (intro h; simp_all) | (trace_state; sorry)
+    have hB : Real.sinh (env "c" + env "d" * t) ≠ 0 := by first | assumption | tauto | (intro h; simp_all)
     simp only [zpow_add₀ hB, zpow_sub₀ hB, zpow_neg, zpow_ofNat, zpow_one] at ht ⊢
     generalize Real.sinh (env "c" + env "d" * t) ^ kn = P at *
     generalize (env "e" + env "f" * t) ^ km = M at *

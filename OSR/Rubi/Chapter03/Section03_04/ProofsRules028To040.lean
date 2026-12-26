@@ -387,18 +387,18 @@ theorem rubi03_04Rule037PowerOfLogOfXPowerTimesLinearInLogOfBinomialPowerOverXRe
       0 < env "f" * w ^ jq ∧ (k < 0 → Real.log (env "f" * w ^ jq) ≠ 0) ∧ 0 < env "c" * (env "d" + env "e" * w ^ jn) ^ jp ∧ w ≠ 0 := by
     intro w h
     simp [rubi03_04Rule037PowerOfLogOfXPowerTimesLinearInLogOfBinomialPowerOverXReductionNondegenerate, Defined, eval, FieldInterpretation.real, hk_m, hk_q, hk_n, hk_p, em1, en1, en1', hm1, hi2, -Real.log_eq_zero] at h
-    first | tauto | (trace_state; sorry)
+    tauto
   refine ⟨fun i' hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi03_04Rule037PowerOfLogOfXPowerTimesLinearInLogOfBinomialPowerOverXReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
     subst hi
     filter_upwards [hF] with w hw
     obtain ⟨h1, h2, h3, h4⟩ := hBody w hw
     simp [Defined, eval, FieldInterpretation.real, hk_m, hk_q, hk_n, hk_p, em1, en1, en1', hm1, hi2, -Real.log_eq_zero, h1, h4, hEne w h3]
-    first | done | exact fun h => h2 (by omega) | exact ⟨fun _ => h4, fun h => h2 (by omega)⟩ | (trace_state; sorry)
+    first | done | exact fun h => h2 (by omega) | exact ⟨fun _ => h4, fun h => h2 (by omega)⟩
   · filter_upwards [hF] with w hw
     obtain ⟨h1, h2, h3, h4⟩ := hBody w hw
     simp [rubi03_04Rule037PowerOfLogOfXPowerTimesLinearInLogOfBinomialPowerOverXReductionNondegenerate, Defined, eval, FieldInterpretation.real, assignmentWithIntegralValues, hk_m, hk_q, hk_n, hk_p, em1, en1, en1', hm1, hi2, -Real.log_eq_zero, h1, h3, h4, hA0]
-    first | done | exact fun h => h2 (by omega) | exact ⟨fun h => h2 (by omega), fun _ => h4⟩ | exact ⟨fun h => h2 (by omega), fun _ => hEne w h3⟩ | (trace_state; sorry)
+    first | done | exact fun h => h2 (by omega) | exact ⟨fun h => h2 (by omega), fun _ => h4⟩ | exact ⟨fun h => h2 (by omega), fun _ => hEne w h3⟩
   · simp only [rubi03_04Rule037PowerOfLogOfXPowerTimesLinearInLogOfBinomialPowerOverXReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     obtain ⟨hp1', hL0', hp2', ht0⟩ := hBody t hF.self_of_nhds
     have hE0 := hEne t hp2'

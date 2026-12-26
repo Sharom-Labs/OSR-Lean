@@ -690,7 +690,7 @@ theorem rubi03_05Rule028SumOfXPowerAndLogOfXPowerTimesPowerOfSumOfXPowerAndLogOf
       w ≠ 0 ∧ 0 < env "c" * w ^ j ∧ (l < 1 → Real.log (env "c" * w ^ j) ≠ 0) ∧ (i < 0 → (env "a" * w ^ k + env "b" * Real.log (env "c" * w ^ j) ^ l) ≠ 0) := by
     intro w h
     simp [rubi03_05Rule028SumOfXPowerAndLogOfXPowerTimesPowerOfSumOfXPowerAndLogOfXPowerOverXReductionNondegenerate, Defined, eval, FieldInterpretation.real, hkm, hkp, hkq, hkn, hkr, hm1, -Real.log_eq_zero] at h
-    refine ⟨?_, ?_, ?_, ?_⟩ <;> first | tauto | (trace_state; sorry)
+    refine ⟨?_, ?_, ?_, ?_⟩ <;> tauto
   have hW1' := hW1
   have hW2' := hW2
   simp only [ne_eq, mul_eq_zero, not_or] at hW1' hW2'
@@ -803,18 +803,18 @@ theorem rubi03_05Rule030LinearInLogOfXPowerOverSquareOfSumOfXAndLogOfXPowerReduc
       0 < env "c" * w ^ i ∧ (s < 0 → ¬Real.log (env "c" * w ^ i) = 0) ∧ ¬(env "a" * w + env "b" * Real.log (env "c" * w ^ i) ^ s) = 0 := by
     intro w h
     simp [rubi03_05Rule030LinearInLogOfXPowerOverSquareOfSumOfXAndLogOfXPowerReductionNondegenerate, Defined, eval, FieldInterpretation.real, hk_n, hk_q, hm1, h2, -Real.log_eq_zero] at h
-    first | exact ⟨h.1.2, h.2.1.2, h.2.2⟩ | (trace_state; sorry)
+    exact ⟨h.1.2, h.2.1.2, h.2.2⟩
   refine ⟨fun i' hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi03_05Rule030LinearInLogOfXPowerOverSquareOfSumOfXAndLogOfXPowerReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
     subst hi
     filter_upwards [hF] with w hw
     obtain ⟨h1, h2', h3⟩ := hD w hw
     simp [Defined, eval, FieldInterpretation.real, hk_n, hk_q, hm1, -Real.log_eq_zero]
-    first | exact ⟨⟨⟨fun _ => hw0 w h1, h1⟩, h2'⟩, hw0 w h1, h3⟩ | (trace_state; sorry)
+    exact ⟨⟨⟨fun _ => hw0 w h1, h1⟩, h2'⟩, hw0 w h1, h3⟩
   · filter_upwards [hF] with w hw
     obtain ⟨h1, h2', h3⟩ := hD w hw
     simp [rubi03_05Rule030LinearInLogOfXPowerOverSquareOfSumOfXAndLogOfXPowerReductionNondegenerate, Defined, eval, FieldInterpretation.real, assignmentWithIntegralValues, hk_n, hk_q, hm1, hN0, -Real.log_eq_zero]
-    first | exact ⟨⟨fun _ => hw0 w h1, h1⟩, ⟨⟨fun _ => hw0 w h1, h1⟩, h2'⟩, h3⟩ | (trace_state; sorry)
+    exact ⟨⟨fun _ => hw0 w h1, h1⟩, ⟨⟨fun _ => hw0 w h1, h1⟩, h2'⟩, h3⟩
   · simp only [rubi03_05Rule030LinearInLogOfXPowerOverSquareOfSumOfXAndLogOfXPowerReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     obtain ⟨hpos, hL0', hU0⟩ := hD t hF.self_of_nhds
     have ht0 := hw0 t hpos

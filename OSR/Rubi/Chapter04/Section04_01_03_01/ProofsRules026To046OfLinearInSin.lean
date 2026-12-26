@@ -337,9 +337,9 @@ theorem rubi04_01_03_01Rule036LinearInSinOverTwoFactorsOfLinearInSinExpansion_ho
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi04_01_03_01Rule036LinearInSinOverTwoFactorsOfLinearInSinExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     (try rcases hi with hi | hi) <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi04_01_03_01Rule036LinearInSinOverTwoFactorsOfLinearInSinExpansion, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> first | tauto | (apply ne_of_gt; positivity) | (trace_state; sorry)
+    simp [rubi04_01_03_01Rule036LinearInSinOverTwoFactorsOfLinearInSinExpansion, Defined, eval, FieldInterpretation.real, i2, im1] at hw ⊢ <;> first | tauto | (apply ne_of_gt; positivity)
   · exact Eventually.of_forall fun w => by
-      simp [rubi04_01_03_01Rule036LinearInSinOverTwoFactorsOfLinearInSinExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1] <;> first | tauto | (apply ne_of_gt; positivity) | (trace_state; sorry)
+      simp [rubi04_01_03_01Rule036LinearInSinOverTwoFactorsOfLinearInSinExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1] <;> first | tauto | (apply ne_of_gt; positivity)
   · simp only [rubi04_01_03_01Rule036LinearInSinOverTwoFactorsOfLinearInSinExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     simp only [rubi04_01_03_01Rule036LinearInSinOverTwoFactorsOfLinearInSinExpansion, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1, List.map, List.mem_cons, List.not_mem_nil, or_false,
@@ -348,7 +348,7 @@ theorem rubi04_01_03_01Rule036LinearInSinOverTwoFactorsOfLinearInSinExpansion_ho
     convert hD using 1
     · funext v
       simp [rubi04_01_03_01Rule036LinearInSinOverTwoFactorsOfLinearInSinExpansion, eval, assignmentWithIntegralValues, FieldInterpretation.real, i2, im1]
-      all_goals first | ring1 | (trace_state; sorry)
+      all_goals ring1
     · simp [rubi04_01_03_01Rule036LinearInSinOverTwoFactorsOfLinearInSinExpansion, eval, FieldInterpretation.real, i2, im1] at hΦ1 ⊢
       all_goals first
       | ring1
@@ -367,7 +367,6 @@ theorem rubi04_01_03_01Rule036LinearInSinOverTwoFactorsOfLinearInSinExpansion_ho
            | linear_combination (mul_inv_cancel₀ hc)
            | linear_combination (mul_inv_cancel₀ hc.1)
            | linear_combination (mul_inv_cancel₀ hc.2))
-      | (trace_state; sorry)
 
 theorem rubi04_01_03_01Rule036LinearInSinOverTwoFactorsOfLinearInSinExpansion_holds_complex_integer_exponents : rubi04_01_03_01Rule036LinearInSinOverTwoFactorsOfLinearInSinExpansion.Holds .complex := by
   show ReductionHolds FieldInterpretation.complex "x" rubi04_01_03_01Rule036LinearInSinOverTwoFactorsOfLinearInSinExpansion.conditions rubi04_01_03_01Rule036LinearInSinOverTwoFactorsOfLinearInSinExpansion.body rubi04_01_03_01Rule036LinearInSinOverTwoFactorsOfLinearInSinExpansion.result rubi04_01_03_01Rule036LinearInSinOverTwoFactorsOfLinearInSinExpansion.integrals
@@ -379,9 +378,9 @@ theorem rubi04_01_03_01Rule036LinearInSinOverTwoFactorsOfLinearInSinExpansion_ho
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi04_01_03_01Rule036LinearInSinOverTwoFactorsOfLinearInSinExpansion, List.mem_cons, List.not_mem_nil, or_false] at hi
     (try rcases hi with hi | hi) <;> subst hi <;> filter_upwards [hF] with w hw <;>
-    simp [rubi04_01_03_01Rule036LinearInSinOverTwoFactorsOfLinearInSinExpansion, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> first | tauto | (apply ne_of_gt; positivity) | (trace_state; sorry)
+    simp [rubi04_01_03_01Rule036LinearInSinOverTwoFactorsOfLinearInSinExpansion, Defined, eval, FieldInterpretation.complex, i2, im1] at hw ⊢ <;> first | tauto | (apply ne_of_gt; positivity)
   · exact Eventually.of_forall fun w => by
-      simp [rubi04_01_03_01Rule036LinearInSinOverTwoFactorsOfLinearInSinExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1] <;> first | tauto | (apply ne_of_gt; positivity) | (trace_state; sorry)
+      simp [rubi04_01_03_01Rule036LinearInSinOverTwoFactorsOfLinearInSinExpansion, Defined, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1] <;> first | tauto | (apply ne_of_gt; positivity)
   · simp only [rubi04_01_03_01Rule036LinearInSinOverTwoFactorsOfLinearInSinExpansion, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     simp only [rubi04_01_03_01Rule036LinearInSinOverTwoFactorsOfLinearInSinExpansion, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1, List.map, List.mem_cons, List.not_mem_nil, or_false,
@@ -390,7 +389,7 @@ theorem rubi04_01_03_01Rule036LinearInSinOverTwoFactorsOfLinearInSinExpansion_ho
     convert hD using 1
     · funext v
       simp [rubi04_01_03_01Rule036LinearInSinOverTwoFactorsOfLinearInSinExpansion, eval, assignmentWithIntegralValues, FieldInterpretation.complex, i2, im1]
-      all_goals first | ring1 | (trace_state; sorry)
+      all_goals ring1
     · simp [rubi04_01_03_01Rule036LinearInSinOverTwoFactorsOfLinearInSinExpansion, eval, FieldInterpretation.complex, i2, im1] at hΦ1 ⊢
       all_goals first
       | ring1
@@ -409,7 +408,6 @@ theorem rubi04_01_03_01Rule036LinearInSinOverTwoFactorsOfLinearInSinExpansion_ho
            | linear_combination (mul_inv_cancel₀ hc)
            | linear_combination (mul_inv_cancel₀ hc.1)
            | linear_combination (mul_inv_cancel₀ hc.2))
-      | (trace_state; sorry)
 
 end
 

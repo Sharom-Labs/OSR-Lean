@@ -649,7 +649,7 @@ theorem rubi03_02_03Rule002PowerOfLogOfPowerOfTwoLinearPowersReductionListCopyNo
   have hpos : ∀ w, Defined FieldInterpretation.real (Function.update env "x" w) rubi03_02_03Rule002PowerOfLogOfPowerOfTwoLinearPowersReductionListCopyNondegenerate.body → 0 < (env "e" * (env "f" * (env "a" + env "b" * w) ^ kp * (env "c" + env "d" * w) ^ kq) ^ kr) := by
     intro w h
     simp [rubi03_02_03Rule002PowerOfLogOfPowerOfTwoLinearPowersReductionListCopyNondegenerate, Defined, eval, FieldInterpretation.real, hm1, hk_p, hk_q, hk_r, hk_s, -Real.log_eq_zero] at h
-    first | exact h.1.2 | exact h.2 | exact h.2.2 | exact h.2.1.2 | exact h.2.1 | (trace_state; sorry)
+    first | exact h.1.2 | exact h.2 | exact h.2.2 | exact h.2.1.2 | exact h.2.1
   have hfac : ∀ w, 0 < (env "e" * (env "f" * (env "a" + env "b" * w) ^ kp * (env "c" + env "d" * w) ^ kq) ^ kr) → (env "a" + env "b" * w) ≠ 0 ∧ (env "c" + env "d" * w) ≠ 0 ∧ env "f" ≠ 0 := by
     intro w h
     obtain ⟨h1, h2, -⟩ := Section03_02_03.hasDerivAt_log_nested_linear_powers (env "e") (env "f") (env "a") (env "b") (env "c") (env "d") kp kq kr w hkp0 hkq0 hkr0 h
@@ -753,7 +753,7 @@ theorem rubi03_02_03Rule004LinearPowerTimesLogOfPowerOfTwoLinearPowersReductionL
   have hpos : ∀ w, Defined FieldInterpretation.real (Function.update env "x" w) rubi03_02_03Rule004LinearPowerTimesLogOfPowerOfTwoLinearPowersReductionListCopyNondegenerate.body → 0 < (env "e" * (env "f" * (env "a" + env "b" * w) ^ kp * (env "c" + env "d" * w) ^ kq) ^ kr) := by
     intro w h
     simp [rubi03_02_03Rule004LinearPowerTimesLogOfPowerOfTwoLinearPowersReductionListCopyNondegenerate, Defined, eval, FieldInterpretation.real, hm1, hk_p, hk_q, hk_r, hk_m, -Real.log_eq_zero] at h
-    first | exact h.1.2 | exact h.2 | exact h.2.2 | exact h.2.1.2 | exact h.2.1 | (trace_state; sorry)
+    first | exact h.1.2 | exact h.2 | exact h.2.2 | exact h.2.1.2 | exact h.2.1
   have hfac : ∀ w, 0 < (env "e" * (env "f" * (env "a" + env "b" * w) ^ kp * (env "c" + env "d" * w) ^ kq) ^ kr) → (env "a" + env "b" * w) ≠ 0 ∧ (env "c" + env "d" * w) ≠ 0 ∧ env "f" ≠ 0 := by
     intro w h
     obtain ⟨h1, h2, -⟩ := Section03_02_03.hasDerivAt_log_nested_linear_powers (env "e") (env "f") (env "a") (env "b") (env "c") (env "d") kp kq kr w hkp0 hkq0 hkr0 h
@@ -872,7 +872,7 @@ theorem rubi03_02_03Rule008LinearPowerTimesPowerOfLogOfPowerOfTwoLinearPowersRed
   have hpos : ∀ w, Defined FieldInterpretation.real (Function.update env "x" w) rubi03_02_03Rule008LinearPowerTimesPowerOfLogOfPowerOfTwoLinearPowersReductionNondegenerate.body → 0 < (env "e" * (env "f" * (env "a" + env "b" * w) ^ kp * (env "c" + env "d" * w) ^ kq) ^ kr) := by
     intro w h
     simp [rubi03_02_03Rule008LinearPowerTimesPowerOfLogOfPowerOfTwoLinearPowersReductionNondegenerate, Defined, eval, FieldInterpretation.real, hm1, hk_p, hk_q, hk_r, hk_m, hk_s, -Real.log_eq_zero] at h
-    first | exact h.1.2 | exact h.2 | exact h.2.2 | exact h.2.1.2 | exact h.2.1 | (trace_state; sorry)
+    first | exact h.1.2 | exact h.2 | exact h.2.2 | exact h.2.1.2 | exact h.2.1
   have hfac : ∀ w, 0 < (env "e" * (env "f" * (env "a" + env "b" * w) ^ kp * (env "c" + env "d" * w) ^ kq) ^ kr) → (env "a" + env "b" * w) ≠ 0 ∧ (env "c" + env "d" * w) ≠ 0 ∧ env "f" ≠ 0 := by
     intro w h
     obtain ⟨h1, h2, -⟩ := Section03_02_03.hasDerivAt_log_nested_linear_powers (env "e") (env "f") (env "a") (env "b") (env "c") (env "d") kp kq kr w hkp0 hkq0 hkr0 h

@@ -505,12 +505,12 @@ theorem rubi04_01_13Rule013LinearPowerTimesSinOfQuadraticReductionNondegenerate_
     filter_upwards [hF] with w hw
     have h := hD w hw
     simp [Defined, eval, e1, e1', e2, e2', Toolkit.toInt_two]
-    first | done | exact fun h' => h (by omega) | exact fun h' => absurd h' (by omega) | (trace_state; sorry)
+    first | done | exact fun h' => h (by omega) | exact fun h' => absurd h' (by omega)
   · exact Eventually.of_forall fun w => by
       have hW' := hW
       simp only [ne_eq, mul_eq_zero, not_or] at hW'
       simp [rubi04_01_13Rule013LinearPowerTimesSinOfQuadraticReductionNondegenerate, Defined, eval, assignmentWithIntegralValues, e1, e1', e2, e2', Toolkit.toInt_two, Toolkit.toInt_neg_one]
-      first | done | exact hW' | exact fun h' => absurd h' (by omega) | exact ⟨fun h' => absurd h' (by omega), hW'⟩ | (trace_state; sorry)
+      first | done | exact hW' | exact fun h' => absurd h' (by omega) | exact ⟨fun h' => absurd h' (by omega), hW'⟩
   · simp only [rubi04_01_13Rule013LinearPowerTimesSinOfQuadraticReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1") ((env "d" + env "e" * t) ^ (k - 2) * I.cos (env "a" + env "b" * t + env "c" * t ^ 2)) t := by
       convert hΦ using 1
@@ -593,12 +593,12 @@ theorem rubi04_01_13Rule014LinearPowerTimesCosOfQuadraticReductionListCopyNondeg
     filter_upwards [hF] with w hw
     have h := hD w hw
     simp [Defined, eval, e1, e1', e2, e2', Toolkit.toInt_two]
-    first | done | exact fun h' => h (by omega) | exact fun h' => absurd h' (by omega) | (trace_state; sorry)
+    first | done | exact fun h' => h (by omega) | exact fun h' => absurd h' (by omega)
   · exact Eventually.of_forall fun w => by
       have hW' := hW
       simp only [ne_eq, mul_eq_zero, not_or] at hW'
       simp [rubi04_01_13Rule014LinearPowerTimesCosOfQuadraticReductionListCopyNondegenerate, Defined, eval, assignmentWithIntegralValues, e1, e1', e2, e2', Toolkit.toInt_two, Toolkit.toInt_neg_one]
-      first | done | exact hW' | exact fun h' => absurd h' (by omega) | exact ⟨fun h' => absurd h' (by omega), hW'⟩ | (trace_state; sorry)
+      first | done | exact hW' | exact fun h' => absurd h' (by omega) | exact ⟨fun h' => absurd h' (by omega), hW'⟩
   · simp only [rubi04_01_13Rule014LinearPowerTimesCosOfQuadraticReductionListCopyNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     have hΦ' : HasDerivAt (Φ "I1") ((env "d" + env "e" * t) ^ (k - 2) * I.sin (env "a" + env "b" * t + env "c" * t ^ 2)) t := by
       convert hΦ using 1
@@ -677,16 +677,16 @@ theorem rubi04_01_13Rule019LinearPowerTimesSinOfQuadraticReductionListCopyNondeg
     · filter_upwards [hF] with w hw
       have h := hD w hw
       simp [Defined, eval, e1, e1', e2, e2', Toolkit.toInt_two]
-      first | done | exact fun h' => h (by omega) | exact fun h' => absurd h' (by omega) | (trace_state; sorry)
+      first | done | exact fun h' => h (by omega) | exact fun h' => absurd h' (by omega)
     · filter_upwards [hF] with w hw
       have h := hD w hw
       simp [Defined, eval, e1, e1', e2, e2', Toolkit.toInt_two]
-      first | done | exact fun h' => h (by omega) | exact fun h' => absurd h' (by omega) | (trace_state; sorry)
+      first | done | exact fun h' => h (by omega) | exact fun h' => absurd h' (by omega)
   · exact Eventually.of_forall fun w => by
       have hW' := hW
       simp only [ne_eq, mul_eq_zero, not_or] at hW'
       simp [rubi04_01_13Rule019LinearPowerTimesSinOfQuadraticReductionListCopyNondegenerate, Defined, eval, assignmentWithIntegralValues, e1, e1', e2, e2', Toolkit.toInt_two, Toolkit.toInt_neg_one]
-      first | done | exact hW' | exact fun h' => absurd h' (by omega) | exact ⟨fun h' => absurd h' (by omega), hW'⟩ | (trace_state; sorry)
+      first | done | exact hW' | exact fun h' => absurd h' (by omega) | exact ⟨fun h' => absurd h' (by omega), hW'⟩
   · simp only [rubi04_01_13Rule019LinearPowerTimesSinOfQuadraticReductionListCopyNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     have hΦ1' : HasDerivAt (Φ "I1") ((env "d" + env "e" * t) ^ (k - 1) * I.sin (env "a" + env "b" * t + env "c" * t ^ 2)) t := by
@@ -769,16 +769,16 @@ theorem rubi04_01_13Rule020LinearPowerTimesCosOfQuadraticReductionListCopyNondeg
     · filter_upwards [hF] with w hw
       have h := hD w hw
       simp [Defined, eval, e1, e1', e2, e2', Toolkit.toInt_two]
-      first | done | exact fun h' => h (by omega) | exact fun h' => absurd h' (by omega) | (trace_state; sorry)
+      first | done | exact fun h' => h (by omega) | exact fun h' => absurd h' (by omega)
     · filter_upwards [hF] with w hw
       have h := hD w hw
       simp [Defined, eval, e1, e1', e2, e2', Toolkit.toInt_two]
-      first | done | exact fun h' => h (by omega) | exact fun h' => absurd h' (by omega) | (trace_state; sorry)
+      first | done | exact fun h' => h (by omega) | exact fun h' => absurd h' (by omega)
   · exact Eventually.of_forall fun w => by
       have hW' := hW
       simp only [ne_eq, mul_eq_zero, not_or] at hW'
       simp [rubi04_01_13Rule020LinearPowerTimesCosOfQuadraticReductionListCopyNondegenerate, Defined, eval, assignmentWithIntegralValues, e1, e1', e2, e2', Toolkit.toInt_two, Toolkit.toInt_neg_one]
-      first | done | exact hW' | exact fun h' => absurd h' (by omega) | exact ⟨fun h' => absurd h' (by omega), hW'⟩ | (trace_state; sorry)
+      first | done | exact hW' | exact fun h' => absurd h' (by omega) | exact ⟨fun h' => absurd h' (by omega), hW'⟩
   · simp only [rubi04_01_13Rule020LinearPowerTimesCosOfQuadraticReductionListCopyNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     have hΦ1' : HasDerivAt (Φ "I1") ((env "d" + env "e" * t) ^ (k - 1) * I.cos (env "a" + env "b" * t + env "c" * t ^ 2)) t := by
@@ -866,7 +866,7 @@ theorem rubi04_01_13Rule015LinearPowerTimesSinOfQuadraticReductionListCopyNondeg
     filter_upwards [hF] with w hw
     have h := hD w hw
     simp [Defined, eval, e1, e2, Toolkit.toInt_two]
-    first | done | exact fun h' => h (by omega) | exact fun h' => absurd h' (by omega) | (trace_state; sorry)
+    first | done | exact fun h' => h (by omega) | exact fun h' => absurd h' (by omega)
   · filter_upwards [hF] with w hw
     have h := hD w hw
     have hW1' := hW1
@@ -957,7 +957,7 @@ theorem rubi04_01_13Rule016LinearPowerTimesCosOfQuadraticReductionNondegenerate_
     filter_upwards [hF] with w hw
     have h := hD w hw
     simp [Defined, eval, e1, e2, Toolkit.toInt_two]
-    first | done | exact fun h' => h (by omega) | exact fun h' => absurd h' (by omega) | (trace_state; sorry)
+    first | done | exact fun h' => h (by omega) | exact fun h' => absurd h' (by omega)
   · filter_upwards [hF] with w hw
     have h := hD w hw
     have hW1' := hW1
@@ -1044,11 +1044,11 @@ theorem rubi04_01_13Rule021LinearPowerTimesSinOfQuadraticReductionListCopyNondeg
     · filter_upwards [hF] with w hw
       have h := hD w hw
       simp [Defined, eval, e1, e2, Toolkit.toInt_two]
-      first | done | exact fun h' => h (by omega) | exact fun h' => absurd h' (by omega) | (trace_state; sorry)
+      first | done | exact fun h' => h (by omega) | exact fun h' => absurd h' (by omega)
     · filter_upwards [hF] with w hw
       have h := hD w hw
       simp [Defined, eval, e1, e2, Toolkit.toInt_two]
-      first | done | exact fun h' => h (by omega) | exact fun h' => absurd h' (by omega) | (trace_state; sorry)
+      first | done | exact fun h' => h (by omega) | exact fun h' => absurd h' (by omega)
   · filter_upwards [hF] with w hw
     have h := hD w hw
     have hW1' := hW1
@@ -1139,11 +1139,11 @@ theorem rubi04_01_13Rule022LinearPowerTimesCosOfQuadraticReductionNondegenerate_
     · filter_upwards [hF] with w hw
       have h := hD w hw
       simp [Defined, eval, e1, e2, Toolkit.toInt_two]
-      first | done | exact fun h' => h (by omega) | exact fun h' => absurd h' (by omega) | (trace_state; sorry)
+      first | done | exact fun h' => h (by omega) | exact fun h' => absurd h' (by omega)
     · filter_upwards [hF] with w hw
       have h := hD w hw
       simp [Defined, eval, e1, e2, Toolkit.toInt_two]
-      first | done | exact fun h' => h (by omega) | exact fun h' => absurd h' (by omega) | (trace_state; sorry)
+      first | done | exact fun h' => h (by omega) | exact fun h' => absurd h' (by omega)
   · filter_upwards [hF] with w hw
     have h := hD w hw
     have hW1' := hW1
@@ -1292,10 +1292,10 @@ theorem rubi04_01_13Rule017LinearTimesSinOfQuadraticReductionNondegenerate_holds
     subst hi
     filter_upwards [hF] with w hw
     simp [rubi04_01_13Rule017LinearTimesSinOfQuadraticReductionNondegenerate, Defined, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two] at hw ⊢ <;>
-    first | exact hw | tauto | (trace_state; sorry)
+    first | exact hw | tauto
   · filter_upwards [hF] with w hw
     simp [rubi04_01_13Rule017LinearTimesSinOfQuadraticReductionNondegenerate, Defined, eval, assignmentWithIntegralValues, Toolkit.toInt_neg_one, Toolkit.toInt_two, hN0, hN1] at hw ⊢ <;>
-    first | done | exact hw | exact ⟨fun h => hw.1 (by omega), fun h => hw.2 (by omega)⟩ | exact fun h => hw (by omega) | tauto | (trace_state; sorry)
+    first | done | exact hw | exact ⟨fun h => hw.1 (by omega), fun h => hw.2 (by omega)⟩ | exact fun h => hw (by omega) | tauto
   · simp only [rubi04_01_13Rule017LinearTimesSinOfQuadraticReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hw := hF.self_of_nhds
     simp [rubi04_01_13Rule017LinearTimesSinOfQuadraticReductionNondegenerate, Defined, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two] at hw
@@ -1312,7 +1312,7 @@ theorem rubi04_01_13Rule017LinearTimesSinOfQuadraticReductionNondegenerate_holds
     refine (((hT.const_mul _).mul_const _).add (hΦ.const_mul _)).congr_deriv ?_
     try simp only [Function.comp_def]
     simp [rubi04_01_13Rule017LinearTimesSinOfQuadraticReductionNondegenerate, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two]
-    first | (field_simp; ring) | (trace_state; sorry)
+    first | (field_simp; ring)
 
 theorem rubi04_01_13Rule018LinearTimesCosOfQuadraticReductionNondegenerate_holds_of_laws_integer_exponents (I : FieldInterpretation 𝕜)
     (hs : ∀ u : 𝕜, HasDerivAt I.sin (I.cos u) u) (hcs : ∀ u : 𝕜, HasDerivAt I.cos (-I.sin u) u) :
@@ -1327,10 +1327,10 @@ theorem rubi04_01_13Rule018LinearTimesCosOfQuadraticReductionNondegenerate_holds
     subst hi
     filter_upwards [hF] with w hw
     simp [rubi04_01_13Rule018LinearTimesCosOfQuadraticReductionNondegenerate, Defined, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two] at hw ⊢ <;>
-    first | exact hw | tauto | (trace_state; sorry)
+    first | exact hw | tauto
   · filter_upwards [hF] with w hw
     simp [rubi04_01_13Rule018LinearTimesCosOfQuadraticReductionNondegenerate, Defined, eval, assignmentWithIntegralValues, Toolkit.toInt_neg_one, Toolkit.toInt_two, hN0, hN1] at hw ⊢ <;>
-    first | done | exact hw | exact ⟨fun h => hw.1 (by omega), fun h => hw.2 (by omega)⟩ | exact fun h => hw (by omega) | tauto | (trace_state; sorry)
+    first | done | exact hw | exact ⟨fun h => hw.1 (by omega), fun h => hw.2 (by omega)⟩ | exact fun h => hw (by omega) | tauto
   · simp only [rubi04_01_13Rule018LinearTimesCosOfQuadraticReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hw := hF.self_of_nhds
     simp [rubi04_01_13Rule018LinearTimesCosOfQuadraticReductionNondegenerate, Defined, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two] at hw
@@ -1347,7 +1347,7 @@ theorem rubi04_01_13Rule018LinearTimesCosOfQuadraticReductionNondegenerate_holds
     refine (((hT.const_mul _).mul_const _).add (hΦ.const_mul _)).congr_deriv ?_
     try simp only [Function.comp_def]
     simp [rubi04_01_13Rule018LinearTimesCosOfQuadraticReductionNondegenerate, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two]
-    first | (field_simp; ring) | (trace_state; sorry)
+    first | (field_simp; ring)
 
 theorem rubi04_01_13Rule003SinOfQuadraticExpansionListCopyNondegenerate_holds_of_laws_integer_exponents (I : FieldInterpretation 𝕜) [CharZero 𝕜]
     (hsub : ∀ u v : 𝕜, I.sin (u - v) = I.sin u * I.cos v - I.cos u * I.sin v)
@@ -1364,7 +1364,7 @@ theorem rubi04_01_13Rule003SinOfQuadraticExpansionListCopyNondegenerate_holds_of
       simp [rubi04_01_13Rule003SinOfQuadraticExpansionListCopyNondegenerate, Defined, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two] at hw ⊢ <;> first | exact hw | tauto
   · filter_upwards [hF] with w hw
     simp [rubi04_01_13Rule003SinOfQuadraticExpansionListCopyNondegenerate, Defined, eval, assignmentWithIntegralValues, Toolkit.toInt_neg_one, Toolkit.toInt_two, hN0, hN1] at hw ⊢ <;>
-    first | done | exact hw | exact ⟨fun h => hw.1 (by omega), fun h => hw.2 (by omega)⟩ | exact fun h => hw (by omega) | tauto | (trace_state; sorry)
+    first | done | exact hw | exact ⟨fun h => hw.1 (by omega), fun h => hw.2 (by omega)⟩ | exact fun h => hw (by omega) | tauto
   · simp only [rubi04_01_13Rule003SinOfQuadraticExpansionListCopyNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     have hw := hF.self_of_nhds
@@ -1381,7 +1381,7 @@ theorem rubi04_01_13Rule003SinOfQuadraticExpansionListCopyNondegenerate_holds_of
     have e2 : eval I (Function.update env "x" t) (.app1 .cos (.app2 .mul (.pow (.app2 .add (.var "b") (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "x"))) (.int 2)) (.pow (.app2 .mul (.int 4) (.var "c")) (.int (-1))))) = I.cos ((env "b" + ((2 * env "c") * t)) ^ 2 * (4 * env "c")⁻¹) := by simp [eval, Toolkit.toInt_neg_one, Toolkit.toInt_two]
     have e3 : eval I (Function.update env "x" t) rubi04_01_13Rule003SinOfQuadraticExpansionListCopyNondegenerate.body = I.sin ((env "a" + (env "b" * t)) + (env "c" * t ^ 2)) := by simp [rubi04_01_13Rule003SinOfQuadraticExpansionListCopyNondegenerate, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two]
     have hq : ((env "a" + (env "b" * t)) + (env "c" * t ^ 2)) = ((env "b" + ((2 * env "c") * t)) ^ 2 * (4 * env "c")⁻¹) - ((env "b" ^ 2 + ((((-1) * 4) * env "a") * env "c")) * (4 * env "c")⁻¹) := by field_simp; ring
-    first | (rw [e1, e2, e3, hq, hsub]; ring) | (trace_state; sorry)
+    first | (rw [e1, e2, e3, hq, hsub]; ring)
 
 theorem rubi04_01_13Rule004CosOfQuadraticExpansionNondegenerate_holds_of_laws_integer_exponents (I : FieldInterpretation 𝕜) [CharZero 𝕜]
     (hsub : ∀ u v : 𝕜, I.sin (u - v) = I.sin u * I.cos v - I.cos u * I.sin v)
@@ -1398,7 +1398,7 @@ theorem rubi04_01_13Rule004CosOfQuadraticExpansionNondegenerate_holds_of_laws_in
       simp [rubi04_01_13Rule004CosOfQuadraticExpansionNondegenerate, Defined, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two] at hw ⊢ <;> first | exact hw | tauto
   · filter_upwards [hF] with w hw
     simp [rubi04_01_13Rule004CosOfQuadraticExpansionNondegenerate, Defined, eval, assignmentWithIntegralValues, Toolkit.toInt_neg_one, Toolkit.toInt_two, hN0, hN1] at hw ⊢ <;>
-    first | done | exact hw | exact ⟨fun h => hw.1 (by omega), fun h => hw.2 (by omega)⟩ | exact fun h => hw (by omega) | tauto | (trace_state; sorry)
+    first | done | exact hw | exact ⟨fun h => hw.1 (by omega), fun h => hw.2 (by omega)⟩ | exact fun h => hw (by omega) | tauto
   · simp only [rubi04_01_13Rule004CosOfQuadraticExpansionNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hΦ
     obtain ⟨hΦ1, hΦ2⟩ := hΦ
     have hw := hF.self_of_nhds
@@ -1415,7 +1415,7 @@ theorem rubi04_01_13Rule004CosOfQuadraticExpansionNondegenerate_holds_of_laws_in
     have e2 : eval I (Function.update env "x" t) (.app1 .sin (.app2 .mul (.pow (.app2 .add (.var "b") (.app2 .mul (.app2 .mul (.int 2) (.var "c")) (.var "x"))) (.int 2)) (.pow (.app2 .mul (.int 4) (.var "c")) (.int (-1))))) = I.sin ((env "b" + ((2 * env "c") * t)) ^ 2 * (4 * env "c")⁻¹) := by simp [eval, Toolkit.toInt_neg_one, Toolkit.toInt_two]
     have e3 : eval I (Function.update env "x" t) rubi04_01_13Rule004CosOfQuadraticExpansionNondegenerate.body = I.cos ((env "a" + (env "b" * t)) + (env "c" * t ^ 2)) := by simp [rubi04_01_13Rule004CosOfQuadraticExpansionNondegenerate, eval, Toolkit.toInt_neg_one, Toolkit.toInt_two]
     have hq : ((env "a" + (env "b" * t)) + (env "c" * t ^ 2)) = ((env "b" + ((2 * env "c") * t)) ^ 2 * (4 * env "c")⁻¹) - ((env "b" ^ 2 + ((((-1) * 4) * env "a") * env "c")) * (4 * env "c")⁻¹) := by field_simp; ring
-    first | (rw [e1, e2, e3, hq, hcsub]; ring) | (trace_state; sorry)
+    first | (rw [e1, e2, e3, hq, hcsub]; ring)
 
 theorem rubi04_01_13Rule017LinearTimesSinOfQuadraticReductionNondegenerate_holds_real_integer_exponents : rubi04_01_13Rule017LinearTimesSinOfQuadraticReductionNondegenerate.Holds .real := rubi04_01_13Rule017LinearTimesSinOfQuadraticReductionNondegenerate_holds_of_laws_integer_exponents FieldInterpretation.real Real.hasDerivAt_sin Real.hasDerivAt_cos
 

@@ -426,18 +426,18 @@ theorem rubi01_02_03_02Rule014XPowerTimesTrinomialPowerReductionNondegenerate_ho
   have hBody : ∀ w, Defined I (Function.update env "x" w) rubi01_02_03_02Rule014XPowerTimesTrinomialPowerReductionNondegenerate.body → (k < 0 → (env "d" * w) ≠ 0) := by
     intro w h
     simp [rubi01_02_03_02Rule014XPowerTimesTrinomialPowerReductionNondegenerate, Defined, eval, hk_m, hk_n, hk_p, e2, e2', hsq, em1, ej21, ej21', ek2, ek2', ek21, ek21', Toolkit.toInt_neg_one, Toolkit.toInt_two, ep1, ep1', hj0, hj2, hq0] at h
-    first | exact fun hk => mul_ne_zero (h hk).1 (h hk).2 | exact fun hk => mul_ne_zero (h.1 hk).1 (h.1 hk).2 | (trace_state; sorry)
+    first | exact fun hk => mul_ne_zero (h hk).1 (h hk).2 | exact fun hk => mul_ne_zero (h.1 hk).1 (h.1 hk).2
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi01_02_03_02Rule014XPowerTimesTrinomialPowerReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
     subst hi
     filter_upwards [hF] with w hw
     have h1 := hBody w hw
     simp [Defined, eval, hk_m, hk_n, hk_p, e2, e2', hsq, em1, ej21, ej21', ek2, ek2', ek21, ek21', Toolkit.toInt_neg_one, Toolkit.toInt_two, ep1, ep1', hj0, hj2, hq1]
-    first | done | exact fun hk => ⟨left_ne_zero_of_mul (h1 hk), right_ne_zero_of_mul (h1 hk)⟩ | (trace_state; sorry)
+    first | done | exact fun hk => ⟨left_ne_zero_of_mul (h1 hk), right_ne_zero_of_mul (h1 hk)⟩
   · filter_upwards [hF] with w hw
     have h1 := hBody w hw
     simp [rubi01_02_03_02Rule014XPowerTimesTrinomialPowerReductionNondegenerate, Defined, eval, assignmentWithIntegralValues, hk_m, hk_n, hk_p, e2, e2', hsq, em1, ej21, ej21', ek2, ek2', ek21, ek21', Toolkit.toInt_neg_one, Toolkit.toInt_two, ep1, ep1', hj0, hj2, hq0, hA0, hK0]
-    first | done | exact fun hk => right_ne_zero_of_mul (h1 (by omega)) | exact fun hk => ⟨left_ne_zero_of_mul (h1 (by omega)), right_ne_zero_of_mul (h1 (by omega))⟩ | (trace_state; sorry)
+    first | done | exact fun hk => right_ne_zero_of_mul (h1 (by omega)) | exact fun hk => ⟨left_ne_zero_of_mul (h1 (by omega)), right_ne_zero_of_mul (h1 (by omega))⟩
   · simp only [rubi01_02_03_02Rule014XPowerTimesTrinomialPowerReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     have hE' := hBody t hF.self_of_nhds
     have hE0 : (env "d" * t) ≠ 0 ∨ 0 ≤ k := by
@@ -532,7 +532,7 @@ theorem rubi01_02_03_02Rule022XPowerOverTrinomialReductionNondegenerate_holds_of
   have hBody : ∀ w, Defined I (Function.update env "x" w) rubi01_02_03_02Rule022XPowerOverTrinomialReductionNondegenerate.body → (env "a" + env "b" * w ^ j + env "c" * (w ^ j) ^ 2) ≠ 0 := by
     intro w h
     simp [rubi01_02_03_02Rule022XPowerOverTrinomialReductionNondegenerate, Defined, eval, hk_m, hk_n, hk_p, e2, e2', hsq, em1, ej21, ej21', ek2, ek2', ek21, ek21', Toolkit.toInt_neg_one, Toolkit.toInt_two, hj0, hj2, hk0] at h
-    first | exact h | exact h.2 | (trace_state; sorry)
+    first | exact h | exact h.2
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi01_02_03_02Rule022XPowerOverTrinomialReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
     subst hi

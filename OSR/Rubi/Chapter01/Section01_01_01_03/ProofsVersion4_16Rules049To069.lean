@@ -99,7 +99,7 @@ theorem rubi01_01_01_03Version4_16Rule053TwoLinearPowersOverLinearSquaredExpansi
   have hBody : ∀ w, Defined I (Function.update env "x" w) rubi01_01_01_03Version4_16Rule053TwoLinearPowersOverLinearSquaredExpansionNondegenerate.body → (env "e" + env "f" * w) ≠ 0 := by
     intro w h
     simp [rubi01_01_01_03Version4_16Rule053TwoLinearPowersOverLinearSquaredExpansionNondegenerate, Defined, eval, hk_m, hk_n, hk0, hj0, Toolkit.toInt_two, Toolkit.toInt_neg_one] at h
-    first | exact h | exact h.2 | exact h.2.2 | (trace_state; sorry)
+    first | exact h | exact h.2 | exact h.2.2
   refine ⟨fun i hi => ?_, fun Φ hΦ => ⟨?_, ?_⟩⟩
   · simp only [rubi01_01_01_03Version4_16Rule053TwoLinearPowersOverLinearSquaredExpansionNondegenerate, List.mem_cons, List.not_mem_nil, or_false] at hi
     rcases hi with hi | hi <;> subst hi <;> filter_upwards [hF] with w hw <;>
@@ -132,7 +132,7 @@ theorem rubi01_01_01_03Version4_16Rule053TwoLinearPowersOverLinearSquaredExpansi
     generalize (env "a" + env "b" * t) ^ (k - 1) = Ak at key ⊢
     generalize (env "c" + env "d" * t) ^ (j - 1) = Cj at key ⊢
     field_simp
-    first | linear_combination (Ak * Cj) * key | linear_combination (-(Ak * Cj)) * key | (trace_state; sorry)
+    first | linear_combination (Ak * Cj) * key | linear_combination (-(Ak * Cj)) * key
 
 theorem rubi01_01_01_03Version4_16Rule053TwoLinearPowersOverLinearSquaredExpansionNondegenerate_holds_real_integer_exponents : rubi01_01_01_03Version4_16Rule053TwoLinearPowersOverLinearSquaredExpansionNondegenerate.Holds .real := rubi01_01_01_03Version4_16Rule053TwoLinearPowersOverLinearSquaredExpansionNondegenerate_holds_of_laws_integer_exponents FieldInterpretation.real FieldInterpretation.real_lt_ratCast_iff
 

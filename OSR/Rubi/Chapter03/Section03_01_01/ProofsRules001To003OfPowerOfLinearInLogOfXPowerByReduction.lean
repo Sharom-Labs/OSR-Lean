@@ -324,11 +324,11 @@ theorem rubi03_01_01Rule003PowerOfLinearInLogOfXPowerReductionNondegenerate_hold
     filter_upwards [hF] with w hw
     obtain ⟨h1, h2, h3⟩ := hD w hw
     simp [Defined, eval, FieldInterpretation.real, hkn, hkp1]
-    first | exact ⟨⟨h1, h2⟩, fun h => h3 (by omega)⟩ | (trace_state; sorry)
+    exact ⟨⟨h1, h2⟩, fun h => h3 (by omega)⟩
   · filter_upwards [hF] with w hw
     obtain ⟨h1, h2, h3⟩ := hD w hw
     simp [rubi03_01_01Rule003PowerOfLinearInLogOfXPowerReductionNondegenerate, Defined, eval, FieldInterpretation.real, assignmentWithIntegralValues, hkn, hkp1, hm1]
-    first | exact ⟨⟨⟨h1, h2⟩, fun h => h3 (by omega)⟩, hW'⟩ | exact ⟨⟨⟨h1, h2⟩, fun h => h3 (by omega)⟩, fun _ => hW'⟩ | (trace_state; sorry)
+    first | exact ⟨⟨⟨h1, h2⟩, fun h => h3 (by omega)⟩, hW'⟩ | exact ⟨⟨⟨h1, h2⟩, fun h => h3 (by omega)⟩, fun _ => hW'⟩
   · simp only [rubi03_01_01Rule003PowerOfLinearInLogOfXPowerReductionNondegenerate, List.mem_cons, List.not_mem_nil, or_false, forall_eq] at hΦ
     obtain ⟨-, hc0, hL⟩ := ht
     have hL0 : env "a" + env "b" * Real.log (env "c" * t ^ j) ≠ 0 ∨ 0 ≤ q + 1 := by
