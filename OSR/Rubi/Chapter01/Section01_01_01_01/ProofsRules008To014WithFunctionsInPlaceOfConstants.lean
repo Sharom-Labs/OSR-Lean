@@ -1,11 +1,8 @@
 module
 
-public import OSR.HeadSemantics
-public import OSR.Rubi.Chapter01.Section01_01_01_01.ProofsRules002To057ByRewriting
 public import OSR.Rubi.Chapter01.Section01_01_01_01.StatedRules008To014WithFunctionsInPlaceOfConstants
-public import OSR.Toolkit.ArbitraryFunctions
-public import OSR.Toolkit.BinomialProducts
 public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.BinomialProducts
 
 @[expose] public section
 
