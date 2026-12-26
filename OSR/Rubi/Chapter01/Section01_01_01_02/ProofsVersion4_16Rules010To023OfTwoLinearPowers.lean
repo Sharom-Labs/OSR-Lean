@@ -1,10 +1,12 @@
 module
 
 public import OSR.FractionalPower.Functions
+public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter01.Section01_01_01_02.StatedRules001To051AndUnreleasedRules038To039AndVersion4_16Rules002To023
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.RealCounterexample
+import OSR.Rubi.Chapter01.Section01_01_01_02.ProofsRules030To051AndVersion4_16Rules002To004
 import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
@@ -538,5 +540,39 @@ theorem rubi01_01_01_02Version4_16Rule021OneOverTwoSqrtsOfLinearClosedForm_holds
   refine ⟨⟨⟨?_, zc⟩, b0⟩, rfl⟩
   rw [← ea]
   exact_mod_cast arp.ne'
+
+end OSR.Rubi
+
+namespace OSR.Rubi
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+/-- The same cuts as the released formula, with the original nonproportionality guard. -/
+def rubi01_01_01_02UnreleasedRule038OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts : CalculusRule := { rubi01_01_01_02UnreleasedRule038OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedForm with
+  id := rubi01_01_01_02UnreleasedRule038OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedForm.id ++ "AwayFromBranchCuts"
+  offCutComplex := [.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x")),
+    .app2 .add (.app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "d") (.pow (.var "b") (.int (-1)))) (.pow (.int 3) (.int (-1)))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1)))))) (.pow (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1))))) (.int (-1)))) (.app2 .mul (.int (-1)) (.int 1)),
+    .app2 .add (.int 1) (.pow (.app2 .add (.app2 .mul (.app2 .mul (.app2 .mul (.int 2) (.pow (.app2 .mul (.var "d") (.pow (.var "b") (.int (-1)))) (.pow (.int 3) (.int (-1))))) (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1)))))) (.pow (.app2 .mul (.app2 .root (.int 3) (.int 2)) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.app2 .mul (.int 1) (.pow (.int 3) (.int (-1)))))) (.int (-1)))) (.app2 .mul (.int 1) (.pow (.app2 .root (.int 3) (.int 2)) (.int (-1))))) (.int 2))] }
+
+def rubi01_01_01_02UnreleasedRule038OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts.heads : List HeadSemantics := []
+
+/-- Instance: `a = 2`, `b = c = d = 1`, at `x = 0`. -/
+theorem rubi01_01_01_02UnreleasedRule038OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts_holds_complex : rubi01_01_01_02UnreleasedRule038OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts.HoldsForAllExponentsWithHeads rubi01_01_01_02UnreleasedRule038OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts.heads .complex := by
+  refine ⟨by simp [rubi01_01_01_02UnreleasedRule038OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts.heads, AllHeadsHaveMeaning], fun E e => ?_⟩
+  have h := rubi01_01_01_02Rule039OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts_holds_complex.2 E e
+  let I := FieldInterpretation.complex.withHeadInterpretation E
+  let P := PowerExtension.complexWithHeads E
+  have hc (env : String → ℂ) (h : ∀ c ∈ rubi01_01_01_02UnreleasedRule038OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts.conditions, ConditionHoldsWithPowers I P env c) :
+      ∀ c ∈ rubi01_01_01_02Rule039OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts.conditions, ConditionHoldsWithPowers I P env c := by
+    simp only [rubi01_01_01_02UnreleasedRule038OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts, rubi01_01_01_02UnreleasedRule038OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedForm, rubi01_01_01_02Rule039OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedFormAwayFromBranchCuts, rubi01_01_01_02Rule039OneOverProductOfCubeRootOfLinearAndLinearToTwoThirdsClosedForm, List.mem_append, List.mem_cons,
+      List.not_mem_nil, or_false, or_assoc, forall_eq_or_imp, forall_eq] at h ⊢
+    read_rule at h ⊢
+    refine ⟨h.2.1, h.2.2.1, h.2.2.2, fun eq => h.1 ?_⟩
+    rw [eq]
+    ring
+  refine ⟨?_, ?_⟩
+  · intro env H
+    exact h.1 env (hc env H)
+  · intro env H
+    exact h.2 env (hc env H)
 
 end OSR.Rubi
