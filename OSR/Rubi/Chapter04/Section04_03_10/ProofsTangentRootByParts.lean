@@ -1,5 +1,6 @@
 module
 
+public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter04.Section04_03_10.StatedRules001To024AndUnreleasedRule027
 public import OSR.Rubi.Chapter04.Section04_03_10.StatedRules005To028
 import OSR.Toolkit.EllipticRoot
@@ -217,5 +218,29 @@ theorem rubi04_03_10Rule024LinearOverSqrtOfLinearInTanReductionByParts_real_inst
     simp [rubi04_03_10Rule024LinearOverSqrtOfLinearInTanReductionByParts, tangentRootByPartsVariant,
       rubi04_03_10Rule024LinearOverSqrtOfLinearInTanReduction, DefinedWithPowers, evalWithPowers,
       FieldInterpretation.real, intValue?_two_real, intValue?_neg_one_real, hc, hr.le, Real.sqrt_ne_zero'.2 hr]
+
+/-- The unweighted tangent root is real wherever the original integrand is defined. -/
+def rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReductionRealByParts : CalculusRule :=
+  { tangentRootByPartsVariant rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReduction
+      "integration.rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReductionRealByParts" false with conditions := [] }
+
+def rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReductionRealByParts.heads : List HeadSemantics := []
+
+theorem rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReductionRealByParts_holds_real :
+    rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReductionRealByParts.HoldsForAllExponentsWithHeads rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReductionRealByParts.heads .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReductionRealByParts.heads],
+    fun _ _ => linearWeight_shared_reduction (by decide)⟩
+
+/-- `a=b=c=d=f=1, e=x=0`: the derivative of the integrand is `3/2`. -/
+private theorem tangent_root_by_parts_real_instance :
+    let E := HeadInterpretation.none (α := ℝ)
+    let I := FieldInterpretation.real.withHeadInterpretation E
+    let P := PowerExtension.realWithHeads E
+    let r := rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReductionRealByParts
+    let env : String → ℝ := fun s => if s = "e" ∨ s = "x" then 0 else 1
+    (∀ c ∈ r.conditions, ConditionHoldsWithPowers I P env c) ∧ DefinedWithPowers I P env r.body := by
+  norm_num [rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReductionRealByParts, tangentRootByPartsVariant,
+    rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReduction, DefinedWithPowers, evalWithPowers,
+    FieldInterpretation.real, FieldInterpretation.withHeadInterpretation, intValue?_eq_some_iff]
 
 end OSR.Rubi
