@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 import OSR.Toolkit.MathlibImports
 
 @[expose] public section
@@ -120,5 +121,87 @@ theorem hasDerivAt_centered_quartic_log_complex {e j l k q σ y : ℂ}
   field_simp [hu, hv]
   unfold centeredQuarticU
   ring
+
+def centeredQuarticL (e j l k y : ℝ) : ℝ :=
+  e * y ^ 2 + j * y + l + 2 * e * k
+
+/-- The second argument in the arctangent difference, with the common
+scale `q` still to be divided out. -/
+def centeredQuarticAtanArg (e j l k y : ℝ) : ℝ :=
+  j + 2 * e * y - 2 * y * centeredQuarticL e j l k y / k
+
+/-- No variable denominators are introduced. -/
+theorem hasDerivAt_centered_quartic_atan {e j l k q y : ℝ}
+    (he : e ≠ 0) (hk : k ≠ 0) (hq0 : q ≠ 0) (hq : q ^ 2 = -centeredQuarticDiscr e j l k)
+    (hP : centeredQuartic e j l k y ≠ 0) :
+    HasDerivAt (fun x => 2 * (Real.arctan ((j + 2 * e * x) / q) -
+      Real.arctan (centeredQuarticAtanArg e j l k x / q)) / q)
+      ((y ^ 2 + k) / centeredQuartic e j l k y) y := by
+  let L := centeredQuarticL e j l k y
+  let T := j + 2 * e * y
+  let S := centeredQuarticAtanArg e j l k y
+  let P := centeredQuartic e j l k y
+  have hT : q ^ 2 + T ^ 2 = 4 * e * L := by
+    dsimp [T, L, centeredQuarticL]
+    unfold centeredQuarticDiscr at hq
+    linear_combination hq
+  have hS : q ^ 2 + S ^ 2 = 4 * L * P / k ^ 2 := by
+    dsimp [S, centeredQuarticAtanArg, P, T, L, centeredQuarticL, centeredQuartic]
+    field_simp
+    unfold centeredQuarticDiscr at hq
+    linear_combination k ^ 2 * hq
+  have hL : L ≠ 0 := by
+    intro h0
+    rw [h0, mul_zero] at hT
+    exact (add_pos_of_pos_of_nonneg (sq_pos_of_ne_zero hq0) (sq_nonneg _)).ne' hT
+  have dx := hasDerivAt_id' y
+  have dT : HasDerivAt (fun x => j + 2 * e * x) (2 * e) y := by
+    simpa only [mul_one] using (dx.const_mul (2 * e)).const_add j
+  have dL : HasDerivAt (centeredQuarticL e j l k) T y := by
+    refine (((((dx.pow 2).const_mul e).add (dx.const_mul j)).add_const l).add_const (2 * e * k)).congr_deriv ?_
+    dsimp only [T]; ring
+  have dS := dT.sub ((((dx.const_mul 2).mul dL)).div_const k)
+  have d := ((((dT.div_const q).arctan).sub ((dS.div_const q).arctan)).const_mul 2).div_const q
+  refine d.congr_deriv ?_
+  simp only [one_div, inv_mul_eq_div]
+  change 2 * ((2 * e / q) / (1 + (T / q) ^ 2) -
+    ((2 * e - (2 * 1 * L + 2 * y * T) / k) / q) / (1 + (S / q) ^ 2)) / q = _
+  rw [show 1 + (T / q) ^ 2 = (q ^ 2 + T ^ 2) / q ^ 2 by field_simp,
+    show 1 + (S / q) ^ 2 = (q ^ 2 + S ^ 2) / q ^ 2 by field_simp, hT, hS]
+  change _ = (y ^ 2 + k) / P
+  have hP' : P ≠ 0 := hP
+  field_simp [hP', hL, he, hk, hq0]
+  dsimp [L, T, P, centeredQuarticL, centeredQuartic]
+  ring
+
+/-- When `k=0`, cancel the common square before taking the primitive. -/
+theorem hasDerivAt_centered_quartic_atan_zero {e j l q y : ℝ}
+    (hq0 : q ≠ 0) (hq : q ^ 2 = -centeredQuarticDiscr e j l 0)
+    (hP : centeredQuartic e j l 0 y ≠ 0) :
+    HasDerivAt (fun x => 2 * Real.arctan ((j + 2 * e * x) / q) / q)
+      (y ^ 2 / centeredQuartic e j l 0 y) y := by
+  let T := j + 2 * e * y
+  let L := e * y ^ 2 + j * y + l
+  have hT : q ^ 2 + T ^ 2 = 4 * e * L := by
+    dsimp [T, L]; unfold centeredQuarticDiscr at hq
+    linear_combination hq
+  have hL : L ≠ 0 := by
+    intro h0
+    rw [h0, mul_zero] at hT
+    exact (add_pos_of_pos_of_nonneg (sq_pos_of_ne_zero hq0) (sq_nonneg _)).ne' hT
+  have he : e ≠ 0 := by
+    intro h0
+    rw [h0, mul_zero, zero_mul] at hT
+    exact (add_pos_of_pos_of_nonneg (sq_pos_of_ne_zero hq0) (sq_nonneg _)).ne' hT
+  have hfac : centeredQuartic e j l 0 y = y ^ 2 * L := by unfold centeredQuartic L; ring
+  have hy : y ≠ 0 := fun h => hP (by rw [hfac, h]; simp)
+  have dT : HasDerivAt (fun x => j + 2 * e * x) (2 * e) y := by
+    simpa only [mul_one] using (((hasDerivAt_id' y).const_mul (2 * e)).const_add j)
+  refine ((((dT.div_const q).arctan).const_mul 2).div_const q).congr_deriv ?_
+  simp only [one_div, inv_mul_eq_div]
+  change 2 * ((2 * e / q) / (1 + (T / q) ^ 2)) / q = _
+  rw [show 1 + (T / q) ^ 2 = (q ^ 2 + T ^ 2) / q ^ 2 by field_simp, hT, hfac]
+  field_simp [hq0, he, hL, hy]
+  norm_num
 
 end OSR.Toolkit
