@@ -3,7 +3,16 @@ module
 public import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules026To051OfCscPowerByReduction
 public import OSR.Toolkit.MonomialPower
 public import OSR.Toolkit.TrigonometricRadicands
-import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules052To076ByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRule054CscCubedTimesPowerOfLinearInCscReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRule076OneOverProductOfCscAndSqrtOfLinearInCscReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules052To053OfCscSquaredByExpansion -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules055To056OfPowerOfLinearInCscByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules057To058OfPowerOfLinearInCscAndCscPowerByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules059To061OfPowerOfLinearInCscAndCscPowerByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules062To064WithPowersOfCscAndLinearInCsc -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules065To070WithPowersOfCscAndLinearInCsc -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules071To073OfSqrtOfLinearInCsc -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_05_01_02.ProofsRules074To075OfSqrtOfLinearInCsc -- shake: keep (proof discovery)
 import OSR.Toolkit.FactorReduction
 
 @[expose] public section

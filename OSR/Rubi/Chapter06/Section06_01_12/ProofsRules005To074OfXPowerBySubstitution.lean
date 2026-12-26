@@ -8,8 +8,17 @@ public import OSR.Toolkit.ReciprocalSubstitution
 public import OSR.Toolkit.RootSubstitution
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.WithExt
+import OSR.Rubi.Chapter06.Section06_01_12.ProofsRule029XPowerTimesSinhOfBinomialReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter06.Section06_01_12.ProofsRule030XPowerTimesCoshOfBinomialReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter06.Section06_01_12.ProofsRule038XPowerTimesPowerOfCoshOfBinomialReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter06.Section06_01_12.ProofsRule045XPowerTimesPowerOfSinhOfBinomialReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter06.Section06_01_12.ProofsRule046XPowerTimesPowerOfCoshOfBinomialReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter06.Section06_01_12.ProofsRule047XPowerTimesPowerOfSinhOfBinomialReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter06.Section06_01_12.ProofsRules001To024 -- shake: keep (proof discovery)
-import OSR.Rubi.Chapter06.Section06_01_12.ProofsRules029To050OfXPowerByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter06.Section06_01_12.ProofsRules031To033OfXPower -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter06.Section06_01_12.ProofsRules034To037OfXPowerByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter06.Section06_01_12.ProofsRules039To040OfXPowerByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter06.Section06_01_12.ProofsRules048To050OfXPower -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter08.Section08_05.Lemmas
 import OSR.Toolkit.BranchCutLogarithm
 import OSR.Toolkit.BranchCutShapes

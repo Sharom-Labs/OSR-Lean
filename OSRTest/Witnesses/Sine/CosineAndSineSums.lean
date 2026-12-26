@@ -3,7 +3,7 @@ module
 public import OSR.Rubi.Chapter04.Section04_01_05.ProofsRules001To025OfPowerOfLinearInCosAndSin
 public import OSR.Rubi.Chapter04.Section04_01_10.StatedRules001To037
 public import OSR.Rubi.Chapter04.Section04_01_12.ProofsRules003To022
-public import OSR.Rubi.Chapter04.Section04_01_12.ProofsRules029To050OfXPowerByReduction
+public import OSR.Rubi.Chapter04.Section04_01_12.ProofsRules029To034OfXPowerBySubstitution
 public import OSRTest.Witnesses.Applies
 public import OSRTest.Witnesses.SampleValues
 import Mathlib.Data.String.Basic

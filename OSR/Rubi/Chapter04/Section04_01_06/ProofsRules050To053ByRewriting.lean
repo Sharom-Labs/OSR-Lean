@@ -2,7 +2,23 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_01_06.StatedRules001To059
 public import OSR.Toolkit.LinearCombination
-import OSR.Rubi.Chapter04.Section04_01_06.ProofsRules028To052 -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_06.ProofsRule028LinearInSinOverLinearInCosAndSinReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_06.ProofsRule031LinearInSinTimesPowerOfLinearInCosAndSinClosedForm -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_06.ProofsRule032LinearInCosTimesPowerOfLinearInCosAndSinClosedForm -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_06.ProofsRule033LinearInCosAndSinTimesPowerOfLinearInCosAndSinReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_06.ProofsRule034LinearInSinTimesPowerOfLinearInCosAndSinReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_06.ProofsRule035LinearInCosTimesPowerOfLinearInCosAndSinReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_06.ProofsRule036LinearInCosAndSinTimesPowerOfLinearInCosAndSinClosedForm -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_06.ProofsRule037LinearInCosAndSinTimesPowerOfLinearInCosAndSinReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_06.ProofsRule038LinearInSinTimesPowerOfLinearInCosAndSinReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_06.ProofsRule039LinearInCosTimesPowerOfLinearInCosAndSinReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_06.ProofsRule040LinearInCosAndSinOverSqrtOfLinearInCosAndSinExpansion -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_06.ProofsRule047LinearInCosAndSinTimesPowerOfLinearInCosAndSinReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_06.ProofsRule048LinearInSinTimesPowerOfLinearInCosAndSinReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_06.ProofsRule049LinearInCosTimesPowerOfLinearInCosAndSinReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_06.ProofsRules029To030OfLinearInCosAndSin -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_06.ProofsRules041To046OfSquareOfLinearInCosAndSin -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_06.ProofsRules050To052WithPowersOfCosOrTanOrCotAndLinearInSecOrCscByRewriting -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_06.ProofsRules053To059ByRewriting -- shake: keep (proof discovery)
 
 @[expose] public section

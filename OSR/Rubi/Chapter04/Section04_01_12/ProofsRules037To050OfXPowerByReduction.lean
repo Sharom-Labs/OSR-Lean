@@ -4,7 +4,17 @@ public import OSR.Rubi.Chapter04.Section04_01_12.StatedRules003To094
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.SignCalc
 import Mathlib.Data.String.Basic
-import OSR.Rubi.Chapter04.Section04_01_12.ProofsRules029To050OfXPowerByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_12.ProofsRule035XPowerTimesSinOfBinomialReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_12.ProofsRule036XPowerTimesCosOfBinomialReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_12.ProofsRule045XPowerTimesPowerOfSinOfBinomialReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_12.ProofsRule046XPowerTimesPowerOfCosOfBinomialReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_12.ProofsRule047XPowerTimesPowerOfSinOfBinomialReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_12.ProofsRule048XPowerTimesPowerOfCosOfBinomialReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_12.ProofsRule049XPowerTimesPowerOfSinOfBinomialReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_12.ProofsRule050XPowerTimesPowerOfCosOfBinomialReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_12.ProofsRules029To034OfXPowerBySubstitution -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_12.ProofsRules037To038OfXPowerByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_12.ProofsRules043To044OfXPowerByReduction -- shake: keep (proof discovery)
 import OSR.Toolkit.TrigReduction
 
 @[expose] public section
