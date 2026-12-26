@@ -2,8 +2,18 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules001To102
 public import OSR.Toolkit.LinearCombination
-import Mathlib.Data.String.Basic
-import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules001To025 -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRule001TwoFactorsOfLinearInSinClosedForm -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRule009TwoPowersOfLinearInSinClosedForm -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRule016PowerOfLinearInSinTimesLinearInSinClosedForm -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRule017PowerOfLinearInSinTimesLinearInSinReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRule023PowerOfLinearInSinTimesLinearInSinExpansion -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRule025SinSquaredTimesPowerOfLinearInSinReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules002To003WithPowersOfLinearInSin -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules005To008WithPowersOfLinearInSin -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules010To013WithPowersOfLinearInSinByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules014To015ByExpansion -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules018To019OfLinearInSin -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules020To022OfPowerOfLinearInSinAndLinearInSin -- shake: keep (proof discovery)
 import OSR.Toolkit.ConjugateRadicands
 import OSR.Toolkit.LocallyConstantSlope
 

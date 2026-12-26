@@ -2,7 +2,21 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_07_06.StatedRules001To024
 public import OSR.Toolkit.LinearCombination
-import OSR.Rubi.Chapter04.Section04_07_06.ProofsRules001To024OfLinearPowerByReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_06.Lemmas.PartsForIntegerPowers -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_06.ProofsRule001LinearPowerTimesSinPowerTimesCosReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_06.ProofsRule002LinearPowerTimesSinTimesCosPowerReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_06.ProofsRule007LinearPowerTimesCscPowerTimesCotReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_06.ProofsRule008LinearPowerTimesSecSquaredTimesTanPowerReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_06.ProofsRule009LinearPowerTimesCscSquaredTimesCotPowerReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_06.ProofsRule019LinearPowerTimesCosTimesPowerOfLinearInSinReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_06.ProofsRule020LinearPowerTimesSinTimesPowerOfLinearInCosReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_06.ProofsRule021LinearPowerTimesSecSquaredTimesPowerOfLinearInTanReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_06.ProofsRule022LinearPowerTimesCscSquaredTimesPowerOfLinearInCotReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_06.ProofsRule023LinearPowerTimesSecTimesTanTimesPowerOfLinearInSecReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_06.ProofsRule024LinearPowerTimesCscTimesCotTimesPowerOfLinearInCscReduction -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_06.ProofsRules004To006OfLinearPower -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_06.ProofsRules010To011OfLinearPowerAndTanPowerByExpansion -- shake: keep (proof discovery)
+import OSR.Rubi.Chapter04.Section04_07_06.ProofsRules012To016OfLinearPower -- shake: keep (proof discovery)
 
 @[expose] public section
 noncomputable section
