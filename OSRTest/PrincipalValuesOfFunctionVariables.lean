@@ -4,7 +4,7 @@ import OSR.Rubi.Chapter05.Section05_01_04.ProofsRootWeightedAngleByPartsOffCut
 import OSR.Toolkit.BranchCuts
 
 /-!
-Function variables with factors, integers that follow from a condition, and two rules whose cut is not thin with principal values.
+Function variables with factors, integers that follow from a condition, inverse functions in a base, and two rules whose cut is not thin with principal values.
 -/
 
 namespace OSRTest.PrincipalValuesOfFunctionVariables
@@ -20,6 +20,15 @@ example : u.withFactors [("v", "c")] = u := by decide
 
 /-- The new parameter must occur nowhere. -/
 example : (Expr.app2 .mul (.var "c") u).isFreeOf ["c"] = false := by decide
+
+/-! ## Inverse functions -/
+
+/-- `arccosh (1 + x)` is analytic where it has a value.  `ln x` has values on its cut too, so it is not. -/
+example : (Expr.app1 .arccosh (.app2 .add (.int 1) (.var "x"))).isAnalyticIn "x" = true := by decide
+example : (Expr.app1 .ln (.var "x")).isAnalyticIn "x" = false := by decide
+
+/-- An argument without `x` may lie anywhere, also on the cut. -/
+example : (Expr.app1 .ln (.var "a")).isAnalyticIn "x" = true := by decide
 
 /-! ## Integers -/
 
