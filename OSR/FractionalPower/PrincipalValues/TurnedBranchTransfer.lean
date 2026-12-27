@@ -327,6 +327,9 @@ theorem conditionHoldsWithPowers_turned {δ : ℝ} (h0 : 0 < δ) : ∀ {c : Cond
     simp only [Condition.canBeTurned, Bool.and_eq_true, List.isEmpty_iff] at hc
     obtain ⟨-, -, a3, a4⟩ := turned_value_and_domain h0 env a hc.1.1 hq
     obtain ⟨b1, b2⟩ := bodies_turned (E := E) h0 env y b hc.1.2 hc.2
+    obtain ⟨c1, c2⟩ := evalBodiesOffCuts_eq_of_hasNoConstantBases (PrincipalValueLaws.complexWithHeads E) env (x := y)
+      (hasNoConstantBases_of_branchedParts_eq_nil b hc.2)
+    simp only [ConditionHoldsWithPrincipalValues, c1, c2] at h
     simp only [ConditionHoldsWithPowers, a3, a4, b1, b2]
     exact h
 

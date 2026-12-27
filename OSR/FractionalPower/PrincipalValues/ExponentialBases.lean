@@ -28,7 +28,15 @@ def _root_.OSR.Condition.survivesDoubling (Fs ds : List String) : Condition → 
   | .defined a => (a.weightOfDoubling Fs ds []).isSome
   | .int a | .nint a | .rat a | .nrat a => decide (a.weightOfDoubling Fs ds [] = some 0)
   | .or c d => c.survivesDoubling Fs ds && d.survivesDoubling Fs ds
-  | .pred .. => false
+  | .pred _ x b a => decide (x ∉ Fs ∧ x ∉ ds) && decide (a.weightOfDoubling Fs ds [] = some 0) &&
+      b.elements.all fun e => decide (e.weightOfDoubling Fs ds [x] = some 0)
+
+theorem doubledExponents_update {Fs ds : List String} {x : String} (h : x ∉ Fs ∧ x ∉ ds) (σ : String → ℂ) (v : ℂ) :
+    doubledExponents Fs ds (Function.update σ x v) = Function.update (doubledExponents Fs ds σ) x v := by
+  funext n
+  by_cases e : n = x
+  · subst e; simp [doubledExponents, h.1, h.2]
+  · simp [doubledExponents, Function.update_of_ne e]
 
 theorem conditionHoldsWithPowers_of_doubledExponents (E : HeadInterpretation ℂ) {Fs ds : List String} {σ : String → ℂ} :
     ∀ c : Condition, c.survivesDoubling Fs ds = true →
@@ -37,7 +45,19 @@ theorem conditionHoldsWithPowers_of_doubledExponents (E : HeadInterpretation ℂ
   | .or c d => fun hc h => by
     simp only [Condition.survivesDoubling, Bool.and_eq_true] at hc
     exact h.imp (conditionHoldsWithPowers_of_doubledExponents E c hc.1) (conditionHoldsWithPowers_of_doubledExponents E d hc.2)
-  | .pred .. => fun hc => by cases hc
+  | .pred _ x b a => fun hc h => by
+    simp only [Condition.survivesDoubling, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at hc
+    obtain ⟨⟨hx, ha⟩, hb⟩ := hc
+    obtain ⟨-, e1, -, d1⟩ := value_and_domain_of_doubledExponents E (varying := []) (by simp) σ a 0 ha
+    obtain ⟨c1, c2⟩ := evalBodiesOffCuts_eq (V := .complex) (env := σ) (env' := doubledExponents Fs ds σ) (x := x) (b := b)
+      (I := FieldInterpretation.complex.withHeadInterpretation E) (P := PowerExtension.complexWithHeads E) fun e he v => by
+        obtain ⟨e2, -, d2, -⟩ := value_and_domain_of_doubledExponents E (varying := [x])
+          (fun F hF h => hx.1 (List.mem_singleton.1 h ▸ hF)) (Function.update σ x v) e 0 (hb e he)
+        rw [zpow_zero, one_mul] at e2
+        rw [doubledExponents_update hx] at e2 d2
+        exact ⟨e2.symm, d2⟩
+    simp only [ConditionHoldsWithPrincipalValues, c1, c2, ← e1 rfl, d1] at h
+    exact h
   | .defined a => fun hc => by
     obtain ⟨w, hw⟩ := Option.isSome_iff_exists.1 hc
     exact (value_and_domain_of_doubledExponents E (by simp) σ a w hw).2.2.1.1
@@ -100,13 +120,6 @@ theorem conditionHoldsWithPowers_of_doubledExponents (E : HeadInterpretation ℂ
 section Transfer
 
 variable {Fs ds : List String}
-
-theorem doubledExponents_update {x : String} (h : x ∉ Fs ∧ x ∉ ds) (σ : String → ℂ) (v : ℂ) :
-    doubledExponents Fs ds (Function.update σ x v) = Function.update (doubledExponents Fs ds σ) x v := by
-  funext n
-  by_cases e : n = x
-  · subst e; simp [doubledExponents, h.1, h.2]
-  · simp [doubledExponents, Function.update_of_ne e]
 
 /-- The statement for the doubled parameters gives the statement for the given ones. -/
 theorem holdsOnDomain_of_doubledExponents {r : CalculusRule} {I : FieldInterpretation ℂ} {P : PowerExtension I} {G : Expr}

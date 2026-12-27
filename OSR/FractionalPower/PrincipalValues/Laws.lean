@@ -39,10 +39,16 @@ def _root_.OSR.Expr.hasNoConstantBases (varying : List String) : Expr → Bool
   | .pow a e => a.hasNoConstantBases varying && e.hasNoConstantBases varying &&
       (a.variesWith varying || a.isPositiveInteger || e.isIntegerTerm)
 
+/-- The elements of an argument list. -/
+def _root_.OSR.Expr.elements : Expr → List Expr
+  | .cons a as => a :: as.elements
+  | _ => []
+
 /-- `Expr.hasNoConstantBases` for the terms of a condition. -/
 def _root_.OSR.Condition.hasNoConstantBases : Condition → Bool
   | .ne a b | .gt a b | .eq a b | .ge a b => a.hasNoConstantBases [] && b.hasNoConstantBases []
-  | .int a | .nint a | .rat a | .nrat a | .defined a | .pred _ _ _ a => a.hasNoConstantBases []
+  | .int a | .nint a | .rat a | .nrat a | .defined a => a.hasNoConstantBases []
+  | .pred _ x b a => b.hasNoConstantBases [x] && a.hasNoConstantBases []
   | .or c d => c.hasNoConstantBases && d.hasNoConstantBases
 
 section Values
@@ -202,6 +208,36 @@ theorem definedWithPowers_of_hasValueOffCuts (L : PrincipalValueLaws I P V) {var
     DefinedWithPowers I P env e :=
   (definedWithPowers_of_hasValueOffCuts_and L varying env e hb).1 h
 
+/-- The functions of a predicate are the same in both readings if every one of them has the same domain. -/
+theorem evalBodiesOffCuts_eq {env env' : String → α} {x : String} : ∀ {b : Expr},
+    (∀ e ∈ b.elements, ∀ v, evalWithPowers I P (Function.update env x v) e = evalWithPowers I P (Function.update env' x v) e ∧
+      (HasValueOffCuts I P V [x] (Function.update env x v) e ↔ DefinedWithPowers I P (Function.update env' x v) e)) →
+    evalBodiesOffCuts I P V env x b = evalBodiesAsFunctionsWithPowers I P env' x b ∧
+      (HaveValuesSomewhereOffCuts I P V env x b ↔ DefinedSomewhereWithPowers I P env' x b)
+  | .cons b bs, h => by
+    obtain ⟨h1, h2⟩ := evalBodiesOffCuts_eq (b := bs) fun e he => h e (List.mem_cons_of_mem _ he)
+    have h0 := h b List.mem_cons_self
+    simp only [evalBodiesOffCuts, evalBodiesAsFunctionsWithPowers, HaveValuesSomewhereOffCuts, DefinedSomewhereWithPowers, h1, h2,
+      (h0 _).1, (h0 _).2, and_self]
+  | .var _, _ | .int _, _ | .const _, _ | .app1 _ _, _ | .app2 _ _ _, _ | .pow _ _, _ | .nil, _ | .head _ _, _ | .fn _ _, _
+  | .bind _ _ _ _, _ => ⟨rfl, Iff.rfl⟩
+
+theorem hasNoConstantBases_of_mem_elements {varying : List String} {e : Expr} : ∀ {b : Expr}, b.hasNoConstantBases varying = true →
+    e ∈ b.elements → e.hasNoConstantBases varying = true
+  | .cons b bs, hb, he => by
+    simp only [Expr.hasNoConstantBases, Bool.and_eq_true] at hb
+    rcases List.mem_cons.1 he with rfl | he
+    · exact hb.1
+    · exact hasNoConstantBases_of_mem_elements hb.2 he
+  | .var _, _, he | .int _, _, he | .const _, _, he | .app1 _ _, _, he | .app2 _ _ _, _, he | .pow _ _, _, he | .nil, _, he
+  | .head _ _, _, he | .fn _ _, _, he | .bind _ _ _ _, _, he => by cases he
+
+theorem evalBodiesOffCuts_eq_of_hasNoConstantBases (L : PrincipalValueLaws I P V) (env : String → α) {x : String} {b : Expr}
+    (hb : b.hasNoConstantBases [x] = true) : evalBodiesOffCuts I P V env x b = evalBodiesAsFunctionsWithPowers I P env x b ∧
+      (HaveValuesSomewhereOffCuts I P V env x b ↔ DefinedSomewhereWithPowers I P env x b) :=
+  evalBodiesOffCuts_eq fun _ he _ => ⟨rfl, definedWithPowers_of_hasValueOffCuts L (hasNoConstantBases_of_mem_elements hb he),
+    hasValueOffCuts_of_definedWithPowers L _⟩
+
 theorem conditionHoldsWithPowers_of_conditionHoldsWithPrincipalValues (L : PrincipalValueLaws I P V) {env : String → α} :
     ∀ {c : Condition}, c.hasNoConstantBases = true → ConditionHoldsWithPrincipalValues I P V env c →
       ConditionHoldsWithPowers I P env c
@@ -214,7 +250,11 @@ theorem conditionHoldsWithPowers_of_conditionHoldsWithPrincipalValues (L : Princ
   | .int _, hb, h | .nint _, hb, h | .rat _, hb, h | .nrat _, hb, h =>
     ⟨definedWithPowers_of_hasValueOffCuts L hb h.1, h.2⟩
   | .defined _, hb, h => definedWithPowers_of_hasValueOffCuts L hb h
-  | .pred _ _ _ a, hb, h => ⟨(definedWithPowers_of_hasValueOffCuts_and L [] env a hb).2 h.1, h.2⟩
+  | .pred _ x b a, hb, h => by
+    simp only [Condition.hasNoConstantBases, Bool.and_eq_true] at hb
+    obtain ⟨h1, h2⟩ := evalBodiesOffCuts_eq_of_hasNoConstantBases L env hb.1
+    simp only [ConditionHoldsWithPrincipalValues, h1, h2] at h
+    exact ⟨(definedWithPowers_of_hasValueOffCuts_and L [] env a hb.2).2 h.1, h.2⟩
 
 end Values
 

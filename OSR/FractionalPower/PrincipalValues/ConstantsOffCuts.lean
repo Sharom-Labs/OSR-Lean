@@ -2,6 +2,7 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Laws
 public import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Toolkit.LinearCombination
 
 @[expose] public section
 
@@ -30,7 +31,8 @@ def _root_.OSR.Expr.constantBases (varying : List String) : Expr → List Expr
 /-- `Expr.constantBases` of the terms of a condition. -/
 def _root_.OSR.Condition.constantBases : Condition → List Expr
   | .ne a b | .gt a b | .eq a b | .ge a b => a.constantBases [] ++ b.constantBases []
-  | .int a | .nint a | .rat a | .nrat a | .defined a | .pred _ _ _ a => a.constantBases []
+  | .int a | .nint a | .rat a | .nrat a | .defined a => a.constantBases []
+  | .pred _ x b a => a.constantBases [] ++ b.constantBases [x]
   | .or c d => c.constantBases ++ d.constantBases
 
 /-- The constant bases of the integrand, the conditions, the cuts, and the excluded expressions. -/
@@ -111,20 +113,6 @@ theorem definedWithPowers_of_constantBases {varying : List String} {ρ : String 
     intro h
     exact ⟨by simp only [HasValueOffCuts, DefinedWithPowers]; exact And.imp_left (ih h).2, by simp [ArgumentsHaveValuesOffCuts]⟩
 
-theorem conditionHoldsWithPowers_of_constantBases {ρ : String → ℂ} : ∀ {c : Condition},
-    (∀ q ∈ c.constantBases, evalWithPowers J Q ρ q ∈ Complex.slitPlane ∨ evalWithPowers J Q ρ q = 0) →
-      ConditionHoldsWithPrincipalValues J Q .complex ρ c →
-      ConditionHoldsWithPowers J Q ρ c
-  | .or _ _, h, hc => hc.imp
-      (conditionHoldsWithPowers_of_constantBases fun q hq => h q (List.mem_append_left _ hq))
-      (conditionHoldsWithPowers_of_constantBases fun q hq => h q (List.mem_append_right _ hq))
-  | .ne a b, h, hc | .gt a b, h, hc | .eq a b, h, hc | .ge a b, h, hc =>
-    ⟨(definedWithPowers_of_constantBases a fun q hq => h q (List.mem_append_left _ hq)).1 hc.1,
-      (definedWithPowers_of_constantBases b fun q hq => h q (List.mem_append_right _ hq)).1 hc.2.1, hc.2.2⟩
-  | .int a, h, hc | .nint a, h, hc | .rat a, h, hc | .nrat a, h, hc => ⟨(definedWithPowers_of_constantBases a h).1 hc.1, hc.2⟩
-  | .defined a, h, hc => (definedWithPowers_of_constantBases a h).1 hc
-  | .pred _ _ _ a, h, hc => ⟨(definedWithPowers_of_constantBases a h).2 hc.1, hc.2⟩
-
 theorem mem_constantBases_undefinedOnBranchCutsOf {varying : List String} {F q : Expr} : ∀ {es : List Expr},
     q ∈ (undefinedOnBranchCutsOf F es).constantBases varying →
       q ∈ F.constantBases varying ∨ q ∈ es.flatMap (Expr.constantBases varying) ∨ ∃ e ∈ es, e.variesWith varying = false
@@ -172,6 +160,41 @@ theorem variesWith_of_mem_constantBases {varying : List String} {q : Expr} :
     split at h
     · cases h
     · next hv => simp only [Bool.or_eq_true, not_or, Bool.not_eq_true] at hv; exact List.mem_singleton.1 h ▸ hv.1.1
+
+theorem mem_constantBases_of_mem_elements {varying : List String} {q e : Expr} : ∀ {b : Expr}, e ∈ b.elements →
+    q ∈ e.constantBases varying → q ∈ b.constantBases varying
+  | .cons b bs, he, hq => by
+    rcases List.mem_cons.1 he with rfl | he
+    · exact List.mem_append_left _ hq
+    · exact List.mem_append_right _ (mem_constantBases_of_mem_elements he hq)
+  | .var _, he, _ | .int _, he, _ | .const _, he, _ | .app1 _ _, he, _ | .app2 _ _ _, he, _ | .pow _ _, he, _ | .nil, he, _
+  | .head _ _, he, _ | .fn _ _, he, _ | .bind _ _ _ _, he, _ => by cases he
+
+theorem conditionHoldsWithPowers_of_constantBases {ρ : String → ℂ} : ∀ {c : Condition},
+    (∀ q ∈ c.constantBases, evalWithPowers J Q ρ q ∈ Complex.slitPlane ∨ evalWithPowers J Q ρ q = 0) →
+      ConditionHoldsWithPrincipalValues J Q .complex ρ c →
+      ConditionHoldsWithPowers J Q ρ c
+  | .or _ _, h, hc => hc.imp
+      (conditionHoldsWithPowers_of_constantBases fun q hq => h q (List.mem_append_left _ hq))
+      (conditionHoldsWithPowers_of_constantBases fun q hq => h q (List.mem_append_right _ hq))
+  | .ne a b, h, hc | .gt a b, h, hc | .eq a b, h, hc | .ge a b, h, hc =>
+    ⟨(definedWithPowers_of_constantBases a fun q hq => h q (List.mem_append_left _ hq)).1 hc.1,
+      (definedWithPowers_of_constantBases b fun q hq => h q (List.mem_append_right _ hq)).1 hc.2.1, hc.2.2⟩
+  | .int a, h, hc | .nint a, h, hc | .rat a, h, hc | .nrat a, h, hc => ⟨(definedWithPowers_of_constantBases a h).1 hc.1, hc.2⟩
+  | .defined a, h, hc => (definedWithPowers_of_constantBases a h).1 hc
+  | .pred _ x b a, h, hc => by
+    have hb := evalBodiesOffCuts_eq (I := J) (P := Q) (V := .complex) (env := ρ) (env' := ρ) (x := x) (b := b) fun e he v =>
+      ⟨rfl, (definedWithPowers_of_constantBases e fun q hq => by
+          have hv := variesWith_of_mem_constantBases e hq
+          have hn : ∀ n ∈ q.varList, Function.update ρ x v n = ρ n := fun n hn => Function.update_of_ne (fun hnx => by
+            simp only [Expr.variesWith, List.any_eq_false] at hv
+            exact hv n hn (by simp [hnx])) _ _
+          have hq' := (OSR.Toolkit.evalWithPowers_and_definedWithPowers_congr J Q q hn).1.1
+          rw [hq']
+          exact h q (List.mem_append_right _ (mem_constantBases_of_mem_elements he hq))).1,
+        hasValueOffCuts_of_definedWithPowers (PrincipalValueLaws.complexWithHeads E) _⟩
+    simp only [ConditionHoldsWithPrincipalValues, hb.1, hb.2] at hc
+    exact ⟨(definedWithPowers_of_constantBases a fun q hq => h q (List.mem_append_left _ hq)).2 hc.1, hc.2⟩
 
 end
 
