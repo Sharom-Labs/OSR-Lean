@@ -77,14 +77,14 @@ theorem rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXRedu
   field_simp
   ring
 
-theorem rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutRealOrderSelectors_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReduction.heads rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutRealOrderSelectors .real :=
-  ⟨by simp [AllHeadsHaveMeaning, rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReduction.heads, rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutRealOrderSelectors, Heads.polyLog],
+theorem rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutRealOrderSelectors_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutRealOrderSelectors.heads rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutRealOrderSelectors .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutRealOrderSelectors.heads, rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReduction.heads, rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutRealOrderSelectors, Heads.polyLog],
     fun E hE => rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutRealOrderSelectors_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (PowerAlgebraLaws.real_with_heads E) (LogDerivativeLaws.real_with_heads E)
-      (PolyLogDerivativeLaws.real (hE.of_single_head (by simp [rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReduction.heads])))
+      (PolyLogDerivativeLaws.real (hE.of_single_head (by simp [rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutRealOrderSelectors.heads, rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReduction.heads])))
       (fun z hz => show 1 - z < 1 from by linarith [show 0 < z from hz])⟩
 
-theorem rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutOrderSelectors_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReduction.heads rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutOrderSelectors .complex := .of_off_all_cuts (by decide) <|
-  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReduction.heads, rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutOrderSelectors, Heads.polyLog])
+theorem rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutOrderSelectors_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutOrderSelectors.heads rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutOrderSelectors .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutOrderSelectors.heads, rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReduction.heads, rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutOrderSelectors, Heads.polyLog])
     (fun E _ => branchCutsAreThin_of_hasNonzeroDerivativeNear_or_mem_slitPlane (x := "x") fun env hcs t hbody e he => by
       have hF := fun e' (hw : containsSubterm e' rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutOrderSelectors.body = true) =>
         hbody.mono fun _ hd => (definedWithPowers_of_containsSubterm _ hw).1 hd
@@ -108,7 +108,7 @@ theorem rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXRedu
             simp [evalWithPowers, PowerExtension.complexWithHeads])
       · exact ⟨hF _ (by decide), Or.inl (hasNonzeroDerivativeNear_mul_pow (by decide) (by decide) hc hn (hF _ (by decide)))⟩)
     fun E hE env hcs => (rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutRealOrderSelectors_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E).pow (InterpretationLaws.complex_away_from_log_cut E).alg (LogDerivativeLaws.complex_away_from_log_cut E)
-      (PolyLogDerivativeLaws.complex_away_from_log_cut (hE.of_single_head (by simp [rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReduction.heads]))) one_sub_mem_polyLogPlane) env (fun c hc => by
+      (PolyLogDerivativeLaws.complex_away_from_log_cut (hE.of_single_head (by simp [rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutOrderSelectors.heads, rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReduction.heads]))) one_sub_mem_polyLogPlane) env (fun c hc => by
       simp [rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutRealOrderSelectors] at hc
       rcases hc with rfl | rfl <;> exact hcs _ (by simp [rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutOrderSelectors]))
 
@@ -155,13 +155,13 @@ theorem rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWitho
   field_simp
   ring
 
-theorem rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutRealOrderSelectors_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReduction.heads rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutRealOrderSelectors .real :=
-  ⟨by simp [AllHeadsHaveMeaning, rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReduction.heads, rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutRealOrderSelectors, Heads.polyLog],
+theorem rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutRealOrderSelectors_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutRealOrderSelectors.heads rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutRealOrderSelectors .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutRealOrderSelectors.heads, rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReduction.heads, rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutRealOrderSelectors, Heads.polyLog],
     fun E hE => rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutRealOrderSelectors_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (PowerAlgebraLaws.real_with_heads E) (LogDerivativeLaws.real_with_heads E)
-      (PolyLogDerivativeLaws.real (hE.of_single_head (by simp [rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReduction.heads])))⟩
+      (PolyLogDerivativeLaws.real (hE.of_single_head (by simp [rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutRealOrderSelectors.heads, rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReduction.heads])))⟩
 
-theorem rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutOrderSelectors_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReduction.heads rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutOrderSelectors .complex := .of_off_all_cuts (by decide) <|
-  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReduction.heads, rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutOrderSelectors, Heads.polyLog])
+theorem rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutOrderSelectors_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutOrderSelectors.heads rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutOrderSelectors .complex := .of_off_all_cuts (by decide) <|
+  holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutOrderSelectors.heads, rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReduction.heads, rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutOrderSelectors, Heads.polyLog])
     (fun E _ => branchCutsAreThin_of_within_of_hasNonzeroDerivativeNear (x := "x") (by decide) fun env hcs t hF e he => by
       obtain rfl := List.mem_singleton.1 he
       have hn := ne_zero_of_conditionHoldsWithPowers hcs "n" (by simp [rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutOrderSelectors])
@@ -172,7 +172,7 @@ theorem rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWitho
           FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex, h0] using hval.self_of_nhds
       exact hasNonzeroDerivativeNear_mul_pow (by decide) (by decide) hc hn (hF _ (by decide)))
     fun E hE env hcs => (rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutRealOrderSelectors_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E).pow (InterpretationLaws.complex_away_from_log_cut E).alg (LogDerivativeLaws.complex_away_from_log_cut E)
-      (PolyLogDerivativeLaws.complex_away_from_log_cut (hE.of_single_head (by simp [rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReduction.heads])))) env (fun c hc => by
+      (PolyLogDerivativeLaws.complex_away_from_log_cut (hE.of_single_head (by simp [rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutOrderSelectors.heads, rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReduction.heads])))) env (fun c hc => by
       simp [rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutRealOrderSelectors] at hc)
 
 /-- Over the reals, only the algebraic requirements remain. -/
@@ -231,17 +231,17 @@ theorem rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerRed
   field_simp
   ring
 
-theorem rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutRealOrderSelectors_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerate.heads
+theorem rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutRealOrderSelectors_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutRealOrderSelectors.heads
     rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutRealOrderSelectors .real :=
-  ⟨by simp [AllHeadsHaveMeaning, rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerate.heads, rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutRealOrderSelectors, rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReduction.heads, Heads.polyLog],
+  ⟨by simp [AllHeadsHaveMeaning, rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutRealOrderSelectors.heads, rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerate.heads, rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutRealOrderSelectors, rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReduction.heads, Heads.polyLog],
     fun E hE => rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutRealOrderSelectors_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (PowerAlgebraLaws.real_with_heads E)
         (LogDerivativeLaws.real_with_heads E)
-      (PolyLogDerivativeLaws.real (hE.of_single_head (by simp [rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerate.heads, rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutRealOrderSelectors, rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReduction.heads])))⟩
+      (PolyLogDerivativeLaws.real (hE.of_single_head (by simp [rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutRealOrderSelectors.heads, rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerate.heads, rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutRealOrderSelectors, rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReduction.heads])))⟩
 
-theorem rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutOrderSelectors_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerate.heads
+theorem rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutOrderSelectors_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutOrderSelectors.heads
     rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutOrderSelectors .complex := .of_off_all_cuts (by decide) <|
   holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide)
-    (by simp [AllHeadsHaveMeaning, rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerate.heads, rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutOrderSelectors, rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReduction.heads, Heads.polyLog])
+    (by simp [AllHeadsHaveMeaning, rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutOrderSelectors.heads, rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerate.heads, rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutOrderSelectors, rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReduction.heads, Heads.polyLog])
     (fun E _ => branchCutsAreThin_of_within_of_hasNonzeroDerivativeNear (x := "x") (by decide) fun env hcs t hF e he => by
       obtain rfl := List.mem_singleton.1 he
       have hn := ne_zero_of_conditionHoldsWithPowers hcs "n" (by simp [rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutOrderSelectors])
@@ -253,7 +253,7 @@ theorem rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerRed
       exact hasNonzeroDerivativeNear_mul_pow (by decide) (by decide) hc hn (hF _ (by decide)))
     fun E hE env hcs => (rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutRealOrderSelectors_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E).pow (InterpretationLaws.complex_away_from_log_cut E).alg
       (LogDerivativeLaws.complex_away_from_log_cut E)
-      (PolyLogDerivativeLaws.complex_away_from_log_cut (hE.of_single_head (by simp [rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerate.heads, rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutOrderSelectors, rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReduction.heads])))) env (fun c hc => by
+      (PolyLogDerivativeLaws.complex_away_from_log_cut (hE.of_single_head (by simp [rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutOrderSelectors.heads, rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerate.heads, rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutOrderSelectors, rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReduction.heads])))) env (fun c hc => by
       simp [rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutRealOrderSelectors] at hc
       exact hcs _ (by simp [rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutOrderSelectors, hc]))
 
