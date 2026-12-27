@@ -18,7 +18,7 @@ open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
 local notation "R" => rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingNondegenerate
 
-private theorem nestedPowerConditions (env : String → ℂ) {c : Condition} (hm : c ∈ (R).conditions)
+private theorem nested_power_conditions (env : String → ℂ) {c : Condition} (hm : c ∈ (R).conditions)
     (h : ConditionHoldsWithPrincipalValues FieldInterpretation.complex PowerExtension.complex .complex env c) :
     ConditionHoldsWithPowers FieldInterpretation.complex PowerExtension.complex env c := by
   simp only [rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingNondegenerate, List.mem_singleton] at hm
@@ -41,7 +41,7 @@ theorem rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingNondege
     (R).HoldsForAllExponents .complex := by
   exact holdsOnDomain_mono
     (fun _ => definedWithPowers_of_hasValueOffCuts PrincipalValueLaws.complex (varying := (R).varyingVariables) (by decide))
-    (fun _ hm env => nestedPowerConditions env hm)
+    (fun _ hm env => nested_power_conditions env hm)
     (fun _ _ _ => hasValueOffCuts_of_definedWithPowers PrincipalValueLaws.complex _)
     (holdsOffAllCuts_complex_iff.1 rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingNondegenerate_holds_off_all_cuts)
 

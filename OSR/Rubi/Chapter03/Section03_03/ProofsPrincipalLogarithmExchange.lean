@@ -21,20 +21,20 @@ local notation "A" => rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPow
 local notation "B" => rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingOnRegion
 private abbrev j (E : HeadInterpretation ℂ) := FieldInterpretation.complex.withHeadInterpretation E
 private abbrev p (E : HeadInterpretation ℂ) := PowerExtension.complexWithHeads E
-private abbrev d E vs := HasValueOffCuts (j E) (p E) PrincipalDomain.complex vs
+private abbrev ValueDomain E vs := HasValueOffCuts (j E) (p E) PrincipalDomain.complex vs
 private abbrev value E env e := evalWithPowers (j E) (p E) env e
-private abbrev condition E := ConditionHoldsWithPrincipalValues (j E) (p E) PrincipalDomain.complex
+private abbrev PrincipalCondition E := ConditionHoldsWithPrincipalValues (j E) (p E) PrincipalDomain.complex
 private abbrev w (T : Expr) := Expr.logarithmPower regional061Weight (Expr.var "a") (Expr.var "b") (Expr.var "p") T
 
 private theorem holds_of_equal_nearby {R : CalculusRule} {E : HeadInterpretation ℂ}
     (hshape : R.shape = .antiderivRec) (hx : R.x = "x") (hr : R.result = .var "I1")
     (hi : R.integrals = [("I1", w regional061Target)])
     (hb : R.body = w regional061Source) (he : R.excluded = []) (hc : R.offCutComplex = [])
-    (h : ∀ env, (∀ c ∈ R.conditions, condition E env c) → ∀ t : ℂ,
-      (∀ᶠ v in 𝓝 t, d E R.varyingVariables (Function.update env "x" v) (w regional061Source)) →
-      ∀ᶠ v in 𝓝 t, d E R.varyingVariables (Function.update env "x" v) (w regional061Target) ∧
+    (h : ∀ env, (∀ c ∈ R.conditions, PrincipalCondition E env c) → ∀ t : ℂ,
+      (∀ᶠ v in 𝓝 t, ValueDomain E R.varyingVariables (Function.update env "x" v) (w regional061Source)) →
+      ∀ᶠ v in 𝓝 t, ValueDomain E R.varyingVariables (Function.update env "x" v) (w regional061Target) ∧
         value E (Function.update env "x" v) (w regional061Source) = value E (Function.update env "x" v) (w regional061Target)) :
-    R.HoldsOnDomainOffBranchCuts (j E) (p E) (d E R.varyingVariables) (condition E) R.offCutComplex := by
+    R.HoldsOnDomainOffBranchCuts (j E) (p E) (ValueDomain E R.varyingVariables) (PrincipalCondition E) R.offCutComplex := by
   simp only [CalculusRule.HoldsOnDomainOffBranchCuts, CalculusRule.HoldsOnDomain, hc, he,
     undefinedOnBranchCutsOf, undefinedAtZerosOf, hshape, hx, hr, hi, hb]
   refine ⟨fun hn => (hn rfl).elim, fun _ _ _ _ _ hm => (List.not_mem_nil hm).elim, ?_⟩
@@ -58,11 +58,11 @@ theorem rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingCor
     fun E hE => holds_of_equal_nearby rfl rfl rfl rfl rfl rfl rfl ?_⟩
   intro env hc t hF
   have hR := reads_rewrites_complex (l := rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingCorrected.heads) List.mem_cons_self hE
-  have ht : condition E env (.pred Heads.rewritesSymbol "x" (.args [regional061Source, regional061Target]) .nil) :=
+  have ht : PrincipalCondition E env (.pred Heads.rewritesSymbol "x" (.args [regional061Source, regional061Target]) .nil) :=
     hc _ List.mem_cons_self
   have hnear := hR _ _ ht.2.2 t ?_
   · filter_upwards [hF, hnear] with v hv hs
-    change d E ["x"] (Function.update env "x" v) regional061Target ∧
+    change ValueDomain E ["x"] (Function.update env "x" v) regional061Target ∧
       value E (Function.update env "x" v) regional061Source = value E (Function.update env "x" v) regional061Target at hs
     let ρ := Function.update env "x" v
     let logBase (T : Expr) := ρ "a" + ρ "b" * (j E).ln (value E ρ T)
@@ -80,7 +80,7 @@ theorem rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingCor
       value E ρ regional061Weight * (p E).pow (logBase regional061Target) (ρ "p")
     rw [ebase]
   · filter_upwards [hF] with v hv
-    change d E ["x"] (Function.update env "x" v) regional061Source
+    change ValueDomain E ["x"] (Function.update env "x" v) regional061Source
     exact hv.2.1.2.2.1
 
 /-- The same transfer works when the predicate compares only the weighted region. -/
@@ -90,11 +90,11 @@ theorem rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingOnR
     fun E hE => holds_of_equal_nearby rfl rfl rfl rfl rfl rfl rfl ?_⟩
   intro env hc t hF
   have hR := reads_rewrites_complex (l := rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingOnRegion.heads) List.mem_cons_self hE
-  have ht : condition E env (regionalLogCondition regional061Weight (.var "a") (.var "b") (.var "p")
+  have ht : PrincipalCondition E env (regionalLogCondition regional061Weight (.var "a") (.var "b") (.var "p")
     regional061Source regional061Target) := hc _ List.mem_cons_self
   have hnear := hR _ _ ht.2.2 t ?_
   · filter_upwards [hnear] with v hv
-    change d E ["x"] (Function.update env "x" v) (regionalLogProbe _ _ _ _ regional061Target) ∧
+    change ValueDomain E ["x"] (Function.update env "x" v) (regionalLogProbe _ _ _ _ regional061Target) ∧
       value E (Function.update env "x" v) (regionalLogProbe _ _ _ _ regional061Source) =
         value E (Function.update env "x" v) (regionalLogProbe _ _ _ _ regional061Target) at hv
     refine ⟨⟨hv.1.1.1, hv.1.2.2⟩, ?_⟩
@@ -108,7 +108,7 @@ theorem rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingOnR
     · simp [hw]
     · rw [mul_left_cancel₀ hw he]
   · filter_upwards [hF] with v hv
-    change d E ["x"] (Function.update env "x" v) (regionalLogProbe _ _ _ _ regional061Source)
+    change ValueDomain E ["x"] (Function.update env "x" v) (regionalLogProbe _ _ _ _ regional061Source)
     exact ⟨⟨hv.1, hv.2.1.2.2.1⟩, trivial, hv.2⟩
 
 /-- Negative `d`, nonintegral `n`, and a stationary affine base `i`. The written
@@ -125,20 +125,20 @@ private theorem negative_half_power : (-1 : ℂ) ^ (2⁻¹ : ℂ) = Complex.I :=
   convert Complex.exp_pi_div_two_mul_I using 2 <;> ring
 
 private theorem negative061_arguments (v : ℂ) :
-    (d sampleE ["x"] (sampleAt v) regional061Source ∧ value sampleE (sampleAt v) regional061Source = 1) ∧
-    (d sampleE ["x"] (sampleAt v) regional061Target ∧ value sampleE (sampleAt v) regional061Target = 1) := by
+    (ValueDomain sampleE ["x"] (sampleAt v) regional061Source ∧ value sampleE (sampleAt v) regional061Source = 1) ∧
+    (ValueDomain sampleE ["x"] (sampleAt v) regional061Target ∧ value sampleE (sampleAt v) regional061Target = 1) := by
   have hI : Complex.I ∈ Complex.slitPlane := by simp [Complex.mem_slitPlane_iff]
   have hprod : (2 : ℂ) * (2 : ℂ)⁻¹ = 1 := by norm_num
   have hI2 : Complex.I ^ (2 : ℂ) = -1 := by rw [Complex.cpow_ofNat, Complex.I_sq]
-  simp [d, j, p, value, sampleAt, negative061Sample, regional061Source, regional061Target,
+  simp [ValueDomain, j, p, value, sampleAt, negative061Sample, regional061Source, regional061Target,
     HasValueOffCuts, evalWithPowers, PowerExtension.complexWithHeads, Expr.closed, Expr.variesWith,
     Expr.varList, PrincipalDomain.complex, negative_half_power, hprod, hI2, hI, Complex.cpow_one,
     ← mul_assoc, Complex.I_mul_I]
 
-private theorem negative061_body (v : ℂ) : d sampleE ["x"] (sampleAt v) (w regional061Source) := by
+private theorem negative061_body (v : ℂ) : ValueDomain sampleE ["x"] (sampleAt v) (w regional061Source) := by
   obtain ⟨⟨hs, hval⟩, -⟩ := negative061_arguments v
-  have hw : d sampleE ["x"] (sampleAt v) regional061Weight := by
-    simp [d, j, sampleE, sampleAt, regional061Weight, regionalLogSampleHeads, HasValueOffCuts,
+  have hw : ValueDomain sampleE ["x"] (sampleAt v) regional061Weight := by
+    simp [ValueDomain, j, sampleE, sampleAt, regional061Weight, regionalLogSampleHeads, HasValueOffCuts,
       ArgumentsHaveValuesOffCuts, FieldInterpretation.withHeadInterpretation, evalArgumentsWithPowers,
       evalWithPowers]
   refine ⟨hw, ⟨trivial, trivial, hs, ?_⟩, trivial, Or.inr ?_⟩
@@ -147,7 +147,7 @@ private theorem negative061_body (v : ℂ) : d sampleE ["x"] (sampleAt v) (w reg
   · change (p sampleE).powDefined (1 + 0 * (j sampleE).ln (value sampleE (sampleAt v) regional061Source)) 1
     simp [p, PowerExtension.complexWithHeads]
 
-private theorem negative061_target (v : ℂ) : d sampleE ["x"] (sampleAt v) (w regional061Target) := by
+private theorem negative061_target (v : ℂ) : ValueDomain sampleE ["x"] (sampleAt v) (w regional061Target) := by
   obtain ⟨-, ⟨hs, hval⟩⟩ := negative061_arguments v
   refine ⟨(negative061_body v).1, ⟨trivial, trivial, hs, ?_⟩, trivial, Or.inr ?_⟩
   · change value sampleE (sampleAt v) regional061Target ≠ 0
@@ -155,7 +155,7 @@ private theorem negative061_target (v : ℂ) : d sampleE ["x"] (sampleAt v) (w r
   · change (p sampleE).powDefined (1 + 0 * (j sampleE).ln (value sampleE (sampleAt v) regional061Target)) 1
     simp [p, PowerExtension.complexWithHeads]
 
-private theorem negative061_corrected_condition : condition sampleE negative061Sample
+private theorem negative061_corrected_condition : PrincipalCondition sampleE negative061Sample
     (.pred Heads.rewritesSymbol "x" (.args [regional061Source, regional061Target]) .nil) := by
   refine ⟨trivial, ⟨⟨0, (negative061_arguments 0).1.1⟩, ⟨0, (negative061_arguments 0).2.1⟩, trivial⟩, ?_⟩
   apply (regionalLogSampleHeads_admits "u" Set.univ _ List.mem_cons_self _ rfl _ _).2
@@ -163,11 +163,11 @@ private theorem negative061_corrected_condition : condition sampleE negative061S
   exact Eventually.of_forall fun v => ⟨(negative061_arguments v).2.1,
     (negative061_arguments v).1.2.trans (negative061_arguments v).2.2.symm⟩
 
-private theorem negative061_regional_condition : condition sampleE negative061Sample
+private theorem negative061_regional_condition : PrincipalCondition sampleE negative061Sample
     (regionalLogCondition regional061Weight (.var "a") (.var "b") (.var "p") regional061Source regional061Target) := by
-  have hS v : d sampleE ["x"] (sampleAt v) (regionalLogProbe _ _ _ _ regional061Source) :=
+  have hS v : ValueDomain sampleE ["x"] (sampleAt v) (regionalLogProbe _ _ _ _ regional061Source) :=
     ⟨⟨(negative061_body v).1, (negative061_arguments v).1.1⟩, trivial, (negative061_body v).2⟩
-  have hT v : d sampleE ["x"] (sampleAt v) (regionalLogProbe _ _ _ _ regional061Target) :=
+  have hT v : ValueDomain sampleE ["x"] (sampleAt v) (regionalLogProbe _ _ _ _ regional061Target) :=
     ⟨⟨(negative061_target v).1, (negative061_arguments v).2.1⟩, trivial, (negative061_target v).2⟩
   refine ⟨trivial, ⟨⟨0, hS 0⟩, ⟨0, hT 0⟩, trivial⟩, ?_⟩
   apply (regionalLogSampleHeads_admits "u" Set.univ _ List.mem_cons_self _ rfl _ _).2
