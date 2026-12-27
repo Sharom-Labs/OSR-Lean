@@ -194,6 +194,7 @@ theorem rubi01_01_02_08Rule124XPowerTimesLinearPowerOverSqrtQuadraticBinomialRed
 
 /-- For `d = 0` the root of `c + d x` in the new integral has no value at a `c` on the cut. -/
 def rubi01_01_02_08Rule116XPowerTimesLinearPowerTimesSqrtQuadraticBinomialReductionWithDefinedPowers : CalculusRule := { rubi01_01_02_08Rule116XPowerTimesLinearPowerTimesSqrtQuadraticBinomialReductionWithDefinedPowers.withoutOffCut with
+  legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p:178"
   conditions := [.or (.nint (.var "n")) (.eq (.var "d") (.int 0)),
     .defined (.pow (.var "c") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.pow (.int 2) (.int (-1)))))),
     .or (.ne (.var "a") (.int 0)) (.ne (.var "b") (.int 0)),
@@ -216,6 +217,7 @@ theorem rubi01_01_02_08Rule116XPowerTimesLinearPowerTimesSqrtQuadraticBinomialRe
 
 /-- For `d = 0` the root of `c + d x` in the new integral has no value at a `c` on the cut. -/
 def rubi01_01_02_08Rule124XPowerTimesLinearPowerOverSqrtQuadraticBinomialReductionWithDefinedPowers : CalculusRule := { rubi01_01_02_08Rule124XPowerTimesLinearPowerOverSqrtQuadraticBinomialReductionWithDefinedPowers.withoutOffCut with
+  legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p:186"
   conditions := [.or (.nint (.var "n")) (.eq (.var "d") (.int 0)),
     .defined (.pow (.var "c") (.app2 .add (.var "n") (.app2 .mul (.int (-1)) (.pow (.int 2) (.int (-1)))))),
     .ne (.app2 .add (.var "m") (.int 1)) (.int 0),

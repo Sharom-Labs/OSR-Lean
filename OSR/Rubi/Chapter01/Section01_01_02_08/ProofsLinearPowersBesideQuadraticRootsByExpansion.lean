@@ -294,6 +294,7 @@ theorem rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialE
 
 /-- For `d = 0` the root of `c + d x` in the new integral has no value at a `c` on the cut. -/
 def rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers : CalculusRule := { rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut with
+  legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p:176"
   conditions := [.or (.nint (.var "n")) (.eq (.var "d") (.int 0)),
     .defined (.pow (.var "c") (.app2 .add (.var "n") (.pow (.int 2) (.int (-1))))),
     .or (.ne (.var "a") (.int 0)) (.ne (.var "b") (.int 0)),
@@ -315,6 +316,7 @@ theorem rubi01_01_02_08Rule114LinearPowerTimesSqrtQuadraticBinomialOverXExpansio
 
 /-- For `d = 0` the root of `c + d x` in the new integral has no value at a `c` on the cut. -/
 def rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers : CalculusRule := { rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansionWithDefinedPowers.withoutOffCut with
+  legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p:177"
   conditions := [.or (.nint (.var "n")) (.eq (.var "d") (.int 0)),
     .defined (.pow (.var "c") (.app2 .add (.var "n") (.pow (.int 2) (.int (-1))))),
     .or (.ne (.var "a") (.int 0)) (.ne (.var "b") (.int 0)),
@@ -336,6 +338,7 @@ theorem rubi01_01_02_08Rule115LinearPowerTimesSqrtQuadraticBinomialOverXExpansio
 
 /-- For `d = 0` the root of `c + d x` in the new integral has no value at a `c` on the cut. -/
 def rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers : CalculusRule := { rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut with
+  legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p:184"
   conditions := [.or (.nint (.var "n")) (.eq (.var "d") (.int 0)),
     .defined (.pow (.var "c") (.app2 .add (.var "n") (.pow (.int 2) (.int (-1))))),
     .or (.ne (.var "d") (.int 0)) (.offCutComplex (.var "c"))] }
@@ -356,6 +359,7 @@ theorem rubi01_01_02_08Rule122LinearPowerOverProductOfXAndSqrtQuadraticBinomialE
 
 /-- For `d = 0` the root of `c + d x` in the new integral has no value at a `c` on the cut. -/
 def rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers : CalculusRule := { rubi01_01_02_08Rule123LinearPowerOverProductOfXAndSqrtQuadraticBinomialExpansionWithDefinedPowers.withoutOffCut with
+  legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.2 Quadratic/1.1.2.8 (e x)^m (c+d x)^n (a+b x^2)^p:185"
   conditions := [.or (.nint (.var "n")) (.eq (.var "d") (.int 0)),
     .defined (.pow (.var "c") (.app2 .add (.var "n") (.pow (.int 2) (.int (-1))))),
     .or (.ne (.var "d") (.int 0)) (.offCutComplex (.var "c"))] }

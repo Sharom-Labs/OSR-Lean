@@ -2810,7 +2810,7 @@ NEGATE = {"EqQ": "NeQ", "NeQ": "EqQ", "LtQ": "GeQ", "GtQ": "LeQ", "GeQ": "LtQ", 
 ALIASES = {"Greater": "GtQ", "Less": "LtQ", "GreaterEqual": "GeQ", "LessEqual": "LeQ",
            "Equal": "EqQ", "Unequal": "NeQ"}
 LITERALS = {"EqQ", "NeQ", "GtQ", "LtQ", "GeQ", "LeQ", "IntegerQ", "NotIntegerQ", "RationalQ",
-            "PosQ", "NegQ", "NotPosQ", "NotNegQ", "Defined"}
+            "PosQ", "NegQ", "NotPosQ", "NotNegQ", "Defined", "OffCut"}
 
 
 def contains_head(t, heads) -> bool:
@@ -3191,6 +3191,7 @@ def literal(lit, ctx: Ctx) -> tuple:
     if h == "NotIntegerQ": return ("nint", c(a[0]))
     if h == "RationalQ": return ("rat", c(a[0]))
     if h == "Defined": return ("defined", c(a[0]))
+    if h == "OffCut": return ("offCutComplex", c(a[0]))
     if h == "PosQ": return ("gt", c(a[0]), zero)
     if h == "NegQ": return ("gt", zero, c(a[0]))
     if h == "NotPosQ": return ("ge", zero, c(a[0]))
@@ -3781,7 +3782,7 @@ def lean_cond(c) -> str:
     k = c[0]
     if k == "or":
         return f".or ({lean_cond(c[1])}) ({lean_cond(c[2])})"
-    if k in ("int", "nint", "rat", "nrat", "defined"):
+    if k in ("int", "nint", "rat", "nrat", "defined", "offCutComplex"):
         return f".{k} {lean_expr(c[1])}"
     if k == "pred":
         return f".pred {omsym(c[1])} {lean_str(c[2])} {lean_args(c[3])} {lean_args(c[4])}"
@@ -4415,6 +4416,8 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
             return ("nint", conv(t[1][1], ctx, False))
         if t[0] == "Defined":
             return ("defined", conv(t[1], ctx, False))
+        if t[0] == "OffCut":  # Condition.offCutComplex
+            return ("offCutComplex", conv(t[1], ctx, False))
         if t[0] in ("DefinedNearQ", "OpenDomainQ", "NonconstantQ", "ApartQ"):
             return ("pred", rubi_readings.PREDICATES[t[0]], ctx.x, [conv(u, ctx, False) for u in t[1:]], [])
         if t[0] == "ConstQ":  # a term with x that has the same value at every x
@@ -4481,6 +4484,8 @@ def open_math(t) -> dict:
         return om("in", args[0], {**integers, "name": "Q"})
     if h == "Defined":
         return om("defined", args[0])
+    if h == "OffCut":
+        return om("off_cut_complex", args[0])
     if h == "D":
         return {"kind": "OMV", "name": f"{t[1]}'"}
     if t[1:] == ["x"] or (len(h) == 1 and ff(t[1]) == "Power[x, 2]"):  # a function metavariable: f(x) or f(x^2)

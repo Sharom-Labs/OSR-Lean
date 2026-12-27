@@ -285,7 +285,7 @@ def holds(f: Facts, c: tuple) -> bool:
             factors.append(e[3])
             e = e[2]
         return any(f.is_zero(poly(x)) for x in [*factors, e]) or f.is_zero(add(poly(c[1]), poly(c[2]), -1))
-    if kind in ("rat", "nrat"):
+    if kind in ("rat", "nrat", "offCutComplex"):
         return False
     p = add(poly(c[1]), poly(c[2]), -1)
     if kind == "ne":
