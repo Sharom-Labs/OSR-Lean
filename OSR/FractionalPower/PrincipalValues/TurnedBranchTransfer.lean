@@ -37,15 +37,15 @@ def _root_.OSR.Condition.branchedParts : Condition → List Expr
   | .pred _ _ _ a => a.branchedParts
 
 /-- The integrand `F` keeps the varying radicands of `e` off the cut. -/
-def _root_.OSR.Expr.canBeTurned (x : String) (holes : List String) (e F : Expr) : Bool :=
-  e.bodiesHaveNoLogOrRoot && e.branchedParts.all (Expr.isCoveredBy x holes F.branchedParts)
+def _root_.OSR.Expr.canBeTurned (x : String) (holes : List String) (e F : Expr) (ks : List Expr := []) : Bool :=
+  e.bodiesHaveNoLogOrRoot && e.branchedParts.all (Expr.isCoveredBy x holes F.branchedParts ks)
 
 /-- The rule for the integrand `F` can be read with the turned branch. -/
-def _root_.OSR.Calculus.CalculusRule.canBeTurned (r : CalculusRule) (F : Expr) : Bool :=
+def _root_.OSR.Calculus.CalculusRule.canBeTurned (r : CalculusRule) (F : Expr) (ks : List Expr := []) : Bool :=
   (match r.shape with | .antideriv | .antiderivRec | .antiderivShared => true | _ => false) &&
     !r.residualIntegralHoles.contains r.x && r.conditions.all Condition.canBeTurned &&
-    F.canBeTurned r.x r.residualIntegralHoles F && r.result.canBeTurned r.x r.residualIntegralHoles F &&
-    r.integrals.all fun i => i.2.canBeTurned r.x r.residualIntegralHoles F
+    F.canBeTurned r.x r.residualIntegralHoles F ks && r.result.canBeTurned r.x r.residualIntegralHoles F ks &&
+    r.integrals.all fun i => i.2.canBeTurned r.x r.residualIntegralHoles F ks
 
 section
 
@@ -98,7 +98,12 @@ theorem mem_varList_of_variesWith {a : Expr} (h : a.variesWith (x :: holes) = tr
   simp only [List.contains_cons, Bool.or_eq_true, beq_iff_eq] at h
   exact (h.resolve_right h2) ▸ hn
 
-variable {F : Expr}
+variable {F : Expr} {ks : List Expr}
+
+/-- Wherever the exponents of `x` in `F` are integers, `ks` are. -/
+def IntegersFollow (E : HeadInterpretation ℂ) (x : String) (holes : List String) (F : Expr) (ks : List Expr) (env : String → ℂ) : Prop :=
+  (∀ e ∈ (Expr.var x).exponentsIn (x :: holes) F.branchedParts, ∃ k : ℤ, evalWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env e = k) →
+    ∀ e ∈ ks, ∃ k : ℤ, evalWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env e = k
 
 /-- A radicand of the integrand is off the cut at `t`, or 0 all around it. -/
 theorem mem_slitPlane_or_eventually_eq_zero_of_isRadicandIn
@@ -164,20 +169,29 @@ theorem integer_exponents_or_off
       · cases hqe
     · cases hqe
 
+theorem integersFollow_nil : IntegersFollow E x holes F [] env := fun _ _ h => by cases h
+
 /-- The exponent `p` is an integer, or the powers of `a` in the integrand keep `a` off the cut. -/
 theorem integer_or_off_of_isIntegerIf
     (hF : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complex (x :: holes) (Function.update env x v) F) {a p : Expr}
     (hv : a.variesWith (x :: holes) = true) (ha : a.isAnalyticIn x = true)
-    (hi : p.isIntegerIf (a.exponentsIn (x :: holes) F.branchedParts) = true) :
+    (hks : IntegersFollow E x holes F ks env)
+    (hi : p.isIntegerIf (a.exponentsIn (x :: holes) F.branchedParts ++ if a = .var x then ks else []) = true) :
     (∃ k : ℤ, evalWithPowers J Q env p = k) ∨ AnalyticAt ℂ (fun v => evalWithPowers J Q (Function.update env x v) a) t ∧
       (evalWithPowers J Q (Function.update env x t) a ∈ Complex.slitPlane ∨
         ∀ᶠ v in 𝓝 t, evalWithPowers J Q (Function.update env x v) a = 0) :=
-  (integer_exponents_or_off hF hv ha).imp_left fun h => integer_of_isIntegerIf h p hi
+  (integer_exponents_or_off hF hv ha).imp_left fun h => integer_of_isIntegerIf (fun e he => (List.mem_append.1 he).elim (h e) fun hm => by
+    by_cases hx : a = .var x
+    · rw [if_pos hx] at hm
+      subst hx
+      exact hks h e hm
+    · rw [if_neg hx] at hm
+      cases hm) p hi
 
 /-- What the check of a logarithm, root, or power gives. -/
 theorem eventually_is_off {ρ : ℂ → String → ℂ} (hρ : ChangesOnlyHoles env x holes ρ)
     (hF : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complex (x :: holes) (Function.update env x v) F) {q : Expr}
-    (hq : q.isCoveredBy x holes F.branchedParts = true) :
+    (hks : IntegersFollow E x holes F ks env) (hq : q.isCoveredBy x holes F.branchedParts ks = true) :
     (∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ᶠ v in 𝓝 t, IsOffTurnedCut E δ (ρ v) q) ∧
       ∀ᶠ v in 𝓝 t, IsOffPrincipalCut J Q (x :: holes) (ρ v) q := by
   have const : ∀ a : Expr, a.variesWith (x :: holes) = false →
@@ -228,7 +242,7 @@ theorem eventually_is_off {ρ : ℂ → String → ℂ} (hρ : ChangesOnlyHoles 
         ⟨h.1.mono fun _ h => h.mono fun _ => .inl, h.2.mono fun _ h => .inr (.inl h)⟩
       rcases hq with hq | ⟨hp, hi⟩
       · exact fin (rad a hv ha hh hq)
-      · rcases integer_or_off_of_isIntegerIf hF hv ha hi with hk | h
+      · rcases integer_or_off_of_isIntegerIf hF hv ha hks hi with hk | h
         · have h : ∀ v, ∃ k : ℤ, evalWithPowers J Q (ρ v) p = k := fun v => by
             rw [eval_eq_of_not_variesWith hρ hp]
             exact hk
@@ -254,7 +268,7 @@ theorem eventually_is_off {ρ : ℂ → String → ℂ} (hρ : ChangesOnlyHoles 
 off the cuts where it has one. -/
 theorem eventually_turned_eq {ρ : ℂ → String → ℂ} (hρ : ChangesOnlyHoles env x holes ρ)
     (hF : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complex (x :: holes) (Function.update env x v) F) {e : Expr}
-    (he : e.canBeTurned x holes F = true) :
+    (hks : IntegersFollow E x holes F ks env) (he : e.canBeTurned x holes F ks = true) :
     ∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ᶠ v in 𝓝 t,
       evalWithPowers _ (PowerExtension.turned E δ) (ρ v) e = evalWithPowers J Q (ρ v) e ∧
       (DefinedWithPowers _ (PowerExtension.turned E δ) (ρ v) e ↔ HasValueOffCuts J Q .complex (x :: holes) (ρ v) e) := by
@@ -262,10 +276,10 @@ theorem eventually_turned_eq {ρ : ℂ → String → ℂ} (hρ : ChangesOnlyHol
   rw [List.all_eq_true] at hc
   have h1 : ∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ᶠ v in 𝓝 t, ∀ q ∈ e.branchedParts, IsOffTurnedCut E δ (ρ v) q := by
     refine ((Set.Finite.eventually_all (List.finite_toSet e.branchedParts)).2 fun q hq =>
-      (eventually_is_off hρ hF (hc q hq)).1).mono fun δ h => ?_
+      (eventually_is_off hρ hF hks (hc q hq)).1).mono fun δ h => ?_
     exact (Set.Finite.eventually_all (List.finite_toSet e.branchedParts)).2 h
   have h2 : ∀ᶠ v in 𝓝 t, ∀ q ∈ e.branchedParts, IsOffPrincipalCut J Q (x :: holes) (ρ v) q :=
-    (Set.Finite.eventually_all (List.finite_toSet e.branchedParts)).2 fun q hq => (eventually_is_off hρ hF (hc q hq)).2
+    (Set.Finite.eventually_all (List.finite_toSet e.branchedParts)).2 fun q hq => (eventually_is_off hρ hF hks (hc q hq)).2
   filter_upwards [h1, self_mem_nhdsWithin] with δ h1 h0
   filter_upwards [h1, h2] with v h1 h2
   obtain ⟨a, b, -⟩ := turned_value_and_domain h0 (ρ v) e hb h1
@@ -333,14 +347,15 @@ theorem eventually_conditions_turned {cs : List Condition} (hc : cs.all Conditio
   exact conditionHoldsWithPowers_turned h0 (List.all_eq_true.1 hc c hm) (hall c hm) (h c hm)
 
 /-- **Principal values from a proof for the turned branches.** -/
-theorem holdsOnDomain_of_turned {r : CalculusRule} {F : Expr} (hr : r.canBeTurned F = true)
+theorem holdsOnDomain_of_turned {r : CalculusRule} {F : Expr} {ks : List Expr} (hr : r.canBeTurned F ks = true)
+    (hks : ∀ env, (∀ c ∈ r.conditions, ConditionHoldsWithPrincipalValues J Q .complex env c) → IntegersFollow E r.x r.residualIntegralHoles F ks env)
     (h : ∀ δ : ℝ, 0 < δ → δ < 1 → r.HoldsForIntegrandWithPowers _ (PowerExtension.turned E δ) F) :
     r.HoldsOnDomain J Q (HasValueOffCuts J Q .complex r.varyingVariables)
       (ConditionHoldsWithPrincipalValues J Q .complex) F := by
   simp only [CalculusRule.canBeTurned, Bool.and_eq_true, Bool.not_eq_true'] at hr
   obtain ⟨⟨⟨⟨⟨hs, hx⟩, hc⟩, hbF⟩, hbG⟩, hbI⟩ := hr
   have hx : r.x ∉ r.residualIntegralHoles := by simpa using hx
-  have hbI : ∀ i ∈ r.integrals, i.2.canBeTurned r.x r.residualIntegralHoles F = true := List.all_eq_true.1 hbI
+  have hbI : ∀ i ∈ r.integrals, i.2.canBeTurned r.x r.residualIntegralHoles F ks = true := List.all_eq_true.1 hbI
   have small : ∀ᶠ δ in 𝓝[>] (0 : ℝ), 0 < δ ∧ δ < 1 := by
     filter_upwards [self_mem_nhdsWithin, nhdsWithin_le_nhds (eventually_lt_nhds one_pos)] with δ h1 h2
     exact ⟨h1, h2⟩
@@ -360,7 +375,7 @@ theorem holdsOnDomain_of_turned {r : CalculusRule} {F : Expr} (hr : r.canBeTurne
     simp only [hsh] at h ⊢
     intro env hC t hF
     obtain ⟨δ, ⟨h0, h1⟩, hC', hF', hG'⟩ := (small.and ((eventually_conditions_turned hc hC).and
-      ((eventually_turned_eq (hu env) hF hbF).and (eventually_turned_eq (hu env) hF hbG)))).exists
+      ((eventually_turned_eq (hu env) hF (hks env hC) hbF).and (eventually_turned_eq (hu env) hF (hks env hC) hbG)))).exists
     obtain ⟨hd, hD⟩ := h δ h0 h1 env hC' t (by filter_upwards [hF, hF'] with v h h' using h'.2.2 h)
     refine ⟨by filter_upwards [hd, hG'] with v h h' using h'.2.1 h, ?_⟩
     rw [hF'.self_of_nhds.1] at hD
@@ -372,15 +387,15 @@ theorem holdsOnDomain_of_turned {r : CalculusRule} {F : Expr} (hr : r.canBeTurne
         evalWithPowers _ (PowerExtension.turned E δ) (Function.update env r.x v) i.2 = evalWithPowers J Q (Function.update env r.x v) i.2 ∧
         (DefinedWithPowers _ (PowerExtension.turned E δ) (Function.update env r.x v) i.2 ↔
           HasValueOffCuts J Q .complex (r.x :: r.residualIntegralHoles) (Function.update env r.x v) i.2) :=
-      (Set.Finite.eventually_all (List.finite_toSet r.integrals)).2 fun i hi => eventually_turned_eq (hu env) hF (hbI i hi)
+      (Set.Finite.eventually_all (List.finite_toSet r.integrals)).2 fun i hi => eventually_turned_eq (hu env) hF (hks env hC) (hbI i hi)
     refine ⟨?_, fun Φ hΦ => ?_⟩
     · obtain ⟨δ, ⟨h0, h1⟩, hC', hF', hI'⟩ := (small.and ((eventually_conditions_turned hc hC).and
-        ((eventually_turned_eq (hu env) hF hbF).and hI))).exists
+        ((eventually_turned_eq (hu env) hF (hks env hC) hbF).and hI))).exists
       obtain ⟨hd, -⟩ := h δ h0 h1 env hC' t (by filter_upwards [hF, hF'] with v h h' using h'.2.2 h)
       intro i hi
       filter_upwards [hd i hi, hI' i hi] with v h h' using h'.2.1 h
     · obtain ⟨δ, ⟨h0, h1⟩, hC', hF', hI', hG'⟩ := (small.and ((eventually_conditions_turned hc hC).and
-        ((eventually_turned_eq (hu env) hF hbF).and (hI.and (eventually_turned_eq (ha env Φ) hF hbG))))).exists
+        ((eventually_turned_eq (hu env) hF (hks env hC) hbF).and (hI.and (eventually_turned_eq (ha env Φ) hF (hks env hC) hbG))))).exists
       obtain ⟨-, hd⟩ := h δ h0 h1 env hC' t (by filter_upwards [hF, hF'] with v h h' using h'.2.2 h)
       obtain ⟨hd, hD⟩ := hd Φ fun i hi => by rw [(hI' i hi).self_of_nhds.1]; exact hΦ i hi
       refine ⟨by filter_upwards [hd, hG'] with v h h' using h'.2.1 h, ?_⟩
@@ -390,9 +405,9 @@ theorem holdsOnDomain_of_turned {r : CalculusRule} {F : Expr} (hr : r.canBeTurne
     simp only [hsh] at h ⊢
     intro env hC t hF Φ hΦ
     have hI := (Set.Finite.eventually_all (List.finite_toSet r.integrals)).2 fun i hi =>
-      eventually_turned_eq (ha env Φ) hF (hbI i hi)
+      eventually_turned_eq (ha env Φ) hF (hks env hC) (hbI i hi)
     obtain ⟨δ, ⟨h0, h1⟩, hC', hF', hI', hG'⟩ := (small.and ((eventually_conditions_turned hc hC).and
-      ((eventually_turned_eq (hu env) hF hbF).and (hI.and (eventually_turned_eq (ha env Φ) hF hbG))))).exists
+      ((eventually_turned_eq (hu env) hF (hks env hC) hbF).and (hI.and (eventually_turned_eq (ha env Φ) hF (hks env hC) hbG))))).exists
     obtain ⟨hi, hd, hD⟩ := h δ h0 h1 env hC' t (by filter_upwards [hF, hF'] with v h h' using h'.2.2 h) Φ
       fun i hi => by rw [(hI' i hi).self_of_nhds.1]; exact hΦ i hi
     refine ⟨fun i hm => by filter_upwards [hi i hm, hI' i hm] with v h h' using h'.2.1 h,
