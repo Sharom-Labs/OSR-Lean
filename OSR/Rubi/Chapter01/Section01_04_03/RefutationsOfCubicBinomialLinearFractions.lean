@@ -27,7 +27,7 @@ private theorem cubicCutSlope_im_cube : (cubicCutSlope ^ 3).im ≠ 0 := by
     pow_succ, Complex.mul_re, Complex.mul_im]
   nlinarith [congrArg (fun t : ℝ => t * r) hr]
 
-private theorem exists_cubicCutSample : ∃ c x : ℂ, c ≠ 0 ∧ c + x ≠ 0 ∧
+private theorem exists_cubic_cut_sample : ∃ c x : ℂ, c ≠ 0 ∧ c + x ≠ 0 ∧
     2 * c ^ 3 + x ^ 3 = 1 ∧ 2 * c + x = cubicCutSlope := by
   open Polynomial in
   let P : ℂ[X] := C (-6) * X ^ 3 + C (12 * cubicCutSlope) * X ^ 2 -
@@ -68,7 +68,7 @@ private theorem cubicCutSlope_arctan :
 `2 c + x = -1/2 + i√3`. The varying arctangent then has argument `2i`. -/
 theorem rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm_not_holds_complex :
     ¬rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm.HoldsForAllExponents .complex := by
-  obtain ⟨c, x, hc, hx, hp, harg⟩ := exists_cubicCutSample
+  obtain ⟨c, x, hc, hx, hp, harg⟩ := exists_cubic_cut_sample
   let env : String → ℂ := fun s => if s = "a" then 2 * c ^ 3 else if s = "c" then c else if s = "e" then -c else 1
   have hK : rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm.ConstantsAreOffCuts .none env := by
     constants_off_cuts [rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm, env, Complex.cpow_neg_one, Complex.cpow_ofNat, Complex.mem_slitPlane_iff]
@@ -98,7 +98,7 @@ theorem rubi01_04_03Rule052LinearOverProductOfLinearAndCubeRootOfCubicBinomialCl
 `2 c + x = -1/2 + i√3`. The varying arctangent then has argument `2i`. -/
 theorem rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedForm_not_holds_complex :
     ¬rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedForm.HoldsForAllExponents .complex := by
-  obtain ⟨c, x, hc, hx, hp, harg⟩ := exists_cubicCutSample
+  obtain ⟨c, x, hc, hx, hp, harg⟩ := exists_cubic_cut_sample
   let env : String → ℂ := fun s => if s = "a" then 2 * c ^ 3 else if s = "c" then c else if s = "e" then -c else 1
   have hK : rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedForm.ConstantsAreOffCuts .none env := by
     constants_off_cuts [rubi01_04_03Rule055OneOverProductOfLinearAndCubicBinomialToTwoThirdsClosedForm, env, Complex.cpow_neg_one, Complex.cpow_ofNat, Complex.mem_slitPlane_iff]
@@ -137,7 +137,7 @@ private theorem firstCubicCutSlope_im_cube : (firstCubicCutSlope ^ 3).im ≠ 0 :
     Complex.inv_re, Complex.inv_im, pow_succ, Complex.mul_re, Complex.mul_im]
   nlinarith [congrArg (fun t : ℝ => t * r) hr]
 
-private theorem exists_firstCubicCutSample : ∃ c x : ℂ, c ≠ 0 ∧ c + x ≠ 0 ∧
+private theorem exists_first_cubic_cut_sample : ∃ c x : ℂ, c ≠ 0 ∧ c + x ≠ 0 ∧
     -c ^ 3 + x ^ 3 = 1 ∧ c - x = firstCubicCutSlope := by
   open Polynomial in
   let P : ℂ[X] := C (-3 * firstCubicCutSlope) * X ^ 2 - C (3 * firstCubicCutSlope ^ 2) * X - C (firstCubicCutSlope ^ 3 + 1)
@@ -183,7 +183,7 @@ private theorem firstCubicCutSlope_arctan :
 `c − x = (1 − 2i√3)/∛2`. The varying arctangent then has argument `2i`. -/
 theorem rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm_not_holds_complex :
     ¬rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm.HoldsForAllExponents .complex := by
-  obtain ⟨c, x, hc, hx, hp, harg⟩ := exists_firstCubicCutSample
+  obtain ⟨c, x, hc, hx, hp, harg⟩ := exists_first_cubic_cut_sample
   let env : String → ℂ := fun s => if s = "a" then -c ^ 3 else if s = "c" then c else 1
   have hK : rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm.ConstantsAreOffCuts .none env := by
     constants_off_cuts [rubi01_04_03Rule050OneOverProductOfLinearAndCubeRootOfCubicBinomialClosedForm, env, Complex.cpow_neg_one, Complex.cpow_ofNat, Complex.mem_slitPlane_iff]
