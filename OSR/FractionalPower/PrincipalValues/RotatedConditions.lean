@@ -31,7 +31,10 @@ def Weight.eq (u v : Weight) : Bool := decide (Weight.addMul u (-1) v = [])
 /-- The condition says the same for rotated parameters. -/
 def _root_.OSR.Condition.hasWeight (ex : List String) (ω : List (String × Weight)) : Condition → Bool
   | .or c d => c.hasWeight ex ω && d.hasWeight ex ω
-  | .ne a b | .eq a b => match a.weight? [] ex ω, b.weight? [] ex ω with
+  | .ne a b => match a.weight? [] ex ω, b.weight? [] ex ω with
+    | some u, some v => a.isZeroTerm || b.isZeroTerm || Weight.eq u v
+    | _, _ => (a.exponentialBase? ω).isSome && decide (b = .int 0 ∨ b = .int 1)
+  | .eq a b => match a.weight? [] ex ω, b.weight? [] ex ω with
     | some u, some v => a.isZeroTerm || b.isZeroTerm || Weight.eq u v
     | _, _ => false
   | .gt a b | .ge a b => decide (a.weight? [] ex ω = some []) && decide (b.weight? [] ex ω = some [])
@@ -140,7 +143,18 @@ theorem conditionHoldsWithPowers_rotated (hδ : 0 < δ) : ∀ c : Condition, c.h
         first | exact h | exact fun h' => h h'.symm | exact h.symm
       · rw [Weight.val_eq_of_eq hc]
         first | rw [h] | exact fun h' => h (mul_right_cancel₀ (rotation_ne_zero _ _) h')
-    · cases hc
+    · first
+        | cases hc; done
+        | obtain ⟨hs, hb⟩ := Bool.and_eq_true_iff.1 hc
+          obtain ⟨k, hs⟩ := Option.isSome_iff_exists.1 hs
+          obtain ⟨hk, s, rfl⟩ := exists_of_exponentialBase? hs
+          have h := h.2.2
+          rcases of_decide_eq_true hb with rfl | rfl <;>
+            refine ⟨trivial, trivial, ?_⟩ <;>
+            simp only [evalWithPowers, rotateParameters, hs, Int.cast_zero, Int.cast_one] at h ⊢
+          · rw [Ne, Complex.cpow_eq_zero_iff]
+            exact fun h' => h h'.1
+          · exact cpow_rotation_ne_one hδ hk h
   | gt a b | ge a b =>
     intro hc hq h
     obtain ⟨h1, h2⟩ := Bool.and_eq_true_iff.1 hc

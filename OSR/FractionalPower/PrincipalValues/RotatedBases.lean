@@ -1,6 +1,7 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.KnownConstants
+public import OSR.FractionalPower.PrincipalValues.RotatedAssignments
 public import OSR.FractionalPower.PrincipalValues.RotatedValues
 public import OSR.FractionalPower.PrincipalValues.TurnedBranchTransfer
 

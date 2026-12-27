@@ -11,6 +11,10 @@ import OSR.Toolkit.PowersOfSquares
 Multiply every parameter `s` by `exp(-(δ W s) I)`.  If the terms of every sum in `e` have the same weight, `e` is multiplied by
 `exp(-(δ W) I)` for its weight `W` (`rotated_value_and_domain`).  A constant base with a positive weight that lies on the cut moves to
 the upper side of it, where the principal power is continuous.  So the value for a base on the cut follows from the value for a base off the cut.
+
+A base `F` of exponentials `F ^ u` cannot be rotated, because `u` varies.  Instead `ln F` is multiplied by a positive number below 1, which
+takes `F` off the cut, and `u` by its inverse.  So a weight can also have a part `k i`: the factor `exp(δ k)` is positive and moves no
+other base over a cut.
 -/
 
 namespace OSR.FractionalPower
@@ -251,6 +255,15 @@ theorem log_cpow_rotation {k : ℤ} (hδ : 0 < δ) (hk : 0 < k) {u : ℂ} (hu : 
   refine ⟨hl, Complex.mem_slitPlane_iff_arg.2 ⟨?_, ?_⟩⟩
   · rw [← Complex.log_im, hl, him]; exact hhi.ne
   · rw [Complex.cpow_def_of_ne_zero hu]; exact Complex.exp_ne_zero _
+
+theorem cpow_rotation_ne_one {k : ℤ} (hδ : 0 < δ) (hk : 0 < k) {u : ℂ} (h : u ≠ 1) : u ^ rotation δ (-(k * Complex.I)) ≠ 1 := by
+  intro h1
+  by_cases h0 : u = 0
+  · rw [h0, Complex.zero_cpow (rotation_ne_zero _ _)] at h1
+    exact zero_ne_one h1
+  · have hl := (log_cpow_rotation hδ hk h0).1
+    rw [h1, Complex.log_one, eq_comm, mul_eq_zero] at hl
+    exact h (by rw [← Complex.exp_log h0, hl.resolve_right (rotation_ne_zero _ _), Complex.exp_zero])
 
 theorem mul_rotation_cpow {u : ℂ} {n : ℤ} (hu : u ≠ 0) (h : RotatesOffCut δ n u) (p : ℂ) :
     (u * rotation δ n) ^ p = u ^ p * rotation δ (n * p) := by
