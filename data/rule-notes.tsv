@@ -6683,6 +6683,8 @@
 =6682	No scalar is divided out of the logarithmic correction. Both affine logarithms and monomial logarithms can be constant on the slit chart: set x=a=c=d=f=1 and e=m=n=0 (for the common-affine family also take g=0). The remaining reciprocals are local to evaluation of the integrands.
 =6683	The logarithmic correction uses the local derivative and does not require the orders to be integral, positive or nonzero. At x=a=c=d=f=1 and e=m=n=0, both logarithm arguments that occur are on the slit plane; the other weight coefficients and orders can be 1.
 =6684	The orders are shifted only by integers, so quartic source definedness supplies all the local base tests. Only the scalar divisors displayed in the result are kept. At x=1 with all coefficients one and the source orders zero the rule is locally defined; the ordinary order and nonintegrality selection tests are not needed.
+=6685	Only b e n(p+1) is needed; the other written divisor b n(p+1) follows. At x=a=b=c=d=e=f=g=n=1 with p=0 and q=−1/2, the affine bases are 2, the divisors are 1, and the determinant selector vanishes.
+=6686	The powers differ by integer shifts, not by assumed integer orders. At x=a=c=d=f=h=i=1 with b=e=g=j=m=n=0 and p=r=−1/3, the source is defined, both logarithm arguments equal 1 and the weighted rule has r+1=2/3.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -22917,3 +22919,20 @@ integration.rubi01_02_02_04Rule079XPowerTimesQuarticTrinomialPowerOverQuadraticB
 integration.rubi01_02_02_04Rule080XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionWithWrittenDivisors	=6684
 integration.rubi01_02_02_04Rule081XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionWithWrittenDivisors	=6684
 integration.rubi01_02_02_04Rule082XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionWithWrittenDivisors	=6684
+integration.rubi01_02_02_04Version4_16Rule039XPowerTimesQuadraticBinomialPowerOverQuarticTrinomialExpansionWithWrittenDivisors	=6684
+integration.rubi01_02_02_04Version4_16Rule040XPowerTimesQuadraticBinomialPowerOverQuarticBinomialExpansionWithWrittenDivisors	=6684
+integration.rubi01_02_02_04Version4_16Rule041XPowerTimesQuadraticBinomialPowerOverQuarticTrinomialExpansionWithWrittenDivisors	=6684
+integration.rubi01_02_02_04Version4_16Rule042XPowerTimesQuadraticBinomialPowerOverQuarticBinomialExpansionWithWrittenDivisors	=6684
+integration.rubi01_02_02_04Version4_16Rule043XPowerTimesQuadraticBinomialPowerOverQuarticTrinomialExpansionWithWrittenDivisors	=6684
+integration.rubi01_02_02_04Version4_16Rule044XPowerTimesQuadraticBinomialPowerOverQuarticBinomialExpansionWithWrittenDivisors	=6684
+integration.rubi01_02_02_04Version4_16Rule045XPowerTimesQuadraticBinomialPowerOverQuarticTrinomialExpansionWithWrittenDivisors	=6684
+integration.rubi01_02_02_04Version4_16Rule046XPowerTimesQuadraticBinomialPowerOverQuarticBinomialExpansionWithWrittenDivisors	=6684
+integration.rubi01_02_02_04Version4_16Rule048XPowerTimesQuadraticBinomialPowerOverQuarticBinomialExpansionWithWrittenDivisors	=6684
+integration.rubi03_03Rule010LinearPowerTimesPowerOfLinearInLogOfLinearPowerReductionWithLogarithmOrderCharts	Only g(q+1) divides the primitive. For instance at x=a=c=d=f=g=1, b=e=n=q=0 and p=−1/3 all powers in the source are defined and the displayed divisor is 1. Both constant logarithm cases are allowed when the complex argument is off its cut.
+integration.rubi03_03Rule012LinearPowerTimesPowerOfLinearInLogOfLinearPowerReductionListCopyWithLogarithmOrderCharts	=6685
+integration.rubi03_03Rule012LinearPowerTimesPowerOfLinearInLogOfLinearPowerReductionListCopyNondegenerateWithLogarithmOrderCharts	=6685
+integration.rubi03_03Rule045PowerOfLinearInLogOfLinearPowerTimesLinearInLogOfLinearPowerReductionWithLogarithmOrderCharts	=6686
+integration.rubi03_03Rule045PowerOfLinearInLogOfLinearPowerTimesLinearInLogOfLinearPowerReductionListCopyWithLogarithmOrderCharts	=6686
+integration.rubi03_03Rule055XPowerTimesPowerOfLinearInLogOfLinearPowerTimesLinearInLogOfLinearPowerReductionWithLogarithmOrderCharts	=6686
+integration.rubi03_03Rule025XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfLinearPowerReductionListCopyNondegenerateWithLogarithmOrderCharts	The weight must obey m=r−1, and the primitive divides by g r(q+1). At x=a=c=d=f=g=r=1, b=e=m=n=q=0 and p=−1/3, the order balance holds, the relevant bases are nonzero, and the log argument is 1.
+integration.rubi03_03Rule039LogOfXPowerTimesPowerOfLinearInLogOfLinearPowerOverXReductionNondegenerateWithLogarithmOrderCharts	The squared monomial logarithm supplies the factor 2m in the denominator. At x=a=c=d=f=m=1 with b=e=n=0 and p=−1/3 the source is defined and 2m=2. The written x reciprocal is local, not a parameter test.
