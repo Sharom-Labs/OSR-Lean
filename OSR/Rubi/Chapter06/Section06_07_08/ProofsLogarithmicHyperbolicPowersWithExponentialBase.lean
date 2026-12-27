@@ -1,8 +1,6 @@
 module
 
 public import OSR.Rubi.Chapter06.Section06_07_08.StatedRules001To054
-public import OSR.FractionalPower.Toolkit
-import Mathlib.Data.String.Basic
 import OSR.Toolkit.LinearCombination
 
 @[expose] public section

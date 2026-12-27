@@ -1,9 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter06.Section06_07_08.ProofsRules018To028WithPowersOfCoshOrSinhOfLinearInLogOfX
-public import OSR.FractionalPower.Toolkit
 public import OSR.HeadSemantics
-import Mathlib.Data.String.Basic
+public import OSR.Rubi.Chapter06.Section06_07_08.ProofsRules018To028WithPowersOfCoshOrSinhOfLinearInLogOfX
 import OSR.Toolkit.LinearCombination
 
 @[expose] public section

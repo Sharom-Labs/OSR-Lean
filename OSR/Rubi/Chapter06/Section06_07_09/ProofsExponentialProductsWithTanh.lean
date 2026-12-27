@@ -1,8 +1,7 @@
 module
 
+public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter06.Section06_07_09.StatedRules029To050WithProductsOfHyperbolicFunctions
-public import OSR.FractionalPower.Toolkit
-import Mathlib.Data.String.Basic
 import OSR.Toolkit.LinearCombination
 
 @[expose] public section

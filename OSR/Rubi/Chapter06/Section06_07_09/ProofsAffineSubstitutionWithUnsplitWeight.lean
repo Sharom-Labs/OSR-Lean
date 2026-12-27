@@ -1,6 +1,6 @@
 module
 
-public import OSR.FractionalPower.Toolkit
+public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter06.Section06_07_09.StatedRules051To096WithHyperbolicFunctionsOfOtherArguments
 import OSR.Toolkit.RealRule
 
