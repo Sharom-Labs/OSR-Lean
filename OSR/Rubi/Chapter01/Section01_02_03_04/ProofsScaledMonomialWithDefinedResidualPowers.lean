@@ -307,22 +307,22 @@ private def sampleEnv {𝕜 : Type} [RCLike 𝕜] (v : 𝕜) (key : String) : �
   if key = "n" ∨ key = "n2" then 0 else if key = "x" then v else 1
 
 /-- At `x = 1`, take `n = n2 = 0`, and all other parameters equal to one. -/
-private def realInstance (R : CalculusRule) : Prop :=
+private def RealScaledMonomialInstance (R : CalculusRule) : Prop :=
   let E : HeadInterpretation ℝ := sampleHead
   let I := FieldInterpretation.real.withHeadInterpretation E
   let P := PowerExtension.realWithHeads E
   (∀ c ∈ R.conditions, ConditionHoldsWithPowers I P (sampleEnv 1) c) ∧
   (∀ᶠ t in 𝓝 (1 : ℝ), DefinedWithPowers I P (sampleEnv t) R.body)
 
-private def complexInstance (R : CalculusRule) : Prop :=
+private def ComplexScaledMonomialInstance (R : CalculusRule) : Prop :=
   let E : HeadInterpretation ℂ := sampleHead
   let I := FieldInterpretation.complex.withHeadInterpretation E
   let P := PowerExtension.complexWithHeads E
   (∀ c ∈ R.conditions, ConditionHoldsWithPrincipalValues I P .complex (sampleEnv 1) c) ∧
   (∀ᶠ t in 𝓝 (1 : ℂ), HasValueOffCuts I P .complex R.varyingVariables (sampleEnv t) R.body)
 
-private theorem realTrinomialInstance : realInstance rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers := by
-  dsimp only [realInstance]
+private theorem realTrinomialInstance : RealScaledMonomialInstance rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers := by
+  dsimp only [RealScaledMonomialInstance]
   constructor
   · norm_num [rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers, rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewriting, sampleHead, sampleEnv, ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers,
       evalWithPowers, evalArgumentsWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.real,
@@ -332,8 +332,8 @@ private theorem realTrinomialInstance : realInstance rubi01_02_03_04Rule087XPowe
       evalWithPowers, evalArgumentsWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.real,
       PowerExtension.realWithHeads, Real.rpow_zero, Real.rpow_one, h]
 
-private theorem complexTrinomialInstance : complexInstance rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers := by
-  dsimp only [complexInstance]
+private theorem complexTrinomialInstance : ComplexScaledMonomialInstance rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers := by
+  dsimp only [ComplexScaledMonomialInstance]
   constructor
   · norm_num [rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers, rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewriting, sampleHead, sampleEnv, ConditionHoldsWithPrincipalValues, HasValueOffCuts, ArgumentsHaveValuesOffCuts, PrincipalDomain.complex,
       CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, Expr.variesWith, Expr.varList,
@@ -347,8 +347,8 @@ private theorem complexTrinomialInstance : complexInstance rubi01_02_03_04Rule08
       evalWithPowers, evalArgumentsWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex,
       PowerExtension.complexWithHeads, Complex.cpow_zero, Complex.cpow_one, Complex.mem_slitPlane_iff, h]
 
-private theorem realBinomialInstance : realInstance rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers := by
-  dsimp only [realInstance]
+private theorem realBinomialInstance : RealScaledMonomialInstance rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers := by
+  dsimp only [RealScaledMonomialInstance]
   constructor
   · norm_num [rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers, rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewriting, sampleHead, sampleEnv, ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers,
       evalWithPowers, evalArgumentsWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.real,
@@ -358,8 +358,8 @@ private theorem realBinomialInstance : realInstance rubi01_02_03_04Rule088XPower
       evalWithPowers, evalArgumentsWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.real,
       PowerExtension.realWithHeads, Real.rpow_zero, Real.rpow_one, h]
 
-private theorem complexBinomialInstance : complexInstance rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers := by
-  dsimp only [complexInstance]
+private theorem complexBinomialInstance : ComplexScaledMonomialInstance rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers := by
+  dsimp only [ComplexScaledMonomialInstance]
   constructor
   · norm_num [rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers, rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewriting, sampleHead, sampleEnv, ConditionHoldsWithPrincipalValues, HasValueOffCuts, ArgumentsHaveValuesOffCuts, PrincipalDomain.complex,
       CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, Expr.variesWith, Expr.varList,
@@ -373,28 +373,28 @@ private theorem complexBinomialInstance : complexInstance rubi01_02_03_04Rule088
       evalWithPowers, evalArgumentsWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex,
       PowerExtension.complexWithHeads, Complex.cpow_zero, Complex.cpow_one, Complex.mem_slitPlane_iff, h]
 
-example : realInstance rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers ∧ complexInstance rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers :=
+example : RealScaledMonomialInstance rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers ∧ ComplexScaledMonomialInstance rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers :=
   ⟨realTrinomialInstance, complexTrinomialInstance⟩
 
-example : realInstance rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers ∧ complexInstance rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers :=
+example : RealScaledMonomialInstance rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers ∧ ComplexScaledMonomialInstance rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers :=
   ⟨realBinomialInstance, complexBinomialInstance⟩
 
-example : realInstance rubi01_02_03_04Rule013XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers ∧ complexInstance rubi01_02_03_04Rule013XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers :=
+example : RealScaledMonomialInstance rubi01_02_03_04Rule013XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers ∧ ComplexScaledMonomialInstance rubi01_02_03_04Rule013XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers :=
   ⟨realTrinomialInstance, complexTrinomialInstance⟩
 
-example : realInstance rubi01_02_03_04Rule014XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers ∧ complexInstance rubi01_02_03_04Rule014XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers :=
+example : RealScaledMonomialInstance rubi01_02_03_04Rule014XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers ∧ ComplexScaledMonomialInstance rubi01_02_03_04Rule014XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers :=
   ⟨realBinomialInstance, complexBinomialInstance⟩
 
-example : realInstance rubi01_02_03_04Rule083XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers ∧ complexInstance rubi01_02_03_04Rule083XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers :=
+example : RealScaledMonomialInstance rubi01_02_03_04Rule083XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers ∧ ComplexScaledMonomialInstance rubi01_02_03_04Rule083XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers :=
   ⟨realTrinomialInstance, complexTrinomialInstance⟩
 
-example : realInstance rubi01_02_03_04Rule084XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers ∧ complexInstance rubi01_02_03_04Rule084XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers :=
+example : RealScaledMonomialInstance rubi01_02_03_04Rule084XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers ∧ ComplexScaledMonomialInstance rubi01_02_03_04Rule084XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers :=
   ⟨realBinomialInstance, complexBinomialInstance⟩
 
-example : realInstance rubi01_02_03_04Version4_16Rule079XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers ∧ complexInstance rubi01_02_03_04Version4_16Rule079XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers :=
+example : RealScaledMonomialInstance rubi01_02_03_04Version4_16Rule079XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers ∧ ComplexScaledMonomialInstance rubi01_02_03_04Version4_16Rule079XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers :=
   ⟨realTrinomialInstance, complexTrinomialInstance⟩
 
-example : realInstance rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers ∧ complexInstance rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers :=
+example : RealScaledMonomialInstance rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers ∧ ComplexScaledMonomialInstance rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers :=
   ⟨realBinomialInstance, complexBinomialInstance⟩
 
 end OSR.Rubi
