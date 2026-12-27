@@ -47,32 +47,6 @@ theorem base_ne_zero_of_neg_one_power {u : ℝ} {q : Prop} (hq : q → u ≠ 0)
     (h : q ∨ (0 < u ∨ u ≠ 0 ∧ ∃ k : ℤ, (-1 : ℝ) = k)) : u ≠ 0 :=
   h.elim hq fun h => h.elim (fun h => h.ne') fun h => h.1
 
-/-- A power with a half-integer exponent has a positive base. -/
-theorem pos_of_half_integer_power {u p : ℝ} (hp : ∃ k : ℤ, FieldInterpretation.real.toInt? (p + 2⁻¹) = some k)
-    (h : 0 < u ∨ u ≠ 0 ∧ ∃ k : ℤ, p = k) : 0 < u := by
-  rcases h with h | ⟨-, k, hk⟩
-  · exact h
-  · obtain ⟨j, hj⟩ := hp
-    have hj := (FieldInterpretation.real.toInt?_eq _ _).1 hj
-    rw [hk] at hj
-    have h1 : 2 * k + 1 = 2 * j := by
-      have h2 : (2 * k + 1 : ℝ) = 2 * j := by
-        have hj' : (k : ℝ) + 2⁻¹ = j := hj
-        linarith
-      exact_mod_cast h2
-    omega
-
-theorem real_pow_add_half {u : ℝ} (p : ℝ) (h : 0 < u) :
-    PowerExtension.real.pow u (p + 2⁻¹) = PowerExtension.real.pow u p * √u := by
-  change u ^ (p + 2⁻¹) = u ^ p * √u
-  rw [Real.rpow_add h, Real.sqrt_eq_rpow, one_div]
-
-theorem real_pow_eq_sqrt_mul_pow_sub_half {u : ℝ} (p : ℝ) (h : 0 < u) :
-    PowerExtension.real.pow u p = √u * PowerExtension.real.pow u (p + -2⁻¹) := by
-  have e := real_pow_add_half (p + -2⁻¹) h
-  rw [neg_add_cancel_right] at e
-  rw [e, mul_comm]
-
 theorem real_pow_eq (u p : ℝ) : PowerExtension.real.pow u p = u ^ p := rfl
 
 end
