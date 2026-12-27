@@ -2,10 +2,11 @@ module
 
 public import OSR.Rubi.Chapter08.Section08_02.StatedRules001To018OfPowersOfFresnelSAndFresnelC
 public import OSR.Toolkit.ErrorIntegrals
-public import OSR.Toolkit.AffinePowerScaling
+public import OSR.Toolkit.ReductionScale
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
+import OSR.Toolkit.AffinePowerScaling
 import OSR.Toolkit.ElementaryDerivatives
 import OSR.Toolkit.LawsWithHeads
 

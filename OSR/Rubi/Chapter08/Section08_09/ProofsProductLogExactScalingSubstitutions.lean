@@ -2,10 +2,11 @@ module
 
 public import OSR.Rubi.Chapter08.Section08_09.Lemmas
 public import OSR.Rubi.Chapter08.Section08_09.StatedRules001To043
-public import OSR.Toolkit.AffinePowerScaling
+public import OSR.Toolkit.ReductionScale
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
+import OSR.Toolkit.AffinePowerScaling
 import OSR.Toolkit.ElementaryDerivatives
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.PowerSubstitution

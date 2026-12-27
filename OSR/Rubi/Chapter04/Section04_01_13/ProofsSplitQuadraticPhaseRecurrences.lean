@@ -1,11 +1,9 @@
 module
 
-public import OSR.FractionalPower.Functions
 public import OSR.Rubi.Chapter04.Section04_01_13.ProofsRule019LinearPowerTimesSinOfQuadraticReduction
 public import OSR.Rubi.Chapter04.Section04_01_13.ProofsRule020LinearPowerTimesCosOfQuadraticReduction
 public import OSR.Rubi.Chapter04.Section04_01_13.ProofsRule021LinearPowerTimesSinOfQuadraticReduction
 public import OSR.Rubi.Chapter04.Section04_01_13.ProofsRules022To025OfLinearPower
-import OSR.Toolkit.ElementaryDerivatives
 
 @[expose] public section
 noncomputable section

@@ -2,7 +2,8 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_05_10.ProofsRule006LinearTimesCscPowerReduction
 public import OSR.Rubi.Chapter04.Section04_05_10.ProofsRule007LinearPowerTimesCscPowerReduction
-import OSR.Toolkit.ElementaryDerivatives
+import OSR.Toolkit.Secant
+import OSR.Toolkit.Trigonometric
 
 @[expose] public section
 noncomputable section

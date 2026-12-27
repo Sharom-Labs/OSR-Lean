@@ -1,7 +1,6 @@
 module
 
 public import OSR.Rubi.Chapter02.Section02_03.ProofsRules037To041
-import OSR.FractionalPower.Toolkit
 
 @[expose] public section
 noncomputable section

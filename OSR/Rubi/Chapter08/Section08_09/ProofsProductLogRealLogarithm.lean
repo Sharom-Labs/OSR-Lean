@@ -1,19 +1,13 @@
 module
 
-public import OSR.Rubi.Chapter08.Section08_06.Lemmas
-public import OSR.Rubi.Chapter08.Section08_09.LemmasProductLogPositivityAndOpenMap
+public import OSR.Rubi.Chapter08.Section08_09.Lemmas
 public import OSR.Rubi.Chapter08.Section08_09.StatedRules001To043
-public import OSR.Rubi.Chapter08.Section08_09.StatedRules014To042
-public import OSR.Toolkit.ErrorIntegrals
-public import OSR.Toolkit.IntegralFunctions
-public import OSR.Toolkit.PowerSubstitution
 import OSR.FractionalPower.WithExt
-import OSR.Rubi.Chapter08.Section08_03.Lemmas
-import OSR.Rubi.Chapter08.Section08_09.ProofsRules001To027ByReduction
+import OSR.Rubi.Chapter08.Section08_09.LemmasProductLogPositivityAndOpenMap
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.ElementaryDerivatives
 import OSR.Toolkit.LawsWithHeads
-import OSR.Toolkit.SubstitutionRule
+import OSR.Toolkit.PowerSubstitution
 
 @[expose] public section
 noncomputable section
