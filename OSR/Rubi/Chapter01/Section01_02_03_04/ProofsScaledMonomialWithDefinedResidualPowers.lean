@@ -22,14 +22,14 @@ private def ordersWithValues : List Condition :=
 section
 variable {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
-private theorem scaledPowerDefined (L : InterpretationLaws I P) {env : String → 𝕜} {t : 𝕜} {F : Expr}
+private theorem scaled_power_defined (L : InterpretationLaws I P) {env : String → 𝕜} {t : 𝕜} {F : Expr}
     (occurs : Expr.occurs (.pow (.app2 .mul (.var "f") (.var "x")) (.var "m")) F = true)
     (h : TermIsDefined I P (Function.update env "x" t) F) : P.powDefined (env "f" * t) (env "m") := by
   have hd := L.termIsDefined_of_occurs (.pow (.app2 .mul (.var "f") (.var "x")) (.var "m")) h
     (by simpa [Expr.isArgList] using occurs)
   simpa [TermIsDefined, DefinedWithPowers, evalWithPowers, exprValue, Expr.closed] using hd
 
-private theorem residualMonomialDefined (L : InterpretationLaws I P) (A : NonintegerPowerImpliesAllPowers P)
+private theorem residual_monomial_defined (L : InterpretationLaws I P) (A : NonintegerPowerImpliesAllPowers P)
     (unscale : ∀ {f t m}, I.lt 0 f → P.powDefined (f * t) m → P.powDefined t m)
     {F : Expr} (hn : Expr.occurs (.pow (.var "x") (.var "n")) F = true)
     (hf : Expr.occurs (.pow (.app2 .mul (.var "f") (.var "x")) (.var "m")) F = true) :
@@ -43,16 +43,16 @@ private theorem residualMonomialDefined (L : InterpretationLaws I P) (A : Nonint
   · have hm' : env "m" = (m : 𝕜) := by simpa [exprValue] using hm
     rw [hm']
     exact L.pow.int_defined _ _ (L.pow.ne_zero _ _ h)
-  · exact unscale (by simpa [exprValue] using hpos) (scaledPowerDefined L hf hF)
-private theorem scaleNonzeroFromInput (L : InterpretationLaws I P) {env : String → 𝕜} {t : 𝕜} {F : Expr}
+  · exact unscale (by simpa [exprValue] using hpos) (scaled_power_defined L hf hF)
+private theorem scale_nonzero_from_input (L : InterpretationLaws I P) {env : String → 𝕜} {t : 𝕜} {F : Expr}
     (occurs : Expr.occurs (.pow (.app2 .mul (.var "f") (.var "x")) (.var "m")) F = true)
     (h : DefinedWithPowers I P (Function.update env "x" t) F) :
     ConditionHoldsWithPowers I P env scaleNonzero := by
-  have hp := scaledPowerDefined L occurs ((L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 h)
+  have hp := scaled_power_defined L occurs ((L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 h)
   have hf := left_ne_zero_of_mul (L.pow.ne_zero _ _ hp)
   simpa [scaleNonzero, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers] using hf
 
-private theorem reductionWithoutExplicitScale (L : InterpretationLaws I P) {F G : Expr} {hs : List (String × Expr)}
+private theorem reduction_without_explicit_scale (L : InterpretationLaws I P) {F G : Expr} {hs : List (String × Expr)}
     (occurs : Expr.occurs (.pow (.app2 .mul (.var "f") (.var "x")) (.var "m")) F = true)
     (h : ReductionHoldsForAllExponents I P "x" (scaleNonzero :: ordersWithValues) F G hs) :
     ReductionHoldsForAllExponents I P "x" ordersWithValues F G hs := by
@@ -60,19 +60,19 @@ private theorem reductionWithoutExplicitScale (L : InterpretationLaws I P) {F G 
   apply h env _ t hd
   intro c hmem
   rcases List.mem_cons.1 hmem with rfl | hmem
-  · exact scaleNonzeroFromInput L occurs hd.self_of_nhds
+  · exact scale_nonzero_from_input L occurs hd.self_of_nhds
   · exact hc c hmem
 
 end
 
-private theorem unscaleReal (E : HeadInterpretation ℝ) {f t m : ℝ}
+private theorem unscale_real (E : HeadInterpretation ℝ) {f t m : ℝ}
     (hf : (FieldInterpretation.real.withHeadInterpretation E).lt 0 f)
     (h : (PowerExtension.realWithHeads E).powDefined (f * t) m) : (PowerExtension.realWithHeads E).powDefined t m := by
   change 0 < f at hf
   change 0 < f * t ∨ (f * t ≠ 0 ∧ ∃ j : ℤ, m = j) at h
   exact h.imp (pos_of_mul_pos_right · hf.le) fun ⟨ht, hm⟩ => ⟨right_ne_zero_of_mul ht, hm⟩
 
-private theorem unscaleComplex (E : HeadInterpretation ℂ) {f t m : ℂ}
+private theorem unscale_complex (E : HeadInterpretation ℂ) {f t m : ℂ}
     (hf : (FieldInterpretation.complex.withHeadInterpretation E).lt 0 f)
     (h : (PowerExtension.complexWithHeads E).powDefined (f * t) m) : (PowerExtension.complexWithHeads E).powDefined t m := by
   obtain ⟨-, hfim, hfre⟩ := hf
@@ -96,19 +96,19 @@ noncomputable def rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPo
 private theorem rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
     (L : InterpretationLaws I P) (A : NonintegerPowerImpliesAllPowers P) (unscale : ∀ {f t m}, I.lt 0 f → P.powDefined (f * t) m → P.powDefined t m) :
     ReductionHoldsForAllExponents I P "x" rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.conditions rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.body rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.result rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.integrals :=
-  reductionWithoutExplicitScale L (by decide) <|
+  reduction_without_explicit_scale L (by decide) <|
     L.reductionHolds_scaled_monomial_with_integer_part "f" "m" "k" [("n2", .app2 .mul (.int 2) (.var "n"))] (by decide) (by decide)
-      (residualMonomialDefined L A unscale (by decide) (by decide))
+      (residual_monomial_defined L A unscale (by decide) (by decide))
 
 theorem rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers_holds_real :
     rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.heads .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.heads, rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewriting.heads], fun E _ =>
-    rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers_holds_of_laws (InterpretationLaws.realWithHeads E) (NonintegerPowerImpliesAllPowers.realWithHeads E) (unscaleReal E)⟩
+    rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers_holds_of_laws (InterpretationLaws.realWithHeads E) (NonintegerPowerImpliesAllPowers.realWithHeads E) (unscale_real E)⟩
 
 theorem rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers_holds_complex :
     rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.heads .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.heads, rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewriting.heads], fun E _ =>
-    rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers_holds_of_laws (InterpretationLaws.complexWithHeads E) (NonintegerPowerImpliesAllPowers.complexWithHeads E) (unscaleComplex E)⟩
+    rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers_holds_of_laws (InterpretationLaws.complexWithHeads E) (NonintegerPowerImpliesAllPowers.complexWithHeads E) (unscale_complex E)⟩
 
 def rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers : CalculusRule :=
   { rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewriting with
@@ -123,19 +123,19 @@ noncomputable def rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWit
 private theorem rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
     (L : InterpretationLaws I P) (A : NonintegerPowerImpliesAllPowers P) (unscale : ∀ {f t m}, I.lt 0 f → P.powDefined (f * t) m → P.powDefined t m) :
     ReductionHoldsForAllExponents I P "x" rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.conditions rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.body rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.result rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.integrals :=
-  reductionWithoutExplicitScale L (by decide) <|
+  reduction_without_explicit_scale L (by decide) <|
     L.reductionHolds_scaled_monomial_with_integer_part "f" "m" "k" [("n2", .app2 .mul (.int 2) (.var "n"))] (by decide) (by decide)
-      (residualMonomialDefined L A unscale (by decide) (by decide))
+      (residual_monomial_defined L A unscale (by decide) (by decide))
 
 theorem rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers_holds_real :
     rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.heads .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.heads, rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewriting.heads], fun E _ =>
-    rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers_holds_of_laws (InterpretationLaws.realWithHeads E) (NonintegerPowerImpliesAllPowers.realWithHeads E) (unscaleReal E)⟩
+    rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers_holds_of_laws (InterpretationLaws.realWithHeads E) (NonintegerPowerImpliesAllPowers.realWithHeads E) (unscale_real E)⟩
 
 theorem rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers_holds_complex :
     rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.heads .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.heads, rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewriting.heads], fun E _ =>
-    rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers_holds_of_laws (InterpretationLaws.complexWithHeads E) (NonintegerPowerImpliesAllPowers.complexWithHeads E) (unscaleComplex E)⟩
+    rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers_holds_of_laws (InterpretationLaws.complexWithHeads E) (NonintegerPowerImpliesAllPowers.complexWithHeads E) (unscale_complex E)⟩
 
 def rubi01_02_03_04Rule013XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers : CalculusRule :=
   { rubi01_02_03_04Rule013XPowerTimesBinomialPowerTimesTrinomialPowerRewriting with
@@ -150,19 +150,19 @@ noncomputable def rubi01_02_03_04Rule013XPowerTimesBinomialPowerTimesTrinomialPo
 private theorem rubi01_02_03_04Rule013XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
     (L : InterpretationLaws I P) (A : NonintegerPowerImpliesAllPowers P) (unscale : ∀ {f t m}, I.lt 0 f → P.powDefined (f * t) m → P.powDefined t m) :
     ReductionHoldsForAllExponents I P "x" rubi01_02_03_04Rule013XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.conditions rubi01_02_03_04Rule013XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.body rubi01_02_03_04Rule013XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.result rubi01_02_03_04Rule013XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.integrals :=
-  reductionWithoutExplicitScale L (by decide) <|
+  reduction_without_explicit_scale L (by decide) <|
     L.reductionHolds_scaled_monomial_with_integer_part "f" "m" "k" [("n2", .app2 .mul (.int 2) (.var "n"))] (by decide) (by decide)
-      (residualMonomialDefined L A unscale (by decide) (by decide))
+      (residual_monomial_defined L A unscale (by decide) (by decide))
 
 theorem rubi01_02_03_04Rule013XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers_holds_real :
     rubi01_02_03_04Rule013XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule013XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.heads .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_04Rule013XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.heads, rubi01_02_03_04Rule013XPowerTimesBinomialPowerTimesTrinomialPowerRewriting.heads], fun E _ =>
-    rubi01_02_03_04Rule013XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers_holds_of_laws (InterpretationLaws.realWithHeads E) (NonintegerPowerImpliesAllPowers.realWithHeads E) (unscaleReal E)⟩
+    rubi01_02_03_04Rule013XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers_holds_of_laws (InterpretationLaws.realWithHeads E) (NonintegerPowerImpliesAllPowers.realWithHeads E) (unscale_real E)⟩
 
 theorem rubi01_02_03_04Rule013XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers_holds_complex :
     rubi01_02_03_04Rule013XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule013XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.heads .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_04Rule013XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.heads, rubi01_02_03_04Rule013XPowerTimesBinomialPowerTimesTrinomialPowerRewriting.heads], fun E _ =>
-    rubi01_02_03_04Rule013XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers_holds_of_laws (InterpretationLaws.complexWithHeads E) (NonintegerPowerImpliesAllPowers.complexWithHeads E) (unscaleComplex E)⟩
+    rubi01_02_03_04Rule013XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers_holds_of_laws (InterpretationLaws.complexWithHeads E) (NonintegerPowerImpliesAllPowers.complexWithHeads E) (unscale_complex E)⟩
 
 def rubi01_02_03_04Rule014XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers : CalculusRule :=
   { rubi01_02_03_04Rule014XPowerTimesTwoBinomialPowersRewriting with
@@ -177,19 +177,19 @@ noncomputable def rubi01_02_03_04Rule014XPowerTimesTwoBinomialPowersRewritingWit
 private theorem rubi01_02_03_04Rule014XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
     (L : InterpretationLaws I P) (A : NonintegerPowerImpliesAllPowers P) (unscale : ∀ {f t m}, I.lt 0 f → P.powDefined (f * t) m → P.powDefined t m) :
     ReductionHoldsForAllExponents I P "x" rubi01_02_03_04Rule014XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.conditions rubi01_02_03_04Rule014XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.body rubi01_02_03_04Rule014XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.result rubi01_02_03_04Rule014XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.integrals :=
-  reductionWithoutExplicitScale L (by decide) <|
+  reduction_without_explicit_scale L (by decide) <|
     L.reductionHolds_scaled_monomial_with_integer_part "f" "m" "k" [("n2", .app2 .mul (.int 2) (.var "n"))] (by decide) (by decide)
-      (residualMonomialDefined L A unscale (by decide) (by decide))
+      (residual_monomial_defined L A unscale (by decide) (by decide))
 
 theorem rubi01_02_03_04Rule014XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers_holds_real :
     rubi01_02_03_04Rule014XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule014XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.heads .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_04Rule014XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.heads, rubi01_02_03_04Rule014XPowerTimesTwoBinomialPowersRewriting.heads], fun E _ =>
-    rubi01_02_03_04Rule014XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers_holds_of_laws (InterpretationLaws.realWithHeads E) (NonintegerPowerImpliesAllPowers.realWithHeads E) (unscaleReal E)⟩
+    rubi01_02_03_04Rule014XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers_holds_of_laws (InterpretationLaws.realWithHeads E) (NonintegerPowerImpliesAllPowers.realWithHeads E) (unscale_real E)⟩
 
 theorem rubi01_02_03_04Rule014XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers_holds_complex :
     rubi01_02_03_04Rule014XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule014XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.heads .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_04Rule014XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.heads, rubi01_02_03_04Rule014XPowerTimesTwoBinomialPowersRewriting.heads], fun E _ =>
-    rubi01_02_03_04Rule014XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers_holds_of_laws (InterpretationLaws.complexWithHeads E) (NonintegerPowerImpliesAllPowers.complexWithHeads E) (unscaleComplex E)⟩
+    rubi01_02_03_04Rule014XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers_holds_of_laws (InterpretationLaws.complexWithHeads E) (NonintegerPowerImpliesAllPowers.complexWithHeads E) (unscale_complex E)⟩
 
 def rubi01_02_03_04Rule083XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers : CalculusRule :=
   { rubi01_02_03_04Rule083XPowerTimesBinomialPowerTimesTrinomialPowerRewriting with
@@ -204,19 +204,19 @@ noncomputable def rubi01_02_03_04Rule083XPowerTimesBinomialPowerTimesTrinomialPo
 private theorem rubi01_02_03_04Rule083XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
     (L : InterpretationLaws I P) (A : NonintegerPowerImpliesAllPowers P) (unscale : ∀ {f t m}, I.lt 0 f → P.powDefined (f * t) m → P.powDefined t m) :
     ReductionHoldsForAllExponents I P "x" rubi01_02_03_04Rule083XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.conditions rubi01_02_03_04Rule083XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.body rubi01_02_03_04Rule083XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.result rubi01_02_03_04Rule083XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.integrals :=
-  reductionWithoutExplicitScale L (by decide) <|
+  reduction_without_explicit_scale L (by decide) <|
     L.reductionHolds_scaled_monomial_with_integer_part "f" "m" "k" [("n2", .app2 .mul (.int 2) (.var "n"))] (by decide) (by decide)
-      (residualMonomialDefined L A unscale (by decide) (by decide))
+      (residual_monomial_defined L A unscale (by decide) (by decide))
 
 theorem rubi01_02_03_04Rule083XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers_holds_real :
     rubi01_02_03_04Rule083XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule083XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.heads .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_04Rule083XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.heads, rubi01_02_03_04Rule083XPowerTimesBinomialPowerTimesTrinomialPowerRewriting.heads], fun E _ =>
-    rubi01_02_03_04Rule083XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers_holds_of_laws (InterpretationLaws.realWithHeads E) (NonintegerPowerImpliesAllPowers.realWithHeads E) (unscaleReal E)⟩
+    rubi01_02_03_04Rule083XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers_holds_of_laws (InterpretationLaws.realWithHeads E) (NonintegerPowerImpliesAllPowers.realWithHeads E) (unscale_real E)⟩
 
 theorem rubi01_02_03_04Rule083XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers_holds_complex :
     rubi01_02_03_04Rule083XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule083XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.heads .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_04Rule083XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.heads, rubi01_02_03_04Rule083XPowerTimesBinomialPowerTimesTrinomialPowerRewriting.heads], fun E _ =>
-    rubi01_02_03_04Rule083XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers_holds_of_laws (InterpretationLaws.complexWithHeads E) (NonintegerPowerImpliesAllPowers.complexWithHeads E) (unscaleComplex E)⟩
+    rubi01_02_03_04Rule083XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers_holds_of_laws (InterpretationLaws.complexWithHeads E) (NonintegerPowerImpliesAllPowers.complexWithHeads E) (unscale_complex E)⟩
 
 def rubi01_02_03_04Rule084XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers : CalculusRule :=
   { rubi01_02_03_04Rule084XPowerTimesTwoBinomialPowersRewriting with
@@ -231,19 +231,19 @@ noncomputable def rubi01_02_03_04Rule084XPowerTimesTwoBinomialPowersRewritingWit
 private theorem rubi01_02_03_04Rule084XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
     (L : InterpretationLaws I P) (A : NonintegerPowerImpliesAllPowers P) (unscale : ∀ {f t m}, I.lt 0 f → P.powDefined (f * t) m → P.powDefined t m) :
     ReductionHoldsForAllExponents I P "x" rubi01_02_03_04Rule084XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.conditions rubi01_02_03_04Rule084XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.body rubi01_02_03_04Rule084XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.result rubi01_02_03_04Rule084XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.integrals :=
-  reductionWithoutExplicitScale L (by decide) <|
+  reduction_without_explicit_scale L (by decide) <|
     L.reductionHolds_scaled_monomial_with_integer_part "f" "m" "k" [("n2", .app2 .mul (.int 2) (.var "n"))] (by decide) (by decide)
-      (residualMonomialDefined L A unscale (by decide) (by decide))
+      (residual_monomial_defined L A unscale (by decide) (by decide))
 
 theorem rubi01_02_03_04Rule084XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers_holds_real :
     rubi01_02_03_04Rule084XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule084XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.heads .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_04Rule084XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.heads, rubi01_02_03_04Rule084XPowerTimesTwoBinomialPowersRewriting.heads], fun E _ =>
-    rubi01_02_03_04Rule084XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers_holds_of_laws (InterpretationLaws.realWithHeads E) (NonintegerPowerImpliesAllPowers.realWithHeads E) (unscaleReal E)⟩
+    rubi01_02_03_04Rule084XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers_holds_of_laws (InterpretationLaws.realWithHeads E) (NonintegerPowerImpliesAllPowers.realWithHeads E) (unscale_real E)⟩
 
 theorem rubi01_02_03_04Rule084XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers_holds_complex :
     rubi01_02_03_04Rule084XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule084XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.heads .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_04Rule084XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.heads, rubi01_02_03_04Rule084XPowerTimesTwoBinomialPowersRewriting.heads], fun E _ =>
-    rubi01_02_03_04Rule084XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers_holds_of_laws (InterpretationLaws.complexWithHeads E) (NonintegerPowerImpliesAllPowers.complexWithHeads E) (unscaleComplex E)⟩
+    rubi01_02_03_04Rule084XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers_holds_of_laws (InterpretationLaws.complexWithHeads E) (NonintegerPowerImpliesAllPowers.complexWithHeads E) (unscale_complex E)⟩
 
 def rubi01_02_03_04Version4_16Rule079XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers : CalculusRule :=
   { rubi01_02_03_04Version4_16Rule079XPowerTimesBinomialPowerTimesTrinomialPowerRewriting with
@@ -258,19 +258,19 @@ noncomputable def rubi01_02_03_04Version4_16Rule079XPowerTimesBinomialPowerTimes
 private theorem rubi01_02_03_04Version4_16Rule079XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
     (L : InterpretationLaws I P) (A : NonintegerPowerImpliesAllPowers P) (unscale : ∀ {f t m}, I.lt 0 f → P.powDefined (f * t) m → P.powDefined t m) :
     ReductionHoldsForAllExponents I P "x" rubi01_02_03_04Version4_16Rule079XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.conditions rubi01_02_03_04Version4_16Rule079XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.body rubi01_02_03_04Version4_16Rule079XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.result rubi01_02_03_04Version4_16Rule079XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.integrals :=
-  reductionWithoutExplicitScale L (by decide) <|
+  reduction_without_explicit_scale L (by decide) <|
     L.reductionHolds_scaled_monomial_with_integer_part "f" "m" "k" [("n2", .app2 .mul (.int 2) (.var "n"))] (by decide) (by decide)
-      (residualMonomialDefined L A unscale (by decide) (by decide))
+      (residual_monomial_defined L A unscale (by decide) (by decide))
 
 theorem rubi01_02_03_04Version4_16Rule079XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers_holds_real :
     rubi01_02_03_04Version4_16Rule079XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.HoldsForAllExponentsWithHeads rubi01_02_03_04Version4_16Rule079XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.heads .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_04Version4_16Rule079XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.heads, rubi01_02_03_04Version4_16Rule079XPowerTimesBinomialPowerTimesTrinomialPowerRewriting.heads], fun E _ =>
-    rubi01_02_03_04Version4_16Rule079XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers_holds_of_laws (InterpretationLaws.realWithHeads E) (NonintegerPowerImpliesAllPowers.realWithHeads E) (unscaleReal E)⟩
+    rubi01_02_03_04Version4_16Rule079XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers_holds_of_laws (InterpretationLaws.realWithHeads E) (NonintegerPowerImpliesAllPowers.realWithHeads E) (unscale_real E)⟩
 
 theorem rubi01_02_03_04Version4_16Rule079XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers_holds_complex :
     rubi01_02_03_04Version4_16Rule079XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.HoldsForAllExponentsWithHeads rubi01_02_03_04Version4_16Rule079XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.heads .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_04Version4_16Rule079XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers.heads, rubi01_02_03_04Version4_16Rule079XPowerTimesBinomialPowerTimesTrinomialPowerRewriting.heads], fun E _ =>
-    rubi01_02_03_04Version4_16Rule079XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers_holds_of_laws (InterpretationLaws.complexWithHeads E) (NonintegerPowerImpliesAllPowers.complexWithHeads E) (unscaleComplex E)⟩
+    rubi01_02_03_04Version4_16Rule079XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers_holds_of_laws (InterpretationLaws.complexWithHeads E) (NonintegerPowerImpliesAllPowers.complexWithHeads E) (unscale_complex E)⟩
 
 def rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers : CalculusRule :=
   { rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewriting with
@@ -285,19 +285,19 @@ noncomputable def rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersR
 private theorem rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
     (L : InterpretationLaws I P) (A : NonintegerPowerImpliesAllPowers P) (unscale : ∀ {f t m}, I.lt 0 f → P.powDefined (f * t) m → P.powDefined t m) :
     ReductionHoldsForAllExponents I P "x" rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.conditions rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.body rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.result rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.integrals :=
-  reductionWithoutExplicitScale L (by decide) <|
+  reduction_without_explicit_scale L (by decide) <|
     L.reductionHolds_scaled_monomial_with_integer_part "f" "m" "k" [("n2", .app2 .mul (.int 2) (.var "n"))] (by decide) (by decide)
-      (residualMonomialDefined L A unscale (by decide) (by decide))
+      (residual_monomial_defined L A unscale (by decide) (by decide))
 
 theorem rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers_holds_real :
     rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.HoldsForAllExponentsWithHeads rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.heads .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.heads, rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewriting.heads], fun E _ =>
-    rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers_holds_of_laws (InterpretationLaws.realWithHeads E) (NonintegerPowerImpliesAllPowers.realWithHeads E) (unscaleReal E)⟩
+    rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers_holds_of_laws (InterpretationLaws.realWithHeads E) (NonintegerPowerImpliesAllPowers.realWithHeads E) (unscale_real E)⟩
 
 theorem rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers_holds_complex :
     rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.HoldsForAllExponentsWithHeads rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.heads .complex := .of_off_all_cuts (by decide) <|
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers.heads, rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewriting.heads], fun E _ =>
-    rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers_holds_of_laws (InterpretationLaws.complexWithHeads E) (NonintegerPowerImpliesAllPowers.complexWithHeads E) (unscaleComplex E)⟩
+    rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers_holds_of_laws (InterpretationLaws.complexWithHeads E) (NonintegerPowerImpliesAllPowers.complexWithHeads E) (unscale_complex E)⟩
 
 /-- One admissible interpretation of the integer-part head. -/
 private def sampleHead {𝕜 : Type} [RCLike 𝕜] : HeadInterpretation 𝕜 :=
@@ -321,7 +321,7 @@ private def ComplexScaledMonomialInstance (R : CalculusRule) : Prop :=
   (∀ c ∈ R.conditions, ConditionHoldsWithPrincipalValues I P .complex (sampleEnv 1) c) ∧
   (∀ᶠ t in 𝓝 (1 : ℂ), HasValueOffCuts I P .complex R.varyingVariables (sampleEnv t) R.body)
 
-private theorem realTrinomialInstance : RealScaledMonomialInstance rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers := by
+private theorem real_trinomial_instance : RealScaledMonomialInstance rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers := by
   dsimp only [RealScaledMonomialInstance]
   constructor
   · norm_num [rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers, rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewriting, sampleHead, sampleEnv, ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers,
@@ -332,7 +332,7 @@ private theorem realTrinomialInstance : RealScaledMonomialInstance rubi01_02_03_
       evalWithPowers, evalArgumentsWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.real,
       PowerExtension.realWithHeads, Real.rpow_zero, Real.rpow_one, h]
 
-private theorem complexTrinomialInstance : ComplexScaledMonomialInstance rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers := by
+private theorem complex_trinomial_instance : ComplexScaledMonomialInstance rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers := by
   dsimp only [ComplexScaledMonomialInstance]
   constructor
   · norm_num [rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers, rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewriting, sampleHead, sampleEnv, ConditionHoldsWithPrincipalValues, HasValueOffCuts, ArgumentsHaveValuesOffCuts, PrincipalDomain.complex,
@@ -347,7 +347,7 @@ private theorem complexTrinomialInstance : ComplexScaledMonomialInstance rubi01_
       evalWithPowers, evalArgumentsWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex,
       PowerExtension.complexWithHeads, Complex.cpow_zero, Complex.cpow_one, Complex.mem_slitPlane_iff, h]
 
-private theorem realBinomialInstance : RealScaledMonomialInstance rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers := by
+private theorem real_binomial_instance : RealScaledMonomialInstance rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers := by
   dsimp only [RealScaledMonomialInstance]
   constructor
   · norm_num [rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers, rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewriting, sampleHead, sampleEnv, ConditionHoldsWithPowers, DefinedWithPowers, DefinedArgumentsWithPowers,
@@ -358,7 +358,7 @@ private theorem realBinomialInstance : RealScaledMonomialInstance rubi01_02_03_0
       evalWithPowers, evalArgumentsWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.real,
       PowerExtension.realWithHeads, Real.rpow_zero, Real.rpow_one, h]
 
-private theorem complexBinomialInstance : ComplexScaledMonomialInstance rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers := by
+private theorem complex_binomial_instance : ComplexScaledMonomialInstance rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers := by
   dsimp only [ComplexScaledMonomialInstance]
   constructor
   · norm_num [rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers, rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewriting, sampleHead, sampleEnv, ConditionHoldsWithPrincipalValues, HasValueOffCuts, ArgumentsHaveValuesOffCuts, PrincipalDomain.complex,
@@ -374,27 +374,27 @@ private theorem complexBinomialInstance : ComplexScaledMonomialInstance rubi01_0
       PowerExtension.complexWithHeads, Complex.cpow_zero, Complex.cpow_one, Complex.mem_slitPlane_iff, h]
 
 example : RealScaledMonomialInstance rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers ∧ ComplexScaledMonomialInstance rubi01_02_03_04Rule087XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers :=
-  ⟨realTrinomialInstance, complexTrinomialInstance⟩
+  ⟨real_trinomial_instance, complex_trinomial_instance⟩
 
 example : RealScaledMonomialInstance rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers ∧ ComplexScaledMonomialInstance rubi01_02_03_04Rule088XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers :=
-  ⟨realBinomialInstance, complexBinomialInstance⟩
+  ⟨real_binomial_instance, complex_binomial_instance⟩
 
 example : RealScaledMonomialInstance rubi01_02_03_04Rule013XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers ∧ ComplexScaledMonomialInstance rubi01_02_03_04Rule013XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers :=
-  ⟨realTrinomialInstance, complexTrinomialInstance⟩
+  ⟨real_trinomial_instance, complex_trinomial_instance⟩
 
 example : RealScaledMonomialInstance rubi01_02_03_04Rule014XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers ∧ ComplexScaledMonomialInstance rubi01_02_03_04Rule014XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers :=
-  ⟨realBinomialInstance, complexBinomialInstance⟩
+  ⟨real_binomial_instance, complex_binomial_instance⟩
 
 example : RealScaledMonomialInstance rubi01_02_03_04Rule083XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers ∧ ComplexScaledMonomialInstance rubi01_02_03_04Rule083XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers :=
-  ⟨realTrinomialInstance, complexTrinomialInstance⟩
+  ⟨real_trinomial_instance, complex_trinomial_instance⟩
 
 example : RealScaledMonomialInstance rubi01_02_03_04Rule084XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers ∧ ComplexScaledMonomialInstance rubi01_02_03_04Rule084XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers :=
-  ⟨realBinomialInstance, complexBinomialInstance⟩
+  ⟨real_binomial_instance, complex_binomial_instance⟩
 
 example : RealScaledMonomialInstance rubi01_02_03_04Version4_16Rule079XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers ∧ ComplexScaledMonomialInstance rubi01_02_03_04Version4_16Rule079XPowerTimesBinomialPowerTimesTrinomialPowerRewritingWithDefinedResidualPowers :=
-  ⟨realTrinomialInstance, complexTrinomialInstance⟩
+  ⟨real_trinomial_instance, complex_trinomial_instance⟩
 
 example : RealScaledMonomialInstance rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers ∧ ComplexScaledMonomialInstance rubi01_02_03_04Version4_16Rule080XPowerTimesTwoBinomialPowersRewritingWithDefinedResidualPowers :=
-  ⟨realBinomialInstance, complexBinomialInstance⟩
+  ⟨real_binomial_instance, complex_binomial_instance⟩
 
 end OSR.Rubi
