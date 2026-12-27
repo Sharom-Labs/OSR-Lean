@@ -869,6 +869,22 @@ def rules_and_theorems(layout: str, moved: set[str]) -> dict[str, tuple]:
             for l in layout.splitlines() if len(c := l.split("\t")) > 5 and not l.startswith("#")}
 
 
+def misplaced(before: str, rows: str, first: dict[str, str], declared: dict[str, set[str]]) -> list[str]:
+    """The statements that have moved and whose row names the wrong one of the new modules.  The row of a variant
+    that is stated with its proofs names the module with the rule's other statements: it did so before, and has to
+    name the part now that states the rule itself.  `first`: which module had a declaration; `declared`: what the
+    new modules declare."""
+    table = lambda text: [c for l in text.splitlines() if len(c := l.split("\t")) > 5 and not l.startswith("#")]  # noqa: E731
+    apart = {c[4] for c in table(before) if c[4] in first and first[c[4]] != c[2]}
+    out = []
+    for c in table(rows):
+        if c[2] in declared and c[4] in first and c[4] not in declared[c[2]]:
+            rule = max((n for n in first if c[4].startswith(n) and n != c[4]), key=len, default=None) if c[4] in apart else None
+            if rule not in declared[c[2]]:
+                out.append(c[4])
+    return out
+
+
 def compare(base: str, compiled: Path | None) -> bool:
     """Whether the files that are new since BASE say exactly what the removed ones said."""
     git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True, check=True).stdout  # noqa: E731
@@ -883,6 +899,7 @@ def compare(base: str, compiled: Path | None) -> bool:
         branches += n
     good, theorems, variants, declared = True, 0, 0, {}
     published: set[str] = set()   # private before, and used in several parts now
+    first: dict[str, str] = {}   # declaration -> the module that had it
     moved: set[str] = set()
     # a section goes with its `Lemmas`, and a chapter with its `NoInstance`; the shared files can go anywhere outside OSR/Rubi
     place = lambda f: f.rpartition("/")[0].removesuffix("/Lemmas").removesuffix("/NoInstance") if f.startswith("OSR/Rubi/") else f.partition("/")[0]  # noqa: E731
@@ -895,6 +912,8 @@ def compare(base: str, compiled: Path | None) -> bool:
                  for f in new_files}
         everything = {x.name for o in old_files for x in o.items if x.kind == "declaration"}
         moved |= everything
+        first |= {x.name: f[:-5].replace("/", ".") for f, o in zip([f for f in removed if place(f) == folder], old_files)
+                  for x in o.items if x.kind == "declaration"}
         reached = {f: set().union(have[f], *(have[g] for g in reach(needs, f))) for f in new_files}
         old: dict[str, tuple[File, tuple]] = {}
         home = {n: f for f, names in have.items() for n in names}
@@ -925,9 +944,7 @@ def compare(base: str, compiled: Path | None) -> bool:
     if a != b:
         good = False
         print(f"  the rules of the layout differ: {sorted(k for k in a.keys() | b.keys() if a.get(k) != b.get(k))[:5]}")
-    # the row of a variant that is stated with its proofs names the file with the rule's other statements
-    if wrong := [c[4] for l in rows.splitlines() if len(c := l.split("\t")) > 5 and c[2] in homes
-                 and c[4] in moved and c[4] not in declared[homes[c[2]]]]:
+    if wrong := misplaced(git("show", f"{base}:data/layout-v2.tsv"), rows, first, {m: declared[f] for m, f in homes.items()}):
         good = False
         print(f"  the layout names another file for the statements of {wrong[:5]}")
     if missing := {m for l in rows.splitlines() if len(c := l.split("\t")) > 5
