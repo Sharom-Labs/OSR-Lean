@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `ComplexFunctions.arctan` is the principal inverse tangent of DLMF 4.23, and `transc1#arctan` over ℂ now means it. It is
+  odd: `arctan (-2 i)` has the real part `-π/2`. It is Mathlib's `Complex.arctan` except on the lower branch cut, where
+  Mathlib's value is greater by `π`, and at `± i`, where neither counts as a value.
 - `CalculusRule.HoldsWithPrincipalValues` and `CalculusRule.HoldsWithPrincipalValuesWithHeads` state a rule with the
   principal value for the root of every constant over ℂ, so `√(-4) = 2 i`. Theorems derive them from the existing
   statements. No exported rule changes.

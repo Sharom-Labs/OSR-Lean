@@ -61,7 +61,7 @@ theorem root_quadratic_readings_complex (E : HeadInterpretation ℂ) :
       (∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation E).toInt? u = intValue? u) ∧
       (∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation E).root u 2 = ComplexFunctions.sqrt u) ∧
       (∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation E).rootDefined u 2 ↔ u ∈ Complex.slitPlane ∨ u = 0) ∧
-      (∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation E).arctan u = Complex.arctan u) ∧
+      (∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation E).arctan u = ComplexFunctions.arctan u) ∧
       (∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation E).arctanDefined u ↔ 1 + u ^ 2 ∈ Complex.slitPlane) ∧
       (∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation E).fn .arctanh u = ComplexFunctions.arctanh u) ∧
       (∀ u : ℂ, 1 + -1 * u ^ 2 ∈ Complex.slitPlane → (FieldInterpretation.complex.withHeadInterpretation E).fnDefined .arctanh u) ∧

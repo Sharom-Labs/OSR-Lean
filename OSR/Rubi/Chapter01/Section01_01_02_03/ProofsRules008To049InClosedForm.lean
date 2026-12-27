@@ -590,19 +590,19 @@ section
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 theorem Section01_01_02_03.sin_arctan_sq_complex {y : ℂ} (h : 1 + y ^ 2 ≠ 0) :
-    Complex.sin (Complex.arctan y) ^ 2 = y ^ 2 * (1 + y ^ 2)⁻¹ := by
+    Complex.sin (ComplexFunctions.arctan y) ^ 2 = y ^ 2 * (1 + y ^ 2)⁻¹ := by
   have h1 : y ≠ Complex.I := fun e => h (by rw [e, Complex.I_sq]; ring)
   have h2 : y ≠ -Complex.I := fun e => h (by rw [e, neg_sq, Complex.I_sq]; ring)
-  have ht := Complex.tan_arctan h1 h2
-  have h0 : Complex.cos (Complex.arctan y) ≠ 0 := fun h0 => by
+  have ht := ComplexFunctions.tan_arctan h1 h2
+  have h0 : Complex.cos (ComplexFunctions.arctan y) ≠ 0 := fun h0 => by
     have hy : y = 0 := by rw [← ht, Complex.tan, h0, div_zero]
-    rw [hy, show Complex.arctan 0 = 0 by simpa using (Complex.ofReal_arctan 0).symm,
+    rw [hy, show ComplexFunctions.arctan 0 = 0 by simpa using (ComplexFunctions.ofReal_arctan 0).symm,
       Complex.cos_zero] at h0
     exact one_ne_zero h0
-  have hs : Complex.sin (Complex.arctan y) = y * Complex.cos (Complex.arctan y) := by
+  have hs : Complex.sin (ComplexFunctions.arctan y) = y * Complex.cos (ComplexFunctions.arctan y) := by
     nth_rw 2 [← ht]
     exact (Complex.tan_mul_cos h0).symm
-  have hp := Complex.sin_sq_add_cos_sq (Complex.arctan y)
+  have hp := Complex.sin_sq_add_cos_sq (ComplexFunctions.arctan y)
   rw [eq_mul_inv_iff_mul_eq₀ h]
   rw [hs] at hp ⊢
   linear_combination y ^ 2 * hp
@@ -727,7 +727,7 @@ theorem rubi01_01_02_03Rule043OneOverTwoSqrtsOfQuadraticBinomialClosedForm_holds
       simpa [evalWithPowers, K.pow_two, K.pow_neg_one] using h2
     have hsin : ∀ v, C v ≠ 0 → 1 + (r * v) ^ 2 ∈ Complex.slitPlane →
         1 - (1 + -1 * env "b" * env "c" * (env "a" * env "d")⁻¹) *
-          Complex.sin (Complex.arctan (r * v)) ^ 2 = w v := fun v hCv hv => by
+          Complex.sin (ComplexFunctions.arctan (r * v)) ^ 2 = w v := fun v hCv hv => by
       have h0 := Complex.slitPlane_ne_zero hv
       have e : 1 + (r * v) ^ 2 = C v * (env "c")⁻¹ := by
         rw [mul_pow, hr2]; simp only [C]; field_simp
@@ -740,7 +740,7 @@ theorem rubi01_01_02_03Rule043OneOverTwoSqrtsOfQuadraticBinomialClosedForm_holds
     have rdef : ∀ u ∈ Complex.slitPlane, (FieldInterpretation.complex.withHeadInterpretation E).rootDefined u 2 := fun u hu => by
       exact ⟨(intValue?_eq_some_iff _ _).2 (by norm_num), Or.inl hu⟩
     have dom : ∀ v, C v ≠ 0 → w v ∈ Complex.slitPlane → 1 + (r * v) ^ 2 ∈ Complex.slitPlane →
-        Heads.ComplexEllipticFDomain (Complex.arctan (r * v))
+        Heads.ComplexEllipticFDomain (ComplexFunctions.arctan (r * v))
           (1 + -1 * env "b" * env "c" * (env "a" * env "d")⁻¹) := fun v h1 h2 h3 => by
       refine ⟨(hsin v h1 h3).symm ▸ h2, fun h => absurd (add_eq_left.1 h) ?_⟩
       exact mul_ne_zero (mul_ne_zero (mul_ne_zero (by simp) hb) hc) (inv_ne_zero (mul_ne_zero ha hd))
@@ -777,7 +777,7 @@ theorem rubi01_01_02_03Rule043OneOverTwoSqrtsOfQuadraticBinomialClosedForm_holds
       ((hasDerivAt_arctan_complex h1).comp t ((hasDerivAt_id' t).const_mul r))
     have hres : ∀ v, evalWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
         (Function.update env "x" v) rubi01_01_02_03Rule043OneOverTwoSqrtsOfQuadraticBinomialClosedForm.result = rt (A v) * (env "a" * r * rt (C v) * rt (w v))⁻¹ *
-          Heads.complexEllipticF (Complex.arctan (r * v))
+          Heads.complexEllipticF (ComplexFunctions.arctan (r * v))
             (1 + -1 * env "b" * env "c" * (env "a" * env "d")⁻¹) := fun v => by
       simp only [rubi01_01_02_03Rule043OneOverTwoSqrtsOfQuadraticBinomialClosedForm, evalWithPowers, evalArgumentsWithPowers, rF.val, Function.update_self, ne_eq, String.reduceEq,
         not_false_eq_true, Function.update_of_ne, K.pow_two, K.pow_neg_one, Int.cast_ofNat,

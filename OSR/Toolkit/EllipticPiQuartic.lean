@@ -21,12 +21,12 @@ variable {t : ℂ}
 
 /-- `sin² (2 arctan y)`. -/
 theorem sin_two_arctan {y : ℂ} (h : 1 + y ^ 2 ∈ Complex.slitPlane) :
-    Complex.sin (2 * Complex.arctan y) ^ 2 = 4 * y ^ 2 * ((1 + y ^ 2) ^ 2)⁻¹ := by
+    Complex.sin (2 * ComplexFunctions.arctan y) ^ 2 = 4 * y ^ 2 * ((1 + y ^ 2) ^ 2)⁻¹ := by
   have h0 := Complex.slitPlane_ne_zero h
   have h1 := (sin_arctan_sq_and_abs_re_lt_complex h).1
-  have h2 := Complex.sin_sq_add_cos_sq (Complex.arctan y)
-  rw [Complex.sin_two_mul, mul_pow, mul_pow, show Complex.cos (Complex.arctan y) ^ 2 =
-    1 - Complex.sin (Complex.arctan y) ^ 2 by linear_combination h2, h1]
+  have h2 := Complex.sin_sq_add_cos_sq (ComplexFunctions.arctan y)
+  rw [Complex.sin_two_mul, mul_pow, mul_pow, show Complex.cos (ComplexFunctions.arctan y) ^ 2 =
+    1 - Complex.sin (ComplexFunctions.arctan y) ^ 2 by linear_combination h2, h1]
   field_simp
   ring
 
@@ -43,32 +43,32 @@ theorem hasDerivAt_ellipticPi_quartic_complex {A B a b c d e q p : ℂ} {S T : �
     (hT : HasDerivAt T (p * (a - c * t ^ 4) * (d * e) *
       (ComplexFunctions.sqrt (S t) * ((d + e * t ^ 2) * (a * e + c * d * t ^ 2)))⁻¹) t) :
     (∀ᶠ v in 𝓝 t, ComplexEllipticPiDomain (-((e + -(d * q ^ 2)) ^ 2 * (4 * d * e * q ^ 2)⁻¹))
-      (2 * Complex.arctan (q * v)) (2⁻¹ + -(b * (4 * a * q ^ 2)⁻¹))) ∧
+      (2 * ComplexFunctions.arctan (q * v)) (2⁻¹ + -(b * (4 * a * q ^ 2)⁻¹))) ∧
     HasDerivAt (fun v => -((B * d + -(A * e)) * T v * (2 * d * e * p)⁻¹) +
       (B * d + A * e) * (4 * d * e * q)⁻¹ * ((1 + q ^ 2 * v ^ 2) *
         ComplexFunctions.sqrt (S v * (a * (1 + q ^ 2 * v ^ 2) ^ 2)⁻¹) * (ComplexFunctions.sqrt (S v))⁻¹) *
           complexEllipticPi (-((e + -(d * q ^ 2)) ^ 2 * (4 * d * e * q ^ 2)⁻¹))
-            (2 * Complex.arctan (q * v)) (2⁻¹ + -(b * (4 * a * q ^ 2)⁻¹)))
+            (2 * ComplexFunctions.arctan (q * v)) (2⁻¹ + -(b * (4 * a * q ^ 2)⁻¹)))
       ((A + B * t ^ 2) * ((d + e * t ^ 2) * ComplexFunctions.sqrt (S t))⁻¹) t := by
   have sq : ∀ u : ℂ, ComplexFunctions.sqrt u ^ 2 = u := fun u => by simp [ComplexFunctions.sqrt]
   obtain rfl : S = fun v => a + b * v ^ 2 + c * v ^ 4 := funext hS
   have w : ∀ v, 1 + (q * v) ^ 2 = 1 + q ^ 2 * v ^ 2 := fun v => by ring
   have hM : ∀ v, 1 + q ^ 2 * v ^ 2 ∈ Complex.slitPlane →
-      1 - (2⁻¹ + -(b * (4 * a * q ^ 2)⁻¹)) * Complex.sin (2 * Complex.arctan (q * v)) ^ 2 =
+      1 - (2⁻¹ + -(b * (4 * a * q ^ 2)⁻¹)) * Complex.sin (2 * ComplexFunctions.arctan (q * v)) ^ 2 =
         (a + b * v ^ 2 + c * v ^ 4) * (a * (1 + q ^ 2 * v ^ 2) ^ 2)⁻¹ := fun v hv => by
     have hQ := Complex.slitPlane_ne_zero hv
     rw [sin_two_arctan (by rwa [w]), w, hc]
     field_simp
     ring
   have hN : ∀ v, 1 + q ^ 2 * v ^ 2 ∈ Complex.slitPlane →
-      1 - -((e + -(d * q ^ 2)) ^ 2 * (4 * d * e * q ^ 2)⁻¹) * Complex.sin (2 * Complex.arctan (q * v)) ^ 2 =
+      1 - -((e + -(d * q ^ 2)) ^ 2 * (4 * d * e * q ^ 2)⁻¹) * Complex.sin (2 * ComplexFunctions.arctan (q * v)) ^ 2 =
         (d + e * v ^ 2) * (a * e + c * d * v ^ 2) * (d * e * (a * (1 + q ^ 2 * v ^ 2) ^ 2))⁻¹ := fun v hv => by
     have hQ := Complex.slitPlane_ne_zero hv
     rw [sin_two_arctan (by rwa [w]), w, hc]
     field_simp
     ring
   have hd : ∀ᶠ v in 𝓝 t, ComplexEllipticPiDomain (-((e + -(d * q ^ 2)) ^ 2 * (4 * d * e * q ^ 2)⁻¹))
-      (2 * Complex.arctan (q * v)) (2⁻¹ + -(b * (4 * a * q ^ 2)⁻¹)) := h.mono fun v hv =>
+      (2 * ComplexFunctions.arctan (q * v)) (2⁻¹ + -(b * (4 * a * q ^ 2)⁻¹)) := h.mono fun v hv =>
     ⟨hM v hv.1 ▸ hv.2.2.1, hN v hv.1 ▸ hv.2.2.2, fun h => (h.elim
       (fun h => hn (by
         field_simp at h
@@ -86,9 +86,9 @@ theorem hasDerivAt_ellipticPi_quartic_complex {A B a b c d e q p : ℂ} {S T : �
   have S0 := Complex.slitPlane_ne_zero h0.2.1
   have qS := complex_sqrt_ne_zero h0.2.1
   have qM := complex_sqrt_ne_zero h0.2.2.1
-  have hφ : HasDerivAt (fun v => 2 * Complex.arctan (q * v)) _ t := (((hasDerivAt_arctan_and_cos_arctan_complex (y := q * t) (by rw [w]; exact h0.1)).1).comp t
+  have hφ : HasDerivAt (fun v => 2 * ComplexFunctions.arctan (q * v)) _ t := (((hasDerivAt_arctan_and_cos_arctan_complex (y := q * t) (by rw [w]; exact h0.1)).1).comp t
     ((hasDerivAt_id' t).const_mul q)).const_mul 2
-  have hP := hasDerivAt_ellipticPi_amplitude_complex (g := fun v => 2 * Complex.arctan (q * v)) hd.self_of_nhds hφ (hM t h0.1) (hN t h0.1)
+  have hP := hasDerivAt_ellipticPi_amplitude_complex (g := fun v => 2 * ComplexFunctions.arctan (q * v)) hd.self_of_nhds hφ (hM t h0.1) (hN t h0.1)
   have hK := hasDerivAt_mul_of_sq_eventually_const (t := t) (C := a⁻¹) (K := fun v => (1 + q ^ 2 * v ^ 2) *
         ComplexFunctions.sqrt ((a + b * v ^ 2 + c * v ^ 4) * (a * (1 + q ^ 2 * v ^ 2) ^ 2)⁻¹) *
           (ComplexFunctions.sqrt (a + b * v ^ 2 + c * v ^ 4))⁻¹)
@@ -233,7 +233,7 @@ theorem hasDerivAt_arctan_mul_div_sqrt_quartic {a b c d e p : ℂ} {S : ℂ → 
     (hs : S t ∈ Complex.slitPlane)
     (h : (d + e * t ^ 2) * (a * e + c * d * t ^ 2) * (d * e * S t)⁻¹ ∈ Complex.slitPlane) :
     1 + (p * t * (ComplexFunctions.sqrt (S t))⁻¹) ^ 2 ∈ Complex.slitPlane ∧
-    HasDerivAt (fun v => Complex.arctan (p * v * (ComplexFunctions.sqrt (S v))⁻¹)) (p * (a - c * t ^ 4) * (d * e) *
+    HasDerivAt (fun v => ComplexFunctions.arctan (p * v * (ComplexFunctions.sqrt (S v))⁻¹)) (p * (a - c * t ^ 4) * (d * e) *
       (ComplexFunctions.sqrt (S t) * ((d + e * t ^ 2) * (a * e + c * d * t ^ 2)))⁻¹) t := by
   have sq : ∀ u : ℂ, ComplexFunctions.sqrt u ^ 2 = u := fun u => by simp [ComplexFunctions.sqrt]
   have q := complex_sqrt_ne_zero hs
@@ -294,11 +294,11 @@ theorem hasDerivAt_ellipticPi_quartic_complex_in_elliptic_pi_quartic {A B a b c 
     (hT : HasDerivAt T (p * (a - c * t ^ 4) * (d * e) *
       (ComplexFunctions.sqrt (S t) * ((d + e * t ^ 2) * (a * e + c * d * t ^ 2)))⁻¹) t) :
     (∀ᶠ v in 𝓝 t, 1 + (ComplexFunctions.sqrt (B * A⁻¹) * v) ^ 2 ∈ Complex.slitPlane) ∧
-    (∀ᶠ v in 𝓝 t, ComplexEllipticPiDomain n (2 * Complex.arctan (ComplexFunctions.sqrt (B * A⁻¹) * v)) m) ∧
+    (∀ᶠ v in 𝓝 t, ComplexEllipticPiDomain n (2 * ComplexFunctions.arctan (ComplexFunctions.sqrt (B * A⁻¹) * v)) m) ∧
     HasDerivAt (fun v => -((B * d + -(A * e)) * T v * (2 * d * e * p)⁻¹) +
       (B * d + A * e) * (4 * d * e * ComplexFunctions.sqrt (B * A⁻¹))⁻¹ * ((1 + B * A⁻¹ * v ^ 2) *
         ComplexFunctions.sqrt (M v) * (ComplexFunctions.sqrt (S v))⁻¹) *
-          complexEllipticPi n (2 * Complex.arctan (ComplexFunctions.sqrt (B * A⁻¹) * v)) m)
+          complexEllipticPi n (2 * ComplexFunctions.arctan (ComplexFunctions.sqrt (B * A⁻¹) * v)) m)
       ((A + B * t ^ 2) * ((d + e * t ^ 2) * ComplexFunctions.sqrt (S t))⁻¹) t := by
   have hq : ComplexFunctions.sqrt (B * A⁻¹) ^ 2 = B * A⁻¹ := by simp [ComplexFunctions.sqrt]
   have q0 : ComplexFunctions.sqrt (B * A⁻¹) ≠ 0 := fun h0 => mul_ne_zero B0 (inv_ne_zero A0) (by rw [← hq, h0]; ring)

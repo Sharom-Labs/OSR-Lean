@@ -37,21 +37,13 @@ theorem CosSinOfArctanLaws.realWithHeads (E : HeadInterpretation ℝ) : CosSinOf
     change Real.sin (Real.arctan u) = u * (Real.sqrt (1 + u ^ 2))⁻¹
     rw [Real.sin_arctan, div_eq_mul_inv]
 
-theorem re_cos_arctan_nonneg (z : ℂ) : 0 ≤ (Complex.cos (Complex.arctan z)).re := by
-  have h : (Complex.arctan z).re = (Complex.log ((1 + z * Complex.I) / (1 - z * Complex.I))).im / 2 := by
-    simp only [Complex.arctan]
-    rw [show -Complex.I / 2 * Complex.log ((1 + z * Complex.I) / (1 - z * Complex.I)) =
-      (-Complex.I * Complex.log ((1 + z * Complex.I) / (1 - z * Complex.I))) / (2 : ℝ) by push_cast; ring,
-      Complex.div_ofReal_re]
-    simp
+theorem re_cos_arctan_nonneg (z : ℂ) : 0 ≤ (Complex.cos (ComplexFunctions.arctan z)).re := by
   rw [Complex.cos_eq, Complex.sub_re]
   simp only [Complex.mul_re, Complex.mul_im, Complex.I_re, Complex.I_im, ← Complex.ofReal_cos,
     ← Complex.ofReal_cosh, ← Complex.ofReal_sin, ← Complex.ofReal_sinh, Complex.ofReal_re, Complex.ofReal_im]
-  have h1 := Complex.neg_pi_lt_log_im ((1 + z * Complex.I) / (1 - z * Complex.I))
-  have h2 := Complex.log_im_le_pi ((1 + z * Complex.I) / (1 - z * Complex.I))
-  have h3 : 0 ≤ Real.cos (Complex.arctan z).re :=
-    Real.cos_nonneg_of_mem_Icc ⟨by rw [h]; linarith, by rw [h]; linarith⟩
-  have h4 := (Real.cosh_pos (Complex.arctan z).im).le
+  have h3 : 0 ≤ Real.cos (ComplexFunctions.arctan z).re :=
+    Real.cos_nonneg_of_mem_Icc (abs_le.1 (ComplexFunctions.abs_re_arctan_le z))
+  have h4 := (Real.cosh_pos (ComplexFunctions.arctan z).im).le
   have h5 := mul_nonneg h3 h4
   simpa using h5
 
@@ -84,14 +76,14 @@ theorem CosSinOfArctanLaws.complex_away_from_log_cut (E : HeadInterpretation ℂ
       linarith
   refine { toArctanDerivativeLaws := ArctanDerivativeLaws.complex_away_from_log_cut E, root := fun u h => (hr u h).1, cos := hc, sin := fun u h => ?_ }
   have h0 := (ArctanDerivativeLaws.complex_away_from_log_cut E).ne u h
-  have h3 := Complex.tan_arctan (z := u) (fun h => h0 (by rw [h, Complex.I_sq]; ring))
+  have h3 := ComplexFunctions.tan_arctan (z := u) (fun h => h0 (by rw [h, Complex.I_sq]; ring))
     (fun h => h0 (by rw [h, neg_sq, Complex.I_sq]; ring))
   have h4 : (complexAwayFromLogCut E).cos ((complexAwayFromLogCut E).arctan u) ≠ 0 := by
     rw [hc u h]
     exact inv_ne_zero (L.root_ne_zero (hr u h).1 (hr u h).2)
   rw [Complex.tan_eq_sin_div_cos] at h3
   rw [← hc u h]
-  exact (div_eq_iff (show Complex.cos (Complex.arctan u) ≠ 0 from h4)).1 h3
+  exact (div_eq_iff (show Complex.cos (ComplexFunctions.arctan u) ≠ 0 from h4)).1 h3
 
 section
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}

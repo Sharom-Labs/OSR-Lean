@@ -39,14 +39,14 @@ The inverse functions are read in the same way.  For a constant `z` over ℂ:
 | Function | Has a value | No value, though the formula gives a number |
 |---|---|---|
 | `ln z` | `z ≠ 0` | `z = 0`: `Complex.log 0 = 0` |
-| `arctan z` | `z ≠ ± i` | `z = ± i`: `Complex.arctan z = 0` |
+| `arctan z` | `z ≠ ± i` | `z = ± i`: `Complex.log 0 = 0` stands for one logarithm |
 | `arctanh z` | `z ≠ ± 1` | `z = ± 1`: `Complex.log 0 = 0` stands for one logarithm |
 | `arcsin z`, `arccos z`, `arcsinh z`, `arccosh z` | everywhere | |
 
-`ln` has these values for a varying argument too (`FieldInterpretation.lnDefined`).  Mathlib has complex functions for `ln`
-and `arctan`; the others are the usual formulas with its logarithm and power (`ComplexFunctions`).
-On the lower cut, `z = -i y` with `y > 1`, Mathlib's `arctan` has the real part `π / 2`, and `arctan (-z) = -arctan z` fails
-there (`PrincipalValues/InverseFunctionsOfConstants.lean`). -/
+`ln` has these values for a varying argument too (`FieldInterpretation.lnDefined`).  The others are the usual formulas with
+Mathlib's logarithm and power (`ComplexFunctions`).  These are the values of DLMF 4.23 and 4.37, so `arctan` and `arctanh` are
+odd: `arctan (-2 i)` has the real part `-π / 2`.  Mathlib's own `Complex.arctan` has the real part `π / 2` there
+(`OSR/ComplexArctan.lean`). -/
 
 /-- Where a root, a power, and a unary function have a value, for a constant base or argument.  (`FieldInterpretation.rootDefined`,
 `PowerExtension.powDefined`, and `FieldInterpretation.fnDefined` say where they have a value and do not jump as it varies.) -/

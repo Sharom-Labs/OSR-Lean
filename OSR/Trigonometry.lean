@@ -3,6 +3,7 @@ module
 public import OSR.Core.Catalog
 public import OSR.Rewrite
 public import OSR.Termination
+import OSR.ComplexArctan
 import Mathlib.Data.String.Basic
 import OSR.Catalog
 
@@ -354,13 +355,13 @@ theorem cosSubCos_complex : cosSubCos.Holds .complex := by
   rw [Complex.cos_sub_cos]
 
 /-- Over ℂ the rewrite is sound only where the pattern is defined: `arctan` is
-undefined on its branch cuts, and `Complex.tan_arctan` needs `variableZ ≠ ±i`.
+undefined on its branch cuts, and `ComplexFunctions.tan_arctan` needs `variableZ ≠ ±i`.
 OSR v0.1 stated this rule with no condition; the definedness of the pattern
 carries the restriction here, so no hypothesis was added. -/
 theorem tanArctan_complex : tanArctan.Holds .complex := by
   osr_intro tanArctan FieldInterpretation.complex
   have h := Complex.slitPlane_ne_zero hd.1
-  exact Complex.tan_arctan (fun e => h (by rw [e, Complex.I_sq]; ring))
+  exact ComplexFunctions.tan_arctan (fun e => h (by rw [e, Complex.I_sq]; ring))
     (fun e => h (by rw [e, neg_sq, Complex.I_sq]; ring))
 
 /-! ## Catalogue -/

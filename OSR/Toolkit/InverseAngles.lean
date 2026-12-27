@@ -126,12 +126,12 @@ theorem tan_ne_I_and_ne_neg_I (u : ℂ) (h : Complex.cos u ≠ 0) : Complex.tan 
     exact one_ne_zero (h1.symm.trans (by linear_combination h3))
   constructor <;> intro h3 <;> rw [h3] at h2 <;> simp at h2
 
-theorem cos_arctan_ne_zero_complex {z : ℂ} (h1 : z ≠ Complex.I) (h2 : z ≠ -Complex.I) : Complex.cos (Complex.arctan z) ≠ 0 := by
+theorem cos_arctan_ne_zero_complex {z : ℂ} (h1 : z ≠ Complex.I) (h2 : z ≠ -Complex.I) : Complex.cos (ComplexFunctions.arctan z) ≠ 0 := by
   intro h
-  have h3 := Complex.tan_arctan h1 h2
+  have h3 := ComplexFunctions.tan_arctan h1 h2
   rw [Complex.tan_eq_sin_div_cos, h, div_zero] at h3
   rw [← h3] at h
-  simp [Complex.arctan] at h
+  simp [ComplexFunctions.arctan_zero] at h
 
 theorem cos_arcsin_complex (z : ℂ) : Complex.cos (ComplexFunctions.arcsin z) = ComplexFunctions.sqrt (1 - z ^ 2) := by
   have h1 : ComplexFunctions.sqrt (1 - z ^ 2) ^ 2 = 1 - z ^ 2 := by
@@ -152,16 +152,16 @@ theorem cos_arccos_complex (z : ℂ) : Complex.cos (ComplexFunctions.arccos z) =
 theorem sin_arccos_complex (z : ℂ) : Complex.sin (ComplexFunctions.arccos z) = ComplexFunctions.sqrt (1 - z ^ 2) := by
   rw [ComplexFunctions.arccos, Complex.sin_pi_div_two_sub, cos_arcsin_complex]
 
-theorem exists_int_arctan_tan_eq_complex (u : ℂ) (h : Complex.cos u ≠ 0) : ∃ k : ℤ, Complex.arctan (Complex.tan u) = u + k * (Real.pi : ℂ) := by
+theorem exists_int_arctan_tan_eq_complex (u : ℂ) (h : Complex.cos u ≠ 0) : ∃ k : ℤ, ComplexFunctions.arctan (Complex.tan u) = u + k * (Real.pi : ℂ) := by
   have hu := tan_ne_I_and_ne_neg_I u h
-  have h1 := Complex.tan_arctan hu.1 hu.2
+  have h1 := ComplexFunctions.tan_arctan hu.1 hu.2
   have h2 := cos_arctan_ne_zero_complex hu.1 hu.2
-  have h3 : Complex.sin (Complex.arctan (Complex.tan u) - u) = 0 := by
+  have h3 : Complex.sin (ComplexFunctions.arctan (Complex.tan u) - u) = 0 := by
     have h4 := Complex.tan_mul_cos h2
     have h5 := Complex.tan_mul_cos h
     rw [h1] at h4
     rw [Complex.sin_sub]
-    linear_combination -Complex.cos u * h4 + Complex.cos (Complex.arctan (Complex.tan u)) * h5
+    linear_combination -Complex.cos u * h4 + Complex.cos (ComplexFunctions.arctan (Complex.tan u)) * h5
   obtain ⟨k, hk⟩ := Complex.sin_eq_zero_iff.1 h3
   exact ⟨k, by linear_combination hk⟩
 
@@ -182,14 +182,14 @@ theorem TrigOfMultipleArctanTanLaws.complexWithHeads (E : HeadInterpretation ℂ
       omega
   even u h j := by
     obtain ⟨k, hk⟩ := exists_int_arctan_tan_eq_complex u h
-    change Complex.sin (2 * j * Complex.arctan (Complex.tan u)) = Complex.sin _ ∧ Complex.cos (2 * j * Complex.arctan (Complex.tan u)) = Complex.cos _
+    change Complex.sin (2 * j * ComplexFunctions.arctan (Complex.tan u)) = Complex.sin _ ∧ Complex.cos (2 * j * ComplexFunctions.arctan (Complex.tan u)) = Complex.cos _
     rw [hk, show 2 * (j : ℂ) * (u + k * (Real.pi : ℂ)) = 2 * j * u + ((j * k : ℤ) : ℂ) * (2 * (Real.pi : ℂ)) by push_cast; ring]
     exact ⟨Complex.sin_add_int_mul_two_pi _ _, Complex.cos_add_int_mul_two_pi _ _⟩
   odd u h := by
     obtain ⟨k, hk⟩ := exists_int_arctan_tan_eq_complex u h
     refine ⟨(-1) ^ k, by rw [← zpow_natCast, ← zpow_mul, mul_comm, zpow_mul]; norm_num, fun j => ?_⟩
-    change Complex.sin ((2 * j + 1) * Complex.arctan (Complex.tan u)) = _ * Complex.sin _ ∧
-      Complex.cos ((2 * j + 1) * Complex.arctan (Complex.tan u)) = _ * Complex.cos _
+    change Complex.sin ((2 * j + 1) * ComplexFunctions.arctan (Complex.tan u)) = _ * Complex.sin _ ∧
+      Complex.cos ((2 * j + 1) * ComplexFunctions.arctan (Complex.tan u)) = _ * Complex.cos _
     rw [hk, show (2 * (j : ℂ) + 1) * (u + k * (Real.pi : ℂ)) = (2 * j + 1) * u + k * (Real.pi : ℂ) +
       ((j * k : ℤ) : ℂ) * (2 * (Real.pi : ℂ)) by push_cast; ring]
     exact ⟨(Complex.sin_add_int_mul_two_pi _ _).trans (by rw [Complex.sin_antiperiodic.add_int_mul_eq, Int.cast_negOnePow]),

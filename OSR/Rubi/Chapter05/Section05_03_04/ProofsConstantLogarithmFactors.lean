@@ -17,7 +17,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 /-- Put the logarithm on its old cut and make the inverse-tangent power base one at `x=1`. -/
 def constantLogAngleEnv (s : String) : ℂ :=
-  if s = "g" then 0 else if s = "f" then -1 else if s = "a" then 1 - Complex.arctan 1 else 1
+  if s = "g" then 0 else if s = "f" then -1 else if s = "a" then 1 - ComplexFunctions.arctan 1 else 1
 
 /-- The source remains defined on a neighbourhood of the old excluded point. -/
 def ConstantLogAngleInstance (r old : CalculusRule) : Prop :=
@@ -30,24 +30,24 @@ def ConstantLogAngleInstance (r old : CalculusRule) : Prop :=
 private theorem constant_log_angle_near_one : ∀ᶠ x : ℂ in 𝓝 1,
     0 < x.re ∧ 0 < (1 + x^2).re ∧
     1 + x⁻¹ ^ 2 ∈ Complex.slitPlane ∧
-    0 < (1 - Complex.arctan 1 + Complex.arctan x).re ∧
-    0 < (1 - Complex.arctan 1 + Complex.arctan x⁻¹).re := by
+    0 < (1 - ComplexFunctions.arctan 1 + ComplexFunctions.arctan x).re ∧
+    0 < (1 - ComplexFunctions.arctan 1 + ComplexFunctions.arctan x⁻¹).re := by
   have hi : ContinuousAt (fun z : ℂ => z⁻¹) 1 := continuous_id.continuousAt.inv₀ one_ne_zero
   have hq : ContinuousAt (fun z : ℂ => (1 + z^2).re) 1 := by fun_prop
   have hqi : ContinuousAt (fun z : ℂ => 1 + z⁻¹ ^ 2) 1 := by fun_prop
   let A := ArctanDerivativeLaws.complex_with_heads reciprocalCutHeads
-  have ha : ContinuousAt Complex.arctan 1 := (A.arctan 1 (by
+  have ha : ContinuousAt ComplexFunctions.arctan 1 := (A.arctan 1 (by
     change 1 + (1 : ℂ)^2 ∈ Complex.slitPlane
     norm_num [Complex.mem_slitPlane_iff])).continuousAt
-  have hA : ContinuousAt (fun z : ℂ => (1 - Complex.arctan 1 + Complex.arctan z).re) 1 :=
+  have hA : ContinuousAt (fun z : ℂ => (1 - ComplexFunctions.arctan 1 + ComplexFunctions.arctan z).re) 1 :=
     Complex.continuous_re.continuousAt.comp (continuousAt_const.add ha)
-  have hAi : ContinuousAt (fun z : ℂ => (1 - Complex.arctan 1 + Complex.arctan z⁻¹).re) 1 :=
-    (by simpa using hA : ContinuousAt (fun z : ℂ => (1 - Complex.arctan 1 + Complex.arctan z).re) ((1 : ℂ)⁻¹)).comp hi
+  have hAi : ContinuousAt (fun z : ℂ => (1 - ComplexFunctions.arctan 1 + ComplexFunctions.arctan z⁻¹).re) 1 :=
+    (by simpa using hA : ContinuousAt (fun z : ℂ => (1 - ComplexFunctions.arctan 1 + ComplexFunctions.arctan z).re) ((1 : ℂ)⁻¹)).comp hi
   filter_upwards [Complex.continuous_re.continuousAt.eventually (lt_mem_nhds (by norm_num : 0 < (1 : ℂ).re)),
     hq.eventually (lt_mem_nhds (by norm_num : (0 : ℝ) < (1 + (1 : ℂ)^2).re)),
     hqi.eventually (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.mem_slitPlane_iff])),
-    hA.eventually (lt_mem_nhds (by norm_num : (0 : ℝ) < (1 - Complex.arctan 1 + Complex.arctan 1).re)),
-    hAi.eventually (lt_mem_nhds (by norm_num : (0 : ℝ) < (1 - Complex.arctan 1 + Complex.arctan ((1 : ℂ)⁻¹)).re))]
+    hA.eventually (lt_mem_nhds (by norm_num : (0 : ℝ) < (1 - ComplexFunctions.arctan 1 + ComplexFunctions.arctan 1).re)),
+    hAi.eventually (lt_mem_nhds (by norm_num : (0 : ℝ) < (1 - ComplexFunctions.arctan 1 + ComplexFunctions.arctan ((1 : ℂ)⁻¹)).re))]
     with x h₁ h₂ h₃ h₄ h₅
   exact ⟨h₁, h₂, h₃, h₄, h₅⟩
 

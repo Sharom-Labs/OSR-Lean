@@ -19,7 +19,7 @@ open OSR OSR.Calculus OSR.FractionalPower
 /-- The arctangent as a logarithm of `(1 + i z)/(1 - i z)`, where that is `s i e^l`. -/
 private theorem arctan_eq_of_ratio_eq_exp {z l s : ℂ} (hs : s ^ 2 = 1) (hl : |l.im| < Real.pi / 2) (hz : 1 - z * Complex.I ≠ 0)
     (h : 1 + z * Complex.I = s * Complex.I * Complex.exp l * (1 - z * Complex.I)) :
-    Complex.arctan z = Real.pi * s * 4⁻¹ + -(Complex.I * 2⁻¹) * l := by
+    ComplexFunctions.arctan z = Real.pi * s * 4⁻¹ + -(Complex.I * 2⁻¹) * l := by
   obtain ⟨h1, h2⟩ := abs_lt.1 hl
   have e : (1 + z * Complex.I) / (1 - z * Complex.I) = Complex.exp (s * (Real.pi / 2 * Complex.I) + l) := by
     rw [h, Complex.exp_add, mul_div_cancel_right₀ _ hz]
@@ -32,13 +32,17 @@ private theorem arctan_eq_of_ratio_eq_exp {z l s : ℂ} (hs : s ^ 2 = 1) (hl : |
   have hb : -Real.pi < (s * (Real.pi / 2 * Complex.I) + l).im ∧ (s * (Real.pi / 2 * Complex.I) + l).im ≤ Real.pi := by
     rw [hi]
     rcases mul_self_eq_one_iff.1 ((sq s).symm.trans hs) with rfl | rfl <;> simp <;> constructor <;> linarith
-  rw [Complex.arctan, e, Complex.log_exp hb.1 hb.2]
+  have hm : (1 + z * Complex.I) / (1 - z * Complex.I) ∈ Complex.slitPlane := by
+    rw [e, Complex.mem_slitPlane_iff_arg, ← Complex.log_im, Complex.log_exp hb.1 hb.2, hi]
+    refine ⟨ne_of_lt ?_, Complex.exp_ne_zero _⟩
+    rcases mul_self_eq_one_iff.1 ((sq s).symm.trans hs) with rfl | rfl <;> simp <;> linarith
+  rw [ComplexFunctions.arctan_eq_half_log_of_ratio_mem_slitPlane hm, e, Complex.log_exp hb.1 hb.2]
   linear_combination -(s * Real.pi * 4⁻¹) * Complex.I_sq
 
 theorem arctan_add_sqrt_sq_add_one {v s : ℂ} (hs : s ^ 2 = 1) (h : v ^ 2 + 1 ∈ Complex.slitPlane) :
     v ≠ Complex.I ∧ v ≠ -Complex.I ∧
-      Complex.arctan (v + s * ComplexFunctions.sqrt (v ^ 2 + 1)) = Real.pi * s * 4⁻¹ + 2⁻¹ * Complex.arctan v ∧
-      Complex.arctan (v + s * ComplexFunctions.sqrt (v ^ 2 + 1))⁻¹ = Real.pi * s * 4⁻¹ - 2⁻¹ * Complex.arctan v := by
+      ComplexFunctions.arctan (v + s * ComplexFunctions.sqrt (v ^ 2 + 1)) = Real.pi * s * 4⁻¹ + 2⁻¹ * ComplexFunctions.arctan v ∧
+      ComplexFunctions.arctan (v + s * ComplexFunctions.sqrt (v ^ 2 + 1))⁻¹ = Real.pi * s * 4⁻¹ - 2⁻¹ * ComplexFunctions.arctan v := by
   obtain ⟨A, B, hA, hB⟩ : ∃ A B : ℂ, A = 1 + v * Complex.I ∧ B = 1 - v * Complex.I := ⟨_, _, rfl, rfl⟩
   have hAB : A * B = v ^ 2 + 1 := by rw [hA, hB]; linear_combination -v ^ 2 * Complex.I_sq
   obtain ⟨sA, sB, -, hd⟩ := mem_slitPlane_and_arg_bounds_of_add_eq_two (u := A) (v := B) (by rw [hA, hB]; ring) (hAB ▸ h)
@@ -68,13 +72,13 @@ theorem arctan_add_sqrt_sq_add_one {v s : ℂ} (hs : s ^ 2 = 1) (h : v ^ 2 + 1 �
       simp
     rw [this, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 2⁻¹)]
     linarith [abs_lt.2 hd]
-  have ha : Complex.arctan v = -(Complex.I * 2⁻¹) * (2 * l) := by
+  have ha : ComplexFunctions.arctan v = -(Complex.I * 2⁻¹) * (2 * l) := by
     have hb : -Real.pi < (2 * l).im ∧ (2 * l).im ≤ Real.pi := by
       obtain ⟨h1, h2⟩ := abs_lt.1 hi
       have : (2 * l).im = 2 * l.im := by simp
       rw [this]
       constructor <;> linarith
-    rw [Complex.arctan, ← hA, ← hB, show A / B = Complex.exp (2 * l) by
+    rw [ComplexFunctions.arctan_eq_half_log (by rwa [add_comm]), ← hA, ← hB, show A / B = Complex.exp (2 * l) by
       rw [two_mul, Complex.exp_add, ← e5]; field_simp, Complex.log_exp hb.1 hb.2]
     ring
   have x0 := Complex.exp_ne_zero l

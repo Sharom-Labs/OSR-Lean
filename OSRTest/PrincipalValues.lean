@@ -135,7 +135,13 @@ theorem poles_have_no_value : ¬OffCuts ["x"] (fun _ => Complex.I) (.app1 .arcta
     simp [HasPrincipalValue, OffCuts, HasValueOffCuts, Expr.variesWith, Expr.varList, PrincipalDomain.complex, evalWithPowers,
       FieldInterpretation.complex]
 
-/-- Mathlib's `arctan` is not odd on its cuts. -/
-theorem arctan_is_not_odd : Complex.arctan (-(2 * Complex.I)) ≠ -Complex.arctan (2 * Complex.I) := arctan_neg_two_mul_I_ne
+/-- `arctan` is odd, also on its cuts: `arctan (-2 i)` has the real part `-π / 2`, and `arctan (2 i)` the real part `π / 2`. -/
+theorem arctan_is_odd : ComplexFunctions.arctan (-(2 * Complex.I)) = -ComplexFunctions.arctan (2 * Complex.I) ∧
+    (ComplexFunctions.arctan (-(2 * Complex.I))).re = -(Real.pi / 2) := by
+  refine ⟨ComplexFunctions.arctan_neg _, ?_⟩
+  rw [ComplexFunctions.arctan_neg_two_mul_I]
+  rw [Complex.sub_re, Complex.neg_re, Complex.div_ofNat_re, Complex.ofReal_re, Complex.mul_I_re, Complex.div_ofNat_im,
+    Complex.ofReal_im]
+  ring
 
 end OSRTest.PrincipalValues

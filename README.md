@@ -70,8 +70,8 @@ integration rules, counted under [Status](#status) above, and these four:
 | Logic (domain 𝔹) | 39 | 39 / 39 in 𝔹 | — | 0 |
 | Calculus | 30 | 29 / 29 (+1 counterexample) | 17 / 17 | 3 |
 
-`tan(arctan z) = z` over ℂ is proved but not certified, because the mapping of
-`transc1#arctan` to `Complex.arctan` is provisional: the two differ on the branch cuts.  `ln(ab) = ln a + ln b`
+`transc1#arctan` over ℂ is the principal value of DLMF 4.23, which is odd; Mathlib's `Complex.arctan` differs
+from it by `π` on the lower branch cut (`OSR/ComplexArctan.lean`).  `ln(ab) = ln a + ln b`
 and `ln(a^b) = b ln a` are stated over ℝ only (their positivity conditions
 have no complex meaning).  Powers are interpreted for integer exponents only,
 so `1^x = 1` and `ln(a^b)` are certified where the exponent is an integer.

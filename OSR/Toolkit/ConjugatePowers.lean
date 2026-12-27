@@ -123,9 +123,9 @@ theorem conjugatePowers_arctan (E : HeadInterpretation ℂ) {w : ℂ} (h : 1 + w
       Complex.cpow_def_of_ne_zero (mul_ne_zero n1 n2), Complex.log_mul n1 n2 ⟨h3.1, h3.2.le⟩]
     congr 1
     ring
-  · change Complex.exp (n * Complex.arctan w) = (1 + -(Complex.I * w)) ^ k * ((1 + Complex.I * w) ^ k)⁻¹
+  · change Complex.exp (n * ComplexFunctions.arctan w) = (1 + -(Complex.I * w)) ^ k * ((1 + Complex.I * w) ^ k)⁻¹
     rw [Complex.cpow_def_of_ne_zero n1, Complex.cpow_def_of_ne_zero n2, ← Complex.exp_neg, ← Complex.exp_add,
-      Complex.arctan, show 1 + w * Complex.I = 1 + Complex.I * w by ring,
+      ComplexFunctions.arctan_eq_half_log h, show 1 + w * Complex.I = 1 + Complex.I * w by ring,
       show 1 - w * Complex.I = 1 + -(Complex.I * w) by ring, div_eq_mul_inv (1 + Complex.I * w), Complex.log_mul n2 (inv_ne_zero n1) (by
         rw [Complex.arg_inv, ite_eq_right (fun h => absurd (Complex.mem_slitPlane_iff_arg.1 h1).1 (by simpa using h))]
         exact ⟨by linarith [h4.2], by linarith [h4.1]⟩),
@@ -140,8 +140,8 @@ theorem exp_mul_arctan_eq_zpow_div_zpow (E : HeadInterpretation ℂ) {w n : ℂ}
   have n1 : 1 + -(Complex.I * w) ≠ 0 := fun e => Complex.slitPlane_ne_zero h (by linear_combination (1 + Complex.I * w) * e + w ^ 2 * Complex.I_sq)
   have n2 : 1 + Complex.I * w ≠ 0 := fun e => Complex.slitPlane_ne_zero h (by linear_combination (1 - Complex.I * w) * e + w ^ 2 * Complex.I_sq)
   refine ⟨n1, n2, ?_⟩
-  change Complex.exp (n * Complex.arctan w) = _
-  rw [Complex.arctan, show n * (-Complex.I / 2 * Complex.log ((1 + w * Complex.I) / (1 - w * Complex.I))) =
+  change Complex.exp (n * ComplexFunctions.arctan w) = _
+  rw [ComplexFunctions.arctan_eq_half_log h, show n * (-Complex.I / 2 * Complex.log ((1 + w * Complex.I) / (1 - w * Complex.I))) =
     ((-k : ℤ) : ℂ) * Complex.log ((1 + w * Complex.I) / (1 - w * Complex.I)) by push_cast; rw [← hk]; ring,
     Complex.exp_int_mul, Complex.exp_log (div_ne_zero (by rwa [mul_comm]) (by rwa [mul_comm, sub_eq_add_neg])),
     show 1 + w * Complex.I = 1 + Complex.I * w by ring, show 1 - w * Complex.I = 1 + -(Complex.I * w) by ring,

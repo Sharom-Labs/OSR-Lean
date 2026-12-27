@@ -128,7 +128,7 @@ theorem rubi01_02_02_01Rule037OneOverSqrtQuarticTrinomialClosedFormAwayFromBranc
     · simp only [FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex, hv, hVA, hm]
       rw [hU, ← hfac]
       generalize ComplexFunctions.sqrt (A x) = w, ComplexFunctions.sqrt (V x) = z
-      generalize Heads.complexEllipticF (Complex.arctan (q * x)) (1 - r / q ^ 2) = ell
+      generalize Heads.complexEllipticF (ComplexFunctions.arctan (q * x)) (1 - r / q ^ 2) = ell
       field_simp [ha, hq0]
       dsimp [U]
       ring
@@ -243,7 +243,7 @@ theorem rubi01_02_02_01Rule038OneOverSqrtQuarticTrinomialClosedFormAwayFromBranc
     · simp only [FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex, hv, hVA, ← hm]
       rw [hU, ← hfac]
       generalize ComplexFunctions.sqrt (A x) = w, ComplexFunctions.sqrt (V x) = z
-      generalize Heads.complexEllipticF (Complex.arctan (q * x)) (1 - r / q ^ 2) = ell
+      generalize Heads.complexEllipticF (ComplexFunctions.arctan (q * x)) (1 - r / q ^ 2) = ell
       field_simp [ha, hq0]
       dsimp [U]
       ring

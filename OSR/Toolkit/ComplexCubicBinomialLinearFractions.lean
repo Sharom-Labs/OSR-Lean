@@ -26,7 +26,7 @@ theorem hasDerivAt_linear_and_cubic_root {a b A B m s t : ℂ} (hu : a + b * t ^
     (h1 : 1 + ((1 + 2 * (A + B * t) * (m * (a + b * t ^ 3) ^ (3⁻¹ : ℂ))⁻¹) * s⁻¹) ^ 2 ∈ Complex.slitPlane)
     (h3 : A + B * t - m * (a + b * t ^ 3) ^ (3⁻¹ : ℂ) ∈ Complex.slitPlane) :
     (A + B * t) ^ 2 + (A + B * t) * (m * (a + b * t ^ 3) ^ (3⁻¹ : ℂ)) + (m * (a + b * t ^ 3) ^ (3⁻¹ : ℂ)) ^ 2 ≠ 0 ∧
-    HasDerivAt (fun v => Complex.arctan ((1 + 2 * (A + B * v) * (m * (a + b * v ^ 3) ^ (3⁻¹ : ℂ))⁻¹) * s⁻¹))
+    HasDerivAt (fun v => ComplexFunctions.arctan ((1 + 2 * (A + B * v) * (m * (a + b * v ^ 3) ^ (3⁻¹ : ℂ))⁻¹) * s⁻¹))
       (s * m * (B * a - A * b * t ^ 2) * (((a + b * t ^ 3) ^ (3⁻¹ : ℂ)) ^ 2)⁻¹ *
         (2 * ((A + B * t) ^ 2 + (A + B * t) * (m * (a + b * t ^ 3) ^ (3⁻¹ : ℂ)) + (m * (a + b * t ^ 3) ^ (3⁻¹ : ℂ)) ^ 2))⁻¹) t ∧
     HasDerivAt (fun v => Complex.log (A + B * v - m * (a + b * v ^ 3) ^ (3⁻¹ : ℂ)))
@@ -114,7 +114,7 @@ theorem hasDerivAt_complex_linear_quotient_cubic_root (hu : a + b * t ^ 3 ∈ Co
     (he : d * e + c * f = 0) (q0 : q ≠ 0) (c0 : c ≠ 0) (d0 : d ≠ 0)
     (h1 : 1 + ((1 + 2 * q * (2 * c + d * t) * (d * (a + b * t ^ 3) ^ (3⁻¹ : ℂ))⁻¹) * s⁻¹) ^ 2 ∈ Complex.slitPlane) (h2 : c + d * t ∈ Complex.slitPlane)
     (h3 : q * (2 * c + d * t) + -1 * d * (a + b * t ^ 3) ^ (3⁻¹ : ℂ) ∈ Complex.slitPlane) :
-    HasDerivAt (fun v => s * f * Complex.arctan ((1 + 2 * q * (2 * c + d * v) * (d * (a + b * v ^ 3) ^ (3⁻¹ : ℂ))⁻¹) * s⁻¹) * (q * d)⁻¹ +
+    HasDerivAt (fun v => s * f * ComplexFunctions.arctan ((1 + 2 * q * (2 * c + d * v) * (d * (a + b * v ^ 3) ^ (3⁻¹ : ℂ))⁻¹) * s⁻¹) * (q * d)⁻¹ +
         f * Complex.log (c + d * v) * (q * d)⁻¹ + -1 * 3 * f * Complex.log (q * (2 * c + d * v) + -1 * d * (a + b * v ^ 3) ^ (3⁻¹ : ℂ)) * (2 * q * d)⁻¹)
       ((e + f * t) * ((c + d * t) * (a + b * t ^ 3) ^ (3⁻¹ : ℂ))⁻¹) t := by
   have e1 (v S : ℂ) : 1 + 2 * q * (2 * c + d * v) * (d * S)⁻¹ = 1 + 2 * (2 * q * c + q * d * v) * (d * S)⁻¹ := by ring
@@ -144,8 +144,8 @@ theorem hasDerivAt_complex_linear_reciprocal_cubic_two_thirds (hu : a + b * t ^ 
     (h1 : 1 + ((1 + 2 * q * t * ((a + b * t ^ 3) ^ (3⁻¹ : ℂ))⁻¹) * s⁻¹) ^ 2 ∈ Complex.slitPlane)
     (h2 : 1 + ((1 + 2 * q * (2 * c + d * t) * (d * (a + b * t ^ 3) ^ (3⁻¹ : ℂ))⁻¹) * s⁻¹) ^ 2 ∈ Complex.slitPlane) (h3 : c + d * t ∈ Complex.slitPlane)
     (h4 : q * t + -1 * (a + b * t ^ 3) ^ (3⁻¹ : ℂ) ∈ Complex.slitPlane) (h5 : q * (2 * c + d * t) + -1 * d * (a + b * t ^ 3) ^ (3⁻¹ : ℂ) ∈ Complex.slitPlane) :
-    HasDerivAt (fun v => -1 * d * Complex.arctan ((1 + 2 * q * v * ((a + b * v ^ 3) ^ (3⁻¹ : ℂ))⁻¹) * s⁻¹) * (2 * s * q ^ 2 * c ^ 2)⁻¹ +
-        s * d * Complex.arctan ((1 + 2 * q * (2 * c + d * v) * (d * (a + b * v ^ 3) ^ (3⁻¹ : ℂ))⁻¹) * s⁻¹) * (2 * q ^ 2 * c ^ 2)⁻¹ +
+    HasDerivAt (fun v => -1 * d * ComplexFunctions.arctan ((1 + 2 * q * v * ((a + b * v ^ 3) ^ (3⁻¹ : ℂ))⁻¹) * s⁻¹) * (2 * s * q ^ 2 * c ^ 2)⁻¹ +
+        s * d * ComplexFunctions.arctan ((1 + 2 * q * (2 * c + d * v) * (d * (a + b * v ^ 3) ^ (3⁻¹ : ℂ))⁻¹) * s⁻¹) * (2 * q ^ 2 * c ^ 2)⁻¹ +
         -1 * d * Complex.log (c + d * v) * (2 * q ^ 2 * c ^ 2)⁻¹ + -1 * d * Complex.log (q * v + -1 * (a + b * v ^ 3) ^ (3⁻¹ : ℂ)) * (4 * q ^ 2 * c ^ 2)⁻¹ +
         3 * d * Complex.log (q * (2 * c + d * v) + -1 * d * (a + b * v ^ 3) ^ (3⁻¹ : ℂ)) * (4 * q ^ 2 * c ^ 2)⁻¹)
       ((c + d * t) * ((a + b * t ^ 3) ^ (3⁻¹ : ℂ)) ^ 2)⁻¹ t := by
@@ -183,7 +183,7 @@ theorem hasDerivAt_complex_linear_reciprocal_cubic_root {k : ℂ} (hu : a + b * 
     (h1 : 1 + ((1 + -1 * k * q * (c + -1 * d * t) * (d * (a + b * t ^ 3) ^ (3⁻¹ : ℂ))⁻¹) * s⁻¹) ^ 2 ∈ Complex.slitPlane)
     (h2 : (c + d * t) ^ 2 * (c + -1 * d * t) ∈ Complex.slitPlane)
     (h3 : q * (c + -1 * d * t) + k ^ 2 * d * (a + b * t ^ 3) ^ (3⁻¹ : ℂ) ∈ Complex.slitPlane) :
-    HasDerivAt (fun v => s * Complex.arctan ((1 + -1 * k * q * (c + -1 * d * v) * (d * (a + b * v ^ 3) ^ (3⁻¹ : ℂ))⁻¹) * s⁻¹) * (2 * k * q * c)⁻¹ +
+    HasDerivAt (fun v => s * ComplexFunctions.arctan ((1 + -1 * k * q * (c + -1 * d * v) * (d * (a + b * v ^ 3) ^ (3⁻¹ : ℂ))⁻¹) * s⁻¹) * (2 * k * q * c)⁻¹ +
         Complex.log ((c + d * v) ^ 2 * (c + -1 * d * v)) * (4 * k * q * c)⁻¹ +
         -1 * 3 * Complex.log (q * (c + -1 * d * v) + k ^ 2 * d * (a + b * v ^ 3) ^ (3⁻¹ : ℂ)) * (4 * k * q * c)⁻¹)
       ((c + d * t) * (a + b * t ^ 3) ^ (3⁻¹ : ℂ))⁻¹ t := by

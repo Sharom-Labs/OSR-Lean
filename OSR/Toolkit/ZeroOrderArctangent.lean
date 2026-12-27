@@ -19,7 +19,7 @@ theorem arctan_zero_order_pow (E : HeadInterpretation ℂ) (v c n : ℂ) (hn : n
 
 /-- Set the angle to `1+i` in both formulas, and the base of the outer power to 1. -/
 def zeroOrderArctanEnv (cot : Bool) (s : String) : ℂ :=
-  if s = "n" then 0 else if s = "a" then 1 - Complex.arctan (1 + Complex.I)
+  if s = "n" then 0 else if s = "a" then 1 - ComplexFunctions.arctan (1 + Complex.I)
   else if s = "c" then if cot then (1 + Complex.I)⁻¹ else 1 + Complex.I else 1
 
 /-- The new rule covers a source defined near `x=1` even though the old condition fails. -/

@@ -3,6 +3,7 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_10.StatedRules001To024AndUnreleasedRule027
 public import OSR.Rubi.Chapter04.Section04_03_10.StatedRules005To028
+import OSR.ComplexArctan
 import OSR.FractionalPower.PrincipalValues.Refutations
 import OSR.Heads.EllipticF
 import OSR.Toolkit.ComplexSquareRoots
@@ -124,22 +125,22 @@ theorem rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReduction_not_holds_compl
     ¬rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReduction.HoldsForAllExponents .complex := by
   intro h
   let env : String → ℂ := fun s => if s = "a" then 1 else if s = "b" then Complex.I else
-    if s = "e" then Complex.arctan (-7 * Complex.I) else if s = "c" ∨ s = "d" ∨ s = "f" then 1 else 0
+    if s = "e" then ComplexFunctions.arctan (-7 * Complex.I) else if s = "c" ∨ s = "d" ∨ s = "f" then 1 else 0
   have hc : ∀ c ∈ rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReduction.conditions, ConditionHoldsWithPowers
       FieldInterpretation.complex PowerExtension.complex env c := by
     norm_num [rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReduction, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
       PowerExtension.complex, env, Complex.cpow_ofNat, mul_pow, Complex.I_sq]
-  have ht : Complex.tan (Complex.arctan (-7 * Complex.I)) = -7 * Complex.I :=
-    Complex.tan_arctan (by intro h; have := congrArg Complex.im h; norm_num at this)
+  have ht : Complex.tan (ComplexFunctions.arctan (-7 * Complex.I)) = -7 * Complex.I :=
+    ComplexFunctions.tan_arctan (by intro h; have := congrArg Complex.im h; norm_num at this)
       (by intro h; have := congrArg Complex.im h; norm_num at this)
-  have hc0 : Complex.cos (Complex.arctan (-7 * Complex.I)) ≠ 0 := by
+  have hc0 : Complex.cos (ComplexFunctions.arctan (-7 * Complex.I)) ≠ 0 := by
     intro h
-    have h' : Complex.tan (Complex.arctan (-7 * Complex.I)) = 0 := by rw [Complex.tan, h, div_zero]
+    have h' : Complex.tan (ComplexFunctions.arctan (-7 * Complex.I)) = 0 := by rw [Complex.tan, h, div_zero]
     rw [ht] at h'
     exact mul_ne_zero (by norm_num) Complex.I_ne_zero h'
   have he : (1 : ℂ) + Complex.I * (-7 * Complex.I) = 8 := by
     linear_combination -7 * Complex.I_sq
-  have hr : (1 : ℂ) + Complex.I * Complex.tan (Complex.arctan (-7 * Complex.I)) ∈ Complex.slitPlane := by
+  have hr : (1 : ℂ) + Complex.I * Complex.tan (ComplexFunctions.arctan (-7 * Complex.I)) ∈ Complex.slitPlane := by
     rw [ht, he]
     exact Or.inl (by norm_num)
   have hNear := near_complex_tangent_root hc0 hr
@@ -163,7 +164,7 @@ theorem rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReduction_not_holds_compl
   norm_num [rubi04_03_10Rule021LinearTimesSqrtOfLinearInTanReduction, DefinedWithPowers, evalWithPowers, DefinedArgumentsWithPowers, evalArgumentsWithPowers,
     env, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
     Complex.I_sq, Function.update, complex_sqrt_one, PowerDerivativeLaws.complex.pow_neg_one] at hI
-  have ht' : Complex.tan (Complex.arctan (-(7 * Complex.I))) = -(7 * Complex.I) := by simpa using ht
+  have ht' : Complex.tan (ComplexFunctions.arctan (-(7 * Complex.I))) = -(7 * Complex.I) := by simpa using ht
   have he' : (1 : ℂ) + Complex.I * (-(7 * Complex.I)) = 8 := by simpa using he
   rw [ht', he', hs, mul_assoc, mul_inv_cancel₀ hn, mul_one] at hI
   norm_num [Complex.mem_slitPlane_iff] at hI

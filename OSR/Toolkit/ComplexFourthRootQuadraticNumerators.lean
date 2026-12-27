@@ -22,7 +22,7 @@ theorem hasDerivAt_fourth_root_quadratic_square_pos {W : ℂ → ℂ} {a b c d q
     (d0 : d ≠ 0) (hc : b * c = 2 * a * d) (J0 : c + d * t ^ 2 ≠ 0)
     (h1 : 1 + 1 * ((b + q ^ 2 * W t ^ 2) * (q ^ 3 * t * W t)⁻¹) ^ 2 ∈ Complex.slitPlane)
     (h2 : 1 + -1 * ((b - q ^ 2 * W t ^ 2) * (q ^ 3 * t * W t)⁻¹) ^ 2 ∈ Complex.slitPlane) :
-    HasDerivAt (fun v => -b * (a * d * q ^ 3)⁻¹ * Complex.arctan ((b + q ^ 2 * W v ^ 2) * (q ^ 3 * v * W v)⁻¹) +
+    HasDerivAt (fun v => -b * (a * d * q ^ 3)⁻¹ * ComplexFunctions.arctan ((b + q ^ 2 * W v ^ 2) * (q ^ 3 * v * W v)⁻¹) +
       b * (a * d * q ^ 3)⁻¹ * ComplexFunctions.arctanh ((b - q ^ 2 * W v ^ 2) * (q ^ 3 * v * W v)⁻¹)) (t ^ 2 * (W t ^ 3 * (c + d * t ^ 2))⁻¹) t := by
   have a0 : a ≠ 0 := fun h => pow_ne_zero 2 b0 (by rw [← hq, h, mul_zero])
   have D0 : q ^ 3 * t * W t ≠ 0 := mul_ne_zero (mul_ne_zero (pow_ne_zero 3 q0) t0) W0
@@ -82,7 +82,7 @@ theorem hasDerivAt_fourth_root_quadratic_square_neg {W : ℂ → ℂ} {a b c d q
     (hW4 : W t ^ 4 = a + b * t ^ 2) (hq : q ^ 4 * a = -b ^ 2) (b0 : b ≠ 0) (q0 : q ≠ 0) (W0 : W t ≠ 0) (hr : r ^ 2 = 2)
     (d0 : d ≠ 0) (hc : b * c = 2 * a * d) (J0 : c + d * t ^ 2 ≠ 0)
     (h1 : 1 + 1 * (q * t * (r * W t)⁻¹) ^ 2 ∈ Complex.slitPlane) (h2 : 1 + -1 * (q * t * (r * W t)⁻¹) ^ 2 ∈ Complex.slitPlane) :
-    HasDerivAt (fun v => -b * (r * a * d * q ^ 3)⁻¹ * Complex.arctan (q * v * (r * W v)⁻¹) +
+    HasDerivAt (fun v => -b * (r * a * d * q ^ 3)⁻¹ * ComplexFunctions.arctan (q * v * (r * W v)⁻¹) +
       b * (r * a * d * q ^ 3)⁻¹ * ComplexFunctions.arctanh (q * v * (r * W v)⁻¹)) (t ^ 2 * (W t ^ 3 * (c + d * t ^ 2))⁻¹) t := by
   have a0 : a ≠ 0 := fun h => pow_ne_zero 2 b0 (by rw [← neg_neg (b ^ 2), ← hq, h, mul_zero, neg_zero])
   have r0 : r ≠ 0 := fun h => by norm_num [h] at hr
@@ -119,7 +119,7 @@ theorem hasDerivAt_fourth_root_quadratic_first_power {W : ℂ → ℂ} {a b c d 
     (hW4 : W t ^ 4 = a + b * t ^ 2) (hq : q ^ 4 = a) (b0 : b ≠ 0) (q0 : q ≠ 0) (W0 : W t ≠ 0) (hr : r ^ 2 = 2)
     (d0 : d ≠ 0) (hc : b * c = 2 * a * d) (J0 : c + d * t ^ 2 ≠ 0)
     (h1 : 1 + 1 * ((q ^ 2 - W t ^ 2) * (r * q * W t)⁻¹) ^ 2 ∈ Complex.slitPlane) (h2 : 1 + -1 * ((q ^ 2 + W t ^ 2) * (r * q * W t)⁻¹) ^ 2 ∈ Complex.slitPlane) :
-    HasDerivAt (fun v => -(r * q * d)⁻¹ * Complex.arctan ((q ^ 2 - W v ^ 2) * (r * q * W v)⁻¹) +
+    HasDerivAt (fun v => -(r * q * d)⁻¹ * ComplexFunctions.arctan ((q ^ 2 - W v ^ 2) * (r * q * W v)⁻¹) +
       -(r * q * d)⁻¹ * ComplexFunctions.arctanh ((q ^ 2 + W v ^ 2) * (r * q * W v)⁻¹)) (t * (W t * (c + d * t ^ 2))⁻¹) t := by
   have r0 : r ≠ 0 := fun h => by norm_num [h] at hr
   have D0 : r * q * W t ≠ 0 := mul_ne_zero (mul_ne_zero r0 q0) W0

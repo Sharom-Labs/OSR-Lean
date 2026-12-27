@@ -6,7 +6,7 @@ public import OSR.ComplexArctan
 
 open Complex OSR
 
-example : HasStrictDerivAt Complex.arctan (1 / (1 + (2 * I + 1) ^ 2)) (2 * I + 1) := by
+example : HasStrictDerivAt ComplexFunctions.arctan (1 / (1 + (2 * I + 1) ^ 2)) (2 * I + 1) := by
   apply hasStrictDerivAt_complex_arctan
   left
   simp
@@ -40,5 +40,5 @@ example : (1 + (I / 2) * I) / (1 - (I / 2) * I) ∈ slitPlane := by
   norm_num
 
 example {z : ℂ} (hz : z.re ≠ 0 ∨ (-1 < z.im ∧ z.im < 1)) :
-    HasStrictDerivAt Complex.arctan (1 / (1 + z ^ (2 : ℤ))) z := by
+    HasStrictDerivAt ComplexFunctions.arctan (1 / (1 + z ^ (2 : ℤ))) z := by
   simpa using (hasStrictDerivAt_complex_arctan hz)

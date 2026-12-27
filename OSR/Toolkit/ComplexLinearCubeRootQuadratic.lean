@@ -46,7 +46,7 @@ theorem hasDerivAt_complex_linear_cube_root {a b c d k s t : ℂ} (hs : s ^ 2 = 
     (b0 : b ≠ 0) (c0 : c ≠ 0) (d0 : d ≠ 0) (k0 : k ≠ 0) (hu : a + b * t ^ 2 ∈ Complex.slitPlane)
     (h1 : 1 + (s⁻¹ + 2 * b * (c + -1 * d * t) * (s * c * k * (a + b * t ^ 2) ^ (3⁻¹ : ℂ))⁻¹) ^ 2 ∈ Complex.slitPlane) (h2 : c + d * t ∈ Complex.slitPlane)
     (h3 : b * c + -1 * b * d * t + -1 * c * k * (a + b * t ^ 2) ^ (3⁻¹ : ℂ) ∈ Complex.slitPlane) :
-    HasDerivAt (fun v => -1 * s * b * d * Complex.arctan (s⁻¹ + 2 * b * (c + -1 * d * v) * (s * c * k * (a + b * v ^ 2) ^ (3⁻¹ : ℂ))⁻¹) * (c ^ 2 * k ^ 2)⁻¹ +
+    HasDerivAt (fun v => -1 * s * b * d * ComplexFunctions.arctan (s⁻¹ + 2 * b * (c + -1 * d * v) * (s * c * k * (a + b * v ^ 2) ^ (3⁻¹ : ℂ))⁻¹) * (c ^ 2 * k ^ 2)⁻¹ +
         -1 * 3 * b * d * Complex.log (c + d * v) * (2 * c ^ 2 * k ^ 2)⁻¹ +
         3 * b * d * Complex.log (b * c + -1 * b * d * v + -1 * c * k * (a + b * v ^ 2) ^ (3⁻¹ : ℂ)) * (2 * c ^ 2 * k ^ 2)⁻¹)
       (((c + d * t) * (a + b * t ^ 2) ^ (3⁻¹ : ℂ))⁻¹) t := by

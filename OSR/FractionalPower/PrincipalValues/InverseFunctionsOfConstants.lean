@@ -14,7 +14,7 @@ public import OSR.FractionalPower.PrincipalValues.Transfer
 functions of constants undefined on their cuts.  A statement with it is one with `PrincipalDomain.complex` if the integrand
 and the conditions have no inverse function of a constant (`CalculusRule.hasNoConstantArguments`).
 
-Two facts about Mathlib's `Complex.arctan` at the end say where its value is a placeholder, and that it is not odd on its cuts.
+Two facts about Mathlib's `ComplexFunctions.arctan` at the end say where its value is a placeholder, and that it is not odd on its cuts.
 -/
 
 namespace OSR.FractionalPower
@@ -248,29 +248,5 @@ theorem holdsOnDomainOffBranchCuts_of_complexRoots {r : CalculusRule} (hb : r.ha
     (fun _ _ _ => hasValueOffCuts_of_complexRoots) h
 
 end
-
-/-! ## Mathlib's `arctan` on its cuts -/
-
-/-- At `i` and `-i`, where `arctan` has no value, Mathlib's formula gives 0. -/
-theorem arctan_I_eq_zero : Complex.arctan Complex.I = 0 ∧ Complex.arctan (-Complex.I) = 0 := by
-  constructor <;> simp [Complex.arctan, Complex.I_mul_I]
-
-/-- Mathlib's `arctan` is not odd on its cuts: `arctan (-2 i)` and `arctan (2 i)` both have the real part `π / 2`. -/
-theorem arctan_neg_two_mul_I_ne : Complex.arctan (-(2 * Complex.I)) ≠ -Complex.arctan (2 * Complex.I) := by
-  have h1 : (1 + -(2 * Complex.I) * Complex.I) / (1 - -(2 * Complex.I) * Complex.I) = ((-3 : ℝ) : ℂ) := by
-    rw [show (1 : ℂ) + -(2 * Complex.I) * Complex.I = 3 by linear_combination (-2) * Complex.I_mul_I,
-      show (1 : ℂ) - -(2 * Complex.I) * Complex.I = -1 by linear_combination 2 * Complex.I_mul_I]
-    norm_num
-  have h2 : (1 + 2 * Complex.I * Complex.I) / (1 - 2 * Complex.I * Complex.I) = ((-3⁻¹ : ℝ) : ℂ) := by
-    rw [show (1 : ℂ) + 2 * Complex.I * Complex.I = -1 by linear_combination 2 * Complex.I_mul_I,
-      show (1 : ℂ) - 2 * Complex.I * Complex.I = 3 by linear_combination (-2) * Complex.I_mul_I]
-    norm_num
-  have re : ∀ w : ℂ, (-Complex.I / 2 * w).re = w.im / 2 := fun w => by
-    simp [Complex.mul_re, Complex.div_re, Complex.div_im, Complex.normSq]; ring
-  intro h
-  have h := congrArg Complex.re h
-  rw [Complex.neg_re, Complex.arctan, Complex.arctan, h1, h2, re, re, Complex.log_im, Complex.log_im,
-    Complex.arg_ofReal_of_neg (by norm_num), Complex.arg_ofReal_of_neg (by norm_num)] at h
-  linarith [Real.pi_pos]
 
 end OSR.FractionalPower

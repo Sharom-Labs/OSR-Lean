@@ -50,45 +50,12 @@ theorem re_div_and_re_mul_pos_of_sq_add_sq {p q : ℂ} (hp : 0 < p.re) (hq : 0 <
 
 theorem complex_sqrt_sq (z : ℂ) : ComplexFunctions.sqrt z ^ 2 = z := by simp [ComplexFunctions.sqrt]
 
-/-- `ln (1 + i y) - ln (1 - i y) = 2 i arctan y`, for `Re y > 0`. -/
-theorem complex_log_sub_log_eq_arctan {y : ℂ} (h : 0 < y.re) :
+/-- `ln (1 + i y) - ln (1 - i y) = 2 i arctan y`. -/
+theorem complex_log_sub_log_eq_arctan (y : ℂ) :
     Complex.log (1 + Complex.I * y) - Complex.log (1 - Complex.I * y) =
-      2 * Complex.I * Complex.arctan y := by
-  have i1 : (1 + Complex.I * y).im = y.re := by simp
-  have i2 : (1 - Complex.I * y).im = -y.re := by simp
-  have r1 : (1 + Complex.I * y).re = 1 - y.im := by simp; ring
-  have r2 : (1 - Complex.I * y).re = 1 + y.im := by simp
-  have n1 : 1 + Complex.I * y ≠ 0 := fun e => by rw [e] at i1; simp at i1; linarith
-  have n2 : 1 - Complex.I * y ≠ 0 := fun e => by rw [e] at i2; simp at i2; linarith
-  have e : Complex.exp (Complex.log (1 + Complex.I * y) - Complex.log (1 - Complex.I * y)) =
-      (1 + y * Complex.I) / (1 - y * Complex.I) := by
-    rw [Complex.exp_sub, Complex.exp_log n1, Complex.exp_log n2, mul_comm y]
-  have a1 : 0 < Complex.arg (1 + Complex.I * y) :=
-    lt_of_le_of_ne (Complex.arg_nonneg_iff.2 (i1 ▸ h.le)) fun h0 => by
-      have := (Complex.arg_eq_zero_iff.1 h0.symm).2
-      rw [i1] at this; linarith
-  have a2 : Complex.arg (1 - Complex.I * y) < 0 := Complex.arg_neg_iff.2 (by rw [i2]; linarith)
-  have a3 := Complex.arg_le_pi (1 + Complex.I * y)
-  have a4 := Complex.neg_pi_lt_arg (1 - Complex.I * y)
-  have a5 : Complex.arg (1 + Complex.I * y) - Complex.arg (1 - Complex.I * y) ≤ Real.pi := by
-    by_contra h5
-    have h6 : Real.sin (Complex.arg (1 + Complex.I * y) - Complex.arg (1 - Complex.I * y)) < 0 := by
-      rw [← neg_pos, ← Real.sin_sub_pi]
-      exact Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)
-    rw [Real.sin_sub, Complex.sin_arg, Complex.sin_arg, Complex.cos_arg n1, Complex.cos_arg n2, i1,
-      i2, r1, r2] at h6
-    have p1 := norm_pos_iff.2 n1
-    have p2 := norm_pos_iff.2 n2
-    rw [show y.re / ‖1 + Complex.I * y‖ * ((1 + y.im) / ‖1 - Complex.I * y‖) -
-      (1 - y.im) / ‖1 + Complex.I * y‖ * (-y.re / ‖1 - Complex.I * y‖) =
-        2 * y.re / (‖1 + Complex.I * y‖ * ‖1 - Complex.I * y‖) by field_simp; ring] at h6
-    exact absurd h6 (not_lt.2 (by positivity))
-  rw [Complex.arctan, ← e, Complex.log_exp]
-  · linear_combination (Complex.log (1 + Complex.I * y) - Complex.log (1 - Complex.I * y)) *
-      Complex.I_sq
-  all_goals
-    rw [Complex.sub_im, Complex.log_im, Complex.log_im]
-    linarith [Real.pi_pos]
+      2 * Complex.I * ComplexFunctions.arctan y := by
+  rw [ComplexFunctions.arctan_eq_logs]
+  linear_combination (Complex.log (1 + Complex.I * y) - Complex.log (1 - Complex.I * y)) * Complex.I_sq
 
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
   {L : 𝕜 → 𝕜 → 𝕜} {D : Set 𝕜} {i t : 𝕜}
@@ -178,8 +145,8 @@ theorem SqrtRatioDerivativeLaws.complex (E : HeadInterpretation ℂ) {L : ℂ �
     · have := (hasStrictDerivAt_complex_arctan (.inl h3.ne')).hasDerivAt
       rwa [one_div] at this
     · rw [pl.one _ m1, pl.one _ m2, show 1 - -(Complex.I * y) = 1 + Complex.I * y by ring]
-      change -Complex.log _ - -Complex.log _ = -(2 * Complex.I * Complex.arctan y)
-      linear_combination -complex_log_sub_log_eq_arctan h3
+      change -Complex.log _ - -Complex.log _ = -(2 * Complex.I * ComplexFunctions.arctan y)
+      linear_combination -complex_log_sub_log_eq_arctan _
   · have h1 := hs _ h.1.1 h.1.2
     have h2 := hs _ h.2.1 h.2.2
     have h3 : u.re ≠ 0 ∨ (-1 < u.im ∧ u.im < 1) := by

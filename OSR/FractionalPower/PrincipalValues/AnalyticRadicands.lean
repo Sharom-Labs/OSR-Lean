@@ -113,7 +113,7 @@ theorem analyticAt_inverse_function {o : UnaryOperation} {z : ℂ}
       (ArccoshDerivativeLaws.complex.arccosh w hw (by
         rw [neg_add_eq_sub]; exact Complex.slitPlane_ne_zero hw)).differentiableAt
 
-theorem analyticAt_arctan {z : ℂ} (h : 1 + z ^ 2 ∈ Complex.slitPlane) : AnalyticAt ℂ Complex.arctan z :=
+theorem analyticAt_arctan {z : ℂ} (h : 1 + z ^ 2 ∈ Complex.slitPlane) : AnalyticAt ℂ ComplexFunctions.arctan z :=
   DifferentiableOn.analyticAt (s := {w : ℂ | 1 + w ^ 2 ∈ Complex.slitPlane})
     (fun w hw => (hasDerivAt_arctan_comp_of_mem_slitPlane (hasDerivAt_id w) hw).differentiableAt.differentiableWithinAt)
     ((Complex.isOpen_slitPlane.preimage (by fun_prop : Continuous fun w : ℂ => 1 + w ^ 2)).mem_nhds h)
@@ -160,7 +160,7 @@ theorem analyticAt_of_hasValueOffCuts (hx : x ∈ V) (env : String → ℂ) (t :
         | (have hf := ih h (hd.mono fun _ h => h.1)
            have h0 := hd.self_of_nhds.2
            first
-             | exact AnalyticAt.comp (g := Complex.arctan) (analyticAt_arctan h0) hf
+             | exact AnalyticAt.comp (g := ComplexFunctions.arctan) (analyticAt_arctan h0) hf
              | exact inverse .arctanh (by simp) h0 hf
              | exact inverse .arcsin (by simp) h0 hf
              | exact inverse .arccos (by simp) h0 hf
