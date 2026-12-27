@@ -3,6 +3,7 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_01_05.StatedRules029To060AndUnreleasedRules058To059
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.Nonconstant
 import OSR.Toolkit.SharedIntegrals
 
@@ -31,6 +32,8 @@ def rubi03_01_05Rule059PolynomialTimesPowerOfFunctionOfLinearTimesLinearInLogOfX
     legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:3 Logarithms/3.1.5 u (a+b log(c x^n))^p.m:59"
     offCutComplex := []
     conditions := [] }
+
+def rubi03_01_05Rule059PolynomialTimesPowerOfFunctionOfLinearTimesLinearInLogOfXPowerByPartsWithoutRealSelectors.heads : List HeadSemantics := []
 
 /-- The same parts formula on a moving-logarithm chart. -/
 def rubi03_01_05Rule059PolynomialTimesPowerOfFunctionOfLinearTimesLinearInLogOfXPowerByPartsWithMovingLogarithm : CalculusRule :=
@@ -76,8 +79,9 @@ private theorem shared_log_function0_of_laws [CharZero 𝕜] (L : Interpretation
   repeat' apply And.intro
   all_goals first | assumption | tauto | ring1 | (simp only [r5]; field_simp; ring1)
 
-theorem rubi03_01_05Rule059PolynomialTimesPowerOfFunctionOfLinearTimesLinearInLogOfXPowerByPartsWithoutRealSelectors_holds_real : rubi03_01_05Rule059PolynomialTimesPowerOfFunctionOfLinearTimesLinearInLogOfXPowerByPartsWithoutRealSelectors.HoldsForAllExponents .real :=
-  shared_log_function0_of_laws InterpretationLaws.real LogDerivativeLaws.real _
+theorem rubi03_01_05Rule059PolynomialTimesPowerOfFunctionOfLinearTimesLinearInLogOfXPowerByPartsWithoutRealSelectors_holds_real : rubi03_01_05Rule059PolynomialTimesPowerOfFunctionOfLinearTimesLinearInLogOfXPowerByPartsWithoutRealSelectors.HoldsForAllExponentsWithHeads rubi03_01_05Rule059PolynomialTimesPowerOfFunctionOfLinearTimesLinearInLogOfXPowerByPartsWithoutRealSelectors.heads .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi03_01_05Rule059PolynomialTimesPowerOfFunctionOfLinearTimesLinearInLogOfXPowerByPartsWithoutRealSelectors.heads],
+    fun E _ => shared_log_function0_of_laws (.realWithHeads E) (LogDerivativeLaws.real_with_heads E) _⟩
 
 theorem rubi03_01_05Rule059PolynomialTimesPowerOfFunctionOfLinearTimesLinearInLogOfXPowerByPartsWithMovingLogarithm_holds_complex : rubi03_01_05Rule059PolynomialTimesPowerOfFunctionOfLinearTimesLinearInLogOfXPowerByPartsWithMovingLogarithm.HoldsForAllExponentsWithHeads rubi03_01_05Rule059PolynomialTimesPowerOfFunctionOfLinearTimesLinearInLogOfXPowerByPartsWithMovingLogarithm.heads .complex := .of_off_all_cuts (by decide) <|
   holdsOffAllCutsWithHeads_shared_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_05Rule059PolynomialTimesPowerOfFunctionOfLinearTimesLinearInLogOfXPowerByPartsWithMovingLogarithm.heads])
@@ -129,6 +133,8 @@ def rubi03_01_05UnreleasedRule058PolynomialTimesPowerOfFunctionOfLinearTimesLine
     offCutComplex := []
     conditions := [] }
 
+def rubi03_01_05UnreleasedRule058PolynomialTimesPowerOfFunctionOfLinearTimesLinearInLogOfXPowerByPartsWithoutRealSelectors.heads : List HeadSemantics := []
+
 /-- The same parts formula on a moving-logarithm chart. -/
 def rubi03_01_05UnreleasedRule058PolynomialTimesPowerOfFunctionOfLinearTimesLinearInLogOfXPowerByPartsWithMovingLogarithm : CalculusRule :=
   { rubi03_01_05UnreleasedRule058PolynomialTimesPowerOfFunctionOfLinearTimesLinearInLogOfXPowerByParts with
@@ -174,8 +180,9 @@ private theorem shared_log_function1_of_laws [CharZero 𝕜] (L : Interpretation
   repeat' apply And.intro
   all_goals first | assumption | tauto | ring1 | (simp only [r5]; field_simp; ring1)
 
-theorem rubi03_01_05UnreleasedRule058PolynomialTimesPowerOfFunctionOfLinearTimesLinearInLogOfXPowerByPartsWithoutRealSelectors_holds_real : rubi03_01_05UnreleasedRule058PolynomialTimesPowerOfFunctionOfLinearTimesLinearInLogOfXPowerByPartsWithoutRealSelectors.HoldsForAllExponents .real :=
-  shared_log_function1_of_laws InterpretationLaws.real LogDerivativeLaws.real _
+theorem rubi03_01_05UnreleasedRule058PolynomialTimesPowerOfFunctionOfLinearTimesLinearInLogOfXPowerByPartsWithoutRealSelectors_holds_real : rubi03_01_05UnreleasedRule058PolynomialTimesPowerOfFunctionOfLinearTimesLinearInLogOfXPowerByPartsWithoutRealSelectors.HoldsForAllExponentsWithHeads rubi03_01_05UnreleasedRule058PolynomialTimesPowerOfFunctionOfLinearTimesLinearInLogOfXPowerByPartsWithoutRealSelectors.heads .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi03_01_05UnreleasedRule058PolynomialTimesPowerOfFunctionOfLinearTimesLinearInLogOfXPowerByPartsWithoutRealSelectors.heads],
+    fun E _ => shared_log_function1_of_laws (.realWithHeads E) (LogDerivativeLaws.real_with_heads E) _⟩
 
 theorem rubi03_01_05UnreleasedRule058PolynomialTimesPowerOfFunctionOfLinearTimesLinearInLogOfXPowerByPartsWithMovingLogarithm_holds_complex : rubi03_01_05UnreleasedRule058PolynomialTimesPowerOfFunctionOfLinearTimesLinearInLogOfXPowerByPartsWithMovingLogarithm.HoldsForAllExponentsWithHeads rubi03_01_05UnreleasedRule058PolynomialTimesPowerOfFunctionOfLinearTimesLinearInLogOfXPowerByPartsWithMovingLogarithm.heads .complex := .of_off_all_cuts (by decide) <|
   holdsOffAllCutsWithHeads_shared_integrals_off_branch_cuts (by decide) (by simp [AllHeadsHaveMeaning, rubi03_01_05UnreleasedRule058PolynomialTimesPowerOfFunctionOfLinearTimesLinearInLogOfXPowerByPartsWithMovingLogarithm.heads])
