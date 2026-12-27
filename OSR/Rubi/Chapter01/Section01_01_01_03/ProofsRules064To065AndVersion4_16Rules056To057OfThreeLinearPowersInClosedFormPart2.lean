@@ -113,6 +113,11 @@ theorem rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedForm_not_holds_o
     ¬ CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedForm.heads rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedForm .complex :=
   rubi01_01_01_03Rule064ThreeLinearPowersClosedForm_not_holds_off_all_cuts
 
+/-- The 4.16 copy has the same zero affine determinant, even with principal values. -/
+theorem rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedForm_not_holds_complex :
+    ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedForm.heads rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedForm .complex :=
+  rubi01_01_01_03Rule064ThreeLinearPowersClosedForm_not_holds_complex
+
 /-- The same coincident-factor counterexample applies to the version 4.16 formula. -/
 theorem rubi01_01_01_03Version4_16Rule057ThreeLinearPowersClosedForm_not_holds_complex :
     ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule057ThreeLinearPowersClosedForm.heads rubi01_01_01_03Version4_16Rule057ThreeLinearPowersClosedForm .complex := OSR.Calculus.CalculusRule.HoldsForAllExponentsWithHeads.not_of_off_all_cuts (by decide) <|

@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_03_02.ProofsPalindromicQuarticComplex
 public import OSR.Rubi.Chapter01.Section01_03_02.ProofsPalindromicQuarticReal -- shake: keep (the layout also finds the real proofs here)
+import OSR.FractionalPower.PrincipalValues.Refutations
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCuts
 import OSR.Toolkit.ComplexSquareRoots
@@ -153,5 +154,58 @@ theorem rubi01_03_02Rule017QuadraticBinomialOverProductOfQuadraticAndSqrtQuartic
 theorem rubi01_03_02Rule018QuadraticBinomialOverProductOfQuadraticAndSqrtQuarticClosedForm_not_holds_off_all_cuts :
     ¬ rubi01_03_02Rule018QuadraticBinomialOverProductOfQuadraticAndSqrtQuarticClosedForm.HoldsOffAllCuts .complex :=
   pal_complex_refute false
+
+private theorem pal_principal_refute (positive : Bool) :
+    ¬ (palindromicRule positive).HoldsForAllExponents .complex := by
+  let v := palindromicComplexSample positive false false
+  intro h
+  have hK : (palindromicRule positive).ConstantsAreOffCuts .none v := by
+    cases positive <;>
+      constants_off_cuts [palindromicRule,
+        rubi01_03_02Rule017QuadraticBinomialOverProductOfQuadraticAndSqrtQuarticClosedForm,
+        rubi01_03_02Rule018QuadraticBinomialOverProductOfQuadraticAndSqrtQuarticClosedForm,
+        v, palindromicComplexSample, Complex.cpow_two, complex_sqrt_one]
+  have hshape : (palindromicRule positive).shape = .antideriv := by cases positive <;> rfl
+  have hx : (palindromicRule positive).x = "x" := by cases positive <;> rfl
+  have hA := antiderivative_of_constants_off_cuts (E := .none) hshape h hK
+  rw [hx] at hA
+  refine (show ¬ DefinedWithPowers FieldInterpretation.complex PowerExtension.complex
+      (Function.update v "x" 0) (palindromicRule positive).result from ?_) (hA ?_ 0 ?_).1.self_of_nhds
+  · cases positive <;> intro h
+    · have hn := h.2.2.2
+      norm_num [evalWithPowers, FieldInterpretation.complex, PowerExtension.complex, Function.update, v,
+        palindromicComplexSample, Complex.cpow_ofNat, Complex.cpow_neg, Complex.cpow_one, complex_sqrt_one,
+        Complex.mem_slitPlane_iff] at hn
+    · have hn := h.2.2
+      norm_num [evalWithPowers, FieldInterpretation.complex, PowerExtension.complex, Function.update, v,
+        palindromicComplexSample, Complex.cpow_ofNat, Complex.cpow_neg, Complex.cpow_one, complex_sqrt_one,
+        Complex.mul_re, Complex.mul_im, Complex.add_re, Complex.add_im, Complex.mem_slitPlane_iff, pow_two] at hn
+  · cases positive <;> norm_num [palindromicRule,
+      rubi01_03_02Rule017QuadraticBinomialOverProductOfQuadraticAndSqrtQuarticClosedForm,
+      rubi01_03_02Rule018QuadraticBinomialOverProductOfQuadraticAndSqrtQuarticClosedForm,
+      v, palindromicComplexSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
+      FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads, Complex.cpow_ofNat]
+  · have ha : v "a" ≠ 0 := by norm_num [v, palindromicComplexSample]
+    have hd : v "d" ≠ 0 := by norm_num [v, palindromicComplexSample]
+    have he : v "e" = v "d" * v "b" / v "a" := by simp [v, palindromicComplexSample]
+    have hg : v "g" = -v "f" := by norm_num [v, palindromicComplexSample]
+    let a := v "a"; let b := v "b"; let k := palindromicK v
+    have hp : palindromicP a b k 0 ∈ Complex.slitPlane := Or.inl (by norm_num [a, v, palindromicComplexSample, palindromicP, palindromicQ])
+    have hq : palindromicQ a b 0 ≠ 0 := by norm_num [a, v, palindromicComplexSample, palindromicQ]
+    have hnP := (hasDerivAt_palindromic_p a b k 0).continuousAt (Complex.isOpen_slitPlane.mem_nhds hp)
+    have hnQ := (show ContinuousAt (palindromicQ a b) 0 from by unfold palindromicQ; fun_prop) (isOpen_ne.mem_nhds hq)
+    filter_upwards [hnP, hnQ] with x hxP hxQ
+    exact (palindromic_read_body _ PowerDerivativeLaws.complex positive v x ha hd he hg).1.mpr
+      ⟨⟨intValue_complex_two, .inl hxP⟩, hxQ, (complex_sqrt_eq_zero _).not.mpr (Complex.slitPlane_ne_zero hxP)⟩
+
+/-- At `a=c=d=f=1`, `b=e=4i`, `g=-1`, `x=0`, the `arctan` argument is `2i`. -/
+theorem rubi01_03_02Rule017QuadraticBinomialOverProductOfQuadraticAndSqrtQuarticClosedForm_not_holds_complex :
+    ¬ rubi01_03_02Rule017QuadraticBinomialOverProductOfQuadraticAndSqrtQuarticClosedForm.HoldsForAllExponents .complex :=
+  pal_principal_refute true
+
+/-- At `a=d=f=1`, `b=e=4`, `c=3`, `g=-1`, `x=0`, the `arctanh` argument is `2`. -/
+theorem rubi01_03_02Rule018QuadraticBinomialOverProductOfQuadraticAndSqrtQuarticClosedForm_not_holds_complex :
+    ¬ rubi01_03_02Rule018QuadraticBinomialOverProductOfQuadraticAndSqrtQuarticClosedForm.HoldsForAllExponents .complex :=
+  pal_principal_refute false
 
 end OSR.Rubi

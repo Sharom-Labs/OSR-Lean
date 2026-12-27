@@ -62,6 +62,35 @@ theorem rubi04_01_00_01Rule027SinPowerTimesSecPowerRewriting_holds_real : rubi04
   have n1 := A.ne_zero _ _ h4.self_of_nhds
   field_simp
 
+/-- The real scaled reciprocal has the same sign as its source base, regardless of order. -/
+def rubi04_01_00_01Rule027SinPowerTimesSecPowerRewritingWithoutOrderSelectors : CalculusRule :=
+  { rubi04_01_00_01Rule027SinPowerTimesSecPowerRewriting with
+    id := "integration.rubi04_01_00_01Rule027SinPowerTimesSecPowerRewritingWithoutOrderSelectors"
+    legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.0.1 (a sin)^m (b trg)^n:21"
+    conditions := [] }
+
+theorem rubi04_01_00_01Rule027SinPowerTimesSecPowerRewritingWithoutOrderSelectors_holds_real : rubi04_01_00_01Rule027SinPowerTimesSecPowerRewritingWithoutOrderSelectors.HoldsForAllExponents .real := by
+  have K := PowerDerivativeLaws.real
+  have A := PowerAlgebraLaws.real
+  have fc := TrigAndExpLaws.real
+  change ReductionHoldsForAllExponents FieldInterpretation.real PowerExtension.real "x" rubi04_01_00_01Rule027SinPowerTimesSecPowerRewritingWithoutOrderSelectors.conditions
+    rubi04_01_00_01Rule027SinPowerTimesSecPowerRewritingWithoutOrderSelectors.body rubi04_01_00_01Rule027SinPowerTimesSecPowerRewritingWithoutOrderSelectors.result
+      rubi04_01_00_01Rule027SinPowerTimesSecPowerRewritingWithoutOrderSelectors.integrals
+  intro env _ t hF
+  simp [rubi04_01_00_01Rule027SinPowerTimesSecPowerRewritingWithoutOrderSelectors, rubi04_01_00_01Rule027SinPowerTimesSecPowerRewriting, DefinedWithPowers, evalWithPowers, assignmentWithIntegralValues] at hF ⊢
+  generalize env "a" = a, env "b" = b, env "e" = e, env "f" = f, env "m" = m, env "n" = n at *
+  simp only [K.pow_neg_one] at *
+  obtain ⟨h1, h2, h3⟩ := hF
+  simp only [fc.sec_eq] at *
+  have h4 : ∀ᶠ x in 𝓝 t, PowerExtension.real.powDefined (b * FieldInterpretation.real.cos (e + f * x)) n :=
+    h3.mono fun x h => by simpa using Section04.real_powDefined_mul_inv h
+  refine ⟨⟨h1, h4, h4.mono fun x h => Or.inl (A.ne_zero _ _ h)⟩, fun Φ h => ⟨⟨h4, h2, h3⟩, ?_⟩⟩
+  refine Section04.hasDerivAt_mul_of_hasDerivAt_zero (Section04.hasDerivAt_real_pow_mul_pow_inv_zero (u := fun v => FieldInterpretation.real.cos (e + f * v))
+    (hasDerivAt_fun_comp (f := fun v => e + f * v) (fc.cos _) (((hasDerivAt_id' t).const_mul f).const_add e))
+    h4.self_of_nhds h3.self_of_nhds) h ?_
+  have n1 := A.ne_zero _ _ h4.self_of_nhds
+  field_simp
+
 end
 
 section

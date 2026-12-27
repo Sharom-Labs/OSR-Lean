@@ -2,6 +2,7 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_02_02_01.StatedRules014To041
 public import OSR.Toolkit.EllipticSingleArctanQuartic
+import OSR.FractionalPower.PrincipalValues.Refutations
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsExteriorArcsineOfInverseQuartic -- shake: keep (proof discovery)
 import OSR.Toolkit.ComplexSquareRoots
@@ -134,6 +135,35 @@ theorem rubi01_02_02_01Rule039OneOverSqrtQuarticTrinomialClosedForm_not_holds_of
       FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, intValue?_two_complex,
       intValue?_neg_one_complex, hx, Heads.sqrt_ne_zero_of_mem_slitPlane hx]
   have bad := (h.2 E hE linearArcsineQuarticSample hc 2 hF).1.self_of_nhds
+  norm_num [rubi01_02_02_01Rule039OneOverSqrtQuarticTrinomialClosedForm, linearArcsineQuarticSample, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers,
+    evalArgumentsWithPowers, K.pow_two, K.pow_neg_one, complex_pow4, FieldInterpretation.complex,
+    FieldInterpretation.withHeadInterpretation, intValue?_two_complex, linear_arcsine_quartic_sqrt_nine] at bad
+  have hn := bad.1.1
+  norm_num [Complex.mem_slitPlane_iff, Complex.inv_im, Complex.inv_re, Complex.normSq_apply,
+    Complex.mul_re, Complex.mul_im] at hn
+
+/-- With principal values, the new varying radicand is still on its cut. -/
+theorem rubi01_02_02_01Rule039OneOverSqrtQuarticTrinomialClosedForm_not_holds_complex :
+    ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_01Rule039OneOverSqrtQuarticTrinomialClosedForm.heads rubi01_02_02_01Rule039OneOverSqrtQuarticTrinomialClosedForm .complex := by
+  intro h
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  have K := PowerDerivativeLaws.complexWithHeads E
+  have hc : ∀ c ∈ rubi01_02_02_01Rule039OneOverSqrtQuarticTrinomialClosedForm.conditions, ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
+      (PowerExtension.complexWithHeads E) linearArcsineQuarticSample c := by
+    norm_num [rubi01_02_02_01Rule039OneOverSqrtQuarticTrinomialClosedForm, linearArcsineQuarticSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
+      K.pow_two, K.pow_neg_one, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
+      intValue?_two_complex, linear_arcsine_quartic_sqrt_nine, Complex.inv_im, Complex.inv_re, Complex.normSq_apply]
+  have ht : -2 + (2 : ℂ) ^ 2 + 2 ^ 4 ∈ Complex.slitPlane := by
+    norm_num [Complex.mem_slitPlane_iff, pow_succ, Complex.mul_re, Complex.mul_im]
+  have hF : ∀ᶠ x : ℂ in 𝓝 2, DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
+      (PowerExtension.complexWithHeads E) (Function.update linearArcsineQuarticSample "x" x) rubi01_02_02_01Rule039OneOverSqrtQuarticTrinomialClosedForm.body := by
+    filter_upwards [sample_quartic_near ht] with x hx
+    norm_num [rubi01_02_02_01Rule039OneOverSqrtQuarticTrinomialClosedForm, linearArcsineQuarticSample, DefinedWithPowers, evalWithPowers, K.pow_two, complex_pow4,
+      FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, intValue?_two_complex,
+      intValue?_neg_one_complex, hx, Heads.sqrt_ne_zero_of_mem_slitPlane hx]
+  have hK : rubi01_02_02_01Rule039OneOverSqrtQuarticTrinomialClosedForm.ConstantsAreOffCuts E linearArcsineQuarticSample := by
+    constants_off_cuts [rubi01_02_02_01Rule039OneOverSqrtQuarticTrinomialClosedForm, linearArcsineQuarticSample, Complex.cpow_two, linear_arcsine_quartic_sqrt_nine]
+  have bad := (h.antiderivative_at ⟨rfl, rfl, rfl⟩ hE linearArcsineQuarticSample hK hc 2 hF).1.self_of_nhds
   norm_num [rubi01_02_02_01Rule039OneOverSqrtQuarticTrinomialClosedForm, linearArcsineQuarticSample, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers,
     evalArgumentsWithPowers, K.pow_two, K.pow_neg_one, complex_pow4, FieldInterpretation.complex,
     FieldInterpretation.withHeadInterpretation, intValue?_two_complex, linear_arcsine_quartic_sqrt_nine] at bad

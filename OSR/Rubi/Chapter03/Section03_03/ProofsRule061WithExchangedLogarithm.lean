@@ -1,9 +1,10 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_03.StatedRule061WithExchangedLogarithm
-public import OSR.Toolkit.ExchangedLogarithms
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
+import OSR.Toolkit.ExchangedLogarithms
 
 @[expose] public section
 
@@ -41,16 +42,6 @@ theorem rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingCor
     (.app2 .mul (.app2 .mul (.var "K") (.pow (.var "d") (.var "n"))) (.pow (.app2 .add (.var "e")
       (.app2 .mul (.var "f") (.var "x"))) (.app2 .mul (.var "m") (.var "n")))) {}
 
-open OSR.Calculus in
-/-- `rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingCorrected`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingCorrectedWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingCorrected.withConstantsOffCut with id := "integration.rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingCorrectedWithConstantsOffCut" }
-
-/-- The heads of `rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingCorrectedWithConstantsOffCut`. -/
-noncomputable def rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingCorrectedWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingCorrected.heads
-
-theorem rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingCorrectedWithConstantsOffCut_holds_complex : OSR.Rubi.rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingCorrectedWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingCorrectedWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingCorrected.heads] <;> decide) rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingCorrected_holds_off_all_cuts
 
 theorem rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingCorrectedOverReals_holds_real :
     CalculusRule.HoldsForAllExponentsWithHeads rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingCorrectedOverReals.heads rubi03_03Rule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewritingCorrectedOverReals .real := by
