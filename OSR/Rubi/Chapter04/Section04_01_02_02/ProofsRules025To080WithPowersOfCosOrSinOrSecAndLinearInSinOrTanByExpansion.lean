@@ -6,6 +6,11 @@ public import OSR.Rubi.Chapter04.Section04_03_01_02.ProofsRules022To026WithPower
 public import OSR.Toolkit.RuleApplicability
 import OSR.Rubi.Chapter04.Section04.Lemmas
 import OSR.Rubi.Chapter04.Section04_01_02_02.Lemmas
+import OSR.Rubi.Chapter04.Section04_01_02_02.StatedRules001To016WithPowersOfCosAndLinearInSin
+import OSR.Rubi.Chapter04.Section04_01_02_02.StatedRules017To031WithPowersOfCosAndLinearInSin
+import OSR.Rubi.Chapter04.Section04_01_02_02.StatedRules032To047WithPowersOfCosAndLinearInSin
+import OSR.Rubi.Chapter04.Section04_01_02_02.StatedRules048To064OfPowerOfLinearInSin
+import OSR.Rubi.Chapter04.Section04_01_02_02.StatedRules083To095WithPowersOfCosAndLinearInSin
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.WeakerConditions

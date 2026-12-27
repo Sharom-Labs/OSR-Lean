@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_01_02_02.StatedRules001To095
+public import OSR.Rubi.Chapter04.Section04_01_02_02.StatedRules065To081WithPowersOfSinAndLinearInSin
 public import OSR.Toolkit.LocallyConstantBases
 public import OSR.Toolkit.ShiftedRootQuotient
 public import OSR.Toolkit.SubstitutionDomain

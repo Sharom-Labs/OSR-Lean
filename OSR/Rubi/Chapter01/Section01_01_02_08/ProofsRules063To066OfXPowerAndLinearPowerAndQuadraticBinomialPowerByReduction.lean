@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules001To126
+public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules062To085WithPowersOfLinearAndXAndQuadraticBinomial
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.General

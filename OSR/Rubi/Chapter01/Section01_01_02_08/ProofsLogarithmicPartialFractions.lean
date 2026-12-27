@@ -1,7 +1,7 @@
 module
 
 public import OSR.HeadSemantics
-public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules001To126
+public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules001To022WithPowersOfLinear
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.LocallyConstantBases

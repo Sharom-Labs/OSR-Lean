@@ -1,7 +1,7 @@
 module
 
 public import OSR.FractionalPower.Functions
-public import OSR.Rubi.Chapter04.Section04_01_02_02.StatedRules001To095
+public import OSR.Rubi.Chapter04.Section04_01_02_02.StatedRules017To031WithPowersOfCosAndLinearInSin
 import OSR.Rubi.Chapter04.Section04_01_02_02.ProofsRule028CosPowerTimesPowerOfLinearInSinTimesLinearInSinReduction
 import OSR.Toolkit.WeakerConditions
 
