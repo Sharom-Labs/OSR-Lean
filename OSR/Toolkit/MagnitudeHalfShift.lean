@@ -29,6 +29,13 @@ def shifted (base exponent radical rational : Expr) : Expr :=
     (mul (.pow (mul base (inv magnitude)) exponent)
       (mul (.pow magnitude (add exponent (mul (i 1) (inv (i 2))))) (inv rational)))
 
+/-- Shift the exponent of the magnitude in a product with an unchanged weight. -/
+def shiftedWithWeight (base exponent weight : Expr) : Expr :=
+  let magnitude := Expr.app1 .abs base
+  mul (inv (sqrt magnitude))
+    (mul weight (mul (.pow (mul base (inv magnitude)) exponent)
+      (.pow magnitude (add exponent (mul (i 1) (inv (i 2)))))))
+
 def HalfShiftLaw {𝕜 : Type} [NontriviallyNormedField 𝕜]
     (I : FieldInterpretation 𝕜) (P : PowerExtension I) : Prop :=
   ∀ u m : 𝕜, P.powDefined u m →
@@ -91,5 +98,10 @@ theorem combine {𝕜 : Type} [Field 𝕜] {s r k A B F : 𝕜}
   calc
     _ = r⁻¹ * s⁻¹ * ((A*B)*k⁻¹) := by ring
     _ = F * (k⁻¹ * r⁻¹) := by rw [h]; field_simp
+
+theorem combine_weight {𝕜 : Type} [Field 𝕜] {s A B F w : 𝕜} (hs : s ≠ 0) (h : A * B = F*s) :
+    s⁻¹ * (w * (A * B)) = w * F := by
+  rw [h]
+  field_simp
 
 end OSR.Toolkit.MagnitudeHalfShift
