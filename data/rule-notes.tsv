@@ -6619,6 +6619,13 @@
 =6620	conditions: Keep only the written sum-of-squares divisor, including the defined logarithm. At x = 0 choose a = b = c = d = e = 1, F = 1 and order 0: the source is defined but the sum is zero. Over the reals at F = −1 and b = 0, a = c = d = e = 1 and order 1 the source has integer base power but the written Log[F] has no real value.
 =6621	conditions: Keep e ≠ 0 and order ≠ -1, -2 for the written divisors, and require Log[F] to have a value. At x = 0 choose a = b = c = d = e = 1, F = 2 and order 3. Changing e to 0 or the order to either of -1, -2 leaves a defined source but a zero divisor. Over the reals at b = 0, F = −1 and the other values unchanged, the source has a value but Log[F] does not. The sum of squares multiplies the remaining integral, so it need not be nonzero.
 =6622	conditions: No selection test remains. Integration by parts differentiates only the outer affine power. The exponential and the trigonometric power are carried unchanged into the first antiderivative; the second integrates that antiderivative against the lowered affine power.
+=6623	The by-parts step raises the first affine exponent and lowers the second.
+=6624	range: only NeQ[b, 0] and NeQ[Add[m, 1], 0] are required. At x=0, a=b=d=1, c=2, m=1/3 and n=−1/4 the source and displayed reduction are defined, but the original selection tests reject the orders. With b=0 or m=−1 the denominator b(m+1) vanishes, although both bases at x=0 can stay positive.
+=6625	residual integrals: the result holds for every choice of antiderivative of the residual integrand.
+=6626	The sum-order recurrence lowers the second affine exponent.
+=6627	range: only NeQ[b, 0] and NeQ[Add[Add[m, n], 1], 0] are required. At x=0, a=b=d=1, c=2, m=1/3 and n=−1/4 the source and displayed reduction are defined, but the original selection tests reject the orders. With b=0 or n=−4/3 the denominator b(m+n+1) vanishes, although both bases at x=0 can stay positive.
+=6628	The determinant recurrence raises the first affine exponent.
+=6629	range: only NeQ[Add[Multiply[b, c], Multiply[Multiply[-1, a], d]], 0] and NeQ[Add[m, 1], 0] are required. At x=0, a=b=d=1, c=2, m=1/3 and n=−1/4 the source and displayed reduction are defined, but the original selection tests reject the orders. With c=1 or m=−1 the denominator (bc−ad)(m+1) vanishes, although both bases at x=0 stay positive.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -22538,3 +22545,13 @@ integration.rubi04_07_07Rule040XPowerTimesExpTimesCosPowerByPartsWithoutSelectio
 integration.rubi04_07_07UnreleasedRule045XPowerTimesExpTimesSinPowerByPartsWithoutSelectionTests	=6622
 integration.rubi04_07_07UnreleasedRule046XPowerTimesExpTimesCosPowerByPartsWithoutSelectionTests	=6622
 integration.rubi08_06Rule023XPowerTimesIncompleteGammaOfLinearInLogOfXPowerReductionWithCompatiblePowers	conditions: Keep d and m+1 nonzero for the written divisor and Gamma argument. At a = c = e = x = 1, b = n = 0 and p = 2, taking d = 0 or m = −1 leaves a defined source. The omitted zero of the Gamma argument must be isolated: b = a = 0, or n = 0, b = d = 1, a = 0 and c = 1, makes it identically zero although Gamma(2,0) has a value. The auxiliary power of e x must exist: m = 1, b = 1/2, d = n = 1, e = −1, a = c = x = 1, p = 2 gives a defined source but a negative base for the auxiliary half power. Negative x is possible as well: use x = c = −1, e = n = 1 and the same half order. The two alternatives rule out these negative bases only when m is integral and the shift is not.
+integration.rubi01_01_01_02Rule019TwoLinearPowersReductionWithDenominatorConditions	=6623	=6624	=6625
+integration.rubi01_01_01_02Rule025TwoLinearPowersReductionWithDenominatorConditions	=6623	=6624	=6625
+integration.rubi01_01_01_02Version4_16Rule010TwoLinearPowersReductionWithDenominatorConditions	=6623	=6624	=6625
+integration.rubi01_01_01_02Version4_16Rule016TwoLinearPowersReductionWithDenominatorConditions	=6623	=6624	=6625
+integration.rubi01_01_01_02Rule028TwoLinearPowersReductionWithDenominatorConditions	=6626	=6627	=6625
+integration.rubi01_01_01_02Version4_16Rule019TwoLinearPowersReductionWithDenominatorConditions	=6626	=6627	=6625
+integration.rubi01_01_01_02Rule020TwoLinearPowersReductionWithDenominatorConditions	=6628	=6629	=6625
+integration.rubi01_01_01_02Rule029TwoLinearPowersReductionWithDenominatorConditions	=6628	=6629	=6625
+integration.rubi01_01_01_02Version4_16Rule011TwoLinearPowersReductionWithDenominatorConditions	=6628	=6629	=6625
+integration.rubi01_01_01_02Version4_16Rule020TwoLinearPowersReductionWithDenominatorConditions	=6628	=6629	=6625
