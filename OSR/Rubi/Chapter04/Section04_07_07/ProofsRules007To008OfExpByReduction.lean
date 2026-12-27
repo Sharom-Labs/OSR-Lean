@@ -4,7 +4,6 @@ public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_07.StatedRules001To042
 import OSR.FractionalPower.PrincipalValues.ExponentialBases
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.WeakerConditions
 

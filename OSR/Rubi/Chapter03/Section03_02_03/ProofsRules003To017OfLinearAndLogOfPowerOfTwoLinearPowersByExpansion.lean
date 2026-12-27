@@ -2,8 +2,8 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_02_03.StatedRules001To016
-public import OSR.Rubi.Chapter03.Section03_02_03.StatedRules012To022
 public import OSR.Rubi.Chapter03.Section03_02_03.StatedRules003To017
+public import OSR.Rubi.Chapter03.Section03_02_03.StatedRules012To022
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCutResult

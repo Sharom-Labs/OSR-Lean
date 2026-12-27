@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_01.ProofsIndependentConstantBases
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedLocallyConstantFactor -- shake: keep
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedRules001To076

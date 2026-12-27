@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_02.ProofsRule019XPowerTimesLinearInArctanOfXPowerReduction
 public import OSR.Rubi.Chapter05.Section05_03_02.ProofsRules020To024OfXPower
 import OSR.FractionalPower.PrincipalValues.Transfer

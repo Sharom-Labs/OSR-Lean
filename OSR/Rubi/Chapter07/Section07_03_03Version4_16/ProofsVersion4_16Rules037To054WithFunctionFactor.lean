@@ -1,9 +1,9 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter07.Section07_03_03Version4_16.ProofsLocallyConstantFactor
 public import OSR.Rubi.Chapter07.Section07_03_03Version4_16.ProofsVersion4_16Rules002To056OfExpOfArccothAndXPower
 public import OSR.Rubi.Chapter07.Section07_03_03Version4_16.ProofsVersion4_16Rules037To054OfBinomialPowerAndExpOfArctanhByRewriting
-public import OSR.Rubi.Chapter07.Section07_03_03Version4_16.ProofsLocallyConstantFactor
 public import OSR.Rubi.Chapter07.Section07_03_03Version4_16.StatedVersion4_16Rules037To054WithFunctionFactor
 public import OSR.Toolkit.ArbitraryFactor
 import OSR.FractionalPower.PrincipalValues.Transfer

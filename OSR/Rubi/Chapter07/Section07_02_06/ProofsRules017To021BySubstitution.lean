@@ -6,7 +6,6 @@ public import OSR.Rubi.Chapter07.Section07_02_06.StatedRules001To021
 public import OSR.Toolkit.ProductsOfRoots
 import OSR.FractionalPower.ComplexArccosh
 import OSR.FractionalPower.PrincipalValues.ExponentialBases
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.InverseSecantSubstitution
 import OSR.Toolkit.ReductionScale
 import OSR.Toolkit.WeightedArccosh

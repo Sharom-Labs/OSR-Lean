@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_06.LemmasGammaAndIncompleteGammaPowers
 public import OSR.Rubi.Chapter08.Section08_06.ProofsRules001To017
 public import OSR.Rubi.Chapter08.Section08_06.StatedRules010To020

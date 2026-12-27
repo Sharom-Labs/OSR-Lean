@@ -7,8 +7,8 @@ public import OSR.Rubi.Chapter03.Section03_05.StatedRules020To040AndUnreleasedRu
 public import OSR.Toolkit.MathlibImports
 public import OSR.Toolkit.Nonconstant
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Rubi.Chapter03.Section03_05.ProofsRules020To039OfLogOfFunctionByReduction
 import OSR.FractionalPower.WithExt
+import OSR.Rubi.Chapter03.Section03_05.ProofsRules020To039OfLogOfFunctionByReduction
 
 @[expose] public section
 noncomputable section

@@ -1,7 +1,6 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules001To022WithPowersOfLinear
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.RealRootSigns

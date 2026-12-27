@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsIntegralQuarticFactors
 public import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsRules026To041AndVersion4_16Rules001To005OfXPower
 public import OSR.Rubi.Chapter01.Section01_02_02_02.StatedLocallyConstantFactor -- shake: keep

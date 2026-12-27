@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_04.ProofsRule055XPowerTimesPowerOfLinearInArctanhOverQuadraticBinomialExpansion
 public import OSR.Rubi.Chapter07.Section07_03_04.ProofsRules056To057OfQuadraticBinomial
 public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules030To044WithPowersOfQuadraticBinomial

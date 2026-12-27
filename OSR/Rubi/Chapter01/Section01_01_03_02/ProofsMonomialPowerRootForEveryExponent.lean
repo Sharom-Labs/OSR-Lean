@@ -4,7 +4,6 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules002To112AndUnreleasedRules107To108
 public import OSR.Toolkit.RootsOfMonomialPowers
 import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutListedExpressions
 import OSR.Toolkit.EulerShiftCovers
 import OSR.Toolkit.InverseTangentSubstitution

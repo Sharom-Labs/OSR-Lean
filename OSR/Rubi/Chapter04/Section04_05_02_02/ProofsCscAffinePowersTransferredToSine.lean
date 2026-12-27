@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_02_02.ProofsRules038To039OfCscPowerAndTwoPowersOfLinearInCsc
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.Trigonometric

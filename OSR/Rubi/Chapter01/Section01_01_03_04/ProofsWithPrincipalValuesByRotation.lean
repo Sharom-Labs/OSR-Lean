@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsRules041To048ByExpansion
 public import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsVersion4_16Rules029To051OfXPower
 public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedCubeRoots

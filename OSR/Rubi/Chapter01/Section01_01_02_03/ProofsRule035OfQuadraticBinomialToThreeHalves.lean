@@ -1,8 +1,5 @@
 module
 
-import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.SymbolicDerivative.ComplexLaws
-import OSR.Toolkit.HalfPowerLaws
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_03.StatedRules008To052
 import OSR.FractionalPower.PrincipalValues.Refutations

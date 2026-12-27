@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_02_03.ProofsRules026To036OfSinPowerByRewriting
 public import OSR.Rubi.Chapter04.Section04_01_02_03.StatedRules010To018
 import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters

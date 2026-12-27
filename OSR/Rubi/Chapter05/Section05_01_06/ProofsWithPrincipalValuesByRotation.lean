@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_01_06.ProofsFresnelWithDefinedScales
 import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
 

@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_01_01.ProofsRule012PowerOfLinearInTanReduction
 public import OSR.Rubi.Chapter04.Section04_03_01_01.ProofsRules006To011WithPowersOfLinearInTan
 public import OSR.Rubi.Chapter04.Section04_03_01_01.ProofsRules013To015WithPowersOfLinearInTan

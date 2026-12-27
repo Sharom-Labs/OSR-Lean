@@ -1,8 +1,5 @@
 module
 
-public import Mathlib.Data.Real.Basic
-public import OSR.Toolkit.RubiProvenance
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsRule053XSquaredOverProductOfQuarticBinomialAndSqrtQuarticBinomialExpansionPart2
 public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRule053
 import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch

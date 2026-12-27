@@ -5,7 +5,6 @@ public import OSR.Rubi.Chapter02.Section02_03.StatedRules002To066AndVersion4_16R
 public import OSR.Toolkit.PolynomialExpansion
 public import OSR.Toolkit.PowersAsBinomialSums
 import OSR.FractionalPower.PrincipalValues.ExponentialBases
-import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 

@@ -1,7 +1,6 @@
 module
 
 public import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules018To020OfLinearPowerByExpansion -- shake: keep (proof discovery)
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules021To022OfLinearPowerByExpansion
 public import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules031To032OfLinearPowerByExpansion
 import OSR.FractionalPower.PrincipalValues.Transfer

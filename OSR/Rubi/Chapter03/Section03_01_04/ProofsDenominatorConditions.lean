@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_01_04.ProofsRule014XPowerTimesPowerOfLinearInLogOfXPowerOverBinomialExpansion
 public import OSR.Rubi.Chapter03.Section03_01_04.ProofsRule023OfLinearPowerAndPowerOfLinearInLogOfXPowerAndXByExpansion
 public import OSR.Rubi.Chapter03.Section03_01_04.ProofsRule025OfBinomialPowerAndPowerOfLinearInLogOfXPowerAndXByExpansion

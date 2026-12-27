@@ -2,8 +2,8 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules003To104
-public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules055To061
 public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules023To069
+public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules055To061
 public import OSR.Toolkit.ImaginaryVariable
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic

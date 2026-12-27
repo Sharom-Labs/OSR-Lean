@@ -5,8 +5,8 @@ public import OSR.Rubi.Chapter01.Section01_02_01_09.StatedRules001To020
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Data.String.Basic
-import OSR.Rubi.Chapter01.Section01_02_01_09.ProofsRules001To017OfPolynomialByRewriting -- shake: keep (proof discovery)
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Rubi.Chapter01.Section01_02_01_09.ProofsRules001To017OfPolynomialByRewriting -- shake: keep (proof discovery)
 import OSR.Toolkit.EllipticRoot
 import OSR.Toolkit.LocallyConstantQuotients
 import OSR.Toolkit.ResidualIntegrandValue

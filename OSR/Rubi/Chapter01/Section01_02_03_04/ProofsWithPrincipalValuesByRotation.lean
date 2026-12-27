@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_04.ProofsHalfPowerExpansionsOffCut
 public import OSR.Rubi.Chapter01.Section01_02_03_04.ProofsRule038XPowerTimesBinomialTimesBinomialPowerReduction
 public import OSR.Rubi.Chapter01.Section01_02_03_04.ProofsRules065To066OfXPowerAndBinomialByExpansion

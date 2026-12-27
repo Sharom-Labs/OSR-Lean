@@ -8,8 +8,6 @@ import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.IntegerLiterals
-import OSR.Toolkit.RealPowerValues
-import OSR.Toolkit.SampleValues
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

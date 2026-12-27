@@ -6,7 +6,7 @@ public import OSR.Rubi.Chapter01.Section01_02_01_04Version4_16.StatedVersion4_16
 public import OSR.Toolkit.LinearCombinationNear
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
-import OSR.LinearCombinationOfIntegrals
+import OSR.SymbolicDerivative.IntervalBounds
 
 @[expose] public section
 noncomputable section

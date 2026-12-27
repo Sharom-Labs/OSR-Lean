@@ -9,7 +9,6 @@ import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.AbsoluteMonomial
 import OSR.Toolkit.CosecantRootPair
 import OSR.Toolkit.EllipticRoot
-
 import OSR.Toolkit.Hypergeometric2F1Calc
 import OSR.Toolkit.RootQuotient
 

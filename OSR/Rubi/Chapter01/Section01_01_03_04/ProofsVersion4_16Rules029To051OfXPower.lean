@@ -4,9 +4,7 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRules001To079AndVersion4_16Rules029To051
 public import OSR.Toolkit.LinearCombination
 import OSR.FractionalPower.PrincipalValues.Refutations
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
-import OSR.LinearCombinationOfIntegrals
 import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.Algebraic
 import OSR.Toolkit.IntegerLiterals

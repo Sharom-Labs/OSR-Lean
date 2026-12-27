@@ -4,8 +4,8 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_02_01.StatedRules002To046
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
-import OSR.Rubi.Chapter04.Section04_05_02_01.ProofsRules027To046 -- shake: keep (proof discovery)
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Rubi.Chapter04.Section04_05_02_01.ProofsRules027To046 -- shake: keep (proof discovery)
 import OSR.Toolkit.LocallyConstantSlope
 import OSR.Toolkit.TrigReduction
 

@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_01.StatedRule024AndUnreleasedRule019
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCuts

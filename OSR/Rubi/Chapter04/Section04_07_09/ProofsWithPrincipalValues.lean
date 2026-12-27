@@ -3,7 +3,6 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules099To100OfTwoCotsAndOfLinearInCosAndSinOfFunction
 public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules032To079WithSinOrCosOfFunctionOrReciprocal
-public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules080To100WithSquareOfSumOfSinOrCosAndX
 import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
 import OSR.Rubi.Chapter04.Section04_07_09.ProofsLinearRewrites
 import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules053To075ByRewriting

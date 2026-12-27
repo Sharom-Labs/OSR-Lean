@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.CoveredCuts
 public import OSR.HeadSemantics
 
 @[expose] public section

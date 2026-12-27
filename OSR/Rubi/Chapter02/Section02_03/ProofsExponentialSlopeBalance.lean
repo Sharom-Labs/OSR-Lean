@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_03.ProofsRules051To077
 public import OSR.Toolkit.BasePowers
 import OSR.Rubi.Chapter02.Section02_03.Lemmas

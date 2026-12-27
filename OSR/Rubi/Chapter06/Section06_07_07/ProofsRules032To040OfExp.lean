@@ -9,7 +9,6 @@ import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.IntegerLiterals
-import OSR.Toolkit.IntegerValues
 import OSR.Toolkit.ReductionExponent
 import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.SampleValues

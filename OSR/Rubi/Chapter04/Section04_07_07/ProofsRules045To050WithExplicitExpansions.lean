@@ -5,7 +5,6 @@ public import OSR.Rubi.Chapter04.Section04_07_07.StatedRules045To050WithExplicit
 public import OSR.Toolkit.PowersAsExponentialSums
 public import OSR.Toolkit.PowersAsMultipleAngleSums
 import OSR.FractionalPower.PrincipalValues.ExponentialBases
-import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 

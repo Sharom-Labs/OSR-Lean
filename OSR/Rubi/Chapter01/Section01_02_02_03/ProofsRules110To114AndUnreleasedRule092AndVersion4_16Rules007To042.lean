@@ -14,7 +14,6 @@ import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.QuadraticRadicands
 import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.ReductionScale
-import OSR.Toolkit.SampleValues
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_03.ProofsRule023TwoLinearPowersTimesPowerOfLinearInLogOfLinearPowerSubstitution
 public import OSR.Rubi.Chapter03.Section03_03.ProofsRules024To025OfXPowerAndBinomialPowerAndPowerOfLinearInLogOfLinearPower
 public import OSR.Rubi.Chapter03.Section03_03.ProofsRules039To043OfPowerOfLinearInLogOfLinearPower

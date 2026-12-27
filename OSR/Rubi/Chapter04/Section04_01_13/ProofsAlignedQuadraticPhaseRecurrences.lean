@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_13.ProofsRule013LinearPowerTimesSinOfQuadraticReduction
 public import OSR.Rubi.Chapter04.Section04_01_13.ProofsRule014LinearPowerTimesCosOfQuadraticReduction
 public import OSR.Rubi.Chapter04.Section04_01_13.ProofsRule015LinearPowerTimesSinOfQuadraticReduction

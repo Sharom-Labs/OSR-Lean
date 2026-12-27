@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_02.ProofsPalindromicQuarticComplex
 public import OSR.Rubi.Chapter01.Section01_03_02.ProofsPalindromicQuarticReal -- shake: keep (the layout also finds the real proofs here)
 import OSR.FractionalPower.WithExt

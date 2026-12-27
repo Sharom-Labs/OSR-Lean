@@ -1,7 +1,6 @@
 module
 
 public import OSR.FractionalPower.Functions
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_01_01.ProofsRules004To005WithPowersOfSin
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.PrincipalValues.Transfer

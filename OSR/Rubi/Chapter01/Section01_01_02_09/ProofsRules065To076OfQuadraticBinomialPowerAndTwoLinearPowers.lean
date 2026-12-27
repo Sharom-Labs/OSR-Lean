@@ -6,7 +6,7 @@ public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules038To065OfQuadrat
 public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules066To090WithPowersOfLinearAndQuadraticBinomial
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.RealCounterexample
-import OSR.LinearCombinationOfIntegrals
+import OSR.SymbolicDerivative.IntervalBounds
 
 @[expose] public section
 noncomputable section

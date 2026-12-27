@@ -6,7 +6,6 @@ public import OSR.Rubi.Chapter02.Section02_03.Lemmas
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules036To051OfExpOfLinearInLinearOrQuadratic
 import OSR.Decide
 import OSR.FractionalPower.PrincipalValues.ExponentialBases
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter02.Section02_03.StatedRules001To035OfExpOfLinearOrBinomialInLinear
 import OSR.Rubi.Chapter02.Section02_03.StatedRules053To076WithPowersOfLinearInExp

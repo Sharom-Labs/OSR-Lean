@@ -1,8 +1,8 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter04.Section04_07_07.StatedRules048To050
 public import OSR.Rubi.Chapter04.Section04_07_07.StatedRules038To047
+public import OSR.Rubi.Chapter04.Section04_07_07.StatedRules048To050
 import OSR.FractionalPower.PrincipalValues.ExponentialBases
 import OSR.Toolkit.BracketMoves
 

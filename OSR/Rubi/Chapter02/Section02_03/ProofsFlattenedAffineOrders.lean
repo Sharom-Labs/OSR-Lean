@@ -8,7 +8,6 @@ import OSR.Rubi.Chapter02.Section02_03.ProofsRules059To091AndUnreleasedRule107Of
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.FlattenedAffinePowerDomain
 import OSR.Toolkit.LawsWithHeads
-import OSR.Toolkit.LinearCombination
 
 @[expose] public section
 

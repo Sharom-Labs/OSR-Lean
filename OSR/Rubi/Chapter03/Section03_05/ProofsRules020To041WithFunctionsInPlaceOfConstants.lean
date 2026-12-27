@@ -7,7 +7,6 @@ public import OSR.Toolkit.ArbitraryFunctions
 public import OSR.Toolkit.BasePowers
 public import OSR.Toolkit.RewrittenFunctions
 import OSR.FractionalPower.PrincipalValues.ExponentialBases
-import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 

@@ -1,7 +1,6 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter07.Section07_02_01.StatedRules001To003
 import OSR.FractionalPower.ComplexArccosh
 import OSR.FractionalPower.Functions

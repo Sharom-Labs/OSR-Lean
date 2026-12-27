@@ -1,8 +1,8 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
-public import OSR.Rubi.Chapter01.Section01_02_03_05.StatedRules001To022
 public import OSR.Rubi.Chapter01.Section01_02_03_05.StatedPolynomialAbsoluteValues
+public import OSR.Rubi.Chapter01.Section01_02_03_05.StatedRules001To022
 public import OSR.Toolkit.CutResultLaws
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.InverseTangentSubstitution

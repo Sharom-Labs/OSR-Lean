@@ -4,12 +4,12 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_02_03.StatedRules001To036
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter04.Section04_01_02_03.ProofsRule014OneOverProductOfSinAndSqrtOfLinearInSinAndLinearInSinExpansion -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_02_03.ProofsRules001To007WithPowersOfLinearInSinAndSin -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_02_03.ProofsRules008To013WithPowersOfSinAndLinearInSinByExpansion -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_02_03.ProofsRules015To021WithPowersOfSinAndLinearInSin -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter04.Section04_01_02_03.ProofsRules022To024WithPowersOfSinAndLinearInSin -- shake: keep (proof discovery)
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ConjugateRadicands
 import OSR.Toolkit.LocallyConstantSlope
 

@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_05_01.StatedRules011To034AndUnreleasedRules031To036
 public import OSR.Toolkit.BranchCuts
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv

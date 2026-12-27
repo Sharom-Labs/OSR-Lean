@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter09.Section09_04.StatedVersion4_16Rules019To020
 import Mathlib.RingTheory.RootsOfUnity.Complex
 import OSR.Toolkit.BinomialFractionSums

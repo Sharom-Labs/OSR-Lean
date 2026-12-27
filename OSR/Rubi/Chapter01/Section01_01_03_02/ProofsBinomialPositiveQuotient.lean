@@ -1,7 +1,6 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules001To113
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BinomialQuotient

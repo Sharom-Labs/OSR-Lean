@@ -17,8 +17,6 @@ import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.LiteralSubstitution
-import OSR.Toolkit.RealPowerValues
-import OSR.Toolkit.SampleValues
 import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section

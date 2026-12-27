@@ -6,7 +6,6 @@ import OSR.Toolkit.EllipticPi
 import OSR.Toolkit.EllipticSineWithPole
 import OSR.Toolkit.FractionalRoots
 import OSR.Toolkit.SubstitutionDomain
-public import OSR.FractionalPower.PrincipalValues.Statement
 
 @[expose] public section
 noncomputable section

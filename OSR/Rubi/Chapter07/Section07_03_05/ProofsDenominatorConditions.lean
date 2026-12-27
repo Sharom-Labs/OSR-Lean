@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_05.ProofsRule005LinearPowerTimesPowerOfLinearInArctanhOfLinearSubstitution
 public import OSR.Rubi.Chapter07.Section07_03_05.ProofsRule006LinearPowerTimesPowerOfLinearInArccothOfLinearSubstitution
 import Mathlib.Data.String.Basic

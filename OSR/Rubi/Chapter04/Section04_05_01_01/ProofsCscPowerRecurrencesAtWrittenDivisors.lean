@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_01.ProofsRules001To003OfCscPower
 public import OSR.Rubi.Chapter04.Section04_05_01_01.ProofsRules008To011WithPowersOfLinearInCsc
 public import OSR.Rubi.Chapter04.Section04_05_01_01.ProofsRules012To016OfPowersOfLinearInCsc

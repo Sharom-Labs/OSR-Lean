@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_03.ProofsNormalizeExponentialSumsByMagnitude
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules101To104WithFunctionFactor
 import OSR.FractionalPower.PrincipalValues.ExponentialBases

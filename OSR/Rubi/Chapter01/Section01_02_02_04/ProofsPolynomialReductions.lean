@@ -1,8 +1,8 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedRules017To103
 public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedRule104
+public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedRules017To103
 public import OSR.Toolkit.LinearCombinationPolynomials
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer

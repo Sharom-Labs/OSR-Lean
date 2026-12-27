@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_04.ProofsRules045To046OfXPowerAndQuadraticBinomialPowerByExpansion
 public import OSR.Rubi.Chapter01.Section01_02_02_04.ProofsRules047To049OfXPowerAndQuadraticBinomialPowerByExpansion
 public import OSR.Toolkit.QuarticExpansionShifts

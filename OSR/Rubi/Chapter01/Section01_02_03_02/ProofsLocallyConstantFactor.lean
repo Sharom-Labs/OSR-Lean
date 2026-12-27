@@ -1,8 +1,8 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
-public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedRules009To039AndVersion4_16Rules004To007
 public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedLocallyConstantFactor
+public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedRules009To039AndVersion4_16Rules004To007
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.LocallyConstantMonomials

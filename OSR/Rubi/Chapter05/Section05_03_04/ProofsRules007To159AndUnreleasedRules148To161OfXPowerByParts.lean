@@ -3,9 +3,9 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules007To163AndUnreleasedRules148To161
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules007To157OfXPowerByParts
 import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules158To159AndUnreleasedRules148To153OfXPowerByParts
 import OSR.Rubi.Chapter05.Section05_03_04.ProofsUnreleasedRules158To161OfLinearInLogOfQuadraticBinomialAndXPowerByParts
-import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules007To157OfXPowerByParts
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.Nonconstant
 

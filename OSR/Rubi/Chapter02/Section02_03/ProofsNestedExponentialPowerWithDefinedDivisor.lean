@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter02.Section02_03.ProofsRules078To102
 
 @[expose] public section

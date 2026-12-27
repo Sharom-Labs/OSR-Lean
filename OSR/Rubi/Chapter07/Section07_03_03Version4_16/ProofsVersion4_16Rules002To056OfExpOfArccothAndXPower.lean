@@ -1,8 +1,8 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter07.Section07_03_03Version4_16.StatedVersion4_16Rules002To055
 public import OSR.Rubi.Chapter07.Section07_03_03Version4_16.StatedVersion4_16Rule056
+public import OSR.Rubi.Chapter07.Section07_03_03Version4_16.StatedVersion4_16Rules002To055
 public import OSR.Toolkit.LinearCombinationFunctions
 public import OSR.Toolkit.PowerIdentities
 import OSR.FractionalPower.PrincipalValues.Transfer

@@ -1,13 +1,10 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules001To024WithPowersOfLinearAndQuadratic
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules063To092WithPowersOfLinearAndQuadratic
 public import OSR.Toolkit.AffineQuadraticDegree
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.ReductionFormula
-import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 

@@ -1,14 +1,10 @@
 module
 
-public import OSR.SymbolicDerivative.ComplexLaws
-public import OSR.Toolkit.HalfPowerLaws
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsSqrtQuarticSubstitutionComplex -- shake: keep (export reads the proof through this layout module)
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.WeightedRecurrence
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Refutations
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.Algebraic
 import OSR.Toolkit.QuadraticPowers
 import OSR.Toolkit.WeakerConditions

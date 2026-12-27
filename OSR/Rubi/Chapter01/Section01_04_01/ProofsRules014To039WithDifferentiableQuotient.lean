@@ -1,11 +1,8 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
-public import OSR.Rubi.Chapter01.Section01_04_01.ProofsRules006To078WithFunctionsInPlaceOfConstants
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedRules014To039WithDifferentiableQuotient
-public import OSR.Toolkit.FactorOfArbitraryFunction
-public import OSR.Toolkit.LinearCombinationNear
-public import OSR.Toolkit.ReadsDerivative
+import OSR.Rubi.Chapter01.Section01_04_01.ProofsRules006To078WithFunctionsInPlaceOfConstants
 
 @[expose] public section
 

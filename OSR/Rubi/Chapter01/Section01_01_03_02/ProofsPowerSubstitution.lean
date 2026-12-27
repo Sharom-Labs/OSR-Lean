@@ -1,8 +1,8 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules001To113
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedPowerSubstitution
+public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules001To113
 public import OSR.Toolkit.LinearCombination
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.CarriedIntegrand

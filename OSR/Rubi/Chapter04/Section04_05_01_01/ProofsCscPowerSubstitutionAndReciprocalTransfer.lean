@@ -2,7 +2,6 @@ module
 
 public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter04.Section04_05_01_01.StatedRules001To021
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter04.Section04.Lemmas

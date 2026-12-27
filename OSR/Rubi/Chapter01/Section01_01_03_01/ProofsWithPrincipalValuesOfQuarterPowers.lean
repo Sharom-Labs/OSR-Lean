@@ -1,8 +1,5 @@
 module
 
-public import Mathlib.Data.Real.Basic
-public import OSR.Toolkit.RubiProvenance
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_01.ProofsQuarticExpansionWithoutOrder
 public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules014To055AndUnreleasedRule065AndVersion4_16Rules050To051 -- shake: keep
 import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch

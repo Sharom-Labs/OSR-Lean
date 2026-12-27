@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_05.ProofsRules012To016OfPowerOfLinearInCosAndSin
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter04.Section04_01_05.Lemmas.Provenance -- shake: keep (proof discovery)

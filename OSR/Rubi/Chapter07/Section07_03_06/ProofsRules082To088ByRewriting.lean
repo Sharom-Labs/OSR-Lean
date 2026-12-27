@@ -3,8 +3,8 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules067To088WithExpOfArccoth
 public import OSR.Toolkit.NoCommonDomain
-import OSR.Rubi.Chapter07.Section07_03_06.ProofsReciprocalPowers -- shake: keep (proof discovery)
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Rubi.Chapter07.Section07_03_06.ProofsReciprocalPowers -- shake: keep (proof discovery)
 import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.BranchCutLogarithm
 import OSR.Toolkit.IntegerLiterals

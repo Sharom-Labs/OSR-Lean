@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_04.ProofsWiderRules025To093OfXPowerAndBinomialPower
 import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
 

@@ -7,7 +7,6 @@ import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter04.Section04_07_08.ProofsRules001To014InClosedForm
 import OSR.Rubi.Chapter04.Section04_07_08.ProofsRules031To052BySubstitution -- shake: keep
-
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.OffCutWeights
 import OSR.Toolkit.ReductionFormula

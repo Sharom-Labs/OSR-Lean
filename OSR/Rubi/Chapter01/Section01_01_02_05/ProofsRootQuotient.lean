@@ -1,8 +1,8 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter01.Section01_01_02_05.StatedRules001To040
 public import OSR.Rubi.Chapter01.Section01_01_02_05.StatedRootQuotient
+public import OSR.Rubi.Chapter01.Section01_01_02_05.StatedRules001To040
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.QuotientByRoot

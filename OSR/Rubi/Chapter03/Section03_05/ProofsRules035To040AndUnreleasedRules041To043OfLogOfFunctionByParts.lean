@@ -3,8 +3,8 @@ module
 public import OSR.FractionalPower.LiteralPowers
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.HeadSemantics
-public import OSR.Rubi.Chapter03.Section03_05.StatedRules020To040AndUnreleasedRules041To043
 public import OSR.Rubi.Chapter03.Section03_05.StatedRules001To043AndUnreleasedRule042
+public import OSR.Rubi.Chapter03.Section03_05.StatedRules020To040AndUnreleasedRules041To043
 public import OSR.Toolkit.LawsWithHeads
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.MathlibImports

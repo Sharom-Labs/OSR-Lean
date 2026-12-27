@@ -1,6 +1,5 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules127To161OfLinearInLogOfQuadraticBinomialByReduction
 public import OSR.Toolkit.ReciprocalCutInstances
 import OSR.FractionalPower.PrincipalValues.Transfer

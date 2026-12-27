@@ -4,6 +4,7 @@ public import OSR.FractionalPower.InverseFunctions
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter05.Section05_01_03.StatedRules003To034
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Rubi.Chapter05.Section05_01_03.ProofsRule006PowerOfLinearInArccosOverSqrtQuadraticBinomialClosedForm -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter05.Section05_01_03.ProofsRule009SqrtQuadraticBinomialTimesPowerOfLinearInArcsinReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter05.Section05_01_03.ProofsRules004To005WithPowersOfQuadraticBinomialInClosedForm -- shake: keep (proof discovery)
@@ -11,7 +12,6 @@ import OSR.Rubi.Chapter05.Section05_01_03.ProofsRules010To011WithPowersOfQuadrat
 import OSR.Rubi.Chapter05.Section05_01_03.ProofsRules012To014WithPowersOfQuadraticBinomialByReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter05.Section05_01_03.ProofsRules015To016OfQuadraticBinomialPowerByReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter05.Section05_01_03.ProofsRules017To029WithPowersOfQuadraticBinomial -- shake: keep (proof discovery)
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ReductionTwoIntegrals
 import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.WeightedInverseFunctionFree
