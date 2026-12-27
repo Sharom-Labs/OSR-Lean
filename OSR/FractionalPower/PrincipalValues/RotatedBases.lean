@@ -1,8 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.KnownConstants
 public import OSR.FractionalPower.PrincipalValues.RotatedValues
 public import OSR.FractionalPower.PrincipalValues.TurnedBranchTransfer
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 @[expose] public section
 
@@ -17,28 +17,35 @@ namespace OSR.FractionalPower
 
 open OSR OSR.Calculus OSR.Toolkit Filter Topology
 
-/-- A positive number, written with positive integers and `π`. -/
-def _root_.OSR.Expr.isPositiveNumber : Expr → Bool
-  | .int k => decide (0 < k)
-  | .const .pi => true
-  | .app2 .add a b | .app2 .mul a b | .app2 .div a b => a.isPositiveNumber && b.isPositiveNumber
-  | .pow a (.int _) => a.isPositiveNumber
+/-- The base of `q` varies with `x`, and the integrand keeps it off the cut because of what the conditions `cs` say about the exponents:
+one of its powers in the integrand has an exponent that is not an integer, unless the exponent of `q` is an integer. -/
+def _root_.OSR.Expr.isCoveredIn (cs : List Condition) (x : String) (holes : List String) (parts : List Expr) : Expr → Bool
+  | .app2 .root a _ => a.isAnalyticIn x && !a.variesWith holes &&
+      (nonIntegersIn cs).any (Expr.isIntegerIf (a.exponentsIn (x :: holes) parts ++ integersIn cs))
+  | .pow a p => a.isAnalyticIn x && !a.variesWith holes &&
+      ((nonIntegersIn cs).any (Expr.isIntegerIf (a.exponentsIn (x :: holes) parts ++ integersIn cs)) ||
+        (!p.variesWith (x :: holes) && p.isIntegerIf (a.exponentsIn (x :: holes) parts ++ integersIn cs)))
   | _ => false
 
 /-- The base `a` of the root or power `q` has an integer weight and moves off the cut; with `strict := false` it may also stay.
-`parts` are the roots and powers of the integrand. -/
-def _root_.OSR.Expr.baseMovesOff (strict : Bool) (x : String) (holes ex : List String) (ω : List (String × Weight)) (parts : List Expr)
-    (q a : Expr) : Bool :=
+`cs` are the conditions, and `parts` are the roots and powers of the integrand. -/
+def _root_.OSR.Expr.baseMovesOff (strict : Bool) (cs : List Condition) (x : String) (holes ex : List String) (ω : List (String × Weight))
+    (parts : List Expr) (q a : Expr) : Bool :=
   match a.integerWeight? (x :: holes) ex ω with
   | none => false
   | some n => (decide (n = 0) && (!strict || q.isOneOf parts && a.variesWith (x :: holes))) ||
-      (if a.variesWith (x :: holes) then q.isCoveredBy x holes parts else decide (0 < n) || a.isPositiveNumber)
+      (if a.variesWith (x :: holes) then q.isCoveredBy x holes parts || q.isCoveredIn cs x holes parts
+        else decide (0 < n) || a.isKnownOffCut cs)
+
+/-- The exponent is an integer, by its form or by a condition. -/
+def _root_.OSR.Expr.isIntegerExponent (cs : List Condition) (varying : List String) (p : Expr) : Bool :=
+  p.signedIntegerLiteral?.isSome || (!p.variesWith varying && p.isIntegerIf (integersIn cs))
 
 /-- `Expr.baseMovesOff` for the base of `q`, unless the exponent is an integer. -/
-def _root_.OSR.Expr.movesOff (strict : Bool) (x : String) (holes ex : List String) (ω : List (String × Weight)) (parts : List Expr) :
-    Expr → Bool
-  | .app2 .root a b => (Expr.app2 .root a b).baseMovesOff strict x holes ex ω parts a
-  | .pow a p => p.signedIntegerLiteral?.isSome || (Expr.pow a p).baseMovesOff strict x holes ex ω parts a
+def _root_.OSR.Expr.movesOff (strict : Bool) (cs : List Condition) (x : String) (holes ex : List String) (ω : List (String × Weight))
+    (parts : List Expr) : Expr → Bool
+  | .app2 .root a b => (Expr.app2 .root a b).baseMovesOff strict cs x holes ex ω parts a
+  | .pow a p => p.isIntegerExponent cs (x :: holes) || (Expr.pow a p).baseMovesOff strict cs x holes ex ω parts a
   | _ => true
 
 section
@@ -47,24 +54,6 @@ variable {E : HeadInterpretation ℂ} {ρ : String → ℂ}
 
 local notation "J" => FieldInterpretation.complex.withHeadInterpretation E
 local notation "Q" => PowerExtension.complexWithHeads E
-
-theorem exists_pos_of_isPositiveNumber : ∀ {a : Expr}, a.isPositiveNumber = true → ∃ r : ℝ, 0 < r ∧ evalWithPowers J Q ρ a = r
-  | .int k, h => ⟨k, by exact_mod_cast of_decide_eq_true h, by simp [evalWithPowers]⟩
-  | .const .pi, _ => ⟨Real.pi, Real.pi_pos, rfl⟩
-  | .app2 .add a b, h | .app2 .mul a b, h | .app2 .div a b, h => by
-    obtain ⟨h1, h2⟩ := Bool.and_eq_true_iff.1 h
-    obtain ⟨r, hr, e1⟩ := exists_pos_of_isPositiveNumber h1
-    obtain ⟨s, hs, e2⟩ := exists_pos_of_isPositiveNumber h2
-    simp only [evalWithPowers, e1, e2]
-    first
-      | exact ⟨r + s, by positivity, by push_cast; rfl⟩
-      | exact ⟨r * s, by positivity, by push_cast; rfl⟩
-      | exact ⟨r / s, by positivity, by push_cast; rfl⟩
-  | .pow a (.int k), h => by
-    obtain ⟨r, hr, e1⟩ := exists_pos_of_isPositiveNumber (a := a) h
-    refine ⟨r ^ k, by positivity, ?_⟩
-    change evalWithPowers J Q ρ a ^ (k : ℂ) = _
-    rw [e1, Complex.cpow_intCast]; push_cast; rfl
 
 theorem eventually_rotatesOffCut_of_pos {n : ℤ} (hn : 0 < n) (u : ℂ) : ∀ᶠ δ in 𝓝[>] (0 : ℝ), RotatesOffCut δ n u := by
   have h : Tendsto (fun δ : ℝ => u.arg - δ * n) (𝓝 0) (𝓝 u.arg) := by
@@ -110,21 +99,58 @@ theorem rotates_off_of_isOneOf {q a : Expr} {δ : ℝ} {n : ℤ} {v : ℂ} (hn :
     · exact .inr (slit h)
     · exact .inl h.2
 
+theorem exists_integer_of_isIntegerExponent {cs : List Condition} (hC : ∀ c ∈ cs, ConditionHoldsWithPrincipalValues J Q .complex env c)
+    {V : List String} {p : Expr} (h : p.isIntegerExponent cs V = true) : ∃ k : ℤ, evalWithPowers J Q env p = k := by
+  rcases Bool.or_eq_true_iff.1 h with h | h
+  · obtain ⟨k, hk⟩ := Option.isSome_iff_exists.1 h
+    exact ⟨k, eval_of_signedIntegerLiteral? hk⟩
+  · exact integer_of_isIntegerIf (integer_of_mem_integersIn hC) p (Bool.and_eq_true_iff.1 h).2
+
+theorem exists_integer_of_changesOnlyHoles {cs : List Condition} (hC : ∀ c ∈ cs, ConditionHoldsWithPrincipalValues J Q .complex env c)
+    {ρ : ℂ → String → ℂ} (hρ : ChangesOnlyHoles env x holes ρ) {p : Expr} (h : p.isIntegerExponent cs (x :: holes) = true) (v : ℂ) :
+    ∃ k : ℤ, evalWithPowers J Q (ρ v) p = k := by
+  rcases Bool.or_eq_true_iff.1 h with h' | h'
+  · obtain ⟨k, hk⟩ := Option.isSome_iff_exists.1 h'
+    exact ⟨k, eval_of_signedIntegerLiteral? hk⟩
+  · simp only [Bool.and_eq_true, Bool.not_eq_true'] at h'
+    rw [eval_eq_of_not_variesWith hρ h'.1]
+    exact exists_integer_of_isIntegerExponent hC h
+
+/-- What `Expr.isCoveredIn` gives: the exponent is an integer, or the base is off the cut near the point. -/
+theorem integer_or_off_of_isCoveredIn {cs : List Condition} (hC : ∀ c ∈ cs, ConditionHoldsWithPrincipalValues J Q .complex env c)
+    (hF : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complex (x :: holes) (Function.update env x v) F) {a : Expr}
+    (hv : a.variesWith (x :: holes) = true) (ha : a.isAnalyticIn x = true) :
+    ((nonIntegersIn cs).any (Expr.isIntegerIf (a.exponentsIn (x :: holes) F.branchedParts ++ integersIn cs)) = true →
+      AnalyticAt ℂ (fun v => evalWithPowers J Q (Function.update env x v) a) t ∧
+        (evalWithPowers J Q (Function.update env x t) a ∈ Complex.slitPlane ∨
+          ∀ᶠ v in 𝓝 t, evalWithPowers J Q (Function.update env x v) a = 0)) ∧
+    ∀ p : Expr, p.isIntegerIf (a.exponentsIn (x :: holes) F.branchedParts ++ integersIn cs) = true →
+      (∃ k : ℤ, evalWithPowers J Q env p = k) ∨ AnalyticAt ℂ (fun v => evalWithPowers J Q (Function.update env x v) a) t ∧
+        (evalWithPowers J Q (Function.update env x t) a ∈ Complex.slitPlane ∨
+          ∀ᶠ v in 𝓝 t, evalWithPowers J Q (Function.update env x v) a = 0) := by
+  have key : ∀ p : Expr, p.isIntegerIf (a.exponentsIn (x :: holes) F.branchedParts ++ integersIn cs) = true → _ := fun p hp =>
+    (integer_exponents_or_off hF hv ha).imp_left fun h => integer_of_isIntegerIf
+      (fun e he => (List.mem_append.1 he).elim (h e) (integer_of_mem_integersIn hC e)) p hp
+  refine ⟨fun h => ?_, key⟩
+  obtain ⟨e, he, h⟩ := List.any_eq_true.1 h
+  exact (key e h).resolve_left (not_integer_of_mem_nonIntegersIn hC e he)
+
 /-- What the check of a root or power gives, for the assignments `ρ v`. -/
-theorem eventually_rotates_off {strict : Bool} {ρ : ℂ → String → ℂ} (hρ : ChangesOnlyHoles env x holes ρ)
+theorem eventually_rotates_off {strict : Bool} {cs : List Condition} (hC : ∀ c ∈ cs, ConditionHoldsWithPrincipalValues J Q .complex env c)
+    {ρ : ℂ → String → ℂ} (hρ : ChangesOnlyHoles env x holes ρ)
     (hstrict : strict = true → ρ = fun v => Function.update env x v)
     (hF : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complex (x :: holes) (Function.update env x v) F) {q : Expr}
-    (hq : q.movesOff strict x holes ex ω F.branchedParts = true) :
+    (hq : q.movesOff strict cs x holes ex ω F.branchedParts = true) :
     (∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ᶠ v in 𝓝 t, RotatesOff E strict δ (x :: holes) ex ω (ρ v) q) ∧
       ∀ᶠ v in 𝓝 t, IsOffOrStays E (x :: holes) ex ω (ρ v) q := by
-  have const : ∀ (a : Expr) (n : ℤ), a.variesWith (x :: holes) = false → (decide (0 < n) || a.isPositiveNumber) = true →
+  have const : ∀ (a : Expr) (n : ℤ), a.variesWith (x :: holes) = false → (decide (0 < n) || a.isKnownOffCut cs) = true →
       ∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ᶠ v in 𝓝 t, RotatesOffCut δ n (evalWithPowers J Q (ρ v) a) := fun a n hv h => by
     simp only [eval_eq_of_not_variesWith hρ hv]
     rcases Bool.or_eq_true_iff.1 h with h | h
     · exact (eventually_rotatesOffCut_of_pos (of_decide_eq_true h) _).mono fun _ h => .of_forall fun _ => h
-    · obtain ⟨r, hr, e⟩ := exists_pos_of_isPositiveNumber (E := E) (ρ := env) h
-      rw [e]
-      exact eventually_rotatesOffCut_of_mem_slitPlane n continuousAt_const (Complex.ofReal_mem_slitPlane.2 hr)
+    · rcases eq_zero_or_mem_slitPlane_of_isKnownOffCut hC h with h | h
+      · exact .of_forall fun _ => .of_forall fun _ => .inl h
+      · exact eventually_rotatesOffCut_of_mem_slitPlane n continuousAt_const h
   have varying : ∀ (a : Expr) (n : ℤ), a.variesWith holes = false →
       AnalyticAt ℂ (fun v => evalWithPowers J Q (Function.update env x v) a) t ∧
       (evalWithPowers J Q (Function.update env x t) a ∈ Complex.slitPlane ∨
@@ -134,6 +160,15 @@ theorem eventually_rotates_off {strict : Bool} {ρ : ℂ → String → ℂ} (h�
     rcases h.2 with h0 | h0
     · exact eventually_rotatesOffCut_of_mem_slitPlane n h.1.continuousAt h0
     · exact .of_forall fun _ => h0.mono fun _ => .inl
+  have offcut : ∀ a : Expr, a.variesWith holes = false →
+      AnalyticAt ℂ (fun v => evalWithPowers J Q (Function.update env x v) a) t ∧
+      (evalWithPowers J Q (Function.update env x t) a ∈ Complex.slitPlane ∨
+        ∀ᶠ v in 𝓝 t, evalWithPowers J Q (Function.update env x v) a = 0) →
+      ∀ᶠ v in 𝓝 t, evalWithPowers J Q (ρ v) a ∈ Complex.slitPlane ∨ evalWithPowers J Q (ρ v) a = 0 := fun a hh h => by
+    simp only [eval_eq_of_changesOnlyHoles hρ hh]
+    rcases h.2 with h0 | h0
+    · exact (h.1.continuousAt.eventually (Complex.isOpen_slitPlane.mem_nhds h0)).mono fun _ => .inl
+    · exact h0.mono fun _ => .inr
   unfold Expr.movesOff at hq
   split at hq
   · rename_i a b
@@ -155,6 +190,12 @@ theorem eventually_rotates_off {strict : Bool} {ρ : ℂ → String → ℂ} (h�
             .inr (huniq hm ▸ (rotates_off_of_isOneOf rfl h2 hd (mem_of_isOneOf h1)).1 _ rfl)
       · split at h
         · rename_i hv
+          rcases Bool.or_eq_true_iff.1 h with h | h
+          case inr =>
+            simp only [Expr.isCoveredIn, Bool.and_eq_true, Bool.not_eq_true'] at h
+            have h' := (integer_or_off_of_isCoveredIn hC hF hv h.1.1).1 h.2
+            refine ⟨(varying a n h.1.2 h').mono fun _ h => h.mono fun _ h m hm => .inr (huniq hm ▸ h), ?_⟩
+            exact (offcut a h.1.2 h').mono fun _ h => .inr (.inr h)
           refine ⟨?_, (eventually_is_off hρ hF h).2.mono fun _ => .inr⟩
           simp only [Expr.isCoveredBy, hv, Bool.not_true, Bool.false_or, Bool.and_eq_true, Bool.not_eq_true'] at h
           exact (varying a n h.1.2 (mem_slitPlane_or_eventually_eq_zero_of_isRadicandIn hF h.1.1 hv h.2)).mono
@@ -164,9 +205,8 @@ theorem eventually_rotates_off {strict : Bool} {ρ : ℂ → String → ℂ} (h�
           exact ⟨(const a n hv h).mono fun _ h => h.mono fun _ h m hm => .inr (huniq hm ▸ h), .of_forall fun _ => .inr (.inl hv)⟩
   · rename_i a p
     rcases Bool.or_eq_true_iff.1 hq with hk | hq
-    · obtain ⟨k, hk⟩ := Option.isSome_iff_exists.1 hk
-      exact ⟨.of_forall fun _ => .of_forall fun _ => .inl ⟨k, eval_of_signedIntegerLiteral? hk⟩,
-        .of_forall fun _ => .inr (.inr (.inr ⟨k, eval_of_signedIntegerLiteral? hk⟩))⟩
+    · have hk := exists_integer_of_changesOnlyHoles hC hρ hk
+      exact ⟨.of_forall fun _ => .of_forall fun v => .inl (hk v), .of_forall fun v => .inr (.inr (.inr (hk v)))⟩
     unfold Expr.baseMovesOff at hq
     split at hq
     · cases hq
@@ -185,6 +225,22 @@ theorem eventually_rotates_off {strict : Bool} {ρ : ℂ → String → ℂ} (h�
             ((rotates_off_of_isOneOf (n := 0) rfl h2 hd (mem_of_isOneOf h1)).2 _ rfl).imp id fun h m hm => .inr (huniq hm ▸ h)
       · split at h
         · rename_i hv
+          rcases Bool.or_eq_true_iff.1 h with h | h
+          case inr =>
+            simp only [Expr.isCoveredIn, Bool.and_eq_true, Bool.not_eq_true', Bool.or_eq_true] at h
+            obtain ⟨⟨ha, hh⟩, h⟩ := h
+            have hoff : (∃ k : ℤ, evalWithPowers J Q env p = k ∧ p.variesWith (x :: holes) = false) ∨
+                AnalyticAt ℂ (fun v => evalWithPowers J Q (Function.update env x v) a) t ∧
+                  (evalWithPowers J Q (Function.update env x t) a ∈ Complex.slitPlane ∨
+                    ∀ᶠ v in 𝓝 t, evalWithPowers J Q (Function.update env x v) a = 0) := by
+              rcases h with h | ⟨hp, h⟩
+              · exact .inr ((integer_or_off_of_isCoveredIn hC hF hv ha).1 h)
+              · exact ((integer_or_off_of_isCoveredIn hC hF hv ha).2 p h).imp_left fun ⟨k, hk⟩ => ⟨k, hk, hp⟩
+            rcases hoff with ⟨k, hk, hp⟩ | h'
+            · have hk : ∀ v, ∃ k : ℤ, evalWithPowers J Q (ρ v) p = k := fun v => ⟨k, by rw [eval_eq_of_not_variesWith hρ hp]; exact hk⟩
+              exact ⟨.of_forall fun _ => .of_forall fun v => .inl (hk v), .of_forall fun v => .inr (.inr (.inr (hk v)))⟩
+            · refine ⟨(varying a n hh h').mono fun _ h => h.mono fun _ h => .inr fun m hm => .inr (huniq hm ▸ h), ?_⟩
+              exact (offcut a hh h').mono fun _ h => .inr (.inr (.inl h))
           refine ⟨?_, (eventually_is_off hρ hF h).2.mono fun _ => .inr⟩
           simp only [Expr.isCoveredBy, hv, Bool.not_true, Bool.false_or, Bool.and_eq_true, Bool.not_eq_true', Bool.or_eq_true] at h
           obtain ⟨⟨ha, hh⟩, h⟩ := h

@@ -1,7 +1,7 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.CoveredCuts
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import OSR.FractionalPower.PrincipalValues.Laws
+import OSR.Toolkit.PowersOfSquares
 
 @[expose] public section
 
@@ -53,7 +53,7 @@ def integer? : Weight → Option ℤ
 /-- `n w / d`, if every coefficient is an integer. -/
 def mulDiv? (n d : ℤ) : Weight → Option Weight
   | [] => some []
-  | (m, c) :: w => if n * c % d = 0 then (mulDiv? n d w).map ((m, n * c / d) :: ·) else none
+  | (m, c) :: w => if n * c % d = 0 then (mulDiv? n d w).map (insert m (n * c / d)) else none
 
 variable (σ : String → ℂ)
 
@@ -98,7 +98,7 @@ theorem val_mulDiv? {n d : ℤ} (hd : d ≠ 0) : ∀ {w v : Weight}, mulDiv? n d
       have hd' : (d : ℂ) ≠ 0 := Int.cast_ne_zero.2 hd
       have : ((n * c / d : ℤ) : ℂ) = n * c / d := by
         rw [Int.cast_div (Int.dvd_of_emod_eq_zero hc) hd']; push_cast; rfl
-      simp only [val, this, val_mulDiv? hd hr]; ring
+      simp only [val, val_insert, this, val_mulDiv? hd hr]; ring
     · cases h
 
 end Weight
