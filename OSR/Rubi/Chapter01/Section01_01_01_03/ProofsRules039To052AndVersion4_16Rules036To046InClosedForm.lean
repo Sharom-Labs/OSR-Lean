@@ -18,7 +18,6 @@ The elliptic rules with three square roots of linear functions.  With `κ = -b/d
 with `√(b x)`, `a = 0`. -/
 
 namespace OSR.Rubi
-
 section
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common OSR.Toolkit Filter Topology
