@@ -4434,6 +4434,14 @@ def ranged_rule(src, legacy: str, rule: str) -> dict:
         left_out += [literal([h, *c[1:k]]) for c in negative for h, k in (("IntegerQ", 2), ("LtQ", 3))]
         d["conditions"] = [c for c in d["conditions"] if c not in left_out]
     d["ranged"] = [literal(si.parse_full_form(t)) for t in added]
+    # A whole-domain row may replace the implicit integer-part condition with
+    # an explicit alternative, e.g. k(m) ∈ ℤ or m ∉ ℤ.
+    if whole_pattern:
+        def alternatives(c):
+            return alternatives(c[1]) + alternatives(c[2]) if c[0] == "or" else [c]
+        replaced = [a for c in d["ranged"] if c[0] == "or" for a in alternatives(c)]
+        integer_parts = [("int", ("fn", n, [arg])) for n, arg in d["integer_parts"]]
+        d["conditions"] = [c for c in d["conditions"] if c not in replaced or c not in integer_parts]
     d["marked"] = {(kind, t): literal(si.parse_full_form(t)) for kind, t in marked}
     d["conditions"] = d["conditions"] + d["ranged"]
     used = set(pred_heads(d["conditions"]))  # not d["heads"]: a replaced condition may have had others
