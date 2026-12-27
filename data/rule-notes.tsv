@@ -6679,6 +6679,9 @@
 =6678	conditions: At a = 3, b = d = f = 1, e = π/6, x = 0, (m,n) = (2,2) and polynomial coefficients (A,B,C) = (2,3,5) (B omitted in the binomial), the source and written result are defined. Setting b = 0, f = 0 or m = −3 independently zeros a written divisor while the source stays defined. The discriminant is not a divisor in this recurrence.
 =6679	conditions: At a = 3, b = d = f = 1, e = π/6, x = 0, (m,n) = (2,2) and polynomial coefficients (A,B,C) = (2,3,5) (B omitted in the binomial), the source and written result are defined. Setting a = 0, f = 0 or n = 0 independently zeros a written divisor while the source stays defined. Nonzero d follows from the defined scaled cosecant power; no discriminant test is needed.
 =6680	The derivative of Log(c x^n) is n/x on its slit chart; x≠0 follows from the defined source power. The correction coefficient introduces no divisor on the parameters. When n=0 the chart needs c off the cut (otherwise the whole domain would be excluded); c=1, n=0, x=1 and all weight coefficients equal to 1 give defined inputs without the old order tests.
+=6681	The differentiation uses only the order balance m=r−1 and exponent shifts by integers; the result divides by e r(q+1) and splits off f^m, which needs the written scale chart. At x=f=c=a=e=r=n=p=1, b=d=q=m=0, the source exists and the primitive divisor is 1.
+=6682	No scalar is divided out of the logarithmic correction. Both affine logarithms and monomial logarithms can be constant on the slit chart: set x=a=c=d=f=1 and e=m=n=0 (for the common-affine family also take g=0). The remaining reciprocals are local to evaluation of the integrands.
+=6683	The logarithmic correction uses the local derivative and does not require the orders to be integral, positive or nonzero. At x=a=c=d=f=1 and e=m=n=0, both logarithm arguments that occur are on the slit plane; the other weight coefficients and orders can be 1.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -22880,3 +22883,19 @@ integration.rubi03_01_04UnreleasedRule027XPowerTimesBinomialPowerTimesLinearInLo
 integration.rubi03_01_05UnreleasedRule042XPowerTimesBinomialPowerTimesLogOfXPowerByPartsWithMonomialLogChart	=6680
 integration.rubi03_01_05Rule003XPowerTimesBinomialPowerTimesLogOfXPowerByPartsWithMonomialLogChart	=6680
 integration.rubi03_01_05Rule004XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart	=6680
+integration.rubi03_01_04Rule007XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerReductionWithBinomialPrimitiveDivisor	=6681
+integration.rubi03_01_04Rule007XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerReductionCopyFrom03_01_05WithBinomialPrimitiveDivisor	=6681
+integration.rubi03_01_04Rule007XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerReductionListCopyWithBinomialPrimitiveDivisor	=6681
+integration.rubi03_01_04Rule007XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerReductionCopyFrom03_01_05Rule6WithBinomialPrimitiveDivisor	=6681
+integration.rubi03_03Rule009PowerOfLinearInLogOfLinearPowerOverLinearSquaredReductionWithLogarithmChart	Only the written coefficient divisor e f−d g is retained; e=0, n=0, a=c=d=f=g=p=x=1, b=0 gives a defined source and nonzero divisor. The complex chart admits a constant affine logarithm when its argument is on the slit plane.
+integration.rubi03_03Rule017LinearInLogOfLinearPowerOverTwoSqrtsOfLinearByPartsWithLogarithmChart	Neither nonzero affine-log slope nor nonzero logarithm order is needed. For example e=n=0, a=c=d=f1=f2=g1=1, g2=−1, x=1/2 has positive roots and the same root-product chart.
+integration.rubi03_03Rule034LogOfXPowerTimesLinearInLogOfLinearPowerReductionListCopyWithLogarithmChart	=6682
+integration.rubi03_03Rule034LogOfXPowerTimesLinearInLogOfLinearPowerReductionWithLogarithmChart	=6682
+integration.rubi03_03Rule044TwoFactorsOfLinearInLogOfLinearPowerReductionWithLogarithmChart	=6682
+integration.rubi03_03Rule044TwoFactorsOfLinearInLogOfLinearPowerReductionListCopyWithLogarithmChart	=6682
+integration.rubi03_03Rule026XPowerTimesBinomialPowerTimesLinearInLogOfLinearPowerByPartsWithLogarithmChart	=6683
+integration.rubi03_03Rule035LogOfXPowerTimesPowerOfLinearInLogOfLinearPowerByPartsWithLogarithmChart	=6683
+integration.rubi03_03Rule040XPowerTimesLogOfXPowerTimesPowerOfLinearInLogOfLinearPowerByPartsWithLogarithmChart	=6683
+integration.rubi03_03UnreleasedRule055XPowerTimesBinomialPowerTimesLinearInLogOfLinearPowerByPartsWithLogarithmChart	=6683
+integration.rubi03_03UnreleasedRule059LogOfXPowerTimesPowerOfLinearInLogOfLinearPowerByPartsWithLogarithmChart	=6683
+integration.rubi03_03UnreleasedRule060XPowerTimesLogOfXPowerTimesPowerOfLinearInLogOfLinearPowerByPartsWithLogarithmChart	=6683
