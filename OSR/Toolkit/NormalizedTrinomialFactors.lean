@@ -1,8 +1,7 @@
 module
 
-public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.Semantics
 import OSR.Toolkit.LocallyConstantMonomials
-import OSR.Toolkit.IntegerValues
 
 @[expose] public section
 

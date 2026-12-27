@@ -3,8 +3,8 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedLocallyConstantFactor
 import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
-import OSR.Toolkit.NormalizedTrinomialFactors
 import OSR.Rubi.Chapter01.Section01_02_03_02.ProofsLocallyConstantFactor
+import OSR.Toolkit.NormalizedTrinomialFactors
 
 @[expose] public section
 
