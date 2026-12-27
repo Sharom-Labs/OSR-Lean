@@ -41,6 +41,7 @@ private theorem binomial_log_monomial_defined {K : Type} [RCLike K]
 def rubi03_04Rule011XPowerTimesPowerOfLinearInLogOfBinomialPowerRewritingWithMonomialDomain : CalculusRule :=
   { rubi03_04Rule011XPowerTimesPowerOfLinearInLogOfBinomialPowerRewriting with
     id := "integration.rubi03_04Rule011XPowerTimesPowerOfLinearInLogOfBinomialPowerRewritingWithMonomialDomain"
+    legacyId := some "rubi:3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p:8"
     conditions := [binomialLogMonomialDomain] }
 
 private theorem rubi03_04Rule011XPowerTimesPowerOfLinearInLogOfBinomialPowerRewritingWithMonomialDomain_holds_of_laws {K : Type} [RCLike K]
@@ -69,6 +70,7 @@ theorem rubi03_04Rule011XPowerTimesPowerOfLinearInLogOfBinomialPowerRewritingWit
 def rubi03_04Rule014XPowerTimesPowerOfLinearInLogOfBinomialPowerRewritingWithMonomialDomain : CalculusRule :=
   { rubi03_04Rule014XPowerTimesPowerOfLinearInLogOfBinomialPowerRewriting with
     id := "integration.rubi03_04Rule014XPowerTimesPowerOfLinearInLogOfBinomialPowerRewritingWithMonomialDomain"
+    legacyId := some "rubi:3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p:10"
     conditions := [binomialLogMonomialDomain] }
 
 private theorem rubi03_04Rule014XPowerTimesPowerOfLinearInLogOfBinomialPowerRewritingWithMonomialDomain_holds_of_laws {K : Type} [RCLike K]
