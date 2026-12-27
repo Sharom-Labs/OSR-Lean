@@ -2,9 +2,9 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_02_02.StatedRules001To019
+public import OSR.Toolkit.BalancedLogarithmPowers
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.SubstitutionDomain
-public import OSR.Toolkit.BalancedLogarithmPowers
 
 /-! # Reciprocals of balanced powers inside a logarithm
 
