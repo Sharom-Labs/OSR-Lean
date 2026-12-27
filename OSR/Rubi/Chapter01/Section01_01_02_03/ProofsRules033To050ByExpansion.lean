@@ -470,22 +470,6 @@ theorem rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuad
 
 /-- 1.1.2.3 #26 fails over ℂ at `a = d = 1`, `b = -1`, `c = 3`: the integrand is defined near `x = 0`, and the printed result
 divides by `x`. -/
-theorem rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_not_holds_complex : ¬rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm.HoldsForAllExponents .complex := by
-  obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
-  have pd := complexWithHeads_powDefined_third_iff .none
-  refine not_antiderivativeHoldsForAllExponents_of_result_not_defined (I := FieldInterpretation.complex.withHeadInterpretation .none)
-    (P := PowerExtension.complexWithHeads .none) (fun s => if s = "b" then -1 else if s = "c" then 3 else 1) 0 ?_ ?_ fun h => ?_
-  · norm_num [rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, lt, pr, Complex.cpow_neg_one]
-  · dsimp only [rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm]
-    read_rule
-    simp only [pr, pn, toInt, pd, Complex.cpow_neg_one, Complex.cpow_two, intValue?_eq_some_iff, exists_int_eq_neg_one_iff,
-      exists_int_eq_neg_one_and_true_iff, exists_int_eq_two_iff, inv_three_int_or_iff, one_mul, true_or, true_and, and_true, or_self]
-    filter_upwards [eventually_quadratic_mem_slitPlane_and_ne_zero (-1) (show (3 : ℂ) ≠ 0 by norm_num)] with v ⟨h1, h2⟩
-    exact ⟨h1, mul_ne_zero (Complex.cpow_ne_zero_iff.mpr (.inl (Complex.slitPlane_ne_zero h1))) h2⟩
-  · dsimp only [rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm] at h
-    read_rule at h
-    simp only [pn, toInt, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, mul_zero, not_true_eq_false, or_self, and_false, false_and] at h
-
 theorem rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_not_holds_with_principal_values : ¬rubi01_01_02_03Rule026OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm.HoldsWithPrincipalValues .complex := by
   obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
   have pd := complexWithHeads_powDefined_third_iff .none
@@ -604,22 +588,6 @@ theorem rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuad
 
 /-- 1.1.2.3 #27 fails over ℂ at `a = b = d = 1`, `c = 9`: the integrand is defined near `x = 0`, and the printed result
 divides by `x`. -/
-theorem rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_not_holds_complex : ¬rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm.HoldsForAllExponents .complex := by
-  obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
-  have pd := complexWithHeads_powDefined_third_iff .none
-  refine not_antiderivativeHoldsForAllExponents_of_result_not_defined (I := FieldInterpretation.complex.withHeadInterpretation .none)
-    (P := PowerExtension.complexWithHeads .none) (fun s => if s = "c" then 9 else 1) 0 ?_ ?_ fun h => ?_
-  · norm_num [rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, lt, pr, Complex.cpow_neg_one]
-  · dsimp only [rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm]
-    read_rule
-    simp only [pr, pn, toInt, pd, Complex.cpow_neg_one, Complex.cpow_two, intValue?_eq_some_iff, exists_int_eq_neg_one_iff,
-      exists_int_eq_neg_one_and_true_iff, exists_int_eq_two_iff, inv_three_int_or_iff, one_mul, true_or, true_and, and_true, or_self]
-    filter_upwards [eventually_quadratic_mem_slitPlane_and_ne_zero (1) (show (9 : ℂ) ≠ 0 by norm_num)] with v ⟨h1, h2⟩
-    rw [one_mul] at h1; exact ⟨h1, mul_ne_zero (Complex.cpow_ne_zero_iff.mpr (.inl (Complex.slitPlane_ne_zero h1))) h2⟩
-  · dsimp only [rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm] at h
-    read_rule at h
-    simp only [pn, toInt, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, mul_zero, not_true_eq_false, or_self, and_false, false_and] at h
-
 theorem rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_not_holds_with_principal_values : ¬rubi01_01_02_03Rule027OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm.HoldsWithPrincipalValues .complex := by
   obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
   have pd := complexWithHeads_powDefined_third_iff .none
@@ -738,22 +706,6 @@ theorem rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuad
 
 /-- 1.1.2.3 #28 fails over ℂ at `a = d = 1`, `b = -1`, `c = -9`: the integrand is defined near `x = 0`, and the printed result
 divides by `x`. -/
-theorem rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_not_holds_complex : ¬rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm.HoldsForAllExponents .complex := by
-  obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
-  have pd := complexWithHeads_powDefined_third_iff .none
-  refine not_antiderivativeHoldsForAllExponents_of_result_not_defined (I := FieldInterpretation.complex.withHeadInterpretation .none)
-    (P := PowerExtension.complexWithHeads .none) (fun s => if s = "b" then -1 else if s = "c" then -9 else 1) 0 ?_ ?_ fun h => ?_
-  · norm_num [rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, lt, pr, Complex.cpow_neg_one]
-  · dsimp only [rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm]
-    read_rule
-    simp only [pr, pn, toInt, pd, Complex.cpow_neg_one, Complex.cpow_two, intValue?_eq_some_iff, exists_int_eq_neg_one_iff,
-      exists_int_eq_neg_one_and_true_iff, exists_int_eq_two_iff, inv_three_int_or_iff, one_mul, true_or, true_and, and_true, or_self]
-    filter_upwards [eventually_quadratic_mem_slitPlane_and_ne_zero (-1) (show (-9 : ℂ) ≠ 0 by norm_num)] with v ⟨h1, h2⟩
-    exact ⟨h1, mul_ne_zero (Complex.cpow_ne_zero_iff.mpr (.inl (Complex.slitPlane_ne_zero h1))) h2⟩
-  · dsimp only [rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm] at h
-    read_rule at h
-    simp only [pn, toInt, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, mul_zero, not_true_eq_false, or_self, and_false, false_and] at h
-
 theorem rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_not_holds_with_principal_values : ¬rubi01_01_02_03Rule028OneOverProductOfCubeRootOfQuadraticBinomialAndQuadraticBinomialClosedForm.HoldsWithPrincipalValues .complex := by
   obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
   have pd := complexWithHeads_powDefined_third_iff .none
@@ -860,21 +812,6 @@ theorem rubi01_01_02_03Rule029OneOverProductOfFourthRootOfQuadraticBinomialAndQu
 
 /-- 1.1.2.3 #29 fails over ℂ at `a = b = d = 1`, `c = 2`: the integrand is defined near `x = 0`, and the printed result
 divides by `x`. -/
-theorem rubi01_01_02_03Rule029OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_not_holds_complex : ¬rubi01_01_02_03Rule029OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm.HoldsForAllExponents .complex := by
-  obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
-  refine not_antiderivativeHoldsForAllExponents_of_result_not_defined (I := FieldInterpretation.complex.withHeadInterpretation .none)
-    (P := PowerExtension.complexWithHeads .none) (fun s => if s = "c" then 2 else 1) 0 ?_ ?_ fun h => ?_
-  · norm_num [rubi01_01_02_03Rule029OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, lt, pr, Complex.cpow_neg_one]
-  · dsimp only [rubi01_01_02_03Rule029OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm]
-    read_rule
-    simp only [pr, pn, toInt, complexWithHeads_powDefined_fourth_iff, Complex.cpow_neg_one, Complex.cpow_two, intValue?_eq_some_iff, exists_int_eq_neg_one_iff,
-      exists_int_eq_neg_one_and_true_iff, exists_int_eq_two_iff, inv_four_int_or_iff, one_mul, true_or, true_and, and_true, or_self]
-    filter_upwards [eventually_quadratic_mem_slitPlane_and_ne_zero (1) (show (2 : ℂ) ≠ 0 by norm_num)] with v ⟨h1, h2⟩
-    rw [one_mul] at h1; exact ⟨h1, mul_ne_zero (Complex.cpow_ne_zero_iff.mpr (.inl (Complex.slitPlane_ne_zero h1))) h2⟩
-  · dsimp only [rubi01_01_02_03Rule029OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm] at h
-    read_rule at h
-    simp only [pn, toInt, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, mul_zero, zero_mul, not_true_eq_false, or_self, and_false, false_and] at h
-
 theorem rubi01_01_02_03Rule029OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_not_holds_with_principal_values : ¬rubi01_01_02_03Rule029OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm.HoldsWithPrincipalValues .complex := by
   obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
   refine not_holdsWithPrincipalValues_of_result_not_defined (x := "x") rfl rfl (fun s => if s = "c" then 2 else 1) (by constants_off_cuts [rubi01_01_02_03Rule029OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm]) 0 ?_ ?_ fun h => ?_
@@ -996,38 +933,6 @@ theorem rubi01_01_02_03Rule030OneOverProductOfFourthRootOfQuadraticBinomialAndQu
 
 /-- 1.1.2.3 #30 fails over ℂ at `a = -1`, `b = d = 1`, `c = -2` and `x = 2`: the integrand is defined there, and the argument
 of the printed `arctanh`, `2/(√2 · 3^(1/4))`, is on its branch cut. -/
-theorem rubi01_01_02_03Rule030OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_not_holds_complex : ¬rubi01_01_02_03Rule030OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm.HoldsForAllExponents .complex := by
-  obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
-  refine not_antiderivativeHoldsForAllExponents_of_result_not_defined (I := FieldInterpretation.complex.withHeadInterpretation .none)
-    (P := PowerExtension.complexWithHeads .none) (fun s => if s = "a" then -1 else if s = "c" then -2 else 1) 2 ?_ ?_ fun h => ?_
-  · norm_num [rubi01_01_02_03Rule030OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, lt, pr, Complex.cpow_neg_one]
-  · dsimp only [rubi01_01_02_03Rule030OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm]
-    read_rule
-    simp only [pr, pn, toInt, complexWithHeads_powDefined_fourth_iff, Complex.cpow_neg_one, Complex.cpow_two, intValue?_eq_some_iff,
-      exists_int_eq_neg_one_iff, exists_int_eq_neg_one_and_true_iff, exists_int_eq_two_iff, inv_four_int_or_iff, one_mul, true_or, true_and, and_true, or_self]
-    have c1 : ContinuousAt (fun v : ℂ => -1 + v ^ 2) 2 := by fun_prop
-    have c2 : ContinuousAt (fun v : ℂ => -2 + v ^ 2) 2 := by fun_prop
-    filter_upwards [c1.eventually (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.slitPlane])),
-      c2.eventually_ne (show (-2 + 2 ^ 2 : ℂ) ≠ 0 by norm_num)] with v h1 h2
-    exact ⟨h1, mul_ne_zero (Complex.cpow_ne_zero_iff.mpr (.inl (Complex.slitPlane_ne_zero h1))) h2⟩
-  · dsimp only [rubi01_01_02_03Rule030OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm] at h
-    read_rule at h
-    replace h := h.2.2.2.2
-    simp only [pr, sq, Complex.cpow_neg_one, Complex.cpow_two] at h
-    have e : 1 - (-1 * 1 ^ 2 * (-1 : ℂ)⁻¹) ^ (4⁻¹ : ℂ) * 2 * (ComplexFunctions.sqrt 2 * (-1 + 1 * 2 ^ 2) ^ (1 * 4⁻¹ : ℂ))⁻¹ =
-        ((1 - 2 * (√2 * 3 ^ (4⁻¹ : ℝ))⁻¹ : ℝ) : ℂ) := by
-      have h2 : ComplexFunctions.sqrt 2 = ((√2 : ℝ) : ℂ) := by
-        rw [Real.sqrt_eq_rpow, ComplexFunctions.sqrt, Complex.ofReal_cpow (by norm_num)]
-        norm_num
-      have h3 : (-1 + 1 * 2 ^ 2 : ℂ) ^ (1 * 4⁻¹ : ℂ) = ((3 ^ (4⁻¹ : ℝ) : ℝ) : ℂ) := by
-        rw [Complex.ofReal_cpow (by norm_num)]
-        norm_num
-      rw [h2, h3]
-      norm_num
-    change _ - _ ∈ Complex.slitPlane at h
-    rw [e, Complex.ofReal_mem_slitPlane] at h
-    linarith [one_le_rule_thirty_argument]
-
 theorem rubi01_01_02_03Rule030OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm_not_holds_with_principal_values : ¬rubi01_01_02_03Rule030OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm.HoldsWithPrincipalValues .complex := by
   obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
   refine not_holdsWithPrincipalValues_of_result_not_defined (x := "x") rfl rfl (fun s => if s = "a" then -1 else if s = "c" then -2 else 1) (by constants_off_cuts [rubi01_01_02_03Rule030OneOverProductOfFourthRootOfQuadraticBinomialAndQuadraticBinomialClosedForm]) 2 ?_ ?_ fun h => ?_
