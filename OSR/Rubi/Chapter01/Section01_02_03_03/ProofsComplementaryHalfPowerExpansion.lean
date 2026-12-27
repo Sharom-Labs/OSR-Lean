@@ -94,13 +94,18 @@ theorem rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCut_holds
   exact rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCut_on_slit (InterpretationLaws.complexWithHeads E) root_defined_of_pow_defined_of_not_int_complex
 
 /-- RUBI 1.2.3.3 #61: the real expansion on the positive half-line. -/
-def rubi01_02_03_03Rule018BinomialOverBinomialExpansionPositiveArgument : CalculusRule := {
-  rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCut with
-  id := "integration.rubi01_02_03_03Rule018BinomialOverBinomialExpansionPositiveArgument"
-  offCutReal := [.var "x"]
-  offCutComplex := []
-  description := "RUBI 1.2.3.3 #61, for x > 0"
-}
+def rubi01_02_03_03Rule018BinomialOverBinomialExpansionPositiveArgument : CalculusRule :=
+  { rubi01_02_03_03Rule018BinomialOverBinomialExpansionHalfPowerOffCut with
+    id := "integration.rubi01_02_03_03Rule018BinomialOverBinomialExpansionPositiveArgument"
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.3 General/1.2.3.3 (d+e x^n)^q (a+b x^n+c x^(2 n))^p:61"
+    offCutReal := [.var "x"]
+    offCutComplex := []
+    description := "RUBI 1.2.3.3 #61, for x > 0"
+    conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
+      .eq (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int 2)))
+        (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.pow (.var "e") (.int 2)))) (.int 0),
+      .ne (.var "d") (.int 0),
+      .defined (.app2 .root (.app2 .mul (.app2 .mul (.int (-2)) (.var "d")) (.var "e")) (.int 2))] }
 
 /-- The expansion uses only arithmetic and powers. -/
 noncomputable def rubi01_02_03_03Rule018BinomialOverBinomialExpansionPositiveArgument.heads : List HeadSemantics := []
