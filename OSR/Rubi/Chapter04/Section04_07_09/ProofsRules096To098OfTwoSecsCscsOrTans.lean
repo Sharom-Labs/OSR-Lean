@@ -1,7 +1,7 @@
 module
 
 public import OSR.Calculus
-public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules001To100
+public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules080To100WithSquareOfSumOfSinOrCosAndX
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style

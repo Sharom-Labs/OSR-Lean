@@ -1,6 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules049To050WithPowersOfCosOrSinOfQuotientOfLinearByLinearBySubstitution
+public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules080To100WithSquareOfSumOfSinOrCosAndX
 public import OSRTest.Witnesses.Applies
 public import OSRTest.Witnesses.SampleValues
 import OSR.Toolkit.IntegerLiterals
