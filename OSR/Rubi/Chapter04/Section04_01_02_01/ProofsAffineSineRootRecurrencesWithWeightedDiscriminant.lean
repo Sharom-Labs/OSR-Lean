@@ -1,10 +1,10 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules036To038WithPowersOfLinearInSin
-public import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules039To043OfSqrtOfLinearInSin
-import OSR.Toolkit.TrigReduction
+public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules001To102
+public import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.CarriedIntegrand
 import OSR.Toolkit.SubstitutionRule
+import OSR.Toolkit.TrigReduction
 
 @[expose] public section
 noncomputable section
@@ -23,6 +23,9 @@ def rubi04_01_02_01Rule037SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithD
     .ne (.app2 .add (.app2 .mul (.int 2) (.var "n")) (.int 1)) (.int 0),
     .eq (.app2 .mul (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .add (.app2 .mul (.app2 .mul (.var "a") (.var "d")) (.app2 .mul (.int 2) (.var "n"))) (.app2 .mul (.int (-1)) (.app2 .mul (.var "b") (.var "c"))))) (.int 0),
     .eq (.app2 .mul (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.app2 .add (.app2 .mul (.int 2) (.var "n")) (.app2 .mul (.int (-1)) (.int 1))))) (.int 0)] }
+
+/-- This recurrence uses no open heads. -/
+noncomputable def rubi04_01_02_01Rule037SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithDenominatorConditions.heads : List HeadSemantics := []
 
 theorem rubi04_01_02_01Rule037SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithDenominatorConditions_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
     ReductionHoldsForAllExponents I P "x" rubi04_01_02_01Rule037SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithDenominatorConditions.conditions
@@ -90,17 +93,17 @@ theorem rubi04_01_02_01Rule037SqrtOfLinearInSinTimesPowerOfLinearInSinReductionW
   field_simp
   ring
 
-theorem rubi04_01_02_01Rule037SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithDenominatorConditions_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_01Rule037SqrtOfLinearInSinTimesPowerOfLinearInSinReduction.heads rubi04_01_02_01Rule037SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithDenominatorConditions .real :=
+theorem rubi04_01_02_01Rule037SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithDenominatorConditions_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_01Rule037SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithDenominatorConditions.heads rubi04_01_02_01Rule037SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithDenominatorConditions .real :=
   ⟨by
-      simp [AllHeadsHaveMeaning, rubi04_01_02_01Rule037SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithDenominatorConditions, rubi04_01_02_01Rule037SqrtOfLinearInSinTimesPowerOfLinearInSinReduction.heads], fun E _ => ⟨excludedPointsAreIsolatedForAllExponents_const_add_mul_sin (TrigAndExpLaws.realWithHeads E)
+      simp [AllHeadsHaveMeaning, rubi04_01_02_01Rule037SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithDenominatorConditions.heads], fun E _ => ⟨excludedPointsAreIsolatedForAllExponents_const_add_mul_sin (TrigAndExpLaws.realWithHeads E)
         (by decide) (by decide) (by decide)
     (by decide) fun _ hc => ⟨env_ne_zero_of_condition_ne_zero (hc _ (List.mem_of_getElem? (i := 0) rfl)),
       env_ne_zero_of_condition_ne_zero (hc _ (List.mem_of_getElem? (i := 1) rfl))⟩,
     ((rubi04_01_02_01Rule037SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithDenominatorConditions_holds_of_laws (InterpretationLaws.realWithHeads E)).holds_away_from_excluded_expression _)⟩⟩
 
-theorem rubi04_01_02_01Rule037SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithDenominatorConditions_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_01Rule037SqrtOfLinearInSinTimesPowerOfLinearInSinReduction.heads rubi04_01_02_01Rule037SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithDenominatorConditions .complex :=
+theorem rubi04_01_02_01Rule037SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithDenominatorConditions_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_01Rule037SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithDenominatorConditions.heads rubi04_01_02_01Rule037SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithDenominatorConditions .complex :=
   ⟨by
-      simp [AllHeadsHaveMeaning, rubi04_01_02_01Rule037SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithDenominatorConditions, rubi04_01_02_01Rule037SqrtOfLinearInSinTimesPowerOfLinearInSinReduction.heads], fun E _ => ⟨excludedPointsAreIsolatedForAllExponents_const_add_mul_sin
+      simp [AllHeadsHaveMeaning, rubi04_01_02_01Rule037SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithDenominatorConditions.heads], fun E _ => ⟨excludedPointsAreIsolatedForAllExponents_const_add_mul_sin
         (TrigAndExpLaws.complexWithHeads E) (by decide) (by decide) (by decide)
     (by decide) fun _ hc => ⟨env_ne_zero_of_condition_ne_zero (hc _ (List.mem_of_getElem? (i := 0) rfl)),
       env_ne_zero_of_condition_ne_zero (hc _ (List.mem_of_getElem? (i := 1) rfl))⟩,
@@ -115,6 +118,9 @@ def rubi04_01_02_01Rule039SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithD
     .ne (.app2 .add (.pow (.var "c") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "d") (.int 2)))) (.int 0),
     .eq (.app2 .mul (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .add (.app2 .mul (.app2 .mul (.var "a") (.var "d")) (.app2 .add (.app2 .mul (.int 2) (.var "n")) (.int 3))) (.app2 .mul (.int (-1)) (.app2 .mul (.var "b") (.var "c"))))) (.int 0),
     .eq (.app2 .mul (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.app2 .add (.app2 .mul (.int 2) (.var "n")) (.int 2)))) (.int 0)] }
+
+/-- This recurrence uses no open heads. -/
+noncomputable def rubi04_01_02_01Rule039SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithDenominatorConditions.heads : List HeadSemantics := []
 
 theorem rubi04_01_02_01Rule039SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithDenominatorConditions_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
     ReductionHoldsForAllExponents I P "x" rubi04_01_02_01Rule039SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithDenominatorConditions.conditions
@@ -193,17 +199,17 @@ theorem rubi04_01_02_01Rule039SqrtOfLinearInSinTimesPowerOfLinearInSinReductionW
   field_simp
   ring
 
-theorem rubi04_01_02_01Rule039SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithDenominatorConditions_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_01Rule039SqrtOfLinearInSinTimesPowerOfLinearInSinReduction.heads rubi04_01_02_01Rule039SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithDenominatorConditions .real :=
+theorem rubi04_01_02_01Rule039SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithDenominatorConditions_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_01Rule039SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithDenominatorConditions.heads rubi04_01_02_01Rule039SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithDenominatorConditions .real :=
   ⟨by
-      simp [AllHeadsHaveMeaning, rubi04_01_02_01Rule039SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithDenominatorConditions, rubi04_01_02_01Rule039SqrtOfLinearInSinTimesPowerOfLinearInSinReduction.heads], fun E _ => ⟨excludedPointsAreIsolatedForAllExponents_const_add_mul_sin (TrigAndExpLaws.realWithHeads E)
+      simp [AllHeadsHaveMeaning, rubi04_01_02_01Rule039SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithDenominatorConditions.heads], fun E _ => ⟨excludedPointsAreIsolatedForAllExponents_const_add_mul_sin (TrigAndExpLaws.realWithHeads E)
         (by decide) (by decide) (by decide)
     (by decide) fun _ hc => ⟨env_ne_zero_of_condition_ne_zero (hc _ (List.mem_of_getElem? (i := 0) rfl)),
       env_ne_zero_of_condition_ne_zero (hc _ (List.mem_of_getElem? (i := 1) rfl))⟩,
     ((rubi04_01_02_01Rule039SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithDenominatorConditions_holds_of_laws (InterpretationLaws.realWithHeads E)).holds_away_from_excluded_expression _)⟩⟩
 
-theorem rubi04_01_02_01Rule039SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithDenominatorConditions_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_01Rule039SqrtOfLinearInSinTimesPowerOfLinearInSinReduction.heads rubi04_01_02_01Rule039SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithDenominatorConditions .complex :=
+theorem rubi04_01_02_01Rule039SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithDenominatorConditions_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi04_01_02_01Rule039SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithDenominatorConditions.heads rubi04_01_02_01Rule039SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithDenominatorConditions .complex :=
   ⟨by
-      simp [AllHeadsHaveMeaning, rubi04_01_02_01Rule039SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithDenominatorConditions, rubi04_01_02_01Rule039SqrtOfLinearInSinTimesPowerOfLinearInSinReduction.heads], fun E _ => ⟨excludedPointsAreIsolatedForAllExponents_const_add_mul_sin
+      simp [AllHeadsHaveMeaning, rubi04_01_02_01Rule039SqrtOfLinearInSinTimesPowerOfLinearInSinReductionWithDenominatorConditions.heads], fun E _ => ⟨excludedPointsAreIsolatedForAllExponents_const_add_mul_sin
         (TrigAndExpLaws.complexWithHeads E) (by decide) (by decide) (by decide)
     (by decide) fun _ hc => ⟨env_ne_zero_of_condition_ne_zero (hc _ (List.mem_of_getElem? (i := 0) rfl)),
       env_ne_zero_of_condition_ne_zero (hc _ (List.mem_of_getElem? (i := 1) rfl))⟩,

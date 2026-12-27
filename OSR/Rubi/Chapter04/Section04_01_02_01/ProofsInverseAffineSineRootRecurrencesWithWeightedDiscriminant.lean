@@ -2,7 +2,6 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules044To045OfSqrtOfLinearInSin
 public import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules046To049WithPowersOfLinearInSin
-import OSR.Toolkit.TrigReduction
 import OSR.Toolkit.Trigonometric
 
 @[expose] public section

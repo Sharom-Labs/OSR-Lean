@@ -1,7 +1,8 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules030To031OfTwoPowersOfLinearInSinByReduction
-public import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules032To035WithPowersOfLinearInSinByReduction
+public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules001To102
+public import OSR.Toolkit.LinearCombination
+import Mathlib.Data.String.Basic
 import OSR.Toolkit.TrigReduction
 
 @[expose] public section

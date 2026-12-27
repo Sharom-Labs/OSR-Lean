@@ -1,7 +1,6 @@
 module
 
 public import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRule025SinSquaredTimesPowerOfLinearInSinReduction
-import OSR.Toolkit.TrigReduction
 import OSR.Toolkit.Trigonometric
 
 @[expose] public section
@@ -42,7 +41,6 @@ theorem rubi04_01_02_01Rule025SinSquaredTimesPowerOfLinearInSinReductionListCopy
   refine ((((hc.const_mul _).mul (K.hasDerivAt_comp_div (f := fun v => a + b * I.sin (e + f * v))
     hb1.self_of_nhds ((hs.const_mul _).const_add _))).mul_const _).add
     ((h1.const_mul _).neg)).congr_deriv ?_
-  try simp only [Pi.mul_apply]
   rw [K.pow_add_one _ hb10]
   generalize P.pow (a + b * I.sin (e + f * t)) m = U
   have hsc := trig.2.2 (e + f * t)

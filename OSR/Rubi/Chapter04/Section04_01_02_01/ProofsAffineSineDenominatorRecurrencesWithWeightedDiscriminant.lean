@@ -1,7 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules032To035WithPowersOfLinearInSinByReduction
-public import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules036To038WithPowersOfLinearInSin
+public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules001To102
+public import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.TrigReduction
 
 @[expose] public section
@@ -79,8 +79,7 @@ theorem rubi04_01_02_01Rule034PowerOfLinearInSinOverLinearInSinReductionWithDeno
 /-- The written recurrence with only its formula conditions. -/
 def rubi04_01_02_01Rule035PowerOfLinearInSinOverLinearInSinReductionWithDenominatorConditions : CalculusRule := { rubi04_01_02_01Rule035PowerOfLinearInSinOverLinearInSinReduction with
   id := "integration.rubi04_01_02_01Rule035PowerOfLinearInSinOverLinearInSinReductionWithDenominatorConditions"
-  conditions := [.ne (.var "a") (.int 0),
-    .ne (.var "f") (.int 0),
+  conditions := [.ne (.var "f") (.int 0),
     .ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0),
     .eq (.app2 .mul (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .add (.app2 .mul (.app2 .mul (.var "a") (.var "d")) (.app2 .add (.var "n") (.int 1))) (.app2 .mul (.int (-1)) (.app2 .mul (.var "b") (.var "c"))))) (.int 0),
     .eq (.app2 .mul (.app2 .add (.pow (.var "a") (.int 2)) (.app2 .mul (.int (-1)) (.pow (.var "b") (.int 2)))) (.app2 .mul (.app2 .mul (.var "b") (.var "d")) (.var "n"))) (.int 0)] }
@@ -99,7 +98,15 @@ theorem rubi04_01_02_01Rule035PowerOfLinearInSinOverLinearInSinReductionWithDeno
     neg_eq_zero, IsDifferentiableTerm, List.map_cons, List.map_nil] at hc hF ⊢
   generalize env "c" = c, env "d" = d, env "e" = e, env "f" = f, env "n" = n, env "a" = a,
       env "b" = b at *
-  obtain ⟨H5, H4, H1, hq0, hqS⟩ := hc
+  obtain ⟨H4, H1, hq0, hqS⟩ := hc
+  have H5 : a ≠ 0 := by
+    intro ha
+    subst a
+    have hb : b ≠ 0 := by
+      intro hb
+      exact H1 (by simp [hb])
+    simp [hb] at hq0
+    exact H1 (by simp [hq0])
   obtain ⟨H7, H8⟩ := hF
   have hp1 := L.shift (v := c + d * I.sin (e + f * x)) (e := n + 1) (r := P.pow (c + d * I.sin
       (e + f * x)) n * (c + d * I.sin (e + f * x))) 1 1 H7 rfl
