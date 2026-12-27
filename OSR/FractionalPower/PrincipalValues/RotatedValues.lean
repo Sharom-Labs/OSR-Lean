@@ -107,9 +107,11 @@ theorem rotated_value_and_domain (hδ : 0 < δ)
         rw [hr0] at a1
         refine ⟨by rw [hr0]; cases o <;> simp only [evalWithPowers, a1], rfl, fun h => ⟨?_, id⟩, fun h => ⟨?_, id⟩⟩
         · have := (a3 fun q hq => h q (hsub q hq)).1
-          cases o <;> simp only [HasValueOffCuts, DefinedWithPowers, a1] <;> first | exact this | exact fun h => ⟨this h.1, h.2⟩
+          cases hva : a.variesWith V <;> cases o <;> simp only [HasValueOffCuts, DefinedWithPowers, a1, hva] <;>
+            first | exact this | exact fun h => ⟨this h.1, h.2⟩
         · have := (a4 fun q hq => h q (hsub q hq)).1
-          cases o <;> simp only [HasValueOffCuts, DefinedWithPowers, a1] <;> first | exact this | exact fun h => ⟨this h.1, h.2⟩
+          cases hva : a.variesWith V <;> cases o <;> simp only [HasValueOffCuts, DefinedWithPowers, a1, hva] <;>
+            first | exact this | exact fun h => ⟨this h.1, h.2⟩
       · cases hw
   | head s a ih | fn s a ih =>
     intro w hw hq

@@ -149,7 +149,7 @@ local notation "J" => FieldInterpretation.complex.withHeadInterpretation E
 local notation "Q" => PowerExtension.complexWithHeads E
 
 /-- The cuts are thin if their expressions vary with the variable. -/
-theorem cuts_are_thin_of_varying {r : CalculusRule} {w wF : Weight} {F : Expr} (hr : r.canBeRotated ex ω wF F = true)
+theorem cuts_are_thin_of_varying {r : CalculusRule} {w wF : Weight} {F : Expr} (hn : r.hasNoConstantArguments = true) (hr : r.canBeRotated ex ω wF F = true)
     (hF : r.body.canBeRotated true r.conditions r.x r.residualIntegralHoles ex ω r.body.branchedParts w = true)
     (hb : ∀ e ∈ r.offCutComplex, ∃ u, e.canBeRotated false r.conditions r.x r.residualIntegralHoles ex ω r.body.branchedParts u = true)
     (h : ∀ env : String → ℂ, (∀ c ∈ r.conditions, ConditionHoldsWithPowers J Q env c) → ∀ t : ℂ,
@@ -164,12 +164,16 @@ theorem cuts_are_thin_of_varying {r : CalculusRule} {w wF : Weight} {F : Expr} (
   have hex : ∀ s ∈ ex, weightOf ω s = [] ∧ s ≠ r.x ∧ s ∉ r.residualIntegralHoles := fun s hm => by
     simpa [not_or] using List.all_eq_true.1 hex s hm
   have hu : ChangesOnlyHoles env r.x r.residualIntegralHoles fun v => Function.update env r.x v := fun _ _ _ => rfl
+  obtain ⟨⟨nC, nF⟩, -⟩ := CalculusRule.hasNoConstantArguments_iff.1 hn
+  replace hC := fun c hm => (conditionHoldsWithPrincipalValues_complexRoots_iff (nC c hm)).2 (hC c hm)
+  have hd' := hd
+  replace hd := hd.mono fun _ => (hasValueOffCuts_complexRoots_iff nF).2
   have hG : ∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ e ∈ r.offCutComplex, ∀ᶠ v in 𝓝 t,
       DefinedWithPowers J Q (rotateParameters δ ω env (Function.update env r.x v)) e →
         HasValueOffCuts J Q .complex r.varyingVariables (Function.update env r.x v) e := by
     refine (Set.Finite.eventually_all (List.finite_toSet r.offCutComplex)).2 fun e he => ?_
     obtain ⟨u, hu'⟩ := hb e he
-    exact (eventually_rotated_eq hC hu (fun h => absurd h (by simp)) hex hd hu').mono fun δ h => h.mono fun v h => h.2.2
+    exact (eventually_rotated_eq hC hu (fun h => absurd h (by simp)) hex hd hu').mono fun δ h => h.mono fun v h hv => hasValueOffCuts_of_complexRoots (h.2.2 hv)
   obtain ⟨δ, hC', hF', hG'⟩ := ((eventually_conditions_rotated hc hC).and
     ((eventually_rotated_eq hC hu (fun _ => rfl) hex hd hF).and hG)).exists
   simp only [rotateParameters_update (exponentialBase?_eq_none_of_canBeRotated hF _ (.head _))] at hF' hG'
@@ -181,7 +185,7 @@ theorem cuts_are_thin_of_varying {r : CalculusRule} {w wF : Weight} {F : Expr} (
     intro hn
     exact h1 ((eventually_nhds_mul_iff hr).2 (hn.mono fun s hs h => hs ((eventually_nhds_mul_iff hr).1 h)))
   have hG' := (Set.Finite.eventually_all (List.finite_toSet r.offCutComplex)).2 hG'
-  refine frequently_frequently_nhds.1 ((h2.and_eventually (hG'.and hd).eventually_nhds).mono fun s hs => ?_)
+  refine frequently_frequently_nhds.1 ((h2.and_eventually (hG'.and hd').eventually_nhds).mono fun s hs => ?_)
   refine ((frequently_all_off_cut hvary s).and_eventually (hs.1.and hs.2).eventually_nhds).mono fun p hp => ?_
   filter_upwards [hp.1, hp.2] with v h3 h4
   exact hasValueOffCuts_undefinedOnBranchCutsOf h4.2.2 fun e he =>
@@ -198,15 +202,16 @@ theorem holdsForAllExponentsWithHeads_of_rotated_of_varying {hs : List HeadSeman
         (PowerExtension.complexWithHeads E) .complex env c) →
       ∀ e ∈ r.offCutComplex, ∀ t, VariesNear (fun v => evalWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
         (PowerExtension.complexWithHeads E) (Function.update env r.x v) e) t)
-    (hex : r.excluded = [] ∨ r.excluded = [.var r.x]) : r.HoldsForAllExponentsWithHeads hs .complex := by
-  refine holdsForAllExponentsWithHeads_of_rotated_of_thin ex ω h hr (fun E hE hne env hc t => ?_) hex
+    (hex : r.excluded = [] ∨ r.excluded = [.var r.x]) (hn : r.hasNoConstantArguments = true := by decide) :
+    r.HoldsForAllExponentsWithHeads hs .complex := by
+  refine holdsForAllExponentsWithHeads_of_rotated_of_thin ex ω h hr (fun E hE hne env hc t => ?_) hex hn
   unfold CalculusRule.canUseRotatedParameters at hr
   unfold CalculusRule.cutsHaveWeights at hw
   split at hr
   · rename_i w hb
     rw [hb] at hw
     obtain ⟨h1, h2⟩ := Bool.and_eq_true_iff.1 hw
-    refine cuts_are_thin_of_varying hr h1 (fun e he => ?_) ((holdsOffBranchCutsWithPowers_iff.1 (h.2 E hE)).1 hne) env hc (hvary E env hc) t
+    refine cuts_are_thin_of_varying hn hr h1 (fun e he => ?_) ((holdsOffBranchCutsWithPowers_iff.1 (h.2 E hE)).1 hne) env hc (hvary E env hc) t
     have := List.all_eq_true.1 h2 e he
     split at this
     · exact ⟨_, this⟩

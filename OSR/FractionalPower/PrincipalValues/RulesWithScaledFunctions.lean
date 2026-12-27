@@ -296,9 +296,10 @@ theorem holdsForAllExponentsWithHeads_of_withFactors {hs : List HeadSemantics} {
 theorem holdsForAllExponentsWithHeads_of_rotated_functions {hs : List HeadSemantics} {r : CalculusRule} (L : List (String × String))
     (ex : List String) (ω : List (String × Weight)) (h : r.HoldsOffAllCutsWithHeads hs .complex) (hL : r.canHaveFactors L = true)
     (hr : (r.withFactors L).canUseRotatedParameters ex ω = true) (hcut : (r.withFactors L).cutsStay ex ω = true)
-    (hex : r.excluded = [] ∨ r.excluded = [.var r.x]) : r.HoldsForAllExponentsWithHeads hs .complex :=
+    (hex : r.excluded = [] ∨ r.excluded = [.var r.x]) (hn : (r.withFactors L).hasNoConstantArguments = true := by decide) :
+    r.HoldsForAllExponentsWithHeads hs .complex :=
   holdsForAllExponentsWithHeads_of_withFactors L hL
     (holdsForAllExponentsWithHeads_of_rotated ex ω (holdsOffAllCutsWithHeads_withFactors L hL h) hr (.inl hcut)
-      (hex.imp (fun h => by simp [CalculusRule.withFactors, h]) fun h => by simp [CalculusRule.withFactors, h, Expr.withFactors]))
+      (hex.imp (fun h => by simp [CalculusRule.withFactors, h]) fun h => by simp [CalculusRule.withFactors, h, Expr.withFactors]) hn)
 
 end OSR.FractionalPower
