@@ -2,7 +2,6 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_01_01_01.StatedRules012To021
 public import OSR.Toolkit.MagnitudePowerTransfer
-import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 
