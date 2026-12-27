@@ -1,13 +1,16 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter09.Section09_02Version4_16.StatedVersion4_16Rules001To018
 public import OSR.Toolkit.ExponentialBase
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.ReadsDerivative
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
+import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.FractionalPower.PrincipalValues.TurnedBranchLaws
 import OSR.Toolkit.ReductionDerivative
 import OSR.Toolkit.ReductionExponent
-import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 noncomputable section
@@ -127,17 +130,15 @@ theorem rubi09_02Version4_16Rule002ExpPowerTimesDerivativeReduction_holds_off_al
     fun E hE => rubi09_02Version4_16Rule002ExpPowerTimesDerivativeReduction_holds_of_laws (.complexWithHeads E) (.complex E)
       (derivativeHeadHasItsMeaning_complex (by simp [rubi09_02Version4_16Rule002ExpPowerTimesDerivativeReduction.heads]) hE)⟩
 
-open OSR.Calculus in
-/-- `rubi09_02Version4_16Rule002ExpPowerTimesDerivativeReduction`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi09_02Version4_16Rule002ExpPowerTimesDerivativeReductionWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi09_02Version4_16Rule002ExpPowerTimesDerivativeReduction.withConstantsOffCut with id := "integration.rubi09_02Version4_16Rule002ExpPowerTimesDerivativeReductionWithConstantsOffCut" }
 
-/-- The heads of `rubi09_02Version4_16Rule002ExpPowerTimesDerivativeReductionWithConstantsOffCut`. -/
-noncomputable def rubi09_02Version4_16Rule002ExpPowerTimesDerivativeReductionWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi09_02Version4_16Rule002ExpPowerTimesDerivativeReduction.heads
-
-theorem rubi09_02Version4_16Rule002ExpPowerTimesDerivativeReductionWithConstantsOffCut_holds_complex : OSR.Rubi.rubi09_02Version4_16Rule002ExpPowerTimesDerivativeReductionWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi09_02Version4_16Rule002ExpPowerTimesDerivativeReductionWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi09_02Version4_16Rule002ExpPowerTimesDerivativeReduction.heads] <;> decide) rubi09_02Version4_16Rule002ExpPowerTimesDerivativeReduction_holds_off_all_cuts
-
+theorem rubi09_02Version4_16Rule002ExpPowerTimesDerivativeReduction_holds_complex :
+    rubi09_02Version4_16Rule002ExpPowerTimesDerivativeReduction.HoldsForAllExponentsWithHeads rubi09_02Version4_16Rule002ExpPowerTimesDerivativeReduction.heads .complex :=
+  holdsForAllExponentsWithHeads_of_turned (by decide)
+    (by simp [rubi09_02Version4_16Rule002ExpPowerTimesDerivativeReduction.heads, AllHeadsHaveMeaning, Heads.derivative]) (fun h => absurd rfl h) (.inl rfl)
+    fun E hE δ h0 h1 => by
+      exact rubi09_02Version4_16Rule002ExpPowerTimesDerivativeReduction_holds_of_laws (InterpretationLaws.turned_of_pos E h0 h1) (ExponentialBaseLaws.turned E δ) (by
+        have h := derivativeHeadHasItsMeaning_complex (by simp [rubi09_02Version4_16Rule002ExpPowerTimesDerivativeReduction.heads]) hE
+        exact ⟨h.val, h.dom⟩)
 theorem rubi09_02Version4_16Rule003ExpPowerTimesFunctionReduction_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (B : ExponentialBaseLaws I P) 
     (rd : DerivativeHeadHasItsMeaning I) (dd : DifferentiableHeadHasItsMeaning I) :
     ReductionHoldsForAllExponents I P "x" rubi09_02Version4_16Rule003ExpPowerTimesFunctionReduction.conditions rubi09_02Version4_16Rule003ExpPowerTimesFunctionReduction.body rubi09_02Version4_16Rule003ExpPowerTimesFunctionReduction.result
@@ -185,17 +186,17 @@ theorem rubi09_02Version4_16Rule003ExpPowerTimesFunctionReduction_holds_off_all_
       (derivativeHeadHasItsMeaning_complex (by simp [rubi09_02Version4_16Rule003ExpPowerTimesFunctionReduction.heads]) hE) (differentiableHeadHasItsMeaning_complex
           (by simp [rubi09_02Version4_16Rule003ExpPowerTimesFunctionReduction.heads]) hE)⟩
 
-open OSR.Calculus in
-/-- `rubi09_02Version4_16Rule003ExpPowerTimesFunctionReduction`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi09_02Version4_16Rule003ExpPowerTimesFunctionReductionWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi09_02Version4_16Rule003ExpPowerTimesFunctionReduction.withConstantsOffCut with id := "integration.rubi09_02Version4_16Rule003ExpPowerTimesFunctionReductionWithConstantsOffCut" }
 
-/-- The heads of `rubi09_02Version4_16Rule003ExpPowerTimesFunctionReductionWithConstantsOffCut`. -/
-noncomputable def rubi09_02Version4_16Rule003ExpPowerTimesFunctionReductionWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi09_02Version4_16Rule003ExpPowerTimesFunctionReduction.heads
-
-theorem rubi09_02Version4_16Rule003ExpPowerTimesFunctionReductionWithConstantsOffCut_holds_complex : OSR.Rubi.rubi09_02Version4_16Rule003ExpPowerTimesFunctionReductionWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi09_02Version4_16Rule003ExpPowerTimesFunctionReductionWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi09_02Version4_16Rule003ExpPowerTimesFunctionReduction.heads] <;> decide) rubi09_02Version4_16Rule003ExpPowerTimesFunctionReduction_holds_off_all_cuts
-
+theorem rubi09_02Version4_16Rule003ExpPowerTimesFunctionReduction_holds_complex :
+    rubi09_02Version4_16Rule003ExpPowerTimesFunctionReduction.HoldsForAllExponentsWithHeads rubi09_02Version4_16Rule003ExpPowerTimesFunctionReduction.heads .complex :=
+  holdsForAllExponentsWithHeads_of_turned (by decide)
+    (by simp [rubi09_02Version4_16Rule003ExpPowerTimesFunctionReduction.heads, AllHeadsHaveMeaning, Heads.derivative, Heads.differentiable] <;> decide) (fun h => absurd rfl h) (.inl rfl)
+    fun E hE δ h0 h1 => by
+      exact rubi09_02Version4_16Rule003ExpPowerTimesFunctionReduction_holds_of_laws (InterpretationLaws.turned_of_pos E h0 h1) (ExponentialBaseLaws.turned E δ) (by
+        have h := derivativeHeadHasItsMeaning_complex (by simp [rubi09_02Version4_16Rule003ExpPowerTimesFunctionReduction.heads]) hE
+        exact ⟨h.val, h.dom⟩) (by
+        have h := differentiableHeadHasItsMeaning_complex (by simp [rubi09_02Version4_16Rule003ExpPowerTimesFunctionReduction.heads]) hE
+        exact h)
 end
 
 end OSR.Rubi
