@@ -197,8 +197,8 @@ theorem eventually_rotates_off {strict : Bool} {cs : List Condition} (hC : ∀ c
             have h' := (integer_or_off_of_isCoveredIn hC hF hv h.1.1).1 h.2
             refine ⟨(varying a n h.1.2 h').mono fun _ h => h.mono fun _ h m hm => .inr (huniq hm ▸ h), ?_⟩
             exact (offcut a h.1.2 h').mono fun _ h => .inr (.inr h)
-          refine ⟨?_, (eventually_is_off hρ hF h).2.mono fun _ => .inr⟩
-          simp only [Expr.isCoveredBy, hv, Bool.not_true, Bool.false_or, Bool.and_eq_true, Bool.not_eq_true'] at h
+          refine ⟨?_, (eventually_is_off hρ hF integersFollow_nil h).2.mono fun _ => .inr⟩
+          simp only [Expr.isCoveredBy, ite_self, List.append_nil, hv, Bool.not_true, Bool.false_or, Bool.and_eq_true, Bool.not_eq_true'] at h
           exact (varying a n h.1.2 (mem_slitPlane_or_eventually_eq_zero_of_isRadicandIn hF h.1.1 hv h.2)).mono
             fun _ h => h.mono fun _ h m hm => .inr (huniq hm ▸ h)
         · rename_i hv
@@ -247,14 +247,14 @@ theorem eventually_rotates_off {strict : Bool} {cs : List Condition} (hC : ∀ c
               exact ⟨.of_forall fun _ => .of_forall fun v => .inl (hk v), .of_forall fun v => .inr (.inr (.inr (hk v)))⟩
             · refine ⟨(varying a n hh h').mono fun _ h => h.mono fun _ h => .inr fun m hm => .inr (huniq hm ▸ h), ?_⟩
               exact (offcut a hh h').mono fun _ h => .inr (.inr (.inl h))
-          refine ⟨?_, (eventually_is_off hρ hF h).2.mono fun _ => .inr⟩
-          simp only [Expr.isCoveredBy, hv, Bool.not_true, Bool.false_or, Bool.and_eq_true, Bool.not_eq_true', Bool.or_eq_true] at h
+          refine ⟨?_, (eventually_is_off hρ hF integersFollow_nil h).2.mono fun _ => .inr⟩
+          simp only [Expr.isCoveredBy, ite_self, List.append_nil, hv, Bool.not_true, Bool.false_or, Bool.and_eq_true, Bool.not_eq_true', Bool.or_eq_true] at h
           obtain ⟨⟨ha, hh⟩, h⟩ := h
           have fin := fun h => (varying a n hh h).mono fun _ h => h.mono fun v h =>
             show RotatesOff E strict _ (x :: holes) ex ω (ρ v) (.pow a p) from .inr fun m hm => .inr (huniq hm ▸ h)
           rcases h with h | ⟨hp, h⟩
           · exact fin (mem_slitPlane_or_eventually_eq_zero_of_isRadicandIn hF ha hv h)
-          · rcases integer_or_off_of_isIntegerIf hF hv ha h with ⟨k, hk⟩ | h
+          · rcases integer_or_off_of_isIntegerIf (ks := []) hF hv ha integersFollow_nil (by simpa only [ite_self, List.append_nil] using h) with ⟨k, hk⟩ | h
             · exact .of_forall fun _ => .of_forall fun v => .inl ⟨k, by rw [eval_eq_of_not_variesWith hρ hp]; exact hk⟩
             · exact fin h
         · rename_i hv

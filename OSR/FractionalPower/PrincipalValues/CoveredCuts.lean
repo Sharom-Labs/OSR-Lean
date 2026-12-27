@@ -73,13 +73,14 @@ def _root_.OSR.Expr.exponentsIn (varying : List String) (parts : List Expr) (a :
     | .pow b p => if b = a ∧ p.variesWith varying = false then some p else none
     | _ => none
 
-/-- The base of `e` is constant, or the parts `parts` of the integrand keep it off the cut. -/
-def _root_.OSR.Expr.isCoveredBy (x : String) (holes : List String) (parts : List Expr) : Expr → Bool
+/-- The base of `e` is constant, or the parts `parts` of the integrand keep it off the cut.  The exponents `ks` are integers wherever those of
+`x` in the integrand are. -/
+def _root_.OSR.Expr.isCoveredBy (x : String) (holes : List String) (parts : List Expr) (ks : List Expr := []) : Expr → Bool
   | .app1 .ln a | .app2 .root a _ => !a.variesWith (x :: holes) ||
       (a.isAnalyticIn x && !a.variesWith holes && a.isRadicandIn parts)
   | .pow a p => !a.variesWith (x :: holes) ||
       (a.isAnalyticIn x && !a.variesWith holes &&
-        (a.isRadicandIn parts || (!p.variesWith (x :: holes) && p.isIntegerIf (a.exponentsIn (x :: holes) parts))))
+        (a.isRadicandIn parts || (!p.variesWith (x :: holes) && p.isIntegerIf (a.exponentsIn (x :: holes) parts ++ if a = .var x then ks else []))))
   | _ => true
 
 section
