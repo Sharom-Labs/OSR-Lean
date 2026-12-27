@@ -1,7 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_07_04.StatedRules001To053
 public import OSR.Rubi.Chapter04.Section04_07_04.StatedReductionFormulas
+public import OSR.Rubi.Chapter04.Section04_07_04.StatedRules034To053OfThreePowersOfSinOrCos
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.IntegerPowerShift

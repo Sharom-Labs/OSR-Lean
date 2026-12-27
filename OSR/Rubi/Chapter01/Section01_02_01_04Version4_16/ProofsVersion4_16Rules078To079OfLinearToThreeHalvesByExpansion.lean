@@ -1,10 +1,10 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_01_04Version4_16.StatedVersion4_16Rules001To109
+public import OSR.Rubi.Chapter01.Section01_02_01_04Version4_16.StatedVersion4_16Rules068To093WithSqrtOfLinearOrQuadratic
 public import OSR.Toolkit.LinearCombination
 import OSR.FractionalPower.RealCounterexample
 import OSR.IntegrationFindings
-import OSR.SymDeriv
+import OSR.LinearCombinationOfIntegrals
 import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section
