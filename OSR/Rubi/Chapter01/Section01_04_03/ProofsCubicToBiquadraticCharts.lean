@@ -2,7 +2,9 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_03.StatedRules001To063
+import OSR.FractionalPower.PrincipalValues.Refutations
 import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.CubicToBiquadratic
 import OSR.Toolkit.DerivedSubstitution
 import OSR.Toolkit.ExcludedPoints
@@ -613,6 +615,44 @@ private theorem refute_complex (neg : Bool) : ¬ (printed neg).HoldsOffAllCutsWi
     (by cases neg <;> exact hc)
 
 
+private theorem refute_principal_complex (neg : Bool) : ¬(printed neg).HoldsForAllExponentsWithHeads [] .complex := by
+  intro h
+  let E : HeadInterpretation ℂ := .ofList []
+  let I := FieldInterpretation.complex.withHeadInterpretation E
+  let env := witness neg (I.root 3 2) (witnessA neg true : ℂ)
+  obtain ⟨guards, body⟩ := witness_complex neg true E
+  have hs : Real.sqrt 3 < 2 := by
+    nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 3 by norm_num), Real.sqrt_nonneg 3]
+  have hK : (printed neg).ConstantsAreOffCuts E env := by
+    cases neg <;> constants_off_cuts [printed, rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution,
+      rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution, env, witness, String.reduceEq, witnessA, evalWithPowers,
+      FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads,
+      Complex.mem_slitPlane_iff, Complex.cpow_neg_one, Complex.cpow_ofNat] <;>
+      simp only [complex_sqrt_three, Complex.ofReal_re, Complex.ofReal_im, ne_eq, not_true_eq_false, or_false] <;>
+      first | exact Or.inl hs | exact Or.inl (by positivity)
+  let i := (printed neg).integrals.head!
+  let g := (printed neg).substs.head!.2
+  have hi : i ∈ (printed neg).integrals := by
+    cases neg <;> exact List.mem_cons_self
+  have hg : (printed neg).substs.lookup i.1 = some g := by cases neg <;> rfl
+  have hr : (printed neg).shape = .antiderivSubst ∧ (printed neg).excluded = [] ∧ (printed neg).offCutComplex = [] := by
+    cases neg <;> exact ⟨rfl, rfl, rfl⟩
+  have hx : (printed neg).x = "x" := by cases neg <;> rfl
+  have hf : ∀ᶠ x in 𝓝 (-1 : ℂ), DefinedWithPowers I (PowerExtension.complexWithHeads E)
+      (Function.update env (printed neg).x x) (printed neg).body := by simpa [hx, env, I, point] using body
+  have bad := (h.substitution_at hr (by simp [HeadInterpretation.Admits]) env hK guards (-1) hf i hi).1.self_of_nhds g hg
+  rw [hx] at bad
+  let L := InterpretationLaws.complexWithHeads E
+  have hterm := (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 bad
+  cases neg <;> dsimp [g, printed, rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution,
+    rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution] at hterm <;> read_derived at hterm
+  · simp only [env, witness, String.reduceEq, ite_true, ite_false, Bool.false_eq_true, one_mul, inv_one, mul_neg_one,
+      add_neg_cancel, ne_eq, not_true_eq_false, and_false] at hterm
+    exact hterm.2.2 (by ring)
+  · simp only [env, witness, String.reduceEq, ite_true, ite_false] at hterm
+    exact hterm.2.2 (by ring)
+
+
 private theorem witness_denom {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜}
     (neg rev : Bool) (a : 𝕜) (hs : signRoot (I := I) neg ^ 2 = 3) :
     denom (I := I) neg rev (witness neg (I.root 3 2) a) (point rev : 𝕜) ≠ 0 := by
@@ -732,6 +772,11 @@ theorem rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitu
       rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution.heads .complex :=
   refute_complex false
 
+/-- The coordinate has a pole at `x = -1`, irrespective of the values at constant cuts. -/
+theorem rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution_not_holds_complex :
+    ¬rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution.HoldsForAllExponentsWithHeads rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution.heads .complex :=
+  refute_principal_complex false
+
 /-- Keep the printed coordinate and put the quartic scale under one square root. -/
 def rubi01_04_03Rule043LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionUnsplitQuartic : CalculusRule :=
   CubicToBiquadraticCharts.chart false false "UnsplitQuartic"
@@ -813,6 +858,11 @@ theorem rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitu
     ¬ rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution.HoldsOffAllCutsWithHeads
       rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution.heads .complex :=
   refute_complex true
+
+/-- The coordinate has a pole at `x = -1`, irrespective of the values at constant cuts. -/
+theorem rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution_not_holds_complex :
+    ¬rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution.HoldsForAllExponentsWithHeads rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitution.heads .complex :=
+  refute_principal_complex true
 
 /-- Keep the printed coordinate and put the quartic scale under one square root. -/
 def rubi01_04_03Rule044LinearOverProductOfLinearAndSqrtCubicBinomialSubstitutionUnsplitQuartic : CalculusRule :=

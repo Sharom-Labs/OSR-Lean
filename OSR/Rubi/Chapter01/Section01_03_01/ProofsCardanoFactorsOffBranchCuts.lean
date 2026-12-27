@@ -4,6 +4,8 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Heads.ImaginaryUnit
 public import OSR.Rubi.Chapter01.Section01_03_01.StatedRules002To018
 public import OSR.Toolkit.ReductionFormula
+import OSR.FractionalPower.PrincipalValues.Refutations
+import OSR.Toolkit.ComplexSquareRoots
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_03_01.ProofsDepressedCubicReal -- shake: keep (the rows of #5 and #16 also find the proofs over ℝ here)
 import OSR.Toolkit.CardanoFactors
@@ -541,5 +543,121 @@ theorem rubi01_03_01Rule016LinearPowerTimesCubicPowerRewriting_not_holds_off_all
   simp only [rubi01_03_01Rule016LinearPowerTimesCubicPowerRewriting, List.mem_cons, List.not_mem_nil, or_false] at hc
   rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
     norm_num [three_halves_ne_int, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.complex, PowerExtension.complex, cardanoComplexSample]
+
+private def cardanoLinearCutSample (s : String) : ℂ :=
+  if s = "a" then -1 - Complex.I else if s = "b" then 3 * Complex.I else if s = "p" then 3 / 2 else 1
+
+private theorem cardano_sample_discriminant :
+    4 * (3 * Complex.I) ^ 3 + 27 * (-1 - Complex.I) ^ 2 = -54 * Complex.I := by
+  apply Complex.ext <;> norm_num [pow_succ, Complex.mul_re, Complex.mul_im]
+
+private theorem cardano_sample_radicand :
+    -9 * (-1 - Complex.I) + ComplexFunctions.sqrt 3 * ComplexFunctions.sqrt (-54 * Complex.I) = 18 := by
+  let R := ComplexFunctions.sqrt (3 : ℂ)
+  have hR : R ^ 2 = 3 := Complex.cpow_ofNat_inv_pow 3 2
+  have hs : (3 * R * (1 - Complex.I)) ^ 2 = -54 * Complex.I := by
+    have he : (1 - Complex.I) ^ 2 = -2 * Complex.I := by
+      apply Complex.ext <;> norm_num [pow_two, Complex.mul_re, Complex.mul_im]
+    rw [mul_pow, mul_pow, hR, he]
+    ring
+  have hpos : 0 < (3 * R * (1 - Complex.I)).re := by
+    norm_num [R, complex_sqrt_three, Complex.mul_re, Complex.mul_im]
+  rw [show ComplexFunctions.sqrt (-54 * Complex.I) = 3 * R * (1 - Complex.I) by
+    rw [← hs]; exact Complex.sq_cpow_two_inv hpos]
+  change -9 * (-1 - Complex.I) + R * (3 * R * (1 - Complex.I)) = 18
+  linear_combination 3 * (1 - Complex.I) * hR
+
+private theorem cardano_sample_discriminant_mul :
+    4 * (3 * Complex.I * (3 * Complex.I) * (3 * Complex.I)) +
+      27 * ((-1 - Complex.I) * (-1 - Complex.I)) = -(54 * Complex.I) := by
+  simpa only [pow_succ, pow_zero, one_mul, neg_mul] using cardano_sample_discriminant
+
+private theorem cardano_sample_radicand_neg :
+    -(9 * (-1 - Complex.I)) + ComplexFunctions.sqrt 3 * ComplexFunctions.sqrt (-(54 * Complex.I)) = 18 := by
+  simpa only [neg_mul] using cardano_sample_radicand
+
+private theorem cardano_cut_body (w : Bool) :
+    ∀ᶠ x in 𝓝 (-Complex.I), DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation .none)
+      (PowerExtension.complexWithHeads .none) (Function.update cardanoLinearCutSample "x" x) (cardanoBody w) := by
+  have h1 : ∀ᶠ v : ℂ in 𝓝 (-Complex.I), -1 - Complex.I + (3 * Complex.I) * v + v ^ 3 ∈ Complex.slitPlane :=
+    ContinuousAt.eventually_mem (by fun_prop) (Complex.isOpen_slitPlane.mem_nhds (by
+      norm_num [Complex.mem_slitPlane_iff, pow_succ, Complex.mul_re, Complex.mul_im]))
+  have h2 : ∀ᶠ v : ℂ in 𝓝 (-Complex.I), 1 + v ∈ Complex.slitPlane :=
+    ContinuousAt.eventually_mem (by fun_prop) (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.mem_slitPlane_iff]))
+  filter_upwards [h1, h2] with v h1 h2
+  cases w <;> norm_num [cardanoBody, cardanoCubic, cardanoWeight, cardanoLinearCutSample, DefinedWithPowers,
+    evalWithPowers, PowerExtension.complexWithHeads, Complex.cpow_ofNat, h1, h2]
+
+private theorem cardano_cut_residual (w : Bool) :
+    ¬DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation .none) (PowerExtension.complexWithHeads .none)
+      (Function.update cardanoLinearCutSample "x" (-Complex.I)) (cardanoIntegrand w (cardanoPrincipalRoot cardanoSquareRoot)) := by
+  intro h
+  have hf : (18 : ℂ) ^ ((3 : ℂ)⁻¹) ≠ 0 := Complex.cpow_ne_zero_iff.mpr (.inl (by norm_num))
+  have he : (18 : ℂ) ^ ((3 : ℂ)⁻¹) * (3 * Complex.I) * (3 * (18 : ℂ) ^ ((3 : ℂ)⁻¹))⁻¹ +
+      -((18 : ℂ) ^ ((3 : ℂ)⁻¹) * ((18 : ℂ) ^ ((3 : ℂ)⁻¹))⁻¹) + -Complex.I = -1 := by
+    field_simp [hf]
+    ring
+  have he' : (18 : ℂ) ^ (1 / 3 : ℂ) * (3 * Complex.I) * (3 * (18 : ℂ) ^ (1 / 3 : ℂ))⁻¹ +
+      -((18 : ℂ) ^ (1 / 3 : ℂ) * ((18 : ℂ) ^ (1 / 3 : ℂ))⁻¹) + -Complex.I = -1 := by simpa only [one_div] using he
+  cases w <;> norm_num [cardanoIntegrand, cardanoLinear, cardanoDiscriminant, cardanoSquareRoot, cardanoPrincipalRoot,
+    cardanoCube, cardanoLinearCutSample, cubeRootOfNumeral, DefinedWithPowers, evalWithPowers, Function.update,
+    FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads,
+    Complex.cpow_ofNat, Complex.cpow_neg_one, cardano_sample_discriminant, cardano_sample_radicand_neg, he', three_halves_ne_int] at h
+  all_goals
+    have hn : ¬∃ k : ℤ, (3 / 2 : ℂ) = ↑k := fun ⟨k, hk⟩ =>
+      three_halves_ne_int k ((intValue?_eq_some_iff _ _).2 hk)
+    simp_all [Complex.mem_slitPlane_iff]
+    norm_num at h
+
+/-- At `a = -1 - i`, `b = 3i`, `d = 1`, `p = 3/2`, and `x = -i`, the cubic
+is `2` but its printed varying linear factor is `-1`. -/
+theorem rubi01_03_01Rule005CubicPowerRewriting_not_holds_complex :
+    ¬rubi01_03_01Rule005CubicPowerRewriting.HoldsForAllExponents .complex := by
+  intro h
+  have hK : rubi01_03_01Rule005CubicPowerRewriting.ConstantsAreOffCuts .none cardanoLinearCutSample := by
+    constants_off_cuts [rubi01_03_01Rule005CubicPowerRewriting, cardanoLinearCutSample, Complex.cpow_ofNat, Complex.cpow_neg_one,
+      cardano_sample_discriminant, Complex.mem_slitPlane_iff, Complex.mul_im]
+    have hs := cardano_sample_radicand_neg
+    rw [← cardano_sample_discriminant_mul] at hs
+    have hre := congrArg Complex.re hs
+    norm_num [Complex.mul_re] at hre
+    exact Or.inl (Or.inl (by linarith))
+  have hc : ∀ c ∈ rubi01_03_01Rule005CubicPowerRewriting.conditions, ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation .none)
+      (PowerExtension.complexWithHeads .none) cardanoLinearCutSample c := by
+    intro c hc
+    simp only [rubi01_03_01Rule005CubicPowerRewriting, List.mem_cons, List.not_mem_nil, or_false] at hc
+    rcases hc with rfl | rfl | rfl | rfl <;>
+      norm_num [three_halves_ne_int, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
+        FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads,
+        cardanoLinearCutSample, cardano_sample_discriminant, Complex.cpow_ofNat]
+  exact cardano_cut_residual false (((h.reduction_at rfl cardanoLinearCutSample hK hc (-Complex.I) (cardano_cut_body false)).1 _
+    List.mem_cons_self).self_of_nhds)
+
+/-- At `a = -1 - i`, `b = 3i`, `d = 1`, `p = 3/2`, and `x = -i`, the cubic
+is `2` but its printed varying linear factor is `-1`. -/
+theorem rubi01_03_01Rule016LinearPowerTimesCubicPowerRewriting_not_holds_complex :
+    ¬rubi01_03_01Rule016LinearPowerTimesCubicPowerRewriting.HoldsForAllExponents .complex := by
+  intro h
+  have hK : rubi01_03_01Rule016LinearPowerTimesCubicPowerRewriting.ConstantsAreOffCuts .none cardanoLinearCutSample := by
+    constants_off_cuts [rubi01_03_01Rule016LinearPowerTimesCubicPowerRewriting, cardanoLinearCutSample, Complex.cpow_ofNat, Complex.cpow_neg_one,
+      cardano_sample_discriminant, Complex.mem_slitPlane_iff, Complex.mul_im]
+    have hs := cardano_sample_radicand_neg
+    rw [← cardano_sample_discriminant_mul] at hs
+    have hre := congrArg Complex.re hs
+    norm_num [Complex.mul_re] at hre
+    exact Or.inl (Or.inl (by linarith))
+  have hc : ∀ c ∈ rubi01_03_01Rule016LinearPowerTimesCubicPowerRewriting.conditions, ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation .none)
+      (PowerExtension.complexWithHeads .none) cardanoLinearCutSample c := by
+    intro c hc
+    simp only [rubi01_03_01Rule016LinearPowerTimesCubicPowerRewriting, List.mem_cons, List.not_mem_nil, or_false] at hc
+    rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      norm_num [three_halves_ne_int, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
+        FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads,
+        cardanoLinearCutSample, cardano_sample_discriminant, Complex.cpow_ofNat]
+    intro hz
+    have hr := congrArg Complex.re hz
+    norm_num at hr
+  exact cardano_cut_residual true (((h.reduction_at rfl cardanoLinearCutSample hK hc (-Complex.I) (cardano_cut_body true)).1 _
+    List.mem_cons_self).self_of_nhds)
 
 end OSR.Rubi

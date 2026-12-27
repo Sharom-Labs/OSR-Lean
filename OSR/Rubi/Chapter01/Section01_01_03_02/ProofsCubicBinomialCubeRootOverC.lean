@@ -1,14 +1,15 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules001To113
+import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_01_03_02.ProofsRules055To074OfXPowerByReduction -- shake: keep (proof discovery)
 import OSR.Toolkit.BranchCutListedExpressions
 import OSR.Toolkit.ComplexCubeRootPowers
 import OSR.Toolkit.ComplexCubicBinomialCubeRoot
 import OSR.Toolkit.ComplexCubicBinomialCubeRootPowers
+import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.CubeRootConstants
 import OSR.Toolkit.RootQuadraticReadings
 import OSR.Toolkit.SubstitutionDomain
@@ -150,5 +151,58 @@ theorem rubi01_01_03_02Rule067XOverCubicBinomialToTwoThirdsClosedForm_not_holds_
     three_mem_slitPlane, sq, sr, ac, ad, ln, ld, one_mul, true_or, true_and, and_true, or_self] at h
     replace h := h.1.2.1
     norm_num [Complex.slitPlane] at h
+
+/-- At `x = -1/2 + i√3`, take `b = 1` and `a = 1 - x³`. The input binomial is
+`1` but the inverse tangent argument in the printed result lies on its cut. -/
+theorem rubi01_01_03_02Rule067XOverCubicBinomialToTwoThirdsClosedForm_not_holds_complex :
+    ¬rubi01_01_03_02Rule067XOverCubicBinomialToTwoThirdsClosedForm.HoldsForAllExponents .complex := by
+  obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
+  have ln : ∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation .none).ln u = Complex.log u := fun _ => rfl
+  have ld : ∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation .none).lnDefined u ↔ u ≠ 0 := fun _ => .rfl
+  let R : ℂ := ComplexFunctions.sqrt 3
+  have hR : R ^ 2 = 3 := Complex.cpow_ofNat_inv_pow 3 2
+  have hn : R ≠ 0 := complex_sqrt_three_ne_zero
+  let t : ℂ := -(1 / 2) + Complex.I * R
+  let a : ℂ := 1 - t ^ 3
+  let env : String → ℂ := fun s => if s = "a" then a else 1
+  have ha : a ≠ 0 := by
+    have he : a = -(27 / 8) + (9 / 4) * Complex.I * R := by
+      dsimp [a, t]
+      have hI := Complex.I_sq
+      linear_combination ((3 / 2 : ℂ) * Complex.I ^ 2 - Complex.I ^ 3 * R) * hR + (9 / 2 - 3 * Complex.I * R) * hI
+    intro h
+    have h0 := congrArg Complex.re (he.symm.trans h)
+    norm_num [R, complex_sqrt_three, Complex.mul_re, Complex.mul_im] at h0
+  have hK : rubi01_01_03_02Rule067XOverCubicBinomialToTwoThirdsClosedForm.ConstantsAreOffCuts .none env := by
+    constants_off_cuts [rubi01_01_03_02Rule067XOverCubicBinomialToTwoThirdsClosedForm, env, Complex.cpow_neg_one]
+  have hh : ∀ᶠ x : ℂ in 𝓝 t, a + x ^ 3 ∈ Complex.slitPlane := by
+    apply (show ContinuousAt (fun x : ℂ => a + x^3) t by fun_prop).eventually_mem
+    apply Complex.isOpen_slitPlane.mem_nhds
+    simp [a]
+  have hbase : a + t ^ 3 = 1 := by simp [a]
+  refine not_holdsForAllExponents_of_result_not_defined rfl rfl env hK t ?_ ?_ fun h => ?_
+  · simp only [rubi01_01_03_02Rule067XOverCubicBinomialToTwoThirdsClosedForm, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
+    read_rule
+    norm_num [env, ha]
+  · dsimp only [rubi01_01_03_02Rule067XOverCubicBinomialToTwoThirdsClosedForm]
+    read_rule
+    simp only [pr, pn, Complex.cpow_neg_one, Complex.cpow_ofNat, toInt, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_two_iff, exists_int_eq_three_iff,
+      exists_int_eq_neg_one_and_true_iff, inv_three_int_or_iff, complexWithHeads_powDefined_third_iff, or_iff_of_two_thirds_not_int, complexWithHeads_powDefined_two_thirds_iff, cpow_two_thirds,
+      three_mem_slitPlane, sq, sr, ac, ad, ln, ld, true_or, true_and, and_true, or_self, env, String.reduceEq, ite_true, ite_false, one_mul]
+    filter_upwards [hh] with v hv
+    exact ⟨hv, pow_ne_zero 2 (Complex.cpow_ne_zero_iff.mpr (.inl (Complex.slitPlane_ne_zero hv)))⟩
+  · dsimp only [rubi01_01_03_02Rule067XOverCubicBinomialToTwoThirdsClosedForm] at h
+    read_rule at h
+    simp only [pr, pn, Complex.cpow_neg_one, Complex.cpow_ofNat, toInt, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_two_iff, exists_int_eq_three_iff,
+      exists_int_eq_neg_one_and_true_iff, inv_three_int_or_iff, complexWithHeads_powDefined_third_iff, or_iff_of_two_thirds_not_int, complexWithHeads_powDefined_two_thirds_iff, cpow_two_thirds,
+      three_mem_slitPlane, sq, sr, ac, ad, ln, ld, true_or, true_and, and_true, or_self, env,
+      String.reduceEq, ite_true, ite_false, one_mul, hbase, Complex.one_cpow, inv_one, mul_one] at h
+    have harg : (1 + 2 * t) * R⁻¹ = 2 * Complex.I := by
+      dsimp [t]
+      field_simp [hn]
+      ring
+    simp only [← show ComplexFunctions.sqrt 3 = R from rfl] at harg
+    rw [harg, mul_pow, Complex.I_sq] at h
+    norm_num [Complex.mem_slitPlane_iff] at h
 
 end OSR.Rubi

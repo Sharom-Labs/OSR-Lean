@@ -4,6 +4,7 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_02.StatedRules001To015
 public import OSR.Toolkit.LinearCombinationNear
 import Mathlib.Tactic.TypeStar
+import OSR.FractionalPower.PrincipalValues.Refutations
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.ComplexSquareRoots
@@ -920,6 +921,46 @@ theorem rubi01_03_02Rule015XOverSqrtQuarticClosedForm_not_holds_off_all_cuts :
   have bad := (h.2 E hE negativeQuarticLeadingSample hc 1 hF).1.self_of_nhds
   norm_num [rubi01_03_02Rule015XOverSqrtQuarticClosedForm, negativeQuarticLeadingSample, DefinedWithPowers, evalWithPowers,
     FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads, Complex.mem_slitPlane_iff, Complex.cpow_ofNat] at bad
+
+private def quarticPoleSample (s : String) : ℂ :=
+  if s = "a" then (71 / 2) * Complex.I else if s = "b" then 48 * (1 + Complex.I)
+  else if s = "c" then -10 else 2 * Complex.I
+
+/-- At `x = 0`, the source quartic has value `71i/2` but the result divides by `x`. -/
+theorem rubi01_03_02Rule015XOverSqrtQuarticClosedForm_not_holds_complex :
+    ¬CalculusRule.HoldsForAllExponentsWithHeads rubi01_03_02Rule015XOverSqrtQuarticClosedForm.heads rubi01_03_02Rule015XOverSqrtQuarticClosedForm .complex := by
+  intro h
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  let I := FieldInterpretation.complex.withHeadInterpretation E
+  let P := PowerExtension.complexWithHeads E
+  have K := PowerDerivativeLaws.complexWithHeads E
+  have hc : ∀ c ∈ rubi01_03_02Rule015XOverSqrtQuarticClosedForm.conditions,
+      ConditionHoldsWithPowers I P quarticPoleSample c := by
+    norm_num [rubi01_03_02Rule015XOverSqrtQuarticClosedForm, quarticPoleSample, ConditionHoldsWithPowers,
+      DefinedWithPowers, evalWithPowers, I, P, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation]
+    have e2 : P.pow (-10 : ℂ) 2 = (-10 : ℂ) ^ (2 : ℕ) := by
+      convert K.pow_int (-10) 2 using 1; norm_num
+    have e3 : P.pow (-10 : ℂ) 3 = (-10 : ℂ) ^ (3 : ℕ) := by
+      convert K.pow_int (-10) 3 using 1; norm_num
+    have eb : P.pow (48 * (1 + Complex.I)) 2 = (48 * (1 + Complex.I)) ^ (2 : ℕ) := by
+      convert K.pow_int (48 * (1 + Complex.I)) 2 using 1; norm_num
+    norm_num [show (PowerExtension.complexWithHeads E) = P from rfl, e2, e3, eb, Complex.ext_iff, Complex.mul_re, Complex.mul_im, pow_two]
+  have hK : rubi01_03_02Rule015XOverSqrtQuarticClosedForm.ConstantsAreOffCuts E quarticPoleSample := by
+    constants_off_cuts [rubi01_03_02Rule015XOverSqrtQuarticClosedForm, quarticPoleSample,
+      Complex.cpow_ofNat, Complex.cpow_neg_one, Complex.mem_slitPlane_iff, Complex.mul_im]
+  have hF : ∀ᶠ x in 𝓝 (0 : ℂ), DefinedWithPowers I P (Function.update quarticPoleSample "x" x)
+      rubi01_03_02Rule015XOverSqrtQuarticClosedForm.body := by
+    have dq : ContinuousAt (fun x : ℂ => (71 / 2) * Complex.I + 48 * (1 + Complex.I) * x + -(10 * x ^ 2) + 2 * Complex.I * x ^ 4) 0 := by fun_prop
+    have near := dq (Complex.isOpen_slitPlane.mem_nhds (show ((fun x : ℂ => (71 / 2) * Complex.I + 48 * (1 + Complex.I) * x + -(10 * x ^ 2) + 2 * Complex.I * x ^ 4) 0) ∈ Complex.slitPlane from by norm_num [Complex.mem_slitPlane_iff, Complex.mul_im]))
+    filter_upwards [near] with x hx
+    change ((71 / 2) * Complex.I + 48 * (1 + Complex.I) * x + -(10 * x ^ 2) + 2 * Complex.I * x ^ 4) ∈ Complex.slitPlane at hx
+    have hsqrt : ComplexFunctions.sqrt ((71 / 2) * Complex.I + 48 * (1 + Complex.I) * x + -(10 * x ^ 2) + 2 * Complex.I * x ^ 4) ≠ 0 := (complex_sqrt_eq_zero _).not.mpr (Complex.slitPlane_ne_zero hx)
+    simp [rubi01_03_02Rule015XOverSqrtQuarticClosedForm, quarticPoleSample, DefinedWithPowers, evalWithPowers,
+      I, P, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, K.pow_int _ 2, K.pow_int _ 4, zpow_natCast, neg_mul,
+      hx, hsqrt, PowerExtension.complexWithHeads]
+  have bad := (h.antiderivative_at ⟨rfl, rfl, rfl⟩ hE quarticPoleSample hK hc 0 hF).1.self_of_nhds
+  norm_num [rubi01_03_02Rule015XOverSqrtQuarticClosedForm, quarticPoleSample, DefinedWithPowers, evalWithPowers,
+    FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads, Complex.mem_slitPlane_iff, Complex.cpow_ofNat, Complex.cpow_neg_one, Function.update] at bad
 
 end
 
