@@ -1,7 +1,8 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter05.Section05_03_07.StatedRules001To064
+public import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules022To025OfPowersOfArctanOrArccotOfXOverSqrtQuadraticBinomial -- shake: keep (proof discovery)
+public import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules025To026ByExpansion -- shake: keep (proof discovery)
+public import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules026To050OfLinearPowerByReduction -- shake: keep (proof discovery)
 
 @[expose] public section
 
