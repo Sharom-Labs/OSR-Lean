@@ -2,11 +2,11 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_04.StatedRules012To016
-import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
-import OSR.Toolkit.ComplexSquareRoots
 import Mathlib.Tactic.TypeStar
 import OSR.FractionalPower.LiteralPowers
+import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
 import OSR.FractionalPower.WithExt
+import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.TrigonometricValues
 

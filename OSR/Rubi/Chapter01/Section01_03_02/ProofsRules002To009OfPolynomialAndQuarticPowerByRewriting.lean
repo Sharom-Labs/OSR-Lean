@@ -5,7 +5,6 @@ public import OSR.Rubi.Chapter01.Section01_03_02.StatedRules001To015
 public import OSR.Toolkit.LinearCombinationNear
 import Mathlib.Tactic.TypeStar
 import OSR.FractionalPower.PrincipalValues.Refutations
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.ExcludedPoints

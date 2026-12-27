@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsRules041To048ByExpansion
+public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRules001To079AndVersion4_16Rules029To051
 import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
 import OSR.Toolkit.ComplexCubeRootPowers
 import OSR.Toolkit.ComplexSquareRoots

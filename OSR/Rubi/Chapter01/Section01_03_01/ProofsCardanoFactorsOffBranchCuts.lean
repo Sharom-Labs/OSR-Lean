@@ -5,10 +5,10 @@ public import OSR.Heads.ImaginaryUnit
 public import OSR.Rubi.Chapter01.Section01_03_01.StatedRules002To018
 public import OSR.Toolkit.ReductionFormula
 import OSR.FractionalPower.PrincipalValues.Refutations
-import OSR.Toolkit.ComplexSquareRoots
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_03_01.ProofsDepressedCubicReal -- shake: keep (the rows of #5 and #16 also find the proofs over ℝ here)
 import OSR.Toolkit.CardanoFactors
+import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.ErrorIntegrals
 import OSR.Toolkit.FactorSlope
 import OSR.Toolkit.LinearCombinationRoots
