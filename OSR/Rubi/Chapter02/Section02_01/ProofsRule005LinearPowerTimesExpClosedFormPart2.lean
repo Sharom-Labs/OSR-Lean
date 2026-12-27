@@ -1,12 +1,14 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
+public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_01.StatedRules004To007
 public import OSR.Rubi.Chapter08.Section08_06.Lemmas
-public import OSR.Rubi.Chapter08.Section08_06.LemmasGammaAndIncompleteGammaPowers
 public import OSR.Toolkit.ExponentialBase
+import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
+import OSR.FractionalPower.PrincipalValues.TurnedBranchLaws
 import OSR.FractionalPower.WithExt
-import OSR.Rubi.Stated.Common
+import OSR.Rubi.Chapter02.Section02_03.ProofsAffinePowerRaisingBesideExponentials
 import OSR.Toolkit.IncompleteGammaPowers
 import OSR.Toolkit.IntegralFunctionsAffine
 import OSR.Toolkit.PowerSubstitution
@@ -30,7 +32,8 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation �
 
 /-- RUBI 2.1 #4 with the added condition, in any interpretation with these laws. -/
 theorem rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate_holds_of_laws [CharZero 𝕜] (K : PowerDerivativeLaws I P) (C : TrigAndExpLaws I) (B : ExponentialBaseLaws I
-    P) (gc : Section08_06.IncompleteGammaDerivativeLaws I Γ₂ DG) (gp : Section08_06.IncompleteGammaPowerLaws I P Γ₂ DG)
+    P) (gc : Section08_06.IncompleteGammaDerivativeLaws I Γ₂ DG) (hderiv : ∀ k : ℤ, ∀ z ∈ DG ((k : 𝕜) + 1), z ≠ 0 →
+      HasDerivAt (Γ₂ ((k : 𝕜) + 1)) (-(P.pow z k * I.exp (-z))) z)
     (hDG : ∀ k : ℤ, I.lt 0 (k : 𝕜) → ∀ z, z ∈ DG k) :
     AntiderivativeHoldsForAllExponents I P "x" rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate.conditions rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate.body
         rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate.result := by
@@ -58,7 +61,7 @@ theorem rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate_holds_of_laws
     rw [inv_neg]
     ring
   have hz0 : -(f * g * I.ln F * d⁻¹ * (c + d * t)) ≠ 0 := by simp [hf, hg, hL, hd, hu0]
-  have H := (gp.deriv _ _ (hD _) hz0).2.comp t
+  have H := (hderiv k _ (hD _) hz0).comp t
     (((hasDerivAt_const_add_const_mul_id c d t).const_mul (f * g * I.ln F * d⁻¹)).fun_neg)
   refine (H.const_mul _).congr_deriv ?_
   have hE : I.exp (I.ln F * (g * (e + f * t))) = I.exp (I.ln F * (g * (e + -(c * f * d⁻¹)))) *
@@ -67,7 +70,7 @@ theorem rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate_holds_of_laws
     congr 1
     field_simp
     ring
-  rw [(hX _).2, (hX _).2, hE, add_neg_cancel_right, e2]
+  rw [(hX _).2, (hX _).2, hE, e2]
   simp only [K.pow_int]
   rw [hz, mul_zpow (f * g * I.ln F * (c + d * t)), inv_zpow, mul_zpow, mul_zpow, mul_zpow,
     zpow_add_one₀ hf, zpow_add_one₀ hg, zpow_add_one₀ hL]
@@ -84,7 +87,8 @@ theorem rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate_holds_real : 
     fun E hE => rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate_holds_of_laws (PowerDerivativeLaws.realWithHeads E) (TrigAndExpLaws.realWithHeads E) (ExponentialBaseLaws.real
         E)
       (Section08_06.IncompleteGammaDerivativeLaws.real (hE.of_single_head (by simp [rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate.heads, rubi02_01Rule005LinearPowerTimesExpClosedForm.heads])))
-      (Section08_06.IncompleteGammaPowerLaws.real E) mem_realIncompleteGammaDomain_of_pos_int⟩
+      (fun k z hz h0 => by
+        simpa using ((Section08_06.IncompleteGammaPowerLaws.real E).deriv ((k : ℝ) + 1) z hz h0).2) mem_realIncompleteGammaDomain_of_pos_int⟩
 
 /-- RUBI 2.1 #4 with the added condition, over ℂ. -/
 theorem rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate.heads
@@ -94,18 +98,23 @@ theorem rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate_holds_off_all
         (ExponentialBaseLaws.complex E)
       (Section08_06.IncompleteGammaDerivativeLaws.complex (hE.of_single_head (by simp [rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate.heads,
           rubi02_01Rule005LinearPowerTimesExpClosedForm.heads])))
-      (Section08_06.IncompleteGammaPowerLaws.complex E) (fun k h => mem_incompleteGammaDomain_of_pos_int k h.2.2)⟩
+      (fun k z hz h0 => by
+        simpa using ((Section08_06.IncompleteGammaPowerLaws.complex E).deriv ((k : ℂ) + 1) z hz h0).2) (fun k h => mem_incompleteGammaDomain_of_pos_int k h.2.2)⟩
 
-open OSR.Calculus in
-/-- `rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerateWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate.withConstantsOffCut with id := "integration.rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerateWithConstantsOffCut" }
-
-/-- The heads of `rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerateWithConstantsOffCut`. -/
-noncomputable def rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerateWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate.heads
-
-theorem rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerateWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerateWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerateWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate.heads, rubi02_01Rule005LinearPowerTimesExpClosedForm.heads] <;> decide) rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate_holds_off_all_cuts
+theorem rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate_holds_complex :
+    rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate.HoldsForAllExponentsWithHeads rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate.heads .complex :=
+  holdsForAllExponentsWithHeads_of_turned (by decide) rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate_holds_off_all_cuts.1
+    (fun h => absurd rfl h) (.inl rfl) fun E hE δ _ _ => by
+      have G := Section08_06.IncompleteGammaDerivativeLaws.complex (hE.of_single_head (by simp [
+        rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate.heads, rubi02_01Rule005LinearPowerTimesExpClosedForm.heads]))
+      have G' : Section08_06.IncompleteGammaDerivativeLaws (FieldInterpretation.turned E δ)
+          complexIncompleteGamma incompleteGammaDomain := ⟨G.head, G.dom, G.add_one, G.sub_one, G.step⟩
+      exact rubi02_01Rule005LinearPowerTimesExpClosedFormNondegenerate_holds_of_laws
+        (PowerDerivativeLaws.turned E δ) (trigAndExpLaws_turned E δ) (ExponentialBaseLaws.turned E δ) G'
+        (fun k z hz _ => by
+          simpa [PowerExtension.turned, FieldInterpretation.turned, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex, turnedPower_intCast, sub_eq_add_neg]
+            using hasDerivAt_complexIncompleteGamma hz)
+        (fun k h => mem_incompleteGammaDomain_of_pos_int k h.2.2)
 
 end
 

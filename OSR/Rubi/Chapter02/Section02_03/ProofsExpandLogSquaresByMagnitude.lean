@@ -1,6 +1,6 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules077To111AndUnreleasedRule090OfExpOfPowersOfLinearInLogAndGeneralForms
 public import OSR.Toolkit.MagnitudePowerTransfer
 import OSR.Toolkit.ReductionTwoIntegrals
@@ -20,6 +20,24 @@ abbrev logSquareVaryingOrder : Expr := mul (v "f") (add (mul (mul (.int 2) (v "a
 abbrev logSquareOriginalOrder : Expr := mul (v "f") (sqExpr (add (v "a") logSquareBLog))
 abbrev logSquareResidual : Expr :=
   mul (.pow (phase (v "F")) logSquareOriginalOrder) (.pow (magnitude (v "F")) logSquareVaryingOrder)
+
+private theorem expand_principal_values {F : ℂ} (hF : F ≠ 0) (a b f l : ℂ) :
+    let r := (‖F‖ : ℂ)
+    F ^ (f * (a + b*l)^2) = r ^ (f*a^2) * ((F * r⁻¹) ^ (f * (a+b*l)^2) * r ^ (f * (2*a*(b*l)+(b*l)^2))) := by
+  dsimp only
+  let r := (‖F‖ : ℂ)
+  have hr := norm_pos_iff.mpr hF
+  have hr0 : r ≠ 0 := Complex.ofReal_ne_zero.mpr hr.ne'
+  let w := F * r⁻¹
+  have hw : w ≠ 0 := mul_ne_zero hF (inv_ne_zero hr0)
+  have he : w * r = F := by simp [w, mul_assoc, hr0]
+  change F ^ _ = r ^ _ * (w ^ _ * r ^ _)
+  rw [Complex.cpow_def_of_ne_zero hF, Complex.cpow_def_of_ne_zero hw,
+    Complex.cpow_def_of_ne_zero hr0, Complex.cpow_def_of_ne_zero hr0,
+    ← Complex.exp_add, ← Complex.exp_add,
+    ← he, Complex.log_mul_ofReal _ hr _ hw, Complex.ofReal_log hr.le]
+  congr 1
+  ring
 
 private theorem expand_values {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
     (L : InterpretationLaws I P) (S : Laws I P) {F a b f l : 𝕜}
@@ -70,16 +88,44 @@ theorem rubi02_03Rule088ExpandLogSquareOnMagnitude_holds_real : rubi02_03Rule088
 theorem rubi02_03Rule088ExpandLogSquareOnMagnitude_holds_off_all_cuts : rubi02_03Rule088ExpandLogSquareOnMagnitude.HoldsOffAllCuts .complex :=
   rubi02_03Rule088ExpandLogSquareOnMagnitude_holds_of_laws InterpretationLaws.complex MagnitudePowerTransfer.complex
 
-open OSR.Calculus in
-/-- `rubi02_03Rule088ExpandLogSquareOnMagnitude`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi02_03Rule088ExpandLogSquareOnMagnitudeWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_03Rule088ExpandLogSquareOnMagnitude.withConstantsOffCut with id := "integration.rubi02_03Rule088ExpandLogSquareOnMagnitudeWithConstantsOffCut" }
+open Filter Topology in
+theorem rubi02_03Rule088ExpandLogSquareOnMagnitude_holds_complex : rubi02_03Rule088ExpandLogSquareOnMagnitude.HoldsForAllExponents .complex := by
+  intro env hc t hF
+  let c : ℂ := (‖env "F"‖ : ℂ) ^ (env "f" * env "a"^2)
+  have hF0 : env "F" ≠ 0 := by
+    have h := hF.self_of_nhds
+    simp [rubi02_03Rule088ExpandLogSquareOnMagnitude, rubi02_03Rule088ExpOfSquareOfLinearInLogOfLinearPowerRewriting, HasValueOffCuts, evalWithPowers,
+      Expr.closed, Expr.variesWith, Expr.varList, CalculusRule.varyingVariables,
+      CalculusRule.residualIntegralHoles, PrincipalDomain.complex] at h
+    exact h.2
+  have hr0 : (‖env "F"‖ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr hF0)
+  have hw := mul_ne_zero hF0 (inv_ne_zero hr0)
+  refine ⟨?_, ?_⟩
+  · intro i hi
+    obtain rfl := List.mem_singleton.1 hi
+    filter_upwards [hF] with x hx
+    simp [rubi02_03Rule088ExpandLogSquareOnMagnitude, rubi02_03Rule088ExpOfSquareOfLinearInLogOfLinearPowerRewriting, HasValueOffCuts, evalWithPowers, logSquareResidual,
+      logSquareOriginalOrder, logSquareVaryingOrder, logSquareBLog, logSquareLogTerm, phase, magnitude,
+      base, mul, add, v, inv, sqExpr, Expr.closed, Expr.variesWith, Expr.varList, CalculusRule.varyingVariables,
+      CalculusRule.residualIntegralHoles, PrincipalDomain.complex, PowerExtension.complex, FieldInterpretation.complex,
+      Complex.cpow_neg_one, hr0, hw] at hx ⊢
+    tauto
+  · intro Φ hΦ
+    refine ⟨Eventually.of_forall fun x => ?_, ?_⟩
+    · simp [rubi02_03Rule088ExpandLogSquareOnMagnitude, rubi02_03Rule088ExpOfSquareOfLinearInLogOfLinearPowerRewriting, HasValueOffCuts, evalWithPowers, logSquareConstantOrder,
+        magnitude, mul, v, sqExpr, assignmentWithIntegralValues, Expr.closed, Expr.variesWith, Expr.varList, CalculusRule.varyingVariables,
+        CalculusRule.residualIntegralHoles, PrincipalDomain.complex, FieldInterpretation.complex, intValue?_eq_some_iff, hr0]
+      exact .inl ⟨2, by norm_num, by omega⟩
 
-/-- The heads of `rubi02_03Rule088ExpandLogSquareOnMagnitudeWithConstantsOffCut`. -/
-noncomputable def rubi02_03Rule088ExpandLogSquareOnMagnitudeWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: []
-
-theorem rubi02_03Rule088ExpandLogSquareOnMagnitudeWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_03Rule088ExpandLogSquareOnMagnitudeWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_03Rule088ExpandLogSquareOnMagnitudeWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut_of_no_heads rfl (by decide) (by decide) rubi02_03Rule088ExpandLogSquareOnMagnitude_holds_off_all_cuts
+    · have h := (hΦ _ (List.mem_singleton.2 rfl)).const_mul c
+      have e := expand_principal_values hF0 (env "a") (env "b") (env "f")
+        (Complex.log (env "c" * (env "d" + env "e" * t) ^ env "n"))
+      simp [rubi02_03Rule088ExpandLogSquareOnMagnitude, rubi02_03Rule088ExpOfSquareOfLinearInLogOfLinearPowerRewriting, evalWithPowers, logSquareResidual, logSquareOriginalOrder,
+        logSquareVaryingOrder, logSquareConstantOrder, logSquareBLog, logSquareLogTerm, phase, magnitude,
+        base, mul, add, v, inv, sqExpr, PowerExtension.complex, FieldInterpretation.complex,
+        Complex.cpow_neg_one, Complex.cpow_natCast, assignmentWithIntegralValues, c] at h ⊢
+      refine h.congr_deriv ?_
+      exact e.symm
 
 /-- Extract the constant part of the expanded square; preserve the full phase. -/
 def rubi02_03Rule090ExpandLogSquareOnMagnitude : CalculusRule :=
@@ -115,16 +161,45 @@ theorem rubi02_03Rule090ExpandLogSquareOnMagnitude_holds_real : rubi02_03Rule090
 theorem rubi02_03Rule090ExpandLogSquareOnMagnitude_holds_off_all_cuts : rubi02_03Rule090ExpandLogSquareOnMagnitude.HoldsOffAllCuts .complex :=
   rubi02_03Rule090ExpandLogSquareOnMagnitude_holds_of_laws InterpretationLaws.complex MagnitudePowerTransfer.complex
 
-open OSR.Calculus in
-/-- `rubi02_03Rule090ExpandLogSquareOnMagnitude`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi02_03Rule090ExpandLogSquareOnMagnitudeWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_03Rule090ExpandLogSquareOnMagnitude.withConstantsOffCut with id := "integration.rubi02_03Rule090ExpandLogSquareOnMagnitudeWithConstantsOffCut" }
+open Filter Topology in
+theorem rubi02_03Rule090ExpandLogSquareOnMagnitude_holds_complex : rubi02_03Rule090ExpandLogSquareOnMagnitude.HoldsForAllExponents .complex := by
+  intro env hc t hF
+  let c : ℂ := (‖env "F"‖ : ℂ) ^ (env "f" * env "a"^2)
+  have hF0 : env "F" ≠ 0 := by
+    have h := hF.self_of_nhds
+    simp [rubi02_03Rule090ExpandLogSquareOnMagnitude, rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewriting, HasValueOffCuts, evalWithPowers,
+      Expr.closed, Expr.variesWith, Expr.varList, CalculusRule.varyingVariables,
+      CalculusRule.residualIntegralHoles, PrincipalDomain.complex] at h
+    exact h.2.2
+  have hr0 : (‖env "F"‖ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr hF0)
+  have hw := mul_ne_zero hF0 (inv_ne_zero hr0)
+  refine ⟨?_, ?_⟩
+  · intro i hi
+    obtain rfl := List.mem_singleton.1 hi
+    filter_upwards [hF] with x hx
+    simp [rubi02_03Rule090ExpandLogSquareOnMagnitude, rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewriting, HasValueOffCuts, evalWithPowers, logSquareResidual,
+      logSquareOriginalOrder, logSquareVaryingOrder, logSquareBLog, logSquareLogTerm, phase, magnitude,
+      base, mul, add, v, inv, sqExpr, Expr.closed, Expr.variesWith, Expr.varList, CalculusRule.varyingVariables,
+      CalculusRule.residualIntegralHoles, PrincipalDomain.complex, PowerExtension.complex, FieldInterpretation.complex,
+      Complex.cpow_neg_one, hr0, hw] at hx ⊢
+    tauto
+  · intro Φ hΦ
+    refine ⟨Eventually.of_forall fun x => ?_, ?_⟩
+    · simp [rubi02_03Rule090ExpandLogSquareOnMagnitude, rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewriting, HasValueOffCuts, evalWithPowers, logSquareConstantOrder,
+        magnitude, mul, v, sqExpr, assignmentWithIntegralValues, Expr.closed, Expr.variesWith, Expr.varList, CalculusRule.varyingVariables,
+        CalculusRule.residualIntegralHoles, PrincipalDomain.complex, FieldInterpretation.complex, intValue?_eq_some_iff, hr0]
+      exact .inl ⟨2, by norm_num, by omega⟩
 
-/-- The heads of `rubi02_03Rule090ExpandLogSquareOnMagnitudeWithConstantsOffCut`. -/
-noncomputable def rubi02_03Rule090ExpandLogSquareOnMagnitudeWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: []
-
-theorem rubi02_03Rule090ExpandLogSquareOnMagnitudeWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_03Rule090ExpandLogSquareOnMagnitudeWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_03Rule090ExpandLogSquareOnMagnitudeWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut_of_no_heads rfl (by decide) (by decide) rubi02_03Rule090ExpandLogSquareOnMagnitude_holds_off_all_cuts
+    · have h := (hΦ _ (List.mem_singleton.2 rfl)).const_mul c
+      have e := expand_principal_values hF0 (env "a") (env "b") (env "f")
+        (Complex.log (env "c" * (env "d" + env "e" * t) ^ env "n"))
+      simp [rubi02_03Rule090ExpandLogSquareOnMagnitude, rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewriting, evalWithPowers, logSquareResidual, logSquareOriginalOrder,
+        logSquareVaryingOrder, logSquareConstantOrder, logSquareBLog, logSquareLogTerm, phase, magnitude,
+        base, mul, add, v, inv, sqExpr, PowerExtension.complex, FieldInterpretation.complex,
+        Complex.cpow_neg_one, Complex.cpow_natCast, assignmentWithIntegralValues, c] at h ⊢
+      refine h.congr_deriv ?_
+      rw [mul_left_comm]
+      simpa only [mul_assoc] using congrArg (fun z => (env "g" + env "h" * t) ^ env "m" * z) e.symm
 
 example :
     let env : String → ℝ := fun k => if k = "x" then 0 else if k = "F" then 2 else 1
