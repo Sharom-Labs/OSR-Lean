@@ -1,0 +1,265 @@
+module
+
+public import OSR.Rubi.Chapter03.Section03_01_04.ProofsPartsWithMonomialLogChart
+public import OSR.Rubi.Chapter03.StationaryLogarithmCuts
+import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.ConditionsOffCuts
+
+@[expose] public section
+noncomputable section
+
+/-! # Monomial logarithms with a conditional scale restriction
+
+The scale may lie on the negative real axis whenever the argument moves.
+The refutations explain why the chart whose cut list includes the logarithm
+argument must still rule out a stationary argument on that axis.
+-/
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+def rubi03_01_04Rule002XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut : CalculusRule :=
+  { rubi03_01_04Rule002XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart with
+    id := "integration.rubi03_01_04Rule002XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut"
+    legacyId := some "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:23"
+    conditions := [.or (.ne (.var "n") (.int 0)) (.offCutComplex (.var "c"))] }
+
+noncomputable def rubi03_01_04Rule002XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut.heads : List HeadSemantics := OSR.Heads.offCutComplex :: rubi03_01_04Rule002XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart.heads
+
+theorem rubi03_01_04Rule002XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut_holds_complex : rubi03_01_04Rule002XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut.HoldsForAllExponentsWithHeads rubi03_01_04Rule002XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut.heads .complex :=
+  .of_off_all_cuts (by decide) <|
+    holdsOffAllCutsWithHeads_of_constants_off_cut (cs := [monomialLogChart]) (by decide)
+      (by simp [rubi03_01_04Rule002XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart.heads, rubi03_01_04Rule002XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithoutSelectionConditions.heads, rubi03_01_04Rule002XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByParts.heads])
+      rubi03_01_04Rule002XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart_holds_off_all_cuts
+
+theorem rubi03_01_04Rule002XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut_instance : MovingMonomialLogInstance rubi03_01_04Rule002XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut rubi03_01_04Rule002XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut.heads := by
+  apply movingMonomialLogInstance_of_domain rfl rfl rfl
+  monomial_parts_domain with movingMonomialSample near (-1) [rubi03_01_04Rule002XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut, rubi03_01_04Rule002XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart, rubi03_01_04Rule002XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithoutSelectionConditions, rubi03_01_04Rule002XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByParts]
+
+/-- complex: with c=-1, n=e=0 and every other parameter 1, the integrand has a value near 1,
+but every point is removed by the explicit cut of the stationary argument `c*x^n=-1`. -/
+theorem rubi03_01_04Rule002XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart_not_holds_complex :
+    ¬ rubi03_01_04Rule002XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart.HoldsForAllExponentsWithHeads
+      rubi03_01_04Rule002XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart.heads .complex :=
+  not_holds_of_stationary_monomial_sample rubi03_01_04Rule002XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart_holds_off_all_cuts.1
+    rfl rfl (List.mem_cons_self ..) (by decide) (by
+      monomial_parts_domain with stationaryMonomialSample near 1 [rubi03_01_04Rule002XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart, rubi03_01_04Rule002XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithoutSelectionConditions, rubi03_01_04Rule002XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByParts])
+
+def rubi03_01_04Rule003XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut : CalculusRule :=
+  { rubi03_01_04Rule003XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart with
+    id := "integration.rubi03_01_04Rule003XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut"
+    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m:3"
+    conditions := [.or (.ne (.var "n") (.int 0)) (.offCutComplex (.var "c"))] }
+
+noncomputable def rubi03_01_04Rule003XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut.heads : List HeadSemantics := OSR.Heads.offCutComplex :: rubi03_01_04Rule003XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart.heads
+
+theorem rubi03_01_04Rule003XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut_holds_complex : rubi03_01_04Rule003XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut.HoldsForAllExponentsWithHeads rubi03_01_04Rule003XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut.heads .complex :=
+  .of_off_all_cuts (by decide) <|
+    holdsOffAllCutsWithHeads_of_constants_off_cut (cs := [monomialLogChart]) (by decide)
+      (by simp [rubi03_01_04Rule003XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart.heads, rubi03_01_04Rule003XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithoutSelectionConditions.heads, rubi03_01_04Rule003XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByParts.heads])
+      rubi03_01_04Rule003XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart_holds_off_all_cuts
+
+theorem rubi03_01_04Rule003XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut_instance : MovingMonomialLogInstance rubi03_01_04Rule003XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut rubi03_01_04Rule003XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut.heads := by
+  apply movingMonomialLogInstance_of_domain rfl rfl rfl
+  monomial_parts_domain with movingMonomialSample near (-1) [rubi03_01_04Rule003XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut, rubi03_01_04Rule003XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart, rubi03_01_04Rule003XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithoutSelectionConditions, rubi03_01_04Rule003XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByParts]
+
+/-- complex: with c=-1, n=e=0 and every other parameter 1, the integrand has a value near 1,
+but every point is removed by the explicit cut of the stationary argument `c*x^n=-1`. -/
+theorem rubi03_01_04Rule003XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart_not_holds_complex :
+    ¬ rubi03_01_04Rule003XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart.HoldsForAllExponentsWithHeads
+      rubi03_01_04Rule003XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart.heads .complex :=
+  not_holds_of_stationary_monomial_sample rubi03_01_04Rule003XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart_holds_off_all_cuts.1
+    rfl rfl (List.mem_cons_self ..) (by decide) (by
+      monomial_parts_domain with stationaryMonomialSample near 1 [rubi03_01_04Rule003XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart, rubi03_01_04Rule003XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithoutSelectionConditions, rubi03_01_04Rule003XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByParts])
+
+def rubi03_01_04Rule016XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut : CalculusRule :=
+  { rubi03_01_04Rule016XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart with
+    id := "integration.rubi03_01_04Rule016XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut"
+    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m:16"
+    conditions := [.or (.ne (.var "n") (.int 0)) (.offCutComplex (.var "c"))] }
+
+noncomputable def rubi03_01_04Rule016XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut.heads : List HeadSemantics := OSR.Heads.offCutComplex :: rubi03_01_04Rule016XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart.heads
+
+theorem rubi03_01_04Rule016XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut_holds_complex : rubi03_01_04Rule016XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut.HoldsForAllExponentsWithHeads rubi03_01_04Rule016XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut.heads .complex :=
+  .of_off_all_cuts (by decide) <|
+    holdsOffAllCutsWithHeads_of_constants_off_cut (cs := [monomialLogChart]) (by decide)
+      (by simp [rubi03_01_04Rule016XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart.heads, rubi03_01_04Rule016XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithoutSelectionConditions.heads, rubi03_01_04Rule016XPowerTimesLinearPowerTimesLinearInLogOfXPowerByParts.heads])
+      rubi03_01_04Rule016XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart_holds_off_all_cuts
+
+theorem rubi03_01_04Rule016XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut_instance : MovingMonomialLogInstance rubi03_01_04Rule016XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut rubi03_01_04Rule016XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut.heads := by
+  apply movingMonomialLogInstance_of_domain rfl rfl rfl
+  monomial_parts_domain with movingMonomialSample near (-1) [rubi03_01_04Rule016XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut, rubi03_01_04Rule016XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart, rubi03_01_04Rule016XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithoutSelectionConditions, rubi03_01_04Rule016XPowerTimesLinearPowerTimesLinearInLogOfXPowerByParts]
+
+/-- complex: with c=-1, n=e=0 and every other parameter 1, the integrand has a value near 1,
+but every point is removed by the explicit cut of the stationary argument `c*x^n=-1`. -/
+theorem rubi03_01_04Rule016XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart_not_holds_complex :
+    ¬ rubi03_01_04Rule016XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart.HoldsForAllExponentsWithHeads
+      rubi03_01_04Rule016XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart.heads .complex :=
+  not_holds_of_stationary_monomial_sample rubi03_01_04Rule016XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart_holds_off_all_cuts.1
+    rfl rfl (List.mem_cons_self ..) (by decide) (by
+      monomial_parts_domain with stationaryMonomialSample near 1 [rubi03_01_04Rule016XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart, rubi03_01_04Rule016XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithoutSelectionConditions, rubi03_01_04Rule016XPowerTimesLinearPowerTimesLinearInLogOfXPowerByParts])
+
+def rubi03_01_04Rule024BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithConditionalMonomialLogCut : CalculusRule :=
+  { rubi03_01_04Rule024BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithMonomialLogChart with
+    id := "integration.rubi03_01_04Rule024BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithConditionalMonomialLogCut"
+    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m:24"
+    conditions := [.or (.ne (.var "n") (.int 0)) (.offCutComplex (.var "c"))] }
+
+noncomputable def rubi03_01_04Rule024BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithConditionalMonomialLogCut.heads : List HeadSemantics := OSR.Heads.offCutComplex :: rubi03_01_04Rule024BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithMonomialLogChart.heads
+
+theorem rubi03_01_04Rule024BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithConditionalMonomialLogCut_holds_complex : rubi03_01_04Rule024BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithConditionalMonomialLogCut.HoldsForAllExponentsWithHeads rubi03_01_04Rule024BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithConditionalMonomialLogCut.heads .complex :=
+  .of_off_all_cuts (by decide) <|
+    holdsOffAllCutsWithHeads_of_constants_off_cut (cs := [monomialLogChart]) (by decide)
+      (by simp [rubi03_01_04Rule024BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithMonomialLogChart.heads, rubi03_01_04Rule024BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithoutSelectionConditions.heads, rubi03_01_04Rule024BinomialPowerTimesLinearInLogOfXPowerOverXByParts.heads])
+      rubi03_01_04Rule024BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithMonomialLogChart_holds_off_all_cuts
+
+theorem rubi03_01_04Rule024BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithConditionalMonomialLogCut_instance : MovingMonomialLogInstance rubi03_01_04Rule024BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithConditionalMonomialLogCut rubi03_01_04Rule024BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithConditionalMonomialLogCut.heads := by
+  apply movingMonomialLogInstance_of_domain rfl rfl rfl
+  monomial_parts_domain with movingMonomialSample near (-1) [rubi03_01_04Rule024BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithConditionalMonomialLogCut, rubi03_01_04Rule024BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithMonomialLogChart, rubi03_01_04Rule024BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithoutSelectionConditions, rubi03_01_04Rule024BinomialPowerTimesLinearInLogOfXPowerOverXByParts]
+
+/-- complex: with c=-1, n=e=0 and every other parameter 1, the integrand has a value near 1,
+but every point is removed by the explicit cut of the stationary argument `c*x^n=-1`. -/
+theorem rubi03_01_04Rule024BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithMonomialLogChart_not_holds_complex :
+    ¬ rubi03_01_04Rule024BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithMonomialLogChart.HoldsForAllExponentsWithHeads
+      rubi03_01_04Rule024BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithMonomialLogChart.heads .complex :=
+  not_holds_of_stationary_monomial_sample rubi03_01_04Rule024BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithMonomialLogChart_holds_off_all_cuts.1
+    rfl rfl (List.mem_cons_self ..) (by decide) (by
+      monomial_parts_domain with stationaryMonomialSample near 1 [rubi03_01_04Rule024BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithMonomialLogChart, rubi03_01_04Rule024BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithoutSelectionConditions, rubi03_01_04Rule024BinomialPowerTimesLinearInLogOfXPowerOverXByParts])
+
+def rubi03_01_04Rule026XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut : CalculusRule :=
+  { rubi03_01_04Rule026XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart with
+    id := "integration.rubi03_01_04Rule026XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut"
+    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p.m:26"
+    conditions := [.or (.ne (.var "n") (.int 0)) (.offCutComplex (.var "c"))] }
+
+noncomputable def rubi03_01_04Rule026XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut.heads : List HeadSemantics := OSR.Heads.offCutComplex :: rubi03_01_04Rule026XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart.heads
+
+theorem rubi03_01_04Rule026XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut_holds_complex : rubi03_01_04Rule026XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut.HoldsForAllExponentsWithHeads rubi03_01_04Rule026XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut.heads .complex :=
+  .of_off_all_cuts (by decide) <|
+    holdsOffAllCutsWithHeads_of_constants_off_cut (cs := [monomialLogChart]) (by decide)
+      (by simp [rubi03_01_04Rule026XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart.heads, rubi03_01_04Rule026XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithoutSelectionConditions.heads, rubi03_01_04Rule026XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByParts.heads])
+      rubi03_01_04Rule026XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart_holds_off_all_cuts
+
+theorem rubi03_01_04Rule026XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut_instance : MovingMonomialLogInstance rubi03_01_04Rule026XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut rubi03_01_04Rule026XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut.heads := by
+  apply movingMonomialLogInstance_of_domain rfl rfl rfl
+  monomial_parts_domain with movingMonomialSample near (-1) [rubi03_01_04Rule026XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut, rubi03_01_04Rule026XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart, rubi03_01_04Rule026XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithoutSelectionConditions, rubi03_01_04Rule026XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByParts]
+
+/-- complex: with c=-1, n=e=0 and every other parameter 1, the integrand has a value near 1,
+but every point is removed by the explicit cut of the stationary argument `c*x^n=-1`. -/
+theorem rubi03_01_04Rule026XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart_not_holds_complex :
+    ¬ rubi03_01_04Rule026XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart.HoldsForAllExponentsWithHeads
+      rubi03_01_04Rule026XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart.heads .complex :=
+  not_holds_of_stationary_monomial_sample rubi03_01_04Rule026XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart_holds_off_all_cuts.1
+    rfl rfl (List.mem_cons_self ..) (by decide) (by
+      monomial_parts_domain with stationaryMonomialSample near 1 [rubi03_01_04Rule026XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart, rubi03_01_04Rule026XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithoutSelectionConditions, rubi03_01_04Rule026XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByParts])
+
+def rubi03_01_04UnreleasedRule024XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut : CalculusRule :=
+  { rubi03_01_04UnreleasedRule024XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart with
+    id := "integration.rubi03_01_04UnreleasedRule024XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut"
+    legacyId := some "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:24"
+    conditions := [.or (.ne (.var "n") (.int 0)) (.offCutComplex (.var "c"))] }
+
+noncomputable def rubi03_01_04UnreleasedRule024XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut.heads : List HeadSemantics := OSR.Heads.offCutComplex :: rubi03_01_04UnreleasedRule024XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart.heads
+
+theorem rubi03_01_04UnreleasedRule024XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut_holds_complex : rubi03_01_04UnreleasedRule024XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut.HoldsForAllExponentsWithHeads rubi03_01_04UnreleasedRule024XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut.heads .complex :=
+  .of_off_all_cuts (by decide) <|
+    holdsOffAllCutsWithHeads_of_constants_off_cut (cs := [monomialLogChart]) (by decide)
+      (by simp [rubi03_01_04UnreleasedRule024XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart.heads, rubi03_01_04UnreleasedRule024XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithoutSelectionConditions.heads, rubi03_01_04UnreleasedRule024XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByParts.heads])
+      rubi03_01_04UnreleasedRule024XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart_holds_off_all_cuts
+
+theorem rubi03_01_04UnreleasedRule024XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut_instance : MovingMonomialLogInstance rubi03_01_04UnreleasedRule024XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut rubi03_01_04UnreleasedRule024XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut.heads := by
+  apply movingMonomialLogInstance_of_domain rfl rfl rfl
+  monomial_parts_domain with movingMonomialSample near (-1) [rubi03_01_04UnreleasedRule024XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut, rubi03_01_04UnreleasedRule024XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart, rubi03_01_04UnreleasedRule024XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithoutSelectionConditions, rubi03_01_04UnreleasedRule024XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByParts]
+
+/-- complex: with c=-1, n=e=0 and every other parameter 1, the integrand has a value near 1,
+but every point is removed by the explicit cut of the stationary argument `c*x^n=-1`. -/
+theorem rubi03_01_04UnreleasedRule024XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart_not_holds_complex :
+    ¬ rubi03_01_04UnreleasedRule024XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart.HoldsForAllExponentsWithHeads
+      rubi03_01_04UnreleasedRule024XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart.heads .complex :=
+  not_holds_of_stationary_monomial_sample rubi03_01_04UnreleasedRule024XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart_holds_off_all_cuts.1
+    rfl rfl (List.mem_cons_self ..) (by decide) (by
+      monomial_parts_domain with stationaryMonomialSample near 1 [rubi03_01_04UnreleasedRule024XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart, rubi03_01_04UnreleasedRule024XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithoutSelectionConditions, rubi03_01_04UnreleasedRule024XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByParts])
+
+def rubi03_01_04UnreleasedRule025XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut : CalculusRule :=
+  { rubi03_01_04UnreleasedRule025XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart with
+    id := "integration.rubi03_01_04UnreleasedRule025XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut"
+    legacyId := some "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:25"
+    conditions := [.or (.ne (.var "n") (.int 0)) (.offCutComplex (.var "c"))] }
+
+noncomputable def rubi03_01_04UnreleasedRule025XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut.heads : List HeadSemantics := OSR.Heads.offCutComplex :: rubi03_01_04UnreleasedRule025XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart.heads
+
+theorem rubi03_01_04UnreleasedRule025XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut_holds_complex : rubi03_01_04UnreleasedRule025XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut.HoldsForAllExponentsWithHeads rubi03_01_04UnreleasedRule025XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut.heads .complex :=
+  .of_off_all_cuts (by decide) <|
+    holdsOffAllCutsWithHeads_of_constants_off_cut (cs := [monomialLogChart]) (by decide)
+      (by simp [rubi03_01_04UnreleasedRule025XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart.heads, rubi03_01_04UnreleasedRule025XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithoutSelectionConditions.heads, rubi03_01_04UnreleasedRule025XPowerTimesLinearPowerTimesLinearInLogOfXPowerByParts.heads])
+      rubi03_01_04UnreleasedRule025XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart_holds_off_all_cuts
+
+theorem rubi03_01_04UnreleasedRule025XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut_instance : MovingMonomialLogInstance rubi03_01_04UnreleasedRule025XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut rubi03_01_04UnreleasedRule025XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut.heads := by
+  apply movingMonomialLogInstance_of_domain rfl rfl rfl
+  monomial_parts_domain with movingMonomialSample near (-1) [rubi03_01_04UnreleasedRule025XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut, rubi03_01_04UnreleasedRule025XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart, rubi03_01_04UnreleasedRule025XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithoutSelectionConditions, rubi03_01_04UnreleasedRule025XPowerTimesLinearPowerTimesLinearInLogOfXPowerByParts]
+
+/-- complex: with c=-1, n=e=0 and every other parameter 1, the integrand has a value near 1,
+but every point is removed by the explicit cut of the stationary argument `c*x^n=-1`. -/
+theorem rubi03_01_04UnreleasedRule025XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart_not_holds_complex :
+    ¬ rubi03_01_04UnreleasedRule025XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart.HoldsForAllExponentsWithHeads
+      rubi03_01_04UnreleasedRule025XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart.heads .complex :=
+  not_holds_of_stationary_monomial_sample rubi03_01_04UnreleasedRule025XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart_holds_off_all_cuts.1
+    rfl rfl (List.mem_cons_self ..) (by decide) (by
+      monomial_parts_domain with stationaryMonomialSample near 1 [rubi03_01_04UnreleasedRule025XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart, rubi03_01_04UnreleasedRule025XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithoutSelectionConditions, rubi03_01_04UnreleasedRule025XPowerTimesLinearPowerTimesLinearInLogOfXPowerByParts])
+
+def rubi03_01_04UnreleasedRule026BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithConditionalMonomialLogCut : CalculusRule :=
+  { rubi03_01_04UnreleasedRule026BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithMonomialLogChart with
+    id := "integration.rubi03_01_04UnreleasedRule026BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithConditionalMonomialLogCut"
+    legacyId := some "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:26"
+    conditions := [.or (.ne (.var "n") (.int 0)) (.offCutComplex (.var "c"))] }
+
+noncomputable def rubi03_01_04UnreleasedRule026BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithConditionalMonomialLogCut.heads : List HeadSemantics := OSR.Heads.offCutComplex :: rubi03_01_04UnreleasedRule026BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithMonomialLogChart.heads
+
+theorem rubi03_01_04UnreleasedRule026BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithConditionalMonomialLogCut_holds_complex : rubi03_01_04UnreleasedRule026BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithConditionalMonomialLogCut.HoldsForAllExponentsWithHeads rubi03_01_04UnreleasedRule026BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithConditionalMonomialLogCut.heads .complex :=
+  .of_off_all_cuts (by decide) <|
+    holdsOffAllCutsWithHeads_of_constants_off_cut (cs := [monomialLogChart]) (by decide)
+      (by simp [rubi03_01_04UnreleasedRule026BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithMonomialLogChart.heads, rubi03_01_04UnreleasedRule026BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithoutSelectionConditions.heads, rubi03_01_04UnreleasedRule026BinomialPowerTimesLinearInLogOfXPowerOverXByParts.heads])
+      rubi03_01_04UnreleasedRule026BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithMonomialLogChart_holds_off_all_cuts
+
+theorem rubi03_01_04UnreleasedRule026BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithConditionalMonomialLogCut_instance : MovingMonomialLogInstance rubi03_01_04UnreleasedRule026BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithConditionalMonomialLogCut rubi03_01_04UnreleasedRule026BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithConditionalMonomialLogCut.heads := by
+  apply movingMonomialLogInstance_of_domain rfl rfl rfl
+  monomial_parts_domain with movingMonomialSample near (-1) [rubi03_01_04UnreleasedRule026BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithConditionalMonomialLogCut, rubi03_01_04UnreleasedRule026BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithMonomialLogChart, rubi03_01_04UnreleasedRule026BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithoutSelectionConditions, rubi03_01_04UnreleasedRule026BinomialPowerTimesLinearInLogOfXPowerOverXByParts]
+
+/-- complex: with c=-1, n=e=0 and every other parameter 1, the integrand has a value near 1,
+but every point is removed by the explicit cut of the stationary argument `c*x^n=-1`. -/
+theorem rubi03_01_04UnreleasedRule026BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithMonomialLogChart_not_holds_complex :
+    ¬ rubi03_01_04UnreleasedRule026BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithMonomialLogChart.HoldsForAllExponentsWithHeads
+      rubi03_01_04UnreleasedRule026BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithMonomialLogChart.heads .complex :=
+  not_holds_of_stationary_monomial_sample rubi03_01_04UnreleasedRule026BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithMonomialLogChart_holds_off_all_cuts.1
+    rfl rfl (List.mem_cons_self ..) (by decide) (by
+      monomial_parts_domain with stationaryMonomialSample near 1 [rubi03_01_04UnreleasedRule026BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithMonomialLogChart, rubi03_01_04UnreleasedRule026BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithoutSelectionConditions, rubi03_01_04UnreleasedRule026BinomialPowerTimesLinearInLogOfXPowerOverXByParts])
+
+def rubi03_01_04UnreleasedRule027XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut : CalculusRule :=
+  { rubi03_01_04UnreleasedRule027XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart with
+    id := "integration.rubi03_01_04UnreleasedRule027XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut"
+    legacyId := some "rubi:3 Logarithms/3.1.4 (f x)^m (d+e x^r)^q (a+b log(c x^n))^p:27"
+    conditions := [.or (.ne (.var "n") (.int 0)) (.offCutComplex (.var "c"))] }
+
+noncomputable def rubi03_01_04UnreleasedRule027XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut.heads : List HeadSemantics := OSR.Heads.offCutComplex :: rubi03_01_04UnreleasedRule027XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart.heads
+
+theorem rubi03_01_04UnreleasedRule027XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut_holds_complex : rubi03_01_04UnreleasedRule027XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut.HoldsForAllExponentsWithHeads rubi03_01_04UnreleasedRule027XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut.heads .complex :=
+  .of_off_all_cuts (by decide) <|
+    holdsOffAllCutsWithHeads_of_constants_off_cut (cs := [monomialLogChart]) (by decide)
+      (by simp [rubi03_01_04UnreleasedRule027XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart.heads, rubi03_01_04UnreleasedRule027XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithoutSelectionConditions.heads, rubi03_01_04UnreleasedRule027XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByParts.heads])
+      rubi03_01_04UnreleasedRule027XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart_holds_off_all_cuts
+
+theorem rubi03_01_04UnreleasedRule027XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut_instance : MovingMonomialLogInstance rubi03_01_04UnreleasedRule027XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut rubi03_01_04UnreleasedRule027XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut.heads := by
+  apply movingMonomialLogInstance_of_domain rfl rfl rfl
+  monomial_parts_domain with movingMonomialSample near (-1) [rubi03_01_04UnreleasedRule027XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithConditionalMonomialLogCut, rubi03_01_04UnreleasedRule027XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart, rubi03_01_04UnreleasedRule027XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithoutSelectionConditions, rubi03_01_04UnreleasedRule027XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByParts]
+
+/-- complex: with c=-1, n=e=0 and every other parameter 1, the integrand has a value near 1,
+but every point is removed by the explicit cut of the stationary argument `c*x^n=-1`. -/
+theorem rubi03_01_04UnreleasedRule027XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart_not_holds_complex :
+    ¬ rubi03_01_04UnreleasedRule027XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart.HoldsForAllExponentsWithHeads
+      rubi03_01_04UnreleasedRule027XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart.heads .complex :=
+  not_holds_of_stationary_monomial_sample rubi03_01_04UnreleasedRule027XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart_holds_off_all_cuts.1
+    rfl rfl (List.mem_cons_self ..) (by decide) (by
+      monomial_parts_domain with stationaryMonomialSample near 1 [rubi03_01_04UnreleasedRule027XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart, rubi03_01_04UnreleasedRule027XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithoutSelectionConditions, rubi03_01_04UnreleasedRule027XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByParts])
+
+end OSR.Rubi

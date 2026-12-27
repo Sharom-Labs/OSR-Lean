@@ -3,7 +3,6 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules064To065AndVersion4_16Rules056To057
 import OSR.FractionalPower.PrincipalValues.Refutations
-import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCuts
 import OSR.Toolkit.Hypergeometric2F1Calc
@@ -113,6 +112,11 @@ theorem rubi01_01_01_03Rule065ThreeLinearPowersClosedForm_not_holds_complex :
 theorem rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedForm_not_holds_off_all_cuts :
     ¬ CalculusRule.HoldsOffAllCutsWithHeads rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedForm.heads rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedForm .complex :=
   rubi01_01_01_03Rule064ThreeLinearPowersClosedForm_not_holds_off_all_cuts
+
+/-- The 4.16 copy has the same zero affine determinant, even with principal values. -/
+theorem rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedForm_not_holds_complex :
+    ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedForm.heads rubi01_01_01_03Version4_16Rule056ThreeLinearPowersClosedForm .complex :=
+  rubi01_01_01_03Rule064ThreeLinearPowersClosedForm_not_holds_complex
 
 /-- The same coincident-factor counterexample applies to the version 4.16 formula. -/
 theorem rubi01_01_01_03Version4_16Rule057ThreeLinearPowersClosedForm_not_holds_complex :
