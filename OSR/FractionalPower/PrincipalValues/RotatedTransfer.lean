@@ -1,6 +1,6 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RotatedBases
+public import OSR.FractionalPower.PrincipalValues.RotatedConditions
 
 @[expose] public section
 
@@ -15,57 +15,6 @@ namespace OSR.FractionalPower
 
 open OSR OSR.Calculus OSR.Toolkit Filter Topology
 
-/-- The base of a root or power without a variable has a positive integer weight, or it is a positive number. -/
-def _root_.OSR.Expr.constantBaseMovesOff (ex : List String) (ω : List (String × Weight)) : Expr → Bool
-  | .app2 .root a _ => match a.integerWeight? [] ex ω with
-    | none => false
-    | some n => decide (0 < n) || a.isPositiveNumber
-  | .pow a p => p.integerLiteral?.isSome || match a.integerWeight? [] ex ω with
-    | none => false
-    | some n => decide (0 < n) || a.isPositiveNumber
-  | _ => true
-
-/-- The weights are the same. -/
-def Weight.eq (u v : Weight) : Bool := decide (Weight.addMul u (-1) v = [])
-
-/-- The condition says the same for rotated parameters. -/
-def _root_.OSR.Condition.hasWeight (ex : List String) (ω : List (String × Weight)) : Condition → Bool
-  | .or c d => c.hasWeight ex ω && d.hasWeight ex ω
-  | .ne a b | .eq a b => match a.weight? [] ex ω, b.weight? [] ex ω with
-    | some u, some v => a.isZeroTerm || b.isZeroTerm || Weight.eq u v
-    | _, _ => false
-  | .gt a b | .ge a b => decide (a.weight? [] ex ω = some []) && decide (b.weight? [] ex ω = some [])
-  | .int a | .nint a | .rat a | .nrat a => decide (a.weight? [] ex ω = some [])
-  | .defined a => (a.weight? [] ex ω).isSome
-  | .pred _ y b a => decide (a.weight? [] ex ω = some []) && b.varList.all fun s => decide (weightOf ω s = [])
-
-/-- `e` has the weight `w`, and its roots and powers move off their cuts. -/
-def _root_.OSR.Expr.canBeRotated (strict : Bool) (x : String) (holes ex : List String) (ω : List (String × Weight)) (parts : List Expr)
-    (w : Weight) (e : Expr) : Bool :=
-  (match e.weight? (x :: holes) ex ω with
-    | some u => Weight.eq u w
-    | none => false) && e.branchedParts.all (Expr.movesOff strict x holes ex ω parts)
-
-/-- The new statement follows from the old one by rotating the parameters; `wF` is the weight of the integrand. -/
-def _root_.OSR.Calculus.CalculusRule.canBeRotated (r : CalculusRule) (ex : List String) (ω : List (String × Weight)) (wF : Weight)
-    (F : Expr) : Bool :=
-  (match r.shape with
-    | .antideriv | .antiderivRec => true
-    | _ => false) && !r.residualIntegralHoles.contains r.x &&
-  ex.all (fun s => decide (weightOf ω s = []) && !(r.x :: r.residualIntegralHoles).contains s) &&
-  r.conditions.all (fun c => c.hasWeight ex ω && c.branchedParts.all (Expr.constantBaseMovesOff ex ω)) &&
-  F.canBeRotated true r.x r.residualIntegralHoles ex ω F.branchedParts wF &&
-  r.result.canBeRotated false r.x r.residualIntegralHoles ex ω F.branchedParts (Weight.addMul wF 1 (weightOf ω r.x)) &&
-  r.integrals.all fun i => match i.2.weight? (r.x :: r.residualIntegralHoles) ex ω with
-    | some w => i.2.canBeRotated false r.x r.residualIntegralHoles ex ω F.branchedParts w &&
-        Weight.eq (Weight.addMul w 1 (weightOf ω r.x)) (weightOf ω i.1)
-    | none => false
-
-theorem Weight.val_eq_of_eq {u v : Weight} (h : Weight.eq u v = true) (σ : String → ℂ) : u.val σ = v.val σ := by
-  have h1 := Weight.val_addMul σ u v (-1)
-  rw [of_decide_eq_true h] at h1
-  simp only [Weight.val] at h1; push_cast at h1; linear_combination -h1
-
 section
 
 variable {E : HeadInterpretation ℂ} {env : String → ℂ} {x : String} {holes ex : List String} {ω : List (String × Weight)} {t : ℂ}
@@ -73,134 +22,6 @@ variable {E : HeadInterpretation ℂ} {env : String → ℂ} {x : String} {holes
 
 local notation "J" => FieldInterpretation.complex.withHeadInterpretation E
 local notation "Q" => PowerExtension.complexWithHeads E
-
-theorem rotatesOff_of_strict {V : List String} {ρ : String → ℂ} {q : Expr} (h : RotatesOff E true δ V ex ω ρ q) :
-    RotatesOff E false δ V ex ω ρ q := by
-  unfold RotatesOff at h ⊢
-  split at h
-  · exact fun n hn => .inr ((h n hn).resolve_left (by simp))
-  · exact h.imp id fun h n hn => .inr ((h n hn).resolve_left (by simp))
-  · trivial
-
-/-! ## Conditions -/
-
-theorem conditionHoldsWithPowers_rotated (hex : ∀ s ∈ ex, weightOf ω s = []) : ∀ {c : Condition}, c.hasWeight ex ω = true →
-    (∀ q ∈ c.branchedParts, RotatesOff E true δ [] ex ω env q) → ConditionHoldsWithPrincipalValues J Q .complex env c →
-      ConditionHoldsWithPowers J Q (rotateParameters δ ω env env) c := by
-  have key : ∀ {a : Expr} {w : Weight}, a.weight? [] ex ω = some w → (∀ q ∈ a.branchedParts, RotatesOff E true δ [] ex ω env q) →
-      evalWithPowers J Q (rotateParameters δ ω env env) a = evalWithPowers J Q env a * rotation δ (w.val env) ∧
-      evalArgumentsWithPowers J Q (rotateParameters δ ω env env) a = evalArgumentsWithPowers J Q env a ∧
-      (HasValueOffCuts J Q .complex [] env a → DefinedWithPowers J Q (rotateParameters δ ω env env) a) ∧
-      (ArgumentsHaveValuesOffCuts J Q .complex [] env a → DefinedArgumentsWithPowers J Q (rotateParameters δ ω env env) a) := fun hw hq => by
-    obtain ⟨h1, h2, h3, -⟩ := rotated_value_and_domain (E := E) hex (fun _ _ => rfl) _ hw fun q h => rotatesOff_of_strict (hq q h)
-    exact ⟨h1, h2, h3 hq⟩
-  have hr0 : ∀ z : ℂ, z * rotation δ (Weight.val env []) = z := fun z => by simp [Weight.val, rotation_zero]
-  intro c
-  induction c with
-  | or c d ihc ihd =>
-    intro hc hq h
-    obtain ⟨h1, h2⟩ := Bool.and_eq_true_iff.1 hc
-    exact h.imp (ihc h1 fun q h => hq q (List.mem_append_left _ h)) (ihd h2 fun q h => hq q (List.mem_append_right _ h))
-  | ne a b | eq a b =>
-    intro hc hq h
-    unfold Condition.hasWeight at hc
-    split at hc
-    · rename_i u v hu hv
-      obtain ⟨a1, -, a3, -⟩ := key hu fun q h => hq q (List.mem_append_left _ h)
-      obtain ⟨b1, -, b3, -⟩ := key hv fun q h => hq q (List.mem_append_right _ h)
-      refine ⟨a3 h.1, b3 h.2.1, ?_⟩
-      have h := h.2.2
-      rw [a1, b1]
-      rcases Bool.or_eq_true_iff.1 hc with hc | hc
-      · rcases Bool.or_eq_true_iff.1 hc with hc | hc <;>
-        simp only [eval_of_isZeroTerm hc, zero_mul, ne_eq, zero_eq_mul, mul_eq_zero, rotation_ne_zero, or_false] at h ⊢ <;>
-        first | exact h | exact fun h' => h h'.symm | exact h.symm
-      · rw [Weight.val_eq_of_eq hc]
-        first | rw [h] | exact fun h' => h (mul_right_cancel₀ (rotation_ne_zero _ _) h')
-    · cases hc
-  | gt a b | ge a b =>
-    intro hc hq h
-    obtain ⟨h1, h2⟩ := Bool.and_eq_true_iff.1 hc
-    obtain ⟨a1, -, a3, -⟩ := key (of_decide_eq_true h1) fun q h => hq q (List.mem_append_left _ h)
-    obtain ⟨b1, -, b3, -⟩ := key (of_decide_eq_true h2) fun q h => hq q (List.mem_append_right _ h)
-    rw [hr0] at a1 b1
-    refine ⟨a3 h.1, b3 h.2.1, ?_⟩
-    rw [a1, b1]; exact h.2.2
-  | int a | nint a | rat a | nrat a =>
-    intro hc hq h
-    obtain ⟨a1, -, a3, -⟩ := key (of_decide_eq_true hc) hq
-    rw [hr0] at a1
-    refine ⟨a3 h.1, ?_⟩
-    rw [a1]; exact h.2
-  | defined a =>
-    intro hc hq h
-    obtain ⟨w, hw⟩ := Option.isSome_iff_exists.1 hc
-    exact (key hw hq).2.2.1 h
-  | pred s y b a =>
-    intro hc hq h
-    obtain ⟨h1, h2⟩ := Bool.and_eq_true_iff.1 hc
-    obtain ⟨-, a2, -, a4⟩ := key (of_decide_eq_true h1) hq
-    have hb : ∀ n ∈ b.varList, rotateParameters δ ω env env n = env n := fun n hn => by
-      simp only [rotateParameters, of_decide_eq_true (List.all_eq_true.1 h2 n hn), hr0]
-    have bodies : ∀ b : Expr, (∀ n ∈ b.varList, rotateParameters δ ω env env n = env n) →
-        evalBodiesAsFunctionsWithPowers J Q (rotateParameters δ ω env env) y b = evalBodiesAsFunctionsWithPowers J Q env y b ∧
-        (DefinedSomewhereWithPowers J Q (rotateParameters δ ω env env) y b ↔ DefinedSomewhereWithPowers J Q env y b) := by
-      intro b
-      induction b with
-      | cons b bs _ ih =>
-        intro hb
-        obtain ⟨i1, i2⟩ := ih fun n hn => hb n (List.mem_append_right _ hn)
-        have hc : ∀ v, _ := fun v => evalWithPowers_and_definedWithPowers_congr J Q b
-          (ρ := Function.update (rotateParameters δ ω env env) y v) (ρ' := Function.update env y v) fun n hn => by
-            by_cases h : n = y
-            · subst h; simp
-            · rw [Function.update_of_ne h, Function.update_of_ne h]; exact hb n (List.mem_append_left _ hn)
-        simp only [evalBodiesAsFunctionsWithPowers, DefinedSomewhereWithPowers, i1, i2, fun v => (hc v).1.1, fun v => (hc v).2.1, and_self]
-      | _ => intro _; exact ⟨rfl, Iff.rfl⟩
-    obtain ⟨b1, b2⟩ := bodies b hb
-    exact ⟨a4 h.1, b2.2 h.2.1, by rw [b1, a2]; exact h.2.2⟩
-
-theorem eventually_conditions_rotated (hex : ∀ s ∈ ex, weightOf ω s = []) {cs : List Condition}
-    (hcs : (cs.all fun c => c.hasWeight ex ω && c.branchedParts.all (Expr.constantBaseMovesOff ex ω)) = true)
-    (hc : ∀ c ∈ cs, ConditionHoldsWithPrincipalValues J Q .complex env c) :
-    ∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ c ∈ cs, ConditionHoldsWithPowers J Q (rotateParameters δ ω env env) c := by
-  have base : ∀ (a : Expr) (n : ℤ), (decide (0 < n) || a.isPositiveNumber) = true →
-      ∀ᶠ δ in 𝓝[>] (0 : ℝ), RotatesOffCut δ n (evalWithPowers J Q env a) := fun a n h => by
-    rcases Bool.or_eq_true_iff.1 h with h | h
-    · exact eventually_rotatesOffCut_of_pos (of_decide_eq_true h) _
-    · obtain ⟨r, hr, e⟩ := exists_pos_of_isPositiveNumber (E := E) (ρ := env) h
-      rw [e]
-      exact (eventually_rotatesOffCut_of_mem_slitPlane n (t := 0) (f := fun _ => (r : ℂ)) continuousAt_const
-        (Complex.ofReal_mem_slitPlane.2 hr)).mono fun _ h => h.self_of_nhds
-  have part : ∀ q : Expr, q.constantBaseMovesOff ex ω = true → ∀ᶠ δ in 𝓝[>] (0 : ℝ), RotatesOff E true δ [] ex ω env q := fun q hq => by
-    unfold Expr.constantBaseMovesOff at hq
-    split at hq
-    · split at hq
-      · cases hq
-      · rename_i n hn
-        exact (base _ n hq).mono fun δ h m hm => .inr (by rw [Option.some.inj (hm.symm.trans hn)]; exact h)
-    · rcases Bool.or_eq_true_iff.1 hq with hk | hq
-      · obtain ⟨k, hk⟩ := Option.isSome_iff_exists.1 hk
-        exact .of_forall fun _ => .inl ⟨k, eval_of_integerLiteral? hk⟩
-      · split at hq
-        · cases hq
-        · rename_i n hn
-          exact (base _ n hq).mono fun δ h => .inr fun m hm => .inr (by rw [Option.some.inj (hm.symm.trans hn)]; exact h)
-    · rename_i h1 h2
-      refine .of_forall fun _ => ?_
-      unfold RotatesOff
-      split
-      · exact absurd rfl (h1 _ _)
-      · exact absurd rfl (h2 _ _)
-      · trivial
-  rw [List.all_eq_true] at hcs
-  have hall : ∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ c ∈ cs, ∀ q ∈ c.branchedParts, RotatesOff E true δ [] ex ω env q :=
-    (Set.Finite.eventually_all (List.finite_toSet cs)).2 fun c hm =>
-      (Set.Finite.eventually_all (List.finite_toSet c.branchedParts)).2 fun q hq =>
-        part q (List.all_eq_true.1 (Bool.and_eq_true_iff.1 (hcs c hm)).2 q hq)
-  exact hall.mono fun δ h c hm => conditionHoldsWithPowers_rotated hex (Bool.and_eq_true_iff.1 (hcs c hm)).1 (h c hm) (hc c hm)
-
-/-! ## Expressions -/
 
 /-- The value for rotated parameters near `t`, for every small angle. -/
 theorem eventually_rotated_eq {strict : Bool} {ρ : ℂ → String → ℂ} (hρ : ChangesOnlyHoles env x holes ρ)
@@ -247,6 +68,185 @@ theorem eventually_nhds_mul_iff {r : ℂ} (hr : r ≠ 0) {p : ℂ → Prop} : (�
   change map (fun v => v * r) (𝓝 t) = 𝓝 (t * r) at this
   rw [← this, eventually_map]
 
+/-- The derivative of the result, from its derivative for the rotated parameters. -/
+theorem hasDerivAt_of_rotated {wF : Weight} {f : ℂ} {G G' : ℂ → ℂ}
+    (hG : ∀ᶠ v in 𝓝 t, G' (v * rotation δ ((weightOf ω x).val env)) = G v * rotation δ ((Weight.addMul wF 1 (weightOf ω x)).val env))
+    (hD : HasDerivAt G' (f * rotation δ (wF.val env)) (t * rotation δ ((weightOf ω x).val env))) : HasDerivAt G f t := by
+  have h1 := (hD.comp t ((hasDerivAt_id t).mul_const (rotation δ ((weightOf ω x).val env)))).mul_const
+    (rotation δ ((Weight.addMul wF 1 (weightOf ω x)).val env))⁻¹
+  refine (h1.congr_deriv ?_).congr_of_eventuallyEq (hG.mono fun v hv => ?_)
+  · rw [Weight.val_addMul, Int.cast_one, one_mul, rotation_add, one_mul, mul_assoc f]
+    exact mul_inv_cancel_right₀ (mul_ne_zero (rotation_ne_zero _ _) (rotation_ne_zero _ _)) f
+  · change G v = G' (v * _) * _
+    rw [hv, mul_inv_cancel_right₀ (rotation_ne_zero _ _)]
+
+/-- An antiderivative for the rotated parameters, from one for the parameters. -/
+theorem hasDerivAt_rotated {Φ : ℂ → ℂ} {f a b c : ℂ} (h : HasDerivAt Φ f t) (hc : b + a = c) :
+    HasDerivAt (fun u => Φ (u * (rotation δ a)⁻¹) * rotation δ c) (f * rotation δ b) (t * rotation δ a) := by
+  have hr := rotation_ne_zero δ a
+  have h1 : HasDerivAt (fun u => Φ (u * (rotation δ a)⁻¹)) (f * (rotation δ a)⁻¹) (t * rotation δ a) := by
+    have h2 : HasDerivAt Φ f (t * rotation δ a * (rotation δ a)⁻¹) := by rwa [mul_inv_cancel_right₀ hr]
+    exact (h2.comp (t * rotation δ a) ((hasDerivAt_id _).mul_const (rotation δ a)⁻¹)).congr_deriv (by rw [one_mul])
+  refine (h1.mul_const (rotation δ c)).congr_deriv ?_
+  rw [← hc, rotation_add]
+  field_simp
+
+/-- A residual integral for rotated parameters: the point `p` where it is read, and its integrand near that point. -/
+theorem eventually_integral_rotated {v : Weight} {i : Expr} {p : ℂ} (hex : ∀ s ∈ ex, weightOf ω s = [] ∧ s ≠ x ∧ s ∉ holes)
+    (hF : ∀ᶠ v in 𝓝 p, HasValueOffCuts J Q .complex (x :: holes) (Function.update env x v) F) {w : Weight}
+    (hw : i.canBeRotated false x holes ex ((x, v) :: ω) F.branchedParts w = true) :
+    ∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ᶠ u in 𝓝 p,
+      evalWithPowers J Q (Function.update (rotateParameters δ ω env env) x (u * rotation δ (v.val env))) i =
+        evalWithPowers J Q (Function.update env x u) i * rotation δ (w.val env) ∧
+      (DefinedWithPowers J Q (Function.update (rotateParameters δ ω env env) x (u * rotation δ (v.val env))) i →
+        HasValueOffCuts J Q .complex (x :: holes) (Function.update env x u) i) := by
+  have hω : ∀ s, s ≠ x → weightOf ((x, v) :: ω) s = weightOf ω s := fun s hs => by
+    simp [weightOf, List.lookup_cons, beq_eq_false_iff_ne.2 hs]
+  have hωx : weightOf ((x, v) :: ω) x = v := by simp [weightOf, List.lookup_cons]
+  have hρ : ∀ (δ : ℝ) (u : ℂ), rotateParameters δ ((x, v) :: ω) env (Function.update env x u) =
+      Function.update (rotateParameters δ ω env env) x (u * rotation δ (v.val env)) := fun δ u => by
+    funext s
+    by_cases h : s = x
+    · subst h; simp [rotateParameters, hωx]
+    · simp [rotateParameters, Function.update_of_ne h, hω s h]
+  have := eventually_rotated_eq (ρ := fun u => Function.update env x u) (fun _ _ _ => rfl) (fun h => absurd h (by simp))
+    (fun s hs => ⟨(hω s (hex s hs).2.1).trans (hex s hs).1, (hex s hs).2⟩) hF hw
+  simp only [hρ] at this
+  exact this.mono fun _ h => h.mono fun _ h => ⟨h.1, h.2.2⟩
+
+/-- The holes for the rotated parameters are the rotated holes. -/
+theorem rotateParameters_assignment {holes' : List String} {p p' : String → ℂ → ℂ} {c : String → ℂ} (Φ : String → ℂ → ℂ) {v : ℂ}
+    (hp : ∀ n ∈ holes', p' n (v * rotation δ ((weightOf ω x).val env)) = p n v * rotation δ (c n)) :
+    rotateParameters δ ω env (Function.update (fun n => if n ∈ holes' then Φ n (p n v) else env n) x v) =
+      Function.update (fun n => if n ∈ holes' then Φ n (p' n (v * rotation δ ((weightOf ω x).val env)) * (rotation δ (c n))⁻¹) *
+        rotation δ ((weightOf ω n).val env) else rotateParameters δ ω env env n) x (v * rotation δ ((weightOf ω x).val env)) := by
+  funext s
+  by_cases h : s = x
+  · subst h; simp [rotateParameters]
+  · simp only [rotateParameters, Function.update_of_ne h]
+    split_ifs with hs
+    · rw [hp s hs, mul_inv_cancel_right₀ (rotation_ne_zero _ _)]
+    · rfl
+
+/-- The part of `holdsOnDomain_of_rotated` for rules with substitutions. -/
+theorem substitution_of_rotated {r : CalculusRule} {wF : Weight} (hsh : r.shape = .antiderivSubst)
+    (hex : ∀ s ∈ ex, weightOf ω s = [] ∧ s ≠ r.x ∧ s ∉ r.residualIntegralHoles)
+    (hc : r.conditions.all (fun c => c.hasWeight ex ω && c.branchedParts.all (Expr.constantBaseMovesOff ex ω)) = true)
+    (hbF : F.canBeRotated true r.x r.residualIntegralHoles ex ω F.branchedParts wF = true)
+    (hbG : r.result.canBeRotated false r.x r.residualIntegralHoles ex ω F.branchedParts (Weight.addMul wF 1 (weightOf ω r.x)) = true)
+    (hbI : r.integrals.all (r.integralCanBeRotated ex ω F.branchedParts) = true)
+    (h : SubstitutionHoldsForAllExponents J Q r.x r.conditions F r.result r.integrals r.substs) (env : String → ℂ)
+    (hC : ∀ c ∈ r.conditions, ConditionHoldsWithPrincipalValues J Q .complex env c) (t : ℂ)
+    (hF : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complex r.varyingVariables (Function.update env r.x v) F) :
+    (∀ i ∈ r.integrals, (∀ᶠ v in 𝓝 t, ∀ g, r.substs.lookup i.1 = some g →
+        HasValueOffCuts J Q .complex r.varyingVariables (Function.update env r.x v) g) ∧
+      ∀ᶠ u in 𝓝 (substitutedValueAtWithPowers J Q env r.substs r.x i.1 t),
+        HasValueOffCuts J Q .complex r.varyingVariables (Function.update env r.x u) i.2) ∧
+    ∀ Φ : String → ℂ → ℂ,
+      (∀ i ∈ r.integrals, HasDerivAt (Φ i.1)
+        (evalWithPowers J Q (Function.update env r.x (substitutedValueAtWithPowers J Q env r.substs r.x i.1 t)) i.2)
+        (substitutedValueAtWithPowers J Q env r.substs r.x i.1 t)) →
+        (∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complex r.varyingVariables
+          (assignmentWithSubstitutedIntegralValuesWithPowers J Q env (r.integrals.map (·.1)) r.substs Φ r.x v) r.result) ∧
+          HasDerivAt (fun v => evalWithPowers J Q
+              (assignmentWithSubstitutedIntegralValuesWithPowers J Q env (r.integrals.map (·.1)) r.substs Φ r.x v) r.result)
+            (evalWithPowers J Q (Function.update env r.x t) F) t := by
+  have hu : ChangesOnlyHoles env r.x r.residualIntegralHoles fun v => Function.update env r.x v := fun _ _ _ => rfl
+  -- the points where the antiderivatives are read
+  have hpt : ∀ i ∈ r.integrals, ∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ᶠ v in 𝓝 t,
+      substitutedValueAtWithPowers J Q (rotateParameters δ ω env env) r.substs r.x i.1 (v * rotation δ ((weightOf ω r.x).val env)) =
+        substitutedValueAtWithPowers J Q env r.substs r.x i.1 v * rotation δ ((r.pointWeight ex ω i.1).val env) ∧
+      ∀ g, r.substs.lookup i.1 = some g →
+        DefinedWithPowers J Q (Function.update (rotateParameters δ ω env env) r.x (v * rotation δ ((weightOf ω r.x).val env))) g →
+          HasValueOffCuts J Q .complex r.varyingVariables (Function.update env r.x v) g := fun i hi => by
+    have h1 := (Bool.and_eq_true_iff.1 (List.all_eq_true.1 hbI i hi)).1
+    simp only [CalculusRule.pointWeight, CalculusRule.substitutionOf?, hsh, substitutedValueAtWithPowers] at h1 ⊢
+    cases hl : r.substs.lookup i.1 with
+    | none => exact .of_forall fun _ => .of_forall fun _ => ⟨by simp, by simp⟩
+    | some g =>
+      simp only [hl, Option.bind_some] at h1 ⊢
+      by_cases hg : g = .var r.x
+      · subst hg
+        exact .of_forall fun _ => .of_forall fun _ => ⟨by simp [evalWithPowers], by simp [HasValueOffCuts]⟩
+      · simp only [hg, if_false] at h1 ⊢
+        have := eventually_rotated_eq hu (fun h => absurd h (by simp)) hex hF h1
+        simp only [rotateParameters_update] at this
+        exact this.mono fun _ h => h.mono fun _ h => ⟨h.1, fun g' hg' => by obtain rfl := Option.some.inj hg'; exact h.2.2⟩
+  -- the residual integrands near those points
+  have hbI : ∀ i ∈ r.integrals, ∃ w : Weight, w.val env + (r.pointWeight ex ω i.1).val env = (weightOf ω i.1).val env ∧
+      ∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ᶠ u in 𝓝 (substitutedValueAtWithPowers J Q env r.substs r.x i.1 t),
+        evalWithPowers J Q (Function.update (rotateParameters δ ω env env) r.x (u * rotation δ ((r.pointWeight ex ω i.1).val env))) i.2 =
+          evalWithPowers J Q (Function.update env r.x u) i.2 * rotation δ (w.val env) ∧
+        (DefinedWithPowers J Q (Function.update (rotateParameters δ ω env env) r.x (u * rotation δ ((r.pointWeight ex ω i.1).val env))) i.2 →
+          HasValueOffCuts J Q .complex r.varyingVariables (Function.update env r.x u) i.2) := fun i hi => by
+    have h := (Bool.and_eq_true_iff.1 (List.all_eq_true.1 hbI i hi)).2
+    split at h
+    · rename_i w hw
+      obtain ⟨h1, h2⟩ := Bool.and_eq_true_iff.1 h
+      refine ⟨w, by rw [← Weight.val_eq_of_eq h2, Weight.val_addMul, Int.cast_one, one_mul], ?_⟩
+      cases hs : r.substitutionOf? i.1 with
+      | some g =>
+        rw [hs] at h1
+        exact eventually_integral_rotated (F := .int 0) hex (.of_forall fun _ => trivial) h1
+      | none =>
+        rw [hs] at h1
+        have ht : substitutedValueAtWithPowers J Q env r.substs r.x i.1 t = t := by
+          simp only [CalculusRule.substitutionOf?, hsh] at hs
+          unfold substitutedValueAtWithPowers
+          cases hl : r.substs.lookup i.1 with
+          | none => rfl
+          | some g =>
+            simp only [hl, Option.bind_some, ite_eq_left_iff, reduceCtorEq, imp_false, not_not] at hs
+            subst hs
+            simp [evalWithPowers]
+        rw [ht]
+        exact eventually_integral_rotated hex hF h1
+    · cases h
+  choose! w hwi hw using hbI
+  have hI := ((Set.Finite.eventually_all (List.finite_toSet r.integrals)).2 hpt).and
+    ((Set.Finite.eventually_all (List.finite_toSet r.integrals)).2 hw)
+  refine ⟨?_, fun Φ hΦ => ?_⟩
+  · obtain ⟨δ, hC', hF', hp, hI'⟩ := ((eventually_conditions_rotated (fun s hm => (hex s hm).1) hc hC).and
+      ((eventually_rotated_eq hu (fun _ => rfl) hex hF hbF).and hI)).exists
+    simp only [rotateParameters_update] at hF'
+    obtain ⟨hd, -⟩ := h _ hC' (t * rotation δ ((weightOf ω r.x).val env)) ((eventually_nhds_mul_iff (rotation_ne_zero _ _)).2
+      (by filter_upwards [hF, hF'] with v h h' using h'.2.1 trivial h))
+    intro i hi
+    obtain ⟨h1, h2⟩ := hd i hi
+    rw [(hp i hi).self_of_nhds.1, eventually_nhds_mul_iff (rotation_ne_zero _ _)] at h2
+    rw [eventually_nhds_mul_iff (rotation_ne_zero _ _)] at h1
+    exact ⟨by filter_upwards [h1, hp i hi] with v h h' using fun g hg => h'.2 g hg (h g hg),
+      by filter_upwards [h2, hI' i hi] with u h h' using h'.2 h⟩
+  · have ha : ChangesOnlyHoles env r.x r.residualIntegralHoles fun v =>
+        assignmentWithSubstitutedIntegralValuesWithPowers J Q env (r.integrals.map (·.1)) r.substs Φ r.x v := fun v n hn => by
+      unfold assignmentWithSubstitutedIntegralValuesWithPowers
+      beta_reduce
+      by_cases hnx : n = r.x
+      · rw [hnx, Function.update_self, Function.update_self]
+      · rw [Function.update_of_ne hnx, Function.update_of_ne hnx]
+        exact ite_eq_right hn
+    obtain ⟨δ, hC', hF', ⟨hp, hI'⟩, hG'⟩ := ((eventually_conditions_rotated (fun s hm => (hex s hm).1) hc hC).and
+      ((eventually_rotated_eq hu (fun _ => rfl) hex hF hbF).and
+        (hI.and (eventually_rotated_eq ha (fun h => absurd h (by simp)) hex hF hbG)))).exists
+    simp only [rotateParameters_update] at hF'
+    obtain ⟨-, hd⟩ := h _ hC' (t * rotation δ ((weightOf ω r.x).val env)) ((eventually_nhds_mul_iff (rotation_ne_zero _ _)).2
+      (by filter_upwards [hF, hF'] with v h h' using h'.2.1 trivial h))
+    obtain ⟨hd, hD⟩ := hd (fun n u => Φ n (u * (rotation δ ((r.pointWeight ex ω n).val env))⁻¹) * rotation δ ((weightOf ω n).val env))
+      fun i hi => by
+        rw [(hp i hi).self_of_nhds.1, (hI' i hi).self_of_nhds.1]
+        exact hasDerivAt_rotated (hΦ i hi) (hwi i hi)
+    have hG : ∀ᶠ v in 𝓝 t, _ := hG'.and (((Set.Finite.eventually_all (List.finite_toSet r.integrals)).2 hp).mono fun v hv =>
+      rotateParameters_assignment (x := r.x) (holes' := r.integrals.map (·.1)) (env := env) (ω := ω) (δ := δ) (c := fun n => (r.pointWeight ex ω n).val env)
+        (p := fun n v => substitutedValueAtWithPowers J Q env r.substs r.x n v)
+        (p' := fun n v => substitutedValueAtWithPowers J Q (rotateParameters δ ω env env) r.substs r.x n v) Φ (v := v)
+        fun n hn => by
+          obtain ⟨i, hi, rfl⟩ := List.mem_map.1 hn
+          exact (hv i hi).1)
+    rw [eventually_nhds_mul_iff (rotation_ne_zero _ _)] at hd
+    refine ⟨by filter_upwards [hd, hG] with v h h' using h'.1.2.2 (h'.2 ▸ h), ?_⟩
+    rw [hF'.self_of_nhds.1] at hD
+    exact hasDerivAt_of_rotated (hG.mono fun _ h => Eq.trans (congrArg (fun ρ => evalWithPowers J Q ρ r.result) h.2.symm) h.1.1) hD
+
 /-- **Principal values from the old statement, for rotated parameters.** -/
 theorem holdsOnDomain_of_rotated {r : CalculusRule} {wF : Weight} (hr : r.canBeRotated ex ω wF F = true)
     (h : r.HoldsForIntegrandWithPowers J Q F) :
@@ -265,19 +265,6 @@ theorem holdsOnDomain_of_rotated {r : CalculusRule} {wF : Weight} (hr : r.canBeR
     · rw [hnx, Function.update_self, Function.update_self]
     · rw [Function.update_of_ne hnx, Function.update_of_ne hnx]
       exact ite_eq_right hn
-  -- the derivative of the result, from the derivative for the rotated parameters
-  have deriv : ∀ {δ : ℝ} {env : String → ℂ} {t f : ℂ} {G G' : ℂ → ℂ},
-      (∀ᶠ v in 𝓝 t, G' (v * rotation δ ((weightOf ω r.x).val env)) =
-        G v * rotation δ ((Weight.addMul wF 1 (weightOf ω r.x)).val env)) →
-      HasDerivAt G' (f * rotation δ (wF.val env)) (t * rotation δ ((weightOf ω r.x).val env)) → HasDerivAt G f t :=
-      fun {δ env t f G G'} hG hD => by
-    have h1 := (hD.comp t ((hasDerivAt_id t).mul_const (rotation δ ((weightOf ω r.x).val env)))).mul_const
-      (rotation δ ((Weight.addMul wF 1 (weightOf ω r.x)).val env))⁻¹
-    refine (h1.congr_deriv ?_).congr_of_eventuallyEq (hG.mono fun v hv => ?_)
-    · rw [Weight.val_addMul, Int.cast_one, one_mul, rotation_add, one_mul, mul_assoc f]
-      exact mul_inv_cancel_right₀ (mul_ne_zero (rotation_ne_zero _ _) (rotation_ne_zero _ _)) f
-    · change G v = G' (v * _) * _
-      rw [hv, mul_inv_cancel_right₀ (rotation_ne_zero _ _)]
   unfold CalculusRule.HoldsOnDomain
   unfold CalculusRule.HoldsForIntegrandWithPowers at h
   split at hs
@@ -293,34 +280,35 @@ theorem holdsOnDomain_of_rotated {r : CalculusRule} {wF : Weight} (hr : r.canBeR
     rw [eventually_nhds_mul_iff (rotation_ne_zero _ _)] at hd
     refine ⟨by filter_upwards [hd, hG'] with v h h' using h'.2.2 h, ?_⟩
     rw [hF'.self_of_nhds.1] at hD
-    exact deriv (hG'.mono fun _ h => h.1) hD
+    exact hasDerivAt_of_rotated (hG'.mono fun _ h => h.1) hD
   · rename_i hsh
     simp only [hsh] at h ⊢
     intro env hC t hF
-    have hbI : ∀ i ∈ r.integrals, ∃ w : Weight, i.2.canBeRotated false r.x r.residualIntegralHoles ex ω F.branchedParts w = true ∧
-        w.val env + (weightOf ω r.x).val env = (weightOf ω i.1).val env := fun i hi => by
+    have hbI : ∀ i ∈ r.integrals, ∃ w : Weight, w.val env + (weightOf ω r.x).val env = (weightOf ω i.1).val env ∧
+        i.2.canBeRotated false r.x r.residualIntegralHoles ex ((r.x, weightOf ω r.x) :: ω) F.branchedParts w = true := fun i hi => by
+      have hn : r.substitutionOf? i.1 = none := by simp only [CalculusRule.substitutionOf?, hsh]
       have h := List.all_eq_true.1 hbI i hi
+      simp only [CalculusRule.integralCanBeRotated, CalculusRule.pointWeight, hn, Bool.true_and] at h
       split at h
       · rename_i w hw
         obtain ⟨h1, h2⟩ := Bool.and_eq_true_iff.1 h
-        exact ⟨w, h1, by rw [← Weight.val_eq_of_eq h2, Weight.val_addMul, Int.cast_one, one_mul]⟩
+        exact ⟨w, by rw [← Weight.val_eq_of_eq h2, Weight.val_addMul, Int.cast_one, one_mul], h1⟩
       · cases h
-    choose! w hw hwi using hbI
+    choose! w hwi hw using hbI
     have hI : ∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ i ∈ r.integrals, ∀ᶠ v in 𝓝 t, _ :=
-      (Set.Finite.eventually_all (List.finite_toSet r.integrals)).2 fun i hi =>
-        eventually_rotated_eq (hu env) (fun h => absurd h (by simp)) hex hF (hw i hi)
+      (Set.Finite.eventually_all (List.finite_toSet r.integrals)).2 fun i hi => eventually_integral_rotated hex hF (hw i hi)
     refine ⟨?_, fun Φ hΦ => ?_⟩
     · obtain ⟨δ, hC', hF', hI'⟩ := ((eventually_conditions_rotated (fun s hm => (hex s hm).1) hc hC).and
         ((eventually_rotated_eq (hu env) (fun _ => rfl) hex hF hbF).and hI)).exists
-      simp only [rotateParameters_update] at hF' hI'
+      simp only [rotateParameters_update] at hF'
       obtain ⟨hd, -⟩ := h _ hC' (t * rotation δ ((weightOf ω r.x).val env)) ((eventually_nhds_mul_iff (rotation_ne_zero _ _)).2
         (by filter_upwards [hF, hF'] with v h h' using h'.2.1 trivial h))
       intro i hi
-      filter_upwards [(eventually_nhds_mul_iff (rotation_ne_zero _ _)).1 (hd i hi), hI' i hi] with v h h' using h'.2.2 h
+      filter_upwards [(eventually_nhds_mul_iff (rotation_ne_zero _ _)).1 (hd i hi), hI' i hi] with v h h' using h'.2 h
     · obtain ⟨δ, hC', hF', hI', hG'⟩ := ((eventually_conditions_rotated (fun s hm => (hex s hm).1) hc hC).and
         ((eventually_rotated_eq (hu env) (fun _ => rfl) hex hF hbF).and
           (hI.and (eventually_rotated_eq (ha env Φ) (fun h => absurd h (by simp)) hex hF hbG)))).exists
-      simp only [rotateParameters_update] at hF' hI'
+      simp only [rotateParameters_update] at hF'
       obtain ⟨-, hd⟩ := h _ hC' (t * rotation δ ((weightOf ω r.x).val env)) ((eventually_nhds_mul_iff (rotation_ne_zero _ _)).2
         (by filter_upwards [hF, hF'] with v h h' using h'.2.1 trivial h))
       -- the rotated antiderivatives
@@ -337,22 +325,15 @@ theorem holdsOnDomain_of_rotated {r : CalculusRule} {wF : Weight} (hr : r.canBeR
       simp only [assign] at hG'
       obtain ⟨hd, hD⟩ := hd (fun n u => Φ n (u * (rotation δ ((weightOf ω r.x).val env))⁻¹) * rotation δ ((weightOf ω n).val env))
         fun i hi => by
-          have hr := rotation_ne_zero δ ((weightOf ω r.x).val env)
-          have h1 : HasDerivAt (fun u => Φ i.1 (u * (rotation δ ((weightOf ω r.x).val env))⁻¹))
-              (evalWithPowers J Q (Function.update env r.x t) i.2 * (rotation δ ((weightOf ω r.x).val env))⁻¹)
-              (t * rotation δ ((weightOf ω r.x).val env)) := by
-            have h2 : HasDerivAt (Φ i.1) (evalWithPowers J Q (Function.update env r.x t) i.2)
-                (t * rotation δ ((weightOf ω r.x).val env) * (rotation δ ((weightOf ω r.x).val env))⁻¹) := by
-              rw [mul_inv_cancel_right₀ hr]; exact hΦ i hi
-            exact (h2.comp (t * rotation δ ((weightOf ω r.x).val env))
-              ((hasDerivAt_id _).mul_const (rotation δ ((weightOf ω r.x).val env))⁻¹)).congr_deriv (by rw [one_mul])
-          refine (h1.mul_const (rotation δ ((weightOf ω i.1).val env))).congr_deriv ?_
-          rw [(hI' i hi).self_of_nhds.1, ← hwi i hi, rotation_add]
-          field_simp
+          rw [(hI' i hi).self_of_nhds.1]
+          exact hasDerivAt_rotated (hΦ i hi) (hwi i hi)
       rw [eventually_nhds_mul_iff (rotation_ne_zero _ _)] at hd
       refine ⟨by filter_upwards [hd, hG'] with v h h' using h'.2.2 h, ?_⟩
       rw [hF'.self_of_nhds.1] at hD
-      exact deriv (hG'.mono fun _ h => h.1) hD
+      exact hasDerivAt_of_rotated (hG'.mono fun _ h => h.1) hD
+  · rename_i hsh
+    simp only [hsh] at h ⊢
+    exact substitution_of_rotated hsh hex hc hbF hbG hbI h
   · cases hs
 
 end
