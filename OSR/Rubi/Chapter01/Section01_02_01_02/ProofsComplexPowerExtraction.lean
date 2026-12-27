@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules001To088AndUnreleasedRules129To137AndVersion4_16Rules001To128
+public import OSR.FractionalPower.Semantics
+public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules023To040WithPowersOfQuadratic
 import OSR.Toolkit.General
 import OSR.Toolkit.OppositeArguments
 import OSR.Toolkit.SubstitutionDomain
