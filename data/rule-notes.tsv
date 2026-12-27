@@ -22264,3 +22264,4 @@ integration.rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReductionWithWr
 integration.rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors	=6543
 integration.rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisors	=6544
 integration.rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors	=6544
+integration.rubi01_02_01_02Version4_16Rule048TransferPowerOnSharedRootMagnitude	The affine and quadratic bases are both positive at x = 2, a = −1, c = d = e = 1, m = 1/3, and p = 1/2. The old a > 0 alternative rejects this point. Transfer only the magnitudes, retaining the phase of each original power. The cofactor formula needs the common-root equation c d² + a e² = 0 and the nonzero slope e.
