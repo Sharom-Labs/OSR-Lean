@@ -42,7 +42,7 @@ def rubi03_04Rule011XPowerTimesPowerOfLinearInLogOfBinomialPowerRewritingWithMon
   { rubi03_04Rule011XPowerTimesPowerOfLinearInLogOfBinomialPowerRewriting with
     id := "integration.rubi03_04Rule011XPowerTimesPowerOfLinearInLogOfBinomialPowerRewritingWithMonomialDomain"
     legacyId := some "rubi:3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p:8"
-    conditions := [binomialLogMonomialDomain] }
+    conditions := [.or (.int (.var "m")) (.or (.nint (.var "n")) (.gt (.var "f") (.int 0)))] }
 
 private theorem rubi03_04Rule011XPowerTimesPowerOfLinearInLogOfBinomialPowerRewritingWithMonomialDomain_holds_of_laws {K : Type} [RCLike K]
     {I : FieldInterpretation K} {P : PowerExtension I} (L : InterpretationLaws I P)
@@ -71,7 +71,7 @@ def rubi03_04Rule014XPowerTimesPowerOfLinearInLogOfBinomialPowerRewritingWithMon
   { rubi03_04Rule014XPowerTimesPowerOfLinearInLogOfBinomialPowerRewriting with
     id := "integration.rubi03_04Rule014XPowerTimesPowerOfLinearInLogOfBinomialPowerRewritingWithMonomialDomain"
     legacyId := some "rubi:3 Logarithms/3.4 u (a+b log(c (d+e x^m)^n))^p:10"
-    conditions := [binomialLogMonomialDomain] }
+    conditions := [.or (.int (.var "m")) (.or (.nint (.var "n")) (.gt (.var "f") (.int 0)))] }
 
 private theorem rubi03_04Rule014XPowerTimesPowerOfLinearInLogOfBinomialPowerRewritingWithMonomialDomain_holds_of_laws {K : Type} [RCLike K]
     {I : FieldInterpretation K} {P : PowerExtension I} (L : InterpretationLaws I P)
