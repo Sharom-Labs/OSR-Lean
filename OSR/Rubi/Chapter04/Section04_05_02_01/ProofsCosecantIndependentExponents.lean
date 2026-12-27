@@ -167,7 +167,7 @@ private theorem cosecant_independent_exponents_applies_complex :
     ComplexFunctions.csc, ← Complex.ofReal_sin, Real.sin_pi_div_two]
 
 /-- Multiplying each cosecant base by sine does not constrain the sum of the two exponents. -/
-def rubi04_05_02_01Rule042TwoPowersOfLinearInCscRewritingIndependentExponents : OSR.Calculus.CalculusRule :=
+def rubi04_05_02_01Rule042TwoPowersOfLinearInCscRewritingIndependentExponents : CalculusRule :=
   { rubi04_05_02_01Rule042TwoPowersOfLinearInCscRewritingIndependentExponents.withDefinedPowers with
     id := "integration.rubi04_05_02_01Rule042TwoPowersOfLinearInCscRewritingIndependentExponents"
     conditions := [.or (.ne (.var "f") (.int 0)) (.offCutComplex (.app1 .sin (.var "e"))),

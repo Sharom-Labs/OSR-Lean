@@ -284,8 +284,10 @@ theorem rubi05_01_04UnreleasedRule058XPowerTimesQuadraticBinomialPowerTimesLinea
     ⟨inverseAngleQuadraticRadicand_thin E _ _, rubi05_01_04UnreleasedRule058XPowerTimesQuadraticBinomialPowerTimesLinearInArccosByPartsAwayFromRadicandCut.withDefinedPowers_holds_of_laws E⟩⟩
 
 end
+
+open OSR.Calculus in
 /-- The printed square root need only be defined on the part of the plane in use. -/
-def rubi05_01_04UnreleasedRule057XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinByPartsAwayFromRadicandCut : OSR.Calculus.CalculusRule :=
+def rubi05_01_04UnreleasedRule057XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinByPartsAwayFromRadicandCut : CalculusRule :=
   { rubi05_01_04UnreleasedRule057XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinByPartsAwayFromRadicandCut.withDefinedPowers with
     id := "integration.rubi05_01_04UnreleasedRule057XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinByPartsAwayFromRadicandCut"
     conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0),
@@ -298,8 +300,9 @@ theorem rubi05_01_04UnreleasedRule057XPowerTimesQuadraticBinomialPowerTimesLinea
   OSR.FractionalPower.holdsForAllExponentsWithHeads_of_constants_off_cut (cs := rubi05_01_04UnreleasedRule057XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinByPartsAwayFromRadicandCut.withDefinedPowers.conditions) (by decide) (by simp [rubi05_01_04UnreleasedRule057XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinByPartsAwayFromRadicandCut.withDefinedPowers.heads])
     rubi05_01_04UnreleasedRule057XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinByPartsAwayFromRadicandCut.withDefinedPowers_holds_complex
 
+open OSR.Calculus in
 /-- The printed square root need only be defined on the part of the plane in use. -/
-def rubi05_01_04UnreleasedRule058XPowerTimesQuadraticBinomialPowerTimesLinearInArccosByPartsAwayFromRadicandCut : OSR.Calculus.CalculusRule :=
+def rubi05_01_04UnreleasedRule058XPowerTimesQuadraticBinomialPowerTimesLinearInArccosByPartsAwayFromRadicandCut : CalculusRule :=
   { rubi05_01_04UnreleasedRule058XPowerTimesQuadraticBinomialPowerTimesLinearInArccosByPartsAwayFromRadicandCut.withDefinedPowers with
     id := "integration.rubi05_01_04UnreleasedRule058XPowerTimesQuadraticBinomialPowerTimesLinearInArccosByPartsAwayFromRadicandCut"
     conditions := [.eq (.app2 .add (.app2 .mul (.pow (.var "c") (.int 2)) (.var "d")) (.var "e")) (.int 0),

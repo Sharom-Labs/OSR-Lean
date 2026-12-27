@@ -221,7 +221,7 @@ theorem rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBino
   linarith [hF.1, hR.1]
 
 /-- The sign-flipped base may vary or be a constant off its cut. The equation linking coefficients is not used in the root ratio. -/
-def rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients : OSR.Calculus.CalculusRule :=
+def rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients : CalculusRule :=
   { rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers with
     id := "integration.rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients"
     conditions := [.or (.ne (.var "b") (.int 0))

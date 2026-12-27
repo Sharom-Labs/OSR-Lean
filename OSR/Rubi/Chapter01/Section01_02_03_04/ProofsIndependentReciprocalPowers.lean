@@ -133,7 +133,7 @@ private theorem independent_exponents_105_applies_complex :
     Complex.cpow_zero, Complex.cpow_neg_one]
 
 /-- Normalize the selected power without constraining the exponents of the untouched factor. -/
-def rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents : OSR.Calculus.CalculusRule :=
+def rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents : CalculusRule :=
   { rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.withDefinedPowers with
     id := "integration.rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents"
     conditions := [.ne (.var "e") (.int 0),

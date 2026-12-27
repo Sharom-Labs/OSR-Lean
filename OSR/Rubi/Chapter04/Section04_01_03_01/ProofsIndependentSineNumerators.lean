@@ -290,7 +290,7 @@ private theorem sine_numerator_032_applies_complex :
 
 
 /-- The sign flip leaves the numerator unchanged; the new base may be constant off its cut. -/
-def rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewritingIndependentNumerator : OSR.Calculus.CalculusRule :=
+def rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewritingIndependentNumerator : CalculusRule :=
   { rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewritingIndependentNumerator.withDefinedPowers with
     id := "integration.rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewritingIndependentNumerator"
     conditions := [.or (.ne (.app2 .mul (.var "b") (.var "f")) (.int 0)) (.offCutComplex (.app2 .add (.int 0) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.app1 .sin (.var "e")))))] }
@@ -303,7 +303,7 @@ theorem rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfL
     rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewritingIndependentNumerator.withDefinedPowers_holds_complex
 
 /-- The sign flip leaves the numerator unchanged; the new base may be constant off its cut. -/
-def rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewritingIndependentNumerator : OSR.Calculus.CalculusRule :=
+def rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewritingIndependentNumerator : CalculusRule :=
   { rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewritingIndependentNumerator.withDefinedPowers with
     id := "integration.rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewritingIndependentNumerator"
     conditions := [.or (.ne (.app2 .mul (.var "d") (.var "f")) (.int 0)) (.offCutComplex (.app2 .add (.app2 .mul (.int (-1)) (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.app1 .sin (.var "e")))))] }

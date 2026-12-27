@@ -200,7 +200,7 @@ theorem opposite_product_accepts_constant_factors (b d : Bool) :
       ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, PowerExtension.complexWithHeads,
       FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex, Complex.mem_slitPlane_iff]
 
-def rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewritingOppositeProduct : OSR.Calculus.CalculusRule :=
+def rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewritingOppositeProduct : CalculusRule :=
   { rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewritingOppositeProduct.withDefinedPowers with
     id := "integration.rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewritingOppositeProduct"
     conditions := [.or oppositeProductVaries (.offCutComplex (.app2 .mul (.int (-1)) (.app2 .mul (.var "a") (.var "c"))))] }
@@ -213,7 +213,7 @@ theorem rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewritingOppositeProduct
     rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewritingOppositeProduct.withDefinedPowers_holds_complex
 
 /-- Rule025 uses the same opposite-product chart as Rule024. -/
-def rubi01_01_01_02Version4_16Rule025TwoLinearPowersRewritingOppositeProduct : OSR.Calculus.CalculusRule :=
+def rubi01_01_01_02Version4_16Rule025TwoLinearPowersRewritingOppositeProduct : CalculusRule :=
   { rubi01_01_01_02Version4_16Rule025TwoLinearPowersRewritingOppositeProduct.withDefinedPowers with
     id := "integration.rubi01_01_01_02Version4_16Rule025TwoLinearPowersRewritingOppositeProduct"
     conditions := rubi01_01_01_02Version4_16Rule024TwoLinearPowersRewritingOppositeProduct.conditions }

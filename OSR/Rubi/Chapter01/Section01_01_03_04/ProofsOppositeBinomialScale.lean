@@ -59,7 +59,7 @@ theorem rubi01_01_03_04Rule075XPowerTimesTwoBinomialPowersRewritingOppositeBinom
     oppositeBinomialEnv, Function.update]
 
 /-- Normalize the first base by `-a` instead of `a` on the old cut. -/
-def rubi01_01_03_04Rule075XPowerTimesTwoBinomialPowersRewritingOppositeBinomial : OSR.Calculus.CalculusRule :=
+def rubi01_01_03_04Rule075XPowerTimesTwoBinomialPowersRewritingOppositeBinomial : CalculusRule :=
   { rubi01_01_03_04Rule075XPowerTimesTwoBinomialPowersRewritingOppositeBinomial.withDefinedPowers with
     id := "integration.rubi01_01_03_04Rule075XPowerTimesTwoBinomialPowersRewritingOppositeBinomial"
     conditions := [.ne (.var "a") (.int 0), .ne (.var "b") (.int 0), .or (.ne (.var "n") (.int 0))

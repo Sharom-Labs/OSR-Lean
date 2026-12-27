@@ -175,7 +175,7 @@ private theorem root_rewriting_088_applies_complex :
     intValue?_eq_some_iff]
 
 /-- The root ratio does not require the equation on the original rule. -/
-def rubi01_02_01_02Rule077LinearPowerOverSqrtQuadraticRewritingIndependentCoefficients : OSR.Calculus.CalculusRule :=
+def rubi01_02_01_02Rule077LinearPowerOverSqrtQuadraticRewritingIndependentCoefficients : CalculusRule :=
   { rubi01_02_01_02Rule077LinearPowerOverSqrtQuadraticRewritingIndependentCoefficients.withDefinedPowers with
     id := "integration.rubi01_02_01_02Rule077LinearPowerOverSqrtQuadraticRewritingIndependentCoefficients"
     conditions := [.or (.ne (.var "c") (.int 0)) (.offCutComplex (.var "b"))] }
@@ -188,7 +188,7 @@ theorem rubi01_02_01_02Rule077LinearPowerOverSqrtQuadraticRewritingIndependentCo
     rubi01_02_01_02Rule077LinearPowerOverSqrtQuadraticRewritingIndependentCoefficients.withDefinedPowers_holds_complex
 
 /-- The root ratio does not require the equation on the original rule. -/
-def rubi01_02_01_02Version4_16Rule088LinearPowerOverSqrtQuadraticRewritingIndependentCoefficients : OSR.Calculus.CalculusRule :=
+def rubi01_02_01_02Version4_16Rule088LinearPowerOverSqrtQuadraticRewritingIndependentCoefficients : CalculusRule :=
   { rubi01_02_01_02Version4_16Rule088LinearPowerOverSqrtQuadraticRewritingIndependentCoefficients.withDefinedPowers with
     id := "integration.rubi01_02_01_02Version4_16Rule088LinearPowerOverSqrtQuadraticRewritingIndependentCoefficients"
     conditions := [.or (.ne (.var "c") (.int 0)) (.offCutComplex (.var "b"))] }
