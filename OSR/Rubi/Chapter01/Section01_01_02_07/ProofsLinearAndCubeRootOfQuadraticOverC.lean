@@ -2,12 +2,15 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_07.StatedRules038To067WithPowersOfLinear
+import OSR.FractionalPower.PrincipalValues.Refutations
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_01_02_07.ProofsRules053To067ByRewriting -- shake: keep (proof discovery)
 import OSR.Toolkit.BranchCutListedExpressions
 import OSR.Toolkit.ComplexCubeRootPowers
 import OSR.Toolkit.ComplexLinearCubeRootQuadratic
+import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.CubeRootConstants
+import OSR.Toolkit.LogarithmCutValues
 import OSR.Toolkit.RootQuadraticReadings
 import OSR.Toolkit.SubstitutionDomain
 
@@ -154,5 +157,102 @@ theorem rubi01_01_02_07Rule052OneOverProductOfLinearAndCubeRootOfQuadraticBinomi
     exists_int_eq_neg_one_and_true_iff, inv_three_int_or_iff, complexWithHeads_powDefined_third_iff, two_mem_slitPlane, three_mem_slitPlane, sq, sr, ac, ad, ln, ld, lt, one_mul, true_or, true_and, and_true, or_self] at h
     replace h := h.1.1.2.1.2
     norm_num [Complex.slitPlane] at h
+
+/-- Take `a = d = 1`, `b = 3`, `c = -1` and `x = 0`. The integrand has a value but
+`log(c + d*x)` jumps, and the other two terms of the printed result are continuous. -/
+theorem rubi01_01_02_07Rule052OneOverProductOfLinearAndCubeRootOfQuadraticBinomialClosedForm_not_holds_complex : ¬rubi01_01_02_07Rule052OneOverProductOfLinearAndCubeRootOfQuadraticBinomialClosedForm.HoldsForAllExponents .complex := by
+  intro h
+  let env : String → ℂ := fun s => if s = "b" then 3 else if s = "c" then -1 else 1
+  have hK : rubi01_01_02_07Rule052OneOverProductOfLinearAndCubeRootOfQuadraticBinomialClosedForm.ConstantsAreOffCuts .none env := by
+    constants_off_cuts [rubi01_01_02_07Rule052OneOverProductOfLinearAndCubeRootOfQuadraticBinomialClosedForm, env, Complex.cpow_neg_one, Complex.cpow_ofNat, Complex.mem_slitPlane_iff]
+  obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
+  have hc : ∀ c ∈ rubi01_01_02_07Rule052OneOverProductOfLinearAndCubeRootOfQuadraticBinomialClosedForm.conditions, ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation .none)
+      (PowerExtension.complexWithHeads .none) env c := by
+    simp only [rubi01_01_02_07Rule052OneOverProductOfLinearAndCubeRootOfQuadraticBinomialClosedForm, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
+    read_rule
+    norm_num [env, pr, Complex.cpow_ofNat]
+  have c1 : ContinuousAt (fun v : ℂ => 1 + 3 * v ^ 2) 0 := by fun_prop
+  have c2 : ContinuousAt (fun v : ℂ => -1 + v) 0 := by fun_prop
+  have hF : ∀ᶠ v in 𝓝 (0 : ℂ), DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation .none)
+      (PowerExtension.complexWithHeads .none) (Function.update env "x" v) rubi01_01_02_07Rule052OneOverProductOfLinearAndCubeRootOfQuadraticBinomialClosedForm.body := by
+    filter_upwards [c1.eventually (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.mem_slitPlane_iff])),
+      c2.eventually_ne (show (-1 + 0 : ℂ) ≠ 0 by norm_num)] with v hv hL
+    simp only [rubi01_01_02_07Rule052OneOverProductOfLinearAndCubeRootOfQuadraticBinomialClosedForm]
+    read_rule
+    simp only [pr, pn, Complex.cpow_neg_one, Complex.cpow_ofNat, toInt, intValue?_eq_some_iff, exists_int_eq_neg_one_iff,
+      exists_int_eq_neg_one_and_true_iff, exists_int_eq_two_iff, inv_three_int_or_iff, complexWithHeads_powDefined_third_iff,
+      one_mul, mul_one, true_and, and_true, true_or, env, String.reduceEq, ite_true, ite_false]
+    exact ⟨hv, Or.inr (mul_ne_zero hL (Complex.cpow_ne_zero_iff.mpr (.inl (Complex.slitPlane_ne_zero hv))))⟩
+  have hcont := (antiderivative_of_constants_off_cuts (r := rubi01_01_02_07Rule052OneOverProductOfLinearAndCubeRootOfQuadraticBinomialClosedForm) (E := .none) rfl h hK hc 0 hF).2.continuousAt
+  have ln : ∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation .none).ln u = Complex.log u := fun _ => rfl
+  simp only [rubi01_01_02_07Rule052OneOverProductOfLinearAndCubeRootOfQuadraticBinomialClosedForm] at hcont
+  read_rule at hcont
+  norm_num [env, pr, sq, ac, ln, Complex.cpow_ofNat, Complex.cpow_neg_one] at hcont
+  let K := (54 : ℂ) ^ (1 / 3 : ℂ)
+  let S := ComplexFunctions.sqrt (3 : ℂ)
+  let U := fun v : ℂ => (1 + 3 * v ^ 2) ^ (1 / 3 : ℂ)
+  let T := fun v : ℂ => S⁻¹ + -(6 * (-1 + -v) * ((U v)⁻¹ * (K⁻¹ * S⁻¹)))
+  let V := fun v : ℂ => -3 + -(3 * v) + K * U v
+  let C : ℂ := 9 * ((K ^ 2)⁻¹ * (1 / 2))
+  have hK0 : K ≠ 0 := Complex.cpow_ne_zero_iff.mpr (.inl (by norm_num))
+  have hC : C ≠ 0 := by dsimp only [C]; exact mul_ne_zero (by norm_num) (mul_ne_zero (inv_ne_zero (pow_ne_zero _ hK0)) (by norm_num))
+  have hK3 : K ^ 3 = 54 := by simpa only [K, one_div] using Complex.cpow_ofNat_inv_pow (54 : ℂ) 3
+  let k := (54 : ℝ) ^ (1 / 3 : ℝ)
+  have hKr : K = (k : ℂ) := by
+    dsimp only [K, k]
+    simpa only [Complex.ofReal_div, Complex.ofReal_one, Complex.ofReal_ofNat] using
+      (Complex.ofReal_cpow (by norm_num : (0 : ℝ) ≤ 54) (1 / 3 : ℝ)).symm
+  have hk3 : k ^ 3 = 54 := by exact_mod_cast hKr ▸ hK3
+  have hk : 3 < k := by
+    by_contra! hn
+    have hk' : k ^ 3 ≤ (3 : ℝ) ^ 3 := (Odd.strictMono_pow (by decide : Odd 3)).monotone hn
+    linarith
+  have hU0 : U 0 = 1 := by norm_num [U]
+  have hcut : (fun v : ℂ => 1 + 3 * v ^ 2) 0 ∈ Complex.slitPlane := by norm_num [Complex.mem_slitPlane_iff]
+  have hU : ContinuousAt U 0 := by
+    have hbase : ContinuousAt (fun u : ℂ => u ^ (1 / 3 : ℂ)) ((fun v : ℂ => 1 + 3 * v ^ 2) 0) :=
+      continuousAt_cpow_const hcut
+    exact hbase.comp (f := fun v : ℂ => 1 + 3 * v ^ 2) c1
+  have hT : ContinuousAt T 0 := by
+    have hU0' : U 0 ≠ 0 := by rw [hU0]; norm_num
+    unfold T
+    fun_prop
+  have ht : 1 + T 0 ^ 2 ∈ Complex.slitPlane := by
+    let t := (Real.sqrt 3)⁻¹ + -(6 * (-1 : ℝ) * (1 * (k⁻¹ * (Real.sqrt 3)⁻¹)))
+    have e : T 0 = (t : ℂ) := by
+      simp [T, hU0, S, complex_sqrt_three, hKr, t]
+    rw [e, ← Complex.ofReal_pow, ← Complex.ofReal_one, ← Complex.ofReal_add, Complex.ofReal_mem_slitPlane]
+    positivity
+  have hV : ContinuousAt V 0 := by unfold V; fun_prop
+  have hv : V 0 ∈ Complex.slitPlane := by
+    have he : V 0 = ((k - 3 : ℝ) : ℂ) := by push_cast; simp [V, hU0, hKr]; ring
+    rw [he, Complex.ofReal_mem_slitPlane]
+    linarith
+  have hA := (hasDerivAt_arctan_complex ht).continuousAt.comp hT
+  have hG := (continuousAt_clog hv).comp hV
+  have hrest : ContinuousAt (fun v => -(S * 3 * (T v).arctan * ((K ^ 2)⁻¹)) + C * Complex.log (V v)) 0 := by
+    fun_prop
+  have hscaled : ContinuousAt (fun v : ℂ => -C * Complex.log (-1 + v)) 0 := by
+    convert hcont.sub hrest using 1
+    funext v
+    dsimp [K, S, T, U, C, V]
+    ring
+  have hlog : ContinuousAt (fun v : ℂ => Complex.log (-1 + v)) 0 := by
+    convert hscaled.const_mul (-C)⁻¹ using 1
+    funext v
+    rw [← mul_assoc, inv_mul_cancel₀ (neg_ne_zero.mpr hC), one_mul]
+  have hw : ContinuousAt (fun w : ℂ => w + 1) (-1) := by fun_prop
+  have hne : (Real.pi : ℂ) * Complex.I ≠ -((Real.pi : ℂ) * Complex.I) := by
+    intro e
+    have e' := congrArg Complex.im e
+    norm_num [Complex.mul_im] at e'
+    linarith [Real.pi_pos]
+  refine not_continuousAt_comp_log_of_jump (fun _ l => l) (by fun_prop) hne ?_
+  have hh : ContinuousAt (fun v : ℂ => Complex.log (-1 + v)) ((-1 : ℂ) + 1) := by simpa using hlog
+  have hh' := hh.comp (f := fun w : ℂ => w + 1) hw
+  convert hh' using 1
+  funext w
+  congr 1
+  ring
 
 end OSR.Rubi
