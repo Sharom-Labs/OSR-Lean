@@ -32,17 +32,16 @@ def rubi01_04_01Rule001TransferQuadraticPowerMagnitude : CalculusRule :=
   { rubi01_04_01Rule001FunctionTimesLinearPowerTimesQuadraticBinomialPowerRewriting with
     id := "integration.rubi01_04_01Rule001TransferQuadraticPowerMagnitude"
     integrals := [("I1", mul (v "u") (merged firstLinear firstQuadratic firstCofactor (v "n") (v "p")))]
-    conditions := [.eq (add (mul (v "b") (sqExpr (v "c"))) (mul (v "a") (sqExpr (v "d")))) (.int 0),
-      .ne (v "d") (.int 0)] }
+    conditions := [.eq (.app2 .add (.app2 .mul (.var "b") (.pow (.var "c") (.int 2))) (.app2 .mul (.var "a") (.pow (.var "d") (.int 2)))) (.int 0),
+      .ne (.var "d") (.int 0)] }
 
 /-- The cofactor is obtained from the slope and the two leading coefficients, even when `d = 0`. -/
 def rubi01_04_01Rule002TransferQuadraticPowerMagnitude : CalculusRule :=
   { rubi01_04_01Rule002FunctionTimesLinearPowerTimesQuadraticPowerRewriting with
     id := "integration.rubi01_04_01Rule002TransferQuadraticPowerMagnitude"
     integrals := [("I1", mul (v "u") (merged secondLinear secondQuadratic secondCofactor (v "q") (v "p")))]
-    conditions := [.eq (add (add (mul (v "c") (sqExpr (v "d")))
-      (mul (mul (mul (.int (-1)) (v "b")) (v "d")) (v "e"))) (mul (v "a") (sqExpr (v "e")))) (.int 0),
-      .ne (v "e") (.int 0)] }
+    conditions := [.eq (.app2 .add (.app2 .add (.app2 .mul (.var "c") (.pow (.var "d") (.int (2)))) (.app2 .mul (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.var "d")) (.var "e"))) (.app2 .mul (.var "a") (.pow (.var "e") (.int (2))))) (.int (0)),
+      .ne (.var "e") (.int 0)] }
 
 private theorem first_holds {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
     (L : InterpretationLaws I P) (S : Laws I P) :
