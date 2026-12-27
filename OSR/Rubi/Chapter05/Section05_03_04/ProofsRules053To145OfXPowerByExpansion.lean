@@ -1,6 +1,8 @@
 module
 
-public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules001To161
+public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules053To068WithPowersOfXAndQuadraticBinomial
+public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules105To120WithPowersOfXAndQuadraticBinomial
+public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules121To161WithLogarithmsAndGeneralForms
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.Rubi.Chapter05.Section05_03_04.ProofsRule053XPowerTimesPowerOfLinearInArctanOverQuadraticBinomialExpansion -- shake: keep (proof discovery)

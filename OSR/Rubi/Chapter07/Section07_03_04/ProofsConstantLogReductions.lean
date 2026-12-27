@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules001To161
+public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules128To149WithLogarithmsAndGeneralForms
+public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules150To161WithLogarithmsOfQuadraticBinomialAndX
 import OSR.Toolkit.ArctanhParts
 import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.ReductionTwoIntegrals

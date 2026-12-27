@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules001To161
+public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules083To096WithPowersOfLinearInArccothOrArctanh
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers

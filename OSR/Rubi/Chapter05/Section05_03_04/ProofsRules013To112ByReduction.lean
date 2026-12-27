@@ -1,6 +1,11 @@
 module
 
-public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules001To161
+public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules013To033WithPowersOfQuadraticBinomial
+public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules034To052WithPowersOfQuadraticBinomial
+public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules053To068WithPowersOfXAndQuadraticBinomial
+public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules069To079WithPowersOfXAndQuadraticBinomialByReduction
+public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules080To090OfXPower
+public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules105To120WithPowersOfXAndQuadraticBinomial
 public import OSR.Toolkit.NonzeroFactors
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter05.Section05_03_04.ProofsRule029PowerOfLinearInArctanOverQuadraticBinomialSquaredReduction
