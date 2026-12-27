@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the rule by numbers near 1. 348 more rules use it, 71 of them for every base of
   their exponentials, and 15 whose cuts depend on roots of constants. `holdsWithPrincipalValuesWithHeads_of_rotated_functions`
   gives weights to function variables such as `u(x)` too.
+  `holdsWithPrincipalValuesWithHeads_of_constants_off_cut` covers 29 rules whose conditions keep the constants under their roots positive.
 
 ### Fixed
 
