@@ -23,11 +23,14 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
-/-- integration.rubi03_02_03Rule002PowerOfLogOfPowerOfTwoLinearPowersReductionListCopy. -/
-theorem rubi03_02_03Rule002PowerOfLogOfPowerOfTwoLinearPowersReductionListCopy_holds_of_laws (L : InterpretationLaws I P) (lc : LogDerivativeLaws I) :
-    ReductionHoldsForAllExponents I P "x" rubi03_02_03Rule002PowerOfLogOfPowerOfTwoLinearPowersReductionListCopy.conditions rubi03_02_03Rule002PowerOfLogOfPowerOfTwoLinearPowersReductionListCopy.body
+/-- The logarithm powers differ by one, so the order need not be integral. -/
+theorem rubi03_02_03Rule002PowerOfLogOfPowerOfTwoLinearPowersReductionListCopy_holds_of_divisor (L : InterpretationLaws I P) (lc : LogDerivativeLaws I)
+    (cs : List Condition) (hb : ∀ env, AllConditionsHold I P env cs → env "b" ≠ 0) :
+    ReductionHoldsForAllExponents I P "x" cs rubi03_02_03Rule002PowerOfLogOfPowerOfTwoLinearPowersReductionListCopy.body
         rubi03_02_03Rule002PowerOfLogOfPowerOfTwoLinearPowersReductionListCopy.result rubi03_02_03Rule002PowerOfLogOfPowerOfTwoLinearPowersReductionListCopy.integrals := by
   refine L.reduction_holds (derivative% rubi03_02_03Rule002PowerOfLogOfPowerOfTwoLinearPowersReductionListCopy) rfl (by decide) fun env hc x hF => ?_
+  have H5 := hb env hc
+  clear hc
   simp only [rubi03_02_03Rule002PowerOfLogOfPowerOfTwoLinearPowersReductionListCopy, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers, DefinedWithPowers,
       evalArgumentsWithPowers,
     DefinedArgumentsWithPowers, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
@@ -37,10 +40,9 @@ theorem rubi03_02_03Rule002PowerOfLogOfPowerOfTwoLinearPowersReductionListCopy_h
     forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
         Int.cast_neg, Int.cast_one,
     Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
-    neg_eq_zero, IsDifferentiableTerm, List.map_cons, List.map_nil] at hc hF ⊢
+    neg_eq_zero, IsDifferentiableTerm, List.map_cons, List.map_nil] at hF ⊢
   generalize env "e" = e, env "f" = f, env "a" = a, env "b" = b, env "p" = p, env "c" = c,
       env "d" = d, env "q" = q, env "r" = r, env "s" = s at *
-  obtain ⟨H1, H2, ⟨k1, rfl⟩, Hg1, Ho1, H3, H4, H5, H6, H7, H8, H9⟩ := hc
   obtain ⟨⟨⟨⟨H10, H11⟩, H12⟩, H13⟩, H14⟩ := hF
   have hp1 := L.shift (v := a + b * x) (e := p + -1) (r := P.pow (a + b * x) p * (a + b * x)⁻¹) 1
       (-1) H10 rfl
@@ -57,29 +59,16 @@ theorem rubi03_02_03Rule002PowerOfLogOfPowerOfTwoLinearPowersReductionListCopy_h
       (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat,
           pow_zero, pow_one, mul_one, one_mul])
   simp only [hp3.2, and_true]
-  have hp4 := L.pow_eq_of_zpow_eq (v := I.ln (e * P.pow (f * P.pow (a + b * x) p * P.pow (c + d * x) q) r))
-      (e := (k1 : 𝕜)) (r := I.ln (e * P.pow (f * P.pow (a + b * x) p * P.pow
-      (c + d * x) q) r) ^ k1) k1 (L.pow.ne_zero _ _ H14)
-      (by push_cast; ring) (rfl)
-  have hz1 : I.ln (e * P.pow (f * P.pow (a + b * x) p * P.pow (c + d * x) q) r) ^ (k1 - 1) = I.ln
-      (e * P.pow (f * P.pow (a + b * x) p * P.pow (c + d * x) q) r) ^ k1 * (I.ln (e * P.pow
-      (f * P.pow (a + b * x) p * P.pow (c + d * x) q) r))⁻¹ := zpow_eq_of_exponent_shift (n := k1)
-      (L.pow.ne_zero _ _ H14) 1 (-1) (by ring) (by simp only [zpow_neg_one, zpow_one, zpow_zero,
-      zpow_neg, zpow_ofNat, pow_zero, pow_one, mul_one])
-  have hp5 := L.pow_eq_of_zpow_eq (v := I.ln (e * P.pow (f * P.pow (a + b * x) p * P.pow (c + d * x) q) r))
-      (e := (k1 : 𝕜) + -1) (r := I.ln (e * P.pow (f * P.pow (a + b * x) p * P.pow
-      (c + d * x) q) r) ^ k1 * (I.ln (e * P.pow (f * P.pow (a + b * x) p * P.pow
-      (c + d * x) q) r))⁻¹) (k1 - 1) ((L.pow.ne_zero _ _ H14))
-      (by push_cast; ring) (hz1)
-  have hp6 := L.pow_eq_of_zpow_eq (v := I.ln (e * P.pow (f * P.pow (a + b * x) p * P.pow (c + d * x) q) r))
-      (e := (k1 : 𝕜) + -1 * 1) (r := I.ln (e * P.pow (f * P.pow (a + b * x) p * P.pow
-      (c + d * x) q) r) ^ k1 * (I.ln (e * P.pow (f * P.pow (a + b * x) p * P.pow
-      (c + d * x) q) r))⁻¹) (k1 - 1) ((L.pow.ne_zero _ _ H14))
-      (by push_cast; ring) (hz1)
-  simp only [hp4.2, hp5.2, hp6.2, and_true]
-  refine ⟨⟨⟨⟨⟨⟨H10, H11⟩, H12⟩, H13⟩, hp6.1⟩, ⟨⟨⟨⟨H10, H11⟩, H12⟩, H13⟩, hp6.1⟩,
-      (L.pow.ne_zero _ _ H11)⟩, ⟨⟨⟨⟨⟨⟨⟨H10, H11⟩, H12⟩, H13⟩, hp4.1⟩, H5⟩, H5⟩,
+  let Lx := I.ln (e * P.pow (f * P.pow (a + b * x) p * P.pow (c + d * x) q) r)
+  have hs := L.shift (v := Lx) (e := s + -1) (r := P.pow Lx s * Lx⁻¹) 1 (-1) H14 rfl
+    (by push_cast; ring) (by simp [Lx])
+  dsimp only [Lx] at hs
+  simp only [mul_one, hs.2, and_true]
+  refine ⟨⟨⟨⟨⟨⟨H10, H11⟩, H12⟩, H13⟩, hs.1⟩, ⟨⟨⟨⟨H10, H11⟩, H12⟩, H13⟩, hs.1⟩,
+      (L.pow.ne_zero _ _ H11)⟩, ⟨⟨⟨⟨⟨⟨⟨H10, H11⟩, H12⟩, H13⟩, H14⟩, H5⟩, H5⟩,
       fun _ => FunctionHasDerivativeAt.ln lc H13 rfl⟩, ?_⟩
+  have he0 := left_ne_zero_of_mul (lc.ln_ne _ H13)
+  have hf0 := left_ne_zero_of_mul (left_ne_zero_of_mul (L.pow.ne_zero _ _ H12))
   have hx1 : P.pow (f * P.pow (a + b * x) p * P.pow (c + d * x) q) r ≠ 0 := (L.pow_ne H12)
   have hx2 : P.pow (a + b * x) p ≠ 0 := (L.pow_ne H10)
   have hx3 : P.pow (c + d * x) q ≠ 0 := (L.pow_ne H11)
@@ -91,12 +80,19 @@ theorem rubi03_02_03Rule002PowerOfLogOfPowerOfTwoLinearPowersReductionListCopy_h
   generalize P.pow (c + d * x) q = X2 at *
   generalize P.pow (f * X1 * X2) r = X3 at *
   generalize I.ln (e * X3) = X4 at *
-  generalize X4 ^ k1 = X5 at *
+  generalize P.pow X4 s = X5 at *
   generalize eD1 : a + b * x = D1 at *
   generalize eD2 : c + d * x = D2 at *
   field_simp
   subst eD1 eD2
   ring
+
+/-- integration.rubi03_02_03Rule002PowerOfLogOfPowerOfTwoLinearPowersReductionListCopy. -/
+theorem rubi03_02_03Rule002PowerOfLogOfPowerOfTwoLinearPowersReductionListCopy_holds_of_laws (L : InterpretationLaws I P) (lc : LogDerivativeLaws I) :
+    ReductionHoldsForAllExponents I P "x" rubi03_02_03Rule002PowerOfLogOfPowerOfTwoLinearPowersReductionListCopy.conditions rubi03_02_03Rule002PowerOfLogOfPowerOfTwoLinearPowersReductionListCopy.body
+        rubi03_02_03Rule002PowerOfLogOfPowerOfTwoLinearPowersReductionListCopy.result rubi03_02_03Rule002PowerOfLogOfPowerOfTwoLinearPowersReductionListCopy.integrals :=
+  rubi03_02_03Rule002PowerOfLogOfPowerOfTwoLinearPowersReductionListCopy_holds_of_divisor L lc _ fun env hc => by
+    simpa [rubi03_02_03Rule002PowerOfLogOfPowerOfTwoLinearPowersReductionListCopy, AllConditionsHold, ConditionHolds, TermIsDefined, exprValue] using hc.2.2.2.2.2.2.2.1
 
 theorem rubi03_02_03Rule002PowerOfLogOfPowerOfTwoLinearPowersReductionListCopy_holds_real : CalculusRule.HoldsForAllExponentsWithHeads
     rubi03_02_03Rule002PowerOfLogOfPowerOfTwoLinearPowersReductionListCopy.heads rubi03_02_03Rule002PowerOfLogOfPowerOfTwoLinearPowersReductionListCopy .real :=
@@ -187,11 +183,14 @@ theorem rubi03_02_03Rule004LinearPowerTimesLogOfPowerOfTwoLinearPowersReductionL
     (fun _ _ => branchCutsAreThin_of_moves (by decide))
     fun E _ => rubi03_02_03Rule004LinearPowerTimesLogOfPowerOfTwoLinearPowersReductionListCopy_holds_of_laws (InterpretationLaws.complex_away_from_log_cut E) (LogDerivativeLaws.complex_away_from_log_cut E)
 
-/-- integration.rubi03_02_03Rule008LinearPowerTimesPowerOfLogOfPowerOfTwoLinearPowersReduction. -/
-theorem rubi03_02_03Rule008LinearPowerTimesPowerOfLogOfPowerOfTwoLinearPowersReduction_holds_of_laws (L : InterpretationLaws I P) (lc : LogDerivativeLaws I) :
-    ReductionHoldsForAllExponents I P "x" rubi03_02_03Rule008LinearPowerTimesPowerOfLogOfPowerOfTwoLinearPowersReduction.conditions rubi03_02_03Rule008LinearPowerTimesPowerOfLogOfPowerOfTwoLinearPowersReduction.body
+/-- Weighted descent only divides by the primitive's written divisor. -/
+theorem rubi03_02_03Rule008LinearPowerTimesPowerOfLogOfPowerOfTwoLinearPowersReduction_holds_of_divisor (L : InterpretationLaws I P) (lc : LogDerivativeLaws I)
+    (cs : List Condition) (hdiv : ∀ env, AllConditionsHold I P env cs → env "h" * (env "m" + 1) ≠ 0) :
+    ReductionHoldsForAllExponents I P "x" cs rubi03_02_03Rule008LinearPowerTimesPowerOfLogOfPowerOfTwoLinearPowersReduction.body
         rubi03_02_03Rule008LinearPowerTimesPowerOfLogOfPowerOfTwoLinearPowersReduction.result rubi03_02_03Rule008LinearPowerTimesPowerOfLogOfPowerOfTwoLinearPowersReduction.integrals := by
   refine L.reduction_holds (derivative% rubi03_02_03Rule008LinearPowerTimesPowerOfLogOfPowerOfTwoLinearPowersReduction) rfl (by decide) fun env hc x hF => ?_
+  have hn2 := hdiv env hc
+  clear hc
   simp only [rubi03_02_03Rule008LinearPowerTimesPowerOfLogOfPowerOfTwoLinearPowersReduction, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, evalWithPowers, DefinedWithPowers,
       evalArgumentsWithPowers,
     DefinedArgumentsWithPowers, Expr.closed, String.reduceEq, ne_eq, not_false_eq_true, Function.update_of_ne,
@@ -201,10 +200,9 @@ theorem rubi03_02_03Rule008LinearPowerTimesPowerOfLogOfPowerOfTwoLinearPowersRed
     forall_const, forall_true_left, zpow_neg_one, zpow_neg, zpow_one, zpow_ofNat, pow_one,
         Int.cast_neg, Int.cast_one,
     Int.cast_ofNat, Int.cast_zero, IsEmpty.forall_iff, OfNat.ofNat_ne_zero, one_ne_zero,
-    neg_eq_zero, IsDifferentiableTerm, List.map_cons, List.map_nil] at hc hF ⊢
+    neg_eq_zero, IsDifferentiableTerm, List.map_cons, List.map_nil] at hF ⊢
   generalize env "g" = g, env "h" = h₀, env "m" = m, env "e" = e, env "f" = f, env "a" = a,
       env "b" = b, env "p" = p, env "c" = c, env "d" = d, env "q" = q, env "r" = r, env "s" = s at *
-  obtain ⟨H1, ⟨k1, rfl⟩, Hg1, H2, H3, H4, H5, H6, H7, H8, H9, H10, H11⟩ := hc
   obtain ⟨H12, ⟨⟨⟨H13, H14⟩, H15⟩, H16⟩, H17⟩ := hF
   have hp1 := L.shift (v := g + h₀ * x) (e := m + 1) (r := P.pow (g + h₀ * x) m *
       (g + h₀ * x)) 1 1 H12 rfl
@@ -228,33 +226,17 @@ theorem rubi03_02_03Rule008LinearPowerTimesPowerOfLogOfPowerOfTwoLinearPowersRed
       (by push_cast; ring) (by simp only [zpow_neg_one, zpow_one, zpow_zero, zpow_neg, zpow_ofNat,
           pow_zero, pow_one, mul_one, one_mul])
   simp only [hp5.2, and_true]
-  have hp6 := L.pow_eq_of_zpow_eq (v := I.ln (e * P.pow (f * P.pow (a + b * x) p * P.pow (c + d * x) q) r))
-      (e := (k1 : 𝕜)) (r := I.ln (e * P.pow (f * P.pow (a + b * x) p * P.pow
-      (c + d * x) q) r) ^ k1) k1 (L.pow.ne_zero _ _ H17)
-      (by push_cast; ring) (rfl)
-  have hz1 : I.ln (e * P.pow (f * P.pow (a + b * x) p * P.pow (c + d * x) q) r) ^ (k1 - 1) = I.ln
-      (e * P.pow (f * P.pow (a + b * x) p * P.pow (c + d * x) q) r) ^ k1 * (I.ln (e * P.pow
-      (f * P.pow (a + b * x) p * P.pow (c + d * x) q) r))⁻¹ := zpow_eq_of_exponent_shift (n := k1)
-      (L.pow.ne_zero _ _ H17) 1 (-1) (by ring) (by simp only [zpow_neg_one, zpow_one, zpow_zero,
-      zpow_neg, zpow_ofNat, pow_zero, pow_one, mul_one])
-  have hp7 := L.pow_eq_of_zpow_eq (v := I.ln (e * P.pow (f * P.pow (a + b * x) p * P.pow (c + d * x) q) r))
-      (e := (k1 : 𝕜) + -1) (r := I.ln (e * P.pow (f * P.pow (a + b * x) p * P.pow
-      (c + d * x) q) r) ^ k1 * (I.ln (e * P.pow (f * P.pow (a + b * x) p * P.pow
-      (c + d * x) q) r))⁻¹) (k1 - 1) ((L.pow.ne_zero _ _ H17))
-      (by push_cast; ring) (hz1)
-  have hp8 := L.pow_eq_of_zpow_eq (v := I.ln (e * P.pow (f * P.pow (a + b * x) p * P.pow (c + d * x) q) r))
-      (e := (k1 : 𝕜) + -1 * 1) (r := I.ln (e * P.pow (f * P.pow (a + b * x) p * P.pow
-      (c + d * x) q) r) ^ k1 * (I.ln (e * P.pow (f * P.pow (a + b * x) p * P.pow
-      (c + d * x) q) r))⁻¹) (k1 - 1) ((L.pow.ne_zero _ _ H17))
-      (by push_cast; ring) (hz1)
-  simp only [hp6.2, hp7.2, hp8.2, and_true]
-  have hn1 : m + 1 ≠ 0 := fun h => (sub_ne_zero.2 H2) (by linear_combination h)
-  have hn2 : h₀ * (m + 1) ≠ 0 := by
-    rw [show h₀ * (m + 1) = h₀ * (m + 1) by ring]
-    exact mul_ne_zero (H3) (hn1)
-  refine ⟨⟨⟨⟨hp1.1, ⟨⟨⟨H13, H14⟩, H15⟩, H16⟩, hp8.1⟩, (L.pow.ne_zero _ _ H13)⟩, ⟨hp1.1, ⟨⟨⟨H13,
-      H14⟩, H15⟩, H16⟩, hp8.1⟩, (L.pow.ne_zero _ _ H14)⟩, ⟨⟨⟨⟨⟨hp1.1, ⟨⟨⟨H13, H14⟩, H15⟩, H16⟩,
-      hp6.1⟩, hn2⟩, hn2⟩, hn2⟩, fun _ => FunctionHasDerivativeAt.ln lc H16 rfl⟩, ?_⟩
+  let Lx := I.ln (e * P.pow (f * P.pow (a + b * x) p * P.pow (c + d * x) q) r)
+  have hs := L.shift (v := Lx) (e := s + -1) (r := P.pow Lx s * Lx⁻¹) 1 (-1) H17 rfl
+    (by push_cast; ring) (by simp [Lx])
+  dsimp only [Lx] at hs
+  simp only [mul_one, hs.2, and_true]
+  refine ⟨⟨⟨⟨hp1.1, ⟨⟨⟨H13, H14⟩, H15⟩, H16⟩, hs.1⟩, (L.pow.ne_zero _ _ H13)⟩, ⟨hp1.1, ⟨⟨⟨H13,
+      H14⟩, H15⟩, H16⟩, hs.1⟩, (L.pow.ne_zero _ _ H14)⟩, ⟨⟨⟨⟨⟨hp1.1, ⟨⟨⟨H13, H14⟩, H15⟩, H16⟩,
+      H17⟩, hn2⟩, hn2⟩, hn2⟩, fun _ => FunctionHasDerivativeAt.ln lc H16 rfl⟩, ?_⟩
+  have he0 := left_ne_zero_of_mul (lc.ln_ne _ H16)
+  have hf0 := left_ne_zero_of_mul (left_ne_zero_of_mul (L.pow.ne_zero _ _ H15))
+  have hh0 := left_ne_zero_of_mul hn2
   have hx1 : P.pow (f * P.pow (a + b * x) p * P.pow (c + d * x) q) r ≠ 0 := (L.pow_ne H15)
   have hx2 : P.pow (a + b * x) p ≠ 0 := (L.pow_ne H13)
   have hx3 : P.pow (c + d * x) q ≠ 0 := (L.pow_ne H14)
@@ -262,19 +244,28 @@ theorem rubi03_02_03Rule008LinearPowerTimesPowerOfLogOfPowerOfTwoLinearPowersRed
       (L.pow.ne_zero _ _ H17)
   have hx5 : a + b * x ≠ 0 := (L.pow.ne_zero _ _ H13)
   have hx6 : c + d * x ≠ 0 := (L.pow.ne_zero _ _ H14)
-  have hn3 : m + 1 ≠ 0 := fun h => hn1 (by linear_combination h)
+  have hn3 : m + 1 ≠ 0 := right_ne_zero_of_mul hn2
   generalize P.pow (g + h₀ * x) m = X1 at *
   generalize P.pow (a + b * x) p = X2 at *
   generalize P.pow (c + d * x) q = X3 at *
   generalize P.pow (f * X2 * X3) r = X4 at *
   generalize I.ln (e * X4) = X5 at *
-  generalize X5 ^ k1 = X6 at *
+  generalize P.pow X5 s = X6 at *
   generalize eD1 : a + b * x = D1 at *
   generalize eD2 : c + d * x = D2 at *
   generalize eD3 : m + 1 = D3 at *
   field_simp
   subst eD1 eD2 eD3
   ring
+
+/-- integration.rubi03_02_03Rule008LinearPowerTimesPowerOfLogOfPowerOfTwoLinearPowersReduction. -/
+theorem rubi03_02_03Rule008LinearPowerTimesPowerOfLogOfPowerOfTwoLinearPowersReduction_holds_of_laws (L : InterpretationLaws I P) (lc : LogDerivativeLaws I) :
+    ReductionHoldsForAllExponents I P "x" rubi03_02_03Rule008LinearPowerTimesPowerOfLogOfPowerOfTwoLinearPowersReduction.conditions rubi03_02_03Rule008LinearPowerTimesPowerOfLogOfPowerOfTwoLinearPowersReduction.body
+        rubi03_02_03Rule008LinearPowerTimesPowerOfLogOfPowerOfTwoLinearPowersReduction.result rubi03_02_03Rule008LinearPowerTimesPowerOfLogOfPowerOfTwoLinearPowersReduction.integrals :=
+  rubi03_02_03Rule008LinearPowerTimesPowerOfLogOfPowerOfTwoLinearPowersReduction_holds_of_divisor L lc _ fun env hc => by
+    have hm : env "m" ≠ -1 := by simpa [ConditionHolds, TermIsDefined, exprValue] using hc.2.2.2.1
+    have hh : env "h" ≠ 0 := by simpa [ConditionHolds, TermIsDefined, exprValue] using hc.2.2.2.2.1
+    exact mul_ne_zero hh (fun hm' => hm (by linear_combination hm'))
 
 theorem rubi03_02_03Rule008LinearPowerTimesPowerOfLogOfPowerOfTwoLinearPowersReduction_holds_real : CalculusRule.HoldsForAllExponentsWithHeads
     rubi03_02_03Rule008LinearPowerTimesPowerOfLogOfPowerOfTwoLinearPowersReduction.heads rubi03_02_03Rule008LinearPowerTimesPowerOfLogOfPowerOfTwoLinearPowersReduction .real :=
