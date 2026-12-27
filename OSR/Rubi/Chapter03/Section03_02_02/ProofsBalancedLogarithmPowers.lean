@@ -1,0 +1,113 @@
+module
+
+public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter03.Section03_02_02.StatedRules001To019
+import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Toolkit.SubstitutionDomain
+public import OSR.Toolkit.BalancedLogarithmPowers
+
+/-! # Reciprocals of balanced powers inside a logarithm
+
+Replacing `v^mn` with `1/v^n` needs the opposite-exponent identity,
+not integral orders or nonzero coefficients of the affines.
+-/
+
+@[expose] public section
+noncomputable section
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+def rubi03_02_02Rule013TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents : CalculusRule :=
+  { rubi03_02_02Rule013TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewriting with
+    id := "integration.rubi03_02_02Rule013TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents"
+    legacyId := some "rubi:3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p:12"
+    conditions := [.eq (.app2 .add (.var "n") (.var "mn")) (.int 0)] }
+
+private theorem rubi03_02_02Rule013TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents_of_laws {K : Type} [NontriviallyNormedField K] [CharZero K]
+    {I : FieldInterpretation K} {P : PowerExtension I} (L : InterpretationLaws I P)
+    (negPow : ∀ u n, P.powDefined u (-n) → P.powDefined u n ∧ P.pow u (-n) = (P.pow u n)⁻¹) :
+    ReductionHoldsForAllExponents I P "x" rubi03_02_02Rule013TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents.conditions rubi03_02_02Rule013TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents.body rubi03_02_02Rule013TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents.result rubi03_02_02Rule013TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents.integrals := by
+  refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
+  simp only [rubi03_02_02Rule013TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents, rubi03_02_02Rule013TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewriting] at hc hF ⊢
+  read_rule at hc hF ⊢
+  obtain ⟨hw, ⟨⟨hu, hv⟩, hlog⟩, hpow⟩ := hF
+  obtain ⟨hn, hi, he⟩ := balancedLogReciprocal L negPow hc hv
+  simp only [assignmentWithIntegrals, exprValue, String.reduceEq, ite_true, Function.update_self,
+    Function.update_of_ne, ne_eq, not_false_eq_true, Int.reduceNeg, zpow_neg, zpow_one, Int.cast_one] at ⊢
+  rw [he] at hlog hpow ⊢
+  exact ⟨⟨hw, ⟨⟨hu, hn, hi⟩, hlog⟩, hpow⟩, rfl⟩
+
+theorem rubi03_02_02Rule013TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents_holds_real : rubi03_02_02Rule013TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents.HoldsForAllExponents .real :=
+  rubi03_02_02Rule013TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents_of_laws InterpretationLaws.real balancedLogRealReciprocal
+
+theorem rubi03_02_02Rule013TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents_holds_complex : rubi03_02_02Rule013TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents.HoldsForAllExponents .complex :=
+  .of_off_all_cuts (by decide) <| rubi03_02_02Rule013TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents_of_laws InterpretationLaws.complex balancedLogComplexReciprocal
+
+def rubi03_02_02Rule015TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents : CalculusRule :=
+  { rubi03_02_02Rule015TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewriting with
+    id := "integration.rubi03_02_02Rule015TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents"
+    legacyId := some "rubi:3 Logarithms/3.2.2 (f+g x)^m (h+i x)^q (A+B log(e ((a+b x) over (c+d x))^n))^p:14"
+    conditions := [.eq (.app2 .add (.var "n") (.var "mn")) (.int 0)] }
+
+private theorem rubi03_02_02Rule015TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents_of_laws {K : Type} [NontriviallyNormedField K] [CharZero K]
+    {I : FieldInterpretation K} {P : PowerExtension I} (L : InterpretationLaws I P)
+    (negPow : ∀ u n, P.powDefined u (-n) → P.powDefined u n ∧ P.pow u (-n) = (P.pow u n)⁻¹) :
+    ReductionHoldsForAllExponents I P "x" rubi03_02_02Rule015TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents.conditions rubi03_02_02Rule015TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents.body rubi03_02_02Rule015TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents.result rubi03_02_02Rule015TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents.integrals := by
+  refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
+  simp only [rubi03_02_02Rule015TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents, rubi03_02_02Rule015TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewriting] at hc hF ⊢
+  read_rule at hc hF ⊢
+  obtain ⟨hw, ⟨⟨hu, hv⟩, hlog⟩, hpow⟩ := hF
+  obtain ⟨hn, hi, he⟩ := balancedLogReciprocal L negPow hc hv
+  simp only [assignmentWithIntegrals, exprValue, String.reduceEq, ite_true, Function.update_self,
+    Function.update_of_ne, ne_eq, not_false_eq_true, Int.reduceNeg, zpow_neg, zpow_one, Int.cast_one] at ⊢
+  rw [he] at hlog hpow ⊢
+  exact ⟨⟨hw, ⟨⟨hu, hn, hi⟩, hlog⟩, hpow⟩, rfl⟩
+
+theorem rubi03_02_02Rule015TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents_holds_real : rubi03_02_02Rule015TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents.HoldsForAllExponents .real :=
+  rubi03_02_02Rule015TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents_of_laws InterpretationLaws.real balancedLogRealReciprocal
+
+theorem rubi03_02_02Rule015TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents_holds_complex : rubi03_02_02Rule015TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents.HoldsForAllExponents .complex :=
+  .of_off_all_cuts (by decide) <| rubi03_02_02Rule015TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents_of_laws InterpretationLaws.complex balancedLogComplexReciprocal
+
+theorem rubi03_02_02Rule013TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents_instance_real :
+    (∀ c ∈ rubi03_02_02Rule013TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents.conditions, ConditionHoldsWithPowers FieldInterpretation.real PowerExtension.real balancedLogSample c) ∧
+    ∀ᶠ x : ℝ in 𝓝 0, DefinedWithPowers FieldInterpretation.real PowerExtension.real
+      (Function.update balancedLogSample "x" x) rubi03_02_02Rule013TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents.body := by
+  refine ⟨?_, Eventually.of_forall fun x => ?_⟩ <;>
+    norm_num [rubi03_02_02Rule013TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents, rubi03_02_02Rule013TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewriting, balancedLogSample,
+      ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.real,
+      PowerExtension.real, Real.one_rpow]
+
+theorem rubi03_02_02Rule013TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents_instance_complex :
+    (∀ c ∈ rubi03_02_02Rule013TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents.conditions, ConditionHoldsWithPrincipalValues FieldInterpretation.complex PowerExtension.complex .complex balancedLogSample c) ∧
+    ∀ᶠ x : ℂ in 𝓝 0, HasValueOffCuts FieldInterpretation.complex PowerExtension.complex .complex
+      rubi03_02_02Rule013TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents.varyingVariables (Function.update balancedLogSample "x" x) rubi03_02_02Rule013TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents.body := by
+  refine ⟨?_, Eventually.of_forall fun x => ?_⟩ <;>
+    norm_num [rubi03_02_02Rule013TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents, rubi03_02_02Rule013TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewriting, balancedLogSample,
+      ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers, FieldInterpretation.complex,
+      PowerExtension.complex, PrincipalDomain.complex, Complex.one_cpow, CalculusRule.varyingVariables,
+      CalculusRule.residualIntegralHoles, Expr.variesWith, Expr.varList]
+
+theorem rubi03_02_02Rule015TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents_instance_real :
+    (∀ c ∈ rubi03_02_02Rule015TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents.conditions, ConditionHoldsWithPowers FieldInterpretation.real PowerExtension.real balancedLogSample c) ∧
+    ∀ᶠ x : ℝ in 𝓝 0, DefinedWithPowers FieldInterpretation.real PowerExtension.real
+      (Function.update balancedLogSample "x" x) rubi03_02_02Rule015TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents.body := by
+  refine ⟨?_, Eventually.of_forall fun x => ?_⟩ <;>
+    norm_num [rubi03_02_02Rule015TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents, rubi03_02_02Rule015TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewriting, balancedLogSample,
+      ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.real,
+      PowerExtension.real, Real.one_rpow]
+
+theorem rubi03_02_02Rule015TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents_instance_complex :
+    (∀ c ∈ rubi03_02_02Rule015TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents.conditions, ConditionHoldsWithPrincipalValues FieldInterpretation.complex PowerExtension.complex .complex balancedLogSample c) ∧
+    ∀ᶠ x : ℂ in 𝓝 0, HasValueOffCuts FieldInterpretation.complex PowerExtension.complex .complex
+      rubi03_02_02Rule015TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents.varyingVariables (Function.update balancedLogSample "x" x) rubi03_02_02Rule015TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents.body := by
+  refine ⟨?_, Eventually.of_forall fun x => ?_⟩ <;>
+    norm_num [rubi03_02_02Rule015TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewritingWithBalancedExponents, rubi03_02_02Rule015TwoLinearPowersTimesPowerOfLinearInLogOfTwoLinearPowersRewriting, balancedLogSample,
+      ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers, FieldInterpretation.complex,
+      PowerExtension.complex, PrincipalDomain.complex, Complex.one_cpow, CalculusRule.varyingVariables,
+      CalculusRule.residualIntegralHoles, Expr.variesWith, Expr.varList]
+
+
+end OSR.Rubi
