@@ -1,14 +1,11 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter03.Section03_02_03.StatedRules001To016
-
 public import OSR.Rubi.Chapter03.Section03_02_03.ProofsRule009PowerOfLinearInLogOfLinearPowerTimesLogOfPowerOfTwoLinearPowersOverLinearReduction
+public import OSR.Rubi.Chapter03.Section03_02_03.StatedRules001To016
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCutLogarithm
 import OSR.Toolkit.BranchCutShapes
-import OSR.Toolkit.LawsWithHeads
 
 /-!
 # Reductions with the conditions on the denominators only
