@@ -3,6 +3,8 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRules001To079AndVersion4_16Rules029To051
 import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
+import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsRules041To048ByExpansion -- shake: keep (the layout also exports the real counterexamples)
+
 import OSR.Toolkit.ComplexCubeRootPowers
 import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.CubeRootConstants
