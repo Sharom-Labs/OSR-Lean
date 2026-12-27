@@ -4,17 +4,15 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_02_02.StatedRules001To019
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Rubi.Chapter03.Section03_02_02.ProofsMobiusSubstitutionOrders
 import OSR.Rubi.Chapter03.Section03_02_02.ProofsRule001WithLinearPower -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter03.Section03_02_02.ProofsRule002WithLinearPower -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter03.Section03_02_02.ProofsRule003TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter03.Section03_02_02.ProofsRule008TwoLinearPowersTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter03.Section03_02_02.ProofsRules009To015OfTwoLinearPowers -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter03.Section03_02_02.ProofsRules018To019OfQuadraticPowerByRewriting -- shake: keep (proof discovery)
-import OSR.Rubi.Chapter03.Section03_02_02.ProofsMobiusSubstitutionOrders
-import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.PowerWeight
 import OSR.Toolkit.ReductionFormula
-import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section

@@ -3,6 +3,8 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_02_01.StatedRules001To025
 public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.Rubi.Chapter03.Section03_02_01.ProofsMobiusSubstitutionOrders
 import OSR.Rubi.Chapter03.Section03_02_01.ProofsRule001PowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter03.Section03_02_01.ProofsRule016LinearPowerTimesPowerOfLinearInLogOfPowerOfQuotientOfLinearByLinearSubstitution -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter03.Section03_02_01.ProofsRule017LinearPowerTimesPowerOfLinearInLogOfTwoLinearPowersSubstitution -- shake: keep (proof discovery)
@@ -10,10 +12,6 @@ import OSR.Rubi.Chapter03.Section03_02_01.ProofsRule018LinearPowerTimesPowerOfLi
 import OSR.Rubi.Chapter03.Section03_02_01.ProofsRules002To007OfPowerOfLinearInLogOfTwoLinearPowers -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter03.Section03_02_01.ProofsRules014To015OfLinearPowerByReduction -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter03.Section03_02_01.ProofsRules019To025OfLinearPower -- shake: keep (proof discovery)
-import OSR.Rubi.Chapter03.Section03_02_01.ProofsMobiusSubstitutionOrders
-import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.PowerWeight
-import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
 noncomputable section
