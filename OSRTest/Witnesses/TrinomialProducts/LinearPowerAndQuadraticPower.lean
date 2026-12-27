@@ -4,6 +4,7 @@ public import OSR.Rubi.Chapter01.Section01_02_01_01.ProofsRules001To025AndVersio
 public import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsRules001To025AndVersion4_16Rule067OfLinearPowerAndQuadraticPower
 public import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsVersion4_16Rules028To048OfLinearPowerAndQuadraticBinomialPowerByRewriting
 public import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsVersion4_16Rules057To067OfLinearPower
+public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules044To076WithPowersOfLinearAndQuadratic
 public import OSRTest.Witnesses.Applies
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
