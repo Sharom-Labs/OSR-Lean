@@ -135,18 +135,33 @@ theorem movingMonomialLogInstance_of_domain {r : CalculusRule} {hs : List HeadSe
 /-- Evaluate algebraic weights in the two monomial-logarithm samples. -/
 macro "monomial_parts_domain" "with" sample:Lean.Parser.Tactic.simpLemma "near" point:term:max "[" rs:Lean.Parser.Tactic.simpLemma,* "]" : tactic =>
   `(tactic| (
-    intro E
+    try intro E
     have hnear : ∀ᶠ v : ℂ in 𝓝 $point, v ≠ 0 := IsOpen.eventually_mem isOpen_ne (by norm_num)
-    filter_upwards [hnear] with v hv
+    have hlin : ∀ᶠ v : ℂ in 𝓝 $point, ((1 : ℂ) + $point ≠ 0) → 1 + v ≠ 0 := by
+      by_cases h : (1 : ℂ) + $point = 0
+      · exact Eventually.of_forall fun _ hn => (hn h).elim
+      · exact (((continuous_const.add continuous_id).continuousAt (x := $point)).eventually_mem
+          (isOpen_ne.mem_nhds h)).mono fun _ hv _ => hv
+    have hI2 : intValue? (2 : ℂ) = some 2 := (intValue?_eq_some_iff _ _).2 (by norm_num)
+    have hIn : intValue? (-1 : ℂ) = some (-1) := (intValue?_eq_some_iff _ _).2 (by norm_num)
+    filter_upwards [hnear, hlin] with v hv hl
+    try have hlin' := hl (by norm_num)
     simp [$rs,*, HasValueOffCuts, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, Expr.variesWith,
       Expr.varList, evalWithPowers, $sample:simpLemma, Expr.closed, FieldInterpretation.withHeadInterpretation,
       FieldInterpretation.complex, PowerExtension.complexWithHeads, Complex.cpow_zero, Complex.cpow_one, hv,
-      PrincipalDomain.complex]
+      PrincipalDomain.complex, Int.cast_ofNat, Int.cast_neg, Int.cast_one]
     repeat' apply And.intro
     all_goals
       first
       | exact Or.inr ⟨1, Int.cast_one.symm⟩
+      | exact Or.inr ⟨hlin', 1, Int.cast_one.symm⟩
+      | exact Or.inl ⟨2, hI2⟩
+
+      | exact Or.inl ⟨2, hI2, by omega⟩
+      | exact Or.inl ⟨-1, hIn, fun _ => hlin'⟩
+      | exact Or.inl ⟨-1, hIn, fun _ => pow_ne_zero _ hlin'⟩
       | exact Or.inr ⟨0, Int.cast_zero.symm⟩
+      | exact Or.inr ⟨-3, by norm_num⟩
       | exact Or.inr (Or.inr ⟨-1, by norm_num⟩)
       | assumption))
 
