@@ -229,4 +229,12 @@ theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValuesWithHeads.of_of
 theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValues.of_off_all_cuts_real {r : CalculusRule}
     (h : r.HoldsForAllExponents .real) : r.HoldsWithPrincipalValues .real := h
 
+/-- Over ℝ, back to the older statement, for the lemmas that take it. -/
+theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValuesWithHeads.off_all_cuts_real {r : CalculusRule} {hs : List HeadSemantics}
+    (h : r.HoldsWithPrincipalValuesWithHeads hs .real) : r.HoldsForAllExponentsWithHeads hs .real := h
+
+/-- Over ℝ, back to the older statement, for the lemmas that take it. -/
+theorem _root_.OSR.Calculus.CalculusRule.HoldsWithPrincipalValues.off_all_cuts_real {r : CalculusRule}
+    (h : r.HoldsWithPrincipalValues .real) : r.HoldsForAllExponents .real := h
+
 end OSR.FractionalPower
