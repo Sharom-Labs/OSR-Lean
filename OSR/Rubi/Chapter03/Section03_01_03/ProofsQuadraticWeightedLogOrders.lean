@@ -1,13 +1,10 @@
 module
 
 public import OSR.Rubi.Chapter03.Section03_01_03.StatedRules003To021
-public import OSR.FractionalPower.Functions
-public import OSR.Toolkit.ReductionFormula
+import Mathlib.Data.String.Basic
 import OSR.Toolkit.BranchCutLogarithm
 import OSR.Toolkit.EllipticPiComplex
-import OSR.Toolkit.LawsWithHeads
-import OSR.Toolkit.LinearCombination
-import Mathlib.Data.String.Basic
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 noncomputable section
