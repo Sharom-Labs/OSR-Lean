@@ -251,6 +251,70 @@ theorem rubi01_02_02_03Rule034QuadraticBinomialOverSqrtQuarticTrinomialClosedFor
     show (PowerExtension.complexWithHeads E).pow (1 : ℂ) 4⁻¹ = 1 by change (1 : ℂ) ^ ((4 : ℂ)⁻¹ : ℂ) = 1; simp,
     PowerExtension.complexWithHeads, Complex.one_mem_slitPlane]
 
+private theorem weighted_trinomial_arctan_sample_refutes_principal (r : CalculusRule)
+    (hr : r.x = "x" ∧ r.body = rubi01_02_02_03Rule047QuadraticBinomialOverSqrtQuarticTrinomialClosedForm.body ∧ r.result = rubi01_02_02_03Rule047QuadraticBinomialOverSqrtQuarticTrinomialClosedForm.result ∧ r.shape = .antideriv ∧
+      r.excluded = [] ∧ r.offCutComplex = [])
+    (hK : ∀ E : HeadInterpretation ℂ, r.ConstantsAreOffCuts E weightedTrinomialArctanSample)
+    (hc : ∀ E : HeadInterpretation ℂ, ∀ c ∈ r.conditions,
+      ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
+        (PowerExtension.complexWithHeads E) weightedTrinomialArctanSample c) :
+    ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule047QuadraticBinomialOverSqrtQuarticTrinomialClosedForm.heads r .complex := by
+  intro h
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  let t : ℂ := 2 * Complex.I
+  have h2 : t ^ 2 = -4 := by dsimp [t]; rw [mul_pow, Complex.I_sq]; norm_num
+  have h4 : t ^ 4 = 16 := by rw [show t ^ 4 = (t ^ 2) ^ 2 by ring, h2]; norm_num
+  have ht : 1 + -3 * t ^ 2 + t ^ 4 ∈ Complex.slitPlane := by rw [h2, h4]; exact Or.inl (by norm_num)
+  have K := PowerDerivativeLaws.complexWithHeads E
+  have hF : ∀ᶠ x in 𝓝 t, DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
+      (PowerExtension.complexWithHeads E) (Function.update weightedTrinomialArctanSample "x" x) rubi01_02_02_03Rule047QuadraticBinomialOverSqrtQuarticTrinomialClosedForm.body := by
+    filter_upwards [weighted_trinomial_arctan_sample_slit_near ht] with x hx
+    simp only [neg_mul] at hx
+    norm_num [rubi01_02_02_03Rule047QuadraticBinomialOverSqrtQuarticTrinomialClosedForm, weightedTrinomialArctanSample, DefinedWithPowers, evalWithPowers, K.pow_two, K.pow_neg_one,
+      FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
+      intValue?_neg_one_complex, intValue?_two_complex, complex_pow4, hx, Heads.sqrt_ne_zero_of_mem_slitPlane hx]
+  have hF' : ∀ᶠ x in 𝓝 t, DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
+      (PowerExtension.complexWithHeads E) (Function.update weightedTrinomialArctanSample r.x x) r.body := by
+    simpa only [hr.1, hr.2.1] using hF
+  have bad := (h.antiderivative_at hr.2.2.2 hE weightedTrinomialArctanSample (hK E) (hc E) t hF').1.self_of_nhds
+  rw [hr.1, hr.2.2.1] at bad
+  have hq : (PowerExtension.complexWithHeads E).pow (1 : ℂ) (4 : ℂ)⁻¹ = 1 := by
+    change (1 : ℂ) ^ ((4 : ℂ)⁻¹ : ℂ) = 1
+    simp
+  simp [rubi01_02_02_03Rule047QuadraticBinomialOverSqrtQuarticTrinomialClosedForm, weightedTrinomialArctanSample, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers,
+    evalArgumentsWithPowers, complex_pow4, K.pow_neg_one, K.pow_two, intValue?_neg_one_complex,
+    intValue?_two_complex, hq, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation] at bad
+  have hx : 1 + t ^ 2 ∈ Complex.slitPlane := bad.2.2.1.1.2
+  rw [h2] at hx
+  norm_num [Complex.mem_slitPlane_iff] at hx
+
+
+/-- The varying arctangent argument still meets its cut under principal values. -/
+theorem rubi01_02_02_03Rule034QuadraticBinomialOverSqrtQuarticTrinomialClosedForm_not_holds_complex :
+    ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule034QuadraticBinomialOverSqrtQuarticTrinomialClosedForm.heads rubi01_02_02_03Rule034QuadraticBinomialOverSqrtQuarticTrinomialClosedForm .complex := by
+  refine weighted_trinomial_arctan_sample_refutes_principal _ ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩ ?_ fun E => ?_
+  · intro E
+    constants_off_cuts [rubi01_02_02_03Rule034QuadraticBinomialOverSqrtQuarticTrinomialClosedForm, weightedTrinomialArctanSample, Complex.cpow_two]
+  · have K := PowerDerivativeLaws.complexWithHeads E
+    norm_num [rubi01_02_02_03Rule034QuadraticBinomialOverSqrtQuarticTrinomialClosedForm, weightedTrinomialArctanSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
+      K.pow_neg_one, K.pow_two, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
+      show (PowerExtension.complexWithHeads E).pow (1 : ℂ) 4⁻¹ = 1 by change (1 : ℂ) ^ ((4 : ℂ)⁻¹ : ℂ) = 1; simp,
+      PowerExtension.complexWithHeads, Complex.one_mem_slitPlane]
+
+
+/-- The varying arctangent argument still meets its cut under principal values. -/
+theorem rubi01_02_02_03Rule047QuadraticBinomialOverSqrtQuarticTrinomialClosedForm_not_holds_complex :
+    ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_03Rule047QuadraticBinomialOverSqrtQuarticTrinomialClosedForm.heads rubi01_02_02_03Rule047QuadraticBinomialOverSqrtQuarticTrinomialClosedForm .complex := by
+  refine weighted_trinomial_arctan_sample_refutes_principal _ ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩ ?_ fun E => ?_
+  · intro E
+    constants_off_cuts [rubi01_02_02_03Rule047QuadraticBinomialOverSqrtQuarticTrinomialClosedForm, weightedTrinomialArctanSample, Complex.cpow_two]
+  · have K := PowerDerivativeLaws.complexWithHeads E
+    norm_num [rubi01_02_02_03Rule047QuadraticBinomialOverSqrtQuarticTrinomialClosedForm, weightedTrinomialArctanSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
+      K.pow_neg_one, K.pow_two, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
+      show (PowerExtension.complexWithHeads E).pow (1 : ℂ) 4⁻¹ = 1 by change (1 : ℂ) ^ ((4 : ℂ)⁻¹ : ℂ) = 1; simp,
+      PowerExtension.complexWithHeads, Complex.one_mem_slitPlane]
+
+
 private theorem weighted_trinomial_arctan_sample_applies (E : HeadInterpretation ℂ) :
     ∀ᶠ x : ℂ in 𝓝 0, DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
       (PowerExtension.complexWithHeads E) (Function.update weightedTrinomialArctanSample "x" x)

@@ -5,6 +5,7 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_01_02.StatedRules001To011
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Refutations
 import OSR.SymbolicDerivative.OneIntegral
 import OSR.SymbolicDerivative.RealLaws
 import OSR.Toolkit.IntegerLiterals
@@ -252,6 +253,42 @@ theorem rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingSplitNu
       Function.update, e1]
     exact ⟨⟨d1, d2⟩, ⟨d1, d4⟩, d3⟩
   have hI := ((h env hcs (-1) hF).1 _ List.mem_cons_self).self_of_nhds
+  simp [rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingSplitNumerator, Toolkit.powerPOfAPlusBTimesLogarithmOfCTimesPowerN, Toolkit.aPlusBTimesLogarithmOfCTimesPowerN, DefinedWithPowers, evalWithPowers, env,
+    Function.update] at hI
+  rcases hI.1 with h | ⟨-, k, hk⟩
+  · simp [Complex.mem_slitPlane_iff] at h; linarith
+  · have h2 : (2 * k : ℂ) = 1 := by rw [← hk]; norm_num
+    have h3 : 2 * k = 1 := by exact_mod_cast h2
+    omega
+
+/-- At `c = d = i`, `m = 1/2`, `a = n = p = 1`, `b = 0`, and `x = -1`, the source
+contains `(-i)^(1/2)`, while the split residual integral takes `x^(1/2)` on its varying cut. -/
+theorem rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingSplitNumerator_not_holds_complex : ¬rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingSplitNumerator.HoldsForAllExponents .complex := by
+  intro h
+  let env : String → ℂ := fun s => if s = "c" ∨ s = "d" then Complex.I else if s = "m" then 2⁻¹ else
+    if s = "b" then 0 else 1
+  have hcs : ∀ c ∈ rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingSplitNumerator.conditions, ConditionHoldsWithPowers FieldInterpretation.complex PowerExtension.complex env c :=
+    by
+    simp [rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingSplitNumerator]
+  have hx0 : ∀ᶠ x in 𝓝 (-1 : ℂ), x ≠ 0 := isOpen_ne.mem_nhds (by norm_num)
+  have hx1 : ∀ᶠ x in 𝓝 (-1 : ℂ), Complex.I * x ∈ Complex.slitPlane :=
+    (continuous_const.mul continuous_id).continuousAt.eventually
+      (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.mem_slitPlane_iff]))
+  have hF : ∀ᶠ v in 𝓝 (-1 : ℂ), DefinedWithPowers FieldInterpretation.complex PowerExtension.complex
+      (Function.update env "x" v) rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingSplitNumerator.body := by
+    filter_upwards [hx0, hx1] with x h0 h1
+    have e1 : PowerExtension.complex.pow x 1 = x := PowerDerivativeLaws.complex.pow_one x
+    have d1 := PowerDerivativeLaws.complex.defined_one h0
+    have d2 : PowerExtension.complex.powDefined (Complex.I * x) 2⁻¹ := Or.inl h1
+    have d3 := PowerDerivativeLaws.complex.defined_one (one_ne_zero (α := ℂ))
+    have d4 : FieldInterpretation.complex.lnDefined (Complex.I * x) := mul_ne_zero Complex.I_ne_zero h0
+    simp [rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingSplitNumerator, Toolkit.powerPOfAPlusBTimesLogarithmOfCTimesPowerN, Toolkit.aPlusBTimesLogarithmOfCTimesPowerN, DefinedWithPowers, evalWithPowers, env,
+      Function.update, e1]
+    exact ⟨⟨d1, d2⟩, ⟨d1, d4⟩, d3⟩
+  have hK : rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingSplitNumerator.ConstantsAreOffCuts .none env := by
+    constants_off_cuts [rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingSplitNumerator, Toolkit.powerPOfAPlusBTimesLogarithmOfCTimesPowerN,
+      Toolkit.aPlusBTimesLogarithmOfCTimesPowerN, env, Complex.mem_slitPlane_iff]
+  have hI := ((h.reduction_at rfl env hK hcs (-1) hF).1 _ List.mem_cons_self).self_of_nhds
   simp [rubi03_01_02Rule011XPowerTimesPowerOfLinearInLogOfXPowerRewritingSplitNumerator, Toolkit.powerPOfAPlusBTimesLogarithmOfCTimesPowerN, Toolkit.aPlusBTimesLogarithmOfCTimesPowerN, DefinedWithPowers, evalWithPowers, env,
     Function.update] at hI
   rcases hI.1 with h | ⟨-, k, hk⟩

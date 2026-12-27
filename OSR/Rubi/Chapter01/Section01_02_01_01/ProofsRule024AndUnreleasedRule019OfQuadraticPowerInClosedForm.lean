@@ -2,6 +2,7 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_01.StatedRule024AndUnreleasedRule019
+import OSR.FractionalPower.PrincipalValues.Refutations
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCuts
 import OSR.Toolkit.ComplexSquareRoots
@@ -270,5 +271,78 @@ theorem rubi01_02_01_01UnreleasedRule019QuadraticPowerClosedFormAwayFromBranchCu
     evalWithPowers, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
     PowerExtension.complexWithHeads, Complex.cpow_ofNat, intValue?_eq_some_iff, complex_sqrt_one,
     Complex.one_mem_slitPlane, mul_div_assoc, h4]
+
+private def positiveDiscriminantCutSample (s : String) : ℂ :=
+  if s = "a" then 2 else if s = "b" then 3 else if s = "p" then 1/5 else 1
+
+/-- The shifted varying power has base `-1` at `x = 0`, although the input quadratic is `2`. -/
+theorem rubi01_02_01_01Rule024QuadraticPowerClosedForm_not_holds_complex :
+    ¬CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01Rule024QuadraticPowerClosedForm.heads rubi01_02_01_01Rule024QuadraticPowerClosedForm .complex := by
+  intro h
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  have hc : ∀ c ∈ rubi01_02_01_01Rule024QuadraticPowerClosedForm.conditions, ConditionHoldsWithPowers
+      (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) positiveDiscriminantCutSample c := by
+    have h3 := divided_nat_ne_int 3 (by decide) (by decide)
+    have h4 := divided_nat_ne_int 4 (by decide) (by decide)
+    norm_num at h3 h4
+    norm_num [rubi01_02_01_01Rule024QuadraticPowerClosedForm, positiveDiscriminantCutSample,
+      ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.complex,
+      FieldInterpretation.withHeadInterpretation, intValue?_eq_some_iff, PowerExtension.complexWithHeads, Complex.cpow_ofNat, mul_div_assoc, h3, h4]
+  have hK : rubi01_02_01_01Rule024QuadraticPowerClosedForm.ConstantsAreOffCuts E positiveDiscriminantCutSample := by
+    constants_off_cuts [rubi01_02_01_01Rule024QuadraticPowerClosedForm, positiveDiscriminantCutSample, complex_sqrt_one, Complex.cpow_two]
+  have hQ : ∀ᶠ x : ℂ in 𝓝 0, 2 + 3*x + x^2 ∈ Complex.slitPlane :=
+    (show ContinuousAt (fun x : ℂ => 2 + 3*x + x^2) 0 by fun_prop).eventually_mem
+      (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.mem_slitPlane_iff]))
+  have hF : ∀ᶠ x in 𝓝 0, DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
+      (PowerExtension.complexWithHeads E) (Function.update positiveDiscriminantCutSample "x" x) rubi01_02_01_01Rule024QuadraticPowerClosedForm.body := by
+    filter_upwards [hQ] with x hx
+    simp [rubi01_02_01_01Rule024QuadraticPowerClosedForm, positiveDiscriminantCutSample, DefinedWithPowers, evalWithPowers,
+      PowerExtension.complexWithHeads, Complex.cpow_ofNat, sub_eq_add_neg, hx]
+  have bad := (h.antiderivative_at ⟨rfl, rfl, rfl⟩ hE positiveDiscriminantCutSample hK hc 0 hF).1.self_of_nhds
+  norm_num [rubi01_02_01_01Rule024QuadraticPowerClosedForm, positiveDiscriminantCutSample, DefinedWithPowers, DefinedArgumentsWithPowers,
+    evalWithPowers, evalArgumentsWithPowers, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
+    PowerExtension.complexWithHeads, Complex.mem_slitPlane_iff, Complex.cpow_ofNat, complex_sqrt_one, Complex.cpow_neg_one, Complex.inv_re, Complex.inv_im,
+    Complex.normSq_apply, Function.update] at bad
+  obtain ⟨k, hk⟩ := bad.1.2
+  apply divided_nat_ne_int 1 (by decide) (by decide) (k - 1)
+  push_cast
+  norm_num
+  linear_combination hk
+
+
+/-- The shifted varying power has base `-1` at `x = 0`, although the input quadratic is `2`. -/
+theorem rubi01_02_01_01UnreleasedRule019QuadraticPowerClosedForm_not_holds_complex :
+    ¬CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_01UnreleasedRule019QuadraticPowerClosedForm.heads rubi01_02_01_01UnreleasedRule019QuadraticPowerClosedForm .complex := by
+  intro h
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  have hc : ∀ c ∈ rubi01_02_01_01UnreleasedRule019QuadraticPowerClosedForm.conditions, ConditionHoldsWithPowers
+      (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) positiveDiscriminantCutSample c := by
+    have h3 := divided_nat_ne_int 3 (by decide) (by decide)
+    have h4 := divided_nat_ne_int 4 (by decide) (by decide)
+    norm_num at h3 h4
+    norm_num [rubi01_02_01_01UnreleasedRule019QuadraticPowerClosedForm, positiveDiscriminantCutSample,
+      ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers, FieldInterpretation.complex,
+      FieldInterpretation.withHeadInterpretation, intValue?_eq_some_iff, PowerExtension.complexWithHeads, Complex.cpow_ofNat, mul_div_assoc, h3, h4]
+  have hK : rubi01_02_01_01UnreleasedRule019QuadraticPowerClosedForm.ConstantsAreOffCuts E positiveDiscriminantCutSample := by
+    constants_off_cuts [rubi01_02_01_01UnreleasedRule019QuadraticPowerClosedForm, positiveDiscriminantCutSample, complex_sqrt_one, Complex.cpow_two]
+  have hQ : ∀ᶠ x : ℂ in 𝓝 0, 2 + 3*x + x^2 ∈ Complex.slitPlane :=
+    (show ContinuousAt (fun x : ℂ => 2 + 3*x + x^2) 0 by fun_prop).eventually_mem
+      (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.mem_slitPlane_iff]))
+  have hF : ∀ᶠ x in 𝓝 0, DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
+      (PowerExtension.complexWithHeads E) (Function.update positiveDiscriminantCutSample "x" x) rubi01_02_01_01UnreleasedRule019QuadraticPowerClosedForm.body := by
+    filter_upwards [hQ] with x hx
+    simp [rubi01_02_01_01UnreleasedRule019QuadraticPowerClosedForm, positiveDiscriminantCutSample, DefinedWithPowers, evalWithPowers,
+      PowerExtension.complexWithHeads, Complex.cpow_ofNat, sub_eq_add_neg, hx]
+  have bad := (h.antiderivative_at ⟨rfl, rfl, rfl⟩ hE positiveDiscriminantCutSample hK hc 0 hF).1.self_of_nhds
+  norm_num [rubi01_02_01_01UnreleasedRule019QuadraticPowerClosedForm, positiveDiscriminantCutSample, DefinedWithPowers, DefinedArgumentsWithPowers,
+    evalWithPowers, evalArgumentsWithPowers, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
+    PowerExtension.complexWithHeads, Complex.mem_slitPlane_iff, Complex.cpow_ofNat, complex_sqrt_one, Complex.cpow_neg_one, Complex.inv_re, Complex.inv_im,
+    Complex.normSq_apply, Function.update] at bad
+  obtain ⟨k, hk⟩ := bad.1.2
+  apply divided_nat_ne_int 1 (by decide) (by decide) (k - 1)
+  push_cast
+  norm_num
+  linear_combination hk
+
 
 end OSR.Rubi
