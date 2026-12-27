@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.ConditionsOffCuts
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedLocallyConstantFactor
 import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.LocallyConstantMonomials
@@ -16,32 +17,32 @@ namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
-/-- Normalize the selected power without constraining the exponents of the untouched factor. -/
-def rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents : CalculusRule :=
+/-- `rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents`, with the condition in the older form: the power has a value off the cut only. -/
+def rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.withDefinedPowers : CalculusRule :=
   { rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewriting with
-    id := "integration.rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents"
+    id := "integration.rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.withDefinedPowers"
     conditions := [.ne (.var "e") (.int 0),
       .or (.ne (.var "mn") (.int 0)) (.defined (.pow (.app2 .add (.int 1) (.app2 .mul (.var "d") (.pow (.var "e") (.int (-1))))) (.pow (.int 2) (.int (-1)))))]
     result := .app2 .mul (.app2 .mul (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.var "mn")))) (.var "q"))
       (.pow (.app2 .mul (.pow (.var "x") (.app2 .mul (.var "mn") (.var "q"))) (.pow (.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "d") (.pow (.var "x") (.app2 .mul (.int (-1)) (.var "mn")))) (.pow (.var "e") (.int (-1))))) (.var "q"))) (.int (-1)))) (.var "I1")
     description := "Power normalization with independent exponents" }
 
-def rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.heads : List HeadSemantics := []
+def rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.withDefinedPowers.heads : List HeadSemantics := []
 
-private theorem rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
+private theorem rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.withDefinedPowers_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
     Expr}
-    (hB : RestrictedIntegrandHasValueAndPowers I P rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.conditions rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.body F'
+    (hB : RestrictedIntegrandHasValueAndPowers I P rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.withDefinedPowers.conditions rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.withDefinedPowers.body F'
       [((.var "x"), (.var "m")), ((.var "x"), (.var "mn")),
         ((.var "x"), (.app2 .mul (.var "mn") (.var "q"))),
         ((.app2 .add (.int 1) (.app2 .mul (.app2 .mul (.var "d")
         (.pow (.var "x") (.app2 .mul (.int (-1)) (.var "mn")))) (.pow (.var "e") (.int (-1))))),
         (.var "q"))]) :
-    ReductionHoldsForAllExponents I P "x" rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.conditions F' rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.result rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.integrals := by
+    ReductionHoldsForAllExponents I P "x" rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.withDefinedPowers.conditions F' rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.withDefinedPowers.result rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.withDefinedPowers.integrals := by
   refine L.rewriting_holds_of_equal_logarithmic_derivatives hB _ (by rfl) (by decide) fun env hc x hN hz => ?_
   have hF := hN.self_of_nhds
   simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true,
     and_true] at hz
-  simp only [rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents, rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewriting] at hc hF ⊢
+  simp only [rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.withDefinedPowers, rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewriting] at hc hF ⊢
   slope_values [rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewriting] at hc hF hz ⊢
   generalize env "a" = a, env "c" = c, env "d" = d, env "e" = e, env "mn" = mn,
     env "n2" = n2, env "p" = p, env "q" = q at *
@@ -65,15 +66,15 @@ private theorem rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndep
     field_simp
 
 
-private theorem rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents_cuts (E : HeadInterpretation ℂ) : BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x"
-    rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.conditions rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.body rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.offCutComplex := by
+private theorem rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.withDefinedPowers_cuts (E : HeadInterpretation ℂ) : BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) "x"
+    rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.withDefinedPowers.conditions rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.withDefinedPowers.body rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.withDefinedPowers.offCutComplex := by
   refine branchCutsAreThin_of_varying_or_slitPlane_bases fun env hc t hF e he => ?_
-  simp only [rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents, rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewriting, List.mem_cons, List.not_mem_nil, or_false] at he
-  simp only [rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents] at hc
+  simp only [rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.withDefinedPowers, rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewriting, List.mem_cons, List.not_mem_nil, or_false] at he
+  simp only [rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.withDefinedPowers] at hc
   slope_values [rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewriting] at hc
   have hp : ∀ᶠ w in 𝓝 t, (PowerExtension.complexWithHeads E).powDefined w (env "mn") :=
     hF.mono fun w hw => by
-      simp only [rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents, rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewriting] at hw
+      simp only [rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.withDefinedPowers, rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewriting] at hw
       slope_values [rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewriting] at hw
       exact hw.1.2.1
   have hcond : env "mn" ≠ 0 ∨ 1 + env "d" * (env "e")⁻¹ ∈ Complex.slitPlane := by
@@ -104,9 +105,9 @@ private theorem rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndep
       exact binomial_normalization_varies_or_off_cut hp hcond
 
 
-theorem rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.heads rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.heads]) rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents_cuts (.inl rfl)
-    fun E => rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents, rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewriting]))
+theorem rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.withDefinedPowers_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.withDefinedPowers.heads rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.withDefinedPowers .complex :=
+  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.withDefinedPowers.heads]) rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.withDefinedPowers_cuts (.inl rfl)
+    fun E => rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.withDefinedPowers_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.withDefinedPowers, rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewriting]))
 
 private def independentExponentsSample105 : String → ℂ
   | "d" | "mn" => 0
@@ -118,16 +119,30 @@ private theorem independent_exponents_105_applies_complex :
     let I := FieldInterpretation.complex.withHeadInterpretation E
     let P := PowerExtension.complexWithHeads E
     let env := independentExponentsSample105
-    let r := rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents
+    let r := rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.withDefinedPowers
     (∀ c ∈ r.conditions, ConditionHoldsWithPowers I P env c) ∧
       DefinedWithPowers I P env (undefinedOnBranchCutsOf r.body r.offCutComplex) ∧
       ¬ ConditionHoldsWithPowers I P env rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewriting.conditions[1]! := by
   dsimp only
   rw [definedWithPowers_undefinedOnBranchCutsOf_complex]
-  simp only [rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents, rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewriting, List.getElem!_cons_succ, List.getElem!_cons_zero,
+  simp only [rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.withDefinedPowers, rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewriting, List.getElem!_cons_succ, List.getElem!_cons_zero,
     List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
   read_rule
   norm_num [independentExponentsSample105, PowerExtension.complexWithHeads, Complex.slitPlane,
     Complex.cpow_zero, Complex.cpow_neg_one]
+
+/-- Normalize the selected power without constraining the exponents of the untouched factor. -/
+def rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents : OSR.Calculus.CalculusRule :=
+  { rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.withDefinedPowers with
+    id := "integration.rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents"
+    conditions := [.ne (.var "e") (.int 0),
+      .or (.ne (.var "mn") (.int 0)) (.offCutComplex (.app2 .add (.int 1) (.app2 .mul (.var "d") (.pow (.var "e") (.int (-1))))))] }
+
+noncomputable def rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.heads : List HeadSemantics := [OSR.Heads.offCutComplex]
+
+theorem rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents_holds_complex :
+    rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.HoldsForAllExponentsWithHeads rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_of_constants_off_cut (cs := rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.withDefinedPowers.conditions) (by decide) (by simp [rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.withDefinedPowers.heads])
+    rubi01_02_03_04Rule105XPowerTimesTwoBinomialPowersRewritingIndependentExponents.withDefinedPowers_holds_complex
 
 end OSR.Rubi

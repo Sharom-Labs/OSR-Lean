@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.ConditionsOffCuts
 public import OSR.Rubi.Chapter01.Section01_01_02_07.StatedLocallyConstantFactor
 public import OSR.Toolkit.NoCommonDomain
 import OSR.Toolkit.LocallyConstantBases
@@ -16,28 +17,28 @@ namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter
 
-/-- The sign-flipped base may vary or be a constant off its cut. The equation linking coefficients is not used in the root ratio. -/
-def rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients : CalculusRule :=
+/-- `rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients`, with the condition in the older form: the power has a value off the cut only. -/
+def rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers : CalculusRule :=
   { rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting with
-    id := "integration.rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients"
+    id := "integration.rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers"
     conditions := [.or (.ne (.var "b") (.int 0))
       (.defined (.pow (.app2 .mul (.int (-1)) (.var "a")) (.app2 .mul (.int 1) (.pow (.int 4) (.int (-1))))))]
     description := "Root normalization with independent coefficients" }
 
-def rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.heads : List HeadSemantics := []
+def rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers.heads : List HeadSemantics := []
 
-private theorem rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
+private theorem rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) {F' :
     Expr}
-    (hB : RestrictedIntegrandHasValueAndPowers I P rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.conditions rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.body F'
+    (hB : RestrictedIntegrandHasValueAndPowers I P rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers.conditions rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers.body F'
       [((.app2 .add (.app2 .mul (.int (-1)) (.var "a")) (.app2 .mul
         (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "x") (.int 2)))),
         (.app2 .mul (.int 1) (.pow (.int 4) (.int (-1)))))]) :
-    ReductionHoldsForAllExponents I P "x" rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.conditions F' rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.result rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.integrals := by
+    ReductionHoldsForAllExponents I P "x" rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers.conditions F' rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers.result rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers.integrals := by
   refine L.rewriting_holds_of_equal_logarithmic_derivatives hB _ (by rfl) (by decide) fun env hc x hN hz => ?_
   have hF := hN.self_of_nhds
   simp only [List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true,
     and_true] at hz
-  simp only [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting] at hc hF ⊢
+  simp only [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting] at hc hF ⊢
   slope_values [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting] at hc hF hz ⊢
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d at *
   have hz0 := hz
@@ -62,13 +63,13 @@ private theorem rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadr
   · simp only [mul_inv]
     linear_combination (1) * ((c + (d * x)))⁻¹ * h5
 
-private theorem rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients_cuts (E : HeadInterpretation ℂ) :
+private theorem rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers_cuts (E : HeadInterpretation ℂ) :
     BranchCutsAreThin (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
-      "x" rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.conditions rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.body rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.offCutComplex := by
+      "x" rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers.conditions rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers.body rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers.offCutComplex := by
   refine branchCutsAreThin_of_varying_or_slitPlane_bases fun env hc t _ e he => ?_
-  simp only [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting, List.mem_singleton] at he
+  simp only [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting, List.mem_singleton] at he
   subst e
-  simp only [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients] at hc
+  simp only [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers] at hc
   slope_values [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting] at hc
   have heq (w : ℂ) : exprValue (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) (Function.update env "x" w) (.app2 .add (.app2 .mul (.int (-1)) (.var "a")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "b")) (.pow (.var "x") (.int 2)))) = (-1 : ℂ) * env "a" + (-1 * env "b") * w ^ 2 := by
     slope_values [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting]
@@ -89,9 +90,9 @@ private theorem rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadr
       · exact .inr h
       · exact (hn j hj).elim
 
-theorem rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.heads rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients .complex :=
-  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.heads]) rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients_cuts (.inl rfl)
-    fun E => rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting]))
+theorem rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers.heads rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers .complex :=
+  holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers.heads]) rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers_cuts (.inl rfl)
+    fun E => rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting]))
 
 private noncomputable def rootNormalizationSample051 : String → ℂ
   | "a" => Complex.I
@@ -105,13 +106,13 @@ private theorem root_normalization_051_applies_complex :
     let I := FieldInterpretation.complex.withHeadInterpretation E
     let P := PowerExtension.complexWithHeads E
     let env := rootNormalizationSample051
-    let r := rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients
+    let r := rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers
     (∀ c ∈ r.conditions, ConditionHoldsWithPowers I P env c) ∧
       DefinedWithPowers I P env (undefinedOnBranchCutsOf r.body r.offCutComplex) ∧
       ¬ ConditionHoldsWithPowers I P env rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting.conditions.head! := by
   dsimp only
   rw [definedWithPowers_undefinedOnBranchCutsOf_complex]
-  simp only [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting, List.head!_cons,
+  simp only [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting, List.head!_cons,
     List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
   read_rule
   norm_num [rootNormalizationSample051, PowerExtension.complexWithHeads, Complex.slitPlane]
@@ -203,13 +204,13 @@ private theorem root_normalization_054_applies_complex :
   norm_num [rootNormalizationSample054, PowerExtension.complexWithHeads, Complex.slitPlane]
 
 /-- The sign flip admits no common real point, independently of the coefficient conditions. -/
-theorem rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients_no_common_real_domain : rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.NoCommonRealDomain rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.heads := by
+theorem rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers_no_common_real_domain : rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers.NoCommonRealDomain rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers.heads := by
   refine CalculusRule.noCommonRealDomain_of_not_resultAndIntegrandsDefinedAt fun E _ env _ v hF hO => ?_
   obtain ⟨w, hw, hR, -⟩ := hO
-  have ha : w "a" = env "a" := by rw [hw "a" (by simp [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting])]; simp [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting]
-  have hb : w "b" = env "b" := by rw [hw "b" (by simp [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting])]; simp [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting]
-  have hx : w "x" = v := by rw [hw "x" (by simp [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting])]; simp [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting]
-  simp only [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting] at hF hR
+  have ha : w "a" = env "a" := by rw [hw "a" (by simp [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting])]; simp [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting]
+  have hb : w "b" = env "b" := by rw [hw "b" (by simp [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting])]; simp [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting]
+  have hx : w "x" = v := by rw [hw "x" (by simp [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting])]; simp [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting]
+  simp only [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers, rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewriting] at hF hR
   simp only [DefinedWithPowers, evalWithPowers, ha, hb, hx, ↓evalWithPowers_pow_neg_one, ↓definedWithPowers_pow_neg_one_iff] at hF hR
   have h4 (k : ℤ) : (4 : ℝ)⁻¹ ≠ k := fun h => by
     have h1 : 0 < k := by exact_mod_cast h ▸ (by norm_num : (0 : ℝ) < (4 : ℝ)⁻¹)
@@ -217,5 +218,19 @@ theorem rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBino
     omega
   simp [FieldInterpretation.real, FieldInterpretation.withHeadInterpretation, intValue?_eq_some_iff, h4] at hF hR
   linarith [hF.1, hR.1]
+
+/-- The sign-flipped base may vary or be a constant off its cut. The equation linking coefficients is not used in the root ratio. -/
+def rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients : OSR.Calculus.CalculusRule :=
+  { rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers with
+    id := "integration.rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients"
+    conditions := [.or (.ne (.var "b") (.int 0))
+      (.offCutComplex (.app2 .mul (.int (-1)) (.var "a")))] }
+
+noncomputable def rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.heads : List HeadSemantics := [OSR.Heads.offCutComplex]
+
+theorem rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients_holds_complex :
+    rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.heads .complex :=
+  OSR.FractionalPower.holdsForAllExponentsWithHeads_of_constants_off_cut (cs := rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers.conditions) (by decide) (by simp [rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers.heads])
+    rubi01_01_02_07Rule051OneOverProductOfLinearAndFourthRootOfQuadraticBinomialRewritingIndependentCoefficients.withDefinedPowers_holds_complex
 
 end OSR.Rubi
