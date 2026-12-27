@@ -7,6 +7,7 @@ import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutLogarithm
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.ConditionWeakening
+import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.SubstitutionDomain
 
