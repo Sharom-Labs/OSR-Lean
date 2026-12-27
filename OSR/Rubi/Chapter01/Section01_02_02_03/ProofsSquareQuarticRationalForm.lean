@@ -3,10 +3,8 @@ module
 public import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsSquareQuarticAbsoluteValue
 public import OSR.Toolkit.MagnitudePowerTransfer
 import Mathlib.Analysis.Complex.OpenMapping
-import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.AbsoluteRatios
 import OSR.Toolkit.RootQuotient
-import OSR.Toolkit.SquareRootCalc
 import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section

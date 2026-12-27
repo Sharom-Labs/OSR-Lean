@@ -1,15 +1,15 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules001To113
 public import OSR.HeadSemantics
+public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules001To113
 import OSR.Toolkit.BinomialQuotient
-import OSR.Toolkit.SubstitutionDomain
-import OSR.Toolkit.InverseTangentSubstitution
-import OSR.Toolkit.RealPowers
 import OSR.Toolkit.EulerShiftCovers
+import OSR.Toolkit.InverseTangentSubstitution
 import OSR.Toolkit.LocalSubstitution
-import OSR.Toolkit.QuotientOfRoots
 import OSR.Toolkit.QuotientByRootForEveryExponent
+import OSR.Toolkit.QuotientOfRoots
+import OSR.Toolkit.RealPowers
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 

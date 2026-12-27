@@ -1,11 +1,10 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules001To021WithPowersOfBinomial
-public import OSR.Toolkit.LinearCombinationNear
-import OSR.Toolkit.HalfPowerExpansionOnSlit
+public import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.HalfPowerPositiveRange
-import OSR.Toolkit.RealPowers
 import OSR.Toolkit.PowerSplit
+import OSR.Toolkit.RealPowers
 import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section

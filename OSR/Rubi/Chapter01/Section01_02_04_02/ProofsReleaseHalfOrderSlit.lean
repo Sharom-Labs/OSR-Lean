@@ -1,8 +1,9 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_04_02.ProofsLocallyConstantFactor
+public import OSR.Rubi.Chapter01.Section01_02_04_02.StatedLocallyConstantFactor
 public import OSR.Rubi.Chapter01.Section01_02_04_02.StatedRule004
 public import OSR.Toolkit.MagnitudePowerTransfer
+import OSR.Rubi.Chapter01.Section01_02_04_02.ProofsLocallyConstantFactor
 import OSR.SymDeriv
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.PowersOfXOutOfSums
