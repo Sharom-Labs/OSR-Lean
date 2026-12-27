@@ -32,6 +32,7 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation �
 /-- Rubi 4.17.3.0 3.3 #23, with the conditions on its denominators only: only `e f - d g = 0` and `e ≠ 0` is left. -/
 def rubi03_03Rule023TwoLinearPowersTimesPowerOfLinearInLogOfLinearPowerSubstitutionNondegenerateDenominatorConditions : CalculusRule := { rubi03_03Rule023TwoLinearPowersTimesPowerOfLinearInLogOfLinearPowerSubstitutionNondegenerate with
   id := rubi03_03Rule023TwoLinearPowersTimesPowerOfLinearInLogOfLinearPowerSubstitutionNondegenerate.id ++ "DenominatorConditions"
+  legacyId := some "rubi:3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p:20"
   description := "Rubi 4.17.3.0 3.3 #23, with the conditions on its denominators only"
   conditions := [.eq (.app2 .add (.app2 .mul (.var "e") (.var "f")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.var "g"))) (.int 0), .ne (.var "e") (.int 0)] }
 
@@ -264,6 +265,7 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation �
 /-- Rubi 4.17.3.0 3.3 #56, with the conditions on its denominators only: only `l ≠ 0` is left. -/
 def rubi03_03Rule056LinearPowerTimesTwoFactorsOfLinearInLogOfLinearPowerSubstitutionNondegenerateDenominatorConditions : CalculusRule := { rubi03_03Rule056LinearPowerTimesTwoFactorsOfLinearInLogOfLinearPowerSubstitutionNondegenerate with
   id := rubi03_03Rule056LinearPowerTimesTwoFactorsOfLinearInLogOfLinearPowerSubstitutionNondegenerate.id ++ "DenominatorConditions"
+  legacyId := some "rubi:3 Logarithms/3.3 u (a+b log(c (d+e x)^n))^p:46"
   description := "Rubi 4.17.3.0 3.3 #56, with the conditions on its denominators only"
   conditions := [.ne (.var "l") (.int 0)] }
 
