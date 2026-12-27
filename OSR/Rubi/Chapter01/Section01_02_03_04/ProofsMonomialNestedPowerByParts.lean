@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_03_02.ProofsWeightedMonomialNestedPower
+public import OSR.Toolkit.NestedMonomialPrimitive
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedLocallyConstantFactor
 import OSR.Toolkit.LogarithmParts
 
@@ -56,7 +56,9 @@ theorem rubi01_02_03_04Rule113XPowerTimesBinomialPowerTimesPowerOfXPowerSumRewri
     · field_simp [K.ne_zero _ _ ht.1.1, K.ne_zero _ _ ht.1.2.2, hs]
       ring
 
-def binomialNestedMonomialSample := Function.update weightedNestedMonomialSample "d" 2
+def binomialNestedMonomialSample (k : String) : ℂ :=
+  if k = "a" ∨ k = "c" then 0 else if k = "b" ∨ k = "n" then -1 else if k = "p" then -2
+  else if k = "m" ∨ k = "d" then 2 else 1
 
 theorem rubi01_02_03_04Rule113XPowerTimesBinomialPowerTimesPowerOfXPowerSumRewritingMonomialByParts_instance :
     let r := rubi01_02_03_04Rule113XPowerTimesBinomialPowerTimesPowerOfXPowerSumRewritingMonomialByParts
@@ -64,7 +66,7 @@ theorem rubi01_02_03_04Rule113XPowerTimesBinomialPowerTimesPowerOfXPowerSumRewri
     DefinedWithPowers FieldInterpretation.complex PowerExtension.complex binomialNestedMonomialSample r.body := by
   norm_num [rubi01_02_03_04Rule113XPowerTimesBinomialPowerTimesPowerOfXPowerSumRewritingMonomialByParts,
     rubi01_02_03_04Rule113XPowerTimesBinomialPowerTimesPowerOfXPowerSumRewriting, weightedNestedMonomialDivisor,
-    binomialNestedMonomialSample, weightedNestedMonomialSample, nestedMonomialPowerSample, ConditionHoldsWithPowers,
+    binomialNestedMonomialSample, ConditionHoldsWithPowers,
     DefinedWithPowers, evalWithPowers, Expr.closed, FieldInterpretation.complex, PowerExtension.complex,
     Complex.mem_slitPlane_iff, intValue?_eq_some_iff]
   exact ⟨-2, by norm_num⟩

@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_03_01.ProofsMonomialNestedPower
+public import OSR.Toolkit.NestedMonomialPrimitive
 public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedLocallyConstantFactor
 
 @[expose] public noncomputable section
@@ -10,19 +10,6 @@ public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedLocallyConstantFactor
 namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
-
-theorem hasDerivAt_weighted_nested_monomial_pow {𝕜 : Type} [NontriviallyNormedField 𝕜]
-    {I : FieldInterpretation 𝕜} {P : PowerExtension I} (K : PowerDerivativeLaws I P)
-    {t b m n p : 𝕜} (hm : P.powDefined t m) (hn : P.powDefined t n)
-    (hp : P.powDefined (b * P.pow t n) p) :
-    let W := fun v => P.pow v m * P.pow (b * P.pow v n) p
-    HasDerivAt W ((m + n * p) * W t / t) t := by
-  refine ((K.hasDerivAt_pow_div hm).fun_mul (hasDerivAt_nested_monomial_pow K hn hp)).congr_deriv ?_
-  dsimp only
-  ring
-
-def weightedNestedMonomialDivisor : Expr :=
-  .app2 .add (.int 1) (.app2 .add (.var "m") (.app2 .mul (.var "mn") (.var "p")))
 
 def rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewritingMonomialPrimitive : CalculusRule :=
   { rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewriting with
@@ -49,7 +36,8 @@ theorem rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewritingMonomialPrimit
   exact ⟨hF.mono (fun _ hv => ⟨hv, Or.inl hs⟩),
     hasDerivAt_monomial_primitive (K.ne_zero _ _ h.1) hs (hasDerivAt_weighted_nested_monomial_pow K h.1 h.2.1.1 h.2.2)⟩
 
-def weightedNestedMonomialSample := Function.update nestedMonomialPowerSample "m" 2
+def weightedNestedMonomialSample (k : String) : ℂ :=
+  if k = "a" ∨ k = "c" then 0 else if k = "b" ∨ k = "n" then -1 else if k = "p" then -2 else if k = "m" then 2 else 1
 
 theorem rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewritingMonomialPrimitive_instance :
     let r := rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewritingMonomialPrimitive
@@ -57,7 +45,7 @@ theorem rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewritingMonomialPrimit
     DefinedWithPowers FieldInterpretation.complex PowerExtension.complex weightedNestedMonomialSample r.body := by
   norm_num [rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewritingMonomialPrimitive,
     rubi01_02_03_02Rule038XPowerTimesPowerOfXPowerSumRewriting, weightedNestedMonomialDivisor,
-    weightedNestedMonomialSample, nestedMonomialPowerSample, ConditionHoldsWithPowers, DefinedWithPowers,
+    weightedNestedMonomialSample, ConditionHoldsWithPowers, DefinedWithPowers,
     evalWithPowers, Expr.closed, FieldInterpretation.complex, PowerExtension.complex, Complex.mem_slitPlane_iff,
     intValue?_eq_some_iff]
   exact ⟨-2, by norm_num⟩

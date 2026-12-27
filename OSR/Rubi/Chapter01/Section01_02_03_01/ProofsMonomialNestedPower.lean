@@ -1,6 +1,6 @@
 module
 
-public import OSR.FractionalPower.Toolkit
+import OSR.Toolkit.NestedMonomialPrimitive
 public import OSR.Rubi.Chapter01.Section01_02_03_01.StatedLocallyConstantFactor
 
 @[expose] public noncomputable section
@@ -10,24 +10,6 @@ public import OSR.Rubi.Chapter01.Section01_02_03_01.StatedLocallyConstantFactor
 namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
-
-/-- Keep the nested power intact: its logarithmic derivative does not depend on the branch. -/
-theorem hasDerivAt_nested_monomial_pow {𝕜 : Type} [NontriviallyNormedField 𝕜]
-    {I : FieldInterpretation 𝕜} {P : PowerExtension I} (K : PowerDerivativeLaws I P)
-    {t b m p : 𝕜} (hm : P.powDefined t m) (hp : P.powDefined (b * P.pow t m) p) :
-    HasDerivAt (fun v => P.pow (b * P.pow v m) p) (m * p * P.pow (b * P.pow t m) p / t) t := by
-  have hz := K.ne_zero _ _ hp
-  have h := K.hasDerivAt_comp_div (f := fun v => b * P.pow v m) hp ((K.hasDerivAt_pow_div hm).const_mul b)
-  refine h.congr_deriv ?_
-  field_simp [left_ne_zero_of_mul hz, right_ne_zero_of_mul hz, K.ne_zero _ _ hm]
-
-/-- A constant logarithmic slope gives a primitive without selecting a new power branch. -/
-theorem hasDerivAt_monomial_primitive {𝕜 : Type} [NontriviallyNormedField 𝕜]
-    {W : 𝕜 → 𝕜} {t s : 𝕜} (ht : t ≠ 0) (hs : 1 + s ≠ 0)
-    (hW : HasDerivAt W (s * W t / t) t) :
-    HasDerivAt (fun v => v * W v * (1 + s)⁻¹) (W t) t := by
-  refine (((hasDerivAt_id' t).fun_mul hW).mul_const _).congr_deriv ?_
-  field_simp [ht, hs]
 
 /-- Neither a logarithm of the coefficient nor a power of a separately extracted monomial is needed. -/
 def rubi01_02_03_01Rule011PowerOfXPowerSumRewritingMonomialPrimitive : CalculusRule :=
