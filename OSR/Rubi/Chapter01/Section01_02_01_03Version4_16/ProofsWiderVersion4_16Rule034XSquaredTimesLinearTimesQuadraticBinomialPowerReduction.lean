@@ -1,13 +1,9 @@
 module
 
-public import OSR.FractionalPower.Toolkit
-public import OSR.Rubi.Chapter01.Section01_02_01_03Version4_16.ProofsVersion4_16Rule034XSquaredTimesLinearTimesQuadraticBinomialPowerReduction
+public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_02_01_03Version4_16.StatedVersion4_16Rules027To054OfLinear
-import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.QuadraticToolkit
 import OSR.IntegrationFindings
-import OSR.Toolkit.IntegerLiterals
-import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.TrinomialProducts
 import OSR.Toolkit.WeakerConditions
