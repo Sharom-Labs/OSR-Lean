@@ -6535,6 +6535,13 @@
 =6534	At x = 1, a = b = d = e = f = 1, c = 1/2, m = 1/2 and p = −1/2, the radical is √2 and the powers and both remaining integrands are defined over ℝ and ℂ. The coefficient link and exponent-selection tests are unnecessary when the radical is not split.
 =6535	The denominator is e m. At e = 0 (with d = 1), or at m = 0, the same other parameters give a defined input and an undefined coefficient. Those cases are left out of this recurrence.
 =6536	At x = 1, a = b = d = e = f = 1, c = 1/2, m = 1/2 and n = −1/2, the radical is √2 and the powers and both remaining integrands are defined over ℝ and ℂ. The coefficient link and exponent-selection tests are unnecessary when the radical is not split.
+=6537	conditions: The product rule lowers the affine weight and uses the unweighted trigonometric factor as the first subintegrand. No order, parity, inequality or nonzero test is needed: both subintegrals are interpreted where the original powers have values.
+=6538	conditions: The affine order need not be a positive integer. At c+d x or e+f x positive and angle pi/6, with a=2, setting b=0, d=0 or n=-1 makes the printed divisor b d(n+1) vanish even though the source has a value.
+=6539	conditions: The affine order need not be a positive integer. At c+d x or e+f x positive and angle pi/6, setting b=0 or n=-1 makes the printed divisor b(n+1) vanish even though the source has a value.
+=6540	conditions: The affine order need not be a positive integer. At c+d x or e+f x positive and angle pi/6, setting b=0 or n=0 makes the printed divisor b n vanish even though the source has a value. Keep p=1: at p=0 and n=b=1, the derivative still contains the extra tangent or cotangent factor.
+=6541	conditions: Keep f≠0 and m≠-1: at e=1, x=0, setting f=0 or m=-1 makes b f(m+1) vanish while the source has a value. The angle can be constant. The repeated factor uses a²=b²: at a=2, b=1 and angle pi/4 the repeated factor gives the wrong derivative. The equality and the source denominator already force b≠0.
+=6542	conditions: Keep f≠0 and m≠-1: at e=1, x=0, setting f=0 or m=-1 makes b f(m+1) vanish while the source has a value. The angle can be constant. Keep b≠0: at b=0 and a=1 the source has a value and the root argument is 1, but the written coefficient is undefined. Require only that the root have a value (expressed by its self-equality for imaginary-unit substitution). At a=1, b=2 and angle pi/4 the source has a value but the radicand -3 lies outside the root domain.
+=6543	conditions: Keep f≠0 and m≠-1: at e=1, x=0, setting f=0 or m=-1 makes b f(m+1) vanish while the source has a value. The angle can be constant. Keep b≠0: at b=0 and a=i the source has a value and the root argument is 1, but the written coefficient is undefined. Require only that the root have a value (expressed by its self-equality for imaginary-unit substitution). At a=2, b=1 and angle pi/4 the source has a value but the radicand -3 lies outside the root domain.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -22233,3 +22240,24 @@ integration.rubi07_01_04Rule020XPowerTimesPowerOfLinearInArcsinhOverSqrtQuadrati
 integration.rubi07_01_04Rule020XPowerTimesPowerOfLinearInArcsinhOverSqrtQuadraticBinomialReductionListCopyWithUnfactoredRadical	=6536	=6535
 integration.rubi07_03_04Rule087XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhExpansionWithActualQuadraticCoefficient	At x = 1/2, a = b = c = d = e = f = 1, m = p = −1/2 and q = 0, the quadratic base is positive and the retained angle power and both shifted terms are defined over ℝ and ℂ. The formula uses e itself as the quadratic coefficient and has no parameter tests: its f² denominator is nonzero wherever the original monomial power is defined.
 integration.rubi07_03_04Rule088XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArccothExpansionWithActualQuadraticCoefficient	At x = 2, a = b = c = d = e = f = 1, m = p = −1/2 and q = 0, the quadratic base is positive and the retained angle power and both shifted terms are defined over ℝ and ℂ. The formula uses e itself as the quadratic coefficient and has no parameter tests: its f² denominator is nonzero wherever the original monomial power is defined.
+integration.rubi04_07_06Rule014LinearPowerTimesSecPowerTimesTanPowerByPartsWithoutSelectionTests	=6537
+integration.rubi04_07_06Rule015LinearPowerTimesCscPowerTimesCotPowerByPartsWithoutSelectionTests	=6537
+integration.rubi04_07_06Rule017LinearPowerTimesCscPowerTimesSecPowerByPartsWithoutSelectionTests	=6537
+integration.rubi04_07_06Rule019LinearPowerTimesCosTimesPowerOfLinearInSinReductionListCopyWithWrittenDivisors	=6538
+integration.rubi04_07_06Rule020LinearPowerTimesSinTimesPowerOfLinearInCosReductionWithWrittenDivisors	=6538
+integration.rubi04_07_06Rule021LinearPowerTimesSecSquaredTimesPowerOfLinearInTanReductionListCopyWithWrittenDivisors	=6538
+integration.rubi04_07_06Rule022LinearPowerTimesCscSquaredTimesPowerOfLinearInCotReductionWithWrittenDivisors	=6538
+integration.rubi04_07_06Rule023LinearPowerTimesSecTimesTanTimesPowerOfLinearInSecReductionListCopyWithWrittenDivisors	=6538
+integration.rubi04_07_06Rule024LinearPowerTimesCscTimesCotTimesPowerOfLinearInCscReductionWithWrittenDivisors	=6538
+integration.rubi04_07_06Rule001LinearPowerTimesSinPowerTimesCosReductionListCopyWithWrittenDivisors	=6539
+integration.rubi04_07_06Rule002LinearPowerTimesSinTimesCosPowerReductionWithWrittenDivisors	=6539
+integration.rubi04_07_06Rule006LinearPowerTimesSecPowerTimesTanReductionListCopyWithWrittenDivisors	=6540
+integration.rubi04_07_06Rule007LinearPowerTimesCscPowerTimesCotReductionWithWrittenDivisors	=6540
+integration.rubi04_07_06Rule008LinearPowerTimesSecSquaredTimesTanPowerReductionListCopyWithWrittenDivisors	=6539
+integration.rubi04_07_06Rule009LinearPowerTimesCscSquaredTimesCotPowerReductionWithWrittenDivisors	=6539
+integration.rubi04_07_09Rule003LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisors	=6541
+integration.rubi04_07_09Rule004LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors	=6541
+integration.rubi04_07_09Rule005LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisors	=6542
+integration.rubi04_07_09Rule006LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors	=6542
+integration.rubi04_07_09Rule007LinearPowerTimesCosOverLinearInSinReductionWithWrittenDivisors	=6543
+integration.rubi04_07_09Rule008LinearPowerTimesSinOverLinearInCosReductionWithWrittenDivisors	=6543
