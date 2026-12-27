@@ -23,7 +23,7 @@ def rubi06_07_09Rule050PowerOfCoshOfOneOverLinearSubstitutionWithReciprocalDivis
   conditions := [.ne (.var "d") (.int 0)] }
 
 /-- The change of variable never splits or differentiates the hyperbolic power. -/
-private theorem reciprocalHyperbolicSubstitutions {𝕜 : Type} [RCLike 𝕜]
+private theorem reciprocal_hyperbolic_substitutions {𝕜 : Type} [RCLike 𝕜]
     {I : FieldInterpretation 𝕜} {P : PowerExtension I} (K : PowerDerivativeLaws I P) :
   (SubstitutionHoldsForAllExponents I P "x" rubi06_07_09Rule049PowerOfSinhOfOneOverLinearSubstitutionWithReciprocalDivisor.conditions rubi06_07_09Rule049PowerOfSinhOfOneOverLinearSubstitutionWithReciprocalDivisor.body
       rubi06_07_09Rule049PowerOfSinhOfOneOverLinearSubstitutionWithReciprocalDivisor.result rubi06_07_09Rule049PowerOfSinhOfOneOverLinearSubstitutionWithReciprocalDivisor.integrals rubi06_07_09Rule049PowerOfSinhOfOneOverLinearSubstitutionWithReciprocalDivisor.substs) ∧
@@ -51,18 +51,18 @@ private theorem reciprocalHyperbolicSubstitutions {𝕜 : Type} [RCLike 𝕜]
 
 /-- The reciprocal substitution over the reals. -/
 theorem rubi06_07_09Rule049PowerOfSinhOfOneOverLinearSubstitutionWithReciprocalDivisor_holds_real : rubi06_07_09Rule049PowerOfSinhOfOneOverLinearSubstitutionWithReciprocalDivisor.HoldsForAllExponents .real :=
-  (reciprocalHyperbolicSubstitutions PowerDerivativeLaws.real).1
+  (reciprocal_hyperbolic_substitutions PowerDerivativeLaws.real).1
 
 /-- The reciprocal substitution over the complexes. -/
 theorem rubi06_07_09Rule049PowerOfSinhOfOneOverLinearSubstitutionWithReciprocalDivisor_holds_complex : rubi06_07_09Rule049PowerOfSinhOfOneOverLinearSubstitutionWithReciprocalDivisor.HoldsForAllExponents .complex :=
-  (reciprocalHyperbolicSubstitutions PowerDerivativeLaws.complex).1
+  (reciprocal_hyperbolic_substitutions PowerDerivativeLaws.complex).1
 
 /-- The reciprocal substitution over the reals. -/
 theorem rubi06_07_09Rule050PowerOfCoshOfOneOverLinearSubstitutionWithReciprocalDivisor_holds_real : rubi06_07_09Rule050PowerOfCoshOfOneOverLinearSubstitutionWithReciprocalDivisor.HoldsForAllExponents .real :=
-  (reciprocalHyperbolicSubstitutions PowerDerivativeLaws.real).2
+  (reciprocal_hyperbolic_substitutions PowerDerivativeLaws.real).2
 
 /-- The reciprocal substitution over the complexes. -/
 theorem rubi06_07_09Rule050PowerOfCoshOfOneOverLinearSubstitutionWithReciprocalDivisor_holds_complex : rubi06_07_09Rule050PowerOfCoshOfOneOverLinearSubstitutionWithReciprocalDivisor.HoldsForAllExponents .complex :=
-  (reciprocalHyperbolicSubstitutions PowerDerivativeLaws.complex).2
+  (reciprocal_hyperbolic_substitutions PowerDerivativeLaws.complex).2
 
 end OSR.Rubi

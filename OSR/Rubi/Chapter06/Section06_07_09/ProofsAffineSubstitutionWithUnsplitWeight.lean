@@ -32,7 +32,7 @@ def rubi06_07_09Rule083LinearPowerTimesPowerOfCoshOfBinomialInLinearSubstitution
       (.app2 .mul (.app2 .add (.var "x") (.app2 .mul (.int (-1)) (.var "c"))) (.pow (.var "d") (.int (-1)))))) (.var "m"))
     (.pow (.app1 .cosh (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.var "p")))] }
 
-private theorem affineHyperbolicSubstitutions {𝕜 : Type} [RCLike 𝕜]
+private theorem affine_hyperbolic_substitutions {𝕜 : Type} [RCLike 𝕜]
     {I : FieldInterpretation 𝕜} {P : PowerExtension I} (K : PowerDerivativeLaws I P) :
     (SubstitutionHoldsForAllExponents I P "x" rubi06_07_09Rule082LinearPowerTimesPowerOfSinhOfBinomialInLinearSubstitutionWithUnsplitWeight.conditions
       rubi06_07_09Rule082LinearPowerTimesPowerOfSinhOfBinomialInLinearSubstitutionWithUnsplitWeight.body rubi06_07_09Rule082LinearPowerTimesPowerOfSinhOfBinomialInLinearSubstitutionWithUnsplitWeight.result rubi06_07_09Rule082LinearPowerTimesPowerOfSinhOfBinomialInLinearSubstitutionWithUnsplitWeight.integrals rubi06_07_09Rule082LinearPowerTimesPowerOfSinhOfBinomialInLinearSubstitutionWithUnsplitWeight.substs) ∧
@@ -56,18 +56,18 @@ private theorem affineHyperbolicSubstitutions {𝕜 : Type} [RCLike 𝕜]
 
 theorem rubi06_07_09Rule082LinearPowerTimesPowerOfSinhOfBinomialInLinearSubstitutionWithUnsplitWeight_holds_real :
     rubi06_07_09Rule082LinearPowerTimesPowerOfSinhOfBinomialInLinearSubstitutionWithUnsplitWeight.HoldsForAllExponents .real :=
-  (affineHyperbolicSubstitutions PowerDerivativeLaws.real).1
+  (affine_hyperbolic_substitutions PowerDerivativeLaws.real).1
 
 theorem rubi06_07_09Rule082LinearPowerTimesPowerOfSinhOfBinomialInLinearSubstitutionWithUnsplitWeight_holds_complex :
     rubi06_07_09Rule082LinearPowerTimesPowerOfSinhOfBinomialInLinearSubstitutionWithUnsplitWeight.HoldsForAllExponents .complex :=
-  (affineHyperbolicSubstitutions PowerDerivativeLaws.complex).1
+  (affine_hyperbolic_substitutions PowerDerivativeLaws.complex).1
 
 theorem rubi06_07_09Rule083LinearPowerTimesPowerOfCoshOfBinomialInLinearSubstitutionWithUnsplitWeight_holds_real :
     rubi06_07_09Rule083LinearPowerTimesPowerOfCoshOfBinomialInLinearSubstitutionWithUnsplitWeight.HoldsForAllExponents .real :=
-  (affineHyperbolicSubstitutions PowerDerivativeLaws.real).2
+  (affine_hyperbolic_substitutions PowerDerivativeLaws.real).2
 
 theorem rubi06_07_09Rule083LinearPowerTimesPowerOfCoshOfBinomialInLinearSubstitutionWithUnsplitWeight_holds_complex :
     rubi06_07_09Rule083LinearPowerTimesPowerOfCoshOfBinomialInLinearSubstitutionWithUnsplitWeight.HoldsForAllExponents .complex :=
-  (affineHyperbolicSubstitutions PowerDerivativeLaws.complex).2
+  (affine_hyperbolic_substitutions PowerDerivativeLaws.complex).2
 
 end OSR.Rubi
