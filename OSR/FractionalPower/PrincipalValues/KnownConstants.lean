@@ -16,10 +16,21 @@ namespace OSR.FractionalPower
 
 open OSR OSR.Calculus
 
+/-- Expressions that are integers if `e` is: `n` for `(n - 1) / 2`. -/
+def _root_.OSR.Expr.integerConsequences : Expr → List Expr
+  | .app1 .neg a => .app1 .neg a :: a.integerConsequences
+  | .app2 .mul a (.pow (.int n) (.int (-1))) =>
+    .app2 .mul a (.pow (.int n) (.int (-1))) :: if n = 0 then [] else a.integerConsequences
+  | .app2 .div a (.int n) => .app2 .div a (.int n) :: if n = 0 then [] else a.integerConsequences
+  | .app2 .add a b => .app2 .add a b ::
+    if b.isIntegerIf [] then a.integerConsequences else if a.isIntegerIf [] then b.integerConsequences else []
+  | .app2 .sub a b => .app2 .sub a b :: if b.isIntegerIf [] then a.integerConsequences else []
+  | e => [e]
+
 /-- The expressions that a condition of the list makes integers. -/
-def integersIn (cs : List Condition) : List Expr := cs.filterMap fun
-  | .int a => some a
-  | _ => none
+def integersIn (cs : List Condition) : List Expr := cs.flatMap fun
+  | .int a => a.integerConsequences
+  | _ => []
 
 /-- The expressions of which a condition of the list says that they are not integers. -/
 def nonIntegersIn (cs : List Condition) : List Expr := cs.filterMap fun
@@ -417,13 +428,75 @@ theorem hasSign_of_signFrom? {a b : Expr} {s t : Bool} (h : a.signFrom? b s = so
 
 variable {cs : List Condition}
 
+theorem integer_of_mem_integerConsequences (e : Expr) : (∃ k : ℤ, evalWithPowers J Q ρ e = k) →
+    ∀ a ∈ e.integerConsequences, ∃ k : ℤ, evalWithPowers J Q ρ a = k := by
+  have two : ∀ {a : Expr}, a.isIntegerIf [] = true → ∃ k : ℤ, evalWithPowers J Q ρ a = k := fun h =>
+    integer_of_isIntegerIf (fun _ hp => absurd hp List.not_mem_nil) _ h
+  fun_induction Expr.integerConsequences e with
+  | case1 a ih =>
+    rintro ⟨k, hk⟩ c hc
+    rcases List.mem_cons.1 hc with rfl | hc
+    · exact ⟨k, hk⟩
+    · refine ih ⟨-k, ?_⟩ c hc
+      simp only [evalWithPowers] at hk; push_cast; rw [← hk, neg_neg]
+  | case2 a n ih =>
+    rintro ⟨k, hk⟩ c hc
+    rcases List.mem_cons.1 hc with rfl | hc
+    · exact ⟨k, hk⟩
+    split at hc
+    · cases hc
+    · rename_i hn
+      refine ih ⟨k * n, ?_⟩ c hc
+      change evalWithPowers J Q ρ a * ((n : ℂ) ^ (((-1 : ℤ)) : ℂ)) = k at hk
+      rw [Complex.cpow_intCast, zpow_neg_one] at hk
+      push_cast
+      rw [← hk, inv_mul_cancel_right₀ (Int.cast_ne_zero.2 hn)]
+  | case3 a n ih =>
+    rintro ⟨k, hk⟩ c hc
+    rcases List.mem_cons.1 hc with rfl | hc
+    · exact ⟨k, hk⟩
+    split at hc
+    · cases hc
+    · rename_i hn
+      refine ih ⟨k * n, ?_⟩ c hc
+      simp only [evalWithPowers] at hk
+      push_cast
+      rw [← hk, div_mul_cancel₀ _ (Int.cast_ne_zero.2 hn)]
+  | case4 a b iha ihb =>
+    rintro ⟨k, hk⟩ c hc
+    rcases List.mem_cons.1 hc with rfl | hc
+    · exact ⟨k, hk⟩
+    simp only [evalWithPowers] at hk
+    split at hc
+    · rename_i h
+      obtain ⟨m, hm⟩ := two h
+      exact iha ⟨k - m, by push_cast; rw [← hk, hm, add_sub_cancel_right]⟩ c hc
+    · split at hc
+      · rename_i h
+        obtain ⟨m, hm⟩ := two h
+        exact ihb ⟨k - m, by push_cast; rw [← hk, hm, add_sub_cancel_left]⟩ c hc
+      · cases hc
+  | case5 a b ih =>
+    rintro ⟨k, hk⟩ c hc
+    rcases List.mem_cons.1 hc with rfl | hc
+    · exact ⟨k, hk⟩
+    simp only [evalWithPowers] at hk
+    split at hc
+    · rename_i h
+      obtain ⟨m, hm⟩ := two h
+      exact ih ⟨k + m, by push_cast; rw [← hk, hm, sub_add_cancel]⟩ c hc
+    · cases hc
+  | case6 =>
+    intro h c hc
+    obtain rfl := List.mem_singleton.1 hc
+    exact h
+
 theorem integer_of_mem_integersIn (hC : ∀ c ∈ cs, ConditionHoldsWithPrincipalValues J Q .complex ρ c) :
     ∀ e ∈ integersIn cs, ∃ k : ℤ, evalWithPowers J Q ρ e = k := fun e he => by
-  obtain ⟨c, hc, h⟩ := List.mem_filterMap.1 he
+  obtain ⟨c, hc, h⟩ := List.mem_flatMap.1 he
   split at h
-  · obtain rfl := Option.some.inj h
-    obtain ⟨-, k, hk⟩ := hC _ hc
-    exact ⟨k, (FieldInterpretation.toInt?_eq _ _ _).1 hk⟩
+  · obtain ⟨-, k, hk⟩ := hC _ hc
+    exact integer_of_mem_integerConsequences _ ⟨k, (FieldInterpretation.toInt?_eq _ _ _).1 hk⟩ e h
   · cases h
 
 theorem not_integer_of_mem_nonIntegersIn (hC : ∀ c ∈ cs, ConditionHoldsWithPrincipalValues J Q .complex ρ c) :
