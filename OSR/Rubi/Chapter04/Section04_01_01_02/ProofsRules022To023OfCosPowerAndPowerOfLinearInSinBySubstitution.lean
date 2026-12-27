@@ -1,17 +1,19 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter04.Section04_01_01_02.StatedRules001To038
 public import OSR.SymbolicDerivative.Laws
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.SymbolicDerivative.ComplexLaws
 import OSR.SymbolicDerivative.OneIntegral
 import OSR.SymbolicDerivative.RealLaws
 import OSR.Toolkit.IntegerValues
+import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.RealRule
 import OSR.Toolkit.RealTrigRule
+import OSR.Toolkit.Trigonometric
 
 @[expose] public section
 noncomputable section
@@ -49,6 +51,42 @@ theorem rubi04_01_01_02Rule022CosPowerTimesPowerOfLinearInSinSubstitutionExponen
 
 theorem rubi04_01_01_02Rule022CosPowerTimesPowerOfLinearInSinSubstitutionExponentOneCase_holds_complex_integer_exponents : rubi04_01_01_02Rule022CosPowerTimesPowerOfLinearInSinSubstitutionExponentOneCase.Holds .complex :=
   rubi04_01_01_02Rule022CosPowerTimesPowerOfLinearInSinSubstitutionExponentOneCase_holds_of_laws_integer_exponents DerivativeLaws.complex
+
+
+/-- The primitive for one cosine uses the ordinary power rule, without a balance or integer test. -/
+def rubi04_01_01_02Rule022CosPowerTimesPowerOfLinearInSinSubstitutionExponentOneCaseForAllOrders : CalculusRule :=
+  { rubi04_01_01_02Rule022CosPowerTimesPowerOfLinearInSinSubstitutionExponentOneCase with
+    id := "integration.rubi04_01_01_02Rule022CosPowerTimesPowerOfLinearInSinSubstitutionExponentOneCaseForAllOrders"
+    legacyId := some "rubi:4 Trig functions/4.1 Sine/4.1.1.2 (g cos)^p (a+b sin)^m:22"
+    conditions := [.eq (.var "p") (.int 1),
+    .ne (.app2 .mul (.app2 .mul (.var "b") (.var "f")) (.app2 .add (.var "m") (.int 1))) (.int 0)] }
+
+open OSR.FractionalPower OSR.Toolkit in
+private theorem rubi04_01_01_02Rule022CosPowerTimesPowerOfLinearInSinSubstitutionExponentOneCaseForAllOrders_holds_of_laws [CharZero 𝕜] {P : PowerExtension I} (L : InterpretationLaws I P) :
+    AntiderivativeHoldsForAllExponents I P "x" rubi04_01_01_02Rule022CosPowerTimesPowerOfLinearInSinSubstitutionExponentOneCaseForAllOrders.conditions rubi04_01_01_02Rule022CosPowerTimesPowerOfLinearInSinSubstitutionExponentOneCaseForAllOrders.body rubi04_01_01_02Rule022CosPowerTimesPowerOfLinearInSinSubstitutionExponentOneCaseForAllOrders.result := by
+  intro env hc t hF
+  simp [rubi04_01_01_02Rule022CosPowerTimesPowerOfLinearInSinSubstitutionExponentOneCaseForAllOrders, rubi04_01_01_02Rule022CosPowerTimesPowerOfLinearInSinSubstitutionExponentOneCase, powerPOfGTimesCosine, linearInSineOfEPlusFTimesX,
+    linearEPlusFTimesX, linearExpression, bTimesFTimesMPlusOne, exponentPlusOne,
+    ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers] at hc hF ⊢
+  obtain ⟨hp, ⟨hb, hf⟩, hm⟩ := hc
+  rw [hp]
+  have hd := hF.2.mono fun _ h => L.pow.defined_add_one h
+  have hu := hasDerivAt_fieldInterpretation_sin_linear ⟨L.fn.sin, L.fn.cos, L.fn.sq⟩ (env "e") (env "f") t
+  have ha := L.pow.hasDerivAt_comp_div (f := fun v => env "a" + env "b" * I.sin (env "e" + env "f" * v)) hd.self_of_nhds ((hu.const_mul (env "b")).const_add (env "a"))
+  refine ⟨⟨hd, ⟨hb, hf⟩, hm⟩, (((ha.const_mul (env "g")).div_const _)).congr_deriv ?_⟩
+  have h0 := L.pow.ne_zero _ _ hF.2.self_of_nhds
+  rw [L.pow.pow_one, L.pow.pow_add_one _ h0]
+  field_simp
+
+open OSR.FractionalPower OSR.Toolkit in
+theorem rubi04_01_01_02Rule022CosPowerTimesPowerOfLinearInSinSubstitutionExponentOneCaseForAllOrders_holds_real :
+    rubi04_01_01_02Rule022CosPowerTimesPowerOfLinearInSinSubstitutionExponentOneCaseForAllOrders.HoldsForAllExponents .real :=
+  rubi04_01_01_02Rule022CosPowerTimesPowerOfLinearInSinSubstitutionExponentOneCaseForAllOrders_holds_of_laws InterpretationLaws.real
+
+open OSR.FractionalPower OSR.Toolkit in
+theorem rubi04_01_01_02Rule022CosPowerTimesPowerOfLinearInSinSubstitutionExponentOneCaseForAllOrders_holds_complex :
+    rubi04_01_01_02Rule022CosPowerTimesPowerOfLinearInSinSubstitutionExponentOneCaseForAllOrders.HoldsForAllExponents .complex := .of_off_all_cuts (by decide)
+  (rubi04_01_01_02Rule022CosPowerTimesPowerOfLinearInSinSubstitutionExponentOneCaseForAllOrders_holds_of_laws InterpretationLaws.complex)
 
 end
 
