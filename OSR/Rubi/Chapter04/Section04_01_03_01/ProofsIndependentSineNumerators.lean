@@ -112,7 +112,8 @@ theorem rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfL
   holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewritingIndependentNumerator.withDefinedPowers.heads]) rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewritingIndependentNumerator.withDefinedPowers_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewritingIndependentNumerator.withDefinedPowers_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewritingIndependentNumerator.withDefinedPowers]))
 
-theorem rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewritingIndependentNumerator.withDefinedPowers_no_common_real_domain : rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewritingIndependentNumerator.withDefinedPowers.NoCommonRealDomain rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewritingIndependentNumerator.withDefinedPowers.heads := by
+theorem rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewritingIndependentNumerator_no_common_real_domain_without_conditions :
+    CalculusRule.NoCommonRealDomain [] { rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewritingIndependentNumerator.withDefinedPowers with conditions := [] } := by
   refine CalculusRule.noCommonRealDomain_of_not_resultAndIntegrandsDefinedAt fun E _ env _ v hF hO => ?_
   obtain ⟨w, hw, hR, hI⟩ := hO
   have hA : w "A" = env "A" := by rw [hw "A" (by simp [rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewritingIndependentNumerator.withDefinedPowers, rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewriting])]; simp [rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewritingIndependentNumerator.withDefinedPowers, rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewriting]
@@ -214,7 +215,8 @@ theorem rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewritingIndependentNumera
   holdsForAllExponentsWithHeads_reduction_off_branch_cuts ⟨rfl, rfl, rfl, rfl⟩ (by simp [AllHeadsHaveMeaning, rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewritingIndependentNumerator.withDefinedPowers.heads]) rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewritingIndependentNumerator.withDefinedPowers_branch_cuts_thin_complex (.inl rfl)
     fun E => rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewritingIndependentNumerator.withDefinedPowers_holds_of_laws (InterpretationLaws.complexWithHeads E) (restrictedIntegrandHasValueAndPowers_complex E _ _ _ _ _ (by simp [rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewritingIndependentNumerator.withDefinedPowers]))
 
-theorem rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewritingIndependentNumerator.withDefinedPowers_no_common_real_domain : rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewritingIndependentNumerator.withDefinedPowers.NoCommonRealDomain rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewritingIndependentNumerator.withDefinedPowers.heads := by
+theorem rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewritingIndependentNumerator_no_common_real_domain_without_conditions :
+    CalculusRule.NoCommonRealDomain [] { rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewritingIndependentNumerator.withDefinedPowers with conditions := [] } := by
   refine CalculusRule.noCommonRealDomain_of_not_resultAndIntegrandsDefinedAt fun E _ env _ v hF hO => ?_
   obtain ⟨w, hw, hR, hI⟩ := hO
   have hA : w "A" = env "A" := by rw [hw "A" (by simp [rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewritingIndependentNumerator.withDefinedPowers, rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewriting])]; simp [rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewritingIndependentNumerator.withDefinedPowers, rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewriting]
@@ -297,6 +299,10 @@ def rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinea
 
 noncomputable def rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewritingIndependentNumerator.heads : List HeadSemantics := [OSR.Heads.offCutComplex]
 
+theorem rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewritingIndependentNumerator_no_common_real_domain :
+    rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewritingIndependentNumerator.NoCommonRealDomain rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewritingIndependentNumerator.heads :=
+  .of_no_conditions (r := { rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewritingIndependentNumerator.withDefinedPowers with conditions := [] }) rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewritingIndependentNumerator_no_common_real_domain_without_conditions rfl (by decide)
+
 theorem rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewritingIndependentNumerator_holds_complex :
     rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewritingIndependentNumerator.HoldsForAllExponentsWithHeads rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewritingIndependentNumerator.heads .complex :=
   OSR.FractionalPower.holdsForAllExponentsWithHeads_of_constants_off_cut (cs := rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewritingIndependentNumerator.withDefinedPowers.conditions) (by decide) (by simp [rubi04_01_03_01Rule030LinearInSinOverProductOfSinToThreeHalvesAndSqrtOfLinearInSinRewritingIndependentNumerator.withDefinedPowers.heads])
@@ -309,6 +315,10 @@ def rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewritingIndependentNumerator 
     conditions := [.or (.ne (.app2 .mul (.var "d") (.var "f")) (.int 0)) (.offCutComplex (.app2 .add (.app2 .mul (.int (-1)) (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "d")) (.app1 .sin (.var "e")))))] }
 
 noncomputable def rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewritingIndependentNumerator.heads : List HeadSemantics := [OSR.Heads.offCutComplex]
+
+theorem rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewritingIndependentNumerator_no_common_real_domain :
+    rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewritingIndependentNumerator.NoCommonRealDomain rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewritingIndependentNumerator.heads :=
+  .of_no_conditions (r := { rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewritingIndependentNumerator.withDefinedPowers with conditions := [] }) rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewritingIndependentNumerator_no_common_real_domain_without_conditions rfl (by decide)
 
 theorem rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewritingIndependentNumerator_holds_complex :
     rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewritingIndependentNumerator.HoldsForAllExponentsWithHeads rubi04_01_03_01Rule032ThreePowersOfLinearInSinRewritingIndependentNumerator.heads .complex :=
