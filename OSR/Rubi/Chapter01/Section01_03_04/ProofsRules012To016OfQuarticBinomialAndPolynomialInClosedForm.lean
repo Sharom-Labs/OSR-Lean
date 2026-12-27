@@ -4,7 +4,9 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_03_04.StatedRules012To016
 import Mathlib.Tactic.TypeStar
 import OSR.FractionalPower.LiteralPowers
+import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
 import OSR.FractionalPower.WithExt
+import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.TrigonometricValues
 
@@ -178,5 +180,79 @@ theorem rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedForm_not_holds_off
   · rw [(evalWithPowers_eq_and_definedWithPowers_iff_of_hasOnlyIntegerLiteralExponents K _
       (e := rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedForm.result) rfl).2.1]
     norm_num [rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedForm, negativeLeadingSample16, Defined, eval, FieldInterpretation.complex, Complex.mem_slitPlane_iff]
+
+/-- At `x = -1 + 2i`, the input denominator is nonzero, but the first printed arctangent has argument `2i`. -/
+theorem rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedForm_not_holds_complex : ¬rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedForm.HoldsForAllExponents .complex := by
+  have K := PowerDerivativeLaws.complexWithHeads .none
+  let env : String → ℂ := fun s => if s = "b" then -4 else if s = "c" then -1 else if s = "d" then 4
+    else if s = "e" then 9 else if s = "f" then 2 else 1
+  let t : ℂ := -1 + 2 * Complex.I
+  have hK : rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedForm.ConstantsAreOffCuts .none env := by
+    constants_off_cuts [rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedForm, env, Complex.cpow_neg_one, Complex.cpow_ofNat,
+      Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.normSq_apply]
+  apply not_holdsForAllExponents_of_result_not_defined rfl rfl env hK t
+  · intro c hc
+    simp only [rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedForm, List.mem_cons, List.not_mem_nil, or_false] at hc
+    rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      simp only [ConditionHoldsWithPowers] <;>
+      first
+      | refine comparison_of_literal_exponents K _ Eq rfl rfl ?_
+      | refine comparison_of_literal_exponents K _ Ne rfl rfl ?_
+      | refine comparison_of_literal_exponents K _ (fun a b => FieldInterpretation.complex.lt b a) rfl rfl ?_
+    all_goals
+      norm_num [env, Defined, eval, FieldInterpretation.complex]
+  · have h : ContinuousAt (fun x : ℂ => 4 + 9 * x ^ 2 + 2 * x ^ 4 + x ^ 6) t := by fun_prop
+    have near := h (isOpen_ne.mem_nhds (show (fun x : ℂ => 4 + 9 * x ^ 2 + 2 * x ^ 4 + x ^ 6) t ≠ 0 by
+      intro hz; have hzre := congrArg Complex.re hz; norm_num [t, pow_succ, Complex.mul_re, Complex.mul_im] at hzre))
+    filter_upwards [near] with x hx
+    rw [(evalWithPowers_eq_and_definedWithPowers_iff_of_hasOnlyIntegerLiteralExponents K _
+      (e := rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedForm.body) rfl).2.1]
+    change 4 + 9 * x ^ 2 + 2 * x ^ 4 + x ^ 6 ≠ 0 at hx
+    norm_num [rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedForm, env, Defined, eval, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
+      zpow_natCast] at ⊢
+    exact hx
+  · have hs : Real.sqrt 4 = 2 := by rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+    rw [(evalWithPowers_eq_and_definedWithPowers_iff_of_hasOnlyIntegerLiteralExponents K _
+      (e := rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedForm.result) rfl).2.1]
+    norm_num [rubi01_03_04Rule015QuarticTrinomialOverPolynomialClosedForm, env, Defined, eval, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, Complex.cpow_ofNat, complex_sqrt_four, hs,
+      Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.normSq_apply,
+      t, pow_succ, Complex.mul_re, Complex.mul_im]
+
+
+/-- At `x = -1 + 2i`, the input denominator is nonzero, but the first printed arctangent has argument `2i`. -/
+theorem rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedForm_not_holds_complex : ¬rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedForm.HoldsForAllExponents .complex := by
+  have K := PowerDerivativeLaws.complexWithHeads .none
+  let env : String → ℂ := fun s => if s = "a" then 3 else if s = "d" then 4 else if s = "f" then -2 else 1
+  let t : ℂ := -1 + 2 * Complex.I
+  have hK : rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedForm.ConstantsAreOffCuts .none env := by
+    constants_off_cuts [rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedForm, env, Complex.cpow_neg_one, Complex.cpow_ofNat,
+      Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.normSq_apply]
+  apply not_holdsForAllExponents_of_result_not_defined rfl rfl env hK t
+  · intro c hc
+    simp only [rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedForm, List.mem_cons, List.not_mem_nil, or_false] at hc
+    rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+      simp only [ConditionHoldsWithPowers] <;>
+      first
+      | refine comparison_of_literal_exponents K _ Eq rfl rfl ?_
+      | refine comparison_of_literal_exponents K _ Ne rfl rfl ?_
+      | refine comparison_of_literal_exponents K _ (fun a b => FieldInterpretation.complex.lt b a) rfl rfl ?_
+    all_goals
+      norm_num [env, Defined, eval, FieldInterpretation.complex]
+  · have h : ContinuousAt (fun x : ℂ => 4 + x ^ 2 + -(2 * x ^ 4) + x ^ 6) t := by fun_prop
+    have near := h (isOpen_ne.mem_nhds (show (fun x : ℂ => 4 + x ^ 2 + -(2 * x ^ 4) + x ^ 6) t ≠ 0 by
+      intro hz; have hzre := congrArg Complex.re hz; norm_num [t, pow_succ, Complex.mul_re, Complex.mul_im] at hzre))
+    filter_upwards [near] with x hx
+    rw [(evalWithPowers_eq_and_definedWithPowers_iff_of_hasOnlyIntegerLiteralExponents K _
+      (e := rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedForm.body) rfl).2.1]
+    change 4 + x ^ 2 + -(2 * x ^ 4) + x ^ 6 ≠ 0 at hx
+    norm_num [rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedForm, env, Defined, eval, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
+      zpow_natCast] at ⊢
+    exact hx
+  · have hs : Real.sqrt 4 = 2 := by rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
+    rw [(evalWithPowers_eq_and_definedWithPowers_iff_of_hasOnlyIntegerLiteralExponents K _
+      (e := rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedForm.result) rfl).2.1]
+    norm_num [rubi01_03_04Rule016QuarticBinomialOverPolynomialClosedForm, env, Defined, eval, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, Complex.cpow_ofNat, complex_sqrt_four, hs,
+      Complex.mem_slitPlane_iff, Complex.inv_re, Complex.inv_im, Complex.normSq_apply,
+      t, pow_succ, Complex.mul_re, Complex.mul_im]
 
 end OSR.Rubi

@@ -1,10 +1,11 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter08.Section08_09.Lemmas
 public import OSR.Rubi.Chapter08.Section08_09.StatedRules001To043
 public import OSR.Toolkit.ErrorFunctions
 public import OSR.Toolkit.SquareRootCalc
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 
@@ -782,17 +783,6 @@ theorem rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProdu
     (Section08_09.ProductLogarithmDerivativeLaws.complex fun g hg => hE g (by simp_all [rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm.heads, rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm.heads]))
     (SquareRootLaws.complex E) (Section08_09.root_pi_mul_complex E) (ErfDerivativeLaws.complex E) fun z => ⟨(h [z]).1, (h [z]).2.2 trivial⟩
 
-open OSR.Calculus in
-/-- `rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedFormWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm.withConstantsOffCut with id := "integration.rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedFormWithConstantsOffCut" }
-
-/-- The heads of `rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedFormWithConstantsOffCut`. -/
-noncomputable def rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedFormWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm.heads
-
-theorem rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedFormWithConstantsOffCut_holds_complex : OSR.Rubi.rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedFormWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedFormWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm.heads] <;> decide) rubi08_09Rule015OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm_holds_off_all_cuts
-
 theorem rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm_holds_of_laws [CharZero 𝕜] {W : 𝕜 → 𝕜} {D : Set 𝕜}
     (K : PowerDerivativeLaws I P) (wc : Section08_09.ProductLogarithmDerivativeLaws I W D) (rc : SquareRootLaws I)
     (pi_mul : ∀ u, I.rootDefined u 2 → I.rootDefined (I.pi * u) 2 ∧
@@ -871,17 +861,6 @@ theorem rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProdu
   exact rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
     (Section08_09.ProductLogarithmDerivativeLaws.complex fun g hg => hE g (by simp_all [rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm.heads, rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm.heads]))
     (SquareRootLaws.complex E) (Section08_09.root_pi_mul_complex E) (ErfDerivativeLaws.complex E) fun z => ⟨(h [z]).1, (h [z]).2.2 trivial⟩
-
-open OSR.Calculus in
-/-- `rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedFormWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm.withConstantsOffCut with id := "integration.rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedFormWithConstantsOffCut" }
-
-/-- The heads of `rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedFormWithConstantsOffCut`. -/
-noncomputable def rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedFormWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm.heads
-
-theorem rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedFormWithConstantsOffCut_holds_complex : OSR.Rubi.rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedFormWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedFormWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm.heads] <;> decide) rubi08_09Rule016OneOverProductOfSqrtOfProductLogOfLinearAndLinearInProductLogOfLinearClosedForm_holds_off_all_cuts
 
 end
 
