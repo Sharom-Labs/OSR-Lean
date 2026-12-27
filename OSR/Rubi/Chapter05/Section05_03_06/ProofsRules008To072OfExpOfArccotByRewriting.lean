@@ -7,7 +7,6 @@ public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules043To056OfExpOfArcco
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules058To071OfExpOfArccotAndPowersOfQuadraticBinomial
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules072To077AndVersion4_16Rule033WithExpOfArccotOrArccothOfLinear
 import OSR.FractionalPower.PrincipalValues.ConditionsOffCuts
-import OSR.FractionalPower.PrincipalValues.InverseFunctionsOfConstants
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.ArctanByParts
 import OSR.Toolkit.BranchCutConstants
