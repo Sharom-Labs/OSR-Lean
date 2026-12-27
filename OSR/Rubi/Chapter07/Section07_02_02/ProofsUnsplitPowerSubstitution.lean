@@ -4,7 +4,6 @@ public import OSR.Rubi.Chapter07.InverseHyperbolicUnsplitPower
 public import OSR.Rubi.Chapter07.Section07_02_02.StatedRules001To007
 import OSR.FractionalPower.ComplexArccosh
 import OSR.FractionalPower.Functions
-import OSR.FractionalPower.InverseFunctions
 
 /-! # Substitution with an unsplit powered base -/
 

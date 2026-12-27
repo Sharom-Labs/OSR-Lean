@@ -1,9 +1,10 @@
 module
 
-public import OSR.Rubi.Chapter07.ArccoshComplementaryAffinePowers
+public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter07.Section07_02_04.StatedRules001To055
-import Mathlib.Tactic.LinearCombination
-import OSR.FractionalPower.LiteralPowers
+import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.Toolkit
+import OSR.Rubi.Chapter07.ArccoshComplementaryAffinePowers
 
 /-! # Combining complementary affine powers -/
 
