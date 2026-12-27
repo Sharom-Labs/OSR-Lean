@@ -164,12 +164,13 @@ macro "stationary_weight_domain" "with" sample:ident "[" rs:Lean.Parser.Tactic.s
     simp [$rs,*, HasValueOffCuts, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, Expr.variesWith,
       Expr.varList, evalWithPowers, $sample:ident, Expr.closed, FieldInterpretation.withHeadInterpretation,
       FieldInterpretation.complex, PowerExtension.complexWithHeads, Complex.cpow_zero, Complex.cpow_one, hv,
-      PrincipalDomain.complex, Int.cast_ofNat, Int.cast_neg, Int.cast_one]
+      PrincipalDomain.complex, ComplexFunctions.sqrt, Int.cast_ofNat, Int.cast_neg, Int.cast_one]
     repeat' apply And.intro
     all_goals
       first
       | exact Or.inr ⟨1, Int.cast_one.symm⟩
       | exact Or.inr ⟨hlin', 1, Int.cast_one.symm⟩
+      | exact Or.inr ⟨hlin', 0, Int.cast_zero.symm⟩
       | exact Or.inl ⟨2, hI2⟩
 
       | exact Or.inl ⟨2, hI2, by omega⟩
