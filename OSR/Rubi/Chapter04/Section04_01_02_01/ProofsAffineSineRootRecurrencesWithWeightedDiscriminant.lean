@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules001To102
+public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules032To047OfTwoPowersOfLinearInSin
 public import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.CarriedIntegrand
 import OSR.Toolkit.SubstitutionRule

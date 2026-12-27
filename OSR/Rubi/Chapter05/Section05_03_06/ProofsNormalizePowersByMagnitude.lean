@@ -41,7 +41,7 @@ private theorem factor_magnitude {𝕜 : Type} [RCLike 𝕜]
     _ = P.pow (z * (I.fn .abs z)⁻¹) p * (P.pow (I.fn .abs a) p * P.pow (I.fn .abs b) p) := by ring
     _ = P.pow z p := by rw [← S.mulPow ha hb, ← S.absMul, ← he, hsplit]
 
-private theorem realMagnitude (E : HeadInterpretation ℝ) :
+private theorem real_magnitude (E : HeadInterpretation ℝ) :
     Laws (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) where
   absDefined := MagnitudePowerTransfer.real.absDefined
   pos := MagnitudePowerTransfer.real.pos
@@ -51,7 +51,7 @@ private theorem realMagnitude (E : HeadInterpretation ℝ) :
   mulPow := MagnitudePowerTransfer.real.mulPow
   addPow := MagnitudePowerTransfer.real.addPow
 
-private theorem complexMagnitude (E : HeadInterpretation ℂ) :
+private theorem complex_magnitude (E : HeadInterpretation ℂ) :
     Laws (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) where
   absDefined := MagnitudePowerTransfer.complex.absDefined
   pos := MagnitudePowerTransfer.complex.pos
@@ -100,12 +100,12 @@ private theorem rubi05_03_06Rule031NormalizePowerByMagnitude_holds_of_laws {𝕜
 theorem rubi05_03_06Rule031NormalizePowerByMagnitude_holds_real :
     CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule031NormalizePowerByMagnitude.heads rubi05_03_06Rule031NormalizePowerByMagnitude .real :=
   ⟨by simp [rubi05_03_06Rule031NormalizePowerByMagnitude.heads, AllHeadsHaveMeaning], fun E _ =>
-    rubi05_03_06Rule031NormalizePowerByMagnitude_holds_of_laws (InterpretationLaws.realWithHeads E) (realMagnitude E)⟩
+    rubi05_03_06Rule031NormalizePowerByMagnitude_holds_of_laws (InterpretationLaws.realWithHeads E) (real_magnitude E)⟩
 
 theorem rubi05_03_06Rule031NormalizePowerByMagnitude_holds_complex :
     CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule031NormalizePowerByMagnitude.heads rubi05_03_06Rule031NormalizePowerByMagnitude .complex :=
   ⟨by simp [rubi05_03_06Rule031NormalizePowerByMagnitude.heads, AllHeadsHaveMeaning], fun E _ =>
-    rubi05_03_06Rule031NormalizePowerByMagnitude_holds_of_laws (InterpretationLaws.complexWithHeads E) (complexMagnitude E)⟩
+    rubi05_03_06Rule031NormalizePowerByMagnitude_holds_of_laws (InterpretationLaws.complexWithHeads E) (complex_magnitude E)⟩
 
 /-- Normalize the magnitude but retain the phase of the original power. -/
 def rubi05_03_06Rule050NormalizePowerByMagnitude : CalculusRule where
@@ -155,12 +155,12 @@ private theorem rubi05_03_06Rule050NormalizePowerByMagnitude_holds_of_laws {𝕜
 theorem rubi05_03_06Rule050NormalizePowerByMagnitude_holds_real :
     CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule050NormalizePowerByMagnitude.heads rubi05_03_06Rule050NormalizePowerByMagnitude .real :=
   ⟨by simp [rubi05_03_06Rule050NormalizePowerByMagnitude.heads, AllHeadsHaveMeaning], fun E _ =>
-    rubi05_03_06Rule050NormalizePowerByMagnitude_holds_of_laws (InterpretationLaws.realWithHeads E) (realMagnitude E)⟩
+    rubi05_03_06Rule050NormalizePowerByMagnitude_holds_of_laws (InterpretationLaws.realWithHeads E) (real_magnitude E)⟩
 
 theorem rubi05_03_06Rule050NormalizePowerByMagnitude_holds_complex :
     CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_06Rule050NormalizePowerByMagnitude.heads rubi05_03_06Rule050NormalizePowerByMagnitude .complex :=
   ⟨by simp [rubi05_03_06Rule050NormalizePowerByMagnitude.heads, AllHeadsHaveMeaning], fun E _ =>
-    rubi05_03_06Rule050NormalizePowerByMagnitude_holds_of_laws (InterpretationLaws.complexWithHeads E) (complexMagnitude E)⟩
+    rubi05_03_06Rule050NormalizePowerByMagnitude_holds_of_laws (InterpretationLaws.complexWithHeads E) (complex_magnitude E)⟩
 
 
 example :
