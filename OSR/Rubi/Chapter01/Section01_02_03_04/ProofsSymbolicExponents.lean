@@ -1,9 +1,9 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules001To115AndUnreleasedRules119To120AndVersion4_16Rules011To084
+public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules001To022OfXPowerTimesPowersOfBinomialAndTrinomial
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules003To114AndVersion4_16Rules079To080
-public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules023To024
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules015To099
+public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules023To024
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedSymbolicExponents
 public import OSR.Toolkit.LinearCombinationNear
 import OSR.Toolkit.AbsoluteFactors

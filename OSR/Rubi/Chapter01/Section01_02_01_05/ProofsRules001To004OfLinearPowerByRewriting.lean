@@ -1,7 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules001To088AndUnreleasedRules129To137AndVersion4_16Rules001To128
-public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules001To118
+public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules001To024WithPowersOfLinearAndQuadratic
 public import OSR.Rubi.Chapter01.Section01_02_01_04.StatedRules001To041
 public import OSR.Rubi.Chapter01.Section01_02_01_05.StatedRules001To027WithPowersOfQuadratic
 public import OSR.Toolkit.General

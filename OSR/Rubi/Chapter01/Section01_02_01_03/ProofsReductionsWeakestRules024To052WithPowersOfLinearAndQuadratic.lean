@@ -1,6 +1,8 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules001To118
+public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules001To024WithPowersOfLinearAndQuadratic
+public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules025To042WithPowersOfLinearAndQuadratic
+public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules043To060WithPowersOfLinear
 public import OSR.Toolkit.HalfShift
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic

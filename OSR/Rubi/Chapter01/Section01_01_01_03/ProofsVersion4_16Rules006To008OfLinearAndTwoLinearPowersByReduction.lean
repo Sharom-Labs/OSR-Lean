@@ -1,7 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01.Lemmas
-public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules001To081AndUnreleasedRules070To072AndVersion4_16Rules001To069
+public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedVersion4_16Rules006To021WithPowersOfLinear
 public import OSR.SymDeriv
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
