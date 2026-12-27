@@ -1,7 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter07.Section07_02_04.StatedRules010To051AndUnreleasedRules047To050
-import OSR.FractionalPower.ComplexArccosh
+import OSR.Toolkit.ReductionScale
 import OSR.Toolkit.SharedIntegrals
 
 /-! # Integration by parts with the unshifted weight -/
@@ -23,6 +23,9 @@ def rubi07_02_04Rule011XPowerTimesQuadraticBinomialPowerTimesLinearInArccoshByPa
     integrals := [("I1", (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .add (.var "d") (.app2 .mul (.var "e") (.pow (.var "x") (.int 2)))) (.var "p")))),
       ("I2", .app2 .mul (.var "I1") (.pow (.app2 .mul (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.var "c") (.var "x"))) (.int 2)) (.app2 .root (.app2 .add (.int (-1)) (.app2 .mul (.var "c") (.var "x"))) (.int 2))) (.int (-1))))]
     description := "Integrate by parts without shifting or factoring the weight" }
+
+/-- No registered heads occur in this rule. -/
+def rubi07_02_04Rule011XPowerTimesQuadraticBinomialPowerTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight.heads : List HeadSemantics := []
 
 private theorem rubi07_02_04Rule011XPowerTimesQuadraticBinomialPowerTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (ic : InverseFunctionDerivativeLaws I) (hc : ArccoshDerivativeLaws I) :
     SharedIntegralReductionHoldsForAllExponents I P "x" rubi07_02_04Rule011XPowerTimesQuadraticBinomialPowerTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight.conditions rubi07_02_04Rule011XPowerTimesQuadraticBinomialPowerTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight.body rubi07_02_04Rule011XPowerTimesQuadraticBinomialPowerTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight.result rubi07_02_04Rule011XPowerTimesQuadraticBinomialPowerTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight.integrals := by
@@ -56,11 +59,15 @@ private theorem rubi07_02_04Rule011XPowerTimesQuadraticBinomialPowerTimesLinearI
   repeat' apply And.intro
   all_goals first | assumption | tauto | ring1
 
-theorem rubi07_02_04Rule011XPowerTimesQuadraticBinomialPowerTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight_holds_real : rubi07_02_04Rule011XPowerTimesQuadraticBinomialPowerTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight.HoldsForAllExponents .real :=
-  rubi07_02_04Rule011XPowerTimesQuadraticBinomialPowerTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight_holds_of_laws .real (InverseFunctionDerivativeLaws.real) (ArccoshDerivativeLaws.real)
+theorem rubi07_02_04Rule011XPowerTimesQuadraticBinomialPowerTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight_holds_real :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_04Rule011XPowerTimesQuadraticBinomialPowerTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight.heads rubi07_02_04Rule011XPowerTimesQuadraticBinomialPowerTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi07_02_04Rule011XPowerTimesQuadraticBinomialPowerTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight.heads], fun E _ =>
+    rubi07_02_04Rule011XPowerTimesQuadraticBinomialPowerTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight_holds_of_laws (.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E) (ArccoshDerivativeLaws.real_with_heads E)⟩
 
-theorem rubi07_02_04Rule011XPowerTimesQuadraticBinomialPowerTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight_holds_complex : rubi07_02_04Rule011XPowerTimesQuadraticBinomialPowerTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight.HoldsForAllExponents .complex :=
-  rubi07_02_04Rule011XPowerTimesQuadraticBinomialPowerTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight_holds_of_laws .complex (InverseFunctionDerivativeLaws.complex) (ArccoshDerivativeLaws.complex)
+theorem rubi07_02_04Rule011XPowerTimesQuadraticBinomialPowerTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_04Rule011XPowerTimesQuadraticBinomialPowerTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight.heads rubi07_02_04Rule011XPowerTimesQuadraticBinomialPowerTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi07_02_04Rule011XPowerTimesQuadraticBinomialPowerTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight.heads], fun E _ =>
+    rubi07_02_04Rule011XPowerTimesQuadraticBinomialPowerTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight_holds_of_laws (.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E) (ArccoshDerivativeLaws.complex_with_heads E)⟩
 
 /-- Keep the original weight and put the inverse-angle derivative inside the second integral. -/
 def rubi07_02_04Rule012XPowerTimesTwoLinearPowersTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight : CalculusRule :=
@@ -71,6 +78,9 @@ def rubi07_02_04Rule012XPowerTimesTwoLinearPowersTimesLinearInArccoshByPartsWith
     integrals := [("I1", (.app2 .mul (.app2 .mul (.pow (.var "x") (.var "m")) (.pow (.app2 .add (.var "d1") (.app2 .mul (.var "e1") (.var "x"))) (.var "p"))) (.pow (.app2 .add (.var "d2") (.app2 .mul (.var "e2") (.var "x"))) (.var "p")))),
       ("I2", .app2 .mul (.var "I1") (.pow (.app2 .mul (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.var "c") (.var "x"))) (.int 2)) (.app2 .root (.app2 .add (.int (-1)) (.app2 .mul (.var "c") (.var "x"))) (.int 2))) (.int (-1))))]
     description := "Integrate by parts without shifting or factoring the weight" }
+
+/-- No registered heads occur in this rule. -/
+def rubi07_02_04Rule012XPowerTimesTwoLinearPowersTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight.heads : List HeadSemantics := []
 
 private theorem rubi07_02_04Rule012XPowerTimesTwoLinearPowersTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (ic : InverseFunctionDerivativeLaws I) (hc : ArccoshDerivativeLaws I) :
     SharedIntegralReductionHoldsForAllExponents I P "x" rubi07_02_04Rule012XPowerTimesTwoLinearPowersTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight.conditions rubi07_02_04Rule012XPowerTimesTwoLinearPowersTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight.body rubi07_02_04Rule012XPowerTimesTwoLinearPowersTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight.result rubi07_02_04Rule012XPowerTimesTwoLinearPowersTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight.integrals := by
@@ -104,10 +114,14 @@ private theorem rubi07_02_04Rule012XPowerTimesTwoLinearPowersTimesLinearInArccos
   repeat' apply And.intro
   all_goals first | assumption | tauto | ring1
 
-theorem rubi07_02_04Rule012XPowerTimesTwoLinearPowersTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight_holds_real : rubi07_02_04Rule012XPowerTimesTwoLinearPowersTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight.HoldsForAllExponents .real :=
-  rubi07_02_04Rule012XPowerTimesTwoLinearPowersTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight_holds_of_laws .real (InverseFunctionDerivativeLaws.real) (ArccoshDerivativeLaws.real)
+theorem rubi07_02_04Rule012XPowerTimesTwoLinearPowersTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight_holds_real :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_04Rule012XPowerTimesTwoLinearPowersTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight.heads rubi07_02_04Rule012XPowerTimesTwoLinearPowersTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi07_02_04Rule012XPowerTimesTwoLinearPowersTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight.heads], fun E _ =>
+    rubi07_02_04Rule012XPowerTimesTwoLinearPowersTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight_holds_of_laws (.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E) (ArccoshDerivativeLaws.real_with_heads E)⟩
 
-theorem rubi07_02_04Rule012XPowerTimesTwoLinearPowersTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight_holds_complex : rubi07_02_04Rule012XPowerTimesTwoLinearPowersTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight.HoldsForAllExponents .complex :=
-  rubi07_02_04Rule012XPowerTimesTwoLinearPowersTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight_holds_of_laws .complex (InverseFunctionDerivativeLaws.complex) (ArccoshDerivativeLaws.complex)
+theorem rubi07_02_04Rule012XPowerTimesTwoLinearPowersTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi07_02_04Rule012XPowerTimesTwoLinearPowersTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight.heads rubi07_02_04Rule012XPowerTimesTwoLinearPowersTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi07_02_04Rule012XPowerTimesTwoLinearPowersTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight.heads], fun E _ =>
+    rubi07_02_04Rule012XPowerTimesTwoLinearPowersTimesLinearInArccoshByPartsWithUnshiftedIntegralWeight_holds_of_laws (.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E) (ArccoshDerivativeLaws.complex_with_heads E)⟩
 
 end OSR.Rubi

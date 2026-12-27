@@ -23,6 +23,9 @@ def rubi07_01_04Rule008XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinhByPa
       ("I2", .app2 .mul (.var "I1") (.pow (.app2 .root (.app2 .add (.int 1) (.app2 .mul (.pow (.var "c") (.int 2)) (.pow (.var "x") (.int 2)))) (.int 2)) (.int (-1))))]
     description := "Integrate by parts without shifting or factoring the weight" }
 
+/-- No registered heads occur in this rule. -/
+def rubi07_01_04Rule008XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinhByPartsWithUnshiftedIntegralWeight.heads : List HeadSemantics := []
+
 private theorem rubi07_01_04Rule008XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinhByPartsWithUnshiftedIntegralWeight_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (ic : InverseFunctionDerivativeLaws I) :
     SharedIntegralReductionHoldsForAllExponents I P "x" rubi07_01_04Rule008XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinhByPartsWithUnshiftedIntegralWeight.conditions rubi07_01_04Rule008XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinhByPartsWithUnshiftedIntegralWeight.body rubi07_01_04Rule008XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinhByPartsWithUnshiftedIntegralWeight.result rubi07_01_04Rule008XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinhByPartsWithUnshiftedIntegralWeight.integrals := by
   refine L.shared_integral_reduction_holds (V := (.app2 .add (.var "a") (.app2 .mul (.var "b") (.app1 .arcsinh
@@ -53,10 +56,14 @@ private theorem rubi07_01_04Rule008XPowerTimesQuadraticBinomialPowerTimesLinearI
   repeat' apply And.intro
   all_goals first | assumption | tauto | ring1 | (simp only [e0]; field_simp; ring1)
 
-theorem rubi07_01_04Rule008XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinhByPartsWithUnshiftedIntegralWeight_holds_real : rubi07_01_04Rule008XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinhByPartsWithUnshiftedIntegralWeight.HoldsForAllExponents .real :=
-  rubi07_01_04Rule008XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinhByPartsWithUnshiftedIntegralWeight_holds_of_laws .real (InverseFunctionDerivativeLaws.real)
+theorem rubi07_01_04Rule008XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinhByPartsWithUnshiftedIntegralWeight_holds_real :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_04Rule008XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinhByPartsWithUnshiftedIntegralWeight.heads rubi07_01_04Rule008XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinhByPartsWithUnshiftedIntegralWeight .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi07_01_04Rule008XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinhByPartsWithUnshiftedIntegralWeight.heads], fun E _ =>
+    rubi07_01_04Rule008XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinhByPartsWithUnshiftedIntegralWeight_holds_of_laws (.realWithHeads E) (InverseFunctionDerivativeLaws.real_with_heads E)⟩
 
-theorem rubi07_01_04Rule008XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinhByPartsWithUnshiftedIntegralWeight_holds_complex : rubi07_01_04Rule008XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinhByPartsWithUnshiftedIntegralWeight.HoldsForAllExponents .complex :=
-  rubi07_01_04Rule008XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinhByPartsWithUnshiftedIntegralWeight_holds_of_laws .complex (InverseFunctionDerivativeLaws.complex)
+theorem rubi07_01_04Rule008XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinhByPartsWithUnshiftedIntegralWeight_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi07_01_04Rule008XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinhByPartsWithUnshiftedIntegralWeight.heads rubi07_01_04Rule008XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinhByPartsWithUnshiftedIntegralWeight .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi07_01_04Rule008XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinhByPartsWithUnshiftedIntegralWeight.heads], fun E _ =>
+    rubi07_01_04Rule008XPowerTimesQuadraticBinomialPowerTimesLinearInArcsinhByPartsWithUnshiftedIntegralWeight_holds_of_laws (.complexWithHeads E) (InverseFunctionDerivativeLaws.complex_with_heads E)⟩
 
 end OSR.Rubi

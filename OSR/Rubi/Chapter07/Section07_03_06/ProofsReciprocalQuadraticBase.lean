@@ -60,6 +60,9 @@ def rubi07_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunct
     integrals := [("I1", .app2 .mul (.app2 .mul (.fn "u" (.args [.var "x"])) (.pow base (.var "p"))) weight)]
     description := "Clear the reciprocal inside the power without a coefficient link" }
 
+/-- No registered heads occur in this rule. -/
+def rubi07_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactorWithUnsplitReciprocalBase.heads : List HeadSemantics := []
+
 private theorem rubi07_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactorWithUnsplitReciprocalBase_holds_of_laws
     {𝕜 : Type} [NontriviallyNormedField 𝕜] [CharZero 𝕜]
     {I : FieldInterpretation 𝕜} {P : PowerExtension I} (L : InterpretationLaws I P) :
@@ -73,11 +76,13 @@ private theorem rubi07_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanhRe
   exact ⟨⟨⟨hu, hx, hp⟩, hA⟩, rfl⟩
 
 theorem rubi07_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactorWithUnsplitReciprocalBase_holds_real :
-    rubi07_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactorWithUnsplitReciprocalBase.HoldsForAllExponents .real :=
-  rubi07_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactorWithUnsplitReciprocalBase_holds_of_laws .real
+    CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactorWithUnsplitReciprocalBase.heads rubi07_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactorWithUnsplitReciprocalBase .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi07_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactorWithUnsplitReciprocalBase.heads], fun E _ =>
+    rubi07_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactorWithUnsplitReciprocalBase_holds_of_laws (.realWithHeads E)⟩
 
 theorem rubi07_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactorWithUnsplitReciprocalBase_holds_complex :
-    rubi07_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactorWithUnsplitReciprocalBase.HoldsForAllExponents .complex :=
-  rubi07_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactorWithUnsplitReciprocalBase_holds_of_laws .complex
+    CalculusRule.HoldsForAllExponentsWithHeads rubi07_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactorWithUnsplitReciprocalBase.heads rubi07_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactorWithUnsplitReciprocalBase .complex :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi07_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactorWithUnsplitReciprocalBase.heads], fun E _ =>
+    rubi07_03_06Rule036FunctionTimesBinomialPowerTimesExpOfArctanhRewritingFunctionFactorWithUnsplitReciprocalBase_holds_of_laws (.complexWithHeads E)⟩
 
 end OSR.Rubi
