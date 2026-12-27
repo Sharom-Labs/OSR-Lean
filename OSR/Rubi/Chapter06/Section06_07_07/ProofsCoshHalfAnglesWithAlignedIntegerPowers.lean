@@ -3,6 +3,7 @@ module
 public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter06.Section06_07_07.StatedRules001To040
 import OSR.Toolkit.LinearCombinationFunctions
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section
 
@@ -73,16 +74,68 @@ theorem rubi06_07_07Rule032ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWit
 theorem rubi06_07_07Rule032ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers_holds_off_all_cuts : rubi06_07_07Rule032ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers.HoldsOffAllCuts .complex :=
   rubi06_07_07Rule032ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers_holds_of_laws FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex TrigAndExpLaws.complex
 
-open OSR.Calculus in
-/-- `rubi06_07_07Rule032ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi06_07_07Rule032ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowersWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi06_07_07Rule032ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers.withConstantsOffCut with id := "integration.rubi06_07_07Rule032ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowersWithConstantsOffCut" }
 
-/-- The heads of `rubi06_07_07Rule032ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowersWithConstantsOffCut`. -/
-noncomputable def rubi06_07_07Rule032ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowersWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: []
-
-theorem rubi06_07_07Rule032ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowersWithConstantsOffCut_holds_complex : OSR.Rubi.rubi06_07_07Rule032ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowersWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi06_07_07Rule032ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowersWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut_of_no_heads rfl (by decide) (by decide) rubi06_07_07Rule032ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers_holds_off_all_cuts
+theorem rubi06_07_07Rule032ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers_holds_complex :
+    rubi06_07_07Rule032ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers.HoldsForAllExponents .complex := by
+  intro env hc t hF
+  let I := FieldInterpretation.complex
+  have L := InterpretationLaws.complex
+  have he := hc _ (List.mem_cons_self ..)
+  have hm := hc _ (by simp [rubi06_07_07Rule032ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers] : (.int (.var "m")) ∈ rubi06_07_07Rule032ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers.conditions)
+  have hn := hc _ (by simp [rubi06_07_07Rule032ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers] : (.eq (.app2 .add (.var "m") (.var "n")) (.int 0)) ∈ rubi06_07_07Rule032ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers.conditions)
+  refine ⟨fun i hi => ?_, fun Φ hΦ => ?_⟩
+  · change i ∈ rubi06_07_07Rule032ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers.integrals at hi
+    obtain rfl : i = rubi06_07_07Rule032ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers.integrals.head! := by simpa [rubi06_07_07Rule032ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers, rubi06_07_07Rule032ExpTimesSinhPowerTimesPowerOfLinearInCoshRewriting] using hi
+    filter_upwards [hF] with v hv
+    simp [rubi06_07_07Rule032ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers, rubi06_07_07Rule032ExpTimesSinhPowerTimesPowerOfLinearInCoshRewriting, CalculusRule.residualIntegralHoles, CalculusRule.varyingVariables, HasValueOffCuts,
+      Expr.variesWith, Expr.varList, evalWithPowers, PrincipalDomain.complex, L.pow.pow_neg_one, L.fn.sinh_def, L.fn.cosh_def] at hv ⊢
+    obtain ⟨⟨hf, hs⟩, hb⟩ := hv
+    have hm' : ∃ j : ℤ, env "m" = j := by
+      obtain ⟨j, hj⟩ := hm.2
+      exact ⟨j, (I.toInt?_eq _ _).1 hj⟩
+    obtain ⟨j, hj⟩ := hm'
+    let u := env "d" * (2 : ℂ)⁻¹ + env "e" * v * (2 : ℂ)⁻¹
+    have hu : env "d" + env "e" * v = 2 * u := by dsimp [u]; ring
+    have hs' := L.pow.ne_zero _ _ hs
+    change I.fn .sinh (env "d" + env "e" * v) ≠ 0 at hs'
+    rw [(L.fn.cosh_two_mul_and_sinh_two_mul _ _ hu).2] at hs'
+    have hS : I.fn .sinh u ≠ 0 := right_ne_zero_of_mul (left_ne_zero_of_mul hs')
+    have hC : I.fn .cosh u ≠ 0 := right_ne_zero_of_mul hs'
+    refine ⟨hf, L.fn.tanh_of _ hC, ?_⟩
+    rw [show env "m" = (j : ℂ) from hj]
+    simpa only [L.fn.tanh_eq] using L.pow.int_defined (I.fn .sinh u * (I.fn .cosh u)⁻¹) j
+      (mul_ne_zero hS (inv_ne_zero hC))
+  · have h := hΦ rubi06_07_07Rule032ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers.integrals.head! (by simp [rubi06_07_07Rule032ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers, rubi06_07_07Rule032ExpTimesSinhPowerTimesPowerOfLinearInCoshRewriting])
+    simp [rubi06_07_07Rule032ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers, rubi06_07_07Rule032ExpTimesSinhPowerTimesPowerOfLinearInCoshRewriting, CalculusRule.residualIntegralHoles, CalculusRule.varyingVariables, HasValueOffCuts, Expr.variesWith, Expr.varList,
+      evalWithPowers, assignmentWithIntegralValues, PrincipalDomain.complex, L.pow.pow_neg_one, L.fn.sinh_def, L.fn.cosh_def] at hF h ⊢
+    simp [ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers, PrincipalDomain.complex] at he hn
+    obtain ⟨j, hj⟩ := hm.2
+    have hj := (I.toInt?_eq _ _).1 hj
+    change env "m" = (j : ℂ) at hj
+    have hn' : env "n" = ((-j : ℤ) : ℂ) := by push_cast; linear_combination hn - hj
+    let u := env "d" * (2 : ℂ)⁻¹ + env "e" * t * (2 : ℂ)⁻¹
+    have hu : env "d" + env "e" * t = 2 * u := by dsimp [u]; ring
+    obtain ⟨hc2, hs2⟩ := L.fn.cosh_two_mul_and_sinh_two_mul _ _ hu
+    have hb := L.pow.ne_zero _ _ hF.2.self_of_nhds
+    have hb' : env "f" + env "g" * I.fn .cosh (env "d" + env "e" * t) =
+        2 * env "g" * I.fn .cosh u ^ 2 := by
+      rw [hc2]
+      have hsquare := L.fn.hsq u
+      change I.fn .cosh u ^ 2 = 1 + I.fn .sinh u ^ 2 at hsquare
+      change env "f" + env "g" * (1 + 2 * I.fn .sinh u ^ 2) = _
+      linear_combination he - 2 * env "g" * hsquare
+    rw [hb'] at hb ⊢
+    have hg := right_ne_zero_of_mul (left_ne_zero_of_mul hb)
+    have hz := pow_ne_zero_iff (n := 2) (by decide) |>.1 (right_ne_zero_of_mul hb)
+    refine ⟨hg, (h.const_mul _).congr_deriv ?_⟩
+    rw [hj, hn', hs2, L.fn.tanh_eq]
+    simp only [L.pow.pow_int, zpow_neg]
+    rw [← inv_zpow, ← inv_zpow]
+    have hratio : 2 * I.fn .sinh u * I.fn .cosh u * (2 * env "g" * I.fn .cosh u ^ 2)⁻¹ = (env "g")⁻¹ * (I.fn .sinh u * (I.fn .cosh u)⁻¹) := by field_simp
+    have hpow := congrArg (fun z : ℂ => z ^ j) hratio
+    simp only [mul_zpow] at hpow ⊢
+    dsimp [I, u] at hpow ⊢
+    linear_combination -(PowerExtension.complex.pow (env "F") (env "c" * (env "a" + env "b" * t))) * hpow
 
 /-- Keep the algebraic alignment and integer power used in the split, not the selection tests. -/
 def rubi06_07_07Rule033ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers : CalculusRule := { rubi06_07_07Rule033ExpTimesSinhPowerTimesPowerOfLinearInCoshRewriting with
@@ -142,15 +195,64 @@ theorem rubi06_07_07Rule033ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWit
 
 theorem rubi06_07_07Rule033ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers_holds_off_all_cuts : rubi06_07_07Rule033ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers.HoldsOffAllCuts .complex := rubi06_07_07Rule033ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers_holds_of_laws InverseFunctionLawsNearPoint.complex
 
-open OSR.Calculus in
-/-- `rubi06_07_07Rule033ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi06_07_07Rule033ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowersWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi06_07_07Rule033ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers.withConstantsOffCut with id := "integration.rubi06_07_07Rule033ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowersWithConstantsOffCut" }
 
-/-- The heads of `rubi06_07_07Rule033ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowersWithConstantsOffCut`. -/
-noncomputable def rubi06_07_07Rule033ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowersWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: []
-
-theorem rubi06_07_07Rule033ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowersWithConstantsOffCut_holds_complex : OSR.Rubi.rubi06_07_07Rule033ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowersWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi06_07_07Rule033ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowersWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut_of_no_heads rfl (by decide) (by decide) rubi06_07_07Rule033ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers_holds_off_all_cuts
+theorem rubi06_07_07Rule033ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers_holds_complex :
+    rubi06_07_07Rule033ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers.HoldsForAllExponents .complex := by
+  intro env hc t hF
+  let I := FieldInterpretation.complex
+  have L := InterpretationLaws.complex
+  have he := hc _ (List.mem_cons_self ..)
+  have hm := hc _ (by simp [rubi06_07_07Rule033ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers] : (.int (.var "m")) ∈ rubi06_07_07Rule033ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers.conditions)
+  have hn := hc _ (by simp [rubi06_07_07Rule033ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers] : (.eq (.app2 .add (.var "m") (.var "n")) (.int 0)) ∈ rubi06_07_07Rule033ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers.conditions)
+  refine ⟨fun i hi => ?_, fun Φ hΦ => ?_⟩
+  · change i ∈ rubi06_07_07Rule033ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers.integrals at hi
+    obtain rfl : i = rubi06_07_07Rule033ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers.integrals.head! := by simpa [rubi06_07_07Rule033ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers, rubi06_07_07Rule033ExpTimesSinhPowerTimesPowerOfLinearInCoshRewriting] using hi
+    filter_upwards [hF] with v hv
+    simp [rubi06_07_07Rule033ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers, rubi06_07_07Rule033ExpTimesSinhPowerTimesPowerOfLinearInCoshRewriting, CalculusRule.residualIntegralHoles, CalculusRule.varyingVariables, HasValueOffCuts,
+      Expr.variesWith, Expr.varList, evalWithPowers, PrincipalDomain.complex, L.pow.pow_neg_one, L.fn.sinh_def, L.fn.cosh_def] at hv ⊢
+    obtain ⟨⟨hf, hs⟩, hb⟩ := hv
+    have hm' : ∃ j : ℤ, env "m" = j := by
+      obtain ⟨j, hj⟩ := hm.2
+      exact ⟨j, (I.toInt?_eq _ _).1 hj⟩
+    obtain ⟨j, hj⟩ := hm'
+    let u := env "d" * (2 : ℂ)⁻¹ + env "e" * v * (2 : ℂ)⁻¹
+    have hu : env "d" + env "e" * v = 2 * u := by dsimp [u]; ring
+    have hs' := L.pow.ne_zero _ _ hs
+    change I.fn .sinh (env "d" + env "e" * v) ≠ 0 at hs'
+    rw [(L.fn.cosh_two_mul_and_sinh_two_mul _ _ hu).2] at hs'
+    have hS : I.fn .sinh u ≠ 0 := right_ne_zero_of_mul (left_ne_zero_of_mul hs')
+    have hC : I.fn .cosh u ≠ 0 := right_ne_zero_of_mul hs'
+    refine ⟨hf, L.fn.coth_of _ hS, ?_⟩
+    rw [show env "m" = (j : ℂ) from hj]
+    simpa only [L.fn.coth_eq] using L.pow.int_defined (I.fn .cosh u * (I.fn .sinh u)⁻¹) j
+      (mul_ne_zero hC (inv_ne_zero hS))
+  · have h := hΦ rubi06_07_07Rule033ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers.integrals.head! (by simp [rubi06_07_07Rule033ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers, rubi06_07_07Rule033ExpTimesSinhPowerTimesPowerOfLinearInCoshRewriting])
+    simp [rubi06_07_07Rule033ExpTimesSinhPowerTimesPowerOfLinearInCoshRewritingWithAlignedIntegerPowers, rubi06_07_07Rule033ExpTimesSinhPowerTimesPowerOfLinearInCoshRewriting, CalculusRule.residualIntegralHoles, CalculusRule.varyingVariables, HasValueOffCuts, Expr.variesWith, Expr.varList,
+      evalWithPowers, assignmentWithIntegralValues, PrincipalDomain.complex, L.pow.pow_neg_one, L.fn.sinh_def, L.fn.cosh_def] at hF h ⊢
+    simp [ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers, PrincipalDomain.complex] at he hn
+    obtain ⟨j, hj⟩ := hm.2
+    have hj := (I.toInt?_eq _ _).1 hj
+    change env "m" = (j : ℂ) at hj
+    have hn' : env "n" = ((-j : ℤ) : ℂ) := by push_cast; linear_combination hn - hj
+    let u := env "d" * (2 : ℂ)⁻¹ + env "e" * t * (2 : ℂ)⁻¹
+    have hu : env "d" + env "e" * t = 2 * u := by dsimp [u]; ring
+    obtain ⟨hc2, hs2⟩ := L.fn.cosh_two_mul_and_sinh_two_mul _ _ hu
+    have hb := L.pow.ne_zero _ _ hF.2.self_of_nhds
+    have hb' : env "f" + env "g" * I.fn .cosh (env "d" + env "e" * t) =
+        2 * env "g" * I.fn .sinh u ^ 2 := by
+      rw [hc2]
+      linear_combination he
+    rw [hb'] at hb ⊢
+    have hg := right_ne_zero_of_mul (left_ne_zero_of_mul hb)
+    have hz := pow_ne_zero_iff (n := 2) (by decide) |>.1 (right_ne_zero_of_mul hb)
+    refine ⟨hg, (h.const_mul _).congr_deriv ?_⟩
+    rw [hj, hn', hs2, L.fn.coth_eq]
+    simp only [L.pow.pow_int, zpow_neg]
+    rw [← inv_zpow, ← inv_zpow]
+    have hratio : 2 * I.fn .sinh u * I.fn .cosh u * (2 * env "g" * I.fn .sinh u ^ 2)⁻¹ = (env "g")⁻¹ * (I.fn .cosh u * (I.fn .sinh u)⁻¹) := by field_simp
+    have hpow := congrArg (fun z : ℂ => z ^ j) hratio
+    simp only [mul_zpow] at hpow ⊢
+    dsimp [I, u] at hpow ⊢
+    linear_combination -(PowerExtension.complex.pow (env "F") (env "c" * (env "a" + env "b" * t))) * hpow
 
 end OSR.Rubi
