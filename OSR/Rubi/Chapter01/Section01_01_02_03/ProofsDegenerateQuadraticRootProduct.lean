@@ -3,7 +3,6 @@ module
 public import OSR.Rubi.Chapter01.Section01_01_02_03.StatedRules046To052
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import OSR.FractionalPower.WithExt
-import OSR.Toolkit.BranchCutLogarithm
 import OSR.Toolkit.RootQuotient
 import OSR.Toolkit.SqrtRatio
 import OSR.Toolkit.SquareRootCalc
