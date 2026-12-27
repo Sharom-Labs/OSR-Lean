@@ -16,12 +16,7 @@ def OSR.Rubi.rubi01_02_03_02Rule014XPowerTimesTrinomialPowerReductionWithFewerSe
   { OSR.Rubi.rubi01_02_03_02Rule014XPowerTimesTrinomialPowerReduction with
     id := "integration.rubi01_02_03_02Rule014XPowerTimesTrinomialPowerReductionWithFewerSelectionTests"
     conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
-    .ne (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.app2 .mul (.int 2) (.var "n")) (.var "p"))) (.int 1)) (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)] }
+    .ne (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.app2 .mul (.int 2) (.var "n")) (.var "p"))) (.int 1)) (.int 0)] }
 
 noncomputable section
 
@@ -47,40 +42,13 @@ private def rubi01_02_03_02Rule014XPowerTimesTrinomialPowerReductionWithFewerSel
   integrals := [("I1", .app2 .mul (.app2 .mul (.pow (.app2 .mul (.var "d") (.var "x")) (.var "m")) (.app2 .add (.app2 .mul (.int 2) (.var "a")) (.app2 .mul (.var "b") (.pow (.var "x") (.var "n"))))) (.pow (.app2 .add (.app2 .add (.var "a") (.app2 .mul (.var "b") (.pow (.var "x") (.var "n")))) (.app2 .mul (.var "c") (.pow (.var "x") (.app2 .mul (.int 2) (.var "n"))))) (.app2 .add (.var "p") (.app2 .mul (.int (-1)) (.int 1)))))]
   independent := ["a", "b", "c", "d", "m", "n", "n2", "p"]
   conditions := [.eq (.var "n2") (.app2 .mul (.int 2) (.var "n")),
-    .ne (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.app2 .mul (.int 2) (.var "n")) (.var "p"))) (.int 1)) (.int 0),
-    .ne (.var "d") (.int 0),
-    .ne (.var "m") (.int 0),
-    .ne (.var "a") (.int 0),
-    .ne (.var "b") (.int 0),
-    .ne (.var "c") (.int 0)]
+    .ne (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.app2 .mul (.int 2) (.var "n")) (.var "p"))) (.int 1)) (.int 0)]
   priority := 9221
-  description := "rubi01_02_03_02Rule014XPowerTimesTrinomialPowerReduction with NeQ[Multiply[d, Add[m, Multiply[2, n, p], 1]], 0]"
+  description := "rubi01_02_03_02Rule014XPowerTimesTrinomialPowerReduction with a nonzero recurrence divisor"
   provenance := OSR.Rubi.rubi01_02_03_02Rule014XPowerTimesTrinomialPowerReductionWithFewerSelectionTests.provenance
 
-end
 
-section
-
-set_option linter.unusedSimpArgs false
-
-set_option linter.unusedTactic false
-
-set_option linter.unreachableTactic false
-
-set_option linter.unnecessarySeqFocus false
-
-open OSR OSR.Calculus Filter Topology
-
-variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
-
-end
-
-section
-
-open OSR OSR.Calculus OSR.FractionalPower Filter Topology
-
-attribute [local simp] _root_.OSR.Rubi.rubi01_02_03_02Rule014XPowerTimesTrinomialPowerReduction _root_.OSR.Rubi.rubi01_02_03_02Rule022XPowerOverTrinomialReduction
-  _root_.OSR.Rubi.rubi01_02_03_02Rule017XPowerTimesTrinomialPowerReduction _root_.OSR.Rubi.rubi01_02_03_02Rule020XPowerOverTrinomialReduction
+open OSR.FractionalPower
 
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜]
 
@@ -99,7 +67,7 @@ private theorem rubi01_02_03_02Rule014XPowerTimesTrinomialPowerReductionWithFewe
   generalize env "a" = a, env "b" = b, env "c" = c, env "d" = d, env "m" = m, env "n" = n, env
     "p" = p, env "n2" = n2 at *
   simp only [K.pow_two, K.pow_neg_one] at *
-  obtain ⟨rfl, hs, hdd, -, -, -, -⟩ := hcs
+  obtain ⟨rfl, hs⟩ := hcs
   obtain ⟨hX, ⟨hN, hN2⟩, hT⟩ := hF
   have hN0 := hN.self_of_nhds
   have ht := K.ne_zero _ _ hN0
@@ -109,7 +77,7 @@ private theorem rubi01_02_03_02Rule014XPowerTimesTrinomialPowerReductionWithFewe
   have hXi := hX.mono fun x h => K.defined_add_one h
   have hx2 := (Toolkit.pow_two_mul_eq_sq combine hN0).2
   refine ⟨⟨⟨hX, hN⟩, ⟨hN, hN2⟩, hT.mono fun x h => K.defined_add_neg_one h⟩, fun Φ h1 =>
-    ⟨⟨⟨⟨hXi, ⟨hN, hN2⟩, hT⟩, Or.inl ⟨hdd, hs⟩⟩, Or.inl hs⟩, ?_⟩⟩
+    ⟨⟨⟨⟨hXi, ⟨hN, hN2⟩, hT⟩, Or.inl ⟨hd, hs⟩⟩, Or.inl hs⟩, ?_⟩⟩
   refine ((((K.hasDerivAt_const_mul_pow_div hXi.self_of_nhds).mul (Toolkit.hasDerivAt_pow_trinomial K hN0
     hN2.self_of_nhds hT.self_of_nhds)).mul_const _).add (h1.const_mul _)).congr_deriv ?_
   rw [K.pow_add_one m hX0, K.pow_add_neg_one p hT0]
