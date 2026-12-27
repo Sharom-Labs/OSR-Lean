@@ -31,7 +31,7 @@ theorem rubi03_01_01Rule002PowerOfLinearInLogOfXPowerReductionAnyOrderOffLogCut_
     obtain rfl := hm
     all_goals norm_num [*, sample, ConditionHoldsWithPrincipalValues, HasValueOffCuts, Expr.variesWith,
       Expr.varList, PrincipalDomain.complex, evalWithPowers, PowerExtension.complexWithHeads, intValue?_eq_some_iff]
-  · monomial_parts_domain with sample near 1 [rubi03_01_01Rule002PowerOfLinearInLogOfXPowerReductionAnyOrderOffLogCut, rubi03_01_01Rule002PowerOfLinearInLogOfXPowerReductionWithoutOrderTests, rubi03_01_01Rule002PowerOfLinearInLogOfXPowerReduction, logPowerChart]
+  · stationary_weight_domain with sample [rubi03_01_01Rule002PowerOfLinearInLogOfXPowerReductionAnyOrderOffLogCut, rubi03_01_01Rule002PowerOfLinearInLogOfXPowerReductionWithoutOrderTests, rubi03_01_01Rule002PowerOfLinearInLogOfXPowerReduction, logPowerChart]
   · exact monomialLogArgument_not_slit_at_zero_order (sample 1 1 0) (by simp [sample])
       (by norm_num [sample, Complex.slitPlane])
 

@@ -135,19 +135,34 @@ theorem movingMonomialLogInstance_of_domain {r : CalculusRule} {hs : List HeadSe
 /-- Evaluate algebraic weights in the two monomial-logarithm samples. -/
 macro "monomial_parts_domain" "with" sample:Lean.Parser.Tactic.simpLemma "near" point:term:max "[" rs:Lean.Parser.Tactic.simpLemma,* "]" : tactic =>
   `(tactic| (
-    try intro E
+    intro E
     have hnear : ∀ᶠ v : ℂ in 𝓝 $point, v ≠ 0 := IsOpen.eventually_mem isOpen_ne (by norm_num)
-    have hlin : ∀ᶠ v : ℂ in 𝓝 $point, ((1 : ℂ) + $point ≠ 0) → 1 + v ≠ 0 := by
-      by_cases h : (1 : ℂ) + $point = 0
-      · exact Eventually.of_forall fun _ hn => (hn h).elim
-      · exact (((continuous_const.add continuous_id).continuousAt (x := $point)).eventually_mem
-          (isOpen_ne.mem_nhds h)).mono fun _ hv _ => hv
-    have hI2 : intValue? (2 : ℂ) = some 2 := (intValue?_eq_some_iff _ _).2 (by norm_num)
-    have hIn : intValue? (-1 : ℂ) = some (-1) := (intValue?_eq_some_iff _ _).2 (by norm_num)
-    filter_upwards [hnear, hlin] with v hv hl
-    try have hlin' := hl (by norm_num)
+    filter_upwards [hnear] with v hv
     simp [$rs,*, HasValueOffCuts, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, Expr.variesWith,
       Expr.varList, evalWithPowers, $sample:simpLemma, Expr.closed, FieldInterpretation.withHeadInterpretation,
+      FieldInterpretation.complex, PowerExtension.complexWithHeads, Complex.cpow_zero, Complex.cpow_one, hv,
+      PrincipalDomain.complex]
+    repeat' apply And.intro
+    all_goals
+      first
+      | exact Or.inr ⟨1, Int.cast_one.symm⟩
+      | exact Or.inr ⟨0, Int.cast_zero.symm⟩
+      | exact Or.inr (Or.inr ⟨-1, by norm_num⟩)
+      | assumption))
+
+/-- Evaluate affine and quadratic weights in the stationary samples near one. -/
+macro "stationary_weight_domain" "with" sample:ident "[" rs:Lean.Parser.Tactic.simpLemma,* "]" : tactic =>
+  `(tactic| (
+    have hnear : ∀ᶠ v : ℂ in 𝓝 (1 : ℂ), v ≠ 0 := IsOpen.eventually_mem isOpen_ne (by norm_num)
+    have hlin : ∀ᶠ v : ℂ in 𝓝 1, 1 + v ≠ 0 := by
+      have h : (1 : ℂ) + 1 ≠ 0 := by norm_num
+      exact ((continuous_const.add continuous_id).continuousAt (x := (1 : ℂ))).eventually_mem
+        (isOpen_ne.mem_nhds h)
+    have hI2 : intValue? (2 : ℂ) = some 2 := (intValue?_eq_some_iff _ _).2 (by norm_num)
+    have hIn : intValue? (-1 : ℂ) = some (-1) := (intValue?_eq_some_iff _ _).2 (by norm_num)
+    filter_upwards [hnear, hlin] with v hv hlin'
+    simp [$rs,*, HasValueOffCuts, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, Expr.variesWith,
+      Expr.varList, evalWithPowers, $sample:ident, Expr.closed, FieldInterpretation.withHeadInterpretation,
       FieldInterpretation.complex, PowerExtension.complexWithHeads, Complex.cpow_zero, Complex.cpow_one, hv,
       PrincipalDomain.complex, Int.cast_ofNat, Int.cast_neg, Int.cast_one]
     repeat' apply And.intro

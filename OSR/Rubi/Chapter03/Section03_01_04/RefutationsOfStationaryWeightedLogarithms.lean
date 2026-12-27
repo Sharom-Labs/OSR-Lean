@@ -32,7 +32,7 @@ theorem rubi03_01_04Rule007XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPow
     rcases hm with rfl | rfl | rfl | rfl
     all_goals norm_num [*, sample, ConditionHoldsWithPrincipalValues, HasValueOffCuts, Expr.variesWith,
       Expr.varList, PrincipalDomain.complex, evalWithPowers, PowerExtension.complexWithHeads, intValue?_eq_some_iff]
-  · monomial_parts_domain with sample near 1 [rubi03_01_04Rule007XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerReductionCopyFrom03_01_05Rule6WithBinomialPrimitiveDivisor, rubi03_01_04Rule007XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerReductionWithBinomialPrimitiveDivisor, rubi03_01_04Rule007XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerReduction, monomialLogChart]
+  · stationary_weight_domain with sample [rubi03_01_04Rule007XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerReductionCopyFrom03_01_05Rule6WithBinomialPrimitiveDivisor, rubi03_01_04Rule007XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerReductionWithBinomialPrimitiveDivisor, rubi03_01_04Rule007XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerReduction, monomialLogChart]
   · exact monomialLogArgument_not_slit_at_zero_order (sample 0 1 1) (by simp [sample])
       (by norm_num [sample, Complex.slitPlane])
 
@@ -48,7 +48,7 @@ theorem rubi03_01_04Rule007XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPow
     rcases hm with rfl | rfl | rfl | rfl
     all_goals norm_num [*, sample, ConditionHoldsWithPrincipalValues, HasValueOffCuts, Expr.variesWith,
       Expr.varList, PrincipalDomain.complex, evalWithPowers, PowerExtension.complexWithHeads, intValue?_eq_some_iff]
-  · monomial_parts_domain with sample near 1 [rubi03_01_04Rule007XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerReductionCopyFrom03_01_05WithBinomialPrimitiveDivisor, rubi03_01_04Rule007XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerReductionWithBinomialPrimitiveDivisor, rubi03_01_04Rule007XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerReduction, monomialLogChart]
+  · stationary_weight_domain with sample [rubi03_01_04Rule007XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerReductionCopyFrom03_01_05WithBinomialPrimitiveDivisor, rubi03_01_04Rule007XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerReductionWithBinomialPrimitiveDivisor, rubi03_01_04Rule007XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerReduction, monomialLogChart]
   · exact monomialLogArgument_not_slit_at_zero_order (sample 0 1 1) (by simp [sample])
       (by norm_num [sample, Complex.slitPlane])
 
@@ -64,7 +64,7 @@ theorem rubi03_01_04Rule007XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPow
     rcases hm with rfl | rfl | rfl | rfl
     all_goals norm_num [*, sample, ConditionHoldsWithPrincipalValues, HasValueOffCuts, Expr.variesWith,
       Expr.varList, PrincipalDomain.complex, evalWithPowers, PowerExtension.complexWithHeads, intValue?_eq_some_iff]
-  · monomial_parts_domain with sample near 1 [rubi03_01_04Rule007XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerReductionListCopyWithBinomialPrimitiveDivisor, rubi03_01_04Rule007XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerReductionWithBinomialPrimitiveDivisor, rubi03_01_04Rule007XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerReduction, monomialLogChart]
+  · stationary_weight_domain with sample [rubi03_01_04Rule007XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerReductionListCopyWithBinomialPrimitiveDivisor, rubi03_01_04Rule007XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerReductionWithBinomialPrimitiveDivisor, rubi03_01_04Rule007XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerReduction, monomialLogChart]
   · exact monomialLogArgument_not_slit_at_zero_order (sample 0 1 1) (by simp [sample])
       (by norm_num [sample, Complex.slitPlane])
 
@@ -80,7 +80,7 @@ theorem rubi03_01_04Rule007XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPow
     rcases hm with rfl | rfl | rfl | rfl
     all_goals norm_num [*, sample, ConditionHoldsWithPrincipalValues, HasValueOffCuts, Expr.variesWith,
       Expr.varList, PrincipalDomain.complex, evalWithPowers, PowerExtension.complexWithHeads, intValue?_eq_some_iff]
-  · monomial_parts_domain with sample near 1 [rubi03_01_04Rule007XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerReductionWithBinomialPrimitiveDivisor, rubi03_01_04Rule007XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerReduction, monomialLogChart]
+  · stationary_weight_domain with sample [rubi03_01_04Rule007XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerReductionWithBinomialPrimitiveDivisor, rubi03_01_04Rule007XPowerTimesBinomialPowerTimesPowerOfLinearInLogOfXPowerReduction, monomialLogChart]
   · exact monomialLogArgument_not_slit_at_zero_order (sample 0 1 1) (by simp [sample])
       (by norm_num [sample, Complex.slitPlane])
 
@@ -96,7 +96,7 @@ theorem rubi03_01_04Rule015XPowerTimesLinearPowerTimesPowerOfLinearInLogOfXPower
     rcases hm with rfl | h <;> try (rcases h with rfl | rfl)
     all_goals norm_num [*, sample, ConditionHoldsWithPrincipalValues, HasValueOffCuts, Expr.variesWith,
       Expr.varList, PrincipalDomain.complex, evalWithPowers, PowerExtension.complexWithHeads, intValue?_eq_some_iff]
-  · monomial_parts_domain with sample near 1 [rubi03_01_04Rule015XPowerTimesLinearPowerTimesPowerOfLinearInLogOfXPowerReductionWithoutSelectionOrders, rubi03_01_04Rule015XPowerTimesLinearPowerTimesPowerOfLinearInLogOfXPowerReduction, binomialWeightLogChart, affineWeightLogDenominator]
+  · stationary_weight_domain with sample [rubi03_01_04Rule015XPowerTimesLinearPowerTimesPowerOfLinearInLogOfXPowerReductionWithoutSelectionOrders, rubi03_01_04Rule015XPowerTimesLinearPowerTimesPowerOfLinearInLogOfXPowerReduction, binomialWeightLogChart, affineWeightLogDenominator]
   · exact monomialLogArgument_not_slit_at_zero_order (sample (-3) 1 1) (by simp [sample])
       (by norm_num [sample, Complex.slitPlane])
 
@@ -112,7 +112,7 @@ theorem rubi03_01_04Rule017XPowerTimesLinearPowerTimesPowerOfLinearInLogOfXPower
     rcases hm with rfl | h <;> try (rcases h with rfl | rfl)
     all_goals norm_num [*, sample, ConditionHoldsWithPrincipalValues, HasValueOffCuts, Expr.variesWith,
       Expr.varList, PrincipalDomain.complex, evalWithPowers, PowerExtension.complexWithHeads, intValue?_eq_some_iff]
-  · monomial_parts_domain with sample near 1 [rubi03_01_04Rule017XPowerTimesLinearPowerTimesPowerOfLinearInLogOfXPowerReductionWithoutSelectionOrders, rubi03_01_04Rule017XPowerTimesLinearPowerTimesPowerOfLinearInLogOfXPowerReduction, binomialWeightLogChart, affineWeightLogDenominator]
+  · stationary_weight_domain with sample [rubi03_01_04Rule017XPowerTimesLinearPowerTimesPowerOfLinearInLogOfXPowerReductionWithoutSelectionOrders, rubi03_01_04Rule017XPowerTimesLinearPowerTimesPowerOfLinearInLogOfXPowerReduction, binomialWeightLogChart, affineWeightLogDenominator]
   · exact monomialLogArgument_not_slit_at_zero_order (sample 1 1 1) (by simp [sample])
       (by norm_num [sample, Complex.slitPlane])
 
@@ -128,7 +128,7 @@ theorem rubi03_01_04Rule018XPowerTimesLinearPowerTimesLinearInLogOfXPowerReducti
     rcases hm with rfl | h <;> try (rcases h with rfl | rfl)
     all_goals norm_num [*, sample, ConditionHoldsWithPrincipalValues, HasValueOffCuts, Expr.variesWith,
       Expr.varList, PrincipalDomain.complex, evalWithPowers, PowerExtension.complexWithHeads, intValue?_eq_some_iff]
-  · monomial_parts_domain with sample near 1 [rubi03_01_04Rule018XPowerTimesLinearPowerTimesLinearInLogOfXPowerReductionCopyFrom03_01_05Rule8WithoutSelectionOrders, rubi03_01_04Rule018XPowerTimesLinearPowerTimesLinearInLogOfXPowerReductionWithoutSelectionOrders, rubi03_01_04Rule018XPowerTimesLinearPowerTimesLinearInLogOfXPowerReduction, binomialWeightLogChart]
+  · stationary_weight_domain with sample [rubi03_01_04Rule018XPowerTimesLinearPowerTimesLinearInLogOfXPowerReductionCopyFrom03_01_05Rule8WithoutSelectionOrders, rubi03_01_04Rule018XPowerTimesLinearPowerTimesLinearInLogOfXPowerReductionWithoutSelectionOrders, rubi03_01_04Rule018XPowerTimesLinearPowerTimesLinearInLogOfXPowerReduction, binomialWeightLogChart]
   · exact monomialLogArgument_not_slit_at_zero_order (sample 1 1 1) (by simp [sample])
       (by norm_num [sample, Complex.slitPlane])
 
@@ -144,7 +144,7 @@ theorem rubi03_01_04Rule018XPowerTimesLinearPowerTimesLinearInLogOfXPowerReducti
     rcases hm with rfl | h <;> try (rcases h with rfl | rfl)
     all_goals norm_num [*, sample, ConditionHoldsWithPrincipalValues, HasValueOffCuts, Expr.variesWith,
       Expr.varList, PrincipalDomain.complex, evalWithPowers, PowerExtension.complexWithHeads, intValue?_eq_some_iff]
-  · monomial_parts_domain with sample near 1 [rubi03_01_04Rule018XPowerTimesLinearPowerTimesLinearInLogOfXPowerReductionCopyFrom03_01_05WithoutSelectionOrders, rubi03_01_04Rule018XPowerTimesLinearPowerTimesLinearInLogOfXPowerReductionWithoutSelectionOrders, rubi03_01_04Rule018XPowerTimesLinearPowerTimesLinearInLogOfXPowerReduction, binomialWeightLogChart]
+  · stationary_weight_domain with sample [rubi03_01_04Rule018XPowerTimesLinearPowerTimesLinearInLogOfXPowerReductionCopyFrom03_01_05WithoutSelectionOrders, rubi03_01_04Rule018XPowerTimesLinearPowerTimesLinearInLogOfXPowerReductionWithoutSelectionOrders, rubi03_01_04Rule018XPowerTimesLinearPowerTimesLinearInLogOfXPowerReduction, binomialWeightLogChart]
   · exact monomialLogArgument_not_slit_at_zero_order (sample 1 1 1) (by simp [sample])
       (by norm_num [sample, Complex.slitPlane])
 
@@ -160,7 +160,7 @@ theorem rubi03_01_04Rule018XPowerTimesLinearPowerTimesLinearInLogOfXPowerReducti
     rcases hm with rfl | h <;> try (rcases h with rfl | rfl)
     all_goals norm_num [*, sample, ConditionHoldsWithPrincipalValues, HasValueOffCuts, Expr.variesWith,
       Expr.varList, PrincipalDomain.complex, evalWithPowers, PowerExtension.complexWithHeads, intValue?_eq_some_iff]
-  · monomial_parts_domain with sample near 1 [rubi03_01_04Rule018XPowerTimesLinearPowerTimesLinearInLogOfXPowerReductionListCopyWithoutSelectionOrders, rubi03_01_04Rule018XPowerTimesLinearPowerTimesLinearInLogOfXPowerReductionWithoutSelectionOrders, rubi03_01_04Rule018XPowerTimesLinearPowerTimesLinearInLogOfXPowerReduction, binomialWeightLogChart]
+  · stationary_weight_domain with sample [rubi03_01_04Rule018XPowerTimesLinearPowerTimesLinearInLogOfXPowerReductionListCopyWithoutSelectionOrders, rubi03_01_04Rule018XPowerTimesLinearPowerTimesLinearInLogOfXPowerReductionWithoutSelectionOrders, rubi03_01_04Rule018XPowerTimesLinearPowerTimesLinearInLogOfXPowerReduction, binomialWeightLogChart]
   · exact monomialLogArgument_not_slit_at_zero_order (sample 1 1 1) (by simp [sample])
       (by norm_num [sample, Complex.slitPlane])
 
@@ -176,7 +176,7 @@ theorem rubi03_01_04Rule018XPowerTimesLinearPowerTimesLinearInLogOfXPowerReducti
     rcases hm with rfl | h <;> try (rcases h with rfl | rfl)
     all_goals norm_num [*, sample, ConditionHoldsWithPrincipalValues, HasValueOffCuts, Expr.variesWith,
       Expr.varList, PrincipalDomain.complex, evalWithPowers, PowerExtension.complexWithHeads, intValue?_eq_some_iff]
-  · monomial_parts_domain with sample near 1 [rubi03_01_04Rule018XPowerTimesLinearPowerTimesLinearInLogOfXPowerReductionWithoutSelectionOrders, rubi03_01_04Rule018XPowerTimesLinearPowerTimesLinearInLogOfXPowerReduction, binomialWeightLogChart]
+  · stationary_weight_domain with sample [rubi03_01_04Rule018XPowerTimesLinearPowerTimesLinearInLogOfXPowerReductionWithoutSelectionOrders, rubi03_01_04Rule018XPowerTimesLinearPowerTimesLinearInLogOfXPowerReduction, binomialWeightLogChart]
   · exact monomialLogArgument_not_slit_at_zero_order (sample 1 1 1) (by simp [sample])
       (by norm_num [sample, Complex.slitPlane])
 
@@ -192,7 +192,7 @@ theorem rubi03_01_04Rule019XPowerTimesQuadraticBinomialPowerTimesLinearInLogOfXP
     rcases hm with rfl | h <;> try (rcases h with rfl | rfl)
     all_goals norm_num [*, sample, ConditionHoldsWithPrincipalValues, HasValueOffCuts, Expr.variesWith,
       Expr.varList, PrincipalDomain.complex, evalWithPowers, PowerExtension.complexWithHeads, intValue?_eq_some_iff]
-  · monomial_parts_domain with sample near 1 [rubi03_01_04Rule019XPowerTimesQuadraticBinomialPowerTimesLinearInLogOfXPowerReductionCopyFrom03_01_05WithoutSelectionOrders, rubi03_01_04Rule019XPowerTimesQuadraticBinomialPowerTimesLinearInLogOfXPowerReductionWithoutSelectionOrders, rubi03_01_04Rule019XPowerTimesQuadraticBinomialPowerTimesLinearInLogOfXPowerReduction, binomialWeightLogChart]
+  · stationary_weight_domain with sample [rubi03_01_04Rule019XPowerTimesQuadraticBinomialPowerTimesLinearInLogOfXPowerReductionCopyFrom03_01_05WithoutSelectionOrders, rubi03_01_04Rule019XPowerTimesQuadraticBinomialPowerTimesLinearInLogOfXPowerReductionWithoutSelectionOrders, rubi03_01_04Rule019XPowerTimesQuadraticBinomialPowerTimesLinearInLogOfXPowerReduction, binomialWeightLogChart]
   · exact monomialLogArgument_not_slit_at_zero_order (sample 1 1 0) (by simp [sample])
       (by norm_num [sample, Complex.slitPlane])
 
@@ -208,7 +208,7 @@ theorem rubi03_01_04Rule019XPowerTimesQuadraticBinomialPowerTimesLinearInLogOfXP
     rcases hm with rfl | h <;> try (rcases h with rfl | rfl)
     all_goals norm_num [*, sample, ConditionHoldsWithPrincipalValues, HasValueOffCuts, Expr.variesWith,
       Expr.varList, PrincipalDomain.complex, evalWithPowers, PowerExtension.complexWithHeads, intValue?_eq_some_iff]
-  · monomial_parts_domain with sample near 1 [rubi03_01_04Rule019XPowerTimesQuadraticBinomialPowerTimesLinearInLogOfXPowerReductionWithoutSelectionOrders, rubi03_01_04Rule019XPowerTimesQuadraticBinomialPowerTimesLinearInLogOfXPowerReduction, binomialWeightLogChart]
+  · stationary_weight_domain with sample [rubi03_01_04Rule019XPowerTimesQuadraticBinomialPowerTimesLinearInLogOfXPowerReductionWithoutSelectionOrders, rubi03_01_04Rule019XPowerTimesQuadraticBinomialPowerTimesLinearInLogOfXPowerReduction, binomialWeightLogChart]
   · exact monomialLogArgument_not_slit_at_zero_order (sample 1 1 0) (by simp [sample])
       (by norm_num [sample, Complex.slitPlane])
 
