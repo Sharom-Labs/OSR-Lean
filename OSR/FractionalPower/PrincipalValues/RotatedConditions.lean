@@ -20,7 +20,7 @@ def _root_.OSR.Expr.constantBaseMovesOff (ex : List String) (ω : List (String �
   | .app2 .root a _ => match a.integerWeight? [] ex ω with
     | none => false
     | some n => decide (0 < n) || a.isPositiveNumber
-  | .pow a p => p.integerLiteral?.isSome || match a.integerWeight? [] ex ω with
+  | .pow a p => p.signedIntegerLiteral?.isSome || match a.integerWeight? [] ex ω with
     | none => false
     | some n => decide (0 < n) || a.isPositiveNumber
   | _ => true
@@ -203,7 +203,7 @@ theorem eventually_conditions_rotated (hex : ∀ s ∈ ex, weightOf ω s = []) {
         exact (base _ n hq).mono fun δ h m hm => .inr (by rw [Option.some.inj (hm.symm.trans hn)]; exact h)
     · rcases Bool.or_eq_true_iff.1 hq with hk | hq
       · obtain ⟨k, hk⟩ := Option.isSome_iff_exists.1 hk
-        exact .of_forall fun _ => .inl ⟨k, eval_of_integerLiteral? hk⟩
+        exact .of_forall fun _ => .inl ⟨k, eval_of_signedIntegerLiteral? hk⟩
       · split at hq
         · cases hq
         · rename_i n hn

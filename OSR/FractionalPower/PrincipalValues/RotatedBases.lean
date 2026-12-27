@@ -38,7 +38,7 @@ def _root_.OSR.Expr.baseMovesOff (strict : Bool) (x : String) (holes ex : List S
 def _root_.OSR.Expr.movesOff (strict : Bool) (x : String) (holes ex : List String) (ω : List (String × Weight)) (parts : List Expr) :
     Expr → Bool
   | .app2 .root a b => (Expr.app2 .root a b).baseMovesOff strict x holes ex ω parts a
-  | .pow a p => p.integerLiteral?.isSome || (Expr.pow a p).baseMovesOff strict x holes ex ω parts a
+  | .pow a p => p.signedIntegerLiteral?.isSome || (Expr.pow a p).baseMovesOff strict x holes ex ω parts a
   | _ => true
 
 section
@@ -165,8 +165,8 @@ theorem eventually_rotates_off {strict : Bool} {ρ : ℂ → String → ℂ} (h�
   · rename_i a p
     rcases Bool.or_eq_true_iff.1 hq with hk | hq
     · obtain ⟨k, hk⟩ := Option.isSome_iff_exists.1 hk
-      exact ⟨.of_forall fun _ => .of_forall fun _ => .inl ⟨k, eval_of_integerLiteral? hk⟩,
-        .of_forall fun _ => .inr (.inr (.inr ⟨k, eval_of_integerLiteral? hk⟩))⟩
+      exact ⟨.of_forall fun _ => .of_forall fun _ => .inl ⟨k, eval_of_signedIntegerLiteral? hk⟩,
+        .of_forall fun _ => .inr (.inr (.inr ⟨k, eval_of_signedIntegerLiteral? hk⟩))⟩
     unfold Expr.baseMovesOff at hq
     split at hq
     · cases hq

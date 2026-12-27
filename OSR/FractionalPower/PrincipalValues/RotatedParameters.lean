@@ -122,8 +122,8 @@ def _root_.OSR.Expr.isZeroTerm : Expr → Bool
   | .int 0 | .app2 .mul (.int 0) _ | .app2 .div (.int 0) _ => true
   | _ => false
 
-/-- An integer literal. -/
-def _root_.OSR.Expr.integerLiteral? : Expr → Option ℤ
+/-- An integer literal, or its negative. -/
+def _root_.OSR.Expr.signedIntegerLiteral? : Expr → Option ℤ
   | .int k => some k
   | .app1 .neg (.int k) => some (-k)
   | _ => none
@@ -144,7 +144,7 @@ def _root_.OSR.Expr.weight? (V ex : List String) (ω : List (String × Weight)) 
   | .app2 .div a b => a.weight? V ex ω |>.bind fun u => b.weight? V ex ω |>.map fun v => Weight.addMul u (-1) v
   | .app2 .root a b => if b = .int 2 then a.weight? V ex ω |>.bind fun u => u.integer?.bind fun n => Weight.mulDiv? n 2 [([], 1)] else none
   | .pow a p => a.weight? V ex ω |>.bind fun u =>
-      match p.integerLiteral? with
+      match p.signedIntegerLiteral? with
       | some k => some (Weight.addMul [] k u)
       | none => if p.weight? V ex ω = some [] then
           (if u = [] then some [] else u.integer?.bind fun n => p.exponent? ex |>.bind fun q => Weight.mulDiv? n q.2 q.1) else none
