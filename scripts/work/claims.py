@@ -66,6 +66,9 @@ LIMIT_NEW, LIMIT = 1, 3
 OPEN_PR_DAYS, IDLE_DAYS = 3, 14
 UNIT_RE = re.compile(r"\b(?:OSR[./]Rubi[./])?(Chapter\d+[./]Section[0-9A-Za-z_]+[./]Proofs[0-9A-Za-z_]*)(?:\.lean)?\b")
 OLD_UNIT_RE = re.compile(r"\b(?:OSR[./]Rubi[./])?(C\d+[./]S[0-9A-Za-z_]+[./]Proofs[0-9_]*)(?:\.lean)?\b")
+# "x" is not open: a rule without a statement has no unit, and a stated rule is unsupported only
+# in a domain where a proof is impossible or would be vacuous.
+OPEN = {"u", "i", "iv"}
 OLD_NAMES = ROOT / "data" / "names" / "files.tsv"
 HEADER = """\
 # Claims of units of work (proofs modules of the core v2 layout), one per line, tab-separated.
@@ -87,16 +90,41 @@ def normalize(unit: str) -> str:
 
 
 @functools.cache
-def old_units() -> dict[str, str]:
-    """The names that units had before December 2026 (`C1.S1_1_1_2.Proofs2`), and their present names.
-    Claims and pull requests that began before the change still use them."""
-    out: dict[str, str] = {}
+def old_files() -> dict[str, list[str]]:
+    """The names that units had before December 2026 (`C1.S1_1_1_2.Proofs2`), and their present names: several
+    if the file has been split since.  Claims and pull requests that began before the change still use them."""
+    out: dict[str, list[str]] = {}
+    short = lambda f: f.removeprefix("OSR/Rubi/").removesuffix(".lean").replace("/", ".")  # noqa: E731
     if OLD_NAMES.exists():
         for line in OLD_NAMES.read_text().splitlines():
             old, _, new = line.partition("\t")
             if OLD_UNIT_RE.fullmatch(old):
-                out[old.removeprefix("OSR/Rubi/").removesuffix(".lean").replace("/", ".")] = \
-                    new.removeprefix("OSR/Rubi/").removesuffix(".lean").replace("/", ".")
+                out.setdefault(short(old), []).append(short(new))
+    return out
+
+
+def old_units() -> dict[str, str]:
+    return {old: new[-1] for old, new in old_files().items()}
+
+
+def parts_named(text: str) -> list[str]:
+    """The parts of the file that a text names first, if it does so by a name from before the file was split."""
+    found = [(m.start(), m[1].replace("/", ".")) for r in (UNIT_RE, OLD_UNIT_RE) for m in r.finditer(text or "")]
+    parts = old_files().get(min(found)[1], []) if found else []
+    return parts if len(parts) > 1 else []
+
+
+def open_rules() -> dict[str, int]:
+    """The number of open rules of each unit, by site/data.json."""
+    status = ROOT / "site" / "data.json"
+    if not status.exists():
+        return {}
+    data = json.loads(status.read_text())
+    places, out = layout_mod.load(data), {}
+    for row in data["rows"]:
+        if OPEN & {row["R"], row["C"]}:
+            for unit in {places[i].unit for i in layout_mod.row_ids(row, data["sections"][row["s"]]) if i in places}:
+                out[unit] = out.get(unit, 0) + 1
     return out
 
 
@@ -150,7 +178,7 @@ def date_of(stamp: str) -> dt.date:
 
 
 def sync(claims: dict[str, Claim], issues: list[dict], prs: list[dict], today: dt.date,
-         merged: set[str], units: set[str] | None) -> tuple[dict[str, Claim], list[str]]:
+         merged: set[str], units: set[str] | None, open_in: dict[str, int] | None = None) -> tuple[dict[str, Claim], list[str]]:
     actions: list[str] = []
     prs_by_unit: dict[str, list[dict]] = {}
     for pr in prs:
@@ -191,7 +219,15 @@ def sync(claims: dict[str, Claim], issues: list[dict], prs: list[dict], today: d
         if not found:
             actions.append(f"refuse #{issue['number']} ({who}): no unit named; ask for one like Chapter01.Section01_01_01_02.ProofsRules030To051AndVersion4_16Rules002To004")
             continue
-        unit = found[0]
+        unit, chosen = found[0], ""
+        if parts := parts_named(issue["title"]) or ([] if find_units(issue["title"]) else parts_named(issue.get("body", ""))):
+            left = [(u, (open_in or {}).get(u, 0)) for u in parts]
+            if sum(n > 0 for _, n in left) != 1:
+                actions.append(f"refuse #{issue['number']} ({who}): the file has been split into {len(parts)} units; ask which one: "
+                               + ", ".join(f"{u} ({n} open)" for u, n in left))
+                continue
+            unit = next(u for u, n in left if n)
+            chosen = f" and say that the file has been split into {len(parts)} units, and only this one has open rules"
         if units is not None and unit not in units:
             actions.append(f"refuse #{issue['number']} ({who}): unknown unit {unit}")
             continue
@@ -205,7 +241,7 @@ def sync(claims: dict[str, Claim], issues: list[dict], prs: list[dict], today: d
             continue
         out[unit] = Claim(unit, who, date_of(issue["createdAt"]), issue["number"])
         held[who] = held.get(who, 0) + 1
-        actions.append(f"accept #{issue['number']}: {unit} to {who}; label `claimed`, comment the accept text")
+        actions.append(f"accept #{issue['number']}: {unit} to {who}; label `claimed`, comment the accept text{chosen}")
     return out, actions
 
 
@@ -214,7 +250,7 @@ def cmd_sync(args) -> int:
     issues = json.loads(Path(args.issues).read_text())
     prs = json.loads(Path(args.prs).read_text())
     today = dt.date.fromisoformat(args.today) if args.today else dt.date.today()
-    new, actions = sync(claims, issues, prs, today, set(args.merged or []), known_units())
+    new, actions = sync(claims, issues, prs, today, set(args.merged or []), known_units(), open_rules())
     text = render(new)
     if args.write:
         args.claims.write_text(text)

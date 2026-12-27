@@ -46,9 +46,7 @@ import scratch as scratch_mod  # noqa: E402
 ROOT = layout_mod.ROOT
 REPO = "https://github.com/Sharom-Labs/OSR-Lean"
 GUIDE = f"{REPO}/blob/main/CONTRIBUTING.md#worked-example-rubi-711-ab-arcsinhc-xn"
-# "x" is not open: a rule without a statement has no unit, and a stated rule is unsupported only
-# in a domain where a proof is impossible or would be vacuous.
-OPEN = {"u", "i", "iv"}
+OPEN = claims_mod.OPEN
 PROVED = {"p", "pv"}
 SPECIAL = {"Erf", "Erfc", "Erfi", "PolyLog", "ProductLog", "Gamma", "LogGamma", "EllipticE",
            "EllipticF", "EllipticPi", "FresnelS", "FresnelC", "Hypergeometric2F1", "AppellF1",
