@@ -88,7 +88,7 @@ theorem rubi01_02_03_01Rule008TrinomialPowerRewriting_holds_complex :
             (.inl (Complex.slitPlane_ne_zero hv.2.2.2.1))
         have hB : B v ^ (env "p" + -E.fn "k" [env "p"]) ≠ 0 := Complex.cpow_ne_zero_iff.mpr
             (.inl (Complex.slitPlane_ne_zero hv.2.2.2.2))
-        exact ⟨⟨⟨hk, ha⟩, ⟨hv.1, hv.2.1⟩, hk, (by rw [ej]; exact cpowDefined_add_neg_int hv.2.2.1 j)⟩,
+        exact ⟨⟨⟨hk, ha⟩, ⟨hv.1, hv.2.1⟩, hk, (by rw [ej]; exact cpow_defined_add_neg_int hv.2.2.1 j)⟩,
           ⟨⟨⟨hv.1, hroot, hpoles.1⟩, hk, .inl hv.2.2.2.1⟩,
             ⟨⟨hv.1, hroot, hpoles.2.1⟩, hk, .inl hv.2.2.2.2⟩⟩, .inl (mul_ne_zero hA hB)⟩
       · have ht := facts.self_of_nhds
@@ -97,7 +97,7 @@ theorem rubi01_02_03_01Rule008TrinomialPowerRewriting_holds_complex :
         have dB := ((((dh.const_mul (2 * env "c")).mul_const (env "b" + -s)⁻¹)).const_add 1)
         have dQ := ((dA.const_mul (env "a")).fun_mul dB).congr_of_eventuallyEq factor
         have dW := normalized_trinomial_weight_hasDerivAt_zero j dQ dA dB factor
-          (show PowerExtension.complex.powDefined (Q t) (env "p" - j) from cpowDefined_add_neg_int ht.2.2.1 j)
+          (show PowerExtension.complex.powDefined (Q t) (env "p" - j) from cpow_defined_add_neg_int ht.2.2.1 j)
           (.inl ht.2.2.2.1) (.inl ht.2.2.2.2)
         simp only [ej, Complex.cpow_intCast, ← sub_eq_add_neg, ← mul_inv_rev]
         change HasDerivAt (Φ "I1") (A t ^ env "p" * B t ^ env "p") t at hΦ

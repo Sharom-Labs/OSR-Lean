@@ -14,7 +14,7 @@ of their powers is handled by logarithmic slopes, without splitting a noninteger
 namespace OSR.Toolkit
 open OSR OSR.Calculus OSR.FractionalPower Filter Topology
 
-private theorem cpow_derivative_by_logSlope {f : ℂ → ℂ} {df t e : ℂ} (hf : HasDerivAt f df t)
+private theorem cpow_derivative_by_log_slope {f : ℂ → ℂ} {df t e : ℂ} (hf : HasDerivAt f df t)
     (he : PowerExtension.complex.powDefined (f t) e) :
     HasDerivAt (fun v => f v ^ e) (f t ^ e * (e * (df / f t))) t := by
   have L := PowerDerivativeLaws.complex
@@ -40,9 +40,9 @@ theorem normalized_trinomial_weight_hasDerivAt_zero {Q A B : ℂ → ℂ} {a p t
   have de := (((hA.const_mul a).fun_mul hB).congr_of_eventuallyEq hEq).unique hQ
   have eq : q' / Q t = a' / A t + b' / B t := by
     simpa only [div_eq_mul_inv] using logDeriv_of_eq_const_mul_product q0 a0 b0 (hEq.self_of_nhds) (by rw [← de]; ring)
-  have d1 := cpow_derivative_by_logSlope hQ dQ
-  have d2 := cpow_derivative_by_logSlope hA dA
-  have d3 := cpow_derivative_by_logSlope hB dB
+  have d1 := cpow_derivative_by_log_slope hQ dQ
+  have d2 := cpow_derivative_by_log_slope hA dA
+  have d3 := cpow_derivative_by_log_slope hB dB
   refine ((d1.const_mul (a ^ j)).fun_mul ((d2.fun_mul d3).inv (mul_ne_zero aq0 bq0))).congr_deriv ?_
   simp only [eq, Pi.mul_apply, Pi.inv_apply]
   generalize A t ^ (p - ↑j) = X at *
@@ -106,7 +106,7 @@ theorem inverse_two_ne_int (j : ℤ) : (2 : ℂ)⁻¹ ≠ j := by
 theorem inverse_two_toInt_empty (j : ℤ) : FieldInterpretation.complex.toInt? (2 : ℂ)⁻¹ ≠ some j :=
   fun h => inverse_two_ne_int j ((intValue?_eq_some_iff _ _).1 h)
 
-theorem cpowDefined_add_neg_int {e z : ℂ} (h : PowerExtension.complex.powDefined z e) (j : ℤ) :
+theorem cpow_defined_add_neg_int {e z : ℂ} (h : PowerExtension.complex.powDefined z e) (j : ℤ) :
     PowerExtension.complex.powDefined z (e + -(j : ℂ)) := by
   rcases h with h | ⟨h, k, rfl⟩
   · exact .inl h
