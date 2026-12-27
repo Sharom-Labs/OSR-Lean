@@ -49,7 +49,7 @@ theorem monomial_radical_parts (K : PowerDerivativeLaws I P) (ic : InverseFuncti
   obtain ⟨he, hm⟩ := mul_ne_zero_iff.mp hem
   have hQ := ic.radicand_ne_zero_of_root_ne_zero hR hR0
   have dq : HasDerivAt (fun x => d + e * x ^ 2) (2 * e * t) t := by
-    convert (((hasDerivAt_id' t).pow 2).const_mul e).const_add d using 1 <;> ring
+    convert (((hasDerivAt_id' t).pow 2).const_mul e).const_add d using 1; ring
   have dr := (ic.root _ hR hQ).comp t dq
   have dx := K.hasDerivAt_comp (f := fun x => f * x) (K.defined_sub_one hM) ((hasDerivAt_id' t).const_mul f)
   have h := (dx.fun_mul dr).fun_mul hW
