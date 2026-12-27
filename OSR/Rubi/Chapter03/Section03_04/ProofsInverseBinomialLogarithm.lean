@@ -137,7 +137,7 @@ theorem rubi03_04Rule003PowerOfLinearInLogOfBinomialPowerReductionWithWrittenDiv
   · norm_num [rubi03_04Rule003PowerOfLinearInLogOfBinomialPowerReductionWithWrittenDivisor, inverseBinomialSample, ConditionHoldsWithPowers, DefinedWithPowers, HasValueOffCuts,
       evalWithPowers, FieldInterpretation.real]
   · filter_upwards [hX] with x hx
-    norm_num [rubi03_04Rule003PowerOfLinearInLogOfBinomialPowerReductionWithWrittenDivisor, rubi03_04Rule003PowerOfLinearInLogOfBinomialPowerReductionNondegenerate, inverseBinomialSample, DefinedWithPowers, HasValueOffCuts, 
+    norm_num [rubi03_04Rule003PowerOfLinearInLogOfBinomialPowerReductionWithWrittenDivisor, rubi03_04Rule003PowerOfLinearInLogOfBinomialPowerReductionNondegenerate, inverseBinomialSample, DefinedWithPowers, HasValueOffCuts,
       evalWithPowers, FieldInterpretation.real, PowerExtension.real, hx, Real.one_rpow, Real.rpow_neg_one]
 
 theorem rubi03_04Rule003PowerOfLinearInLogOfBinomialPowerReductionOnMovingChartAtAnyOrder_instance_complex :
@@ -153,7 +153,7 @@ theorem rubi03_04Rule003PowerOfLinearInLogOfBinomialPowerReductionOnMovingChartA
   · norm_num [rubi03_04Rule003PowerOfLinearInLogOfBinomialPowerReductionOnMovingChartAtAnyOrder, inverseBinomialSample, ConditionHoldsWithPrincipalValues, DefinedWithPowers, HasValueOffCuts,
       evalWithPowers, FieldInterpretation.complex]
   · filter_upwards [hX, hV] with x hx hv
-    norm_num [rubi03_04Rule003PowerOfLinearInLogOfBinomialPowerReductionOnMovingChartAtAnyOrder, rubi03_04Rule003PowerOfLinearInLogOfBinomialPowerReductionNondegenerate, inverseBinomialSample, DefinedWithPowers, HasValueOffCuts, undefinedOnBranchCutsOf, 
+    norm_num [rubi03_04Rule003PowerOfLinearInLogOfBinomialPowerReductionOnMovingChartAtAnyOrder, rubi03_04Rule003PowerOfLinearInLogOfBinomialPowerReductionNondegenerate, inverseBinomialSample, DefinedWithPowers, HasValueOffCuts, undefinedOnBranchCutsOf,
       evalWithPowers, FieldInterpretation.complex, PowerExtension.complex, hx, Complex.one_cpow, Complex.cpow_one, Complex.cpow_neg_one, Complex.slitPlane_ne_zero (by simp : (1 : ℂ) ∈ Complex.slitPlane), PrincipalDomain.complex, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, Expr.variesWith, Expr.varList, Expr.closed, hv, Complex.slitPlane_ne_zero hv]
 
 theorem rubi03_04Rule003PowerOfLinearInLogOfBinomialPowerReductionOnStationaryChartAtAnyOrder_instance_complex :
@@ -165,7 +165,7 @@ theorem rubi03_04Rule003PowerOfLinearInLogOfBinomialPowerReductionOnStationaryCh
   · norm_num [rubi03_04Rule003PowerOfLinearInLogOfBinomialPowerReductionOnStationaryChartAtAnyOrder, inverseBinomialSample, ConditionHoldsWithPrincipalValues, DefinedWithPowers, HasValueOffCuts,
       evalWithPowers, FieldInterpretation.complex]
   · filter_upwards [hX] with x hx
-    norm_num [rubi03_04Rule003PowerOfLinearInLogOfBinomialPowerReductionOnStationaryChartAtAnyOrder, rubi03_04Rule003PowerOfLinearInLogOfBinomialPowerReductionNondegenerate, inverseBinomialSample, DefinedWithPowers, HasValueOffCuts, 
+    norm_num [rubi03_04Rule003PowerOfLinearInLogOfBinomialPowerReductionOnStationaryChartAtAnyOrder, rubi03_04Rule003PowerOfLinearInLogOfBinomialPowerReductionNondegenerate, inverseBinomialSample, DefinedWithPowers, HasValueOffCuts,
       evalWithPowers, FieldInterpretation.complex, PowerExtension.complex, hx, Complex.one_cpow, Complex.cpow_one, Complex.cpow_neg_one, Complex.slitPlane_ne_zero (by simp : (1 : ℂ) ∈ Complex.slitPlane), PrincipalDomain.complex, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, Expr.variesWith, Expr.varList, Expr.closed]
 
 end OSR.Rubi
