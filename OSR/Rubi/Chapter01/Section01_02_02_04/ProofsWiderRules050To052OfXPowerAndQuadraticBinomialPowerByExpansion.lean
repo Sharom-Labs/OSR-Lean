@@ -1,9 +1,7 @@
 module
 
-public import OSR.FractionalPower.Functions
-public import OSR.Rubi.Chapter01.Section01_02_02_04.ProofsRules050To052OfXPowerAndQuadraticBinomialPowerByExpansion
+public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedRules049To060OfXPowerTimesQuadraticBinomialPowerOverQuartic
-import OSR.Toolkit.General
 import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.WeakerConditions
 

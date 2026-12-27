@@ -1,9 +1,6 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_02_04.ProofsRules053To056OfXPowerAndQuadraticBinomialPowerByExpansion
-public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedRules049To060OfXPowerTimesQuadraticBinomialPowerOverQuartic
-public import OSR.Toolkit.LinearCombination
-import OSR.Toolkit.General
 
 @[expose] public section
 
