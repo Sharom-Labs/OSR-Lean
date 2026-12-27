@@ -1,11 +1,11 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter04.Section04_01_02_02.StatedRules001To016WithPowersOfCosAndLinearInSin
+public import OSR.Toolkit.ExpressionAbbreviations
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.PrincipalValues.Transfer
-import OSR.Toolkit.TrigReduction
+import OSR.Toolkit.ReductionFormula
 
 @[expose] public section
 noncomputable section
