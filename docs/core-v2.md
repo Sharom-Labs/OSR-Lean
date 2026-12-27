@@ -322,6 +322,20 @@ value for any other `p`. The value is `(u + w)^p`. RUBI's `ExpandIntegrand[(a + 
 arguments of a head with every exponent. Where the terms have numerals as exponents, the statements have
 the sum itself (`OSR/Toolkit/BinomialExpansion`).
 
+**Division by a binomial.** `osr1#monomial_binomial_quotient(x, a, b, m, d)` and
+`osr1#monomial_binomial_remainder(x, a, b, m, d)` (`OSR/Heads/MonomialBinomialDivision`)
+return `Q` and `R` with `Q + R/(a + b x^d) = x^m/(a + b x^d)` where the denominator is nonzero.
+They have values over ℝ and ℂ for integer `m`, natural `d` (including zero), and `b ≠ 0`.
+If `m < 0`, they also require `x ≠ 0` and `a ≠ 0`. The heads themselves can have values at a zero
+of the denominator. For example, dividing `x^4` by `1 + x²` gives `Q = x² − 1` and `R = 1`.
+
+For `d > 0`, write `m = d n + j` with `0 ≤ j < d`, and set `y = x^d`, `r = −a/b`.
+Let `S(N) = Σ_{i=0}^{N−1} y^i r^(N−1−i)`, with `S(0) = 0`. If `n ≥ 0`, the quotient
+is `x^j S(n)/b`. If `n < 0`, put `k = −n`; the quotient is `−x^j S(k)/(b (y r)^k)`.
+The remainder is `x^j r^n`. At `x = 0` or `a = 0` only the nonnegative-order case has a value;
+use the same formula with `0^0 = 1`. For `d = 0` the convention is `Q = 0`, `R = x^m`,
+with the same domain conditions.
+
 **Powers of sines and cosines.** RUBI's `ExpandTrigReduce` gives sums over multiple angles. For a natural
 number `p`, `osr1#multiple_angle_sum(a, b, z, p)` (`OSR/Heads/MultipleAngleSums`) is the sum over `j` from `0`
 to `p` and `k` from `0` to `j` of `binomial(p, j) binomial(j, k) a^(p - j) b^j 2^(-j) cos((j - 2 k) z)`, and its
@@ -657,6 +671,7 @@ Head modules and symbols: `OSR/Heads/Polynomial` (`rubi1#PolyQ`,
 (`calculus1#diff` as a binder), `OSR/Heads/Sum` (`arith1#sum`),
 `OSR/Heads/GCD` (`arith1#gcd`), `OSR/Heads/Binomial` (`combinat1#binomial`),
 `OSR/Heads/BinomialSum` (`osr1#binomial_sum`),
+`OSR/Heads/MonomialBinomialDivision` (`osr1#monomial_binomial_quotient`, `osr1#monomial_binomial_remainder`),
 `OSR/Heads/MultipleAngleSums` (`osr1#multiple_angle_sum`, `osr1#multiple_angle_product_sum`),
 `OSR/Heads/Comparison` (`osr1#agree`, `osr1#apart`, `osr1#above`,
 `osr1#differentiable`, `osr1#piecewiseLinear`),

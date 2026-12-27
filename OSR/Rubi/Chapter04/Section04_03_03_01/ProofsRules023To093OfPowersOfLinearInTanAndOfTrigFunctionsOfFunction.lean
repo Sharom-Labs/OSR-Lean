@@ -2,7 +2,8 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules043To058WithExpansionsInTanOrCot
 public import OSR.Rubi.Chapter04.Section04_03_03_01.StatedRules001To031
-public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules001To100
+public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules032To079WithSinOrCosOfFunctionOrReciprocal
+public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules080To100WithSquareOfSumOfSinOrCosAndX
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.RuleApplicability
 import Mathlib.Data.String.Basic

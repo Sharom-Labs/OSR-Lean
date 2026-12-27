@@ -1,9 +1,9 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Heads.Rewrites
-public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules001To100
 public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules023To069
+public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules032To079WithSinOrCosOfFunctionOrReciprocal
+public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules080To100WithSquareOfSumOfSinOrCosAndX
 
 @[expose] public section
 

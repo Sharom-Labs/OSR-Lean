@@ -129,6 +129,41 @@ theorem mem_slitPlane_or_eventually_eq_zero_of_isRadicandIn
     exact absurd ⟨n, (FieldInterpretation.toInt?_eq _ _ _).1 h⟩ hn
   · cases h
 
+/-- The exponent `p` is an integer, or the powers of `a` in the integrand keep `a` off the cut. -/
+theorem integer_or_off_of_isIntegerIf
+    (hF : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complex (x :: holes) (Function.update env x v) F) {a p : Expr}
+    (hv : a.variesWith (x :: holes) = true) (ha : a.isAnalyticIn x = true)
+    (hi : p.isIntegerIf (a.exponentsIn (x :: holes) F.branchedParts) = true) :
+    (∃ k : ℤ, evalWithPowers J Q env p = k) ∨ AnalyticAt ℂ (fun v => evalWithPowers J Q (Function.update env x v) a) t ∧
+      (evalWithPowers J Q (Function.update env x t) a ∈ Complex.slitPlane ∨
+        ∀ᶠ v in 𝓝 t, evalWithPowers J Q (Function.update env x v) a = 0) := by
+  by_cases hall : ∀ e ∈ a.exponentsIn (x :: holes) F.branchedParts, ∃ k : ℤ, evalWithPowers J Q env e = k
+  · exact .inl (integer_of_isIntegerIf hall p hi)
+  · refine .inr ?_
+    push Not at hall
+    obtain ⟨e, he, hn⟩ := hall
+    obtain ⟨q, hq, hqe⟩ := List.mem_filterMap.1 he
+    clear he
+    split at hqe
+    · rename_i b p'
+      split at hqe
+      · rename_i hb
+        obtain ⟨rfl, hpv⟩ := hb
+        obtain rfl := Option.some.inj hqe
+        have hs : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complex (x :: holes) (Function.update env x v) b ∧
+            evalWithPowers J Q (Function.update env x v) b ∈ Complex.slitPlane := hF.mono fun v hd => by
+          have hd := (hasValueOffCuts_of_mem_branchedParts F hq).1 hd
+          have hc : evalWithPowers J Q (Function.update env x v) p' = evalWithPowers J Q env p' :=
+            eval_eq_of_not_variesWith (holes := holes) (ρ := fun v => Function.update env x v) (fun _ _ _ => rfl) hpv v
+          simp only [HasValueOffCuts, hv, hc] at hd
+          refine ⟨hd.1, hd.2.2.elim (fun h => ?_) fun h => h.resolve_right fun h => ?_⟩
+          · obtain ⟨-, n, h, -⟩ := h
+            exact absurd ((FieldInterpretation.toInt?_eq _ _ _).1 h) (hn n)
+          · exact h.2.elim fun k hk => hn k hk
+        exact ⟨analyticAt_of_hasValueOffCuts E (List.mem_cons_self ..) env t b ha (hs.mono fun _ h => h.1), .inl hs.self_of_nhds.2⟩
+      · cases hqe
+    · cases hqe
+
 /-- What the check of a logarithm, root, or power gives. -/
 theorem eventually_is_off {ρ : ℂ → String → ℂ} (hρ : ChangesOnlyHoles env x holes ρ)
     (hF : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complex (x :: holes) (Function.update env x v) F) {q : Expr}
@@ -183,35 +218,12 @@ theorem eventually_is_off {ρ : ℂ → String → ℂ} (hρ : ChangesOnlyHoles 
         ⟨h.1.mono fun _ h => h.mono fun _ => .inl, h.2.mono fun _ h => .inr (.inl h)⟩
       rcases hq with hq | ⟨hp, hi⟩
       · exact fin (rad a hv ha hh hq)
-      · by_cases hall : ∀ e ∈ a.exponentsIn (x :: holes) F.branchedParts, ∃ k : ℤ, evalWithPowers J Q env e = k
+      · rcases integer_or_off_of_isIntegerIf hF hv ha hi with hk | h
         · have h : ∀ v, ∃ k : ℤ, evalWithPowers J Q (ρ v) p = k := fun v => by
             rw [eval_eq_of_not_variesWith hρ hp]
-            exact integer_of_isIntegerIf hall p hi
+            exact hk
           exact ⟨.of_forall fun _ => .of_forall fun v => .inr (h v), .of_forall fun v => .inr (.inr (h v))⟩
-        · push Not at hall
-          obtain ⟨e, he, hn⟩ := hall
-          obtain ⟨q, hq, hqe⟩ := List.mem_filterMap.1 he
-          clear he
-          split at hqe
-          · rename_i b p'
-            split at hqe
-            · rename_i hb
-              obtain ⟨rfl, hpv⟩ := hb
-              obtain rfl := Option.some.inj hqe
-              have hs : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complex (x :: holes) (Function.update env x v) b ∧
-                  evalWithPowers J Q (Function.update env x v) b ∈ Complex.slitPlane := hF.mono fun v hd => by
-                have hd := (hasValueOffCuts_of_mem_branchedParts F hq).1 hd
-                have hc : evalWithPowers J Q (Function.update env x v) p' = evalWithPowers J Q env p' :=
-                  eval_eq_of_not_variesWith (holes := holes) (ρ := fun v => Function.update env x v) (fun _ _ _ => rfl) hpv v
-                simp only [HasValueOffCuts, hv, hc] at hd
-                refine ⟨hd.1, hd.2.2.elim (fun h => ?_) fun h => h.resolve_right fun h => ?_⟩
-                · obtain ⟨-, n, h, -⟩ := h
-                  exact absurd ((FieldInterpretation.toInt?_eq _ _ _).1 h) (hn n)
-                · exact h.2.elim fun k hk => hn k hk
-              have hA := analyticAt_of_hasValueOffCuts E (List.mem_cons_self ..) env t b ha (hs.mono fun _ h => h.1)
-              exact fin (slit b hh hA (.inl hs.self_of_nhds.2))
-            · cases hqe
-          · cases hqe
+        · exact fin (slit a hh h.1 h.2)
   · rename_i h1 h2 h3
     constructor
     · refine .of_forall fun δ => .of_forall fun v => ?_

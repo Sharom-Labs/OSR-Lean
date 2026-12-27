@@ -1,10 +1,9 @@
 module
 
-public import OSR.HeadSemantics
 public import OSR.Heads.Binomial
 public import OSR.Heads.Polynomial
 public import OSR.Heads.Sum
-public import OSR.Rubi.Chapter01.Section01_02_01_04Version4_16.StatedVersion4_16Rules001To109
+public import OSR.Rubi.Chapter01.Section01_02_01_04Version4_16.StatedVersion4_16Rules094To109OfTwoPowersOfLinearAndQuadraticPower
 
 @[expose] public section
 
