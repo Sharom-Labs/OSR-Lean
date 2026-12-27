@@ -110,16 +110,19 @@ section
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
-theorem rubi03_05Rule045FunctionTimesPowerOfSumOfXPowerAndXRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
-    ReductionHoldsForAllExponents I P "x" rubi03_05Rule045FunctionTimesPowerOfSumOfXPowerAndXRewriting.conditions rubi03_05Rule045FunctionTimesPowerOfSumOfXPowerAndXRewriting.body rubi03_05Rule045FunctionTimesPowerOfSumOfXPowerAndXRewriting.result rubi03_05Rule045FunctionTimesPowerOfSumOfXPowerAndXRewriting.integrals := by
+/-- Factoring out a power of `x` uses only the integer outer order. -/
+theorem rubi03_05Rule045FunctionTimesPowerOfSumOfXPowerAndXRewriting_holds_of_integer_order [CharZero 𝕜] (L : InterpretationLaws I P)
+    (cs : List Condition) (hp : ∀ env, AllConditionsHold I P env cs → ConditionHolds I P env (.int (.var "p"))) :
+    ReductionHoldsForAllExponents I P "x" cs rubi03_05Rule045FunctionTimesPowerOfSumOfXPowerAndXRewriting.body rubi03_05Rule045FunctionTimesPowerOfSumOfXPowerAndXRewriting.result rubi03_05Rule045FunctionTimesPowerOfSumOfXPowerAndXRewriting.integrals := by
   refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
+  have horder := hp env hc
   simp only [rubi03_05Rule045FunctionTimesPowerOfSumOfXPowerAndXRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,
     not_false_eq_true, Function.update_of_ne, Function.update_self, ite_true, true_and, and_true,
     Bool.and_false, Bool.false_eq_true, false_and, false_or, Int.reduceNeg, Int.cast_neg,
-    Int.cast_one, Int.cast_zero] at hc hF ⊢
+    Int.cast_one, Int.cast_zero] at horder hF ⊢
   generalize env "u" = u, env "a" = a, env "m" = m, env "b" = b, env "r" = r, env "c" = c,
       env "n" = n, env "q" = q, env "p" = p at *
-  obtain ⟨⟨k1, rfl⟩, H1, H2, H3, H4, H5, H6, H7, H8, H9⟩ := hc
+  obtain ⟨k1, rfl⟩ := horder
   obtain ⟨⟨H10, H11, ⟨H12, H13⟩, H14⟩, H15⟩ := hF
   have hp1 := L.shift (v := x) (e := (k1 : 𝕜) * r) (r := P.pow x r ^ k1) k1 0 H11 rfl
       (by push_cast; ring) (by simp only [zpow_ofNat, pow_zero, mul_one])
@@ -159,6 +162,10 @@ theorem rubi03_05Rule045FunctionTimesPowerOfSumOfXPowerAndXRewriting_holds_of_la
   generalize P.pow X5 q = X6 at *
   generalize (P.pow (I.ln (c * X3)) q * X2 * b + X1 * a) ^ k1 = X7 at *
   field_simp
+
+theorem rubi03_05Rule045FunctionTimesPowerOfSumOfXPowerAndXRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
+    ReductionHoldsForAllExponents I P "x" rubi03_05Rule045FunctionTimesPowerOfSumOfXPowerAndXRewriting.conditions rubi03_05Rule045FunctionTimesPowerOfSumOfXPowerAndXRewriting.body rubi03_05Rule045FunctionTimesPowerOfSumOfXPowerAndXRewriting.result rubi03_05Rule045FunctionTimesPowerOfSumOfXPowerAndXRewriting.integrals :=
+  rubi03_05Rule045FunctionTimesPowerOfSumOfXPowerAndXRewriting_holds_of_integer_order L _ (fun _ hc => hc.1)
 
 theorem rubi03_05Rule045FunctionTimesPowerOfSumOfXPowerAndXRewriting_holds_real : rubi03_05Rule045FunctionTimesPowerOfSumOfXPowerAndXRewriting.HoldsForAllExponents .real := rubi03_05Rule045FunctionTimesPowerOfSumOfXPowerAndXRewriting_holds_of_laws InterpretationLaws.real
 

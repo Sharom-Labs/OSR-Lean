@@ -2,6 +2,7 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter01.Section01_03_04.StatedRules012To016
+import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_03_04.ProofsRules012To016OfQuarticBinomialAndPolynomialInClosedForm -- shake: keep (proof discovery)
 import OSR.Toolkit.BranchCutListedExpressions
@@ -214,6 +215,24 @@ theorem rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedForm_not
   read_rule at h
   replace h := h.2.2.2.2
   simp only [pr, sq, Complex.cpow_neg_one, Complex.cpow_ofNat] at h
+  rw [show (1 ^ 2 + -1 * 4 * -1 * 2 : ℂ) = 9 by norm_num, complex_sqrt_nine_eq, show (-1 * 1 + 3 : ℂ) = 2 by norm_num, show (-1 * -1 * 2 : ℂ) = 2 by norm_num,
+    show (-1 + 1 * 1 ^ 2 + 2 * 1 ^ 4 : ℂ) = 2 by norm_num, quartic_trinomial_sample_argument (complex_sqrt_sq 2)] at h
+  norm_num [Complex.mem_slitPlane_iff] at h
+
+/-- Principal complex values of the constant roots do not remove the varying arctanh cut. -/
+theorem rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedForm_not_holds_complex : ¬rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedForm.HoldsForAllExponents .complex := by
+  obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
+  let env : String → ℂ := fun s => if s = "a" then -1 else if s = "c" then 2 else if s = "e" then 2 else 1
+  have hK : rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedForm.ConstantsAreOffCuts .none env := by
+    constants_off_cuts [rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedForm, env, Complex.cpow_two, evalWithPowers,
+      FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads,
+      Complex.mem_slitPlane_iff,
+      show (1 + 4 * 2 : ℂ) = 9 by norm_num, complex_sqrt_nine_eq] <;> norm_num
+  refine not_holdsForAllExponents_of_result_not_defined rfl rfl env hK 1 (fun c hc => (rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerate_instance_complex .none).1 c (List.mem_append_left _ hc)) (rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedFormAwayFromBranchCutsNondegenerate_instance_complex .none).2 fun h => ?_
+  dsimp only [rubi01_03_04Rule012SqrtQuarticTrinomialOverQuarticBinomialClosedForm] at h
+  read_rule at h
+  replace h := h.2.2.2.2
+  simp only [env, pr, sq, Complex.cpow_neg_one, Complex.cpow_ofNat, String.reduceEq, ite_true, ite_false] at h
   rw [show (1 ^ 2 + -1 * 4 * -1 * 2 : ℂ) = 9 by norm_num, complex_sqrt_nine_eq, show (-1 * 1 + 3 : ℂ) = 2 by norm_num, show (-1 * -1 * 2 : ℂ) = 2 by norm_num,
     show (-1 + 1 * 1 ^ 2 + 2 * 1 ^ 4 : ℂ) = 2 by norm_num, quartic_trinomial_sample_argument (complex_sqrt_sq 2)] at h
   norm_num [Complex.mem_slitPlane_iff] at h

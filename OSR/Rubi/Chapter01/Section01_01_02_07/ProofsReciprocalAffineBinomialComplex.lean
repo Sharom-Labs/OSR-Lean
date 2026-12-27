@@ -3,8 +3,9 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_07.StatedRule039
 public import OSR.Toolkit.ReciprocalAffineRule
-import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.FractionalPower.PrincipalValues.Refutations
 import OSR.Toolkit.BranchCuts
+import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.QuarticRootFactors
 
 @[expose] public section
@@ -150,5 +151,39 @@ theorem rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedFormRe
       DefinedWithPowers, evalWithPowers, PowerExtension.complexWithHeads, Complex.cpow_ofNat, hx,hq]
     left
     simpa only [one_div, neg_mul, neg_one_mul] using hq
+
+private def reciprocalLogPoleSample (s : String) : ℂ :=
+  if s = "n" then -1 else if s = "p" then -(1/2) else if s = "b" then -1 else if s = "c" then 2 else 1
+
+/-- At `x = 0` the input is defined with linear exponent `-1`; the displayed result divides by its successor. -/
+theorem rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedForm_not_holds_complex :
+    ¬CalculusRule.HoldsForAllExponentsWithHeads rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedForm.heads rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedForm .complex := by
+  intro h
+  obtain ⟨E,hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  have hc : ∀ c ∈ rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedForm.conditions, ConditionHoldsWithPowers
+      (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
+      reciprocalLogPoleSample c := by
+    norm_num [rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedForm, reciprocalLogPoleSample, ConditionHoldsWithPowers, DefinedWithPowers,
+      evalWithPowers, PowerExtension.complexWithHeads, Complex.cpow_ofNat,
+      FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex, intValue?_eq_some_iff, one_half_ne_int]
+  have hK : rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedForm.ConstantsAreOffCuts E reciprocalLogPoleSample := by
+    constants_off_cuts [rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedForm, reciprocalLogPoleSample, complex_sqrt_one, Complex.cpow_two]
+  have hQ : ∀ᶠ x : ℂ in 𝓝 0, 1 - x^2 ∈ Complex.slitPlane :=
+    (show ContinuousAt (fun x : ℂ => 1 - x^2) 0 by fun_prop).eventually_mem
+      (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.mem_slitPlane_iff]))
+  have hL : ∀ᶠ x : ℂ in 𝓝 0, 2 + x ∈ Complex.slitPlane :=
+    eventually_slit_at_zero (fun x => 2 + x) (by fun_prop) (by norm_num [Complex.mem_slitPlane_iff])
+  have hF : ∀ᶠ x in 𝓝 0, DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
+      (PowerExtension.complexWithHeads E) (Function.update reciprocalLogPoleSample "x" x) rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedForm.body := by
+    filter_upwards [hQ, hL] with x hx hl
+    simp [rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedForm, reciprocalLogPoleSample, DefinedWithPowers, evalWithPowers,
+      PowerExtension.complexWithHeads, Complex.cpow_ofNat, sub_eq_add_neg, hx, hl]
+    exact Or.inl (by simpa [sub_eq_add_neg] using hx)
+  have bad := (h.antiderivative_at ⟨rfl, rfl, rfl⟩ hE reciprocalLogPoleSample hK hc 0 hF).1.self_of_nhds
+  norm_num [rubi01_01_02_07Rule039LinearPowerTimesQuadraticBinomialPowerClosedForm, reciprocalLogPoleSample, DefinedWithPowers, DefinedArgumentsWithPowers,
+    evalWithPowers, PowerExtension.complexWithHeads, complex_root_two_defined_iff,
+    Complex.mem_slitPlane_iff, Complex.cpow_ofNat, complex_sqrt_one, Complex.cpow_neg_one, Complex.inv_re, Complex.inv_im,
+    Complex.normSq_apply, Function.update] at bad
+
 
 end OSR.Rubi
