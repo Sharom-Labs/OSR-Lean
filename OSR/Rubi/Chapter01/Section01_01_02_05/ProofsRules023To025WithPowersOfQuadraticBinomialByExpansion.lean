@@ -10,6 +10,8 @@ import OSR.FractionalPower.RealCounterexample
 import OSR.IntegrationFindings
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.RealPowerValues
+import OSR.Toolkit.SampleValues
 
 @[expose] public section
 noncomputable section

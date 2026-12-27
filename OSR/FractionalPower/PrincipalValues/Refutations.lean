@@ -216,7 +216,7 @@ macro "constants_off_cuts" "[" ls:Lean.Parser.Tactic.simpLemma,* "]" : tactic =>
   `(tactic| (
     simp [CalculusRule.ConstantsAreOffCuts, CalculusRule.allConstantBases, CalculusRule.constantBases, CalculusRule.claimedExpressions,
       Expr.constantBases, Condition.constantBases, Expr.variesWith, Expr.varList, CalculusRule.varyingVariables,
-      CalculusRule.residualIntegralHoles, Expr.isPositiveInteger, Expr.isIntegerTerm, $ls,*]
+      CalculusRule.residualIntegralHoles, Expr.isPositiveInteger, Expr.isIntegerTerm, UnaryOperation.isUndefinedOnCut, $ls,*]
     try norm_num [evalWithPowers, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, PowerExtension.complex,
       PowerExtension.complexWithHeads, Complex.mem_slitPlane_iff, Complex.cpow_neg_one, Complex.cpow_ofNat, Complex.div_re, Complex.div_im,
       Complex.inv_re, Complex.inv_im, Complex.normSq_apply, pow_succ, Complex.mul_re, Complex.mul_im, $ls,*]))

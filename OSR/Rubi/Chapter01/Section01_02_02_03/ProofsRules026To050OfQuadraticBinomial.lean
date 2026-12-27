@@ -13,6 +13,7 @@ import OSR.Toolkit.LinearCombinationRoots
 import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.QuadraticRadicands
 import OSR.Toolkit.RealPowerValues
+import OSR.Toolkit.SampleValues
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

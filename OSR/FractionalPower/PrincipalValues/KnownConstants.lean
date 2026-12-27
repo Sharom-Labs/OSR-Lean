@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.CoveredCuts
 public import OSR.FractionalPower.PrincipalValues.FactorsOfConstants
 
 @[expose] public section
