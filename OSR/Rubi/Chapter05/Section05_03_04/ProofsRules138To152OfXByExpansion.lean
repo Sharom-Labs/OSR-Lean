@@ -5,9 +5,9 @@ public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.Toolkit.BranchCutShapes
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.OffLogLaws
+import OSR.Toolkit.ReductionRules
 
 @[expose] public section
 noncomputable section

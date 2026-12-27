@@ -5,12 +5,13 @@ public import OSR.Toolkit.LinearCombinationNear
 import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.Algebraic
 import OSR.Toolkit.FactorSlope
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LinearCombinationRoots
 import OSR.Toolkit.LiteralSubstitution
 import OSR.Toolkit.PowerSplit
+import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.RootQuotient
+import OSR.Toolkit.SampleValues
 import OSR.Toolkit.ScaledRootRatio
 import OSR.Toolkit.SquareRootRatio
 import OSR.Toolkit.SubstitutionDomain

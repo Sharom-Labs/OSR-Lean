@@ -8,8 +8,12 @@ import Mathlib.Data.String.Basic
 import OSR.FractionalPower.RealCounterexample
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.Algebraic
-import OSR.Toolkit.General
+import OSR.Toolkit.ChainRuleSubstitution
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.PolynomialDerivatives
+import OSR.Toolkit.RealPowerValues
+import OSR.Toolkit.SampleValues
+import OSR.Toolkit.SummandsAndFactors
 
 @[expose] public section
 noncomputable section

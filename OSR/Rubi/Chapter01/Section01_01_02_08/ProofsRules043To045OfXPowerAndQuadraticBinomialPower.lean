@@ -1,15 +1,19 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules039To061WithPowersOfLinear
-public import OSR.SymDeriv
+public import OSR.SymbolicDerivative.Laws
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules062To085WithPowersOfLinearAndXAndQuadraticBinomial
 import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules087To106WithPowersOfLinearAndQuadraticBinomial
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.SymbolicDerivative.RealLaws
+import OSR.SymbolicDerivative.TwoIntegrals
 import OSR.Toolkit.Algebraic
-import OSR.Toolkit.General
+import OSR.Toolkit.IntegerPowerSteps
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.IntegerValues
 import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.WeakerConditions
 

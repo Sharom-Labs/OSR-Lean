@@ -5,9 +5,11 @@ import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
-import OSR.Toolkit.General
+import OSR.FractionalPower.Semantics
+import OSR.Toolkit.ConstantFactorSubstitution
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.InverseTrigonometric
+import OSR.Toolkit.SummandsAndFactors
 
 @[expose] public section
 noncomputable section

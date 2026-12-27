@@ -7,9 +7,9 @@ import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
 import OSR.Toolkit.BranchCutLogarithm
 import OSR.Toolkit.BranchCutShapes
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.MonomialDerivatives
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section

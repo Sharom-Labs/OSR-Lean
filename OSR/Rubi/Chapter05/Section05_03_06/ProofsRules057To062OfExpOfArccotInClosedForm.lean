@@ -2,13 +2,15 @@ module
 
 public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.InverseFunctions
-public import OSR.Toolkit.RubiProvenance
+public import OSR.Toolkit.ExpressionAbbreviations
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.InverseTrigonometric
+import OSR.Toolkit.SummandsAndFactors
 
 @[expose] public section
 noncomputable section

@@ -4,7 +4,9 @@ public import OSR.Calculus
 public import OSR.Rubi.Chapter04.Section04_01_07.StatedRules001To076
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

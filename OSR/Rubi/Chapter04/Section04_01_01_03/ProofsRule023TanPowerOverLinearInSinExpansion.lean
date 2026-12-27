@@ -3,9 +3,9 @@ module
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter04.Section04_01_01_03.StatedRules001To028
 public import OSR.Toolkit.RuleApplicability
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.Sine
 import OSR.Toolkit.Trigonometric
 

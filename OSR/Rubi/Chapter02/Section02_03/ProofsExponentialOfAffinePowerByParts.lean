@@ -5,7 +5,7 @@ public import OSR.Rubi.Chapter02.Section02_03.StatedRules001To035OfExpOfLinearOr
 public import OSR.Toolkit.ExponentialBase
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.ExponentialRules
-import OSR.Toolkit.General
+import OSR.Toolkit.PolynomialDerivatives
 import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section

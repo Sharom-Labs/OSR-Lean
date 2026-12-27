@@ -3,9 +3,10 @@ module
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter04.Section04_01_00_02.StatedRules001To025
 import OSR.Rubi.Chapter04.Section04_01.Lemmas
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.NonzeroLinears
+import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.Trigonometric
 import OSR.Toolkit.WeakerConditions
 

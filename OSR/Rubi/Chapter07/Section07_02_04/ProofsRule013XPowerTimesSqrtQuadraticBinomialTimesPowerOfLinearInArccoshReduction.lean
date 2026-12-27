@@ -4,8 +4,9 @@ public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.Chapter07.Section07_02_04.StatedRules001To055
 import OSR.FractionalPower.ComplexArccosh
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.NonzeroLinears
+import OSR.Toolkit.RootsOfQuadratics
 
 @[expose] public section
 noncomputable section

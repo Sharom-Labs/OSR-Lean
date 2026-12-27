@@ -8,7 +8,7 @@ import OSR.Decide
 import OSR.IntegrationFindings
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
-import OSR.Toolkit.TrinomialProducts
+import OSR.Toolkit.TrinomialDerivatives
 
 @[expose] public section
 noncomputable section

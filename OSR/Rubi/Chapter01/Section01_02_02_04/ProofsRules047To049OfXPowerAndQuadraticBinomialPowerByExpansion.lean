@@ -3,7 +3,7 @@ module
 public import OSR.FractionalPower.Functions
 public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedRules037To048OfXPowerTimesQuadraticBinomialPowerOverQuartic
 public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedRules049To060OfXPowerTimesQuadraticBinomialPowerOverQuartic
-import OSR.Toolkit.General
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

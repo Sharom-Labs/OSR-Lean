@@ -1,7 +1,10 @@
 module
 
+public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_01_02_01.Lemmas.ReciprocalSquare
-public import OSR.Toolkit.BinomialProducts
+public import OSR.Toolkit.BinomialConditions
+public import OSR.Toolkit.QuadraticBinomialReductionCopies
+public import OSR.Toolkit.QuadraticBinomialRuleCopies
 import Mathlib.Data.String.Basic
 import OSR.Rubi.Chapter01.Section01_01_02.Lemmas
 import OSR.Rubi.Chapter01.Section01_01_02_01.Lemmas.IntegerExponentFromDomain

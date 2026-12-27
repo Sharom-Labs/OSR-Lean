@@ -1,6 +1,9 @@
 module
 
-public import OSR.Toolkit.HalfAngles
+public import OSR.Toolkit.ErrorIntegrals
+public import OSR.Toolkit.HalfPowerLaws
+import OSR.Toolkit.HalfAngleIntegralFunctions
+import OSR.Toolkit.HalfAnglePairs
 import OSR.Toolkit.SlitRoots
 
 @[expose] public section

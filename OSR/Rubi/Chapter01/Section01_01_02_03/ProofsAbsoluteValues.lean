@@ -3,7 +3,7 @@ module
 public import OSR.Rubi.Chapter01.Section01_01_02_03.StatedAbsoluteValues
 import Mathlib.Tactic.Linter.Style
 import OSR.Toolkit.AbsoluteFactors
-import OSR.Toolkit.General
+import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.RealRootSigns
 
 @[expose] public section

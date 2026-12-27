@@ -5,8 +5,9 @@ public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter01.Section01_01_02_03.StatedRules002To056
 import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.FactorSlope
-import OSR.Toolkit.General
+import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.RootQuotient
+import OSR.Toolkit.SampleValues
 import OSR.Toolkit.ScaledRootRatio
 import OSR.Toolkit.SquareRootRatio
 import OSR.Toolkit.SubstitutionDomain

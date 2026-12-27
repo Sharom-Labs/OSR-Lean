@@ -8,8 +8,8 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.RealCounterexample
 import OSR.Rubi.Chapter05.Section05_05.Lemmas
-import OSR.Toolkit.General
 import OSR.Toolkit.InverseTrigonometric
+import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.RealRule
 import OSR.Toolkit.ReductionScale
 

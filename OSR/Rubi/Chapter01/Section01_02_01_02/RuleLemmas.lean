@@ -1,11 +1,15 @@
 module
 
+public import OSR.Calculus
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules001To022WithPowersOfLinearAndQuadratic
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedVersion4_16Rules004To026WithPowersOfLinear
-public import OSR.SymDeriv
+public import OSR.SymbolicDerivative.Laws
 import Mathlib.Data.String.Basic
-import OSR.Toolkit.General
+import OSR.FractionalPower.Semantics
+import OSR.SymbolicDerivative.OneIntegral
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerPowerSteps
+import OSR.Toolkit.IntegerValues
 
 @[expose] public section
 noncomputable section

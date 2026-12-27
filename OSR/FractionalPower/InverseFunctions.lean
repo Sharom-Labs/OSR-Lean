@@ -1,11 +1,12 @@
 module
 
 public import OSR.FractionalPower.Semantics
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.Functions
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.ComplexInverseFunctions
 import OSR.Toolkit.RealDerivatives
 
 @[expose] public section

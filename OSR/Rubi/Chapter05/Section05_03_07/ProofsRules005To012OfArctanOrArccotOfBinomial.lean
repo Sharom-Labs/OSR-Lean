@@ -2,8 +2,9 @@ module
 
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.Chapter05.Section05_03_07.StatedRules001To064
-public import OSR.Toolkit.General
 public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.RootOverLinear
+import OSR.Toolkit.ReciprocalAffine
 
 @[expose] public section
 noncomputable section

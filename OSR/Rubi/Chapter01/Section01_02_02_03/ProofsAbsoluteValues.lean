@@ -4,8 +4,8 @@ public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedAbsoluteValues
 import Mathlib.Tactic.Linter.Style
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.ExcludedPoints
-import OSR.Toolkit.General
 import OSR.Toolkit.LinearCombinationNear
+import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.RealRootSigns
 import OSR.Toolkit.RealRule
 import OSR.Toolkit.TrigReduction

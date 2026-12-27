@@ -1,10 +1,12 @@
 module
 
 public import OSR.Rubi.Chapter07.Section07_02_04.StatedRules001To055
-public import OSR.Toolkit.General
 public import OSR.Toolkit.InverseHyperbolicCosine
 public import OSR.Toolkit.InverseHyperbolicSamples
+public import OSR.Toolkit.SampleValues
+import OSR.FractionalPower.Semantics
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerValues
 
 @[expose] public section
 noncomputable section

@@ -4,10 +4,12 @@ public import OSR.Calculus
 public import OSR.Rubi.Chapter04.Section04_07_08.Lemmas.LogarithmBranches
 public import OSR.Toolkit.ExpressionAbbreviations
 import Mathlib.Tactic.Linter.Style
-import OSR.Toolkit.General
+import OSR.FractionalPower.Semantics
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.LogarithmCutValues
 import OSR.Toolkit.MiscellaneousTrigonometric
+import OSR.Toolkit.MonomialDerivatives
 
 @[expose] public section
 noncomputable section

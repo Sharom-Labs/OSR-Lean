@@ -3,7 +3,7 @@ module
 public import OSR.Rubi.Chapter01.Section01_01_04_02.StatedRules001To018
 public import OSR.Toolkit.ReductionScale
 import Mathlib.Data.String.Basic
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.PowerSuccSubstitution
 
 @[expose] public section

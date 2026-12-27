@@ -1,8 +1,9 @@
 module
 
-public import OSR.Toolkit.General
+public import OSR.Toolkit.EqualValues
+public import OSR.Toolkit.Statements
 import OSR.FractionalPower.InverseFunctions
-import OSR.Toolkit.RubiProvenance
+import OSR.Toolkit.HyperbolicDerivatives
 import OSR.Toolkit.InverseHyperbolicTangent
 
 @[expose] public section

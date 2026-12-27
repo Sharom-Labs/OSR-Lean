@@ -4,8 +4,11 @@ public import OSR.FractionalPower.Functions
 public import OSR.Rubi.Chapter03.Section03_01_02.StatedRules001To011
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerPowerSteps
+import OSR.Toolkit.IntegerValues
 import OSR.Toolkit.Logarithmic
 
 @[expose] public section

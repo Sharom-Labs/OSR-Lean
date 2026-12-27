@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import OSR.Toolkit.BinomialProducts
+import OSR.Toolkit.ProportionalFactors
 
 @[expose] public section
 noncomputable section

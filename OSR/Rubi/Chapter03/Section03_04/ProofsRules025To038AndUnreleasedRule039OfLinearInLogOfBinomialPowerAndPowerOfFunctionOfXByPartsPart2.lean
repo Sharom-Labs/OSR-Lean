@@ -1,12 +1,12 @@
 module
 
-public import OSR.Rubi.Chapter03.Section03_04.StatedRules006To027
 public import OSR.Rubi.Chapter03.Section03_04.StatedRules001To038AndUnreleasedRule039
+public import OSR.Rubi.Chapter03.Section03_04.StatedRules006To027
 import OSR.Rubi.Chapter03.Section03_04.ProofsRules025To038AndUnreleasedRule039OfLinearInLogOfBinomialPowerAndPowerOfFunctionOfXByParts
 import OSR.Toolkit.BranchCutConstants
 import OSR.Toolkit.BranchCutShapes
-import OSR.Toolkit.General
 import OSR.Toolkit.Nonconstant
+import OSR.Toolkit.NonzeroLinears
 
 @[expose] public section
 

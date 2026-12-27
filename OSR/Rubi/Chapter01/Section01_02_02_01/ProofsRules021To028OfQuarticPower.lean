@@ -7,8 +7,8 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.String.Basic
 import OSR.Rubi.Chapter01.Section01_02_02_01.RuleLemmas
 import OSR.Toolkit.Algebraic
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

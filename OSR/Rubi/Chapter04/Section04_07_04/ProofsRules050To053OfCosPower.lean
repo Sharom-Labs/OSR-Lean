@@ -6,10 +6,10 @@ public import OSR.Rubi.Chapter04.Section04_07_04.StatedRules034To053OfThreePower
 import OSR.Rubi.Chapter04.Section04_07_04.Lemmas.DoubleAnglePowers
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.AbsoluteRatios
-import OSR.Toolkit.General
 import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.LocallyConstantOffCut
 import OSR.Toolkit.LocallyConstantTrigonometric
+import OSR.Toolkit.NonzeroLinears
 
 @[expose] public section
 noncomputable section

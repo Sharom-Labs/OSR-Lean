@@ -6,8 +6,11 @@ public import OSR.Rubi.Chapter03.Section03_01_05.StatedRules001To051
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerPowerSteps
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.Syntax
 import OSR.Toolkit.WeakerConditions
 

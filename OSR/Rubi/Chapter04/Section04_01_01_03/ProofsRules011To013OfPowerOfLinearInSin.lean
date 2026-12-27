@@ -5,7 +5,7 @@ public import OSR.Toolkit.LinearCombination
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Data.String.Basic
 import OSR.Rubi.Stated.Common
-import OSR.Toolkit.General
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.TrigReduction
 import OSR.Toolkit.Trigonometric
 

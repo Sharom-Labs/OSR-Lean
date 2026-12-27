@@ -2,16 +2,16 @@ module
 
 public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.InverseFunctions
-public import OSR.Toolkit.RubiProvenance
 public import OSR.Rubi.Chapter07.Section07_02_01.StatedRules001To003
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.ComplexArccosh
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.InverseHyperbolicCosine
+import OSR.Toolkit.NonzeroLinears
+import OSR.Toolkit.PolynomialDerivatives
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

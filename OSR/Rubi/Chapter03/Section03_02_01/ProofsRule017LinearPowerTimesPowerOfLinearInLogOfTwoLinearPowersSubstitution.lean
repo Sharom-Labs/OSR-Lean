@@ -4,8 +4,9 @@ public import OSR.Calculus
 public import OSR.Toolkit.ExpressionAbbreviations
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.Toolkit.ConstantFactorSubstitution
 import OSR.Toolkit.LogarithmProducts
+import OSR.Toolkit.SummandsAndFactors
 
 @[expose] public section
 noncomputable section

@@ -5,8 +5,9 @@ public import OSR.Rubi.Chapter01.Section01_01_02_07.StatedRules038To067WithPower
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.RealCounterexample
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.TrigonometricValues
 import OSR.Toolkit.WeakerConditions
 

@@ -5,7 +5,10 @@ public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.Chapter07.Section07_03_01.StatedRules001To010
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
+import OSR.SymbolicDerivative.IntervalBounds
+import OSR.Toolkit.HyperbolicDerivatives
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerPowerSteps
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.InverseHyperbolicTangent
 

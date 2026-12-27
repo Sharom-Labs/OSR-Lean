@@ -2,9 +2,10 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_01_06.Lemmas
 public import OSR.Rubi.Chapter04.Section04_01_06.StatedRules001To059
-import OSR.Toolkit.General
+import OSR.FractionalPower.Semantics
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.TrigonometricValues
+import OSR.Toolkit.UndefinedResults
 
 @[expose] public section
 noncomputable section

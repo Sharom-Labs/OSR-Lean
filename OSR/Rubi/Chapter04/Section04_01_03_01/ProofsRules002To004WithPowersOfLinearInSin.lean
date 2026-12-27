@@ -5,9 +5,10 @@ public import OSR.Rubi.Chapter04.Section04_01_03_01.StatedRules002To013WithPower
 import Mathlib.Data.String.Basic
 import OSR.Rubi.Chapter04.Section04_01_03_01.StatedRules014To025WithPowersOfLinearInSin
 import OSR.Rubi.Chapter04.Section04_01_03_01.StatedRules026To046WithPowersOfLinearInSinOrCos
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.Trigonometric
+import OSR.Toolkit.TwoIntegralExpansion
 
 @[expose] public section
 noncomputable section

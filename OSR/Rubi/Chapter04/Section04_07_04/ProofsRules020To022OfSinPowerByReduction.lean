@@ -3,7 +3,7 @@ module
 public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.Chapter04.Section04_07_04.StatedRules018To033OfTwoPowersOfSinOrCos
-import OSR.Toolkit.General
+import OSR.Toolkit.NonzeroLinears
 
 @[expose] public section
 noncomputable section

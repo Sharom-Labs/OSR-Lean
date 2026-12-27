@@ -2,11 +2,14 @@ module
 
 public import OSR.FractionalPower.Functions
 public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRules001To079AndVersion4_16Rules029To051
-public import OSR.SymDeriv
+public import OSR.SymbolicDerivative.Laws
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter01.Section01_01_03_04.Lemmas.ReductionConditions
 import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsVersion4_16Rules029To051OfXPower
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.SymbolicDerivative.RealLaws
+import OSR.SymbolicDerivative.Substitution
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

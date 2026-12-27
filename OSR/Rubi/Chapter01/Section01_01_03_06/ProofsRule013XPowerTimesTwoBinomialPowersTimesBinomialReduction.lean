@@ -5,6 +5,7 @@ public import OSR.Toolkit.ExpressionAbbreviations
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter01.Section01_01_03_06.Lemmas
 import OSR.Rubi.Chapter01.Section01_01_03_06.ProofsRules026To039OfXPower
+import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section

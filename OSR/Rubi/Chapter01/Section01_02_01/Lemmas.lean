@@ -2,11 +2,11 @@ module
 
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Topology.Algebra.Module.ModuleTopology
-public import OSR.Toolkit.Provenance
+public import OSR.Toolkit.ExpressionAbbreviations
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import OSR.Toolkit.Algebraic
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.PolynomialDerivatives
 
 @[expose] public section
 noncomputable section

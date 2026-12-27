@@ -4,8 +4,8 @@ public import OSR.Toolkit.BranchCuts
 import OSR.Toolkit.BranchCutListedExpressions
 import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.CubicBinomialSquareRoot
-import OSR.Toolkit.HalfAngles
 import OSR.Toolkit.SqrtRatio
+import OSR.Toolkit.ThreeHalves
 
 /-!
 # Antiderivatives of `x / ((a + b x³) √(c + d x³))` over ℂ

@@ -4,7 +4,8 @@ public import OSR.Calculus
 public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules032To079WithSinOrCosOfFunctionOrReciprocal
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.Toolkit.ConstantFactorSubstitution
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

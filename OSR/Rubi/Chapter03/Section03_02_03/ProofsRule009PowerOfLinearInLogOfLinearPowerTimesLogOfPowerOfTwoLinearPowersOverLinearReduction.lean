@@ -6,8 +6,8 @@ import Mathlib.Tactic.Linter.Style
 import OSR.Calculus -- shake: keep (Lean needs it here; no declaration says why)
 import OSR.Decide
 import OSR.Rubi.Chapter03.Section03_02_03.Lemmas.LogarithmOfNestedPowers
-import OSR.Toolkit.General -- shake: keep (Lean needs it here; no declaration says why)
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.MonomialDerivatives
 
 @[expose] public section
 noncomputable section

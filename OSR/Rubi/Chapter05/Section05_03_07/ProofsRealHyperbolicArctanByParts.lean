@@ -1,7 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter05.Section05_03_07.StatedRules001To064
-import OSR.Toolkit.General
+import OSR.Toolkit.HyperbolicDerivatives
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.RealPowers
 import OSR.Toolkit.SubstitutionDomain

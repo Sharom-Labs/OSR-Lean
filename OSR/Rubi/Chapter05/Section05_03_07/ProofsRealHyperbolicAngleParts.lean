@@ -5,7 +5,7 @@ public import OSR.Rubi.Chapter05.Section05_03_07.StatedRules003To079AndUnrelease
 public import OSR.Toolkit.IntegerLiterals
 public import OSR.Toolkit.RealPowers
 import OSR.FractionalPower.Toolkit
-import OSR.Toolkit.General
+import OSR.Toolkit.HyperbolicDerivatives
 
 @[expose] public section
 noncomputable section

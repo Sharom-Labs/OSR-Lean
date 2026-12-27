@@ -3,12 +3,13 @@ module
 public import OSR.Rubi.Chapter04.Section04_05_04_01.StatedRules001To027
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.Secant
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.Trigonometric
+import OSR.Toolkit.TwoIntegralExpansion
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

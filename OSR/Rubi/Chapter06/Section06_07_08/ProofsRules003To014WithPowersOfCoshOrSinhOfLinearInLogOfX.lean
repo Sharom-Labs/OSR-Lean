@@ -8,6 +8,7 @@ import Mathlib.Tactic.Linter.Style
 import OSR.Rubi.Chapter06.Section06_07_08.ProofsRule015XPowerTimesSinhOfLinearInLogOfXPowerClosedForm
 import OSR.Rubi.Chapter06.Section06_07_08.ProofsRule016XPowerTimesCoshOfLinearInLogOfXPowerClosedForm
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.LogarithmCutValues
 import OSR.Toolkit.Syntax
 
 @[expose] public section

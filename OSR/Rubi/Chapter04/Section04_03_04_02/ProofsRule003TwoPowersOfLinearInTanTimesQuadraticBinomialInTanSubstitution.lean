@@ -4,7 +4,8 @@ public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter04.Section04_03_04_02.StatedRules001To023
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.Toolkit.ConstantFactorSubstitution
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.Tangent
 import OSR.Toolkit.Trigonometric
 import OSR.Toolkit.WeakerConditions

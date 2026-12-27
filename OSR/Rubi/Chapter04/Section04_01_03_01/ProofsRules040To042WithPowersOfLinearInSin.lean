@@ -4,8 +4,9 @@ public import OSR.Rubi.Chapter04.Section04_01_03_01.StatedRules026To046WithPower
 public import OSR.Toolkit.TrigReduction
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.ConstantAngle
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.SummandsAndFactors
+import OSR.Toolkit.TwoIntegralExpansion
 
 @[expose] public section
 noncomputable section

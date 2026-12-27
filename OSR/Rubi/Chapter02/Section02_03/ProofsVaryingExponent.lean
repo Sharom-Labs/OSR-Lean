@@ -6,7 +6,7 @@ public import OSR.Rubi.Chapter02.Section02_03.StatedRules036To051OfExpOfLinearIn
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import OSR.Rubi.Chapter02.Section02_03.Lemmas
 import OSR.Toolkit.Exponential
-import OSR.Toolkit.General
+import OSR.Toolkit.PolynomialDerivatives
 
 @[expose] public section
 noncomputable section

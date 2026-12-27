@@ -2,6 +2,8 @@ module
 
 public import OSR.Core.Calculus
 public import OSR.Toolkit.ExpressionAbbreviations
+import Mathlib.Order.Filter.Defs
+import Mathlib.Topology.Defs.Basic
 
 @[expose] public section
 noncomputable section

@@ -5,8 +5,8 @@ import OSR.FractionalPower.WithExt
 import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.EllipticPiFactor
 import OSR.Toolkit.EllipticRootFactors
-import OSR.Toolkit.HalfAngles
 import OSR.Toolkit.ThreeHalfPower
+import OSR.Toolkit.ThreeHalves
 
 @[expose] public section
 noncomputable section

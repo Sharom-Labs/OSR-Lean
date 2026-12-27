@@ -8,7 +8,9 @@ import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules001To013OfTwoPowersOfLin
 import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules014To031OfTwoPowersOfLinearInSin
 import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules032To047OfTwoPowersOfLinearInSin
 import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules062To102WithHalfPowersOfLinearInSin
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
+import OSR.Toolkit.IntegerPowerSteps
 import OSR.Toolkit.Trigonometric
 import OSR.Toolkit.WeakerConditions
 

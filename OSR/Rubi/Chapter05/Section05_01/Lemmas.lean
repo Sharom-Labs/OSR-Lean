@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import OSR.Core.Expr
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section

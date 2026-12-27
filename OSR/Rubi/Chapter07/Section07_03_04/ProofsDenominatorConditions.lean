@@ -7,7 +7,7 @@ public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules057To067WithPowersOf
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.ReductionFormula
 
 /-!

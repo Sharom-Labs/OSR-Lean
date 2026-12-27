@@ -6,8 +6,8 @@ public import OSR.Rubi.Chapter03.Section03_03.StatedRules042To057OfTwoFactorsOfL
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.Decide
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.MonomialDerivatives
 
 @[expose] public section
 noncomputable section

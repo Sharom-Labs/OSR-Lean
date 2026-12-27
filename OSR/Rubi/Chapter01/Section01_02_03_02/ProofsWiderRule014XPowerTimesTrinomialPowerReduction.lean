@@ -4,7 +4,7 @@ public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedRules005To041AndVersion4_16Rule006
 import OSR.Toolkit.Algebraic
 import OSR.Toolkit.LinearCombination
-import OSR.Toolkit.TrinomialProducts
+import OSR.Toolkit.TrinomialDerivatives
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

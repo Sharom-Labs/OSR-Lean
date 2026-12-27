@@ -1,6 +1,10 @@
 module
 
-public import OSR.Toolkit.HalfAngles
+public import OSR.Toolkit.ErrorIntegrals
+public import OSR.Toolkit.HalfAnglePairs
+import OSR.Toolkit.HalfAngleIntegralFunctions
+import OSR.Toolkit.HalfAnglePairExamples
+import OSR.Toolkit.UniqueSquareRoots
 
 /-! # Half angles of `arcsinh (c + d x²)` with `c² = -1`
 

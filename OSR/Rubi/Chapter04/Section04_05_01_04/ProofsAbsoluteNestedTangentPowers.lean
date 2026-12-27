@@ -3,7 +3,7 @@ module
 public import OSR.Rubi.Chapter04.Section04_05_01_04.StatedRules001To024
 public import OSR.Toolkit.RealNestedPowerReduction
 public import OSR.Toolkit.RealTrigProductPowers
-import OSR.Toolkit.General
+import OSR.Toolkit.RealPowerValues
 
 /-! # Flatten nested tangent and cotangent powers without the positive-base guard. -/
 

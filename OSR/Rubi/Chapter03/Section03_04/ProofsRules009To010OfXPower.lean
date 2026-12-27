@@ -7,9 +7,10 @@ public import OSR.Toolkit.LogarithmProducts
 import Mathlib.Tactic.Linter.Style
 import OSR.Rubi.Chapter03.Section03.Lemmas
 import OSR.Toolkit.CarriedIntegrand
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.LogarithmCutValues
+import OSR.Toolkit.MonomialDerivatives
 
 @[expose] public section
 noncomputable section

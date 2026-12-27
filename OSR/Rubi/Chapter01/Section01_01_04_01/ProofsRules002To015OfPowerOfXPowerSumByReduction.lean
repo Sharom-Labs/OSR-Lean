@@ -1,10 +1,10 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_01_04_01.StatedRules001To015
-public import OSR.Toolkit.BinomialProducts
+public import OSR.Toolkit.BinomialRuleCopies
 public import OSR.Toolkit.ReductionFormula
 import OSR.FractionalPower.RealCounterexample
-import OSR.LinearCombinationOfIntegrals
+import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LiteralSubstitution
 import OSR.Toolkit.SubstitutionDomain

@@ -3,10 +3,11 @@ module
 public import OSR.Rubi.Chapter01.Section01.Lemmas
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules058To081AndUnreleasedRules070To072AndVersion4_16Rules001To004WithPowersOfLinear
 import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsRules001To025
-import OSR.Toolkit.General
+import OSR.Rubi.Chapter01.Section01_01_01_03.StatedVersion4_16Rules022To029OfThreeLinearPowers
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.LiteralSubstitution
+import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

@@ -5,7 +5,7 @@ public import OSR.Rubi.Chapter03.Section03_03.StatedRules042To057OfTwoFactorsOfL
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.Toolkit.LinearSubstitution
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

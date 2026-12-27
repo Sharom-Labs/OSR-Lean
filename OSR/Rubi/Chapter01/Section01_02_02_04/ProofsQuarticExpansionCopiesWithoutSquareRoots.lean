@@ -9,6 +9,7 @@ public import OSR.Rubi.Chapter01.Section01_02_02_04.ProofsRules074To075OfXPowerA
 public import OSR.Rubi.Chapter01.Section01_02_02_04.ProofsRules076To077OfXPowerAndQuadraticBinomialByExpansion
 public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedRules039To076
 import OSR.Rubi.Chapter01.Section01_02_02_04.ProofsWeightedQuarticScaleExpansions
+import OSR.Toolkit.DefinedCondition
 
 @[expose] public noncomputable section
 

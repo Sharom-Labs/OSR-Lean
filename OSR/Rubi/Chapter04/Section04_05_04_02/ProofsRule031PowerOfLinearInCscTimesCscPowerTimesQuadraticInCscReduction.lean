@@ -5,7 +5,9 @@ public import OSR.Toolkit.ExpressionAbbreviations
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter04.Section04_05_04_02.StatedRules001To044
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
+import OSR.Toolkit.IntegerPowerSteps
 import OSR.Toolkit.Secant
 import OSR.Toolkit.Syntax
 import OSR.Toolkit.Trigonometric

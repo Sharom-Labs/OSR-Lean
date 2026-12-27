@@ -5,9 +5,10 @@ public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.RealCounterexample
 import OSR.Rubi.Chapter01.Section01_01_02_04.PowerRecurrenceConditionTransport
-import OSR.Toolkit.BinomialProducts
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.IntervalBounds
+import OSR.Toolkit.BinomialConditions
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

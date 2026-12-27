@@ -6,7 +6,9 @@ public import OSR.Toolkit.MiscellaneousTrigonometric
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.Semantics
 import OSR.IntegrationFindings
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
 import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section

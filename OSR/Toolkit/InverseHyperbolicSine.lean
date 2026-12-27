@@ -4,9 +4,10 @@ public import Mathlib.Analysis.SpecialFunctions.Arsinh
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Topology.Algebra.Module.ModuleTopology
 public import OSR.Core.Calculus
-public import OSR.Toolkit.RubiProvenance
+public import OSR.Toolkit.ExpressionAbbreviations
+import Mathlib.Analysis.InnerProductSpace.Basic
+import OSR.Core.FractionalEntry
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
 
 @[expose] public section
 noncomputable section

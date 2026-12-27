@@ -4,10 +4,11 @@ public import OSR.Rubi.Chapter01.Section01_01_02_05.StatedRules001To040
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.RealCounterexample
-import OSR.Toolkit.BinomialProducts
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.QuadraticBinomialReductionCopies
+import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.ReductionFormula
+import OSR.Toolkit.SampleValues
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

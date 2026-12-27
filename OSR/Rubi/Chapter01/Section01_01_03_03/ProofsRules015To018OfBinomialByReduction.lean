@@ -1,7 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_01_03_03.StatedRules001To072AndVersion4_16Rule015
-public import OSR.Toolkit.BinomialProducts
+public import OSR.Toolkit.BinomialRuleCopies
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.ReductionFormula

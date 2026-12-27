@@ -4,8 +4,10 @@ public import OSR.Rubi.Chapter03.Section03.Lemmas
 public import OSR.Toolkit.LogarithmProducts
 import Mathlib.Tactic.Linter.Style
 import OSR.Decide
-import OSR.Toolkit.General
+import OSR.FractionalPower.Semantics
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.LogarithmCutValues
+import OSR.Toolkit.MonomialDerivatives
 
 @[expose] public section
 noncomputable section

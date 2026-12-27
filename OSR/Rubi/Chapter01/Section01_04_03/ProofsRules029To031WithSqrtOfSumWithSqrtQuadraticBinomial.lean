@@ -6,8 +6,9 @@ import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter01.Section01_04_03.ProofsCubicRootOverLinearExpansions -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter01.Section01_04_03.ProofsNestedSquareRootSubstitution -- shake: keep (proof discovery)
-import OSR.Toolkit.General
+import OSR.Toolkit.ConstantFactorSubstitution
 import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

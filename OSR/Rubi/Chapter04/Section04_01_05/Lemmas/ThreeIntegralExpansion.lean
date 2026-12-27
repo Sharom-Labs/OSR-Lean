@@ -1,8 +1,8 @@
 module
 
 public import OSR.Toolkit.Sine
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.TwoIntegralExpansion
 
 @[expose] public section
 noncomputable section

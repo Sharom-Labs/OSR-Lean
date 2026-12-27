@@ -3,6 +3,7 @@ module
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter06.Section06_07_07.StatedRules001To040
 import Mathlib.Tactic.Linter.Style
+import OSR.Toolkit.LocallyInteger
 import OSR.Toolkit.MiscellaneousHyperbolic
 
 @[expose] public section

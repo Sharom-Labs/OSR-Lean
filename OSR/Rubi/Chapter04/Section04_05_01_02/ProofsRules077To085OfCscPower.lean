@@ -13,9 +13,10 @@ import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules017To030WithPowersOfLine
 import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules031To050WithPowersOfCscAndLinearInCsc
 import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules051To066WithPowersOfCscAndLinearInCsc
 import OSR.Toolkit.ConstantAngle
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.MonomialDerivatives
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.Trigonometric
 import OSR.Toolkit.WeakerConditions
 

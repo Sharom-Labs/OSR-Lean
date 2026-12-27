@@ -7,7 +7,7 @@ import OSR.FractionalPower.QuadraticToolkit
 import OSR.IntegrationFindings
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
-import OSR.Toolkit.TrinomialProducts
+import OSR.Toolkit.QuadraticPowers
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

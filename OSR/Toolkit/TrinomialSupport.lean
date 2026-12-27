@@ -1,7 +1,7 @@
 module
 
 public import OSR.Interp
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.IntervalBounds
 
 @[expose] public section
 noncomputable section

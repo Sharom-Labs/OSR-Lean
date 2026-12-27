@@ -3,7 +3,7 @@ module
 public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedVersion4_16Rules044To066OfXPowerWithQuadraticBinomialAndQuartic
 public import OSR.Toolkit.LinearCombination
 import OSR.Rubi.Stated.Common
-import OSR.Toolkit.General
+import OSR.Toolkit.NonzeroLinears
 
 @[expose] public section
 noncomputable section

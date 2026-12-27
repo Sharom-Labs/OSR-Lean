@@ -2,7 +2,7 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_02_04_02.StatedRule004
 public import OSR.Toolkit.MagnitudePowerTransfer
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.ComplexInverseFunctions
 import OSR.Toolkit.AbsoluteFactors
 import OSR.Toolkit.SubstitutionDomain
 

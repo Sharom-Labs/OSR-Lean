@@ -2,9 +2,12 @@ module
 
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_01_03_06.StatedRules001To039
-public import OSR.SymDeriv
+public import OSR.SymbolicDerivative.Laws
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.SymbolicDerivative.RealLaws
+import OSR.SymbolicDerivative.Substitution
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

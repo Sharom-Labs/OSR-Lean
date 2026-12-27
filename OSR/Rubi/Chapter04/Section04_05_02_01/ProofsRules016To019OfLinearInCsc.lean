@@ -5,11 +5,14 @@ public import OSR.Rubi.Chapter04.Section04_05_02_01.StatedRules002To046
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.MonomialDerivatives
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.Secant
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.Trigonometric
+import OSR.Toolkit.TwoIntegralExpansion
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

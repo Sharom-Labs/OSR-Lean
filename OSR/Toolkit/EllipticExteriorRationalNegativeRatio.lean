@@ -2,7 +2,7 @@ module
 
 public import OSR.Heads.EllipticE
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.ComplexInverseFunctions
 import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.EllipticArc
 import OSR.Toolkit.EllipticExteriorRationalQuartic

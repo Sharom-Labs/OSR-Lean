@@ -4,10 +4,11 @@ public import OSR.Calculus
 public import OSR.Rubi.Chapter03.Section03_02.Lemmas
 import Mathlib.Tactic.Linter.Style
 import OSR.Decide
+import OSR.FractionalPower.Semantics
 import OSR.Rubi.Chapter03.Section03_02_03.Lemmas.LogarithmOfNestedPowers
-import OSR.Toolkit.General -- shake: keep (Lean needs it here; no declaration says why)
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.LogarithmCutValues
 
 @[expose] public section
 noncomputable section

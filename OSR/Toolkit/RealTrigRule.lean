@@ -3,7 +3,7 @@ module
 public import OSR.Toolkit.HeadFree
 public import OSR.Toolkit.TrigSubstitution
 import OSR.Toolkit.ExcludedPoints
-import OSR.Toolkit.General
+import OSR.Toolkit.HyperbolicDerivatives
 import OSR.Toolkit.LocalFactor
 import OSR.Toolkit.RealRule
 

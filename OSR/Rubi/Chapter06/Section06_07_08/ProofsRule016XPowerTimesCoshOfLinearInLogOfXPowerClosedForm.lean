@@ -5,7 +5,11 @@ public import OSR.Rubi.Chapter06.Section06_07_08.Lemmas.LogarithmBranches
 public import OSR.Toolkit.MiscellaneousHyperbolic
 import Mathlib.Tactic.Linter.Style
 import OSR.Calculus -- shake: keep (Lean needs it here; no declaration says why)
-import OSR.SymDeriv -- shake: keep (Lean needs it here; no declaration says why)
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
+import OSR.Toolkit.IntegerPowerSteps
+import OSR.Toolkit.LogarithmCutValues
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.Syntax
 
 @[expose] public section

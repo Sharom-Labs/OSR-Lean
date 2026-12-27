@@ -5,10 +5,12 @@ public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.LinearCombinationFunctions
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerValues
 import OSR.Toolkit.ReductionExponent
 import OSR.Toolkit.ReductionFormula
+import OSR.Toolkit.SampleValues
 import OSR.Toolkit.TrinomialSupport
 
 @[expose] public section

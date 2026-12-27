@@ -5,9 +5,9 @@ public import OSR.Toolkit.Algebraic
 import Aesop.Frontend.Tactic
 import Aesop.Main
 import OSR.Rubi.Chapter01.Section01_01_02_04.RuleLemmas
-import OSR.Toolkit.BinomialProducts
-import OSR.Toolkit.General
+import OSR.Toolkit.BinomialConditions
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.MonomialDerivatives
 
 @[expose] public section
 noncomputable section

@@ -3,10 +3,12 @@ module
 public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.Chapter05.Section05_01_03.StatedRules003To034
-public import OSR.Toolkit.General
+public import OSR.Toolkit.SampleValues
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 import OSR.Rubi.Chapter05.Section05_01.Lemmas
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerValues
+import OSR.Toolkit.RootsOfQuadratics
 
 @[expose] public section
 noncomputable section

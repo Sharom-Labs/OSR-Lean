@@ -3,7 +3,8 @@ module
 public import OSR.Rubi.Chapter04.Section04_05_04_01.StatedRules001To027
 public import OSR.Toolkit.IntegerExponents
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.Toolkit.IntegerPowerSteps
 import OSR.Toolkit.Secant
 import OSR.Toolkit.Syntax
 import OSR.Toolkit.Trigonometric

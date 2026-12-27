@@ -2,8 +2,8 @@ module
 
 public import OSR.FractionalPower.Semantics
 import Mathlib.Tactic.Linter.Style
-import OSR.Toolkit.General
 import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.RealPowerValues
 
 @[expose] public section
 

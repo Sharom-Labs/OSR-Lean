@@ -6,7 +6,7 @@ public import OSR.Rubi.Chapter01.Section01_01_02_05.ProofsRules031To032OfThreeQu
 public import OSR.Rubi.Chapter01.Section01_01_02_06.ProofsRule014XPowerTimesThreeQuadraticBinomialPowersExpansion
 public import OSR.Rubi.Chapter01.Section01_01_02_06.ProofsRules012To013OfXPowerAndTwoQuadraticBinomialPowersAndQuadraticBinomial
 public import OSR.Rubi.Chapter01.Section01_01_02_06.ProofsRules019To020OfXPower
-public import OSR.Toolkit.BinomialProducts
+public import OSR.Toolkit.QuadraticBinomialRuleCopies
 public import OSR.Toolkit.RuleApplicability
 import OSR.Rubi.Chapter01.Section01_01_02_03.ProofsRules007To013OfTwoQuadraticBinomialPowers
 import OSR.Toolkit.IntegerLiterals

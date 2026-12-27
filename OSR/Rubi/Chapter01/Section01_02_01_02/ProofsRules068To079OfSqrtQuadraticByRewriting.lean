@@ -7,8 +7,10 @@ import OSR.Rubi.Chapter01.Section01.Lemmas
 import OSR.Rubi.Chapter01.Section01_02.Lemmas
 import OSR.Rubi.Chapter01.Section01_02_01_02.Lemmas
 import OSR.Rubi.Chapter01.Section01_02_01_02.RuleLemmas
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.SymbolicDerivative.RealLaws
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.RealPowerValues
 
 @[expose] public section
 noncomputable section

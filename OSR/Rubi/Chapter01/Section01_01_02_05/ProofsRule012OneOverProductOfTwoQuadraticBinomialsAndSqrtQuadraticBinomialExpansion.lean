@@ -5,8 +5,11 @@ public import OSR.Toolkit.ExpressionAbbreviations
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.SymbolicDerivative.TwoIntegrals
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.SlitPlaneFromDefined
+import OSR.Toolkit.Statements
 
 @[expose] public section
 noncomputable section

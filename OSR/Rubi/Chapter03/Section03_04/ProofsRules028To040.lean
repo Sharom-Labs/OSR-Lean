@@ -8,10 +8,13 @@ import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.Decide
 import OSR.IntegrationFindings
+import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.CarriedIntegrand
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.LinearSubstitution
+import OSR.Toolkit.LogarithmCutValues
+import OSR.Toolkit.MonomialDerivatives
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

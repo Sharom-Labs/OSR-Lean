@@ -1,19 +1,24 @@
 module
 
 public import OSR.Rubi.Chapter07.Section07_02_06.StatedRules008To015
-public import OSR.Toolkit.HalfAngles
+public import OSR.Toolkit.HalfPowerLaws
+public import OSR.Toolkit.IntegralFunctions
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter08.Section08_05.Lemmas
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.ExcludedPoints
+import OSR.Toolkit.HalfAngleDomains
+import OSR.Toolkit.HalfAngleIntegralFunctions
+import OSR.Toolkit.HalfAnglePairExamples
 import OSR.Toolkit.PowerSubstitution
+import OSR.Toolkit.VariableExcludedPoints
 
 @[expose] public section
 noncomputable section
 
 /-! # Rubi section 7.2.6: powers of `a + b θ` with `CoshIntegral` and `SinhIntegral`
 
-`θ` is `arccosh (±1 + d x²)`.  The integrals are those of `OSR.Toolkit.HalfAngles`. -/
+`θ` is `arccosh (±1 + d x²)`.  The integrals are those of `OSR.Toolkit.HalfAngleIntegralFunctions`. -/
 
 namespace OSR.Rubi
 

@@ -10,8 +10,8 @@ import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsRule022XPowerTimesBinomialPow
 import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsRule023XPowerTimesBinomialPowerTimesBinomialSquaredReduction
 import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsVersion4_16Rules029To051OfXPower
 import OSR.Toolkit.AffineSubstitution
-import OSR.Toolkit.BinomialProducts
 import OSR.Toolkit.PowerSuccSubstitution
+import OSR.Toolkit.ProportionalFactors
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

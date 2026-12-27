@@ -3,7 +3,7 @@ module
 public import Mathlib.Topology.Order.LowerUpperTopology
 public import OSR.FractionalPower.Functions
 public import OSR.Toolkit.HyperbolicSine
-import OSR.Toolkit.General
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

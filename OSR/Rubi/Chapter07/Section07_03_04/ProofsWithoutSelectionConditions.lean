@@ -6,7 +6,7 @@ public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules007To163AndUnrelease
 public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules097To107WithPowersOfXAndQuadraticBinomial
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
-import OSR.Toolkit.General
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.SharedIntegrals
 
 /-!

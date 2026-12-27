@@ -6,9 +6,9 @@ public import OSR.Toolkit.ExpressionAbbreviations
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsVersion4_16Rules029To051OfXPower
 import OSR.Toolkit.Algebraic
-import OSR.Toolkit.BinomialProducts
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.ProportionalFactors
 
 @[expose] public section
 noncomputable section

@@ -4,7 +4,8 @@ public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter04.Section04_07_07.StatedRules001To042
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic.Linter.Style
-import OSR.Toolkit.General
+import OSR.Toolkit.LocallyInteger
+import OSR.Toolkit.SampleValues
 import OSR.Toolkit.Trigonometric
 
 @[expose] public section

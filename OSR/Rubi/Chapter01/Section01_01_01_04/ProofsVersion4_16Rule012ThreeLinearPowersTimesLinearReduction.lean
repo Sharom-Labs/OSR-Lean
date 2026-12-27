@@ -7,7 +7,9 @@ import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter01.Section01_01_01_04.ProofsRules012To014OfThreeLinearPowersAndLinearByReduction
 import OSR.Rubi.Chapter01.Section01_01_01_04.StatedRules038To050AndVersion4_16Rules001To007WithPowersOfLinear
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.WeakerConditions
 

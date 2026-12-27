@@ -1,8 +1,8 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_01_01_04.StatedRules001To016WithPowersOfLinear
-public import OSR.Toolkit.BinomialProducts
 public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.LinearPowerRuleCopies
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.WeakerConditions

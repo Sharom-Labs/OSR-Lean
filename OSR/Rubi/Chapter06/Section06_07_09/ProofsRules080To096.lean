@@ -5,8 +5,10 @@ public import OSR.Rubi.Chapter06.Section06_07_09.StatedRules051To096WithHyperbol
 public import OSR.Toolkit.MiscellaneousHyperbolic
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
+import OSR.SymbolicDerivative.IntegralValues
 import OSR.Toolkit.AffineSubstitution
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.PolynomialDerivatives
 import OSR.Toolkit.TrigonometricValues
 import OSR.Toolkit.TrinomialSupport
 import OSR.Toolkit.WeakerConditions

@@ -5,10 +5,11 @@ public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
 import OSR.Rubi.Stated.Common
-import OSR.Toolkit.General
+import OSR.Toolkit.ConstantFactorSubstitution
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LogarithmProducts
 import OSR.Toolkit.SubstitutionRule
+import OSR.Toolkit.SummandsAndFactors
 
 @[expose] public section
 noncomputable section

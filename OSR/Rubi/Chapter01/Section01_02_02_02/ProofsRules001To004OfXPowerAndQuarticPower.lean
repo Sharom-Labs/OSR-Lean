@@ -5,8 +5,8 @@ public import OSR.Rubi.Chapter01.Section01_02_02_02.StatedRules001To042AndUnrele
 import Mathlib.Tactic.Linter.Style
 import OSR.Rubi.Chapter01.Section01.Lemmas
 import OSR.Rubi.Chapter01.Section01_02_02_02.Lemmas
-import OSR.Toolkit.General
-import OSR.Toolkit.TrinomialProducts
+import OSR.Toolkit.QuarticRuleCopies
+import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

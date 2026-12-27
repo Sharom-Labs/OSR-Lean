@@ -8,9 +8,12 @@ import OSR.IntegrationFindings
 import OSR.Rubi.Chapter01.Section01.Lemmas
 import OSR.Rubi.Chapter01.Section01_02.Lemmas
 import OSR.Rubi.Chapter01.Section01_02_03_04.ProofsRule033XPowerTimesBinomialTimesTrinomialPowerReduction
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.Syntax
-import OSR.Toolkit.TrinomialProducts
+import OSR.Toolkit.TrinomialDerivatives
 import OSR.Toolkit.TrinomialSupport
 import OSR.Toolkit.WeakerConditions
 

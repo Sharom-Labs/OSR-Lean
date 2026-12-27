@@ -1,9 +1,9 @@
 module
 
 public import OSR.Rubi.Chapter04.Section04_05_02_01.StatedLocallyConstantFactor
-import OSR.Toolkit.HalfAngles
 import OSR.Toolkit.LocallyConstantSlope
 import OSR.Toolkit.RealRootSigns
+import OSR.Toolkit.ThreeHalves
 
 @[expose] public section
 

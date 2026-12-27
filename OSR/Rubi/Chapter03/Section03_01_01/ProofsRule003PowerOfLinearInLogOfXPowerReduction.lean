@@ -5,8 +5,8 @@ public import OSR.Toolkit.NonzeroFactors
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter03.Section03_01_01.ProofsRules001To003OfPowerOfLinearInLogOfXPowerByReduction
 import OSR.Toolkit.BranchCutShapes
-import OSR.Toolkit.General
 import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.NonzeroLinears
 
 @[expose] public section
 

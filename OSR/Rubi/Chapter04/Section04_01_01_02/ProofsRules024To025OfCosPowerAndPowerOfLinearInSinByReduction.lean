@@ -4,7 +4,9 @@ public import OSR.Rubi.Chapter04.Section04_01_01_02.StatedRules001To038
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
+import OSR.Toolkit.IntegerPowerSteps
 import OSR.Toolkit.TrigReduction
 import OSR.Toolkit.Trigonometric
 import OSR.Toolkit.WeakerConditions

@@ -5,9 +5,12 @@ public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.Chapter05.Section05_03_02.StatedRules005To024
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
+import OSR.SymbolicDerivative.RealLaws
+import OSR.SymbolicDerivative.Substitution
 import OSR.Toolkit.CarriedIntegrand
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerPowerSteps
+import OSR.Toolkit.SummandsAndFactors
 
 @[expose] public section
 noncomputable section

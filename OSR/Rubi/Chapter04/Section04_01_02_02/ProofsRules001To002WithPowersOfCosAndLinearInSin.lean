@@ -11,9 +11,10 @@ import OSR.Rubi.Chapter04.Section04_01_02_02.StatedRules032To047WithPowersOfCosA
 import OSR.Rubi.Chapter04.Section04_01_02_02.StatedRules048To064OfPowerOfLinearInSin
 import OSR.Rubi.Chapter04.Section04_01_02_02.StatedRules065To081WithPowersOfSinAndLinearInSin
 import OSR.Rubi.Chapter04.Section04_01_02_02.StatedRules083To095WithPowersOfCosAndLinearInSin
-import OSR.Toolkit.General
+import OSR.Toolkit.ConstantFactorSubstitution
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

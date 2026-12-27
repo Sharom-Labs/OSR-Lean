@@ -5,15 +5,18 @@ public import OSR.Toolkit.LinearCombinationNear
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.RealCounterexample
 import OSR.IntegrationFindings
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.SymbolicDerivative.RealLaws
+import OSR.SymbolicDerivative.TwoIntegrals
 import OSR.Toolkit.FactorSlope
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LinearFactorsOfQuadratic
 import OSR.Toolkit.LiteralSubstitution
+import OSR.Toolkit.QuadraticRadicands
 import OSR.Toolkit.QuarticRootFactors
 import OSR.Toolkit.RootQuotient
+import OSR.Toolkit.SlitPlaneFromDefined
 import OSR.Toolkit.SubstitutionDomain
-import OSR.Toolkit.TrinomialProducts
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

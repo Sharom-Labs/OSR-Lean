@@ -2,7 +2,7 @@ module
 
 public import OSR.Toolkit.RealPowerFactorReplacement
 import OSR.Toolkit.AbsoluteFactors
-import OSR.Toolkit.General
+import OSR.Toolkit.RealPowerValues
 
 /-! # Move a reciprocal factor between two real powers. -/
 

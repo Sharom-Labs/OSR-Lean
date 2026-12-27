@@ -2,7 +2,7 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_05_07.StatedRules001To032
 public import OSR.Toolkit.RealNestedAffinePower
-import OSR.Toolkit.General
+import OSR.Toolkit.RealPowerValues
 
 /-! # Flatten the single nested secant power on its real domain. -/
 

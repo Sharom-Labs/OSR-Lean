@@ -1,10 +1,11 @@
 module
 
+public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_02_02_02.StatedRules001To042AndUnreleasedRules024To027AndVersion4_16Rules001To015
-public import OSR.Toolkit.TrinomialProducts
+public import OSR.Toolkit.QuarticRuleCopies
 import Mathlib.Tactic.Linter.Style
 import OSR.Rubi.Chapter01.Section01_02_02_02.ProofsUnreleasedRules024To027AndVersion4_16Rules009To015
-import OSR.Toolkit.General
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

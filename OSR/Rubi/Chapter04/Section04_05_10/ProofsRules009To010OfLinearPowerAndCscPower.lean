@@ -5,7 +5,9 @@ public import OSR.Rubi.Chapter04.Section04_05_10.StatedRules005To016
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter04.Section04.Lemmas
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.RealLaws
+import OSR.SymbolicDerivative.TwoIntegrals
+import OSR.Toolkit.IntegerPowerSteps
 import OSR.Toolkit.Syntax
 import OSR.Toolkit.WeakerConditions
 

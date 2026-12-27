@@ -4,9 +4,13 @@ public import OSR.Rubi.Chapter03.Section03.Lemmas
 public import OSR.Rubi.Chapter03.Section03_03.StatedRules001To013WithPowersOfLinearInLogOfLinear
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
-import OSR.Toolkit.General
+import OSR.Toolkit.ChainRuleSubstitution
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.LogarithmCutValues
+import OSR.Toolkit.MonomialDerivatives
+import OSR.Toolkit.PolynomialDerivatives
+import OSR.Toolkit.SummandsAndFactors
 
 @[expose] public section
 noncomputable section

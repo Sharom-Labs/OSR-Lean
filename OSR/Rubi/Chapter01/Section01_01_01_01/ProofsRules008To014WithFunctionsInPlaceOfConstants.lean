@@ -2,7 +2,7 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_01_01_01.StatedRules008To014WithFunctionsInPlaceOfConstants
 public import OSR.Toolkit.LinearCombination
-import OSR.Toolkit.BinomialProducts
+import OSR.Toolkit.ProportionalFactors
 
 @[expose] public section
 

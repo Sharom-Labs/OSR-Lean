@@ -4,8 +4,10 @@ public import OSR.Rubi.Chapter05.Section05_01_06.StatedRules009To022
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.ExcludedPoints
-import OSR.Toolkit.HalfAngles
+import OSR.Toolkit.HalfAngleIntegralFunctions
+import OSR.Toolkit.HalfAnglePairExamples
 import OSR.Toolkit.HalfShiftInverseWeight
+import OSR.Toolkit.VariableExcludedPoints
 
 @[expose] public section
 noncomputable section
@@ -13,7 +15,7 @@ noncomputable section
 /-! # Fresnel forms for quadratic inverse angles: powers of `a + b θ` with `FresnelC` and `FresnelS`
 
 `θ` is `arccos (±1 + d x²)` or `arcsin (c + d x²)` with `c² = 1`.  The integrals are those of
-`OSR.Toolkit.HalfAngles`. -/
+`OSR.Toolkit.HalfAngleIntegralFunctions`. -/
 
 namespace OSR.Rubi
 

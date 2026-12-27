@@ -2,7 +2,7 @@ module
 
 public import OSR.Rubi.Chapter06.Section06_07_07.StatedRules001To040
 public import OSR.Toolkit.LinearCombinationFunctions
-import OSR.Toolkit.General
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

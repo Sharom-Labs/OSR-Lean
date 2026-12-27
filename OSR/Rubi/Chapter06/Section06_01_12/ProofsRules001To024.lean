@@ -7,8 +7,9 @@ import Mathlib.Tactic.Linter.Style
 import OSR.LinearCombinationOfIntegrals
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.CarriedIntegrand
-import OSR.Toolkit.General
+import OSR.Toolkit.ChainRuleSubstitution
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerValues
 import OSR.Toolkit.LiteralSubstitution
 import OSR.Toolkit.SubstitutionRule
 

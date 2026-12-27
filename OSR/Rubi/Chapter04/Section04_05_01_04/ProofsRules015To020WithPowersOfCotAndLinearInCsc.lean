@@ -3,8 +3,9 @@ module
 public import OSR.FractionalPower.Functions
 public import OSR.Rubi.Chapter04.Section04_05_01_04.StatedRules001To024
 import OSR.Rubi.Chapter04.Section04.Lemmas
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.RealPowerValues
+import OSR.Toolkit.ReductionRules
 import OSR.Toolkit.Secant
 
 @[expose] public section

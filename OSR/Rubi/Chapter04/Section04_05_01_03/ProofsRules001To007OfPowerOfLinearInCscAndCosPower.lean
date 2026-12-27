@@ -6,11 +6,14 @@ import Mathlib.Data.String.Basic
 import OSR.FractionalPower.RealCounterexample
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter04.Section04.Lemmas
-import OSR.Toolkit.General
+import OSR.Toolkit.ConstantFactorSubstitution
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerPowerSteps
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.MonomialCarry
+import OSR.Toolkit.MonomialDerivatives
 import OSR.Toolkit.Secant
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

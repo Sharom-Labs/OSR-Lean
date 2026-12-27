@@ -2,15 +2,19 @@ module
 
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules027To038OfXPowerTimesBinomialTimesPower
-public import OSR.SymDeriv
+public import OSR.SymbolicDerivative.Laws
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter01.Section01.Lemmas
 import OSR.Rubi.Chapter01.Section01_02.Lemmas
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
+import OSR.SymbolicDerivative.TwoIntegrals
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.Syntax
-import OSR.Toolkit.TrinomialProducts
+import OSR.Toolkit.TrinomialDerivatives
 import OSR.Toolkit.TrinomialSupport
 import OSR.Toolkit.WeakerConditions
 

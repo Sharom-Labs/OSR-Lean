@@ -3,7 +3,7 @@ module
 public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedRules037To048OfXPowerTimesQuadraticBinomialPowerOverQuartic
 public import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.DefinedCondition
-import OSR.Toolkit.General
+import OSR.Toolkit.RealPowerValues
 
 @[expose] public section
 noncomputable section

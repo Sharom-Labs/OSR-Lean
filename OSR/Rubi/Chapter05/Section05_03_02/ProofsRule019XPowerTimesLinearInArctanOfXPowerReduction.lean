@@ -5,10 +5,14 @@ public import OSR.FractionalPower.InverseFunctions
 public import OSR.Toolkit.ExpressionAbbreviations
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerPowerSteps
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.InverseTangent
 import OSR.Toolkit.InverseTrigonometric
+import OSR.Toolkit.SummandsAndFactors
 
 @[expose] public section
 noncomputable section

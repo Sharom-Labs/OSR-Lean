@@ -9,9 +9,10 @@ import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules014To031OfTwoPowersOfLin
 import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules048To061OfTwoPowersOfLinearInSin
 import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules062To102WithHalfPowersOfLinearInSin
 import OSR.Toolkit.ConstantAngle
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.MonomialDerivatives
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.Trigonometric
 import OSR.Toolkit.WeakerConditions
 

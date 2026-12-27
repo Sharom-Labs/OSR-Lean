@@ -2,7 +2,7 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_04_03.StatedRules001To063
 public import OSR.Toolkit.LinearCombinationNear
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.ExcludedPoints
 import OSR.Toolkit.SubstitutionRule
 

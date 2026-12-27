@@ -7,7 +7,7 @@ import OSR.IntegrationFindings
 import OSR.LinearCombinationOfIntegrals
 import OSR.Rubi.Chapter04.Section04_01_03_01.StatedRules014To025WithPowersOfLinearInSin
 import OSR.Rubi.Chapter04.Section04_01_03_01.StatedRules026To046WithPowersOfLinearInSinOrCos
-import OSR.Toolkit.General
+import OSR.Toolkit.IntegerPowerSteps
 import OSR.Toolkit.TrigReduction
 import OSR.Toolkit.WeakerConditions
 

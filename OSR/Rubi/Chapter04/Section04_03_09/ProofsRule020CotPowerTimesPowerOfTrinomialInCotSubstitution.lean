@@ -2,13 +2,15 @@ module
 
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter04.Section04_03_09.StatedRules001To028
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter04.Section04_03.Lemmas
-import OSR.Toolkit.General
+import OSR.Toolkit.ConstantFactorSubstitution
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LogarithmProducts
 import OSR.Toolkit.Sine
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.Tangent
 import OSR.Toolkit.Trigonometric
 import OSR.Toolkit.TrigonometricValues

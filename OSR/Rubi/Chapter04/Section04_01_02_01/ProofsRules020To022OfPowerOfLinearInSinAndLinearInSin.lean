@@ -3,7 +3,7 @@ module
 public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules014To031OfTwoPowersOfLinearInSin
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
-import OSR.Toolkit.General
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.RealRule
 import OSR.Toolkit.RealTrigRule
 import OSR.Toolkit.TrigReduction

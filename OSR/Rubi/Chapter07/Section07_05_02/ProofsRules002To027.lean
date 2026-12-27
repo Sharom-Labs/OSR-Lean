@@ -6,9 +6,10 @@ public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.AffineSubstitution
-import OSR.Toolkit.General
 import OSR.Toolkit.InverseHyperbolic
 import OSR.Toolkit.LiteralSubstitution
+import OSR.Toolkit.MonomialDerivatives
+import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.ReductionScale
 import OSR.Toolkit.SubstitutionRule
 

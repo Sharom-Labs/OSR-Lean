@@ -4,8 +4,8 @@ public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules064To076OfQuartic
 public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules088To114OfPowersOfQuadraticBinomialAndQuartic
 public import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.DefinedCondition
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.RealPowerValues
 
 @[expose] public section
 noncomputable section

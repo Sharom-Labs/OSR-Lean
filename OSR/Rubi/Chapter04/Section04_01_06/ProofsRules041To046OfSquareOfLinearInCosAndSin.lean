@@ -3,7 +3,9 @@ module
 public import OSR.Rubi.Chapter04.Section04_01_06.StatedRules001To059
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.TrigReduction
 import OSR.Toolkit.WeakerConditions

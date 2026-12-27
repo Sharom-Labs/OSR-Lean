@@ -7,7 +7,8 @@ import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter06.Section06_07_08.ProofsRule053XPowerTimesSinhOfProductOfXPowerAndLogTimesLogReduction
 import OSR.Rubi.Chapter06.Section06_07_08.ProofsRules051To052WithLogByReduction -- shake: keep (Lean needs it here; no declaration says why)
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
 

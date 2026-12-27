@@ -1,17 +1,20 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_01_03_06.StatedRules001To039
-public import OSR.Toolkit.General
 public import OSR.Toolkit.ReductionFormula
+public import OSR.Toolkit.WeightedRecurrence
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter01.Section01_01_03_06.Lemmas
 import OSR.Toolkit.Algebraic
-import OSR.Toolkit.BinomialProducts
+import OSR.Toolkit.BinomialPowerRecurrences
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.PowerSuccSubstitution
+import OSR.Toolkit.ProportionalFactors
+import OSR.Toolkit.ReductionRules
+import OSR.Toolkit.SummandsAndFactors
 
 @[expose] public section
 noncomputable section

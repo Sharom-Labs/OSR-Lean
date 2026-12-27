@@ -2,7 +2,7 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedVersion4_16Rules084To128WithRootsOfQuadraticAndGeneralForms
 import OSR.Toolkit.LinearCombination
-import OSR.Toolkit.TrinomialProducts
+import OSR.Toolkit.QuadraticRadicands
 
 @[expose] public section
 noncomputable section

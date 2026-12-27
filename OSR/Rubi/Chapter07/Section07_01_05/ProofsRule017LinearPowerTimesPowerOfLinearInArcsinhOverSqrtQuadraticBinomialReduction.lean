@@ -6,10 +6,11 @@ public import OSR.Toolkit.ExpressionAbbreviations
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter07.Section07_01.Lemmas
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.InverseHyperbolicSine
+import OSR.Toolkit.NonzeroLinears
+import OSR.Toolkit.PolynomialDerivatives
 
 @[expose] public section
 noncomputable section

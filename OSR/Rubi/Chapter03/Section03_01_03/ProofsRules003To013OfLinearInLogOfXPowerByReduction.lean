@@ -7,8 +7,8 @@ import OSR.Rubi.Chapter03.Section03_01_03.ProofsRule003BinomialPowerTimesLinearI
 import OSR.Rubi.Chapter03.Section03_01_03.ProofsRule010LinearPowerTimesPowerOfLinearInLogOfXPowerReduction
 import OSR.Rubi.Chapter03.Section03_01_03.ProofsRules013To021WithPowersOfLinearInLogOfX
 import OSR.Toolkit.BranchCutShapes
-import OSR.Toolkit.General
 import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.OffLogLaws
 
 @[expose] public section

@@ -2,7 +2,7 @@ module
 
 public import OSR.FractionalPower.Functions
 public import OSR.Rubi.Chapter04.Section04_05_04_02.StatedRules001To044
-import OSR.Toolkit.General
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.Trigonometric
 import OSR.Toolkit.WeakerConditions
 

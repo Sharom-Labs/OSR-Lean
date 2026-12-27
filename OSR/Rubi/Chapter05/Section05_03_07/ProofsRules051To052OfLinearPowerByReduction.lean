@@ -7,6 +7,8 @@ import OSR.Toolkit.HyperbolicSine
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.InverseHyperbolicTangent
 import OSR.Toolkit.InverseTangent
+import OSR.Toolkit.ReductionRules
+import OSR.Toolkit.SummandsAndFactors
 
 @[expose] public section
 noncomputable section

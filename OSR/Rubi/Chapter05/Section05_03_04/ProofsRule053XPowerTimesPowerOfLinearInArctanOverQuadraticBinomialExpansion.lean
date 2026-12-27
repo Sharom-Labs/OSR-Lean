@@ -7,8 +7,10 @@ import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
 import OSR.LinearCombinationOfIntegrals
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.RealLaws
+import OSR.SymbolicDerivative.TwoIntegrals
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

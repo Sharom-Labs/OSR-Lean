@@ -7,7 +7,7 @@ public import OSR.Toolkit.ExponentialBase
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.Exponential
 import OSR.Toolkit.ExponentialRules
-import OSR.Toolkit.General
+import OSR.Toolkit.PolynomialDerivatives
 import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section

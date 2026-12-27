@@ -6,11 +6,13 @@ public import OSR.Rubi.Chapter07.Section07_02_02.StatedRules001To007
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerPowerSteps
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.InverseHyperbolic
 import OSR.Toolkit.InverseHyperbolicCosine
+import OSR.Toolkit.NonzeroLinears
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

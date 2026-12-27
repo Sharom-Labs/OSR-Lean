@@ -5,6 +5,11 @@ public import OSR.Toolkit.MiscellaneousHyperbolic
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
+import OSR.Toolkit.IntegerPowerSteps
+import OSR.Toolkit.NonzeroLinears
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.Syntax
 
 @[expose] public section

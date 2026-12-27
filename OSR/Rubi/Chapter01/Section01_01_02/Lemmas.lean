@@ -1,7 +1,8 @@
 module
 
 public import OSR.Interp
-import OSR.Toolkit.BinomialProducts
+import OSR.Core.FractionalEntry
+import OSR.Toolkit.QuadraticBinomialReductionCopies
 
 @[expose] public section
 noncomputable section

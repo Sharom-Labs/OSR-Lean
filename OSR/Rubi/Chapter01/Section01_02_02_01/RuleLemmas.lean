@@ -1,7 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_02_01.StatedRules002To042AndVersion4_16Rules001To004
-public import OSR.Toolkit.TrinomialProducts
+public import OSR.Toolkit.QuarticSubstitution
 import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section

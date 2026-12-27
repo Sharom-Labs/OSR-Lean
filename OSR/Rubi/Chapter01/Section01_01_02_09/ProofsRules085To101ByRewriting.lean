@@ -4,9 +4,11 @@ public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules066To090WithPower
 public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules091To116WithPowersOfLinear
 public import OSR.Toolkit.LinearCombinationNear
 import OSR.FractionalPower.RealCounterexample
+import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.FactorSlope
-import OSR.Toolkit.General
+import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.RootQuotient
+import OSR.Toolkit.SampleValues
 import OSR.Toolkit.ScaledRootRatio
 import OSR.Toolkit.SquareRootRatio
 import OSR.Toolkit.SubstitutionDomain

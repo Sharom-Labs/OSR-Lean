@@ -2,14 +2,18 @@ module
 
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules001To024WithPowersOfLinearAndQuadratic
-public import OSR.Toolkit.General
+public import OSR.SymbolicDerivative.Laws
+public import OSR.Toolkit.WeightedRecurrence
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.QuadraticToolkit
 import OSR.Rubi.Chapter01.Section01_02_01_02.RuleLemmas
 import OSR.Rubi.Chapter01.Section01_02_01_03.Lemmas
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.SymbolicDerivative.RealLaws
 import OSR.Toolkit.Algebraic
 import OSR.Toolkit.PerfectSquarePower
-import OSR.Toolkit.TrinomialProducts
+import OSR.Toolkit.QuadraticPowers
+import OSR.Toolkit.ReductionRules
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

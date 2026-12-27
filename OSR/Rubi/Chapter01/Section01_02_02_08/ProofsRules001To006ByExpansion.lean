@@ -3,9 +3,10 @@ module
 public import OSR.Rubi.Chapter01.Section01_02_02_08.StatedRules001To017
 public import OSR.Toolkit.LinearCombinationNear
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.ExcludedPoints
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.PolynomialDerivatives
 
 @[expose] public section
 noncomputable section

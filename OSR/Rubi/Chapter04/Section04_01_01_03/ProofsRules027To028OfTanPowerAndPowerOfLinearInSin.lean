@@ -4,7 +4,7 @@ public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter04.Section04_01_01_03.StatedRules001To028
 import OSR.Rubi.Chapter04.Section04.Lemmas
 import OSR.Rubi.Chapter04.Section04_01.Lemmas
-import OSR.Toolkit.General
+import OSR.Toolkit.RealPowerValues
 
 @[expose] public section
 noncomputable section

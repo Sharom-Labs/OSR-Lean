@@ -5,8 +5,9 @@ public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules097To107WithPowersOfXAndQuadraticBinomial
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Tactic.Linter.Style
-import OSR.Toolkit.General
+import OSR.Toolkit.HyperbolicDerivatives
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.NonzeroLinears
 
 @[expose] public section
 noncomputable section

@@ -3,8 +3,8 @@ module
 public import OSR.Toolkit.BranchCutShapes
 public import OSR.Toolkit.LocallyConstantSlope
 import Mathlib.Analysis.Complex.CauchyIntegral
-import OSR.Toolkit.HalfAngles
 import OSR.Toolkit.LocallyConstantOffCut
+import OSR.Toolkit.VariableExcludedPoints
 import OSR.Toolkit.VariesQuadratic
 
 @[expose] public section

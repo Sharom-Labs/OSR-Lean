@@ -4,8 +4,10 @@ public import OSR.Calculus
 public import OSR.Toolkit.ExpressionAbbreviations
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
+import OSR.Toolkit.HyperbolicDerivatives
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.InverseHyperbolicTangent
+import OSR.Toolkit.PolynomialDerivatives
 
 @[expose] public section
 noncomputable section

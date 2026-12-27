@@ -1,10 +1,12 @@
 module
 
 public import OSR.Toolkit.MiscellaneousHyperbolic
-import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.Semantics
 import OSR.IntegrationFindings
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.LogarithmCutValues
+import OSR.Toolkit.PolynomialDerivatives
 
 @[expose] public section
 noncomputable section

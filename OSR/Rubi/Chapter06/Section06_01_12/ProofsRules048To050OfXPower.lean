@@ -4,8 +4,10 @@ public import Mathlib.Topology.Order.LowerUpperTopology
 public import OSR.FractionalPower.Functions
 public import OSR.Rubi.Chapter06.Section06_01_12.StatedRules001To074
 public import OSR.Toolkit.HyperbolicSine
-import OSR.Toolkit.General
+import OSR.Toolkit.ChainRuleSubstitution
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerValues
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

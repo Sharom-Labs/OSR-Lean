@@ -7,11 +7,14 @@ public import OSR.Toolkit.RuleApplicability
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.NormNum.RealSqrt
 import OSR.IntegrationFindings
+import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.Algebraic
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.MonomialDerivatives
+import OSR.Toolkit.PolynomialDerivatives
 import OSR.Toolkit.WeakerConditions
+import OSR.Toolkit.WeightedRecurrence
 
 @[expose] public section
 noncomputable section

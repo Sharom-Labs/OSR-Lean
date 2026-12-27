@@ -10,13 +10,17 @@ public import OSR.Rubi.Chapter05.Section05_01_04.ProofsRules047To048OfXPowerAndQ
 public import OSR.Rubi.Chapter05.Section05_01_04.StatedRules001To023WithPowersOfLinearInArccosOrArcsin
 public import OSR.Rubi.Chapter05.Section05_01_06.ProofsRules026To031
 public import OSR.Toolkit.RuleApplicability
+public import OSR.Toolkit.SampleValues
 public import OSRTest.Witnesses.SampleValues
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.NormNum.RealSqrt
 import OSR.Rubi.Chapter05.Section05_01_04.RuleLemmas
+import OSR.Toolkit.ConstantFactorSubstitution
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerPowerSteps
 import OSR.Toolkit.InverseHyperbolicCosine
+import OSR.Toolkit.SummandsAndFactors
 
 @[expose] public section
 noncomputable section

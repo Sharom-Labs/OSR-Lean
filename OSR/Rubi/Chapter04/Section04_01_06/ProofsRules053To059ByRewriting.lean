@@ -4,7 +4,7 @@ public import OSR.Rubi.Chapter04.Section04_01_06.StatedRules001To059
 public import OSR.Toolkit.MonomialPower
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.FactorReduction
-import OSR.Toolkit.General
+import OSR.Toolkit.ReductionRules
 
 @[expose] public section
 noncomputable section

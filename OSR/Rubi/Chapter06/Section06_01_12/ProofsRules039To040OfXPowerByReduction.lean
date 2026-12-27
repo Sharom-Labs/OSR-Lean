@@ -2,7 +2,7 @@ module
 
 public import OSR.FractionalPower.Functions
 public import OSR.Toolkit.HyperbolicSine
-import OSR.Toolkit.General
+import OSR.Toolkit.NonzeroLinears
 
 @[expose] public section
 noncomputable section

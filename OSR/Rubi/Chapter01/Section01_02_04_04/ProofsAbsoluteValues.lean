@@ -4,7 +4,7 @@ public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_02_04_04.StatedAbsoluteValues
 import Mathlib.Tactic.Linter.Style
 import OSR.Toolkit.AbsoluteFactors
-import OSR.Toolkit.General
+import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.RealRootSigns
 import OSR.Toolkit.RealRule
 

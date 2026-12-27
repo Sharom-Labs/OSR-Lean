@@ -9,11 +9,11 @@ import OSR.Rubi.Chapter04.Section04_07_04.ProofsRules001To005OfProductsOfSinAndC
 import OSR.Toolkit.BranchCutOpenMap
 import OSR.Toolkit.CutResultLaws
 import OSR.Toolkit.EllipticRoot
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.InverseTangentSubstitution
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.Nonconstant
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section

@@ -1,9 +1,13 @@
 module
 
-public import OSR.Toolkit.RubiProvenance
-public import OSR.SymDeriv
+public import OSR.Calculus
+public import OSR.SymbolicDerivative.RealLaws
+public import OSR.Toolkit.ExpressionAbbreviations
 import OSR.Core.FractionalEntry
 import OSR.IntegrationFindings
+import OSR.SymbolicDerivative.IntegralValues
+import OSR.SymbolicDerivative.IntervalBounds
+import OSR.SymbolicDerivative.Soundness
 
 @[expose] public section
 noncomputable section

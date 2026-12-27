@@ -1,11 +1,10 @@
 module
 
-public import Mathlib.Data.Int.Notation
-public import OSR.Core.Rule
-import OSR.IntegrationFindings
-import OSR.Toolkit.RubiProvenance
-import OSR.SymDeriv
+public import Mathlib.Analysis.Normed.Field.Basic
+public import OSR.Interp
 public import OSR.Toolkit.ExpressionAbbreviations
+import OSR.Core.Calculus
+import OSR.IntegrationFindings
 
 @[expose] public section
 noncomputable section
@@ -354,7 +353,7 @@ abbrev uTimesPowerOfLogarithmOfETimesPower (B : Expr) := productExpression (vari
 end
 
 section
-open OSR OSR.Calculus OSR.SymbolicDerivative Filter Topology
+open OSR OSR.Calculus Filter Topology
 
 
 def powerOfBinomialInXPowerN (a b : String) (k : Expr) : Expr :=
@@ -634,7 +633,7 @@ def provenanceFromRecoveredIntegrationRulesAndRubi (legacy locator revision : St
 end
 
 section
-open OSR OSR.Calculus OSR.SymbolicDerivative Filter Topology
+open OSR OSR.Calculus Filter Topology
 
 def linearExpression (a b : String) : Expr := .app2 .add (.var a) (.app2 .mul (.var b) (.var "x"))
 
@@ -699,7 +698,7 @@ def rubiFileExponentialsOfInverseHyperbolicTangent := "7 Inverse hyperbolic func
 end
 
 section
-open OSR OSR.Calculus OSR.SymbolicDerivative Filter Topology
+open OSR OSR.Calculus Filter Topology
 
 def antiderivativeOfReciprocalCubicBinomialPower : Expr :=
   let x := Expr.var "x"
@@ -713,7 +712,7 @@ def antiderivativeOfReciprocalCubicBinomialPower : Expr :=
 end
 
 section
-open OSR OSR.Calculus OSR.SymbolicDerivative Filter Topology
+open OSR OSR.Calculus Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜}
 
 def aPowerM : Expr := .pow (.var "a") (.var "m")
@@ -721,7 +720,7 @@ def aPowerM : Expr := .pow (.var "a") (.var "m")
 end
 
 section
-open OSR OSR.Calculus OSR.SymbolicDerivative Filter Topology
+open OSR OSR.Calculus Filter Topology
 
 def xPower (k : String) : Expr := .pow (.var "x") (.var k)
 
@@ -748,7 +747,7 @@ def exponentMinusOne (k : String) : Expr := .app2 .add (.var k) (.int (-1))
 end
 
 section
-open OSR OSR.Calculus OSR.SymbolicDerivative Filter Topology
+open OSR OSR.Calculus Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜}
 
 def productOfLinearPowersKAndP (k : Expr) : Expr :=
@@ -771,7 +770,7 @@ def exponentialOfNTimesArctanhOfCTimesExpression (u : Expr) : Expr := .app1 .exp
 end
 
 section
-open OSR OSR.Calculus OSR.SymbolicDerivative Filter Topology
+open OSR OSR.Calculus Filter Topology
 
 def reciprocalOfProductOfLinearFactors : Expr := .app2 .mul (.int 1)
   (.pow (.app2 .mul (linearExpression "a" "b") (linearExpression "c" "d")) (.int (-1)))
@@ -860,7 +859,7 @@ abbrev variableToThePowerATimesLogarithm (s t : String) := Expr.pow (variableExp
 end
 
 section
-open OSR OSR.Calculus OSR.SymbolicDerivative Filter Topology
+open OSR OSR.Calculus Filter Topology
 
 def exPowerMTimesBinomialPower (k : Expr) : Expr := .app2 .mul (.pow (.app2 .mul (.var "e") (.var "x")) (.var "m"))
   (powerOfBinomialInXPowerN "a" "b" k)
@@ -873,7 +872,7 @@ def integrandsOfExPowerMTimesBinomialPowersPAndPPlusOne : List (String × Expr) 
 end
 
 section
-open OSR OSR.Calculus OSR.SymbolicDerivative Filter Topology
+open OSR OSR.Calculus Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜}
 
 def powerPOfQuadraticABC : Expr := .pow (.app2 .add (linearExpression "a" "b")
@@ -884,7 +883,7 @@ def linearPowerTimesPowerPOfQuadraticABC (k : Expr) : Expr := .app2 .mul (.pow (
 end
 
 section
-open OSR OSR.Calculus OSR.SymbolicDerivative Filter Topology
+open OSR OSR.Calculus Filter Topology
 
 def fourACMinusBSquared : Expr := .app2 .sub (.app2 .mul (.app2 .mul (.int 4) (.var "a")) (.var "c"))
   (.app2 .mul (.var "b") (.var "b"))
@@ -920,7 +919,7 @@ def cosinePowerTimesLinearInSinePowers (m n : Expr) : Expr := .app2 .mul (.app2 
 end
 
 section
-open OSR OSR.Calculus OSR.SymbolicDerivative Filter Topology
+open OSR OSR.Calculus Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜}
 
 def bTimesFTimesMPlusOne : Expr := .app2 .mul (.app2 .mul (.var "b") (.var "f")) (exponentPlusOne "m")

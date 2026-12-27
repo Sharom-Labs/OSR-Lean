@@ -9,8 +9,9 @@ import OSR.IntegrationFindings
 import OSR.Rubi.Chapter02.Section02_03.StatedRules053To076WithPowersOfLinearInExp
 import OSR.Rubi.Chapter02.Section02_03.StatedRules077To111AndUnreleasedRule090OfExpOfPowersOfLinearInLogAndGeneralForms
 import OSR.Toolkit.Exponential
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals -- shake: keep (Lean needs it here; no declaration says why)
+import OSR.Toolkit.LocallyInteger
+import OSR.Toolkit.PolynomialDerivatives
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

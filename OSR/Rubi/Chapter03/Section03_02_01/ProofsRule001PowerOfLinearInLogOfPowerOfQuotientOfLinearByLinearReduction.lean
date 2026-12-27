@@ -5,8 +5,8 @@ public import OSR.Toolkit.ExpressionAbbreviations
 import Mathlib.Tactic.Linter.Style
 import OSR.Decide
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.MonomialDerivatives
 
 @[expose] public section
 noncomputable section

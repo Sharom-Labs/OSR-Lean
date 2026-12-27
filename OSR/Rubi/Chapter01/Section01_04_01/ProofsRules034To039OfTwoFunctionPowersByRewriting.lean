@@ -1,9 +1,9 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedRules001To076
-public import OSR.Toolkit.General
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.MiscellaneousAlgebraic
+public import OSR.Toolkit.WeightedRecurrence
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.Algebraic
 import OSR.Toolkit.WeakerConditions

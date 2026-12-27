@@ -2,7 +2,7 @@ module
 
 public import OSR.FractionalPower.Functions
 public import OSR.Rubi.Chapter01.Section01_01_03_03.StatedRules001To072AndVersion4_16Rule015
-import OSR.Toolkit.BinomialProducts
+import OSR.Toolkit.NonintegerFractions
 
 @[expose] public section
 noncomputable section

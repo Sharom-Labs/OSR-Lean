@@ -9,6 +9,8 @@ import OSR.Rubi.Chapter07.Section07_03_02.Lemmas.ScaledPowers
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.InverseHyperbolicTangent
 import OSR.Toolkit.RealDerivatives
+import OSR.Toolkit.ReductionRules
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

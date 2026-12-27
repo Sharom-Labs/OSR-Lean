@@ -6,15 +6,17 @@ public import OSR.Toolkit.RootsOfRealSum
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import OSR.FractionalPower.RealCounterexample
 import OSR.FractionalPower.WithExt
+import OSR.SymbolicDerivative.ComplexInverseFunctions
 import OSR.Toolkit.Algebraic
 import OSR.Toolkit.BranchCutResult
 import OSR.Toolkit.ComplexCubeRootQuotient
 import OSR.Toolkit.CubeRootConstants
 import OSR.Toolkit.EllipticPiComplex
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.LiteralSubstitution
+import OSR.Toolkit.RealPowerValues
+import OSR.Toolkit.SampleValues
 import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section

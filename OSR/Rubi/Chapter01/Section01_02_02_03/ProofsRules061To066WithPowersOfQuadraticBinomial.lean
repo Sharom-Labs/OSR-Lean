@@ -4,9 +4,9 @@ public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules028To063OfQuadrat
 public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules064To076OfQuarticPowerOverQuadraticBinomial
 public import OSR.Toolkit.LinearCombinationNear
 import Mathlib.Data.String.Basic
+import OSR.Toolkit.QuadraticRadicands
 import OSR.Toolkit.ReductionScale
 import OSR.Toolkit.SquareRadicand
-import OSR.Toolkit.TrinomialProducts
 
 @[expose] public section
 noncomputable section

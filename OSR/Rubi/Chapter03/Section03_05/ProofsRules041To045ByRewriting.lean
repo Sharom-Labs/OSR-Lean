@@ -1,8 +1,8 @@
 module
 
 public import OSR.Rubi.Chapter03.Section03_05.RuleLemmas
-public import OSR.Toolkit.General
 public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.WeightedRecurrence
 import Mathlib.Tactic.Linter.Style
 import OSR.Toolkit.LogarithmProducts
 

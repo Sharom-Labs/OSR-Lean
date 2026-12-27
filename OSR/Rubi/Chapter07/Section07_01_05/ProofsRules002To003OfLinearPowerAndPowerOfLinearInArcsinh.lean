@@ -5,9 +5,9 @@ public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.Chapter07.Section07_01_05.StatedRules001To032
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.InverseHyperbolicSine
+import OSR.Toolkit.PolynomialDerivatives
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

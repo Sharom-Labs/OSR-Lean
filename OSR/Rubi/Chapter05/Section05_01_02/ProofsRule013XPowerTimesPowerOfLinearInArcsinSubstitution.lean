@@ -6,11 +6,13 @@ public import OSR.Rubi.Chapter05.Section05_01_02.StatedRules003To016
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.Substitution
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.InverseSine
 import OSR.Toolkit.InverseTrigonometric
+import OSR.Toolkit.PolynomialDerivatives
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

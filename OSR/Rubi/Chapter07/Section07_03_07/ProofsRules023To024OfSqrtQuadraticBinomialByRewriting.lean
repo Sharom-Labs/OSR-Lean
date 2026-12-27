@@ -5,8 +5,8 @@ public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules013To024OfArctanhOrArccothOfQuotientOfXBySqrtQuadraticBinomial
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.Functions
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.RootsOfQuadratics
 
 @[expose] public section
 noncomputable section

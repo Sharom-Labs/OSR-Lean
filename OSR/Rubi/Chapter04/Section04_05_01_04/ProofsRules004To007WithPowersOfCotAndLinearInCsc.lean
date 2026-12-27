@@ -4,9 +4,10 @@ public import OSR.FractionalPower.Functions
 public import OSR.Rubi.Chapter04.Section04_05_01_04.StatedRules001To024
 import Mathlib.Data.String.Basic
 import OSR.Rubi.Chapter04.Section04.Lemmas
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.MonomialCarry
+import OSR.Toolkit.NonzeroLinears
+import OSR.Toolkit.ReductionRules
 import OSR.Toolkit.Secant
 import OSR.Toolkit.WeakerConditions
 

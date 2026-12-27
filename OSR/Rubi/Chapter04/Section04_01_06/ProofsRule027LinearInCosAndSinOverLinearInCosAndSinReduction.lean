@@ -7,11 +7,11 @@ import OSR.Rubi.Chapter04.Section04_01_06.Lemmas.CosineSineSum
 import OSR.Rubi.Chapter04.Section04_01_06.Lemmas.SamplePhasePi
 import OSR.Rubi.Chapter04.Section04_01_06.Lemmas.ThinLogarithmCuts
 import OSR.Toolkit.EllipticRoot
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.InverseTangentSubstitution
 import OSR.Toolkit.LogAbs
 import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.UndefinedResults
 
 @[expose] public section
 noncomputable section

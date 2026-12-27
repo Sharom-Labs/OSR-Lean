@@ -4,7 +4,7 @@ public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedRules025To036OfXPowerTimesQuadraticBinomialTimesQuarticPower
 import OSR.IntegrationFindings
 import OSR.Toolkit.LinearCombination
-import OSR.Toolkit.TrinomialProducts
+import OSR.Toolkit.TrinomialDerivatives
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

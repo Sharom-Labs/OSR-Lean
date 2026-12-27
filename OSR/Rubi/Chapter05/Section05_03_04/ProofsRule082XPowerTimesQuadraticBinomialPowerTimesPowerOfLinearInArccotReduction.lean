@@ -5,7 +5,9 @@ public import OSR.FractionalPower.InverseFunctions
 public import OSR.Toolkit.ExpressionAbbreviations
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
+import OSR.Toolkit.IntegerPowerSteps
 import OSR.Toolkit.Syntax
 
 @[expose] public section

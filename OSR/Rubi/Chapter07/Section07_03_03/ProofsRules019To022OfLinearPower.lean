@@ -3,7 +3,7 @@ module
 public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.Chapter07.Section07_03_03.StatedRules001To022
-import OSR.Toolkit.General
+import OSR.Toolkit.NonzeroLinears
 
 @[expose] public section
 noncomputable section

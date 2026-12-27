@@ -9,8 +9,8 @@ import OSR.Rubi.Chapter03.Section03_01_04.ProofsRule019OfXPowerAndQuadraticBinom
 import OSR.Rubi.Chapter03.Section03_01_04.ProofsRules015To017OfXPowerAndLinearPowerAndPowerOfLinearInLogOfXPowerByReduction
 import OSR.Rubi.Chapter03.Section03_01_04.ProofsRules030To032OfPowerOfLinearInLogOfXPower
 import OSR.Toolkit.BranchCutShapes
-import OSR.Toolkit.General
 import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.OffLogLaws
 
 @[expose] public section

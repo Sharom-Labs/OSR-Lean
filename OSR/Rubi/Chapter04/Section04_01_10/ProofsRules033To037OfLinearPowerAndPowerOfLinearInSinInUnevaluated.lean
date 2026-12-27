@@ -5,7 +5,9 @@ public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
 import OSR.Rubi.Stated.Common
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.RealLaws
+import OSR.SymbolicDerivative.TwoIntegrals
+import OSR.Toolkit.IntegerPowerSteps
 import OSR.Toolkit.Sine
 import OSR.Toolkit.SubstitutionRule
 import OSR.Toolkit.TrigReduction

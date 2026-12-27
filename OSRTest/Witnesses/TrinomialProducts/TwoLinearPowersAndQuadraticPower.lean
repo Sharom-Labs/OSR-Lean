@@ -7,6 +7,8 @@ public import OSR.Rubi.Chapter01.Section01_02_01_03Version4_16.ProofsVersion4_16
 public import OSR.Toolkit.RuleApplicability
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
 

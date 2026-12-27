@@ -2,14 +2,20 @@ module
 
 public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules013To037OfExpOfArctanhTimesPowersOfQuadraticBinomial
 public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules041To047OfExpOfArctanhOfLinear
+public import OSR.SymbolicDerivative.Laws
+public import OSR.Toolkit.IntegerPowerSteps
 public import OSR.Toolkit.InverseHyperbolicTangent
 public import OSR.Toolkit.LinearCombinationFunctions
+public import OSR.Toolkit.WeightedRecurrence
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.Rubi.Chapter07.Section07_03_06.Lemmas
 import OSR.Rubi.Chapter07.Section07_03_06.ProofsReciprocalPowers -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter07.Section07_03_06.RuleLemmas
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.SymbolicDerivative.RealLaws
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.ReductionRules
 
 @[expose] public section
 noncomputable section

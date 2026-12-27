@@ -2,7 +2,7 @@ module
 
 public import OSR.FractionalPower.Functions
 public import OSR.Rubi.Chapter01.Section01_01_01_04.StatedVersion4_16Rules008To024WithPowersOfLinear
-import OSR.Toolkit.General
+import OSR.Toolkit.NonzeroLinears
 
 @[expose] public section
 noncomputable section

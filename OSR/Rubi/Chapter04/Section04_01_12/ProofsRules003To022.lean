@@ -2,13 +2,17 @@ module
 
 public import OSR.FractionalPower.Functions
 public import OSR.Rubi.Chapter04.Section04_01_12.StatedRules003To022OfPowersOfSinOrCosOfBinomialInLinear
-public import OSR.SymDeriv
+public import OSR.SymbolicDerivative.Laws
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
 import OSR.Rubi.Stated.Common
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.SymbolicDerivative.RealLaws
+import OSR.SymbolicDerivative.Substitution
+import OSR.Toolkit.ConstantFactorSubstitution
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.SubstitutionRule
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

@@ -5,9 +5,11 @@ public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules013To029WithPowersOfQuadraticBinomial
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
+import OSR.Toolkit.HyperbolicDerivatives
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.InverseHyperbolicTangent
+import OSR.Toolkit.PolynomialDerivatives
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

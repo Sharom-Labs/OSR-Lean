@@ -1,10 +1,10 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedRules061To072OfXPowerTimesQuarticPowerOverQuadraticBinomial
-public import OSR.Toolkit.DefinedCondition
 public import OSR.Toolkit.LinearCombination
-import OSR.Toolkit.General
+import OSR.Toolkit.DefinedCondition
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.RealPowerValues
 
 @[expose] public section
 noncomputable section

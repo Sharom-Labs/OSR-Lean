@@ -4,7 +4,7 @@ public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_02_01_05.StatedRules001To027WithPowersOfQuadratic
 import OSR.IntegrationFindings
 import OSR.Toolkit.IntegerLiterals
-import OSR.Toolkit.TrinomialProducts
+import OSR.Toolkit.QuadraticPowers
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

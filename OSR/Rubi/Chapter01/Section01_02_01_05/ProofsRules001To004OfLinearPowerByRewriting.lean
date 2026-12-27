@@ -4,12 +4,12 @@ public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules001To022WithPower
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules001To024WithPowersOfLinearAndQuadratic
 public import OSR.Rubi.Chapter01.Section01_02_01_04.StatedRules001To041
 public import OSR.Rubi.Chapter01.Section01_02_01_05.StatedRules001To027WithPowersOfQuadratic
-public import OSR.Toolkit.General
 public import OSR.Toolkit.LinearCombinationNear
+public import OSR.Toolkit.WeightedRecurrence
 import Mathlib.Data.String.Basic
 import OSR.Rubi.Chapter01.Section01_02_01_01.RuleLemmas
 import OSR.Toolkit.IntegerLiterals
-import OSR.Toolkit.TrinomialProducts
+import OSR.Toolkit.QuadraticPowers
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

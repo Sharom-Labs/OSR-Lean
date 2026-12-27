@@ -6,9 +6,9 @@ import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.RealCounterexample
 import OSR.Rubi.Chapter01.Section01_01_03_02.Lemmas
 import OSR.Toolkit.Algebraic
-import OSR.Toolkit.BinomialProducts
-import OSR.Toolkit.General
 import OSR.Toolkit.LinearCombinationRoots
+import OSR.Toolkit.NonintegerFractions
+import OSR.Toolkit.RealPowerValues
 
 @[expose] public section
 noncomputable section

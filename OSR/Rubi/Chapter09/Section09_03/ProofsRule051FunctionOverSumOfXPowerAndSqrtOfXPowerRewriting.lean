@@ -2,7 +2,7 @@ module
 
 public import OSR.Rubi.Chapter09.Section09_03.StatedRules009To068
 public import OSR.Toolkit.LinearCombinationNear
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.IntervalBounds
 
 @[expose] public section
 noncomputable section

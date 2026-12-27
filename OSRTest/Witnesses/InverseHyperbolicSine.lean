@@ -5,9 +5,11 @@ public import OSR.Rubi.Chapter07.Section07_01_04.ProofsRule020XPowerTimesPowerOf
 public import OSR.Rubi.Chapter07.Section07_01_04.ProofsRules024To025OfXPowerAndQuadraticBinomialPowerAndPowerOfLinearInArcsinh
 public import OSR.Toolkit.InverseHyperbolicSamples
 public import OSR.Toolkit.RuleApplicability
+public import OSR.Toolkit.SampleValues
 public import OSRTest.Witnesses.SampleValues
 import Mathlib.Tactic.NormNum.RealSqrt
 import OSR.Rubi.Chapter07.Section07_01_04.RuleLemmas
+import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section

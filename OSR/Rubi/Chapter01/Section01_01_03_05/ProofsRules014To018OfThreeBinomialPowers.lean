@@ -6,9 +6,9 @@ import Aesop.Frontend.Tactic
 import Aesop.Main
 import Mathlib.Data.String.Basic
 import OSR.Rubi.Chapter01.Section01.Lemmas
-import OSR.Toolkit.BinomialProducts
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LiteralSubstitution
+import OSR.Toolkit.ProportionalFactors
 
 @[expose] public section
 noncomputable section

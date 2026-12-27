@@ -1,11 +1,19 @@
 module
 
-public import OSR.Toolkit.RubiProvenance
-public import OSR.Toolkit.General
+public import OSR.SymbolicDerivative.ComplexLaws
+public import OSR.Toolkit.HyperbolicDoubleAngle
+public import OSR.Toolkit.SampleValues
 import Mathlib.Tactic.TypeStar
+import OSR.FractionalPower.Semantics
 import OSR.IntegrationFindings
+import OSR.SymbolicDerivative.IntegralValues
+import OSR.SymbolicDerivative.RealLaws
+import OSR.SymbolicDerivative.Soundness
+import OSR.Toolkit.HyperbolicDerivatives
+import OSR.Toolkit.IntegerPowerSteps
+import OSR.Toolkit.MonomialDerivatives
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.Syntax
-public import OSR.Toolkit.ExpressionAbbreviations
 
 @[expose] public section
 noncomputable section

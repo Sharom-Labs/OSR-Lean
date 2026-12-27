@@ -8,9 +8,9 @@ import OSR.IntegrationFindings
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.BranchCutLogarithm
 import OSR.Toolkit.BranchCutShapes
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.LinearSubstitution
 import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.SubstitutionRule
 import OSR.Toolkit.TrigonometricValues

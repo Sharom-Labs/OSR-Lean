@@ -3,8 +3,8 @@ module
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter04.Section04_01_06.StatedRules001To059
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
 import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

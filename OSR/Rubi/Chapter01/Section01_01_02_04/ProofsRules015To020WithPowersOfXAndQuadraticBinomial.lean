@@ -4,7 +4,8 @@ public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_01_02_04.StatedRules001To065
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.Algebraic
-import OSR.Toolkit.BinomialProducts
+import OSR.Toolkit.BinomialConditions
+import OSR.Toolkit.NonintegerFractions
 
 @[expose] public section
 noncomputable section

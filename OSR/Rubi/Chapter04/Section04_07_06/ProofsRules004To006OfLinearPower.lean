@@ -6,7 +6,7 @@ import Mathlib.Data.String.Basic
 import OSR.Decide
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter04.Section04_07_06.Lemmas.PartsForIntegerPowers
-import OSR.Toolkit.General
+import OSR.Toolkit.IntegerValues
 import OSR.Toolkit.TrigReduction
 import OSR.Toolkit.Trigonometric
 import OSR.Toolkit.WeakerConditions

@@ -1,6 +1,8 @@
 module
 
 public import OSR.Toolkit.ExpressionAbbreviations
+import Mathlib.Order.Filter.Defs
+import Mathlib.Topology.Defs.Basic
 import OSR.Core.Calculus
 
 @[expose] public section

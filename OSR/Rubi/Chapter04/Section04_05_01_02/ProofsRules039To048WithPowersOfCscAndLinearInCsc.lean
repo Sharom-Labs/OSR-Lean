@@ -7,8 +7,9 @@ import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter04.Section04_05.Lemmas
 import OSR.Toolkit.ConstantAngle
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.NonzeroLinears
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.Trigonometric
 import OSR.Toolkit.WeakerConditions
 

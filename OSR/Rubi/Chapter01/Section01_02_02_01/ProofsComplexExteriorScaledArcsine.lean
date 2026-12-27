@@ -5,7 +5,7 @@ public import OSR.Toolkit.EllipticExteriorScaledArcsine
 public import OSR.Toolkit.RuleApplicability
 import OSR.FractionalPower.WithExt -- shake: keep (power derivative laws)
 import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsExteriorQuarticRealForms -- shake: keep (proof discovery)
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.ComplexInverseFunctions
 import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.EllipticScaledArcsine

@@ -5,9 +5,13 @@ public import OSR.Rubi.Chapter01.Section01_02_01_04.ProofsRules032To041
 public import OSR.Rubi.Chapter01.Section01_02_01_05.ProofsRules001To004OfLinearPowerByRewriting
 public import OSR.Rubi.Chapter01.Section01_02_01_07Version4_16.ProofsVersion4_16Rule027QuadraticOverProductOfQuadraticAndSqrtQuadraticExpansion
 public import OSR.Rubi.Chapter01.Section01_02_01_07Version4_16.ProofsVersion4_16Rule028QuadraticBinomialOverProductOfQuadraticAndSqrtQuadraticExpansion
+public import OSR.Toolkit.RuleApplicability
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.SymbolicDerivative.RealLaws
+import OSR.SymbolicDerivative.TwoIntegrals
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.QuadraticRadicands
 
 @[expose] public section
 noncomputable section

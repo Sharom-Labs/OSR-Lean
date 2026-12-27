@@ -5,6 +5,7 @@ public import OSR.Rubi.Chapter07.Section07_03_07.StatedRules001To012OfArctanhOrA
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Tactic.Linter.Style
 import OSR.Toolkit.InverseHyperbolicTangent
+import OSR.Toolkit.ReciprocalAffine
 
 @[expose] public section
 noncomputable section

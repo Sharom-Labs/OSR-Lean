@@ -7,7 +7,8 @@ import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.Functions
 import OSR.IntegrationFindings
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
 import OSR.Toolkit.IntegerPowers
 
 @[expose] public section

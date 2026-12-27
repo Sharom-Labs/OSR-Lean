@@ -3,12 +3,20 @@ module
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules043To060WithPowersOfLinear
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules063To092WithPowersOfLinearAndQuadratic
-public import OSR.Toolkit.General
+public import OSR.SymbolicDerivative.Laws
+public import OSR.Toolkit.WeightedRecurrence
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.String.Basic
 import OSR.Rubi.Chapter01.Section01_02_01_03.Lemmas
+import OSR.SymbolicDerivative.ComplexInverseFunctions
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.SymbolicDerivative.RealLaws
+import OSR.SymbolicDerivative.TwoIntegrals
 import OSR.Toolkit.Algebraic
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerPowerSteps
+import OSR.Toolkit.IntegerValues
+import OSR.Toolkit.PolynomialDerivatives
 
 @[expose] public section
 noncomputable section

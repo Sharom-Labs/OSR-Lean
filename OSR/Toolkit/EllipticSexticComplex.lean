@@ -4,7 +4,7 @@ public import OSR.Heads.EllipticE
 public import OSR.Toolkit.BranchCuts
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import OSR.FractionalPower.WithExt -- shake: keep (power derivative laws)
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.ComplexInverseFunctions
 import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.EllipticPiQuartic

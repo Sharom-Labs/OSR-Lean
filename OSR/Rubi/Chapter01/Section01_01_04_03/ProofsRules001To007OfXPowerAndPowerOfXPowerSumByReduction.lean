@@ -2,10 +2,10 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_01_04_03.StatedRules001To007
 public import OSR.Toolkit.ReductionScale
-import OSR.Toolkit.BinomialProducts
 import OSR.Toolkit.DerivedSubstitution
 import OSR.Toolkit.PowerSplit
 import OSR.Toolkit.PowerSuccSubstitution
+import OSR.Toolkit.RealLinePowerLaws
 import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section

@@ -5,7 +5,7 @@ public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.Chapter07.Section07_02_02.StatedRules001To007
 import OSR.FractionalPower.ComplexArccosh
 import OSR.Rubi.Chapter07.Section07_02_02.ProofsRule005WithXPower
-import OSR.Toolkit.General
+import OSR.Toolkit.NonzeroLinears
 
 @[expose] public section
 

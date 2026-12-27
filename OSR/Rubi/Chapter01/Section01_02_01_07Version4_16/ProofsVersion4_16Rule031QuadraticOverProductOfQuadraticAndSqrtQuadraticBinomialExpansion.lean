@@ -5,8 +5,10 @@ public import OSR.Rubi.Chapter01.Section01_02_01_07Version4_16.StatedVersion4_16
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.SymbolicDerivative.TwoIntegrals
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.SlitPlaneFromDefined
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

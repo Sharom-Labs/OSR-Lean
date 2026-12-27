@@ -2,7 +2,7 @@ module
 
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules039To067AndVersion4_16Rules011To012WithPowersOfBinomialAndTrinomial
-public import OSR.Toolkit.General
+public import OSR.Toolkit.WeightedRecurrence
 import OSR.FractionalPower.TrinomialToolkit
 import OSR.Rubi.Chapter01.Section01_02.Lemmas
 import OSR.Toolkit.Algebraic

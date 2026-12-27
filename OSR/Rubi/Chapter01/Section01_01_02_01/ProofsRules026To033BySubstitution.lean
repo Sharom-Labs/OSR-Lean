@@ -2,8 +2,8 @@ module
 
 public import OSR.FractionalPower.Functions
 public import OSR.Rubi.Chapter01.Section01_01_02_01.StatedRules002To033
-import OSR.Toolkit.BinomialProducts
 import OSR.Toolkit.LiteralSubstitution
+import OSR.Toolkit.NonintegerFractions
 import OSR.Toolkit.RealRule
 
 @[expose] public section

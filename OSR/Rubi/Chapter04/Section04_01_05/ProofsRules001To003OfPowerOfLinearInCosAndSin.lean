@@ -2,8 +2,10 @@ module
 
 public import OSR.FractionalPower.Functions
 public import OSR.Rubi.Chapter04.Section04_01_05.StatedRules001To043
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.SymbolicDerivative.OneIntegral
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

@@ -4,7 +4,8 @@ public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules067To085WithPower
 public import OSR.Toolkit.CosecantReduction
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
 import OSR.Toolkit.Syntax
 import OSR.Toolkit.WeakerConditions
 

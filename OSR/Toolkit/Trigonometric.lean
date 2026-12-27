@@ -4,11 +4,9 @@ public import OSR.FractionalPower.Functions
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
-import OSR.Toolkit.RubiProvenance
 import OSR.LinearCombinationOfIntegrals
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerPowers
-public import OSR.Toolkit.RuleApplicability
+import OSR.Toolkit.TwoIntegralExpansion
 
 @[expose] public section
 noncomputable section

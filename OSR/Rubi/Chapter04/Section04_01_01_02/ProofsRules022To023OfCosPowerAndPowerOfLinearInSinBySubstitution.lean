@@ -2,10 +2,13 @@ module
 
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter04.Section04_01_01_02.StatedRules001To038
-public import OSR.SymDeriv
+public import OSR.SymbolicDerivative.Laws
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
+import OSR.Toolkit.IntegerValues
 import OSR.Toolkit.RealRule
 import OSR.Toolkit.RealTrigRule
 

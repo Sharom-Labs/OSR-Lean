@@ -1,10 +1,14 @@
 module
 
-public import OSR.Toolkit.General
+public import OSR.FractionalPower.Semantics
+public import OSR.Toolkit.ExpressionAbbreviations
+public import OSR.Toolkit.RootOverLinear
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.Functions
 import OSR.FractionalPower.InverseFunctions
-import OSR.Toolkit.RubiProvenance
+import OSR.SymbolicDerivative.IntervalBounds
+import OSR.Toolkit.HyperbolicDerivatives
+import OSR.Toolkit.MonomialDerivatives
 import OSR.Toolkit.RealDerivatives
 
 @[expose] public section

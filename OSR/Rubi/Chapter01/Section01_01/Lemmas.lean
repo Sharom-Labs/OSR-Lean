@@ -1,9 +1,9 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.Log
-public import OSR.Toolkit.Provenance
+public import OSR.Toolkit.ExpressionAbbreviations
 import OSR.Core.FractionalEntry
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.Laws
 
 @[expose] public section
 noncomputable section

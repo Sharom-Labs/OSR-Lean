@@ -7,8 +7,11 @@ import OSR.FractionalPower.RealCounterexample
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter01.Section01_02_01.Lemmas
 import OSR.Rubi.Chapter01.Section01_02_01_02.Lemmas
-import OSR.Toolkit.General
+import OSR.Toolkit.ChainRuleSubstitution
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.PolynomialDerivatives
+import OSR.Toolkit.RealPowerValues
+import OSR.Toolkit.SummandsAndFactors
 
 @[expose] public section
 noncomputable section

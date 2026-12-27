@@ -2,7 +2,7 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules005To086
 public import OSR.Toolkit.RealReciprocalTrigFactors
-import OSR.Toolkit.General
+import OSR.Toolkit.RealPowerValues
 
 /-! # A real power reduction that preserves the source domain. -/
 

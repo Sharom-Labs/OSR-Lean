@@ -6,11 +6,12 @@ import OSR.FractionalPower.RealCounterexample
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter01.Section01_02.Lemmas
 import OSR.Rubi.Chapter01.Section01_02_01_04Version4_16.StatedVersion4_16Rules001To020OfTwoPowersOfLinearAndQuadraticPower
+import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.Algebraic
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
-import OSR.Toolkit.TrinomialProducts
+import OSR.Toolkit.QuadraticPowers
+import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

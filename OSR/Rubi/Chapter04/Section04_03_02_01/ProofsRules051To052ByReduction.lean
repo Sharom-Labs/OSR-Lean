@@ -5,9 +5,10 @@ public import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules043To058WithExpan
 import Mathlib.Tactic.Linter.Style
 import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules001To021WithProductsOfPowerAndLinearInTan
 import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules022To042WithTwoPowersOfLinearInTan
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.MonomialDerivatives
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.Tangent
 import OSR.Toolkit.Trigonometric
 import OSR.Toolkit.WeakerConditions

@@ -1,8 +1,7 @@
 module
 
 public import OSR.Interp
-import OSR.Toolkit.RubiProvenance
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section

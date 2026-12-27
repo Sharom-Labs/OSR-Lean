@@ -2,7 +2,8 @@ module
 
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_01_02_07.StatedRules001To016WithPowersOfLinearAndQuadraticBinomial
-import OSR.Toolkit.BinomialProducts
+import OSR.Toolkit.BinomialConditions
+import OSR.Toolkit.ProportionalFactors
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

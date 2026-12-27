@@ -1,10 +1,12 @@
 module
 
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules007To078
-public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerPowerSteps
 public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.WeightedRecurrence
 import Mathlib.Data.String.Basic
 import OSR.Rubi.Chapter05.Section05_03_06.ProofsReciprocalPowers -- shake: keep (proof discovery)
+import OSR.SymbolicDerivative.IntervalBounds
 
 @[expose] public section
 noncomputable section

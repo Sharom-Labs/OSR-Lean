@@ -1,7 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedVersion4_16Rules004To026WithPowersOfLinear
-public import OSR.Toolkit.TrinomialProducts
+public import OSR.Toolkit.HalfIntegerExponentLaws
 import OSR.FractionalPower.QuadraticToolkit
 import OSR.Toolkit.WeakerConditions
 

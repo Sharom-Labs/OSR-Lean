@@ -4,8 +4,8 @@ public import OSR.Rubi.Chapter01.Section01_01_02_01.StatedRules002To033
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import OSR.Toolkit.AddedTerm
-import OSR.Toolkit.General
 import OSR.Toolkit.LocallyConstantSlope
+import OSR.Toolkit.LogarithmCutValues
 import OSR.Toolkit.LogarithmFactor
 import OSR.Toolkit.SlitRoots
 

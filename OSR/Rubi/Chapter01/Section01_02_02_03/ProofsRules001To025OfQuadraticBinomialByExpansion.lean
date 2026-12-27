@@ -5,8 +5,8 @@ public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.DefinedCondition
-import OSR.Toolkit.General
 import OSR.Toolkit.LinearCombinationRoots
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section

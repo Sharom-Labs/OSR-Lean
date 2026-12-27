@@ -9,10 +9,11 @@ import OSR.IntegrationFindings
 import OSR.Rubi.Chapter04.Section04.Lemmas
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.FactorReduction
-import OSR.Toolkit.General
+import OSR.Toolkit.HyperbolicDerivatives
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.LocallyConstantTrigonometric
+import OSR.Toolkit.PolynomialDerivatives
 import OSR.Toolkit.TrigReduction
 import OSR.Toolkit.WeakerConditions
 

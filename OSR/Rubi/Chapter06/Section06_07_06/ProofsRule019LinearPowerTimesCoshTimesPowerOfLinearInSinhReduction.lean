@@ -5,7 +5,9 @@ public import OSR.Rubi.Chapter06.Section06_07_06.StatedRules001To024
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.WeakerConditions
 

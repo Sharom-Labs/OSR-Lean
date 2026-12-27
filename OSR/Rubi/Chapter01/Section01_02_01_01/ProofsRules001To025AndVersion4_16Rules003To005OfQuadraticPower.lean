@@ -3,17 +3,22 @@ module
 public import OSR.FractionalPower.HalfPowers
 public import OSR.Rubi.Chapter01.Section01.Lemmas
 public import OSR.Rubi.Chapter01.Section01_02_01_01.StatedRules001To025AndVersion4_16Rules002To012
-public import OSR.Toolkit.General
+public import OSR.Toolkit.QuadraticRuleCopies
 public import OSR.Toolkit.ReductionFormula
-public import OSR.Toolkit.TrinomialProducts
+public import OSR.Toolkit.WeightedRecurrence
 import Mathlib.Data.String.Basic
 import OSR.Decide
 import OSR.FractionalPower.RealCounterexample
 import OSR.IntegrationFindings
+import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.LinearCombinationRoots
 import OSR.Toolkit.LiteralSubstitution
+import OSR.Toolkit.NonzeroLinears
+import OSR.Toolkit.QuadraticPowers
+import OSR.Toolkit.RealPowerValues
+import OSR.Toolkit.SampleValues
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

@@ -3,11 +3,11 @@ module
 public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRules001To079AndVersion4_16Rules029To051
 public import OSR.Toolkit.LinearCombination
 import OSR.IntegrationFindings
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.Algebraic
-import OSR.Toolkit.BinomialProducts
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.ProportionalFactors
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

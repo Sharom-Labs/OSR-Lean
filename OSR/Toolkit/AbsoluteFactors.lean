@@ -3,7 +3,7 @@ module
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Tactic.Linter.Style
 import OSR.Toolkit.ConstantFactor
-import OSR.Toolkit.General
+import OSR.Toolkit.RealPowerValues
 
 /-! # A factor that is constant near each point, with absolute values
 

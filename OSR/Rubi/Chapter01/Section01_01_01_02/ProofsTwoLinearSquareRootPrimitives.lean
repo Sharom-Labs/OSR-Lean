@@ -3,9 +3,9 @@ module
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_01_01_02.StatedRules001To051AndUnreleasedRules038To039AndVersion4_16Rules002To023
 import OSR.Toolkit.ComplexSquareRoots
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LinearRootArccosh
+import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.RealRootSigns
 import OSR.Toolkit.SubstitutionDomain
 

@@ -4,8 +4,9 @@ public import OSR.Calculus
 public import OSR.Rubi.Chapter04.Section04_07_08.StatedRules001To052
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.LogarithmCutValues
+import OSR.Toolkit.SampleValues
 
 @[expose] public section
 noncomputable section

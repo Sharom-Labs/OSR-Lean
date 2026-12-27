@@ -4,8 +4,9 @@ public import OSR.Rubi.Chapter01.Section01_02_02_02.StatedRules001To042AndUnrele
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.RealCounterexample
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.LinearCombinationRoots
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section

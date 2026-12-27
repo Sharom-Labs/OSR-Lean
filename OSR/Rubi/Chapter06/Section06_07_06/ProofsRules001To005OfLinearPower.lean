@@ -1,12 +1,14 @@
 module
 
 public import OSR.Rubi.Chapter06.Section06_07_06.StatedRules001To024
-public import OSR.SymDeriv
+public import OSR.SymbolicDerivative.Laws
 public import OSR.Toolkit.LinearCombinationNear
 import Mathlib.Tactic.Linter.Style
 import OSR.Decide
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.SymbolicDerivative.RealLaws
+import OSR.Toolkit.IntegerValues
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

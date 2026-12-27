@@ -1,7 +1,7 @@
 module
 
-public import OSR.Toolkit.Provenance
-public import OSR.Toolkit.TrinomialProducts
+public import OSR.Toolkit.ExpressionAbbreviations
+public import OSR.Toolkit.HalfIntegerExponentLaws
 
 @[expose] public section
 noncomputable section

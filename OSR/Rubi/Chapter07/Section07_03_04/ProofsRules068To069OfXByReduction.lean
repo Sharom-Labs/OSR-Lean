@@ -8,6 +8,7 @@ import OSR.IntegrationFindings
 import OSR.Rubi.Chapter07.Section07_03.Lemmas
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.PolynomialDerivatives
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

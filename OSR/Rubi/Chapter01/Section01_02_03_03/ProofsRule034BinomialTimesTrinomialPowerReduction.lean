@@ -6,7 +6,8 @@ import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.TrinomialToolkit
 import OSR.IntegrationFindings
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.Syntax
 import OSR.Toolkit.TrinomialSupport

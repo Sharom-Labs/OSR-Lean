@@ -3,12 +3,15 @@ module
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter05.Section05_01_06.StatedRules001To037
-public import OSR.SymDeriv
+public import OSR.SymbolicDerivative.Laws
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.Functions
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.SymbolicDerivative.RealLaws
+import OSR.Toolkit.LinearSubstitution
+import OSR.Toolkit.ReductionRules
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

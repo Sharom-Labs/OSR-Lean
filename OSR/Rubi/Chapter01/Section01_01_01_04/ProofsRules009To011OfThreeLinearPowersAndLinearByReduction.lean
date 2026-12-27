@@ -2,8 +2,8 @@ module
 
 public import OSR.FractionalPower.Functions
 public import OSR.Rubi.Chapter01.Section01_01_01_04.StatedRules001To016WithPowersOfLinear
-public import OSR.Toolkit.BinomialProducts
-import OSR.Toolkit.General
+public import OSR.Toolkit.LinearPowerRuleCopies
+import OSR.Toolkit.NonzeroLinears
 
 @[expose] public section
 noncomputable section

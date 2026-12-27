@@ -1,8 +1,10 @@
 module
 
 public import OSR.Rubi.Chapter05.Section05_01_04.StatedRules001To023WithPowersOfLinearInArccosOrArcsin
-public import OSR.Toolkit.General
+public import OSR.Rule
+public import OSR.Toolkit.SampleValues
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerValues
 
 @[expose] public section
 noncomputable section

@@ -8,8 +8,11 @@ import OSR.IntegrationFindings
 import OSR.Rubi.Chapter01.Section01_01_03_06.Lemmas
 import OSR.Rubi.Chapter01.Section01_01_03_06.Lemmas.PowersMinusOne
 import OSR.Rubi.Chapter01.Section01_01_03_06.ProofsRules026To039OfXPower
-import OSR.Toolkit.BinomialProducts
+import OSR.Toolkit.BinomialPowerRecurrences
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.ProportionalFactors
+import OSR.Toolkit.ReductionRules
+import OSR.Toolkit.SummandsAndFactors
 
 @[expose] public section
 noncomputable section

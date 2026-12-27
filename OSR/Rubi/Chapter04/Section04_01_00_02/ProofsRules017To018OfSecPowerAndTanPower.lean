@@ -3,7 +3,9 @@ module
 public import OSR.FractionalPower.Functions
 public import OSR.Rubi.Chapter04.Section04_01_00_02.StatedRules001To025
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
+import OSR.Toolkit.IntegerPowerSteps
 import OSR.Toolkit.MonomialCarry
 import OSR.Toolkit.Syntax
 import OSR.Toolkit.Trigonometric

@@ -1,11 +1,12 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_01_02_03.StatedRules002To056
-public import OSR.Toolkit.BinomialProducts
+public import OSR.Toolkit.QuadraticBinomialReductionCopies
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import OSR.Rubi.Chapter01.Section01_01_02_03.Lemmas.CubeRootQuadraticArctanhForm
 import OSR.Toolkit.Algebraic
+import OSR.Toolkit.BinomialPowerRecurrences
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

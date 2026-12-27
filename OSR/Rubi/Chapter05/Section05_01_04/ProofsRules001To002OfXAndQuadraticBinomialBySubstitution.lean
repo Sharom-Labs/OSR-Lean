@@ -3,11 +3,13 @@ module
 public import OSR.Calculus
 public import OSR.Toolkit.ExpressionAbbreviations
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.Semantics
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.Substitution
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.InverseSine
 import OSR.Toolkit.InverseTrigonometric
+import OSR.Toolkit.SummandsAndFactors
 
 @[expose] public section
 noncomputable section

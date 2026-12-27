@@ -3,7 +3,7 @@ module
 public import OSR.Rubi.Chapter02.Section02_03.ProofsRules051To077
 public import OSR.Toolkit.BasePowers
 import OSR.Rubi.Chapter02.Section02_03.Lemmas
-import OSR.Toolkit.General
+import OSR.Toolkit.PolynomialDerivatives
 
 @[expose] public section
 noncomputable section

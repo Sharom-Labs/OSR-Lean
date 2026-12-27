@@ -3,9 +3,9 @@ module
 public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedOffCutRoots
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
-import OSR.Toolkit.HalfAngles
 import OSR.Toolkit.LocallyConstantTrigonometric
 import OSR.Toolkit.ThreeHalfPower
+import OSR.Toolkit.ThreeHalves
 import OSR.Toolkit.TrigReduction
 
 @[expose] public section

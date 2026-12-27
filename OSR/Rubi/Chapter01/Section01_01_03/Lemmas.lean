@@ -1,8 +1,8 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
-public import OSR.Toolkit.Provenance
-import OSR.Toolkit.BinomialProducts
+public import OSR.Toolkit.ExpressionAbbreviations
+import OSR.Toolkit.ProportionalFactors
 
 @[expose] public section
 noncomputable section

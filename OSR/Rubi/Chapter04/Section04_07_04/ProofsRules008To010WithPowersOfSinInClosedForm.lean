@@ -3,7 +3,7 @@ module
 public import OSR.Rubi.Chapter04.Section04_07_04.StatedRules001To017OfTwoPowersOfSinOrCos
 public import OSR.Toolkit.LinearCombination
 import OSR.Rubi.Chapter04.Section04_07_04.Lemmas.DoubleAngle
-import OSR.Toolkit.General
+import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section

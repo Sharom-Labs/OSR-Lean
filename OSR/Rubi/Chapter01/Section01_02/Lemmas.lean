@@ -1,8 +1,9 @@
 module
 
 public import OSR.FractionalPower.Semantics
-public import OSR.Toolkit.Provenance
-import OSR.Toolkit.TrinomialProducts
+public import OSR.Toolkit.ExpressionAbbreviations
+import OSR.Toolkit.QuadraticRadicands
+import OSR.Toolkit.Statements
 
 @[expose] public section
 noncomputable section

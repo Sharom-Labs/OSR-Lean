@@ -5,10 +5,11 @@ public import OSR.Rubi.Chapter04.Section04_01_01_01.ProofsRules004To005WithPower
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter04.Section04_01_01_01.RuleLemmas
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.MonomialCarry
+import OSR.Toolkit.NonzeroLinears
+import OSR.Toolkit.PolynomialDerivatives
 import OSR.Toolkit.Trigonometric
 import OSR.Toolkit.WeakerConditions
 

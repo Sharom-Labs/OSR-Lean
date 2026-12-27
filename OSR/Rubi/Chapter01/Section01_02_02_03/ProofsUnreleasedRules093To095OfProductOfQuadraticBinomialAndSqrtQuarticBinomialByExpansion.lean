@@ -7,11 +7,11 @@ import OSR.Rubi.Chapter01.Section01_02_02_03.Lemmas
 import OSR.Toolkit.AddedTerm
 import OSR.Toolkit.FactorSlope
 import OSR.Toolkit.FractionalRoots
-import OSR.Toolkit.General
+import OSR.Toolkit.QuadraticRadicands
 import OSR.Toolkit.QuarticRootFactors
+import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.RootQuotient
 import OSR.Toolkit.SubstitutionDomain
-import OSR.Toolkit.TrinomialProducts
 
 @[expose] public section
 noncomputable section

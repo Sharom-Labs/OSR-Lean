@@ -8,11 +8,12 @@ import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.RealCounterexample
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter04.Section04_07_08.ProofsRules005To013OfSinOrCosOfLinearInLogOfXPower
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.LogarithmCutValues
 import OSR.Toolkit.LogarithmProducts
 import OSR.Toolkit.PowerWeight
+import OSR.Toolkit.SampleValues
 import OSR.Toolkit.Sine
 import OSR.Toolkit.Tangent
 import OSR.Toolkit.Trigonometric

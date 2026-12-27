@@ -1,7 +1,8 @@
 module
 
+public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_01_01_01.StatedRules002To037AndVersion4_16Rules001To005
-public import OSR.Toolkit.General
+public import OSR.Toolkit.WeightedRecurrence
 
 @[expose] public section
 noncomputable section

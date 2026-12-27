@@ -4,7 +4,7 @@ public import OSR.Rubi.Chapter04.Section04_05_01_04.StatedRules001To024
 public import OSR.Toolkit.LinearCombination
 import OSR.Rubi.Chapter04.Section04.Lemmas
 import OSR.Rubi.Chapter04.Section04_05_01_04.ProofsRules015To020WithPowersOfCotAndLinearInCsc
-import OSR.Toolkit.General
+import OSR.Toolkit.RealPowerValues
 
 @[expose] public section
 noncomputable section

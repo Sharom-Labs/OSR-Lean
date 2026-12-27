@@ -6,8 +6,8 @@ public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.LinearCombinationOfIntegrals
 import OSR.Rubi.Stated.Common
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerValues
 import OSR.Toolkit.LinearCombinationRoots
 
 @[expose] public section

@@ -6,7 +6,7 @@ public import OSR.Rubi.Chapter05.Section05_03_05.StatedRules001To020
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.Toolkit.LinearSubstitution
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

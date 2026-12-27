@@ -3,9 +3,10 @@ module
 public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules067To088WithExpOfArccoth
 public import OSR.Toolkit.NoCommonDomain
 import OSR.Rubi.Chapter07.Section07_03_06.ProofsReciprocalPowers -- shake: keep (proof discovery)
+import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.BranchCutLogarithm
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.ReciprocalAffine
 
 @[expose] public section
 noncomputable section

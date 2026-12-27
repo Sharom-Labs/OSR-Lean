@@ -3,9 +3,9 @@ module
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_01_02_02.StatedRules002To037
 import OSR.Toolkit.Algebraic
-import OSR.Toolkit.BinomialProducts
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.MonomialDerivatives
+import OSR.Toolkit.QuadraticBinomialReductionCopies
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

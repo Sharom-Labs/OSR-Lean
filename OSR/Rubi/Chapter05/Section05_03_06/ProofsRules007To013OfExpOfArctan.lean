@@ -2,11 +2,13 @@ module
 
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules007To078
 public import OSR.Rubi.Chapter07.Section07_03_06.StatedRules001To011OfExpOfArctanhTimesPowersOfLinear
-public import OSR.Toolkit.General
+public import OSR.Toolkit.IntegerPowerSteps
+public import OSR.Toolkit.WeightedRecurrence
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter05.Section05_03_06.ProofsReciprocalPowers -- shake: keep (proof discovery)
+import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.WeakerConditions
 

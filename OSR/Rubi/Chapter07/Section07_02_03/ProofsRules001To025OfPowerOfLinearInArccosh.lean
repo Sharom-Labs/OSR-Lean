@@ -10,11 +10,13 @@ import OSR.FractionalPower.ComplexArccosh
 import OSR.FractionalPower.Functions
 import OSR.FractionalPower.RealCounterexample
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.Toolkit.ConstantFactorSubstitution
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.InverseHyperbolic
 import OSR.Toolkit.InverseHyperbolicCosine
+import OSR.Toolkit.PolynomialDerivatives
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.TrigonometricValues
 import OSR.Toolkit.WeakerConditions
 

@@ -4,7 +4,10 @@ public import OSR.FractionalPower.Functions
 public import OSR.Rubi.Chapter04.Section04_01_10.StatedRules001To037
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.RealLaws
+import OSR.SymbolicDerivative.TwoIntegrals
+import OSR.Toolkit.IntegerPowerSteps
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

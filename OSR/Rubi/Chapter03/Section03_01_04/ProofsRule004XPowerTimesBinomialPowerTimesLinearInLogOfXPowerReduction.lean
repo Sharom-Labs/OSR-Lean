@@ -4,9 +4,10 @@ public import OSR.FractionalPower.Functions
 public import OSR.Toolkit.LogarithmProducts
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.LogarithmCutValues
+import OSR.Toolkit.MonomialDerivatives
 
 @[expose] public section
 noncomputable section

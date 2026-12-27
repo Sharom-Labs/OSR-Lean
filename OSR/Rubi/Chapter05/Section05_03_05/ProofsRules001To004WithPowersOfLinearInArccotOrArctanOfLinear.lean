@@ -3,7 +3,7 @@ module
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter05.Section05_03_05.StatedRules001To020
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.Toolkit.LinearSubstitution
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

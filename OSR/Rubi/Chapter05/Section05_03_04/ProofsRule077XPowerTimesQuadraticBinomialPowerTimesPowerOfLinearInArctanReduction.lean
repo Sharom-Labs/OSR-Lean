@@ -6,7 +6,10 @@ public import OSR.Toolkit.ExpressionAbbreviations
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.Functions
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.RealLaws
+import OSR.SymbolicDerivative.TwoIntegrals
+import OSR.Toolkit.IntegerPowerSteps
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.Syntax
 
 @[expose] public section

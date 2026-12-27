@@ -8,8 +8,10 @@ public import OSR.Rubi.Chapter04.Section04_05_11.StatedRules001To018
 public import OSR.Toolkit.Sine
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.RealLaws
+import OSR.SymbolicDerivative.TwoIntegrals
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerPowerSteps
 import OSR.Toolkit.MonomialCarry
 import OSR.Toolkit.Syntax
 import OSR.Toolkit.Trigonometric

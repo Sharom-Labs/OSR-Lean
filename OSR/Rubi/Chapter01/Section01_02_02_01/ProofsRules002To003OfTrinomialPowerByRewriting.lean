@@ -1,11 +1,11 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsSqrtQuarticSubstitutionComplex -- shake: keep (export reads the proof through this layout module)
-public import OSR.Toolkit.General
 public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.WeightedRecurrence
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.Algebraic
-import OSR.Toolkit.TrinomialProducts
+import OSR.Toolkit.QuadraticPowers
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

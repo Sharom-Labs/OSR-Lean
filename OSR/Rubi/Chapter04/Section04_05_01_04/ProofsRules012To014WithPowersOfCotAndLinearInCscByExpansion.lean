@@ -4,10 +4,10 @@ public import OSR.Rubi.Chapter04.Section04_05_01_04.StatedRules001To024
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
-import OSR.LinearCombinationOfIntegrals
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.TrigReduction
+import OSR.Toolkit.TwoIntegralExpansion
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

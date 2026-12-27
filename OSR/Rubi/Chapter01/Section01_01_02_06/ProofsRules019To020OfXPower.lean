@@ -2,9 +2,10 @@ module
 
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_01_02_06.StatedRules001To020
-import OSR.Toolkit.BinomialProducts
+import OSR.Toolkit.BinomialConditions
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.QuadraticBinomialReductionCopies
 
 @[expose] public section
 noncomputable section

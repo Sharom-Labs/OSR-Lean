@@ -1,10 +1,12 @@
 module
 
 public import OSR.Calculus
-public import OSR.Toolkit.RubiProvenance
+public import OSR.Toolkit.ExpressionAbbreviations
 import Mathlib.Tactic.Linter.Style
+import OSR.FractionalPower.Semantics
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter07.Section07_03.Lemmas
+import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.InverseHyperbolic
 

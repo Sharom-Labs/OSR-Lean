@@ -4,8 +4,9 @@ public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedRules061To072OfXPowerT
 public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedRules073To084OfXPowerTimesQuarticPowerOverQuadraticBinomial
 public import OSR.Toolkit.LinearCombination
 import OSR.Rubi.Chapter01.Section01_02_02_04.ProofsWeightedQuarticScaleExpansions
-import OSR.Toolkit.General
+import OSR.Toolkit.DefinedCondition
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.RealPowerValues
 
 @[expose] public section
 noncomputable section

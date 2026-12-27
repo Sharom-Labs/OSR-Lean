@@ -1,6 +1,9 @@
 module
 
-public import OSR.Toolkit.General
+public import OSR.Toolkit.EqualValues
+public import OSR.Toolkit.Statements
+import OSR.SymbolicDerivative.RealLaws
+import OSR.Toolkit.HyperbolicDerivatives
 
 @[expose] public section
 noncomputable section

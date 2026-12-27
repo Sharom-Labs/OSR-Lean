@@ -3,7 +3,7 @@ module
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedVersion4_16Rules022To029OfThreeLinearPowers
 import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsRules026To034AndVersion4_16Rule027OfThreeLinearPowersByReduction
-import OSR.Toolkit.General
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

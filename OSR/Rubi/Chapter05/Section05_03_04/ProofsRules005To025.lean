@@ -7,8 +7,14 @@ public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules013To033WithPowersOf
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
+import OSR.SymbolicDerivative.Substitution
+import OSR.SymbolicDerivative.TwoIntegrals
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerPowerSteps
+import OSR.Toolkit.NonzeroLinears
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.Syntax
 
 @[expose] public section

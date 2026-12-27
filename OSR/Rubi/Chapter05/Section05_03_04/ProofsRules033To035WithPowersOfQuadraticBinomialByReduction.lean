@@ -5,9 +5,12 @@ public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules034To052WithPowersOf
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
 import OSR.Toolkit.BranchCutLogarithm
 import OSR.Toolkit.BranchCutShapes
-import OSR.Toolkit.General
+import OSR.Toolkit.IntegerPowerSteps
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.Syntax
 

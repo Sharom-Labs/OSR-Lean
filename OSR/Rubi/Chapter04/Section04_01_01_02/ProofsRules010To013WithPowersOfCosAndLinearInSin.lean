@@ -3,7 +3,7 @@ module
 public import OSR.Rubi.Chapter04.Section04_01_01_02.StatedRules001To038
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
-import OSR.Toolkit.General
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.TrigReduction
 import OSR.Toolkit.WeakerConditions
 

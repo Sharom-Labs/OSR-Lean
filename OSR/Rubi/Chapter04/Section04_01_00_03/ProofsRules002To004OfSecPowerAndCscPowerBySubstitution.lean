@@ -5,9 +5,10 @@ public import OSR.Rubi.Chapter04.Section04_01_00_03.StatedRules001To014
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Lemma
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.Toolkit.ConstantFactorSubstitution
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.MonomialCarry
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

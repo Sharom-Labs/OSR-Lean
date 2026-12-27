@@ -6,9 +6,10 @@ public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules028To037WithPower
 public import OSR.Rubi.Chapter01.Section01_01_02_09.StatedRules038To065OfQuadraticBinomialPower
 public import OSR.Toolkit.Statements
 import OSR.FractionalPower.RealCounterexample
+import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.Algebraic
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.MonomialDerivatives
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

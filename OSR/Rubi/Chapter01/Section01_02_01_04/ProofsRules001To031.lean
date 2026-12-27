@@ -1,13 +1,12 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_01_04.StatedRules001To041
-public import OSR.Toolkit.General
 public import OSR.Toolkit.LinearCombinationNear
-public import OSR.Toolkit.TrinomialProducts
+public import OSR.Toolkit.WeightedRecurrence
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.RealCounterexample
 import OSR.Toolkit.DefinedCondition
-import OSR.Toolkit.MiscellaneousAlgebraic
+import OSR.Toolkit.QuadraticPowers
 import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.WeakerConditions
 

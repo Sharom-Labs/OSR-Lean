@@ -1,6 +1,6 @@
 module
 
-public import OSR.Toolkit.RubiProvenance
+public import OSR.Toolkit.ExpressionAbbreviations
 import OSR.Core.Calculus
 
 @[expose] public section

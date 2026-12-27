@@ -3,8 +3,8 @@ module
 public import OSR.FractionalPower.Functions
 public import OSR.Rubi.Chapter03.Section03_01_04.StatedRules001To032
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

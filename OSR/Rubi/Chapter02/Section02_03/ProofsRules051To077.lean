@@ -3,7 +3,6 @@ module
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules036To051OfExpOfLinearInLinearOrQuadratic
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules053To076WithPowersOfLinearInExp
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules077To111AndUnreleasedRule090OfExpOfPowersOfLinearInLogAndGeneralForms
-public import OSR.Rubi.Chapter02.Section02_03.StatedVersion4_16Rules001To061WithExp
 public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
@@ -13,8 +12,9 @@ import OSR.IntegrationFindings
 import OSR.LinearCombinationOfIntegrals
 import OSR.Rubi.Chapter02.Section02_03.Lemmas
 import OSR.Rubi.Chapter02.Section02_03.StatedRules001To035OfExpOfLinearOrBinomialInLinear
-import OSR.Toolkit.General
 import OSR.Toolkit.LinearCombinationRoots
+import OSR.Toolkit.LocallyInteger
+import OSR.Toolkit.PolynomialDerivatives
 import OSR.Toolkit.ReductionExponent
 import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.SubstitutionRule

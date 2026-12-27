@@ -3,10 +3,11 @@ module
 public import OSR.Rubi.Chapter06.Section06_05_11.StatedRules001To018
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.CarriedIntegrand
-import OSR.Toolkit.General
 import OSR.Toolkit.Hyperbolic
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerValues
 import OSR.Toolkit.LiteralSubstitution
 import OSR.Toolkit.ReductionScale
 

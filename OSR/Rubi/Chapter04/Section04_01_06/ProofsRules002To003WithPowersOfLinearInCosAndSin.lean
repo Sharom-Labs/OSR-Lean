@@ -7,11 +7,14 @@ import OSR.IntegrationFindings
 import OSR.Rubi.Chapter04.Section04_01_06.Lemmas -- shake: keep (Lean needs it here; no declaration says why)
 import OSR.Rubi.Chapter04.Section04_01_06.Lemmas.CosineSineSum
 import OSR.Rubi.Chapter04.Section04_01_06.Lemmas.SamplePythagoreanTriple
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
 import OSR.Toolkit.EllipticRoot
 import OSR.Toolkit.ExcludedPoints
-import OSR.Toolkit.General
+import OSR.Toolkit.IntegerPowerSteps
 import OSR.Toolkit.InverseTangentSubstitution
 import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.Syntax
 import OSR.Toolkit.WeakerConditions
 

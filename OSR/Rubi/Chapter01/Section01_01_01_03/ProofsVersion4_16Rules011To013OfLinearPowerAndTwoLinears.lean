@@ -8,6 +8,7 @@ import OSR.Decide
 import OSR.FractionalPower.RealCounterexample
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsRules001To025
+import OSR.Rubi.Chapter01.Section01_01_01_03.StatedVersion4_16Rules022To029OfThreeLinearPowers
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.WeakerConditions
 

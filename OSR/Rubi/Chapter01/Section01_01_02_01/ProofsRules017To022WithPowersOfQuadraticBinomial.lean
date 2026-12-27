@@ -6,9 +6,9 @@ public import OSR.Toolkit.EllipticRoot
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import OSR.Rubi.Chapter01.Section01_01_02_01.Lemmas.ReciprocalSquare
 import OSR.Rubi.Chapter01.Section01_01_02_01.ProofsSubstitutions
-import OSR.Toolkit.BinomialProducts
 import OSR.Toolkit.LocalFactor
 import OSR.Toolkit.LocallyConstantSlope
+import OSR.Toolkit.NonintegerFractions
 import OSR.Toolkit.RealRule
 import OSR.Toolkit.SlitRoots
 import OSR.Toolkit.WeakerConditions

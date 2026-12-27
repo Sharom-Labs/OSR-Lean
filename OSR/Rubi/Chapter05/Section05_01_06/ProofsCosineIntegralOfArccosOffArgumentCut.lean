@@ -5,9 +5,11 @@ import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter08.Section08_04.Lemmas
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.ExcludedPoints
-import OSR.Toolkit.HalfAngles
+import OSR.Toolkit.HalfAngleIntegralFunctions
+import OSR.Toolkit.HalfAnglePairExamples
 import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.PowerSubstitution
+import OSR.Toolkit.VariableExcludedPoints
 
 @[expose] public section
 noncomputable section
@@ -15,7 +17,7 @@ noncomputable section
 /-! # Rubi section 5.1.6: off the argument cut of `CosIntegral` and `SinIntegral`
 
 `θ` is `arccos (±1 + d x²)` or `arcsin (c + d x²)` with `c² = 1`.  The integrals are those of
-`OSR.Toolkit.HalfAngles`. -/
+`OSR.Toolkit.HalfAngleIntegralFunctions`. -/
 
 namespace OSR.Rubi
 

@@ -3,11 +3,11 @@ module
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.Toolkit.PolyLog
 import OSR.ComplexArctan
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.ComplexLaws
 import OSR.Toolkit.ElementaryDerivatives
-import OSR.Toolkit.HalfAngles
 import OSR.Toolkit.IntegralFunctionsAffine
 import OSR.Toolkit.PolyLogArcs
+import OSR.Toolkit.UniqueSquareRoots
 
 /-! # Functions of `√(1 + u) / √(1 - u)`, over ℂ
 

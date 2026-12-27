@@ -463,7 +463,8 @@ OSR/Rubi/C<chapter>/S<section>/Lemmas.lean     helper lemmas used by this sectio
 OSR/Rubi/C<chapter>/S<ancestor>/Lemmas.lean    helper lemmas shared by several sections: the lowest common section
 OSR/Rubi/C<chapter>/S<section>/RuleLemmas.lean  lemmas about the statements of this section's own rules
 OSR/Heads/<Name>.lean                          head meanings (section 6)
-OSR/Toolkit/<Concept>.lean                     general toolkits, kept by concept (FractionalPower toolkits, SymDeriv, ComplexArctan, …)
+OSR/Toolkit/<Concept>.lean                     general toolkits, kept by concept (FractionalPower toolkits, ComplexArctan, …)
+OSR/SymbolicDerivative/<Concept>.lean          the symbolic derivative and its soundness, by concept
 ```
 
 For example, Rubi 1.1.1.2 #57 is in `OSR/Rubi/Chapter01/Section01_01_01_02/ProofsRules030To051AndVersion4_16Rules002To004.lean`

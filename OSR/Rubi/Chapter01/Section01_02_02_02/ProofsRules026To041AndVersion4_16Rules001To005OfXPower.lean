@@ -10,13 +10,13 @@ import OSR.Toolkit.AddedTerm
 import OSR.Toolkit.DefinedCondition
 import OSR.Toolkit.FactorSlope
 import OSR.Toolkit.FractionalRoots
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LinearCombinationRoots
+import OSR.Toolkit.QuadraticRadicands
 import OSR.Toolkit.QuarticRootFactors
+import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.RootQuotient
 import OSR.Toolkit.SubstitutionDomain
-import OSR.Toolkit.TrinomialProducts
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

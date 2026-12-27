@@ -6,7 +6,8 @@ public import OSR.Toolkit.ExpressionAbbreviations
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
 
 @[expose] public section
 noncomputable section

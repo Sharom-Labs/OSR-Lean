@@ -4,8 +4,8 @@ public import OSR.Heads.ImaginaryUnit
 public import OSR.Rubi.Chapter04.Section04_03_01_02.StatedRules007To031AndVersion4_16Rule027
 import OSR.Toolkit.ArctanByParts
 import OSR.Toolkit.ErrorIntegrals
-import OSR.Toolkit.General
 import OSR.Toolkit.ImaginaryLogarithmFactor
+import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.SubstitutionValues
 
 @[expose] public section

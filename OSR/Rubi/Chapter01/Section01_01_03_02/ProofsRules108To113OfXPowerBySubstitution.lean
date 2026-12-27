@@ -2,18 +2,25 @@ module
 
 public import OSR.FractionalPower.Functions
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules001To113
-public import OSR.SymDeriv
-public import OSR.Toolkit.BinomialProducts
+public import OSR.SymbolicDerivative.Laws
+public import OSR.Toolkit.BinomialRuleCopies
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.Decide
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter01.Section01_01.Lemmas
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
+import OSR.SymbolicDerivative.Substitution
+import OSR.SymbolicDerivative.TwoIntegrals
 import OSR.Toolkit.AffineSubstitution
 import OSR.Toolkit.Algebraic
-import OSR.Toolkit.General
+import OSR.Toolkit.BinomialPowerRecurrences
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerPowerSteps
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.IntegerValues
 import OSR.Toolkit.TrigonometricValues
 import OSR.Toolkit.WeakerConditions
 

@@ -2,8 +2,8 @@ module
 
 public import OSR.Rubi.Chapter02.Section02_03.RuleLemmas
 public import OSR.Toolkit.ExponentialBase
-public import OSR.Toolkit.General
 public import OSR.Toolkit.LinearCombinationFunctions
+public import OSR.Toolkit.WeightedRecurrence
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.RealCounterexample

@@ -5,7 +5,8 @@ public import OSR.Rubi.Chapter01.Section01_01_03.Lemmas
 public import OSR.Rubi.Chapter01.Section01_01_03_03.StatedRules001To072AndVersion4_16Rule015
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.TrinomialSupport

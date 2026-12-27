@@ -8,11 +8,12 @@ import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import Mathlib.Tactic.NormNum.RealSqrt
-import OSR.SymDeriv
-import OSR.Toolkit.BinomialProducts
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.SymbolicDerivative.Soundness
 import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.ConditionWeakening
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.NonintegerFractions
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section

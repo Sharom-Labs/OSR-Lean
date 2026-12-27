@@ -5,8 +5,9 @@ public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.Chapter07.Section07_01_05.StatedRules001To032
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.LocallyInteger
 
 @[expose] public section
 noncomputable section

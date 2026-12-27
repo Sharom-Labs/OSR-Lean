@@ -2,8 +2,8 @@ module
 
 public import OSR.FractionalPower.Semantics
 public import OSR.Toolkit.Statements
-import OSR.Toolkit.General
-public import OSR.Toolkit.ExpressionAbbreviations
+import OSR.Toolkit.LocallyInteger
+import OSR.Toolkit.PolynomialDerivatives
 
 @[expose] public section
 noncomputable section

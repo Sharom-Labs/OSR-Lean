@@ -5,10 +5,11 @@ public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter05.Section05_01_03.StatedRules003To034
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.Substitution
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.InverseSine
 import OSR.Toolkit.InverseTrigonometric
+import OSR.Toolkit.SummandsAndFactors
 
 @[expose] public section
 noncomputable section

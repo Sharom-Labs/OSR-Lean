@@ -2,7 +2,7 @@ module
 
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedRules001To076
-public import OSR.Toolkit.General
+public import OSR.Toolkit.WeightedRecurrence
 import OSR.Toolkit.Algebraic
 import OSR.Toolkit.MiscellaneousAlgebraic
 import OSR.Toolkit.WeakerConditions

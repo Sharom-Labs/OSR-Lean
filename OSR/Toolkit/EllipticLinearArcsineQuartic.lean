@@ -2,7 +2,7 @@ module
 
 public import OSR.Toolkit.EllipticSingleArctanQuartic
 import OSR.FractionalPower.WithExt
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.ComplexInverseFunctions
 import OSR.Toolkit.EllipticArc
 import OSR.Toolkit.RootQuotient
 

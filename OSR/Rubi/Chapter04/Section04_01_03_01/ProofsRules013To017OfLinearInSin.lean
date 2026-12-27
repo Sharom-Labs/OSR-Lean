@@ -5,10 +5,11 @@ public import OSR.Rubi.Chapter04.Section04_01_03_01.StatedRules014To025WithPower
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.CarriedIntegrand
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.SubstitutionRule
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.TrigReduction
+import OSR.Toolkit.TwoIntegralExpansion
 
 @[expose] public section
 noncomputable section

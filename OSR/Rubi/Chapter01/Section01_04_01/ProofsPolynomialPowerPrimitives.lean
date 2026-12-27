@@ -4,11 +4,11 @@ public import OSR.Rubi.Chapter01.Section01_04_01.StatedRules006To080
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.EvenPolynomialPrimitives
 import OSR.Toolkit.ExcludedPoints
-import OSR.Toolkit.HalfAngles
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LinearCombinationPolynomials
 import OSR.Toolkit.PolynomialDerivative
 import OSR.Toolkit.ReadsDerivative
+import OSR.Toolkit.VariableExcludedPoints
 
 @[expose] public section
 noncomputable section

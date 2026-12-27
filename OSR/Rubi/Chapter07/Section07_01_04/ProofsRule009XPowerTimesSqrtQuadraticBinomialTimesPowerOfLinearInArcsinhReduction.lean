@@ -3,8 +3,9 @@ module
 public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.Chapter07.Section07_01_04.StatedRules001To030
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.NonzeroLinears
+import OSR.Toolkit.RootsOfQuadratics
 
 @[expose] public section
 noncomputable section

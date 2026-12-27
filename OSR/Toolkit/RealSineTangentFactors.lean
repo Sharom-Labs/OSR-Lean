@@ -2,7 +2,7 @@ module
 
 public import OSR.Toolkit.RealReciprocalTrigFactors
 import OSR.Toolkit.AbsoluteFactors
-import OSR.Toolkit.General
+import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.RealRootSigns
 
 /-! # Combine real sine and tangent powers without sign guards. -/

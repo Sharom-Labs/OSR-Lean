@@ -1,9 +1,9 @@
 module
 
+public import OSR.Toolkit.ExpressionAbbreviations
 public import OSR.Toolkit.InverseHyperbolic
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.Semantics
-import OSR.Toolkit.RubiProvenance
 import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section

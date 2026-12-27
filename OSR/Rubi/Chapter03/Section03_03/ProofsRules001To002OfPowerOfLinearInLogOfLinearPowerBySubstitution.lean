@@ -5,8 +5,9 @@ public import OSR.Rubi.Chapter03.Section03_03.StatedRules001To013WithPowersOfLin
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.LinearSubstitution
 import OSR.Toolkit.Logarithmic
 import OSR.Toolkit.WeakerConditions
 

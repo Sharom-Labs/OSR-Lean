@@ -2,6 +2,8 @@ module
 
 public import OSR.Core.Calculus
 public import OSR.Rubi.Chapter04.Section04_07_09.Lemmas.Provenance
+import Mathlib.Order.Filter.Defs
+import Mathlib.Topology.Defs.Basic
 import OSR.IntegrationFindings
 import OSR.Rubi.Stated.Common
 

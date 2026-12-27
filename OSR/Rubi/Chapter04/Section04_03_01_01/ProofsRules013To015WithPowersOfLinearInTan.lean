@@ -5,7 +5,9 @@ public import OSR.Rubi.Chapter04.Section04_03_01_01.StatedRules001To015
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
+import OSR.Toolkit.IntegerPowerSteps
 import OSR.Toolkit.MonomialCarry
 import OSR.Toolkit.Syntax
 import OSR.Toolkit.Tangent

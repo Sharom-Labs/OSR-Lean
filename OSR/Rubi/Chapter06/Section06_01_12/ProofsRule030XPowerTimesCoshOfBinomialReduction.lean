@@ -3,7 +3,7 @@ module
 public import OSR.FractionalPower.Functions
 public import OSR.Rubi.Chapter06.Section06_01_12.StatedRules001To074
 import Mathlib.Tactic.Linter.Style
-import OSR.Toolkit.General
+import OSR.Toolkit.NonzeroLinears
 
 @[expose] public section
 noncomputable section

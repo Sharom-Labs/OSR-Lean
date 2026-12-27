@@ -8,8 +8,8 @@ import OSR.Rubi.Chapter03.Section03_03.ProofsRules010To013OfLinearPower
 import OSR.Rubi.Chapter03.Section03_03.ProofsRules024To025OfXPowerAndBinomialPowerAndPowerOfLinearInLogOfLinearPower
 import OSR.Rubi.Chapter03.Section03_03.ProofsRules039To043OfPowerOfLinearInLogOfLinearPower
 import OSR.Toolkit.BranchCutShapes
-import OSR.Toolkit.General
 import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.OffLogLaws
 
 @[expose] public section

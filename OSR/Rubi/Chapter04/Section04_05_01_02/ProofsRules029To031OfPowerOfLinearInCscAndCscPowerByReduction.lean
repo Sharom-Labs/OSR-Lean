@@ -4,7 +4,7 @@ public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules017To030WithPower
 public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules031To050WithPowersOfCscAndLinearInCsc
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
-import OSR.Toolkit.General
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.TrigReduction
 import OSR.Toolkit.Trigonometric
 import OSR.Toolkit.WeakerConditions

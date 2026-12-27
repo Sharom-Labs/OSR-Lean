@@ -5,10 +5,11 @@ public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules027To038OfXPowerT
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.Syntax
-import OSR.Toolkit.TrinomialProducts
+import OSR.Toolkit.TrinomialDerivatives
 import OSR.Toolkit.TrinomialSupport
 import OSR.Toolkit.WeakerConditions
 

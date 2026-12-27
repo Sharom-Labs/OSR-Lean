@@ -3,7 +3,7 @@
 This page continues [Integration: strengthened variants and later proof
 batches](integration-proofs.md).
 
-`OSR/SymDeriv.lean` adds a symbolic derivative `SymDeriv.d x e` for the fragment built from
+The files in `OSR/SymbolicDerivative/` add a symbolic derivative `SymDeriv.d x e` for the fragment built from
 variables, integers, `π`, `+`, `-`, `*`, `/`, `sin`, `cos`, `exp`, `ln`, `tan`, `arctan`,
 `sinh`, `cosh`, `arcsin`, `arccos` (the inverse functions over ℝ only), `sec`, `csc`, `cot`,
 `tanh`, `sech`, `csch` (over ℝ only), the square root and

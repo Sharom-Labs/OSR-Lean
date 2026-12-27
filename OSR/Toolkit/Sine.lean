@@ -1,18 +1,18 @@
 module
 
-public import OSR.Toolkit.RubiProvenance
-public import OSR.SymDeriv
+public import OSR.Calculus
+public import OSR.SymbolicDerivative.Laws
 public import OSR.Toolkit.Statements
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Tactic.TypeStar
 import OSR.IntegrationFindings
 import OSR.Rubi.Stated.Common
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.IntegralValues
+import OSR.SymbolicDerivative.Soundness
+import OSR.Toolkit.IntegerPowerSteps
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.TrigonometricValues
-public import OSR.Toolkit.ExpressionAbbreviations
-public import OSR.Toolkit.RuleApplicability
 
 @[expose] public section
 noncomputable section

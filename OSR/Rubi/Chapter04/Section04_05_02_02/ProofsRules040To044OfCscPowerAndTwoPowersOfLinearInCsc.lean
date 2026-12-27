@@ -5,10 +5,10 @@ public import OSR.HeadSemantics
 public import OSR.Rubi.Chapter04.Section04_05_02_02.StatedRules001To044
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.FractionalRoots
-import OSR.Toolkit.HalfAngles
 import OSR.Toolkit.LocallyConstantBases
 import OSR.Toolkit.LocallyConstantTrigonometric
 import OSR.Toolkit.RealRule
+import OSR.Toolkit.ThreeHalves
 
 @[expose] public section
 noncomputable section

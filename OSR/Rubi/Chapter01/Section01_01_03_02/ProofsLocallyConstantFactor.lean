@@ -3,10 +3,10 @@ module
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
-import OSR.Toolkit.HalfAngles
 import OSR.Toolkit.LocallyConstantMonomials
 import OSR.Toolkit.LocallyConstantRatios
 import OSR.Toolkit.LocallyConstantSquares
+import OSR.Toolkit.VariableExcludedPoints
 
 @[expose] public section
 

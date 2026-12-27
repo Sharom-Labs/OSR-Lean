@@ -2,8 +2,8 @@ module
 
 public import OSR.FractionalPower.Functions
 public import OSR.Rubi.Chapter04.Section04_03_01_01.StatedRules001To015
-import OSR.Toolkit.General
 import OSR.Toolkit.MonomialCarry
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.Trigonometric
 import OSR.Toolkit.WeakerConditions
 

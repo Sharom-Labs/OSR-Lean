@@ -6,7 +6,10 @@ import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter04.Section04_01_01_02.StatedRules001To038
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
+import OSR.Toolkit.IntegerPowerSteps
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.Syntax
 import OSR.Toolkit.Trigonometric
 

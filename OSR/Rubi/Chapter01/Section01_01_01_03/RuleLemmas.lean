@@ -1,9 +1,12 @@
 module
 
+public import OSR.Calculus
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedVersion4_16Rules030To069WithPowersOfLinear
-public import OSR.SymDeriv
+public import OSR.SymbolicDerivative.Laws
 import Mathlib.Data.String.Basic
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.TwoIntegrals
+import OSR.Toolkit.IntegerPowerSteps
+import OSR.Toolkit.IntegerValues
 
 @[expose] public section
 noncomputable section

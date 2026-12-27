@@ -4,7 +4,8 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.SpecialFunctions.Artanh
 public import Mathlib.Topology.Algebra.Module.ModuleTopology
 import Mathlib.Analysis.SpecialFunctions.Sqrt
-import OSR.Toolkit.General
+import OSR.Core.Calculus
+import OSR.Toolkit.HyperbolicDerivatives
 
 @[expose] public section
 noncomputable section

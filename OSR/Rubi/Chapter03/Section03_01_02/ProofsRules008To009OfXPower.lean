@@ -2,8 +2,8 @@ module
 
 public import OSR.Rubi.Chapter03.Section03_01_02.StatedRules001To011
 import Mathlib.Data.String.Basic
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.LogarithmCutValues
 import OSR.Toolkit.LogarithmProducts
 
 @[expose] public section

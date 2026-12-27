@@ -3,7 +3,7 @@ module
 public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules024To099
 public import OSR.Toolkit.RealNestedAffinePower
 public import OSR.Toolkit.RealReciprocalTrigFactors
-import OSR.Toolkit.General
+import OSR.Toolkit.RealPowerValues
 
 /-! # A real power reduction that preserves the source domain. -/
 

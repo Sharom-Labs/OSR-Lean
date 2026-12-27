@@ -4,6 +4,8 @@ public import OSR.Rubi.Chapter01.Section01.Lemmas
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedVersion4_16Rules004To026WithPowersOfLinear
 import OSR.FractionalPower.QuadraticToolkit
 import OSR.Rubi.Chapter01.Section01_02_01_02.RuleLemmas
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.SymbolicDerivative.RealLaws
 import OSR.Toolkit.IntegerLiterals -- shake: keep (Lean needs it here; no declaration says why)
 import OSR.Toolkit.WeakerConditions
 

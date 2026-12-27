@@ -5,9 +5,9 @@ public import OSR.Rubi.Chapter04.Section04_01_02_02.ProofsRules068To069OfCosPowe
 public import OSR.Toolkit.Sine
 import OSR.Rubi.Chapter04.Section04.Lemmas
 import OSR.Rubi.Chapter04.Section04_01.Lemmas
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

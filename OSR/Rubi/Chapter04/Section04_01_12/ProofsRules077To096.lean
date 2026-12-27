@@ -8,8 +8,8 @@ import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.RealCounterexample
 import OSR.IntegrationFindings
 import OSR.Rubi.Stated.Common
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.LinearSubstitution
 import OSR.Toolkit.SubstitutionRule
 import OSR.Toolkit.WeakerConditions
 

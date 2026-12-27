@@ -4,7 +4,7 @@ public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules030To044WithPowersOf
 public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules045To056WithPowersOfQuadraticBinomial
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
-import OSR.Toolkit.General
+import OSR.Toolkit.HyperbolicDerivatives
 import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section

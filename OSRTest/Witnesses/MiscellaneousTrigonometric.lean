@@ -4,6 +4,7 @@ public import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules049To050WithPowersOf
 public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules080To100WithSquareOfSumOfSinOrCosAndX
 public import OSRTest.Witnesses.Applies
 public import OSRTest.Witnesses.SampleValues
+import OSR.FractionalPower.Semantics
 import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section

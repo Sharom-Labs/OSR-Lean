@@ -13,11 +13,12 @@ import OSR.Toolkit.ComplexCubeRootPowers
 import OSR.Toolkit.ComplexCubeRootSquaredQuotient
 import OSR.Toolkit.CubeRootQuotient
 import OSR.Toolkit.EllipticPiComplex
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.LiteralSubstitution
+import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.ReductionFormula
+import OSR.Toolkit.SampleValues
 import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section

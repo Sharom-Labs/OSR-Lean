@@ -4,7 +4,9 @@ public import OSR.Calculus
 public import OSR.Rubi.Chapter04.Section04_07_04.StatedRules001To017OfTwoPowersOfSinOrCos
 import OSR.FractionalPower.Semantics
 import OSR.Rubi.Chapter04.Section04_07_04.Lemmas
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
 import OSR.Toolkit.IntegerLiterals
 
 @[expose] public section

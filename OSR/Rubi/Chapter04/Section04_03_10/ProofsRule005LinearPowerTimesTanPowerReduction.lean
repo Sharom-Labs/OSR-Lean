@@ -5,7 +5,10 @@ public import OSR.Rubi.Chapter04.Section04_03_10.StatedRules005To028
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.RealLaws
+import OSR.SymbolicDerivative.TwoIntegrals
+import OSR.Toolkit.IntegerPowerSteps
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.Syntax
 import OSR.Toolkit.Tangent
 import OSR.Toolkit.Trigonometric

@@ -5,8 +5,9 @@ public import OSR.Rubi.Chapter03.Section03_02_03.StatedRules001To016
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.Toolkit.ConstantFactorSubstitution
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.SummandsAndFactors
 
 @[expose] public section
 noncomputable section

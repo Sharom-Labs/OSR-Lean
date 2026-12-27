@@ -1,8 +1,8 @@
 module
 
 public import OSR.Calculus
-import OSR.SymDeriv
 public import OSR.Toolkit.ExpressionAbbreviations
+import OSR.SymbolicDerivative.IntegralValues
 
 @[expose] public section
 noncomputable section

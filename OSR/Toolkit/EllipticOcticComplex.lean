@@ -2,7 +2,7 @@ module
 
 public import OSR.Toolkit.BranchCuts
 public import OSR.Toolkit.EllipticOctic
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.ComplexInverseFunctions
 import OSR.Toolkit.ArctanPowers
 import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.EllipticPiComplex

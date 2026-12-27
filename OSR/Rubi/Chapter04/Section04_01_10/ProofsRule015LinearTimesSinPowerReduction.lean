@@ -4,9 +4,9 @@ public import OSR.FractionalPower.Functions
 public import OSR.Rubi.Chapter04.Section04_01_10.StatedRules001To037
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

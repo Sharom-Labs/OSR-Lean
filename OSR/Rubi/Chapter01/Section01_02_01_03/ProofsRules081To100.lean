@@ -3,13 +3,14 @@ module
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules063To092WithPowersOfLinearAndQuadratic
 public import OSR.Rubi.Chapter01.Section01_02_01_03.StatedRules093To118WithPowersOfLinear
 public import OSR.Toolkit.LinearCombination
+import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.Algebraic
 import OSR.Toolkit.FactorSlope
-import OSR.Toolkit.General
 import OSR.Toolkit.LinearFactorsOfQuadratic
 import OSR.Toolkit.QuarticRootFactors
 import OSR.Toolkit.RootQuotient
 import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.WeightedRecurrence
 
 @[expose] public section
 noncomputable section

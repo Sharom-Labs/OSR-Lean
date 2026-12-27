@@ -6,8 +6,8 @@ public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules023To038WithPower
 import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules039To061WithPowersOfLinear
 import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules062To085WithPowersOfLinearAndXAndQuadraticBinomial
 import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules087To106WithPowersOfLinearAndQuadraticBinomial
-import OSR.Toolkit.BinomialProducts
-import OSR.Toolkit.General
+import OSR.Toolkit.BinomialConditions
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

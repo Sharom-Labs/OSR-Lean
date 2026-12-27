@@ -3,7 +3,8 @@ module
 public import OSR.FractionalPower.Functions
 public import OSR.Rubi.Chapter04.Section04_07_07.StatedRules001To042
 import Mathlib.Tactic.Linter.Style
-import OSR.Toolkit.General
+import OSR.Toolkit.LocallyInteger
+import OSR.Toolkit.SampleValues
 import OSR.Toolkit.Trigonometric
 import OSR.Toolkit.WeakerConditions
 

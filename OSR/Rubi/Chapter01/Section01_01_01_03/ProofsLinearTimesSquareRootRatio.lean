@@ -4,12 +4,14 @@ public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules001To024WithPowersOfLinear
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
+import OSR.SymbolicDerivative.ComplexInverseFunctions
 import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.EllipticPiComplex
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.RealRootSigns
 import OSR.Toolkit.RootsOfRealSum
+import OSR.Toolkit.SlitPlaneFromDefined
 import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section

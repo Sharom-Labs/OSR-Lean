@@ -2,17 +2,18 @@ module
 
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_01_01_01.StatedRules002To037AndVersion4_16Rules001To005
-public import OSR.SymDeriv
-public import OSR.Toolkit.Provenance
+public import OSR.SymbolicDerivative.Laws
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
-import OSR.Toolkit.LinearSplitRules
 import OSR.Rubi.Chapter01.Section01.Lemmas
 import OSR.Rubi.Chapter01.Section01_01_01_01.Lemmas
 import OSR.Rubi.Chapter01.Section01_01_01_01.RuleLemmas
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LiteralSubstitution
+import OSR.Toolkit.LogarithmCutValues
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

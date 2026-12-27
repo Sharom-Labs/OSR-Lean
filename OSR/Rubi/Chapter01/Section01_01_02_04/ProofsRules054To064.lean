@@ -3,7 +3,7 @@ module
 public import OSR.Rubi.Chapter01.Section01_01_02_04.StatedRules001To065
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
-import OSR.Toolkit.BinomialProducts
+import OSR.Toolkit.BinomialConditions
 import OSR.Toolkit.IntegerPowers
 
 @[expose] public section

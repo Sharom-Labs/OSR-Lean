@@ -1,7 +1,8 @@
 module
 
+public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_02_01_07Version4_16.StatedVersion4_16Rules001To032
-public import OSR.Toolkit.TrinomialProducts
+public import OSR.Toolkit.QuadraticRuleCopies
 import Mathlib.Tactic.Linter.Style
 
 @[expose] public section

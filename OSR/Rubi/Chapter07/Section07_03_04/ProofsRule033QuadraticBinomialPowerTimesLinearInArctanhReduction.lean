@@ -6,9 +6,12 @@ public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules030To044WithPowersOf
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.Functions
 import OSR.IntegrationFindings
+import OSR.Toolkit.HyperbolicDerivatives
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.InverseHyperbolicTangent
+import OSR.Toolkit.NonzeroLinears
+import OSR.Toolkit.PolynomialDerivatives
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

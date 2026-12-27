@@ -1,7 +1,7 @@
 module
 
 public import OSR.Toolkit.BranchCutLogarithm
-import OSR.Toolkit.General
+import OSR.Toolkit.NonzeroLinears
 
 @[expose] public section
 

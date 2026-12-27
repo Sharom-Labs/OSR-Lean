@@ -6,7 +6,10 @@ public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules069To079WithPowersOf
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.Functions
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
+import OSR.Toolkit.IntegerPowerSteps
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.Syntax
 
 @[expose] public section

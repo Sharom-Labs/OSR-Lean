@@ -7,9 +7,12 @@ import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter04.Section04_01_04_02.Lemmas.LeftFactors
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.SymbolicDerivative.RealLaws
+import OSR.SymbolicDerivative.TwoIntegrals
 import OSR.Toolkit.ConstantAngle -- shake: keep (Lean needs it here; no declaration says why)
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.Syntax
 import OSR.Toolkit.WeakerConditions
 

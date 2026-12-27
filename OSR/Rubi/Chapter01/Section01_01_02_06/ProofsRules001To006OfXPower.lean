@@ -4,7 +4,7 @@ public import OSR.Rubi.Chapter01.Section01_01_02_06.StatedRules001To020
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.Algebraic
-import OSR.Toolkit.BinomialProducts
+import OSR.Toolkit.QuadraticBinomialReductionCopies
 
 @[expose] public section
 noncomputable section

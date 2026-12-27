@@ -7,7 +7,7 @@ import OSR.Decide
 import OSR.Toolkit.Algebraic
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
-import OSR.Toolkit.TrinomialProducts
+import OSR.Toolkit.TrinomialDerivatives
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

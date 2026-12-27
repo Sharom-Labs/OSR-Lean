@@ -7,7 +7,9 @@ import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
+import OSR.Toolkit.IntegerPowerSteps
 import OSR.Toolkit.Syntax
 import OSR.Toolkit.Trigonometric
 import OSR.Toolkit.WeakerConditions

@@ -6,7 +6,9 @@ public import OSR.Rubi.Chapter05.Section05_01_05.StatedRules001To064
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.Rubi.Chapter05.Section05_01_05.Lemmas.LeftFactors
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.IntervalBounds
+import OSR.SymbolicDerivative.RealLaws
+import OSR.SymbolicDerivative.Substitution
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.WeakerConditions
 

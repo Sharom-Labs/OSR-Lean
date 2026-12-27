@@ -1,18 +1,23 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_01_03_03.StatedRules001To072AndVersion4_16Rule015
-public import OSR.SymDeriv
+public import OSR.SymbolicDerivative.Laws
 public import OSR.Toolkit.LinearCombinationNear
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.RealCounterexample
 import OSR.IntegrationFindings
-import OSR.Toolkit.BinomialProducts
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.SymbolicDerivative.RealLaws
+import OSR.SymbolicDerivative.TwoIntegrals
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerPowerSteps
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.IntegerValues
 import OSR.Toolkit.LinearCombinationRoots
 import OSR.Toolkit.LiteralSubstitution
+import OSR.Toolkit.NonintegerFractions
+import OSR.Toolkit.PolynomialDerivatives
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

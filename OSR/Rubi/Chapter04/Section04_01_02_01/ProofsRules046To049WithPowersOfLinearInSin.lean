@@ -9,11 +9,15 @@ import OSR.IntegrationFindings
 import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules001To013OfTwoPowersOfLinearInSin
 import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules014To031OfTwoPowersOfLinearInSin
 import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules062To102WithHalfPowersOfLinearInSin
-import OSR.Toolkit.General
+import OSR.Toolkit.ConstantFactorSubstitution
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.MonomialDerivatives
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.Sine
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.Trigonometric
+import OSR.Toolkit.TwoIntegralExpansion
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

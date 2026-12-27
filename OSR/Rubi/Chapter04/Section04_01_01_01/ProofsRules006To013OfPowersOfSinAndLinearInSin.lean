@@ -4,8 +4,8 @@ public import OSR.Rubi.Chapter04.Section04_01_01_01.StatedRules001To036
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.PolynomialDerivatives
 import OSR.Toolkit.Sine
 import OSR.Toolkit.Trigonometric
 import OSR.Toolkit.WeakerConditions

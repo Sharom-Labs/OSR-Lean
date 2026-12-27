@@ -4,7 +4,7 @@ public import OSR.Rubi.Chapter04.Section04_01_02_03.StatedRules001To036
 public import OSR.Toolkit.MonomialPower
 import Mathlib.Data.String.Basic
 import OSR.Rubi.Chapter04.Section04.Lemmas
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.FactorReduction
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.TrigReduction

@@ -4,7 +4,7 @@ public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules023To038WithPower
 public import OSR.Toolkit.ReductionFormula
 public import OSR.Toolkit.SignCalc
 import Mathlib.Data.String.Basic
-import OSR.Toolkit.General
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

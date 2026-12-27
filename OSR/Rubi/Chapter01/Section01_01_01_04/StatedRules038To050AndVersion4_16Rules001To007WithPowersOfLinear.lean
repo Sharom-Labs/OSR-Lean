@@ -2,6 +2,8 @@ module
 
 public import OSR.Core.Calculus
 public import OSR.Rubi.Stated.Common
+import Mathlib.Order.Filter.Defs
+import Mathlib.Topology.Defs.Basic
 import OSR.IntegrationFindings
 
 @[expose] public section

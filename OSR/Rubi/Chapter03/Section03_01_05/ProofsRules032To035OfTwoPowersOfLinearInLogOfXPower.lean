@@ -3,8 +3,10 @@ module
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter03.Section03_01_05.StatedRules001To051
 import Mathlib.Tactic.Linter.Style
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerValues
+import OSR.Toolkit.LogarithmCutValues
+import OSR.Toolkit.MonomialDerivatives
 
 @[expose] public section
 noncomputable section

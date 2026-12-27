@@ -6,7 +6,7 @@ import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.Rubi.Chapter01.Section01_01_03_02.Lemmas
 import OSR.Toolkit.Algebraic
-import OSR.Toolkit.General
+import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.WeakerConditions
 

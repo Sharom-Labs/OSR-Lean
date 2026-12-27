@@ -2,10 +2,10 @@ module
 
 public import OSR.FractionalPower.Functions
 public import OSR.Rubi.Chapter01.Section01_01_02_07.StatedRules001To016WithPowersOfLinearAndQuadraticBinomial
-public import OSR.Toolkit.BinomialProducts
+public import OSR.Toolkit.BinomialConditions
 import OSR.Toolkit.Algebraic
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.MonomialDerivatives
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

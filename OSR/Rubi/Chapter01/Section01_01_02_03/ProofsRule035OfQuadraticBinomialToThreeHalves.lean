@@ -3,7 +3,7 @@ module
 public import OSR.Rubi.Chapter01.Section01_01_02_03.StatedRules008To052
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_01_02_03.ProofsRules008To049InClosedForm -- shake: keep (proof discovery)
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.ComplexInverseFunctions
 import OSR.Toolkit.EllipticArctan
 import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.RootQuotient

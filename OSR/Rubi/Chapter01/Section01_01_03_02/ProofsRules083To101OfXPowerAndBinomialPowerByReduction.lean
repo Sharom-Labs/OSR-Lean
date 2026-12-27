@@ -6,13 +6,13 @@ public import OSR.Toolkit.SubstitutionRange
 import Mathlib.Data.String.Basic
 import OSR.Decide
 import OSR.FractionalPower.RealCounterexample
-import OSR.Toolkit.BinomialProducts
 import OSR.Toolkit.FreeFactor
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.PowerSuccSubstitution
 import OSR.Toolkit.PowerWeight
+import OSR.Toolkit.ProportionalFactors
 import OSR.Toolkit.QuotientWeight
 import OSR.Toolkit.RealRule
 import OSR.Toolkit.ReductionFormula

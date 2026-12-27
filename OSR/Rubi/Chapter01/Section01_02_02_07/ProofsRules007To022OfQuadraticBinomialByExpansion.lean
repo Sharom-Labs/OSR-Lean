@@ -4,7 +4,7 @@ public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.Chapter01.Section01_02_02_07.StatedRules005To022AndUnreleasedRules033To034AndVersion4_16Rules009To016
 public import OSR.Toolkit.LinearCombinationNear
 import OSR.FractionalPower.RealCounterexample
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.DefinedCondition
 
 @[expose] public section

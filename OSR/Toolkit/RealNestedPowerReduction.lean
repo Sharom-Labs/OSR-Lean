@@ -2,8 +2,8 @@ module
 
 public import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.AbsoluteFactors
-import OSR.Toolkit.General
 import OSR.Toolkit.NestedAbsolutePowers
+import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.RealRootSigns
 
 /-! # Real nested powers under an integral

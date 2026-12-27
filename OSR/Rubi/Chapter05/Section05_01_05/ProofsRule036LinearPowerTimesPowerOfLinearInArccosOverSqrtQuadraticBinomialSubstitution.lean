@@ -6,8 +6,9 @@ public import OSR.Rubi.Chapter05.Section05_01_05.StatedRules001To064
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.LocallyInteger
 
 @[expose] public section
 noncomputable section

@@ -1,6 +1,6 @@
 module
 
-public import OSR.Toolkit.BinomialProducts
+public import OSR.Toolkit.RealLinePowerLaws
 
 @[expose] public section
 noncomputable section

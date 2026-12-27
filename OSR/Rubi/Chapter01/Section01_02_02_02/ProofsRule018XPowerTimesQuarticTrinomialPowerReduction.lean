@@ -1,8 +1,8 @@
 module
 
 public import OSR.FractionalPower.Functions
-public import OSR.Toolkit.TrinomialProducts
-import OSR.Toolkit.General
+public import OSR.Toolkit.QuarticRuleCopies
+import OSR.Toolkit.NonzeroLinears
 
 @[expose] public section
 noncomputable section

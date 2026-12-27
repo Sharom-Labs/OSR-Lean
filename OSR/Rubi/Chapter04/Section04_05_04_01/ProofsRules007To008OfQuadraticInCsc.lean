@@ -4,8 +4,8 @@ public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter04.Section04_05_04_01.StatedRules001To027
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.PolynomialDerivatives
 import OSR.Toolkit.Secant
 import OSR.Toolkit.Trigonometric
 import OSR.Toolkit.WeakerConditions

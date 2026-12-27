@@ -5,7 +5,7 @@ public import OSR.Rubi.Chapter01.Section01_02_03_06.StatedRules003To008
 import OSR.IntegrationFindings
 import OSR.Toolkit.Algebraic
 import OSR.Toolkit.IntegerPowers
-import OSR.Toolkit.TrinomialProducts
+import OSR.Toolkit.TrinomialDerivatives
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

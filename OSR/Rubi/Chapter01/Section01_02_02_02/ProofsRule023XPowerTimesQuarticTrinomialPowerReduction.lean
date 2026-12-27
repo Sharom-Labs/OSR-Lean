@@ -1,8 +1,9 @@
 module
 
+public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_02_02_02.StatedRules001To042AndUnreleasedRules024To027AndVersion4_16Rules001To015
-public import OSR.Toolkit.TrinomialProducts
-import OSR.Toolkit.General
+public import OSR.Toolkit.QuarticRuleCopies
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

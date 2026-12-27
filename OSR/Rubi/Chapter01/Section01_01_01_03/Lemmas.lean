@@ -1,10 +1,15 @@
 module
 
-public import OSR.SymDeriv
+public import OSR.Calculus
+public import OSR.SymbolicDerivative.Laws
 public import OSR.Toolkit.Statements
 import Mathlib.Data.String.Basic
-import OSR.Toolkit.General
+import OSR.FractionalPower.Semantics
+import OSR.SymbolicDerivative.TwoIntegrals
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerPowerSteps
+import OSR.Toolkit.IntegerValues
+import OSR.Toolkit.PolynomialDerivatives
 
 @[expose] public section
 noncomputable section

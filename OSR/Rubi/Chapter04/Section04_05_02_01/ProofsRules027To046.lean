@@ -9,10 +9,13 @@ import OSR.FractionalPower.RealCounterexample
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter04.Section04.Lemmas
 import OSR.Rubi.Chapter04.Section04_05.Lemmas
+import OSR.SymbolicDerivative.RealLaws
 import OSR.Toolkit.ConstantAngle
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.ReductionRules
 import OSR.Toolkit.SubstitutionRule
+import OSR.Toolkit.SummandsAndFactors
+import OSR.Toolkit.TwoIntegralExpansion
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

@@ -29,7 +29,7 @@ import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules075To076OfXPowerAndQuadrati
 import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules080To081OfXPowerAndQuadraticBinomialPowerByReduction
 import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules112To115OfX
 import OSR.Toolkit.BranchCutShapes
-import OSR.Toolkit.General
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.OffLogLaws
 
 @[expose] public section

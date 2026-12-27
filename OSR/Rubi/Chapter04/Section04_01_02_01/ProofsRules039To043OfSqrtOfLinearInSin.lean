@@ -7,10 +7,11 @@ import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.Rubi.Chapter04.Section04_01.Lemmas
 import OSR.Toolkit.CarriedIntegrand
-import OSR.Toolkit.General
+import OSR.Toolkit.ConstantFactorSubstitution
 import OSR.Toolkit.RealRule
 import OSR.Toolkit.RealTrigRule
 import OSR.Toolkit.SubstitutionRule
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.TrigReduction
 
 @[expose] public section

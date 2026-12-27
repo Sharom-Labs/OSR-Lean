@@ -1,8 +1,9 @@
 module
 
 public import OSR.Interp
+import OSR.Core.FractionalEntry
 import OSR.FractionalPower.RealCounterexample
-import OSR.Toolkit.TrinomialProducts
+import OSR.Toolkit.QuadraticRadicands
 
 @[expose] public section
 noncomputable section

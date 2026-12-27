@@ -2,10 +2,12 @@ module
 
 public import OSR.FractionalPower.Functions
 public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules032To079WithSinOrCosOfFunctionOrReciprocal
-public import OSR.Toolkit.General
+public import OSR.Toolkit.HyperbolicDoubleAngle
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.ReductionRules
+import OSR.Toolkit.SummandsAndFactors
 
 @[expose] public section
 noncomputable section

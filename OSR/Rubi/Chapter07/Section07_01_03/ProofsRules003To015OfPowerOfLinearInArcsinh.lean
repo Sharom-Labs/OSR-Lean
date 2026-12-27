@@ -3,14 +3,17 @@ module
 public import OSR.FractionalPower.Functions
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.Chapter07.Section07_01_03.StatedRules002To017
-public import OSR.Toolkit.General
+public import OSR.Toolkit.SampleValues
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter07.Section07_01.Lemmas
+import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerValues
 import OSR.Toolkit.InverseHyperbolic
 import OSR.Toolkit.InverseHyperbolicSine
+import OSR.Toolkit.RootsOfQuadratics
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

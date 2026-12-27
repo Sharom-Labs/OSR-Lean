@@ -1,18 +1,24 @@
 module
 
 public import OSR.Rubi.Chapter07.Section07_02_06.StatedRules001To021
-public import OSR.SymDeriv
+public import OSR.SymbolicDerivative.Laws
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.ComplexArccosh
 import OSR.IntegrationFindings
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.SymbolicDerivative.RealLaws
 import OSR.Toolkit.AffineSubstitution
-import OSR.Toolkit.General
+import OSR.Toolkit.ConstantFactorSubstitution
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerPowerSteps
 import OSR.Toolkit.InverseHyperbolicCosine
+import OSR.Toolkit.PolynomialDerivatives
+import OSR.Toolkit.ReductionRules
 import OSR.Toolkit.ReductionScale
 import OSR.Toolkit.SubstitutionRule
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

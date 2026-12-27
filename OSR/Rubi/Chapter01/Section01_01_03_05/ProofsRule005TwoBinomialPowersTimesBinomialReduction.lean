@@ -8,9 +8,13 @@ import OSR.Decide
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter01.Section01_01_03_05.Lemmas.BinomialFactorReduction
 import OSR.Rubi.Chapter01.Section01_01_03_05.Lemmas.ComplexIntegerExponents
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerPowerSteps
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.IntegerValues
 import OSR.Toolkit.TrinomialSupport
 import OSR.Toolkit.WeakerConditions
 

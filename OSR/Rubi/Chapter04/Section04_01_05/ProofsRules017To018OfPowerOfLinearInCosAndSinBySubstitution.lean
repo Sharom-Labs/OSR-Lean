@@ -7,9 +7,11 @@ import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter04.Section04_01.Lemmas
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.RealLaws
+import OSR.Toolkit.ConstantFactorSubstitution
 import OSR.Toolkit.MonomialCarry
 import OSR.Toolkit.SubstitutionRule
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.TrigExcluded
 
 @[expose] public section

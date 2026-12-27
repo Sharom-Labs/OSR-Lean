@@ -4,8 +4,7 @@ public import OSR.Core.Calculus
 public import OSR.Rubi.Stated.Common
 public import OSR.Toolkit.Statements
 import OSR.IntegrationFindings
-import OSR.Toolkit.LinearSplitRules
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.Laws
 
 @[expose] public section
 noncomputable section

@@ -1,6 +1,7 @@
 module
 
 public import OSR.Toolkit.BranchCuts
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import OSR.Toolkit.BranchCutListedExpressions
 import OSR.Toolkit.ComplexFourthRootQuadratic
 import OSR.Toolkit.ComplexLinearFourthRootQuadratic

@@ -5,10 +5,12 @@ public import OSR.Rubi.Chapter01.Section01_02_01_01.ProofsSqrtQuadraticSubstitut
 import Mathlib.Data.String.Basic
 import OSR.Decide
 import OSR.Rubi.Chapter01.Section01_02_01.Lemmas
-import OSR.Toolkit.General
+import OSR.Toolkit.ChainRuleSubstitution
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LogarithmProducts
+import OSR.Toolkit.PolynomialDerivatives
 import OSR.Toolkit.Sine
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.Tangent
 import OSR.Toolkit.Trigonometric
 import OSR.Toolkit.TrigonometricValues

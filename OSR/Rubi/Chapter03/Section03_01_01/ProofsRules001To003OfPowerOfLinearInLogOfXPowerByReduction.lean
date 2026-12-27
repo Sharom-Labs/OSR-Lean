@@ -4,9 +4,11 @@ public import OSR.FractionalPower.Functions
 public import OSR.Rubi.Chapter03.Section03_01_01.StatedRules001To006
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
-import OSR.Toolkit.LinearSplitRules
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.LogarithmCutValues
+import OSR.Toolkit.MonomialDerivatives
+import OSR.Toolkit.NonzeroLinears
+import OSR.Toolkit.SampleValues
 import OSR.Toolkit.TrigonometricValues
 
 @[expose] public section

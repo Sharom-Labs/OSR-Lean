@@ -1,11 +1,10 @@
 module
 
 public import OSR.Core.Calculus
-public import OSR.Toolkit.RubiProvenance
 public import OSR.Toolkit.Statements
 import OSR.IntegrationFindings
 import OSR.Rubi.Stated.Common
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.IntervalBounds
 
 @[expose] public section
 noncomputable section

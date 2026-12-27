@@ -4,8 +4,8 @@ public import OSR.Rubi.Chapter04.Section04_01_00_01.StatedRules018To019
 public import OSR.Toolkit.Hypergeometric2F1Calc
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
-import OSR.Toolkit.General
 import OSR.Toolkit.LawsWithHeads
+import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.SubstitutionRule
 import OSR.Toolkit.VariesTrigonometricSquares
 

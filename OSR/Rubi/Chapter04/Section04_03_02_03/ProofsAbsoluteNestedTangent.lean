@@ -2,7 +2,7 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_03_02_03.StatedRules001To008
 public import OSR.Toolkit.RealNestedAffinePower
-import OSR.Toolkit.General
+import OSR.Toolkit.RealPowerValues
 
 /-! # Flatten the tangent power while retaining the two affine factors. -/
 

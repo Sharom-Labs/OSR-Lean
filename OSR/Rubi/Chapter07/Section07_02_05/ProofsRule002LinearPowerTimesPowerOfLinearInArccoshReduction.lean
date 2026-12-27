@@ -6,9 +6,9 @@ public import OSR.Rubi.Chapter07.Section07_02_05.StatedRules001To034
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.ComplexArccosh
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.InverseHyperbolicCosine
+import OSR.Toolkit.PolynomialDerivatives
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

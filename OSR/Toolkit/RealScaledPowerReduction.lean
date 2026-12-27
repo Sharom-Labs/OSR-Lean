@@ -2,7 +2,7 @@ module
 
 public import OSR.Toolkit.RealTrigProductPowers
 import OSR.Toolkit.AbsoluteFactors
-import OSR.Toolkit.General
+import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.RealRootSigns
 
 /-! # Pull a scale out of a power over the entire real source domain. -/

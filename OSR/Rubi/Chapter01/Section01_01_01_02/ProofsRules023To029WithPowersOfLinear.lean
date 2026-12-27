@@ -1,7 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_01_01_02.StatedRules001To051AndUnreleasedRules038To039AndVersion4_16Rules002To023
-public import OSR.Toolkit.BinomialProducts
+public import OSR.Toolkit.QuadraticBinomialRuleCopies
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 

@@ -4,9 +4,11 @@ public import Lean.Meta.Tactic.Simp.BuiltinSimprocs.Int
 public import Lean.Meta.Tactic.Simp.BuiltinSimprocs.String
 public import Mathlib.Data.String.Basic
 public import OSR.FractionalPower.Functions
-public import OSR.SymDeriv
+public import OSR.SymbolicDerivative.ComplexLaws
+public import OSR.SymbolicDerivative.RealLaws
 import Mathlib.Analysis.Calculus.FDeriv.Extend
 import Mathlib.Analysis.Complex.RemovableSingularity
+import OSR.SymbolicDerivative.OneIntegral
 import OSR.Toolkit.CosecantReduction
 import OSR.Toolkit.MathlibImports
 

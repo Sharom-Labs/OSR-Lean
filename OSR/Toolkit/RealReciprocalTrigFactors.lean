@@ -3,7 +3,7 @@ module
 public import OSR.Toolkit.RealNestedPowerReduction
 public import OSR.Toolkit.RealPowerFactorReplacement
 import OSR.Toolkit.AbsoluteFactors
-import OSR.Toolkit.General
+import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.RealRootSigns
 
 /-! # Remove a scale or a reciprocal trigonometric function from a real power. -/

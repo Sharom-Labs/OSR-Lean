@@ -1,10 +1,10 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_01_01_07.StatedRules001To014AndVersion4_16Rules003To011
-public import OSR.Toolkit.BinomialProducts
+public import OSR.Toolkit.LinearPowerRuleCopies
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
-import OSR.Toolkit.General
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

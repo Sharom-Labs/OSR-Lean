@@ -8,6 +8,7 @@ public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules128To149WithLogarith
 public import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.InverseHyperbolicTangent
+import OSR.Toolkit.ReductionRules
 
 @[expose] public section
 noncomputable section

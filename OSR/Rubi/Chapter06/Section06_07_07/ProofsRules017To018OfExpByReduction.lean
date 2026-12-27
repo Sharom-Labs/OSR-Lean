@@ -2,8 +2,8 @@ module
 
 public import OSR.FractionalPower.Functions
 public import OSR.Rubi.Chapter06.Section06_07_07.StatedRules001To040
-import OSR.Toolkit.General
 import OSR.Toolkit.Hyperbolic
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

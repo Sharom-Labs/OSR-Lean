@@ -4,7 +4,7 @@ public import OSR.Rubi.Chapter03.Section03_01_04.ProofsRule014XPowerTimesPowerOf
 public import OSR.Rubi.Chapter03.Section03_01_04.ProofsRule023OfLinearPowerAndPowerOfLinearInLogOfXPowerAndXByExpansion
 public import OSR.Rubi.Chapter03.Section03_01_04.ProofsRule025OfBinomialPowerAndPowerOfLinearInLogOfXPowerAndXByExpansion
 import OSR.FractionalPower.RealCounterexample
-import OSR.Toolkit.General
+import OSR.Toolkit.NonzeroLinears
 
 /-!
 # Reductions with the conditions on the denominators only

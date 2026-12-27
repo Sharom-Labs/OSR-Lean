@@ -8,11 +8,15 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.Functions
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerPowerSteps
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.InverseHyperbolic
+import OSR.Toolkit.NonzeroLinears
+import OSR.Toolkit.PolynomialDerivatives
 import OSR.Toolkit.RealDerivatives
+import OSR.Toolkit.ReductionRules
+import OSR.Toolkit.SummandsAndFactors
 
 @[expose] public section
 noncomputable section

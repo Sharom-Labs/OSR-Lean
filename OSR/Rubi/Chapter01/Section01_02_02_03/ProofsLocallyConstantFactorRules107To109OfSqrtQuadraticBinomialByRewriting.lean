@@ -3,8 +3,8 @@ module
 public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedLocallyConstantFactor
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
-import OSR.Toolkit.HalfAngles
 import OSR.Toolkit.LocallyConstantSquares
+import OSR.Toolkit.VariableExcludedPoints
 import OSR.Toolkit.VariesQuadratic
 
 @[expose] public section

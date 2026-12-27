@@ -4,8 +4,8 @@ public import OSR.Calculus
 public import OSR.Rubi.Chapter04.Section04_03_02_01.StatedRules001To021WithProductsOfPowerAndLinearInTan
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.PolynomialDerivatives
 import OSR.Toolkit.Tangent
 import OSR.Toolkit.WeakerConditions
 

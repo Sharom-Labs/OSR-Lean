@@ -3,7 +3,8 @@ module
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedVersion4_16Rules030To069WithPowersOfLinear
 import OSR.FractionalPower.RealCounterexample
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.IntervalBounds
+import OSR.Toolkit.NonzeroLinears
 
 @[expose] public section
 noncomputable section

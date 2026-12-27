@@ -2,11 +2,18 @@ module
 
 public import OSR.FractionalPower.Functions
 public import OSR.Toolkit.LogarithmProducts
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.Rubi.Chapter03.Section03_01_05.ProofsRules001To015OfPowersOfLinearInLog
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.RealLaws
+import OSR.SymbolicDerivative.Substitution
+import OSR.Toolkit.ConstantFactorSubstitution
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerPowerSteps
+import OSR.Toolkit.IntegerValues
+import OSR.Toolkit.LogarithmCutValues
+import OSR.Toolkit.SummandsAndFactors
 
 @[expose] public section
 noncomputable section

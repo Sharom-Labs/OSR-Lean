@@ -1,12 +1,15 @@
 module
 
 public import OSR.Rubi.Chapter07.Section07_01_06.StatedRules007To010
-public import OSR.Toolkit.HalfAngles
+public import OSR.Toolkit.HalfPowerLaws
+public import OSR.Toolkit.IntegralFunctions
 public import OSR.Toolkit.LinearCombination
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter08.Section08_05.Lemmas
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.CutResultLaws
+import OSR.Toolkit.HalfAngleIntegralFunctions
+import OSR.Toolkit.HalfAnglePairExamples
 import OSR.Toolkit.HalfAnglesImaginary
 import OSR.Toolkit.PowerSubstitution
 import OSR.Toolkit.SubstitutionDomain
@@ -17,7 +20,7 @@ noncomputable section
 /-! # Rubi section 7.1.6: `1/(a + b θ)` and `1/(a + b θ)²` for `θ = arcsinh (c + d x²)` with `c² = -1`
 
 The results contain `CoshIntegral ((a + b θ)/(2 b))`, so the statement leaves out the points where this argument is on the
-branch cut. The integrals are those of `OSR.Toolkit.HalfAngles`. -/
+branch cut. The integrals are those of `OSR.Toolkit.HalfAngleIntegralFunctions`. -/
 
 namespace OSR.Rubi
 

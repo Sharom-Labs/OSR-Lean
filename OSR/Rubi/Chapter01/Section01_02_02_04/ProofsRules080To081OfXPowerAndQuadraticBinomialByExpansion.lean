@@ -4,7 +4,7 @@ public import OSR.FractionalPower.Functions
 public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedRules073To084OfXPowerTimesQuarticPowerOverQuadraticBinomial
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.RealCounterexample
-import OSR.Toolkit.General
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

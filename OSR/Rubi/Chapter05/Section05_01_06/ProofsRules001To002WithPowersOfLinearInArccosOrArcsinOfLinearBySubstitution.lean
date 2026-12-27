@@ -6,7 +6,7 @@ public import OSR.Rubi.Chapter05.Section05_01_06.StatedRules001To037
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.Functions
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.Toolkit.LinearSubstitution
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

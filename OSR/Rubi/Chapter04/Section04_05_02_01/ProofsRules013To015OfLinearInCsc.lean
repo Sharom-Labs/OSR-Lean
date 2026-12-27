@@ -6,10 +6,12 @@ import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.Rubi.Chapter04.Section04_05.Lemmas
 import OSR.Toolkit.ConstantAngle
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.MonomialDerivatives
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.Secant
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.Trigonometric
 import OSR.Toolkit.WeakerConditions
 

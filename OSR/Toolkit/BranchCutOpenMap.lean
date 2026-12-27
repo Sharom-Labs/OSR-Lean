@@ -3,8 +3,9 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.SpecialFunctions.Complex.Log
 public import Mathlib.Topology.Algebra.Module.ModuleTopology
-import OSR.Toolkit.General
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.LogarithmCutValues
 
 @[expose] public section
 noncomputable section

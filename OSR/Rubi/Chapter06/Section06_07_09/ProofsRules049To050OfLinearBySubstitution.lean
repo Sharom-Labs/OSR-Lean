@@ -1,9 +1,13 @@
 module
 
+public import OSR.Calculus
 public import OSR.Rubi.Chapter06.Section06_07_09.StatedRules029To050WithProductsOfHyperbolicFunctions
-public import OSR.SymDeriv
+public import OSR.SymbolicDerivative.Laws
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.SymbolicDerivative.RealLaws
+import OSR.SymbolicDerivative.Substitution
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

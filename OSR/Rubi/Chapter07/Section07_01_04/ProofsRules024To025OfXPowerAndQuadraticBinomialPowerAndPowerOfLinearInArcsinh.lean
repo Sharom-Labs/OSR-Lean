@@ -4,11 +4,13 @@ public import OSR.Rubi.Chapter07.Section07_01_04.StatedRules001To030
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.Toolkit.ConstantFactorSubstitution
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.PolynomialDerivatives
 import OSR.Toolkit.PowerSplit
 import OSR.Toolkit.RealDerivatives
+import OSR.Toolkit.SummandsAndFactors
 
 @[expose] public section
 noncomputable section

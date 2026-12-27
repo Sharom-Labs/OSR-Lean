@@ -2,8 +2,8 @@ module
 
 public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules023To040WithPowersOfQuadratic
-import OSR.Toolkit.General
 import OSR.Toolkit.OppositeArguments
+import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section

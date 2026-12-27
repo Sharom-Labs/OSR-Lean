@@ -5,9 +5,9 @@ public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules077To087OfOneOver
 public import OSR.Toolkit.LinearCombination
 import OSR.Rubi.Chapter01.Section01_02_02_03.Lemmas
 import OSR.Toolkit.DefinedCondition
-import OSR.Toolkit.General
 import OSR.Toolkit.PowerSplit
-import OSR.Toolkit.TrinomialProducts
+import OSR.Toolkit.QuadraticRadicands
+import OSR.Toolkit.RealPowerValues
 
 @[expose] public section
 noncomputable section

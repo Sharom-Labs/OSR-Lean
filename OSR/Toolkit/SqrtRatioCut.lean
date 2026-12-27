@@ -2,8 +2,8 @@ module
 
 public import OSR.Toolkit.BranchCutLogarithm
 public import OSR.Toolkit.SqrtRatio
-import OSR.Toolkit.HalfAngles
 import OSR.Toolkit.Nonconstant
+import OSR.Toolkit.UniqueSquareRoots
 
 @[expose] public section
 

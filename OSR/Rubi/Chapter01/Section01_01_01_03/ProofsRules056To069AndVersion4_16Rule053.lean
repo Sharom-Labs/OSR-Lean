@@ -6,12 +6,13 @@ import OSR.FractionalPower.RealCounterexample
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.ExponentialRules
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.LogarithmSlopes
 import OSR.Toolkit.OppositeArguments
+import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.RealRule
+import OSR.Toolkit.SampleValues
 import OSR.Toolkit.SquareRootRatio
 import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.WeakerConditions

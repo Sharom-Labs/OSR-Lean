@@ -3,8 +3,11 @@ module
 public import OSR.Calculus
 public import OSR.Rubi.Chapter04.Section04_07_08.StatedRules001To052
 import Mathlib.Tactic.Linter.Style
-import OSR.Toolkit.General
+import OSR.FractionalPower.Semantics
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerValues
+import OSR.Toolkit.LogarithmCutValues
+import OSR.Toolkit.MonomialDerivatives
 
 @[expose] public section
 noncomputable section

@@ -9,8 +9,8 @@ import Mathlib.Data.String.Basic
 import OSR.Decide
 import OSR.FractionalPower.RealCounterexample
 import OSR.Rubi.Chapter01.Section01.Lemmas
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerPowerSteps
 import OSR.Toolkit.PowerWeight
 import OSR.Toolkit.QuotientWeight
 import OSR.Toolkit.RealRule

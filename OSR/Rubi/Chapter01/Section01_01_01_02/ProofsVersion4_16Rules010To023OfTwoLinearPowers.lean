@@ -6,13 +6,18 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.RealCounterexample
 import OSR.Rubi.Chapter01.Section01_01_01_02.ProofsRules030To051AndVersion4_16Rules002To004
+import OSR.Toolkit.ChainRuleSubstitution
 import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.DerivedSubstitution
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.LinearRootArccosh
+import OSR.Toolkit.NonzeroLinears
+import OSR.Toolkit.PolynomialDerivatives
+import OSR.Toolkit.RealPowerValues
+import OSR.Toolkit.ReductionRules
 import OSR.Toolkit.SqrtRatio
 import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

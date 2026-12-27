@@ -5,11 +5,13 @@ public import OSR.Toolkit.ExpressionAbbreviations
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.Toolkit.ConstantFactorSubstitution
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.InverseSine
 import OSR.Toolkit.InverseTrigonometric
+import OSR.Toolkit.PolynomialDerivatives
+import OSR.Toolkit.SummandsAndFactors
 
 @[expose] public section
 noncomputable section

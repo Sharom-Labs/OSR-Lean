@@ -13,9 +13,9 @@ public import OSR.Rubi.Chapter04.Section04_05_07.ProofsRules008To025
 public import OSR.Toolkit.RuleApplicability
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic.Linter.Style
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.Trigonometric
+import OSR.Toolkit.UndefinedResults
 
 @[expose] public section
 noncomputable section

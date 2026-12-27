@@ -5,8 +5,8 @@ public import OSR.Toolkit.CosecantReduction
 import Mathlib.Data.String.Basic
 import OSR.Rubi.Chapter04.Section04_05.Lemmas
 import OSR.Toolkit.ConstantAngle
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.Trigonometric
 
 @[expose] public section

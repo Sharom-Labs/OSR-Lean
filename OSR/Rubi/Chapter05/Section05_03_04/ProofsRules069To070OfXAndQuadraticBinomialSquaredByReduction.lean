@@ -4,11 +4,14 @@ public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules069To079WithPowersOf
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
 import OSR.Toolkit.BranchCutShapes
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.OffLogLaws
+import OSR.Toolkit.SummandsAndFactors
 
 @[expose] public section
 noncomputable section

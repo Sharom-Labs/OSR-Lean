@@ -29,8 +29,8 @@ import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules099To100OfXPowerAndSqrtQuad
 import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules101To102OfXPowerAndQuadraticBinomialPowerByExpansion
 import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules120To122WithPowersOfQuadraticBinomial
 import OSR.Toolkit.BranchCutConstants
-import OSR.Toolkit.General
 import OSR.Toolkit.Nonconstant
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.OffLogLaws
 
 @[expose] public section

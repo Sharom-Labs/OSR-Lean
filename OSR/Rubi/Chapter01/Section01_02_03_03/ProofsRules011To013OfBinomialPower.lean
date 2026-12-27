@@ -7,7 +7,8 @@ import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.TrinomialToolkit
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter01.Section01_02_03_03.Lemmas.RealIntegerLiterals
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.TrinomialSupport
 import OSR.Toolkit.WeakerConditions

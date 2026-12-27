@@ -6,10 +6,12 @@ public import OSR.Toolkit.LinearCombination
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.RealCounterexample
+import OSR.SymbolicDerivative.ComplexInverseFunctions
 import OSR.Toolkit.Algebraic
-import OSR.Toolkit.General
+import OSR.Toolkit.ChainRuleSubstitution
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.SqrtRatio
+import OSR.Toolkit.SummandsAndFactors
 
 @[expose] public section
 noncomputable section

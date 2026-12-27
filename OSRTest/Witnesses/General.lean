@@ -11,6 +11,7 @@ public import OSR.Rubi.Chapter07.Section07_03_07.ProofsRule022PowerOfArccothOfQu
 public import OSR.Rubi.Chapter07.Section07_03_07.ProofsRules018To020WithPowersOfArccothOrArctanhOfQuotientOfXBySqrtQuadraticBinomial
 public import OSR.Toolkit.LogarithmProducts
 public import OSR.Toolkit.MiscellaneousHyperbolic
+public import OSR.Toolkit.QuadraticBinomialRuleCopies
 public import OSRTest.Witnesses.Applies
 import OSR.Rubi.Chapter01.Section01_01_02_03.ProofsRules007To013OfTwoQuadraticBinomialPowers
 import OSR.Toolkit.IntegerLiterals

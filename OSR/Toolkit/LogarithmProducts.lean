@@ -1,11 +1,10 @@
 module
 
-public import OSR.Toolkit.RubiProvenance
 public import OSR.Toolkit.Logarithmic
 public import OSR.Toolkit.Statements
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Tactic.TypeStar
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerPowers
 
 @[expose] public section

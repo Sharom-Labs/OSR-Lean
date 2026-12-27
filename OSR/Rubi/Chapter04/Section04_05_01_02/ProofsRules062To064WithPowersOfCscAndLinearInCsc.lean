@@ -4,7 +4,7 @@ public import OSR.Rubi.Chapter04.Section04_05_01_02.StatedRules051To066WithPower
 public import OSR.Toolkit.MonomialPower
 import OSR.IntegrationFindings
 import OSR.Toolkit.FactorReduction
-import OSR.Toolkit.General
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.TrigReduction
 import OSR.Toolkit.Trigonometric
 import OSR.Toolkit.WeakerConditions

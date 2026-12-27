@@ -4,9 +4,9 @@ public import OSR.Rubi.Chapter01.Section01_03_02.StatedRules001To015
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 import Mathlib.Topology.Algebra.Polynomial
 import OSR.FractionalPower.WithExt
-import OSR.Toolkit.HalfAngles
 import OSR.Toolkit.LinearCombinationPolynomials
 import OSR.Toolkit.ReciprocalQuartic
+import OSR.Toolkit.VariableExcludedPoints
 
 @[expose] public section
 noncomputable section

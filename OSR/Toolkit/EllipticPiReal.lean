@@ -3,7 +3,7 @@ module
 public import OSR.Heads.EllipticPi
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import OSR.Toolkit.EllipticReal
-import OSR.Toolkit.General
+import OSR.Toolkit.HyperbolicDerivatives
 
 @[expose] public section
 

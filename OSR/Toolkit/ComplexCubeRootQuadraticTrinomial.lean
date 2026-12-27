@@ -1,11 +1,12 @@
 module
 
 public import OSR.Toolkit.BranchCuts
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import OSR.Toolkit.BranchCutListedExpressions
 import OSR.Toolkit.BranchCutLogarithm
 import OSR.Toolkit.ComplexCubeRootQuotient
 import OSR.Toolkit.ExcludedPoints
-import OSR.Toolkit.General
+import OSR.Toolkit.LogarithmCutValues
 
 /-!
 # The antiderivative of `1/((d + e x) (a + b x + c x²)^(1/3))` over ℂ

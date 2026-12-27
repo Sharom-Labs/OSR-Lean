@@ -5,7 +5,7 @@ public import OSR.Rubi.Chapter01.Section01_02_01_03Version4_16.StatedVersion4_16
 import OSR.FractionalPower.QuadraticToolkit
 import OSR.IntegrationFindings
 import OSR.Toolkit.LinearCombination
-import OSR.Toolkit.TrinomialProducts
+import OSR.Toolkit.QuadraticPowers
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

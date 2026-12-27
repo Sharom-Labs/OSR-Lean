@@ -6,12 +6,12 @@ public import OSR.Toolkit.PowerOfPower
 import OSR.Toolkit.BranchCutListedExpressions
 import OSR.Toolkit.CarriedIntegrand
 import OSR.Toolkit.EulerShiftCovers
-import OSR.Toolkit.General
 import OSR.Toolkit.InverseTangentSubstitution
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.PositivePointsOfQuotientsAndRoots
 import OSR.Toolkit.PowerVariable
 import OSR.Toolkit.QuotientByRootOverBinomial
+import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.RootQuadraticReadings
 import OSR.Toolkit.RootsOfMonomials
 import OSR.Toolkit.SubstitutionDomain

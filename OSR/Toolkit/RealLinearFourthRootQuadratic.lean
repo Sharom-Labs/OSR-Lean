@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Artanh
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 import OSR.Toolkit.FourthRootQuadratic
-import OSR.Toolkit.General
+import OSR.Toolkit.HyperbolicDerivatives
 import OSR.Toolkit.LinearFourthRootQuadratic
 import OSR.Toolkit.RealCubicBinomialSquareRoot
 

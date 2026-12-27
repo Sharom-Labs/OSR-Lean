@@ -5,7 +5,7 @@ public import OSR.Rubi.Chapter01.Section01_02_02_04.Lemmas.Provenance
 import OSR.Decide
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
-import OSR.Toolkit.TrinomialProducts
+import OSR.Toolkit.TrinomialDerivatives
 
 @[expose] public section
 noncomputable section

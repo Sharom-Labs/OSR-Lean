@@ -9,6 +9,7 @@ public import OSRTest.Witnesses.Applies
 public import OSRTest.Witnesses.SampleValues
 import Mathlib.Tactic.Linter.Style
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.UndefinedResults
 
 @[expose] public section
 noncomputable section

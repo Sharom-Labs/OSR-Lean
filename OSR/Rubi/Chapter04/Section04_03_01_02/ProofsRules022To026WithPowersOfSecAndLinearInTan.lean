@@ -7,9 +7,10 @@ import Mathlib.Tactic.Lemma
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter04.Section04.Lemmas
 import OSR.Rubi.Chapter04.Section04_03.Lemmas
-import OSR.Toolkit.General
+import OSR.Toolkit.ConstantFactorSubstitution
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.Tangent
 import OSR.Toolkit.WeakerConditions
 

@@ -1,15 +1,18 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_01_02_03.StatedRules002To056
-public import OSR.Toolkit.BinomialProducts
 public import OSR.Toolkit.LinearCombinationNear
+public import OSR.Toolkit.QuadraticBinomialRuleCopies
 import Aesop.Frontend.Tactic
 import Aesop.Main
 import Mathlib.Tactic.Linter.Style
 import OSR.Rubi.Chapter01.Section01_01_02.Lemmas
 import OSR.Toolkit.Algebraic
+import OSR.Toolkit.BinomialConditions
+import OSR.Toolkit.BinomialPowerRecurrences
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.QuadraticBinomialReductionCopies
 
 @[expose] public section
 noncomputable section

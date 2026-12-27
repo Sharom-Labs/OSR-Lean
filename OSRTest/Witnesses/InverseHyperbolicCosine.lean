@@ -6,6 +6,7 @@ public import OSR.Rubi.Chapter07.Section07_02_04.ProofsRules045To055OfXPowerAndP
 public import OSR.Rubi.Chapter07.Section07_02_06.ProofsRules001To018BySubstitution
 public import OSR.Toolkit.InverseHyperbolicSamples
 public import OSR.Toolkit.RuleApplicability
+public import OSR.Toolkit.SampleValues
 public import OSRTest.Witnesses.SampleValues
 import OSR.Rubi.Chapter07.Section07_02_04.RuleLemmas
 import OSR.Toolkit.IntegerLiterals

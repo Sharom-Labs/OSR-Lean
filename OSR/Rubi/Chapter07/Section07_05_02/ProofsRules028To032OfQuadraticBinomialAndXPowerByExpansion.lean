@@ -2,8 +2,9 @@ module
 
 public import OSR.Rubi.Chapter07.Section07_05_02.StatedRules001To032
 import OSR.FractionalPower.Toolkit
-import OSR.Toolkit.General
 import OSR.Toolkit.InverseHyperbolic
+import OSR.Toolkit.MonomialDerivatives
+import OSR.Toolkit.RealPowerValues
 
 @[expose] public section
 noncomputable section

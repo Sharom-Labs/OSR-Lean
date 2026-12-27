@@ -4,7 +4,8 @@ public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules121To161WithLogarith
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.RealLaws
+import OSR.SymbolicDerivative.TwoIntegrals
 
 @[expose] public section
 noncomputable section

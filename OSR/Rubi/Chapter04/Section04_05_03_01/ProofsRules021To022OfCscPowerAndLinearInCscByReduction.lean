@@ -6,7 +6,9 @@ import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter04.Section04_05_03_01.StatedRules001To019WithPowersOfCsc
 import OSR.Rubi.Chapter04.Section04_05_03_01.StatedRules034To046WithPowersOfLinearInCsc
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
+import OSR.Toolkit.IntegerPowerSteps
 import OSR.Toolkit.Secant
 import OSR.Toolkit.Syntax
 import OSR.Toolkit.Trigonometric

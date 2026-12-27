@@ -16,6 +16,8 @@ public import OSR.Toolkit.MiscellaneousHyperbolic
 public import OSRTest.Witnesses.Applies
 import Mathlib.Tactic.Linter.Style
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerPowerSteps
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.Syntax
 
 @[expose] public section

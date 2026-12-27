@@ -9,15 +9,16 @@ import Mathlib.Tactic.NormNum.RealSqrt
 import OSR.FractionalPower.QuadraticToolkit
 import OSR.FractionalPower.RealCounterexample
 import OSR.IntegrationFindings
+import OSR.Toolkit.ConstantFactorSubstitution
 import OSR.Toolkit.FactorSlope
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.QuadraticRadicands
 import OSR.Toolkit.RootQuotient
 import OSR.Toolkit.ScaledRootRatio
 import OSR.Toolkit.SquareRootRatio
 import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.TrigonometricValues
-import OSR.Toolkit.TrinomialProducts
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

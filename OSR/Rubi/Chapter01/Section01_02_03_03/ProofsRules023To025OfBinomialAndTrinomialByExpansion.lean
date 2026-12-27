@@ -4,8 +4,9 @@ public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules022To038WithPower
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.RealCounterexample
-import OSR.Toolkit.General
 import OSR.Toolkit.LinearCombinationRoots
+import OSR.Toolkit.RealPowerValues
+import OSR.Toolkit.SampleValues
 
 @[expose] public section
 noncomputable section

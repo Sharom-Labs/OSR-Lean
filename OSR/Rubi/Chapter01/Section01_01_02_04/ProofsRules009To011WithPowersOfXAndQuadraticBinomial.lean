@@ -1,10 +1,12 @@
 module
 
+public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter01.Section01_01_02_04.StatedRules001To065
-public import OSR.Toolkit.BinomialProducts
+public import OSR.Toolkit.BinomialConditions
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.Algebraic
-import OSR.Toolkit.General
+import OSR.Toolkit.BinomialPowerRecurrences
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

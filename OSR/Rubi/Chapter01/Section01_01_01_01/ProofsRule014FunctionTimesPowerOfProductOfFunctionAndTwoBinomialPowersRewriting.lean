@@ -1,10 +1,11 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_01_01_01.StatedRules002To037AndVersion4_16Rules001To005
-public import OSR.Toolkit.BinomialProducts
-public import OSR.Toolkit.General
+public import OSR.Toolkit.RealLinePowerLaws
+public import OSR.Toolkit.WeightedRecurrence
 import OSR.Rubi.Chapter01.Section01_01_01_01.Lemmas.PowerLaws
 import OSR.Toolkit.Algebraic
+import OSR.Toolkit.ProportionalFactors
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

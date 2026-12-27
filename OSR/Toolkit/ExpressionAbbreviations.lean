@@ -1,7 +1,7 @@
 module
 
-public import OSR.Rule
-public import Mathlib.Data.Real.Basic
+public import Mathlib.Basic.Real.Basic
+public import OSR.Core.Rule
 
 @[expose] public section
 noncomputable section

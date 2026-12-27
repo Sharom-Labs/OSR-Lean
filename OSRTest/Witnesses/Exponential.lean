@@ -1,6 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter02.Section02_03.ProofsRules051To077
+public import OSR.Rubi.Chapter02.Section02_03.StatedVersion4_16Rules001To061WithExp
 public import OSRTest.Witnesses.Applies
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Tactic.Linter.Style

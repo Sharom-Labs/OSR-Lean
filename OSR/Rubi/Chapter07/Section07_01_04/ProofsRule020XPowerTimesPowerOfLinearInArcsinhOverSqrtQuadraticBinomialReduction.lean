@@ -6,9 +6,10 @@ public import OSR.Rubi.Chapter07.Section07_01_04.StatedRules001To030
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.Toolkit.IntegerPowerSteps
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.InverseHyperbolicSine
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.RealDerivatives
 import OSR.Toolkit.WeakerConditions
 

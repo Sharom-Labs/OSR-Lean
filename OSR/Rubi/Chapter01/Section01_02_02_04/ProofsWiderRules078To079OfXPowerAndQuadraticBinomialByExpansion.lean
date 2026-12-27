@@ -1,8 +1,8 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedRules073To084OfXPowerTimesQuarticPowerOverQuadraticBinomial
-import OSR.Toolkit.General
 import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

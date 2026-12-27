@@ -9,7 +9,7 @@ import OSR.Toolkit.BranchCutResult
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.ConstantFactor
 import OSR.Toolkit.FactorReduction
-import OSR.Toolkit.General
+import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.RealRootSigns
 
 @[expose] public section

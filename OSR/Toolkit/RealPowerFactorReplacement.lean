@@ -2,7 +2,7 @@ module
 
 public import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.AbsoluteFactors
-import OSR.Toolkit.General
+import OSR.Toolkit.RealPowerValues
 
 /-! # Replace a real power by a positive factor on its source domain. -/
 

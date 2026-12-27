@@ -1,7 +1,8 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
-import OSR.SymDeriv
+import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import OSR.SymbolicDerivative.ComplexInverseFunctions
 
 @[expose] public section
 

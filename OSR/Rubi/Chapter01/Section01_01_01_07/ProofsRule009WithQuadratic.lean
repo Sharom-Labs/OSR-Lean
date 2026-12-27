@@ -5,8 +5,11 @@ public import OSR.Rubi.Chapter01.Section01_01_01_07.StatedRules001To014AndVersio
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.SymbolicDerivative.OneIntegral
+import OSR.SymbolicDerivative.RealLaws
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.SlitPlaneFromDefined
 import OSR.Toolkit.TrinomialSupport
 import OSR.Toolkit.WeakerConditions
 

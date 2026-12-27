@@ -9,10 +9,13 @@ import OSR.FractionalPower.Functions
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter05.Section05_01_04.Lemmas
 import OSR.Rubi.Chapter05.Section05_01_04.Lemmas.IntegerExponents
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.OneIntegral
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerPowerSteps
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.InverseTrigonometric
+import OSR.Toolkit.NonzeroLinears
+import OSR.Toolkit.SummandsAndFactors
 
 @[expose] public section
 noncomputable section

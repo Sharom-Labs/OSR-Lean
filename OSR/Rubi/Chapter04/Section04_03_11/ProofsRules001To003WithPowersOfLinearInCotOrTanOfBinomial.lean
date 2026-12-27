@@ -4,8 +4,8 @@ public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter04.Section04_03_11.StatedRules001To024
 public import OSR.Rubi.Chapter04.Section04_05_11.StatedRules001To018
 import Mathlib.Data.String.Basic
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerValues
 import OSR.Toolkit.Tangent
 import OSR.Toolkit.Trigonometric
 

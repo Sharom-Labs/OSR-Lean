@@ -5,8 +5,9 @@ public import OSR.FractionalPower.InverseFunctions
 public import OSR.Rubi.Chapter05.Section05_01_04.StatedRules001To023WithPowersOfLinearInArccosOrArcsin
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 import OSR.Rubi.Chapter05.Section05_01.Lemmas
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.NonzeroLinears
+import OSR.Toolkit.RootsOfQuadratics
 
 @[expose] public section
 noncomputable section

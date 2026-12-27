@@ -3,7 +3,7 @@ module
 public import OSR.FractionalPower.Semantics
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
-import OSR.Toolkit.General
+import OSR.Toolkit.HyperbolicDerivatives
 
 @[expose] public section
 noncomputable section

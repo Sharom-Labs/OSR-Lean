@@ -2,9 +2,10 @@ module
 
 public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter04.Section04_05_04_01.StatedRules001To027
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.MonomialDerivatives
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.Secant
 import OSR.Toolkit.Trigonometric
 import OSR.Toolkit.WeakerConditions

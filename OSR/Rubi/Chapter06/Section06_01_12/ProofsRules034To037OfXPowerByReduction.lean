@@ -5,7 +5,7 @@ public import OSR.Rubi.Chapter06.Section06_01_12.StatedRules001To074
 public import OSR.Toolkit.HyperbolicSine
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
-import OSR.Toolkit.General
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.WeakerConditions
 

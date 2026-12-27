@@ -1,7 +1,7 @@
 module
 
-public import OSR.Toolkit.General
-import OSR.Toolkit.RubiProvenance
+public import OSR.Toolkit.WeightedRecurrence
+import OSR.SymbolicDerivative.IntervalBounds
 
 @[expose] public section
 noncomputable section

@@ -7,7 +7,7 @@ import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
 import OSR.Toolkit.AffineSubstitution
-import OSR.Toolkit.General
+import OSR.Toolkit.LinearSubstitution
 import OSR.Toolkit.SubstitutionRule
 import OSR.Toolkit.WeakerConditions
 

@@ -11,7 +11,6 @@ import OSR.Toolkit.ComplexCubicBinomialSquareRoot
 import OSR.Toolkit.ComplexSquareRoots
 import OSR.Toolkit.CubeRootCubic
 import OSR.Toolkit.CubeRootQuotient
-import OSR.Toolkit.HalfAngles
 import OSR.Toolkit.LinearCombinationRoots
 import OSR.Toolkit.LogAbs
 import OSR.Toolkit.RealPowers
@@ -19,6 +18,7 @@ import OSR.Toolkit.RealRootSigns
 import OSR.Toolkit.RootQuadraticReadings
 import OSR.Toolkit.SqrtRatio
 import OSR.Toolkit.SubstitutionDomain
+import OSR.Toolkit.ThreeHalves
 
 @[expose] public section
 noncomputable section

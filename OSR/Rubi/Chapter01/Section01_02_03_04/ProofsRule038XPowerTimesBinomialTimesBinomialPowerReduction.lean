@@ -6,7 +6,7 @@ public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules027To038OfXPowerT
 import OSR.Decide
 import OSR.Toolkit.IntegerLiterals -- shake: keep (Lean needs it here; no declaration says why)
 import OSR.Toolkit.IntegerPowers
-import OSR.Toolkit.TrinomialProducts
+import OSR.Toolkit.TrinomialDerivatives
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

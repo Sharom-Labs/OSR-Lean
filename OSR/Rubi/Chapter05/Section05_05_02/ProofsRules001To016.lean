@@ -7,9 +7,9 @@ import Mathlib.Data.String.Basic
 import OSR.FractionalPower.RealCounterexample
 import OSR.Rubi.Chapter05.Section05_05.Lemmas
 import OSR.Toolkit.AffineSubstitution
-import OSR.Toolkit.General
 import OSR.Toolkit.InverseTrigonometric
 import OSR.Toolkit.LiteralSubstitution
+import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.ReductionScale
 import OSR.Toolkit.SubstitutionRule
 

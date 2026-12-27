@@ -6,9 +6,12 @@ import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter06.Section06_07_06.Lemmas.DerivativeValues
+import OSR.SymbolicDerivative.OneIntegral
 import OSR.Toolkit.Hyperbolic
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.MiscellaneousHyperbolic
+import OSR.Toolkit.PolynomialDerivatives
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.Syntax
 import OSR.Toolkit.WeakerConditions
 

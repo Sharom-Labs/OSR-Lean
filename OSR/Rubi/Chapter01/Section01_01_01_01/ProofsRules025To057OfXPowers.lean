@@ -1,7 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_01_01_01.StatedRules002To037AndVersion4_16Rules001To005
-public import OSR.Toolkit.BinomialProducts
+public import OSR.Toolkit.RealLinePowerLaws
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
 import OSR.Rubi.Chapter01.Section01.Lemmas

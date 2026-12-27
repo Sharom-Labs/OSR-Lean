@@ -7,8 +7,9 @@ import Mathlib.Data.String.Basic
 import OSR.Rubi.Chapter04.Section04.Lemmas
 import OSR.Rubi.Chapter04.Section04_01_02.Lemmas
 import OSR.Toolkit.ConstantAngle
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.SummandsAndFactors
+import OSR.Toolkit.TwoIntegralExpansion
 
 @[expose] public section
 noncomputable section

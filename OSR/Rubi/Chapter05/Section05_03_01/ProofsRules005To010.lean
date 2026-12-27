@@ -4,6 +4,7 @@ public import OSR.FractionalPower.Toolkit
 public import OSR.Rubi.Chapter05.Section05_03_01.StatedRules001To010
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
+import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.InverseTangent
 import OSR.Toolkit.WeakerConditions

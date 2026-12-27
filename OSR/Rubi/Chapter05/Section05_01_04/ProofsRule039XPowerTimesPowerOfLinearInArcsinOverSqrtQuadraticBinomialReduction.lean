@@ -6,11 +6,13 @@ public import OSR.Rubi.Chapter05.Section05_01_04.StatedRules039To060OfXPowerOver
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
 import OSR.Toolkit.ConditionWeakening
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.IntegerPowerSteps
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.InverseSine
 import OSR.Toolkit.InverseTrigonometric
+import OSR.Toolkit.NonzeroLinears
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

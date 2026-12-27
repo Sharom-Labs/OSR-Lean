@@ -5,8 +5,9 @@ public import OSR.Rubi.Chapter04.Section04_07_08.StatedRules001To052
 import Mathlib.Tactic.Linter.Style
 import OSR.Decide
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerPowers
+import OSR.Toolkit.MonomialDerivatives
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.PowerWeight
 
 @[expose] public section

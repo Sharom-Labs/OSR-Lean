@@ -3,17 +3,22 @@ module
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules001To022WithPowersOfLinearAndQuadratic
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules023To040WithPowersOfQuadratic
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedVersion4_16Rules059To083WithPowersOfLinear
-public import OSR.Toolkit.General
+public import OSR.SymbolicDerivative.Laws
 public import OSR.Toolkit.LinearCombinationFunctions
-public import OSR.Toolkit.TrinomialProducts
+public import OSR.Toolkit.QuadraticRuleCopies
+public import OSR.Toolkit.WeightedRecurrence
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.QuadraticToolkit
 import OSR.FractionalPower.RealCounterexample
 import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsVersion4_16Rules057To067OfLinearPower
 import OSR.Rubi.Chapter01.Section01_02_01_02.RuleLemmas
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.SymbolicDerivative.RealLaws
 import OSR.Toolkit.FactorSlope
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.PerfectSquarePower
+import OSR.Toolkit.QuadraticPowers
+import OSR.Toolkit.ReductionRules
 import OSR.Toolkit.RootQuotient
 import OSR.Toolkit.ScaledRootRatio
 import OSR.Toolkit.SquareRootRatio

@@ -6,9 +6,10 @@ import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.WithExt
 import OSR.IntegrationFindings
-import OSR.Toolkit.General
+import OSR.Toolkit.ConstantFactorSubstitution
 import OSR.Toolkit.IsolatedCutPoints
 import OSR.Toolkit.PiecewiseLinearRoots
+import OSR.Toolkit.SummandsAndFactors
 import OSR.Toolkit.TrigReduction
 import OSR.Toolkit.VariesQuadratic
 import OSR.Toolkit.WeakerConditions

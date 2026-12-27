@@ -2,7 +2,8 @@ module
 
 public import OSR.Calculus
 public import OSR.Rubi.Chapter04.Section04_01_06.StatedRules001To059
-import OSR.Toolkit.General
+import OSR.FractionalPower.Semantics
+import OSR.Toolkit.ReductionRules
 import OSR.Toolkit.Sine
 
 @[expose] public section

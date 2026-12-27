@@ -2,7 +2,9 @@ module
 
 public import OSR.Rubi.Chapter07.Section07_01_06.StatedRules005To009
 import OSR.FractionalPower.WithExt
+import OSR.Toolkit.HalfAnglePairExamples
 import OSR.Toolkit.HalfAnglesImaginary
+import OSR.Toolkit.UniqueSquareRoots
 
 @[expose] public section
 noncomputable section

@@ -2,7 +2,7 @@ module
 
 public import OSR.Rubi.Chapter04.Section04_01_00_02.StatedRules001To025
 public import OSR.Toolkit.RealSineTangentFactors
-import OSR.Toolkit.General
+import OSR.Toolkit.RealPowerValues
 
 /-! # Combine the sine and tangent powers on the whole source domain. -/
 

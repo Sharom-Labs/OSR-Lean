@@ -2,15 +2,17 @@ module
 
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedRules025To056WithPowersOfLinear
 public import OSR.Rubi.Chapter01.Section01_01_01_03.StatedVersion4_16Rules022To029OfThreeLinearPowers
-public import OSR.Toolkit.BinomialProducts
 public import OSR.Toolkit.LinearCombination
+public import OSR.Toolkit.LinearPowerRuleCopies
 import Mathlib.Data.String.Basic
 import OSR.Decide
 import OSR.FractionalPower.RealCounterexample
 import OSR.Rubi.Chapter01.Section01_01_01_03.Lemmas
 import OSR.Rubi.Chapter01.Section01_01_01_03.ProofsVersion4_16Rule027OfThreeLinearPowersByReduction
 import OSR.Rubi.Chapter01.Section01_01_01_03.RuleLemmas
-import OSR.Toolkit.General
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.SymbolicDerivative.RealLaws
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.ReductionFormula
 import OSR.Toolkit.WeakerConditions
 

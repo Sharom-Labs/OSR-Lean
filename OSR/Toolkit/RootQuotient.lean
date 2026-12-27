@@ -4,8 +4,8 @@ public import OSR.Toolkit.BranchCuts
 public import OSR.Toolkit.LinearCombinationNear
 import OSR.Toolkit.DerivedSubstitution
 import OSR.Toolkit.EllipticPiFactor
-import OSR.Toolkit.HalfAngles
 import OSR.Toolkit.LocallyConstantRatios
+import OSR.Toolkit.ThreeHalves
 import OSR.Toolkit.VariesQuadratic
 
 @[expose] public section

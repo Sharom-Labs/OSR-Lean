@@ -1,16 +1,13 @@
 module
 
 public import OSR.Core.Calculus
-public import OSR.Toolkit.RubiProvenance
-public import OSR.Interp
 public import OSR.Toolkit.Statements
 import OSR.Core.FractionalEntry
 import OSR.IntegrationFindings
 import OSR.Rubi.Stated.Common
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.IntervalBounds
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.TrigonometricValues
-public import OSR.Toolkit.ExpressionAbbreviations
 
 @[expose] public section
 noncomputable section

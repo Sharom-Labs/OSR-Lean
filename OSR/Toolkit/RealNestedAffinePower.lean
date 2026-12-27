@@ -3,7 +3,7 @@ module
 public import OSR.Toolkit.RealNestedPowerReduction
 public import OSR.Toolkit.RealTrigProductPowers
 import OSR.Toolkit.AbsoluteFactors
-import OSR.Toolkit.General
+import OSR.Toolkit.RealPowerValues
 import OSR.Toolkit.RealRootSigns
 
 /-! # Nested powers of a scaled trigonometric base with an affine weight. -/

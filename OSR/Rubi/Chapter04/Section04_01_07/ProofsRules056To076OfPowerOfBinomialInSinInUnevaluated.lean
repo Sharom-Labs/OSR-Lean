@@ -5,7 +5,7 @@ public import OSR.Toolkit.MonomialPower
 import OSR.Rubi.Chapter04.Section04.Lemmas
 import OSR.Rubi.Chapter04.Section04_01.Lemmas
 import OSR.Toolkit.FactorReduction
-import OSR.Toolkit.General
+import OSR.Toolkit.RealPowerValues
 
 @[expose] public section
 noncomputable section

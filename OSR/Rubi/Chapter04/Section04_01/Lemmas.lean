@@ -1,7 +1,8 @@
 module
 
 public import OSR.Toolkit.Sine
-import OSR.Toolkit.General
+import OSR.Core.FractionalEntry
+import OSR.SymbolicDerivative.IntegralValues
 
 @[expose] public section
 noncomputable section

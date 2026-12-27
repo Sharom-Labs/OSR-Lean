@@ -5,8 +5,8 @@ public import OSR.Rubi.Chapter04.Section04_01_01_01.StatedRules001To036
 public import OSR.Toolkit.MonomialPower
 import OSR.Rubi.Chapter04.Section04.Lemmas
 import OSR.Toolkit.FactorReduction
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.NonzeroLinears
 import OSR.Toolkit.TrigReduction
 import OSR.Toolkit.WeakerConditions
 

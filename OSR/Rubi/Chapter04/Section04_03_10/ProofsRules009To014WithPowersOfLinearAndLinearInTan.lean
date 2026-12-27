@@ -5,8 +5,8 @@ public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.Toolkit.ExponentialForm
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.UndefinedResults
 
 @[expose] public section
 noncomputable section

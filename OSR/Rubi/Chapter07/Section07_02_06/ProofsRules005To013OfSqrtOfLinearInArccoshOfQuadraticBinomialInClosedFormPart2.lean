@@ -5,13 +5,16 @@ public import OSR.Toolkit.SlitCoefficient
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.ExcludedPoints
+import OSR.Toolkit.HalfAngleIntegralFunctions
+import OSR.Toolkit.HalfAnglePairExamples
+import OSR.Toolkit.VariableExcludedPoints
 
 @[expose] public section
 noncomputable section
 
 /-! # Rubi section 7.2.6: powers of `a + b θ` with `Erf` and `Erfi`
 
-`θ` is `arccosh (±1 + d x²)`.  The integrals are those of `OSR.Toolkit.HalfAngles`. -/
+`θ` is `arccosh (±1 + d x²)`.  The integrals are those of `OSR.Toolkit.HalfAngleIntegralFunctions`. -/
 
 namespace OSR.Rubi
 

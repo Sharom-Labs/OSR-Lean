@@ -1,12 +1,13 @@
 module
 
 public import OSR.Rubi.Chapter01.Section01_01_02_05.StatedRules001To040
-public import OSR.Toolkit.BinomialProducts
+public import OSR.Toolkit.BinomialConditions
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import OSR.FractionalPower.RealCounterexample
-import OSR.Toolkit.General
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.RealPowerValues
+import OSR.Toolkit.SampleValues
 import OSR.Toolkit.WeakerConditions
 
 @[expose] public section

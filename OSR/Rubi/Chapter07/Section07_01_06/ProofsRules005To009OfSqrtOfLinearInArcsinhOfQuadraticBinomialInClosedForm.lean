@@ -4,6 +4,7 @@ public import OSR.Rubi.Chapter07.Section07_01_06.StatedRules005To009
 public import OSR.Toolkit.HalfAnglesImaginary
 public import OSR.Toolkit.SlitCoefficient
 import OSR.FractionalPower.WithExt
+import OSR.Toolkit.HalfAnglePairExamples
 
 @[expose] public section
 noncomputable section

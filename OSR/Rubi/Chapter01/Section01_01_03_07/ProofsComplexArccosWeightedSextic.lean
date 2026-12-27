@@ -4,7 +4,7 @@ public import OSR.Rubi.Chapter01.Section01_01_03_07.StatedRules010To053
 public import OSR.Toolkit.EllipticSexticComplex
 public import OSR.Toolkit.RuleApplicability
 import OSR.FractionalPower.WithExt -- shake: keep (power derivative laws)
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.ComplexInverseFunctions
 import OSR.Toolkit.Elliptic
 import OSR.Toolkit.EllipticPiComplex
 

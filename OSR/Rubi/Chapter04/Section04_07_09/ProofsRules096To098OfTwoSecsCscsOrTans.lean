@@ -6,7 +6,8 @@ import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.Semantics
-import OSR.SymDeriv
+import OSR.SymbolicDerivative.ComplexLaws
+import OSR.SymbolicDerivative.Soundness
 import OSR.Toolkit.ComplexSquareRoots
 
 @[expose] public section

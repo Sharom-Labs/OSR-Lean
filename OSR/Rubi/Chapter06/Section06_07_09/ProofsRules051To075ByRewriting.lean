@@ -6,7 +6,9 @@ public import OSR.Toolkit.MiscellaneousHyperbolic
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
+import OSR.Toolkit.ConstantFactorSubstitution
 import OSR.Toolkit.IntegerLiterals
+import OSR.Toolkit.SummandsAndFactors
 
 @[expose] public section
 noncomputable section

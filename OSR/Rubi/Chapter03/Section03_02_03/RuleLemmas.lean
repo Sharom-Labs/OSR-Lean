@@ -1,8 +1,8 @@
 module
 
 public import OSR.Rubi.Chapter03.Section03_02_03.StatedRules001To016
-public import OSR.Toolkit.General
 public import OSR.Toolkit.LogarithmProducts
+public import OSR.Toolkit.WeightedRecurrence
 
 @[expose] public section
 noncomputable section
