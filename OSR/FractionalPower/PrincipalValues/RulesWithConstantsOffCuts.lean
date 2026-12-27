@@ -143,4 +143,25 @@ theorem holdsForAllExponents_of_constants_off_cut {r : CalculusRule} (L : List E
     (fun env => conditions_hold_of_conditionsKeepConstants (E := FieldInterpretation.complex.ext) hoff)
     (fun _ _ _ => hasValueOffCuts_of_definedWithPowers PrincipalValueLaws.complex _) (holdsOffAllCuts_complex_iff.1 h)
 
+/-- **A rule with principal values whose conditions keep the constants of its integrand off their cuts for a reason of its own**, which
+`h` gives. The rule leaves out no cuts and no points, and its conditions have no constant on a cut. -/
+theorem holdsForAllExponentsWithHeads_of_integrand_defined {r : CalculusRule} {hs : List HeadSemantics}
+    (hr : (!decide (r.shape = .limit) && r.conditions.all Condition.hasNoConstantBases && r.offCutComplex.isEmpty && r.excluded.isEmpty) = true)
+    (hF : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs → ∀ env : String → ℂ,
+      (∀ c ∈ r.conditions, ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env c) →
+      ∀ v, HasValueOffCuts (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) .complex r.varyingVariables
+          (Function.update env r.x v) r.body →
+        DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) (Function.update env r.x v) r.body)
+    (h : r.HoldsOffAllCutsWithHeads hs .complex) : r.HoldsForAllExponentsWithHeads hs .complex := by
+  simp only [Bool.and_eq_true, Bool.not_eq_true', decide_eq_false_iff_not, List.isEmpty_iff, List.all_eq_true] at hr
+  obtain ⟨⟨⟨hs, hC⟩, hcut⟩, hex⟩ := hr
+  refine ⟨h.1, fun E hE => ⟨fun hn => absurd hcut hn, fun _ _ _ _ e he => by simp [hex] at he, ?_⟩⟩
+  have L := PrincipalValueLaws.complexWithHeads E
+  have h3 := (holdsOffBranchCutsWithPowers_iff.1 (h.2 E hE)).2.2
+  have hc : ∀ env, (∀ c ∈ r.conditions, ConditionHoldsWithPrincipalValues _ (PowerExtension.complexWithHeads E) .complex env c) →
+      ∀ c ∈ r.conditions, ConditionHoldsWithPowers _ (PowerExtension.complexWithHeads E) env c := fun env hc c hm =>
+    conditionHoldsWithPowers_of_conditionHoldsWithPrincipalValues L (hC c hm) (hc c hm)
+  rw [hcut, hex] at h3 ⊢
+  exact holdsOnDomain_mono_of_conditions hs (fun env h => hF E hE env (hc env h)) hc (fun _ _ _ => hasValueOffCuts_of_definedWithPowers L _) h3
+
 end OSR.FractionalPower
