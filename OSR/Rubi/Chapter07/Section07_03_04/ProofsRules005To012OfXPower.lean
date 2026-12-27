@@ -1,7 +1,7 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
-public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules001To161
+public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules001To012WithPowersOfLinearInArccothOrArctanh
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Tactic.Linter.Style
 import OSR.Toolkit.General

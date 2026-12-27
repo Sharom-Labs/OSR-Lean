@@ -2,7 +2,7 @@ module
 
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.FractionalPower.Toolkit
-public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules001To161
+public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules057To067WithPowersOfLinearInArccothOrArctanh
 import OSR.FractionalPower.Functions
 
 @[expose] public section

@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules001To161
+public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules109To127WithPowersOfQuadraticBinomial
 public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules115To116
 public import OSR.Toolkit.LinearCombination
 

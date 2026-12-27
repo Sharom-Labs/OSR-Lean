@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules001To161
+public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules053To068WithPowersOfXAndQuadraticBinomial
 public import OSR.Toolkit.GeometricDivisionExpressions
 import OSR.Toolkit.ExpandedFactors
 import OSR.Toolkit.IntegerLiterals

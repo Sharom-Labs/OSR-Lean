@@ -2,6 +2,8 @@ module
 
 public import OSR.Rubi.Chapter05.Section05_03_02.ProofsRules005To009WithPowersOfXBySubstitution
 public import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules005To025
+public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules105To120WithPowersOfXAndQuadraticBinomial
+public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules121To161WithLogarithmsAndGeneralForms
 public import OSR.Rubi.Chapter05.Section05_03_06.StatedRules007To078
 public import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules026To050OfLinearPowerByReduction
 public import OSR.Rubi.Chapter05.Section05_03_07.ProofsRules051To052OfLinearPowerByReduction
