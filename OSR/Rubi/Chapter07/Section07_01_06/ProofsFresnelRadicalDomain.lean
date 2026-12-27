@@ -17,7 +17,7 @@ variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation �
   {GS GC : 𝕜 → 𝕜}
 
 /-- The two constant roots are the same principal root up to the positive scale √π. -/
-private theorem fresnelRadical_complex (E : HeadInterpretation ℂ) (z : ℂ) (hz : z ∈ Complex.slitPlane) :
+private theorem fresnel_radical_complex (E : HeadInterpretation ℂ) (z : ℂ) (hz : z ∈ Complex.slitPlane) :
     let I := FieldInterpretation.complex.withHeadInterpretation E
     let P := PowerExtension.complexWithHeads E
     (I.rootDefined z 2 ∧ I.root z 2 ≠ 0) ∧ I.rootDefined (z * I.pi⁻¹) 2 ∧
@@ -121,7 +121,7 @@ theorem rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormWit
   ⟨by simp [AllHeadsHaveMeaning, rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical.heads, rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedForm.heads, Heads.fresnelS, Heads.fresnelC],
     fun E hE => rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (HalfPowerDerivativeLaws.complex E)
       (ImaginaryUnitRootLaws.complex E)
-      (fun z hz hz0 => fresnelRadical_complex E z (hz.2.resolve_right hz0))
+      (fun z hz hz0 => fresnel_radical_complex E z (hz.2.resolve_right hz0))
       (FresnelSHeadHasItsMeaning.complex (by simp [rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical.heads, rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedForm.heads]) hE)
       (FresnelCHeadHasItsMeaning.complex (by simp [rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical.heads, rubi07_01_06Rule005SqrtOfLinearInArcsinhOfQuadraticBinomialClosedForm.heads]) hE)⟩
 
@@ -236,7 +236,7 @@ theorem rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBi
   ⟨by simp [AllHeadsHaveMeaning, rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical.heads, rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedForm.heads, Heads.fresnelS, Heads.fresnelC],
     fun E hE => rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (HalfPowerDerivativeLaws.complex E)
       (ImaginaryUnitRootLaws.complex E)
-      (fun z hz hz0 => fresnelRadical_complex E z (hz.2.resolve_right hz0))
+      (fun z hz hz0 => fresnel_radical_complex E z (hz.2.resolve_right hz0))
       (FresnelSHeadHasItsMeaning.complex (by simp [rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical.heads, rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedForm.heads]) hE)
       (FresnelCHeadHasItsMeaning.complex (by simp [rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedFormWithDefinedFresnelRadical.heads, rubi07_01_06Rule009OneOverThreeHalvesPowerOfLinearInArcsinhOfQuadraticBinomialClosedForm.heads]) hE)⟩
 

@@ -71,7 +71,7 @@ private theorem complex_exp_pow_unrestricted {v : ℂ} (hl : Complex.log (Comple
   rw [Complex.cpow_def_of_ne_zero (Complex.exp_ne_zero _), hl, mul_comm]
 
 /-- Every exponent is allowed on the exponential of a defined inverse hyperbolic sine. -/
-theorem expArcsinhPower_complex (z n : ℂ) (h : FieldInterpretation.complex.fnDefined .arcsinh z) :
+theorem exp_arcsinh_pow_unrestricted_complex (z n : ℂ) (h : FieldInterpretation.complex.fnDefined .arcsinh z) :
     PowerExtension.complex.powDefined (Complex.exp (ComplexFunctions.arcsinh z)) n ∧
       PowerExtension.complex.pow (Complex.exp (ComplexFunctions.arcsinh z)) n =
         Complex.exp (n * ComplexFunctions.arcsinh z) := by
@@ -81,7 +81,7 @@ theorem expArcsinhPower_complex (z n : ℂ) (h : FieldInterpretation.complex.fnD
     (exp_arcsinh_slit h) n
 
 /-- Every exponent is allowed on the exponential of a defined inverse hyperbolic cosine. -/
-theorem expArccoshPower_complex (z n : ℂ) (h : FieldInterpretation.complex.fnDefined .arccosh z) :
+theorem exp_arccosh_pow_unrestricted_complex (z n : ℂ) (h : FieldInterpretation.complex.fnDefined .arccosh z) :
     PowerExtension.complex.powDefined (Complex.exp (ComplexFunctions.arccosh z)) n ∧
       PowerExtension.complex.pow (Complex.exp (ComplexFunctions.arccosh z)) n =
         Complex.exp (n * ComplexFunctions.arccosh z) :=

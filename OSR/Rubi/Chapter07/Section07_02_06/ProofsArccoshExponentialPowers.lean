@@ -46,7 +46,7 @@ theorem rubi07_02_06Rule025ExpOfArccoshOfPolynomialRewritingForEveryExponent_hol
 
 theorem rubi07_02_06Rule025ExpOfArccoshOfPolynomialRewritingForEveryExponent_holds_complex : rubi07_02_06Rule025ExpOfArccoshOfPolynomialRewritingForEveryExponent.HoldsForAllExponents .complex :=
   rubi07_02_06Rule025ExpOfArccoshOfPolynomialRewritingForEveryExponent_holds_of_laws InverseFunctionLawsNearPoint.complex (ExponentialOfInverseHyperbolicLaws.complexWithHeads _)
-    expArccoshPower_complex
+    exp_arccosh_pow_unrestricted_complex
 
 /-- Use the principal radical base for arbitrary exponents and arguments. -/
 def rubi07_02_06Rule026XPowerTimesExpOfArccoshOfPolynomialRewritingForEveryExponent : CalculusRule :=
@@ -79,6 +79,6 @@ theorem rubi07_02_06Rule026XPowerTimesExpOfArccoshOfPolynomialRewritingForEveryE
 
 theorem rubi07_02_06Rule026XPowerTimesExpOfArccoshOfPolynomialRewritingForEveryExponent_holds_complex : rubi07_02_06Rule026XPowerTimesExpOfArccoshOfPolynomialRewritingForEveryExponent.HoldsForAllExponents .complex :=
   rubi07_02_06Rule026XPowerTimesExpOfArccoshOfPolynomialRewritingForEveryExponent_holds_of_laws InverseFunctionLawsNearPoint.complex (ExponentialOfInverseHyperbolicLaws.complexWithHeads _)
-    expArccoshPower_complex
+    exp_arccosh_pow_unrestricted_complex
 
 end OSR.Rubi

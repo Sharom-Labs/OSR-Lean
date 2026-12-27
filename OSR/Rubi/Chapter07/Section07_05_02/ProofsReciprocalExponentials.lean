@@ -46,7 +46,7 @@ theorem rubi07_05_02Rule022ExpOfArcsechOfFunctionRewritingForEveryExponent_holds
 
 theorem rubi07_05_02Rule022ExpOfArcsechOfFunctionRewritingForEveryExponent_holds_complex : rubi07_05_02Rule022ExpOfArcsechOfFunctionRewritingForEveryExponent.HoldsForAllExponents .complex :=
   rubi07_05_02Rule022ExpOfArcsechOfFunctionRewritingForEveryExponent_holds_of_laws PowerDerivativeLaws.complex ArccoshDerivativeLaws.complex
-    (ExponentialOfInverseHyperbolicLaws.complexWithHeads _) expArccoshPower_complex
+    (ExponentialOfInverseHyperbolicLaws.complexWithHeads _) exp_arccosh_pow_unrestricted_complex
 
 /-- Rewrite the exponential as a radical power without testing the exponent for integrality. -/
 def rubi07_05_02Rule023ExpOfArccschOfFunctionRewritingForEveryExponent : CalculusRule :=
@@ -81,7 +81,7 @@ theorem rubi07_05_02Rule023ExpOfArccschOfFunctionRewritingForEveryExponent_holds
 
 theorem rubi07_05_02Rule023ExpOfArccschOfFunctionRewritingForEveryExponent_holds_complex : rubi07_05_02Rule023ExpOfArccschOfFunctionRewritingForEveryExponent.HoldsForAllExponents .complex :=
   rubi07_05_02Rule023ExpOfArccschOfFunctionRewritingForEveryExponent_holds_of_laws PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex
-    (ExponentialOfInverseHyperbolicLaws.complexWithHeads _) expArcsinhPower_complex
+    (ExponentialOfInverseHyperbolicLaws.complexWithHeads _) exp_arcsinh_pow_unrestricted_complex
 
 /-- Rewrite the exponential as a radical power without testing the exponent for integrality. -/
 def rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewritingForEveryExponent : CalculusRule :=
@@ -116,7 +116,7 @@ theorem rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewritingForEveryExp
 
 theorem rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewritingForEveryExponent_holds_complex : rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewritingForEveryExponent.HoldsForAllExponents .complex :=
   rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewritingForEveryExponent_holds_of_laws PowerDerivativeLaws.complex ArccoshDerivativeLaws.complex
-    (ExponentialOfInverseHyperbolicLaws.complexWithHeads _) expArccoshPower_complex
+    (ExponentialOfInverseHyperbolicLaws.complexWithHeads _) exp_arccosh_pow_unrestricted_complex
 
 /-- Rewrite the exponential as a radical power without testing the exponent for integrality. -/
 def rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewritingForEveryExponent : CalculusRule :=
@@ -151,6 +151,6 @@ theorem rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewritingForEveryExp
 
 theorem rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewritingForEveryExponent_holds_complex : rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewritingForEveryExponent.HoldsForAllExponents .complex :=
   rubi07_05_02Rule028XPowerTimesExpOfArccschOfFunctionRewritingForEveryExponent_holds_of_laws PowerDerivativeLaws.complex InverseFunctionDerivativeLaws.complex
-    (ExponentialOfInverseHyperbolicLaws.complexWithHeads _) expArcsinhPower_complex
+    (ExponentialOfInverseHyperbolicLaws.complexWithHeads _) exp_arcsinh_pow_unrestricted_complex
 
 end OSR.Rubi
