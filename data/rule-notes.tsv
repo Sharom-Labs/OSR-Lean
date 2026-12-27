@@ -22354,3 +22354,4 @@ integration.rubi04_05_04_02Rule045FactorScaleMagnitude	=6573	=6574
 integration.rubi04_05_04_02Rule046FactorScaleMagnitude	=6573	=6575
 integration.rubi04_05_04_02Rule047FactorScaleMagnitude	=6573	=6574
 integration.rubi04_05_04_02Rule048FactorScaleMagnitude	=6573	=6575
+integration.rubi04_01_00_01Rule030CombineReciprocalMagnitudes	Combine the reciprocal trigonometric magnitudes, keeping both original phases.	range: the statement has no condition in place of RUBI's tests (Not[IntegerQ[m]]; Not[IntegerQ[n]]) and of the nonzero parameters of its pattern. At e=π/2, f=1, x=0, a=−1, b=1, m=1 and n=1/2 the source is real and defined, but the printed residual takes the square root of −1. Combining the positive magnitudes uses |a sin θ| |b csc θ| = |ab| while retaining both original phases, and needs neither the integer-part parameter nor a branch cut.
