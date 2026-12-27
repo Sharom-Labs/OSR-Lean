@@ -1,12 +1,10 @@
 module
 
 public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules001To161
-import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.Nonconstant
-import OSR.Toolkit.OffLogLaws
 
 @[expose] public section
 noncomputable section

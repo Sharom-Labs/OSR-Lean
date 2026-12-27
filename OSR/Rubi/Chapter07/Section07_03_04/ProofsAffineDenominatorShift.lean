@@ -1,7 +1,7 @@
 module
 
 public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules001To161
-import OSR.FractionalPower.Functions
+import OSR.FractionalPower.Toolkit
 
 /-! # Algebraic monomial shifts before integration -/
 

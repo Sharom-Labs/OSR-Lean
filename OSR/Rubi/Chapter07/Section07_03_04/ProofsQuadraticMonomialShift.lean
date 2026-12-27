@@ -2,7 +2,6 @@ module
 
 public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules001To161
 import OSR.Toolkit.LinearCombination
-import OSR.FractionalPower.Toolkit
 
 /-! # Quadratic denominator shift with an unchanged inverse-angle weight -/
 
