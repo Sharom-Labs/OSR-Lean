@@ -23,6 +23,7 @@ def rubi01_01_02_08Rule067XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduc
       (.app2 .mul (.var "a") (.pow (.var "d") (.int 2)))) (.int 0),
       .eq (.app2 .add (.var "n") (.var "p")) (.int 1),
       .ne (.var "b") (.int 0), .ne (.app2 .add (.var "m") (.int 1)) (.int 0)] }
+
 theorem rubi01_01_02_08Rule067XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithBalanceConditions_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
     ReductionHoldsForAllExponents I P "x" rubi01_01_02_08Rule067XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithBalanceConditions.conditions rubi01_01_02_08Rule067XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithBalanceConditions.body rubi01_01_02_08Rule067XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithBalanceConditions.result rubi01_01_02_08Rule067XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithBalanceConditions.integrals := by
   refine L.reduction_holds (derivative% rubi01_01_02_08Rule067XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithBalanceConditions) rfl (by decide) fun env hc x hF => ?_

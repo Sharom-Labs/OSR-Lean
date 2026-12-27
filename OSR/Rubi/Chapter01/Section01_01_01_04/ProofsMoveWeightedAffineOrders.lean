@@ -29,20 +29,20 @@ def rubi01_01_01_04Version4_16Rule008ThreeLinearPowersTimesLinearReductionWithDe
   { rubi01_01_01_04Version4_16Rule008ThreeLinearPowersTimesLinearReduction with
     id := "integration.rubi01_01_01_04Version4_16Rule008ThreeLinearPowersTimesLinearReductionWithDenominatorConditions"
     legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.4 (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q:8"
+    result := rubi01_01_01_04Rule008ThreeLinearPowersTimesLinearReduction.result
     conditions := [.ne (.var "b") (.int 0), .ne (.app2 .add (.var "m") (.int 1)) (.int 0),
       .ne (.app2 .add (.app2 .mul (.var "b") (.var "e"))
-        (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "f"))) (.int 0)]
-    result := rubi01_01_01_04Rule008ThreeLinearPowersTimesLinearReduction.result }
+        (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "f"))) (.int 0)] }
 
 /-- Keep only the nonzero factors of the denominator. -/
 def rubi01_01_01_04Version4_16Rule009ThreeLinearPowersTimesLinearReductionWithDenominatorConditions : CalculusRule :=
   { rubi01_01_01_04Version4_16Rule009ThreeLinearPowersTimesLinearReduction with
     id := "integration.rubi01_01_01_04Version4_16Rule009ThreeLinearPowersTimesLinearReductionWithDenominatorConditions"
     legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.4 (a+b x)^m (c+d x)^n (e+f x)^p (g+h x)^q:9"
+    result := rubi01_01_01_04Rule008ThreeLinearPowersTimesLinearReduction.result
     conditions := [.ne (.var "b") (.int 0), .ne (.app2 .add (.var "m") (.int 1)) (.int 0),
       .ne (.app2 .add (.app2 .mul (.var "b") (.var "e"))
-        (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "f"))) (.int 0)]
-    result := rubi01_01_01_04Rule008ThreeLinearPowersTimesLinearReduction.result }
+        (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "f"))) (.int 0)] }
 
 theorem rubi01_01_01_04Rule008ThreeLinearPowersTimesLinearReductionWithDenominatorConditions_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
     ReductionHoldsForAllExponents I P "x" rubi01_01_01_04Rule008ThreeLinearPowersTimesLinearReductionWithDenominatorConditions.conditions rubi01_01_01_04Rule008ThreeLinearPowersTimesLinearReductionWithDenominatorConditions.body

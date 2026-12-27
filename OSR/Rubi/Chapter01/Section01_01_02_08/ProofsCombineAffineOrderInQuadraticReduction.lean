@@ -40,6 +40,7 @@ def rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduc
       .ne (.app2 .add (.app2 .add (.app2 .add (.var "m") (.var "n"))
         (.app2 .mul (.int 2) (.var "p"))) (.int 1)) (.int 0),
       .defined (.pow (.var "d") (.var "m")), .or (.int (.var "m")) (.nint (.var "n"))] }
+
 /-- No additional heads are used. -/
 def rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.heads : List HeadSemantics := []
 
@@ -139,6 +140,7 @@ def rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduc
       .ne (.app2 .add (.app2 .add (.app2 .add (.var "m") (.var "n"))
         (.app2 .mul (.int 2) (.var "p"))) (.int 1)) (.int 0),
       .defined (.pow (.var "d") (.var "m")), .or (.int (.var "m")) (.nint (.var "n"))] }
+
 /-- No additional heads are used. -/
 def rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.heads : List HeadSemantics := []
 

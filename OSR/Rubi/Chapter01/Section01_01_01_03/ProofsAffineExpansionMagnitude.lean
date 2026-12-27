@@ -129,10 +129,11 @@ def rubi01_01_01_03Rule062ThreeLinearPowersExpansionWithMagnitudeCoefficients : 
   { rubi01_01_01_03Rule062ThreeLinearPowersExpansion with
     id := "integration.rubi01_01_01_03Rule062ThreeLinearPowersExpansionWithMagnitudeCoefficients"
     legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p.m:62"
-    conditions := guards
     body := tripleProduct
     result := firstRhs
-    integrals := firstIntegrals }
+    integrals := firstIntegrals
+    conditions := [.ne (.var "d") (.int 0),
+    .ne (.var "f") (.int 0)] }
 
 theorem rubi01_01_01_03Rule062ThreeLinearPowersExpansionWithMagnitudeCoefficients_holds_real :
     rubi01_01_01_03Rule062ThreeLinearPowersExpansionWithMagnitudeCoefficients.HoldsForAllExponents .real :=
@@ -163,10 +164,11 @@ def rubi01_01_01_03Version4_16Rule054ThreeLinearPowersExpansionWithMagnitudeCoef
   { rubi01_01_01_03Version4_16Rule054ThreeLinearPowersExpansion with
     id := "integration.rubi01_01_01_03Version4_16Rule054ThreeLinearPowersExpansionWithMagnitudeCoefficients"
     legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p:54"
-    conditions := guards
     body := tripleProduct
     result := firstRhs
-    integrals := firstIntegrals }
+    integrals := firstIntegrals
+    conditions := [.ne (.var "d") (.int 0),
+    .ne (.var "f") (.int 0)] }
 
 theorem rubi01_01_01_03Version4_16Rule054ThreeLinearPowersExpansionWithMagnitudeCoefficients_holds_real :
     rubi01_01_01_03Version4_16Rule054ThreeLinearPowersExpansionWithMagnitudeCoefficients.HoldsForAllExponents .real :=
@@ -197,10 +199,11 @@ def rubi01_01_01_03Rule063ThreeLinearPowersExpansionWithMagnitudeCoefficients : 
   { rubi01_01_01_03Rule063ThreeLinearPowersExpansion with
     id := "integration.rubi01_01_01_03Rule063ThreeLinearPowersExpansionWithMagnitudeCoefficients"
     legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p.m:63"
-    conditions := guards
     body := tripleProduct
     result := secondRhs
-    integrals := secondIntegrals }
+    integrals := secondIntegrals
+    conditions := [.ne (.var "d") (.int 0),
+    .ne (.var "f") (.int 0)] }
 
 theorem rubi01_01_01_03Rule063ThreeLinearPowersExpansionWithMagnitudeCoefficients_holds_real :
     rubi01_01_01_03Rule063ThreeLinearPowersExpansionWithMagnitudeCoefficients.HoldsForAllExponents .real :=
@@ -231,10 +234,11 @@ def rubi01_01_01_03Version4_16Rule055ThreeLinearPowersExpansionWithMagnitudeCoef
   { rubi01_01_01_03Version4_16Rule055ThreeLinearPowersExpansion with
     id := "integration.rubi01_01_01_03Version4_16Rule055ThreeLinearPowersExpansionWithMagnitudeCoefficients"
     legacyId := some "rubi:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.3 (a+b x)^m (c+d x)^n (e+f x)^p:55"
-    conditions := guards
     body := tripleProduct
     result := secondRhs
-    integrals := secondIntegrals }
+    integrals := secondIntegrals
+    conditions := [.ne (.var "d") (.int 0),
+    .ne (.var "f") (.int 0)] }
 
 theorem rubi01_01_01_03Version4_16Rule055ThreeLinearPowersExpansionWithMagnitudeCoefficients_holds_real :
     rubi01_01_01_03Version4_16Rule055ThreeLinearPowersExpansionWithMagnitudeCoefficients.HoldsForAllExponents .real :=

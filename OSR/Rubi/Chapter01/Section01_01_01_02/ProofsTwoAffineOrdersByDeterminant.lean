@@ -36,18 +36,18 @@ def rubi01_01_01_02Rule020TwoLinearPowersReductionWithDenominatorConditions : Ca
   { rubi01_01_01_02Rule020TwoLinearPowersReduction with
     id := "integration.rubi01_01_01_02Rule020TwoLinearPowersReductionWithDenominatorConditions"
     legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n.m:20"
+    result := rubi01_01_01_02Version4_16Rule020TwoLinearPowersReduction.result
     conditions := [.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0),
-      .ne (.app2 .add (.var "m") (.int 1)) (.int 0)]
-    result := rubi01_01_01_02Version4_16Rule020TwoLinearPowersReduction.result }
+      .ne (.app2 .add (.var "m") (.int 1)) (.int 0)] }
 
 /-- Retain only the nonzero factors of the printed denominator. -/
 def rubi01_01_01_02Rule029TwoLinearPowersReductionWithDenominatorConditions : CalculusRule :=
   { rubi01_01_01_02Rule029TwoLinearPowersReduction with
     id := "integration.rubi01_01_01_02Rule029TwoLinearPowersReductionWithDenominatorConditions"
     legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.1 Binomial products/1.1.1 Linear/1.1.1.2 (a+b x)^m (c+d x)^n.m:29"
+    result := rubi01_01_01_02Version4_16Rule020TwoLinearPowersReduction.result
     conditions := [.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0),
-      .ne (.app2 .add (.var "m") (.int 1)) (.int 0)]
-    result := rubi01_01_01_02Version4_16Rule020TwoLinearPowersReduction.result }
+      .ne (.app2 .add (.var "m") (.int 1)) (.int 0)] }
 
 theorem rubi01_01_01_02Version4_16Rule020TwoLinearPowersReductionWithDenominatorConditions_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
     ReductionHoldsForAllExponents I P "x" rubi01_01_01_02Version4_16Rule020TwoLinearPowersReductionWithDenominatorConditions.conditions rubi01_01_01_02Version4_16Rule020TwoLinearPowersReductionWithDenominatorConditions.body rubi01_01_01_02Version4_16Rule020TwoLinearPowersReductionWithDenominatorConditions.result
