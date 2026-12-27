@@ -17,7 +17,6 @@ import OSR.Toolkit.PowerSubstitution
 noncomputable section
 
 /-! # Monomial polylogarithm reductions without order selectors -/
-
 namespace OSR.Rubi
 
 open OSR OSR.Calculus OSR.FractionalPower OSR.Rubi.Stated.Common OSR.Toolkit Filter Topology
@@ -32,12 +31,14 @@ def rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductio
     legacyId := some "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:32"
     offCutComplex := []
     conditions := [.eq (.app2 .mul (.var "d") (.var "e")) (.int 1), .ne (.var "m") (.int 0)] }
+noncomputable def rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutRealOrderSelectors.heads : List HeadSemantics := rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReduction.heads
 
 def rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutOrderSelectors : CalculusRule :=
   { rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReduction with
     id := "integration.rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutOrderSelectors"
     legacyId := some "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:32"
     conditions := [.eq (.app2 .mul (.var "d") (.var "e")) (.int 1), .ne (.var "m") (.int 0), .ne (.var "n") (.int 0)] }
+noncomputable def rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutOrderSelectors.heads : List HeadSemantics := rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReduction.heads
 
 theorem rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutRealOrderSelectors_holds_of_laws [CharZero 𝕜] (K : PowerDerivativeLaws I P) (A : PowerAlgebraLaws I P) (L : LogDerivativeLaws I) (pl :
     PolyLogDerivativeLaws I Lis DLis) (hlD : ∀ z, I.lnDefined z → 1 - z ∈ DLis) :
@@ -111,7 +112,6 @@ theorem rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXRedu
       simp [rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutRealOrderSelectors] at hc
       rcases hc with rfl | rfl <;> exact hcs _ (by simp [rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutOrderSelectors]))
 
-
 /-- Over the reals, only the algebraic requirements remain. -/
 def rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutRealOrderSelectors : CalculusRule :=
   { rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReduction with
@@ -119,12 +119,14 @@ def rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutRe
     legacyId := some "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:36"
     offCutComplex := []
     conditions := [] }
+noncomputable def rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutRealOrderSelectors.heads : List HeadSemantics := rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReduction.heads
 
 def rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutOrderSelectors : CalculusRule :=
   { rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReduction with
     id := "integration.rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutOrderSelectors"
     legacyId := some "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:36"
     conditions := [.ne (.var "n") (.int 0)] }
+noncomputable def rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutOrderSelectors.heads : List HeadSemantics := rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReduction.heads
 
 theorem rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutRealOrderSelectors_holds_of_laws [CharZero 𝕜] (K : PowerDerivativeLaws I P) (A : PowerAlgebraLaws I P) (L : LogDerivativeLaws I) (pl :
     PolyLogDerivativeLaws I Lis DLis) :
@@ -173,7 +175,6 @@ theorem rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWitho
       (PolyLogDerivativeLaws.complex_away_from_log_cut (hE.of_single_head (by simp [rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReduction.heads])))) env (fun c hc => by
       simp [rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutRealOrderSelectors] at hc)
 
-
 /-- Over the reals, only the algebraic requirements remain. -/
 def rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutRealOrderSelectors : CalculusRule :=
   { rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerate with
@@ -181,12 +182,14 @@ def rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReducti
     legacyId := some "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:40"
     offCutComplex := []
     conditions := [.ne (.app2 .add (.var "m") (.int 1)) (.int 0)] }
+noncomputable def rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutRealOrderSelectors.heads : List HeadSemantics := rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerate.heads
 
 def rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutOrderSelectors : CalculusRule :=
   { rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerate with
     id := "integration.rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutOrderSelectors"
     legacyId := some "rubi:3 Logarithms/3.1.5 u (a+b log(c x^n))^p:40"
     conditions := [.ne (.app2 .add (.var "m") (.int 1)) (.int 0), .ne (.var "n") (.int 0)] }
+noncomputable def rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutOrderSelectors.heads : List HeadSemantics := rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerate.heads
 
 theorem rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutRealOrderSelectors_holds_of_laws [CharZero 𝕜] (K : PowerDerivativeLaws I P) (A : PowerAlgebraLaws I P) (L : LogDerivativeLaws
     I) (pl : PolyLogDerivativeLaws I Lis DLis) :
@@ -322,7 +325,6 @@ theorem rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWitho
     have hx0 : 0 < x := hx.1
     have hx2 : x < 2 := hx.2
     have hel : 1/2 * x < (1 : ℝ) := by linarith
-    have hB : 0 < 1 + x := by linarith
     norm_num [rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutRealOrderSelectors, rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReduction, monomialPolylogSample, DefinedWithPowers, DefinedArgumentsWithPowers, evalArgumentsWithPowers, evalWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.real, PowerExtension.realWithHeads,
       Real.rpow_one, hx0, ne_of_gt hx0, L.dom, hel]
     exact (L.dom _ _).2 hel
@@ -368,7 +370,6 @@ theorem rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerRed
     have hx0 : 0 < x := hx.1
     have hx2 : x < 2 := hx.2
     have hel : 1/2 * x < (1 : ℝ) := by linarith
-    have hB : 0 < 1 + x := by linarith
     norm_num [rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutRealOrderSelectors, rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerate, monomialPolylogSample, DefinedWithPowers, DefinedArgumentsWithPowers, evalArgumentsWithPowers, evalWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.real, PowerExtension.realWithHeads,
       Real.rpow_one, hx0, ne_of_gt hx0, L.dom, hel]
     exact (L.dom _ _).2 hel
@@ -396,5 +397,4 @@ theorem rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerRed
     norm_num [rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutOrderSelectors, rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerate, monomialPolylogSample, HasValueOffCuts, ArgumentsHaveValuesOffCuts, DefinedArgumentsWithPowers, evalArgumentsWithPowers, evalWithPowers, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex, PowerExtension.complexWithHeads,
       CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, Expr.variesWith, Expr.varList, Expr.closed, PrincipalDomain.complex, Complex.cpow_one, hx, Complex.slitPlane_ne_zero hx, L.dom, hp]
     exact (L.dom _ _).2 hp
-
 end OSR.Rubi
