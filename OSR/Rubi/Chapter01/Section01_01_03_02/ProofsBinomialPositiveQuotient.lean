@@ -26,6 +26,7 @@ The coordinate is unchanged, but the prefactor simplifies to `a^(p + (m + 1)/n)/
 def rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitutionPositiveBase : CalculusRule :=
   { rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitution with
     id := "integration.rubi01_01_03_02Rule097XPowerTimesBinomialPowerSubstitutionPositiveBase"
+    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.1 Binomial products/1.1.3 General/1.1.3.2 (c x)^m (a+b x^n)^p.m:97"
     result :=
       .app2 .mul
         (.app2 .mul
