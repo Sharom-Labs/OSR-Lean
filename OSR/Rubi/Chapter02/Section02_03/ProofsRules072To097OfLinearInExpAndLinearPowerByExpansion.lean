@@ -1,8 +1,9 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules072To097
-public import OSR.Toolkit.LinearCombinationFunctions
+public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
 
 @[expose] public section
 noncomputable section
@@ -14,7 +15,7 @@ namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
-theorem rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingAnyCoefficients_holds_of_laws [CharZero 𝕜] (L : InverseFunctionLawsNearPoint I P) :
+theorem rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingAnyCoefficients_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
     ReductionHoldsForAllExponents I P "x" rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingAnyCoefficients.conditions rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingAnyCoefficients.body rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingAnyCoefficients.result rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingAnyCoefficients.integrals := by
   refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
   simp only [rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingAnyCoefficients, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed,
@@ -27,21 +28,10 @@ theorem rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingAnyCoefficient
   exact ⟨h3, ⟨⟨h1, h2⟩, h3, h4⟩, by field_simp⟩
 
 theorem rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingAnyCoefficients_holds_real : rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingAnyCoefficients.HoldsForAllExponents .real :=
-  rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingAnyCoefficients_holds_of_laws InverseFunctionLawsNearPoint.real
+  rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingAnyCoefficients_holds_of_laws InterpretationLaws.real
 
 theorem rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingAnyCoefficients_holds_off_all_cuts : rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingAnyCoefficients.HoldsOffAllCuts .complex :=
-  rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingAnyCoefficients_holds_of_laws InverseFunctionLawsNearPoint.complex
-
-open OSR.Calculus in
-/-- `rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingAnyCoefficients`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingAnyCoefficientsWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingAnyCoefficients.withConstantsOffCut with id := "integration.rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingAnyCoefficientsWithConstantsOffCut" }
-
-/-- The heads of `rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingAnyCoefficientsWithConstantsOffCut`. -/
-noncomputable def rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingAnyCoefficientsWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: []
-
-theorem rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingAnyCoefficientsWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingAnyCoefficientsWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingAnyCoefficientsWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut_of_no_heads rfl (by decide) (by decide) rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingAnyCoefficients_holds_off_all_cuts
+  rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingAnyCoefficients_holds_of_laws InterpretationLaws.complex
 
 theorem rubi02_03Rule072LinearPowerOverLinearInExpExpansionAnyCoefficients_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
     ReductionHoldsForAllExponents I P "x" rubi02_03Rule072LinearPowerOverLinearInExpExpansionAnyCoefficients.conditions rubi02_03Rule072LinearPowerOverLinearInExpExpansionAnyCoefficients.body rubi02_03Rule072LinearPowerOverLinearInExpExpansionAnyCoefficients.result rubi02_03Rule072LinearPowerOverLinearInExpExpansionAnyCoefficients.integrals := by
@@ -229,5 +219,12 @@ theorem rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionAnyCo
 theorem rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionAnyCoefficients_holds_real : rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionAnyCoefficients.HoldsForAllExponents .real := rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionAnyCoefficients_holds_of_laws InterpretationLaws.real
 
 theorem rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionAnyCoefficients_holds_off_all_cuts : rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionAnyCoefficients.HoldsOffAllCuts .complex := rubi02_03Rule074LinearPowerTimesLinearInExpOverLinearInExpExpansionAnyCoefficients_holds_of_laws InterpretationLaws.complex
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+theorem rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingAnyCoefficients_holds_complex :
+    rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingAnyCoefficients.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_turned (by decide) fun δ h0 h1 =>
+    rubi02_03Rule097FunctionTimesPowerOfExpOfFunctionRewritingAnyCoefficients_holds_of_laws (InterpretationLaws.turned_of_pos FieldInterpretation.complex.ext h0 h1)
 
 end OSR.Rubi

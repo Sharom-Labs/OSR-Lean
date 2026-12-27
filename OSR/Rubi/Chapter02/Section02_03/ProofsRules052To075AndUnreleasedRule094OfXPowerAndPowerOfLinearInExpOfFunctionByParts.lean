@@ -1,7 +1,9 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules002To107AndUnreleasedRule094AndVersion4_16Rules002To003
+public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.WithExt
 import OSR.Toolkit.SharedIntegrals
 
 @[expose] public section
@@ -47,17 +49,6 @@ theorem rubi02_03Rule052XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts_h
 
 theorem rubi02_03Rule052XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts_holds_off_all_cuts : CalculusRule.HoldsOffAllCutsWithHeads rubi02_03Rule052XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts.heads rubi02_03Rule052XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts .complex :=
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule052XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts.heads, Heads.identicallyEqual], fun E _ => rubi02_03Rule052XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts_holds_of_laws (.complexWithHeads E) ⟩
-
-open OSR.Calculus in
-/-- `rubi02_03Rule052XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi02_03Rule052XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByPartsWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_03Rule052XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts.withConstantsOffCut with id := "integration.rubi02_03Rule052XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByPartsWithConstantsOffCut" }
-
-/-- The heads of `rubi02_03Rule052XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByPartsWithConstantsOffCut`. -/
-noncomputable def rubi02_03Rule052XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByPartsWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi02_03Rule052XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts.heads
-
-theorem rubi02_03Rule052XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByPartsWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_03Rule052XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByPartsWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_03Rule052XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByPartsWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi02_03Rule052XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts.heads] <;> decide) rubi02_03Rule052XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts_holds_off_all_cuts
 
 theorem rubi02_03Rule075XPowerOverLinearInExpAndExpOfFunctionByParts_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) :
     SharedIntegralReductionHoldsForAllExponents I P "x" rubi02_03Rule075XPowerOverLinearInExpAndExpOfFunctionByParts.conditions rubi02_03Rule075XPowerOverLinearInExpAndExpOfFunctionByParts.body rubi02_03Rule075XPowerOverLinearInExpAndExpOfFunctionByParts.result rubi02_03Rule075XPowerOverLinearInExpAndExpOfFunctionByParts.integrals := by
@@ -129,16 +120,72 @@ theorem rubi02_03UnreleasedRule094XPowerTimesExpTimesPowerOfLinearInExpOfFunctio
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03UnreleasedRule094XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts.heads, Heads.identicallyEqual], fun E _ => rubi02_03UnreleasedRule094XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts_holds_of_laws
       (.complexWithHeads E) ⟩
 
-open OSR.Calculus in
-/-- `rubi02_03UnreleasedRule094XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi02_03UnreleasedRule094XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByPartsWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_03UnreleasedRule094XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts.withConstantsOffCut with id := "integration.rubi02_03UnreleasedRule094XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByPartsWithConstantsOffCut" }
+theorem rubi02_03Rule052XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts_holds_complex :
+    rubi02_03Rule052XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts.HoldsForAllExponentsWithHeads rubi02_03Rule052XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts.heads .complex := by
+  refine ⟨rubi02_03Rule052XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts_holds_off_all_cuts.1, fun E _ =>
+    ⟨fun h => absurd rfl h, ⟨?_, ?_⟩⟩⟩
+  · intro _ _ _ _ e he
+    cases he
+  · intro env _ t hF Φ hΦ
+    have K := PowerDerivativeLaws.complexWithHeads E
+    have h1 := hΦ _ (List.mem_cons_self ..)
+    have h2 := hΦ _ (List.mem_cons_of_mem _ (List.mem_singleton_self _))
+    simp [rubi02_03Rule052XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts, HasValueOffCuts, ArgumentsHaveValuesOffCuts,
+      Expr.variesWith, Expr.varList, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles,
+      evalWithPowers, evalArgumentsWithPowers, Expr.closed, assignmentWithIntegralValues,
+      undefinedAtZerosOf, undefinedOnBranchCutsOf, -eventually_and] at hF h1 h2 ⊢
+    refine ⟨⟨?_, ?_⟩, ?_, ?_⟩
+    · exact hF.mono fun _ hv => ⟨hv.1.2, hv.2⟩
+    · exact hF.mono fun _ hv => K.defined_sub_one hv.1.1
+    · exact hF.mono fun _ hv => hv.1.1
+    · refine (((K.deriv _ _ hF.self_of_nhds.1.1).mul h1).sub (h2.const_mul (env "m"))).congr_deriv ?_
+      have hn := K.ne_zero _ _ hF.self_of_nhds.1.1
+      have hp := K.pow_eq_pow_mul_zpow (-1) hn (rfl : env "m" + ((-1 : ℤ) : ℂ) = env "m" + ((-1 : ℤ) : ℂ))
+      simp only [Int.cast_neg, Int.cast_one, zpow_neg, zpow_one] at hp
+      rw [sub_eq_add_neg (env "m") (1 : ℂ), hp]
+      ring
 
-/-- The heads of `rubi02_03UnreleasedRule094XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByPartsWithConstantsOffCut`. -/
-noncomputable def rubi02_03UnreleasedRule094XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByPartsWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi02_03UnreleasedRule094XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts.heads
+theorem rubi02_03UnreleasedRule094XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts_holds_complex :
+    rubi02_03UnreleasedRule094XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts.HoldsForAllExponentsWithHeads rubi02_03UnreleasedRule094XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts.heads .complex := by
+  refine ⟨rubi02_03UnreleasedRule094XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts_holds_off_all_cuts.1, fun E hE =>
+    ⟨fun h => absurd rfl h, ⟨(rubi02_03Rule052XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts_holds_complex.2 E hE).2.1, ?_⟩⟩⟩
+  intro env hc t ht Φ hΦ
+  obtain ⟨h1, h2, h3⟩ := (rubi02_03Rule052XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts_holds_complex.2 E hE).2.2 env hc t ht Φ hΦ
+  refine ⟨h1, ?_, ?_⟩
+  · exact h2.mono fun _ h => by simpa only [rubi02_03Rule052XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts, rubi02_03UnreleasedRule094XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts, HasValueOffCuts, evalWithPowers, Expr.closed, true_and, and_true, Bool.false_eq_true, false_and, false_or, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, Expr.variesWith, Expr.varList] using h
+  · simpa only [rubi02_03Rule052XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts, rubi02_03UnreleasedRule094XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts, evalWithPowers, mul_assoc] using h3
 
-theorem rubi02_03UnreleasedRule094XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByPartsWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_03UnreleasedRule094XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByPartsWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_03UnreleasedRule094XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByPartsWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi02_03UnreleasedRule094XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts.heads] <;> decide) rubi02_03UnreleasedRule094XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts_holds_off_all_cuts
+/-- Both versions apply at `x = 1` with `F = -2`, `v(x) = 2x`, `c = 0`, and `p = -1`. -/
+theorem exponential_function_parts_instance :
+    ∃ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex [Heads.identicallyEqual] ∧
+      ∃ env : String → ℂ, env "F" = -2 ∧ ∀ r ∈
+        [rubi02_03Rule052XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts,
+          rubi02_03UnreleasedRule094XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts],
+        (∀ c ∈ r.conditions, ConditionHoldsWithPrincipalValues (FieldInterpretation.complex.withHeadInterpretation E)
+          (PowerExtension.complexWithHeads E) .complex env c) ∧
+        HasValueOffCuts (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
+          .complex r.varyingVariables (Function.update env r.x 1) r.body := by
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _
+    rubi02_03Rule052XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts_holds_complex.1
+  have h : ({ E with fn := fun _ xs => 2 * xs.headD 0, fnDefined := fun _ _ => True } : HeadInterpretation ℂ).Admits
+      HeadSemantics.complex [Heads.identicallyEqual] := fun k hk m hm => by cases m <;> exact hE k hk _ hm
+  have hId := h Heads.identicallyEqual List.mem_cons_self _ rfl
+  simp only [HeadInterpretation.GivesMeaning, Heads.identicallyEqual, Heads.identicallyEqualMeaning] at hId
+  refine ⟨_, h, fun k => if k = "F" then -2 else if k = "p" then -1 else if k = "c" then 0 else 1, rfl, ?_⟩
+  intro r hr
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hr
+  obtain rfl | rfl := hr <;> change
+    (∀ c ∈ rubi02_03Rule052XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts.conditions, _) ∧ _
+  all_goals
+    simp [rubi02_03Rule052XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts,
+      rubi02_03UnreleasedRule094XPowerTimesExpTimesPowerOfLinearInExpOfFunctionByParts,
+      CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, HasValueOffCuts, ArgumentsHaveValuesOffCuts,
+      PrincipalDomain.complex, ConditionHoldsWithPrincipalValues, HaveValuesSomewhereOffCuts, evalBodiesOffCuts,
+      Expr.variesWith, Expr.varList, evalWithPowers, evalArgumentsWithPowers, Expr.closed,
+      FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex, Function.update,
+      PowerExtension.complexWithHeads, PowerExtension.complex, Complex.slitPlane, Complex.cpow_ofNat, hId]
+    norm_num [intValue?_eq_some_iff]
+    exact ⟨-1, by norm_num⟩
 
 end
 

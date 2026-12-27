@@ -1,9 +1,12 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules001To021WithPowersOfBinomial
 public import OSR.Rubi.Chapter01.Section01_02_03_03.StatedRules022To038WithPowersOfBinomial
 public import OSR.Toolkit.LinearCombinationNear
+import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
+import OSR.FractionalPower.PrincipalValues.Transfer
+import OSR.FractionalPower.PrincipalValues.TurnedBranchLaws
 import OSR.Toolkit.DefinedCondition
 import OSR.Toolkit.HalfPower
 import OSR.Toolkit.PowerSplit
@@ -245,16 +248,20 @@ theorem rubi01_02_03_03Rule019BinomialOverBinomialExpansion_holds_off_all_cuts :
   ⟨by simp [AllHeadsHaveMeaning, rubi01_02_03_03Rule019BinomialOverBinomialExpansion.heads], fun E _ =>
     rubi01_02_03_03Rule019BinomialOverBinomialExpansion_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E) root_defined_of_pow_defined_of_not_int_complex⟩
 
-open OSR.Calculus in
-/-- `rubi01_02_03_03Rule019BinomialOverBinomialExpansion`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi01_02_03_03Rule019BinomialOverBinomialExpansionWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_02_03_03Rule019BinomialOverBinomialExpansion.withConstantsOffCut with id := "integration.rubi01_02_03_03Rule019BinomialOverBinomialExpansionWithConstantsOffCut" }
-
-/-- The heads of `rubi01_02_03_03Rule019BinomialOverBinomialExpansionWithConstantsOffCut`. -/
-noncomputable def rubi01_02_03_03Rule019BinomialOverBinomialExpansionWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_02_03_03Rule019BinomialOverBinomialExpansion.heads
-
-theorem rubi01_02_03_03Rule019BinomialOverBinomialExpansionWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_02_03_03Rule019BinomialOverBinomialExpansionWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_02_03_03Rule019BinomialOverBinomialExpansionWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_02_03_03Rule019BinomialOverBinomialExpansion.heads]) rubi01_02_03_03Rule019BinomialOverBinomialExpansion_holds_off_all_cuts
+theorem rubi01_02_03_03Rule019BinomialOverBinomialExpansion_holds_complex :
+    rubi01_02_03_03Rule019BinomialOverBinomialExpansion.HoldsForAllExponentsWithHeads rubi01_02_03_03Rule019BinomialOverBinomialExpansion.heads .complex :=
+  holdsForAllExponentsWithHeads_of_turned_of_integers [(.app2 .mul (.var "n") (.pow (.int 2) (.int (-1))))] (by decide)
+    (fun E env hc hi e he => by
+      obtain rfl := List.mem_singleton.1 he
+      have h := hc _ (.tail _ (.head _))
+      obtain ⟨k, hk⟩ := (h.resolve_left (fun hn => hn.2 (by
+        obtain ⟨k, hk⟩ := hi (.var "n") (by exact List.mem_cons_self)
+        exact ⟨k, (intValue?_eq_some_iff _ _).2 hk⟩))).2
+      exact ⟨k, (intValue?_eq_some_iff _ _).1 hk⟩)
+    rubi01_02_03_03Rule019BinomialOverBinomialExpansion_holds_off_all_cuts.1
+    (fun h => absurd rfl h) (.inl rfl) fun E _ δ h0 h1 =>
+      rubi01_02_03_03Rule019BinomialOverBinomialExpansion_holds_of_laws (InterpretationLawsNearPoint.turned E h0 h1)
+        (root_defined_of_pow_defined_of_not_int_turned E δ)
 
 end
 

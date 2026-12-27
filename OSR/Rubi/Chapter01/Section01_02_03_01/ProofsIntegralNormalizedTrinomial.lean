@@ -1,6 +1,6 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_01.StatedLocallyConstantFactor
 public import OSR.Toolkit.IntegralCutPointInstances
 import OSR.Toolkit.ComplexSquareRoots
@@ -112,16 +112,103 @@ theorem rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrder_hol
     generalize a ^ j = y5 at *
     field_simp
 
-open OSR.Calculus in
-/-- `rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrder`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrderWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrder.withConstantsOffCut with id := "integration.rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrderWithConstantsOffCut" }
+private theorem normalized_trinomial_factorization {a b c s : ℂ} (ha : a ≠ 0) (hc : c ≠ 0)
+    (hs : s ^ 2 = b ^ 2 + -1 * 4 * a * c) (z : ℂ) :
+    (b + s) ≠ 0 ∧ (b + -s) ≠ 0 ∧
+      a + b * z + c * z ^ 2 = a * (1 + 2 * c * z * (b + s)⁻¹) * (1 + 2 * c * z * (b + -s)⁻¹) := by
+  have hP : (b + s) * (b + -s) = 4 * a * c := by linear_combination -hs
+  have hn : (b + s) * (b + -s) ≠ 0 := hP ▸ mul_ne_zero (mul_ne_zero (by norm_num) ha) hc
+  have hp := left_ne_zero_of_mul hn
+  have hm := right_ne_zero_of_mul hn
+  refine ⟨hp, hm, ?_⟩
+  field_simp
+  linear_combination (b * z + c * z ^ 2) * hP
 
-/-- The heads of `rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrderWithConstantsOffCut`. -/
-noncomputable def rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrderWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrder.heads
+local macro "read_normalized_trinomial" loc:(Lean.Parser.Tactic.location)? : tactic => `(tactic|
+  simp [rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrder,
+    rubi01_02_03_01Rule008TrinomialPowerRewriting, ConditionHoldsWithPrincipalValues,
+    CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, HasValueOffCuts, ArgumentsHaveValuesOffCuts,
+    evalWithPowers, evalArgumentsWithPowers, Expr.args, Expr.variesWith, Expr.varList, Expr.closed,
+    FieldInterpretation.withHeadInterpretation, Function.update, PrincipalDomain.complex,
+    undefinedOnBranchCutsOf, undefinedAtZerosOf, PowerExtension.complexWithHeads, PowerExtension.complex,
+    assignmentWithIntegralValues, Complex.cpow_natCast, Complex.cpow_neg, Complex.cpow_one, neg_one_mul,
+    -eventually_and, -eventually_const, -mul_eq_zero, -Complex.cpow_eq_zero_iff] $[$loc]?)
 
-theorem rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrderWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrderWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrderWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrder.heads, rubi01_02_03_01Rule008TrinomialPowerRewriting.heads]) rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrder_holds_off_all_cuts
+/-- At integer orders the quotient of powers is the constant `a ^ p`, also for a negative discriminant. -/
+theorem rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrder_holds_complex :
+    rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrder.HoldsForAllExponentsWithHeads
+      rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrder.heads .complex := by
+  refine ⟨rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrder_holds_off_all_cuts.1,
+    fun E _ => ⟨fun h => absurd rfl h, ⟨fun _ _ _ _ _ h => False.elim (List.not_mem_nil h), ?_⟩⟩⟩
+  intro env hc t hF
+  have hC := hc
+  simp only [rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrder,
+    List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true] at hC
+  read_normalized_trinomial at hC hF ⊢
+  obtain ⟨⟨p, hp⟩, ⟨hk, j, hj⟩, hn, hroot, ha, hcc⟩ := hC
+  have ep : env "p" = (p : ℂ) := (intValue?_eq_some_iff _ _).1 hp
+  have ej : E.fn "k" [env "p"] = (j : ℂ) := (intValue?_eq_some_iff _ _).1 hj
+  have eqjp : env "p" + -E.fn "k" [env "p"] = ((p - j : ℤ) : ℂ) := by rw [ej, ep]; push_cast; ring
+  rw [hn] at hF ⊢
+  let Q (v : ℂ) := env "a" + env "b" * v ^ env "n" + env "c" * v ^ (2 * env "n")
+  let s := FieldInterpretation.complex.root (env "b" ^ 2 + -(4 * env "a" * env "c")) 2
+  let A (v : ℂ) := 1 + 2 * env "c" * v ^ env "n" * (env "b" + s)⁻¹
+  let B (v : ℂ) := 1 + 2 * env "c" * v ^ env "n" * (env "b" + -s)⁻¹
+  have hsq : s ^ 2 = env "b" ^ 2 + -1 * 4 * env "a" * env "c" := by
+    dsimp only [s]
+    change ((env "b" ^ 2 + -(4 * env "a" * env "c")) ^ (2 : ℂ)⁻¹) ^ (2 : ℕ) = _
+    rw [Complex.cpow_ofNat_inv_pow]
+    ring
+  have hpoles := normalized_trinomial_factorization ha hcc hsq (0 : ℂ)
+  have L := PowerDerivativeLaws.complex
+  have facts : ∀ᶠ v in 𝓝 t, Q v ≠ 0 ∧ A v ≠ 0 ∧ B v ≠ 0 ∧ Q v = env "a" * A v * B v := hF.mono fun v hv => by
+    have hx := L.ne_zero v (env "n") hv.1.1
+    have hq := L.ne_zero (Q v) (env "p") hv.2
+    have h := (normalized_trinomial_factorization ha hcc hsq (v ^ env "n")).2.2
+    have e : Q v = env "a" * A v * B v := by
+      dsimp only [Q, A, B]; rw [two_mul, Complex.cpow_add _ _ hx, ← pow_two]; exact h
+    have h' : env "a" * A v * B v ≠ 0 := e ▸ hq
+    exact ⟨hq, right_ne_zero_of_mul (left_ne_zero_of_mul h'), right_ne_zero_of_mul h', e⟩
+  have hvalue : ∀ᶠ v in 𝓝 t, env "a" ^ E.fn "k" [env "p"] * Q v ^ (env "p" + -E.fn "k" [env "p"]) *
+      (((B v ^ (env "p" + -E.fn "k" [env "p"])))⁻¹ * ((A v ^ (env "p" + -E.fn "k" [env "p"])))⁻¹) =
+        env "a" ^ p := facts.mono fun v hv => by
+    rw [eqjp, ej, Complex.cpow_intCast, Complex.cpow_intCast, Complex.cpow_intCast, Complex.cpow_intCast,
+      hv.2.2.2, mul_zpow, mul_zpow]
+    field_simp [zpow_ne_zero _ hv.2.1, zpow_ne_zero _ hv.2.2.1]
+    rw [← zpow_add₀ ha]
+    congr 1; omega
+  refine ⟨(hF.and facts).mono (fun v hv => ?_), ?_⟩
+  · exact ⟨⟨⟨hv.1.1.1, hroot, hpoles.1⟩, .inr ⟨hv.2.2.1, p, ep⟩⟩,
+      ⟨⟨hv.1.1.1, hroot, hpoles.2.1⟩, .inr ⟨hv.2.2.2.1, p, ep⟩⟩⟩
+  · intro Φ hΦ
+    refine ⟨(hF.and facts).mono (fun v hv => ?_), ?_⟩
+    · have hA : A v ^ (env "p" + -E.fn "k" [env "p"]) ≠ 0 := Complex.cpow_ne_zero_iff.mpr (.inl hv.2.2.1)
+      have hB : B v ^ (env "p" + -E.fn "k" [env "p"]) ≠ 0 := Complex.cpow_ne_zero_iff.mpr (.inl hv.2.2.2.1)
+      exact ⟨⟨⟨hk, ha⟩, hv.1.1, hk, .inr ⟨hv.2.1, p - j, eqjp⟩⟩,
+        ⟨⟨⟨hv.1.1.1, hroot, hpoles.1⟩, hk, .inr ⟨hv.2.2.1, p - j, eqjp⟩⟩,
+        ⟨⟨hv.1.1.1, hroot, hpoles.2.1⟩, hk, .inr ⟨hv.2.2.2.1, p - j, eqjp⟩⟩⟩, .inl (mul_ne_zero hA hB)⟩
+    · change HasDerivAt (Φ "I1") (A t ^ env "p" * B t ^ env "p") t at hΦ
+      refine ((hΦ.const_mul (env "a" ^ p)).congr_of_eventuallyEq (hvalue.mono fun v hv => ?_)).congr_deriv ?_
+      · dsimp only; rw [hv]
+      · change env "a" ^ p * (A t ^ env "p" * B t ^ env "p") = Q t ^ env "p"
+        rw [ep, Complex.cpow_intCast, Complex.cpow_intCast, Complex.cpow_intCast, facts.self_of_nhds.2.2.2,
+          mul_zpow, mul_zpow, mul_assoc]
+
+/-- With `a = c = x = 1` and `b = 0`, the discriminant is `-4`. -/
+theorem integral_normalized_negative_discriminant_instance :
+    let r := rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrder
+    ∃ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrder.heads ∧
+      let env : String → ℂ := fun k => if k = "b" then 0 else if k = "n2" then 2 else 1
+      (∀ c ∈ r.conditions, ConditionHoldsWithPrincipalValues (FieldInterpretation.complex.withHeadInterpretation E)
+        (PowerExtension.complexWithHeads E) .complex env c) ∧
+      HasValueOffCuts (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
+        .complex r.varyingVariables env r.body := by
+  let E : HeadInterpretation ℂ := { FieldInterpretation.complex.ext with fn := fun _ _ => 0, fnDefined := fun _ _ => True }
+  have hE : E.Admits HeadSemantics.complex rubi01_02_03_01Rule008TrinomialPowerRewritingIntegralNormalizedOrder.heads :=
+    fun _ h => False.elim (List.not_mem_nil h)
+  refine ⟨E, hE, ?_⟩
+  read_normalized_trinomial
+  norm_num [E, Complex.slitPlane, intValue?_eq_some_iff]
 
 def integralFactoredQuadraticSample (s : String) : ℂ := if s = "b" then -5 else if s = "c" then 6 else if s = "n2" then 2 else 1
 

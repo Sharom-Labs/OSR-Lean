@@ -1,7 +1,10 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_02.StatedRules032To033AndUnreleasedRule027
+public import OSR.Toolkit.LinearCombination
+import Mathlib.Tactic.NormNum.RealSqrt
+import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
 import OSR.Toolkit.WeightedPartialFractions
 
 @[expose] public section
@@ -58,17 +61,6 @@ theorem rubi01_02_02_02Rule033XPowerOverQuarticTrinomialExpansionAllWeightExpone
 
 theorem rubi01_02_02_02Rule033XPowerOverQuarticTrinomialExpansionAllWeightExponents_holds_off_all_cuts : rubi01_02_02_02Rule033XPowerOverQuarticTrinomialExpansionAllWeightExponents.HoldsOffAllCuts .complex := rubi01_02_02_02Rule033XPowerOverQuarticTrinomialExpansionAllWeightExponents_holds_of_laws InterpretationLaws.complex
 
-open OSR.Calculus in
-/-- `rubi01_02_02_02Rule033XPowerOverQuarticTrinomialExpansionAllWeightExponents`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi01_02_02_02Rule033XPowerOverQuarticTrinomialExpansionAllWeightExponentsWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_02_02_02Rule033XPowerOverQuarticTrinomialExpansionAllWeightExponents.withConstantsOffCut with id := "integration.rubi01_02_02_02Rule033XPowerOverQuarticTrinomialExpansionAllWeightExponentsWithConstantsOffCut" }
-
-/-- The heads of `rubi01_02_02_02Rule033XPowerOverQuarticTrinomialExpansionAllWeightExponentsWithConstantsOffCut`. -/
-noncomputable def rubi01_02_02_02Rule033XPowerOverQuarticTrinomialExpansionAllWeightExponentsWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: []
-
-theorem rubi01_02_02_02Rule033XPowerOverQuarticTrinomialExpansionAllWeightExponentsWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_02_02_02Rule033XPowerOverQuarticTrinomialExpansionAllWeightExponentsWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_02_02_02Rule033XPowerOverQuarticTrinomialExpansionAllWeightExponentsWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut_of_no_heads rfl (by decide) (by decide) rubi01_02_02_02Rule033XPowerOverQuarticTrinomialExpansionAllWeightExponents_holds_off_all_cuts
-
 theorem rubi01_02_02_02Rule033XPowerOverQuarticTrinomialExpansionAllWeightExponents_instance :
     (∀ c ∈ rubi01_02_02_02Rule033XPowerOverQuarticTrinomialExpansionAllWeightExponents.conditions,
       ConditionHoldsWithPowers FieldInterpretation.real PowerExtension.real quarticTrinomialWeightSample c) ∧
@@ -124,17 +116,6 @@ theorem rubi01_02_02_02UnreleasedRule027XPowerOverQuarticTrinomialExpansionAllWe
 
 theorem rubi01_02_02_02UnreleasedRule027XPowerOverQuarticTrinomialExpansionAllWeightExponents_holds_off_all_cuts : rubi01_02_02_02UnreleasedRule027XPowerOverQuarticTrinomialExpansionAllWeightExponents.HoldsOffAllCuts .complex := rubi01_02_02_02UnreleasedRule027XPowerOverQuarticTrinomialExpansionAllWeightExponents_holds_of_laws InterpretationLaws.complex
 
-open OSR.Calculus in
-/-- `rubi01_02_02_02UnreleasedRule027XPowerOverQuarticTrinomialExpansionAllWeightExponents`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi01_02_02_02UnreleasedRule027XPowerOverQuarticTrinomialExpansionAllWeightExponentsWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_02_02_02UnreleasedRule027XPowerOverQuarticTrinomialExpansionAllWeightExponents.withConstantsOffCut with id := "integration.rubi01_02_02_02UnreleasedRule027XPowerOverQuarticTrinomialExpansionAllWeightExponentsWithConstantsOffCut" }
-
-/-- The heads of `rubi01_02_02_02UnreleasedRule027XPowerOverQuarticTrinomialExpansionAllWeightExponentsWithConstantsOffCut`. -/
-noncomputable def rubi01_02_02_02UnreleasedRule027XPowerOverQuarticTrinomialExpansionAllWeightExponentsWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: []
-
-theorem rubi01_02_02_02UnreleasedRule027XPowerOverQuarticTrinomialExpansionAllWeightExponentsWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_02_02_02UnreleasedRule027XPowerOverQuarticTrinomialExpansionAllWeightExponentsWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_02_02_02UnreleasedRule027XPowerOverQuarticTrinomialExpansionAllWeightExponentsWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut_of_no_heads rfl (by decide) (by decide) rubi01_02_02_02UnreleasedRule027XPowerOverQuarticTrinomialExpansionAllWeightExponents_holds_off_all_cuts
-
 theorem rubi01_02_02_02UnreleasedRule027XPowerOverQuarticTrinomialExpansionAllWeightExponents_instance :
     (∀ c ∈ rubi01_02_02_02UnreleasedRule027XPowerOverQuarticTrinomialExpansionAllWeightExponents.conditions,
       ConditionHoldsWithPowers FieldInterpretation.real PowerExtension.real quarticTrinomialWeightSample c) ∧
@@ -151,5 +132,15 @@ theorem rubi01_02_02_02UnreleasedRule027XPowerOverQuarticTrinomialExpansionAllWe
   · intro h
     have hm := h (.ne (.var "m") (.int 0)) (by simp [rubi01_02_02_02UnreleasedRule027XPowerOverQuarticTrinomialExpansionAnyCoefficients])
     norm_num [quarticTrinomialWeightSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers] at hm
+
+theorem rubi01_02_02_02Rule033XPowerOverQuarticTrinomialExpansionAllWeightExponents_holds_complex :
+    rubi01_02_02_02Rule033XPowerOverQuarticTrinomialExpansionAllWeightExponents.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_turned (by decide) fun δ h0 h1 =>
+    rubi01_02_02_02Rule033XPowerOverQuarticTrinomialExpansionAllWeightExponents_holds_of_laws (InterpretationLaws.turned_of_pos FieldInterpretation.complex.ext h0 h1)
+
+theorem rubi01_02_02_02UnreleasedRule027XPowerOverQuarticTrinomialExpansionAllWeightExponents_holds_complex :
+    rubi01_02_02_02UnreleasedRule027XPowerOverQuarticTrinomialExpansionAllWeightExponents.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_turned (by decide) fun δ h0 h1 =>
+    rubi01_02_02_02UnreleasedRule027XPowerOverQuarticTrinomialExpansionAllWeightExponents_holds_of_laws (InterpretationLaws.turned_of_pos FieldInterpretation.complex.ext h0 h1)
 
 end OSR.Rubi
