@@ -111,6 +111,62 @@ theorem rubi05_03_03Rule016LinearInArccotOfXPowerOverLinearSubstitution_holds_co
     (Toolkit.PowerAlgebraLaws.complex_with_heads E) (PowersOfNaturalRootsLaw.complexWithHeads E)
     (hE Heads.denominator (by simp [rubi05_03_03Rule016LinearInArccotOfXPowerOverLinearSubstitution.heads]) _ rfl)⟩
 
+/-! The written root substitution is also an identity when its degree is one. -/
+
+def rubi05_03_03Rule015LinearInArctanOfXPowerOverLinearSubstitutionAtRationalOrders : CalculusRule := { rubi05_03_03Rule015LinearInArctanOfXPowerOverLinearSubstitution with
+  id := "integration.rubi05_03_03Rule015LinearInArctanOfXPowerOverLinearSubstitutionAtRationalOrders"
+  legacyId := some "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.3 (d+e x)^m (a+b arctan(c x^n))^p:21"
+  conditions := [.rat (.var "n")] }
+
+noncomputable def rubi05_03_03Rule015LinearInArctanOfXPowerOverLinearSubstitutionAtRationalOrders.heads : List HeadSemantics := rubi05_03_03Rule015LinearInArctanOfXPowerOverLinearSubstitution.heads
+
+theorem rubi05_03_03Rule015LinearInArctanOfXPowerOverLinearSubstitutionAtRationalOrders_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (K : PowerDerivativeLaws I P)
+    (A : PowerAlgebraLaws I P) (D : DenominatorHeadHasItsMeaning I) :
+    SubstitutionHoldsForAllExponents I P rubi05_03_03Rule015LinearInArctanOfXPowerOverLinearSubstitutionAtRationalOrders.x rubi05_03_03Rule015LinearInArctanOfXPowerOverLinearSubstitutionAtRationalOrders.conditions rubi05_03_03Rule015LinearInArctanOfXPowerOverLinearSubstitutionAtRationalOrders.body rubi05_03_03Rule015LinearInArctanOfXPowerOverLinearSubstitutionAtRationalOrders.result
+      rubi05_03_03Rule015LinearInArctanOfXPowerOverLinearSubstitutionAtRationalOrders.integrals rubi05_03_03Rule015LinearInArctanOfXPowerOverLinearSubstitutionAtRationalOrders.substs :=
+  substitutionHoldsForAllExponents_root K A D (.inl ⟨rfl, rfl⟩) (by decide) (fun _ hc => (hc _
+  (List.mem_of_getElem? (i := 0) rfl)).2)
+    fun env hc q v y w r => .mul_right (.variable_pow_denominator_sub_one_mul_of_root_substitution K r (.app2 _ (.var rfl) (.app2 _ (.var rfl)
+    (.app1 _ (.app2 _ (.var rfl) (.root_pow K r)))))) (.pow (.app2 _ (.var rfl) (.app2 _ (.var rfl)
+    (.variable_of_root_substitution K r))) (.int _) (by decide))
+
+theorem rubi05_03_03Rule015LinearInArctanOfXPowerOverLinearSubstitutionAtRationalOrders_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule015LinearInArctanOfXPowerOverLinearSubstitutionAtRationalOrders.heads rubi05_03_03Rule015LinearInArctanOfXPowerOverLinearSubstitutionAtRationalOrders .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi05_03_03Rule015LinearInArctanOfXPowerOverLinearSubstitutionAtRationalOrders.heads, rubi05_03_03Rule015LinearInArctanOfXPowerOverLinearSubstitution.heads, Heads.denominator], fun E hE => rubi05_03_03Rule015LinearInArctanOfXPowerOverLinearSubstitutionAtRationalOrders_holds_of_laws (PowerDerivativeLaws.realWithHeads E)
+    (Toolkit.PowerAlgebraLaws.real_with_heads E)
+    (hE Heads.denominator (by simp [rubi05_03_03Rule015LinearInArctanOfXPowerOverLinearSubstitutionAtRationalOrders.heads, rubi05_03_03Rule015LinearInArctanOfXPowerOverLinearSubstitution.heads]) _ rfl)⟩
+
+theorem rubi05_03_03Rule015LinearInArctanOfXPowerOverLinearSubstitutionAtRationalOrders_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule015LinearInArctanOfXPowerOverLinearSubstitutionAtRationalOrders.heads rubi05_03_03Rule015LinearInArctanOfXPowerOverLinearSubstitutionAtRationalOrders .complex := .of_off_all_cuts (by decide) <|
+  ⟨by simp [AllHeadsHaveMeaning, rubi05_03_03Rule015LinearInArctanOfXPowerOverLinearSubstitutionAtRationalOrders.heads, rubi05_03_03Rule015LinearInArctanOfXPowerOverLinearSubstitution.heads, Heads.denominator], fun E hE => rubi05_03_03Rule015LinearInArctanOfXPowerOverLinearSubstitutionAtRationalOrders_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
+    (Toolkit.PowerAlgebraLaws.complex_with_heads E)
+    (hE Heads.denominator (by simp [rubi05_03_03Rule015LinearInArctanOfXPowerOverLinearSubstitutionAtRationalOrders.heads, rubi05_03_03Rule015LinearInArctanOfXPowerOverLinearSubstitution.heads]) _ rfl)⟩
+
+def rubi05_03_03Rule016LinearInArccotOfXPowerOverLinearSubstitutionAtRationalOrders : CalculusRule := { rubi05_03_03Rule016LinearInArccotOfXPowerOverLinearSubstitution with
+  id := "integration.rubi05_03_03Rule016LinearInArccotOfXPowerOverLinearSubstitutionAtRationalOrders"
+  legacyId := some "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.3 (d+e x)^m (a+b arctan(c x^n))^p:22"
+  conditions := [.rat (.var "n")] }
+
+noncomputable def rubi05_03_03Rule016LinearInArccotOfXPowerOverLinearSubstitutionAtRationalOrders.heads : List HeadSemantics := rubi05_03_03Rule016LinearInArccotOfXPowerOverLinearSubstitution.heads
+
+theorem rubi05_03_03Rule016LinearInArccotOfXPowerOverLinearSubstitutionAtRationalOrders_holds_of_laws {𝕜 : Type} [RCLike 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I} (K : PowerDerivativeLaws I P)
+    (A : PowerAlgebraLaws I P) (D : DenominatorHeadHasItsMeaning I) :
+    SubstitutionHoldsForAllExponents I P rubi05_03_03Rule016LinearInArccotOfXPowerOverLinearSubstitutionAtRationalOrders.x rubi05_03_03Rule016LinearInArccotOfXPowerOverLinearSubstitutionAtRationalOrders.conditions rubi05_03_03Rule016LinearInArccotOfXPowerOverLinearSubstitutionAtRationalOrders.body rubi05_03_03Rule016LinearInArccotOfXPowerOverLinearSubstitutionAtRationalOrders.result
+      rubi05_03_03Rule016LinearInArccotOfXPowerOverLinearSubstitutionAtRationalOrders.integrals rubi05_03_03Rule016LinearInArccotOfXPowerOverLinearSubstitutionAtRationalOrders.substs :=
+  substitutionHoldsForAllExponents_root K A D (.inl ⟨rfl, rfl⟩) (by decide) (fun _ hc => (hc _
+  (List.mem_of_getElem? (i := 0) rfl)).2)
+    fun env hc q v y w r => .mul_right (.variable_pow_denominator_sub_one_mul_of_root_substitution K r (.app2 _ (.var rfl) (.app2 _ (.var rfl)
+    (.app1 _ (.pow (.app2 _ (.var rfl) (.root_pow K r)) (.int _) (by decide)))))) (.pow (.app2 _
+    (.var rfl) (.app2 _ (.var rfl) (.variable_of_root_substitution K r))) (.int _) (by decide))
+
+theorem rubi05_03_03Rule016LinearInArccotOfXPowerOverLinearSubstitutionAtRationalOrders_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule016LinearInArccotOfXPowerOverLinearSubstitutionAtRationalOrders.heads rubi05_03_03Rule016LinearInArccotOfXPowerOverLinearSubstitutionAtRationalOrders .real :=
+  ⟨by simp [AllHeadsHaveMeaning, rubi05_03_03Rule016LinearInArccotOfXPowerOverLinearSubstitutionAtRationalOrders.heads, rubi05_03_03Rule016LinearInArccotOfXPowerOverLinearSubstitution.heads, Heads.denominator], fun E hE => rubi05_03_03Rule016LinearInArccotOfXPowerOverLinearSubstitutionAtRationalOrders_holds_of_laws (PowerDerivativeLaws.realWithHeads E)
+    (Toolkit.PowerAlgebraLaws.real_with_heads E)
+    (hE Heads.denominator (by simp [rubi05_03_03Rule016LinearInArccotOfXPowerOverLinearSubstitutionAtRationalOrders.heads, rubi05_03_03Rule016LinearInArccotOfXPowerOverLinearSubstitution.heads]) _ rfl)⟩
+
+theorem rubi05_03_03Rule016LinearInArccotOfXPowerOverLinearSubstitutionAtRationalOrders_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi05_03_03Rule016LinearInArccotOfXPowerOverLinearSubstitutionAtRationalOrders.heads rubi05_03_03Rule016LinearInArccotOfXPowerOverLinearSubstitutionAtRationalOrders .complex := .of_off_all_cuts (by decide) <|
+  ⟨by simp [AllHeadsHaveMeaning, rubi05_03_03Rule016LinearInArccotOfXPowerOverLinearSubstitutionAtRationalOrders.heads, rubi05_03_03Rule016LinearInArccotOfXPowerOverLinearSubstitution.heads, Heads.denominator], fun E hE => rubi05_03_03Rule016LinearInArccotOfXPowerOverLinearSubstitutionAtRationalOrders_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
+    (Toolkit.PowerAlgebraLaws.complex_with_heads E)
+    (hE Heads.denominator (by simp [rubi05_03_03Rule016LinearInArccotOfXPowerOverLinearSubstitutionAtRationalOrders.heads, rubi05_03_03Rule016LinearInArccotOfXPowerOverLinearSubstitution.heads]) _ rfl)⟩
+
 end
 
 end OSR.Rubi
