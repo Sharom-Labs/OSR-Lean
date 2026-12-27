@@ -2,7 +2,6 @@ module
 
 public import OSR.Rubi.Chapter03.Section03_01_02.StatedRules001To011
 import OSR.FractionalPower.WithExt
-
 import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.ExponentialRules
 import OSR.Toolkit.LawsWithHeads
