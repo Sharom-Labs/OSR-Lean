@@ -25,15 +25,15 @@ local notation "Q" => PowerExtension.complexWithHeads E
 
 /-- The value for rotated parameters near `t`, for every small angle. -/
 theorem eventually_rotated_eq {strict : Bool} {cs : List Condition}
-    (hC : ∀ c ∈ cs, ConditionHoldsWithPrincipalValues J Q .complex env c) {ρ : ℂ → String → ℂ} (hρ : ChangesOnlyHoles env x holes ρ)
+    (hC : ∀ c ∈ cs, ConditionHoldsWithPrincipalValues J Q .complexRoots env c) {ρ : ℂ → String → ℂ} (hρ : ChangesOnlyHoles env x holes ρ)
     (hstrict : strict = true → ρ = fun v => Function.update env x v)
     (hex : ∀ s ∈ ex, weightOf ω s = [] ∧ s ≠ x ∧ s ∉ holes)
-    (hF : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complex (x :: holes) (Function.update env x v) F) {e : Expr} {w : Weight}
+    (hF : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complexRoots (x :: holes) (Function.update env x v) F) {e : Expr} {w : Weight}
     (he : e.canBeRotated strict cs x holes ex ω F.branchedParts w = true) :
     ∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ᶠ v in 𝓝 t,
       evalWithPowers J Q (rotateParameters δ ω env (ρ v)) e = evalWithPowers J Q (ρ v) e * rotation δ (w.val env) ∧
-      (strict = true → HasValueOffCuts J Q .complex (x :: holes) (ρ v) e → DefinedWithPowers J Q (rotateParameters δ ω env (ρ v)) e) ∧
-      (DefinedWithPowers J Q (rotateParameters δ ω env (ρ v)) e → HasValueOffCuts J Q .complex (x :: holes) (ρ v) e) := by
+      (strict = true → HasValueOffCuts J Q .complexRoots (x :: holes) (ρ v) e → DefinedWithPowers J Q (rotateParameters δ ω env (ρ v)) e) ∧
+      (DefinedWithPowers J Q (rotateParameters δ ω env (ρ v)) e → HasValueOffCuts J Q .complexRoots (x :: holes) (ρ v) e) := by
   obtain ⟨he, hbase⟩ := Bool.and_eq_true_iff.1 he
   obtain ⟨hw, hq⟩ := Bool.and_eq_true_iff.1 he
   split at hw
@@ -99,15 +99,15 @@ theorem hasDerivAt_rotated {Φ : ℂ → ℂ} {f a b c : ℂ} (h : HasDerivAt Φ
   field_simp
 
 /-- A residual integral for rotated parameters: the point `p` where it is read, and its integrand near that point. -/
-theorem eventually_integral_rotated {cs : List Condition} (hC : ∀ c ∈ cs, ConditionHoldsWithPrincipalValues J Q .complex env c)
+theorem eventually_integral_rotated {cs : List Condition} (hC : ∀ c ∈ cs, ConditionHoldsWithPrincipalValues J Q .complexRoots env c)
     {v : Weight} {i : Expr} {p : ℂ} (hex : ∀ s ∈ ex, weightOf ω s = [] ∧ s ≠ x ∧ s ∉ holes)
-    (hF : ∀ᶠ v in 𝓝 p, HasValueOffCuts J Q .complex (x :: holes) (Function.update env x v) F) {w : Weight}
+    (hF : ∀ᶠ v in 𝓝 p, HasValueOffCuts J Q .complexRoots (x :: holes) (Function.update env x v) F) {w : Weight}
     (hw : i.canBeRotated false cs x holes ex ((x, v) :: ω) F.branchedParts w = true) :
     ∀ᶠ δ in 𝓝[>] (0 : ℝ), ∀ᶠ u in 𝓝 p,
       evalWithPowers J Q (Function.update (rotateParameters δ ω env env) x (u * rotation δ (v.val env))) i =
         evalWithPowers J Q (Function.update env x u) i * rotation δ (w.val env) ∧
       (DefinedWithPowers J Q (Function.update (rotateParameters δ ω env env) x (u * rotation δ (v.val env))) i →
-        HasValueOffCuts J Q .complex (x :: holes) (Function.update env x u) i) := by
+        HasValueOffCuts J Q .complexRoots (x :: holes) (Function.update env x u) i) := by
   have hω : ∀ s, s ≠ x → weightOf ((x, v) :: ω) s = weightOf ω s := fun s hs => by
     simp [weightOf, List.lookup_cons, beq_eq_false_iff_ne.2 hs]
   have hωx : weightOf ((x, v) :: ω) x = v := by simp [weightOf, List.lookup_cons]
@@ -146,17 +146,17 @@ theorem substitution_of_rotated {r : CalculusRule} {wF : Weight} (hsh : r.shape 
     (hbG : r.result.canBeRotated false r.conditions r.x r.residualIntegralHoles ex ω F.branchedParts (Weight.addMul wF 1 (weightOf ω r.x)) = true)
     (hbI : r.integrals.all (r.integralCanBeRotated ex ω F.branchedParts) = true)
     (h : SubstitutionHoldsForAllExponents J Q r.x r.conditions F r.result r.integrals r.substs) (env : String → ℂ)
-    (hC : ∀ c ∈ r.conditions, ConditionHoldsWithPrincipalValues J Q .complex env c) (t : ℂ)
-    (hF : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complex r.varyingVariables (Function.update env r.x v) F) :
+    (hC : ∀ c ∈ r.conditions, ConditionHoldsWithPrincipalValues J Q .complexRoots env c) (t : ℂ)
+    (hF : ∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complexRoots r.varyingVariables (Function.update env r.x v) F) :
     (∀ i ∈ r.integrals, (∀ᶠ v in 𝓝 t, ∀ g, r.substs.lookup i.1 = some g →
-        HasValueOffCuts J Q .complex r.varyingVariables (Function.update env r.x v) g) ∧
+        HasValueOffCuts J Q .complexRoots r.varyingVariables (Function.update env r.x v) g) ∧
       ∀ᶠ u in 𝓝 (substitutedValueAtWithPowers J Q env r.substs r.x i.1 t),
-        HasValueOffCuts J Q .complex r.varyingVariables (Function.update env r.x u) i.2) ∧
+        HasValueOffCuts J Q .complexRoots r.varyingVariables (Function.update env r.x u) i.2) ∧
     ∀ Φ : String → ℂ → ℂ,
       (∀ i ∈ r.integrals, HasDerivAt (Φ i.1)
         (evalWithPowers J Q (Function.update env r.x (substitutedValueAtWithPowers J Q env r.substs r.x i.1 t)) i.2)
         (substitutedValueAtWithPowers J Q env r.substs r.x i.1 t)) →
-        (∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complex r.varyingVariables
+        (∀ᶠ v in 𝓝 t, HasValueOffCuts J Q .complexRoots r.varyingVariables
           (assignmentWithSubstitutedIntegralValuesWithPowers J Q env (r.integrals.map (·.1)) r.substs Φ r.x v) r.result) ∧
           HasDerivAt (fun v => evalWithPowers J Q
               (assignmentWithSubstitutedIntegralValuesWithPowers J Q env (r.integrals.map (·.1)) r.substs Φ r.x v) r.result)
@@ -169,7 +169,7 @@ theorem substitution_of_rotated {r : CalculusRule} {wF : Weight} (hsh : r.shape 
         substitutedValueAtWithPowers J Q env r.substs r.x i.1 v * rotation δ ((r.pointWeight ex ω i.1).val env) ∧
       ∀ g, r.substs.lookup i.1 = some g →
         DefinedWithPowers J Q (Function.update (rotateParameters δ ω env env) r.x (v * rotation δ ((weightOf ω r.x).val env))) g →
-          HasValueOffCuts J Q .complex r.varyingVariables (Function.update env r.x v) g := fun i hi => by
+          HasValueOffCuts J Q .complexRoots r.varyingVariables (Function.update env r.x v) g := fun i hi => by
     have h1 := (Bool.and_eq_true_iff.1 (List.all_eq_true.1 hbI i hi)).1
     simp only [CalculusRule.pointWeight, CalculusRule.substitutionOf?, hsh, substitutedValueAtWithPowers] at h1 ⊢
     cases hl : r.substs.lookup i.1 with
@@ -189,7 +189,7 @@ theorem substitution_of_rotated {r : CalculusRule} {wF : Weight} (hsh : r.shape 
         evalWithPowers J Q (Function.update (rotateParameters δ ω env env) r.x (u * rotation δ ((r.pointWeight ex ω i.1).val env))) i.2 =
           evalWithPowers J Q (Function.update env r.x u) i.2 * rotation δ (w.val env) ∧
         (DefinedWithPowers J Q (Function.update (rotateParameters δ ω env env) r.x (u * rotation δ ((r.pointWeight ex ω i.1).val env))) i.2 →
-          HasValueOffCuts J Q .complex r.varyingVariables (Function.update env r.x u) i.2) := fun i hi => by
+          HasValueOffCuts J Q .complexRoots r.varyingVariables (Function.update env r.x u) i.2) := fun i hi => by
     have h := (Bool.and_eq_true_iff.1 (List.all_eq_true.1 hbI i hi)).2
     split at h
     · rename_i w hw
@@ -261,7 +261,7 @@ theorem substitution_of_rotated {r : CalculusRule} {wF : Weight} (hsh : r.shape 
 /-- **Principal values from the old statement, for rotated parameters.** -/
 theorem holdsOnDomain_of_rotated {r : CalculusRule} {wF : Weight} (hr : r.canBeRotated ex ω wF F = true)
     (h : r.HoldsForIntegrandWithPowers J Q F) :
-    r.HoldsOnDomain J Q (HasValueOffCuts J Q .complex r.varyingVariables) (ConditionHoldsWithPrincipalValues J Q .complex) F := by
+    r.HoldsOnDomain J Q (HasValueOffCuts J Q .complexRoots r.varyingVariables) (ConditionHoldsWithPrincipalValues J Q .complexRoots) F := by
   simp only [CalculusRule.canBeRotated, Bool.and_eq_true] at hr
   obtain ⟨⟨⟨⟨⟨⟨hs, hx⟩, hex⟩, hc⟩, hbF⟩, hbG⟩, hbI⟩ := hr
   have hx : r.x ∉ r.residualIntegralHoles := by simpa using hx

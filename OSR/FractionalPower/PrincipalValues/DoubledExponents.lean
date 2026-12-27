@@ -38,7 +38,7 @@ def _root_.OSR.Expr.weightOfDoubling (Fs ds varying : List String) : Expr → Op
   | .app1 o a =>
     if o = .ln ∧ a.isVariableOf Fs = true then some (-1)
     else if o = .neg then a.weightOfDoubling Fs ds varying
-    else if a.weightOfDoubling Fs ds varying = some 0 then some 0 else none
+    else if a.weightOfDoubling Fs ds varying = some 0 ∧ (!o.isUndefinedOnCut || a.variesWith varying) = true then some 0 else none
   | .app2 o a b =>
     match a.weightOfDoubling Fs ds varying, b.weightOfDoubling Fs ds varying with
     | some v, some w =>
@@ -153,7 +153,7 @@ theorem value_and_domain_of_doubledExponents (σ : String → ℂ) (e : Expr) : 
       · subst o; simp only [evalWithPowers, (ih w h).1]; ring
       · split at h
         · cases h
-          have e1 := (ih 0 ‹_›).1
+          have e1 := (ih 0 (And.left ‹_ ∧ _›)).1
           rw [zpow_zero, one_mul] at e1 ⊢
           cases o <;> simp only [evalWithPowers, e1]
         · cases h
@@ -165,9 +165,15 @@ theorem value_and_domain_of_doubledExponents (σ : String → ℂ) (e : Expr) : 
     · split at h
       · subst o; simp only [HasValueOffCuts, DefinedWithPowers, (ih w h).2.2.1]
       · split at h
-        · have e1 := (ih 0 ‹_›).1
+        · obtain ⟨hw, hc⟩ := ‹_ ∧ _›
+          have e1 := (ih 0 hw).1
           rw [zpow_zero, one_mul] at e1
-          cases o <;> simp only [HasValueOffCuts, DefinedWithPowers, e1, (ih 0 ‹_›).2.2.1]
+          cases hva : a.variesWith varying
+          · have ho : o.isUndefinedOnCut = false := by simpa [hva] using hc
+            cases o <;> simp only [HasValueOffCuts, DefinedWithPowers, e1, (ih 0 hw).2.2.1, hva] <;> first
+              | exact and_congr_right fun _ => ⟨L.fn_of_not_isUndefinedOnCut _ _ rfl, L.fn _ _⟩
+              | cases ho
+          · cases o <;> simp only [HasValueOffCuts, DefinedWithPowers, e1, (ih 0 hw).2.2.1, hva]
         · cases h
   | app2 o a b iha ihb =>
     intro w h

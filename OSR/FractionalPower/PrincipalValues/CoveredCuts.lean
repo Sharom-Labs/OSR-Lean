@@ -241,30 +241,14 @@ def IsOffPrincipalCut (I : FieldInterpretation ℂ) (P : PowerExtension I) (vary
 
 end
 
-/-- Without logarithms, roots, and non-integer powers there is none of a constant. -/
-theorem hasNoConstantBases_of_branchedParts_eq_nil {varying : List String} :
-    ∀ e : Expr, e.branchedParts = [] → e.hasNoConstantBases varying = true
-  | .var _, _ | .int _, _ | .const _, _ | .nil, _ => rfl
-  | .app1 o a, h => by
-    cases o with
-    | ln => cases h
-    | _ => exact hasNoConstantBases_of_branchedParts_eq_nil a h
-  | .app2 o a b, h => by
-    cases o with
-    | root => cases h
-    | _ =>
-      obtain ⟨h1, h2⟩ := List.append_eq_nil_iff.1 h
-      simp [Expr.hasNoConstantBases, hasNoConstantBases_of_branchedParts_eq_nil a h1, hasNoConstantBases_of_branchedParts_eq_nil b h2]
-  | .pow a p, h => by
-    obtain ⟨h0, h⟩ := List.append_eq_nil_iff.1 h
-    obtain ⟨h1, h2⟩ := List.append_eq_nil_iff.1 h
-    cases p with
-    | int n => simp [Expr.hasNoConstantBases, Expr.isIntegerTerm, hasNoConstantBases_of_branchedParts_eq_nil a h1]
-    | _ => simp [Expr.isIntegerLiteral] at h0
-  | .cons a b, h => by
-    obtain ⟨h1, h2⟩ := List.append_eq_nil_iff.1 h
-    simp [Expr.hasNoConstantBases, hasNoConstantBases_of_branchedParts_eq_nil a h1, hasNoConstantBases_of_branchedParts_eq_nil b h2]
-  | .head _ a, h | .fn _ a, h | .bind _ _ _ a, h => hasNoConstantBases_of_branchedParts_eq_nil a h
+theorem branchedParts_eq_nil_of_mem_elements {e : Expr} : ∀ {b : Expr}, b.branchedParts = [] → e ∈ b.elements → e.branchedParts = []
+  | .cons b bs, hb, he => by
+    obtain ⟨h1, h2⟩ := List.append_eq_nil_iff.1 hb
+    rcases List.mem_cons.1 he with rfl | he
+    · exact h1
+    · exact branchedParts_eq_nil_of_mem_elements h2 he
+  | .var _, _, he | .int _, _, he | .const _, _, he | .app1 _ _, _, he | .app2 _ _ _, _, he | .pow _ _, _, he | .nil, _, he
+  | .head _ _, _, he | .fn _ _, _, he | .bind _ _ _ _, _, he => by cases he
 
 section
 
@@ -273,11 +257,60 @@ variable {E : HeadInterpretation ℂ}
 local notation "J" => FieldInterpretation.complex.withHeadInterpretation E
 local notation "Q" => PowerExtension.complexWithHeads E
 
+/-- Without logarithms, roots, and non-integer powers the two domains agree, if inverse functions of constants stay off their cuts. -/
+theorem definedWithPowers_of_branchedParts_eq_nil {V : List String} {ρ : String → ℂ} (e : Expr) : e.branchedParts = [] →
+    (HasValueOffCuts J Q .complexRoots V ρ e → DefinedWithPowers J Q ρ e) ∧
+      (ArgumentsHaveValuesOffCuts J Q .complexRoots V ρ e → DefinedArgumentsWithPowers J Q ρ e) := by
+  induction e with
+  | var | int | const | nil => intro _; simp [DefinedWithPowers, HasValueOffCuts, DefinedArgumentsWithPowers, ArgumentsHaveValuesOffCuts]
+  | app1 o a ih =>
+    intro h
+    have ha := (ih (by cases o <;> first | exact h | cases h)).1
+    refine ⟨?_, by simp [ArgumentsHaveValuesOffCuts]⟩
+    cases hv : a.variesWith V <;> cases o <;> simp only [DefinedWithPowers, HasValueOffCuts, hv] <;> first
+      | exact ha
+      | exact And.imp_left ha
+  | app2 o a b iha ihb =>
+    intro h
+    refine ⟨?_, by simp [ArgumentsHaveValuesOffCuts]⟩
+    cases o with
+    | root => cases h
+    | _ =>
+      obtain ⟨h1, h2⟩ := List.append_eq_nil_iff.1 h
+      simp only [DefinedWithPowers, HasValueOffCuts]
+      first
+        | exact And.imp (iha h1).1 (ihb h2).1
+        | exact And.imp (iha h1).1 (And.imp_left (ihb h2).1)
+  | pow a p iha ihp =>
+    intro h
+    obtain ⟨h0, h⟩ := List.append_eq_nil_iff.1 h
+    obtain ⟨h1, h2⟩ := List.append_eq_nil_iff.1 h
+    refine ⟨?_, by simp [ArgumentsHaveValuesOffCuts]⟩
+    cases p with
+    | int n =>
+      simp only [DefinedWithPowers, HasValueOffCuts, evalWithPowers]
+      refine And.imp (iha h1).1 (And.imp_right (Or.imp_right fun h => ?_))
+      cases hv : a.variesWith V <;> simp only [hv] at h
+      · exact .inr ⟨h, n, rfl⟩
+      · exact h
+    | _ => simp [Expr.isIntegerLiteral] at h0
+  | cons a b iha ihb =>
+    intro h
+    obtain ⟨h1, h2⟩ := List.append_eq_nil_iff.1 h
+    exact ⟨by simp [HasValueOffCuts], by
+      simp only [DefinedArgumentsWithPowers, ArgumentsHaveValuesOffCuts]; exact And.imp (iha h1).1 (ihb h2).2⟩
+  | head s a ih | fn s a ih =>
+    intro h
+    exact ⟨by simp only [DefinedWithPowers, HasValueOffCuts]; exact And.imp_left (ih h).2, by simp [ArgumentsHaveValuesOffCuts]⟩
+  | bind s x b a _ ih =>
+    intro h
+    exact ⟨by simp only [DefinedWithPowers, HasValueOffCuts]; exact And.imp_left (ih h).2, by simp [ArgumentsHaveValuesOffCuts]⟩
+
 /-- An expression with a value has one off the cuts if its varying bases are off the cut. -/
 theorem hasValueOffCuts_of_isOffPrincipalCut {V : List String} {ρ : String → ℂ} (e : Expr) :
     (∀ q ∈ e.branchedParts, IsOffPrincipalCut J Q V ρ q) →
-      (HasValueOffCuts J Q .complex [] ρ e → HasValueOffCuts J Q .complex V ρ e) ∧
-      (ArgumentsHaveValuesOffCuts J Q .complex [] ρ e → ArgumentsHaveValuesOffCuts J Q .complex V ρ e) := by
+      (HasValueOffCuts J Q .complexRoots [] ρ e → HasValueOffCuts J Q .complexRoots V ρ e) ∧
+      (ArgumentsHaveValuesOffCuts J Q .complexRoots [] ρ e → ArgumentsHaveValuesOffCuts J Q .complexRoots V ρ e) := by
   have hv : ∀ a : Expr, a.variesWith [] = false := fun a => by simp [Expr.variesWith]
   induction e with
   | var | int | const | nil => intro _; simp [HasValueOffCuts, ArgumentsHaveValuesOffCuts]
@@ -285,7 +318,7 @@ theorem hasValueOffCuts_of_isOffPrincipalCut {V : List String} {ρ : String → 
     intro h
     have ha := (ih fun q hq => h q (by cases o <;> first | exact hq | exact List.mem_cons_of_mem _ hq)).1
     refine ⟨?_, by simp [ArgumentsHaveValuesOffCuts]⟩
-    cases o <;> simp only [HasValueOffCuts] <;> first | exact ha | exact And.imp_left ha
+    cases hc : a.variesWith V <;> cases o <;> simp only [HasValueOffCuts, hv, hc] <;> first | exact ha | exact And.imp_left ha
   | app2 o a b iha ihb =>
     intro h
     have h' : ∀ q ∈ a.branchedParts ++ b.branchedParts, IsOffPrincipalCut J Q V ρ q := fun q hq => h q (by

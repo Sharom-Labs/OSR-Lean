@@ -139,15 +139,19 @@ theorem analyticAt_of_hasValueOffCuts (hx : x ∈ V) (env : String → ℂ) (t :
   | app1 o a ih =>
     intro h hd
     simp only [Expr.isAnalyticIn, Bool.or_eq_true, Bool.not_eq_true', List.contains_eq_mem, decide_eq_false_iff_not, Bool.and_eq_true] at h
-    rcases h with h | ⟨ho, h⟩
-    · exact const _ h
-    · have quotient {g k : ℂ → ℂ} (hg : AnalyticAt ℂ g t) (hk : AnalyticAt ℂ k t) (h0 : k t ≠ 0) :
+    by_cases hxa : x ∈ a.varList
+    swap
+    · exact const _ hxa
+    · replace h := h.resolve_left (by simp [hxa])
+      obtain ⟨ho, h⟩ := h
+      have hva := varies a hxa
+      have quotient {g k : ℂ → ℂ} (hg : AnalyticAt ℂ g t) (hk : AnalyticAt ℂ k t) (h0 : k t ≠ 0) :
           AnalyticAt ℂ (fun v => g v / k v) t := hg.div hk h0
       have inverse {g : ℂ → ℂ} (o : UnaryOperation) (ho : o = .arctanh ∨ o = .arcsin ∨ o = .arccos ∨ o = .arcsinh ∨ o = .arccosh)
           (h : FieldInterpretation.complex.fnDefined o (g t)) (hg : AnalyticAt ℂ g t) :
           AnalyticAt ℂ (fun v => FieldInterpretation.complex.fn o (g v)) t :=
         AnalyticAt.comp (analyticAt_inverse_function ho h) hg
-      cases o <;> simp only [UnaryOperation.isAnalyticWhereDefined, Bool.false_eq_true] at ho <;> simp only [HasValueOffCuts] at hd
+      cases o <;> simp only [UnaryOperation.isAnalyticWhereDefined, Bool.false_eq_true] at ho <;> simp only [HasValueOffCuts, hva] at hd
       · exact (ih h hd).neg
       · exact Complex.analyticAt_sin.comp (ih h hd)
       · exact Complex.analyticAt_cos.comp (ih h hd)

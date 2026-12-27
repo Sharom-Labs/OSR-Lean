@@ -9,7 +9,8 @@ public import OSR.Heads.OffCutComplex
 /-!
 # The cuts that a rule leaves out, as conditions
 
-With principal values a rule claims nothing where the varying base of a root or a power in the integrand is on its cut.
+With principal values a rule claims nothing where the varying base of a root or a power in the integrand is on its cut, or
+the varying argument of an inverse function on one of its cuts (`UnaryOperation.cutTerms`).
 `CalculusRule.cutConditions` computes these exclusions, and the exporter prints them as conditions
 `osr1#off_cut_complex(λx. base)`.  `hasValueOffCuts_of_cutConditions` says that none is missing.
 -/
@@ -33,6 +34,11 @@ def _root_.OSR.Expr.varyingCut? (ints nonints : List Expr) : Expr → Option Var
     else some ⟨a, some p⟩
   | _ => none
 
+/-- What a root, a power, or an inverse function leaves out. -/
+def _root_.OSR.Expr.varyingCutsHere (ints nonints : List Expr) : Expr → List VaryingCut
+  | .app1 o a => (o.cutTerms a).map (⟨·, none⟩)
+  | q => (q.varyingCut? ints nonints).toList
+
 /-- The exclusion as a condition. -/
 def VaryingCut.condition (x : String) (c : VaryingCut) : Condition :=
   match c.integerExponent with
@@ -45,7 +51,7 @@ def _root_.OSR.Calculus.CalculusRule.integerTerms (r : CalculusRule) : List Expr
 
 /-- What the integrand leaves out, without duplicates. -/
 def _root_.OSR.Calculus.CalculusRule.varyingCuts (r : CalculusRule) : List VaryingCut :=
-  ((r.body.varyingPowers r.varyingVariables).filterMap (Expr.varyingCut? r.integerTerms.1 r.integerTerms.2)).eraseDups
+  ((r.body.varyingPowers r.varyingVariables).flatMap (Expr.varyingCutsHere r.integerTerms.1 r.integerTerms.2)).eraseDups
 
 /-- The conditions for the cuts that the rule leaves out: those of the integrand, and `CalculusRule.offCutComplex`.  If the
 base alone is in the list, the condition with an exponent says nothing new. -/
@@ -66,15 +72,20 @@ variable (E ρ) in
 def VaryingCut.Holds (c : VaryingCut) : Prop :=
   (∃ p, c.integerExponent = some p ∧ ∃ k : ℤ, evalWithPowers J Q ρ p = k) ∨ evalWithPowers J Q ρ c.base ∈ Complex.slitPlane
 
-/-- A root or power in an expression with a value has a value. -/
+/-- A root, power, or inverse function in an expression with a value has a value. -/
 theorem hasValueOffCuts_of_mem_varyingPowers {varying : List String} {q : Expr} (e : Expr) :
     q ∈ e.varyingPowers varying → (HasValueOffCuts J Q .complex [] ρ e → HasValueOffCuts J Q .complex [] ρ q) ∧
       (ArgumentsHaveValuesOffCuts J Q .complex [] ρ e → HasValueOffCuts J Q .complex [] ρ q) := by
   induction e with
   | var | int | const | nil => intro h; simp [Expr.varyingPowers] at h
   | app1 o a ih =>
-    refine fun h => ⟨fun hd => (ih h).1 ?_, fun hd => by simp [ArgumentsHaveValuesOffCuts] at hd⟩
-    cases o <;> simp only [HasValueOffCuts] at hd <;> first | exact hd | exact hd.1
+    refine fun h => ⟨fun hd => ?_, fun hd => by simp [ArgumentsHaveValuesOffCuts] at hd⟩
+    rcases List.mem_append.1 h with h | h
+    · split at h
+      · exact List.mem_singleton.1 h ▸ hd
+      · cases h
+    · refine (ih h).1 ?_
+      cases o <;> simp only [HasValueOffCuts] at hd <;> first | exact hd | exact hd.1
   | app2 o a b iha ihb =>
     refine fun h => ⟨fun hd => ?_, fun hd => by simp [ArgumentsHaveValuesOffCuts] at hd⟩
     have hab : HasValueOffCuts J Q .complex [] ρ a ∧ HasValueOffCuts J Q .complex [] ρ b := by
@@ -109,8 +120,17 @@ theorem hasValueOffCuts_of_cutConditions {r : CalculusRule} (h : HasValueOffCuts
   refine (hasValueOffCuts_iff (PrincipalValueLaws.complexWithHeads E)).2 ⟨h, fun q hq => ?_⟩
   have hv := (hasValueOffCuts_of_mem_varyingPowers _ hq).1 h
   have h0 : ∀ a : Expr, a.variesWith [] = false := fun a => by simp [Expr.variesWith]
-  have key : ∀ c, q.varyingCut? r.integerTerms.1 r.integerTerms.2 = some c → c.Holds E ρ := fun c hqc =>
-    hc c (List.mem_eraseDups.2 (List.mem_filterMap.2 ⟨q, hq, hqc⟩))
+  have key' : ∀ c ∈ q.varyingCutsHere r.integerTerms.1 r.integerTerms.2, c.Holds E ρ := fun c hqc =>
+    hc c (List.mem_eraseDups.2 (List.mem_flatMap.2 ⟨q, hq, hqc⟩))
+  by_cases hf : ∃ o a, q = .app1 o a
+  · obtain ⟨o, a, rfl⟩ := hf
+    exact isOffFunctionCut_iff_cutTerms.2 fun q hq =>
+      (key' ⟨q, none⟩ (List.mem_map.2 ⟨q, hq, rfl⟩)).resolve_left fun ⟨_, h, _⟩ => by cases h
+  have key : ∀ c, q.varyingCut? r.integerTerms.1 r.integerTerms.2 = some c → c.Holds E ρ := fun c hqc => key' c (by
+    unfold Expr.varyingCutsHere
+    split
+    · exact absurd ⟨_, _, rfl⟩ hf
+    · simp [hqc])
   have integer : ∀ {a p : Expr}, HasValueOffCuts J Q .complex [] ρ (.pow a p) → (∃ k : ℤ, evalWithPowers J Q ρ p = k) →
       IsOffCut J Q ρ (.pow a p) := fun {a p} hv hk => by
     simp only [HasValueOffCuts, h0] at hv
@@ -137,6 +157,7 @@ theorem hasValueOffCuts_of_cutConditions {r : CalculusRule} (h : HasValueOffCuts
       exact (h _ _ rfl).elim
     · rename_i h
       exact (h _ _ rfl).elim
+    · exact absurd ⟨_, _, rfl⟩ hf
     · trivial
 
 end

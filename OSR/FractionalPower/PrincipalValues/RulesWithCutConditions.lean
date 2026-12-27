@@ -28,7 +28,9 @@ def powerCondition (varying : List String) (a p : Expr) : Condition :=
 /-- The conditions that the constants of an expression need, beside `cs`. -/
 def _root_.OSR.Expr.cutConditionsBeside (cs : List Condition) (varying : List String) : Expr → List Condition
   | .var _ | .int _ | .const _ | .nil => []
-  | .app1 _ a | .head _ a | .fn _ a | .bind _ _ _ a => a.cutConditionsBeside cs varying
+  | .app1 o a => a.cutConditionsBeside cs varying ++
+      if a.variesWith varying then [] else ((o.cutTerms a).filter fun q => !cs.any (Condition.isOffCut q)).map (.offCutComplex ·)
+  | .head _ a | .fn _ a | .bind _ _ _ a => a.cutConditionsBeside cs varying
   | .app2 .root a b => a.cutConditionsBeside cs varying ++ b.cutConditionsBeside cs varying ++
       if a.variesWith varying || a.isPositiveInteger || cs.any (Condition.keepsRadicand a) then [] else [radicandCondition cs a]
   | .app2 _ a b | .cons a b => a.cutConditionsBeside cs varying ++ b.cutConditionsBeside cs varying
