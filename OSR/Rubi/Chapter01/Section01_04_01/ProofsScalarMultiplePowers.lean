@@ -3,6 +3,7 @@ module
 public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Heads.Comparison
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedRules022To061
+import OSR.FractionalPower.PrincipalValues.Refutations
 import Lean.Meta.Tactic.Simp.BuiltinSimprocs.Int
 import Lean.Meta.Tactic.Simp.BuiltinSimprocs.String
 import OSR.Toolkit.BranchCuts
@@ -179,6 +180,49 @@ theorem rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewriting_not_holds_off
       ite_true, ite_false, List.headD_cons, true_and, one_mul, neg_one_mul]
     by_cases hv : v = 0 <;> simp only [hv, ite_true, ite_false, neg_neg] <;>
       exact ⟨.inl (by assumption), .inl (by assumption)⟩
+  · read_scalar
+    simpa [env, E, scalarFunctions, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads]
+      using complex_phase_jump.1
+  · intro v hv
+    read_scalar
+    simpa [env, E, scalarFunctions, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads, hv]
+      using complex_phase_jump.2
+
+/-- With principal complex constants the extracted factor still jumps from `-i` to `i`
+when the base function jumps from `1` at zero to `-1` elsewhere and `a = i`, `b = -i`. -/
+theorem rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewriting_not_holds_complex :
+    ¬ CalculusRule.HoldsForAllExponentsWithHeads
+      rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewriting.heads printed .complex := by
+  intro h
+  let env (s : String) : ℂ := if s = "b" then -Complex.I else if s = "m" ∨ s = "a" then Complex.I else
+    if s = "n" then 1 / 2 else 1
+  let E := scalarFunctions fun s (x : ℂ) => if s = "k" then 0 else if s = "v" then
+    if x = 0 then 1 else -1 else 1
+  have L := InterpretationLaws.complexWithHeads E
+  have hadm : E.Admits HeadSemantics.complex rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewriting.heads := by
+    simp [HeadInterpretation.Admits, rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewriting.heads]
+  have hc : AllConditionsHold (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env (printed).conditions := by
+    read_scalar
+    simp only [env, E, scalarFunctions, FieldInterpretation.withHeadInterpretation, String.reduceEq,
+      ite_true, ite_false, List.headD_cons, true_and]
+    refine ⟨imag_ne_int (by simp), ⟨fun ⟨k, hk⟩ => one_half_ne_int k hk, imag_ne_int (by norm_num),
+      ⟨0, by simp⟩, Complex.I_ne_zero, neg_ne_zero.mpr Complex.I_ne_zero⟩⟩
+  have hI : Complex.I ∈ Complex.slitPlane := Or.inr (by simp)
+  have hnI : -Complex.I ∈ Complex.slitPlane := Or.inr (by simp)
+  have hK : (printed).ConstantsAreOffCuts E env := by
+    constants_off_cuts [rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewriting, env, E, scalarFunctions, Complex.mem_slitPlane_iff]
+  refine L.not_reductionHoldsAt_of_factor_jump (C := scalarMultiplePowersPrintedFactor) (c₀ := -Complex.I) (c₁ := Complex.I)
+    (n := "I1") (by decide) ?_ (by intro he; have := congrArg Complex.im he; norm_num at this)
+    ?_ ?_ (fun t ht => h.reduction_at ⟨rfl, rfl, rfl⟩ hadm env hK (all_conditions_of_list L env hc) t ht)
+  · intro v
+    read_scalar
+    simp only [env, E, scalarFunctions, FieldInterpretation.withHeadInterpretation, String.reduceEq,
+      ite_true, ite_false, List.headD_cons, true_and, one_mul, neg_one_mul, mul_one, mul_neg, neg_mul]
+    by_cases hv : v = 0
+    · simpa [hv, PowerExtension.complexWithHeads] using And.intro (Or.inl hI : PowerExtension.complex.powDefined Complex.I Complex.I)
+        (Or.inl hnI : PowerExtension.complex.powDefined (-Complex.I) (1 / 2))
+    · simpa [hv, PowerExtension.complexWithHeads] using And.intro (Or.inl hnI : PowerExtension.complex.powDefined (-Complex.I) Complex.I)
+        (Or.inl hI : PowerExtension.complex.powDefined Complex.I (1 / 2))
   · read_scalar
     simpa [env, E, scalarFunctions, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads]
       using complex_phase_jump.1

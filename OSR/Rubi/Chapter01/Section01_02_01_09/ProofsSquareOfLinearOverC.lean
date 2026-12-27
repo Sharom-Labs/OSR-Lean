@@ -3,6 +3,7 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_09.StatedRules001To020
 public import OSR.Toolkit.LocallyConstantBases
+import OSR.FractionalPower.PrincipalValues.Refutations
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Data.String.Basic
 import OSR.Rubi.Chapter01.Section01_02_01_09.ProofsRules001To017OfPolynomialByRewriting -- shake: keep (proof discovery)
@@ -143,6 +144,49 @@ theorem rubi01_02_01_09Rule005PolynomialTimesTwoQuadraticPowersRewriting_not_hol
       FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads]
     refine DifferentiableAt.mul (DifferentiableAt.cpow_const (by fun_prop) (.inl (by norm_num))) (DifferentiableAt.inv (by fun_prop) (by norm_num))
 
+/-- Even with principal complex constants, the integrand is 18 at `x = 1`
+for the sample `Px = 2 + x`, whereas the printed result has derivative 6. -/
+theorem rubi01_02_01_09Rule005PolynomialTimesTwoQuadraticPowersRewriting_not_holds_complex : ¬CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule005PolynomialTimesTwoQuadraticPowersRewriting.heads rubi01_02_01_09Rule005PolynomialTimesTwoQuadraticPowersRewriting .complex := by
+  intro h
+  obtain ⟨E₀, hE₀⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  have hP := hE₀ Heads.isPolynomial (by simp [rubi01_02_01_09Rule005PolynomialTimesTwoQuadraticPowersRewriting.heads]) _ rfl
+  have hE := quadraticSquareSampleHeads_admits E₀ _ hE₀
+  have c1 : ContinuousAt (fun v : ℂ => 1 + 2 * v + v ^ 2) 1 := by fun_prop
+  have c2 : ContinuousAt (fun v : ℂ => 1 + v + v ^ 2) 1 := by fun_prop
+  have hs : ∀ᶠ v in 𝓝 (1 : ℂ), 1 + 2 * v + v ^ 2 ∈ Complex.slitPlane :=
+    c1.eventually_mem (Complex.isOpen_slitPlane.mem_nhds (.inl (by norm_num)))
+  have ne : ¬∃ k : ℤ, (1 / 2 : ℂ) = k := by
+    rintro ⟨k, hk⟩
+    have : (1 : ℂ) = ((2 * k : ℤ) : ℂ) := by push_cast; rw [← hk]; norm_num
+    have : (1 : ℤ) = 2 * k := by exact_mod_cast this
+    omega
+  have hc : ∀ c ∈ rubi01_02_01_09Rule005PolynomialTimesTwoQuadraticPowersRewriting.conditions, ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation (quadraticSquareSampleHeads E₀))
+      (PowerExtension.complexWithHeads (quadraticSquareSampleHeads E₀)) quadraticSquareSample c := by
+    simp only [rubi01_02_01_09Rule005PolynomialTimesTwoQuadraticPowersRewriting, List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true, ConditionHoldsWithPowers]
+    refine ⟨⟨trivial, ⟨⟨0, ⟨trivial, trivial⟩, trivial⟩, trivial⟩, (hP _ _).2 ?_⟩, ?_⟩
+    · simp only [evalBodiesAsFunctionsWithPowers, evalWithPowers, DefinedWithPowers, evalArgumentsWithPowers, DefinedArgumentsWithPowers, Function.update_self]
+      exact ⟨Polynomial.C 2 + Polynomial.X, fun v => ⟨⟨⟨trivial, trivial⟩, trivial⟩, by simp [quadraticSquareSampleHeads, FieldInterpretation.withHeadInterpretation]⟩⟩
+    simp [quadraticSquareSample, quadraticSquareSampleHeads, DefinedWithPowers, evalWithPowers, DefinedArgumentsWithPowers, evalArgumentsWithPowers,
+      FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads]
+    exact ⟨by norm_num, fun k hk => ne ⟨k, by simpa using (intValue?_eq_some_iff _ _).1 hk⟩⟩
+  have hF : ∀ᶠ v in 𝓝 (1 : ℂ), DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation (quadraticSquareSampleHeads E₀))
+      (PowerExtension.complexWithHeads (quadraticSquareSampleHeads E₀)) (Function.update quadraticSquareSample "x" v) rubi01_02_01_09Rule005PolynomialTimesTwoQuadraticPowersRewriting.body := by
+    filter_upwards [hs, c2.eventually_mem (Complex.isOpen_slitPlane.mem_nhds (.inl (by norm_num)))] with v hv hr
+    simp [rubi01_02_01_09Rule005PolynomialTimesTwoQuadraticPowersRewriting, quadraticSquareSample, quadraticSquareSampleHeads, DefinedWithPowers, evalWithPowers, DefinedArgumentsWithPowers,
+      FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads]
+    exact ⟨⟨.inl ⟨2, intValue?_two_complex, by norm_num⟩, .inl hv⟩, .inl ⟨2, intValue?_two_complex, by norm_num⟩, .inl hr⟩
+  have hK : rubi01_02_01_09Rule005PolynomialTimesTwoQuadraticPowersRewriting.ConstantsAreOffCuts (quadraticSquareSampleHeads E₀) quadraticSquareSample := by
+    constants_off_cuts [rubi01_02_01_09Rule005PolynomialTimesTwoQuadraticPowersRewriting, quadraticSquareSample, quadraticSquareSampleHeads]
+  have key := (InterpretationLaws.complexWithHeads (quadraticSquareSampleHeads E₀)).value_eq_factor_mul_residual_of_reductionHoldsAt (n := "I1") (by decide)
+    (t := 1) hF ?_ (fun t ht => h.reduction_at ⟨rfl, rfl, rfl⟩ hE _ hK hc t ht)
+  · simp [rubi01_02_01_09Rule005PolynomialTimesTwoQuadraticPowersRewriting, quadraticSquareSample, quadraticSquareSampleHeads, evalWithPowers, evalArgumentsWithPowers, exprValue,
+      FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads] at key
+    refine Complex.cpow_ne_zero_iff.2 (.inl (by norm_num)) (?_ : (1 + 2 + 1 : ℂ) ^ (2⁻¹ : ℂ) = 0)
+    linear_combination (1 / 6) * key
+  · simp [quadraticSquareSample, quadraticSquareSampleHeads, evalWithPowers, evalArgumentsWithPowers, exprValue,
+      FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads]
+    refine DifferentiableAt.mul (DifferentiableAt.cpow_const (by fun_prop) (.inl (by norm_num))) (DifferentiableAt.inv (by fun_prop) (by norm_num))
+
 /-- RUBI 1.2.1.9 #6 with the factor `Px`, which the printed rule lacks, in the integral that remains, away from the branch cut of
 `b + 2 c x`. -/
 def rubi01_02_01_09Rule006PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerRewritingAwayFromBranchCutsCorrected : CalculusRule where
@@ -240,6 +284,49 @@ theorem rubi01_02_01_09Rule006PolynomialTimesQuadraticPowerTimesQuadraticBinomia
     exact ⟨⟨.inl ⟨2, intValue?_two_complex, by norm_num⟩, .inl hv⟩, .inl ⟨2, intValue?_two_complex, by norm_num⟩, .inl hr⟩
   have key := (InterpretationLaws.complexWithHeads (quadraticSquareSampleHeads E₀)).value_eq_factor_mul_residual_of_reductionHoldsAt (n := "I1") (by decide)
     (t := 1) hF ?_ (h.2 _ hE _ hc)
+  · simp [rubi01_02_01_09Rule006PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting, quadraticSquareSample, quadraticSquareSampleHeads, evalWithPowers, evalArgumentsWithPowers, exprValue,
+      FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads] at key
+    refine Complex.cpow_ne_zero_iff.2 (.inl (by norm_num)) (?_ : (1 + 2 + 1 : ℂ) ^ (2⁻¹ : ℂ) = 0)
+    linear_combination (1 / 4) * key
+  · simp [quadraticSquareSample, quadraticSquareSampleHeads, evalWithPowers, evalArgumentsWithPowers, exprValue,
+      FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads]
+    refine DifferentiableAt.mul (DifferentiableAt.cpow_const (by fun_prop) (.inl (by norm_num))) (DifferentiableAt.inv (by fun_prop) (by norm_num))
+
+/-- Even with principal complex constants, the integrand is 12 at `x = 1`
+for the sample `Px = 2 + x`, whereas the printed result has derivative 4. -/
+theorem rubi01_02_01_09Rule006PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting_not_holds_complex : ¬CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_01_09Rule006PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting.heads rubi01_02_01_09Rule006PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting .complex := by
+  intro h
+  obtain ⟨E₀, hE₀⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  have hP := hE₀ Heads.isPolynomial (by simp [rubi01_02_01_09Rule006PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting.heads]) _ rfl
+  have hE := quadraticSquareSampleHeads_admits E₀ _ hE₀
+  have c1 : ContinuousAt (fun v : ℂ => 1 + 2 * v + v ^ 2) 1 := by fun_prop
+  have c2 : ContinuousAt (fun v : ℂ => 1 + v ^ 2) 1 := by fun_prop
+  have hs : ∀ᶠ v in 𝓝 (1 : ℂ), 1 + 2 * v + v ^ 2 ∈ Complex.slitPlane :=
+    c1.eventually_mem (Complex.isOpen_slitPlane.mem_nhds (.inl (by norm_num)))
+  have ne : ¬∃ k : ℤ, (1 / 2 : ℂ) = k := by
+    rintro ⟨k, hk⟩
+    have : (1 : ℂ) = ((2 * k : ℤ) : ℂ) := by push_cast; rw [← hk]; norm_num
+    have : (1 : ℤ) = 2 * k := by exact_mod_cast this
+    omega
+  have hc : ∀ c ∈ rubi01_02_01_09Rule006PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting.conditions, ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation (quadraticSquareSampleHeads E₀))
+      (PowerExtension.complexWithHeads (quadraticSquareSampleHeads E₀)) quadraticSquareSample c := by
+    simp only [rubi01_02_01_09Rule006PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting, List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff, implies_true, and_true, ConditionHoldsWithPowers]
+    refine ⟨⟨trivial, ⟨⟨0, ⟨trivial, trivial⟩, trivial⟩, trivial⟩, (hP _ _).2 ?_⟩, ?_⟩
+    · simp only [evalBodiesAsFunctionsWithPowers, evalWithPowers, DefinedWithPowers, evalArgumentsWithPowers, DefinedArgumentsWithPowers, Function.update_self]
+      exact ⟨Polynomial.C 2 + Polynomial.X, fun v => ⟨⟨⟨trivial, trivial⟩, trivial⟩, by simp [quadraticSquareSampleHeads, FieldInterpretation.withHeadInterpretation]⟩⟩
+    simp [quadraticSquareSample, quadraticSquareSampleHeads, DefinedWithPowers, evalWithPowers, DefinedArgumentsWithPowers, evalArgumentsWithPowers,
+      FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads]
+    exact ⟨by norm_num, fun k hk => ne ⟨k, by simpa using (intValue?_eq_some_iff _ _).1 hk⟩⟩
+  have hF : ∀ᶠ v in 𝓝 (1 : ℂ), DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation (quadraticSquareSampleHeads E₀))
+      (PowerExtension.complexWithHeads (quadraticSquareSampleHeads E₀)) (Function.update quadraticSquareSample "x" v) rubi01_02_01_09Rule006PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting.body := by
+    filter_upwards [hs, c2.eventually_mem (Complex.isOpen_slitPlane.mem_nhds (.inl (by norm_num)))] with v hv hr
+    simp [rubi01_02_01_09Rule006PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting, quadraticSquareSample, quadraticSquareSampleHeads, DefinedWithPowers, evalWithPowers, DefinedArgumentsWithPowers,
+      FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads]
+    exact ⟨⟨.inl ⟨2, intValue?_two_complex, by norm_num⟩, .inl hv⟩, .inl ⟨2, intValue?_two_complex, by norm_num⟩, .inl hr⟩
+  have hK : rubi01_02_01_09Rule006PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting.ConstantsAreOffCuts (quadraticSquareSampleHeads E₀) quadraticSquareSample := by
+    constants_off_cuts [rubi01_02_01_09Rule006PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting, quadraticSquareSample, quadraticSquareSampleHeads]
+  have key := (InterpretationLaws.complexWithHeads (quadraticSquareSampleHeads E₀)).value_eq_factor_mul_residual_of_reductionHoldsAt (n := "I1") (by decide)
+    (t := 1) hF ?_ (fun t ht => h.reduction_at ⟨rfl, rfl, rfl⟩ hE _ hK hc t ht)
   · simp [rubi01_02_01_09Rule006PolynomialTimesQuadraticPowerTimesQuadraticBinomialPowerRewriting, quadraticSquareSample, quadraticSquareSampleHeads, evalWithPowers, evalArgumentsWithPowers, exprValue,
       FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads] at key
     refine Complex.cpow_ne_zero_iff.2 (.inl (by norm_num)) (?_ : (1 + 2 + 1 : ℂ) ^ (2⁻¹ : ℂ) = 0)

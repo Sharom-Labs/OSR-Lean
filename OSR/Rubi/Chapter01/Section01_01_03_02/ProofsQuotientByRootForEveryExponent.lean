@@ -4,6 +4,7 @@ public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedQuotientByRoot
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules001To113
 public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules010To105AndVersion4_16Rules074To075
+import OSR.FractionalPower.PrincipalValues.RefutationsAtOnePoint
 import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.Toolkit.BranchCutListedExpressions
 import OSR.Toolkit.EulerShiftCovers
@@ -146,6 +147,53 @@ theorem rubi01_01_03_02Rule069XPowerTimesBinomialPowerSubstitutionPositiveBase_n
   · simp only [rubi01_01_03_02Rule069XPowerTimesBinomialPowerSubstitutionPositiveBase, rubi01_01_03_02Rule069XPowerTimesBinomialPowerSubstitution]
     read_rule
     simpa [rubi01_01_03_02Rule069XPowerTimesBinomialPowerSubstitutionNegativeBaseSample] using And.intro h0 (And.intro h1 h2)
+
+/-- The substituted variable still requires a fractional power of the varying base `1 + x² = -3` at `x = 2i`. -/
+theorem rubi01_01_03_02Rule069XPowerTimesBinomialPowerSubstitutionPositiveBase_not_holds_complex : ¬rubi01_01_03_02Rule069XPowerTimesBinomialPowerSubstitutionPositiveBase.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule069XPowerTimesBinomialPowerSubstitutionPositiveBase.heads .complex := by
+  intro h
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  let env := rubi01_01_03_02Rule069XPowerTimesBinomialPowerSubstitutionNegativeBaseSample
+  have L := InterpretationLaws.complexWithHeads E
+  have e : (1 : ℂ) + (2 * Complex.I) ^ 2 = -3 := by rw [mul_pow, Complex.I_sq]; norm_num
+  have hc : ∀ c ∈ rubi01_01_03_02Rule069XPowerTimesBinomialPowerSubstitutionPositiveBase.conditions, ConditionHoldsWithPowers
+      (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env c := by
+    intro k hk
+    simp only [rubi01_01_03_02Rule069XPowerTimesBinomialPowerSubstitutionPositiveBase, List.mem_cons, List.not_mem_nil, or_false] at hk
+    rcases hk with rfl | rfl | rfl | rfl <;> simp [env, rubi01_01_03_02Rule069XPowerTimesBinomialPowerSubstitutionNegativeBaseSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers]
+    · exact .inl (complexWithHeads_zero_lt_one _)
+    · exact complexWithHeads_zero_lt_one _
+  have hK : rubi01_01_03_02Rule069XPowerTimesBinomialPowerSubstitutionPositiveBase.ConstantsAreOffCuts E env := by
+    constants_off_cuts [rubi01_01_03_02Rule069XPowerTimesBinomialPowerSubstitutionPositiveBase, rubi01_01_03_02Rule069XPowerTimesBinomialPowerSubstitution, env, rubi01_01_03_02Rule069XPowerTimesBinomialPowerSubstitutionNegativeBaseSample]
+  have hF : ∀ v : ℂ, (PowerExtension.complexWithHeads E).powDefined v 1 →
+      (PowerExtension.complexWithHeads E).powDefined v 2 →
+      (PowerExtension.complexWithHeads E).powDefined (1 + (PowerExtension.complexWithHeads E).pow v 2) 1 →
+      TermIsDefined (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
+        (Function.update env "x" v) rubi01_01_03_02Rule069XPowerTimesBinomialPowerSubstitutionPositiveBase.body := by
+    intro v h0 h1 h2
+    simp only [rubi01_01_03_02Rule069XPowerTimesBinomialPowerSubstitutionPositiveBase, rubi01_01_03_02Rule069XPowerTimesBinomialPowerSubstitution]
+    read_rule
+    simpa [env, rubi01_01_03_02Rule069XPowerTimesBinomialPowerSubstitutionNegativeBaseSample] using And.intro h0 (And.intro h1 h2)
+  refine new_variable_defined_at (x := "x") (g := quotientByRoot) h ⟨rfl, rfl, rfl⟩ rfl rfl hE rfl env hK (2 * Complex.I) hc ?_ ?_
+  · have k : ContinuousAt (fun v : ℂ => 1 + v ^ 2) (2 * Complex.I) := by fun_prop
+    filter_upwards [isOpen_ne.mem_nhds (show 2 * Complex.I ≠ 0 by simp), k.eventually_ne (show (1 : ℂ) + (2 * Complex.I) ^ 2 ≠ 0 by rw [e]; norm_num)] with v h1 h2
+    refine (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.2 (hF v (.inr ⟨h1, 1, by simp⟩) (.inr ⟨h1, 2, by simp⟩) (.inr ⟨?_, 1, by simp⟩))
+    change (1 : ℂ) + v ^ (2 : ℂ) ≠ 0
+    exact_mod_cast h2
+  · intro hg
+    have h := (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 hg
+    simp only [quotientByRoot, binomialInX] at h
+    read_rule at h
+    simp only [env, rubi01_01_03_02Rule069XPowerTimesBinomialPowerSubstitutionNegativeBaseSample, one_mul, String.reduceEq, ite_true, ite_false] at h
+    have e2 : (1 : ℂ) + (PowerExtension.complexWithHeads E).pow (2 * Complex.I) 2 = -3 := by
+      change (1 : ℂ) + (2 * Complex.I) ^ (2 : ℂ) = -3
+      rw [← e]; norm_cast
+    rw [e2] at h
+    have h3 : ¬(PowerExtension.complexWithHeads E).powDefined (-3) (2 : ℂ)⁻¹ := fun h => by
+      rcases h with h | ⟨-, k, hk⟩
+      · rcases h with h | h <;> norm_num at h
+      · exact two_inv_ne_int k hk
+    exact h.1.2.2.elim (fun h => absurd h.1 (by decide)) h3
+
 
 /-- Over ℝ, where `a + b x^n > 0`: every `n ≠ 0`, `m` and `p`, if `a > 0` or `p + (m + 1)/n` is an integer. For an integer `p`, `a` or `b` must be positive. -/
 def rubi01_01_03_02Rule071XPowerTimesBinomialPowerSubstitutionPositiveBase : CalculusRule := { rubi01_01_03_02Rule071XPowerTimesBinomialPowerSubstitution with
@@ -351,6 +399,61 @@ theorem rubi01_01_03_02Rule070XPowerTimesTwoBinomialPowersSubstitutionCorrectedP
   · simp only [rubi01_01_03_02Rule070XPowerTimesTwoBinomialPowersSubstitutionCorrectedPositiveBase, rubi01_01_03_02Rule070XPowerTimesTwoBinomialPowersSubstitutionCorrected]
     read_rule
     simpa [rubi01_01_03_02Rule070XPowerTimesTwoBinomialPowersSubstitutionCorrectedNegativeBaseSample] using And.intro (And.intro h0 (And.intro h1 h2)) (And.intro h1 h3)
+
+/-- The substituted variable still requires a fractional power of the varying base `1 + x² = -3` at `x = 2i`. -/
+theorem rubi01_01_03_02Rule070XPowerTimesTwoBinomialPowersSubstitutionCorrectedPositiveBase_not_holds_complex : ¬rubi01_01_03_02Rule070XPowerTimesTwoBinomialPowersSubstitutionCorrectedPositiveBase.HoldsForAllExponentsWithHeads rubi01_01_03_02Rule070XPowerTimesTwoBinomialPowersSubstitutionCorrectedPositiveBase.heads .complex := by
+  intro h
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  let env := rubi01_01_03_02Rule070XPowerTimesTwoBinomialPowersSubstitutionCorrectedNegativeBaseSample
+  have L := InterpretationLaws.complexWithHeads E
+  have e0 : (2 * Complex.I) ^ 2 = -4 := by rw [mul_pow, Complex.I_sq]; norm_num
+  have e : (1 : ℂ) + (2 * Complex.I) ^ 2 = -3 := by rw [e0]; norm_num
+  have hc : ∀ c ∈ rubi01_01_03_02Rule070XPowerTimesTwoBinomialPowersSubstitutionCorrectedPositiveBase.conditions, ConditionHoldsWithPowers
+      (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) env c := by
+    intro k hk
+    simp only [rubi01_01_03_02Rule070XPowerTimesTwoBinomialPowersSubstitutionCorrectedPositiveBase, List.mem_cons, List.not_mem_nil, or_false] at hk
+    rcases hk with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> simp [env, rubi01_01_03_02Rule070XPowerTimesTwoBinomialPowersSubstitutionCorrectedNegativeBaseSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers]
+    · exact .inl (complexWithHeads_zero_lt_one _)
+    · exact .inl (complexWithHeads_zero_lt_one _)
+    · exact complexWithHeads_zero_lt_one _
+    · exact .inl (complexWithHeads_zero_lt_one _)
+  have hK : rubi01_01_03_02Rule070XPowerTimesTwoBinomialPowersSubstitutionCorrectedPositiveBase.ConstantsAreOffCuts E env := by
+    constants_off_cuts [rubi01_01_03_02Rule070XPowerTimesTwoBinomialPowersSubstitutionCorrectedPositiveBase, rubi01_01_03_02Rule070XPowerTimesTwoBinomialPowersSubstitutionCorrected, env, rubi01_01_03_02Rule070XPowerTimesTwoBinomialPowersSubstitutionCorrectedNegativeBaseSample]
+  have hF : ∀ v : ℂ, (PowerExtension.complexWithHeads E).powDefined v 1 →
+      (PowerExtension.complexWithHeads E).powDefined v 2 →
+      (PowerExtension.complexWithHeads E).powDefined (1 + (PowerExtension.complexWithHeads E).pow v 2) 1 →
+      (PowerExtension.complexWithHeads E).powDefined (1 + -(PowerExtension.complexWithHeads E).pow v 2) 1 →
+      TermIsDefined (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
+        (Function.update env "x" v) rubi01_01_03_02Rule070XPowerTimesTwoBinomialPowersSubstitutionCorrectedPositiveBase.body := by
+    intro v h0 h1 h2 h3
+    simp only [rubi01_01_03_02Rule070XPowerTimesTwoBinomialPowersSubstitutionCorrectedPositiveBase, rubi01_01_03_02Rule070XPowerTimesTwoBinomialPowersSubstitutionCorrected]
+    read_rule
+    simpa [env, rubi01_01_03_02Rule070XPowerTimesTwoBinomialPowersSubstitutionCorrectedNegativeBaseSample] using And.intro (And.intro h0 (And.intro h1 h2)) (And.intro h1 h3)
+  refine new_variable_defined_at (x := "x") (g := quotientByRootPair) h ⟨rfl, rfl, rfl⟩ rfl rfl hE rfl env hK (2 * Complex.I) hc ?_ ?_
+  · have k1 : ContinuousAt (fun v : ℂ => 1 + v ^ 2) (2 * Complex.I) := by fun_prop
+    have k2 : ContinuousAt (fun v : ℂ => 1 + -v ^ 2) (2 * Complex.I) := by fun_prop
+    filter_upwards [isOpen_ne.mem_nhds (show 2 * Complex.I ≠ 0 by simp), k1.eventually_ne (show (1 : ℂ) + (2 * Complex.I) ^ 2 ≠ 0 by rw [e]; norm_num),
+      k2.eventually_ne (show (1 : ℂ) + -(2 * Complex.I) ^ 2 ≠ 0 by rw [e0]; norm_num)] with v h1 h2 h3
+    refine (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.2 (hF v (.inr ⟨h1, 1, by simp⟩) (.inr ⟨h1, 2, by simp⟩) (.inr ⟨?_, 1, by simp⟩) (.inr ⟨?_, 1, by simp⟩))
+    · change (1 : ℂ) + v ^ (2 : ℂ) ≠ 0
+      exact_mod_cast h2
+    · change (1 : ℂ) + -v ^ (2 : ℂ) ≠ 0
+      exact_mod_cast h3
+  · intro hg
+    have h := (L.evalWithPowers_eq_exprValue_and_defined_iff _ _).2.1 hg
+    simp only [quotientByRootPair, firstBinomialInX, secondBinomialInX, halfInverse] at h
+    read_rule at h
+    simp only [env, rubi01_01_03_02Rule070XPowerTimesTwoBinomialPowersSubstitutionCorrectedNegativeBaseSample, one_mul, String.reduceEq, ite_true, ite_false] at h
+    have e2 : (1 : ℂ) + (PowerExtension.complexWithHeads E).pow (2 * Complex.I) 2 = -3 := by
+      change (1 : ℂ) + (2 * Complex.I) ^ (2 : ℂ) = -3
+      rw [← e]; norm_cast
+    rw [e2] at h
+    have h3 : ¬(PowerExtension.complexWithHeads E).powDefined (-3) (2 * 2 : ℂ)⁻¹ := fun h => by
+      rcases h with h | ⟨-, k, hk⟩
+      · rcases h with h | h <;> norm_num at h
+      · exact two_inv_ne_int (2 * k) (by push_cast; rw [← hk]; norm_num)
+    exact h.1.1.2.2.elim (fun h => absurd h.1 (by decide)) h3
+
 
 /-- Over ℝ, where `a₁ + b₁ x^n > 0` and `a₂ + b₂ x^n > 0`: every `n ≠ 0`, `m` and `p`. If `p + (m + 1)/(2 n)` is no integer, `a₁` and `a₂` are positive. -/
 def rubi01_01_03_02Rule072XPowerTimesTwoBinomialPowersSubstitutionCorrectedPositiveBase : CalculusRule := { rubi01_01_03_02Rule072XPowerTimesTwoBinomialPowersSubstitutionCorrected with
