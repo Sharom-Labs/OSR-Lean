@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Refutations
 public import OSR.Rubi.Chapter01.Section01_01_02_03.StatedRules008To052
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_01_02_03.ProofsRules008To049InClosedForm -- shake: keep (proof discovery)
@@ -214,6 +215,47 @@ theorem rubi01_01_02_03Rule035SqrtQuadraticBinomialOverQuadraticBinomialToThreeH
   · exact neg_ne_zero.mpr Complex.I_ne_zero hV
   · exact hc0 hV
 
+theorem rubi01_01_02_03Rule035SqrtQuadraticBinomialOverQuadraticBinomialToThreeHalvesClosedForm_not_holds_with_principal_values :
+    ¬ CalculusRule.HoldsWithPrincipalValuesWithHeads rubi01_01_02_03Rule035SqrtQuadraticBinomialOverQuadraticBinomialToThreeHalvesClosedForm.heads rubi01_01_02_03Rule035SqrtQuadraticBinomialOverQuadraticBinomialToThreeHalvesClosedForm .complex := by
+  intro h
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  let env : String → ℂ := fun v => if v = "b" then 2 * Complex.I else if v = "d" then Complex.I / 2 else Complex.I
+  let I := FieldInterpretation.complex.withHeadInterpretation E
+  let P := PowerExtension.complexWithHeads E
+  have K := PowerDerivativeLaws.complexWithHeads E
+  have hb : 2 * Complex.I * Complex.I⁻¹ = 2 := by field_simp [Complex.I_ne_zero]
+  have hd : Complex.I / 2 * Complex.I⁻¹ = 2⁻¹ := by field_simp [Complex.I_ne_zero]
+  have hc : ∀ c ∈ rubi01_01_02_03Rule035SqrtQuadraticBinomialOverQuadraticBinomialToThreeHalvesClosedForm.conditions, ConditionHoldsWithPowers I P env c := by
+    norm_num [rubi01_01_02_03Rule035SqrtQuadraticBinomialOverQuadraticBinomialToThreeHalvesClosedForm, env, I, P, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
+      K.pow_neg_one, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex, hb, hd, Complex.I_ne_zero]
+  have eA : Complex.I + 2 * Complex.I * Complex.I ^ 2 = -Complex.I := by rw [Complex.I_sq]; ring
+  have eB : Complex.I + Complex.I / 2 * Complex.I ^ 2 = Complex.I / 2 := by rw [Complex.I_sq]; ring
+  have sA : Complex.I + 2 * Complex.I * Complex.I ^ 2 ∈ Complex.slitPlane := by
+    rw [eA]; norm_num [Complex.mem_slitPlane_iff]
+  have sB : Complex.I + Complex.I / 2 * Complex.I ^ 2 ∈ Complex.slitPlane := by
+    rw [eB]; norm_num [Complex.mem_slitPlane_iff, Complex.div_im, Complex.normSq_apply]
+  have hF : ∀ᶠ x in 𝓝 Complex.I, DefinedWithPowers I P (Function.update env "x" x) rubi01_01_02_03Rule035SqrtQuadraticBinomialOverQuadraticBinomialToThreeHalvesClosedForm.body := by
+    filter_upwards [quadratic_slit_near sA, quadratic_slit_near sB] with x hA hB
+    have h0 := Complex.slitPlane_ne_zero hB
+    norm_num [rubi01_01_02_03Rule035SqrtQuadraticBinomialOverQuadraticBinomialToThreeHalvesClosedForm, env, I, P, DefinedWithPowers, evalWithPowers, K.pow_two, K.pow_neg_one,
+      FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex, intValue?_neg_one_complex,
+      intValue?_two_complex, PowerExtension.complexWithHeads, hA, hB, Complex.cpow_ne_zero_iff, h0]
+  have bad := (h.antiderivative_at ⟨rfl, rfl, rfl⟩ hE env (by constants_off_cuts [rubi01_01_02_03Rule035SqrtQuadraticBinomialOverQuadraticBinomialToThreeHalvesClosedForm, env]) hc Complex.I hF).1.self_of_nhds
+  simp [rubi01_01_02_03Rule035SqrtQuadraticBinomialOverQuadraticBinomialToThreeHalvesClosedForm, env, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers,
+    K.pow_neg_one, K.pow_two, intValue?_neg_one_complex, intValue?_two_complex, FieldInterpretation.complex,
+    FieldInterpretation.withHeadInterpretation, hb, hd, eA, eB, Complex.I_ne_zero] at bad
+  have eA' : Complex.I + -(2 * Complex.I) = -Complex.I := by ring
+  have eB' : Complex.I + -(Complex.I / 2) = Complex.I / 2 := by ring
+  have hc0 : Complex.I / 2 ≠ 0 := div_ne_zero Complex.I_ne_zero (by norm_num)
+  have ratio : -(Complex.I * (-Complex.I) * ((Complex.I / 2)⁻¹ * Complex.I)) = -2 := by
+    rw [← Complex.inv_I]
+    field_simp [Complex.I_ne_zero]
+  have hV := bad.1.2.1.2.2
+  rw [eA', eB', ratio] at hV
+  rcases hV with hV | hV | hV
+  · norm_num [Complex.mem_slitPlane_iff] at hV
+  · exact neg_ne_zero.mpr Complex.I_ne_zero hV
+  · exact hc0 hV
 
 /-- At `a = c = d = i`, `b = 2i`, `x = 2i`, the body radicands are off their cuts,
 and the elliptic radicand is positive, but the arctangent radicand is negative. -/

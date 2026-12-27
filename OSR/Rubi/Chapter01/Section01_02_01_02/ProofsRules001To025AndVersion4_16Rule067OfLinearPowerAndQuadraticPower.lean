@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Refutations
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules001To088AndUnreleasedRules129To137AndVersion4_16Rules001To128
 public import OSR.Toolkit.General
 public import OSR.Toolkit.LinearCombinationFunctions
@@ -71,6 +72,21 @@ theorem rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingNondegenera
     simp [rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingNondegenerate, env]
     filter_upwards with v using Or.inl ⟨2, Toolkit.intValue_two_of_field, by norm_num⟩
   have hI := ((h env hcs (1) hF).1 _ List.mem_cons_self).self_of_nhds
+  simp [rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingNondegenerate, env] at hI
+
+theorem rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingNondegenerate_not_holds_with_principal_values : ¬rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingNondegenerate.HoldsWithPrincipalValues .complex :=
+  by
+  intro h
+  let env : String → ℂ := fun s => if s = "d" then 1 else if s = "a" then 1 else 0
+  have hcs : ∀ c ∈ rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingNondegenerate.conditions, ConditionHoldsWithPowers FieldInterpretation.complex PowerExtension.complex env
+    c := by
+    simp [rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingNondegenerate, env]
+    exact ⟨⟨2, Toolkit.intValue_two_of_field, by norm_num⟩, 0, (intValue?_eq_some_iff _ _).2 (by simp)⟩
+  have hF : ∀ᶠ v in 𝓝 (1 : ℂ), DefinedWithPowers FieldInterpretation.complex PowerExtension.complex (Function.update env "x" v)
+      rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingNondegenerate.body := by
+    simp [rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingNondegenerate, env]
+    filter_upwards with v using Or.inl ⟨2, Toolkit.intValue_two_of_field, by norm_num⟩
+  have hI := ((h.reduction_at rfl env (by constants_off_cuts [rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingNondegenerate, env]) hcs (1) hF).1 _ List.mem_cons_self).self_of_nhds
   simp [rubi01_02_01_02Rule001LinearPowerTimesQuadraticPowerRewritingNondegenerate, env] at hI
 
 end

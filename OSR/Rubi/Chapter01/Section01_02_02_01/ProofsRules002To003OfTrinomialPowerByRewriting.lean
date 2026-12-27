@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Refutations
 public import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsSqrtQuarticSubstitutionComplex -- shake: keep (export reads the proof through this layout module)
 public import OSR.Toolkit.General
 public import OSR.Toolkit.LinearCombination
@@ -116,6 +117,28 @@ theorem rubi01_02_02_01Rule003FunctionTimesTrinomialPowerRewritingNondegenerate_
       Function.update]
     exact ⟨hn.mono fun x h => Or.inr ⟨h, 1, by simp⟩, hn.mono fun x h => Or.inr ⟨h, 2, by simp⟩⟩
   have hI := ((h env hcs 1 hF).1 _ List.mem_cons_self).self_of_nhds
+  simp [rubi01_02_02_01Rule003FunctionTimesTrinomialPowerRewritingNondegenerate, DefinedWithPowers, evalWithPowers,
+      PowerExtension.complex, FieldInterpretation.complex, env,
+      Function.update] at hI
+
+theorem rubi01_02_02_01Rule003FunctionTimesTrinomialPowerRewritingNondegenerate_not_holds_with_principal_values :
+    ¬rubi01_02_02_01Rule003FunctionTimesTrinomialPowerRewritingNondegenerate.HoldsWithPrincipalValues .complex := by
+  intro h
+  let env : String → ℂ := fun s =>
+    if s = "a" ∨ s = "n" ∨ s = "u" then 1 else if s = "n2" then 2 else 0
+  have hcs : ∀ c ∈ rubi01_02_02_01Rule003FunctionTimesTrinomialPowerRewritingNondegenerate.conditions, ConditionHoldsWithPowers FieldInterpretation.complex PowerExtension.complex env
+    c := by
+    simp [rubi01_02_02_01Rule003FunctionTimesTrinomialPowerRewritingNondegenerate, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
+      PowerExtension.complex, FieldInterpretation.complex, env]
+    exact ⟨⟨2, (intValue?_eq_some_iff _ _).2 (by norm_num), by norm_num⟩, 0, (intValue?_eq_some_iff _ _).2 (by simp)⟩
+  have hF : ∀ᶠ v in 𝓝 (1 : ℂ), DefinedWithPowers FieldInterpretation.complex PowerExtension.complex
+      (Function.update env "x" v) rubi01_02_02_01Rule003FunctionTimesTrinomialPowerRewritingNondegenerate.body := by
+    have hn : ∀ᶠ x in 𝓝 (1 : ℂ), x ≠ 0 := eventually_ne_nhds one_ne_zero
+    simp [rubi01_02_02_01Rule003FunctionTimesTrinomialPowerRewritingNondegenerate, DefinedWithPowers, evalWithPowers,
+      PowerExtension.complex, FieldInterpretation.complex, env,
+      Function.update]
+    exact ⟨hn.mono fun x h => Or.inr ⟨h, 1, by simp⟩, hn.mono fun x h => Or.inr ⟨h, 2, by simp⟩⟩
+  have hI := ((h.reduction_at rfl env (by constants_off_cuts [rubi01_02_02_01Rule003FunctionTimesTrinomialPowerRewritingNondegenerate, env]) hcs 1 hF).1 _ List.mem_cons_self).self_of_nhds
   simp [rubi01_02_02_01Rule003FunctionTimesTrinomialPowerRewritingNondegenerate, DefinedWithPowers, evalWithPowers,
       PowerExtension.complex, FieldInterpretation.complex, env,
       Function.update] at hI

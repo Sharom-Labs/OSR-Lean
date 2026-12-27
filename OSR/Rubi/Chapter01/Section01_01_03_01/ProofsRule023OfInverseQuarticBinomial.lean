@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Refutations
 public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules023To026AndVersion4_16Rule022
 public import OSR.Toolkit.RuleApplicability
 import OSR.FractionalPower.WithExt
@@ -216,6 +217,42 @@ theorem rubi01_01_03_01Rule023OneOverSqrtQuarticBinomialClosedForm_not_holds_com
     change (1 : ℂ) ^ ((4 : ℂ)⁻¹ : ℂ) = 1
     simp
   have bad := (h.2 E hE env hc t hF).1.self_of_nhds
+  simp [rubi01_01_03_01Rule023OneOverSqrtQuarticBinomialClosedForm, env, DefinedWithPowers,
+    DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, complex_pow4,
+    K.pow_neg_one, K.pow_two, intValue?_neg_one_complex, intValue?_two_complex, show (PowerExtension.complexWithHeads E).pow (1 : ℂ) 4⁻¹ = 1 from hq,
+    FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation] at bad
+  have h2 : t ^ 2 = -4 := by dsimp [t]; rw [mul_pow, Complex.I_sq]; norm_num
+  have hx : 1 + t ^ 2 ∈ Complex.slitPlane := bad.2.1.2
+  rw [h2] at hx
+  norm_num [Complex.mem_slitPlane_iff] at hx
+
+theorem rubi01_01_03_01Rule023OneOverSqrtQuarticBinomialClosedForm_not_holds_with_principal_values :
+    ¬ CalculusRule.HoldsWithPrincipalValuesWithHeads rubi01_01_03_01Rule023OneOverSqrtQuarticBinomialClosedForm.heads
+      rubi01_01_03_01Rule023OneOverSqrtQuarticBinomialClosedForm .complex := by
+  intro h
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  let env : String → ℂ := fun _ => 1
+  let t : ℂ := 2 * Complex.I
+  let I := FieldInterpretation.complex.withHeadInterpretation E
+  let P := PowerExtension.complexWithHeads E
+  have K := PowerDerivativeLaws.complexWithHeads E
+  have hc : ∀ c ∈ rubi01_01_03_01Rule023OneOverSqrtQuarticBinomialClosedForm.conditions,
+      ConditionHoldsWithPowers I P env c := by
+    norm_num [rubi01_01_03_01Rule023OneOverSqrtQuarticBinomialClosedForm, env, I, P, ConditionHoldsWithPowers,
+      DefinedWithPowers, evalWithPowers, K.pow_neg_one, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex]
+  have h4 : t ^ 4 = 16 := by dsimp [t]; rw [mul_pow, show Complex.I ^ 4 = (Complex.I ^ 2) ^ 2 by ring, Complex.I_sq]; norm_num
+  have ht : 1 + t ^ 4 ∈ Complex.slitPlane := by rw [h4]; exact Or.inl (by norm_num)
+  have hF : ∀ᶠ x in 𝓝 t, DefinedWithPowers I P (Function.update env "x" x)
+      rubi01_01_03_01Rule023OneOverSqrtQuarticBinomialClosedForm.body := by
+    filter_upwards [inverse_quartic_sample_slit_near ht] with x hx
+    norm_num [rubi01_01_03_01Rule023OneOverSqrtQuarticBinomialClosedForm, env, I, P, DefinedWithPowers,
+      evalWithPowers, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
+      intValue?_neg_one_complex, intValue?_two_complex, complex_pow4,
+      hx, Heads.sqrt_ne_zero_of_mem_slitPlane hx]
+  have hq : P.pow (1 : ℂ) (4 : ℂ)⁻¹ = 1 := by
+    change (1 : ℂ) ^ ((4 : ℂ)⁻¹ : ℂ) = 1
+    simp
+  have bad := (h.antiderivative_at ⟨rfl, rfl, rfl⟩ hE env (by constants_off_cuts [rubi01_01_03_01Rule023OneOverSqrtQuarticBinomialClosedForm, env]) hc t hF).1.self_of_nhds
   simp [rubi01_01_03_01Rule023OneOverSqrtQuarticBinomialClosedForm, env, DefinedWithPowers,
     DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, complex_pow4,
     K.pow_neg_one, K.pow_two, intValue?_neg_one_complex, intValue?_two_complex, show (PowerExtension.complexWithHeads E).pow (1 : ℂ) 4⁻¹ = 1 from hq,

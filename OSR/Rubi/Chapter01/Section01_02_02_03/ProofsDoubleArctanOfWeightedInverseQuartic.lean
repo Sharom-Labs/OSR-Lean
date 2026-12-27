@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Refutations
 public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules034To106
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsBoundedWeightedInverseQuartic -- shake: keep (proof discovery)
@@ -495,6 +496,44 @@ theorem rubi01_02_02_03Rule048QuadraticBinomialOverSqrtQuarticBinomialClosedForm
   rw [h2] at hx
   norm_num [Complex.mem_slitPlane_iff] at hx
 
+theorem rubi01_02_02_03Rule048QuadraticBinomialOverSqrtQuarticBinomialClosedForm_not_holds_with_principal_values :
+    ¬ CalculusRule.HoldsWithPrincipalValuesWithHeads rubi01_02_02_03Rule048QuadraticBinomialOverSqrtQuarticBinomialClosedForm.heads
+      rubi01_02_02_03Rule048QuadraticBinomialOverSqrtQuarticBinomialClosedForm .complex := by
+  intro h
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  let env := weightedTrinomialArctanSample
+  let t : ℂ := 2 * Complex.I
+  let I := FieldInterpretation.complex.withHeadInterpretation E
+  let P := PowerExtension.complexWithHeads E
+  have K := PowerDerivativeLaws.complexWithHeads E
+  have hc : ∀ c ∈ rubi01_02_02_03Rule048QuadraticBinomialOverSqrtQuarticBinomialClosedForm.conditions,
+      ConditionHoldsWithPowers I P env c := by
+    norm_num [rubi01_02_02_03Rule048QuadraticBinomialOverSqrtQuarticBinomialClosedForm, env, weightedTrinomialArctanSample, I, P, ConditionHoldsWithPowers,
+      DefinedWithPowers, evalWithPowers, K.pow_neg_one, K.pow_two, FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex,
+      show (PowerExtension.complexWithHeads E).pow (1 : ℂ) 4⁻¹ = 1 by change (1 : ℂ) ^ ((4 : ℂ)⁻¹ : ℂ) = 1; simp,
+      PowerExtension.complexWithHeads, Complex.one_mem_slitPlane]
+  have h4 : t ^ 4 = 16 := by dsimp [t]; rw [mul_pow, show Complex.I ^ 4 = (Complex.I ^ 2) ^ 2 by ring, Complex.I_sq]; norm_num
+  have ht : 1 + t ^ 4 ∈ Complex.slitPlane := by rw [h4]; exact Or.inl (by norm_num)
+  have hF : ∀ᶠ x in 𝓝 t, DefinedWithPowers I P (Function.update env "x" x)
+      rubi01_02_02_03Rule048QuadraticBinomialOverSqrtQuarticBinomialClosedForm.body := by
+    filter_upwards [weighted_binomial_arctan_sample_slit_near ht] with x hx
+    norm_num [rubi01_02_02_03Rule048QuadraticBinomialOverSqrtQuarticBinomialClosedForm, env, weightedTrinomialArctanSample, I, P, DefinedWithPowers,
+      evalWithPowers, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
+      intValue?_neg_one_complex, intValue?_two_complex, complex_pow4,
+      hx, Heads.sqrt_ne_zero_of_mem_slitPlane hx]
+  have hq : P.pow (1 : ℂ) (4 : ℂ)⁻¹ = 1 := by
+    change (1 : ℂ) ^ ((4 : ℂ)⁻¹ : ℂ) = 1
+    simp
+  have bad := (h.antiderivative_at ⟨rfl, rfl, rfl⟩ hE env (by constants_off_cuts [rubi01_02_02_03Rule048QuadraticBinomialOverSqrtQuarticBinomialClosedForm, env, weightedTrinomialArctanSample]) hc t hF).1.self_of_nhds
+  simp [rubi01_02_02_03Rule048QuadraticBinomialOverSqrtQuarticBinomialClosedForm, env, weightedTrinomialArctanSample, DefinedWithPowers,
+    DefinedArgumentsWithPowers, evalWithPowers, evalArgumentsWithPowers, complex_pow4,
+    K.pow_neg_one, K.pow_two, intValue?_neg_one_complex, intValue?_two_complex, show (PowerExtension.complexWithHeads E).pow (1 : ℂ) 4⁻¹ = 1 from hq,
+    FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation] at bad
+  have h2 : t ^ 2 = -4 := by dsimp [t]; rw [mul_pow, Complex.I_sq]; norm_num
+  have hx : 1 + t ^ 2 ∈ Complex.slitPlane := bad.2.2.1.2
+  rw [h2] at hx
+  norm_num [Complex.mem_slitPlane_iff] at hx
+
 /-- The arctangent radicand for the quartic over a squared quadratic. -/
 def quadraticDenominatorQuarticArctanCut : Expr :=
   let q := Expr.app2 .root (.app2 .mul (.var "e") (.pow (.var "d") (.int (-1)))) (.int 2)
@@ -703,6 +742,25 @@ theorem rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredCl
   have ht : 1 + -3 * t ^ 2 + t ^ 4 ∈ Complex.slitPlane := by rw [h2, h4]; exact Or.inl (by norm_num)
   have hF := quadratic_denominator_sample_body E (t := t) (by rw [h2]; norm_num) ht
   have bad := (h.2 E hE quadraticDenominatorArctanSample (quadratic_denominator_sample_conditions E) t hF).1.self_of_nhds
+  have K := PowerDerivativeLaws.complexWithHeads E
+  have hs : ComplexFunctions.sqrt (1 : ℂ) = 1 := by simp [ComplexFunctions.sqrt]
+  norm_num [rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredClosedForm, quadraticDenominatorArctanSample, DefinedWithPowers, DefinedArgumentsWithPowers,
+    evalWithPowers, evalArgumentsWithPowers, K.pow_neg_one, K.pow_two, complex_pow4, hs,
+    FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, intValue?_two_complex] at bad
+  have hx : 1 + t ^ 2 ∈ Complex.slitPlane := bad.2.1
+  rw [h2] at hx
+  norm_num [Complex.mem_slitPlane_iff] at hx
+
+theorem rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredClosedForm_not_holds_with_principal_values :
+    ¬ CalculusRule.HoldsWithPrincipalValuesWithHeads rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredClosedForm.heads rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredClosedForm .complex := by
+  intro h
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  let t : ℂ := 2 * Complex.I
+  have h2 : t ^ 2 = -4 := by dsimp [t]; rw [mul_pow, Complex.I_sq]; norm_num
+  have h4 : t ^ 4 = 16 := by rw [show t ^ 4 = (t ^ 2) ^ 2 by ring, h2]; norm_num
+  have ht : 1 + -3 * t ^ 2 + t ^ 4 ∈ Complex.slitPlane := by rw [h2, h4]; exact Or.inl (by norm_num)
+  have hF := quadratic_denominator_sample_body E (t := t) (by rw [h2]; norm_num) ht
+  have bad := (h.antiderivative_at ⟨rfl, rfl, rfl⟩ hE quadraticDenominatorArctanSample (by constants_off_cuts [rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredClosedForm, quadraticDenominatorArctanSample]) (quadratic_denominator_sample_conditions E) t hF).1.self_of_nhds
   have K := PowerDerivativeLaws.complexWithHeads E
   have hs : ComplexFunctions.sqrt (1 : ℂ) = 1 := by simp [ComplexFunctions.sqrt]
   norm_num [rubi01_02_02_03Rule096SqrtQuarticTrinomialOverQuadraticBinomialSquaredClosedForm, quadraticDenominatorArctanSample, DefinedWithPowers, DefinedArgumentsWithPowers,

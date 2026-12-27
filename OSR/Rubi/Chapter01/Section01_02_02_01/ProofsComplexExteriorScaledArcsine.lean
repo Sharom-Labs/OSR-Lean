@@ -1,5 +1,6 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Refutations
 public import OSR.Rubi.Chapter01.Section01_02_02_01.StatedRules014To041
 public import OSR.Toolkit.EllipticExteriorScaledArcsine
 public import OSR.Toolkit.RuleApplicability
@@ -256,6 +257,23 @@ theorem rubi01_02_02_01Rule036OneOverSqrtQuarticTrinomialClosedForm_not_holds_co
     FieldInterpretation.withHeadInterpretation, intValue?_two_complex, intValue?_neg_one_complex,
     exterior_sample_sqrt_nine, exterior_sample_t_sq, exterior_sample_t_four, Complex.mem_slitPlane_iff] at bad
 
+theorem rubi01_02_02_01Rule036OneOverSqrtQuarticTrinomialClosedForm_not_holds_with_principal_values :
+    ¬ CalculusRule.HoldsWithPrincipalValuesWithHeads rubi01_02_02_01Rule036OneOverSqrtQuarticTrinomialClosedForm.heads rubi01_02_02_01Rule036OneOverSqrtQuarticTrinomialClosedForm .complex := by
+  intro h
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  have K := PowerDerivativeLaws.complexWithHeads E
+  have hc : ∀ c ∈ rubi01_02_02_01Rule036OneOverSqrtQuarticTrinomialClosedForm.conditions, ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
+      (PowerExtension.complexWithHeads E) exteriorSample c := by
+    norm_num [rubi01_02_02_01Rule036OneOverSqrtQuarticTrinomialClosedForm, exteriorSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
+      K.pow_two, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation]
+  have ht : -2 + ((2 : ℂ) * Complex.I) ^ 2 + ((2 : ℂ) * Complex.I) ^ 4 ∈ Complex.slitPlane := by
+    rw [exterior_sample_t_sq, exterior_sample_t_four]; exact Or.inl (by norm_num)
+  have bad := (h.antiderivative_at ⟨rfl, rfl, rfl⟩ hE exteriorSample (by constants_off_cuts [rubi01_02_02_01Rule036OneOverSqrtQuarticTrinomialClosedForm, exteriorSample]) hc _ (exterior_sample_body E ht)).1.self_of_nhds
+  norm_num [rubi01_02_02_01Rule036OneOverSqrtQuarticTrinomialClosedForm, exteriorSample, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers,
+    evalArgumentsWithPowers, K.pow_two, K.pow_neg_one, complex_pow4, FieldInterpretation.complex,
+    FieldInterpretation.withHeadInterpretation, intValue?_two_complex, intValue?_neg_one_complex,
+    exterior_sample_sqrt_nine, exterior_sample_t_sq, exterior_sample_t_four, Complex.mem_slitPlane_iff] at bad
+
 /-- The same coefficients and point also put the split-root rule's amplitude root on its cut. -/
 theorem rubi01_02_02_01Rule035OneOverSqrtQuarticTrinomialClosedForm_not_holds_complex :
     ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_01Rule035OneOverSqrtQuarticTrinomialClosedForm.heads rubi01_02_02_01Rule035OneOverSqrtQuarticTrinomialClosedForm .complex := by
@@ -270,6 +288,24 @@ theorem rubi01_02_02_01Rule035OneOverSqrtQuarticTrinomialClosedForm_not_holds_co
   have ht : -2 + ((2 : ℂ) * Complex.I) ^ 2 + ((2 : ℂ) * Complex.I) ^ 4 ∈ Complex.slitPlane := by
     rw [exterior_sample_t_sq, exterior_sample_t_four]; exact Or.inl (by norm_num)
   have bad := (h.2 E hE exteriorSample hc _ (exterior_sample_body E ht)).1.self_of_nhds
+  norm_num [rubi01_02_02_01Rule035OneOverSqrtQuarticTrinomialClosedForm, exteriorSample, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers,
+    evalArgumentsWithPowers, K.pow_two, K.pow_neg_one, complex_pow4, FieldInterpretation.complex,
+    FieldInterpretation.withHeadInterpretation, intValue?_two_complex, intValue?_neg_one_complex,
+    exterior_sample_sqrt_nine, exterior_sample_t_sq, exterior_sample_t_four, Complex.mem_slitPlane_iff] at bad
+
+theorem rubi01_02_02_01Rule035OneOverSqrtQuarticTrinomialClosedForm_not_holds_with_principal_values :
+    ¬ CalculusRule.HoldsWithPrincipalValuesWithHeads rubi01_02_02_01Rule035OneOverSqrtQuarticTrinomialClosedForm.heads rubi01_02_02_01Rule035OneOverSqrtQuarticTrinomialClosedForm .complex := by
+  intro h
+  obtain ⟨E, hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  have K := PowerDerivativeLaws.complexWithHeads E
+  have hc : ∀ c ∈ rubi01_02_02_01Rule035OneOverSqrtQuarticTrinomialClosedForm.conditions, ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
+      (PowerExtension.complexWithHeads E) exteriorSample c := by
+    norm_num [rubi01_02_02_01Rule035OneOverSqrtQuarticTrinomialClosedForm, exteriorSample, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers,
+      K.pow_two, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation, intValue?_two_complex,
+      exterior_sample_sqrt_nine, show intValue? (3 : ℂ) = some 3 from (intValue?_eq_some_iff _ _).mpr (by norm_num)]
+  have ht : -2 + ((2 : ℂ) * Complex.I) ^ 2 + ((2 : ℂ) * Complex.I) ^ 4 ∈ Complex.slitPlane := by
+    rw [exterior_sample_t_sq, exterior_sample_t_four]; exact Or.inl (by norm_num)
+  have bad := (h.antiderivative_at ⟨rfl, rfl, rfl⟩ hE exteriorSample (by constants_off_cuts [rubi01_02_02_01Rule035OneOverSqrtQuarticTrinomialClosedForm, exteriorSample]) hc _ (exterior_sample_body E ht)).1.self_of_nhds
   norm_num [rubi01_02_02_01Rule035OneOverSqrtQuarticTrinomialClosedForm, exteriorSample, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers,
     evalArgumentsWithPowers, K.pow_two, K.pow_neg_one, complex_pow4, FieldInterpretation.complex,
     FieldInterpretation.withHeadInterpretation, intValue?_two_complex, intValue?_neg_one_complex,
