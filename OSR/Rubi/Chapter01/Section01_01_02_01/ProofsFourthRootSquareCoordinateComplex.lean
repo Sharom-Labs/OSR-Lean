@@ -3,9 +3,8 @@ module
 public import OSR.Rubi.Chapter01.Section01_01_02_01.ProofsFourthRootSquareCoordinate
 import OSR.Toolkit.LocalSubstitution
 import OSR.Toolkit.LocallyConstantBases
-import OSR.Toolkit.QuotientByRoot
 import OSR.Toolkit.SquareRootRatio
-import OSR.Toolkit.SquareRootSubstitution
+import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section
 
