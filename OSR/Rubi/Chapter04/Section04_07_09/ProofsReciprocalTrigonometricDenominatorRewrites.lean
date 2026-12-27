@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules035To069
+public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules023To069
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.TrigReduction

@@ -1,20 +1,11 @@
 module
 
 public import OSR.Rubi.Chapter08.Section08_03.Lemmas
-public import OSR.Rubi.Chapter08.Section08_03.LemmasExpIntegralERecurrence
 public import OSR.Rubi.Chapter08.Section08_03.StatedRules001To027
-public import OSR.Toolkit.BranchCutLogarithm
-public import OSR.Toolkit.LogIntegral
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Stated.Common
-import OSR.Toolkit.BranchCutBody
-import OSR.Toolkit.BranchCutShapes
 import OSR.Toolkit.ElementaryDerivatives
-import OSR.Toolkit.ExcludedArguments
-import OSR.Toolkit.IntegralFunctionsAffine
-import OSR.Toolkit.LawsWithHeads
-import OSR.Toolkit.OffLogLaws
-import OSR.Toolkit.SubstitutionRule
+import OSR.Toolkit.PowerSubstitution
 
 @[expose] public section
 noncomputable section

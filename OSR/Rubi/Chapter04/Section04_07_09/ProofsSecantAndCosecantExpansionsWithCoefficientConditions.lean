@@ -1,11 +1,8 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules016To017OfLinearPowerByExpansion
-public import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules018To020OfLinearPowerByExpansion
-public import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules019To077OfLinearPowerByRewriting
 public import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules021To022OfLinearPowerByExpansion
 public import OSR.Rubi.Chapter04.Section04_07_09.ProofsRules031To032OfLinearPowerByExpansion
-import OSR.Decide
+public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules001To018OfLinearPowerByExpansion
 
 @[expose] public section
 noncomputable section

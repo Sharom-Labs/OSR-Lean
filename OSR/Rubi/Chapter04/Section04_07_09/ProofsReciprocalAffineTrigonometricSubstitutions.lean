@@ -1,8 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules032To079WithSinOrCosOfFunctionOrReciprocal
 public import OSR.FractionalPower.Toolkit
-import Mathlib.Analysis.Calculus.Deriv.Inv
+public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules032To079WithSinOrCosOfFunctionOrReciprocal
 import OSR.Toolkit.RealRule
 
 @[expose] public section

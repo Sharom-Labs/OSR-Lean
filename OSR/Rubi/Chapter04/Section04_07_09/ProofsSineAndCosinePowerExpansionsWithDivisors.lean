@@ -1,14 +1,9 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_07_09.ProofsRule001LinearPowerTimesSinPowerOverLinearInSinExpansion
-public import OSR.Rubi.Chapter04.Section04_07_09.ProofsRule002LinearPowerTimesCosPowerOverLinearInCosExpansion
-public import OSR.Rubi.Chapter04.Section04_07_09.ProofsRule011LinearPowerTimesCosPowerOverLinearInSinExpansion
-public import OSR.Rubi.Chapter04.Section04_07_09.ProofsRule012LinearPowerTimesSinPowerOverLinearInCosExpansion
-public import OSR.Rubi.Chapter04.Section04_07_09.ProofsRule025LinearPowerTimesCosPowerTimesSinPowerOverLinearInSinExpansion
-public import OSR.Rubi.Chapter04.Section04_07_09.ProofsRule026LinearPowerTimesSinPowerTimesCosPowerOverLinearInCosExpansion
+public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules001To018OfLinearPowerByExpansion
+public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules019To031OfLinearPowerByExpansion
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
-import OSR.Decide
 import OSR.Toolkit.TrigReduction
 
 @[expose] public section
