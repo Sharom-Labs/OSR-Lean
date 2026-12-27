@@ -153,4 +153,84 @@ theorem rubi04_05_04_01Rule031ExtractNestedPowerMagnitude_holds_real : rubi04_05
 theorem rubi04_05_04_01Rule031ExtractNestedPowerMagnitude_holds_complex : rubi04_05_04_01Rule031ExtractNestedPowerMagnitude.HoldsForAllExponents .complex :=
   rubi04_05_04_01Rule031ExtractNestedPowerMagnitude_holds_of_laws InterpretationLaws.complex MagnitudePowerTransfer.complex
 
+example :
+    let env : String → ℝ := fun k => if k = "x" then 0 else if k = "e" then 0 else 1
+    AllConditionsHold .real .real env rubi04_05_04_01Rule028ExtractNestedPowerMagnitude.conditions ∧
+    TermIsDefined .real .real env rubi04_05_04_01Rule028ExtractNestedPowerMagnitude.body := by
+  norm_num [rubi04_05_04_01Rule028ExtractNestedPowerMagnitude, rubi04_05_04_01Rule028SecPowerTimesQuadraticInSecRewriting,
+    AllConditionsHold, ConditionHolds, TermIsDefined, DefinedWithPowers, evalWithPowers, exprValue,
+    FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff,
+    RealFunctions.sec, RealFunctions.csc,
+    Real.sin_pi_div_two, Complex.sin_pi_div_two, Complex.ofReal_div]
+
+example :
+    let env : String → ℂ := fun k => if k = "x" then 0 else if k = "e" then 0 else 1
+    AllConditionsHold .complex .complex env rubi04_05_04_01Rule028ExtractNestedPowerMagnitude.conditions ∧
+    TermIsDefined .complex .complex env rubi04_05_04_01Rule028ExtractNestedPowerMagnitude.body := by
+  norm_num [rubi04_05_04_01Rule028ExtractNestedPowerMagnitude, rubi04_05_04_01Rule028SecPowerTimesQuadraticInSecRewriting,
+    AllConditionsHold, ConditionHolds, TermIsDefined, DefinedWithPowers, evalWithPowers, exprValue,
+    FieldInterpretation.complex, PowerExtension.complex, Complex.mem_slitPlane_iff,
+    ComplexFunctions.sec, ComplexFunctions.csc,
+    Real.sin_pi_div_two, Complex.sin_pi_div_two, Complex.ofReal_div]
+
+example :
+    let env : String → ℝ := fun k => if k = "x" then 0 else if k = "e" then Real.pi / 2 else 1
+    AllConditionsHold .real .real env rubi04_05_04_01Rule029ExtractNestedPowerMagnitude.conditions ∧
+    TermIsDefined .real .real env rubi04_05_04_01Rule029ExtractNestedPowerMagnitude.body := by
+  norm_num [rubi04_05_04_01Rule029ExtractNestedPowerMagnitude, rubi04_05_04_01Rule029CscPowerTimesQuadraticInCscRewriting,
+    AllConditionsHold, ConditionHolds, TermIsDefined, DefinedWithPowers, evalWithPowers, exprValue,
+    FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff,
+    RealFunctions.sec, RealFunctions.csc,
+    Real.sin_pi_div_two, Complex.sin_pi_div_two, Complex.ofReal_div]
+
+example :
+    let env : String → ℂ := fun k => if k = "x" then 0 else if k = "e" then Complex.ofReal (Real.pi / 2) else 1
+    AllConditionsHold .complex .complex env rubi04_05_04_01Rule029ExtractNestedPowerMagnitude.conditions ∧
+    TermIsDefined .complex .complex env rubi04_05_04_01Rule029ExtractNestedPowerMagnitude.body := by
+  norm_num [rubi04_05_04_01Rule029ExtractNestedPowerMagnitude, rubi04_05_04_01Rule029CscPowerTimesQuadraticInCscRewriting,
+    AllConditionsHold, ConditionHolds, TermIsDefined, DefinedWithPowers, evalWithPowers, exprValue,
+    FieldInterpretation.complex, PowerExtension.complex, Complex.mem_slitPlane_iff,
+    ComplexFunctions.sec, ComplexFunctions.csc,
+    Real.sin_pi_div_two, Complex.sin_pi_div_two, Complex.ofReal_div]
+
+example :
+    let env : String → ℝ := fun k => if k = "x" then 0 else if k = "e" then 0 else 1
+    AllConditionsHold .real .real env rubi04_05_04_01Rule030ExtractNestedPowerMagnitude.conditions ∧
+    TermIsDefined .real .real env rubi04_05_04_01Rule030ExtractNestedPowerMagnitude.body := by
+  norm_num [rubi04_05_04_01Rule030ExtractNestedPowerMagnitude, rubi04_05_04_01Rule030SecPowerTimesQuadraticBinomialInSecRewriting,
+    AllConditionsHold, ConditionHolds, TermIsDefined, DefinedWithPowers, evalWithPowers, exprValue,
+    FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff,
+    RealFunctions.sec, RealFunctions.csc,
+    Real.sin_pi_div_two, Complex.sin_pi_div_two, Complex.ofReal_div]
+
+example :
+    let env : String → ℂ := fun k => if k = "x" then 0 else if k = "e" then 0 else 1
+    AllConditionsHold .complex .complex env rubi04_05_04_01Rule030ExtractNestedPowerMagnitude.conditions ∧
+    TermIsDefined .complex .complex env rubi04_05_04_01Rule030ExtractNestedPowerMagnitude.body := by
+  norm_num [rubi04_05_04_01Rule030ExtractNestedPowerMagnitude, rubi04_05_04_01Rule030SecPowerTimesQuadraticBinomialInSecRewriting,
+    AllConditionsHold, ConditionHolds, TermIsDefined, DefinedWithPowers, evalWithPowers, exprValue,
+    FieldInterpretation.complex, PowerExtension.complex, Complex.mem_slitPlane_iff,
+    ComplexFunctions.sec, ComplexFunctions.csc,
+    Real.sin_pi_div_two, Complex.sin_pi_div_two, Complex.ofReal_div]
+
+example :
+    let env : String → ℝ := fun k => if k = "x" then 0 else if k = "e" then Real.pi / 2 else 1
+    AllConditionsHold .real .real env rubi04_05_04_01Rule031ExtractNestedPowerMagnitude.conditions ∧
+    TermIsDefined .real .real env rubi04_05_04_01Rule031ExtractNestedPowerMagnitude.body := by
+  norm_num [rubi04_05_04_01Rule031ExtractNestedPowerMagnitude, rubi04_05_04_01Rule031CscPowerTimesQuadraticBinomialInCscRewriting,
+    AllConditionsHold, ConditionHolds, TermIsDefined, DefinedWithPowers, evalWithPowers, exprValue,
+    FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff,
+    RealFunctions.sec, RealFunctions.csc,
+    Real.sin_pi_div_two, Complex.sin_pi_div_two, Complex.ofReal_div]
+
+example :
+    let env : String → ℂ := fun k => if k = "x" then 0 else if k = "e" then Complex.ofReal (Real.pi / 2) else 1
+    AllConditionsHold .complex .complex env rubi04_05_04_01Rule031ExtractNestedPowerMagnitude.conditions ∧
+    TermIsDefined .complex .complex env rubi04_05_04_01Rule031ExtractNestedPowerMagnitude.body := by
+  norm_num [rubi04_05_04_01Rule031ExtractNestedPowerMagnitude, rubi04_05_04_01Rule031CscPowerTimesQuadraticBinomialInCscRewriting,
+    AllConditionsHold, ConditionHolds, TermIsDefined, DefinedWithPowers, evalWithPowers, exprValue,
+    FieldInterpretation.complex, PowerExtension.complex, Complex.mem_slitPlane_iff,
+    ComplexFunctions.sec, ComplexFunctions.csc,
+    Real.sin_pi_div_two, Complex.sin_pi_div_two, Complex.ofReal_div]
+
 end OSR.Rubi

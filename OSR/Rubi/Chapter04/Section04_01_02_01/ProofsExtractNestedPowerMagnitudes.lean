@@ -83,4 +83,40 @@ theorem rubi04_01_02_01Rule099ExtractNestedPowerMagnitude_holds_real : rubi04_01
 theorem rubi04_01_02_01Rule099ExtractNestedPowerMagnitude_holds_complex : rubi04_01_02_01Rule099ExtractNestedPowerMagnitude.HoldsForAllExponents .complex :=
   rubi04_01_02_01Rule099ExtractNestedPowerMagnitude_holds_of_laws InterpretationLaws.complex MagnitudePowerTransfer.complex
 
+example :
+    let env : String → ℝ := fun k => if k = "x" then 0 else if k = "e" then Real.pi / 2 else 1
+    AllConditionsHold .real .real env rubi04_01_02_01Rule098ExtractNestedPowerMagnitude.conditions ∧
+    TermIsDefined .real .real env rubi04_01_02_01Rule098ExtractNestedPowerMagnitude.body := by
+  norm_num [rubi04_01_02_01Rule098ExtractNestedPowerMagnitude, rubi04_01_02_01Rule098PowerOfLinearInSinTimesSinPowerRewriting,
+    AllConditionsHold, ConditionHolds, TermIsDefined, DefinedWithPowers, evalWithPowers, exprValue,
+    FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff,
+    Real.sin_pi_div_two, Complex.sin_pi_div_two, Complex.ofReal_div]
+
+example :
+    let env : String → ℂ := fun k => if k = "x" then 0 else if k = "e" then Complex.ofReal (Real.pi / 2) else 1
+    AllConditionsHold .complex .complex env rubi04_01_02_01Rule098ExtractNestedPowerMagnitude.conditions ∧
+    TermIsDefined .complex .complex env rubi04_01_02_01Rule098ExtractNestedPowerMagnitude.body := by
+  norm_num [rubi04_01_02_01Rule098ExtractNestedPowerMagnitude, rubi04_01_02_01Rule098PowerOfLinearInSinTimesSinPowerRewriting,
+    AllConditionsHold, ConditionHolds, TermIsDefined, DefinedWithPowers, evalWithPowers, exprValue,
+    FieldInterpretation.complex, PowerExtension.complex, Complex.mem_slitPlane_iff,
+    Real.sin_pi_div_two, Complex.sin_pi_div_two, Complex.ofReal_div]
+
+example :
+    let env : String → ℝ := fun k => if k = "x" then 0 else if k = "e" then 0 else 1
+    AllConditionsHold .real .real env rubi04_01_02_01Rule099ExtractNestedPowerMagnitude.conditions ∧
+    TermIsDefined .real .real env rubi04_01_02_01Rule099ExtractNestedPowerMagnitude.body := by
+  norm_num [rubi04_01_02_01Rule099ExtractNestedPowerMagnitude, rubi04_01_02_01Rule099PowerOfLinearInCosTimesCosPowerRewriting,
+    AllConditionsHold, ConditionHolds, TermIsDefined, DefinedWithPowers, evalWithPowers, exprValue,
+    FieldInterpretation.real, PowerExtension.real, Complex.mem_slitPlane_iff,
+    Real.sin_pi_div_two, Complex.sin_pi_div_two, Complex.ofReal_div]
+
+example :
+    let env : String → ℂ := fun k => if k = "x" then 0 else if k = "e" then 0 else 1
+    AllConditionsHold .complex .complex env rubi04_01_02_01Rule099ExtractNestedPowerMagnitude.conditions ∧
+    TermIsDefined .complex .complex env rubi04_01_02_01Rule099ExtractNestedPowerMagnitude.body := by
+  norm_num [rubi04_01_02_01Rule099ExtractNestedPowerMagnitude, rubi04_01_02_01Rule099PowerOfLinearInCosTimesCosPowerRewriting,
+    AllConditionsHold, ConditionHolds, TermIsDefined, DefinedWithPowers, evalWithPowers, exprValue,
+    FieldInterpretation.complex, PowerExtension.complex, Complex.mem_slitPlane_iff,
+    Real.sin_pi_div_two, Complex.sin_pi_div_two, Complex.ofReal_div]
+
 end OSR.Rubi
