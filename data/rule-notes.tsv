@@ -6577,6 +6577,17 @@
 =6578	added: k/2 ∉ ℤ or k m ∈ ℤ, RUBI's rule can have no value without it
 =6579	Use the same root substitution at every rational order, including denominator one.
 =6580	range: the statement has RationalQ[n] in place of RUBI's tests (IGtQ[p, 1]; FractionQ[n]) and of the nonzero parameters of its pattern. At x=a=c=m=p=1 and b=n=0 the original excludes n=0 although the source is defined and the substitution is the identity. The nonintegrality test only prevents a rewriting loop. The denominator head still requires n to be rational.
+=6581	Express the hyperbolic base by the two exponentials of its original logarithmic argument, then take the unchanged outer power. This needs no parameter restriction and works also at b=1/2, c=2, n=0, p=1/3 and x=1, and over ℂ with c=−2 and n=1 at x=1 on the old logarithm cut.
+=6582	The exponential identity rewrites the base before the outer power, avoiding a split of a possibly negative or complex base. This works at a=b=d=e=1, p=1/3, m=−1 and x=2. The reciprocal denominator, when present, is already nonzero wherever the corresponding hyperbolic function is defined.
+=6583	Split the hyperbolic factor into the two exponentials of the original argument, leaving the logarithmic weight intact. This works at a=c=d=e=f=g=h=m=n=1, b=1/2, q=3/4 and x=2. Neither exponent integrality nor factoring a power across a logarithm cut is needed.
+=6584	Changing to y=c+d x keeps (e+f(y−c)/d)^m intact, so no branch-sensitive extraction of d^m is required. The parameter tests are unnecessary, except d≠0 for the inverse and the Jacobian. The substitution works at a=b=e=f=1, c=2, d=−1, m=1/2, n=3/4, p=1/3 and x=1/4. If d=0 with the other parameters unchanged, the integrand still has values but the displayed inverse and Jacobian do not.
+=6585	The identity tanh v = 1−2/(1+exp(2v)) gives the same product even at b=d=1, a=c=1 and x=1/4. Its denominator is nonzero wherever tanh v is defined, since it equals 2 exp(v) cosh(v). No slope condition remains.
+=6586	For y=1/(c+d x), the integrand’s definedness gives c+d x≠0, and the written Jacobian factor requires d≠0. The exponent need not be integral or positive: take a=c=d=1, n=−1/2 and x=1/4. At d=0 with the other values unchanged the integrand has values but the factor −1/d does not.
+=6587	conditions: No selection tests remain. Distributivity splits the sum under the integral. The free factors remain arbitrary functions of x, and the same defined factors occur in the two residual integrals.
+=6588	range: the statement has no condition in place of RUBI's tests (IGtQ[Multiply[p, Power[2, -1]], 0]) and of the nonzero parameters of its pattern. No selection test remains. The source power already supplies the domain for shifting the tangent or cotangent exponent by two, and the expansion uses sec² = 1 + tan² or csc² = 1 + cot².
+=6589	conditions: No selection tests remain. Write v = w + k with arbitrary w(x) and constant k. The shift by one preserves the source power domain. The sine or cosine of k is a coefficient outside an integral: replacing k by π/4+x with w=π/4, n=1, at x=0 gives a nonzero derivative of that coefficient. The residual primitive can have value 1 there, giving an extra term in the derivative.
+=6590	range: the statement has no condition in place of RUBI's tests (IGtQ[m, 0]) and of the nonzero parameters of its pattern. No selection test remains. Multiplying the written denominator by the nonzero square of cosine or sine and applying the double-angle identity gives the denominator in the residual integral.
+=6591	range: the statement has no condition in place of RUBI's tests (IGtQ[m, 0]; NeQ[Add[a, b], 0]; NeQ[Add[a, c], 0]) and of the nonzero parameters of its pattern. No selection test remains. Multiplying the written denominator by the nonzero square of cosine or sine and applying the double-angle identity gives the denominator in the residual integral.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -22366,3 +22377,41 @@ integration.rubi02_03UnreleasedRule107PolynomialTimesLinearPowerTimesExpRewritin
 integration.rubi02_03UnreleasedRule107PolynomialTimesLinearPowerTimesExpRewritingDefinedFlattenedOrder	=6577	range: the statement has Or[Not[IntegerQ[Multiply[k, Power[2, -1]]]], IntegerQ[Multiply[k, m]]] in place of RUBI's tests (PolynomialQ[w, x]; LinearQ[v, x]; PowerOfLinearQ[u, x]; Not[IntegerQ[m]]) and of the nonzero parameters of its pattern. At d=−1, e=1, x=0, k=2 and m=−1 the flattened exponent −2 is integral; the existing complex cut and the nonintegrality test exclude this valid point. With m=1/4 instead, the nested power remains 1 but the flattened square root is undefined at −1.	=6578
 integration.rubi05_03_02Rule017XPowerTimesPowerOfLinearInArctanOfXPowerSubstitutionEveryRationalOrder	=6579	=6580
 integration.rubi05_03_02Rule018XPowerTimesPowerOfLinearInArccotOfXPowerSubstitutionEveryRationalOrder	=6579	=6580
+integration.rubi06_07_08Rule001PowerOfSinhOfLogOfXPowerRewritingWithExponentialBase	=6581
+integration.rubi06_07_08Rule002PowerOfCoshOfLogOfXPowerRewritingWithExponentialBase	=6581
+integration.rubi06_07_08Rule007PowerOfSinhOfLinearInLogRewritingWithExponentialBase	=6582
+integration.rubi06_07_08Rule008PowerOfCoshOfLinearInLogRewritingWithExponentialBase	=6582
+integration.rubi06_07_08Rule019XPowerTimesPowerOfSinhOfLinearInLogRewritingWithExponentialBase	=6582
+integration.rubi06_07_08Rule020XPowerTimesPowerOfCoshOfLinearInLogRewritingWithExponentialBase	=6582
+integration.rubi06_07_08Rule039PowerOfSechOfLinearInLogRewritingWithExponentialBase	=6582
+integration.rubi06_07_08Rule040PowerOfCschOfLinearInLogRewritingWithExponentialBase	=6582
+integration.rubi06_07_08Rule045XPowerTimesPowerOfSechOfLinearInLogRewritingWithExponentialBase	=6582
+integration.rubi06_07_08Rule046XPowerTimesPowerOfCschOfLinearInLogRewritingWithExponentialBase	=6582
+integration.rubi06_07_08Rule027PowerOfLinearInLogOfXPowerTimesSinhOfLinearInLogOfXPowerExpansionWithUnsplitLogarithms	=6583
+integration.rubi06_07_08Rule028PowerOfLinearInLogOfXPowerTimesCoshOfLinearInLogOfXPowerExpansionWithUnsplitLogarithms	=6583
+integration.rubi06_07_09Rule082LinearPowerTimesPowerOfSinhOfBinomialInLinearSubstitutionWithUnsplitWeight	=6584
+integration.rubi06_07_09Rule083LinearPowerTimesPowerOfCoshOfBinomialInLinearSubstitutionWithUnsplitWeight	=6584
+integration.rubi06_07_09Rule045SinhTimesTanhRewritingWithoutSlopeTest	=6585
+integration.rubi06_07_09Rule048CoshTimesTanhRewritingWithoutSlopeTest	=6585
+integration.rubi06_07_09Rule049PowerOfSinhOfOneOverLinearSubstitutionWithReciprocalDivisor	=6586
+integration.rubi06_07_09Rule050PowerOfCoshOfOneOverLinearSubstitutionWithReciprocalDivisor	=6586
+integration.rubi04_07_05Rule057FunctionTimesSumOfFunctionAndCosExpansionWithoutSelectionTests	=6587
+integration.rubi04_07_05Rule058FunctionTimesSumOfFunctionAndSinExpansionWithoutSelectionTests	=6587
+integration.rubi04_07_06Rule012LinearPowerTimesCscTimesCotPowerExpansionWithoutSelectionTests	=6588
+integration.rubi04_07_06Rule013LinearPowerTimesCscPowerTimesCotPowerExpansionWithoutSelectionTests	=6588
+integration.rubi04_07_06Rule010LinearPowerTimesSecTimesTanPowerExpansionWithoutSelectionTests	=6588
+integration.rubi04_07_06Rule011LinearPowerTimesSecPowerTimesTanPowerExpansionWithoutSelectionTests	=6588
+integration.rubi04_07_06Rule028LinearPowerTimesTwoPowersOfFunctionOfLinearRewritingWithAffineAlignment	conditions: The replacement affine argument is b(c + d x)/d. At x = 0 take (a,b,c,d) = (1,1,0,1), F(t) = t+2, G = 1, the outer affine base 1, and all orders 1: the two sides use F(1) and F(0). Taking (a,b,c,d) = (0,0,1,0) preserves alignment and the source has a value, but the written quotient divides by zero.
+integration.rubi04_07_09Rule066SinOfLinearInFunctionTimesPowerOfSecOfFunctionExpansionWithoutSelectionTests	=6589
+integration.rubi04_07_09Rule067CosOfLinearInFunctionTimesPowerOfCscOfFunctionExpansionWithoutSelectionTests	=6589
+integration.rubi04_07_09Rule068SinOfLinearInFunctionTimesPowerOfCscOfFunctionExpansionWithoutSelectionTests	=6589
+integration.rubi04_07_09Rule069CosOfLinearInFunctionTimesPowerOfSecOfFunctionExpansionWithoutSelectionTests	=6589
+integration.rubi04_07_09Rule062SinOfLinearInFunctionTimesPowerOfTanOfFunctionExpansionWithoutSelectionTests	=6589
+integration.rubi04_07_09Rule063CosOfLinearInFunctionTimesPowerOfCotOfFunctionExpansionWithoutSelectionTests	=6589
+integration.rubi04_07_09Rule064SinOfLinearInFunctionTimesPowerOfCotOfFunctionExpansionWithoutSelectionTests	=6589
+integration.rubi04_07_09Rule065CosOfLinearInFunctionTimesPowerOfTanOfFunctionExpansionWithoutSelectionTests	=6589
+integration.rubi04_07_09Rule073LinearPowerOverSumOfCosAndSinRewritingWithoutSelectionTests	conditions: The double-angle denominator is twice the source denominator, so its nonvanishing follows from the source domain. No affine order or coefficient tests remain.
+integration.rubi04_07_09Rule074LinearPowerTimesSecSquaredOverQuadraticBinomialInTanRewritingWithoutSelectionTests	=6590
+integration.rubi04_07_09Rule075LinearPowerTimesSecSquaredOverSumOfSecAndTanRewritingWithoutSelectionTests	=6591
+integration.rubi04_07_09Rule076LinearPowerTimesCscSquaredOverQuadraticBinomialInCotRewritingWithoutSelectionTests	=6590
+integration.rubi04_07_09Rule077LinearPowerTimesCscSquaredOverSumOfCotAndCscRewritingWithoutSelectionTests	=6591
