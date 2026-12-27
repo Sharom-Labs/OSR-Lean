@@ -20,6 +20,7 @@ import implied  # noqa: E402
 import layout  # noqa: E402
 import rubi_readings  # noqa: E402
 import scratch  # noqa: E402
+import split_proofs  # noqa: E402
 import rule_names  # noqa: E402
 import state_rubi_rules  # noqa: E402
 import statement_content  # noqa: E402
@@ -434,8 +435,8 @@ class Claims(unittest.TestCase):
         self.assertEqual(claims.find_units("Claim Chapter01.Section01_01_01_03.ProofsRules061To066InClosedFormPart2"), ["Chapter01.Section01_01_01_03.ProofsRules061To066InClosedFormPart2"])
         self.assertEqual(claims.find_units("OSR/Rubi/Chapter07/Section07_03_03Version4_16/ProofsRule003.lean"), ["Chapter07.Section07_03_03Version4_16.ProofsRule003"])
         # A claim or pull request from before the renaming still names its unit.
-        self.assertEqual(claims.find_units("Claim C4.S4_7_4.Proofs1"), ["Chapter04.Section04_07_04.ProofsRules001To025"])
-        self.assertEqual(claims.find_units("OSR/Rubi/C4/S4_7_4/Proofs1.lean"), ["Chapter04.Section04_07_04.ProofsRules001To025"])
+        self.assertEqual(claims.find_units("Claim C5.S5_3_7.Proofs9"), ["Chapter05.Section05_03_07.ProofsRules049To051OfLinearPowerByReduction"])
+        self.assertEqual(claims.find_units("OSR/Rubi/C5/S5_3_7/Proofs9.lean"), ["Chapter05.Section05_03_07.ProofsRules049To051OfLinearPowerByReduction"])
         self.assertEqual(claims.find_units("C99.S9_9.Proofs1"), ["C99.S9_9.Proofs1"])
 
     def test_new_variants(self):
@@ -673,6 +674,19 @@ class CheckMine(unittest.TestCase):
         for m in ("OSR.Rubi.Chapter04.NoInstance", "OSR.Rubi.Chapter04.NoInstance.Section04_01"):
             self.assertEqual(check_mine.section_links({m: [stated]}), set())
         self.assertEqual(check_mine.section_links({"OSR.Toolkit.NoInstance": [stated]}), {("OSR.Toolkit.NoInstance", stated)})
+
+
+class SplitFiles(unittest.TestCase):
+    def test_rows_of_variants(self):
+        """A variant stated with its proofs has a row that names the file of the rule, also if both files are split."""
+        def rows(*stated: str) -> str:
+            return "".join(f"id{n}\t1.1\t{m}\tP\t{name}\tt\n" for n, (m, name) in enumerate(zip(stated, ("rule1", "rule1Variant", "rule2"))))
+        first = {"rule1": "Stated", "rule1Variant": "Proofs", "rule2": "Stated"}
+        declared = {"A": {"rule1"}, "B": {"rule2"}, "P": {"rule1Variant"}}
+        wrong = lambda *stated: split_proofs.misplaced(rows("Stated", "Stated", "Stated"), rows(*stated), first, declared)  # noqa: E731
+        self.assertEqual(wrong("A", "A", "B"), [])
+        self.assertEqual(wrong("A", "B", "B"), ["rule1Variant"])
+        self.assertEqual(wrong("A", "A", "A"), ["rule2"])
 
 
 class ConditionRanges(unittest.TestCase):

@@ -1,7 +1,7 @@
 module
 
 public import OSR.FractionalPower.Functions
-public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules001To100
+public import OSR.Rubi.Chapter04.Section04_07_09.StatedRules032To079WithSinOrCosOfFunctionOrReciprocal
 public import OSR.Toolkit.General
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style

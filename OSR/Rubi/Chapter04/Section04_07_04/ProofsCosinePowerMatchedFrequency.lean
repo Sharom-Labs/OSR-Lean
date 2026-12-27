@@ -1,7 +1,7 @@
 module
 
 public import OSR.FractionalPower.Semantics
-public import OSR.Rubi.Chapter04.Section04_07_04.StatedRules001To053
+public import OSR.Rubi.Chapter04.Section04_07_04.StatedRules034To053OfThreePowersOfSinOrCos
 import OSR.FractionalPower.QuadraticToolkit
 import OSR.Toolkit.LocallyConstantSlope
 import OSR.Toolkit.SubstitutionDomain

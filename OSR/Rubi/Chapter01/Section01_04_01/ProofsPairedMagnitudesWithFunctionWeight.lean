@@ -12,7 +12,7 @@ import OSR.Toolkit.SubstitutionDomain
 namespace OSR.Rubi
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit OSR.Toolkit.MagnitudePowerTransfer
 
-private theorem real_laws (E : HeadInterpretation ℝ) :
+private theorem realLaws (E : HeadInterpretation ℝ) :
     Laws (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) where
   absDefined := MagnitudePowerTransfer.real.absDefined
   absMul := MagnitudePowerTransfer.real.absMul
@@ -22,7 +22,7 @@ private theorem real_laws (E : HeadInterpretation ℝ) :
   mulPow := MagnitudePowerTransfer.real.mulPow
   addPow := MagnitudePowerTransfer.real.addPow
 
-private theorem complex_laws (E : HeadInterpretation ℂ) :
+private theorem complexLaws (E : HeadInterpretation ℂ) :
     Laws (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) where
   absDefined := MagnitudePowerTransfer.complex.absDefined
   absMul := MagnitudePowerTransfer.complex.absMul
@@ -59,7 +59,6 @@ def rubi01_04_01Rule044CombinePairedMagnitudes : CalculusRule where
   description := "RUBI 1.1.3.4 #74: combine binomial magnitudes under an arbitrary weight"
   provenance := rubi01_04_01Rule044FunctionTimesThreeBinomialPowersRewriting.provenance
 
-/-- No special head meanings are needed for this variant. -/
 def rubi01_04_01Rule044CombinePairedMagnitudes.heads : List HeadSemantics := []
 
 private theorem rubi01_04_01Rule044CombinePairedMagnitudes_holds_of_laws {𝕜 : Type} [RCLike 𝕜]
@@ -79,7 +78,7 @@ private theorem rubi01_04_01Rule044CombinePairedMagnitudes_holds_of_laws {𝕜 :
 theorem rubi01_04_01Rule044CombinePairedMagnitudes_holds_real :
     CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule044CombinePairedMagnitudes.heads rubi01_04_01Rule044CombinePairedMagnitudes .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule044CombinePairedMagnitudes.heads], fun E _ => ?_⟩
-  exact rubi01_04_01Rule044CombinePairedMagnitudes_holds_of_laws (InterpretationLaws.realWithHeads E) (real_laws E)
+  exact rubi01_04_01Rule044CombinePairedMagnitudes_holds_of_laws (InterpretationLaws.realWithHeads E) (realLaws E)
 
 example :
     let E : HeadInterpretation ℝ := { HeadInterpretation.none with fn := fun _ _ => 1, fnDefined := fun _ _ => True }
@@ -96,7 +95,7 @@ example :
 theorem rubi01_04_01Rule044CombinePairedMagnitudes_holds_complex :
     CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule044CombinePairedMagnitudes.heads rubi01_04_01Rule044CombinePairedMagnitudes .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule044CombinePairedMagnitudes.heads], fun E _ => ?_⟩
-  exact rubi01_04_01Rule044CombinePairedMagnitudes_holds_of_laws (InterpretationLaws.complexWithHeads E) (complex_laws E)
+  exact rubi01_04_01Rule044CombinePairedMagnitudes_holds_of_laws (InterpretationLaws.complexWithHeads E) (complexLaws E)
 
 example :
     let E : HeadInterpretation ℂ := { HeadInterpretation.none with fn := fun _ _ => 1, fnDefined := fun _ _ => True }
@@ -123,7 +122,6 @@ def rubi01_04_01Rule045CombinePairedMagnitudes : CalculusRule where
   description := "RUBI 1.1.3.4 #75: combine binomial magnitudes under an arbitrary weight"
   provenance := rubi01_04_01Rule045FunctionTimesTwoBinomialPowersTimesTrinomialPowerRewriting.provenance
 
-/-- No special head meanings are needed for this variant. -/
 def rubi01_04_01Rule045CombinePairedMagnitudes.heads : List HeadSemantics := []
 
 private theorem rubi01_04_01Rule045CombinePairedMagnitudes_holds_of_laws {𝕜 : Type} [RCLike 𝕜]
@@ -143,7 +141,7 @@ private theorem rubi01_04_01Rule045CombinePairedMagnitudes_holds_of_laws {𝕜 :
 theorem rubi01_04_01Rule045CombinePairedMagnitudes_holds_real :
     CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule045CombinePairedMagnitudes.heads rubi01_04_01Rule045CombinePairedMagnitudes .real := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule045CombinePairedMagnitudes.heads], fun E _ => ?_⟩
-  exact rubi01_04_01Rule045CombinePairedMagnitudes_holds_of_laws (InterpretationLaws.realWithHeads E) (real_laws E)
+  exact rubi01_04_01Rule045CombinePairedMagnitudes_holds_of_laws (InterpretationLaws.realWithHeads E) (realLaws E)
 
 example :
     let E : HeadInterpretation ℝ := { HeadInterpretation.none with fn := fun _ _ => 1, fnDefined := fun _ _ => True }
@@ -160,7 +158,7 @@ example :
 theorem rubi01_04_01Rule045CombinePairedMagnitudes_holds_complex :
     CalculusRule.HoldsForAllExponentsWithHeads rubi01_04_01Rule045CombinePairedMagnitudes.heads rubi01_04_01Rule045CombinePairedMagnitudes .complex := by
   refine ⟨by simp [AllHeadsHaveMeaning, rubi01_04_01Rule045CombinePairedMagnitudes.heads], fun E _ => ?_⟩
-  exact rubi01_04_01Rule045CombinePairedMagnitudes_holds_of_laws (InterpretationLaws.complexWithHeads E) (complex_laws E)
+  exact rubi01_04_01Rule045CombinePairedMagnitudes_holds_of_laws (InterpretationLaws.complexWithHeads E) (complexLaws E)
 
 example :
     let E : HeadInterpretation ℂ := { HeadInterpretation.none with fn := fun _ _ => 1, fnDefined := fun _ _ => True }
