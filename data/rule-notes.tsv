@@ -6666,6 +6666,7 @@
 =6665	The residual coefficient b p Log[F] can vanish, for example F=c=1, p=0, b=0 and g(x)=x. For nonconstant affine order, source definedness gives the logarithm; for constant order the displayed Log[F] must itself be defined.
 =6666	Match the trinomial orders and complete the square without selection tests on the coefficients or on the direction of the order. The scale c must remain nonzero. Setting a=b=0, c=x=u=1, n=n2=0, p=2 satisfies the new chart and removes an old selection test.
 =6667	The inverse identity for a nonzero integer n does not require n>1. For example n=-2, a=b=c=x=1 and d=0 give a regular substitution; the quotient needs only bc-ad≠0, and the affine form needs b≠0. For the literal inverse on a negative base, n=1/2 sends -1 to 1 by squaring and fails to recover -1.
+=6668	The derivative of Log(c x^n) is n/x on its slit chart; x≠0 follows from the defined source power. The correction coefficient introduces no divisor on the parameters. When n=0 the chart needs c off the cut (otherwise the whole domain would be excluded); c=1, n=0, x=1 and all weight coefficients equal to 1 give defined inputs without the old order tests.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -22779,3 +22780,19 @@ integration.rubi09_03Rule039FunctionOfPowerOfQuotientOfLinearByLinearSubstitutio
 integration.rubi09_03Rule067FunctionOfLinearPowerSubstitutionWithIntegerRootOrder	=6667
 integration.rubi09_03Rule048FunctionTimesTrinomialPowerRewritingWithoutSquareSelectionTests	=6666
 integration.rubi09_03Rule066FunctionTimesTrinomialPowerRewritingWithoutSquareSelectionTests	Match the trinomial orders and complete the square without selection tests on the coefficients or on the direction of the order. The scale c must remain nonzero. Setting a=b=0, c=x=u=1, n=n2=0, p=3/2 satisfies the new chart and removes an old selection test.
+integration.rubi03_01_03Rule001BinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart	=6668
+integration.rubi03_01_03Rule019BinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart	=6668
+integration.rubi03_01_03UnreleasedRule018BinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart	=6668
+integration.rubi03_01_03UnreleasedRule020BinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart	=6668
+integration.rubi03_01_04Rule002XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart	=6668
+integration.rubi03_01_04Rule003XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart	=6668
+integration.rubi03_01_04Rule016XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart	=6668
+integration.rubi03_01_04Rule024BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithMonomialLogChart	=6668
+integration.rubi03_01_04Rule026XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart	=6668
+integration.rubi03_01_04UnreleasedRule024XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart	=6668
+integration.rubi03_01_04UnreleasedRule025XPowerTimesLinearPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart	=6668
+integration.rubi03_01_04UnreleasedRule026BinomialPowerTimesLinearInLogOfXPowerOverXByPartsWithMonomialLogChart	=6668
+integration.rubi03_01_04UnreleasedRule027XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart	=6668
+integration.rubi03_01_05UnreleasedRule042XPowerTimesBinomialPowerTimesLogOfXPowerByPartsWithMonomialLogChart	=6668
+integration.rubi03_01_05Rule003XPowerTimesBinomialPowerTimesLogOfXPowerByPartsWithMonomialLogChart	=6668
+integration.rubi03_01_05Rule004XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMonomialLogChart	=6668
