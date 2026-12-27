@@ -6569,6 +6569,11 @@
 =6568	Changing to y=c+d x keeps (e+f(y−c)/d)^m intact, so no branch-sensitive extraction of d^m is required. The parameter tests are unnecessary, except d≠0 for the inverse and the Jacobian. The substitution works at a=b=e=f=1, c=2, d=−1, m=1/2, n=3/4, p=1/3 and x=1/4. If d=0 with the other parameters unchanged, the integrand still has values but the displayed inverse and Jacobian do not.
 =6569	The identity tanh v = 1−2/(1+exp(2v)) gives the same product even at b=d=1, a=c=1 and x=1/4. Its denominator is nonzero wherever tanh v is defined, since it equals 2 exp(v) cosh(v). No slope condition remains.
 =6570	For y=1/(c+d x), the integrand’s definedness gives c+d x≠0, and the written Jacobian factor requires d≠0. The exponent need not be integral or positive: take a=c=d=1, n=−1/2 and x=1/4. At d=0 with the other values unchanged the integrand has values but the factor −1/d does not.
+=6571	Use y=u0+u1 x without splitting a power. Only u1≠0 remains: with a=b=c=d=u0=1, n=p=m=1/2, u1=0 and x=1, the original integrand exists but the inverse affine map and its Jacobian do not. At u1=1 the same inputs give an instance with nonintegral exponents.
+=6572	Use the denominator of the phase exponent n as the root degree, without the selection or coefficient tests. The rule applies with n=1/2, a=c=1, b=d=0, p=1/3, m=1/2 and x=4. At n=√2 the integrand still exists at the same point, but Denominator[n] has no value in either domain.
+=6573	For y=(e x)^(1/k) with k the denominator of m, recover x=y^k/e before taking x^n. This removes all tests on n and p (for example e=2, a=b=c=d=1, m=1/2, n=1/3, p=1/2, x=1). The rule uses a rational m so k exists: with m=√2 the integrand still exists at the same point, but Denominator[m] has no value in either domain. The written divisor e must be nonzero; the weight itself is never defined at e=0 under these power semantics.
+=6574	The substitution y=1/x uses nonzero x from the occurrence of x^n, not a sign or integer test on any exponent. This works with x=2, a=c=d=1, b=0, n=1/2, p=1/3 and m=−1/2.
+=6575	For y=1/x, keep (e/y)^m inside the new integral. The Jacobian is −1/y² and reciprocal powers transport x^n without a split of the scaled weight. This applies with e=−1, x=−2, n=−1, m=1/2, a=c=2, b=d=1, p=1/3, where the original weight exists but (1/x)^m is not a real power and lies on the complex cut.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -22352,3 +22357,19 @@ integration.rubi06_07_09Rule045SinhTimesTanhRewritingWithoutSlopeTest	=6569
 integration.rubi06_07_09Rule048CoshTimesTanhRewritingWithoutSlopeTest	=6569
 integration.rubi06_07_09Rule049PowerOfSinhOfOneOverLinearSubstitutionWithReciprocalDivisor	=6570
 integration.rubi06_07_09Rule050PowerOfCoshOfOneOverLinearSubstitutionWithReciprocalDivisor	=6570
+integration.rubi06_01_12Rule013PowerOfLinearInSinhOfBinomialInLinearSubstitutionWithAffineDivisor	=6571
+integration.rubi06_01_12Rule014PowerOfLinearInCoshOfBinomialInLinearSubstitutionWithAffineDivisor	=6571
+integration.rubi06_01_12Rule067XPowerTimesPowerOfLinearInSinhOfBinomialInLinearSubstitutionWithAffineDivisor	=6571
+integration.rubi06_01_12Rule068XPowerTimesPowerOfLinearInCoshOfBinomialInLinearSubstitutionWithAffineDivisor	=6571
+integration.rubi06_01_12Rule007PowerOfLinearInSinhOfBinomialSubstitutionWithRationalRoot	=6572
+integration.rubi06_01_12Rule008PowerOfLinearInCoshOfBinomialSubstitutionWithRationalRoot	=6572
+integration.rubi06_01_12Rule041XPowerTimesPowerOfLinearInSinhOfBinomialSubstitutionWithScaledRoot	=6573
+integration.rubi06_01_12Rule042XPowerTimesPowerOfLinearInCoshOfBinomialSubstitutionWithScaledRoot	=6573
+integration.rubi06_01_12Rule055XPowerTimesPowerOfLinearInSinhOfBinomialSubstitutionWithRationalRoot	=6572
+integration.rubi06_01_12Rule056XPowerTimesPowerOfLinearInCoshOfBinomialSubstitutionWithRationalRoot	=6572
+integration.rubi06_01_12Rule005PowerOfLinearInSinhOfBinomialSubstitutionWithoutOrderTests	=6574
+integration.rubi06_01_12Rule006PowerOfLinearInCoshOfBinomialSubstitutionWithoutOrderTests	=6574
+integration.rubi06_01_12Rule049XPowerTimesPowerOfLinearInSinhOfBinomialSubstitutionWithoutOrderTests	=6574
+integration.rubi06_01_12Rule050XPowerTimesPowerOfLinearInCoshOfBinomialSubstitutionWithoutOrderTests	=6574
+integration.rubi06_01_12Rule053XPowerTimesPowerOfLinearInSinhOfBinomialSubstitutionWithUnsplitReciprocalWeight	=6575
+integration.rubi06_01_12Rule054XPowerTimesPowerOfLinearInCoshOfBinomialSubstitutionWithUnsplitReciprocalWeight	=6575
