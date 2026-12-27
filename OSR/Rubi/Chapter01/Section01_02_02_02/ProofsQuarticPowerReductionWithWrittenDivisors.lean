@@ -9,12 +9,19 @@ import OSR.Toolkit.LinearCombination
 
 /-! # Quartic reduction with the written divisors -/
 
+namespace OSR.Rubi
+
+open OSR.Calculus
+
 /-- The formula on a chart without the old selection tests. -/
-def OSR.Rubi.rubi01_02_02_02Rule003XPowerTimesQuarticPowerReductionWithFewerSelectionTests : OSR.Calculus.CalculusRule :=
+def rubi01_02_02_02Rule003XPowerTimesQuarticPowerReductionWithFewerSelectionTests : CalculusRule :=
   { OSR.Rubi.rubi01_02_02_02Rule003XPowerTimesQuarticPowerReduction with
     id := "integration.rubi01_02_02_02Rule003XPowerTimesQuarticPowerReductionWithFewerSelectionTests"
+    legacyId := some "rubi@f7fa0fd7bfacd326bc9e125473c5bad41cfad4e4:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.2 (d x)^m (a+b x^2+c x^4)^p.m:3"
     conditions := [.ne (.app2 .add (.app2 .add (.var "m") (.app2 .mul (.int 4) (.var "p"))) (.int 1)) (.int 0),
     .ne (.var "c") (.int 0)] }
+
+end OSR.Rubi
 
 noncomputable section
 

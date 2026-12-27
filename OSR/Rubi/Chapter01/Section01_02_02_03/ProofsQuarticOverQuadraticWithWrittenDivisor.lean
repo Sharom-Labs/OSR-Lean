@@ -9,11 +9,18 @@ import OSR.Toolkit.LinearCombination
 
 /-! # Quartic over quadratic with a nonzero leading denominator coefficient -/
 
+namespace OSR.Rubi
+
+open OSR.Calculus
+
 /-- The formula on a chart without the old selection tests. -/
-def OSR.Rubi.rubi01_02_02_03Version4_16Rule032QuarticTrinomialPowerOverQuadraticBinomialExpansionWithFewerSelectionTests : OSR.Calculus.CalculusRule :=
+def rubi01_02_02_03Version4_16Rule032QuarticTrinomialPowerOverQuadraticBinomialExpansionWithFewerSelectionTests : CalculusRule :=
   { OSR.Rubi.rubi01_02_02_03Version4_16Rule032QuarticTrinomialPowerOverQuadraticBinomialExpansion with
     id := "integration.rubi01_02_02_03Version4_16Rule032QuarticTrinomialPowerOverQuadraticBinomialExpansionWithFewerSelectionTests"
+    legacyId := some "rubi:1 Algebraic functions/1.2 Trinomial products/1.2.2 Quartic/1.2.2.3 (d+e x^2)^q (a+b x^2+c x^4)^p:32"
     conditions := [.ne (.var "e") (.int 0)] }
+
+end OSR.Rubi
 
 noncomputable section
 
