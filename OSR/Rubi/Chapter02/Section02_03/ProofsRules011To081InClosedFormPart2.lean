@@ -1,11 +1,16 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
+public import OSR.FractionalPower.Functions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules011To081
 public import OSR.Toolkit.ErrorIntegrals
 public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.SquareRootCalc
+import Mathlib.Analysis.Real.Pi.Bounds
+import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
+import OSR.FractionalPower.PrincipalValues.TurnedBranchLaws
 import OSR.FractionalPower.WithExt
+import OSR.Rubi.Chapter02.Section02_03.ProofsAffinePowerRaisingBesideExponentials
 import OSR.Toolkit.ElementaryDerivatives
 import OSR.Toolkit.IntegralFunctionsAffine
 import OSR.Toolkit.SubstitutionRule
@@ -70,17 +75,6 @@ theorem rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormAnyCoefficients_
     fun E hE => rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormAnyCoefficients_holds_of_laws (PowerDerivativeLaws.complexWithHeads E) (TrigAndExpLaws.complexWithHeads E)
         (ExponentialBaseLaws.complex E) (SquareRootLaws.complex E) (SignSymmetryLaws.complex E)
       (ErfHeadHasItsMeaning.complex (by simp [rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormAnyCoefficients.heads]) hE)⟩
-
-open OSR.Calculus in
-/-- `rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormAnyCoefficients`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormAnyCoefficientsWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormAnyCoefficients.withConstantsOffCut with id := "integration.rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormAnyCoefficientsWithConstantsOffCut" }
-
-/-- The heads of `rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormAnyCoefficientsWithConstantsOffCut`. -/
-noncomputable def rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormAnyCoefficientsWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormAnyCoefficients.heads
-
-theorem rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormAnyCoefficientsWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormAnyCoefficientsWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormAnyCoefficientsWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormAnyCoefficients.heads] <;> decide) rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormAnyCoefficients_holds_off_all_cuts
 
 theorem rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients_holds_of_laws [CharZero 𝕜] (K : PowerDerivativeLaws I P) (C : TrigAndExpLaws I) (B : ExponentialBaseLaws I
     P) (Q : SquareRootLaws I) (S : SignSymmetryLaws I) (hE : ErfHeadHasItsMeaning I GE) :
@@ -170,15 +164,36 @@ theorem rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoe
         (ExponentialBaseLaws.complex E) (SquareRootLaws.complex E) (SignSymmetryLaws.complex E)
       (ErfHeadHasItsMeaning.complex (by simp [rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients.heads]) hE)⟩
 
-open OSR.Calculus in
-/-- `rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficientsWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients.withConstantsOffCut with id := "integration.rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficientsWithConstantsOffCut" }
+private theorem erfMeaning_turned {E : HeadInterpretation ℂ} {δ : ℝ} {hs : List HeadSemantics}
+    (h0 : 0 < δ) (h1 : δ < 1) (hErf : Heads.erf ∈ hs) (hE : E.Admits HeadSemantics.complex hs) :
+    ErfHeadHasItsMeaning (FieldInterpretation.turned E δ) Heads.complexErf := by
+  have H := ErfHeadHasItsMeaning.complex hErf hE
+  refine ⟨H.head, H.dom, fun z => ?_⟩
+  have hπ : OffTurnedCut δ (Real.pi : ℂ) := by
+    right
+    rw [Complex.arg_ofReal_of_nonneg Real.pi_pos.le]
+    linarith [Real.pi_gt_three]
+  have hr := turnedPower_eq_cpow_of_offTurnedCut h0 hπ (2 : ℂ)⁻¹
+  change HasDerivAt _ (2 * (turnedPower δ (Real.pi : ℂ) 2⁻¹)⁻¹ * (Complex.exp (z ^ 2))⁻¹) z
+  rw [hr]
+  exact H.deriv z
 
-/-- The heads of `rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficientsWithConstantsOffCut`. -/
-noncomputable def rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficientsWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients.heads
+theorem rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormAnyCoefficients_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormAnyCoefficients.heads
+    rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormAnyCoefficients .complex :=
+  holdsForAllExponentsWithHeads_of_turned (by decide) rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormAnyCoefficients_holds_off_all_cuts.1
+    (fun h => absurd rfl h) (.inl rfl) fun E hE δ h0 h1 =>
+      rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormAnyCoefficients_holds_of_laws (PowerDerivativeLaws.turned E δ) (trigAndExpLaws_turned E δ)
+        (ExponentialBaseLaws.turned E δ) (SquareRootLaws.turned E h0 h1) (SignSymmetryLaws.turned E h0 h1)
+        (erfMeaning_turned h0 h1 (by simp [rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormAnyCoefficients.heads]) hE)
 
-theorem rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficientsWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficientsWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficientsWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients.heads] <;> decide) rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients_holds_off_all_cuts
+theorem rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients.heads
+    rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients .complex :=
+  holdsForAllExponentsWithHeads_of_turned (by decide) rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients_holds_off_all_cuts.1
+    (fun h => absurd rfl h) (.inl rfl) fun E hE δ h0 h1 =>
+      rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients_holds_of_laws (PowerDerivativeLaws.turned E δ) (trigAndExpLaws_turned E δ)
+        (ExponentialBaseLaws.turned E δ) (SquareRootLaws.turned E h0 h1) (SignSymmetryLaws.turned E h0 h1)
+        (erfMeaning_turned h0 h1 (by simp [rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients.heads]) hE)
 
 end OSR.Rubi

@@ -1,10 +1,13 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
+public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.FractionalPower.PrincipalValues.TurnedBranch
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules001To035OfExpOfLinearOrBinomialInLinear
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules036To051OfExpOfLinearInLinearOrQuadratic
 public import OSR.Toolkit.ExponentialBase
 import OSR.FractionalPower.PrincipalValues.ExponentialBases
+import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
+import OSR.FractionalPower.PrincipalValues.TurnedBranchLaws
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.Exponential
 import OSR.Toolkit.ExponentialRules
@@ -65,17 +68,6 @@ theorem rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionW
     rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionWithDenominatorConditions_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
       (ExponentialBaseLaws.complex E) (TrigAndExpLaws.complexWithHeads E)⟩
 
-open OSR.Calculus in
-/-- `rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionWithDenominatorConditions`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionWithDenominatorConditionsWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionWithDenominatorConditions.withConstantsOffCut with id := "integration.rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionWithDenominatorConditionsWithConstantsOffCut" }
-
-/-- The heads of `rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionWithDenominatorConditionsWithConstantsOffCut`. -/
-noncomputable def rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionWithDenominatorConditionsWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionWithDenominatorConditions.heads
-
-theorem rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionWithDenominatorConditionsWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionWithDenominatorConditionsWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionWithDenominatorConditionsWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionWithDenominatorConditions.heads]) rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionWithDenominatorConditions_holds_off_all_cuts
-
 /-- The printed integration by parts with only the denominator and logarithm conditions. -/
 def rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopyWithDenominatorConditions : CalculusRule := { rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopy with
   id := "integration.rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopyWithDenominatorConditions"
@@ -121,17 +113,6 @@ theorem rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionL
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopyWithDenominatorConditions.heads], fun E _ =>
     rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopyWithDenominatorConditions_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
       (ExponentialBaseLaws.complex E) (TrigAndExpLaws.complexWithHeads E)⟩
-
-open OSR.Calculus in
-/-- `rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopyWithDenominatorConditions`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopyWithDenominatorConditionsWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopyWithDenominatorConditions.withConstantsOffCut with id := "integration.rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopyWithDenominatorConditionsWithConstantsOffCut" }
-
-/-- The heads of `rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopyWithDenominatorConditionsWithConstantsOffCut`. -/
-noncomputable def rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopyWithDenominatorConditionsWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopyWithDenominatorConditions.heads
-
-theorem rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopyWithDenominatorConditionsWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopyWithDenominatorConditionsWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopyWithDenominatorConditionsWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopyWithDenominatorConditions.heads]) rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopyWithDenominatorConditions_holds_off_all_cuts
 
 /-- The printed integration by parts with only the denominator and logarithm conditions. -/
 def rubi02_03Rule028LinearPowerTimesExpOfBinomialInLinearReductionWithDenominatorConditions : CalculusRule := { rubi02_03Rule028LinearPowerTimesExpOfBinomialInLinearReduction with
@@ -331,5 +312,30 @@ theorem rubi02_03Rule039LinearPowerTimesExpOfLinearInLinearReductionWithDenomina
   ⟨by simp [AllHeadsHaveMeaning, rubi02_03Rule039LinearPowerTimesExpOfLinearInLinearReductionWithDenominatorConditions.heads], fun E _ =>
     rubi02_03Rule039LinearPowerTimesExpOfLinearInLinearReductionWithDenominatorConditions_holds_of_laws (PowerDerivativeLaws.complexWithHeads E)
       (ExponentialBaseLaws.complex E) (TrigAndExpLaws.complexWithHeads E)⟩
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
+
+theorem trigAndExpLaws_turned (E : HeadInterpretation ℂ) (δ : ℝ) :
+    TrigAndExpLaws (FieldInterpretation.turned E δ) :=
+  let F := TrigAndExpLaws.complexWithHeads E
+  ⟨F.sin, F.cos, F.sq, F.cos_two, F.sin_two, F.sin_add, F.cos_add, F.tan_eq, F.cot_eq, F.sec_eq,
+    F.csc_eq, F.tan_ne, F.sec_ne, F.cot_ne, F.csc_ne, F.tan_of, F.sec_of, F.cot_of, F.csc_of,
+    F.exp, F.exp_ne, F.exp_add, F.sinh, F.cosh, F.hsq, F.sinh_def, F.cosh_def, F.half, F.sinh_exp,
+    F.cosh_exp, F.exp_neg, F.tanh_eq, F.coth_eq, F.sech_eq, F.csch_eq, F.tanh_ne, F.sech_ne,
+    F.coth_ne, F.csch_ne, F.tanh_of, F.sech_of, F.coth_of, F.csch_of⟩
+
+theorem rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopyWithDenominatorConditions_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopyWithDenominatorConditions.heads rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopyWithDenominatorConditions .complex :=
+  holdsForAllExponentsWithHeads_of_turned (by decide) rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopyWithDenominatorConditions_holds_off_all_cuts.1
+    (fun h => absurd rfl h) (.inl rfl) fun E _ δ h0 h1 =>
+      rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionListCopyWithDenominatorConditions_holds_of_laws (PowerDerivativeLaws.turned E δ)
+        (ExponentialBaseLaws.turned E δ) (trigAndExpLaws_turned E δ)
+
+theorem rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionWithDenominatorConditions_holds_complex :
+    CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionWithDenominatorConditions.heads rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionWithDenominatorConditions .complex :=
+  holdsForAllExponentsWithHeads_of_turned (by decide) rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionWithDenominatorConditions_holds_off_all_cuts.1
+    (fun h => absurd rfl h) (.inl rfl) fun E _ δ h0 h1 =>
+      rubi02_03Rule027LinearPowerTimesExpOfQuadraticBinomialInLinearReductionWithDenominatorConditions_holds_of_laws (PowerDerivativeLaws.turned E δ)
+        (ExponentialBaseLaws.turned E δ) (trigAndExpLaws_turned E δ)
 
 end OSR.Rubi
