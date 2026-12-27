@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules001To115AndUnreleasedRules119To120AndVersion4_16Rules011To084
+public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules112To115AndUnreleasedRules119To120AndVersion4_16Rules011To084OfXPowerWithGeneralForms
 public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.PowerOfPower
 import OSR.Toolkit.BranchCutListedExpressions

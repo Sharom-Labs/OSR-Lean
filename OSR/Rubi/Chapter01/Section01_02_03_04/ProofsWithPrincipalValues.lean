@@ -1,0 +1,49 @@
+module
+
+public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules043To089AndUnreleasedRule119
+public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules044To090AndUnreleasedRule120
+import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
+import OSR.Rubi.Chapter01.Section01_02_03_04.ProofsRules043To089AndUnreleasedRule119OfXPowerAndTrinomialByExpansion
+import OSR.Rubi.Chapter01.Section01_02_03_04.ProofsRules044To090AndUnreleasedRule120OfXPowerAndBinomialByExpansion
+
+@[expose] public section
+
+/-!
+# Rules of section 01.02.03.04 with principal values for the roots of constants
+
+Each theorem uses the proof for every interpretation with the laws, for the turned branch
+(`holdsWithPrincipalValuesWithHeads_of_turned`).
+-/
+
+namespace OSR.Rubi
+
+open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
+
+theorem rubi01_02_03_04Rule043XPowerTimesBinomialOverTrinomialExpansionAnyCoefficients_holds_with_principal_values :
+    rubi01_02_03_04Rule043XPowerTimesBinomialOverTrinomialExpansionAnyCoefficients.HoldsWithPrincipalValues .complex :=
+  holdsWithPrincipalValues_of_turned (by decide) fun δ h0 h1 => rubi01_02_03_04Rule043XPowerTimesBinomialOverTrinomialExpansionAnyCoefficients_holds_of_laws (InterpretationLaws.turned_of_pos _ h0 h1)
+
+theorem rubi01_02_03_04Rule044XPowerTimesBinomialOverBinomialExpansionAnyCoefficients_holds_with_principal_values :
+    rubi01_02_03_04Rule044XPowerTimesBinomialOverBinomialExpansionAnyCoefficients.HoldsWithPrincipalValues .complex :=
+  holdsWithPrincipalValues_of_turned (by decide) fun δ h0 h1 => rubi01_02_03_04Rule044XPowerTimesBinomialOverBinomialExpansionAnyCoefficients_holds_of_laws (InterpretationLaws.turned_of_pos _ h0 h1)
+
+theorem rubi01_02_03_04Rule089XPowerTimesBinomialPowerOverTrinomialExpansionAnyCoefficients_holds_with_principal_values :
+    rubi01_02_03_04Rule089XPowerTimesBinomialPowerOverTrinomialExpansionAnyCoefficients.HoldsWithPrincipalValuesWithHeads rubi01_02_03_04Rule089XPowerTimesBinomialPowerOverTrinomialExpansionAnyCoefficients.heads .complex :=
+  holdsWithPrincipalValuesWithHeads_of_turned (by decide) rubi01_02_03_04Rule089XPowerTimesBinomialPowerOverTrinomialExpansionAnyCoefficients_holds_complex.1 (fun h => absurd rfl h) (.inl rfl)
+    fun E hE δ h0 h1 => rubi01_02_03_04Rule089XPowerTimesBinomialPowerOverTrinomialExpansionAnyCoefficients_holds_of_laws ((InterpretationLaws.turned_of_pos E h0 h1))
+
+theorem rubi01_02_03_04Rule090XPowerTimesBinomialPowerOverBinomialExpansionAnyCoefficients_holds_with_principal_values :
+    rubi01_02_03_04Rule090XPowerTimesBinomialPowerOverBinomialExpansionAnyCoefficients.HoldsWithPrincipalValuesWithHeads rubi01_02_03_04Rule090XPowerTimesBinomialPowerOverBinomialExpansionAnyCoefficients.heads .complex :=
+  holdsWithPrincipalValuesWithHeads_of_turned (by decide) rubi01_02_03_04Rule090XPowerTimesBinomialPowerOverBinomialExpansionAnyCoefficients_holds_complex.1 (fun h => absurd rfl h) (.inl rfl)
+    fun E hE δ h0 h1 => rubi01_02_03_04Rule090XPowerTimesBinomialPowerOverBinomialExpansionAnyCoefficients_holds_of_laws ((InterpretationLaws.turned_of_pos E h0 h1))
+
+theorem rubi01_02_03_04UnreleasedRule119XPowerTimesBinomialPowerOverTrinomialExpansionAnyCoefficients_holds_with_principal_values :
+    rubi01_02_03_04UnreleasedRule119XPowerTimesBinomialPowerOverTrinomialExpansionAnyCoefficients.HoldsWithPrincipalValues .complex :=
+  holdsWithPrincipalValues_of_turned (by decide) fun δ h0 h1 => rubi01_02_03_04UnreleasedRule119XPowerTimesBinomialPowerOverTrinomialExpansionAnyCoefficients_holds_of_laws (InterpretationLaws.turned_of_pos _ h0 h1)
+
+theorem rubi01_02_03_04UnreleasedRule120XPowerTimesBinomialPowerOverBinomialExpansionAnyCoefficients_holds_with_principal_values :
+    rubi01_02_03_04UnreleasedRule120XPowerTimesBinomialPowerOverBinomialExpansionAnyCoefficients.HoldsWithPrincipalValues .complex :=
+  holdsWithPrincipalValues_of_turned (by decide) fun δ h0 h1 => rubi01_02_03_04UnreleasedRule120XPowerTimesBinomialPowerOverBinomialExpansionAnyCoefficients_holds_of_laws (InterpretationLaws.turned_of_pos _ h0 h1)
+
+end OSR.Rubi
