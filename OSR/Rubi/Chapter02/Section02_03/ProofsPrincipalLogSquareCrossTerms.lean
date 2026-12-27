@@ -82,7 +82,7 @@ private theorem principal_log_square_step {a b c e f h F m n u v : ℂ} (k : ℤ
 
 set_option maxHeartbeats 500000 in
 theorem rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewritingAcrossLogCut_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads (rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewritingAcrossLogCut.heads) S .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewritingAcrossLogCut.heads S .complex := by
   refine ⟨rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewritingAcrossLogCut_holds_off_all_cuts.1,
     fun E _ => ⟨fun h => absurd rfl h, ⟨fun _ _ _ _ _ h => False.elim (List.not_mem_nil h), ?_⟩⟩⟩
   intro env hc t hF
@@ -105,7 +105,7 @@ theorem rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRew
     (hΦ.const_mul _).congr_deriv hp.self_of_nhds.2⟩
 set_option maxHeartbeats 500000 in
 theorem rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewriting_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads (rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewriting.heads) R .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewriting.heads R .complex := by
   refine ⟨rubi02_03Rule090LinearPowerTimesExpOfSquareOfLinearInLogOfLinearPowerRewriting_holds_off_all_cuts.1,
     fun E _ => ⟨?_, ⟨fun _ _ _ _ _ h => False.elim (List.not_mem_nil h), ?_⟩⟩⟩
   · intro _ env hc t hF

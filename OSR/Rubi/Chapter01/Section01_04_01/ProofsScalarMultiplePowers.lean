@@ -371,7 +371,9 @@ theorem rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewritingDifferentiable
 
 /-- Integer powers of either scalar use their principal value even on the negative real axis. -/
 theorem rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables_holds_complex :
-    CalculusRule.HoldsForAllExponentsWithHeads quotientHeads quotientVariant .complex := by
+    CalculusRule.HoldsForAllExponentsWithHeads
+      rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables.heads
+      rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables .complex := by
   refine ⟨rubi01_04_01Rule040FunctionTimesTwoFunctionPowersRewritingDifferentiableQuotientFunctionVariables_holds_off_all_cuts.1,
     fun E hE => ⟨fun h => absurd rfl h, ⟨fun _ _ _ _ _ h => False.elim (List.not_mem_nil h), ?_⟩⟩⟩
   have dd := differentiableHeadHasItsMeaning_complex (l := quotientHeads)
