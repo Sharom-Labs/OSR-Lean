@@ -6511,6 +6511,7 @@
 =6510	conditions: Keep m+1 nonzero. At x = b = n = p = 1, a = π/4 − 1, and m = −1 the source is defined but the written divisor vanishes. The chain-rule term is proportional to b n p, so balance m+n = 0 is needed only when b n p ≠ 0. At x = 2, m = n = b = p = 1 and a = π/4 − 2, both trigonometric factors are nonzero and the omitted power is x^(m+n) = 4 rather than 1.
 =6511	conditions: No parameter test remains. Since a defined x^m forces x ≠ 0, the reciprocal has a value. Inversion changes the sign of the phase exponent without changing its value, and the reciprocal Jacobian cancels the written two-power shift.
 =6512	range: the statement has RationalQ[n] in place of RUBI's tests (IntegerQ[p]; FractionQ[n]) and of the nonzero parameters of its pattern. At n = √2, a = d = 2 and x = e = f = b = m = p = 1, the source has a value but the written Denominator[n] does not. The denominator of a rational order is always a positive integer, including 1 for an integral order.
+=6513	For p = −1 and arbitrary positive degree n, keep this in group 2: the roots, multiplicities, and real conjugate pairs depend on the concrete polynomial. Verin computes and checks an expansion for each concrete n; there is no degree-parameterized root-sum head. The distinct quadratic poles are covered by the separate n = 2 variant.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -12713,9 +12714,9 @@ integration.rubi04_01_11Rule001BinomialPowerTimesSinRewritingCorrected	corrected
 integration.rubi04_01_11Rule002BinomialPowerTimesCosRewriting	=1650	=13	=91	=71	=1664	=2080
 integration.rubi04_01_11Rule002BinomialPowerTimesCosRewritingCorrected	corrected: the integral of integration.rubi04_01_11Rule002BinomialPowerTimesCosRewriting is its own integrand, because RUBI's result only names the expansion. Here the integral has it: (a + b x^n)^p multiplied out by the binomial theorem. The sum is written with the head osr1#binomial_sum, because its terms have real exponents.	=5793
 integration.rubi04_01_11Rule005BinomialPowerTimesSinRewriting	=1650	=13	=2081	=127	=1664	=130
-integration.rubi04_01_11Rule005BinomialPowerTimesSinRewritingAssumedExpansion	=5814	=5815	=6406
+integration.rubi04_01_11Rule005BinomialPowerTimesSinRewritingAssumedExpansion	=5814	=5815	=6406	=6513
 integration.rubi04_01_11Rule006BinomialPowerTimesCosRewriting	=1650	=13	=2081	=127	=1664	=130
-integration.rubi04_01_11Rule006BinomialPowerTimesCosRewritingAssumedExpansion	=5814	=5815	=6406
+integration.rubi04_01_11Rule006BinomialPowerTimesCosRewritingAssumedExpansion	=5814	=5815	=6406	=6513
 integration.rubi04_01_11Rule009BinomialPowerTimesSinUnevaluated	=1650	=13	=1765	=130
 integration.rubi04_01_11Rule010BinomialPowerTimesCosUnevaluated	=1650	=13	=1765	=130
 integration.rubi04_01_11Rule011XPowerTimesBinomialPowerTimesSinRewriting	=1650	=13	=91	=71	=1664	=2082
@@ -12725,9 +12726,9 @@ integration.rubi04_01_11Rule012XPowerTimesBinomialPowerTimesCosRewritingCorrecte
 integration.rubi04_01_11Rule015XPowerTimesBinomialPowerTimesSinReduction	=1650	=13	=2083	=127	=131	=3853
 integration.rubi04_01_11Rule016XPowerTimesBinomialPowerTimesCosReduction	=1650	=13	=2083	=127	=131	=3853
 integration.rubi04_01_11Rule017XPowerTimesBinomialPowerTimesSinRewriting	=1650	=13	=2084	=127	=1664	=131
-integration.rubi04_01_11Rule017XPowerTimesBinomialPowerTimesSinRewritingAssumedExpansion	=5814	=5815	=6406
+integration.rubi04_01_11Rule017XPowerTimesBinomialPowerTimesSinRewritingAssumedExpansion	=5814	=5815	=6406	=6513
 integration.rubi04_01_11Rule018XPowerTimesBinomialPowerTimesCosRewriting	=1650	=13	=2084	=127	=1664	=131
-integration.rubi04_01_11Rule018XPowerTimesBinomialPowerTimesCosRewritingAssumedExpansion	=5814	=5815	=6406
+integration.rubi04_01_11Rule018XPowerTimesBinomialPowerTimesCosRewritingAssumedExpansion	=5814	=5815	=6406	=6513
 integration.rubi04_01_11Rule021XPowerTimesBinomialPowerTimesSinUnevaluated	=1650	=13	=1765	=2082
 integration.rubi04_01_11Rule022XPowerTimesBinomialPowerTimesCosUnevaluated	=1650	=13	=1765	=2082
 integration.rubi04_01_12Rule019PowerOfLinearInSinOfBinomialInLinearUnevaluated	=1650	=13	=1765	=198
@@ -13249,9 +13250,9 @@ integration.rubi06_01_11Rule001BinomialPowerTimesSinhRewritingCorrected	correcte
 integration.rubi06_01_11Rule002BinomialPowerTimesCoshRewriting	=1650	=13	=91	=71	=1664	=2080
 integration.rubi06_01_11Rule002BinomialPowerTimesCoshRewritingCorrected	corrected: the integral of integration.rubi06_01_11Rule002BinomialPowerTimesCoshRewriting is its own integrand, because RUBI's result only names the expansion. Here the integral has it: (a + b x^n)^p multiplied out by the binomial theorem. The sum is written with the head osr1#binomial_sum, because its terms have real exponents.	=5793
 integration.rubi06_01_11Rule005BinomialPowerTimesSinhRewriting	=1650	=13	=2081	=127	=1664	=130
-integration.rubi06_01_11Rule005BinomialPowerTimesSinhRewritingAssumedExpansion	=5814	=5815	=6406
+integration.rubi06_01_11Rule005BinomialPowerTimesSinhRewritingAssumedExpansion	=5814	=5815	=6406	=6513
 integration.rubi06_01_11Rule006BinomialPowerTimesCoshRewriting	=1650	=13	=2081	=127	=1664	=130
-integration.rubi06_01_11Rule006BinomialPowerTimesCoshRewritingAssumedExpansion	=5814	=5815	=6406
+integration.rubi06_01_11Rule006BinomialPowerTimesCoshRewritingAssumedExpansion	=5814	=5815	=6406	=6513
 integration.rubi06_01_11Rule009BinomialPowerTimesSinhUnevaluated	=1650	=13	=1765	=130
 integration.rubi06_01_11Rule010BinomialPowerTimesCoshUnevaluated	=1650	=13	=1765	=130
 integration.rubi06_01_11Rule011XPowerTimesBinomialPowerTimesSinhRewriting	=1650	=13	=91	=71	=1664	=2082
@@ -13261,9 +13262,9 @@ integration.rubi06_01_11Rule012XPowerTimesBinomialPowerTimesCoshRewritingCorrect
 integration.rubi06_01_11Rule015XPowerTimesBinomialPowerTimesSinhReduction	=1650	=13	=2215	=117	=131	=3853
 integration.rubi06_01_11Rule016XPowerTimesBinomialPowerTimesCoshReduction	=1650	=13	=2215	=117	=131	=3853
 integration.rubi06_01_11Rule017XPowerTimesBinomialPowerTimesSinhRewriting	=1650	=13	=2216	=117	=1664	=131
-integration.rubi06_01_11Rule017XPowerTimesBinomialPowerTimesSinhRewritingAssumedExpansion	=5814	=5815	=6406
+integration.rubi06_01_11Rule017XPowerTimesBinomialPowerTimesSinhRewritingAssumedExpansion	=5814	=5815	=6406	=6513
 integration.rubi06_01_11Rule018XPowerTimesBinomialPowerTimesCoshRewriting	=1650	=13	=2216	=117	=1664	=131
-integration.rubi06_01_11Rule018XPowerTimesBinomialPowerTimesCoshRewritingAssumedExpansion	=5814	=5815	=6406
+integration.rubi06_01_11Rule018XPowerTimesBinomialPowerTimesCoshRewritingAssumedExpansion	=5814	=5815	=6406	=6513
 integration.rubi06_01_11Rule021XPowerTimesBinomialPowerTimesSinhUnevaluated	=1650	=13	=1765	=2082
 integration.rubi06_01_11Rule022XPowerTimesBinomialPowerTimesCoshUnevaluated	=1650	=13	=1765	=2082
 integration.rubi06_01_12Rule023XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution	=1650	=13	=2085	=1657	=2086	=3268
