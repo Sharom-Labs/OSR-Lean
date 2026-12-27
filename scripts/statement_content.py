@@ -167,12 +167,34 @@ def normal(x: dict):
     return "apply", normal(x["applicant"]), tuple(args)
 
 
+def _powers_in_logarithms(term, x: str, inside: bool = False) -> list:
+    """The largest powers with x and an exponent other than a number, in the logarithms of a `normal` term."""
+    if not isinstance(term, tuple):
+        return []
+    if inside and term[0] == "apply" and term[1] == ("symbol", "arith1", "power") and term[2][1][0] != "integer" \
+            and _contains(term, ("variable", x)):
+        return [term]
+    inside = inside or (term[0] == "apply" and term[1][0] == "symbol" and term[1][2] == "ln")
+    return [q for a in term for q in _powers_in_logarithms(a, x, inside)]
+
+
+def _contains(term, part) -> bool:
+    return term == part or (isinstance(term, tuple) and any(_contains(a, part) for a in term))
+
+
 def restates(rule: dict, facts: dict) -> bool:
     """Whether the statement says only that the integral equals itself. That is so if the result is the
-    integral of the integrand itself, or if it is one integral where RUBI exchanges a term in the
-    antiderivative: that exchange is what RUBI's rule says, and the statement does not have it."""
+    integral of the integrand itself. It is also so where RUBI exchanges a term in the antiderivative, if the
+    integral in the result still has the term of the integrand that RUBI writes in a simpler way, next to a
+    factor that takes the simplification back. Without that term the statement says what RUBI's rule says."""
     integral = only_integral(rule)
-    return integral is not None and (facts["exchanges"] or normal(integral) == normal(rule["pattern"]))
+    if integral is None:
+        return False
+    f, g = normal(rule["pattern"]), normal(integral)
+    if not facts["exchanges"] or f == g:
+        return f == g
+    old = _powers_in_logarithms(f, rule["pattern"]["arguments"][0]["variables"][0]["name"])
+    return not old or any(_contains(g, q) for q in old)
 
 
 def _variables(x) -> set[str]:

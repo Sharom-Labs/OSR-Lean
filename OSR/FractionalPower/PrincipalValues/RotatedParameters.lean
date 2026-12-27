@@ -122,7 +122,7 @@ def _root_.OSR.Expr.isZeroTerm : Expr → Bool
   | .int 0 | .app2 .mul (.int 0) _ | .app2 .div (.int 0) _ => true
   | _ => false
 
-/-- An integer literal. -/
+/-- An integer literal, or its negative. -/
 def _root_.OSR.Expr.signedIntegerLiteral? : Expr → Option ℤ
   | .int k => some k
   | .app1 .neg (.int k) => some (-k)

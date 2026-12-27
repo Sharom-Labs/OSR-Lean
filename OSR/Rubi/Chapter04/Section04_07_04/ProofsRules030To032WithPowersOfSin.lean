@@ -1,7 +1,7 @@
 module
 
 public import OSR.HeadSemantics
-public import OSR.Rubi.Chapter04.Section04_07_04.StatedRules001To053
+public import OSR.Rubi.Chapter04.Section04_07_04.StatedRules018To033OfTwoPowersOfSinOrCos
 import OSR.Rubi.Chapter04.Section04_07_04.Lemmas
 import OSR.Rubi.Chapter04.Section04_07_04.Lemmas.DoubleAnglePowers
 import OSR.Toolkit.AbsoluteFactors
