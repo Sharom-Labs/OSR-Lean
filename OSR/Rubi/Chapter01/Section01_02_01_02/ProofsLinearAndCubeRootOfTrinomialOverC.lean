@@ -2,6 +2,7 @@ module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules078To088AndUnreleasedRules129To137AndVersion4_16Rules001To002WithRootsOfQuadratic
+import OSR.FractionalPower.PrincipalValues.Refutations
 import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsRules085To088WithPowersOfLinear -- shake: keep (proof discovery)
 import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsUnreleasedRules129To130AndVersion4_16Rules119To128 -- shake: keep (proof discovery)
 import OSR.Toolkit.BranchCutListedExpressions
@@ -177,11 +178,13 @@ theorem rubi01_02_01_02UnreleasedRule131OneOverProductOfLinearAndCubeRootOfQuadr
 
 /-- At `a = 1/3`, `b = -1`, `c = e = 1`, `d = 0` and `x = -1`, the printed antiderivative has no derivative: `d + e x = -1` is on the cut of its logarithm, and the other terms are
 continuous there. -/
-theorem rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_jumps_complex : ∃ env : String → ℂ, (∀ c ∈ rubi01_02_01_02UnreleasedRule131OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm.conditions, ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation .none) (PowerExtension.complexWithHeads .none) env c) ∧
+theorem rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_jumps_complex : ∃ env : String → ℂ,
+    (env "a" = 3⁻¹ ∧ env "b" = -1 ∧ env "c" = 1 ∧ env "d" = 0 ∧ env "e" = 1) ∧
+    (∀ c ∈ rubi01_02_01_02UnreleasedRule131OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm.conditions, ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation .none) (PowerExtension.complexWithHeads .none) env c) ∧
     (∀ᶠ v in 𝓝 (-1 : ℂ), DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation .none) (PowerExtension.complexWithHeads .none) (Function.update env "x" v) rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm.body) ∧
       ∀ D, ¬HasDerivAt (fun v => evalWithPowers (FieldInterpretation.complex.withHeadInterpretation .none) (PowerExtension.complexWithHeads .none) (Function.update env "x" v) rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm.result) D (-1) := by
   obtain ⟨env, ⟨ea, eb, ec, ed, ee⟩, hc, hF⟩ := rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate_instance_complex .none
-  refine ⟨env, hc, hF, fun D hG => ?_⟩
+  refine ⟨env, ⟨ea, eb, ec, ed, ee⟩, hc, hF, fun D hG => ?_⟩
   obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
   have ln : ∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation .none).ln u = Complex.log u := fun _ => rfl
   have ld : ∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation .none).lnDefined u ↔ u ≠ 0 := fun _ => .rfl
@@ -214,13 +217,13 @@ theorem rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosed
 /-- The printed rule fails over ℂ at `a = 1/3`, `b = -1`, `c = e = 1`, `d = 0` and `x = -1`: the integrand is defined there, and the printed antiderivative jumps across the cut of
 `ln(d + e x)`, because no other term jumps there. -/
 theorem rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_not_holds_off_all_cuts : ¬rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm.HoldsOffAllCuts .complex := fun h => by
-  obtain ⟨env, hc, hF, hG⟩ := rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_jumps_complex
+  obtain ⟨env, -, hc, hF, hG⟩ := rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_jumps_complex
   exact hG _ (h env (fun c h => hc c (.tail _ h)) (-1) hF).2
 
 /-- The printed rule fails over ℂ at `a = 1/3`, `b = -1`, `c = e = 1`, `d = 0` and `x = -1`: the integrand is defined there, and the printed antiderivative jumps across the cut of
 `ln(d + e x)`, because no other term jumps there. -/
 theorem rubi01_02_01_02UnreleasedRule131OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_not_holds_off_all_cuts : ¬rubi01_02_01_02UnreleasedRule131OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm.HoldsOffAllCuts .complex := fun h => by
-  obtain ⟨env, hc, hF, hG⟩ := rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_jumps_complex
+  obtain ⟨env, -, hc, hF, hG⟩ := rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_jumps_complex
   exact hG _ (h env hc (-1) hF).2
 
 /-- Keep the printed expression and leave out the cuts of the logarithms and the inverse tangent. -/
@@ -374,11 +377,13 @@ theorem rubi01_02_01_02UnreleasedRule133OneOverProductOfLinearAndCubeRootOfQuadr
 
 /-- At `a = 1/3`, `b = 1`, `c = e = 1`, `d = 0` and `x = -1`, the printed antiderivative has no derivative: `d + e x = -1` is on the cut of its logarithm, and the other terms are
 continuous there. -/
-theorem rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_jumps_complex : ∃ env : String → ℂ, (∀ c ∈ rubi01_02_01_02UnreleasedRule133OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm.conditions, ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation .none) (PowerExtension.complexWithHeads .none) env c) ∧
+theorem rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_jumps_complex : ∃ env : String → ℂ,
+    (env "a" = 3⁻¹ ∧ env "b" = 1 ∧ env "c" = 1 ∧ env "d" = 0 ∧ env "e" = 1) ∧
+    (∀ c ∈ rubi01_02_01_02UnreleasedRule133OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm.conditions, ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation .none) (PowerExtension.complexWithHeads .none) env c) ∧
     (∀ᶠ v in 𝓝 (-1 : ℂ), DefinedWithPowers (FieldInterpretation.complex.withHeadInterpretation .none) (PowerExtension.complexWithHeads .none) (Function.update env "x" v) rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm.body) ∧
       ∀ D, ¬HasDerivAt (fun v => evalWithPowers (FieldInterpretation.complex.withHeadInterpretation .none) (PowerExtension.complexWithHeads .none) (Function.update env "x" v) rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm.result) D (-1) := by
   obtain ⟨env, ⟨ea, eb, ec, ed, ee⟩, hc, hF⟩ := rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedFormAwayFromBranchCutsNondegenerate_instance_complex .none
-  refine ⟨env, hc, hF, fun D hG => ?_⟩
+  refine ⟨env, ⟨ea, eb, ec, ed, ee⟩, hc, hF, fun D hG => ?_⟩
   obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
   have ln : ∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation .none).ln u = Complex.log u := fun _ => rfl
   have ld : ∀ u : ℂ, (FieldInterpretation.complex.withHeadInterpretation .none).lnDefined u ↔ u ≠ 0 := fun _ => .rfl
@@ -407,13 +412,61 @@ theorem rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosed
 /-- The printed rule fails over ℂ at `a = 1/3`, `b = 1`, `c = e = 1`, `d = 0` and `x = -1`: the integrand is defined there, and the printed antiderivative jumps across the cut of
 `ln(d + e x)`, because no other term jumps there. -/
 theorem rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_not_holds_off_all_cuts : ¬rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm.HoldsOffAllCuts .complex := fun h => by
-  obtain ⟨env, hc, hF, hG⟩ := rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_jumps_complex
+  obtain ⟨env, -, hc, hF, hG⟩ := rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_jumps_complex
   exact hG _ (h env (fun c h => hc c (.tail _ h)) (-1) hF).2
 
 /-- The printed rule fails over ℂ at `a = 1/3`, `b = 1`, `c = e = 1`, `d = 0` and `x = -1`: the integrand is defined there, and the printed antiderivative jumps across the cut of
 `ln(d + e x)`, because no other term jumps there. -/
 theorem rubi01_02_01_02UnreleasedRule133OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_not_holds_off_all_cuts : ¬rubi01_02_01_02UnreleasedRule133OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm.HoldsOffAllCuts .complex := fun h => by
-  obtain ⟨env, hc, hF, hG⟩ := rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_jumps_complex
+  obtain ⟨env, -, hc, hF, hG⟩ := rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_jumps_complex
   exact hG _ (h env hc (-1) hF).2
+
+/-- At `a = 1/3`, `b = −1`, `c = e = 1`, `d = 0` and `x = -1`,
+the varying logarithm jumps at `-1` even with principal complex constants. -/
+theorem rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_not_holds_complex :
+    ¬rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm.HoldsForAllExponents .complex := by
+  intro h
+  obtain ⟨env, ⟨ea, eb, ec, ed, ee⟩, hc₀, hF, hG⟩ := rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_jumps_complex
+  have hK : rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm.ConstantsAreOffCuts .none env := by
+    constants_off_cuts [rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm, ea, eb, ec, ed, ee, Complex.cpow_ofNat,
+      Complex.cpow_neg_one, Complex.mem_slitPlane_iff, evalWithPowers, FieldInterpretation.complex,
+      FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads] <;> norm_num
+  exact hG _ (h.antiderivative_at rfl env hK (fun c hc => hc₀ c (.tail _ hc)) (-1) hF).2
+
+/-- At `a = 1/3`, `b = 1`, `c = e = 1`, `d = 0` and `x = -1`,
+the varying logarithm jumps at `-1` even with principal complex constants. -/
+theorem rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_not_holds_complex :
+    ¬rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm.HoldsForAllExponents .complex := by
+  intro h
+  obtain ⟨env, ⟨ea, eb, ec, ed, ee⟩, hc₀, hF, hG⟩ := rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_jumps_complex
+  have hK : rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm.ConstantsAreOffCuts .none env := by
+    constants_off_cuts [rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm, ea, eb, ec, ed, ee, Complex.cpow_ofNat,
+      Complex.cpow_neg_one, Complex.mem_slitPlane_iff, evalWithPowers, FieldInterpretation.complex,
+      FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads] <;> norm_num
+  exact hG _ (h.antiderivative_at rfl env hK (fun c hc => hc₀ c (.tail _ hc)) (-1) hF).2
+
+/-- At `a = 1/3`, `b = −1`, `c = e = 1`, `d = 0` and `x = -1`,
+the varying logarithm jumps at `-1` even with principal complex constants. -/
+theorem rubi01_02_01_02UnreleasedRule131OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_not_holds_complex :
+    ¬rubi01_02_01_02UnreleasedRule131OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm.HoldsForAllExponents .complex := by
+  intro h
+  obtain ⟨env, ⟨ea, eb, ec, ed, ee⟩, hc₀, hF, hG⟩ := rubi01_02_01_02Rule083OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_jumps_complex
+  have hK : rubi01_02_01_02UnreleasedRule131OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm.ConstantsAreOffCuts .none env := by
+    constants_off_cuts [rubi01_02_01_02UnreleasedRule131OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm, ea, eb, ec, ed, ee, Complex.cpow_ofNat,
+      Complex.cpow_neg_one, Complex.mem_slitPlane_iff, evalWithPowers, FieldInterpretation.complex,
+      FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads] <;> norm_num
+  exact hG _ (h.antiderivative_at rfl env hK (hc₀) (-1) hF).2
+
+/-- At `a = 1/3`, `b = 1`, `c = e = 1`, `d = 0` and `x = -1`,
+the varying logarithm jumps at `-1` even with principal complex constants. -/
+theorem rubi01_02_01_02UnreleasedRule133OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_not_holds_complex :
+    ¬rubi01_02_01_02UnreleasedRule133OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm.HoldsForAllExponents .complex := by
+  intro h
+  obtain ⟨env, ⟨ea, eb, ec, ed, ee⟩, hc₀, hF, hG⟩ := rubi01_02_01_02Rule084OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm_jumps_complex
+  have hK : rubi01_02_01_02UnreleasedRule133OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm.ConstantsAreOffCuts .none env := by
+    constants_off_cuts [rubi01_02_01_02UnreleasedRule133OneOverProductOfLinearAndCubeRootOfQuadraticClosedForm, ea, eb, ec, ed, ee, Complex.cpow_ofNat,
+      Complex.cpow_neg_one, Complex.mem_slitPlane_iff, evalWithPowers, FieldInterpretation.complex,
+      FieldInterpretation.withHeadInterpretation, PowerExtension.complexWithHeads] <;> norm_num
+  exact hG _ (h.antiderivative_at rfl env hK (hc₀) (-1) hF).2
 
 end OSR.Rubi
