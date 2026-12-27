@@ -1,6 +1,7 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules001To102
+public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules014To031OfTwoPowersOfLinearInSin
+public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules032To047OfTwoPowersOfLinearInSin
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.TrigReduction

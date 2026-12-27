@@ -1,10 +1,12 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules001To126
+public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules039To061WithPowersOfLinear
 public import OSR.SymDeriv
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
+import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules062To085WithPowersOfLinearAndXAndQuadraticBinomial
+import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules087To106WithPowersOfLinearAndQuadraticBinomial
 import OSR.Toolkit.Algebraic
 import OSR.Toolkit.General
 import OSR.Toolkit.IntegerPowers

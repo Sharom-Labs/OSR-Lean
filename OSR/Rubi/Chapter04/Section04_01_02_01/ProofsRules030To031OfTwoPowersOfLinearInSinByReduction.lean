@@ -1,8 +1,12 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules001To102
+public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules014To031OfTwoPowersOfLinearInSin
 public import OSR.Toolkit.IntegerExponents
 public import OSR.Toolkit.ReductionFormula
+import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules001To013OfTwoPowersOfLinearInSin
+import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules032To047OfTwoPowersOfLinearInSin
+import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules048To061OfTwoPowersOfLinearInSin
+import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules062To102WithHalfPowersOfLinearInSin
 import OSR.Toolkit.TrigReduction
 import OSR.Toolkit.Trigonometric
 import OSR.Toolkit.WeakerConditions

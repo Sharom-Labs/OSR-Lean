@@ -4,7 +4,11 @@ public import OSR.FractionalPower.Toolkit
 public import OSR.Toolkit.ExpressionAbbreviations
 import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
-import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules001To102
+import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules001To013OfTwoPowersOfLinearInSin
+import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules014To031OfTwoPowersOfLinearInSin
+import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules032To047OfTwoPowersOfLinearInSin
+import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules048To061OfTwoPowersOfLinearInSin
+import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules062To102WithHalfPowersOfLinearInSin
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.Trigonometric
