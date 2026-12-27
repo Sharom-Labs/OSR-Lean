@@ -1,10 +1,12 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter09.Section09_03.StatedRules001To067
 public import OSR.Toolkit.ExponentialBase
+public import OSR.Toolkit.LinearCombination
 public import OSR.Toolkit.ReadsDerivative
 import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
+import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.PrincipalValues.TurnedBranchLaws
 import OSR.Toolkit.ExponentialRules
 import OSR.Toolkit.SubstitutionDomain
@@ -83,16 +85,44 @@ theorem rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstituti
   ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstitution.heads, Heads.derivative], fun E hE =>
     rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstitution_holds_of_laws (.complexWithHeads E) (Section09_03.powersDefinedWhereSqrtDefined_complex E) (derivativeHeadHasItsMeaning_complex (by simp [rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstitution.heads]) hE)⟩
 
-open OSR.Calculus in
-/-- `rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstitution`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstitutionWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstitution.withConstantsOffCut with id := "integration.rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstitutionWithConstantsOffCut" }
+theorem rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstitution_holds_complex :
+    rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstitution.HoldsForAllExponentsWithHeads rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstitution.heads .complex := by
+  refine ⟨by simp [rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstitution.heads, AllHeadsHaveMeaning, Heads.derivative], fun E hE => ?_⟩
+  let I := FieldInterpretation.complex.withHeadInterpretation E
+  let P := PowerExtension.complexWithHeads E
+  let L := InterpretationLaws.complexWithHeads E
+  have rd := derivativeHeadHasItsMeaning_complex (by simp [rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstitution.heads]) hE
+  refine ⟨fun h => (h rfl).elim, fun _ _ _ _ _ h => (List.not_mem_nil h).elim, ?_⟩
+  intro env hc t h
+  simp [rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstitution, HasValueOffCuts, ArgumentsHaveValuesOffCuts, CalculusRule.varyingVariables,
+    CalculusRule.residualIntegralHoles, Expr.variesWith, Expr.varList, undefinedAtZerosOf, undefinedOnBranchCutsOf,
+    evalWithPowers, evalArgumentsWithPowers, ConditionHoldsWithPrincipalValues, PrincipalDomain.complex,
+    substitutedValueAtWithPowers, assignmentWithSubstitutedIntegralValuesWithPowers, rd.dom, rd.val,
+    DefinedSomewhere, evalBodiesAsFunctions, evalBodies, eval, evalArguments, Expr.closed] at h ⊢
+  let v : ℂ → ℂ := fun x => I.ext.fn "v" [x]
+  have dv : DifferentiableAt ℂ v t := h.1.1.2.2.self_of_nhds
+  refine ⟨⟨h.2.1, L.eventually_powDefined continuousAt_id h.1.2.2.self_of_nhds, h.2.2⟩, ?_⟩
+  intro Φ dΦ
+  exact ((dΦ.comp t dv.hasDerivAt).const_mul (env "q")).congr_deriv (by dsimp only [v, I]; ring)
 
-/-- The heads of `rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstitutionWithConstantsOffCut`. -/
-noncomputable def rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstitutionWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstitution.heads
+/-- The derivative interpretation and a constant inner function with value 1. -/
+noncomputable def negativeExponentialBaseSample : HeadInterpretation ℂ :=
+  { HeadInterpretation.ofList [(Heads.derivative.sym, Heads.derivativeMeaning)] with
+    fn := fun _ _ => 1, fnDefined := fun _ _ => True }
 
-theorem rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstitutionWithConstantsOffCut_holds_complex : OSR.Rubi.rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstitutionWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstitutionWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstitution.heads] <;> decide) rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstitution_holds_off_all_cuts
+theorem rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstitution_instance_complex :
+    let r := rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstitution
+    let I := FieldInterpretation.complex.withHeadInterpretation negativeExponentialBaseSample
+    let P := PowerExtension.complexWithHeads negativeExponentialBaseSample
+    let env : String → ℂ := fun s => if s = "F" then -1 else 1
+    (∀ c ∈ r.conditions, ConditionHoldsWithPrincipalValues I P .complex env c) ∧
+      ∀ᶠ x in 𝓝 (0 : ℂ), HasValueOffCuts I P .complex r.varyingVariables (Function.update env "x" x) r.body := by
+  simp [rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstitution, HasValueOffCuts, ArgumentsHaveValuesOffCuts, CalculusRule.varyingVariables,
+    CalculusRule.residualIntegralHoles, Expr.variesWith, Expr.varList, evalWithPowers, evalArgumentsWithPowers,
+    ConditionHoldsWithPrincipalValues, PrincipalDomain.complex, intValue?_two_complex, Expr.closed, DefinedSomewhere,
+    Defined, DefinedArguments, evalBodiesAsFunctions, eval, evalArguments, negativeExponentialBaseSample,
+    FieldInterpretation.withHeadInterpretation, Heads.derivative, Heads.derivativeMeaning, HeadInterpretation.ofList,
+    lookupMeaning, PowerExtension.complexWithHeads, PowerExtension.complex, Complex.one_mem_slitPlane]
 
 /-- `a I1 + b q (∫ x^n dx)[x = y]`: the first integral stays an integral over `x`. -/
 theorem rubi09_03Rule016DerivativeTimesBinomialInFunctionSubstitution_holds_of_laws (L : InterpretationLaws I P) (rd : DerivativeHeadHasItsMeaning I) :
