@@ -1,8 +1,10 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules062To085WithPowersOfLinearAndXAndQuadraticBinomial
 public import OSR.Rubi.Chapter01.Section01_01_02_08.StatedRules087To106WithPowersOfLinearAndQuadraticBinomial
+import OSR.FractionalPower.PrincipalValues.RadicandsFromConditions
+import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
+import OSR.FractionalPower.PrincipalValues.TurnedBranchLaws
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.ReductionFormula
 
@@ -29,6 +31,20 @@ private theorem transfer_complex : QuadraticAffineOrderTransfer PowerExtension.c
   rcases hn with hp | ⟨hu, hj⟩
   · exact .inl hp
   · exact .inr ⟨hu, hm.resolve_right (not_not_intro hj)⟩
+
+private theorem transfer_turned (E : HeadInterpretation ℂ) (δ : ℝ) : QuadraticAffineOrderTransfer (PowerExtension.turned E δ) := by
+  intro u m n hn hm
+  rcases hn with hp | ⟨hu, hj⟩
+  · exact .inl hp
+  · exact .inr ⟨hu, hm.resolve_right (not_not_intro hj)⟩
+
+/-- A zero summand records the other exponent used on the affine factor. -/
+private def affineDomainBody (F : Expr) : Expr := .app2 .add F
+  (.app2 .mul (.int 0) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "m")))
+
+private theorem affineDomainBody_value {I : FieldInterpretation ℂ} {P : PowerExtension I}
+    (env : String → ℂ) (F : Expr) : evalWithPowers I P env (affineDomainBody F) = evalWithPowers I P env F := by
+  simp [affineDomainBody, evalWithPowers]
 
 /-- Retain the algebraic balance and definedness conditions of the recurrence. -/
 def rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains : CalculusRule :=
@@ -118,16 +134,40 @@ theorem rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerR
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.heads], fun E _ =>
     rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains_holds_of_laws (InterpretationLaws.complexWithHeads E) transfer_complex⟩
 
-open OSR.Calculus in
-/-- `rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomainsWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.withConstantsOffCut with id := "integration.rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomainsWithConstantsOffCut" }
-
-/-- The heads of `rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomainsWithConstantsOffCut`. -/
-noncomputable def rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomainsWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.heads
-
-theorem rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomainsWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomainsWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomainsWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.heads]) rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains_holds_off_all_cuts
+theorem rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains_holds_complex :
+  rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.heads .complex := by
+  refine ⟨rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains_holds_off_all_cuts.1, fun E _ => ⟨fun h => absurd rfl h, (fun _ _ _ _ _ h => by cases h), ?_⟩⟩
+  refine holdsOnDomain_antiderivRec_of_integrand rfl (fun ρ => affineDomainBody_value ρ _) ?_
+    (holdsOnDomain_of_turned (ks := []) (by decide) (fun _ _ => integersFollow_nil) fun δ h0 h1 => ?_)
+  · intro env hc v hv
+    have hg := hc (.or (.int (.var "m")) (.nint (.var "n")))
+      (List.mem_of_getLast? (l := rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.conditions) rfl)
+    simp only [ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers, true_and, and_true] at hg
+    simp only [affineDomainBody, rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains, rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction, HasValueOffCuts, evalWithPowers,
+      CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, Expr.variesWith, Expr.varList,
+      List.map_cons, List.map_nil, List.any_cons, List.any_nil, List.contains_cons, List.contains_nil,
+      String.reduceEq, beq_self_eq_true, Bool.or_true, Bool.false_or, Bool.true_or, Expr.closed, true_and, and_true,
+      false_and, false_or, Function.update_self, Function.update_of_ne (by decide : "c" ≠ "x"),
+      Function.update_of_ne (by decide : "d" ≠ "x"), Function.update_of_ne (by decide : "m" ≠ "x"),
+      Function.update_of_ne (by decide : "n" ≠ "x")] at hv ⊢
+    have hn : PowerExtension.complex.powDefined (env "c" + env "d" * v) (env "n") := by
+      simpa [HasValueOffCuts, evalWithPowers, Expr.variesWith, Expr.varList, Expr.closed,
+        PowerExtension.complex, PowerExtension.complexWithHeads] using hv.1.2
+    have hm : PowerExtension.complex.powDefined (env "c" + env "d" * v) (env "m") :=
+      transfer_complex hn (hg.imp (fun ⟨k, h⟩ => ⟨k, (intValue?_eq_some_iff _ _).1 h⟩)
+        (fun h ⟨k, e⟩ => h ⟨k, (intValue?_eq_some_iff _ _).2 e⟩))
+    refine ⟨hv, ?_⟩
+    simpa [HasValueOffCuts, evalWithPowers, Expr.variesWith, Expr.varList, Expr.closed,
+      PowerExtension.complex, PowerExtension.complexWithHeads] using hm
+  · have hr := rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains_holds_of_laws (InterpretationLaws.turned_of_pos E h0 h1) (transfer_turned E δ)
+    change ReductionHoldsForAllExponents (FieldInterpretation.turned E δ) (PowerExtension.turned E δ) "x"
+      rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.conditions (affineDomainBody rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.body)
+      rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.result rubi01_01_02_08Rule068XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.integrals
+    intro env hc t hF
+    have hh := hr env hc t (hF.mono fun _ hv => hv.1)
+    refine ⟨hh.1, fun Φ hΦ => ?_⟩
+    obtain ⟨hD, hG⟩ := hh.2 Φ hΦ
+    exact ⟨hD, by rw [affineDomainBody_value]; exact hG⟩
 
 example :
     let env : String → ℂ := fun k =>
@@ -228,16 +268,40 @@ theorem rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerR
   ⟨by simp [AllHeadsHaveMeaning, rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.heads], fun E _ =>
     rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains_holds_of_laws (InterpretationLaws.complexWithHeads E) transfer_complex⟩
 
-open OSR.Calculus in
-/-- `rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomainsWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.withConstantsOffCut with id := "integration.rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomainsWithConstantsOffCut" }
-
-/-- The heads of `rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomainsWithConstantsOffCut`. -/
-noncomputable def rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomainsWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.heads
-
-theorem rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomainsWithConstantsOffCut_holds_complex : OSR.Rubi.rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomainsWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomainsWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.heads]) rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains_holds_off_all_cuts
+theorem rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains_holds_complex :
+  rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.HoldsForAllExponentsWithHeads rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.heads .complex := by
+  refine ⟨rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains_holds_off_all_cuts.1, fun E _ => ⟨fun h => absurd rfl h, (fun _ _ _ _ _ h => by cases h), ?_⟩⟩
+  refine holdsOnDomain_antiderivRec_of_integrand rfl (fun ρ => affineDomainBody_value ρ _) ?_
+    (holdsOnDomain_of_turned (ks := []) (by decide) (fun _ _ => integersFollow_nil) fun δ h0 h1 => ?_)
+  · intro env hc v hv
+    have hg := hc (.or (.int (.var "m")) (.nint (.var "n")))
+      (List.mem_of_getLast? (l := rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.conditions) rfl)
+    simp only [ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers, true_and, and_true] at hg
+    simp only [affineDomainBody, rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains, rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReduction, HasValueOffCuts, evalWithPowers,
+      CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, Expr.variesWith, Expr.varList,
+      List.map_cons, List.map_nil, List.any_cons, List.any_nil, List.contains_cons, List.contains_nil,
+      String.reduceEq, beq_self_eq_true, Bool.or_true, Bool.false_or, Bool.true_or, Expr.closed, true_and, and_true,
+      false_and, false_or, Function.update_self, Function.update_of_ne (by decide : "c" ≠ "x"),
+      Function.update_of_ne (by decide : "d" ≠ "x"), Function.update_of_ne (by decide : "m" ≠ "x"),
+      Function.update_of_ne (by decide : "n" ≠ "x")] at hv ⊢
+    have hn : PowerExtension.complex.powDefined (env "c" + env "d" * v) (env "n") := by
+      simpa [HasValueOffCuts, evalWithPowers, Expr.variesWith, Expr.varList, Expr.closed,
+        PowerExtension.complex, PowerExtension.complexWithHeads] using hv.1.2
+    have hm : PowerExtension.complex.powDefined (env "c" + env "d" * v) (env "m") :=
+      transfer_complex hn (hg.imp (fun ⟨k, h⟩ => ⟨k, (intValue?_eq_some_iff _ _).1 h⟩)
+        (fun h ⟨k, e⟩ => h ⟨k, (intValue?_eq_some_iff _ _).2 e⟩))
+    refine ⟨hv, ?_⟩
+    simpa [HasValueOffCuts, evalWithPowers, Expr.variesWith, Expr.varList, Expr.closed,
+      PowerExtension.complex, PowerExtension.complexWithHeads] using hm
+  · have hr := rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains_holds_of_laws (InterpretationLaws.turned_of_pos E h0 h1) (transfer_turned E δ)
+    change ReductionHoldsForAllExponents (FieldInterpretation.turned E δ) (PowerExtension.turned E δ) "x"
+      rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.conditions (affineDomainBody rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.body)
+      rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.result rubi01_01_02_08Rule092XPowerTimesLinearPowerTimesQuadraticBinomialPowerReductionWithCompatiblePowerDomains.integrals
+    intro env hc t hF
+    have hh := hr env hc t (hF.mono fun _ hv => hv.1)
+    refine ⟨hh.1, fun Φ hΦ => ?_⟩
+    obtain ⟨hD, hG⟩ := hh.2 Φ hΦ
+    exact ⟨hD, by rw [affineDomainBody_value]; exact hG⟩
 
 example :
     let env : String → ℂ := fun k =>
