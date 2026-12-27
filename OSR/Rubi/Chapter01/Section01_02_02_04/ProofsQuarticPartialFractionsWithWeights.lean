@@ -1,8 +1,10 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedRules039To076
 public import OSR.Rubi.Chapter01.Section01_02_02_04.StatedRules040To060
-public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Toolkit.LinearCombination
+import Mathlib.Tactic.NormNum.RealSqrt
 import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
 import OSR.Toolkit.WeightedPartialFractions
 

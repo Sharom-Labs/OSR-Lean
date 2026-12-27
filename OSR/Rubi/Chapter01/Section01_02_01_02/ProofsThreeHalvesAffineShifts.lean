@@ -1,9 +1,10 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules023To040WithPowersOfQuadratic
 public import OSR.FractionalPower.PrincipalValues.Statement
-import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
+public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRules023To040WithPowersOfQuadratic
+public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
+import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
 import OSR.Toolkit.ReductionFormula
 
 @[expose] public section

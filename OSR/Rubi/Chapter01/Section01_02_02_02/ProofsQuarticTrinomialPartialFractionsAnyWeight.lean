@@ -1,7 +1,9 @@
 module
 
-public import OSR.Rubi.Chapter01.Section01_02_02_02.StatedRules032To033AndUnreleasedRule027
 public import OSR.FractionalPower.PrincipalValues.Statement
+public import OSR.Rubi.Chapter01.Section01_02_02_02.StatedRules032To033AndUnreleasedRule027
+public import OSR.Toolkit.LinearCombination
+import Mathlib.Tactic.NormNum.RealSqrt
 import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
 import OSR.Toolkit.WeightedPartialFractions
 
