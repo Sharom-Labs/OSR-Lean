@@ -4,6 +4,8 @@ public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter09.Section09_03.StatedRules001To067
 public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.ReadsDerivative
+import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
+import OSR.FractionalPower.PrincipalValues.TurnedBranchLaws
 import OSR.Toolkit.ExponentialRules
 import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.SubstitutionPowers
@@ -64,17 +66,15 @@ theorem rubi09_03Rule027DerivativeTimesExpOfFunctionClosedForm_holds_off_all_cut
   ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule027DerivativeTimesExpOfFunctionClosedForm.heads, Heads.derivative], fun E hE =>
     rubi09_03Rule027DerivativeTimesExpOfFunctionClosedForm_holds_of_laws (.complexWithHeads E) (.complex E) (derivativeHeadHasItsMeaning_complex (by simp [rubi09_03Rule027DerivativeTimesExpOfFunctionClosedForm.heads]) hE)⟩
 
-open OSR.Calculus in
-/-- `rubi09_03Rule027DerivativeTimesExpOfFunctionClosedForm`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi09_03Rule027DerivativeTimesExpOfFunctionClosedFormWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi09_03Rule027DerivativeTimesExpOfFunctionClosedForm.withConstantsOffCut with id := "integration.rubi09_03Rule027DerivativeTimesExpOfFunctionClosedFormWithConstantsOffCut" }
 
-/-- The heads of `rubi09_03Rule027DerivativeTimesExpOfFunctionClosedFormWithConstantsOffCut`. -/
-noncomputable def rubi09_03Rule027DerivativeTimesExpOfFunctionClosedFormWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi09_03Rule027DerivativeTimesExpOfFunctionClosedForm.heads
-
-theorem rubi09_03Rule027DerivativeTimesExpOfFunctionClosedFormWithConstantsOffCut_holds_complex : OSR.Rubi.rubi09_03Rule027DerivativeTimesExpOfFunctionClosedFormWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi09_03Rule027DerivativeTimesExpOfFunctionClosedFormWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi09_03Rule027DerivativeTimesExpOfFunctionClosedForm.heads] <;> decide) rubi09_03Rule027DerivativeTimesExpOfFunctionClosedForm_holds_off_all_cuts
-
+theorem rubi09_03Rule027DerivativeTimesExpOfFunctionClosedForm_holds_complex :
+    rubi09_03Rule027DerivativeTimesExpOfFunctionClosedForm.HoldsForAllExponentsWithHeads rubi09_03Rule027DerivativeTimesExpOfFunctionClosedForm.heads .complex :=
+  holdsForAllExponentsWithHeads_of_turned (by decide)
+    (by simp [rubi09_03Rule027DerivativeTimesExpOfFunctionClosedForm.heads, AllHeadsHaveMeaning, Heads.derivative]) (fun h => absurd rfl h) (.inl rfl)
+    fun E hE δ h0 h1 => by
+      exact rubi09_03Rule027DerivativeTimesExpOfFunctionClosedForm_holds_of_laws (InterpretationLaws.turned_of_pos E h0 h1) (ExponentialBaseLaws.turned E δ) (by
+        have h := derivativeHeadHasItsMeaning_complex (by simp [rubi09_03Rule027DerivativeTimesExpOfFunctionClosedForm.heads]) hE
+        exact ⟨h.val, h.dom⟩)
 theorem rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstitution_holds_real : CalculusRule.HoldsForAllExponentsWithHeads rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstitution.heads rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstitution .real :=
   ⟨by simp [AllHeadsHaveMeaning, rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstitution.heads, Heads.derivative], fun E hE =>
     rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstitution_holds_of_laws (.realWithHeads E) (Section09_03.powersDefinedWhereSqrtDefined_real E) (derivativeHeadHasItsMeaning_real (by simp [rubi09_03Rule028DerivativeTimesFunctionPowerTimesExpOfFunctionSubstitution.heads]) hE)⟩
