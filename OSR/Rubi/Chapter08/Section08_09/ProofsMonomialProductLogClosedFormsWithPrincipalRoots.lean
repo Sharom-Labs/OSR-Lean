@@ -1,15 +1,10 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Rubi.Chapter08.Section08_09.StatedRules001To043
+public import OSR.Rubi.Chapter08.Section08_09.ProofsRules014To042InClosedForm -- shake: keep (proof discovery)
 import OSR.FractionalPower.WithExt
-import OSR.Rubi.Chapter08.Section08_09.LemmasProductLogPositivityAndOpenMap
-import OSR.Rubi.Chapter08.Section08_09.ProofsRules014To042InClosedForm -- shake: keep (proof discovery)
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.ElementaryDerivatives
-import OSR.Toolkit.ErrorIntegrals
 import OSR.Toolkit.LawsWithHeads
-import OSR.Toolkit.PowerSubstitution
 import OSR.Toolkit.SubstitutionRule
 
 @[expose] public section
