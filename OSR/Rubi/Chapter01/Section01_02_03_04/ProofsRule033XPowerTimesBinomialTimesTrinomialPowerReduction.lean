@@ -1,7 +1,7 @@
 module
 
 public import OSR.FractionalPower.Toolkit
-public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules001To115AndUnreleasedRules119To120AndVersion4_16Rules011To084
+public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules027To038OfXPowerTimesBinomialTimesPower
 public import OSR.SymDeriv
 import Mathlib.Data.String.Basic
 import Mathlib.Tactic.Linter.Style
