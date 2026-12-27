@@ -1,8 +1,8 @@
 module
 
-public import OSR.Rubi.Chapter04.Section04_01_02_02.StatedRules001To095
-public import OSR.Rubi.Chapter04.Section04_01_02_02.StatedRules011To097
 public import OSR.Rubi.Chapter04.Section04_01_02_02.StatedLocallyConstantFactor
+public import OSR.Rubi.Chapter04.Section04_01_02_02.StatedRules001To016WithPowersOfCosAndLinearInSin
+public import OSR.Rubi.Chapter04.Section04_01_02_02.StatedRules011To097
 public import OSR.Toolkit.LocallyConstantBases
 import Mathlib.Data.String.Basic
 import OSR.Toolkit.LocallyConstantRatios
