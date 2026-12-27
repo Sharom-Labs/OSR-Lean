@@ -227,7 +227,7 @@ theorem rubi01_02_01_02Version4_16Rule120OneOverProductOfLinearAndQuadraticBinom
       fun E _ => ⟨rubi01_02_01_02Version4_16Rule120OneOverProductOfLinearAndQuadraticBinomialToThreeFourthsExpansion_excluded_points_isolated (InterpretationLawsNearPoint.complexWithHeads E),
       rubi01_02_01_02Version4_16Rule120OneOverProductOfLinearAndQuadraticBinomialToThreeFourthsExpansion_holds_of_laws (InterpretationLawsNearPoint.complexWithHeads E)⟩⟩
 
-theorem rubi01_02_01_02Version4_16Rule125LinearPowerTimesQuadraticBinomialPowerRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLawsNearPoint I P) :
+theorem rubi01_02_01_02Version4_16Rule125LinearPowerTimesQuadraticBinomialPowerRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLawsNearPoint I P) [PowerOfConjugatesLaw I P] :
     ReductionHoldsForAllExponents I P "x" rubi01_02_01_02Version4_16Rule125LinearPowerTimesQuadraticBinomialPowerRewriting.conditions rubi01_02_01_02Version4_16Rule125LinearPowerTimesQuadraticBinomialPowerRewriting.body rubi01_02_01_02Version4_16Rule125LinearPowerTimesQuadraticBinomialPowerRewriting.result rubi01_02_01_02Version4_16Rule125LinearPowerTimesQuadraticBinomialPowerRewriting.integrals := by
   refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
   simp only [rubi01_02_01_02Version4_16Rule125LinearPowerTimesQuadraticBinomialPowerRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq,

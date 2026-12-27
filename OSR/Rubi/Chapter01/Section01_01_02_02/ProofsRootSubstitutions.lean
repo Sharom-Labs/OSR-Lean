@@ -15,7 +15,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 open OSR.Toolkit OSR.Rubi.Stated.Common
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
-theorem rubi01_01_02_02Rule020SqrtXOverSqrtQuadraticBinomialSubstitution_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (O : InterpretationLawsNearPoint I P) :
+theorem rubi01_01_02_02Rule020SqrtXOverSqrtQuadraticBinomialSubstitution_holds_of_laws [CharZero 𝕜] (L : InterpretationLaws I P) (O : InterpretationLawsNearPoint I P) [PowerOfConjugatesLaw I P] :
     SubstitutionHoldsForAllExponents I P "x" rubi01_01_02_02Rule020SqrtXOverSqrtQuadraticBinomialSubstitution.conditions rubi01_01_02_02Rule020SqrtXOverSqrtQuadraticBinomialSubstitution.body rubi01_01_02_02Rule020SqrtXOverSqrtQuadraticBinomialSubstitution.result rubi01_01_02_02Rule020SqrtXOverSqrtQuadraticBinomialSubstitution.integrals
       rubi01_01_02_02Rule020SqrtXOverSqrtQuadraticBinomialSubstitution.substs := by
   refine L.substitution_holds_of_symbolic_derivative (derivative% (ruleForSubstitutionVariable rubi01_01_02_02Rule020SqrtXOverSqrtQuadraticBinomialSubstitution)) (derivative% (ruleForSubstitutedIntegrand rubi01_01_02_02Rule020SqrtXOverSqrtQuadraticBinomialSubstitution)) rfl rfl

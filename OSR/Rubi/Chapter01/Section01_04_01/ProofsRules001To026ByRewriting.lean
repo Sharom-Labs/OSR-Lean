@@ -729,7 +729,7 @@ theorem rubi01_04_01Rule017FunctionTimesTwoBinomialPowersRewriting_holds_real : 
 
 theorem rubi01_04_01Rule017FunctionTimesTwoBinomialPowersRewriting_holds_complex : rubi01_04_01Rule017FunctionTimesTwoBinomialPowersRewriting.HoldsForAllExponents .complex := rubi01_04_01Rule017FunctionTimesTwoBinomialPowersRewriting_holds_of_laws InterpretationLaws.complex
 
-theorem rubi01_04_01Rule001FunctionTimesLinearPowerTimesQuadraticBinomialPowerRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLawsNearPoint I P) :
+theorem rubi01_04_01Rule001FunctionTimesLinearPowerTimesQuadraticBinomialPowerRewriting_holds_of_laws [CharZero 𝕜] (L : InterpretationLawsNearPoint I P) [PowerOfConjugatesLaw I P] :
     ReductionHoldsForAllExponents I P "x" rubi01_04_01Rule001FunctionTimesLinearPowerTimesQuadraticBinomialPowerRewriting.conditions rubi01_04_01Rule001FunctionTimesLinearPowerTimesQuadraticBinomialPowerRewriting.body rubi01_04_01Rule001FunctionTimesLinearPowerTimesQuadraticBinomialPowerRewriting.result rubi01_04_01Rule001FunctionTimesLinearPowerTimesQuadraticBinomialPowerRewriting.integrals := by
   refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
   simp only [rubi01_04_01Rule001FunctionTimesLinearPowerTimesQuadraticBinomialPowerRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,

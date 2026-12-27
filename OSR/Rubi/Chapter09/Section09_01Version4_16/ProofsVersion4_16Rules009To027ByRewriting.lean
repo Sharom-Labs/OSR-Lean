@@ -158,7 +158,7 @@ section
 open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
-theorem rubi09_01Version4_16Rule025FunctionTimesTwoBinomialPowersRewriting_holds_of_laws [CharZero 𝕜] (L : LogarithmLaws I P) :
+theorem rubi09_01Version4_16Rule025FunctionTimesTwoBinomialPowersRewriting_holds_of_laws [CharZero 𝕜] (L : LogarithmLaws I P) [PowerOfConjugatesLaw I P] :
     ReductionHoldsForAllExponents I P "x" rubi09_01Version4_16Rule025FunctionTimesTwoBinomialPowersRewriting.conditions rubi09_01Version4_16Rule025FunctionTimesTwoBinomialPowersRewriting.body rubi09_01Version4_16Rule025FunctionTimesTwoBinomialPowersRewriting.result rubi09_01Version4_16Rule025FunctionTimesTwoBinomialPowersRewriting.integrals := by
   refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
   simp only [rubi09_01Version4_16Rule025FunctionTimesTwoBinomialPowersRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq,

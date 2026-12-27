@@ -799,7 +799,7 @@ open OSR OSR.Calculus OSR.FractionalPower OSR.Toolkit Filter Topology
 
 variable {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
 
-theorem rubi01_02_01_02Rule025LinearPowerTimesQuadraticPowerRewriting_holds_of_laws [CharZero 𝕜] (L : LogarithmLaws I P) :
+theorem rubi01_02_01_02Rule025LinearPowerTimesQuadraticPowerRewriting_holds_of_laws [CharZero 𝕜] (L : LogarithmLaws I P) [PowerOfConjugatesLaw I P] :
     ReductionHoldsForAllExponents I P "x" rubi01_02_01_02Rule025LinearPowerTimesQuadraticPowerRewriting.conditions rubi01_02_01_02Rule025LinearPowerTimesQuadraticPowerRewriting.body rubi01_02_01_02Rule025LinearPowerTimesQuadraticPowerRewriting.result rubi01_02_01_02Rule025LinearPowerTimesQuadraticPowerRewriting.integrals := by
   refine L.reductionHolds_of_linear_combination (by decide) fun env hc x hF => ?_
   simp only [rubi01_02_01_02Rule025LinearPowerTimesQuadraticPowerRewriting, AllConditionsHold, ConditionHolds, AllIntegrandsDefined, TermIsDefined, exprValue, assignmentWithIntegrals, Expr.closed, String.reduceEq, ne_eq,
