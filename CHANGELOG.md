@@ -19,6 +19,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   their exponentials, and 15 whose cuts depend on roots of constants. `holdsWithPrincipalValuesWithHeads_of_rotated_functions`
   gives weights to function variables such as `u(x)` too.
   `holdsWithPrincipalValuesWithHeads_of_constants_off_cut` covers 29 rules whose conditions keep the constants under their roots positive.
+- Over ℂ an inverse function of a constant has its principal value: `arcsin 2`, `arctan (2 i)`, and `arccosh (-1)` have a value,
+  and `arctan i`, `arctanh 1`, and `ln 0` have none. Three rules get variants with a condition on their constants, and the
+  exported rules with an inverse function of `x` in the integrand name its cuts.
 
 ### Fixed
 

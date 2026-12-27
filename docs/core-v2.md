@@ -274,6 +274,19 @@ the integrand (`CalculusRule.cutConditions`) and prints them as `osr1#off_cut_co
 for a symbolic exponent `p`. Don't write them by hand. A rule that needs a constant `c` off the cut has the condition
 `.offCutComplex c` (`OSR/Heads/OffCutComplex.lean`), which is exported with the same symbol.
 
+An inverse function of a constant takes its principal value too:
+
+| Function | Constants with a value | No value, though Mathlib's formula gives a number |
+|---|---|---|
+| `ln z` | `z ≠ 0`; `ln(-1) = π i` | `z = 0` |
+| `arctan z` | `z ≠ ± i` | `z = ± i` |
+| `arctanh z` | `z ≠ ± 1` | `z = ± 1` |
+| `arcsin z`, `arccos z`, `arcsinh z`, `arccosh z` | all | |
+
+Mathlib defines `log` and `arctan` over ℂ, and `ComplexFunctions` the others by the usual formulas. On the lower cut of `arctan`,
+`z = -i y` with `y > 1`, Mathlib's value has the real part `π/2`, where the usual convention (DLMF 4.23) has `-π/2`. So
+`arctan(-z) = -arctan z` fails there, and a consumer with the other convention gets another value.
+
 The lemmas for proofs are in `OSR/Toolkit/BranchCuts.lean`. `branchCutsAreThin_of_within_of_hasNonzeroDerivativeNear` proves
 part 2 over ℂ from "each listed expression occurs in the integrand and isn't
 locally constant". Most results have their cuts from `ln` and `arctan` only.

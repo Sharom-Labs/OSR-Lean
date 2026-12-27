@@ -1,3 +1,4 @@
+import OSR.FractionalPower.PrincipalValues.InverseFunctionsOfConstants
 import OSR.FractionalPower.PrincipalValues.Statement
 import OSR.Toolkit.PowersOfXOutOfSums
 import OSR.Rubi.Chapter01.Section01_01_02_07.ProofsRelaxedRootNormalization
@@ -106,5 +107,35 @@ theorem not_holds_with_principal_values :
   rcases h3 with ⟨n, hn⟩ | h3
   · exact half ⟨n, (intValue?_eq_some_iff _ _).1 hn⟩
   · exact absurd h3 (by norm_num)
+
+/-! ## Inverse functions of constants -/
+
+private def valueOf (o : UnaryOperation) (e : Expr) : Prop := OffCuts ["x"] (fun _ => 2 * Complex.I) (.app1 o e)
+
+/-- `arcsin 2`, `arccosh (-1)`, `arctan (2 i)`, and `ln (-1)` have a value. The variable `c` is `2 i`. -/
+theorem constants_on_cuts_have_values : valueOf .arcsin (.int 2) ∧ valueOf .arccosh (.int (-1)) ∧ valueOf .arctan (.var "c") ∧
+    valueOf .ln (.int (-1)) := by
+  have h : 1 + (2 * Complex.I) ^ 2 ≠ 0 := by rw [mul_pow, Complex.I_sq]; norm_num
+  refine ⟨?_, ?_, ?_, ?_⟩ <;>
+    simp [valueOf, OffCuts, HasValueOffCuts, Expr.variesWith, Expr.varList, PrincipalDomain.complex, evalWithPowers,
+      FieldInterpretation.complex, h]
+
+/-- `x = 2 i` stays off the cut of `arctan`, because `arctan x` jumps there. -/
+theorem varying_argument_stays_off_cut : ¬valueOf .arctan (.var "x") := fun h => by
+  have h := h.2
+  simp only [show Expr.variesWith ["x"] (.var "x") = true by decide, evalWithPowers] at h
+  change 1 + (2 * Complex.I) ^ 2 ∈ Complex.slitPlane at h
+  rw [mul_pow, Complex.I_sq] at h
+  norm_num [Complex.slitPlane] at h
+
+/-- `arctan i`, `arctanh 1`, and `ln 0` have no value. -/
+theorem poles_have_no_value : ¬OffCuts ["x"] (fun _ => Complex.I) (.app1 .arctan (.var "c")) ∧ ¬valueOf .arctanh (.int 1) ∧
+    ¬valueOf .ln (.int 0) := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+    simp [valueOf, OffCuts, HasValueOffCuts, Expr.variesWith, Expr.varList, PrincipalDomain.complex, evalWithPowers,
+      FieldInterpretation.complex]
+
+/-- Mathlib's `arctan` is not odd on its cuts. -/
+theorem arctan_is_not_odd : Complex.arctan (-(2 * Complex.I)) ≠ -Complex.arctan (2 * Complex.I) := arctan_neg_two_mul_I_ne
 
 end OSRTest.PrincipalValues
