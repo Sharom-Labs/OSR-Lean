@@ -3,6 +3,7 @@ module
 public import OSR.Rubi.Chapter03.Section03_01_05.ProofsRules001To015OfPowersOfLinearInLog
 public import OSR.Rubi.Chapter03.Section03_01_05.ProofsRules039To040OfXPowerAndTwoPowersOfLinearInLogOfXPower
 public import OSR.Rubi.Chapter03.Section03_01_05.ProofsRules044To047OfLogOfBinomialPowerAndPowerOfLinearInLogOfXPower
+import OSR.FractionalPower.PrincipalValues.Transfer
 
 /-!
 # Reductions with the conditions on the denominators only
@@ -26,8 +27,7 @@ def rubi03_01_05Rule015PowerOfLinearInLogOfXPowerOverProductOfXAndLinearExpansio
   description := "Rubi 4.17.3.0 3.1.5 #15, with the conditions on its denominators only"
   conditions := [.ne (.var "d") (.int 0)] }
 
-theorem rubi03_01_05Rule015PowerOfLinearInLogOfXPowerOverProductOfXAndLinearExpansionNondegenerateDenominatorConditions_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
-    (lc : LogDerivativeLaws I) :
+private theorem logarithmic_partial_fractions (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P) :
     ReductionHoldsForAllExponents I P "x" rubi03_01_05Rule015PowerOfLinearInLogOfXPowerOverProductOfXAndLinearExpansionNondegenerateDenominatorConditions.conditions
       rubi03_01_05Rule015PowerOfLinearInLogOfXPowerOverProductOfXAndLinearExpansionNondegenerateDenominatorConditions.body rubi03_01_05Rule015PowerOfLinearInLogOfXPowerOverProductOfXAndLinearExpansionNondegenerateDenominatorConditions.result
       rubi03_01_05Rule015PowerOfLinearInLogOfXPowerOverProductOfXAndLinearExpansionNondegenerateDenominatorConditions.integrals := by
@@ -39,7 +39,6 @@ theorem rubi03_01_05Rule015PowerOfLinearInLogOfXPowerOverProductOfXAndLinearExpa
   obtain ⟨⟨⟨hba, hbb⟩, hbc⟩, hbd⟩ := hF
   have hn1 := hcs
   have hba0 := K.ne_zero _ _ hba.self_of_nhds
-  have hbb0 := lc.ln_ne _ hbb.self_of_nhds
   have hbc0 := K.ne_zero _ _ hbc.self_of_nhds
   obtain ⟨hbda0, hbdb0⟩ := hbd.self_of_nhds.elim id fun h => by simpa [not_or] using K.ne_zero _ _ h
   have hdi1 : ∀ᶠ x in 𝓝 t, ¬x = 0 ∨ P.powDefined x (-1) := by
@@ -66,8 +65,47 @@ theorem rubi03_01_05Rule015PowerOfLinearInLogOfXPowerOverProductOfXAndLinearExpa
   subst hz3 hz6
   grind
 
+theorem rubi03_01_05Rule015PowerOfLinearInLogOfXPowerOverProductOfXAndLinearExpansionNondegenerateDenominatorConditions_holds_of_laws (I : FieldInterpretation 𝕜) (P : PowerExtension I) (K : PowerDerivativeLaws I P)
+    (lc : LogDerivativeLaws I) :
+    ReductionHoldsForAllExponents I P "x" rubi03_01_05Rule015PowerOfLinearInLogOfXPowerOverProductOfXAndLinearExpansionNondegenerateDenominatorConditions.conditions
+      rubi03_01_05Rule015PowerOfLinearInLogOfXPowerOverProductOfXAndLinearExpansionNondegenerateDenominatorConditions.body rubi03_01_05Rule015PowerOfLinearInLogOfXPowerOverProductOfXAndLinearExpansionNondegenerateDenominatorConditions.result
+      rubi03_01_05Rule015PowerOfLinearInLogOfXPowerOverProductOfXAndLinearExpansionNondegenerateDenominatorConditions.integrals := by
+  clear lc
+  exact logarithmic_partial_fractions I P K
+
 theorem rubi03_01_05Rule015PowerOfLinearInLogOfXPowerOverProductOfXAndLinearExpansionNondegenerateDenominatorConditions_holds_real : rubi03_01_05Rule015PowerOfLinearInLogOfXPowerOverProductOfXAndLinearExpansionNondegenerateDenominatorConditions.HoldsForAllExponents .real :=
   rubi03_01_05Rule015PowerOfLinearInLogOfXPowerOverProductOfXAndLinearExpansionNondegenerateDenominatorConditions_holds_of_laws FieldInterpretation.real PowerExtension.real PowerDerivativeLaws.real LogDerivativeLaws.real
+
+/-- Partial fractions preserve the common numerator, so the logarithm is never differentiated. -/
+theorem rubi03_01_05Rule015PowerOfLinearInLogOfXPowerOverProductOfXAndLinearExpansionNondegenerateDenominatorConditions_holds_complex : rubi03_01_05Rule015PowerOfLinearInLogOfXPowerOverProductOfXAndLinearExpansionNondegenerateDenominatorConditions.HoldsForAllExponents .complex :=
+  .of_off_all_cuts (by decide) <| logarithmic_partial_fractions _ _ PowerDerivativeLaws.complex
+
+/-- A noninteger negative logarithm order in the partial-fraction formula. -/
+def partialFractionLogSample (s : String) : ℂ := if s = "p" then -(1/2) else 1
+
+theorem rubi03_01_05Rule015PowerOfLinearInLogOfXPowerOverProductOfXAndLinearExpansionNondegenerateDenominatorConditions_instance_complex :
+    (∀ c ∈ rubi03_01_05Rule015PowerOfLinearInLogOfXPowerOverProductOfXAndLinearExpansionNondegenerateDenominatorConditions.conditions,
+      ConditionHoldsWithPrincipalValues FieldInterpretation.complex PowerExtension.complex .complex partialFractionLogSample c) ∧
+    ∀ᶠ x : ℂ in 𝓝 1, HasValueOffCuts FieldInterpretation.complex PowerExtension.complex .complex
+      rubi03_01_05Rule015PowerOfLinearInLogOfXPowerOverProductOfXAndLinearExpansionNondegenerateDenominatorConditions.varyingVariables (Function.update partialFractionLogSample "x" x) rubi03_01_05Rule015PowerOfLinearInLogOfXPowerOverProductOfXAndLinearExpansionNondegenerateDenominatorConditions.body := by
+  refine ⟨?_, ?_⟩
+  · intro c hc
+    have : c = .ne (.var "d") (.int 0) := List.mem_singleton.1 hc
+    subst c
+    norm_num [ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers, partialFractionLogSample]
+  · have hX : ∀ᶠ x : ℂ in 𝓝 1, x ∈ Complex.slitPlane :=
+      Complex.isOpen_slitPlane.mem_nhds (by simp)
+    have hU : ∀ᶠ x : ℂ in 𝓝 1, 1 + Complex.log x ∈ Complex.slitPlane :=
+      (show ContinuousAt (fun x : ℂ => 1 + Complex.log x) 1 from
+        continuousAt_const.add (continuousAt_clog (by simp))) (Complex.isOpen_slitPlane.mem_nhds (by simp))
+    have hD : ∀ᶠ x : ℂ in 𝓝 1, 1 + x ≠ 0 :=
+      (show ContinuousAt (fun x : ℂ => 1 + x) 1 by fun_prop) (isOpen_ne.mem_nhds (by norm_num))
+    filter_upwards [hX, hU, hD] with x hx hu hd
+    norm_num [rubi03_01_05Rule015PowerOfLinearInLogOfXPowerOverProductOfXAndLinearExpansionNondegenerateDenominatorConditions, rubi03_01_05Rule015PowerOfLinearInLogOfXPowerOverProductOfXAndLinearExpansionNondegenerate,
+      partialFractionLogSample, HasValueOffCuts, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles,
+      Expr.variesWith, Expr.varList, Expr.closed, evalWithPowers, PrincipalDomain.complex,
+      FieldInterpretation.complex, PowerExtension.complex, Complex.cpow_one, hx, hu, Complex.slitPlane_ne_zero hx,
+      hd, mul_ne_zero (Complex.slitPlane_ne_zero hx) hd]
 
 /-- Rubi 4.17.3.0 3.1.5 #39, with the conditions on its denominators only: only `g (m + 1) ≠ 0` is left. -/
 def rubi03_01_05Rule039XPowerTimesTwoPowersOfLinearInLogOfXPowerReductionNondegenerateDenominatorConditions : CalculusRule := { rubi03_01_05Rule039XPowerTimesTwoPowersOfLinearInLogOfXPowerReductionNondegenerate with
