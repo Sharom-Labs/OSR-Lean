@@ -164,7 +164,7 @@ theorem rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoe
         (ExponentialBaseLaws.complex E) (SquareRootLaws.complex E) (SignSymmetryLaws.complex E)
       (ErfHeadHasItsMeaning.complex (by simp [rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients.heads]) hE)⟩
 
-private theorem erfMeaning_turned {E : HeadInterpretation ℂ} {δ : ℝ} {hs : List HeadSemantics}
+private theorem erf_meaning_turned {E : HeadInterpretation ℂ} {δ : ℝ} {hs : List HeadSemantics}
     (h0 : 0 < δ) (h1 : δ < 1) (hErf : Heads.erf ∈ hs) (hE : E.Admits HeadSemantics.complex hs) :
     ErfHeadHasItsMeaning (FieldInterpretation.turned E δ) Heads.complexErf := by
   have H := ErfHeadHasItsMeaning.complex hErf hE
@@ -185,7 +185,7 @@ theorem rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormAnyCoefficients_
     (fun h => absurd rfl h) (.inl rfl) fun E hE δ h0 h1 =>
       rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormAnyCoefficients_holds_of_laws (PowerDerivativeLaws.turned E δ) (trigAndExpLaws_turned E δ)
         (ExponentialBaseLaws.turned E δ) (SquareRootLaws.turned E h0 h1) (SignSymmetryLaws.turned E h0 h1)
-        (erfMeaning_turned h0 h1 (by simp [rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormAnyCoefficients.heads]) hE)
+        (erf_meaning_turned h0 h1 (by simp [rubi02_03Rule011ExpOfQuadraticBinomialInLinearClosedFormAnyCoefficients.heads]) hE)
 
 theorem rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients_holds_complex :
     CalculusRule.HoldsForAllExponentsWithHeads rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients.heads
@@ -194,6 +194,6 @@ theorem rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoe
     (fun h => absurd rfl h) (.inl rfl) fun E hE δ h0 h1 =>
       rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients_holds_of_laws (PowerDerivativeLaws.turned E δ) (trigAndExpLaws_turned E δ)
         (ExponentialBaseLaws.turned E δ) (SquareRootLaws.turned E h0 h1) (SignSymmetryLaws.turned E h0 h1)
-        (erfMeaning_turned h0 h1 (by simp [rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients.heads]) hE)
+        (erf_meaning_turned h0 h1 (by simp [rubi02_03Rule081ExpOfQuotientOfQuarticBinomialByXSquaredClosedFormAnyCoefficients.heads]) hE)
 
 end OSR.Rubi
