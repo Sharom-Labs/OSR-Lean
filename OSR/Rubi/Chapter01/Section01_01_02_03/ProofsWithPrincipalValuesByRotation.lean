@@ -1,10 +1,11 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_03.ProofsEllipticEWithComplexQuadraticSlopes
 public import OSR.Rubi.Chapter01.Section01_01_02_03.ProofsRules019To025WithPowersOfQuadraticBinomial
 public import OSR.Rubi.Chapter01.Section01_01_02_03.ProofsRules033To050ByExpansion
-public import OSR.Rubi.Chapter01.Section01_01_02_03.StatedRules008To052
+public import OSR.Rubi.Chapter01.Section01_01_02_03.StatedRules008To052 -- shake: keep
+import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
 import OSR.Rubi.Chapter01.Section01_01_02_03.ProofsRules008To049InClosedForm
 import OSR.Rubi.Chapter01.Section01_01_02_03.ProofsRules045To052OfSqrtQuadraticBinomialInClosedForm
 

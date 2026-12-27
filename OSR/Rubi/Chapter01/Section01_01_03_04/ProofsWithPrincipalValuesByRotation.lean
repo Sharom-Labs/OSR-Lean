@@ -1,11 +1,12 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsRules041To048ByExpansion
 public import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsVersion4_16Rules029To051OfXPower
 public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedCubeRoots
 public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRule048
-public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRules001To079AndVersion4_16Rules029To051
+public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRules001To079AndVersion4_16Rules029To051 -- shake: keep
+import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
 import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsRootSubstitutions
 import OSR.Rubi.Chapter01.Section01_01_03_04.ProofsRule048XOverProductOfCubicBinomialAndSqrtCubicBinomialExpansion
 

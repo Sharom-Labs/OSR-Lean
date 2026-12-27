@@ -1,7 +1,8 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_05_01_01.StatedRules015To019
+import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
 import OSR.Rubi.Chapter04.Section04_05_01_01.ProofsRules015To019OfSqrtOfLinearInCscInClosedForm
 
 @[expose] public section

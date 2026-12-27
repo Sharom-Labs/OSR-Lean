@@ -1,7 +1,8 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_03_02.StatedRules025To034
+import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
 import OSR.Rubi.Chapter01.Section01_02_03_02.ProofsRules025To034OfXPowerAndTrinomialByExpansion
 
 @[expose] public section

@@ -1,8 +1,6 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.CoveredCuts
-public import OSR.FractionalPower.PrincipalValues.RotatedParameters
-import Mathlib.Analysis.Real.Pi.Bounds
 
 @[expose] public section
 
@@ -47,15 +45,15 @@ def mulFactors (j : ℤ) (m l : List (Expr × ℤ)) : List (Expr × ℤ) := m.fo
 /-- The sign (`true` for +) and the factors of a product, without the size of its number. -/
 def _root_.OSR.Expr.signedFactors : Expr → Option (Bool × List (Expr × ℤ))
   | .int k => if k = 0 then none else some (decide (0 < k), [])
-  | .app1 .neg a => a.factors.map fun m => (!m.1, m.2)
-  | .app2 .mul a b => a.factors.bind fun m => b.factors.map fun n => (m.1 == n.1, mulFactors 1 n.2 m.2)
-  | .app2 .div a b => a.factors.bind fun m => b.factors.map fun n => (m.1 == n.1, mulFactors (-1) n.2 m.2)
-  | .pow a (.int k) => a.factors.map fun m => (m.1 || decide (k % 2 = 0), mulFactors k m.2 [])
+  | .app1 .neg a => a.signedFactors.map fun m => (!m.1, m.2)
+  | .app2 .mul a b => a.signedFactors.bind fun m => b.signedFactors.map fun n => (m.1 == n.1, mulFactors 1 n.2 m.2)
+  | .app2 .div a b => a.signedFactors.bind fun m => b.signedFactors.map fun n => (m.1 == n.1, mulFactors (-1) n.2 m.2)
+  | .pow a (.int k) => a.signedFactors.map fun m => (m.1 || decide (k % 2 = 0), mulFactors k m.2 [])
   | e => some (true, [(e, 1)])
 
 /-- The sign of `a`, where `b` has the sign `s`: `a` is a positive or negative number times `b` or `1/b`. -/
 def _root_.OSR.Expr.signFrom? (a b : Expr) (s : Bool) : Option Bool :=
-  match a.factors, b.factors with
+  match a.signedFactors, b.signedFactors with
   | some m, some n =>
     if n.2.all (fun q => decide (q.2 ≠ 0)) && m.2.all (fun q => decide (q.2 ≠ 0)) &&
         ((mulFactors (-1) n.2 m.2).all (fun q => decide (q.2 = 0)) || (mulFactors 1 n.2 m.2).all fun q => decide (q.2 = 0))
@@ -195,7 +193,7 @@ theorem HasSign.ne_zero {s : Bool} {z : ℂ} (hz : HasSign s z) : z ≠ 0 := by
   cases s <;> simp [hr.ne']
 
 /-- A product with its sign and its factors, where no factor is 0. -/
-theorem exists_eq_mul_factorsVal : ∀ (a : Expr) {m : Bool × List (Expr × ℤ)}, a.factors = some m → FactorsAreNonzero E ρ m.2 →
+theorem exists_eq_mul_factorsVal : ∀ (a : Expr) {m : Bool × List (Expr × ℤ)}, a.signedFactors = some m → FactorsAreNonzero E ρ m.2 →
     ∃ c : ℂ, HasSign m.1 c ∧ evalWithPowers J Q ρ a = c * factorsVal E ρ m.2 := by
   have atom : ∀ {e : Expr} {m : Bool × List (Expr × ℤ)}, some (true, [(e, (1 : ℤ))]) = some m →
       ∃ c : ℂ, HasSign m.1 c ∧ evalWithPowers J Q ρ e = c * factorsVal E ρ m.2 := fun h => by
@@ -264,7 +262,7 @@ theorem exists_eq_mul_factorsVal : ∀ (a : Expr) {m : Bool × List (Expr × ℤ
   | _ => exact fun h _ => atom h
 
 /-- The bases of a nonzero product are not 0, if no factor has the exponent 0. -/
-theorem factorsAreNonzero_of_ne_zero : ∀ (a : Expr) {m : Bool × List (Expr × ℤ)}, a.factors = some m → evalWithPowers J Q ρ a ≠ 0 →
+theorem factorsAreNonzero_of_ne_zero : ∀ (a : Expr) {m : Bool × List (Expr × ℤ)}, a.signedFactors = some m → evalWithPowers J Q ρ a ≠ 0 →
     ∀ q ∈ m.2, q.2 ≠ 0 → evalWithPowers J Q ρ q.1 ≠ 0 := by
   have atom : ∀ {e : Expr} {m : Bool × List (Expr × ℤ)}, some (true, [(e, (1 : ℤ))]) = some m → evalWithPowers J Q ρ e ≠ 0 →
       ∀ q ∈ m.2, q.2 ≠ 0 → evalWithPowers J Q ρ q.1 ≠ 0 := fun h he q hq _ => by

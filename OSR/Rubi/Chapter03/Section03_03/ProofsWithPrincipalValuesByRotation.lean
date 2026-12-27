@@ -1,7 +1,8 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter03.Section03_03.StatedRule061
+import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
 import OSR.Rubi.Chapter03.Section03_03.ProofsRule061FunctionTimesPowerOfLinearInLogOfLinearPowerRewriting
 import OSR.Toolkit.BranchCutShapes
 

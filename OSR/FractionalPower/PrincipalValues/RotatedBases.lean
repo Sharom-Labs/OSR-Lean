@@ -1,9 +1,8 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RotatedValues
 public import OSR.FractionalPower.PrincipalValues.KnownConstants
+public import OSR.FractionalPower.PrincipalValues.RotatedValues
 public import OSR.FractionalPower.PrincipalValues.TurnedBranchTransfer
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 @[expose] public section
 

@@ -1,12 +1,13 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_01.ProofsComplexScaledArcsineOfInverseQuarticBinomial
 public import OSR.Rubi.Chapter01.Section01_01_03_01.ProofsCubicBinomialCubeRootOverC
 public import OSR.Rubi.Chapter01.Section01_01_03_01.ProofsMonomialPowerRootForEveryExponent
 public import OSR.Rubi.Chapter01.Section01_01_03_01.ProofsRule023OfInverseQuarticBinomial
 public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules005To029
-public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules023To026AndVersion4_16Rule022
+public import OSR.Rubi.Chapter01.Section01_01_03_01.StatedRules023To026AndVersion4_16Rule022 -- shake: keep
+import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
 import OSR.Rubi.Chapter01.Section01_01_03_01.ProofsRules005To029ByExpansion
 import OSR.Rubi.Chapter01.Section01_01_03_01.ProofsRules023To024AndVersion4_16Rule022OfSqrtQuarticBinomialInClosedForm
 

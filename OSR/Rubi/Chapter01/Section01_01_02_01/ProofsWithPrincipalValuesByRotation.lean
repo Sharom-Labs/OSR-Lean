@@ -1,8 +1,9 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_01.ProofsReciprocalQuadraticWithDefinedRoots
 public import OSR.Rubi.Chapter01.Section01_01_02_01.StatedRules006To024
+import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
 import OSR.Rubi.Chapter01.Section01_01_02_01.ProofsRules006To024InClosedForm
 
 @[expose] public section

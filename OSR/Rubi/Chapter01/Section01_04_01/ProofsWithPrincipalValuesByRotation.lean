@@ -1,9 +1,10 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_04_01.ProofsIndependentConstantBases
-public import OSR.Rubi.Chapter01.Section01_04_01.StatedLocallyConstantFactor
+public import OSR.Rubi.Chapter01.Section01_04_01.StatedLocallyConstantFactor -- shake: keep
 public import OSR.Rubi.Chapter01.Section01_04_01.StatedRules001To076
+import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
 import OSR.Rubi.Chapter01.Section01_04_01.ProofsLocallyConstantFactor
 import OSR.Rubi.Chapter01.Section01_04_01.ProofsRules001To026ByRewriting
 import OSR.Rubi.Chapter01.Section01_04_01.ProofsRules034To039OfTwoFunctionPowersByRewriting

@@ -1,12 +1,13 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_09.ProofsRule001PowerOfTrinomialInTanRewriting
 public import OSR.Rubi.Chapter04.Section04_03_09.ProofsRule002PowerOfTrinomialInCotRewriting
 public import OSR.Rubi.Chapter04.Section04_03_09.ProofsRule015TanPowerTimesPowerOfTrinomialInTanRewriting
 public import OSR.Rubi.Chapter04.Section04_03_09.ProofsRule016CotPowerTimesPowerOfTrinomialInCotRewriting
 public import OSR.Rubi.Chapter04.Section04_03_09.ProofsRule021CotPowerTimesPowerOfTrinomialInTanRewriting
 public import OSR.Rubi.Chapter04.Section04_03_09.ProofsRule022TanPowerTimesPowerOfTrinomialInCotRewriting
+import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
 
 @[expose] public section
 

@@ -1,7 +1,8 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_04.ProofsFourthRootQuotientsOverC
+import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
 
 @[expose] public section
 

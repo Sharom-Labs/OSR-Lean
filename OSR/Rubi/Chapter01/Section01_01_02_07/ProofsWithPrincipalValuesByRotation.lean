@@ -1,12 +1,13 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_02_07.ProofsLinearAndCubeRootOfQuadraticOverC
 public import OSR.Rubi.Chapter01.Section01_01_02_07.ProofsLinearAndFourthRootOfQuadratic
 public import OSR.Rubi.Chapter01.Section01_01_02_07.StatedFactoredQuadratic
 public import OSR.Rubi.Chapter01.Section01_01_02_07.StatedHalfRoot
 public import OSR.Rubi.Chapter01.Section01_01_02_07.StatedRule027
 public import OSR.Rubi.Chapter01.Section01_01_02_07.StatedRule064
+import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
 import OSR.Rubi.Chapter01.Section01_01_02_07.ProofsFactoredQuadratic
 import OSR.Rubi.Chapter01.Section01_01_02_07.ProofsHalfRoot
 import OSR.Rubi.Chapter01.Section01_01_02_07.ProofsReciprocalQuadratic

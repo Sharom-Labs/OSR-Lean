@@ -1,7 +1,8 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_03_02_03.ProofsRules001To008OfTanPowerByRewriting
+import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
 
 @[expose] public section
 

@@ -1,8 +1,9 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_07_04.ProofsRule033CosPowerTimesTwoSinPowersRewriting
 public import OSR.Rubi.Chapter04.Section04_07_04.ProofsRules001To025
+import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
 
 @[expose] public section
 

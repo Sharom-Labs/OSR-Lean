@@ -1,7 +1,8 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RotatedTransfer
+public import OSR.FractionalPower.PrincipalValues.RotatedConditions
 public import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
+import OSR.FractionalPower.PrincipalValues.RotatedTransfer
 import OSR.FractionalPower.PrincipalValues.Transfer
 
 @[expose] public section

@@ -1,6 +1,8 @@
 module
 
+public import OSR.FractionalPower.PrincipalValues.CoveredCuts
 public import OSR.FractionalPower.PrincipalValues.RotatedParameters
+import Mathlib.Tactic.Linter.Style
 
 @[expose] public section
 

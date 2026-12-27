@@ -1,7 +1,7 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.CoveredCuts
-import Mathlib.Analysis.SpecialFunctions.Complex.Log
+public import OSR.FractionalPower.PrincipalValues.Laws
+import OSR.Toolkit.PowersOfSquares
 
 @[expose] public section
 

@@ -1,9 +1,10 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_02.ProofsCubicBinomialCubeRootOverC
 public import OSR.Rubi.Chapter01.Section01_01_03_02.ProofsMonomialPowerRootForEveryExponent
-public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules001To113
+public import OSR.Rubi.Chapter01.Section01_01_03_02.StatedRules001To113 -- shake: keep
+import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
 import OSR.Rubi.Chapter01.Section01_01_03_02.ProofsReductions
 
 @[expose] public section

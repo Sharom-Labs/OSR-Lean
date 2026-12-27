@@ -1,8 +1,9 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_04.StatedRule011
 public import OSR.Rubi.Chapter01.Section01_02_01_04.StatedRules009To010
+import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
 import OSR.Rubi.Chapter01.Section01_02_01_04.ProofsRule011QuadraticBinomialPowerTimesQuadraticPowerRewriting
 import OSR.Rubi.Chapter01.Section01_02_01_04.ProofsRules009To010ByRewriting
 

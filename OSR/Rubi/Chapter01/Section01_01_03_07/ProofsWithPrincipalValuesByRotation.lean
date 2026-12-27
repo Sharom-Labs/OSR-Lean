@@ -1,8 +1,9 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_07.StatedRules002To048
 public import OSR.Rubi.Chapter01.Section01_01_03_07.StatedRules011To052
+import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
 import OSR.Rubi.Chapter01.Section01_01_03_07.ProofsPolynomialCoefficientsRules014To016OfPolynomialAndCubicBinomial
 import OSR.Rubi.Chapter01.Section01_01_03_07.ProofsPolynomialCoefficientsRules017To019OfPolynomialAndCubicBinomialByExpansion
 import OSR.Rubi.Chapter01.Section01_01_03_07.ProofsRules034To051

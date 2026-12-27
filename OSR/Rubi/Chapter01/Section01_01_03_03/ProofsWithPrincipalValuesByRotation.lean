@@ -1,10 +1,11 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_01_03_03.ProofsCubicBinomialCubeRootOverC
 public import OSR.Rubi.Chapter01.Section01_01_03_03.ProofsQuarticBinomialSquareRoot
 public import OSR.Rubi.Chapter01.Section01_01_03_03.StatedCubeRoots
-public import OSR.Rubi.Chapter01.Section01_01_03_03.StatedRules001To072AndVersion4_16Rule015
+public import OSR.Rubi.Chapter01.Section01_01_03_03.StatedRules001To072AndVersion4_16Rule015 -- shake: keep
+import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
 import OSR.Rubi.Chapter01.Section01_01_03_03.ProofsRootSubstitutions
 
 @[expose] public section

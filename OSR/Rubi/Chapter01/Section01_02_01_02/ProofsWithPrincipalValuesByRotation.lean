@@ -1,11 +1,12 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsLinearAndCubeRootOfTrinomialOverC
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedFactoredQuadratic
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedHalfRoot
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedRule045AndUnreleasedRule129
 public import OSR.Rubi.Chapter01.Section01_02_01_02.StatedUnreleasedRule130AndVersion4_16Rule125
+import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
 import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsFactoredQuadratic
 import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsHalfRoot
 import OSR.Rubi.Chapter01.Section01_02_01_02.ProofsReciprocalQuadratic

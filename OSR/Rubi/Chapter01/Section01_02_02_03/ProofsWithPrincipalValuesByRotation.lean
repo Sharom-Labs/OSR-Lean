@@ -1,6 +1,6 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsComplexExteriorScaledEllipticE
 public import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsDoubleArctanOfWeightedInverseQuartic
 public import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsRules051To060WithPowersOfQuadraticBinomial
@@ -8,9 +8,10 @@ public import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsRules081To098ByExpansi
 public import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsUnreleasedRules093To095OfProductOfQuadraticBinomialAndSqrtQuarticBinomialByExpansion
 public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRule085
 public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules015To081AndUnreleasedRule094
-public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules034To106
+public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules034To106 -- shake: keep
 public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules064To076OfQuarticPowerOverQuadraticBinomial
-public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules088To114OfPowersOfQuadraticBinomialAndQuartic
+public import OSR.Rubi.Chapter01.Section01_02_02_03.StatedRules088To114OfPowersOfQuadraticBinomialAndQuartic -- shake: keep
+import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
 import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsRule085OneOverProductOfQuadraticBinomialAndSqrtQuarticBinomialClosedFormPart2
 import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsRules015To081AndUnreleasedRule094ByExpansion
 import OSR.Rubi.Chapter01.Section01_02_02_03.ProofsRules045To106OfSqrtQuarticTrinomialInClosedForm

@@ -1,7 +1,8 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter09.Section09_04.StatedVersion4_16Rules019To020
+import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
 import OSR.Rubi.Chapter09.Section09_04.ProofsVersion4_16Rules019To020OfBinomialInFunctionByRewriting
 
 @[expose] public section

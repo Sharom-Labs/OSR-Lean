@@ -1,8 +1,9 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsSineEllipticPiWithNormalizedRadicands
-public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules073To081
+public import OSR.Rubi.Chapter04.Section04_01_02_01.StatedRules073To081 -- shake: keep
+import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
 import OSR.Rubi.Chapter04.Section04_01_02_01.ProofsRules076To081OfSqrtOfLinearInSinAndSqrtSinInClosedForm
 
 @[expose] public section
