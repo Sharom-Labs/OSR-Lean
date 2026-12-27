@@ -1,7 +1,9 @@
 module
 
 public import OSR.FractionalPower.InverseFunctions
-public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules001To161
+public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules045To056WithPowersOfQuadraticBinomial
+public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules128To149WithLogarithmsAndGeneralForms
+public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules150To161WithLogarithmsOfQuadraticBinomialAndX
 public import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.BranchCutConstants
 import OSR.Toolkit.InverseSecantSubstitution

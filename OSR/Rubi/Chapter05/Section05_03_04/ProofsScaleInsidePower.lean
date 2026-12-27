@@ -1,7 +1,8 @@
 module
 
 public import OSR.Rubi.Chapter05.Section05_03_04.StatedLocallyConstantFactor
-public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules001To161
+public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules034To052WithPowersOfQuadraticBinomial
+public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules105To120WithPowersOfXAndQuadraticBinomial
 public import OSR.Toolkit.InverseTangentValues
 public import OSR.Toolkit.SubstitutionDomain
 import OSR.Toolkit.BranchCutConstants

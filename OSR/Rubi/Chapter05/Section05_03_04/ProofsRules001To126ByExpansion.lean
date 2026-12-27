@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules001To161
+public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules001To012WithPowersOfLinearInArccotOrArctan
 public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules019To136
 public import OSR.Toolkit.LinearCombinationFunctions
 

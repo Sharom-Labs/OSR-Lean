@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules001To161
+public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules001To012WithPowersOfLinearInArccotOrArctan
 import OSR.FractionalPower.WithExt
 
 /-! # Splitting the reciprocal of an affine factor -/

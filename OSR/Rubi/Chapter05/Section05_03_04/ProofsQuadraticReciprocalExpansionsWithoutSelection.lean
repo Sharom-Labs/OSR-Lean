@@ -1,7 +1,8 @@
 module
 
-public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules001To161
+public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules053To068WithPowersOfXAndQuadraticBinomial
 public import OSR.Toolkit.LinearCombination
+import OSR.Toolkit.Statements
 import OSR.Toolkit.SubstitutionDomain
 
 @[expose] public section

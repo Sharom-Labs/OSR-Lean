@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules001To161
+public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules128To149WithLogarithmsAndGeneralForms
 public import OSR.Toolkit.CutResultLaws
 public import OSR.Toolkit.FactorSlope
 public import OSR.Toolkit.LinearCombinationFunctions

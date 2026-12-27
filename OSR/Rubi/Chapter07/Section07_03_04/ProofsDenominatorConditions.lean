@@ -2,6 +2,8 @@ module
 
 public import OSR.Rubi.Chapter07.Section07_03_04.ProofsRule055XPowerTimesPowerOfLinearInArctanhOverQuadraticBinomialExpansion
 public import OSR.Rubi.Chapter07.Section07_03_04.ProofsRules056To057OfQuadraticBinomial
+public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules030To044WithPowersOfQuadraticBinomial
+public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules057To067WithPowersOfLinearInArccothOrArctanh
 public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.IntegrationFindings
