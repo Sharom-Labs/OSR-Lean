@@ -51,7 +51,7 @@ theorem rubi03_01_05Rule003XPowerTimesBinomialPowerTimesLogOfXPowerByPartsWithMo
   refine ⟨?_, ?_⟩
   · intro c hc
     obtain rfl := List.mem_singleton.1 hc
-    all_goals norm_num [ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers, sharedBinomialLogSample]
+    norm_num [ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers, sharedBinomialLogSample]
   · filter_upwards [sharedBinomialLogSample_near] with x ⟨hx, hB, hU⟩
     norm_num [rubi03_01_05Rule003XPowerTimesBinomialPowerTimesLogOfXPowerByPartsWithMovingLogarithmChart, rubi03_01_05Rule003XPowerTimesBinomialPowerTimesLogOfXPowerByParts, sharedBinomialLogSample,
       HasValueOffCuts, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, Expr.variesWith, Expr.varList,
@@ -80,7 +80,7 @@ theorem rubi03_01_05Rule004XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPar
   refine ⟨?_, ?_⟩
   · intro c hc
     obtain rfl := List.mem_singleton.1 hc
-    all_goals norm_num [ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers, sharedBinomialLogSample]
+    norm_num [ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers, sharedBinomialLogSample]
   · filter_upwards [sharedBinomialLogSample_near] with x ⟨hx, hB, hU⟩
     norm_num [rubi03_01_05Rule004XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByPartsWithMovingLogarithmChart, rubi03_01_05Rule004XPowerTimesBinomialPowerTimesLinearInLogOfXPowerByParts, sharedBinomialLogSample,
       HasValueOffCuts, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, Expr.variesWith, Expr.varList,
@@ -259,7 +259,7 @@ theorem rubi03_01_05UnreleasedRule042XPowerTimesBinomialPowerTimesLogOfXPowerByP
   refine ⟨?_, ?_⟩
   · intro c hc
     obtain rfl := List.mem_singleton.1 hc
-    all_goals norm_num [ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers, sharedBinomialLogSample]
+    norm_num [ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers, sharedBinomialLogSample]
   · filter_upwards [sharedBinomialLogSample_near] with x ⟨hx, hB, hU⟩
     norm_num [rubi03_01_05UnreleasedRule042XPowerTimesBinomialPowerTimesLogOfXPowerByPartsWithMovingLogarithmChart, rubi03_01_05UnreleasedRule042XPowerTimesBinomialPowerTimesLogOfXPowerByParts, sharedBinomialLogSample,
       HasValueOffCuts, CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, Expr.variesWith, Expr.varList,
