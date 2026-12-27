@@ -7,6 +7,7 @@ import OSR.FractionalPower.PrincipalValues.Transfer
 import OSR.FractionalPower.WithExt
 import OSR.Toolkit.BranchCutPolyLog
 import OSR.Toolkit.ElementaryDerivatives
+import OSR.Toolkit.EllipticPiComplex
 import OSR.Toolkit.IntegralFunctionsAffine
 import OSR.Toolkit.LawsWithHeads
 import OSR.Toolkit.PowerSubstitution
@@ -257,7 +258,8 @@ def rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPower
     id := "integration.rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReductionWithMobiusBalance"
     legacyId := some "rubi:3 Logarithms/3.2.3 u log(e (f (a+b x)^p (c+d x)^q)^r)^s:17"
     description := "Reduce the Möbius logarithm with its written determinant and exponent balance"
-    conditions := [.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0), .eq (.app2 .add (.var "p") (.var "q")) (.int 0)] }
+    conditions := [.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0),
+    .eq (.app2 .add (.var "p") (.var "q")) (.int 0)] }
 
 noncomputable def rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReductionWithMobiusBalance.heads : List HeadSemantics := rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReduction.heads
 
@@ -273,25 +275,29 @@ theorem rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearP
         · have h := hcs (.eq (.app2 .add (.var "p") (.var "q")) (.int 0)) (by simp [rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReductionWithMobiusBalance])
           simpa [ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers] using h⟩
 
-/-- On the complex chart, both written logarithm arguments move. -/
+/-- On the complex chart, a nonconstant nested logarithm gives a thin cut. -/
 def rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReductionWithMovingArguments : CalculusRule :=
   { rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReduction with
     id := "integration.rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReductionWithMovingArguments"
     legacyId := some "rubi:3 Logarithms/3.2.3 u log(e (f (a+b x)^p (c+d x)^q)^r)^s:17"
     description := "Reduce the Möbius logarithm of arbitrary order on a moving chart"
-    conditions := [.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0), .eq (.app2 .add (.var "p") (.var "q")) (.int 0),
-      .ne (.var "g") (.int 0), .ne (.var "e") (.int 0), .ne (.var "f") (.int 0), .ne (.var "p") (.int 0), .ne (.var "r") (.int 0)] }
+    conditions := [.ne (.app2 .add (.app2 .mul (.var "b") (.var "c")) (.app2 .mul (.app2 .mul (.int (-1)) (.var "a")) (.var "d"))) (.int 0),
+    .eq (.app2 .add (.var "p") (.var "q")) (.int 0),
+    .ne (.var "p") (.int 0),
+    .ne (.var "r") (.int 0)] }
 
 noncomputable def rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReductionWithMovingArguments.heads : List HeadSemantics := rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReduction.heads
 
 theorem rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReductionWithMovingArguments_holds_complex : CalculusRule.HoldsForAllExponentsWithHeads rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReductionWithMovingArguments.heads rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReductionWithMovingArguments .complex := .of_off_all_cuts (by decide) <|
   holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReduction_holds_complex.1
-    (fun E _ => branchCutsAreThin_of_within_of_hasNonzeroDerivativeNear (x := "x") (by decide) fun env hcs t hF e he => by
-      have hf := ne_zero_of_conditionHoldsWithPowers hcs "f" (by simp [rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReductionWithMovingArguments])
-      have hg := ne_zero_of_conditionHoldsWithPowers hcs "g" (by simp [rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReductionWithMovingArguments])
+    (fun E _ => branchCutsAreThin_of_hasNonzeroDerivativeNear_or_mem_slitPlane (x := "x") fun env hcs t hbody e he => by
+      have hF (z : Expr) (hz : containsSubterm z rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReductionWithMovingArguments.body = true) :=
+        hbody.mono fun _ hv => (definedWithPowers_of_containsSubterm _ hz).1 hv
+      have hes : _ := he
+      refine ⟨hF e (?_), ?_⟩
+      · rcases List.mem_pair.1 hes with rfl | rfl <;> decide
       have hp := ne_zero_of_conditionHoldsWithPowers hcs "p" (by simp [rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReductionWithMovingArguments])
       have hr := ne_zero_of_conditionHoldsWithPowers hcs "r" (by simp [rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReductionWithMovingArguments])
-      have he' := ne_zero_of_conditionHoldsWithPowers hcs "e" (by simp [rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReductionWithMovingArguments])
       have hD : env "b" * env "c" + -(env "a" * env "d") ≠ 0 := by
         have := hcs (rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReductionWithMovingArguments.conditions[0]) (by simp [rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReductionWithMovingArguments])
         simpa [rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReductionWithMovingArguments, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers] using this
@@ -299,15 +305,25 @@ theorem rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearP
         have := hcs (.eq (.app2 .add (.var "p") (.var "q")) (.int 0)) (by simp [rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReductionWithMovingArguments])
         simpa [ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers] using this
       rcases List.mem_pair.1 he with rfl | rfl
-      · refine (((HasNonzeroDerivativeNear.mul_inv_linear hD (by simpa [evalWithPowers] using (ne_zero_of_definedWithPowers_inv
-          (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (hF _ (by decide))))).const_mul hg).const_add 1).congr fun v => ?_
+      · by_cases hg : env "g" = 0
+        · exact Or.inr (.of_forall fun v => by simp [evalWithPowers, hg])
+        refine Or.inl ((((HasNonzeroDerivativeNear.mul_inv_linear hD (by simpa [evalWithPowers] using (ne_zero_of_definedWithPowers_inv
+          (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (hF _ (by decide))))).const_mul hg).const_add 1).congr fun v => ?_)
         simp [evalWithPowers, PowerExtension.complexWithHeads, Complex.cpow_neg_one, mul_assoc]
-      · exact ((((HasNonzeroDerivativeNear.moebius_pow hD hpq hp
+      · let B : Expr := .app2 .mul (.app2 .mul (.var "f") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "p")))
+          (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "q"))
+        have hB : ∀ᶠ v in 𝓝 t, (PowerExtension.complexWithHeads E).powDefined
+            (env "f" * (env "a" + env "b" * v) ^ env "p" * (env "c" + env "d" * v) ^ env "q") (env "r") := by
+          simpa [B, evalWithPowers, PowerExtension.complexWithHeads] using
+            pow_defined_of_definedWithPowers (n := "r") B (by decide) (hF _ (by decide))
+        have hf := left_ne_zero_of_mul (left_ne_zero_of_mul ((InterpretationLaws.complexWithHeads E).pow.ne_zero _ _ hB.self_of_nhds))
+        have hlog := hF (.app1 .ln (.app2 .mul (.var "e") (.pow B (.var "r")))) (by decide)
+        have he' : env "e" ≠ 0 := by
+          simpa [evalWithPowers] using left_ne_zero_of_mul hlog.self_of_nhds.2
+        exact Or.inl (((((HasNonzeroDerivativeNear.moebius_pow hD hpq hp
           (by simpa [evalWithPowers] using (pow_defined_of_definedWithPowers (n := "p") (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (by decide) (hF _ (by decide))))
-          (by simpa [evalWithPowers] using (pow_defined_of_definedWithPowers (n := "q") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (by decide) (hF _ (by decide))))).const_mul hf).pow hr
-          (by simpa [evalWithPowers, PowerExtension.complexWithHeads, mul_assoc] using
-            (pow_defined_of_definedWithPowers (n := "r") (.app2 .mul (.app2 .mul (.var "f") (.pow (.app2 .add (.var "a") (.app2 .mul (.var "b") (.var "x"))) (.var "p"))) (.pow (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (.var "q"))) (by decide) (hF _ (by decide))))).const_mul he').congr fun v => by
-            simp [evalWithPowers, PowerExtension.complexWithHeads, mul_assoc])
+          (by simpa [evalWithPowers] using (pow_defined_of_definedWithPowers (n := "q") (.app2 .add (.var "c") (.app2 .mul (.var "d") (.var "x"))) (by decide) (hF _ (by decide))))).const_mul hf).pow hr (by simpa [PowerExtension.complexWithHeads, mul_assoc] using hB)).const_mul he').congr fun v => by
+            simp [evalWithPowers, PowerExtension.complexWithHeads, mul_assoc]))
     fun E hE => polylog_mobius_parts_of_laws (InterpretationLaws.complex_away_from_log_cut E).pow (InterpretationLaws.complex_away_from_log_cut E).alg (LogDerivativeLaws.complex_away_from_log_cut E)
       (PolyLogDerivativeLaws.complex_away_from_log_cut (hE.of_single_head (by simp [rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReductionWithMovingArguments.heads, rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReduction.heads]))) one_sub_mem_polyLogPlane _ fun env hcs => by
         refine ⟨?_, ?_⟩
@@ -352,7 +368,7 @@ theorem rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearP
   refine ⟨E, hE, ?_, ?_⟩
   · intro c hc
     simp [rubi03_02_03Rule012LogOfLinearInLinearTimesPowerOfLogOfPowerOfTwoLinearPowersOverTwoLinearsReductionWithMovingArguments] at hc
-    rcases hc with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    rcases hc with rfl | rfl | rfl | rfl <;>
       norm_num [ConditionHoldsWithPrincipalValues, HasValueOffCuts, evalWithPowers, complexMobiusPartsSample]
   · have hC : ∀ᶠ x : ℂ in 𝓝 0, 1 + x ∈ Complex.slitPlane :=
       (show ContinuousAt (fun x : ℂ => 1 + x) 0 by fun_prop) (Complex.isOpen_slitPlane.mem_nhds (by simp))
