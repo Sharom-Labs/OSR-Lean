@@ -1,12 +1,8 @@
 module
 
-public import OSR.FractionalPower.Functions
-public import OSR.Rubi.Chapter04.Section04_01_06.ProofsRule037LinearInCosAndSinTimesPowerOfLinearInCosAndSinReduction
+public import OSR.FractionalPower.Semantics
 public import OSR.Rubi.Chapter04.Section04_01_06.StatedRules001To059
-import Mathlib.Tactic.Linter.Style
 import OSR.IntegrationFindings
-import OSR.Toolkit.IntegerLiterals
-import OSR.Toolkit.IntegerPowers
 import OSR.Toolkit.LinearCombination
 import OSR.Toolkit.WeakerConditions
 
