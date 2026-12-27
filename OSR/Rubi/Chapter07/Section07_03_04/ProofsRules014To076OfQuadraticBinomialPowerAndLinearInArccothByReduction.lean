@@ -1,6 +1,9 @@
 module
 
-public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules001To161
+public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules013To029WithPowersOfQuadraticBinomial
+public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules030To044WithPowersOfQuadraticBinomial
+public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules068To075WithPowersOfXAndQuadraticBinomialByReduction
+public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules076To082OfXPowerAndQuadraticBinomialPowerByReduction
 public import OSR.Toolkit.ReductionFormula
 import Mathlib.Data.String.Basic
 import OSR.Rubi.Chapter07.Section07_03_04.Lemmas.InverseBounds -- shake: keep (proof discovery)

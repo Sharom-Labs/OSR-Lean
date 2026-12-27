@@ -2,7 +2,8 @@ module
 
 public import OSR.FractionalPower.InverseFunctions
 public import OSR.FractionalPower.Toolkit
-public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules001To161
+public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules068To075WithPowersOfXAndQuadraticBinomialByReduction
+public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules076To082OfXPowerAndQuadraticBinomialPowerByReduction
 import Mathlib.Tactic.Linter.Style
 import OSR.FractionalPower.Functions
 import OSR.IntegrationFindings

@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules001To161
+public import OSR.Rubi.Chapter05.Section05_03_04.StatedRules001To012WithPowersOfLinearInArccotOrArctan
 import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules003To010AndUnreleasedRules150To151OfXPowerAndLinearPowerByParts
 import OSR.Rubi.Chapter05.Section05_03_04.ProofsRules127To161OfLinearInLogOfQuadraticBinomialByReduction
 import OSR.Toolkit.CutResultLaws

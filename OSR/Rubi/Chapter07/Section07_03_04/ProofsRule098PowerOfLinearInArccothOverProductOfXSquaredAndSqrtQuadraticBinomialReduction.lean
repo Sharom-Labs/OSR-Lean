@@ -1,6 +1,6 @@
 module
 
-public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules001To161
+public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules097To107WithPowersOfXAndQuadraticBinomial
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import OSR.Toolkit.IntegerLiterals
 import OSR.Toolkit.IntegerPowers
