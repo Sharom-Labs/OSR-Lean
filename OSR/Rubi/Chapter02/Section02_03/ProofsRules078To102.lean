@@ -1,6 +1,6 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter02.Section02_03.RuleLemmas
 public import OSR.Toolkit.ExponentialBase
 public import OSR.Toolkit.LinearCombinationFunctions
@@ -189,16 +189,31 @@ theorem rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerate
   show Toolkit.exponentialSplitRepairedRule.HoldsOffAllCuts .complex
   exact Section02_03.exponential_split_repaired_holdsOffAllCuts FieldInterpretation.complex PowerExtension.complex PowerDerivativeLaws.complex Section02_03.complex_exponential_base_laws
 
-open OSR.Calculus in
-/-- `rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerate`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerateWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerate.withConstantsOffCut with id := "integration.rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerateWithConstantsOffCut" }
+theorem rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerate_holds_complex :
+    rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerate.HoldsForAllExponents .complex := by
+  intro env hc t ht
+  have hF := (hc Toolkit.conditionATimesBTimesLogarithmIsInteger (List.mem_cons_of_mem _ List.mem_cons_self)).1.2.2
+  simp [rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerate, Toolkit.exponentialSplitRepairedRule,
+    rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewriting, CalculusRule.varyingVariables,
+    CalculusRule.residualIntegralHoles, HasValueOffCuts, Expr.variesWith, Expr.varList, Expr.closed,
+    evalWithPowers, PrincipalDomain.complex, FieldInterpretation.complex, PowerExtension.complex,
+    assignmentWithIntegralValues] at ht hF ⊢
+  obtain ⟨hz, hF'⟩ := ht
+  refine ⟨⟨hF', hz⟩, fun Φ hΦ => ?_⟩
+  rw [Toolkit.complex_cpow_add_mul_log _ _ _ _ _ hF hz, ← mul_assoc]
+  exact hΦ
 
-/-- The heads of `rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerateWithConstantsOffCut`. -/
-noncomputable def rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerateWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: []
-
-theorem rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerateWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerateWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerateWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut_of_no_heads rfl (by decide) (by decide) rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerate_holds_off_all_cuts
+/-- The splitting rule applies at the negative base `F = -2`. -/
+theorem exponential_split_negative_base_instance :
+    let r := rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerate
+    let env : String → ℂ := fun k => if k = "F" then -2 else if k = "b" then 0 else 1
+    (∀ c ∈ r.conditions, ConditionHoldsWithPrincipalValues .complex .complex .complex env c) ∧
+      HasValueOffCuts .complex .complex .complex r.varyingVariables env r.body := by
+  norm_num [rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingNondegenerate, Toolkit.exponentialSplitRepairedRule,
+    rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewriting, CalculusRule.varyingVariables,
+    CalculusRule.residualIntegralHoles, HasValueOffCuts, Expr.variesWith, Expr.varList, Expr.closed,
+    ConditionHoldsWithPrincipalValues, evalWithPowers, PrincipalDomain.complex, FieldInterpretation.complex,
+    PowerExtension.complex, intValue?_eq_some_iff]
 
 end
 

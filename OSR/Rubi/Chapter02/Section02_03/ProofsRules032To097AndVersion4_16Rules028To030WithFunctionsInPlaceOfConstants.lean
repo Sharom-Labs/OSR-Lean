@@ -1,6 +1,8 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
+public import OSR.FractionalPower.PrincipalValues.Statement
+import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
+import OSR.Toolkit.Exponential
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules032To097AndVersion4_16Rules028To030WithFunctionsInPlaceOfConstants
 public import OSR.Toolkit.BasePowers
 import OSR.FractionalPower.PrincipalValues.ExponentialBases
@@ -104,17 +106,6 @@ theorem rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExpone
     (by decide) (by decide) {} fun E => rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariables_constants
         (.complexWithHeads E) PowEqExpMulLnLaw.complex (fun _ h => h)
       fun _ _ h h' => .inl (h'.2.resolve_right h)
-
-open OSR.Calculus in
-/-- `rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariables`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariablesWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariables.withConstantsOffCut with id := "integration.rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariablesWithConstantsOffCut" }
-
-/-- The heads of `rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariablesWithConstantsOffCut`. -/
-noncomputable def rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariablesWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariables.heads
-
-theorem rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariablesWithConstantsOffCut_holds_complex : OSR.Rubi.rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariablesWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariablesWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut rfl (by decide) (by simp [rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariables.heads]) rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariables_holds_off_all_cuts
 
 /-- `F^(n v) = (F^v)^n` over ℝ where `F^n` and `F^v` have values. -/
 theorem Section02_03.rpow_mul_of_rpow_defined {F n v : ℝ} (hn : 0 < F ∨ (F ≠ 0 ∧ ∃ k : ℤ, n = k))
@@ -249,6 +240,26 @@ private theorem integral_of_eventually_equal {r : CalculusRule} {D : (String →
     exact hh.mono fun _ h => h.1
   · rw [hh.self_of_nhds.2]
     simpa [evalWithPowers, assignmentWithIntegralValues] using hΦ _ (List.mem_singleton_self ("I1", H))
+
+theorem rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariables_holds_complex :
+    rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariables.HoldsForAllExponentsWithHeads
+      rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariables.heads .complex := by
+  refine ⟨rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariables_holds_off_all_cuts.1,
+    fun E _ => ⟨fun h => absurd rfl h, ⟨fun _ _ _ _ _ h => False.elim (List.not_mem_nil h), ?_⟩⟩⟩
+  refine integral_of_eventually_equal rfl rfl rfl rfl (fun _ => trivial) fun env hc t ht => ?_
+  have hF := (hc _ List.mem_cons_self).2
+  have hk := exists_integer_of_int (E := E)
+    (hc _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self)))
+  filter_upwards [ht] with w hw
+  simp [rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariables,
+    rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewriting, HasValueOffCuts, ArgumentsHaveValuesOffCuts,
+    CalculusRule.varyingVariables, CalculusRule.residualIntegralHoles, Expr.closed, Expr.variesWith, Expr.varList,
+    undefinedOnBranchCutsOf, undefinedAtZerosOf, evalWithPowers, evalArgumentsWithPowers, Expr.args, Function.update,
+    FieldInterpretation.withHeadInterpretation, FieldInterpretation.complex, PowerExtension.complexWithHeads,
+    PowerExtension.complex, PrincipalDomain.complex] at hw hF hk ⊢
+  obtain ⟨j, hj⟩ := hk
+  exact ⟨⟨⟨hw.1, hw.2.1.1, hF⟩, hw.2.1.2.1, hF, .inr ⟨hw.2.1.2.2, j, hj⟩⟩,
+    by rw [complex_cpow_add_mul_log _ _ _ _ _ hF hw.2.1.2.2, ← mul_assoc]⟩
 
 private theorem eventually_ne_zero_away (t : ℂ) : ∀ᶠ v in 𝓝[≠] t, v ≠ 0 := by
   by_cases h : t = 0
@@ -397,5 +408,21 @@ theorem exponential_function_rewrites_instance : ∃ E : HeadInterpretation ℂ,
       evalWithPowers, evalArgumentsWithPowers, Expr.closed, FieldInterpretation.withHeadInterpretation, Function.update,
       PowerExtension.complexWithHeads, PowerExtension.complex, Complex.slitPlane, hz, hne, -eventually_and]
   all_goals first | exact ⟨⟨1, Or.inr one_ne_zero⟩, fun _ h => h.mono fun _ hv => Or.inr hv⟩ | norm_num
+
+/-- The function rewrite applies with `F = -2` and exponent `1/2`. -/
+theorem exponential_function_split_negative_base_instance :
+    let r := rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariables
+    let E : HeadInterpretation ℂ := { FieldInterpretation.complex.ext with fn := fun _ _ => 1, fnDefined := fun _ _ => True }
+    let env : String → ℂ := fun k => if k = "F" then -2 else if k = "a" then 1/2 else if k = "b" then 0 else 1
+    (∀ c ∈ r.conditions, ConditionHoldsWithPrincipalValues (FieldInterpretation.complex.withHeadInterpretation E)
+      (PowerExtension.complexWithHeads E) .complex env c) ∧
+    HasValueOffCuts (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E)
+      .complex r.varyingVariables env r.body := by
+  norm_num [rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewritingIntegerExponentFunctionVariables,
+    rubi02_03Rule083FunctionTimesExpOfLinearInFunctionRewriting, CalculusRule.varyingVariables,
+    CalculusRule.residualIntegralHoles, HasValueOffCuts, ArgumentsHaveValuesOffCuts, Expr.variesWith, Expr.varList,
+    Expr.closed, Expr.args, ConditionHoldsWithPrincipalValues, evalWithPowers, evalArgumentsWithPowers,
+    PrincipalDomain.complex, FieldInterpretation.complex, FieldInterpretation.withHeadInterpretation,
+    PowerExtension.complexWithHeads, PowerExtension.complex, intValue?_eq_some_iff]
 
 end OSR.Rubi
