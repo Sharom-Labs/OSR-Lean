@@ -104,7 +104,9 @@ theorem rubi03_04Rule003PowerOfLinearInLogOfBinomialPowerReductionWithWrittenDiv
     (by intro env hc; simpa [rubi03_04Rule003PowerOfLinearInLogOfBinomialPowerReductionWithWrittenDivisor, ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers] using hc)
     (fun _ _ _ => inverse_binomial_log_derivative PowerDerivativeLaws.real LogDerivativeLaws.real _ _ _ _ _)
 
-theorem rubi03_04Rule003PowerOfLinearInLogOfBinomialPowerReductionOnMovingChartAtAnyOrder_holds_complex : rubi03_04Rule003PowerOfLinearInLogOfBinomialPowerReductionOnMovingChartAtAnyOrder.HoldsForAllExponentsWithHeads [] .complex :=
+def rubi03_04Rule003PowerOfLinearInLogOfBinomialPowerReductionOnMovingChartAtAnyOrder.heads : List HeadSemantics := []
+
+theorem rubi03_04Rule003PowerOfLinearInLogOfBinomialPowerReductionOnMovingChartAtAnyOrder_holds_complex : rubi03_04Rule003PowerOfLinearInLogOfBinomialPowerReductionOnMovingChartAtAnyOrder.HoldsForAllExponentsWithHeads rubi03_04Rule003PowerOfLinearInLogOfBinomialPowerReductionOnMovingChartAtAnyOrder.heads .complex :=
   .of_off_all_cuts (by decide) <|
     holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning])
       (fun _ _ => branchCutsAreThin_of_moves (by decide)) fun E _ =>

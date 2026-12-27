@@ -104,12 +104,16 @@ private theorem rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerRedu
   subst eD1 eD2 eD3
   ring
 
-theorem rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionAtAnyLogOrder_holds_real : rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionAtAnyLogOrder.HoldsForAllExponentsWithHeads [] .real :=
+def rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionAtAnyLogOrder.heads : List HeadSemantics := []
+
+theorem rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionAtAnyLogOrder_holds_real : rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionAtAnyLogOrder.HoldsForAllExponentsWithHeads rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionAtAnyLogOrder.heads .real :=
   ⟨by simp [AllHeadsHaveMeaning], fun E _ =>
     rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionAtAnyLogOrder_holds_of_laws (InterpretationLaws.realWithHeads E) (LogDerivativeLaws.real_with_heads E) powDefined_pos_mul_real _
       (by intro env hc; simp only [rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionAtAnyLogOrder] at hc; read_rule at hc; exact hc)⟩
 
-theorem rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionAtAnyLogOrderOnMovingChart_holds_complex : rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionAtAnyLogOrderOnMovingChart.HoldsForAllExponentsWithHeads [] .complex :=
+def rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionAtAnyLogOrderOnMovingChart.heads : List HeadSemantics := []
+
+theorem rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionAtAnyLogOrderOnMovingChart_holds_complex : rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionAtAnyLogOrderOnMovingChart.HoldsForAllExponentsWithHeads rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionAtAnyLogOrderOnMovingChart.heads .complex :=
   .of_off_all_cuts (by decide) <|
     holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning])
       (fun _ _ => branchCutsAreThin_of_moves (by decide)) fun E _ =>
@@ -202,12 +206,16 @@ private theorem rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerRedu
   subst eD1 eD2 eD3
   ring
 
-theorem rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionListCopyAtAnyLogOrder_holds_real : rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionListCopyAtAnyLogOrder.HoldsForAllExponentsWithHeads [] .real :=
+def rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionListCopyAtAnyLogOrder.heads : List HeadSemantics := []
+
+theorem rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionListCopyAtAnyLogOrder_holds_real : rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionListCopyAtAnyLogOrder.HoldsForAllExponentsWithHeads rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionListCopyAtAnyLogOrder.heads .real :=
   ⟨by simp [AllHeadsHaveMeaning], fun E _ =>
     rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionListCopyAtAnyLogOrder_holds_of_laws (InterpretationLaws.realWithHeads E) (LogDerivativeLaws.real_with_heads E) powDefined_pos_mul_real _
       (by intro env hc; simp only [rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionListCopyAtAnyLogOrder] at hc; read_rule at hc; exact hc)⟩
 
-theorem rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionListCopyAtAnyLogOrderOnMovingChart_holds_complex : rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionListCopyAtAnyLogOrderOnMovingChart.HoldsForAllExponentsWithHeads [] .complex :=
+def rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionListCopyAtAnyLogOrderOnMovingChart.heads : List HeadSemantics := []
+
+theorem rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionListCopyAtAnyLogOrderOnMovingChart_holds_complex : rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionListCopyAtAnyLogOrderOnMovingChart.HoldsForAllExponentsWithHeads rubi03_04Rule012XPowerTimesPowerOfLinearInLogOfBinomialPowerReductionListCopyAtAnyLogOrderOnMovingChart.heads .complex :=
   .of_off_all_cuts (by decide) <|
     holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning])
       (fun _ _ => branchCutsAreThin_of_moves (by decide)) fun E _ =>

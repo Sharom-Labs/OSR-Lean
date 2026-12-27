@@ -114,7 +114,9 @@ theorem rubi03_01_04Rule032TwoLinearPowersTimesPowerOfLinearInLogOfXPowerReducti
       ConditionHoldsWithPowers, DefinedWithPowers, evalWithPowers] using hc)
     (fun _ _ _ => deriv_add_ln_pow PowerDerivativeLaws.real LogDerivativeLaws.real _ _)
 
-theorem rubi03_01_04Rule032TwoLinearPowersTimesPowerOfLinearInLogOfXPowerReductionWithBalancedOrdersOnMovingChart_holds_complex : rubi03_01_04Rule032TwoLinearPowersTimesPowerOfLinearInLogOfXPowerReductionWithBalancedOrdersOnMovingChart.HoldsForAllExponentsWithHeads [] .complex :=
+def rubi03_01_04Rule032TwoLinearPowersTimesPowerOfLinearInLogOfXPowerReductionWithBalancedOrdersOnMovingChart.heads : List HeadSemantics := []
+
+theorem rubi03_01_04Rule032TwoLinearPowersTimesPowerOfLinearInLogOfXPowerReductionWithBalancedOrdersOnMovingChart_holds_complex : rubi03_01_04Rule032TwoLinearPowersTimesPowerOfLinearInLogOfXPowerReductionWithBalancedOrdersOnMovingChart.HoldsForAllExponentsWithHeads rubi03_01_04Rule032TwoLinearPowersTimesPowerOfLinearInLogOfXPowerReductionWithBalancedOrdersOnMovingChart.heads .complex :=
   .of_off_all_cuts (by decide) <|
     holdsOffAllCutsWithHeads_awayFromBranchCuts (by decide) (by simp [AllHeadsHaveMeaning])
       (fun _ _ => branchCutsAreThin_of_moves (by decide)) fun E _ =>
