@@ -1,8 +1,10 @@
 module
 
-public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
+public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules109To127WithPowersOfQuadraticBinomial
 public import OSR.Rubi.Chapter07.Section07_03_04.StatedRules115To116
+public import OSR.Toolkit.LinearCombination
+import OSR.FractionalPower.PrincipalValues.RulesFromRotatedParameters
 
 @[expose] public section
 noncomputable section
@@ -69,16 +71,12 @@ theorem rubi07_03_04Rule115XTimesPowerOfLinearInArctanhOverQuadraticBinomialSqua
 
 theorem rubi07_03_04Rule115XTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredExpansionAllExponents_holds_off_all_cuts : rubi07_03_04Rule115XTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredExpansionAllExponents.HoldsOffAllCuts .complex := rubi07_03_04Rule115XTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredExpansionAllExponents_holds_of_laws InterpretationLaws.complex
 
-open OSR.Calculus in
-/-- `rubi07_03_04Rule115XTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredExpansionAllExponents`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi07_03_04Rule115XTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredExpansionAllExponentsWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi07_03_04Rule115XTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredExpansionAllExponents.withConstantsOffCut with id := "integration.rubi07_03_04Rule115XTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredExpansionAllExponentsWithConstantsOffCut" }
-
-/-- The heads of `rubi07_03_04Rule115XTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredExpansionAllExponentsWithConstantsOffCut`. -/
-noncomputable def rubi07_03_04Rule115XTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredExpansionAllExponentsWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: []
-
-theorem rubi07_03_04Rule115XTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredExpansionAllExponentsWithConstantsOffCut_holds_complex : OSR.Rubi.rubi07_03_04Rule115XTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredExpansionAllExponentsWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi07_03_04Rule115XTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredExpansionAllExponentsWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut_of_no_heads rfl (by decide) (by decide) rubi07_03_04Rule115XTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredExpansionAllExponents_holds_off_all_cuts
+/-- The constant square root uses its principal value, including on the cut. -/
+theorem rubi07_03_04Rule115XTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredExpansionAllExponents_holds_complex :
+    rubi07_03_04Rule115XTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredExpansionAllExponents.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_rotated ["p"]
+    [("c", [([], 2)]), ("d", [([], -4)]), ("x", [([], -2)])]
+    rubi07_03_04Rule115XTimesPowerOfLinearInArctanhOverQuadraticBinomialSquaredExpansionAllExponents_holds_off_all_cuts (by decide)
 
 /-- The unchanged inverse hyperbolic weight can have any defined exponent. -/
 def rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansionAllExponents : CalculusRule := { rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansionAnyCoefficients with
@@ -111,16 +109,12 @@ theorem rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSqua
 
 theorem rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansionAllExponents_holds_off_all_cuts : rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansionAllExponents.HoldsOffAllCuts .complex := rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansionAllExponents_holds_of_laws InterpretationLaws.complex
 
-open OSR.Calculus in
-/-- `rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansionAllExponents`, with a condition for each constant under a root or a power: it is off the cut `(-∞, 0]`, or the root is 0, or the
-exponent an integer. -/
-def rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansionAllExponentsWithConstantsOffCut : CalculusRule := { OSR.Rubi.rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansionAllExponents.withConstantsOffCut with id := "integration.rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansionAllExponentsWithConstantsOffCut" }
-
-/-- The heads of `rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansionAllExponentsWithConstantsOffCut`. -/
-noncomputable def rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansionAllExponentsWithConstantsOffCut.heads : List OSR.HeadSemantics := OSR.Heads.offCutComplex :: []
-
-theorem rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansionAllExponentsWithConstantsOffCut_holds_complex : OSR.Rubi.rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansionAllExponentsWithConstantsOffCut.HoldsForAllExponentsWithHeads OSR.Rubi.rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansionAllExponentsWithConstantsOffCut.heads .complex :=
-  OSR.FractionalPower.holdsForAllExponentsWithHeads_withConstantsOffCut_of_no_heads rfl (by decide) (by decide) rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansionAllExponents_holds_off_all_cuts
+/-- The constant square root uses its principal value, including on the cut. -/
+theorem rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansionAllExponents_holds_complex :
+    rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansionAllExponents.HoldsForAllExponents .complex :=
+  holdsForAllExponents_of_rotated ["p"]
+    [("c", [([], 2)]), ("d", [([], -4)]), ("x", [([], -2)])]
+    rubi07_03_04Rule116XTimesPowerOfLinearInArccothOverQuadraticBinomialSquaredExpansionAllExponents_holds_off_all_cuts (by decide)
 
 noncomputable def inverseHyperbolicPartialFractionsSample : String → ℝ
   | "a" => 4
