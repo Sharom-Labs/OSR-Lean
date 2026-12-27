@@ -3,6 +3,7 @@ module
 public import OSR.FractionalPower.PrincipalValues.Statement
 public import OSR.Rubi.Chapter01.Section01_02_02_01.StatedRules014To041
 public import OSR.Toolkit.EllipticSingleArctanQuartic
+import OSR.FractionalPower.PrincipalValues.Refutations
 import OSR.FractionalPower.WithExt
 import OSR.Rubi.Chapter01.Section01_02_02_01.ProofsRules016To041OfSqrtQuarticTrinomialInClosedForm -- shake: keep (proof discovery)
 import OSR.Toolkit.ComplexSquareRoots
@@ -328,6 +329,28 @@ theorem rubi01_02_02_01Rule037OneOverSqrtQuarticTrinomialClosedForm_not_holds_of
   rw [mul_pow, h2] at hbad
   norm_num [Complex.mem_slitPlane_iff] at hbad
 
+/-- With principal values, the new varying radicand is still on its cut. -/
+theorem rubi01_02_02_01Rule037OneOverSqrtQuarticTrinomialClosedForm_not_holds_complex :
+    ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_01Rule037OneOverSqrtQuarticTrinomialClosedForm.heads rubi01_02_02_01Rule037OneOverSqrtQuarticTrinomialClosedForm .complex := by
+  intro h
+  obtain ⟨E,hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  let t : ℂ := 2 * Complex.I
+  have h2 : t ^ 2 = -4 := by dsimp [t]; rw [mul_pow, Complex.I_sq]; norm_num
+  have h4 : t ^ 4 = 16 := by rw [show t ^ 4 = (t ^ 2) ^ 2 by ring, h2]; norm_num
+  have ht : 1 + 5 * t ^ 2 + 4 * t ^ 4 ∈ Complex.slitPlane := by rw [h2, h4]; exact Or.inl (by norm_num)
+  have hF := factored_quartic_sample_body E ht
+  have hK : rubi01_02_02_01Rule037OneOverSqrtQuarticTrinomialClosedForm.ConstantsAreOffCuts E factoredQuarticArctanSample := by
+    constants_off_cuts [rubi01_02_02_01Rule037OneOverSqrtQuarticTrinomialClosedForm, factoredQuarticArctanSample, Complex.cpow_two, factored_quartic_arctan_sqrt_nine, factored_quartic_arctan_sqrt_four]
+  have bad := (h.antiderivative_at ⟨rfl, rfl, rfl⟩ hE factoredQuarticArctanSample hK (factored_quartic_sample_37_conditions E) t hF).1.self_of_nhds
+  have K := PowerDerivativeLaws.complexWithHeads E
+  norm_num [rubi01_02_02_01Rule037OneOverSqrtQuarticTrinomialClosedForm, factoredQuarticArctanSample, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers,
+    evalArgumentsWithPowers, K.pow_two, K.pow_neg_one, complex_pow4, FieldInterpretation.complex,
+    FieldInterpretation.withHeadInterpretation, intValue?_two_complex, factored_quartic_arctan_sqrt_nine,
+    factored_quartic_arctan_sqrt_four] at bad
+  have hbad : 1 + (2 * t) ^ 2 ∈ Complex.slitPlane := bad.2.1
+  rw [mul_pow, h2] at hbad
+  norm_num [Complex.mem_slitPlane_iff] at hbad
+
 theorem rubi01_02_02_01Rule037OneOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts_applies_complex (E : HeadInterpretation ℂ) :
     ∃ env : String → ℂ,
       (∀ c ∈ rubi01_02_02_01Rule037OneOverSqrtQuarticTrinomialClosedFormAwayFromBranchCuts.conditions, ConditionHoldsWithPowers (FieldInterpretation.complex.withHeadInterpretation E)
@@ -360,6 +383,28 @@ theorem rubi01_02_02_01Rule038OneOverSqrtQuarticTrinomialClosedForm_not_holds_of
   have ht : 1 + 5 * t ^ 2 + 4 * t ^ 4 ∈ Complex.slitPlane := by rw [h2, h4]; exact Or.inl (by norm_num)
   have hF := factored_quartic_sample_body E ht
   have bad := (h.2 E hE factoredQuarticArctanSample (factored_quartic_sample_38_conditions E) t hF).1.self_of_nhds
+  have K := PowerDerivativeLaws.complexWithHeads E
+  norm_num [rubi01_02_02_01Rule038OneOverSqrtQuarticTrinomialClosedForm, factoredQuarticArctanSample, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers,
+    evalArgumentsWithPowers, K.pow_two, K.pow_neg_one, complex_pow4, FieldInterpretation.complex,
+    FieldInterpretation.withHeadInterpretation, intValue?_two_complex, factored_quartic_arctan_sqrt_nine,
+    show ComplexFunctions.sqrt (1 : ℂ) = 1 by simp [ComplexFunctions.sqrt]] at bad
+  have hbad : 1 + t ^ 2 ∈ Complex.slitPlane := bad.2.1
+  rw [h2] at hbad
+  norm_num [Complex.mem_slitPlane_iff] at hbad
+
+/-- With principal values, the new varying radicand is still on its cut. -/
+theorem rubi01_02_02_01Rule038OneOverSqrtQuarticTrinomialClosedForm_not_holds_complex :
+    ¬ CalculusRule.HoldsForAllExponentsWithHeads rubi01_02_02_01Rule038OneOverSqrtQuarticTrinomialClosedForm.heads rubi01_02_02_01Rule038OneOverSqrtQuarticTrinomialClosedForm .complex := by
+  intro h
+  obtain ⟨E,hE⟩ := exists_admits_of_allHeadsHaveMeaning _ _ h.1
+  let t : ℂ := 2 * Complex.I
+  have h2 : t ^ 2 = -4 := by dsimp [t]; rw [mul_pow, Complex.I_sq]; norm_num
+  have h4 : t ^ 4 = 16 := by rw [show t ^ 4 = (t ^ 2) ^ 2 by ring, h2]; norm_num
+  have ht : 1 + 5 * t ^ 2 + 4 * t ^ 4 ∈ Complex.slitPlane := by rw [h2, h4]; exact Or.inl (by norm_num)
+  have hF := factored_quartic_sample_body E ht
+  have hK : rubi01_02_02_01Rule038OneOverSqrtQuarticTrinomialClosedForm.ConstantsAreOffCuts E factoredQuarticArctanSample := by
+    constants_off_cuts [rubi01_02_02_01Rule038OneOverSqrtQuarticTrinomialClosedForm, factoredQuarticArctanSample, Complex.cpow_two, factored_quartic_arctan_sqrt_nine]
+  have bad := (h.antiderivative_at ⟨rfl, rfl, rfl⟩ hE factoredQuarticArctanSample hK (factored_quartic_sample_38_conditions E) t hF).1.self_of_nhds
   have K := PowerDerivativeLaws.complexWithHeads E
   norm_num [rubi01_02_02_01Rule038OneOverSqrtQuarticTrinomialClosedForm, factoredQuarticArctanSample, DefinedWithPowers, DefinedArgumentsWithPowers, evalWithPowers,
     evalArgumentsWithPowers, K.pow_two, K.pow_neg_one, complex_pow4, FieldInterpretation.complex,
