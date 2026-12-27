@@ -58,7 +58,7 @@ private theorem rubi03_04Rule011XPowerTimesPowerOfLinearInLogOfBinomialPowerRewr
   read_values at hfx
   have hf := left_ne_zero_of_mul (L.pow.ne_zero _ _ hfx)
   apply hh env ?_ t hF
-  simpa [AllConditionsHold, rubi03_04Rule011XPowerTimesPowerOfLinearInLogOfBinomialPowerRewritingWithMonomialDomain, ConditionHoldsWithPowers, evalWithPowers, DefinedWithPowers] using
+  simpa [AllConditionsHold, binomialLogMonomialDomain, rubi03_04Rule011XPowerTimesPowerOfLinearInLogOfBinomialPowerRewritingWithMonomialDomain, ConditionHoldsWithPowers, evalWithPowers, DefinedWithPowers] using
     And.intro hf (hc _ List.mem_cons_self)
 
 theorem rubi03_04Rule011XPowerTimesPowerOfLinearInLogOfBinomialPowerRewritingWithMonomialDomain_holds_real : rubi03_04Rule011XPowerTimesPowerOfLinearInLogOfBinomialPowerRewritingWithMonomialDomain.HoldsForAllExponents .real :=
@@ -87,7 +87,7 @@ private theorem rubi03_04Rule014XPowerTimesPowerOfLinearInLogOfBinomialPowerRewr
   read_values at hfx
   have hf := left_ne_zero_of_mul (L.pow.ne_zero _ _ hfx)
   apply hh env ?_ t hF
-  simpa [AllConditionsHold, rubi03_04Rule014XPowerTimesPowerOfLinearInLogOfBinomialPowerRewritingWithMonomialDomain, ConditionHoldsWithPowers, evalWithPowers, DefinedWithPowers] using
+  simpa [AllConditionsHold, binomialLogMonomialDomain, rubi03_04Rule014XPowerTimesPowerOfLinearInLogOfBinomialPowerRewritingWithMonomialDomain, ConditionHoldsWithPowers, evalWithPowers, DefinedWithPowers] using
     And.intro hf (hc _ List.mem_cons_self)
 
 theorem rubi03_04Rule014XPowerTimesPowerOfLinearInLogOfBinomialPowerRewritingWithMonomialDomain_holds_real : rubi03_04Rule014XPowerTimesPowerOfLinearInLogOfBinomialPowerRewritingWithMonomialDomain.HoldsForAllExponents .real :=
