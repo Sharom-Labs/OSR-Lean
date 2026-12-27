@@ -1,8 +1,8 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-public import OSR.Toolkit.LinearCombination
 public import OSR.Rubi.Chapter01.Section01_02_03_04.StatedRules015To099
+public import OSR.Toolkit.LinearCombination
 import Mathlib.Data.String.Basic
 import OSR.Rubi.Stated.Common
 import OSR.Toolkit.IntegerLiterals

@@ -1,12 +1,12 @@
 module
 
 public import OSR.FractionalPower.PrincipalValues.Statement
-import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
-import OSR.Toolkit.Exponential
 public import OSR.Rubi.Chapter02.Section02_03.StatedRules032To097AndVersion4_16Rules028To030WithFunctionsInPlaceOfConstants
 public import OSR.Toolkit.BasePowers
 import OSR.FractionalPower.PrincipalValues.ExponentialBases
+import OSR.FractionalPower.PrincipalValues.RulesFromTurnedBranch
 import OSR.Toolkit.ArbitraryFunctions
+import OSR.Toolkit.Exponential
 import OSR.Toolkit.FactorOfArbitraryFunction
 import OSR.Toolkit.RewrittenFunctions
 
