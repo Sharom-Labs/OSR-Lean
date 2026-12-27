@@ -6682,6 +6682,7 @@
 =6681	The differentiation uses only the order balance m=r−1 and exponent shifts by integers; the result divides by e r(q+1) and splits off f^m, which needs the written scale chart. At x=f=c=a=e=r=n=p=1, b=d=q=m=0, the source exists and the primitive divisor is 1.
 =6682	No scalar is divided out of the logarithmic correction. Both affine logarithms and monomial logarithms can be constant on the slit chart: set x=a=c=d=f=1 and e=m=n=0 (for the common-affine family also take g=0). The remaining reciprocals are local to evaluation of the integrands.
 =6683	The logarithmic correction uses the local derivative and does not require the orders to be integral, positive or nonzero. At x=a=c=d=f=1 and e=m=n=0, both logarithm arguments that occur are on the slit plane; the other weight coefficients and orders can be 1.
+=6684	The orders are shifted only by integers, so quartic source definedness supplies all the local base tests. Only the scalar divisors displayed in the result are kept. At x=1 with all coefficients one and the source orders zero the rule is locally defined; the ordinary order and nonintegrality selection tests are not needed.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -22899,3 +22900,20 @@ integration.rubi03_03Rule040XPowerTimesLogOfXPowerTimesPowerOfLinearInLogOfLinea
 integration.rubi03_03UnreleasedRule055XPowerTimesBinomialPowerTimesLinearInLogOfLinearPowerByPartsWithLogarithmChart	=6683
 integration.rubi03_03UnreleasedRule059LogOfXPowerTimesPowerOfLinearInLogOfLinearPowerByPartsWithLogarithmChart	=6683
 integration.rubi03_03UnreleasedRule060XPowerTimesLogOfXPowerTimesPowerOfLinearInLogOfLinearPowerByPartsWithLogarithmChart	=6683
+integration.rubi01_02_02_04Rule045XPowerTimesQuadraticBinomialPowerOverQuarticTrinomialExpansionWithWrittenDivisors	=6684
+integration.rubi01_02_02_04Rule046XPowerTimesQuadraticBinomialPowerOverQuarticBinomialExpansionWithWrittenDivisors	=6684
+integration.rubi01_02_02_04Rule047XPowerTimesQuadraticBinomialPowerOverQuarticTrinomialExpansionWithWrittenDivisors	=6684
+integration.rubi01_02_02_04Rule048XPowerTimesQuadraticBinomialPowerOverQuarticBinomialExpansionWithWrittenDivisors	=6684
+integration.rubi01_02_02_04Rule054XPowerTimesQuadraticBinomialPowerOverQuarticBinomialExpansionWithWrittenDivisors	=6684
+integration.rubi01_02_02_04Rule055XPowerTimesQuadraticBinomialPowerOverQuarticTrinomialExpansionWithWrittenDivisors	=6684
+integration.rubi01_02_02_04Rule056XPowerTimesQuadraticBinomialPowerOverQuarticBinomialExpansionWithWrittenDivisors	=6684
+integration.rubi01_02_02_04Rule077XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionWithWrittenDivisors	=6684
+integration.rubi01_02_02_04Rule049XPowerTimesQuadraticBinomialPowerOverQuarticTrinomialExpansionWithWrittenDivisors	=6684
+integration.rubi01_02_02_04Rule050XPowerTimesQuadraticBinomialPowerOverQuarticBinomialExpansionWithWrittenDivisors	=6684
+integration.rubi01_02_02_04Rule051XPowerTimesQuadraticBinomialPowerOverQuarticTrinomialExpansionWithWrittenDivisors	=6684
+integration.rubi01_02_02_04Rule052XPowerTimesQuadraticBinomialPowerOverQuarticBinomialExpansionWithWrittenDivisors	=6684
+integration.rubi01_02_02_04Rule078XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionWithWrittenDivisors	=6684
+integration.rubi01_02_02_04Rule079XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionWithWrittenDivisors	=6684
+integration.rubi01_02_02_04Rule080XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionWithWrittenDivisors	=6684
+integration.rubi01_02_02_04Rule081XPowerTimesQuarticTrinomialPowerOverQuadraticBinomialExpansionWithWrittenDivisors	=6684
+integration.rubi01_02_02_04Rule082XPowerTimesQuarticBinomialPowerOverQuadraticBinomialExpansionWithWrittenDivisors	=6684
