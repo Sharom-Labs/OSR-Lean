@@ -4607,6 +4607,9 @@ def stated_rule(row: list[str]) -> tuple[pathlib.Path, str, str]:
         for form in (r" where\n(?:(?!\n\n).)*?\n  conditions := (\[.*?\])\n  \w+ :=.*?(?=\n\n)",
                      r" :=\s*\{ ?[\w.]+ with(?:(?!\n\n).)*? conditions := (.*?) ?\}(?=\n\n)"):
             if m := re.search(rf"^(?:@\[.*?\] )?def {re.escape(name)} : CalculusRule{form}", text, re.M | re.S):
+                # What follows the conditions would be taken for a part of them, and lost.
+                if re.search(r"\n\s*\w+ :=", m[1]):
+                    raise ValueError(f"{row[0]}: conditions must be the last field of the statement")
                 return path, m[0], m[1]
         # A rule without conditions has no line for them.
         if (m := re.search(rf"^def {re.escape(name)} : CalculusRule where\n(?:(?!\n\n).)*(?=\n\n)", text, re.M | re.S)) \
