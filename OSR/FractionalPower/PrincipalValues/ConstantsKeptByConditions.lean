@@ -114,7 +114,7 @@ theorem ConditionsHoldForConstants.power (H : ConditionsHoldForConstants E env c
       fun h => .inl (mem_slitPlane_of_isOffCut H.meaning hc h)
   · exact .inl (mem_slitPlane_of_isOffCut H.meaning hc hh)
 
-theorem eval_eq_of_not_variesWith {varying : List String} {ρ : String → ℂ} (hρ : ∀ n, n ∉ varying → ρ n = env n) {q : Expr}
+theorem evalWithPowers_eq_of_not_variesWith {varying : List String} {ρ : String → ℂ} (hρ : ∀ n, n ∉ varying → ρ n = env n) {q : Expr}
     (hv : q.variesWith varying = false) : evalWithPowers J Q ρ q = evalWithPowers J Q env q :=
   (OSR.Toolkit.evalWithPowers_and_definedWithPowers_congr J Q q fun n hn => hρ n fun hm => by
     simp only [Expr.variesWith, List.any_eq_false] at hv
@@ -150,7 +150,7 @@ theorem definedWithPowers_of_isKeptBy (H : ConditionsHoldForConstants E env cs) 
           rw [he] at h2 ⊢
           exact L.root_of_pos k _ hk h2
         · refine ⟨h2, ?_⟩
-          rw [eval_eq_of_not_variesWith hρ hc]
+          rw [evalWithPowers_eq_of_not_variesWith hρ hc]
           exact H.radicand (h.2.resolve_left (by simp [hc, hp]))
     | _ =>
       simp only [Expr.isKeptBy, Bool.and_eq_true] at h
@@ -177,10 +177,10 @@ theorem definedWithPowers_of_isKeptBy (H : ConditionsHoldForConstants E env cs) 
         · have h2 := h.2
           simp only [hc, hp, hi, Bool.false_eq_true, false_or] at h2
           rcases h2 with h2 | ⟨hpv, h2⟩
-          · exact .inl (by rw [eval_eq_of_not_variesWith hρ hc]; exact H.isOffCut h2)
+          · exact .inl (by rw [evalWithPowers_eq_of_not_variesWith hρ hc]; exact H.isOffCut h2)
           · rcases H.power h2 with h3 | ⟨k, hk⟩
-            · exact .inl (by rw [eval_eq_of_not_variesWith hρ hc]; exact h3)
-            · rw [eval_eq_of_not_variesWith hρ hpv, hk] at h0 ⊢
+            · exact .inl (by rw [evalWithPowers_eq_of_not_variesWith hρ hc]; exact h3)
+            · rw [evalWithPowers_eq_of_not_variesWith hρ hpv, hk] at h0 ⊢
               exact L.pow_int _ k h0
   | cons a b iha ihb =>
     intro h
