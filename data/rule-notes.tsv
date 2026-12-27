@@ -6529,6 +6529,7 @@
 =6528	Expand the squared logarithm on the magnitude of the exponential base, keeping its original phase.
 =6529	Factor a positive magnitude out of the sum, leaving its phase intact.
 =6530	range: the statement has no condition in place of RUBI's tests (Not[IntegerQ[n]]; LinearQ[{v, w}, x]) and of the nonzero parameters of its pattern. At x = 0, u = a = b = v0 = w0 = v1 = 1, w1 = 2, n = 2 and both exponential bases equal to 2, the source is defined although the old rule excludes integer n. Divide both terms by the positive magnitude of the first exponential, then raise the normalized sum to n. Splitting by the first exponential itself can change the principal power: set both exponential values to exp(2i), a = b = exp(2i)/2 and n = 1/2. The square root of exp(4i) is −exp(2i), but the product of the two square roots is exp(2i).
+=6531	For p = −1 and arbitrary positive degree n, keep this in group 2: the roots, multiplicities, and real conjugate pairs depend on the concrete polynomial. Verin computes and checks an expansion for each concrete n; there is no degree-parameterized root-sum head. The distinct quadratic poles are covered by the separate n = 2 variant.
 integration.rubi03_01_01Rule001LogOfXPowerClosedForm	real: n must take an integer value, since the fragment interprets arith1#power for integer exponents only; the statement covers every point near which c x^n > 0.	=4060	=4680
 integration.rubi03_01_02Rule001LinearInLogOfXPowerOverXClosedForm	=1	=3269	=4593
 integration.rubi03_05Rule004LinearInLogOfPowerOfLogOfXPowerOverXClosedForm	=2397	=2398	=5168	matching: the optional wildcards a., b., c., d., n. and p. of the v0.1 pattern are ordinary metavariables; the v1 rule does not match the instances with RUBI's default values.	range: the statement has NeQ[c, 0], NeQ[d, 0], NeQ[n, 0], and NeQ[p, 0] in place of the nonzero parameters of its pattern. The formula also holds for b = 0. p ≠ 0 keeps the argument of the logarithm from being a constant, which could be a negative number.	=4495
@@ -7425,8 +7426,8 @@ integration.rubi05_03_04Rule005XPowerTimesPowerOfLinearInArctanOverLinearExpansi
 integration.rubi07_03_04Rule103XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhExpansion	=560	=191	=13	=609	=226
 integration.rubi07_03_04Rule103XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanhExpansionCopyFrom07_03_01	=191	=13	=609	=226
 integration.rubi05_03_04Rule103XPowerTimesQuadraticBinomialPowerTimesPowerOfLinearInArctanExpansion	=191	=13	conditions: RUBI's EqQ[e, Multiply[Power[c, 2], d]]; IntegersQ[p, Multiply[2, q]]; LtQ[q, -1]; ILtQ[m, 0]; NeQ[p, -1] become OSR v1 conditions (relation1#neq, relation1#eq, relation1#gt, set1#in with setname1#Z), read semantically on defined values.	=226	=4594
-integration.rubi07_02_03Rule001TwoLinearPowersTimesPowerOfLinearInArccoshRewriting	=1258	=71	=13	=610	=611
-integration.rubi07_02_04Rule001XPowerTimesTwoLinearPowersTimesPowerOfLinearInArccoshRewriting	=1258	=71	=13	=610	=612
+integration.rubi07_02_03Rule001TwoLinearPowersTimesPowerOfLinearInArccoshRewriting	=1258	=71	=13	=610	=611	Over ℂ the integer test cannot simply be dropped: take x = 2, a = b = c = n = 1, both affine bases equal to −1+i (e1 = e2 = 0), and p = 1/2. The product of the principal square roots is −1+i, but the principal square root of their product −2i is 1−i. All three bases lie off the cut, and the angle weight is nonzero.
+integration.rubi07_02_04Rule001XPowerTimesTwoLinearPowersTimesPowerOfLinearInArccoshRewriting	=1258	=71	=13	=610	=612	Over ℂ the integer test cannot simply be dropped: take x = 2, a = b = c = n = 1, both affine bases equal to −1+i (e1 = e2 = 0), and p = 1/2. The product of the principal square roots is −1+i, but the principal square root of their product −2i is 1−i. All three bases lie off the cut, and the angle weight is nonzero. Set f = 1 and m = 1 where the additional monomial occurs.
 integration.rubi06_07_09Rule072LinearPowerTimesPowerOfLinearInProductOfSinhAndCoshRewriting	=13	=35
 integration.rubi06_01_11Rule007BinomialPowerTimesSinhRewriting	=127	=13	=129	=130
 integration.rubi06_01_11Rule008BinomialPowerTimesCoshRewriting	=127	=13	=129	=130
@@ -12731,9 +12732,9 @@ integration.rubi04_01_11Rule001BinomialPowerTimesSinRewritingCorrected	corrected
 integration.rubi04_01_11Rule002BinomialPowerTimesCosRewriting	=1650	=13	=91	=71	=1664	=2080
 integration.rubi04_01_11Rule002BinomialPowerTimesCosRewritingCorrected	corrected: the integral of integration.rubi04_01_11Rule002BinomialPowerTimesCosRewriting is its own integrand, because RUBI's result only names the expansion. Here the integral has it: (a + b x^n)^p multiplied out by the binomial theorem. The sum is written with the head osr1#binomial_sum, because its terms have real exponents.	=5793
 integration.rubi04_01_11Rule005BinomialPowerTimesSinRewriting	=1650	=13	=2081	=127	=1664	=130
-integration.rubi04_01_11Rule005BinomialPowerTimesSinRewritingAssumedExpansion	=5814	=5815	=6416
+integration.rubi04_01_11Rule005BinomialPowerTimesSinRewritingAssumedExpansion	=5814	=5815	=6416	=6531
 integration.rubi04_01_11Rule006BinomialPowerTimesCosRewriting	=1650	=13	=2081	=127	=1664	=130
-integration.rubi04_01_11Rule006BinomialPowerTimesCosRewritingAssumedExpansion	=5814	=5815	=6416
+integration.rubi04_01_11Rule006BinomialPowerTimesCosRewritingAssumedExpansion	=5814	=5815	=6416	=6531
 integration.rubi04_01_11Rule009BinomialPowerTimesSinUnevaluated	=1650	=13	=1765	=130
 integration.rubi04_01_11Rule010BinomialPowerTimesCosUnevaluated	=1650	=13	=1765	=130
 integration.rubi04_01_11Rule011XPowerTimesBinomialPowerTimesSinRewriting	=1650	=13	=91	=71	=1664	=2082
@@ -12743,9 +12744,9 @@ integration.rubi04_01_11Rule012XPowerTimesBinomialPowerTimesCosRewritingCorrecte
 integration.rubi04_01_11Rule015XPowerTimesBinomialPowerTimesSinReduction	=1650	=13	=2083	=127	=131	=3853
 integration.rubi04_01_11Rule016XPowerTimesBinomialPowerTimesCosReduction	=1650	=13	=2083	=127	=131	=3853
 integration.rubi04_01_11Rule017XPowerTimesBinomialPowerTimesSinRewriting	=1650	=13	=2084	=127	=1664	=131
-integration.rubi04_01_11Rule017XPowerTimesBinomialPowerTimesSinRewritingAssumedExpansion	=5814	=5815	=6416
+integration.rubi04_01_11Rule017XPowerTimesBinomialPowerTimesSinRewritingAssumedExpansion	=5814	=5815	=6416	=6531
 integration.rubi04_01_11Rule018XPowerTimesBinomialPowerTimesCosRewriting	=1650	=13	=2084	=127	=1664	=131
-integration.rubi04_01_11Rule018XPowerTimesBinomialPowerTimesCosRewritingAssumedExpansion	=5814	=5815	=6416
+integration.rubi04_01_11Rule018XPowerTimesBinomialPowerTimesCosRewritingAssumedExpansion	=5814	=5815	=6416	=6531
 integration.rubi04_01_11Rule021XPowerTimesBinomialPowerTimesSinUnevaluated	=1650	=13	=1765	=2082
 integration.rubi04_01_11Rule022XPowerTimesBinomialPowerTimesCosUnevaluated	=1650	=13	=1765	=2082
 integration.rubi04_01_12Rule019PowerOfLinearInSinOfBinomialInLinearUnevaluated	=1650	=13	=1765	=198
@@ -13267,9 +13268,9 @@ integration.rubi06_01_11Rule001BinomialPowerTimesSinhRewritingCorrected	correcte
 integration.rubi06_01_11Rule002BinomialPowerTimesCoshRewriting	=1650	=13	=91	=71	=1664	=2080
 integration.rubi06_01_11Rule002BinomialPowerTimesCoshRewritingCorrected	corrected: the integral of integration.rubi06_01_11Rule002BinomialPowerTimesCoshRewriting is its own integrand, because RUBI's result only names the expansion. Here the integral has it: (a + b x^n)^p multiplied out by the binomial theorem. The sum is written with the head osr1#binomial_sum, because its terms have real exponents.	=5793
 integration.rubi06_01_11Rule005BinomialPowerTimesSinhRewriting	=1650	=13	=2081	=127	=1664	=130
-integration.rubi06_01_11Rule005BinomialPowerTimesSinhRewritingAssumedExpansion	=5814	=5815	=6416
+integration.rubi06_01_11Rule005BinomialPowerTimesSinhRewritingAssumedExpansion	=5814	=5815	=6416	=6531
 integration.rubi06_01_11Rule006BinomialPowerTimesCoshRewriting	=1650	=13	=2081	=127	=1664	=130
-integration.rubi06_01_11Rule006BinomialPowerTimesCoshRewritingAssumedExpansion	=5814	=5815	=6416
+integration.rubi06_01_11Rule006BinomialPowerTimesCoshRewritingAssumedExpansion	=5814	=5815	=6416	=6531
 integration.rubi06_01_11Rule009BinomialPowerTimesSinhUnevaluated	=1650	=13	=1765	=130
 integration.rubi06_01_11Rule010BinomialPowerTimesCoshUnevaluated	=1650	=13	=1765	=130
 integration.rubi06_01_11Rule011XPowerTimesBinomialPowerTimesSinhRewriting	=1650	=13	=91	=71	=1664	=2082
@@ -13279,9 +13280,9 @@ integration.rubi06_01_11Rule012XPowerTimesBinomialPowerTimesCoshRewritingCorrect
 integration.rubi06_01_11Rule015XPowerTimesBinomialPowerTimesSinhReduction	=1650	=13	=2215	=117	=131	=3853
 integration.rubi06_01_11Rule016XPowerTimesBinomialPowerTimesCoshReduction	=1650	=13	=2215	=117	=131	=3853
 integration.rubi06_01_11Rule017XPowerTimesBinomialPowerTimesSinhRewriting	=1650	=13	=2216	=117	=1664	=131
-integration.rubi06_01_11Rule017XPowerTimesBinomialPowerTimesSinhRewritingAssumedExpansion	=5814	=5815	=6416
+integration.rubi06_01_11Rule017XPowerTimesBinomialPowerTimesSinhRewritingAssumedExpansion	=5814	=5815	=6416	=6531
 integration.rubi06_01_11Rule018XPowerTimesBinomialPowerTimesCoshRewriting	=1650	=13	=2216	=117	=1664	=131
-integration.rubi06_01_11Rule018XPowerTimesBinomialPowerTimesCoshRewritingAssumedExpansion	=5814	=5815	=6416
+integration.rubi06_01_11Rule018XPowerTimesBinomialPowerTimesCoshRewritingAssumedExpansion	=5814	=5815	=6416	=6531
 integration.rubi06_01_11Rule021XPowerTimesBinomialPowerTimesSinhUnevaluated	=1650	=13	=1765	=2082
 integration.rubi06_01_11Rule022XPowerTimesBinomialPowerTimesCoshUnevaluated	=1650	=13	=1765	=2082
 integration.rubi06_01_12Rule023XPowerTimesPowerOfLinearInSinhOfBinomialSubstitution	=1650	=13	=2085	=1657	=2086	=3268
@@ -22213,3 +22214,7 @@ integration.rubi02_03Rule088ExpandLogSquareOnMagnitude	=6528	range: the statemen
 integration.rubi02_03Rule090ExpandLogSquareOnMagnitude	=6528	range: the statement has no condition in place of RUBI's tests (EqQ[Add[Multiply[e, g], Multiply[-1, d, h]], 0]; IntegerQ[Multiply[2, a, b, f, Log[F]]]; Or[IntegerQ[m], EqQ[h, e]]) and of the nonzero parameters of its pattern. At F = exp(1), a = c = d = e = f = n = 1, b = 1/4 and x = 0 (also g = h = m = 1 for the weighted rule), the source is defined and the cross coefficient is 1/2, not an integer. Keep the phase of F at the full exponent and split only the magnitude, extracting |F|^(f a²). For the unsplit logarithm, c = −1 and d = −1 with x = 0 give c(d + e x)^n = 1. Separating its two square roots gives −1 instead of 1 over ℂ and is undefined over ℝ.
 integration.rubi02_03Rule103NormalizeExponentialSum	=6529	=6530
 integration.rubi02_03Rule104NormalizeExponentialSum	=6529	=6530
+integration.rubi07_02_03Rule001TwoLinearPowersTimesPowerOfLinearInArccoshRewritingWithDefinedRealPowers	For x = 2, a = b = c = d1 = d2 = 1, e1 = 1/4, e2 = −1/4 and p = n = 1/2, the affine bases are 3/2 and 1/2. Their square roots multiply to √(3/4), the square root of the quadratic base.	The mixed coefficient must vanish: at x = 2, d1 = d2 = e1 = e2 = 1 and p = 1, the product of affine bases is 9 while the quadratic without the linear term is 5. Take a = b = c = n = 1 to give both a nonzero common angle weight.
+integration.rubi07_02_04Rule001XPowerTimesTwoLinearPowersTimesPowerOfLinearInArccoshRewritingWithDefinedRealPowers	For x = 2, a = b = c = d1 = d2 = 1, e1 = 1/4, e2 = −1/4 and p = n = 1/2, the affine bases are 3/2 and 1/2. Their square roots multiply to √(3/4), the square root of the quadratic base. Set f = 1 and m = 1 where the additional monomial occurs.	The mixed coefficient must vanish: at x = 2, d1 = d2 = e1 = e2 = 1 and p = 1, the product of affine bases is 9 while the quadratic without the linear term is 5. Take a = b = c = n = 1 to give both a nonzero common angle weight. Set f = 1 and m = 1 where the additional monomial occurs.
+integration.rubi07_01_02Rule006XPowerTimesPowerOfLinearInArcsinhSubstitutionWithUnsplitPower	At x = 2, a = b = 1, c = 2, m = −1/2 and n = 1/2 the input and transformed integrand are defined over ℝ and ℂ: sinh((u−a)/b)/c returns the original base 2 at u = 1+arcsinh(4). The scaling stays inside the power, so neither its integrality nor its sign is tested.	With b = 0, x = 2, a = c = 1 and the same orders, the input is defined but (u−a)/b is undefined. For arcsinh, c = 0 with a = b = 1 also leaves the input defined at x = 2 but makes the inverse coordinate undefined.
+integration.rubi07_02_02Rule006XPowerTimesPowerOfLinearInArccoshSubstitutionWithUnsplitPower	At x = 2, a = b = 1, c = 2, m = −1/2 and n = 1/2 the input and transformed integrand are defined over ℝ and ℂ: cosh((u−a)/b)/c returns the original base 2 at u = 1+arccosh(4). The scaling stays inside the power, so neither its integrality nor its sign is tested.	With b = 0, x = 2, a = c = 1 and the same orders, the input is defined but (u−a)/b is undefined. For arccosh the case c = 0 was already outside the defined input domain; no separate c-test is needed.
