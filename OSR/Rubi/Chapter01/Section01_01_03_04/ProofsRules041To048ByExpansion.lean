@@ -1,8 +1,5 @@
 module
 
-import OSR.SymbolicDerivative.ComplexLaws
-import OSR.Toolkit.ErrorIntegrals
-import OSR.Toolkit.HalfPowerLaws
 public import OSR.FractionalPower.PrincipalValues.RulesWithCutConditions
 public import OSR.Rubi.Chapter01.Section01_01_03_04.StatedRules001To079AndVersion4_16Rules029To051
 public import OSR.Toolkit.LinearCombinationNear
@@ -476,6 +473,45 @@ theorem rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClo
     simp only [pr, toInt, Complex.cpow_neg_one, complexWithHeads_powDefined_third_iff, intValue?_eq_some_iff, inv_three_int_or_iff] at h
     norm_num [Complex.slitPlane] at h
 
+/-- At `a = 4`, `b = 1`, `c = d = -1` and `x = -2`, the first inverse hyperbolic tangent has argument `√7/√3` on its cut. -/
+theorem rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm_not_holds_complex : ¬rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.HoldsForAllExponents .complex := by
+  obtain ⟨pr, pn, toInt, sq, sr, ac, ad, fa, fd, lt⟩ := root_quadratic_readings_complex .none
+  let env : String → ℂ := fun s => if s = "a" then 4 else if s = "c" ∨ s = "d" then -1 else 1
+  have hK : rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.ConstantsAreOffCuts .none env := by
+    constants_off_cuts [rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm, env, Complex.cpow_neg_one, Complex.cpow_ofNat,
+      Complex.mem_slitPlane_iff]
+  refine not_holdsForAllExponents_of_result_not_defined rfl rfl env hK (-2) ?_ ?_ fun h => ?_
+  · dsimp only [rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm]
+    simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
+    read_rule
+    simp only [pr, pn, toInt, lt, sq, sr, Complex.cpow_neg_one, Complex.cpow_ofNat, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_two_iff, one_mul, true_or, true_and, and_true]
+    norm_num [env]
+  · dsimp only [rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm]
+    read_rule
+    simp only [pr, pn, toInt, lt, sq, sr, Complex.cpow_neg_one, Complex.cpow_ofNat, intValue?_eq_some_iff, exists_int_eq_neg_one_iff, exists_int_eq_neg_one_and_true_iff, exists_int_eq_two_iff, exists_int_eq_three_iff,
+      or_iff_of_two_thirds_not_int, complexWithHeads_powDefined_two_thirds_iff, one_mul, true_or, true_and, and_true, or_self, env, String.reduceEq, ite_true, ite_false]
+    have c1 : ContinuousAt (fun v : ℂ => -1 + -1 * v ^ 3) (-2) := by fun_prop
+    have c2 : ContinuousAt (fun v : ℂ => 4 + v ^ 3) (-2) := by fun_prop
+    filter_upwards [c1.eventually (Complex.isOpen_slitPlane.mem_nhds (by norm_num [Complex.slitPlane])),
+      c2.eventually_ne (show (4 + (-2) ^ 3 : ℂ) ≠ 0 from by norm_num)] with v h1 h2
+    exact ⟨.inl h1, mul_ne_zero h2 (fun h => Complex.slitPlane_ne_zero h1 ((complex_sqrt_eq_zero _).1 h))⟩
+  · dsimp only [rubi01_01_03_04Rule047XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm] at h
+    read_rule at h
+    simp only [pr, pn, toInt, sq, sr, ac, ad, Complex.cpow_neg_one, Complex.cpow_ofNat, env,
+      String.reduceEq, ite_true, ite_false] at h
+    norm_num [complex_sqrt_one] at h
+    have hT := h.1.1.2.1.2.2
+    change (1 + ComplexFunctions.sqrt 7 * (ComplexFunctions.sqrt 3)⁻¹) ∈ Complex.slitPlane ∧
+      (1 - ComplexFunctions.sqrt 7 * (ComplexFunctions.sqrt 3)⁻¹) ∈ Complex.slitPlane at hT
+    have h7 : ComplexFunctions.sqrt 7 = (Real.sqrt 7 : ℂ) := complex_sqrt_ofReal (by norm_num : (0 : ℝ) ≤ 7)
+    have hlt : Real.sqrt 3 < Real.sqrt 7 := Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
+    have hpos : 0 < Real.sqrt 3 := Real.sqrt_pos.2 (by norm_num)
+    have hnot : ¬(1 - Real.sqrt 7 / Real.sqrt 3 > 0) := by
+      have hgt : 1 < Real.sqrt 7 / Real.sqrt 3 := (lt_div_iff₀ hpos).2 (by simpa using hlt)
+      linarith
+    have hs := hT.2
+    rw [h7, complex_sqrt_three, ← Complex.ofReal_inv, ← Complex.ofReal_mul, ← Complex.ofReal_one, ← Complex.ofReal_sub] at hs
+    exact hnot (by simpa only [Complex.mem_slitPlane_iff, Complex.ofReal_re, Complex.ofReal_im, ne_eq, not_true_eq_false, or_false, div_eq_mul_inv] using hs)
 /-- Keep the printed expression, ask for values of the printed cube root and square root, and leave out the cuts of the inverse tangents. -/
 def rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedFormAwayFromBranchCutsNondegenerate : CalculusRule := { rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm with
   id := rubi01_01_03_04Rule049XOverProductOfCubicBinomialAndSqrtCubicBinomialClosedForm.id ++ "AwayFromBranchCutsNondegenerate"
