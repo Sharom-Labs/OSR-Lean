@@ -262,7 +262,7 @@ def monomialLogWeightSample {K : Type} [Field K] (s : String) : K :=
   if s = "p" ∨ s = "k" then -(1/2) else 1
 
 theorem rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutRealOrderSelectors_instance_real :
-    ∃ E : HeadInterpretation ℝ, E.Admits HeadSemantics.real rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReduction.heads ∧
+    ∃ E : HeadInterpretation ℝ, E.Admits HeadSemantics.real rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutRealOrderSelectors.heads ∧
       (∀ c ∈ rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutRealOrderSelectors.conditions, ConditionHoldsWithPowers
         (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) (monomialLogWeightSample : String → ℝ) c) ∧
       ∀ᶠ x : ℝ in 𝓝 1, DefinedWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E)
@@ -284,7 +284,7 @@ theorem rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXRedu
       Real.rpow_one, hx0, ne_of_gt hx0, hB, hu]
 
 theorem rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutOrderSelectors_instance_complex :
-    ∃ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReduction.heads ∧
+    ∃ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutOrderSelectors.heads ∧
       (∀ c ∈ rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutOrderSelectors.conditions, ConditionHoldsWithPrincipalValues
         (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) .complex (monomialLogWeightSample : String → ℂ) c) ∧
       ∀ᶠ x : ℂ in 𝓝 1, HasValueOffCuts (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) .complex rubi03_01_05Rule046LogOfBinomialTimesPowerOfLinearInLogOfXPowerOverXReductionWithoutOrderSelectors.varyingVariables
@@ -311,7 +311,7 @@ def monomialPolylogSample {K : Type} [Field K] (s : String) : K :=
   if s = "p" ∨ s = "k" then -(1/2) else if s = "e" then 1/2 else 1
 
 theorem rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutRealOrderSelectors_instance_real :
-    ∃ E : HeadInterpretation ℝ, E.Admits HeadSemantics.real rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReduction.heads ∧
+    ∃ E : HeadInterpretation ℝ, E.Admits HeadSemantics.real rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutRealOrderSelectors.heads ∧
       (∀ c ∈ rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutRealOrderSelectors.conditions, ConditionHoldsWithPowers
         (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) (monomialPolylogSample : String → ℝ) c) ∧
       ∀ᶠ x : ℝ in 𝓝 1, DefinedWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E)
@@ -320,7 +320,7 @@ theorem rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWitho
   refine ⟨E, hE, ?_, ?_⟩
   · intro c hc
     simp [rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutRealOrderSelectors] at hc
-  · have L := PolyLogDerivativeLaws.real (hE.of_single_head (by simp [rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReduction.heads]))
+  · have L := PolyLogDerivativeLaws.real (hE.of_single_head (by simp [rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutRealOrderSelectors.heads, rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReduction.heads]))
     filter_upwards [Ioo_mem_nhds (show (0 : ℝ) < 1 by norm_num) (show (1 : ℝ) < 2 by norm_num)] with x hx
     have hx0 : 0 < x := hx.1
     have hx2 : x < 2 := hx.2
@@ -330,7 +330,7 @@ theorem rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWitho
     exact (L.dom _ _).2 hel
 
 theorem rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutOrderSelectors_instance_complex :
-    ∃ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReduction.heads ∧
+    ∃ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutOrderSelectors.heads ∧
       (∀ c ∈ rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutOrderSelectors.conditions, ConditionHoldsWithPrincipalValues
         (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) .complex (monomialPolylogSample : String → ℂ) c) ∧
       ∀ᶠ x : ℂ in 𝓝 1, HasValueOffCuts (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) .complex rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutOrderSelectors.varyingVariables
@@ -341,7 +341,7 @@ theorem rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWitho
     have : c = .ne (.var "n") (.int 0) := List.mem_singleton.1 hc
     subst c
     norm_num [ConditionHoldsWithPrincipalValues, HasValueOffCuts, DefinedWithPowers, evalWithPowers, monomialPolylogSample]
-  · have L := PolyLogDerivativeLaws.complex (hE.of_single_head (by simp [rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReduction.heads]))
+  · have L := PolyLogDerivativeLaws.complex (hE.of_single_head (by simp [rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWithoutOrderSelectors.heads, rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReduction.heads]))
     have hX : ∀ᶠ x : ℂ in 𝓝 1, x ∈ Complex.slitPlane :=
       Complex.isOpen_slitPlane.mem_nhds (by simp)
     have hD : ∀ᶠ x : ℂ in 𝓝 1, (1/2 : ℂ) * x ∈ Heads.polyLogPlane := by
@@ -354,7 +354,7 @@ theorem rubi03_01_05Rule053PolylogOfXPowerTimesLinearInLogOfXPowerReductionWitho
     exact (L.dom _ _).2 hp
 
 theorem rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutRealOrderSelectors_instance_real :
-    ∃ E : HeadInterpretation ℝ, E.Admits HeadSemantics.real rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerate.heads ∧
+    ∃ E : HeadInterpretation ℝ, E.Admits HeadSemantics.real rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutRealOrderSelectors.heads ∧
       (∀ c ∈ rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutRealOrderSelectors.conditions, ConditionHoldsWithPowers
         (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E) (monomialPolylogSample : String → ℝ) c) ∧
       ∀ᶠ x : ℝ in 𝓝 1, DefinedWithPowers (FieldInterpretation.real.withHeadInterpretation E) (PowerExtension.realWithHeads E)
@@ -365,7 +365,7 @@ theorem rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerRed
     have : c = .ne (.app2 .add (.var "m") (.int 1)) (.int 0) := List.mem_singleton.1 hc
     subst c
     norm_num [ConditionHoldsWithPowers, HasValueOffCuts, DefinedWithPowers, evalWithPowers, monomialPolylogSample]
-  · have L := PolyLogDerivativeLaws.real (hE.of_single_head (by simp [rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerate.heads, rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReduction.heads]))
+  · have L := PolyLogDerivativeLaws.real (hE.of_single_head (by simp [rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutRealOrderSelectors.heads, rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerate.heads, rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReduction.heads]))
     filter_upwards [Ioo_mem_nhds (show (0 : ℝ) < 1 by norm_num) (show (1 : ℝ) < 2 by norm_num)] with x hx
     have hx0 : 0 < x := hx.1
     have hx2 : x < 2 := hx.2
@@ -375,7 +375,7 @@ theorem rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerRed
     exact (L.dom _ _).2 hel
 
 theorem rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutOrderSelectors_instance_complex :
-    ∃ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerate.heads ∧
+    ∃ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutOrderSelectors.heads ∧
       (∀ c ∈ rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutOrderSelectors.conditions, ConditionHoldsWithPrincipalValues
         (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) .complex (monomialPolylogSample : String → ℂ) c) ∧
       ∀ᶠ x : ℂ in 𝓝 1, HasValueOffCuts (FieldInterpretation.complex.withHeadInterpretation E) (PowerExtension.complexWithHeads E) .complex rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutOrderSelectors.varyingVariables
@@ -386,7 +386,7 @@ theorem rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerRed
     simp [rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutOrderSelectors] at hc
     rcases hc with rfl | rfl <;>
       norm_num [ConditionHoldsWithPrincipalValues, HasValueOffCuts, DefinedWithPowers, evalWithPowers, monomialPolylogSample]
-  · have L := PolyLogDerivativeLaws.complex (hE.of_single_head (by simp [rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerate.heads, rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReduction.heads]))
+  · have L := PolyLogDerivativeLaws.complex (hE.of_single_head (by simp [rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerateWithoutOrderSelectors.heads, rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReductionNondegenerate.heads, rubi03_01_05Rule057XPowerTimesPolylogOfXPowerTimesLinearInLogOfXPowerReduction.heads]))
     have hX : ∀ᶠ x : ℂ in 𝓝 1, x ∈ Complex.slitPlane :=
       Complex.isOpen_slitPlane.mem_nhds (by simp)
     have hD : ∀ᶠ x : ℂ in 𝓝 1, (1/2 : ℂ) * x ∈ Heads.polyLogPlane := by
