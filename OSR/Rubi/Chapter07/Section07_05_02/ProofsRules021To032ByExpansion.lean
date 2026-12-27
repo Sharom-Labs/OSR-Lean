@@ -459,6 +459,7 @@ theorem rubi07_05_02Rule022ExpOfArcsechOfFunctionRewriting_holds_off_all_cuts : 
 /-- `rubi07_05_02Rule022ExpOfArcsechOfFunctionRewriting` for `u ≠ -1`: `arccosh(-1) = π i` has a value, but the result divides by `1 + u`. -/
 def rubi07_05_02Rule022ExpOfArcsechOfFunctionRewritingAwayFromMinusOne : CalculusRule := { rubi07_05_02Rule022ExpOfArcsechOfFunctionRewriting with
   id := "integration.rubi07_05_02Rule022ExpOfArcsechOfFunctionRewritingAwayFromMinusOne"
+  legacyId := some "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant:20"
   conditions := [.int (.var "n"), .ne (.var "u") (.int (-1))] }
 
 /-- The heads `rubi07_05_02Rule022ExpOfArcsechOfFunctionRewritingAwayFromMinusOne` uses. -/
@@ -499,6 +500,7 @@ theorem rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewriting_holds_off_
 /-- `rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewriting` for `u ≠ -1`: `arccosh(-1) = π i` has a value, but the result divides by `1 + u`. -/
 def rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewritingAwayFromMinusOne : CalculusRule := { rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewriting with
   id := "integration.rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewritingAwayFromMinusOne"
+  legacyId := some "rubi:7 Inverse hyperbolic functions/7.5 Inverse hyperbolic secant/7.5.2 Miscellaneous inverse hyperbolic secant:25"
   conditions := [.int (.var "n"), .ne (.var "u") (.int (-1))] }
 
 /-- The heads `rubi07_05_02Rule027XPowerTimesExpOfArcsechOfFunctionRewritingAwayFromMinusOne` uses. -/

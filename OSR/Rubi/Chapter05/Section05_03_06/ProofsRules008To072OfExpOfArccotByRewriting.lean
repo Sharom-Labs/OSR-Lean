@@ -141,6 +141,7 @@ theorem rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewriting_holds_off_a
 value, because for `c a = 2 i` the cut that the rule leaves out is the whole plane. -/
 def rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewritingConstantOffCut : CalculusRule := { rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewriting with
   id := "integration.rubi05_03_06Rule072FunctionTimesExpOfArccotOfLinearRewritingConstantOffCut"
+  legacyId := some "rubi:5 Inverse trig functions/5.3 Inverse tangent/5.3.6 Exponentials of inverse tangent:70"
   conditions := [.int (.app2 .mul (.app2 .mul (.head ⟨"nums1", "i"⟩ (.args [])) (.var "n")) (.pow (.int 2) (.int (-1)))),
     .or (.ne (.var "b") (.int 0)) (.offCutComplex (.app2 .add (.int 1) (.pow (.app2 .mul (.var "c") (.var "a")) (.int 2))))] }
 

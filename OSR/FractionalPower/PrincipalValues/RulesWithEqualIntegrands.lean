@@ -16,11 +16,11 @@ namespace OSR.FractionalPower
 open OSR OSR.Calculus Filter Topology
 
 /-- The rule says `∫ F = ∫ G`, without cuts and excluded points. -/
-def _root_.OSR.Calculus.CalculusRule.onlyRewritesTo (r : CalculusRule) (G : Expr) : Prop :=
+def _root_.OSR.Calculus.CalculusRule.OnlyRewritesTo (r : CalculusRule) (G : Expr) : Prop :=
   r.shape = .antiderivRec ∧ r.integrals = [("I1", G)] ∧ r.result = .var "I1" ∧ r.x = "x" ∧ r.offCutComplex = [] ∧ r.excluded = []
 
 theorem holdsOnDomain_of_same_integrand {𝕜 : Type} [NontriviallyNormedField 𝕜] {I : FieldInterpretation 𝕜} {P : PowerExtension I}
-    {r : CalculusRule} {G : Expr} {D : (String → 𝕜) → Expr → Prop} {C : (String → 𝕜) → Condition → Prop} (hr : r.onlyRewritesTo G)
+    {r : CalculusRule} {G : Expr} {D : (String → 𝕜) → Expr → Prop} {C : (String → 𝕜) → Condition → Prop} (hr : r.OnlyRewritesTo G)
     (hD : ∀ ρ n, D ρ (.var n))
     (h : ∀ env : String → 𝕜, (∀ c ∈ r.conditions, C env c) → ∀ v, D (Function.update env r.x v) r.body →
       D (Function.update env r.x v) G ∧ evalWithPowers I P (Function.update env r.x v) r.body = evalWithPowers I P (Function.update env r.x v) G) :
@@ -35,7 +35,7 @@ theorem holdsOnDomain_of_same_integrand {𝕜 : Type} [NontriviallyNormedField �
   simp [evalWithPowers, assignmentWithIntegralValues, h4]
 
 /-- **A rule that rewrites its integrand to one with the same values.** -/
-theorem holdsForAllExponentsWithHeads_of_same_integrand {r : CalculusRule} {hs : List HeadSemantics} {G : Expr} (hr : r.onlyRewritesTo G)
+theorem holdsForAllExponentsWithHeads_of_same_integrand {r : CalculusRule} {hs : List HeadSemantics} {G : Expr} (hr : r.OnlyRewritesTo G)
     (hsup : AllHeadsHaveMeaning HeadSemantics.complex hs)
     (h : ∀ E : HeadInterpretation ℂ, E.Admits HeadSemantics.complex hs → ∀ env : String → ℂ,
       (∀ c ∈ r.conditions, ConditionHoldsWithPrincipalValues (FieldInterpretation.complex.withHeadInterpretation E)
@@ -52,7 +52,7 @@ theorem holdsForAllExponentsWithHeads_of_same_integrand {r : CalculusRule} {hs :
   exact holdsOnDomain_of_same_integrand hr (fun _ _ => by simp [HasValueOffCuts]) (h E hE)
 
 /-- The same for a rule without heads. -/
-theorem holdsForAllExponents_of_same_integrand {r : CalculusRule} {G : Expr} (hr : r.onlyRewritesTo G)
+theorem holdsForAllExponents_of_same_integrand {r : CalculusRule} {G : Expr} (hr : r.OnlyRewritesTo G)
     (h : ∀ env : String → ℂ, (∀ c ∈ r.conditions, ConditionHoldsWithPrincipalValues FieldInterpretation.complex PowerExtension.complex
         .complex env c) → ∀ v,
       HasValueOffCuts FieldInterpretation.complex PowerExtension.complex .complex r.varyingVariables (Function.update env r.x v) r.body →
